@@ -57,6 +57,11 @@ const HEROINES = [
         tokens: "natsume_cafe_uniform, cafe_uniform, apron, white_shirt, collared_shirt, necktie, brown_skirt, pleated_skirt, black_thighhighs"
       },
       {
+        id: "official_qipao",
+        name: "官方旗袍 / 绯红旗袍",
+        tokens: "natsume_official_qipao, chinese_clothes, china_dress, red_dress, floral_print, side_slit, long_sleeves, black_thighhighs, hair_bun, double_bun, hair_flower, red_flower"
+      },
+      {
         id: "casual_knit",
         name: "秋冬针织私服",
         tokens: "casual, sweater, knit_sweater, scarf, black_tights, mini_skirt"
@@ -176,16 +181,30 @@ async function renderAnimaLora(heroine, outfit, pers, targetPath) {
 }
 
 async function main() {
+  const args = process.argv.slice(2);
+  const force = args.includes('--force');
+  const targetChar = args.find(a => a.startsWith('--char='))?.split('=')[1] || null;
+  const targetOutfit = args.find(a => a.startsWith('--outfit='))?.split('=')[1] || null;
+
   console.log(`================================================`);
   console.log(`[Anima LoRA Re-Renderer] 启动 Anima + v21 专属 LoRA 高精渲染`);
+  console.log(`  Force 覆写: ${force ? '是' : '否 (已存在则跳过)'}`);
+  if (targetChar) console.log(`  过滤角色: ${targetChar}`);
+  if (targetOutfit) console.log(`  过滤服装: ${targetOutfit}`);
   console.log(`================================================\n`);
 
   for (const heroine of HEROINES) {
+    if (targetChar && heroine.id !== targetChar) continue;
     for (const outfit of heroine.outfits) {
+      if (targetOutfit && outfit.id !== targetOutfit) continue;
       for (const pers of PERSPECTIVES) {
         const targetPath = path.join(OUT_BASE, heroine.id, outfit.id, `${pers.id}.png`);
+        if (fs.existsSync(targetPath) && !force) {
+          console.log(`⏭️ 已存在跳过: [${heroine.name}] - [${outfit.name}] - [${pers.name}]`);
+          continue;
+        }
         console.log(`🎨 正在用 Anima + [${heroine.loraId}] 渲染 [${heroine.name}] - [${outfit.name}] - [${pers.name}]...`);
-        
+
         let success = false;
         for (let attempt = 1; attempt <= 3; attempt++) {
           try {
@@ -205,7 +224,7 @@ async function main() {
     }
   }
 
-  console.log(`\n🎉 [Anima LoRA Re-Renderer] 绫地宁宁 & 四季夏目 全部服装与全裸 4 视角重绘圆满完成！`);
+  console.log(`\n🎉 [Anima LoRA Re-Renderer] 绫地宁宁 & 四季夏目 全部服装与全裸 4 视角重绘任务完成！`);
 }
 
 main().catch(console.error);
