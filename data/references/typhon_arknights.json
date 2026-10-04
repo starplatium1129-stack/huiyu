@@ -25,8 +25,6 @@
         "tokens": [
           "black_shirt",
           "high_collar",
-          "neck_guard",
-          "dark_mantle",
           "boots",
           "bow_(weapon)"
         ]
@@ -54,9 +52,9 @@
         "tokens": [
           "oversized_sweater",
           "knit_sweater",
+          "green_sweater",
           "shorts",
-          "slippers",
-          "casual_clothes"
+          "slippers"
         ]
       },
       {
@@ -66,11 +64,10 @@
         "isNsfw": true,
         "prose": "a damp linen bath towel wrapped around her torso, translucent from hot spring water, droplets glistening on skin",
         "tokens": [
-          "bath_towel",
-          "towel_wrap",
+          "towel",
           "wet_clothes",
           "translucent",
-          "wet_skin",
+          "wet",
           "bare_shoulders"
         ]
       },
@@ -82,15 +79,14 @@
         "prose": "completely naked, full nudity, bare skin, natural supple female body, breasts, pink nipples, slender waist, navel, bare shoulders, collarbone, bare legs, bare feet, clean soft cinematic studio lighting",
         "tokens": [
           "nude",
-          "completely_naked",
           "uncensored",
           "breasts",
-          "pink_nipples",
+          "nipples",
           "navel",
           "bare_shoulders",
           "collarbone",
           "bare_legs",
-          "bare_feet"
+          "barefoot"
         ]
       }
     ]
