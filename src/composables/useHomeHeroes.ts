@@ -29,8 +29,8 @@ export function useHomeHeroes(active: () => boolean = () => true, theme: () => '
     const isLight = theme() === 'light'
     const entry = (id: HomeHeroCharacter, title: string): HeroEntry => {
       const custom = overrides.value[id]
-      const darkUrl = `/assets/characters/${id}-home-cg-1024.webp`
-      const lightUrl = `/assets/characters/${id}-home-cg-light-1024.webp`
+      const darkUrl = `/assets/characters/${id}-home-cg-1024.webp?v=20261128`
+      const lightUrl = `/assets/characters/${id}-home-cg-light-1024.webp?v=20261128`
       return {
         id, title,
         image: custom?.image || (isLight ? lightUrl : darkUrl),
