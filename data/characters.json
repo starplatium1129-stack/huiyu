@@ -47014,10 +47014,10 @@
     "type": "popular",
     "icon": "⚖️",
     "portrait": {
-      "image": "../assets/characters/popular-sorasaki_hina.png?v=bde3fdaa6a33",
-      "alt": "空崎日奈样张立绘",
-      "sourceShowcaseId": "pc_sorasaki_hina_pc_sorasaki_hina_sorasaki_hina_cafe_contrast",
-      "sourceShowcaseSha256": "46e7b980e87203dd1d5231fc9f2e956d84613631d2a1c7d3867915d1249ec4f2"
+      "image": "../assets/characters/popular-sorasaki_hina.png?v=3276ff241992",
+      "alt": "空崎日奈单人日常立绘",
+      "sourceShowcaseId": "solo_daily_hina_high_angle_cafe_20261129",
+      "sourceShowcaseSha256": "3276ff2419929d1eaadd64e3c464d577d1cdee733f64f6273f77742609b35d59"
     },
     "visual_dna": {
       "hair": "超长银白发 · 蓬松巨量散发",
@@ -47709,10 +47709,10 @@
     "type": "popular",
     "icon": "🎸",
     "portrait": {
-      "image": "../assets/characters/popular-kyouyama_kazusa.png?v=5fc6c83b7c24",
-      "alt": "杏山和纱样张立绘",
-      "sourceShowcaseId": "pc_kyouyama_kazusa_pc_kyouyama_kazusa_kyouyama_kazusa_dessert_cafe",
-      "sourceShowcaseSha256": "8857e6d63417f9d8dcf24194cc0b5fae49bbe546cd24ae0509ef73e87993f14c"
+      "image": "../assets/characters/popular-kyouyama_kazusa.png?v=7678a1d4a6e8",
+      "alt": "杏山和纱单人日常立绘",
+      "sourceShowcaseId": "solo_daily_kazusa_angled_street_20261129",
+      "sourceShowcaseSha256": "7678a1d4a6e87ca8e775e63b213bfda8eae1acebce127c39f60c4efd225f4a5d"
     },
     "visual_dna": {
       "hair": "黑色妹妹头",
