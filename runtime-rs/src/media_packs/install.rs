@@ -2,8 +2,9 @@ use super::{
     MediaPacksService,
     archive::{self, PackKind},
     storage::{
-        InstalledRecord, RemotePack, TaskState, build_candidates, download_offset, is_sha256,
-        now_ms, read_json_file, valid_http_url, write_json_atomic,
+        InstalledRecord, RemoteArchive, RemotePack, RemotePatch, TaskState, build_candidates,
+        download_offset, effective_base_version, is_sha256, now_ms, read_json_file,
+        resolve_patch_chain, valid_http_url, write_json_atomic,
     },
 };
 use futures_util::StreamExt;
@@ -12,11 +13,34 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
     fs,
+    path::PathBuf,
     sync::Arc,
     time::{Duration, Instant},
 };
 use tokio::io::{AsyncWriteExt, BufWriter};
 use tokio_util::sync::CancellationToken;
+
+fn validate_archive(archive: &RemoteArchive) -> bool {
+    valid_http_url(&archive.url)
+        && !archive.url.is_empty()
+        && is_sha256(&archive.sha256)
+        && (1..=archive::MAX_PACK_BYTES).contains(&archive.bytes)
+}
+
+fn valid_version_token(v: &str) -> bool {
+    !v.is_empty()
+        && v.len() <= 64
+        && v.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
+}
+
+fn validate_patch(patch: &RemotePatch) -> bool {
+    validate_archive(&patch.archive)
+        && valid_version_token(&patch.from_version)
+        && valid_version_token(&patch.to_version)
+        && (1..=archive::MAX_PACK_BYTES).contains(&patch.bytes)
+        && (1..=archive::MAX_FILES).contains(&patch.file_count)
+}
 
 impl MediaPacksService {
     fn update_task(&self, f: impl FnOnce(&mut TaskState)) {
@@ -63,11 +87,8 @@ impl MediaPacksService {
                 );
                 return;
             };
-            if !valid_http_url(&remote.archive.url)
-                || remote.archive.url.is_empty()
-                || !is_sha256(&remote.archive.sha256)
+            if !validate_archive(&remote.archive)
                 || remote.id != pack_id
-                || !(1..=archive::MAX_PACK_BYTES).contains(&remote.archive.bytes)
                 || !(1..=archive::MAX_PACK_BYTES).contains(&remote.bytes)
                 || !(1..=archive::MAX_FILES).contains(&remote.file_count)
             {
@@ -106,16 +127,19 @@ impl MediaPacksService {
         }
     }
 
-    async fn install_one(
+    async fn download_and_verify_archive(
         self: &Arc<Self>,
-        pack_id: &str,
-        remote: &RemotePack,
+        cache_stem: &str,
+        archive: &RemoteArchive,
+        step_label: &str,
+        prior_bytes: u64,
+        grand_total: u64,
         cancel: &CancellationToken,
-    ) -> Result<(), String> {
+    ) -> Result<(PathBuf, PathBuf), String> {
         let downloads_dir = self.root.join("downloads");
         fs::create_dir_all(&downloads_dir).map_err(|e| format!("创建下载目录失败：{e}"))?;
-        let part_path = downloads_dir.join(format!("{pack_id}.zip.part"));
-        let meta_path = downloads_dir.join(format!("{pack_id}.zip.meta.json"));
+        let part_path = downloads_dir.join(format!("{cache_stem}.zip.part"));
+        let meta_path = downloads_dir.join(format!("{cache_stem}.zip.meta.json"));
 
         #[derive(Serialize, Deserialize)]
         struct PartMeta {
@@ -131,8 +155,8 @@ impl MediaPacksService {
         if offset > 0
             && (saved_meta
                 .as_ref()
-                .is_none_or(|m| !m.sha256.eq_ignore_ascii_case(&remote.archive.sha256) || m.bytes != remote.archive.bytes)
-                || offset > remote.archive.bytes)
+                .is_none_or(|m| !m.sha256.eq_ignore_ascii_case(&archive.sha256) || m.bytes != archive.bytes)
+                || offset > archive.bytes)
         {
             let _ = fs::remove_file(&part_path);
             offset = 0;
@@ -140,27 +164,22 @@ impl MediaPacksService {
         write_json_atomic(
             &meta_path,
             &PartMeta {
-                sha256: remote.archive.sha256.clone(),
-                bytes: remote.archive.bytes,
+                sha256: archive.sha256.clone(),
+                bytes: archive.bytes,
             },
         )?;
 
-        let label = if pack_id == "portraits" { "人物高清立绘包" } else { "场景样张资源库" };
         self.update_task(|t| {
-            t.pack_id = Some(pack_id.to_owned());
             t.phase = "downloading".into();
-            t.bytes = offset;
-            t.total = remote.archive.bytes;
-            t.files_done = 0;
-            t.files_total = remote.file_count;
+            t.bytes = prior_bytes.saturating_add(offset);
+            t.total = grand_total;
             t.speed_bps = 0;
-            t.message = format!("正在连接下载源：{label}…");
+            t.message = format!("正在连接下载源：{step_label}…");
         });
 
-        // Step 1: Download with resumable HTTP Range + mirror fallback.
-        if offset < remote.archive.bytes {
+        if offset < archive.bytes {
             let settings = self.settings();
-            let candidates = build_candidates(&remote.archive.url, &settings.mirror_origin);
+            let candidates = build_candidates(&archive.url, &settings.mirror_origin);
             let mut downloaded = false;
             let mut last_error = String::from("所有下载源均连接失败");
 
@@ -170,7 +189,7 @@ impl MediaPacksService {
                 }
                 self.update_task(|t| {
                     t.mirror_label = mirror_label.clone();
-                    t.message = format!("正在通过{mirror_label}下载{label}…");
+                    t.message = format!("正在通过{mirror_label}下载{step_label}…");
                 });
                 let mut headers = HeaderMap::new();
                 if offset > 0
@@ -198,7 +217,7 @@ impl MediaPacksService {
                     last_error = format!("{mirror_label}返回 HTTP {}", status.as_u16());
                     continue;
                 }
-                let total = remote.archive.bytes;
+                let total = archive.bytes;
                 let Some(start) = download_offset(&response, offset, total) else {
                     last_error = format!("{mirror_label} 返回的下载范围或长度与索引不匹配");
                     continue;
@@ -224,7 +243,7 @@ impl MediaPacksService {
                         biased;
                         _ = cancel.cancelled() => {
                             let _ = writer.flush().await;
-                            self.update_task(|t| t.bytes = received);
+                            self.update_task(|t| t.bytes = prior_bytes.saturating_add(received));
                             return Err("CANCELLED".into());
                         }
                         item = tokio::time::timeout(Duration::from_secs(30), stream.next()) => item,
@@ -246,8 +265,8 @@ impl MediaPacksService {
                             if elapsed >= Duration::from_millis(250) {
                                 let bps = ((window_bytes as f64) / elapsed.as_secs_f64()).round() as u64;
                                 self.update_task(|t| {
-                                    t.bytes = received;
-                                    t.total = total;
+                                    t.bytes = prior_bytes.saturating_add(received);
+                                    t.total = grand_total;
                                     t.speed_bps = bps;
                                 });
                                 window_bytes = 0;
@@ -269,35 +288,35 @@ impl MediaPacksService {
                 drop(writer);
                 offset = received;
                 self.update_task(|t| {
-                    t.bytes = received;
-                    t.total = total;
+                    t.bytes = prior_bytes.saturating_add(received);
+                    t.total = grand_total;
                 });
 
                 if let Some(err) = stream_err {
                     last_error = err;
                     continue;
                 }
-                if received != remote.archive.bytes {
-                    last_error = format!("{mirror_label}下载不完整（{received}/{} 字节）", remote.archive.bytes);
+                if received != archive.bytes {
+                    last_error = format!("{mirror_label}下载不完整（{received}/{} 字节）", archive.bytes);
                     continue;
                 }
                 downloaded = true;
                 break;
             }
             if !downloaded {
-                return Err(format!("下载{label}失败：{last_error}"));
+                return Err(format!("下载{step_label}失败：{last_error}"));
             }
         }
 
-        // Step 2: Verify SHA-256 of completed archive.
+        // Verify SHA-256 of completed archive.
         self.update_task(|t| {
             t.phase = "verifying".into();
             t.speed_bps = 0;
-            t.message = format!("正在校验{label}完整性（SHA-256）…");
+            t.message = format!("正在校验{step_label}完整性（SHA-256）…");
         });
         let verify_path = part_path.clone();
         let verify_cancel = cancel.clone();
-        let expected_sha = remote.archive.sha256.clone();
+        let expected_sha = archive.sha256.clone();
         let actual_sha = tokio::task::spawn_blocking(move || -> Result<String, String> {
             use std::io::Read;
             let mut file = fs::File::open(&verify_path).map_err(|e| format!("读取下载包失败：{e}"))?;
@@ -320,13 +339,125 @@ impl MediaPacksService {
         if !actual_sha.eq_ignore_ascii_case(&expected_sha) {
             let _ = fs::remove_file(&part_path);
             let _ = fs::remove_file(&meta_path);
-            return Err(format!("{label}完整性校验不通过，已清理损坏缓存，请重新下载"));
+            return Err(format!("{step_label}完整性校验不通过，已清理损坏缓存，请重新下载"));
+        }
+        Ok((part_path, meta_path))
+    }
+
+    async fn install_one(
+        self: &Arc<Self>,
+        pack_id: &str,
+        remote: &RemotePack,
+        cancel: &CancellationToken,
+    ) -> Result<(), String> {
+        let pack_root = self.root.join(pack_id);
+        let current_dir = pack_root.join("current");
+        let installed_rec: Option<InstalledRecord> = if current_dir.is_dir() {
+            read_json_file(&pack_root.join("installed.json"))
+        } else {
+            None
+        };
+
+        // Plan either delta patch chain (for eligible installed base) or full base (+ optional trailing patches).
+        let delta_chain: Option<Vec<RemotePatch>> = installed_rec
+            .as_ref()
+            .and_then(|rec| resolve_patch_chain(remote, &rec.version))
+            .filter(|chain| chain.iter().all(|p| validate_patch(p)))
+            .map(|chain| chain.into_iter().cloned().collect());
+
+        let base_patches: Vec<RemotePatch> = if delta_chain.is_none() {
+            let base_ver = effective_base_version(remote);
+            if base_ver != remote.version {
+                let Some(chain) = resolve_patch_chain(remote, base_ver) else {
+                    return Err(format!("{pack_id} 资源的增量补丁链不完整，无法从基础版本 {base_ver} 升级到 {}", remote.version));
+                };
+                if !chain.iter().all(|p| validate_patch(p)) {
+                    return Err(format!("{pack_id} 资源的增量补丁校验信息无效"));
+                }
+                chain.into_iter().cloned().collect()
+            } else {
+                Vec::new()
+            }
+        } else {
+            Vec::new()
+        };
+
+        let label = if pack_id == "portraits" { "人物高清立绘包" } else { "场景样张资源库" };
+        let is_delta = delta_chain.is_some();
+        let patches_to_apply: Vec<RemotePatch> = delta_chain.unwrap_or(base_patches);
+        let grand_total: u64 = if is_delta {
+            patches_to_apply.iter().map(|p| p.archive.bytes).sum()
+        } else {
+            remote.archive.bytes
+                + patches_to_apply.iter().map(|p| p.archive.bytes).sum::<u64>()
+        };
+
+        self.update_task(|t| {
+            t.pack_id = Some(pack_id.to_owned());
+            t.bytes = 0;
+            t.total = grand_total;
+            t.files_done = 0;
+            t.files_total = if is_delta {
+                patches_to_apply.iter().map(|p| p.file_count).sum()
+            } else {
+                remote.file_count
+            };
+        });
+
+        let mut downloaded_files: Vec<(PathBuf, PathBuf)> = Vec::new();
+        let mut prior_bytes = 0u64;
+
+        let base_archive_path = if !is_delta {
+            let step_label = if patches_to_apply.is_empty() {
+                label.to_owned()
+            } else {
+                format!("{label}基础包")
+            };
+            let pair = self
+                .download_and_verify_archive(
+                    pack_id,
+                    &remote.archive,
+                    &step_label,
+                    prior_bytes,
+                    grand_total,
+                    cancel,
+                )
+                .await?;
+            prior_bytes = prior_bytes.saturating_add(remote.archive.bytes);
+            let path = pair.0.clone();
+            downloaded_files.push(pair);
+            Some(path)
+        } else {
+            None
+        };
+
+        let mut patch_archives: Vec<(RemotePatch, PathBuf)> = Vec::with_capacity(patches_to_apply.len());
+        let patch_total = patches_to_apply.len();
+        for (idx, patch) in patches_to_apply.into_iter().enumerate() {
+            let step_label = if patch_total > 1 {
+                format!("{label}增量补丁 ({}/{patch_total})", idx + 1)
+            } else {
+                format!("{label}增量补丁")
+            };
+            let stem = format!("{pack_id}-delta-{}-to-{}", patch.from_version, patch.to_version);
+            let pair = self
+                .download_and_verify_archive(
+                    &stem,
+                    &patch.archive,
+                    &step_label,
+                    prior_bytes,
+                    grand_total,
+                    cancel,
+                )
+                .await?;
+            prior_bytes = prior_bytes.saturating_add(patch.archive.bytes);
+            let path = pair.0.clone();
+            downloaded_files.push(pair);
+            patch_archives.push((patch, path));
         }
 
-        // Step 3: Extract into isolated staging dir and atomically swap into current.
-        let pack_root = self.root.join(pack_id);
+        // Extract / overlay into isolated staging dir, then atomically swap into current.
         let staging_dir = pack_root.join(format!("staging-{}", uuid::Uuid::new_v4()));
-        let current_dir = pack_root.join("current");
         let previous_dir = pack_root.join(format!("previous-{}", uuid::Uuid::new_v4()));
         let kind = if pack_id == "portraits" {
             PackKind::Portraits
@@ -334,39 +465,150 @@ impl MediaPacksService {
             PackKind::Showcase
         };
 
-        self.update_task(|t| {
-            t.phase = "extracting".into();
-            t.files_done = 0;
-            t.files_total = remote.file_count;
-            t.message = format!("正在解压安装{label}…");
-        });
-        let extract_archive = part_path.clone();
-        let extract_dest = staging_dir.clone();
-        let extract_cancel = cancel.clone();
-        let progress_service = Arc::clone(self);
-        let expected = (remote.file_count, remote.bytes);
-        let (file_count, extracted_bytes) = tokio::task::spawn_blocking(move || {
-            archive::extract_pack(&extract_archive, &extract_dest, kind, expected, &extract_cancel, |done, total| {
-                progress_service.update_task(|t| {
-                    t.files_done = done;
-                    t.files_total = total;
-                });
+        if let Some(base_path) = base_archive_path {
+            // Note: when trailing patches exist, base archive's raw file_count/bytes come from itself only
+            // when base_version == version; if base_version != version we verify archive entries against MAX limits.
+            let expected_base = if patch_archives.is_empty() {
+                (remote.file_count, remote.bytes)
+            } else {
+                // Base archive's exact file count may differ from final patched manifest; use archive byte bound.
+                (0, remote.archive.bytes)
+            };
+            self.update_task(|t| {
+                t.phase = "extracting".into();
+                t.files_done = 0;
+                t.files_total = remote.file_count;
+                t.message = format!("正在解压安装{label}…");
+            });
+            let extract_dest = staging_dir.clone();
+            let extract_cancel = cancel.clone();
+            let progress_service = Arc::clone(self);
+            tokio::task::spawn_blocking(move || {
+                if expected_base.0 > 0 {
+                    archive::extract_pack(
+                        &base_path,
+                        &extract_dest,
+                        kind,
+                        expected_base,
+                        &extract_cancel,
+                        |done, total| {
+                            progress_service.update_task(|t| {
+                                t.files_done = done;
+                                t.files_total = total;
+                            });
+                        },
+                    )?;
+                } else {
+                    archive::extract_pack_unbounded(
+                        &base_path,
+                        &extract_dest,
+                        kind,
+                        expected_base.1,
+                        &extract_cancel,
+                        |done, total| {
+                            progress_service.update_task(|t| {
+                                t.files_done = done;
+                                t.files_total = total;
+                            });
+                        },
+                    )?;
+                }
+                Ok::<(), String>(())
             })
-        })
-        .await
-        .map_err(|_| "解压任务异常中断".to_string())?
-        .inspect_err(|_| {
-            let _ = fs::remove_dir_all(&staging_dir);
-        })?;
+            .await
+            .map_err(|_| "解压任务异常中断".to_string())?
+            .inspect_err(|_| {
+                let _ = fs::remove_dir_all(&staging_dir);
+            })?;
+        } else {
+            self.update_task(|t| {
+                t.phase = "extracting".into();
+                t.files_done = 0;
+                t.files_total = patch_archives.iter().map(|(p, _)| p.file_count).sum();
+                t.message = format!("正在准备{label}增量合并环境…");
+            });
+            let clone_src = current_dir.clone();
+            let clone_dst = staging_dir.clone();
+            let clone_cancel = cancel.clone();
+            tokio::task::spawn_blocking(move || {
+                archive::clone_tree_hardlink_or_copy(&clone_src, &clone_dst, &clone_cancel)
+            })
+            .await
+            .map_err(|_| "准备增量暂存目录异常中断".to_string())?
+            .inspect_err(|_| {
+                let _ = fs::remove_dir_all(&staging_dir);
+            })?;
+        }
+
+        // Apply incremental patch overlays in order.
+        for (idx, (patch, patch_path)) in patch_archives.into_iter().enumerate() {
+            if cancel.is_cancelled() {
+                let _ = fs::remove_dir_all(&staging_dir);
+                return Err("CANCELLED".into());
+            }
+            self.update_task(|t| {
+                t.phase = "extracting".into();
+                t.files_done = 0;
+                t.files_total = patch.file_count;
+                t.message = if patch_total > 1 {
+                    format!("正在合并{label}增量补丁 ({}/{patch_total})…", idx + 1)
+                } else {
+                    format!("正在合并{label}增量补丁…")
+                };
+            });
+            let dest = staging_dir.clone();
+            let extract_cancel = cancel.clone();
+            let progress_service = Arc::clone(self);
+            tokio::task::spawn_blocking(move || {
+                archive::apply_removed_files(&dest, kind, &patch.removed_files)?;
+                archive::extract_pack_overlay(
+                    &patch_path,
+                    &dest,
+                    kind,
+                    (patch.file_count, patch.bytes),
+                    &extract_cancel,
+                    |done, total| {
+                        progress_service.update_task(|t| {
+                            t.files_done = done;
+                            t.files_total = total;
+                        });
+                    },
+                )?;
+                Ok::<(), String>(())
+            })
+            .await
+            .map_err(|_| "合并增量补丁任务异常中断".to_string())?
+            .inspect_err(|_| {
+                let _ = fs::remove_dir_all(&staging_dir);
+            })?;
+        }
+
         if cancel.is_cancelled() {
             let _ = fs::remove_dir_all(&staging_dir);
             return Err("CANCELLED".into());
         }
+        if kind == PackKind::Showcase && !staging_dir.join("manifest.json").is_file() {
+            let _ = fs::remove_dir_all(&staging_dir);
+            return Err("合并后的样张资源缺少 manifest.json".into());
+        }
+
+        let measure_dir = staging_dir.clone();
+        let (file_count, extracted_bytes) = tokio::task::spawn_blocking(move || archive::measure_tree(&measure_dir))
+            .await
+            .map_err(|_| "统计资源目录异常中断".to_string())?
+            .inspect_err(|_| {
+                let _ = fs::remove_dir_all(&staging_dir);
+            })?;
 
         self.update_task(|t| {
             t.phase = "switching".into();
             t.message = format!("正在启用{label}…");
         });
+        let final_sha = remote
+            .patches
+            .last()
+            .map(|p| p.archive.sha256.clone())
+            .unwrap_or_else(|| remote.archive.sha256.clone());
         let swap_res = (|| -> Result<(), String> {
             let had_current = current_dir.exists();
             if had_current {
@@ -382,7 +624,7 @@ impl MediaPacksService {
                 &pack_root.join("installed.json"),
                 &InstalledRecord {
                     version: remote.version.clone(),
-                    sha256: remote.archive.sha256.clone(),
+                    sha256: final_sha,
                     bytes: extracted_bytes,
                     file_count,
                     installed_at: now_ms(),
@@ -405,8 +647,10 @@ impl MediaPacksService {
             let _ = fs::remove_dir_all(&staging_dir);
             return Err(e);
         }
-        let _ = fs::remove_file(&part_path);
-        let _ = fs::remove_file(&meta_path);
+        for (part, meta) in downloaded_files {
+            let _ = fs::remove_file(&part);
+            let _ = fs::remove_file(&meta);
+        }
         Ok(())
     }
 }

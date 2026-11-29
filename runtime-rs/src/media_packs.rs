@@ -13,8 +13,9 @@ use std::{
 };
 use storage::{
     DEFAULT_MANIFEST_URL, DEFAULT_PORTRAITS_ESTIMATE, DEFAULT_SHOWCASE_ESTIMATE, Inner,
-    InstalledRecord, RemoteIndex, TaskState, build_candidates, count_bundled_portraits, now_ms,
-    read_json_file, storage_root, valid_http_url, write_json_atomic,
+    InstalledRecord, RemoteIndex, TaskState, build_candidates, count_bundled_portraits,
+    effective_base_version, now_ms, read_json_file, resolve_patch_chain, storage_root,
+    valid_http_url, write_json_atomic,
 };
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
@@ -173,11 +174,25 @@ impl MediaPacksService {
     }
 
     fn partial_bytes(&self, pack_id: &str) -> u64 {
-        fs::metadata(self.root.join("downloads").join(format!("{pack_id}.zip.part")))
-            .ok()
-            .filter(|m| m.is_file())
-            .map(|m| m.len())
-            .unwrap_or(0)
+        let downloads_dir = self.root.join("downloads");
+        let base_name = format!("{pack_id}.zip.part");
+        let delta_prefix = format!("{pack_id}-delta-");
+        let Ok(entries) = fs::read_dir(&downloads_dir) else {
+            return 0;
+        };
+        let mut total = 0u64;
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            if name == base_name || (name.starts_with(&delta_prefix) && name.ends_with(".zip.part")) {
+                if let Ok(meta) = entry.metadata()
+                    && meta.is_file()
+                {
+                    total = total.saturating_add(meta.len());
+                }
+            }
+        }
+        total
     }
 
     pub(super) async fn status(&self, refresh_remote: bool) -> Value {
@@ -240,12 +255,37 @@ impl MediaPacksService {
             if let Some(pack) = remote_index.as_ref().and_then(|idx| idx.packs.get(id)) {
                 let update_available = installed_ver
                     .is_some_and(|v| !matches!(v, "bundled" | "local" | "offline") && v != pack.version);
+                let base_size = if pack.archive.bytes > 0 { pack.archive.bytes } else { pack.bytes };
+                let base_patches_bytes: u64 = {
+                    let base_ver = effective_base_version(pack);
+                    if base_ver != pack.version {
+                        resolve_patch_chain(pack, base_ver)
+                            .map(|chain| chain.iter().map(|p| p.archive.bytes).sum())
+                            .unwrap_or(0)
+                    } else {
+                        0
+                    }
+                };
+                let delta_chain = if update_available {
+                    installed_ver.and_then(|v| resolve_patch_chain(pack, v))
+                } else {
+                    None
+                };
+                let (download_bytes, is_delta_update, delta_patch_count) = if let Some(chain) = delta_chain {
+                    let sum: u64 = chain.iter().map(|p| p.archive.bytes).sum();
+                    (sum, true, chain.len())
+                } else {
+                    (base_size.saturating_add(base_patches_bytes), false, 0)
+                };
                 json!({
                     "available": true,
                     "version": pack.version,
                     "label": if pack.label.is_empty() { label } else { &pack.label },
                     "description": if pack.description.is_empty() { desc } else { &pack.description },
-                    "bytes": if pack.archive.bytes > 0 { pack.archive.bytes } else { pack.bytes },
+                    "bytes": base_size.saturating_add(base_patches_bytes),
+                    "downloadBytes": download_bytes,
+                    "isDeltaUpdate": is_delta_update,
+                    "deltaPatchCount": delta_patch_count,
                     "fileCount": pack.file_count,
                     "updateAvailable": update_available,
                 })
@@ -256,6 +296,9 @@ impl MediaPacksService {
                     "label": label,
                     "description": desc,
                     "bytes": default_bytes,
+                    "downloadBytes": default_bytes,
+                    "isDeltaUpdate": false,
+                    "deltaPatchCount": 0,
                     "fileCount": 0,
                     "updateAvailable": false,
                 })
@@ -415,15 +458,26 @@ impl MediaPacksService {
             }
         }
         let pack_dir = self.root.join(pack_id);
-        let part_file = self.root.join("downloads").join(format!("{pack_id}.zip.part"));
-        let meta_file = self.root.join("downloads").join(format!("{pack_id}.zip.meta.json"));
+        let downloads_dir = self.root.join("downloads");
+        let base_part = format!("{pack_id}.zip.part");
+        let base_meta = format!("{pack_id}.zip.meta.json");
+        let delta_prefix = format!("{pack_id}-delta-");
         tokio::task::spawn_blocking(move || {
             let _mutation = mutation;
             if pack_dir.exists() {
                 fs::remove_dir_all(&pack_dir).map_err(|e| format!("清理资源目录失败：{e}"))?;
             }
-            let _ = fs::remove_file(&part_file);
-            let _ = fs::remove_file(&meta_file);
+            if let Ok(entries) = fs::read_dir(&downloads_dir) {
+                for entry in entries.flatten() {
+                    let name = entry.file_name();
+                    let name = name.to_string_lossy();
+                    let is_delta_cache = name.starts_with(&delta_prefix)
+                        && (name.ends_with(".zip.part") || name.ends_with(".zip.meta.json"));
+                    if name == base_part || name == base_meta || is_delta_cache {
+                        let _ = fs::remove_file(entry.path());
+                    }
+                }
+            }
             Ok::<(), String>(())
         })
         .await

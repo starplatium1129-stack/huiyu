@@ -212,7 +212,7 @@ fn read_entries(file: &mut File) -> Result<Vec<ZipEntry>, String> {
     Ok(entries)
 }
 
-fn sanitize_target(kind: PackKind, raw_name: &str) -> Result<Option<PathBuf>, String> {
+pub(super) fn sanitize_target(kind: PackKind, raw_name: &str) -> Result<Option<PathBuf>, String> {
     if raw_name.contains(['\\', '\0', ':']) || raw_name.starts_with('/') {
         return Err(format!("压缩包内含非法路径：{raw_name}"));
     }
@@ -267,6 +267,152 @@ pub(super) fn extract_pack<F>(
     kind: PackKind,
     expected: (usize, u64),
     cancel: &CancellationToken,
+    on_progress: F,
+) -> Result<(usize, u64), String>
+where
+    F: FnMut(usize, usize),
+{
+    extract_pack_inner(
+        archive_path,
+        dest_dir,
+        kind,
+        Some(expected),
+        expected.1,
+        false,
+        cancel,
+        on_progress,
+    )
+}
+
+pub(super) fn extract_pack_unbounded<F>(
+    archive_path: &Path,
+    dest_dir: &Path,
+    kind: PackKind,
+    archive_bytes_hint: u64,
+    cancel: &CancellationToken,
+    on_progress: F,
+) -> Result<(usize, u64), String>
+where
+    F: FnMut(usize, usize),
+{
+    let max_unbounded = archive_bytes_hint
+        .saturating_mul(2)
+        .saturating_add(64 * 1024 * 1024)
+        .min(MAX_PACK_BYTES);
+    extract_pack_inner(
+        archive_path,
+        dest_dir,
+        kind,
+        None,
+        max_unbounded,
+        false,
+        cancel,
+        on_progress,
+    )
+}
+
+pub(super) fn extract_pack_overlay<F>(
+    archive_path: &Path,
+    dest_dir: &Path,
+    kind: PackKind,
+    expected: (usize, u64),
+    cancel: &CancellationToken,
+    on_progress: F,
+) -> Result<(usize, u64), String>
+where
+    F: FnMut(usize, usize),
+{
+    extract_pack_inner(
+        archive_path,
+        dest_dir,
+        kind,
+        Some(expected),
+        expected.1,
+        true,
+        cancel,
+        on_progress,
+    )
+}
+
+pub(super) fn clone_tree_hardlink_or_copy(
+    src_dir: &Path,
+    dst_dir: &Path,
+    cancel: &CancellationToken,
+) -> Result<(), String> {
+    fs::create_dir_all(dst_dir).map_err(|e| format!("创建暂存目录失败：{e}"))?;
+    let mut stack = vec![(src_dir.to_path_buf(), dst_dir.to_path_buf())];
+    while let Some((src, dst)) = stack.pop() {
+        if cancel.is_cancelled() {
+            return Err("CANCELLED".into());
+        }
+        let entries = fs::read_dir(&src).map_err(|e| format!("读取现有资源目录失败：{e}"))?;
+        for entry in entries {
+            if cancel.is_cancelled() {
+                return Err("CANCELLED".into());
+            }
+            let entry = entry.map_err(|e| format!("遍历现有资源目录失败：{e}"))?;
+            let meta = entry.metadata().map_err(|e| format!("读取文件元数据失败：{e}"))?;
+            let src_path = entry.path();
+            let dst_path = dst.join(entry.file_name());
+            if meta.is_dir() {
+                fs::create_dir_all(&dst_path).map_err(|e| format!("创建暂存子目录失败：{e}"))?;
+                stack.push((src_path, dst_path));
+            } else if meta.is_file() {
+                if fs::hard_link(&src_path, &dst_path).is_err() {
+                    fs::copy(&src_path, &dst_path)
+                        .map_err(|e| format!("复制旧版资源文件失败：{e}"))?;
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn apply_removed_files(
+    dest_dir: &Path,
+    kind: PackKind,
+    removed_files: &[String],
+) -> Result<(), String> {
+    for raw in removed_files {
+        let Some(rel) = sanitize_target(kind, raw)? else {
+            return Err(format!("增量补丁含非法的删除路径：{raw}"));
+        };
+        let target = dest_dir.join(rel);
+        if target.exists() {
+            fs::remove_file(&target).map_err(|e| format!("清理旧版样张文件失败 ({raw})：{e}"))?;
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn measure_tree(dir: &Path) -> Result<(usize, u64), String> {
+    let mut files = 0usize;
+    let mut bytes = 0u64;
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(cur) = stack.pop() {
+        let entries = fs::read_dir(&cur).map_err(|e| format!("统计资源目录失败：{e}"))?;
+        for entry in entries {
+            let entry = entry.map_err(|e| format!("遍历资源目录失败：{e}"))?;
+            let meta = entry.metadata().map_err(|e| format!("读取文件大小失败：{e}"))?;
+            if meta.is_dir() {
+                stack.push(entry.path());
+            } else if meta.is_file() {
+                files += 1;
+                bytes = bytes.saturating_add(meta.len());
+            }
+        }
+    }
+    Ok((files, bytes))
+}
+
+fn extract_pack_inner<F>(
+    archive_path: &Path,
+    dest_dir: &Path,
+    kind: PackKind,
+    expected: Option<(usize, u64)>,
+    max_unbounded_bytes: u64,
+    overlay: bool,
+    cancel: &CancellationToken,
     mut on_progress: F,
 ) -> Result<(usize, u64), String>
 where
@@ -278,6 +424,7 @@ where
     let mut targets = Vec::new();
     let mut paths = HashSet::new();
     let mut declared_bytes = 0_u64;
+    let byte_limit = expected.map(|(_, bytes)| bytes).unwrap_or(max_unbounded_bytes);
     for entry in entries {
         if cancel.is_cancelled() {
             return Err("CANCELLED".into());
@@ -292,16 +439,26 @@ where
                 return Err(format!("压缩包包含重复目标：{}", entry.name));
             }
             declared_bytes = declared_bytes.saturating_add(entry.uncompressed_size);
-            if entry.uncompressed_size > MAX_FILE_BYTES || declared_bytes > expected.1 {
+            if entry.uncompressed_size > MAX_FILE_BYTES || declared_bytes > byte_limit {
                 return Err(format!("ZIP 解压大小超过资源索引或单文件限制：{}", entry.name));
             }
             targets.push((entry, rel));
         }
     }
-    if targets.is_empty() || (targets.len(), declared_bytes) != expected {
-        return Err("资源压缩包的文件数或解压大小与索引不匹配".into());
+    match expected {
+        Some(exp) => {
+            if targets.is_empty() || (targets.len(), declared_bytes) != exp {
+                return Err("资源压缩包的文件数或解压大小与索引不匹配".into());
+            }
+        }
+        None => {
+            if targets.is_empty() || targets.len() > MAX_FILES {
+                return Err("资源压缩包的文件数量超出有效范围".into());
+            }
+        }
     }
-    if kind == PackKind::Showcase
+    if !overlay
+        && kind == PackKind::Showcase
         && (!paths.contains("manifest.json")
             || !paths.iter().any(|path| path.starts_with("images")))
     {
@@ -343,6 +500,10 @@ where
         let out_path = dest_dir.join(&rel);
         if let Some(parent) = out_path.parent() {
             fs::create_dir_all(parent).map_err(|e| format!("创建目录失败：{e}"))?;
+        }
+        // Unlink existing hardlinked/old file first so overlay never mutates the live `current` tree.
+        if overlay && out_path.exists() {
+            fs::remove_file(&out_path).map_err(|e| format!("替换旧文件失败：{}（{e}）", entry.name))?;
         }
         let mut out = File::create_new(&out_path).map_err(|e| format!("写入文件失败：{e}"))?;
         let limited = (&mut file).take(entry.compressed_size);

@@ -48,9 +48,25 @@ pub(super) struct RemoteArchive {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub(super) struct RemotePatch {
+    pub(super) from_version: String,
+    pub(super) to_version: String,
+    #[serde(default)]
+    pub(super) bytes: u64,
+    #[serde(default)]
+    pub(super) file_count: usize,
+    #[serde(default)]
+    pub(super) removed_files: Vec<String>,
+    pub(super) archive: RemoteArchive,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub(super) struct RemotePack {
     pub(super) id: String,
     pub(super) version: String,
+    #[serde(default)]
+    pub(super) base_version: String,
     #[serde(default)]
     pub(super) label: String,
     #[serde(default)]
@@ -60,6 +76,45 @@ pub(super) struct RemotePack {
     #[serde(default)]
     pub(super) file_count: usize,
     pub(super) archive: RemoteArchive,
+    #[serde(default)]
+    pub(super) patches: Vec<RemotePatch>,
+}
+
+pub(super) fn effective_base_version(pack: &RemotePack) -> &str {
+    let base = pack.base_version.trim();
+    if base.is_empty() {
+        pack.version.as_str()
+    } else {
+        base
+    }
+}
+
+pub(super) fn resolve_patch_chain<'a>(
+    pack: &'a RemotePack,
+    from_version: &str,
+) -> Option<Vec<&'a RemotePatch>> {
+    if from_version.is_empty() || from_version == pack.version || pack.patches.is_empty() {
+        return None;
+    }
+    let mut chain = Vec::new();
+    let mut visited = std::collections::HashSet::new();
+    let mut current = from_version;
+    visited.insert(current);
+    for _ in 0..32 {
+        let next = pack
+            .patches
+            .iter()
+            .find(|p| p.from_version == current && !p.to_version.is_empty())?;
+        if !visited.insert(next.to_version.as_str()) {
+            return None;
+        }
+        chain.push(next);
+        current = next.to_version.as_str();
+        if current == pack.version {
+            return Some(chain);
+        }
+    }
+    None
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

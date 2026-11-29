@@ -73,7 +73,10 @@
             <p class="media-pack-desc">{{ pack.description }}</p>
             <div class="media-pack-stats">
               <span v-if="pack.installed && pack.installedBytes > 0">已占用 {{ formatPackBytes(pack.installedBytes) }}</span>
-              <span v-else-if="pack.remote.bytes > 0">包大小约 {{ formatPackBytes(pack.remote.bytes) }}</span>
+              <span v-else-if="pack.remote.bytes > 0">包大小约 {{ formatPackBytes(pack.remote.downloadBytes || pack.remote.bytes) }}</span>
+              <span v-if="pack.remote.updateAvailable && pack.remote.isDeltaUpdate && (pack.remote.downloadBytes || 0) > 0">
+                增量更新约 {{ formatPackBytes(pack.remote.downloadBytes!) }}
+              </span>
               <span v-if="pack.partialBytes > 0 && !pack.installed">已缓存 {{ formatPackBytes(pack.partialBytes) }}（可续传）</span>
               <span v-else-if="pack.installedVersion && !['bundled', 'local', 'offline'].includes(pack.installedVersion)">版本 {{ pack.installedVersion }}</span>
             </div>
@@ -87,7 +90,7 @@
                 @click="mediaPacks.startInstall([pack.id])"
               >
                 <ArchiveIcon name="download" />
-                {{ pack.remote.updateAvailable ? '更新到新版' : pack.partialBytes > 0 ? '继续下载' : '在线下载' }}
+                {{ pack.remote.updateAvailable ? (pack.remote.isDeltaUpdate ? '增量更新' : '更新到新版') : pack.partialBytes > 0 ? '继续下载' : '在线下载' }}
               </button>
               <button
                 v-else-if="pack.source === 'downloaded'"

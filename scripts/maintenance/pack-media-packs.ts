@@ -21,10 +21,12 @@ function resolveDefaultTag(root: string): string {
   return 'media-packs-latest';
 }
 
-const HELP = `media:pack --out <输出目录> [--portraits] [--showcase-root <已发布样张目录>] [--version <版本号>] [--tag <GitHubRelease标签>] [--apply] [--publish]
+const HELP = `media:pack --out <输出目录> [--portraits] [--showcase-root <已发布样张目录>] [--delta-from <旧版样张目录>] [--from-version <基线版本号>] [--version <版本号>] [--tag <GitHubRelease标签>] [--apply] [--publish]
 默认只读预览打包清单；加 --apply 生成免重压缩 STORE ZIP、SHA-256 与 media-packs.json 索引。
   --portraits               打包 assets/characters/popular-* 高清立绘为独立立绘资源包
   --showcase-root <目录>    打包已发布的场景样张（manifest.json、images/、thumbs/）为独立样张资源包
+  --delta-from <旧目录>     对比旧版样张目录，仅打包新增/变更文件与已删清单为增量补丁（保留现有整包不重传）
+  --from-version <版本>     增量基线版本（默认读取输出目录现有 media-packs.json 的 showcase.version）
   --out <目录>              输出目录（已存在时自动合并更新 media-packs.json 中对应包信息）
   --version <版本>          资源包版本标识（默认当日 YYYYMMDD）
   --tag <标签>              GitHub Release 标签（默认当前 package.json 版本 v<version>，与桌面安装包合并到同一 Release）
@@ -38,19 +40,32 @@ interface PackEntry {
   bytes: number;
 }
 
+interface PackArchiveRef {
+  fileName: string;
+  url: string;
+  sha256: string;
+  bytes: number;
+}
+
+interface PackPatchRecord {
+  fromVersion: string;
+  toVersion: string;
+  bytes: number;
+  fileCount: number;
+  removedFiles?: string[];
+  archive: PackArchiveRef;
+}
+
 interface PackRecord {
   id: 'portraits' | 'showcase';
   version: string;
+  baseVersion?: string;
   label: string;
   description: string;
   bytes: number;
   fileCount: number;
-  archive: {
-    fileName: string;
-    url: string;
-    sha256: string;
-    bytes: number;
-  };
+  archive: PackArchiveRef;
+  patches?: PackPatchRecord[];
 }
 
 const CRC_TABLE = (() => {
@@ -273,6 +288,52 @@ function collectShowcase(showcaseRoot: string): PackEntry[] {
   return out;
 }
 
+function fileSha256(filePath: string): string {
+  const hash = createHash('sha256');
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.allocUnsafe(512 * 1024);
+  try {
+    let read = 0;
+    while ((read = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+      hash.update(read === buf.length ? buf : buf.subarray(0, read));
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return hash.digest('hex');
+}
+
+function diffShowcase(oldRoot: string, newRoot: string): {
+  changedEntries: PackEntry[];
+  removedFiles: string[];
+  fullFileCount: number;
+  fullBytes: number;
+} {
+  const oldEntries = collectShowcase(oldRoot);
+  const newEntries = collectShowcase(newRoot);
+  const oldMap = new Map(oldEntries.map(entry => [entry.archivePath, entry]));
+  const newMap = new Map(newEntries.map(entry => [entry.archivePath, entry]));
+
+  const changedEntries: PackEntry[] = [];
+  for (const entry of newEntries) {
+    const prev = oldMap.get(entry.archivePath);
+    if (!prev || entry.archivePath === 'manifest.json' || prev.bytes !== entry.bytes || fileSha256(prev.source) !== fileSha256(entry.source)) {
+      changedEntries.push(entry);
+    }
+  }
+  const removedFiles: string[] = [];
+  for (const oldPath of oldMap.keys()) {
+    if (!newMap.has(oldPath)) removedFiles.push(oldPath);
+  }
+  removedFiles.sort((a, b) => a.localeCompare(b, 'en'));
+  return {
+    changedEntries,
+    removedFiles,
+    fullFileCount: newEntries.length,
+    fullBytes: newEntries.reduce((sum, entry) => sum + entry.bytes, 0),
+  };
+}
+
 function defaultVersion(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -314,6 +375,8 @@ async function main(argv = process.argv.slice(2)) {
   }
   let outDir = '';
   let showcaseRoot = '';
+  let deltaFrom = '';
+  let fromVersion = '';
   let includePortraits = false;
   let version = defaultVersion();
   let tag = '';
@@ -328,6 +391,8 @@ async function main(argv = process.argv.slice(2)) {
     else if (flag === '--publish') publish = true;
     else if (flag === '--out') outDir = argv[++i] || '';
     else if (flag === '--showcase-root') showcaseRoot = argv[++i] || '';
+    else if (flag === '--delta-from') deltaFrom = argv[++i] || '';
+    else if (flag === '--from-version') fromVersion = argv[++i] || '';
     else if (flag === '--version') version = argv[++i] || '';
     else if (flag === '--tag') tag = argv[++i] || '';
     else if (flag === '--root') root = path.resolve(argv[++i] || '');
@@ -336,40 +401,89 @@ async function main(argv = process.argv.slice(2)) {
   if (!tag) tag = resolveDefaultTag(root);
   if (!outDir) throw new Error('必须指定 --out <输出目录>');
   if (!includePortraits && !showcaseRoot) throw new Error('至少指定 --portraits 或 --showcase-root <目录> 之一');
+  if (deltaFrom && !showcaseRoot) throw new Error('--delta-from 必须与 --showcase-root 同时指定');
   if (!/^[a-zA-Z0-9._-]{1,48}$/.test(version)) throw new Error(`无效版本号: ${version}`);
+  if (fromVersion && !/^[a-zA-Z0-9._-]{1,48}$/.test(fromVersion)) throw new Error(`无效基线版本号: ${fromVersion}`);
   if (!/^[a-zA-Z0-9._-]{1,64}$/.test(tag)) throw new Error(`无效标签名: ${tag}`);
 
   const resolvedOut = path.resolve(outDir);
+  const indexPath = path.join(resolvedOut, 'media-packs.json');
+  const existingPacks: Record<string, PackRecord> = fs.existsSync(indexPath)
+    ? (JSON.parse(fs.readFileSync(indexPath, 'utf8')).packs || {})
+    : {};
+
+  if (deltaFrom) {
+    const existingShowcase = existingPacks.showcase;
+    if (!existingShowcase?.archive?.url || !existingShowcase?.archive?.sha256) {
+      throw new Error(`增量打包要求 ${indexPath} 中已存在基础 showcase 整包记录`);
+    }
+    if (!fromVersion) fromVersion = existingShowcase.version;
+    if (fromVersion === version) {
+      throw new Error(`增量目标版本号 (${version}) 必须与基线版本号 (${fromVersion}) 不同`);
+    }
+  }
+
   const plans: Array<{
     id: 'portraits' | 'showcase';
+    mode: 'full' | 'delta';
+    fromVersion?: string;
     label: string;
     description: string;
     entries: PackEntry[];
+    removedFiles?: string[];
     fileName: string;
     totalBytes: number;
+    fullFileCount: number;
+    fullBytes: number;
   }> = [];
 
   if (includePortraits) {
     const entries = collectPortraits(root);
+    const totalBytes = entries.reduce((sum, e) => sum + e.bytes, 0);
     plans.push({
       id: 'portraits',
+      mode: 'full',
       label: '人物高清立绘包',
       description: '全部热门角色高清原画立绘，用于角色档案原画欣赏、聊天室大立绘与创作项目导入。',
       entries,
       fileName: `huiyu-pack-portraits-${version}.zip`,
-      totalBytes: entries.reduce((sum, e) => sum + e.bytes, 0),
+      totalBytes,
+      fullFileCount: entries.length,
+      fullBytes: totalBytes,
     });
   }
   if (showcaseRoot) {
-    const entries = collectShowcase(path.resolve(showcaseRoot));
-    plans.push({
-      id: 'showcase',
-      label: '场景样张资源库',
-      description: '画册与场景浏览的高清成品样张与缩略图，离线秒看所有推荐场景成图。',
-      entries,
-      fileName: `huiyu-pack-showcase-${version}.zip`,
-      totalBytes: entries.reduce((sum, e) => sum + e.bytes, 0),
-    });
+    if (deltaFrom) {
+      const delta = diffShowcase(path.resolve(deltaFrom), path.resolve(showcaseRoot));
+      const totalBytes = delta.changedEntries.reduce((sum, e) => sum + e.bytes, 0);
+      plans.push({
+        id: 'showcase',
+        mode: 'delta',
+        fromVersion,
+        label: '场景样张资源库',
+        description: '画册与场景浏览的高清成品样张与缩略图，离线秒看所有推荐场景成图。',
+        entries: delta.changedEntries,
+        removedFiles: delta.removedFiles,
+        fileName: `huiyu-pack-showcase-delta-${fromVersion}-to-${version}.zip`,
+        totalBytes,
+        fullFileCount: delta.fullFileCount,
+        fullBytes: delta.fullBytes,
+      });
+    } else {
+      const entries = collectShowcase(path.resolve(showcaseRoot));
+      const totalBytes = entries.reduce((sum, e) => sum + e.bytes, 0);
+      plans.push({
+        id: 'showcase',
+        mode: 'full',
+        label: '场景样张资源库',
+        description: '画册与场景浏览的高清成品样张与缩略图，离线秒看所有推荐场景成图。',
+        entries,
+        fileName: `huiyu-pack-showcase-${version}.zip`,
+        totalBytes,
+        fullFileCount: entries.length,
+        fullBytes: totalBytes,
+      });
+    }
   }
 
   if (!apply) {
@@ -378,38 +492,75 @@ async function main(argv = process.argv.slice(2)) {
       outDir: resolvedOut,
       version,
       tag,
-      packs: plans.map(p => ({ id: p.id, fileName: p.fileName, fileCount: p.entries.length, rawBytes: p.totalBytes })),
+      packs: plans.map(p => ({
+        id: p.id,
+        mode: p.mode,
+        fromVersion: p.fromVersion,
+        fileName: p.fileName,
+        fileCount: p.entries.length,
+        removedCount: p.removedFiles?.length || 0,
+        rawBytes: p.totalBytes,
+        fullFileCount: p.fullFileCount,
+        fullBytes: p.fullBytes,
+      })),
     }, null, 2));
     return;
   }
 
   fs.mkdirSync(resolvedOut, { recursive: true });
-  const indexPath = path.join(resolvedOut, 'media-packs.json');
-  const existingPacks: Record<string, PackRecord> = fs.existsSync(indexPath)
-    ? (JSON.parse(fs.readFileSync(indexPath, 'utf8')).packs || {})
-    : {};
   const uploadList: string[] = [];
 
   for (const plan of plans) {
     const archivePath = path.join(resolvedOut, plan.fileName);
-    console.log(`[media:pack] 正在打包 ${plan.label}（${plan.entries.length} 个文件，${(plan.totalBytes / 1024 / 1024).toFixed(1)} MiB）...`);
+    const kindText = plan.mode === 'delta' ? `${plan.label}增量补丁（${plan.fromVersion} → ${version}）` : plan.label;
+    console.log(`[media:pack] 正在打包 ${kindText}（${plan.entries.length} 个文件，${(plan.totalBytes / 1024 / 1024).toFixed(1)} MiB${plan.removedFiles?.length ? `，移除 ${plan.removedFiles.length} 个旧文件` : ''}）...`);
     const written = await writeStoreZip(plan.entries, archivePath);
     const shaPath = `${archivePath}.sha256`;
     fs.writeFileSync(shaPath, `${written.sha256}  ${plan.fileName}\n`, 'utf8');
-    existingPacks[plan.id] = {
-      id: plan.id,
-      version,
-      label: plan.label,
-      description: plan.description,
-      bytes: plan.totalBytes,
-      fileCount: plan.entries.length,
-      archive: {
-        fileName: plan.fileName,
-        url: `https://github.com/${RELEASE_REPOSITORY}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(plan.fileName)}`,
-        sha256: written.sha256,
-        bytes: written.bytes,
-      },
+    const archiveRef: PackArchiveRef = {
+      fileName: plan.fileName,
+      url: `https://github.com/${RELEASE_REPOSITORY}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(plan.fileName)}`,
+      sha256: written.sha256,
+      bytes: written.bytes,
     };
+
+    if (plan.mode === 'delta') {
+      const existing = existingPacks[plan.id];
+      const baseVersion = existing.baseVersion || existing.version;
+      const priorPatches = Array.isArray(existing.patches)
+        ? existing.patches.filter(p => !(p.fromVersion === plan.fromVersion && p.toVersion === version))
+        : [];
+      const nextPatch: PackPatchRecord = {
+        fromVersion: plan.fromVersion!,
+        toVersion: version,
+        bytes: plan.totalBytes,
+        fileCount: plan.entries.length,
+        ...(plan.removedFiles?.length ? { removedFiles: plan.removedFiles } : {}),
+        archive: archiveRef,
+      };
+      existingPacks[plan.id] = {
+        ...existing,
+        id: plan.id,
+        version,
+        baseVersion,
+        label: plan.label,
+        description: plan.description,
+        bytes: plan.fullBytes,
+        fileCount: plan.fullFileCount,
+        patches: [...priorPatches, nextPatch],
+      };
+    } else {
+      existingPacks[plan.id] = {
+        id: plan.id,
+        version,
+        baseVersion: version,
+        label: plan.label,
+        description: plan.description,
+        bytes: plan.fullBytes,
+        fileCount: plan.fullFileCount,
+        archive: archiveRef,
+      };
+    }
     uploadList.push(archivePath, shaPath);
     console.log(`[media:pack] 已生成 ${plan.fileName}（${(written.bytes / 1024 / 1024).toFixed(1)} MiB，SHA256=${written.sha256.slice(0, 12)}…）`);
   }
@@ -433,4 +584,4 @@ async function main(argv = process.argv.slice(2)) {
 }
 
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-export = { collectPortraits, collectShowcase, writeStoreZip };
+export = { collectPortraits, collectShowcase, diffShowcase, writeStoreZip };

@@ -8,6 +8,9 @@ export interface MediaPackRemote {
   label: string
   description: string
   bytes: number
+  downloadBytes?: number
+  isDeltaUpdate?: boolean
+  deltaPatchCount?: number
   fileCount: number
   updateAvailable: boolean
 }
