@@ -106,6 +106,7 @@ const filteredGroups = computed(() => {
 const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   const selectedSeries = series.value
+  if (!term && !selectedSeries) return props.items
   const exact: DirectoryCharacter[] = [], remaining: DirectoryCharacter[] = []
   for (const row of indexed.value) {
     if (selectedSeries && row.key !== selectedSeries || term && !row.text.includes(term)) continue

@@ -125,6 +125,7 @@ async fn attempt(
         return Err(closed());
     }
     let video = plan.input["mediaKind"] == "video";
+    let worker_id = request["id"].as_str().ok_or_else(protocol_error)?;
     let mut worker = inner.native.take_worker(&plan.settings, &plan.input).await?;
     *worker.current_temp.lock().unwrap() = Some(files.clone());
     // Do not interrupt a partially written JSONL request with another command.
@@ -171,7 +172,7 @@ async fn attempt(
                     .await?;
             }
             loop {
-                let event = worker.event(&job.id).await?;
+                let event = worker.event(worker_id).await?;
                 match event["event"].as_str() {
                     Some("stage") if !produced => {
                         let text = stage_text(&event)?;
@@ -303,7 +304,7 @@ async fn attempt(
     let retain = if value.is_ok() || (ready && (cancelling || host_failure)) {
         true
     } else if cancelling {
-        match worker.cancel_and_wait(&job.id, produced, &output).await {
+        match worker.cancel_and_wait(worker_id, produced, &output).await {
             Ok(()) => true,
             Err(error) => {
                 eprintln!("native cooperative cancellation: {}", error.code);

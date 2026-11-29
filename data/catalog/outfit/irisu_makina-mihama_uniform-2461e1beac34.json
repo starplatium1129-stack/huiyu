@@ -1,22 +1,23 @@
 {
   "kind": "outfit",
   "id": "irisu_makina/mihama_uniform",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1519,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
   "data": {
     "characterId": "irisu_makina",
     "outfit": {
       "id": "mihama_uniform",
-      "name": "美浜学园超长双马尾制服",
-      "prose": "The Mihama Academy uniform with a relaxed lavender sailor shirt, blue plaid necktie, white pleated skirt, white knee-high socks, and black rounded leather shoes.",
+      "name": "美浜学园经典制服",
+      "prose": "The Mihama Academy uniform with a relaxed lavender sailor shirt, blue plaid necktie, white pleated skirt, signature mismatched black-and-white knee-high socks, and black rounded leather shoes.",
       "tokens": [
         "lavender sailor shirt",
         "purple sailor collar",
         "blue plaid necktie",
         "white pleated skirt",
-        "white knee socks",
+        "mismatched legwear",
+        "mismatched knee socks",
         "black rounded shoes"
       ],
       "default": true,

@@ -138,7 +138,13 @@ async fn completion(
         let images = state.images.as_ref().ok_or_else(closed)?;
         let owner = generation::request_owner(&headers, peer, &query);
         if let Some((receipt, ready)) = images
-            .wait_request_completion(&key, &owner, http::family(&uri), COMPLETION_WAIT)
+            .wait_request_completion(
+                &key,
+                &owner,
+                http::family(&uri),
+                COMPLETION_WAIT,
+                query.get("assignment").is_some_and(|value| value == "1"),
+            )
             .await?
         {
             let status = if ready {

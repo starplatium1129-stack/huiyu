@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irisu_makina_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3375,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
   "data": {
     "id": "irisu_makina_lingerie_whisper",
     "characterId": "irisu_makina",
@@ -14,7 +14,7 @@
     "location": "美滨学园莳菜宿舍房间单人床高脚梯旁",
     "timeOfDay": "深夜",
     "lighting": "美滨学园海风吹动窗帘透进的月光，与室内鹅黄色小夜灯，照耀在宽大白衬衫下纤细幼态的身躯上",
-    "camera": "充满亲昵依赖感与小女儿娇憨的正面微仰镜头，再现莳菜对雄二毫无保留的全身心依恋",
+    "camera": "slightly low angle, three-quarter medium shot",
     "mood": "天真依赖、娇憨可爱、毫无防备的亲情依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -32,22 +32,29 @@
       "oversized_white_shirt",
       "long_sleeves_over_hands",
       "barefoot_perched",
-      "twin_tails",
+      "twintails",
       "pouncing_hug",
-      "innocent_sniper"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
-      "oversized white shirt",
+      "oversized white oxford shirt",
       "sleeves past hands",
       "barefoot on sofa",
-      "twintails",
+      "light brown twintails",
+      "blue ribbons",
       "jumping to hug",
       "happy smile",
-      "moonlight"
+      "moonlight",
+      "warm nightlight",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Makina Irisu greeting her beloved 'Papa' Yuji with unbridled joy inside her Mihama Academy room. Swallowed up in an oversized men's white oxford button-down shirt that reaches past her fingertips and down to her thighs, she balances barefoot on the back of the sofa. Spreading her baggy sleeves wide to leap into a tackle hug, her face lights up with pure, childlike adoration.",
-    "animaCaption": "Makina Irisu greeting her beloved 'Papa' Yuji with unbridled joy inside her Mihama Academy room. Swallowed up in an oversized men's white oxford button-down shirt that reaches past her fingertips and down to her thighs, she balances barefoot on the back of the sofa.",
+    "promptProse": "Framed from an endearing slightly low three-quarter angle inside her quiet moonlit dorm room, Makina perches barefoot along the sofa backrest in an oversized men's white oxford shirt draping past her fingertips and down to her thighs. Spreading her baggy sleeves wide to pounce into a joyful hug, her blue-ribboned light brown twintails lift with pure childlike adoration.",
+    "animaCaption": "Captured from an affectionate slightly low three-quarter angle in her moonlit dorm room warmed by a soft nightlight, barefoot Makina balances on the sofa back swallowed up in an oversized white oxford shirt with drooping sleeves, spreading her arms wide for a joyful hug.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

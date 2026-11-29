@@ -15,8 +15,7 @@ use axum::{
 use serde_json::{Value, json};
 use std::sync::Arc;
 
-pub(crate) const PART_BYTES: u64 = 128 * 1024;
-pub(crate) const MAX_PART_COUNT: u64 = 16;
+pub(crate) use crate::http_media::result::{MAX_PART_COUNT, PART_BYTES};
 pub(crate) const MAX_GALLERY_PAGE_SIZE: usize = 50;
 const READ_PRINCIPAL: &str = "muse:readonly";
 

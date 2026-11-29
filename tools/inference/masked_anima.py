@@ -14,27 +14,36 @@ import tempfile
 import time
 
 
-def save_png(image, path):
-    """Atomically save lossless PNG; retry default compression above 32 MiB."""
+def save_png(image, path, *, retain_limit=0):
+    """Atomically publish a rendered image or its previously encoded PNG."""
     started = time.perf_counter()
     output = Path(path).expanduser().resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
+    retained = None
     try:
         with tempfile.NamedTemporaryFile(dir=output.parent, suffix=".png", delete=False) as file:
             temporary = Path(file.name)
-        image.save(temporary, format="PNG", compress_level=4)
-        size = temporary.stat().st_size
-        if size > 32 * 1024 * 1024:
-            # Level 4 can be larger than the previous Pillow default. Retry that
-            # default before the host applies its unchanged output-size bound.
-            image.save(temporary, format="PNG", compress_level=6)
-            size = temporary.stat().st_size
+            if isinstance(image, bytes):
+                file.write(image)
+            else:
+                image.save(file, format="PNG", compress_level=4)
+                if file.tell() > 32 * 1024 * 1024:
+                    file.seek(0)
+                    file.truncate()
+                    image.save(file, format="PNG", compress_level=6)
+            size = file.tell()
+            if size <= retain_limit:
+                file.seek(0)
+                retained = file.read()
         os.replace(temporary, output)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
-    return dict(outputSaveSeconds=time.perf_counter() - started, outputBytes=size)
+    report = dict(outputSaveSeconds=time.perf_counter() - started, outputBytes=size)
+    if retained is not None:
+        report["retainedPng"] = retained
+    return report
 
 
 def resize_image(image, size, *, red_only=False):

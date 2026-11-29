@@ -290,6 +290,8 @@ export const useSceneStore = defineStore('scenes', () => {
   const loadCharacterProfiles = () => loadOne(metadata('characters.json'))
   const loadPresetCatalog = () => loadOne(metadata('presets.json'))
   const loadPopularCharacters = (priority?: 'high' | 'low' | 'auto') => loadOne(metadata('popular-characters.json'), priority)
+  const loadedPopularCharacter = (id: string) => metaOk.has('popular-characters.json')
+    ? popularCharacters.value.find(character => character.id === id) : undefined
   const loadCharacterDirectory = () => loadOne(directorySpec)
   const loadSceneTitles = () => loadOne(titlesSpec)
   const loadCuration = () => loadOne(metadata('curation.json'))
@@ -442,10 +444,10 @@ export const useSceneStore = defineStore('scenes', () => {
 
   return {
     scenes, curation, characters, loras, tags, presets,
-    popularCharacters, sceneBlueprints, hasBlueprintCharacter,
+    popularCharacters, sceneBlueprints, hasBlueprintCharacter, blueprintsForCharacter: blueprintCatalog.blueprintsForCharacter,
     loading, error, loaded, version, metaFailedFiles,
     archiveProfiles, drawingProfiles, loadCharacterArchive, loadCharacterProfiles, loadDrawingCatalog,
-    directoryCharacters, sceneTitles, loadCharacterDirectory, loadSceneTitles, loadCuration, loadPopularCharacters,
+    directoryCharacters, sceneTitles, loadCharacterDirectory, loadSceneTitles, loadCuration, loadPopularCharacters, loadedPopularCharacter,
     load, loadBrowserScenes, loadBlueprintCharacter, loadCharacterShell, loadLoraCatalog, loadPresetCatalog, invalidate, invalidateCatalog,
   }
 })

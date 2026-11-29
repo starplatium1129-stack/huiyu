@@ -18,8 +18,7 @@ use std::{
     sync::Mutex,
 };
 
-pub(crate) const PART_BYTES: u64 = 128 * 1024;
-pub(crate) const MAX_PART_COUNT: u64 = 16;
+pub(crate) use crate::http_media::result::{MAX_PART_COUNT, PART_BYTES};
 pub(crate) const MAX_RAW_INPUT_BYTES: usize = 20 * 1024 * 1024;
 pub(crate) const MAX_JSON_INPUT_BYTES: usize = 3 * 1024 * 1024;
 pub(crate) const MAX_JSON_BODY_BYTES: usize = 4 * 1024 * 1024 + 64 * 1024;

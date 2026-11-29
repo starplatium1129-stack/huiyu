@@ -35,11 +35,18 @@ const props = withDefaults(defineProps<{
 
 const descriptionId = ref<string>()
 const open = ref(false)
+const hasOpened = ref(false)
 // Close Reka itself so pending hover timers are cancelled without replacing the slot DOM.
 const TooltipLifecycle = defineComponent({
   setup() {
     const context = injectTooltipRootContext()
-    watch(context.open, open => { if (open) syncPortalHost(); descriptionId.value = open ? context.contentId : undefined }, { flush: 'sync' })
+    watch(context.open, visible => {
+      if (visible) {
+        hasOpened.value = true
+        syncPortalHost()
+      }
+      descriptionId.value = visible ? context.contentId : undefined
+    }, { flush: 'sync' })
     watch(() => props.content, content => { if (!content) context.onClose() })
     onDeactivated(context.onClose)
     return () => null
@@ -160,7 +167,7 @@ watch([() => props.anchor, () => Boolean(props.content)], () => { stopObserver()
     <TooltipRoot v-model:open="open" :disabled="!content" :delay-duration="delay">
       <TooltipLifecycle />
       <TooltipTrigger as-child><slot /></TooltipTrigger>
-      <TooltipPortal v-if="content" :to="portalTarget">
+      <TooltipPortal v-if="hasOpened && content" :to="portalTarget">
         <FluidTransition small panel=".studio-tooltip">
         <TooltipContent
           v-if="open" force-mount

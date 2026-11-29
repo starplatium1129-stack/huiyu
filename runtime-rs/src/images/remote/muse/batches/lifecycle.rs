@@ -237,6 +237,22 @@ pub(super) async fn read(
     let mut single_job = Value::Null;
     if hydrate {
         for item in &mut items {
+            // A short job can finish before the dispatcher copies its assigned
+            // ID into muse_items. The same owner's durable receipt already has it.
+            if item["status"] == "waiting" && item["jobId"].is_null()
+                && let (Some(request), Some(family)) = (item["requestKey"].as_str(), item["family"].as_str())
+                && let Some(receipt) = muse.images.requests.status(request, &store.owner, family).await?
+            {
+                if let Some(id) = receipt.job_id {
+                    item["jobId"] = json!(id);
+                } else if receipt.cancel_requested {
+                    item["status"] = json!("cancelled");
+                } else if let Some(error) = receipt.error.filter(|error| error.status != 429) {
+                    item["status"] = json!("failed");
+                    item["error"] = json!(error.message);
+                    item["code"] = json!(error.code);
+                }
+            }
             let (Some(id), Some(family)) = (item["jobId"].as_str(), item["family"].as_str()) else {
                 continue;
             };

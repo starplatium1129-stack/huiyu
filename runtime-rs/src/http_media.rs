@@ -1,4 +1,6 @@
 //! HTTP byte ranges and on-demand file delivery, after the caller authorizes its source.
+pub(crate) mod result;
+
 use axum::{
     body::{Body, Bytes},
     http::{Method, StatusCode},

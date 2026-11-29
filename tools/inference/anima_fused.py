@@ -12,23 +12,35 @@ import triton.language as tl
 
 
 @triton.jit
-def _rms_rope(X, W, COS, SIN, Y, sequence, xb, xh, xs, xd, yb, yh, ys, yd,
-              HEADS: tl.constexpr, D: tl.constexpr, EPS: tl.constexpr):
+def _normalized_rotation(x, weight, col, cos, sin, D: tl.constexpr, EPS: tl.constexpr, DTYPE: tl.constexpr):
+    inverse = tl.rsqrt(tl.sum(x * x, axis=0) / D + EPS)
+    # Diffusers casts the normalized value before multiplying the norm weight.
+    normalized = (x * inverse).to(DTYPE).to(tl.float32)
+    normalized = (normalized * weight).to(DTYPE).to(tl.float32)
+    other = tl.gather(normalized, (col + D // 2) % D, 0)
+    rotated = tl.where(col < D // 2, -other, other)
+    return normalized * cos + rotated * sin
+
+
+@triton.jit
+def _qk_rms_rope(Q, K, WQ, WK, COS, SIN, OQ, OK, sequence,
+                 qb, qh, qs, kb, kh, ks, ob, oh, os_, pb, ph, ps,
+                 HEADS: tl.constexpr, D: tl.constexpr, QEPS: tl.constexpr, KEPS: tl.constexpr):
     row = tl.program_id(0)
     col = tl.arange(0, D)
     batch = row // (sequence * HEADS)
     head = row % HEADS
     position = (row // HEADS) % sequence
-    x = tl.load(X + batch * xb + head * xh + position * xs + col * xd).to(tl.float32)
-    inverse = tl.rsqrt(tl.sum(x * x, axis=0) / D + EPS)
-    # Diffusers casts the normalized value before multiplying the norm weight.
-    normalized = (x * inverse).to(Y.dtype.element_ty).to(tl.float32)
-    normalized = (normalized * tl.load(W + col).to(tl.float32)).to(Y.dtype.element_ty).to(tl.float32)
-    other = tl.gather(normalized, (col + D // 2) % D, 0)
-    rotated = tl.where(col < D // 2, -other, other)
     cos = tl.load(COS + position * D + col).to(tl.float32)
     sin = tl.load(SIN + position * D + col).to(tl.float32)
-    tl.store(Y + batch * yb + head * yh + position * ys + col * yd, normalized * cos + rotated * sin)
+    q = tl.load(Q + batch * qb + head * qh + position * qs + col).to(tl.float32)
+    k = tl.load(K + batch * kb + head * kh + position * ks + col).to(tl.float32)
+    wq = tl.load(WQ + col).to(tl.float32)
+    wk = tl.load(WK + col).to(tl.float32)
+    tl.store(OQ + batch * ob + head * oh + position * os_ + col,
+             _normalized_rotation(q, wq, col, cos, sin, D, QEPS, OQ.dtype.element_ty))
+    tl.store(OK + batch * pb + head * ph + position * ps + col,
+             _normalized_rotation(k, wk, col, cos, sin, D, KEPS, OK.dtype.element_ty))
 
 
 @triton.jit
@@ -53,16 +65,17 @@ def _adaln(X, SCALE, SHIFT, Y, sequence, xb, xs, xd, yb, ys, yd, scale_stride, s
 
 # A diagnostic may reload bundled helpers in the same process. Reuse these
 # versioned registrations rather than replacing a live compiler's operators.
-if not hasattr(torch.ops.huiyu_anima, "rms_rope_v1"):
-    @torch.library.triton_op("huiyu_anima::rms_rope_v1", mutates_args={})
-    def rms_rope_op(x: torch.Tensor, weight: torch.Tensor, cos: torch.Tensor,
-                    sin: torch.Tensor, eps: float) -> torch.Tensor:
-        output = torch.empty_like(x)
-        batch, heads, sequence, dim = x.shape
-        torch.library.wrap_triton(_rms_rope)[(batch * sequence * heads,)](
-            x, weight, cos, sin, output, sequence, *x.stride(), *output.stride(), heads, dim, eps,
+if not hasattr(torch.ops.huiyu_anima, "qk_rms_rope_v1"):
+    @torch.library.triton_op("huiyu_anima::qk_rms_rope_v1", mutates_args={})
+    def qk_rms_rope_op(q: torch.Tensor, k: torch.Tensor, wq: torch.Tensor, wk: torch.Tensor,
+                       cos: torch.Tensor, sin: torch.Tensor, qeps: float, keps: float) -> tuple[torch.Tensor, torch.Tensor]:
+        oq, ok = torch.empty_like(q), torch.empty_like(k)
+        batch, heads, sequence, dim = q.shape
+        torch.library.wrap_triton(_qk_rms_rope)[(batch * sequence * heads,)](
+            q, k, wq, wk, cos, sin, oq, ok, sequence, *q.stride()[:3], *k.stride()[:3],
+            *oq.stride()[:3], *ok.stride()[:3], heads, dim, qeps, keps,
             num_warps=4, enable_fp_fusion=False)
-        return output
+        return oq, ok
 
 if not hasattr(torch.ops.huiyu_anima, "adaln_v1"):
     @torch.library.triton_op("huiyu_anima::adaln_v1", mutates_args={})
@@ -94,8 +107,8 @@ def rms_rope(query, key, norm_q, norm_k, rope):
                 or norm.weight.shape != (dim,) or norm.weight.dtype != query.dtype
                 or norm.weight.device != query.device or not norm.weight.is_contiguous()):
             return None
-    return (torch.ops.huiyu_anima.rms_rope_v1(query, norm_q.weight, cos, sin, norm_q.eps),
-            torch.ops.huiyu_anima.rms_rope_v1(key, norm_k.weight, cos, sin, norm_k.eps))
+    return torch.ops.huiyu_anima.qk_rms_rope_v1(query, key, norm_q.weight, norm_k.weight, cos, sin,
+                                                norm_q.eps, norm_k.eps)
 
 
 def bind_adaln(module):

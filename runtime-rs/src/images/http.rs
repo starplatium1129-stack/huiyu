@@ -4,6 +4,7 @@ mod submission;
 
 use super::{Result, Service, generation, remote};
 use crate::AppState;
+pub(super) use crate::http_media::result::PART_BYTES;
 use axum::{
     Extension, Json, Router,
     extract::{ConnectInfo, DefaultBodyLimit, OriginalUri, Path, Query, State},
@@ -12,7 +13,6 @@ use axum::{
     routing::{get, post},
 };
 use result::result;
-pub(super) use result_part::PART_BYTES;
 use serde_json::{Value, json};
 use std::{collections::HashMap, net::SocketAddr, sync::Arc};
 use submission::{create, upload_raw};

@@ -7,7 +7,7 @@
       <span class="pocket-action tw:ml-auto tw:flex tw:gap-s-2 tw:items-center tw:shrink-0 tw:text-accent">换一位<ArchiveIcon name="search" /></span>
     </button>
     <!-- One directory keeps search, franchise and selection when the window changes size. -->
-    <Teleport v-if="dialogHost" :to="dialogHost" :disabled="!narrow">
+    <Teleport v-if="dialogHost && directoryNeeded" :to="dialogHost" :disabled="!narrow">
       <CharacterDirectory :items="items" :selected-id="selectedId" v-model:search="search"
         :catalog="narrow" :page-size="narrow ? 18 : 24" @select="choose" @dismiss="motion.close()" />
     </Teleport>
@@ -34,6 +34,7 @@ const props = defineProps<{ items: DirectoryCharacter[]; selectedId: string }>()
 const emit = defineEmits<{ select: [id: string] }>()
 const media = window.matchMedia('(max-width: 900px)')
 const narrow = ref(media.matches)
+const directoryNeeded = ref(!media.matches)
 const selected = computed(() => props.items.find(item => item.id === props.selectedId))
 const search = defineModel<string>('search', { default: '' })
 const root = ref<HTMLElement | null>(null)
@@ -49,6 +50,7 @@ onDeactivated(stopFocus)
 onBeforeUnmount(stopFocus)
 function openDirectory() {
   if (!active || !narrow.value) return
+  directoryNeeded.value = true
   const version = ++focusVersion
   motion.open(trigger.value)
   void nextTick(() => {
@@ -85,6 +87,7 @@ async function resizeDirectory() {
   // Release native modality before moving its content back into the desktop rail.
   motion.dispose()
   const closedFocus = document.activeElement
+  if (!next) directoryNeeded.value = true
   narrow.value = next
   if (!owned) return
   // The child first awaits this patch, then changes page and awaits its rows.

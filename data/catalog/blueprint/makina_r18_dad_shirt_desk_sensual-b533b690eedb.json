@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_dad_shirt_desk_sensual",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1909,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
   "data": {
     "id": "makina_r18_dad_shirt_desk_sensual",
     "characterId": "irisu_makina",
@@ -16,7 +16,7 @@
     "mood": "纯情诱惑",
     "lighting": "透过白蕾丝窗帘的温热午后阳光",
     "timeOfDay": "午后",
-    "camera": "cowboy shot, eye level",
+    "camera": "slightly low angle, three-quarter cowboy shot",
     "outfitId": "oversized_dad_shirt",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -27,9 +27,13 @@
       "bare_legs",
       "sitting_on_desk",
       "blush",
-      "sweat",
       "collarbone",
-      "parted_lips"
+      "brown_hair",
+      "twintails",
+      "blue_ribbon",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "room",
@@ -45,12 +49,15 @@
       "hands on table",
       "heavy blush",
       "glossy lips",
-      "very long twintails",
-      "cowboy shot",
-      "soft warm sunlight"
+      "light brown twintails",
+      "blue ribbons",
+      "soft warm sunlight",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "promptProse": "Perched on the wooden desk in a borrowed, billowing white shirt, the top buttons fall open over her shoulders. Golden afternoon light washes across her flushed cheeks as she grips the desk edge and looks up breathlessly.",
-    "animaCaption": "She sits on the desk in an unbuttoned white shirt, gazing up with flushed cheeks.",
+    "promptProse": "Captured from a warm slightly low three-quarter angle beside Yuuji's sunlit wooden desk, Makina sits perched on the edge in his billowing white dress shirt with top buttons open past her collarbones and bare thighs resting freely. Soft afternoon sunlight warms her crimson blush and blue-ribboned light brown pigtails as she looks up breathlessly.",
+    "animaCaption": "Framed from an intimate slightly low three-quarter angle in sunlit afternoon lace-curtain glow, Makina perches on the wooden desk edge wearing only an unbuttoned oversized white shirt over her bare shoulders and thighs, bracing her hands behind her with flushed cheeks and glossy parted lips.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,

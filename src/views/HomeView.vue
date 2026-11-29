@@ -15,17 +15,16 @@
           </div>
         </div>
         <aside class="hero-orbit" :class="{ 'has-fallback': heroFailed && !displayedMuse }" :data-portrait-dir="museDirection" :aria-label="`${portraitName}的角色视觉`" :aria-busy="!heroFailed && !heroLoaded">
-          <img v-if="heroImage.src && !heroFailed" v-bind="heroImage" class="hero-preload"
+          <img v-if="visibleHero !== heroImage && heroImage.src && !heroFailed" v-bind="heroImage" class="hero-preload"
             alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" />
-          <Transition :name="heroImmediate ? '' : 'anime-portrait'">
+          <Transition name="anime-portrait" :css="!!displayedMuse && !heroImmediate">
             <img
-              v-if="displayedMuse && paintedHeroes[displayedMuse]"
-              :key="displayedMuse"
-              :src="paintedHeroes[displayedMuse]!.src"
-              :crossorigin="paintedHeroes[displayedMuse]!.crossorigin"
+              v-if="visibleHero.src && (displayedMuse || !heroFailed)"
+              v-bind="visibleHero"
+              :key="runtimeResourceIdentity() + (displayedMuse || homeMuse)"
               class="hero-character"
-              :class="displayedMuse"
-              :alt="displayedMuse === 'nene' ? '绫地宁宁' : '四季夏目'"
+              :class="displayedMuse || homeMuse"
+              :alt="portraitName"
               width="1920"
               height="1080"
               fetchpriority="high"
@@ -298,6 +297,13 @@ const { heroes } = useHomeHeroes(undefined, () => displayTheme.value)
 const { image: heroImage, loaded: heroLoaded, failed: heroFailed, retry: reloadHero } = useRuntimeImage(() => heroes.value[homeMuse.value].image)
 const displayedMuse = ref<'nene' | 'natsume' | null>(null)
 const paintedHeroes = reactive<Partial<Record<'nene' | 'natsume', { src: string; crossorigin?: '' | 'anonymous' | 'use-credentials' }>>>({})
+// Let the first visible image load and paint in its own node. Only a replacement
+// needs a hidden decoder while the previously painted portrait remains on screen.
+const visibleHero = computed(() => {
+  const previous = displayedMuse.value && paintedHeroes[displayedMuse.value]
+  return previous && (displayedMuse.value !== homeMuse.value || previous.src !== heroImage.value.src)
+    ? previous : heroImage.value
+})
 const preloadedHeroUrls = new Set<string>()
 const portraitName = computed(() => (displayedMuse.value || homeMuse.value) === 'nene' ? '绫地宁宁' : '四季夏目')
 function warmAlternateHero(url: string) {
@@ -306,6 +312,7 @@ function warmAlternateHero(url: string) {
   if (!resolved || preloadedHeroUrls.has(resolved)) return
   const probe = new Image()
   probe.decoding = 'async'
+  probe.setAttribute('fetchpriority', 'low')
   probe.onload = () => { preloadedHeroUrls.add(resolved) }
   probe.src = resolved
 }

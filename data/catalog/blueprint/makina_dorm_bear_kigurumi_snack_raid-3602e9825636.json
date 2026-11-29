@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_dorm_bear_kigurumi_snack_raid",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1908,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-10-24T16:47:42.715918+00:00",
+  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
   "data": {
     "id": "makina_dorm_bear_kigurumi_snack_raid",
     "characterId": "irisu_makina",
@@ -16,7 +16,7 @@
     "mood": "诙谐可爱",
     "lighting": "冰箱内部冷白光照亮脸庞与昏暗厨房对比",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, low angle",
+    "camera": "low angle, three-quarter cowboy shot",
     "outfitId": "pastel_bear_kigurumi",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -26,9 +26,10 @@
       "bear_hood",
       "snacks",
       "crouching",
-      "caught",
       "guilty_look",
-      "comic"
+      "low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "kitchen",
@@ -41,13 +42,15 @@
       "biscuit in mouth",
       "wide eyes",
       "guilty blush",
-      "looking at viewer",
-      "cowboy shot",
+      "looking up",
       "cool refrigerator light",
-      "dim room background"
+      "dim room background",
+      "low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "promptProse": "Crouched in front of the open refrigerator in her oversized pink bear onesie, she clutches an armful of puddings and sodas. The cold appliance glow catches her startled, guilty expression as she freezes mid-bite.",
-    "animaCaption": "She crouches by the glowing refrigerator clutching snacks in her bear kigurumi, caught by surprise.",
+    "promptProse": "Captured from a comedic low three-quarter angle on the dark kitchen floor before the open refrigerator, Makina crouches in her fluffy pink bear onesie cradling puddings and juices. Cold fridge light catches her wide red-violet eyes and guilty blush as she freezes mid-raid.",
+    "animaCaption": "Shot from a playful low three-quarter angle beside the glowing open dorm refrigerator at night, Makina crouches in her oversized pink bear kigurumi clutching snacks with a biscuit in her mouth, freezing with a wide-eyed guilty blush.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"

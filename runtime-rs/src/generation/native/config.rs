@@ -61,11 +61,12 @@ impl Settings {
         let worker = bundled_worker();
         let receipt = installed_runtime(&root, &worker);
         let mut models_root = root.join("models");
-        if model_count(&models_root) == 0
-            && let Some((_, document)) = &receipt
+        if let Some((_, document)) = &receipt
             && let Some(path) = document["modelRoot"].as_str().map(PathBuf::from)
+            && !path_eq(&models_root, &path)
             && within(&root, &path).is_some()
-            && model_count(&path) > 0
+            && installed_anima_models(&models_root).next().is_none()
+            && installed_anima_models(&path).next().is_some()
         {
             models_root = path;
         }
@@ -360,11 +361,11 @@ pub(crate) fn managed_anima_runtime_id() -> &'static str {
     ID.as_str()
 }
 fn path_eq(a: &Path, b: &Path) -> bool {
-    crate::file_paths::key(a)
-        .ok()
-        .zip(crate::file_paths::key(b).ok())
-        .is_some_and(|(x, y)| x == y)
-        || a == b
+    a == b
+        || crate::file_paths::key(a)
+            .ok()
+            .zip(crate::file_paths::key(b).ok())
+            .is_some_and(|(x, y)| x == y)
 }
 fn opt_path_eq(a: Option<&PathBuf>, b: Option<&PathBuf>) -> bool {
     match (a, b) {
@@ -391,23 +392,23 @@ impl Settings {
             && self.remote_port == other.remote_port
     }
     pub(crate) fn anima_model_count(&self) -> usize {
-        model_count(&self.models_root)
+        installed_anima_models(&self.models_root).count()
     }
     pub(crate) fn lora_count(&self) -> usize {
         lora_count(&self.loras_root)
     }
 }
-fn model_count(root: &Path) -> usize {
+fn installed_anima_models(root: &Path) -> impl Iterator<Item = &str> {
     crate::images::catalog()["MODELS"]
         .as_object()
         .unwrap()
         .iter()
-        .filter(|(id, model)| {
-            model["family"] == "anima"
-                && within(root, &root.join(id.as_str()))
-                    .is_some_and(|path| super::model_layout::model_issue(&path).is_none())
+        .filter_map(move |(id, model)| {
+            (model["family"] == "anima"
+                && within(root, &root.join(id))
+                    .is_some_and(|path| super::model_layout::model_issue(&path).is_none()))
+                .then_some(id.as_str())
         })
-        .count()
 }
 fn lora_count(root: &Path) -> usize {
     crate::images::catalog()["LORAS"]

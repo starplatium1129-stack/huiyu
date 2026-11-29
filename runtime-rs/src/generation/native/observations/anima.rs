@@ -17,6 +17,9 @@ pub(super) fn capture(value: &Value) -> Value {
             "timingsAreAdditive":false,"baseReused":value["baseReused"].as_bool()?,
             "existingReportSynchronization":value["existingReportSynchronization"].as_bool()?,
             "completedSteps":value["completedSteps"].as_u64()?,"timings":{}});
+        if let Some(reused) = value.get("resultReused") {
+            result["resultReused"] = json!(reused.as_bool()?);
+        }
         if let Some(execution) = value.get("execution") {
             result["execution"] = execution::anima(execution).unwrap_or_else(|| json!({"status":"unverified","reason":"invalid-anima-execution"}));
         }

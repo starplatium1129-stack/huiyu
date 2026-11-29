@@ -14,52 +14,58 @@ type Observation = (uuid::Uuid, i64);
 #[derive(Clone, Debug)]
 pub(crate) struct Projection {
     pub(crate) bytes: Bytes,
-    pub(crate) gzip: Option<Bytes>,
+    pub(crate) gzip: bool,
+    pub(crate) vary: bool,
     pub(crate) tag: String,
 }
-impl Projection {
-    fn size(&self) -> usize {
-        self.bytes.len() + self.gzip.as_ref().map_or(0, Bytes::len)
-    }
-}
 
-#[derive(Default)]
 struct Encoded {
     identities: HashMap<String, Identity>,
     observations: HashMap<String, Observation>,
-    entries: HashMap<String, Projection>,
+    entries: lru::LruCache<(String, bool), Projection>,
     bytes: usize,
+}
+impl Default for Encoded {
+    fn default() -> Self {
+        Self {
+            identities: HashMap::new(),
+            observations: HashMap::new(),
+            // File names are allowlisted. The byte budget below bounds the bodies.
+            entries: lru::LruCache::unbounded(),
+            bytes: 0,
+        }
+    }
 }
 impl Encoded {
     fn select(&mut self, name: &str, identity: &Identity, observed: Observation) {
         self.observations.insert(name.into(), observed);
         if self.identities.get(name) != Some(identity) {
-            if let Some(previous) = self.entries.remove(name) {
-                self.bytes -= previous.size();
+            for gzip in [false, true] {
+                if let Some(previous) = self.entries.pop(&(name.to_owned(), gzip)) {
+                    self.bytes -= previous.bytes.len();
+                }
             }
             self.identities.insert(name.into(), identity.clone());
         }
     }
-    fn publish(
-        &mut self,
-        identity: &Identity,
-        name: &str,
-        projection: &Projection,
-    ) {
+    fn publish(&mut self, identity: &Identity, key: (String, bool), projection: &Projection) {
         // An older request can finish encoding after a newer commit has already
         // populated the cache. It may answer its own reader, never rewind the cache.
-        if self.identities.get(name) != Some(identity) || projection.size() > MAX_BYTES {
+        let size = projection.bytes.len();
+        if self.identities.get(&key.0) != Some(identity) || size > MAX_BYTES {
             return;
         }
-        if let Some(previous) = self.entries.remove(name) {
-            self.bytes -= previous.size();
+        if let Some(previous) = self.entries.pop(&key) {
+            self.bytes -= previous.bytes.len();
         }
-        if self.bytes + projection.size() > MAX_BYTES {
-            self.entries.clear();
-            self.bytes = 0;
+        while self.bytes + size > MAX_BYTES {
+            let Some((_, oldest)) = self.entries.pop_lru() else {
+                break;
+            };
+            self.bytes -= oldest.bytes.len();
         }
-        self.bytes += projection.size();
-        self.entries.insert(name.into(), projection.clone());
+        self.bytes += size;
+        self.entries.put(key, projection.clone());
     }
 }
 
@@ -81,10 +87,16 @@ enum Read {
 }
 
 impl ProjectionCache {
-    pub(crate) fn read(&self, options: Options, name: &str) -> Result<Option<Projection>> {
+    pub(crate) fn read(
+        &self,
+        options: Options,
+        name: &str,
+        accepts_gzip: bool,
+    ) -> Result<Option<Projection>> {
         if !views::projected_file(name) {
             return Ok(None);
         }
+        let key = (name.to_owned(), accepts_gzip);
         let flight = self
             .flights
             .lock()
@@ -96,7 +108,7 @@ impl ProjectionCache {
         // reuse the reader and only cold followers wait on the encoder.
         let mut guard = flight.try_lock().ok();
         let cold_follower =
-            guard.is_none() && !self.encoded.lock().unwrap().entries.contains_key(name);
+            guard.is_none() && !self.encoded.lock().unwrap().entries.contains(&key);
         if cold_follower {
             // Release the cache lock before waiting. Recheck authority afterward.
             guard = Some(flight.lock().unwrap());
@@ -104,9 +116,9 @@ impl ProjectionCache {
         loop {
             let read = self.reader.with(options.clone(), |catalog, file, observed| {
                 {
-                    let cache = self.encoded.lock().unwrap();
+                    let mut cache = self.encoded.lock().unwrap();
                     if cache.observations.get(name) == Some(&observed)
-                        && let Some(projection) = cache.entries.get(name)
+                        && let Some(projection) = cache.entries.get(&key)
                     {
                         return Ok(Read::Hit(projection.clone()));
                     }
@@ -116,7 +128,7 @@ impl ProjectionCache {
                 {
                     let mut cache = self.encoded.lock().unwrap();
                     cache.select(name, &identity, observed);
-                    if let Some(projection) = cache.entries.get(name) {
+                    if let Some(projection) = cache.entries.get(&key) {
                         return Ok(Read::Hit(projection.clone()));
                     }
                 }
@@ -141,7 +153,8 @@ impl ProjectionCache {
             };
             // Serialize and compress after returning the connection to readers.
             let bytes = Bytes::from(serde_json::to_vec(&value)?);
-            let gzip = if bytes.len() >= 32 * 1024 {
+            let vary = bytes.len() >= 32 * 1024;
+            let packed = if accepts_gzip && vary {
                 let mut encoder =
                     flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
                 encoder.write_all(&bytes)?;
@@ -161,13 +174,14 @@ impl ProjectionCache {
             );
             let projection = Projection {
                 tag: hex::encode(Sha256::digest(stamp.as_bytes())),
-                bytes,
-                gzip,
+                gzip: packed.is_some(),
+                bytes: packed.unwrap_or(bytes),
+                vary,
             };
             self.encoded
                 .lock()
                 .unwrap()
-                .publish(&identity, name, &projection);
+                .publish(&identity, key, &projection);
             return Ok(Some(projection));
         }
     }

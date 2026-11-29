@@ -26,15 +26,40 @@ lilting.ch Anima LoRA experiments):
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import re
 import shutil
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+if __package__:
+    from .anima_training import (
+        IMAGE_SUFFIXES, KEEP_TAGS_COUNT, TAG_DROPOUT_PROBABILITY, build_v20_config,
+        check_dataset_files, check_v20_captions, concept_from, load_manifest, sha256,
+    )
+    from .natsume_sources import (
+        group_visual_variants, hamming, index_source_images, perceptual_hash, resolve_source_image,
+        source_event_key, validate_split, write_contact_sheets,
+    )
+else:
+    # File-based launches (including python -I) may lack the script directory on sys.path.
+    import sys
+    _script_dir = str(Path(__file__).resolve().parent)
+    _add_script_dir = _script_dir not in sys.path
+    if _add_script_dir:
+        sys.path.append(_script_dir)
+    try:
+        from anima_training import (
+            IMAGE_SUFFIXES, KEEP_TAGS_COUNT, TAG_DROPOUT_PROBABILITY, build_v20_config,
+            check_dataset_files, check_v20_captions, concept_from, load_manifest, sha256,
+        )
+        from natsume_sources import (
+            group_visual_variants, hamming, index_source_images, perceptual_hash, resolve_source_image,
+            source_event_key, validate_split, write_contact_sheets,
+        )
+    finally:
+        if _add_script_dir:
+            sys.path.remove(_script_dir)
 
 
 DEFAULT_HOLDOUT_GROUPS = (
@@ -45,7 +70,6 @@ DEFAULT_HOLDOUT_GROUPS = (
     "official_5018",
 )
 
-IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 SAFETY_TAGS = {"safe", "sensitive", "nsfw", "explicit"}
 SUBJECT_TAGS = {
     "1girl", "1boy", "1other", "2girls", "2boys", "multiple_girls",
@@ -96,18 +120,6 @@ LIGHTING_TAGS = {
     "glowing", "firefly",
 }
 
-KEEP_TAGS_COUNT = 4
-TAG_DROPOUT_PROBABILITY = 0.1
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def tags(caption: str) -> list[str]:
     return [value.strip().lower() for value in caption.split(",") if value.strip()]
 
@@ -116,43 +128,6 @@ def normalize_tag(tag: str) -> str:
     if tag == "shiki_natsume" or tag == "natsume_r18" or tag.startswith("natsume_"):
         return tag
     return tag.replace("_", " ")
-
-
-def perceptual_hash(path: Path) -> int:
-    with Image.open(path) as image:
-        image = ImageOps.grayscale(image).resize((8, 8), Image.Resampling.LANCZOS)
-        pixels = list(image.getdata())
-    average = sum(pixels) / len(pixels)
-    result = 0
-    for pixel in pixels:
-        result = (result << 1) | int(pixel >= average)
-    return result
-
-
-def hamming(left: int, right: int) -> int:
-    return (left ^ right).bit_count()
-
-
-def source_event_key(source: str) -> str:
-    stem = Path(source).stem.lower()
-    stem = re.sub(r"_face$", "", stem)
-    match = re.search(r"(?:^|_)(50(?:0|1)\d)(?:_|$)", stem)
-    if match:
-        return f"official_{match.group(1)}"
-    match = re.search(r"v12_cg[_-]?(\d+)", stem)
-    if match:
-        return f"cg_v12_{int(match.group(1)):02d}"
-    match = re.search(r"v12_stand[_-]?(\d+)", stem)
-    if match:
-        return f"stand_v12_{int(match.group(1)):02d}"
-    if stem.startswith("screenshot_"):
-        return "curated_" + stem.removeprefix("screenshot_")
-    if stem.startswith("base_screenshot_"):
-        return "qipao_addon_" + stem.removeprefix("base_screenshot_")
-    match = re.search(r"(?:^|_)ev\d+_entry_\d+_([0-9a-z]+)", stem)
-    if match:
-        return f"official_{match.group(1)}"
-    return "source_" + re.sub(r"[^a-z0-9]+", "_", stem).strip("_")
 
 
 def safety_tag(entry: dict[str, Any], original: list[str]) -> str:
@@ -199,34 +174,16 @@ def anima_caption(entry: dict[str, Any]) -> str:
     return ", ".join(normalized)
 
 
-def load_manifest(path: Path) -> dict[str, Any]:
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict) or not isinstance(payload.get("entries"), list):
-        raise RuntimeError(f"invalid source manifest: {path}")
-    return payload
-
-
 def derive_entries(source_manifest: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     source = load_manifest(source_manifest)
     source_root = source_manifest.parent
-    hash_index: dict[str, Path] = {}
-    for candidate in source_root.rglob("*"):
-        if candidate.is_file() and candidate.suffix.lower() in IMAGE_SUFFIXES:
-            hash_index.setdefault(sha256(candidate), candidate)
+    hash_index = index_source_images(source_root)
     entries: list[dict[str, Any]] = []
     for raw in source["entries"]:
         image = source_root / str(raw["file"])
         expected_hash = str(raw.get("export_sha256", raw.get("sha256", "")))
         declared_source = Path(str(raw.get("source", "")))
-        if not image.is_file() and declared_source.is_file() and sha256(declared_source) == expected_hash:
-            image = declared_source
-        if image.suffix.lower() not in IMAGE_SUFFIXES or not image.is_file():
-            image = hash_index.get(expected_hash, image)
-        if image.suffix.lower() not in IMAGE_SUFFIXES or not image.is_file():
-            raise RuntimeError(f"missing source image and hash match: {source_root / str(raw['file'])}")
-        actual_hash = sha256(image)
-        if actual_hash != expected_hash:
-            raise RuntimeError(f"source hash mismatch: {image}")
+        image, actual_hash = resolve_source_image(image, declared_source, expected_hash, hash_index)
         source_key = source_event_key(str(raw.get("source", raw["file"])))
         entries.append({
             "id": raw["id"],
@@ -243,90 +200,16 @@ def derive_entries(source_manifest: Path) -> tuple[list[dict[str, Any]], dict[st
             "visual_group": source_key,
         })
 
-    # Exact bytes and very-close perceptual variants must share a group even
-    # when a later curation pass used a different source stem.
-    parent = {entry["visual_group"]: entry["visual_group"] for entry in entries}
-
-    def find(value: str) -> str:
-        while parent[value] != value:
-            parent[value] = parent[parent[value]]
-            value = parent[value]
-        return value
-
-    def union(left: str, right: str) -> None:
-        left_root, right_root = find(left), find(right)
-        if left_root != right_root:
-            parent[right_root] = left_root
-
-    for index, left in enumerate(entries):
-        for right in entries[index + 1:]:
-            same_bytes = left["sha256"] == right["sha256"]
-            close_pixels = hamming(int(left["perceptual_hash"], 16), int(right["perceptual_hash"], 16)) <= 2
-            if same_bytes or close_pixels:
-                union(left["visual_group"], right["visual_group"])
-    for entry in entries:
-        entry["visual_group"] = find(entry["visual_group"])
-
-    aliases: dict[str, str] = {}
-    for entry in entries:
-        group = entry["visual_group"]
-        aliases.setdefault(group, group)
-    # Keep the human-readable event key stable because it is the audit and
-    # holdout contract, not an opaque random assignment.
-    group_map = {group: group for group in sorted(aliases)}
-    for entry in entries:
-        entry["visual_group"] = group_map[entry["visual_group"]]
+    group_map = group_visual_variants(entries)
     return entries, {
         "source_manifest_sha256": sha256(source_manifest),
         "group_map": group_map,
     }
 
 
-def validate_split(entries: list[dict[str, Any]], holdout: set[str]) -> None:
-    groups = {entry["visual_group"] for entry in entries}
-    unknown = sorted(holdout - groups)
-    if unknown:
-        raise RuntimeError(f"unknown holdout groups: {unknown}")
-    train_groups = groups - holdout
-    if len(train_groups) < 20:
-        raise RuntimeError(f"training split has only {len(train_groups)} independent visual groups")
-    controls_by_partition: dict[str, set[str]] = {"train": set(), "validation": set()}
-    for entry in entries:
-        partition = "validation" if entry["visual_group"] in holdout else "train"
-        controls_by_partition[partition].update(entry["controls"])
-    unsupported = sorted(value for value in controls_by_partition["validation"] if value not in controls_by_partition["train"])
-    if unsupported:
-        raise RuntimeError(f"validation controls absent from training: {unsupported}")
-
-
 def output_partition(entry: dict[str, Any], holdout: set[str]) -> str:
     validation = entry["visual_group"] in holdout
     return "validation" if validation else "train"
-
-
-def write_contact_sheets(entries: list[dict[str, Any]], evidence_root: Path) -> None:
-    evidence_root.mkdir(parents=True, exist_ok=True)
-    groups = sorted({entry["visual_group"] for entry in entries})
-    font = ImageFont.load_default()
-    for sheet_index in range(0, len(entries), 9):
-        batch = entries[sheet_index:sheet_index + 9]
-        sheet = Image.new("RGB", (1800, 1350), (22, 20, 27))
-        draw = ImageDraw.Draw(sheet)
-        for cell, entry in enumerate(batch):
-            row, column = divmod(cell, 3)
-            with Image.open(entry["source_file"]) as image:
-                preview = ImageOps.contain(image.convert("RGB"), (560, 390))
-            x = column * 600 + (560 - preview.width) // 2 + 20
-            y = row * 450 + 20
-            sheet.paste(preview, (x, y))
-            label = f"{entry['id']} | {entry['visual_group']} | {'r18' if entry['r18'] else 'safe'}"
-            draw.text((column * 600 + 20, row * 450 + 415), label, fill=(240, 235, 245), font=font)
-        sheet.save(evidence_root / f"contact-sheet-{sheet_index // 9 + 1:02d}.jpg", quality=94)
-    (evidence_root / "group-index.json").write_text(
-        json.dumps({"groups": groups, "entries": entries}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
 
 
 def build_dataset(source_manifest: Path, output: Path, evidence_root: Path, holdout: set[str]) -> dict[str, Any]:
@@ -419,171 +302,30 @@ def build_dataset(source_manifest: Path, output: Path, evidence_root: Path, hold
     return manifest
 
 
-def concept_from(template: dict[str, Any], name: str, path: Path, concept_type: str, seed: int) -> dict[str, Any]:
-    concept = json.loads(json.dumps(template))
-    concept["name"] = name
-    concept["path"] = str(path)
-    concept["seed"] = seed
-    concept["enabled"] = True
-    concept["type"] = concept_type
-    concept["include_subdirectories"] = False
-    concept["image_variations"] = 1
-    concept["text_variations"] = 1
-    concept["balancing"] = 1
-    concept["loss_weight"] = 1
-    image = concept["image"]
-    for key in (
-        "enable_crop_jitter",
-        "enable_random_flip",
-        "enable_fixed_flip",
-        "enable_random_rotate",
-        "enable_fixed_rotate",
-        "enable_random_brightness",
-        "enable_fixed_brightness",
-        "enable_random_contrast",
-        "enable_fixed_contrast",
-        "enable_random_saturation",
-        "enable_fixed_saturation",
-        "enable_random_hue",
-        "enable_fixed_hue",
-    ):
-        image[key] = False
-    text = concept["text"]
-    text["enable_tag_shuffling"] = True
-    text["tag_delimiter"] = ","
-    text["keep_tags_count"] = KEEP_TAGS_COUNT
-    text["tag_dropout_enable"] = True
-    text["tag_dropout_mode"] = "RANDOM"
-    text["tag_dropout_probability"] = TAG_DROPOUT_PROBABILITY
-    text["tag_dropout_special_tags_mode"] = "NONE"
-    text["tag_dropout_special_tags"] = ""
-    return concept
-
-
 def build_config(base_config: Path, dataset: Path, destination: Path) -> dict[str, Any]:
-    config = json.loads(base_config.read_text(encoding="utf-8-sig"))
-    template = config["concepts"][0]
-    run_name = "shiki_natsume_v20_anima_scientific_unified"
-    ai_root = base_config.parents[2]
-    one_trainer = base_config.parents[1]
-
-    config["workspace_dir"] = str(one_trainer / "workspace" / run_name)
-    config["cache_dir"] = str(one_trainer / "workspace-cache" / run_name)
-    config["output_model_destination"] = str(one_trainer / "output" / f"{run_name}.safetensors")
-    config["include_train_config"] = "ALL"
-    config["validation"] = True
-    config["validate_after"] = 2
-    config["validate_after_unit"] = "EPOCH"
-    config["base_model_name"] = str(one_trainer / "models" / "anima-base-v1.0-diffusers")
-    config["output_dtype"] = "BFLOAT_16"
-    config["clear_cache_before_training"] = True
-    config["learning_rate_scheduler"] = "CONSTANT"
-    config["learning_rate"] = 0.0001
-    config["learning_rate_warmup_steps"] = 100
-    config["epochs"] = 24
-    config["batch_size"] = 1
-    config["gradient_accumulation_steps"] = 1
-    config["resolution"] = "1024"
-    config["train_dtype"] = "BFLOAT_16"
-    config["fallback_train_dtype"] = "BFLOAT_16"
-    config["timestep_distribution"] = "LOGIT_NORMAL"
-    config["loss_weight_fn"] = "CONSTANT"
-    config["timestep_shift"] = 1
-    config["dynamic_timestep_shifting"] = False
-    config["layer_filter"] = "attn1,attn2,ff"
-    config["layer_filter_preset"] = "attn-mlp"
-    config["dropout_probability"] = 0
-    config["lora_rank"] = 32
-    config["lora_alpha"] = 32
-    config["lora_weight_dtype"] = "FLOAT_32"
-    config["transformer"]["train"] = True
-    config["transformer"]["learning_rate"] = 0.0001
-    config["text_encoder"]["train"] = False
-    config["text_encoder"]["learning_rate"] = 0
-    config["vae"]["train"] = False
-    config["optimizer"]["optimizer"] = "ADAMW"
-    config["optimizer"]["beta1"] = 0.9
-    config["optimizer"]["beta2"] = 0.99
-    config["optimizer"]["eps"] = 1e-8
-    config["optimizer"]["weight_decay"] = 0.01
-    config["optimizer"]["stochastic_rounding"] = True
-    config["concepts"] = [
-        concept_from(template, "natsume_v20_train", dataset / "train", "STANDARD", 2026081401),
-        concept_from(
-            template,
-            "natsume_v20_validation",
-            dataset / "validation",
-            "VALIDATION",
-            2026081402,
-        ),
-    ]
-
     positive_prefix = "masterpiece, best quality, score_7"
-    negative = "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration"
     sample_prompts = (
         f"{positive_prefix}, safe, 1girl, shiki_natsume, very_long_black_hair, golden_yellow_eyes, two_red_hairclips, mole_under_eye, no_hair_ribbon, portrait, upper body, looking at viewer, simple background",
         f"{positive_prefix}, safe, 1girl, shiki_natsume, natsume_cafe_uniform, very_long_black_hair, golden_yellow_eyes, full body, standing, cafe",
         f"{positive_prefix}, safe, 1girl, shiki_natsume, natsume_official_qipao, very_long_black_hair, golden_yellow_eyes, full body, standing, lantern light",
         f"{positive_prefix}, nsfw, natsume_r18, 1girl, shiki_natsume, very_long_black_hair, golden_yellow_eyes, solo, full body, simple background",
     )
-    for sample, prompt in zip(config["samples"], sample_prompts):
-        sample["prompt"] = prompt
-        sample["negative_prompt"] = negative
-        sample["height"] = 1024
-        sample["width"] = 1024
-        sample["diffusion_steps"] = 30
-        sample["cfg_scale"] = 3
-    config["sample_after"] = 4
-    config["sample_after_unit"] = "EPOCH"
-    config["backup_after"] = 8
-    config["backup_after_unit"] = "EPOCH"
-    config["save_every"] = 4
-    config["save_every_unit"] = "EPOCH"
-    config["save_filename_prefix"] = run_name
-
-    config["scientific_protocol"] = {
-        "base_model": "circlestone-labs/Anima Base v1.0",
-        "community_starting_point": {
-            "rank": 32,
-            "learning_rate": 0.0001,
-            "epochs": 24,
-            "train_llm_adapter": False,
-            "rationale": (
-                "Anima character LoRA: ~1000-1500 steps at 1e-4 (civitai "
-                "31972; HF Anima #106/#119). 2e-5 was too low: only "
-                "background lighting was learned, identity underfit."
-            ),
-        },
-        "dataset_manifest": str(dataset / "experiment-manifest.json"),
-        "dataset_manifest_sha256": sha256(dataset / "experiment-manifest.json"),
-        "trainer": "OneTrainer Anima LoRA; text encoder and Anima text conditioner frozen by AnimaLoRASetup",
-        "selection": "Choose a checkpoint from held-out validation plus the preregistered image matrix; never select final epoch by default.",
-        "production_guard": "Do not overwrite L_NAT_V20_ANIMA (shiki_natsume_v20_anima_scientific_e12) before the new candidate passes all gates.",
-        "ai_root": str(ai_root),
-    }
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    return config
+    return build_v20_config(
+        base_config, dataset, destination,
+        run_name="shiki_natsume_v20_anima_scientific_unified",
+        concept_prefix="natsume_v20",
+        train_seed=2026081401,
+        validation_seed=2026081402,
+        sample_prompts=sample_prompts,
+        production_guard="Do not overwrite L_NAT_V20_ANIMA (shiki_natsume_v20_anima_scientific_e12) before the new candidate passes all gates.",
+    )
 
 
 def check(dataset: Path, config_path: Path) -> dict[str, Any]:
     manifest_path = dataset / "experiment-manifest.json"
     manifest = load_manifest(manifest_path)
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    errors: list[str] = []
-
-    partitions: dict[str, set[str]] = defaultdict(set)
-    for entry in manifest["entries"]:
-        image = dataset / entry["file"]
-        caption = image.with_suffix(".txt")
-        if not image.is_file() or sha256(image) != entry["sha256"]:
-            errors.append(f"invalid image: {image}")
-        if not caption.is_file() or caption.read_text(encoding="utf-8").strip() != entry["caption"]:
-            errors.append(f"invalid caption: {caption}")
-        partitions[entry["dedupe_group"]].add(entry["partition"])
-    for group, values in partitions.items():
-        if len(values) != 1:
-            errors.append(f"group leakage: {group} -> {sorted(values)}")
+    errors = check_dataset_files(dataset, manifest["entries"], partition_prefix_only=False)
 
     if config.get("learning_rate") != 0.0001 or config.get("lora_rank") != 32 or config.get("lora_alpha") != 32:
         errors.append("config does not use the community rank32 / 1e-4 starting point")
@@ -592,22 +334,7 @@ def check(dataset: Path, config_path: Path) -> dict[str, Any]:
     if config.get("output_model_destination", "").endswith("shiki_natsume_v20_anima_scientific_e12.safetensors"):
         errors.append("config would overwrite the production v20 LoRA")
 
-    for concept in config.get("concepts", []):
-        text = concept.get("text", {})
-        if text.get("enable_tag_shuffling") is not True:
-            errors.append(f"concept {concept.get('name')}: tag shuffling must be enabled")
-        if text.get("tag_dropout_enable") is not True:
-            errors.append(f"concept {concept.get('name')}: tag dropout must be enabled")
-        if text.get("keep_tags_count", 0) < KEEP_TAGS_COUNT:
-            errors.append(
-                f"concept {concept.get('name')}: keep_tags_count must be >= {KEEP_TAGS_COUNT}"
-            )
-
-    for entry in manifest["entries"]:
-        caption_tags = {tag.strip() for tag in str(entry["caption"]).lower().split(",")}
-        leaked = sorted(tag for tag in IDENTITY_TAGS if tag in caption_tags)
-        if leaked:
-            errors.append(f"identity tags leaked into caption of {entry['id']}: {leaked}")
+    errors.extend(check_v20_captions(config, manifest["entries"], IDENTITY_TAGS))
 
     return {
         "ok": not errors,

@@ -7,7 +7,7 @@ use axum::{
     Extension,
     body::Bytes,
     extract::{ConnectInfo, OriginalUri, Path, Query, State},
-    http::{HeaderMap, HeaderValue, Method, header},
+    http::{HeaderMap, Method, header},
     response::{IntoResponse, Response},
 };
 use std::{collections::HashMap, net::SocketAddr, sync::Arc};
@@ -28,7 +28,7 @@ pub(super) async fn result(
     headers: HeaderMap,
     method: Method,
 ) -> Response {
-    use crate::http_media::{self, Source};
+    use crate::http_media::{Source, result as result_media};
     let result = async {
         state.host.check_running()?;
         let owner = generation::request_owner(&headers, peer, &query);
@@ -112,39 +112,16 @@ pub(super) async fn result(
             return result_part::serve(source, length, digest, part, query.get("count"), &method)
                 .await;
         }
-        let range = headers
-            .get(header::RANGE)
-            .filter(|_| {
-                method == Method::GET
-                    && headers.get(header::IF_RANGE).is_none_or(|value| {
-                        etag.as_deref()
-                            .is_some_and(|etag| value.as_bytes() == etag.as_bytes())
-                    })
-            })
-            .map(|value| value.to_str().unwrap_or(""));
-        let mut response = match http_media::range(range, length) {
-            Ok(range) => {
-                http_media::stream(&method, range, source, http.service.shutdown.clone()).await?
-            }
-            Err(response) => response,
-        };
-        let headers = response.headers_mut();
-        headers.insert(
-            header::CACHE_CONTROL,
-            HeaderValue::from_static("private, no-store, no-transform"),
-        );
-        headers.insert(header::ACCEPT_RANGES, HeaderValue::from_static("bytes"));
-        headers.insert(
-            header::X_CONTENT_TYPE_OPTIONS,
-            HeaderValue::from_static("nosniff"),
-        );
-        if let Ok(mime) = HeaderValue::from_str(&mime) {
-            headers.insert(header::CONTENT_TYPE, mime);
-        }
-        if let Some(etag) = etag.and_then(|value| HeaderValue::from_str(&value).ok()) {
-            headers.insert(header::ETAG, etag);
-        }
-        Ok::<_, ApiError>(response)
+        result_media::stream(
+            &method,
+            &headers,
+            length,
+            &mime,
+            etag.as_deref(),
+            source,
+            http.service.shutdown.clone(),
+        )
+        .await
     }
     .await;
     match result {

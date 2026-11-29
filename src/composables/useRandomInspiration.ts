@@ -66,7 +66,12 @@ export function useRandomInspiration(mossNegative: () => string | undefined) {
   watch([includeArtists, () => pb.dataReady], clearCandidates, { flush: 'sync' })
   const activeNegative = () => mossNegative() ?? pb.sdParams.negativeCustom
   watch([activeNegative, () => pb.visualDescription], clearCandidates, { flush: 'sync' })
-  watch([() => pb.tags, () => pb.scenes, () => pb.sceneBlueprints, () => pb.loraMeta, () => pb.popularCharacters], clearCandidates, { deep: true, flush: 'sync' })
+  // Editors publish new catalog snapshots. Only subscribe to them while a preview exists.
+  watch(() => candidates.value.length
+    ? [pb.tags, pb.scenes, pb.sceneBlueprints, pb.loraMeta, pb.popularCharacters]
+    : null, (current, previous) => {
+    if (current && previous && current.some((rows, i) => rows !== previous[i])) clearCandidates()
+  }, { flush: 'sync' })
 
   watch(contextKey, () => {
     lastSnapshot.value = null

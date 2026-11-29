@@ -89,12 +89,10 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
             }
             // Reuse encoded bytes while this projection's dependencies are unchanged.
             projections
-                .read(crate::catalog::Options::from_config(&config), &selected)
+                .read(crate::catalog::Options::from_config(&config), &selected, accepts_gzip)
                 .map(|value| {
                     value.map(|projection| {
-                        let vary = projection.gzip.is_some();
-                        let gzip = accepts_gzip && vary;
-                        let bytes = if gzip { projection.gzip.unwrap() } else { projection.bytes };
+                        let bytes = projection.bytes;
                         let length = bytes.len();
                         let mut response = (
                             [
@@ -104,8 +102,8 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
                             bytes,
                         )
                             .into_response();
-                        if vary { response.headers_mut().append("vary", HeaderValue::from_static("Accept-Encoding")); }
-                        if gzip { response.headers_mut().insert("content-encoding", HeaderValue::from_static("gzip")); }
+                        if projection.vary { response.headers_mut().append("vary", HeaderValue::from_static("Accept-Encoding")); }
+                        if projection.gzip { response.headers_mut().insert("content-encoding", HeaderValue::from_static("gzip")); }
                         if head {
                             *response.body_mut() = Body::empty();
                             response

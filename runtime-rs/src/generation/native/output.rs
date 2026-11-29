@@ -29,6 +29,10 @@ pub(super) fn anima_request(
     mask: Option<PathBuf>,
     sketch: Option<PathBuf>,
 ) -> Value {
+    use sha2::{Digest, Sha256};
+    // Worker IDs are opaque to older workers. Only the authenticated host can
+    // bind a resident image cache to an owner, without sending a credential.
+    let worker_id = format!("anima1.{}.{}", hex::encode(Sha256::digest(job.owner.as_bytes())), job.id);
     let mut input = json!({"negativePrompt":plan.input["negative"]});
     for key in [
         "prompt",
@@ -74,7 +78,7 @@ pub(super) fn anima_request(
     if mask.is_some() {
         input["growMaskBy"] = plan.input["growMaskBy"].clone();
     }
-    let mut request = json!({"id":job.id,"op":"generate","modelDir":plan.model_dir,"maskModelDir":plan.mask_model_dir,"upscaleModelPath":plan.upscale_model_path,"outputPath":output,"input":null,"inputImagePath":image,"maskImagePath":mask,"loras":plan.loras});
+    let mut request = json!({"id":worker_id,"op":"generate","modelDir":plan.model_dir,"maskModelDir":plan.mask_model_dir,"upscaleModelPath":plan.upscale_model_path,"outputPath":output,"input":null,"inputImagePath":image,"maskImagePath":mask,"loras":plan.loras});
     request["input"] = input;
     if let Some(path) = sketch {
         request["sketchImagePath"] = json!(path);

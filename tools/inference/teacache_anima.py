@@ -169,9 +169,15 @@ class TeaCacheController:
         compatible = (lane is not None and lane["shape"] == run["shape"] and step == lane["step"] + 1
                       and math.isfinite(timestep) and timestep < lane["timestep"])
         equal = same_inputs(run["conditioning"], run["padding"], lane) if compatible else False
-        norm_input = hidden + extra if extra is not None else hidden
-        proxy = self._blocks[0].norm1(norm_input, embedded, temb)[0]
-        safe = torch.isfinite(proxy).all() & torch.isfinite(hidden).all()
+        shared = run["step_proxy"]
+        if shared is not None and "proxy" in shared:
+            proxy, safe = shared["proxy"]
+        else:
+            norm_input = hidden + extra if extra is not None else hidden
+            proxy = self._blocks[0].norm1(norm_input, embedded, temb)[0]
+            safe = torch.isfinite(proxy).all() & torch.isfinite(hidden).all()
+            if shared is not None:
+                shared["proxy"] = proxy, safe
         pending = self._pending_residuals.pop(branch, None)
         change = local_change = None
         observations = [safe.float()]
@@ -186,9 +192,14 @@ class TeaCacheController:
             change_index = len(observations)
             if self.local_guard:
                 observations.extend(self.local_tools.relative_changes(proxy, lane["proxy"]).unbind())
+            elif shared is not None and shared.get("previous") is lane["proxy"]:
+                observations.append(shared["change"])
             else:
                 metric = builtin_change if self.builtin else _relative_l1_tensor
-                observations.append(metric(proxy, lane["proxy"]))
+                change_tensor = metric(proxy, lane["proxy"])
+                observations.append(change_tensor)
+                if shared is not None:
+                    shared.update(previous=lane["proxy"], change=change_tensor)
         # Transfer conditions, prior residual finiteness and the current proxy
         # together. No residual scalar needs to block the previous branch.
         values = torch.stack(observations).cpu().tolist()
@@ -292,7 +303,7 @@ class TeaCacheController:
             return result
         return forward
 
-    def call(self, model, *, branch, step, total, timestep_value, **kwargs):
+    def call(self, model, *, branch, step, total, timestep_value, step_proxy=None, **kwargs):
         """Run stock prep/head; reuse a finite residual when the proxy permits."""
         import torch
         if torch.is_grad_enabled() or getattr(model, "gradient_checkpointing", False):
@@ -305,7 +316,7 @@ class TeaCacheController:
         shape = (tuple(hidden.shape), str(hidden.dtype), str(hidden.device), total)
         run = dict(branch=branch, step=step, total=total, timestep=float(timestep_value), shape=shape,
                    conditioning=kwargs["encoder_hidden_states"], padding=kwargs["padding_mask"],
-                   skip=False, visited=0)
+                   step_proxy=step_proxy, skip=False, visited=0)
         self._active = run
         try:
             result = model(**kwargs)
@@ -322,6 +333,7 @@ class TeaCacheController:
 def apply_blocks(blocks, controller):
     """Install one denoiser on both stock branches, retaining masked after-step logic."""
     import torch
+    from diffusers import ClassifierFreeGuidance, CosmosTransformer3DModel
     from diffusers.modular_pipelines.anima.denoise import AnimaLoopDenoiser
     from diffusers.modular_pipelines.modular_pipeline_utils import InputParam
 
@@ -339,6 +351,15 @@ def apply_blocks(blocks, controller):
                 # schedule. Copy once per run instead of synchronizing every step.
                 self._timestep_values = block.timesteps.detach().cpu().tolist()
             timestep_value = self._timestep_values[i]
+            model = components.transformer
+            # Stock CFG changes only encoder_hidden_states. Cosmos first uses it
+            # after norm1, so both lanes have the same proxy for this step.
+            # Each lane still checks its own conditioning, residual and skip budget.
+            share_proxy = (controller.builtin and len(batches) == 2 and type(components.guider) is ClassifierFreeGuidance
+                           and type(model) is CosmosTransformer3DModel and not model.training
+                           and not getattr(model, "peft_config", None)
+                           and self._guider_input_fields.keys() == {"encoder_hidden_states"})
+            step_proxy = {} if share_proxy else None
             # The fixed ClassifierFreeGuidance returns stable separate lanes. Include
             # batch count so a changed guidance layout cannot reuse another branch.
             for lane, batch in enumerate(batches):
@@ -347,6 +368,7 @@ def apply_blocks(blocks, controller):
                     condition = {key: getattr(batch, key).to(block.dtype) for key in self._guider_input_fields}
                     batch.noise_pred = controller.call(components.transformer,
                         branch=f"cfg:{len(batches)}:{lane}", step=i, total=len(block.timesteps), timestep_value=timestep_value,
+                        step_proxy=step_proxy,
                         hidden_states=block.latent_model_input, timestep=block.timestep,
                         padding_mask=block.padding_mask, return_dict=False, **condition)[0]
                 finally:

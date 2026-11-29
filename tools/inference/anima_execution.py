@@ -133,7 +133,7 @@ class Execution:
         self.phase_started = now
 
     @contextmanager
-    def track(self, pipeline, stage, check):
+    def track(self, pipeline, stage, check, *, packed_qkv=False):
         self.task += 1
         self.active, self.check = True, check
         self.rope_hits = self.rope_misses = self.rope_bytes = 0
@@ -150,15 +150,25 @@ class Execution:
             headroom = placement["weightBudgetBytes"] - transformer["weightBytes"]
             self.cross_attention_budget = max(0, min(MAX_CROSS_ATTENTION_BYTES, headroom))
         handles = []
+        projections = []
         def enter(name):
             if self.phase_name != name:
                 stage(name)
         try:
+            if (packed_qkv and transformer["mode"] == "resident" and self.kernel_backend == "triton-cosmos-v1"
+                    and not pipeline.transformer.training and not getattr(pipeline.transformer, "peft_config", None)):
+                for block in pipeline.transformer.transformer_blocks:
+                    processor = block.attn1.processor
+                    if hasattr(processor, "bind_packed_qkv"):
+                        projections.append(processor)
+                        processor.bind_packed_qkv(block.attn1)
             for component, name in ((pipeline.text_encoder, "encoding"), (pipeline.text_conditioner, "encoding"),
                                     (pipeline.transformer, "sampling")):
                 handles.append(component.register_forward_pre_hook(lambda *_args, name=name: enter(name)))
             yield
         finally:
+            for processor in projections:
+                processor.qkv_weight = None
             self.phase(None)
             for handle in handles:
                 handle.remove()

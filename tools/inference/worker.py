@@ -261,24 +261,35 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
                 raise WorkerError("NONFINITE_INFERENCE", "Denoising left the finite calibration scope; no result is published")
             tea.clear()  # Retain observations, release GPU residuals before VAE.
     capture = tea_report is not None and (collect_teacache or measure_teacache or teacache_profile is not None)
+    png_key = (resident.png_key(job, data) if control is not None and resident is not None and cache_text and cache_mask
+               and not (collect_teacache or measure_teacache or teacache_profile is not None) else None)
+    cached_png = resident.pngs.get(png_key) if png_key is not None else None
     execution = pipeline.transformer._huiyu_execution
     started = time.perf_counter()
     try:
         qk_scope = load_mask_tools("anima_acceleration").rocm_qk_scope(
             pipeline.transformer, device, load_mask_tools,
             calibrated=collect_teacache or measure_teacache or teacache_profile is not None or bool(job.get("teaCacheProfilePath")))
-        with qk_scope as qk_kernel, execution.track(pipeline, stage, control.check if control is not None else lambda: None):
-            stage("encoding")
-            result, step, refinement = composition.run(pipeline, data,
-                image=image, mask=mask if mask_tools is not None else None, mask_tools=mask_tools,
-                sampling=sampling, postprocess=load_mask_tools("anima_postprocess"),
-                upscale=upscale if job.get("upscaleModelPath") else None,
-                prepare_second_blocks=prepare_second,
-                before_decode=before_decode, check=control.check if control is not None else None,
-                vae_tools=load_mask_tools("anima_vae"), tiling=load_mask_tools("anima_tiling"),
-                observe_schedule=(lambda phase, scheduler, count: load_mask_tools("resident_benchmark").capture_schedule(scheduler, count)) if capture and data.get("hiresFix") else None,
-                progress=control.progress if control is not None else lambda step, total, **extra: emit(
-                    stream, job["id"], "progress", step=step, total=total, **extra))
+        packed_qkv = (cached_png is None and not composition.active and not capture and not job.get("teaCacheProfilePath"))
+        with qk_scope as qk_kernel, execution.track(pipeline, stage, control.check if control is not None else lambda: None,
+                                                    packed_qkv=packed_qkv):
+            if cached_png is not None:
+                control.check()
+                resident.pngs.move_to_end(png_key)
+                result, step = cached_png, 0
+                refinement = dict(compositeWallSeconds=0.0, postprocessWallSeconds=0.0, vaeOperations=[])
+            else:
+                stage("encoding")
+                result, step, refinement = composition.run(pipeline, data,
+                    image=image, mask=mask if mask_tools is not None else None, mask_tools=mask_tools,
+                    sampling=sampling, postprocess=load_mask_tools("anima_postprocess"),
+                    upscale=upscale if job.get("upscaleModelPath") else None,
+                    prepare_second_blocks=prepare_second,
+                    before_decode=before_decode, check=control.check if control is not None else None,
+                    vae_tools=load_mask_tools("anima_vae"), tiling=load_mask_tools("anima_tiling"),
+                    observe_schedule=(lambda phase, scheduler, count: load_mask_tools("resident_benchmark").capture_schedule(scheduler, count)) if capture and data.get("hiresFix") else None,
+                    progress=control.progress if control is not None else lambda step, total, **extra: emit(
+                        stream, job["id"], "progress", step=step, total=total, **extra))
         if tea is not None:
             tea.finish()
     finally:
@@ -299,13 +310,21 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
     metrics.refinement = {key: refinement[key] for key in ("vaeOperations", "rcasExecutionRevision") if key in refinement}
     metrics.refinement["upscale"] = getattr(pipeline, "_huiyu_upscale_report", None)
     stage("saving")
-    output_report = load_mask_tools().save_png(result, job["outputPath"])
+    retain_limit = resident.png_limit if png_key is not None and cached_png is None else 0
+    output_report = load_mask_tools().save_png(result, job["outputPath"], retain_limit=retain_limit)
+    retained = output_report.pop("retainedPng", None)
+    if control is not None:
+        control.check()
+    if retained is not None:
+        resident.remember_png(png_key, retained)
     if tea_report is not None:
         tea_report.update(output_report)
         tea_report["refinement"] = refinement
-    emit(stream, job["id"], "result", outputPath=job["outputPath"], modelReused=reused,
-         nativeRuntime=metrics.result(output_report, reused, resident, cache_text, cache_mask, tea, tea_report, step,
-             memory_policy=pipeline._huiyu_memory.policy, component_reuse=getattr(pipeline, "_huiyu_component_reuse", ())),
+    observation = metrics.result(output_report, reused, resident, cache_text, cache_mask, tea, tea_report, step,
+        memory_policy=pipeline._huiyu_memory.policy, component_reuse=getattr(pipeline, "_huiyu_component_reuse", ()))
+    if png_key is not None:
+        observation["resultReused"] = cached_png is not None
+    emit(stream, job["id"], "result", outputPath=job["outputPath"], modelReused=reused, nativeRuntime=observation,
          **({"textCache": resident.text_cache.stats()} if resident is not None and cache_text else {}),
          **({"teaCache": dict(tea.stats)} if tea is not None else {}))
     return tea_report

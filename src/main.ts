@@ -40,9 +40,15 @@ let stopFontLoad = () => {}
 let stopFontPreference = () => {}
 void (async () => {
   const role = getDesktopWindowRole()
-  const windowsDesktop = isDesktopHost() && /^Win/.test(navigator.platform)
+  const desktopHost = isDesktopHost()
+  const windowsDesktop = desktopHost && /^Win/.test(navigator.platform)
   if (windowsDesktop) document.documentElement.dataset.windowsDesktop = ''
   const appPromise = import('./App.vue')
+  // Start downloading the known first route alongside the shell. Native start-page
+  // preferences choose the child later, but all atelier start pages use AppLayout.
+  const webHome = !desktopHost && location.pathname === '/'
+  if (role === 'atelier' || webHome) void import('./components/AppLayout.vue').catch(() => {})
+  if (webHome) void import('./views/HomeView.vue').catch(() => {})
   let root: Component
   const app = createApp(() => h(root)).directive('content-motion', contentMotion).directive('glass-optics', glassOptics).use(createPinia())
   const routerReady = import('./router').then(async ({ default: router }) => {
@@ -63,7 +69,7 @@ void (async () => {
     else stopPlatform = platform.stop
     return platform
   })
-  if (isDesktopHost()) setStartupProfile(platformReady)
+  if (desktopHost) setStartupProfile(platformReady)
   else void platformReady.catch(error => console.warn('资料初始化暂不可用', error))
   initializeTheme()
   // Route and shell load in parallel with the theme and document lease.

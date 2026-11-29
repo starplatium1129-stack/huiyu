@@ -152,17 +152,45 @@ class _CosmosProcessor:
     """
     def __init__(self, fused, attention=None, cache=None):
         self.fused, self.attention, self.cache = fused, attention, cache
+        self.qkv_weight = None
+
+    def bind_packed_qkv(self, attn):
+        import torch
+
+        layers = (attn.to_q, attn.to_k, attn.to_v)
+        if any(type(layer) is not torch.nn.Linear or layer.bias is not None
+               or layer._forward_hooks or layer._forward_pre_hooks for layer in layers):
+            return
+        q, k, v = (layer.weight for layer in layers)
+        if any(not getattr(weight, "_huiyu_packed_storage", False) or not weight.is_contiguous()
+               or weight.shape != q.shape or weight.device != q.device or weight.dtype != q.dtype
+               for weight in (q, k, v)):
+            return
+        # The packed uploader puts ordinary Q, K and V rows back-to-back.
+        # Only span the weights after verifying their shared allocation and offsets.
+        storage = q.untyped_storage().data_ptr()
+        if (k.untyped_storage().data_ptr() == v.untyped_storage().data_ptr() == storage
+                and k.storage_offset() == q.storage_offset() + q.numel()
+                and v.storage_offset() == k.storage_offset() + k.numel()):
+            self.qkv_weight = q.detach().as_strided((3 * q.shape[0], q.shape[1]), q.stride())
 
     def __call__(self, attn, hidden_states, encoder_hidden_states=None,
                  attention_mask=None, image_rotary_emb=None):
         from diffusers.models.attention_dispatch import dispatch_attention_fn
         from diffusers.models.embeddings import apply_rotary_emb
         encoder = hidden_states if encoder_hidden_states is None else encoder_hidden_states
-        query = attn.to_q(hidden_states).unflatten(2, (attn.heads, -1)).transpose(1, 2)
-        if self.cache is not None and encoder_hidden_states is not None and image_rotary_emb is None:
-            key, value = self.cache.cross_attention_kv(attn, encoder, _project_kv)
+        if self.qkv_weight is not None and encoder_hidden_states is None:
+            from torch.nn.functional import linear
+            q, k, v = linear(hidden_states, self.qkv_weight).chunk(3, dim=2)
+            query = q.unflatten(2, (attn.heads, -1)).transpose(1, 2)
+            key = k.unflatten(2, (attn.heads, -1)).transpose(1, 2)
+            value = v.unflatten(2, (attn.heads, -1)).transpose(1, 2)
         else:
-            key, value = _project_kv(attn, encoder)
+            query = attn.to_q(hidden_states).unflatten(2, (attn.heads, -1)).transpose(1, 2)
+            if self.cache is not None and encoder_hidden_states is not None and image_rotary_emb is None:
+                key, value = self.cache.cross_attention_kv(attn, encoder, _project_kv)
+            else:
+                key, value = _project_kv(attn, encoder)
         fused = (self.fused.rms_rope(query, key, attn.norm_q, attn.norm_k, image_rotary_emb)
                  if self.fused is not None and image_rotary_emb is not None else None)
         if fused is not None:

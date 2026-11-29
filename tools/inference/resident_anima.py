@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import gc
 import copy
+import hashlib
+import json
+import re
 import time
+from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -36,6 +40,9 @@ def requires_exact_identity(job, tools, *, calibrated=False):
 
 
 class PipelineCache:
+    # Four recent lossless PNGs, at most 16 MiB of CPU memory in total.
+    png_limit = 4 * 1024 * 1024
+
     def __init__(self):
         self.identity = None
         self.components = None
@@ -50,6 +57,26 @@ class PipelineCache:
         self.memory = None
         self.device = None
         self.reused_components = ()
+        self.pngs = OrderedDict()
+
+    def png_key(self, job, data):
+        # The Rust host scopes the opaque worker ID to its authenticated owner.
+        # Standalone workers and older hosts keep their original behavior.
+        scoped = re.fullmatch(r"anima1\.([0-9a-f]{64})\.[0-9a-f]{32}", job["id"])
+        if (scoped is None or not self.file_identity.cached or self.memory.policy != "resident"
+                or data.get("hiresFix") or data.get("sketchControl") or data.get("regions")
+                or any(job.get(field) for field in ("inputImagePath", "maskImagePath", "maskModelDir",
+                       "sketchImagePath", "sketchModelPath", "upscaleModelPath", "teaCacheProfilePath"))):
+            return None
+        # acquire() clears these entries on every change of model/adapter identity.
+        # Include every validated input, including the seed and the full prompts.
+        recipe = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+        return scoped[1], hashlib.sha256(recipe).digest()
+
+    def remember_png(self, key, png):
+        self.pngs[key] = png
+        if len(self.pngs) > 4:
+            self.pngs.popitem(last=False)
 
     def prepare(self, check):
         if not self.runtime_ready:
@@ -130,6 +157,7 @@ class PipelineCache:
         return data, root, identity
 
     def clear(self, *, keep_mask=False, keep_fingerprint=False, keep_text=False):
+        self.pngs.clear()
         self.clear_upscaler()
         if not keep_fingerprint and self.file_identity is not None:
             self.file_identity.close()
@@ -171,12 +199,15 @@ class PipelineCache:
             self.device.api.empty_cache()
 
     def cancel_cleanup(self):
+        self.pngs.clear()
         self.clear_upscaler()
         if self.memory is not None:
             self.memory.offload_all()
 
     def acquire(self, identity, root, cfg, blocks, loras, load, load_loras, try_hotswap=None, *, memory_tools, device):
         from diffusers import AnimaModularPipeline, FlowMatchEulerDiscreteScheduler, ClassifierFreeGuidance
+        if self.identity != identity:
+            self.pngs.clear()
         self.device = device
         base_key = {key: value for key, value in identity.items() if key != "loras"}
         previous_base = ({key: value for key, value in self.identity.items() if key != "loras"}

@@ -52,17 +52,18 @@ function waitTargets(receipt, item) {
   return [[row, item]]
 }
 
-function wakePath(pending, mode, batchPath, key) {
+function wakePath(pending, mode, batchPath, key, completed) {
   for (const [row, number] of pending) {
     if (mode === 'relay') {
       const path = batchPath + '/original/' + number
       if (row.receivePath === path) return path
     } else {
       const route = FAMILY_ROUTE.get(row.family)
-      if (route && row.jobId && typeof row.requestKey === 'string' && /^[A-Za-z0-9_-]{1,160}$/.test(row.requestKey)) {
+      if (route && typeof row.requestKey === 'string' && /^[A-Za-z0-9_-]{1,160}$/.test(row.requestKey)) {
         const requestPath = `/api/${route}/requests/${row.requestKey}`
         if (row.statusPath === batchPath + '/' + row.requestKey || (row.statusPath === requestPath && row.requestKey === key)) {
-          return requestPath + '/completion'
+          const path = requestPath + '/completion'
+          if (!completed.has(path)) return row.jobId ? path : path + '?assignment=1'
         }
       }
     }
@@ -90,6 +91,8 @@ export async function waitForBatch(key, { item, timeout = 300, interval = 2, ini
   let snapshot = initial ? checkedBatch(initial, key) : undefined
   let fresh = Boolean(snapshot)
   let canWake = true
+  const completed = new Set()
+  let receiptRetryAt = 0
   let pollAt = performance.now() + (fresh ? interval * 1000 : 0)
 
   for (;;) {
@@ -97,8 +100,9 @@ export async function waitForBatch(key, { item, timeout = 300, interval = 2, ini
     if (pending?.length === 0) return snapshot
     if (signal.aborted || performance.now() >= due) break
     if (pending) {
-      pollAt = Math.max(pollAt, performance.now() + nextPollDelay(pending, batchPath) * 1000)
-      const path = canWake && wakePath(pending, mode, batchPath, key)
+      const retryAt = Math.max(receiptRetryAt, performance.now() + nextPollDelay(pending, batchPath) * 1000)
+      pollAt = Math.max(pollAt, retryAt)
+      const path = canWake && wakePath(pending, mode, batchPath, key, completed)
       if (path) {
         try {
           // The one-byte range signals that relay delivery is ready without downloading the PNG.
@@ -106,6 +110,12 @@ export async function waitForBatch(key, { item, timeout = 300, interval = 2, ini
           const res = await exchange('GET', path, undefined, { headers, signal })
           const retry = retryAfterSeconds(res.headers['retry-after']) ?? 0
           res.destroy()
+          if (mode !== 'relay' && res.statusCode === 204) {
+            // The host confirmed this item finished. Refresh its batch once,
+            // still honoring server backoff if delivery has to settle later.
+            completed.add(path.split('?')[0])
+            pollAt = retryAt
+          }
           pollAt = Math.max(pollAt, performance.now() + retry * 1000)
         } catch (error) {
           if (signal.aborted) break
@@ -125,6 +135,7 @@ export async function waitForBatch(key, { item, timeout = 300, interval = 2, ini
       const result = await fetchBatch(key, signal)
       snapshot = result.receipt
       fresh = true
+      receiptRetryAt = performance.now() + result.retrySeconds * 1000
       pollAt = performance.now() + Math.max(interval, result.retrySeconds) * 1000
     } catch (error) {
       if (signal.aborted) break

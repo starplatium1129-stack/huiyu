@@ -1,10 +1,10 @@
 {
   "kind": "character",
   "id": "irisu_makina",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 171,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-26T18:06:02.747949100+00:00",
+  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
   "data": {
     "id": "irisu_makina",
     "profile": {
@@ -28,14 +28,14 @@
         "sourceShowcaseSha256": "5026369a05a299f4bb9c5a41c0e6605c3e394f9d432dccdb2e50975d24d73486"
       },
       "visual_dna": {
-        "hair": "及膝柔嫩粉色长发 · 侧系低双马尾 · 标志性灵动呆毛 · 红色发带",
-        "hair_color": "粉发/蜜桃粉",
-        "eyes": "清澈明润琥珀棕褐眼眸",
-        "hairstyle": "低双马尾 · 俏皮头顶呆毛 · 齐刘海 · 娇小萝莉神韵",
-        "uniform": "美浜学园紫衫白裙制服 / 战术狙击背心迷彩工装",
+        "hair": "齐肩浅棕色中长发 · 两侧蓝丝带小双马尾 · 齐刘海",
+        "hair_color": "浅棕 / 栗棕",
+        "eyes": "清澈明润的暗紫红眼眸",
+        "hairstyle": "两侧蓝丝带短双马尾 · 齐刘海 · 娇小萝莉神韵",
+        "uniform": "美浜学园紫衫白裙制服（配标志性左右异色过膝袜） / 战术狙击背心迷彩工装",
         "expression": "纯真烂漫 · 调皮吐舌 · 冷酷瞄准 · 依赖依恋",
-        "style": "cherubic pink-haired pigtails deadly sniper prodigy",
-        "signature": "及膝粉色低双马尾、头顶呆毛、比身形还庞大的巴雷特重型狙击枪与喊雄二“爸爸”的反差萌"
+        "style": "cherubic light-brown-haired twin-pigtails deadly sniper prodigy",
+        "signature": "蓝色丝带扎起的浅棕双马尾、暗紫红眼眸、左右异色过膝袜、比身形还庞大的巴雷特重型狙击枪与喊雄二“爸爸”的反差萌"
       },
       "personality": [
         "忠心不二",
@@ -56,7 +56,7 @@
       ],
       "classic_cg": {
         "title": "山巅残阳下的巴雷特致命死线",
-        "description": "血色晚霞吞噬的荒山断崖边，粉发娇小的入巢莳菜匍匐在冰冷的巴雷特反器材狙击步枪后。呆毛在硝烟微风中微颤，琥珀色眼眸冰冷刺骨，在数千米之外锁定追兵指挥官，随着扳机扣响，咆哮的重弹划破长空将梦魇撕碎。"
+        "description": "血色晚霞吞噬的荒山断崖边，浅棕双马尾娇小的入巢莳菜匍匐在冰冷的巴雷特反器材狙击步枪后。蓝色发带在硝烟微风中轻颤，紫红眼眸冰冷刺骨，在数千米之外锁定追兵指挥官，随着扳机扣响，咆哮的重弹划破长空将梦魇撕碎。"
       },
       "identity": {
         "role": "美滨学园一年级学生 / 入巢家族幸存血裔 / CIRS顶尖特等射手",
@@ -65,10 +65,11 @@
         "faction": "美滨学园 / CIRS特战支援 / 日之滨乐园"
       },
       "tags": [
-        "粉发",
-        "棕瞳",
-        "低双马尾",
-        "呆毛",
+        "棕发",
+        "紫红瞳",
+        "双马尾",
+        "蓝丝带",
+        "异色袜",
         "反器材狙击枪",
         "反差萌",
         "娇小",
@@ -76,9 +77,9 @@
       ],
       "bg_story": "入巢莳菜是《灰色的果实》及其系列作品的核心女主角之一。出身关东实权家族入巢财阀，幼年因卷入家族内部残酷的权力勒索与继承权黑幕，亲眼目睹敬爱的父亲惨遭虐杀并被迫目睹血腥惨剧，遭受残虐对待导致心灵崩溃与失语。家族为了掩盖罪证对外界伪造其死讯，将其作为“不存在的弃子”秘密关入美滨学园。在学园中，莳菜在风见雄二无微不至的照料下逐渐走出自闭，将雄二视作无可替代的“爸爸”与精神支柱。雄二发掘出她异于常人的超常动态视力、空间测算天赋与极度平稳的心率，系统传授其战术狙击技能，使其蜕变为能操纵巴雷特M82等重型反器材狙击步枪的顶尖特等射手。当入巢家族企图斩草除根清理门户时，雄二毅然违抗CIRS指令带莳菜亡命天涯，两人在绝境山林中并肩反击打破昔日梦魇。在《灰色的乐园》最终战役中，莳菜凭借超视距狙击压制敌方重火力成功营救雄二并摧毁敌巢。战后她随雄二前往南方孤岛日之滨乐园定居，彻底摆脱家族血脉诅咒，作为雄二珍爱的家人与乐园首席猎手，收获了充满温情与安宁的真正新生。",
       "palette": [
-        "草莓樱粉",
-        "战术墨绿",
-        "琥珀暖褐"
+        "浅栗棕",
+        "丝带蓝",
+        "战术墨绿"
       ],
       "weather": [
         "残阳如血",
@@ -91,12 +92,11 @@
         "irisu makina",
         "1girl",
         "solo",
-        "pink_hair",
-        "low_twintails",
-        "very_long_hair",
-        "ahoge",
-        "hair_ribbon",
-        "brown_eyes",
+        "brown_hair",
+        "medium_hair",
+        "twintails",
+        "blue_ribbon",
+        "purple_eyes",
         "slender",
         "grisaia_(series)"
       ],
@@ -534,17 +534,16 @@
         "灰色的果实",
         "grisaia"
       ],
-      "identityProse": "Irisu Makina from Grisaia by Frontwing, the cherubic yet deadly sniper heroine of Mihama Academy with knee-length candy-pink hair styled in loose low pigtails, a prominent quirky ahoge bouncing on her crown, expressive amber-brown eyes, petite and slender feminine frame, endearing childlike innocence masking ruthless precision marksmanship, calling Yuuji her 'Papa' with unfiltered eccentric vocabulary.",
+      "identityProse": "Irisu Makina from Grisaia by Frontwing, the cherubic yet deadly sniper heroine of Mihama Academy with light brown shoulder-length hair tied into twin pigtails with blue ribbons, bangs across her forehead, expressive red-violet eyes, petite and slender feminine frame, endearing childlike innocence masking ruthless precision marksmanship, calling Yuuji her 'Papa' with unfiltered eccentric vocabulary.",
       "identityTokens": [
         "irisu makina",
         "1girl",
         "solo",
-        "pink_hair",
-        "low_twintails",
-        "very_long_hair",
-        "ahoge",
-        "hair_ribbon",
-        "brown_eyes",
+        "brown_hair",
+        "medium_hair",
+        "twintails",
+        "blue_ribbon",
+        "purple_eyes",
         "slender",
         "grisaia_(series)"
       ],

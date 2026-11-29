@@ -12,7 +12,7 @@
       <div ref="sceneContent" class="library-detail" tabindex="-1" role="region" :aria-label="`${selectedCharacter?.displayName || '当前角色'}的场景`" :aria-busy="loading">
     <section class="pop-hero" data-route-arrive v-content-motion:fade="selectedId" aria-label="当前角色场景">
       <figure v-if="selectedCharacter" class="pop-character-art">
-        <RuntimeImage :src="popularPortraitSrc(selectedId)" v-slot="{ image, loaded, failed }">
+        <RuntimeImage :src="portraitSrc(selectedId)" v-slot="{ image, loaded, failed }">
           <img v-if="image.src && !failed" v-bind="image" :alt="selectedCharacter.displayName" decoding="async" :class="{ 'pop-character-ready': loaded }" />
           <ArchiveIcon v-if="!loaded" class="pop-character-placeholder" name="image" />
         </RuntimeImage>
@@ -180,6 +180,7 @@ import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
 import { franchiseLabel, franchiseKey } from '@/utils/franchiseLabel'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
+import { useBlueprintOutfitNames } from '@/composables/scene/useCharacterBlueprints'
 
 const route = useRoute()
 const router = useRouter()
@@ -229,41 +230,30 @@ watch([settledQuery, category, ratingFilter], () => {
 })
 
 const characters = computed(() => sceneStore.directoryCharacters)
-const allBlueprints = computed<SceneBlueprint[]>(() => sceneStore.sceneBlueprints)
 // Same-page navigation reuses this view, so the URL remains the selection owner.
-const selectedId = computed(() => {
-  const requested = typeof route.query.character === 'string' ? route.query.character : ''
-  return characters.value.some(character => character.id === requested) ? requested : characters.value[0]?.id ?? ''
+const selectedCharacter = computed(() => {
+  const requested = route.query.character
+  return (typeof requested === 'string' && characters.value.find(character => character.id === requested)) || characters.value[0]
 })
+const selectedId = computed(() => selectedCharacter.value?.id ?? '')
 const loading = ref(!sceneStore.hasBlueprintCharacter(selectedId.value))
 
+function portraitSrc(id: string) { return popularPortraitSrc(id, sceneStore.version || 3) }
 const directoryItems = computed(() => characters.value.map(character => ({
   id: character.id, name: character.displayName, source: character.franchise, aliases: character.aliases,
-  image: popularPortraitSrc(character.id),
+  image: portraitSrc(character.id),
 })))
 
-/** 当前角色的全部蓝图。 */
-const selectedCharacter = computed(() =>
-  characters.value.find(item => item.id === selectedId.value) ?? null,
-)
 // Keep the shared character palette on the chapter ornament without a particle canvas.
 const portraitPalette = computed(() => characterParticleTheme(selectedId.value, selectedCharacter.value?.franchise))
 const characterAtmosphereStyle = useCharacterAtmosphere(
   () => selectedId.value,
   () => selectedId.value ? [{ id: selectedId.value, accent_color: portraitPalette.value.accent }] : [],
 )
-const pool = computed<SceneBlueprint[]>(() =>
-  allBlueprints.value.filter(bp =>
-    bp.characterId === selectedId.value,
-  ),
-)
-const outfitNames = computed<Record<string, string>>(() => {
-  const character = sceneStore.popularCharacters.find(item => item.id === selectedId.value)
-  if (!character) return {}
-  return Object.fromEntries(character.outfits.map(outfit => [outfit.id, outfit.name]))
-})
+const pool = computed(() => sceneStore.blueprintsForCharacter(selectedId.value))
+const outfitName = useBlueprintOutfitNames(() => route.path === '/popular-scenes' && pool.value.some(bp => bp.outfitId) ? selectedId.value : '')
 function outfitLabel(blueprint: SceneBlueprint | null): string {
-  return blueprint?.outfitId ? outfitNames.value[blueprint.outfitId] || '' : ''
+  return outfitName(blueprint?.outfitId)
 }
 const HAS_KANA = /[\u3040-\u30ff]/
 const characterJpOrnament = computed(() => {
@@ -293,13 +283,16 @@ const totalScenes = computed(() => pool.value.length)
 const adultCount = computed(() => pool.value.filter(bp => bp.adult).length)
 
 const categories = computed(() => buildPopularCategories(pool.value))
+const pageSize = 24
+// One page of local cards can be filtered on input. URL writes still wait for typing to settle.
+const listQuery = computed(() => pool.value.length <= pageSize ? query.value : settledQuery.value)
 const searchIndex = computed(() => new Map(pool.value.map(blueprint => [blueprint.id,
   [blueprint.title, blueprint.description, blueprint.location, blueprint.promptProse, blueprint.category, blueprint.mood]
     .filter(Boolean).map(text => String(text).toLowerCase()),
 ])))
 
 const filtered = computed(() => {
-  const q = settledQuery.value.trim().toLowerCase()
+  const q = listQuery.value.trim().toLowerCase()
   return pool.value.filter(bp => {
     if (ratingFilter.value !== 'all') {
       const r = visibleSampleRating(bp)
@@ -311,7 +304,7 @@ const filtered = computed(() => {
   })
 })
 
-const visibleCount = ref(24)
+const visibleCount = ref(pageSize)
 const paged = computed(() => filtered.value.slice(0, visibleCount.value))
 const listRoot = ref<HTMLElement | null>(null)
 useListTransition(listRoot, () => paged.value.map(blueprint => blueprint.id))
@@ -326,8 +319,9 @@ function previewRatio(blueprint: SceneBlueprint) {
 }
 function measurePreview(blueprint: SceneBlueprint, event: Event) {
   const image = event.target as HTMLImageElement
-  if (image.naturalWidth && image.naturalHeight)
-    imageRatios.value[blueprint.id] = { src: thumbSrc(blueprint), ratio: image.naturalWidth / image.naturalHeight }
+  if (!image.naturalWidth || !image.naturalHeight) return
+  const ratio = image.naturalWidth / image.naturalHeight
+  if (previewRatio(blueprint) !== ratio) imageRatios.value[blueprint.id] = { src: thumbSrc(blueprint), ratio }
 }
 const previewViewer = ref<InstanceType<typeof SceneArtworkViewer> | null>(null)
 const previewId = ref<string | null>(null)
@@ -349,12 +343,12 @@ function openPreview(blueprint: SceneBlueprint, event: MouseEvent) {
 const loadSentinel = ref<HTMLElement | null>(null)
 const openDetails = ref(new Set<string>())
 let moreObserver: IntersectionObserver | undefined
-function loadMore() { visibleCount.value = Math.min(visibleCount.value + 24, filtered.value.length) }
+function loadMore() { visibleCount.value = Math.min(visibleCount.value + pageSize, filtered.value.length) }
 function setDetailsOpen(id: string, event: Event) {
   if ((event.target as HTMLDetailsElement).open) openDetails.value.add(id)
   else openDetails.value.delete(id)
 }
-watch([selectedId, settledQuery, category, ratingFilter], () => { visibleCount.value = 24; previewId.value = null })
+watch([selectedId, listQuery, category, ratingFilter], () => { visibleCount.value = pageSize; previewId.value = null })
 function observeLoadSentinel(element: HTMLElement | null) {
   moreObserver?.disconnect()
   if (!element) return
@@ -404,9 +398,6 @@ async function init() {
     await sceneStore.loadCharacterDirectory()
     if (revision !== loadRevision) return
     if (selectedId.value) await sceneStore.loadBlueprintCharacter(selectedId.value)
-    if (revision === loadRevision && !sceneStore.popularCharacters.length) {
-      void sceneStore.loadPopularCharacters('low').catch(() => {})
-    }
   } catch (error) {
     if (revision === loadRevision) loadError.value = error instanceof Error ? error.message : String(error)
   } finally {

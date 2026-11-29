@@ -123,6 +123,8 @@ Write one JSON line per job to `stdin`; read structured JSONL events from `stdou
 
 ### Events
 
+The Anima gateway sends an opaque worker request ID containing an owner digest and a unique job ID. Workers echo it for events and cancellation. A resident worker with verified model files can retain up to four text-to-image PNGs of up to 4 MiB each. Reuse requires the same owner, model, adapters and validated recipe, including the seed. A hit records `nativeRuntime.resultReused = true` and `completedSteps = 0`. Unscoped IDs, calibration and image-conditioned jobs follow the full render path.
+
 | Event | Fields | Semantics |
 | --- | --- | --- |
 | `stage` | `id`, `stage`, optional `component` | Names a host-recognized phase such as dependency setup or sampling |

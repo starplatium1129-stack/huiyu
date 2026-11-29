@@ -68,12 +68,24 @@ impl Service {
         owner: &str,
         family: &str,
         wait: Duration,
+        await_assignment: bool,
     ) -> Result<Option<(Receipt, bool)>> {
-        let Some(receipt) = self.requests.status(key, owner, family).await? else {
+        let started = tokio::time::Instant::now();
+        // A Muse submission can reach the listener before its queued item has
+        // a gateway ID. Subscribe briefly to the durable assignment in that case.
+        let receipt = if await_assignment {
+            tokio::select! {
+                _ = self.shutdown.cancelled() => return Err(closed()),
+                value = self.requests.wait_for_assignment(key, owner, family, wait.min(Duration::from_millis(500))) => value?,
+            }
+        } else {
+            self.requests.status(key, owner, family).await?
+        };
+        let Some(receipt) = receipt else {
             return Ok(None);
         };
         let ready = if let Some(id) = receipt.job_id.as_deref() {
-            self.backend.wait_image_completion(id, owner, family, wait).await?
+            self.backend.wait_image_completion(id, owner, family, wait.saturating_sub(started.elapsed())).await?
         } else {
             receipt.error.is_some() || receipt.cancel_requested
         };

@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <FluidTransition :surface="surface" @after-leave="finishClose">
-      <div v-show="selectedId" ref="viewerEl" class="art-viewer scene-artwork-viewer"
+      <div v-if="selectedId" ref="viewerEl" class="art-viewer scene-artwork-viewer"
         :class="{ 'info-open': infoOpen }" data-image-transition
         role="dialog" aria-modal="true" aria-label="场景观赏模式"
         @keydown="navigate">

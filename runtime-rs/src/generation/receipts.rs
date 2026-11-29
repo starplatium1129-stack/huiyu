@@ -12,6 +12,7 @@ pub(crate) struct Requests {
     pub epoch: String,
     active: Mutex<HashMap<String, CancellationToken>>,
     admission: Arc<Semaphore>,
+    assigned: tokio::sync::Notify,
 }
 pub(crate) struct Intent {
     token: String,
@@ -71,6 +72,11 @@ pub(crate) struct Receipt {
     pub cancel_requested: bool,
     pub error: Option<Rejection>,
 }
+impl Receipt {
+    fn assigned_or_stopped(&self) -> bool {
+        self.job_id.is_some() || self.error.is_some() || self.cancel_requested
+    }
+}
 #[derive(Serialize, Deserialize)]
 pub(crate) struct Rejection {
     pub status: u16,
@@ -86,6 +92,7 @@ impl Requests {
             epoch: uuid::Uuid::new_v4().to_string(),
             active: Mutex::new(HashMap::new()),
             admission: Arc::new(Semaphore::new(16)),
+            assigned: tokio::sync::Notify::new(),
         }
     }
     pub async fn wait_for_acceptance(&self) {
@@ -111,6 +118,30 @@ impl Requests {
         let token = self.token(owner, family, key)?;
         let _active = self.active.lock().await;
         self.read(&token).await
+    }
+    pub async fn wait_for_assignment(
+        &self,
+        key: &str,
+        owner: &str,
+        family: &str,
+        wait: Duration,
+    ) -> Result<Option<Receipt>> {
+        let token = self.token(owner, family, key)?;
+        let assignment = async {
+            loop {
+                let assigned = self.assigned.notified();
+                tokio::pin!(assigned);
+                assigned.as_mut().enable();
+                {
+                    let _active = self.active.lock().await;
+                    if let Some(receipt) = self.read(&token).await?.filter(Receipt::assigned_or_stopped) {
+                        return Ok(Some(receipt));
+                    }
+                }
+                assigned.await;
+            }
+        };
+        tokio::time::timeout(wait, assignment).await.unwrap_or(Ok(None))
     }
     pub async fn refresh(&self, mut receipt: Receipt) -> Result<(Receipt, bool)> {
         let token = self.token(&receipt.owner, &receipt.family, &receipt.request_key)?;
@@ -286,6 +317,10 @@ impl Requests {
                 return Err(self.unavailable("目录不可用"));
             }
         }
-        write_job_record(&self.directory.join(format!("{token}.json")), receipt).await
+        write_job_record(&self.directory.join(format!("{token}.json")), receipt).await?;
+        if receipt.assigned_or_stopped() {
+            self.assigned.notify_waiters();
+        }
+        Ok(())
     }
 }
