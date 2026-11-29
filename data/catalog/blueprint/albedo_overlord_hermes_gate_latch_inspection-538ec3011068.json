@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_overlord_hermes_gate_latch_inspection",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3946,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "albedo_overlord_hermes_gate_latch_inspection",
     "characterId": "albedo_overlord",
@@ -16,22 +16,25 @@
     "action": "俯身辨认门闩的磨痕，用两指将它提离卡槽",
     "timeOfDay": "夜间",
     "lighting": "门内壁灯侧光与铠甲细紫光",
-    "camera": "前侧中景，手与门闩和肩甲同框",
+    "camera": "three-quarter front-side angle, slightly high angle, medium shot",
     "mood": "警觉",
     "promptTokens": [
       "solo",
       "standing",
       "leaning forward",
       "looking down",
-      "armor",
+      "black plate armor",
       "gate",
       "stone wall",
       "indoors",
       "night",
+      "wall lamp",
+      "three-quarter side view",
+      "slightly high angle",
       "medium shot"
     ],
-    "promptProse": "Albedo leans toward the gate latch in her full black plate armor, with her face visible and the helmet retracted. She finds a fresh scrape in the iron and lifts the latch slightly with two gauntleted fingers. Side light from a wall lamp picks out the spiked shoulder plates and the thin glow in their seams.",
-    "animaCaption": "She lifts the iron latch just far enough to expose the fresh scrape where it catches.",
+    "promptProse": "Framed from a focused slightly high three-quarter side angle inside a dark stone corridor, Albedo wears her full black plate armor with her face uncovered as she leans close to inspect a freshly scraped iron gate latch. Side light from a wall sconce gleams across her spiked pauldrons and gauntleted fingers.",
+    "animaCaption": "Viewed from a sharp slightly high three-quarter angle beside a shadowy stone archway at night, armored Albedo leans toward the iron gate latch with helmet retracted, lifting the bolt with two gauntleted fingers to inspect a fresh scrape under warm wall-lamp sidelight.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -42,6 +45,18 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "armor",
+      "gate",
+      "stone_wall",
+      "indoors",
+      "night",
+      "leaning_forward",
+      "looking_down",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "medium_shot"
+    ]
   }
 }

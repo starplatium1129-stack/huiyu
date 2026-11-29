@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_bookstore",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 438,
   "createdAt": null,
-  "updatedAt": "2026-10-28T04:03:33.409Z",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_bookstore",
     "title": "雷姆 · 街角书店",
@@ -15,7 +15,7 @@
     "action": "认真挑选食谱",
     "timeOfDay": "午后",
     "lighting": "柔和自然光",
-    "camera": "medium shot",
+    "camera": "medium shot, slightly high-angle side three-quarter view along the wooden bookstore shelves",
     "mood": "认真专注",
     "sceneTags": [
       "bookstore",
@@ -23,9 +23,12 @@
       "bookshelf",
       "afternoon",
       "daylight",
-      "indoor"
+      "indoor",
+      "high_angle",
+      "three_quarter_view",
+      "side_angle"
     ],
-    "promptProse": "Rem turns toward the viewer beside her with the cookbook open, one finger marking the illustrated recipe; daylight reaches the page between wooden shelves.",
+    "promptProse": "Captured from a cozy slightly high side three-quarter angle along the narrow bookstore aisle, Rem pauses with an open cookbook in her hands, one finger holding her place on an illustrated recipe as she turns fondly toward the viewer in clear daylight.",
     "promptTokens": [
       "cookbook",
       "reading",
@@ -35,7 +38,11 @@
       "daylight",
       "open cookbook",
       "finger on page",
-      "looking at viewer"
+      "looking at viewer",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view",
+      "side angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -45,6 +52,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One finger marks the illustrated recipe as she turns toward the viewer beside her."
+    "animaCaption": "Viewed from a quiet slightly high side three-quarter angle between wooden bookstore shelves, Rem holds an open illustrated cookbook with one finger marking a recipe and turns warmly toward the viewer beside her. Soft afternoon daylight spills across the pages."
   }
 }

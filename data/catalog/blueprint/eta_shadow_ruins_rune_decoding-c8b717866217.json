@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_ruins_rune_decoding",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2818,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_ruins_rune_decoding",
     "characterId": "eta_shadow",
@@ -17,9 +17,9 @@
     "action": "举着拓印纸贴在石壁上，打着哈欠轻松解译出古代遗迹密纹",
     "timeOfDay": "day",
     "lighting": "遗迹裂缝漏下的光柱与尘埃",
-    "camera": "three quarter view, full body",
+    "camera": "full body, slightly low-angle three-quarter view inside the towering stone ruins",
     "mood": "神秘幽邃",
-    "promptProse": "Deep inside a shadowed ancient stone chamber strewn with toppled pillars, Eta stands in her dusty explorer shorts, sturdy boots, and field backpack holding a sheet of charcoal rubbing paper flat against a rune-carved wall. Suppressing a lazy yawn with droopy eyes, she deciphers months of forgotten script at a single glance. Slanted shafts of daylight pierce cracks in the ruined ceiling, lighting drifting dust motes across the weathered carvings.",
+    "promptProse": "Seen from a slightly low three-quarter full-body perspective amidst toppled pillars inside an ancient stone chamber, Eta stands in dusty explorer shorts, boots, and backpack holding a charcoal rubbing sheet flat against a rune-carved wall while suppressing a sleepy yawn beneath slanted shafts of dusty daylight.",
     "promptTokens": [
       "standing",
       "yawning",
@@ -34,14 +34,27 @@
       "dust",
       "day",
       "three quarter view",
-      "full body"
+      "full body",
+      "slightly low angle"
     ],
     "negativeTokens": [],
-    "animaCaption": "Holding a rubbing sheet flat against a rune-carved stone wall inside the ancient ruins, Eta stifles a sleepy yawn while effortlessly reading the script. Shafts of daylight stream through cracked masonry, catching drifting dust motes around her explorer gear.",
+    "animaCaption": "Framed from a slightly low three-quarter full-body angle inside the shadowed ancient ruins, Eta presses a rubbing sheet against a rune-carved wall while stifling a lazy yawn. Slanted shafts of daylight pierce cracked ceiling stone, illuminating drifting dust around her explorer gear.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "sceneTags": [
+      "ancient_ruins",
+      "stone_wall",
+      "runes",
+      "pillar",
+      "yawning",
+      "sleepy",
+      "light_rays",
+      "three_quarter_view",
+      "low_angle",
+      "full_body"
+    ]
   }
 }

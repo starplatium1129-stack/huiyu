@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1607,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_05",
     "title": "毛利兰 · 海浪里的沙滩排球",
@@ -16,30 +16,35 @@
     "action": "屈膝用并拢的双臂稳稳托起排球，海风扬起长发。",
     "timeOfDay": "日间",
     "lighting": "bright summer sun with clean ocean reflections",
-    "camera": "full body, eye level, horizontal framing",
+    "camera": "low angle, dynamic three-quarter horizontal full body",
     "mood": "运动少女的灿烂假日",
     "sceneTags": [
       "swimsuit",
-      "sporty_swimsuit",
       "beach",
       "volleyball",
       "sand",
       "visor",
       "windblown_hair",
-      "waving",
-      "summer_sunlight"
+      "summer_sunlight",
+      "low_angle",
+      "dynamic_angle",
+      "full_body"
     ],
-    "promptProse": "Ran bends her knees beneath the rising volleyball, forearms joined after the pass; sea wind lifts her hair against sparkling water and beach umbrellas.",
+    "promptProse": "Framed from an athletic low three-quarter horizontal angle along a sunlit beach court, Ran drops smoothly into a bent-knee pass in her sporty swimsuit and visor, following the rising volleyball with joined forearms as sea breeze lifts her dark hair against glittering surf and umbrellas.",
     "promptTokens": [
+      "sporty swimsuit",
+      "visor",
       "beach volleyball",
       "bent knees",
       "beach",
       "summer",
-      "full body",
       "joined forearms",
       "windblown hair",
       "sunlight",
-      "ocean"
+      "ocean",
+      "low angle",
+      "dynamic three-quarter view",
+      "full body"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -54,6 +59,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her joined forearms follow the rising volleyball above her bent knees."
+    "animaCaption": "Shot from a dynamic low three-quarter full-body angle across bright summer sand, Ran bends her knees in her sporty swimsuit and visor with forearms locked after bumping a volleyball high against sparkling ocean waves."
   }
 }

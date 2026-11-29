@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 6,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_cafe",
     "title": "雷电将军 · 午后咖啡馆",
@@ -15,7 +15,7 @@
     "action": "左手轻扶杯耳，右手持细玻璃吸管小口尝抹茶拿铁，坐姿放松。",
     "timeOfDay": "afternoon",
     "lighting": "afternoon window light from the left; cup-and-saucer contact shadows on the wooden table",
-    "camera": "medium shot, eye level, face, hands, tabletop and cafe interior visible",
+    "camera": "relaxed first-person slightly high across-table cafe angle framing matcha latte art, glass straw, and sunlit window side, medium shot",
     "mood": "松弛安然",
     "sceneTags": [
       "cafe",
@@ -31,9 +31,13 @@
       "window_light",
       "contact_shadow",
       "afternoon",
-      "medium_shot"
+      "medium_shot",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Ei steadies the mug in her left hand, glass straw at her lips in the right. Left-window light reaches the latte's leaf-shaped foam and joining cup-and-saucer shadows; the partition leads toward the counter.",
+    "promptProse": "Viewed from a relaxed first-person slightly high perspective across the afternoon cafe table, Ei steadies her ceramic matcha latte mug with her left hand and guides the glass straw to her lips with her right as left-window sunlight highlights the leaf foam art.",
     "promptTokens": [
       "matcha latte",
       "glass straw",
@@ -46,7 +50,11 @@
       "latte art",
       "cup saucer",
       "window light",
-      "medium shot"
+      "medium shot",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -60,6 +68,6 @@
     "sampleRating": "SFW",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her left hand steadies the mug while her right holds the glass straw at her lips."
+    "animaCaption": "Viewed from a relaxed first-person slightly high angle across the sunlit window cafe table, Ei steadies her matcha latte mug with one hand and raises the glass straw toward her lips with a gentle smile."
   }
 }

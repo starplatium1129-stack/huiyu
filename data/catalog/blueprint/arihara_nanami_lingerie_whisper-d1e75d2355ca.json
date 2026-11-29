@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3504,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T14:37:35.838189900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_lingerie_whisper",
     "characterId": "arihara_nanami",
@@ -14,7 +14,7 @@
     "location": "在原家公寓玄关走廊晓人房门前",
     "timeOfDay": "睡前深夜",
     "lighting": "公寓走廊温暖的吸顶灯暖光，在粉色珊瑚绒睡衣的毛绒质感上打出蓬松可爱的微光",
-    "camera": "亲切生活化平视，捕捉义妹夜半敲门送温暖的治愈日常感",
+    "camera": "warm slightly high tilted doorway three-quarter angle catching cat-hooded pajamas and steaming tea tray, medium shot",
     "mood": "甜美狡黠、家庭温情与秘密特工的灵动亲昵",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "holding_tray",
       "short_hair",
       "sweet_sister",
-      "cozy_home"
+      "cozy_home",
+      "from_above",
+      "slightly_high_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "pink fleece pajamas",
@@ -45,11 +50,17 @@
       "cozy slippers",
       "night",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "slightly high angle",
+      "dutch angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Nanami Arihara making a late-night tea delivery outside her brother's room. She is dressed in an adorably fluffy pink-and-white coral fleece pajama set featuring a cat-eared hood. Balancing a wooden tray with two hot cups of tea while leaning against the doorway with a playful wink, her expressive eyes radiate domestic warmth and mischievous secret-agent charm. Warm hallway ceiling light casts a gentle amber glow over the doorway, highlighting the fluffy texture of her pastel fleece loungewear with cozy warmth.",
-    "animaCaption": "Nanami Arihara making a late-night tea delivery outside her brother's room. She is dressed in an adorably fluffy pink-and-white coral fleece pajama set featuring a cat-eared hood. Warm hallway ceiling light casts a gentle amber glow over the doorway, highlighting the fluffy texture of her pastel fleece loungewear with cozy warmth.",
+    "promptProse": "Caught from a cozy slightly elevated, gently tilted doorway angle outside her brother’s room at night, Nanami Arihara leans into the amber-lit doorway wearing fluffy pink-and-white cat-hooded coral fleece pajamas and cozy slippers, balancing a wooden tray with two steaming cups of tea and giving a mischievous winking smile.",
+    "animaCaption": "Caught from a cozy slightly elevated tilted doorway angle in warm hallway amber light, Nanami leans against the frame in fluffy pink-and-white cat-hooded coral fleece pajamas balancing a late-night tray of two hot teacups with a playful wink.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

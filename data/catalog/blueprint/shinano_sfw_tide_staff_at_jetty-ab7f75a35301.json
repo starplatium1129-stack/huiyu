@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_sfw_tide_staff_at_jetty",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3446,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "shinano_sfw_tide_staff_at_jetty",
     "characterId": "shinano",
@@ -16,7 +16,7 @@
     "action": "站在浅水中，指向石桩上的新潮位",
     "timeOfDay": "清晨",
     "lighting": "晨光由海面反射到潮尺和银色刺绣上",
-    "camera": "平视侧面全身，潮尺和水线各有留白",
+    "camera": "微仰侧面全身（from side, slightly low angle, full body），石质潮尺、水线与晨光海面拉出空间纵深",
     "mood": "安静而专注",
     "sceneTags": [
       "swimsuit",
@@ -29,10 +29,11 @@
       "morning",
       "outdoors",
       "from_side",
-      "full_body"
+      "full_body",
+      "low_angle"
     ],
-    "promptProse": "Shinano stands in a sheltered tide pool and points to the first mark on a stone tide gauge as the new waterline reaches it. The opaque indigo wrap swimsuit is covered by a star-embroidered chiffon drape that lifts behind her in the sea breeze. Early daylight catches the silver stitching and her crescent pin.",
-    "animaCaption": "Her hand stops beside the measuring mark as the next small ripple reaches the stone.",
+    "promptProse": "Captured from a slightly low side full-body vantage along a sheltered morning tide pool, Shinano stands beside a stone tide gauge and points to the first watermark as a fresh ripple arrives, early daylight catching the silver embroidery on the star-patterned chiffon drape lifting behind her opaque indigo swimsuit.",
+    "animaCaption": "Seen from a slightly low side full-body angle beside the sheltered morning tide pool, Shinano stands pointing to the first mark on the stone tide gauge as a gentle ripple reaches it. Sea breeze lifts the star-embroidered chiffon drape behind her opaque indigo wrap monokini in crisp early sunlight.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -46,7 +47,8 @@
       "morning",
       "outdoors",
       "from side",
-      "full body"
+      "full body",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],

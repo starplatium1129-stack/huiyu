@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_pool_shower_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1503,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_nsfw_pool_shower_solo",
     "title": "山田杏奈 · 泳池更衣室淋浴的水光湿身",
@@ -15,17 +15,20 @@
     "action": "站在淋浴下，一手轻覆小腹，水流沿竞速泳衣落下",
     "timeOfDay": "evening",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "cowboy shot",
+    "camera": "cowboy shot, slightly low-angle three-quarter view through warm locker-room shower steam",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
       "shower",
+      "steam",
+      "wet_swimsuit",
       "warm_lighting",
       "standing",
       "cowboy_shot",
-      "evening"
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Adult Yamada stands beneath the shower in her soaked navy competition swimsuit, one hand resting over her lower abdomen as the warm water runs down the white side panels.",
+    "promptProse": "Viewed from a slightly low three-quarter perspective through warm drifting shower steam, adult Yamada stands beneath a steady stream of water in her soaked, sheer-clinging navy competition swimsuit with white side panels, resting one hand gently over her lower abdomen in soft warm lighting.",
     "nsfwProse": "",
     "promptTokens": [
       "cowboy shot",
@@ -43,8 +46,9 @@
       "wet swimsuit",
       "hand on abdomen",
       "water stream",
-      "sunlight",
-      "soft_lighting"
+      "soft lighting",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -58,6 +62,6 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "One hand rests over her lower abdomen beneath the shower."
+    "animaCaption": "Framed from a steam-softened slightly low three-quarter angle beneath the warm locker-room shower spray, adult Yamada stands in a soaked, clinging translucent navy competition swimsuit with white side panels. Water streams down her curves as one hand rests tenderly across her lower abdomen."
   }
 }

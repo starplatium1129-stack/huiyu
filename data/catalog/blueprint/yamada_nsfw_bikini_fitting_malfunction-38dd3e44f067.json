@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_bikini_fitting_malfunction",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1504,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_nsfw_bikini_fitting_malfunction",
     "title": "山田杏奈 · 摄影棚更衣室的超紧比基尼勒肉事故",
@@ -15,21 +15,26 @@
     "action": "一手扶更衣台，一手护住过小比基尼前部，回头向画外求助重新系带",
     "timeOfDay": "afternoon",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "cowboy shot, three-quarter rear view",
+    "camera": "cowboy shot, slightly low-angle three-quarter rear view turning back at the studio vanity",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
-      "bedroom",
+      "dressing_room",
+      "vanity_mirror",
+      "string_bikini",
       "warm_lighting",
       "cowboy_shot",
-      "afternoon"
+      "afternoon",
+      "from_behind",
+      "looking_back",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Adult Yamada steadies herself against the studio vanity with one hand and holds the ill-fitting bikini front with the other, looking back toward the offscreen viewer for fitting help.",
+    "promptProse": "Seen from a slightly low three-quarter rear perspective inside the studio dressing room, adult Yamada braces one hand on the vanity desk and clutches the overly tight front of her navy-and-white striped micro bikini with the other, glancing back with an embarrassed blush for help adjusting the straps.",
     "nsfwProse": "",
     "promptTokens": [
       "cowboy shot",
       "indoors",
-      "bedroom",
       "warm lighting",
       "adult",
       "navy and white striped micro bikini",
@@ -44,7 +49,10 @@
       "hand on vanity",
       "holding bikini",
       "sunlight",
-      "soft_lighting"
+      "soft lighting",
+      "from behind",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -58,6 +66,6 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "One hand braces on the vanity while the other secures the bikini front."
+    "animaCaption": "Captured from a slightly low three-quarter rear angle inside the sunlit studio dressing room, adult Yamada leans forward with one hand braced on the vanity mirror counter while her other secures the tight, straining front of her navy-and-white striped micro string bikini. Turning back with a flustered blush, she flashes deep cleavage as she asks for fitting help."
   }
 }

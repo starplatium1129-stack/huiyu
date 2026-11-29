@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1614,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_02",
     "title": "毛利兰 · 事务所老式瓷砖浴缸的水光湿身独奏",
@@ -15,23 +15,22 @@
     "action": "斜坐浴池湿透小毛巾贴胸，单手探入水下自抚健美小腹与密穴，蓝眸噙泪轻喘",
     "timeOfDay": "night",
     "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
+    "camera": "high angle, from above, intimate medium shot",
     "mood": "湿身水光与私密自持",
     "sceneTags": [
-      "wet",
-      "adult",
-      "solo",
-      "sensual_solo",
-      "masturbation",
-      "touching_own_body",
-      "hand_between_legs",
       "bathtub",
       "steam",
-      "water_droplets",
-      "wet_skin"
+      "wet_towel",
+      "wet_skin",
+      "masturbation",
+      "hand_between_legs",
+      "high_angle",
+      "from_above",
+      "medium_shot"
     ],
-    "promptProse": "Adult Ran touches herself beneath the bathwater after practice, a soaked towel lying across her chest in the tiled bathroom.",
+    "promptProse": "Captured from a steamy high angle looking down into an old-fashioned tiled bathtub after late practice, adult Ran rests against the rim with a water-soaked translucent white towel draped across her breasts as one hand lingers beneath the shimmering bathwater between her thighs.",
     "promptTokens": [
+      "adult",
       "wet towel",
       "see-through",
       "masturbation",
@@ -41,8 +40,10 @@
       "white towel",
       "wet skin",
       "water reflection",
-      "medium shot",
-      "soft_lighting"
+      "soft lighting",
+      "high angle",
+      "from above",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -58,6 +59,6 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "The soaked towel rests across her chest while one hand remains beneath the bathwater."
+    "animaCaption": "Viewed from an intimate high angle through rising bath steam inside the retro tiled bathroom, adult Ran reclines in warm water with a soaked sheer white towel clinging across her chest while her other hand slips beneath the rippling surface between her thighs."
   }
 }

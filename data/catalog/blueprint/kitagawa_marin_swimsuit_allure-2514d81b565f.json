@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3179,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "kitagawa_marin_swimsuit_allure",
     "characterId": "kitagawa_marin",
@@ -14,7 +14,7 @@
     "location": "沙滩旁充满夏日气息的木质更衣冲淋木屋门口",
     "timeOfDay": "盛夏午后",
     "lighting": "艳阳穿过木屋屋檐的竹帘投下斜向金斑，照耀在黑色交叉绑带泳衣与白嫩细腻的肌肤上",
-    "camera": "medium full shot, eye level, dynamic gyaru fashion snapshot, vibrant modern tone",
+    "camera": "medium full shot, dynamic slightly low-angle three-quarter view outside the beach hut",
     "mood": "自信大方、狂热心动与毫不做作的纯粹辣妹魅力",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,10 @@
       "gyaru",
       "blush",
       "confident_smile",
-      "summer_sun"
+      "summer_sun",
+      "low_angle",
+      "three_quarter_view",
+      "dynamic_angle"
     ],
     "promptTokens": [
       "1girl",
@@ -52,11 +55,15 @@
       "blush",
       "bright afternoon sun",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "medium full shot",
+      "slightly low angle",
+      "three-quarter view",
+      "dynamic angle"
     ],
     "negativeTokens": [],
-    "promptProse": "Kitagawa Marin steps proudly from a seaside wooden changing hut in her custom black criss-cross strappy bikini, hands on her hips with a radiant, confident gyaru smile.",
-    "animaCaption": "Bright afternoon sunbeams accentuate every curve of her custom black bikini as the enthusiastic gyaru shows off her look.",
+    "promptProse": "Shot from a vibrant slightly low three-quarter full-length perspective just outside a wooden beach changing hut, Kitagawa Marin steps forward proudly in her custom black criss-cross strappy bikini, hands planted on her hips as she leans slightly in with a dazzling, blushing gyaru smile under bright afternoon sun.",
+    "animaCaption": "Captured from a dynamic slightly low three-quarter angle outside the seaside wooden changing hut, Marin steps out proudly in her black criss-cross strappy bikini with ring hardware, leaning slightly forward with hands on hips. Bright afternoon sun catches her pink-tipped blonde hair and radiant, blushing gyaru smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

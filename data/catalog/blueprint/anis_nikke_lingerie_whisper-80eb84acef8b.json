@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_nikke_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3378,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T14:37:35.838189900+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "anis_nikke_lingerie_whisper",
     "characterId": "anis_nikke",
@@ -14,7 +14,7 @@
     "location": "前哨基地指挥官宿舍公用客厅沙发",
     "timeOfDay": "深夜",
     "lighting": "电视机屏幕频闪的荧白光线与冰箱开门溢出的冷白灯影，映照出真实接地气的深夜生活感",
-    "camera": "随性生活化的中景侧面，捕捉微胖丰满曲线与毫无包袱的松弛感",
+    "camera": "side three-quarter angle, medium shot",
     "mood": "完全放松、毫无防备的熟络与老友般的温馨",
     "adult": true,
     "sampleRating": "R15",
@@ -30,27 +30,31 @@
       "slouching_on_couch",
       "soda_can",
       "yellow_white_tank_top",
-      "booty_shorts",
+      "grey_sleep_shorts",
       "leg_over_armrest",
-      "plump_curves",
       "tv_glow",
-      "hilarious_casual"
+      "side_view",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
-      "yellow tank top",
-      "grey shorts",
+      "yellow ribbed tank",
+      "grey sleep shorts",
       "slouching in armchair",
       "holding soda can",
       "leg over armrest",
       "curvy",
       "relaxed smirk",
+      "looking back",
       "dim lighting",
-      "screen glow",
-      "warm lighting"
+      "tv screen glow",
+      "refrigerator light",
+      "side three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Anis indulging in lazy late-night comfort in the outpost commander's quarters. She sports a relaxed yellow-and-white ribbed athletic tank top paired with grey cotton sleep shorts accentuating her full, curvaceous frame. Sprawling deep into a plush armchair with one leg slung over the armrest while savoring an iced soda can, she glances back with a hilariously uninhibited, affectionate comrade smirk. The cool flickering glow of the television screen and a spill of soft white light from the cracked refrigerator illuminate the room, casting casual shadows across the couch.",
-    "animaCaption": "Anis lounges in an armchair with one leg over the armrest, holding a cold can of soda. The cool flickering glow of the television screen and a spill of soft white light from the cracked refrigerator illuminate the room, casting casual shadows across the couch.",
+    "promptProse": "Captured from an uninhibited three-quarter side angle in the dim commander's lounge, Anis sprawls deep into a plush armchair wearing her yellow-and-white ribbed cotton tank top and grey sleep shorts, one bare leg slung lazily over the armrest. Holding an iced soda can in flickering blue TV glow and soft fridge spill light, she throws back a hilarious, affectionate smirk.",
+    "animaCaption": "Viewed from a casual three-quarter side medium shot in a dim late-night room lit by flickering TV light and a cracked fridge, Anis sprawls across an armchair with one leg slung over the armrest in her yellow-and-white ribbed tank top and grey sleep shorts, sipping soda with a cheeky smirk.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

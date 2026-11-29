@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_basketball_court_towel_water",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1495,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_basketball_court_towel_water",
     "title": "山田杏奈 · 篮球场边拧开的水瓶",
@@ -16,7 +16,7 @@
     "action": "拧开水瓶握住瓶盖，用鞋尖轻停滚来的篮球。",
     "timeOfDay": "afternoon",
     "lighting": "clear afternoon open shade",
-    "camera": "full body",
+    "camera": "full body, slightly low-angle three-quarter courtside bench view",
     "mood": "青春荷尔蒙、阳光运动",
     "sceneTags": [
       "basketball_court",
@@ -28,9 +28,11 @@
       "foot_on_ball",
       "towel",
       "afternoon_light",
-      "medium_shot"
+      "full_body",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Seated on the courtside bench, she holds the opened bottle in one hand and its cap in the other while stopping the rolling basketball with her shoe in clear afternoon shade.",
+    "promptProse": "Captured from a natural slightly low three-quarter full-body perspective along the shaded basketball-court bench, Yamada holds an opened water bottle and its cap in separate hands with a white towel around her neck while pinning a rolling basketball beneath her shoe in clear afternoon shade.",
     "promptTokens": [
       "water bottle",
       "basketball",
@@ -42,7 +44,9 @@
       "holding cap",
       "afternoon shade",
       "sunlight",
-      "soft_lighting"
+      "soft lighting",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One shoe stops the ball while her hands hold the bottle and cap separately."
+    "animaCaption": "Shot from a relaxed slightly low three-quarter full-body angle beside the shaded courtside bench, Yamada sits with a white towel looped around her neck holding an open water bottle in one hand and its cap in the other. Her sneaker stops a rolling basketball neatly on the court floor in crisp afternoon light."
   }
 }

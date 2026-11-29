@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3444,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "shinano_swimsuit_allure",
     "characterId": "shinano",
@@ -14,7 +14,7 @@
     "location": "浮樱神社旁的静谧私享夜海浅礁",
     "timeOfDay": "深夜",
     "lighting": "清冷银白月光洒在肩头与水面，海水泛着幽蓝生物荧光",
-    "camera": "广角微俯视，九尾与微澜水面形成优美水墨构图",
+    "camera": "广角高机位俯视斜角（wide-angle, high angle from above, three-quarter view），九尾与微澜荧光水面展开水墨构图",
     "mood": "朦胧空灵、如梦似幻、清雅沉静",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "kimono_monokini",
       "bioluminescence",
       "dreamy",
-      "ethereal"
+      "ethereal",
+      "high_angle",
+      "from_above",
+      "wide_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "fox ears",
@@ -45,11 +49,15 @@
       "reef rock",
       "night beach",
       "moon",
-      "glowing water"
+      "glowing water",
+      "high angle",
+      "from above",
+      "wide-angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Shinano resting gracefully on a moonlit sea reef submerged in calm nighttime tides. She wears an elegant midnight indigo kimono-inspired wrap monokini with sheer star-patterned chiffon drapes. Her nine magnificent fluffy fox tails fan out lazily across the water which glimmers with gentle blue bioluminescence. She gazes softly with half-lidded amethyst eyes beneath silver hair bathed in celestial moonlight.",
-    "animaCaption": "Shinano reclines on a reef in the calm night sea, her fox tails drifting on the water.",
+    "promptProse": "Seen from an expansive wide-angle high perspective looking down upon a moonlit coastal reef, Shinano reclines serenely in an indigo kimono-inspired wrap monokini draped in star-patterned sheer chiffon. Her nine huge fluffy fox tails spread like ink clouds across calm nighttime water shimmering with soft blue bioluminescence as she gazes upward under silver moonlight.",
+    "animaCaption": "Captured from a sweeping wide-angle high perspective looking down over the moonlit ocean reef, Shinano reclines gracefully in her midnight indigo kimono-wrap swimsuit and sheer chiffon drapes. Her nine vast fox tails fan lazily across calm water sparkling with soft blue bioluminescence.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

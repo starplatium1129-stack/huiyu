@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_snow_spring",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 449,
   "createdAt": null,
-  "updatedAt": "2026-11-05T17:31:59.370Z",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_r18_snow_spring",
     "title": "爱蜜莉雅 · 雪中温泉",
@@ -15,7 +15,7 @@
     "action": "浸泡在落雪飘散的露天雪温泉中，微捧温水抚过冰肌玉骨",
     "timeOfDay": "白天",
     "lighting": "soft steam and pale winter light",
-    "camera": "cowboy shot, waterline view",
+    "camera": "steamy slightly high waterline three-quarter angle across milky snow-rimmed hot spring catching translucent wet towel and melting ice crystals, cowboy shot",
     "mood": "圣洁羞赧",
     "sceneTags": [
       "open-air_hot_spring",
@@ -23,9 +23,13 @@
       "steam",
       "rocks",
       "winter",
-      "intimate"
+      "intimate",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "On a submerged stone step in the milky spring, she grips the rock edge while her other hand moves beneath the ripples, melting tiny ice crystals. Pale winter light reaches the water through steam and falling snow.",
+    "promptProse": "Viewed from a steamy slightly elevated waterline three-quarter perspective across the snowy open-air hot spring, adult Emilia reclines on a submerged stone step in a wet translucent towel gripping the rock while moving her other hand beneath steaming ripples amid falling snow.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -42,7 +46,11 @@
       "cowboy shot",
       "hand on rock",
       "ice crystals",
-      "winter light"
+      "winter light",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -66,6 +74,6 @@
       "re:zero"
     ],
     "identityProseOverride": "Emilia from Re:Zero, with silver-white hair pinned in a bun, pointed half-elf ears, amethyst eyes and a white flower hair clip.",
-    "animaCaption": "One hand grips the rock edge while the other remains beneath the ripples."
+    "animaCaption": "Viewed from a steamy slightly elevated waterline three-quarter angle in the snowy outdoor spring, adult Emilia reclines against the stone edge in a wet see-through bath towel gripping the rock with one hand while slipping the other between her legs beneath melting ripples."
   }
 }

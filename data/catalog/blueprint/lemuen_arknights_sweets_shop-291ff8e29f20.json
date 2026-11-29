@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_sweets_shop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 559,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "坐在靠窗桌边的轮椅上，一手托住草莓圣代，另一手把一勺冰淇淋递向画面外同伴。",
-    "camera": "medium close-up",
+    "camera": "slightly high angle, three-quarter medium close-up",
     "category": "泰拉都市",
     "characterId": "lemuen_arknights",
     "description": "装潢雅致的拉特兰露天甜品店内，蕾缪安坐在轮椅上，双手捧着点缀着金箔与草莓的高级特制圣代，嘴角噙着温柔满足的笑意——「拉特兰人对甜食的执着可是铭刻在源石律法里的哦。来，张开嘴，尝尝这一口香草奶油冰淇淋。」",
@@ -17,7 +17,7 @@
     "mood": "甜美放松",
     "negativeTokens": [],
     "outfitId": "baking_apron_loungewear",
-    "promptProse": "Lemuen supports the strawberry sundae with one hand and offers a spoonful toward the viewer with the other. Warm shop light glints on the glass beside her wheelchair.",
+    "promptProse": "Captured from a cozy slightly high three-quarter medium close-up by a glowing patisserie window, Lemuen cradles a tall strawberry sundae in one hand from her wheelchair and offers a neat spoonful forward with a gentle, teasing smile.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -28,7 +28,9 @@
       "holding sundae",
       "offering spoon",
       "warm lighting",
-      "close up"
+      "slightly high angle",
+      "three-quarter view",
+      "medium close-up"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -36,11 +38,14 @@
       "sweets",
       "sundae",
       "afternoon",
-      "shop",
-      "wheelchair"
+      "wheelchair",
+      "warm_lighting",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_close_up"
     ],
     "timeOfDay": "午后",
     "title": "蕾缪安 · 甜品店",
-    "animaCaption": "One hand supports the sundae while the other offers a spoonful toward the viewer."
+    "animaCaption": "Viewed from a warm slightly high three-quarter medium close-up beside a sunlit sweets-shop window, Lemuen steadies a strawberry sundae glass in her wheelchair and extends a tempting spoonful with a playful smile."
   }
 }

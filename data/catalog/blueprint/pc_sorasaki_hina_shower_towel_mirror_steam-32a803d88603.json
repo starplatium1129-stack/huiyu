@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19073,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
     "characterId": "sorasaki_hina",
@@ -15,7 +15,7 @@
     "action": "赤足立于雾气镜前抬手轻拢湿发，透过镜面微羞回望",
     "timeOfDay": "夜晚浴后",
     "lighting": "镜柜暖白柔光穿透轻薄水雾，映出润泽肩颈与发梢水光",
-    "camera": "平视中近景，水汽镜面营造柔和私密氛围",
+    "camera": "over-the-shoulder three-quarter mirror angle through bathroom steam, medium close-up, depth of field",
     "mood": "温润、微羞、松弛安心的日常亲近",
     "category": "浴后微光",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "blushing",
       "standing",
       "warm_lighting",
-      "indoors"
+      "indoors",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "looking_back",
+      "depth_of_field"
     ],
     "promptTokens": [
       "steamy bathroom mirror",
@@ -41,10 +45,15 @@
       "bare shoulders",
       "warm vanity light",
       "medium close-up",
-      "indoors"
+      "indoors",
+      "over-the-shoulder",
+      "three-quarter view",
+      "looking back",
+      "mirror reflection",
+      "depth of field"
     ],
-    "promptProse": "Standing barefoot before the softly misted bathroom mirror after a hot shower, Hina gathers her damp silver hair over one bare shoulder while beads of warm moisture linger along her collarbones. Her white waffle-weave towel piped in soft purple stays knotted neatly across her chest as she meets the viewer's reflection with a faint flush.",
-    "animaCaption": "Before the misted bathroom mirror, she sweeps her damp hair over one bare shoulder with a faint blush.",
+    "promptProse": "Framed from an angled over-the-shoulder perspective before the misted bathroom vanity mirror, Hina gathers her damp silver hair over one bare shoulder and meets the viewer’s gaze through the steamy reflection with a faint blush above her purple-piped white towel wrap.",
+    "animaCaption": "Framed from an angled over-the-shoulder bathroom perspective catching her flushed reflection in the misted mirror, she sweeps damp silver hair over one bare shoulder.",
     "negativeTokens": [],
     "nsfwTokens": [
       "bath towel wrap",

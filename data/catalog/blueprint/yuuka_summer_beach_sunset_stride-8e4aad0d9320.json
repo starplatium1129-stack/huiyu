@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_summer_beach_sunset_stride",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 917,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "坐在白色海滩折叠椅上，单手扶着太阳伞遮阳帽，脸颊泛红娇羞侧望",
-    "camera": "cowboy shot, golden hour",
+    "camera": "slightly low three-quarter side angle beneath beach parasol, warm sunset rim light on ocean, cowboy shot",
     "category": "海滨度假",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "浪漫心动",
     "negativeTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Yuuka sits beneath the parasol with one hand holding her visor against the breeze, looking shyly toward the viewer. Sunset lights the edge of her hair and the white wrap against the orange-pink sea.",
+    "promptProse": "Captured from a warm, slightly low three-quarter side angle beneath the shaded beach parasol, Yuuka steadies her visor with one hand against the ocean breeze and glances shyly toward the viewer as orange-pink sunset light rims her hair and white wrap.",
     "promptTokens": [
       "sitting",
       "beach chair",
@@ -29,7 +29,11 @@
       "sunset",
       "hand on visor",
       "blush",
-      "cowboy shot"
+      "cowboy shot",
+      "from side",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,12 +47,16 @@
       "sun_umbrella",
       "sandals",
       "blush",
-      "thighs"
+      "thighs",
+      "from_side",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "黄昏日落",
     "title": "早濑优香 · 碧海落日下的海风微抚",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds her visor against the breeze beneath the parasol."
+    "animaCaption": "Captured from a warm slightly low three-quarter side angle beneath the beach parasol, one hand steadies her visor against the sunset breeze as she looks shyly toward you."
   }
 }

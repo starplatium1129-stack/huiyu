@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_floor22_cabin_cooking_breakfast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1363,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "asuna_floor22_cabin_cooking_breakfast",
     "title": "结城明日奈 · 22层木屋的暖心早餐",
@@ -15,7 +15,7 @@
     "action": "双手端木托盘送来热三明治，在原木餐桌旁停步微笑。",
     "timeOfDay": "morning",
     "lighting": "soft morning window light",
-    "camera": "medium shot, eye level, breakfast tray in foreground",
+    "camera": "inviting first-person slightly high lakeside-cabin table angle with steaming toasted-sandwich wooden tray approaching in foreground, medium shot",
     "mood": "甜美娇妻、无比幸福",
     "sceneTags": [
       "cabin_kitchen",
@@ -30,9 +30,14 @@
       "bright_smile",
       "lake_window",
       "morning_light",
-      "medium_shot"
+      "medium_shot",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "She stops beside the dining table and offers the wooden tray of toasted sandwiches toward the viewer with both hands, watching their reaction with a light smile. Morning window light catches the bread and steam from the tea already on the table.",
+    "promptProse": "Captured from an inviting first-person slightly elevated three-quarter perspective beside the lakeside cabin table, Asuna holds out a wooden breakfast tray of hot grilled sandwiches with both hands while morning window light catches rising tea steam.",
     "promptTokens": [
       "cabin",
       "breakfast tray",
@@ -44,7 +49,12 @@
       "holding tray",
       "both hands",
       "steam",
-      "window light"
+      "window light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -59,6 +69,6 @@
       "cooking",
       "girlfriend"
     ],
-    "animaCaption": "She offers the tray toward the viewer beside the dining table."
+    "animaCaption": "Captured from an inviting first-person slightly elevated angle beside the Floor 22 cabin dining table, Asuna steps in offering a wooden tray of steaming toasted sandwiches with a bright morning smile."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_book_stool_library",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3943,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "ikaros_maid_book_stool_library",
     "characterId": "ikaros",
@@ -16,23 +16,26 @@
     "action": "站上矮凳，把合起的书推回最高一层",
     "timeOfDay": "上午",
     "lighting": "晴日窗光从书柜左侧照入",
-    "camera": "低机位全身，矮凳与书架顶留白",
+    "camera": "low-angle three-quarter full-body library shot looking up from low stool toward top shelf space and morning window beam",
     "mood": "认真",
     "promptTokens": [
       "solo",
-      "standing",
-      "arm up",
-      "holding book",
-      "bookshelf",
-      "maid",
-      "apron",
-      "indoors",
-      "sunlight",
+      "quiet library",
+      "standing on low wooden stool",
+      "heels lifted",
+      "reaching arm up to top bookshelf",
+      "sliding book into gap",
+      "black maid dress",
+      "white bib apron",
+      "clear morning light from left",
       "from below",
-      "full body"
+      "low angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
-    "promptProse": "Still in her black maid dress and white bib apron, Ikaros stands on a low stool in front of the bookcase. One hand braces against the shelf while she slides the returned book into the gap with the other. Clear morning light from the left follows the edge of the shelf.",
-    "animaCaption": "Her heels lift slightly as she reaches the top shelf to slide the book back between its neighbors.",
+    "promptProse": "Shot from a crisp low-angle three-quarter full-body perspective beside the towering library bookcase, Ikaros balances on a low wooden stool in her black maid dress and white apron, bracing one hand while sliding a book into the top gap in bright morning sunlight.",
+    "animaCaption": "Shot from a crisp low-angle three-quarter full-body view beside the tall bookcase, she rises slightly on her toes atop a low stool sliding a returned book into the top shelf under clear morning light.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -43,6 +46,19 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "library",
+      "bookshelf",
+      "low_stool",
+      "reaching_up",
+      "holding_book",
+      "maid_uniform",
+      "morning_sunlight",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "full_body"
+    ]
   }
 }

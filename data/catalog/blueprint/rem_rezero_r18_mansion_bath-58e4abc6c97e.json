@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_mansion_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 439,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_r18_mansion_bath",
     "title": "雷姆 · 宅邸浴汤的温润水波",
@@ -15,22 +15,21 @@
     "action": "浸浴于大理石浴池，头顶白毛巾，一手搭池沿一手捧起清水，眼神全心全意仰望观众",
     "timeOfDay": "夜晚",
     "lighting": "摇曳暖金烛光与水面漫反射柔光",
-    "camera": "from front, facing viewer, eye level medium shot",
+    "camera": "medium shot, slightly high-angle three-quarter view from above the candlelit bath rim",
     "mood": "全心信赖的深情与浴汤温存的安宁",
     "sceneTags": [
       "mansion_bath",
       "marble_pool",
       "steam",
-      "towel_on_head",
+      "white_towel_wrap",
       "candlelight",
       "blue_short_hair",
       "water_ripples",
-      "facing_viewer"
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Rem sits at the edge of the mansion bath facing the viewer snugly wrapped in a white bath towel, her delicate collarbone, cleavage, and shoulders kissed by water droplets; warm steam and candlelight catch the rosy blush across her cheeks as she gazes up lovingly.",
+    "promptProse": "Framed from an intimate slightly high three-quarter perspective overlooking the candlelit marble bath, Rem perches on the rim wrapped in a damp white towel that accents her water-beaded shoulders, collarbone, and cleavage as rising steam warms her bashful, devoted smile.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking at viewer",
       "eye contact",
       "Rem ReZero",
@@ -51,7 +50,9 @@
       "warm candlelight",
       "heavy blush",
       "bashful smile",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "from behind",
@@ -67,7 +68,7 @@
     "adultArtistHint": "@anmi",
     "outfitId": "bath_towel",
     "sampleRating": "R15",
-    "animaCaption": "Facing the viewer on the bath rim, her white towel wrap reveals her delicate collarbone, cleavage, and shoulders glistening with water droplets.",
+    "animaCaption": "Seen from a warm slightly high three-quarter angle beside the steaming marble mansion bath, Rem sits on the stone rim wrapped snugly in a wet white bath towel revealing her cleavage, bare shoulders, and glistening collarbone dotted with droplets. Floating petals and candlelight glow across her rosy blush and loving smile.",
     "coverageTags": [
       "iconic"
     ]

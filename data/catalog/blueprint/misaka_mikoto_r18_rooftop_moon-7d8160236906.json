@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_rooftop_moon",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 399,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "正面微侧站立，一手捏住胸前卡死的拉链、一手绷紧裙摆，领口与侧缝在相反受力下敞开",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, low-angle front three-quarter view",
+    "camera": "cowboy shot, low-angle three-quarter view beside the moonlit observation window",
     "category": "成人",
     "characterId": "misaka_mikoto",
     "description": "二十岁后的美琴参加完学园都市研究晚宴，独自躲进高层观景台的私密休息间。深蓝礼裙的前拉链卡在胸骨下方，她一手捏住发烫的金属拉片、一手向下绷紧裙摆，拉开的领口挤出成熟胸线，侧缝也因受力绽开露出黑色蕾丝与大腿勒痕。月光和电弧映亮她通红的耳尖——「不许笑！一定是电磁场让拉链卡住了……先把视线移开，我自己能处理。」",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "navy_front_zip_gown",
-    "promptProse": "Mikoto pulls the stuck zipper and dress hem in opposite directions, opening the neckline and side seam over black lace. Moonlight through the floor-length window meets city neon and small electric arcs along the gown edge.",
+    "promptProse": "Captured from a low three-quarter perspective beside the panoramic night lounge glass, Mikoto pulls at the jammed front zipper and dress hem in opposite directions, parting her navy evening gown over black lace lingerie as moonlight, neon glow, and tiny blue sparks trace the fabric edge.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -38,7 +38,10 @@
       "pulling zipper",
       "neon lights",
       "electric sparks",
-      "cowboy shot"
+      "cowboy shot",
+      "low angle",
+      "three-quarter view",
+      "from below"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -50,10 +53,13 @@
       "electric_sparks",
       "moonlight",
       "night",
-      "intimate"
+      "intimate",
+      "low_angle",
+      "three_quarter_view",
+      "from_below"
     ],
     "timeOfDay": "夜晚",
     "title": "御坂美琴 · 城市观景层的礼裙拉链事故",
-    "animaCaption": "One hand pulls the stuck front zipper while the other stretches the dress hem in the opposite direction."
+    "animaCaption": "Shot from a dramatic low three-quarter angle beside the floor-to-ceiling observation lounge window, Mikoto tugs her jammed navy front-zip evening gown in opposite directions, parting the neckline over black lace lingerie and a partially exposed breast. Crisp moonlight mixes with city neon and tiny blue electric arcs along the strained fabric."
   }
 }

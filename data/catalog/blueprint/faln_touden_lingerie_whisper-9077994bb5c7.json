@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3419,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "faln_touden_lingerie_whisper",
     "characterId": "faln_touden",
@@ -14,7 +14,7 @@
     "location": "迷宫深处安全营地石洞篝火旁铺设的睡袋上",
     "timeOfDay": "睡前",
     "lighting": "迷宫营地篝火跳跃的橙红火光与魔力防卫结界透出的淡金微芒交相辉映",
-    "camera": "eye level, medium shot",
+    "camera": "slightly high angle, from above, three-quarter view, medium shot",
     "mood": "质朴温馨、心满意足、吃饱喝足后的幸福微醺",
     "adult": true,
     "sampleRating": "R15",
@@ -31,10 +31,10 @@
       "campfire_embers",
       "wheat_yellow_cotton_nightdress",
       "holding_soup_bowl",
-      "flushed_cheeks",
-      "blonde_hair",
       "sitting_in_sleeping_bag",
-      "wholesome_feast"
+      "slightly_high_angle",
+      "from_above",
+      "medium_shot"
     ],
     "promptTokens": [
       "sitting",
@@ -49,12 +49,14 @@
       "stone cave",
       "campfire",
       "warm firelight",
-      "eye level",
+      "slightly high angle",
+      "from above",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Nestled cross-legged inside her sleeping bag beside a safe dungeon campfire, Falin Touden wears a roomy unbleached wheat-yellow cotton nightdress with a scalloped lace collar and gathered sleeves. Holding a thick earthenware bowl in both hands with rosy cheeks and a contented closed-eye smile, she basks in warm flickering firelight.",
-    "animaCaption": "Seated cross-legged inside her cozy sleeping bag in a roomy wheat-yellow scalloped-lace cotton nightdress, she cradles a warm earthenware soup bowl in both hands with rosy cheeks and a blissed-out closed-eye smile. Crackling orange campfire light warms the quiet stone cave.",
+    "promptProse": "Captured from a cozy slightly high three-quarter angle beside a safe dungeon campfire, Falin Touden nestles cross-legged inside her sleeping bag in an unbleached wheat-yellow cotton nightdress with a scalloped lace collar and gathered cuffs. Cradling a thick earthenware soup bowl in both hands with rosy cheeks and a contented closed-eye smile, she basks in the flickering firelight.",
+    "animaCaption": "Viewed from a gentle slightly high three-quarter angle inside a quiet stone cave, Falin sits cross-legged in her sleeping bag wearing a roomy wheat-yellow scalloped-lace cotton nightdress, cradling a warm soup bowl with rosy cheeks and a blissed-out closed-eye smile. Flickering orange campfire light warms the dungeon camp.",
     "nsfwTokens": [
       "yellow nightgown",
       "cotton nightdress",

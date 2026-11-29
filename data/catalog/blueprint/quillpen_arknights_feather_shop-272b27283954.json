@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_feather_shop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 621,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "端着装有碎冰的果味鸡尾酒，将吸管轻轻转向观众，邀请对方品尝。",
-    "camera": "medium close-up shot",
+    "camera": "medium close-up, slightly low-angle three-quarter view across the glowing dusk bar counter",
     "category": "泰拉都市",
     "characterId": "quillpen_arknights",
     "description": "吧台柔和的暖光下，拉菲艾拉端着盛满气泡碎冰的高脚玻璃杯，用吸管小口品尝着自己研发的新配方果味鸡尾酒。她满足地弯起嘴角，将吸管递到你的嘴边——「甜甜的……还有点果香。博士快尝一口，这是我最喜欢的新配方！」",
@@ -19,7 +19,7 @@
       "empty glass"
     ],
     "outfitId": "classic_bartender_apron",
-    "promptProse": "La Pluma offers the iced cocktail, turning its straw toward the viewer. Warm bar light glints through the amber drink and ice beside her fingers.",
+    "promptProse": "Viewed from an inviting slightly low three-quarter angle across the glowing bar counter at dusk, La Pluma slides a chilled amber cocktail forward and angles the straw toward the viewer with a gentle, proud bartender's smile.",
     "promptTokens": [
       "cocktail",
       "drinking straw",
@@ -28,10 +28,11 @@
       "smile",
       "bar",
       "dusk",
-      "close-up",
       "offering drink",
       "warm lighting",
-      "medium close up"
+      "three-quarter view",
+      "slightly low angle",
+      "medium close-up"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,12 +42,15 @@
       "ice_cubes",
       "tasting",
       "dusk",
-      "bartender"
+      "bartender",
+      "three_quarter_view",
+      "low_angle",
+      "medium_close_up"
     ],
     "timeOfDay": "黄昏",
     "title": "羽毛笔 · 特调品尝",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She turns the cocktail straw toward the viewer above the ice and lemon."
+    "animaCaption": "Captured from a warm slightly low three-quarter perspective across the dusk-lit bar counter, La Pluma extends an iced lemon cocktail and gently turns the straw toward the viewer with a soft smile. Amber bar light glints brightly through ice cubes and citrus beside her fingers."
   }
 }

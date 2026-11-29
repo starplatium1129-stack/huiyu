@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_festival",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2399,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_festival",
     "characterId": "yarai_miu",
@@ -16,25 +16,39 @@
     "action": "美羽拿起其中一枚，认真看了看",
     "timeOfDay": "evening",
     "lighting": "stall lantern light",
-    "camera": "medium shot",
+    "camera": "festive slightly low three-quarter promenade angle framed by glowing red paper lanterns and bustling stalls behind, medium shot",
     "mood": "犹豫",
-    "promptProse": "Strolling through a bustling summer festival promenade at night, Miu holds up a red paper lantern with a cheerful smile. Warm festival lanterns and colorful stalls line the path behind her, creating a lively evening atmosphere.",
+    "promptProse": "Framed from a lively slightly low three-quarter perspective along a bustling summer festival promenade at night, Miu lifts a glowing red paper lantern and turns with a cheerful playful smile framed by warm lantern strings and market stalls.",
     "promptTokens": [
+      "lively summer festival promenade",
       "standing",
-      "holding paper lantern",
-      "festival stalls",
-      "paper lanterns",
-      "night",
-      "summer festival",
-      "playful smile",
-      "medium shot"
+      "holding up glowing red paper lantern",
+      "turning with cheerful playful smile",
+      "strings of warm lanterns",
+      "colorful night market stalls behind",
+      "summer evening bokeh",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing along the lively night festival promenade, she holds up a glowing red paper lantern and turns with a cheerful, playful smile. Strings of warm lanterns and colorful market stalls brighten the summer evening behind her.",
+    "animaCaption": "Framed from a lively slightly low three-quarter angle along the lantern-lit summer festival path, she lifts a glowing red paper lantern turning with a bright, playful evening smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "summer_festival",
+      "paper_lantern",
+      "festival_stalls",
+      "night",
+      "playful_smile",
+      "warm_lantern_light",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

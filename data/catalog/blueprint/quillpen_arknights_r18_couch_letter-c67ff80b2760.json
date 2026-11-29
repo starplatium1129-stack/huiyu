@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_couch_letter",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 624,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "斜倚沙发阅读来信，一手持纸，另一手留在裙边。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "intimate medium shot, slightly high-angle diagonal three-quarter view across the bar booth",
     "category": "成人",
     "characterId": "quillpen_arknights",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "grey_jacket_skirt",
-    "promptProse": "La Pluma lies diagonally across the couch reading a private letter, her other hand beneath her skirt. A dim amber floor lamp lights the paper edge, with faint neon spill reaching the couch.",
+    "promptProse": "Seen from a hushed slightly high diagonal three-quarter perspective inside the closed tavern booth, adult La Pluma sprawls across the leather sofa with her jacket parted, shirt lifted, and one stocking slipped down, reading a private letter in one hand while touching herself beneath her skirt in warm amber and neon glow.",
     "promptTokens": [
       "adult",
       "grey jacket",
@@ -43,7 +43,10 @@
       "reading",
       "neon light",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view",
+      "diagonal composition"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -53,10 +56,13 @@
       "cocktail_glass",
       "night",
       "blanket",
-      "after_hours"
+      "after_hours",
+      "high_angle",
+      "three_quarter_view",
+      "diagonal_composition"
     ],
     "timeOfDay": "深夜",
     "title": "羽毛笔 · 包厢微醺",
-    "animaCaption": "One hand holds the private letter diagonally above the couch."
+    "animaCaption": "Framed from a dim slightly high diagonal three-quarter angle across the after-hours leather bar booth, adult La Pluma reclines tipsily with her grey jacket open, white shirt lifted topless, and one stocking slipped down. Holding a private letter up in one hand to read under amber lamplight and faint neon, she slips her other hand beneath her charcoal skirt to pleasure herself."
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_tatami_kimono_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "侧卧在和室草席被褥上，深蓝和服衣襟微敞露出白皙锁骨与肩颈，单手轻轻攥住衣角，在竹影月色与灯影交织中偏头凝望",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, lying on side on futon, moonlit japanese tatami room",
+    "camera": "intimate high-angle three-quarter bedside view looking down across moonlit futon, loosened blue kimono collar, and bare shoulder, cowboy shot",
     "category": "私密温存",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -24,7 +24,7 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "casual_blue_kimono",
-    "promptProse": "Ryougi Shiki reclines on her side atop a futon in a quiet tatami room, her dark-blue kimono loosened at the collar to bare her neck and shoulders while one hand holds the edge of the fabric. Cool moonlight filters through the shoji screen alongside the gentle glow of a paper lantern as she looks quietly toward the viewer.",
+    "promptProse": "Seen from an intimate high-angle three-quarter perspective looking down over the moonlit tatami futon, Ryougi Shiki lies on her side with her dark-blue kimono loosened off her shoulders and one hand holding the fabric edge, gazing softly up beneath cool shoji moonlight and warm paper-lantern glow.",
     "promptTokens": [
       "short black hair",
       "dark eyes",
@@ -45,7 +45,11 @@
       "moonlight",
       "paper lantern",
       "soft lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -56,14 +60,18 @@
       "kimono",
       "off_shoulder",
       "lying_on_side",
-      "moonlight"
+      "moonlight",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "两仪式 · 榻榻米和服半敞的深情仰卧",
     "nsfwTokens": [
       "bare legs"
     ],
-    "animaCaption": "She rests on her side on a futon in soft moonlight.",
+    "animaCaption": "Seen from an intimate high-angle three-quarter view over the moonlit tatami futon, Shiki reclines on her side with her blue kimono loosened off one bare shoulder and bare legs peeking free, resting her cheek on one arm as she gazes softly upward.",
     "compositionIntent": "single"
   }
 }

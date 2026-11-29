@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_watermelon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 908,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "蹲在西瓜旁研究",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, slightly low angle",
+    "camera": "slightly low crouched three-quarter poolside angle looking down at watermelon, medium shot, depth of field",
     "category": "泳装夏日",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Crouching beside the watermelon, she steadies it with one hand and aligns the plastic knife against its rind with the other.",
+    "promptProse": "Shot from a slightly low three-quarter angle at crouch height beside the sunlit pool deck, Kazusa focuses seriously downward, steadying the striped watermelon with one hand while lining up the plastic knife against its rind.",
     "promptTokens": [
       "watermelon",
       "plastic knife",
@@ -35,7 +35,13 @@
       "hair buns",
       "sunlight",
       "holding watermelon",
-      "knife against rind"
+      "knife against rind",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "looking down",
+      "medium shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -44,10 +50,15 @@
       "summer",
       "swimsuit",
       "watermelon",
-      "blue_archive"
+      "blue_archive",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "looking_down",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "杏山和纱 · 泳池边切西瓜的认真瞬间",
-    "animaCaption": "One hand steadies the watermelon while the other aligns the plastic knife."
+    "animaCaption": "Shot from a slightly low crouched three-quarter poolside angle, one hand steadies the summer watermelon while the other carefully aligns the plastic knife against its rind."
   }
 }

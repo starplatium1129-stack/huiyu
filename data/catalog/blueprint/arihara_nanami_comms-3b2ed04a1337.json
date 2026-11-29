@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_comms",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2442,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_comms",
     "characterId": "arihara_nanami",
@@ -16,26 +16,41 @@
     "action": "听到信号重新接通，她才放下另一只手中的记录本",
     "timeOfDay": "night",
     "lighting": "corridor light",
-    "camera": "cowboy shot",
+    "camera": "slightly low three-quarter corridor side angle with receding fluorescent reflections and tense shadows, cowboy shot",
     "mood": "警觉",
-    "promptProse": "In a dimly lit, modern building corridor, Nanami pauses to adjust her earpiece, holding a leather-bound notebook in her other hand as the communication signal flickers back to life. The overhead fluorescent lights cast crisp shadows against the sleek wall, emphasizing the quiet, tense anticipation of her mission.",
+    "promptProse": "Framed from a taut slightly low three-quarter side perspective stretching down a dimly lit modern corridor at night, Nanami halts to steady her flickering earpiece while holding a leather notebook tightly against her side amidst crisp architectural shadows.",
     "promptTokens": [
-      "modern building corridor",
-      "holding notebook",
-      "touching earpiece",
-      "overhead fluorescent light",
-      "crisp shadows",
-      "sleek wall",
-      "tense atmosphere",
+      "dim modern building corridor",
+      "halting beside sleek wall",
+      "holding leather notebook",
+      "steadying communication earpiece",
+      "ceiling fluorescent strips",
+      "crisp architectural shadows",
+      "tense alert expression",
       "night",
-      "cowboy shot"
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Halted in a dim modern corridor at night, she lifts one hand to steady her earpiece while holding a leather notebook against her side in tense concentration. Overhead fluorescent lights cast crisp shadows along the sleek wall.",
+    "animaCaption": "Framed from a taut slightly low three-quarter side angle down the dim corridor, she pauses beside the sleek wall steadying her earpiece with a leather notebook gripped at her side.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "modern_corridor",
+      "holding_notebook",
+      "touching_earpiece",
+      "tense_expression",
+      "crisp_shadows",
+      "night",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view"
+    ]
   }
 }

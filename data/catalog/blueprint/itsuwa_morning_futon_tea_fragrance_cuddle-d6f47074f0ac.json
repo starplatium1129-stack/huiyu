@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_morning_futon_tea_fragrance_cuddle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2297,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "itsuwa_morning_futon_tea_fragrance_cuddle",
     "characterId": "itsuwa",
@@ -17,27 +17,30 @@
     "action": "整个人像小猫一样贴在你的怀中，小脸枕在你的臂弯里，双手紧紧搂着你的腰身",
     "timeOfDay": "morning",
     "lighting": "golden morning sunlight streaming across white sheets and tatami",
-    "camera": "close-up, eye level",
+    "camera": "soft overhead top-down angle across sunlit morning tatami futon and tangled white sheets, close-up",
     "mood": "温存与宁静",
-    "promptProse": "In warm golden morning light spilling across the rumpled tatami futon, Itsuwa curls against her partner's side with her cheek resting in the crook of his arm and both hands wrapped snugly around his waist in a serene, happy doze.",
+    "promptProse": "Seen from a serene overhead top-down angle across the golden morning tatami futon, Itsuwa curls tightly against her partner’s side with her cheek on his arm and both hands wrapped around his waist, her flushed bare shoulders peeking above tangled white sheets.",
     "promptTokens": [
       "1girl",
       "1boy",
       "hetero",
-      "lying",
-      "hug",
+      "lying together",
       "cuddling",
+      "hugging waist",
       "closed eyes",
-      "gentle smile",
-      "blush",
+      "blissful gentle smile",
+      "soft blush",
       "futon",
       "tatami",
-      "morning",
-      "sunlight",
-      "close-up"
+      "golden morning sunlight",
+      "from above",
+      "overhead",
+      "top-down",
+      "close-up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nestled closely against her partner's arm across the sunlit morning tatami futon with her bare shoulders peeking above the rumpled white sheets, she wraps both arms around his waist and rests peacefully with a blissful smile.",
+    "animaCaption": "Seen from a serene overhead top-down angle across the sunlit morning futon, she curls snugly against her partner’s arm with bare shoulders above rumpled sheets and a blissful smile.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +55,20 @@
       "bare arms",
       "messy sheets"
     ],
-    "nsfwProse": "Her loose white cotton wrap and tangled white sheets sit slipped down past her flushed bare shoulders and collarbones as she presses tightly against him."
+    "nsfwProse": "Her loose white cotton wrap and tangled white sheets sit slipped down past her flushed bare shoulders and collarbones as she presses tightly against him.",
+    "sceneTags": [
+      "tatami",
+      "futon",
+      "morning_sunlight",
+      "cuddling",
+      "hug",
+      "closed_eyes",
+      "gentle_smile",
+      "bare_shoulders",
+      "from_above",
+      "overhead",
+      "top_down",
+      "depth_of_field"
+    ]
   }
 }

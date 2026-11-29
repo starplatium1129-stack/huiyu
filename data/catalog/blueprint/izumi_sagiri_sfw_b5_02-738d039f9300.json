@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1524,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_02",
     "title": "和泉纱雾 · 直播开场前的招呼练习",
@@ -16,7 +16,7 @@
     "action": "朝桌上摄像头练习挥手，被自己的认真模样逗笑。",
     "timeOfDay": "evening",
     "lighting": "soft frontal desk light",
-    "camera": "medium shot, environmental portrait",
+    "camera": "slightly high angle, webcam pov, three-quarter medium shot",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "sitting_at_desk",
@@ -24,25 +24,25 @@
       "webcam",
       "drawing_tablet",
       "bear_plush_on_desk",
-      "keyboard",
-      "smiling",
-      "long_pants",
-      "legs_covered",
       "desk_light",
+      "slightly_high_angle",
+      "pov",
       "medium_shot"
     ],
-    "promptProse": "Seated at the drawing desk, she holds one hand raised toward the camera and laughs at her own earnest greeting; the desk lamp lights her face and the bear plush beside the keyboard.",
+    "promptProse": "Framed from a slightly elevated webcam POV above her drawing desk, Sagiri lifts one hand toward the lens and laughs at her own earnest opening greeting. Warm desk-lamp light illuminates her face, keyboard, and the bear plush sitting beside her tablet.",
     "promptTokens": [
       "waving",
-      "camera",
+      "webcam pov",
       "stuffed bear",
       "desk",
-      "medium shot",
       "sitting",
       "laughing",
       "keyboard",
       "drawing tablet",
-      "desk lamp"
+      "desk lamp",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +53,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She raises one hand toward the camera, laughing beside the bear plush and keyboard."
+    "animaCaption": "Seen from a slightly high webcam POV at her desk, Sagiri raises one hand to practice her stream greeting with a bright laugh beside her bear plush and keyboard."
   }
 }

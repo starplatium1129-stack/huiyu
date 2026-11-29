@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3193,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "hoshimi_miyabi_swimsuit_allure",
     "characterId": "hoshimi_miyabi",
@@ -14,7 +14,7 @@
     "location": "狂风呼啸但沙面平整如镜的空旷无际退潮海滩",
     "timeOfDay": "清晨",
     "lighting": "初升冷白朝阳从海平面地平线平射而来，在倒映着天空的水面镜面上拉出极长而凌厉的幽深影子",
-    "camera": "wide full shot, dramatic low angle, razor-sharp cinematic martial arts precision",
+    "camera": "full body, dramatic low-angle wide perspective across the mirror-like dawn shore",
     "mood": "极度专注、宗师般的超脱冷冽与内敛深邃的心绪",
     "adult": true,
     "sampleRating": "R15",
@@ -35,7 +35,12 @@
       "dark_hair",
       "purple_eyes",
       "early_dawn",
-      "martial_stillness"
+      "martial_stillness",
+      "low_angle",
+      "from_below",
+      "wide_angle",
+      "three_quarter_view",
+      "full_body"
     ],
     "promptTokens": [
       "1girl",
@@ -51,11 +56,16 @@
       "cold dawn sunlight",
       "stoic focused expression",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "full body",
+      "low angle",
+      "from below",
+      "wide-angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Hoshimi Miyabi stands in still, martial perfection on a mirror-like wet sand beach at dawn in her sleek white tactical monokini, her fox ears tuned to the wind as ocean spray settles around her.",
-    "animaCaption": "Razor-clean dawn light slices across the wet mirrored shore as the Section 6 chief finishes her morning blade forms.",
+    "promptProse": "Captured from a dramatic low wide-angle full-body vantage across a mirror-like wet sand shore at dawn, Hoshimi Miyabi finishes her morning blade form in a white tactical monokini, parting ocean spray settling around her calm, razor-focused silhouette.",
+    "animaCaption": "Shot from a dramatic low wide-angle perspective skimming the reflective wet sand at cold dawn, Miyabi stands in razor-sharp stillness in her sleek white tactical monokini completing a sword-sheathing motion as parted waves settle around her. Early sunlight slices cleanly across the mirrored shore and her stoic, focused expression.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_ferris_wheel_sunset",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1876,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_ferris_wheel_sunset",
     "characterId": "mizuhara_chizuru",
@@ -17,7 +17,7 @@
     "timeOfDay": "黄昏",
     "mood": "心跳害羞",
     "lighting": "透过车厢玻璃倾泻的浓烈金色夕阳光晕",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, angled three-quarter perspective inside the glass gondola, slightly low angle",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -31,7 +31,10 @@
       "sweet smile",
       "cowboy shot",
       "glass gondola",
-      "cityscape"
+      "cityscape",
+      "three-quarter view",
+      "slightly low angle",
+      "angled composition"
     ],
     "sceneTags": [
       "ferris_wheel",
@@ -41,15 +44,18 @@
       "blushing",
       "charming_smile",
       "romantic",
-      "intimacy"
+      "intimacy",
+      "three_quarter_view",
+      "low_angle",
+      "angled_composition"
     ],
-    "promptProse": "Chizuru, with long chestnut hair falling over her white dress, holds its hem on the left gondola seat. The short dark-haired young man beside her has a navy overshirt and khaki trousers. She turns to glance into his face as the last orange light climbs across both seats.",
+    "promptProse": "Viewed from a slightly low, angled three-quarter perspective inside the glass gondola, Chizuru sits on the left seat with long chestnut hair spilling over her red knit top as she smooths her white pleated skirt. Beside her, a short dark-haired young man in a navy overshirt and khaki trousers sits close while she steals a blushing side glance as the last orange sunset light climbs across both seats.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Chizuru, with long chestnut hair falling over her white dress, holds its hem on the left gondola seat. The short dark-haired young man beside her has a navy overshirt and khaki trousers. She turns to glance into his face as the last orange light climbs across both seats.",
+    "animaCaption": "Framed from an angled slightly low three-quarter perspective inside the glass Ferris wheel gondola, Chizuru sits on the left holding the hem of her white pleated skirt beneath her red knit top while glancing shyly at the dark-haired young man in a navy overshirt beside her. Golden sunset light washes across both seats and the distant cityscape.",
     "compositionIntent": "group"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1603,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_01",
     "title": "毛利兰 · 空手道社的晨训",
@@ -16,31 +16,34 @@
     "action": "清晨道场，她扎起头发穿着道服练习正拳，动作干净利落",
     "timeOfDay": "清晨",
     "lighting": "morning_light",
-    "camera": "medium shot",
+    "camera": "low angle, three-quarter side cowboy shot",
     "mood": "自然日常",
     "sceneTags": [
       "dojo",
       "karate",
       "training",
       "straight_punch",
-      "balanced_stance",
       "white_gi",
       "black_belt",
-      "tied_hair",
-      "wooden_floor",
       "morning_light",
-      "medium_full_shot"
+      "low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
-    "promptProse": "Ran holds the end of a straight punch, tied hair settling behind her; high-window sunlight catches sweat on her cheek.",
+    "promptProse": "Captured from a grounded low three-quarter side cowboy shot across the polished dojo floor, Ran freezes cleanly at the end of a focused straight punch in her white karate gi and black belt. High morning window sunlight illuminates a bead of sweat on her cheek as her tied dark hair settles behind her.",
     "promptTokens": [
       "hair tied",
+      "white karate gi",
+      "black belt",
       "straight punch",
       "dojo",
       "morning",
-      "medium shot",
       "balanced stance",
       "sweat",
-      "morning light"
+      "morning light",
+      "low angle",
+      "three-quarter side view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +55,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She holds the finished punch, her tied hair settling behind her as window light catches her cheek."
+    "animaCaption": "Shot from a crisp low three-quarter side angle inside a sunlit wooden dojo, Ran holds the extension of a clean karate straight punch in her white gi and black belt as morning window light catches sweat on her cheek and her settling tied hair."
   }
 }

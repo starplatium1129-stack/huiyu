@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_closet_shelter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 999,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "蜷坐于壁橱软垫上，头戴耳机专注看吉他谱",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter view peeking into the string-lit closet",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "静谧安详",
     "negativeTokens": [],
     "outfitId": "closet_pajamas_casual",
-    "promptProse": "Curled on the closet cushion, she frets the strings with one hand and picks with the other, following the guitar score in the warm string lights and cool screen glow.",
+    "promptProse": "Seen from a snug slightly high three-quarter angle inside her fairy-lit closet hideout, Hitori curls on a floor cushion with over-ear headphones, fretting guitar strings with one hand and picking with the other as her eyes trace the sheet music under warm string lights and cool screen glow.",
     "promptTokens": [
       "guitar",
       "microphone",
@@ -34,7 +34,9 @@
       "playing guitar",
       "sheet music",
       "screen light",
-      "warm lighting"
+      "warm lighting",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -46,10 +48,12 @@
       "sheet_music",
       "posters_on_wall",
       "sitting",
-      "curled_up"
+      "curled_up",
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
     "title": "后藤一里 · 壁橱秘密基地",
-    "animaCaption": "One hand frets the strings while the other picks, her gaze following the score."
+    "animaCaption": "Captured from a cozy slightly high three-quarter angle peeking into her cramped string-lit bedroom closet, Bocchi curls on a cushion wearing over-ear headphones, fretting her guitar strings with one hand and picking with the other as she follows the sheet music. Warm fairy lights mingle with cool monitor glow across her quiet hideout."
   }
 }

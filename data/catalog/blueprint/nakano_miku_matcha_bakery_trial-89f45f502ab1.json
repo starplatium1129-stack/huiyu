@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_matcha_bakery_trial",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1846,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_miku_matcha_bakery_trial",
     "characterId": "nakano_miku",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "温馨羞涩",
     "lighting": "操作台上方暖黄吊灯与柔和窗光",
-    "camera": "medium shot, eye level",
+    "camera": "sweet first-person slightly high three-quarter counter angle with foreshortened warm matcha bread offered in both hands, medium shot",
     "promptTokens": [
       "bakery",
       "flour on cheek",
@@ -31,7 +31,12 @@
       "standing",
       "both hands",
       "window light",
-      "pendant light"
+      "pendant light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "sceneTags": [
       "bakery",
@@ -41,14 +46,19 @@
       "flour_on_face",
       "apron",
       "shy_blush",
-      "warm_ambience"
+      "warm_ambience",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "Standing by the wooden bakery counter with a speck of white flour on her cheek, she offers a freshly baked matcha bread forward with both hands, watching anxiously with a soft blushing gaze.",
+    "promptProse": "Captured from a sweet first-person slightly high three-quarter angle across the warm wooden bakery counter, Miku offers freshly baked green matcha bread forward in both hands with subtle foreshortening and a shy flour-dusted blush.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands offer the matcha bread toward the viewer, a speck of flour still on her cheek."
+    "animaCaption": "Captured from a sweet first-person slightly high three-quarter angle across the bakery counter, she holds out fresh matcha bread in both hands with a cute speck of flour on her blushing cheek."
   }
 }

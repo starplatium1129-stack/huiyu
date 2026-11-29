@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ryougi_shiki_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3304,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "ryougi_shiki_swimsuit_allure",
     "characterId": "ryougi_shiki",
@@ -14,7 +14,7 @@
     "location": "空无一人的冷色调工业海滨港口废弃旧栈桥",
     "timeOfDay": "阴云午后",
     "lighting": "厚重铅灰色阴云密布的高空，冷灰漫射光照射在墨黑的起伏海面上，直死之魔眼的极淡虹彩在冷眸中一闪而逝",
-    "camera": "medium full shot, low angle, sharp cinematic noir atmosphere, cold brooding depth",
+    "camera": "brooding low-angle three-quarter coastal pier shot looking up past weathered concrete pylon against dark overcast sky, medium full shot",
     "mood": "冷酷凌厉、遗世独立与深邃虚无的孤高刀锋",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,11 @@
       "hand_in_pocket",
       "stoic_glare",
       "mystic_eyes",
-      "windy"
+      "windy",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -53,11 +57,15 @@
       "cold grey ocean",
       "sharp stoic gaze",
       "cinematic noir",
-      "depth of field"
+      "depth of field",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Ryougi Shiki leans against a weathered concrete pier in her vermilion-and-white kimono wrap swimsuit, her short hair whipping in cold coastal winds beneath a brooding, overcast sky.",
-    "animaCaption": "Overcast skies and crashing dark waves reflect the sharp, untamed edge of the lone mystic-eyed swordswoman.",
+    "promptProse": "Captured from a brooding low-angle three-quarter perspective beside a weathered concrete pier pylon, Ryougi Shiki stands in her vermilion-and-white kimono wrap swimsuit with one hand in pocket as cold coastal wind whips her short black hair beneath a grim overcast sky.",
+    "animaCaption": "Captured from a brooding low-angle three-quarter perspective against dark overcast skies and crashing coastal waves, Shiki leans beside the weathered pier pylon with hand tucked in pocket and razor-sharp mystic eyes.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

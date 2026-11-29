@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_graveyard",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 108,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_graveyard",
     "title": "芙莉莲 · 墓地回忆",
@@ -15,7 +15,7 @@
     "action": "站在勇者墓碑前，以指尖轻触石面，安静追思",
     "timeOfDay": "清晨",
     "lighting": "柔和天光",
-    "camera": "medium shot",
+    "camera": "three-quarter side view, medium shot, softly blurred wildflower foreground, depth of field",
     "mood": "温柔感伤",
     "sceneTags": [
       "cemetery",
@@ -27,9 +27,13 @@
       "travel_cloak",
       "green_eyes",
       "remembrance",
-      "medium_shot"
+      "medium_shot",
+      "from_side",
+      "three_quarter_view",
+      "depth_of_field",
+      "blurred_foreground"
     ],
-    "promptProse": "She rests her fingertips on Himmel's memorial while her other hand holds her cloak edge. Soft morning light reaches the weathered stone through mist above the white wildflowers.",
+    "promptProse": "Framed from a quiet three-quarter side angle past softly blurred white wildflowers in the foreground, she rests her fingertips on Himmel's memorial while holding her cloak edge. Soft morning light reaches the weathered stone through mist.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -40,7 +44,11 @@
       "medium shot",
       "hand on gravestone",
       "holding cloak",
-      "morning light"
+      "morning light",
+      "from side",
+      "three-quarter view",
+      "depth of field",
+      "blurred foreground"
     ],
     "negativeTokens": [
       "bouquet"
@@ -50,6 +58,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "One hand rests on Himmel's memorial while the other holds her cloak."
+    "animaCaption": "Framed from a quiet three-quarter side angle past soft foreground wildflowers, one hand rests on Himmel's memorial while the other holds her cloak."
   }
 }

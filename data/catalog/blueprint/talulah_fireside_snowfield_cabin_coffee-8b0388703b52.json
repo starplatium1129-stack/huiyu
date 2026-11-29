@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_fireside_snowfield_cabin_coffee",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1932,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-10-24T16:47:42.715918+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "talulah_fireside_snowfield_cabin_coffee",
     "characterId": "talulah_arknights",
@@ -16,7 +16,7 @@
     "mood": "温馨安谧",
     "lighting": "壁炉内橙红木柴火光的温暖照耀",
     "timeOfDay": "夜晚",
-    "camera": "cowboy shot, eye level",
+    "camera": "cozy slightly low three-quarter hearthside angle across wool rug catching warm orange firelight on mug and curled tail, cowboy shot",
     "outfitId": "casual_warm_sweater",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,11 @@
       "dragon_horns",
       "dragon_tail",
       "relaxing",
-      "cozy"
+      "cozy",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "log cabin interior",
@@ -46,10 +50,14 @@
       "rare gentle smile",
       "cowboy shot",
       "warm orange hearthfire light",
-      "dark wooden logs"
+      "dark wooden logs",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Curled upon a wool rug before the roaring stone hearth, she cradles a steaming ceramic mug with both hands. Firelight bathes her cream turtleneck sweater and softening draconic horns in deep, comforting amber.",
-    "animaCaption": "She cradles a steaming mug beside the roaring fireplace with a rare gentle expression.",
+    "promptProse": "Framed from a cozy slightly low three-quarter perspective beside the roaring stone cabin hearth, Talulah sits curled on a wool rug cupping a steaming ceramic mug in both hands as rich orange firelight warms her cream turtleneck and draconic horns.",
+    "animaCaption": "Framed from a cozy slightly low three-quarter hearthside angle across the wool cabin rug, Talulah curls beside the roaring stone fireplace cradling a steaming coffee mug with a rare soft smile.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"

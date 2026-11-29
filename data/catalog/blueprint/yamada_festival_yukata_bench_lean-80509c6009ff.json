@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_festival_yukata_bench_lean",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1496,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_festival_yukata_bench_lean",
     "title": "山田杏奈 · 夏日祭典木屐磨脚的长椅依靠",
@@ -16,7 +16,7 @@
     "action": "脱木屐揉脚踝，歪头依靠在身侧肩膀，烟花夜空下低语",
     "timeOfDay": "夏夜烟花盛开时",
     "lighting": "夜空烟花多重绚烂彩光与古树下纸灯笼",
-    "camera": "full body, eye level",
+    "camera": "full body, slightly low-angle three-quarter view beneath the glowing festival fireworks",
     "mood": "夏夜唯美、心跳依靠",
     "sceneTags": [
       "festival",
@@ -28,9 +28,12 @@
       "leaning_on_shoulder",
       "blush",
       "romantic",
-      "one_sandal_removed"
+      "one_sandal_removed",
+      "low_angle",
+      "three_quarter_view",
+      "full_body"
     ],
-    "promptProse": "Yamada sits on the stone bench in a navy goldfish-patterned yukata, leaning her long black hair and head against Ichikawa's shoulder. Ichikawa is shorter, with a tousled dark fringe and a plain charcoal yukata with a muted blue sash. She holds the candied apple in one hand and rubs her sore ankle with the other as the discarded sandal rests beneath the bench and fireworks brighten their profiles.",
+    "promptProse": "Seen from a tender slightly low three-quarter full-body perspective at the stone festival bench, Yamada in a navy goldfish-patterned yukata rests her head against shorter Ichikawa's plain charcoal yukata shoulder, holding a candy apple while rubbing her ankle above a slipped-off sandal as fireworks light their profiles.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -44,7 +47,9 @@
       "holding candy apple",
       "rubbing ankle",
       "removed sandal",
-      "lantern light"
+      "lantern light",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -60,6 +65,6 @@
     "characterTokens": [
       "Ichikawa"
     ],
-    "animaCaption": "Yamada in the goldfish-patterned navy yukata rests her head on shorter Ichikawa, whose dark hair is short and whose charcoal yukata is plain. Her apple stays in one hand while the other rubs her ankle."
+    "animaCaption": "Framed from a romantic slightly low three-quarter full-body angle beside the festival stone bench as fireworks bloom across the night sky, Yamada in her navy goldfish yukata leans her head on shorter, dark-haired Ichikawa's shoulder. She holds a candy apple in one hand while rubbing her sore ankle above her discarded geta sandal."
   }
 }

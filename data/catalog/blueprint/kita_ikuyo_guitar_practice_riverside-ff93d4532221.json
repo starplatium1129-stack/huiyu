@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_guitar_practice_riverside",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1835,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_guitar_practice_riverside",
     "characterId": "kita_ikuyo",
@@ -17,7 +17,7 @@
     "timeOfDay": "黄昏",
     "mood": "坚毅刻苦",
     "lighting": "河面泛光的金黄温暖落日夕阳",
-    "camera": "cowboy shot, slightly low angle",
+    "camera": "earnest slightly low three-quarter riverbank angle framing electric guitar neck, grass-laid sheet music, and blazing sunset, cowboy shot",
     "promptTokens": [
       "sitting on grass",
       "riverbank",
@@ -31,7 +31,11 @@
       "golden hour",
       "cowboy shot",
       "cross-legged",
-      "studying sheet music"
+      "studying sheet music",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "riverbank",
@@ -42,14 +46,18 @@
       "sheet_music",
       "sitting",
       "sweat",
-      "focused_gaze"
+      "focused_gaze",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Seated cross-legged on the grassy riverbank in the golden sunset, she presses the frets of her blue-green electric guitar with her left fingertips and picks the strings with her right hand, studying the sheet music beside a metronome on the grass.",
+    "promptProse": "Shot from an earnest slightly low three-quarter perspective across the golden sunset riverbank, Kita sits cross-legged on the grass fretting her blue-green electric guitar and picking strings with focused sweat beside scattered sheet music and a metronome.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left fingertips fret the neck while her right hand picks the strings."
+    "animaCaption": "Shot from an earnest slightly low three-quarter angle across the sunset Tama riverbank, Kita sits cross-legged fretting her blue-green electric guitar while studying sheet music beside a metronome in golden evening glow."
   }
 }

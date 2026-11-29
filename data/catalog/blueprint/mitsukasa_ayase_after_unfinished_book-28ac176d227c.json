@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_unfinished_book",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2502,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_unfinished_book",
     "characterId": "mitsukasa_ayase",
@@ -16,29 +16,42 @@
     "action": "她轻轻靠过来，说剩下的明天再看，今晚想和你待一会儿",
     "timeOfDay": "night",
     "lighting": "floor lamp",
-    "camera": "medium shot",
+    "camera": "cozy slightly low three-quarter sofa-side angle under golden floor lamp as she leans closer, medium shot",
     "mood": "安心",
-    "promptProse": "Cozy on the plush living room sofa, Ayase gently closes her hardcover book, marking the page with a delicate bookmark. She leans softly toward her partner, her posture relaxed and content, while the golden, warm light from a nearby floor lamp casts a gentle glow over the open book, soft cushion textures, and the tranquil evening atmosphere of their home.",
+    "promptProse": "Captured from a cozy slightly low three-quarter perspective beside the plush living room sofa at night, Ayase marks her page and closes her hardcover book, leaning affectionately toward her partner under the golden glow of the floor lamp.",
     "promptTokens": [
-      "living room",
+      "tranquil living room",
       "plush sofa",
-      "sitting",
-      "holding closed book",
-      "bookmark",
-      "leaning toward partner",
-      "warm floor lamp light",
-      "gentle glow",
+      "sitting cozy",
+      "closing hardcover book with bookmark",
+      "leaning softly toward viewer",
+      "warm golden floor lamp",
       "soft cushion textures",
-      "tranquil home environment",
+      "content affectionate expression",
       "night",
-      "medium shot"
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Her partner is beside her but remains outside the frame.",
+    "animaCaption": "Captured from a cozy slightly low three-quarter angle beside the lamplit sofa, she slips a bookmark into her closed hardcover and leans softly toward you in quiet evening warmth.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "living_room",
+      "sofa",
+      "closed_book",
+      "bookmark",
+      "leaning_close",
+      "floor_lamp",
+      "night",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

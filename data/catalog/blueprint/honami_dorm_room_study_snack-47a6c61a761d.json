@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_dorm_room_study_snack",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1888,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "honami_dorm_room_study_snack",
     "characterId": "ichinose_honami",
@@ -17,7 +17,7 @@
     "timeOfDay": "夜晚",
     "mood": "体贴关爱",
     "lighting": "书桌护眼台灯柔和暖光与室内温馨光芒",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter across-desk view in warm dorm lamplight",
     "promptTokens": [
       "dormitory",
       "desk",
@@ -31,7 +31,9 @@
       "both hands",
       "offering drink",
       "warm lighting",
-      "desk lamp"
+      "desk lamp",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "sceneTags": [
       "dorm",
@@ -41,14 +43,16 @@
       "leaning_forward",
       "camisole",
       "cleavage",
-      "kind_smile"
+      "kind_smile",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Leaning forward across the dorm room study table in a soft pink camisole, she presents a steaming ceramic mug of hot cocoa with warm affectionate eyes.",
+    "promptProse": "Captured from a cozy slightly high three-quarter perspective across the dorm study desk under warm lamplight, Honami leans forward in her soft pink camisole offering a steaming ceramic mug of hot chocolate in both hands with tender, caring eyes.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She offers the steaming mug toward the viewer with both hands above the study table."
+    "animaCaption": "Viewed from an affectionate slightly high three-quarter angle across her warmly lit dorm study table, Honami leans forward in a soft pink camisole extending a steaming mug of hot cocoa with both hands. Soft desk lamplight warms her gentle smile and kind gaze."
   }
 }

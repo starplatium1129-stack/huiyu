@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_hot_spring_translucent_solo",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1299,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "akeno_nsfw_hot_spring_translucent_solo",
     "title": "姬岛朱乃 · 露天温泉的湿身紫纱低语",
@@ -15,7 +15,7 @@
     "action": "斜靠在温泉池壁边，浸水半透明紫纱吸附在娇躯上，单手在水面下自抚，眼神迷离微喘",
     "timeOfDay": "深夜温泉",
     "lighting": "岩石旁竹制油灯与月色交织的光雾",
-    "camera": "medium shot, eye level",
+    "camera": "steamy slightly high three-quarter rock-pool angle peering through night vapor over clinging translucent purple lace negligee, medium shot",
     "mood": "唯美水光",
     "sceneTags": [
       "onsen",
@@ -28,9 +28,13 @@
       "translucent_dress",
       "nipples_visible_through_clothes",
       "hand_between_legs",
-      "sensual_solo"
+      "sensual_solo",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "In a secluded open-air stone hot spring ringed by bamboo, Akeno leans back against the smooth rock edge as steam rises through the night air. Cool moonlight and warm bamboo lanterns glint off water droplets trailing down her collarbone.",
+    "promptProse": "Captured from a steamy slightly high three-quarter perspective above the secluded stone hot spring ringed by bamboo at night, Akeno reclines against smooth wet rocks as cool moonlight and amber lanterns glint over water droplets and her clinging translucent purple lace negligee.",
     "promptTokens": [
       "hot spring",
       "steam",
@@ -44,7 +48,11 @@
       "moonlight",
       "lantern",
       "night",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -59,7 +67,7 @@
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
-    "animaCaption": "Reclining against the wet hot-spring rocks in a soaked, translucent purple lace negligee clinging to her chest, she slips one hand beneath the steaming water between her thighs with parted lips.",
+    "animaCaption": "Captured from a steamy slightly high three-quarter angle over the moonlit bamboo rock spring, Akeno leans back in her soaked see-through purple-and-black lace negligee clinging transparently to her nipples while slipping one hand beneath steaming water between her thighs with parted lips.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "purple negligee",

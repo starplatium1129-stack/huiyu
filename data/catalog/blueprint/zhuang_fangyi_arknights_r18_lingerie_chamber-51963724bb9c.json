@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_lingerie_chamber",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 765,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_lingerie_chamber",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "羞涩魅惑",
     "lighting": "罗帷内暖黄宫灯与柔和烛光",
     "timeOfDay": "夜晚",
-    "camera": "intimate close-up, front view, eye level",
+    "camera": "intimate close-up, slightly high-angle three-quarter view over the vermilion silk cushions",
     "outfitId": "lingerie_silk_robe",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -26,7 +26,10 @@
       "see-through_clothes",
       "cleavage",
       "bare_shoulders",
-      "blush"
+      "blush",
+      "high_angle",
+      "three_quarter_view",
+      "close_up"
     ],
     "promptTokens": [
       "sheer silk robe",
@@ -39,9 +42,12 @@
       "carved couch",
       "lantern light",
       "leaning",
-      "slipping robe"
+      "slipping robe",
+      "close-up",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Zhuang Fangyi leans into the vermilion silk cushions as the sheer robe slips from her shoulders and parts across her chest.",
+    "promptProse": "Captured from a hushed slightly high three-quarter close-up across the carved canopy couch, Zhuang Fangyi sinks back against vermilion silk pillows while her sheer robe slides off her bare shoulders and parts over her chest in warm, romantic lantern light.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -53,6 +59,6 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The sheer robe slips from her shoulders against the vermilion cushions."
+    "animaCaption": "Seen from an intimate slightly high three-quarter close-up beside the lantern-lit carved canopy bed, Zhuang Fangyi leans back into vermilion silk cushions as her sheer silk robe slips off her bare shoulders and parts topless across her chest. Warm amber lantern glow softens her delicate blush."
   }
 }

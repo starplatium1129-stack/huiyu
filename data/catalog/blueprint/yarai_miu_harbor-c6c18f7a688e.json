@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_harbor",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2390,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_harbor",
     "characterId": "yarai_miu",
@@ -16,26 +16,40 @@
     "action": "美羽沿着栏杆检查停泊区，手里拿着折好的巡逻图",
     "timeOfDay": "evening",
     "lighting": "harbor lamps",
-    "camera": "wide shot",
+    "camera": "sweeping slightly low three-quarter wide shot along coastal harbor railing with silhouetted cranes and twilight water",
     "mood": "警觉",
-    "promptProse": "Standing beside the iron safety railing of a coastal harbor at dusk, Miu reviews a folded patrol chart in her hands. Harbor cranes and ships are silhouetted against an orange and violet sunset sky, with the first evening beacons reflecting on the water.",
+    "promptProse": "Captured in a sweeping slightly low three-quarter wide perspective beside the iron coastal harbor railing at dusk, Miu reviews a folded patrol chart in both hands as silhouetted cranes and first evening beacons shimmer across the orange-violet water.",
     "promptTokens": [
-      "standing",
-      "leaning on railing",
-      "holding folded map",
-      "harbor railing",
-      "cranes in background",
-      "sunset sky",
-      "harbor lights",
-      "composed expression",
-      "medium shot"
+      "coastal harbor pier",
+      "leaning against iron railing",
+      "holding folded patrol chart in both hands",
+      "silhouetted harbor cranes and ships behind",
+      "orange and violet sunset sky",
+      "early harbor beacons on calm water",
+      "composed attentive expression",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "animaCaption": "Leaning lightly against the iron harbor railing at dusk, she holds a folded patrol chart in both hands and checks the berth with composed focus. Orange-violet sunset light and early harbor beacons shimmer over the calm water behind her.",
+    "animaCaption": "Captured in a sweeping slightly low three-quarter wide shot along the twilight harbor railing, she checks a folded patrol chart while cranes and evening beacons reflect across the calm water.",
     "negativeTokens": [],
     "recommendedSize": "1216x832",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "coastal_harbor",
+      "iron_railing",
+      "patrol_map",
+      "harbor_cranes",
+      "sunset_sky",
+      "harbor_lights",
+      "composed_expression",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "wide_shot"
+    ]
   }
 }

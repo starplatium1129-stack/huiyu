@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_morning_bed_shy_cuddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2183,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "charlotte_morning_bed_shy_cuddle",
     "characterId": "charlotte_dunois",
@@ -17,9 +17,9 @@
     "action": "侧躺在枕头边，娇小的身躯裹在宽大的纯白羽绒被中",
     "timeOfDay": "morning",
     "lighting": "soft diffused morning sunbeam casting delicate highlights on white linen",
-    "camera": "eye level, medium shot",
+    "camera": "high angle, from above, intimate medium shot",
     "mood": "温存与动情",
-    "promptProse": "Lying on her side tucked beneath a fluffy white duvet in a bright morning bedroom, Charlotte Dunois wears a delicate peach silk camisole trimmed with French lace. Peeking shyly over the crumpled sheets with bare shoulders and a rosy blush in her warm orange eyes, she basks in gentle diffused morning sunbeams.",
+    "promptProse": "Captured from an intimate high angle above a sunlit morning bed, Charlotte Dunois lies curled on her side tucked beneath a fluffy white duvet in her delicate peach silk camisole trimmed with French lace. Peeking shyly up over the crumpled sheets with bare shoulders and a rosy blush in her warm orange eyes, she basks in gentle morning sunbeams.",
     "promptTokens": [
       "lying",
       "on side",
@@ -29,15 +29,16 @@
       "pillow",
       "heavy blush",
       "shy",
-      "looking at viewer",
+      "looking up",
       "white duvet",
       "bedroom",
       "morning sunbeams",
-      "eye level",
+      "high angle",
+      "from above",
       "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lying on her side nestled under a fluffy white duvet with her lace-trimmed peach silk camisole slipping at her bare shoulders, she peeks shyly over the sheets with bright, flustered embarrassment. Soft morning sunbeams illuminate the rumpled pillows.",
+    "animaCaption": "Viewed from a soft high angle as she lies on her side beneath a fluffy white duvet with her lace-trimmed peach silk camisole slipping off her bare shoulders, Charlotte peeks shyly upward over the sheets in bright flustered embarrassment. Diffused morning sunbeams warm the rumpled pillows.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +53,16 @@
       "bare shoulders",
       "collarbone"
     ],
-    "nsfwProse": "She wears a soft peach silk camisole trimmed with delicate French lace and an empire ribbon, peeking above the fluffy white duvet draped over her waist."
+    "nsfwProse": "She wears a soft peach silk camisole trimmed with delicate French lace and an empire ribbon, peeking above the fluffy white duvet draped over her waist.",
+    "sceneTags": [
+      "bedroom",
+      "on_bed",
+      "white_duvet",
+      "peach_silk_camisole",
+      "morning_sunbeams",
+      "high_angle",
+      "from_above",
+      "medium_shot"
+    ]
   }
 }

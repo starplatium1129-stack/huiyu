@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3399,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "hiuchidani_mei_swimsuit_allure",
     "characterId": "hiuchidani_mei",
@@ -14,7 +14,7 @@
     "location": "停靠在阳光棕榈沙滩旁的复古薄荷绿移动咖啡露营车前",
     "timeOfDay": "正午",
     "lighting": "热烈明朗的盛夏纯白阳光，透过遮阳伞在亮红色泳装与水珠杯壁上打出明快的剔透反光",
-    "camera": "close-up portrait, slightly low angle, warm, sunny and infectious romantic comedy energy",
+    "camera": "slightly low angle, three-quarter close-up portrait",
     "mood": "元气俏皮、邻家青梅般的亲密与毫不做作的开朗可爱",
     "adult": true,
     "sampleRating": "R15",
@@ -33,14 +33,17 @@
       "two_straws",
       "leaning_forward",
       "bright_sun",
-      "playful_smile",
-      "amber_eyes"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "close_up"
     ],
     "promptTokens": [
       "1girl",
       "solo",
-      "short brown hair",
-      "amber eyes",
+      "short lavender hair",
+      "hair over one eye",
+      "green eyes",
+      "tanned skin",
       "peach red bikini",
       "gingham skirt",
       "holding iced drink with two straws",
@@ -48,12 +51,15 @@
       "cheerful bright smile",
       "vintage beach coffee van",
       "bright summer daylight",
+      "slightly low angle",
+      "three-quarter view",
+      "close-up",
       "depth of field",
       "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Hiuchidani Mei leans forward cheerfully beside a pastel seaside cafe van in her peach-crimson ruffled bikini, presenting an iced blue soda with two straws and an infectious, sunny grin.",
-    "animaCaption": "Crisp carbonated bubbles fizz in the icy cup under the brilliant noon sun as she shares her handmade summer drink.",
+    "promptProse": "Captured from an energetic slightly low three-quarter close-up beside a pastel beach coffee van under crisp noon sun, Hiuchidani Mei leans forward in her peach-crimson ruffled bikini and gingham wrap skirt. Her tanned shoulders and short lavender hair gleam as she presents an iced blue soda with two straws and an infectious summer grin.",
+    "animaCaption": "Shot from a lively slightly low three-quarter close-up beside a sunlit seaside coffee van, Mei leans forward in her peach-crimson ruffled bikini and gingham skirt, offering a fizzy iced blue soda with two straws and a radiant grin.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

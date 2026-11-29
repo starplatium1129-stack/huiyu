@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_helicopter_airdrop_briefing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1201,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "yuria_helicopter_airdrop_briefing",
     "title": "春寺由梨亚 · 客厅沙发抱枕微醺小酌与慵懒依恋",
@@ -19,7 +19,7 @@
     "action": "摘掉眼镜抱着软绵抱枕蜷缩在沙发上，手握威士忌酒杯，微醺脸颊绯红柔情凝望",
     "timeOfDay": "深夜",
     "lighting": "客厅落地灯暖金柔光与电视屏幕微光交织的温馨氛围",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter living-room sofa view in floor-lamp glow",
     "mood": "微醺缱绻",
     "sceneTags": [
       "living_room",
@@ -33,9 +33,11 @@
       "knee_socks",
       "curled_up",
       "glasses_removed",
-      "blushing"
+      "blushing",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Curled on the sofa for a late movie, Yuria hugs a cushion with one arm and holds the iced whiskey with the other; her folded glasses rest on the coffee table. Warm golden floor-lamp light mingles with the dim television glow.",
+    "promptProse": "Seen from a languid slightly high three-quarter perspective beside her living-room leather sofa at night, Yuria curls up blushing in her oversized home shirt and knee socks, hugging a pillow while holding an iced whiskey tumbler with her folded glasses resting on the table nearby.",
     "promptTokens": [
       "cushion",
       "hugging",
@@ -49,7 +51,9 @@
       "blush",
       "folded glasses on table",
       "floor lamp",
-      "television glow"
+      "television glow",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "glasses worn",
@@ -58,6 +62,6 @@
     "recommendedSize": "1536x1152",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One arm hugs the cushion while the other holds the whiskey, her folded glasses resting on the coffee table."
+    "animaCaption": "Framed from a cozy slightly high three-quarter angle across the leather living-room sofa during a late movie, Yuria curls up without her glasses hugging a plush cushion with one arm and swirling an iced whiskey tumbler in the other. Her folded glasses sit on the coffee table where warm golden floor-lamp glow meets dim television light."
   }
 }

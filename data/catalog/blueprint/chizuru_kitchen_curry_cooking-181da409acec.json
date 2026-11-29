@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_kitchen_curry_cooking",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1878,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_kitchen_curry_cooking",
     "characterId": "mizuhara_chizuru",
@@ -17,7 +17,7 @@
     "timeOfDay": "傍晚",
     "mood": "贤惠温馨",
     "lighting": "厨房上方明亮温暖的吸顶日光",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, three-quarter over-the-counter angle, slightly high angle, looking back",
     "promptTokens": [
       "kitchen",
       "cooking",
@@ -28,11 +28,14 @@
       "steam",
       "domestic",
       "medium shot",
+      "three-quarter view",
+      "slightly high angle",
+      "looking back",
       "standing",
       "stove",
       "smile",
       "sunlight",
-      "warm_lighting"
+      "warm lighting"
     ],
     "sceneTags": [
       "kitchen",
@@ -42,14 +45,17 @@
       "steam",
       "domestic",
       "warm_smile",
-      "casual"
+      "casual",
+      "three_quarter_view",
+      "high_angle",
+      "looking_back"
     ],
-    "promptProse": "Standing at the kitchen stove in a simple apron, she blows gently on a spoonful of hot stew with a supportive, domestic smile, inviting the viewer for a taste.",
+    "promptProse": "Seen from a slightly high three-quarter angle over the sunlit kitchen counter, Chizuru stands by the stove in a simple apron, turning back after gently blowing on a steaming spoonful of hot stew and extending it with a warm, encouraging smile.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She offers the spoonful toward the viewer after blowing on it."
+    "animaCaption": "Captured from a slightly high three-quarter angle beside the sunlit kitchen stove, Chizuru turns back in her simple apron after blowing on a steaming spoonful of curry. She offers the spoon toward the viewer with a gentle, domestic smile in warm daylight."
   }
 }

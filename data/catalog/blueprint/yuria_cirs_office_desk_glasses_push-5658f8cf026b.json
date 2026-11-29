@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_cirs_office_desk_glasses_push",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1197,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "yuria_cirs_office_desk_glasses_push",
     "title": "春寺由梨亚 · 办公室门反锁后的长官专属查勤",
@@ -19,7 +19,7 @@
     "action": "反锁办公室后坐皮椅轻推红框眼镜，白衬衫微敞喂巧克力，嘴角坏笑眼神宠溺",
     "timeOfDay": "夜晚",
     "lighting": "百叶窗透入的冷蓝城市天光与书桌暖金台灯形成的强烈专业氛围",
-    "camera": "medium shot, eye level, pov",
+    "camera": "medium shot, slightly low-angle three-quarter first-person POV across the locked office desk",
     "mood": "知性宠溺",
     "sceneTags": [
       "office",
@@ -29,9 +29,12 @@
       "business_suit",
       "pencil_skirt",
       "mole_under_eye",
-      "blinds"
+      "blinds",
+      "three_quarter_view",
+      "low_angle",
+      "pov"
     ],
-    "promptProse": "She turns her chair toward the offscreen Yuuji, adjusting her glasses with one hand and offering dark chocolate with the other, warm desk light meeting cool blue light through the blinds.",
+    "promptProse": "Seen from a close slightly low three-quarter first-person POV beside the locked office desk, Yuria pivots her chair with a sly smile, adjusting her red glasses with one hand and extending dark chocolate with the other between warm desk lamplight and cool blue blinds.",
     "promptTokens": [
       "adjusting glasses",
       "chocolate",
@@ -44,13 +47,15 @@
       "offering chocolate",
       "smile",
       "window blinds",
-      "blue light"
+      "blue light",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "compositionIntent": "single",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand adjusts her glasses while the other offers chocolate toward her offscreen companion."
+    "animaCaption": "Framed from an intimate slightly low three-quarter POV across the locked CIRS office desk, Yuria swivels her chair toward the viewer, pushing up her red-framed glasses with one hand while offering dark chocolate with the other. Warm desk lamplight blends with cool blue light slanting through the window blinds."
   }
 }

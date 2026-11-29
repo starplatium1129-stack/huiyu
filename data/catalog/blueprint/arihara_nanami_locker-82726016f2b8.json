@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_locker",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2443,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_locker",
     "characterId": "arihara_nanami",
@@ -16,27 +16,41 @@
     "action": "柜门合上后，她确认帽檐没有挡住视线",
     "timeOfDay": "evening",
     "lighting": "indoor light",
-    "camera": "medium shot",
+    "camera": "three-quarter side angle peering past open metal locker door as she tightens crisp white glove, medium shot",
     "mood": "准备",
-    "promptProse": "In a quiet prep locker room, Nanami stands before an open metallic locker, meticulously pulling on and adjusting a crisp white glove. Soft ambient lighting catches the sheen of clean equipment hung within the locker, while rows of industrial lockers in the background create a structured, operational environment before departure.",
+    "promptProse": "Shot from a crisp three-quarter side angle framed past the edge of an open metallic locker door, Nanami pulls on and straightens a white glove before departure while neatly hung gear and rows of industrial lockers recede behind her.",
     "promptTokens": [
-      "locker room",
-      "open metallic locker",
-      "adjusting white glove",
-      "operational equipment",
-      "hangers and gear",
-      "industrial lockers",
-      "cool ambient light",
-      "preparation atmosphere",
-      "focused expression",
-      "medium shot"
+      "prep locker room",
+      "open metallic locker door in foreground",
+      "pulling on and adjusting white glove",
+      "neatly hung operational gear",
+      "rows of industrial lockers",
+      "cool ambient lighting",
+      "calm focused readiness",
+      "from side",
+      "three-quarter view",
+      "blurred foreground",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing before an open metal locker lined with neatly hung gear, she pulls on and straightens a crisp white glove with calm, focused readiness. Cool ambient light reflects off the rows of industrial lockers behind her.",
+    "animaCaption": "Shot from a crisp three-quarter side angle past the open metal locker door, she pulls on and straightens a white glove with calm operational focus under cool ambient light.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "locker_room",
+      "open_locker",
+      "white_gloves",
+      "adjusting_gloves",
+      "operational_gear",
+      "cool_lighting",
+      "focused_expression",
+      "from_side",
+      "three_quarter_view",
+      "blurred_foreground"
+    ]
   }
 }

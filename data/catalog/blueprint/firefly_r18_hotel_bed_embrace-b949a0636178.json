@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_hotel_bed_embrace",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1871,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_r18_hotel_bed_embrace",
     "characterId": "firefly_hsr",
@@ -21,7 +21,7 @@
     "timeOfDay": "清晨",
     "mood": "羞怯温存",
     "lighting": "晨曦微暖的柔和侧照白光",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "high angle, from above, intimate cowboy shot",
     "promptTokens": [
       "adult",
       "lying on bed",
@@ -33,10 +33,12 @@
       "tender look",
       "morning light",
       "intimate",
-      "cowboy shot",
       "white sheets",
       "looking up",
-      "side lighting"
+      "side lighting",
+      "high angle",
+      "from above",
+      "cowboy shot"
     ],
     "sceneTags": [
       "bed",
@@ -45,15 +47,17 @@
       "bare_shoulders",
       "holding_arm",
       "heavy_blush",
-      "tender",
-      "morning_sun"
+      "morning_sun",
+      "high_angle",
+      "from_above",
+      "cowboy_shot"
     ],
-    "promptProse": "Resting on plush white bedsheets in the soft morning daylight, she nestles close to his side with blankets draped over her waist, looking up with flushed cheeks and starry affectionate devotion.",
+    "promptProse": "Captured from an intimate high angle above plush white bedsheets washed in soft morning sun, Firefly rests close against her companion's side with the duvet draped at her waist and her soft loungewear sliding off her bare shoulders. Holding his arm with both hands, she looks upward with deeply flushed cheeks and starry devotion.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "The blanket rests at her waist as both hands hold her companion's arm."
+    "animaCaption": "Viewed from a tender high angle over sunlit white hotel sheets, Firefly nestles close with the blanket draped at her waist and her loungewear slipping off her bare shoulders, clutching her companion's arm and gazing up with flushed devotion."
   }
 }

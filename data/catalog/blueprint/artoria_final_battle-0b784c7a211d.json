@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_final_battle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 139,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_final_battle",
     "title": "阿尔托莉雅 · 暖意客厅的鲷鱼烧投喂",
@@ -15,7 +15,7 @@
     "action": "身着整洁的白色衬衫与深蓝百褶裙，双手捧着刚出炉的金黄红豆鲷鱼烧，小口吹了吹热气",
     "timeOfDay": "evening",
     "lighting": "warm amber indoor lamp glow blending with soft dusk window light",
-    "camera": "cowboy shot",
+    "camera": "cozy first-person slightly high three-quarter kotatsu angle with steaming golden taiyaki extended forward in dusk glow, cowboy shot",
     "mood": "宁静与雪景",
     "sceneTags": [
       "living_room",
@@ -26,30 +26,38 @@
       "steaming_food",
       "eating",
       "dusk",
-      "warm_lighting"
+      "warm_lighting",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "Sitting at a warm kotatsu table in a traditional living room at dusk, blonde saber Artoria in her casual shirt and skirt blows gently on a steaming golden taiyaki, blushing as she offers a bite with earnest affection.",
+    "promptProse": "Captured from a cozy first-person slightly high three-quarter perspective across the warm kotatsu table at dusk, blonde Artoria in her casual shirt and skirt blows gently on a steaming golden taiyaki and offers a bite forward with a sweet blushing smile.",
     "promptTokens": [
-      "living_room",
+      "living room",
       "tatami",
       "kotatsu",
       "sitting",
-      "holding_food",
-      "pastry",
-      "steaming_food",
-      "blowing",
-      "offering_food",
-      "earnest_look",
-      "heavy_blush",
-      "sweet_smile",
-      "lamp_light",
-      "warm_lighting",
-      "evening_sun",
-      "cowboy_shot"
+      "holding golden taiyaki",
+      "steaming pastry",
+      "blowing gently on food",
+      "offering bite toward viewer",
+      "earnest look",
+      "heavy blush",
+      "sweet smile",
+      "warm lamp light",
+      "evening sunset glow",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "casual",
-    "animaCaption": "Blowing gently on a steaming golden taiyaki at the warm kotatsu table, she offers a bite with an earnest blushing smile."
+    "animaCaption": "Captured from a cozy first-person slightly high three-quarter angle across the warm dusk kotatsu, she blows gently on a steaming golden taiyaki and offers a bite with an earnest blushing smile."
   }
 }

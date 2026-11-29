@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_sauce_wipe_flustered_reaction",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 223,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_sauce_wipe_flustered_reaction",
     "title": "黑呆 · 擦拭唇角酱汁的瞳孔地震",
@@ -15,7 +15,7 @@
     "action": "同行者伸手擦去唇角番茄酱，黑呆停住动作，双手揪住桌布，惊讶地睁大眼睛",
     "timeOfDay": "午后",
     "lighting": "窗外明媚阳光斜照在瞬间通红的白皙脸庞上",
-    "camera": "medium shot, eye level, pov",
+    "camera": "intimate first-person slightly high close-up across sunlit booth as your sleeved hand reaches in to wipe ketchup from her startled lips",
     "mood": "反差暴击",
     "sceneTags": [
       "fast_food_booth",
@@ -26,9 +26,14 @@
       "surprised_eyes",
       "embarrassed_expression",
       "window_light",
-      "medium_closeup"
+      "medium_closeup",
+      "pov",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening"
     ],
-    "promptProse": "Only the offscreen viewer's sleeved hand enters to wipe ketchup from her lips; she stares wide-eyed, both hands bunching the sunlit tablecloth.",
+    "promptProse": "Captured from an intimate first-person slightly high perspective across the sunlit diner booth, the offscreen viewer’s sleeved hand reaches in to wipe a ketchup spot from her mouth corner while flustered Saber Alter stares wide-eyed clutching the tablecloth.",
     "promptTokens": [
       "ketchup",
       "hands on table",
@@ -38,7 +43,12 @@
       "pov",
       "wide eyes",
       "embarrassed",
-      "window light"
+      "window light",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +59,6 @@
       "tsundere"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Only the viewer's sleeved hand enters to wipe her lips while both hands bunch the tablecloth."
+    "animaCaption": "Captured from an intimate first-person slightly high booth close-up, your sleeved hand enters to dab ketchup from her lip corner while wide-eyed Saber Alter freezes bunching the sunlit tablecloth."
   }
 }

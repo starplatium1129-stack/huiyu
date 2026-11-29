@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_flower_field",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 4,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_flower_field",
     "title": "雷电将军 · 花海逆光",
@@ -15,7 +15,7 @@
     "action": "站在花田小径上回身伸手，长辫与裙摆随晚风轻扬，露出温柔浅笑。",
     "timeOfDay": "sunset",
     "lighting": "golden hour rim light",
-    "camera": "medium shot, eye level, meadow extending behind subject",
+    "camera": "luminous slightly low three-quarter sunset angle along swaying cosmos path as she turns back extending an open hand, medium shot",
     "mood": "静谧温柔",
     "sceneTags": [
       "cosmos_field",
@@ -30,9 +30,13 @@
       "sunset",
       "golden_hour",
       "rim_light",
-      "medium_shot"
+      "medium_shot",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "Ei turns back along the flower path and offers her hand to the viewer. Golden-hour light rims her cheek while the breeze carries her braid and skirt hem over the swaying cosmos.",
+    "promptProse": "Captured from a luminous slightly low three-quarter perspective along the sunlit cosmos meadow path, Ei turns back offering an open hand toward the viewer while golden-hour rim light catches her windblown braid and swaying flowers.",
     "promptTokens": [
       "reaching",
       "looking back",
@@ -45,7 +49,11 @@
       "windblown braid",
       "windblown clothes",
       "rim light",
-      "medium shot"
+      "medium shot",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -59,6 +67,6 @@
     "sampleRating": "SFW",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She offers an open hand back along the flower path as her braid and skirt move in the breeze."
+    "animaCaption": "Captured from a luminous slightly low three-quarter angle down the golden cosmos trail, she turns back extending an open hand toward you as evening wind lifts her braid and skirt hem."
   }
 }

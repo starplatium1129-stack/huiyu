@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3290,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "viviana_arknights_lingerie_whisper",
     "characterId": "viviana_arknights",
@@ -14,7 +14,7 @@
     "location": "大骑士领高雅私人沙龙，壁炉与数支高脚金烛台静静燃烧，窗外是骑士之城的霓虹",
     "timeOfDay": "深夜独处读诗时刻",
     "lighting": "壁炉金红炭火与高脚白烛的纯正暖光，在金黄发丝与白皙肌肤上泛起如蜂蜜般的柔光",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter salon fireside view on the white sheepskin rug",
     "mood": "高洁烛骑士的诗意风华与柔情似水，明亮温暖中带着骑士的浪漫信仰",
     "adult": true,
     "sampleRating": "R15",
@@ -39,7 +39,8 @@
       "city_lights",
       "night",
       "medium_shot",
-      "eye_level"
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "sitting",
@@ -54,11 +55,13 @@
       "candlelight",
       "city lights",
       "night",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside an elegant Kazimierz private salon warmed by a crackling hearth and tall brass candlesticks against the distant city lights, Viviana sits barefoot on a soft white fur rug holding open a poetry book with serene, warm grace.",
-    "animaCaption": "Sitting barefoot on a white sheepskin rug before a warm salon fireplace and tall golden candlesticks overlooking the night city, she holds an open volume of Kazimierz poetry with a serene smile wearing a pale golden double-layer chiffon slip gown.",
+    "promptProse": "Viewed from a graceful slightly high three-quarter perspective inside her hearth-warmed Kazimierz private salon, Viviana sits barefoot upon a soft white sheepskin rug in a pale-golden double-layer chiffon slip gown, holding open a poetry book amidst candlelight and distant night skyline glow.",
+    "animaCaption": "Seen from a warm slightly high three-quarter angle inside her Kazimierz salon before a crackling fireplace and tall brass candlesticks, Viviana sits barefoot on a white fur rug wearing a sheer pale-golden double-layer chiffon slip gown. Holding open a volume of poetry, she smiles serenely against distant night city lights.",
     "nsfwTokens": [
       "gold dress",
       "yellow nightgown",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_convenience_store_break",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2125,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "sunaookami_shiroko_convenience_store_break",
     "characterId": "sunaookami_shiroko",
@@ -17,25 +17,42 @@
     "action": "她转动淡蓝眼眸静静注视着身旁的老师，眼神沉静而充满信任",
     "timeOfDay": "day",
     "lighting": "bright midsummer sunlight with sharp cool shade under store awning",
-    "camera": "medium_shot",
+    "camera": "high-angle three-quarter curb view looking down as she presses cold drink to cheek, looking up, medium shot",
     "mood": "宁静祥和",
-    "promptProse": "Resting on the curb outside a quiet convenience store after cycling, Sunaookami Shiroko presses a cold drink to her flushed cheek, looking forward with calm gentle eyes.",
+    "promptProse": "Seen from a casual high-angle three-quarter perspective beside the convenience-store curb after cycling, Sunaookami Shiroko presses a cold sports drink against her flushed cheek and looks up with calm, gentle cyan-blue eyes in afternoon sunlight.",
     "promptTokens": [
-      "holding_can",
-      "drink",
-      "convenience_store",
-      "curb",
-      "sweat",
-      "looking_at_viewer",
+      "1girl",
+      "solo",
+      "sitting on curb",
+      "outside convenience store",
+      "pressing cold drink can to cheek",
+      "light sweat",
+      "calm gentle eyes",
       "day",
-      "medium_shot",
       "sunlight",
-      "soft_lighting"
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shiroko sitting on the curb outside a convenience store holding a cold sports drink.",
+    "animaCaption": "Seen from a casual high-angle three-quarter view above the convenience-store curb, Shiroko presses a chilled sports drink to her flushed cheek and looks up calmly.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "convenience_store",
+      "curb",
+      "sitting",
+      "holding_can",
+      "sports_drink",
+      "sweat",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
+    ]
   }
 }

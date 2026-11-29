@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3515,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_swimsuit_allure",
     "characterId": "eta_shadow",
@@ -14,7 +14,7 @@
     "location": "海滨椰林树荫下的全自动科技露营帐篷内部",
     "timeOfDay": "午后",
     "lighting": "帐篷防紫外线透光膜过滤进来的柔和冷调光线，与外界刺眼烈日形成鲜明温差隔断",
-    "camera": "medium close-up, eye level, cozy and drowsy slice-of-life framing",
+    "camera": "medium close-up, slightly high-angle three-quarter view inside the shaded beach tent",
     "mood": "极度困倦、嗜睡萌系与毫无防备的懒散小动物感",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,9 @@
       "silver_hair",
       "lab_coat",
       "goggles",
-      "drowsy"
+      "drowsy",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "1girl",
@@ -51,11 +53,14 @@
       "soft diffuse lighting",
       "drowsy expression",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "medium close-up",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Eta curls up sleepily inside a shaded beach tent in her charcoal tech monokini and oversized white lab coat, hugging an inflatable whale while yawning with sweet exhaustion.",
-    "animaCaption": "Cool conditioned air hums quietly inside the shaded tent as the brilliant scientist drifts off to sleep.",
+    "promptProse": "Seen from a cozy slightly high three-quarter angle inside a shaded beach tent, Eta curls up on an inflatable sofa wearing her charcoal circuit-tech monokini beneath an oversized white lab coat and head-mounted goggles, hugging an inflatable whale while yawning with sweet, sleepy exhaustion.",
+    "animaCaption": "Framed from a slightly high three-quarter angle inside the shaded beach tent, Eta curls up on an inflatable sofa in her charcoal tech monokini and oversized white lab coat with goggles pushed onto her silver hair. Hugging an inflatable whale plushie, she lets out a drowsy yawn in soft diffuse light.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

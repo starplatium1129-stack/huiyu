@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_mining_drill_proud",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 756,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_mining_drill_proud",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "开心的小得意与分享",
     "lighting": "店内暖光与门口日光",
     "timeOfDay": "下午",
-    "camera": "cowboy shot, eye level",
+    "camera": "warm slightly low three-quarter bakery-entrance angle catching her backward turn and offered golden bread loaf, cowboy shot",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,11 @@
       "looking_at_viewer",
       "smile",
       "standing",
-      "cowboy_shot"
+      "cowboy_shot",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "bread",
@@ -39,14 +43,19 @@
       "holding paper bag",
       "offering bread",
       "shop light",
-      "daylight"
+      "daylight",
+      "slightly low angle",
+      "looking back",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Rossi holds the paper bag against one arm, offering a round loaf with her other hand; shop light meets daylight on her cheek at the bakery door.",
+    "promptProse": "Shot from a warm slightly low three-quarter perspective outside the glowing bakery doorway, Rossi balances a paper bag on one arm and turns back holding out a round golden loaf where shop light meets afternoon daylight.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "One arm supports the bag as her free hand offers the round loaf."
+    "animaCaption": "Shot from a warm slightly low three-quarter angle outside the bakery entrance, Rossi cradles a brown paper bag on one arm and turns back offering a fresh round loaf with a cheerful smile."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3424,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "iino_miko_swimsuit_allure",
     "characterId": "iino_miko",
@@ -14,7 +14,7 @@
     "location": "热闹沙滩与木质防风长廊的交界入口处",
     "timeOfDay": "上午十点半",
     "lighting": "穿透防风木廊格栅的明朗条纹光栅，照亮她白皙娇小的脸庞与快要滴出血来的粉红耳廓",
-    "camera": "medium close-up, eye level",
+    "camera": "slightly low angle, three-quarter medium close-up",
     "mood": "一本正经、害羞到极点却硬撑规矩的可爱反差萌",
     "adult": true,
     "sampleRating": "R15",
@@ -28,13 +28,13 @@
     ],
     "sceneTags": [
       "beach_entrance",
+      "wooden_fence",
       "holding_clipboard",
+      "white_ruffled_tankini",
       "blushing_furious",
-      "orange_ribbons",
-      "pigtails",
-      "strict_expression",
-      "dappled_fence_shadow",
-      "petite"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_close_up"
     ],
     "promptTokens": [
       "standing",
@@ -48,11 +48,13 @@
       "boardwalk",
       "morning",
       "sunlight",
+      "slightly low angle",
+      "three-quarter view",
       "medium close-up"
     ],
     "negativeTokens": [],
-    "promptProse": "Beside the weathered wooden fence along the sunny morning beach boardwalk, Miko holds a waterproof clipboard defensively across her chest and lifts her chin in a stern yet fiercely blushing disciplinary lecture.",
-    "animaCaption": "Standing beside the sunlit wooden beach boardwalk fence in a modest white ruffled tankini and loose pastel-peach cardigan, she clutches a waterproof clipboard tight against her chest and glares in scarlet embarrassment.",
+    "promptProse": "Shot from a slightly low three-quarter angle beside the weathered wooden boardwalk fence on a bright morning beach, Iino Miko wears a modest white ruffled tankini and open pastel-peach cardigan, clutching her clipboard defensively as she delivers a stern yet fiercely blushing lecture.",
+    "animaCaption": "Framed from a slightly low three-quarter medium close-up beside the sunlit wooden beach boardwalk fence, Miko clutches a waterproof clipboard to her chest in her modest white ruffled tankini and open pastel-peach cardigan, glaring in scarlet embarrassment.",
     "nsfwTokens": [
       "white swimsuit",
       "tankini",

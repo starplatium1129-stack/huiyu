@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_dorm",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 394,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "蜷坐于深色宽大沙发，一手轻搭靠垫，指尖跳动温和淡蓝电火花，笑意娇俏直视观众",
     "adult": true,
     "adultArtistHint": "@hiten (hitenkei)",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter bedside view beside the rainy dorm window",
     "category": "成人",
     "characterId": "misaka_mikoto",
     "description": "学园都市高层公寓的客厅里，夜雨在落地窗上流淌出万千水痕。美琴舒适地蜷坐在深灰色的现代沙发上，身着米白色的宽松针织开衫与舒适居家短裤。她双膝微微曲起，一手随意搭在靠垫上，指尖跳跃着如萤火般无害的淡蓝电火花。雨夜将城市的霓虹晕染得五光十色，她转过头看着你，带着一抹傲娇又略微害羞的明媚笑容。",
@@ -27,11 +27,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cardigan_black_lace",
-    "promptProse": "Mikoto sits on her dorm bed facing the viewer, her loose cardigan slipping off her shoulders to reveal a black lace camisole, delicate collarbone, and cleavage with tiny blue electric sparks crackling softly; rain patters against the glass as her face turns bright red.",
+    "promptProse": "Viewed from a hushed slightly high three-quarter bedside angle inside her rain-streaked dorm room, Mikoto sits hugging her knees in denim shorts as her beige knit cardigan slips down over her black lace camisole, revealing her bare shoulders and cleavage while tiny blue static sparks flicker around her flushed face.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "short brown hair",
       "beige cardigan sliding off shoulder",
@@ -50,23 +47,26 @@
       "dorm room",
       "desk lamp",
       "warm lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
-      "apartment",
-      "living_room",
-      "sofa",
+      "dorm_room",
+      "bed",
       "knit_cardigan",
+      "black_lace_camisole",
       "rainy_window",
       "static_electricity",
       "city_lights",
-      "facing_viewer"
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "深夜",
     "title": "御坂美琴 · 公寓夜雨的静电轻语",
-    "animaCaption": "Facing the viewer on her bed, her loose cardigan reveals her black lace camisole, collarbone, and cleavage with blue electric sparks.",
+    "animaCaption": "Framed from an intimate slightly high three-quarter angle beside her rainy dorm bed under warm desk lamplight, Mikoto hugs her knees in denim shorts as her loose beige cardigan slips off her shoulders, exposing her black lace camisole, collarbone, and cleavage. Tiny blue electric sparks crackle around her flustered, bright-red blush.",
     "coverageTags": [
       "iconic"
     ]

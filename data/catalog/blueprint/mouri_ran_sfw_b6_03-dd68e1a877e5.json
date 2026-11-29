@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1605,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_03",
     "title": "毛利兰 · 年末抽奖的意外惊喜",
@@ -16,29 +16,32 @@
     "action": "停住抽奖转轮，看见金球后惊讶又不好意思地笑。",
     "timeOfDay": "evening",
     "lighting": "warm festive stall bulbs",
-    "camera": "medium shot, environmental portrait",
+    "camera": "slightly low angle, three-quarter view, medium shot",
     "mood": "自然日常",
     "sceneTags": [
       "raffle_drum",
       "golden_ball",
-      "hand_on_handle",
-      "raised_hand",
       "surprised",
-      "embarrassed_smile",
+      "shopping_street",
       "festival_lights",
       "winter",
+      "slightly_low_angle",
+      "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Ran pauses with one hand beside the lottery crank and the other raised in surprise at the gold ball in the tray. Warm stall light reaches her embarrassed smile above the winter scarf.",
+    "promptProse": "Framed from a lively slightly low three-quarter angle beside a warmly lit year-end shopping-street raffle stall, Ran keeps one hand by the wooden lottery crank while raising the other in delighted surprise at the golden ball in the tray, warm lights catching her embarrassed smile above her winter scarf.",
     "promptTokens": [
       "lottery wheel",
       "gold ball",
       "surprised",
       "shopping street",
+      "winter scarf",
       "hand on crank",
       "raised hand",
       "embarrassed smile",
       "warm lighting",
+      "slightly low angle",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -50,6 +53,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand pauses beside the lottery crank while the other rises in surprise above the gold ball."
+    "animaCaption": "Captured from a festive slightly low three-quarter angle at a winter shopping-street raffle booth, Ran pauses with one hand near the lottery drum crank and raises the other in surprised delight over a gleaming golden prize ball."
   }
 }

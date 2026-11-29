@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_park_grass_break",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1831,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_park_grass_break",
     "characterId": "yamada_ryo",
@@ -17,7 +17,7 @@
     "timeOfDay": "黄昏",
     "mood": "幽默散漫",
     "lighting": "树叶缝隙漏下的金黄斑驳光影",
-    "camera": "cowboy shot, eye level",
+    "camera": "lazily tilted dutch angle, slightly low three-quarter view along park bench, cowboy shot",
     "promptTokens": [
       "park bench",
       "leaning back",
@@ -27,7 +27,11 @@
       "dappled sunlight",
       "trees",
       "cowboy shot",
-      "deadpan"
+      "deadpan",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "park",
@@ -36,14 +40,18 @@
       "trees",
       "empty_wallet",
       "deadpan",
-      "relaxed_posture"
+      "relaxed_posture",
+      "slightly_low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Slumped casually across a wooden park bench beneath tree shadows, she glances into an open empty leather wallet with a dry, deadpan stare and a blade of grass playfully perched at her lips.",
+    "promptProse": "Shot from a lazily tilted, slightly low three-quarter angle along the dappled park bench, she slumps back peering into an open empty leather wallet with a dry deadpan stare and a blade of grass perched at her lips.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She glances into the empty open wallet with a blade of grass at her lips."
+    "animaCaption": "Shot from a lazily tilted, slightly low three-quarter angle along the park bench, she glances into her empty open wallet with a blade of grass at her lips."
   }
 }

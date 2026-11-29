@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_shopping_date_armpull",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1858,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_shopping_date_armpull",
     "characterId": "nakano_nino",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "亲昵霸道",
     "lighting": "繁华商业街晴朗正午的阳光漫射",
-    "camera": "cowboy shot, dynamic eye level",
+    "camera": "lively first-person slightly high tilted boulevard angle looking down as she clings to your arm grinning boldly upward, cowboy shot",
     "promptTokens": [
       "city street",
       "shopping",
@@ -32,7 +32,13 @@
       "cowboy shot",
       "leaning",
       "looking up",
-      "sunlight"
+      "sunlight",
+      "pov",
+      "from above",
+      "slightly high angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "city",
@@ -43,14 +49,19 @@
       "denim_shorts",
       "confident",
       "sunny",
-      "fashionable"
+      "fashionable",
+      "pov",
+      "from_above",
+      "slightly_high_angle",
+      "dutch_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Clinging possessively to the viewer's arm along the sunny city shopping boulevard, she leans in close with high-spirited charm, looking up with a radiant daring smile.",
+    "promptProse": "Shot from a lively first-person slightly high, gently tilted perspective walking down the bright shopping street, Nino clings possessively to the viewer’s arm leaning close and gazing upward with a daring radiant smile.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans close to the viewer's arm while looking up along the shopping boulevard."
+    "animaCaption": "Shot from a lively first-person slightly high tilted angle along the sunny shopping boulevard, Nino hugs your arm possessively in her purple camisole and denim shorts beaming boldly up at you."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_penguin_office",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 626,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "把脚翘在桌上，比了个耶",
-    "camera": "full body, eye level",
+    "camera": "playful slightly low tilted three-quarter full-body office angle looking past parcel-cluttered desk and raised boots, dutch angle",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "description": "龙门企鹅物流杂乱却充满活力的安全屋里，能天使大咧咧地把双腿翘在办公桌上，手里拿着吃了一半的苹果派，冲着镜头比出一个大大的剪刀手，头顶金色的萨科塔光环闪闪发亮——「哟！老板！今天企鹅物流的特快派送任务又提前搞定啦！待会儿要不要一起去吃特大号苹果派庆祝一下？」",
@@ -17,7 +17,7 @@
     "mood": "元气乐天",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Lounging with her legs on the delivery desk, she holds the half-eaten pie in one hand and flashes a peace sign with the other. Bright office light falls across the surrounding parcels and paperwork.",
+    "promptProse": "Shot from a playful slightly low, gently tilted three-quarter full-body perspective beside the parcel-strewn Penguin Logistics desk, Exusiai kicks her legs up holding a half-eaten pie in one hand and flashing a lively peace sign with the other in bright office daylight.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -31,7 +31,11 @@
       "desk",
       "parcels",
       "paperwork",
-      "bright lighting"
+      "bright lighting",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -39,10 +43,14 @@
       "penguin_logistics",
       "desk",
       "daylight",
-      "cheerful"
+      "cheerful",
+      "slightly_low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "能天使 · 企鹅物流",
-    "animaCaption": "One hand holds the half-eaten pie while the other flashes a peace sign above her raised legs."
+    "animaCaption": "Shot from a playful slightly low tilted three-quarter full-body angle beside the cluttered Penguin Logistics desk, Exusiai lounges with boots propped up flashing a peace sign with one hand and half-eaten apple pie in the other."
   }
 }

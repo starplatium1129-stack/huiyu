@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1533,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:25:25.924661200+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_01",
     "title": "和泉纱雾 · 截稿前的画面讨论",
@@ -15,7 +15,7 @@
     "action": "一手握笔停在构图线上，另一手扶稳转向同行者的数位屏，认真听取意见。",
     "timeOfDay": "夜晚",
     "lighting": "drawing-tablet glow across the hands and face, a dim room behind the desk",
-    "camera": "medium shot, drawing tablet and both hands visible",
+    "camera": "over-the-shoulder angle, slightly high angle, medium shot",
     "mood": "认真投入、信任交流",
     "sceneTags": [
       "drawing",
@@ -23,9 +23,11 @@
       "drawing_tablet",
       "sitting_at_desk",
       "screen_light",
+      "over_the_shoulder",
+      "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "Sagiri pauses with the stylus above an unfinished composition and turns the drawing tablet toward the viewer with her free hand. Its glow lights her fingers and attentive face while the bedroom behind the desk stays dim.",
+    "promptProse": "Viewed from an intimate slightly high over-the-shoulder angle next to her desk, Sagiri holds her stylus poised above an unfinished illustration and turns the luminous drawing tablet toward the viewer. Cool screen light picks out her fingers and focused gaze against the dim bedroom.",
     "promptTokens": [
       "drawing",
       "stylus",
@@ -33,10 +35,12 @@
       "desk",
       "sitting",
       "screen light",
-      "medium shot",
       "turning tablet",
       "attentive",
-      "dark room"
+      "dark room",
+      "over-the-shoulder",
+      "slightly high angle",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +56,6 @@
       "drawing"
     ],
     "compositionIntent": "single",
-    "animaCaption": "One hand pauses with the stylus while the other turns the drawing tablet toward the viewer."
+    "animaCaption": "Framed from a slightly high over-the-shoulder angle beside her dark-room desk, Sagiri pauses with her stylus and angles her glowing drawing tablet toward the viewer to discuss the draft."
   }
 }

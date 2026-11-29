@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_raincoat",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2397,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_raincoat",
     "characterId": "yarai_miu",
@@ -16,26 +16,42 @@
     "action": "美羽收起伞，回头确认路口已经恢复通行",
     "timeOfDay": "night",
     "lighting": "storefront light",
-    "camera": "cowboy shot",
+    "camera": "cinematic slightly low three-quarter over-the-shoulder street-corner angle with neon puddle reflections as she looks back smiling, cowboy shot",
     "mood": "放心",
-    "promptProse": "Standing on a rain-washed street corner in the evening, Miu holds a closed umbrella at her side, looking back over her shoulder with an amused, sparkling smile. Storefront signs and streetlights reflect in sidewalk puddles under the clearing twilight sky.",
+    "promptProse": "Captured from a crisp slightly low three-quarter perspective on a rain-washed street corner at dusk, Miu holds a closed umbrella at her side and glances back over her shoulder with a sparkling smile as storefront lights shimmer across sidewalk puddles.",
     "promptTokens": [
+      "rain-slick street corner",
       "standing",
-      "holding closed umbrella",
-      "looking back",
-      "wet street corner",
-      "puddle reflections",
-      "storefront lights",
+      "holding closed umbrella at side",
+      "looking back over shoulder",
+      "bright amused smile",
+      "storefront signs and streetlamps reflecting in puddles",
+      "clearing twilight sky",
       "evening",
-      "cheerful smile",
-      "cowboy shot"
+      "slightly low angle",
+      "over-the-shoulder",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing on a rain-slick street corner at dusk with a closed umbrella at her side, she looks back over her shoulder with a bright, amused smile. Storefront signs and streetlamps shimmer in puddles beneath the clearing twilight sky.",
+    "animaCaption": "Captured from a crisp slightly low three-quarter angle over wet street reflections at dusk, she holds her closed umbrella at her side and looks back over her shoulder with a bright, amused smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "wet_street",
+      "street_corner",
+      "closed_umbrella",
+      "looking_back",
+      "puddle_reflections",
+      "evening",
+      "cheerful_smile",
+      "slightly_low_angle",
+      "over_the_shoulder",
+      "three_quarter_view"
+    ]
   }
 }

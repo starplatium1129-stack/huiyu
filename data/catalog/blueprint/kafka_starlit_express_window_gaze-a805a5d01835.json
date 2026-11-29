@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_starlit_express_window_gaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1036,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_starlit_express_window_gaze",
     "title": "卡芙卡 · 星海巡弋舷窗凝望",
@@ -15,7 +15,7 @@
     "action": "坐在观景座舱高脚椅上，单手扶腮凝视舷窗外浩瀚绚烂的紫色星云，目光深邃神秘",
     "timeOfDay": "星际巡航",
     "lighting": "星穹列车观景车厢全景舷窗外璀璨星河与暖木室内光",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, side-profile three-quarter angle, slightly low angle beside the panoramic window",
     "mood": "深邃唯美",
     "sceneTags": [
       "spaceship",
@@ -27,9 +27,12 @@
       "galaxy",
       "leather_trench_coat",
       "hand_on_cheek",
-      "pensive_smile"
+      "pensive_smile",
+      "side_profile",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Seated on the observation stool, she props her cheek on one hand and watches the nebula through the panoramic window; blue-violet reflections meet the cabin lamp's warm light along her face.",
+    "promptProse": "Seen from a tranquil slightly low side-profile three-quarter vantage beside the vast Astral Express observation window, Kafka sits on a velvet stool with one hand beneath her cheek, watching distant nebulae as blue-violet starlight and warm cabin lamplight model her face.",
     "promptTokens": [
       "sitting by train window",
       "space vista",
@@ -40,7 +43,11 @@
       "gentle expression",
       "velvet seat",
       "soft ambient lighting",
-      "rim light"
+      "rim light",
+      "side profile",
+      "three-quarter view",
+      "slightly low angle",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +55,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The dazzling cosmic glow of distant nebulae pours through the Astral Express window onto her tranquil profile."
+    "animaCaption": "Captured from a quiet slightly low side-profile three-quarter angle beside the Astral Express panoramic window, Kafka props her cheek on one hand gazing pensively out at swirling cosmic nebulae. Blue-violet starlight meets warm passenger-car lamplight along her serene profile and leather coat."
   }
 }

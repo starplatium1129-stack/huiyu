@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3220,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_swimsuit_allure",
     "characterId": "rem_rezero",
@@ -14,7 +14,7 @@
     "location": "阳光明媚、白浪欢跃的热带度假浅海沙洲",
     "timeOfDay": "盛夏上午",
     "lighting": "十点半明朗通透的夏阳照射在纯净青绿的海水中，水下光网跳跃，飞溅的水花在天光下闪闪发亮",
-    "camera": "eye level, medium shot",
+    "camera": "medium shot, slightly low-angle three-quarter waterline view across the turquoise shallows",
     "mood": "全心倾注的幸福、炽热纯粹的爱慕与无比灿烂的盛夏活力",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,9 @@
       "blue_eyes",
       "bright_morning",
       "turquoise_sea",
-      "loving_gaze"
+      "loving_gaze",
+      "low_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "wading",
@@ -50,12 +52,13 @@
       "turquoise ocean",
       "tropical beach",
       "morning sunlight",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing waist-deep in sparkling turquoise shallows off a sunlit tropical sandbar, Rem wears a sky-blue and pure-white maid-inspired swimdress with ruffled apron trim and her signature ribbon hairpin. Aiming a translucent water gun playfully toward the viewer with an unreserved, beaming smile, she splashes amid bright summer sunlight.",
-    "animaCaption": "Standing waist-deep in sparkling turquoise shallows in her sky-blue ruffled maid swimdress, she aims a clear dolphin water gun playfully toward the viewer with an ecstatic, blushing laugh. Bright morning sunshine glints across flying spray and clear ripples.",
+    "promptProse": "Framed from a lively slightly low three-quarter waterline perspective across sunlit turquoise shallows, Rem stands waist-deep in her sky-blue and white ruffled maid swimdress aiming a clear dolphin water gun toward the viewer with an unreserved, beaming smile amid glittering splash droplets.",
+    "animaCaption": "Shot from a sparkling slightly low three-quarter angle just above the turquoise shallows, Rem wades waist-deep in her sky-blue white-ruffled maid swimdress aiming a clear water gun playfully toward the viewer with a bright, blushing laugh. Morning sunshine catches flying water droplets across the tropical sea.",
     "nsfwTokens": [
       "light blue swimdress",
       "white ruffled trim",

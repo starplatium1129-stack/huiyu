@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3273,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "hoshino_ai_lingerie_whisper",
     "characterId": "hoshino_ai",
@@ -14,7 +14,7 @@
     "location": "巨蛋演唱会后台VIP专属更衣室大镜前",
     "timeOfDay": "深夜",
     "lighting": "化妆镜环形暖白灯泡的聚光，在闪耀紫粉亮片真丝吊带裙上激荡出如舞台聚光灯般的璀璨星光",
-    "camera": "充满视觉冲击力的正面特写微仰，将究极偶像无可匹敌的容颜与狡黠神秘的双眼推向极致",
+    "camera": "slightly low angle, three-quarter close-up",
     "mood": "究极谎言、绝对魅力、令人沉沦的偶像魔力",
     "adult": true,
     "sampleRating": "R15",
@@ -32,9 +32,10 @@
       "magenta_sequin_silk_slip",
       "finger_heart",
       "winking",
-      "purple_hair",
-      "bright_lightbulbs",
-      "ultimate_idol"
+      "vanity_bulbs",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "close_up"
     ],
     "promptTokens": [
       "magenta sequin silk slip",
@@ -43,12 +44,15 @@
       "finger heart",
       "star pupils in purple eyes",
       "stunning smile",
-      "starlight",
-      "warm lighting"
+      "bright lightbulbs",
+      "warm lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "close-up"
     ],
     "negativeTokens": [],
-    "promptProse": "Ai Hoshino basking in the quiet aftermath of a sold-out dome concert inside her private dressing room. Clothed in a shimmering magenta-pink silk slip dress dusted with sparkling star spangles, she sits before the illuminated vanity mirror. Forming a playful finger-heart at her cheek while winking with her mesmerizing star-pupiled eyes, she offers an intimate, bewitching glimpse behind the idol's mask.",
-    "animaCaption": "Ai Hoshino basking in the quiet aftermath of a sold-out dome concert inside her private dressing room. Clothed in a shimmering magenta-pink silk slip dress dusted with sparkling star spangles, she sits before the illuminated vanity mirror.",
+    "promptProse": "Captured from a magnetic slightly low three-quarter close-up in her private post-concert dressing room, Hoshino Ai wears a shimmering magenta-pink silk slip dusted with star spangles before the glowing vanity mirror. Forming a teasing finger-heart near her cheek and winking with mesmerizing star-pupiled purple eyes, she reveals an intimate glimmer behind her idol persona.",
+    "animaCaption": "Framed from an enchanting slightly low three-quarter close-up before glowing backstage vanity bulbs after a dome concert, Ai sits in a shimmering magenta sequin silk slip dress, winking her star-pupiled eyes while raising a playful finger-heart beside her cheek.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_snowy_shrine_shiromuku_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1291,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "akeno_snowy_shrine_shiromuku_vow",
     "title": "姬岛朱乃 · 白雪神社的纯白无垢",
@@ -15,7 +15,7 @@
     "action": "身着传统白无垢新娘服，双手交叠在袖前微微躬身行礼，眼神含情脉脉微带娇羞",
     "timeOfDay": "雪后晴晨",
     "lighting": "纯白雪地折射的清冽纯净光线",
-    "camera": "cowboy shot, eye level, solemn and romantic",
+    "camera": "solemn slightly low three-quarter snowy courtyard angle framing bowing white bridal shiromuku and gently falling snowflakes, cowboy shot",
     "mood": "神圣纯爱",
     "sceneTags": [
       "snow",
@@ -27,9 +27,12 @@
       "traditional_japanese",
       "bowing",
       "shy_smile",
-      "blush"
+      "blush",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "She bows toward the viewer with her hands folded in the snowy shrine courtyard. Reflected winter light reveals the folds of her white wedding kimono.",
+    "promptProse": "Captured from a solemn slightly low three-quarter perspective amid drifting snow in the quiet shrine courtyard, Akeno folds her hands before her white shiromuku bowing tenderly as pale winter light reveals the fine silk folds.",
     "promptTokens": [
       "bowing",
       "smile",
@@ -41,7 +44,10 @@
       "blush",
       "shrine courtyard",
       "winter",
-      "reflected light"
+      "reflected light",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +57,6 @@
       "vow",
       "snow"
     ],
-    "animaCaption": "She bows toward the viewer with her hands folded before her sleeves."
+    "animaCaption": "Captured from a solemn slightly low three-quarter angle in the snow-dusted shrine courtyard, Akeno folds her hands before her white bridal shiromuku sleeves bowing gently with a shy winter blush."
   }
 }

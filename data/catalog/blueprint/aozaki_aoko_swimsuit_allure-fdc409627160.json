@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3410,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "aozaki_aoko_swimsuit_allure",
     "characterId": "aozaki_aoko",
@@ -26,7 +26,7 @@
     "location": "沿海公路旁的粗砂沙滩排球场与防风林边缘",
     "timeOfDay": "正午烈日",
     "lighting": "炽烈无遮挡的高空正午强光，在健康红润的肌肤与汗水上打出耀眼的高光反差",
-    "camera": "cowboy shot, low angle, dynamic and heroic framing, high contrast",
+    "camera": "cowboy shot, heroic low-angle three-quarter view beside the sunlit beach volleyball court",
     "mood": "昂扬自信、干脆利落与无法忽视的英气魅力",
     "description": "公路旁的沙排网在海风里猎猎作响。刚刚结束一轮畅快扣杀的青子随手把排球踩在脚底，仰头大口灌下半瓶冰运动水，汗珠顺着利落的下颌线滚落进泳衣领口。她抹了一把唇边水渍，抓起挂在脖子上的毛巾，挑眉看向你——「呼——真痛快！怎么样，刚才那一记压线发球很帅吧？休息五分钟，下一局换你来发球，可别想着放水逃跑哦！」",
     "sceneTags": [
@@ -37,7 +37,11 @@
       "sunlight",
       "athletic",
       "confident_expression",
-      "outdoor"
+      "outdoor",
+      "low_angle",
+      "from_below",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "1girl",
@@ -53,9 +57,13 @@
       "confident smile",
       "athletic body",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "cowboy shot",
+      "low angle",
+      "from below",
+      "three-quarter view"
     ],
-    "promptProse": "Aozaki Aoko quenches her thirst with a cold sports drink at the beach volleyball court, wearing her vibrant cobalt-and-crimson athletic swimsuit with a towel around her neck, looking intensely energized and confident.",
-    "animaCaption": "Blazing noon sun strikes highlights across beads of sweat and clean ocean water as she takes a triumphant breather."
+    "promptProse": "Framed from an energetic low three-quarter angle at the sunlit beach volleyball court, Aozaki Aoko takes a refreshing breather with a cold sports bottle and a towel looped around her neck, her cobalt-and-crimson athletic swimsuit and glistening skin catching sharp midday highlights.",
+    "animaCaption": "Shot from a dynamic low three-quarter angle under blazing noon sun beside the beach volleyball court, Aoko tips back a cold sports bottle in her cobalt-and-crimson competition swimsuit with a sports towel draped around her neck. Crisp sunlight glints off beads of sweat across her athletic frame and triumphant smile."
   }
 }

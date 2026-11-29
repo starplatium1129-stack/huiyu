@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cocoa_break",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 946,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "characterId": "hayase_yuuka",
     "outfitId": "pajamas_loungewear",
@@ -16,7 +16,7 @@
     "mood": "轻松安心",
     "description": "最后一张收据终于归好类，优香穿着淡蓝色宽松毛衣和居家短裤坐在宿舍小桌旁，红框眼镜下的眉头放松下来。她用双手捧起温热的可可杯，闭上的账本留在桌角——「今天就到这里。喝完这一杯，我也该好好休息了。」",
     "action": "坐在小桌旁，双手捧着可可杯，闭合的账本放在桌角",
-    "promptProse": "Yuuka raises the cocoa in both hands and relaxes her brow, the closed ledger at the table’s corner. The bedside lamp catches the steam above the mug.",
+    "promptProse": "Framed from a quiet, slightly elevated three-quarter side angle beside the dorm desk with the closed budget ledger in the soft foreground, Yuuka lifts a steaming cocoa mug in both hands and relaxes her brow in the warm bedside lamplight.",
     "promptTokens": [
       "hot chocolate",
       "closed book",
@@ -28,9 +28,14 @@
       "holding mug",
       "both hands",
       "steam",
-      "medium shot"
+      "medium shot",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "blurred foreground",
+      "depth of field"
     ],
-    "camera": "medium shot, cocoa mug in both hands and closed ledger beside her",
+    "camera": "intimate slightly high three-quarter side angle beside dorm desk lamp, steaming cocoa foreground, medium shot",
     "lighting": "床头小灯照亮杯口热气的暖光",
     "recommendedSize": "1152x1536",
     "adult": false,
@@ -51,11 +56,16 @@
       "receipts",
       "bedside_lamp",
       "night",
-      "medium_shot"
+      "medium_shot",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands raise the cocoa beside the closed budget ledger at the table corner."
+    "animaCaption": "Framed from a quiet slightly elevated three-quarter side angle beside her dorm table, both hands raise a steaming cocoa mug past the closed budget ledger."
   }
 }

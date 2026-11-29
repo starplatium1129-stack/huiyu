@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_shinjuku_motorcycle_cool_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 222,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_shinjuku_motorcycle_cool_date",
     "title": "黑呆 · 新宿街头的机车酷感倚待",
@@ -15,7 +15,7 @@
     "action": "一手扶停稳机车的车把，另一手托头盔在腰侧，一脚靠脚踏板等待同行者",
     "timeOfDay": "深夜",
     "lighting": "新宿繁华街头霓虹光晕与机车大灯",
-    "camera": "full body, eye level",
+    "camera": "sleek low-angle three-quarter full-body night street shot beside black motorcycle under Shinjuku neon and headlamp glow",
     "mood": "帅气御姐",
     "sceneTags": [
       "shinjuku_street",
@@ -27,9 +27,12 @@
       "leather_jacket",
       "waiting",
       "neon_light",
-      "medium_shot"
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "full_body"
     ],
-    "promptProse": "She waits beside the parked motorcycle, one hand on its handlebar, the other holding her helmet at her hip and one foot resting on the footpeg beneath Shinjuku neon. The motorcycle's parking light shines near the curb.",
+    "promptProse": "Shot from a sleek low-angle three-quarter full-body perspective along a neon-lit Shinjuku street at night, Saber Alter leans coolly beside her parked black motorcycle with one hand on the handlebar, helmet at her hip, and boot resting on the footpeg.",
     "promptTokens": [
       "leather jacket",
       "motorcycle",
@@ -43,7 +46,12 @@
       "windblown hair",
       "rim light",
       "city bokeh",
-      "headlight glow"
+      "headlight glow",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +61,6 @@
       "cool",
       "motorcycle"
     ],
-    "animaCaption": "Neon streetlights and headlamps illuminate her sleek leather jacket as she straddles her black motorcycle in Shinjuku."
+    "animaCaption": "Shot from a sleek low-angle three-quarter full-body night perspective on a Shinjuku curb, neon lights and headlamps glint off her black leather jacket and parked motorcycle as she waits with helmet at hip."
   }
 }

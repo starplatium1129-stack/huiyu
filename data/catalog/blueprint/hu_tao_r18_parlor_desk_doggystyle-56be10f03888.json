@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_parlor_desk_doggystyle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "hu_tao_r18_parlor_desk_doggystyle",
     "title": "胡桃 · 红木书案的墨香与绯红微醺",
@@ -15,7 +15,7 @@
     "action": "端坐红木书案边，单腿轻踩脚踏，一手撑桌一手持毛笔抵唇，歪头笑睨观众",
     "timeOfDay": "深夜",
     "lighting": "书案红烛暖光与窗外竹影月华",
-    "camera": "front view, eye level, cowboy shot",
+    "camera": "slightly low dutch angle, three-quarter deskside perspective, cowboy shot, depth of field",
     "mood": "少女堂主工作之余的俏皮调侃与亲密",
     "sceneTags": [
       "wangsheng_parlor",
@@ -25,9 +25,13 @@
       "black_thighhighs",
       "candlelight",
       "bamboo_shadow",
-      "facing_viewer"
+      "from_below",
+      "low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Hu Tao perches atop a polished redwood desk inside Wangsheng Funeral Parlor at night, wearing crimson-and-black lace lingerie with a butterfly clasp, garter straps, and black stockings. Bracing one hand on the desk edge while touching a calligraphy brush to her lips with a playful blush, she gazes directly at the viewer in warm red candlelight.",
+    "promptProse": "Framed from a slightly low, gently tilted three-quarter angle beside the mahogany desk at night, Hu Tao perches atop the polished wood in crimson-and-black lace lingerie, garter straps, and black stockings, bracing one hand on the edge while touching a calligraphy brush to her lips with a playful blush in warm red candlelight.",
     "promptTokens": [
       "sitting",
       "wooden desk",
@@ -40,9 +44,12 @@
       "scrolls",
       "red candles",
       "warm lantern light",
-      "front view",
-      "eye level",
-      "cowboy shot"
+      "cowboy shot",
+      "from below",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -69,7 +76,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Seated atop the redwood parlor desk facing the viewer in crimson-and-black lace lingerie and black stockings, she props one foot on the footrest and tilts her head with a teasing brush against her lips. Warm red candlelight glows across the antique scrolls behind her.",
+    "animaCaption": "Framed from a slightly low, gently tilted three-quarter deskside angle in crimson-and-black lace lingerie and stockings, she props one foot on the footrest and touches a brush to her lips. Warm red candlelight glows across antique scrolls behind her.",
     "compositionIntent": "single"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_summer_fireworks_handhold",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1849,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_miku_summer_fireworks_handhold",
     "characterId": "nakano_miku",
@@ -17,7 +17,7 @@
     "timeOfDay": "夜晚",
     "mood": "浪漫心动",
     "lighting": "夜空巨幅花火炸开的五彩光斑与石灯笼火光",
-    "camera": "full-body shot, dynamic framing",
+    "camera": "romantic low-angle three-quarter full-body shrine-step shot looking up past joined hands toward bursting fireworks as she turns back",
     "promptTokens": [
       "fireworks",
       "night sky",
@@ -28,7 +28,13 @@
       "gentle smile",
       "colorful light",
       "full body",
-      "lantern light"
+      "lantern light",
+      "from below",
+      "low angle",
+      "looking back",
+      "three-quarter view",
+      "pov",
+      "depth of field"
     ],
     "sceneTags": [
       "fireworks",
@@ -39,14 +45,19 @@
       "holding_hands",
       "romantic",
       "soft_smile",
-      "lanterns"
+      "lanterns",
+      "from_below",
+      "low_angle",
+      "looking_back",
+      "three_quarter_view",
+      "pov"
     ],
-    "promptProse": "Pausing on the stone shrine steps beneath a sky illuminated by bursts of vibrant fireworks, she gently clasps the viewer's hand and glances back over her shoulder with an affectionate tender smile.",
+    "promptProse": "Shot from a romantic low-angle three-quarter full-body perspective along the stone shrine steps at night, Miku gently clasps the viewer’s hand and glances back over her shoulder with a tender smile beneath vibrant bursting fireworks.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She pauses on the shrine steps and looks back while holding the viewer's hand."
+    "animaCaption": "Shot from a romantic low-angle three-quarter full-body view climbing the lantern-lit shrine steps, she pauses hand-in-hand looking back over her shoulder against colorful bursting fireworks."
   }
 }

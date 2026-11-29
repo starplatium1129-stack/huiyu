@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_aozaki_aoko_pool_lap_timer",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19005,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "pc_aozaki_aoko_pool_lap_timer",
     "characterId": "aozaki_aoko",
@@ -15,7 +15,7 @@
     "action": "站在岸边按停计时器，肩上搭着运动巾",
     "timeOfDay": "上午",
     "lighting": "高窗的白光印在泳道和泳池瓷砖上",
-    "camera": "与人物平视的中景，泳道在背后",
+    "camera": "微低角度斜侧中景（medium shot, three-quarter view, slightly low angle），室内泳道向后方透视延伸",
     "mood": "认真回看这一趟的成绩",
     "category": "日常",
     "compositionIntent": "single",
@@ -31,7 +31,9 @@
       "water_drops",
       "window",
       "standing",
-      "upper_body"
+      "upper_body",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "swimming pool",
@@ -42,10 +44,13 @@
       "water drops",
       "window",
       "standing",
-      "upper body"
+      "upper body",
+      "three-quarter view",
+      "slightly low angle",
+      "medium shot"
     ],
-    "promptProse": "Aoko stops a handheld timer at the end of an indoor lap pool, a quick-dry towel looped around her neck. A row of drops runs along the cobalt-and-crimson racing suit and its white contour piping. Pool lanes recede toward the high windows.",
-    "animaCaption": "Her wet thumb presses the timer while the empty lane is still rippling behind her.",
+    "promptProse": "Seen from a crisp slightly low three-quarter perspective at the poolside edge with empty lanes receding toward high windows, Aozaki Aoko clicks a handheld lap timer with a wet thumb, a towel looped over her neck and water droplets gleaming along her cobalt-and-crimson racing suit.",
+    "animaCaption": "Framed from a slightly low three-quarter angle at the end of the indoor lap pool with receding swimming lanes behind her, Aoko presses a handheld stopwatch with a wet thumb while a quick-dry towel hangs around her neck. Fresh water drops bead along her racing suit as daylight streams from high windows.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

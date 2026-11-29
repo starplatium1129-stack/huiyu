@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_unit02_standby",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1020,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "单手叉腰昂首挺胸，傲气十足指向上方",
-    "camera": "cowboy shot, dynamic low angle",
+    "camera": "dynamic low angle, from below, cowboy shot",
     "category": "科幻机甲",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,35 +20,39 @@
     "mood": "骄傲霸气",
     "negativeTokens": [],
     "outfitId": "plugsuit_red",
-    "promptProse": "She stands on the rising lift before Unit-02, one hand on her hip and the other pointing upward, her chin held high. Red searchlights cut across the lift structure and towering armor behind her, while strong side light outlines her silhouette.",
+    "promptProse": "Captured from a heroic dynamic low angle looking up at the rising launch pad, Asuka stands in her red plugsuit with one hand on her hip and the other pointing upward, chin raised in fierce pride. Brilliant floodlights and red searchlight beams cut across the towering armor of Unit-02 behind her.",
     "promptTokens": [
-      "plugsuit",
+      "red plugsuit",
       "eva unit 02 in background",
       "hangar",
       "launch platform",
       "industrial scaffolding",
       "floodlights",
-      "bright spotlights",
       "dramatic side lighting",
       "metal catwalk",
+      "hand on hip",
+      "pointing up",
       "confident smirk",
-      "volumetric light beams"
+      "volumetric light beams",
+      "dynamic low angle",
+      "from below",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "mecha_hangar",
       "launch_pad",
       "eva_unit_02",
-      "giant_robot_background",
+      "plugsuit",
       "hand_on_hip",
       "pointing_up",
-      "smirk",
-      "wind_blown_hair",
-      "red_theme",
-      "smoke_effects"
+      "dynamic_angle",
+      "low_angle",
+      "from_below",
+      "cowboy_shot"
     ],
     "timeOfDay": "白天",
     "title": "惣流·明日香 · 红色二号机出击",
-    "animaCaption": "Brilliant industrial floodlights beam across the NERV launch bay, sculpting Asuka's red plugsuit against Unit-02."
+    "animaCaption": "Shot from a dramatic low angle from below on the NERV launch lift, Asuka plants one hand on her hip and points skyward in her red plugsuit with a triumphant smirk as spotlights sculpt Unit-02 towering behind her."
   }
 }

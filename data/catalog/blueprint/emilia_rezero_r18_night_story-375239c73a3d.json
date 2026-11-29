@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_night_story",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 452,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_r18_night_story",
     "title": "爱蜜莉雅 · 睡前童话",
@@ -15,7 +15,7 @@
     "action": "深夜趴在松软大枕头上看童话书，双足轻晃",
     "timeOfDay": "深夜",
     "lighting": "warm bedside-lamp light across the book, pillow and near blanket folds",
-    "camera": "full body, side view",
+    "camera": "cozy slightly high three-quarter side full-body bedside angle framing prone posture, kicked-up feet, open storybook, and sheer white nightgown",
     "mood": "纯真温存",
     "sceneTags": [
       "royal_bedroom",
@@ -23,9 +23,14 @@
       "storybook",
       "bedside_lamp",
       "night",
-      "intimate"
+      "intimate",
+      "from_side",
+      "side_view",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "She lies on a soft pillow with her feet raised, one hand holding the storybook open while the other tugs the blanket edge toward the viewer. The warm bedside lamp lights the page and her nightgown.",
+    "promptProse": "Seen from a cozy slightly elevated three-quarter side full-body perspective beside her lamplit royal bed, adult Emilia lounges on her stomach atop soft pillows in a translucent white nightgown holding a storybook open while tugging the blanket toward the viewer.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -40,7 +45,13 @@
       "lamplight",
       "holding book",
       "pillow",
-      "pulling blanket"
+      "pulling blanket",
+      "from side",
+      "side view",
+      "slightly high angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -52,6 +63,6 @@
     "adultArtistHint": "@anmi",
     "outfitId": "sheer_nightgown",
     "sampleRating": "R15",
-    "animaCaption": "One hand holds the book while the other tugs the blanket toward the viewer."
+    "animaCaption": "Seen from a cozy slightly elevated three-quarter side full-body angle under warm bedside lamplight, adult Emilia lies on her stomach in a sheer white nightgown with bare feet kicked up holding an open storybook while tugging the blanket edge invitingly."
   }
 }

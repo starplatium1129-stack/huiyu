@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_r18_executive_desk_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1208,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "yuria_r18_executive_desk_doggystyle_thrust",
     "title": "春寺由梨亚 · 长官桌前西装窄裙拉链卡死与摘镜私密自抚",
@@ -19,7 +19,7 @@
     "action": "摘下眼镜放在桌角，深黑西装窄裙拉链卡死，白衬衫敞开露出紫色蕾丝内衣，单手自抚嬌喘",
     "timeOfDay": "深夜",
     "lighting": "桌上复古绿罩台灯柔暖金光打在成熟雪肌与金发上的高贵光晕",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter desk view in green desk-lamp light",
     "mood": "极乐沉沦",
     "sceneTags": [
       "office",
@@ -32,9 +32,11 @@
       "masturbation",
       "black_pantyhose",
       "glasses_removed",
-      "heavy_blush"
+      "heavy_blush",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "In a locked late-night office illuminated by a green-shaded desk lamp, Yuria perches on the wooden desk with her folded red glasses set aside on the corner and bites her lip with flushed cheeks.",
+    "promptProse": "Seen from a seductive slightly low three-quarter perspective beside her locked midnight office desk bathed in green desk-lamp glow, Yuria sits on the mahogany edge with folded glasses laid aside, her opened suit and blouse revealing a lavender lace bra while her hand slips under her tight charcoal pencil skirt.",
     "promptTokens": [
       "sitting",
       "desk",
@@ -45,7 +47,9 @@
       "desk lamp",
       "warm lighting",
       "night",
-      "cowboy shot"
+      "cowboy shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [
       "glasses worn"
@@ -66,7 +70,7 @@
       "masturbation"
     ],
     "nsfwProse": "Her tailored dark suit jacket and white blouse hang open to reveal a sheer lavender lace bra and deep cleavage, while her free hand slips into the gap of her tight charcoal pencil skirt above sheer black tights.",
-    "animaCaption": "Sitting along the mahogany office desk edge with her red glasses folded beside her, she wears her dark suit jacket and white blouse opened over a lavender lace bra while slipping one hand beneath her tight pencil skirt whose zipper is caught.",
+    "animaCaption": "Framed from a tense slightly low three-quarter angle beside the locked late-night executive desk with her folded red glasses set aside on the corner, Yuria perches on the mahogany edge with her dark suit jacket and white blouse opened wide over a sheer lavender lace bra. Biting her lip with a heavy blush, she slips one hand into the jammed zipper gap of her tight pencil skirt above sheer black pantyhose.",
     "compositionIntent": "single"
   }
 }

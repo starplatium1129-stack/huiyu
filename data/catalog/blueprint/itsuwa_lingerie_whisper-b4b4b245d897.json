@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3474,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "itsuwa_lingerie_whisper",
     "characterId": "itsuwa",
@@ -14,7 +14,7 @@
     "location": "天草式十字凄教伦敦秘密宿舍走廊门前",
     "timeOfDay": "晚间",
     "lighting": "走廊暖白吸顶灯映照在蒸腾的热水雾气上，衬出少女刚出浴粉嫩通红的白皙肌肤",
-    "camera": "生活化平视，生动定格天草式少女专属‘毛巾侍奉计划’失败时的极致羞耻与笨拙",
+    "camera": "slightly high tilted hallway angle from opened doorway catching flustered towel-tray service, medium shot",
     "mood": "极度羞涩、慌乱笨拙、暗恋至深的纯情侍奉少女",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "steaming_face",
       "extreme_blush",
       "short_dark_hair",
-      "amakusa_service"
+      "amakusa_service",
+      "from_above",
+      "slightly_high_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "white towel wrap",
@@ -45,11 +50,17 @@
       "dark hair",
       "flustered",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "slightly high angle",
+      "dutch angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Itsuwa completely overwhelmed by mortification while executing her 'hot towel service' plan outside Kamijou Touma's room. Wearing only a tucked white terrycloth bath towel and hair wrap fresh from the shower, she balances a wooden lacquer tray with trembling hands. Her entire face flushes into a steaming scarlet blaze of hopeless, pure-hearted embarrassment. Warm white hallway ceiling light catches rising steam from the hot bath towel, illuminating her flushed dewy cheeks and earnest, flustered posture.",
-    "animaCaption": "Itsuwa completely overwhelmed by mortification while executing her 'hot towel service' plan outside Kamijou Touma's room. Wearing only a tucked white terrycloth bath towel and hair wrap fresh from the shower, she balances a wooden lacquer tray with trembling hands. Warm white hallway ceiling light catches rising steam from the hot bath towel, illuminating her flushed dewy cheeks and earnest, flustered posture.",
+    "promptProse": "Caught from a slightly elevated, gently tilted doorway perspective outside Kamijou Touma’s room, Itsuwa freezes in pure mortification wearing only a tucked white terrycloth bath towel and hair wrap, balancing a wooden lacquer tray with trembling hands as hallway light catches rising steam and her blazing scarlet blush.",
+    "animaCaption": "Caught from a slightly elevated tilted doorway angle in the steamy hallway, Itsuwa balances a wooden hot-towel tray in only a tucked white terrycloth bath wrap and hair towel, flushing bright scarlet in mortified devotion.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

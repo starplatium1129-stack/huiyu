@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1534,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:25:25.924661200+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_02",
     "title": "和泉纱雾 · 清晨洗衣间的小帮忙",
@@ -15,7 +15,7 @@
     "action": "一手确认洗衣机设置，另一手把湿衬衫袖口提离机门。",
     "timeOfDay": "清晨",
     "lighting": "soft dawn window light on the machine door and damp shirt cuff",
-    "camera": "medium shot, washing-machine controls and hands visible",
+    "camera": "side three-quarter view, medium shot",
     "mood": "认真帮忙、清晨安静",
     "sceneTags": [
       "laundry_room",
@@ -24,9 +24,11 @@
       "standing",
       "morning",
       "window_light",
+      "side_view",
+      "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Sagiri checks the washing-machine setting with one hand while lifting a rinsed shirt cuff clear of the door with the other. Soft dawn light from the laundry-room window catches the droplets on the rubber seal.",
+    "promptProse": "Framed from a natural three-quarter side angle inside a bright morning laundry room, Sagiri adjusts the washing-machine controls with one hand while guiding a freshly rinsed shirt cuff clear of the open drum. Soft dawn window light catches tiny droplets on the rubber seal.",
     "promptTokens": [
       "laundry room",
       "washing machine",
@@ -34,9 +36,10 @@
       "standing",
       "morning",
       "window light",
-      "medium shot",
       "wet shirt",
-      "water droplets"
+      "water droplets",
+      "side three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +55,6 @@
       "home"
     ],
     "compositionIntent": "single",
-    "animaCaption": "One hand checks the machine controls while the other lifts the damp cuff clear of the door."
+    "animaCaption": "Captured from a quiet three-quarter side angle in a dawn-lit laundry room, Sagiri checks the washing-machine dial with one hand while lifting a damp shirt sleeve clear of the door with the other."
   }
 }

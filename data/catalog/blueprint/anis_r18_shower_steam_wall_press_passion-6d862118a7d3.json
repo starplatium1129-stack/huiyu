@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_shower_steam_wall_press_passion",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1902,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "anis_r18_shower_steam_wall_press_passion",
     "characterId": "anis_nikke",
@@ -16,20 +16,20 @@
     "mood": "热气蒸腾",
     "lighting": "淋浴间柔和顶灯与透过水雾的朦胧折射",
     "timeOfDay": "夜晚",
-    "camera": "cowboy shot",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "outfitId": "nsfw_nude",
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "shower",
       "steam",
       "wet_skin",
-      "water_droplets",
       "tiled_wall",
-      "bare_shoulders",
-      "cleavage",
+      "nude",
+      "water_droplets",
       "blush",
-      "parted_lips",
-      "sweat"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "shower room",
@@ -46,11 +46,13 @@
       "flushed face",
       "parted lips",
       "heavy breathing",
-      "cowboy shot",
-      "soft diffused lighting"
+      "soft diffused lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "promptProse": "Steam billows around the private shower as she leans back against the wet tile wall. Water cascades over her unclad shoulders and curves, catching the diffuse light while she breathes deeply in the close warmth.",
-    "animaCaption": "She leans against the steamy shower wall with water running down her flushed body.",
+    "promptProse": "Captured from a heated slightly low three-quarter angle through swirling shower steam, unclothed Anis braces one palm against the glistening wet tiles as warm water cascades over her bare shoulders and full curves. Diffused bathroom light highlights her flushed skin and breathless, half-parted lips.",
+    "animaCaption": "Framed from a steamy slightly low three-quarter angle inside a softly lit tiled shower, completely nude Anis leans back against the wet wall with one hand braced on the tiles, water rivulets gleaming over her flushed breasts and parted lips.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,

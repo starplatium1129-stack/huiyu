@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3449,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T10:15:54.736382+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "viper_nikke_swimsuit_allure",
     "characterId": "viper_nikke",
@@ -14,7 +14,7 @@
     "location": "海滨俱乐部奢华水上露天吧台高脚凳",
     "timeOfDay": "夜晚",
     "lighting": "吧台粉紫霓虹与水底射灯交相辉映，肌肤泛着晶莹光泽",
-    "camera": "近景斜角特写，高脚凳、鸡尾酒与魅惑身姿烘托出极度暧昧",
+    "camera": "dutch angle, three-quarter close-up",
     "mood": "极致魅惑、撩人危险、甜蜜陷阱",
     "adult": true,
     "sampleRating": "R15",
@@ -33,22 +33,33 @@
       "snakeskin_texture",
       "cocktail_glass",
       "leaning_chin_on_hand",
-      "nightclub_vibes",
-      "alluring_trap"
+      "dutch_angle",
+      "three_quarter_view",
+      "close_up"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "long wavy pink hair",
+      "green eyes",
       "neon pink snakeskin bikini",
+      "gold string ties",
+      "rhinestone waist chain",
       "sitting",
       "pool bar",
       "holding cocktail",
-      "blonde wavy hair",
+      "leaning chin on hand",
       "pool lights",
+      "violet neon lighting",
       "seductive smile",
-      "sultry night"
+      "sultry night",
+      "dutch angle",
+      "three-quarter view",
+      "close-up"
     ],
     "negativeTokens": [],
-    "promptProse": "Viper lounging temptingly at a luxury swim-up pool bar illuminated by sultry violet and neon lighting. She wears a show-stopping holographic neon-pink snakeskin string bikini held by glistening golden ties, with a sparkling rhinestone waist chain. Resting her chin upon her palm while sipping a maraschino-garnished cocktail, she locks eyes with an irresistibly intoxicating, playfully dangerous smile.",
-    "animaCaption": "Viper sits on a submerged barstool, holding a pink cocktail beneath violet pool lights.",
+    "promptProse": "Captured from a sultry dutch-angle three-quarter close-up along a luxury swim-up pool bar glowing with violet neon reflections, Viper wears her holographic neon-pink snakeskin bikini with metallic gold ties and a sparkling waist chain. Propping her chin upon her hand beside a garnished pink cocktail, her wavy pink hair framing her face, she locks eyes with an intoxicating, playfully dangerous smile.",
+    "animaCaption": "Framed in an intoxicating dutch-angle three-quarter close-up at a violet-lit swim-up pool bar at night, Viper lounges in her holographic neon-pink snakeskin string bikini and rhinestone waist chain, resting her chin on one palm beside a pink cocktail with a dangerously sweet smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

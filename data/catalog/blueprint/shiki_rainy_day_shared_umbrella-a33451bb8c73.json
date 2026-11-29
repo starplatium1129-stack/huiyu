@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_rainy_day_shared_umbrella",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1345,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "并肩共撑黑伞，侧身紧贴视角手臂，抬头看着伞沿滴落的雨水，眼神柔和",
-    "camera": "cowboy shot, eye level",
+    "camera": "cinematic slightly low three-quarter side alley two-shot beneath dripping black umbrella with wet stone reflections, cowboy shot",
     "category": "雨天温存",
     "characterId": "ryougi_shiki",
     "compositionIntent": "group",
@@ -25,7 +25,7 @@
       "knife"
     ],
     "outfitId": "official_kimono_leather_jacket",
-    "promptProse": "Shiki, with a short black bob and a red leather jacket over a white kimono, walks close beneath a black umbrella. The taller man beside her has cropped brown hair and a charcoal raincoat. He holds the umbrella while she presses her shoulder to his sleeve and watches rain stream off the rim above the wet stone alley.",
+    "promptProse": "Framed from a quiet slightly low three-quarter side perspective down a rain-slick stone alley, Shiki in her red leather jacket and white kimono presses shoulder-to-shoulder beneath a shared black umbrella held by the taller brown-haired man in a charcoal raincoat, glancing gently up at rain streaming from the rim.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -36,7 +36,12 @@
       "cowboy shot",
       "shared umbrella",
       "gentle gaze",
-      "overcast light"
+      "overcast light",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -49,10 +54,15 @@
       "red_jacket",
       "walking_together",
       "close_distance",
-      "gentle_gaze"
+      "gentle_gaze",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "timeOfDay": "阴雨天",
     "title": "两仪式 · 细雨霏霏的并肩黑伞",
-    "animaCaption": "Red-jacketed Shiki in her white kimono looks up at the dripping umbrella rim. The cropped-brown-haired man in a charcoal raincoat beside her holds the handle as their shoulders touch."
+    "animaCaption": "Framed from a quiet slightly low three-quarter side two-shot along the wet stone alley, red-jacketed Shiki in her white kimono glances up at the dripping umbrella rim while the cropped-brown-haired man in a charcoal raincoat holds the handle beside her touching shoulder."
   }
 }

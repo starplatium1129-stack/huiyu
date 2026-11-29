@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_snow_forest",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 442,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_snow_forest",
     "title": "爱蜜莉雅 · 艾利欧尔雪林",
@@ -15,7 +15,7 @@
     "action": "在雪径上停步回眸，戴手套的双手轻握斗篷领口，帽兜放下露出尖耳和发饰。",
     "timeOfDay": "白天",
     "lighting": "winter sun from the back right through bare trunks; snow-reflected fill on face and tunic",
-    "camera": "cowboy shot, eye level, environmental portrait with low icy branches and receding snow path",
+    "camera": "atmospheric slightly low three-quarter trail angle past foreground icy branches looking back along snowy Elior footprints, cowboy shot",
     "mood": "清冷圣洁",
     "sceneTags": [
       "Elior_Forest",
@@ -29,9 +29,13 @@
       "holding_cloak_collar",
       "winter_rim_light",
       "snow_bounce_light",
-      "cowboy_shot"
+      "cowboy_shot",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
-    "promptProse": "She pauses on the Elior Forest path, mittened hands holding her cloak collar as she looks back along her footprints. Low icy branches cross the foreground, with staggered trunks receding into pale-blue snowy distance. Winter sun from behind her right shoulder rims her hair and cloak; reflected snowlight softens her face while tree shadows cross the path.",
+    "promptProse": "Framed from an atmospheric slightly low three-quarter perspective past low icy foreground branches along the Elior Forest snow trail, Emilia holds her cloak collar with mittened hands and looks back over her footprints rimmed by pale winter sunlight.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -45,11 +49,15 @@
       "mittens",
       "icy branches",
       "backlighting",
-      "snow reflections"
+      "snow reflections",
+      "slightly low angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "sfw_snow_travel_cloak",
-    "animaCaption": "She looks back along her footprints while holding her cloak collar."
+    "animaCaption": "Framed from an atmospheric slightly low three-quarter angle past blurred icy branches along the snowy Elior Forest path, Emilia clasps her cloak collar looking back over her footprints in pale winter sun."
   }
 }

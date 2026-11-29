@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3366,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T10:08:50.459766100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_lingerie_whisper",
     "characterId": "administrator_arknights",
@@ -14,7 +14,7 @@
     "location": "地底基站核心监控室旁的起居隔间",
     "timeOfDay": "凌晨",
     "lighting": "全息屏幕柔和的浅蓝微光与床头暖黄应急灯在墙角交汇",
-    "camera": "工整的半身水平视线，凸显出科研工作者的严谨与疲累中露出的生活质感",
+    "camera": "slightly high three-quarter side angle beside blue terminal glow, intimate medium shot",
     "mood": "理智内敛、卸下重担的松弛与无声信任",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "tired_eyes",
       "touching_temple",
       "blue_terminal_glow",
-      "intellectual"
+      "intellectual",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field"
     ],
     "promptTokens": [
       "charcoal slip dress",
@@ -43,11 +47,15 @@
       "rubbing temple",
       "cot bed",
       "terminal glow",
-      "quiet night"
+      "quiet night",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "The Administrator resting during the quiet hours of an underground base. She wears a minimalist charcoal-grey seamless slip dress crafted from technical soft modal fabric. Sitting casually along the side of a compact field bunk, she brushes back silver hair and rubs her temple with weary relief, her amber eyes offering quiet trust in the dim terminal glow.",
-    "animaCaption": "The Administrator sits on a field cot, rubbing her temple as a terminal glows in the quiet base.",
+    "promptProse": "Captured from a quiet, slightly elevated three-quarter side angle beside a softly glowing blue terminal in the underground base, the Administrator sits along the edge of her field cot in a charcoal modal slip dress, brushing back silver hair and rubbing her temple with weary trust.",
+    "animaCaption": "Captured from a quiet, slightly elevated three-quarter side angle past the glowing blue terminal, the Administrator sits on the field cot gently rubbing her temple.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

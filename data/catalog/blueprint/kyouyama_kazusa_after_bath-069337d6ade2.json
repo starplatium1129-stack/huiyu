@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_after_bath",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 868,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "蜷坐休息角沙发，猫耳兜帽半戴，双手捧着热可可。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "intimate medium shot",
+    "camera": "high-angle three-quarter view beside closed cafe sofa, looking up over steaming cocoa mug, medium shot",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "after_bath_hoodie",
-    "promptProse": "Kazusa curls on the sofa in a hoodie and matching shorts, its cat-ear hood half covering her hair. She cups a steaming hot-chocolate mug in both hands; warm lamplight meets the closed cafe counter's glow behind her.",
+    "promptProse": "Captured from a cozy high-angle three-quarter perspective beside the lounge sofa after closing, adult Kazusa curls up in her hoodie and shorts with the cat-ear hood partly up, cupping a steaming mug of hot chocolate while glancing up in warm lamp and counter glow.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -42,7 +42,13 @@
       "lamplight",
       "both hands",
       "steam",
-      "cafe counter glow"
+      "cafe counter glow",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -53,10 +59,15 @@
       "hoodie",
       "cat_ears",
       "hot_chocolate",
-      "cozy_indoor"
+      "cozy_indoor",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "杏山和纱 · 打烊后的热可可与猫耳兜帽",
-    "animaCaption": "Both hands cradle the hot-chocolate mug beneath her partly raised hood."
+    "animaCaption": "Captured from a cozy high-angle three-quarter view beside the sofa, she curls up beneath her half-raised cat-ear hood cupping a steaming hot-chocolate mug in both hands."
   }
 }

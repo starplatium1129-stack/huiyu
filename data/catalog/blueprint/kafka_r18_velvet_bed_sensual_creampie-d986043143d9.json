@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_velvet_bed_sensual_creampie",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1044,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_r18_velvet_bed_sensual_creampie",
     "title": "卡芙卡 · 丝绒床榻上的紫晶私语",
@@ -15,7 +15,7 @@
     "action": "侧倚于黑色丝绒大床，黑丝长腿交叠，一手支颐，另一手轻伸邀约，紫晶眸深情凝望观众",
     "timeOfDay": "深夜",
     "lighting": "床头复古烛台暖光与深紫环境色",
-    "camera": "front view, eye level, cowboy shot",
+    "camera": "cowboy shot, slightly high-angle three-quarter bedside view under candlelight",
     "mood": "深沉浪漫的丝绒夜色与无法拒绝的诱惑",
     "sceneTags": [
       "bedroom",
@@ -23,10 +23,11 @@
       "sheer_stockings",
       "violin_case",
       "spiderweb_lace",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Lounging sideways across a plush dark velvet bed beneath draped curtains, Kafka wears a plunging black silk nightgown and sheer black stockings over her crossed long legs. Propping her chin lightly on one hand, she extends her other hand softly toward the viewer with a teasing, alluring smile, a violin case resting beside the headboard. Warm amber candlelight from the bedside table glows along the silk sheen and her sheer stockings.",
+    "promptProse": "Framed from an alluring slightly high three-quarter perspective beside the dark velvet bed, Kafka reclines on her side in a plunging black silk nightgown and sheer black stockings clinging to her crossed legs, propping her chin on one hand while reaching softly toward the viewer with a teasing smile under warm amber candlelight.",
     "promptTokens": [
       "lying",
       "on side",
@@ -40,8 +41,9 @@
       "candlelight",
       "bedroom",
       "night",
-      "front view",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "from behind",
@@ -71,7 +73,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Lounging sideways on the dark velvet bed facing the viewer in a plunging black silk nightgown and sheer black stockings, Kafka props her chin on one hand and reaches invitingly forward with the other. Warm candlelight glints along her collarbone, cleavage, and crossed stockinged legs.",
+    "animaCaption": "Viewed from a sensuous slightly high three-quarter bedside angle in warm candlelight, Kafka lounges sideways on the dark velvet bed in a plunging black silk nightgown and sheer black stockings over crossed thighs, propping her chin on one hand while reaching invitingly toward the viewer. Amber glow traces her bare shoulders, cleavage, and the violin case beside the headboard.",
     "compositionIntent": "single"
   }
 }

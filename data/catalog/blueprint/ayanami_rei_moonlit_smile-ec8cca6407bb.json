@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_moonlit_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1010,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "立于月光之下回眸展现罕见的温柔微笑",
-    "camera": "medium shot, low angle",
+    "camera": "iconic low-angle three-quarter shot looking up past broken rubble against colossal luminous full moon, medium shot",
     "category": "科幻机甲",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,18 +20,24 @@
     "mood": "圣洁温柔",
     "negativeTokens": [],
     "outfitId": "plugsuit_white",
-    "promptProse": "She smiles toward the watching boy among Tokyo-3's broken walls. Moonlight outlines her dusty suit above the rubble.",
+    "promptProse": "Captured from an iconic low-angle three-quarter perspective looking up amid Tokyo-3’s broken walls, a colossal luminous full moon outlines Rei’s dusty white plugsuit in silver rim light as she offers a rare, breathtaking smile.",
     "promptTokens": [
-      "school uniform",
-      "cliff edge",
+      "white plugsuit",
+      "dusty plugsuit",
+      "broken ruins",
       "giant full moon",
-      "bright moonlight",
+      "bright silver moonlight",
       "clear night sky",
       "gentle rare smile",
       "stars",
       "silver rim light",
       "volumetric lighting",
-      "ethereal beauty"
+      "ethereal beauty",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,11 +49,15 @@
       "dust_motes",
       "gentle_smile",
       "silver_moonlight",
-      "rim_lighting"
+      "rim_lighting",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "绫波丽 · 月下神性微笑",
     "compositionIntent": "group",
-    "animaCaption": "The radiant white disc of the full moon casts a breathtaking silver halo around Rei's tender, fleeting smile."
+    "animaCaption": "Captured from an iconic low-angle three-quarter perspective among Tokyo-3’s rubble, the colossal full moon casts a breathtaking silver halo around Rei’s dusty white plugsuit and rare, tender smile."
   }
 }

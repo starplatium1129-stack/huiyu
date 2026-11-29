@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_chamber",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 435,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_r18_chamber",
     "title": "雷姆 · 女仆的侍奉",
@@ -15,7 +15,7 @@
     "action": "女仆装半褪跪坐床边",
     "timeOfDay": "夜晚",
     "lighting": "warm candlelight and soft moonbeams",
-    "camera": "intimate medium shot, front view",
+    "camera": "intimate medium shot, slightly high-angle three-quarter bedside view under candlelight and moonlight",
     "mood": "无限奉献与温柔心意",
     "sceneTags": [
       "maid_bedroom",
@@ -23,9 +23,12 @@
       "candlelight",
       "discarded_maid_outfit",
       "intimate",
-      "night"
+      "night",
+      "high_angle",
+      "three_quarter_view",
+      "from_above"
     ],
-    "promptProse": "Adult Rem kneels beside the bed in her opened maid dress, hands over her heart, looking tearfully at the off-frame viewer. Candlelight meets moonbeams across the bedding.",
+    "promptProse": "Framed from a tender slightly high three-quarter bedside perspective, adult Rem kneels beside the bed in her parted black maid dress and white lace headdress, topless with both hands pressed over her heart as she gazes tearfully upward in soft candlelight and moonlight.",
     "promptTokens": [
       "white apron",
       "white lace headdress",
@@ -39,7 +42,10 @@
       "candlelight",
       "hands on chest",
       "tears",
-      "moonlight"
+      "moonlight",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +57,6 @@
     "adultArtistHint": "@anmi",
     "outfitId": "maid_uniform",
     "sampleRating": "R15",
-    "animaCaption": "She looks toward the off-frame viewer with both hands over her heart."
+    "animaCaption": "Seen from an intimate slightly high three-quarter angle beside the moonlit bed, adult Rem kneels topless in her white lace maid headdress, apron, and parted black maid dress, pressing both hands over her bare chest with tear-bright eyes and a deep blush. Warm candlelight blends with silver moonbeams across the sheets."
   }
 }

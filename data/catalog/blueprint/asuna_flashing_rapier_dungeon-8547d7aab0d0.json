@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_flashing_rapier_dungeon",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1362,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "asuna_flashing_rapier_dungeon",
     "characterId": "asuna_yuuki",
@@ -16,7 +16,7 @@
     "action": "手指轻捏着烤饼干，眉眼盈盈递到唇边投喂",
     "timeOfDay": "afternoon",
     "lighting": "soft afternoon window light blending with warm amber kitchen pendant glow",
-    "camera": "medium shot, eye level",
+    "camera": "sweet first-person slightly low three-quarter kitchen-counter angle with warm golden cookie extended forward toward viewer, medium shot",
     "mood": "温存与治愈",
     "sceneTags": [
       "kitchen",
@@ -28,23 +28,30 @@
       "blush",
       "sweet_smile",
       "warm_lighting",
-      "medium_shot"
+      "medium_shot",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "In a sunlit kitchen, Asuna Yuuki in her cozy cream knit sweater gently holds up a freshly baked golden cookie toward the viewer's mouth, smiling with affectionate, adoring girlfriend warmth.",
+    "promptProse": "Viewed from a warm first-person slightly low three-quarter perspective in the sunlit kitchen, Asuna Yuuki in her cozy cream knit sweater offers a freshly baked golden cookie toward the viewer with affectionate, adoring warmth.",
     "promptTokens": [
-      "kitchen",
-      "counter",
-      "holding_food",
-      "feeding",
-      "cookie",
-      "pastry",
-      "blush",
-      "sweet_smile",
-      "gentle_expression",
-      "looking_at_viewer",
-      "warm_lighting",
-      "sunlight",
-      "medium_shot"
+      "sunlit kitchen",
+      "wooden counter",
+      "cozy cream knit sweater",
+      "holding freshly baked golden cookie",
+      "offering food toward viewer",
+      "soft blush",
+      "sweet affectionate smile",
+      "warm indoor lighting",
+      "morning sunlight",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -62,6 +69,6 @@
       "cooking",
       "feeding"
     ],
-    "animaCaption": "Holding up a warm baked cookie to feed the viewer with a sweet affectionate smile beside the kitchen counter."
+    "animaCaption": "Viewed from a warm first-person slightly low three-quarter angle across the sunlit kitchen counter, Asuna leans closer extending a freshly baked golden cookie toward your lips with a sweet blushing smile."
   }
 }

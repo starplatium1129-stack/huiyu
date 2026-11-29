@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_oversized_hoodie_morning_sofa",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2009,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "iino_miko_oversized_hoodie_morning_sofa",
     "characterId": "iino_miko",
@@ -17,24 +17,41 @@
     "action": "周末阳光正好的客厅软沙发上，弥子穿着宽大的薰衣草紫连帽衫蜷坐着，鼻梁上架着金丝圆眼镜",
     "timeOfDay": "day",
     "lighting": "bright cheerful morning sunlight bathing soft cushions",
-    "camera": "medium_shot",
+    "camera": "high angle, from above, three-quarter view, medium shot",
     "mood": "宁静祥和",
-    "promptProse": "Curled up comfortably on a sunlit living room couch wearing an oversized cozy lavender hoodie and round glasses, Iino Miko cradles a warm mug and looks up with a tender, bashful smile.",
+    "promptProse": "Framed from a gentle high three-quarter angle beside a sun-drenched couch, Iino Miko tucks her legs up in an oversized fuzzy lavender hoodie and round glasses. Cradling a warm ceramic mug in both hands, she glances upward with a soft, bashful weekend smile.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short_hair",
-      "low_twintails",
-      "holding_cup",
+      "short hair",
+      "low twintails",
+      "oversized lavender hoodie",
+      "round glasses",
+      "holding cup",
+      "curled up",
       "sofa",
       "sunlight",
       "smile",
-      "medium_shot"
+      "looking up",
+      "high angle",
+      "from above",
+      "three-quarter view",
+      "medium shot"
     ],
-    "animaCaption": "Miko curled up in an oversized hoodie on the sofa with a warm mug.",
+    "animaCaption": "Viewed from a cozy high three-quarter angle above a sunlit living room sofa, Miko curls up in an oversized lavender hoodie and round glasses, cradling a warm mug as she looks up with a bashful smile.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "living_room",
+      "sofa",
+      "oversized_hoodie",
+      "holding_cup",
+      "sunlight",
+      "high_angle",
+      "from_above",
+      "medium_shot"
+    ]
   }
 }

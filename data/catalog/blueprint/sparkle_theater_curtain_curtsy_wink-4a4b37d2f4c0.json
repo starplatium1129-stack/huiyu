@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_theater_curtain_curtsy_wink",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1048,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "sparkle_theater_curtain_curtsy_wink",
     "title": "花火 · 帷幕之后的绝妙谢幕",
@@ -15,7 +15,7 @@
     "action": "从深红帷幕间侧身探出，单手提裙行礼，另一手竖起食指抵在唇边眨眼微笑",
     "timeOfDay": "剧场散场",
     "lighting": "舞台聚光灯与帷幕天鹅绒的暗红深影",
-    "camera": "full body, eye level, curtsy and curtain opening visible",
+    "camera": "low angle, three-quarter view, full body",
     "mood": "神秘魅惑",
     "sceneTags": [
       "stage",
@@ -24,19 +24,22 @@
       "skirt_lift",
       "finger_on_lips",
       "winking",
-      "kitsune_mask",
-      "mini_kimono",
-      "seductive_smile"
+      "low_angle",
+      "three_quarter_view",
+      "full_body"
     ],
-    "promptProse": "Between closing curtains, Sparkle curtsies with one hand lifting her skirt and the other finger to her lips, winking toward the viewer; stage light catches the gold fringe.",
+    "promptProse": "Framed from a grand low three-quarter stage angle beneath warm spotlight beams, Sparkle steps between closing red velvet curtains trimmed with gold fringe. Lifting her mini-kimono hem in a mocking curtsy while holding a finger to her smiling lips, she flashes a dazzling wink toward the viewer.",
     "promptTokens": [
       "curtsy",
       "wink",
       "finger to mouth",
-      "curtain",
-      "full body",
+      "red curtain",
       "skirt hold",
-      "spotlight"
+      "spotlight",
+      "gold fringe",
+      "low angle",
+      "three-quarter view",
+      "full body"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -46,6 +49,6 @@
       "flirty",
       "stage"
     ],
-    "animaCaption": "One hand lifts the skirt; the other finger touches her lips between the closing curtains."
+    "animaCaption": "Shot from a theatrical low three-quarter full-body angle between parting crimson stage curtains, Sparkle performs a playful curtsy in her kimono dress, lifting her hem with one hand and pressing a finger to her lips with a conspiratorial wink."
   }
 }

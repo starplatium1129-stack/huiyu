@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_morning_futon_drowsy",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2142,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "shinano_morning_futon_drowsy",
     "characterId": "shinano",
@@ -17,24 +17,39 @@
     "action": "在蓬松的被窝中睡眼惺忪，如瀑银发漫散一榻，她迷迷糊糊地伸出雪白双臂要晨安抱抱",
     "timeOfDay": "morning",
     "lighting": "serene soft morning sunlight filtering through shoji screen",
-    "camera": "cowboy_shot",
+    "camera": "cowboy shot, high-angle three-quarter view from above over the sunlit tatami futon",
     "mood": "温存与宁静",
-    "promptProse": "Waking up drowsily on a futon in morning light, Shinano stretches out her arms for a hug with her fluffy tails wrapped around partner ankles.",
+    "promptProse": "Seen from a soft high three-quarter perspective looking down over a sunlit tatami futon, Shinano stirs awake with half-closed eyes and lazily reaches out both arms for a hug while her cloud-soft fox tails coil warmly around the bedding.",
     "promptTokens": [
+      "futon",
+      "tatami",
+      "waking up",
+      "drowsy",
+      "stretching arms",
+      "half-closed eyes",
+      "morning sunlight",
+      "high angle",
+      "from above",
+      "three-quarter view",
+      "cowboy shot"
+    ],
+    "negativeTokens": [],
+    "animaCaption": "Viewed from a gentle high three-quarter angle looking down over the sunlit tatami futon, Shinano wakes drowsily with half-closed eyes and stretches both arms outward for a morning embrace. Her plush white fox tails curl warmly around her in soft morning light.",
+    "isNsfw": false,
+    "rating": "All",
+    "mature": false,
+    "adult": false,
+    "sceneTags": [
       "futon",
       "tatami",
       "waking_up",
       "drowsy",
       "stretching_arms",
-      "half-closed_eyes",
       "morning_sunlight",
+      "high_angle",
+      "from_above",
+      "three_quarter_view",
       "cowboy_shot"
-    ],
-    "negativeTokens": [],
-    "animaCaption": "Shinano waking up drowsily on a tatami futon stretching for a hug.",
-    "isNsfw": false,
-    "rating": "All",
-    "mature": false,
-    "adult": false
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_chamber",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_r18_chamber",
     "title": "雷电将军 · 天守深闺的紫纱微颤",
@@ -15,7 +15,7 @@
     "action": "斜倚于锦榻紫绸软枕，深紫薄纱睡裙轻裹曼妙娇躯，单手抚过肩头锁骨，紫眸含情直视观众",
     "timeOfDay": "夜晚",
     "lighting": "寝殿内摇曳暖烛与紫色边缘光",
-    "camera": "from front, facing viewer, intimate medium shot, reclining pose",
+    "camera": "sensual high-angle three-quarter bedside view looking down over silk tatami, sheer purple babydoll, and flickering electro sparks, cowboy shot",
     "mood": "深宫独处时的卸防与深情",
     "sceneTags": [
       "tenshukaku",
@@ -24,15 +24,13 @@
       "purple_negligee",
       "candlelight",
       "purple_rim_light",
-      "facing_viewer",
-      "eye_contact"
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
-    "promptProse": "Ei reclines across the silk tatami mats facing the viewer in a sheer dark purple babydoll that gracefully showcases her delicate collarbone, deep cleavage, and bare legs; tiny purple Electro sparks flicker around her flushed cheeks in the intimate amber lantern glow.",
+    "promptProse": "Seen from a sensual high-angle three-quarter perspective over silk tatami mats in warm lantern glow, Ei leans on one elbow wearing a translucent dark-purple babydoll revealing delicate collarbone, deep cleavage, and bare legs while tiny purple Electro sparks glimmer beside her flushed gaze.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
       "dark purple sheer babydoll",
       "translucent nightgown",
       "see-through",
@@ -43,7 +41,7 @@
       "bare shoulders",
       "delicate collarbone",
       "bare legs",
-      "reclining on tatami",
+      "reclining on silk tatami",
       "leaning on elbow",
       "long purple braid",
       "heavy blush",
@@ -51,7 +49,12 @@
       "purple electro sparks",
       "gold screen background",
       "warm lantern light",
-      "cowboy shot"
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -67,7 +70,7 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "sheer_babydoll",
     "sampleRating": "R15",
-    "animaCaption": "Reclining on the tatami facing the viewer, her sheer purple babydoll showcases her delicate collarbone, cleavage, and bare legs amid soft sparks.",
+    "animaCaption": "Seen from a sensual high-angle three-quarter view over amber-lit silk tatami, Ei reclines on one elbow in a sheer dark-purple babydoll showcasing her collarbone, deep cleavage, and bare legs as violet sparks flicker around her flushed cheeks.",
     "coverageTags": [
       "iconic"
     ]

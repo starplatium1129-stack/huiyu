@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_lingerie_moonlit_drapes",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19078,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_yarai_miu_lingerie_moonlit_drapes",
     "characterId": "yarai_miu",
@@ -15,7 +15,7 @@
     "action": "轻倚暗红帷幔拨开颈侧长发，含笑直视吐露克制渴望",
     "timeOfDay": "满月深夜",
     "lighting": "清冷银白月光勾勒深V曲线与暗红蔷薇蕾丝微光",
-    "camera": "平视中景，丝绒帷幔与冷银月色形成哥特张力",
+    "camera": "gothic slightly low three-quarter angle beside crimson velvet drapes emphasizing silver moonlight, throat line, and intense gaze, medium shot",
     "mood": "魅惑、炽热、吸血鬼少女特有的危险温柔",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "seductive_gaze",
       "night",
       "bedroom",
-      "gothic"
+      "gothic",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "dark crimson velvet curtains",
@@ -41,10 +45,14 @@
       "cool silver moonlight",
       "night",
       "medium shot",
-      "indoors"
+      "indoors",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Standing barefoot beside heavy crimson velvet drapes bathed in silver moonlight, Miu Yarai sweeps her hair back to bare the line of her throat. Moonbeams catch the gothic black silk plunge bra, crimson rose lace details, and crisscross waist straps as she watches the viewer with heated, restrained longing.",
-    "animaCaption": "Beside the moonlit crimson velvet drapes, she sweeps hair back from her neck with an intense, alluring gaze.",
+    "promptProse": "Framed from a gothic slightly low three-quarter perspective beside heavy crimson velvet drapes bathed in silver moonlight, barefoot Miu Yarai sweeps hair back from her throat as moonbeams trace her deep-V black silk plunge bra, crimson rose lace, and crisscross waist straps.",
+    "animaCaption": "Framed from a gothic slightly low three-quarter angle beside heavy moonlit crimson velvet drapes, Miu sweeps silver hair off her throat in her deep-V black silk and rose-lace plunge bra with waist cutout straps, locking onto you with heated, restrained longing.",
     "negativeTokens": [],
     "nsfwTokens": [
       "gothic black lace lingerie",

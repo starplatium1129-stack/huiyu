@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_pure_nude_sheets",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1884,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_r18_pure_nude_sheets",
     "characterId": "mizuhara_chizuru",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "极致高潮",
     "lighting": "床头台灯洒在雪白肌肤上的暖光",
-    "camera": "cowboy shot, lying on side on white sheets, intimate warm lighting",
+    "camera": "cowboy shot, slightly high-angle three-quarter bedside view, intimate warm lighting",
     "promptTokens": [
       "long hair",
       "hazel eyes",
@@ -39,7 +39,10 @@
       "apartment",
       "warm bedside lamp",
       "soft lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view",
+      "from above"
     ],
     "sceneTags": [
       "bedroom",
@@ -49,15 +52,18 @@
       "hazel_eyes",
       "lying_on_side",
       "holding_sheets",
-      "blush"
+      "blush",
+      "high_angle",
+      "three_quarter_view",
+      "from_above"
     ],
-    "promptProse": "Mizuhara Chizuru lies on her side across white bedsheets in a quiet bedroom, her wavy hair spread across the pillow as one hand draws the sheet up to her chest. Biting her lip with a deep blush, she meets the viewer with candid vulnerability under the warm glow and soft shadows of a bedside lamp.",
+    "promptProse": "Framed from an intimate slightly high three-quarter angle beside the bed, Mizuhara Chizuru lies nude on her side across white bedsheets with her wavy chestnut hair spread over the pillow, pulling the sheet up to her chest while bare shoulders and slender legs peek out. Biting her lip with a heavy blush, she looks up softly under the warm bedside lamp.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She rests on her side holding the white bedsheet to her chest.",
+    "animaCaption": "Captured from a slightly high three-quarter bedside angle under warm lamplight, Chizuru lies nude on her side across white bedsheets, drawing the linen up to her chest over her bare shoulders and legs. Biting her lip with a deep blush, she meets the viewer's gaze with candid vulnerability.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3229,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "dusk_arknights_lingerie_whisper",
     "characterId": "dusk_arknights",
@@ -14,7 +14,7 @@
     "location": "罗德岛画室铺满整层地板的巨幅山水画卷上",
     "timeOfDay": "深夜",
     "lighting": "悬挂的宣纸灯笼投射下温润微暗的墨黄色烛光，在浓淡交织的真丝睡袍与泼墨山水上形成浑然天成的意境",
-    "camera": "充满文人写意留白的广角俯视，将少女、画卷与墨痕融为一体",
+    "camera": "expansive high-angle wide overhead studio shot integrating negative-space scroll composition, barefoot ink stains, and cross-legged painter",
     "mood": "隐逸避世、慵懒孤傲、水墨丹青中的仙家真意",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "holding_brush",
       "sitting_crosslegged",
       "barefoot_ink",
-      "aloof_painter"
+      "aloof_painter",
+      "from_above",
+      "high_angle",
+      "wide_shot",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "dragon horns",
@@ -47,11 +52,16 @@
       "aloof gaze",
       "candlelight",
       "lantern",
-      "glow"
+      "glow",
+      "from above",
+      "high angle",
+      "wide shot",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Dusk lounging amid her unfinished landscape painting spread vast across her studio floorboards. Clad in an ink-wash gradient silk robe draped casually with an open slanted placket, she sits barefoot among scattered brushes and pools of wet sumi ink. Twirling a calligraphy brush with dragon horns gleaming in lantern glow, she glances up with trademark reclusive disdain and subtle curiosity.",
-    "animaCaption": "Dusk sits cross-legged on a painting spread across the floor, holding a long ink brush as wet ink gathers around her feet.",
+    "promptProse": "Framed in an expansive high-angle wide overhead perspective across her vast studio floor scroll bathed in warm lantern glow, barefoot Dusk sits cross-legged in an ink-wash gradient silk wrap robe twirling a long calligraphy brush amidst wet sumi pools and glancing up aloofly.",
+    "animaCaption": "Framed in an expansive high-angle wide overhead shot across her vast unfinished floor scroll, barefoot Dusk sits cross-legged amid scattered brushes and wet sumi pools in a loosely draped ink-wash silk robe glancing up with reclusive curiosity.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

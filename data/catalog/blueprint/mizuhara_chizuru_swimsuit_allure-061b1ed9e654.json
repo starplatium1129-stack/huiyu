@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mizuhara_chizuru_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3388,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "mizuhara_chizuru_swimsuit_allure",
     "characterId": "mizuhara_chizuru",
@@ -14,7 +14,7 @@
     "location": "悬崖海滨悬挑木质景观露台咖啡吧",
     "timeOfDay": "傍晚落日",
     "lighting": "熔金夕阳将天边晚霞与深蓝海面染成浓烈橘红，柔和逆光勾勒出优雅身姿与微风拂动的发丝",
-    "camera": "medium shot, three-quarter view, high-end commercial aesthetic, cinematic golden hour",
+    "camera": "medium shot, three-quarter view, slightly low angle, cinematic golden hour",
     "mood": "明艳优雅、专业风范与私下卸下心防的亲近",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,9 @@
       "side_braid",
       "one_shoulder",
       "ocean_horizon",
-      "flirty_smile"
+      "flirty_smile",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "1girl",
@@ -51,11 +53,14 @@
       "warm lighting",
       "stylish elegant smile",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "medium shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
-    "promptProse": "Mizuhara Chizuru sits gracefully at a cliffside beach bar in her terracotta one-shoulder resort swimsuit at sunset, sipping a chilled tropical drink while shooting an affectionate, teasing glance under the golden horizon.",
-    "animaCaption": "Golden sunset warmth illuminates her sophisticated silhouette as she enjoys a leisurely beachside dusk.",
+    "promptProse": "Seen from a slightly low three-quarter angle at a cliffside beach terrace bar at sunset, Mizuhara Chizuru sits gracefully in her terracotta one-shoulder resort swimsuit, sipping a chilled drink through a straw while casting an affectionate, teasing glance against the golden ocean horizon.",
+    "animaCaption": "Framed from a slightly low three-quarter angle at a cliffside beach terrace bar during golden sunset, Chizuru sits in a terracotta one-shoulder swimsuit sipping a drink through a straw. Warm ocean twilight lights her side-braided brown hair and teasing, stylish smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

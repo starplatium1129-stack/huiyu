@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3435,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "rikuhachima_aru_lingerie_whisper",
     "characterId": "rikuhachima_aru",
@@ -14,7 +14,7 @@
     "location": "便利屋68事务所后室，红色天鹅绒沙发旁堆着未付的拉面账单与通缉令",
     "timeOfDay": "深夜整理账目后的突发会面",
     "lighting": "桌面复古绿罩台灯在酒红沙发上投下浓郁复古的光晕，衬托出阿露丰满艳丽的身段",
-    "camera": "eye level, medium shot",
+    "camera": "slightly high three-quarter backroom angle past unpaid bills and desk lamp foreground, medium shot",
     "mood": "装腔作势的大佬气场与瞬间破功的少女娇羞，极度搞笑可爱",
     "adult": true,
     "sampleRating": "R15",
@@ -37,7 +37,11 @@
       "panicked_blush",
       "awkward_smirk",
       "dim_lighting",
-      "medium_shot"
+      "medium_shot",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "promptTokens": [
       "sitting",
@@ -53,12 +57,15 @@
       "looking at viewer",
       "night",
       "warm lighting",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "three-quarter view",
+      "slightly high angle",
+      "blurred foreground",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated on the red velvet sofa in the dim back room of Problem Solver 68 beside stacks of unpaid ramen bills and wanted posters, Aru wears a magenta-and-black lace ruffle-trimmed bustier lingerie set with velvet trim. Leaning one elbow on the armrest to strike a cool outlaw pose, her bravado instantly crumbles into a panicked blush and nervous sweat as she catches the viewer's gaze. A green-shaded vintage desk lamp casts warm retro light across her flushed cheeks and plush couch.",
-    "animaCaption": "Sitting stiffly on the red velvet office sofa in her magenta-and-black lace bustier lingerie, Aru tries to hold a suave outlaw pose while breaking into a panicked blush and sweat beside unpaid bills. Warm green-shaded desk lamplight glows over the dark back room.",
+    "promptProse": "Framed from a slightly elevated three-quarter angle past foreground stacks of unpaid ramen bills and a green-shaded desk lamp, Aru sits on the red velvet office sofa in a magenta-and-black lace ruffle-trimmed bustier set, her suave outlaw pose crumbling into a panicked blush and nervous sweat.",
+    "animaCaption": "Framed from a slightly elevated three-quarter backroom angle past stacks of unpaid bills, Aru tries to hold a suave outlaw pose on the red velvet sofa in magenta-and-black lace lingerie while breaking into a panicked blush.",
     "nsfwTokens": [
       "lingerie",
       "bustier",

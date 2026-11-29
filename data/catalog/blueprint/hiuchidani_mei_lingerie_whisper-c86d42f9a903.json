@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3400,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "hiuchidani_mei_lingerie_whisper",
     "characterId": "hiuchidani_mei",
@@ -14,7 +14,7 @@
     "location": "咖啡馆阁楼卧室地板瑜伽软垫上",
     "timeOfDay": "睡前",
     "lighting": "卧室内明亮活泼的白炽暖光，照亮健康的古铜透亮肌肤与丁香紫运动抹胸",
-    "camera": "充满阳光活力与运动美感的中景平视，完美展现田径少女无拘无束的青春魅力",
+    "camera": "high angle, from above, diagonal composition, medium shot",
     "mood": "元气爽朗、活泼健康、青梅竹马般的无拘无束",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,9 @@
       "sweat_glisten",
       "peace_sign",
       "tanned_skin",
-      "energetic_track_girl"
+      "high_angle",
+      "from_above",
+      "medium_shot"
     ],
     "promptTokens": [
       "lilac bandeau top",
@@ -42,13 +44,19 @@
       "doing splits on mat",
       "peace sign",
       "sweat glisten",
-      "short hair",
+      "short lavender hair",
+      "green eyes",
+      "tanned skin",
       "energetic smile",
-      "warm lighting"
+      "warm lighting",
+      "high angle",
+      "from above",
+      "diagonal composition",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Mei Hiuchidani cooling down with advanced flexibility stretches on her bedroom yoga mat late in the evening. Wearing a sporty lilac-purple seamless bandeau crop top and breathable boxer shorts over sun-kissed skin, she holds a flawless split on the floor. Flashing a high-spirited peace sign with sweat glistening on her brow, her laughter lights up the cozy attic.",
-    "animaCaption": "Mei Hiuchidani cooling down with advanced flexibility stretches on her bedroom yoga mat late in the evening. Wearing a sporty lilac-purple seamless bandeau crop top and breathable boxer shorts over sun-kissed skin, she holds a flawless split on the floor.",
+    "promptProse": "Viewed from an energetic high-angle diagonal perspective above her bedroom yoga mat late in the evening, Hiuchidani Mei cools down in a flawless split wearing a seamless lilac bandeau crop top and athletic boxer shorts over her sun-tanned skin. Flashing an exuberant peace sign with light sweat glistening on her brow, she beams up under warm attic lamplight.",
+    "animaCaption": "Framed from an upbeat high-angle diagonal medium shot over her bedroom yoga mat at night, Mei holds a clean full split in a sporty lilac bandeau crop top and breathable boxer shorts, flashing a sweaty, high-spirited peace sign.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

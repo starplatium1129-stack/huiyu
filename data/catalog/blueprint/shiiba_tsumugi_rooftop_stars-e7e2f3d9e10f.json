@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_rooftop_stars",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2416,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_rooftop_stars",
     "characterId": "shiiba_tsumugi",
@@ -16,24 +16,43 @@
     "action": "她举起画着星图的纸，把纸上的线与天空一一对照",
     "timeOfDay": "night",
     "lighting": "moonlight",
-    "camera": "cowboy shot",
+    "camera": "sweeping low-angle three-quarter rooftop shot framing railing, star chart, and expansive moonlit night sky, cowboy shot",
     "mood": "好奇",
-    "promptProse": "On a rooftop at night, Tsumugi holds a star chart and compares its lines with the sky above the railing.",
+    "promptProse": "Captured from a sweeping low-angle three-quarter perspective beside the rooftop railing at night, Tsumugi holds up a star chart with both hands and gazes upward to match constellations across the clear moonlit sky.",
     "promptTokens": [
-      "rooftop",
-      "railing",
-      "night sky",
-      "holding paper",
+      "school rooftop",
+      "metal safety railing",
+      "standing",
+      "holding up paper star chart in both hands",
+      "gazing upward at constellations",
+      "clear starry night sky",
+      "cool silver moonlight rim light",
+      "gentle awe expression",
+      "from below",
+      "low angle",
+      "three-quarter view",
       "looking up",
-      "moonlight",
-      "cowboy shot"
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing beside the rooftop railing under a clear night sky, she holds up a star chart with both hands and gazes upward to match its lines with the constellations. Cool moonlight outlines her shoulders and the paper sheet.",
+    "animaCaption": "Captured from a sweeping low-angle three-quarter rooftop perspective under the starry sky, she raises a paper star chart in both hands and gazes upward bathed in cool moonlight.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "rooftop",
+      "railing",
+      "star_chart",
+      "starry_sky",
+      "looking_up",
+      "moonlight",
+      "night",
+      "from_below",
+      "low_angle",
+      "three_quarter_view"
+    ]
   }
 }

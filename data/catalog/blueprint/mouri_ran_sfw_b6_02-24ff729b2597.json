@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1604,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_02",
     "title": "毛利兰 · 侦探事务所的晚餐",
@@ -16,24 +16,24 @@
     "action": "毛利侦探事务所的厨房，她系着围裙把味噌汤端上桌，动作熟练",
     "timeOfDay": "傍晚或夜间",
     "lighting": "evening_light",
-    "camera": "medium shot",
+    "camera": "three-quarter side angle, slightly high angle, medium shot",
     "mood": "自然日常",
     "sceneTags": [
       "kitchen",
       "miso_soup",
-      "holding_bowl",
-      "both_hands",
+      "holding_tray",
       "apron",
       "steam",
-      "dining_table",
-      "gentle_smile",
       "evening_light",
+      "three_quarter_view",
+      "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "Ran carries the tray of miso soup toward the dinner table with both hands. The last evening light softens the steam rising above the tray.",
+    "promptProse": "Framed from a cozy slightly high three-quarter side angle between kitchen counter and dining table, Ran wears her blue home apron and steadies a tray of steaming miso-soup bowls with both hands as soft golden evening light drifts through the steam.",
     "promptTokens": [
       "miso soup",
       "tray",
+      "blue apron",
       "kitchen",
       "evening",
       "holding tray",
@@ -41,6 +41,8 @@
       "steam",
       "gentle smile",
       "evening light",
+      "three-quarter side view",
+      "slightly high angle",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -52,6 +54,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands carry the miso-soup tray toward the dinner table."
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle in the detective agency kitchen at dusk, Ran carries a wooden tray of steaming miso soup toward the dining table in her blue home apron with a gentle evening smile."
   }
 }

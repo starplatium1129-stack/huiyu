@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_anis_nikke_checkpoint_inventory",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3913,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "pc_anis_nikke_checkpoint_inventory",
     "characterId": "anis_nikke",
@@ -16,22 +16,25 @@
     "action": "用手套按住货箱清单，另一手按下肩带上的通话键。",
     "timeOfDay": "午后",
     "lighting": "overcast daylight",
-    "camera": "cowboy shot",
+    "camera": "slightly low angle, three-quarter side cowboy shot",
     "mood": "警觉",
     "promptTokens": [
       "outdoors",
       "road",
       "crate",
-      "paper",
+      "paper manifest",
       "gloves",
       "wind",
       "standing",
       "radio",
-      "cowboy shot",
-      "cloudy sky"
+      "cloudy sky",
+      "dust",
+      "slightly low angle",
+      "three-quarter side view",
+      "cowboy shot"
     ],
-    "promptProse": "Beside the last supply crate at an abandoned road checkpoint, she pins a paper manifest under one gloved palm and presses the radio on her harness with the other. Dust crosses the concrete barriers behind her.",
-    "animaCaption": "Her palm keeps the manifest flat while she radios the final count.",
+    "promptProse": "Shot from a grounded slightly low three-quarter side angle beside the final supply crate at a windswept roadblock, Anis holds a snapping paper manifest flat under one gloved hand and presses the radio clipped to her harness with the other as dust drifts across concrete barriers behind her.",
+    "animaCaption": "Framed from a gritty slightly low three-quarter side cowboy shot beside an abandoned road checkpoint under overcast skies, Anis pins a fluttering paper manifest onto a supply crate with one gloved palm while keying her harness radio with the other.",
     "sceneTags": [
       "outdoors",
       "road",
@@ -39,10 +42,11 @@
       "paper",
       "gloves",
       "wind",
-      "standing",
       "radio",
-      "cowboy_shot",
-      "cloudy_sky"
+      "cloudy_sky",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "negativeTokens": [],
     "coverageTags": [

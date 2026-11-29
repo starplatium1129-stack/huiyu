@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_rhodes_breakfast_porridge",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 709,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_rhodes_breakfast_porridge",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "mood": "熟悉踏实的照顾与包容",
     "lighting": "家中厨房清晨窗光",
     "timeOfDay": "早晨",
-    "camera": "cowboy shot, eye level",
+    "camera": "inviting first-person slightly low three-quarter kitchen-table angle as she approaches bearing steaming porridge bowl, cowboy shot",
     "outfitId": "rhodes_kitchen_apron",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,11 @@
       "holding_plate",
       "looking_at_viewer",
       "smile",
-      "cowboy_shot"
+      "cowboy_shot",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "porridge",
@@ -39,15 +43,19 @@
       "both hands",
       "smile",
       "looking at viewer",
-      "window light"
+      "window light",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "She carries the warm porridge bowl toward the viewer in both hands, smiling beside the breakfast table where a second place setting waits in window light.",
+    "promptProse": "Viewed from a warm first-person slightly low three-quarter perspective beside the sunlit kitchen table, Shu carries a warm porridge bowl toward the viewer in both hands with a gentle smile while a second breakfast setting waits nearby.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She carries the bowl toward the viewer, a second place setting waiting at the table."
+    "animaCaption": "Viewed from a warm first-person slightly low three-quarter angle at the sunlit breakfast table, Shu brings a steaming bowl of morning porridge forward in both hands beside a waiting second place setting."
   }
 }

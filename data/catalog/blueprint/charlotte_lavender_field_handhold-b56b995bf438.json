@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_lavender_field_handhold",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2180,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "charlotte_lavender_field_handhold",
     "characterId": "charlotte_dunois",
@@ -17,26 +17,38 @@
     "action": "一手按着草帽，另一手与你十指相扣，回眸浅笑，裙摆在紫色的花海与晴空间飞扬",
     "timeOfDay": "day",
     "lighting": "brilliant summer daylight with soft purple flower reflections",
-    "camera": "cowboy_shot",
+    "camera": "from behind, three-quarter view, looking back, cowboy shot",
     "mood": "温存与明媚",
-    "promptProse": "Walking through a sea of blooming lavender in a floral sundress under brilliant summer sunlight, Charlotte looks back holding hands with an enchanting smile.",
+    "promptProse": "Walking ahead through a sea of purple lavender in a white floral sundress under brilliant summer sunlight, Charlotte Dunois is framed from a three-quarter angle from behind as she looks back over her shoulder, holding hands with a radiant smile.",
     "promptTokens": [
-      "lavender_field",
+      "lavender field",
       "flowers",
-      "holding_hands",
-      "looking_back",
-      "straw_hat",
-      "summer_breeze",
-      "sunny_day",
-      "cowboy_shot",
+      "holding hands",
+      "looking back",
+      "from behind",
+      "three-quarter view",
+      "straw hat",
+      "summer breeze",
+      "sunny day",
       "sunlight",
-      "soft lighting"
+      "soft lighting",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Charlotte holding hands amidst purple lavender fields under summer sunlight.",
+    "animaCaption": "Seen from a three-quarter rear angle amidst blooming purple lavender under bright summer sunlight, Charlotte turns back with an enchanting smile while holding hands in the breeze.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "lavender_field",
+      "flowers",
+      "holding_hands",
+      "straw_hat",
+      "from_behind",
+      "three_quarter_view",
+      "looking_back",
+      "cowboy_shot"
+    ]
   }
 }

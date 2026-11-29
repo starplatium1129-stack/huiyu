@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_hospital_solitude",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1012,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "赤足坐在白色病床边，双手静静捧着眼镜",
-    "camera": "medium shot, eye level",
+    "camera": "delicate slightly high three-quarter bedside angle looking down at bandaged fingers cradling cracked glasses beside moving white curtain, medium shot",
     "category": "现代日常",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "脆弱孤寂",
     "negativeTokens": [],
     "outfitId": "hospital_bandages_gown",
-    "promptProse": "Seated on the bed edge, she cradles the damaged glasses in both hands. Cool morning light reaches her fingers beside the moving white curtain.",
+    "promptProse": "Seen from a delicate slightly high three-quarter perspective beside the pale hospital bed, barefoot Rei sits in bandages and eyepatch cradling a pair of damaged glasses in both hands as cool morning light touches the moving white curtain.",
     "promptTokens": [
       "hospital",
       "holding broken glasses",
@@ -31,7 +31,12 @@
       "both hands",
       "curtains",
       "morning light",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking down",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,10 +48,15 @@
       "barefoot",
       "sitting_on_bed",
       "morning_light",
-      "white_curtains"
+      "white_curtains",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_down",
+      "depth_of_field"
     ],
     "timeOfDay": "黎明",
     "title": "绫波丽 · 晨曦病房与苍白绷带",
-    "animaCaption": "She cradles the damaged glasses in both hands at the bed edge."
+    "animaCaption": "Seen from a delicate slightly high three-quarter angle beside the quiet hospital bed, barefoot bandaged Rei sits at the mattress edge cradling broken glasses in both hands as cool morning light drifts past white curtains."
   }
 }

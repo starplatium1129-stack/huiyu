@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_battle_dress_stream_crossing",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3945,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "ikaros_battle_dress_stream_crossing",
     "characterId": "ikaros",
@@ -16,21 +16,25 @@
     "action": "张开双臂保持平衡，伸脚试探前面的踏石",
     "timeOfDay": "上午",
     "lighting": "树间散光与水面反亮",
-    "camera": "侧背方全身，能看清相邻两块踏石",
+    "camera": "breezy back-side slightly high three-quarter full-body stream angle clearly showing dry and submerged stepping stones",
     "mood": "专注",
     "promptTokens": [
       "solo",
-      "standing",
+      "clear shallow forest stream",
+      "standing on dry stepping stone",
+      "arms extended for balance",
+      "foot testing submerged stone",
       "looking down",
-      "river",
-      "water",
-      "rock",
-      "sunlight",
+      "white and pink combat dress",
+      "dappled sunlight on water",
       "from behind",
-      "full body"
+      "slightly high angle",
+      "three-quarter back view",
+      "full body",
+      "depth of field"
     ],
-    "promptProse": "Ikaros, in a white-and-pink combat dress and clasped breastplate, pauses on a stepping stone in a clear shallow stream. She extends both arms for balance and reaches forward with one foot to find the next submerged stone. Soft sunlight between the trees moves across the water below her.",
-    "animaCaption": "Her weight remains on the dry stone while the tip of her other foot tests the submerged one.",
+    "promptProse": "Captured from a clear back-side slightly elevated three-quarter full-body perspective above a shallow forest stream, Ikaros pauses on a dry stepping stone in her white-and-pink combat dress with arms out for balance as one foot tests the submerged rock ahead.",
+    "animaCaption": "Captured from a clear back-side slightly elevated full-body angle above the sunlit brook, she steadies her weight on a dry stepping stone extending both arms while testing the submerged next stone with her toe.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -41,6 +45,19 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x1024"
+    "recommendedSize": "1536x1024",
+    "sceneTags": [
+      "shallow_stream",
+      "stepping_stones",
+      "balancing",
+      "battle_dress",
+      "dappled_sunlight",
+      "forest_brook",
+      "from_behind",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_down",
+      "full_body"
+    ]
   }
 }

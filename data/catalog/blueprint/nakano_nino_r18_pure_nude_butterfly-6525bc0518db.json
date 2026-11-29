@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_pure_nude_butterfly",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1864,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_r18_pure_nude_butterfly",
     "characterId": "nakano_nino",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "炽烈绝顶",
     "lighting": "柔和漫射壁灯与静谧夜色交织",
-    "camera": "cowboy shot, lying on side on bed, warm nightstand lamp",
+    "camera": "intimate slightly high three-quarter bedside angle looking down across rumpled white sheets, butterfly ribbons, and warm lamp glow, cowboy shot",
     "promptTokens": [
       "long hair",
       "butterfly hair ornament",
@@ -38,7 +38,11 @@
       "bedroom",
       "warm nightstand lamp",
       "soft shadows",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "bedroom",
@@ -48,15 +52,19 @@
       "pink_hair",
       "blue_eyes",
       "lying_on_side",
-      "tsundere_blush"
+      "tsundere_blush",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Nakano Nino lies on her side amid rumpled white bedding, her twin black butterfly ribbons resting in her loose pink hair while one hand clutches the corner of the blanket near her collarbone. Warm nightstand lamplight softens her bare shoulders and flustered, defiant blush as she locks eyes with the viewer.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective looking down over rumpled white sheets, Nino lies on her side with twin black butterfly ribbons in her loose pink hair, clutching the blanket edge near her bare shoulders and collarbone under warm nightstand lamplight.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She rests on her side with butterfly hair ornaments in soft light.",
+    "animaCaption": "Captured from an intimate slightly high three-quarter bedside angle under warm nightstand lamplight, Nino lies nude on her side amid rumpled white bedding wearing only her black butterfly ribbons, clutching the sheet corner near her collarbone and cleavage with a defiant blush.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_steamy_shower_glass",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1893,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "honami_r18_steamy_shower_glass",
     "characterId": "ichinose_honami",
@@ -21,7 +21,7 @@
     "timeOfDay": "夜晚",
     "mood": "湿润痴缠",
     "lighting": "浴室顶灯穿透浓厚水雾与水珠折射的光芒",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "cowboy shot, slightly low-angle three-quarter view from behind through frosted shower steam",
     "promptTokens": [
       "adult",
       "nude",
@@ -38,7 +38,10 @@
       "water droplets",
       "looking back",
       "heavy blush",
-      "overhead lighting"
+      "overhead lighting",
+      "from behind",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "sceneTags": [
       "shower",
@@ -50,15 +53,19 @@
       "wet_skin",
       "wet_hair",
       "hand_on_glass",
-      "heavy_blush"
+      "heavy_blush",
+      "from_behind",
+      "three_quarter_view",
+      "low_angle",
+      "looking_back"
     ],
-    "promptProse": "Pressed against steamy frosted shower glass with warm water droplets glistening across her voluptuous bare curves, she looks back over a wet shoulder with flushed, yearning lips.",
+    "promptProse": "Captured from a misty slightly low three-quarter angle from behind inside the steamy shower, adult Honami presses one palm to the fogged glass completely nude with warm droplets tracing her wet hair and voluptuous bare curves, glancing back over her shoulder with flushed, parted lips.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand presses to the frosted glass as she looks back over her wet shoulder.",
+    "animaCaption": "Seen from a steamy slightly low three-quarter angle from behind inside the shower, adult Honami stands completely nude with water beads glistening down her wet skin, large bare breasts, and pink nipples as she presses one palm against frosted glass. She looks back over her wet shoulder with a deep blush and yearning lips.",
     "nsfwTokens": [
       "pussy"
     ]

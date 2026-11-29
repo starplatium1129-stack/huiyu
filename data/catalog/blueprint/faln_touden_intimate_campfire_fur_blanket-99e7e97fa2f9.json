@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_campfire_fur_blanket",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2044,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "camp_tunic",
@@ -17,32 +17,40 @@
     "action": "卸下法杖与厚重斗篷，与少年同裹在一张巨大的厚实兽皮毯下，金色短发轻轻贴着脸颊",
     "timeOfDay": "night",
     "lighting": "crackling orange campfire casting long shadows on cavern walls",
-    "camera": "medium_shot",
+    "camera": "over-the-shoulder angle, close-up medium shot",
     "mood": "静谧庇护",
-    "promptProse": "Sheltered in a dungeon cavern, Falin shares a thick fur blanket beside the campfire. Firelight catches her short golden hair as she rests her cheek against the viewer's shoulder. Only the viewer's shoulder enters the frame.",
+    "promptProse": "Sheltered deep inside a stone cavern, Falin is framed from an intimate over-the-shoulder angle beneath a thick shared fur blanket beside the crackling campfire. Golden firelight illuminates her short ash-blonde hair and serene expression as she rests her cheek softly against the viewer's shoulder, with only the edge of the shoulder entering the frame.",
     "promptTokens": [
       "1girl",
       "solo",
       "robe",
       "blanket",
-      "fur_blanket",
-      "head_on_shoulder",
+      "fur blanket",
+      "head on shoulder",
       "campfire",
       "dungeon",
       "cavern",
-      "fire_glow",
-      "warm_lighting",
+      "fire glow",
+      "warm lighting",
       "peaceful",
       "serene",
-      "medium_shot",
-      "campfire_light",
-      "warm_ambient_light",
-      "stone_walls"
+      "stone walls",
+      "over-the-shoulder",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Falin rests her cheek on the viewer's shoulder under a shared fur blanket; only the shoulder enters the frame. Firelight reaches her face, fur blanket and the surrounding cavern walls.",
+    "animaCaption": "Captured from a close over-the-shoulder angle beside a dungeon campfire, Falin snuggles beneath a shared thick fur blanket and rests her cheek peacefully against the viewer's shoulder in warm firelight.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dungeon",
+      "cavern",
+      "campfire",
+      "fur_blanket",
+      "head_on_shoulder",
+      "over_the_shoulder",
+      "medium_shot"
+    ]
   }
 }

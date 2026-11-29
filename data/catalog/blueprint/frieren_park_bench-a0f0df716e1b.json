@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_park_bench",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 112,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_park_bench",
     "title": "芙莉莲 · 公园长椅",
@@ -15,7 +15,7 @@
     "action": "在长椅上打盹",
     "timeOfDay": "午后",
     "lighting": "树影斑驳的日光",
-    "camera": "medium shot",
+    "camera": "slightly low three-quarter side angle, medium shot, dappled leaf shadows, depth of field",
     "mood": "慵懒静谧",
     "sceneTags": [
       "park_bench",
@@ -27,9 +27,13 @@
       "summer",
       "cardigan",
       "dappled_afternoon_light",
-      "medium_shot"
+      "medium_shot",
+      "from_side",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
-    "promptProse": "She cradles the staff in her arms while dozing on the wooden bench. Moving leaf shadows break the afternoon sunlight over her hair and resting hands.",
+    "promptProse": "Viewed from a slightly low three-quarter side angle along the wooden park bench, she cradles her staff in her arms while dozing off. Moving leaf shadows break the afternoon sunlight across her hair, cardigan, and resting hands.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -42,7 +46,11 @@
       "medium shot",
       "holding staff",
       "sitting",
-      "leaf shadows"
+      "leaf shadows",
+      "from side",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -50,6 +58,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her arms cradle the staff while she dozes on the bench."
+    "animaCaption": "Viewed from a slightly low three-quarter angle along the park bench, her arms cradle her staff while she dozes beneath summer leaves."
   }
 }

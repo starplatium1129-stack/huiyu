@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_theatre_dressing_room_press",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 19,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_r18_theatre_dressing_room_press",
     "title": "芙宁娜 · 化妆镜前软凳独处",
@@ -15,7 +15,7 @@
     "action": "反向坐在软凳上，双手搭着椅背，礼服外衣微解搭于椅上，神态轻松带笑看向观众",
     "timeOfDay": "深夜",
     "lighting": "化妆镜灯泡环形暖光与室内柔光",
-    "camera": "from front, facing viewer, cowboy shot, eye level",
+    "camera": "over-the-shoulder three-quarter backstage angle, looking back with vanity mirror reflection, cowboy shot",
     "mood": "谢幕后的卸防、信赖与纯真笑意",
     "sceneTags": [
       "theatre",
@@ -24,12 +24,13 @@
       "vanity_lights",
       "stool",
       "chiffon_gown",
-      "facing_viewer"
+      "over_the_shoulder",
+      "three_quarter_view",
+      "looking_back",
+      "depth_of_field"
     ],
-    "promptProse": "Furina sits facing the viewer on her dressing room stool in a sheer blue and white chiffon dress with slender straps, her bare shoulders, collarbone, and cleavage illuminated by the warm glow of the vanity mirror bulbs as her heterochromatic eyes look up with a shy blush.",
+    "promptProse": "Framed from an angled over-the-shoulder perspective inside the theatre dressing room, Furina sits on her vanity stool in a sheer blue-and-white chiffon dress and looks back with a shy blush while the lit vanity mirror reflects her bare shoulders, collarbone, and heterochromatic gaze.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking at viewer",
       "eye contact",
       "blue and white chiffon dress",
@@ -47,7 +48,11 @@
       "dressing room bulbs",
       "makeup vanity",
       "soft glow",
-      "cowboy shot"
+      "cowboy shot",
+      "over-the-shoulder",
+      "three-quarter view",
+      "looking back",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -66,6 +71,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Sitting at the theatre vanity stool facing the viewer, her thin-strapped chiffon dress highlights her collarbone, cleavage, and bare shoulders."
+    "animaCaption": "Framed from an angled over-the-shoulder backstage view catching both her glancing back from the vanity stool and her lit reflection in the mirror, her sheer chiffon dress highlights her bare shoulders and collarbone."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_swimwear_pool_bench_towel",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19065,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_swimwear_pool_bench_towel",
     "characterId": "shiiba_tsumugi",
@@ -15,7 +15,7 @@
     "action": "坐于长椅举毛巾擦拭湿发，接过冷饮时微红脸颊浅笑",
     "timeOfDay": "晴朗午后",
     "lighting": "树荫下斑驳清亮的夏日午后阳光与水面碎影",
-    "camera": "平视中景，突出运动分体水着的清爽率真气质",
+    "camera": "fresh slightly low three-quarter poolside-bench angle framing dappled leafy shade and shimmering pool behind, medium shot",
     "mood": "清爽、害羞、自然真诚的夏日惬意",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,10 @@
       "wet_hair",
       "shy_smile",
       "dappled_sunlight",
-      "summer"
+      "summer",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "poolside wooden bench",
@@ -41,10 +44,13 @@
       "sparkling pool background",
       "summer afternoon",
       "medium shot",
-      "outdoors"
+      "outdoors",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Sitting on a wooden bench beneath leafy shade beside the sunlit pool, Tsumugi pats her damp hair with a fluffy white towel. Wearing her dark olive-green and charcoal athletic tankini, she looks up with a shy, genuinely happy smile as dappled sunlight flickers over her shoulders.",
-    "animaCaption": "Seated on a shaded poolside bench, she dries her damp hair with a white towel and smiles shyly.",
+    "promptProse": "Framed from a fresh slightly low three-quarter perspective beside a leafy shaded poolside bench, Tsumugi pats her damp hair with a fluffy white towel in her dark olive-green athletic tankini, offering a shy happy smile as dappled sunlight flickers over her shoulders.",
+    "animaCaption": "Framed from a fresh slightly low three-quarter angle beside the shaded poolside wooden bench, she pats her damp hair with a white towel and looks over with a shy, bright smile in dappled summer light.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

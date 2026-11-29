@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_school_poolside_sukumizu_sit",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1212,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "action": "坐在池边双腿浸水紧抱大西瓜，死库水贴身水珠滚落，眼神好奇注视水面波纹",
-    "camera": "medium shot, seated side 3/4 perspective, shimmering water depth",
+    "camera": "bright slightly high three-quarter poolside angle looking down across rippling water as she tests watermelon buoyancy, medium shot",
     "category": "夏日校园",
     "characterId": "ikaros",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "清凉童趣",
     "negativeTokens": [],
     "outfitId": "school_swimsuit",
-    "promptProse": "Seated at the tiled edge with her legs together in the pool, Ikaros leans forward and lowers the watermelon partway into the water with both hands. Noon light flickers across the ripples around the rind.",
+    "promptProse": "Captured from a bright slightly high three-quarter angle along the tiled school poolside at noon, Ikaros leans forward in her dark school swimsuit carefully lowering a watermelon into the shimmering ripples with both hands while her white wings stay neatly folded behind her.",
     "promptTokens": [
       "sitting",
       "watermelon",
@@ -32,7 +32,12 @@
       "both hands",
       "water reflection",
       "medium shot",
-      "sunlight"
+      "sunlight",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking down",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,12 +48,17 @@
       "holding_watermelon",
       "watermelon",
       "wet_skin",
-      "angel_wings"
+      "angel_wings",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_down",
+      "depth_of_field"
     ],
     "timeOfDay": "正午",
     "title": "伊卡洛斯 · 校园泳池边的西瓜浮力实验",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands lower the watermelon partly into the pool between her joined legs."
+    "animaCaption": "Captured from a bright slightly high three-quarter angle along the sunlit pool edge, she leans forward lowering a striped watermelon partway into shimmering water between her legs with wings neatly folded."
   }
 }

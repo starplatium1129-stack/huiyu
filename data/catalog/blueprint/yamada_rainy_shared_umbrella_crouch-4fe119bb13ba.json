@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_rainy_shared_umbrella_crouch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1493,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_rainy_shared_umbrella_crouch",
     "title": "山田杏奈 · 雨停前的小小收获",
@@ -16,7 +16,7 @@
     "action": "蹲下拾回苹果，擦去水珠后松一口气地笑。",
     "timeOfDay": "afternoon",
     "lighting": "diffuse rainy daylight",
-    "camera": "cowboy shot",
+    "camera": "cowboy shot, high-angle three-quarter view from above beneath the rainy shop awning",
     "mood": "身高反差、极致体贴",
     "sceneTags": [
       "crouching",
@@ -28,9 +28,11 @@
       "rain",
       "puddle",
       "happy",
-      "medium_shot"
+      "cowboy_shot",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Crouching under the shop eaves, she holds the recovered apple in one hand and wipes it with her other sleeve, the folded umbrella leaning against the wall beside her. Diffuse rainy daylight reaches her beneath the eaves.",
+    "promptProse": "Captured from a soft high three-quarter perspective beneath the storefront awning, Yamada crouches over rain-damp pavement cradling a recovered apple in one hand while wiping it clean with her other sleeve beside a leaning folded umbrella in cool rainy daylight.",
     "promptTokens": [
       "crouching",
       "apple",
@@ -40,7 +42,10 @@
       "holding apple",
       "wiping apple",
       "folded umbrella",
-      "rainy daylight"
+      "rainy daylight",
+      "high angle",
+      "from above",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the recovered apple while her other sleeve wipes it."
+    "animaCaption": "Viewed from a gentle high three-quarter angle looking down beneath the rain-sheltered shop eaves, Yamada crouches beside her folded umbrella holding a rescued red apple in one hand and wiping it happily with her sleeve. Diffuse rainy daylight glints across wet pavement puddles beside her."
   }
 }

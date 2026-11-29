@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_peach_camisole_window_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2733,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "charlotte_dunois_peach_camisole_window_breeze",
     "characterId": "charlotte_dunois",
@@ -17,18 +17,18 @@
     "location": "cozy bedroom window seat with blowing sheer curtains under night sky",
     "timeOfDay": "night",
     "lighting": "silver moonlight illuminating sheer silk fabric and soft blonde locks",
-    "camera": "medium_shot",
+    "camera": "side profile, three-quarter view, medium shot",
     "mood": "温存与动情",
-    "promptProse": "Sitting on a cushioned window seat in soft moonlight, Charlotte wears a delicate peach silk camisole. The night breeze plays with sheer curtains and her golden hair as she looks forward with an innocent, loving blush.",
+    "promptProse": "Captured from a quiet three-quarter side profile on a cushioned window seat washed in silver moonlight, Charlotte Dunois wears her delicate peach silk camisole and ruffled shorts. The night breeze lifts the sheer curtains and strands of her golden hair as she glances over with an innocent, loving blush.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
-      "blue_eyes",
-      "camisole",
-      "nightgown",
-      "slip_dress",
-      "bare_shoulders",
+      "long hair",
+      "side ponytail",
+      "orange eyes",
+      "peach silk camisole",
+      "lace trim",
+      "bare shoulders",
       "collarbone",
       "sitting",
       "window",
@@ -37,16 +37,26 @@
       "night",
       "wind",
       "blush",
-      "sweet_smile",
-      "looking_at_viewer",
-      "medium_shot"
+      "sweet smile",
+      "side profile",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Charlotte sitting by a moonlit window in a peach silk camisole, smiling with a tender blush.",
+    "animaCaption": "Framed in a soft three-quarter side profile on a moonlit window seat, Charlotte sits in her lace-trimmed peach silk camisole as sheer curtains billow in the night breeze and she turns with a tender blush.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "sceneTags": [
+      "window_seat",
+      "curtains",
+      "moonlight",
+      "peach_silk_camisole",
+      "side_profile",
+      "three_quarter_view",
+      "medium_shot"
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_marble_bath_translucent_solo",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1343,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "斜靠在浴池边缘，湿透白蕾丝紧贴娇躯，单手在水下自抚，微仰头闭目娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot",
+    "camera": "cowboy shot, high-angle three-quarter view from the marble bath rim, from above",
     "category": "水光私语",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -25,7 +25,7 @@
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "white_lace_camisole",
-    "promptProse": "She reclines against the marble ledge with one hand beneath the water between her thighs, tilting her head back. Golden spotlights reflect from the water through the rising steam.",
+    "promptProse": "Viewed from a high three-quarter angle looking down over the steaming marble bath, Ciel leans back against the stone ledge with her soaked white lace camisole turning sheer over her chest and nipples. Tilting her head back with closed eyes, she reaches one hand beneath the warm water between her thighs as golden spotlight reflections ripple across the steam.",
     "promptTokens": [
       "bathroom",
       "marble tub",
@@ -39,7 +39,10 @@
       "closed eyes",
       "water reflection",
       "spotlight",
-      "cowboy shot"
+      "cowboy shot",
+      "high angle",
+      "from above",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -54,10 +57,13 @@
       "translucent_dress",
       "nipples_visible_through_clothes",
       "hand_between_legs",
-      "sensual_solo"
+      "sensual_solo",
+      "high_angle",
+      "from_above",
+      "three_quarter_view"
     ],
     "timeOfDay": "深夜沐浴",
     "title": "希耶尔 · 氤氲浴池的水光白纱自抚",
-    "animaCaption": "She rests against the marble ledge with one hand beneath the water."
+    "animaCaption": "Seen from a high three-quarter angle looking down from the marble bath rim through rising steam, Ciel reclines against the ledge in a soaked, translucent white lace camisole clinging to her nipples. With eyes closed and head tilted back, she slides one hand beneath the shimmering water between her thighs."
   }
 }

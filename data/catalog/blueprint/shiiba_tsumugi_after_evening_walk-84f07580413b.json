@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_evening_walk",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2492,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-10-28T13:08:39.422196400+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_evening_walk",
     "characterId": "shiiba_tsumugi",
@@ -16,24 +16,42 @@
     "action": "holding her partner’s hand while walking home",
     "timeOfDay": "evening",
     "lighting": "streetlight",
-    "camera": "cowboy shot",
+    "camera": "intimate first-person slightly low three-quarter street angle looking ahead as she walks hand-in-hand looking back warmly, cowboy shot",
     "mood": "安心",
-    "promptProse": "On a quiet town street at night, Tsumugi holds her partner's hand while walking home; only their hand enters the frame.",
+    "promptProse": "Captured from an intimate first-person slightly low angle on a quiet lamplit town street at night, Tsumugi holds her partner’s hand as they walk home together, looking back with a gentle affectionate smile beneath warm streetlight bokeh.",
     "promptTokens": [
-      "town street",
-      "night",
-      "walking",
-      "holding hands",
+      "quiet town street at night",
+      "walking together",
+      "holding viewer hand",
+      "partner hand entering frame edge",
+      "looking back with affectionate smile",
+      "warm glowing streetlamps",
+      "soft night bokeh",
       "pov",
-      "streetlight",
-      "cowboy shot"
+      "slightly low angle",
+      "looking back",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Her partner remains outside the frame, with only one hand visible.",
+    "animaCaption": "Captured from an intimate first-person slightly low angle along the quiet lamplit street, she walks hand-in-hand turning back with a warm trusting smile while only your joined hand enters the frame.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "town_street",
+      "night",
+      "holding_hands",
+      "walking",
+      "looking_back",
+      "streetlights",
+      "warm_smile",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view"
+    ]
   }
 }

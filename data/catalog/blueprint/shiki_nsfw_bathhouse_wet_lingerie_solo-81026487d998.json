@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_bathhouse_wet_lingerie_solo",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1354,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "斜靠在木桶浴池边缘，湿透黑蕾丝贴肤，单手在水下自抚，微仰头咬唇娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "steamy slightly high three-quarter bath-edge angle peering down through lantern reflections onto translucent wet black lace, cowboy shot",
     "category": "水光私语",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "black_lace_sensual_lingerie",
-    "promptProse": "Shiki rests against the cedar bath edge and touches herself beneath the water, her wet black lace translucent in the steam. Warm yellow paper-lantern light reflects across the water at her waist.",
+    "promptProse": "Viewed from a steamy slightly high three-quarter perspective over the wooden bathhouse tub, Shiki reclines against the cedar rim touching herself beneath the steaming surface as wet black lace clings translucently to her skin in warm yellow paper-lantern reflections.",
     "promptTokens": [
       "black lingerie",
       "wet clothes",
@@ -40,7 +40,11 @@
       "reclining",
       "biting lip",
       "paper lantern",
-      "warm lighting"
+      "warm lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -54,12 +58,16 @@
       "clinging_clothes",
       "nipples_visible_through_clothes",
       "hand_between_legs",
-      "sensual_solo"
+      "sensual_solo",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜沐浴",
     "title": "两仪式 · 氤氲古风浴池的湿身黑丝自抚",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She rests against the cedar rim beneath the paper lantern's water reflection."
+    "animaCaption": "Viewed from a steamy slightly high three-quarter angle above the cedar bath rim, Shiki leans her head back biting her lip in wet translucent black lace lingerie while touching herself beneath lantern-lit steaming water."
   }
 }

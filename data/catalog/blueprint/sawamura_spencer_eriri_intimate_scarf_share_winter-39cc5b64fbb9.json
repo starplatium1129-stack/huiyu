@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_scarf_share_winter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2035,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "gallery_beret",
@@ -17,9 +17,9 @@
     "action": "将红格长围巾分绕在对方脖子上，咬着虎牙别扭侧头",
     "timeOfDay": "dusk",
     "lighting": "soft winter twilight against pristine white snow",
-    "camera": "cowboy_shot",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "mood": "傲娇与雪景",
-    "promptProse": "Sharing a single long red plaid knitted scarf on a snowy hillside bench, Eriri Spencer Sawamura pulls the viewer tightly beside her. Her cheeks flush bright crimson against the snow as her small fang shows in an adorable, defiant pout. Amber streetlights illuminate falling winter snowflakes along the park bench, casting warm nostalgic reflections across their shared knitted scarf.",
+    "promptProse": "Captured from a warm slightly low three-quarter angle beside a snow-dusted hillside bench, Eriri Spencer Sawamura tugs the shared red plaid knitted scarf closer against the falling snow. Amber streetlamp glow highlights her crimson cheeks and tiny fang as she hides her affection behind a stubborn pout.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -27,23 +27,37 @@
       "fang",
       "coat",
       "scarf",
-      "shared_scarf",
-      "plaid_scarf",
-      "close_proximity",
+      "shared scarf",
+      "plaid scarf",
+      "close proximity",
       "snow",
       "winter",
       "bench",
       "pout",
-      "heavy_blush",
+      "heavy blush",
       "tsundere",
-      "cowboy_shot",
       "street light",
-      "warm lighting"
+      "warm lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Eriri sharing her warm winter scarf with a defiant tsundere pout. Amber streetlights illuminate falling winter snowflakes along the park bench, casting warm nostalgic reflections across their shared knitted scarf.",
+    "animaCaption": "Framed from a cozy slightly low three-quarter angle on a snowy hillside bench beneath amber streetlights, Eriri shares her red plaid winter scarf with flushed cheeks and a defiant tsundere pout as snowflakes drift past.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "winter",
+      "snow",
+      "bench",
+      "shared_scarf",
+      "streetlight",
+      "pout",
+      "heavy_blush",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
+    ]
   }
 }

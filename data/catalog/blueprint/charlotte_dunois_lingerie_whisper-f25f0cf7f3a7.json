@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3454,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "charlotte_dunois_lingerie_whisper",
     "characterId": "charlotte_dunois",
@@ -14,7 +14,7 @@
     "location": "IS学园一夏与夏洛特的宿舍寝室",
     "timeOfDay": "睡前",
     "lighting": "书桌小台灯粉嫩的暖色光晕，将少女雪白的肌肤与蜜桃粉色丝绸映照得宛如熟透的水蜜桃",
-    "camera": "充满初恋悸动感的正面抓拍，将法式美少女的温柔羞怯展现到极致",
+    "camera": "slightly low angle, dutch angle, medium shot",
     "mood": "极度羞涩、纯情悸动、温柔甜美中带着小撒娇",
     "adult": true,
     "sampleRating": "R15",
@@ -29,27 +29,31 @@
     "sceneTags": [
       "shared_dorm",
       "peach_silk_camisole",
-      "lace_waist",
+      "ruffled_tap_shorts",
       "hands_covering_chest",
       "blushing_heavily",
-      "blonde_bob",
-      "french_sweetheart",
-      "innocent_panic"
+      "desk_lamp",
+      "slightly_low_angle",
+      "dutch_angle",
+      "medium_shot"
     ],
     "promptTokens": [
       "peach silk camisole",
-      "tap shorts",
+      "valenciennes lace",
+      "ruffled tap shorts",
       "hands covering chest",
       "heavy blush",
       "dorm room",
-      "sweet",
       "desk lamp",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "slightly low angle",
+      "dutch angle",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Charlotte Dunois startled while dressing for bed inside her shared IS academy dorm room. Wearing an endearing peach silk camisole trimmed with delicate white French lace and matching ruffled shorts, she brings her hands up to cover her chest in modest panic. Her porcelain cheeks blush a vivid crimson as her expressive eyes widen with sweet, flustered innocence. The rosy amber glow of a small desk lamp casts a delicate warm radiance over her porcelain skin and blushing cheeks, softening the peach silk of her camisole.",
-    "animaCaption": "Charlotte Dunois startled while dressing for bed inside her shared IS academy dorm room. Wearing an endearing peach silk camisole trimmed with delicate white French lace and matching ruffled shorts, she brings her hands up to cover her chest in modest panic. The rosy amber glow of a small desk lamp casts a delicate warm radiance over her porcelain skin and blushing cheeks, softening the peach silk of her camisole.",
+    "promptProse": "Framed in a slightly low, gently tilted medium shot inside her shared IS academy dorm room, Charlotte Dunois is startled mid-change wearing her endearing peach silk camisole with white French lace trim and matching ruffled tap shorts. Bringing both hands across her chest in modest panic with wide orange eyes and crimson cheeks, she glows under the warm rosy light of a small desk lamp.",
+    "animaCaption": "Caught in a candid slightly tilted low-angle medium shot inside her shared dorm room, Charlotte freezes in her white-lace peach silk camisole and ruffled tap shorts, raising both hands over her chest in sweet flustered panic. Rosy amber desk-lamp light softens her porcelain skin and vivid crimson blush.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_rooftop_pigeon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 618,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "蜷在躺椅里扶着遮阳伞柄打盹，另一手轻抓观众的衣角。",
-    "camera": "medium shot, eye level, chair and parasol visible",
+    "camera": "medium shot, slightly high-angle three-quarter poolside view beneath the beach parasol",
     "category": "度假海滨",
     "characterId": "quillpen_arknights",
     "description": "阳光明媚的水上乐园休息区，拉菲艾拉穿白色露肩上衣与牛仔短裤，蜷在躺椅里扶着遮阳伞柄打盹。伞下柔影映着远处水面细碎的亮光，她迷糊地伸手抓住观众的衣角。",
@@ -17,7 +17,7 @@
     "mood": "惬意慵懒",
     "negativeTokens": [],
     "outfitId": "dossoles_tropical_casual",
-    "promptProse": "La Pluma curls in the beach chair, one arm around the parasol shaft, the other hand catching the viewer's sleeve. The canopy shades her face beside sparkling water.",
+    "promptProse": "Seen from a relaxed slightly high three-quarter perspective beside the sparkling waterpark pool, La Pluma curls sleepily in a shaded beach chair with one arm hugging the parasol pole and her free hand tugging lightly at the viewer's sleeve.",
     "promptTokens": [
       "sleeping",
       "beach chair",
@@ -28,7 +28,9 @@
       "curled up",
       "holding sleeve",
       "sunlight",
-      "shade"
+      "shade",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -39,12 +41,14 @@
       "tropical_drink",
       "sunny_day",
       "white_top",
-      "denim_shorts"
+      "denim_shorts",
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "午后",
     "title": "羽毛笔 · 夏卉日光浴",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One arm holds the parasol shaft; the other hand catches the viewer's sleeve."
+    "animaCaption": "Framed from a lazy slightly high three-quarter angle beneath the shaded poolside parasol, La Pluma curls up drowsily on a beach chair wrapping one arm around the parasol shaft while her other hand catches the viewer's sleeve. Bright afternoon water sparkles beyond the cool canopy shade."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_bikini_shore_shell_pickup",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19053,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_bikini_shore_shell_pickup",
     "characterId": "mitsukasa_ayase",
@@ -15,7 +15,7 @@
     "action": "赤脚蹲在浅浪边高举拾到的贝壳，回头展露惊喜笑容",
     "timeOfDay": "晴朗傍晚",
     "lighting": "柔和暖金斜阳洒满湿沙与浅浪反光",
-    "camera": "微俯中全身，捕捉蹲姿与浅浪泡沫动感",
+    "camera": "slightly high three-quarter full-body shoreline angle capturing crouching pose and foaming shallow surf, looking up",
     "mood": "纯真、欣喜、毫无伪装的明朗",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "barefoot",
       "happy_smile",
       "late_afternoon",
-      "outdoors"
+      "outdoors",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "full_body"
     ],
     "promptTokens": [
       "sandy shoreline",
@@ -42,10 +47,15 @@
       "warm late afternoon sunlight",
       "sea breeze",
       "full body",
-      "outdoors"
+      "outdoors",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "Crouching barefoot where gentle white foam washes over wet sand, Ayase holds up a pearlescent pink seashell she just discovered and beams toward the viewer. Warm late-afternoon sun illuminates the delicate pearl center accent and ruffled mesh skirt of her coral-pink bandeau bikini.",
-    "animaCaption": "Crouching barefoot at the edge of gentle waves, she holds up a pearlescent seashell with a delighted smile.",
+    "promptProse": "Viewed from a warm slightly high three-quarter full-body perspective along the wet sandy shoreline, Ayase crouches barefoot in gentle foaming surf holding up a pearlescent pink seashell and beaming upward as golden late-afternoon light highlights her coral-pink ruffled bikini.",
+    "animaCaption": "Viewed from a warm slightly high three-quarter shoreline angle as white foam washes around her bare feet, she crouches to hold up a pearlescent pink seashell and beams upward in late afternoon sun.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_bamboo_shiromuku_vow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1346,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "穿白无垢和角隐站在雪庭木廊前，双手交叠腹前微微行礼，再抬眼浅笑。",
-    "camera": "cowboy shot, eye level",
+    "camera": "solemn slightly low three-quarter veranda angle framing frosted bamboo garden and woven white shiromuku bow, cowboy shot",
     "category": "纯白誓约",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "神圣誓约",
     "negativeTokens": [],
     "outfitId": "sfw_white_shiromuku",
-    "promptProse": "She bows toward the off-frame companion on the veranda, hands overlapped at her abdomen; snow-reflected light catches the woven wedding silk.",
+    "promptProse": "Captured from a solemn slightly low three-quarter perspective along the wooden veranda overlooking frosted bamboo and snow, Shiki overlaps her hands at her abdomen in a poised slight bow as pale winter light illuminates the woven silk of her white shiromuku.",
     "promptTokens": [
       "bowing",
       "snow",
@@ -32,7 +32,10 @@
       "hands folded at waist",
       "restrained smile",
       "blush",
-      "soft daylight"
+      "soft daylight",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,10 +50,11 @@
       "restrained_smile",
       "blush",
       "soft_daylight",
-      "medium_shot"
+      "slightly_low_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "morning",
     "title": "两仪式 · 幽雪两仪的真白无垢",
-    "animaCaption": "Her overlapped hands rest at her abdomen as she bows toward the off-frame companion."
+    "animaCaption": "Captured from a solemn slightly low three-quarter angle along the snowy garden veranda, Shiki overlaps her hands at her waist and inclines in a poised vow bow as snow-reflected light gleams across her white shiromuku."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_school_cultural_maid",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1000,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "双手端着托盘微躬身躯，满脸通红眼角带泪",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter perspective from the seated festival guests",
     "category": "校园日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "羞涩慌乱",
     "negativeTokens": [],
     "outfitId": "cultural_festival_maid",
-    "promptProse": "She bows slightly toward the seated festival guests, supporting the omelet-rice tray with both trembling hands in the afternoon window light.",
+    "promptProse": "Framed from a slightly low three-quarter perspective at the seated guests' table inside the sunlit festival classroom cafe, Hitori leans forward in a shaky bow carrying an omelet-rice tray with both trembling hands, blushing furiously with teary, overwhelmed eyes.",
     "promptTokens": [
       "tray",
       "omurice",
@@ -37,7 +37,9 @@
       "teary eyes",
       "flustered",
       "window light",
-      "afternoon"
+      "afternoon",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -50,13 +52,15 @@
       "heavy_blush",
       "teary_eyes",
       "flustered",
-      "shaking"
+      "shaking",
+      "low_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "午后",
     "title": "后藤一里 · 文化祭女仆危机",
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both trembling hands support the tray toward the seated festival guests."
+    "animaCaption": "Viewed from a slightly low three-quarter angle from the seated classroom cafe guests, Bocchi bows stiffly in her cultural-festival maid uniform holding an omelet-rice tray in both trembling hands. Afternoon window light highlights her heavy blush, teary eyes, and hilariously flustered panic."
   }
 }

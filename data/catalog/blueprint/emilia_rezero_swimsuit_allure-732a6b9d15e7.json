@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3222,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_swimsuit_allure",
     "characterId": "emilia_rezero",
@@ -26,7 +26,7 @@
     "location": "碧蓝天然海湾环抱的静谧白沙浅滩",
     "timeOfDay": "正午",
     "lighting": "正午热烈的太阳被头顶凝聚的微量冰雾软化成清凉的白光，在水面激起晶莹冰蓝反光",
-    "camera": "cowboy shot, eye level, ethereal soft lighting, pure fairy-tale atmosphere",
+    "camera": "luminous slightly low three-quarter shallow-cove angle capturing glowing conjured ice snowflake and sheer breeze-lifted shawl against turquoise water, cowboy shot",
     "mood": "纯真无瑕、温柔体贴与令人心安的微凉救赎",
     "description": "盛夏的正午骄阳似火，但只要站在爱蜜莉雅身旁，空气里就会飘荡着清凉的雪绒花清香。她踩着清凉的海水，银色长发在微风中曼妙拂动，双手轻轻摊开，几朵永不融化的微缩冰晶在掌心跳跃。她关切地迎上前，把冰晶送到你额边——「太阳太毒了，额头都出汗了呢。快用这个稍微冰敷一下吧？……不用客气哦，能在这片漂亮的大海里帮上你的忙，我真的超级开心的！」",
     "sceneTags": [
@@ -37,7 +37,10 @@
       "purple_eyes",
       "white_sand",
       "gentle_smile",
-      "tropical_cove"
+      "tropical_cove",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -52,9 +55,12 @@
       "bright summer day",
       "magical sparkle",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "promptProse": "Emilia wades gracefully in the clear tropical shallows in her frosted white-and-violet halter monokini, creating a gentle glowing snowflake in her hands with an innocent, loving smile.",
-    "animaCaption": "A magical cooling aura ripples across the warm turquoise sea as she crafts delicate ice crystals for comfort."
+    "promptProse": "Captured from a luminous slightly low three-quarter perspective in bright turquoise shallows, Emilia wades in her white-and-purple monokini and sheer shawl holding a sparkling ice snowflake with an innocent, tender smile.",
+    "animaCaption": "Captured from a luminous slightly low three-quarter angle wading in clear turquoise coral shallows, Emilia holds a glowing conjured snowflake in her frosted white-and-violet halter monokini and sheer shawl with an ethereal summer smile."
   }
 }

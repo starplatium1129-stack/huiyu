@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_cucumber_harvest",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2966,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.169Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_cucumber_harvest",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,19 +16,21 @@
     "action": "摘下一根成熟的黄瓜",
     "timeOfDay": "清晨",
     "lighting": "晨间自然光",
-    "camera": "中景，菜架与篮子同框",
+    "camera": "three-quarter side angle, slightly low angle, medium shot",
     "mood": "平静",
     "sceneTags": [
       "standing",
-      "holding cucumber",
-      "vegetable garden",
+      "holding_cucumber",
+      "vegetable_garden",
       "trellis",
       "basket",
-      "morning light",
-      "medium shot"
+      "morning_light",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "medium_shot"
     ],
-    "promptProse": "Mutsumi stands amidst a verdant vegetable patch, quietly holding a freshly clipped, prickly green cucumber in both hands. Behind her, sprawling cucumber vines climb a bamboo trellis dotted with yellow blossoms, while a woven wicker basket rests on damp morning soil.",
-    "animaCaption": "Holding the freshly harvested cucumber with careful two-handed reverence, she inspects its crisp green skin under the morning sun.",
+    "promptProse": "Captured from a calm slightly low three-quarter side angle amidst a lush vegetable garden, Mutsumi holds a freshly harvested, prickly green cucumber carefully in both hands. Behind her, blooming cucumber vines climb a bamboo trellis beside a woven wicker basket on damp morning soil.",
+    "animaCaption": "Framed from a quiet slightly low three-quarter side angle in a sunlit morning vegetable patch, Mutsumi cradles a freshly clipped green cucumber in both hands before climbing trellis vines and a woven wicker basket.",
     "promptTokens": [
       "standing in vegetable garden",
       "holding fresh cucumber",
@@ -39,6 +41,8 @@
       "gardening shears",
       "watering can",
       "morning sunlight",
+      "three-quarter side view",
+      "slightly low angle",
       "medium shot"
     ],
     "negativeTokens": [],

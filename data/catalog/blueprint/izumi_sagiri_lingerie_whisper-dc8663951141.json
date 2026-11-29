@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3326,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_lingerie_whisper",
     "characterId": "izumi_sagiri",
@@ -14,7 +14,7 @@
     "location": "和泉家二楼纱雾紧闭卧室门轴缝隙处",
     "timeOfDay": "午后至深夜",
     "lighting": "二楼阴暗走廊与房间内大开的冷白数位屏强光形成强烈反差，将门缝照得宛如神秘维度",
-    "camera": "medium close-up, eye level",
+    "camera": "dutch angle, slightly low angle, medium close-up",
     "mood": "死宅自闭、傲娇炸毛、绝对不承认身份的经典名场面",
     "adult": true,
     "sampleRating": "R15",
@@ -33,8 +33,9 @@
       "funny_paper_mask",
       "peeking_through_door",
       "holding_stylus",
-      "silver_hair",
-      "shut_in_artist"
+      "dutch_angle",
+      "slightly_low_angle",
+      "medium_close_up"
     ],
     "promptTokens": [
       "peeking",
@@ -47,11 +48,13 @@
       "bedroom",
       "monitor light",
       "night",
+      "dutch angle",
+      "slightly low angle",
       "medium close-up"
     ],
     "negativeTokens": [],
-    "promptProse": "At a barely cracked upstairs bedroom door secured by its safety chain, Sagiri leans out wearing a funny festival paper mask with a digital art stylus gripped defensively in hand. A sharp wedge of cool white monitor glow spills from her room into the dim hallway.",
-    "animaCaption": "Opening her chained bedroom door just a narrow crack against the bright tablet glare behind her, she peeks out wearing a comical paper mask and clutching her stylus in a loose pastel-pink and white striped cotton sleep romper.",
+    "promptProse": "Framed from a playful slightly low, gently tilted medium close-up outside a barely cracked bedroom door held by its brass safety chain, Sagiri leans into the wedge of cool white monitor glow wearing a funny festival paper mask and her loose pink-and-white striped jersey sleep romper, gripping a digital stylus defensively.",
+    "animaCaption": "Captured in a slightly low dutch-angle medium close-up from the dim hallway, Sagiri cracks her chained bedroom door against bright monitor glare behind her, peeking out in a comical paper mask and pastel-pink striped cotton sleep romper while brandishing her stylus.",
     "nsfwTokens": [
       "pink romper",
       "striped clothes",

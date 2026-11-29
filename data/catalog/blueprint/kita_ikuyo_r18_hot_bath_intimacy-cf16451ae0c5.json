@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_hot_bath_intimacy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1839,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_r18_hot_bath_intimacy",
     "characterId": "kita_ikuyo",
@@ -21,7 +21,7 @@
     "timeOfDay": "夜晚",
     "mood": "湿润迷醉",
     "lighting": "竹林石灯笼暖光与银白月光穿透温泉水汽",
-    "camera": "full-body shot, eye level, intimate framing",
+    "camera": "steamy slightly high three-quarter full-body cedar-tub angle looking down through moonlight vapor over wet bare skin",
     "promptTokens": [
       "adult",
       "nude",
@@ -38,7 +38,11 @@
       "full body",
       "reclining",
       "head on rim",
-      "half-closed eyes"
+      "half-closed eyes",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "onsen",
@@ -50,15 +54,19 @@
       "wet_skin",
       "spread_legs",
       "heavy_blush",
-      "night"
+      "night",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Reclining backward inside a steamy cedar hot spring bath under soft moonlight, glistening water beads run down her slender bare skin and rosy breasts as she rests her head against the wooden rim with flushed cheeks and half-closed eyes in warm steam.",
+    "promptProse": "Viewed from a steamy slightly high three-quarter full-body perspective above the moonlit wooden hot spring tub, completely nude adult Kita reclines against the cedar rim with half-closed eyes, water beads shimmering across her flushed wet skin and parted thighs.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Her head rests against the wooden rim beneath the moonlight.",
+    "animaCaption": "Viewed from a steamy slightly high three-quarter full-body angle above the moonlit cedar hot spring, nude adult Kita reclines with head resting on the wooden rim, glistening water droplets tracing her flushed bare skin and parted legs through warm rising steam.",
     "nsfwTokens": [
       "nipples",
       "pussy"

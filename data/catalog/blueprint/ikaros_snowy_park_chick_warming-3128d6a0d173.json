@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_snowy_park_chick_warming",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1214,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "action": "双手捧着小黄鸡哈气取暖，巨大白羽翼向前环抱护风，长发落雪，神态极度温柔",
-    "camera": "close-up, eye level",
+    "camera": "tender slightly high three-quarter close-up looking down at cupped hands, shivering chick, and sheltering white wings",
     "category": "雪野纯善",
     "characterId": "ikaros",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "纯真圣洁",
     "negativeTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Ikaros breathes gently over the shivering chick in her cupped hands, curving her wings around it against the wind. Cold snowlight touches her bowed face and the soft feather edges.",
+    "promptProse": "Seen from a tender slightly high three-quarter close-up on the snowy park bench, Ikaros bows gently over her cupped hands breathing warmth onto a shivering chick as her curved white feathered wings shield it from winter wind.",
     "promptTokens": [
       "cupped hands",
       "chick",
@@ -32,7 +32,11 @@
       "close-up",
       "looking down",
       "overcast",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,12 +48,16 @@
       "warming_hands",
       "breath",
       "angel_wings",
-      "white_wings"
+      "white_wings",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "上午",
     "title": "伊卡洛斯 · 冬雪公园的暖心护雏",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her cupped hands and curved wings shelter the shivering chick from the wind."
+    "animaCaption": "Seen from a tender slightly high three-quarter close-up in falling winter snow, Ikaros bows over her cupped hands breathing warm mist over a tiny chick while curving her white wings as shelter."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_late_night_library_shared_study",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1333,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "并肩坐于书桌旁，一手微触对方指尖，一手轻托下巴微红着脸温柔对视",
-    "camera": "medium landscape two-shot across the table, both chairs and faces visible",
+    "camera": "medium two-shot, elevated high-angle three-quarter view across the wooden library table",
     "category": "温柔陪伴",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "知性温存",
     "negativeTokens": [],
     "outfitId": "casual_knit_sweater_jeans",
-    "promptProse": "Two readers sit in two chairs at the wooden table. On the left, Ciel has a blue bob, round glasses and an ivory ribbed turtleneck. On the right, a young man with short brown curls wears a rust cardigan and reaches for the dictionary. Ciel reaches across too, their fingertips meeting over the book between both faces under the green banker's lamp.",
+    "promptProse": "Seen from an elevated high-angle three-quarter perspective looking diagonally across the wooden library table, two readers sit opposite under towering bookshelves and a glowing green banker's lamp. Ciel, in round glasses and an ivory ribbed turtleneck, reaches for the open dictionary just as the curly brown-haired young man in a rust cardigan reaches too, their fingertips meeting between them.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -35,7 +35,10 @@
       "glasses",
       "warm ambient lighting",
       "wooden table",
-      "soft room glow"
+      "soft room glow",
+      "medium shot",
+      "high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1216x832",
     "sceneTags": [
@@ -47,11 +50,14 @@
       "touching_fingers",
       "glasses",
       "gentle_smile",
-      "subtle_blush"
+      "subtle_blush",
+      "high_angle",
+      "three_quarter_view",
+      "angled_composition"
     ],
     "timeOfDay": "深夜",
     "title": "希耶尔 · 深夜图书馆的指尖相触",
     "compositionIntent": "group",
-    "animaCaption": "Two readers sit in two chairs at the wooden table. On the left, Ciel has a blue bob, round glasses and an ivory ribbed turtleneck. On the right, a young man with short brown curls wears a rust cardigan and reaches for the dictionary. Ciel reaches across too, their fingertips meeting over the book between both faces under the green banker's lamp."
+    "animaCaption": "Framed from an elevated high-angle three-quarter perspective across the wooden library table beneath a green banker's lamp, Ciel in her blue bob, round glasses, and ivory ribbed turtleneck reaches for an open dictionary opposite a brown-haired young man in a rust cardigan. Their fingertips brush over the pages between both faces, bringing a soft blush to her smile."
   }
 }

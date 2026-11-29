@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3376,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "rapi_nikke_lingerie_whisper",
     "characterId": "rapi_nikke",
@@ -14,7 +14,7 @@
     "location": "反击部队野战指挥所单间，关闭的战术全息地图终端在黑暗中沉寂",
     "timeOfDay": "地表作战前夜的休眠周期",
     "lighting": "桌上一盏军用手电筒泛出的暖白散射光，照亮了紧绷平坦的小腹与利落的军人锁骨",
-    "camera": "front view, eye level, close-up",
+    "camera": "close-up, slightly high-angle three-quarter view beside the dim command-bunker field cot",
     "mood": "钢铁般坚毅的军人意志与内心深处纯真女性柔情的强烈碰撞",
     "adult": true,
     "sampleRating": "R15",
@@ -34,8 +34,8 @@
       "sitting",
       "blush",
       "close_up",
-      "eye_level",
-      "front_view"
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "sitting",
@@ -50,13 +50,13 @@
       "warm lamp",
       "dim lighting",
       "night",
-      "front view",
-      "eye level",
-      "close-up"
+      "close-up",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated straight on the edge of a field cot inside a quiet command bunker at night, Rapi holds her dark sleep robe partly open to reveal a scarlet-and-black carbon-weave sheer tactical bralette with harness straps and high-waist boyshorts. With her beret resting on a nearby crate and a subtle blush softening her steady gaze, she glows under subdued warm lamp light.",
-    "animaCaption": "Seated upright on the edge of her field cot parting her dark robe to reveal a scarlet-and-black tactical sheer bralette and high-waist boyshorts, she meets the viewer's gaze with disciplined composure softening into rare vulnerability. Warm tabletop light cuts clean shadows inside the dark command bunker.",
+    "promptProse": "Captured from an intimate slightly high three-quarter close-up beside a field cot inside the dark command bunker at night, Rapi parts her black robe over a scarlet-and-black sheer tactical bralette and high-waist boyshorts, a faint blush warming her steady eyes beneath subdued lamplight.",
+    "animaCaption": "Viewed from a hushed slightly high three-quarter close-up beside her bunker field cot, Rapi parts her black sleep robe to reveal a scarlet-and-black sheer tactical bralette with harness straps and high-waist boyshorts. With her beret resting on a crate nearby, warm tabletop lamplight softens her disciplined gaze into quiet vulnerability.",
     "nsfwTokens": [
       "red and black lingerie",
       "sheer bralette",

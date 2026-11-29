@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_rain_delivery",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 619,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "趴在窗边木桌上托腮打盹",
-    "camera": "medium close-up shot",
+    "camera": "medium close-up, slightly high-angle side three-quarter view beside the rain-streaked window",
     "category": "泰拉日常",
     "characterId": "quillpen_arknights",
     "coverageTags": [
@@ -22,7 +22,7 @@
       "direct sunlight"
     ],
     "outfitId": "sleepy_oversized_loungewear",
-    "promptProse": "La Pluma dozes with both palms supporting her cheeks at the rainy window. A blanket over her shoulders catches warm lamplight against the cool afternoon.",
+    "promptProse": "Viewed from a tranquil slightly high side three-quarter perspective at the rainy cafe table, La Pluma rests her sleepy cheeks in both palms wrapped in a warm shoulder blanket while cool grey raindrops streak the glass beside her.",
     "promptTokens": [
       "blanket",
       "hands on own cheeks",
@@ -33,7 +33,10 @@
       "afternoon",
       "overcast light",
       "warm lighting",
-      "medium close up"
+      "medium close up",
+      "slightly high angle",
+      "three-quarter view",
+      "side angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,12 +45,15 @@
       "cafe_table",
       "afternoon",
       "sleepy",
-      "cozy_indoor"
+      "cozy_indoor",
+      "high_angle",
+      "three_quarter_view",
+      "side_angle"
     ],
     "timeOfDay": "雨天",
     "title": "羽毛笔 · 雨窗微困",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both palms support her cheeks beneath the shoulder blanket beside the rainy window."
+    "animaCaption": "Captured from a quiet slightly high side three-quarter close-up beside the rain-dotted cafe window, La Pluma dozes at the table propping her cheeks in both palms under a soft blanket draped over her shoulders. Warm indoor lamplight gently contrasts with the cool overcast afternoon rain."
   }
 }

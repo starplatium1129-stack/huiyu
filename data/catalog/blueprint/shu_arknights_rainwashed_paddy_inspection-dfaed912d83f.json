@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_rainwashed_paddy_inspection",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 706,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_rainwashed_paddy_inspection",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "mood": "耐心温柔的共同生活",
     "lighting": "清晨左侧日光，栏杆与枝叶投影，柔和环境反光",
     "timeOfDay": "上午",
-    "camera": "cowboy shot, eye level",
+    "camera": "bright first-person slightly high three-quarter balcony angle framing cherry tomato in palm, potted vine, and curved dragon tail, cowboy shot",
     "outfitId": "field_work",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,11 @@
       "pointing",
       "looking_at_viewer",
       "light_smile",
-      "cowboy_shot"
+      "cowboy_shot",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "tomato",
@@ -38,15 +42,19 @@
       "pointing",
       "looking at viewer",
       "light smile",
-      "morning light"
+      "morning light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "She shows a cherry tomato in her palm to the offscreen viewer, pointing to its branch with her other hand. Morning light enters from the left; her tail curves outside the planter, clear of its leaves. Railing and leaf shadows break up the softly reflected balcony light.",
+    "promptProse": "Seen from a bright first-person slightly elevated three-quarter angle on the morning balcony, Shu displays a ripe cherry tomato in her palm while pointing toward its vine branch, sunlight filtering through leaves as her dragon tail curves clear of the planter.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One palm shows the tomato; her free hand points to its branch, tail clear of the planter."
+    "animaCaption": "Seen from a bright first-person slightly elevated three-quarter balcony angle, Shu holds out a cherry tomato in one open palm while pointing to its leafy branch with her tail curving clear of the planter."
   }
 }

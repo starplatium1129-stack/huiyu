@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_kitchen_apron_baking_fresh_bread",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1929,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "talulah_kitchen_apron_baking_fresh_bread",
     "characterId": "talulah_arknights",
@@ -16,7 +16,7 @@
     "mood": "温馨烟火",
     "lighting": "清晨透过百叶窗的明净晨光与烤箱内暖光",
     "timeOfDay": "早晨",
-    "camera": "cowboy shot, eye level",
+    "camera": "warm first-person slightly low three-quarter kitchen angle with steaming sourdough bread tray slightly foreshortened forward, cowboy shot",
     "outfitId": "bakery_checkered_apron",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -30,7 +30,12 @@
       "steam",
       "dragon_horns",
       "dragon_tail",
-      "warm_smile"
+      "warm_smile",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "cozy kitchen",
@@ -47,10 +52,15 @@
       "warm gentle smile",
       "cowboy shot",
       "bright morning sunlight",
-      "inviting kitchen background"
+      "inviting kitchen background",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Stepping away from the open kitchen oven in a checkered apron over her knit sweater, she holds up a tray of golden, crusty sourdough bread. Steam and the aroma of fresh dough fill the sunny kitchen as she turns with an affectionate, happy smile.",
-    "animaCaption": "She presents a baking tray of golden fresh bread in the kitchen, offering a warm morning smile.",
+    "promptProse": "Shot from a warm first-person slightly low three-quarter perspective in the sunlit morning kitchen, Talulah steps from the oven in her checkered apron holding forward a baking tray of steaming golden sourdough bread with a happy, gentle smile.",
+    "animaCaption": "Shot from a warm first-person slightly low three-quarter angle across the sunlit kitchen counter, Talulah holds forward a steaming tray of crusty golden sourdough in padded oven mitts with an affectionate morning smile.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"

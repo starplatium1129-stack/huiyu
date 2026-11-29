@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_black_silk_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 227,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_nsfw_black_silk_supine_devotion",
     "title": "黑呆 · 黑色丝绸大床的傲慢仰卧交付",
@@ -15,7 +15,7 @@
     "action": "独自仰卧黑绸床褥，暗色礼裙与胸甲解至腰侧，一手按胸、一手探向腿间，紫黑魔力沿床单扩散",
     "timeOfDay": "深夜",
     "lighting": "卧榻烛光柔和漫射与窗外清冷月辉",
-    "camera": "full body, high angle",
+    "camera": "lavish high-angle three-quarter full-body overhead view looking down across black silk sheets bathed in candlelight and pale moonlight",
     "mood": "傲慢交付",
     "sceneTags": [
       "bedroom",
@@ -25,9 +25,13 @@
       "bare_breasts",
       "pink_nipples",
       "heavy_blush",
-      "parted_lips"
+      "parted_lips",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "She lies alone with the gown and breastplate gathered at her waist, one hand at her chest and the other between her thighs as purple-black mana spreads through the silk sheets. A dim warm bedside candle lights her against the darker bedding.",
+    "promptProse": "Seen from a lavish high-angle three-quarter full-body perspective over black silk bedding, Saber Alter reclines arched with her black armor gown gathered at her waist, one hand against her chest and the other slipping between her spread thighs under dim candlelight and cool moonbeams.",
     "promptTokens": [
       "lying",
       "on bed",
@@ -43,7 +47,12 @@
       "silky sheets",
       "pillows",
       "moonlight through window",
-      "volumetric lighting"
+      "volumetric lighting",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -59,6 +68,6 @@
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
-    "animaCaption": "Her pale skin and dark silk lingerie are bathed in warm candlelight and soft moonbeams upon the lavish bed."
+    "animaCaption": "Seen from a lavish high-angle three-quarter full-body view above the black silk bed, Saber Alter lies back arched with bare pink-nippled breasts and parted black-stockinged legs, one hand at her chest and the other between her thighs amid warm candlelight and pale moonlight."
   }
 }

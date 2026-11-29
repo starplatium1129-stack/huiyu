@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_rain_note",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2506,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_after_rain_note",
     "characterId": "arihara_nanami",
@@ -16,27 +16,40 @@
     "action": "她把纸条放在你常坐的位置，等你回来一起喝茶",
     "timeOfDay": "night",
     "lighting": "table lamp",
-    "camera": "medium shot",
+    "camera": "intimate slightly high three-quarter dining-table angle with handwritten note, teacup, and rain-streaked glass beyond, medium shot",
     "mood": "惦念",
-    "promptProse": "Inside a quiet home at night, Nanami carefully places a handwritten note beside a steaming porcelain teacup on the wooden dining table. Rain streaks the windowpane in the background, diffusing the soft, warm glow of the table lamp, creating a cozy and intimate atmosphere.",
+    "promptProse": "Framed from a quiet slightly elevated three-quarter perspective across the wooden dining table at night, Nanami places a handwritten note beside a steaming porcelain teacup as rain streaks the dark windowpane and warm table-lamp light fills the cozy room.",
     "promptTokens": [
-      "home",
-      "dining table",
-      "handwritten note",
+      "quiet home dining table",
+      "setting down handwritten note",
       "steaming porcelain teacup",
-      "rain streaks",
-      "windowpane",
-      "table lamp",
-      "warm glow",
-      "cozy atmosphere",
-      "medium shot"
+      "rain-streaked windowpane behind",
+      "warm table lamp glow",
+      "cozy rainy night atmosphere",
+      "gentle caring expression",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "The note waits beside the cup for her partner.",
+    "animaCaption": "Framed from a quiet slightly elevated three-quarter angle over the lamplit dining table, she leaves a handwritten note beside a steaming teacup while rain streaks the dark windowpane behind her.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dining_table",
+      "handwritten_note",
+      "steaming_teacup",
+      "rain_on_window",
+      "table_lamp",
+      "night",
+      "cozy_home",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

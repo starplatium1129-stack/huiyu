@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_home_pajama",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 500,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "抱着玩偶趴在床上",
-    "camera": "medium shot",
+    "camera": "medium shot, slightly high-angle diagonal three-quarter view across the bed",
     "category": "温馨日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "放松可爱",
     "negativeTokens": [],
     "outfitId": "silk_pajamas",
-    "promptProse": "Marin lies among the pillows with a plush toy tucked under one arm, holding her phone before her with the other hand. Warm bedside light catches the phone edge and her laughing face as she watches the anime.",
+    "promptProse": "Framed from a cozy slightly high diagonal three-quarter perspective over the bed at night, Marin sprawls on her stomach among soft pillows hugging a plush toy under one arm while holding up her smartphone with the other, laughing warmly in golden bedside lamplight.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -32,7 +32,10 @@
       "hugging plush toy",
       "laughing",
       "pillow",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view",
+      "diagonal composition"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,10 +45,13 @@
       "anime_poster",
       "night",
       "warm_light",
-      "indoor"
+      "indoor",
+      "high_angle",
+      "three_quarter_view",
+      "diagonal_composition"
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 居家睡衣趴",
-    "animaCaption": "The plush toy rests beneath one arm while her other hand holds the phone before her."
+    "animaCaption": "Viewed from a slightly high diagonal three-quarter angle across the pillow-strewn bed, Marin lies on her stomach in silk pajamas with a plush toy tucked under one arm while holding her smartphone in front of her. Warm bedside lamplight illuminates her laughing face as she watches anime."
   }
 }

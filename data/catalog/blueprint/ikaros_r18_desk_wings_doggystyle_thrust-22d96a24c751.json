@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_desk_wings_doggystyle_thrust",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1219,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "action": "坐在榻榻米胸甲解开大露大胸，羽翼泛粉光轻颤共振，单手护胸另一手在裙下自抚娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "intimate slightly high three-quarter angle looking down onto lamplit tatami cushion as pink core glow trembles across her wings, cowboy shot",
     "category": "深层欢愉",
     "characterId": "ikaros",
     "coverageTags": [
@@ -34,7 +34,7 @@
       "masturbation"
     ],
     "outfitId": "white_pink_battle_dress",
-    "promptProse": "In a dim tatami room at night, Ikaros sits on a floor cushion with a flushed, dazed expression and slightly parted lips as soft pink core glow mingles with warm yellow lamplight across her vibrating feathers.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective looking down over the night-lit tatami floor cushion, Ikaros sits dazed and deeply flushed with parted lips and tear-misted eyes as warm lamplight and soft pink core glow wash over her vibrating wings.",
     "promptTokens": [
       "sitting",
       "tatami",
@@ -47,7 +47,11 @@
       "pink lighting",
       "warm lighting",
       "night",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -66,11 +70,15 @@
       "pink_hair",
       "twintails",
       "masturbation",
-      "heavy_blush"
+      "heavy_blush",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "伊卡洛斯 · 动力炉过热战斗裙胸甲半敞与粉色羽翼轻颤共振自抚",
-    "animaCaption": "Seated on a tatami floor cushion with her white-and-pink battle dress chestplate unlatched to bare her breasts, she cups her warm chest with one hand and reaches beneath her skirt with the other as pink heat light glows across her trembling wings.",
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle over the dim lamplit tatami cushion, Ikaros unlatches her white-and-pink battle dress chestplate to bare her full breasts, cupping one warm breast while slipping her other hand beneath her skirt as pink heat light shimmers across her trembling wings.",
     "compositionIntent": "single"
   }
 }

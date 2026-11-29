@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_mask_taken_off_flustered_tsundere",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1045,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "sparkle_mask_taken_off_flustered_tsundere",
     "title": "花火 · 被摘面具的破防羞恼",
@@ -15,7 +15,7 @@
     "action": "面具被摘下，双手慌忙向上抓取抢夺，满脸通红、耳根红透，咬唇羞恼跺脚",
     "timeOfDay": "演出幕后",
     "lighting": "后台微弱聚光灯照在绯红的面庞上",
-    "camera": "medium shot, eye level, both reaching hands visible",
+    "camera": "slightly high angle, first-person pov, medium shot",
     "mood": "反差破防",
     "sceneTags": [
       "theater",
@@ -23,24 +23,26 @@
       "velvet_curtain",
       "reaching_up",
       "heavy_blush",
-      "blushing_ears",
-      "teary_eyes",
-      "biting_lip",
       "flustered",
-      "tsundere_pout"
+      "slightly_high_angle",
+      "pov",
+      "medium_shot"
     ],
-    "promptProse": "Sparkle reaches with both hands for the fox mask held by the viewer at the frame’s edge; a backstage spotlight catches her flushed cheeks and bitten lip against the dark curtain.",
+    "promptProse": "Captured from a playful slightly high first-person POV against dark velvet backstage curtains, Sparkle stretches both hands upward toward her confiscated fox mask at the top edge of the frame. A dramatic spotlight catches her crimson cheeks, bitten lip, and flustered teary glare.",
     "promptTokens": [
       "fox mask",
-      "reaching",
+      "reaching up",
       "blush",
       "backstage",
-      "medium shot",
       "both hands",
       "teary eyes",
       "biting lip",
       "flustered",
-      "spotlight"
+      "spotlight",
+      "looking up",
+      "slightly high angle",
+      "pov",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +53,6 @@
       "tsundere"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Both hands reach for the fox mask held by the viewer at the frame edge."
+    "animaCaption": "Seen from a teasing slightly high first-person POV backstage beneath a warm spotlight, Sparkle reaches up with both hands toward the fox mask held just above the frame edge, biting her lip with teary eyes and bright red ears."
   }
 }

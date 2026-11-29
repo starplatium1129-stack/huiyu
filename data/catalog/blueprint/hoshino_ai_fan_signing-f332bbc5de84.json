@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_fan_signing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 953,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "与粉丝握手交谈",
-    "camera": "medium two-shot, eye level",
+    "camera": "three-quarter side angle, slightly high angle, medium two-shot",
     "category": "音乐日常",
     "characterId": "hoshino_ai",
     "compositionIntent": "group",
@@ -19,32 +19,36 @@
     "mood": "温柔亲和",
     "negativeTokens": [],
     "outfitId": "stage_two_tone",
-    "promptProse": "At the fan meeting, Ai sits at the left of the table in her pink-and-white stage dress, her purple hair and starry eyes catching the lamp. A fan with a short chestnut bob, round glasses and a sage-green cardigan reaches from the right. They meet each other's gaze while clasping hands across the table.",
+    "promptProse": "Captured from a cozy slightly high three-quarter two-shot across a warmly lit handshake table, Hoshino Ai sits on the left in her pink-and-white stage dress with starry eyes shining under the table lamp. Facing her from the right, a fan with a short chestnut bob, round glasses, and a sage-green cardigan clasps both of Ai's hands in an earnest smile.",
     "promptTokens": [
       "2girls",
       "handshake",
       "looking at another",
       "fan meeting",
       "table",
-      "medium shot",
       "sitting",
       "eye contact",
       "lamp",
-      "warm_lighting"
+      "warm lighting",
+      "three-quarter side view",
+      "slightly high angle",
+      "medium two-shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "handshake_event",
       "idol",
       "two_tone_dress",
-      "interior",
-      "smile",
-      "daylight"
+      "table",
+      "warm_lighting",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "medium_shot"
     ],
     "timeOfDay": "白天",
     "title": "星野爱 · 握手会",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Ai sits on the left in her pink stage dress, with long purple hair and star pupils. Across the table, the fan has a short chestnut bob, round glasses and a sage-green cardigan. Both faces are visible as they shake hands."
+    "animaCaption": "Framed from a warm slightly high three-quarter angle across a fan-signing table, long purple-haired Ai sits on the left in her pink-and-white stage dress clasping hands and sharing eye contact with a chestnut-bobbed fan wearing round glasses and a sage-green cardigan on the right."
   }
 }

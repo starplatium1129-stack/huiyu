@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_quiet_notes",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2433,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_quiet_notes",
     "characterId": "mitsukasa_ayase",
@@ -16,28 +16,43 @@
     "action": "想了一会儿，她决定先把这个问题留到明天",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "medium shot",
+    "camera": "slightly high over-the-shoulder three-quarter angle across sunlit window desk and open planner, medium shot",
     "mood": "思索",
-    "promptProse": "Seated at a bright window-side study desk, Ayase pauses with a pen above an open leather-bound schedule book, thoughtfully sketching a small question mark beside a calendar entry. Gentle afternoon sunlight streams across the desk surface, highlighting scattered stationery clips, a pastel ceramic mug, and a delicate potted succulent sitting on the sunny windowsill.",
+    "promptProse": "Shot from a slightly high over-the-shoulder three-quarter angle across her sunlit window desk, Ayase pauses thoughtfully with a pen hovering above her open leather planner as bright afternoon rays catch her stationery clips, ceramic mug, and potted succulent.",
     "promptTokens": [
-      "study desk by window",
-      "leather-bound planner",
-      "writing with pen",
-      "stationery accessories",
-      "ceramic mug",
+      "window-side study desk",
+      "open leather-bound planner",
+      "pausing with pen in hand",
+      "stationery clips",
+      "pastel ceramic mug",
       "potted succulent on windowsill",
       "bright afternoon sunlight",
       "window shadows",
       "pensive expression",
-      "quiet reflection",
-      "medium shot"
+      "slightly high angle",
+      "over-the-shoulder",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "At her sunlit window desk, she pauses with a pen poised above her open leather planner in quiet, pensive thought. Bright afternoon light catches the ceramic mug, clips, and a potted succulent on the sill.",
+    "animaCaption": "Shot from a slightly high over-the-shoulder angle across her sunlit window desk, she pauses with a pen poised over her open leather planner beside a mug and windowsill succulent.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "study_desk",
+      "by_window",
+      "leather_planner",
+      "holding_pen",
+      "ceramic_mug",
+      "potted_succulent",
+      "afternoon_sunlight",
+      "slightly_high_angle",
+      "over_the_shoulder",
+      "three_quarter_view"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3381,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_swimsuit_allure",
     "characterId": "yamada_ryo",
@@ -14,7 +14,7 @@
     "location": "海滩公共冲淋区旁的大岩石阴凉处",
     "timeOfDay": "午后",
     "lighting": "树岩浓荫中的冷影与外围刺目沙滩形成对比",
-    "camera": "标志性冷幽默中景，呆滞厌世颜与滑稽吃草动作形成强烈喜剧感",
+    "camera": "cool low three-quarter angle under shaded coastal boulder, deadpan depth of field",
     "mood": "死鱼眼天然黑、草食系怪人、冷面喜感",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "sunglasses_pulled_down",
       "deadpan_eyes",
       "deadpan_humor",
-      "hot_afternoon"
+      "hot_afternoon",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "short blue hair",
@@ -45,11 +49,15 @@
       "deadpan face",
       "shady rock",
       "shadow",
-      "sunlight"
+      "sunlight",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Ryo Yamada crouching cross-legged in the deep shadow of an enormous coastal boulder during the hottest hour of the day. Over a simple dark navy bandeau bikini, she sports an unbuttoned vintage cream and coral bowling shirt sliding off her shoulders. Peering over the rim of lowered dark sunglasses with deadpan indifferent eyes while casually chewing on a piece of wild sea kelp, she wordlessly plots to mooch the viewer's lunch.",
-    "animaCaption": "Ryo Yamada crouching cross-legged in the deep shadow of an enormous coastal boulder during the hottest hour of the day. Over a simple dark navy bandeau bikini, she sports an unbuttoned vintage cream and coral bowling shirt sliding off her shoulders.",
+    "promptProse": "Photographed from a cool low three-quarter angle nestled beneath the deep shadow of a coastal boulder, Ryo crouches cross-legged in an unbuttoned vintage bowling shirt and dark navy bikini, peering over lowered sunglasses with deadpan eyes while chewing wild sea kelp.",
+    "animaCaption": "Photographed from a cool low three-quarter angle inside the coastal boulder shadow, Ryo peers over lowered sunglasses in an open vintage shirt and navy bikini chewing sea kelp.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

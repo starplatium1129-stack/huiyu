@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_spring_bath",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 644,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:32:54.035304+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "action": "裹好浴巾坐在水下石阶，一手扶尾巴，另一手扶石阶。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "tranquil slightly high three-quarter hot-spring angle through soft lantern mist looking down at submerged stone step and lifted tails, medium shot",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
     "description": "夜间温泉里，铃兰裹好不透明白色浴巾，坐在水下石阶上，一手扶住浮起的尾巴，另一手扶着石阶。灯笼倒影在蒸汽与水波间轻晃。",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_bath_wrap",
-    "promptProse": "Securely wrapped in an opaque white towel, Suzuran sits on a submerged stone step, one hand steadying a floating tail, the other supporting her on the step; lantern reflections ripple through steam.",
+    "promptProse": "Viewed from a tranquil slightly elevated three-quarter perspective across the steamy stone hot spring, Suzuran sits on a submerged step securely wrapped in an opaque white bath towel while steadying a floating tail amid rippling lantern reflections.",
     "promptTokens": [
       "white towel",
       "wrapped towel",
@@ -31,14 +31,24 @@
       "hot spring",
       "steam",
       "lantern",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
-      "towel",
-      "steam"
+      "wrapped_towel",
+      "stone_step",
+      "steam",
+      "lantern_light",
+      "nine_tails",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
     "title": "铃兰 · 温泉休憩",
@@ -46,6 +56,6 @@
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "Her opaque towel stays securely wrapped as one hand steadies a tail and one supports her on the step."
+    "animaCaption": "Viewed from a tranquil slightly elevated three-quarter angle through warm lantern-lit steam, Suzuran sits neatly on a submerged stone step securely wrapped in an opaque white towel steadying one floating tail."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_rain_night",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 434,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_rain_night",
     "title": "雷姆 · 雨夜告白",
@@ -15,7 +15,7 @@
     "action": "在钟楼下回望，雨声如诉",
     "timeOfDay": "夜晚",
     "lighting": "暖灯与冷雨",
-    "camera": "medium shot, eye level, joined hands in the lower foreground",
+    "camera": "medium shot, slightly low-angle over-the-shoulder three-quarter view with joined hands in foreground",
     "mood": "深情脆弱",
     "sceneTags": [
       "rain",
@@ -23,9 +23,13 @@
       "clock_tower",
       "tears",
       "outdoors",
-      "warm_light"
+      "warm_light",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "low_angle",
+      "looking_back"
     ],
-    "promptProse": "Rem clasps the viewer's hand low in the foreground beneath the clock tower and looks back through the rain with a trembling smile. Warm streetlight catches her tears against the cool rain beyond her shoulders.",
+    "promptProse": "Seen from a poignant slightly low over-the-shoulder three-quarter perspective under falling rain beneath the glowing clock tower, Rem holds the viewer's hand in the lower foreground and turns back with a tearful, trembling smile lit by warm streetlamps.",
     "promptTokens": [
       "holding hands",
       "looking back",
@@ -36,13 +40,16 @@
       "night",
       "medium shot",
       "holding viewer hand",
-      "trembling smile"
+      "trembling smile",
+      "over-the-shoulder",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "casual",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The viewer's hand enters low in the foreground beneath the clock tower."
+    "animaCaption": "Captured from an emotional slightly low over-the-shoulder three-quarter angle beneath the rainy night clock tower, Rem clasps the viewer's foreground hand and looks back with glistening tears and a trembling smile. Warm streetlamp glow illuminates the rain streaks around her shoulders."
   }
 }

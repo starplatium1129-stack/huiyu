@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_throne_command",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 749,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_throne_command",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "克制的体贴与默契",
     "lighting": "早餐桌清晨窗光",
     "timeOfDay": "早晨",
-    "camera": "medium shot, eye level",
+    "camera": "first-person slightly high three-quarter angle across breakfast table, blurred foreground, medium shot",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,12 @@
       "head_tilt",
       "light_smile",
       "window_light",
-      "upper_body"
+      "upper_body",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field",
+      "blurred_foreground"
     ],
     "promptTokens": [
       "breakfast",
@@ -41,14 +46,19 @@
       "head tilt",
       "window light",
       "morning",
-      "medium shot"
+      "medium shot",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field",
+      "blurred foreground"
     ],
-    "promptProse": "She slides a toast plate toward the viewer's place at the breakfast table. Morning window light falls across her reaching hand and the plate.",
+    "promptProse": "Viewed from a warm, slightly elevated first-person three-quarter angle across the breakfast table, she leans gently forward to slide a toast plate toward the viewer’s place as morning window light illuminates her reaching hand and coffee cup.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "She slides the toast plate toward the viewer's seat."
+    "animaCaption": "Viewed from a slightly elevated first-person three-quarter angle across the breakfast table, she tilts her head with a soft smile while sliding the toast plate toward your seat."
   }
 }

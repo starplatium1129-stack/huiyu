@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_granary_seed_sorting",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 707,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_granary_seed_sorting",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "mood": "从容细心的体贴",
     "lighting": "市场遮棚下柔和晨光",
     "timeOfDay": "上午",
-    "camera": "cowboy shot, eye level",
+    "camera": "warm first-person slightly low three-quarter market-stall angle with ripe peach extended forward under shaded canopy, cowboy shot",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -27,7 +27,12 @@
       "looking_at_viewer",
       "light_smile",
       "standing",
-      "cowboy_shot"
+      "cowboy_shot",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "peach",
@@ -38,9 +43,14 @@
       "standing",
       "looking at viewer",
       "light smile",
-      "morning light"
+      "morning light",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Beneath the market canopy, she offers the peach toward the offscreen viewer with one hand and holds the cloth bag in the other, soft morning light on her calm smile.",
+    "promptProse": "Framed from a warm first-person slightly low three-quarter perspective beneath the shaded market canopy, Shu extends a freshly chosen peach toward the viewer with one hand while carrying a cloth bag in the other, soft morning light touching her calm smile.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
@@ -48,6 +58,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "One hand offers the peach while the other holds the cloth bag beneath the market canopy."
+    "animaCaption": "Framed from a warm first-person slightly low three-quarter angle beneath the morning market canopy, Shu offers a fresh peach forward with gentle foreshortening while holding her cloth shopping bag."
   }
 }

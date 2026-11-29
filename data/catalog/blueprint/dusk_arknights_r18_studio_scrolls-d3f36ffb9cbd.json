@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_studio_scrolls",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 572,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "侧卧于墨玉榻，黑袍半敞露锁骨香肩，指尖流转墨痕，金眸含笑凝望前方观众",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
+    "camera": "ethereal slightly high three-quarter daybed angle peering past floating ink scrolls onto her parted black silk robe and golden slit gaze, cowboy shot",
     "category": "成人",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -30,12 +30,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_ink_robe",
-    "promptProse": "Dusk reclines gracefully on an ink-stone daybed facing the viewer, her draped black silk robe parted to reveal her bare shoulders, collarbone, cleavage, and slender bare legs; floating scrolls and painterly mist surround her under ethereal lantern glow.",
+    "promptProse": "Seen from an ethereal slightly high three-quarter perspective through drifting scrolls and painterly mist, Dusk lounges on an ink-stone daybed with her black silk robe parted across bare shoulders, collarbone, cleavage, and slender bare legs under soft lantern glow.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
       "Dusk Arknights",
       "dragon horns",
       "dragon tail",
@@ -45,13 +41,17 @@
       "delicate collarbone",
       "cleavage",
       "bare legs",
-      "reclining",
+      "reclining on ink-stone daybed",
       "floating ink scrolls",
-      "magical mist",
+      "magical painterly mist",
       "golden slit pupils",
       "mysterious smile",
-      "ethereal lighting",
-      "cowboy shot"
+      "ethereal lantern lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -61,11 +61,13 @@
       "reclining",
       "dragon_horns",
       "black_robe",
-      "facing_viewer",
-      "eye_contact"
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "夕 · 墨夜画卷",
-    "animaCaption": "Reclining on the stone daybed facing the viewer, her parted silk robe reveals her collarbone, cleavage, and bare legs among floating ink scrolls."
+    "animaCaption": "Seen from an ethereal slightly high three-quarter angle past floating ink scrolls, Dusk reclines on her ink-stone daybed with her black silk robe parted to reveal collarbone, cleavage, and bare legs, meeting you with a mysterious golden-eyed smile."
   }
 }

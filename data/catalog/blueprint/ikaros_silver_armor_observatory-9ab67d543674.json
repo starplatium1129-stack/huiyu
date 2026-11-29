@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_silver_armor_observatory",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3940,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "ikaros_silver_armor_observatory",
     "characterId": "ikaros",
@@ -16,19 +16,26 @@
     "action": "低头对准目镜，右手轻转焦轮",
     "timeOfDay": "夜幕初降",
     "lighting": "余晖照在银甲边缘，仪表轻光",
-    "camera": "侧前方中近景，左眼护目片可见",
+    "camera": "crisp three-quarter front-side rooftop angle keeping left-eye combat visor, telescope eyepiece, and twilight horizon clear, medium shot",
     "mood": "静谧",
     "promptTokens": [
       "solo",
-      "leaning forward",
-      "telescope",
-      "armor",
-      "night",
+      "rooftop observatory",
+      "leaning forward toward tripod telescope",
+      "turning focus wheel",
+      "silver armor",
+      "left-eye combat visor visible",
+      "folded wings",
+      "last strip of twilight",
+      "night sky",
+      "from side",
+      "three-quarter view",
       "looking down",
-      "medium shot"
+      "medium shot",
+      "depth of field"
     ],
-    "promptProse": "On the rooftop at the start of night, Ikaros leans toward the eyepiece of a tripod telescope. In her silver armor and left-eye combat visor, she turns the focus wheel with one hand. Her folded wings hang clear of the tripod, and the last strip of twilight outlines her breastplate.",
-    "animaCaption": "Her visor remains visible beside the eyepiece while one hand turns the telescope’s focus wheel.",
+    "promptProse": "Captured from a crisp three-quarter front-side rooftop angle at dusk, Ikaros leans over a tripod telescope in silver armor turning the focus wheel with one hand while her left-eye combat visor stays clear beside the eyepiece and twilight rims her breastplate.",
+    "animaCaption": "Captured from a crisp three-quarter front-side rooftop angle in fading twilight, Ikaros leans to the tripod telescope turning the focus wheel with her left-eye visor glinting clear beside the eyepiece.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -39,6 +46,18 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "rooftop",
+      "telescope",
+      "silver_armor",
+      "combat_visor",
+      "angel_wings",
+      "twilight",
+      "night_sky",
+      "from_side",
+      "three_quarter_view",
+      "looking_down"
+    ]
   }
 }

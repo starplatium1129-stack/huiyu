@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_bath_feather",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 623,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "浸泡于温泉水中，双手拢于胸前，白泡汤小衣微透水光，湿羽微拢，害羞怯生生凝视观众",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, upper body, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter view from the wooden onsen rim",
     "category": "成人",
     "characterId": "quillpen_arknights",
     "description": "隐秘的露天温泉池内，木质栈桥与青翠竹林环绕，蒸腾的水雾在水面弥漫。拉芭玛换上了一件纯白的短款泡汤小衣，双手拢在胸前，浸泡在温润的泉水中。身后纤细柔软的鸟翼被水汽浸得微湿，羽毛在月光与汤池暖灯下泛着晶莹的水珠。她有些害羞地微微缩起脖子，泛红的脸颊倒映在清澈水波中，水汪汪的双眸透过水雾怯生生地望着你，纯真而令人怜惜。",
@@ -27,11 +27,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_bath_camisole",
-    "promptProse": "Quillpen rests at the onsen edge facing the viewer in a sheer white bath camisole clinging to her wet skin, revealing her delicate collarbone, cleavage, and shoulders kissed by water droplets; warm steam curls around her sleepy, flushed smile under wooden lanterns.",
+    "promptProse": "Captured from a serene slightly high three-quarter perspective overlooking the steaming wooden onsen, La Pluma perches on the edge dangling her legs in the water while her wet sheer white camisole outlines her glistening shoulders, collarbone, and cleavage beneath warm lantern light.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "Quillpen Arknights",
       "short blue hair",
@@ -57,7 +54,9 @@
       "gentle sleepy blush",
       "wooden onsen",
       "warm lantern glow",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -68,12 +67,13 @@
       "white_bath_camisole",
       "wet_feathers",
       "wings",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
     "title": "羽毛笔 · 氤氲私汤的羽翼水光",
-    "animaCaption": "Dangling her legs in the onsen water facing the viewer, her wet translucent camisole reveals her delicate collarbone, cleavage, and water droplets.",
+    "animaCaption": "Seen from a steamy slightly high three-quarter angle beside the wooden hot-spring rim, La Pluma sits dangling her bare legs in warm water as her soaked, translucent white bath camisole clings to her wet skin, revealing her collarbone, cleavage, and glistening water droplets. Warm lantern glow curls through rising vapor around her sleepy, flushed smile.",
     "coverageTags": [
       "iconic"
     ]

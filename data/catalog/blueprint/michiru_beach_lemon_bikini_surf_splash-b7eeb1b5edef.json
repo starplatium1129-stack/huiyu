@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_beach_lemon_bikini_surf_splash",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1911,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "michiru_beach_lemon_bikini_surf_splash",
     "characterId": "matsushima_michiru",
@@ -16,7 +16,7 @@
     "mood": "元气傲娇",
     "lighting": "烈日碧海下的金亮热带阳光与浪花反光",
     "timeOfDay": "午后",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter shoreline view in glittering summer surf",
     "outfitId": "beach_lemon_bikini",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,9 @@
       "bare_midriff",
       "blonde_twintails",
       "smile",
-      "summer_sun"
+      "summer_sun",
+      "low_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "tropical beach",
@@ -44,10 +46,12 @@
       "cowboy shot",
       "glittering ocean waves",
       "bright summer sun",
-      "sunlight"
+      "sunlight",
+      "slightly low angle",
+      "three-quarter view"
     ],
-    "promptProse": "Splashing barefoot through the sunlit shallows in her lemon-yellow ruffled bikini, she flashes a defiant peace sign. Her blonde twintails catch the coastal breeze as ocean spray glitters around her triumphant grin.",
-    "animaCaption": "She flashes a peace sign while splashing in the shallows in a yellow bikini.",
+    "promptProse": "Framed from a lively slightly low three-quarter shoreline vantage, Michiru kicks up glittering summer spray barefoot in her yellow ruffled bikini, flashing a confident peace sign with fluttering twintails and a triumphant laugh.",
+    "animaCaption": "Shot from a bright slightly low three-quarter angle along the sunlit tropical shallows, Michiru splashes barefoot through sparkling waves in her ruffled lemon-yellow halter bikini flashing a triumphant peace sign. Sea breeze lifts her blonde twintails around her proud, playful tsundere grin.",
     "negativeTokens": [],
     "coverageTags": [
       "vacation"

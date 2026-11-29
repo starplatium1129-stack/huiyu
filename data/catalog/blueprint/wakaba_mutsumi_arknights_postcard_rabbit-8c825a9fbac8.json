@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_postcard_rabbit",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2972,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.175Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_postcard_rabbit",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,18 +16,20 @@
     "action": "给朋友写明信片",
     "timeOfDay": "白日",
     "lighting": "咖啡馆窗光",
-    "camera": "俯角中景，明信片与桌面同框",
+    "camera": "high angle, from above, three-quarter medium shot",
     "mood": "认真",
     "sceneTags": [
       "sitting",
-      "writing postcard",
-      "rabbit illustration",
-      "cafe table",
-      "window light",
-      "medium shot"
+      "writing_postcard",
+      "rabbit_illustration",
+      "cafe_table",
+      "window_light",
+      "high_angle",
+      "from_above",
+      "medium_shot"
     ],
-    "promptProse": "Seated in a quiet cafe nook, Mutsumi pens a brief message onto a postcard featuring a watercolor illustration of a wild rabbit. A plain ceramic teacup sits on the warm timber table as afternoon sunlight slants through the cafe window.",
-    "animaCaption": "Writing a single thoughtful line beside the rabbit illustration, she pauses to let the dark fountain ink dry on the card.",
+    "promptProse": "Captured from a quiet high three-quarter angle looking down over a sun-dappled cafe table, Mutsumi pauses with a fountain pen over a postcard bearing a watercolor wild rabbit illustration. Afternoon sunlight slants across the warm timber surface and plain ceramic teacup.",
+    "animaCaption": "Viewed from a warm high angle above a sunlit wooden cafe table, Mutsumi pens a single thoughtful line beside a watercolor rabbit postcard with her fountain pen while a ceramic teacup steams nearby.",
     "promptTokens": [
       "sitting at cafe table",
       "writing postcard",
@@ -38,6 +40,9 @@
       "wooden table",
       "cafe window",
       "warm sunlight",
+      "high angle",
+      "from above",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],

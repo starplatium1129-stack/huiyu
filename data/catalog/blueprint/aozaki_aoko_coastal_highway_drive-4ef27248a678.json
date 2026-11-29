@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_coastal_highway_drive",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1983,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "aozaki_aoko_coastal_highway_drive",
     "characterId": "aozaki_aoko",
@@ -17,27 +17,41 @@
     "action": "青子双臂倚着车门凭栏远眺，晚风翻卷着长风衣，回眸投来惬意洒脱的目光",
     "timeOfDay": "dusk",
     "lighting": "radiant orange-gold sunset reflecting off ocean waves",
-    "camera": "wide_shot",
+    "camera": "cowboy shot, slightly low-angle three-quarter view looking back along the sunlit coastal road",
     "mood": "快意从容",
-    "promptProse": "Beside a seaside cliff road glowing under a brilliant fiery sunset, Aozaki Aoko rests against an open-top car, letting the ocean wind sweep through her reddish-brown hair.",
+    "promptProse": "Framed from a slightly low three-quarter perspective beside the sun-blazed coastal highway, Aozaki Aoko rests her arms along a vintage convertible and glances back with a gentle smile while ocean wind lifts her auburn hair above gleaming sunset waves.",
     "promptTokens": [
+      "coastal road",
+      "vintage car",
+      "ocean",
+      "waves",
+      "resting arms on car",
+      "looking back",
+      "blowing hair",
+      "gentle smile",
+      "golden hour",
+      "sunset",
+      "warm lighting",
+      "three-quarter view",
+      "slightly low angle",
+      "cowboy shot"
+    ],
+    "animaCaption": "Shot from a slightly low three-quarter angle along the cliffside coastal road at golden sunset, Aoko leans back against an open-top vintage car and looks back as ocean wind sweeps through her reddish-brown hair. Fiery evening light glints across the rolling waves behind her.",
+    "isNsfw": false,
+    "rating": "All",
+    "mature": false,
+    "negativeTokens": [],
+    "sceneTags": [
       "coastal_road",
       "vintage_car",
       "ocean",
       "waves",
-      "resting_arms_on_car",
-      "looking_back",
       "blowing_hair",
-      "gentle_smile",
-      "golden_hour",
       "sunset",
-      "warm_lighting",
-      "cowboy_shot"
-    ],
-    "animaCaption": "Leaning back against the vintage car above the ocean waves, her hair catches the golden sunset breeze.",
-    "isNsfw": false,
-    "rating": "All",
-    "mature": false,
-    "negativeTokens": []
+      "golden_hour",
+      "looking_back",
+      "three_quarter_view",
+      "low_angle"
+    ]
   }
 }

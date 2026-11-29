@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_fox_garden",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 636,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "action": "提着裙角，九尾轻摆",
-    "camera": "medium shot",
+    "camera": "gentle slightly low three-quarter greenhouse path angle among dewy morning blossoms and swaying golden tails, medium shot",
     "category": "泰拉古风",
     "characterId": "suzuran_arknights",
     "description": "清晨薄雾初散的罗德岛温室花园内，身穿洁白连衣裙的九尾小狐狸丽萨轻轻提起裙摆穿梭在花丛间，身后九条蓬松硕大的金色狐尾在晨光中欢快摆动。她转过身露出世间最纯洁治愈的微笑——「博士，早上好！今天的花儿喝饱了露水，开得特别漂亮呢！」",
@@ -19,7 +19,7 @@
       "winter snow"
     ],
     "outfitId": "white_garden_dress",
-    "promptProse": "Suzuran gathers her dress clear of the flower beds and smiles toward the viewer; morning light crosses greenhouse mist and dewy leaves beside her swaying tails.",
+    "promptProse": "Seen from a gentle slightly low three-quarter perspective along the sunlit morning greenhouse path, Suzuran lifts her white dress clear of dewy blossoms and smiles warmly while mist catches her swaying nine golden tails.",
     "promptTokens": [
       "walking",
       "flowers",
@@ -27,7 +27,10 @@
       "medium shot",
       "skirt hold",
       "smile",
-      "morning light"
+      "morning light",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -35,10 +38,13 @@
       "morning",
       "nine_tails",
       "dress",
-      "gentle"
+      "gentle",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "清晨",
     "title": "铃兰 · 庭院晨曦",
-    "animaCaption": "She gathers her dress clear of the flower beds beside her swaying tails."
+    "animaCaption": "Seen from a gentle slightly low three-quarter angle along the dewy morning greenhouse path, Suzuran gathers her white garden dress clear of the flower beds smiling brightly beside her swaying nine tails."
   }
 }

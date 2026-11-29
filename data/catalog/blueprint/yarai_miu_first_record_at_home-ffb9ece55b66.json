@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_first_record_at_home",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3939,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_first_record_at_home",
     "characterId": "yarai_miu",
@@ -16,22 +16,25 @@
     "action": "捏住唱片边缘，把唱片垂直放到唱机轴上",
     "timeOfDay": "午后",
     "lighting": "百叶窗透进的阳光",
-    "camera": "前侧方中景，唱机与两手同框",
+    "camera": "warm slightly high three-quarter front-side turntable angle framing vinyl rim, spindle, and striped afternoon sunbeams, medium shot",
     "mood": "闲适",
     "promptTokens": [
       "solo",
-      "standing",
-      "leaning forward",
-      "looking down",
-      "holding record",
-      "vinyl record",
-      "turntable",
       "living room",
-      "sunlight",
-      "medium shot"
+      "standing",
+      "bending over turntable",
+      "holding vinyl record by rim with both hands",
+      "aligning center hole over spindle",
+      "looking down",
+      "narrow afternoon sun stripes",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "promptProse": "Miu bends over a turntable in her pale green lounge clothes, holding an old vinyl record by its edges with both hands. She aligns its center hole over the spindle before lowering it. Narrow stripes of afternoon sun catch the record and the sleeves of her top.",
-    "animaCaption": "Both hands hold the record by its rim as the center hole reaches the spindle.",
+    "promptProse": "Framed from a warm slightly high front-side angle beside her living-room turntable, Miu leans forward in pale green loungewear holding a vinyl record by its rim with both hands to lower it onto the spindle through narrow stripes of afternoon sun.",
+    "animaCaption": "Framed from a warm slightly high front-side angle beside the living-room turntable, she bends over holding an old vinyl record by its edges to align it above the spindle in striped afternoon sun.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -42,6 +45,18 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "living_room",
+      "turntable",
+      "vinyl_record",
+      "leaning_forward",
+      "afternoon_sunbeams",
+      "loungewear",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_down"
+    ]
   }
 }

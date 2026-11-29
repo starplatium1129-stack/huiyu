@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_cryo_awakening",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 753,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_cryo_awakening",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "睡醒后的柔软与体贴",
     "lighting": "窗帘打开后的清晨柔光",
     "timeOfDay": "早晨",
-    "camera": "medium shot, eye level",
+    "camera": "seated slightly low three-quarter table view, blurred foreground, medium shot",
     "outfitId": "gray_piped_pajamas",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,12 @@
       "looking_at_viewer",
       "light_smile",
       "standing",
-      "upper_body"
+      "upper_body",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field",
+      "blurred_foreground"
     ],
     "promptTokens": [
       "indoors",
@@ -43,13 +48,18 @@
       "looking at viewer",
       "standing",
       "window light",
-      "both hands"
+      "both hands",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field",
+      "blurred foreground"
     ],
-    "promptProse": "With her face uncovered, she sets a warm mug of milk beside the viewer's place using both hands. Morning light enters through the open curtains.",
+    "promptProse": "Seen from a seated, slightly low three-quarter perspective across the morning table, she sets a warm mug of milk beside the viewer’s place using both hands with her face uncovered as sunlit morning air enters through the open curtains.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sets the milk beside the viewer's place with both hands."
+    "animaCaption": "Seen from a seated, slightly low three-quarter angle across the morning table, she stands beside sunlit curtains setting a warm mug of milk by your place with both hands."
   }
 }

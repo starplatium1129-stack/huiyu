@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alexia_midgar_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3506,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "alexia_midgar_lingerie_whisper",
     "characterId": "alexia_midgar",
@@ -14,7 +14,7 @@
     "location": "米德加魔剑士学园王女豪华单人宿舍",
     "timeOfDay": "夜晚",
     "lighting": "水晶吊灯调暗后的柔和漫射光，照耀着天鹅绒床帷与象牙白丝绸睡裙",
-    "camera": "微仰视角，既表现出王族少女的高高在上，又抓拍出丝质睡衣滑落时的破绽美",
+    "camera": "slightly low three-quarter angle beside four-poster canopy bed emphasizing regal chin-lifted pose and blush, cowboy shot",
     "mood": "傲娇霸道、王女威严下的纯情动摇",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "sitting_on_bed_edge",
       "chin_lifted",
       "silver_hair",
-      "haughty_blush"
+      "haughty_blush",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "ivory silk slip",
@@ -45,11 +49,16 @@
       "royal room",
       "chandelier",
       "soft lighting",
-      "ambient lighting"
+      "ambient lighting",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Alexia Midgar commanding attention from the edge of her lavish four-poster canopy bed in her academy quarters. She is dressed in an exquisite ivory silk slip dress edged in imperial crimson velvet trim. Resting one hand casually on the mahogany bedpost with chin held high, her haughty royal demeanor barely masks the flustered blush spreading across her cheeks as her crimson eyes lock onto the viewer. The soft ambient glow of a dimmed crystal chandelier washes gently across the velvet drapery, highlighting the smooth ivory silk of her nightgown.",
-    "animaCaption": "Alexia Midgar commanding attention from the edge of her lavish four-poster canopy bed in her academy quarters. She is dressed in an exquisite ivory silk slip dress edged in imperial crimson velvet trim. The soft ambient glow of a dimmed crystal chandelier washes gently across the velvet drapery, highlighting the smooth ivory silk of her nightgown.",
+    "promptProse": "Shot from a slightly low three-quarter angle beside her lavish four-poster canopy bed in dimmed crystal chandelier light, Alexia Midgar sits on the bed edge in an ivory silk slip edged with imperial crimson velvet, resting one hand on the mahogany post with chin lifted as crimson eyes lock downward through a flustered blush.",
+    "animaCaption": "Shot from a slightly low three-quarter angle beside her four-poster canopy bed, Alexia rests one hand on the mahogany post in her crimson-trimmed ivory silk slip with chin held high and a telltale royal blush.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

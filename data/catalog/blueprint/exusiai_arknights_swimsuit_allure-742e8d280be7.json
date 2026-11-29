@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3232,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "exusiai_arknights_swimsuit_allure",
     "characterId": "exusiai_arknights",
@@ -14,7 +14,7 @@
     "location": "海滨水上乐园延伸至深水区的浮力跳水台",
     "timeOfDay": "上午十点",
     "lighting": "纯净明澈的热带上午艳阳，海面泛起跃动的银光，头顶天使光环在空气中折射出金色暖芒",
-    "camera": "medium full shot, low angle looking up, exhilarating high-energy jump preparation",
+    "camera": "exhilarating low-angle tilted three-quarter full-body shot looking up at diving board edge against blazing blue morning sky",
     "mood": "热情奔放、元气满载与充满派对精神的绝对快乐",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "orange_hair",
       "poised_to_dive",
       "exuberant_smile",
-      "deep_blue_sea"
+      "deep_blue_sea",
+      "from_below",
+      "low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -49,11 +54,16 @@
       "bright morning sky",
       "beaming energetic smile",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "dutch angle",
+      "three-quarter view",
+      "full body"
     ],
     "negativeTokens": [],
-    "promptProse": "Exusiai balances thrillingly on the very edge of a seaside diving board in her crimson athletic bikini and mesh crop top, flashing a brilliant grin with halo glowing bright.",
-    "animaCaption": "Bright ocean winds whip around her luminous halo as the angel courier readies herself for a spectacular dive.",
+    "promptProse": "Shot from an exhilarating low-angle, gently tilted perspective looking up at the seaside diving board against open blue sky, Exusiai poises thrillingly on the very edge in her crimson athletic bikini and white mesh crop top with halo blazing bright.",
+    "animaCaption": "Shot from an exhilarating low-angle tilted perspective looking up past the seaside diving board into bright morning sky, Exusiai balances on the tip in her crimson bikini and white mesh crop top flashing a dazzling grin under her glowing halo.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

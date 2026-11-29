@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_park_bench_script_reading",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1879,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_park_bench_script_reading",
     "characterId": "mizuhara_chizuru",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "知性认真",
     "lighting": "树叶间漏下的明澈金色斑驳光影",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter view beside the shaded bench",
     "promptTokens": [
       "sitting on bench",
       "park",
@@ -29,7 +29,9 @@
       "trees",
       "cowboy shot",
       "looking up",
-      "earnest expression"
+      "earnest expression",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "sceneTags": [
       "park",
@@ -39,14 +41,17 @@
       "adjusting_hair",
       "dappled_sunlight",
       "studious",
-      "intellectual"
+      "intellectual",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
-    "promptProse": "Sitting on a shaded park bench with script papers in hand, she tucks a strand of chestnut hair behind her ear, looking up through spectacles with a bright, earnest look.",
+    "promptProse": "Framed from a slightly high three-quarter angle beneath shaded park trees, Chizuru sits on a wooden bench holding script papers in one hand while tucking chestnut hair behind her ear, looking up through her glasses with an earnest, focused gaze.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She tucks her hair behind one ear while holding the script."
+    "animaCaption": "Viewed from a slightly high three-quarter angle beside the dappled-sunlight park bench, Chizuru holds her open script papers and tucks a strand of chestnut hair behind one ear. She looks up through her glasses with a bright, earnest expression."
   }
 }

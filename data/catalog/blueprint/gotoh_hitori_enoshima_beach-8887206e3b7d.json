@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_enoshima_beach",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1003,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "双手按住发丝回眸微笑，海风吹起裙角",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly low-angle three-quarter side view along the sunlit coastal railing",
     "category": "风景旅行",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "明媚开朗",
     "negativeTokens": [],
     "outfitId": "shuka_summer_uniform",
-    "promptProse": "She pauses at the Enoshima railing and uses both hands to tame her windblown hair, looking back with a shy smile. Bright summer sunlight and reflections from the sea light her sailor uniform as the breeze lifts its skirt hem.",
+    "promptProse": "Viewed from a bright slightly low three-quarter angle along the Enoshima seaside railing, Hitori pauses to hold down her windblown hair with both hands and glances back with a shy smile as summer ocean reflections and crisp breeze animate her uniform.",
     "promptTokens": [
       "hands in hair",
       "looking back",
@@ -31,7 +31,10 @@
       "both hands",
       "wind",
       "shy smile",
-      "sunlight"
+      "sunlight",
+      "three-quarter view",
+      "slightly low angle",
+      "side angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,10 +47,13 @@
       "wind_blown_hair",
       "holding_hair",
       "shy_smile",
-      "summer_sky"
+      "summer_sky",
+      "three_quarter_view",
+      "low_angle",
+      "side_angle"
     ],
     "timeOfDay": "白天",
     "title": "后藤一里 · 江之岛海风",
-    "animaCaption": "Both hands tame her windblown hair as she glances back from the railing."
+    "animaCaption": "Framed from a slightly low three-quarter side angle along the Enoshima coastal railing against the bright summer sea, Bocchi reaches up with both hands to tame her windblown pink hair and looks back with a shy smile. Crisp sunlight and sea reflections catch her sailor uniform as the breeze lifts its hem."
   }
 }

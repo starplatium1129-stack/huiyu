@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_tenshukaku",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 0,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_tenshukaku",
     "title": "雷电将军 · 天守阁晨茶私享",
@@ -15,7 +15,7 @@
     "action": "在天守阁矮几前端庄跪坐，双手捧着热茶，神态宁静柔和，直视前方凝望观众",
     "timeOfDay": "清晨",
     "lighting": "竹帘透入的清晨柔光与紫色电弧微光",
-    "camera": "from front, facing viewer, eye level medium shot, compact kneeling pose",
+    "camera": "intimate slightly high three-quarter tatami angle looking down across low tea table as purple sparks dance in morning steam, medium shot",
     "mood": "威严卸下后的静谧与私享温存",
     "sceneTags": [
       "tenshukaku",
@@ -26,14 +26,12 @@
       "tea_steam",
       "purple_lightning",
       "kneeling",
-      "facing_viewer"
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Ei kneels before the low table facing the viewer in her black open-side virgin killer sweater, delicate collarbone and alluring sideboob catching the morning light; she holds a warm teacup with both hands as purple sparks dance gently in the tea steam.",
+    "promptProse": "Viewed from an intimate slightly high three-quarter perspective beside the low tatami table, Ei kneels gracefully in her black open-side virgin killer sweater as morning sunlight catches her collarbone, sideboob, and bare thighs while purple sparks drift through rising tea steam.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
       "black virgin killer sweater",
       "open-side sweater",
       "sideboob",
@@ -43,16 +41,21 @@
       "high leg cut",
       "bare thighs",
       "absolute territory",
-      "kneeling",
-      "holding teacup",
+      "kneeling at low table",
+      "holding warm teacup with both hands",
       "tea steam",
-      "gentle expression",
+      "gentle gaze upward",
       "purple sparks",
       "tatami",
       "shoji screen",
       "morning sunlight",
       "window blinds",
-      "medium shot"
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -70,6 +73,6 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Facing the viewer at the low table, her black open-side sweater highlights her sideboob, collarbone, and bare thighs as she holds warm tea."
+    "animaCaption": "Viewed from an intimate slightly high three-quarter angle over the sunlit tatami tea table, Ei kneels in her black open-side virgin killer sweater highlighting collarbone, sideboob, and bare thighs as she holds warm tea amid gentle purple sparks."
   }
 }

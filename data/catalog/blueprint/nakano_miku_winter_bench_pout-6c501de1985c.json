@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_winter_bench_pout",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1848,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_miku_winter_bench_pout",
     "characterId": "nakano_miku",
@@ -17,7 +17,7 @@
     "timeOfDay": "傍晚",
     "mood": "娇憨可爱",
     "lighting": "初雪暮色中街灯泛起的温暖橙黄光晕",
-    "camera": "cowboy shot, eye level",
+    "camera": "cozy slightly high three-quarter bench-side angle under glowing winter streetlamp capturing falling snow and puffed cheeks, cowboy shot",
     "promptTokens": [
       "sitting on bench",
       "park",
@@ -30,7 +30,11 @@
       "winter clothes",
       "street lamp",
       "cowboy shot",
-      "warm lighting"
+      "warm lighting",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "park",
@@ -41,14 +45,18 @@
       "pouting",
       "puffed_cheeks",
       "sweater",
-      "cute"
+      "cute",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Sitting on a wooden bench amid gentle falling snowflakes, she clutches a warm canned drink within oversized sweater sleeves, puffing her cheeks into an adorable indignant pout under the street lamp.",
+    "promptProse": "Seen from a cozy slightly high three-quarter perspective beside the snow-dusted park bench, Miku clutches a hot canned drink inside her oversized sweater sleeves and puffs her cheeks into a charming pout under warm streetlamp light.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She cups the warm drink within her long sleeves and puffs her cheeks beneath the street lamp."
+    "animaCaption": "Seen from a cozy slightly high three-quarter bench angle beneath falling snowflakes and warm streetlamp glow, she hugs a warm canned drink in oversized sweater sleeves with adorably puffed pouting cheeks."
   }
 }

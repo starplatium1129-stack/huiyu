@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_commander_room_night_report_affection",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1801,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "rapi_commander_room_night_report_affection",
     "title": "拉毗 · 指挥室深夜汇报的松弛与依恋",
@@ -17,7 +17,7 @@
     "action": "手持战报板站在书桌旁，神态放松温柔，眼眸含着深情与安心浅笑",
     "timeOfDay": "深夜",
     "lighting": "指挥官私人居室暖调顶灯与办公桌台灯柔和漫射",
-    "camera": "eye-level medium shot, shallow depth of field with warm interior lighting",
+    "camera": "medium shot, slightly low-angle three-quarter view beside the command desk, warm interior glow",
     "mood": "温存深情",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -37,24 +37,33 @@
       "brown_hair",
       "red_eyes",
       "bare_legs",
-      "barefoot"
+      "barefoot",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "commander room",
-      "sitting close",
+      "office interior",
+      "wooden desk",
+      "standing",
       "holding clipboard",
+      "oversized white shirt",
+      "bare legs",
+      "barefoot",
       "blushing slightly",
       "warm table lamp",
-      "office interior",
-      "sofa",
+      "window blinds",
+      "night skyline",
       "soft ambient glow",
       "earnest devoted expression",
-      "military uniform"
+      "three-quarter view",
+      "slightly low angle",
+      "medium shot"
     ],
-    "promptProse": "Standing beside the Commander's mahogany desk in the quiet command quarters late at night, Rapi holds a briefing clipboard wearing only an oversized white dress shirt. Ambient cool city lights filter through window blinds as her dark auburn hair falls gently over her shoulders, her scarlet eyes reflecting a rare tender, warm smile reserved solely for the Commander.",
+    "promptProse": "Seen from a hushed slightly low three-quarter perspective beside the Commander's mahogany desk at night, Rapi stands barefoot wearing only an oversized white dress shirt while holding her briefing clipboard, warm desk lamplight catching her tender, devoted smile.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "A soft desktop lamp warms the commander's office as Rapi delivers her evening report with quiet, devoted affection."
+    "animaCaption": "Framed from a quiet slightly low three-quarter angle beside the mahogany desk late at night, Rapi stands barefoot in an oversized white dress shirt holding a briefing clipboard. Warm desktop lamplight softens her scarlet eyes into a rare, devoted smile against cool blinds-filtered city glow."
   }
 }

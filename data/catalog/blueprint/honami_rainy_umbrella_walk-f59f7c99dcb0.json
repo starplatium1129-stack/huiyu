@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_rainy_umbrella_walk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1885,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "honami_rainy_umbrella_walk",
     "characterId": "ichinose_honami",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "甜蜜依恋",
     "lighting": "雨天柔和漫射的冷调光线与伞下暖色氛围",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter walking view beneath the shared red umbrella",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -31,7 +31,9 @@
       "cowboy shot",
       "looking up",
       "overcast light",
-      "mist"
+      "mist",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "sceneTags": [
       "rain",
@@ -41,15 +43,18 @@
       "walking",
       "gentle_smile",
       "blushing",
-      "romantic"
+      "romantic",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
-    "promptProse": "Honami, in a crimson school blazer with a blue bow and pink hair over her shoulders, carries the red umbrella on the left. The boy on the right has tousled dark-brown hair, a charcoal cardigan over his white shirt and navy trousers. She holds his arm as they walk along the rain-swept campus avenue.",
+    "promptProse": "Captured from a romantic slightly high three-quarter perspective walking along the rain-slicked campus avenue, Honami holds a bright red umbrella in her crimson school blazer while clinging closely to her dark-haired companion's charcoal-cardigan arm and looking up with a gentle, blushing smile.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Honami, in a crimson school blazer with a blue bow and pink hair over her shoulders, carries the red umbrella on the left. The boy on the right has tousled dark-brown hair, a charcoal cardigan over his white shirt and navy trousers. She holds his arm as they walk along the rain-swept campus avenue.",
+    "animaCaption": "Framed from a slightly high three-quarter angle down the misty rain-swept campus avenue, pink-haired Honami in her crimson blazer and blue bow holds a red umbrella while clinging warmly to the arm of a tousled dark-brown-haired boy in a charcoal cardigan. She looks up at him with a tender, blushing smile beneath overcast rainlight.",
     "compositionIntent": "group"
   }
 }

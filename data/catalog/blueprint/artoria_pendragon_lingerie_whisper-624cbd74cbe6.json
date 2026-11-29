@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3212,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_pendragon_lingerie_whisper",
     "characterId": "artoria_pendragon",
@@ -14,7 +14,7 @@
     "location": "迦勒底英灵寝室日式和风庭院侧廊",
     "timeOfDay": "晚间",
     "lighting": "走廊悬挂的竹编暖灯将温润光晕洒在青石台阶与少女身上，背景是夜色沉寂的枯山水庭院",
-    "camera": "庄严端庄的中景侧面，表现出骑士王卸甲归真后的圣洁与宁静",
+    "camera": "regal slightly low three-quarter side veranda angle framing hanging bamboo lantern, rested sword rack, and cobalt silk robe, medium shot",
     "mood": "圣洁高雅、骑士从容、静谧心安的伴侣时光",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "hands_clasped",
       "green_eyes",
       "bamboo_lamp",
-      "knightly_grace"
+      "knightly_grace",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "royal blue silk robe",
@@ -45,11 +49,16 @@
       "gentle smile",
       "lantern",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Artoria Pendragon enjoying unburdened nighttime tranquility along a traditional wooden veranda. She wears an elegant royal-blue and pure-white silk wrap robe cinched neatly with a satin obi. With her iconic ahoge swaying in the courtyard breeze and Excalibur safely resting upon its rack, her luminous emerald eyes meet the viewer with serene, regal tenderness. A hanging woven bamboo lantern sheds a serene amber glow over the veranda steps and her relaxed silhouette against the quiet moonlit dry garden.",
-    "animaCaption": "Artoria Pendragon enjoying unburdened nighttime tranquility along a traditional wooden veranda. She wears an elegant royal-blue and pure-white silk wrap robe cinched neatly with a satin obi. A hanging woven bamboo lantern sheds a serene amber glow over the veranda steps and her relaxed silhouette against the quiet moonlit dry garden.",
+    "promptProse": "Framed from a regal slightly low three-quarter side perspective along a traditional wooden veranda at night, Artoria wears an elegant royal-blue and white silk wrap robe cinched with a satin obi beside her racked sword, emerald eyes serene beneath a hanging bamboo lantern and moonlit dry garden.",
+    "animaCaption": "Framed from a regal slightly low three-quarter side angle along the moonlit wooden veranda with Excalibur resting quietly on its rack, Artoria wears a satin-belted royal-blue and white silk wrap robe bathed in serene amber glow from a woven bamboo lantern.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

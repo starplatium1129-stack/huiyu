@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_mist_form_aftereffect",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2834,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_r18_mist_form_aftereffect",
     "characterId": "eta_shadow",
@@ -17,16 +17,19 @@
     "action": "低头检查错位的半透明史莱姆衣，手持记录板，表情平淡",
     "timeOfDay": "深夜",
     "lighting": "purple glow of the mist formation circle",
-    "camera": "eye level, cowboy shot",
+    "camera": "cowboy shot, slightly low-angle three-quarter view from the glowing runic floor",
     "mood": "平淡荒诞",
     "sceneTags": [
       "laboratory",
       "mist",
       "slime_suit",
       "formation_circle",
-      "experiment"
+      "experiment",
+      "three_quarter_view",
+      "low_angle",
+      "looking_down"
     ],
-    "promptProse": "Following a midnight atomization experiment inside her underground laboratory, Eta stands inside a pulsing purple magic circle holding a clipboard and calmly examining her misaligned, semi-translucent black slime bodysuit, pleated skirt, and gartered black thighhighs. Violet luminescence from the runic floor cuts through the clinging mist around her unbothered expression.",
+    "promptProse": "Framed from a slightly low three-quarter angle looking upward from the luminous purple magic circle in her underground laboratory, Eta holds her clipboard and inspects her misaligned, half-translucent black slime bodysuit, pleated skirt, and gartered black thighhighs with total deadpan calm amidst clinging violet mist.",
     "promptTokens": [
       "standing",
       "holding clipboard",
@@ -39,8 +42,9 @@
       "purple glow",
       "dim lighting",
       "night",
-      "eye level",
-      "cowboy shot"
+      "cowboy shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -59,7 +63,7 @@
       "black thighhighs"
     ],
     "nsfwProse": "Her black slime bodysuit and pleated skirt have reformed half-translucent and misaligned over her torso, paired with slim garter straps and black thighhighs.",
-    "animaCaption": "Standing calmly within a glowing purple runic mist circle holding her research clipboard, she looks down with a flat, sleepy deadpan to inspect her misaligned, half-translucent black slime bodysuit and gartered thighhighs. Faint violet radiance shines right through the misted fabric.",
+    "animaCaption": "Shot from a slightly low three-quarter angle rising from the pulsing purple runic circle, Eta stands holding her clipboard and looks down with a flat, sleepy deadpan at her misaligned, semi-translucent black slime bodysuit and gartered thighhighs. Faint violet glow shines straight through the clinging mist and sheer fabric.",
     "compositionIntent": "single"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_study",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 8,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_r18_study",
     "title": "雷电将军 · 书斋墨夜",
@@ -15,7 +15,7 @@
     "action": "侧倚于书斋软垫，一手支颐，一手翻阅古卷，侧首凝望观众，神情沉静迷人",
     "timeOfDay": "夜晚",
     "lighting": "纸灯暖光与淡紫静电微芒",
-    "camera": "from front, facing viewer, eye level medium shot",
+    "camera": "tranquil slightly high three-quarter desk angle across moonlit scrolls and calligraphy brush catching parted purple silk robe, medium shot",
     "mood": "深夜书案旁的从容与亲昵",
     "sceneTags": [
       "tenshukaku",
@@ -25,14 +25,12 @@
       "paper_lantern",
       "night",
       "purple_robe",
-      "facing_viewer"
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Ei sits by the low wooden desk facing the viewer, her draped purple silk robe parted at the front to reveal her bare shoulders, collarbone, and cleavage; soft moonlight through the blinds mingles with subtle Electro arcs across her peaceful expression.",
+    "promptProse": "Seen from a tranquil slightly high three-quarter perspective across her low wooden study desk at night, Ei rests her chin on one hand beside calligraphy scrolls as her draped purple silk robe slips open to reveal bare shoulders, collarbone, and cleavage under soft moonlight and faint Electro arcs.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
       "purple silk robe",
       "loose robe",
       "off-shoulder",
@@ -42,13 +40,17 @@
       "bare legs",
       "sitting at low writing desk",
       "resting chin on hand",
-      "scroll",
+      "unrolled scroll",
       "calligraphy brush",
       "gentle warm smile",
       "purple lightning aura",
       "shoji screen",
       "moonlight through blinds",
-      "medium shot"
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -64,7 +66,7 @@
     "adultArtistHint": "@anmi",
     "outfitId": "purple_inner_robe",
     "sampleRating": "R15",
-    "animaCaption": "Sitting at the study desk facing the viewer, her loose purple silk robe reveals her bare shoulders, collarbone, and cleavage in soft moonlight.",
+    "animaCaption": "Seen from a tranquil slightly high three-quarter angle across the moonlit study desk, Ei rests her chin in one hand beside scrolls and brush with her loose purple silk robe parted off her bare shoulders to reveal collarbone and cleavage.",
     "coverageTags": [
       "iconic"
     ]

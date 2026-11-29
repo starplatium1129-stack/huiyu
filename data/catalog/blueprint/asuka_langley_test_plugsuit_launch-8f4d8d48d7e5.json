@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_test_plugsuit_launch",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1027,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "双手微护胸口满脸通红，倔强瞪视镜头",
-    "camera": "medium shot, eye level",
+    "camera": "slightly low angle, three-quarter view, medium shot",
     "category": "科幻机甲",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,35 +20,38 @@
     "mood": "羞愤逞强",
     "negativeTokens": [],
     "outfitId": "test_plugsuit_translucent",
-    "promptProse": "She stands with arms crossed over her chest before the diagnostic monitors, blushing while keeping her chin defiantly raised. White maintenance lamps light her face, with blue monitor glow along the suit seams.",
+    "promptProse": "Framed from a sharp slightly low three-quarter angle before glowing diagnostic monitors, Asuka folds her arms defensively across her chest in her translucent orange test plugsuit. Raising her chin in fiery embarrassment, she glares down as cool blue monitor light traces the suit seams.",
     "promptTokens": [
       "laboratory",
+      "translucent test plugsuit",
       "covering chest",
       "crossed arms",
       "blush",
       "pout",
       "monitor",
-      "medium shot",
       "standing",
       "raised chin",
       "angry blush",
       "industrial lighting",
-      "blue glow"
+      "blue glow",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "laboratory",
       "testing_chamber",
       "diagnostic_monitors",
-      "orange_theme",
       "arms_crossed_over_chest",
-      "blushing",
       "angry_blush",
       "pout",
-      "glowing_panels"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "timeOfDay": "白天",
     "title": "惣流·明日香 · 三号机测试服的羞赧",
-    "animaCaption": "Her chin stays raised above her crossed arms, with blue monitor glow along the suit seams."
+    "animaCaption": "Shot from a crisp slightly low three-quarter angle inside a blue-lit NERV testing bay, Asuka crosses her arms tightly over her chest in her translucent orange test plugsuit, lifting her chin with a defiant angry blush."
   }
 }

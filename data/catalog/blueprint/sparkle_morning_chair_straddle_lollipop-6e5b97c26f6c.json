@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_morning_chair_straddle_lollipop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1043,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "sparkle_morning_chair_straddle_lollipop",
     "title": "花火 · 晨间椅背跨坐的棒棒糖挑衅",
@@ -15,28 +15,34 @@
     "action": "反向跨坐在椅背上双腿晃动，下巴支在椅背上含着棒棒糖，眼神俏皮坏笑",
     "timeOfDay": "清晨",
     "lighting": "透过落地窗倾泻进室内的晨曦金色阳光",
-    "camera": "full body, eye level, chair and dangling feet visible",
+    "camera": "slightly low angle, three-quarter view, full body",
     "mood": "活泼挑衅",
     "sceneTags": [
       "hotel_room",
-      "sitting_reverse_on_chair",
       "straddling_chair",
       "oversized_hoodie",
       "bare_legs",
       "lollipop",
-      "eating_lollipop",
-      "playful_smile",
-      "winking"
+      "winking",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "full_body"
     ],
-    "promptProse": "Sparkle sits backwards on a swivel chair, chin on its back, strawberry lollipop at her lips and feet dangling; she watches the viewer in golden morning light.",
+    "promptProse": "Framed from a cheeky slightly low three-quarter angle inside a sunlit hotel room, Sparkle sits backward astride a swivel chair in her oversized street hoodie with bare legs dangling below. Resting her chin on the chair back with a strawberry lollipop at her lips, she winks provocatively in warm morning light.",
     "promptTokens": [
       "sitting backwards",
+      "straddling chair",
       "lollipop",
       "hotel",
-      "full body",
       "chin on chair",
+      "bare legs",
+      "dangling feet",
       "playful smile",
-      "morning light"
+      "winking",
+      "morning light",
+      "slightly low angle",
+      "three-quarter view",
+      "full body"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -46,6 +52,6 @@
       "sweet",
       "teasing"
     ],
-    "animaCaption": "Her chin rests on the swivel-chair back with both feet dangling below it."
+    "animaCaption": "Shot from a playful slightly low three-quarter full-body angle in a golden morning hotel room, Sparkle straddles a swivel chair backward in an oversized hoodie with bare dangling legs, propping her chin on the backrest with a strawberry lollipop and a teasing wink."
   }
 }

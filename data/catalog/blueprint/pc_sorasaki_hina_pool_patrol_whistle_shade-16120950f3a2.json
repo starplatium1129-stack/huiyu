@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_pool_patrol_whistle_shade",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19074,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "pc_sorasaki_hina_pool_patrol_whistle_shade",
     "characterId": "sorasaki_hina",
@@ -15,7 +15,7 @@
     "action": "立于遮阳棚边手持冰水巡视泳池，转头露出浅淡温柔笑意",
     "timeOfDay": "晴朗午后",
     "lighting": "棚下清爽阴影与背后湛蓝泳池耀眼日光形成鲜明层次",
-    "camera": "平视中景，白纱开衫随夏日微风轻扬",
+    "camera": "slightly low three-quarter angle beneath white poolside canopy, sparkling lanes behind, medium shot",
     "mood": "尽责、清爽、劳逸结合的难得温和",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "gentle_smile",
       "summer",
       "standing",
-      "outdoors"
+      "outdoors",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field",
+      "bokeh"
     ],
     "promptTokens": [
       "outdoor swimming pool",
@@ -42,10 +46,14 @@
       "sparkling pool background",
       "summer afternoon",
       "medium shot",
-      "outdoors"
+      "outdoors",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field",
+      "bokeh"
     ],
-    "promptProse": "Standing under the cool edge of a white poolside canopy while summer breeze ripples her sheer white knit cardigan, Hina holds a chilled bottle of water and watches over the quiet swimming lanes. Seeing everything in order, her brow relaxes into a gentle greeting smile.",
-    "animaCaption": "Under the poolside shade canopy, she holds a chilled water bottle as breeze lifts her sheer white cardigan.",
+    "promptProse": "Shot from a slightly low three-quarter angle beneath the cool edge of a white poolside shade canopy, Hina holds a chilled water bottle while summer wind lifts her sheer knit cardigan, her guarded brow softening into a calm greeting smile against sparkling swimming lanes.",
+    "animaCaption": "Shot from a slightly low three-quarter angle under the poolside canopy edge, she holds a chilled water bottle as summer wind ripples her sheer white cardigan.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

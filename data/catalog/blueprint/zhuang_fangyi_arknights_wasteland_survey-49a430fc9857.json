@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_wasteland_survey",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 747,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_wasteland_survey",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "认真记住你喜好的温柔",
     "lighting": "市场遮棚下柔和日光",
     "timeOfDay": "上午",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter market-awning view in crisp daylight",
     "outfitId": "wasteland_traveler",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -27,7 +27,9 @@
       "looking_at_viewer",
       "light_smile",
       "standing",
-      "cowboy_shot"
+      "cowboy_shot",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "apples",
@@ -37,15 +39,18 @@
       "daylight",
       "holding apples",
       "holding bag",
-      "offering choice"
+      "offering choice",
+      "cowboy shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
-    "promptProse": "Zhuang Fangyi raises two differently colored apples on one palm for the viewer to choose, her shopping bag in the other hand.",
+    "promptProse": "Viewed from a natural slightly low three-quarter perspective beneath a sunlit market awning, Zhuang Fangyi holds out a red and a green apple on one palm to ask the viewer's preference while holding her shopping bag in clear daylight.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Two differently colored apples rest on one palm while her other hand holds the bag."
+    "animaCaption": "Captured from a lively slightly low three-quarter angle beneath the shaded street-market awning, Zhuang Fangyi lifts two differently colored apples on one open palm for the viewer to pick while carrying a shopping bag in her other hand. Clear daylight catches her bright, thoughtful smile."
   }
 }

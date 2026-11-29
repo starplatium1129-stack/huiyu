@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_dispatch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2391,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_dispatch",
     "characterId": "yarai_miu",
@@ -16,25 +16,41 @@
     "action": "值班电话响起时，美羽把记录本翻到空白页，一边接听一边准备记下地点",
     "timeOfDay": "night",
     "lighting": "海上特区警备值班室暖黄台灯与监控屏幕幽蓝微光",
-    "camera": "medium shot",
+    "camera": "crisp over-the-shoulder three-quarter dispatch-console angle past glowing status screens as she adjusts headset mic, medium close-up",
     "mood": "认真",
-    "promptProse": "Seated in front of a multi-monitor console in the security station, Miu adjusts her headset microphone while scanning status reports on the screens. Clean indoor lighting illuminates her desk, control panels, and attentive expression.",
+    "promptProse": "Shot from a crisp over-the-shoulder three-quarter perspective beside her multi-monitor security console, Miu adjusts her headset microphone while scanning live status reports with alert, poised focus under clean station lighting.",
     "promptTokens": [
+      "security dispatch station",
+      "multi-monitor console",
       "sitting",
-      "control room",
-      "computer monitors",
-      "hand to headset",
-      "desk",
-      "indoor lighting",
-      "alert expression",
-      "medium close-up"
+      "adjusting headset microphone",
+      "scanning glowing status reports",
+      "control panels and desk notes",
+      "clean indoor lighting",
+      "alert composed expression",
+      "over-the-shoulder",
+      "three-quarter view",
+      "medium close-up",
+      "depth of field"
     ],
-    "animaCaption": "A cozy desk lamp and glowing monitors light up the dispatch room as Miu holds the phone with a tender, flushed expression.",
+    "animaCaption": "Shot from a crisp over-the-shoulder three-quarter angle past glowing dispatch monitors, Miu raises one hand to her headset microphone while scanning status reports with composed alertness.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "security_station",
+      "control_room",
+      "computer_monitors",
+      "headset",
+      "alert_expression",
+      "desk_lamp",
+      "indoor_lighting",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

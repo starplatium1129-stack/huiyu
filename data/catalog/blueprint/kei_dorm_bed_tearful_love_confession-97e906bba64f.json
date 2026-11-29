@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_dorm_bed_tearful_love_confession",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2241,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "kei_dorm_bed_tearful_love_confession",
     "characterId": "karuizawa_kei",
@@ -17,25 +17,30 @@
     "action": "坐在床榻中央，穿着高度育成高中的标准制服，红色的修身西装外套前襟完全解开",
     "timeOfDay": "night",
     "lighting": "warm gentle bedside lamp illuminating bed and soft shadows",
-    "camera": "medium shot, eye level",
+    "camera": "tender high-angle three-quarter bedside view looking down as she hugs knees and looks up tearfully, medium shot",
     "mood": "温存与动情",
-    "promptProse": "Inside her quiet dormitory bedroom illuminated by a warm yellow bedside lamp, Kei sits hugging her knees on the neat bedsheet with tears of heartfelt relief shining in her eyes and a tender, flushed smile.",
+    "promptProse": "Seen from a tender high-angle three-quarter perspective beside her quiet dorm bed, Kei sits hugging her knees under the warm yellow bedside lamp, looking up with glistening tears of relief and a flushed smile in her unbuttoned red school blazer and white pleated skirt.",
     "promptTokens": [
-      "sitting",
-      "on bed",
+      "1girl",
+      "solo",
+      "adult",
+      "sitting on bed",
       "hugging knees",
-      "teary eyes",
+      "teary eyes of relief",
       "heavy blush",
-      "gentle smile",
-      "looking at viewer",
-      "bedroom",
-      "bedside lamp",
-      "warm lighting",
+      "tender smile",
+      "dorm bedroom",
+      "warm yellow bedside lamp",
       "night",
-      "medium shot"
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated at the center of her single dorm bed hugging her knees to her chest under the warm bedside lamp, she looks up with glistening tears of relief and a deep blush in her unbuttoned red school blazer, loosened white collar, white pleated skirt, and black thigh-highs.",
+    "animaCaption": "Seen from a tender high-angle three-quarter view beside her lamplit dorm bed, she hugs her knees looking up with glistening tears of relief and a deep blush in her unbuttoned red blazer and black thigh-highs.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +57,19 @@
       "pleated skirt",
       "black thighhighs"
     ],
-    "nsfwProse": "Her tailored red school blazer hangs completely unbuttoned over a relaxed open-collar white shirt showing her bare collarbone, paired with a short white pleated skirt and black thigh-high stockings."
+    "nsfwProse": "Her tailored red school blazer hangs completely unbuttoned over a relaxed open-collar white shirt showing her bare collarbone, paired with a short white pleated skirt and black thigh-high stockings.",
+    "sceneTags": [
+      "dorm_bedroom",
+      "on_bed",
+      "hugging_knees",
+      "teary_eyes",
+      "heavy_blush",
+      "gentle_smile",
+      "bedside_lamp",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "three_quarter_view"
+    ]
   }
 }

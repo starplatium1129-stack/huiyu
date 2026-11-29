@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_r18_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 7,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_r18_bath",
     "title": "雷电将军 · 天守阁汤殿",
@@ -15,7 +15,7 @@
     "action": "优雅侧倚在天守阁深色石砌汤池池沿，单臂搭在石沿上，微扬下颌任温热水汽熏蒸白皙肩颈与精致锁骨，暗紫眼眸在水光中流转",
     "timeOfDay": "夜晚",
     "lighting": "warm steam and soft violet lantern glow",
-    "camera": "cowboy shot, eye level, elegant reclining against stone bath rim, glistening bare shoulders and chest visible",
+    "camera": "steamy slightly high three-quarter stone-bath angle looking down over glistening bare shoulders, violet ripples, and lantern mist, cowboy shot",
     "mood": "冷艳与氤氲水汽",
     "sceneTags": [
       "japanese_bath",
@@ -24,9 +24,13 @@
       "lantern",
       "violet_glow",
       "night",
-      "intimate"
+      "intimate",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Raiden Ei reclines gracefully against the polished stone rim of the tenshukaku bath, her glistening bare shoulders, slender neck, and elegant collarbone raised above the warm violet-tinted water. One arm rests casually along the stone edge as drifting steam and soft purple lantern lanterns shimmer across the ripples.",
+    "promptProse": "Captured from a steamy slightly high three-quarter perspective above the polished stone rim of the Tenshukaku bath, nude Raiden Ei reclines with one arm along the edge as soft violet lantern light and drifting mist shimmer across her glistening bare shoulders, collarbone, and ripples.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -46,7 +50,11 @@
       "violet lighting",
       "lantern",
       "night",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -60,6 +68,6 @@
     "adultArtistHint": "@tiv",
     "outfitId": "bath_unclothed",
     "sampleRating": "R15",
-    "animaCaption": "Ei reclines against the stone bath edge with one arm resting along the rim, her gleaming bare shoulders and collarbone radiant in the soft violet steam."
+    "animaCaption": "Captured from a steamy slightly high three-quarter angle over the moonlit Tenshukaku stone bath, nude Ei reclines against the polished rim with one arm draped along the edge as violet lantern steam glows over her wet bare shoulders and chest."
   }
 }

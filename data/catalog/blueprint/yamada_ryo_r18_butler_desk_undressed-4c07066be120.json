@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_butler_desk_undressed",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1842,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_r18_butler_desk_undressed",
     "characterId": "yamada_ryo",
@@ -21,7 +21,7 @@
     "timeOfDay": "黄昏",
     "mood": "不羁诱惑",
     "lighting": "斜照在讲台上的金红落日余晖",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "low dutch angle looking up at classroom podium, three-quarter cowboy shot",
     "promptTokens": [
       "adult",
       "butler suit",
@@ -35,7 +35,12 @@
       "mole under eye",
       "sunset",
       "cowboy shot",
-      "smirk"
+      "smirk",
+      "from below",
+      "low angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "empty_classroom",
@@ -47,14 +52,19 @@
       "pants_down",
       "spread_legs",
       "mole_under_eye",
-      "smug_smile"
+      "smug_smile",
+      "from_below",
+      "low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Lounging across the wooden classroom podium with her formal butler shirt unbuttoned to reveal modest bare breasts and trousers shoved down her thighs, she gazes outward with a lazy, teasing smirk in the red sunset.",
+    "promptProse": "Shot from a bold low dutch angle looking up toward the wooden classroom podium in red sunset light, she lounges with her butler shirt unbuttoned over bare breasts and trousers pulled down her thighs, gazing down with a lazy, teasing smirk.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lounges on the wooden podium with her trousers resting at her thighs."
+    "animaCaption": "Shot from a bold low tilted three-quarter angle below the classroom podium, she lounges with her butler shirt unbuttoned and trousers resting at her thighs."
   }
 }

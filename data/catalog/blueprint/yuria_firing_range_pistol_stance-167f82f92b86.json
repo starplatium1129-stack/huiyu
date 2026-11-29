@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_firing_range_pistol_stance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1203,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "yuria_firing_range_pistol_stance",
     "title": "春寺由梨亚 · 初冬街角的红羊毛围巾与热可可分享",
@@ -19,7 +19,7 @@
     "action": "摘掉眼镜穿米色大衣与红围巾，双手递出热可可纸杯呵出白气，温柔宠溺注视",
     "timeOfDay": "下午",
     "lighting": "初冬午后金黄暖阳与橱窗暖色装饰彩灯交织的节日浪漫氛围",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly low-angle three-quarter winter-street view at golden afternoon",
     "mood": "温暖浪漫",
     "sceneTags": [
       "city_street",
@@ -33,9 +33,11 @@
       "steam_from_mouth",
       "glasses_removed",
       "bare_face",
-      "gentle_smile"
+      "gentle_smile",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "She offers the steaming cocoa toward the offscreen Yuuji in both hands, a small breath cloud above her scarf as warm afternoon sunlight mingles with shop-window light across the winter street.",
+    "promptProse": "Viewed from an affectionate slightly low three-quarter perspective along an early-winter street, Yuria offers a steaming cup of hot chocolate in both hands without her glasses, a tiny breath cloud drifting above her red scarf under warm afternoon sun and shopfront glow.",
     "promptTokens": [
       "hot chocolate",
       "paper cup",
@@ -48,7 +50,9 @@
       "visible breath",
       "gentle smile",
       "sunlight",
-      "shop light"
+      "shop light",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [
       "glasses worn",
@@ -58,6 +62,6 @@
     "compositionIntent": "single",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands offer the steaming cocoa while her breath forms a small cloud above the scarf."
+    "animaCaption": "Captured from a warm slightly low three-quarter angle on a crisp early-winter street corner, Yuria stands bare-faced without glasses in a beige wool coat and red scarf offering a steaming paper cup of hot cocoa with both hands. A faint puff of white breath curls above her scarf where afternoon sunlight meets warm shop windows."
   }
 }

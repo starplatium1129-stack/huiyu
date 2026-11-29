@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_rain_stop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2413,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_rain_stop",
     "characterId": "shiiba_tsumugi",
@@ -16,26 +16,43 @@
     "action": "她伸手试了试雨势，确认伞面撑开后才准备出发",
     "timeOfDay": "rainy afternoon",
     "lighting": "overcast daylight",
-    "camera": "cowboy shot",
+    "camera": "slightly low three-quarter street angle beneath striped awning as she lifts yellow umbrella to check easing rain, cowboy shot",
     "mood": "从容",
-    "promptProse": "Stepping out from beneath a striped shop awning, Tsumugi holds a yellow umbrella and tilts her head upward with a gentle smile as the rain subsides. Daylight reflects off street puddles and colorful floral displays outside the storefront.",
+    "promptProse": "Shot from a fresh slightly low three-quarter angle stepping out beneath a striped storefront awning, Tsumugi raises her bright yellow umbrella and tilts her head upward with a gentle smile while soft overcast daylight shimmers in street puddles.",
     "promptTokens": [
-      "standing under awning",
-      "holding yellow umbrella",
-      "looking up",
-      "rain stopping",
-      "puddles on pavement",
-      "storefront",
-      "daylight",
+      "stepping out under striped storefront awning",
+      "holding bright yellow umbrella",
+      "tilting head upward",
+      "checking easing rain",
+      "rain puddles on wet pavement",
+      "colorful floral shop displays",
+      "soft overcast daylight",
       "gentle smile",
-      "medium shot"
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "looking up",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Stepping out from under the striped storefront awning, she raises a bright yellow umbrella and tilts her face upward with a gentle smile to check the easing rain. Soft overcast daylight reflects in puddles across the wet pavement.",
+    "animaCaption": "Shot from a fresh slightly low three-quarter angle under the striped shop awning, she lifts a bright yellow umbrella and tilts her face skyward with a gentle smile as rain eases.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "storefront_awning",
+      "yellow_umbrella",
+      "looking_up",
+      "rain_stopping",
+      "puddles",
+      "overcast_daylight",
+      "gentle_smile",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view"
+    ]
   }
 }

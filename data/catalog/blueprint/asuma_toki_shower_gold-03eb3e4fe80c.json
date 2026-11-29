@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_shower_gold",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 879,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "一脚放在石凳上，一手抬起湿发，另一手沿身前水流冲洗。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "full body, eye level",
+    "camera": "three-quarter side full-body angle through misty industrial shower spray, slightly low perspective",
     "category": "成人私密",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -29,7 +29,7 @@
       "pussy"
     ],
     "outfitId": "nude_state",
-    "promptProse": "She rests one foot on the stone bench and lifts her wet hair with one hand; the other follows the shower stream between her thighs. Cool industrial light reflects from the metal surfaces through the spray mist.",
+    "promptProse": "Viewed from a slightly low three-quarter side angle inside the misty maintenance shower bay, Toki rests one foot on the stone bench lifting her damp blonde hair with one hand while her other traces the stream between her thighs under cool metallic reflections.",
     "promptTokens": [
       "shower",
       "nude",
@@ -40,7 +40,11 @@
       "steam",
       "stone bench",
       "cool lighting",
-      "full body"
+      "full body",
+      "from side",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -51,10 +55,14 @@
       "headphones",
       "mecha",
       "water",
-      "evening"
+      "evening",
+      "from_side",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "黄昏",
     "title": "飞鸟马时 · 任务归来的装甲清洗",
-    "animaCaption": "One foot rests on the bench as one hand lifts her wet hair."
+    "animaCaption": "Viewed from a slightly low three-quarter side angle through misty shower spray, she rests one foot on the stone bench lifting her wet hair while her other hand follows the warm stream."
   }
 }

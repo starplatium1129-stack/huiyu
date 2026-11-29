@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_dessert_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 446,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_dessert_cafe",
     "title": "爱蜜莉雅 · 甜品店",
@@ -15,7 +15,7 @@
     "action": "好奇地盯着圣代",
     "timeOfDay": "午后",
     "lighting": "明亮暖光",
-    "camera": "medium shot",
+    "camera": "sweet first-person slightly high cafe-table angle framing towering fruit parfait glass and poised spoon in warm afternoon light, medium shot",
     "mood": "天真雀跃",
     "sceneTags": [
       "dessert_cafe",
@@ -23,9 +23,13 @@
       "glass_case",
       "afternoon",
       "bright",
-      "indoor"
+      "indoor",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "She holds the spoon ready beside the towering fruit parfait, studying it with a pleased smile. Warm cafe light catches the fruit and the rim of the glass.",
+    "promptProse": "Seen from a sweet first-person slightly elevated three-quarter perspective across the afternoon dessert-cafe table, Emilia holds a spoon ready beside a tall fruit parfait smiling with bright innocent curiosity.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -38,7 +42,11 @@
       "medium shot",
       "holding spoon",
       "fruit parfait",
-      "warm light"
+      "warm light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She studies the tall parfait with her spoon held ready."
+    "animaCaption": "Seen from a sweet first-person slightly elevated angle across the warm cafe table, Emilia holds her spoon poised beside a towering fruit parfait studying it with delighted curiosity."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_hot_spring_wet",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 766,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_hot_spring_wet",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "娇羞动人",
     "lighting": "温泉水汽中透射的柔和晨光与石壁灯",
     "timeOfDay": "早晨",
-    "camera": "medium shot, seated on edge, wet skin",
+    "camera": "medium shot, slightly high-angle three-quarter view along the steaming morning hot-spring rim",
     "outfitId": "spring_bath_wrap",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,7 +25,9 @@
       "wet",
       "steam",
       "bare_shoulders",
-      "water_drop"
+      "water_drop",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "wet white towel",
@@ -42,9 +44,12 @@
       "shy",
       "wet linen",
       "morning light",
-      "wall lamps"
+      "wall lamps",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Zhuang Fangyi sits on the smooth stone rim with her lower legs in the water, glancing shyly aside as the soaked linen clings to her body. Morning light through the steam meets the lamps on the stone wall.",
+    "promptProse": "Seen from a gentle slightly high three-quarter perspective along the smooth stone rim of the morning hot spring, Zhuang Fangyi dips her lower legs into steaming water while soaked, clinging white linen outlines her wet shoulders as she glances shyly aside in mist-filtered morning light.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -54,6 +59,6 @@
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her lower legs rest in the water below the smooth stone rim."
+    "animaCaption": "Framed from a tranquil slightly high three-quarter angle beside the smooth stone hot-spring rim, Zhuang Fangyi sits with her lower legs submerged in steaming water as soaked white linen clings semi-translucent across her wet skin and bare shoulders. Morning sunbeams filter through vapor and warm stone wall lamps as she glances shyly aside with a soft blush."
   }
 }

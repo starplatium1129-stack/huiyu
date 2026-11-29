@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_morning_dining_double_burger_cheeks",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 221,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_morning_dining_double_burger_cheeks",
     "title": "黑呆 · 晨间餐桌的双层汉堡鼓腮帮",
@@ -15,7 +15,7 @@
     "action": "穿宽松卫衣坐在餐桌前，双手捧汉堡，刚咬一口后停住并看向端来的薯条",
     "timeOfDay": "清晨",
     "lighting": "柔和温暖的室内晨曦洒在白皙脸颊上",
-    "camera": "cowboy shot, eye level",
+    "camera": "playful first-person slightly high across-table angle looking down at burger held in both hands, puffed cheeks, and incoming fries plate, cowboy shot",
     "mood": "极品反差萌",
     "sceneTags": [
       "breakfast_table",
@@ -27,9 +27,11 @@
       "french_fries",
       "oversized_sweatshirt",
       "morning_light",
-      "medium_shot"
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "With the burger held in both hands, she pauses mid-bite at the morning-lit table as the offscreen viewer slides a plate of fries toward her.",
+    "promptProse": "Seen from a playful first-person slightly high perspective across the bright breakfast table, Saber Alter grips a double cheeseburger with both hands pausing mid-bite with puffed cheeks as the offscreen viewer slides a plate of golden fries toward her.",
     "promptTokens": [
       "cheeseburger",
       "puffed cheeks",
@@ -37,7 +39,11 @@
       "cowboy shot",
       "sitting",
       "both hands",
-      "morning light"
+      "morning light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +53,6 @@
       "sweet",
       "burger"
     ],
-    "animaCaption": "She pauses mid-bite as the offscreen viewer slides a plate of fries toward her."
+    "animaCaption": "Seen from a playful first-person slightly high angle across the sunlit morning table, Saber Alter pauses mid-bite with puffed cheeks cradling a double cheeseburger in both hands as a plate of fries slides in."
   }
 }

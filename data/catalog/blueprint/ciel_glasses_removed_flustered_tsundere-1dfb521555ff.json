@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_glasses_removed_flustered_tsundere",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1332,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "摘下的眼镜放在桌上，双手抓住视角衣袖，抬眼露出惊讶而害羞的浅笑。",
-    "camera": "close-up, eye level",
+    "camera": "close-up, high-angle first-person POV looking down at her upturned face",
     "category": "反差娇羞",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -24,7 +24,7 @@
       "glasses worn"
     ],
     "outfitId": "misaki_school_uniform",
-    "promptProse": "She lightly grips the viewer's offered sleeve with both hands and looks up with a surprised, shy smile. Only the sleeve enters the foreground; her folded glasses rest on the desk behind her in sunset light.",
+    "promptProse": "Framed from a close high-angle first-person POV inside the sunset-drenched clubroom, Ciel lightly catches the viewer's foreground sleeve with both hands and looks up with wide, surprised eyes and a shy smile. Only the sleeve enters the foreground while her folded glasses rest on the desk behind her.",
     "promptTokens": [
       "clubroom",
       "holding sleeve",
@@ -37,7 +37,9 @@
       "looking up",
       "surprised",
       "small smile",
-      "sunset"
+      "sunset",
+      "high angle",
+      "from above"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -52,11 +54,14 @@
       "small_smile",
       "blush",
       "sunset_light",
-      "medium_shot"
+      "close_up",
+      "high_angle",
+      "from_above",
+      "pov"
     ],
     "timeOfDay": "sunset",
     "title": "希耶尔 · 摘下眼镜的慌乱娇羞",
     "compositionIntent": "single",
-    "animaCaption": "Only the viewer's sleeve enters the foreground; her folded glasses rest behind her."
+    "animaCaption": "Seen from an intimate high-angle first-person POV in the sunset-lit clubroom, Ciel lightly grips the viewer's foreground sleeve with both hands and looks up unguarded without her glasses. Her folded spectacles rest on the desk behind her as a surprised blush and shy smile cross her face."
   }
 }

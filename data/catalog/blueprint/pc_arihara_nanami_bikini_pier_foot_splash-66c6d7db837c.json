@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_bikini_pier_foot_splash",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19021,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_arihara_nanami_bikini_pier_foot_splash",
     "characterId": "arihara_nanami",
@@ -15,7 +15,7 @@
     "action": "坐在石阶上晃动双脚激起水花，偏头俏皮微笑",
     "timeOfDay": "清爽上午",
     "lighting": "清亮海面反光与微风拂面的通透自然光",
-    "camera": "斜侧全身，收进石阶、溅起的水花与远帆",
+    "camera": "dynamic slightly high three-quarter side full-body angle down stone seawall steps capturing arcing sea splash",
     "mood": "轻快、清爽、自在舒展",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "ocean",
       "playful_smile",
       "summer",
-      "full_body"
+      "full_body",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "stone seawall steps",
@@ -42,10 +46,14 @@
       "playful smile",
       "morning sunlight",
       "full body",
-      "outdoors"
+      "outdoors",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Seated on the sun-warmed stone steps leading down to clear shallow seawater, Nanami kicks her bare feet playfully to send bright droplets arcing across the surface. Her woven straw hat rests on the step beside her while crisp morning sunlight sparkles over the bay.",
-    "animaCaption": "Seated on the seawall steps with her straw hat nearby, she kicks bright splashes across the shallow water.",
+    "promptProse": "Viewed from a crisp slightly high three-quarter side full-body angle along sun-warmed stone seawall steps descending into clear shallows, Nanami kicks her bare feet playfully to arc sparkling water droplets into the morning sun with her straw hat resting nearby.",
+    "animaCaption": "Viewed from a crisp slightly high three-quarter side full-body angle down the stone seawall steps, she sits barefoot beside her straw hat kicking bright droplets across clear morning shallows.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

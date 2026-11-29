@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_no_camera",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2499,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_no_camera",
     "characterId": "mitsukasa_ayase",
@@ -16,27 +16,43 @@
     "action": "靠着沙发长长舒气，伸手拉对方到身边",
     "timeOfDay": "evening",
     "lighting": "warm lamplight",
-    "camera": "medium shot",
+    "camera": "intimate first-person slightly high three-quarter sofa angle as she reaches warmly toward viewer, medium shot",
     "mood": "放松",
-    "promptProse": "Inside the comfort of their home, Ayase sits relaxed on the plush living room sofa, having set aside a stack of heavy work papers. She gently reaches out her hand toward her partner with an endearing, tired smile, while the warm, inviting light from a nearby table lamp casts gentle shadows and a cozy, homey glow across the room's soft textures.",
+    "promptProse": "Seen from an intimate first-person slightly elevated angle beside their plush living room sofa, Ayase sets aside a stack of work papers and reaches her hand warmly toward her partner with an unguarded tired smile in soft table-lamp glow.",
     "promptTokens": [
-      "living room",
+      "cozy living room",
       "plush sofa",
-      "sitting",
-      "reaching toward partner",
-      "work papers",
-      "table lamp",
-      "cozy lamplight",
+      "sitting relaxed",
+      "reaching hand toward viewer",
+      "set-aside stack of work papers",
+      "warm table lamp glow",
       "endearing tired smile",
-      "homey atmosphere",
-      "medium shot"
+      "soft shadows",
+      "intimate home atmosphere",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Her partner is just outside the frame.",
+    "animaCaption": "Seen from an intimate first-person slightly elevated angle beside the lamplit sofa, she sets aside her work papers and reaches gently toward you with an endearing tired smile.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "living_room",
+      "sofa",
+      "reaching_out",
+      "work_papers",
+      "table_lamp",
+      "tired_smile",
+      "cozy_home",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view"
+    ]
   }
 }

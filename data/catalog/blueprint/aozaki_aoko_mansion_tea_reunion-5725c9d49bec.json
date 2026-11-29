@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_mansion_tea_reunion",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1982,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "aozaki_aoko_mansion_tea_reunion",
     "characterId": "aozaki_aoko",
@@ -17,27 +17,40 @@
     "action": "双手端着冒热气的红茶瓷杯，嘴角浮现出一抹久别重逢的温柔",
     "timeOfDay": "day",
     "lighting": "golden afternoon rays streaming through arched window",
-    "camera": "medium_shot",
+    "camera": "medium shot, side-angled three-quarter parlor view beside the tall sunlit window",
     "mood": "幽微与治愈",
-    "promptProse": "Inside the sunlit Victorian parlor of Kuonji mansion, Aozaki Aoko sits back on an antique armchair, holding an ornate teacup with a gentle, relaxed expression.",
+    "promptProse": "Captured from a side-angled three-quarter perspective in the sunlit Victorian parlor of Kuonji mansion, Aozaki Aoko sits back with crossed legs in a plush antique armchair, holding a steaming ornate teacup with a calm, gently nostalgic smile.",
     "promptTokens": [
       "mansion",
-      "living_room",
+      "living room",
       "armchair",
       "sitting",
-      "crossed_legs",
+      "crossed legs",
       "teacup",
       "steam",
-      "gentle_smile",
-      "looking_at_viewer",
+      "gentle smile",
+      "looking at viewer",
       "sunlight",
-      "window_light",
-      "medium_shot"
+      "window light",
+      "three-quarter view",
+      "side angle",
+      "medium shot"
     ],
-    "animaCaption": "Relaxing in the plush armchair with a steaming teacup, she smiles softly in the window sunlight.",
+    "animaCaption": "Framed from a side-angled three-quarter perspective inside the Victorian parlor of Kuonji mansion, Aoko lounges with crossed legs in an antique armchair holding a steaming teacup. Bright afternoon window light softens her relaxed, welcoming smile.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "mansion",
+      "living_room",
+      "armchair",
+      "crossed_legs",
+      "teacup",
+      "steam",
+      "window_light",
+      "three_quarter_view",
+      "side_angle"
+    ]
   }
 }

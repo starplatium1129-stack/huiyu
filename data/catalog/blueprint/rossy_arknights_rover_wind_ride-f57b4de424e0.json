@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_rover_wind_ride",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 760,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_rover_wind_ride",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "明亮自然的亲近",
     "lighting": "河面反射的金色夕光",
     "timeOfDay": "日落",
-    "camera": "full body, eye level",
+    "camera": "glowing slightly low three-quarter full-body riverside promenade angle as she turns back reaching out a hand in golden hour",
     "outfitId": "cream_ribbon_date",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,11 @@
       "looking_at_viewer",
       "outstretched_hand",
       "smile",
-      "full_body"
+      "full_body",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "reaching out",
@@ -38,13 +42,18 @@
       "turning",
       "reaching back",
       "golden hour",
-      "river reflections"
+      "river reflections",
+      "slightly low angle",
+      "looking back",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Rossi turns on the riverside path, one empty hand reaching back toward the viewer; golden-hour light reflected from the river edges her skirt and curved tail.",
+    "promptProse": "Framed from a glowing slightly low three-quarter full-body perspective along the golden-hour riverside promenade, Rossi turns mid-stride extending her empty hand back toward the viewer as warm water light catches her skirt and tail.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her empty hand reaches back toward the viewer on the riverside path."
+    "animaCaption": "Framed from a glowing slightly low three-quarter full-body angle along the sunset riverside path, Rossi turns back reaching an open hand toward you as river reflections rim her skirt and curved tail."
   }
 }

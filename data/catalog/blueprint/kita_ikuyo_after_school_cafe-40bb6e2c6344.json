@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_after_school_cafe",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1825,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_after_school_cafe",
     "characterId": "kita_ikuyo",
@@ -17,7 +17,7 @@
     "timeOfDay": "傍晚",
     "mood": "甜美活泼",
     "lighting": "百叶窗透入的金色黄昏夕阳与室内柔光",
-    "camera": "cowboy shot, eye level",
+    "camera": "playful high-angle tilted smartphone-selfie three-quarter perspective across sunset cafe table and strawberry parfait, cowboy shot",
     "promptTokens": [
       "sitting at table",
       "peace sign",
@@ -28,7 +28,12 @@
       "cowboy shot",
       "wink",
       "blinds shadows",
-      "strawberry parfait"
+      "strawberry parfait",
+      "from above",
+      "high angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "cafe",
@@ -39,14 +44,19 @@
       "smartphone",
       "winking",
       "sunlight",
-      "golden_hour"
+      "golden_hour",
+      "from_above",
+      "high_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Seated beside the cafe window in warm sunset light filtering through wooden blinds, she holds her smartphone in her right hand and makes a peace sign beside her cheek with her left while winking at the phone. A large strawberry parfait rests on the wooden table.",
+    "promptProse": "Shot from a playful high-angle, gently tilted selfie perspective beside the sunset-striped cafe window, Kita holds her smartphone in her right hand and flashes a peace sign beside her winking cheek next to a tall strawberry parfait.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her right hand holds the phone; her left makes a peace sign beside her cheek."
+    "animaCaption": "Shot from a playful high-angle tilted selfie three-quarter view across the sunset cafe table, Kita holds her phone in one hand and flashes a winking peace sign by her cheek beside a tall strawberry parfait."
   }
 }

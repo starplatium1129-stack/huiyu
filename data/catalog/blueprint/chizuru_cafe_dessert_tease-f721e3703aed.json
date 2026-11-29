@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_cafe_dessert_tease",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1880,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_cafe_dessert_tease",
     "characterId": "mizuhara_chizuru",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "甜美俏皮",
     "lighting": "窗外洒下的柔美暖色白昼日光",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, angled across-table three-quarter perspective, slightly low angle",
     "promptTokens": [
       "cafe",
       "table",
@@ -30,7 +30,10 @@
       "medium shot",
       "sitting",
       "cake on fork",
-      "laughing"
+      "laughing",
+      "three-quarter view",
+      "slightly low angle",
+      "angled perspective"
     ],
     "sceneTags": [
       "cafe",
@@ -40,14 +43,17 @@
       "feeding",
       "winking",
       "playful",
-      "cheerful"
+      "cheerful",
+      "three_quarter_view",
+      "low_angle",
+      "angled_composition"
     ],
-    "promptProse": "Seated across the cafe table, she holds a silver fork bearing a piece of fresh strawberry cake, teasing with a playful wink and a bright, charming laugh.",
+    "promptProse": "Seen from a slightly low angled three-quarter perspective across the cafe table, Chizuru leans playfully forward holding out a silver fork topped with fresh strawberry tart, teasing the viewer with a lively wink and cheerful laugh in warm afternoon light.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The fork holds a piece of strawberry cake across the table."
+    "animaCaption": "Captured from a slightly low angled three-quarter perspective across the sunlit cafe table, Chizuru leans forward extending a silver fork with a piece of strawberry tart. She winks playfully with a bright, teasing laugh in warm afternoon light."
   }
 }

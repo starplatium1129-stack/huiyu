@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3289,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "viviana_arknights_swimsuit_allure",
     "characterId": "viviana_arknights",
@@ -14,7 +14,7 @@
     "location": "暮色降临后点起防风蜡烛的私享沙滩餐台旁",
     "timeOfDay": "傍晚",
     "lighting": "玻璃防风灯内的暖黄烛光为主光源，背景是深邃暗蓝夜海",
-    "camera": "medium close-up, eye level",
+    "camera": "medium close-up, slightly low-angle three-quarter candlelight view across the twilight beach table",
     "mood": "圣洁高雅、温柔诗意、骑士风度",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,9 @@
       "holding_candle_lamp",
       "gentle_golden_eyes",
       "dusk_ocean",
-      "poetic_elegance"
+      "poetic_elegance",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "sitting",
@@ -49,11 +51,13 @@
       "dusk",
       "twilight",
       "candlelight",
-      "medium close-up"
+      "medium close-up",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
-    "promptProse": "On a quiet twilight shore where dusk blue meets the dark tide, Viviana sits beside a white linen beach table gently shielding a glass candle lantern whose warm amber flame lights her serene, poetic expression.",
-    "animaCaption": "Seated beside a white linen-draped beach table at twilight with both hands sheltering a flickering glass hurricane lantern, she gazes warmly across the amber flame wearing a pearl-white silk swim corset layered with flowing sheer gold chiffon.",
+    "promptProse": "Captured from an elegant slightly low three-quarter perspective across a linen-draped twilight beach table, Viviana shields a glowing glass candle lantern with both hands in her pearl-white swim corset and flowing sheer gold chiffon as amber flame lights her serene, poetic smile.",
+    "animaCaption": "Framed from a poetic slightly low three-quarter angle across the white linen beach table at dusk, Viviana shelters a flickering glass hurricane lantern with both hands in her pearl-white silk swim corset draped with sheer gold chiffon. Warm amber candlelight catches her golden eyes and deer horns against the darkening ocean.",
     "nsfwTokens": [
       "white swimsuit",
       "corset",

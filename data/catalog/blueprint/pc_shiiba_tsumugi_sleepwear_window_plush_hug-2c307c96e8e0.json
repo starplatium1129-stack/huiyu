@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19064,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
     "characterId": "shiiba_tsumugi",
@@ -15,7 +15,7 @@
     "action": "赤脚蜷坐床角怀抱小兔玩偶半遮脸庞，眼含柔意偷望",
     "timeOfDay": "深夜",
     "lighting": "床头暖光小夜灯柔和勾勒领口碎褶与发丝绒光",
-    "camera": "平视中近景，凸显娇怯可爱的依赖神情",
+    "camera": "tender slightly high three-quarter bedside close-up peering down as she peeks over cream rabbit plushie",
     "mood": "柔软、害羞、被珍视的安心感",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "peeking",
       "warm_nightlight",
       "night",
-      "indoors"
+      "indoors",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "cozy bed",
@@ -41,10 +46,15 @@
       "warm nightlight",
       "night",
       "medium close-up",
-      "indoors"
+      "indoors",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "Curled barefoot into the soft corner of her bed under a low amber nightlight, Tsumugi hugs a cream plush rabbit close against her chest and peeks shyly over its ears. The ruffled apricot double-gauze sleep dress softens every line of her posture as she shares a quiet, heartfelt glance.",
-    "animaCaption": "Curled on her softly lit bed hugging a cream rabbit plushie, she peeks shyly over it with flushed cheeks.",
+    "promptProse": "Seen from a tender slightly high three-quarter bedside close-up under a soft amber nightlight, Tsumugi curls barefoot into the sheets in her translucent ruffled apricot cotton-gauze sleep dress, hugging a cream rabbit plushie close and peeking shyly upward.",
+    "animaCaption": "Seen from a tender slightly high three-quarter bedside close-up under amber nightlight, she curls barefoot in her translucent ruffled apricot gauze nightdress hugging a cream rabbit plushie and peeking up with flushed cheeks.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent apricot nightdress",

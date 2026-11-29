@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3379,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_swimsuit_allure",
     "characterId": "kita_ikuyo",
@@ -14,7 +14,7 @@
     "location": "阳光炽热、人群喧嚣的度假海滩浪花涌动边缘",
     "timeOfDay": "正午盛阳",
     "lighting": "无懈可击、极高饱和度的正午艳阳，将飞溅的每一颗水滴都打磨成璀璨钻石，整个人如同自带圣光",
-    "camera": "medium full shot, low angle, explosive dynamic youth snapshot, high saturation",
+    "camera": "exuberant low-angle tilted three-quarter full-body surf snapshot catching mid-air jump and sparkling sunlit spray",
     "mood": "现充光环全开、元气爆棚与让人睁不开眼的绝顶灿烂",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "red_hair",
       "blinding_smile",
       "bright_daylight",
-      "high_energy"
+      "high_energy",
+      "from_below",
+      "low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -48,11 +53,16 @@
       "sparkling sunshine",
       "lively beach background",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "dutch angle",
+      "three-quarter view",
+      "full body"
     ],
     "negativeTokens": [],
-    "promptProse": "Kita Ikuyo leaps exuberantly through the shallow turquoise surf in her crimson ruffled bikini, flashing double peace signs with a blindingly cheerful, sunshine-bright smile.",
-    "animaCaption": "Explosive midday breakers burst into dazzling sea diamonds behind her as her boundless optimism lights up the beach.",
+    "promptProse": "Frozen from an exuberant low-angle, dynamically tilted seaside snapshot, Kita Ikuyo jumps playfully above crashing shallow surf in her crimson ruffled bikini flashing double peace signs with a radiant sunlit smile.",
+    "animaCaption": "Frozen from an exuberant low-angle tilted surf snapshot as sparkling seawater explodes into sunlit droplets, Kita leaps mid-air in her crimson ruffled bikini flashing double peace signs with a dazzling beach smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

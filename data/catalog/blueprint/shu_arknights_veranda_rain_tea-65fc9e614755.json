@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_veranda_rain_tea",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 708,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_veranda_rain_tea",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "mood": "细致安稳的陪伴",
     "lighting": "雨天冷柔光与檐下暖灯",
     "timeOfDay": "下午",
-    "camera": "medium shot, eye level",
+    "camera": "cozy slightly high three-quarter veranda-table angle framing steaming teacup sliding forward and cool rain beyond railing, medium shot",
     "outfitId": "evening_hanfu",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -30,7 +30,11 @@
       "holding_cup",
       "looking_at_viewer",
       "light_smile",
-      "upper_body"
+      "upper_body",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "tea",
@@ -43,15 +47,19 @@
       "looking at viewer",
       "wind",
       "warm lighting",
-      "cool lighting"
+      "cool lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "She slides a cup of tea toward the offscreen viewer with one hand and pins the wind-lifted blanket with the other, warm veranda lamplight meeting the cool rain beyond the railing.",
+    "promptProse": "Captured from a cozy slightly elevated three-quarter perspective across the veranda table, Shu slides a hot teacup toward the viewer with one hand while holding down her breeze-lifted blanket with the other where warm lamplight meets cool rain.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand slides the tea toward the viewer while the other pins the lifted blanket."
+    "animaCaption": "Captured from a cozy slightly elevated three-quarter angle across the lamplit veranda table, Shu slides a steaming teacup toward you with one hand while pinning her wind-lifted blanket against cool rain outside."
   }
 }

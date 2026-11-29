@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_cafe_terrace_apron_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2635,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "hiuchidani_mei_cafe_terrace_apron_breeze",
     "characterId": "hiuchidani_mei",
@@ -17,18 +17,19 @@
     "action": "晚风吹拂着她乌黑的双马尾，平日爽朗直率的女孩单手撩起耳边碎发",
     "timeOfDay": "sunset",
     "lighting": "cool violet and rose twilight sky mixed with warm outdoor cafe lights",
-    "camera": "cowboy_shot",
+    "camera": "from behind, three-quarter view, looking back, cowboy shot",
     "mood": "反差告白",
-    "promptProse": "Standing on a cafe balcony as twilight settles over the city, Mei Hiuchidani unties her work apron over a sleeveless top. The evening breeze sways her black twintails as she looks back with a flustered, endearing blush.",
+    "promptProse": "Standing on a quiet cafe terrace as purple twilight settles over the skyline, Hiuchidani Mei is viewed from a three-quarter angle from behind while loosening the ties of her denim work apron. The evening wind stirs her short lavender hair as she looks back over her bare tanned shoulder with an endearing blush.",
     "promptTokens": [
       "1girl",
       "solo",
-      "black_hair",
-      "twintails",
-      "blue_eyes",
+      "short lavender hair",
+      "hair over one eye",
+      "green eyes",
+      "tanned skin",
       "apron",
-      "sleeveless_top",
-      "bare_shoulders",
+      "sleeveless top",
+      "bare shoulders",
       "collarbone",
       "balcony",
       "rooftop",
@@ -37,15 +38,28 @@
       "wind",
       "blush",
       "flustered",
-      "looking_at_viewer",
-      "cowboy_shot"
+      "from behind",
+      "three-quarter view",
+      "looking back",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Mei untying her apron on a twilight cafe terrace, blushing as her black twintails flutter.",
+    "animaCaption": "Framed from a three-quarter rear angle on a twilight cafe balcony, Mei unties her work apron over a sleeveless top and glances back with a flustered blush as the evening breeze ruffles her short lavender hair.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "sceneTags": [
+      "balcony",
+      "apron",
+      "sunset",
+      "twilight",
+      "wind",
+      "from_behind",
+      "three_quarter_view",
+      "looking_back",
+      "cowboy_shot"
+    ]
   }
 }

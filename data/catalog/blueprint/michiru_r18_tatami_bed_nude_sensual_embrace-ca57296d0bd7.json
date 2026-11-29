@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_tatami_bed_nude_sensual_embrace",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1914,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "michiru_r18_tatami_bed_nude_sensual_embrace",
     "characterId": "matsushima_michiru",
@@ -16,7 +16,7 @@
     "mood": "春心荡漾",
     "lighting": "床头小夜灯泛出的柔和鹅黄色温润微光",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, high angle",
+    "camera": "cowboy shot, high-angle three-quarter bedside view from above across rumpled white sheets",
     "outfitId": "nsfw_nude",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,10 @@
       "collarbone",
       "blonde_hair_spread",
       "heavy_blush",
-      "parted_lips"
+      "parted_lips",
+      "high_angle",
+      "from_above",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "bedroom",
@@ -45,10 +48,13 @@
       "parted lips",
       "teary blue eyes",
       "cowboy shot",
-      "warm nightstand lamp"
+      "warm nightstand lamp",
+      "high angle",
+      "from above",
+      "three-quarter view"
     ],
-    "promptProse": "Reclining along the tumbled sheets of her dorm bed, golden hair fans out across the white pillows. The warm glow of the nightstand lamp illuminates her bare, flushed shoulders as she clutches the linen to her chest in breathless anticipation.",
-    "animaCaption": "She lies on the bed with golden hair spread across the pillow, clutching the sheet with flushed cheeks.",
+    "promptProse": "Framed from an elevated high three-quarter bedside perspective over rumpled white sheets, adult Michiru lies nude on her side with long golden hair fanned across the pillows, clutching the linen against her bare, sweat-glistening shoulders with flushed cheeks and breathless teary blue eyes.",
+    "animaCaption": "Captured from an intimate high three-quarter angle looking down over disheveled white dorm sheets under warm nightstand lamplight, adult Michiru lies nude on her side with golden hair fanned across the pillow and glistening skin peeking out as she clutches a sheet edge to her chest. Crimson cheeks, teary blue eyes, and parted lips tremble with shy anticipation.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,

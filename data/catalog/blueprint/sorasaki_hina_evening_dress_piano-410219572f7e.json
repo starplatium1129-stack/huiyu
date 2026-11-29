@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_evening_dress_piano",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 911,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "穿晚礼服弹钢琴",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, shallow depth of field",
+    "camera": "angled over-piano three-quarter side view past glossy lid and sheet music, shallow depth of field",
     "category": "礼服优雅",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "midnight_piano_gown",
-    "promptProse": "Hina plays at the grand piano and looks toward the teacher beyond it, the piano lamp lighting her hands against softly blurred warm banquet lights.",
+    "promptProse": "Framed from a slightly elevated three-quarter side angle across the polished grand piano and softly blurred music stand, Hina rests her fingers on the keys and glances warmly toward the teacher as the piano lamp glows against soft banquet bokeh.",
     "promptTokens": [
       "piano",
       "banquet",
@@ -35,7 +35,12 @@
       "playing piano",
       "looking at viewer",
       "piano lamp",
-      "warm lighting"
+      "warm lighting",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "blurred foreground",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -44,7 +49,12 @@
       "evening_dress",
       "piano",
       "banquet",
-      "blue_archive"
+      "blue_archive",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field",
+      "blurred_foreground"
     ],
     "timeOfDay": "夜晚",
     "title": "空崎日奈 · 晚宴钢琴前的深情独奏",
@@ -62,6 +72,6 @@
       "blue archive"
     ],
     "identityProseOverride": "Sorasaki Hina from Blue Archive, with silver-purple hair pinned up, black demon horns, a purple halo, small bat wings and purple eyes.",
-    "animaCaption": "She looks toward her companion beyond the grand piano while her hands remain on the keys."
+    "animaCaption": "Framed from a slightly elevated three-quarter angle across the glossy grand piano lid, her fingers stay on the keys as she turns her gaze toward her companion."
   }
 }

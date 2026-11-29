@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_convenience",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 5,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_convenience",
     "title": "雷电将军 · 团子甜点与紫电私语",
@@ -15,7 +15,7 @@
     "action": "斜坐于窗台软垫，一腿微屈，一手轻举三彩团子欲尝，目光专注而带一丝好奇看向观众",
     "timeOfDay": "午后",
     "lighting": "午后金色窗光与微弱紫色电弧",
-    "camera": "from front, facing viewer, three-quarter cowboy shot, eye level",
+    "camera": "warm slightly high three-quarter window-seat angle capturing sunlit dango, open-side black sweater, and dancing purple sparks, cowboy shot",
     "mood": "神明探索人间甜味的反差温情",
     "sceneTags": [
       "tenshukaku",
@@ -25,14 +25,12 @@
       "afternoon_sunlight",
       "dango",
       "purple_lightning",
-      "facing_viewer"
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Ei relaxes on the window seat facing the viewer, wearing a black open-side virgin killer sweater that reveals her delicate collarbone, bare shoulders, and alluring sideboob; afternoon sunlight illuminates her gentle gaze and the sweet dango held gracefully in her hand as purple sparks dance softly.",
+    "promptProse": "Framed from a warm slightly high three-quarter perspective beside the sunlit chamber window seat, Ei perches with one knee drawn up in her black open-side virgin killer sweater revealing collarbone, bare shoulders, and sideboob while holding sweet dango amidst gentle purple sparks.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
       "black virgin killer sweater",
       "open-side sweater",
       "sideboob",
@@ -42,14 +40,17 @@
       "high leg cut",
       "bare thighs",
       "absolute territory",
-      "holding dango",
+      "holding sweet dango",
       "sitting on window seat",
       "bent knee",
-      "electricity",
-      "purple sparks",
+      "purple electro sparks",
       "afternoon sunlight",
       "soft purple glow",
-      "cowboy shot"
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -67,6 +68,6 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Facing the viewer on the window seat, her black virgin killer sweater reveals her sideboob, collarbone, and bare thighs while holding dango."
+    "animaCaption": "Framed from a warm slightly high three-quarter angle beside the sunlit window seat, Ei sits with one knee bent holding sweet dango as her black open-side virgin killer sweater displays her sideboob, collarbone, and bare thighs amid soft purple sparks."
   }
 }

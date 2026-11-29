@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_gothic_lolita_rooftop_pose",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1912,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "michiru_gothic_lolita_rooftop_pose",
     "characterId": "matsushima_michiru",
@@ -16,7 +16,7 @@
     "mood": "娇蛮可爱",
     "lighting": "晚霞将天际染成金红色的壮阔逆光",
     "timeOfDay": "黄昏",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, low-angle three-quarter rooftop silhouette view against the blazing sunset sky",
     "outfitId": "black_gothic_lolita",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,10 @@
       "holding_skirt",
       "blonde_twintails",
       "blush",
-      "sunset_sky"
+      "sunset_sky",
+      "low_angle",
+      "from_below",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "school rooftop",
@@ -43,10 +46,13 @@
       "cowboy shot",
       "wire fence",
       "sunset silhouette",
-      "golden hour sky"
+      "golden hour sky",
+      "low angle",
+      "from below",
+      "three-quarter view"
     ],
-    "promptProse": "Posing dramatically against the rooftop chain-link fence in a lavish black gothic lolita dress, she lifts her ruffled hem. Sunset fire backlights her floating blonde twintails while she strikes a proud, adorable pose.",
-    "animaCaption": "She poses proudly on the sunset rooftop in a frilled black gothic lolita dress.",
+    "promptProse": "Captured from a theatrical low three-quarter perspective against the burning sunset sky on the school rooftop, Michiru lifts the layered lace hem of her black gothic lolita dress beside the wire fence, striking a haughty yet adorably ear-blushing pose.",
+    "animaCaption": "Framed from a dramatic low three-quarter angle against the golden-hour rooftop fence and glowing sky, Michiru lifts the frilled lace hem of her black gothic lolita gown in a theatrical pose. Sunset fire backlights her floating blonde twintails and slightly blushing haughty pout.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"

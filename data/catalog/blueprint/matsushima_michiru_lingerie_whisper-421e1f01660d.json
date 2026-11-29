@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "matsushima_michiru_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3530,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "matsushima_michiru_lingerie_whisper",
     "characterId": "matsushima_michiru",
@@ -14,7 +14,7 @@
     "location": "美滨学园女生宿舍，桌上摆着柠檬汽水拉环罐与彩色维生素软糖",
     "timeOfDay": "午夜突击查房时刻",
     "lighting": "天花板吸顶灯的纯白荧光与书桌台灯形成明亮清爽的现代卧室采光",
-    "camera": "eye level, medium shot",
+    "camera": "medium shot, slightly high-angle three-quarter dorm-desk view under bright study lamplight",
     "mood": "笨拙金发傲娇的滑稽与纯情，元气搞怪又极度惹人喜爱",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,9 @@
       "tsundere_pout",
       "blush",
       "lamp",
-      "medium_shot"
+      "medium_shot",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "sitting",
@@ -51,15 +53,16 @@
       "desk lamp",
       "night",
       "indoors",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Sitting backwards straddling her study chair in her bright Mihama Academy dorm room at night, Michiru wears a cheerful lemon-yellow polka-dot ruffled camisole and matching puff bloomer shorts. Puffing her cheeks out in a flustered, deeply blushing tsundere pout beside an open lemon soda can and colorful gummy packets on the desk, she glares sideways in bashful embarrassment under crisp bedroom lights.",
-    "animaCaption": "Sitting backwards on her dorm desk chair in her lemon-yellow polka-dot ruffled camisole and bloomer shorts, Michiru puffs her cheeks in a blushing tsundere pout. An open lemon soda can and candy packets sit beside the bright desk lamp.",
+    "promptProse": "Captured from a cute slightly high three-quarter perspective beside her bright dorm desk at night, Michiru sits backwards straddling her study chair in her lemon-yellow white-polka-dot ruffled camisole and bloomer shorts, glaring sideways with puffed, heavily blushed cheeks next to lemon soda and candy.",
+    "animaCaption": "Viewed from a playful slightly high three-quarter angle beside her cluttered Mihama dorm study desk at night, Michiru straddles her chair backwards in a lemon-yellow polka-dot ruffled camisole and puff bloomer shorts. Beside an open lemon soda can and gummy packets, she puffs her cheeks in a deeply blushing tsundere pout under the desk lamp.",
     "nsfwTokens": [
       "yellow camisole",
       "polka dot",

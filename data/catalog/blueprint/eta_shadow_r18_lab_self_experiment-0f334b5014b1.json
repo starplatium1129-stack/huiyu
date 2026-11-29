@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_lab_self_experiment",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2843,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_r18_lab_self_experiment",
     "characterId": "eta_shadow",
@@ -17,7 +17,7 @@
     "action": "赤裸仰躺实验台，双腿分开，指尖在腿间动作，一手举着秒表读数",
     "timeOfDay": "深夜",
     "lighting": "shadowless surgical lamp over the lab table",
-    "camera": "medium shot, side view",
+    "camera": "medium shot, slightly high-angle side three-quarter view beside the lab table",
     "mood": "平淡疯狂",
     "sceneTags": [
       "laboratory",
@@ -25,9 +25,12 @@
       "nude",
       "stopwatch",
       "experiment",
-      "solo"
+      "solo",
+      "side_view",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Experiment log number ninety-seven: adult Eta lies naked on her own lab table under the shadowless lamp, legs spread, one hand pleasuring herself with clinical rhythm, the other holding a stopwatch, reading out her own data deadpan.",
+    "promptProse": "Captured from a slightly high side three-quarter perspective beside her stainless laboratory table under a stark shadowless lamp, adult Eta lies completely naked with legs spread wide, steadily pleasuring herself with one hand while timing her own pulse on a stopwatch in the other with clinical deadpan focus.",
     "promptTokens": [
       "laboratory",
       "lab table",
@@ -38,7 +41,11 @@
       "clipboard",
       "deadpan",
       "lamp",
-      "shadow"
+      "shadow",
+      "medium shot",
+      "side view",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -52,6 +59,6 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "'Heart rate one thirty-two. Conclusion: Shadow's wisdom covers everything.' Eta writes it down and starts round two."
+    "animaCaption": "Seen from a slightly high side three-quarter angle beneath the stark shadowless lab lamp, adult Eta lies completely nude on her laboratory table with legs spread, one hand masturbating with clinical steadiness while the other holds a stopwatch. She keeps a totally deadpan, analytical gaze beside her clipboard."
   }
 }

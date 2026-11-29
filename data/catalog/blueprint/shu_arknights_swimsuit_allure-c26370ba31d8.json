@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3371,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_swimsuit_allure",
     "characterId": "shu_arknights",
@@ -14,7 +14,7 @@
     "location": "临近入海口湿地的水生稻田边浅水木栈桥",
     "timeOfDay": "傍晚",
     "lighting": "暖融融的金色晚霞与水波交辉，温润柔和",
-    "camera": "温暖中景侧视角，栈桥、流水与远方稻浪交融",
+    "camera": "warm slightly high three-quarter side dock angle framing wooden pier, trailing bare feet in ripples, and sunlit rice fields, medium shot",
     "mood": "温润母性、丰饶恬静、踏实从容",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "holding_fruit",
       "barefoot_in_water",
       "sunset_glow",
-      "gentle"
+      "gentle",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_back",
+      "depth_of_field"
     ],
     "promptTokens": [
       "dragon horns",
@@ -44,11 +49,17 @@
       "dipping feet in water",
       "holding fruit",
       "sunset",
-      "smile"
+      "smile",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "looking back",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Shu sitting peacefully along the edge of a weathered wooden boardwalk where tidal waters meet lush green marshlands. She wears a tasteful agrarian-inspired jade green and harvest-gold crossover monokini with subtle vine lace. Her feet dip playfully into the running cool water as she holds a fresh orchard fruit, turning back with an immensely comforting, benevolent elder-sister smile in the warm amber sunset.",
-    "animaCaption": "Shu sits at the edge of a wooden boardwalk, holding a handful of washed fruit while her feet trail in the water.",
+    "promptProse": "Framed from a warm slightly high three-quarter side perspective along a weathered wooden boardwalk overlooking marsh water and lush green rice fields, Shu sits in her jade-and-gold vine-laced crossover monokini dipping bare feet into cool ripples and looking back with freshly washed fruit in golden sunset light.",
+    "animaCaption": "Framed from a warm slightly high three-quarter side angle along the weathered wooden dock at sunset, Shu sits in her jade-green and harvest-gold crossover monokini dipping bare feet into cool ripples while turning back with washed orchard fruit and a gentle smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

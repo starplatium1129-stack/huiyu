@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_interview",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2430,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_interview",
     "characterId": "mitsukasa_ayase",
@@ -16,28 +16,41 @@
     "action": "工作人员在门外招呼她时，她把纸放好，换上熟悉的笑容",
     "timeOfDay": "afternoon",
     "lighting": "soft indoor light",
-    "camera": "medium shot",
+    "camera": "slightly low three-quarter angle from doorway perspective across VIP lounge, medium shot, depth of field",
     "mood": "准备",
-    "promptProse": "Inside an elegant VIP event waiting lounge, Ayase holds a typed interview outline against her chest, turning toward the open doorway with an impeccable, practiced idol smile. The room features tasteful modern wall sconces, a low glass coffee table with bottled water, and a blurred corridor visible beyond the doorway, capturing the poised professional moment before stepping on stage.",
+    "promptProse": "Captured from a slightly low three-quarter angle inside an elegant VIP waiting lounge, Ayase holds a typed interview outline against her chest and turns toward the open doorway with a practiced idol smile beneath warm modern wall sconces and a softly blurred corridor beyond.",
     "promptTokens": [
       "event waiting lounge",
-      "holding interview outline",
+      "holding interview outline against chest",
       "practiced idol smile",
-      "looking toward open doorway",
+      "turning toward open doorway",
       "modern wall sconces",
       "glass coffee table",
       "bottled water",
       "blurred studio corridor",
       "soft ambient light",
-      "professional composure",
-      "medium shot"
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Inside the modern VIP lounge, she holds her typed interview outline neatly against her chest and turns toward the open doorway with a practiced, radiant smile. Soft wall sconces warm the quiet room and glass table beside her.",
+    "animaCaption": "Captured from a slightly low three-quarter angle across the lamplit VIP lounge, she holds her interview outline neatly against her chest and turns toward the doorway with a radiant idol smile.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "vip_lounge",
+      "holding_script",
+      "idol_smile",
+      "open_doorway",
+      "wall_sconces",
+      "glass_table",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

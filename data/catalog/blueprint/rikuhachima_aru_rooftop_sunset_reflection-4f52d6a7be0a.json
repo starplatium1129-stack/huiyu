@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rooftop_sunset_reflection",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2108,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "rikuhachima_aru_rooftop_sunset_reflection",
     "characterId": "rikuhachima_aru",
@@ -17,23 +17,41 @@
     "action": "她微微侧过头望向身旁的老师，收敛了平日的夸张架势",
     "timeOfDay": "sunset",
     "lighting": "brilliant golden hour rim lighting and warm dusk atmosphere",
-    "camera": "medium_shot",
+    "camera": "slightly low over-the-shoulder three-quarter rooftop angle, looking back over golden skyline, medium shot",
     "mood": "宁静祥和",
-    "promptProse": "Leaning on a rusty rooftop railing overlooking a golden sunset cityscape, Rikuhachima Aru turns back calmly with windblown wine-red hair and a soft sincere gaze.",
+    "promptProse": "Framed from a slightly low over-the-shoulder three-quarter angle along the rusty rooftop railing, Rikuhachima Aru turns back with windblown wine-red hair and a rare, sincere gaze against the glowing sunset skyline.",
     "promptTokens": [
-      "wind",
+      "1girl",
+      "solo",
+      "rooftop",
+      "rusty railing",
+      "sunset",
+      "golden hour",
+      "cityscape",
+      "windblown hair",
+      "calm sincere gaze",
+      "over-the-shoulder",
+      "slightly low angle",
+      "three-quarter view",
+      "looking back",
+      "medium shot",
+      "depth of field"
+    ],
+    "negativeTokens": [],
+    "animaCaption": "Framed from a slightly low over-the-shoulder rooftop angle against the golden cityscape, Aru turns back calmly as dusk wind lifts her wine-red hair.",
+    "isNsfw": false,
+    "rating": "All",
+    "mature": false,
+    "sceneTags": [
       "rooftop",
       "sunset",
       "golden_hour",
       "cityscape",
+      "windblown_hair",
       "looking_back",
-      "calm_expression",
-      "medium_shot"
-    ],
-    "negativeTokens": [],
-    "animaCaption": "Aru turning back calmly on a windy sunset rooftop overlooking the city.",
-    "isNsfw": false,
-    "rating": "All",
-    "mature": false
+      "over_the_shoulder",
+      "slightly_low_angle",
+      "depth_of_field"
+    ]
   }
 }

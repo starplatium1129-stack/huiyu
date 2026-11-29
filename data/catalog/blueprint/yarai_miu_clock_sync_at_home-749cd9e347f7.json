@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_clock_sync_at_home",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3938,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_clock_sync_at_home",
     "characterId": "yarai_miu",
@@ -16,21 +16,24 @@
     "action": "托住摆钟，转动钟背的调时柄",
     "timeOfDay": "傍晚",
     "lighting": "窗边斜照",
-    "camera": "中景，桌面略低于画面中心",
+    "camera": "calm slightly high three-quarter living-room table angle keeping wooden clock dial and turning fingers prominent, medium shot",
     "mood": "专注",
     "promptTokens": [
       "solo",
+      "living room table",
       "sitting",
-      "looking down",
-      "holding",
-      "clock",
-      "living room",
-      "window light",
-      "evening",
-      "medium shot"
+      "steadying wooden clock on one palm",
+      "turning setting knob at back with other hand",
+      "looking down focused",
+      "late evening window light",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "promptProse": "Miu sits at her living-room table in a pale green short-sleeved top and matching cropped trousers. One palm supports the wooden clock while her other hand turns the setting knob at the back. Late window light reaches the dial and her downturned face.",
-    "animaCaption": "She steadies the clock on one palm while turning the setting knob with her other hand.",
+    "promptProse": "Seen from a calm slightly elevated three-quarter perspective over her living-room table in late window light, Miu rests a wooden clock on one palm while carefully turning its rear setting knob with her other hand.",
+    "animaCaption": "Seen from a calm slightly elevated three-quarter angle over the living-room table, she cradles the wooden clock in one palm while turning the back setting knob in late window light.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -41,6 +44,18 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "living_room",
+      "wooden_clock",
+      "setting_clock",
+      "sitting",
+      "loungewear",
+      "evening_window_light",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_down"
+    ]
   }
 }

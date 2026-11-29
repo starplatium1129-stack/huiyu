@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3370,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "typhon_arknights_lingerie_whisper",
     "characterId": "typhon_arknights",
@@ -14,7 +14,7 @@
     "location": "萨米极北冰原深处的猎人木屋，中央石火塘里跳动着干燥松木的温暖火焰",
     "timeOfDay": "极夜极光降临之时",
     "lighting": "火塘跳跃的金红火舌在原木墙壁与白皙健美的肌肤上泼洒出一层金蜜色的暖辉",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter hearthside view on thick reindeer pelts",
     "mood": "冰原猎手脱下防寒重袄后的纯净质朴，极北严寒与木屋温存的极致对比",
     "adult": true,
     "sampleRating": "R15",
@@ -39,7 +39,8 @@
       "bow_(weapon)",
       "warm_lighting",
       "medium_shot",
-      "eye_level"
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "sitting",
@@ -54,11 +55,13 @@
       "fireplace",
       "firelight",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside a warm wooden hunter's cabin in the frozen Sami north, Typhon sits cross-legged on layered reindeer pelts cradling a carved wooden bowl of hot berry tea. Golden firelight from the stone hearth dances across her curious, welcoming gaze and the large hunting bow resting nearby.",
-    "animaCaption": "Sitting cross-legged on thick reindeer furs beside the crackling stone hearth of her Sami log cabin with her great bow leaning against the wall, she cradles a steaming wooden bowl of berry tea with both hands in a hunter-green linen camisole and tap shorts edged with white faux fur.",
+    "promptProse": "Viewed from a cozy slightly high three-quarter perspective beside the roaring stone fireplace inside her Sami wooden cabin, Typhon sits cross-legged on thick reindeer pelts in a fur-edged hunter-green linen camisole and shorts, cradling a steaming wooden bowl of hot berry tea with curious warmth.",
+    "animaCaption": "Framed from a snug slightly high three-quarter angle beside the crackling stone hearth of her Sami log cabin with her great bow resting against the timber wall, Typhon sits cross-legged on reindeer furs wearing a hunter-green fur-trimmed linen camisole and tap shorts. Both hands cradle a steaming wooden bowl of berry tea in dancing golden firelight.",
     "nsfwTokens": [
       "green camisole",
       "linen",

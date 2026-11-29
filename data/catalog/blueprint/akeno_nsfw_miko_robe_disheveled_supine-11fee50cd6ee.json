@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_miko_robe_disheveled_supine",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1298,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "akeno_nsfw_miko_robe_disheveled_supine",
     "title": "姬岛朱乃 · 巫女罗裳半褪的仰卧心意",
@@ -15,7 +15,7 @@
     "action": "侧卧在铺开红毡的和室榻榻米上，纯白巫女衣襟散敞，黑发马尾如墨铺散，单手轻抚微烫脸颊，紫眸流转着微醺般的情动笑意",
     "timeOfDay": "深夜",
     "lighting": "神前长明灯的柔和微光照耀肌肤",
-    "camera": "cowboy shot, eye level",
+    "camera": "sensual high-angle three-quarter shrine-tatami view looking down across crimson felt cloth and slipped white miko robe, cowboy shot",
     "mood": "深情交付",
     "sceneTags": [
       "shrine",
@@ -24,9 +24,14 @@
       "off_shoulder",
       "lying_on_side",
       "red_cloth",
-      "paper_lantern"
+      "paper_lantern",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "Inside the quiet shrine inner room, Akeno reclines on her side along a crimson felt cloth laid across the tatami. Warm paper-lantern light softens the woven mats as she props her cheek on one hand and meets the viewer's gaze.",
+    "promptProse": "Seen from a sensual high-angle three-quarter perspective looking down over a crimson felt cloth laid on shrine tatami, Akeno lies on her side propping her cheek in one hand with a warm flushed smile as warm paper-lantern light traces her slipped white miko robe and bare shoulders.",
     "promptTokens": [
       "lying",
       "on side",
@@ -39,7 +44,12 @@
       "shrine",
       "paper lantern",
       "warm lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -61,7 +71,7 @@
       "bare shoulders",
       "cleavage"
     ],
-    "animaCaption": "Lying on her side atop the crimson felt blanket on the shrine tatami, she rests one cheek in her hand with a warm flushed smile as her white miko robe slips loose off her shoulders.",
+    "animaCaption": "Seen from a sensual high-angle three-quarter perspective over the lamplit crimson felt blanket, Akeno reclines on her side resting one cheek in her hand with a flushed seductive smile as her unfastened white miko robe slips off her bare shoulders above her scarlet hakama exposing deep cleavage.",
     "compositionIntent": "single"
   }
 }

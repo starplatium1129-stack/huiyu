@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_tea_tasting_heyue",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 26,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "hu_tao_tea_tasting_heyue",
     "title": "胡桃 · 和裕茶馆跨界听书",
@@ -15,7 +15,7 @@
     "action": "跨界听书时一手托腮，另一手举青瓷茶盅轻吹热气，托碟与茶点留在桌上",
     "timeOfDay": "午后",
     "lighting": "茶楼雕花木窗滤过的柔和暖木色光影",
-    "camera": "medium shot, eye level",
+    "camera": "slightly high three-quarter side view along lattice window table, medium shot",
     "mood": "悠闲古雅",
     "sceneTags": [
       "chinese_teahouse",
@@ -29,9 +29,13 @@
       "dim_sum",
       "listening",
       "afternoon_light",
-      "medium_shot"
+      "medium_shot",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field"
     ],
-    "promptProse": "Listening toward the storyteller off-frame, she supports her cheek with one hand and lifts the celadon bowl with the other to cool her tea; carved-window light reaches the bowl and pastries.",
+    "promptProse": "Viewed from a slightly elevated three-quarter angle beside the lattice window, she listens toward the storyteller off-frame while supporting her cheek with one hand and raising the steaming celadon bowl with the other above the redwood table and pastries.",
     "promptTokens": [
       "cheek rest",
       "tea bowl",
@@ -44,7 +48,11 @@
       "holding cup",
       "blowing on tea",
       "listening",
-      "window light"
+      "window light",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +62,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand supports her cheek while the other raises the tea bowl toward her lips."
+    "animaCaption": "Viewed from an angled window-side tabletop perspective, one hand supports her cheek while the other lifts the celadon tea bowl toward her lips."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_onsen_drowse_touch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2845,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_r18_onsen_drowse_touch",
     "characterId": "eta_shadow",
@@ -17,16 +17,19 @@
     "action": "靠在温泉池边岩石上，浴巾沉入水中，双腿在水下分开，指尖动作",
     "timeOfDay": "黄昏",
     "lighting": "dusk light melting into onsen steam",
-    "camera": "medium shot, front view",
+    "camera": "medium shot, high-angle three-quarter view from above the steaming hot-spring rocks",
     "mood": "温泉沉溺",
     "sceneTags": [
       "onsen",
       "steam",
       "dusk",
       "nude",
-      "sleepy"
+      "sleepy",
+      "high_angle",
+      "from_above",
+      "three_quarter_view"
     ],
-    "promptProse": "Seven minutes into the ruin-side onsen, adult Eta melts against the rocks, towel sunk, legs drifting open under the steaming water, fingers wandering as her purple eyes close — the runes can wait, the dream cannot.",
+    "promptProse": "Captured from an elevated high three-quarter angle peering through rising dusk steam at the ruin-side hot spring, adult Eta melts completely nude against the mossy rocks with her towel sunk, legs drifting open underwater and fingers wandering between her thighs as her sleepy eyes drift shut.",
     "promptTokens": [
       "onsen",
       "hot spring",
@@ -36,7 +39,11 @@
       "masturbation",
       "hand between legs",
       "sleepy",
-      "dusk"
+      "dusk",
+      "medium shot",
+      "high angle",
+      "from above",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -49,6 +56,6 @@
       "nipples"
     ],
     "nsfwProse": "",
-    "animaCaption": "Temperature: perfect. Eta's hand keeps working long after her brilliant mind has gone off duty."
+    "animaCaption": "Seen from a high three-quarter angle looking down through dusk hot-spring steam, adult Eta reclines completely nude against wet rocks with damp silver hair and bare breasts above the waterline. Her legs drift open underwater as her eyes close drowsily and her fingers pleasure herself beneath the surface."
   }
 }

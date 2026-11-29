@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_scholar_study",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 745,
   "createdAt": null,
-  "updatedAt": "2026-10-28T04:03:33.409Z",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_scholar_study",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "安静投入的亲近与期待",
     "lighting": "书桌侧面的午后窗光",
     "timeOfDay": "下午",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter desk view overlooking her hand-drawn route map",
     "outfitId": "yan_scholar_robe",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,10 @@
       "looking_at_viewer",
       "smile",
       "window_light",
-      "upper_body"
+      "upper_body",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
     "promptTokens": [
       "drawing",
@@ -39,15 +42,18 @@
       "holding sketch",
       "holding pen",
       "looking up",
-      "afternoon light"
+      "afternoon light",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Zhuang Fangyi turns the simple route sketch toward the viewer, holding one paper corner flat and keeping the pen in her other hand. Afternoon light from beside the desk falls over the lines as she looks up to discuss the outing.",
+    "promptProse": "Framed from an inviting slightly high three-quarter perspective beside her afternoon study desk, Zhuang Fangyi angles a hand-sketched route map toward the viewer, steadying one corner while holding her pen and looking up with an affectionate smile.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the paper corner flat while the other keeps the pen."
+    "animaCaption": "Viewed from a cozy slightly high three-quarter angle beside the sunlit study desk, Zhuang Fangyi pins one corner of her hand-drawn weekend route sketch flat while holding her pen in the other hand. Looking up with a warm smile, she shares the outing plan in slanting afternoon light."
   }
 }

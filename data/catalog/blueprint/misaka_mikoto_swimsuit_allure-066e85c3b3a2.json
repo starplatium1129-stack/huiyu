@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3174,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "misaka_mikoto_swimsuit_allure",
     "characterId": "misaka_mikoto",
@@ -14,7 +14,7 @@
     "location": "常盘台学园现代化半露天奥林匹克跳水场馆",
     "timeOfDay": "初夏正午",
     "lighting": "顶空耀眼夏阳穿透玻璃穹顶钢架，在水面泛起耀眼反光，微弱电火花在短发与指尖隐约流窜",
-    "camera": "cowboy shot, low angle looking up at diving board, energetic sky background, dynamic perspective",
+    "camera": "cowboy shot, heroic low-angle three-quarter view looking up at the high diving board",
     "mood": "神采飞扬、元气飒爽与竞技求胜的朝气",
     "adult": true,
     "sampleRating": "R15",
@@ -35,7 +35,11 @@
       "confident",
       "short_brown_hair",
       "bright_noon",
-      "electromaster"
+      "electromaster",
+      "low_angle",
+      "from_below",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "1girl",
@@ -52,11 +56,15 @@
       "confident smile",
       "athletic",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "cowboy shot",
+      "low angle",
+      "from below",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Misaka Mikoto stands poised on the edge of a high diving board in her sporty navy and yellow racerback swimsuit, pushing goggles into her brown hair with a bold, energetic grin under bright midday sun.",
-    "animaCaption": "Sunlight sparkles across the glass pavilion as she readies a perfect dive with trademark spark and energy.",
+    "promptProse": "Captured from a crisp low three-quarter angle looking up toward the high diving board of an Olympic pool pavilion, Misaka Mikoto stands poised in her navy and yellow striped racerback swimsuit, sliding goggles onto her head with a confident, energetic grin.",
+    "animaCaption": "Shot from an energetic low three-quarter angle looking upward at the edge of the high diving board under bright midday sun, Mikoto stands with one hand on her hip in a sporty navy-and-yellow racerback swimsuit pushing swimming goggles up into her short brown hair. Sparkling pavilion light frames her bold, athletic grin.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

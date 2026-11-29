@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3210,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_lingerie_whisper",
     "characterId": "frieren",
@@ -14,7 +14,7 @@
     "location": "旅舍房间铺满羽绒的厚实棉被堆里",
     "timeOfDay": "清晨",
     "lighting": "清晨柔和无暇的日光穿透木百叶窗在棉被上投下条纹光斑，照亮凌乱的白发与半露的白色亚麻睡袍",
-    "camera": "充满家庭温馨与喜剧感的近距离俯拍，生动刻画千年大魔导士对被窝的绝对屈服",
+    "camera": "overhead high angle looking down at blanket cocoon, close-up depth of field",
     "mood": "呆萌赖床、极度嗜睡、充满慢节奏长寿精灵的幽默日常",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "sleepy_face",
       "white_hair_messy",
       "morning_sunbeams",
-      "frieren_lazy"
+      "frieren_lazy",
+      "from_above",
+      "overhead",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -49,11 +54,16 @@
       "sleepy",
       "morning sunlight",
       "sunbeam",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "overhead",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Frieren waging her eternal, losing battle against waking up inside an inn bedroom. Rolled completely into a fluffy down blanket cocoon wearing an oversized stark white linen night robe, only half her sleepy face and her long pointed elf ears poke out. With messy white tresses splayed across the mattress, her half-closed eyes beg for another hour of sleep in the warm morning sunbeams.",
-    "animaCaption": "Frieren waging her eternal, losing battle against waking up inside an inn bedroom. Rolled completely into a fluffy down blanket cocoon wearing an oversized stark white linen night robe, only half her sleepy face and her long pointed elf ears poke out.",
+    "promptProse": "Seen from an overhead high-angle perspective looking down across the inn bed, Frieren wages her losing battle against waking up, rolled into a fluffy white blanket cocoon in an oversized linen night robe with messy silver tresses splayed across the mattress as her half-closed eyes look up pleadingly in warm morning sunbeams.",
+    "animaCaption": "Captured from an overhead bedside angle looking down at her fluffy down blanket cocoon, only half of Frieren’s sleepy face and long elf ears poke out in morning sunbeams.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

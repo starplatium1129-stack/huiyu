@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3518,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "misaka_mikoto_lingerie_whisper",
     "characterId": "misaka_mikoto",
@@ -14,7 +14,7 @@
     "location": "常盘台宿舍高层露台，学园都市万家灯火与远方巨大风力发电风车相伴",
     "timeOfDay": "初夏夜风微凉时",
     "lighting": "学园都市璀璨的蓝白霓虹远景，伴随指间电火花跳跃出的瞬间冷蓝辉光",
-    "camera": "medium shot, eye level, 平视中景，夏日夜风吹拂发丝，学园都市万家灯火与微电火花交织",
+    "camera": "斜侧微仰中景（medium shot, three-quarter view, slightly low angle），夏日夜风与学园都市灯海在后方铺展",
     "mood": "王牌超能力者的羞涩少女心事，微电跃动的傲娇恋爱感",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,9 @@
       "electric_spark",
       "summer_night",
       "tsundere_blush",
-      "medium_shot"
+      "medium_shot",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "medium shot",
@@ -46,11 +48,16 @@
       "shimmering city skyline bokeh",
       "tiny blue electric sparks on fingertips",
       "summer night breeze",
-      "embarrassed tsundere blush"
+      "embarrassed tsundere blush",
+      "three-quarter view",
+      "slightly low angle",
+      "coral cotton camisole",
+      "sleep shorts",
+      "bare shoulders"
     ],
     "negativeTokens": [],
-    "promptProse": "Mikoto leans against the railing on the dorm rooftop under the summer night breeze, tiny blue electric sparks dancing playfully on her knuckles as she tries to hide her blushing face.",
-    "animaCaption": "Leaning against a rooftop railing under summer night winds with tiny sparks crackling on her fingertips, blushing shyly.",
+    "promptProse": "Seen from a slightly low three-quarter perspective along the Tokiwadai dorm rooftop railing under a warm summer night breeze, Mikoto wears her coral cotton Gekota camisole and sleep shorts with tiny blue electric sparks crackling across her knuckles as shimmering city lights and wind turbines stretch behind her blushing face.",
+    "animaCaption": "Framed from a breezy slightly low three-quarter angle along the Tokiwadai dorm rooftop railing against spinning wind turbines and glittering city bokeh, Mikoto leans back in her coral-orange Gekota-embroidered cotton camisole and sleep shorts. Tiny blue electric sparks pop off her fingertips as she turns away with an embarrassed tsundere blush.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

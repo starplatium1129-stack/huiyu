@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_steamy_fontaine_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 18,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_r18_steamy_fontaine_bath",
     "title": "芙宁娜 · 大理石玫瑰温汤与水波流光",
@@ -15,7 +15,7 @@
     "action": "斜倚于大理石浴池台阶，一手轻搭池畔大理石沿，一手拂动清波，长发浮水，回眸浅笑",
     "timeOfDay": "深夜",
     "lighting": "暖金烛光与水面漫反射柔光",
-    "camera": "from front, facing viewer, eye level medium shot",
+    "camera": "high poolside angle looking down through steam and rose petals, looking up, medium shot",
     "mood": "典雅温汤中的舒展与诗意美感",
     "sceneTags": [
       "marble_bath",
@@ -24,12 +24,13 @@
       "candlelight",
       "wet_hair",
       "water_ripples",
-      "facing_viewer"
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "Furina rests in the steamy marble bath facing the viewer, her sheer white camisole clinging translucently to her wet skin to reveal her delicate collarbone, cleavage, and shoulders beaded with water droplets; floating rose petals and warm candlelight shimmer across the rippling water.",
+    "promptProse": "Seen from a high poolside angle looking down across the rippling marble bath and floating rose petals, Furina rests her hand on the rim and glances up through warm steam as her sheer wet white camisole clings translucently over her delicate collarbone, cleavage, and beaded shoulders.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking at viewer",
       "eye contact",
       "white camisole dress",
@@ -53,7 +54,11 @@
       "heterochromia",
       "wet hair",
       "warm bath lighting",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -72,6 +77,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Facing the viewer in the steamy marble bath, her wet translucent camisole reveals her delicate collarbone, cleavage, and glistening shoulders."
+    "animaCaption": "Seen from a high poolside angle looking down through rising steam and rose petals, her wet translucent camisole reveals her collarbone and glistening shoulders as she looks up."
   }
 }

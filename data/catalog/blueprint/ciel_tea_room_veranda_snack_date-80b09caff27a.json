@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_tea_room_veranda_snack_date",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1331,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "跪坐在走廊上双手奉上热茶与和果子，隔着眼镜看向视角，神态温婉可靠",
-    "camera": "cowboy shot, eye level, peaceful school view",
+    "camera": "cowboy shot, slightly high-angle diagonal three-quarter view along the wooden veranda",
     "category": "校园日常",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "温婉知性",
     "negativeTokens": [],
     "outfitId": "misaki_school_uniform",
-    "promptProse": "Kneeling on the veranda, she slides the tray of matcha and sweets toward the viewer with both hands, offering a gentle smile. Bamboo-filtered light draws leaf shadows across the wooden floor.",
+    "promptProse": "Captured from a slightly high diagonal three-quarter angle looking along the quiet wooden veranda, Ciel kneels gracefully in her school uniform and slides a tray of matcha tea and sweets forward with both hands, offering a gentle smile amidst bamboo-filtered dappled leaf shadows.",
     "promptTokens": [
       "veranda",
       "glasses",
@@ -36,7 +36,10 @@
       "both hands",
       "gentle smile",
       "dappled sunlight",
-      "leaf shadows"
+      "leaf shadows",
+      "slightly high angle",
+      "three-quarter view",
+      "diagonal composition"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -49,10 +52,13 @@
       "matcha",
       "holding_tray",
       "glasses",
-      "gentle_smile"
+      "gentle_smile",
+      "high_angle",
+      "three_quarter_view",
+      "diagonal_composition"
     ],
     "timeOfDay": "黄昏",
     "title": "希耶尔 · 茶道室长廊的静谧茶点",
-    "animaCaption": "She slides the matcha and sweets toward the viewer with both hands."
+    "animaCaption": "Viewed from a slightly high diagonal three-quarter angle along the sunlit wooden veranda, Ciel kneels in her school blazer sliding a tray of matcha and wagashi toward the viewer with both hands. Bamboo-filtered afternoon light scatters crisp leaf shadows across the floorboards."
   }
 }

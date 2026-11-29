@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_rehearsal_sofa",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1833,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_r18_rehearsal_sofa",
     "characterId": "yamada_ryo",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "迷离慵懒",
     "lighting": "昏暗温暖的排练室顶灯与阴影交错",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "moody high angle looking down over studio leather sofa, looking up, cowboy shot",
     "promptTokens": [
       "adult",
       "nude",
@@ -34,7 +34,11 @@
       "intimate",
       "cowboy shot",
       "half-closed eyes",
-      "warm lighting"
+      "warm lighting",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
     "sceneTags": [
       "rehearsal_room",
@@ -45,15 +49,19 @@
       "spread_legs",
       "mole_under_eye",
       "blushing",
-      "half-closed_eyes"
+      "half-closed_eyes",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "Reclining languidly against a worn leather sofa in the soundproof studio corner, she rests her arms along the cushions, her slender pale body and flushed cheeks glowing in the moody ambient lamplight.",
+    "promptProse": "Captured from a moody high-angle perspective looking down over the worn leather sofa in the soundproof studio corner, she reclines languidly with arms resting along the cushions and glances up through half-closed eyes as dim lamplight grazes her pale flushed skin.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Her arms rest along the worn sofa cushions in the soundproof studio corner.",
+    "animaCaption": "Captured from a moody high-angle perspective over the worn leather sofa, her arms rest along the cushions as she gazes up in the dim soundproof studio corner.",
     "nsfwTokens": [
       "nipples",
       "pussy"

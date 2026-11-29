@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3408,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_swimsuit_allure",
     "characterId": "sawamura_spencer_eriri",
@@ -14,7 +14,7 @@
     "location": "同人社团夏日合宿的海滨木屋私人沙滩遮阳伞下",
     "timeOfDay": "盛夏午后",
     "lighting": "条纹遮阳伞下的几何阴影与伞外炽烈白光形成鲜明反差，金发双马尾在光影交界处闪烁着耀眼金芒",
-    "camera": "medium shot, eye level, classic comedic tsundere anime framing, vivid colorful style",
+    "camera": "slightly low angle, dutch angle, medium shot",
     "mood": "恼羞成怒、傲娇气结与暗自想被夸奖的真实少女心",
     "adult": true,
     "sampleRating": "R15",
@@ -30,14 +30,12 @@
       "beach_chair",
       "sketchbook",
       "holding_pencil",
-      "twintails_blowing",
-      "fang",
-      "blonde_hair",
-      "blue_eyes",
+      "tartan_bikini",
+      "sun_umbrella",
       "flustered_anger",
-      "tsundere",
-      "summer_afternoon",
-      "tartan_bikini"
+      "slightly_low_angle",
+      "dutch_angle",
+      "medium_shot"
     ],
     "promptTokens": [
       "1girl",
@@ -52,13 +50,16 @@
       "tsundere yell",
       "striped sun umbrella",
       "summer afternoon",
-      "depth of field",
       "sunlight",
-      "dappled sunlight"
+      "dappled sunlight",
+      "slightly low angle",
+      "dutch angle",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Sawamura Spencer Eriri flusters furiously on a beach chair in her green tartan sailor bikini, hugging an art sketchbook to her chest with pencil in mouth and twin blonde tails swinging in adorable indignation. Warm summer sunlight filters through the fabric edge of the beach parasol, casting subtle luminous highlights across her fair skin and blonde twintails.",
-    "animaCaption": "Striped beach umbrella shade fails to cool her fiery blush as the perfectionist illustrator guards her secret sketches. Warm summer sunlight filters through the fabric edge of the beach parasol, casting subtle luminous highlights across her fair skin and blonde twintails.",
+    "promptProse": "Framed in a playful slightly low, gently tilted medium shot beneath a striped summer parasol, Sawamura Spencer Eriri flusters furiously on her beach chair in a green tartan sailor bikini. Hugging her secret sketchbook to her chest with a pencil in her mouth and blonde twintails whipping in the breeze, she glows under dappled afternoon sunlight.",
+    "animaCaption": "Shot from a dynamic slightly low dutch-angle medium shot under a striped beach parasol, Eriri clutches her sketchbook on a lounge chair in her green tartan sailor bikini with a pencil between her lips and flying blonde twintails in fiery tsundere indignation. Warm afternoon sun filters past the umbrella edge.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

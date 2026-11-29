@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_shower",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 856,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "坐在长椅上，一手用布擦角，另一手留在毛巾下。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot",
+    "camera": "high-angle three-quarter view through steam haze, looking up, medium shot, depth of field",
     "category": "成人私密",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "shower_towel",
-    "promptProse": "Seated beside the private shower, Hina dries one horn with a cloth, her other hand beneath the towel between her thighs. Soft morning light enters through the high window and reaches the steam haze.",
+    "promptProse": "Seen from a soft high-angle three-quarter perspective beside the private shower bench, Hina sits with one knee raised drying her horn with a cloth while her other hand slips beneath the damp purple-edged towel. Morning light enters from a high window through swirling steam.",
     "promptTokens": [
       "adult",
       "1girl",
@@ -45,7 +45,11 @@
       "holding cloth",
       "drying horn",
       "window light",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -56,10 +60,14 @@
       "silver_hair",
       "steam",
       "window",
-      "towel"
+      "towel",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "清晨",
     "title": "空崎日奈 · 风纪委员长的晨浴",
-    "animaCaption": "One hand dries her horn with the cloth while the other remains beneath the towel."
+    "animaCaption": "Seen from a soft high-angle three-quarter perspective through morning bath steam, one hand dries her horn with a cloth while the other rests beneath her damp towel."
   }
 }

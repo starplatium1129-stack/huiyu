@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_after_school_crepe_date",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1365,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "asuna_after_school_crepe_date",
     "title": "结城明日奈 · 涩谷街角的可丽饼喂食",
@@ -15,7 +15,7 @@
     "action": "双手捧着草莓奶油可丽饼递向你喂食，微踮脚尖，身穿高中制服百褶裙，眼眸含笑俏皮娇嗔",
     "timeOfDay": "傍晚放学",
     "lighting": "繁华都市街头暖橙色夕阳光辉与两旁商店温暖橱窗暖光",
-    "camera": "close-up, eye level",
+    "camera": "playful first-person slightly high street-corner close-up with foreshortened strawberry crepe raised toward lens against glowing sunset shops",
     "mood": "青春活力、心动甜蜜",
     "sceneTags": [
       "city_street",
@@ -25,9 +25,14 @@
       "blazer",
       "pleated_skirt",
       "blushing",
-      "sweet_smile"
+      "sweet_smile",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "She holds the strawberry crepe in both hands and brings it toward the viewer's mouth, smiling playfully. Warm sunset catches her hair beside the glowing shop windows.",
+    "promptProse": "Shot from a playful first-person slightly elevated close-up along the sunset shopping street, Asuna brings a strawberry crepe toward the viewer’s mouth with both hands and a sweet teasing blush beside glowing window displays.",
     "promptTokens": [
       "street",
       "strawberry crepe",
@@ -38,7 +43,12 @@
       "holding crepe",
       "both hands",
       "playful smile",
-      "shop windows"
+      "shop windows",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +63,6 @@
       "school",
       "girlfriend"
     ],
-    "animaCaption": "Both hands bring the crepe toward the viewer's mouth."
+    "animaCaption": "Shot from a playful first-person slightly elevated close-up outside glowing Shibuya shop windows, Asuna raises a strawberry crepe in both hands toward your lips with a warm sunset blush."
   }
 }

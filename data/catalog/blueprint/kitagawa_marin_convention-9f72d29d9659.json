@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_convention",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 495,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "身着精致的黑紫哥特萝莉女仆装，手提洋伞，紫瞳中闪烁着对角色极致热爱的自信光芒",
-    "camera": "cowboy shot, striking gothic lolita cosplay pose",
+    "camera": "cowboy shot, dynamic slightly low-angle three-quarter view from the photographer pit",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -23,7 +23,7 @@
       "readable banners"
     ],
     "outfitId": "gothic_lolita",
-    "promptProse": "Marin holds the parasol in one hand and waves with the other when she spots the viewer beyond the photographers. Convention spotlights pick out the lace edges of her Shizuku costume.",
+    "promptProse": "Captured from a lively slightly low three-quarter angle past the crowd of photographers, Marin strikes a dazzling pose in her Shizuku Kuroe gothic lolita maid costume, holding a lace parasol in one hand while waving brightly toward the viewer as convention spotlights and camera flashes illuminate the frills.",
     "promptTokens": [
       "Marin",
       "Shizuku Kuroe cosplay",
@@ -35,7 +35,10 @@
       "waving",
       "smile",
       "flash photography",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly low angle",
+      "three-quarter view",
+      "dynamic angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,7 +47,10 @@
       "gothic_lolita",
       "maid_headdress",
       "parasol",
-      "flash_lights"
+      "flash_lights",
+      "low_angle",
+      "three_quarter_view",
+      "dynamic_angle"
     ],
     "timeOfDay": "午后",
     "title": "喜多川海梦 · 漫展高光·黑江雫 Cosplay",
@@ -60,6 +66,6 @@
       "sono_bisque_doll_wa_koi_wo_suru"
     ],
     "identityProseOverride": "Kitagawa Marin from My Dress-Up Darling, a gyaru with long blonde hair fading to pink tips, purple contact lenses for her Shizuku cosplay and silver ear piercings.",
-    "animaCaption": "One hand holds the parasol while the other waves toward the viewer beyond the photographers."
+    "animaCaption": "Shot from a dynamic slightly low three-quarter angle rising above the convention photographers, Marin poses in her Shizuku Kuroe gothic lolita cosplay holding a frilled parasol in one hand. Spotting the viewer beyond the flashing cameras, she waves brightly under dramatic hall spotlights."
   }
 }

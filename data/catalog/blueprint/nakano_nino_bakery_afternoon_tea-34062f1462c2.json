@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_bakery_afternoon_tea",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1856,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_bakery_afternoon_tea",
     "characterId": "nakano_nino",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "自信骄傲",
     "lighting": "法式拱窗洒下的透亮白昼日光与水晶吊灯暖光",
-    "camera": "medium shot, eye level",
+    "camera": "stylish slightly high three-quarter cafe-table angle framing flawless strawberry shortcake plate and confident smug smile, medium shot",
     "promptTokens": [
       "cafe",
       "bakery",
@@ -31,7 +31,11 @@
       "medium shot",
       "both hands",
       "leaning forward",
-      "warm lighting"
+      "warm lighting",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "bakery",
@@ -41,14 +45,18 @@
       "short_hair",
       "smug_smile",
       "confident",
-      "sunlight"
+      "sunlight",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Holding a porcelain plate with a flawless slice of strawberry cake in both hands, she leans gracefully toward the table with an alluring confident smile in the bright afternoon daylight.",
+    "promptProse": "Framed from a bright slightly high three-quarter perspective at the sunlit Revival patisserie table, short-haired Nino supports a porcelain plate of strawberry shortcake with both hands leaning forward with a confident smug smile.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands support the porcelain cake plate toward the table."
+    "animaCaption": "Framed from a bright slightly high three-quarter angle across the patisserie table, Nino leans in setting down a porcelain plate of strawberry shortcake with an alluring, confident smile."
   }
 }

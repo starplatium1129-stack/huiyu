@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_department_store_blueprint",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2816,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_department_store_blueprint",
     "characterId": "eta_shadow",
@@ -17,9 +17,9 @@
     "action": "趴在图纸边缘解说结构，年度最佳建筑师的招牌之作，出自这个随时会睡着的精灵之手",
     "timeOfDay": "day",
     "lighting": "建筑工作室高窗的明亮日光",
-    "camera": "cowboy_shot",
+    "camera": "cowboy shot, slightly high-angle three-quarter view across the sunlit drafting table",
     "mood": "慵懒自傲",
-    "promptProse": "Over the blueprint of Mitsugoshi's flagship store, Eta explains load-bearing arches in the tone of someone about to nap. Crisp morning sunlight pours through tall studio windows across the vast drafting table, illuminating architectural blueprints and detailed wooden models with clean geometry.",
+    "promptProse": "Framed from a slightly high three-quarter perspective overlooking the vast drafting table in bright morning sunlight, Eta leans casually over Mitsugoshi's flagship store blueprints and wooden scale models, pointing out load-bearing arches with the flat, drowsy look of someone about to nap.",
     "promptTokens": [
       "blueprint",
       "drafting table",
@@ -28,13 +28,27 @@
       "studio",
       "sunlight",
       "window light",
-      "bright room"
+      "bright room",
+      "cowboy shot",
+      "three-quarter view",
+      "slightly high angle",
+      "sleepy expression"
     ],
     "negativeTokens": [],
-    "animaCaption": "Architect of the Year, they called her. Eta yawned through the ceremony, probably. Crisp morning sunlight pours through tall studio windows across the vast drafting table, illuminating architectural blueprints and detailed wooden models with clean geometry.",
+    "animaCaption": "Viewed from a slightly high three-quarter angle across the sunlit drafting table, Eta leans drowsily over architectural blueprints and wooden scale models of Mitsugoshi's flagship store. Crisp morning window light cuts cleanly across the studio geometry and her unbothered, half-asleep expression.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "architect_studio",
+      "drafting_table",
+      "blueprint",
+      "scale_model",
+      "morning_sunlight",
+      "sleepy",
+      "three_quarter_view",
+      "high_angle"
+    ]
   }
 }

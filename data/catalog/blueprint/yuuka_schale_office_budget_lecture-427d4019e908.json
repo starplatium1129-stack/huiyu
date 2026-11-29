@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_schale_office_budget_lecture",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 915,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "一手叉腰，另一手托着计算器平板与账单文件，鼓腮说教",
-    "camera": "cowboy shot, eye level, tablet and receipts held together visible",
+    "camera": "seated teacher slightly low three-quarter angle looking up at her stern hands-on-hip lecture, cowboy shot",
     "category": "学园日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "傲娇关切",
     "negativeTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "Yuuka holds the calculator tablet and rejected snack receipts beside the teacher's desk, feigning sternness with her free hand on her hip. Warm afternoon light slants through the blinds across the bright office.",
+    "promptProse": "Shot from a seated teacher’s slightly low three-quarter perspective beside the Schale office desk, Yuuka leans slightly over holding the calculator tablet and rejected snack receipts with her free hand on her hip as warm afternoon sunlight slants through the blinds.",
     "promptTokens": [
       "hand on hip",
       "tablet",
@@ -30,7 +30,12 @@
       "afternoon",
       "pout",
       "sunlight",
-      "cowboy shot"
+      "cowboy shot",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "pov",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,12 +47,17 @@
       "hands_on_hips",
       "pout",
       "tsundere",
-      "school_uniform"
+      "school_uniform",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "pov",
+      "depth_of_field"
     ],
     "timeOfDay": "下午",
     "title": "早濑优香 · 夏莱办公室的说教与陪伴",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the tablet and rejected receipts while her free hand rests on her hip."
+    "animaCaption": "Shot from a seated teacher’s slightly low three-quarter angle beside the desk, she holds up the tablet and rejected receipts with her free hand on her hip."
   }
 }

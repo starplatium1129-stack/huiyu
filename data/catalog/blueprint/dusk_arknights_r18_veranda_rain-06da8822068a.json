@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_veranda_rain",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 574,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "独坐雨夜回廊，一手持墨碟、一手沿湿袍探向腿间，水墨游鱼环绕",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "moody slightly high three-quarter rainy-veranda angle looking down at soaked open black robe, ink dish, and painted black koi gliding across wet boards, cowboy shot",
     "category": "成人",
     "characterId": "dusk_arknights",
     "description": "成年夕独自坐在雨夜红木回廊的竹席上，湿透黑袍敞开并聚在腰际。她一手端着浅墨碟，另一手沿雨水探入腿间，黑色游鱼随呼吸在地板水光中显形。",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_ink_robe",
-    "promptProse": "She sits on a bamboo mat against a wooden pillar, her wet robe gathered at her waist, with an ink dish in one hand and the other beneath the robe hem. Dim lantern light breaks across the wet floorboards where painted black koi spread.",
+    "promptProse": "Captured from a moody slightly high three-quarter perspective along the rain-slick night veranda, Dusk sits on a bamboo mat leaning against a wooden pillar with her wet black robe opened topless, holding an ink dish while her other hand slips beneath the robe as inked koi ripple across wet boards.",
     "promptTokens": [
       "veranda",
       "wet black robe",
@@ -38,7 +38,11 @@
       "wooden pillar",
       "night",
       "lantern",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -47,10 +51,14 @@
       "rain",
       "night",
       "lantern",
-      "sitting"
+      "sitting",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "雨夜",
     "title": "夕 · 雨夜廊下",
-    "animaCaption": "One hand holds the ink dish; painted black koi spread across the wet floorboards."
+    "animaCaption": "Captured from a moody slightly high three-quarter angle along the dim lantern-lit rainy veranda, topless Dusk sits against the wooden pillar with her soaked black robe gathered at her waist, holding an ink dish in one hand while slipping the other beneath the hem as painted black koi swim across wet floorboards."
   }
 }

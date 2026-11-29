@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_supine_spread_legs_climax",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1055,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "sparkle_nsfw_supine_spread_legs_climax",
     "title": "花火 · 丝绸卧榻的双腿大开高潮失神",
@@ -15,7 +15,7 @@
     "action": "全裸仰卧被单上，双腿大开曲膝，双手抓紧床单，眼神涣散失神流口水娇喘",
     "timeOfDay": "深夜",
     "lighting": "匹诺康尼幻梦卧榻迷幻朱红纸灯与微醺柔光",
-    "camera": "upper body to knees, vertical framing, high angle POV",
+    "camera": "high angle, from above, pov, cowboy shot",
     "mood": "彻底失神",
     "sceneTags": [
       "bedroom",
@@ -25,26 +25,31 @@
       "lying_on_back",
       "spread_legs",
       "bare_breasts",
-      "pink_nipples",
       "climax",
-      "ahegao_light",
-      "parted_lips",
-      "drooling",
-      "heavy_blush"
+      "high_angle",
+      "from_above",
+      "pov"
     ],
-    "promptProse": "Sparkle lies nude with her knees bent and spread, gripping the crimson bedding through orgasm. A dim warm-yellow bedside spotlight reaches the crimson sheets.",
+    "promptProse": "Captured from an intimate high-angle POV looking down over crimson silk bedding under dim warm lantern glow, unclothed Sparkle arches back with knees bent and spread wide, fingers gripping the sheets through breathless climax while her fox mask rests beside her pillow.",
     "promptTokens": [
+      "adult",
+      "nude",
       "lying on bed",
+      "on back",
       "spread legs",
-      "blush",
-      "fox mask beside",
-      "kimono parted",
+      "bent knees",
+      "bare breasts",
+      "heavy blush",
+      "parted lips",
       "heavy breathing",
+      "fox mask beside",
       "traditional red lanterns",
-      "warm magical glow",
-      "dreamscape particles",
-      "volumetric lighting",
-      "soft silk sheets"
+      "warm ambient glow",
+      "soft silk sheets",
+      "high angle",
+      "from above",
+      "pov",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -66,6 +71,6 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "Dreamy amber lantern light and floating festival embers illuminate Sparkle's breathless, intoxicated surrender upon the bed."
+    "animaCaption": "Viewed from an intimate high-angle POV above rumpled crimson silk sheets bathed in warm amber lantern light, completely nude Sparkle lies back with knees bent and legs spread wide, clutching the bedding with parted lips and intoxicated, breathless blush beside her discarded fox mask."
   }
 }

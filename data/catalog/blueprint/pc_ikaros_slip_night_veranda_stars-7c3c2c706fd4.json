@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_night_veranda_stars",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19037,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_ikaros_slip_night_veranda_stars",
     "characterId": "ikaros",
@@ -15,7 +15,7 @@
     "action": "赤足立于木廊仰望星空，单手轻覆胸口感受微弱心跳",
     "timeOfDay": "繁星深夜",
     "lighting": "清透星月银光与身后纸门透出的淡暖室内光",
-    "camera": "侧前方中景，捕捉纯白轻纱随夜风扬起的轻盈感",
+    "camera": "ethereal slightly low three-quarter front-side veranda angle capturing billowing white silk dress against starry sky, medium shot",
     "mood": "空灵、纯粹、安静深沉的守候",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "barefoot",
       "moonlight",
       "wind",
-      "serene"
+      "serene",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "japanese wooden veranda",
@@ -42,10 +46,14 @@
       "warm shoji glow behind",
       "serene expression",
       "medium shot",
-      "outdoors"
+      "outdoors",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Standing barefoot on the quiet wooden veranda beneath a clear starry sky, Ikaros places one hand lightly over her chest as if listening to her own heartbeat. Cool moonlight and warm light from the shoji door behind her illuminate the liquid-soft white silk georgette dress billowing softly around her wings.",
-    "animaCaption": "Barefoot on the starlit veranda, she rests one hand over her chest as soft breeze lifts her white silk dress.",
+    "promptProse": "Shot from an ethereal slightly low three-quarter front-side perspective on the quiet wooden veranda under a starry night sky, barefoot Ikaros rests one hand over her heart as warm shoji glow and cool moonlight illuminate her billowing strapless white silk dress and wings.",
+    "animaCaption": "Shot from an ethereal slightly low three-quarter front-side angle along the starlit wooden veranda, barefoot Ikaros rests one hand over her chest as night wind lifts her strapless feather-trimmed white silk slip around her bare shoulders and wings.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strapless silk slip",

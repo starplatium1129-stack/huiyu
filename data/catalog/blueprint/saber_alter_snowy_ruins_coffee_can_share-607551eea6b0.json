@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_snowy_ruins_coffee_can_share",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 225,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_snowy_ruins_coffee_can_share",
     "title": "黑呆 · 寒风断壁的热咖啡分享",
@@ -15,7 +15,7 @@
     "action": "在残墙下避雪，两手各持一罐热咖啡，将其中一罐递向同行者",
     "timeOfDay": "冬日雪夜",
     "lighting": "自动售货机投射出的明亮白光与暴雪倒影",
-    "camera": "cowboy shot, eye level",
+    "camera": "atmospheric slightly low three-quarter angle beneath snowy ruined wall with warm coffee can offered forward in vending-machine glow, cowboy shot",
     "mood": "傲慢体贴",
     "sceneTags": [
       "snowy_ruins",
@@ -27,9 +27,11 @@
       "black_winter_coat",
       "visible_breath",
       "vending_light",
-      "medium_shot"
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Sheltering beneath the broken wall, she holds a sealed coffee can in each hand and offers one toward the offscreen viewer; vending-machine light falls across the snow.",
+    "promptProse": "Framed from a quiet slightly low three-quarter perspective beneath a snow-dusted ruined wall, Saber Alter cradles a sealed hot coffee can in each hand extending one toward the viewer as warm vending-machine glow cuts through snowy twilight.",
     "promptTokens": [
       "coffee can",
       "snow",
@@ -38,7 +40,12 @@
       "cowboy shot",
       "offering can",
       "visible breath",
-      "vending light"
+      "vending light",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable labels"
@@ -50,6 +57,6 @@
       "winter",
       "coffee"
     ],
-    "animaCaption": "She holds a sealed coffee can in each hand, offering one from beneath the broken wall."
+    "animaCaption": "Framed from a quiet slightly low three-quarter shelter angle in glowing vending-machine light against drifting snow, she holds a hot coffee can in each gloved hand extending one toward you through pale winter breath."
   }
 }

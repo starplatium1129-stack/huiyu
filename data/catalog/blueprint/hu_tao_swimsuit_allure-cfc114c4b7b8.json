@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3284,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "hu_tao_swimsuit_allure",
     "characterId": "hu_tao",
@@ -14,7 +14,7 @@
     "location": "热带海湾旁阳光明媚的浅水礁石珊瑚沙滩",
     "timeOfDay": "上午盛阳",
     "lighting": "灿烂明亮的夏日纯白强日光照亮清澈水花，半透明的水幽灵在阳光下折射出水晶般的彩色虹光",
-    "camera": "medium shot, dynamic Dutch angle, energetic and mischievous comic framing",
+    "camera": "water-skimming low dutch angle, foreshortened spray toward lens, dynamic depth of field",
     "mood": "古灵精怪、狡黠顽皮与让人无可奈何的欢脱可爱",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "flower_eyes",
       "brown_twintails",
       "mischievous_grin",
-      "bright_day"
+      "bright_day",
+      "from_below",
+      "low_angle",
+      "dutch_angle",
+      "foreshortening"
     ],
     "promptTokens": [
       "1girl",
@@ -49,11 +53,15 @@
       "cunning joyful grin",
       "sunny tropical beach",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "dutch angle",
+      "foreshortening"
     ],
     "negativeTokens": [],
-    "promptProse": "Hu Tao pounces playfully through the shallow turquoise tide in her plum-embroidered black bikini, joined by a floating translucent ghost wearing a tiny straw hat as she flashes a mischievous grin.",
-    "animaCaption": "Brilliant tropical sunlight sparkles through floating spirit bubbles as the quirky director launches a seaside prank.",
+    "promptProse": "Caught from a dynamic water-skimming low dutch angle with turquoise spray foreshortened toward the lens, Hu Tao pounces playfully through the sunlit shallows in her plum-embroidered black bikini alongside a translucent ghost in a tiny straw hat.",
+    "animaCaption": "Caught from a water-skimming low tilted wide angle with splashing droplets rushing toward the lens, Hu Tao pounces playfully after her straw-hat ghost companion.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

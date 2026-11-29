@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_bedroom_ribbon_box",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19063,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_bedroom_ribbon_box",
     "characterId": "shiiba_tsumugi",
@@ -15,7 +15,7 @@
     "action": "跪坐床边地毯举起发带在耳畔比划，羞涩期待地抬头询问",
     "timeOfDay": "夜晚",
     "lighting": "柔和暖黄台灯照亮浅杏棉纱碎褶与细腻神态",
-    "camera": "平视中景，木盒发带与少女娇柔睡姿自然融合",
+    "camera": "intimate slightly high three-quarter rug-level angle looking down over open ribbon box and her shy upward glance, medium shot",
     "mood": "纯真、娇羞、卸下伪装后的小小幸福",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "blushing",
       "shy_smile",
       "warm_lighting",
-      "night"
+      "night",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "cozy bedroom",
@@ -42,10 +47,15 @@
       "warm lamp light",
       "night",
       "medium shot",
-      "indoors"
+      "indoors",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "Kneeling on the soft rug beside her bed in front of an open wooden keepsake box, Tsumugi Shiiba holds a pastel ribbon beside her cheek to test how it looks. The soft apricot double-gauze sleep dress with puff sleeves and delicate ruffles brings out her unguarded femininity as she asks for an opinion with a shy blush.",
-    "animaCaption": "Kneeling by an open ribbon box in her warm bedroom, she holds a ribbon near her hair with a shy blush.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective beside the warm bedroom rug at night, Tsumugi Shiiba kneels before an open wooden keepsake box in her sheer ruffled apricot cotton-gauze nightdress, holding a pastel ribbon by her cheek and glancing up shyly.",
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle over the warm bedroom rug, Tsumugi kneels beside an open wooden ribbon box in her sheer puff-sleeved apricot cotton-gauze sleep dress holding a pastel ribbon near her hair with a shy upward blush.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer cotton gauze sleepwear",

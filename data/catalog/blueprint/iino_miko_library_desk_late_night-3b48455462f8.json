@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_library_desk_late_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2005,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "iino_miko_library_desk_late_night",
     "characterId": "iino_miko",
@@ -17,24 +17,39 @@
     "action": "弥子把金尖钢笔抵在唇间苦思冥想，微鼓的腮帮子带着可爱的孩子气",
     "timeOfDay": "night",
     "lighting": "学生会图书角暖调复古台灯与高耸书柜木质暖影",
-    "camera": "medium_shot",
+    "camera": "high angle, three-quarter view, medium shot",
     "mood": "宁静与坚毅",
-    "promptProse": "Surrounded by stacks of leather-bound law books in a late-night office, Iino Miko touches a fountain pen to her lips, deep in studious concentration under a warm desk lamp.",
+    "promptProse": "Captured from a gentle high three-quarter angle over a late-night study desk stacked with leather-bound law books, Iino Miko wears her charcoal formal suit and pauses with a fountain pen against her lips. The warm golden pool of the desk lamp illuminates her focused face against the shadowed bookshelves.",
     "promptTokens": [
       "reading book",
+      "fountain pen",
       "desk lamp glow",
       "library desk",
       "bookshelves",
-      "school uniform",
+      "charcoal suit",
+      "formal suit",
       "studying",
       "warm lighting",
-      "pencase",
-      "soft room shadows"
+      "soft room shadows",
+      "high angle",
+      "three-quarter view",
+      "medium shot"
     ],
-    "animaCaption": "The cozy gold beam of the library desk lamp illuminates Miko's focused expression as she studies late into the night.",
+    "animaCaption": "Viewed from a quiet high three-quarter angle beneath a glowing library desk lamp at night, Miko sits surrounded by stacks of law volumes in her tailored suit, touching a fountain pen to her lips in deep study.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "library",
+      "desk",
+      "bookshelves",
+      "desk_lamp",
+      "formal_suit",
+      "studying",
+      "high_angle",
+      "three_quarter_view",
+      "medium_shot"
+    ]
   }
 }

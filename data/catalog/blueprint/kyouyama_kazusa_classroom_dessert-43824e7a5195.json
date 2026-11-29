@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_classroom_dessert",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 869,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "坐课桌半褪成年礼服沾奶油",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "slightly high three-quarter angle across studio worktable, foreground cake plate blurred, medium shot",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Adult Kazusa sits at the edge of the studio worktable with her knees together, her white blouse slipped from one shoulder above the gray plaid skirt. She holds up the fingertip marked with cream toward the viewer; the half-eaten cake rests beside her in the mixed dusk and room light.",
+    "promptProse": "Viewed from a slightly elevated three-quarter angle across the private studio worktable with the half-eaten cake plate softly blurred in the foreground, adult Kazusa sits with knees together and one blouse shoulder slipped, raising her cream-marked fingertip toward the viewer in mixed dusk and warm room light.",
     "promptTokens": [
       "grey plaid skirt",
       "1girl",
@@ -43,7 +43,13 @@
       "knees together",
       "finger raised",
       "dusk",
-      "room light"
+      "room light",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "blurred foreground",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -52,10 +58,15 @@
       "desk",
       "cake",
       "after_office",
-      "intimate"
+      "intimate",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "timeOfDay": "放学后",
     "title": "杏山和纱 · 空私人工作室的私密甜点品尝",
-    "animaCaption": "She holds the cream-marked fingertip toward the viewer beside the half-eaten cake."
+    "animaCaption": "Viewed from a slightly elevated three-quarter angle across the private studio desk, she sits with one white-blouse shoulder slipped and offers a cream-marked fingertip beside the cake."
   }
 }

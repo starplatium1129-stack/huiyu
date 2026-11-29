@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_flowers_backstage",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2436,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_flowers_backstage",
     "characterId": "mitsukasa_ayase",
@@ -16,28 +16,41 @@
     "action": "绫濑拿起卡片读完，将它仔细塞回花束的包装纸里",
     "timeOfDay": "evening",
     "lighting": "warm dressing room light",
-    "camera": "medium shot",
+    "camera": "slightly high three-quarter vanity-side angle catching mirror bulbs, lush bouquet, and surprised gaze, medium shot",
     "mood": "意外",
-    "promptProse": "In the cozy clutter of a backstage green room, Ayase leans against a makeup-laden table, reading an elegant congratulatory greeting card extracted from a lush arrangement of fresh lilies and roses. Soft, theatrical vanity lighting casts a warm glow over her expressive eyes and glossy performance costume, while stage curtains and garment racks frame the lively background.",
+    "promptProse": "Viewed from a warm slightly elevated three-quarter angle beside the backstage dressing table, Ayase leans over cosmetics and brushes reading a congratulatory card from a lush bouquet of lilies and roses while glowing vanity bulbs frame her glossy costume.",
     "promptTokens": [
       "theater backstage green room",
-      "dressing table with cosmetics",
-      "fresh floral bouquet",
+      "cluttered dressing table",
+      "fresh bouquet of lilies and roses",
       "reading greeting card",
-      "theatrical vanity lights",
-      "warm glow",
+      "warm theatrical vanity bulbs",
       "glossy performance costume",
-      "stage curtains in background",
-      "garment racks",
+      "garment racks and stage curtains behind",
       "curious surprised expression",
-      "medium shot"
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Leaning beside the cluttered backstage dressing table, she reads a greeting card drawn from a lush bouquet of lilies and roses with curious surprise. Warm vanity bulbs glow across her glossy costume and the garment racks behind her.",
+    "animaCaption": "Viewed from a warm slightly elevated three-quarter angle past the vanity bulbs, she leans beside the dressing table reading a card pulled from a lush bouquet of lilies and roses.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "green_room",
+      "vanity_table",
+      "floral_bouquet",
+      "greeting_card",
+      "vanity_lights",
+      "garment_racks",
+      "curious_expression",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

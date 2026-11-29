@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_overlord_bridal_veil_rain_arcade",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3947,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "albedo_overlord_bridal_veil_rain_arcade",
     "characterId": "albedo_overlord",
@@ -16,23 +16,25 @@
     "action": "拢住身侧的裙摆，抬头看雨线从檐边变细",
     "timeOfDay": "雨后傍晚",
     "lighting": "廊外散射天光与石阶反光",
-    "camera": "回廊侧后方全身，头纱和拖尾同框",
+    "camera": "from behind, three-quarter rear angle, looking up, full body",
     "mood": "从容",
     "promptTokens": [
       "solo",
       "standing",
-      "holding",
+      "holding train",
       "looking up",
       "wedding dress",
       "veil",
       "rain",
       "stairs",
+      "stone arcade",
       "evening",
       "from behind",
+      "three-quarter rear view",
       "full body"
     ],
-    "promptProse": "Albedo waits beneath a stone arcade in a white satin wedding gown. She gathers the train to one side before stepping onto the wet stairs and looks up as rain thins beyond the eaves. A lace veil falls behind her horns, and the damp stones reflect the dim evening light.",
-    "animaCaption": "She waits at the dry edge of the stairs, holding her satin train clear of the rainwater.",
+    "promptProse": "Captured from a graceful three-quarter angle from behind beneath a sheltered stone colonnade, Albedo wears her white satin wedding gown and long lace veil draped behind her horns. Gathering her satin train neatly away from the wet stone steps, she looks up into the thinning evening rain.",
+    "animaCaption": "Framed from a poetic three-quarter rear full-body angle along a rainy evening stone arcade, Albedo pauses at the dry top of the stairs lifting her white satin bridal train clear of puddles, gazing upward beneath her horn-draped lace veil as rain softens.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -43,6 +45,18 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "wedding_dress",
+      "bridal_veil",
+      "rain",
+      "stone_arcade",
+      "stairs",
+      "evening",
+      "from_behind",
+      "three_quarter_view",
+      "looking_up",
+      "full_body"
+    ]
   }
 }

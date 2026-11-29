@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_seventh_scripture_cannon_strike",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1329,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "单臂肩抗巨型重火器第七圣典，神圣光辉汇聚炮口，眼神冷冽推了推眼镜架",
-    "camera": "cowboy shot, low angle, heavy artillery combat view",
+    "camera": "cowboy shot, dramatic low angle from below, dynamic artillery combat view",
     "category": "身份高光",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "mood": "冷彻重火",
     "negativeTokens": [],
     "outfitId": "official_burial_agency_habit",
-    "promptProse": "She braces the huge Seventh Scripture cannon against her shoulder on the abandoned industrial roof. Its white-gold muzzle glow lights her glove and resolute face against the cool night skyline.",
+    "promptProse": "Captured from a heroic low angle from below on the abandoned industrial rooftop, Ciel braces the colossal Seventh Scripture cannon against her shoulder in full combat stance. White-gold muzzle fire, flying sparks, and smoke plumes roar into the moonlit night sky, harshly illuminating her glasses, gloves, and resolute expression.",
     "promptTokens": [
       "seventh scripture",
       "massive cannon",
@@ -33,7 +33,11 @@
       "dramatic lighting",
       "flying sparks",
       "smoke plumes",
-      "battle stance"
+      "battle stance",
+      "cowboy shot",
+      "low angle",
+      "from below",
+      "dynamic angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,10 +49,14 @@
       "blue_dress",
       "glasses",
       "pushing_up_glasses",
-      "cold_gaze"
+      "cold_gaze",
+      "low_angle",
+      "from_below",
+      "dynamic_angle",
+      "cowboy_shot"
     ],
     "timeOfDay": "深夜月冷",
     "title": "希耶尔 · 第七圣典月下重炮制裁",
-    "animaCaption": "A blinding plume of holy muzzle fire erupts from the Seventh Scripture, blazing across the night sky and concrete ruins."
+    "animaCaption": "Shot from a dramatic low angle looking up across the moonlit industrial rooftop, Ciel braces the massive Seventh Scripture cannon against her shoulder as a blinding plume of holy fire erupts from its muzzle. Flying sparks and white-gold blast light cut sharply across her gloved grip and cold, resolute face."
   }
 }

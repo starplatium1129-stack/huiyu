@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_amusement_park",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 497,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "将棉花糖纸托放在身旁野餐桌上，腾出双手朝画面外的同行者比心。",
-    "camera": "medium shot, eye level, both heart-gesture hands and resting candy tray visible",
+    "camera": "medium shot, slightly low-angle three-quarter view across the sunlit picnic table",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "欢乐活力",
     "negativeTokens": [],
     "outfitId": "sfw_park_mint_denim",
-    "promptProse": "Marin makes a heart with both hands toward her companion outside the frame, her cotton-candy tray resting on the picnic table beside her. Upper-left sunlight lights her smile and pink hair tips; the table legs and railing cast separate slanting shadows across the foreground paving. Ferris-wheel supports rise beyond the rail, with a roller-coaster track crossing the distant summer clouds.",
+    "promptProse": "Framed from a bright slightly low three-quarter perspective across the amusement park picnic table, Marin makes a two-hand heart toward her offscreen companion beside a resting paper tray of cotton candy. Upper-left sun catches her pink hair tips and casts slanting shadows across the colored paving while the towering Ferris wheel and roller-coaster track sweep across summer clouds behind her.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -36,7 +36,9 @@
       "roller coaster",
       "railing",
       "cumulus clouds",
-      "cast shadow"
+      "cast shadow",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -51,10 +53,12 @@
       "colored_paving",
       "summer_clouds",
       "sunlit_hair",
-      "medium_shot"
+      "medium_shot",
+      "low_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "白天",
     "title": "喜多川海梦 · 游乐园夏日",
-    "animaCaption": "Both hands form a heart toward her offscreen companion, the cotton-candy tray resting beside her on the table."
+    "animaCaption": "Shot from a slightly low three-quarter angle across the amusement park picnic table, Marin forms a playful heart with both hands toward her offscreen companion while a paper tray of cotton candy rests beside her. Tall Ferris-wheel supports and a roller coaster rise against bright summer clouds behind her sunlit smile."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_sofa_lap_straddle_kiss",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2169,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "viper_sofa_lap_straddle_kiss",
     "characterId": "viper_nikke",
@@ -17,9 +17,9 @@
     "action": "侧坐在宽大的真丝沙发上，贴身的粉白露脐短上衣衬托出纤细柔韧的腰肢",
     "timeOfDay": "night",
     "lighting": "soft warm indoor downlights paired with pink neon mood strip along baseboards",
-    "camera": "medium shot, eye level",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "温存与俏皮",
-    "promptProse": "Seated sideways across a wide velvet sofa in a softly lit living room, Viper rests her chin on one palm and gives a playful wink while biting her lower lip. Warm ambient light highlights her relaxed posture and teasing glance.",
+    "promptProse": "Framed from an alluring slightly high three-quarter angle beside a wide velvet living-room sofa, Viper lounges sideways in her fitted pink crop top, cropped bolero jacket, and pleated miniskirt. Resting her chin in one palm as warm ambient light softens the room, she delivers a teasing wink while biting her lower lip.",
     "promptTokens": [
       "sitting",
       "sofa",
@@ -27,14 +27,16 @@
       "winking",
       "biting lip",
       "smirk",
-      "looking at viewer",
+      "looking up",
       "living room",
       "warm lighting",
       "soft shadows",
+      "slightly high angle",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lounging sideways on a plush velvet sofa in her tight pink crop top, open cropped bolero, and pleated miniskirt, she props her cheek on one hand and winks teasingly at the viewer while lightly biting her lower lip in warm room light.",
+    "animaCaption": "Viewed from a sultry slightly high three-quarter angle across a plush velvet sofa, Viper lounges sideways in her fitted pink crop top, open cropped bolero, pleated miniskirt, and thigh-high stockings, propping her cheek on one hand to wink and lightly bite her lower lip in warm light.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +54,17 @@
       "bare shoulders",
       "thighhighs"
     ],
-    "nsfwProse": "She wears a fitted pink crop top under a cropped black-and-pink bolero jacket with a short pleated miniskirt and thigh-high stockings, baring her midriff, navel, and collarbones."
+    "nsfwProse": "She wears a fitted pink crop top under a cropped black-and-pink bolero jacket with a short pleated miniskirt and thigh-high stockings, baring her midriff, navel, and collarbones.",
+    "sceneTags": [
+      "living_room",
+      "sofa",
+      "crop_top",
+      "miniskirt",
+      "winking",
+      "warm_lighting",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_shot"
+    ]
   }
 }

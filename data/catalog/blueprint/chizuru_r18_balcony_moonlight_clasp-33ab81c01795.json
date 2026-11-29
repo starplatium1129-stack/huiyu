@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_balcony_moonlight_clasp",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1882,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_r18_balcony_moonlight_clasp",
     "characterId": "mizuhara_chizuru",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "紧张情动",
     "lighting": "窗外繁华城市霓虹夜景与月华冷光",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "cowboy shot, from behind, side three-quarter angle, slightly low angle, intimate framing",
     "promptTokens": [
       "adult",
       "window",
@@ -33,12 +33,15 @@
       "night city view",
       "intimate",
       "cowboy shot",
+      "from behind",
+      "three-quarter view",
+      "slightly low angle",
       "palms on glass",
       "head tilted back",
       "unzipped dress",
-      "neon_lights",
-      "window_light",
-      "soft_lighting"
+      "neon lights",
+      "window light",
+      "soft lighting"
     ],
     "sceneTags": [
       "window",
@@ -48,14 +51,18 @@
       "bare_shoulders",
       "dress_unzipped",
       "hands_on_window",
-      "heavy_blush"
+      "heavy_blush",
+      "from_behind",
+      "three_quarter_view",
+      "low_angle",
+      "side_angle"
     ],
-    "promptProse": "Pressing her palms against the high-rise window overlooking the sparkling city night, her elegant evening gown unzipped to reveal an ivory spine as she arches her head in shuddering pleasure.",
+    "promptProse": "Captured from a slightly low three-quarter angle from behind beside the high-rise window, Chizuru presses both palms flat against the glass overlooking sparkling city lights, her formal evening gown unzipped to expose her bare shoulders and ivory back as she arches her head back in flushed, shuddering pleasure.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both palms rest against the window overlooking the city."
+    "animaCaption": "Viewed from a slightly low three-quarter angle from behind beside the floor-to-ceiling window, Chizuru presses both palms against the glass overlooking neon city lights with her evening gown unzipped down her bare back. She tilts her flushed face back in shuddering, breathless pleasure."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_bridal_vow_white_dress",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1497,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_bridal_vow_white_dress",
     "title": "山田杏奈 · 白裙时装秀的谢幕",
@@ -16,7 +16,7 @@
     "action": "在白裙时装秀T台尽头站稳，双手捧白玫瑰，听见加油声后微笑谢幕。",
     "timeOfDay": "evening",
     "lighting": "white runway spotlights",
-    "camera": "full body, eye level",
+    "camera": "full body, dramatic low-angle three-quarter runway perspective from the audience edge",
     "mood": "超模高光、唯你一人",
     "sceneTags": [
       "fashion_show",
@@ -30,9 +30,12 @@
       "smile",
       "brown_eyes",
       "stage_spotlight",
-      "medium_full_shot"
+      "full_body",
+      "low_angle",
+      "from_below",
+      "three_quarter_view"
     ],
-    "promptProse": "At the runway tip, she holds the roses in both hands and smiles toward a familiar face in the audience, the long train spread behind her under white spotlights.",
+    "promptProse": "Captured from a radiant low three-quarter full-body perspective rising from the audience edge toward the runway tip, Yamada clasps a bouquet of white roses in both hands with her sweeping white bridal train spread behind her, smiling brightly under dramatic white spotlights.",
     "promptTokens": [
       "white roses",
       "runway",
@@ -41,7 +44,10 @@
       "holding bouquet",
       "both hands",
       "smile",
-      "white spotlight"
+      "white spotlight",
+      "low angle",
+      "from below",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -55,6 +61,6 @@
       "iconic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "The long train spreads behind her at the runway tip."
+    "animaCaption": "Shot from a dramatic low three-quarter angle at the audience edge looking up toward the spotlighted runway tip, Yamada stands in a sweeping white bridal gown and veil holding a bouquet of white roses in both hands. Her long train fans behind her beneath crisp white stage spotlights as she smiles warmly toward a familiar face in the crowd."
   }
 }

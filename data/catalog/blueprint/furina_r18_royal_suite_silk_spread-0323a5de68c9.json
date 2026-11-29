@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_royal_suite_silk_spread",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_r18_royal_suite_silk_spread",
     "title": "芙宁娜 · 贵宾套房的丝绸初绽",
@@ -15,7 +15,7 @@
     "action": "斜倚于深蓝缎面床榻，双腿屈膝侧拢，双手轻抱膝头，双眸明亮含情直视观众",
     "timeOfDay": "夜晚",
     "lighting": "壁炉暖火与床头灯暖调侧光",
-    "camera": "from front, facing viewer, intimate cowboy shot, eye level",
+    "camera": "high-angle three-quarter bedside view, looking up from blue silk sheets, cowboy shot",
     "mood": "舞台落幕后的纯粹与温柔依恋",
     "sceneTags": [
       "opera_house",
@@ -24,13 +24,15 @@
       "blue_sheets",
       "fireplace",
       "silk_slip",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Furina sits on the royal suite bed facing the viewer in a lustrous white silk slip dress with delicate thin straps, revealing her slender collarbone, soft cleavage, and bare legs against deep blue silk sheets; warm chandelier light illuminates her tear-kissed heterochromatic eyes and rosy blush.",
+    "promptProse": "Captured from a gentle high-angle three-quarter view beside the canopy bed, Furina sits with knees drawn up in a lustrous white silk slip dress revealing her slender collarbone, soft cleavage, and bare legs against deep blue sheets, glancing up with tear-kissed heterochromatic eyes in warm chandelier light.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking at viewer",
       "eye contact",
       "white silk slip dress",
@@ -49,7 +51,12 @@
       "teary heterochromia eyes",
       "crystal chandelier",
       "warm romantic lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "high angle",
+      "looking up",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -68,6 +75,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Facing the viewer on the royal suite bed, her white silk slip dress reveals her collarbone, cleavage, and bare legs amid blue silk sheets."
+    "animaCaption": "Captured from a gentle high-angle three-quarter bedside view, her white silk slip reveals her collarbone, cleavage, and bare legs as she looks up from the blue sheets."
   }
 }

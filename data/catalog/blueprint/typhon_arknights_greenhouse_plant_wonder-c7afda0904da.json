@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_greenhouse_plant_wonder",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 701,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "typhon_arknights_greenhouse_plant_wonder",
     "characterId": "typhon_arknights",
@@ -16,7 +16,7 @@
     "mood": "认真规划共同出游的期待",
     "lighting": "书店窗边漫射日光",
     "timeOfDay": "周末下午",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter bookstore aisle view over the open travel atlas",
     "outfitId": "charcoal_city_date",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,9 @@
       "looking_at_viewer",
       "standing",
       "window_light",
-      "cowboy_shot"
+      "cowboy_shot",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "atlas",
@@ -38,13 +40,15 @@
       "cowboy shot",
       "holding open book",
       "smile",
-      "window light"
+      "window light",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Typhon supports the open travel book in one arm and points to the lakeside cabin photograph with her free hand. She tilts the page toward the viewer with a questioning smile in the soft bookstore window light.",
+    "promptProse": "Viewed from a warm slightly high three-quarter perspective in a quiet sunlit bookstore aisle, Typhon supports an open travel book on one arm and taps a lakeside-cabin photo, tilting the pages toward the viewer with a bright, inviting smile.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One arm supports the atlas while her free hand points to the lakeside-cabin photograph for the viewer."
+    "animaCaption": "Captured from a cozy slightly high three-quarter angle beside sunlit bookstore shelves, Typhon cradles an open travel atlas in one arm and points to a lakeside-cabin photograph with her free hand. Tilting the page toward the viewer, she offers a questioning, eager smile in soft window light."
   }
 }

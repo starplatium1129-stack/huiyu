@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_poolside_black_bikini_splashing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1290,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "akeno_poolside_black_bikini_splashing",
     "title": "姬岛朱乃 · 阳光池畔的水光嬉戏",
@@ -15,7 +15,7 @@
     "action": "坐在池畔双脚踢水，单手轻捧池水撩向前方，歪头露出魅惑灿烂的笑容",
     "timeOfDay": "夏日午后",
     "lighting": "水面反射出的金蓝相间波纹光晕",
-    "camera": "full body, eye level",
+    "camera": "sparkling slightly low three-quarter full-body infinity-pool angle capturing sunlit water splash and playful glance",
     "mood": "开朗调戏",
     "sceneTags": [
       "swimming_pool",
@@ -26,9 +26,13 @@
       "wet_skin",
       "wet_hair",
       "splashing_water",
-      "seductive_smile"
+      "seductive_smile",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "dutch_angle",
+      "depth_of_field"
     ],
-    "promptProse": "Seated on the infinity-pool edge, she kicks her feet in the water and scoops a splash toward the viewer with one hand. Sunlight catches the droplets while blue-and-gold water reflections ripple over the wet tiles.",
+    "promptProse": "Shot from a sparkling slightly low, gently tilted three-quarter full-body perspective beside the sun-drenched infinity pool, Akeno sits at the wet tiled rim in her black string bikini kicking ripples and scooping glittering droplets toward the viewer.",
     "promptTokens": [
       "infinity pool",
       "sitting",
@@ -41,7 +45,11 @@
       "wet hair",
       "water reflection",
       "sunlight",
-      "tilted head"
+      "tilted head",
+      "slightly low angle",
+      "three-quarter view",
+      "dutch angle",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +59,6 @@
       "summer",
       "pool"
     ],
-    "animaCaption": "She kicks the water with both feet and scoops a splash toward the viewer."
+    "animaCaption": "Shot from a sparkling slightly low tilted three-quarter full-body angle along the infinity pool rim, wet-skinned Akeno kicks water with both feet and scoops a sunlit splash toward you with a teasing smile."
   }
 }

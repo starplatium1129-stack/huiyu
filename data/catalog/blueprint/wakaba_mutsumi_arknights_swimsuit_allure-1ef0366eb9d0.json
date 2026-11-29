@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3139,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_swimsuit_allure",
     "characterId": "wakaba_mutsumi_arknights",
@@ -14,7 +14,7 @@
     "location": "海岸防风松林边缘的木质长椅",
     "timeOfDay": "傍晚",
     "lighting": "阴天傍晚清淡柔和的冷光，无多余阴影",
-    "camera": "side view, eye level, medium shot",
+    "camera": "side profile, slightly low angle, medium shot",
     "mood": "沉默孤僻、寡言淡然、内向笨拙的真诚",
     "adult": true,
     "sampleRating": "R15",
@@ -31,10 +31,10 @@
       "wooden_bench",
       "sage_green_tankini",
       "eating_cucumber",
-      "green_hair",
-      "quiet_expression",
       "overcast_dusk",
-      "introverted"
+      "side_profile",
+      "slightly_low_angle",
+      "medium_shot"
     ],
     "promptTokens": [
       "sitting",
@@ -49,13 +49,13 @@
       "overcast",
       "twilight",
       "soft cool light",
-      "side view",
-      "eye level",
+      "side profile",
+      "slightly low angle",
       "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Wakaba Mutsumi sits quietly with her legs neatly together on a weathered wooden bench bordering seaside pine woods at overcast dusk, wearing a restrained sage-green and slate-grey high-neck layered crop-top tankini and boy-cut swim shorts. Holding a small container of chilled cucumber slices in both hands as sea wind stirs her long green hair, she looks out calmly toward the grey-blue sea.",
-    "animaCaption": "Seated neatly with knees together on a weathered wooden bench by the coastal pines in a sage-green high-neck layered tankini and grey boyshorts, she nibbles a chilled cucumber slice from a plastic box in her hands. Soft overcast dusk light and a gentle sea breeze drift across the quiet shore.",
+    "promptProse": "Captured in a quiet slightly low side profile on a weathered wooden bench bordering seaside pine woods at twilight, Wakaba Mutsumi sits with knees neatly together in her sage-green and slate-grey high-neck layered tankini and boy-cut swim shorts. Holding a small box of chilled cucumber slices, she gazes calmly across the grey-blue sea as cool dusk wind drifts through her long green hair.",
+    "animaCaption": "Framed in a calm slightly low side profile on a weathered coastal bench by the pines at overcast dusk, Mutsumi sits neatly in her sage-green high-neck layered tankini and grey boyshorts, nibbling a chilled cucumber slice as sea wind stirs her green hair.",
     "nsfwTokens": [
       "sage green tankini",
       "high-neck crop top",

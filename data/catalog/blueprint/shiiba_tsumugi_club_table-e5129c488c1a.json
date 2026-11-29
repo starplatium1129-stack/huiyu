@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_club_table",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2411,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_club_table",
     "characterId": "shiiba_tsumugi",
@@ -16,24 +16,43 @@
     "action": "她又添了一笔，免得有人忘记集合时间",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "cowboy shot",
+    "camera": "slightly high three-quarter side angle over sunlit clubroom table as she writes a note, cowboy shot",
     "mood": "认真",
-    "promptProse": "At a table in the club room, Tsumugi writes one last reminder on a page before leaving it for her friends.",
+    "promptProse": "Viewed from a warm slightly high three-quarter perspective across the quiet club room table, Tsumugi leans forward with pencil in hand to jot one last reminder for her friends as soft window daylight brightens the tabletop.",
     "promptTokens": [
-      "club room",
-      "table",
-      "writing",
-      "paper",
-      "pencil",
-      "window light",
-      "cowboy shot"
+      "quiet school club room",
+      "wooden table",
+      "leaning slightly forward",
+      "writing reminder on paper with pencil",
+      "steadying page with other hand",
+      "scattered club stationery",
+      "soft afternoon window daylight",
+      "gentle thoughtful smile",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking down",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Leaning over the club room table with a pencil poised in hand, she jots one last meeting reminder onto a sheet of paper while steadying the page with her other hand. Soft window daylight brightens the quiet tabletop.",
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle over the sunlit clubroom table, she steadies a sheet of paper and jots down a parting meeting reminder in pencil.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "club_room",
+      "wooden_table",
+      "writing",
+      "notepad",
+      "pencil",
+      "window_light",
+      "focused_smile",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view"
+    ]
   }
 }

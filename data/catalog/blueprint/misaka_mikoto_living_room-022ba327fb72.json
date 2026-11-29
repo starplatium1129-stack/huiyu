@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_living_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 397,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "盘腿坐在客厅地毯上，双手操作游戏手柄",
-    "camera": "medium shot",
+    "camera": "medium shot, slightly high-angle three-quarter side view across the night living-room rug",
     "category": "温馨日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "放松畅快",
     "negativeTokens": [],
     "outfitId": "casual",
-    "promptProse": "Mikoto sits cross-legged with both hands on the controller, watching the off-frame screen. Its cool glow meets the warm table lamp across her face.",
+    "promptProse": "Seen from a cozy slightly high three-quarter side vantage over the living-room rug at night, Mikoto sits cross-legged holding a game controller in both hands, her face split between the cool glow of the off-frame screen and a warm bedside lamp.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -33,7 +33,10 @@
       "looking at screen",
       "screen light",
       "table lamp",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view",
+      "side angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,10 +45,13 @@
       "handheld_game",
       "lamp",
       "night",
-      "indoor"
+      "indoor",
+      "high_angle",
+      "three_quarter_view",
+      "side_angle"
     ],
     "timeOfDay": "夜晚",
     "title": "御坂美琴 · 客厅游戏",
-    "animaCaption": "Both hands hold the controller as she watches the offscreen display from the rug."
+    "animaCaption": "Captured from a relaxed slightly high three-quarter side angle across the living-room rug at night, Mikoto sits cross-legged gripping a game controller in both hands as she focuses intently on the offscreen display. Cool screen light meets the warm table lamp across her face."
   }
 }

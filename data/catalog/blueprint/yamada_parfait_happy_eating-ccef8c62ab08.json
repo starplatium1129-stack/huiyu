@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_parfait_happy_eating",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1494,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_parfait_happy_eating",
     "title": "山田杏奈 · 甜品店特盛巨无霸芭菲的幸福笑颜",
@@ -16,7 +16,7 @@
     "action": "坐在餐厅卡座上，用长勺递来草莓奶油，嘴角带着奶油痕迹开心微笑。",
     "timeOfDay": "afternoon",
     "lighting": "bright restaurant interior lights",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, angled across-booth three-quarter perspective, slightly low angle at the dessert cafe",
     "mood": "吃货幸福、甜蜜喂食",
     "sceneTags": [
       "family_restaurant",
@@ -32,9 +32,12 @@
       "smile",
       "ponytail",
       "bright_interior_light",
-      "medium_shot"
+      "medium_shot",
+      "three_quarter_view",
+      "low_angle",
+      "angled_composition"
     ],
-    "promptProse": "From the booth, she offers a long spoon of strawberry and cream toward the offscreen viewer, smiling with a trace of cream at her mouth under the bright restaurant lights.",
+    "promptProse": "Seen from a cheerful slightly low three-quarter perspective across the bright restaurant booth, Yamada leans slightly forward offering a long spoonful of towering strawberry-chocolate parfait toward the offscreen viewer, beaming with a dab of whipped cream at her lip.",
     "promptTokens": [
       "parfait",
       "spoon",
@@ -43,7 +46,9 @@
       "offering spoon",
       "smile",
       "cream on mouth",
-      "restaurant light"
+      "restaurant light",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -55,6 +60,6 @@
       "daily",
       "date"
     ],
-    "animaCaption": "She offers the long spoon toward the viewer outside the frame."
+    "animaCaption": "Framed from an upbeat slightly low angled three-quarter perspective across the bright family-restaurant booth, Yamada holds out a long dessert spoon piled with strawberry and whipped cream toward the viewer. A tiny dab of cream clings to the corner of her joyful smile beneath warm interior lights."
   }
 }

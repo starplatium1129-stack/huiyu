@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_abandoned_classroom",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 858,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "坐桌沿抬起一条腿，用双手收紧大腿绷带。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, dramatic side light",
+    "camera": "three-quarter side angle with dramatic sunset rim light, slightly high view across desk, medium shot",
     "category": "成人私密",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "patrol_shirt_stockings",
-    "promptProse": "After patrol, Hina sits on the reinforced desk and tightens a bandage around her raised thigh with both hands beside the medical kit. Evening sunlight enters through the broken window from the side.",
+    "promptProse": "Viewed from a slightly elevated three-quarter side angle across the operations room desk, Hina sits with her shirt parted and tightens a bandage around her raised stockinged thigh beside the open medical kit as sunset light slices through the broken window.",
     "promptTokens": [
       "adult",
       "1girl",
@@ -45,7 +45,11 @@
       "both hands on bandage",
       "broken window",
       "side lighting",
-      "medium shot"
+      "medium shot",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -54,10 +58,14 @@
       "ruin",
       "bandage",
       "sunset",
-      "intimate"
+      "intimate",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "黄昏",
     "title": "空崎日奈 · 废弃私人工作室里的包扎时刻",
-    "animaCaption": "Both hands tighten the bandage around her raised thigh beside the medical kit on the reinforced desk."
+    "animaCaption": "Viewed from a slightly elevated three-quarter side angle across the reinforced desk, both hands tighten a bandage around her raised thigh beside the medical kit."
   }
 }

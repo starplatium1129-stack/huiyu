@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_school_swimsuit_towel_bench",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19036,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_ikaros_school_swimsuit_towel_bench",
     "characterId": "ikaros",
@@ -15,7 +15,7 @@
     "action": "端坐木长椅膝放白毛巾，轻展微湿双翼吹风休息",
     "timeOfDay": "晴朗午后",
     "lighting": "树叶间筛落的斑驳晴光与池水柔和反光",
-    "camera": "四分之三全身，兼顾泳池背景与舒展羽翼",
+    "camera": "relaxed slightly low three-quarter full-body poolside bench angle framing drying wings, chilled tea, and shimmering pool",
     "mood": "宁静、乖巧、夏日微风的安适",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,10 @@
       "barefoot",
       "dappled_sunlight",
       "gentle_expression",
-      "full_body"
+      "full_body",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "poolside wooden bench",
@@ -42,10 +45,13 @@
       "summer afternoon",
       "gentle calm expression",
       "full body",
-      "outdoors"
+      "outdoors",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Seated neatly on a wooden bench along the shaded edge of the school pool, Ikaros rests a neatly folded white towel on her lap beside a chilled bottle of barley tea. She spreads her damp wings slightly to dry in the warm afternoon breeze while dappled sunlight flickers across the tiles.",
-    "animaCaption": "Seated neatly on the shaded poolside bench with a folded towel on her lap, she airs her wings in the breeze.",
+    "promptProse": "Framed from a relaxed slightly low three-quarter full-body angle along the leafy shaded poolside bench, Ikaros sits neatly barefoot with a folded white towel on her lap beside chilled barley tea, spreading her damp wings slightly in dappled afternoon sunlight.",
+    "animaCaption": "Framed from a relaxed slightly low three-quarter full-body angle along the shaded poolside bench, she sits barefoot with a folded white towel on her lap airing her damp wings in the afternoon breeze.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_hsr_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3386,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_hsr_swimsuit_allure",
     "characterId": "firefly_hsr",
@@ -14,7 +14,7 @@
     "location": "夜间泛着蓝色生物荧光的梦幻浅海与银白色细沙海滩",
     "timeOfDay": "繁星深夜",
     "lighting": "幽蓝深邃的夜空银河星光与海浪中翻滚的莹蓝生物荧光，在身躯与发丝边缘点亮梦幻微芒",
-    "camera": "medium full shot, tracking shot moving backwards, magical fantasy night atmosphere",
+    "camera": "slightly low angle, three-quarter view, full body",
     "mood": "梦幻纯真、深情依恋与珍惜每分每秒的温柔",
     "adult": true,
     "sampleRating": "R15",
@@ -31,10 +31,11 @@
       "night_beach",
       "starry_sky",
       "milky_way",
-      "walking_backwards",
       "hands_behind_back",
-      "silver_hair",
-      "gentle_affection"
+      "mint_green_bikini",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "full_body"
     ],
     "promptTokens": [
       "1girl",
@@ -49,12 +50,15 @@
       "starry night sky",
       "milky way",
       "sweet tender smile",
+      "slightly low angle",
+      "three-quarter view",
+      "full body",
       "depth of field",
       "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Firefly walks backwards along the shore at night in her mint-cyan halter bikini and sheer windbreaker, hands clasped behind her back as glowing bioluminescent surf washes around her feet beneath the starry Milky Way.",
-    "animaCaption": "Bioluminescent azure foam illuminates her silver hair as she walks backward along the starlit tide.",
+    "promptProse": "Framed from a magical slightly low three-quarter angle moving ahead of her along a moonless night beach, Firefly walks barefoot through luminous azure surf in her mint-cyan halter bikini and translucent windbreaker. Clasping her hands behind her back beneath the sparkling Milky Way, she turns a sweet, glowing smile toward the camera.",
+    "animaCaption": "Shot from a dreamy slightly low three-quarter angle along a starlit shoreline, Firefly steps along glowing bioluminescent blue waves in her mint-cyan halter bikini and sheer windbreaker with hands clasped behind her back and a tender smile beneath the Milky Way.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

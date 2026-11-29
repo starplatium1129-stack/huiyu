@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_morning_pillow_wake",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19038,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_ikaros_slip_morning_pillow_wake",
     "characterId": "ikaros",
@@ -15,7 +15,7 @@
     "action": "屈膝坐在棉被间轻抱白枕，歪头柔声道早安",
     "timeOfDay": "初晴清晨",
     "lighting": "淡金朝霞穿过白帘洒满棉被与羽梢",
-    "camera": "平视中近景，柔焦前景突出亲近感与清晨温度",
+    "camera": "soft slightly high three-quarter futon close-up through gentle foreground blur capturing sunrise glow and head tilt",
     "mood": "纯真、温柔、毫无保留的信赖",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "morning_light",
       "bedroom",
       "gentle_smile",
-      "indoors"
+      "indoors",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "promptTokens": [
       "japanese bedroom",
@@ -42,10 +47,15 @@
       "golden morning light",
       "feathered wings",
       "medium close-up",
-      "indoors"
+      "indoors",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field"
     ],
-    "promptProse": "Seated among soft morning-lit blankets on the futon, Ikaros hugs a white pillow lightly against her chest and tilts her head with a quiet good-morning gaze. Warm sunrise light traces the delicate feathered micro-trim of her strapless white silk dress and softens the pale pink sheen of her folded wings.",
-    "animaCaption": "Seated on the sunlit futon hugging a white pillow, she tilts her head softly toward the viewer.",
+    "promptProse": "Seen from a warm slightly high three-quarter close-up framed through soft morning-lit foreground blur on the tatami futon, Ikaros sits with knees tucked hugging a white pillow against her strapless silk dress and tilting her head with a gentle good-morning smile.",
+    "animaCaption": "Seen from a warm slightly high three-quarter close-up through soft foreground blur over the sunlit futon, she hugs a white pillow lightly against her strapless white silk bodice tilting her head in a quiet morning smile.",
     "negativeTokens": [],
     "nsfwTokens": [
       "strapless nightdress",

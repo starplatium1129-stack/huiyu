@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_summer_beach_splashing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1366,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "asuna_summer_beach_splashing",
     "title": "结城明日奈 · 碧海晴空的细带比基尼戏水",
@@ -15,7 +15,7 @@
     "action": "赤脚踏在浅海浪花中后退，双手捧起海水向你泼洒，鲜红比基尼勾勒完美马甲线，笑容如夏日阳光般灿烂",
     "timeOfDay": "盛夏正午",
     "lighting": "热烈明朗的高饱和热带夏日强日光，海面泛着千万枚耀眼光斑",
-    "camera": "wide shot, energetic dynamic perspective, splashing water droplets in air, tropical paradise",
+    "camera": "exuberant low water-level tilted wide angle capturing sparkling seawater spray thrown toward lens under bright summer sun",
     "mood": "元气热情、性感迷人",
     "sceneTags": [
       "beach",
@@ -25,9 +25,14 @@
       "splashing_water",
       "wet_skin",
       "laughing",
-      "summer"
+      "summer",
+      "from_below",
+      "low_angle",
+      "dutch_angle",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "She backs through the shallows and scoops water toward the viewer outside the frame with both hands, laughing. Sunlight catches the spray above the foam.",
+    "promptProse": "Frozen from an exuberant water-skimming low tilted wide perspective in crystal turquoise shallows, Asuna laughs brightly as she scoops shimmering waves toward the camera with both hands under blazing summer sunshine.",
     "promptTokens": [
       "beach",
       "splashing",
@@ -37,7 +42,12 @@
       "wide shot",
       "both hands",
       "water spray",
-      "sunlight"
+      "sunlight",
+      "from below",
+      "low angle",
+      "dutch angle",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -52,6 +62,6 @@
       "summer",
       "swimsuit"
     ],
-    "animaCaption": "She splashes toward the viewer outside the frame."
+    "animaCaption": "Frozen from an exuberant water-skimming low tilted wide angle in bright summer surf, Asuna backs through sparkling shallows in her red bikini scooping glittering ocean spray toward you with joyful laughter."
   }
 }

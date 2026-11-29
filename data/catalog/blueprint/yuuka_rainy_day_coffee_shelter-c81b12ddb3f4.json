@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuuka_rainy_day_coffee_shelter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 914,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "双手捧着热咖啡杯端坐在木椅上，微缩肩膀，羞怯抬眸注视对面",
-    "camera": "medium close-up, eye level",
+    "camera": "first-person slightly high three-quarter angle across rainy cafe table, steaming latte foreground, medium close-up",
     "category": "约会日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "羞怯甜蜜",
     "negativeTokens": [],
     "outfitId": "rainy_cafe_sweater",
-    "promptProse": "Yuuka cups the latte in both hands and glances toward the viewer across the table, her beige coat hanging on the chair back. Cool rainy-window light meets the warm pendant glow on her face and the cup.",
+    "promptProse": "Viewed from a cozy first-person, slightly elevated three-quarter angle across the cafe table beside rain-streaked glass, Yuuka cups a steaming latte in both hands and glances up shyly while her beige coat drapes over the chair back.",
     "promptTokens": [
       "latte",
       "shy glance",
@@ -31,7 +31,12 @@
       "both hands",
       "blush",
       "warm lighting",
-      "cool lighting"
+      "cool lighting",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,12 +50,17 @@
       "steaming",
       "blush",
       "shy",
-      "turtleneck_sweater"
+      "turtleneck_sweater",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "timeOfDay": "午后阴雨",
     "title": "早濑优香 · 雨幕咖啡馆约会",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands cup the latte across from the viewer, her beige coat hanging on the chair back."
+    "animaCaption": "Viewed from a cozy first-person slightly elevated three-quarter angle across the rainy cafe table, both hands cup a steaming latte as she glances up shyly."
   }
 }

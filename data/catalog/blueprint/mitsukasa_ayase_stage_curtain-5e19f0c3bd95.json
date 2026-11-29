@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_stage_curtain",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2434,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_stage_curtain",
     "characterId": "mitsukasa_ayase",
@@ -16,27 +16,43 @@
     "action": "听到音乐响起，她抬起头，准备走向台前",
     "timeOfDay": "evening",
     "lighting": "stage light",
-    "camera": "cowboy shot",
+    "camera": "dramatic three-quarter side angle tucked behind heavy velvet stage curtain with sharp backlight rim, cowboy shot",
     "mood": "专注",
-    "promptProse": "Standing in the tight, shadowed space just behind the heavy velvet stage curtain, Ayase meticulously adjusts the high collar of her performance coat, her expression shifting into pure professional focus. Bright, high-contrast beams of white stage light spill through the edge of the curtain, illuminating dust particles dancing in the air and casting long, sharp shadows over the complex backstage rigging and stage cables visible in the dim background.",
+    "promptProse": "Framed from a crisp slightly low three-quarter side angle in the shadowed wing behind the heavy velvet stage curtain, Ayase adjusts the high collar of her performance coat as high-contrast white stage beams spill past the fabric edge, illuminating dancing dust and backstage rigging.",
     "promptTokens": [
-      "backstage",
+      "dim backstage wing",
       "heavy velvet stage curtain",
-      "adjusting coat collar",
-      "spilling stage light",
-      "dust particles",
-      "sharp shadows",
+      "adjusting high coat collar",
+      "spilling white stage beam",
+      "dancing dust particles",
+      "sharp high-contrast shadows",
       "backstage rigging and cables",
-      "professional focused expression",
+      "poised professional focus",
       "evening",
-      "cowboy shot"
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Tucked behind the heavy velvet stage curtain, she adjusts her coat collar with crisp composure as bright white stage beams spill past the fabric edge. Dancing dust motes and sharp shadows frame the backstage rigging around her.",
+    "animaCaption": "Framed from a crisp slightly low three-quarter side angle behind the heavy velvet curtain, she adjusts her coat collar with sharp stage beams cutting past the fabric edge.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "backstage",
+      "velvet_curtain",
+      "adjusting_collar",
+      "stage_spotlight",
+      "dust_motes",
+      "backlighting",
+      "focused_expression",
+      "from_side",
+      "three_quarter_view",
+      "slightly_low_angle"
+    ]
   }
 }

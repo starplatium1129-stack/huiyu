@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_cultural_butler_prince",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1841,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_cultural_butler_prince",
     "characterId": "yamada_ryo",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "帅气优雅",
     "lighting": "复古教室暖色烛台光芒与明亮窗光",
-    "camera": "medium shot, eye level",
+    "camera": "seated guest slightly low three-quarter angle, medium shot, depth of field",
     "promptTokens": [
       "tuxedo",
       "butler",
@@ -30,7 +30,11 @@
       "school festival",
       "medium shot",
       "candlelight",
-      "window light"
+      "window light",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "classroom",
@@ -41,14 +45,18 @@
       "teacup",
       "serving",
       "elegant",
-      "androgynous"
+      "androgynous",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Dressed in an immaculate black butler suit and white bowtie, she bows with one hand across her vest and presents a porcelain teacup on a saucer with cool, effortless aristocratic grace.",
+    "promptProse": "Seen from a seated guest’s slightly low three-quarter perspective, she bows in an immaculate black butler tuxedo and white bowtie with one hand across her vest while presenting a porcelain teacup on its saucer with cool aristocratic poise.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand rests across her vest while the other presents the teacup on its saucer."
+    "animaCaption": "Seen from a seated guest’s slightly low three-quarter angle, one hand rests across her butler vest while the other presents the teacup on its saucer."
   }
 }

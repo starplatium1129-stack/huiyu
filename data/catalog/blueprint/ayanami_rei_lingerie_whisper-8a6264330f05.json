@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3280,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "ayanami_rei_lingerie_whisper",
     "characterId": "ayanami_rei",
@@ -14,7 +14,7 @@
     "location": "第三新东京市第7区破旧公寓绫波丽的房间",
     "timeOfDay": "深夜",
     "lighting": "窗外路灯穿过破损纱窗投下的苍白死寂光斑，与空旷水泥墙面的冷灰阴影融为一体",
-    "camera": "克制而疏离的固定中景镜头，极简构图突出人偶般空灵脆弱的宿命感",
+    "camera": "austere slightly high three-quarter doorway angle emphasizing cold concrete solitude, single streetlight spill, and fragile stillness, medium shot",
     "mood": "疏离空灵、脆弱神秘、直击心灵的纯粹孤独",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "barefoot_concrete",
       "pale_skin",
       "single_streetlight",
-      "fragile_doll"
+      "fragile_doll",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "plain white tank top",
@@ -43,11 +47,16 @@
       "pale blue hair",
       "concrete floor",
       "barren room",
-      "streetlight"
+      "streetlight",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Rei Ayanami seated in profound solitude upon the edge of an austere single cot within her barren apartment. Clothed in a plain hospital-white seamless cotton tank and shorts, her hands rest folded over her knees while bare feet touch the cold floor. Her luminous crimson eyes peer toward the doorway, reflecting the lonely glow of an outdoor streetlight with fragile, doll-like stillness.",
-    "animaCaption": "Rei Ayanami seated in profound solitude upon the edge of an austere single cot within her barren apartment. Clothed in a plain hospital-white seamless cotton tank and shorts, her hands rest folded over her knees while bare feet touch the cold floor.",
+    "promptProse": "Viewed from an austere slightly high three-quarter doorway perspective across her barren concrete room, Rei Ayanami sits barefoot on the edge of a stark single iron cot in a seamless white cotton tank and shorts, hands neatly folded on her lap as lone outdoor streetlight touches her pale skin and quiet crimson gaze.",
+    "animaCaption": "Viewed from an austere slightly high three-quarter doorway angle across her barren apartment, barefoot Rei sits on the iron cot edge in a plain hospital-white cotton tank top and shorts with hands folded over her knees, crimson eyes catching lone streetlight glow.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_riverside_evening",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2439,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_riverside_evening",
     "characterId": "mitsukasa_ayase",
@@ -16,28 +16,43 @@
     "action": "风吹乱了头发，她抬手拢好，继续沿着空荡的步道往前走",
     "timeOfDay": "sunset",
     "lighting": "sunset light",
-    "camera": "cowboy shot",
+    "camera": "slightly low three-quarter side walking angle along sunset embankment with bridge silhouette receding, cowboy shot",
     "mood": "轻松",
-    "promptProse": "Strolling leisurely along a paved riverside embankment during sunset, Ayase gently lifts a hand to tuck stray windblown hair behind her ear. The horizon blazes with brilliant golden-orange twilight reflecting across the shimmering ripples of the wide river, while distant bridge silhouettes and illuminated streetlamps begin to sparkle in the dusk.",
+    "promptProse": "Captured from a breezy slightly low three-quarter side angle along the paved riverside embankment at dusk, Ayase walks leisurely tucking stray windblown hair behind her ear while golden-orange twilight reflects over the river and distant bridge silhouettes.",
     "promptTokens": [
-      "riverside embankment",
-      "paved path",
-      "walking outdoors",
+      "paved riverside embankment",
+      "walking leisurely outdoors",
       "wind blowing hair",
       "tucking hair behind ear",
-      "golden-orange sunset",
-      "shimmering water reflections",
+      "golden-orange twilight sunset",
+      "shimmering river ripples",
       "distant bridge silhouette",
-      "early streetlights",
-      "relaxed peaceful mood",
-      "cowboy shot"
+      "early glowing streetlamps",
+      "relaxed peaceful smile",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
-    "animaCaption": "Strolling along the paved riverside embankment at dusk, she lifts one hand to tuck windblown hair behind her ear in peaceful ease. Golden-orange sunset light shimmers across the river beneath early streetlamps and a distant bridge.",
+    "animaCaption": "Captured from a breezy slightly low three-quarter side angle along the sunset embankment, she tucks windblown hair behind her ear while golden twilight shimmers across the river.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "riverside",
+      "embankment",
+      "walking",
+      "windblown_hair",
+      "tucking_hair",
+      "sunset",
+      "water_reflection",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view"
+    ]
   }
 }

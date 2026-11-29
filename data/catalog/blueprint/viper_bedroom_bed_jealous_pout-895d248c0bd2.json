@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_bedroom_bed_jealous_pout",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2167,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "viper_bedroom_bed_jealous_pout",
     "characterId": "viper_nikke",
@@ -17,24 +17,38 @@
     "action": "坐在床边轻拽对方领带，腮帮微鼓吃醋撒娇，眨着碧绿眼眸要求承诺",
     "timeOfDay": "night",
     "lighting": "warm cozy fairy lights casting soft romantic golden bokeh",
-    "camera": "medium_shot",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "温存与俏皮",
-    "promptProse": "Sitting on the bed in a pink camisole, Viper pouts cutely while tugging partner tie, demanding attention with sparkling emerald eyes.",
+    "promptProse": "Framed from a close slightly high three-quarter angle over the edge of a cozy bed strung with warm fairy lights, Viper sits in her pink lace camisole tugging persistently at her partner's necktie. Puffing her cheeks in a jealous, blushing pout, she demands undivided attention with gleaming emerald eyes.",
     "promptTokens": [
+      "bedroom",
+      "sitting on bed",
+      "pink lace camisole",
+      "holding tie",
+      "pouting",
+      "blushing",
+      "demanding expression",
+      "fairy lights",
+      "looking up",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
+    ],
+    "negativeTokens": [],
+    "animaCaption": "Viewed from an intimate slightly high three-quarter angle beside a fairy-lit bedroom bed, Viper sits in her pink lace camisole tugging playfully on a necktie while pouting up with jealous, sparkling emerald eyes.",
+    "isNsfw": false,
+    "rating": "All",
+    "mature": false,
+    "adult": false,
+    "sceneTags": [
       "bedroom",
       "sitting_on_bed",
       "holding_tie",
       "pouting",
-      "blushing",
-      "demanding_expression",
       "fairy_lights",
+      "slightly_high_angle",
+      "three_quarter_view",
       "medium_shot"
-    ],
-    "negativeTokens": [],
-    "animaCaption": "Viper pouting cutely on the bed tugging partner tie with jealousy.",
-    "isNsfw": false,
-    "rating": "All",
-    "mature": false,
-    "adult": false
+    ]
   }
 }

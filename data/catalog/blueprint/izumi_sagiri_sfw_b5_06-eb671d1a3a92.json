@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1526,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_06",
     "title": "和泉纱雾 · 夏日祭的和服",
@@ -16,31 +16,35 @@
     "action": "一手收住浴衣袖口，盯着破掉的纸网懊恼地轻轻跺脚。",
     "timeOfDay": "夜晚",
     "lighting": "warm lantern light reflected from the goldfish basin",
-    "camera": "medium shot, environmental portrait",
+    "camera": "high angle, looking down, three-quarter medium shot",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "goldfish_scooping",
       "paper_scoop",
       "torn_paper",
       "yukata",
-      "holding_sleeve",
-      "frustrated",
       "lantern",
       "water_reflection",
       "festival",
       "evening",
+      "high_angle",
+      "looking_down",
       "medium_shot"
     ],
-    "promptProse": "She gathers the loose yukata sleeve with one hand and studies the torn paper net held in the other; warm lantern light glints on the stall basin beside her frustrated face.",
+    "promptProse": "Framed from a warm high three-quarter angle above a summer festival goldfish stall, Sagiri gathers her loose yukata sleeve with one hand while staring down at a torn paper scoop. Warm evening lantern light ripples across the water basin beside her pout.",
     "promptTokens": [
       "goldfish scooping",
       "festival",
+      "yukata",
       "frustrated",
-      "medium shot",
       "holding sleeve",
       "torn paper scoop",
       "lantern light",
-      "water reflection"
+      "water reflection",
+      "high angle",
+      "looking down",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +55,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand gathers the loose sleeve while the other holds the torn paper scoop above the basin."
+    "animaCaption": "Viewed from a gentle high angle over a lantern-lit festival basin, Sagiri holds back her yukata sleeve with one hand and looks down in frustration at the torn paper goldfish scoop in her other hand."
   }
 }

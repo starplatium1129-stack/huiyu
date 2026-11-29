@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3283,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_lingerie_whisper",
     "characterId": "furina",
@@ -14,7 +14,7 @@
     "location": "枫丹歌剧院顶层首席化妆室内复古梳妆镜前",
     "timeOfDay": "深夜",
     "lighting": "梳妆镜旁数盏柔和灯泡投下温暖的光圈，在深海群青丝缎吊带礼服睡裙上折射出水波般的流动光泽",
-    "camera": "充满戏剧舞台感与私密内心独白的近距离特写，刻画出凡人扮演神明五百年背后的孤寂与纯粹",
+    "camera": "slightly high three-quarter side angle beside backstage vanity mirror, intimate depth of field",
     "mood": "脆弱凄美、卸下面具的释然、渴望被拥抱的真实自我",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "fork_in_hand",
       "dual_tone_hair",
       "heterochromia",
-      "vulnerable_actress"
+      "vulnerable_actress",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field"
     ],
     "promptTokens": [
       "ultramarine satin slip",
@@ -43,11 +47,15 @@
       "heterochromia eyes",
       "white blue hair",
       "vulnerable smile",
-      "warm lighting"
+      "warm lighting",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Furina unwinding backstage inside her grand opera house dressing room at the end of a long trial. Adorned in a luxurious deep-ultramarine satin slip dress decorated with ruffled narcissus lace, she sits at her illuminated makeup mirror with an opera cake slice. Her heterochromatic blue eyes reflect vulnerability and bittersweet relief as she sheds her flamboyant theatrical facade.",
-    "animaCaption": "Furina unwinding backstage inside her grand opera house dressing room at the end of a long trial. Adorned in a luxurious deep-ultramarine satin slip dress decorated with ruffled narcissus lace, she sits at her illuminated makeup mirror with an opera cake slice.",
+    "promptProse": "Captured from an intimate, slightly elevated three-quarter side angle beside her illuminated backstage makeup mirror, Furina unwinds after a long trial in a deep ultramarine satin slip dress trimmed with narcissus lace, holding a fork over an opera cake slice with quiet vulnerability.",
+    "animaCaption": "Captured from an intimate side-angled perspective beside her lit backstage vanity mirror, Furina sits in a deep ultramarine satin slip dress quietly eating an opera cake slice.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

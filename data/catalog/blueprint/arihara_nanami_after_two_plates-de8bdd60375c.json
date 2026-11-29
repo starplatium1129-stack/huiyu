@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_two_plates",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2504,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_after_two_plates",
     "characterId": "arihara_nanami",
@@ -16,26 +16,40 @@
     "action": "把最后一只碗放到餐桌上，细心摆正筷子方向",
     "timeOfDay": "evening",
     "lighting": "warm lamplight",
-    "camera": "medium shot",
+    "camera": "warm slightly high three-quarter angle across wooden dinner table framing two steaming porcelain bowls, medium shot",
     "mood": "温柔",
-    "promptProse": "In a warmly lit dining room, Nanami carefully arranges two porcelain bowls on the wooden dining table before dinner. The soft glow from the overhead lamp illuminates the steam rising from the dishes, while the blurred reflection of the kitchen lights in the background enhances the quiet, intimate atmosphere of their evening meal.",
+    "promptProse": "Captured from a cozy slightly elevated three-quarter perspective across the wooden dining table, Nanami arranges two steaming porcelain bowls for dinner together, glancing up warmly as soft hanging lamplight catches the rising steam.",
     "promptTokens": [
-      "dining room",
+      "warmly lit dining room",
       "wooden dining table",
-      "two porcelain bowls",
-      "setting table",
-      "looking at partner",
-      "warm overhead lamplight",
-      "rising steam",
-      "intimate atmosphere",
-      "medium shot"
+      "arranging two steaming porcelain bowls",
+      "glancing warmly toward viewer",
+      "warm hanging lamp glow",
+      "soft rising dinner steam",
+      "blurred kitchen lights in background",
+      "intimate home atmosphere",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Two place settings are ready for their dinner together.",
+    "animaCaption": "Captured from a cozy slightly elevated three-quarter angle across the wooden table, she arranges two steaming porcelain dinner bowls and looks up warmly beneath the hanging lamp.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dining_room",
+      "wooden_table",
+      "two_bowls",
+      "setting_table",
+      "rising_steam",
+      "warm_lamplight",
+      "intimate_evening",
+      "slightly_high_angle",
+      "three_quarter_view"
+    ]
   }
 }

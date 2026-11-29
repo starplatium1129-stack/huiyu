@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_rooftop_soda_night_sky",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1046,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "sparkle_rooftop_soda_night_sky",
     "title": "花火 · 梦境天台的汽水与私语",
@@ -15,21 +15,19 @@
     "action": "并肩坐在天台边缘晃腿，手中握着玻璃汽水瓶，侧过头温柔安静地凝视视角",
     "timeOfDay": "深夜微风",
     "lighting": "脚下整座繁华大都会的金色夜景地平线",
-    "camera": "wide shot, slightly high angle, seated pair and rooftop edge visible",
+    "camera": "wide shot, slightly high angle, three-quarter view",
     "mood": "难得宁静",
     "sceneTags": [
       "rooftop",
-      "skyscraper",
       "city_lights",
       "night_sky",
       "sitting_on_ledge",
-      "holding_bottle",
       "soda_bottle",
       "gentle_smile",
-      "soft_expression",
-      "twintails"
+      "slightly_high_angle",
+      "wide_shot"
     ],
-    "promptProse": "Sparkle sits on the rooftop edge with a half-finished soda, long ribboned twintails stirring above her crimson nightgown. Her short silver-gray-haired companion in a teal windbreaker sits beside her with both feet dangling. Sparkle turns toward them with a small smile as city lights rim their silhouettes.",
+    "promptProse": "Framed from a serene slightly high wide angle along a dreamscape rooftop ledge above glittering city lights, Sparkle sits on the left in her crimson nightgown with ribboned dark twintails stirring beside a half-finished glass soda bottle. Her short silver-gray-haired companion in a teal windbreaker sits beside her with dangling feet as Sparkle turns with a soft smile in cool rim light.",
     "promptTokens": [
       "soda",
       "companion",
@@ -39,7 +37,8 @@
       "sitting",
       "gentle smile",
       "rim light",
-      "high angle"
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +49,6 @@
       "romantic"
     ],
     "compositionIntent": "group",
-    "animaCaption": "On the left, Sparkle holds a glass soda bottle in her crimson slip, with red ribbons in her long dark twintails. The companion on the right has cropped silver-gray hair and a loose teal windbreaker. They sit on the edge with their feet dangling."
+    "animaCaption": "Viewed from a slightly high wide angle along a glowing skyscraper rooftop edge at night, Sparkle sits on the left in her crimson slip holding a glass soda bottle beside a cropped silver-gray-haired companion in a loose teal windbreaker. Both dangle their feet over the neon skyline as Sparkle glances over with a quiet smile."
   }
 }

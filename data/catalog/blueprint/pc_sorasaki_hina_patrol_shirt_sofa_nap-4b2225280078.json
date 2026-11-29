@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_patrol_shirt_sofa_nap",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19072,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "pc_sorasaki_hina_patrol_shirt_sofa_nap",
     "characterId": "sorasaki_hina",
@@ -15,7 +15,7 @@
     "action": "倦怠陷坐皮沙发轻捧热可可杯，松弛微眯紫眸轻倚靠背",
     "timeOfDay": "凌晨",
     "lighting": "角落落地灯低暖光影柔和包裹疲惫身姿",
-    "camera": "平视中景，展现松垮白衬衫与吊袜黑丝的私密慵懒",
+    "camera": "high-angle three-quarter lounge view looking down over leather sofa, intimate depth of field",
     "mood": "疲惫、柔软、卸下重担后的安心依赖",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "night",
       "warm_lamp",
       "indoors",
-      "intimate"
+      "intimate",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "dim office lounge",
@@ -41,10 +46,15 @@
       "late night",
       "relaxed posture",
       "medium shot",
-      "indoors"
+      "indoors",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "Sinking back into the dark leather lounge sofa after an exhausting patrol, Hina cradles a warm mug between both hands while her oversized white uniform shirt hangs unbuttoned with a slack black tie. Dim floor-lamp glow softens her tired violet eyes and traces the gartered sheer black thigh-highs beneath the long shirttail.",
-    "animaCaption": "Relaxed into the lamplit lounge sofa with a warm mug, she rests her head back in her unbuttoned shirt and loose tie.",
+    "promptProse": "Seen from a quiet high-angle three-quarter perspective beside the dark leather lounge sofa after patrol, Hina sinks into the cushions cradling a warm mug in her unbuttoned oversized white shirt and slack black tie, warm floor-lamp light tracing her tired violet eyes and gartered sheer thigh-highs.",
+    "animaCaption": "Seen from a quiet high-angle three-quarter view beside the dark leather sofa, she cradles a warm mug and looks up sleepily in her unbuttoned shirt and loosened tie.",
     "negativeTokens": [],
     "nsfwTokens": [
       "unbuttoned oversized shirt",

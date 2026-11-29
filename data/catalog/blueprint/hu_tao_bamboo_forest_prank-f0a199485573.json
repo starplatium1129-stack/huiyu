@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_bamboo_forest_prank",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 25,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "hu_tao_bamboo_forest_prank",
     "title": "胡桃 · 翠竹幽径捉迷藏",
@@ -15,7 +15,7 @@
     "action": "倚在粗壮翠竹后探出半边身子，食指轻抵唇边做噤声手势，眼神充满恶作剧笑意",
     "timeOfDay": "上午",
     "lighting": "竹叶缝隙漏下的斑驳明亮阳光",
-    "camera": "cowboy shot, eye level",
+    "camera": "playful dutch angle, three-quarter view framed by foreground bamboo stalks, cowboy shot",
     "mood": "俏皮灵动",
     "sceneTags": [
       "bamboo_grove",
@@ -28,9 +28,12 @@
       "dark_sweater",
       "red_pleated_skirt",
       "morning_light",
-      "eye_level"
+      "dutch_angle",
+      "three_quarter_view",
+      "foreground",
+      "depth_of_field"
     ],
-    "promptProse": "Peeking around a thick bamboo stalk, she puts one finger to her lips and braces her other hand against the trunk; leaf-filtered morning light dapples her mischievous face and the stone path.",
+    "promptProse": "Caught from a playful tilted three-quarter angle framed by softly blurred bamboo stalks in the foreground, she peeks around a thick trunk with one finger at her lips and the other hand braced on the bamboo as dappled morning light hits her mischievous smile.",
     "promptTokens": [
       "peeking",
       "shushing",
@@ -41,7 +44,11 @@
       "finger to lips",
       "hand on bamboo",
       "stone path",
-      "dappled sunlight"
+      "dappled sunlight",
+      "dutch angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +58,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One finger rests at her lips while her other hand braces against the bamboo stalk."
+    "animaCaption": "Caught from a playful tilted three-quarter angle past foreground bamboo stalks, one finger rests at her lips while her other hand braces against the trunk."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_rainy_window",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2973,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.178Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_rainy_window",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,19 +16,20 @@
     "action": "站在窗边看雨",
     "timeOfDay": "放学后",
     "lighting": "雨天柔光",
-    "camera": "中景，雨滴与窗框同框",
+    "camera": "side profile, three-quarter view, medium shot",
     "mood": "安静",
     "sceneTags": [
       "standing",
-      "looking through window",
+      "looking_through_window",
       "rain",
-      "school corridor",
+      "school_corridor",
       "umbrella",
-      "soft overcast light",
-      "medium shot"
+      "overcast_light",
+      "side_profile",
+      "medium_shot"
     ],
-    "promptProse": "Mutsumi stands silently by a broad hallway window, watching heavy rain wash across the school garden outside. Her closed long umbrella rests against the cream-painted wall as cool overcast light catches the water beads racing down the glass.",
-    "animaCaption": "Resting her hands on the hallway windowsill, she watches the rain drench the garden leaves, waiting quietly for the sky to clear.",
+    "promptProse": "Captured in a serene three-quarter side profile beside a broad rain-beaded hallway window, Mutsumi leans lightly on the sill watching steady rain wash over the school courtyard. Cool overcast light catches the raindrops sliding down the glass and her long closed umbrella resting beside her.",
+    "animaCaption": "Framed in a quiet side profile along a rain-streaked school corridor window, Mutsumi rests her hands on the sill and gazes silently out at the drenched garden while her closed umbrella leans against the wall.",
     "promptTokens": [
       "standing at window",
       "looking outside",
@@ -39,6 +40,8 @@
       "overcast sky",
       "wet courtyard",
       "cool diffused light",
+      "side profile",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],

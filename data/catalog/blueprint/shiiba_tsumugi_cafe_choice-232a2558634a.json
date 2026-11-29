@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_cafe_choice",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2412,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_cafe_choice",
     "characterId": "shiiba_tsumugi",
@@ -16,26 +16,42 @@
     "action": "紬在玻璃前来回看了好几次，最后指向带草莓的那一块",
     "timeOfDay": "afternoon",
     "lighting": "warm indoor light",
-    "camera": "medium shot",
+    "camera": "slightly low three-quarter side angle past curved glass pastry showcase and sparkling cakes, medium shot",
     "mood": "期待",
-    "promptProse": "Standing in front of a curved glass pastry display case in a warm cafe, Tsumugi points with a cheerful smile at an ornate strawberry shortcake. Polished brass chandeliers illuminate rows of glazed tarts and pastries on the marble counter.",
+    "promptProse": "Framed from a lively slightly low three-quarter side angle past the curved glass pastry case of a warm bakery, Tsumugi points happily at an ornate strawberry shortcake while brass chandelier lights sparkle over rows of glazed tarts.",
     "promptTokens": [
-      "standing",
-      "pointing",
-      "pastry display case",
-      "cakes",
-      "bakery interior",
-      "warm chandelier lighting",
-      "smile",
-      "looking at cake",
-      "medium shot"
+      "cozy bakery cafe interior",
+      "curved glass pastry display case in foreground",
+      "rows of glazed tarts and cakes",
+      "pointing eagerly at strawberry shortcake",
+      "bright delighted smile",
+      "warm brass chandelier lighting",
+      "polished marble counter",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "blurred foreground",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing before the curved glass pastry case in a cozy bakery, she points eagerly at a strawberry shortcake with a bright, delighted smile. Warm chandelier light sparkles across rows of glazed tarts and the marble counter.",
+    "animaCaption": "Framed from a lively slightly low three-quarter side angle past the gleaming curved pastry glass, she points eagerly at a strawberry shortcake with a bright, delighted smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "bakery",
+      "pastry_display",
+      "strawberry_shortcake",
+      "pointing",
+      "chandelier_light",
+      "delighted_smile",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "blurred_foreground"
+    ]
   }
 }

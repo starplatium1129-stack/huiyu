@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_sweaty_camisole_workshop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 773,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_r18_sweaty_camisole_workshop",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "娇羞喘息",
     "lighting": "车间强光探照灯与金属冷暖反光",
     "timeOfDay": "白天",
-    "camera": "medium shot, eye level, face and hand at neckline visible",
+    "camera": "intimate slightly low three-quarter workshop angle beside engine block emphasizing sweat-damp translucent white camisole and neck pull, medium shot",
     "outfitId": "wet_camisole",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,7 +25,11 @@
       "see-through_clothes",
       "breasts",
       "sweat",
-      "blush"
+      "blush",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "white camisole",
@@ -39,9 +43,14 @@
       "adult",
       "leaning",
       "pulling neckline",
-      "work light"
+      "work light",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "promptProse": "Adult Rossi leans against the engine block after repairs and pulls her camisole neckline outward to cool herself, the sweat-soaked fabric translucent under the work lights.",
+    "promptProse": "Captured from an intimate slightly low three-quarter perspective beside the heavy engine block after repairs, adult Rossi leans back pulling her sweat-drenched translucent white camisole neckline forward to cool off under bright workshop lamps.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -53,6 +62,6 @@
     "adultArtistHint": "@tsunako",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She pulls the camisole neckline outward against the engine block."
+    "animaCaption": "Captured from an intimate slightly low three-quarter angle beside the workshop engine block, adult Rossi leans back glistening with sweat and tugs the neckline of her soaked see-through white camisole outward with a flushed blush under work lights."
   }
 }

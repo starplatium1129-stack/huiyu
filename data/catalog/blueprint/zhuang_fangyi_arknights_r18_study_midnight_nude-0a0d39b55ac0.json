@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_study_midnight_nude",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 767,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_study_midnight_nude",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "圣洁而羞赧，含情脉脉",
     "lighting": "案头烛台与幽微灯影交织的暖调光线，柔和勾勒身形轮廓金边",
     "timeOfDay": "夜晚",
-    "camera": "full body standing, front view, eye level",
+    "camera": "full body, slightly low-angle three-quarter candlelit view in the quiet midnight study",
     "outfitId": "nsfw_nude",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,14 +28,15 @@
       "standing",
       "looking_at_viewer",
       "blush",
-      "front_view",
       "rim_light",
-      "warm_lighting"
+      "warm_lighting",
+      "three_quarter_view",
+      "low_angle",
+      "full_body"
     ],
     "promptTokens": [
       "standing",
       "in front of desk",
-      "front view",
       "looking at viewer",
       "blush",
       "shy",
@@ -48,9 +49,12 @@
       "warm lighting",
       "rim light",
       "soft glow",
-      "depth of field"
+      "depth of field",
+      "full body",
+      "three-quarter view",
+      "slightly low angle"
     ],
-    "promptProse": "Zhuang Fangyi stands gracefully in front of the polished wooden desk in her quiet study, looking directly at the viewer with a gentle, bashful blush. Warm candlelight and soft lantern glow illuminate her delicate porcelain skin and long flowing hair, casting a tender rim light across her form while rich wooden bookshelves and scrolls softly frame the background.",
+    "promptProse": "Framed from an intimate slightly low three-quarter full-body perspective inside her hushed midnight study, Zhuang Fangyi stands barefoot and completely nude before her polished desk and scroll-lined shelves, warm candlelight and soft golden rim light caressing her porcelain skin and shy, tender blush.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -67,6 +71,6 @@
       "pussy"
     ],
     "nsfwProse": "Completely unclad, her slender jade-smooth porcelain skin is softly bathed in warm candlelight as she faces forward.",
-    "animaCaption": "She stands gracefully in front of the polished desk, looking at the viewer under the warm glow of candlelight."
+    "animaCaption": "Captured from a reverent slightly low three-quarter full-body angle inside her candlelit midnight study before wooden bookshelves and scrolls, Zhuang Fangyi stands barefoot and completely nude in front of the polished wooden desk with jade-smooth porcelain skin, bare shoulders, and delicate blush. Warm candlelight and golden rim glow trace her slender unclad form softly."
   }
 }

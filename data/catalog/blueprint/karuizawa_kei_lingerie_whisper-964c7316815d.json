@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "karuizawa_kei_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3465,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "karuizawa_kei_lingerie_whisper",
     "characterId": "karuizawa_kei",
@@ -14,7 +14,7 @@
     "location": "高度育成高中轻井泽个人公寓床沿地毯前",
     "timeOfDay": "晚间",
     "lighting": "梳妆台暖黄射灯照亮刚洗完吹干的金色长卷发，在香槟米色丝缎蕾丝细带吊带短裙上泛起温柔的光泽",
-    "camera": "充满恋爱甜美感的中近景俯视，捕捉伪装辣妹在唯一寄托之人面前卸下防备的真实心动",
+    "camera": "intimate high-angle three-quarter bedside close-up looking down as she paints toenails and peeks up, depth of field",
     "mood": "纯真娇羞、完全信赖、初恋少女的深情交付",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "golden_curls",
       "sweet_blush",
       "blue_eyes",
-      "trusting_parasite"
+      "trusting_parasite",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "champagne silk slip dress",
@@ -45,11 +50,17 @@
       "cozy",
       "vanity light",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "medium close-up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Kei Karuizawa indulging in quiet romance inside her private dorm room late at night. She wears an exquisite champagne-beige silk slip dress detailed with fine eyelash lace. Sitting along the mattress edge carefully applying pink lacquer to her toenails, she peeks upward with honey-blonde curls framing flushed cheeks and eyes brimming with tender, devoted trust. Warm golden light from the vanity mirror sconce catches her freshly blow-dried blonde curls, illuminating the champagne satin of her camisole with gentle luster.",
-    "animaCaption": "Kei Karuizawa indulging in quiet romance inside her private dorm room late at night. She wears an exquisite champagne-beige silk slip dress detailed with fine eyelash lace. Warm golden light from the vanity mirror sconce catches her freshly blow-dried blonde curls, illuminating the champagne satin of her camisole with gentle luster.",
+    "promptProse": "Captured from a sweet high-angle three-quarter perspective beside her dorm bed late at night, Kei Karuizawa sits along the mattress edge in a champagne-beige eyelash-lace silk slip carefully applying pink polish to her toenails, peeking upward with blow-dried honey-blonde curls and tender, devoted trust.",
+    "animaCaption": "Captured from a sweet high-angle three-quarter bedside perspective under golden vanity sconce light, Kei sits on the mattress edge in her champagne lace silk slip painting her toenails and peeking up with flushed cheeks.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

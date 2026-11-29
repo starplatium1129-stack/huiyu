@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_library_stacks",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 867,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "靠在橡木书架旁，裙摆提起，双手抓住画面外同行者的衣角，紧抿下唇。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot",
+    "camera": "narrow-aisle three-quarter side angle past foreground oak bookshelves, slightly high perspective, medium shot",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Kazusa leans against the oak shelves, skirt raised, holding her off-frame companion's clothing with both hands. She bites her lip in the dim archive light, the narrow aisle receding into shadow.",
+    "promptProse": "Framed from an intimate, slightly elevated three-quarter angle down the narrow oak bookshelf aisle with foreground spines softly blurred, adult Kazusa leans against the shelves with her plaid skirt lifted, biting her lip while gripping her companion’s clothing in dim archive light.",
     "promptTokens": [
       "grey plaid skirt",
       "1girl",
@@ -40,7 +40,13 @@
       "library",
       "both hands",
       "biting lip",
-      "dim light"
+      "dim light",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "medium shot",
+      "blurred foreground",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -49,10 +55,15 @@
       "bookshelf",
       "night",
       "intimate",
-      "secret"
+      "secret",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "杏山和纱 · 书架深处的禁断心跳",
-    "animaCaption": "Both hands hold her off-frame companion's clothing in the narrow aisle."
+    "animaCaption": "Framed from an intimate slightly high three-quarter angle down the shadowed oak bookshelf aisle, she leans back with raised plaid skirt clutching her companion’s clothes."
   }
 }

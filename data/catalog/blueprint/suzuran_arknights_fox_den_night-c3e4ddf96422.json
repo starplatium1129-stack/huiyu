@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_fox_den_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 641,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "action": "蜷成一团，尾巴盖在身上",
-    "camera": "eye level, medium shot",
+    "camera": "cozy slightly high three-quarter bedside angle looking down into warm amber-lit nest of nine fluffy tails and bright expectant eyes, medium shot",
     "category": "泰拉日常",
     "characterId": "suzuran_arknights",
     "coverageTags": [
@@ -22,7 +22,7 @@
       "daylight"
     ],
     "outfitId": "cozy_fluffy_pajamas",
-    "promptProse": "Curled into a snug nest on her dormitory bed at night in her cream fleece hoodie and yellow-trimmed shorts, Suzuran wraps her nine fluffy tails thickly around herself like a warm quilt. Only her head and bright eyes peek above the ring of golden fur as she blinks eagerly toward the viewer while waiting for the next line of a bedtime story. Soft amber glow from the bedside lamp warms the nearest curves of her tails and the rumpled blanket against the quiet dark room.",
+    "promptProse": "Captured from a cozy slightly elevated three-quarter perspective beside her dormitory bed at night, Suzuran curls snugly inside a ring of her nine fluffy tails in cream fleece pajamas, peeking up with bright hopeful eyes bathed in soft amber nightstand light.",
     "promptTokens": [
       "curled up",
       "on bed",
@@ -36,8 +36,12 @@
       "indoors",
       "night",
       "warm lighting",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,11 +49,16 @@
       "night",
       "nine_tails",
       "blanket",
-      "cozy"
+      "cozy",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "铃兰 · 窝里夜话",
-    "animaCaption": "Curled into a cozy nest on her dormitory bed, Suzuran peeks above her nine wrapped tails and looks toward the viewer with a gentle, expectant smile. Warm light from the bedside lamp glows over the nearest fur and pillow against the dim bedroom.",
+    "animaCaption": "Captured from a cozy slightly elevated three-quarter bedside angle under warm amber lamplight, Suzuran curls into a soft nest of her nine fluffy golden tails peeking upward with bright expectant eyes for a bedtime story.",
     "compositionIntent": "single"
   }
 }

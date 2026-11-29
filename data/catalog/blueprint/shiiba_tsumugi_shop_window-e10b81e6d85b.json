@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_shop_window",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2410,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_shop_window",
     "characterId": "shiiba_tsumugi",
@@ -16,26 +16,41 @@
     "action": "她已经在这里站了一会儿，仍没决定要不要买",
     "timeOfDay": "afternoon",
     "lighting": "window reflections",
-    "camera": "medium shot",
+    "camera": "angled over-the-shoulder three-quarter view catching boutique display reflection and amused smile, medium shot",
     "mood": "犹豫",
-    "promptProse": "Standing beside a sunlit boutique display window on a shopping promenade, Tsumugi holds a red hairband up to her hair, checking her reflection in the glass with an amused smile. Autumn garments and potted topiaries frame the lively town backdrop.",
+    "promptProse": "Captured from an angled over-the-shoulder three-quarter perspective beside a sunlit boutique display window, Tsumugi holds a red hairband up to her hair checking her glass reflection with an amused smile amidst autumn window outfits and potted topiaries.",
     "promptTokens": [
+      "shopping promenade",
+      "sunlit boutique display window",
       "standing",
-      "looking at reflection",
-      "holding hairband",
-      "shop window",
-      "boutique",
-      "street promenade",
+      "holding red hairband up to hair",
+      "checking glass reflection",
+      "amused cheerful smile",
+      "autumn display outfits",
+      "potted topiaries",
       "afternoon sunlight",
-      "cheerful smile",
-      "medium shot"
+      "over-the-shoulder",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing outside a sunlit boutique window on the shopping street, she holds a red hairband against her hair and checks her glass reflection with an amused smile. Afternoon light glints across the display glass and autumn outfits.",
+    "animaCaption": "Captured from an angled over-the-shoulder three-quarter view beside the sunlit boutique glass, she holds a red hairband against her hair checking her reflection with an amused smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "boutique",
+      "shop_window",
+      "mirror_reflection",
+      "holding_hairband",
+      "shopping_street",
+      "afternoon_sunlight",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

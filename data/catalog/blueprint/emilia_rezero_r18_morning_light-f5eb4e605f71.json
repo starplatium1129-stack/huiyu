@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_morning_light",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 450,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_r18_morning_light",
     "title": "爱蜜莉雅 · 晨光寝宫",
@@ -15,16 +15,21 @@
     "action": "清晨坐在床沿揉睡眼，薄被滑落露出纤细后背与双峰",
     "timeOfDay": "清晨",
     "lighting": "soft dawn light",
-    "camera": "side view, medium shot, horizontal framing",
+    "camera": "soft three-quarter side horizontal bedside angle bathed in golden dawn window rays as sleepy topless Emilia gathers sheet between thighs, medium shot",
     "mood": "晨起的纯真",
     "sceneTags": [
       "royal_bedroom",
       "white_bed",
       "dawn_light",
       "tall_windows",
-      "intimate"
+      "intimate",
+      "from_side",
+      "side_view",
+      "three_quarter_view",
+      "horizontal_composition",
+      "depth_of_field"
     ],
-    "promptProse": "Seated at the bed edge with the sheet slipped to her hips, she rubs one sleepy eye while gathering the fabric between her thighs. Warm golden morning sunlight falls across the bed.",
+    "promptProse": "Framed in a soft three-quarter side horizontal perspective across the sunlit royal bedroom, sleepy topless adult Emilia sits on the mattress edge rubbing one eye with bedhead silver hair as golden morning light washes over the sheet gathered at her hips.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -38,7 +43,12 @@
       "morning light",
       "medium shot",
       "sleepy",
-      "gathering sheet"
+      "gathering sheet",
+      "from side",
+      "side view",
+      "three-quarter view",
+      "horizontal composition",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -50,6 +60,6 @@
     "adultArtistHint": "@atdan",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She gathers the sheet between her thighs while rubbing one eye."
+    "animaCaption": "Framed in a soft three-quarter side horizontal shot bathed in golden dawn rays, sleepy topless adult Emilia sits at the bed edge with tousled silver hair rubbing one eye while gathering the white sheet loosely between her thighs."
   }
 }

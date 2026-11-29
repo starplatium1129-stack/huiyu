@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_candlelight_bed_creampie",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 31,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "hu_tao_r18_candlelight_bed_creampie",
     "title": "胡桃 · 暖烛房中的幽蝶清梦",
@@ -15,7 +15,7 @@
     "action": "侧蜷在暖烛床榻间，黑衬衣与红底裤，手中轻捧幽灵木雕，梅花瞳孔柔情注视观众",
     "timeOfDay": "深夜",
     "lighting": "暖红烛光与床头纸灯笼的朦胧微光",
-    "camera": "front view, eye level, medium shot",
+    "camera": "high bedside angle, from above, looking up across crimson candlelit sheets, medium shot",
     "mood": "古灵精怪少女难得的静谧与心动",
     "sceneTags": [
       "bedroom",
@@ -24,9 +24,12 @@
       "night",
       "black_shirt",
       "red_shorts",
-      "facing_viewer"
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "Hu Tao reclines on a wide traditional bed bathed in crimson candlelight, wearing an unbuttoned black shirt slipped off her shoulders to expose a red lace bra, red string panties, and bare thighs. Cradling a small carved wooden ghost figurine as she meets the viewer's gaze with a warm, teasing smirk, she glows beside a glowing paper lantern.",
+    "promptProse": "Seen from an intimate high-angle bedside perspective looking down across the traditional bed, Hu Tao reclines sideways in an unbuttoned black shirt slipped off her shoulders over a red lace bra, string panties, and bare thighs, cradling a carved wooden ghost while gazing up with a warm, teasing smirk in crimson candlelight.",
     "promptTokens": [
       "reclining",
       "on bed",
@@ -39,9 +42,11 @@
       "red candles",
       "warm candlelight",
       "night",
-      "front view",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -68,7 +73,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Curled sideways on the candlelit bed facing the viewer in an unbuttoned black shirt slipping off her shoulder over red lace lingerie, she cradles a small wooden ghost figurine with a soft playful smirk. Warm crimson candlelight and a bedside paper lantern tint the sheets.",
+    "animaCaption": "Seen from an intimate high-angle bedside perspective looking down at the crimson sheets, she curls sideways in an unbuttoned black shirt over red lace lingerie, hugging a wooden ghost with a teasing smirk. Warm candlelight and a paper lantern tint the room.",
     "compositionIntent": "single"
   }
 }

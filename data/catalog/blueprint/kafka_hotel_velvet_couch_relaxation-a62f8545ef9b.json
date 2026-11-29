@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_hotel_velvet_couch_relaxation",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1034,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_hotel_velvet_couch_relaxation",
     "title": "卡芙卡 · 匹诺康尼丝绒小憩",
@@ -15,7 +15,7 @@
     "action": "慵懒斜倚在墨绿色复古丝绒沙发上，交叠修长美腿，指尖摇曳香槟杯，嘴角挂着神秘浅笑",
     "timeOfDay": "午夜",
     "lighting": "水晶吊灯昏黄暖光与落地窗外霓虹梦境色彩",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly low-angle three-quarter lounge perspective across the Penacony sofa",
     "mood": "慵懒魅惑",
     "sceneTags": [
       "luxury_hotel",
@@ -27,9 +27,11 @@
       "wine_glass",
       "champagne_bucket",
       "seductive_smile",
-      "city_skyline"
+      "city_skyline",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Reclining on the green velvet sofa with her legs crossed, she swirls the champagne and smiles toward the viewer; warm chandelier light catches the glass against the window's distant neon.",
+    "promptProse": "Viewed from a languid slightly low three-quarter angle across the plush Penacony hotel suite, Kafka lounges back on a green velvet sofa with crossed legs and high-slit dress, swirling champagne with a knowing smile between warm chandelier glow and distant city neon.",
     "promptTokens": [
       "reclining",
       "velvet sofa",
@@ -42,7 +44,9 @@
       "holding glass",
       "smile",
       "chandelier lighting",
-      "neon lights"
+      "neon lights",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +54,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She swirls the champagne from the green velvet sofa and smiles toward the viewer."
+    "animaCaption": "Framed from a decadent slightly low three-quarter perspective across the luxury Penacony suite, Kafka reclines on the green velvet sofa with crossed legs swirling a champagne glass toward the viewer. Warm chandelier reflections glint off the glass against distant neon skyline lights."
   }
 }

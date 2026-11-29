@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_school_swimsuit_pool_ladder",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19035,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_ikaros_school_swimsuit_pool_ladder",
     "characterId": "ikaros",
@@ -15,7 +15,7 @@
     "action": "握着泳池金属扶梯立于浅水台阶，回望主人静候指示",
     "timeOfDay": "晴朗正午",
     "lighting": "明亮夏日阳光与池面细碎水光反射",
-    "camera": "平视中景，展现泳池扶梯、水波折射与展开的双翼",
+    "camera": "slightly high three-quarter poolside angle looking down onto stainless ladder rails, turquoise ripples, and lifted wings, medium shot",
     "mood": "呆萌、专注、温顺忠诚",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "looking_at_viewer",
       "sunlight",
       "summer",
-      "water_ripples"
+      "water_ripples",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "outdoor school swimming pool",
@@ -42,10 +47,15 @@
       "bright summer sunlight",
       "water ripples",
       "medium shot",
-      "outdoors"
+      "outdoors",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "Standing on the submerged steps of the sunlit school pool, Ikaros grips the stainless steel ladder rails while clear turquoise water laps around her knees. Her pale wings stay lifted neatly clear of the surface as she looks back toward the poolside with earnest, quiet attentiveness.",
-    "animaCaption": "Holding the pool ladder in knee-deep sunlit water, she keeps her wings lifted and looks calmly toward the poolside.",
+    "promptProse": "Captured from a bright slightly high three-quarter perspective looking down from the sunlit school pool deck, Ikaros stands on the submerged stainless ladder steps gripping the rails in clear turquoise ripples with pale wings held clear as she gazes calmly upward.",
+    "animaCaption": "Captured from a bright slightly high three-quarter angle at the sunlit pool deck, she grips the metal ladder in knee-deep turquoise ripples keeping her pale wings lifted clear while gazing calmly upward.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_lingerie_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3300,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:36.836Z",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "ikaros_lingerie_whisper",
     "characterId": "ikaros",
@@ -14,7 +14,7 @@
     "location": "樱井宅走廊木地板临近后院的凉席上",
     "timeOfDay": "深夜",
     "lighting": "后院月光穿透纸拉门，在纯白羽翼轻纱无缝抹胸衬裙与粉红羽翼上晕开神圣超脱的银光",
-    "camera": "充满静谧唯美与呆萌反差的正面平视镜头，展现战略空皇对西瓜的执着与对主人绝对服从的圣洁心意",
+    "camera": "serene slightly low three-quarter side veranda angle framing moonlight, folded pink wings, and giant watermelon hug, medium shot",
     "mood": "无口呆萌、忠贞不二、西瓜至上的天真执念",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "hugging_watermelon",
       "collar_with_broken_chain",
       "pink_eyes",
-      "watermelon_love"
+      "watermelon_love",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "moonlight",
+      "depth_of_field"
     ],
     "promptTokens": [
       "pink angel wings",
@@ -42,11 +47,16 @@
       "hugging giant watermelon",
       "twintails",
       "choker chain",
-      "moonlight veranda"
+      "moonlight veranda",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Ikaros sitting quietly along the traditional veranda with her most prized possession. Dressed in a seamless pure-white strapless silk tube dress accented with delicate feather trims, her pink mechanical angel wings rest folded behind her. Clutching an enormous striped green watermelon tightly against her heart with deadpan affection, she gazes toward her Master with unswerving, saintly devotion.",
-    "animaCaption": "Ikaros sitting quietly along the traditional veranda with her most prized possession. Dressed in a seamless pure-white strapless silk tube dress accented with delicate feather trims, her pink mechanical angel wings rest folded behind her.",
+    "promptProse": "Framed from a serene slightly low three-quarter side perspective along the moonlit traditional wooden veranda, Ikaros sits barefoot in a seamless pure-white strapless silk tube dress accented with delicate feather trims, hugging an enormous striped watermelon tightly against her heart with folded pink angel wings and solemn devotion.",
+    "animaCaption": "Framed from a serene slightly low three-quarter side angle along the moonlit wooden veranda, Ikaros sits in a feather-trimmed pure-white strapless silk tube dress hugging an enormous green watermelon tightly against her chest with folded pink wings and quiet saintly devotion.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

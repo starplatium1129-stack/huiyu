@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ichinose_honami_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3390,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "ichinose_honami_lingerie_whisper",
     "characterId": "ichinose_honami",
@@ -14,7 +14,7 @@
     "location": "高度育成高中B班宿舍一之濑公寓客厅小圆茶几旁",
     "timeOfDay": "晚间",
     "lighting": "客厅茶几上的香薰蜡烛散发出柔和淡雅的柑橘香与温暖光晕，照亮治愈温润的面容",
-    "camera": "充满亲和力与包容感的中景正面像，完美展现B班领袖如春风拂面般温暖人心的圣母神采",
+    "camera": "温暖斜侧微俯中景（medium shot, three-quarter view, slightly high angle），蜡烛暖光与软椅包裹出治愈氛围",
     "mood": "温婉包容、春风化雨、无私倾听的治愈圣光",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,10 @@
       "strawberry_blonde_hair",
       "gentle_kind_eyes",
       "scented_candle",
-      "healing_leader"
+      "healing_leader",
+      "three_quarter_view",
+      "high_angle",
+      "medium_shot"
     ],
     "promptTokens": [
       "pink ribbed camisole",
@@ -45,11 +48,14 @@
       "sweet kind smile",
       "candlelight",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "medium shot",
+      "three-quarter view",
+      "slightly high angle"
     ],
     "negativeTokens": [],
-    "promptProse": "Honami Ichinose providing an oasis of unconditional warmth in her high-school dorm room late in the evening. She wears an ultra-soft dusty-rose ribbed modal camisole and matching sleep shorts. Tucking her legs comfortably into an armchair while cradling a steaming mug of tea, her luminous sapphire eyes gaze with boundless, gentle empathy that melts all anxiety away. The flickering golden flame of a scented citrus candle on the low coffee table casts a soothing, comforting warmth across her gentle smiling features.",
-    "animaCaption": "Honami Ichinose providing an oasis of unconditional warmth in her high-school dorm room late in the evening. She wears an ultra-soft dusty-rose ribbed modal camisole and matching sleep shorts. The flickering golden flame of a scented citrus candle on the low coffee table casts a soothing, comforting warmth across her gentle smiling features.",
+    "promptProse": "Seen from a soothing slightly high three-quarter perspective in her late-evening dorm room, Honami Ichinose tucks her legs into a plush armchair in a soft dusty-rose ribbed modal camisole and sleep shorts, cradling a warm mug of herbal tea as golden citrus candlelight softens her empathetic, radiant smile.",
+    "animaCaption": "Viewed from a comforting slightly high three-quarter angle inside her cozy evening dorm room, Honami curls into a plush armchair wearing a dusty-rose ribbed modal camisole and matching sleep shorts while cradling a steaming mug of herbal tea. Flickering amber light from a scented citrus candle warms her gentle, healing smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

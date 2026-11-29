@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_bar_counter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 627,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "举着气泡饮，笑容灿烂",
-    "camera": "medium shot",
+    "camera": "energetic first-person slightly low tilted bar-side angle with foreshortened tall lemon soda glass and band stage bokeh, medium shot",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
     "compositionIntent": "group",
@@ -20,7 +20,7 @@
       "wine glass"
     ],
     "outfitId": "standard",
-    "promptProse": "She raises a tall lemon soda with one hand and drapes her other arm around the viewer's shoulder at the frame edge. Warm bar light shines through the ice while the band plays farther back.",
+    "promptProse": "Caught from a lively first-person slightly low tilted perspective along the warm bar counter at night, Exusiai slings an arm around the viewer’s shoulder and raises an iced lemon soda forward with cheerful laughter as a live band glows in the background.",
     "promptTokens": [
       "1girl",
       "raising glass",
@@ -33,7 +33,13 @@
       "holding glass",
       "arm around shoulder",
       "ice",
-      "warm lighting"
+      "warm lighting",
+      "pov",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,10 +47,15 @@
       "drink",
       "night",
       "counter",
-      "happy"
+      "happy",
+      "pov",
+      "slightly_low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "foreshortening"
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 酒馆吧台",
-    "animaCaption": "One hand raises the soda while her other arm rests around the viewer's shoulder at the frame edge."
+    "animaCaption": "Caught from a lively first-person slightly low tilted angle at the warm bar counter, she drapes one arm around your shoulder at frame edge and thrusts a clinking lemon soda glass forward laughing while the band plays behind."
   }
 }

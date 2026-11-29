@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3221,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_lingerie_whisper",
     "characterId": "rem_rezero",
@@ -14,7 +14,7 @@
     "location": "罗兹瓦尔宅邸客房床榻，黄铜烛台上的白色蜡烛正静静淌下烛泪",
     "timeOfDay": "深夜万籁俱寂的私密倾诉",
     "lighting": "单支蜡烛的温润暖光投射在水蓝发丝与泪珠上，折射出钻石般的璀璨微光",
-    "camera": "side view, eye level, medium shot",
+    "camera": "medium shot, slightly high-angle three-quarter side view beside the glowing brass candlestick",
     "mood": "世界级女主角的绝对深情，无保留的献祭般温柔与至高幸福感",
     "adult": true,
     "sampleRating": "R15",
@@ -27,7 +27,7 @@
       "special_nsfw"
     ],
     "sceneTags": [
-      "sitting",
+      "kneeling",
       "on_bed",
       "candlestick",
       "candle",
@@ -37,7 +37,10 @@
       "tender_smile",
       "devoted",
       "warm_lighting",
-      "medium_shot"
+      "medium_shot",
+      "side_view",
+      "three_quarter_view",
+      "high_angle"
     ],
     "promptTokens": [
       "kneeling",
@@ -52,12 +55,13 @@
       "warm candlelight",
       "night",
       "side view",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling gracefully on the guest bed inside Roswaal's quiet manor at midnight, Rem wears a sky-blue sheer floral-lace babydoll dress tied with white satin ribbon bows at the bust. Clasping both hands at her chest with tear-bright, purely devoted eyes, she is illuminated by the soft amber glow of a dripping white candle in its brass holder.",
-    "animaCaption": "Kneeling gently on the mansion guest bed with both hands clasped at her chest in a sky-blue sheer floral-lace babydoll tied with white satin bows, she gazes toward the viewer with happy, glistening tears and wholehearted devotion. A single brass candlestick warms the quiet room.",
+    "promptProse": "Captured from an intimate slightly high three-quarter side perspective inside the quiet midnight guest chamber, Rem kneels on the bed in a translucent sky-blue floral-lace babydoll with white satin ribbon bows, clasping both hands at her heart with tear-bright, wholly devoted eyes in warm candlelight.",
+    "animaCaption": "Viewed from a tender slightly high three-quarter side angle across the candlelit mansion guest bed, Rem kneels with both hands clasped at her chest in a sky-blue sheer floral-lace babydoll tied with white satin bows. Happy, glistening tears catch the amber light of a dripping brass candlestick as she looks up in quiet devotion.",
     "nsfwTokens": [
       "light blue babydoll",
       "sheer floral lace",

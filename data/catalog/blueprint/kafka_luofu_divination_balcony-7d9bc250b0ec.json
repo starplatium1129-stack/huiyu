@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_luofu_divination_balcony",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1033,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_luofu_divination_balcony",
     "title": "卡芙卡 · 仙舟月下凭栏远眺",
@@ -15,7 +15,7 @@
     "action": "身穿露背晚礼服倚靠在白玉雕花栏杆前，一手轻托高脚红酒杯，回眸凝视星汉",
     "timeOfDay": "夜晚",
     "lighting": "罗浮太卜司琼台悬浮星辰罗盘清辉与仙舟夜色",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter view from behind turning back on the Luofu balcony",
     "mood": "高贵神秘",
     "sceneTags": [
       "xianzhou_luofu",
@@ -28,9 +28,12 @@
       "holographic_star_map",
       "stars",
       "nebula",
-      "looking_back"
+      "looking_back",
+      "from_behind",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Resting one forearm on the carved white railing, she holds the wine glass in her other hand and watches the passing skiffs; the holographic star chart overhead casts violet light across her profile.",
+    "promptProse": "Seen from a poetic slightly low three-quarter angle from behind along the carved marble Xianzhou Luofu balcony, Kafka leans one forearm on the rail in her backless evening gown, swirling a glass of red wine and glancing back as hovering holographic star charts wash her profile in cool violet moonlight.",
     "promptTokens": [
       "standing on balcony",
       "chinese railing",
@@ -39,10 +42,17 @@
       "glowing constellation",
       "bright moonlight",
       "cool night breeze",
-      "stylish coat",
+      "evening gown",
+      "backless dress",
+      "wine glass",
+      "looking back",
+      "from behind",
+      "three-quarter view",
+      "slightly low angle",
       "subtle smile",
       "rim light",
-      "volumetric lighting"
+      "volumetric lighting",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +60,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Luminescent star charts drift lazily across the open Luofu balcony, catching the violet sheen of Kafka's coat."
+    "animaCaption": "Captured from a graceful slightly low three-quarter angle from behind along the carved white Xianzhou Luofu balcony, Kafka rests one forearm on the stone rail in her backless evening gown holding a wine glass while turning her profile back with a subtle smile. Luminous holographic star charts drift overhead, bathing her silhouette in cool violet moonlight."
   }
 }

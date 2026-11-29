@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_workshop_lecture",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2824,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-21T07:54:20.655983600+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_workshop_lecture",
     "characterId": "eta_shadow",
@@ -17,9 +17,9 @@
     "action": "独自站在黑板前写下史莱姆材料的公式，写到第三行，她打了个哈欠",
     "timeOfDay": "day",
     "lighting": "讲堂窗户透入的明亮日光",
-    "camera": "cowboy_shot",
+    "camera": "cowboy shot, low-angle three-quarter view from the empty lecture rows toward the blackboard",
     "mood": "宁静与慵懒",
-    "promptProse": "Before the lecture, Eta stands alone at the blackboard in an empty hall, adding a chalk note beside her formulas while trying not to yawn. Bright afternoon sunlight streams through lecture hall windows, catching chalk dust drifting in the air and illuminating dense formulas on the blackboard.",
+    "promptProse": "Seen from a low three-quarter perspective rising from the empty lecture rows toward the chalkboard, Eta stands alone in her lab coat adding a final chalk notation beside sprawling mathematical formulas while fighting back a yawn as bright afternoon window light illuminates drifting chalk dust.",
     "promptTokens": [
       "empty lecture hall",
       "blackboard",
@@ -30,14 +30,28 @@
       "empty desks",
       "sunlight",
       "window light",
-      "bright room"
+      "bright room",
+      "cowboy shot",
+      "low angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "animaCaption": "A sleepy Eta adds one last note to the board. Bright afternoon sunlight streams through lecture hall windows, catching chalk dust drifting in the air and illuminating dense formulas on the blackboard.",
+    "animaCaption": "Viewed from a low three-quarter angle across the empty lecture desks looking toward the blackboard, a sleepy Eta reaches up with chalk to add one final formula while suppressing a yawn. Bright afternoon sunbeams catch floating chalk dust across the dense equations.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "sceneTags": [
+      "lecture_hall",
+      "blackboard",
+      "mathematical_formula",
+      "holding_chalk",
+      "yawning",
+      "sunlight",
+      "three_quarter_view",
+      "low_angle",
+      "cowboy_shot"
+    ]
   }
 }

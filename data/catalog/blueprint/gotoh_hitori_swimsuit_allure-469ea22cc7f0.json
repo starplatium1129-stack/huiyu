@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3279,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "gotoh_hitori_swimsuit_allure",
     "characterId": "gotoh_hitori",
@@ -14,7 +14,7 @@
     "location": "烈日喧嚣沙滩上高耸木质救生塔下的狭小阴影死角",
     "timeOfDay": "正午烈日",
     "lighting": "外面是刺眼眩晕、人群欢腾的白炽烈日，木塔底下是阴暗冰冷、与世隔绝的绝对死角阴影",
-    "camera": "medium shot, wide-angle lens, comedic psychological horror framing, extreme lighting contrast",
+    "camera": "medium shot, high-angle wide-angle perspective looking down into the dark lifeguard-tower shade",
     "mood": "社恐狂暴化、临界崩溃融化与拼尽全力的卑微求生",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "tracksuit_jacket",
       "pink_hair",
       "social_anxiety",
-      "comedy_horror"
+      "comedy_horror",
+      "high_angle",
+      "from_above",
+      "wide_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "1girl",
@@ -50,11 +54,16 @@
       "blazing noon beach outside",
       "hilarious panicked expression",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "medium shot",
+      "high angle",
+      "from above",
+      "wide-angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Gotoh Hitori curls into an agonizingly anxious ball in the dark shadow beneath a wooden lifeguard tower, clutching her oversized pink track jacket over her tankini with frantic spiral eyes.",
-    "animaCaption": "Blinding midday sun pounds the festive beach outside while she desperately melts into the darkest available shadow.",
+    "promptProse": "Captured from a comedic high wide-angle vantage looking down beneath a wooden lifeguard tower, Gotoh Hitori huddles into a trembling ball in the darkest shadow, pulling her oversized pink track jacket over her tankini with frantic swirly eyes as harsh noon sunlight scorches the beach outside.",
+    "animaCaption": "Shot from a dramatic wide-angle high perspective peering down into the stark dark shadow under a wooden lifeguard tower, Bocchi curls tightly around her knees clutching her oversized pink track jacket over her tankini with panicked spiral eyes. Blinding midday beach sun blazes outside the sharp shadow edge.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

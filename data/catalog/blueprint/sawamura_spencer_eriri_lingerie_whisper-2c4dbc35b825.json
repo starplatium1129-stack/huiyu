@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3409,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_lingerie_whisper",
     "characterId": "sawamura_spencer_eriri",
@@ -14,7 +14,7 @@
     "location": "洋房二楼画室，桌上数位屏还亮着未画完的同人本线稿，散落着彩色马克笔",
     "timeOfDay": "截稿日凌晨三点",
     "lighting": "数位屏散发的高色温白光正面照亮面容，身后暖黄画室落地灯烘托出凌乱温暖的房间",
-    "camera": "front view, eye level, close-up",
+    "camera": "slightly low angle, three-quarter close-up",
     "mood": "经典傲娇败犬青梅竹马的炸毛与羞窘，生动活泼趣味十足",
     "adult": true,
     "sampleRating": "R15",
@@ -27,15 +27,17 @@
       "special_nsfw"
     ],
     "sceneTags": [
-      "indoors",
-      "bedroom",
-      "morning",
-      "sunlight",
-      "warm_lighting",
-      "sitting",
-      "close_up",
-      "eye_level",
-      "front_view"
+      "studio",
+      "night",
+      "monitor_light",
+      "floor_lamp",
+      "straddling_chair",
+      "drawing_tablet",
+      "emerald_lace_bralette",
+      "heavy_blush",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "close_up"
     ],
     "promptTokens": [
       "sitting",
@@ -50,13 +52,15 @@
       "markers",
       "studio",
       "monitor light",
+      "warm floor lamp",
       "night",
-      "front view",
+      "slightly low angle",
+      "three-quarter view",
       "close-up"
     ],
     "negativeTokens": [],
-    "promptProse": "Caught at 3 AM inside her second-floor studio cluttered with colored markers and unfinished manuscript pages, Eriri sits backward on her swivel chair in a forest-green silk and black lace bralette trimmed in gold. Clutching her pen display tablet defensively across her chest, she flashes an indignant fang and glares furiously at the intruder with ears and cheeks flushed crimson. Cool white monitor glow illuminates her face while a warm standing floor lamp softens the messy studio behind her.",
-    "animaCaption": "Sitting backward on her studio chair at night in a forest-green silk and black lace bralette, Eriri hugs her drawing tablet across her chest and glares indignantly with a tiny fang and bright crimson blush. Cool monitor light meets warm floor lamplight across her cluttered desk.",
+    "promptProse": "Framed in a candid slightly low three-quarter close-up inside her late-night second-floor studio surrounded by markers and manuscript sheets, Eriri sits backward on her swivel chair in a forest-green silk and black lace bralette edged with fine gold trim. Hugging her pen display defensively against her chest, she flashes an indignant fang and crimson cheeks where cool monitor light meets the warm standing lamp.",
+    "animaCaption": "Caught from a slightly low three-quarter close-up inside her cluttered studio at 3 AM, Eriri straddles her swivel chair backward in a gold-trimmed forest-green silk and black lace bralette, hugging her drawing tablet across her chest with a furious fang and crimson blush. Cool monitor light meets warm floor lamplight across her desk.",
     "nsfwTokens": [
       "lingerie",
       "green bra",

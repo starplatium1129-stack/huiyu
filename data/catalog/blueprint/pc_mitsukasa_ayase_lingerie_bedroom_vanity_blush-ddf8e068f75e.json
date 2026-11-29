@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19050,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
     "characterId": "mitsukasa_ayase",
@@ -15,7 +15,7 @@
     "action": "立于穿衣镜前轻抚幽蓝蕾丝肩带，带着略显紧张的认真神情",
     "timeOfDay": "深夜",
     "lighting": "卧室暖黄落地灯与镜面柔光映出幽蓝蕾丝层次",
-    "camera": "侧面微斜中景，保留镜中映影与害羞神态",
+    "camera": "angled three-quarter side mirror-reflection shot catching her shy blush in warm lamplight, medium shot",
     "mood": "忐忑、害羞、藏着自尊心的可爱",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "standing",
       "warm_lighting",
       "night",
-      "shy"
+      "shy",
+      "from_side",
+      "three_quarter_view",
+      "mirror_reflection",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
     "promptTokens": [
       "bedroom",
@@ -42,10 +47,15 @@
       "night",
       "reflection",
       "medium shot",
-      "indoors"
+      "indoors",
+      "from side",
+      "three-quarter view",
+      "mirror reflection",
+      "slightly low angle",
+      "depth of field"
     ],
-    "promptProse": "Standing before the mirror in her softly lit bedroom late at night, Ayase Mitsukasa lightly adjusts the slender strap of her deep-blue translucent lace camisole set. Away from any public gaze, a delicate flush colors her cheeks as she checks her reflection with quiet, earnest vulnerability.",
-    "animaCaption": "Before her lamplit bedroom mirror, she adjusts the strap of her deep-blue lace camisole with a shy blush.",
+    "promptProse": "Framed from a quiet three-quarter side angle capturing both her profile and reflection in the standing bedroom mirror late at night, Ayase Mitsukasa lightly adjusts the slender strap of her translucent deep-blue lace camisole and sleep shorts, blushing softly in private vulnerability.",
+    "animaCaption": "Framed from a quiet three-quarter side angle catching her mirror reflection in warm bedroom lamplight, she lightly adjusts the strap of her translucent deep-blue lace camisole with an earnest shy blush.",
     "negativeTokens": [],
     "nsfwTokens": [
       "translucent blue lace camisole",

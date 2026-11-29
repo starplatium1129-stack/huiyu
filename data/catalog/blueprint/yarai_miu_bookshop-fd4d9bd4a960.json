@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_bookshop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2395,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_bookshop",
     "characterId": "yarai_miu",
@@ -16,26 +16,41 @@
     "action": "休日的书店里，她从架上抽出一本书，翻到夹着书签的那一页",
     "timeOfDay": "afternoon",
     "lighting": "bookshop light",
-    "camera": "medium shot",
+    "camera": "quiet three-quarter side aisle angle past blurred foreground book stacks in slanted afternoon window light, medium shot",
     "mood": "好奇",
-    "promptProse": "Browsing a quiet secondhand bookstore in the afternoon, Miu slides a novel from a tall wooden shelf, smiling gently as she opens to the first page. Warm sunlight streams through the front window, illuminating wooden shelves and stacks of books.",
+    "promptProse": "Caught from a quiet three-quarter side angle framed past blurred stacks of secondhand books, Miu slides a novel free from a tall wooden shelf and smiles softly as afternoon sun streams across the pages.",
     "promptTokens": [
+      "quiet secondhand bookshop",
+      "tall wooden bookshelves",
       "standing",
-      "holding book",
-      "bookshelf",
-      "bookstore interior",
-      "book stacks",
-      "afternoon sunlight",
-      "window light",
-      "gentle smile",
-      "medium shot"
+      "sliding novel from shelf and opening first page",
+      "stacked books in foreground",
+      "warm slanted afternoon window sunlight",
+      "gentle relaxed smile",
+      "from side",
+      "three-quarter view",
+      "blurred foreground",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing between tall wooden bookshelves in a quiet secondhand bookshop, she slides a novel free and opens its pages with a gentle smile. Warm afternoon sunlight slants through the front window across stacked books.",
+    "animaCaption": "Caught from a quiet three-quarter side angle past foreground book stacks in slanted afternoon sunlight, she draws a novel from the tall wooden shelf and opens its first page with a gentle smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "secondhand_bookstore",
+      "wooden_bookshelves",
+      "book_stacks",
+      "holding_book",
+      "afternoon_sunlight",
+      "gentle_smile",
+      "from_side",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
+    ]
   }
 }

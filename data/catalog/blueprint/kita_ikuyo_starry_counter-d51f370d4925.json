@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_starry_counter",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1826,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_starry_counter",
     "characterId": "kita_ikuyo",
@@ -17,7 +17,7 @@
     "timeOfDay": "黄昏",
     "mood": "亲切温暖",
     "lighting": "酒吧吧台暖黄射灯与微暗酒柜反光",
-    "camera": "medium shot, eye level",
+    "camera": "warm slightly low three-quarter across-counter angle from guest seat under glowing STARRY pendant lamps, medium shot",
     "promptTokens": [
       "behind counter",
       "bar",
@@ -30,7 +30,11 @@
       "standing",
       "looking up",
       "welcome smile",
-      "pendant lamp"
+      "pendant lamp",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "bar",
@@ -39,14 +43,18 @@
       "drinking_glass",
       "wiping",
       "gentle_smile",
-      "warm_light"
+      "warm_light",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Standing behind the polished wooden bar counter, she gently polishes a drinking glass with a soft white cloth under the warm pendant lamps, looking up with a welcoming gentle smile.",
+    "promptProse": "Seen from a welcoming slightly low three-quarter perspective from a guest stool at the STARRY counter, Kita polishes a drinking glass with a soft white cloth and looks up warmly beneath glowing pendant lamps.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She looks up while polishing the glass with the white cloth."
+    "animaCaption": "Seen from a welcoming slightly low three-quarter guest-seat angle across the polished STARRY bar counter, she polishes a glass with a white cloth and looks up with a radiant smile beneath warm pendant lights."
   }
 }

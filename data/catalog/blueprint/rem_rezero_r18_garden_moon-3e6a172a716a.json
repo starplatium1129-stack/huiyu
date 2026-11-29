@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_garden_moon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 440,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_r18_garden_moon",
     "title": "雷姆 · 月光花园",
@@ -15,7 +15,7 @@
     "action": "坐在花丛间的石凳上",
     "timeOfDay": "夜晚",
     "lighting": "silver moonlight",
-    "camera": "intimate medium shot, side view",
+    "camera": "intimate medium shot, slightly low-angle side three-quarter view among the moonlit roses",
     "mood": "月色告白",
     "sceneTags": [
       "garden",
@@ -23,9 +23,12 @@
       "stone_bench",
       "moonlight",
       "night",
-      "intimate"
+      "intimate",
+      "side_view",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Adult Rem sits among the roses, holding one robe corner open as she turns to invite the off-frame viewer; moonlight outlines the flowers and stone bench.",
+    "promptProse": "Viewed from a romantic slightly low side three-quarter perspective beside the stone garden bench wrapped in roses, adult Rem holds one corner of her translucent sleeveless lace-trimmed robe parted as she turns invitingly toward the off-frame viewer under luminous moonlight.",
     "promptTokens": [
       "lace trim",
       "adult",
@@ -36,7 +39,11 @@
       "roses",
       "moonlight",
       "holding robe",
-      "beckoning"
+      "beckoning",
+      "medium shot",
+      "side view",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +55,6 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "lace_nightgown",
     "sampleRating": "R15",
-    "animaCaption": "She holds one robe corner while turning toward the off-frame viewer."
+    "animaCaption": "Captured from a poetic slightly low side three-quarter angle along the moonlit garden bench surrounded by blooming roses, adult Rem sits in a pale sleeveless sheer lace-trimmed robe, holding one translucent corner open as she turns to beckon softly toward the viewer. Cool silver moonlight outlines the rose petals and stone bench."
   }
 }

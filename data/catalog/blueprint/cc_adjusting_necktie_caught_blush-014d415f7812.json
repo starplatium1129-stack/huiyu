@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_adjusting_necktie_caught_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1310,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "双手整理领带动作停滞，手腕被轻握，微微别开脸颊泛起淡淡红晕",
-    "camera": "cowboy shot, intimate eye level, subtle blush focus",
+    "camera": "intimate slightly high three-quarter profile two-shot in Venetian-blind striped sunlight catching held wrists and averted crimson cheek, cowboy shot",
     "category": "反差娇羞",
     "characterId": "cc_code_geass",
     "compositionIntent": "group",
@@ -23,21 +23,26 @@
     "mood": "暗流涌动",
     "negativeTokens": [],
     "outfitId": "black_knights_uniform",
-    "promptProse": "In the preparation room, C.C. pauses with both hands on a navy tie and turns her face slightly away. Her long green hair falls down the red-trimmed black jacket. The short dark-haired man opposite her, in a pale collared shirt, gently takes her wrists. Light through the blinds stripes their sleeves.",
+    "promptProse": "Caught in an intimate slightly elevated three-quarter side perspective inside the blind-striped preparation room, C.C. pauses with both hands on the short dark-haired man’s navy necktie as he gently catches her wrists and she averts her reddening cheek.",
     "promptTokens": [
       "1girl",
       "1boy",
       "couple",
       "adjusting necktie",
       "held wrists",
-      "blush",
+      "subtle blush",
+      "blushing ears",
       "looking away",
       "preparation room",
       "window blinds",
       "striped shadows",
-      "sunlight",
-      "window_light",
-      "soft_lighting"
+      "window light",
+      "soft sunlight",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -49,10 +54,14 @@
       "blushing_ears",
       "looking_away",
       "green_hair",
-      "yellow_eyes"
+      "yellow_eyes",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "出征清晨",
     "title": "C.C. · 整理领带的反差微怔",
-    "animaCaption": "Green-haired C.C. reaches toward the necktie of the short dark-haired man opposite her. He wears a pale collared shirt and navy tie, and gently catches both of her wrists while she turns her reddening cheek aside."
+    "animaCaption": "Caught in an intimate slightly elevated three-quarter side two-shot striped by blind shadows, green-haired C.C. reaches to adjust the navy tie of the short dark-haired man opposite her as he gently catches both her wrists while she turns her blushing cheek away."
   }
 }

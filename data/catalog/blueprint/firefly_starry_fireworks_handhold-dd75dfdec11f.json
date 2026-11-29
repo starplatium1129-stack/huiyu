@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_starry_fireworks_handhold",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1867,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_starry_fireworks_handhold",
     "characterId": "firefly_hsr",
@@ -17,36 +17,39 @@
     "timeOfDay": "夜晚",
     "mood": "浪漫震撼",
     "lighting": "巨大烟花照亮夜空的绚丽彩光与侧逆光",
-    "camera": "cowboy shot, dynamic framing",
+    "camera": "low angle, over-the-shoulder three-quarter cowboy shot",
     "promptTokens": [
       "fireworks",
       "night sky",
       "holding hands",
       "interlocked fingers",
       "leaning on shoulder",
-      "gazing up",
+      "looking up",
       "teary eyes",
       "sparkles",
-      "cowboy shot",
       "night",
-      "rim light"
+      "rim light",
+      "low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "sceneTags": [
       "fireworks",
       "night",
       "holding_hands",
       "interlocked_fingers",
-      "intimacy",
       "sparkling_eyes",
-      "romantic"
+      "low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
-    "promptProse": "Under the colorful fireworks above the night city, Firefly leans against the viewer's shoulder just outside the left edge of the frame and looks upward with glistening eyes. Her left hand interlocks with the viewer's right hand in the lower foreground; only his hand and a short forearm enter the image. Firework light and rim light illuminate her face and hair.",
+    "promptProse": "Captured from a cinematic low three-quarter angle beneath colorful fireworks blooming over the night city, Firefly leans warmly against the viewer's shoulder at the left edge of the frame and gazes upward with sparkling eyes. Her left hand interlocks with his right hand in the lower foreground as vibrant firework rim light illuminates her face and silver hair.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Her left hand holds his right; only his hand and short forearm enter the frame."
+    "animaCaption": "Shot from a romantic low three-quarter angle beneath bursting night fireworks, Firefly leans against the viewer's shoulder at the frame edge with interlocked fingers, gazing upward with glistening eyes."
   }
 }

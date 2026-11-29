@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3269,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "asuma_toki_lingerie_whisper",
     "characterId": "asuma_toki",
@@ -14,7 +14,7 @@
     "location": "晄轮大祭临时整备室休息仓",
     "timeOfDay": "睡前",
     "lighting": "整备室内工业冷灰壁灯，与金属货架反射出的整齐光影，构成充满科技感的静止画面",
-    "camera": "对称工整的半身正面构图，捕捉冷酷特工外表下天然呆无口的反差萌",
+    "camera": "slightly high three-quarter workshop-bunk angle, looking up with deadpan double peace signs, medium shot",
     "mood": "无口呆萌、忠实执行、令人忍俊不禁的可爱反差",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "blank_expression",
       "short_twintails",
       "mechanical_storage",
-      "deadpan_cute"
+      "deadpan_cute",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "black lounge bodysuit",
@@ -44,11 +49,17 @@
       "industrial bed",
       "deadpan cute",
       "wall lamp",
-      "dim lighting"
+      "dim lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Toki Asuma executing her bedtime routine with mechanical precision inside a Millennium workshop bunker. Clad in a form-fitting graphite-black seamless lounge bodysuit, she sits ramrod straight on her metal cot. Holding up her signature double peace signs beside her stoic cheeks without cracking a smile, her bright blue eyes await the Sensei's goodnight pats. Cool industrial wall lamps illuminate the metal shelving with sharp geometric shadows, casting a clean, sterile technological glow across her resting posture.",
-    "animaCaption": "Toki Asuma executing her bedtime routine with mechanical precision inside a Millennium workshop bunker. Clad in a form-fitting graphite-black seamless lounge bodysuit, she sits ramrod straight on her metal cot. Cool industrial wall lamps illuminate the metal shelving with sharp geometric shadows, casting a clean, sterile technological glow across her resting posture.",
+    "promptProse": "Framed from a slightly elevated three-quarter angle beside her metal cot inside a Millennium workshop bunker, Toki sits ramrod straight in a seamless graphite-black lounge bodysuit, glancing up with stoic blue eyes and double peace signs as cool industrial wall lamps cast crisp geometric shadows across the shelving.",
+    "animaCaption": "Framed from a slightly elevated three-quarter angle beside her metal workshop cot, Toki sits ramrod straight in her graphite lounge bodysuit raising deadpan double peace signs under cool industrial wall lamps.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

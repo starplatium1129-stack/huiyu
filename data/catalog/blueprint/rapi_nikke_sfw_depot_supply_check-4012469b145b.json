@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_sfw_depot_supply_check",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3377,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "rapi_nikke_sfw_depot_supply_check",
     "characterId": "rapi_nikke",
@@ -16,7 +16,7 @@
     "action": "一手压平夹板清单，抬头比对叠箱刻号",
     "timeOfDay": "清晨",
     "lighting": "仓门切入一道浅白晨光，照亮靴面和木箱棱角",
-    "camera": "略侧的全身平视",
+    "camera": "微仰斜侧全身（full body, three-quarter view, slightly low angle），仓库门光与堆叠货箱拉出纵深",
     "mood": "有条不紊",
     "sceneTags": [
       "black_crop_top",
@@ -32,10 +32,12 @@
       "warehouse",
       "door",
       "dawn",
-      "full_body"
+      "full_body",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Rapi checks a stack of supply crates at the open depot door. One fingerless glove flattens a damp sheet against her clipboard while she looks up at the numbers on the wooden boxes. Red piping follows the edge of her black crop top under the tactical harness, and the first daylight lands across her scuffed boots.",
-    "animaCaption": "Her headset is still on while she compares the sheet against the crate directly above it.",
+    "promptProse": "Framed from a grounded slightly low three-quarter full-body perspective at the open warehouse door at dawn, Rapi wears her headset and tactical harness over a red-piped black crop top, flattening a damp sheet onto her clipboard with one fingerless glove as she glances up to verify numbers on the stacked wooden crates.",
+    "animaCaption": "Shot from a crisp slightly low three-quarter full-body angle at the open dawn depot doorway, Rapi wears her headset, black crop top, tactical shorts, and combat boots while comparing a damp clipboard checklist against stacked supply crates overhead. Early daylight catches the red harness piping and her scuffed boots.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -52,7 +54,9 @@
       "warehouse",
       "door",
       "dawn",
-      "full body"
+      "full body",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],

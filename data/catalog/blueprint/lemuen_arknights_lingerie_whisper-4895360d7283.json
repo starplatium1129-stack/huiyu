@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3184,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "lemuen_arknights_lingerie_whisper",
     "characterId": "lemuen_arknights",
@@ -14,7 +14,7 @@
     "location": "拉特兰大教堂后侧的玻璃温室，盛开的白百合与悬挂藤萝环绕",
     "timeOfDay": "明媚阳光穿透温室的午后",
     "lighting": "阳光穿透彩色花格温室穹顶，在纯白衣裙与娇美脸容上洒落斑斓的光斑",
-    "camera": "eye level, medium shot",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "圣洁宁静中透着成熟大姐姐的温柔戏谑",
     "adult": true,
     "sampleRating": "R15",
@@ -32,19 +32,18 @@
       "greenhouse",
       "lilies",
       "vines",
-      "hanging_plants",
-      "sunlight",
       "dappled_sunlight",
-      "smile",
-      "medium_shot",
-      "eye_level"
+      "white_chiffon_slip",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
       "sitting",
       "wheelchair",
       "propping chin",
       "gentle smile",
-      "looking at viewer",
+      "looking up",
       "blanket",
       "greenhouse",
       "white lily",
@@ -52,15 +51,16 @@
       "sunlight",
       "dappled sunlight",
       "afternoon",
-      "eye level",
+      "slightly high angle",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Relaxing inside the sunlit glass conservatory behind Laterano Cathedral surrounded by blooming white lilies and hanging ivy, Lemuen leans comfortably in her white wicker wheelchair wearing a sheer white silver-embroidered chiffon slip dress with a thin blanket across her knees. Propping her chin gracefully on one hand, she offers a serene, teasing smile while stained-glass afternoon sunlight scatters warm dappled patches across her glowing halo and delicate sheer fabric.",
-    "animaCaption": "Seated in her white wicker wheelchair inside the sunlit cathedral greenhouse wearing a sheer white silver-embroidered chiffon slip with a light blanket across her lap, Lemuen props her chin on one hand with a warm, teasing smile. Dappled afternoon light filters through hanging vines and blooming white lilies.",
+    "promptProse": "Captured from a graceful slightly high three-quarter angle inside the glass conservatory behind Laterano Cathedral surrounded by lilies and trailing ivy, Lemuen leans comfortably in her white wicker wheelchair in a sheer white silver-embroidered chiffon slip with a light blanket over her knees. Propping her chin lightly on one palm, she gazes upward with a warm, teasing smile in dappled afternoon light.",
+    "animaCaption": "Viewed from a luminous slightly high three-quarter angle inside a sunlit cathedral conservatory among blooming white lilies and hanging vines, Lemuen sits in her white wicker wheelchair wearing a sheer silver-embroidered white chiffon slip with a light blanket across her lap, propping her chin on one hand with a serene teasing smile.",
     "nsfwTokens": [
       "white nightgown",
       "chiffon",

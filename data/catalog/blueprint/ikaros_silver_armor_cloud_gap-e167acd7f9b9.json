@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_silver_armor_cloud_gap",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3941,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "ikaros_silver_armor_cloud_gap",
     "characterId": "ikaros",
@@ -16,20 +16,25 @@
     "action": "悬停后张开双翼，低头确认云缝下的水面",
     "timeOfDay": "清晨",
     "lighting": "云边逆光与银甲反射",
-    "camera": "背侧全身远景，翼尖与云缝同框",
+    "camera": "majestic back-side high-altitude full-body aerial angle framing outstretched feathered wings against sunlit cloud opening",
     "mood": "空旷",
     "promptTokens": [
       "solo",
-      "flying",
-      "feathered wings",
-      "armor",
+      "hovering high above clouds",
+      "outstretched feathered wings",
+      "silver armor",
+      "left-eye visor edge",
+      "looking down through cloud gap at distant water",
+      "bright morning sunlight",
+      "from behind",
+      "three-quarter back view",
+      "aerial view",
       "looking down",
-      "morning light",
       "full body",
-      "from behind"
+      "depth of field"
     ],
-    "promptProse": "High above a break in the morning clouds, Ikaros hovers on outstretched feathered wings. Silver armor and the edge of her left-eye visor catch the sunlight as she lowers her head toward a glimpse of water. Viewed slightly from behind, the whole figure is held against the opening in the cloud layer.",
-    "animaCaption": "She holds a steady hover with her wings spread above the patch of water visible through the clouds.",
+    "promptProse": "Seen from a soaring back-side aerial full-body perspective high above breaking morning clouds, Ikaros hovers steadily on outstretched feathered wings in sunlit silver armor looking down toward a bright glimpse of water below.",
+    "animaCaption": "Seen from a soaring back-side aerial full-body angle high above sunlit morning clouds, she hovers steadily on wide outstretched wings gazing down at a bright patch of sea through the cloud break.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -40,6 +45,18 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1536x1024"
+    "recommendedSize": "1536x1024",
+    "sceneTags": [
+      "flying",
+      "above_clouds",
+      "feathered_wings",
+      "silver_armor",
+      "morning_sunlight",
+      "aerial_view",
+      "from_behind",
+      "three_quarter_view",
+      "looking_down",
+      "full_body"
+    ]
   }
 }

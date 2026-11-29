@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_canteen_energy_can",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 759,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_canteen_energy_can",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "雀跃又有点紧张的期待",
     "lighting": "厨房温暖顶灯",
     "timeOfDay": "下午",
-    "camera": "medium shot, eye level",
+    "camera": "warm first-person slightly low three-quarter kitchen angle with plate of freshly baked cookies held eagerly forward, medium shot",
     "outfitId": "red_gingham_apron",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,12 @@
       "looking_at_viewer",
       "smile",
       "standing",
-      "upper_body"
+      "upper_body",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "cookies",
@@ -39,13 +44,18 @@
       "medium shot",
       "offering cookies",
       "expectant",
-      "kitchen light"
+      "kitchen light",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Rossi offers the cookie plate with an oven mitt in her other hand, watching expectantly as warm kitchen light catches the uneven golden edges.",
+    "promptProse": "Viewed from a warm first-person slightly low three-quarter perspective inside the sunlit kitchen, Rossi extends a plate of freshly baked cookies toward the viewer while still gripping her oven mitt, watching eagerly for a verdict.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand offers the plate while the other keeps hold of the oven mitt."
+    "animaCaption": "Viewed from a warm first-person slightly low three-quarter kitchen angle, Rossi wears an oven mitt on one hand while extending a plate of uneven golden freshly baked cookies forward with expectant excitement."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_autumn_park",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 143,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_autumn_park",
     "title": "阿尔托莉雅 · 银杏长椅边的热茶",
@@ -15,7 +15,7 @@
     "action": "双膝并拢坐在长椅上，双手捧暖茶纸杯，低头闻茶香并露出浅笑。",
     "timeOfDay": "afternoon",
     "lighting": "golden-hour sun from the back left through ginkgo leaves; warm rim on scarf and blue hair ribbon",
-    "camera": "medium shot, eye level, seated portrait with knees, bench and curving path visible",
+    "camera": "warm slightly low three-quarter bench-side angle with golden ginkgo leaves and curving park path illuminated behind her shoulder, medium shot",
     "mood": "惬意明朗",
     "sceneTags": [
       "park_bench",
@@ -30,9 +30,12 @@
       "fallen_leaves",
       "golden_hour",
       "leaf_shadows",
-      "medium_shot"
+      "medium_shot",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Seated with her knees together, she cups the warm tea in both hands beneath her face and smiles at its rising steam. Low sunlight from behind her left shoulder catches the scarf and blue hair ribbon, with shadows under the bench and beside her boots. The stone path curves behind the bench, a low stone railing separating it from the lawn beyond.",
+    "promptProse": "Framed from a warm slightly low three-quarter perspective beside the autumn park bench, Artoria sits with knees together cupping warm tea beneath her smiling face as golden sunset behind her left shoulder lights falling ginkgo leaves along the curving stone path.",
     "promptTokens": [
       "park",
       "ginkgo",
@@ -49,7 +52,10 @@
       "smile",
       "path",
       "railing",
-      "rim light"
+      "rim light",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable cup marking"
@@ -59,6 +65,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She cups the tea beneath her face, sunlight behind her left shoulder."
+    "animaCaption": "Framed from a warm slightly low three-quarter angle beside the ginkgo-strewn park bench, she cups steaming hot tea in both hands while golden-hour backlight rims her scarf and blue ribbon."
   }
 }

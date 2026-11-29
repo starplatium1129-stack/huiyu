@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3385,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_swimsuit_allure",
     "characterId": "nakano_nino",
@@ -14,7 +14,7 @@
     "location": "奢华海滨度假酒店临海VIP私人日光浴阳台",
     "timeOfDay": "晴朗上午",
     "lighting": "晴空万里的明澈海风日照，在紫色系带与平坦小腹上投下鲜明的阳光高光与躺椅条纹阴影",
-    "camera": "medium shot, eye level, stylish fashion magazine framing, assertive and alluring",
+    "camera": "chic slightly high three-quarter fashion-editorial angle over striped resort lounger with foreshortened sunscreen bottle, medium shot",
     "mood": "自信强势、直率任性与全心全意的直球爱意",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,12 @@
       "side_lie",
       "pink_hair",
       "butterfly_hair_ornament",
-      "sunny_morning"
+      "sunny_morning",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -53,11 +58,16 @@
       "bright sea breeze",
       "depth of field",
       "sunlight",
-      "shadow"
+      "shadow",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Nakano Nino reclines proudly on a chic striped pool lounger in her cross-wrap berry-purple bikini, holding out a sunscreen bottle with a haughty, affectionate smirk under vibrant coastal morning sunlight.",
-    "animaCaption": "Dazzling resort light catches her sharp butterfly ribbons as she issues an irresistible, assertive summer command.",
+    "promptProse": "Photographed from a chic slightly high three-quarter editorial perspective beside a striped pool lounger, Nakano Nino reclines in her berry-purple cross-wrap bikini holding out a sunscreen bottle with subtle foreshortening and a confident teasing smirk.",
+    "animaCaption": "Photographed from a chic slightly high three-quarter angle over the striped resort lounger, Nino reclines in her berry-purple cross-wrap bikini holding out a sunscreen bottle with sunglasses tucked at her neckline and an assertive smirk.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

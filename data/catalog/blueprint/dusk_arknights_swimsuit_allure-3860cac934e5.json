@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3228,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "dusk_arknights_swimsuit_allure",
     "characterId": "dusk_arknights",
@@ -26,7 +26,7 @@
     "location": "海浪激荡的险峻黑色海礁石崖与天然砚台岩台",
     "timeOfDay": "暮色傍晚",
     "lighting": "暮色四合时的深青蓝调天光，天边一线残阳余晖与翻滚的白色浪沫形成浓烈水墨留白感",
-    "camera": "wide cinematic shot, high angle looking down, poetic and dramatic ink-painting composition",
+    "camera": "poetic high-angle wide three-quarter cliffside shot looking down over crashing ink-like surf and twilight ocean beyond black sea crag",
     "mood": "清冷孤绝、遗世独立与文人画仙般的奇幻雅趣",
     "description": "澎湃的巨浪拍打在嶙峋黑礁上，粉碎成漫天白雾。夕侧卧在形似天然墨砚的巨石高处，水墨渐变的单肩泳衣与飞扬的黑纱融进暮色里。她指尖划过虚空，飞溅的浪珠便在半空中凝成一幅转瞬即逝的翻滚墨龙。她半睁着怠倦的碧眸，声音带着诗意的疏离——「这片真海的风浪，画不出我心底的万分之一。不过……你站在风口替我挡浪的模样，倒勉强值得我在卷轴角落添上一笔。」",
     "sceneTags": [
@@ -37,7 +37,12 @@
       "dragon_horns",
       "dragon_tail",
       "reclining_on_rock",
-      "twilight_sky"
+      "twilight_sky",
+      "from_above",
+      "high_angle",
+      "wide_shot",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -53,9 +58,13 @@
       "artistic splash",
       "aloof gaze",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from above",
+      "high angle",
+      "wide shot",
+      "three-quarter view"
     ],
-    "promptProse": "Dusk reclines upon a sharp sea cliff overlooking crashing surf in her sumi-ink gradient one-shoulder swimsuit, conjuring water droplets with a flick of her finger against a moody twilight ocean.",
-    "animaCaption": "Crashing white breakers mimic painted calligraphy strokes as the dragon painter rests amidst the salt spray."
+    "promptProse": "Captured from a poetic high-angle wide three-quarter perspective looking down over a dark rocky sea cliff at dusk, Dusk reclines in her sumi-ink gradient one-shoulder swimsuit flicking sea spray against moody twilight waves.",
+    "animaCaption": "Captured from a poetic high-angle wide three-quarter perspective overlooking crashing white breakers that mimic sumi brushstrokes, Dusk reclines along a jagged black sea crag in her ink-wash gradient monokini with aloof twilight grace."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_convenience_store_ice_cream_walk",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1906,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "anis_convenience_store_ice_cream_walk",
     "characterId": "anis_nikke",
@@ -16,7 +16,7 @@
     "mood": "闲适快活",
     "lighting": "便利店玻璃幕墙透出的明亮白光与街边暖黄路灯",
     "timeOfDay": "夜晚",
-    "camera": "cowboy shot, eye level",
+    "camera": "three-quarter side angle, slightly low angle, cowboy shot",
     "outfitId": "off_duty_soda_break",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,11 +25,10 @@
       "hoodie",
       "shorts",
       "ice_cream",
-      "eating",
-      "plastic_bag",
-      "swinging_legs",
-      "smile",
-      "night_breeze"
+      "night_breeze",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "outside convenience store",
@@ -38,16 +37,17 @@
       "utility shorts",
       "sitting swinging legs",
       "eating soft serve ice cream",
-      "shopping bag on bench beside her",
-      "short hair",
+      "shopping bag on bench",
       "bright open smile",
-      "cowboy shot",
       "warm streetlamp light",
       "glowing storefront window",
-      "breezy summer night"
+      "breezy summer night",
+      "three-quarter side view",
+      "slightly low angle",
+      "cowboy shot"
     ],
-    "promptProse": "Sitting on the wooden bench outside the glowing convenience store, she happily eats a swirl ice cream cone while a plastic shopping bag of iced sodas rests beside her on the bench. Warm streetlamp light catches her bright laugh as she swings her legs into the balmy night breeze.",
-    "animaCaption": "She happily eats an ice cream cone on a bench beside a shopping bag.",
+    "promptProse": "Framed from a breezy slightly low three-quarter side angle beside a warmly lit convenience-store bench at night, Anis swings her legs happily in her oversized hoodie and utility shorts while eating a soft-serve cone next to a plastic bag of chilled sodas under amber streetlamp glow.",
+    "animaCaption": "Captured from a relaxed slightly low three-quarter side angle outside a glowing night convenience store, Anis sits on a wooden bench swinging her legs beside a bag of sodas in her hoodie and shorts, beaming happily over a swirl ice cream cone.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"

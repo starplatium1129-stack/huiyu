@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_entry_plug",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1009,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "端坐于驾驶舱操纵台前，神情安详宁静",
-    "camera": "medium shot, eye level",
+    "camera": "immersive slightly low three-quarter cockpit angle through floating LCL refraction and glowing holographic control bars, medium shot",
     "category": "科幻机甲",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "空灵神性",
     "negativeTokens": [],
     "outfitId": "plugsuit_white",
-    "promptProse": "She rests both hands on the controls inside Unit-00's liquid-filled cockpit. Orange LCL refraction meets cool interface light.",
+    "promptProse": "Viewed from an immersive slightly low three-quarter perspective inside Unit-00’s liquid-filled entry plug, Rei sits calmly with both hands resting on the control sticks where warm orange LCL refraction meets cool holographic interface light.",
     "promptTokens": [
       "cockpit",
       "LCL",
@@ -30,7 +30,10 @@
       "hands on controls",
       "calm expression",
       "orange lighting",
-      "screen light"
+      "screen light",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,10 +44,13 @@
       "neural_connection",
       "controls",
       "glowing_screens",
-      "calm_expression"
+      "calm_expression",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "绫波丽 · 插入栓的静谧",
-    "animaCaption": "Orange LCL refraction meets the cool interface light around her hands."
+    "animaCaption": "Viewed from an immersive slightly low three-quarter angle inside Unit-00’s glowing cockpit, orange LCL refraction and cool holographic displays illuminate her poised hands gripping the control sticks."
   }
 }

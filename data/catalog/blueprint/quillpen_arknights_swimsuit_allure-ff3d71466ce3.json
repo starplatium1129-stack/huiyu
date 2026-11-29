@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3241,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "quillpen_arknights_swimsuit_allure",
     "characterId": "quillpen_arknights",
@@ -14,7 +14,7 @@
     "location": "热带度假村泳池连通的下沉式水中茅草露天酒吧",
     "timeOfDay": "盛夏午后",
     "lighting": "茅草屋顶投下密密麻麻的深色阴影，外侧强烈的盛夏海光在水下吧台边反射出粼粼的蓝绿光影",
-    "camera": "medium close-up, eye level across pool counter, cozy sleepy ambiance, relaxed intimacy",
+    "camera": "medium close-up, slightly high-angle three-quarter view across the shaded swim-up pool counter",
     "mood": "迷离困倦、慵懒舒适与全心信赖的防线瓦解",
     "adult": true,
     "sampleRating": "R15",
@@ -37,7 +37,9 @@
       "feather_ornament",
       "straw_roof",
       "cozy_shade",
-      "summer_afternoon"
+      "summer_afternoon",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "1girl",
@@ -54,11 +56,14 @@
       "thatched roof shadow",
       "chilled drinks bucket",
       "relaxed atmosphere",
-      "depth of field"
+      "depth of field",
+      "medium close-up",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Quillpen from Arknights rests her chin lazily on folded arms across a shaded swim-up bar counter in her deep plum halter bikini, gazing sleepily at the viewer under soft afternoon shadows.",
-    "animaCaption": "Dappled shadows under the thatched roof shelter her sleepy smile as she drifts into an effortless seaside nap.",
+    "promptProse": "Seen from a cozy slightly high three-quarter perspective across the swim-up pool counter under dappled thatched shade, Quillpen rests her chin on folded arms in her plum halter bikini, gazing sleepily past chilled drinks and dancing water reflections.",
+    "animaCaption": "Framed from a drowsy slightly high three-quarter angle across the shaded swim-up pool bar counter beneath a thatched roof, La Pluma rests her chin lazily on folded arms in her deep plum-and-black halter bikini. Shimmering pool reflections dance over her heavy-lidded blue eyes and feather hair accessory in soft afternoon shade.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

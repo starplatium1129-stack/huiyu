@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3382,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_lingerie_whisper",
     "characterId": "yamada_ryo",
@@ -14,7 +14,7 @@
     "location": "下北泽Livehouse后台乐器存放间，四周靠放着音箱、效果器与纠缠的音频线",
     "timeOfDay": "深夜贝斯独奏练习结束后",
     "lighting": "排练室昏暗的黄光与效果器面板上闪烁的红绿指示灯交相辉映，氛围慵懒深邃",
-    "camera": "medium shot, eye level",
+    "camera": "slightly low dutch angle backstage framing amp, cables, and bass, medium shot",
     "mood": "古怪怪人贝斯手的独特三无帅气，随性不羁又带着令人捉摸不透的奇妙魅力",
     "adult": true,
     "sampleRating": "R15",
@@ -37,7 +37,11 @@
       "livehouse",
       "blank_expression",
       "dim_lighting",
-      "medium_shot"
+      "medium_shot",
+      "dutch_angle",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "sitting",
@@ -51,11 +55,15 @@
       "livehouse",
       "dim lighting",
       "stage lights",
-      "medium shot"
+      "medium shot",
+      "dutch angle",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside the dimly lit backstage instrument room of a Shimokitazawa livehouse cluttered with amps, effects pedals, and coiled audio cables, Ryo perches lazily with a bass beside her, munching a snack with an unfazed deadpan gaze.",
-    "animaCaption": "Perched casually atop a backstage livehouse amplifier beside her bass guitar and tangled audio cables, she nibbles a green snack with a cool deadpan sideways glance wearing a minimalist dark-teal athletic tank bralette and relaxed boy-shorts.",
+    "promptProse": "Caught from a slightly low, gently tilted three-quarter backstage angle with tangled audio cables and her bass guitar framing the foreground, Ryo perches lazily atop a livehouse amplifier munching a snack with an unfazed deadpan gaze.",
+    "animaCaption": "Caught from a slightly low tilted backstage angle past coiled cables and her bass guitar, she perches on an amp nibbling a snack in a dark-teal bralette and boy-shorts.",
     "nsfwTokens": [
       "dark green tank top",
       "bralette",

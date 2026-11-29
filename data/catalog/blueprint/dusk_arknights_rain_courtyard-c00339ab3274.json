@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_rain_courtyard",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 570,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "倚着廊柱，看雨打芭蕉",
-    "camera": "medium shot",
+    "camera": "contemplative three-quarter side profile veranda angle framing vermilion pillar, resting cheek, and rain-beaten green banana leaves beyond, medium shot",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "寂寥入画",
     "negativeTokens": [],
     "outfitId": "celadon_studio_hanfu",
-    "promptProse": "She leans against the pillar watching rain strike the broad leaves. Gray daylight reaches the courtyard beyond the shaded timber.",
+    "promptProse": "Framed from a quiet three-quarter side profile beside a shaded vermilion veranda pillar, Dusk rests her cheek in one hand gazing pensively out at gray afternoon rain striking broad green banana leaves.",
     "promptTokens": [
       "veranda",
       "vermilion pillar",
@@ -31,7 +31,11 @@
       "looking away",
       "overcast",
       "daylight",
-      "medium shot"
+      "medium shot",
+      "from side",
+      "side profile",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -39,10 +43,14 @@
       "courtyard",
       "eaves",
       "banana_leaves",
-      "grey"
+      "grey",
+      "from_side",
+      "side_profile",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "雨天",
     "title": "夕 · 檐下听雨",
-    "animaCaption": "She watches rain strike the broad leaves beyond the shaded veranda."
+    "animaCaption": "Framed from a quiet three-quarter side profile along the shaded timber veranda, Dusk leans against a vermilion pillar propping her cheek in hand to watch gray rain patter onto broad banana leaves."
   }
 }

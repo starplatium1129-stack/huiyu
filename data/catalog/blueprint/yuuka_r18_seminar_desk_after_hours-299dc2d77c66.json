@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_seminar_desk_after_hours",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 923,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "双手托腮支在办公桌前，千禧制服整洁得体，荧光计算器在案，蓝瞳含笑无奈温柔直视观众",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
+    "camera": "slightly low three-quarter deskside angle looking up as she leans forward from desk edge, cowboy shot",
     "category": "成人",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -30,11 +30,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "Yuuka sits on the edge of her Seminar desk facing the viewer, her uniform unbuttoned to reveal her delicate collarbone, cleavage, and stockinged legs; soft lamplight illuminates her dark blue twintails and affectionate scolding expression among open ledgers.",
+    "promptProse": "Framed from a slightly low three-quarter angle beside the Seminar desk at night, Yuuka sits on the desk edge leaning slightly forward in her unbuttoned uniform revealing her collarbone, cleavage, and stockinged thighs under soft desk lamplight.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "dark blue hair",
       "twintails",
@@ -56,7 +53,11 @@
       "night window",
       "playful fond smile",
       "blush",
-      "cowboy shot"
+      "cowboy shot",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -67,11 +68,14 @@
       "paperwork",
       "uniform",
       "twintails",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "早濑优香 · 研讨会深夜办公桌的温柔督促",
-    "animaCaption": "Sitting on the desk edge facing the viewer, her open uniform reveals her delicate collarbone and cleavage among financial documents."
+    "animaCaption": "Framed from a slightly low three-quarter angle beside her Seminar desk, she leans forward in her unbuttoned uniform revealing her collarbone and cleavage amid ledgers."
   }
 }

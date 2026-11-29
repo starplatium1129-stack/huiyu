@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_thighs",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 400,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "侧坐窗边长凳，双手轻提黑色过膝长袜袜口，修长腿部展露优美线条，笑靥如花回眸直视观众",
     "adult": true,
     "adultArtistHint": "@jazz jack",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, seated cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter view beside the sunset window sill",
     "category": "成人",
     "characterId": "misaka_mikoto",
     "coverageTags": [
@@ -30,11 +30,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_shirt_black_stockings",
-    "promptProse": "Mikoto perches on the wide window sill facing the viewer, wearing an unbuttoned white shirt with black thighhighs that emphasize her bare thighs and delicate collarbone; golden sunset light streams across the Academy City skyline onto her flustered tsundere pout.",
+    "promptProse": "Seen from a golden slightly low three-quarter perspective beside the wide window ledge overlooking Academy City at dusk, Mikoto perches with crossed legs in an unbuttoned white shirt slipped off one shoulder and black thighhighs highlighting her bare thighs, shooting a blushing tsundere pout into the sunset rim light.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "short brown hair",
       "unbuttoned white shirt",
@@ -53,7 +50,9 @@
       "golden sunset rays",
       "city skyline view",
       "warm rim light",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R18",
@@ -61,14 +60,15 @@
       "apartment",
       "window_bench",
       "sunset",
+      "unbuttoned_shirt",
       "white_shirt",
-      "pleated_skirt",
       "black_thighhighs",
-      "adjusting_thighhighs",
-      "facing_viewer"
+      "bare_thighs",
+      "three_quarter_view",
+      "low_angle"
     ],
     "timeOfDay": "傍晚",
     "title": "御坂美琴 · 落地窗边的夕阳与长袜",
-    "animaCaption": "Sitting on the window sill facing the viewer, her unbuttoned shirt and black thighhighs highlight her delicate collarbone and bare thighs in sunset rays."
+    "animaCaption": "Framed from a warm slightly low three-quarter angle beside the wide apartment window sill against the sunset Academy City skyline, Mikoto sits with crossed legs wearing only an unbuttoned off-shoulder white shirt and black thighhighs over bare thighs. Golden sunset rays rim her delicate collarbone and flustered tsundere pout."
   }
 }

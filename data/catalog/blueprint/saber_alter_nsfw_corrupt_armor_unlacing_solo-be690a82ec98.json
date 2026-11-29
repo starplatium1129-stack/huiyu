@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_corrupt_armor_unlacing_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 228,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_nsfw_corrupt_armor_unlacing_solo",
     "title": "黑呆 · 漆黑哥特战铠半褪与锁骨暗纹自持",
@@ -15,7 +15,7 @@
     "action": "单膝跪地，胸甲解开，一手拄剑支撑，另一手探入裙下自抚，暗红魔纹泛光",
     "timeOfDay": "深夜月影",
     "lighting": "破碎胸甲缝隙暗红魔能与清冷月光",
-    "camera": "cowboy shot, three-quarter view",
+    "camera": "dramatic slightly low three-quarter gothic-chamber angle catching unlatched blackened armor, glowing collarbone circuits, and moonlight dome, cowboy shot",
     "mood": "暴君动情",
     "sceneTags": [
       "throne_room",
@@ -31,9 +31,13 @@
       "pussy_juice",
       "dark_aura",
       "heavy_blush",
-      "sensual_solo"
+      "sensual_solo",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Kneeling on one knee with the breastplate unlatched, she supports herself on the sword with one hand and keeps the other beneath her skirt; crimson magic circuits glow at her collarbone. Cool moonlight enters through the broken dome, meeting the sword's dark-red glow.",
+    "promptProse": "Framed from a dramatic slightly low three-quarter perspective beneath the broken moonlit dome, Saber Alter kneels on one knee with her heavy black breastplate removed, leaning on her dark sword while slipping her other hand beneath her skirt amidst glowing crimson circuits and warm chandelier light.",
     "promptTokens": [
       "unlacing armor",
       "damaged armor",
@@ -47,7 +51,12 @@
       "soft ambient light",
       "rim light",
       "velvet chair",
-      "bright moonlight"
+      "bright moonlight",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -65,6 +74,6 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "",
     "nsfwTokens": [],
-    "animaCaption": "She unfastens her heavy blackened breastplate in the quiet gothic chamber under soft chandelier light."
+    "animaCaption": "Framed from a dramatic slightly low three-quarter angle in the moonlit gothic chamber, kneeling Saber Alter unlatches her blackened breastplate exposing bare breasts and glowing crimson collarbone circuits while bracing on her sword with one hand and slipping the other beneath her skirt."
   }
 }

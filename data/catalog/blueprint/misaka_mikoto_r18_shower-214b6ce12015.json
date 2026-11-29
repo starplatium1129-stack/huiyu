@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_shower",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 398,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "裹着白色大浴巾背靠水雾玻璃，单手拿小毛巾擦拭颈侧水珠，眼神微羞又倔强直视观众",
     "adult": true,
     "adultArtistHint": "@jazz_jack",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, eye level medium shot",
+    "camera": "medium shot, slightly low-angle three-quarter view through rising bathroom shower steam",
     "category": "成人",
     "characterId": "misaka_mikoto",
     "description": "高强度训练后的浴室被温暖的水汽完全填满。美琴身裹一条宽大的白色纯棉浴巾，背靠在雾气朦胧的玻璃门旁。湿润的茶色短发垂在泛红的脸颊边，她一手拿小毛巾擦拭着锁骨上的水珠，水汽蒸腾中，细小的蓝白电弧在水滴间轻轻跃动跳跃。她侧目直视着你，带着被撞见时的局促与倔强——「只是刚洗完澡残留的电荷而已……才不是因为紧张呢！」",
@@ -27,11 +27,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_shower_camisole",
-    "promptProse": "Mikoto leans against the steamy shower glass facing the viewer in a wet white camisole clinging to her skin, showcasing her delicate collarbone, cleavage, and shoulders beaded with water droplets; faint blue static sparks dance around her flushed cheeks in the warm steam.",
+    "promptProse": "Framed from a warm slightly low three-quarter angle through swirling shower steam, Mikoto rests against frosted bathroom glass in a wet sheer white camisole clinging cleanly over her cleavage and glistening shoulders, tiny blue electrical sparks dancing beside her deeply flushed expression.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "short brown hair",
       "wet hair strands",
@@ -54,7 +51,9 @@
       "flustered expression",
       "heavy blush",
       "warm bathroom lighting",
-      "medium shot"
+      "medium shot",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -62,15 +61,16 @@
       "bathroom",
       "shower",
       "steam",
-      "bath_towel",
       "wet_hair",
+      "wet_clothes",
       "static_electricity",
       "fogged_glass",
-      "facing_viewer"
+      "three_quarter_view",
+      "low_angle"
     ],
     "timeOfDay": "深夜",
     "title": "御坂美琴 · 淋浴后的蒸汽与电光",
-    "animaCaption": "Facing the viewer against frosted glass, her wet translucent shower camisole reveals her delicate collarbone, cleavage, and glistening wet skin.",
+    "animaCaption": "Seen from a steam-softened slightly low three-quarter angle against frosted shower glass, Mikoto leans back in a soaked, translucent white camisole clinging to her wet skin, showing her bare shoulders, collarbone, and cleavage dotted with water droplets. Faint blue static sparks flicker around her flustered, heavily blushed cheeks under warm bathroom light.",
     "coverageTags": [
       "iconic"
     ]

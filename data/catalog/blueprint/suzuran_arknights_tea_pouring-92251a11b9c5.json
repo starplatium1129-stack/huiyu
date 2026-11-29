@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_tea_pouring",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 640,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "action": "跪坐奉茶，低眉顺眼",
-    "camera": "medium shot",
+    "camera": "serene slightly high three-quarter veranda angle looking down across tatami cushion as she bows offering matcha bowl, medium shot",
     "category": "泰拉古风",
     "characterId": "suzuran_arknights",
     "description": "古朴雅致的和室茶席前，身着传统小和服的丽萨端正地跪坐在草席上，神情极其认真地用小木勺舀起抹茶粉，双手稳稳端起茶盏向你躬身奉上——「博士请用茶。妈妈教导过我，无论身处何地，都要用心对待身边每一个重要的人。」",
@@ -19,7 +19,7 @@
       "standing pose"
     ],
     "outfitId": "small_kimono",
-    "promptProse": "Suzuran bows from her cushion and offers the matcha bowl in both hands; veranda light falls on the tea and her folded white collar.",
+    "promptProse": "Framed from a serene slightly elevated three-quarter perspective along the afternoon tea-room veranda, Suzuran kneels in seiza bowing politely while extending a warm matcha bowl in both hands under soft diffused light.",
     "promptTokens": [
       "seiza",
       "matcha",
@@ -28,7 +28,11 @@
       "holding bowl",
       "both hands",
       "bowing",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -36,10 +40,14 @@
       "tea",
       "kneeling",
       "afternoon",
-      "kimono"
+      "kimono",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "午后",
     "title": "铃兰 · 奉茶",
-    "animaCaption": "She bows from her cushion while offering the matcha bowl with both hands."
+    "animaCaption": "Framed from a serene slightly elevated three-quarter angle across the sunlit tea-room veranda, Suzuran bows politely in seiza from her cushion offering a freshly whisked matcha bowl with both hands."
   }
 }

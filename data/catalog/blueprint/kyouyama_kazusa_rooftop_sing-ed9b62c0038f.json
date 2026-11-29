@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_rooftop_sing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 860,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "坐在天台长椅边缘轻轻哼唱旋律",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot",
+    "camera": "slightly low three-quarter backlit angle along rooftop bench, looking back toward sunset sky, medium shot",
     "category": "乐队日常",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sweets_tour_cardigan",
-    "promptProse": "At the edge of the rooftop bench, she turns a small smile toward the arriving viewer while humming, the low sun outlining her hair.",
+    "promptProse": "Captured from a slightly low three-quarter angle along the Trinity rooftop bench, Kazusa turns back with a small shy smile while humming as low sunset light rims her short black hair and cat ears in the evening breeze.",
     "promptTokens": [
       "sitting",
       "bench",
@@ -35,7 +35,13 @@
       "sunset",
       "smile",
       "looking at viewer",
-      "backlighting"
+      "backlighting",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "looking back",
+      "medium shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -44,10 +50,15 @@
       "rooftop",
       "sunset",
       "singing",
-      "wind"
+      "wind",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "looking_back",
+      "depth_of_field"
     ],
     "timeOfDay": "黄昏",
     "title": "杏山和纱 · 天台微风与专属旋律",
-    "animaCaption": "She turns toward the arriving viewer while humming on the bench."
+    "animaCaption": "Captured from a slightly low three-quarter angle along the sunset rooftop bench, she pauses her humming and turns back with a small warm smile against the glowing sky."
   }
 }

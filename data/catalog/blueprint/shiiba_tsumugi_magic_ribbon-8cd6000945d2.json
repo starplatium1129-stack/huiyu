@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_magic_ribbon",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2414,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_magic_ribbon",
     "characterId": "shiiba_tsumugi",
@@ -16,26 +16,40 @@
     "action": "这套衣服不会触发平日的限制，她于是多花了点时间端详",
     "timeOfDay": "evening",
     "lighting": "warm lamplight",
-    "camera": "medium shot",
+    "camera": "warm over-the-shoulder three-quarter vanity mirror angle catching crimson ribbon and glowing bulbs, medium shot",
     "mood": "欣喜",
-    "promptProse": "Standing before a vanity mirror in the dressing room, Tsumugi adjusts a crimson ribbon on her witch costume with a playful smile. Bright vanity bulbs cast a warm glow across her reflection and the costume accessories on the table.",
+    "promptProse": "Captured from a warm over-the-shoulder three-quarter perspective before the dressing room vanity mirror, Tsumugi adjusts the crimson ribbon on her witch costume with a playful smile as golden vanity bulbs illuminate both her and her reflection.",
     "promptTokens": [
-      "standing",
-      "looking in mirror",
-      "adjusting ribbon",
+      "cozy dressing room",
+      "illuminated vanity mirror",
+      "mirror reflection",
+      "adjusting crimson ribbon on witch costume",
       "witch hat",
-      "dressing room",
-      "vanity mirror",
-      "warm vanity lighting",
+      "glowing warm vanity bulbs",
+      "costume accessories on table",
       "playful smile",
-      "medium shot"
+      "over-the-shoulder",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing before the dressing room vanity mirror, she fingers the crimson ribbon on her witch costume and studies her reflection with a playful smile. Glowing vanity bulbs cast warm golden light across the table and accessories.",
+    "animaCaption": "Captured from a warm over-the-shoulder three-quarter angle into the lit vanity mirror, she fingers the crimson ribbon on her witch costume and studies her reflection with a playful smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dressing_room",
+      "vanity_mirror",
+      "witch_hat",
+      "adjusting_ribbon",
+      "vanity_lights",
+      "playful_smile",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "mirror_reflection"
+    ]
   }
 }

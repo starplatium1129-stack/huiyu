@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bed_late",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 634,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "斜靠在床头软枕间，双手抱枕，淡金光环如小夜灯微亮，红发微乱，柔情凝望观众",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking at viewer, eye contact, medium shot, eye level",
+    "camera": "intimate high-angle three-quarter bedside view looking down over sleepy smile, glowing halo, and unbuttoned white shirt on bed, medium shot",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "coverageTags": [
@@ -30,12 +30,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_white_lounge_shirt",
-    "promptProse": "Exusiai rests on the bed facing the viewer, wearing an oversized unbuttoned white shirt that slips off her shoulder to display her bare legs, collarbone, and cleavage; her halo casts a gentle golden aura over the pillows and her sleepy smile.",
+    "promptProse": "Seen from an intimate high-angle three-quarter perspective looking down over her lamplit bed late at night, Exusiai hugs a pillow in an oversized unbuttoned white shirt slipping off her bare shoulders to reveal collarbone, cleavage, and bare legs as her halo softly warms her sleepy smile.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
       "Exusiai Arknights",
       "messy hair",
       "dimly glowing halo",
@@ -50,25 +46,32 @@
       "hugging pillow",
       "lying on bed",
       "bent knees",
-      "soft smile",
+      "soft sleepy smile",
       "blush",
       "bedside lamp",
-      "medium shot"
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
       "cozy_bed",
-      "oversized_hoodie",
+      "oversized_shirt",
       "hugging_pillow",
       "halo",
       "night",
-      "facing_viewer",
-      "eye_contact"
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
     "timeOfDay": "深夜",
     "title": "能天使 · 深夜卧室的宁静微光",
-    "animaCaption": "Facing the viewer on the bed, her unbuttoned oversized shirt reveals her collarbone, cleavage, and bare legs under the night lamp."
+    "animaCaption": "Seen from an intimate high-angle three-quarter bedside view under the warm night lamp, Exusiai rests on the sheets hugging a pillow in her unbuttoned off-shoulder white shirt with bare legs tucked and her dimly glowing halo warming her sleepy blush."
   }
 }

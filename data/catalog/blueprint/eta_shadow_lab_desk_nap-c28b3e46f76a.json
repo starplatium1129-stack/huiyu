@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lab_desk_nap",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2817,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_lab_desk_nap",
     "characterId": "eta_shadow",
@@ -17,9 +17,9 @@
     "action": "直接趴在实验台上睡着了，公式写到一半的笔记摊在脸旁，烧杯里的液体还在轻轻冒泡",
     "timeOfDay": "afternoon",
     "lighting": "实验室午后斜射的柔和光线",
-    "camera": "medium_shot",
+    "camera": "medium shot, high-angle three-quarter view looking down across the lab bench",
     "mood": "慵懒静谧",
-    "promptProse": "Eta sleeps alone face-down on the laboratory bench in her loose pajamas, with open formula notebooks and beakers beside her.",
+    "promptProse": "Seen from an elevated high three-quarter angle looking down across the laboratory workbench, Eta naps alone with her head pillowed on folded arms in oversized pajamas, surrounded by open formula notebooks and glass beakers bathed in warm afternoon light.",
     "promptTokens": [
       "laboratory",
       "sleeping",
@@ -27,14 +27,30 @@
       "pajamas",
       "open notebook",
       "beakers",
-      "afternoon light"
+      "afternoon light",
+      "medium shot",
+      "high angle",
+      "from above",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "animaCaption": "Eta rests her head on folded arms beside her unfinished notes.",
+    "animaCaption": "Captured from a high three-quarter angle looking down over the cluttered laboratory bench, Eta sleeps face-down on her folded arms in loose pajamas beside open formula notebooks and glass beakers. Soft afternoon light slants across her silver hair and scattered research notes.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "sceneTags": [
+      "laboratory",
+      "lab_bench",
+      "sleeping",
+      "lying_on_table",
+      "pajamas",
+      "beakers",
+      "open_notebook",
+      "high_angle",
+      "from_above",
+      "three_quarter_view"
+    ]
   }
 }

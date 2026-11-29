@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1608,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_06",
     "title": "毛利兰 · 雪夜的等待",
@@ -16,33 +16,35 @@
     "action": "冬夜玄关，她裹着手织围巾等一个晚归的人，手里捧着重新热过的牛奶",
     "timeOfDay": "傍晚或夜间",
     "lighting": "lamplight",
-    "camera": "medium shot",
+    "camera": "three-quarter side angle, slightly high angle, medium shot",
     "mood": "自然日常",
     "sceneTags": [
       "entrance_hall",
       "scarf",
       "navy_coat",
       "warm_milk",
-      "cup",
-      "both_hands",
-      "smile",
       "steam",
-      "key_tray",
       "winter",
       "lamplight",
+      "three_quarter_view",
+      "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "Ran holds the warm milk in both hands at the entryway, looking toward the viewer; lamplight catches her knitted scarf and rising steam.",
+    "promptProse": "Captured from a cozy slightly high three-quarter angle beside the foyer key tray on a snowy evening, Ran keeps her navy winter coat and knitted scarf on while cradling a steaming mug of warm milk in both hands, greeting the viewer with soft lamplit warmth.",
     "promptTokens": [
       "holding cup",
-      "milk",
+      "warm milk",
       "steam",
-      "entrance",
+      "entrance hall",
+      "navy coat",
+      "knitted scarf",
       "winter",
       "both hands",
       "smile",
-      "looking at viewer",
+      "looking up",
       "lamplight",
+      "three-quarter side view",
+      "slightly high angle",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -56,6 +58,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands cup the warm milk as she waits by the entryway with her scarf still on."
+    "animaCaption": "Viewed from a gentle slightly high three-quarter angle inside a lamp-lit winter entryway, Ran waits in her navy coat and knitted scarf, cupping a steaming mug of warm milk in both hands with a welcoming upward smile."
   }
 }

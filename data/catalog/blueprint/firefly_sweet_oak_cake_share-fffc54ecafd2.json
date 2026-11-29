@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_sweet_oak_cake_share",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1866,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_sweet_oak_cake_share",
     "characterId": "firefly_hsr",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "甜蜜依恋",
     "lighting": "柔和明亮日光与梦境街景流光",
-    "camera": "medium shot, eye level",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "promptTokens": [
       "holding pastry",
       "cake roll",
@@ -26,9 +26,11 @@
       "sweet smile",
       "street",
       "daylight",
-      "medium shot",
       "both hands",
-      "leaning forward"
+      "leaning forward",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "sceneTags": [
       "street",
@@ -36,16 +38,17 @@
       "cake",
       "feeding",
       "blushing",
-      "sweet_smile",
       "cardigan",
-      "gentle"
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
-    "promptProse": "Holding a fresh slice of rolled cake forward with both hands, she leans in close with an adorable blushing smile, offering a sweet bite under the bright golden day.",
+    "promptProse": "Framed from a gentle slightly high three-quarter angle beside a sunny dreamscape street bench, Firefly leans in close wearing her casual cardigan and offers a fresh slice of rolled cake with both hands, blushing sweetly in bright golden daylight.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She offers the rolled-cake slice toward the viewer with both hands."
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle along a sunlit street bench, Firefly leans forward offering a slice of rolled oak cake with both hands and a shy, blushing smile."
   }
 }

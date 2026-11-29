@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_dojo_kendo_kata_discipline",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "双手持木刀摆出中段持剑姿态，赤足站立，眼神如刀锋般锐利清澈",
-    "camera": "full body, front view, disciplined martial composition",
+    "camera": "full body, low-angle three-quarter martial stance across the sunlit dojo floor",
     "category": "武道修行",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "刚毅专注",
     "negativeTokens": [],
     "outfitId": "dojo_training",
-    "promptProse": "Miyabi stands barefoot in middle guard, right hand near the wooden sword’s guard and left hand at the pommel. Morning light from the high windows lies in clean bands across the polished dojo floor.",
+    "promptProse": "Captured from a crisp low three-quarter full-body perspective across the sunlit dojo floorboards, barefoot Miyabi holds steady middle guard with her bokken gripped firmly in both wrapped hands, sharp bands of morning window light accentuating her focused posture.",
     "promptTokens": [
       "bokken",
       "sword stance",
@@ -30,7 +30,10 @@
       "holding wooden sword",
       "both hands",
       "focused",
-      "morning light"
+      "morning light",
+      "low angle",
+      "three-quarter view",
+      "from below"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,10 +44,13 @@
       "barefoot",
       "hand_wraps",
       "fox_ears",
-      "discipline"
+      "discipline",
+      "low_angle",
+      "three_quarter_view",
+      "from_below"
     ],
     "timeOfDay": "清晨",
     "title": "星见雅 · 剑道场上的修心挥斩",
-    "animaCaption": "Her right hand grips near the guard and her left at the pommel as she holds middle guard."
+    "animaCaption": "Shot from a disciplined low three-quarter full-body angle across the polished dojo floor, barefoot Miyabi holds crisp middle guard with her wooden bokken, right hand near the guard and left at the pommel. Clean bands of morning light from high windows frame her focused stance."
   }
 }

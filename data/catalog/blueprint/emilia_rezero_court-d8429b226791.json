@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_court",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 443,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_court",
     "title": "爱蜜莉雅 · 王选宫廷",
@@ -15,7 +15,7 @@
     "action": "在庄严宫廷中身着礼服",
     "timeOfDay": "白天",
     "lighting": "高窗圣光",
-    "camera": "medium shot, eye level, elegant royal framing",
+    "camera": "dignified slightly low three-quarter hall angle framing towering stained-glass columns, glowing lesser spirits, and poised royal stance, medium shot",
     "mood": "端庄凛然",
     "sceneTags": [
       "palace",
@@ -25,9 +25,13 @@
       "white_dress",
       "kingdom",
       "fantasy",
-      "dignified"
+      "dignified",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Standing beneath the throne, she addresses the Royal Selection assembly beyond the frame. High-window light crosses her composed face and the columned hall while small spirits glow beside her.",
+    "promptProse": "Shot from a dignified slightly low three-quarter perspective within the grand columned palace hall, Emilia stands poised beneath the throne addressing the assembly as high stained-glass light and glowing spirits frame her silver hair.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -39,7 +43,11 @@
       "throne",
       "composed expression",
       "glowing spirits",
-      "window light"
+      "window light",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +55,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She addresses the assembly outside the frame beneath the throne."
+    "animaCaption": "Shot from a dignified slightly low three-quarter perspective inside the columned Royal Selection hall, high stained-glass light illuminates Emilia’s composed face and hovering glowing spirits beneath the throne."
   }
 }

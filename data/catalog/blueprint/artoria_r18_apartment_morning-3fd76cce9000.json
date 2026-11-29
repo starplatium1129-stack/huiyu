@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_apartment_morning",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 145,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_r18_apartment_morning",
     "title": "阿尔托莉雅 · 公寓晨光",
@@ -15,16 +15,20 @@
     "action": "独坐床沿举臂伸展，白衬衫敞至腰际，一腿屈起夹住衣摆，晨光照亮裸露胸线与潮红神情",
     "timeOfDay": "清晨",
     "lighting": "bright morning sun through curtains",
-    "camera": "intimate medium shot, front view",
+    "camera": "soft slightly low three-quarter bedside angle catching backlit morning curtains, stretched arms, and unbuttoned oversized white shirt, medium shot",
     "mood": "恬淡亲和",
     "sceneTags": [
       "apartment_bedroom",
       "bed",
       "curtains",
       "morning_sunlight",
-      "intimate"
+      "intimate",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "backlighting",
+      "depth_of_field"
     ],
-    "promptProse": "She stretches on the bed edge with one leg folded onto the mattress and the other reaching toward the floor. Morning sun enters through the curtains.",
+    "promptProse": "Captured from a soft slightly low three-quarter perspective beside the morning-lit apartment bed, Artoria stretches sleepily on the mattress edge with her oversized white cotton shirt hanging open topless, one leg tucked and the other reaching for the floor in backlit curtain light.",
     "promptTokens": [
       "bedroom",
       "oversized white shirt",
@@ -32,16 +36,18 @@
       "cotton",
       "open clothes",
       "topless",
-      "sitting",
+      "sitting on bed edge",
       "stretching",
       "raised arms",
-      "morning",
-      "bed",
-      "blush",
-      "sunlight",
-      "curtains",
+      "one leg folded",
+      "morning sunlight",
+      "sheer curtains",
+      "soft blush",
+      "slightly low angle",
+      "three-quarter view",
+      "backlighting",
       "medium shot",
-      "front view"
+      "depth of field"
     ],
     "negativeTokens": [
       "armor",
@@ -69,6 +75,6 @@
       "ahoge",
       "fate/stay_night"
     ],
-    "animaCaption": "One leg folds onto the mattress; the other reaches toward the floor."
+    "animaCaption": "Captured from a soft slightly low three-quarter angle beside the sunlit apartment bed, Artoria stretches with raised arms in an unbuttoned oversized white shirt parted open topless, one leg folded on the mattress and the other reaching the floor in warm morning curtain glow."
   }
 }

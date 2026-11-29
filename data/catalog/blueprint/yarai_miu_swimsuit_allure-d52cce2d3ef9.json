@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3492,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:37.379Z",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_swimsuit_allure",
     "characterId": "yarai_miu",
@@ -14,7 +14,7 @@
     "location": "远离人烟的海蚀崖底礁石洞穴入口",
     "timeOfDay": "深夜",
     "lighting": "冷白皎洁月光洒在酒红丝绒泳衣上，反射出幽幽光泽",
-    "camera": "魅惑侧视微仰角，蕾丝黑伞与月光水面营造出神秘哥特感",
+    "camera": "alluring slightly low three-quarter side angle over moonlit coastal seafoam, framing black lace parasol and over-the-shoulder fang tease, cowboy shot",
     "mood": "傲娇妖魅、吸血鬼浪漫、危险心跳",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,13 @@
       "ruby_eyes",
       "silver_hair",
       "moonlight_waves",
-      "gothic_romance"
+      "gothic_romance",
+      "from_below",
+      "from_side",
+      "slightly_low_angle",
+      "looking_back",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "vampire fangs",
@@ -43,11 +49,18 @@
       "silver hair",
       "red eyes",
       "midnight sea",
-      "moonlight"
+      "moonlight",
+      "from below",
+      "from side",
+      "slightly low angle",
+      "looking back",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Miu Yarai standing ankle-deep in moonlit seafoam at the entrance of a shadowy coastal cavern at midnight. She wears an alluring wine-red velvet monokini with black crisscross side lacing. Holding a delicate black lace parasol to ward off the full moon's brilliance, she glances back over her shoulder, silver hair billowing as she flashes a tiny, teasing vampire fang in the pale lunar glow.",
-    "animaCaption": "Miu Yarai standing ankle-deep in moonlit seafoam at the entrance of a shadowy coastal cavern at midnight. She wears an alluring wine-red velvet monokini with black crisscross side lacing.",
+    "promptProse": "Captured from an alluring slightly low three-quarter side perspective above ankle-deep moonlit seafoam at a coastal cavern mouth, Miu Yarai stands in a crisscross-laced wine-red velvet monokini holding a black lace parasol, glancing back over her shoulder with billowing silver hair and a teasing vampire fang.",
+    "animaCaption": "Captured from an alluring slightly low three-quarter side angle above moonlit seafoam at a shadowy coastal cavern, Miu wears a laced wine-red velvet monokini holding a black lace parasol and glancing back over her shoulder with billowing silver hair and a teasing vampire fang.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

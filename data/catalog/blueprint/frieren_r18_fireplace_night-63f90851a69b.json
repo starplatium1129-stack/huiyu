@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_fireplace_night",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 113,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_r18_fireplace_night",
     "title": "芙莉莲 · 炉火暖夜的轻语",
@@ -15,7 +15,7 @@
     "action": "坐在壁炉地毯上，毛毯裹肩，双手捧热木杯，侧首凝望观众，神情恬淡温和",
     "timeOfDay": "夜晚",
     "lighting": "壁炉炭火橙红火光与雪夜窗外蓝调冷光",
-    "camera": "from front, facing viewer, eye level medium shot",
+    "camera": "high angle, three-quarter view, looking up beside hearth rug, cowboy shot, depth of field",
     "mood": "漫长旅行中的短暂休歇与脉脉温情",
     "sceneTags": [
       "cabin",
@@ -25,12 +25,14 @@
       "holding_mug",
       "elf_ears",
       "snow_night",
-      "facing_viewer"
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Frieren sits on the hearth rug facing the viewer, wearing a delicate ivory silk sleep gown with thin straps beneath a draped blanket, revealing her slender collarbone, bare shoulders, and bare legs; warm fireplace embers cast a golden glow across her flushed elf ears and serene gaze.",
+    "promptProse": "Captured from a warm high-angle three-quarter perspective beside the hearth rug, Frieren looks up in a delicate ivory silk sleep gown with thin straps beneath a draped blanket, revealing her slender collarbone, bare shoulders, and bare legs as fireplace embers cast a golden glow across her flushed elf ears.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking at viewer",
       "eye contact",
       "elf ears",
@@ -49,7 +51,12 @@
       "gentle expression",
       "fireplace embers",
       "warm ambient light",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "high angle",
+      "looking up",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -65,7 +72,7 @@
     "adultArtistHint": null,
     "outfitId": "ivory_sleep_gown",
     "sampleRating": "R15",
-    "animaCaption": "Sitting before the fireplace facing the viewer, her ivory sleep gown reveals her collarbone and shoulders in the warm hearth glow.",
+    "animaCaption": "Seen from a warm high-angle three-quarter perspective beside the hearth rug, her ivory sleep gown reveals her collarbone and shoulders as she looks up in the firelight.",
     "coverageTags": [
       "iconic"
     ]

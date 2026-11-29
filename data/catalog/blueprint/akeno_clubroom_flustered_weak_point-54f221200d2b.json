@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_clubroom_flustered_weak_point",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1287,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "akeno_clubroom_flustered_weak_point",
     "title": "姬岛朱乃 · 触碰软肋的破防娇羞",
@@ -15,7 +15,7 @@
     "action": "后背微倚书架，被触碰到敏感耳垂整张脸通红，双手抓着对方衣襟眼神羞乱",
     "timeOfDay": "黄昏",
     "lighting": "书架阴影与窗口透入的金色斜阳",
-    "camera": "medium landscape three-quarter two-shot at eye level",
+    "camera": "intimate slightly high three-quarter profile two-shot beside golden-lit library bookshelves capturing ear touch and flustered blush, medium landscape",
     "mood": "反差羞耻",
     "sceneTags": [
       "bookshelves",
@@ -27,9 +27,14 @@
       "teary_eyes",
       "parted_lips",
       "shy",
-      "flustered"
+      "flustered",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "side_profile",
+      "depth_of_field"
     ],
-    "promptProse": "Seen in three-quarter profile by the bookshelves, Akeno is in front, her long black ponytail tied with orange ribbon. The chestnut-haired man in a charcoal jacket stands close behind her right shoulder. His left arm holds her waist while the fingers of his raised, dark-sleeved right hand touch her visible earlobe. She blushes and grips his lapel with both white-sleeved hands.",
+    "promptProse": "Caught in an intimate slightly elevated three-quarter profile beside sunlit library bookshelves, Akeno stands before the chestnut-haired man in a charcoal jacket who holds her waist from behind while touching her visible earlobe, leaving her blushing fiercely with tear-misted eyes as she grips his lapel with both hands.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -46,7 +51,13 @@
       "holding clothes",
       "window light",
       "golden hour",
-      "library"
+      "library",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "side profile",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1216x832",
@@ -57,6 +68,6 @@
       "sweet"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Seen in three-quarter profile by the bookshelves, Akeno is in front, her long black ponytail tied with orange ribbon. The chestnut-haired man in a charcoal jacket stands close behind her right shoulder. His left arm holds her waist while the fingers of his raised, dark-sleeved right hand touch her visible earlobe. She blushes and grips his lapel with both white-sleeved hands."
+    "animaCaption": "Caught in an intimate slightly elevated three-quarter profile by the golden-lit library shelves, Akeno stands in front with her orange-ribboned black ponytail as the chestnut-haired man in a charcoal jacket hugs her waist from behind and brushes her earlobe. She flushes bright red with tear-misted eyes gripping his lapel with both white-sleeved hands."
   }
 }

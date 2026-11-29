@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_10",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1528,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_10",
     "title": "和泉纱雾 · 新年参拜的许愿",
@@ -16,7 +16,7 @@
     "action": "踮脚把画着心愿的绘马挂高，迎着晨光露出笑容。",
     "timeOfDay": "清晨",
     "lighting": "morning_light",
-    "camera": "medium shot, environmental portrait",
+    "camera": "low angle, three-quarter view, medium shot",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "shrine",
@@ -24,25 +24,27 @@
       "wooden_plaque",
       "on_tiptoes",
       "arms_up",
-      "smile",
-      "visible_breath",
       "winter",
       "morning_light",
+      "low_angle",
+      "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Standing on tiptoe, she lifts the ema cord over a hook on the shrine rack with both hands; morning light catches her smile and the small cloud of her breath.",
+    "promptProse": "Captured from a soft low three-quarter angle beside the wooden ema rack of a winter shrine, Sagiri rises onto her tiptoes and loops the cord of her wish plaque onto a high hook with both hands. Crisp morning sunlight catches her happy smile and small puff of breath.",
     "promptTokens": [
       "ema",
       "tiptoes",
       "shrine",
       "morning",
-      "medium shot",
       "both hands",
       "raised arms",
       "smile",
       "visible breath",
       "winter",
-      "morning light"
+      "morning light",
+      "low angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +55,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands lift the ema cord over the hook as her breath clouds in the morning air."
+    "animaCaption": "Shot from a gentle low three-quarter angle at a frosty winter shrine, Sagiri stretches onto tiptoe with both hands raised to hook her wooden ema plaque, smiling through a wisp of white breath in crisp morning light."
   }
 }

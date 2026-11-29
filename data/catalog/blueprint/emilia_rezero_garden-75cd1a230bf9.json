@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_garden",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 444,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_garden",
     "title": "爱蜜莉雅 · 宅邸花园",
@@ -15,7 +15,7 @@
     "action": "与契约精灵帕克在花间小憩",
     "timeOfDay": "白天",
     "lighting": "柔暖日光",
-    "camera": "medium shot",
+    "camera": "sunny slightly high three-quarter garden-table angle framing stone tabletop tea set, yawning Puck in her palms, and blooming roses, medium shot",
     "mood": "纯真温柔",
     "sceneTags": [
       "garden",
@@ -25,9 +25,13 @@
       "white_dress",
       "daylight",
       "fantasy",
-      "outdoors"
+      "outdoors",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Seated by the stone table, she laughs toward the arriving viewer as Puck rests yawning in her open palms. Warm garden sunlight falls across the roses and waiting tea.",
+    "promptProse": "Viewed from a bright slightly elevated three-quarter perspective beside the sunlit stone garden table, Emilia laughs brightly toward the arriving viewer with yawning Puck nestled in her open palms amidst summer roses and butterflies.",
     "promptTokens": [
       "1girl",
       "sitting",
@@ -42,11 +46,15 @@
       "holding Puck",
       "stone table",
       "tea",
-      "sunlight"
+      "sunlight",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "white_dress",
-    "animaCaption": "Puck rests yawning in her open palms beside the waiting tea."
+    "animaCaption": "Viewed from a bright slightly elevated three-quarter angle beside the sunlit garden stone table, Emilia laughs warmly toward you while tiny Puck yawns curled inside her open palms beside waiting tea."
   }
 }

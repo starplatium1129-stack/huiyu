@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_apartment_bed_surrender",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1881,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_r18_apartment_bed_surrender",
     "characterId": "mizuhara_chizuru",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "真情沦陷",
     "lighting": "昏黄床头台灯洒在肌肤上的温软侧光",
-    "camera": "cowboy shot, slightly high angle, intimate framing",
+    "camera": "cowboy shot, high angle from above, three-quarter intimate framing",
     "promptTokens": [
       "adult",
       "sweatshirt lift",
@@ -34,9 +34,12 @@
       "bedroom",
       "intimate",
       "cowboy shot",
+      "high angle",
+      "from above",
+      "three-quarter view",
       "reclining",
-      "desk_lamp",
-      "warm_lighting"
+      "desk lamp",
+      "warm lighting"
     ],
     "sceneTags": [
       "bedroom",
@@ -47,14 +50,17 @@
       "spread_legs",
       "heavy_blush",
       "teary_eyes",
-      "surrender"
+      "surrender",
+      "high_angle",
+      "from_above",
+      "three_quarter_view"
     ],
-    "promptProse": "Reclining across her private apartment bed with her loose pullover gathered above firm, rosy-tipped breasts, parting her slender thighs with tearful, passionate vulnerability.",
+    "promptProse": "Framed from a softly elevated high angle looking down across her private apartment bed, Chizuru reclines with her loose sweatshirt gathered above her bare breasts and rosy nipples, parting her slender thighs in tearful, deeply flushed surrender beneath warm desk-lamp lighting.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She reclines across the bed with the pullover gathered above her chest."
+    "animaCaption": "Seen from an intimate high angle looking down over her apartment bed, Chizuru reclines with her loose pullover lifted above her bare breasts and pink nipples while parting her slender thighs. Tears shimmer in her eyes alongside a deep blush under the warm desk lamp glow."
   }
 }

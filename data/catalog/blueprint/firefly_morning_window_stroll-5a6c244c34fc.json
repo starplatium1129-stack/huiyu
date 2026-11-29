@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_morning_window_stroll",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1868,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_morning_window_stroll",
     "characterId": "firefly_hsr",
@@ -17,33 +17,36 @@
     "timeOfDay": "早晨",
     "mood": "明朗温暖",
     "lighting": "窗帘过滤后的通透晨曦白光",
-    "camera": "cowboy shot, eye level",
+    "camera": "side three-quarter view, slightly low angle, cowboy shot",
     "promptTokens": [
       "window",
       "curtains",
       "morning light",
       "stretching arms",
-      "turning back",
+      "looking back",
       "warm smile",
       "peaceful",
-      "cowboy shot",
-      "standing"
+      "standing",
+      "side three-quarter view",
+      "slightly low angle",
+      "cowboy shot"
     ],
     "sceneTags": [
       "window",
       "sunlight",
       "morning",
       "stretching",
-      "relaxed",
       "hoodie",
-      "gentle_smile"
+      "side_view",
+      "slightly_low_angle",
+      "cowboy_shot"
     ],
-    "promptProse": "Standing beside flowing white window drapes as clear morning sunlight bathes the room, she stretches her arms with a lighthearted, waking smile.",
+    "promptProse": "Captured from a soft slightly low three-quarter side angle beside sheer white window drapes washed in clear morning sunlight, Firefly stretches languidly in her relaxed loungewear and turns back with a warm, peaceful waking smile.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She stretches beside the flowing window drapes with a waking smile."
+    "animaCaption": "Framed from a sunlit slightly low three-quarter side angle beside billowing sheer curtains, Firefly stretches her arms in cozy morning loungewear and turns back with a gentle waking smile."
   }
 }

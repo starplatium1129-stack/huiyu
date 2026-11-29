@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_after_school_sketchbook",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 505,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "characterId": "kitagawa_marin",
     "outfitId": "school_uniform",
@@ -16,7 +16,7 @@
     "mood": "元气专注",
     "description": "放学后的教室安静下来，海梦还穿着敞开西装外套、系着宽松领带的校服，坐在窗边摊开服装设计本。她用一根手指压住纸页，另一只手拿着铅笔修改袖口的小花边，笑着把新想法指给你看——「先把这里画清楚，做衣服的时候就不会搞错啦！」",
     "action": "坐在课桌前，一手压住设计本，另一手用铅笔修改服装草图",
-    "promptProse": "Marin holds the design book open with her left hand and points her pencil at a revised cuff detail for the viewer. Slanting window light falls across her hands and the open page.",
+    "promptProse": "Viewed from a slightly high three-quarter perspective looking across the classroom desk, Marin holds her open cosplay design notebook flat with her left hand and taps a revised cuff detail with her pencil, showing it eagerly beside scattered fabric swatches in warm slanting window light.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -29,9 +29,11 @@
       "sitting",
       "holding pencil",
       "pointing at page",
-      "window light"
+      "window light",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "camera": "medium shot, seated at a classroom desk with sketchbook and both hands visible",
+    "camera": "medium shot, slightly high-angle over-desk three-quarter view in the sunlit classroom",
     "lighting": "斜照在课桌上的午后窗光",
     "recommendedSize": "1152x1536",
     "adult": false,
@@ -52,11 +54,13 @@
       "fabric_swatches",
       "afternoon",
       "window_light",
-      "medium_shot"
+      "medium_shot",
+      "high_angle",
+      "three_quarter_view"
     ],
     "negativeTokens": [
       "readable notes"
     ],
-    "animaCaption": "Her left hand holds the design book open while her pencil points to the revised cuff detail."
+    "animaCaption": "Framed from a slightly high three-quarter angle over the classroom desk in slanting afternoon light, Marin holds her costume design sketchbook open with her left hand while pointing her pencil at a revised cuff detail. Colorful fabric swatches lie scattered beside her uniform sleeve."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_return",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2503,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_after_return",
     "characterId": "arihara_nanami",
@@ -16,25 +16,40 @@
     "action": "从厨房探出头端来准备好的热茶",
     "timeOfDay": "evening",
     "lighting": "warm indoor light",
-    "camera": "medium shot",
+    "camera": "first-person slightly low doorway angle as she steps up offering a steaming welcome-home teacup, medium shot",
     "mood": "安心",
-    "promptProse": "Standing in the warmly lit kitchen doorway, Nanami smiles with relief as she offers a steaming cup of tea to her partner returning home. Soft evening light fills the kitchen, catching the gentle steam rising from the cup, while a glimpse of the tidy counter and shelves in the background completes the welcoming home scene.",
+    "promptProse": "Viewed from a warm first-person slightly low angle at the kitchen threshold, Nanami smiles with gentle relief as she extends a steaming cup of tea toward her returning partner, evening light illuminating the rising vapor and tidy kitchen behind her.",
     "promptTokens": [
-      "kitchen doorway",
-      "holding teacup",
-      "offering cup",
-      "looking at viewer",
-      "warm evening light",
-      "steaming tea",
-      "tidy kitchen background",
-      "medium shot"
+      "warmly lit kitchen doorway",
+      "holding steaming teacup forward",
+      "offering tea toward viewer",
+      "relieved affectionate smile",
+      "soft rising steam",
+      "tidy kitchen counters behind",
+      "warm evening indoor lighting",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "She offers the tea toward her partner at the door.",
+    "animaCaption": "Viewed from a warm first-person slightly low doorway angle, she meets you at the kitchen threshold offering a steaming teacup with a soft, relieved smile.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "kitchen_doorway",
+      "offering_tea",
+      "steaming_teacup",
+      "relieved_smile",
+      "warm_evening_light",
+      "tidy_kitchen",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view"
+    ]
   }
 }

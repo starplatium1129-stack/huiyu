@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_rabbits_book",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2969,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.177Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_rabbits_book",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,19 +16,20 @@
     "action": "翻看介绍兔子的书",
     "timeOfDay": "白日",
     "lighting": "书架间柔光",
-    "camera": "中近景，图画书位于前景",
+    "camera": "over-the-shoulder angle, slightly high angle, medium close-up",
     "mood": "安静",
     "sceneTags": [
       "sitting",
-      "reading picture book",
-      "rabbit illustration",
+      "reading_picture_book",
+      "rabbit_illustration",
       "library",
       "bookshelves",
-      "soft light",
-      "medium close-up"
+      "over_the_shoulder",
+      "slightly_high_angle",
+      "medium_close_up"
     ],
-    "promptProse": "In a quiet alcove of the library, Mutsumi sits absorbed in an oversized illustrated storybook depicting forest rabbits. Soft ambient light from tall library windows illuminates the detailed watercolor fur textures across the open pages.",
-    "animaCaption": "Her eyes linger on a painted rabbit nibbling clover, turning the heavyweight page with delicate, silent movements.",
+    "promptProse": "Viewed from a gentle slightly high over-the-shoulder medium close-up inside a hushed library alcove, Mutsumi turns the heavy illustrated page of an oversized rabbit storybook spread before her. Soft light from tall windows illuminates the delicate watercolor fur and oak table.",
+    "animaCaption": "Framed from a quiet slightly high over-the-shoulder medium close-up in a library alcove, Mutsumi lingers silently over an open watercolor picture book of forest rabbits resting in the foreground.",
     "promptTokens": [
       "sitting at library desk",
       "reading picture book",
@@ -38,6 +39,8 @@
       "oak desk",
       "soft lighting",
       "quiet atmosphere",
+      "over-the-shoulder",
+      "slightly high angle",
       "medium close-up"
     ],
     "negativeTokens": [],

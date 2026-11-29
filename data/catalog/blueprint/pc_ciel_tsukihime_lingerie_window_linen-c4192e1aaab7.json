@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ciel_tsukihime_lingerie_window_linen",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19024,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "pc_ciel_tsukihime_lingerie_window_linen",
     "characterId": "ciel_tsukihime",
@@ -15,7 +15,7 @@
     "action": "坐在床沿整理白丝袜口，摘下眼镜羞赧抬头相望",
     "timeOfDay": "柔亮清晨",
     "lighting": "穿透白窗帘的清澈漫射晨光，凸显蕾丝织纹与细腻肤色",
-    "camera": "平视中景，床头眼镜与素白床幔入画",
+    "camera": "侧前方微俯中景（medium shot, three-quarter view, slightly high angle），床头眼镜与素白床幔入画",
     "mood": "圣洁、羞怯、温柔坦诚",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -30,7 +30,9 @@
       "morning_light",
       "sheer_curtains",
       "glasses_on_table",
-      "intimate"
+      "intimate",
+      "three_quarter_view",
+      "high_angle"
     ],
     "promptTokens": [
       "bedroom",
@@ -42,10 +44,12 @@
       "white curtains",
       "glasses on nightstand",
       "soft light",
-      "medium shot"
+      "medium shot",
+      "three-quarter view",
+      "slightly high angle"
     ],
-    "promptProse": "With her glasses set neatly on the wooden nightstand, Ciel sits at the edge of the sun-dappled bed smoothing the top of her white thigh-high stockings. Soft morning light filtering through white linen curtains illuminates the floral embroidery of her white lace lingerie as she meets the viewer's eyes with a gentle blush.",
-    "animaCaption": "Seated on the sunlit bed with her glasses on the nightstand, she adjusts her white thigh-high stockings while blushing softly.",
+    "promptProse": "Captured from a gentle slightly high three-quarter angle beside the sun-dappled bed, Ciel sets her glasses neatly on the wooden nightstand and sits at the mattress edge smoothing the top of her white thigh-high stockings. Soft morning light through white linen curtains traces her white floral lace lingerie and garter straps as she glances up with a quiet blush.",
+    "animaCaption": "Viewed from a slightly high three-quarter angle beside the sunlit bed with her glasses resting on the nightstand, Ciel sits in delicate white floral lace lingerie and garter belt smoothing her white thigh-high stockings. Soft morning sun filtering through sheer linen curtains catches her shy, warm blush.",
     "negativeTokens": [],
     "nsfwTokens": [
       "white lace lingerie",

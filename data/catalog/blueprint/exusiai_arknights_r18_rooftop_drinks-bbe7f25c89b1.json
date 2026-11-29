@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_rooftop_drinks",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 635,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "坐天台躺椅，一脚搭栏杆，一手开汽水罐，另一手留在衣料下。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "full body, eye level",
+    "camera": "relaxed slightly low three-quarter full-body rooftop angle framing city skyline lights, lounge chair, and booted leg propped on rail",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "description": "城市夜色中的天台躺椅上，成年能天使穿着打结的衬衣与短裤，一只靴子搭在栏杆上；她一手勾开汽水罐拉环，另一手留在短裤下。",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tied_delivery_shirt",
-    "promptProse": "With one booted leg on the rail, she hooks a soda-can tab while reaching beneath her shorts with her other hand. City lights glow beyond the rooftop railing.",
+    "promptProse": "Shot from a sultry slightly low three-quarter full-body perspective on the night rooftop overlooking glittering city lights, Exusiai reclines in a lounge chair with her tied white shirt open topless and one booted leg on the railing, opening a soda can with one hand while reaching beneath her black shorts with the other.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -42,7 +42,10 @@
       "city lights",
       "railing",
       "leg on railing",
-      "full body"
+      "full body",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -53,10 +56,13 @@
       "night",
       "city_light",
       "drinks",
-      "sitting"
+      "sitting",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "能天使 · 天台夜饮",
-    "animaCaption": "One booted leg rests on the rail as she opens the soda can with her free hand."
+    "animaCaption": "Shot from a sultry slightly low three-quarter full-body rooftop angle against glittering night city lights, topless Exusiai lounges in her tied-up open white shirt and black shorts with one booted leg propped on the rail, popping a soda can while slipping her other hand beneath her shorts."
   }
 }

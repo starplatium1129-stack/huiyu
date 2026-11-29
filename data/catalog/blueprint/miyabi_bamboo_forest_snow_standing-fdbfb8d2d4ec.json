@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_bamboo_forest_snow_standing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1069,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "坐在长椅上双手托住怀里撒娇的小猫，深色狐耳向后贴，脸颊泛红",
-    "camera": "medium shot, seated bench perspective, focus on blushing face, fox ears, and purring cat in lap",
+    "camera": "medium shot, slightly high-angle three-quarter bench view focusing on her folded ears and lap cat",
     "category": "萌系反差",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "慌乱反差萌",
     "negativeTokens": [],
     "outfitId": "section6_uniform",
-    "promptProse": "Miyabi sits rigidly with both hands supporting the calico cat in her lap, its cheek pressed against her uniform. Dappled afternoon light falls over the cat as her ears fold back in embarrassment.",
+    "promptProse": "Captured from an affectionate slightly high three-quarter angle beside the street bench, Miyabi sits stiffly with both hands propping up a calico stray cat nuzzling her uniform lap, her fox ears folding flat in flustered embarrassment under dappled afternoon light.",
     "promptTokens": [
       "calico cat",
       "sitting",
@@ -31,7 +31,9 @@
       "both hands",
       "folded ears",
       "dappled sunlight",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,10 +44,12 @@
       "fox_ears",
       "blushing",
       "flustered",
-      "tsundere"
+      "tsundere",
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "下午",
     "title": "星见雅 · 街道长椅被毛茸茸流浪猫扑怀的慌张失措",
-    "animaCaption": "Both hands support the calico cat on her lap, its cheek pressed against her uniform."
+    "animaCaption": "Viewed from a slightly high three-quarter angle beside the shaded street bench, Miyabi sits rigidly blushing with both fox ears folded back while carefully cradling a purring calico cat pressed against her uniform lap. Dappled afternoon sunlight warms the unexpected ambush."
   }
 }

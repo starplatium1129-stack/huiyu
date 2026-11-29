@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_bento_box_handover",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2178,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "charlotte_bento_box_handover",
     "characterId": "charlotte_dunois",
@@ -17,23 +17,34 @@
     "action": "双手捧着精心包裹在碎花方巾里的爱心便当递到你面前，金发侧马尾垂在胸前",
     "timeOfDay": "morning",
     "lighting": "warm cheerful morning sunlight slanting through classroom glass",
-    "camera": "cowboy_shot",
+    "camera": "three-quarter angle, slightly low angle, cowboy shot",
     "mood": "温存与神圣",
-    "promptProse": "Standing in a sunlit classroom, Charlotte Dunois hands over a wrapped bento box with both hands, blushing sweetly with loving eyes.",
+    "promptProse": "Standing beside a sunlit wooden desk in a quiet morning classroom, Charlotte Dunois is framed from a slightly low three-quarter angle as she offers a lovingly wrapped bento box with both hands. Her golden side ponytail drapes over her shoulder while her warm orange eyes shine with shy devotion.",
     "promptTokens": [
       "classroom",
-      "holding_bento",
-      "wrapped_bento",
+      "holding bento",
+      "wrapped bento",
       "blushing",
-      "sweet_smile",
-      "morning_sunlight",
-      "cowboy_shot"
+      "sweet smile",
+      "morning sunlight",
+      "three-quarter view",
+      "slightly low angle",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Charlotte handing over a lovingly made bento box in a morning classroom.",
+    "animaCaption": "Captured from a slightly low three-quarter angle in a sunlit morning classroom, Charlotte Dunois holds out a cloth-wrapped bento box with both hands and a shy, affectionate blush.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "classroom",
+      "holding_bento",
+      "wrapped_bento",
+      "morning_sunlight",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "cowboy_shot"
+    ]
   }
 }

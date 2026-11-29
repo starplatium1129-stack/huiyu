@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3242,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "quillpen_arknights_lingerie_whisper",
     "characterId": "quillpen_arknights",
@@ -14,7 +14,7 @@
     "location": "深夜打烊后的小酒馆后室，暖色调木桌上散落着几个空酒杯与一盘小坚果",
     "timeOfDay": "凌晨两点酒保打烊之后",
     "lighting": "吧台顶上一盏孤零零的暖橙色小射灯，将昏暗的小酒馆烘托得如归宿般温暖",
-    "camera": "eye level, medium shot",
+    "camera": "medium shot, slightly high-angle three-quarter view inside the dimly lit closed tavern booth",
     "mood": "天然呆少女的极度困倦与信赖，安心、静谧而充满软糯感",
     "adult": true,
     "sampleRating": "R15",
@@ -37,7 +37,8 @@
       "dim_lighting",
       "sleepy",
       "medium_shot",
-      "eye_level"
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "sitting",
@@ -52,12 +53,13 @@
       "warm spotlight",
       "dim lighting",
       "night",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Curled drowsily inside a deep leather booth in the back room of a closed tavern after hours, La Pluma wears a dusty-lilac crinkled chiffon strapless tube slip dress edged with feathery white lace trim. Hugging a soft pillow while rubbing one sleepy eye beside empty glasses on the wooden table, she rests in a single warm amber spotlight.",
-    "animaCaption": "Curled sleepily into the corner of a dark leather tavern booth in a dusty-lilac lace-trimmed strapless chiffon slip, she hugs a throw pillow and rubs one drowsy eye beside empty bar glasses. A lone warm overhead amber spotlight softens the closed barroom.",
+    "promptProse": "Captured from a tranquil slightly high three-quarter perspective inside the quiet after-hours tavern booth, La Pluma curls up in a dusty-lilac crinkled chiffon strapless tube slip trimmed with feathery white lace, hugging a pillow and rubbing one sleepy eye beside empty glasses under a single amber spotlight.",
+    "animaCaption": "Viewed from a hushed slightly high three-quarter angle inside the closed tavern back booth, La Pluma curls sleepily against dark leather in a dusty-lilac strapless lace-trimmed chiffon slip, hugging a throw pillow and rubbing one drowsy eye beside empty glasses. A lone warm amber spotlight softly cradles her bare shoulders.",
     "nsfwTokens": [
       "lilac slip dress",
       "strapless nightgown",

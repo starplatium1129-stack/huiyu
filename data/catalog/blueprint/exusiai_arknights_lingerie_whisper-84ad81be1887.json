@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3233,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "exusiai_arknights_lingerie_whisper",
     "characterId": "exusiai_arknights",
@@ -14,7 +14,7 @@
     "location": "企鹅物流龙门分部休息室吧台高脚凳上",
     "timeOfDay": "深夜",
     "lighting": "吧台吊灯温馨明朗的暖橙光芒与身后龙门不夜城的繁华霓虹交相辉映",
-    "camera": "充满节奏感与元气动力的平视近景，将萨科塔少女的乐观与阳光渲染到极致",
+    "camera": "lively slightly low tilted barstool three-quarter close-up catching apple pie bite, rock-on hand sign, and neon loft glow",
     "mood": "欢快元气、朝气蓬勃、永远带来好运的乐天信使",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "sitting_on_stool",
       "rock_hand_sign",
       "short_red_hair",
-      "cheerful_energy"
+      "cheerful_energy",
+      "slightly_low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "halo",
@@ -48,11 +52,16 @@
       "winking",
       "chandelier",
       "neon lights",
-      "glow"
+      "glow",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "medium close-up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Exusiai bringing infectious high energy into the Penguin Logistics loft late at night. Wearing a sporty cropped white-and-orange zip-up lounge hoodie over comfortable shorts, her luminous Sankta halo and angel wings glow cheerfully. Perched cross-legged on a barstool with a slice of apple pie between her teeth, she throws up a rock-on hand sign with an irresistible wink.",
-    "animaCaption": "Exusiai sits cross-legged on a barstool, biting into a slice of apple pie as she flashes a rock-on sign.",
+    "promptProse": "Captured from a lively slightly low, gently tilted three-quarter perspective beside the Penguin Logistics loft barstool at night, Exusiai sits cross-legged in her cropped white-and-orange zip lounge hoodie biting an apple pie slice while throwing a playful rock-on sign with a bright wink.",
+    "animaCaption": "Captured from a lively slightly low tilted three-quarter barstool angle under warm neon loft lights, Exusiai perches cross-legged in her cropped white-and-orange zip lounge hoodie biting a slice of apple pie while throwing a winking rock-on sign beneath her glowing halo.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

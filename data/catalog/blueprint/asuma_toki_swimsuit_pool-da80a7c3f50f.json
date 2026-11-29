@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_swimsuit_pool",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "戴耳麦端果汁站立",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "slightly low three-quarter poolside angle with bright water reflections and sunglasses glint, medium shot",
     "category": "泳装夏日",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "She surveys the pool while holding coconut juice. Sunlight and reflected water light reach her swimwear and belt.",
+    "promptProse": "Shot from a cool, slightly low three-quarter angle along the bright swimming pool deck, Toki stands on covert watch holding a chilled coconut drink as summer sunlight and water reflections gleam across her swimsuit and tactical belt.",
     "promptTokens": [
       "pool",
       "sunglasses",
@@ -36,7 +36,11 @@
       "holding drink",
       "sunlight",
       "water reflection",
-      "medium shot"
+      "medium shot",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -45,10 +49,14 @@
       "pool",
       "summer",
       "swimsuit",
-      "blue_archive"
+      "blue_archive",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "飞鸟马时 · 泳池潜伏任务",
-    "animaCaption": "She surveys the pool with the coconut drink in hand."
+    "animaCaption": "Shot from a cool slightly low three-quarter poolside angle, she surveys the sunlit deck with sunglasses and coconut drink in hand."
   }
 }

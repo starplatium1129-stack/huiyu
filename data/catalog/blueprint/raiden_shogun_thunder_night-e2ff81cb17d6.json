@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_thunder_night",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_thunder_night",
     "title": "雷电将军 · 离岛海滨的清凉微风",
@@ -15,7 +15,7 @@
     "action": "赤足站在白沙浅浪旁，双手扶遮阳伞柄，回眸露出拘谨的浅笑。",
     "timeOfDay": "afternoon",
     "lighting": "clear seaside afternoon light",
-    "camera": "full body, eye level, seaside portrait",
+    "camera": "breezy slightly low three-quarter full-body shoreline angle capturing parasol shade, foam-edged sand, and glancing turn",
     "mood": "清凉放松、稍显拘谨",
     "sceneTags": [
       "ritou",
@@ -32,24 +32,29 @@
       "clear_sky",
       "afternoon",
       "parasol_shade",
-      "full_body"
+      "full_body",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Ei looks back from the foam-edged sand, holding the parasol in both hands; its shade softens her hesitant smile against the bright sea.",
+    "promptProse": "Captured from a breezy slightly low three-quarter full-body perspective along the foam-edged beach, Ei stands barefoot holding her parasol with both hands and looks back over her shoulder with a soft hesitant smile beneath clear blue skies.",
     "promptTokens": [
       "parasol",
       "looking back",
       "shy smile",
       "shallow water",
-      "beach",
+      "white sand beach",
       "afternoon",
-      "full body",
-      "holding parasol",
-      "both hands",
+      "holding parasol with both hands",
       "barefoot",
       "parasol shade",
       "windblown braid",
-      "sunlight",
-      "soft_lighting"
+      "bright sunlight",
+      "soft lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [
       "cropped feet"
@@ -60,6 +65,6 @@
     "sampleRating": "SFW",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands hold the parasol handle as she looks back from the foam-edged sand."
+    "animaCaption": "Captured from a breezy slightly low three-quarter full-body shoreline angle, Ei stands barefoot on foam-edged sand holding her parasol in both hands as she looks back with a shy smile."
   }
 }

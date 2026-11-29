@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_workshop_soda_break",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 757,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_workshop_soda_break",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "爽朗的分享和邀你坐近",
     "lighting": "树荫下斑驳日光",
     "timeOfDay": "午后",
-    "camera": "cowboy shot, eye level",
+    "camera": "inviting first-person slightly high three-quarter park-bench angle showing dappled shade, empty seat beside her, and extended cold soda, cowboy shot",
     "outfitId": "pioneer_hoodie",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,11 @@
       "grin",
       "head_tilt",
       "tree_shade",
-      "cowboy_shot"
+      "cowboy_shot",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "sitting",
@@ -37,13 +41,17 @@
       "cowboy shot",
       "offering soda",
       "empty seat",
-      "dappled light"
+      "dappled light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Rossi offers the opened soda from one end of the bench, her own drink beside her; dappled light crosses the empty seat left for the viewer.",
+    "promptProse": "Captured from an inviting first-person slightly high three-quarter perspective beside the dappled park bench, Rossi leans toward the saved empty seat beside her offering a cold soda bottle with a playful grin.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her own drink rests beside her; the empty seat waits for the viewer."
+    "animaCaption": "Captured from an inviting first-person slightly high three-quarter angle beside the shaded park bench, Rossi grins tilting her head as she offers an opened soda bottle with an empty seat saved beside her."
   }
 }

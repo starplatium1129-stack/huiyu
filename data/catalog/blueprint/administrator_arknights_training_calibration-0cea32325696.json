@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_training_calibration",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 751,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_training_calibration",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "专注于你的轻松亲近",
     "lighting": "客厅暖灯与柔和屏幕反光",
     "timeOfDay": "晚上",
-    "camera": "medium shot, eye level",
+    "camera": "slightly high three-quarter side angle past coffee table controller, medium shot",
     "outfitId": "vanilla_home_cardigan",
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -29,7 +29,12 @@
       "looking_at_viewer",
       "head_tilt",
       "light_smile",
-      "upper_body"
+      "upper_body",
+      "from_side",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field",
+      "blurred_foreground"
     ],
     "promptTokens": [
       "living room",
@@ -45,15 +50,20 @@
       "light smile",
       "coffee table",
       "warm lighting",
-      "screen light"
+      "screen light",
+      "from side",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field",
+      "blurred foreground"
     ],
-    "promptProse": "The controller rests on the coffee table as she hugs a cushion and shifts over, turning toward the viewer to offer the seat beside her. Warm lamplight mixes with the subdued screen light.",
+    "promptProse": "Framed from a cozy, slightly elevated three-quarter side angle past the game controller resting on the foreground coffee table, she hugs a cushion and turns with a tilted smile to offer the sofa seat beside her in warm lamplight and soft screen glow.",
     "negativeTokens": [
       "readable screen text"
     ],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She shifts over to leave the seat beside her for the viewer."
+    "animaCaption": "Framed from a cozy side-angled slightly high view past the coffee table controller, she hugs a cushion and shifts over to leave the seat beside her."
   }
 }

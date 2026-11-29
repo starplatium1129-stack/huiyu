@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_bubble_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 499,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "举着奶茶自拍",
     "animaStyleHint": "anime_promo_art",
-    "camera": "medium shot",
+    "camera": "medium shot, high-angle selfie perspective, slightly tilted Dutch angle",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "compositionIntent": "group",
@@ -23,7 +23,7 @@
     "mood": "元气闪耀",
     "negativeTokens": [],
     "outfitId": "gal_casual",
-    "promptProse": "Outside the Shibuya cafe, Marin raises a phone in her right hand, her long blonde-to-pink hair falling over her black biker jacket as she holds bubble tea in her left. Her friend in a pale denim jacket, with short black hair, ducks into the selfie from the left. Both faces look up to the screen in clear daylight.",
+    "promptProse": "Seen from an energetic high-angle, slightly tilted selfie vantage outside a Shibuya storefront, Marin lifts her phone high in her right hand while sipping bubble tea with her left, her pink-tipped blonde hair spilling over her black biker jacket. Her dark-haired friend in a pale denim jacket leans cheerfully into the frame from the left as both look up toward the lens.",
     "promptTokens": [
       "2girls",
       "bubble tea",
@@ -35,7 +35,11 @@
       "holding phone",
       "holding drink",
       "straw to lips",
-      "looking at phone"
+      "looking at phone",
+      "high angle",
+      "from above",
+      "dutch angle",
+      "selfie angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,10 +48,13 @@
       "street",
       "storefront",
       "afternoon",
-      "outdoors"
+      "outdoors",
+      "high_angle",
+      "from_above",
+      "dutch_angle"
     ],
     "timeOfDay": "午后",
     "title": "喜多川海梦 · 街头奶茶店",
-    "animaCaption": "Marin lifts the phone in her right hand and holds bubble tea to her lips with her left. A black-haired friend in a pale denim jacket leans into the selfie from her left, both faces turned to the screen."
+    "animaCaption": "Captured from a lively high-angle, slightly tilted selfie perspective outside a Shibuya cafe, Marin raises her smartphone in her right hand while holding bubble tea to her lips with her left. Her short-black-haired friend in a pale denim jacket leans into the frame from the left as both glance up at the screen in clear daylight."
   }
 }

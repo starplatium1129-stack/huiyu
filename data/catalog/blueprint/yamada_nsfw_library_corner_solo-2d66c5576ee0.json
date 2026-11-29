@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_library_corner_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1505,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_nsfw_library_corner_solo",
     "title": "山田杏奈 · 图书馆死角长腿撩裙的私密自持",
@@ -15,17 +15,22 @@
     "action": "靠书架单腿抬起撩裙自抚，黑丝撕裂开档，口含棒棒糖失神轻喘",
     "timeOfDay": "noon",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "full body, three-quarter view",
+    "camera": "full body, slightly low-angle three-quarter view peeking between quiet library shelves",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
-      "study",
-      "books",
-      "desk",
+      "library",
+      "bookshelf",
+      "skirt_lift",
+      "torn_pantyhose",
+      "masturbation",
+      "lollipop",
       "warm_lighting",
       "full_body",
-      "noon"
+      "noon",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Yamada props one leg on a low stool behind the bookshelves, touching herself through the torn tights while looking through a shelf gap with a cherry lollipop between her lips.",
+    "promptProse": "Viewed from a secret slightly low three-quarter full-body perspective tucked into a sunlit corner behind tall library shelves at noon, adult Yamada rests one leg up on a wooden stool and lifts her pleated skirt to pleasure herself through torn black tights while peeking nervously through a shelf gap with a cherry lollipop between her lips.",
     "nsfwProse": "",
     "promptTokens": [
       "full body",
@@ -49,7 +54,9 @@
       "torn tights",
       "looking through shelf",
       "sunlight",
-      "soft_lighting"
+      "soft lighting",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -63,6 +70,6 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She looks through the shelf gap with the lollipop between her lips."
+    "animaCaption": "Framed from a furtive slightly low three-quarter full-body angle tucked behind tall noon-lit library shelves, adult Yamada props one long leg onto a low stool and lifts her pleated skirt to touch herself through torn black pantyhose. A cherry lollipop rests between her lips as she peeks cautiously through a gap in the books."
   }
 }

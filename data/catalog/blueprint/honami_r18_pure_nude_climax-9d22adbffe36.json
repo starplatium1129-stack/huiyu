@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_pure_nude_climax",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1894,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "honami_r18_pure_nude_climax",
     "characterId": "ichinose_honami",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "深情绝顶",
     "lighting": "床头台灯洒在雪白肌肤上的暖黄光芒",
-    "camera": "cowboy shot, lying on side on white bed, warm bedside lamp",
+    "camera": "cowboy shot, slightly high-angle three-quarter bedside view under warm lamplight",
     "promptTokens": [
       "strawberry blonde hair",
       "long hair",
@@ -40,7 +40,10 @@
       "bedside lamp",
       "warm lighting",
       "soft shadows",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view",
+      "from above"
     ],
     "sceneTags": [
       "bedroom",
@@ -50,15 +53,18 @@
       "strawberry_blonde_hair",
       "blue_eyes",
       "lying_on_side",
-      "warm_lighting"
+      "warm_lighting",
+      "high_angle",
+      "three_quarter_view",
+      "from_above"
     ],
-    "promptProse": "Ichinose Honami reclines on her side across soft white sheets, hugging a fluffy white pillow against her chest while her bare shoulders and collarbone catch the warm amber light of the bedside lamp. With parted lips and shimmering tear-touched eyes, she looks tenderly toward the viewer.",
+    "promptProse": "Framed from a tender slightly high three-quarter bedside perspective under warm amber lamplight, Ichinose Honami lies nude on her side across white sheets clutching a fluffy pillow against her chest, bare shoulders and legs glowing softly as she gazes up with shimmering tear-touched eyes.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She rests on her side on the bed holding a white pillow.",
+    "animaCaption": "Viewed from an intimate slightly high three-quarter angle looking down over her rumpled white bedsheets, adult Honami lies nude on her side hugging a soft white pillow against her cleavage and bare shoulders with bare legs tangled in the linen. Warm bedside lamplight glints in her tear-shimmering blue eyes and flushed, tender smile.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_ryokan_bath_passionate_straddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2296,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "itsuwa_ryokan_bath_passionate_straddle",
     "characterId": "itsuwa",
@@ -17,9 +17,9 @@
     "action": "在温泉中跨坐在对方大腿上，湿透短发贴在锁骨边，双手环颈娇喘依偎",
     "timeOfDay": "night",
     "lighting": "steamy lantern light dancing across rippling hot water and wet skin",
-    "camera": "cowboy shot, eye level",
+    "camera": "slightly low three-quarter tub-level angle through swirling cedar bath steam and lantern glow, cowboy shot",
     "mood": "温存与水光",
-    "promptProse": "In a private wooden ryokan hot spring swirling with warm steam and soft lantern glow, Itsuwa sits astride her partner's lap and wraps both arms tightly behind his neck. Damp locks stick to her flushed neck as she breathes against his cheek.",
+    "promptProse": "Framed from a steamy, slightly low three-quarter perspective at the surface of the cedar ryokan bath, Itsuwa sits astride her partner’s lap with arms tightly looped behind his neck, wet locks clinging to her flushed collarbone in warm lantern light.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -28,16 +28,19 @@
       "arms around neck",
       "hot spring",
       "wooden tub",
-      "steam",
+      "swirling steam",
       "wet hair",
       "wet skin",
       "heavy blush",
-      "lantern",
+      "lantern light",
       "warm lighting",
-      "cowboy shot"
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Straddling her partner's thighs inside the steaming cedar ryokan bath with both arms looped around his neck, she presses close with wet hair clinging to her flushed collarbone while her untied sky-blue bikini drifts loose in the water.",
+    "animaCaption": "Framed from a steamy slightly low three-quarter tub-level angle, she straddles her partner’s thighs with both arms looped around his neck while her untied sky-blue bikini drifts loose in the lantern-lit water.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +55,19 @@
       "parted lips",
       "water"
     ],
-    "nsfwProse": "Her ruffled sky-blue string bikini is untied and floating free on the bathwater, leaving her rosy wet chest and bare shoulders pressed directly against her partner."
+    "nsfwProse": "Her ruffled sky-blue string bikini is untied and floating free on the bathwater, leaving her rosy wet chest and bare shoulders pressed directly against her partner.",
+    "sceneTags": [
+      "ryokan",
+      "hot_spring",
+      "wooden_tub",
+      "steam",
+      "straddling",
+      "arms_around_neck",
+      "wet_hair",
+      "heavy_blush",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

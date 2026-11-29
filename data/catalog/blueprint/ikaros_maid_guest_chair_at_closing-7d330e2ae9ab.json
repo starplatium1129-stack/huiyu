@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_maid_guest_chair_at_closing",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3942,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "ikaros_maid_guest_chair_at_closing",
     "characterId": "ikaros",
@@ -16,22 +16,25 @@
     "action": "双手抓住椅背和坐板，将木椅翻到桌上",
     "timeOfDay": "傍晚",
     "lighting": "落日穿过咖啡店窗玻璃",
-    "camera": "全身侧前景，围裙与椅脚可见",
+    "camera": "warm slightly low three-quarter front-side full-body cafe angle capturing lifted wooden chair and sunset apron glow",
     "mood": "安静",
     "promptTokens": [
       "solo",
+      "quiet cafe at closing time",
       "standing",
-      "holding",
-      "chair",
-      "maid",
-      "apron",
-      "indoors",
-      "window light",
-      "sunset",
-      "full body"
+      "lifting wooden chair upside down onto table",
+      "black maid dress",
+      "white ruffled apron",
+      "folded wings clear of furniture",
+      "warm sunset window light",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
-    "promptProse": "At closing time in a quiet cafe, Ikaros lifts the last wooden chair upside down onto a table. One hand holds the back and the other supports the seat. Her wings are folded well clear of the furniture, and sunset from the window crosses her white ruffled apron.",
-    "animaCaption": "She lifts the chair just above the tabletop with one hand on its back and one under the seat.",
+    "promptProse": "Framed from a quiet slightly low three-quarter full-body perspective inside a closing cafe, Ikaros lifts the last wooden chair upside down onto a table in her maid apron as sunset window light warms the quiet floor and her folded wings.",
+    "animaCaption": "Framed from a quiet slightly low three-quarter full-body cafe angle in warm closing-time sunset, she lifts the last wooden chair neatly onto the tabletop with wings folded well clear.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -42,6 +45,19 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1152x1536",
+    "sceneTags": [
+      "cafe",
+      "closing_time",
+      "lifting_chair",
+      "maid_uniform",
+      "white_apron",
+      "angel_wings",
+      "sunset",
+      "from_side",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "full_body"
+    ]
   }
 }

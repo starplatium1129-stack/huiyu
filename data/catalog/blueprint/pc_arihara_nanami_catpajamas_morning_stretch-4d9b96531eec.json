@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_catpajamas_morning_stretch",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19019,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_arihara_nanami_catpajamas_morning_stretch",
     "characterId": "arihara_nanami",
@@ -15,7 +15,7 @@
     "action": "坐在床沿高举双手伸懒腰，带着刚睡醒的朦胧笑意",
     "timeOfDay": "假日清晨",
     "lighting": "斜照进窗的柔和金色晨光与白色纱帘漫射光",
-    "camera": "正面略侧中景，展现床铺柔光与舒展姿态",
+    "camera": "soft slightly low three-quarter bedside angle catching backlit sheer curtains and sleepy morning stretch, medium shot",
     "mood": "慵懒、软萌、轻松惬意",
     "category": "居家日常",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "sleepy",
       "morning_light",
       "sitting",
-      "window"
+      "window",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "backlighting",
+      "depth_of_field"
     ],
     "promptTokens": [
       "bedroom",
@@ -42,10 +46,14 @@
       "morning sunlight",
       "sheer curtains",
       "medium shot",
-      "cozy"
+      "cozy",
+      "slightly low angle",
+      "three-quarter view",
+      "backlighting",
+      "depth of field"
     ],
-    "promptProse": "Sitting at the edge of her sunlit bed on a quiet morning, Nanami lifts both arms overhead in a slow stretch, blinking sleepily as golden light streams through the window curtains. Her plush cat-hooded fleece pajamas look soft and slightly rumpled from sleep.",
-    "animaCaption": "Seated on the edge of the morning-lit bed, she raises both arms in a sleepy stretch.",
+    "promptProse": "Captured from a soft slightly low three-quarter perspective beside her sunlit bed on a quiet morning, Nanami lifts both arms upward in a slow sleepy stretch as golden light streams through sheer window curtains across her rumpled cat-hooded fleece pajamas.",
+    "animaCaption": "Captured from a soft slightly low three-quarter angle beside the sunlit bed, she sits in rumpled cat-hooded pink fleece pajamas raising both arms in a sleepy morning stretch.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

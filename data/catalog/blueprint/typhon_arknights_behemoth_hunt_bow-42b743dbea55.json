@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_behemoth_hunt_bow",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 696,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "typhon_arknights_behemoth_hunt_bow",
     "characterId": "typhon_arknights",
@@ -16,7 +16,7 @@
     "mood": "克制而亲近的浅笑",
     "lighting": "玄关暖灯与门外暮色",
     "timeOfDay": "傍晚",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly low-angle three-quarter entryway view with her hunting bow by the door",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,9 @@
       "light_smile",
       "standing",
       "bow_(weapon)",
-      "upper_body"
+      "upper_body",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "cup",
@@ -40,14 +42,16 @@
       "both hands",
       "steam",
       "smile",
-      "warm lighting"
+      "warm lighting",
+      "three-quarter view",
+      "slightly low angle"
     ],
-    "promptProse": "Typhon offers a steaming cup toward the viewer, one hand around the cup and the other supporting its base. Her bow rests by the door where the warm entryway light meets the last cool dusk.",
+    "promptProse": "Seen from an inviting slightly low three-quarter perspective inside the evening doorway, Typhon extends a steaming cup of hot tea supported in both hands with a quiet, warm smile while her hunting bow rests beside the door against the last dusk blue.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "One hand holds the cup while the other supports its base as she offers it toward the viewer."
+    "animaCaption": "Framed from a welcoming slightly low three-quarter angle inside the warm evening entryway with her great bow leaning beside the door, Typhon holds out a steaming mug of hot tea with one hand wrapping the cup and the other supporting its base. Soft indoor glow meets cool twilight behind her gentle smile."
   }
 }

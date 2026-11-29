@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_shopping_list",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2448,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_shopping_list",
     "characterId": "arihara_nanami",
@@ -16,29 +16,40 @@
     "action": "七海对照清单逐项确认，发现还有一颗番茄留在购物袋底部",
     "timeOfDay": "afternoon",
     "lighting": "daylight",
-    "camera": "medium shot",
+    "camera": "slightly high three-quarter counter angle framing handwritten memo pad and fresh produce spilling from paper bag, medium shot",
     "mood": "认真",
-    "promptProse": "In a bright, welcoming domestic kitchen, Nanami holds a handwritten memo pad, carefully checking off fresh produce laid across a clean wooden countertop. Ripe red tomatoes, leafy greens, and carrots spill from a brown kraft paper grocery bag, with soft natural daylight pouring through adjacent window blinds, illuminating water droplets on the vegetables and ceramic spice jars behind her.",
+    "promptProse": "Framed from a crisp slightly high three-quarter angle across the bright wooden kitchen counter, Nanami holds a handwritten shopping list checking off ripe tomatoes, greens, and carrots spilling from a kraft paper bag as soft daylight through blinds glints on water droplets.",
     "promptTokens": [
-      "kitchen counter",
-      "holding shopping list",
-      "fresh vegetables",
-      "tomatoes and greens",
-      "kraft paper grocery bag",
-      "wooden countertop",
-      "window blinds",
-      "soft natural daylight",
-      "water droplets",
+      "wooden kitchen countertop",
+      "holding handwritten shopping list",
+      "checking off fresh produce",
+      "ripe tomatoes carrots and leafy greens",
+      "brown kraft paper grocery bag",
+      "water droplets on vegetables",
       "ceramic spice jars",
-      "domestic life",
-      "medium shot"
+      "natural daylight through window blinds",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Beside a sunlit wooden kitchen counter, she holds a handwritten shopping list and checks off ripe tomatoes and greens spilling from a kraft paper bag. Soft daylight filters through window blinds across damp produce and spice jars.",
+    "animaCaption": "Framed from a crisp slightly high three-quarter angle across the wooden kitchen counter, she checks her handwritten memo pad beside damp tomatoes and greens spilling from a kraft grocery bag.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "kitchen_counter",
+      "shopping_list",
+      "fresh_vegetables",
+      "kraft_paper_bag",
+      "window_blinds",
+      "daylight",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

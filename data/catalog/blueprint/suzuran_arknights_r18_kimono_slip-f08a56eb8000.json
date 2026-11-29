@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_kimono_slip",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 642,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:25:25.924661200+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "action": "跪坐草席，双手轻扶腰带结，抬头微笑。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "gentle slightly high three-quarter tatami angle looking down in soft candlelight as she kneels neatly gazing up, medium shot",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
     "description": "和室烛光下，铃兰穿领口整齐的白色和服跪坐在草席上，双手轻扶腰带结，九条尾巴绕在身侧。她抬头向近处的人微笑。",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "small_kimono",
-    "promptProse": "Suzuran kneels on tatami in a closed white kimono, both hands beside the obi knot and tails around the cushion, looking up in candlelight.",
+    "promptProse": "Seen from a gentle slightly elevated three-quarter perspective inside the candlelit tatami room, Suzuran kneels properly in her closed white kimono with hands resting at her obi knot and nine fluffy tails settled around her cushion as she looks up smiling.",
     "promptTokens": [
       "white kimono",
       "seiza",
@@ -32,14 +32,25 @@
       "candlelight",
       "looking up",
       "smile",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
-      "kimono",
-      "tatami",
-      "candlelight"
+      "white_kimono",
+      "tatami_room",
+      "seiza",
+      "nine_tails",
+      "candlelight",
+      "gentle_smile",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
     "timeOfDay": "夜晚",
     "title": "铃兰 · 和室小憩",
@@ -47,6 +58,6 @@
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "Both hands rest beside the obi knot of her closed kimono, tails around the cushion."
+    "animaCaption": "Seen from a gentle slightly elevated three-quarter angle in warm tatami candlelight, Suzuran kneels neatly in her closed white kimono with hands resting beside the obi knot and nine tails curled calmly around her cushion."
   }
 }

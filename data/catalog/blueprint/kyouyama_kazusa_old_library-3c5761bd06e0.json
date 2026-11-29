@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_old_library",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 856,
   "createdAt": null,
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "抱书差点绊倒扶住书架",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "full-body shot, slightly low angle",
+    "camera": "slightly low tilted full-body aisle angle catching clerestory sunbeams, dutch angle, depth of field",
     "category": "甜点日常",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "She traps the recipe books against her chest with one arm and catches the shelf with her free palm, one foot unsteadily lifted beneath the skylight. Slanted sunbeams from a dusty high clerestory window cut through the shadowy old library archives, illuminating motes of dust dancing in golden shafts of light.",
+    "promptProse": "Caught from a slightly low, gently tilted full-body angle down the narrow library aisle, she traps thick recipe books against her chest and catches the shelf with one unsteady foot lifted as slanted clerestory sunbeams light up dancing dust motes.",
     "promptTokens": [
       "recipe books",
       "stumbling",
@@ -39,7 +39,11 @@
       "skylight",
       "sunbeam",
       "god rays",
-      "window light"
+      "window light",
+      "from below",
+      "slightly low angle",
+      "dutch angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -48,10 +52,14 @@
       "library",
       "old_books",
       "dust",
-      "clumsy"
+      "clumsy",
+      "from_below",
+      "slightly_low_angle",
+      "dutch_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "下午",
     "title": "杏山和纱 · 古书馆的秘密角落",
-    "animaCaption": "One arm traps the books as her free hand catches the shelf. Slanted sunbeams from a dusty high clerestory window cut through the shadowy old library archives, illuminating motes of dust dancing in golden shafts of light."
+    "animaCaption": "Caught from a slightly low tilted full-body angle between towering archive shelves, one arm traps her recipe books as her free palm catches the shelf beneath dusty golden sunbeams."
   }
 }

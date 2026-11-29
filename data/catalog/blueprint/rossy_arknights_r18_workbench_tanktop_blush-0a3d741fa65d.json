@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_workbench_tanktop_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 774,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_r18_workbench_tanktop_blush",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "挑逗羞怯",
     "lighting": "操作台射灯微聚光与车间暗角",
     "timeOfDay": "夜晚",
-    "camera": "medium shot, sitting on workbench, rolling up shirt",
+    "camera": "dramatic slightly high three-quarter spotlight angle looking down at steel workbench as she lifts orange tank top and hides blush behind grease-stained glove, medium shot",
     "outfitId": "engineer_tank_top",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -24,7 +24,12 @@
       "shirt_lift",
       "breasts",
       "nipples",
-      "blush"
+      "blush",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "orange ribbed racerback tank",
@@ -41,9 +46,15 @@
       "lifting tank top",
       "hand on mouth",
       "grease stained glove",
-      "spotlight"
+      "spotlight",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
-    "promptProse": "Adult Rossi lifts her tank top above her chest while sitting on the steel bench, covering her mouth with a grease-stained glove. A workbench spotlight isolates her against the dark workshop corners.",
+    "promptProse": "Viewed from a dramatic slightly high three-quarter perspective under a harsh overhead workbench spotlight against dark shop corners, adult Rossi sits on the steel bench lifting her orange racerback tank above her chest while covering her blushing mouth with a grease-stained work glove.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -53,6 +64,6 @@
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her gloved hand covers her mouth above the steel bench."
+    "animaCaption": "Viewed from a dramatic slightly high three-quarter spotlight angle beside the steel workbench, adult Rossi sits rolling her orange ribbed tank top up over her bare breasts and nipples while hiding her deeply flushed lips behind a grease-stained glove."
   }
 }

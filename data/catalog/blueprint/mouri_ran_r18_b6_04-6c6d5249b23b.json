@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_r18_b6_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1616,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_r18_b6_04",
     "title": "毛利兰 · 握着关机手机床单上的深情等待自持",
@@ -15,32 +15,36 @@
     "action": "仰卧床榻手机贴胸全裸自抚抽送，健美长腿大开，泪如雨下动情绝顶",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
+    "camera": "high angle, from above, intimate medium shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
-      "self_control",
-      "adult",
-      "solo",
-      "sensual_solo",
-      "lying_on_back",
       "on_bed",
-      "bed_sheet",
-      "cell_phone",
-      "holding_phone",
+      "lying_on_back",
       "completely_nude",
-      "bare_breasts"
+      "bare_breasts",
+      "holding_phone",
+      "masturbation",
+      "moonlight",
+      "high_angle",
+      "from_above",
+      "medium_shot"
     ],
-    "promptProse": "Ran holds her flip phone against her chest with one hand, touching herself with the other on the moonlit bed.",
+    "promptProse": "Captured from a tender high angle bathed in silver bedroom moonlight, completely nude adult Ran lies back across rumpled sheets with spread legs. Pressing her powered-off flip phone against her bare chest with one hand, she touches herself quietly between her thighs with the other in longing solitude.",
     "promptTokens": [
+      "adult",
       "nude",
+      "bare breasts",
       "masturbation",
       "fingering",
       "on back",
       "spread legs",
-      "holding phone",
-      "bed",
-      "moonlight",
+      "holding flip phone",
       "phone against chest",
+      "bed",
+      "bed sheet",
+      "moonlight",
+      "high angle",
+      "from above",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -60,6 +64,6 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "One hand holds the flip phone against her chest while her other hand rests between her thighs."
+    "animaCaption": "Viewed from a quiet high angle over moonlit bedsheets, completely nude adult Ran lies on her back with parted legs, clutching a darkened flip phone tight against her bare chest with one hand while her other hand touches gently between her thighs."
   }
 }

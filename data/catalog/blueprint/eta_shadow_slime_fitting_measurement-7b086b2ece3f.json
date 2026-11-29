@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_slime_fitting_measurement",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2820,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_slime_fitting_measurement",
     "characterId": "eta_shadow",
@@ -17,9 +17,9 @@
     "action": "穿着自己的史莱姆战服站在测量台上，对着镜子将软尺绕在腰间",
     "timeOfDay": "day",
     "lighting": "测量室均匀的白色灯光",
-    "camera": "full_shot",
+    "camera": "full body, angled three-quarter reflection view across the fitting platform and mirror",
     "mood": "慵懒自傲",
-    "promptProse": "Eta stands alone on the fitting platform in her pleated slime outfit, checking a measuring tape around her waist in the mirror. Even, bright fluorescent lighting washes over the examination platform, casting clean clinical reflections across full-length mirrors and measuring instruments.",
+    "promptProse": "Framed from an angled three-quarter full-body vantage that captures both Eta and her reflection in the full-length mirrors, she stands on the brightly lit fitting platform in her pleated slime bodysuit, measuring her waist with a tape while comparing readings against her clipboard under even fluorescent lighting.",
     "promptTokens": [
       "fitting room",
       "standing",
@@ -29,14 +29,28 @@
       "clipboard",
       "sleepy expression",
       "fluorescent light",
-      "bright lighting"
+      "bright lighting",
+      "full body",
+      "three-quarter view",
+      "angled composition"
     ],
     "negativeTokens": [],
-    "animaCaption": "Eta checks the tape against the notes on her clipboard. Even, bright fluorescent lighting washes over the examination platform, casting clean clinical reflections across full-length mirrors and measuring instruments.",
+    "animaCaption": "Captured from an angled three-quarter full-body perspective incorporating the full-length fitting mirror, Eta stands on the examination platform checking a measuring tape around her waist against clipboard notes. Crisp fluorescent light casts clean clinical reflections over her pleated black slime outfit and sleepy face.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "sceneTags": [
+      "fitting_room",
+      "mirror",
+      "measuring_tape",
+      "clipboard",
+      "slime_bodysuit",
+      "sleepy_expression",
+      "fluorescent_light",
+      "three_quarter_view",
+      "full_body"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_mall_fitting_room_mirror_check",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2772,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "kei_mall_fitting_room_mirror_check",
     "characterId": "karuizawa_kei",
@@ -17,26 +17,44 @@
     "action": "一手比着剪刀手贴在颊边，另一手轻扯开衫衣摆，歪头朝着镜子摆出甜心辣妹专属造型",
     "timeOfDay": "周末午后",
     "lighting": "时尚店铺明亮现代的暖黄嵌灯与射灯，镜面光泽透亮",
-    "camera": "镜面反射构图，展现青春无敌的时尚活力",
+    "camera": "angled over-the-shoulder boutique mirror reflection shot, gently tilted dutch angle, cowboy shot",
     "mood": "甜美活泼，娇俏可爱",
-    "promptProse": "Kei Karuizawa playfully admires her new outfit in front of a floor-to-ceiling mirror inside a trendy boutique at the Keyaki Mall. Wearing a slouchy beige knit cardigan paired with a fashionable pink plaid pleated mini skirt, she poses with a perky peace sign beside her cheek and a cheeky wink. Bright, modern boutique spotlights illuminate her stylish high ponytail and youthful gyaru charm.",
+    "promptProse": "Captured from a lively, gently tilted over-the-shoulder mirror-reflection perspective inside a Keyaki Mall boutique, Kei Karuizawa admires her beige knit cardigan and pink plaid mini skirt, flashing a perky peace sign and cheeky wink under bright store spotlights.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "beige knit cardigan",
       "pink plaid pleated skirt",
       "peace sign pose",
-      "winking eye",
+      "cheeky wink",
       "standing before full-length mirror",
-      "shopping boutique",
-      "store lights",
-      "gyaru fashion",
+      "mirror reflection",
+      "modern shopping boutique",
+      "bright spotlights",
       "blonde high ponytail",
-      "trendy accessories"
+      "over-the-shoulder",
+      "dutch angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Posing before the boutique fitting mirror, Kei flashes a cheerful peace sign in her trendy cardigan and plaid skirt.",
+    "animaCaption": "Captured from a lively tilted over-the-shoulder mirror-reflection angle inside the bright boutique, Kei flashes a cheerful peace sign and wink in her trendy cardigan and plaid skirt.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "boutique",
+      "fitting_mirror",
+      "mirror_reflection",
+      "peace_sign",
+      "wink",
+      "gyaru_fashion",
+      "over_the_shoulder",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

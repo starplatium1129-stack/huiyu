@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_cherry_blossom_katana_maintenance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1070,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "双手捧着大拉面碗，腮帮仍鼓着，抬眼看向刚坐到身旁的人，双耳竖起",
-    "camera": "medium shot, counter seating perspective, focus on puffed cheeks, steam, and blushing fox ears",
+    "camera": "medium shot, angled across-counter three-quarter view, slightly low angle at the night ramen stall",
     "category": "街头日常",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "可爱治愈",
     "negativeTokens": [],
     "outfitId": "traditional_miko",
-    "promptProse": "Miyabi holds the large ramen bowl in both hands, cheeks still full as she notices the viewer beside the counter. Her ears spring upright above the steam glowing under the stall lamp.",
+    "promptProse": "Seen from an angled slightly low three-quarter perspective along the wooden ramen stall counter at night, Miyabi lifts a large steaming bowl with both hands and freezes mid-bite with puffed cheeks and blushing, perked-up fox ears beneath the warm lantern.",
     "promptTokens": [
       "ramen",
       "bowl",
@@ -34,7 +34,9 @@
       "blush",
       "steam",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,10 +49,13 @@
       "chopsticks",
       "puffed_cheeks",
       "fox_ears",
-      "blushing"
+      "blushing",
+      "three_quarter_view",
+      "low_angle",
+      "angled_composition"
     ],
     "timeOfDay": "夜晚",
     "title": "星见雅 · 巷角拉面摊吸溜骨汤的腮帮鼓鼓",
-    "animaCaption": "She holds the bowl in both hands and looks toward the viewer with her cheeks still full."
+    "animaCaption": "Captured from an angled slightly low three-quarter perspective beside the warm night ramen counter, Miyabi cradles a steaming ramen bowl in both hands and glances over with cheeks still puffed full. Her fox ears pop straight upright above rising broth steam under the glowing stall lamp."
   }
 }

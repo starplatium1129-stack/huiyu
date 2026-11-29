@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_elf_ears",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 115,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_r18_elf_ears",
     "title": "芙莉莲 · 耳尖的触碰",
@@ -15,7 +15,7 @@
     "action": "侧卧床褥用白羽轻扫自己的精灵尖耳，法袍敞开，另一手随魔力颤动探向腿间",
     "timeOfDay": "夜晚",
     "lighting": "warm fireplace glow and soft candlelight",
-    "camera": "cowboy shot, eye level",
+    "camera": "top-down high angle, from above, intimate bedside close-up, depth of field",
     "mood": "空灵慵懒",
     "sceneTags": [
       "inn_room",
@@ -24,9 +24,13 @@
       "fireplace",
       "candlelight",
       "night",
-      "intimate"
+      "intimate",
+      "from_above",
+      "top_down",
+      "high_angle",
+      "depth_of_field"
     ],
-    "promptProse": "She draws a feather along one ear while her other hand follows the resulting magic tremor between her thighs. Warm fireplace light and softer candlelight fall over the bedding.",
+    "promptProse": "Captured from an intimate top-down high angle over the candlelit bedding, she lies on her side drawing a feather along one pointed ear while her other hand follows the magic tremor between her thighs in warm fireplace and candlelight.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -45,7 +49,12 @@
       "gold trim",
       "lying on side",
       "feather at ear",
-      "fireplace"
+      "fireplace",
+      "from above",
+      "top-down",
+      "high angle",
+      "close-up",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -63,6 +72,6 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "The feather touches one ear while her other hand stays between her thighs."
+    "animaCaption": "Shot from an intimate top-down bedside angle, the feather touches one elf ear while her other hand stays between her thighs."
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_office_desk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 854,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "深陷高背转椅，黑翼垂落于椅侧，银紫长发散落，双手捧温茶杯，紫瞳含倦温存凝望观众",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, medium shot, eye level",
+    "camera": "slightly low three-quarter angle beside executive desk, cowboy shot, night skyline bokeh",
     "category": "日常",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -30,11 +30,8 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gehenna_uniform",
-    "promptProse": "Hina sits on the edge of her executive desk facing the viewer, her heavy uniform coat slipping over her shoulders to reveal her delicate collarbone and unbuttoned shirt; her halo and dark wings frame her tired, affectionate expression above the glowing city lights.",
+    "promptProse": "Captured from a slightly low three-quarter angle beside her executive desk, Hina sits at the edge with her heavy uniform coat slipping off her shoulders to reveal her collarbone and unbuttoned shirt; her halo and dark wings frame her tired, affectionate gaze above the softly blurred city skyline.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "very long hair",
       "halo",
@@ -51,7 +48,11 @@
       "panoramic office window",
       "night city lights",
       "warm desk lamp",
-      "cowboy shot"
+      "cowboy shot",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field",
+      "bokeh"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -62,11 +63,14 @@
       "tea_cup",
       "demon_wings",
       "silver_hair",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field",
+      "bokeh"
     ],
     "timeOfDay": "深夜",
     "title": "空崎日奈 · 办公室深夜的疲惫卸防",
-    "animaCaption": "Sitting on the desk edge facing the viewer, her draped coat and unbuttoned shirt reveal her delicate collarbone against city night lights."
+    "animaCaption": "Captured from a slightly low three-quarter angle beside her executive desk, her draped coat and unbuttoned shirt reveal her collarbone against glowing city night lights."
   }
 }

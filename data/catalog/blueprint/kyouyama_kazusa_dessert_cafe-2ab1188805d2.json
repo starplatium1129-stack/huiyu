@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_dessert_cafe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 858,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "举叉子试吃蛋糕",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium two-shot, eye level",
+    "camera": "angled over-the-shoulder three-quarter cafe two-shot, slightly high tabletop perspective, depth of field",
     "category": "甜点日常",
     "characterId": "kyouyama_kazusa",
     "compositionIntent": "group",
@@ -27,7 +27,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sweets_tour_cardigan",
-    "promptProse": "Kazusa leans from the left to offer a forkful of strawberry cake, her cat ears perked above her dusty pink cardigan and white tee. Across the table the teacher, with close-cropped dark hair, round glasses and a light brown cardigan, looks at the fork. The warm cafe two-shot includes their faces, the fork and the cake plate between them.",
+    "promptProse": "Framed from a warm, slightly elevated over-the-shoulder three-quarter perspective across the cafe table, Kazusa leans in from the left in her dusty pink cardigan and white tee to offer a forkful of strawberry cake while the teacher in round glasses and a light brown cardigan looks on across the dessert plate.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -38,7 +38,11 @@
       "sitting",
       "feeding",
       "eye contact",
-      "warm lighting"
+      "warm lighting",
+      "over-the-shoulder",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -47,10 +51,14 @@
       "cake",
       "sweets",
       "evening",
-      "happy"
+      "happy",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "slightly_high_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "傍晚",
     "title": "杏山和纱 · 放学后甜品店巡礼",
-    "animaCaption": "Kazusa, with dark cat ears above her short black hair wearing a dusty pink cardigan over a white tee, offers a forkful of cake from the left. The teacher on the right wears round glasses and a light brown cardigan."
+    "animaCaption": "Framed from an angled over-the-shoulder three-quarter tabletop perspective, Kazusa in her dusty pink cardigan offers a forkful of strawberry cake from the left toward the bespectacled teacher on the right."
   }
 }

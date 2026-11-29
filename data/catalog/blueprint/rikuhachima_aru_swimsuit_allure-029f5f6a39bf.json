@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3434,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "rikuhachima_aru_swimsuit_allure",
     "characterId": "rikuhachima_aru",
@@ -14,7 +14,7 @@
     "location": "热闹非凡的格黑娜海滨度假休闲特区沙滩",
     "timeOfDay": "正午盛夏",
     "lighting": "正午强烈的阳光在酒红漆皮泳装上打出高光，海浪冲刷在脚边激起细碎飞沫",
-    "camera": "medium shot, eye level, humorous contrast framing, vibrant sunny anime aesthetic",
+    "camera": "low tilted beach angle past splashing foreground wave claiming her sandal, dutch angle, medium shot",
     "mood": "强撑冷酷、帅不过三秒与极其可爱的反差萌",
     "adult": true,
     "sampleRating": "R15",
@@ -36,7 +36,12 @@
       "red_hair",
       "burgundy_bikini",
       "wave_washing_sandals",
-      "summer_noon"
+      "summer_noon",
+      "from_below",
+      "slightly_low_angle",
+      "dutch_angle",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -52,11 +57,16 @@
       "bright midday sun",
       "panicked",
       "depth of field",
-      "sunlight"
+      "sunlight",
+      "from below",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Rikuhachima Aru from Blue Archive flusters comically on a beach under blazing coastal sunlight in her burgundy-and-black designer bikini, her dark sunglasses slipping as a sudden wave washes away her sandals.",
-    "animaCaption": "Bright midday sunshine betrays the 'hard-boiled' outlaw's panic as the sea claims her prized designer flip-flop.",
+    "promptProse": "Caught from a lively, slightly low dutch angle along the sunlit waterline as a sudden wave washes away her designer sandals in the foreground, Rikuhachima Aru flusters comically in her burgundy-and-black bikini with sunglasses slipping down her nose.",
+    "animaCaption": "Caught from a playful slightly low tilted beach angle past the incoming wave washing away her sandal, Aru panics comically as her sunglasses slip in bright midday sun.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

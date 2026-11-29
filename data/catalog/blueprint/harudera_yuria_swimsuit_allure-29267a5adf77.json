@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "harudera_yuria_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3299,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "harudera_yuria_swimsuit_allure",
     "characterId": "harudera_yuria",
@@ -14,7 +14,7 @@
     "location": "临海单车道沥青公路旁的乱石防波堤",
     "timeOfDay": "傍晚",
     "lighting": "深红苍凉的落日晚霞照在防波石与沥青路面上，打火机橙红的小火苗在逆光阴影中格外醒目",
-    "camera": "cowboy shot, slightly low angle, hard-boiled cinematic noir seaside composition",
+    "camera": "cowboy shot, slightly low-angle three-quarter noir seaside view along the sunset breakwater",
     "mood": "成熟沧桑、洒脱从容与特工难得的片刻放空",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,10 @@
       "sunset_glow",
       "short_hair",
       "mature_woman",
-      "noir_atmosphere"
+      "noir_atmosphere",
+      "low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "promptTokens": [
       "1girl",
@@ -49,11 +52,14 @@
       "ocean waves crashing below",
       "cool mature expression",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "cowboy shot",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Harudera Yuria sits upon a rugged seaside highway breakwater at sunset in her dark tactical bikini and open linen shirt, shielding a cigarette lighter flame from the ocean wind with cool, worldly poise.",
-    "animaCaption": "A tiny orange flame flickers against the roaring sea breeze as the veteran agent savors a quiet smoke at dusk.",
+    "promptProse": "Framed from a noir slightly low three-quarter perspective upon a seaside highway breakwater at dusk, Harudera Yuria sits in her dark tactical bikini and open olive shirt shielding a lighter flame from the roaring ocean breeze with seasoned, enigmatic poise.",
+    "animaCaption": "Shot from a hard-boiled slightly low three-quarter angle along the rugged coastal breakwater against a dark golden sunset, Yuria sits on ocean rocks in her black tactical halter bikini and open olive linen shirt cupping one hand to light a cigarette. A tiny orange flame flickers against crashing waves and her cool, worldly gaze.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

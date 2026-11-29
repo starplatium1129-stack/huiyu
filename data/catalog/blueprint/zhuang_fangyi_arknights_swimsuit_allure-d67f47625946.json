@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3364,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_swimsuit_allure",
     "characterId": "zhuang_fangyi_arknights",
@@ -14,7 +14,7 @@
     "location": "环形人工防洪堤坝外的乱石浅滩",
     "timeOfDay": "清晨",
     "lighting": "晨初朝阳从侧面照射，线条分明，光影硬朗",
-    "camera": "利落仰视全身构图，凸显英武挺拔的武官身姿与武者风范",
+    "camera": "利落低机位斜角仰拍全身（full body, low angle, from below, three-quarter view），凸显英武挺拔的武官身姿与礁石海涛纵深",
     "mood": "坚毅英武、干练忠诚、利落飒爽",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "one_leg_on_rock",
       "martial_physique",
       "crisp_morning_light",
-      "resolute_guard"
+      "resolute_guard",
+      "low_angle",
+      "from_below",
+      "three_quarter_view",
+      "full_body"
     ],
     "promptTokens": [
       "bamboo green tactical bikini",
@@ -43,11 +47,15 @@
       "breakwater",
       "athletic",
       "morning sun",
-      "soft lighting"
+      "soft lighting",
+      "full body",
+      "low angle",
+      "from below",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Zhuang Fangyi standing with commanding martial presence upon a rugged shoreline boulder outside a coastal defense embankment. She wears a high-utility bamboo-green and charcoal tactical bikini fitted with jade-ring connectors and athletic cross-harness straps. Raising both arms to securely tie her damp black hair into a sleek high ponytail, her keen dark eyes inspect the surf with unflinching resolve in the early dawn sun.",
-    "animaCaption": "Zhuang Fangyi standing with commanding martial presence upon a rugged shoreline boulder outside a coastal defense embankment. She wears a high-utility bamboo-green and charcoal tactical bikini fitted with jade-ring connectors and athletic cross-harness straps.",
+    "promptProse": "Captured from a commanding low three-quarter full-body perspective rising from the rocky coastal breakwater at early dawn, Zhuang Fangyi sets one foot high on a boulder in her bamboo-green tactical bikini and lifts both arms to bind her hair into a sleek high ponytail while scanning the sunlit waves.",
+    "animaCaption": "Shot from a sharp low three-quarter full-body angle looking up along the rugged coastal breakwater at dawn, Zhuang Fangyi plants one foot commandingly atop a shoreline boulder in her bamboo-green and charcoal tactical bikini with jade-ring cross-harness straps. Raising both arms to tie her damp black hair into a high ponytail, she surveys the surf with resolute martial poise in crisp morning sun.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

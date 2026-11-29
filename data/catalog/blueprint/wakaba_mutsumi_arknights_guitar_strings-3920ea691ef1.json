@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_guitar_strings",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2967,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.171Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_guitar_strings",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,18 +16,20 @@
     "action": "坐着检查吉他的琴弦",
     "timeOfDay": "下午",
     "lighting": "排练室柔光",
-    "camera": "中景，吉他和手部清晰",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "专注",
     "sceneTags": [
       "sitting",
-      "holding guitar",
-      "checking guitar strings",
-      "rehearsal room",
-      "soft light",
-      "medium shot"
+      "holding_guitar",
+      "guitar_strings",
+      "rehearsal_room",
+      "soft_light",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
-    "promptProse": "Seated on a folding chair in a rehearsal studio, Mutsumi rests her electric guitar across her knees while trimming a newly strung nickel guitar string with wire cutters. An open velvet-lined case, string packages, and a clip-on digital tuner sit on the floor beside a stack of amplifiers.",
-    "animaCaption": "She trims the excess string wire with a small click, lightly plucking the newly replaced string to test its resonance.",
+    "promptProse": "Framed from a steady slightly high three-quarter angle inside a music rehearsal studio, Mutsumi sits on a folding chair with her electric guitar across her lap, clipping excess nickel string wire with small cutters. Her open velvet case, string packets, and clip-on tuner rest near the amplifiers in soft studio light.",
+    "animaCaption": "Viewed from a focused slightly high three-quarter angle in a quiet rehearsal room, Mutsumi rests her electric guitar across her knees and trims a newly wound string with wire cutters beside her open velvet-lined case.",
     "promptTokens": [
       "sitting on chair",
       "electric guitar on lap",
@@ -38,6 +40,8 @@
       "guitar pick",
       "music rehearsal studio",
       "soft studio lighting",
+      "slightly high angle",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],

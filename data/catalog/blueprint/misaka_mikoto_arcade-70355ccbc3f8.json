@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_arcade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 395,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "右手握摇杆，左手停在落爪按钮，盯住箱内呱太；机械爪悬在玩偶上方。",
     "animaStyleHint": "anime_promo_art",
-    "camera": "medium shot, eye level, three-quarter side view including hands and crane cabinet interior",
+    "camera": "medium shot, slightly high-angle three-quarter side view spanning her hands and the crane cabinet",
     "category": "现代日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "热血专注",
     "negativeTokens": [],
     "outfitId": "sfw_arcade_varsity",
-    "promptProse": "Mikoto grips the joystick with her right hand, left poised over the drop button, watching the claw above the green Gekota plush behind the cabinet glass. White cabinet light reaches her face and the toy; blue-pink screen light edges her right side along the receding arcade aisle.",
+    "promptProse": "Captured from a slightly high three-quarter side perspective beside the glowing claw machine, Mikoto steers the joystick with her right hand and hovers her left over the release button, eyes locked onto the green Gekota plush behind the reflective glass as neon arcade light stretches down the aisle.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -37,7 +37,10 @@
       "cabinet light",
       "neon light",
       "glass reflection",
-      "medium shot"
+      "medium shot",
+      "three-quarter view",
+      "side angle",
+      "slightly high angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -53,10 +56,13 @@
       "cabinet_white_light",
       "neon_screen_light",
       "glass_reflection",
-      "medium_shot"
+      "medium_shot",
+      "three_quarter_view",
+      "side_view",
+      "high_angle"
     ],
     "timeOfDay": "午后",
     "title": "御坂美琴 · 游戏厅",
-    "animaCaption": "Her right hand grips the joystick while her left waits above the drop button beneath the suspended claw."
+    "animaCaption": "Seen from a slightly high three-quarter side angle along the neon arcade aisle, Mikoto grips the crane-game joystick in her right hand with her left poised over the drop button, intently lining up the suspended claw above a green Gekota plush behind the glass. Crisp cabinet light hits her face while blue-pink screen glow rims her side."
   }
 }

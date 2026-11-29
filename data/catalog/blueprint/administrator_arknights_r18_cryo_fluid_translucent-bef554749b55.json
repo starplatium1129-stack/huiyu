@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_cryo_fluid_translucent",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 771,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_r18_cryo_fluid_translucent",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "空灵诱惑",
     "lighting": "池底透射的清澈蓝光与白色探灯",
     "timeOfDay": "早晨",
-    "camera": "full body standing in pool, translucent clothes",
+    "camera": "elevated high angle looking down into glowing recovery pool, looking up, full body",
     "outfitId": "cryo_recovery_garb",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,7 +25,11 @@
       "translucent_clothes",
       "wet",
       "standing",
-      "glistening"
+      "glistening",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "pool",
@@ -41,9 +45,13 @@
       "blue lighting",
       "white lighting",
       "water",
-      "wet"
+      "wet",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "She stands in the recovery bath with gel wetting her sleeveless tunic. Blue light rises through the gel while the white examination light catches the wet fabric and hair.",
+    "promptProse": "Viewed from an elevated high-angle perspective looking down across the recovery bath, she stands with bio-gel clinging translucently to her sleeveless white tunic as blue underlighting rises through the fluid and white examination light catches her wet hair.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -53,6 +61,6 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Blue light rises through the recovery gel beneath her."
+    "animaCaption": "Viewed from an elevated high-angle perspective looking down into the glowing recovery pool, blue light rises through the gel beneath her translucent wet tunic."
   }
 }

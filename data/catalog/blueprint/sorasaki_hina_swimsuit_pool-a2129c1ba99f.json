@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_swimsuit_pool",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 900,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "披薄外套巡视泳池",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "slightly low three-quarter poolside angle, sparkling water foreground, medium shot",
     "category": "泳装夏日",
     "characterId": "sorasaki_hina",
     "coverageTags": [
@@ -26,14 +26,22 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "summer_pool_patrol",
-    "promptProse": "Hina notices the approaching teacher during poolside patrol, sunlight and water reflections catching her hair and cardigan.",
+    "promptProse": "Shot from a slightly low three-quarter angle along the sunlit swimming pool deck, Hina pauses mid-patrol and notices the approaching teacher as dazzling water reflections and summer breeze play across her sheer cardigan and silver hair.",
     "promptTokens": [
       "pool",
       "standing",
       "medium shot",
       "looking at viewer",
       "sunlight",
-      "water reflection"
+      "water reflection",
+      "three-quarter view",
+      "slightly low angle",
+      "poolside",
+      "sheer white cardigan",
+      "windblown hair",
+      "sparkling water",
+      "summer afternoon",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -42,10 +50,15 @@
       "pool",
       "summer",
       "swimsuit",
-      "blue_archive"
+      "blue_archive",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "windblown_hair",
+      "water_reflection",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "空崎日奈 · 泳池边的海滩风纪",
-    "animaCaption": "She notices the approaching viewer during her poolside patrol beneath the sunlight and water reflections."
+    "animaCaption": "Shot from a slightly low three-quarter poolside angle across sunlit water reflections, she turns mid-patrol as summer breeze lifts her sheer cardigan and silver hair."
   }
 }

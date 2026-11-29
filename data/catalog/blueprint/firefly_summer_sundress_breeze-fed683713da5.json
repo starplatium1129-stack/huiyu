@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_summer_sundress_breeze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1870,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_summer_sundress_breeze",
     "characterId": "firefly_hsr",
@@ -17,36 +17,40 @@
     "timeOfDay": "正午",
     "mood": "明澈欢快",
     "lighting": "明净透亮的盛夏日光与水波反光",
-    "camera": "full-body shot, eye level",
+    "camera": "low angle, three-quarter view, looking back, full body",
     "promptTokens": [
       "shallow water",
       "holding hat",
       "barefoot",
-      "summer dress",
-      "turning back",
+      "seafoam sundress",
+      "looking back",
       "radiant smile",
       "clear sky",
-      "full body",
       "holding skirt",
       "walking",
       "sunlight",
-      "water reflection"
+      "water reflection",
+      "low angle",
+      "three-quarter view",
+      "full body"
     ],
     "sceneTags": [
-      "water",
       "beach",
+      "shallow_water",
       "holding_hat",
       "barefoot",
       "dress_lift",
-      "cheerful",
-      "sunshine"
+      "sunshine",
+      "low_angle",
+      "looking_back",
+      "full_body"
     ],
-    "promptProse": "Walking barefoot through the shallow shoreline under a clear blue sky, she steadies her straw hat with her right hand and lightly gathers the hem of her seafoam-green sundress with her left, turning back with a carefree smile as sunlight glints on the water.",
+    "promptProse": "Framed from an airy low three-quarter angle against a clear summer sky, Firefly walks barefoot through sparkling shallow waves, pressing her right hand to her straw hat while lightly gathering the hem of her seafoam-green sundress with her left and looking back with a carefree smile.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her right hand steadies the hat; her left gathers the sundress hem."
+    "animaCaption": "Shot from a breezy low three-quarter full-body angle along the sunlit shoreline, Firefly wades barefoot through shallow surf, steadying her straw hat with one hand and lifting her seafoam sundress hem as she turns back with a bright smile."
   }
 }

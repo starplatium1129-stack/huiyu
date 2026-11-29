@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_laterano_church",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 556,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "坐在轮椅上双手合十，在圣光中垂眸祈祷",
-    "camera": "medium shot, symmetrical",
+    "camera": "slightly low angle, symmetrical three-quarter medium shot",
     "category": "泰拉都市",
     "characterId": "lemuen_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "圣洁安宁",
     "negativeTokens": [],
     "outfitId": "nun_habit",
-    "promptProse": "Lemuen bows her head with hands joined in prayer in her wheelchair. Light through the cathedral glass falls across her hands and the blanket on her lap.",
+    "promptProse": "Captured from a serene slightly low angle inside Laterano cathedral, Lemuen sits composed in her wheelchair with head bowed and fingers laced in prayer beneath her glowing halo. Multicolored light from the tall stained-glass windows falls softly across her joined hands and folded lap blanket.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -29,10 +29,11 @@
       "praying",
       "cathedral",
       "stained glass",
-      "symmetrical composition",
       "bowed head",
       "hands together",
       "stained glass light",
+      "slightly low angle",
+      "three-quarter view",
       "medium shot"
     ],
     "recommendedSize": "1152x1536",
@@ -42,10 +43,12 @@
       "prayer",
       "laterano",
       "halo",
-      "wheelchair"
+      "wheelchair",
+      "slightly_low_angle",
+      "medium_shot"
     ],
     "timeOfDay": "白天",
     "title": "蕾缪安 · 拉特兰教堂",
-    "animaCaption": "Colored light crosses her joined hands and the blanket on her lap."
+    "animaCaption": "Framed from a reverent slightly low three-quarter angle beneath towering cathedral stained glass, Lemuen bows her head in silent prayer from her wheelchair as colored sunlight crosses her joined hands and lap blanket."
   }
 }

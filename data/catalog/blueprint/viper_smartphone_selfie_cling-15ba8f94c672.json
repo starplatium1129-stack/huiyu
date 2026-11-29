@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_smartphone_selfie_cling",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2166,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "viper_smartphone_selfie_cling",
     "characterId": "viper_nikke",
@@ -17,26 +17,39 @@
     "action": "双手紧紧挽住你的手臂，半个身子贴在怀里，单手举起手机歪头眨眼比出剪刀手",
     "timeOfDay": "afternoon",
     "lighting": "bright modern urban daylight with colorful storefront reflections",
-    "camera": "cowboy_shot",
+    "camera": "high angle, selfie pov, dutch angle, cowboy shot",
     "mood": "浪漫温存",
-    "promptProse": "Clinging tightly to partner arm on a busy city avenue, Viper takes a selfie with her smartphone, winking cutely with a peace sign.",
+    "promptProse": "Captured from an upbeat high-angle dutch-tilt smartphone selfie POV on a bustling city avenue, Viper leans sweetly against her partner's arm. Holding the camera aloft in one hand and flashing a peace sign with the other, she winks playfully as her wavy pink hair catches the afternoon sun.",
     "promptTokens": [
-      "city_street",
-      "holding_phone",
-      "taking_selfie",
-      "clinging_to_arm",
-      "peace_sign",
+      "city street",
+      "holding phone",
+      "taking selfie",
+      "clinging to arm",
+      "peace sign",
       "winking",
-      "happy_smile",
-      "cowboy_shot",
+      "happy smile",
       "sunlight",
-      "water_reflection"
+      "high angle",
+      "selfie pov",
+      "dutch angle",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viper clinging tightly to partner taking a cute smartphone selfie on a city street.",
+    "animaCaption": "Shot from a playful high-angle tilted selfie POV along a sunlit shopping avenue, Viper clings close while raising a smartphone, winking one emerald eye and flashing a cute peace sign.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "city_street",
+      "holding_phone",
+      "taking_selfie",
+      "peace_sign",
+      "winking",
+      "high_angle",
+      "pov",
+      "dutch_angle",
+      "cowboy_shot"
+    ]
   }
 }

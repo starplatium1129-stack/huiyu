@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_yellow_sundress_train",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1021,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "双手背在身后回首傲娇娇嗔，夏裙微扬",
-    "camera": "medium shot, eye level",
+    "camera": "three-quarter side angle, slightly low angle, looking back, medium shot",
     "category": "现代日常",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,36 +20,38 @@
     "mood": "傲娇明媚",
     "negativeTokens": [],
     "outfitId": "yellow_summer_sundress",
-    "promptProse": "She waits on the elevated platform with both hands behind her back, turning a proud glance toward Shinji outside the frame. The summer breeze lifts her skirt and twintails in clear sunlight.",
+    "promptProse": "Captured from a crisp slightly low three-quarter side angle along an elevated station platform against bright summer clouds, Asuka waits with hands folded behind her back in her yellow sundress, throwing a proud pouting glance back as warm wind lifts her auburn hair and hem.",
     "promptTokens": [
       "train station",
       "platform",
+      "yellow sundress",
       "hands behind back",
       "looking back",
       "summer",
-      "medium shot",
       "standing",
       "pout",
       "wind",
       "windblown hair",
       "sunlight",
-      "clear sky"
+      "clear sky",
+      "slightly low angle",
+      "three-quarter side view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "train_station",
       "platform",
       "summer_sky",
-      "cumulus_clouds",
       "yellow_sundress",
       "hands_behind_back",
       "looking_back",
-      "tsundere_pout",
-      "sun_glare",
-      "lens_flare"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "timeOfDay": "白天",
     "title": "惣流·明日香 · 夏日黄色连衣裙",
-    "animaCaption": "She turns toward her offscreen companion as the breeze lifts her hair and skirt."
+    "animaCaption": "Framed from a breezy slightly low three-quarter angle on a sunlit train platform, Asuka clasps her hands behind her back in her yellow summer sundress and turns a proud, pouting glance over her shoulder as wind lifts her hair."
   }
 }

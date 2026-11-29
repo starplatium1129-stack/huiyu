@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3211,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_pendragon_swimsuit_allure",
     "characterId": "artoria_pendragon",
@@ -26,7 +26,7 @@
     "location": "被天然防浪岩礁守护的静谧内海平湖",
     "timeOfDay": "清晨拂晓",
     "lighting": "破晓第一缕纯净金光划破海平面，薄雾退散，湖面泛起水银般平滑的金色反光",
-    "camera": "medium full shot, eye level, serene and pristine lighting, painterly framing",
+    "camera": "serene slightly high three-quarter shoreline angle looking down across mirror-like dawn tide pool as she cups golden water, cowboy shot",
     "mood": "圣洁从容、端庄沉静与卸下戎装的纯真释然",
     "description": "潮水被外侧礁石阻隔，内湾平滑得如同阿瓦隆的圣湖。阿尔托莉雅将披纱系在礁石边，半跪在清澈见底的浅水边捧起微凉水花拂面，金发在初阳中流淌着纯正的金辉。她直起身迎着破晓海风，碧绿双眸清澈明亮——「早安，御主。破晓的空气格外清醒，让人心神澄澈。剑刃已封存，今日的海滩不必背负使命……让我们好好享受这难得的盛夏晨光吧。」",
     "sceneTags": [
@@ -39,7 +39,11 @@
       "hair_bun",
       "green_eyes",
       "serene",
-      "pristine"
+      "pristine",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -53,9 +57,13 @@
       "golden morning rays",
       "noble serene smile",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "promptProse": "Artoria Pendragon kneels beside a mirror-like tide pool at dawn in her royal-blue and white gold-edged bikini, cupping crystal water in her hands as the first golden sunbeams break across the horizon.",
-    "animaCaption": "Pristine dawn light bathes the calm lagoon as she welcomes the morning with quiet knightly nobility."
+    "promptProse": "Seen from a serene slightly high three-quarter perspective beside a glassy tide pool at early dawn, Artoria Pendragon kneels in her royal-blue and white gold-edged bikini cupping sparkling water in both hands with quiet knightly grace.",
+    "animaCaption": "Seen from a serene slightly high three-quarter angle beside the mirror-like dawn tide pool, Artoria kneels in her royal-blue and white bikini with sheer pareo cupping crystal water as first golden sunrise rays break over the horizon."
   }
 }

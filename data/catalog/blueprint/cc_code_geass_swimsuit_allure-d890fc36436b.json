@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3302,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-05T16:44:36.366Z",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "cc_code_geass_swimsuit_allure",
     "characterId": "cc_code_geass",
@@ -26,7 +26,7 @@
     "location": "俯瞰深蓝海峡的天然海蚀岩拱阴凉避暑处",
     "timeOfDay": "午后",
     "lighting": "烈日被巨大海蚀岩拱遮挡，洞内光线幽凉温润，洞口外波光粼粼的海峡投射进晃动的水波光纹",
-    "camera": "medium shot, low angle, leisurely and enigmatic composition, soft shadow play",
+    "camera": "languid low-angle three-quarter sea-cave angle looking past shaded rock arch and shimmering water caustics onto reclining emerald monokini, medium shot",
     "mood": "慵懒惬意、超脱凡尘的从容与隐秘的依恋",
     "description": "洞穴外的海面烈日灼人，岩拱之下却吹着凉爽的穿堂海风。C.C.侧卧在冰丝坐垫上，翠绿的长发如流水般散在石台上，白皙双腿交叠，指尖慢条斯理地撕开一块刚出炉的海鲜披萨。她咽下芝士，金色眼眸戏谑地望向你——「无论走过多少个世纪，夏天躲在阴凉里吃热腾腾的食物，依然是无可挑剔的享受。喂，别光站着……递给我就必须负责到底，拿饮料过来。」",
     "sceneTags": [
@@ -37,7 +37,11 @@
       "green_hair",
       "amber_eyes",
       "dappled_water_reflections",
-      "languid"
+      "languid",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -54,9 +58,13 @@
       "cool shade",
       "ocean background",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "medium shot"
     ],
-    "promptProse": "C.C. reclines languidly on silk cushions inside a shaded coastal sea arch in her emerald plunging monokini, nibbling a slice of pizza and glancing over with an amused, timeless gaze.",
-    "animaCaption": "Soft sea-cave shadows shield her from the blazing noon as water ripples paint swaying light upon the stone roof."
+    "promptProse": "Captured from a languid low-angle three-quarter perspective inside a shaded coastal rock arch, C.C. reclines on cushions in her emerald plunging monokini nibbling a slice of pizza with an amused timeless gaze as turquoise water caustics dance overhead.",
+    "animaCaption": "Captured from a languid low-angle three-quarter perspective beneath the cool coastal sea-cave arch, water caustics ripple across the stone ceiling above C.C. reclining on cushions in her emerald plunging monokini nibbling pizza with an enigmatic smile."
   }
 }

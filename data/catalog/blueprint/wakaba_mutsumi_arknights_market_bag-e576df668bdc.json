@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_market_bag",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2971,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.173Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_market_bag",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,18 +16,20 @@
     "action": "提着装有种苗的纸袋",
     "timeOfDay": "上午",
     "lighting": "晴朗日光",
-    "camera": "中景，纸袋与摊位同框",
+    "camera": "slightly low angle, three-quarter view, medium shot",
     "mood": "期待",
     "sceneTags": [
       "standing",
-      "holding paper bag",
+      "holding_paper_bag",
       "seedlings",
-      "market stall",
+      "market_stall",
       "daylight",
-      "medium shot"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
-    "promptProse": "Mutsumi walks along a lively open-air market stall, cradling a brown paper bag from which vibrant green vegetable seedlings sprout. Rustic wooden fruit crates and potted culinary herbs line the sunny cobblestone alleyway in crisp morning daylight.",
-    "animaCaption": "She cradles the paper bag of fragile seedlings against her chest, navigating the market crowd with careful, deliberate steps.",
+    "promptProse": "Framed from a clear slightly low three-quarter angle along a bright open-air market stall, Mutsumi holds a brown paper bag overflowing with leafy vegetable seedlings carefully against her chest. Wooden produce crates and potted culinary herbs line the sunny morning alleyway.",
+    "animaCaption": "Shot from a crisp slightly low three-quarter angle along a sunny cobblestone farmers market, Mutsumi cradles a brown paper bag of tender green seedlings against her chest beside rustic wooden herb crates.",
     "promptTokens": [
       "standing at farmers market",
       "holding brown paper bag",
@@ -37,6 +39,8 @@
       "potted herbs",
       "sunny morning",
       "daylight",
+      "slightly low angle",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],

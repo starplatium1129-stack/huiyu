@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_08",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1527,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_08",
     "title": "和泉纱雾 · 取材海滩的防晒武装",
@@ -16,7 +16,7 @@
     "action": "戴宽檐帽与墨镜坐着，认真在速写本上描画海岸。",
     "timeOfDay": "日间",
     "lighting": "daylight",
-    "camera": "medium shot, environmental portrait",
+    "camera": "over-the-shoulder angle, three-quarter view, medium shot",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "beach",
@@ -25,24 +25,27 @@
       "sunglasses",
       "sketchbook",
       "pencil",
-      "drawing",
       "ocean",
-      "horizon",
-      "sitting",
       "daylight",
+      "over_the_shoulder",
+      "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Seated beneath the beach parasol in her broad sunhat, Sagiri sketches the sea, concentrating on the page while the surf glitters beyond her shoulder.",
+    "promptProse": "Viewed from an over-the-shoulder three-quarter angle under a shaded beach umbrella, Sagiri wears her broad sunhat and dark sunglasses as she sketches diligently in her notebook, the bright sunlit ocean sparkling across the horizon behind her.",
     "promptTokens": [
       "sketchbook",
       "beach",
-      "medium shot",
       "sitting",
       "drawing",
       "pencil",
+      "sunhat",
+      "sunglasses",
       "beach umbrella",
       "sunlight",
-      "ocean"
+      "ocean",
+      "over-the-shoulder",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She concentrates on the sketchbook beneath the parasol, with the sea beyond her shoulder."
+    "animaCaption": "Captured from an over-the-shoulder three-quarter angle beneath a beach parasol, Sagiri leans intently over her sketchbook in a wide sunhat and sunglasses while bright surf glitters beyond her shoulder."
   }
 }

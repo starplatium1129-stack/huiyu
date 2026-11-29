@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_halo_street",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 557,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "操控轮椅穿行街角，膝上放着装满点心的纸袋",
-    "camera": "medium tracking shot",
+    "camera": "three-quarter side tracking angle, medium shot",
     "category": "泰拉都市",
     "characterId": "lemuen_arknights",
     "description": "拉特兰充满巴洛克风情的阳光街角，蕾缪安从容地操控着电动轮椅穿行在石砖路上，膝盖上放着一大袋刚出炉的苹果肉桂馅饼。看到身旁的你，她露出知性优雅的微笑——「能天使刚才又把甜品店的招牌炸飞了呢……趁她还在被审判官说教，我们先把这袋馅饼分着吃了吧。」",
@@ -17,7 +17,7 @@
     "mood": "轻盈明亮",
     "negativeTokens": [],
     "outfitId": "laterano_pastel_cape_dress",
-    "promptProse": "Lemuen guides the wheelchair with one hand on its joystick, steadying the pastry bag on her lap with the other. She smiles toward the viewer beside her as sunlight crosses the stone-paved street.",
+    "promptProse": "Framed from a gentle three-quarter side tracking angle along a sun-warmed cobblestone street in Laterano, Lemuen glides along in her wheelchair with one hand resting lightly on the joystick and the other holding a paper pastry bag on her lap, turning with an easy afternoon smile.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -29,6 +29,7 @@
       "holding bag",
       "smile",
       "sunlight",
+      "three-quarter side view",
       "medium shot"
     ],
     "recommendedSize": "1152x1536",
@@ -37,10 +38,14 @@
       "laterano",
       "afternoon",
       "wheelchair",
-      "paper_bag"
+      "paper_bag",
+      "sunlight",
+      "three_quarter_view",
+      "side_angle",
+      "medium_shot"
     ],
     "timeOfDay": "午后",
     "title": "蕾缪安 · 拉特兰街角",
-    "animaCaption": "One hand guides the joystick while the other steadies the pastry bag on her lap."
+    "animaCaption": "Captured from an airy three-quarter side angle rolling along a sunlit stone street in Laterano, Lemuen steers her wheelchair joystick with one hand and steadies a warm pastry bag on her lap with the other, smiling over in afternoon sunlight."
   }
 }

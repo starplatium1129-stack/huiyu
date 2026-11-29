@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_river_lantern_evening",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 711,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_river_lantern_evening",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "mood": "温柔好奇与轻轻发笑",
     "lighting": "咖啡馆窗边柔光",
     "timeOfDay": "下午",
-    "camera": "medium shot, eye level",
+    "camera": "intimate first-person slightly high across-table cafe angle past shared cake plate and dessert fork in soft window light, medium shot",
     "outfitId": "oatmeal_cafe_layers",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,11 @@
       "looking_at_viewer",
       "smile",
       "window_light",
-      "upper_body"
+      "upper_body",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "cake",
@@ -40,15 +44,19 @@
       "hands folded",
       "smile",
       "looking at viewer",
-      "window light"
+      "window light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Her dessert fork rests beside the shared cake as she folds her hands at the table edge, listening to the offscreen viewer with an amused smile in soft window light.",
+    "promptProse": "Framed from an intimate first-person slightly high perspective across the sunlit cafe table, Shu sets her dessert fork beside the shared cake and folds her hands at the edge, listening warmly to the viewer in soft window light.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her fork rests beside the shared cake as she listens with folded hands."
+    "animaCaption": "Framed from an intimate first-person slightly high across-table cafe angle past a shared slice of cake, Shu rests her fork beside the plate and folds her hands listening with a fond, amused smile."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_emiya_dining",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 138,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_emiya_dining",
     "title": "阿尔托莉雅 · 卫宫家餐桌",
@@ -15,7 +15,7 @@
     "action": "端坐暖桌前，期待面前冒着热气的美食",
     "timeOfDay": "早晨",
     "lighting": "柔和晨光与暖色吊灯",
-    "camera": "medium shot, eye level",
+    "camera": "warm first-person slightly high across-table angle looking down past steaming dishes as she lifts her rice bowl eagerly, medium shot",
     "mood": "温馨治愈",
     "sceneTags": [
       "japanese_room",
@@ -25,9 +25,14 @@
       "steam",
       "cozy",
       "morning_sunlight",
-      "peaceful"
+      "peaceful",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "She sits at the Emiya dining table and lifts her rice bowl toward the viewer, looking eager for another serving beside the steaming dishes. Morning light mingles with the warm pendant lamp.",
+    "promptProse": "Seen from a warm first-person slightly high perspective across the Emiya dining table, Artoria lifts her ceramic rice bowl eagerly toward the viewer for seconds beside steaming home dishes under morning sun and warm pendant light.",
     "promptTokens": [
       "dining room",
       "rice bowl",
@@ -39,7 +44,12 @@
       "steam",
       "sunlight",
       "pendant lamp",
-      "warm lighting"
+      "warm lighting",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "negativeTokens": [
       "armor"
@@ -49,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She lifts her rice bowl toward the viewer for another serving."
+    "animaCaption": "Seen from a warm first-person slightly high angle across the sunlit Emiya dining table, Artoria raises her rice bowl eagerly toward you for another serving amidst steaming morning dishes."
   }
 }

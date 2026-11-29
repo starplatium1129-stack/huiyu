@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_live_stage",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 948,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "舞台上高唱登场",
-    "camera": "full-body shot, low angle",
+    "camera": "low angle, from below, dynamic full body",
     "category": "舞台演出",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "偶像闪耀",
     "negativeTokens": [],
     "outfitId": "main_look",
-    "promptProse": "She springs onto the highest platform with the microphone at her lips, facing the audience's sea of lights beneath the arena spotlights.",
+    "promptProse": "Captured from a dazzling low angle from below the arena stage, Hoshino Ai springs onto the highest riser holding her microphone in her pink idol dress. Sweeping pink and violet stadium spotlights and glowing crowd lightsticks frame her triumphant star-pupiled smile.",
     "promptTokens": [
       "idol performance",
       "concert stage",
@@ -31,7 +31,11 @@
       "radiant smile",
       "volumetric lights",
       "glow sticks in crowd",
-      "sparkles"
+      "sparkles",
+      "low angle",
+      "from below",
+      "dynamic angle",
+      "full body"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,13 +45,16 @@
       "idol",
       "pink_dress",
       "crowd_lights",
-      "night"
+      "night",
+      "low_angle",
+      "from_below",
+      "full_body"
     ],
     "timeOfDay": "夜晚",
     "title": "星野爱 · B 小町演唱会",
     "compositionIntent": "group",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Brilliant pink and violet stadium spotlights engulf Ai in a dazzling sea of radiance as her star eyes sparkle."
+    "animaCaption": "Shot from an electrifying low angle looking up at the concert stage riser, Ai leaps forward with microphone at her lips in her pink idol dress as stadium spotlights and violet lasers blaze behind her sparkling star-eyed smile."
   }
 }

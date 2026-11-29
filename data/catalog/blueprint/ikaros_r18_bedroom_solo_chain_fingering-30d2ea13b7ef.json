@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_bedroom_solo_chain_fingering",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1222,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "action": "靠卧收腿，一手握松散断链，另一手留在腿间。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated intimacy, focus on flushed angelic face and gentle touch",
+    "camera": "intimate high-angle three-quarter bedside view looking down along moonlit sheets, raised thigh, and folded white wings, medium shot",
     "category": "私密探索",
     "characterId": "ikaros",
     "coverageTags": [
@@ -25,7 +25,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Adult Ikaros holds the loose chain around her raised thigh with one hand and touches herself with the other, her wings folded along the mattress.",
+    "promptProse": "Viewed from an intimate high-angle three-quarter perspective over the moonlit bed, adult Ikaros reclines with her layered white dress lowered bare-chested, looping her loose collar chain around one raised thigh with one hand while gently touching herself with the other as folded white wings lie along the mattress.",
     "promptTokens": [
       "adult",
       "dress down",
@@ -42,7 +42,11 @@
       "layered frills",
       "red ribbon",
       "folded wings",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R18",
@@ -54,10 +58,14 @@
       "collar",
       "chain",
       "angel_wings",
-      "heavy_blush"
+      "heavy_blush",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "伊卡洛斯 · 卧房独处探寻心跳私密自抚",
-    "animaCaption": "She holds the loose chain around her raised thigh; her wings rest along the mattress."
+    "animaCaption": "Viewed from an intimate high-angle three-quarter perspective across the moonlit bed, topless adult Ikaros reclines with her dress lowered, looping her loose collar chain around one raised thigh while touching herself with her other hand as her wings rest spread across the sheets."
   }
 }

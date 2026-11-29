@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_balcony_moonlight_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1872,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_r18_balcony_moonlight_whisper",
     "characterId": "firefly_hsr",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "深情沉溺",
     "lighting": "如水般澄澈的银白月光与室内微暗暖灯",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -35,11 +35,13 @@
       "blush",
       "moonlight",
       "intimate",
-      "cowboy shot",
       "night",
       "embracing",
       "looking up",
-      "warm lighting"
+      "warm lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "sceneTags": [
       "balcony",
@@ -49,15 +51,17 @@
       "bare_shoulders",
       "embracing",
       "heavy_blush",
-      "night"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
-    "promptProse": "Silver-haired Firefly lifts her face toward the tall, ash-gray-haired Trailblazer while they embrace on the moonlit balcony. Her teal ribbon and pale dress catch the silvery backlight. He wears a dark sleeveless jacket with ochre edging. The sheer curtains part around their two profiles.",
+    "promptProse": "Captured from a dreamy slightly low three-quarter angle on a moonlit balcony framed by billowing sheer curtains, silver-haired Firefly clings close to the tall ash-gray-haired Trailblazer in his dark ochre-trimmed sleeveless jacket. Her pale open-backed dress and teal ribbon glow in silver moonlight as she tilts her flushed face up toward him.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Silver-haired Firefly lifts her face toward the tall, ash-gray-haired Trailblazer while they embrace on the moonlit balcony. Her teal ribbon and pale dress catch the silvery backlight. He wears a dark sleeveless jacket with ochre edging. The sheer curtains part around their two profiles.",
+    "animaCaption": "Framed from a romantic slightly low three-quarter angle between parting sheer balcony curtains in silver moonlight, silver-haired Firefly embraces the ash-gray-haired Trailblazer in her pale open-backed dress with teal ribbon and lifts her flushed face up toward him. Silvery backlight traces her bare shoulders and his dark ochre-edged sleeveless jacket.",
     "compositionIntent": "group"
   }
 }

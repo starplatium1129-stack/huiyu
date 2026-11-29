@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_onsen_steam_creampie",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 926,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "裹深蓝浴巾侧坐于桧木汤池边，手握冰牛奶瓶，红叶水雾缭绕，双颊酡红含羞浅笑直视观众",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "front view, eye level, cowboy shot",
+    "camera": "high-angle three-quarter hinoki bathside view looking down through rising steam, looking up, cowboy shot",
     "category": "成人",
     "characterId": "hayase_yuuka",
     "coverageTags": [
@@ -39,7 +39,7 @@
       "barefoot"
     ],
     "outfitId": "blue_bath_wrap",
-    "promptProse": "Hayase Yuuka sits along the hinoki timber edge of a private outdoor hot spring on an autumn night, wrapped snugly in a dark blue bath towel beaded with moisture over her bare shoulders and cleavage. Holding a chilled glass milk bottle with heat-flushed cheeks and a shy smile, she faces the viewer amid swirling steam and warm bamboo lantern light.",
+    "promptProse": "Captured from a cozy high-angle three-quarter perspective along the hinoki timber edge of an autumn outdoor hot spring, Hayase Yuuka sits wrapped in a moisture-beaded dark blue towel holding a chilled milk bottle, looking up through warm bamboo-lantern steam and drifting maple leaves.",
     "promptTokens": [
       "sitting",
       "wooden bath edge",
@@ -52,9 +52,12 @@
       "autumn leaves",
       "bamboo lantern",
       "night",
-      "front view",
-      "eye level",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -65,12 +68,16 @@
       "blue_bath_wrap",
       "milk_bottle",
       "autumn_leaves",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "早濑优香 · 温泉水雾中的惬意微醺",
-    "animaCaption": "Seated sideways along the hinoki edge of an outdoor hot spring in a snug dark-blue bath wrap, she holds a chilled glass milk bottle and meets the viewer with flushed cheeks and a shy smile. Warm bamboo lantern light glows through rising steam and drifting autumn leaves.",
+    "animaCaption": "Captured from a cozy high-angle three-quarter perspective along the hinoki hot-spring edge, she holds a chilled milk bottle in her snug blue bath wrap and looks up with a flushed shy smile.",
     "compositionIntent": "single"
   }
 }

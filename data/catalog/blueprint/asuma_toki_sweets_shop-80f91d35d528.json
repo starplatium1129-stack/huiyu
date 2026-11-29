@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_sweets_shop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 869,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "冷脸吃草莓圣代",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "close-up, shallow depth of field",
+    "camera": "first-person slightly high tabletop close-up with foreshortened spoon approaching lens, shallow depth of field",
     "category": "特工日常",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_maid",
-    "promptProse": "She extends a spoonful of strawberry-chocolate sundae toward the viewer across the table. Warm cafe light catches the spoon just above the layered dessert.",
+    "promptProse": "Shot from a slightly elevated first-person close-up across the cafe table, Toki extends a spoonful of strawberry-chocolate sundae toward the lens with subtle foreshortening and a cool, faintly shy expression in warm cafe light.",
     "promptTokens": [
       "cafe",
       "sundae",
@@ -36,7 +36,12 @@
       "strawberry",
       "chocolate",
       "warm lighting",
-      "depth of field"
+      "depth of field",
+      "pov",
+      "slightly high angle",
+      "foreshortening",
+      "blurred foreground",
+      "looking at viewer"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -44,10 +49,15 @@
       "cafe",
       "sweets",
       "afternoon",
-      "cold_face"
+      "cold_face",
+      "pov",
+      "slightly_high_angle",
+      "foreshortening",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "timeOfDay": "下午",
     "title": "飞鸟马时 · 甜品店冷娇喂食",
-    "animaCaption": "She extends the spoonful toward the viewer across the table."
+    "animaCaption": "Shot from a first-person slightly elevated tabletop close-up with the sundae spoon foreshortened toward the lens, she extends a bite across the cafe table with cool composure."
   }
 }

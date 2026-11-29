@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_inspection_reward",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2844,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_r18_inspection_reward",
     "characterId": "eta_shadow",
@@ -17,16 +17,19 @@
     "action": "独自在实验台旁醒来，睡衣滑落，睡眼朦胧地靠着图纸，指尖探向腿间",
     "timeOfDay": "深夜",
     "lighting": "single lab lamp and sleeping monitors glow",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter view across the cluttered drafting table",
     "mood": "困倦索求",
     "sceneTags": [
       "laboratory",
       "drafting_table",
       "night",
       "sleepy",
-      "solo"
+      "solo",
+      "high_angle",
+      "three_quarter_view",
+      "from_above"
     ],
-    "promptProse": "Alone under the lab lamp, adult Eta wakes beside her blueprints with her pajamas slipped off, resting against the drafting table with sleepy eyes and one hand between her thighs.",
+    "promptProse": "Viewed from a slightly high three-quarter angle over her cluttered midnight drafting table, adult Eta wakes beside scattered blueprints with her pajamas slipped completely off, leaning back nude under the warm lab lamp with drowsy eyes and one hand lingering between her thighs.",
     "promptTokens": [
       "laboratory",
       "drafting table",
@@ -34,7 +37,10 @@
       "night",
       "lab lamp",
       "sleepy",
-      "leaning on table"
+      "leaning on table",
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -51,7 +57,7 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Eta wakes slowly beside the scattered blueprints.",
+    "animaCaption": "Framed from a slightly high three-quarter angle under the late-night lab lamp, adult Eta leans completely nude against her blueprint-covered drafting table with sleepy, half-lidded eyes. Her bare breasts catch the warm desk glow as one hand slips slowly between her thighs.",
     "compositionIntent": "single"
   }
 }

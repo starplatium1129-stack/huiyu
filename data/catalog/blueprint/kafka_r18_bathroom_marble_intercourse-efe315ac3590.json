@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_bathroom_marble_intercourse",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1045,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_r18_bathroom_marble_intercourse",
     "title": "卡芙卡 · 大理石浴池的水下独处",
@@ -15,7 +15,7 @@
     "action": "斜倚于大理石浴池，紫黑蛛网小衣浸透，手晃红酒高脚杯，紫发盘起，紫晶眸从容浅笑凝望观众",
     "timeOfDay": "夜晚",
     "lighting": "浴室暖光与窗外星空冷色漫射",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter view from the marble bath rim",
     "mood": "星核猎手优雅致命的成熟魅力与闲适诱惑",
     "sceneTags": [
       "bathroom",
@@ -23,14 +23,12 @@
       "wine_glass",
       "spiderweb_camisole",
       "purple_hair",
-      "facing_viewer",
-      "eye_contact"
+      "eye_contact",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Kafka reclines in the warm marble bath facing the viewer in a sheer spiderweb-patterned purple camisole clinging to her wet skin, showcasing her delicate collarbone, cleavage, and shoulders dotted with water droplets; holding a glass of wine, she smiles with dangerous allure under soft golden downlights.",
+    "promptProse": "Captured from a lavish slightly high three-quarter perspective overlooking the warm marble bath, Kafka reclines against the stone edge in a wet, translucent purple spiderweb lace camisole revealing her cleavage and water-beaded collarbone, tilting a glass of wine with an alluring smirk under soft golden spotlights.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
       "eye contact",
       "magenta hair",
       "sunglasses on head",
@@ -51,7 +49,9 @@
       "seductive smirk",
       "luxury bathroom",
       "warm spotlight",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "from behind",
@@ -70,6 +70,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Facing the viewer in the marble bath, her sheer spiderweb camisole reveals her delicate collarbone, cleavage, and water-glistening skin."
+    "animaCaption": "Seen from an intoxicating slightly high three-quarter angle at the rim of the luxury marble bath, Kafka reclines in a soaked, sheer dark-purple spiderweb camisole clinging to her wet skin, revealing her collarbone, cleavage, and glistening shoulders. Sunglasses pushed onto her magenta hair, she lifts a wine glass with a dangerous, seductive smirk under warm downlights."
   }
 }

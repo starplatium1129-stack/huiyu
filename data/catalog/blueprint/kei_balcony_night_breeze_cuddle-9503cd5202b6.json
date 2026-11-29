@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_balcony_night_breeze_cuddle",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2240,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
   "data": {
     "id": "kei_balcony_night_breeze_cuddle",
     "characterId": "karuizawa_kei",
@@ -17,33 +17,46 @@
     "action": "无需多言的静谧中，少女嘴角扬起全心信赖的安心微笑",
     "timeOfDay": "night",
     "lighting": "cool moonlight blended with warm ambient room spill",
-    "camera": "cowboy_shot",
+    "camera": "over-the-shoulder three-quarter side angle along moonlit dorm balcony rail overlooking glowing campus, cowboy shot",
     "mood": "宁静祥和",
-    "promptProse": "Leaning head against partner chest on a cool night balcony, Kei Karuizawa smiles with deep unshakeable trust overlooking campus lights.",
+    "promptProse": "Framed from an intimate over-the-shoulder three-quarter angle along the cool night dorm balcony, Kei Karuizawa rests snugly with a smile of deep unshakeable trust while warm room light meets the moonlit campus skyline.",
     "promptTokens": [
-      "balcony",
-      "night",
-      "night_sky",
-      "city_lights",
-      "cuddling",
-      "leaning_on_shoulder",
-      "peaceful_expression",
+      "1girl",
+      "solo",
+      "dorm balcony",
+      "balcony railing",
+      "night sky",
+      "campus lights",
+      "leaning snugly close",
+      "peaceful trusting smile",
       "moonlight",
-      "cowboy_shot",
-      "warm_window_light",
-      "soft_fill_light",
-      "balcony_railing",
-      "room_lighting",
-      "soft_front_lighting"
+      "warm interior window light",
+      "over-the-shoulder",
+      "three-quarter view",
+      "cowboy shot",
+      "bokeh",
+      "depth of field"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "Kei Karuizawa cuddling securely on a moonlit dorm balcony at night. Light from the room reaches her face and the balcony railing.",
+    "animaCaption": "Framed from an intimate over-the-shoulder three-quarter angle along the moonlit dorm balcony, Kei leans close with deep peaceful trust as warm room light touches her face.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "balcony",
+      "night",
+      "city_lights",
+      "cuddling",
+      "peaceful_smile",
+      "moonlight",
+      "warm_window_light",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

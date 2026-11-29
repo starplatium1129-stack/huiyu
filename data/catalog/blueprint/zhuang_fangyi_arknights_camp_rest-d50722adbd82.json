@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_camp_rest",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 748,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_camp_rest",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "熟悉而踏实的照顾",
     "lighting": "餐桌上方暖色吊灯",
     "timeOfDay": "晚饭时",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter dinner-table view under the warm pendant lamp",
     "outfitId": "ivory_home_apron",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,10 @@
       "looking_at_viewer",
       "light_smile",
       "standing",
-      "upper_body"
+      "upper_body",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
     "promptTokens": [
       "soup",
@@ -44,15 +47,18 @@
       "looking up",
       "smile",
       "pendant lamp",
-      "steam"
+      "steam",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Zhuang Fangyi lowers the hot soup onto the placemat nearest the viewer with both hands and looks up smiling. The warm pendant lamp catches its steam, with a second dinner waiting farther along the table.",
+    "promptProse": "Framed from a homely slightly high three-quarter perspective beside the kitchen dining table at dusk, Zhuang Fangyi lowers a steaming soup bowl onto the front placemat with both hands and gazes up smiling under the warm glow of the pendant lamp.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She lowers the soup onto the placemat nearest the viewer."
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle beside the evening dinner table, Zhuang Fangyi gently sets a steaming bowl of hot soup onto the placemat nearest the viewer with both hands and looks up smiling. Overhead pendant lamplight illuminates the drifting steam and a second waiting place setting."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_cathedral_throne_bridal_veil",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1302,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "albedo_cathedral_throne_bridal_veil",
     "title": "雅儿贝德 · 纯白圣堂的魔后花嫁",
@@ -15,7 +15,7 @@
     "action": "身着纯白婚纱与蕾丝头纱，双手交扣在胸前，泪光盈盈展颜露出至高幸福微笑",
     "timeOfDay": "正午圣光",
     "lighting": "神圣彩窗投下的璀璨七彩天光",
-    "camera": "cowboy shot, slightly low angle, grand bridal perspective",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "mood": "神圣幸福",
     "sceneTags": [
       "church",
@@ -24,25 +24,26 @@
       "wedding_dress",
       "bridal_veil",
       "black_wings",
-      "curved_horns",
-      "teary_eyes",
-      "happy_tears",
-      "radiant_smile",
-      "vow"
+      "stained_glass",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
-    "promptProse": "She approaches the viewer waiting at the altar with hands clasped, her veil draped over her horns and her wings behind her. Stained-glass light colors the aisle beneath her train.",
+    "promptProse": "Captured from a grand slightly low three-quarter perspective along the rose-lined cathedral aisle, Albedo approaches the altar with hands clasped tightly beneath her white lace veil and spread black wings. Multicolored stained-glass light washes over her bridal train and joyful, glistening eyes.",
     "promptTokens": [
       "white roses",
       "cathedral",
       "walking",
-      "cowboy shot",
       "hands clasped",
       "bridal veil",
       "teary eyes",
       "smile",
       "altar",
       "stained glass",
-      "colored light"
+      "colored light",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +53,6 @@
       "romantic",
       "vow"
     ],
-    "animaCaption": "Her veil rests over her horns as she approaches the viewer at the altar."
+    "animaCaption": "Shot from a reverent slightly low three-quarter angle before a stained-glass cathedral altar, Albedo advances in her white bridal gown and lace veil draped over her curved horns, clasping her hands with happy tears and a radiant smile."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "viviana_leithanien_library_poetry_reading",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 683,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "端坐在复古花窗飘窗软垫上，膝上摊开羊皮纸诗集，轻抚书页，转头温柔微笑",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly low-angle three-quarter window-seat view framed by stained glass",
     "category": "书斋雅集",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "诗意静谧",
     "negativeTokens": [],
     "outfitId": "lethe_poet_gown",
-    "promptProse": "The open poetry book rests on her lap as she touches its page and smiles toward the offscreen companion, brass lamplight meeting moonlight from the stained-glass window.",
+    "promptProse": "Captured from a quiet slightly low three-quarter perspective beside the arched stained-glass window seat, Viviana touches an open page of poetry resting on her lap and smiles warmly toward her companion where golden lamplight meets silver moonlight.",
     "promptTokens": [
       "poetry book",
       "window seat",
@@ -30,7 +30,9 @@
       "hand on page",
       "smile",
       "lamplight",
-      "moonlight"
+      "moonlight",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,10 +45,12 @@
       "poetry_book",
       "velvet_dress",
       "antlers",
-      "gentle_smile"
+      "gentle_smile",
+      "three_quarter_view",
+      "low_angle"
     ],
     "timeOfDay": "夜晚月明",
     "title": "薇薇安娜 · 莱塔尼亚书斋的月下长诗",
-    "animaCaption": "The poetry book rests on her lap as she smiles toward the off-frame companion."
+    "animaCaption": "Framed from a serene slightly low three-quarter angle beside the stained-glass window seat of her Leithanien study, Viviana rests an open poetry book on her velvet-draped lap with one hand tracing the page. Warm brass lamplight blends with cool moonlight across her antlers and gentle smile."
   }
 }

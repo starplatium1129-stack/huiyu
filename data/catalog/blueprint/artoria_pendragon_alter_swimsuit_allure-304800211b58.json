@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_alter_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3278,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_pendragon_alter_swimsuit_allure",
     "characterId": "artoria_pendragon_alter",
@@ -26,7 +26,7 @@
     "location": "临海高耸的玄武岩悬崖顶端与孤立观景台",
     "timeOfDay": "黄昏暮色",
     "lighting": "冷艳凄绝的紫红晚霞与渐暗天光交汇，在苍白雪肌上投下分明的冷暖阴影轮廓",
-    "camera": "cowboy shot, dramatic low angle, sharp contrast and cool gothic mood",
+    "camera": "imperious dramatic low-angle three-quarter cliffside shot looking up past fluttering black lace wrap against deep violet sunset sky, cowboy shot",
     "mood": "孤傲霸道、冰冷威严与对垃圾食品的绝对执着",
     "description": "海风在百米悬崖边缘撕扯着黑色的蕾丝罩衫。阿尔托莉雅·Alter稳稳立在崖石之上，神情凛然地咬下冰勺里的深紫碎冰，金瞳在渐沉的暮色中闪烁着掠食者般的冷光。她斜睨向你，语气毫无转圜余地——「站到顺风处去，御主。这海风太吵，妨碍我品尝这杯甜度合格的冷饮。……另外，别以为一份甜点就能抵消今天行程的延误。第二杯呢？」",
     "sceneTags": [
@@ -37,7 +37,11 @@
       "dramatic_sky",
       "black_lace",
       "blonde_hair",
-      "yellow_eyes"
+      "yellow_eyes",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "looking_down"
     ],
     "promptTokens": [
       "1girl",
@@ -53,9 +57,14 @@
       "windblown wrap",
       "sharp gaze",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "looking down",
+      "cowboy shot"
     ],
-    "promptProse": "Artoria Pendragon Alter stands imperiously on a cliff edge at dusk in her gothic black strappy bikini, holding a gourmet ice parfait while staring down with piercing yellow eyes against a deep violet sky.",
-    "animaCaption": "Fierce coastal winds whip her black lace wrap around her pale frame as she judges the sunset from her clifftop throne."
+    "promptProse": "Shot from an imperious low-angle three-quarter perspective looking up at her clifftop perch at dusk, Artoria Pendragon Alter stands in her obsidian strappy bikini holding a gourmet ice parfait while glaring down with piercing yellow eyes under a dramatic purple sunset.",
+    "animaCaption": "Shot from an imperious low-angle three-quarter cliffside view against a bruised violet sunset, fierce coastal wind whips her black lace wrap around her gothic strappy bikini as she holds an ice parfait judging downward with cold golden eyes."
   }
 }

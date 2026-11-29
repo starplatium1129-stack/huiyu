@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_summer_festival",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 396,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "蹲在捞金鱼摊前",
-    "camera": "medium shot",
+    "camera": "medium shot, high-angle three-quarter view from above over the lantern-lit goldfish pool",
     "category": "现代日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "元气雀跃",
     "negativeTokens": [],
     "outfitId": "summer_yukata",
-    "promptProse": "Mikoto crouches over the pool with a fresh paper net poised above the red goldfish. Torn nets lie beside the rim under the warm festival lanterns.",
+    "promptProse": "Framed from a high three-quarter angle looking down at the wooden goldfish-scooping stall, Mikoto crouches intently in her yukata hovering a crisp new paper scoop over swirling red goldfish while torn nets sit beside the rim in warm lantern glow.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -31,7 +31,10 @@
       "holding paper scoop",
       "torn paper",
       "lantern light",
-      "medium shot"
+      "medium shot",
+      "high angle",
+      "from above",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,10 +43,13 @@
       "lantern",
       "night",
       "outdoors",
-      "festival_stall"
+      "festival_stall",
+      "high_angle",
+      "from_above",
+      "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
     "title": "御坂美琴 · 夏日祭摊位",
-    "animaCaption": "A fresh paper net hovers above the red goldfish, with torn nets lying beside the pool rim."
+    "animaCaption": "Viewed from a warm high three-quarter angle looking down over the festival stall pool, Mikoto crouches in her summer yukata holding a fresh paper scoop poised above darting red goldfish. Several torn paper nets rest along the wet wooden rim beneath glowing festival lanterns."
   }
 }

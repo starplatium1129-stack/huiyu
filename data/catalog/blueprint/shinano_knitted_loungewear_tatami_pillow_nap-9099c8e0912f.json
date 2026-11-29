@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_knitted_loungewear_tatami_pillow_nap",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2708,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "shinano_knitted_loungewear_tatami_pillow_nap",
     "characterId": "shinano",
@@ -17,18 +17,18 @@
     "location": "traditional Japanese tatami room in warm sunlit afternoon",
     "timeOfDay": "afternoon",
     "lighting": "warm dappled afternoon sunbeams streaming through paper shoji screens",
-    "camera": "medium_shot",
+    "camera": "medium shot, slightly high-angle three-quarter view over the sunlit afternoon tatami",
     "mood": "宁静与神圣",
-    "promptProse": "Reclining on a sunny tatami mat cushioned by her own nine fluffy white fox tails, Shinano wears an off-shoulder grey knit top. She hugs a soft pillow with sleepy, golden eyes full of tranquil morning affection.",
+    "promptProse": "Captured from a tranquil slightly high three-quarter perspective overlooking a sunlit tatami room in the afternoon, Shinano reclines amidst a plush cushion of her nine white fox tails in a slipping off-shoulder grey knit sweater, hugging a pillow with drowsy, affectionate eyes.",
     "promptTokens": [
       "1girl",
       "solo",
-      "fox_ears",
-      "multiple_tails",
-      "nine_tails",
+      "fox ears",
+      "multiple tails",
+      "nine tails",
       "sweater",
-      "off-shoulder_sweater",
-      "bare_shoulders",
+      "off-shoulder sweater",
+      "bare shoulders",
       "collarbone",
       "reclining",
       "tatami",
@@ -36,16 +36,28 @@
       "sunlight",
       "afternoon",
       "blush",
-      "gentle_smile",
-      "looking_at_viewer",
-      "medium_shot"
+      "gentle smile",
+      "looking at viewer",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shinano reclining on tatami cushioned by her nine fox tails in an off-shoulder knit top.",
+    "animaCaption": "Framed from a warm slightly high three-quarter angle across the sunlit afternoon tatami, Shinano reclines in an off-shoulder grey knit sweater cushioned by her nine fluffy white fox tails. Hugging a soft pillow with a faint blush, she offers a sleepy, gentle smile.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "sceneTags": [
+      "tatami",
+      "pillow",
+      "off_shoulder_sweater",
+      "nine_tails",
+      "afternoon",
+      "sunlight",
+      "high_angle",
+      "three_quarter_view"
+    ]
   }
 }

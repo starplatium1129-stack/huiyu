@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_classroom_sunset",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1011,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "侧坐在课桌旁单手托腮，凝视窗外夕阳",
-    "camera": "cowboy shot, eye level",
+    "camera": "quiet three-quarter side profile classroom angle along glowing sunset desks and billowing white curtains, cowboy shot",
     "category": "校园日常",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "宁静深邃",
     "negativeTokens": [],
     "outfitId": "tokyo3_school_uniform",
-    "promptProse": "She sits quietly at the window with her cheek in one hand, gazing at the layered defense plates of Tokyo-3 beyond the glass. Sunset reaches the desktop and leaves long shadows across the empty classroom.",
+    "promptProse": "Framed from a quiet three-quarter side profile along the sunlit classroom desks, Rei sits by the window resting her cheek in one hand gazing out at Tokyo-3’s defense plates as long golden sunset shadows stretch across the room.",
     "promptTokens": [
       "classroom",
       "cheek in hand",
@@ -31,7 +31,11 @@
       "sitting at desk",
       "looking away",
       "long shadows",
-      "empty classroom"
+      "empty classroom",
+      "from side",
+      "side profile",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,10 +47,14 @@
       "golden_hour",
       "tokyo-3",
       "curtains",
-      "floating_dust_particles"
+      "floating_dust_particles",
+      "from_side",
+      "side_profile",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "黄昏",
     "title": "绫波丽 · 黄昏窗边的沉思",
-    "animaCaption": "Her gaze rests on Tokyo-3's defense plates beyond the window."
+    "animaCaption": "Framed from a quiet three-quarter side profile across the empty amber classroom, Rei rests her cheek in one hand gazing past fluttering curtains toward Tokyo-3’s distant defense plates."
   }
 }

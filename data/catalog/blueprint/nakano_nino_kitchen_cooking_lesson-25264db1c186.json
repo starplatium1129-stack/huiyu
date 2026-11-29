@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_kitchen_cooking_lesson",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1857,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_kitchen_cooking_lesson",
     "characterId": "nakano_nino",
@@ -17,7 +17,7 @@
     "timeOfDay": "早晨",
     "mood": "温馨傲娇",
     "lighting": "厨房清晨通透明澈的柔和日光",
-    "camera": "medium shot, eye level",
+    "camera": "candid three-quarter side kitchen-counter angle capturing wooden chopsticks placing tamagoyaki into bento box and tsundere sidelong pout, medium shot",
     "promptTokens": [
       "kitchen",
       "cooking",
@@ -31,7 +31,11 @@
       "medium shot",
       "rolled sleeves",
       "looking aside",
-      "pout"
+      "pout",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "kitchen",
@@ -41,14 +45,18 @@
       "cooking",
       "tsundere",
       "blushing",
-      "morning_sun"
+      "morning_sun",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "With her sweater sleeves rolled to her elbows at the kitchen counter, she places a piece of golden rolled omelet into a bento box using wooden chopsticks, glancing aside with a slight tsundere pout in the morning sunlight.",
+    "promptProse": "Caught from a candid slightly high three-quarter side perspective at the sunlit morning kitchen counter, Nino places golden rolled omelet into a bento box with wooden chopsticks and glances aside with a charming tsundere blush.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She places the rolled omelet into the bento with wooden chopsticks."
+    "animaCaption": "Caught from a candid slightly high three-quarter side angle beside the morning kitchen counter, she rolls up her sleeves placing golden tamagoyaki into the bento box with chopsticks while glancing aside in a slight tsundere pout."
   }
 }

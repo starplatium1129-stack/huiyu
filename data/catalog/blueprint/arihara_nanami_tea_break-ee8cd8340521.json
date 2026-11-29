@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_tea_break",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2449,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_tea_break",
     "characterId": "arihara_nanami",
@@ -16,27 +16,41 @@
     "action": "她坐在桌边等水凉一点，手边的抹布已经叠得方方正正",
     "timeOfDay": "evening",
     "lighting": "warm lamplight",
-    "camera": "medium shot",
+    "camera": "serene slightly high three-quarter dining-table angle past steaming teacup and neatly folded cloth, medium shot",
     "mood": "休息",
-    "promptProse": "After finishing the housework, Nanami sits calmly at a tidy, polished wooden dining table with a steaming cup of tea. A softly folded, clean cloth rests neatly beside her hand, while the gentle warmth of an overhead pendant lamp casts soft shadows, highlighting the serene, organized kitchen area in the blurred background.",
+    "promptProse": "Seen from a calm slightly elevated three-quarter perspective across the polished wooden dining table after chores, Nanami pauses peacefully beside a steaming teacup and squarely folded cloth while a warm pendant lamp softens the tidy evening kitchen behind her.",
     "promptTokens": [
-      "dining table",
-      "polished wooden surface",
-      "steaming teacup",
-      "sitting",
-      "neatly folded cloth",
-      "warm overhead pendant light",
-      "organized kitchen background",
-      "serene expression",
+      "polished wooden dining table",
+      "sitting peacefully",
+      "steaming teacup in foreground",
+      "neatly folded clean cloth",
+      "warm hanging pendant lamp",
+      "blurred organized kitchen behind",
+      "serene rested expression",
       "evening atmosphere",
-      "medium shot"
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Seated peacefully at the polished wooden dining table after finishing chores, she pauses beside a steaming teacup with a squarely folded cloth resting near her hand. Warm overhead pendant light softens the tidy evening kitchen.",
+    "animaCaption": "Seen from a calm slightly elevated three-quarter angle across the polished dining table, she rests beside a steaming teacup and folded cloth under soft evening pendant light.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dining_table",
+      "steaming_teacup",
+      "folded_cloth",
+      "pendant_light",
+      "tidy_kitchen",
+      "serene_smile",
+      "evening",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

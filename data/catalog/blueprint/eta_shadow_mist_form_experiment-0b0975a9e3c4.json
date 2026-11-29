@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_mist_form_experiment",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2819,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "eta_shadow_mist_form_experiment",
     "characterId": "eta_shadow",
@@ -17,9 +17,9 @@
     "action": "难得睁大了眼睛，俯身观察，并飞快记下雾化实验的参数",
     "timeOfDay": "night",
     "lighting": "雾化法阵的幽紫光芒",
-    "camera": "medium_shot",
+    "camera": "medium shot, side three-quarter angle, slightly low angle through the glowing mist vessel",
     "mood": "欣喜雀跃",
-    "promptProse": "Alone in the laboratory, Eta watches mist gather inside a glass vessel above a glowing circle, writing the readings in her notebook.",
+    "promptProse": "Viewed from a slightly low side three-quarter angle past the bubbling glass apparatus, Eta leans closer to observe swirling purple mist condensing above a luminous magic circle, calmly logging readings in her notebook while crystal light illuminates her lab coat.",
     "promptTokens": [
       "laboratory",
       "glass vessel",
@@ -28,14 +28,29 @@
       "monitoring crystals",
       "notebook",
       "writing",
-      "purple light"
+      "purple light",
+      "medium shot",
+      "three-quarter view",
+      "slightly low angle",
+      "side angle"
     ],
     "negativeTokens": [],
-    "animaCaption": "Eta leans closer to record the mist changing inside the vessel.",
+    "animaCaption": "Shot from a slightly low side three-quarter angle beside the glowing glass vessel, Eta leans forward jotting readings into her notebook as violet mist coils above a runic circle. Monitoring crystals cast cool purple light across her focused, sleepy face.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "sceneTags": [
+      "laboratory",
+      "glass_vessel",
+      "swirling_mist",
+      "magic_circle",
+      "purple_light",
+      "writing",
+      "notebook",
+      "three_quarter_view",
+      "low_angle"
+    ]
   }
 }

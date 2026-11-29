@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_swimsuit_allure",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3418,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-05T16:44:36.366Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "faln_touden_swimsuit_allure",
     "characterId": "faln_touden",
@@ -14,7 +14,7 @@
     "location": "海蚀崖壁下背风的卵石滩与野炊营地",
     "timeOfDay": "黄昏",
     "lighting": "金红色的落日余晖与篝火跳跃的橙黄色火光在肌肤上融汇，带来无比踏实温暖的烟火气",
-    "camera": "medium shot, eye level, cozy culinary campfire atmosphere, natural warmth",
+    "camera": "slightly low angle, three-quarter view, medium shot",
     "mood": "温润敦厚、满足踏实与充满治愈力的烟火温情",
     "adult": true,
     "sampleRating": "R15",
@@ -30,17 +30,18 @@
       "campfire_cooking",
       "iron_pot",
       "tasting_soup",
-      "wooden_spoon",
       "pebble_beach",
       "bonfire_glow",
       "sunset_sky",
-      "wholesome_smile"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
       "1girl",
       "solo",
-      "faln touden",
-      "long blonde hair",
+      "short blonde hair",
+      "yellow eyes",
       "gold monokini",
       "tied apron",
       "tasting soup from wooden spoon",
@@ -48,12 +49,15 @@
       "warm firelight",
       "sunset glow",
       "cozy joyful expression",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
       "depth of field",
       "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Faln Touden tastes a steaming spoonful of fresh coastal seafood stew cooked over a beach bonfire, dressed in her golden retro swimsuit and linen apron with a blissfully wholesome smile.",
-    "animaCaption": "Campfire embers dance into the golden dusk as she happily stirs a fragrant bubbling pot of coastal soup.",
+    "promptProse": "Captured from a warm slightly low three-quarter angle beside a crackling coastal bonfire against a golden dusk sky, Falin Touden leans happily near a bubbling iron pot in her gold retro monokini and tied linen apron. Campfire embers rise around her as she tastes a steaming wooden spoonful of seafood stew with a blissfully wholesome smile.",
+    "animaCaption": "Framed from a cozy slightly low three-quarter angle beside a pebble-beach bonfire at sunset, Falin tastes a steaming spoonful of coastal seafood stew from an iron pot in her golden retro swimsuit and linen apron with a joyful smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

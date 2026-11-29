@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_snowfield_cabin_bed_intimacy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1937,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "talulah_r18_snowfield_cabin_bed_intimacy",
     "characterId": "talulah_arknights",
@@ -16,7 +16,7 @@
     "mood": "极致依赖",
     "lighting": "床头一盏微弱煤油灯的温暖黄光与窗外冷蓝暴风雪",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot",
+    "camera": "intimate slightly high three-quarter bedside close angle in warm kerosene lamplight over tangled cabin quilt and frosty window, cowboy shot",
     "outfitId": "nsfw_nude",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,11 @@
       "dragon_horns",
       "dragon_tail",
       "close_embrace",
-      "kerosene_lamp"
+      "kerosene_lamp",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "cabin bedroom",
@@ -48,10 +52,14 @@
       "parted lips",
       "cowboy shot",
       "warm kerosene lamp glow",
-      "frosty window background"
+      "frosty window background",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Lying tangled in the heavy quilt of the cabin bed, her flushed skin radiates heat against the icy night outside. The soft amber glow of the kerosene lamp illuminates her draconic horns as she presses close with an expression of profound, quiet devotion.",
-    "animaCaption": "She lies in the cabin bed against the viewer, her dragon horns resting gently in warm lamplight.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective over the wooden cabin bed on a snowy night, nude Talulah lies close amid disheveled blankets with glistening flushed skin and parted lips as amber kerosene lamplight traces her dragon horns against the frosty window.",
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle beside the lamplit wooden cabin bed, nude Talulah lies tangled in heavy sheets with glistening flushed skin, resting her dragon horns gently against your cheek in warm kerosene light.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,

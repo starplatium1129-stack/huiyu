@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_tsukihime_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3307,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "ciel_tsukihime_swimsuit_allure",
     "characterId": "ciel_tsukihime",
@@ -26,7 +26,7 @@
     "location": "临海漫步道旁的复古木质冷饮沙滩吧台",
     "timeOfDay": "正午",
     "lighting": "浓烈的夏日顶光被红白相间的帆布遮阳棚过滤成温馨柔光，反衬出黑发与白皙颈线",
-    "camera": "medium shot, eye level, warm and humorous seaside slice-of-life",
+    "camera": "medium shot, angled three-quarter beach-table view, slightly low angle",
     "mood": "温和亲切、邻家学姐般的自若与对咖喱的执拗痴迷",
     "description": "海滨大道的沙滩木桌前弥漫着令人食指大动的辛香料气息。希耶尔学姐轻轻推了推红框眼镜，双手捧着特大号的夏日辣味咖喱热狗，嘴角沾着一点酱汁也不以为意。她笑着把热狗往前递了递——「就算是夏天的海边，也绝不能错过热腾腾的咖喱呢。这家摊位的秘制香料加了烘烤过的海苔碎，风味非凡！来，志贵……啊不，要不要先咬一大口试试看？」",
     "sceneTags": [
@@ -37,7 +37,9 @@
       "short_blue_hair",
       "blue_eyes",
       "parasol_shade",
-      "friendly_smile"
+      "friendly_smile",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "1girl",
@@ -51,9 +53,12 @@
       "cheerful smile",
       "noon light",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "medium shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
-    "promptProse": "Ciel smiles warmly behind her red-rimmed glasses at a seaside cafe table in her sleek black liturgical monokini, eagerly offering a bite of a curry hotdog under a bright beach umbrella.",
-    "animaCaption": "Gentle midday breezes carry the scent of spices and sea salt as the cheerful senpai enjoys her beachside snack."
+    "promptProse": "Seen from a slightly low angled three-quarter perspective across the seaside snack bar table under a striped parasol, Ciel beams behind her glasses in a sleek black liturgical monokini, happily holding up a generous curry-sauced hotdog in crisp midday coastal light.",
+    "animaCaption": "Captured from a slightly low angled three-quarter perspective beneath a striped beach parasol, Ciel sits at the seaside snack bar in her sleek black monokini and red-rimmed glasses holding a curry-topped hotdog. Noon sea breeze and bright sunlight frame her cheerful, eager smile."
   }
 }

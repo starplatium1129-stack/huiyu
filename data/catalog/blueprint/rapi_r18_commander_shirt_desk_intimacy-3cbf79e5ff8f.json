@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_commander_shirt_desk_intimacy",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1917,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "rapi_r18_commander_shirt_desk_intimacy",
     "characterId": "rapi_nikke",
@@ -16,7 +16,7 @@
     "mood": "深情忠诚",
     "lighting": "桌角绿色复古银行台灯散发的温暖暖绿光芒",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter desk view under the green banker's lamp",
     "outfitId": "commander_private_office_shirt",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,9 @@
       "cleavage",
       "collarbone",
       "scarlet_eyes",
-      "blush"
+      "blush",
+      "three_quarter_view",
+      "low_angle"
     ],
     "promptTokens": [
       "commander office",
@@ -46,10 +48,12 @@
       "warm blush on cheeks",
       "parted lips",
       "cowboy shot",
-      "green banker desk lamp"
+      "green banker desk lamp",
+      "three-quarter view",
+      "slightly low angle"
     ],
-    "promptProse": "Perched along the dark mahogany desk in the quiet command office, she wears an unbuttoned white uniform shirt. The green banker's lamp casts gentle warmth across her porcelain throat as her usually stoic gaze softens with quiet devotion.",
-    "animaCaption": "She sits on the command desk in an oversized white shirt, looking at the viewer with warm devotion.",
+    "promptProse": "Captured from a quiet slightly low three-quarter perspective beside the mahogany desk in the command office, Rapi sits on the edge in an unbuttoned white dress shirt with bare thighs and shoulders warmed by the green banker's lamp, meeting the viewer with flushed, unguarded devotion.",
+    "animaCaption": "Viewed from an intimate slightly low three-quarter angle beside the dark mahogany command desk, Rapi perches on the tabletop in an unbuttoned oversized white uniform shirt exposing her bare shoulders, collarbone, and bare thighs. Warm green banker-lamp light softens her parted lips and devoted scarlet gaze.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_sfw_pool_volleyball_warmup",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3526,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "sparkle_hsr_sfw_pool_volleyball_warmup",
     "characterId": "sparkle_hsr",
@@ -16,7 +16,7 @@
     "action": "用双手把彩色球往球网另一侧轻托",
     "timeOfDay": "上午",
     "lighting": "开阔日光映出水面波纹和泳道浮线",
-    "camera": "远一点的平视全身运动视角，为球的轨迹留空间",
+    "camera": "slightly low angle, three-quarter wide full body",
     "mood": "跃跃欲试",
     "sceneTags": [
       "bikini",
@@ -28,11 +28,11 @@
       "pool",
       "water",
       "sunlight",
-      "outdoors",
+      "slightly_low_angle",
       "full_body"
     ],
-    "promptProse": "Sparkle stands in the shallow end of an outdoor pool and tips a bright beach ball up with both hands. Sunlight scatters on the water near the floating court line. Her red and black ruffled bikini is opaque, its little gold charms and ribbon ends moving as she follows the ball; a fox mask is clipped to one side of her hair.",
-    "animaCaption": "She looks up and tracks the ball after it leaves her fingertips, standing steady in the water.",
+    "promptProse": "Framed from an open slightly low three-quarter full-body angle in the shallow end of a sunlit outdoor pool, Sparkle taps a colorful beach ball upward with both fingertips and looks up to follow its flight. Sparkling water ripples around her legs while the gold charms and ribbons of her red-and-black ruffled bikini sway in motion.",
+    "animaCaption": "Shot from an energetic slightly low three-quarter full-body angle across a sunlit outdoor pool, Sparkle stands steady in shallow water in her red-and-black ruffled bikini and side fox mask, tipping a bright beach ball skyward and tracking its arc.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -40,12 +40,14 @@
       "frills",
       "fox mask",
       "standing",
-      "ball",
+      "beach ball",
       "looking up",
       "pool",
       "water",
       "sunlight",
       "outdoors",
+      "slightly low angle",
+      "three-quarter view",
       "full body"
     ],
     "negativeTokens": [],

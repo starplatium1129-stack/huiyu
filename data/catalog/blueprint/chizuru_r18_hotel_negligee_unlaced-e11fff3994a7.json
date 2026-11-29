@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_hotel_negligee_unlaced",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1883,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_r18_hotel_negligee_unlaced",
     "characterId": "mizuhara_chizuru",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "迷离释怀",
     "lighting": "障子纸门透过的温润昏黄和室纸灯",
-    "camera": "cowboy shot, from above, intimate framing",
+    "camera": "cowboy shot, high angle from above, three-quarter intimate framing",
     "promptTokens": [
       "adult",
       "nude",
@@ -36,7 +36,10 @@
       "cowboy shot",
       "sitting",
       "lantern light",
-      "hand on thigh"
+      "hand on thigh",
+      "from above",
+      "high angle",
+      "three-quarter view"
     ],
     "sceneTags": [
       "japanese_room",
@@ -47,15 +50,18 @@
       "spread_legs",
       "fingering",
       "heavy_blush",
-      "night"
+      "night",
+      "from_above",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Sitting on woven tatami mats with silky garments tossed aside, her long legs spread wide as her trembling hand caresses her flushed inner thighs under warm lantern light.",
+    "promptProse": "Seen from an elevated high angle looking down across the woven tatami mats of the hot-spring inn room, Chizuru sits completely nude with silky garments cast aside, her long legs parted wide as her trembling fingers touch herself between flushed inner thighs beneath warm lantern glow.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Her hand rests against her inner thigh on the tatami.",
+    "animaCaption": "Viewed from a high angle looking down onto the woven tatami mats under warm lantern light, Chizuru sits completely nude with bare breasts and pink nipples, spreading her slender legs wide. Deeply blushed, she caresses her inner thighs and sex with a trembling hand.",
     "nsfwTokens": [
       "pussy"
     ]

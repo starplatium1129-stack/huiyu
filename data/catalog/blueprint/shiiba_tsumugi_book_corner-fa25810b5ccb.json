@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_book_corner",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2418,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_book_corner",
     "characterId": "shiiba_tsumugi",
@@ -16,24 +16,42 @@
     "action": "紬把纸摊在膝上，给已经找到的东西画了个圈",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "medium shot",
+    "camera": "cozy slightly high three-quarter armchair angle peering down over open book and penciled shopping slip, medium shot",
     "mood": "放松",
-    "promptProse": "Seated in an armchair, Tsumugi reads a shopping list that slipped from her book and marks an item on it.",
+    "promptProse": "Seen from a cozy slightly elevated three-quarter perspective beside the sunlit armchair, Tsumugi sits comfortably with an open book on her lap, circling an item on a slipped shopping list with her pencil in gentle window daylight.",
     "promptTokens": [
-      "armchair",
-      "sitting",
-      "book",
-      "paper",
-      "pencil",
-      "window light",
-      "medium shot"
+      "cozy sunlit reading corner",
+      "plush armchair",
+      "sitting tucked comfortably",
+      "open book on lap",
+      "circling item on paper shopping list with pencil",
+      "quiet concentrated smile",
+      "warm afternoon window light",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking down",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Tucked comfortably into an armchair with an open book in her lap, she circles an item on a slipped shopping list with her pencil in quiet concentration. Gentle daylight from the nearby window warms the pages.",
+    "animaCaption": "Seen from a cozy slightly elevated three-quarter angle beside the sunlit armchair, she curls up with an open book in her lap circling an item on a slipped shopping list in pencil.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "armchair",
+      "open_book",
+      "shopping_list",
+      "holding_pencil",
+      "window_light",
+      "cozy_corner",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_down"
+    ]
   }
 }

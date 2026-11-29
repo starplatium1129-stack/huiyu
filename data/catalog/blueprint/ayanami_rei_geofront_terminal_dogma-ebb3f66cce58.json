@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_geofront_terminal_dogma",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1015,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "伫立于高空平台边缘俯瞰下方红色海洋",
-    "camera": "wide shot, Rei in the foreground at the platform rail and the distant cruciform figure across the lake",
+    "camera": "monumental wide back-view shot from behind Rei on foreground steel catwalk looking across red LCL lake toward colossal crucified Lilith",
     "category": "科幻机甲",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "庄严宏大",
     "negativeTokens": [],
     "outfitId": "plugsuit_white",
-    "promptProse": "Across a vast red lake, the colossal body of Lilith hangs from the distant white cross. Its outstretched wrists are fastened to the ends of the crossbeam. Its smooth chalk-white body dwarfs the cavern pillars and a dark seven-eyed mask covers its face. On the foreground steel platform stands Rei, the only pilot, her short blue hair and plain fitted white plugsuit visible from behind as she looks toward the cross.",
+    "promptProse": "Framed in a monumental wide back-view shot from behind short blue-haired Rei standing in her plain white plugsuit on the foreground steel platform, she faces across the vast crimson LCL lake where the colossal chalk-white body of Lilith hangs masked and pinned to a towering white cross beneath piercing overhead spotlights.",
     "promptTokens": [
       "1girl",
       "white plugsuit",
@@ -33,7 +33,11 @@
       "water reflections",
       "divine atmosphere",
       "volumetric lighting",
-      "lilith (evangelion)"
+      "lilith (evangelion)",
+      "from behind",
+      "wide shot",
+      "over-the-shoulder scale",
+      "depth of field"
     ],
     "recommendedSize": "1216x832",
     "sceneTags": [
@@ -44,12 +48,17 @@
       "giant_cross",
       "catwalk",
       "holy_atmosphere",
-      "sacred_light"
+      "sacred_light",
+      "from_behind",
+      "wide_shot",
+      "overhead_spotlights",
+      "horizontal_composition",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "绫波丽 · 最终教条的神圣肃穆",
     "compositionIntent": "group",
-    "animaCaption": "Across a vast red lake, the colossal body of Lilith hangs from the distant white cross. Its outstretched wrists are fastened to the ends of the crossbeam. Its smooth chalk-white body dwarfs the cavern pillars and a dark seven-eyed mask covers its face. On the foreground steel platform stands Rei, the only pilot, her short blue hair and plain fitted white plugsuit visible from behind as she looks toward the cross.",
+    "animaCaption": "Framed in a monumental wide shot from behind Rei standing alone in her white plugsuit at the foreground steel catwalk, she gazes across the vast red lake toward the colossal chalk-white body of Lilith crucified on a massive cross under piercing spotlights. Outstretched wrists pinned to the crossbeam and a dark seven-eyed mask dwarf the cavern pillars in sacred stillness.",
     "characterTokens": [
       "lilith (evangelion)"
     ]

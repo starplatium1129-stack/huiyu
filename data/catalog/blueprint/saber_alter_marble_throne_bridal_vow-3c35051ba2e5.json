@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_marble_throne_bridal_vow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 226,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_marble_throne_bridal_vow",
     "title": "黑呆 · 纯白圣座的暴君新娘誓约",
@@ -15,7 +15,7 @@
     "action": "身着露肩纯白哥特婚纱手捧红黑玫瑰，眼神霸道而热泪盈眶，宣布主权契约",
     "timeOfDay": "正午圣光",
     "lighting": "高耸穹顶投射下来的耀眼纯净白色天光",
-    "camera": "full body",
+    "camera": "majestic low-angle three-quarter full-body throne-hall shot looking up past white bridal train and crimson roses beneath high window rays",
     "mood": "霸道神圣",
     "sceneTags": [
       "marble_throne",
@@ -26,9 +26,13 @@
       "proud_smile",
       "golden_eyes",
       "daylight",
-      "full_body"
+      "full_body",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "She holds crimson roses before the marble throne, meeting the viewer with a proud, tearful smile as high-window daylight catches the long veil.",
+    "promptProse": "Captured from a majestic low-angle three-quarter full-body perspective ascending toward the marble throne, Saber Alter stands in her white bridal gown and long lace veil holding crimson roses with a proud, tear-bright smile.",
     "promptTokens": [
       "bouquet",
       "red rose",
@@ -38,7 +42,11 @@
       "both hands",
       "proud smile",
       "tears",
-      "daylight"
+      "daylight",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +56,6 @@
       "vow",
       "tyrant"
     ],
-    "animaCaption": "She meets the viewer with a proud, tearful smile before the marble throne."
+    "animaCaption": "Captured from a majestic low-angle three-quarter full-body view before the marble throne, she holds a bouquet of crimson roses in both hands meeting you with a proud, glistening tearful smile beneath high daylight."
   }
 }

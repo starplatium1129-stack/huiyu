@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_laundromat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 142,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "artoria_laundromat",
     "title": "阿尔托莉雅 · 午后洗衣房的整齐衣角",
@@ -15,7 +15,7 @@
     "action": "坐在矮凳上，双手捏住白毛巾两角，在台面上对折并对齐边缘。",
     "timeOfDay": "afternoon",
     "lighting": "diffused daylight through front windows",
-    "camera": "medium shot, eye level, seated environmental portrait",
+    "camera": "quiet slightly high three-quarter side angle across laundromat folding counter showing aligned towel corners and humming washers behind, medium shot",
     "mood": "认真新奇",
     "sceneTags": [
       "laundromat",
@@ -29,9 +29,13 @@
       "sitting_on_stool",
       "looking_down",
       "concentrating",
-      "daylight"
+      "daylight",
+      "from_side",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Seated on the low stool, she holds the towel corners in both hands and aligns the folded edges on the counter. Afternoon light crosses the fabric, with the wicker basket beside her and washing machines behind.",
+    "promptProse": "Viewed from a quiet slightly high three-quarter side perspective beside the laundromat folding counter, Artoria sits on a low stool neatly aligning white towel edges in afternoon daylight with her wicker basket nearby and washers behind.",
     "promptTokens": [
       "laundromat",
       "holding towel",
@@ -44,7 +48,11 @@
       "both hands",
       "looking down",
       "washing machine",
-      "daylight"
+      "daylight",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +60,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She aligns the towel's folded edges on the counter."
+    "animaCaption": "Viewed from a quiet slightly high three-quarter side angle beside the sunlit laundromat folding table, she sits on a low stool aligning white towel corners carefully with washing machines receding behind."
   }
 }

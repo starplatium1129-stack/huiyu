@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_r18_dorm_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 622,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "action": "坐在床上，一手将封好的信封贴在胸前。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "intimate medium shot, slightly high-angle three-quarter bedside view in warm lamplight",
     "category": "成人",
     "characterId": "quillpen_arknights",
     "description": "深夜寝室里，拉菲艾拉坐在铺有未拆信件的床上，敞开的衬衫搭着宽松短裤。她将一只封好的信封贴在胸前，床头灯照亮纸角。",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_shirt_lounge_shorts",
-    "promptProse": "La Pluma holds a sealed envelope against her chest while her free hand moves between her thighs amid unopened letters on the bed. The warm bedside lamp lights the envelope corner against dim bedroom shadows.",
+    "promptProse": "Framed from a secluded slightly high three-quarter perspective beside her dim dormitory bed, adult La Pluma sits among unopened letters in white shorts and a wide-open blouse, holding a sealed envelope against her bare chest while touching herself softly between her thighs under warm lamplight.",
     "promptTokens": [
       "adult",
       "white blouse",
@@ -37,7 +37,9 @@
       "lamp",
       "unopened letters",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -48,10 +50,12 @@
       "sheets",
       "pillow",
       "night",
-      "lamp"
+      "lamp",
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "深夜",
     "title": "羽毛笔 · 深夜寝室",
-    "animaCaption": "The sealed envelope rests against her chest amid unopened letters on the bed."
+    "animaCaption": "Viewed from a hushed slightly high three-quarter bedside angle amid scattered unopened letters on her dark dorm bed, adult La Pluma sits topless in white lounge shorts with her white blouse parted wide, pressing a sealed envelope against her bare chest while her free hand masturbates between her thighs. Warm bedside lamplight illuminates her flushed, quiet yearning."
   }
 }

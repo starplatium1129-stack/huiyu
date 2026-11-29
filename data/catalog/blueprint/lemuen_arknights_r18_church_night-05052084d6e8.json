@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_church_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 562,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "坐在轮椅上，衣衫半褪露出香肩，在烛光中沉静凝望",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "slightly low angle, three-quarter intimate medium shot",
     "category": "成人",
     "characterId": "lemuen_arknights",
     "description": "深夜寂静的私人祈祷室内烛光摇曳，蕾缪安坐在轮椅上，外套从肩头悄然滑落，裙摆收在腿边，露出白皙圆润的香肩与精致的锁骨。她眼中水波流转，神情虔诚又带着无尽的深情——「即便双腿无法给予你回应……我也渴望用我的双手与全部温度，将你紧紧拥入怀中。」",
@@ -23,31 +23,42 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "chapel_jacket_skirt",
-    "promptProse": "Lemuen sits in her wheelchair, jacket slipped from her shoulders and skirt gathered beside her legs. As she looks toward the viewer, candles light her face and the chair arms against the dark chapel recess.",
+    "promptProse": "Captured from an intimate slightly low three-quarter angle in the shadowed Laterano sanctuary at night, Lemuen rests in her wheelchair with her charcoal jacket slipped down from her ivory silk blouse and her navy pleated skirt gathered near her black-stockinged thighs. Flickering candlelight and cool stained-glass moonlight illuminate her serene, inviting gaze.",
     "promptTokens": [
-      "wheelchair beside bed",
-      "white dress",
+      "1girl",
+      "solo",
+      "wheelchair",
+      "slipped charcoal jacket",
+      "ivory silk blouse",
+      "gathered pleated skirt",
+      "black pantyhose",
       "halo",
-      "angel wings",
+      "translucent light wings",
       "church interior",
       "candelabra",
       "warm candlelight",
       "stained glass moonlight",
       "peaceful intimate smile",
-      "soft glow",
-      "volumetric lighting"
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "church",
-      "candle",
+      "candlelight",
       "night",
       "wheelchair",
-      "halo"
+      "halo",
+      "slipped_jacket",
+      "moonlight",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "timeOfDay": "深夜",
     "title": "蕾缪安 · 教堂夜祷",
-    "animaCaption": "Warm flickering candles and cool silver moonbeams surround Lemuen with gentle, ethereal grace inside the sanctuary."
+    "animaCaption": "Framed from a hushed slightly low three-quarter angle inside a candlelit midnight chapel, Lemuen sits in her wheelchair with her charcoal chapel jacket slipped off her shoulders and pleated skirt gathered beside her stockinged legs, smiling softly where flickering candelabra meet cool moonlight."
   }
 }

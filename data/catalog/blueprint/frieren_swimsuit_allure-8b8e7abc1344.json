@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3209,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_swimsuit_allure",
     "characterId": "frieren",
@@ -14,7 +14,7 @@
     "location": "千万年浪潮冲刷形成的高大天然海蚀拱门下",
     "timeOfDay": "午后",
     "lighting": "穿透海蚀石拱的斜阳形成一道纯净的光路，照亮空中细微的盐雾微粒与古老精灵白发",
-    "camera": "medium shot, eye level, peaceful and timeless cinematic framing, natural coastal beauty",
+    "camera": "low wide-angle three-quarter shot framing soaring sea arch overhead, depth of field",
     "mood": "悠远安详、淡泊从容与千百年漫长岁月沉淀的怀念",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "white_twintails",
       "elf_ears",
       "calm_sea",
-      "timeless"
+      "timeless",
+      "from_below",
+      "low_angle",
+      "wide_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "1girl",
@@ -48,11 +52,15 @@
       "afternoon sea arch",
       "peaceful serene gaze",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "wide angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Frieren sits cross-legged upon a wave-sculpted rock beneath a soaring natural sea arch in her minimalist ivory one-piece and linen shawl, quietly admiring a small seashell in the afternoon sea breeze.",
-    "animaCaption": "Centuries of tides whisper beneath the grand sea arch as the ancient elf contemplates a fragile shell.",
+    "promptProse": "Photographed from a low wide-angle three-quarter perspective that frames the soaring natural sea arch above her, Frieren sits cross-legged upon a wave-sculpted rock in her ivory one-piece and linen shawl, quietly admiring a seashell in the sea breeze.",
+    "animaCaption": "Photographed from a low wide-angle perspective framing the towering sea arch overhead, the ancient elf sits on the coastal rock contemplating a fragile shell.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

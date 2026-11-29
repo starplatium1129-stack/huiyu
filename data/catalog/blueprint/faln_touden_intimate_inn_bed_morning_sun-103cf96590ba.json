@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_inn_bed_morning_sun",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2046,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "inn_soft_nightgown",
@@ -17,31 +17,43 @@
     "action": "刚从睡梦中醒来，侧卧在被褥中揉揉眼睛，蓬松金发散落枕旁",
     "timeOfDay": "morning",
     "lighting": "gentle morning sunlight through linen curtains",
-    "camera": "close-up",
+    "camera": "high angle, from above, close-up",
     "mood": "温存与明媚",
-    "promptProse": "Awakening slowly on a rustic wooden bed at the adventurer's inn, Falin Touden peeks from under the quilt. Her soft golden locks fan across the pillow as she gazes up with sleepy, affectionate eyes in the gentle morning daylight.",
+    "promptProse": "Captured from a gentle high-angle close-up above a rustic wooden inn bed, Falin Touden stirs awake beneath a thick quilt in her soft cream nightgown. Her tousled pale blonde hair fans over the pillow as she blinks upward with sleepy, affectionate golden eyes in soft morning sunlight.",
     "promptTokens": [
       "1girl",
       "solo",
-      "messy_hair",
+      "messy hair",
       "nightgown",
       "lying",
       "bed",
       "pillow",
       "quilt",
       "inn",
-      "morning_sun",
+      "morning sun",
       "drowsy",
       "sleepy",
       "sweet",
-      "close-up",
       "sunlight",
-      "soft lighting"
+      "soft lighting",
+      "high angle",
+      "from above",
+      "close-up"
     ],
     "negativeTokens": [],
-    "animaCaption": "Falin waking up softly in the morning sun at the adventurer inn.",
+    "animaCaption": "Viewed from a tender high-angle close-up over a rustic inn bed, Falin peeks drowsily from beneath the quilt in her soft nightgown, her messy ash-blonde hair fanning across the pillow in warm morning daylight.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "inn",
+      "bed",
+      "quilt",
+      "nightgown",
+      "morning_sun",
+      "high_angle",
+      "from_above",
+      "close_up"
+    ]
   }
 }

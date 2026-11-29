@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_rehearsal_sweat",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 866,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "排练后靠着低音音箱喘气，黑色衬衫领口纽扣松开，抬眼向画面外同伴要水。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "side view, medium shot, horizontal framing",
+    "camera": "three-quarter side view along bass amplifier, slightly low horizontal framing, dim backstage depth of field",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "live_stage",
-    "promptProse": "Adult Kazusa rests against the bass amplifier after rehearsal, the collar buttons of her black stage shirt loosened. Damp hair lies against her flushed cheek as she looks toward the off-frame viewer for water; the dim rehearsal light catches the sweat at her neck and the amplifier edge.",
+    "promptProse": "Framed from a slightly low three-quarter side angle along the bass amplifier in the dim night rehearsal studio, adult Kazusa rests back with loosened black stage-shirt collar buttons, damp strands sticking to her flushed cheek as she glances toward the viewer for water.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -42,8 +42,13 @@
       "flushed face",
       "wet hair",
       "dim lighting",
-      "sunlight",
-      "soft_lighting"
+      "from side",
+      "three-quarter view",
+      "slightly low angle",
+      "medium shot",
+      "horizontal composition",
+      "warm dim lighting",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -52,10 +57,14 @@
       "rehearsal",
       "night",
       "sweat",
-      "intimate"
+      "intimate",
+      "from_side",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "杏山和纱 · 排练后的微醺热气与半解领口",
-    "animaCaption": "She rests against the amplifier while looking toward the off-frame viewer."
+    "animaCaption": "Framed from a slightly low three-quarter side angle along the bass amplifier, adult Kazusa leans back with loosened collar buttons and damp hair clinging to her flushed cheek."
   }
 }

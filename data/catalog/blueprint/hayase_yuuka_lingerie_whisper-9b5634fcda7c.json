@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayase_yuuka_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3286,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "hayase_yuuka_lingerie_whisper",
     "characterId": "hayase_yuuka",
@@ -14,7 +14,7 @@
     "location": "千年科技学园研讨会财务办公室低矮茶几前",
     "timeOfDay": "深夜",
     "lighting": "研讨会办公桌上的高色温白炽荧光灯，在深蓝细条纹纯棉睡衣上投下清晰干练的投影",
-    "camera": "充满喜剧感与真实生活互动感的中近景俯视，突出‘正妻算盘’发飙时的可爱与认真",
+    "camera": "overhead high-angle three-quarter shot looking down at receipt pile and exasperated pout, looking up, medium close-up",
     "mood": "理财管家、气恼抓狂、充满烟火气的生活式宠溺",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "messing_up_hair",
       "halo",
       "scolding_teacher",
-      "cute_accountant"
+      "cute_accountant",
+      "from_above",
+      "high_angle",
+      "overhead",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "halo",
@@ -47,11 +52,17 @@
       "office night",
       "desk lamp",
       "fluorescent light",
-      "bright room"
+      "bright room",
+      "from above",
+      "high angle",
+      "overhead",
+      "looking up",
+      "medium close-up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Yuuka Hayase losing her financial composure over late-night accounting inside the Seminar bureau. Clothed in a classic navy-and-white pinstriped button-up cotton pajama set, she sits cross-legged surrounded by mountains of expense receipts. Punching figures furiously into a desk calculator with one hand while clutching her messy blue twintails in comic despair, she glares at Sensei with adorable accountant fury. Crisp fluorescent lamplight from the seminar desk lamp casts clean geometric shadows over budget ledgers, catching the neat pinstripes of her sleepwear.",
-    "animaCaption": "Yuuka Hayase losing her financial composure over late-night accounting inside the Seminar bureau. Clothed in a classic navy-and-white pinstriped button-up cotton pajama set, she sits cross-legged surrounded by mountains of expense receipts. Crisp fluorescent lamplight from the seminar desk lamp casts clean geometric shadows over budget ledgers, catching the neat pinstripes of her sleepwear.",
+    "promptProse": "Shot from a playful high-angle overhead perspective looking down across mountains of late-night expense receipts inside the Seminar office, Hayase Yuuka sits cross-legged in classic navy-and-white pinstriped cotton pajamas, punching a calculator with one hand while clutching her messy blue twintails and glaring up at Sensei beneath crisp desk lamplight.",
+    "animaCaption": "Shot from a playful high-angle overhead perspective looking down at mountains of Seminar receipts, Yuuka sits cross-legged in navy pinstriped pajamas clutching her messy twintails and glaring up in adorable accountant fury.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

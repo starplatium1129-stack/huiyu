@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_hot_spring_steam_towel",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 702,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "typhon_arknights_r18_hot_spring_steam_towel",
     "characterId": "typhon_arknights",
@@ -16,7 +16,7 @@
     "mood": "羞怯野性",
     "lighting": "雪地地热泉雾霭中的微弱提灯光",
     "timeOfDay": "黄昏",
-    "camera": "medium shot, waist-deep water and lowered towel visible",
+    "camera": "medium shot, slightly high-angle three-quarter view across the steaming snow-rimmed hot spring",
     "outfitId": "hot_spring_towel",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -26,7 +26,9 @@
       "towel",
       "breasts",
       "wet",
-      "blush"
+      "blush",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "adult",
@@ -40,9 +42,11 @@
       "steam",
       "lantern",
       "water reflection",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Typhon rests in the geothermal spring with the wet white towel gathered at her waist. Lantern reflections move over the warm water while steam softens the surrounding snowbanks.",
+    "promptProse": "Framed from an intimate slightly high three-quarter perspective above the lantern-lit geothermal spring, adult Typhon rests waist-deep in shimmering warm water with her damp towel lowered around her waist, steam curling softly past her bare chest and snow-dusted rocks.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -54,6 +58,6 @@
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The wet towel gathers at her waist while lantern reflections move over the spring water."
+    "animaCaption": "Seen from a steam-veiled slightly high three-quarter angle over the snowy Sami geothermal spring, adult Typhon stands waist-deep with her wet white towel slipped down around her waist, baring her wet breasts and flushed shoulders above lantern-lit ripples. Rising vapor softens the snowbanks behind her shy blush."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_flower_bouquet",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 447,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_flower_bouquet",
     "title": "爱蜜莉雅 · 超市花束",
@@ -15,7 +15,7 @@
     "action": "捧着一束白色鲜花",
     "timeOfDay": "白天",
     "lighting": "明亮灯光",
-    "camera": "medium shot, holding fresh flower bouquet with bright smile",
+    "camera": "fresh slightly low three-quarter flower-aisle angle framing cradled white lilies pressed gently beside her smiling cheek, medium shot",
     "mood": "纯真温柔",
     "sceneTags": [
       "supermarket",
@@ -23,9 +23,12 @@
       "bouquet",
       "white_flowers",
       "day",
-      "indoor"
+      "indoor",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Cradling the fresh lilies with both hands, she brings the petals close to her cheek at the market stall. Bright shop light catches her silver hair above the white flowers.",
+    "promptProse": "Framed from a fresh slightly low three-quarter perspective along the sunlit morning flower section, Emilia holds a fresh bouquet of white lilies in both hands bringing the petals close to her cheek with a luminous smile.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -38,7 +41,10 @@
       "holding bouquet",
       "both hands",
       "petals at cheek",
-      "shop light"
+      "shop light",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -46,6 +52,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The lily petals rest close to her cheek above her clasped hands."
+    "animaCaption": "Framed from a fresh slightly low three-quarter angle in the bright morning flower aisle, Emilia cradles a bouquet of white lilies in both hands touching petals softly to her smiling cheek."
   }
 }

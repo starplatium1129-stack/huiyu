@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_rooftop_confession",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1845,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_miku_rooftop_confession",
     "characterId": "nakano_miku",
@@ -17,7 +17,7 @@
     "timeOfDay": "黄昏",
     "mood": "深情真挚",
     "lighting": "天际铺展的金橙色落日暖光",
-    "camera": "cowboy shot, eye level",
+    "camera": "tender slightly low three-quarter rooftop angle along sunset chain-link fence as evening breeze lifts her hair, cowboy shot",
     "promptTokens": [
       "rooftop",
       "chainlink fence",
@@ -28,7 +28,10 @@
       "golden hour",
       "serene",
       "cowboy shot",
-      "looking at viewer"
+      "looking at viewer",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "rooftop",
@@ -38,14 +41,17 @@
       "wind",
       "blushing",
       "gentle_expression",
-      "school_uniform"
+      "school_uniform",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Standing against the rooftop chainlink fence in the glowing golden sunset, she keeps her hands tucked behind her back, her cheeks faintly pink as her deep blue eyes look forward with heartfelt sincerity.",
+    "promptProse": "Framed from a tender slightly low three-quarter perspective beside the rooftop chain-link fence in glowing golden sunset, Miku tucks both hands behind her back as evening wind brushes her hair and her deep blue eyes meet the viewer sincerely.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Both hands remain behind her back as she looks forward beside the rooftop fence."
+    "animaCaption": "Framed from a tender slightly low three-quarter angle beside the golden sunset rooftop fence, Miku keeps both hands tucked behind her back looking over with rosy cheeks and quiet heartfelt sincerity."
   }
 }

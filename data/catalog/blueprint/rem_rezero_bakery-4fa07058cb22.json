@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_bakery",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 437,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_bakery",
     "title": "雷姆 · 烘焙坊",
@@ -15,7 +15,7 @@
     "action": "左前臂挂面包篮，右手持夹子夹起一根法棍，准备放进篮中。",
     "timeOfDay": "清晨",
     "lighting": "morning window light from the right on bread crusts and fingers; shelf gaps in shade",
-    "camera": "medium shot, eye level, tongs, baguette, supported basket and bread shelves visible",
+    "camera": "medium shot, slightly high-angle three-quarter aisle view spanning basket, baguette, and bread shelves",
     "mood": "满足治愈",
     "sceneTags": [
       "bakery",
@@ -29,9 +29,11 @@
       "bakery_oven",
       "morning_window_light",
       "basket_shadows",
-      "medium_shot"
+      "medium_shot",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Rem lifts the baguette with right-hand tongs over the basket on her left forearm. Right-window morning light catches its crust, casting thin tong and basket-weave shadows on the paper liner in front. Two wooden shelves behind her hold round loaves and croissants, their gaps in shade; an aisle leads past the counter toward the oven.",
+    "promptProse": "Viewed from a warm slightly high three-quarter perspective beside the morning bakery racks, Rem lifts a crusty baguette with right-hand tongs over the basket resting on her left forearm, crisp window light casting fine tong and weave shadows onto the paper liner while wooden shelves of loaves and croissants recede toward the oven.",
     "promptTokens": [
       "bread tongs",
       "baguette",
@@ -43,7 +45,10 @@
       "morning light",
       "wooden shelves",
       "bread",
-      "oven"
+      "oven",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +58,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her right hand lifts the baguette above the basket on her left forearm."
+    "animaCaption": "Framed from a crisp slightly high three-quarter angle down the sunlit morning bakery aisle, Rem uses right-hand tongs to lift a fresh baguette above a kraft-lined basket cradled on her left arm. Window sunlight catches the crisp crust and casts delicate basket-weave shadows while round loaves and croissants line the wooden shelves behind her."
   }
 }

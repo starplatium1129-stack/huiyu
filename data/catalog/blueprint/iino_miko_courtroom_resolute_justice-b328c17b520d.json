@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_courtroom_resolute_justice",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2004,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "iino_miko_courtroom_resolute_justice",
     "characterId": "iino_miko",
@@ -17,26 +17,38 @@
     "action": "庄严肃穆的现代法庭辩护席前，弥子身穿剪裁利落的深灰西服套裙",
     "timeOfDay": "day",
     "lighting": "balanced courtroom illumination highlighting determined facial expression",
-    "camera": "cowboy_shot",
+    "camera": "low angle, three-quarter view, cowboy shot",
     "mood": "专注坚毅",
-    "promptProse": "Behind the defense desk of a stately courtroom, Iino Miko stands with immaculate poise in her tailored charcoal suit, presenting her brief with intellectual fire and unwavering conviction.",
+    "promptProse": "Framed from a commanding low three-quarter angle behind the polished wood defense desk of a grand courtroom, Iino Miko stands with immaculate poise in her tailored charcoal suit. Soft daylight from the tall windows catches her determined eyes as she presents her legal documents with unwavering fire.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short_hair",
-      "low_twintails",
+      "short hair",
+      "low twintails",
+      "charcoal suit",
       "documents",
       "courtroom",
       "serious",
       "confident",
-      "cowboy_shot",
-      "window_light",
-      "soft_lighting"
+      "window light",
+      "soft lighting",
+      "low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "animaCaption": "Miko delivering a passionate legal argument in a stately courtroom.",
+    "animaCaption": "Shot from a dignified low three-quarter angle behind a stately courtroom desk, Miko stands tall in her tailored charcoal suit, presenting her legal brief with resolute conviction.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "courtroom",
+      "documents",
+      "formal_suit",
+      "window_light",
+      "low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
+    ]
   }
 }

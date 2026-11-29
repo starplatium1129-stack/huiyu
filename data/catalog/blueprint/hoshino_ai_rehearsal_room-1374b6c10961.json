@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_rehearsal_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 949,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "镜前反复彩排",
-    "camera": "full-body shot, three-quarter rear view",
+    "camera": "three-quarter rear view, mirror reflection, full body",
     "category": "音乐日常",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -20,15 +20,18 @@
     "mood": "专注自律",
     "negativeTokens": [],
     "outfitId": "rehearsal_casual",
-    "promptProse": "She holds the dance step before the full-length mirror, checking the position of her feet and her practiced smile in the reflection.",
+    "promptProse": "Captured from a clean three-quarter rear full-body angle across a bright dance rehearsal studio, Hoshino Ai holds her choreography stance facing the full-length wall mirror, checking her foot placement and gleaming practiced smile in the reflected daylight.",
     "promptTokens": [
       "dancing",
       "mirror",
       "reflection",
       "rehearsal",
+      "dance studio",
       "window light",
-      "full body",
-      "practiced smile"
+      "practiced smile",
+      "from behind",
+      "three-quarter rear view",
+      "full body"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -36,14 +39,16 @@
       "mirror",
       "dance_studio",
       "idol",
-      "interior",
-      "daylight"
+      "daylight",
+      "from_behind",
+      "three_quarter_view",
+      "full_body"
     ],
     "timeOfDay": "白天",
     "title": "星野爱 · 彩排室镜前",
     "allowRepeatedSubject": true,
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She checks her feet in the mirror while holding the dance step."
+    "animaCaption": "Framed from a three-quarter rear full-body angle in a sunlit dance studio, Ai holds a crisp rehearsal step before the wall-length mirror, checking her footwork and practiced idol smile in the reflection."
   }
 }

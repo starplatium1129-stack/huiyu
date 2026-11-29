@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_library",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2444,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_library",
     "characterId": "arihara_nanami",
@@ -16,28 +16,42 @@
     "action": "她看了看封面，决定借回去慢慢读",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "medium shot",
+    "camera": "slightly low three-quarter aisle angle looking up tall mahogany bookshelves in golden slanted sunbeams, medium shot",
     "mood": "安静",
-    "promptProse": "In a tranquil, sunlit library aisle, Nanami gently slides a hardcover volume from a towering mahogany bookshelf, her other hand delicately steadying the neighboring books. Golden afternoon rays stream through tall arched windows, casting slanted geometric shadows and illuminating floating dust motes between rows of neatly arranged classic volumes.",
+    "promptProse": "Framed from a slightly low three-quarter perspective down a quiet library aisle, Nanami eases a hardcover volume from a towering mahogany shelf while steadying neighboring spines as golden afternoon rays slant through tall arched windows.",
     "promptTokens": [
-      "library aisle",
+      "sunlit library aisle",
       "towering mahogany bookshelf",
-      "hardcover volume",
-      "taking book from shelf",
-      "steadying books",
-      "golden afternoon light",
-      "arched windows",
-      "slanted shadows",
+      "sliding hardcover volume out",
+      "steadying neighboring books",
+      "tall arched windows",
+      "golden afternoon sunbeams",
+      "slanted geometric shadows",
       "floating dust motes",
-      "peaceful atmosphere",
-      "medium shot"
+      "serene expression",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing in a quiet library aisle, she eases a hardcover volume from the mahogany shelf while her other hand steadies the neighboring spines. Golden afternoon sunbeams slant through arched windows, illuminating floating dust motes.",
+    "animaCaption": "Framed from a slightly low three-quarter aisle angle beneath towering mahogany shelves, she eases a hardcover volume out while golden afternoon sunbeams light floating dust motes.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "library",
+      "mahogany_bookshelf",
+      "taking_book",
+      "arched_windows",
+      "golden_sunbeams",
+      "dust_motes",
+      "peaceful_mood",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

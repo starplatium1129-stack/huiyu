@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_ribbon",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2491,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_ribbon",
     "characterId": "shiiba_tsumugi",
@@ -16,24 +16,40 @@
     "action": "在镜前系好缎带转身询问，笑着把手递出",
     "timeOfDay": "afternoon",
     "lighting": "window light",
-    "camera": "medium shot",
+    "camera": "tender over-the-shoulder three-quarter mirror angle as she finishes tying her hair ribbon and turns back shyly, medium shot",
     "mood": "期待",
-    "promptProse": "In front of a dressing-room mirror, Tsumugi adjusts a ribbon in her hair and turns toward her partner with a shy smile.",
+    "promptProse": "Framed from a tender over-the-shoulder three-quarter angle beside the sunlit dressing-room mirror, Tsumugi finishes tying her chosen hair ribbon and turns back toward her partner with a shy, luminous smile.",
     "promptTokens": [
-      "dressing room",
-      "mirror",
-      "adjusting hair ribbon",
-      "looking at viewer",
-      "shy smile",
-      "window light",
-      "medium shot"
+      "bright dressing room",
+      "vanity mirror",
+      "finishing tying hair ribbon",
+      "turning back over shoulder toward viewer",
+      "shy happy smile",
+      "soft blush",
+      "warm window daylight",
+      "over-the-shoulder",
+      "looking back",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "She has just finished tying the ribbon and looks toward her partner.",
+    "animaCaption": "Framed from a tender over-the-shoulder three-quarter angle beside the sunlit mirror, she finishes tying her chosen hair ribbon and looks back toward you with a shy, happy smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dressing_room",
+      "mirror",
+      "hair_ribbon",
+      "looking_back",
+      "shy_smile",
+      "window_light",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

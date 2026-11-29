@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_white_thighhighs",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 451,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_r18_white_thighhighs",
     "title": "爱蜜莉雅 · 白丝与冰晶",
@@ -15,7 +15,7 @@
     "action": "坐床边收腿，双手卷下另一条腿的长袜。",
     "timeOfDay": "夜晚",
     "lighting": "pale moonlight and soft magical glow",
-    "camera": "full body, eye level",
+    "camera": "intimate slightly low three-quarter full-body moonlight angle emphasizing foreshortened bare toes and hands slowly rolling down white thigh-high stocking",
     "mood": "圣洁羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -24,9 +24,14 @@
       "foot_focus",
       "moonlight",
       "night",
-      "intimate"
+      "intimate",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "She draws one leg close and rolls down the opposite stocking with both hands, pointing bare toes into the foreground.",
+    "promptProse": "Captured from an intimate slightly low three-quarter full-body perspective beside the moonlit canopy bed, nude adult Emilia sits blushing with one knee drawn close rolling down her white thigh-high stocking with both hands while pointing bare toes forward.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -41,7 +46,13 @@
       "canopy bed",
       "moonlight",
       "both hands",
-      "bare toes"
+      "bare toes",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -59,6 +70,6 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both hands roll down one stocking while the other leg remains covered."
+    "animaCaption": "Captured from an intimate slightly low three-quarter full-body angle in silver canopy-bed moonlight, nude adult Emilia draws one knee up rolling down a white thigh-high stocking with both hands as bare toes point subtly into the foreground."
   }
 }

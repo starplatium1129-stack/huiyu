@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_curtsey",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 867,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "提裙行礼",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "slightly low three-quarter corridor angle emphasizing vanishing perspective lines, medium shot",
     "category": "特工日常",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "candc_maid",
-    "promptProse": "Facing the approaching viewer, she pinches each skirt edge for a precise curtsey. Morning window light crosses the lace and the repeating corridor frames.",
+    "promptProse": "Framed from a slightly low three-quarter angle down the sunlit Millennium corridor with repeating window frames receding in perspective, Toki pinches each edge of her maid skirt for a precise, deadpan curtsey.",
     "promptTokens": [
       "corridor",
       "curtsey",
@@ -34,7 +34,12 @@
       "medium shot",
       "looking at viewer",
       "skirt hold",
-      "window light"
+      "window light",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "perspective",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -43,10 +48,15 @@
       "corridor",
       "maid",
       "curtsey",
-      "school"
+      "school",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "perspective",
+      "depth_of_field"
     ],
     "timeOfDay": "上午",
     "title": "飞鸟马时 · 千年走廊提裙礼",
-    "animaCaption": "She pinches each skirt edge while facing the approaching viewer."
+    "animaCaption": "Framed from a slightly low three-quarter corridor angle along repeating sunlit architectural lines, she pinches each maid skirt edge in a crisp curtsey."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_classroom_desk_nap_knee",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1886,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "honami_classroom_desk_nap_knee",
     "characterId": "ichinose_honami",
@@ -17,7 +17,7 @@
     "timeOfDay": "黄昏",
     "mood": "治愈温柔",
     "lighting": "透过教室窗户倾泻而下的金色落日余晖",
-    "camera": "cowboy shot, slightly high angle",
+    "camera": "cowboy shot, slightly high-angle three-quarter view beside the golden-hour classroom window",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -31,7 +31,9 @@
       "golden hour",
       "cowboy shot",
       "looking down",
-      "window light"
+      "window light",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "sceneTags": [
       "classroom",
@@ -41,15 +43,18 @@
       "sunset",
       "golden_hour",
       "healing",
-      "motherly"
+      "motherly",
+      "high_angle",
+      "three_quarter_view",
+      "looking_down"
     ],
-    "promptProse": "Pink-haired Honami sits beside the classroom window in her red blazer and blue bow, combing her fingers through the sleeping boy's short dark-brown hair. His profile rests on her lap, his charcoal sweater and pale shirt collar visible beside her skirt. Low sunset draws a line across the empty desks.",
+    "promptProse": "Seen from a serene slightly high three-quarter angle beside the sunlit classroom window, Honami sits in her crimson blazer gently stroking the short dark-brown hair of the sleeping boy resting his profile on her lap as golden-hour light warms the quiet desks.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Pink-haired Honami sits beside the classroom window in her red blazer and blue bow, combing her fingers through the sleeping boy's short dark-brown hair. His profile rests on her lap, his charcoal sweater and pale shirt collar visible beside her skirt. Low sunset draws a line across the empty desks.",
+    "animaCaption": "Viewed from a gentle slightly high three-quarter angle beside the sunset-lit classroom window, pink-haired Honami sits in her crimson blazer and blue bow combing her fingers softly through the sleeping dark-haired boy's hair as his head rests on her lap. Low golden sun draws long amber streaks across the empty desks.",
     "compositionIntent": "group"
   }
 }

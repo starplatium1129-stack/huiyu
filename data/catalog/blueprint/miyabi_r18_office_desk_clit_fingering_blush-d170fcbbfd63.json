@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_office_desk_clit_fingering_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1078,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "靠在办公桌松开长袴自慰，手指轻抚私处自我探索，深色狐耳后贴，面红耳赤紧咬嘴唇",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, front view, eye-level intimacy, focus on blushing face and loosened hakama",
+    "camera": "medium shot, slightly high-angle three-quarter view beside the moonlit executive desk",
     "category": "私密探索",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -25,7 +25,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "section6_uniform",
-    "promptProse": "Miyabi braces against the executive desk while fingering herself beneath her loosened hakama, the sheathed katana resting beyond reach. Cool city neon through the floor-to-ceiling windows meets warm desk-lamp light.",
+    "promptProse": "Captured from a hushed slightly high three-quarter perspective beside the executive desk at night, Miyabi leans on one hand with her coat open and black hakama loosened, fingering herself discreetly while biting her lip with folded fox ears and flushed cheeks as her sheathed katana rests untouched between city neon and warm lamplight.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -45,7 +45,9 @@
       "sheathed katana",
       "neon lights",
       "desk lamp",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -56,10 +58,12 @@
       "fox_ears",
       "heavy_blush",
       "hakama",
-      "open_clothes"
+      "open_clothes",
+      "high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "深夜",
     "title": "星见雅 · 课长桌前的私密情愫抚弄",
-    "animaCaption": "She braces at the desk beneath her loosened hakama, the sheathed katana resting beyond reach."
+    "animaCaption": "Framed from an intimate slightly high three-quarter angle beside her night-lit executive desk, Miyabi braces one hand on the tabletop with her coat parted and black hakama loosened, slipping her fingers beneath the folds to pleasure herself. Biting her lip with folded fox ears and a deep blush, she leaves her sheathed katana resting just out of reach between city neon and warm desk lamplight."
   }
 }

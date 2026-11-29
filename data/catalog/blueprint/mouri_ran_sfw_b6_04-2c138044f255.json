@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1606,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_04",
     "title": "毛利兰 · 樱花道场的温柔花嫁",
@@ -16,7 +16,7 @@
     "action": "道场木廊边收好护具整理婚纱，双手捧樱花束露出温暖有力的笑",
     "timeOfDay": "午后",
     "lighting": "soft spring light through blooming cherry branches",
-    "camera": "cowboy shot, eye level, vertical framing",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "mood": "柔软与坚韧并存的花嫁",
     "sceneTags": [
       "wedding_dress",
@@ -24,22 +24,27 @@
       "dojo_veranda",
       "cherry_blossoms",
       "bouquet",
-      "blue_sash",
-      "warm_smile",
-      "afternoon_light"
+      "afternoon_light",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
-    "promptProse": "Ran holds the cherry-blossom bouquet in both hands on the veranda, training pads beside her. Spring light passes through the flowers onto her hands.",
+    "promptProse": "Captured from a romantic slightly low three-quarter angle on the wooden veranda of the sunlit dojo, Ran wears her white bridal gown with blue sash and sheer veil, cradling a cherry-blossom bouquet in both hands beside stacked training pads as dappled spring light filters through drifting petals.",
     "promptTokens": [
+      "wedding dress",
+      "bridal veil",
       "bouquet",
       "cherry blossoms",
       "training pads",
       "dojo veranda",
       "spring",
-      "cowboy shot",
       "holding bouquet",
       "both hands",
-      "smile",
-      "dappled sunlight"
+      "warm smile",
+      "dappled sunlight",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +57,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Both hands hold the cherry-blossom bouquet above the training pads beside the veranda."
+    "animaCaption": "Shot from a soft slightly low three-quarter angle along the cherry-blossom-framed dojo veranda, Ran stands in her white wedding dress and lace veil beside resting karate pads, holding a pink sakura bouquet in both hands with a tender spring smile."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_swimsuit_float_ring_shore",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19075,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "pc_sorasaki_hina_swimsuit_float_ring_shore",
     "characterId": "sorasaki_hina",
@@ -15,7 +15,7 @@
     "action": "赤脚踩在浅浪中手抱游泳圈试水温，略显羞怯地抬眼相望",
     "timeOfDay": "晴朗午后",
     "lighting": "清透晴空下的明亮海滨阳光与细碎波光",
-    "camera": "全身略俯，收进透明浅浪、游泳圈与娇小灵动身姿",
+    "camera": "slightly high full-body angle looking down at clear shallow surf and lilac swim ring, depth of field",
     "mood": "清新、羞怯、罕见展露的少女一面",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "slight_blush",
       "summer",
       "sunlight",
-      "full_body"
+      "full_body",
+      "from_above",
+      "slightly_high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "bright sandy beach",
@@ -42,10 +46,14 @@
       "summer sunlight",
       "gentle waves",
       "full body",
-      "outdoors"
+      "outdoors",
+      "from above",
+      "slightly high angle",
+      "looking up",
+      "depth of field"
     ],
-    "promptProse": "Stepping into the clear ankle-deep surf holding a translucent lilac swim ring against her side, Hina tests the cool summer water while waves shimmer around her feet. Wearing her navy ruffled halterneck bikini, she glances up with a rare, faintly shy blush.",
-    "animaCaption": "Standing in clear shallow waves with a translucent lilac swim ring, she glances up with a faint shy blush.",
+    "promptProse": "Captured from a bright, slightly elevated full-body angle along the sandy shore so the translucent ankle-deep waves shimmer around her bare feet, Hina hugs a lilac swim ring against her navy ruffled bikini and glances up with a rare shy blush.",
+    "animaCaption": "Captured from a bright slightly high full-body shoreline angle capturing the clear shallow waves around her bare feet, she holds a lilac swim ring and glances up with a shy blush.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

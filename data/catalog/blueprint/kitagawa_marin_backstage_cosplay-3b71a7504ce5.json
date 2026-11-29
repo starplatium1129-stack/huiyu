@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_backstage_cosplay",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 496,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "对着随身镜调整假发与饰品，回眸比出角色招牌姿势，元气满满",
-    "camera": "medium shot, three-quarter view, portable mirror and adjusting hand visible",
+    "camera": "medium shot, three-quarter over-mirror angle in the sunlit backstage dressing area",
     "category": "现代日常",
     "characterId": "kitagawa_marin",
     "coverageTags": [
@@ -22,7 +22,7 @@
       "extra person in mirror"
     ],
     "outfitId": "cosplay",
-    "promptProse": "Marin holds the portable mirror in her left hand and adjusts her wig with her right, turning her smiling face toward the viewer. The ring light brightens her face while daylight through the curtain catches her shoulder.",
+    "promptProse": "Viewed from a crisp three-quarter angle in the convention backstage area, Marin holds a portable mirror in her left hand and fine-tunes her wig with her right, turning toward the viewer with a bright, excited smile as the ring light illuminates her face and curtain-filtered daylight grazes her shoulder.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -33,7 +33,9 @@
       "holding mirror",
       "adjusting wig",
       "smile",
-      "window light"
+      "window light",
+      "three-quarter view",
+      "angled composition"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,11 +44,13 @@
       "cosplay",
       "wig",
       "ring_light",
-      "cheerful"
+      "cheerful",
+      "three_quarter_view",
+      "angled_composition"
     ],
     "timeOfDay": "上午",
     "title": "喜多川海梦 · 漫展后台·开幕前的最后调整",
     "allowRepeatedSubject": true,
-    "animaCaption": "Her left hand holds the portable mirror while her right adjusts the wig as she smiles toward the viewer."
+    "animaCaption": "Framed from a three-quarter angle beside the backstage ring light, Marin holds a portable mirror in her left hand while adjusting her cosplay wig with her right. Turning her face toward the viewer with an upbeat smile, she catches both bright ring light and daylight along her shoulder."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_fontaine_waterfront_promenade",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 13,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_fontaine_waterfront_promenade",
     "title": "芙宁娜 · 海滨漫步与甜点时光",
@@ -15,7 +15,7 @@
     "action": "坐在白色铸铁桌旁，一手托腮，另一手用银叉品尝草莓千层蛋糕。",
     "timeOfDay": "morning",
     "lighting": "clear morning sunlight and sea reflections",
-    "camera": "medium shot, eye level",
+    "camera": "bright high-angle waterfront terrace view beneath parasol, looking up, medium shot",
     "mood": "欢快甜美",
     "sceneTags": [
       "waterfront_cafe",
@@ -32,9 +32,13 @@
       "tassels",
       "ocean_reflections",
       "morning",
-      "medium_shot"
+      "medium_shot",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "She savors a forkful of cake while resting her cheek in her free hand beneath the parasol. Morning sunlight and sea reflections reach the white cast-iron table.",
+    "promptProse": "Shot from a bright high-angle terrace perspective looking slightly down beneath the tasseled parasol, she savors a forkful of strawberry layer cake while resting her cheek in her free hand as morning sunlight and ocean reflections dance across the white cast-iron table.",
     "promptTokens": [
       "cake",
       "strawberry",
@@ -49,7 +53,11 @@
       "satisfied smile",
       "parasol",
       "sunlight",
-      "sea reflection"
+      "sea reflection",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -57,6 +65,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She savors the cake beneath the parasol, her free hand supporting her cheek."
+    "animaCaption": "Shot from a bright high-angle cafe perspective beneath the parasol, she savors a forkful of strawberry cake while resting her cheek in her free hand."
   }
 }

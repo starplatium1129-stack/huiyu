@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_late_night_command_tea_stargazing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1311,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "坐在指挥桌沿双腿交叠，端来红茶后侧首与视角并肩凝望窗外星海",
-    "camera": "cowboy shot, eye level, atmospheric sci-fi view",
+    "camera": "atmospheric slightly low three-quarter bridge angle framing crossed legs on desk edge, glowing blue star charts, and vast night window behind, cowboy shot",
     "category": "温柔陪伴",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "深邃陪伴",
     "negativeTokens": [],
     "outfitId": "empress_black_gown",
-    "promptProse": "Tea rests beside the viewer's terminal as she sits on the desk edge with crossed legs, turning back from the observation window. Blue star charts light her hands against the stars outside.",
+    "promptProse": "Framed from an atmospheric slightly low three-quarter perspective inside the quiet night command bridge, C.C. sits cross-legged atop the terminal desk beside a steaming teacup turning back from the starry observation window in soft blue hologram light.",
     "promptTokens": [
       "command room",
       "tea",
@@ -34,7 +34,11 @@
       "sitting on desk",
       "looking back",
       "starry sky",
-      "blue light"
+      "blue light",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -46,10 +50,13 @@
       "steaming_tea",
       "green_hair",
       "yellow_eyes",
-      "gentle_smile"
+      "gentle_smile",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜航行",
     "title": "C.C. · 深夜指挥室的热茶与星河",
-    "animaCaption": "Tea rests beside the viewer's terminal while she sits on the desk edge."
+    "animaCaption": "Framed from an atmospheric slightly low three-quarter command-bridge angle against sweeping starlight, C.C. perches cross-legged on the terminal desk edge beside steaming tea looking back through cool blue hologram glow."
   }
 }

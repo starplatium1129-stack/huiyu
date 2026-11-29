@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3380,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_lingerie_whisper",
     "characterId": "kita_ikuyo",
@@ -14,7 +14,7 @@
     "location": "温馨明亮的少女卧室，木吉他斜倚在墙角，米白羊毛地毯上散落着乐谱",
     "timeOfDay": "清晨旭日初升",
     "lighting": "金灿灿的初升朝阳洒满房间，透光窗帘滤出温暖柔和的金色尘晕",
-    "camera": "close-up, eye level",
+    "camera": "tender slightly high three-quarter bedroom-floor close-up looking down at cross-legged pose, bear pillow, and guitar behind",
     "mood": "元气少女的羞涩清晨，明亮治愈且甜美可人",
     "adult": true,
     "sampleRating": "R15",
@@ -27,18 +27,20 @@
       "special_nsfw"
     ],
     "sceneTags": [
-      "lying_on_stomach",
-      "on_bed",
+      "sitting_cross_legged",
+      "bedroom_carpet",
       "hugging_pillow",
       "guitar_case",
       "sheet_music",
-      "carpet",
       "morning",
       "sunrise",
       "sunlight",
       "blush",
       "shy_smile",
-      "close_up"
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
     "promptTokens": [
       "sitting",
@@ -54,11 +56,16 @@
       "bedroom",
       "morning",
       "sunbeam",
-      "close-up"
+      "close-up",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "In a bright morning bedroom where warm sunbeams fall across scattered sheet music and an acoustic guitar propped against the wall, Kita sits on the cream carpet peeking bashfully over a plush bear pillow with a happy blush.",
-    "animaCaption": "Sitting cross-legged on her sunlit wool bedroom carpet beside scattered sheet music and a wall-leaning acoustic guitar, she hugs a soft bear pillow shyly to her chest with rosy cheeks in her peach-pink ruffled knit camisole and scalloped boy-shorts.",
+    "promptProse": "Captured from a sweet slightly high three-quarter close-up looking down onto her sunlit cream bedroom carpet, Kita sits cross-legged beside scattered sheet music and her acoustic guitar peeking bashfully upward over a plush bear pillow in her peach-pink scalloped knit camisole set.",
+    "animaCaption": "Captured from a sweet slightly high three-quarter close-up over her sunlit wool bedroom carpet, Kita sits cross-legged beside scattered sheet music and her guitar hugging a bear pillow up to her rosy cheeks in a peach-pink ruffled knit camisole and matching boy-shorts.",
     "nsfwTokens": [
       "pink camisole",
       "knit top",

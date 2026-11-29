@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ikaros_riverbank_sunset_chain_walk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1213,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "action": "落后半步跟随行走，手轻按胸前红领结，项圈铁链被牵引，白翼染上夕阳暖金",
-    "camera": "medium landscape side-view two-shot, both walking in the same direction on the dyke",
+    "camera": "cinematic wide three-quarter side profile two-shot tracking along breezy golden-red sunset riverbank dyke",
     "category": "黄昏依恋",
     "characterId": "ikaros",
     "compositionIntent": "group",
@@ -21,7 +21,7 @@
     "mood": "温馨依恋",
     "negativeTokens": [],
     "outfitId": "angeloid_dress",
-    "promptProse": "Walking toward the right together along the riverbank, short brown-haired Tomoki leads by half a step in a green shirt. His left hand holds the free end of the chain at hip level. The single chain hangs in a loose U from the pink-haired Ikaros's collar as she follows, touching the red bow on her white dress. The low sunset catches Ikaros's wings and the reeds behind them.",
+    "promptProse": "Tracked in a sweeping wide side-view two-shot walking rightward along the grassy sunset riverbank dyke, short brown-haired Tomoki leads by half a step in his green shirt holding the free end of the chain at hip height as it drapes in a loose U from pink-haired Ikaros’s collar past her white dress bow, with low golden-red sun rimming her wings and reeds.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -33,7 +33,12 @@
       "wind",
       "rim light",
       "medium two-shot",
-      "sakurai tomoki"
+      "sakurai tomoki",
+      "from side",
+      "side view",
+      "wide shot",
+      "horizontal composition",
+      "depth of field"
     ],
     "recommendedSize": "1216x832",
     "sceneTags": [
@@ -45,7 +50,12 @@
       "collar",
       "angel_wings",
       "white_wings",
-      "wind"
+      "wind",
+      "from_side",
+      "side_view",
+      "wide_shot",
+      "horizontal_composition",
+      "depth_of_field"
     ],
     "timeOfDay": "日落",
     "title": "伊卡洛斯 · 金红河堤的锁链相伴",
@@ -54,6 +64,6 @@
     "characterTokens": [
       "sakurai tomoki"
     ],
-    "animaCaption": "Walking toward the right together along the riverbank, short brown-haired Tomoki leads by half a step in a green shirt. His left hand holds the free end of the chain at hip level. The single chain hangs in a loose U from the pink-haired Ikaros's collar as she follows, touching the red bow on her white dress. The low sunset catches Ikaros's wings and the reeds behind them."
+    "animaCaption": "Tracked in a sweeping wide side-view two-shot along the windy sunset riverbank, short brown-haired Tomoki walks half a step ahead holding the slack end of the chain hanging in a gentle U from pink-haired Ikaros’s collar. Low golden-red sunlight rims her feathered wings and swaying reeds behind them."
   }
 }

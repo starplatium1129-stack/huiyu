@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_backstage_rush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1837,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_r18_backstage_rush",
     "characterId": "kita_ikuyo",
@@ -21,7 +21,7 @@
     "timeOfDay": "夜晚",
     "mood": "紧张娇羞",
     "lighting": "器材室门缝透入的狭长冷光与昏暗顶灯",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "intimate slightly high three-quarter storage-room angle looking down as she backs against stage amp covering flushed lips, cowboy shot",
     "promptTokens": [
       "adult",
       "school uniform",
@@ -29,16 +29,19 @@
       "skirt lift",
       "panties aside",
       "covering mouth",
-      "blush",
-      "tears",
-      "standing",
-      "against amplifier",
-      "dim lighting",
-      "cowboy shot",
-      "storage room",
+      "heavy blush",
+      "teary eyes",
+      "standing against amplifier",
+      "dim storage room",
       "skirt hold",
-      "ceiling_light",
-      "soft_lighting"
+      "overhead ceiling light",
+      "soft dim lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "cowboy shot",
+      "depth of field"
     ],
     "sceneTags": [
       "backstage",
@@ -50,14 +53,19 @@
       "exposed_pussy",
       "heavy_blush",
       "teary_eyes",
-      "covering_mouth"
+      "covering_mouth",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "Backed against a black stage amplifier in the dim backstage storage room, she lifts her pleated school skirt with one trembling hand and covers her blushing lips with the other, her eyes brimming with anxious pleasure.",
+    "promptProse": "Seen from an intimate slightly high three-quarter perspective in the dim backstage equipment room, adult Kita presses against a black stage amplifier lifting her pleated sailor skirt with one trembling hand and muffling her blushing lips with the other through glistening teary eyes.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand holds the skirt while the other covers her lips beside the amplifier."
+    "animaCaption": "Seen from an intimate slightly high three-quarter angle in the dim backstage storage room, adult Kita backs against a black stage amplifier lifting her pleated skirt with panties pulled aside while covering her flushed lips through teary eyes."
   }
 }

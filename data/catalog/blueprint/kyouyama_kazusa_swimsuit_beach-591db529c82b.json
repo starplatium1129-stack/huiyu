@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_beach",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 901,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "拿冰淇淋站在海边",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "eye level, medium shot",
+    "camera": "slightly low tilted three-quarter shoreline angle, sunlit ocean waves and parasol behind, medium shot",
     "category": "泳装夏日",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Standing near the sunlit waterline of a bright summer beach in her black red-ribbon bikini and cat-ear swim hood, Kazusa holds up a double-scoop mint-chocolate ice cream cone in one hand. Glancing toward the viewer with a faint embarrassed blush as warm sea breeze lifts her short hair, she gestures toward a shaded beach umbrella nearby. Sparkling summer sunlight glints across the turquoise ocean waves and pale sand behind her.",
+    "promptProse": "Captured from a bright, slightly low gently tilted three-quarter angle near the sunlit summer surf, Kazusa holds up a double-scoop mint-chocolate ice cream cone in her black red-ribbon bikini and cat-ear swim hood, glancing toward the camera with a shy blush against sparkling turquoise waves and a beach umbrella.",
     "promptTokens": [
       "standing",
       "holding food",
@@ -40,8 +40,12 @@
       "blue sky",
       "sunlight",
       "summer",
-      "eye level",
-      "medium shot"
+      "medium shot",
+      "from below",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -50,11 +54,16 @@
       "summer",
       "swimsuit",
       "ice_cream",
-      "blue_archive"
+      "blue_archive",
+      "from_below",
+      "slightly_low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "白天",
     "title": "杏山和纱 · 夏日海滩·猫耳泳装与冰淇淋",
-    "animaCaption": "Standing beside the sunlit summer surf in her black bikini and cat-ear swim hood, Kazusa holds a double-scoop mint-chocolate ice cream cone and glances at the viewer with a slight blush. Bright midday sun sparkles over the blue sea and nearby beach umbrella.",
+    "animaCaption": "Captured from a bright, slightly low tilted three-quarter beach angle, Kazusa holds a double-scoop mint-chocolate ice cream cone in her black bikini and cat-ear swim hood with a faint blush.",
     "compositionIntent": "single"
   }
 }

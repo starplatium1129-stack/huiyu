@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3247,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "suzuran_arknights_swimsuit_allure",
     "characterId": "suzuran_arknights",
@@ -14,7 +14,7 @@
     "location": "潮水退去的金黄沙滩潮池边",
     "timeOfDay": "上午",
     "lighting": "明朗温暖的晨光漫射，水洼映照出澄澈蓝天",
-    "camera": "温柔低机位俯视视角，突出孩童般的纯洁与灵动",
+    "camera": "bright slightly high three-quarter shoreline angle looking down beside crystal tide pool as she crouches beaming upward with seashell, medium shot",
     "mood": "纯真治愈、温暖乖巧、阳光明媚",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,12 @@
       "holding_seashell",
       "squatting",
       "sunny_morning",
-      "pure_innocence"
+      "pure_innocence",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -49,11 +54,17 @@
       "looking at viewer",
       "sunlight",
       "water reflection",
-      "bright lighting"
+      "bright lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Suzuran squatting happily beside a shallow, crystal-clear tide pool on a sunlit golden beach. She is clad in a modest cream-white and pale yellow swimdress embellished with tiny daisy embroidery and double-ruffled shoulders. Her nine fluffy golden fox tails are carefully curled behind her above the water as she beams upward, presenting an iridescent seashell with innocent pride.",
-    "animaCaption": "Suzuran squatting happily beside a shallow, crystal-clear tide pool on a sunlit golden beach. She is clad in a modest cream-white and pale yellow swimdress embellished with tiny daisy embroidery and double-ruffled shoulders.",
+    "promptProse": "Shot from a bright slightly high three-quarter perspective beside a clear golden-sand tide pool in morning sun, Suzuran crouches in her daisy-embroidered ruffled cream-and-yellow swimdress curling her nine fluffy tails clear of the water while beaming upward with a gleaming seashell.",
+    "animaCaption": "Shot from a bright slightly high three-quarter shoreline angle over a crystal-clear morning tide pool, Suzuran squats in her modest cream-and-yellow daisy ruffled swimdress curling her nine golden tails clear of the water as she beams upward presenting an iridescent seashell.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

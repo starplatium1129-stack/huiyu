@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_command_corridor",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 744,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_command_corridor",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "含蓄的心意与轻微羞涩",
     "lighting": "书店门口午后日光",
     "timeOfDay": "下午",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly low-angle three-quarter doorway view looking back outside the bookstore",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -29,7 +29,10 @@
       "looking_at_viewer",
       "light_smile",
       "standing",
-      "cowboy_shot"
+      "cowboy_shot",
+      "three_quarter_view",
+      "low_angle",
+      "looking_back"
     ],
     "promptTokens": [
       "books",
@@ -41,9 +44,12 @@
       "offering bookmark",
       "holding books",
       "smile",
-      "sunlight"
+      "sunlight",
+      "cowboy shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
-    "promptProse": "Zhuang Fangyi offers the leaf-shaped bookmark while holding two new books against her other arm, turning back with a restrained smile.",
+    "promptProse": "Viewed from a bright slightly low three-quarter perspective by the bookstore doorway, Zhuang Fangyi holds two newly bought books under one arm and glances back with a gentle smile while extending a delicate leaf bookmark in afternoon sunlight.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
@@ -51,6 +57,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One arm supports the two books while her free hand offers the leaf bookmark."
+    "animaCaption": "Captured from a warm slightly low three-quarter angle outside the sunlit bookstore doorway, Zhuang Fangyi cradles two new books against one arm and turns back offering a leaf-shaped bookmark with her free hand. Crisp afternoon sunlight highlights her composed, restrained smile."
   }
 }

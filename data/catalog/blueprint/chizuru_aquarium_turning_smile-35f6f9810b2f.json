@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chizuru_aquarium_turning_smile",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1875,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-25T11:12:09.698450900+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "chizuru_aquarium_turning_smile",
     "characterId": "mizuhara_chizuru",
@@ -17,7 +17,7 @@
     "timeOfDay": "白天",
     "mood": "浪漫依恋",
     "lighting": "neutral white LED gallery lighting, balanced daylight, natural skin tones",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, over-the-shoulder three-quarter view, slightly low angle, turning back",
     "promptTokens": [
       "aquarium viewing corridor",
       "indoors",
@@ -37,7 +37,10 @@
       "interlocked fingers",
       "hand in foreground",
       "cowboy shot",
-      "eye level"
+      "over-the-shoulder",
+      "three-quarter view",
+      "slightly low angle",
+      "looking back"
     ],
     "sceneTags": [
       "aquarium",
@@ -48,9 +51,13 @@
       "turning_back",
       "tender_smile",
       "date",
-      "romantic"
+      "romantic",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "low_angle",
+      "looking_back"
     ],
-    "promptProse": "In the public aquarium viewing corridor, Chizuru stands on dry light-grey tiles outside the fish tanks. Neutral white LED ceiling lights keep her skin and clothes naturally colored, while fish swim behind clearly framed glass panels. She turns back with a gentle smile and holds the viewer's hand.",
+    "promptProse": "Captured from a slightly low over-the-shoulder three-quarter perspective along the public aquarium viewing corridor, Chizuru stands on dry light-grey tiles outside the glass tanks. Neutral white LED ceiling lights keep her skin and clothes naturally colored as fish glide behind clearly framed panels, while she turns back with a gentle smile and interlocks fingers with the viewer's hand.",
     "negativeTokens": [
       "underwater",
       "submerged",
@@ -70,6 +77,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She stands on dry light-grey tiles in the public viewing corridor, holding the viewer's hand while looking back. Neutral white LED ceiling lights illuminate her normally colored face and clothes; the fish and blue water remain behind clearly framed glass panels."
+    "animaCaption": "Seen from a slightly low over-the-shoulder three-quarter angle on dry light-grey tiles in the public aquarium corridor, Chizuru holds the viewer's hand in the foreground and looks back with a gentle smile. Neutral white LED ceiling lights keep her skin and clothes naturally colored while fish swim behind framed clear glass panels."
   }
 }

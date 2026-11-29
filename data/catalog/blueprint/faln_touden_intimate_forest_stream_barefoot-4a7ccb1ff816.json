@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_intimate_forest_stream_barefoot",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2045,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "characterId": "faln_touden",
     "outfitId": "stream_barefoot_robe",
@@ -17,30 +17,44 @@
     "action": "提起法师袍的裙角，赤足踏入清凉潺潺的溪水中，水花溅起打湿了她的小腿，她转过身来",
     "timeOfDay": "day",
     "lighting": "ethereal god rays filtering through forest canopy",
-    "camera": "full_body",
+    "camera": "low angle, three-quarter view, looking back, full body",
     "mood": "神圣纯洁",
-    "promptProse": "Wading barefoot into a crystal-clear forest stream, Falin Touden lifts the hem of her travel robe above the ripples. God rays stream through the lush canopy, illuminating her glowing golden hair as she reaches out a hand with an enchanting, gentle smile.",
+    "promptProse": "Shot from a luminous low three-quarter angle along a crystal-clear woodland stream, Falin Touden wades barefoot through shallow ripples while gathering the hem of her travel robe. Sunbeams pour through the lush canopy onto her glowing ash-blonde hair as she looks back and extends a gentle hand with an enchanting smile.",
     "promptTokens": [
       "1girl",
       "solo",
       "robe",
-      "holding_skirt",
-      "bare_legs",
+      "holding skirt",
+      "bare legs",
       "barefoot",
       "stream",
       "water",
       "forest",
       "sunbeam",
-      "god_rays",
-      "reaching_out",
+      "god rays",
+      "reaching out",
       "smile",
       "radiant",
-      "full_body"
+      "low angle",
+      "three-quarter view",
+      "looking back",
+      "full body"
     ],
     "negativeTokens": [],
-    "animaCaption": "Falin wading barefoot in a sunlit stream reaching out her hand.",
+    "animaCaption": "Framed from a low three-quarter angle beside a sunlit forest stream, Falin wades barefoot through clear ripples while lifting her robe hem and turning back to reach out a welcoming hand beneath shafts of golden canopy light.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "forest",
+      "stream",
+      "barefoot",
+      "holding_skirt",
+      "god_rays",
+      "low_angle",
+      "three_quarter_view",
+      "looking_back",
+      "full_body"
+    ]
   }
 }

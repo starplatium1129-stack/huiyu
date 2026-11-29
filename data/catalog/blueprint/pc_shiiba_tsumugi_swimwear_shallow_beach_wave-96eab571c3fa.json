@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_swimwear_shallow_beach_wave",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19066,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_swimwear_shallow_beach_wave",
     "characterId": "shiiba_tsumugi",
@@ -15,7 +15,7 @@
     "action": "赤脚涉入浅浪微张双臂平衡身形，回头展露率真笑颜",
     "timeOfDay": "晴朗午后",
     "lighting": "清透晴空下的明亮海滨阳光与细碎水花高光",
-    "camera": "四分之三全身，捕捉浪花飞溅与灵动转身瞬间",
+    "camera": "dynamic slightly low three-quarter full-body surf angle catching splashing spray and joyous over-the-shoulder turn",
     "mood": "活泼、爽朗、卸下拘谨后的开怀",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "turning_around",
       "happy_laugh",
       "summer",
-      "full_body"
+      "full_body",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "looking_back",
+      "dutch_angle",
+      "depth_of_field"
     ],
     "promptTokens": [
       "clear shallow beach water",
@@ -41,10 +46,15 @@
       "blue sky and sea",
       "summer sunlight",
       "full body",
-      "outdoors"
+      "outdoors",
+      "slightly low angle",
+      "three-quarter view",
+      "looking back",
+      "dutch angle",
+      "depth of field"
     ],
-    "promptProse": "Wading barefoot through ankle-deep crystal-clear surf, Tsumugi holds her arms out slightly to keep balance as a playful wave splashes around her calves. Turning back toward the shore in her dark olive-green athletic tankini, she breaks into a bright, unguarded laugh beneath the summer sky.",
-    "animaCaption": "Wading barefoot through bright shallow surf, she balances with arms out and looks back laughing.",
+    "promptProse": "Shot from a breezy slightly low, gently tilted three-quarter full-body perspective across ankle-deep turquoise surf, Tsumugi holds her arms out for balance amidst splashing droplets and looks back laughing in her olive-green athletic tankini.",
+    "animaCaption": "Shot from a breezy slightly low tilted three-quarter full-body surf angle as sunlit spray splashes around her calves, she balances barefoot in shallow waves looking back with a bright laugh.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

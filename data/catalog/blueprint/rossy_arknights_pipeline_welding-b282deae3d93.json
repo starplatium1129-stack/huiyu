@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_pipeline_welding",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 758,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "rossy_arknights_pipeline_welding",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "俏皮的小得意与默契",
     "lighting": "客厅窗边柔光",
     "timeOfDay": "下午",
-    "camera": "medium shot, eye level",
+    "camera": "playful high-angle three-quarter living-room table view looking down over scattered jigsaw pieces as she peeks up smiling, medium shot",
     "outfitId": "pioneer_hoodie",
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -26,7 +26,12 @@
       "sitting",
       "looking_at_viewer",
       "smile",
-      "upper_body"
+      "upper_body",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "jigsaw puzzle",
@@ -35,13 +40,17 @@
       "looking up",
       "smile",
       "puzzle piece",
-      "window light"
+      "window light",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Rossi smiles up with the corner piece poised above the unfinished puzzle; window light crosses the pieces and her hands at the low table.",
+    "promptProse": "Seen from a playful high-angle three-quarter perspective looking down over the unfinished jigsaw puzzle on the low table, Rossi holds a corner piece poised midair and glances upward smiling in soft window daylight.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The corner piece hovers above the unfinished puzzle on the low table."
+    "animaCaption": "Seen from a playful high-angle three-quarter view over the sunlit low living-room table, Rossi pauses with a jigsaw corner piece hovering in hand and peeks up at you with an endearing grin."
   }
 }

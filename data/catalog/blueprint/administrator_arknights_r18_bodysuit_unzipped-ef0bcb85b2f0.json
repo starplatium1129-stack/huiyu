@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_bodysuit_unzipped",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 770,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_r18_bodysuit_unzipped",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "野性凌厉",
     "lighting": "整备舱黄色作业警示灯与聚光灯",
     "timeOfDay": "白天",
-    "camera": "cowboy shot, eye level",
+    "camera": "slightly low dutch angle, three-quarter view along airlock bulkhead, cowboy shot",
     "outfitId": "tactical_bodysuit",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,7 +25,11 @@
       "unzipped",
       "breasts",
       "sweaty_skin",
-      "athletic"
+      "athletic",
+      "dutch_angle",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "black bodysuit",
@@ -38,9 +42,13 @@
       "metal wall",
       "cowboy shot",
       "spotlight",
-      "yellow lighting"
+      "yellow lighting",
+      "dutch angle",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Leaning against the changing cabin's metal wall, she lowers the bodysuit's front zipper to her navel. Yellow warning lamps and a service spotlight illuminate the wall.",
+    "promptProse": "Shot from a slightly low, gently tilted three-quarter angle along the changing airlock bulkhead, she leans back against the metal wall lowering her black-and-gold bodysuit zipper to her navel under yellow warning lamps and a service spotlight.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -50,6 +58,6 @@
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She lowers the front zipper to her navel against the metal wall."
+    "animaCaption": "Shot from a slightly low tilted three-quarter angle along the airlock wall, she leans back against the metal bulkhead lowering her bodysuit front zipper to her navel."
   }
 }

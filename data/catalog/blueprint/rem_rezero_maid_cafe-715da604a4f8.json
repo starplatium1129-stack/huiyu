@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_maid_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 436,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "rem_rezero_maid_cafe",
     "title": "雷姆 · 女仆咖啡厅",
@@ -15,7 +15,7 @@
     "action": "端着咖啡微笑服务",
     "timeOfDay": "午后",
     "lighting": "明亮暖光",
-    "camera": "medium shot, serving coffee tray with gentle smile",
+    "camera": "medium shot, slightly low-angle three-quarter across-table view at the bright maid cafe",
     "mood": "温柔元气",
     "sceneTags": [
       "maid_cafe",
@@ -23,9 +23,11 @@
       "coffee",
       "afternoon",
       "bright",
-      "indoor"
+      "indoor",
+      "three_quarter_view",
+      "low_angle"
     ],
-    "promptProse": "Rem offers the tray in both hands, a chocolate heart on the latte foam; warm cafe light shines through steam beside her smile.",
+    "promptProse": "Seen from a welcoming slightly low three-quarter angle across the bright cafe table, Rem holds out a tray with both hands showcasing heart-patterned latte art, warm indoor light glowing softly through the steam beside her sweet smile.",
     "promptTokens": [
       "tray",
       "coffee",
@@ -37,7 +39,10 @@
       "holding tray",
       "both hands",
       "steam",
-      "warm light"
+      "warm light",
+      "medium shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +54,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "A chocolate heart rests on the latte foam above the offered tray."
+    "animaCaption": "Captured from a cheerful slightly low three-quarter perspective across the cafe table, Rem presents a wooden tray with both hands bearing a steaming latte topped with a chocolate heart. Warm afternoon cafe light shimmers through rising coffee steam beside her gentle smile."
   }
 }

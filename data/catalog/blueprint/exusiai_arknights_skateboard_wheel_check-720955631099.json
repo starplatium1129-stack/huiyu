@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skateboard_wheel_check",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 695,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "lungmen_streetwear_skater",
@@ -16,7 +16,7 @@
     "mood": "轻快专注",
     "description": "龙门广场边，能天使穿着红白拼色卫衣和黑色工装裤，耳机挂在颈间，坐在长椅上检查滑板。她一手稳住竖在身旁的板面，另一手用小工具拧紧轮轴，抬头朝你笑了一下——「出发前再检查一遍，可不能滑到一半掉链子！」",
     "action": "坐在长椅上，一手稳住滑板，另一手用工具拧紧轮轴",
-    "promptProse": "Seated on the bench, she steadies the upright skateboard with one hand and seats the small tool on its axle nut with the other. Clear afternoon light catches the wheels as she looks up at the viewer.",
+    "promptProse": "Captured from a crisp slightly low three-quarter perspective beside the sunlit city plaza bench, Exusiai steadies her upright skateboard with one hand and tightens an axle nut with her skate tool while looking over cheerfully in afternoon light.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -30,9 +30,12 @@
       "holding skateboard",
       "skate tool",
       "looking at viewer",
-      "sunlight"
+      "sunlight",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "camera": "medium shot, bench and upright skateboard with wheel adjustment visible",
+    "camera": "dynamic slightly low three-quarter plaza-bench angle looking up past upright skateboard trucks and skate tool, medium shot",
     "lighting": "街头广场清透的午后日光",
     "recommendedSize": "1152x1536",
     "adult": false,
@@ -52,9 +55,12 @@
       "headphones",
       "afternoon",
       "sunlight",
-      "medium_shot"
+      "medium_shot",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "negativeTokens": [],
-    "animaCaption": "One hand steadies the upright board while the other seats the tool on its axle nut."
+    "animaCaption": "Captured from a crisp slightly low three-quarter angle beside the sunlit plaza bench, she steadies her upright skateboard with one hand while fitting a skate tool onto the wheel nut and grinning over at you."
   }
 }

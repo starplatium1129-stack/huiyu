@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_morning_sofa_pizza_cheese_kun",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1308,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "抱着奶酪君玩偶蜷在沙发上，张口接受视角的披萨投喂，眼神慵懒满足",
-    "camera": "cowboy shot, eye level, cozy home view",
+    "camera": "cozy first-person slightly high three-quarter sofa angle with viewer hand offering morning pizza slice toward hugging Cheese-kun, cowboy shot",
     "category": "晨间女友",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "慵懒甜美",
     "negativeTokens": [],
     "outfitId": "casual_oversized_sweater",
-    "promptProse": "Curled in the sofa corner hugging the yellow Cheese-kun plush in her lap, she leans toward a pizza slice offered by the viewer's hand at the frame edge; the viewer remains offscreen. Morning light reaches the delivery box on the table.",
+    "promptProse": "Seen from a cozy first-person slightly high three-quarter perspective beside the morning sofa, C.C. curls up hugging her yellow Cheese-kun plushie in an oversized sweater leaning toward a pizza slice held in by the offscreen viewer’s hand.",
     "promptTokens": [
       "sofa",
       "Cheese-kun",
@@ -33,7 +33,13 @@
       "viewer hand",
       "pizza slice",
       "delivery box",
-      "window light"
+      "window light",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "cowboy shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -46,11 +52,16 @@
       "bare_legs",
       "eating_pizza",
       "feeding_viewer",
-      "lazy_smile"
+      "lazy_smile",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "timeOfDay": "清晨",
     "title": "C.C. · 居家沙发的披萨投喂早晨",
     "compositionIntent": "single",
-    "animaCaption": "The viewer's hand offers pizza from the frame edge while she hugs Cheese-kun."
+    "animaCaption": "Seen from a cozy first-person slightly high angle beside the sunlit sofa corner, C.C. hugs her yellow Cheese-kun plushie leaning lazily toward a warm pizza slice offered from the frame edge."
   }
 }

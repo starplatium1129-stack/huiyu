@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_park_bench_sunset",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1001,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "缩在长椅一侧抱膝沉思，吉他包靠在身旁",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, side three-quarter angle along the sunset park bench, slightly low angle",
     "category": "现代日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "宁静微忧",
     "negativeTokens": [],
     "outfitId": "pink_tracksuit",
-    "promptProse": "She hugs her knees at one end of the bench, chin tucked into her tracksuit collar; sunset rims her hair above the guitar bag resting beside her.",
+    "promptProse": "Framed from a slightly low side three-quarter angle tracing the sunset-lit park bench among fallen autumn leaves, Hitori curls up hugging her knees with her chin tucked deep into her tracksuit collar, her guitar case propped beside her as warm golden rim light outlines her hair.",
     "promptTokens": [
       "sitting",
       "park bench",
@@ -29,7 +29,10 @@
       "sunset",
       "medium shot",
       "hugging knees",
-      "rim light"
+      "rim light",
+      "three-quarter view",
+      "side angle",
+      "slightly low angle"
     ],
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -41,12 +44,15 @@
       "fallen_leaves",
       "guitar_case",
       "backlight",
-      "rim_light"
+      "rim_light",
+      "three_quarter_view",
+      "side_angle",
+      "low_angle"
     ],
     "timeOfDay": "黄昏",
     "title": "后藤一里 · 黄昏公园长椅",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her chin tucks into her collar above the guitar bag resting beside the bench."
+    "animaCaption": "Shot from a slightly low side three-quarter angle along the autumn park bench at dusk, Bocchi hugs her knees at one end with her chin buried in her pink tracksuit collar beside her resting guitar bag. Golden sunset backlight rims her pink hair and scattered fallen leaves."
   }
 }

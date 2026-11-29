@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_ribbon_box",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2974,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.179Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_ribbon_box",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,18 +16,20 @@
     "action": "把蓝色丝带放进收纳盒",
     "timeOfDay": "傍晚",
     "lighting": "镜前暖光",
-    "camera": "中景，收纳盒和丝带清晰",
+    "camera": "over-the-shoulder angle, three-quarter view, medium shot",
     "mood": "细心",
     "sceneTags": [
       "sitting",
-      "holding ribbon",
-      "small box",
+      "folding_ribbon",
+      "wooden_box",
       "backstage",
-      "warm vanity light",
-      "medium shot"
+      "vanity_mirror",
+      "warm_lighting",
+      "over_the_shoulder",
+      "medium_shot"
     ],
-    "promptProse": "At a backstage dressing table, Mutsumi gently coils a deep blue satin stage ribbon and places it into a dark lacquered trinket box. Glowing vanity mirror bulbs illuminate her quiet expression and reflect jars of hairpins across the wooden surface.",
-    "animaCaption": "Tucking the rolled blue ribbon into its wooden box compartment, she closes the lid with a soft, solemn motion.",
+    "promptProse": "Framed from an intimate over-the-shoulder three-quarter angle beside a backstage dressing mirror lined with glowing bulbs, Mutsumi carefully tucks a rolled deep-blue satin stage ribbon into its wooden trinket box. Warm vanity light reflects softly off jars of hairpins and her solemn expression.",
+    "animaCaption": "Seen from a soft over-the-shoulder three-quarter angle at a lit backstage vanity table, Mutsumi gently coils a deep blue satin ribbon into a dark lacquered wooden box beneath warm mirror bulbs.",
     "promptTokens": [
       "sitting at vanity table",
       "folding blue ribbon",
@@ -37,6 +39,8 @@
       "backstage dressing room",
       "hairpin tray",
       "warm vanity lighting",
+      "over-the-shoulder",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],

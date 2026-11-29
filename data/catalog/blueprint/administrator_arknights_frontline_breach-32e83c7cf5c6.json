@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_frontline_breach",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 752,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_frontline_breach",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "疲惫后仍自然的关心",
     "lighting": "门内暖灯与走廊暮色",
     "timeOfDay": "傍晚",
-    "camera": "cowboy shot, eye level",
+    "camera": "entryway first-person slightly low three-quarter angle with foreshortening, cowboy shot",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,7 +25,12 @@
       "outstretched_hand",
       "standing",
       "light_smile",
-      "cowboy_shot"
+      "cowboy_shot",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
     "promptTokens": [
       "doorway",
@@ -37,14 +42,19 @@
       "light smile",
       "cowboy shot",
       "warm lighting",
-      "cool lighting"
+      "cool lighting",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Keeping one hand on the doorframe, she reaches for the shopping bag in the viewer's hand and steps aside. Warm entry light meets the cool dusk in the corridor.",
+    "promptProse": "Shot from a welcoming first-person three-quarter doorway perspective with gentle foreshortening, she keeps one hand on the doorframe while reaching toward the viewer’s shopping bag as warm interior light meets the cool dusk corridor.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "One hand holds the doorframe; the other reaches for the viewer's bag."
+    "animaCaption": "Shot from an entryway first-person three-quarter angle with natural foreshortening, one hand rests on the doorframe while the other reaches out toward the viewer’s shopping bag."
   }
 }

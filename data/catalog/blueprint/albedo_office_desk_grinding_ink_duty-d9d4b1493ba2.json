@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_office_desk_grinding_ink_duty",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1298,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "albedo_office_desk_grinding_ink_duty",
     "title": "雅儿贝德 · 办公桌旁的墨水与公文批改",
@@ -15,7 +15,7 @@
     "action": "立于办公桌侧，一手按在桌上，一手持羽毛笔，侧头露出温婉忠诚的微笑",
     "timeOfDay": "午后",
     "lighting": "古老拱形窗投下的明亮柔和自然光",
-    "camera": "cowboy shot, eye level, elegant portrait",
+    "camera": "three-quarter side angle, cowboy shot",
     "mood": "知性忠诚",
     "sceneTags": [
       "office",
@@ -23,23 +23,24 @@
       "parchment",
       "feather_pen",
       "white_dress",
-      "backless_dress",
       "black_wings",
-      "curved_horns",
-      "gentle_smile",
-      "loving_gaze"
+      "three_quarter_view",
+      "side_angle",
+      "cowboy_shot"
     ],
-    "promptProse": "Albedo stands at the left corner of the desk in her white gown with her black wings folded behind her, her curved horns above the quill she holds ready. The gray-haired official beside her wears a high-collared charcoal coat and reads the parchment in profile. Window light falls across her writing hand and their papers.",
+    "promptProse": "Captured from a composed three-quarter side angle beside a tall window-lit desk, Albedo stands at the left corner in her white gown with black wings folded behind her and quill poised above parchment. Beside her, a gray-haired official in a high-collared charcoal coat studies the documents in profile under soft daylight.",
     "promptTokens": [
       "quill",
       "parchment",
       "desk",
       "standing",
       "window",
-      "cowboy shot",
       "documents",
       "hand on desk",
-      "window light"
+      "window light",
+      "side profile",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +51,6 @@
       "devotion"
     ],
     "compositionIntent": "group",
-    "animaCaption": "On the left, horned Albedo stands in her white gown with quill raised. The gray-haired official wears a high-collared charcoal coat and sits at the right of the desk, reading the parchment in profile."
+    "animaCaption": "Framed from a stately three-quarter side cowboy shot beside a sunlit office desk, horned Albedo stands on the left in her white gown with quill raised while a gray-haired official in a high-collared charcoal coat reads parchment in profile on the right."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_cultural_maid_serving",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1836,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "kita_ikuyo_cultural_maid_serving",
     "characterId": "kita_ikuyo",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "甜美元气",
     "lighting": "教室窗户透入的明亮白昼日光",
-    "camera": "medium shot, eye level",
+    "camera": "cheerful slightly low tilted table-side three-quarter angle with heart-drawn omurice tray slightly foreshortened forward, medium shot",
     "promptTokens": [
       "maid uniform",
       "holding tray",
@@ -28,7 +28,13 @@
       "classroom",
       "school festival",
       "medium shot",
-      "bright lighting"
+      "bright lighting",
+      "pov",
+      "slightly low angle",
+      "dutch angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "sceneTags": [
       "classroom",
@@ -39,14 +45,19 @@
       "omelet_rice",
       "heart_hands",
       "cheerful",
-      "sunlight"
+      "sunlight",
+      "pov",
+      "slightly_low_angle",
+      "dutch_angle",
+      "three_quarter_view",
+      "foreshortening"
     ],
-    "promptProse": "Holding a silver tray with heart-decorated omurice in one hand and flashing a playful cheek-heart gesture with the other, she beams cheerfully at the cafe guests in the bright classroom light.",
+    "promptProse": "Captured from a bubbly slightly low, gently tilted table-side perspective in the bright school festival classroom, Kita balances a silver omurice tray in one hand and flashes a sparkling cheek-heart gesture with the other.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand supports the tray while the other makes a heart beside her cheek."
+    "animaCaption": "Captured from a bubbly slightly low tilted table-side angle in the sunlit festival classroom, she holds a silver tray of heart-decorated omurice in one hand while beaming with a cheek-heart gesture."
   }
 }

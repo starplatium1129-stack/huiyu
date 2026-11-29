@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_villa_hot_spring",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2034,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "weekend_apron",
@@ -17,9 +17,9 @@
     "action": "家那须高原的度假别墅内，私人露天风吕水汽蒸腾，英梨梨将标志性的长金发盘在脑后",
     "timeOfDay": "dusk",
     "lighting": "steamy dusk light with pine trees silhouetted",
-    "camera": "medium shot, eye level",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "动情与水光",
-    "promptProse": "In the steaming private outdoor bath of a highland villa at sunset, Eriri pins her hair into a damp bun and sinks down toward the water's surface upon hearing a voice. Warm dusk light catches the steam rising off her flushed face as she glares in embarrassed protest.",
+    "promptProse": "Captured from a slightly high three-quarter angle beside a private highland outdoor hot spring at sunset, Eriri pins her damp blonde hair into a bun and sinks hastily up to her collarbone in the steaming ripples. Warm dusk light glows through rising mist as she glares up in flustered, blushing protest.",
     "promptTokens": [
       "hot spring",
       "onsen",
@@ -31,12 +31,14 @@
       "fang",
       "heavy blush",
       "embarrassed",
-      "looking at viewer",
+      "looking up",
       "sunset",
+      "slightly high angle",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaking nude up to her shoulders in the villa's outdoor hot spring with her hair pinned up into a damp bun, she ducks low into the steaming water and glares at the viewer with a flustered crimson blush and tiny fang.",
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle in a steaming highland villa hot spring at dusk, Eriri soaks nude up to her collarbone with her blonde hair pinned in a damp bun, sinking low and glaring upward with a crimson blush and tiny fang.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -50,6 +52,18 @@
       "collarbone",
       "water"
     ],
-    "nsfwProse": "Completely unclothed in the hot spring with the rippling water rising past her collarbone, droplets glisten across her bare shoulders and damp neck."
+    "nsfwProse": "Completely unclothed in the hot spring with the rippling water rising past her collarbone, droplets glisten across her bare shoulders and damp neck.",
+    "sceneTags": [
+      "hot_spring",
+      "onsen",
+      "steam",
+      "nude",
+      "hair_bun",
+      "heavy_blush",
+      "sunset",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_shot"
+    ]
   }
 }

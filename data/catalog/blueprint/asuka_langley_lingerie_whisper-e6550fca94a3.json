@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3281,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T14:37:35.838189900+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "asuka_langley_lingerie_whisper",
     "characterId": "asuka_langley",
@@ -14,7 +14,7 @@
     "location": "葛城美里公寓明日香的独立卧房",
     "timeOfDay": "晚间",
     "lighting": "卧室内明亮热烈的白炽灯光，照亮飞扬的发丝与亮红背心下紧致的身形",
-    "camera": "充满青春张力的微低中景，尽显天才驾驶员傲视群伦的自信与少女骄傲",
+    "camera": "slightly low angle, three-quarter medium shot",
     "mood": "自信好胜、傲娇张扬、绝不服输的青春活力",
     "adult": true,
     "sampleRating": "R15",
@@ -30,26 +30,32 @@
       "post_shower",
       "hairdryer",
       "fiery_red_tank",
-      "cotton_booty_shorts",
+      "black_sleep_shorts",
       "hands_on_hips",
       "blowing_hair",
-      "barefoot_carpet",
-      "tsundere_energy"
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
-      "crimson tank top",
-      "sleep shorts",
+      "fiery red tank top",
+      "racerback camisole",
+      "black cotton sleep shorts",
       "hands on hips",
       "auburn hair blowing",
+      "hairdryer breeze",
       "confident glare",
+      "barefoot",
       "post-shower",
       "bedroom",
-      "bright lighting",
-      "warm lighting"
+      "bright warm lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Asuka Langley Soryu dominating her bedroom after a hot shower in Misato's apartment. Sporting a fiery crimson racerback modal tank top and sleek black sleep shorts, she stands barefoot on the rug with hands planted defiantly on her hips. Her long auburn hair whips through the warm air of a hairdryer as she glares with proud, untouchable tsundere ferocity. Bright incandescent bedroom lighting casts sharp warm illumination across the room, highlighting the vibrant crimson of her tank top and her fiery auburn tresses.",
-    "animaCaption": "Asuka Langley Soryu dominating her bedroom after a hot shower in Misato's apartment. Sporting a fiery crimson racerback modal tank top and sleek black sleep shorts, she stands barefoot on the rug with hands planted defiantly on her hips. Bright incandescent bedroom lighting casts sharp warm illumination across the room, highlighting the vibrant crimson of her tank top and her fiery auburn tresses.",
+    "promptProse": "Framed from an energetic slightly low three-quarter angle inside Misato's brightly lit apartment bedroom, Asuka dominates the room post-shower in her fiery crimson modal racerback tank top and low-rise black sleep shorts. Standing barefoot on the rug with hands planted proudly on her hips, she glares down with untouchable tsundere confidence as warm airflow blows through her long auburn hair.",
+    "animaCaption": "Shot from a bold slightly low three-quarter medium shot in her brightly lit bedroom after a shower, Asuka stands barefoot on the rug in a fiery red racerback tank top and black sleep shorts, planting both hands defiantly on her hips as warm hairdryer air whips her auburn hair.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

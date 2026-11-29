@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_recording_desk_climax",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1844,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "yamada_ryo_r18_recording_desk_climax",
     "characterId": "yamada_ryo",
@@ -21,7 +21,7 @@
     "timeOfDay": "深夜",
     "mood": "极度绝顶",
     "lighting": "调音台LED指示灯五彩微光与微弱顶射暖光",
-    "camera": "cowboy shot, eye level, intimate framing",
+    "camera": "tilted high three-quarter angle past glowing mixing console foreground, cowboy shot",
     "promptTokens": [
       "adult",
       "nude",
@@ -39,7 +39,12 @@
       "cowboy shot",
       "arching back",
       "LED lights",
-      "warm lighting"
+      "warm lighting",
+      "dutch angle",
+      "high angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field"
     ],
     "sceneTags": [
       "recording_studio",
@@ -51,15 +56,20 @@
       "climax",
       "heavy_blush",
       "teary_eyes",
-      "mole_under_eye"
+      "mole_under_eye",
+      "dutch_angle",
+      "high_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
-    "promptProse": "Gripping the edge of a massive illuminated sound mixing console while naked in a leather studio chair, her slender body arches in intense climax with parted thighs trembling in the colored control lights.",
+    "promptProse": "Framed from a tilted high three-quarter perspective past illuminated mixing-console faders in the foreground, she grips the desk edge naked in the leather studio chair, arching her slender body in intense climax beneath colored control LEDs.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both hands grip the mixing-console edge from the leather studio chair.",
+    "animaCaption": "Framed from an angled high three-quarter perspective past the glowing mixing console foreground, both hands grip the desk edge from the leather studio chair.",
     "nsfwTokens": [
       "nipples",
       "pussy"

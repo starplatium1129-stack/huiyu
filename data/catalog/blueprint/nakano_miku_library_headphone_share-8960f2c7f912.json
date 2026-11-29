@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_library_headphone_share",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1850,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_miku_library_headphone_share",
     "characterId": "nakano_miku",
@@ -17,7 +17,7 @@
     "timeOfDay": "午后",
     "mood": "安谧亲近",
     "lighting": "窗外树荫过滤后的明净柔和白昼光",
-    "camera": "medium shot, eye level",
+    "camera": "intimate first-person slightly high three-quarter library-table angle with offered headphone earcup foreshortened forward, medium shot",
     "promptTokens": [
       "library",
       "bookshelf",
@@ -31,7 +31,12 @@
       "medium shot",
       "sitting",
       "closed history book",
-      "dappled sunlight"
+      "dappled sunlight",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
     "sceneTags": [
       "library",
@@ -42,9 +47,14 @@
       "intimacy",
       "blushing",
       "gentle_gaze",
-      "peaceful"
+      "peaceful",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "foreshortening",
+      "depth_of_field"
     ],
-    "promptProse": "At the sunlit wooden library table, she holds her blue-and-black headphones clear of her neck and offers one earcup toward the viewer with a shy, inviting smile. A closed history book lies on the table beside her.",
+    "promptProse": "Viewed from an intimate first-person slightly elevated three-quarter perspective across the dappled wooden library table, Miku slips her signature blue headphones forward offering one earcup toward the viewer with a shy inviting blush.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -62,6 +72,6 @@
       "5-toubun_no_hanayome"
     ],
     "identityProseOverride": "Adult Nakano Miku from The Quintessential Quintuplets, a quiet woman with medium chestnut-brown hair falling over one eye, deep-blue eyes, and a shy expression.",
-    "animaCaption": "She holds the headphones clear of her neck and offers one earcup toward the viewer."
+    "animaCaption": "Viewed from an intimate first-person slightly elevated angle across the sunlit library table, she leans in beside her history book extending one headphone earcup forward with a soft blushing smile."
   }
 }

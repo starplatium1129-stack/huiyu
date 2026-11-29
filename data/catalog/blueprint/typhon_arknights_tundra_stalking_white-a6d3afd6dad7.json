@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_tundra_stalking_white",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 698,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "typhon_arknights_tundra_stalking_white",
     "characterId": "typhon_arknights",
@@ -16,7 +16,7 @@
     "mood": "有点腼腆的期待",
     "lighting": "咖啡店柔和窗光",
     "timeOfDay": "下午",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter cafe-table view as she pulls out the opposite chair",
     "outfitId": "rhodes_casual_knit",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -30,7 +30,10 @@
       "hand_on_chair",
       "looking_at_viewer",
       "light_smile",
-      "cowboy_shot"
+      "cowboy_shot",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
     "promptTokens": [
       "cafe",
@@ -42,13 +45,15 @@
       "looking up",
       "smile",
       "steam",
-      "window light"
+      "window light",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Seated at the small cafe table, Typhon draws the empty chair across from her outward for the arriving viewer, looking up with a welcoming smile. Two hot drinks send thin steam into the soft window light.",
+    "promptProse": "Framed from a welcoming slightly high three-quarter perspective approaching the window-side cafe table, Typhon reaches across to pull out the empty seat and looks up warmly beside two steaming cups in soft afternoon daylight.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She draws the opposite chair outward for the arriving viewer, two hot drinks steaming beside her."
+    "animaCaption": "Viewed from an approaching slightly high three-quarter angle beside the sunlit window cafe table, Typhon draws the empty opposite chair outward for the viewer while looking up with a soft welcoming smile. Two hot drinks curl thin wisps of steam in clear window light."
   }
 }

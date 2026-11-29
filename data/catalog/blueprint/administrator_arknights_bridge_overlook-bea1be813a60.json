@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_bridge_overlook",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 750,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_bridge_overlook",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "mood": "轻松自在的约会笑意",
     "lighting": "露台遮阳伞下明亮柔光",
     "timeOfDay": "午后",
-    "camera": "cowboy shot, eye level",
+    "camera": "approaching first-person slightly low three-quarter angle on terrace, cowboy shot",
     "outfitId": "graphite_city_layers",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -30,7 +30,11 @@
       "hand_on_chair",
       "looking_at_viewer",
       "smile",
-      "cowboy_shot"
+      "cowboy_shot",
+      "pov",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
     "promptTokens": [
       "outdoors",
@@ -48,13 +52,17 @@
       "soft lighting",
       "afternoon",
       "parasol",
-      "shade"
+      "shade",
+      "pov",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field"
     ],
-    "promptProse": "She draws back the empty chair for the viewer and turns with a small smile. Parasol-filtered afternoon light crosses the two drinks and shared cake on the terrace table.",
+    "promptProse": "Captured from an approaching, slightly low three-quarter first-person perspective across the terrace cafe, she pulls back the empty chair for the viewer with a small smile while parasol-filtered afternoon light crosses the two drinks and shared cake.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She pulls out the empty chair toward the viewer."
+    "animaCaption": "Captured from an approaching first-person three-quarter angle on the cafe terrace, she draws back the empty chair toward you with a gentle afternoon smile."
   }
 }

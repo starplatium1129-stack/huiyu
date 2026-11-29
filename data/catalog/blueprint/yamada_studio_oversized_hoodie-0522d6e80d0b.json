@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_studio_oversized_hoodie",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1492,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_studio_oversized_hoodie",
     "title": "山田杏奈 · 拍摄休息室大号卫衣的大长腿瘫坐",
@@ -16,7 +16,7 @@
     "action": "散发坐在摄影休息室沙发上，抬头望向软糖袋，伸手指示自己也想尝一颗。",
     "timeOfDay": "afternoon",
     "lighting": "warm dressing-room mirror lamps",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter view looking down toward the dressing-room sofa",
     "mood": "大型犬撒娇、惊人大长腿",
     "sceneTags": [
       "dressing_room",
@@ -30,9 +30,12 @@
       "gummy_candy_packet",
       "hopeful_smile",
       "vanity_lights",
-      "medium_shot"
+      "medium_shot",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up"
     ],
-    "promptProse": "Yamada is seated deep in the leather dressing-room sofa in her oversized charcoal hoodie and denim shorts, long black hair loose around her shoulders. A short-haired man in a faded blue denim jacket stands beside the sofa and extends a clear bag of gummies from his hand. She looks up from her seat and points one finger toward the offered bag while her hair tie rests on the cushion.",
+    "promptProse": "Viewed from a warm slightly high three-quarter perspective overlooking the dressing-room leather sofa, Yamada lounges deep in an oversized charcoal hoodie and denim shorts with her hair tie tossed on the cushion, gazing up brightly and pointing one finger toward the clear gummy packet extended by a standing companion in a faded blue denim jacket.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -45,7 +48,9 @@
       "pointing",
       "gummy bag",
       "hair tie",
-      "mirror lamps"
+      "mirror lamps",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -58,6 +63,6 @@
       "date"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Yamada is seated deep in the leather dressing-room sofa in her oversized charcoal hoodie and denim shorts, long black hair loose around her shoulders. A short-haired man in a faded blue denim jacket stands beside the sofa and extends a clear bag of gummies from his hand. She looks up from her seat and points one finger toward the offered bag while her hair tie rests on the cushion."
+    "animaCaption": "Captured from a slightly high three-quarter angle over the dressing-room leather sofa lit by vanity bulbs, Yamada sinks back in her oversized charcoal hoodie and denim shorts, looking up eagerly and pointing at a clear gummy bag offered by a short-haired man in a faded denim jacket standing beside her. Her long black hair tumbles loose beside the hair tie resting on the cushion."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_winter_park_scarf_hand_pocket",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1334,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "围着红围巾，将一只手伸进视角大衣口袋取暖，呼着热气侧首微笑",
-    "camera": "cowboy shot, eye level, winter romantic walk",
+    "camera": "cowboy shot, slightly low-angle three-quarter side-walking view along the snowy park path",
     "category": "冬日漫步",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "冬日纯爱",
     "negativeTokens": [],
     "outfitId": "sfw_winter_trench_red_scarf",
-    "promptProse": "Ciel wears her beige trench coat and long red scarf as she walks beside her companion, a short, dark-haired man in a charcoal wool coat. Her breath clouds as she slips her cold hand into his coat pocket and their fingers interlace. He turns toward her as park lamps begin to glow by the snowy bench.",
+    "promptProse": "Framed from a slightly low three-quarter side-walking perspective down the snow-dusted park path, Ciel strolls in her beige trench coat, glasses, and long red scarf beside a short dark-haired man in a charcoal wool coat. Her breath clouds in the chilly air as she tucks her hand into his coat pocket and laces their fingers together beneath newly lit streetlights.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -36,7 +36,10 @@
       "steaming breath",
       "happy smile",
       "blush",
-      "streetlight"
+      "streetlight",
+      "three-quarter view",
+      "slightly low angle",
+      "side angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -48,11 +51,14 @@
       "steaming_breath",
       "glasses",
       "happy_smile",
-      "blush"
+      "blush",
+      "three_quarter_view",
+      "low_angle",
+      "side_angle"
     ],
     "timeOfDay": "冬日黄昏",
     "title": "希耶尔 · 冬日公园的暖袋牵手",
     "compositionIntent": "group",
-    "animaCaption": "Ciel, with a blue bob, glasses and a red scarf, slips her hand into the pocket of the man beside her. He has short dark curls and a charcoal wool coat, and turns toward her as their hands meet inside his pocket."
+    "animaCaption": "Captured from a slightly low three-quarter angle along the lamp-lit snowy park path, Ciel walks beside her dark-haired companion in a beige trench coat and red scarf, slipping her chilled hand into his charcoal coat pocket. Steaming winter breath curls in the air as he turns toward her blushing, happy smile."
   }
 }

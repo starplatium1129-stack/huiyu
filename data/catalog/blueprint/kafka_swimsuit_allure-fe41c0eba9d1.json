@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3285,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_swimsuit_allure",
     "characterId": "kafka",
@@ -14,7 +14,7 @@
     "location": "悬崖边缘私人会所孤立海景木质悬空观景露台",
     "timeOfDay": "傍晚日落",
     "lighting": "深红熔金般的夕阳余晖平铺在海面，逆光将曼妙起伏的惊艳剪影与红酒杯中的暗红光芒点缀得神秘华美",
-    "camera": "medium shot, low angle, cinematic neo-noir elegance, spellbinding gaze",
+    "camera": "medium shot, cinematic low-angle three-quarter view across the sunset cliff daybed",
     "mood": "神秘从容、无法挣脱的命运掌控与隐秘深沉的怜爱",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "magenta_hair",
       "sunset_ocean",
       "enigmatic_allure",
-      "curvy_silhouette"
+      "curvy_silhouette",
+      "low_angle",
+      "from_below",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
       "1girl",
@@ -49,11 +53,15 @@
       "dramatic sunset glow",
       "alluring confident smile",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "medium shot",
+      "low angle",
+      "from below",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Kafka reclines with effortless seductive mastery on a cliffside daybed overlooking an ocean sunset in her wine-red spiderweb cutout monokini, tilting a wine glass with an enigmatic, affectionate smile.",
-    "animaCaption": "Deep wine-red sunset hues bathe the dizzying cliff overlook as the Stellaron Hunter savors a rare unscripted pause.",
+    "promptProse": "Framed from a neo-noir low three-quarter perspective beside a cliffside lounge daybed overlooking the crimson ocean sunset, Kafka reclines in her wine-red spiderweb cutout monokini tilting a wine glass with effortless, captivating poise.",
+    "animaCaption": "Shot from a sleek cinematic low three-quarter angle beside the round cliffside daybed at sunset, Kafka reclines effortlessly in her wine-red spiderweb cutout monokini with sunglasses perched on her magenta hair. Holding a glass of red wine, she meets the viewer with an enigmatic, spellbinding smile against the glowing ocean horizon.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

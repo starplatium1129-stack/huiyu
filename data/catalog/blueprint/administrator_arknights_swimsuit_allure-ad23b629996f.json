@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3365,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "administrator_arknights_swimsuit_allure",
     "characterId": "administrator_arknights",
@@ -26,7 +26,7 @@
     "location": "海滨近海人工潮汐勘测浮台与浮桥边缘",
     "timeOfDay": "清晨",
     "lighting": "初升红日穿透近海晨雾洒下的清亮晨光，金属浮台反射冷冽高光与水波反光",
-    "camera": "cowboy shot, slightly low angle, crisp morning horizon",
+    "camera": "slightly low three-quarter side angle along offshore railing, looking back, depth of field",
     "mood": "冷静沉着、专注干练与难得的临海整休",
     "description": "近海潮汐勘测平台的金属栈桥在晨风中微微起伏。管理员身着黑黄相间的机能竞速泳装，微湿的发梢略显凌乱，单手扶在栏杆上确认战术手环的数据读数。察觉到脚步声，她抬起冷峻明晰的眼眸，语气干脆却不乏关切——「潮汐峰值已经平稳，水温还在回升。开拓任务暂歇的两小时里，你随时可以下水，我会在这里警戒。」",
     "sceneTags": [
@@ -37,7 +37,11 @@
       "front_zipper",
       "railing",
       "windblown_hair",
-      "looking_at_viewer"
+      "looking_at_viewer",
+      "three_quarter_view",
+      "from_side",
+      "looking_back",
+      "slightly_low_angle"
     ],
     "promptTokens": [
       "1girl",
@@ -52,9 +56,13 @@
       "ocean mist",
       "cool breeze",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "three-quarter view",
+      "from side",
+      "looking back",
+      "slightly low angle"
     ],
-    "promptProse": "Female Endministrator stands firmly on the steel railing of an offshore tide station at dawn, clad in her black and yellow zip-front athletic swimsuit, checking the horizon with focused, composed eyes.",
-    "animaCaption": "Crisp dawn sunlight gleams across the metallic survey platform as the sea wind catches her sleek short hair."
+    "promptProse": "Photographed from a slightly low three-quarter side angle along the steel railing of an offshore tide station at dawn, Female Endministrator pauses in her black-and-yellow zip-front athletic swimsuit and glances back with calm focus over the misty ocean horizon.",
+    "animaCaption": "Photographed from a slightly low three-quarter side angle along the offshore steel rail, she turns her gaze back as dawn sea wind sweeps her sleek short hair."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3369,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "typhon_arknights_swimsuit_allure",
     "characterId": "typhon_arknights",
@@ -14,7 +14,7 @@
     "location": "极北苔原消融汇入冰海的浮冰浅滩",
     "timeOfDay": "清晨",
     "lighting": "极地晨曦的纯净白光与浮冰折射出的剔透淡蓝",
-    "camera": "动感低机位仰拍，浮冰晶莹剔透，猎手身形矫健",
+    "camera": "动感低机位斜角仰拍（low angle, from below, dynamic angle, three-quarter view），浮冰晶莹剔透，猎手身形矫健",
     "mood": "警惕矫健、野性纯粹、对同伴的真挚信赖",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "hunter_bow",
       "squatting_alert",
       "crisp_dawn",
-      "pure_wilderness"
+      "pure_wilderness",
+      "low_angle",
+      "from_below",
+      "dynamic_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "beast ears",
@@ -44,11 +48,16 @@
       "hunting bow",
       "crouching",
       "arctic sea",
-      "morning light"
+      "morning light",
+      "low angle",
+      "from below",
+      "dynamic angle",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Typhon crouching alertly upon a large translucent sea ice floe drifting in a frigid northern cove at dawn. She wears an agile earth-toned and pelt-white bikini accented with soft white fur trims and carved bone clasps. Clasping a composite hunting bow while her animal ears perk against the icy air, her fierce golden gaze softens with genuine camaraderie as the morning sun casts crystalline azure reflections.",
-    "animaCaption": "Typhon crouching alertly upon a large translucent sea ice floe drifting in a frigid northern cove at dawn. She wears an agile earth-toned and pelt-white bikini accented with soft white fur trims and carved bone clasps.",
+    "promptProse": "Captured from a dynamic low three-quarter angle beside the icy northern cove at dawn, Typhon crouches with hunter agility on a gleaming sea ice floe in her fur-trimmed earth-and-white bikini, clasping her composite bow as crisp morning light refracts across azure ice.",
+    "animaCaption": "Shot from a crisp dynamic low three-quarter angle rising from the frigid arctic waterline, Typhon crouches alertly atop a translucent drifting ice floe gripping her composite hunting bow in an earth-toned, white-fur-trimmed bikini with bone clasps. Crisp dawn light ignites crystalline azure reflections around her perked ears and focused golden gaze.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

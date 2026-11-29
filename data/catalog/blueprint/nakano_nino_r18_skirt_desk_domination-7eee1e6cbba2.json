@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_skirt_desk_domination",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1861,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_r18_skirt_desk_domination",
     "characterId": "nakano_nino",
@@ -21,7 +21,7 @@
     "timeOfDay": "黄昏",
     "mood": "霸道索求",
     "lighting": "窗帘缝隙透入的金红夕阳浓烈斜照",
-    "camera": "cowboy shot, eye level",
+    "camera": "intense first-person low-angle seated perspective looking up at straddling Nino against blazing amber classroom sunset, cowboy shot",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -35,7 +35,12 @@
       "chair",
       "sunset",
       "warm lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "pov",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "classroom",
@@ -47,15 +52,20 @@
       "black_thighhighs",
       "heavy_blush",
       "dominant",
-      "sunset"
+      "sunset",
+      "pov",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "In an empty classroom washed in deep amber sunset light, Nino sits astride her partner on a wooden chair with one hand planted boldly against his chest and tear-rimmed eyes fixed intently on his face.",
+    "promptProse": "Seen from an intense first-person low-angle perspective looking up from the wooden chair in the amber sunset classroom, Nino straddles her partner’s lap with one palm planted firmly on his chest and tear-rimmed eyes blazing with fierce affection.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Straddling her partner's lap atop a chair in the locked sunset-lit classroom, she wears her cream uniform sweater above her lifted black pleated skirt and shifted white lace panties, pressing one palm firmly on his chest with fierce tearful blush.",
+    "animaCaption": "Seen from an intense first-person low-angle perspective looking up from the wooden chair in the locked sunset classroom, Nino straddles your lap in her cream uniform sweater, lifted black pleated skirt, black thigh-highs, and shifted white lace panties, planting one hand firmly on your chest with fierce tear-rimmed blush.",
     "compositionIntent": "group",
     "nsfwTokens": [
       "white sweater",

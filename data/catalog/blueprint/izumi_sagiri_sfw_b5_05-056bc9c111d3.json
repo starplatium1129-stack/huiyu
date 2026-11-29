@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_sfw_b5_05",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1525,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_sfw_b5_05",
     "title": "和泉纱雾 · 第一次自己出门买书",
@@ -16,7 +16,7 @@
     "action": "攥住购物袋把手，深呼吸后迈出外出的第一步。",
     "timeOfDay": "日间",
     "lighting": "daylight",
-    "camera": "medium shot, environmental portrait",
+    "camera": "three-quarter side angle, slightly low angle, medium shot",
     "mood": "自然日常、细腻表情",
     "sceneTags": [
       "bookstore",
@@ -25,23 +25,27 @@
       "holding_bag",
       "cap",
       "face_mask",
-      "determined",
       "walking",
-      "street",
       "daylight",
+      "three_quarter_view",
+      "slightly_low_angle",
       "medium_shot"
     ],
-    "promptProse": "Gripping the shopping-bag handles, she takes her first step from the station bookstore into daylight; the passing pedestrians remain distant, soft shapes behind her tense shoulders.",
+    "promptProse": "Captured from a slightly low three-quarter side angle at the sunlit doorway of a station bookstore, Sagiri clutches her shopping-bag handles in her cap and face mask, taking a determined first step into daylight as blurred pedestrians pass behind her.",
     "promptTokens": [
       "shopping bag",
       "bookstore",
       "doorway",
-      "medium shot",
       "holding bag",
+      "cap",
+      "face mask",
       "walking",
       "tense",
       "daylight",
-      "street"
+      "street",
+      "three-quarter side view",
+      "slightly low angle",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +57,6 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She grips the bag handles and takes a step out of the bookstore into daylight."
+    "animaCaption": "Framed from a slightly low three-quarter side angle outside the station bookstore doorway, Sagiri grips her shopping bag tightly in her cap and mask as she steps nervously into daylight."
   }
 }

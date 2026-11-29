@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3282,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_swimsuit_allure",
     "characterId": "furina",
@@ -14,7 +14,7 @@
     "location": "临海古典歌剧院遗迹与碧波荡漾的露天水上舞台",
     "timeOfDay": "傍晚日落",
     "lighting": "壮丽耀眼的赤金与紫红色舞台级晚霞光芒，如同聚光灯般精准打在古老柱石与深蓝泳装上",
-    "camera": "cowboy shot, low angle looking up, dramatic theatrical presentation, operatic grandeur",
+    "camera": "grand low wide-angle three-quarter shot over flooded ruins, dramatic sunset depth of field",
     "mood": "戏剧夸张中蕴含的真实释怀、优雅尊贵与真情流露",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "silver_hair",
       "opera_train",
       "sunset_sky",
-      "operatic"
+      "operatic",
+      "from_below",
+      "low_angle",
+      "wide_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "1girl",
@@ -50,11 +54,15 @@
       "theatrical elegance",
       "slight blush",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from below",
+      "low angle",
+      "wide angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "promptProse": "Furina takes a grand theatrical curtsy upon a submerged classical marble pillar against a blazing operatic sunset, clad in her midnight-navy and lace-trimmed royal swimdress.",
-    "animaCaption": "Crimson dusk paints a dramatic natural stage as the former Hydro Archon offers a theatrical bow from the ancient ruins.",
+    "promptProse": "Shot from a grand low wide-angle perspective looking up from the water over submerged classical ruins, Furina performs an operatic curtsy atop an ancient marble pillar against a blazing crimson sunset in her midnight-navy lace swimdress and sheer opera train.",
+    "animaCaption": "Shot from a grand low wide-angle perspective over the flooded marble ruins, Furina offers a theatrical curtsy against the blazing crimson sunset.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

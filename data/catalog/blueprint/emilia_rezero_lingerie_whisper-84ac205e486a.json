@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3223,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_lingerie_whisper",
     "characterId": "emilia_rezero",
@@ -14,7 +14,7 @@
     "location": "罗兹瓦尔宅邸爱蜜莉雅豪华客房天鹅绒大床前",
     "timeOfDay": "睡前",
     "lighting": "客房壁灯暖黄的柔和光圈，洒在银发与雪白薄纱睡裙上，烘托出纯白无瑕的梦幻氛围",
-    "camera": "充满初恋圣洁感的中近景正面镜头，捕捉半精灵少女心扉初开的单纯与羞怯",
+    "camera": "tender slightly high three-quarter bedside angle in warm wall-sconce glow capturing angelic lilac chiffon nightgown and innocent smile, medium close-up",
     "mood": "纯洁无瑕、温柔治愈、宛如天使般的纯真爱意",
     "adult": true,
     "sampleRating": "R15",
@@ -34,7 +34,11 @@
       "hands_on_chest",
       "silver_hair",
       "violet_eyes",
-      "pure_angel"
+      "pure_angel",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "elf ears",
@@ -45,11 +49,16 @@
       "warm room",
       "wall lamp",
       "warm lighting",
-      "soft lighting"
+      "soft lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "medium close-up",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Emilia wishing a heartwarming goodnight from her bedroom inside Roswaal Manor. She wears an enchanting double-layered white and lilac chiffon nightgown cinched softly beneath the bust. Sitting demurely upon the bedpost with pointed elf ears peeking through silver tresses, her violet eyes gaze with innocent, heart-melting tenderness. The gentle amber radiance of a wall sconce wraps the velvet canopy bed in soothing warmth, catching crystalline silver reflections along her flowing hair.",
-    "animaCaption": "Emilia wishing a heartwarming goodnight from her bedroom inside Roswaal Manor. She wears an enchanting double-layered white and lilac chiffon nightgown cinched softly beneath the bust. The gentle amber radiance of a wall sconce wraps the velvet canopy bed in soothing warmth, catching crystalline silver reflections along her flowing hair.",
+    "promptProse": "Framed from a tender slightly elevated three-quarter perspective beside her velvet canopy bed inside Roswaal Manor, Emilia sits demurely in a double-layered white and lilac chiffon nightgown with pointed elf ears peeking through silver tresses as warm wall-sconce glow catches her gentle goodnight smile.",
+    "animaCaption": "Framed from a tender slightly elevated three-quarter bedside angle inside Roswaal Manor, Emilia sits on the velvet bed in her double-layered white and lilac chiffon nightgown wishing goodnight with innocent violet eyes. Warm wall-sconce amber light catches crystalline silver highlights along her flowing hair and elf ears.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

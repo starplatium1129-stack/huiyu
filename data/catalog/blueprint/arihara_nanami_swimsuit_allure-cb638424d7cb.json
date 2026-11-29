@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3503,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_swimsuit_allure",
     "characterId": "arihara_nanami",
@@ -26,7 +26,7 @@
     "location": "海边椰树林遮阴下的木栈平台",
     "timeOfDay": "午后",
     "lighting": "细碎的椰影在竹席与肌肤上洒下跳动的斑驳光点，柔和的漫反射光衬托出白里透红的肤质",
-    "camera": "medium shot, slightly high angle, warm and intimate summer atmosphere",
+    "camera": "intimate high-angle three-quarter shot looking down under dappled palm shade as she holds out sunscreen, looking up",
     "mood": "俏皮微嗔、兄妹般的亲昵撒娇与心口不一的关照",
     "description": "椰树的大片绿叶正好挡住了最刺眼的太阳。七海把草帽往后脑勺一推，盘腿坐在凉席上，气鼓鼓地把防晒乳塞到你手里，背过身露出一片白皙光洁的后颈与背脊——「真是的，老哥总是忘东忘西！背后的地方我自己够不到啦……听好了，要仔细涂匀，绝对不许借机做奇怪的事情，不然今天晚饭的甜点全没收！」",
     "sceneTags": [
@@ -36,7 +36,12 @@
       "straw_hat",
       "pouting",
       "kneeling_pose",
-      "intimate_moment"
+      "intimate_moment",
+      "from_above",
+      "high_angle",
+      "three_quarter_view",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "1girl",
@@ -53,9 +58,14 @@
       "palm tree shade",
       "dappled sunlight",
       "depth of field",
-      "cinematic lighting"
+      "cinematic lighting",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot"
     ],
-    "promptProse": "Arihara Nanami sits kneeling on a shaded beach mat in her sporty navy-and-yellow bikini, holding out a tube of sunscreen with a cute pout and flustered cheeks.",
-    "animaCaption": "Tropical palm fronds filter the blazing heat into cool patterned shade as she demands careful assistance."
+    "promptProse": "Seen from an intimate high-angle three-quarter perspective beneath dappled tropical palm shade, Arihara Nanami kneels on a bamboo beach mat in her sporty navy-and-yellow bikini and straw hat, glancing up with a cute pout and flushed cheeks as she holds out a tube of sunscreen.",
+    "animaCaption": "Seen from an intimate high-angle three-quarter view beneath dappled palm shade, Nanami kneels on the bamboo mat in her navy-and-yellow bikini holding out sunscreen with a cute flushed pout."
   }
 }

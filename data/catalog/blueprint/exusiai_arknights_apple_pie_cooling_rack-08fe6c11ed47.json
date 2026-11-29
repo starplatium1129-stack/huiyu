@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_apple_pie_cooling_rack",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 694,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "apple_pie_bakery_patissiere",
@@ -16,7 +16,7 @@
     "mood": "期待满足",
     "description": "烘焙间飘着苹果和肉桂的香气，穿着奶油色毛衣、百褶裙与苹果图案围裙的能天使站在操作台前。她戴好隔热手套，用双手把一盘刚出炉的苹果派稳稳放上冷却架，忍不住露出期待的笑容——「先等它凉一点！这次边缘烤得刚刚好！」",
     "action": "戴着隔热手套，双手把烤盘放在台面的冷却架上",
-    "promptProse": "Both oven-mitted hands hold the tray level as she lowers it onto the cooling rack. Morning window light meets the oven's amber glow on the apple pie crust.",
+    "promptProse": "Viewed from a warm slightly high three-quarter perspective over the bakery worktop, Exusiai lowers a freshly baked apple pie onto the wire cooling rack with both oven-mitted hands as morning window light meets warm amber oven glow.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -29,9 +29,13 @@
       "both hands",
       "cooling rack",
       "window light",
-      "oven glow"
+      "oven glow",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "camera": "medium shot, worktop at waist height with tray and gloved hands visible",
+    "camera": "warm slightly high three-quarter kitchen-counter angle framing steaming golden apple pie tray lowering onto cooling rack, medium shot",
     "lighting": "清晨窗光与烤箱余光",
     "recommendedSize": "1152x1536",
     "adult": false,
@@ -51,9 +55,13 @@
       "standing",
       "morning_light",
       "oven_glow",
-      "medium_shot"
+      "medium_shot",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Both oven-mitted hands keep the tray level as she lowers it onto the cooling rack."
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle over the sunlit bakery counter, she holds the tray level with both oven-mitted hands lowering a freshly baked apple pie onto the cooling rack."
   }
 }

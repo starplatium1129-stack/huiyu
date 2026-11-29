@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_casual_black_cafe_patisserie",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19067,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "id": "pc_sorasaki_hina_casual_black_cafe_patisserie",
     "characterId": "sorasaki_hina",
@@ -15,7 +15,7 @@
     "action": "坐于窗边餐桌轻搅红茶，神色安然地望向对面",
     "timeOfDay": "周末午后",
     "lighting": "临街木格窗斜射的暖金午后光线与柔暖店内吊灯",
-    "camera": "平视中景，红茶杯、覆盆子蛋糕与复古红缎带细节入画",
+    "camera": "high tabletop angle, from above, looking up across tea cup and berry cake, blurred foreground, medium shot",
     "mood": "难得的安宁、温柔松弛、小巧优雅",
     "category": "休日日常",
     "compositionIntent": "single",
@@ -30,7 +30,12 @@
       "sitting",
       "soft_smile",
       "afternoon_sunlight",
-      "indoors"
+      "indoors",
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field",
+      "blurred_foreground"
     ],
     "promptTokens": [
       "quiet patisserie cafe",
@@ -41,10 +46,15 @@
       "soft relaxed smile",
       "warm afternoon window light",
       "medium shot",
-      "indoors"
+      "indoors",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field",
+      "blurred foreground"
     ],
-    "promptProse": "Taking a rare quiet weekend afternoon at a sunlit window table inside a corner patisserie, Hina gently stirs her cup of black tea beside a small berry mousse cake. Warm sunlight highlights the white lace trim and crimson velvet ribbon of her dark gothic short dress while her usual guarded expression softens into peaceful ease.",
-    "animaCaption": "Seated at a sunlit patisserie window table with tea and cake, she relaxes into a soft, unhurried smile.",
+    "promptProse": "Captured from a cozy high-angle tabletop perspective looking down across a sunlit corner patisserie window seat, Hina gently stirs her black tea beside a berry mousse cake and looks up with peaceful ease as afternoon sunlight catches the white lace trim and crimson velvet ribbon of her gothic dress.",
+    "animaCaption": "Captured from a cozy high tabletop angle above her sunlit patisserie window seat, she gently stirs her black tea beside berry mousse cake and looks up with an unhurried smile.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

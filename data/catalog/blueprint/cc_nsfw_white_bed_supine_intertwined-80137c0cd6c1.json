@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_white_bed_supine_intertwined",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1318,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "侧卧在纯白真丝床榻上，翠绿长发如瀑散落枕畔，单手轻抵心口，金眸在清冷月色与床头微光中柔和凝视",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "intimate slightly high three-quarter bedside angle looking down across moonlit white silk sheets, bare shoulders, and tender golden gaze, cowboy shot",
     "category": "私密温存",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -24,7 +24,7 @@
     "negativeTokens": [],
     "nsfwProse": "Unclothed beneath the loosely drawn white silk sheet, her bare shoulders, collarbone, smooth back, and slender legs catch the cool silver moonlight.",
     "outfitId": "nsfw_nude",
-    "promptProse": "On a quiet white silk bed washed in window moonlight and a soft bedside rim light, C.C. reclines on her side with one arm folded beneath her cheek and her other palm resting lightly against her chest, meeting the viewer's eyes with rare, unguarded warmth.",
+    "promptProse": "Viewed from an intimate slightly high three-quarter perspective over smooth white silk bedding washed in silver moonlight and warm bedside rim light, nude C.C. rests on her side with one palm lightly over her chest, meeting the viewer with rare unguarded warmth.",
     "promptTokens": [
       "lying",
       "on side",
@@ -38,7 +38,11 @@
       "moonlight",
       "warm lighting",
       "night",
-      "cowboy shot"
+      "cowboy shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -49,7 +53,11 @@
       "green_hair",
       "golden_eyes",
       "lying_on_side",
-      "moonlight"
+      "moonlight",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "深夜",
     "title": "C.C. · 纯白床榻的深情仰卧交付",
@@ -61,7 +69,7 @@
       "collarbone",
       "bare legs"
     ],
-    "animaCaption": "Lying nude on her side across smooth white silk bedsheets with the sheet draped low over her waist, she pillows her head on one arm and rests her other hand gently over her heart while gazing softly at the viewer in blended moonlight and bedside glow.",
+    "animaCaption": "Viewed from an intimate slightly high three-quarter bedside angle across moonlit white silk sheets, nude C.C. reclines on her side with the sheet draped low over her waist, pillowing her head on one arm and resting her other palm gently over her heart with warm unguarded eyes.",
     "compositionIntent": "single"
   }
 }

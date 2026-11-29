@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_sunset_grain_selection",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 710,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "id": "shu_arknights_sunset_grain_selection",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "mood": "回家时轻松而自然的关心",
     "lighting": "门前夕阳与玄关暖光",
     "timeOfDay": "傍晚",
-    "camera": "full body, eye level",
+    "camera": "welcoming slightly low three-quarter entryway full-body angle framing open sunset doorway, vegetable bag, and curved tail",
     "outfitId": "standard",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -26,7 +26,11 @@
       "smile",
       "standing",
       "sunset",
-      "full_body"
+      "full_body",
+      "pov",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "shopping bag",
@@ -38,9 +42,13 @@
       "standing",
       "looking at viewer",
       "smile",
-      "warm lighting"
+      "warm lighting",
+      "pov",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "One hand holds the door while the other carries the vegetable bag; she smiles toward the offscreen companion, her tail clear of the threshold between sunset and warm entryway light.",
+    "promptProse": "Seen from a welcoming slightly low three-quarter full-body perspective inside the warm entryway, Shu holds the open door with one hand and carries a grocery bag in the other, greeting her returning companion with a gentle smile backlit by sunset.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
@@ -48,6 +56,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "One hand holds the door, the other the vegetable bag; her tail clears the threshold."
+    "animaCaption": "Seen from a welcoming slightly low three-quarter full-body entryway angle between golden sunset and warm hall light, Shu holds the door with one hand and a bag of fresh vegetables in the other, tail clear of the threshold."
   }
 }

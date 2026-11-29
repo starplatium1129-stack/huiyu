@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "miyabi_shrine_veranda_tea_break",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1065,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "端庄跪坐在缘侧捧茶碗啜饮，微风吹拂巫女大袖与狐耳，眼神沉静平和",
-    "camera": "medium shot, eye level, serene composition",
+    "camera": "medium shot, slightly high-angle diagonal three-quarter view along the red shrine veranda",
     "category": "日常雅韵",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "静谧清幽",
     "negativeTokens": [],
     "outfitId": "traditional_miko",
-    "promptProse": "Miyabi kneels on the shrine veranda, lifting the matcha bowl to her lips with both hands. Morning light filtered through the garden trees falls across the red wood beside a few windblown ginkgo leaves.",
+    "promptProse": "Framed from a quiet slightly high diagonal three-quarter perspective along the crimson wooden shrine engawa, Miyabi kneels in composed stillness lifting a matcha bowl with both hands as morning tree-filtered light touches drifting autumn ginkgo leaves.",
     "promptTokens": [
       "kneeling",
       "matcha",
@@ -32,7 +32,10 @@
       "drinking",
       "dappled sunlight",
       "ginkgo leaves",
-      "medium shot"
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view",
+      "diagonal composition"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,10 +46,13 @@
       "tea",
       "drinking",
       "fox_ears",
-      "autumn_leaves"
+      "autumn_leaves",
+      "high_angle",
+      "three_quarter_view",
+      "diagonal_composition"
     ],
     "timeOfDay": "上午",
     "title": "星见雅 · 神社回廊的静心抹茶",
-    "animaCaption": "Both hands raise the matcha bowl to her lips above the red wooden veranda."
+    "animaCaption": "Viewed from a serene slightly high diagonal three-quarter angle along the red wooden shrine veranda, Miyabi kneels calmly raising a matcha bowl to her lips with both hands. Morning light filtered through autumn foliage scatters golden ginkgo leaves and dappled shadows across the timber."
   }
 }

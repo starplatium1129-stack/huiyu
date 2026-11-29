@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_backstage_note",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2501,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_backstage_note",
     "characterId": "mitsukasa_ayase",
@@ -16,27 +16,41 @@
     "action": "她把字条收进口袋，准备出去找你",
     "timeOfDay": "evening",
     "lighting": "warm dressing room light",
-    "camera": "medium shot",
+    "camera": "warm over-the-shoulder three-quarter vanity angle catching her tender smile and mirror reflection, medium shot",
     "mood": "温柔",
-    "promptProse": "In a dimly lit backstage dressing room, Ayase leans over a vanity table strewn with performance makeup and brushes, gently reading a small, handwritten note nestled within a large, vibrant bouquet. The warm vanity bulbs create a soft, inviting halo around her, reflecting in the mirror and highlighting the quiet joy on her face as she tenderly folds the paper.",
+    "promptProse": "Viewed from a tender over-the-shoulder three-quarter angle beside the dimly lit backstage vanity table, Ayase gently reads and folds a small handwritten note pulled from a vibrant bouquet as warm vanity bulbs cast a soft halo across her mirror reflection.",
     "promptTokens": [
-      "backstage dressing room",
-      "vanity table",
-      "performance makeup and brushes",
-      "vibrant bouquet",
-      "holding handwritten note",
-      "warm vanity bulbs",
+      "dim backstage dressing room",
+      "vanity table with makeup brushes",
+      "vibrant floral bouquet",
+      "holding handwritten note gently",
+      "warm glowing vanity bulbs",
       "mirror reflection",
-      "tender expression",
-      "intimate atmosphere",
-      "medium shot"
+      "tender joyful expression",
+      "intimate quiet moment",
+      "over-the-shoulder",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "The note came from her partner and rests in her hands.",
+    "animaCaption": "Viewed from a tender over-the-shoulder three-quarter angle past glowing vanity bulbs, she folds a private handwritten note from the bouquet while her soft joy reflects in the dressing mirror.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dressing_room",
+      "vanity_table",
+      "floral_bouquet",
+      "handwritten_note",
+      "mirror_reflection",
+      "vanity_bulbs",
+      "tender_smile",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_moonlit_courtyard",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 746,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_moonlit_courtyard",
     "characterId": "zhuang_fangyi_arknights",
@@ -16,7 +16,7 @@
     "mood": "含蓄而自然的依恋",
     "lighting": "雨天窗光与客厅暖灯",
     "timeOfDay": "下午",
-    "camera": "medium shot, eye level",
+    "camera": "medium shot, slightly high-angle three-quarter living-room sofa view looking back beside rainy glass",
     "outfitId": "jade_city_cardigan",
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -31,7 +31,10 @@
       "looking_at_viewer",
       "outstretched_hand",
       "light_smile",
-      "upper_body"
+      "upper_body",
+      "high_angle",
+      "three_quarter_view",
+      "looking_back"
     ],
     "promptTokens": [
       "cushion",
@@ -46,15 +49,18 @@
       "smile",
       "blanket on knees",
       "rainy window light",
-      "lamp"
+      "lamp",
+      "medium shot",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Zhuang Fangyi moves the cushion aside to make room for the viewer, turning back with a smile above the folded blanket on her knees. Cool rainy-window light meets the warm lamp across the two cups of tea and sliced pears.",
+    "promptProse": "Seen from a cozy slightly high three-quarter perspective beside the living-room couch on a rainy evening, Zhuang Fangyi moves a pillow aside to invite the viewer closer, glancing back warmly above a folded knee blanket beside steaming tea and sliced pears.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She makes room for the viewer beside the two cups and sliced pears."
+    "animaCaption": "Framed from a comforting slightly high three-quarter angle across the rain-lit living room sofa, Zhuang Fangyi shifts a cushion aside to make space for the viewer and looks back with a warm smile above the folded blanket on her knees. Cool rainy window glow blends with warm lamplight over two cups of tea and sliced pears."
   }
 }

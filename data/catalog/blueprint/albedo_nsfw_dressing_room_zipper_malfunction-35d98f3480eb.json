@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_nsfw_dressing_room_zipper_malfunction",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1310,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "albedo_nsfw_dressing_room_zipper_malfunction",
     "title": "雅儿贝德 · 更衣室礼服脱落的失控低语",
@@ -15,29 +15,28 @@
     "action": "白裙半脱至腹部一手伸到背后够拉链，饱满胸部完全外露，双腿夹紧单手抚向腿心娇喘",
     "timeOfDay": "深夜",
     "lighting": "更衣室明亮柔和的壁灯与落地镜反光",
-    "camera": "cowboy shot, eye level",
+    "camera": "over-the-shoulder mirror angle, three-quarter cowboy shot",
     "mood": "色气诱惑",
     "sceneTags": [
       "dressing_room",
       "mirror",
-      "clothes_lift",
       "dress_pull",
       "bare_breasts",
-      "exposed_breasts",
-      "pink_nipples",
       "white_dress",
       "black_wings",
-      "curved_horns",
       "hand_between_legs",
-      "heavy_blush"
+      "over_the_shoulder",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
-    "promptProse": "Her dress has slipped to her waist as she reaches behind her back for the zipper, her other hand between her legs. Soft wall lamps reflect in the dressing-room mirror.",
+    "promptProse": "Captured from a voyeuristic over-the-shoulder three-quarter angle angled toward the tall dressing-room mirror, Albedo stands with her white formal gown slipped completely to her waist, exposing her bare breasts beneath her gold-and-emerald collar. While one hand reaches behind her black wings for the stubborn rear zipper, her other hand slips between her thighs in heavy blush under warm wall sconces.",
     "promptTokens": [
       "dressing room",
       "mirror",
       "white dress",
       "open clothes",
       "topless",
+      "bare breasts",
       "hand behind back",
       "legs together",
       "blush",
@@ -45,7 +44,10 @@
       "green gemstone",
       "mirror reflection",
       "hand between legs",
-      "soft lighting"
+      "soft lighting",
+      "over-the-shoulder",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -60,6 +62,6 @@
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
-    "animaCaption": "One hand reaches for the rear zipper; the other stays between her legs."
+    "animaCaption": "Framed from an intimate over-the-shoulder three-quarter angle catching her mirror reflection in a lamp-lit dressing room, Albedo's white gown slips down to her waist baring her breasts as one hand fumbles behind her back for the zipper while her other hand presses flush between her thighs."
   }
 }

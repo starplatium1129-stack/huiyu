@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_art_room_pencil_gaze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2033,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "school_blazer",
@@ -17,30 +17,43 @@
     "action": "嘴里轻咬铅笔末端，听到脚步声猛然回头，耳尖羞红慌忙遮挡画纸",
     "timeOfDay": "sunset",
     "lighting": "blazing golden hour sunset flooding through tall windows",
-    "camera": "cowboy_shot",
+    "camera": "over-the-shoulder angle, looking back, cowboy shot",
     "mood": "傲娇与温存",
-    "promptProse": "Turning abruptly from her canvas in the sunset-flooded school art room, Eriri Spencer Sawamura bites the tip of her drawing pencil. Her twin blonde tails gleam golden against the light as her blue eyes flash with a furious, deeply flustered tsundere blush.",
+    "promptProse": "Framed from a dramatic over-the-shoulder angle beside her canvas easel in a sunset-drenched school art room, Eriri Spencer Sawamura turns abruptly with a drawing pencil caught between her lips. Golden-hour rays rim her long blonde twintails as her blue eyes flash in deeply flustered tsundere indignation.",
     "promptTokens": [
       "1girl",
       "solo",
       "twintails",
       "fang",
-      "school_uniform",
+      "school uniform",
       "easel",
       "canvas",
       "pencil",
-      "biting_pencil",
-      "art_room",
+      "biting pencil",
+      "art room",
       "sunset",
-      "golden_hour",
-      "heavy_blush",
+      "golden hour",
+      "heavy blush",
       "tsundere",
-      "cowboy_shot"
+      "over-the-shoulder",
+      "looking back",
+      "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Eriri biting her pencil turning around with a furious tsundere blush.",
+    "animaCaption": "Caught from an over-the-shoulder angle in a golden sunset art room, Eriri whips around from her easel with a drawing pencil between her teeth, her golden twintails catching the light against a furious tsundere blush.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "art_room",
+      "easel",
+      "canvas",
+      "biting_pencil",
+      "sunset",
+      "heavy_blush",
+      "over_the_shoulder",
+      "looking_back",
+      "cowboy_shot"
+    ]
   }
 }

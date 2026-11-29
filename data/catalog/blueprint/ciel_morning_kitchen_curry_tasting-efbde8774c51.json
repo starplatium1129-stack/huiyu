@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ciel_morning_kitchen_curry_tasting",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1330,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "把吹凉的咖喱勺递向视角，微微吐舌轻笑，眼眸满是期待",
-    "camera": "cowboy shot, eye level, warm domestic view",
+    "camera": "cowboy shot, slightly low-angle three-quarter view across the sunlit kitchen counter",
     "category": "晨间女友",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "温馨贤惠",
     "negativeTokens": [],
     "outfitId": "sfw_curry_lace_apron",
-    "promptProse": "She offers the cooled spoonful of curry toward the viewer, smiling with her tongue slightly out. Morning sun reaches her expectant face, the spoon and the steaming pot.",
+    "promptProse": "Seen from a slightly low three-quarter angle across the sunlit kitchen counter, Ciel leans in holding out a cooled spoonful of curry with a gentle blush and her tongue playfully peeking out. Morning sun highlights her glasses, the outstretched spoon, and the steaming pot beside her.",
     "promptTokens": [
       "kitchen",
       "glasses",
@@ -36,7 +36,9 @@
       "tongue out",
       "gentle smile",
       "blush",
-      "sunlight"
+      "sunlight",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -49,10 +51,12 @@
       "glasses",
       "sticking_out_tongue",
       "gentle_smile",
-      "blush"
+      "blush",
+      "three_quarter_view",
+      "low_angle"
     ],
     "timeOfDay": "清晨",
     "title": "希耶尔 · 晨间厨房的特制咖喱试吃",
-    "animaCaption": "She offers the cooled curry spoon toward the viewer."
+    "animaCaption": "Framed from a slightly low three-quarter angle across the bright morning kitchen counter, Ciel leans slightly forward in her apron offering a cooled spoonful of steaming curry toward the viewer. Sunlight catches her glasses, gentle blush, and playful smile with her tongue slightly out."
   }
 }

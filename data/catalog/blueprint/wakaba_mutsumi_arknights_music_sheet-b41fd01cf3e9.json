@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_music_sheet",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2970,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-06T14:56:43.174Z",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_music_sheet",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,19 +16,21 @@
     "action": "用铅笔标记乐谱",
     "timeOfDay": "下午",
     "lighting": "窗侧自然光",
-    "camera": "中近景，乐谱与铅笔清晰",
+    "camera": "side three-quarter view, medium close-up",
     "mood": "专注",
     "sceneTags": [
       "sitting",
-      "writing on sheet music",
+      "writing_on_sheet_music",
       "pencil",
-      "music stand",
-      "rehearsal room",
-      "window light",
-      "medium close-up"
+      "music_stand",
+      "rehearsal_room",
+      "window_light",
+      "side_view",
+      "three_quarter_view",
+      "medium_close_up"
     ],
-    "promptProse": "Mutsumi sits quietly before a black metal music stand, using a wooden pencil to add subtle chord notations across a sheet of guitar tablature. Eraser shavings scatter on the tray, while the dark silhouette of her guitar rests securely on its floor stand beside her.",
-    "animaCaption": "Pencil poised over the musical bar, she lightly marks a rhythmic pause, staring thoughtfully at the handwritten staves.",
+    "promptProse": "Framed from a contemplative three-quarter side medium close-up in a window-lit rehearsal room, Mutsumi sits before a black metal music stand marking quiet rhythmic pauses onto guitar sheet music with a pencil, her guitar resting silently on its floor stand beside her.",
+    "animaCaption": "Captured from a still three-quarter side medium close-up beside a black music stand, Mutsumi poises a wooden pencil over handwritten guitar tablature with eraser shavings scattered on the tray.",
     "promptTokens": [
       "sitting before music stand",
       "annotating sheet music",
@@ -38,6 +40,7 @@
       "guitar on stand",
       "rehearsal studio",
       "window light",
+      "side three-quarter view",
       "medium close-up"
     ],
     "negativeTokens": [],

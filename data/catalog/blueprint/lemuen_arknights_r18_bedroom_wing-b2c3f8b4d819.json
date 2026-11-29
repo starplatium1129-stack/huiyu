@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_bedroom_wing",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 564,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "端坐于窗前软椅，怀抱热牛奶杯，纯白光翼轻展于星夜，银发流泻，温柔浅笑注视观众",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "category": "成人",
     "characterId": "lemuen_arknights",
     "coverageTags": [
@@ -30,16 +30,13 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "travel_shirt_stockings",
-    "promptProse": "Lemuen sits gracefully by the open window facing the viewer, her unbuttoned white shirt slipping off one shoulder to display her delicate collarbone, subtle cleavage, and bare thighs; her pristine angelic wings catch the gentle night breeze under soft moonlight as she offers a tender smile.",
+    "promptProse": "Captured from a graceful slightly low three-quarter cowboy shot beside open bedroom curtains fluttering in cool starlight, Lemuen sits in her wheelchair with an oversized white shirt unbuttoned and sliding off her shoulder to reveal her collarbone, subtle cleavage, and bare thighs above sheer black stockings. Her glowing halo and delicate light wings shimmer softly as she holds the viewer's gaze with a tender, rosy smile.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Lemuen Arknights",
-      "silver hair",
+      "1girl",
+      "solo",
+      "long pink hair",
       "halo",
-      "pure white wings",
+      "translucent light wings",
       "oversized white shirt",
       "unbuttoned shirt",
       "off-shoulder",
@@ -56,6 +53,8 @@
       "blush",
       "moonlight",
       "starlight",
+      "slightly low angle",
+      "three-quarter view",
       "cowboy shot"
     ],
     "recommendedSize": "1536x1152",
@@ -63,12 +62,14 @@
     "sceneTags": [
       "bedroom",
       "window",
-      "white_wings",
-      "starlight",
-      "silk_shirt",
-      "knee_socks",
-      "facing_viewer",
-      "eye_contact"
+      "halo",
+      "light_wings",
+      "unbuttoned_shirt",
+      "sheer_black_stockings",
+      "moonlight",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "cowboy_shot"
     ],
     "timeOfDay": "夜晚",
     "title": "蕾缪安 · 窗前微风与羽翼轻展",
@@ -82,6 +83,6 @@
       "arknights"
     ],
     "identityProseOverride": "Lemuen from Arknights, a Sankta sharpshooter with long pink hair and a luminous halo.",
-    "animaCaption": "Sitting by the moonlit window facing the viewer, her unbuttoned white shirt highlights her collarbone, cleavage, and wings in the night breeze."
+    "animaCaption": "Framed from an intimate slightly low three-quarter angle beside a breezy moonlit window, Lemuen sits in her wheelchair wearing an unbuttoned white shirt slipping off one shoulder above sheer black stockings and bare thighs, her halo and translucent light wings glowing softly as she meets the viewer with a tender blush."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_eva09_ruins",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1013,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "立于钢铁残骸之上，神情清冷孤傲",
-    "camera": "wide shot, dramatic low angle",
+    "camera": "dramatic low-angle three-quarter wide shot looking up at rusted steel perch across vast crimson wasteland and distant cross",
     "category": "科幻机甲",
     "characterId": "ayanami_rei",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "末世苍凉",
     "negativeTokens": [],
     "outfitId": "black_plugsuit_q",
-    "promptProse": "She stands on the rusted framework looking over the red crystalline terrain. Sunset glances along the metal and dark suit.",
+    "promptProse": "Captured from a dramatic low-angle three-quarter wide perspective looking up at her perched on rusted girders, Rei stands in her black plugsuit overlooking the desolate red wasteland and distant cross as radiant sunset beams rim her windblown hair.",
     "promptTokens": [
       "black plugsuit",
       "standing on red wasteland",
@@ -32,7 +32,12 @@
       "warm sunlight",
       "red earth",
       "volumetric sunbeams",
-      "windblown hair"
+      "windblown hair",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -43,10 +48,15 @@
       "red_sky",
       "crimson_horizon",
       "standing_on_rubble",
-      "gloomy"
+      "gloomy",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "wide_shot",
+      "depth_of_field"
     ],
     "timeOfDay": "黄昏",
     "title": "绫波丽 · 漆黑作战服与赤红大地",
-    "animaCaption": "Radiant golden sunset rays pierce the desolate crimson wasteland, highlighting Rei's quiet gaze."
+    "animaCaption": "Captured from a dramatic low-angle three-quarter wide perspective atop rusted ruin beams, golden-crimson sunset rays cut across the red wasteland around Rei’s black plugsuit and quiet gaze."
   }
 }

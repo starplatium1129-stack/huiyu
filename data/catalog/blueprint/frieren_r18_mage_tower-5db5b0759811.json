@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_mage_tower",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 114,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_r18_mage_tower",
     "title": "芙莉莲 · 魔导塔星夜下的研读",
@@ -15,7 +15,7 @@
     "action": "俯身在星图魔导书案前，一手扶卷轴一手持发光水晶，神情专注而略带好奇注视观众",
     "timeOfDay": "夜晚",
     "lighting": "穹顶星光夜色与水晶淡蓝魔力荧光",
-    "camera": "from front, facing viewer, eye level medium shot",
+    "camera": "gently tilted dutch angle, slightly high three-quarter view across star desk, medium shot",
     "mood": "千年法师对奥秘的探求与独处沉思",
     "sceneTags": [
       "mage_tower",
@@ -25,12 +25,13 @@
       "starlight",
       "white_robe",
       "elf_ears",
-      "facing_viewer"
+      "dutch_angle",
+      "three_quarter_view",
+      "high_angle",
+      "depth_of_field"
     ],
-    "promptProse": "Frieren leans across the wooden astronomy desk facing the viewer, her loose wizard robe slipping off one shoulder to reveal her delicate collarbone and bare skin; a glowing mana crystal in her hand casts soft cyan highlights across open grimoires and her flushed cheeks.",
+    "promptProse": "Framed from a gently tilted, slightly elevated three-quarter angle across the astronomy desk, Frieren leans forward as her loose wizard robe slips off one shoulder to reveal her collarbone and bare skin; a glowing mana crystal casts soft cyan highlights over open grimoires and her flushed cheeks.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking at viewer",
       "eye contact",
       "elf ears",
@@ -49,7 +50,11 @@
       "flushed cheeks",
       "starry night window",
       "magical glow",
-      "medium shot"
+      "medium shot",
+      "dutch angle",
+      "three-quarter view",
+      "slightly high angle",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -65,7 +70,7 @@
     "adultArtistHint": "@atdan",
     "outfitId": "wizard_robe",
     "sampleRating": "R15",
-    "animaCaption": "Leaning over the star desk facing the viewer, her open wizard robe reveals her shoulder and collarbone in glowing crystal light.",
+    "animaCaption": "Framed from a gently tilted high three-quarter angle across the star desk, her slipped wizard robe reveals her shoulder and collarbone in glowing crystal light.",
     "coverageTags": [
       "iconic"
     ]

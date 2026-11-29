@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_trip_tickets",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2494,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_trip_tickets",
     "characterId": "shiiba_tsumugi",
@@ -16,24 +16,42 @@
     "action": "她抬起头问你要不要绕去那家小店，笔尖已经替你留好了选择的空格",
     "timeOfDay": "morning",
     "lighting": "morning window light",
-    "camera": "medium shot",
+    "camera": "first-person slightly high three-quarter dining-table angle past unfolded travel map and two train tickets, medium shot",
     "mood": "期待",
-    "promptProse": "At a dining table, Tsumugi looks up from a map and two train tickets to ask her partner about a stop along their trip.",
+    "promptProse": "Shot from an inviting first-person slightly high perspective across the sunlit dining table, Tsumugi looks up from an unfolded map and two train tickets with pen in hand, happily asking her partner about a stop along their upcoming trip.",
     "promptTokens": [
-      "dining table",
-      "map",
-      "train tickets",
+      "bright dining table",
+      "unfolded travel map in foreground",
+      "two train tickets side by side",
       "holding pen",
-      "looking at viewer",
-      "window light",
-      "medium shot"
+      "looking up toward viewer excitedly",
+      "warm window daylight",
+      "travel planning mood",
+      "pov",
+      "slightly high angle",
+      "three-quarter view",
+      "looking up",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Two tickets lie together on the map while she looks toward her partner.",
+    "animaCaption": "Shot from an inviting first-person slightly high angle across the sunlit dining table past a travel map and two train tickets, she pauses with her pen looking up eagerly to plan their next stop.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "dining_table",
+      "travel_map",
+      "train_tickets",
+      "holding_pen",
+      "looking_up",
+      "window_light",
+      "happy_anticipation",
+      "pov",
+      "slightly_high_angle",
+      "three_quarter_view"
+    ]
   }
 }

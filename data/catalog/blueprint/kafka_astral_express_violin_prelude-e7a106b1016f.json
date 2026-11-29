@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_astral_express_violin_prelude",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1031,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "kafka_astral_express_violin_prelude",
     "title": "卡芙卡 · 空间站虚空小提琴",
@@ -15,7 +15,7 @@
     "action": "优雅侧身架起虚空中的无形小提琴，单手虚拉琴弓，眼眸低垂神情从容优雅",
     "timeOfDay": "空间站人造光",
     "lighting": "冷蓝全息光幕与头顶科幻环形灯带",
-    "camera": "cowboy shot, dynamic angle",
+    "camera": "cowboy shot, dynamic low-angle three-quarter view down the holographic corridor",
     "mood": "神秘优雅",
     "sceneTags": [
       "space_station",
@@ -27,9 +27,12 @@
       "miming",
       "spider_web_tights",
       "sunglasses_on_head",
-      "composed_smile"
+      "composed_smile",
+      "dynamic_angle",
+      "low_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "She raises her left forearm beneath an invisible violin and draws an imaginary bow with her right, eyes lowered; blue holograms and the ring lights trace her poised hands and coat.",
+    "promptProse": "Framed from a dynamic slightly low three-quarter perspective down the glowing Herta Space Station hallway, Kafka mimes a poised violin prelude with eyes half-lowered, blue holograms and overhead ring lights tracing her graceful fingers and tailored coat.",
     "promptTokens": [
       "violin pose",
       "space station",
@@ -40,7 +43,10 @@
       "miming",
       "lowered eyes",
       "blue light",
-      "ring lights"
+      "ring lights",
+      "dynamic angle",
+      "slightly low angle",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "visible violin"
@@ -50,6 +56,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Her left forearm supports an imaginary violin while her right hand draws an invisible bow."
+    "animaCaption": "Shot from a sleek, dynamic slightly low three-quarter angle in the futuristic Herta Space Station corridor, Kafka raises her left forearm beneath an invisible violin and draws an imaginary bow with her right, eyes calmly lowered. Blue holograms and circular ring lights trace her poised hands and hunter coat."
   }
 }

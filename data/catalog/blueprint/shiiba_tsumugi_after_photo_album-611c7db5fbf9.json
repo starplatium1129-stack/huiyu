@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_photo_album",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2493,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_photo_album",
     "characterId": "shiiba_tsumugi",
@@ -16,25 +16,41 @@
     "action": "把相册翻到旅行页按住照片笑着交谈",
     "timeOfDay": "afternoon",
     "lighting": "soft daylight",
-    "camera": "medium shot",
+    "camera": "cozy over-the-shoulder three-quarter sofa angle looking down at open photo album as she points and smiles, medium shot",
     "mood": "亲昵",
-    "promptProse": "Sitting on a living-room sofa, Tsumugi points to a crooked photograph in an open album and smiles toward her partner.",
+    "promptProse": "Seen from a cozy slightly elevated over-the-shoulder perspective beside the sunlit living-room sofa, Tsumugi holds an open photo album on her lap, pointing out a crooked photograph and turning to share a fond smile with her partner.",
     "promptTokens": [
-      "living room",
-      "sofa",
-      "sitting",
-      "photo album",
-      "pointing",
-      "smile",
-      "daylight",
-      "medium shot"
+      "sunlit living room",
+      "comfortable sofa",
+      "sitting close",
+      "open photo album on lap",
+      "pointing at crooked photograph",
+      "warm affectionate smile toward viewer",
+      "soft afternoon daylight",
+      "cozy home setting",
+      "over-the-shoulder",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "She shares the album with her partner, who is outside the frame.",
+    "animaCaption": "Seen from a cozy slightly elevated over-the-shoulder angle beside the sunlit sofa, she points out a crooked photograph in the open album and glances up with a warm smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "living_room",
+      "sofa",
+      "photo_album",
+      "pointing",
+      "affectionate_smile",
+      "daylight",
+      "over_the_shoulder",
+      "slightly_high_angle",
+      "three_quarter_view"
+    ]
   }
 }

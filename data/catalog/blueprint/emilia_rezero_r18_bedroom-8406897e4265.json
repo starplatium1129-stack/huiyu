@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_bedroom",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 445,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "emilia_rezero_r18_bedroom",
     "title": "爱蜜莉雅 · 银发精灵的寝宫",
@@ -15,7 +15,7 @@
     "action": "坐在床边，一手扶松开的衣襟，另一手留在腿侧。",
     "timeOfDay": "夜晚",
     "lighting": "soft magical crystal lantern and pale moonlight",
-    "camera": "intimate medium shot, eye level",
+    "camera": "intimate slightly high three-quarter canopy-bed angle looking down through crystal lantern glow and floating ice motes, medium shot",
     "mood": "圣洁无瑕与纯真羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -24,9 +24,13 @@
       "discarded_lilac_dress",
       "moonlight",
       "intimate",
-      "night"
+      "night",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "She holds the loosened bodice with one hand and traces her inner thigh with the other as ice motes gather around her fingers. A magical crystal lantern and pale moonlight illuminate the bed curtains.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective beside the royal canopy bed at night, adult Emilia sits with her white-and-purple bodice loosened open topless, steadying the fabric with one hand while tracing her inner thigh as luminous ice motes swirl in crystal lantern glow.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -45,7 +49,12 @@
       "hand on bodice",
       "hand on thigh",
       "ice motes",
-      "crystal lantern"
+      "crystal lantern",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -57,6 +66,6 @@
     "adultArtistHint": "@anmi",
     "outfitId": "white_dress",
     "sampleRating": "R15",
-    "animaCaption": "One hand holds the loosened bodice while ice gathers around the other."
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle inside the moonlit canopy bed, topless adult Emilia sits with one knee drawn up holding her loosened purple-trimmed white bodice in one hand while tracing her inner thigh amidst shimmering ice motes and crystal lantern light."
   }
 }

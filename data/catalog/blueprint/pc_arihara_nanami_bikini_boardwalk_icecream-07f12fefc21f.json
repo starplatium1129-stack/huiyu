@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arihara_nanami_bikini_boardwalk_icecream",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19020,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_arihara_nanami_bikini_boardwalk_icecream",
     "characterId": "arihara_nanami",
@@ -15,7 +15,7 @@
     "action": "一手扶住草帽帽檐，另一手举着冰激凌甜筒迎面走来",
     "timeOfDay": "晴朗午后",
     "lighting": "明亮通透的海滨日光与草帽下的柔和面颊投影",
-    "camera": "平视中景，碧海白浪与木栈道栏杆自然延伸",
+    "camera": "breezy slightly low three-quarter walking angle along wooden seaside boardwalk with receding railings and ocean waves, medium shot",
     "mood": "元气、明快、带着俏皮关怀",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "ocean",
       "bright_sunlight",
       "smile",
-      "summer"
+      "summer",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "leading_lines",
+      "depth_of_field"
     ],
     "promptTokens": [
       "wooden boardwalk",
@@ -42,10 +46,14 @@
       "summer sunlight",
       "sea breeze",
       "medium shot",
-      "outdoors"
+      "outdoors",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "depth of field"
     ],
-    "promptProse": "Walking along a sunlit seaside boardwalk with turquoise waves behind her, Nanami steadies her wide-brim straw hat with one hand while holding out a melting double-scoop ice cream cone with the other. Bright summer sunlight highlights her sporty navy-and-yellow bikini and lively smile.",
-    "animaCaption": "She steadies her straw hat in the sea breeze while offering a melting ice cream cone along the sunlit boardwalk.",
+    "promptProse": "Shot from a breezy slightly low three-quarter angle along the sun-drenched seaside boardwalk as railings and turquoise waves stretch behind her, Nanami steadies her wide-brim straw hat with one hand while holding out a melting double-scoop ice cream cone in her navy-and-yellow bikini.",
+    "animaCaption": "Shot from a breezy slightly low three-quarter angle down the sunlit wooden boardwalk, she steadies her straw hat in the sea wind while offering a melting double-scoop ice cream cone forward.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

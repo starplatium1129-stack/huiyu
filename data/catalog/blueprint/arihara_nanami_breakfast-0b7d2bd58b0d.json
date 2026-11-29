@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_breakfast",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2447,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "arihara_nanami_breakfast",
     "characterId": "arihara_nanami",
@@ -16,28 +16,41 @@
     "action": "桌上已经摆好了筷子，只等最后一道菜",
     "timeOfDay": "morning",
     "lighting": "morning window light",
-    "camera": "medium shot",
+    "camera": "candid three-quarter side kitchen angle past simmering soup steam and morning window sunbeams, medium shot",
     "mood": "平静",
-    "promptProse": "In a bright, airy kitchen, Nanami reaches for a ceramic bowl beside the stove while a pot of soup gently simmers, releasing a soft trail of steam. Crisp morning light streams through the kitchen window, highlighting the organized jars on the counter and the neat arrangement of breakfast essentials.",
+    "promptProse": "Caught from a bright three-quarter side perspective beside the stove in an airy morning kitchen, Nanami reaches for a ceramic bowl as soft steam curls from the simmering soup pot and crisp window sunlight catches organized counter jars.",
     "promptTokens": [
-      "kitchen",
-      "stove",
-      "pot",
-      "ceramic bowl",
-      "reaching",
-      "morning window light",
-      "soft steam",
-      "organized jars",
+      "bright airy kitchen",
+      "stove with simmering soup pot",
+      "curls of soft steam",
+      "reaching for ceramic bowl",
+      "organized glass jars on counter",
       "breakfast essentials",
-      "airy atmosphere",
-      "medium shot"
+      "crisp morning window sunlight",
+      "warm domestic atmosphere",
+      "from side",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Standing beside the stove in a bright, orderly kitchen, she reaches for a ceramic bowl while a simmering soup pot sends up curls of soft steam. Crisp morning window light catches the neat row of jars and breakfast ware.",
+    "animaCaption": "Caught from a bright three-quarter side angle past curling pot steam in the sunlit kitchen, she reaches for a ceramic bowl beside the simmering breakfast stove.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "kitchen",
+      "stove",
+      "simmering_pot",
+      "ceramic_bowl",
+      "steam",
+      "morning_sunlight",
+      "domestic_life",
+      "from_side",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_hsr_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3387,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "id": "firefly_hsr_lingerie_whisper",
     "characterId": "firefly_hsr",
@@ -14,7 +14,7 @@
     "location": "匹诺康尼筑梦边境秘密基地天台铁栏杆边缘",
     "timeOfDay": "深夜",
     "lighting": "匹诺康尼梦境天空中漫布的金粉星尘与极光色霓虹，在薄荷青白羽翼蕾丝分体睡衣上洒下璀璨星芒",
-    "camera": "唯美梦幻的仰视全景转半身特写，将少女单薄的病弱躯体与璀璨梦境星空融为一体",
+    "camera": "slightly low angle, three-quarter medium shot",
     "mood": "纯真动人、凄美梦幻、只想作为‘流萤’活着的深情约定",
     "adult": true,
     "sampleRating": "R15",
@@ -32,22 +32,28 @@
       "dreamscape_skyline",
       "mint_white_lace_cami",
       "eating_cake_roll",
-      "black_hairband",
-      "silver_hair",
-      "starlit_romance"
+      "starlit_sky",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "promptTokens": [
-      "mint and white camisole",
+      "mint and white chiffon camisole",
       "rooftop railing",
-      "dangling legs",
-      "eating cake",
+      "dangling bare feet",
+      "eating oak cake roll",
       "silver hair",
       "glowing cyan eyes",
-      "dreamscape"
+      "dreamscape skyline",
+      "starry sky",
+      "looking back",
+      "slightly low angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "promptProse": "Firefly sharing a quiet, miraculous moment upon the precipice of her secret dreamscape rooftop. She wears an ethereal mint-cyan and alabaster chiffon camisole set with delicate fluttering hems. Dangling her bare feet over a sea of glowing clouds while nibbling an oak cake roll, her radiant cyan eyes look back with unforgettable, tender gratitude beneath the starlit canopy.",
-    "animaCaption": "Firefly sharing a quiet, miraculous moment upon the precipice of her secret dreamscape rooftop. She wears an ethereal mint-cyan and alabaster chiffon camisole set with delicate fluttering hems.",
+    "promptProse": "Captured from an ethereal slightly low three-quarter angle at the precipice of her secret dreamscape rooftop, Firefly wears a delicate mint-cyan and alabaster chiffon camisole set with softly fluttering hems. Dangling her bare feet above a luminous sea of clouds while nibbling an oak cake roll, she turns back with tender gratitude beneath the starlit sky.",
+    "animaCaption": "Framed from a dreamy slightly low three-quarter angle beside her secret dreamscape rooftop ledge beneath glowing clouds and stars, Firefly dangles her bare feet in a fluttering mint-cyan and white chiffon camisole set while nibbling an oak cake roll and glancing back with radiant, grateful eyes.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_tea_and_ink",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 569,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "跪坐茶席前，研墨的手微顿",
-    "camera": "medium close-up",
+    "camera": "serene slightly high three-quarter veranda close-up looking down across inkstone, bamboo mat, and steaming teacup slid toward viewer",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "闲适清寂",
     "negativeTokens": [],
     "outfitId": "celadon_studio_hanfu",
-    "promptProse": "She pauses the ink stick over its stone and slides the steaming tea toward the viewer with her free hand. Soft courtyard light reaches the cup beside the red clay stove.",
+    "promptProse": "Viewed from a serene slightly high three-quarter close-up across the afternoon veranda bamboo mat, Dusk halts her ink stick above the stone and slides a steaming cup of tea toward the viewer beside a warm clay stove.",
     "promptTokens": [
       "veranda",
       "kneeling",
@@ -32,7 +32,12 @@
       "steam",
       "clay stove",
       "daylight",
-      "medium close up"
+      "medium close up",
+      "pov",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,10 +45,15 @@
       "tea",
       "inkstone",
       "afternoon",
-      "meditation"
+      "meditation",
+      "pov",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "午后",
     "title": "夕 · 煮茶研墨",
-    "animaCaption": "She pauses the ink stick and slides the tea toward the viewer with her free hand."
+    "animaCaption": "Viewed from a serene slightly high three-quarter close-up across the bamboo veranda mat, Dusk pauses her ink stick over the stone and slides a steaming teacup toward you beside the red clay stove."
   }
 }

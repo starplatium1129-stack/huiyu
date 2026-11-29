@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_patisserie_strawberry_cake",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2006,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "iino_miko_patisserie_strawberry_cake",
     "characterId": "iino_miko",
@@ -17,29 +17,42 @@
     "action": "法式甜点店温暖明亮的木桌前，弥子正握着甜品叉准备品尝缀满红草莓的精致千层蛋糕，双眼放光",
     "timeOfDay": "day",
     "lighting": "warm golden ambient bakery lighting reflecting off glazed berries",
-    "camera": "medium_shot",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "神圣与明媚",
-    "promptProse": "At a quiet wooden table in a sunlit patisserie, Iino Miko holds a small silver fork over a rich strawberry cake, her cheeks blushing with pure, undisguised delight.",
+    "promptProse": "Seen from a cozy slightly high three-quarter angle across a wooden patisserie table bathed in afternoon sun, Iino Miko wears her cream knit cardigan and poises a silver fork over a layered strawberry shortcake, her cheeks glowing pink with pure happiness.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short_hair",
-      "low_twintails",
+      "short hair",
+      "low twintails",
+      "cream cardigan",
       "cafe",
       "table",
       "cake",
       "strawberry",
-      "eating",
+      "fork",
       "happy",
       "blush",
-      "medium_shot",
       "sunlight",
-      "warm_lighting"
+      "warm lighting",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
-    "animaCaption": "Miko looking delightfully happy before enjoying a fresh strawberry cake.",
+    "animaCaption": "Framed from a warm slightly high three-quarter angle across a sunlit patisserie table, Miko holds a small silver fork above a fresh strawberry cake with rosy cheeks and undisguised delight.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "cafe",
+      "patisserie",
+      "strawberry_cake",
+      "table",
+      "sunlight",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "medium_shot"
+    ]
   }
 }

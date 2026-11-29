@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 230,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
     "title": "黑呆 · 新宿更衣室的冷傲回眸",
@@ -15,23 +15,21 @@
     "action": "更衣镜前单手反搭皮衣于肩，紧身背心与牛仔短裤，手握快餐纸袋，琥珀金眸冷傲斜睨观众",
     "timeOfDay": "傍晚",
     "lighting": "试衣间明亮顶灯与镜面反射微光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
+    "camera": "alluring slightly low three-quarter mirror-side angle inside narrow Shinjuku fitting room catching slipped leather jacket and haughty glance, cowboy shot",
     "mood": "街头恶霸女帝的冷艳霸道与反差魅力",
     "sceneTags": [
       "fitting_room",
       "mirror",
       "leather_jacket",
-      "tank_top",
+      "tube_top",
       "denim_shorts",
-      "facing_viewer",
-      "eye_contact"
+      "haughty_glare",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Saber Alter stands in the narrow boutique fitting room facing the viewer, her black leather jacket sliding off her shoulders over a snug tube top that highlights her cleavage, collarbone, and bare legs in denim shorts; her sharp golden eyes pierce forward with cold, irresistible magnetism.",
+    "promptProse": "Captured from an alluring slightly low three-quarter perspective inside the narrow Shinjuku fitting room, Saber Alter leans against the mirror with her black leather jacket sliding off her bare shoulders over a snug black tube top and denim shorts, fixing the viewer with haughty golden magnetism.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
       "blonde hair",
       "golden eyes",
       "black leather jacket",
@@ -50,7 +48,10 @@
       "slight blush",
       "fitting room curtain",
       "warm fitting room lighting",
-      "cowboy shot"
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -68,7 +69,7 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Facing the viewer in the fitting room, her slipping leather jacket and tube top highlight her collarbone, cleavage, and stockinged thighs.",
+    "animaCaption": "Captured from an alluring slightly low three-quarter angle beside the narrow fitting-room mirror, Saber Alter leans back with her unzipped black leather jacket slipping off her shoulders over a plunging tube top and denim shorts, piercing you with cold golden eyes and bare thighs in warm boutique light.",
     "adultArtistHint": ""
   }
 }

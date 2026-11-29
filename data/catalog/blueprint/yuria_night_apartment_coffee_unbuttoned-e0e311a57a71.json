@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuria_night_apartment_coffee_unbuttoned",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1198,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "yuria_night_apartment_coffee_unbuttoned",
     "title": "春寺由梨亚 · 私寓深夜的黑咖啡温香与摘镜眷恋",
@@ -19,7 +19,7 @@
     "action": "摘下红框眼镜放在台面，身穿宽松白衬衫单肩滑落捧咖啡杯，黑丝长腿交叠，眼神深情温柔",
     "timeOfDay": "深夜",
     "lighting": "吧台上方低色温暖黄吊灯光斑与窗外微弱星夜天光",
-    "camera": "cowboy shot, three-quarter side view",
+    "camera": "cowboy shot, slightly high-angle three-quarter side view across the late-night kitchen bar",
     "mood": "慵懒温存",
     "sceneTags": [
       "apartment",
@@ -29,9 +29,12 @@
       "off_shoulder",
       "black_pantyhose",
       "glasses_removed",
-      "mature_female"
+      "mature_female",
+      "three_quarter_view",
+      "side_view",
+      "high_angle"
     ],
-    "promptProse": "Yuria sits sideways at the kitchen bar and blows across the coffee held in both hands, her red glasses folded beside the brewer. A warm yellow pendant lamp lights the counter against faint nighttime light through the window.",
+    "promptProse": "Viewed from a mellow slightly high three-quarter side perspective along her late-night apartment kitchen bar, Yuria perches sideways with crossed legs blowing across a mug of black coffee held in both hands while her folded red glasses rest by the brewer under warm pendant light.",
     "promptTokens": [
       "crossed legs",
       "coffee mug",
@@ -43,7 +46,10 @@
       "both hands",
       "blowing on coffee",
       "folded glasses",
-      "pendant light"
+      "pendant light",
+      "three-quarter view",
+      "side view",
+      "slightly high angle"
     ],
     "negativeTokens": [
       "glasses worn"
@@ -51,6 +57,6 @@
     "recommendedSize": "1152x1536",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands hold the coffee as she blows across it, her folded glasses resting beside the brewer."
+    "animaCaption": "Captured from a relaxed slightly high three-quarter side angle across her apartment kitchen counter at night, Yuria sits sideways with crossed legs in an off-shoulder oversized shirt and black pantyhose, holding a mug in both hands to blow gently across hot black coffee. Her folded red glasses rest beside the brewer beneath a warm yellow pendant lamp."
   }
 }

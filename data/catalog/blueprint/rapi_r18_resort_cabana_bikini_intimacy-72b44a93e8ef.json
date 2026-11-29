@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_resort_cabana_bikini_intimacy",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1918,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
   "data": {
     "id": "rapi_r18_resort_cabana_bikini_intimacy",
     "characterId": "rapi_nikke",
@@ -16,7 +16,7 @@
     "mood": "深情献身",
     "lighting": "海风掀开白纱帘涌入的黄昏金色余晖",
     "timeOfDay": "黄昏",
-    "camera": "cowboy shot, close angle",
+    "camera": "cowboy shot, intimate slightly high-angle three-quarter view inside the sunlit beach cabana",
     "outfitId": "crimson_resort_bikini",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -28,7 +28,9 @@
       "sweat",
       "cleavage",
       "blush",
-      "golden_hour"
+      "golden_hour",
+      "high_angle",
+      "three_quarter_view"
     ],
     "promptTokens": [
       "wooden cabana",
@@ -43,10 +45,12 @@
       "flushed ear and neck",
       "cowboy shot",
       "breezy curtains",
-      "golden sunset lighting"
+      "golden sunset lighting",
+      "slightly high angle",
+      "three-quarter view"
     ],
-    "promptProse": "Kneeling on the white blanket inside the beach bungalow, her crimson bikini ties loosen under the tropical heat. Golden sunset warmth floods past the billowing linen curtains as she wraps her arms tightly around the viewer in total vulnerability.",
-    "animaCaption": "She kneels in her crimson bikini embracing the viewer tightly against the sunset breeze.",
+    "promptProse": "Seen from an intimate slightly high three-quarter perspective inside the wooden beach cabana, Rapi kneels on a white blanket with her crimson bikini ties loosened in the tropical warmth, wrapping her arms around the viewer as golden sunset light sweeps past billowing linen curtains.",
+    "animaCaption": "Framed from a close slightly high three-quarter angle inside the breezy seaside bungalow, Rapi kneels on a white blanket in her loosened crimson halterneck bikini revealing deep cleavage and sweat-glistening skin. Golden sunset light streams through billowing curtains as she presses her flushed cheek against the viewer's shoulder in a tight embrace.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,

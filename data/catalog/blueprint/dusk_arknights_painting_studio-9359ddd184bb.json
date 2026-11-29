@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_painting_studio",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 567,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "action": "盘坐在宣纸中央，手持毛笔悬停沉思，墨龙与山峦从纸面逸出",
-    "camera": "wide shot, eye level",
+    "camera": "epic low-angle three-quarter wide studio shot looking up from rice-paper floor as luminous cyan ink dragons surge upward from her poised brush",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "mood": "东方古典与磅礴",
     "negativeTokens": [],
     "outfitId": "atelier_slouchy_loungewear",
-    "promptProse": "Sitting cross-legged on the spread paper, she holds the brush poised above it as ink dragons and mountains rise from the strokes. Cold cyan light glows from the wet ink beside the scrolls, catching scattered gold-leaf flecks.",
+    "promptProse": "Captured from a sweeping low-angle three-quarter wide perspective from floor level across spread rice paper, barefoot Dusk sits cross-legged holding her brush poised as luminous cyan ink dragons and painted peaks rise into the air amid drifting scrolls.",
     "promptTokens": [
       "studio",
       "barefoot",
@@ -33,7 +33,11 @@
       "mountains",
       "cyan lighting",
       "gold leaf",
-      "wide shot"
+      "wide shot",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,10 +47,15 @@
       "floating_scrolls",
       "dragon_horns",
       "dragon_tail",
-      "black_hair"
+      "black_hair",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "wide_shot",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "夕 · 泼墨画卷·万千水墨腾空起",
-    "animaCaption": "Her brush hovers above the paper as ink dragons rise from its strokes."
+    "animaCaption": "Captured from a sweeping low-angle three-quarter wide view across the studio rice paper, barefoot Dusk sits cross-legged holding her calligraphy brush poised as glowing cyan ink dragons and mountains erupt upward amidst gold-leaf flecks."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_artoria_pendragon_chapel_veil_breeze",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3914,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
   "data": {
     "id": "pc_artoria_pendragon_chapel_veil_breeze",
     "characterId": "artoria_pendragon",
@@ -16,7 +16,7 @@
     "action": "一手托起被风吹起的长头纱，另一手扶住古老石门。",
     "timeOfDay": "清晨",
     "lighting": "morning backlighting",
-    "camera": "full body",
+    "camera": "solemn low-angle three-quarter full-body chapel doorway shot backlit by radiant morning sun as long bridal veil streams past stone arch",
     "mood": "庄重",
     "promptTokens": [
       "church",
@@ -27,10 +27,14 @@
       "standing",
       "backlighting",
       "morning",
-      "wind"
+      "wind",
+      "from below",
+      "low angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "At the chapel threshold she gathers the edge of her long veil with one hand and braces the stone doorway with the other. A strip of morning backlight follows her into the stone entrance.",
-    "animaCaption": "The veil streams toward the open doorway until she catches its edge.",
+    "promptProse": "Captured from a solemn low-angle three-quarter full-body perspective at the stone chapel threshold, radiant morning backlight streams through the open doorway as Artoria braces the stone frame and catches her billowing long bridal veil.",
+    "animaCaption": "Captured from a solemn low-angle three-quarter full-body view inside the sunlit stone chapel doorway, morning backlight halos her bridal gown as she catches the windblown edge of her long white veil.",
     "sceneTags": [
       "church",
       "doorway",
@@ -40,7 +44,11 @@
       "standing",
       "backlighting",
       "morning",
-      "wind"
+      "wind",
+      "from_below",
+      "low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "negativeTokens": [],
     "coverageTags": [

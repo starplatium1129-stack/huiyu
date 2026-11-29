@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_bubble_bath",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 503,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "泡在泡泡浴里",
     "adult": true,
     "adultArtistHint": "@atdan",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot, waterline view",
+    "camera": "intimate medium shot, low-angle three-quarter waterline perspective across the bath",
     "category": "成人",
     "characterId": "kitagawa_marin",
     "description": "宽敞奢华的圆形浴缸里注满了白色的香氛泡泡，海梦整个人泡在水里，双手捧起一大团泡沫吹向你，白皙曼妙的曲线在水下若隐若现——「呼——哈哈，吹到你脸上了！浴缸超级大哦，一个人泡太冷清了，快点脱掉衣服进来嘛！」",
@@ -25,7 +25,7 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Seen at water level, Marin cups a heap of foam in both palms and blows it toward the viewer from the round bath. Soft warm light diffuses through the steam and brightens the bubbles against the darker water.",
+    "promptProse": "Captured from a playful low three-quarter waterline perspective skimming the surface of the round bath, Marin sits nude surrounded by thick foam, cupping a cloud of bubbles in both hands and blowing them toward the viewer while warm light glows through rising steam.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -37,7 +37,9 @@
       "both hands",
       "waterline",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "low angle",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -47,10 +49,12 @@
       "foam",
       "steam",
       "night",
-      "intimate"
+      "intimate",
+      "low_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 泡泡浴",
-    "animaCaption": "She cups foam in both palms and blows it toward the viewer at water level."
+    "animaCaption": "Seen from a low three-quarter perspective right at the steaming waterline of the round tub, Marin sits nude amid thick white bubbles, cupping foam in both palms to playfully blow it toward the viewer. Warm bath lighting glows softly through the mist across her bare shoulders and chest."
   }
 }

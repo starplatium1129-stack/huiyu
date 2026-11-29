@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_bookshop_break",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2437,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "mitsukasa_ayase_bookshop_break",
     "characterId": "mitsukasa_ayase",
@@ -16,27 +16,42 @@
     "action": "绫濑在书架旁翻开一本书，看到有趣的地方，忍不住多站了一会儿",
     "timeOfDay": "afternoon",
     "lighting": "soft shop light",
-    "camera": "medium shot",
+    "camera": "candid three-quarter side aisle angle past blurred foreground bookshelf spines, medium shot, depth of field",
     "mood": "放松",
-    "promptProse": "Amidst the quiet, orderly aisles of a quaint bookshop, Ayase stands engrossed in an open book, her focus entirely captured by the pages. Soft, diffused ambient light filters down from shop lamps, reflecting subtly on the glossy book covers and highlighting the serene, scholarly atmosphere as she lingers peacefully by the towering wooden bookshelves.",
+    "promptProse": "Caught from a quiet three-quarter side angle peeking past blurred foreground book spines along a tall wooden aisle, Ayase stands peacefully engrossed in an open book under soft diffused shop lamps.",
     "promptTokens": [
-      "bookstore aisle",
+      "quiet bookshop aisle",
       "towering wooden bookshelves",
-      "holding open book",
+      "holding open book in both hands",
       "engrossed reading",
-      "diffused ambient light",
-      "glossy book cover reflection",
-      "serene scholarly atmosphere",
-      "peaceful quiet",
+      "diffused warm shop lamps",
+      "glossy book cover sheen",
+      "peaceful scholarly atmosphere",
       "afternoon",
-      "medium shot"
+      "from side",
+      "three-quarter view",
+      "blurred foreground",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Lingering beside towering wooden bookshelves in a quiet bookshop aisle, she holds an open book in both hands, completely absorbed in the page. Soft diffused shop lighting casts a peaceful glow across the surrounding spines.",
+    "animaCaption": "Caught from a quiet three-quarter side angle past foreground shelf spines, she lingers in the bookshop aisle holding an open volume in both hands, absorbed in reading.",
     "recommendedSize": "832x1216",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "bookstore",
+      "wooden_bookshelves",
+      "open_book",
+      "reading",
+      "diffused_light",
+      "serene_mood",
+      "from_side",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_inn_night_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1984,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "id": "aozaki_aoko_inn_night_whisper",
     "characterId": "aozaki_aoko",
@@ -17,27 +17,40 @@
     "action": "两人盘腿促膝而坐，微暗纸行灯光下，大姐姐平日的凌厉尽数褪去，眼神温柔得能滴出水来",
     "timeOfDay": "night",
     "lighting": "intimate golden lantern light casting gentle shadows",
-    "camera": "close-up",
+    "camera": "medium close-up, slightly high-angle three-quarter view across the lantern-lit tatami",
     "mood": "温存与宁静",
-    "promptProse": "In a quiet traditional inn room illuminated by soft amber lantern glow, Aozaki Aoko relaxes in a cozy knit top, her hair framing delicately flushed cheeks.",
+    "promptProse": "Seen from a close slightly high three-quarter angle inside a quiet traditional inn room bathed in warm lantern light, Aozaki Aoko relaxes on a tatami cushion in her cozy knit top holding a warm cup, her softly flushed cheeks framed by loose hair as she smiles tenderly.",
     "promptTokens": [
-      "tatami_room",
+      "tatami room",
       "ryokan",
-      "sitting_on_floor",
+      "sitting on floor",
       "cushion",
-      "holding_cup",
-      "flushed_cheeks",
-      "heavy_blush",
-      "eye_contact",
-      "tender_smile",
-      "lantern_light",
-      "warm_lighting",
-      "medium_close_up"
+      "holding cup",
+      "flushed cheeks",
+      "heavy blush",
+      "eye contact",
+      "tender smile",
+      "lantern light",
+      "warm lighting",
+      "three-quarter view",
+      "slightly high angle",
+      "medium close-up"
     ],
-    "animaCaption": "Sitting close on the tatami with flushed cheeks, she looks up with tender affection in warm lantern light.",
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle across the quiet ryokan tatami under warm amber lantern glow, Aoko sits close on a floor cushion holding a warm cup. Her tipsy, softly flushed cheeks and tender gaze linger on the viewer.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "tatami_room",
+      "ryokan",
+      "cushion",
+      "holding_cup",
+      "flushed_cheeks",
+      "lantern_light",
+      "three_quarter_view",
+      "high_angle",
+      "medium_close_up"
+    ]
   }
 }

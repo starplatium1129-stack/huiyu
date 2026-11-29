@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_bunny_cafe",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 874,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
   "data": {
     "action": "端托盘站立",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level, both hands supporting the tray at waist height",
+    "camera": "slightly low three-quarter lounge angle past velvet banquette foreground, medium shot, bokeh",
     "category": "兔女郎日常",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -26,7 +26,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bunny_suit",
-    "promptProse": "She approaches the viewer beside a velvet banquette, both hands supporting opposite edges of the silver tray at waist height. Chandelier reflections catch in the champagne glasses.",
+    "promptProse": "Framed from a sleek, slightly low three-quarter angle beside a velvet cruise-ship banquette, Toki steps gracefully forward in her bunny disguise supporting opposite edges of the silver tray as chandelier lights sparkle across the champagne glasses.",
     "promptTokens": [
       "cruise ship",
       "lounge",
@@ -38,7 +38,13 @@
       "velvet sofa",
       "evening",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field",
+      "bokeh"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -47,10 +53,15 @@
       "lounge",
       "bunny_suit",
       "disguise",
-      "evening"
+      "evening",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
     "timeOfDay": "傍晚",
     "title": "飞鸟马时 · 兔女郎潜入伪装",
-    "animaCaption": "Both hands support opposite edges of the tray at waist height."
+    "animaCaption": "Framed from a sleek slightly low three-quarter lounge angle past the velvet banquette edge, both hands balance the silver champagne tray at waist height."
   }
 }

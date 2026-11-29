@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1536,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_04",
     "title": "和泉纱雾 · 壁橱深处抱枕自持的哭腔宣泄",
@@ -15,22 +15,21 @@
     "action": "仰卧壁橱被褥抱紧抱枕自抚，双腿微屈大开，眼角泪崩哭腔娇喘",
     "timeOfDay": "night",
     "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
+    "camera": "high angle, from above, intimate medium shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
-      "self_control",
-      "adult",
-      "solo",
-      "sensual_solo",
-      "lying_on_back",
       "closet",
       "futon",
       "dakimakura",
       "hugging_pillow",
+      "lying_on_back",
+      "bare_breasts",
       "bottomless",
-      "bare_breasts"
+      "high_angle",
+      "from_above",
+      "medium_shot"
     ],
-    "promptProse": "Adult Sagiri lies among spare blankets, holding the body pillow against her chest with one arm while her other hand rests between her thighs.",
+    "promptProse": "Captured from an intimate high angle above the secluded closet futon piled with soft blankets, unclothed adult Sagiri lies on her back with bent, parted knees and teary flushed cheeks. One arm hugs a body pillow tightly against her bare chest while her other hand rests between her thighs in quiet, breathless release.",
     "promptTokens": [
       "adult",
       "closet",
@@ -46,9 +45,10 @@
       "hand between legs",
       "bent knees",
       "blankets",
-      "medium shot",
-      "water_reflection",
-      "soft_lighting"
+      "soft lighting",
+      "high angle",
+      "from above",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -66,6 +66,6 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "One arm holds the body pillow against her chest while her other hand rests between her thighs."
+    "animaCaption": "Viewed from an intimate high angle inside the softly lit closet futon, unclothed adult Sagiri lies back among spare blankets with bare breasts and spread knees, clinging to a body pillow with one arm while her tear-flushed face trembles as her other hand touches between her thighs."
   }
 }

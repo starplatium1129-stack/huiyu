@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_apartment_couch",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 632,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "陷坐在舒适布艺沙发上，手托热气腾腾的苹果派，光环光翼泛柔金辉，元气爽朗含笑直视观众",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, medium shot, eye level",
+    "camera": "warm slightly high three-quarter sofa-side angle looking down over glowing halo, off-shoulder unbuttoned shirt, and playful wink, cowboy shot",
     "category": "成人",
     "characterId": "exusiai_arknights",
     "description": "龙门安全屋温暖明亮的小客厅里，烤箱里刚出炉的苹果派香气四溢。能天使整个人陷在松软的布艺沙发里，黑色战术短裤衬托出修长匀称的白皙双腿。头顶的光环与背后的纯白光翼散发着如蜜糖般的柔和金光，将整个房间照得暖洋洋的。她单手托着一块金黄焦香的苹果派，另一手朝你招了招，红发晃动，爽朗元气的眼眸笑成了两弯月牙——「喂，指挥官！热腾腾的刚烤好哦！快坐过来分你一半，迟了可就被我吃光啦！」",
@@ -27,16 +27,12 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_white_lounge_shirt",
-    "promptProse": "Exusiai relaxes on the apartment sofa facing the viewer, her casual shirt unbuttoned and slipping off one shoulder to reveal her delicate collarbone, subtle cleavage, and bare thighs; her glowing halo and wings shine warmly as she offers a slice of apple pie with a playful wink.",
+    "promptProse": "Captured from a cozy slightly high three-quarter perspective beside the warm apartment sofa, Exusiai lounges against cushions in an unbuttoned white shirt slipping off one shoulder to reveal delicate collarbone, cleavage, and bare thighs, offering apple pie with a playful upward wink.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
       "Exusiai Arknights",
       "halo",
       "glowing wings",
-      "unbuttoned shirt",
+      "unbuttoned white shirt",
       "off-shoulder",
       "bare shoulder",
       "delicate collarbone",
@@ -47,8 +43,13 @@
       "leaning on couch cushions",
       "holding apple pie",
       "playful wink",
+      "looking up",
       "warm apartment lighting",
-      "cowboy shot"
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -59,12 +60,14 @@
       "apple_pie",
       "halo",
       "wings",
-      "facing_viewer",
-      "eye_contact"
+      "playful_wink",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 公寓沙发的苹果派私享",
-    "animaCaption": "Sitting on the sofa facing the viewer, her off-shoulder unbuttoned shirt reveals her collarbone and bare thighs in warm apartment light.",
+    "animaCaption": "Captured from a cozy slightly high three-quarter angle beside the warm apartment sofa, Exusiai lounges in her unbuttoned off-shoulder white shirt and black boy shorts revealing collarbone and bare thighs as she offers apple pie with a playful wink beneath her glowing halo.",
     "coverageTags": [
       "iconic"
     ]

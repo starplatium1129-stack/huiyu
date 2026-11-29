@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_church_mat_supine_devotion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1340,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
   "data": {
     "action": "摘去眼镜侧卧在静谧圣堂的深蓝丝绒软榻上，短发贴在泛红面颊，单手轻掩胸前起伏，深蓝眼眸泛着水光与彻底坦露的依恋",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, lying on side on velvet couch, intimate candlelight",
+    "camera": "cowboy shot, slightly high-angle three-quarter view along the velvet couch, intimate candlelight",
     "category": "私密温存",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -24,7 +24,7 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "Without her glasses, Ciel lies on her side along a deep-blue velvet couch in the hushed church prayer room, hugging a plush velvet pillow close against her chest while her bare shoulders and collarbones catch the flickering warmth of nearby candles. A deep blush and parted lips soften her earnest gaze.",
+    "promptProse": "Captured from an intimate slightly high three-quarter angle along the deep-blue velvet couch in the hushed church prayer room, Ciel lies nude on her side without her glasses, clutching a plush velvet pillow close to her chest as flickering candlelight traces her bare shoulders, collarbones, and legs, softening her flushed, parted-lip gaze.",
     "promptTokens": [
       "short hair",
       "no glasses",
@@ -41,7 +41,10 @@
       "church room",
       "candlelight",
       "soft lighting",
-      "cowboy shot"
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view",
+      "from above"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -52,11 +55,14 @@
       "blue_hair",
       "lying_on_side",
       "candlelight",
-      "blush"
+      "blush",
+      "high_angle",
+      "three_quarter_view",
+      "from_above"
     ],
     "timeOfDay": "深夜",
     "title": "希耶尔 · 圣堂软榻的深情仰卧交付",
-    "animaCaption": "She rests on her side holding a soft pillow without glasses.",
+    "animaCaption": "Framed from a slightly high three-quarter angle looking along the deep-blue velvet couch in the candlelit church chamber, Ciel lies nude on her side without glasses, hugging a plush velvet pillow against her bare chest while her collarbones and bare legs glow in flickering candlelight. Her parted lips and deep blush carry quiet, earnest devotion.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"

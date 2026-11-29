@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_morning_futon_tying_hair_ribbon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1341,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "坐在被褥边双手撩起发丝，嘴唇咬着发带准备束发，衣襟微敞眼神慵懒",
-    "camera": "cowboy shot, eye level",
+    "camera": "intimate slightly high three-quarter angle over sunlit tatami futon catching ribbon between lips and loose collar, cowboy shot",
     "category": "晨间女友",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,7 +22,7 @@
     "mood": "晨间慵懒",
     "negativeTokens": [],
     "outfitId": "casual_blue_kimono",
-    "promptProse": "Seated at the futon edge with her kimono collar loose, Shiki gathers her hair with both hands, holding the black ribbon between her lips as soft morning light enters through the shoji.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective at the edge of the sunlit tatami futon, Shiki gathers her short hair with both hands holding a black ribbon between her lips as morning shoji light traces her loosened blue kimono collar.",
     "promptTokens": [
       "ribbon in mouth",
       "tying hair",
@@ -32,7 +32,11 @@
       "sitting",
       "both hands",
       "lazy gaze",
-      "morning light"
+      "morning light",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,10 +49,14 @@
       "barefoot",
       "hair_tie_in_mouth",
       "tying_hair",
-      "lazy_gaze"
+      "lazy_gaze",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "timeOfDay": "清晨",
     "title": "两仪式 · 晨光微醒的咬发带束发",
-    "animaCaption": "Both hands gather her hair while the black ribbon stays between her lips."
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle across the morning-lit tatami futon, Shiki gathers her hair with both hands holding the black ribbon between her lips with her blue kimono collar loose."
   }
 }

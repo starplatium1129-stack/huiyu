@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_narukami_shrine",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "raiden_shogun_narukami_shrine",
     "title": "雷电将军 · 鸣神神社的落樱",
@@ -15,7 +15,7 @@
     "action": "站在神樱树下伸掌接住一片落樱，再回头看向视角，另一手自然放在腰侧。",
     "timeOfDay": "sunset",
     "lighting": "soft sunset light",
-    "camera": "medium shot, eye level, falling petals in foreground",
+    "camera": "poetic slightly low three-quarter shrine-step angle through foreground falling sakura petals as she turns back with open palm, medium shot",
     "mood": "静谧追忆",
     "sceneTags": [
       "grand_narukami_shrine",
@@ -30,9 +30,13 @@
       "looking_back",
       "quiet_expression",
       "sunset",
-      "medium_shot"
+      "medium_shot",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "blurred_foreground",
+      "depth_of_field"
     ],
-    "promptProse": "Ei turns toward the viewer with a petal on her open palm, other hand at her waist. Golden-hour light falls on the petal and torii beyond the steps, with falling petals in the foreground.",
+    "promptProse": "Framed from a poetic slightly low three-quarter perspective through foreground drifting cherry petals along the sunset shrine steps, Ei turns back with one petal poised on her open palm while golden light warms the torii beyond.",
     "promptTokens": [
       "open palm",
       "cherry blossom petals",
@@ -44,7 +48,11 @@
       "petal on palm",
       "hand on waist",
       "quiet expression",
-      "medium shot"
+      "medium shot",
+      "slightly low angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -56,6 +64,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One petal rests on her open palm while her other hand remains at her waist as she turns back."
+    "animaCaption": "Framed from a poetic slightly low three-quarter angle past blurred falling cherry petals on the sunset shrine steps, she turns back quietly with a single petal resting on her open palm."
   }
 }

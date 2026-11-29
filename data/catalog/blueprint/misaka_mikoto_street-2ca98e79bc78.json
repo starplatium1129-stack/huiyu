@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_street",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 392,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "action": "站在售货机旁将一罐呱太椰奶递向画外，另一罐留在出口",
-    "camera": "medium shot",
+    "camera": "medium shot, slightly low-angle three-quarter view beside the sunlit vending machine",
     "category": "学园都市",
     "characterId": "misaka_mikoto",
     "description": "街角自动售货机前，美琴熟练地飞起一记招牌式的回旋侧踢，沉闷的撞击声后两罐印着呱太图案的限量版椰奶稳稳滚落出口。她接住饮料递向你，耳根微红地哼了一声——「看什么看！售货机吞钱是不可抗力！喏，这罐分给你，今天看到的事情绝对不准告诉别人！」",
@@ -17,7 +17,7 @@
     "mood": "元气日常",
     "negativeTokens": [],
     "outfitId": "railgun_windbreaker_casual",
-    "promptProse": "Mikoto offers the Gekota coconut-milk can with a faint blush; the second can rests in the vending-machine outlet behind her in sunlight.",
+    "promptProse": "Seen from a lively slightly low three-quarter perspective next to a sunlit street vending machine, Mikoto holds out a Gekota coconut-milk can with a shy blush while a second can waits inside the lower dispenser tray behind her.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -28,20 +28,25 @@
       "holding can",
       "blush",
       "sunlight",
-      "medium shot"
+      "medium shot",
+      "three-quarter view",
+      "slightly low angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "convenience_store",
       "vending_machine",
       "street",
-      "school_uniform",
+      "windbreaker",
+      "casual_clothes",
       "day",
       "outdoors",
-      "urban"
+      "urban",
+      "three_quarter_view",
+      "low_angle"
     ],
     "timeOfDay": "白天",
     "title": "御坂美琴 · 街头便利店",
-    "animaCaption": "She offers one coconut-milk can toward the viewer while the second remains in the machine outlet."
+    "animaCaption": "Captured from a crisp slightly low three-quarter angle beside a sunny Academy City vending machine, Mikoto extends a cold coconut-milk can toward the viewer with a faint embarrassed blush. A second can rests inside the dispenser slot behind her in bright daylight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_bikini_terrace_parasol_drink",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19052,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_bikini_terrace_parasol_drink",
     "characterId": "mitsukasa_ayase",
@@ -15,7 +15,7 @@
     "action": "斜靠藤编躺椅手持冷饮吸管，放松轻笑望向海面",
     "timeOfDay": "晴朗午后",
     "lighting": "伞下清凉柔光与栏杆外耀眼碧海日光交相辉映",
-    "camera": "四分之三中景，展现度假露台与轻快色彩",
+    "camera": "breezy slightly high three-quarter terrace angle framing sun parasol, lounge chair, and sparkling sea beyond, medium shot",
     "mood": "轻松、明媚、卸下包袱的惬意",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -30,7 +30,11 @@
       "ocean_view",
       "relaxed_smile",
       "summer",
-      "outdoors"
+      "outdoors",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
     "promptTokens": [
       "seaside resort terrace",
@@ -41,10 +45,14 @@
       "blue ocean background",
       "summer sunlight",
       "medium shot",
-      "outdoors"
+      "outdoors",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
-    "promptProse": "Relaxing in a rattan lounge chair beneath a white sun parasol on an oceanfront terrace, Ayase holds a frosted glass of peach soda with a striped straw. Sunlight sparkles off the turquoise water behind her coral-pink ruffled bandeau bikini and mesh swim skirt as she shares an unguarded summer smile.",
-    "animaCaption": "Relaxed in a shaded terrace lounge chair overlooking the ocean, she holds an iced peach soda with an easy smile.",
+    "promptProse": "Captured from a breezy slightly elevated three-quarter perspective beneath a white sun parasol on the oceanfront terrace, Ayase reclines on a rattan lounge chair in her coral-pink ruffled bandeau bikini holding a frosted peach soda with a bright, unguarded smile.",
+    "animaCaption": "Captured from a breezy slightly high three-quarter angle beneath the white terrace parasol, she reclines on a rattan lounge chair offering an iced peach soda with an easy summer smile against the sparkling ocean.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",

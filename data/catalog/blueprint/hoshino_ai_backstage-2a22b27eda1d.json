@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_backstage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 952,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
   "data": {
     "action": "镜前补妆",
-    "camera": "medium shot, three-quarter rear view",
+    "camera": "over-the-shoulder three-quarter rear view, medium shot",
     "category": "音乐日常",
     "characterId": "hoshino_ai",
     "coverageTags": [
@@ -20,19 +20,21 @@
     "mood": "静谧专注",
     "negativeTokens": [],
     "outfitId": "main_look",
-    "promptProse": "She touches the eyeshadow brush to one eyelid, watching her reflection in the bulb-lit vanity mirror above the scattered cosmetics.",
+    "promptProse": "Framed from a quiet over-the-shoulder three-quarter rear angle inside a night backstage dressing room, Hoshino Ai leans slightly toward the bright vanity mirror in her pink stage dress, applying glitter to her eyelid with a fine brush while warm bulb light sparkles across scattered cosmetics.",
     "promptTokens": [
       "applying makeup",
       "glitter",
       "mirror",
       "vanity",
       "backstage",
-      "medium shot",
       "makeup brush",
       "vanity bulbs",
       "scattered cosmetics",
-      "sunlight",
-      "soft_lighting"
+      "warm vanity lighting",
+      "night",
+      "over-the-shoulder",
+      "three-quarter rear view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,14 +43,17 @@
       "makeup",
       "idol",
       "pink_dress",
-      "interior",
-      "night"
+      "vanity_bulbs",
+      "night",
+      "over_the_shoulder",
+      "three_quarter_view",
+      "medium_shot"
     ],
     "timeOfDay": "夜晚",
     "title": "星野爱 · 后台化妆间",
     "allowRepeatedSubject": true,
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The brush touches one eyelid as she watches her reflection."
+    "animaCaption": "Viewed from an intimate over-the-shoulder three-quarter rear angle behind a bulb-lit backstage vanity at night, Ai touches a glitter brush to her eyelid while watching her focused reflection above scattered cosmetics."
   }
 }

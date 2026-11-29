@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_hand_in_pocket_tsundere_blush",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1343,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
   "data": {
     "action": "手被拉入对方大衣口袋握紧，侧过脸红透耳根，咬唇假装看别处任由牵手",
-    "camera": "cowboy shot, eye level",
+    "camera": "candid three-quarter side street-crossing two-shot past drifting snow catching her flushed averted profile and shared pocket, cowboy shot",
     "category": "反差娇羞",
     "characterId": "ryougi_shiki",
     "compositionIntent": "group",
@@ -25,7 +25,7 @@
       "knife"
     ],
     "outfitId": "official_kimono_leather_jacket",
-    "promptProse": "At the snowy crossing, Shiki turns her flushed face toward the trees, her black bob brushing the collar of her red leather jacket. Beside her, the man with short side-parted brown hair clasps her hand inside the pocket of his charcoal overcoat. Warm light from the nearby shops reaches their profiles.",
+    "promptProse": "Caught from a candid slightly low three-quarter side perspective at the snowy street crossing, Shiki turns her deeply flushed face toward the trees as her black bob brushes her red leather jacket collar while the short brown-haired man beside her holds her hand warmly inside his charcoal overcoat pocket.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -38,7 +38,11 @@
       "looking away",
       "blushing ears",
       "biting lip",
-      "warm lighting"
+      "warm lighting",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -52,10 +56,14 @@
       "heavy_blush",
       "blushing_ears",
       "looking_away",
-      "biting_lip"
+      "biting_lip",
+      "from_side",
+      "three_quarter_view",
+      "slightly_low_angle",
+      "depth_of_field"
     ],
     "timeOfDay": "冬日黄昏",
     "title": "两仪式 · 寒风中被牵手的大衣口袋",
-    "animaCaption": "Black-bobbed Shiki, in a cropped red leather jacket over her white kimono, blushes and turns toward the trees. The short brown-haired man beside her wears a long charcoal overcoat and holds her hand inside its pocket."
+    "animaCaption": "Caught from a candid slightly low three-quarter side two-shot at the snowy crossing, black-bobbed Shiki in her cropped red leather jacket over white kimono blushes looking away toward the trees while the short brown-haired man in a charcoal overcoat clasps her hand inside his pocket."
   }
 }

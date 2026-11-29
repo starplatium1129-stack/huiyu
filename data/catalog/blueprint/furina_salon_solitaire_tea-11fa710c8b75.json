@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_salon_solitaire_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 12,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "furina_salon_solitaire_tea",
     "title": "芙宁娜 · 独奏沙龙午后茶歇",
@@ -15,7 +15,7 @@
     "action": "侧坐扶手椅，一手托茶碟，一手端杯停在唇边，微笑注视茶桌上方的小水形幻灵。",
     "timeOfDay": "afternoon",
     "lighting": "soft afternoon window light",
-    "camera": "medium shot, eye level",
+    "camera": "three-quarter side view past blurred foreground tea table treats, medium shot",
     "mood": "温馨惬意",
     "sceneTags": [
       "fontaine_salon",
@@ -32,9 +32,13 @@
       "strawberry_cake",
       "gramophone",
       "window_light",
-      "medium_shot"
+      "medium_shot",
+      "three_quarter_view",
+      "from_side",
+      "blurred_foreground",
+      "depth_of_field"
     ],
-    "promptProse": "Seated sideways in the armchair, she smiles at a small water spirit bobbing above the cake while holding the cup at her lips and supporting its saucer.",
+    "promptProse": "Framed from a graceful three-quarter side angle past softly blurred tea table treats in the foreground, she sits sideways in the carved armchair smiling at a small water spirit bobbing above the strawberry cake while holding her teacup and saucer in afternoon window light.",
     "promptTokens": [
       "teacup",
       "saucer",
@@ -49,7 +53,11 @@
       "holding saucer",
       "looking at creature",
       "smile",
-      "window light"
+      "window light",
+      "three-quarter view",
+      "from side",
+      "blurred foreground",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -57,6 +65,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She watches the water spirit above the cake, cup at her lips and saucer supported."
+    "animaCaption": "Framed from an angled salon-side perspective past softly blurred cake and teaware, she watches the bobbing water spirit with cup at her lips and saucer supported."
   }
 }

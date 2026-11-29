@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_wuhwang_hotspring_intercourse",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 29,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "hu_tao_r18_wuhwang_hotspring_intercourse",
     "title": "胡桃 · 秘境温泉落月幽光",
@@ -15,7 +15,7 @@
     "action": "倚靠天然温泉岩壁，单手托起幽蓝蝶火莲花灯，水波轻拂肩颈，笑盈盈凝视观众",
     "timeOfDay": "夜晚",
     "lighting": "幽蓝蝶火微光、浮水烛光与月色柔光",
-    "camera": "from front, facing viewer, cowboy shot, eye level",
+    "camera": "high poolside angle, from above, looking up through steam, upper body, depth of field",
     "mood": "神秘秘境温泉里的灵动与超脱风趣",
     "sceneTags": [
       "hot_spring",
@@ -24,12 +24,13 @@
       "rock_pool",
       "floating_candles",
       "bath_towel",
-      "facing_viewer"
+      "from_above",
+      "high_angle",
+      "looking_up",
+      "depth_of_field"
     ],
-    "promptProse": "Hu Tao sits by the steaming hot spring rocks facing the viewer, her crimson wrap wet and clinging to her skin to reveal her delicate collarbone, cleavage, and shoulders kissed by water droplets; ethereal moonlight and tiny spirit wisps dance across the misty water surface.",
+    "promptProse": "Captured from a misty poolside high angle as she looks up from the hot spring rocks, Hu Tao’s wet crimson wrap clings to her skin to reveal her delicate collarbone, cleavage, and water-beaded shoulders while moonlight and spirit wisps shimmer across the water.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
       "looking directly at viewer",
       "eye contact",
       "brown twintails",
@@ -50,7 +51,11 @@
       "full moon",
       "moonlight reflection",
       "blush",
-      "upper body"
+      "upper body",
+      "from above",
+      "high angle",
+      "looking up",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
@@ -69,6 +74,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Facing the viewer by the misty hot spring, her wet bath wrap reveals her collarbone and cleavage with water droplets in the moonlight."
+    "animaCaption": "Captured from a misty poolside high angle looking down as she glances up, her wet crimson wrap clings to her collarbone and cleavage in the moonlight."
   }
 }

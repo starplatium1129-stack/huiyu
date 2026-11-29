@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_library_snack_caught",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1491,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
   "data": {
     "id": "yamada_library_snack_caught",
     "title": "山田杏奈 · 图书馆书架死角偷吃薯片的受惊回眸",
@@ -16,7 +16,7 @@
     "action": "蹲在书架间，一手藏薯片袋，另一手竖指示意安静，嘴里还含着零食。",
     "timeOfDay": "noon",
     "lighting": "soft library window light",
-    "camera": "cowboy shot, eye level",
+    "camera": "cowboy shot, slightly high-angle three-quarter view down the library bookshelf aisle",
     "mood": "吃货反差萌、可爱爆棚",
     "sceneTags": [
       "library",
@@ -30,9 +30,11 @@
       "surprised",
       "brown_eyes",
       "window_light",
-      "medium_shot"
+      "cowboy_shot",
+      "high_angle",
+      "three_quarter_view"
     ],
-    "promptProse": "Yamada crouches between library shelves in her beige school cardigan, long black hair falling forward as she hides her crisps behind her back. Her cheeks are still puffed as she raises a finger to her lips. A shorter boy with tousled black hair and a navy school vest has stopped at the aisle entrance, his face turned toward her above the soft window light.",
+    "promptProse": "Seen from a playful slightly high three-quarter perspective down the quiet library aisle, Yamada crouches between bookshelves in her beige cardigan concealing crisps behind her back, cheeks puffed full as she shushes a shorter dark-haired boy in a navy school vest standing at the aisle mouth.",
     "promptTokens": [
       "1girl",
       "1boy",
@@ -44,7 +46,9 @@
       "crouching",
       "hiding snack bag",
       "finger on lips",
-      "window light"
+      "window light",
+      "slightly high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -57,6 +61,6 @@
       "school"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Long-haired Yamada crouches in a beige cardigan and signals for silence. A shorter boy with tousled black hair and a navy school vest stands separately at the aisle entrance."
+    "animaCaption": "Framed from a slightly high three-quarter angle down the sunlit library shelf aisle, long-haired Yamada crouches in her beige school cardigan hiding a snack bag behind her back while pressing one finger to her puffed-cheek lips. A shorter boy with tousled black hair and a navy school vest stands frozen at the aisle entrance watching her."
   }
 }

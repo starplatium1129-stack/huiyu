@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_breakfast",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2398,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
   "data": {
     "id": "yarai_miu_breakfast",
     "characterId": "yarai_miu",
@@ -16,26 +16,41 @@
     "action": "早上起得有些晚，她靠在厨房台边喝水，面包还放在盘子里等着",
     "timeOfDay": "morning",
     "lighting": "morning daylight",
-    "camera": "medium shot",
+    "camera": "bright slightly high three-quarter kitchen-table angle framing buttered toast, coffee mug, and sunlit morning ease, medium shot",
     "mood": "困倦",
-    "promptProse": "Sitting at a small wooden dining table in a sunlit kitchenette, Miu spreads butter across a slice of toast with a content smile. Morning sunlight streams across the table, illuminating a fresh ceramic mug of coffee and a jar of marmalade.",
+    "promptProse": "Viewed from a bright slightly elevated three-quarter perspective across a small sunlit kitchenette table, Miu spreads butter over warm toast with a content morning smile beside a ceramic coffee mug and glass jar of marmalade.",
     "promptTokens": [
+      "sunlit kitchenette",
+      "small wooden dining table",
       "sitting",
-      "dining table",
-      "buttering toast",
-      "holding butter knife",
-      "coffee mug",
-      "kitchenette",
-      "morning sunlight",
-      "gentle smile",
-      "medium shot"
+      "spreading butter on warm toast with butter knife",
+      "ceramic coffee mug",
+      "marmalade jar",
+      "warm morning sunlight streaming across table",
+      "relaxed content smile",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
-    "animaCaption": "Seated at the wooden kitchenette dining table, she uses a butter knife to spread butter over warm toast with a relaxed, content smile. Morning sunlight streams across her ceramic coffee mug and marmalade jar.",
+    "animaCaption": "Viewed from a bright slightly elevated three-quarter angle across the sunlit kitchenette table, she spreads butter over warm toast beside her coffee mug and marmalade jar with a relaxed morning smile.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "kitchenette",
+      "dining_table",
+      "buttering_toast",
+      "coffee_mug",
+      "marmalade_jar",
+      "morning_sunlight",
+      "content_smile",
+      "slightly_high_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ]
   }
 }

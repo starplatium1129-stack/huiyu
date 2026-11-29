@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_summer_festival_fan",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1859,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "id": "nakano_nino_summer_festival_fan",
     "characterId": "nakano_nino",
@@ -17,7 +17,7 @@
     "timeOfDay": "夜晚",
     "mood": "妖娆妩媚",
     "lighting": "红色纸灯笼暖红光影与夜空祭典彩光",
-    "camera": "cowboy shot, eye level",
+    "camera": "alluring slightly low three-quarter festival-alley angle under overhead red lantern rows as she hides her smile behind paper fan, cowboy shot",
     "promptTokens": [
       "festival",
       "lanterns",
@@ -29,7 +29,11 @@
       "night",
       "warm glow",
       "cowboy shot",
-      "standing"
+      "standing",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "sceneTags": [
       "festival",
@@ -40,14 +44,18 @@
       "covering_mouth",
       "alluring_gaze",
       "night",
-      "romantic"
+      "romantic",
+      "from_below",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
     ],
-    "promptProse": "Standing beneath rows of glowing red festival lanterns in her purple goldfish yukata, she covers her mouth playfully with a decorated paper fan, giving an alluring, knowing look.",
+    "promptProse": "Captured from an alluring slightly low three-quarter perspective beneath strings of warm red shrine lanterns at night, Nino raises a decorated paper fan over her mouth in her purple goldfish yukata, peering past its edge with captivating confidence.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The decorated paper fan hides her mouth beneath rows of red lanterns."
+    "animaCaption": "Captured from an alluring slightly low three-quarter angle beneath rows of glowing red festival lanterns, Nino holds a decorated folding fan over her lips giving a teasing, knowing gaze in her purple goldfish yukata."
   }
 }

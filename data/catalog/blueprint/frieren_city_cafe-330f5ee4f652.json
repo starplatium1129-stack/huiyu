@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_city_cafe",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 110,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
   "data": {
     "id": "frieren_city_cafe",
     "title": "芙莉莲 · 现代咖啡馆",
@@ -15,7 +15,7 @@
     "action": "右手托腮，左手放在桌上杯碟旁，好奇地研究小猫拿铁拉花；杯子留在桌上。",
     "timeOfDay": "白天",
     "lighting": "filtered daylight from the front right under the terrace awning; brighter street beyond",
-    "camera": "medium shot, eye level, face, cup, terrace rail and street visible",
+    "camera": "high angle tabletop shot, from above, looking down at coffee, medium shot, blurred foreground",
     "mood": "新奇安然",
     "sceneTags": [
       "outdoor_cafe",
@@ -30,9 +30,14 @@
       "bicycle",
       "stone_paving",
       "filtered_daylight",
-      "medium_shot"
+      "medium_shot",
+      "from_above",
+      "high_angle",
+      "looking_down",
+      "depth_of_field",
+      "blurred_foreground"
     ],
-    "promptProse": "She rests her right cheek in her palm while her left hand lies beside the saucer, studying the tiny foam cat. Filtered light from the front right catches the latte and her eyes, with a soft shadow beneath the cup and saucer; beyond the terrace rail, bicycles line the brighter street.",
+    "promptProse": "Captured from an elevated tabletop angle looking down across the outdoor cafe table, she rests her right cheek in her palm while her left hand lies beside the saucer, studying the tiny foam cat. Filtered light catches the latte art and almond cookie, with bicycles softly blurred beyond the terrace rail.",
     "promptTokens": [
       "1girl",
       "solo",
@@ -46,7 +51,12 @@
       "studying coffee",
       "foam cat",
       "bicycle",
-      "filtered sunlight"
+      "filtered sunlight",
+      "from above",
+      "high angle",
+      "looking down",
+      "depth of field",
+      "blurred foreground"
     ],
     "negativeTokens": [
       "cup in hands"
@@ -58,6 +68,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her right cheek rests in her palm while her left hand stays beside the saucer."
+    "animaCaption": "Shot from a high tabletop angle above the terrace cafe, her right cheek rests in her palm while her left hand stays beside the saucer."
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_r18_futon_morning",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 645,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:25:25.924661200+00:00",
+  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
   "data": {
     "action": "坐在被褥中，一手揉眼，另一手拢住被角。",
     "adult": false,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "warm slightly high three-quarter morning futon angle catching sunlit shoji glow as she rubs one sleepy eye, medium shot",
     "category": "日常生活",
     "characterId": "suzuran_arknights",
     "description": "清晨窗纸透入暖光，铃兰穿系好的奶油白睡袍坐在被褥中，一手揉睡眼，另一手拢住被角。九条尾巴舒展在身侧。",
@@ -23,7 +23,7 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cream_sleep_robe",
-    "promptProse": "In her closed cream robe, Suzuran rubs one eye and holds the blanket corner with her other hand; nine tails rest on the futon in soft warm morning light through the paper window.",
+    "promptProse": "Captured from a soft slightly elevated three-quarter perspective over the morning-lit tatami futon, Suzuran sits in her closed cream sleep robe rubbing one sleepy eye and holding the blanket corner with nine golden tails fanned across the quilt.",
     "promptTokens": [
       "sitting",
       "rubbing eyes",
@@ -32,14 +32,24 @@
       "morning",
       "multiple tails",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
-      "morning",
-      "futon",
-      "sleepy"
+      "morning_light",
+      "tatami_futon",
+      "sleepy",
+      "rubbing_eyes",
+      "cream_robe",
+      "nine_tails",
+      "from_above",
+      "slightly_high_angle",
+      "three_quarter_view"
     ],
     "timeOfDay": "清晨",
     "title": "铃兰 · 晨起的窗光",
@@ -47,6 +57,6 @@
       "daily"
     ],
     "styleHint": "",
-    "animaCaption": "One hand rubs her eye while the other holds the blanket over her closed cream robe."
+    "animaCaption": "Captured from a soft slightly elevated three-quarter morning angle across the sunlit tatami futon, Suzuran sits in her closed cream robe rubbing one sleepy eye while nine fluffy tails rest lazily beside the blanket."
   }
 }
