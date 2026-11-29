@@ -1,4 +1,5 @@
 import { isCharKey } from '@/composables/scene/directorOptions'
+import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { COLOR_MOODS } from '@/config/promptConstants'
 import type { ScenarioCharacter } from '@/config/scenarios'
 import { findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter } from '@/utils/popularContent'
@@ -118,6 +119,14 @@ export async function applyPromptDeepLink(q: Record<string, unknown>, deps: Prom
   if (!q.remix && !q.regen && !q.variant && q.resume !== '1'
     && typeof q.mood === 'string' && COLOR_MOODS.some(m => m.id === q.mood)) {
     pb.setColorMood(q.mood); handled = true
+  }
+  if (!q.remix && !q.regen && !q.variant && q.resume !== '1' && typeof q.artists === 'string') {
+    const artists = normalizeArtistStyleIds(q.artists.split(','))
+    if (artists.length) {
+      pb.setArtistStyleIds(artists)
+      pb.flash('已载入画师风格配方，可直接绘制或微调权重')
+      handled = true
+    }
   }
   return { handled, historyApplied }
 }

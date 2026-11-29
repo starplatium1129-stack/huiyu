@@ -4,6 +4,7 @@ import type { ArtworkRecord } from '@/types/artwork'
 import { getCurrentInstance, getCurrentScope, onDeactivated, onScopeDispose, ref, watch, type Ref } from 'vue'
 import type { usePromptBuilderStore, Scene } from '@/stores/promptBuilderStore'
 import { isCharKey } from '@/composables/scene/directorOptions'
+import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { COLOR_MOODS } from '@/config/promptConstants'
 import type { PopularCharacter, SceneBlueprint } from '@/utils/popularContent'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
@@ -58,7 +59,7 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     return mode ? mode + ':' + q[mode] : ''
   }
   function contextKey(q: Record<string, unknown>) {
-    const fields = ['scenario', 'act', 'cast', 'outfit', 'popular', 'blueprint', 'scene', 'char', 'mood', 'resume', 'quick', 'companionDraft', 'draftOpen']
+    const fields = ['scenario', 'act', 'cast', 'outfit', 'popular', 'blueprint', 'scene', 'char', 'mood', 'artists', 'resume', 'quick', 'companionDraft', 'draftOpen']
       .flatMap(key => typeof q[key] === 'string' ? [[key, q[key]]] : [])
     return fields.length ? JSON.stringify(fields) : ''
   }
@@ -146,6 +147,10 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     if (typeof q.scene === 'string' && pb.sceneId !== q.scene) return true
     if (isCharKey(q.char) && pb.char !== q.char) return true
     if (typeof q.mood === 'string' && COLOR_MOODS.some(m => m.id === q.mood) && pb.colorMood !== q.mood) return true
+    if (typeof q.artists === 'string') {
+      const requested = normalizeArtistStyleIds(q.artists.split(','))
+      if (requested.length && JSON.stringify(requested) !== JSON.stringify(pb.artistStyleIds)) return true
+    }
     return context !== lastContextLink
   }
 

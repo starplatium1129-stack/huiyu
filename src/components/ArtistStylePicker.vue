@@ -11,144 +11,264 @@
       </div>
     </button>
     <Teleport to="body">
-    <dialog ref="panel" class="artist-style-panel" :aria-labelledby="titleId" @close="dialogOpen = Boolean(panel?.open)" @cancel.prevent="closePicker" @click="onBackdrop" @keydown="onPickerKeydown">
-    <header class="artist-dialog-heading"><h2 :id="titleId">画师风格</h2><button class="btn btn-ghost btn-icon" type="button" aria-label="关闭画师选择" @click="closePicker"><ArchiveIcon name="close" /></button></header>
-    <div v-if="revealed" class="artist-dialog-content">
-    <ArtistReferencePreview :artists="selectedItems.map(item => item.option)" :active="dialogOpen" @view="closePicker" />
-    <div class="artist-style-body">
-      <!--
-        达上限提示（2026-08-30 UX 审计）：超上限时点选原本是静默丢弃，用户会
-        以为按钮坏了。role=status 让读屏也能听到原因。
-      -->
-      <p v-if="limitHint" class="artist-limit-hint" role="status">{{ limitHint }}</p>
-      <!-- 灵感混搭黄金预设：一键应用顶级画师组合 -->
-      <details class="artist-presets-section">
-        <StudioDisclosureSummary>画风组合</StudioDisclosureSummary>
-        <div data-disclosure-content>
-        <div class="artist-presets-head">
-          <span class="artist-presets-head-title">
-            <ArchiveIcon name="spark" class="artist-header-icon" />
-            <span>灵感画风混搭预设（一键应用）</span>
-          </span>
-        </div>
-        <div class="artist-presets-row">
-          <StudioTooltip
-            v-for="combo in ARTIST_COMBO_PRESETS"
-            :key="combo.id"
-            :content="`${combo.tagline} · ${combo.mood}`"
-          >
-            <button
-              type="button"
-              class="artist-combo-btn"
-              data-control-motion
-              :aria-pressed="isComboActive(combo.artistIds)"
-              @click="applyCombo(combo.artistIds)"
-            >
-              <div class="combo-top">
-                <ArchiveIcon :name="combo.icon || 'spark'" class="combo-icon" />
-                <span class="combo-label">{{ combo.label }}</span>
-              </div>
-              <small class="combo-tagline">{{ combo.tagline }}</small>
-              <ArchiveIcon v-if="isComboActive(combo.artistIds)" class="artist-selected-check" name="success" />
-            </button>
-          </StudioTooltip>
-        </div>
-        </div>
-      </details>
-
-      <div class="artist-controls-bar">
-        <div class="artist-scope studio-segments studio-segments--compact" role="group" aria-label="画师范围"><AnimatedSelection /><button v-for="scope in scopes" :key="scope.id" type="button" :aria-pressed="currentScope === scope.id" @click="currentScope = scope.id">{{ scope.label }}</button></div>
-        <!-- 分类选项卡 -->
-        <div class="artist-category-tabs studio-segments studio-segments--compact" role="group" aria-label="画师分类">
-          <AnimatedSelection />
-          <button
-            v-for="cat in ARTIST_CATEGORIES"
-            :key="cat.id"
-            type="button"
-            class="artist-cat-btn"
-            :aria-pressed="currentCategory === cat.id"
-            @click="currentCategory = cat.id"
-          >
-            <ArchiveIcon :name="cat.icon" class="cat-icon" />
-            <span>{{ cat.label }}</span>
-          </button>
-        </div>
-
-        <!-- 搜索输入 -->
-        <StudioSearch v-model="query" class="artist-style-search" label="搜索画师或作品" placeholder="搜索画师名、中文名或代表作…" autocomplete="off" autofocus :clear-on-escape="false" />
-      </div>
-
-      <!-- 画师网格 -->
-      <div v-if="filteredOptions.length" class="artist-style-grid">
-        <button
-          v-for="option in filteredOptions"
-          :key="option.id"
-          type="button"
-          :data-artist-style-id="option.id"
-          data-control-motion
-          :aria-pressed="isOptionSelected(option.id)"
-          :disabled="!isOptionSelected(option.id) && selectedBaseIds.length >= ARTIST_STYLE_LIMIT"
-          @click="toggle(option.id)"
-        >
-          <span class="artist-style-name">
-            <strong>{{ option.cnName || option.name }}</strong>
-            <small v-if="option.cnName && option.cnName !== option.name">{{ option.name }}</small>
-            <small v-if="featuredArtistIds.has(option.id)" class="artist-featured-label"><ArchiveIcon name="star" />精选</small>
-          </span>
-          <ArchiveIcon v-if="isOptionSelected(option.id)" class="artist-selected-check" name="success" />
-          <StudioTooltip v-if="option.masterpiece" :content="option.masterpiece">
-            <small class="artist-masterpiece">
-              <span class="masterpiece-text">{{ option.masterpiece }}</span>
-            </small>
-          </StudioTooltip>
-        </button>
-      </div>
-
-      <p v-else class="artist-style-empty" role="status">未找到匹配的画师风格，可尝试更换关键词或代表作名称。</p>
-
-      <!-- Token 预览 -->
-      <div v-if="modelTokens" class="artist-style-tokens">
-        <span class="tokens-engine">{{ engineLabel }} 注入：</span>
-        <code>{{ modelTokens }}</code>
-        <span v-if="engine === 'moss'">MOSS 按名称使用画师风格，不支持权重。</span>
-      </div>
-    </div>
-    </div>
-    <footer v-if="revealed" class="artist-dialog-selected">
-      <div>
-        <span>已选 {{ selectedItems.length }}/{{ ARTIST_STYLE_LIMIT }}</span>
-        <div class="artist-selected-chips">
-          <div v-for="item in selectedItems" :key="item.id" class="artist-chip-group">
-            <button
-              type="button"
-              class="btn btn-ghost btn-sm artist-chip-label"
-              :aria-label="`移除${item.option.cnName || item.option.name}`"
-              @click="removeSelected(item.id, $event)"
-            >
-              {{ item.option.cnName || item.option.name }}
+      <dialog ref="panel" class="artist-style-panel" :aria-labelledby="titleId" @close="dialogOpen = Boolean(panel?.open)" @cancel.prevent="closePicker" @click="onBackdrop" @keydown="onPickerKeydown">
+        <header class="artist-dialog-heading">
+          <div class="artist-dialog-heading-title">
+            <h2 :id="titleId">画师风格</h2>
+            <span class="artist-catalog-count">共 {{ ARTIST_STYLE_OPTIONS.length }} 位画师 · 当前命中 {{ filteredOptions.length }} 位</span>
+          </div>
+          <div class="artist-dialog-heading-actions">
+            <div class="artist-view-switch studio-segments studio-segments--compact" role="group" aria-label="画师展示模式">
+              <button type="button" :aria-pressed="viewMode === 'gallery'" @click="viewMode = 'gallery'">
+                <ArchiveIcon name="gallery" />
+                <span>画风墙</span>
+              </button>
+              <button type="button" :aria-pressed="viewMode === 'compact'" @click="viewMode = 'compact'">
+                <ArchiveIcon name="manager" />
+                <span>紧凑列表</span>
+              </button>
+            </div>
+            <button class="btn btn-ghost btn-icon" type="button" aria-label="关闭画师选择" @click="closePicker">
               <ArchiveIcon name="close" />
             </button>
-            <StudioTooltip
-              v-if="engine !== 'moss'"
-              :content="`当前权重 ${item.weight}，点击切换档位：0.7(辅) → 1.0(标) → 1.15(主)`"
+          </div>
+        </header>
+
+        <div v-if="revealed" class="artist-dialog-content">
+          <ArtistReferencePreview
+            :focused-artist="focusedArtist"
+            :selected-items="selectedItems"
+            :selected-ids="selectedIdSet"
+            :limit-reached="selectedBaseIds.length >= ARTIST_STYLE_LIMIT"
+            :engine="engine"
+            :sample-index="sampleIndex"
+            :assets="assets"
+            :active="dialogOpen"
+            @view="closePicker"
+            @toggle="toggle"
+          />
+
+          <div class="artist-style-body">
+            <!-- 达上限提示：保持卡片可悬停/聚焦预览，仅在尝试继续添加时温和提示 -->
+            <p v-if="limitHint" class="artist-limit-hint" role="status">{{ limitHint }}</p>
+
+            <!-- 灵感混搭黄金预设：附带画师缩略图拼贴横条 -->
+            <details class="artist-presets-section">
+              <StudioDisclosureSummary>画风组合（{{ ARTIST_COMBO_PRESETS.length }} 组混搭）</StudioDisclosureSummary>
+              <div data-disclosure-content>
+                <div class="artist-presets-head">
+                  <span class="artist-presets-head-title">
+                    <ArchiveIcon name="spark" class="artist-header-icon" />
+                    <span>灵感画风混搭预设（一键应用）</span>
+                  </span>
+                </div>
+                <div class="artist-presets-row">
+                  <StudioTooltip
+                    v-for="combo in ARTIST_COMBO_PRESETS"
+                    :key="combo.id"
+                    :content="`${combo.tagline} · ${combo.mood}`"
+                  >
+                    <button
+                      type="button"
+                      class="artist-combo-btn"
+                      data-control-motion
+                      :aria-pressed="isComboActive(combo.artistIds)"
+                      @click="applyCombo(combo.artistIds)"
+                      @pointerenter="previewCombo(combo.artistIds)"
+                      @focus="previewCombo(combo.artistIds)"
+                    >
+                      <div v-if="comboThumbs(combo.artistIds).length" class="combo-collage" aria-hidden="true">
+                        <span v-for="thumb in comboThumbs(combo.artistIds)" :key="thumb.id" class="combo-collage-tile">
+                          <ShowcasePreviewSource :src="thumb.src" v-slot="{ image, loaded, failed }">
+                            <img v-if="image.src && !failed" v-bind="image" :class="{ ready: loaded }" alt="" loading="lazy" decoding="async" />
+                          </ShowcasePreviewSource>
+                        </span>
+                      </div>
+                      <div class="combo-top">
+                        <ArchiveIcon :name="combo.icon || 'spark'" class="combo-icon" />
+                        <span class="combo-label">{{ combo.label }}</span>
+                      </div>
+                      <small class="combo-tagline">{{ combo.tagline }}</small>
+                      <ArchiveIcon v-if="isComboActive(combo.artistIds)" class="artist-selected-check" name="success" />
+                    </button>
+                  </StudioTooltip>
+                </div>
+              </div>
+            </details>
+
+            <!-- 筛选与搜索区 -->
+            <div class="artist-controls-bar">
+              <div class="artist-scope studio-segments studio-segments--compact" role="group" aria-label="画师范围">
+                <AnimatedSelection />
+                <button v-for="scope in scopes" :key="scope.id" type="button" :aria-pressed="currentScope === scope.id" @click="currentScope = scope.id">
+                  {{ scope.label }}
+                </button>
+              </div>
+
+              <div class="artist-category-tabs studio-segments studio-segments--compact" role="group" aria-label="画师分类">
+                <AnimatedSelection />
+                <button
+                  v-for="cat in ARTIST_CATEGORIES"
+                  :key="cat.id"
+                  type="button"
+                  class="artist-cat-btn"
+                  :aria-pressed="currentCategory === cat.id"
+                  @click="currentCategory = cat.id"
+                >
+                  <ArchiveIcon :name="cat.icon" class="cat-icon" />
+                  <span>{{ cat.label }}</span>
+                </button>
+              </div>
+
+              <StudioSearch
+                v-model="query"
+                class="artist-style-search"
+                label="搜索画师、代表作或擅长题材"
+                placeholder="搜画师名、代表作（如俄妹/原神/明日方舟）或质感…"
+                autocomplete="off"
+                autofocus
+                :clear-on-escape="false"
+              />
+            </div>
+
+            <!-- 视觉特征微标签快筛 -->
+            <div class="artist-trait-bar" role="group" aria-label="按视觉质感与光影筛选">
+              <span class="artist-trait-label">画风特征</span>
+              <button
+                v-for="trait in ARTIST_TRAIT_FILTERS"
+                :key="trait.id"
+                type="button"
+                class="artist-trait-pill"
+                :aria-pressed="activeTraits.includes(trait.id)"
+                @click="toggleTrait(trait.id)"
+              >
+                {{ trait.label }}
+              </button>
+              <button v-if="hasActiveFilters" type="button" class="artist-trait-reset" @click="resetFilters">
+                重置筛选
+              </button>
+            </div>
+
+            <!-- 画师图卡墙 / 紧凑列表 -->
+            <div
+              v-if="filteredOptions.length"
+              class="artist-style-grid"
+              :class="viewMode === 'gallery' ? 'artist-style-grid--gallery' : 'artist-style-grid--compact'"
             >
               <button
+                v-for="(option, index) in filteredOptions"
+                :key="option.id"
                 type="button"
-                class="artist-weight-pill"
-                :class="weightClass(item.weight)"
-                :aria-label="`${item.option.cnName || item.option.name} 权重 ${item.weight}，点击切换`"
-                @click="cycleWeight(item.id)"
+                class="artist-card"
+                :class="{
+                  'artist-card--focused': focusedArtist?.id === option.id,
+                  'artist-card--deferred': index >= 8,
+                }"
+                :data-artist-style-id="option.id"
+                data-control-motion
+                :aria-pressed="isOptionSelected(option.id)"
+                :aria-disabled="!isOptionSelected(option.id) && selectedBaseIds.length >= ARTIST_STYLE_LIMIT ? 'true' : undefined"
+                @pointerenter="previewArtist(option.id)"
+                @focus="previewArtist(option.id)"
+                @click="toggle(option.id)"
               >
-                {{ weightLabel(item.weight) }}
+                <div class="artist-card-media">
+                  <ShowcasePreviewSource v-if="cardThumbUrl(option.id)" :src="cardThumbUrl(option.id)" v-slot="{ image, loaded, failed }">
+                    <img
+                      v-if="image.src && !failed"
+                      v-bind="image"
+                      :class="{ ready: loaded }"
+                      alt=""
+                      :loading="index < 8 ? 'eager' : 'lazy'"
+                      decoding="async"
+                    />
+                    <span v-else class="artist-card-placeholder" aria-hidden="true">
+                      <ArchiveIcon name="palette" />
+                    </span>
+                  </ShowcasePreviewSource>
+                  <span v-else class="artist-card-placeholder" aria-hidden="true">
+                    <ArchiveIcon name="palette" />
+                  </span>
+
+                  <span v-if="hasSignatureSample(option.id)" class="artist-badge artist-badge--signature">招牌</span>
+                  <span v-else-if="featuredArtistIds.has(option.id)" class="artist-badge artist-badge--featured">
+                    <ArchiveIcon name="star" />精选
+                  </span>
+                  <span v-if="isOptionSelected(option.id)" class="artist-selected-badge" aria-hidden="true">
+                    <ArchiveIcon name="success" />
+                  </span>
+                </div>
+
+                <div class="artist-card-info">
+                  <span class="artist-style-name">
+                    <strong>{{ option.cnName || option.name }}</strong>
+                    <small v-if="option.cnName && option.cnName !== option.name">{{ option.name }}</small>
+                  </span>
+                  <p class="artist-card-desc">{{ option.description }}</p>
+                  <div v-if="cardWorkLine(option) || option.traits?.length" class="artist-card-foot">
+                    <span v-if="cardWorkLine(option)" class="artist-card-work">{{ cardWorkLine(option) }}</span>
+                    <span v-else-if="option.traits?.length" class="artist-card-traits">
+                      {{ option.traits.slice(0, 2).map(id => ARTIST_TRAIT_LABELS[id]).join(' · ') }}
+                    </span>
+                  </div>
+                </div>
               </button>
-            </StudioTooltip>
+            </div>
+
+            <div v-else class="artist-style-empty" role="status">
+              <p>未找到匹配的画师风格，可尝试放宽特征筛选或更换代表作关键词。</p>
+              <button v-if="hasActiveFilters" type="button" class="btn btn-ghost btn-sm" @click="resetFilters">清空筛选条件</button>
+            </div>
+
+            <!-- Token 预览 -->
+            <div v-if="modelTokens" class="artist-style-tokens">
+              <span class="tokens-engine">{{ engineLabel }} 注入：</span>
+              <code>{{ modelTokens }}</code>
+              <span v-if="engine === 'moss'">MOSS 按名称使用画师风格，不支持权重。</span>
+            </div>
           </div>
-          <span v-if="!selectedItems.length" class="artist-selection-empty">自然画风</span>
         </div>
-      </div>
-      <button ref="doneButton" class="btn btn-primary" type="button" @click="closePicker">完成</button>
-    </footer>
-    </dialog>
+
+        <footer v-if="revealed" class="artist-dialog-selected">
+          <div>
+            <span>已选 <strong class="selected-counter">{{ selectedItems.length }}/{{ ARTIST_STYLE_LIMIT }}</strong></span>
+            <div class="artist-selected-chips">
+              <div v-for="item in selectedItems" :key="item.id" class="artist-chip-group">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm artist-chip-label"
+                  :aria-label="`移除${item.option.cnName || item.option.name}`"
+                  @pointerenter="previewArtist(item.id)"
+                  @focus="previewArtist(item.id)"
+                  @click="removeSelected(item.id, $event)"
+                >
+                  {{ item.option.cnName || item.option.name }}
+                  <ArchiveIcon name="close" />
+                </button>
+                <StudioTooltip
+                  v-if="engine !== 'moss'"
+                  :content="`当前权重 ${item.weight}，点击切换档位：0.7(辅) → 1.0(标) → 1.15(主)`"
+                >
+                  <button
+                    type="button"
+                    class="artist-weight-pill"
+                    :class="weightClass(item.weight)"
+                    :aria-label="`${item.option.cnName || item.option.name} 权重 ${item.weight}，点击切换`"
+                    @click="cycleWeight(item.id)"
+                  >
+                    {{ weightLabel(item.weight) }}
+                  </button>
+                </StudioTooltip>
+              </div>
+              <span v-if="!selectedItems.length" class="artist-selection-empty">自然画风（未指定画师）</span>
+            </div>
+          </div>
+          <div class="artist-dialog-footer-actions">
+            <button v-if="selectedItems.length" class="btn btn-ghost btn-sm" type="button" @click="clearSelected">清空</button>
+            <button ref="doneButton" class="btn btn-primary" type="button" @click="closePicker">完成</button>
+          </div>
+        </footer>
+      </dialog>
     </Teleport>
   </div>
 </template>
@@ -156,8 +276,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from 'vue'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
+import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArtistReferencePreview from '@/components/ArtistReferencePreview.vue'
+import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
@@ -165,6 +287,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import {
   type ArtistStyleEngine,
   type ArtistStyleOption,
+  type ArtistTraitId,
   ARTIST_CATEGORIES,
   DEFAULT_ARTIST_STYLE_LIMIT,
   parseArtistStyleItem,
@@ -174,9 +297,10 @@ import {
   artistStyleProse,
 } from '@/config/artistStyles'
 import { ARTIST_COMBO_PRESETS } from '@/config/artistComboPresets'
-import { ARTIST_STYLE_OPTIONS } from '@/config/artistStyleCatalog'
+import { ARTIST_STYLE_OPTIONS, ARTIST_TRAIT_FILTERS, ARTIST_TRAIT_LABELS } from '@/config/artistStyleCatalog'
 import { sortByStyleFunnel, useArtistStyleFunnel } from '@/composables/useArtistStyleFunnel'
 import { useFeaturedArtists } from '@/composables/useFeaturedArtists'
+import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/artistSamples'
 import { mossArtistTags } from '@/utils/mossPrompt'
 
 const props = withDefaults(defineProps<{
@@ -186,13 +310,14 @@ const props = withDefaults(defineProps<{
 }>(), {
   curatedArtistStyles: () => [],
 })
+
 const emit = defineEmits<{
   'update:selected': [value: string[]]
-  /** 已达上限还要再加一个时触发，由宿主给用户提示（2026-08-30 UX 审计）。 */
   'limit-reached': [max: number]
 }>()
 
 const ARTIST_STYLE_LIMIT = DEFAULT_ARTIST_STYLE_LIMIT
+const OPTIONS_BY_ID = new Map(ARTIST_STYLE_OPTIONS.map(opt => [opt.id, opt]))
 
 interface SelectedArtistItem {
   id: string
@@ -201,58 +326,87 @@ interface SelectedArtistItem {
 }
 
 const selectedItems = computed<SelectedArtistItem[]>(() => {
-  const optionsMap = new Map(ARTIST_STYLE_OPTIONS.map(opt => [opt.id, opt]))
   const items: SelectedArtistItem[] = []
   for (const raw of props.selected) {
     const parsed = parseArtistStyleItem(raw)
     if (!parsed) continue
-    const opt = optionsMap.get(parsed.id)
-    if (opt) {
-      items.push({ id: parsed.id, weight: parsed.weight, option: opt })
-    }
+    const opt = OPTIONS_BY_ID.get(parsed.id)
+    if (opt) items.push({ id: parsed.id, weight: parsed.weight, option: opt })
   }
   return items
 })
 
 const selectedBaseIds = computed(() => selectedItems.value.map(item => item.id))
+const selectedIdSet = computed<ReadonlySet<string>>(() => new Set(selectedBaseIds.value))
 
 function isOptionSelected(id: string): boolean {
-  return selectedBaseIds.value.includes(id)
+  return selectedIdSet.value.has(id)
 }
 
 const query = ref('')
 const currentCategory = ref<string>('all')
 const currentScope = ref('all')
+const activeTraits = ref<ArtistTraitId[]>([])
+const viewMode = ref<'gallery' | 'compact'>('gallery')
+const previewArtistId = ref<string>('')
 const scopes = [{ id: 'all', label: '全部' }, { id: 'frequent', label: '常用' }, { id: 'recent', label: '最近' }]
+
 const panel = ref<HTMLDialogElement | null>(null)
 const doneButton = ref<HTMLButtonElement | null>(null)
 const dialogOpen = ref(false)
 const revealed = ref(false)
 const dialogMotion = useFluidDialog(panel)
 const titleId = useId()
+const limitHint = ref('')
+
+const assets = useShowcaseAssets(undefined, () => revealed.value)
+const sampleIndex = computed(() => buildArtistSampleIndex(assets.entries.value))
+
 async function openPicker(event: MouseEvent) {
   const source = event.currentTarget as HTMLElement
   revealed.value = true
   await nextTick()
   if (!source.isConnected) return
+  if (!previewArtistId.value) {
+    previewArtistId.value = selectedBaseIds.value[0] || filteredOptions.value[0]?.id || ''
+  }
   dialogMotion.open(source)
   dialogOpen.value = Boolean(panel.value?.open)
 }
-function closePicker() { dialogMotion.close(() => { dialogOpen.value = false }) }
-function onBackdrop(event: MouseEvent) { if (isBackdropClick(event, panel.value)) closePicker() }
+
+function closePicker() {
+  dialogMotion.close(() => { dialogOpen.value = false })
+}
+
+function onBackdrop(event: MouseEvent) {
+  if (isBackdropClick(event, panel.value)) closePicker()
+}
+
 function onPickerKeydown(event: KeyboardEvent) {
   if (event.defaultPrevented || event.key !== 'Escape' || event.isComposing || event.keyCode === 229) return
-  event.preventDefault(); event.stopPropagation(); closePicker()
+  event.preventDefault()
+  event.stopPropagation()
+  closePicker()
 }
-/** 达上限时的就地提示；选满时给出，取消或换选后清除。 */
-const limitHint = ref('')
 
 const { recordUsage, frequentTop3Ids, recentIds } = useArtistStyleFunnel(ARTIST_STYLE_OPTIONS)
 const { featuredArtistIds } = useFeaturedArtists()
 
 const searchDocuments = computed(() => new Map(ARTIST_STYLE_OPTIONS.map(option => [option.id, [
-  option.name, option.id, option.cnName || '', option.description, option.masterpiece || '', ...(option.keywords || []),
+  option.name,
+  option.id,
+  option.cnName || '',
+  option.description,
+  option.masterpiece || '',
+  option.bestFor || '',
+  ...(option.works || []),
+  ...(option.traits || []).map(trait => ARTIST_TRAIT_LABELS[trait]),
+  ...(option.keywords || []),
 ].join(' ').toLocaleLowerCase()])))
+
+const hasActiveFilters = computed(() =>
+  Boolean(query.value.trim() || currentCategory.value !== 'all' || currentScope.value !== 'all' || activeTraits.value.length),
+)
 
 const filteredOptions = computed(() => {
   const needle = query.value.trim().toLocaleLowerCase()
@@ -264,14 +418,73 @@ const filteredOptions = computed(() => {
   if (currentCategory.value !== 'all') {
     list = list.filter(option => option.category === currentCategory.value)
   }
+  if (activeTraits.value.length) {
+    list = list.filter(option => activeTraits.value.every(trait => option.traits?.includes(trait)))
+  }
   let matched = list
   if (needle) {
     const documents = searchDocuments.value
     matched = list.filter(option => documents.get(option.id)?.includes(needle))
   }
-
   return sortByStyleFunnel(matched, featuredArtistIds.value, frequentTop3Ids.value, props.curatedArtistStyles || [])
 })
+
+const focusedArtist = computed<ArtistStyleOption | null>(() => {
+  if (previewArtistId.value) {
+    const direct = OPTIONS_BY_ID.get(previewArtistId.value)
+    if (direct) return direct
+  }
+  return selectedItems.value[0]?.option ?? filteredOptions.value[0] ?? null
+})
+
+function previewArtist(id: string) {
+  previewArtistId.value = id
+}
+
+function previewCombo(artistIds: readonly string[]) {
+  const first = artistIds.map(parseArtistStyleItem).find(Boolean)
+  if (first) previewArtistId.value = first.id
+}
+
+function toggleTrait(trait: ArtistTraitId) {
+  if (activeTraits.value.includes(trait)) {
+    activeTraits.value = activeTraits.value.filter(item => item !== trait)
+  } else {
+    activeTraits.value = [...activeTraits.value, trait]
+  }
+}
+
+function resetFilters() {
+  query.value = ''
+  currentCategory.value = 'all'
+  currentScope.value = 'all'
+  activeTraits.value = []
+}
+
+function cardThumbUrl(artistId: string): string {
+  const entry = primaryArtistSample(sampleIndex.value.byArtist.get(artistId))
+  return entry ? assets.thumbUrl(entry.id) : ''
+}
+
+function hasSignatureSample(artistId: string): boolean {
+  return Boolean(sampleIndex.value.byArtist.get(artistId)?.signature)
+}
+
+function comboThumbs(artistIds: readonly string[]): Array<{ id: string; src: string }> {
+  const result: Array<{ id: string; src: string }> = []
+  for (const raw of artistIds) {
+    const parsed = parseArtistStyleItem(raw)
+    if (!parsed) continue
+    const src = cardThumbUrl(parsed.id)
+    if (src) result.push({ id: parsed.id, src })
+  }
+  return result
+}
+
+function cardWorkLine(option: ArtistStyleOption): string {
+  if (option.works?.length) return option.works.slice(0, 2).join(' · ')
+  return option.masterpiece || ''
+}
 
 const selectionSummary = computed(() => {
   if (!selectedItems.value.length) return '未启用'
@@ -284,9 +497,7 @@ const selectionSummary = computed(() => {
 const engineLabel = computed(() => props.engine === 'sd' ? 'WAI / Illustrious' : props.engine === 'anima' ? 'Anima' : props.engine === 'moss' ? 'MOSS' : 'Krea 2')
 const modelTokens = computed(() => {
   if (!selectedItems.value.length) return ''
-  if (props.engine === 'krea2') {
-    return artistStyleProse(props.selected, 'krea2')
-  }
+  if (props.engine === 'krea2') return artistStyleProse(props.selected, 'krea2')
   if (props.engine === 'moss') return mossArtistTags(props.selected).map(tag => tag.replace(/_/g, ' ')).join(', ')
   return artistTagsForEngine(props.selected, props.engine).join(', ')
 })
@@ -321,6 +532,7 @@ function weightLabel(weight: number): string {
 }
 
 function toggle(id: string) {
+  previewArtistId.value = id
   const current = [...selectedItems.value]
   const existingIdx = current.findIndex(item => item.id === id)
   if (existingIdx >= 0) {
@@ -330,13 +542,13 @@ function toggle(id: string) {
     return
   }
   if (current.length >= ARTIST_STYLE_LIMIT) {
-    limitHint.value = `最多同时选 ${ARTIST_STYLE_LIMIT} 位画师，先取消一位再选`
+    limitHint.value = `最多同时选 ${ARTIST_STYLE_LIMIT} 位画师，可继续悬停预览其他画风，或先移出一位再添加`
     emit('limit-reached', ARTIST_STYLE_LIMIT)
     return
   }
   recordUsage([id])
   limitHint.value = ''
-  const opt = ARTIST_STYLE_OPTIONS.find(o => o.id === id)
+  const opt = OPTIONS_BY_ID.get(id)
   if (!opt) return
   const next = [...current, { id, weight: 1, option: opt }]
   emit('update:selected', next.map(item => serializeArtistStyleItem(item.id, item.weight)))
@@ -359,6 +571,7 @@ function applyCombo(artistIds: readonly string[]) {
     clearSelected()
   } else {
     const baseIds = artistIds.map(parseArtistStyleItem).filter(Boolean).map(x => x!.id)
+    if (baseIds[0]) previewArtistId.value = baseIds[0]
     recordUsage(baseIds)
     limitHint.value = ''
     emit('update:selected', [...artistIds])

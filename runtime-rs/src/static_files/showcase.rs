@@ -132,12 +132,12 @@ fn dimensions(
 fn encode_cards(value: &Value, view: &View) -> io::Result<Bytes> {
     let card_fields = [
         "id", "title", "story", "category", "char", "rating", "attempt", "type",
-        "artistId", "displayName", "image", "thumb", "width", "height",
+        "artistId", "sampleRole", "displayName", "image", "thumb", "width", "height",
         "thumbWidth", "thumbHeight", "meta",
     ];
     let fields: &[&str] = match view {
         View::Index => &[
-            "id", "title", "category", "char", "rating", "attempt", "type", "artistId", "displayName",
+            "id", "title", "category", "char", "rating", "attempt", "type", "artistId", "sampleRole", "displayName",
             "image", "thumb", "width", "height", "thumbWidth", "thumbHeight",
         ],
         View::Stories => &["id", "story"],

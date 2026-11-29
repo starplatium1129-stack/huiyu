@@ -58,6 +58,13 @@
       </header>
       <div class="style-artist-grid">
         <article v-for="preset in FEATURED_ARTIST_PRESETS" :key="preset.id" class="style-artist-card">
+          <div v-if="presetThumbs(preset.artistIds).length" class="style-artist-collage" aria-hidden="true">
+            <span v-for="thumb in presetThumbs(preset.artistIds)" :key="thumb.id" class="style-artist-tile">
+              <ShowcasePreviewSource :src="thumb.src" v-slot="{ image, loaded, failed }">
+                <img v-if="image.src && !failed" v-bind="image" :class="{ ready: loaded }" alt="" loading="lazy" decoding="async" />
+              </ShowcasePreviewSource>
+            </span>
+          </div>
           <div class="style-artist-card-head">
             <span class="style-artist-icon"><ArchiveIcon :name="preset.icon || 'palette'" /></span>
             <div class="style-artist-title-block">
@@ -68,7 +75,7 @@
           <p class="style-artist-mood">{{ preset.mood }}</p>
           <div class="style-artist-foot">
             <span class="style-artist-count">{{ preset.artistIds.length }} 位画师混调</span>
-            <RouterLink :to="builderLink()" class="style-artist-entry">去画室试用<ArchiveIcon name="spark" /></RouterLink>
+            <RouterLink :to="builderLink(undefined, preset.artistIds)" class="style-artist-entry">去画室试用<ArchiveIcon name="spark" /></RouterLink>
           </div>
         </article>
       </div>
@@ -89,10 +96,14 @@ import CreativeLibraryHeader from '@/components/library/CreativeLibraryHeader.vu
 import MoodPaletteFan from '@/components/library/MoodPaletteFan.vue'
 import { COLOR_MOODS } from '@/config/promptConstants'
 import { ARTIST_COMBO_PRESETS } from '@/config/artistComboPresets'
+import { parseArtistStyleItem } from '@/config/artistStyles'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
+import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useMoodReferences } from '@/composables/useMoodReferences'
+import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
+import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/artistSamples'
 
 type PerspectiveId = 'all' | 'nene' | 'natsume'
 const PERSPECTIVES: ReadonlyArray<{ id: PerspectiveId; label: string; icon: ArchiveIconName }> = [
@@ -127,9 +138,25 @@ const perspectiveActionLabel = computed(() => {
   return '以此调绘制'
 })
 
-function builderLink(moodId?: string) {
+const showcaseAssets = useShowcaseAssets()
+const artistSampleIndex = computed(() => buildArtistSampleIndex(showcaseAssets.entries.value))
+
+function presetThumbs(artistIds: readonly string[]): Array<{ id: string; src: string }> {
+  const result: Array<{ id: string; src: string }> = []
+  for (const raw of artistIds) {
+    const parsed = parseArtistStyleItem(raw)
+    if (!parsed) continue
+    const entry = primaryArtistSample(artistSampleIndex.value.byArtist.get(parsed.id))
+    const src = entry ? showcaseAssets.thumbUrl(entry.id) : ''
+    if (src) result.push({ id: parsed.id, src })
+  }
+  return result
+}
+
+function builderLink(moodId?: string, artistIds?: readonly string[]) {
   const query: Record<string, string> = {}
   if (moodId) query.mood = moodId
+  if (artistIds?.length) query.artists = artistIds.join(',')
   if (perspective.value !== 'all') query.char = perspective.value
   return { path: '/prompt-builder', query }
 }
@@ -164,6 +191,10 @@ useScrollReveal()
 .style-artist-header h2 { margin:0; font:500 var(--fs-title-sm)/var(--lh-label) var(--font-serif); color:var(--text-primary); }
 .style-artist-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-4); }
 .style-artist-card { display:flex; flex-direction:column; justify-content:space-between; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); box-shadow:inset 0 1px 0 var(--glass-highlight); }
+.style-artist-collage { display:flex; gap:2px; height:112px; overflow:hidden; border-radius:var(--r-md); background:var(--art-mat); }
+.style-artist-tile { flex:1; min-width:0; overflow:hidden; }
+.style-artist-tile img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 14%; opacity:0; transition:opacity var(--motion-surface) var(--ease-out); }
+.style-artist-tile img.ready { opacity:1; }
 .style-artist-card-head { display:flex; align-items:center; gap:var(--s-3); }
 .style-artist-icon { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-elevated); color:var(--accent); flex-shrink:0; }
 .style-artist-icon .archive-icon { width:18px; height:18px; }
@@ -227,10 +258,10 @@ useScrollReveal()
 }
 @media (max-width:900px) { .style-mood-grid, .style-artist-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .style-chapter { align-items:start; @apply tw:flex-col tw:gap-s-3; } .style-notes { @apply tw:flex-wrap; } }
 @media (max-width:540px) { .style-mood-grid, .style-artist-grid { grid-template-columns:minmax(0,1fr); } .style-chapter h2 { @apply tw:text-title-sm; } }
-:root:is([data-motion='reduce'],[data-motion='reduced']) .style-page :is(.style-mood-card,.style-sample img,.mood-swatch,.mood-go .archive-icon) { transition:none; transform:none; }
+:root:is([data-motion='reduce'],[data-motion='reduced']) .style-page :is(.style-mood-card,.style-sample img,.style-artist-tile img,.mood-swatch,.mood-go .archive-icon) { transition:none; transform:none; }
 :root:is([data-motion='reduce'],[data-motion='reduced']) .style-sample::after { transition:none; }
 @media (prefers-reduced-motion:reduce) {
-  :root:not([data-motion='full']) .style-page :is(.style-mood-card,.style-sample img,.mood-swatch,.mood-go .archive-icon) { transition:none; transform:none; }
+  :root:not([data-motion='full']) .style-page :is(.style-mood-card,.style-sample img,.style-artist-tile img,.mood-swatch,.mood-go .archive-icon) { transition:none; transform:none; }
   :root:not([data-motion='full']) .style-sample::after { transition:none; }
 }
 @media (forced-colors:active) { .style-palette .mood-swatch { forced-color-adjust:none; } .style-mood-card::before,.style-sample::after { display:none; } .style-sample:focus-visible { outline:2px solid Highlight; outline-offset:-4px; } .style-sample-retry:focus-visible { outline:2px solid Highlight; outline-offset:2px; } }

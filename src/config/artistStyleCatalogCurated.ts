@@ -328,4 +328,16 @@ export const CURATED_STYLE_OPTIONS: readonly ArtistStyleOption[] = Object.freeze
     verification: 'tag',
     keywords: ['nikke', '妮姬', '原神', '雷电将军', '八重神子', '阿蕾奇诺', '绝区零', '细腻', '同人', 'game fan art'],
   },
+  {
+    id: 'misaka_12003-gou',
+    name: 'Misaka 12003',
+    cnName: '御坂12003',
+    waiTag: 'misaka_12003-gou',
+    animaTag: '@misaka 12003-gou',
+    description: '高完成度商业质感美少女、通透水润光影与细腻肤质材质刻画',
+    masterpiece: '《原神》《崩坏：星穹铁道》《绝区零》《碧蓝航线》高人气精美同人插画与个人画集',
+    category: 'pure',
+    verification: 'curated',
+    keywords: ['御坂12003', '御坂12003号', 'misaka12003', 'misaka 12003-gou', 'msk', '原神', '崩铁', '星穹铁道', '绝区零', '碧蓝航线', '水润', '通透', '丝袜', '高光', '肤质'],
+  },
 ])

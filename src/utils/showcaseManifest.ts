@@ -57,6 +57,8 @@ export interface ShowcaseEntry {
   type: ShowcaseEntryType
   /** Artist option identity for style-reference samples. */
   artistId?: string
+  /** 画师样张角色：signature（招牌代表图）/ benchmark（同题对照图）/ baseline（无画师基准原版） */
+  sampleRole?: 'signature' | 'benchmark' | 'baseline'
   /** 展示名：热门角色样张用于角色标签（如「雷电将军 (Genshin Impact)」） */
   displayName?: string
   /** 相对 showcase 根目录的大图/缩略图路径；缺省时按 id 约定（{id}.jpg）推导 */
@@ -195,6 +197,10 @@ function parseEntry(value: unknown): ShowcaseEntry | null {
   if (displayName) entry.displayName = displayName
   const artistId = optionalString(value.artistId)
   if (type === 'artist' && artistId) entry.artistId = artistId
+  const rawRole = optionalString(value.sampleRole)
+  if (type === 'artist' && (rawRole === 'signature' || rawRole === 'benchmark' || rawRole === 'baseline')) {
+    entry.sampleRole = rawRole
+  }
   const image = optionalString(value.image)
   if (image) entry.image = image
   const thumb = optionalString(value.thumb)

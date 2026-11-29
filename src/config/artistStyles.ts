@@ -8,6 +8,24 @@ import { resolveDrawCapabilities } from '../utils/drawCapabilities.ts'
 export type ArtistStyleEngine = 'sd' | 'anima' | 'krea2'
 export type ArtistStyleVerification = 'project' | 'curated' | 'tag' | 'style'
 export type ArtistCategory = 'cinematic' | 'pure' | 'trend' | 'grand'
+export type ArtistTraitId =
+  | 'cel'
+  | 'semi-impasto'
+  | 'impasto'
+  | 'watercolor'
+  | 'luminous'
+  | 'dramatic'
+  | 'vivid'
+  | 'crisp-line'
+
+export interface ArtistStyleProfile {
+  /** 结构化视觉特征微标签（用于卡片与快速筛选） */
+  traits: readonly ArtistTraitId[]
+  /** 拆分后的代表作/知名领域短胶囊，避免单行截断 */
+  works?: readonly string[]
+  /** 通俗选型建议：最适合拿这位画师画什么题材或氛围 */
+  bestFor: string
+}
 
 export interface ArtistStyleOption {
   id: string
@@ -20,6 +38,9 @@ export interface ArtistStyleOption {
   verification: ArtistStyleVerification
   category?: ArtistCategory
   keywords?: string[]
+  traits?: readonly ArtistTraitId[]
+  works?: readonly string[]
+  bestFor?: string
 }
 
 export interface ParsedArtistStyle {
@@ -38,7 +59,7 @@ export const ARTIST_CATEGORIES: ReadonlyArray<{ id: 'all' | ArtistCategory; labe
 ] as const
 
 const ARTIST_STYLE_IDS = new Set(
-  'kantoku shirabi bunbun morikura_en anmi rella mika_pikazo nardack fuzichoco hxxg swav so-bin muririn kobuichi yoneyama_mai hiten_(hitenkei) lam_(ramdayo) tiv lack ask_(askzy) azuuru paryi hisasi suimya mignon tsunako atdan jazz_jack rucarachi kousaki_rui xinzoruo nekotomi_chao momoco_haru ponkan8 shirotaka abe_tsukasa fujiwara_cocoa kazutake_hazano fujimoto_tatsuki takeuchi_takashi gweda eufoniuz solar_(happymonk) alllisso mesilmen xiayehongming huanxiang_heitu liduke alchemaniac namie-kun ryuuzaki_ichi sho_(sho_lwlw) banban_(vvvviiiiiia) norizc yuji_(fantasia) lm7_(op-center) cenm0 chuzenji skade wenquangua infukun m9nokuro starshadowmagician five-fall asano_kyoji isayama_hajime yokoyari_mengo wei_at_w hidulume yabuki_kentarou betanonbeet blue_archive_style oouso okkimon uof dairi ebifurya hammer_(sunset_beach) haruyama_kazunori ruu_(tksymkw) itomugi-kun yaegashi_nan mizuki_hitoshi kouji_(campus_life) kanon_(kurogane_knights)'.split(' '),
+  'kantoku shirabi bunbun morikura_en anmi rella mika_pikazo nardack fuzichoco hxxg swav so-bin muririn kobuichi yoneyama_mai hiten_(hitenkei) lam_(ramdayo) tiv lack ask_(askzy) azuuru paryi hisasi suimya mignon tsunako atdan jazz_jack rucarachi misaka_12003-gou kousaki_rui xinzoruo nekotomi_chao momoco_haru ponkan8 shirotaka abe_tsukasa fujiwara_cocoa kazutake_hazano fujimoto_tatsuki takeuchi_takashi gweda eufoniuz solar_(happymonk) alllisso mesilmen xiayehongming huanxiang_heitu liduke alchemaniac namie-kun ryuuzaki_ichi sho_(sho_lwlw) banban_(vvvviiiiiia) norizc yuji_(fantasia) lm7_(op-center) cenm0 chuzenji skade wenquangua infukun m9nokuro starshadowmagician five-fall asano_kyoji isayama_hajime yokoyari_mengo wei_at_w hidulume yabuki_kentarou betanonbeet blue_archive_style oouso okkimon uof dairi ebifurya hammer_(sunset_beach) haruyama_kazunori ruu_(tksymkw) itomugi-kun yaegashi_nan mizuki_hitoshi kouji_(campus_life) kanon_(kurogane_knights)'.split(' '),
 )
 
 /** Lightweight sampling candidates derived from the same whitelist as normalization. */
@@ -117,6 +138,12 @@ const ARTIST_STYLE_ALIASES: Record<string, string> = {
   'yabuki kentarou': 'yabuki_kentarou',
   '矢吹健太朗': 'yabuki_kentarou',
   '矢吹': 'yabuki_kentarou',
+  // 御坂12003
+  misaka12003: 'misaka_12003-gou',
+  'misaka 12003-gou': 'misaka_12003-gou',
+  'misaka_12003': 'misaka_12003-gou',
+  '御坂12003': 'misaka_12003-gou',
+  '御坂12003号': 'misaka_12003-gou',
 }
 
 function artistDisplayName(id: string): string {
@@ -259,6 +286,7 @@ const KREA_ARTIST_PROSE: Record<string, string> = {
   yokoyari_mengo: 'dazzling modern Japanese anime illustration with luminous starry crystalline eyes, delicate glowing highlights, vibrant magenta-cyan chromatic light, and glossy theatrical polish',
   wei_at_w: 'sleek futuristic anime concept illustration with sharp architectural linework, cool cyan-and-steel atmospheric lighting, crisp tactical fabric textures, and cinematic depth',
   yabuki_kentarou: 'exquisite luminous Japanese anime illustration with ultra-smooth translucent skin shading, glistening expressive eyes, delicate fine linework, and warm airy clarity',
+  'misaka_12003-gou': 'high-craft polished anime character illustration with luminous translucent skin rendering, crisp specular water-and-silk highlights, expressive jewel-like eyes, refined fabric and stocking sheen, and radiant clear lighting',
 }
 
 export function artistStyleProse(ids: readonly string[], engine: ArtistStyleEngine = 'sd'): string {
