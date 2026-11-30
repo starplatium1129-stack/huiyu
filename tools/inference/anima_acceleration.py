@@ -153,6 +153,7 @@ class _CosmosProcessor:
     def __init__(self, fused, attention=None, cache=None):
         self.fused, self.attention, self.cache = fused, attention, cache
         self.qkv_weight = None
+        self.compiled_lora_attention = False
 
     def bind_packed_qkv(self, attn):
         import torch
@@ -176,6 +177,7 @@ class _CosmosProcessor:
 
     def __call__(self, attn, hidden_states, encoder_hidden_states=None,
                  attention_mask=None, image_rotary_emb=None):
+        import torch
         from diffusers.models.attention_dispatch import dispatch_attention_fn
         from diffusers.models.embeddings import apply_rotary_emb
         encoder = hidden_states if encoder_hidden_states is None else encoder_hidden_states
@@ -208,7 +210,13 @@ class _CosmosProcessor:
         if self.attention is not None:
             result = self.attention(query, key, value, attention_mask).transpose(1, 2)
         else:
+            # PyTorch's fused BF16 self-attention avoids quantizing character LoRAs.
+            # FlexAttention is efficient inside a compiled block; an eager fallback uses SDPA.
+            use_flex = (self.compiled_lora_attention and torch.compiler.is_compiling()
+                        and encoder_hidden_states is None and attention_mask is None
+                        and query.dtype == torch.bfloat16 and query.shape[-1] in (64, 128))
             result = dispatch_attention_fn(query.transpose(1, 2), key.transpose(1, 2), value.transpose(1, 2),
-                                           attn_mask=attention_mask, dropout_p=0.0, is_causal=False)
+                                           attn_mask=attention_mask, dropout_p=0.0, is_causal=False,
+                                           backend="flex" if use_flex else None)
         result = result.flatten(2, 3).type_as(query)
         return attn.to_out[1](attn.to_out[0](result))

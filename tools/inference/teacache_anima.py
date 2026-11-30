@@ -46,6 +46,13 @@ def finite_tensor(tensor):
     return bool(torch.isfinite(tensor).all().item())
 
 
+def finite_activation(tensor):
+    import torch
+    # A nonempty real activation is finite iff its largest absolute value is
+    # finite. Reduce directly instead of allocating full-size comparison masks.
+    return torch.isfinite(torch.linalg.vector_norm(tensor, ord=math.inf))
+
+
 def _relative_l1_tensor(current, previous):
     # Accumulation in float32 avoids low-precision overflow in calibration/statistics.
     import torch
@@ -175,7 +182,7 @@ class TeaCacheController:
         else:
             norm_input = hidden + extra if extra is not None else hidden
             proxy = self._blocks[0].norm1(norm_input, embedded, temb)[0]
-            safe = torch.isfinite(proxy).all() & torch.isfinite(hidden).all()
+            safe = finite_activation(proxy) & finite_activation(hidden)
             if shared is not None:
                 shared["proxy"] = proxy, safe
         pending = self._pending_residuals.pop(branch, None)
@@ -256,14 +263,13 @@ class TeaCacheController:
             self.stats["fullComputes"] += 1
 
     def _end_block(self, result, run):
-        import torch
         lane = run["lane"]
         residual_change = local_residual_change = None
         if not run["skip"]:
             residual = result - run["input"]
             if self.builtin and run["proxy"] is not None:
                 lane["residual"] = residual
-                self._pending_residuals[run["branch"]] = torch.isfinite(residual).all()
+                self._pending_residuals[run["branch"]] = finite_activation(residual)
             elif run["proxy"] is not None and finite_tensor(residual):
                 if self.collect and lane["residual"] is not None:
                     if self.local_guard:
@@ -350,16 +356,23 @@ def apply_blocks(blocks, controller):
                 # The pinned loop enumerates this fixed, already strength-sliced
                 # schedule. Copy once per run instead of synchronizing every step.
                 self._timestep_values = block.timesteps.detach().cpu().tolist()
+                model = components.transformer
+                self._share_proxy = (controller.builtin and type(components.guider) is ClassifierFreeGuidance
+                                     and type(model) is CosmosTransformer3DModel and not model.training
+                                     and self._guider_input_fields.keys() == {"encoder_hidden_states"})
+                if self._share_proxy and getattr(model, "peft_config", None):
+                    from peft.tuners.tuners_utils import BaseTunerLayer
+                    # Attention and MLP adapters run after the first norm. Only
+                    # adapters on the actual proxy input path need separate probes.
+                    sources = (model.patch_embed, model.time_embed, getattr(model, "learnable_pos_embed", None),
+                               model.transformer_blocks[0].norm1)
+                    self._share_proxy = not any(isinstance(layer, BaseTunerLayer) for source in sources
+                                                if source is not None for layer in source.modules())
             timestep_value = self._timestep_values[i]
-            model = components.transformer
             # Stock CFG changes only encoder_hidden_states. Cosmos first uses it
             # after norm1, so both lanes have the same proxy for this step.
             # Each lane still checks its own conditioning, residual and skip budget.
-            share_proxy = (controller.builtin and len(batches) == 2 and type(components.guider) is ClassifierFreeGuidance
-                           and type(model) is CosmosTransformer3DModel and not model.training
-                           and not getattr(model, "peft_config", None)
-                           and self._guider_input_fields.keys() == {"encoder_hidden_states"})
-            step_proxy = {} if share_proxy else None
+            step_proxy = {} if self._share_proxy and len(batches) == 2 else None
             # The fixed ClassifierFreeGuidance returns stable separate lanes. Include
             # batch count so a changed guidance layout cannot reuse another branch.
             for lane, batch in enumerate(batches):

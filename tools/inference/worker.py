@@ -270,9 +270,9 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
         qk_scope = load_mask_tools("anima_acceleration").rocm_qk_scope(
             pipeline.transformer, device, load_mask_tools,
             calibrated=collect_teacache or measure_teacache or teacache_profile is not None or bool(job.get("teaCacheProfilePath")))
-        packed_qkv = (cached_png is None and not composition.active and not capture and not job.get("teaCacheProfilePath"))
+        optimize_attention = (cached_png is None and not composition.active and not capture and not job.get("teaCacheProfilePath"))
         with qk_scope as qk_kernel, execution.track(pipeline, stage, control.check if control is not None else lambda: None,
-                                                    packed_qkv=packed_qkv):
+                                                    optimize_attention=optimize_attention):
             if cached_png is not None:
                 control.check()
                 resident.pngs.move_to_end(png_key)

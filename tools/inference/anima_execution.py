@@ -1,7 +1,7 @@
 """Task-owned RoPE and text projection reuse, and guarded Cosmos block compilation.
 
-The pinned PyTorch 2.8 compiler keeps its guards. A warm graph miss uses eager
-execution for that block for the rest of the task; CUDA failures still escape.
+The first call for each canvas and text length can warm a guarded block.
+Later calls on those inputs fall back to eager on a miss; device failures escape.
 """
 from contextlib import contextmanager
 import time
@@ -64,11 +64,16 @@ class Execution:
 
     def compile_block(self, original):
         import torch
-        compiled, warmed, failure, eager_task = None, False, None, -1
+        compiled, eager_task, warm_task = None, -1, -1
+        warm_shapes, failed_shapes = set(), {}
 
         def forward(*args, **kwargs):
-            nonlocal compiled, warmed, failure, eager_task
-            if not self.active or failure or eager_task == self.task or not self.allow_compile:
+            nonlocal compiled, eager_task, warm_task
+            if not self.active or eager_task == self.task or not self.allow_compile:
+                return original(*args, **kwargs)
+            sequences = [value for value in args[:2] if isinstance(value, torch.Tensor) and value.ndim == 3]
+            shape = tuple(value.shape[1] for value in sequences)
+            if failed_shapes.get(self.compile_layout) == shape:
                 return original(*args, **kwargs)
             from torch._dynamo.exc import RecompileError, TorchDynamoException
             from torch.fx.experimental.symbolic_shapes import ConstraintViolationError
@@ -76,14 +81,25 @@ class Execution:
             try:
                 if compiled is None:
                     compiled = torch.compile(original, fullgraph=False, mode="default")
-                # Only the sample and condition sequence axes vary. Keep channel,
-                # head and modulation dimensions static, as in the MOSS path.
-                for value in args[:2]:
-                    if isinstance(value, torch.Tensor) and value.ndim == 3:
-                        torch._dynamo.maybe_mark_dynamic(value, 1)
-                with torch.compiler.set_stance("fail_on_recompile" if warmed else "default"):
+                # The same image-token count also occurs in both RoPE tables.
+                # Leaving those static specializes a warm block to its first canvas.
+                for value in sequences:
+                    torch._dynamo.maybe_mark_dynamic(value, 1)
+                if len(args) > 4 and isinstance(args[4], tuple):
+                    for table in args[4]:
+                        if isinstance(table, torch.Tensor) and table.ndim == 2:
+                            torch._dynamo.maybe_mark_dynamic(table, 0)
+                if len(args) > 5 and isinstance(args[5], torch.Tensor) and args[5].ndim == 3:
+                    torch._dynamo.maybe_mark_dynamic(args[5], 1)
+                # Sage can specialize inside a graph break even with dynamic RoPE.
+                # Let the first call check/rebuild its graph for each CFG input
+                # and HiRes canvas. Identical guards reuse PyTorch's cached graph.
+                if warm_task != self.task:
+                    warm_task = self.task
+                    warm_shapes.clear()
+                with torch.compiler.set_stance("fail_on_recompile" if shape in warm_shapes else "default"):
                     output = compiled(*args, **kwargs)
-                warmed = True
+                warm_shapes.add(shape)
             except (TorchDynamoException, ConstraintViolationError, RuntimeError) as error:
                 device_error = self._device_failure(error, torch)
                 if device_error is not None:
@@ -95,6 +111,9 @@ class Execution:
                     eager_task = self.task
                     self.recompile_skips += 1
                 elif isinstance(error, (TorchDynamoException, ConstraintViolationError)):
+                    # Keep a bad specialization from disabling a previously usable canvas.
+                    failed_shapes[self.compile_layout] = shape
+                    eager_task = self.task
                     failure = type(error).__name__
                     self.failures.add(failure if failure in ("TorchDynamoException", "BackendCompilerFailed",
                         "ConstraintViolationError", "Unsupported", "InternalTorchDynamoError", "UserError",
@@ -133,7 +152,7 @@ class Execution:
         self.phase_started = now
 
     @contextmanager
-    def track(self, pipeline, stage, check, *, packed_qkv=False):
+    def track(self, pipeline, stage, check, *, optimize_attention=False):
         self.task += 1
         self.active, self.check = True, check
         self.rope_hits = self.rope_misses = self.rope_bytes = 0
@@ -143,6 +162,10 @@ class Execution:
         self.timings, self.phase_name, self.phase_started = {}, None, time.perf_counter()
         placement = pipeline._huiyu_memory.observation()
         transformer = next(row for row in placement["components"] if row["name"] == "transformer")
+        has_adapters = bool(getattr(pipeline.transformer, "peft_config", None))
+        optimize_attention = (optimize_attention and transformer["mode"] == "resident"
+                              and self.kernel_backend == "triton-cosmos-v1" and not pipeline.transformer.training)
+        self.compile_layout = (has_adapters, optimize_attention)
         self.allow_compile = transformer["mode"] != "leaf_level"
         if self.cache_cross_attention and transformer["mode"] == "component":
             # Use only the headroom left after the full denoiser and the
@@ -150,25 +173,28 @@ class Execution:
             headroom = placement["weightBudgetBytes"] - transformer["weightBytes"]
             self.cross_attention_budget = max(0, min(MAX_CROSS_ATTENTION_BYTES, headroom))
         handles = []
-        projections = []
+        processors = []
         def enter(name):
             if self.phase_name != name:
                 stage(name)
         try:
-            if (packed_qkv and transformer["mode"] == "resident" and self.kernel_backend == "triton-cosmos-v1"
-                    and not pipeline.transformer.training and not getattr(pipeline.transformer, "peft_config", None)):
+            if optimize_attention:
                 for block in pipeline.transformer.transformer_blocks:
                     processor = block.attn1.processor
                     if hasattr(processor, "bind_packed_qkv"):
-                        projections.append(processor)
-                        processor.bind_packed_qkv(block.attn1)
+                        processors.append(processor)
+                        if has_adapters:
+                            processor.compiled_lora_attention = True
+                        else:
+                            processor.bind_packed_qkv(block.attn1)
             for component, name in ((pipeline.text_encoder, "encoding"), (pipeline.text_conditioner, "encoding"),
                                     (pipeline.transformer, "sampling")):
                 handles.append(component.register_forward_pre_hook(lambda *_args, name=name: enter(name)))
             yield
         finally:
-            for processor in projections:
+            for processor in processors:
                 processor.qkv_weight = None
+                processor.compiled_lora_attention = False
             self.phase(None)
             for handle in handles:
                 handle.remove()
