@@ -5,95 +5,85 @@ No dependency installation, downloads, arbitrary model code, or single-file conv
 """
 from __future__ import annotations
 
-import argparse
-import contextlib
-from functools import lru_cache
-import json
 import os
 from pathlib import Path
 import sys
-import time
 
 # Set before any ML imports. Component classes and paths below are explicit.
-for _key in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY"):
+for _key in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY", "DO_NOT_TRACK"):
     os.environ[_key] = "1"
-os.environ["DO_NOT_TRACK"] = "1"
 
 WEIGHTS = ("text_encoder", "text_conditioner", "transformer", "vae")
 COMPONENTS = WEIGHTS + ("tokenizer", "t5_tokenizer", "scheduler")
 
 
-class WorkerError(Exception):
-    def __init__(self, code, message):
-        super().__init__(message)
-        self.code = code
+def _lifecycle():
+    path = Path(__file__).with_name("worker_lifecycle.py").resolve()
+    mod = sys.modules.get("huiyu_worker_lifecycle")
+    if mod is not None:
+        if Path(getattr(mod, "__file__", "")).resolve() != path:
+            raise ImportError("Bundled worker lifecycle belongs to another runtime")
+        return mod
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
+    mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop(spec.name, None)
+        raise
+    return mod
+
+
+def __getattr__(name):
+    if name == "WorkerError":
+        return _lifecycle().WorkerError
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def emit(stream, job_id, event, **values):
-    stream.write(json.dumps({"id": job_id, "event": event, **values}, ensure_ascii=False) + "\n")
-    stream.flush()
+    return _lifecycle().emit(stream, job_id, event, **values)
 
 
-@lru_cache(maxsize=48)
 def load_mask_tools(name="masked_anima"):
     # -I excludes the script directory: load only this bundled sibling, never PYTHONPATH.
-    import importlib.util
-    try:
-        if name == "anima_acceleration":
-            # TorchDynamo reimports this module when tracing the attention processor.
-            return load_mask_tools("worker_lifecycle").load_sibling(name)
-        spec = importlib.util.spec_from_file_location(f"huiyu_{name}", Path(__file__).with_name(f"{name}.py"))
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        return module
-    except (OSError, ImportError, AttributeError) as exc:
-        raise WorkerError("RUNTIME_INCOMPLETE", f"Cannot load bundled {name}.py: {exc}") from exc
+    lc = _lifecycle()
+    if name == "worker_lifecycle":
+        return lc
+    return lc.load_sibling(name, error=lc.WorkerError)
 
 
 def read_json(path):
-    return load_mask_tools("anima_validation").read_json(path, WorkerError)
+    return load_mask_tools("anima_validation").read_json(path, _lifecycle().WorkerError)
 
 
 def validate_model(value):
-    return load_mask_tools("anima_validation").validate_model(value, WorkerError)
+    return load_mask_tools("anima_validation").validate_model(value, _lifecycle().WorkerError)
 
 
 def dependencies(*, full=True):
     # A diagnostic/first-job check reads the bundled code afresh. A resident
     # worker freezes those modules after successful initialization.
-    load_mask_tools.cache_clear()
-    return load_mask_tools("anima_dependencies").check(load_mask_tools, WorkerError, full=full)
+    lc = _lifecycle()
+    lc.clear_sibling_cache()
+    return load_mask_tools("anima_dependencies").check(load_mask_tools, lc.WorkerError, full=full)
 
 
 def number(data, key, default, low, high, integer=False):
-    return load_mask_tools("anima_composition").number(data, key, default, low, high, integer, error=WorkerError)
+    return load_mask_tools("anima_composition").number(data, key, default, low, high, integer, error=_lifecycle().WorkerError)
 
 
 def validate_job(job):
-    return load_mask_tools("anima_validation").validate_job(job, load_mask_tools, WorkerError)
+    return load_mask_tools("anima_validation").validate_job(job, load_mask_tools, _lifecycle().WorkerError)
 
 
 def local_file(value, label, extensions):
-    return load_mask_tools("anima_validation").local_file(value, label, extensions, WorkerError)
+    return load_mask_tools("anima_validation").local_file(value, label, extensions, _lifecycle().WorkerError)
 
 
 def load_input_image(path):
-    from PIL import Image, ImageOps
-    try:
-        with Image.open(path) as image:
-            if image.format not in {"PNG", "JPEG", "WEBP"}:
-                raise WorkerError("INVALID_INPUT", "Input image must be PNG, JPEG or WebP")
-            if image.width * image.height > 4096 * 4096 or getattr(image, "n_frames", 1) != 1:
-                raise WorkerError("INVALID_INPUT", "Input must be one still image of at most 16 megapixels")
-            if image.mode != "RGB":
-                ImageOps.exif_transpose(image, in_place=True)
-                return image.convert("RGB")
-            oriented = ImageOps.exif_transpose(image)
-            # Transposed EXIF needs convert's copy to normalize nested IFD offsets.
-            untransposed = image.getexif().get(274) not in range(2, 9)
-            return oriented if oriented.mode == "RGB" and untransposed else oriented.convert("RGB")
-    except (OSError, ValueError, Image.DecompressionBombError) as exc:
-        raise WorkerError("INVALID_INPUT", f"Cannot decode input image: {exc}") from exc
+    lc = _lifecycle()
+    return lc.open_still_image(path, lc.WorkerError)
 
 
 def load_loras(pipeline, adapters):
@@ -103,7 +93,7 @@ def load_loras(pipeline, adapters):
     try:
         helper.load_loras(pipeline, adapters)
     except helper.UnsupportedLora as exc:
-        raise WorkerError("UNSUPPORTED_LORA", str(exc)) from exc
+        raise _lifecycle().WorkerError("UNSUPPORTED_LORA", str(exc)) from exc
 
 
 def try_hotswap_loras(pipeline, adapters):
@@ -111,7 +101,7 @@ def try_hotswap_loras(pipeline, adapters):
     try:
         return helper.try_hotswap(pipeline, adapters, upload=load_mask_tools("native_upload").try_packed_upload)
     except helper.UnsupportedLora as exc:
-        raise WorkerError("UNSUPPORTED_LORA", str(exc)) from exc
+        raise _lifecycle().WorkerError("UNSUPPORTED_LORA", str(exc)) from exc
 
 
 def load_pipeline(root, cfg, blocks=None, reusable=None, stage=None, *, device):
@@ -120,6 +110,11 @@ def load_pipeline(root, cfg, blocks=None, reusable=None, stage=None, *, device):
 
 
 def generate(job, stream, *, collect_teacache=False, teacache_profile=None, measure_teacache=False, resident=None, cache_text=True, cache_mask=True, collect_cache_strategy="phase-envelope", control=None, prepared=None):
+    import time
+    from functools import partial
+
+    lc = _lifecycle()
+    WorkerError = lc.WorkerError
     job_started = control.started if control is not None else time.perf_counter()
     execution = None
     def stage(name, component=None):
@@ -199,7 +194,6 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
     blocks = load_mask_tools("anima_vae").apply_blocks(blocks, load_mask_tools("anima_tiling"), check=control.check if control is not None else None)
     started = time.perf_counter()
     post_load_fingerprint, reused = 0, False
-    from functools import partial
     loader = partial(load_pipeline, stage=stage, device=device)
     if resident is None:
         pipeline = loader(root, data["cfg"], blocks=blocks)
@@ -331,6 +325,8 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
 
 
 def main(argv=None):
+    import argparse
+
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -339,54 +335,50 @@ def main(argv=None):
     mode.add_argument("--diagnose", action="store_true")
     mode.add_argument("--serve", action="store_true", help="Serial JSONL jobs; reuse one exact model/LoRA weight set")
     args = parser.parse_args(argv)
+    lc = _lifecycle()
     stream = sys.stdout
     job_id = None
-    try:
-        # Libraries may print diagnostics. Keep all nonprotocol output on stderr.
-        with contextlib.redirect_stdout(sys.stderr):
-            if args.diagnose:
-                versions = dependencies()
-                try:
-                    device = load_mask_tools("anima_device").select()
-                except (ValueError, RuntimeError) as exc:
-                    raise WorkerError("DEVICE_UNAVAILABLE", str(exc)) from exc
-                acc = load_mask_tools("anima_acceleration")
-                emit(stream, None, "diagnostic", valid=True, dependencies=versions,
-                     cudaAvailable=device.device.type == "cuda", memoryPolicy=device.memory_policy,
-                     acceleration=acc.resolve(device), accelerationCapabilities=acc.capabilities(device),
-                     scope="imports-and-device-only; no weights loaded or generation tested", **device.diagnostic())
-            elif args.validate:
-                root = validate_model(args.validate)
-                versions = dependencies()
-                emit(stream, None, "validation", valid=True, modelDir=str(root), dependencies=versions,
-                     scope="layout-and-imports-only; weights and GPU generation not tested")
-            else:
-                resident = load_mask_tools("resident_anima").PipelineCache() if args.serve else None
-                try:
-                    if args.serve:
-                        return load_mask_tools("worker_lifecycle").serve(
-                            lambda job, control, prepared: generate(job, stream, resident=resident, control=control, prepared=prepared),
-                            input_stream=sys.stdin, stream=stream, emit=emit, error=WorkerError,
-                            cancel_cleanup=resident.cancel_cleanup, keep_allocator=resident.keep_allocator,
-                            idle_cleanup=resident.release_idle_allocator,
-                            initialize=lambda job, ready, _control: resident.prepare_job(job, validate_job, validate_model, lambda: dependencies(full=False), load_mask_tools, ready))
-                    line = sys.stdin.readline(2 * 1024 * 1024 + 1)
-                    if len(line) > 2 * 1024 * 1024:
-                        raise WorkerError("INVALID_REQUEST", "JSONL request exceeds 2 MiB")
-                    try:
-                        job = json.loads(line)
-                    except ValueError as exc:
-                        raise WorkerError("INVALID_REQUEST", "Expected a JSONL generation request") from exc
-                    job_id = job.get("id") if isinstance(job, dict) else None
-                    generate(job, stream)
-                finally:
-                    if resident is not None:
-                        resident.clear()
+
+    def action():
+        nonlocal job_id
+        if args.diagnose:
+            versions = dependencies()
+            try:
+                device = load_mask_tools("anima_device").select()
+            except (ValueError, RuntimeError) as exc:
+                raise lc.WorkerError("DEVICE_UNAVAILABLE", str(exc)) from exc
+            acc = load_mask_tools("anima_acceleration")
+            lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions,
+                    cudaAvailable=device.device.type == "cuda", memoryPolicy=device.memory_policy,
+                    acceleration=acc.resolve(device), accelerationCapabilities=acc.capabilities(device),
+                    scope="imports-and-device-only; no weights loaded or generation tested", **device.diagnostic())
+        elif args.validate:
+            root = validate_model(args.validate)
+            versions = dependencies()
+            lc.emit(stream, None, "validation", valid=True, modelDir=str(root), dependencies=versions,
+                    scope="layout-and-imports-only; weights and GPU generation not tested")
+        else:
+            resident = load_mask_tools("resident_anima").PipelineCache() if args.serve else None
+            try:
+                if args.serve:
+                    return lc.serve(
+                        lambda job, control, prepared: generate(job, stream, resident=resident, control=control, prepared=prepared),
+                        input_stream=sys.stdin, stream=stream, emit=lc.emit, error=lc.WorkerError,
+                        cancel_cleanup=resident.cancel_cleanup, keep_allocator=resident.keep_allocator,
+                        idle_cleanup=resident.release_idle_allocator,
+                        initialize=lambda job, ready, _control: resident.prepare_job(job, validate_job, validate_model, lambda: dependencies(full=False), load_mask_tools, ready))
+                job = lc.read_jsonl_request(sys.stdin, lc.WorkerError)
+                if job is None:
+                    raise lc.WorkerError("INVALID_REQUEST", "Expected a JSONL generation request")
+                job_id = job.get("id") if isinstance(job, dict) else None
+                generate(job, stream)
+            finally:
+                if resident is not None:
+                    resident.clear()
         return 0
-    except Exception as exc:
-        code = exc.code if isinstance(exc, WorkerError) else "GENERATION_FAILED"
-        emit(stream, job_id, "error", code=code, message=str(exc))
-        return 1
+
+    return lc.run_worker_cli(action, stream, fallback_code="GENERATION_FAILED",
+                             error_types=(lc.WorkerError,), job_id_fn=lambda: job_id)
 
 
 if __name__ == "__main__":

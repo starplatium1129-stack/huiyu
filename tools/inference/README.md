@@ -12,7 +12,7 @@ Check these helpers before introducing another loader, memory owner, worker loop
 
 | Boundary | Files | Responsibility |
 | --- | --- | --- |
-| Worker and requests | `worker_lifecycle.py`, `adapter_worker.py`, `adapter_contract.py` | Run serial jobs, read cooperative cancellation independently, dispatch local pipelines by model ID, and validate request and asset layouts. |
+| Worker and requests | `worker_lifecycle.py`, `adapter_worker.py`, `adapter_contract.py` | Shared resident-worker kernel (offline env, JSONL I/O, sibling loader, still-image validation, device cache cleanup, cooperative cancellation), adapter dispatch, and request/layout validation. |
 | Local identity | `native_hash.py`, `locked_identity.py`, `mapped_weights.py` | Hash complete file bytes, lease protected files for reuse, and expose validated read-only safetensors views. |
 | Weight ownership and placement | `resident_adapters.py`, `native_memory.py`, `mapped_residency.py`, `native_upload.py` | Reuse compatible weights under a lease, create fresh per-job pipeline state, budget placement, and transfer validated tensors with bounded pinned staging. |
 | Execution and media | `native_attention.py`, `adapter_media.py`, `inference_metrics.py` | Scope attention dispatch to the job, bound media encoding, and record timings and allocator observations. |
@@ -42,7 +42,7 @@ Check these helpers before introducing another loader, memory owner, worker loop
 | MiniMax H3 video | `h3_packed.py`, `h3_sparse.py`, `h3_modulation.py`, `h3_rotary.py`, `h3_text.py`, `h3_vae.py` |
 | Local keyframe editing | `keyframe_sd.py`, `keyframe_server.py` |
 | Portrait animation | `longcat_avatar.py`, `musetalk_native.py`, `musetalk_ink.py` |
-| Studio export | `studio_export.py`, `studio_export_media.py`, `studio_export_process.py`, `studio_export_enhance.py`, `studio_export_assets.py` |
+| Studio export | `studio_export.py`, `studio_export_assets.py` |
 
 ### Maintenance tools and manifests
 

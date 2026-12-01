@@ -1,22 +1,16 @@
 """Bounded native media encoding using Pillow and an installed ffmpeg."""
 import os
 import shutil
-import subprocess
-import tempfile
-import threading
-import time
-import wave
+from huiyu_worker_lifecycle import open_still_image, publish_file
 
 
 def input_image(path, error):
-    from PIL import Image, ImageOps
-    try:
-        with Image.open(path) as image:
-            if image.format not in ("PNG", "JPEG", "WEBP") or getattr(image, "n_frames", 1) != 1 or image.width * image.height > 4096**2:
-                raise error("INVALID_IMAGE", "Expected a still PNG/JPEG/WebP of at most 16 megapixels")
-            return ImageOps.exif_transpose(image).convert("RGBA")
-    except (OSError, ValueError, Image.DecompressionBombError) as exc:
-        raise error("INVALID_IMAGE", f"Cannot decode edit input: {exc}") from exc
+    return open_still_image(
+        path, error, code="INVALID_IMAGE", mode="RGBA",
+        format_message="Expected a still PNG/JPEG/WebP of at most 16 megapixels",
+        size_message="Expected a still PNG/JPEG/WebP of at most 16 megapixels",
+        decode_message="Cannot decode edit input",
+    )
 
 
 def pixels(value, data, channels, error, *, truncate=False):
@@ -46,6 +40,7 @@ def encoder(error):
 
 
 def write_audio(value, path, sample_rate, data, control, error):
+    import wave
     import numpy as np
     control.check()
     value = value.detach().float().cpu().numpy()
@@ -65,6 +60,10 @@ def write_audio(value, path, sample_rate, data, control, error):
 
 
 def encode_h264(args, frames, data, control, error):
+    import subprocess
+    import tempfile
+    import threading
+    import time
     # A full pipe can block the generation thread inside write/close. Killing
     # its reader unblocks the write on Windows as well as on POSIX.
     timeout = 60 + len(frames) // 2
@@ -124,6 +123,7 @@ def encode_h264(args, frames, data, control, error):
 
 
 def video(frames, path, data, control, error, soundtrack=None, sample_rate=None, *, device_backend=None):
+    import tempfile
     if len(frames) != data["frames"]:
         raise error("INVALID_MODEL_OUTPUT", "Unexpected video frame count")
     args = [encoder(error), "-nostdin", "-hide_banner", "-loglevel", "error", "-xerror", "-n",
@@ -158,9 +158,6 @@ def video(frames, path, data, control, error, soundtrack=None, sample_rate=None,
                 continue
             control.check()
             # Publish a completed MP4 without replacing an existing job output.
-            if os.name == "nt":
-                os.rename(target, path)
-            else:
-                os.link(target, path)
+            publish_file(target, path)
             return codec
         raise error(failure.code, "\n".join(failures))

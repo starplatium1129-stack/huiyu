@@ -12,10 +12,10 @@ import sys
 import tempfile
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import worker_lifecycle
-    sys.path.pop(0)
-    sys.modules["huiyu_worker_lifecycle"] = worker_lifecycle
+    import importlib.util
+    _s = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", Path(__file__).with_name("worker_lifecycle.py").resolve())
+    sys.modules[_s.name] = _m = importlib.util.module_from_spec(_s)
+    _s.loader.exec_module(_m)
 from huiyu_worker_lifecycle import load_sibling
 
 packed = load_sibling("krea_int8")

@@ -1,10 +1,9 @@
 """Explicit, pinned Cosmos execution modes; LoRA fusion is separately opt-in."""
-import importlib.metadata
 import importlib.util
 from contextlib import nullcontext
 from functools import lru_cache
 import os
-from pathlib import Path
+from huiyu_worker_lifecycle import load_sibling
 
 MODE = os.environ.get("HUIYU_INFERENCE_ACCELERATION", "auto")
 VALID_MODES = ("auto", "native", "compiled-fused", "sage", "compiled-sage", "compiled-fused-sage")
@@ -18,6 +17,7 @@ def _has_triton():
 def _has_pinned_sage():
     if os.name != "nt":
         return False
+    import importlib.metadata
     for name, expected in PINS.items():
         try:
             if importlib.metadata.version(name) != expected:
@@ -148,10 +148,7 @@ def configure(transformer, execution, tools, device):
     if use_fusion:
         # -I workers load only a bundled sibling. The resident applies fusion
         # after LoRA loading and restores it before changing adapters/scales.
-        spec = importlib.util.spec_from_file_location("huiyu_anima_lora_fusion", Path(__file__).with_name("anima_lora_fusion.py"))
-        helper = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(helper)
-        transformer._huiyu_lora_fusion = helper.LoraFusionState()
+        transformer._huiyu_lora_fusion = load_sibling("anima_lora_fusion").LoraFusionState()
     if use_compile:
         for block in transformer.transformer_blocks:
             # TeaCache later wraps this callable, not a compiled Tea decision.

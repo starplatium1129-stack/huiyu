@@ -74,7 +74,7 @@ def run(job, data, control, error, resident):
         control.stage("saving")
         with load_sibling("anima_refinement").to_pil(pixels) as full:
             with full.resize((data["width"], data["height"]), Image.Resampling.LANCZOS) as output:
-                output.save(job["outputPath"], format="PNG")
+                output.save(job["outputPath"], format="PNG", compress_level=2)
         control.check()
         return dict(operation="moss-upscale", upscaler="Remacri", device="cuda",
             scale=data["mossUpscaleScale"], sourceWidth=source_size[0], sourceHeight=source_size[1],

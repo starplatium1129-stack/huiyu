@@ -4,7 +4,6 @@ Metadata functions use only the standard library. The inference path uses
 PyTorch INT8 matmul or the installed comfy-kitchen operator. Plain INT8 weights
 keep existing residency ownership.
 """
-import importlib.metadata
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -66,6 +65,7 @@ def selected(root, choice, contract, *, component="transformer", expected_model=
 
 
 def require_backend(contract):
+    import importlib.metadata
     import torch
     if int((torch.version.cuda or "0").split(".")[0]) >= 13:
         try:

@@ -44,9 +44,9 @@ class KeyframeServer(server.WanServer):
             with load_sibling("adapter_media").input_image(source, Error) as image, BytesIO() as encoded:
                 if h3_image:
                     with ImageOps.pad(image, (1024, 1024), method=Image.Resampling.LANCZOS, color=(127, 127, 127)) as ref:
-                        ref.save(encoded, format="PNG")
+                        ref.save(encoded, format="PNG", compress_level=1)
                 else:
-                    image.save(encoded, format="PNG")
+                    image.save(encoded, format="PNG", compress_level=1)
                 refs.append(b64encode(encoded.getvalue()).decode("ascii"))
         guidance = {"txt_cfg": data["cfg"]}
         if "distilledGuidance" in spec:

@@ -1,22 +1,12 @@
 """Download and install the pinned native keyframe models and CUDA runner."""
-import argparse
 from contextlib import contextmanager
-import hashlib
-from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path
 import re
-import shutil
 import stat
 import sys
-import tempfile
 import time
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
-import uuid
-from zipfile import BadZipFile, ZipFile
 
 
 CHUNK = 1024 * 1024
@@ -51,6 +41,7 @@ def installation_lock(cache):
 
 
 def sha256(stream):
+    import hashlib
     digest = hashlib.sha256()
     while block := stream.read(4 * CHUNK):
         digest.update(block)
@@ -66,6 +57,9 @@ def matches(path, row):
 
 def fetch(url, part, expected, label):
     """Append only a contiguous Content-Range. A full response restarts the file."""
+    from http.client import IncompleteRead
+    from urllib.error import HTTPError, URLError
+    from urllib.request import Request, urlopen
     failures = 0
     next_report = 0.0
     while True:
@@ -168,6 +162,7 @@ def obtain(row, target):
             part.unlink()
             print(f"已校验  {target.name}", flush=True)
             return
+        import uuid
         previous = target.with_name(f"{target.name}.previous-{uuid.uuid4().hex[:12]}")
         target.rename(previous)
     try:
@@ -182,6 +177,9 @@ def obtain(row, target):
 
 
 def install_runner(packages, directory, executable):
+    import shutil
+    import tempfile
+    from zipfile import ZipFile
     directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".sd-cpp-", dir=directory.parent) as work:
         staging = Path(work)
@@ -245,6 +243,8 @@ def install_runner(packages, directory, executable):
 
 
 def main():
+    import argparse
+    from urllib.parse import urlsplit
     manifest = json.loads(Path(__file__).with_name("adapter-models.json").read_text(encoding="utf-8"))
     models = {key: value for key, value in manifest["models"].items() if value.get("runner") in ("sd-cpp", "wan-a14b-sd", "musetalk-native")}
     parser = argparse.ArgumentParser(description="按固定 SHA-256 准备本机关键帧、Wan 视频或 MuseTalk 配音对口型模型。")
@@ -278,5 +278,7 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         sys.exit("已暂停。重新运行相同命令可继续下载。")
-    except (OSError, ValueError, BadZipFile) as error:
-        sys.exit(str(error))
+    except Exception as error:
+        if isinstance(error, (OSError, ValueError)) or type(error).__name__ == "BadZipFile":
+            sys.exit(str(error))
+        raise

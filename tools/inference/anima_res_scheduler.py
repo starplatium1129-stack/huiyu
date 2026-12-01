@@ -10,24 +10,15 @@ Only the mathematical method is used; no author or Comfy source is copied.
 The Apache-2.0 Diffusers base supplies configuration, noise scaling and grids.
 """
 import math
-from functools import lru_cache
 
 import torch
 from diffusers import FlowMatchEulerDiscreteScheduler
 from diffusers.schedulers.scheduling_utils import SchedulerOutput
+from huiyu_worker_lifecycle import load_sibling
 
 
-@lru_cache(maxsize=1)
 def _sampling_tools():
-    # The worker loads modules by filename without sys.modules registration.
-    import importlib.util
-    from pathlib import Path
-
-    spec = importlib.util.spec_from_file_location(
-        "huiyu_anima_sampling", Path(__file__).with_name("anima_sampling.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return load_sibling("anima_sampling")
 
 
 class AnimaRESMultistepScheduler(FlowMatchEulerDiscreteScheduler):

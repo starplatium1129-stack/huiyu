@@ -7,20 +7,11 @@ Only mathematical parameters and the Apache-2.0 Diffusers API are used:
 https://github.com/huggingface/diffusers/blob/v0.41.0/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py
 No Comfy scheduler implementation is imported or copied into this module.
 """
-from functools import lru_cache
+from huiyu_worker_lifecycle import load_sibling
 
 
-@lru_cache(maxsize=1)
 def _res_scheduler_class():
-    # The worker uses python -I: resolve only our bundled sibling, never sys.path.
-    import importlib.util
-    from pathlib import Path
-
-    spec = importlib.util.spec_from_file_location(
-        "huiyu_anima_res_scheduler", Path(__file__).with_name("anima_res_scheduler.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.AnimaRESMultistepScheduler
+    return load_sibling("anima_res_scheduler").AnimaRESMultistepScheduler
 
 
 def call_options(scheduler_name, steps, scheduler):

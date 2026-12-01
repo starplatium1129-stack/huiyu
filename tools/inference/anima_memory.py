@@ -1,6 +1,6 @@
 """Anima placement through the shared budgeted native memory owner."""
 import os
-from functools import lru_cache
+from huiyu_worker_lifecycle import load_sibling
 
 POLICY = os.environ.get("HUIYU_INFERENCE_MEMORY", "auto")
 WEIGHTS = ("text_encoder", "text_conditioner", "transformer", "vae")
@@ -13,14 +13,8 @@ def validate():
     return POLICY
 
 
-@lru_cache(maxsize=1)
 def _memory():
-    import importlib.util
-    from pathlib import Path
-    spec = importlib.util.spec_from_file_location("huiyu_native_memory", Path(__file__).with_name("native_memory.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return load_sibling("native_memory")
 
 
 def upload_component(name, component, tools, device):

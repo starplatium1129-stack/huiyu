@@ -1,12 +1,9 @@
 """Weight-reading and pipeline loading helpers for native adapters."""
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
-import copy
 import contextlib
 import os
-import threading
 from types import SimpleNamespace
 from pathlib import Path
 from huiyu_worker_lifecycle import load_sibling as sibling
@@ -32,6 +29,8 @@ def style_selection(job):
 
 
 def prepare_protected_start(root, data, spec, resident, control, ready, styles):
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
     # The lease and DLL imports stay on the owner thread. Preload the stdlib
     # helpers before starting the independent read of the protected bytes.
     sibling("native_hash")
@@ -93,6 +92,7 @@ def prepare_job(job, *, resident=None, control=None, ready=None):
 
 
 def load_qwen_pipeline(root, spec, control):
+    from concurrent.futures import ThreadPoolExecutor
     import torch
     from diffusers import (AutoencoderKLQwenImage21, FlowMatchEulerDiscreteScheduler,
                            QwenImage21Pipeline, QwenImage21Transformer2DModel)
@@ -135,6 +135,8 @@ def load_qwen_pipeline(root, spec, control):
 
 
 def load_krea_pipeline(root, spec, policy, control, identity, protection):
+    from concurrent.futures import ThreadPoolExecutor
+    import copy
     import torch
     from accelerate import init_empty_weights
     from diffusers import AutoencoderKLQwenImage, FlowMatchEulerDiscreteScheduler, Krea2Pipeline, Krea2Transformer2DModel

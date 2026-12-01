@@ -5,18 +5,13 @@ Copyright 2026 The HuggingFace Team. Apache License 2.0, distributed AS IS.
 https://github.com/huggingface/diffusers/blob/v0.41.0/src/diffusers/modular_pipelines/anima/denoise.py
 https://www.apache.org/licenses/LICENSE-2.0
 """
-import math
 import os
 from pathlib import Path
+from huiyu_worker_lifecycle import validate_number
 
 
 def number(data, key, default, low, high, integer=False, *, error=ValueError):
-    value = data.get(key, default)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not low <= value <= high or (integer and not isinstance(value, int)):
-        if error is ValueError:
-            raise error(f"{key} must be {'an integer' if integer else 'a number'} in [{low}, {high}]")
-        raise error("INVALID_INPUT", f"{key} must be {'an integer' if integer else 'a number'} in [{low}, {high}]")
-    return value
+    return validate_number(data, key, default, low, high, integer, error=error, code="INVALID_INPUT")
 
 
 def validate(job, data, error):

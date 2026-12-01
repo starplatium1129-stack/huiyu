@@ -60,12 +60,10 @@ def _load_sibling(name):
     if lifecycle is not None:
         return lifecycle.load_sibling(name)
     module_name = f"huiyu_{name}"
-    existing = sys.modules.get(module_name)
-    if existing is not None:
-        return existing
+    if module_name in sys.modules:
+        return sys.modules[module_name]
     spec = importlib.util.spec_from_file_location(module_name, Path(__file__).with_name(f"{name}.py"))
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = module
+    module = sys.modules[module_name] = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(module)
     except BaseException:

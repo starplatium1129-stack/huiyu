@@ -2,15 +2,12 @@
 from __future__ import annotations
 
 from collections import deque
-from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import hashlib
-import importlib.metadata
-import inspect
 import json
 import os
 from pathlib import Path
-from huiyu_worker_lifecycle import load_sibling as sibling
+from huiyu_worker_lifecycle import is_reparse_or_link, load_sibling as sibling
 
 
 contract = sibling("adapter_contract")
@@ -21,6 +18,7 @@ MODEL_SUFFIXES = {".json", ".safetensors", ".model", ".txt", ".jinja"}
 
 @lru_cache(maxsize=2)
 def runtime_dependencies(video_runtime=False):
+    import importlib.metadata
     sibling("resident_adapters")
     sibling("native_memory")
     sibling("locked_identity")
@@ -66,6 +64,7 @@ def runtime_dependencies(video_runtime=False):
 
 @lru_cache(maxsize=None)
 def pipeline_dependencies(name, layout):
+    import inspect
     try:
         import diffusers
         import transformers
@@ -112,6 +111,7 @@ def dependencies(model_id=None):
 
 
 def fingerprint(root, control):
+    from concurrent.futures import ThreadPoolExecutor
     # Still read every byte under the identity lease. Hash independent fixed-size
     # chunks in parallel, then bind their ordered digests, paths and file lengths.
     digest = hashlib.sha256(b"huiyu-model-chunk-sha256-v1\0")
@@ -119,7 +119,7 @@ def fingerprint(root, control):
     for parent, directories, files in os.walk(root, followlinks=False):
         for directory in directories:
             path = Path(parent) / directory
-            if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+            if is_reparse_or_link(path):
                 raise Error("MODEL_INVALID", f"Linked model directory: {path}")
         for name in files:
             path = Path(parent) / name

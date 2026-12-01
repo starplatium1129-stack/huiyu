@@ -5,66 +5,72 @@ installs dependencies, downloads weights, executes repository-provided custom co
 """
 from __future__ import annotations
 
-import argparse
-import contextlib
-import importlib.util
-import json
 import os
 from pathlib import Path
 import sys
-from types import SimpleNamespace
 
 for _key in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY", "DO_NOT_TRACK"):
     os.environ[_key] = "1"
 
 
-# -I omits the script directory. Bootstrap only this fixed owner; all other
-# bundled imports go through its same-file module cache, including nested manga.
-_lifecycle_path = Path(__file__).with_name("worker_lifecycle.py").resolve()
-lifecycle = sys.modules.get("huiyu_worker_lifecycle")
-if lifecycle is None:
-    _spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", _lifecycle_path)
-    lifecycle = importlib.util.module_from_spec(_spec)
-    sys.modules[_spec.name] = lifecycle
+def _lifecycle():
+    # -I omits the script directory. Bootstrap only this fixed owner; all other
+    # bundled imports go through its same-file module cache, including nested manga.
+    path = Path(__file__).with_name("worker_lifecycle.py").resolve()
+    mod = sys.modules.get("huiyu_worker_lifecycle")
+    if mod is not None:
+        if Path(getattr(mod, "__file__", "")).resolve() != path:
+            raise ImportError("Bundled worker lifecycle belongs to another runtime")
+        return mod
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
+    mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
     try:
-        _spec.loader.exec_module(lifecycle)
+        spec.loader.exec_module(mod)
     except BaseException:
-        sys.modules.pop(_spec.name, None)
+        sys.modules.pop(spec.name, None)
         raise
-elif Path(getattr(lifecycle, "__file__", "")).resolve() != _lifecycle_path:
-    raise ImportError("Bundled worker lifecycle belongs to another runtime")
-sibling = lifecycle.load_sibling
+    return mod
 
 
-contract = sibling("adapter_contract")
-media = sibling("adapter_media")
-video = sibling("adapter_video")
-_identity = sibling("adapter_identity")
-_loading = sibling("adapter_loading")
-Error = contract.AdapterError
-
-MODEL_SUFFIXES = _identity.MODEL_SUFFIXES
-runtime_dependencies = _identity.runtime_dependencies
-pipeline_dependencies = _identity.pipeline_dependencies
-dependencies = _identity.dependencies
-fingerprint = _identity.fingerprint
-converted_identity = _identity.converted_identity
-imported_weight_digest = _identity.imported_weight_digest
-model_identity = _identity.model_identity
-windows_weight_reads = _loading.windows_weight_reads
-resolve_moss_text_precision = _loading.resolve_moss_text_precision
-prepare_moss_start = _loading.prepare_moss_start
-prepare_job = _loading.prepare_job
-load_qwen_pipeline = _loading.load_qwen_pipeline
+def sibling(name):
+    return _lifecycle().load_sibling(name)
 
 
 def emit(stream, job_id, event, **values):
-    stream.write(json.dumps({"id": job_id, "event": event, **values}, ensure_ascii=False) + "\n")
-    stream.flush()
+    return _lifecycle().emit(stream, job_id, event, **values)
+
+
+_EXPORTS = {
+    **dict.fromkeys(("MODEL_SUFFIXES", "runtime_dependencies", "pipeline_dependencies", "dependencies",
+                     "fingerprint", "converted_identity", "imported_weight_digest", "model_identity"), "adapter_identity"),
+    **dict.fromkeys(("windows_weight_reads", "resolve_moss_text_precision", "prepare_moss_start",
+                     "prepare_job", "load_qwen_pipeline"), "adapter_loading"),
+}
+
+
+def __getattr__(name):
+    if name == "lifecycle":
+        return _lifecycle()
+    if name in ("contract", "media", "video"):
+        return sibling(f"adapter_{name}")
+    if name == "Error":
+        return sibling("adapter_contract").AdapterError
+    if name in _EXPORTS:
+        return getattr(sibling(_EXPORTS[name]), name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def generate(job, control, prepared, *, result_callback=None, resident=None, reference_resolution=None, manga_pixels=None):
-    data, spec = prepared if prepared is not None else prepare_job(job)
+    import contextlib
+
+    contract = sibling("adapter_contract")
+    media = sibling("adapter_media")
+    video = sibling("adapter_video")
+    _identity = sibling("adapter_identity")
+    _loading = sibling("adapter_loading")
+    Error = contract.AdapterError
+    data, spec = prepared if prepared is not None else _loading.prepare_job(job)
     runner = spec.get("runner")
     packed_manga = spec.get("packedManga", False)
     if runner in ("wan-a14b-sd", "musetalk-native") or (runner == "sd-cpp" and resident is not None):
@@ -111,7 +117,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
         raise Error("MODEL_CHANGED", "视频模型已更换，请使用当前模型重新提交任务。")
     contract.resolve_local_h3(root, spec, data, local_steps, auto_steps="steps" not in job["input"])
     if spec["family"] == "moss-image":
-        resolve_moss_text_precision(root, data)
+        _loading.resolve_moss_text_precision(root, data)
     styles = _loading.style_selection(job)
     if styles:
         sibling("krea_style").require_dependency()
@@ -151,13 +157,13 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
                 conditioned=conditioned, render_pixels=render_pixels, model_identity=model_identity, protection=protection)
 
         def prepared(path, task):
-            return model_identity(path, data["modelId"], task, moss_weight_precision=data.get("mossWeightPrecision", "auto"),
-                                  moss_text_precision=data.get("mossTextPrecision"))
+            return _identity.model_identity(path, data["modelId"], task, moss_weight_precision=data.get("mossWeightPrecision", "auto"),
+                                            moss_text_precision=data.get("mossTextPrecision"))
 
         def unprotected(path, task):
             if spec.get("kreaInt8"):
                 return prepared(path, task)
-            return {"sha256": fingerprint(path, task), "scope": "full-byte-chunk-sha256"}
+            return {"sha256": _identity.fingerprint(path, task), "scope": "full-byte-chunk-sha256"}
 
         pipeline, identity, reused = cache.acquire(root, spec, data, policy, control, unprotected,
             load_pipeline, Error, styles=styles, prepared_identity=prepared)
@@ -325,6 +331,9 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
 
 
 def main():
+    import argparse
+    import json
+
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -337,74 +346,82 @@ def main():
     parser.add_argument("--model-id")
     args = parser.parse_args()
     stream = sys.stdout
-    try:
-        with contextlib.redirect_stdout(sys.stderr):
-            if args.catalog:
-                emit(stream, None, "catalog", **contract.MANIFEST)
-            elif args.diagnose:
-                versions = dependencies(args.model_id)
-                if args.model_id and contract.model(args.model_id).get("runner") == "musetalk-native":
-                    import torch
-                    emit(stream, None, "diagnostic", valid=True, dependencies=versions, deviceName=torch.cuda.get_device_name(),
-                         scope="imports, CUDA visibility and FFmpeg")
-                    return 0
-                if args.model_id and contract.model(args.model_id).get("runner") in ("sd-cpp", "wan-a14b-sd"):
-                    emit(stream, None, "diagnostic", valid=True, dependencies=versions,
-                         scope="Python image decoding; use --validate for runner and model files")
-                    return 0
-                if args.model_id and contract.model(args.model_id)["media"] == "video":
-                    acceleration = sibling("video_acceleration")
-                    target, backend = acceleration.device()
-                    selected = ("flash2" if contract.model(args.model_id).get("runner") == "longcat-avatar"
-                                else acceleration.select("auto", target, backend))
-                    emit(stream, None, "diagnostic", valid=True, dependencies=versions, device=str(target),
-                         deviceBackend=backend, autoAttention=selected,
-                         ffmpeg=media.encoder(Error), scope="imports, encoder path and device visibility",
-                         validation="待主力机验证")
-                    return 0
-                sibling("krea_style").require_dependency()
-                import torch
-                cuda = torch.cuda.is_available()
-                if args.model_id and contract.model(args.model_id).get("kreaInt8"):
-                    versions = dict(versions, kreaInt8Backend=sibling("moss_int8").require_backend(contract))
-                emit(stream, None, "diagnostic", valid=True, dependencies=versions, cudaAvailable=cuda,
-                     deviceName=torch.cuda.get_device_name() if cuda else None,
-                     scope="imports and device visibility; no weights or inference", validation="待主力机验证")
-            elif args.validate:
-                root = contract.layout(args.validate, contract.model(args.model_id))
-                emit(stream, None, "validation", valid=True, modelDir=str(root), dependencies=dependencies(args.model_id),
-                     scope="layout-and-imports-only; no weight correctness or GPU inference proof", validation="待主力机验证")
-            elif args.prepare_moss:
-                spec = contract.model(args.model_id)
-                if spec["family"] != "moss-image":
-                    raise Error("NATIVE_MODEL_UNSUPPORTED", "请选择已登记的 MOSS 模型")
-                root = contract.layout(args.prepare_moss, spec)
-                control = SimpleNamespace(check=lambda: None)
-                precision = spec.get("managedPrecision", {})
-                variant = spec["mossInt8"] if precision.get("transformer") == "int8" else None
-                print("HUIYU:CONVERT|核对并适配 MOSS 主模型结构", file=sys.stderr, flush=True)
-                sibling("moss_adapter").load_transformer(root, control, contract, variant, None)
-                if precision.get("text_encoder") == "int8":
-                    print("HUIYU:CONVERT|核对并适配 INT8 文本编码器", file=sys.stderr, flush=True)
-                    sibling("moss_text").load_int8(root, control, contract, spec["mossTextInt8"], None)
-                print(json.dumps({"ok": True, "preparedModel": args.model_id, "weightsMapped": True}), file=stream, flush=True)
-            else:
-                resident = sibling("resident_adapters").PipelineCache()
-                def initialize(job, ready, control):
-                    prepared = prepare_job(job, resident=resident, control=control, ready=ready)
-                    ready()
-                    return prepared
-                try:
-                    return lifecycle.serve(lambda job, control, prepared: generate(job, control, prepared, resident=resident),
-                        input_stream=sys.stdin, stream=stream, emit=emit, error=Error,
-                        initialize=initialize, cancel_cleanup=resident.clear, idle_cleanup=resident.offload_idle_images)
-                finally:
-                    resident.clear()
+    if args.catalog:
+        # Fast read-only catalog path: avoid loading ML or adapter sibling modules.
+        manifest = json.loads(Path(__file__).with_name("adapter-models.json").read_text(encoding="utf-8"))
+        stream.write(json.dumps({"id": None, "event": "catalog", **manifest}, ensure_ascii=False) + "\n")
+        stream.flush()
         return 0
-    except Exception as exc:
-        code = exc.code if isinstance(exc, lifecycle.WorkerError) else "NATIVE_ADAPTER_FAILED"
-        emit(stream, None, "error", code=code, message=str(exc))
-        return 1
+    lc = _lifecycle()
+
+    def action():
+        contract = sibling("adapter_contract")
+        Error = contract.AdapterError
+        if args.diagnose:
+            versions = sibling("adapter_identity").dependencies(args.model_id)
+            if args.model_id and contract.model(args.model_id).get("runner") == "musetalk-native":
+                import torch
+                lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions, deviceName=torch.cuda.get_device_name(),
+                        scope="imports, CUDA visibility and FFmpeg")
+                return 0
+            if args.model_id and contract.model(args.model_id).get("runner") in ("sd-cpp", "wan-a14b-sd"):
+                lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions,
+                        scope="Python image decoding; use --validate for runner and model files")
+                return 0
+            if args.model_id and contract.model(args.model_id)["media"] == "video":
+                acceleration = sibling("video_acceleration")
+                target, backend = acceleration.device()
+                selected = ("flash2" if contract.model(args.model_id).get("runner") == "longcat-avatar"
+                            else acceleration.select("auto", target, backend))
+                lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions, device=str(target),
+                        deviceBackend=backend, autoAttention=selected,
+                        ffmpeg=sibling("adapter_media").encoder(Error), scope="imports, encoder path and device visibility",
+                        validation="待主力机验证")
+                return 0
+            sibling("krea_style").require_dependency()
+            import torch
+            cuda = torch.cuda.is_available()
+            if args.model_id and contract.model(args.model_id).get("kreaInt8"):
+                versions = dict(versions, kreaInt8Backend=sibling("moss_int8").require_backend(contract))
+            lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions, cudaAvailable=cuda,
+                    deviceName=torch.cuda.get_device_name() if cuda else None,
+                    scope="imports and device visibility; no weights or inference", validation="待主力机验证")
+        elif args.validate:
+            root = contract.layout(args.validate, contract.model(args.model_id))
+            lc.emit(stream, None, "validation", valid=True, modelDir=str(root),
+                    dependencies=sibling("adapter_identity").dependencies(args.model_id),
+                    scope="layout-and-imports-only; no weight correctness or GPU inference proof", validation="待主力机验证")
+        elif args.prepare_moss:
+            from types import SimpleNamespace
+            spec = contract.model(args.model_id)
+            if spec["family"] != "moss-image":
+                raise Error("NATIVE_MODEL_UNSUPPORTED", "请选择已登记的 MOSS 模型")
+            root = contract.layout(args.prepare_moss, spec)
+            control = SimpleNamespace(check=lambda: None)
+            precision = spec.get("managedPrecision", {})
+            variant = spec["mossInt8"] if precision.get("transformer") == "int8" else None
+            print("HUIYU:CONVERT|核对并适配 MOSS 主模型结构", file=sys.stderr, flush=True)
+            sibling("moss_adapter").load_transformer(root, control, contract, variant, None)
+            if precision.get("text_encoder") == "int8":
+                print("HUIYU:CONVERT|核对并适配 INT8 文本编码器", file=sys.stderr, flush=True)
+                sibling("moss_text").load_int8(root, control, contract, spec["mossTextInt8"], None)
+            print(json.dumps({"ok": True, "preparedModel": args.model_id, "weightsMapped": True}), file=stream, flush=True)
+        else:
+            resident = sibling("resident_adapters").PipelineCache()
+            prepare_job = sibling("adapter_loading").prepare_job
+            def initialize(job, ready, control):
+                prepared = prepare_job(job, resident=resident, control=control, ready=ready)
+                ready()
+                return prepared
+            try:
+                return lc.serve(lambda job, control, prepared: generate(job, control, prepared, resident=resident),
+                    input_stream=sys.stdin, stream=stream, emit=lc.emit, error=Error,
+                    initialize=initialize, cancel_cleanup=resident.clear, idle_cleanup=resident.offload_idle_images)
+            finally:
+                resident.clear()
+        return 0
+
+    return lc.run_worker_cli(action, stream, fallback_code="NATIVE_ADAPTER_FAILED", error_types=(lc.WorkerError,))
 
 
 if __name__ == "__main__":

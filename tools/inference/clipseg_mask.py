@@ -5,12 +5,11 @@ The checkpoint and its license are separate from the Transformers implementation
 Postprocessing follows AP ClipSEG Light's MIT workflow; retain MASK_PROCESSING_LICENSE.txt.
 """
 import hashlib
-import importlib.util
-from functools import lru_cache
 import json
 import math
 import time
 from pathlib import Path
+from huiyu_worker_lifecycle import load_sibling
 
 
 FILES = ("config.json", "preprocessor_config.json", "tokenizer_config.json",
@@ -171,12 +170,8 @@ class MaskCache:
                     resultBytes=0 if self.logits is None else self.logits.nbytes)
 
 
-@lru_cache(maxsize=1)
 def _file_hasher():
-    spec = importlib.util.spec_from_file_location("huiyu_native_hash", Path(__file__).with_name("native_hash.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.file_sha256
+    return load_sibling("native_hash").file_sha256
 
 
 def model_identity(root):

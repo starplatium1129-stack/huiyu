@@ -1,9 +1,7 @@
 """MuseTalk 1.5 single-portrait speech animation with local, pinned weights."""
 from contextlib import ExitStack
 from base64 import b64encode
-from importlib import metadata
 from pathlib import Path
-import gc
 import math
 import os
 import subprocess
@@ -11,7 +9,7 @@ import tempfile
 import uuid
 import wave
 
-from huiyu_worker_lifecycle import load_sibling
+from huiyu_worker_lifecycle import load_sibling, settle_resources
 
 contract = load_sibling("adapter_contract")
 media = load_sibling("adapter_media")
@@ -20,6 +18,7 @@ FLAGS = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
 
 def dependencies():
+    from importlib import metadata
     media.encoder(Error)
     try:
         # Import native DLLs before the Windows worker opens its cancellation
@@ -163,10 +162,7 @@ class MuseTalk:
         self.leases.clear()
         self.identity = self.context_id = None
         self.completed = 0
-        gc.collect()
-        import sys
-        if "torch" in sys.modules and sys.modules["torch"].cuda.is_initialized():
-            sys.modules["torch"].cuda.empty_cache()
+        settle_resources(False)
 
     def acquire(self, model_dir, spec, control):
         import torch

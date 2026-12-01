@@ -1,27 +1,384 @@
 """Local CPU assembly for frozen, ordered studio shot versions. Protocol uses one JSON object per line."""
-import argparse
-from fractions import Fraction
-import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import sys
-import tempfile
-import threading
+import time
 
-# The desktop's isolated Python (-I) omits this script's directory.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_export_assets import NAME
-from studio_export_enhance import Enhancement, import_cpu_runtime
-from studio_export_media import (audio_streams, can_copy_audio, can_copy_video, concat_list, fraction,
-                                frame_filter, length, nearest, num_frames, rate, read_clip, video_streams)
-from studio_export_process import MEDIA_FORMATS, ExportError, Session, binaries, probe
-
+# Frozen media must be self-contained; playlist demuxers can request other files.
+MEDIA_FORMATS = "mov,matroska,webm,avi,mpegts,mpeg,m4v,asf,wav,w64,mp3,flac,ogg,aac,aiff"
 ENCODE = ["-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "4"]
 PRIVATE_OUTPUT = ["-map_metadata", "-1", "-map_chapters", "-1", "-movflags", "+faststart"]
 LOCAL = ["-protocol_whitelist", "file,pipe"]
 MEDIA = [*LOCAL, "-format_whitelist", MEDIA_FORMATS]
+VIDEO_FIELDS = ("codec_name", "profile", "level", "codec_tag_string", "width", "height", "pix_fmt",
+                "sample_aspect_ratio", "time_base", "avg_frame_rate", "r_frame_rate", "field_order",
+                "color_range", "color_space", "color_transfer", "color_primaries", "chroma_location",
+                "extradata_size", "extradata_hash")
+AUDIO_FIELDS = ("codec_name", "codec_tag_string", "profile", "sample_rate", "channels", "channel_layout",
+                "sample_fmt", "time_base", "extradata_hash")
+
+
+class ExportError(Exception):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
+def _assets():
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import studio_export_assets
+    return studio_export_assets
+
+
+class Session:
+    def __init__(self, task_id, emit):
+        import threading
+        self.id = task_id
+        self.emit = emit
+        self.cancelled = threading.Event()
+        self.deadline = time.monotonic() + 4 * 60 * 60
+        self.value = 0.0
+        self.last = None
+
+    def check(self):
+        if self.cancelled.is_set():
+            raise ExportError("STUDIO_EXPORT_CANCELLED", "整片导出已取消。")
+        if time.monotonic() > self.deadline:
+            raise ExportError("STUDIO_EXPORT_TIMEOUT", "整片导出已超过四小时。")
+
+    def progress(self, stage, index, total, value):
+        self.check()
+        self.value = max(self.value, min(.999, max(0., value)))
+        update = (stage, index, total, round(self.value, 4))
+        if update != self.last:
+            self.emit("progress", stage=stage, index=index, total=total, value=update[-1])
+            self.last = update
+
+    def run(self, args, cwd, progress=None, ffmpeg=False, tick=None):
+        import subprocess
+        import tempfile
+        self.check()
+        if ffmpeg:
+            args = [*args[:1], "-hide_banner", "-loglevel", "error", "-nostdin", "-xerror",
+                    "-progress", "pipe:1", "-nostats", *args[1:]]
+        flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+        # A file-backed pipe cannot stall an encoder that writes diagnostics or
+        # frame progress faster than its supervisor. No shell interprets user paths.
+        with tempfile.TemporaryFile() as errors, tempfile.NamedTemporaryFile(dir=cwd, delete=False) as out:
+            output = Path(out.name)
+            process = None
+            try:
+                process = subprocess.Popen(args, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out,
+                                           stderr=errors, creationflags=flags)
+                with output.open("rb") as observed:
+                    line_buffer = b""
+                    next_tick = 0.0
+                    while process.poll() is None:
+                        self.check()
+                        if tick is not None and time.monotonic() >= next_tick:
+                            tick()
+                            next_tick = time.monotonic() + .7
+                        if progress is not None:
+                            chunk = observed.read(64 * 1024)
+                            if chunk:
+                                lines = (line_buffer + chunk).split(b"\n")
+                                line_buffer = lines.pop()
+                                for line in lines:
+                                    key, _, raw = line.strip().partition(b"=")
+                                    if key == b"out_time_us" and raw.isdigit():
+                                        progress(int(raw) / 1_000_000)
+                        self.cancelled.wait(.12)
+                self.check()
+                if process.returncode:
+                    end = errors.seek(0, 2)
+                    errors.seek(max(0, end - 2400))
+                    reason = errors.read().decode("utf-8", "replace").strip()
+                    raise ExportError("STUDIO_EXPORT_TOOL_FAILED", f"{Path(args[0]).name} 退出（{process.returncode}）。{reason}")
+                if ffmpeg:
+                    return b""
+                if output.stat().st_size > 4 * 1024 * 1024:
+                    raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "媒体探针结果过大。")
+                return output.read_bytes()
+            finally:
+                if process is not None and process.poll() is None:
+                    process.kill()
+                    process.wait()
+                out.close()
+                output.unlink(missing_ok=True)
+
+
+def binaries():
+    import shutil
+    ffmpeg = shutil.which(os.environ.get("HUIYU_NATIVE_FFMPEG") or "ffmpeg")
+    if not ffmpeg:
+        raise ExportError("STUDIO_EXPORT_FFMPEG_MISSING", "找不到 FFmpeg，请安装本机 FFmpeg 或设置 HUIYU_NATIVE_FFMPEG。")
+    explicit = os.environ.get("HUIYU_NATIVE_FFPROBE")
+    sibling = Path(ffmpeg).with_name("ffprobe.exe" if os.name == "nt" else "ffprobe")
+    ffprobe = shutil.which(explicit) if explicit else (str(sibling) if sibling.is_file() else shutil.which("ffprobe"))
+    if not ffprobe:
+        raise ExportError("STUDIO_EXPORT_FFPROBE_MISSING", "找不到 ffprobe，请安装同套 FFmpeg 工具。")
+    return ffmpeg, ffprobe
+
+
+def probe(session, tools, path, work, count=False):
+    argv = [tools[1], "-v", "error", "-protocol_whitelist", "file,pipe", "-format_whitelist", MEDIA_FORMATS]
+    if count:
+        argv += ["-count_frames"]
+    argv += ["-show_streams", "-show_format", "-show_data_hash", "sha256", "-of", "json", str(path)]
+    return json.loads(session.run(argv, work))
+
+
+def _frac(*args):
+    from fractions import Fraction
+    return Fraction(*args)
+
+
+def fraction(value):
+    try:
+        return _frac(str(value).replace(":", "/"))
+    except (ValueError, ZeroDivisionError):
+        return _frac(0)
+
+
+def nearest(value):
+    return math.floor(value + _frac(1, 2))
+
+
+def length(stream):
+    ticks = fraction(stream.get("duration_ts"))
+    timebase = fraction(stream.get("time_base"))
+    return ticks * timebase if ticks > 0 and timebase > 0 else fraction(stream.get("duration"))
+
+
+def video_streams(document):
+    return [s for s in document.get("streams", []) if s.get("codec_type") == "video"
+            and not s.get("disposition", {}).get("attached_pic")]
+
+
+def audio_streams(document):
+    return [s for s in document.get("streams", []) if s.get("codec_type") == "audio"]
+
+
+def rate(stream):
+    value = fraction(stream.get("avg_frame_rate")) or fraction(stream.get("r_frame_rate"))
+    if not (0 < value <= 240):
+        raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "视频帧率无法用于时间线。")
+    return value
+
+
+def rotation(stream):
+    side = next((entry.get("rotation") for entry in stream.get("side_data_list", []) if "rotation" in entry), 0)
+    return nearest(fraction(side)) % 360
+
+
+def display_size(stream):
+    w, h = int(stream.get("width") or 0), int(stream.get("height") or 0)
+    if not w or not h or w * h > 8192 ** 2:
+        raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "视频画幅无效或超过可解码尺寸。")
+    sar = fraction(stream.get("sample_aspect_ratio")) or _frac(1)
+    w = max(2, 2 * nearest(_frac(w, 2) * sar))
+    h = max(2, 2 * nearest(_frac(h, 2)))
+    return (h, w) if rotation(stream) in (90, 270) else (w, h)
+
+
+def signature(stream, fields):
+    return tuple(stream.get(k) for k in fields)
+
+
+def num_frames(stream):
+    n = stream.get("nb_frames")
+    return int(n) if n and str(n).isdigit() else 0
+
+
+def can_copy_video(clips):
+    first = clips[0]["video"]
+    if first.get("codec_name") not in ("h264", "hevc", "mpeg4", "av1") or not first.get("extradata_hash"):
+        return False
+    expected = signature(first, VIDEO_FIELDS)
+    for clip in clips:
+        stream = clip["video"]
+        n = num_frames(stream)
+        if (signature(stream, VIDEO_FIELDS) != expected or rotation(stream) != rotation(first)
+                or n < 1 or abs(_frac(n, 1) / rate(stream) - clip["duration"]) > _frac(1, 1000)
+                or abs(fraction(stream.get("start_time"))) > _frac(1, 1000)):
+            return False
+    return True
+
+
+def can_copy_audio(clips):
+    first = clips[0]["audio"]
+    if not first or first.get("codec_name") not in ("aac", "alac", "mp3", "ac3", "eac3"):
+        return False
+    expected = signature(first, AUDIO_FIELDS)
+    return all(not clip["override"] and clip["audio"] and signature(clip["audio"], AUDIO_FIELDS) == expected
+               and abs(length(clip["audio"]) - clip["duration"]) <= _frac(1, 1000)
+               and abs(fraction(clip["audio"].get("start_time"))) < _frac(1, 1000) for clip in clips)
+
+
+def read_clip(session, tools, work, video_path, audio_path):
+    document = probe(session, tools, video_path, work)
+    streams = video_streams(document)
+    if len(streams) != 1:
+        raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "每个分镜需有一条可播放的视频流。")
+    video = streams[0]
+    duration = length(video) or fraction(document.get("format", {}).get("duration"))
+    if duration <= 0 or duration > 24 * 60 * 60:
+        raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "视频缺少可用时长。")
+    pictures = display_size(video)
+    tracks = audio_streams(probe(session, tools, audio_path, work)) if audio_path else audio_streams(document)
+    if audio_path and not tracks:
+        raise ExportError("STUDIO_EXPORT_INVALID_AUDIO", "所绑定配音没有可播放的音频流。")
+    return {"path": video_path, "audioPath": audio_path or video_path, "override": bool(audio_path),
+            "video": video, "audio": tracks[0] if tracks else None, "duration": duration, "display": pictures}
+
+
+def frame_filter(clip, canvas, fps, target_frames):
+    w, h = canvas
+    source_w, source_h = clip["display"]
+    factor = min(_frac(w, source_w), _frac(h, source_h))
+    fit_w = min(w, max(2, 2 * nearest(source_w * factor / 2)))
+    fit_h = min(h, max(2, 2 * nearest(source_h * factor / 2)))
+    filters = []
+    if clip["video"].get("color_transfer") in ("smpte2084", "arib-std-b67"):
+        filters += ["zscale=t=linear:npl=100", "format=gbrpf32le", "zscale=p=bt709",
+                    "tonemap=hable", "zscale=t=bt709:m=bt709:r=tv"]
+    if clip["video"].get("field_order") not in (None, "unknown", "progressive"):
+        filters.append("bwdif=mode=send_frame")
+    filters += ["setpts=PTS-STARTPTS", f"fps=fps={fps}:round=near",
+                f"scale={fit_w}:{fit_h}:flags=lanczos", "setsar=1", f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2",
+                "tpad=stop_mode=clone:stop_duration=1", f"trim=end_frame={target_frames}"]
+    return ",".join(filters)
+
+
+def concat_list(work, name, files, durations=None):
+    # Only host-generated relative names enter a concat script. Original aliases
+    # and user path characters never become directives or protocols.
+    lines = ["ffconcat version 1.0"]
+    for index, file in enumerate(files):
+        relative = Path(file).relative_to(work).as_posix()
+        if any(not (c.isascii() and (c.isalnum() or c in "-_./")) for c in relative):
+            raise ExportError("STUDIO_EXPORT_INVALID_PATH", "导出暂存文件名无效。")
+        lines.append(f"file '{relative}'")
+        if durations:
+            lines.append(f"duration {float(durations[index]):.9f}")
+    target = work / name
+    target.write_text("\n".join(lines) + "\n", encoding="ascii")
+    return target
+
+
+def import_cpu_runtime():
+    try:
+        import torch
+        import numpy
+        from PIL import Image
+    except ImportError as error:
+        raise ExportError("STUDIO_EXPORT_RUNTIME_MISSING", "神经网络超分需要绘遇独立图像 Python 中的 PyTorch、NumPy 和 Pillow。") from error
+
+
+class Enhancement:
+    """Real-ESRGAN AnimeVideo and RIFE v4.6, both explicitly on CPU."""
+    def __init__(self, model_root, upscale, interpolate):
+        assets = _assets()
+        self.root = model_root
+        self.net = None
+        self.threads = min(4, os.cpu_count() or 1)
+        if upscale:
+            if not assets.checked_files(model_root, {assets.SR_FILE: assets.SR_SHA}):
+                raise ExportError("STUDIO_EXPORT_MODELS_MISSING", "缺少经过校验的 Real-ESRGAN AnimeVideo 权重，请准备导出增强组件。")
+            self.net = self._network(assets.SR_FILE)
+        self.rife = interpolate and os.name == "nt" and assets.checked_files(model_root, assets.RIFE)
+        self.interpolator = ("rife-v4.6-cpu" if self.rife else "ffmpeg-minterpolate") if interpolate else "none"
+        self.upscaler = "realesr-animevideov3-cpu" if upscale else "none"
+
+    def _network(self, sr_file):
+        import torch
+        from torch import nn
+        torch.set_num_threads(self.threads)
+        # Original AnimeVideo v3 is the compact SRVGG network: 17 convolutions
+        # with channel-wise PReLU, pixel shuffle x4 and nearest-neighbour residual.
+        class AnimeVideo(nn.Module):
+            def __init__(self):
+                super().__init__()
+                ops = []
+                for layer in range(17):
+                    ops += [nn.Conv2d(3 if layer == 0 else 64, 64, 3, padding=1), nn.PReLU(64)]
+                ops.append(nn.Conv2d(64, 48, 3, padding=1))
+                self.body = nn.Sequential(*ops)
+
+            def forward(self, x):
+                learned = nn.functional.pixel_shuffle(self.body(x), 4)
+                residual = nn.functional.interpolate(x, scale_factor=4, mode="nearest")
+                return nn.functional.avg_pool2d(learned.add_(residual), 2)
+        net = AnimeVideo().cpu().eval()
+        weight = torch.load(self.root / sr_file, map_location="cpu", weights_only=True)
+        net.load_state_dict(weight["params"], strict=True)
+        return net.to(memory_format=torch.channels_last)
+
+    def upscale(self, files, destination, session, update):
+        import numpy as np
+        from PIL import Image
+        import torch
+        destination.mkdir()
+        core, halo = 192, 18
+        with torch.inference_mode():
+            for position, path in enumerate(files):
+                session.check()
+                with Image.open(path) as source:
+                    rgb = np.array(source.convert("RGB"))
+                h, w = rgb.shape[:2]
+                frame = np.empty((h * 2, w * 2, 3), dtype=np.uint8)
+                for top in range(0, h, core):
+                    for left in range(0, w, core):
+                        session.check()
+                        bottom, right = min(top + core, h), min(left + core, w)
+                        y0, x0 = max(0, top - halo), max(0, left - halo)
+                        patch = rgb[y0:min(h, bottom + halo), x0:min(w, right + halo)]
+                        tensor = torch.from_numpy(np.ascontiguousarray(patch)).permute(2, 0, 1).unsqueeze(0)
+                        tensor = tensor.to(dtype=torch.float32, memory_format=torch.channels_last).div_(255)
+                        out = self.net(tensor)[0, :, 2*(top-y0):2*(bottom-y0), 2*(left-x0):2*(right-x0)]
+                        frame[top*2:bottom*2, left*2:right*2] = out.clamp_(0, 1).mul_(255).round_().byte().permute(1, 2, 0).numpy()
+                with Image.fromarray(frame) as image:
+                    image.save(destination / f"{position+1:08d}.png", compress_level=1)
+                update((position + 1) / len(files))
+
+    def interpolate(self, session, tools, source, target, n, fps, work, update):
+        import shutil
+        target.mkdir()
+        if n == 1:
+            file = next(source.glob("*.png"))
+            for i in range(1, 3):
+                shutil.copyfile(file, target / f"{i:08d}.png")
+            return
+        if self.rife:
+            argv = [str(self.root / "rife-ncnn-vulkan.exe"), "-g", "-1", "-j", f"1:{self.threads}:1",
+                    "-m", str(self.root / "rife-v4.6"), "-i", str(source), "-o", str(target),
+                    "-n", str(2*n), "-f", "%08d.png"]
+            session.run(argv, work, tick=lambda: update(min(.99, len(list(target.glob("*.png"))) / (2*n))))
+        else:
+            # Padding supplies the look-ahead at each individual shot's edges.
+            # Its exact output length is fixed before the next shot is visited.
+            vf = (f"tpad=start_mode=clone:start=2:stop_mode=clone:stop=3,"
+                  f"minterpolate=fps={fps*2}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir,"
+                  f"trim=start_frame=4:end_frame={4+2*n},setpts=PTS-STARTPTS")
+            session.run([tools[0], "-filter_threads", str(self.threads), "-framerate", str(fps),
+                         "-i", str(source / "%08d.png"), "-vf", vf, "-threads", "2",
+                         "-frames:v", str(2*n), str(target / "%08d.png")], work,
+                        progress=lambda sec: update(min(.99, sec * float(fps) / n)), ffmpeg=True)
+
+    @staticmethod
+    def sequence(directory, count):
+        files = sorted(directory.glob("*.png"))
+        if len(files) != count:
+            raise ExportError("STUDIO_EXPORT_MISSING_FRAMES", f"分镜增强输出了 {len(files)} 帧，预期 {count} 帧。")
+        # FFmpeg image2 numbering begins at 1; the pinned RIFE CLI does too.
+        if any(path.name != f"{i:08d}.png" for i, path in enumerate(files, 1)):
+            raise ExportError("STUDIO_EXPORT_MISSING_FRAMES", "分镜增强帧序号不连续。")
+        return files
 
 
 def local_path(value, exists=True):
@@ -52,11 +409,12 @@ def request(value):
     if (Path(value["outputPath"]).is_symlink() or target.suffix.lower() != ".mp4"
             or not target.parent.is_dir() or target.exists()):
         raise ExportError("STUDIO_EXPORT_INVALID_OUTPUT", "导出目标需要是私有目录内尚未使用的 MP4 路径。")
-    models = local_path(value["modelsRoot"], False) / NAME if value.get("modelsRoot") else None
+    models = local_path(value["modelsRoot"], False) / _assets().NAME if value.get("modelsRoot") else None
     return paths, options, target, models
 
 
 def staged_video(session, tools, work, clip, i, canvas, fps, count, copy, audio_copy, enhance, interpolate, update):
+    import tempfile
     output = work / f"video-{i:04d}.mp4"
     source = [tools[0], *MEDIA, "-i", str(clip["path"]), "-map", f"0:{clip['video']['index']}"]
     if copy:
@@ -129,7 +487,7 @@ def verify(session, tools, work, output, size, fps, frames, duration, audio, on_
     if ((v.get("width"), v.get("height")) != size or str(v.get("nb_read_frames")) != str(frames)
             or abs(float(rate(v) - fps)) > .05 or abs(measured-duration) > 1/fps):
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的实际画幅、帧数、帧率或时长与冻结时间线不一致。")
-    if audios and abs(length(audios[0]) - duration) > max(Fraction(1024, 48000), 1/fps):
+    if audios and abs(length(audios[0]) - duration) > max(_frac(1024, 48000), 1/fps):
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的音轨时长与视频时间线不一致。")
     session.run([tools[0], *MEDIA, "-err_detect", "explode", "-i", str(output), "-map", "0:v:0",
                  "-map", "0:a:0?", "-f", "null", "-"], work, ffmpeg=True,
@@ -140,6 +498,8 @@ def verify(session, tools, work, output, size, fps, frames, duration, audio, on_
 
 
 def compose(session, data):
+    import hashlib
+    import tempfile
     paths, options, target, models = request(data)
     tools = binaries()
     total = len(paths)
@@ -159,13 +519,13 @@ def compose(session, data):
             x * (2 if options["upscale"] else 1) for x in canvas)
         if size[0]*size[1] > 8192**2:
             raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "整片画布超过可编码尺寸。")
-        lengths, videos, audio, frames, elapsed, samples = [], [], [], 0, Fraction(0), 0
+        lengths, videos, audio, frames, elapsed, samples = [], [], [], 0, _frac(0), 0
         for i, clip in enumerate(clips, 1):
             def progress(stage, relative):
                 session.progress(stage, i, total, .05 + .80*(i-1 + .95*relative)/total)
             progress("copy" if copy else "normalize", 0)
             count = num_frames(clip["video"]) if copy else max(1, nearest(clip["duration"] * base_fps))
-            duration = clip["duration"] if copy else Fraction(count, 1)/base_fps
+            duration = clip["duration"] if copy else _frac(count, 1)/base_fps
             videos.append(staged_video(session, tools, work, clip, i, canvas, base_fps, count, copy, direct_audio,
                                        enhance, options["interpolate"], progress))
             lengths.append(duration)
@@ -203,16 +563,15 @@ def compose(session, data):
         session.check()
         # Both paths are on the same volume. Publication never replaces a file,
         # even when two host operations accidentally name the same destination.
-        if os.name == "nt":
-            os.rename(output, target)
-        else:
-            os.link(output, target)
+        (os.rename if os.name == "nt" else os.link)(output, target)
         # Echo the host's spelling after writing the resolved path. Windows can
         # represent the same private TEMP directory with either an 8.3 or long name.
         return {"outputPath": data["outputPath"], "metadata": meta}
 
 
 def main():
+    import argparse
+    import threading
     parser = argparse.ArgumentParser()
     parser.add_argument("--serve", action="store_true", required=True)
     parser.parse_args()

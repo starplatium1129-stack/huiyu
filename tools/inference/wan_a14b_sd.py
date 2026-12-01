@@ -33,7 +33,7 @@ def frame(path, width, height):
     with media.input_image(path, Error) as source, BytesIO() as encoded:
         # Apply one aspect-preserving center crop to both conditioning slots.
         with ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS).convert("RGB") as view:
-            view.save(encoded, format="PNG")
+            view.save(encoded, format="PNG", compress_level=1)
         return b64encode(encoded.getvalue()).decode("ascii")
 
 

@@ -1,7 +1,5 @@
 """Validate local Krea LoRA matrices before attaching them to the native transformer."""
 from dataclasses import fields
-import hashlib
-import importlib.metadata
 import json
 import math
 import re
@@ -14,6 +12,7 @@ KEY = re.compile(r"(.+)\.(?:lora_(A|B|down|up)\.weight|(alpha))")
 
 
 def require_dependency():
+    import importlib.metadata
     try:
         version = importlib.metadata.version("peft")
     except importlib.metadata.PackageNotFoundError as exc:
@@ -23,12 +22,7 @@ def require_dependency():
 
 
 def fingerprint(path, control):
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        while chunk := source.read(8 * 1024 * 1024):
-            control.check()
-            digest.update(chunk)
-    return digest.hexdigest()
+    return load_sibling("native_hash").file_sha256(path, check=control.check)
 
 
 def invalid(message):

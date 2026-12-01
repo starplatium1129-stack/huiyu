@@ -1,16 +1,16 @@
-"""Serial generation with an independent JSONL cancellation reader.
+"""Shared resident-worker kernel and serial JSONL cancellation lifecycle.
 
 Only the generation thread emits protocol events or touches model state. The
 reader sets a per-request event; CUDA operations finish at explicit safe points.
 """
+import contextlib
 import gc
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
-import queue
 import sys
-import threading
 import time
 
 if sys.platform == "win32" and os.environ.get("HUIYU_INFERENCE_MEMORY") in ("auto", "offload"):
@@ -19,35 +19,132 @@ if sys.platform == "win32" and os.environ.get("HUIYU_INFERENCE_MEMORY") in ("aut
     os.environ.setdefault("MIMALLOC_PURGE_DELAY", "0")
     os.environ.setdefault("MIMALLOC_ARENA_EAGER_COMMIT", "0")
 
+JSONL_LIMIT_BYTES = 2 * 1024 * 1024
+
+
+def emit(stream, job_id, event, **values):
+    stream.write(json.dumps({"id": job_id, "event": event, **values}, ensure_ascii=False) + "\n")
+    stream.flush()
+
 
 class WorkerError(Exception):
-    """Known failures shared by native adapters and optional manga stages."""
+    """Known failures shared by native workers, adapters and optional manga stages."""
     def __init__(self, code, message):
         super().__init__(message)
         self.code = code
 
 
-def load_sibling(name):
+def load_sibling(name, *, error=None):
     """Reuse one bundled module instance without adding an import search path."""
+    err_cls = error or WorkerError
     if not isinstance(name, str) or not name.isidentifier():
-        raise WorkerError("RUNTIME_INCOMPLETE", "Invalid bundled module name")
+        raise err_cls("RUNTIME_INCOMPLETE", "Invalid bundled module name")
     path = Path(__file__).with_name(f"{name}.py").resolve()
     module_name = f"huiyu_{name}"
     module = sys.modules.get(module_name)
     if module is not None:
         if Path(getattr(module, "__file__", "")).resolve() != path:
-            raise WorkerError("RUNTIME_INCOMPLETE", f"Bundled module belongs to another runtime: {name}")
+            raise err_cls("RUNTIME_INCOMPLETE", f"Bundled module belongs to another runtime: {name}")
         return module
-    spec = importlib.util.spec_from_file_location(module_name, path)
-    module = importlib.util.module_from_spec(spec)
-    # Register before execution so contracts and nested stages share real types.
-    sys.modules[module_name] = module
     try:
-        spec.loader.exec_module(module)
-    except BaseException:
-        sys.modules.pop(module_name, None)
+        spec = importlib.util.spec_from_file_location(module_name, path)
+        if spec is None or spec.loader is None:
+            raise FileNotFoundError(path)
+        module = sys.modules[module_name] = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            sys.modules.pop(module_name, None)
+            raise
+        return module
+    except (OSError, ImportError, AttributeError) as exc:
+        if error is not None:
+            raise err_cls("RUNTIME_INCOMPLETE", f"Cannot load bundled {name}.py: {exc}") from exc
         raise
-    return module
+
+
+def clear_sibling_cache(*, keep=("worker_lifecycle",)):
+    directory, kept = Path(__file__).resolve().parent, {f"huiyu_{n}" for n in keep}
+    for key in list(sys.modules):
+        if key.startswith("huiyu_") and key not in kept:
+            mod_file = getattr(sys.modules.get(key), "__file__", None)
+            if mod_file and Path(mod_file).resolve().parent == directory:
+                sys.modules.pop(key, None)
+
+
+def is_reparse_or_link(path):
+    return path.is_symlink() or getattr(path, "is_junction", lambda: False)()
+
+
+def read_json_object(path, error, *, code="MODEL_INVALID", max_bytes=None, missing_code=None):
+    path = Path(path)
+    if max_bytes is not None and (not path.is_file() or path.stat().st_size > max_bytes):
+        raise error(missing_code or code, f"Missing/oversized JSON: {path}")
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(value, dict):
+            raise ValueError("expected object")
+        return value
+    except (OSError, ValueError) as exc:
+        raise error(code, f"Invalid JSON: {path}: {exc}") from exc
+
+
+def validate_number(data, key, default, low, high, integer=False, *, error=ValueError, code="INVALID_PARAMETER"):
+    value = data.get(key, default)
+    if (type(value) not in (int, float) or not math.isfinite(value)
+            or not low <= value <= high or (integer and type(value) is not int)):
+        msg = f"{key} must be {'an integer' if integer else 'a number'} in [{low}, {high}]"
+        raise error(msg) if error is ValueError else error(code, msg)
+    return value
+
+
+def read_jsonl_request(stream, error, *, code="INVALID_REQUEST", limit=JSONL_LIMIT_BYTES):
+    line = stream.readline(limit + 1)
+    if not line:
+        return None
+    if len(line) > limit:
+        raise error(code, "JSONL request exceeds 2 MiB")
+    try:
+        return json.loads(line)
+    except ValueError as exc:
+        raise error(code, "Expected a JSONL generation request") from exc
+
+
+def open_still_image(path, error, *, code="INVALID_INPUT", mode="RGB", max_pixels=4096 * 4096,
+                     format_message=None, size_message=None, decode_message=None):
+    from PIL import Image, ImageOps
+    try:
+        with Image.open(path) as image:
+            if image.format not in {"PNG", "JPEG", "WEBP"}:
+                raise error(code, format_message or "Input image must be PNG, JPEG or WebP")
+            if image.width * image.height > max_pixels or getattr(image, "n_frames", 1) != 1:
+                raise error(code, size_message or "Input must be one still image of at most 16 megapixels")
+            if mode == "RGB":
+                if image.mode != "RGB":
+                    ImageOps.exif_transpose(image, in_place=True)
+                    return image.convert("RGB")
+                oriented = ImageOps.exif_transpose(image)
+                # Transposed EXIF needs convert's copy to normalize nested IFD offsets.
+                untransposed = image.getexif().get(274) not in range(2, 9)
+                return oriented if oriented.mode == "RGB" and untransposed else oriented.convert("RGB")
+            return ImageOps.exif_transpose(image).convert(mode)
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise error(code, f"{decode_message or 'Cannot decode input image'}: {exc}") from exc
+
+
+def publish_file(source, target):
+    (os.rename if os.name == "nt" else os.link)(source, target)
+
+
+def run_worker_cli(action, stream, *, fallback_code, error_types=(WorkerError,), job_id_fn=None):
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            result = action()
+        return 0 if result is None else result
+    except Exception as exc:
+        code = exc.code if isinstance(exc, error_types) else fallback_code
+        emit(stream, job_id_fn() if job_id_fn is not None else None, "error", code=code, message=str(exc))
+        return 1
 
 
 class GenerationCancelled(Exception):
@@ -55,8 +152,9 @@ class GenerationCancelled(Exception):
 
 
 class JobControl:
-    def __init__(self, job_id, stream, emit):
-        self.id, self.stream, self.emit = job_id, stream, emit
+    def __init__(self, job_id, stream, emit_fn):
+        import threading
+        self.id, self.stream, self.emit = job_id, stream, emit_fn
         self.cancelled = threading.Event()
         self.started = time.perf_counter()
 
@@ -66,10 +164,7 @@ class JobControl:
 
     def stage(self, name, component=None):
         self.check()
-        values = {"stage": name}
-        if component is not None:
-            values["component"] = component
-        self.emit(self.stream, self.id, "stage", **values)
+        self.emit(self.stream, self.id, "stage", stage=name, **({"component": component} if component is not None else {}))
 
     def progress(self, step, total, **details):
         self.check()
@@ -77,31 +172,26 @@ class JobControl:
 
 
 class Requests:
-    def __init__(self, input_stream, stream, emit, error):
-        self.input_stream, self.stream, self.emit, self.error = input_stream, stream, emit, error
+    def __init__(self, input_stream, stream, emit_fn, error):
+        import queue
+        import threading
+        self.input_stream, self.stream, self.emit, self.error = input_stream, stream, emit_fn, error
         self.pending = queue.Queue()
         self.lock = threading.Lock()
-        self.active = None
-        self.failure = None
+        self.active = self.failure = None
         self.imports_ready = threading.Event()
         threading.Thread(target=self.read, name="native-requests", daemon=True).start()
 
     def read(self):
         try:
             while True:
-                line = self.input_stream.readline(2 * 1024 * 1024 + 1)
-                if not line:
+                job = read_jsonl_request(self.input_stream, self.error)
+                if job is None:
                     with self.lock:
                         if self.active is not None:
                             self.active.cancelled.set()
                     self.pending.put(None)
                     return
-                if len(line) > 2 * 1024 * 1024:
-                    raise self.error("INVALID_REQUEST", "JSONL request exceeds 2 MiB")
-                try:
-                    job = json.loads(line)
-                except ValueError as exc:
-                    raise self.error("INVALID_REQUEST", "Expected a JSONL generation request") from exc
                 if not isinstance(job, dict) or not isinstance(job.get("id"), str) or not job["id"]:
                     raise self.error("INVALID_REQUEST", "Each generation or cancellation needs a request id")
                 with self.lock:
@@ -152,8 +242,8 @@ def settle_resources(cancelled):
             api.empty_cache()
 
 
-def serve(generate, *, input_stream, stream, emit, error, initialize, cancel_cleanup=None, keep_allocator=None,
-          idle_cleanup=None):
+def serve(generate, *, input_stream, stream, emit=emit, error=WorkerError, initialize, cancel_cleanup=None,
+          keep_allocator=None, idle_cleanup=None):
     """Run generate(job, control, prepared); return a process exit code.
 
     initialize(job, imports_ready, control) releases the reader after imports and returns
@@ -165,6 +255,7 @@ def serve(generate, *, input_stream, stream, emit, error, initialize, cancel_cle
     Unexpected failures remain fatal: only cooperative cancellation reuses the
     model, and ready is emitted after all cancellation cleanup has completed.
     """
+    import queue
     requests = Requests(input_stream, stream, emit, error)
     job_id = None
     initialized = False

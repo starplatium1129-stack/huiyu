@@ -145,9 +145,9 @@ def generate(job, data, spec, control):
                     # each full frame to bound their joint token count on a 16 GiB card.
                     with ImageOps.pad(image, (1024, 1024), method=Image.Resampling.LANCZOS,
                                       color=(127, 127, 127)) as reference:
-                        reference.save(target, format="PNG")
+                        reference.save(target, format="PNG", compress_level=1)
                 else:
-                    image.save(target, format="PNG")
+                    image.save(target, format="PNG", compress_level=1)
             command.extend(["--ref-image", str(target)])
         control.stage("loading")
         run_cli(command, directory, data["steps"], control, disable_cuda_graphs=h3_image)

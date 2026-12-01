@@ -1,12 +1,6 @@
 """Pinned, optional CPU enhancement components. Plain editing needs only FFmpeg and Python."""
-import argparse
-import hashlib
 import os
 from pathlib import Path
-import shutil
-import tempfile
-from urllib.request import urlopen
-from zipfile import ZipFile
 
 NAME = "studio-export"
 SR_FILE = "realesr-animevideov3.pth"
@@ -25,6 +19,7 @@ RIFE = {
 
 
 def digest(path):
+    import hashlib
     h = hashlib.sha256()
     with path.open("rb") as source:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
@@ -43,6 +38,7 @@ def checked_files(root, items):
 
 
 def fetch(url, destination, checksum, maximum):
+    from urllib.request import urlopen
     with urlopen(url, timeout=90) as source, destination.open("xb") as output:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             if output.tell() + len(chunk) > maximum:
@@ -53,6 +49,9 @@ def fetch(url, destination, checksum, maximum):
 
 
 def install(root, source_dir=None):
+    import shutil
+    import tempfile
+    from zipfile import ZipFile
     target = root / NAME
     target.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target) as work:
@@ -89,6 +88,7 @@ def install(root, source_dir=None):
 
 
 if __name__ == "__main__":
+    import argparse
     parser = argparse.ArgumentParser(description="准备绘遇整片导出的本机 CPU 增强组件")
     parser.add_argument("--models-root", type=Path, required=True)
     parser.add_argument("--source-dir", type=Path, help="复用本地官方 rife.zip 和 Real-ESRGAN 权重")

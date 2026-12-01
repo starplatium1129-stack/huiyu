@@ -4,21 +4,15 @@ Stdlib-only: never imports ML libraries or executes model code.
 """
 from __future__ import annotations
 
-import json
 from pathlib import Path
+from huiyu_worker_lifecycle import read_json_object
 
 WEIGHTS = ("text_encoder", "text_conditioner", "transformer", "vae")
 COMPONENTS = WEIGHTS + ("tokenizer", "t5_tokenizer", "scheduler")
 
 
 def read_json(path, error):
-    try:
-        value = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict):
-            raise ValueError("expected object")
-        return value
-    except (OSError, ValueError) as exc:
-        raise error("MODEL_INVALID", f"Invalid or missing {path}: {exc}") from exc
+    return read_json_object(path, error, code="MODEL_INVALID")
 
 
 def validate_model(value, error):

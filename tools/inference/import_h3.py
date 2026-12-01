@@ -1,16 +1,12 @@
 """Register the local FL2VA quantized release for native Diffusers inference."""
-import argparse
 import hashlib
 import json
 import math
 import os
 from pathlib import Path
-import shutil
 import stat
 import struct
 import sys
-import tempfile
-import urllib.request
 
 
 LIGHT_DECODER = "accelerators/lightvae-lite-h3-decoder-fp16.safetensors"
@@ -125,6 +121,8 @@ def _verify(path, row):
 
 
 def _publish_accelerator(root, directory, kind, rows):
+    import shutil
+    import tempfile
     folder = root / "accelerators"
     folder.mkdir(exist_ok=True)
     _ordinary(folder, directory=True)
@@ -211,6 +209,9 @@ def register(source_root, models_root, apply, *, discover_dwd=False):
         return dict(result, ok=True, sources=[a["source"] for a in inputs])
     if destination.exists():
         raise FileExistsError(f"Model directory already exists: {destination}")
+    import shutil
+    import tempfile
+    import urllib.request
     models_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".minimax-import-", dir=models_root) as temporary:
         stage = Path(temporary) / model_id
@@ -272,6 +273,7 @@ def register(source_root, models_root, apply, *, discover_dwd=False):
 
 
 if __name__ == "__main__":
+    import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--comfy-models", type=Path)

@@ -1,41 +1,50 @@
 """Native MangaScreen with optional local Qwen/lineart stages; no ComfyUI."""
-import argparse
-import contextlib
-import importlib.metadata
-import importlib.util
-import json
 from pathlib import Path
 import sys
-import time
 
 
-# Direct -I entry and nested adapter imports must share this fixed owner.
-_lifecycle_path = Path(__file__).with_name("worker_lifecycle.py").resolve()
-lifecycle = sys.modules.get("huiyu_worker_lifecycle")
-if lifecycle is None:
-    _spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", _lifecycle_path)
-    lifecycle = importlib.util.module_from_spec(_spec)
-    sys.modules[_spec.name] = lifecycle
+def _lifecycle():
+    # Direct -I entry and nested adapter imports must share this fixed owner.
+    path = Path(__file__).with_name("worker_lifecycle.py").resolve()
+    mod = sys.modules.get("huiyu_worker_lifecycle")
+    if mod is not None:
+        if Path(getattr(mod, "__file__", "")).resolve() != path:
+            raise ImportError("Bundled worker lifecycle belongs to another runtime")
+        return mod
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
+    mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
     try:
-        _spec.loader.exec_module(lifecycle)
+        spec.loader.exec_module(mod)
     except BaseException:
-        sys.modules.pop(_spec.name, None)
+        sys.modules.pop(spec.name, None)
         raise
-elif Path(getattr(lifecycle, "__file__", "")).resolve() != _lifecycle_path:
-    raise ImportError("Bundled worker lifecycle belongs to another runtime")
-sibling = lifecycle.load_sibling
+    return mod
 
 
-contract = sibling("manga_contract")
-Error = contract.MangaError
+def sibling(name):
+    return _lifecycle().load_sibling(name)
 
 
 def emit(stream, job_id, event, **values):
-    stream.write(json.dumps({"id": job_id, "event": event, **values}, ensure_ascii=False) + "\n")
-    stream.flush()
+    return _lifecycle().emit(stream, job_id, event, **values)
+
+
+def __getattr__(name):
+    if name == "lifecycle":
+        return _lifecycle()
+    if name == "contract":
+        return sibling("manga_contract")
+    if name == "Error":
+        return sibling("manga_contract").MangaError
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def dependencies():
+    import importlib.metadata
+
+    contract = sibling("manga_contract")
+    Error = contract.MangaError
     versions = {}
     expected_versions = dict(contract.MANIFEST["dependencies"])
     try:
@@ -66,6 +75,7 @@ def _rewrite_rgb(path, source):
     """Match the upstream still-image decoder and the uint8 input to its Lanczos filter."""
     import numpy as np
     from PIL import Image, ImageOps
+    Error = sibling("manga_contract").MangaError
     try:
         import av
     except ImportError:
@@ -122,6 +132,8 @@ def _rewrite_rgb(path, source):
 def read_image(path, background_color="white", *, rewrite_size=None):
     import numpy as np
     from PIL import Image, ImageOps
+    contract = sibling("manga_contract")
+    Error = contract.MangaError
     m = contract.MANIFEST
     max_side = m["rewrite"]["maxSourceSide"] if rewrite_size else m["maxInputSide"]
     max_pixels = m["rewrite"]["maxSourcePixels"] if rewrite_size else m["maxInputPixels"]
@@ -152,6 +164,10 @@ def read_image(path, background_color="white", *, rewrite_size=None):
 
 
 def generate(job, control, _prepared, *, resident=None):
+    import time
+
+    contract = sibling("manga_contract")
+    Error = contract.MangaError
     started = control.started
     data = contract.validate(job)
     import cv2
@@ -215,7 +231,7 @@ def generate(job, control, _prepared, *, resident=None):
         # Preview/export uses ordinary black ink on white, before panel cropping.
         # Quantize the pen map used by MangaFinish to 8-bit PNG, before its thresholding.
         with Image.fromarray(((1 - pen.clip(0, 1)) * 255).round().astype(np.uint8)) as line_image:
-            line_image.save(job["lineartOutputPath"], format="PNG")
+            line_image.save(job["lineartOutputPath"], format="PNG", compress_level=2)
     if "finish" in data:
         p = data["finish"]
         page = core.finish(rgb[..., :3], p["screen_lines"], p["white_point"], p["black_point"],
@@ -237,7 +253,7 @@ def generate(job, control, _prepared, *, resident=None):
             raise Error("MANGA_OUTPUT_INVALID", "MangaScreen returned non-finite pixels")
         scaled = rgb.clip(0, 1) * 255
         with Image.fromarray((scaled if upstream else scaled.round()).astype(np.uint8)) as output:
-            output.save(job["outputPath"], format="PNG")
+            output.save(job["outputPath"], format="PNG", compress_level=2)
     control.check()
     observation.setdefault("timings", {}).update(postprocessWallSeconds=time.perf_counter() - finish_started,
                                                 workerWallSeconds=time.perf_counter() - started)
@@ -248,6 +264,9 @@ def generate(job, control, _prepared, *, resident=None):
 
 
 def main():
+    import argparse
+    import json
+
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -257,32 +276,35 @@ def main():
     mode.add_argument("--diagnose", action="store_true")
     args = parser.parse_args()
     stream = sys.stdout
-    try:
-        with contextlib.redirect_stdout(sys.stderr):
-            if args.catalog:
-                emit(stream, None, "catalog", **contract.MANIFEST)
-            elif args.diagnose:
-                emit(stream, None, "diagnostic", dependencies=dependencies(), scope="imports-only; no image processing", validation="依赖检查完成")
-            else:
-                resident = sibling("manga_cache").Cache()
-                def initialize(job, ready, _control):
-                    data = contract.validate(job)
-                    dependencies()
-                    if data.get("rewrite") or data["autoLines"]:
-                        sibling("manga_models").prepare(data)
-                    ready()
-                    return True
-                try:
-                    return lifecycle.serve(lambda job, control, prepared: generate(job, control, prepared, resident=resident),
-                        input_stream=sys.stdin, stream=stream, emit=emit, error=Error, initialize=initialize,
-                        cancel_cleanup=resident.clear, idle_cleanup=resident.offload_idle_images)
-                finally:
-                    resident.clear()
+    if args.catalog:
+        manifest = json.loads(Path(__file__).with_name("manga-screen.json").read_text(encoding="utf-8"))
+        stream.write(json.dumps({"id": None, "event": "catalog", **manifest}, ensure_ascii=False) + "\n")
+        stream.flush()
         return 0
-    except Exception as exc:
-        code = exc.code if isinstance(exc, lifecycle.WorkerError) else "MANGA_PROCESSING_FAILED"
-        emit(stream, None, "error", code=code, message=str(exc))
-        return 1
+    lc = _lifecycle()
+
+    def action():
+        contract = sibling("manga_contract")
+        if args.diagnose:
+            lc.emit(stream, None, "diagnostic", dependencies=dependencies(), scope="imports-only; no image processing", validation="依赖检查完成")
+        else:
+            resident = sibling("manga_cache").Cache()
+            def initialize(job, ready, _control):
+                data = contract.validate(job)
+                dependencies()
+                if data.get("rewrite") or data["autoLines"]:
+                    sibling("manga_models").prepare(data)
+                ready()
+                return True
+            try:
+                return lc.serve(lambda job, control, prepared: generate(job, control, prepared, resident=resident),
+                    input_stream=sys.stdin, stream=stream, emit=lc.emit, error=contract.MangaError, initialize=initialize,
+                    cancel_cleanup=resident.clear, idle_cleanup=resident.offload_idle_images)
+            finally:
+                resident.clear()
+        return 0
+
+    return lc.run_worker_cli(action, stream, fallback_code="MANGA_PROCESSING_FAILED", error_types=(lc.WorkerError,))
 
 
 if __name__ == "__main__":

@@ -7,9 +7,8 @@ import math
 from pathlib import Path
 import re
 from concurrent.futures import ThreadPoolExecutor
-from functools import lru_cache
-import importlib.util
 import os
+import sys
 import tempfile
 
 ALGORITHM = "huiyu-anima-first-norm-residual-v1"
@@ -38,48 +37,18 @@ def canonical_sha256(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
-@lru_cache(maxsize=1)
-def _hash_module():
-    spec = importlib.util.spec_from_file_location("huiyu_native_hash", Path(__file__).with_name("native_hash.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def _sibling(name):
+    lc = sys.modules.get("huiyu_worker_lifecycle")
+    if lc is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", Path(__file__).with_name("worker_lifecycle.py").resolve())
+        lc = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(lc)
+    return lc.load_sibling(name)
 
 
 def file_sha256(path):
-    return _hash_module().file_sha256(path)
-
-
-@lru_cache(maxsize=1)
-def _prompt_module():
-    spec = importlib.util.spec_from_file_location("huiyu_anima_prompt_weights", Path(__file__).with_name("anima_prompt_weights.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-@lru_cache(maxsize=1)
-def _mask_module():
-    spec = importlib.util.spec_from_file_location("huiyu_clipseg_scope", Path(__file__).with_name("clipseg_mask.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-@lru_cache(maxsize=1)
-def _upscale_module():
-    spec = importlib.util.spec_from_file_location("huiyu_upscale_scope", Path(__file__).with_name("anima_upscale.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-@lru_cache(maxsize=1)
-def _postprocess_module():
-    spec = importlib.util.spec_from_file_location("huiyu_rcas_scope", Path(__file__).with_name("anima_postprocess.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return _sibling("native_hash").file_sha256(path)
 
 
 def adapter_identity(loras):
@@ -139,7 +108,7 @@ def compatibility(root, loras, data, mode, dtype, device_name, *, mask_model_dir
             raise TeaCacheError("Invalid local CLIPSeg calibration identity")
         mask_identity = canonical_sha256([[p.relative_to(mask_root).as_posix(), file_sha256(p)] for p in mask_files])
     upscale = {}
-    weighting = _prompt_module().weights_scope(data.get("prompt"), data.get("negativePrompt"))
+    weighting = _sibling("anima_prompt_weights").weights_scope(data.get("prompt"), data.get("negativePrompt"))
     if data.get("hiresFix") and data.get("superResModel"):
         if upscale_model_path is None:
             raise TeaCacheError("Remacri calibration requires the exact local upscaler")
@@ -149,14 +118,14 @@ def compatibility(root, loras, data, mode, dtype, device_name, *, mask_model_dir
             "cfg": data["cfg"], "mode": mode, "denoisingStrength": data.get("denoisingStrength"),
             "sampler": data.get("sampler", "euler"), "scheduler": data.get("scheduler", "simple"),
             **({"loraAttentionRevision": "native-sdpa-v1"} if loras and EXECUTION != "native" else {}),
-            **({"rcasStrength": data["rcasStrength"], "rcasExecutionRevision": _postprocess_module().EXECUTION_REVISION}
+            **({"rcasStrength": data["rcasStrength"], "rcasExecutionRevision": _sibling("anima_postprocess").EXECUTION_REVISION}
                 if data.get("rcasStrength", 0) else {}),
             **({"promptWeighting": weighting} if weighting else {}),
             **({"hires": {key: data.get(key) for key in ("hiresScale", "hiresDenoise", "hiresSteps", "hiresCfg", "hiresUpscaler", "hiresSampler", "hiresScheduler", "superResModel")},
                 "refinementRevision": "fp32-vae-full-oom-feather-remacri512-kjrcas-v3"} if data.get("hiresFix") else {}),
-            **({"upscaleExecutionRevision": _upscale_module().EXECUTION_REVISION} if upscale else {}),
+            **({"upscaleExecutionRevision": _sibling("anima_upscale").EXECUTION_REVISION} if upscale else {}),
             "maskSource": ("clipseg" if data.get("maskPrompt") else "manual") if mode == "masked" else None,
-            **({"maskExecutionRevision": _mask_module().EXECUTION_REVISION}
+            **({"maskExecutionRevision": _sibling("clipseg_mask").EXECUTION_REVISION}
                 if mode == "masked" and data.get("maskPrompt") else {}),
             "growMaskBy": data.get("growMaskBy", 0) if mode == "masked" else None,
             "maskThreshold": data.get("maskThreshold") if mode == "masked" else None,

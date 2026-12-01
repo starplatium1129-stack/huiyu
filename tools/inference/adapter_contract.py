@@ -1,10 +1,9 @@
 """Local-only adapter layout and request boundary; no ML imports or model execution."""
 from __future__ import annotations
 
-import json
-import math
 from pathlib import Path
-from huiyu_worker_lifecycle import WorkerError, load_sibling
+from huiyu_worker_lifecycle import (WorkerError, is_reparse_or_link, load_sibling,
+                                    read_json_object, validate_number)
 
 
 class AdapterError(WorkerError):
@@ -14,15 +13,7 @@ class AdapterError(WorkerError):
 def document(path):
     # LTX-2.3's Gemma tokenizer configuration includes its added-token table.
     limit = (2 if path.name == "tokenizer_config.json" else 1) * 1024 * 1024
-    if not path.is_file() or path.stat().st_size > limit:
-        raise AdapterError("MODEL_INCOMPLETE", f"Missing/oversized JSON: {path}")
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict):
-            raise ValueError("expected object")
-        return data
-    except (OSError, ValueError) as exc:
-        raise AdapterError("MODEL_INVALID", f"Invalid JSON: {path}: {exc}") from exc
+    return read_json_object(path, AdapterError, code="MODEL_INVALID", max_bytes=limit, missing_code="MODEL_INCOMPLETE")
 
 
 MANIFEST = document(Path(__file__).with_name("adapter-models.json"))
@@ -103,7 +94,7 @@ def resolve_local_h3(root, spec, data, local_steps, *, auto_steps):
 
 
 def safe_file(root, path):
-    if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
+    if is_reparse_or_link(path):
         raise AdapterError("MODEL_INVALID", f"Linked model asset is unsupported: {path}")
     if not path.resolve().is_relative_to(root) or not path.is_file() or path.stat().st_size == 0:
         raise AdapterError("MODEL_INCOMPLETE", f"Missing/unsafe local asset: {path}")
@@ -154,7 +145,7 @@ def layout(value, spec):
         if not isinstance(entry, list) or len(entry) not in ((2, 3) if modular else (2,)) or entry[0] != types[0] or entry[1] not in types[1:]:
             raise AdapterError("MODEL_INVALID", f"Unsupported component identity: {name}")
         folder = root / name
-        if folder.is_symlink() or getattr(folder, "is_junction", lambda: False)():
+        if is_reparse_or_link(folder):
             raise AdapterError("MODEL_INVALID", f"Linked component: {name}")
         if name in ("scheduler", "audio_scheduler", "guider"):
             cfg = config(root, folder / ("guider_config.json" if name == "guider" else "scheduler_config.json"))
@@ -224,10 +215,7 @@ def same_index_value(actual, expected):
 
 
 def number(data, key, default, low, high, integer=False):
-    value = data.get(key, default)
-    if type(value) not in (int, float) or not math.isfinite(value) or not low <= value <= high or (integer and type(value) is not int):
-        raise AdapterError("INVALID_PARAMETER", f"{key} must be {'an integer' if integer else 'a number'} in [{low}, {high}]")
-    return value
+    return validate_number(data, key, default, low, high, integer, error=AdapterError, code="INVALID_PARAMETER")
 
 
 def validate(job):

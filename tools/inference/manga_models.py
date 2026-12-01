@@ -3,12 +3,10 @@
 The plain MangaScreen path never imports this module.
 Network definitions and their MIT notice are shipped separately.
 """
-import gc
 import hashlib
-import importlib.metadata
 import pickle
 from pathlib import Path
-from huiyu_worker_lifecycle import load_sibling as sibling
+from huiyu_worker_lifecycle import is_reparse_or_link, load_sibling as sibling, settle_resources
 
 
 contract = sibling("manga_contract")
@@ -24,6 +22,7 @@ def prepare(data):
             sibling("adapter_worker").dependencies(data["rewrite"]["modelId"])
             _adapter_ready = _line_ready = True
     elif data.get("autoLines") and not _line_ready:
+        import importlib.metadata
         try:
             version = importlib.metadata.version("torch").split("+")[0]
         except importlib.metadata.PackageNotFoundError as exc:
@@ -72,10 +71,7 @@ def rewrite(job, data, rgb, control, *, resident=None):
     finally:
         # The request shell is retired; the worker owns any reusable weight cache.
         # Return temporary allocator reserves before optional line extraction.
-        gc.collect()
-        import torch
-        if torch.cuda.is_initialized():
-            torch.cuda.empty_cache()
+        settle_resources(False)
 
 
 def extract(rgb, weight, control, *, resident=None, upstream=False):
@@ -83,7 +79,7 @@ def extract(rgb, weight, control, *, resident=None, upstream=False):
     import numpy as np
     import torch
     source = Path(weight)
-    if source.is_symlink() or getattr(source, "is_junction", lambda: False)() or not source.is_file():
+    if is_reparse_or_link(source) or not source.is_file():
         raise Error("MANGA_LINE_MODEL_MISSING", "需要本地 manga-line-extraction/erika.pth，不会自动下载")
     key = token = None
     if resident is not None:
