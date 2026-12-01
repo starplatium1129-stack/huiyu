@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_beach_sunset_bikini",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1951,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_ichika_beach_sunset_bikini",
     "title": "中野一花 · 落日金滩的微醺漫步",
@@ -22,15 +22,15 @@
     "promptTokens": [
       "beach",
       "ocean",
-      "wet_sand",
-      "reaching_out",
-      "turning_back",
-      "gentle_smile",
-      "soft_blush",
-      "golden_hour",
+      "wet sand",
+      "reaching out",
+      "turning back",
+      "gentle smile",
+      "soft blush",
+      "golden hour",
       "sunset",
-      "warm_lighting",
-      "full_body"
+      "warm lighting",
+      "full body"
     ],
     "negativeTokens": [],
     "animaCaption": "Walking barefoot along the wet sunset sand, she reaches back with a tender golden-hour smile.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_flower_choice",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1984,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "togakushi_touko_daily_flower_choice",
     "title": "户隐憧子 · 花店门口的两枝花",
@@ -14,13 +14,13 @@
       "1girl",
       "solo",
       "standing",
-      "flower_shop",
-      "holding_flower",
+      "flower shop",
+      "holding flower",
       "lisianthus",
-      "flower_bucket",
-      "looking_at_viewer",
+      "flower bucket",
+      "looking at viewer",
       "smile",
-      "soft_daylight"
+      "soft daylight"
     ],
     "promptProse": "Touko pauses at a florist in a lavender blouse and charcoal midi skirt. She holds a pale purple lisianthus near her face, glancing toward the viewer beside a bucket of white flowers. Soft daylight from the storefront illuminates the petals and her sleeves.",
     "animaCaption": "She holds a single stem below the blossom, leaving the other flowers in their bucket.",

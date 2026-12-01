@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_street_crepe",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2010,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "fujiwara_chika_daily_street_crepe",
     "title": "藤原千花 · 先拍照还是先吃",
@@ -15,11 +15,11 @@
       "solo",
       "standing",
       "park",
-      "food_stall",
+      "food stall",
       "crepe",
       "fruit",
-      "whipped_cream",
-      "holding_food",
+      "whipped cream",
+      "holding food",
       "curious",
       "daylight"
     ],

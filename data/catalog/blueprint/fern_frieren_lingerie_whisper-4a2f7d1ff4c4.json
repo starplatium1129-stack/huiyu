@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_frieren_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3262,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "fern_frieren_lingerie_whisper",
     "characterId": "fern_frieren",
@@ -37,19 +37,24 @@
       "pouting_fern"
     ],
     "promptTokens": [
-      "violet high-neck robe",
-      "towel drying hair",
+      "sitting",
+      "wooden inn room",
+      "vanity mirror",
+      "violet cotton nightgown",
+      "high collar robe",
+      "white towel",
+      "drying hair",
       "puffed cheeks",
       "pouting",
-      "wooden inn",
-      "cozy night",
-      "lantern",
-      "warm lighting",
-      "dim lighting"
+      "kerosene lamp",
+      "warm lamplight",
+      "dim night lighting",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Fern dealing with nightly chores inside a cozy timber inn room. Clothed in a modest, sensible deep-violet high-neck belted cotton robe, she sits at the vanity towel-drying her magnificent dark purple hair. Her cheeks are comically puffed out like an adorable hamster as she glares with deadpan exasperation at Frieren lounging lazily on the bed. Quiet amber light from a vintage kerosene lamp glows softly upon the wooden vanity, warming her deep violet locks and modest nightgown.",
-    "animaCaption": "Fern dealing with nightly chores inside a cozy timber inn room. Clothed in a modest, sensible deep-violet high-neck belted cotton robe, she sits at the vanity towel-drying her magnificent dark purple hair. Quiet amber light from a vintage kerosene lamp glows softly upon the wooden vanity, warming her deep violet locks and modest nightgown.",
+    "animaCaption": "Seated at a wooden inn vanity in her belted violet cotton nightrobe, she dries her thick purple hair with a white towel, cheeks puffed in a pout. Warm kerosene lamplight fills the quiet timber room.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ellen_school_classroom_desk_nap",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1054,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "趴在课桌上侧头浅睡，嘴边衔着棒棒糖，鲨鱼尾巴垂在桌边地毯上轻轻晃动",
     "camera": "medium shot, eye level",
@@ -22,17 +22,21 @@
     "outfitId": "school_uniform",
     "promptProse": "She sleeps with her head on folded arms at the window desk, a lollipop stick at her lips and her shark tail hanging down its side to the floor. Warm afternoon light filters through the moving curtain.",
     "promptTokens": [
-      "sleeping",
-      "desk",
-      "lollipop",
       "classroom",
-      "afternoon",
-      "medium shot",
-      "head on arms",
-      "peaceful",
       "window",
       "curtains",
-      "sunlight"
+      "sitting",
+      "desk",
+      "sleeping",
+      "closed eyes",
+      "head on arms",
+      "lollipop",
+      "shark tail",
+      "peaceful",
+      "afternoon",
+      "warm sunlight",
+      "eye level",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +51,6 @@
     ],
     "timeOfDay": "午后",
     "title": "艾莲·乔 · 慵懒午后的靠窗打盹",
-    "animaCaption": "Her tail hangs down the desk's side to the floor."
+    "animaCaption": "Fast asleep with her head on folded arms by the classroom window, she holds a lollipop stick at her lips as her heavy shark tail drapes to the floor. Golden afternoon sunlight streams past swaying curtains."
   }
 }

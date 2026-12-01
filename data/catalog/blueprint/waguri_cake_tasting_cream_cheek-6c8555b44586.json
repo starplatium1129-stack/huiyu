@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_cake_tasting_cream_cheek",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1505,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "waguri_cake_tasting_cream_cheek",
     "title": "和栗薰子 · 蛋糕店里的第一小口",
@@ -32,14 +32,22 @@
     ],
     "promptProse": "Her eyes brighten with the first forkful of cake at the sunlit customer table; the neatly cut slice rests on the plate beside her small handbag.",
     "promptTokens": [
-      "cake",
-      "fork",
+      "sitting",
       "cafe",
-      "medium shot",
-      "eating cake",
-      "bright eyes",
+      "by window",
+      "cake",
+      "plate",
+      "holding fork",
+      "eating",
       "handbag",
-      "sunlight"
+      "table",
+      "happy",
+      "bright eyes",
+      "afternoon",
+      "window light",
+      "soft sunlight",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "shop apron"
@@ -53,6 +61,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "The cut cake slice rests beside her small handbag."
+    "animaCaption": "Seated at a sunlit cake-shop window table beside her small handbag, she tastes the first forkful of cake as her blue eyes brighten with delight. Soft afternoon window light warms the plate and porcelain."
   }
 }

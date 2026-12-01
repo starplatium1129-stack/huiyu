@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_district7_crepe_cream_nose_date",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2617,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "frenda_district7_crepe_cream_nose_date",
     "title": "芙兰达 · 第7学区甜品街的奶油沾鼻尖",
@@ -19,17 +19,17 @@
     "mood": "俏皮甜美",
     "promptProse": "Frenda winks playfully at an outdoor cafe table clutching an overflowing strawberry crepe, a dab of white cream perched adorably on the tip of her nose.",
     "promptTokens": [
-      "shopping_plaza",
-      "outdoor_cafe",
+      "shopping plaza",
+      "outdoor cafe",
       "fountain",
       "crepe",
-      "strawberry_crepe",
-      "holding_crepe",
-      "cream_on_nose",
+      "strawberry crepe",
+      "holding crepe",
+      "cream on nose",
       "wink",
-      "playful_smile",
-      "bright_sunlight",
-      "wide_shot"
+      "playful smile",
+      "bright sunlight",
+      "wide shot"
     ],
     "animaCaption": "Bright plaza sunlight sparkles on the cafe fountain as she winks with cream on her nose.",
     "characterId": "frenda_seivelun",

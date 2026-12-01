@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 303,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_03",
     "title": "美杜莎 Rider · 锁链缠绕紧身皮衣拉链卡死的受力事故",
@@ -40,7 +40,8 @@
       "cleavage",
       "slipping blindfold",
       "leaning forward",
-      "looking back",
+      "looking over shoulder",
+      "three-quarter view",
       "bookshelf",
       "hands on bookshelf",
       "one eye visible",

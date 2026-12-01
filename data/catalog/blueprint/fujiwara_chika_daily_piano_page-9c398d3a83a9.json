@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_piano_page",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2009,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "fujiwara_chika_daily_piano_page",
     "title": "藤原千花 · 从这一小节重新来",
@@ -15,13 +15,13 @@
       "solo",
       "sitting",
       "piano",
-      "grand_piano",
-      "sheet_music",
-      "turning_page",
-      "hand_on_keyboard",
+      "grand piano",
+      "sheet music",
+      "turning page",
+      "hand on keyboard",
       "focused",
-      "music_room",
-      "window_light"
+      "music room",
+      "window light"
     ],
     "promptProse": "Chika sits at a piano in a navy pleated dress and cream cardigan. One hand holds a newly turned sheet-music page in place while the other rests on the keyboard, her expression attentive. Soft daylight crosses the quiet practice room and polished piano lid.",
     "animaCaption": "Her page-turning hand stays on the score while the other rests above the keys.",

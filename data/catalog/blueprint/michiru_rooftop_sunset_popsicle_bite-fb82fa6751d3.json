@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_rooftop_sunset_popsicle_bite",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2318,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "michiru_rooftop_sunset_popsicle_bite",
     "characterId": "hyoudou_michiru",
@@ -27,10 +27,10 @@
       "popsicle",
       "eating",
       "winking",
-      "wind_blown_hair",
-      "beauty_mark",
-      "golden_hour",
-      "cowboy_shot"
+      "wind blown hair",
+      "beauty mark",
+      "golden hour",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Michiru Hyoudou biting partner popsicle playfully on sunset rooftop.",

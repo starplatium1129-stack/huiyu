@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3490,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:37.260Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "touma_kazusa_swimsuit_allure",
     "characterId": "touma_kazusa",
@@ -37,18 +37,29 @@
       "kuudere"
     ],
     "promptTokens": [
-      "black one-shoulder swimsuit",
-      "piano key motif",
+      "sitting",
       "pebble beach",
-      "music sheet",
-      "windy",
-      "overcast dusk",
-      "kuudere"
+      "holding sheet music",
+      "sheet music",
+      "windblown hair",
+      "looking away",
+      "ocean",
+      "outdoors",
+      "overcast",
+      "dusk",
+      "cool lighting",
+      "wide shot",
+      "from side"
     ],
     "negativeTokens": [],
     "promptProse": "Kazusa Touma seated alone upon damp grey pebbles along a desolate northern headland at dusk. She wears a striking asymmetric monochrome one-piece swimsuit in pitch black accented with a diagonal ivory strap evoking piano keys. One hand clutches wind-tousled sheet music against a bent knee while she peers sideways through raven bangs with a guarded, fiercely loyal yet fragile gaze.",
-    "animaCaption": "Kazusa Touma seated alone upon damp grey pebbles along a desolate northern headland at dusk. She wears a striking asymmetric monochrome one-piece swimsuit in pitch black accented with a diagonal ivory strap evoking piano keys.",
-    "nsfwTokens": [],
+    "animaCaption": "Seated alone on damp headland pebbles at overcast dusk, she wears a black-and-white one-shoulder swimsuit with a thin choker. Clutching ruffled sheet music against her bent knee, she casts a guarded glance.",
+    "nsfwTokens": [
+      "one-piece swimsuit",
+      "one-shoulder swimsuit",
+      "black choker",
+      "bare legs"
+    ],
     "nsfwProse": ""
   }
 }

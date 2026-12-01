@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_seawall_watermelon_summer_clouds",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2334,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shiroha_seawall_watermelon_summer_clouds",
     "characterId": "naruse_shiroha",
@@ -23,14 +23,14 @@
     "promptTokens": [
       "seawall",
       "ocean",
-      "blue_sky",
-      "cumulus_clouds",
-      "holding_watermelon",
+      "blue sky",
+      "cumulus clouds",
+      "holding watermelon",
       "eating",
       "sitting",
-      "wind_blown_hair",
-      "slight_blush",
-      "medium_shot",
+      "wind blown hair",
+      "slight blush",
+      "medium shot",
       "sunlight",
       "direct sunlight",
       "water reflection"

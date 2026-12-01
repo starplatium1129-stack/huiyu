@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_laces_before_run",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2016,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shirai_kuroko_daily_laces_before_run",
     "title": "白井黑子 · 出发前再检查一遍",
@@ -14,12 +14,12 @@
       "1girl",
       "solo",
       "sitting",
-      "stadium_steps",
-      "tying_shoelaces",
-      "running_track",
+      "stadium steps",
+      "tying shoelaces",
+      "running track",
       "sportswear",
       "focused",
-      "morning_light"
+      "morning light"
     ],
     "promptProse": "Beside a running track, Kuroko wears a burgundy tracksuit and white trainers. She sits on the lowest stadium step, leaning forward to tie one shoelace securely before warming up. Soft morning light outlines the empty track behind her.",
     "animaCaption": "Both hands tie the lace of the same shoe while its sole stays on the ground.",

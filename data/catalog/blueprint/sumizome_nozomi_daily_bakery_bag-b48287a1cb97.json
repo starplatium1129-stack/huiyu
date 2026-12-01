@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_bakery_bag",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1989,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_bakery_bag",
     "title": "墨染希 · 留给你的那只面包",
@@ -16,8 +16,8 @@
       "standing",
       "bakery",
       "bread",
-      "paper_bag",
-      "offering_food",
+      "paper bag",
+      "offering food",
       "smile",
       "storefront",
       "daylight"

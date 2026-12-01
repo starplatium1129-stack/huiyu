@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 59,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_02",
     "title": "双叶理央 · 图书馆最深处的高深书籍",
@@ -32,18 +32,18 @@
     ],
     "promptProse": "Seated with the stack of physics books beside her, she opens the top volume and follows its argument with a fingertip. Afternoon light falls across the pages at the quiet library table.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "books",
-      "reading",
-      "library",
-      "afternoon",
-      "profile",
-      "medium shot",
       "sitting",
-      "open book",
+      "library table",
+      "stack of books",
+      "open physics book",
+      "reading",
       "finger on page",
-      "afternoon light"
+      "glasses",
+      "focused expression",
+      "bookshelves",
+      "warm afternoon light",
+      "profile",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +54,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her fingertip follows the argument in the top book."
+    "animaCaption": "Seated in a quiet corner of the library beside a tall stack of physics texts, she leans over an open volume and traces a line with one fingertip, her glasses slipping slightly. Soft afternoon light falls across the pages."
   }
 }

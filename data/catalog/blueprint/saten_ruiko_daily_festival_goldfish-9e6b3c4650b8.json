@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_festival_goldfish",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2022,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "saten_ruiko_daily_festival_goldfish",
     "title": "佐天泪子 · 纸网还没破",
@@ -14,13 +14,13 @@
       "1girl",
       "solo",
       "crouching",
-      "summer_festival",
-      "goldfish_scooping",
-      "paper_scoop",
-      "water_basin",
+      "summer festival",
+      "goldfish scooping",
+      "paper scoop",
+      "water basin",
       "smile",
       "yukata",
-      "lantern_light"
+      "lantern light"
     ],
     "promptProse": "Ruiko kneels at a festival goldfish stall in a pale lilac floral yukata and teal obi. She lowers a paper scoop into the shallow water basin and smiles sideways toward the viewer without moving her wrist. The stall lanterns reflect on the water and small goldfish.",
     "animaCaption": "Her paper scoop is partly submerged beside a goldfish, with its delicate surface still intact.",

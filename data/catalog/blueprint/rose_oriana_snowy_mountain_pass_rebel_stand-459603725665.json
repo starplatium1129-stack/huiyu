@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_snowy_mountain_pass_rebel_stand",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2551,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "rose_oriana_snowy_mountain_pass_rebel_stand",
     "characterId": "rose_oriana",
@@ -43,14 +43,14 @@
       "quill",
       "letter",
       "stationery",
-      "holding_pen",
+      "holding pen",
       "blush",
-      "shy_smile",
+      "shy smile",
       "peeking",
-      "looking_at_viewer",
-      "warm_lighting",
+      "looking at viewer",
+      "warm lighting",
       "sunlight",
-      "medium_shot"
+      "medium shot"
     ],
     "animaCaption": "Holding a quill pen over handwritten stationery at a sunlit cafe table, she peeks shyly with an earnest blushing gaze.",
     "recommendedSize": "832x1216",

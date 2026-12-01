@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_christmas_gift_snowdate",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1397,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "围白围巾递出礼物盒，雪光里红瞳亮晶晶，傲娇嘴硬",
     "adult": false,
@@ -27,13 +27,19 @@
     "outfitId": "winter_shuchiin_uniform",
     "promptProse": "Kaguya offers the gift toward the viewer with both hands, her reserved expression softened above the white scarf. Gold decorations and blue snowlight meet on the falling flakes.",
     "promptTokens": [
-      "gift box",
-      "snow",
-      "christmas lights",
       "close-up",
-      "holding gift",
+      "eye level",
+      "three-quarter view",
+      "standing",
+      "holding gift box",
       "both hands",
+      "offering gift",
+      "looking at viewer",
       "blush",
+      "snowfall",
+      "christmas lights",
+      "warm lighting",
+      "winter street",
       "night"
     ],
     "recommendedSize": "1152x1536",
@@ -51,6 +57,6 @@
     ],
     "timeOfDay": "圣诞夜",
     "title": "四宫辉夜 · 圣诞雪夜的礼物",
-    "animaCaption": "Both hands offer the gift above her white scarf."
+    "animaCaption": "Beneath falling snow on a festive Ginza street, she offers a neatly wrapped gift box with both hands above her white scarf, blushing with guarded pride. Golden Christmas lights blend with cool night snowlight."
   }
 }

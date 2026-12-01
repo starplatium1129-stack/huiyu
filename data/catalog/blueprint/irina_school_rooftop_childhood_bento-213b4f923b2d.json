@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_school_rooftop_childhood_bento",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2220,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "irina_school_rooftop_childhood_bento",
     "characterId": "irina_shidou",
@@ -22,13 +22,13 @@
     "promptProse": "Standing on the school rooftop in uniform, Irina Shidou beams happily as she feeds partner omelet rice with a spoon in the sunshine.",
     "promptTokens": [
       "rooftop",
-      "holding_spoon",
-      "omelet_rice",
-      "feeding_viewer",
-      "bright_smile",
+      "holding spoon",
+      "omelet rice",
+      "feeding viewer",
+      "bright smile",
       "twintails",
       "noon",
-      "cowboy_shot",
+      "cowboy shot",
       "sunlight",
       "shadow"
     ],

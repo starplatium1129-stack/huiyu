@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_starry_balcony_night_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1251,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "踮脚凑近对方耳边轻声耳语，薄纱睡裙微拂，爱心尾巴缠绕手腕，神情妩媚深情",
     "camera": "medium two-shot",
@@ -26,13 +26,19 @@
     "promptTokens": [
       "1girl",
       "1boy",
+      "yuuki rito",
+      "standing",
       "whispering",
+      "hands behind back",
+      "demon tail",
       "balcony",
+      "railing",
+      "night",
       "starry sky",
       "warm lighting",
       "cool lighting",
-      "medium two-shot",
-      "yuuki rito"
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -50,7 +56,7 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "group",
-    "animaCaption": "On the left, Momo's pink bob brushes Rito's ear as she whispers. He has short spiky brown hair and wears a dark blue button-up pajama shirt. The tail from Momo's side curls around his wrist against the railing.",
+    "animaCaption": "By the balcony railing, Momo leans close to whisper into Rito's ear as her black tail coils around his dark blue pajama wrist. Warm indoor spill and cool starlight catch his spiky brown hair and her half-lidded smile.",
     "characterTokens": [
       "yuuki rito"
     ]

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_hospital_corridor_encounter",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 815,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "fiona_frost_hospital_corridor_encounter",
     "characterId": "fiona_frost",
@@ -51,7 +51,7 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Loid Forger, a tall blond man with a neat side part, wears a white doctor's coat over charcoal trousers and black lace-up shoes. He walks rightward past Fiona, who walks leftward in a dark clerk's vest and skirt with the files hugged to her chest. Her blunt white bob frames the look she gives over her shoulder in the hospital corridor.",
+    "animaCaption": "Hugging medical files to her chest, Fiona strides leftward in her clerk's vest with a stoic gaze as blond Loid Forger passes rightward in a white doctor's coat. Bright morning window light sweeps the hospital corridor.",
     "characterTokens": [
       "twilight (spy x family)"
     ]

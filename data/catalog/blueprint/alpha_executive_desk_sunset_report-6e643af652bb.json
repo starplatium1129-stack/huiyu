@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_executive_desk_sunset_report",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2508,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "alpha_executive_desk_sunset_report",
     "characterId": "alpha_shadow",
@@ -22,13 +22,13 @@
     "promptProse": "In a grand high-rise corner office bathed in sunset glow, Alpha in a dark business suit holds leather dossiers, her expression calm and sharp.",
     "promptTokens": [
       "office",
-      "panoramic_window",
-      "city_view",
+      "panoramic window",
+      "city view",
       "sunset",
-      "golden_hour",
-      "holding_document",
+      "golden hour",
+      "holding document",
       "suit",
-      "upper_body",
+      "upper body",
       "composed"
     ],
     "negativeTokens": [],

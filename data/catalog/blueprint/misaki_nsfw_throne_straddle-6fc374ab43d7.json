@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_throne_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 408,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "提裙跨坐缓缓沉腰，遥控器抵胸如加冕，星瞳迷离",
     "adult": true,
@@ -28,18 +28,18 @@
     "outfitId": "black_gold_wrap_skirt",
     "promptProse": "Misaki straddles the offscreen viewer in the armchair, one hand gathering her skirt, the other holding the remote against their chest. Warm table-lamp light catches the black-and-gold lace.",
     "promptTokens": [
-      "black lingerie",
-      "gold trim",
-      "skirt lift",
-      "cowgirl position",
-      "remote control",
       "armchair",
-      "from below",
-      "black wrap skirt",
-      "satin",
-      "straddling",
+      "bedroom",
+      "skirt lift",
+      "holding remote control",
+      "gold trim",
+      "satin wrap skirt",
       "smirk",
-      "lamplight",
+      "looking down",
+      "night",
+      "lamp",
+      "warm lighting",
+      "dim lighting",
       "pov",
       "cowboy shot",
       "low angle"
@@ -58,8 +58,15 @@
     ],
     "timeOfDay": "深夜",
     "title": "食蜂操祈 · 女王的主控王座",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "black lingerie",
+      "corset",
+      "cleavage",
+      "straddling",
+      "cowgirl position",
+      "heavy blush"
+    ],
     "compositionIntent": "single",
-    "animaCaption": "One hand gathers her skirt; the other holds the remote against the offscreen viewer's chest."
+    "animaCaption": "Straddling the viewer's lap in the dorm armchair in a black-and-gold lace corset bustier, Misaki gathers her high-slit silk skirt with one hand and presses a remote to their chest as she lowers her hips with a teasing smirk. Warm bedside lamplight glints across her lace lingerie and flushed skin."
   }
 }

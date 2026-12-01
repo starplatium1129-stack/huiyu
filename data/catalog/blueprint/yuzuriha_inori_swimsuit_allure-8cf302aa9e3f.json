@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3215,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yuzuriha_inori_swimsuit_allure",
     "characterId": "yuzuriha_inori",
@@ -37,15 +37,29 @@
       "ethereal_sunset"
     ],
     "promptTokens": [
-      "gradient goldfish monokini",
-      "floating ribbons",
-      "dancing on mirror water",
-      "dreamlike sunset"
+      "dancing",
+      "barefoot",
+      "monokini",
+      "orange swimsuit",
+      "floating ribbon",
+      "shallow water",
+      "water reflection",
+      "wind",
+      "floating hair",
+      "sunset",
+      "golden hour",
+      "soft lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "promptProse": "Inori Yuzuriha dancing barefoot across a glass-smooth tidal sandbar where ocean and sunset sky merge into an ethereal dream of lilac and liquid amber. She is clothed in a diaphanous coral-orange and petal-pink gradient monokini with floating chiffon streamers that flutter like the delicate fins of a goldfish. With her pink gradient pigtails floating in the breeze, her gemstone eyes gaze with breathtaking, melancholic innocence.",
-    "animaCaption": "Inori Yuzuriha dancing barefoot across a glass-smooth tidal sandbar where ocean and sunset sky merge into an ethereal dream of lilac and liquid amber. She is clothed in a diaphanous coral-orange and petal-pink gradient monokini with floating chiffon streamers that flutter like the delicate fins of a goldfish.",
-    "nsfwTokens": [],
+    "animaCaption": "Dancing barefoot over a glass-smooth tidal sandbar in a coral-pink gradient monokini, she sweeps translucent goldfish-fin ribbons through the sea breeze. Rose-gold sunset light merges sky and water reflections around her.",
+    "nsfwTokens": [
+      "bare shoulders",
+      "bare legs",
+      "highleg swimsuit"
+    ],
     "nsfwProse": ""
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_09",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1538,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_09",
     "title": "宝多六花 · 体育仓库后的喘息",
@@ -36,13 +36,21 @@
     ],
     "promptProse": "After relay practice, she drinks from a bottle with one hand, the other at her waist, in the storehouse doorway between daylight and shaded equipment.",
     "promptTokens": [
-      "water bottle",
-      "storehouse",
-      "medium shot",
+      "standing",
       "drinking",
       "holding bottle",
-      "hand on waist",
-      "doorway light"
+      "water bottle",
+      "hand on hip",
+      "sweat",
+      "tired",
+      "storehouse",
+      "doorway",
+      "indoors",
+      "daylight",
+      "dappled shadow",
+      "backlighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +61,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the bottle while the other rests at her waist."
+    "animaCaption": "Catching her breath in the shaded storehouse doorway, she lifts a water bottle to her lips with one hand while propping the other on her hip. Bright outside daylight glints off sweat along her chin."
   }
 }

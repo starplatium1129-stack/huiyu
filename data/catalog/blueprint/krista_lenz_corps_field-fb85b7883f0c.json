@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_corps_field",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 990,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "行军间歇回头微笑",
     "camera": "full body",
@@ -21,12 +21,18 @@
     "promptProse": "Historia pauses during the march and smiles back across the grassland. Wind lifts the loose strands of her low ponytail, while the sunlit grass leads toward the distant horizon.",
     "promptTokens": [
       "low ponytail",
+      "standing",
       "looking back",
-      "grassland",
-      "full body",
-      "smile",
       "wind",
-      "sunlight"
+      "fluttering cape",
+      "grassland",
+      "field",
+      "distant horizon",
+      "outdoors",
+      "gentle smile",
+      "sunlight",
+      "full body",
+      "three-quarter view"
     ],
     "recommendedSize": "1216x832",
     "sceneTags": [
@@ -40,6 +46,6 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 兵团野外",
-    "animaCaption": "She pauses during the march and smiles toward the viewer across the grassland."
+    "animaCaption": "Pausing mid-march across the windswept grassland, Historia turns back with a warm smile as loose strands escape her low ponytail. Bright daylight sweeps over her fluttering green cape and the open meadow."
   }
 }

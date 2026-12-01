@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_terrace_lights",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3005,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "horn_arknights_terrace_lights",
     "characterId": "horn_arknights",
@@ -32,15 +32,17 @@
     "promptTokens": [
       "standing",
       "leaning on railing",
-      "looking at viewer",
-      "gentle smile",
       "stone balustrade",
       "terrace",
+      "looking at viewer",
+      "gentle smile",
       "terrace lanterns",
+      "warm lantern light",
       "warm ambient lighting",
-      "glittering city lights",
+      "city lights",
       "night",
-      "medium close-up"
+      "three-quarter view",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_rooftop_dusk",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 538,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "凭栏远眺城市灯火",
     "camera": "cowboy shot, front three-quarter view",
@@ -21,12 +21,18 @@
     "promptTokens": [
       "rooftop",
       "railing",
-      "dusk",
-      "cowboy shot",
+      "standing",
       "leaning on railing",
+      "cityscape",
+      "wind",
+      "flowing hair",
       "tired expression",
-      "city lights",
-      "wind"
+      "looking afar",
+      "dusk",
+      "orange sky",
+      "evening glow",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -38,6 +44,6 @@
     ],
     "timeOfDay": "黄昏",
     "title": "陈 · 天台暮色",
-    "animaCaption": "Evening wind lifts her cape above the city lights."
+    "animaCaption": "Leaning against the high-rise rooftop railing above sprawling Lungmen, she gazes out across the skyline with steadfast, weary eyes. Warm orange dusk light edges her wind-blown hair and teal tunic."
   }
 }

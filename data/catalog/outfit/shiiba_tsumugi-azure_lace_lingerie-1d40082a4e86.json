@@ -1,10 +1,10 @@
 {
   "kind": "outfit",
   "id": "shiiba_tsumugi/azure_lace_lingerie",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2553,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-12-01T15:50:58.324095600+00:00",
   "data": {
     "characterId": "shiiba_tsumugi",
     "outfit": {
@@ -17,11 +17,12 @@
       "characterId": "shiiba_tsumugi",
       "prose": "A soft pale-apricot double-gauze cotton babydoll short nightgown with dainty puff sleeves and a gently gathered pastel neckline.",
       "tokens": [
-        "pale apricot double-gauze babydoll nightgown",
-        "delicate puff sleeves",
-        "tiny gathered neckline",
-        "soft pastel tone",
-        "sweet tomboy-turned-girlish sleepwear"
+        "pale apricot babydoll nightgown",
+        "double-gauze cotton",
+        "sheer nightgown",
+        "puff sleeves",
+        "gathered neckline",
+        "short nightgown"
       ]
     }
   }

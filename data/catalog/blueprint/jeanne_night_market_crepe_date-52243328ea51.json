@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_night_market_crepe_date",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 236,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "jeanne_night_market_crepe_date",
     "title": "圣女贞德 · 夜市可丽饼的约会",
@@ -31,16 +31,21 @@
     ],
     "promptProse": "Still holding the crepe in both hands, she widens her eyes after the first bite, unaware of the cream at her mouth beneath the warm market lanterns.",
     "promptTokens": [
-      "crepe",
-      "strawberry",
-      "cream on face",
-      "night market",
-      "lantern",
       "close-up",
+      "eye level",
+      "three-quarter view",
+      "standing",
       "holding crepe",
       "both hands",
-      "surprised",
-      "warm lighting"
+      "strawberry crepe",
+      "cream on face",
+      "wide eyes",
+      "surprised smile",
+      "night market",
+      "food stall",
+      "paper lanterns",
+      "warm lighting",
+      "night"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +59,6 @@
       "date",
       "girlfriend"
     ],
-    "animaCaption": "She widens her eyes after a bite, unaware of the cream beside her mouth."
+    "animaCaption": "Cradling a strawberry crepe in both hands at a night-market stall, she widens her eyes in delight after a bite, unaware of cream by her lip. Warm red lanterns shine across her smiling face."
   }
 }

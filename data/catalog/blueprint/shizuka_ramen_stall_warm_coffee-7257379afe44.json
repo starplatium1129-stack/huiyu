@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_ramen_stall_warm_coffee",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2244,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shizuka_ramen_stall_warm_coffee",
     "characterId": "shizuka_hiratsuka",
@@ -23,14 +23,14 @@
     "promptTokens": [
       "street",
       "night",
-      "sports_car",
-      "leaning_on_car",
-      "canned_drink",
+      "sports car",
+      "leaning on car",
+      "canned drink",
       "lantern",
       "smirk",
-      "warm_smile",
-      "night_lighting",
-      "cowboy_shot"
+      "warm smile",
+      "night lighting",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Shizuka Hiratsuka leaning on sports car with warm coffee at night.",

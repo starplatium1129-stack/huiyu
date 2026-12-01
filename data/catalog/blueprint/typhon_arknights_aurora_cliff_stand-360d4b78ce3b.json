@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_aurora_cliff_stand",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 699,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "typhon_arknights_aurora_cliff_stand",
     "characterId": "typhon_arknights",
@@ -33,18 +33,21 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "railing",
-      "pointing",
-      "cocoa",
-      "rooftop",
-      "blue hour",
-      "cowboy shot",
+      "leaning on railing",
       "pointing up",
       "looking back",
-      "smile",
+      "bright smile",
       "two cups",
+      "hot cocoa",
+      "rooftop",
+      "railing",
+      "outdoors",
+      "blue hour",
+      "twilight",
       "city lights",
-      "slightly low angle",
+      "warm lighting",
+      "cowboy shot",
+      "low angle",
       "three-quarter view"
     ],
     "promptProse": "Captured from a breezy slightly low three-quarter perspective along the rooftop railing at blue hour, Typhon raises one finger toward the first emerging star and turns back to make sure the viewer sees it, two warm cups of cocoa waiting on the rail.",
@@ -53,6 +56,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Shot from a poetic slightly low three-quarter angle along the twilight rooftop rail with two cocoa cups resting together beside her, Typhon points up toward the first evening star and looks back with a bright smile. Warm city windows twinkle below the deepening blue-hour sky."
+    "animaCaption": "By the rooftop railing beside two warm cocoa cups, she points up toward the first star and glances back with a bright, relaxed smile. Deepening twilight sky frames her above warm city window lights."
   }
 }

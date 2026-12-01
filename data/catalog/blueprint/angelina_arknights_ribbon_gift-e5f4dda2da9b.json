@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_ribbon_gift",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3084,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-06T14:56:43.028Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "angelina_arknights_ribbon_gift",
     "characterId": "angelina_arknights",
@@ -28,18 +28,23 @@
       "medium close-up"
     ],
     "promptProse": "Sitting at an oak desk under the warm pool of a reading lamp, Angelina deftly ties a clean satin bow onto a neatly wrapped kraft gift box. Spools of colorful ribbon, craft scissors, and a hand-lettered greeting card lie arranged across the workspace.",
-    "animaCaption": "Pulling the ribbon loops into a crisp, symmetrical bow, she tucks a handwritten note beneath the satin knot with proud satisfaction.",
+    "animaCaption": "Pulling the satin ribbon loops into a neat bow on the kraft-wrapped gift box, she tucks a small handwritten card beneath the knot. Warm desk lamplight glows over her proud smile and craft tools.",
     "promptTokens": [
-      "sitting at desk",
-      "tying ribbon bow",
+      "sitting",
+      "at desk",
+      "tying ribbon",
       "gift box",
-      "kraft paper wrapping",
-      "satin ribbon roll",
+      "kraft paper",
+      "satin ribbon",
       "craft scissors",
       "gift tag",
-      "warm desk lamp",
+      "smile",
+      "looking down",
+      "desk lamp",
+      "warm lighting",
       "cozy room",
-      "medium close-up"
+      "medium close-up",
+      "high angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

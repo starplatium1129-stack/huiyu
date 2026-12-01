@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_astronomy_deck",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 551,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "仰头望着漫天星斗",
     "camera": "wide shot",
@@ -25,16 +25,18 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "observing telescope",
+      "holding hands",
+      "looking up",
+      "gentle smile",
+      "astronomy deck",
+      "glass railing",
       "starry sky",
       "milky way",
-      "astronomy deck",
-      "control screen glow",
+      "telescope",
       "soft instrument light",
-      "warm jacket",
-      "gentle smile",
+      "starlight",
       "rim light",
-      "celestial lighting"
+      "wide shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -46,6 +48,6 @@
     ],
     "timeOfDay": "夜晚",
     "title": "艾雅法拉 · 观星甲板",
-    "animaCaption": "A human man with close-cut black hair, round ears and a slate-blue flight jacket stands at the left of the observation deck railing. Eyjafjalla stands at his right in her green capelet, her curled sheep horns traced by the control lights. They hold hands and watch the Milky Way above the glass deck."
+    "animaCaption": "At the glass deck railing, a black-haired man in a flight jacket stands left of Eyjafjalla in her green capelet as instrument light traces her sheep horns. Holding hands, they gaze up at the Milky Way together."
   }
 }

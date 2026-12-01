@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_garden_linen_greenhouse_tea",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2650,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "togakushi_touko_garden_linen_greenhouse_tea",
     "characterId": "togakushi_touko",
@@ -23,10 +23,10 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
-      "brown_eyes",
-      "linen_dress",
-      "bare_arms",
+      "long hair",
+      "brown eyes",
+      "linen dress",
+      "bare arms",
       "collarbone",
       "sitting",
       "armchair",
@@ -35,9 +35,9 @@
       "teacup",
       "sunbeam",
       "afternoon",
-      "gentle_smile",
-      "looking_at_viewer",
-      "cowboy_shot"
+      "gentle smile",
+      "looking at viewer",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Touko enjoying afternoon tea in a sunlit botanical greenhouse, smiling gently in a linen dress.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_living_room_drunk_pout",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2227,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:54:20.655983600+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "rossweisse_living_room_drunk_pout",
     "characterId": "rossweisse",
@@ -21,15 +21,15 @@
     "mood": "温存与反差",
     "promptProse": "Kneeling on carpet with flushed cheeks, slightly drunk Rossweisse tugs partner tie with a sake cup in hand, whining for marriage with a desperate cute pout.",
     "promptTokens": [
-      "living_room",
+      "living room",
       "kneeling",
       "blushing",
-      "sake_cup",
+      "sake cup",
       "drunk",
-      "pulling_clothes",
+      "pulling clothes",
       "pouting",
-      "amber_lighting",
-      "cowboy_shot"
+      "amber lighting",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Rossweisse slightly drunk and pouting adorably on carpet holding a sake cup.",

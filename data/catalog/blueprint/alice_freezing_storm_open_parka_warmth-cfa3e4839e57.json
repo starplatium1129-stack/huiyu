@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_freezing_storm_open_parka_warmth",
-  "revision": 4,
+  "revision": 6,
   "sortOrder": 1808,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "alice_freezing_storm_open_parka_warmth",
     "title": "爱丽丝 · 冰封雪洞中的羽绒服拥抱取暖",
@@ -39,32 +39,25 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "ice_cave",
-      "glowing_campfire",
-      "crackling_fire",
-      "open_down_parka",
-      "hugging_viewer",
-      "embracing",
-      "cheek_to_cheek",
-      "gentle_blush",
-      "warm_expression",
-      "frost_crystals",
-      "cozy_glow",
-      "cinematic_lighting",
-      "hugging",
-      "blush",
+      "ice cave",
       "campfire",
-      "firelight",
-      "ice",
+      "crackling fire",
+      "open parka",
+      "hugging viewer",
+      "cheek to cheek",
+      "blush",
+      "warm smile",
+      "frost crystals",
       "snowstorm",
-      "close up"
+      "firelight",
+      "rim light",
+      "medium close-up",
+      "eye level"
     ],
     "promptProse": "Inside a crystalline ice cavern sheltered from a raging blizzard around a small crackling campfire, Alice wraps an open puffy pink down parka around the shivering Commander, pulling him into her soft embrace. Her thermal bodysuit radiates gentle heat as she nuzzles close with flushed cheeks and tender blue eyes.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She wraps her open parka around the viewer, their cheeks touching beside the campfire."
+    "animaCaption": "Opening her puffy pink parka beside the crackling campfire, she pulls the viewer close until their cheeks touch in a warm embrace. Amber firelight flickers against the frosted blue ice cavern walls."
   }
 }

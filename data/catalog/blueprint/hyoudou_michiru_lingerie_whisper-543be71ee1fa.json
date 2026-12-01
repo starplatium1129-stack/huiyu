@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hyoudou_michiru_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3477,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hyoudou_michiru_lingerie_whisper",
     "characterId": "hyoudou_michiru",
@@ -37,20 +37,25 @@
       "rocker_cousin"
     ],
     "promptTokens": [
+      "cowboy shot",
+      "low angle",
+      "from below",
       "distressed black tank top",
-      "denim shorts",
-      "playing electric guitar on bed",
+      "frayed denim shorts",
+      "bare legs",
       "barefoot",
-      "wild laugh",
-      "energetic",
+      "on bed",
+      "foot on headboard",
+      "holding electric guitar",
+      "playing guitar",
+      "laughing",
+      "bedroom",
       "ceiling light",
-      "screen glow",
-      "dim lighting",
       "warm lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Michiru Hyoudou turning her cousin's guest bedroom into an impromptu midnight rock stage. Dressed in a raw-edged distressed black racerback tank and frayed denim sleep shorts that showcase her sun-kissed legs, she perches one bare foot boldly atop the bedboard. Blasting heavy riffs from an electric guitar, she laughs with untamed, electrifying childhood-friend insolence. Overhead bedroom light mingles with tiny red and blue power LEDs from the guitar amplifier on the floor, charging the spontaneous jam session with raw energy.",
-    "animaCaption": "Michiru Hyoudou turning her cousin's guest bedroom into an impromptu midnight rock stage. Dressed in a raw-edged distressed black racerback tank and frayed denim sleep shorts that showcase her sun-kissed legs, she perches one bare foot boldly atop the bedboard. Overhead bedroom light mingles with tiny red and blue power LEDs from the guitar amplifier on the floor, charging the spontaneous jam session with raw energy.",
+    "animaCaption": "With one bare foot braced on the headboard, she strums her electric guitar on the bed in a distressed black tank top and frayed denim shorts, laughing boldly. Overhead light and dim amp LEDs charge the midnight room.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

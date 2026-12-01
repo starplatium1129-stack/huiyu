@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3216,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yukinoshita_yukino_swimsuit_allure",
     "characterId": "yukinoshita_yukino",
@@ -37,19 +37,30 @@
       "aloof_beauty"
     ],
     "promptTokens": [
-      "navy high neck swimsuit",
-      "white piping",
-      "sitting on lounger",
-      "reading book",
-      "cool beauty",
+      "sitting",
+      "one-piece swimsuit",
+      "blue swimsuit",
+      "high-neck",
+      "beach chair",
+      "canopy",
+      "holding book",
+      "hand in hair",
+      "slight blush",
+      "looking at viewer",
       "morning",
       "sunlight",
-      "soft lighting"
+      "soft lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "promptProse": "Yukino Yukinoshita sitting with impeccable aristocratic posture beneath a pristine white canvas canopy at a quiet corner of the coastline. She wears a minimalist, dignified deep navy-blue high-neck one-piece swimsuit defined by sharp white piping and hydrodynamic contours. Lightly holding a paperback book across her knees while taming a windblown black lock, she gazes coolly over the page with subtle, guarded tenderness. Gentle diffused sunlight filtering through the white beach parasol casts a pristine, soft luminescence over her aristocratic silhouette and cool composure.",
-    "animaCaption": "Yukino Yukinoshita sitting with impeccable aristocratic posture beneath a pristine white canvas canopy at a quiet corner of the coastline. She wears a minimalist, dignified deep navy-blue high-neck one-piece swimsuit defined by sharp white piping and hydrodynamic contours. Gentle diffused sunlight filtering through the white beach parasol casts a pristine, soft luminescence over her aristocratic silhouette and cool composure.",
-    "nsfwTokens": [],
+    "animaCaption": "Poised on a beach lounger under a white canopy in a navy white-piped high-neck swimsuit, she rests a book on her knees and tucks back a stray lock. Soft morning light touches her cool gaze and faintly flushed ears.",
+    "nsfwTokens": [
+      "highleg swimsuit",
+      "bare legs",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

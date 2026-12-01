@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_beach_splash_bikini",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1961,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_yotsuba_beach_splash_bikini",
     "title": "中野四叶 · 碧海晴空的踏浪水仗",
@@ -22,14 +22,14 @@
     "promptTokens": [
       "beach",
       "ocean",
-      "shallow_water",
-      "splashing_water",
-      "water_droplets",
+      "shallow water",
+      "splashing water",
+      "water droplets",
       "laughing",
       "playful",
-      "bright_sunlight",
-      "lens_flare",
-      "full_body"
+      "bright sunlight",
+      "lens flare",
+      "full body"
     ],
     "negativeTokens": [],
     "animaCaption": "Playfully splashing clear seawater in the bright midday sun, she laughs with untamed summer joy.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_festival_yukata_cotton_candy",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 1236,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "一手拿巨型棉花糖、另一手牵同伴沿祭典街前行，爱心尾巴欢快摇摆",
     "camera": "medium shot, eye-level, joyful festive atmosphere",
@@ -24,16 +24,18 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Lala",
+      "yuuki rito",
+      "walking",
       "holding hands",
+      "holding cotton candy",
       "cotton candy",
       "festival",
       "red lanterns",
-      "walking",
+      "happy smile",
       "night",
       "warm lighting",
       "medium shot",
-      "yuuki rito"
+      "eye level"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -53,6 +55,6 @@
       "Rito Yuuki",
       "yuuki rito"
     ],
-    "animaCaption": "Lala walks with her long pink hair and heart-tipped tail trailing, holding the cotton candy in her right hand. Her left hand clasps Rito's. He has short spiky brown hair and a dark indigo festival jacket."
+    "animaCaption": "Strolling down the bustling festival street with her heart-tipped tail swaying, Lala lifts a huge cloud of cotton candy in her right hand while her left clasps spiky-haired Rito's hand. Rows of warm red lanterns light their cheerful faces against the night stalls."
   }
 }

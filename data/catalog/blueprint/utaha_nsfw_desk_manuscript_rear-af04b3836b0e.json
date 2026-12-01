@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_desk_manuscript_rear",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1437,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "utaha_nsfw_desk_manuscript_rear",
     "title": "霞之丘诗羽 · 稿纸桌上的截稿日",
@@ -30,16 +30,18 @@
     "promptProse": "Utaha braces both hands on the manuscript-covered desk and looks back over her shoulder with her skirt raised beneath the desk lamp.",
     "nsfwProse": "",
     "promptTokens": [
-      "skirt",
-      "torn black pantyhose",
       "bent over",
+      "hands on desk",
+      "arched back",
+      "looking back",
       "manuscript",
       "desk",
-      "looking back",
-      "lamplight",
-      "hands on desk",
-      "skirt lift",
-      "pov"
+      "indoors",
+      "night",
+      "desk lamp",
+      "warm lighting",
+      "pov",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -53,8 +55,12 @@
       "h_cg"
     ],
     "nsfwTokens": [
-      "crotchless panties"
+      "skirt lift",
+      "torn black pantyhose",
+      "crotchless panties",
+      "ass",
+      "blush"
     ],
-    "animaCaption": "Both hands brace on the manuscript-covered desk as she looks back beneath the lamp."
+    "animaCaption": "Bracing both hands on scattered manuscripts with her back arched, she hikes her skirt over torn black pantyhose and crotchless panties. Warm night lamplight catches her flushed, teasing glance back."
   }
 }

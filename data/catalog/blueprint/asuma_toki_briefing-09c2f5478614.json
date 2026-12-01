@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_briefing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 866,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "站在全息投影前听简报",
     "adult": false,
@@ -28,12 +28,18 @@
     "outfitId": "candc_maid",
     "promptProse": "She salutes the viewer before the mission projection, control equipment receding behind her. Cool holographic light reaches her headset and the armor seams.",
     "promptTokens": [
-      "base interior",
-      "salute",
-      "hologram",
-      "medium shot",
       "standing",
+      "salute",
+      "looking at viewer",
+      "calm expression",
+      "headset",
+      "hologram",
+      "tactical display",
+      "sci-fi interior",
+      "command room",
       "cool lighting",
+      "rim light",
+      "medium shot",
       "low angle"
     ],
     "recommendedSize": "1152x1536",
@@ -47,6 +53,6 @@
     ],
     "timeOfDay": "白天",
     "title": "飞鸟马时 · C&C任务简报",
-    "animaCaption": "She salutes the viewer before the mission projection."
+    "animaCaption": "Before a holographic mission display inside the C&C command room, she stands tall and delivers a crisp, composed salute. Cool blue projection light traces her headset and armor seams against the dark consoles."
   }
 }

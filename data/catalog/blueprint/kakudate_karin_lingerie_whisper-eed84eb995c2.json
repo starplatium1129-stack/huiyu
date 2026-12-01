@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3433,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kakudate_karin_lingerie_whisper",
     "characterId": "kakudate_karin",
@@ -37,21 +37,26 @@
       "c&c_karin"
     ],
     "promptTokens": [
+      "medium shot",
+      "high angle",
+      "from above",
       "dark skin",
       "halo",
-      "chocolate satin slip",
-      "lying on bed",
-      "legs in air",
-      "sniper manual",
-      "golden eyes",
-      "ponytail",
-      "spotlight",
-      "warm lighting",
-      "dim lighting"
+      "brown satin slip",
+      "high side slits",
+      "bare legs",
+      "barefoot",
+      "lying on stomach",
+      "legs raised",
+      "reading manual",
+      "looking at viewer",
+      "bed",
+      "bedside spotlight",
+      "warm dim lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Karin Kakudate studying precision ballistics late at night within her Millennium dorm room. Draped in an alluring dark-chocolate satin slip dress with high side slits that complement her rich dark skin, she lies prone across the charcoal mattress with legs crossed in the air. Glancing up from her sniper manual with golden eyes, her formidable presence melts into quiet, focused companionship. A focused bedside spotlight casts warm amber radiance across the duvet, creating alluring golden specular highlights along her velvety dark skin.",
-    "animaCaption": "Karin Kakudate studying precision ballistics late at night within her Millennium dorm room. Draped in an alluring dark-chocolate satin slip dress with high side slits that complement her rich dark skin, she lies prone across the charcoal mattress with legs crossed in the air. A focused bedside spotlight casts warm amber radiance across the duvet, creating alluring golden specular highlights along her velvety dark skin.",
+    "animaCaption": "Lying barefoot on her stomach in a high-slit chocolate satin slip, she rests over a sniper manual with legs crossed in the air and glances up calmly. Warm bedside spotlight glides over her dark skin.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tomotake_yoshino_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3295,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tomotake_yoshino_swimsuit_allure",
     "characterId": "tomotake_yoshino",
@@ -37,17 +37,29 @@
       "tranquil"
     ],
     "promptTokens": [
-      "wisteria purple bikini",
-      "torii gate in sea",
-      "mirror water reflection",
-      "dawn clouds",
-      "blushing",
-      "pure"
+      "standing",
+      "wading",
+      "barefoot",
+      "hands together",
+      "blush",
+      "looking at viewer",
+      "torii",
+      "water reflection",
+      "outdoors",
+      "dawn",
+      "soft light",
+      "cowboy shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "promptProse": "Yoshino Tomotake wading barefoot within the mirror-calm shallows under a majestic vermilion torii gate standing in the sea at dawn. She wears an exquisite pale wisteria-purple wrap bikini adorned with floating floral motifs and tied with clean white silk sashes. With her glossy black hair held by a priestess ornament, she clasps her hands demurely over her chest with a saintly yet tenderly blushing expression.",
-    "animaCaption": "Yoshino Tomotake wading barefoot within the mirror-calm shallows under a majestic vermilion torii gate standing in the sea at dawn. She wears an exquisite pale wisteria-purple wrap bikini adorned with floating floral motifs and tied with clean white silk sashes.",
-    "nsfwTokens": [],
+    "animaCaption": "Wading barefoot in mirror-calm shallows beneath a sea torii at dawn, she clasps her hands shyly in a wisteria-print wrap bikini with white silk cords. Soft pink dawn light reflects across the water.",
+    "nsfwTokens": [
+      "purple bikini",
+      "wrap bikini",
+      "bare shoulders",
+      "thighs"
+    ],
     "nsfwProse": ""
   }
 }

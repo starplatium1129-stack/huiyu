@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_aldikia_uniform_throne_command",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2744,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "la_folia_rihavein_aldikia_uniform_throne_command",
     "characterId": "la_folia_rihavein",
@@ -23,19 +23,19 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
-      "military_uniform",
-      "white_uniform",
+      "long hair",
+      "military uniform",
+      "white uniform",
       "epaulets",
       "sword",
       "rapier",
       "throne",
       "palace",
-      "stained_glass",
+      "stained glass",
       "sunbeam",
       "smirk",
-      "looking_at_viewer",
-      "full_body"
+      "looking at viewer",
+      "full body"
     ],
     "negativeTokens": [],
     "animaCaption": "La Folia sitting on a gilded throne in her white royal uniform holding a rapier.",

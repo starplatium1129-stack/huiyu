@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_convenience_store_night_shift_end_sigh",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2606,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nanami_convenience_store_night_shift_end_sigh",
     "title": "青山七海 · 便利店深夜换班的揉肩微笑",
@@ -19,15 +19,15 @@
     "mood": "坚强温柔",
     "promptProse": "Nanami rests a hand on her tired shoulder outside the glowing convenience store after a long shift, smiling softly as she recognizes the approaching viewer.",
     "promptTokens": [
-      "convenience_store",
-      "illuminated_windows",
-      "holding_bag",
-      "massaging_shoulder",
-      "relieved_smile",
-      "tired_smile",
-      "bright_store_lighting",
-      "night_city",
-      "cowboy_shot"
+      "convenience store",
+      "illuminated windows",
+      "holding bag",
+      "massaging shoulder",
+      "relieved smile",
+      "tired smile",
+      "bright store lighting",
+      "night city",
+      "cowboy shot"
     ],
     "animaCaption": "Storefront fluorescent light spills across the night sidewalk, highlighting her hardworking smile.",
     "characterId": "aoyama_nanami",

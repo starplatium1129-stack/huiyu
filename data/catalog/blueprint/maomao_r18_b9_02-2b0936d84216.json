@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_02",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 1716,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "maomao_r18_b9_02",
     "title": "猫猫 · 后宫药草温泉水雾中的水光湿身独奏",
@@ -32,21 +32,20 @@
     ],
     "promptProse": "Maomao touches herself beneath the herbal bathwater, tasting residue on her lips as the soaked linen clings to her.",
     "promptTokens": [
-      "white linen undergarment",
-      "wet clothes",
-      "see-through",
-      "masturbation",
-      "hand between legs",
-      "herbs",
+      "reclining",
       "hot spring",
-      "steam",
-      "crossed collar",
-      "hand underwater",
       "herbal bath",
-      "wet linen",
-      "tasting lips",
-      "water_reflection",
-      "soft_lighting"
+      "steam",
+      "herbs",
+      "white linen undergarment",
+      "crossed collar",
+      "wet clothes",
+      "licking lips",
+      "dazed expression",
+      "night",
+      "dim lighting",
+      "water reflection",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,7 +53,13 @@
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "see-through",
+      "nipples",
+      "masturbation",
+      "hand between legs",
+      "heavy blush"
+    ],
     "nsfwProse": "",
     "outfitId": "white_linen_undergarment",
     "coverageTags": [
@@ -62,6 +67,6 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Her hand stays beneath the herbal bathwater."
+    "animaCaption": "Soaking in the steaming palace herbal bath with her wet white linen undergarment clinging transparently to her nipples, Maomao fingers herself beneath the dark water while licking bitter drops from her lips in a flushed daze. Dim nightlight ripples softly off the fragrant surface."
   }
 }

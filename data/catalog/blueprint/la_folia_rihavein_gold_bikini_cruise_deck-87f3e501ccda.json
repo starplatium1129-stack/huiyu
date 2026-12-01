@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_gold_bikini_cruise_deck",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2743,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "la_folia_rihavein_gold_bikini_cruise_deck",
     "characterId": "la_folia_rihavein",
@@ -23,10 +23,10 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
+      "long hair",
       "bikini",
-      "gold_bikini",
-      "bare_shoulders",
+      "gold bikini",
+      "bare shoulders",
       "collarbone",
       "cleavage",
       "deck",
@@ -34,9 +34,9 @@
       "ocean",
       "sunlight",
       "wind",
-      "aristocratic_smile",
-      "looking_at_viewer",
-      "full_body"
+      "aristocratic smile",
+      "looking at viewer",
+      "full body"
     ],
     "negativeTokens": [],
     "animaCaption": "La Folia standing on a cruise ship deck in a gold bikini, smiling with silver hair in the wind.",

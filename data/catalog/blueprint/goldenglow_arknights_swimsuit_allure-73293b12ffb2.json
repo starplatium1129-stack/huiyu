@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3169,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "goldenglow_arknights_swimsuit_allure",
     "characterId": "goldenglow_arknights",
@@ -37,25 +37,32 @@
       "gentle_morning"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cat ears",
-      "green eyes",
-      "apricot bikini",
-      "white cardigan",
-      "combing hair",
-      "tiny golden static sparks",
-      "soft blush",
+      "sitting",
+      "beach lounge chair",
       "beach umbrella shade",
-      "drinking juice with straw",
-      "tender shy smile",
-      "depth of field",
-      "cinematic lighting"
+      "combing hair",
+      "wooden comb",
+      "iced juice with straw",
+      "tiny golden static sparks",
+      "cat ears",
+      "soft blush",
+      "shy gaze",
+      "looking at viewer",
+      "soft morning light",
+      "diffused shade lighting",
+      "three-quarter view",
+      "eye level"
     ],
     "negativeTokens": [],
     "promptProse": "Goldenglow sits timidly under a beach umbrella in her ruffled apricot bikini, carefully combing her fluffy pink hair as tiny golden static sparks crackle innocently around her cat ears.",
-    "animaCaption": "Gentle morning breeze and salty air bring out soft static sparks in her fluffy pink hair as she shyly looks up.",
-    "nsfwTokens": [],
+    "animaCaption": "Under a beach umbrella in a ruffled apricot bikini and open white cardigan, she combs her fluffy pink hair as tiny golden sparks crackle near her cat ears. Diffused morning light warms her shy blush as she looks up.",
+    "nsfwTokens": [
+      "apricot halter bikini",
+      "ruffled bikini",
+      "open white cardigan",
+      "cleavage",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

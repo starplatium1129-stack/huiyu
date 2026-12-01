@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_convenience_snack",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1766,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "si_arknights_convenience_snack",
     "characterId": "si_arknights",
@@ -32,21 +32,25 @@
       "winter"
     ],
     "promptTokens": [
-      "medium close-up",
+      "1girl",
+      "solo",
       "convenience store",
       "holding paper cup",
-      "eating oden",
+      "both hands",
+      "eating",
+      "oden",
       "steaming food",
       "blush",
-      "satisfaction",
+      "happy expression",
       "window reflection",
-      "neon lights",
       "night",
-      "city lights"
+      "warm shop light",
+      "upper body",
+      "eye level"
     ],
     "negativeTokens": [],
     "promptProse": "Clutching a steaming paper cup of warm oden outside the brightly lit shop window, Si takes a small bite with flushed cheeks, her blue eyes curved in blissful contentment.",
-    "animaCaption": "She holds the steaming paper cup close with both hands, taking a warm bite with rosy cheeks.",
+    "animaCaption": "Cradling a steaming paper cup of oden in both hands outside the convenience store window, she takes a warm bite with rosy cheeks and content, squinting eyes. Bright shop light spills onto the chilly night sidewalk.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

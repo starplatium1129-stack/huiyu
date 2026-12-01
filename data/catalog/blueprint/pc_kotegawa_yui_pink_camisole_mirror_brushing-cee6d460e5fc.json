@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kotegawa_yui_pink_camisole_mirror_brushing",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19045,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "pc_kotegawa_yui_pink_camisole_mirror_brushing",
     "characterId": "kotegawa_yui",
@@ -33,23 +33,29 @@
       "night"
     ],
     "promptTokens": [
-      "cozy bedroom",
-      "low wooden vanity",
+      "sitting",
+      "bedroom",
+      "vanity",
+      "mirror",
       "holding hairbrush",
-      "sitting on cushion",
+      "cushion",
       "looking back",
-      "soft blush",
-      "warm bedside lamp",
+      "blush",
+      "indoors",
       "night",
-      "medium close-up",
-      "indoors"
+      "lamplight",
+      "warm lighting",
+      "upper body",
+      "over-the-shoulder"
     ],
     "promptProse": "Seated on a floor cushion before her low wooden mirror after a bath, Yui pauses mid-stroke with her wooden hairbrush as she glances back toward the door. Soft amber lamplight shines across her pale-pink sheer silk camisole and smooth dark hair, catching a shy flush across her cheeks.",
-    "animaCaption": "Pausing with her hairbrush before the low vanity mirror, she turns back with a shy blush in the warm lamplight.",
+    "animaCaption": "Paused mid-stroke with a wooden hairbrush before her low vanity mirror, she turns back with a shy blush after her bath. Warm bedside lamplight illuminates her sheer pink silk camisole, lace trim, and bare shoulders.",
     "negativeTokens": [],
     "nsfwTokens": [
-      "sheer pink camisole",
-      "white lace trim",
+      "pink camisole",
+      "sheer fabric",
+      "lace trim",
+      "thin straps",
       "bare shoulders"
     ],
     "nsfwProse": "Slender shoulder straps and white lace neckline trim trace her collarbone over the translucent pale-pink silk.",

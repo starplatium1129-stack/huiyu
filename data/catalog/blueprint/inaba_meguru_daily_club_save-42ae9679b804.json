@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_club_save",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1979,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "inaba_meguru_daily_club_save",
     "title": "因幡巡 · 存档点旁的攻略本",
@@ -14,14 +14,14 @@
       "1girl",
       "solo",
       "sitting",
-      "handheld_game_console",
-      "open_book",
+      "handheld game console",
+      "open book",
       "pointing",
       "classroom",
       "desk",
-      "window_light",
+      "window light",
       "curious",
-      "looking_at_viewer"
+      "looking at viewer"
     ],
     "promptProse": "Meguru sits by the clubroom window in her pink cardigan and yellow scarf. A handheld console rests on her lap as she points to a route in an open guidebook on the desk, looking toward the viewer for an opinion. Late afternoon window light falls across the pages.",
     "animaCaption": "Her console rests on her lap while one finger stays on the guidebook route.",

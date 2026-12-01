@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_balcony_soil",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1985,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "togakushi_touko_daily_balcony_soil",
     "title": "户隐憧子 · 换个大一点的花盆",
@@ -16,12 +16,12 @@
       "kneeling",
       "balcony",
       "gardening",
-      "flower_pot",
+      "flower pot",
       "seedling",
       "trowel",
-      "rolled_up_sleeves",
+      "rolled up sleeves",
       "focused",
-      "morning_light"
+      "morning light"
     ],
     "promptProse": "On a balcony covered with old newspaper, Touko kneels in a cream linen overshirt and green wide-leg trousers. She steadies a newly potted seedling with one hand and brings loose soil toward its base with a small trowel. Morning light falls over the clay pots.",
     "animaCaption": "The trowel touches the soil beside the stem while her other hand steadies the pot.",

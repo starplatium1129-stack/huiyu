@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_talos_wasteland",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 713,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "按住耳侧通讯发饰遥望风沙",
     "camera": "wide shot",
@@ -19,14 +19,20 @@
     "outfitId": "wasteland_explorer",
     "promptProse": "Perlica holds back her windblown hair at the cliff edge, watching the distant infrastructure hub through amber dust.",
     "promptTokens": [
-      "holding hair",
-      "cliff",
+      "standing",
+      "cliff edge",
       "wasteland",
+      "distant industrial facility",
+      "holding hair",
       "wind",
       "dust",
       "looking away",
-      "sunlight",
-      "warm_lighting"
+      "outdoors",
+      "dusk",
+      "sunset light",
+      "warm lighting",
+      "wide shot",
+      "from side"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +46,6 @@
     "title": "佩丽卡 · 塔罗斯荒原",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She watches the distant hub through the amber dust."
+    "animaCaption": "High on a windswept cliff edge in the Talos-II wastes, she presses a hand against her whipping hair while scanning a massive industrial hub in the distance. Dusty amber dusk light cuts across the haze."
   }
 }

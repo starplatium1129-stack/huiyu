@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_radio_assembly",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2001,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "chen_qianyu_daily_radio_assembly",
     "title": "陈千语 · 还差最后一颗螺丝",
@@ -20,7 +20,7 @@
       "repairing",
       "focused",
       "smile",
-      "desk_lamp",
+      "desk lamp",
       "tools"
     ],
     "promptProse": "Chen Qianyu sits at a hobby workbench in sand-colored overalls and a brick-red T-shirt. She holds a radio back panel steady while tightening its final screw with a small screwdriver, smiling at the restored sound. A desk lamp lights the rubber work mat and scattered screws.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_simulator",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 200,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "negativeTokens": [
       "injured bodies"
@@ -44,7 +44,7 @@
       "shielding",
       "teammate",
       "sunlight",
-      "soft_lighting"
+      "soft lighting"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "sfw_shield_training_armor",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_used_guidebook",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1981,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "inaba_meguru_daily_used_guidebook",
     "title": "因幡巡 · 旧书架上的隐藏关卡",
@@ -16,11 +16,11 @@
       "standing",
       "bookstore",
       "bookshelf",
-      "holding_book",
+      "holding book",
       "reading",
-      "gentle_smile",
-      "wooden_floor",
-      "warm_lighting"
+      "gentle smile",
+      "wooden floor",
+      "warm lighting"
     ],
     "promptProse": "In a quiet used bookstore, Meguru wears an oatmeal knit pullover and teal corduroy pinafore. She supports the worn spine of a game guide with both hands while reading a familiar chapter, smiling to herself. Warm ceiling lights illuminate the narrow wooden shelves.",
     "animaCaption": "Both hands support the old book without pulling its loose cover apart.",

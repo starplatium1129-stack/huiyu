@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_kitchen_homemade_bento_tasting",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2256,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ayase_kitchen_homemade_bento_tasting",
     "characterId": "ayase_aragaki",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "kitchen",
       "cooking",
-      "holding_chopsticks",
+      "holding chopsticks",
       "tamagoyaki",
       "feeding",
       "blushing",
-      "sweet_smile",
-      "morning_sunlight",
-      "medium_shot"
+      "sweet smile",
+      "morning sunlight",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Ayase Aragaki feeding partner rolled egg lovingly in sunny kitchen.",

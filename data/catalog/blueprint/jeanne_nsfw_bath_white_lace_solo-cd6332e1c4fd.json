@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bath_white_lace_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 241,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "jeanne_nsfw_bath_white_lace_solo",
     "title": "圣女贞德 · 圣泉湿身的白蕾丝独奏",
@@ -30,31 +30,18 @@
     "promptProse": "Jeanne sits at the edge of the sacred spring facing the viewer, wearing a delicate white lace camisole that clings translucently to her wet skin, revealing her delicate collarbone, cleavage, and shoulders beaded with water droplets; heavenly sunbeams filter through chapel arches onto her serene expression.",
     "nsfwProse": "",
     "promptTokens": [
-      "from front",
+      "cowboy shot",
+      "eye level",
       "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Jeanne d Arc",
-      "blonde braid",
-      "white lace camisole",
-      "wet clothes",
-      "translucent shirt",
-      "see-through",
-      "sheer fabric",
-      "wet skin",
-      "water droplets",
-      "thin shoulder straps",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "sitting by sacred spring",
-      "hand holding silver cross",
-      "gentle holy blush",
-      "chapel ruins",
-      "soft sunbeams",
-      "cowboy shot"
+      "looking at viewer",
+      "in water",
+      "sacred spring",
+      "hands clasped",
+      "silver cross",
+      "gentle blush",
+      "chapel grotto",
+      "shafts of light",
+      "moonlight"
     ],
     "negativeTokens": [
       "from behind",
@@ -70,8 +57,16 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Facing the viewer at the sacred spring, her wet translucent white lace camisole reveals her delicate collarbone and cleavage in the holy sunlight.",
-    "nsfwTokens": [],
+    "animaCaption": "Immersed in the clear grotto spring, she clasps a silver cross at her chest as her soaked white lace camisole clings transparently over her cleavage. Soft moonlight shafts through the stone arch onto her blush.",
+    "nsfwTokens": [
+      "white lace camisole",
+      "wet clothes",
+      "see-through",
+      "wet skin",
+      "water droplets",
+      "cleavage",
+      "bare shoulders"
+    ],
     "adultArtistHint": ""
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1750,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_03",
     "title": "丰川祥子 · 客服电话结束的一秒",
@@ -34,13 +34,21 @@
     ],
     "promptProse": "After the call, Sakiko moves the headset microphone aside with one hand, the other on the mouse, her professional smile relaxing under cool office lights.",
     "promptTokens": [
+      "sitting",
       "headset",
-      "mouse",
-      "call center",
-      "medium shot",
       "hand on mouse",
+      "computer monitor",
+      "office desk",
+      "sticky notes",
       "tired",
-      "cool lighting"
+      "relaxed expression",
+      "office",
+      "indoors",
+      "daylight",
+      "cool lighting",
+      "office lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "piano",
@@ -55,6 +63,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand moves the headset microphone aside while the other remains on the mouse after the call."
+    "animaCaption": "At her call-center desk right after ending a call, she pushes her headset mic aside with one hand while the other rests on the mouse. Cool office lighting catches her guarded smile easing into quiet fatigue."
   }
 }

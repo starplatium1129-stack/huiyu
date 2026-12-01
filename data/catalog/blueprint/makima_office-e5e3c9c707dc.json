@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_office",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 413,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "makima_office",
     "title": "玛奇玛 · 公安办公室",
@@ -28,17 +28,23 @@
     ],
     "promptProse": "She watches the viewer over the documents, interlaced fingers beneath her chin behind the mahogany desk in cool window light.",
     "promptTokens": [
-      "interlocked fingers",
-      "documents",
-      "desk",
+      "sitting",
       "office",
-      "daylight",
+      "desk",
+      "documents",
+      "interlocked fingers",
+      "resting chin on hands",
+      "calm expression",
       "looking at viewer",
-      "window light"
+      "indoors",
+      "daylight",
+      "window light",
+      "cool lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "devil_true_form",
-    "animaCaption": "Her interlocked fingers rest beneath her chin above the documents."
+    "animaCaption": "Behind the mahogany office desk stacked with case files, Makima rests her chin over interlocked fingers and holds the viewer in a calm, unyielding gaze. Cool daytime window light sharpens the clean lines of her dark suit."
   }
 }

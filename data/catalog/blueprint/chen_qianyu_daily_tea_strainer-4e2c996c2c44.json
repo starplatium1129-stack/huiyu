@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_tea_strainer",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "chen_qianyu_daily_tea_strainer",
     "title": "陈千语 · 茶叶沉下去的时候",
@@ -14,14 +14,14 @@
       "1girl",
       "solo",
       "sitting",
-      "tea_table",
+      "tea table",
       "teapot",
-      "pouring_tea",
-      "tea_strainer",
+      "pouring tea",
+      "tea strainer",
       "teacup",
       "focused",
-      "wooden_interior",
-      "window_light"
+      "wooden interior",
+      "window light"
     ],
     "promptProse": "In a quiet wooden tea room, Chen Qianyu wears a forest-green linen blouse and cream trousers. She pours tea through a small strainer into a cup, steadying the teapot lid with her other hand. Window light falls across the tea table and her dark hair.",
     "animaCaption": "One hand holds the teapot handle and the other keeps its lid in place above the strainer.",

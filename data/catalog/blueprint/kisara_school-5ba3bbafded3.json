@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_school",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 508,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kisara_school",
     "title": "木更 · 学校日常",
@@ -27,18 +27,25 @@
     ],
     "promptProse": "She turns toward the viewer with both hands behind her back and a playful smile in the sunlit corridor. Other students pass farther down the corridor behind her.",
     "promptTokens": [
-      "turning",
-      "hands behind back",
-      "school hallway",
       "medium shot",
+      "eye level",
+      "three-quarter view",
+      "standing",
+      "turning around",
+      "hands behind back",
+      "looking at viewer",
       "playful smile",
+      "school hallway",
+      "windows",
+      "background students",
       "sunlight",
-      "students in background"
+      "window light",
+      "daytime"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "school_uniform",
     "compositionIntent": "group",
-    "animaCaption": "She turns toward the viewer with her hands behind her back."
+    "animaCaption": "Turning gracefully down the school hallway, she clasps both hands behind her back and gives the viewer a playful smile. Bright daytime sunlight streams through the tall corridor windows behind passing students."
   }
 }

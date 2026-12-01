@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_voice_acting_studio_mic_passionate_audition",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2604,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nanami_voice_acting_studio_mic_passionate_audition",
     "title": "青山七海 · 录音棚麦克风前的全力试音",
@@ -19,17 +19,17 @@
     "mood": "梦想燃烧",
     "promptProse": "Nanami stands before a professional studio microphone wearing headphones, clutching her audition script as she pours her soul into the performance.",
     "promptTokens": [
-      "recording_studio",
-      "studio_microphone",
+      "recording studio",
+      "studio microphone",
       "headphones",
-      "holding_script",
-      "soundproof_walls",
-      "passionate_expression",
-      "teary_eyes",
+      "holding script",
+      "soundproof walls",
+      "passionate expression",
+      "teary eyes",
       "speaking",
       "spotlight",
-      "indoor_lighting",
-      "wide_shot"
+      "indoor lighting",
+      "wide shot"
     ],
     "animaCaption": "Studio spotlight reflects in her determined, glistening amber eyes as she speaks into the microphone.",
     "characterId": "aoyama_nanami",

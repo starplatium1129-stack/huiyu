@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1698,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_04",
     "title": "艾尔菲利亚 · 塔顶羽绒大床上的纯白融化独奏",
@@ -32,19 +32,20 @@
     ],
     "promptProse": "She touches herself alone beneath the aurora skylight, with her hair spread across the white down bedding and faintly glowing magical snowflakes drifting above.",
     "promptTokens": [
-      "nude",
-      "on back",
-      "on bed",
-      "spread legs",
-      "masturbation",
-      "arched back",
-      "tears",
-      "snowflakes",
-      "aurora",
-      "hair spread out",
+      "bedroom",
+      "bed",
       "white bedding",
-      "glowing snowflakes",
       "skylight",
+      "night",
+      "aurora",
+      "snowflakes",
+      "lying",
+      "on back",
+      "hair spread out",
+      "tears",
+      "cool moonlight",
+      "aurora light",
+      "from above",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -54,6 +55,10 @@
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "nsfwTokens": [
+      "nude",
+      "spread legs",
+      "arched back",
+      "masturbation",
       "nipples",
       "pussy"
     ],
@@ -64,6 +69,6 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Her hair spreads over the white bedding as glowing magical snowflakes drift beneath the aurora skylight."
+    "animaCaption": "Lying nude on white down bedding with legs parted and back arched, she fingers herself in tearful longing while her hair fans across the pillows. Cool aurora light from the skylight glints off drifting snowflakes."
   }
 }

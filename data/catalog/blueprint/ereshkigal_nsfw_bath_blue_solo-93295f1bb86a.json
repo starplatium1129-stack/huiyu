@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bath_blue_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 274,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bath_blue_solo",
     "title": "埃列什基伽勒 · 魂泉的幽蓝独奏",
@@ -30,31 +30,23 @@
     "promptProse": "Ereshkigal sits by the glowing subterranean spring facing the viewer in a crimson lace slip with thin straps, revealing her delicate collarbone, cleavage, and bare thighs beaded with water droplets; floating soul cages illuminate her golden twintails and bashful blush.",
     "nsfwProse": "",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Ereshkigal Fate",
-      "blonde twintails",
-      "gold hair ornaments",
-      "crimson lace slip",
-      "thin shoulder straps",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "bare thighs",
-      "wet skin",
-      "water droplets",
-      "sitting by pool edge",
+      "sitting",
       "knees up",
-      "holding knees",
-      "glowing blue soul cages",
-      "underworld spring",
-      "flushed cheeks",
+      "hugging knees",
+      "looking at viewer",
       "shy gaze",
-      "cowboy shot"
+      "blush",
+      "underworld spring",
+      "stone steps",
+      "floating blue soul cages",
+      "wet hair",
+      "water droplets",
+      "blue lighting",
+      "ambient lighting",
+      "rim light",
+      "cowboy shot",
+      "front view",
+      "eye level"
     ],
     "negativeTokens": [
       "from behind",
@@ -70,8 +62,17 @@
     "coverageTags": [
       "iconic"
     ],
-    "nsfwTokens": [],
-    "animaCaption": "Facing the viewer by the underworld spring, her crimson lace slip reveals her collarbone, cleavage, and bare legs.",
+    "nsfwTokens": [
+      "crimson lace slip",
+      "spaghetti straps",
+      "sheer fabric",
+      "plunging neckline",
+      "cleavage",
+      "bare shoulders",
+      "bare thighs",
+      "wet skin"
+    ],
+    "animaCaption": "Hugging her knees on the stone steps of the underworld spring, she wears a sheer crimson lace slip showing her cleavage and bare thighs. Cool blue light from floating soul cages glints across her wet skin and shy blush.",
     "adultArtistHint": ""
   }
 }

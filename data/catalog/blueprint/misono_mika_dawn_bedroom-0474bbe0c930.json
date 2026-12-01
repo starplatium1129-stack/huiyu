@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_dawn_bedroom",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 905,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "双手背撑床沿微仰注视",
     "adult": false,
@@ -29,16 +29,21 @@
     "outfitId": "casual_pink",
     "promptProse": "Mika braces both palms on the bed edge behind her and leans back slightly, gazing warmly at the viewer. Morning light through the lace curtain outlines her spread wings.",
     "promptTokens": [
-      "wings",
       "sitting",
-      "hands behind back",
-      "bed",
-      "morning",
-      "hands on bed",
       "leaning back",
-      "warm gaze",
+      "hands on bed",
       "spread wings",
-      "morning light"
+      "white wings",
+      "gentle smile",
+      "looking at viewer",
+      "bed",
+      "bedroom",
+      "lace curtains",
+      "morning",
+      "window light",
+      "morning light",
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -55,6 +60,6 @@
     ],
     "timeOfDay": "早晨",
     "title": "圣园未花 · 晨曦私语白蔷薇寝所",
-    "animaCaption": "Both palms brace behind her on the bed edge."
+    "animaCaption": "Seated on the bed edge with both palms braced behind her, she leans back as her white wings unfurl and meets the viewer with a tender smile. Soft morning sunlight filters through sheer lace curtains across the bedroom."
   }
 }

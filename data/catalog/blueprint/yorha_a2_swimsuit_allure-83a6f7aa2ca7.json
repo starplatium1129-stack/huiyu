@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3426,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T10:08:50.459766100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yorha_a2_swimsuit_allure",
     "characterId": "yorha_a2",
@@ -37,18 +37,30 @@
       "lone_wolf"
     ],
     "promptTokens": [
-      "distressed carbon bikini",
-      "sitting cross-legged",
-      "cliff edge",
+      "sitting",
+      "cross-legged",
+      "black bikini",
+      "tattered cloth",
+      "hand on chin",
+      "scowl",
+      "wind",
+      "floating hair",
+      "cliff",
       "stormy ocean",
-      "long untamed silver hair",
-      "rebellious scowl",
-      "sunset storm"
+      "sunset",
+      "dramatic lighting",
+      "cowboy shot",
+      "from side",
+      "low angle"
     ],
     "negativeTokens": [],
     "promptProse": "A2 perched insolently atop a jagged, windswept sea precipice high above thrashing ocean waves before an incoming storm. She wears a battle-scarred carbon-fiber textured bikini in charcoal and weathered silver with asymmetric ragged fabric wraps. Resting her chin on her hand while the tempestuous gale whips her unkempt silver mane wildly, she scowls down at the storm with untamed, indomitable defiance.",
-    "animaCaption": "A2 sits cross-legged at the edge of a jagged sea cliff while storm clouds gather above the waves.",
-    "nsfwTokens": [],
+    "animaCaption": "Perched cross-legged on a jagged cliff edge in a weathered charcoal bikini and ragged wraps, she props her chin on one hand with a fierce scowl in the gale. Crimson-gold storm sunset breaks over the dark ocean below.",
+    "nsfwTokens": [
+      "midriff",
+      "cleavage",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

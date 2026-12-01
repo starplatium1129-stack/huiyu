@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_home_pajama",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 500,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "抱着玩偶趴在床上",
     "camera": "medium shot, slightly high-angle diagonal three-quarter view across the bed",
@@ -22,19 +22,20 @@
     "outfitId": "silk_pajamas",
     "promptProse": "Framed from a cozy slightly high diagonal three-quarter perspective over the bed at night, Marin sprawls on her stomach among soft pillows hugging a plush toy under one arm while holding up her smartphone with the other, laughing warmly in golden bedside lamplight.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "plush toy",
-      "smartphone",
-      "on stomach",
-      "bed",
-      "lamplight",
-      "hugging plush toy",
-      "laughing",
-      "pillow",
       "medium shot",
-      "slightly high angle",
+      "high angle",
       "three-quarter view",
+      "lying on stomach",
+      "on bed",
+      "hugging plush toy",
+      "holding smartphone",
+      "laughing",
+      "pillows",
+      "bedroom",
+      "bedside lamp",
+      "warm lighting",
+      "soft shadows",
+      "night",
       "diagonal composition"
     ],
     "recommendedSize": "1152x1536",
@@ -52,6 +53,6 @@
     ],
     "timeOfDay": "夜晚",
     "title": "喜多川海梦 · 居家睡衣趴",
-    "animaCaption": "Viewed from a slightly high diagonal three-quarter angle across the pillow-strewn bed, Marin lies on her stomach in silk pajamas with a plush toy tucked under one arm while holding her smartphone in front of her. Warm bedside lamplight illuminates her laughing face as she watches anime."
+    "animaCaption": "Sprawled on her stomach across the pillow-strewn bed in pink silk pajamas, she tucks a plush toy under one arm while holding up her phone and laughing at anime. Warm bedside lamplight fills the cozy midnight room."
   }
 }

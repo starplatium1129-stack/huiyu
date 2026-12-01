@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_lingerie_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3346,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:36.118Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "akizuki_kanna_lingerie_whisper",
     "characterId": "akizuki_kanna",
@@ -37,18 +37,30 @@
       "tsundere_comfort"
     ],
     "promptTokens": [
-      "monochrome lace camisole",
-      "cat plushie",
-      "rocking chair",
+      "sitting",
       "curled up",
-      "silver hair",
+      "rocking chair",
+      "monochrome lace camisole",
+      "lingerie",
+      "sleep shorts",
+      "bare shoulders",
+      "holding cat plushie",
+      "teacup",
       "blushing",
-      "fireplace"
+      "looking away",
+      "fireplace",
+      "firelight",
+      "twilight",
+      "medium shot",
+      "dutch angle"
     ],
     "negativeTokens": [],
     "promptProse": "Kanna Akizuki nestled comfortably within an antique wooden rocking chair in her cozy cafe attic room at twilight. She wears a gothic butterfly-inspired monochrome lace camisole paired with ruffled silk sleep shorts. Clutching a plush black cat cushion tightly to her chest while steam rises from a porcelain teacup nearby, she averts her amethyst gaze with endearing, flustered tsundere charm.",
-    "animaCaption": "Kanna Akizuki nestled comfortably within an antique wooden rocking chair in her cozy cafe attic room at twilight. She wears a gothic butterfly-inspired monochrome lace camisole paired with ruffled silk sleep shorts.",
-    "nsfwTokens": [],
+    "animaCaption": "Curled in a wooden rocking chair in a butterfly-lace camisole and silk shorts, she hugs a black cat plushie and turns her flushed face away beside a steaming teacup. Hearth firelight blends with blue twilight.",
+    "nsfwTokens": [
+      "bare thighs",
+      "collarbone"
+    ],
     "nsfwProse": ""
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1666,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_03",
     "title": "八奈见杏菜 · 家庭餐厅薯条作战会议",
@@ -34,15 +34,20 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "friend",
-      "fries",
-      "drink",
+      "sitting",
       "restaurant",
-      "medium shot",
-      "holding fry",
+      "booth",
+      "french fries",
+      "holding food",
+      "drink",
       "surprised",
-      "widened eyes",
-      "warm lamps"
+      "wide eyes",
+      "open mouth",
+      "indoors",
+      "warm lighting",
+      "lamp",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +59,6 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Blue-haired Yanami stops with a fry midway to her mouth. Her short brown-haired friend in square glasses and a charcoal school sweater sits opposite in the booth."
+    "animaCaption": "Frozen with a french fry halfway to her mouth, she stares across the shared platter and drinks in wide-eyed shock. Warm booth lamps light the family restaurant table and her glasses-wearing friend opposite."
   }
 }

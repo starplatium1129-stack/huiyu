@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_sunflower_slope_straw_hat_wave",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2586,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "misuzu_sunflower_slope_straw_hat_wave",
     "title": "神尾观铃 · 向日葵坡道的夏之招手",
@@ -19,15 +19,15 @@
     "mood": "纯粹热烈",
     "promptProse": "Misuzu waves energetically from a sunflower-lined coastal slope holding her straw hat, greeting the viewer with an open-hearted smile.",
     "promptTokens": [
-      "sunflower_slope",
+      "sunflower slope",
       "sunflowers",
-      "cobblestone_path",
-      "straw_hat",
-      "holding_hat",
+      "cobblestone path",
+      "straw hat",
+      "holding hat",
       "waving",
-      "beaming_smile",
-      "bright_sunlight",
-      "cowboy_shot"
+      "beaming smile",
+      "bright sunlight",
+      "cowboy shot"
     ],
     "animaCaption": "Golden sunflower petals gleam in the bright morning sunlight as she waves excitedly.",
     "characterId": "kamio_misuzu",

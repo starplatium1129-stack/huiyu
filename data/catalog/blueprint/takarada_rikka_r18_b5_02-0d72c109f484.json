@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1554,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_02",
     "title": "宝多六花 · 暴雨阳台湿身白衬衫的潮湿独奏",
@@ -49,8 +49,8 @@
       "biting finger",
       "wet hair",
       "sunlight",
-      "water_reflection",
-      "soft_lighting"
+      "water reflection",
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

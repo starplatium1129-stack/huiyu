@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_council_dice",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2007,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "fujiwara_chika_daily_council_dice",
     "title": "藤原千花 · 规则我还没讲完呢",
@@ -14,13 +14,13 @@
       "1girl",
       "solo",
       "sitting",
-      "student_council_room",
-      "board_game",
+      "student council room",
+      "board game",
       "dice",
-      "raised_hand",
-      "playful_smile",
-      "looking_at_viewer",
-      "window_light"
+      "raised hand",
+      "playful smile",
+      "looking at viewer",
+      "window light"
     ],
     "promptProse": "Chika sits at the student-council table in her black school dress. She holds a single die between her fingertips and raises her free hand toward the viewer, smiling as she explains a board game laid out before her. Daylight from the tall windows lights the pieces.",
     "animaCaption": "Only Chika is visible; her raised palm addresses the viewer across the game board.",

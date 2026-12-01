@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_apartment_balcony_sunset",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 430,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "reze_apartment_balcony_sunset",
     "title": "蕾塞 · 公寓阳台黄昏",
@@ -37,7 +37,8 @@
       "balcony",
       "sunset",
       "crossed forearms",
-      "city lights",
+      "cityscape",
+      "evening glow",
       "wind",
       "golden hour",
       "medium shot"

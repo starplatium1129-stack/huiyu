@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_10",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1558,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_10",
     "title": "堀京子 · 发廊前的犹豫",
@@ -32,13 +32,18 @@
     ],
     "promptProse": "Facing the salon's short-hair poster, she gathers her own long hair at the imagined cutting line and studies it in the window reflection; soft shop light falls along the hair in her hand.",
     "promptTokens": [
-      "holding hair",
-      "poster",
-      "shop window",
-      "medium shot",
-      "reflection",
-      "thoughtful",
-      "soft lighting"
+      "standing",
+      "shopping street",
+      "salon shop window",
+      "haircut poster",
+      "holding long hair",
+      "measuring hair length",
+      "window reflection",
+      "thoughtful expression",
+      "soft daylight",
+      "warm shop light",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +57,6 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "She gathers her long hair at the imagined cutting line shown in the window reflection."
+    "animaCaption": "Pausing by a salon window beside a short-hair poster, Hori holds her long hair at shoulder length, studying her reflection with wistful curiosity. Soft daylight and shop light gloss her strands."
   }
 }

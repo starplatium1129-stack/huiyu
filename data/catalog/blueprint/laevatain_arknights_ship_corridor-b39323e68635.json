@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_ship_corridor",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 726,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "双手抱胸倚靠在合金舱壁旁，尾巴轻摆，挑眉看向迎面走来的人",
     "camera": "medium shot",
@@ -19,12 +19,18 @@
     "outfitId": "standard",
     "promptProse": "Laevatain leans against the metal corridor wall with folded arms, raising an eyebrow at the approaching viewer. Cool overhead light makes her red hair stand out against the dim passage.",
     "promptTokens": [
-      "crossed arms",
+      "standing",
       "leaning",
+      "crossed arms",
       "spacecraft interior",
+      "metal corridor",
+      "indoors",
       "raised eyebrow",
-      "swaying tail",
+      "confident smirk",
+      "looking at viewer",
+      "tail",
       "overhead lighting",
+      "cool lighting",
       "medium shot"
     ],
     "recommendedSize": "1152x1536",
@@ -37,6 +43,6 @@
     ],
     "timeOfDay": "白天",
     "title": "莱万汀 · 舰内走廊",
-    "animaCaption": "She raises an eyebrow toward the approaching viewer from her place against the corridor wall."
+    "animaCaption": "Leaning back against the alloy bulkhead with crossed arms and a lazily swaying tail, Laevatain arches an eyebrow at the approaching viewer. Cool overhead corridor lighting catches her fiery red hair along the dim steel passage."
   }
 }

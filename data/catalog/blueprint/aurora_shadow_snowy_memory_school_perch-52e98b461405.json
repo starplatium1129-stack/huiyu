@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_snowy_memory_school_perch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2560,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "aurora_shadow_snowy_memory_school_perch",
     "title": "奥萝拉 · 记忆苍雪中的单杠远眺",
@@ -19,17 +19,17 @@
     "mood": "落寞怀古",
     "promptProse": "Young Aurora in a vintage sailor uniform perches atop a wooden exercise bar in the snow, watching snowflakes drift down with quiet nostalgia.",
     "promptTokens": [
-      "snowy_field",
+      "snowy field",
       "playground",
       "snowfall",
-      "pine_trees",
-      "sitting_on_bars",
-      "legs_swinging",
-      "looking_up",
-      "falling_snowflakes",
+      "pine trees",
+      "sitting on bars",
+      "legs swinging",
+      "looking up",
+      "falling snowflakes",
       "overcast",
-      "soft_white_light",
-      "wide_shot"
+      "soft white light",
+      "wide shot"
     ],
     "animaCaption": "Snowflakes collect softly in her dark hair as she idly swings her legs.",
     "characterId": "aurora_shadow",

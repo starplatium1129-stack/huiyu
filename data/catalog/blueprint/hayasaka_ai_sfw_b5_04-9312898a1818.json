@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1408,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "双脚站稳反复练习广播体操，双臂平伸而神情认真。",
     "adult": false,
@@ -25,15 +25,19 @@
     "outfitId": "sfw_sports",
     "promptProse": "Feet planted in the empty courtyard, she holds both arms level to the sides with solemn concentration in the sunrise.",
     "promptTokens": [
-      "side ponytail",
-      "exercising",
+      "standing",
+      "calisthenics",
       "outstretched arms",
+      "side ponytail",
       "sweat",
-      "courtyard",
-      "sunrise",
-      "full body",
+      "serious expression",
       "focused",
-      "empty courtyard"
+      "empty mansion courtyard",
+      "morning sunlight",
+      "dawn light",
+      "long shadows",
+      "three-quarter view",
+      "full body"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -54,6 +58,6 @@
     "title": "早坂爱 · 广播体操的秘密特训",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She holds both arms level to the sides in the courtyard."
+    "animaCaption": "Feet planted in the empty courtyard at dawn, Hayasaka stretches both arms level in dead-serious calisthenics, sweat dampening her top. Low morning sunlight casts crisp shadows across the stone yard."
   }
 }

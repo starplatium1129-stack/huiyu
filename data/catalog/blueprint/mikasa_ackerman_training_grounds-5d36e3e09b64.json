@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_training_grounds",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 980,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "操场列队训练",
     "camera": "cowboy shot, stepping out from formation on dirt training field",
@@ -20,13 +20,19 @@
     "outfitId": "training_corps",
     "promptProse": "Mikasa steps out from the training formation onto the dirt field while the other trainees remain in orderly rows behind her.",
     "promptTokens": [
-      "maneuver harness",
-      "formation",
-      "training ground",
       "walking",
-      "training formation",
+      "stepping forward",
+      "training ground",
       "dirt field",
-      "sunlight"
+      "soldiers in background",
+      "harness",
+      "stoic",
+      "serious",
+      "looking at viewer",
+      "outdoors",
+      "sunlight",
+      "daylight",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +46,6 @@
     "timeOfDay": "白天",
     "title": "三笠 · 训练兵团操场",
     "compositionIntent": "group",
-    "animaCaption": "The other trainees remain in orderly rows behind her."
+    "animaCaption": "Stepping calmly out onto the sunlit dirt training ground ahead of the orderly cadet ranks, Mikasa carries her harness gear with quiet, unshakable composure. Clear daytime sunlight traces her white uniform and still red scarf."
   }
 }

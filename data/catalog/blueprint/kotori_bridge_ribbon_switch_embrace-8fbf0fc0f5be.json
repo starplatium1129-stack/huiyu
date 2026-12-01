@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_bridge_ribbon_switch_embrace",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2251,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:54:20.655983600+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kotori_bridge_ribbon_switch_embrace",
     "characterId": "kotori_itsuka",
@@ -21,14 +21,14 @@
     "mood": "动情与反差",
     "promptProse": "Untying black ribbons on a quiet airship bridge at sunset, Kotori Itsuka leaps into partner arms with teary loving red eyes.",
     "promptTokens": [
-      "control_room",
-      "untying_ribbon",
-      "jumping_hug",
+      "control room",
+      "untying ribbon",
+      "jumping hug",
       "embracing",
-      "tears_of_joy",
-      "sweet_smile",
+      "tears of joy",
+      "sweet smile",
       "sunset",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kotori Itsuka embracing partner lovingly on airship bridge at sunset.",

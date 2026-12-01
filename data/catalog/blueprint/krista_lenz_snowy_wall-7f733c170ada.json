@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_snowy_wall",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 993,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "披袍立于雪中眺望",
     "camera": "cowboy shot",
@@ -20,13 +20,19 @@
     "outfitId": "coronation_winter_wall",
     "promptProse": "Historia stands wrapped in her cloak among the snowy battlements, gazing beyond the wall. Overcast snowlight catches her crown above the muted snowfield.",
     "promptTokens": [
-      "battlement",
-      "snow",
       "standing",
-      "cloak",
+      "battlement",
+      "stone wall",
+      "snow",
+      "snowing",
+      "snowflakes in hair",
+      "white cloak",
       "crown",
       "looking away",
-      "overcast light"
+      "solemn expression",
+      "overcast",
+      "overcast light",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +46,6 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 雪原眺望",
-    "animaCaption": "She looks beyond the snowy battlements beneath the overcast sky."
+    "animaCaption": "Wrapped in her white coronation cloak atop the snowy battlements, Historia gazes calmly across the distant frozen plain with fine snow dusting her blonde hair. Muted overcast light catches the rim of her crown."
   }
 }

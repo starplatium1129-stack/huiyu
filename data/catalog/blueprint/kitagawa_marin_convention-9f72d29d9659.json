@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_convention",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 495,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "身着精致的黑紫哥特萝莉女仆装，手提洋伞，紫瞳中闪烁着对角色极致热爱的自信光芒",
     "camera": "cowboy shot, dynamic slightly low-angle three-quarter view from the photographer pit",
@@ -25,7 +25,6 @@
     "outfitId": "gothic_lolita",
     "promptProse": "Captured from a lively slightly low three-quarter angle past the crowd of photographers, Marin strikes a dazzling pose in her Shizuku Kuroe gothic lolita maid costume, holding a lace parasol in one hand while waving brightly toward the viewer as convention spotlights and camera flashes illuminate the frills.",
     "promptTokens": [
-      "Marin",
       "Shizuku Kuroe cosplay",
       "parasol",
       "photographers",

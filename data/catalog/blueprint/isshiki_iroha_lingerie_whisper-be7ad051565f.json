@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "isshiki_iroha_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3318,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "isshiki_iroha_lingerie_whisper",
     "characterId": "isshiki_iroha",
@@ -37,16 +37,26 @@
       "little_devil_kouhai"
     ],
     "promptTokens": [
-      "buttercream yellow slip dress",
-      "strawberry milk",
-      "tilted head",
+      "medium shot",
+      "slightly high angle",
+      "buttercream slip dress",
+      "ruffled hem",
+      "thin straps",
+      "bare shoulders",
+      "bare legs",
+      "sitting on carpet",
+      "holding strawberry milk",
+      "head tilt",
       "teasing smirk",
-      "hazel eyes",
-      "light brown hair"
+      "looking at viewer",
+      "sofa",
+      "dim lighting",
+      "wall lamp",
+      "warm lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Iroha Isshiki displaying her masterclass little-devil tactics during an overnight student council duty. Clothed in a sweet buttercream-yellow ruffled modal slip dress, she sits with ankles tucked neatly beneath her on the carpet holding a strawberry milk. Tilting her head with her trademark mock-rejection smirk, her hazel eyes gleam with irresistible, teasing charm.",
-    "animaCaption": "Iroha Isshiki displaying her masterclass little-devil tactics during an overnight student council duty. Clothed in a sweet buttercream-yellow ruffled modal slip dress, she sits with ankles tucked neatly beneath her on the carpet holding a strawberry milk.",
+    "animaCaption": "Curled on the carpet in a ruffled buttercream slip dress, she holds a strawberry milk carton and tilts her head with a teasing little-devil smirk. Dimmed warm wall lamps soften the late-night office.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

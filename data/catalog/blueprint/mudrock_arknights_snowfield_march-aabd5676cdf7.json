@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_snowfield_march",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 577,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "扛着战锤稳步前行",
     "camera": "full-body shot",
@@ -19,13 +19,20 @@
     "outfitId": "standard",
     "promptProse": "Mudrock carries the engineering warhammer over one shoulder and glances back to check her companions beyond the frame.",
     "promptTokens": [
-      "hammer",
       "walking",
+      "warhammer",
+      "weapon over shoulder",
       "looking back",
       "snowfield",
+      "deep snow",
+      "snowing",
       "wind",
+      "outdoors",
+      "daylight",
       "sunlight",
-      "soft_lighting"
+      "soft lighting",
+      "slightly low angle",
+      "full body"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +54,6 @@
       "arknights"
     ],
     "identityProseOverride": "Mudrock from Arknights, enclosed in her sealed heavy armor and helmet.",
-    "animaCaption": "Striding steadily across the windswept snowfield with her heavy warhammer resting over one shoulder, she glances back over her shoulder with calm vigilance. Pale sunlight softens the blowing snow and crisp winter air around her."
+    "animaCaption": "Striding through knee-deep snow with her massive warhammer slung over one shoulder, she glances back with calm vigilance. Pale winter sunlight cuts through wind-whipped snow across her heavy Sarkaz armor."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_diplomatic_summit_speech",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1999,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "alice_sao_diplomatic_summit_speech",
     "characterId": "alice_sao",
@@ -23,16 +23,16 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
+      "long hair",
       "braid",
       "podium",
-      "conference_hall",
+      "conference hall",
       "dignified",
-      "cowboy_shot",
+      "cowboy shot",
       "glowing",
-      "soft_lighting",
-      "overhead_lighting",
-      "bright_interior"
+      "soft lighting",
+      "overhead lighting",
+      "bright interior"
     ],
     "animaCaption": "Alice addressing an international summit with regal diplomatic grace. The hall lighting clearly reveals her face, podium and conference room.",
     "isNsfw": false,

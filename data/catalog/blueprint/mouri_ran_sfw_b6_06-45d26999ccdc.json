@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1608,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_06",
     "title": "毛利兰 · 雪夜的等待",
@@ -32,18 +32,19 @@
     ],
     "promptProse": "Captured from a cozy slightly high three-quarter angle beside the foyer key tray on a snowy evening, Ran keeps her navy winter coat and knitted scarf on while cradling a steaming mug of warm milk in both hands, greeting the viewer with soft lamplit warmth.",
     "promptTokens": [
+      "standing",
       "holding cup",
-      "warm milk",
-      "steam",
-      "entrance hall",
-      "navy coat",
-      "knitted scarf",
-      "winter",
       "both hands",
+      "mug",
+      "steam",
       "smile",
       "looking up",
+      "entrance hall",
+      "winter",
+      "night",
       "lamplight",
-      "three-quarter side view",
+      "warm lighting",
+      "three-quarter view",
       "slightly high angle",
       "medium shot"
     ],
@@ -58,6 +59,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a gentle slightly high three-quarter angle inside a lamp-lit winter entryway, Ran waits in her navy coat and knitted scarf, cupping a steaming mug of warm milk in both hands with a welcoming upward smile."
+    "animaCaption": "Inside the lamp-lit winter entryway, Ran waits in her navy coat and knitted scarf, cradling a steaming mug of warm milk in both hands. She looks up with brightening eyes and a tender smile under the warm foyer glow."
   }
 }

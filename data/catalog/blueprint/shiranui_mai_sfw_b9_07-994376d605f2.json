@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_07",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1747,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_07",
     "title": "不知火舞 · 夏祭折扇与苹果糖",
@@ -34,15 +34,18 @@
     "promptTokens": [
       "1girl",
       "solo",
+      "standing",
       "candy apple",
-      "folding fan",
-      "festival",
-      "lantern",
-      "medium shot",
       "offering food",
+      "folding fan",
+      "summer festival",
+      "paper lantern",
+      "looking at viewer",
       "bright smile",
       "night",
-      "warm lighting"
+      "warm lantern light",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -54,6 +57,6 @@
       "daily"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Mai stands alone at the festival candy stall in her red-and-white yukata, her dark high ponytail outlined by paper lanterns. She extends a red candy apple straight toward the off-camera viewer and holds the folding fan over the sticky fingers of her other hand. The warm light falls across her smile and the trays at her elbow."
+    "animaCaption": "At the summer festival stall in her red-and-white yukata, she offers a glossy candy apple toward you while shielding her sticky fingers behind a folding fan. Warm lantern light illuminates her bright smile."
   }
 }

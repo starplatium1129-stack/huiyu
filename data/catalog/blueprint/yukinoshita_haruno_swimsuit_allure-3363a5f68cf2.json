@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_haruno_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3319,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yukinoshita_haruno_swimsuit_allure",
     "characterId": "yukinoshita_haruno",
@@ -37,22 +37,29 @@
       "dangerous_seduction"
     ],
     "promptTokens": [
-      "burgundy plunge monokini",
-      "infinity pool",
+      "monokini",
+      "red swimsuit",
+      "crisscross straps",
+      "leaning on edge",
       "chin on arm",
       "looking back",
-      "wet black hair",
-      "teasing smile",
-      "night city",
-      "soft lighting",
-      "poolside",
+      "looking at viewer",
+      "wet hair",
+      "smirk",
+      "infinity pool",
+      "night",
       "water reflection",
-      "warm lighting"
+      "warm lighting",
+      "close-up",
+      "high angle"
     ],
     "negativeTokens": [],
     "promptProse": "Haruno Yukinoshita resting her folded arms along the transparent acrylic rim of a penthouse infinity pool over a nocturnal cityscape. She wears an alluring burgundy wine deep-V monokini accented with intricate crisscrossing waist cords. Her damp black tresses cling gracefully to her pale shoulders as she rests her chin on her arm, offering a tantalizingly playful yet unnervingly shrewd elder-sister smirk. Glowing underwater pool lights blend seamlessly with warm terrace sconces, sending emerald and gold shimmering reflections across her leaning form.",
-    "animaCaption": "Haruno Yukinoshita resting her folded arms along the transparent acrylic rim of a penthouse infinity pool over a nocturnal cityscape. She wears an alluring burgundy wine deep-V monokini accented with intricate crisscrossing waist cords. Glowing underwater pool lights blend seamlessly with warm terrace sconces, sending emerald and gold shimmering reflections across her leaning form.",
-    "nsfwTokens": [],
+    "animaCaption": "Resting her arms on the infinity pool edge in a burgundy crisscross monokini, she props her chin on her arm and glances back with a teasing smirk. Blue pool light and warm sconces shimmer on her wet shoulders at night.",
+    "nsfwTokens": [
+      "bare shoulders",
+      "bare back"
+    ],
     "nsfwProse": ""
   }
 }

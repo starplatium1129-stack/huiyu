@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_morning_oversized_shirt",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2001,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "morning_white_shirt",
@@ -24,15 +24,15 @@
       "1girl",
       "solo",
       "towel",
-      "drying_hair",
-      "wet_hair",
+      "drying hair",
+      "wet hair",
       "blushing",
-      "morning_light",
+      "morning light",
       "sunlight",
-      "window_light",
+      "window light",
       "hallway",
       "corridor",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Meguru dries her damp hair with a towel in the morning light.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 93,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_04",
     "title": "鸢一折纸 · 白色花园的精确誓约",
@@ -31,13 +31,21 @@
     ],
     "promptProse": "Origami pins the last white rose to her gown and gives a small smile beneath the garden arch in cool morning light, silver dew highlights around her.",
     "promptTokens": [
+      "standing",
+      "rose garden",
       "flower arch",
-      "cowboy shot",
+      "white rose",
       "pinning flower",
-      "smile",
-      "garden arch",
+      "gentle smile",
+      "looking at viewer",
+      "dew",
+      "outdoors",
+      "morning",
       "morning light",
-      "dew"
+      "cool lighting",
+      "soft sunlight",
+      "cowboy shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +58,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She pins the last white rose to her gown beneath the arch."
+    "animaCaption": "Beneath a quiet rose-covered arch, she pins a single white rose to her satin gown and turns toward you with a rare, soft smile. Cool morning light glints off silver dew on the petals and veil."
   }
 }

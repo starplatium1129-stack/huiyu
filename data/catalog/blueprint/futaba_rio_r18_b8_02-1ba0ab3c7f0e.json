@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_02",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 69,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_02",
     "title": "双叶理央 · 实验楼淋浴间的水光湿身透肉",
@@ -32,24 +32,20 @@
     ],
     "promptProse": "Standing beneath the shower with her head tilted up, she reaches beneath her wet skirt while the water runs over her shirt.",
     "promptTokens": [
-      "adult",
-      "white shirt",
-      "dark bra",
-      "navy pleated skirt",
-      "wet clothes",
-      "see-through",
-      "glasses removed",
       "standing",
-      "masturbation",
-      "shower",
+      "shower room",
+      "showerhead",
+      "running water",
       "steam",
-      "blush",
-      "head tilted up",
-      "hand under skirt",
-      "water stream",
-      "sunlight",
-      "water_reflection",
-      "soft_lighting"
+      "glasses removed",
+      "head tilted back",
+      "heavy blush",
+      "water droplets",
+      "window sunlight",
+      "water reflections",
+      "soft warm lighting",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -57,7 +53,16 @@
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "wet white shirt",
+      "see-through shirt",
+      "dark bra",
+      "wet pleated skirt",
+      "large breasts",
+      "clinging clothes",
+      "masturbation",
+      "hand under skirt"
+    ],
     "nsfwProse": "",
     "outfitId": "school_blouse_skirt",
     "coverageTags": [
@@ -65,6 +70,6 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "One hand stays beneath her wet skirt under the shower."
+    "animaCaption": "Under the running shower without glasses, her wet white shirt turns see-through over her dark bra as she tilts her head back. Flushed in steamy light, she slips one hand beneath her wet skirt to touch herself."
   }
 }

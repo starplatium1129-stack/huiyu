@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_old_schoolhouse_rainy_corridor_solitude",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2574,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shiroha_old_schoolhouse_rainy_corridor_solitude",
     "title": "鸣濑白羽 · 木造旧校舍走廊的抱膝听雨",
@@ -19,16 +19,16 @@
     "mood": "静谧安详",
     "promptProse": "Shiroha sits on the wooden floor of an old island school hugging her knees, peacefully listening to raindrops fall past the window.",
     "promptTokens": [
-      "wooden_hallway",
+      "wooden hallway",
       "schoolhouse",
-      "rain_on_window",
-      "rainy_day",
-      "sitting_on_floor",
-      "hugging_knees",
-      "chin_on_knees",
-      "diffuse_light",
-      "cool_lighting",
-      "cowboy_shot"
+      "rain on window",
+      "rainy day",
+      "sitting on floor",
+      "hugging knees",
+      "chin on knees",
+      "diffuse light",
+      "cool lighting",
+      "cowboy shot"
     ],
     "animaCaption": "Soft grey rainlight through the tall glass window outlines her quiet pose on the wooden floor.",
     "characterId": "naruse_shiroha",

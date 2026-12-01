@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3302,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "cc_code_geass_swimsuit_allure",
     "characterId": "cc_code_geass",
@@ -44,27 +44,23 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "c.c. (code geass)",
-      "long green hair",
-      "amber eyes",
+      "sea cave",
+      "lying",
+      "on side",
+      "cushions",
       "emerald green monokini",
-      "reclining on cushions",
-      "eating pizza slice",
-      "sea cave shelter",
-      "water caustics on ceiling",
-      "languid smile",
-      "cool shade",
+      "plunging neckline",
+      "eating",
+      "pizza",
+      "teasing smile",
       "ocean background",
-      "depth of field",
-      "cinematic lighting",
-      "from below",
+      "water caustics",
+      "soft reflected light",
       "low angle",
       "three-quarter view",
       "medium shot"
     ],
     "promptProse": "Captured from a languid low-angle three-quarter perspective inside a shaded coastal rock arch, C.C. reclines on cushions in her emerald plunging monokini nibbling a slice of pizza with an amused timeless gaze as turquoise water caustics dance overhead.",
-    "animaCaption": "Captured from a languid low-angle three-quarter perspective beneath the cool coastal sea-cave arch, water caustics ripple across the stone ceiling above C.C. reclining on cushions in her emerald plunging monokini nibbling pizza with an enigmatic smile."
+    "animaCaption": "Reclining on cushions inside the shaded sea-cave arch in her emerald plunging monokini, she nibbles a pizza slice with an amused golden gaze. Shimmering water caustics ripple across the cool rock ceiling above."
   }
 }

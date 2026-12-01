@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_rain_umbrella_park",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1469,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "mahiru_rain_umbrella_park",
     "title": "椎名真昼 · 细雨公园递出雨伞的初遇",
@@ -38,19 +38,20 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Mahiru Shiina",
-      "Amane Fujimiya",
-      "umbrella",
-      "rain",
+      "amane fujimiya",
       "sitting",
       "swing",
       "park",
+      "umbrella",
+      "rain",
+      "wet hair",
       "looking up",
       "reaching",
       "surprised",
-      "damp hair",
-      "overcast light",
-      "medium shot"
+      "overcast",
+      "soft lighting",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -66,6 +67,6 @@
     "characterTokens": [
       "Amane Fujimiya"
     ],
-    "animaCaption": "Short dark-haired Amane stands to the right in a white school shirt and dark trousers, holding a fully open umbrella over Mahiru. Rain beads on the raised canopy. Mahiru sits on the left swing in her navy school blazer, long blond hair damp at the ends, and reaches up to touch the umbrella's curved handle as he lowers it to her hand."
+    "animaCaption": "Seated on the rain-slick park swing with damp blonde hair, Mahiru gazes up in quiet surprise and reaches tentatively toward the umbrella handle that dark-haired Amane lowers to shield her. Soft overcast rainlight glistens on the raised canopy."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_yacht_deck_champagne_toast",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2196,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "la_folia_yacht_deck_champagne_toast",
     "characterId": "la_folia_rihavein",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "yacht",
       "deck",
-      "holding_wine_glass",
+      "holding wine glass",
       "champagne",
       "ocean",
-      "windblown_hair",
-      "confident_smile",
-      "sunny_day",
-      "cowboy_shot",
+      "windblown hair",
+      "confident smile",
+      "sunny day",
+      "cowboy shot",
       "sunset light",
       "golden hour",
       "water reflection"

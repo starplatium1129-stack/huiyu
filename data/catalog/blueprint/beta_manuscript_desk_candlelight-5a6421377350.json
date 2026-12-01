@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_manuscript_desk_candlelight",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2470,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "beta_manuscript_desk_candlelight",
     "characterId": "beta_shadow",
@@ -29,7 +29,7 @@
       "sitting",
       "smile",
       "blush",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Beta writing the Chronicles of Shadow at her candlelit study desk.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_office_desk_collar_rest",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2657,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "amau_ako_office_desk_collar_rest",
     "characterId": "amau_ako",
@@ -27,7 +27,7 @@
       "horns",
       "halo",
       "choker",
-      "cleavage_cutout",
+      "cleavage cutout",
       "cleavage",
       "collarbone",
       "sitting",
@@ -36,9 +36,9 @@
       "lamp",
       "paper",
       "night",
-      "gentle_smile",
-      "looking_at_viewer",
-      "medium_shot"
+      "gentle smile",
+      "looking at viewer",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Ako resting at her paperwork desk at night in her prefect uniform, smiling tiredly and fondly.",

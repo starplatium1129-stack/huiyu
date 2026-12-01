@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 785,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "名流茶会，她穿着连衣裙执杯的姿势无可挑剔，与长辈应对得体",
     "adult": false,
@@ -25,13 +25,21 @@
     "outfitId": "sfw_formal",
     "promptProse": "Yuki stands at the tea gathering holding her cup neatly and turns aside with a small, relieved exhale. Behind her in soft window light, an older woman with gray hair pinned up sits at the table beside an older man in a dark formal jacket. Their seated profiles hold the background while the foreground stays with Yuki and her cup.",
     "promptTokens": [
-      "teacup",
-      "tea gathering",
-      "medium shot",
+      "1girl",
       "holding teacup",
+      "teacup and saucer",
+      "standing",
       "looking aside",
-      "elders",
-      "window light"
+      "subtle exhale",
+      "tea party",
+      "formal parlor",
+      "elderly guests in background",
+      "daylight",
+      "window light",
+      "soft lighting",
+      "depth of field",
+      "medium shot",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -49,6 +57,6 @@
     "timeOfDay": "日间",
     "title": "周防有希 · 茶会上的淑女满分",
     "compositionIntent": "group",
-    "animaCaption": "Yuki stands with her cup and briefly turns her face away. The guests behind her stay seated: an older woman with gray pinned hair and an older man in a dark formal jacket."
+    "animaCaption": "Poised with a porcelain teacup at the formal tea gathering, Yuki glances briefly aside for a quiet, relieved breath while two seated elders converse behind her. Clear window daylight illuminates the serene parlor."
   }
 }

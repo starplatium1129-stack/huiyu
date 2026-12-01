@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1616,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_04",
     "title": "春日野穹 · 乡间白屋的雪色花嫁",
@@ -32,16 +32,20 @@
     ],
     "promptProse": "Sora rests her hand on the rabbit plush beside her bouquet and looks toward the familiar viewer from the old-house veranda. Spring light filters through drifting petals onto her dress folds.",
     "promptTokens": [
-      "rabbit plush",
-      "bouquet",
-      "veranda",
-      "spring",
       "cowboy shot",
+      "eye level",
+      "three-quarter view",
       "sitting",
       "hand on plushie",
+      "rabbit plush",
+      "wedding bouquet",
       "looking at viewer",
-      "petals",
-      "spring light"
+      "gentle expression",
+      "wooden veranda",
+      "falling petals",
+      "spring",
+      "soft sunlight",
+      "afternoon"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +58,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her hand rests on the rabbit plush beside the bouquet."
+    "animaCaption": "Seated on the old veranda in her white wedding gown, she rests a hand on her rabbit plush beside the bouquet and meets the viewer's gaze softly. Gentle afternoon light filters through drifting spring petals."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_cloud_flying",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 380,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elaina_cloud_flying",
     "title": "伊雷娜 · 云端飞行",
@@ -29,16 +29,20 @@
     ],
     "promptProse": "She sits astride the flying broom above the layered clouds, looking back with a confident smile. Wind streams her hair and skirt behind her as clear sunlight meets the soft light reflected from the clouds.",
     "promptTokens": [
-      "broom",
-      "flying",
-      "cloud sea",
+      "sky",
       "blue sky",
-      "wide shot",
-      "sitting astride broom",
+      "sea of clouds",
+      "flying",
+      "broom",
+      "sitting",
       "looking back",
       "confident smile",
       "wind",
-      "sunlight"
+      "flowing hair",
+      "daytime",
+      "bright sunlight",
+      "three-quarter view",
+      "wide shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -46,6 +50,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She sits astride the broom above the layered clouds."
+    "animaCaption": "Astride her flying broomstick high over a sea of sunlit clouds, she glances back with a proud, dazzling smile. High-altitude wind streams through her ashen hair and cape beneath the bright blue sky."
   }
 }

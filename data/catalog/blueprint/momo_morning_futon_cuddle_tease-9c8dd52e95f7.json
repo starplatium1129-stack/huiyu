@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_morning_futon_cuddle_tease",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1246,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "侧卧被窝内手撑香腮贴近对方，半透薄纱睡裙露出深邃乳沟，爱心尾巴暗中缠腿调情",
     "camera": "close-up two-shot, side view",
@@ -26,16 +26,19 @@
     "promptTokens": [
       "1girl",
       "1boy",
+      "yuuki rito",
+      "lying on side",
       "under covers",
       "chin in hand",
+      "demon tail",
+      "teasing smile",
       "bed",
       "morning",
-      "lying",
+      "window light",
       "morning light",
       "warm lighting",
-      "close up two-shot",
-      "side view",
-      "yuuki rito"
+      "from side",
+      "close-up"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -53,7 +56,7 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "group",
-    "animaCaption": "Pink-bobbed Momo rests her chin in her palm on the left. Facing her from the right pillow, short spiky brown-haired Rito wears a blue pajama top. Her tail curls around his lower leg beneath the bedding.",
+    "animaCaption": "Under the white duvet, Momo props her chin in one palm beside tousled brown-haired Rito in his blue pajama top, her tail curling around his leg. Cool morning window light and warm bedside glow catch her teasing smile.",
     "characterTokens": [
       "yuuki rito"
     ]

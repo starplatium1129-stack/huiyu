@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_bonfire_festival_yukata",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1954,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_ichika_bonfire_festival_yukata",
     "title": "中野一花 · 夏夜祭典的烟火侧影",
@@ -21,15 +21,15 @@
     "promptProse": "Standing near a vibrant red shrine torii gate during a summer festival, Nakano Ichika watches brilliant fireworks illuminate the night sky. The colorful ambient bursts highlight her profile and her delicate, nostalgic expression.",
     "promptTokens": [
       "shrine",
-      "stone_stairs",
+      "stone stairs",
       "fireworks",
-      "holding_fan",
-      "looking_up",
+      "holding fan",
+      "looking up",
       "profile",
-      "romantic_smile",
-      "lantern_light",
-      "warm_lighting",
-      "cowboy_shot"
+      "romantic smile",
+      "lantern light",
+      "warm lighting",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Holding a paper fan on the shrine steps, she looks up at the vibrant fireworks in warm lantern light.",

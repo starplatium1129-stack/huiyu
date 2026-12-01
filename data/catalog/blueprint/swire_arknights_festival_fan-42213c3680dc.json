@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_festival_fan",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3115,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.136Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "swire_arknights_festival_fan",
     "characterId": "swire_arknights",
@@ -30,18 +30,23 @@
       "medium close-up"
     ],
     "promptProse": "In a luxurious banquet ballroom, Swire leans forward across a linen-clad table, playfully concealing her smile behind a painted silk folding fan. Her sharp, calculating golden eyes and raised brow gaze intently at the viewer beneath glittering crystal chandeliers.",
-    "animaCaption": "Peeking over the edge of her painted silk fan, she arches an eyebrow at the viewer, challenging them to guess her next move.",
+    "animaCaption": "In the festive banquet hall, she hides her smile behind a painted silk folding fan and arches a playful eyebrow over its rim at you. Warm crystal chandelier light glints across her sharp golden eyes.",
     "promptTokens": [
-      "holding silk folding fan",
-      "fan partially covering face",
+      "1girl",
+      "solo",
       "leaning forward",
+      "holding folding fan",
+      "fan covering mouth",
       "arched eyebrow",
+      "playful gaze",
       "looking at viewer",
-      "playful smile",
       "banquet hall",
       "crystal chandelier",
-      "warm festive lighting",
-      "medium close-up"
+      "night",
+      "warm lighting",
+      "upper body",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

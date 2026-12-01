@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_balcony_laundry_sun",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2027,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "record_store",
@@ -23,7 +23,7 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "side_ponytail",
+      "side ponytail",
       "ahoge",
       "casual",
       "t-shirt",
@@ -31,12 +31,12 @@
       "laundry",
       "bedsheet",
       "peeking",
-      "morning_sun",
+      "morning sun",
       "sunbeam",
-      "radiant_smile",
+      "radiant smile",
       "angelic",
-      "summer_sky",
-      "medium_shot"
+      "summer sky",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Nijika peeking playfully behind fresh white bedsheets on a sunny balcony.",

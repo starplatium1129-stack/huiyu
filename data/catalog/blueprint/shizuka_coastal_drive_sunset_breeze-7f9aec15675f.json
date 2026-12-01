@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_coastal_drive_sunset_breeze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2245,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:54:20.655983600+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shizuka_coastal_drive_sunset_breeze",
     "characterId": "shizuka_hiratsuka",
@@ -26,11 +26,11 @@
       "driving",
       "ocean",
       "sunset",
-      "holding_hands",
+      "holding hands",
       "laughing",
-      "wind_blown_hair",
-      "golden_hour",
-      "wide_shot"
+      "wind blown hair",
+      "golden hour",
+      "wide shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Shizuka Hiratsuka driving convertible happily along sunset coast.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_camisole_night_moonlight_stretch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2703,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "scarlet_nikke_camisole_night_moonlight_stretch",
     "characterId": "scarlet_nikke",
@@ -23,11 +23,11 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
+      "long hair",
       "ponytail",
-      "yellow_eyes",
+      "yellow eyes",
       "camisole",
-      "bare_shoulders",
+      "bare shoulders",
       "collarbone",
       "sitting",
       "tatami",
@@ -36,9 +36,9 @@
       "sheath",
       "moonlight",
       "lantern",
-      "gentle_smile",
-      "looking_at_viewer",
-      "medium_shot"
+      "gentle smile",
+      "looking at viewer",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Scarlet sitting on tatami in a crimson camisole with her katana under moonlight.",

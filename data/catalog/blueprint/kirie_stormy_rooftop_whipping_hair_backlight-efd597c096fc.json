@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_stormy_rooftop_whipping_hair_backlight",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2365,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:54:20.655983600+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kirie_stormy_rooftop_whipping_hair_backlight",
     "characterId": "kagari_no_kirie",
@@ -22,15 +22,15 @@
     "promptProse": "Against a dark stormy sky on a school rooftop, Kirie floor-length black hair whips in the wind as she turns with piercing ruby eyes.",
     "promptTokens": [
       "rooftop",
-      "chainlink_fence",
-      "strong_wind",
-      "hair_flapping",
-      "black_skirt",
-      "black_thighhighs",
-      "overcast_sky",
-      "cold_gaze",
+      "chainlink fence",
+      "strong wind",
+      "hair flapping",
+      "black skirt",
+      "black thighhighs",
+      "overcast sky",
+      "cold gaze",
       "backlight",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kirie standing against the stormy sky on a school roof, immense black hair whipping in the wind.",

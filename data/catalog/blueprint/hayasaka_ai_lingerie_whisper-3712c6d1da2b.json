@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3526,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hayasaka_ai_lingerie_whisper",
     "characterId": "hayasaka_ai",
@@ -37,19 +37,31 @@
       "undercover_exhaustion"
     ],
     "promptTokens": [
-      "ice blue silk slip",
-      "soaking feet in basin",
-      "tired deadpan face",
-      "short blonde hair",
-      "modern room",
-      "blue lighting",
-      "dim lighting",
-      "ambient lighting"
+      "sitting on bed",
+      "foot bath basin",
+      "soaking feet",
+      "hand in hair",
+      "hair clip removed",
+      "tired expression",
+      "deadpan",
+      "looking at viewer",
+      "private bedroom",
+      "cool blue lighting",
+      "dim ambient lighting",
+      "eye level",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Ai Hayasaka finally shedding her exhaustive double life in the quiet safety of her private bedroom. Dressed in a streamlined ice-blue silk slip chemise, she sits along the mattress soaking her tired feet in a warm wooden herbal foot basin. Running a hand through her unstyled blonde locks with a weary, unbothered deadpan gaze, she savors the bliss of zero expectations. Subdued indirect cool blue night lighting wraps the private bedroom in serene quiet, glinting softly along her icy blue silk camisole and bare legs.",
-    "animaCaption": "Ai Hayasaka finally shedding her exhaustive double life in the quiet safety of her private bedroom. Dressed in a streamlined ice-blue silk slip chemise, she sits along the mattress soaking her tired feet in a warm wooden herbal foot basin. Subdued indirect cool blue night lighting wraps the private bedroom in serene quiet, glinting softly along her icy blue silk camisole and bare legs.",
-    "nsfwTokens": [],
+    "animaCaption": "Perched on her bed in an ice-blue silk slip with her bare feet soaking in a foot basin, Hayasaka loosens her blonde hair and sends a weary deadpan glance. Dim cool-blue night lighting glints softly across the satin.",
+    "nsfwTokens": [
+      "ice blue silk slip",
+      "spaghetti straps",
+      "satin sheen",
+      "bare shoulders",
+      "bare legs",
+      "barefoot"
+    ],
     "nsfwProse": ""
   }
 }

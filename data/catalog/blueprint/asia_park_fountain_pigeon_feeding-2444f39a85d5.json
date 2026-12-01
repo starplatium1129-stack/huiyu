@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_park_fountain_pigeon_feeding",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2234,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "asia_park_fountain_pigeon_feeding",
     "characterId": "asia_argento",
@@ -25,10 +25,10 @@
       "fountain",
       "pigeons",
       "doves",
-      "clasped_hands",
-      "happy_smile",
-      "golden_sunlight",
-      "wide_shot"
+      "clasped hands",
+      "happy smile",
+      "golden sunlight",
+      "wide shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Asia Argento smiling angelic with doves at a sparkling park fountain.",

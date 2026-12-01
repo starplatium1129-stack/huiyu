@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_bridal_vow_white_chapel",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 1356,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "双手捧白花站在彩窗光柱中，抬头向走近的伴侣露出含泪浅笑",
     "adult": false,
@@ -30,7 +30,6 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "vladilena_millize",
       "bouquet",
       "chapel",
       "noon",

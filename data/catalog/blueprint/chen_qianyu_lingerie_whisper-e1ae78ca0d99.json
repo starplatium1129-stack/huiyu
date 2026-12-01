@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3404,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "chen_qianyu_lingerie_whisper",
     "characterId": "chen_qianyu",
@@ -37,17 +37,25 @@
       "martial_artist"
     ],
     "promptTokens": [
-      "black modal tank top",
-      "joggers",
-      "cleaning sword",
+      "minimalist quarters",
       "training mat",
+      "kneeling",
+      "black tank top",
+      "fitted top",
+      "joggers",
+      "barefoot",
       "low ponytail",
-      "sharp eyes",
-      "morning light"
+      "cleaning sword",
+      "holding cloth",
+      "scabbard",
+      "focused",
+      "morning light",
+      "from side",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Chen Qianyu performing her dawn sword maintenance routine within her minimalist base quarters. Dressed in a sleek obsidian-black athletic modal tank top and tapered lounge joggers, she rests on one knee over a woven mat, carefully polishing her scabbard. Her disciplined dark eyes lift toward the entrance with calm, martial focus as morning light cuts through the steel vents.",
-    "animaCaption": "Chen Qianyu performing her dawn sword maintenance routine within her minimalist base quarters. Dressed in a sleek obsidian-black athletic modal tank top and tapered lounge joggers, she rests on one knee over a woven mat, carefully polishing her scabbard.",
+    "animaCaption": "Kneeling on one knee on the woven mat in a fitted black modal tank top and joggers, she wipes her sword scabbard cleanly with a soft cloth. Crisp dawn light from the base vents glints along the steel sheath.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

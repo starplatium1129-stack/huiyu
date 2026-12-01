@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_golden_hour_tide_wading_reverie",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2336,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shiroha_golden_hour_tide_wading_reverie",
     "characterId": "naruse_shiroha",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "ocean",
       "sunset",
-      "golden_hour",
-      "wading_water",
-      "wet_hair",
-      "looking_back",
-      "gentle_smile",
-      "water_ripples",
-      "medium_shot"
+      "golden hour",
+      "wading water",
+      "wet hair",
+      "looking back",
+      "gentle smile",
+      "water ripples",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Shiroha standing in glowing sunset waves, looking back with a soft tender smile.",

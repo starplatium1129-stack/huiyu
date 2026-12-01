@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1664,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "cartethyia_r18_b9_02",
     "title": "卡提希娅 · 圣泉洗礼池水雾中的圣洁水光湿身",
@@ -32,19 +32,20 @@
     ],
     "promptProse": "She sits leaning against the underground spring's edge with one hand beneath the glowing water between her thighs. Mana lights drift across the surface. Thin white gauze rests against her in the water.",
     "promptTokens": [
-      "nude",
       "sacred spring",
-      "thin white gauze",
-      "wet fabric",
-      "see-through",
-      "bathing",
-      "masturbation",
-      "glowing water",
+      "underground pool",
+      "night",
       "sitting",
       "leaning back",
-      "water",
+      "bathing",
+      "wet fabric",
+      "white gauze",
+      "see-through",
       "steam",
       "teary eyes",
+      "blush",
+      "water reflection light",
+      "dim lighting",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -54,8 +55,11 @@
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "nsfwTokens": [
+      "nude",
+      "bare breasts",
       "nipples",
-      "pussy"
+      "pussy",
+      "masturbation"
     ],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
@@ -64,6 +68,6 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests against the spring edge beneath drifting mana lights."
+    "animaCaption": "Nude beneath clinging wet white gauze, she leans against the marble spring edge with one hand caressing herself underwater between her thighs. Shimmering pool light and steam trace her bare breasts and teary flush."
   }
 }

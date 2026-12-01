@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3313,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "katou_megumi_lingerie_whisper",
     "characterId": "katou_megumi",
@@ -37,19 +37,25 @@
       "main_heroine_presence"
     ],
     "promptTokens": [
+      "medium shot",
+      "eye level",
       "white ribbed camisole",
-      "shorts",
-      "swinging legs on bed",
-      "phone in hand",
-      "brown bob hair",
-      "neutral gentle expression",
-      "soft lighting",
+      "sleep shorts",
+      "spaghetti straps",
+      "bare legs",
+      "barefoot",
+      "sitting on bed",
+      "dangling legs",
+      "holding smartphone",
+      "looking at viewer",
+      "calm gentle expression",
+      "bedroom",
       "ceiling light",
-      "warm lighting"
+      "soft warm lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Megumi Kato exuding her quietly unbeatable main-heroine aura from the edge of the bed late in the evening. Wearing an understated ivory-white ribbed cotton camisole and matching sleep shorts, she lazily swings her bare feet while texting on her phone. Turning her head with her trademark tranquil, unruffled gaze, her soft brown eyes welcome the viewer with effortless domestic peace. A quiet diffused ceiling lamp sheds gentle, unpretentious warm illumination across the clean bedroom, softly highlighting her relaxed profile and mobile screen.",
-    "animaCaption": "Megumi Kato exuding her quietly unbeatable main-heroine aura from the edge of the bed late in the evening. Wearing an understated ivory-white ribbed cotton camisole and matching sleep shorts, she lazily swings her bare feet while texting on her phone. A quiet diffused ceiling lamp sheds gentle, unpretentious warm illumination across the clean bedroom, softly highlighting her relaxed profile and mobile screen.",
+    "animaCaption": "Seated on the bed edge in an ivory ribbed camisole and sleep shorts, she swings her bare legs while texting and turns with a calm, gentle glance. Soft ceiling light fills the quiet evening room.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

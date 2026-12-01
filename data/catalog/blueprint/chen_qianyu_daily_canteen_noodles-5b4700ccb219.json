@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_canteen_noodles",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1999,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "chen_qianyu_daily_canteen_noodles",
     "title": "陈千语 · 食堂的新口味",
@@ -19,7 +19,7 @@
       "noodles",
       "chopsticks",
       "eating",
-      "thumbs_up",
+      "thumbs up",
       "smile",
       "daylight"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_violet_slip_dressing_table_perfume",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2786,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:25:44.114Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ayase_violet_slip_dressing_table_perfume",
     "characterId": "ayase_aragaki",
@@ -21,24 +21,37 @@
     "mood": "私密深沉，致命诱惑",
     "promptProse": "Ayase Aragaki sits before an antique mahogany dressing table in the soft intimacy of her dimly-lit bedroom. Wearing a delicate lavender silk chemise with ultra-thin shoulder straps slipping slightly down her shoulder, she holds an ornate crystal atomizer, spraying a fine fragrant mist against the curve of her neck. Her reflection in the lighted vanity mirror reveals deep, passionate eyes directed toward the observer.",
     "promptTokens": [
+      "sitting",
+      "dressing table",
+      "mirror",
+      "reflection",
       "sheer violet slip",
       "silk nightgown",
-      "thin shoulder straps",
-      "sitting at vanity table",
-      "crystal perfume bottle",
-      "spraying perfume on neck",
-      "mirror reflection",
-      "warm vanity lights",
-      "intimate bedroom",
-      "seductive gaze",
-      "blush"
+      "lingerie",
+      "strap slip",
+      "bare shoulders",
+      "holding perfume bottle",
+      "spraying perfume",
+      "blush",
+      "looking at viewer",
+      "bedroom",
+      "lamp",
+      "warm lighting",
+      "dim lighting",
+      "night",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "animaCaption": "In the warm glow of her vanity mirror, Ayase spritzes crystal perfume along her exposed neck with a captivating, intimate glance.",
+    "animaCaption": "One thin strap of her sheer violet silk slip slides down her shoulder as she spritzes crystal perfume onto her neck before the vanity mirror. Warm dim lamplight catches her intense, flushed reflection.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "nsfwTokens": [
+      "cleavage",
+      "collarbone"
+    ]
   }
 }

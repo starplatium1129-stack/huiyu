@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_balcony_drink",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2994,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hoshiguma_arknights_balcony_drink",
     "characterId": "hoshiguma_arknights",
@@ -32,15 +32,18 @@
     "animaCaption": "Leaning forward on a moonlit balcony with a chilled glass lifted in hand, she meets the viewer's gaze with a confident smile. Warm lantern light softens her features against the dark railing and sparkling skyline below.",
     "promptTokens": [
       "sitting",
-      "holding glass",
+      "balcony table",
       "leaning forward",
+      "holding chilled glass",
       "looking at viewer",
       "confident smile",
-      "balcony",
-      "warm light",
-      "medium close-up",
+      "metal railing",
       "city skyline",
-      "moonlit"
+      "night",
+      "warm lantern light",
+      "moonlight",
+      "three-quarter view",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

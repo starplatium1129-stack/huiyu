@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_river_photo",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2021,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "saten_ruiko_daily_river_photo",
     "title": "佐天泪子 · 快看水面上的倒影",
@@ -19,9 +19,9 @@
       "railing",
       "reflection",
       "smartphone",
-      "taking_photo",
+      "taking photo",
       "focused",
-      "soft_sunlight"
+      "soft sunlight"
     ],
     "promptProse": "Ruiko crouches beside a riverside railing in a lemon windbreaker and navy shorts. She holds her phone low to photograph a small bird perched on the rail and its reflection in the water. Gentle late-afternoon sunlight reaches the quiet path.",
     "animaCaption": "Both hands steady the phone below the perched bird, without touching the railing.",

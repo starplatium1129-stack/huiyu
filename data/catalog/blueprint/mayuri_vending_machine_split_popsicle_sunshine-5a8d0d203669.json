@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_vending_machine_split_popsicle_sunshine",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2330,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "mayuri_vending_machine_split_popsicle_sunshine",
     "characterId": "shiina_mayuri",
@@ -21,14 +21,14 @@
     "mood": "幽微与明媚",
     "promptProse": "Standing in bright summer sunshine by a vending machine, Mayuri happily shares a split popsicle, smiling radiantly in her yellow tee.",
     "promptTokens": [
-      "vending_machine",
+      "vending machine",
       "street",
-      "summer_sunlight",
-      "holding_popsicle",
+      "summer sunlight",
+      "holding popsicle",
       "sharing",
-      "cheerful_smile",
-      "yellow_shirt",
-      "medium_shot"
+      "cheerful smile",
+      "yellow shirt",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Mayuri offering half of a double popsicle on a sunny city corner with a sunny smile.",

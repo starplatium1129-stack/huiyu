@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 129,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_03",
     "title": "尤贝尔 · 旅店里的皮带修补",
@@ -31,13 +31,22 @@
     ],
     "promptProse": "She presses the bag strap against the table with one hand and threads it through the brass buckle with the other, a small smile in the inn's window light.",
     "promptTokens": [
+      "sitting",
+      "at table",
       "bag strap",
-      "buckle",
+      "brass buckle",
+      "fixing",
+      "hands on table",
+      "small smile",
+      "looking down",
+      "window",
       "inn",
+      "indoors",
+      "afternoon",
+      "window light",
+      "soft sunlight",
       "medium shot",
-      "hands on strap",
-      "smile",
-      "window light"
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand presses the strap flat while the other threads the brass buckle."
+    "animaCaption": "Seated by the inn window in soft afternoon sunlight, she presses a leather bag strap flat on the table and threads the brass buckle tight with a quiet, pleased smile."
   }
 }

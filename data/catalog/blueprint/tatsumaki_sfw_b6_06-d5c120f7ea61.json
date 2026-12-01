@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1588,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_06",
     "title": "战栗的龙卷 · 冬夜窗边的城市",
@@ -33,14 +33,21 @@
     ],
     "promptProse": "Tatsumaki floats cross-legged before the apartment window, holding cocoa in both hands. Lamplight warms the cup while city lights reflect in her green eyes.",
     "promptTokens": [
-      "cross-legged",
       "floating",
-      "cocoa",
-      "window",
-      "medium shot",
+      "cross-legged",
+      "holding mug",
       "both hands",
+      "hot cocoa",
+      "looking out window",
+      "window",
+      "apartment",
+      "indoors",
+      "night",
       "city lights",
-      "lamplight"
+      "warm lighting",
+      "lamp light",
+      "medium shot",
+      "from side"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -51,6 +58,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands hold cocoa before the apartment window while she floats cross-legged."
+    "animaCaption": "Floating cross-legged before the tall apartment window, she cradles a warm mug of cocoa in both hands while gazing over the winter skyline. Soft lamplight warms her sweater as night city lights glint on the glass."
   }
 }

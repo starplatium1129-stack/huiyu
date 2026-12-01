@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3170,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "goldenglow_arknights_lingerie_whisper",
     "characterId": "goldenglow_arknights",
@@ -37,20 +37,31 @@
       "adorable_barber"
     ],
     "promptTokens": [
-      "cat ears frizzy",
-      "static hair",
-      "yellow floral camisole",
-      "hairbrush stuck",
+      "sitting",
+      "salon bedroom",
+      "vanity mirror",
+      "frizzy pink hair",
+      "fluffy cat ears",
+      "static electricity",
+      "hairbrush stuck in hair",
       "teary eyes",
-      "funny cute",
+      "flustered",
+      "looking at viewer",
       "fairy lights",
-      "warm lighting",
-      "soft lighting"
+      "warm peach lighting",
+      "front view",
+      "high angle"
     ],
     "negativeTokens": [],
     "promptProse": "Susie (Goldenglow) in a state of comical despair inside her personal styling salon quarters. Dressed in a charming buttercup-yellow floral cotton camisole set, her pastel pink hair and feline ears have exploded into an enormous frizzy puffball of static electricity. Clutching a hairbrush stuck in her static mane with tearful golden eyes, she whines cutely for the Doctor's rescue. A string of warm fairy lights wrapped around the vanity mirror casts a soft peach glow over her fluffy pink feline ears and flustered smile.",
-    "animaCaption": "Susie (Goldenglow) in a state of comical despair inside her personal styling salon quarters. Dressed in a charming buttercup-yellow floral cotton camisole set, her pastel pink hair and feline ears have exploded into an enormous frizzy puffball of static electricity. A string of warm fairy lights wrapped around the vanity mirror casts a soft peach glow over her fluffy pink feline ears and flustered smile.",
-    "nsfwTokens": [],
+    "animaCaption": "Seated at her salon vanity in a yellow daisy camisole and shorts, Goldenglow looks up tearfully as static puffs her pink hair and cat ears around a stuck hairbrush. Warm fairy lights frame her flustered face.",
+    "nsfwTokens": [
+      "yellow floral camisole",
+      "daisy print",
+      "frilled straps",
+      "matching shorts",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

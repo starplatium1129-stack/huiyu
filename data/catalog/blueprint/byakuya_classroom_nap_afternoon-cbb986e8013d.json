@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_classroom_nap_afternoon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 830,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "趴在课桌上睡着了",
     "adult": false,
@@ -24,15 +24,19 @@
     "promptProse": "She sleeps on folded arms with a coat over her shoulders. Afternoon light touches the scattered books and her hair beside the window.",
     "promptTokens": [
       "classroom",
-      "coat",
+      "sitting",
       "desk",
       "books",
       "sleeping",
+      "closed eyes",
       "head on arms",
-      "afternoon",
-      "medium shot",
       "folded arms",
-      "window light"
+      "coat over shoulders",
+      "afternoon",
+      "window light",
+      "warm sunlight",
+      "slightly high angle",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +51,6 @@
     ],
     "timeOfDay": "afternoon",
     "title": "深森白夜 · 教室午睡",
-    "animaCaption": "Her head rests on folded arms beneath the coat."
+    "animaCaption": "Resting her cheek on folded arms atop the classroom desk, she sleeps deeply beneath a coat draped gently over her shoulders. Warm afternoon window light softens her pale hair across open textbooks."
   }
 }

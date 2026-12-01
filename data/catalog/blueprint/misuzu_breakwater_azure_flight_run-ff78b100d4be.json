@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_breakwater_azure_flight_run",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2583,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "misuzu_breakwater_azure_flight_run",
     "title": "神尾观铃 · 苍穹长堤上的展翼飞奔",
@@ -23,12 +23,12 @@
       "breakwater",
       "ocean",
       "horizon",
-      "arms_outstretched",
+      "arms outstretched",
       "running",
-      "radiant_smile",
-      "bright_sunlight",
-      "summer_sky",
-      "wide_shot"
+      "radiant smile",
+      "bright sunlight",
+      "summer sky",
+      "wide shot"
     ],
     "animaCaption": "Dazzling summer sun illuminates her outstretched arms as she runs along the seawall toward the horizon.",
     "characterId": "kamio_misuzu",

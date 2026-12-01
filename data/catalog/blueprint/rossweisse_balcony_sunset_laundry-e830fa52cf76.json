@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_balcony_sunset_laundry",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2228,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "rossweisse_balcony_sunset_laundry",
     "characterId": "rossweisse",
@@ -22,14 +22,14 @@
     "promptProse": "Hanging clean sheets on a sunset balcony, Rossweisse turns back with windblown silver hair, smiling lovingly in golden hour light.",
     "promptTokens": [
       "balcony",
-      "hanging_clothes",
+      "hanging clothes",
       "laundry",
       "bedsheet",
-      "looking_back",
-      "gentle_smile",
+      "looking back",
+      "gentle smile",
       "sunset",
-      "golden_hour",
-      "medium_shot"
+      "golden hour",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Rossweisse looking back gently while hanging laundry on a sunset balcony.",

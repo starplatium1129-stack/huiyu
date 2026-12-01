@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1568,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_06",
     "title": "拉芙塔莉雅 · 冬夜壁炉前的信",
@@ -33,13 +33,21 @@
     ],
     "promptProse": "Beside the inn hearth, she folds the finished letter carefully in both hands, ears lowered as firelight warms the paper.",
     "promptTokens": [
-      "folding paper",
+      "sitting",
+      "holding letter",
       "letter",
+      "folding paper",
+      "wooden desk",
       "fireplace",
       "inn",
-      "both hands",
+      "looking down",
+      "gentle expression",
+      "indoors",
+      "night",
       "firelight",
-      "medium shot"
+      "warm lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +60,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She carefully folds the finished letter beside the inn hearth, ears lowered."
+    "animaCaption": "Near a crackling inn hearth on a winter night, she lowers her ears and carefully creases an unaddressed letter to her homeland with both hands. Soft amber firelight warms the folded paper and her quiet, wistful gaze."
   }
 }

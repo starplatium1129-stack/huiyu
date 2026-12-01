@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_church_garden_flower_picking",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2232,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "asia_church_garden_flower_picking",
     "characterId": "asia_argento",
@@ -24,12 +24,12 @@
       "garden",
       "church",
       "flower",
-      "holding_flower",
+      "holding flower",
       "kneeling",
       "blushing",
-      "sweet_smile",
+      "sweet smile",
       "daylight",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Asia Argento placing a daisy into partner pocket in church garden.",

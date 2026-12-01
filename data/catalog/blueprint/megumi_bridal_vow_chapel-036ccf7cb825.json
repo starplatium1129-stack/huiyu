@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_bridal_vow_chapel",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1442,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "megumi_bridal_vow_chapel",
     "title": "加藤惠 · 礼堂里系好的花束缎带",
@@ -31,14 +31,19 @@
     ],
     "promptProse": "With the bouquet resting against her waist, she draws its ribbon ends snug and lifts a small, sincere smile toward the viewer in the colored window light.",
     "promptTokens": [
-      "bouquet",
-      "ribbon on bouquet",
-      "chapel window",
-      "bob cut",
+      "standing",
+      "chapel",
+      "stained glass",
       "holding bouquet",
-      "ribbon pull",
-      "sincere smile",
-      "colored light"
+      "ribbon",
+      "tying ribbon",
+      "bob cut",
+      "bridal veil",
+      "gentle smile",
+      "looking at viewer",
+      "afternoon",
+      "window light",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +54,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She draws the bouquet ribbons snug against her waist."
+    "animaCaption": "Beside the tall stained-glass chapel windows, Megumi pulls the satin ribbon snugly around her bridal bouquet at her waist and lifts a quiet, deeply sincere smile beneath her veil. Soft afternoon colored light drifts over her ivory lace gown."
   }
 }

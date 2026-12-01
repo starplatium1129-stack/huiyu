@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3342,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "chloe_von_einzbern_lingerie_whisper",
     "characterId": "chloe_von_einzbern",
@@ -37,21 +37,31 @@
       "succubus_playful"
     ],
     "promptTokens": [
-      "tanned",
-      "pink lace babydoll",
-      "upside down on bed",
-      "licking lip",
-      "pulling collar",
-      "amber eyes",
-      "seductive",
+      "bedroom",
+      "bed",
+      "lying",
+      "on back",
+      "upside down",
+      "head hanging off bed",
+      "tanned skin",
+      "licking lips",
+      "smirk",
+      "reaching out",
       "moonlight",
       "window light",
-      "rim lighting"
+      "rim lighting",
+      "pov",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Chloe von Einzbern (Kuro) teasing the viewer while hanging upside down off the edge of a bed at midnight. Sporting a seductive fuchsia-pink strappy lace babydoll over her warm tanned skin, her dark crimson hair cascades toward the carpet. Licking her lip mischievously while reaching out to tug the viewer's shirt, her amber eyes glitter with vampiric, playful appetite. Silvery midnight moonlight streams through the bay window, etching crisp rim highlights along her sun-kissed skin and the dark lace trims of her lingerie.",
-    "animaCaption": "Chloe von Einzbern (Kuro) teasing the viewer while hanging upside down off the edge of a bed at midnight. Sporting a seductive fuchsia-pink strappy lace babydoll over her warm tanned skin, her dark crimson hair cascades toward the carpet. Silvery midnight moonlight streams through the bay window, etching crisp rim highlights along her sun-kissed skin and the dark lace trims of her lingerie.",
-    "nsfwTokens": [],
+    "animaCaption": "Hanging upside down off the bed edge in a sheer fuchsia lace babydoll, she licks her lip and playfully tugs the viewer's collar with cascading hair. Midnight moonlight outlines her tanned skin and strappy lace.",
+    "nsfwTokens": [
+      "pink babydoll",
+      "sheer lace",
+      "lingerie",
+      "bare legs"
+    ],
     "nsfwProse": ""
   }
 }

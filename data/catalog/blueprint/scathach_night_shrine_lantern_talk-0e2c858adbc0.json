@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_night_shrine_lantern_talk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 247,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "scathach_night_shrine_lantern_talk",
     "title": "斯卡哈 · 灯笼夜祠的师匠嘱托",
@@ -33,15 +33,18 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "companion",
-      "shrine",
       "sitting",
-      "lantern",
+      "shoulder to shoulder",
+      "stone steps",
+      "shrine",
+      "stone lantern",
+      "shared coat",
+      "night",
+      "lantern light",
+      "moonlight",
       "from behind",
       "wide shot",
-      "shoulder to shoulder",
-      "lantern light",
-      "moonlight"
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -56,6 +59,6 @@
       "romance"
     ],
     "compositionIntent": "group",
-    "animaCaption": "A man with a short black buzz cut and broad shoulders in a cream cable-knit sweater sits on the right side of the shrine steps. At his left, Scathach's very long purple hair falls behind her as she shares her coat across their knees. The shot looks down the stone steps from behind them toward the lanterns and the town below."
+    "animaCaption": "Seated shoulder to shoulder on the shrine steps with her coat draped across their knees, Scathach and her companion gaze toward the distant town lights. Warm stone lanterns and moonlight frame them from behind."
   }
 }

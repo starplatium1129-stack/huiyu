@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_living_room_lollipop_pout",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2250,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kotori_living_room_lollipop_pout",
     "characterId": "kotori_itsuka",
@@ -21,16 +21,16 @@
     "mood": "傲娇与温存",
     "promptProse": "Sitting cross-legged on a sunny sofa with white ribbons, Kotori Itsuka twirls a lollipop, kicking feet and pouting for pats with adorable red eyes.",
     "promptTokens": [
-      "living_room",
+      "living room",
       "sofa",
       "sitting",
       "lollipop",
       "candy",
-      "kicking_legs",
+      "kicking legs",
       "pouting",
       "blushing",
       "daylight",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kotori Itsuka twirling lollipop on living room sofa with cute pout.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_hsr_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3387,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "firefly_hsr_lingerie_whisper",
     "characterId": "firefly_hsr",
@@ -38,23 +38,33 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "mint and white chiffon camisole",
-      "rooftop railing",
-      "dangling bare feet",
-      "eating oak cake roll",
-      "silver hair",
-      "glowing cyan eyes",
-      "dreamscape skyline",
-      "starry sky",
+      "sitting on railing",
+      "rooftop ledge",
+      "dangling feet",
+      "holding cake roll",
       "looking back",
-      "slightly low angle",
+      "gentle smile",
+      "dreamscape skyline",
+      "sea of clouds",
+      "starry sky",
+      "starlight",
+      "soft rim light",
+      "ambient night lighting",
+      "low angle",
       "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Captured from an ethereal slightly low three-quarter angle at the precipice of her secret dreamscape rooftop, Firefly wears a delicate mint-cyan and alabaster chiffon camisole set with softly fluttering hems. Dangling her bare feet above a luminous sea of clouds while nibbling an oak cake roll, she turns back with tender gratitude beneath the starlit sky.",
-    "animaCaption": "Framed from a dreamy slightly low three-quarter angle beside her secret dreamscape rooftop ledge beneath glowing clouds and stars, Firefly dangles her bare feet in a fluttering mint-cyan and white chiffon camisole set while nibbling an oak cake roll and glancing back with radiant, grateful eyes.",
-    "nsfwTokens": [],
+    "animaCaption": "Perched barefoot on the rooftop railing in a mint-and-white chiffon camisole and ruffled shorts, Firefly nibbles an oak cake roll and glances back warmly. Starlight and aurora light shimmer over the dreamscape clouds.",
+    "nsfwTokens": [
+      "mint chiffon camisole",
+      "white lace trim",
+      "ruffled shorts",
+      "bare shoulders",
+      "bare thighs",
+      "barefoot"
+    ],
     "nsfwProse": ""
   }
 }

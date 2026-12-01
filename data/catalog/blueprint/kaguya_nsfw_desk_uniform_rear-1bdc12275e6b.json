@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_desk_uniform_rear",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1406,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "撑长桌塌腰翘臀更衣整理受力，裙摆掀起黑丝勒大腿，咬手背回眸羞怯隐忍",
     "adult": true,
@@ -27,23 +27,17 @@
     "outfitId": "official_shuchiin_uniform",
     "promptProse": "Adult Kaguya leans over the council desk with her skirt raised to her waist and her tights lowered to her thighs. One hand grips the desk while she bites the back of the other and looks over her shoulder. One side of her folded ponytail has come loose; streetlight enters through the window and edges the uniform.",
     "promptTokens": [
-      "adult",
-      "office",
-      "wooden desk",
-      "skirt lift",
-      "pantyhose pull",
-      "black pantyhose",
-      "crotchless panties",
-      "bent over",
+      "cowboy shot",
+      "pov",
+      "from behind",
       "looking back",
-      "biting hand",
-      "wide shot",
-      "white blouse",
-      "black pinafore dress",
+      "bent over",
       "hand on desk",
-      "loose hair",
-      "streetlight",
-      "pov"
+      "biting hand",
+      "black uniform dress",
+      "wooden desk",
+      "window light",
+      "dim night lighting"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -60,7 +54,14 @@
     ],
     "timeOfDay": "放学后深夜",
     "title": "四宫辉夜 · 成年同事会室的秘密放学后",
-    "nsfwTokens": [],
-    "animaCaption": "Her tights rest at her thighs; one side of her folded ponytail has come loose."
+    "nsfwTokens": [
+      "skirt lift",
+      "pantyhose pull",
+      "black pantyhose",
+      "crotchless panties",
+      "ass",
+      "heavy blush"
+    ],
+    "animaCaption": "Bent over the council desk with her uniform skirt lifted and black pantyhose pulled to her thighs, she bares her crotchless panties while biting her hand and glancing back. Pale streetlight edges her flushed face."
   }
 }

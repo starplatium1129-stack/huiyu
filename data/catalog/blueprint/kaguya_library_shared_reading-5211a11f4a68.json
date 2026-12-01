@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_library_shared_reading",
-  "revision": 10,
+  "revision": 12,
   "sortOrder": 1400,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "并肩共读留三厘米距离，侧脸微近，余光偷看",
     "adult": false,
@@ -29,7 +29,6 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "shinomiya_kaguya",
       "reading",
       "open books",
       "library",

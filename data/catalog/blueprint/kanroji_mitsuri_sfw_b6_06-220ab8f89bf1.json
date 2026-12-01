@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1463,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "冬夜屋内，她捧着热茶与草莓大福，脸颊被热气熏得微红",
     "adult": false,
@@ -25,16 +25,20 @@
     "outfitId": "sfw_home",
     "promptProse": "Startled by the familiar name, Mitsuri holds her teacup steady and blushes, her free hand lifted toward her mouth. Lamplight catches the steam beside the strawberry daifuku.",
     "promptTokens": [
-      "teacup",
+      "medium shot",
+      "eye level",
+      "three-quarter view",
+      "sitting",
+      "holding teacup",
+      "hand near mouth",
       "strawberry daifuku",
+      "steam",
+      "heavy blush",
+      "shy smile",
       "indoors",
       "winter",
-      "medium shot",
-      "holding cup",
-      "blush",
-      "steam",
-      "shy smile",
-      "lamplight"
+      "table lamp",
+      "warm lighting"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -53,6 +57,6 @@
     ],
     "timeOfDay": "傍晚或夜间",
     "title": "甘露寺蜜璃 · 冬夜的草莓大福",
-    "animaCaption": "Her free hand lifts toward her mouth while she keeps the teacup steady."
+    "animaCaption": "Steadying her steaming teacup beside a plate of strawberry daifuku, she lifts her free hand toward her mouth with a flustered, rosy blush. Soft warm lamplight fills the cozy winter tea room."
   }
 }

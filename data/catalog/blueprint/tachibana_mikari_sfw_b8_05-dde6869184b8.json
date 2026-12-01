@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1679,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_05",
     "title": "橘美花莉 · 海滨主题咖啡的限定造型",
@@ -34,13 +34,21 @@
     ],
     "promptProse": "Seated beside the sunlit beach stall, Mikari brushes her hair back for the camera while holding a Miriella-printed iced drink.",
     "promptTokens": [
-      "iced drink",
-      "beach cafe",
-      "medium shot",
       "sitting",
       "holding drink",
-      "hair touch",
-      "afternoon light"
+      "iced drink",
+      "hair tuck",
+      "playful smile",
+      "looking at viewer",
+      "windblown hair",
+      "beach cafe",
+      "ocean",
+      "outdoors",
+      "afternoon",
+      "warm sunlight",
+      "dappled light",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -53,6 +61,6 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She brushes her hair back for the camera while holding the Miriella-printed iced drink."
+    "animaCaption": "Beside the beach cafe stall, she holds up a printed iced drink and brushes windblown hair behind her shoulder with a bright, playful smile. Warm afternoon sunlight shimmers across her gold swimsuit and sheer wrap."
   }
 }

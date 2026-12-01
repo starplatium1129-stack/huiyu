@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasumigaoka_utaha_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3198,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kasumigaoka_utaha_lingerie_whisper",
     "characterId": "kasumigaoka_utaha",
@@ -37,20 +37,26 @@
       "femme_fatale_author"
     ],
     "promptTokens": [
-      "wine red silk slip",
+      "cowboy shot",
+      "slightly low angle",
+      "three-quarter view",
+      "burgundy silk slip",
+      "high slit",
       "sheer black pantyhose",
+      "sitting",
+      "swivel chair",
       "crossed legs",
       "dangling slipper",
       "glasses",
+      "smirk",
+      "looking at viewer",
       "laptop",
-      "seductive smirk",
       "desk lamp",
-      "dim lighting",
-      "warm lighting"
+      "warm dim lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Utaha Kasumigaoka commanding the room from her swivel chair in a luxury hotel suite while writing her novel. Dressed in a provocative wine-red silk slip with a sky-high slit revealing her flawless sheer black pantyhose-clad legs, she lounges with crossed thighs, a hotel slipper dangling from her pointed toe. Peering over her glasses with a venomous, intoxicating smirk, she challenges the viewer. The narrow warm beam of an antique brass desk lamp pools across manuscript pages and black coffee mugs, casting long sultry shadows over her crossed legs.",
-    "animaCaption": "Utaha Kasumigaoka commanding the room from her swivel chair in a luxury hotel suite while writing her novel. Dressed in a provocative wine-red silk slip with a sky-high slit revealing her flawless sheer black pantyhose-clad legs, she lounges with crossed thighs, a hotel slipper dangling from her pointed toe. The narrow warm beam of an antique brass desk lamp pools across manuscript pages and black coffee mugs, casting long sultry shadows over her crossed legs.",
+    "animaCaption": "Lounging in the hotel swivel chair in a high-slit burgundy silk slip and sheer black pantyhose, she dangles a slipper from one crossed foot and smirks over her glasses. Warm desk lamplight pools across the suite.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

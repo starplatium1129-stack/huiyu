@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_hotel_suit",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 565,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "坐在落地窗前的轮椅上侧身回眸，夜色与微光交织",
     "adult": true,
@@ -38,7 +38,7 @@
     "promptTokens": [
       "sitting",
       "wheelchair",
-      "looking back",
+      "looking over shoulder",
       "biting lip",
       "blush",
       "window",

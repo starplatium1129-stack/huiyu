@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_brunestud_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3306,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "arcueid_brunestud_lingerie_whisper",
     "characterId": "arcueid_brunestud",
@@ -37,17 +37,30 @@
       "pure_vampire"
     ],
     "promptTokens": [
+      "lying on stomach",
+      "on bed",
+      "white sheets",
       "white silk slip",
-      "lying on bed",
-      "cheeks in hands",
+      "lingerie",
+      "elbows on bed",
+      "chin on hands",
       "feet up",
-      "ruby red eyes",
-      "moonlight skylight"
+      "barefoot",
+      "looking at viewer",
+      "playful smile",
+      "skylight",
+      "moonlight",
+      "night",
+      "medium shot",
+      "high angle"
     ],
     "negativeTokens": [],
     "promptProse": "Arcueid Brunestud lounging playfully across a white linen bed beneath an expansive rooftop skylight washed in luminous lunar light. Wearing a sleek, pristine white high-neck silk slip chemise, she props her cheeks within both hands while kicking her bare feet up lazily. Her mesmerizing ruby-red eyes lock onto the viewer with untamed, cat-like innocence and irresistible charm.",
-    "animaCaption": "Arcueid Brunestud lounging playfully across a white linen bed beneath an expansive rooftop skylight washed in luminous lunar light. Wearing a sleek, pristine white high-neck silk slip chemise, she props her cheeks within both hands while kicking her bare feet up lazily.",
-    "nsfwTokens": [],
+    "animaCaption": "Full moonlight pours through the skylight onto her pure-white silk slip as she lies on her stomach across white sheets, cupping her cheeks with bare feet kicked playfully up. Curious ruby eyes lock onto the viewer.",
+    "nsfwTokens": [
+      "bare back",
+      "bare thighs"
+    ],
     "nsfwProse": ""
   }
 }

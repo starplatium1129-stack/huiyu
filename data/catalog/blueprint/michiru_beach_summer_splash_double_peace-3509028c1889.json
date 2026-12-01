@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_beach_summer_splash_double_peace",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1791,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "michiru_beach_summer_splash_double_peace",
     "title": "松岛满 · 盛夏碧海浪花飞溅的双V跃动",
@@ -50,35 +50,27 @@
       "wide_angle"
     ],
     "promptTokens": [
-      "sandy beach",
-      "turquoise ocean",
-      "crashing waves",
-      "water splash",
       "jumping",
       "mid-air",
       "double peace sign",
-      "beaming smile",
-      "open mouth",
       "laughing",
-      "bleached hair",
-      "twintails",
-      "very long hair",
+      "open mouth",
+      "beach",
+      "ocean",
+      "crashing waves",
+      "water splash",
       "wet skin",
-      "glistening droplets",
-      "summer sunshine",
-      "lens flare",
-      "dynamic angle",
-      "low angle",
-      "from below",
-      "three-quarter view",
-      "water reflection",
       "barefoot",
-      "wide shot"
+      "sunlight",
+      "noon",
+      "wide shot",
+      "low angle",
+      "three-quarter view"
     ],
     "promptProse": "Captured from an energetic low three-quarter wide action freeze-frame just above the breaking surf, Michiru springs high into the summer air flashing double V signs with a huge beaming grin as glittering turquoise water splashes beneath her airborne feet.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Frozen from an exuberant low three-quarter wide angle skimming the surf, Michiru leaps mid-air in her lemon-yellow bikini flashing double peace signs beside her laughing cheeks as turquoise waves explode beneath her bare feet. High-speed summer sunlight turns flying droplets and long blonde twintails into sparkling streaks."
+    "animaCaption": "Leaping barefoot above the breaking turquoise surf in her yellow string bikini, Michiru flashes double peace signs beside her laughing cheeks as long blonde twintails whip through the spray. Bright noon sunlight turns every flying droplet into crisp sparkle."
   }
 }

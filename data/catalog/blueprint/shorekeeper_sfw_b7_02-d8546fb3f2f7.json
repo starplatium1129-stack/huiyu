@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1640,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_02",
     "title": "守岸人 · 观测记录的书写",
@@ -32,13 +32,21 @@
     ],
     "promptProse": "Shorekeeper pauses with a fingertip beside the tide chart at an entry about someone familiar; its blue display lights her hand and emerging smile.",
     "promptTokens": [
-      "hologram",
+      "1girl",
+      "solo",
+      "standing",
       "observation station",
-      "medium shot",
+      "hologram",
+      "floating screen",
       "pointing",
-      "tide chart",
-      "smile",
-      "blue display light"
+      "fingertip",
+      "gentle smile",
+      "serene expression",
+      "blue screen light",
+      "soft lighting",
+      "indoors",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her fingertip pauses beside the familiar entry on the tide chart as its display lights her emerging smile."
+    "animaCaption": "Inside the quiet observation station, her fingertip hovers beside a familiar entry on the holographic tide chart as a tender smile surfaces. Cool blue display light washes gently across her poised hand and face."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_stationery_corner_hamster_curled",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2602,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "komari_stationery_corner_hamster_curled",
     "title": "小鞠知花 · 旧文具店角落的仓鼠式蜷缩",
@@ -19,16 +19,16 @@
     "mood": "娇小治愈",
     "promptProse": "Chika Komari curls up small on a wooden stool in a cozy stationery shop, clutching a novel to her chest with a shy hamster-like gaze.",
     "promptTokens": [
-      "stationery_shop",
+      "stationery shop",
       "shelves",
       "notebooks",
-      "sitting_on_stool",
-      "curled_up",
-      "hugging_knees",
-      "holding_eraser",
-      "shy_peeking",
-      "warm_lighting",
-      "cowboy_shot"
+      "sitting on stool",
+      "curled up",
+      "hugging knees",
+      "holding eraser",
+      "shy peeking",
+      "warm lighting",
+      "cowboy shot"
     ],
     "animaCaption": "Warm shop lamps cast a protective glow around her small curled figure in the oversized cardigan.",
     "characterId": "komari_chika",

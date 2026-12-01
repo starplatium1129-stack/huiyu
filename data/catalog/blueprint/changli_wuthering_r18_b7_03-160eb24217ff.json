@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1657,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_03",
     "title": "长离 · 弈棋书阁羽衣系带被棋笥勾住的更衣事故",
@@ -33,18 +33,18 @@
     "promptProse": "Her robe tassel catches on the go bowl clasp as she leans forward with both hands braced on the desk. She looks back, the loosened fabric lit by the warm study lamp.",
     "promptTokens": [
       "study",
-      "desk",
-      "red and white feathered gown",
-      "caught clothes",
-      "open clothes",
-      "topless",
-      "bare back",
-      "leaning forward",
-      "looking back",
-      "hands on desk",
+      "wooden desk",
       "go bowl",
-      "light smile",
-      "warm lighting",
+      "night",
+      "leaning forward",
+      "hands on desk",
+      "arched back",
+      "looking back",
+      "teasing smile",
+      "white robe",
+      "feather trim",
+      "warm lamp light",
+      "soft lighting",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -53,7 +53,13 @@
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "open clothes",
+      "topless",
+      "bare back",
+      "ass",
+      "sheer stockings"
+    ],
     "nsfwProse": "",
     "outfitId": "red_white_feather_robe",
     "coverageTags": [
@@ -61,6 +67,6 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her robe tassel catches on the go bowl clasp."
+    "animaCaption": "Bracing both hands on the study desk, she leans forward as her feathered robe slips down from the go bowl clasp, exposing her bare back and curves. Warm lamp light catches her playful over-the-shoulder smile."
   }
 }

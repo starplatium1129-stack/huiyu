@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_festival_yukata_goldfish",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1355,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "蹲在金鱼摊边，举起托着红金鱼的纸网，回头向画外同伴微笑",
     "adult": false,
@@ -28,15 +28,19 @@
     "promptProse": "Still crouching beside the stall, Lena turns toward the viewer with a red goldfish resting in the raised paper net. Lantern light warms her smile while distant fireworks glimmer beyond the booths.",
     "promptTokens": [
       "hair up",
-      "goldfish scooping",
-      "festival",
-      "smile",
-      "bokeh",
       "crouching",
+      "goldfish scooping",
+      "holding paper scoop",
+      "goldfish",
       "looking back",
-      "lantern",
+      "bright smile",
+      "festival",
+      "red lanterns",
       "fireworks",
-      "medium close up"
+      "bokeh",
+      "night",
+      "warm lighting",
+      "high angle"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -52,6 +56,6 @@
     ],
     "timeOfDay": "夜晚",
     "title": "芙拉蒂蕾娜 · 夏祭浴衣与金鱼",
-    "animaCaption": "She raises the paper net with its red goldfish toward the viewer."
+    "animaCaption": "Crouched beside the festival booth with her silver hair pinned up, Lena turns back in her navy yukata and lifts a paper scoop cradling a bright red goldfish. Warm red lanterns glow across her delighted smile while distant fireworks burst overhead."
   }
 }

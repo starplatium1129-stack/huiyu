@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1536,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_05",
     "title": "宝多六花 · 哥哥住处的漫画借阅",
@@ -33,13 +33,20 @@
     ],
     "promptProse": "Cross-legged before the bookshelf, she holds the borrowed manga in one hand and tucks her hair behind an ear with the other, coffee can beside her in daylight.",
     "promptTokens": [
+      "sitting",
       "cross-legged",
+      "holding book",
       "manga",
-      "coffee can",
-      "cowboy shot",
-      "holding manga",
+      "reading",
       "hair tuck",
-      "daylight"
+      "coffee can",
+      "bookshelf",
+      "apartment",
+      "indoors",
+      "daylight",
+      "window light",
+      "cowboy shot",
+      "high angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -50,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the manga while the other tucks her hair behind an ear."
+    "animaCaption": "Cross-legged before the apartment bookshelf, she holds an open manga with one hand while lazily tucking hair behind her ear. Soft window daylight warms the canned coffee resting at her knee."
   }
 }

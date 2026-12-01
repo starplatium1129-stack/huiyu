@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_10",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 1518,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_10",
     "title": "椎名真白 · 毕业展的白色展厅",
@@ -31,14 +31,20 @@
     ],
     "promptProse": "Mashiro turns to visitors studying her large painting, hands clasped behind her back; soft gallery light falls across the canvas.",
     "promptTokens": [
-      "Mashiro Shiina",
+      "1girl",
+      "solo",
+      "standing",
       "hands behind back",
-      "painting",
-      "gallery",
-      "medium shot",
-      "looking to side",
       "clasped hands",
-      "gallery light"
+      "expressionless",
+      "looking to the side",
+      "art gallery",
+      "large painting",
+      "white room",
+      "soft lighting",
+      "gallery lighting",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +56,6 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Her hands clasp behind her back as she turns toward the visitors studying the large painting."
+    "animaCaption": "Standing before her towering canvas in the white exhibition hall, she turns aside with a calm, unreadable gaze while clasping her hands behind her back. Soft gallery light illuminates the room."
   }
 }

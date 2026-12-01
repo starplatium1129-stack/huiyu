@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_lap_pillow_sweet_slumber",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2478,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "delta_lap_pillow_sweet_slumber",
     "characterId": "delta_shadow",
@@ -24,13 +24,13 @@
       "outdoors",
       "day",
       "grass",
-      "lap_pillow",
+      "lap pillow",
       "sleeping",
-      "peaceful_expression",
-      "full_body",
-      "dappled_sunlight",
-      "warm_lighting",
-      "soft_lighting"
+      "peaceful expression",
+      "full body",
+      "dappled sunlight",
+      "warm lighting",
+      "soft lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Sleeping peacefully on a grassy lap pillow beneath the shade tree, dappled sunlight warms her relaxed expression.",

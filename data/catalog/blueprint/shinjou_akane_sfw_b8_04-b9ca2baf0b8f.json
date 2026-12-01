@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1542,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_04",
     "title": "新条茜 · 怪兽模型礼堂的粉色花嫁",
@@ -32,13 +32,21 @@
     ],
     "promptProse": "Seated beside the model display, Akane adjusts a miniature monster among her bouquet's roses in pink-gold light through the high window.",
     "promptTokens": [
-      "bouquet",
-      "monster figure",
-      "workshop",
-      "cowboy shot",
+      "1girl",
+      "solo",
       "sitting",
-      "adjusting figure",
-      "window light"
+      "wedding bouquet",
+      "roses",
+      "miniature monster figure",
+      "adjusting",
+      "looking at viewer",
+      "soft smile",
+      "workshop",
+      "dusk",
+      "window light",
+      "warm lighting",
+      "cowboy shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +59,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She arranges the miniature monster among the bouquet's roses."
+    "animaCaption": "Beside her model display in a lavender-pink wedding gown, she straightens a tiny kaiju tucked inside her rose bouquet with a softening smile. Pink-gold dusk light pours through the high window."
   }
 }

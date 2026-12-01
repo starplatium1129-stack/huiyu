@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 86,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_03",
     "title": "夜刀神十香 · 雨后水洼的小跳跃",
@@ -44,7 +44,7 @@
       "road",
       "outdoors",
       "afternoon",
-      "daylight",
+      "soft sunlight",
       "eye level",
       "full body"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_kitchen_cooking_tasting",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2172,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "d_wife_kitchen_cooking_tasting",
     "characterId": "d_killer_wife",
@@ -24,12 +24,12 @@
       "kitchen",
       "stove",
       "apron",
-      "holding_ladle",
-      "tasting_food",
-      "subtle_smile",
+      "holding ladle",
+      "tasting food",
+      "subtle smile",
       "blushing",
-      "morning_sunlight",
-      "cowboy_shot"
+      "morning sunlight",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "D offering soup from a ladle in an apron with a shy newlywed blush.",

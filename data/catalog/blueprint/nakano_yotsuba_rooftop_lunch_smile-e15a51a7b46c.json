@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_rooftop_lunch_smile",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1962,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_yotsuba_rooftop_lunch_smile",
     "title": "中野四叶 · 晴空天台的元气便当",
@@ -22,17 +22,17 @@
     "promptTokens": [
       "rooftop",
       "bench",
-      "chainlink_fence",
-      "holding_food",
+      "chainlink fence",
+      "holding food",
       "onigiri",
       "eating",
-      "puffy_cheeks",
-      "cheerful_smile",
+      "puffy cheeks",
+      "cheerful smile",
       "blush",
       "waving",
       "sunlight",
-      "blue_sky",
-      "medium_shot"
+      "blue sky",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Sitting on the sunny rooftop bench with cheeks puffed from onigiri, she waves with a bright cheerful smile.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_office_teacup",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1995,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "amiya_daily_office_teacup",
     "title": "阿米娅 · 把下午茶留在桌角",
@@ -17,11 +17,11 @@
       "office",
       "desk",
       "paperwork",
-      "holding_cup",
+      "holding cup",
       "teacup",
-      "gentle_smile",
-      "looking_at_viewer",
-      "window_light"
+      "gentle smile",
+      "looking at viewer",
+      "window light"
     ],
     "promptProse": "Amiya sits at her Rhodes Island office desk in a black field coat and blue tunic. The checked documents rest in a tidy stack while she holds a warm teacup in both hands, looking toward the viewer with a relieved smile. Afternoon window light reaches the clear corner of the desk.",
     "animaCaption": "Both gloved hands cup the teacup above its saucer; the paperwork stays to one side.",

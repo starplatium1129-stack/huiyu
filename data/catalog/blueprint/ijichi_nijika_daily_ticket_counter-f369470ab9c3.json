@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_ticket_counter",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2003,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ijichi_nijika_daily_ticket_counter",
     "title": "伊地知虹夏 · 开场前的零钱盒",
@@ -15,13 +15,13 @@
       "solo",
       "standing",
       "livehouse",
-      "ticket_counter",
+      "ticket counter",
       "coins",
-      "cash_box",
+      "cash box",
       "sorting",
-      "looking_at_viewer",
+      "looking at viewer",
       "smile",
-      "warm_lighting"
+      "warm lighting"
     ],
     "promptProse": "Before the doors open at STARRY, Nijika wears a red band T-shirt and black pleated midi skirt behind the ticket counter. She sorts coins into a small cash tray, looking up toward the viewer. Warm counter lamps light her hands and the quiet entrance.",
     "animaCaption": "The coins remain in the cash tray beneath her hands; no readable ticket text is required.",

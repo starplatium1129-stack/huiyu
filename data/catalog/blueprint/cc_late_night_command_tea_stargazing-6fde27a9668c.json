@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_late_night_command_tea_stargazing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1311,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "坐在指挥桌沿双腿交叠，端来红茶后侧首与视角并肩凝望窗外星海",
     "camera": "atmospheric slightly low three-quarter bridge angle framing crossed legs on desk edge, glowing blue star charts, and vast night window behind, cowboy shot",
@@ -57,6 +57,6 @@
     ],
     "timeOfDay": "深夜航行",
     "title": "C.C. · 深夜指挥室的热茶与星河",
-    "animaCaption": "Framed from an atmospheric slightly low three-quarter command-bridge angle against sweeping starlight, C.C. perches cross-legged on the terminal desk edge beside steaming tea looking back through cool blue hologram glow."
+    "animaCaption": "Perched cross-legged on the bridge desk edge beside a steaming teacup, she looks back from the starry window with a serene gaze. Soft blue hologram light outlines her dark velvet gown in the quiet room."
   }
 }

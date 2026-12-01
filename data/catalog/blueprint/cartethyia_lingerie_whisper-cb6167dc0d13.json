@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3358,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:42.580255300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "cartethyia_lingerie_whisper",
     "characterId": "cartethyia",
@@ -36,18 +36,28 @@
       "ethereal_calm"
     ],
     "promptTokens": [
+      "coastal terrace",
+      "lounge chair",
+      "lying",
+      "on side",
       "azure silk slip",
-      "lying on lounger",
-      "listening to ocean",
+      "bare shoulders",
+      "bare legs",
+      "barefoot",
+      "hand to ear",
       "flowing hair",
       "starry sky",
-      "glowing sea",
-      "serene"
+      "moonlight",
+      "from side",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Cartethyia resting upon a rustic wooden lounge chair on an open coastal terrace at midnight. Dressed in a fluid azure-blue silk slip dress framed with wave-like lace trims, she reclines on her side listening intently to the acoustic pulse of the tides under a sky laden with shimmering constellations.",
-    "animaCaption": "Cartethyia resting upon a rustic wooden lounge chair on an open coastal terrace at midnight. Dressed in a fluid azure-blue silk slip dress framed with wave-like lace trims, she reclines on her side listening intently to the acoustic pulse of the tides under a sky laden with shimmering constellations.",
-    "nsfwTokens": [],
+    "animaCaption": "Reclining on her side along the stone terrace lounger in a sheer azure silk slip, she rests a hand by her ear to listen to the tide. Starlight and pale sea shimmer trace her bare legs beneath the midnight sky.",
+    "nsfwTokens": [
+      "sheer fabric",
+      "lace trim"
+    ],
     "nsfwProse": ""
   }
 }

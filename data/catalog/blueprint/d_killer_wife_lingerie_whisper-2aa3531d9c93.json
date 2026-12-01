@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_killer_wife_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3452,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "d_killer_wife_lingerie_whisper",
     "characterId": "d_killer_wife",
@@ -37,19 +37,29 @@
       "deadly_wife"
     ],
     "promptTokens": [
-      "white chiffon apron chemise",
+      "kitchen",
+      "marble counter",
+      "leaning",
       "holding apple",
-      "kitchen counter",
-      "blonde hair updo",
+      "apple slice",
+      "offering food",
+      "kitchen knife",
+      "hidden dagger",
       "sweet smile",
-      "deadly wife",
+      "looking at viewer",
       "spotlight",
-      "bright lighting"
+      "warm overhead lighting",
+      "three-quarter view",
+      "upper body"
     ],
     "negativeTokens": [],
     "promptProse": "D in her 'loving wife' undercover persona, waiting by the kitchen island late in the evening. Dressed in a sheer, pleated white chiffon apron chemise featuring a deep-V neckline, she tenderly offers an apple slice. Her perfectly warm matrimonial smile is subtly sharpened by cold, calculating agent eyes as her hand brushes near a concealed ceramic blade. Bright recessed kitchen ceiling spotlights focus sharply upon the marble countertop, glinting off metallic culinary blades and her pristine white apron ties.",
-    "animaCaption": "D in her 'loving wife' undercover persona, waiting by the kitchen island late in the evening. Dressed in a sheer, pleated white chiffon apron chemise featuring a deep-V neckline, she tenderly offers an apple slice. Bright recessed kitchen ceiling spotlights focus sharply upon the marble countertop, glinting off metallic culinary blades and her pristine white apron ties.",
-    "nsfwTokens": [],
+    "animaCaption": "Leaning by the marble kitchen island in a sheer deep-V white chiffon apron chemise, she sweetly offers an apple slice while hiding a blade behind her waist. Warm ceiling spotlights glint across the counter and lace.",
+    "nsfwTokens": [
+      "white chemise",
+      "sheer apron",
+      "cleavage"
+    ],
     "nsfwProse": ""
   }
 }

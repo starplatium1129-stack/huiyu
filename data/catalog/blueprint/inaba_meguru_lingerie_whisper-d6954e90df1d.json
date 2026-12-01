@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3394,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "inaba_meguru_lingerie_whisper",
     "characterId": "inaba_meguru",
@@ -37,20 +37,25 @@
       "flustered_romance"
     ],
     "promptTokens": [
+      "medium shot",
+      "eye level",
+      "three-quarter view",
       "pink lace camisole",
-      "tap shorts",
-      "hands covering head",
-      "blush",
+      "ruffled tap shorts",
+      "bare shoulders",
+      "sitting",
+      "vanity mirror",
+      "hands on head",
       "messy hair",
-      "extensions on desk",
-      "teary amber eyes",
+      "hair extensions on desk",
+      "heavy blush",
+      "teary eyes",
       "vanity light",
-      "soft lighting",
-      "warm lighting"
+      "soft warm lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Meguru Inaba in a state of sheer romantic mortification inside her private apartment bedroom. Dressed in a delicate sakura-pink strappy lace camisole and ruffled tap shorts, she clutches both hands over her head to conceal her unstyled natural hair after taking out her extensions. Blushing furiously to the tips of her ears, she begs the viewer to avert their eyes with irresistible gyaru vulnerability. Soft diffused vanity bulb lighting surrounds the dressing mirror, casting flattering rosy illumination over her blushing face and delicate lace straps.",
-    "animaCaption": "Meguru Inaba in a state of sheer romantic mortification inside her private apartment bedroom. Dressed in a delicate sakura-pink strappy lace camisole and ruffled tap shorts, she clutches both hands over her head to conceal her unstyled natural hair after taking out her extensions. Soft diffused vanity bulb lighting surrounds the dressing mirror, casting flattering rosy illumination over her blushing face and delicate lace straps.",
+    "animaCaption": "At her vanity mirror in a sakura-pink lace camisole and ruffled tap shorts, she covers her unstyled hair with both hands and blushes furiously. Soft rosy bulb light warms her teary, flustered glance.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_rainy_bus_stop_accidental_fall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1262,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "滑坐在长椅旁，双掌撑湿地面，制服保持整齐，看向画面外的同行者。",
     "camera": "medium shot, eye-level side three-quarter view, bracing hands and bench legs visible",
@@ -22,17 +22,21 @@
     "outfitId": "sainan_uniform",
     "promptProse": "Yui braces both palms on the wet pavement after slipping beside the bench, looking toward her off-frame companion with her uniform neat. The shelter lamp from above left warms her face and hands against the cool rain beyond the roof.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "medium shot",
+      "eye level",
+      "three-quarter view",
       "sitting",
       "hands on ground",
+      "looking at another",
+      "flustered",
+      "blush",
       "bus stop",
       "bench",
-      "rain",
-      "lamplight",
-      "looking at another",
       "wet pavement",
-      "medium shot"
+      "rain",
+      "overhead lamp",
+      "warm lighting",
+      "night"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -62,6 +66,6 @@
       "to_love-ru"
     ],
     "identityProseOverride": "Kotegawa Yui from To LOVE-Ru, with very long straight black hair, a thin white hairband and golden-brown eyes.",
-    "animaCaption": "Both palms brace on wet pavement beside the bench; her uniform remains neat."
+    "animaCaption": "Seated on the wet concrete beside the bus-stop bench after slipping, she braces both palms on the ground in her neat sailor uniform with a flustered glance. Warm shelter lamplight contrasts with the night rain."
   }
 }

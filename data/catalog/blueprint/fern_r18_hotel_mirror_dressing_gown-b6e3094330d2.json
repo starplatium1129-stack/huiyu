@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_hotel_mirror_dressing_gown",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 122,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "fern_r18_hotel_mirror_dressing_gown",
     "characterId": "fern_frieren",
@@ -37,7 +37,7 @@
       "reaching back",
       "holding robe",
       "steam",
-      "warm_lighting"
+      "warm lighting"
     ],
     "negativeTokens": [],
     "adult": true,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_poolside_white_swimsuit_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 275,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "caren_nsfw_poolside_white_swimsuit_solo",
     "title": "卡莲 · 黄昏泳池白泳装的圣女卸防低吟",
@@ -49,8 +49,8 @@
       "hand between legs",
       "water reflection",
       "sunset",
-      "golden_hour",
-      "window_light"
+      "golden hour",
+      "window light"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

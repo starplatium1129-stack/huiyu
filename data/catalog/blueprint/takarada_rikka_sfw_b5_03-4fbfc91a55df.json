@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1535,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_03",
     "title": "宝多六花 · 天台午餐的耳机分享",
@@ -38,13 +38,20 @@
     ],
     "promptProse": "Seated on the rooftop bench with one earbud in, she offers the other to her offscreen companion while watching distant rooftops; shared bread rests beside her in soft daylight.",
     "promptTokens": [
-      "earphones",
-      "bread",
-      "rooftop",
-      "medium shot",
       "sitting",
-      "offering earbud",
-      "daylight"
+      "on bench",
+      "earphones",
+      "offering",
+      "bread",
+      "looking afar",
+      "gentle expression",
+      "school rooftop",
+      "chain-link fence",
+      "outdoors",
+      "daylight",
+      "soft lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -56,6 +63,6 @@
       "daily"
     ],
     "compositionIntent": "single",
-    "animaCaption": "She offers the second earbud to her off-frame companion beside the shared bread."
+    "animaCaption": "On the school rooftop bench with one earbud in, she silently holds out the second earbud toward you while gazing over distant roofs. Soft daylight falls across the shared bread beside her."
   }
 }

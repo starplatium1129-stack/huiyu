@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_market_town",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 382,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elaina_market_town",
     "title": "伊雷娜 · 异国小镇市集",
@@ -30,20 +30,24 @@
     "promptProse": "She tastes a fresh pastry while surveying the stalls. Daylight and awning shade alternate across the shoppers behind her.",
     "promptTokens": [
       "market",
-      "pastry",
-      "eating",
-      "shoppers",
+      "cobblestone street",
+      "market stalls",
       "awnings",
+      "walking",
+      "holding pastry",
+      "eating",
+      "curious",
+      "looking aside",
+      "crowd",
       "daytime",
-      "medium shot",
-      "surveying stalls",
-      "sunlight",
-      "shade"
+      "bright sunlight",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "sfw_travel_witch_cape",
     "compositionIntent": "group",
-    "animaCaption": "She looks across the stalls while tasting the pastry."
+    "animaCaption": "Strolling past bustling cobblestone stalls in her witch attire, she tastes a fresh pastry while eyeing the next vendor curiously. Bright daytime sunlight and crisp awning shadows play across the market square."
   }
 }

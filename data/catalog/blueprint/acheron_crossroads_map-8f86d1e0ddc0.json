@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_crossroads_map",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-07T11:45:00.000Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "acheron_crossroads_map",
     "title": "黄泉 · 岔路与地图",
@@ -19,18 +19,21 @@
     "mood": "短暂停留",
     "promptProse": "At a fork beside a weathered stone bridge, Acheron holds an unfolded, yellowed map and looks up at an ancient, moss-covered signpost beneath overcast afternoon light. In the background, rolling hills stretch toward the horizon, and wildflowers sway in the gentle breeze along the riverbank.",
     "promptTokens": [
+      "standing",
       "crossroads",
       "weathered stone bridge",
       "holding map",
+      "unfolded map",
       "moss-covered signpost",
       "looking up",
-      "overcast",
-      "medium shot",
+      "overcast light",
       "rolling hills",
       "wildflowers",
-      "riverbank"
+      "riverbank",
+      "medium shot",
+      "three-quarter view"
     ],
-    "animaCaption": "She compares the map with the signpost.",
+    "animaCaption": "At a fork beside the weathered stone bridge, she holds an unfolded map open and gazes up at a mossy signpost. Soft overcast light washes over her and the wildflower-lined riverbank.",
     "characterId": "acheron",
     "recommendedSize": "832x1216",
     "negativeTokens": [],

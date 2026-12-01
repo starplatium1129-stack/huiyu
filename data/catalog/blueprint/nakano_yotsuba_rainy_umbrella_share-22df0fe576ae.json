@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_rainy_umbrella_share",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1963,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_yotsuba_rainy_umbrella_share",
     "title": "中野四叶 · 雨中操场的同伞护送",
@@ -22,16 +22,16 @@
     "promptTokens": [
       "schoolyard",
       "rain",
-      "holding_umbrella",
-      "sharing_umbrella",
-      "wet_clothes",
-      "wet_shoulder",
-      "gentle_smile",
-      "caring_gaze",
-      "soft_blush",
+      "holding umbrella",
+      "sharing umbrella",
+      "wet clothes",
+      "wet shoulder",
+      "gentle smile",
+      "caring gaze",
+      "soft blush",
       "overcast",
       "daylight",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Tilting the umbrella toward the viewer in the pouring rain, she smiles warmly despite her damp shoulder.",

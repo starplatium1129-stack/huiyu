@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_hotspring_bodysuit_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 252,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "scathach_nsfw_hotspring_bodysuit_solo",
     "title": "斯卡哈 · 温泉湿身紧身衣独奏",
@@ -29,31 +29,23 @@
     "promptProse": "Scathach rests among the outdoor hot spring rocks facing the viewer, her skintight bodysuit unzipped at the neck and clinging wetly to reveal her delicate collarbone, cleavage, and athletic curves beaded with water; rising steam and crimson lanterns cast a sensual glow over her piercing crimson eyes.",
     "nsfwProse": "",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Scathach Fate",
-      "skintight bodysuit",
-      "unzipped bodysuit collar",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "wet bodysuit",
-      "translucent fabric",
-      "see-through",
-      "wet skin",
-      "water droplets",
-      "bare legs",
-      "sitting on hot spring rocks",
+      "1girl",
+      "solo",
+      "sitting on rock",
+      "hot spring",
+      "onsen",
       "steam",
-      "misty outdoor onsen",
+      "water droplets",
+      "wet hair",
       "bamboo",
-      "red lanterns",
-      "composed gaze",
-      "slight blush",
-      "cowboy shot"
+      "red lantern",
+      "looking at viewer",
+      "confident smile",
+      "night",
+      "lantern light",
+      "dim lighting",
+      "cowboy shot",
+      "eye level"
     ],
     "negativeTokens": [
       "from behind",
@@ -69,8 +61,18 @@
     "coverageTags": [
       "iconic"
     ],
-    "nsfwTokens": [],
-    "animaCaption": "Facing the viewer among the onsen rocks, her wet unzipped bodysuit clings translucently to reveal her delicate collarbone and cleavage.",
+    "nsfwTokens": [
+      "purple bodysuit",
+      "skintight",
+      "unzipped",
+      "plunging neckline",
+      "cleavage",
+      "wet clothes",
+      "see-through",
+      "wet skin",
+      "bare shoulders"
+    ],
+    "animaCaption": "Resting against wet onsen rocks in her drenched, unzipped purple bodysuit, she meets your gaze with a composed smirk as clinging fabric reveals her cleavage. Red lantern light glows softly through thick night steam.",
     "adultArtistHint": ""
   }
 }

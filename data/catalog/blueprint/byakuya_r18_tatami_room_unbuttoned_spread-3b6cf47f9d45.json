@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_tatami_room_unbuttoned_spread",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 831,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "旧水手服解扣，纤细身体发颤",
     "adult": true,
@@ -22,21 +22,28 @@
     "mood": "柔媚诱人",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "bare breasts",
+      "small breasts",
+      "nipples"
+    ],
     "outfitId": "poor_school_uniform",
     "promptProse": "Adult Byakuya sits upright in her unbuttoned sailor blouse, shoulders tense and biting her lip. Dim lamplight falls across the tatami and worn furniture.",
     "promptTokens": [
-      "adult",
-      "apartment",
+      "japanese room",
       "tatami",
-      "sailor blouse",
+      "night",
+      "sitting",
+      "sailor shirt",
+      "unbuttoned",
       "open clothes",
       "topless",
-      "sitting",
       "blush",
-      "lamplight",
-      "tense shoulders",
-      "biting lip"
+      "biting lip",
+      "shy",
+      "dim lighting",
+      "warm lamp light",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -54,6 +61,6 @@
     ],
     "timeOfDay": "night",
     "title": "深森白夜 · 简陋出租屋·旧水手服解扣与纤细私密",
-    "animaCaption": "She sits upright with her shoulders tense in the dim room."
+    "animaCaption": "Sitting upright on worn tatami in the cramped room, she parts her unbuttoned sailor blouse to expose her slender bare chest and small breasts. Flushed deeply, she bites her lip under dim warm lamp light."
   }
 }

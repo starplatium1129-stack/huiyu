@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_swimsuit_beach",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 899,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "戴遮阳帽站在海边回眸",
     "adult": false,
@@ -28,15 +28,21 @@
     "outfitId": "swimsuit",
     "promptProse": "Mika turns toward the viewer in the shallow waves, her visor shading her smile. Summer backlight shines through the spray around her and along the edges of her wings.",
     "promptTokens": [
-      "sun visor",
-      "wings",
+      "standing",
+      "wading",
       "splashing",
-      "beach",
+      "spread wings",
+      "white wings",
+      "smile",
       "looking at viewer",
-      "visor",
+      "beach",
       "shallow water",
+      "water spray",
+      "sunlight",
       "backlighting",
-      "spray"
+      "rim light",
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -49,6 +55,6 @@
     ],
     "timeOfDay": "白天",
     "title": "圣园未花 · 夏日海滩的可爱泳装",
-    "animaCaption": "The visor shades her smile as summer light edges her wings."
+    "animaCaption": "Wading in the shallow surf as sea spray kicks up around her, she turns toward the viewer with a bright smile beneath her sun visor. Strong summer sunlight backlights her spread wings and glints off the water."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "momo_r18_negligee_solo_tail_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1255,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "撩起睡裙微张双腿自慰，一手抚尾巴尖端，另一手轻触私处，双眸带泪低声倾诉独占欲",
     "adult": true,
@@ -23,22 +23,32 @@
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "lavender negligee",
+      "see-through",
+      "skirt lift",
+      "spread legs",
+      "tail holding",
+      "masturbation",
+      "fingering",
+      "pussy juice",
+      "parted lips"
+    ],
     "outfitId": "harem_negligee",
     "promptProse": "Momo sits at the bed edge in her raised lavender negligee, one hand holding her tail tip, the other touching herself. Violet lamplight reaches her tearful face.",
     "promptTokens": [
       "1girl",
       "solo",
-      "lavender negligee",
-      "see-through",
-      "skirt lift",
       "sitting",
-      "tail holding",
-      "fingering",
       "bed",
-      "lamplight",
+      "bedroom",
+      "demon tail",
       "teary eyes",
       "heavy blush",
+      "night",
+      "dim lighting",
+      "lamplight",
+      "three-quarter view",
       "medium shot"
     ],
     "recommendedSize": "1536x1152",
@@ -55,6 +65,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "梦梦 · 闺房薄纱睡裙私密情愫独白",
-    "animaCaption": "She holds her tail tip in one hand at the bed edge beneath the raised negligee."
+    "animaCaption": "Seated on the bed edge with her sheer lavender negligee lifted and legs parted, she strokes her tail tip with one hand while fingering herself with the other. Dim violet lamplight warms her tearful, flushed cheeks."
   }
 }

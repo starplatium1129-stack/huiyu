@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_veranda_lap_pillow_ear_clean",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2155,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "atago_veranda_lap_pillow_ear_clean",
     "characterId": "atago_azur",
@@ -22,15 +22,15 @@
     "promptProse": "Giving a relaxing lap pillow on a wooden veranda, Atago gently cleans partner ears with focused affection as a summer breeze blows.",
     "promptTokens": [
       "engawa",
-      "sitting_seiza",
-      "lap_pillow",
-      "ear_cleaning",
-      "gentle_smile",
-      "summer_breeze",
-      "cowboy_shot",
-      "dappled_sunlight",
-      "warm_lighting",
-      "soft_lighting"
+      "sitting seiza",
+      "lap pillow",
+      "ear cleaning",
+      "gentle smile",
+      "summer breeze",
+      "cowboy shot",
+      "dappled sunlight",
+      "warm lighting",
+      "soft lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Atago giving a soothing lap pillow on a traditional veranda in summer breeze.",

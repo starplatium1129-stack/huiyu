@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_throne_wine_goblet_command",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2364,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kirie_gothic_throne_wine_goblet_command",
     "characterId": "kagari_no_kirie",
@@ -22,18 +22,18 @@
     "promptProse": "Sitting on an ornate velvet throne in a gothic hall, black-haired Kirie swirls red wine in a crystal glass, staring down with imperious cold eyes.",
     "promptTokens": [
       "throne",
-      "castle_hall",
+      "castle hall",
       "chandelier",
       "candelabra",
       "candlelight",
-      "warm_lighting",
-      "soft_shadows",
-      "wine_glass",
-      "red_liquid",
+      "warm lighting",
+      "soft shadows",
+      "wine glass",
+      "red liquid",
       "choker",
-      "looking_down",
-      "haughty_gaze",
-      "medium_shot"
+      "looking down",
+      "haughty gaze",
+      "medium shot"
     ],
     "negativeTokens": [
       "underexposed",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_paper_crane",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3040,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "nightingale_arknights_paper_crane",
     "characterId": "nightingale_arknights",
@@ -27,18 +27,23 @@
       "medium close-up"
     ],
     "promptProse": "At a low wooden tea table in a peaceful meditation room, Nightingale meticulously folds an iridescent white origami crane with her slender fingertips. A simple ceramic vase holding a single flowering branch and a bamboo water basin outside the open sliding screen complete a serene setting of gentle healing.",
-    "animaCaption": "Seated at a low wooden table in a tranquil meditation room, she folds a crisp white origami crane with slender fingertips. Soft natural light from the open sliding screen warms the ceramic flower vase beside her.",
+    "animaCaption": "Seated at a low wooden table in the quiet tatami room, she smooths the creases of a white origami crane with slender fingertips. Soft daylight from the open sliding screen warms the ceramic flower vase beside her.",
     "promptTokens": [
       "sitting",
-      "meditation room",
-      "folding white origami crane",
-      "folding origami crane",
+      "origami",
+      "paper crane",
+      "folding paper",
+      "low table",
       "vase",
       "flower branch",
-      "bamboo fountain",
       "shoji",
+      "focused",
+      "indoors",
+      "daylight",
       "natural light",
-      "medium close-up"
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

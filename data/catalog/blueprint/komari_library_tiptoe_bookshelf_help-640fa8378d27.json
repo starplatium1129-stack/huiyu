@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_library_tiptoe_bookshelf_help",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2281,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "komari_library_tiptoe_bookshelf_help",
     "characterId": "komari_chika",
@@ -23,16 +23,16 @@
     "promptTokens": [
       "library",
       "bookshelf",
-      "reaching_for_book",
+      "reaching for book",
       "tiptoe",
-      "arms_from_behind",
-      "hands_on_waist",
-      "blushing_heavily",
-      "surprised_expression",
-      "twin_braids",
-      "window_light",
+      "arms from behind",
+      "hands on waist",
+      "blushing heavily",
+      "surprised expression",
+      "twin braids",
+      "window light",
       "daylight",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [
       "duplicate person",

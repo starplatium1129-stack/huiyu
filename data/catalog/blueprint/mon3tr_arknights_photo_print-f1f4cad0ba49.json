@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_photo_print",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3072,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "mon3tr_arknights_photo_print",
     "characterId": "mon3tr_arknights",
@@ -26,17 +26,22 @@
       "medium close-up"
     ],
     "promptProse": "Sitting on the floor of Dr. Kal'tsit's study beside a low table, Mon3tr carefully holds a freshly printed polaroid photograph between her fingers, looking down with quiet curiosity under the warm amber glow of a desk lamp.",
-    "animaCaption": "Sitting on the study floor beside a low table, she holds a freshly printed polaroid photograph carefully between her fingers and gazes down in quiet curiosity. Warm amber desk lamplight softens the calm room around her.",
+    "animaCaption": "Sitting on the floor beside a low table, she pinches the edges of a freshly printed group photo in the foreground with a quiet, pleased smile. Warm indoor lamplight softens the calm room around her.",
     "promptTokens": [
       "sitting on floor",
       "holding photo",
-      "polaroid photograph",
+      "photograph",
       "low table",
-      "study room",
-      "warm desk lamp",
-      "lamplight",
+      "indoors",
+      "gentle smile",
+      "looking down",
       "cat ears",
-      "medium close-up"
+      "lamplight",
+      "warm lighting",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

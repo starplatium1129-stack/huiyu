@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_01",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 1583,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_01",
     "title": "战栗的龙卷 · 英雄协会的蔑视",
@@ -32,13 +32,20 @@
     ],
     "promptProse": "Tatsumaki hovers above the seated executives, reacting impatiently to a proposal under the office lights.",
     "promptTokens": [
-      "Tatsumaki",
       "floating",
-      "meeting room",
-      "medium shot",
+      "levitating",
       "crossed arms",
       "unimpressed",
-      "office lighting"
+      "looking down",
+      "frown",
+      "conference room",
+      "office",
+      "indoors",
+      "daylight",
+      "office lighting",
+      "fluorescent light",
+      "medium shot",
+      "low angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +58,6 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She hovers above the seated executives while reacting impatiently to their proposal."
+    "animaCaption": "Hovering effortlessly above the conference table with arms crossed, she shoots an unimpressed scowl down at the seated executives during a dull briefing. Cool daytime office light outlines her suspended silhouette."
   }
 }

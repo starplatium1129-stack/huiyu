@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_veranda_sunset_stargaze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2186,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "stella_veranda_sunset_stargaze",
     "characterId": "stella_vermillion",
@@ -22,14 +22,14 @@
     "promptProse": "Leaning her head on partner shoulder on a dusk balcony, Stella gazes at the crimson sunset with a serene, devoted smile.",
     "promptTokens": [
       "balcony",
-      "leaning_on_shoulder",
+      "leaning on shoulder",
       "sunset",
-      "golden_hour",
-      "gentle_smile",
+      "golden hour",
+      "gentle smile",
       "dusk",
-      "medium_shot",
-      "golden_reflected_light",
-      "soft_fill_light"
+      "medium shot",
+      "golden reflected light",
+      "soft fill light"
     ],
     "negativeTokens": [],
     "animaCaption": "Stella resting her head on partner shoulder watching the crimson sunset. Sunset light reflected from the terrace illuminates her face and gown.",

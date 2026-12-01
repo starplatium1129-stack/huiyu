@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3510,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "claire_kagenou_lingerie_whisper",
     "characterId": "claire_kagenou",
@@ -37,20 +37,28 @@
       "overprotective_sister"
     ],
     "promptTokens": [
-      "black and red silk slip",
-      "hands on hips",
       "doorway",
+      "hallway",
+      "night",
+      "standing",
+      "hands on hips",
+      "black silk slip",
+      "crimson straps",
       "barefoot",
-      "dark hair",
-      "red eyes",
-      "scolding expression",
+      "scolding",
+      "glaring",
       "candlelight",
-      "dim lighting"
+      "dim lighting",
+      "low angle",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Claire Kagenou barging into her brother's bedroom unannounced in the dead of night. Wearing an alluring onyx-black silk slip dress with striking crimson straps, she plants both hands firmly on her hips in the doorway. Her long dark tresses flutter in the corridor draft while her intense crimson eyes flash with fierce, overbearing elder-sister authority. Flickering hallway candlelight casts dancing elongated shadows against the stone corridor walls, outlining her sharp aristocratic posture and crimson ribbons.",
-    "animaCaption": "Claire Kagenou barging into her brother's bedroom unannounced in the dead of night. Wearing an alluring onyx-black silk slip dress with striking crimson straps, she plants both hands firmly on her hips in the doorway. Flickering hallway candlelight casts dancing elongated shadows against the stone corridor walls, outlining her sharp aristocratic posture and crimson ribbons.",
-    "nsfwTokens": [],
+    "animaCaption": "Standing barefoot in the bedroom doorway with hands planted on her hips, she glares in a black silk slip laced with crimson straps. Flickering hallway candlelight casts dramatic shadows across her bare shoulders.",
+    "nsfwTokens": [
+      "side slit",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

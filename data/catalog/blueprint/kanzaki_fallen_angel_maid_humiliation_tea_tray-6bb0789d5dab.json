@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_fallen_angel_maid_humiliation_tea_tray",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2612,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kanzaki_fallen_angel_maid_humiliation_tea_tray",
     "title": "神裂火织 · 堕天使女仆装的极致羞愤端茶",
@@ -21,15 +21,15 @@
     "promptTokens": [
       "parlor",
       "chandelier",
-      "holding_tray",
+      "holding tray",
       "teacup",
-      "tea_tray",
-      "standing_stiffly",
-      "extreme_blush",
-      "biting_lip",
+      "tea tray",
+      "standing stiffly",
+      "extreme blush",
+      "biting lip",
       "embarrassed",
-      "warm_lighting",
-      "wide_shot"
+      "warm lighting",
+      "wide shot"
     ],
     "animaCaption": "Chandelier light glints on the silver tea tray as crimson blushes cover her face down to her neck.",
     "characterId": "kanzaki_kaori",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_ballroom_wine_toast",
-  "revision": 4,
+  "revision": 6,
   "sortOrder": 2120,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kurodate_haruna_ballroom_wine_toast",
     "characterId": "kurodate_haruna",
@@ -21,16 +21,22 @@
     "mood": "柔媚诱人",
     "promptProse": "Inside a grand golden banquet hall, Kurodate Haruna turns gracefully in her backless midnight-blue silk dress, raising a crystal wine glass with an intoxicating gaze.",
     "promptTokens": [
-      "holding_wine_glass",
+      "standing",
+      "holding wine glass",
+      "red wine",
+      "toast",
+      "looking back",
+      "bare back",
+      "seductive smile",
       "ballroom",
       "chandelier",
-      "looking_back",
-      "charming_smile",
+      "warm lighting",
       "night",
-      "cowboy_shot"
+      "cowboy shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "animaCaption": "Haruna turning gracefully with a raised wine glass under grand chandeliers.",
+    "animaCaption": "Beneath the opulent golden chandeliers of the palace banquet hall, Haruna turns over her bare shoulder and raises a crystal glass of red wine in an alluring toast. Warm ballroom light glints across her midnight-blue embroidered qipao.",
     "isNsfw": false,
     "rating": "All",
     "mature": false

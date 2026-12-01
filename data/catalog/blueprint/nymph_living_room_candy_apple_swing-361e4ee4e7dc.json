@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_living_room_candy_apple_swing",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2268,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nymph_living_room_candy_apple_swing",
     "characterId": "nymph",
@@ -21,16 +21,16 @@
     "mood": "温存与治愈",
     "promptProse": "Sitting on a sunny sofa eating a red candy apple, Nymph swings her legs happily, leaning her head against partner arm with fluttering wings.",
     "promptTokens": [
-      "living_room",
+      "living room",
       "sofa",
-      "candy_apple",
+      "candy apple",
       "sitting",
       "eating",
-      "swinging_legs",
-      "leaning_on_partner",
+      "swinging legs",
+      "leaning on partner",
       "blushing",
       "daylight",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Nymph eating candy apple and leaning on partner on sunny sofa.",

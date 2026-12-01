@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_beach_volleyball_spike",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2525,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "claire_beach_volleyball_spike",
     "characterId": "claire_kagenou",
@@ -22,15 +22,15 @@
     "promptProse": "Claire in a sporty red bikini leaps powerfully above a beach volleyball net, arm cocked to spike with intense competitive eyes in bright sun.",
     "promptTokens": [
       "beach",
-      "volleyball_net",
+      "volleyball net",
       "jumping",
       "spike",
-      "action_pose",
-      "dynamic_angle",
+      "action pose",
+      "dynamic angle",
       "athletic",
       "sweat",
       "sunlight",
-      "full_body"
+      "full body"
     ],
     "negativeTokens": [],
     "animaCaption": "Soaring above the beach net to deliver a powerful volleyball spike in the blazing sun.",

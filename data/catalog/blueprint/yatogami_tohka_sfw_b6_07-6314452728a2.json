@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_07",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 104,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_07",
     "title": "夜刀神十香 · 暖桌蜜柑的分享",
@@ -33,13 +33,22 @@
     ],
     "promptProse": "From the kotatsu, she offers the peeled mandarin segment toward the offscreen viewer with one hand cupped beneath the other, warm room light meeting the cool snowy window.",
     "promptTokens": [
+      "sitting",
       "kotatsu",
-      "mandarin",
-      "snowy window",
-      "medium shot",
-      "sharing food",
+      "living room",
+      "mandarin orange",
+      "holding fruit",
+      "offering food",
+      "smile",
+      "looking at viewer",
+      "window",
+      "snow",
+      "indoors",
+      "night",
       "warm lighting",
-      "cool lighting"
+      "cool lighting",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand cups beneath the other as she offers the peeled mandarin segment toward the viewer."
+    "animaCaption": "Tucked into the winter kotatsu, she cups one hand beneath the other to offer a peeled mandarin segment with eager eyes. Warm room light contrasts gently with drifting snow beyond the dark window."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_pier_suitcase_perch_treasure_map",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2346,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kamome_pier_suitcase_perch_treasure_map",
     "characterId": "kushima_kamome",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "pier",
       "harbor",
-      "sitting_on_suitcase",
-      "vintage_suitcase",
-      "holding_map",
-      "bright_smile",
+      "sitting on suitcase",
+      "vintage suitcase",
+      "holding map",
+      "bright smile",
       "ocean",
-      "blue_sky",
-      "medium_shot",
+      "blue sky",
+      "medium shot",
       "soft lighting"
     ],
     "negativeTokens": [],

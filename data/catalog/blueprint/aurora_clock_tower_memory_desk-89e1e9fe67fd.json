@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_clock_tower_memory_desk",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2529,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "aurora_clock_tower_memory_desk",
     "characterId": "aurora_shadow",
@@ -21,15 +21,15 @@
     "mood": "宁静与幽微",
     "promptProse": "Aurora in a vintage navy sailor uniform sits on a wooden desk inside an old clock tower, watching falling snow with nostalgic wistful eyes.",
     "promptTokens": [
-      "clock_tower",
+      "clock tower",
       "window",
       "snowing",
-      "sitting_on_desk",
-      "chin_in_hand",
+      "sitting on desk",
+      "chin in hand",
       "melancholy",
       "wistful",
-      "dusk_light",
-      "medium_shot"
+      "dusk light",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Aurora in ancient school uniform watching early snow from a forgotten clock tower.",

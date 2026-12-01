@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_night_peignoir_mirror_gaze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2718,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "atago_azur_night_peignoir_mirror_gaze",
     "characterId": "atago_azur",
@@ -23,12 +23,12 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "dog_ears",
-      "golden_eyes",
+      "dog ears",
+      "golden eyes",
       "nightgown",
       "robe",
-      "sheer_clothing",
-      "bare_shoulders",
+      "sheer clothing",
+      "bare shoulders",
       "collarbone",
       "cleavage",
       "sitting",
@@ -38,9 +38,9 @@
       "bedroom",
       "lamp",
       "blush",
-      "gentle_smile",
-      "looking_at_viewer",
-      "medium_shot"
+      "gentle smile",
+      "looking at viewer",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Atago sitting at a vanity mirror in a sheer black silk peignoir, gazing fondly with golden eyes.",

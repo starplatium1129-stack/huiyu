@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_vanity_mirror_corset_pride",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2550,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "epsilon_shadow_vanity_mirror_corset_pride",
     "title": "厄普西隆 · 闺阁明镜前的自豪测量",
@@ -20,16 +20,16 @@
     "promptProse": "Epsilon in a silk dressing chemise stands before her ornate full-length mirror, hands adjusting her curves with an adorably smug blushing smile.",
     "promptTokens": [
       "bedchamber",
-      "full-length_mirror",
-      "dressing_room",
-      "hand_on_chest",
-      "hand_on_hip",
-      "smug_expression",
+      "full-length mirror",
+      "dressing room",
+      "hand on chest",
+      "hand on hip",
+      "smug expression",
       "blushing",
-      "curvy_silhouette",
-      "morning_light",
-      "soft_lighting",
-      "cowboy_shot"
+      "curvy silhouette",
+      "morning light",
+      "soft lighting",
+      "cowboy shot"
     ],
     "animaCaption": "Morning mirror reflections capture her proud, self-satisfied adjustments.",
     "characterId": "epsilon_shadow",

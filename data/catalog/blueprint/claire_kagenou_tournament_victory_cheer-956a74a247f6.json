@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_tournament_victory_cheer",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2555,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "claire_kagenou_tournament_victory_cheer",
     "title": "克莱尔 · 剑斗盛会中央的高举剑礼",
@@ -20,17 +20,17 @@
     "promptProse": "Claire stands victorious at the center of a roaring tournament arena, raising her sword high with a proud, commanding smile.",
     "promptTokens": [
       "arena",
-      "stadium_crowd",
+      "stadium crowd",
       "banners",
       "confetti",
       "standing",
-      "sword_raised",
-      "holding_sword",
-      "coat_fluttering",
-      "confident_smile",
-      "sharp_eyes",
-      "bright_sunlight",
-      "wide_shot"
+      "sword raised",
+      "holding sword",
+      "coat fluttering",
+      "confident smile",
+      "sharp eyes",
+      "bright sunlight",
+      "wide shot"
     ],
     "animaCaption": "Arena banners flutter in the sunlit breeze as she salutes the roaring crowd.",
     "characterId": "claire_kagenou",

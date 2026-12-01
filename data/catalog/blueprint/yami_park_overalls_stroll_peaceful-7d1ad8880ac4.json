@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_park_overalls_stroll_peaceful",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1223,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "单手抱书漫步在绿荫石板路上，背带裤与帆布鞋显出少女活力，神态安宁祥和",
     "camera": "cowboy shot, eye level, journal and tree-lined path visible",
@@ -22,13 +22,21 @@
     "outfitId": "casual_overalls",
     "promptProse": "She carries a journal along the park path, morning light filtering through the trees onto her shoulders.",
     "promptTokens": [
-      "journal",
-      "park",
-      "cowboy shot",
       "walking",
+      "park",
+      "stone path",
+      "trees",
+      "flowerbed",
       "holding book",
-      "peaceful",
-      "dappled sunlight"
+      "notebook",
+      "gentle smile",
+      "looking away",
+      "outdoors",
+      "morning",
+      "dappled sunlight",
+      "soft lighting",
+      "cowboy shot",
+      "eye level"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,6 +52,6 @@
     ],
     "timeOfDay": "上午",
     "title": "小暗 · 绿荫公园的背带短裤漫步",
-    "animaCaption": "She carries the journal along the stone path beneath the tree-filtered morning light."
+    "animaCaption": "Strolling along a tree-lined stone park path with a journal cradled against her arm, she wears a quiet, peaceful expression. Dappled morning sunlight filters through the leaves across her denim overalls."
   }
 }

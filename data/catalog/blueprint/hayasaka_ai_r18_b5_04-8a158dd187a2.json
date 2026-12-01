@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_04",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 1428,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "俯卧床榻双腿大开反手插穴自抚，金发披散埋枕痛哭，汗水淋漓高潮抽搐",
     "adult": true,
@@ -25,27 +25,33 @@
     "mood": "独处沉沦与情绪释放",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "nude",
+      "bare back",
+      "arched back",
+      "spread legs",
+      "masturbation",
+      "fingering",
+      "hand between legs",
+      "pussy",
+      "wet skin"
+    ],
     "outfitId": "nsfw_boudoir",
     "promptProse": "She lies across the tangled sheets with her face in a pillow, one hand between her thighs and her hair spread over the mattress.",
     "promptTokens": [
-      "adult",
-      "bedroom",
-      "nude",
-      "on stomach",
-      "spread legs",
-      "arched back",
-      "masturbation",
-      "crying",
-      "pillow",
-      "night",
       "lying on stomach",
-      "hand between legs",
-      "messy hair",
-      "rumpled sheets",
+      "bedroom",
+      "rumpled bedsheets",
+      "face in pillow",
+      "messy blonde hair",
+      "crying",
+      "tears",
+      "sweat",
+      "night",
       "moonlight",
-      "soft_lighting",
-      "warm_lighting"
+      "soft warm lighting",
+      "high angle",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -64,6 +70,6 @@
     ],
     "timeOfDay": "night",
     "title": "早坂爱 · 褪去所有假面的床单泪眼宣泄",
-    "animaCaption": "Her face rests in the pillow above the tangled sheets."
+    "animaCaption": "Lying nude on her stomach across tangled sheets, she buries her crying face in a pillow and arches her back while fingering herself between spread thighs. Soft moonlight and warm shadows trace her damp skin."
   }
 }

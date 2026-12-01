@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_kotatsu_winter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 344,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yukinoshita_yukino_kotatsu_winter",
     "title": "雪之下雪乃 · 暖桌冬夜",
@@ -31,15 +31,22 @@
     ],
     "promptProse": "Yukino cradles the plush cat above the kotatsu blanket, looking down with a rare relaxed smile. Warm lamplight rests on her knitted sleeves as fine snow drifts beyond the window.",
     "promptTokens": [
-      "cat plush",
-      "hugging",
+      "sitting",
       "kotatsu",
-      "snow",
-      "window",
-      "lamplight",
-      "holding plushie",
+      "cat plush",
+      "hugging object",
+      "blush",
+      "gentle smile",
       "looking down",
-      "relaxed smile"
+      "japanese room",
+      "window",
+      "snow",
+      "indoors",
+      "night",
+      "lamp",
+      "warm lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "live cat"
@@ -51,6 +58,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The plush cat rests above the kotatsu blanket in her arms."
+    "animaCaption": "Tucked into the kotatsu in her knit sweater, she cradles a plush cat to her chest with a soft blush and rare relaxed smile. Warm lamplight fills the tatami room as snow drifts beyond the night window."
   }
 }

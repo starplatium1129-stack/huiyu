@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_auditorium_blackboard_chalk_equations",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2566,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kurisu_auditorium_blackboard_chalk_equations",
     "title": "牧濑红莉栖 · 大学阶梯教室的黑板推演",
@@ -19,16 +19,16 @@
     "mood": "意气风发",
     "promptProse": "Kurisu turns from a blackboard dense with theoretical formulas holding chalk, raising an eyebrow with an amused, superior smirk.",
     "promptTokens": [
-      "lecture_hall",
+      "lecture hall",
       "chalkboard",
       "equations",
-      "holding_chalk",
-      "turning_around",
-      "lab_coat",
+      "holding chalk",
+      "turning around",
+      "lab coat",
       "shorts",
       "smirk",
-      "afternoon_light",
-      "cowboy_shot"
+      "afternoon light",
+      "cowboy shot"
     ],
     "animaCaption": "Chalk dust settles in the afternoon sunbeams as she turns back from the completed equation.",
     "characterId": "makise_kurisu",

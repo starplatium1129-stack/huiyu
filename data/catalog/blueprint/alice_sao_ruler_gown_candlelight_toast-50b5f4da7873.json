@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_ruler_gown_candlelight_toast",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2693,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "alice_sao_ruler_gown_candlelight_toast",
     "characterId": "alice_sao",
@@ -23,11 +23,11 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "hair_updo",
-      "evening_gown",
-      "white_dress",
-      "sleeveless_dress",
-      "bare_shoulders",
+      "hair updo",
+      "evening gown",
+      "white dress",
+      "sleeveless dress",
+      "bare shoulders",
       "collarbone",
       "cleavage",
       "goblet",
@@ -36,9 +36,9 @@
       "candlelight",
       "chandelier",
       "night",
-      "gentle_smile",
-      "looking_at_viewer",
-      "cowboy_shot"
+      "gentle smile",
+      "looking at viewer",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Alice in an elegant white and gold formal gown holding a goblet beside a palace archway.",

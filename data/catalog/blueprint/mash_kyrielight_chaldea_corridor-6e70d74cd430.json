@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_chaldea_corridor",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 199,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "negativeTokens": [
       "tablet",
@@ -44,7 +44,7 @@
       "smile",
       "glasses",
       "lamp",
-      "warm_lighting"
+      "warm lighting"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "chaldea_casual",

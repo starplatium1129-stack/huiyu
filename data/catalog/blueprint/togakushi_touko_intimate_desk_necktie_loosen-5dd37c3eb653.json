@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_desk_necktie_loosen",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "town_blouse",
@@ -23,19 +23,19 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
+      "long hair",
       "blouse",
       "unbuttoned",
       "collarbone",
       "office",
       "desk",
       "leaning",
-      "head_on_shoulder",
+      "head on shoulder",
       "dusk",
-      "warm_lighting",
-      "gentle_smile",
+      "warm lighting",
+      "gentle smile",
       "mature",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Touko leaning tenderly on a shoulder after loosening her collar in the office.",

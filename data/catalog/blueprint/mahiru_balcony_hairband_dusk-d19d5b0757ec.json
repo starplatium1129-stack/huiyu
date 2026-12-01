@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_balcony_hairband_dusk",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 1472,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "mahiru_balcony_hairband_dusk",
     "title": "椎名真昼 · 阳台晚风与发绳整理",
@@ -32,15 +32,18 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "shiina_mahiru",
-      "tying hair",
       "balcony",
-      "dusk",
-      "both hands",
-      "smile",
+      "railing",
+      "standing",
+      "tying hair",
+      "both hands up",
       "wind",
+      "holding mug",
+      "gentle smile",
+      "dusk",
       "warm lighting",
-      "medium shot"
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1216x832",
@@ -53,6 +56,6 @@
       "city"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Two neighboring apartments have separate balconies at dusk. A short divider and two separate railings span the foreground. On the left balcony, Mahiru raises both hands to retie her long blond hair over a cream sweater. On the right balcony, Amane has short black hair and wears a slate-blue shirt. He holds a mug of hot coffee and smiles across the divider. Warm light spills out of two different doorways."
+    "animaCaption": "Across the low balcony divider at dusk, Mahiru lifts both hands to retie her windblown blonde hair over her cream sweater while smiling openly at black-haired Amane beside his steaming coffee mug. Warm doorway light meets the fading twilight sky."
   }
 }

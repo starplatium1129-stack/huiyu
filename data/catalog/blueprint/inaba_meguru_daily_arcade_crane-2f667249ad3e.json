@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_arcade_crane",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1980,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "inaba_meguru_daily_arcade_crane",
     "title": "因幡巡 · 差一点就夹到了",
@@ -15,13 +15,13 @@
       "solo",
       "standing",
       "arcade",
-      "claw_machine",
+      "claw machine",
       "joystick",
-      "plush_toy",
-      "hand_on_button",
+      "plush toy",
+      "hand on button",
       "smile",
-      "looking_at_viewer",
-      "neon_lights"
+      "looking at viewer",
+      "neon lights"
     ],
     "promptProse": "At an arcade claw machine, Meguru wears a mint hoodie and denim shorts. One hand holds the joystick and the other hovers over the button; a small rabbit plush lies near the chute behind the glass. She gives the viewer a confident smile under the colored machine lights.",
     "animaCaption": "Her hands stay outside the glass, one on the joystick and one above its button.",

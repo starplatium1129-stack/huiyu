@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_sea_cavern_lantern_guidance",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2347,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kamome_sea_cavern_lantern_guidance",
     "characterId": "kushima_kamome",
@@ -22,13 +22,13 @@
     "promptProse": "Holding a glowing lantern inside a tide cave, Kamome reaches out her hand with a sweet inviting expression, her sailor dress gleaming warmly.",
     "promptTokens": [
       "cave",
-      "holding_lantern",
-      "lantern_light",
-      "reaching_towards_viewer",
-      "sailor_dress",
-      "gentle_smile",
+      "holding lantern",
+      "lantern light",
+      "reaching towards viewer",
+      "sailor dress",
+      "gentle smile",
       "rocks",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kamome holding a warm lantern in a sea cave, inviting her companion inside.",

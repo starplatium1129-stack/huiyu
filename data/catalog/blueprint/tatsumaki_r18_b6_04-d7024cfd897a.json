@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1602,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_04",
     "title": "战栗的龙卷 · 顶层防核卧室床单上的绝顶崩坏自持",
@@ -38,7 +38,7 @@
       "crying",
       "masturbation",
       "medium shot",
-      "soft_lighting"
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

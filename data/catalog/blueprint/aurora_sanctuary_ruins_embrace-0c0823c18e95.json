@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_sanctuary_ruins_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2488,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "aurora_sanctuary_ruins_embrace",
     "characterId": "aurora_shadow",
@@ -21,15 +21,15 @@
     "mood": "温存与俏皮",
     "promptProse": "On a floating marble ruin in void, long black-haired witch Aurora in crimson slit dress touches someone cheek with a sultry smile.",
     "promptTokens": [
-      "floating_island",
-      "ancient_ruins",
+      "floating island",
+      "ancient ruins",
       "wind",
-      "touching_face",
-      "seductive_smile",
-      "slit_dress",
-      "looking_at_viewer",
-      "medium_shot",
-      "ambient_lighting"
+      "touching face",
+      "seductive smile",
+      "slit dress",
+      "looking at viewer",
+      "medium shot",
+      "ambient lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Aurora leans against the marble and touches the corner of the viewer's lips.",

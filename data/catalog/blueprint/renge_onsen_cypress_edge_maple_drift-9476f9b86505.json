@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_onsen_cypress_edge_maple_drift",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2360,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "renge_onsen_cypress_edge_maple_drift",
     "characterId": "renge_mangekyou",
@@ -21,16 +21,16 @@
     "mood": "温存从容",
     "promptProse": "Sitting beside steaming moonlit onsen waters, Renge dips bare toes amidst floating maple leaves, loose yukata baring her graceful neck.",
     "promptTokens": [
-      "hot_spring",
+      "hot spring",
       "onsen",
       "steam",
-      "sitting_on_edge",
-      "feet_in_water",
-      "maple_leaves",
+      "sitting on edge",
+      "feet in water",
+      "maple leaves",
       "night",
-      "full_moon",
-      "loose_collar",
-      "medium_shot"
+      "full moon",
+      "loose collar",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Renge dipping bare feet into steaming outdoor onsen waters beneath autumn moonlight.",

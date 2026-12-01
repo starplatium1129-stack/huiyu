@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_evening_shrine_prayer",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 187,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "sakura_evening_shrine_prayer",
     "title": "间桐樱 · 郊外神社祈愿（想象）",
@@ -33,13 +33,21 @@
     ],
     "promptProse": "Sakura holds the ema in her left hand and ties its red cord to the shrine rack with her right; evening light warms the wood.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "standing",
       "ema",
-      "shrine",
-      "sunset",
-      "medium shot",
+      "wooden plaque",
+      "red string",
       "tying cord",
       "looking down",
-      "sunset light"
+      "gentle expression",
+      "shrine",
+      "wind",
+      "sunset",
+      "golden hour",
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [
       "readable writing"
@@ -48,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left hand holds the ema while her right ties its red cord onto the shrine rack."
+    "animaCaption": "Cradling a wooden ema in her left hand while tying its red cord to the rack with her right, she lowers her gaze in quiet evening prayer. Warm golden-hour sunlight bathes the shrine wood and stirs her summer dress."
   }
 }

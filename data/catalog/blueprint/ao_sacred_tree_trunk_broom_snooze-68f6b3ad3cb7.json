@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_tree_trunk_broom_snooze",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2578,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ao_sacred_tree_trunk_broom_snooze",
     "title": "空门苍 · 千年御神木下的扫帚瞌睡",
@@ -19,17 +19,17 @@
     "mood": "纯真安恬",
     "promptProse": "Ao dozes off leaning against the mossy trunk of a colossal sacred cedar, hugging her bamboo broom in the dappled forest sunlight.",
     "promptTokens": [
-      "sacred_tree",
-      "tree_roots",
+      "sacred tree",
+      "tree roots",
       "moss",
       "broom",
-      "holding_broom",
-      "sitting_against_tree",
+      "holding broom",
+      "sitting against tree",
       "sleeping",
-      "peaceful_face",
+      "peaceful face",
       "sunbeams",
-      "forest_light",
-      "cowboy_shot"
+      "forest light",
+      "cowboy shot"
     ],
     "animaCaption": "Morning sunbeams through ancient cedar boughs illuminate her peaceful sleeping face.",
     "characterId": "sorakado_ao",

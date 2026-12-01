@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_sunny_reef_tuna_triumph",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2545,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "delta_shadow_sunny_reef_tuna_triumph",
     "title": "德尔塔 · 艳阳礁石上的巨鱼战利品",
@@ -20,17 +20,17 @@
     "promptProse": "Delta stands triumphant atop a sunlit ocean reef holding an enormous freshly caught fish overhead, laughing jubilantly as sea spray splashes around her.",
     "promptTokens": [
       "ocean",
-      "coral_reef",
+      "coral reef",
       "waves",
-      "splashing_water",
-      "standing_on_rock",
-      "holding_fish",
-      "lifting_overhead",
-      "wet_skin",
+      "splashing water",
+      "standing on rock",
+      "holding fish",
+      "lifting overhead",
+      "wet skin",
       "laughing",
       "sunlight",
-      "water_droplets",
-      "wide_shot"
+      "water droplets",
+      "wide shot"
     ],
     "animaCaption": "Bright tropical sunlight glistens on her wet shoulders as she hoists her marine catch.",
     "characterId": "delta_shadow",

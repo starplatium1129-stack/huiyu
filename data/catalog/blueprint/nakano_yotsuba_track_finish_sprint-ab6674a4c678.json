@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_track_finish_sprint",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1960,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_yotsuba_track_finish_sprint",
     "title": "中野四叶 · 操场跑道上的冲线阳光",
@@ -20,15 +20,15 @@
     "mood": "意气风发",
     "promptProse": "On a vibrant red running track under an open blue sky, Nakano Yotsuba crosses the finish line in her green-and-white athletic hoodie and gym shorts. She flashes energetic double peace signs with sweat glistening on her smiling cheeks.",
     "promptTokens": [
-      "running_track",
-      "sports_field",
-      "sweat_droplet",
-      "peace_sign",
-      "energetic_smile",
+      "running track",
+      "sports field",
+      "sweat droplet",
+      "peace sign",
+      "energetic smile",
       "panting",
-      "bright_sunlight",
+      "bright sunlight",
       "sunbeams",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Flashing a cheerful peace sign on the sunny track finish line, sweat glimmers on her smiling brow.",

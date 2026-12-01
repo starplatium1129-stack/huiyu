@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_studio",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 319,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hatsune_miku_studio",
     "title": "初音未来 · 录音棚",
@@ -31,13 +31,20 @@
     ],
     "promptProse": "After the take, Miku lifts her headphones with one hand and waves toward the control-room window with the other, the microphone still on its stand in the warm recording-studio light.",
     "promptTokens": [
+      "standing",
+      "recording studio",
+      "vocal booth",
       "holding headphones",
       "waving",
-      "microphone on stand",
+      "looking at viewer",
+      "excited smile",
+      "condenser microphone",
       "pop filter",
-      "recording studio",
-      "medium shot",
-      "warm lighting"
+      "control room window",
+      "acoustic panels",
+      "warm studio lighting",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +54,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand lifts her headphones; the other waves toward the control-room window."
+    "animaCaption": "Standing beside the pop-filtered condenser microphone after finishing a take, she lifts her studio headphones with one hand and waves eagerly toward the control-room glass. Warm booth lighting bathes her bright smile."
   }
 }

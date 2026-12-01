@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_tea_sandwich",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2017,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shirai_kuroko_daily_tea_sandwich",
     "title": "白井黑子 · 三明治要摆整齐",
@@ -15,12 +15,12 @@
       "solo",
       "sitting",
       "cafe",
-      "tea_table",
+      "tea table",
       "sandwiches",
-      "arranging_food",
+      "arranging food",
       "teacup",
       "pleased",
-      "window_light"
+      "window light"
     ],
     "promptProse": "At a cafe window table, Kuroko wears a navy gingham pinafore over a white puff-sleeved blouse. She aligns small triangular sandwiches on a plate, with a teacup set at the viewer side of the table. Soft daylight lights the tablecloth and her pleased expression.",
     "animaCaption": "Her fingertips adjust one sandwich on the plate; the teacup rests safely on its saucer.",

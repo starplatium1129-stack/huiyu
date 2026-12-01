@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_service_club_desk_afterschool",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 351,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "yui_r18_service_club_desk_afterschool",
     "characterId": "yuigahama_yui",
@@ -43,7 +43,7 @@
       "golden hour",
       "medium shot",
       "sunlight",
-      "warm_lighting"
+      "warm lighting"
     ],
     "negativeTokens": [
       "school uniform"

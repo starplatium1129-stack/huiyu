@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_shower_tile_water_cascade_delirium",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2339,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shiroha_shower_tile_water_cascade_delirium",
     "characterId": "naruse_shiroha",
@@ -34,11 +34,13 @@
       "steam",
       "water droplets",
       "indoors",
-      "rear three quarter view",
+      "dim lighting",
+      "overhead lamp",
+      "from behind",
       "cowboy shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Bracing both hands against the wet shower tiles with her soaked navy school swimsuit pulled aside, Shiroha arches her back in breathless gasps as her partner thrusts into her from behind under cascading water. Dim overhead light gleams across the steamy tiled room.",
+    "animaCaption": "Bracing both hands on wet shower tiles with her soaked navy swimsuit pulled aside, Shiroha arches back gasping as her partner thrusts from behind. Dim overhead lamp light gleams across water trails and steam.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,

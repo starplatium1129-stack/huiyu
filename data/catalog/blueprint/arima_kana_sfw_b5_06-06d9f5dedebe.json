@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 972,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "双手调好贝雷帽帽檐，露出满意的小笑容。",
     "adult": false,
@@ -25,13 +25,20 @@
     "outfitId": "sfw_refined_daily",
     "promptProse": "She adjusts the beret with both hands and checks its brim beside the wooden hat racks. Warm shop light reveals the felt texture.",
     "promptTokens": [
+      "standing",
       "hat shop",
-      "adjusting headwear",
-      "medium shot",
-      "both hands",
-      "smile",
       "wooden shelf",
-      "warm lighting"
+      "display hats",
+      "beret",
+      "adjusting headwear",
+      "both hands",
+      "pleased smile",
+      "looking to the side",
+      "warm lighting",
+      "soft lighting",
+      "afternoon",
+      "medium shot",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -47,6 +54,6 @@
     ],
     "timeOfDay": "afternoon",
     "title": "有马加奈 · 棕色贝雷帽的试戴",
-    "animaCaption": "She adjusts the beret brim with both hands beside the wooden hat racks."
+    "animaCaption": "In front of the wooden hat racks, she steadies the brim of a brown felt beret with both hands and checks its angle with a quietly satisfied smile. Warm diffuse shop lighting highlights the felt and tweed textures."
   }
 }

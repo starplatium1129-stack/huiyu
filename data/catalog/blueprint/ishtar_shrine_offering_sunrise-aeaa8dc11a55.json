@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_shrine_offering_sunrise",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 255,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ishtar_shrine_offering_sunrise",
     "title": "伊什塔尔 · 神殿供品的清晨",
@@ -31,16 +31,20 @@
     ],
     "promptProse": "Ishtar sits before the steaming breakfast tray on the temple dais, trying to keep a formal expression while watching the food.",
     "promptTokens": [
+      "medium shot",
+      "eye level",
+      "three-quarter view",
+      "sitting",
       "crossed legs",
       "hands on knees",
-      "breakfast",
-      "temple",
-      "sunrise",
-      "medium shot",
-      "sitting",
-      "steam",
+      "looking at food",
       "formal expression",
-      "looking at food"
+      "breakfast tray",
+      "steam",
+      "ancient temple",
+      "stone pillars",
+      "morning",
+      "warm sunlight"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +58,6 @@
       "signature",
       "romance"
     ],
-    "animaCaption": "She watches the steaming breakfast while trying to maintain a formal expression."
+    "animaCaption": "Sitting cross-legged on the temple dais with hands set neatly on her knees, she tries to keep a haughty composure while eyeing the steaming breakfast tray. Golden morning sunlight slants between the stone pillars."
   }
 }

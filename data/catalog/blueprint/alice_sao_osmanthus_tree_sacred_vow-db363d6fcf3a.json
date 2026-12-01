@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_osmanthus_tree_sacred_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1998,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "alice_sao_osmanthus_tree_sacred_vow",
     "characterId": "alice_sao",
@@ -23,16 +23,16 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
+      "long hair",
       "braid",
-      "holding_sword",
+      "holding sword",
       "tree",
       "flowers",
-      "falling_petals",
+      "falling petals",
       "day",
-      "medium_shot",
+      "medium shot",
       "sunlight",
-      "warm_lighting"
+      "warm lighting"
     ],
     "animaCaption": "Alice standing resolutely in golden armor beneath blooming osmanthus petals.",
     "isNsfw": false,

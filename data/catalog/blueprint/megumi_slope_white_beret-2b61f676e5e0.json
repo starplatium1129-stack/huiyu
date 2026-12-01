@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_slope_white_beret",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1436,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "megumi_slope_white_beret",
     "title": "加藤惠 · 坡道上的白色贝雷帽",
@@ -30,16 +30,20 @@
     ],
     "promptProse": "Megumi steadies her white beret and smiles back along the cherry-blossom slope, a paper bag in her other hand. Warm afternoon backlight passes through the trees, dappling her windblown white skirt beneath drifting petals.",
     "promptTokens": [
-      "paper bag",
+      "standing",
       "looking back",
-      "cherry blossoms",
-      "hill",
-      "bob cut",
       "holding beret",
-      "holding bag",
-      "smile",
-      "petals",
-      "backlighting"
+      "holding paper bag",
+      "cherry blossoms",
+      "falling petals",
+      "hill",
+      "wind",
+      "slight smile",
+      "afternoon",
+      "backlit",
+      "dappled sunlight",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +55,6 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "One hand steadies the beret while the other holds the paper bag."
+    "animaCaption": "Pausing along the cherry-blossom slope, Megumi steadies her white beret against the spring breeze with one hand while holding a paper bag in the other and turning back with a faint smile. Warm afternoon backlight dapples her white dress through drifting petals."
   }
 }

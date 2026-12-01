@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_sports_car_sunset_drive",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2160,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "st_louis_sports_car_sunset_drive",
     "characterId": "st_louis_azur",
@@ -22,13 +22,13 @@
     "promptProse": "Driving an open-top sports car along the ocean road at sunset, St. Louis winks affectionately with sunglasses pushed into her blue hair.",
     "promptTokens": [
       "convertible",
-      "car_interior",
-      "sunglasses_on_head",
+      "car interior",
+      "sunglasses on head",
       "winking",
-      "charming_smile",
-      "golden_hour",
-      "ocean_road",
-      "upper_body"
+      "charming smile",
+      "golden hour",
+      "ocean road",
+      "upper body"
     ],
     "negativeTokens": [],
     "animaCaption": "St. Louis winking affectionately in an open convertible at coastal sunset.",

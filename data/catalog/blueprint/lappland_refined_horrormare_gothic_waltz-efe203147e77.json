@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_refined_horrormare_gothic_waltz",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 672,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "在旋转舞步中单手轻撩黑色蕾丝眼罩面具，黑红礼裙飞扬，优雅而危险地微笑",
     "camera": "full-body shot",
@@ -23,13 +23,18 @@
     "promptProse": "In the middle of a turning step, she lifts one edge of her lace mask and smiles toward the viewer, her gown fanning out under the chandeliers.",
     "promptTokens": [
       "dancing",
+      "spinning",
+      "holding mask",
+      "lace mask",
+      "swirling dress",
+      "dangerous smile",
+      "looking at viewer",
       "ballroom",
       "chandelier",
+      "candlelight",
+      "warm lighting",
       "night",
-      "full body",
-      "holding mask",
-      "smile",
-      "swirling dress"
+      "full body"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,6 +50,6 @@
     ],
     "timeOfDay": "夜晚",
     "title": "拉普兰德 · 典雅噩兆的血色华尔兹",
-    "animaCaption": "One hand lifts the lace mask during the turning step."
+    "animaCaption": "Mid-turn in a sweeping masquerade waltz, Lappland lifts one corner of her black lace mask with a gloved hand and flashes a poised, dangerous smile as her crimson velvet gown flares wide. Golden chandeliers and dark candlelight shimmer across the grand ballroom."
   }
 }

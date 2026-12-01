@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frenda_safehouse_sofa_mackerel_feed",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2304,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "frenda_safehouse_sofa_mackerel_feed",
     "characterId": "frenda_seivelun",
@@ -22,15 +22,15 @@
     "promptProse": "Sitting on a sofa kicking legs, blonde Frenda Seivelun winks playfully in her black beret, feeding partner canned fish on a fork with bright blue eyes.",
     "promptTokens": [
       "sofa",
-      "living_room",
+      "living room",
       "sitting",
-      "holding_fork",
+      "holding fork",
       "feeding",
       "winking",
       "beret",
       "thighhighs",
-      "warm_lighting",
-      "medium_shot"
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Frenda Seivelun winking and feeding partner canned fish on sofa.",

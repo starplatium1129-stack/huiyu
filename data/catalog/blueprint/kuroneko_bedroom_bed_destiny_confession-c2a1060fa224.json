@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_bedroom_bed_destiny_confession",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 2266,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kuroneko_bedroom_bed_destiny_confession",
     "characterId": "kuroneko",
@@ -23,28 +23,31 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "hime_cut",
-      "nightgown",
-      "negligee",
-      "lace_trim",
-      "sheer_clothing",
-      "bare_shoulders",
+      "hime cut",
+      "lying on bed",
+      "black negligee",
+      "babydoll",
+      "lace trim",
+      "bare shoulders",
       "collarbone",
-      "pendant",
-      "lying_on_bed",
+      "red pendant",
       "bedroom",
-      "fairy_lights",
-      "heavy_blush",
-      "shy_smile",
-      "looking_at_viewer",
-      "medium_shot"
+      "moonlight",
+      "dim lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroneko resting on her bed in a black lace negligee with her red pendant glowing softly.",
+    "animaCaption": "Reclining on dark bedsheets in a sheer black lace babydoll negligee that reveals her pale skin beneath, Kuroneko turns her flushed face away with a bashful smile while clutching her red pendant. Soft moonlight and faint fairy lights gleam across the pillows.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "nsfwTokens": [
+      "sheer lingerie",
+      "see-through",
+      "cleavage",
+      "heavy blush"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 132,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_06",
     "title": "尤贝尔 · 冬夜的缝补失败",
@@ -34,13 +34,21 @@
     ],
     "promptProse": "Holding the skirt hem in one hand and the threaded needle in the other, she studies the crooked stitches and oversized knot beneath the inn lamp.",
     "promptTokens": [
-      "needle",
-      "thread",
-      "inn",
-      "medium shot",
-      "holding hem",
+      "sitting",
+      "holding needle",
+      "needle and thread",
+      "sewing",
+      "holding skirt",
       "focused",
-      "lamplight"
+      "looking down",
+      "desk",
+      "inn",
+      "indoors",
+      "night",
+      "lamp light",
+      "warm lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the hem while the other keeps the threaded needle beside the knot."
+    "animaCaption": "Hunched beside a warm inn table lamp at night, she lifts her skirt hem in one hand and holds a threaded needle in the other, eyeing her crooked stitches and lumpy knot with amused focus."
   }
 }

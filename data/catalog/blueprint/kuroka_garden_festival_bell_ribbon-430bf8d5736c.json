@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_garden_festival_bell_ribbon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2204,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kuroka_garden_festival_bell_ribbon",
     "characterId": "kuroka",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "festival",
       "lanterns",
-      "holding_hands",
+      "holding hands",
       "cheongsam",
-      "looking_back",
-      "cat_ears",
-      "two_tails",
+      "looking back",
+      "cat ears",
+      "two tails",
       "night",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kuroka walking through summer festival lanterns holding hands playfully.",

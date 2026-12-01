@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_audition_room",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 960,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "白墙前入戏试镜",
     "camera": "medium shot, holding script",
@@ -20,13 +20,19 @@
     "outfitId": "school_uniform",
     "promptProse": "Akane holds her script just below her chest against the plain audition-room wall. Her gaze has sharpened into the role beneath the even white studio light.",
     "promptTokens": [
-      "script",
-      "star-shaped pupils",
+      "standing",
       "audition room",
-      "medium shot",
+      "white wall",
       "holding script",
+      "script",
+      "both hands",
+      "star-shaped pupils",
       "focused",
-      "white lighting"
+      "serious",
+      "looking at viewer",
+      "daylight",
+      "white lighting",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +46,6 @@
     ],
     "timeOfDay": "白天",
     "title": "黑川茜 · 试镜间",
-    "animaCaption": "She holds the script just below her chest against the plain audition wall."
+    "animaCaption": "Against the bare white audition wall, Akane clasps her script below her chest and slips cleanly into character, faint stars kindling in her focused eyes. Even white studio light sharpens every calm line of her poise."
   }
 }

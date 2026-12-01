@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1544,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_06",
     "title": "新条茜 · 文化祭的忙碌身影",
@@ -33,12 +33,20 @@
     ],
     "promptProse": "Akane sits against the equipment-room wall after serving at the festival, stall light spilling through the doorway.",
     "promptTokens": [
-      "sitting",
-      "school festival",
-      "doorway",
-      "medium shot",
+      "1girl",
+      "solo",
+      "sitting on floor",
       "leaning against wall",
-      "doorway light"
+      "school festival",
+      "storage room",
+      "open doorway",
+      "resting",
+      "distant gaze",
+      "relaxed",
+      "indoor lighting",
+      "doorway light",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Festival stall light reaches her through the equipment-room doorway."
+    "animaCaption": "After the festival rush, she leans back against the quiet equipment-room wall in her cafe apron, letting her gaze drift in a brief rest. Warm hallway light spills across the floor through the open doorway."
   }
 }

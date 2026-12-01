@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_morning_sofa_pizza_cheese_kun",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1308,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "抱着奶酪君玩偶蜷在沙发上，张口接受视角的披萨投喂，眼神慵懒满足",
     "camera": "cozy first-person slightly high three-quarter sofa angle with viewer hand offering morning pizza slice toward hugging Cheese-kun, cowboy shot",
@@ -25,7 +25,7 @@
     "promptProse": "Seen from a cozy first-person slightly high three-quarter perspective beside the morning sofa, C.C. curls up hugging her yellow Cheese-kun plushie in an oversized sweater leaning toward a pizza slice held in by the offscreen viewer’s hand.",
     "promptTokens": [
       "sofa",
-      "Cheese-kun",
+      "cheese-kun",
       "pizza",
       "eating",
       "morning",
@@ -62,6 +62,6 @@
     "timeOfDay": "清晨",
     "title": "C.C. · 居家沙发的披萨投喂早晨",
     "compositionIntent": "single",
-    "animaCaption": "Seen from a cozy first-person slightly high angle beside the sunlit sofa corner, C.C. hugs her yellow Cheese-kun plushie leaning lazily toward a warm pizza slice offered from the frame edge."
+    "animaCaption": "Curled on the sofa hugging her yellow Cheese-kun plushie, she leans lazily toward a warm pizza slice offered by a hand at the frame edge. Soft morning window light brightens her off-shoulder knit sweater."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_cloud_peak",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 653,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "立于山巅仰望银河伸臂虚握流星",
     "camera": "wide shot",
@@ -21,19 +21,20 @@
     "outfitId": "standard",
     "promptProse": "Standing on the summit stone above the cloud sea, she extends one hand toward the passing meteor, her hair streaming beneath the Milky Way.",
     "promptTokens": [
-      "outstretched arm",
-      "mountain",
-      "clouds",
-      "milky way",
-      "meteor",
-      "wide shot",
       "standing",
+      "outstretched arm",
+      "reaching up",
+      "looking up",
+      "mountain peak",
+      "sea of clouds",
+      "milky way",
+      "shooting star",
       "wind",
+      "flowing hair",
       "moonlight",
       "starlight",
-      "glowing",
-      "soft_lighting",
-      "rim_light"
+      "rim light",
+      "wide shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +48,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "令 · 云海山巅观星",
-    "animaCaption": "She reaches toward the meteor from the summit stone."
+    "animaCaption": "Poised atop the summit stone above a rolling sea of clouds, Ling stretches one slender arm toward a streaking meteor as the mountain wind whips her long hair and teal qipao. Pale moonlight and Milky Way starlight silver her dragon horns."
   }
 }

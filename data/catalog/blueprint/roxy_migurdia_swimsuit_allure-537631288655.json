@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3171,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "roxy_migurdia_swimsuit_allure",
     "characterId": "roxy_migurdia",
@@ -42,22 +42,26 @@
       "1girl",
       "solo",
       "twin braids",
-      "mini mage hat clip",
-      "sapphire blue striped bikini",
-      "sitting on sea rock",
-      "holding short magic staff",
-      "hovering glowing water rings",
-      "earnest tutoring expression",
+      "mini hat clip",
+      "sapphire striped bikini",
+      "halterneck",
+      "barefoot",
+      "sitting on rock",
+      "holding staff",
+      "water magic",
+      "serious expression",
       "slight blush",
-      "sparkling ocean",
-      "bright clear sky",
-      "depth of field"
+      "ocean",
+      "afternoon",
+      "sunlight",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [
       "long ears"
     ],
     "promptProse": "Roxy Migurdia sits primly upon a coastal rock in her sapphire-blue striped bikini, conjuring swirling rings of water magic with her wand while giving an earnest, slightly flustered lecture.",
-    "animaCaption": "Prismatic water magic spins above the calm bay as the petite water saint delivers a stern, adorable seaside lesson.",
+    "animaCaption": "Sitting barefoot on a coastal rock in her sapphire-striped bikini, she raises her wooden staff to spin water rings with an earnest, blushing frown. Afternoon sunlight shimmers across the clear bay.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

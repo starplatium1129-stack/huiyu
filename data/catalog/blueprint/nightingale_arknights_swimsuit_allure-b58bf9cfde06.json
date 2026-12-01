@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3153,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "nightingale_arknights_swimsuit_allure",
     "characterId": "nightingale_arknights",
@@ -49,20 +49,21 @@
       "water reflection",
       "beach",
       "sunrise",
-      "golden sky",
       "sunbeams",
+      "morning light",
+      "warm lighting",
       "low angle",
       "full body"
     ],
     "negativeTokens": [],
     "promptProse": "Nightingale wades barefoot across a mirror-flat shallow tide at sunrise, wearing a pure white embossed floral-lace empire-waist swimdress with a drifting sheer mint-green chiffon shawl. Holding her hem lightly above the ripples with her eyes closed in serene relief, she glows in warm golden sunrise rays reflecting across the tranquil beach.",
-    "animaCaption": "Wading barefoot across mirror-still sunrise shallows in a white floral-lace swimdress and drifting mint-green sheer shawl, she lifts her hem delicately and closes her eyes to the warm sea breeze. Golden dawn light reflects seamlessly across the wet sand around her feet.",
+    "animaCaption": "Wading barefoot in mirror-still shallows in a white floral-lace swimdress and sheer mint shawl, she lifts her hem and closes her eyes to the breeze. Golden sunrise rays shimmer across the glassy tide at her feet.",
     "nsfwTokens": [
       "white swimdress",
       "floral lace",
       "one-piece swimsuit",
       "empire waist",
-      "sheer green shawl",
+      "sheer shawl",
       "barefoot"
     ],
     "nsfwProse": "She wears a pure white embossed floral-lace empire-waist swimdress paired with a floating sheer mint-green chiffon shoulder shawl."

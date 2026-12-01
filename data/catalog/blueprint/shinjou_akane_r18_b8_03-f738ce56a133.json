@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1551,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_03",
     "title": "新条茜 · 粘土台毛衣被美工刀划破的走光事故",
@@ -49,7 +49,7 @@
       "hand on bench",
       "hand on sweater",
       "modeling knife",
-      "warm_lighting"
+      "warm lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",

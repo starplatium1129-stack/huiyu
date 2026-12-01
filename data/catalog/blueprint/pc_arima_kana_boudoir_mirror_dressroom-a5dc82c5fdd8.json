@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_arima_kana_boudoir_mirror_dressroom",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19022,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "pc_arima_kana_boudoir_mirror_dressroom",
     "characterId": "arima_kana",
@@ -33,25 +33,31 @@
       "indoors"
     ],
     "promptTokens": [
+      "standing",
       "dressing room",
       "vanity mirror",
-      "warm mirror bulbs",
-      "adjusting garter belt",
-      "blushing",
-      "embarrassed",
-      "looking sideways",
       "velvet curtain",
-      "medium shot",
-      "indoors"
+      "heavy blush",
+      "embarrassed",
+      "looking away",
+      "indoors",
+      "night",
+      "lamplight",
+      "warm lighting",
+      "three-quarter view",
+      "medium shot"
     ],
     "promptProse": "In a quiet private dressing room illuminated by warm vanity mirror bulbs, Kana Arima pauses mid-motion with her fingers resting on the clasp of her wine-red velvet suspender belt. Caught off guard, her cheeks flush bright crimson as she glances sideways with flustered pride rather than stepping behind the velvet curtain.",
-    "animaCaption": "She freezes while adjusting her garter clasp before the lit vanity mirror, blushing deeply and glancing aside.",
+    "animaCaption": "In burgundy velvet and black-lace lingerie with sheer thighhighs before the vanity mirror, she freezes at her garter clasp and glances aside with a deep blush. Warm mirror bulbs glow against the dark velvet curtains.",
     "negativeTokens": [],
     "nsfwTokens": [
-      "velvet lingerie",
-      "garter belt",
+      "burgundy lingerie",
+      "velvet bra",
       "black lace",
-      "shy blush"
+      "lace panties",
+      "garter belt",
+      "adjusting garter",
+      "sheer thighhighs"
     ],
     "nsfwProse": "Crossed black floral lace straps trace across her chest above the structured wine-red velvet lingerie and matching garter straps.",
     "coverageTags": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_night_market",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 537,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "在龙门夜市摊位前品尝香辣鱼丸串",
     "camera": "medium shot",
@@ -20,14 +20,19 @@
     "promptProse": "She tastes a fishball skewer at the stall while shoppers pass behind. Lanterns warm her face against the cooler neon reflections.",
     "promptTokens": [
       "night market",
-      "fishball skewer",
-      "eating",
-      "shoppers",
-      "red lantern",
-      "medium shot",
       "food stall",
+      "night",
+      "standing",
+      "holding skewer",
+      "eating",
+      "fishball",
+      "steam",
+      "happy smile",
+      "crowd",
+      "red lantern",
       "lantern light",
-      "neon reflections"
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +45,6 @@
     "timeOfDay": "夜晚",
     "title": "陈 · 龙门夜市",
     "compositionIntent": "group",
-    "animaCaption": "She tastes the skewer while shoppers pass behind her."
+    "animaCaption": "Standing before a steaming Lungmen street stall, she takes a bite of a spicy fishball skewer with a rare, contented smile as shoppers pass behind her. Warm red lantern light brightens her face in the bustling night air."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_lab_desk_late_night_coffee",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2322,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kurisu_lab_desk_late_night_coffee",
     "characterId": "makise_kurisu",
@@ -23,15 +23,15 @@
     "promptTokens": [
       "lab",
       "desk",
-      "computer_monitor",
-      "coffee_mug",
+      "computer monitor",
+      "coffee mug",
       "sitting",
-      "looking_away",
-      "slight_blush",
+      "looking away",
+      "slight blush",
       "steam",
       "night",
-      "ambient_lighting",
-      "medium_shot"
+      "ambient lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kurisu Makise sharing late night coffee at her lab desk with a shy blush.",

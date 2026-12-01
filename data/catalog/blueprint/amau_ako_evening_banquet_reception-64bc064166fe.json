@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_evening_banquet_reception",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2096,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "amau_ako_evening_banquet_reception",
     "characterId": "amau_ako",
@@ -22,7 +22,7 @@
     "promptProse": "Inside a grand academy banquet hall beneath sparkling crystal chandeliers, Amau Ako stands near the draped marble columns in her midnight-blue backless evening gown. Holding a tall flute of pale champagne by the stem, she turns back over her bare shoulder toward the viewer as a faint bashful blush breaks through her formal composure. Warm golden banquet light glints across her silver necklace, the polished floor, and the deep velvet curtains behind her.",
     "promptTokens": [
       "standing",
-      "looking back",
+      "looking over shoulder",
       "holding wine glass",
       "champagne",
       "blush",

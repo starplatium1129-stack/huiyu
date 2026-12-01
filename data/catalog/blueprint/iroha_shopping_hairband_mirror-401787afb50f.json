@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_shopping_hairband_mirror",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 362,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "iroha_shopping_hairband_mirror",
     "title": "一色彩羽 · 商业街试戴发饰的镜前戏谑",
@@ -33,18 +33,18 @@
     ],
     "promptProse": "Iroha tries a cat-ear headband and winks at her reflection with both cheeks in her palms. Warm display lights frame her face in the mirror.",
     "promptTokens": [
-      "shopping_mall",
+      "shopping mall",
       "boutique",
       "mirror",
       "reflection",
-      "animal_ear_headband",
-      "hands_on_cheeks",
+      "animal ear headband",
+      "hands on cheeks",
       "winking",
-      "playful_smile",
+      "playful smile",
       "blush",
-      "store_lighting",
-      "warm_lighting",
-      "medium_shot"
+      "store lighting",
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

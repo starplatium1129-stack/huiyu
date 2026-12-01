@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_quiet_cafe",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 981,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "窗边喝热饮",
     "camera": "medium shot, sitting at cafe table holding warm teacup",
@@ -22,13 +22,19 @@
     "outfitId": "cafe_white_dress",
     "promptProse": "Mikasa holds a teacup in both hands, watching passersby through the window; her scarf rests across her knees. Window light reaches the cup and table.",
     "promptTokens": [
-      "red scarf on lap",
-      "hot drink",
-      "cafe window",
+      "sitting",
+      "cafe",
+      "window seat",
       "holding teacup",
       "both hands",
+      "steaming cup",
+      "red scarf",
       "looking through window",
-      "window light"
+      "calm expression",
+      "indoors",
+      "daylight",
+      "window light",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,6 +49,6 @@
     "timeOfDay": "白天",
     "title": "三笠 · 常服咖啡店",
     "compositionIntent": "group",
-    "animaCaption": "Her scarf rests across her knees beneath the teacup."
+    "animaCaption": "Seated quietly beside the cafe window with her red scarf draped across her lap, Mikasa cradles a steaming teacup in both hands while watching the street outside. Soft daytime window light warms her charcoal cardigan and serene profile."
   }
 }

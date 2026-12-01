@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "miku_private_recording_studio_duet",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2214,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "miku_private_recording_studio_duet",
     "characterId": "izayoi_miku",
@@ -21,17 +21,17 @@
     "mood": "温存与神圣",
     "promptProse": "Sharing studio headphones in a cozy recording booth, Miku Izayoi clings to partner arm, singing tenderly with glowing purple eyes.",
     "promptTokens": [
-      "recording_studio",
+      "recording studio",
       "headphones",
-      "clinging_to_arm",
+      "clinging to arm",
       "microphone",
       "singing",
-      "purple_sweater",
-      "sweet_smile",
-      "cowboy_shot",
+      "purple sweater",
+      "sweet smile",
+      "cowboy shot",
       "glowing",
-      "soft_lighting",
-      "warm_lighting"
+      "soft lighting",
+      "warm lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Miku Izayoi singing a sweet duet while sharing headphones in a recording booth.",

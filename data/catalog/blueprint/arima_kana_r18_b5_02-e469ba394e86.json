@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_02",
-  "revision": 12,
+  "revision": 14,
   "sortOrder": 979,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "淋浴下湿身赤裸手探腿间，水流冲刷短发，咬唇仰头带泪自抚",
     "adult": true,
@@ -27,25 +27,29 @@
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples",
-      "pussy"
+      "bare breasts",
+      "pussy",
+      "wet pussy"
     ],
     "outfitId": "nsfw_nude",
     "promptProse": "She stands under the shower spray after removing her stage makeup, one hand between her thighs as tears mix with the water.",
     "promptTokens": [
       "shower",
+      "bathroom",
       "nude",
-      "wet hair",
-      "water droplets",
-      "masturbation",
-      "crying",
-      "looking up",
       "standing",
+      "wet hair",
+      "wet skin",
+      "water droplets",
+      "steam",
+      "masturbation",
       "hand between legs",
       "biting lip",
-      "wet skin",
-      "medium shot",
-      "water_reflection",
-      "soft_lighting"
+      "crying",
+      "looking up",
+      "soft lighting",
+      "water reflection",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R18",
@@ -64,6 +68,6 @@
     ],
     "timeOfDay": "night",
     "title": "有马加奈 · 淋浴间卸妆水雾中的湿身独奏",
-    "animaCaption": "Tears mix with the shower water running over her face."
+    "animaCaption": "Under the warm shower spray, she stands nude with soaked red hair clinging to her neck, biting her lip as one hand slides between her thighs. Tears mingle with water gleaming over her flushed skin."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_lakeside_summer_dress_picnic",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 1353,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "抱膝坐在野餐布上远眺湖面，裙摆长发随风轻扬，被偷看后红着脸嗔怒",
     "adult": false,
@@ -29,7 +29,6 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "vladilena_millize",
       "hugging knees",
       "picnic blanket",
       "lake",

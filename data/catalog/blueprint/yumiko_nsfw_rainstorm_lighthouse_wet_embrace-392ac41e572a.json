@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_nsfw_rainstorm_lighthouse_wet_embrace",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1786,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yumiko_nsfw_rainstorm_lighthouse_wet_embrace",
     "title": "榊由美子 · 暴风雨灯塔内的透湿温存",
@@ -60,6 +60,9 @@
       "blanket",
       "lighthouse",
       "rain",
+      "night",
+      "candlelight",
+      "dim lighting",
       "from above",
       "close-up"
     ],
@@ -67,14 +70,14 @@
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
+      "completely nude",
       "bare breasts",
       "nipples",
-      "wet",
       "heavy blush",
       "parted lips"
     ],
     "nsfwProse": "Completely unclothed after stripping off her rain-soaked clothes, droplets trail across her flushed collarbones and bare breasts pressed against her partner.",
-    "animaCaption": "Lying completely nude and rain-dampened on the dry blanket inside the storm-swept lighthouse, she clings tightly around her partner's shoulders with wet hair sticking to her collarbone and tearful eyes catching the lightning and candlelight.",
+    "animaCaption": "Lying nude and rain-soaked on a lighthouse blanket, she clings tightly around her partner's neck with wet hair across her bare breasts. Pale lightning and dim candlelight catch her tearful, flushed gaze.",
     "sampleRating": "R15",
     "compositionIntent": "group"
   }

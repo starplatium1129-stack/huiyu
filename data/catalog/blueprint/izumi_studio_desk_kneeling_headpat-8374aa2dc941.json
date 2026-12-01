@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_studio_desk_kneeling_headpat",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2310,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "izumi_studio_desk_kneeling_headpat",
     "characterId": "hashima_izumi",
@@ -23,14 +23,14 @@
     "promptTokens": [
       "studio",
       "desk",
-      "sitting_on_floor",
+      "sitting on floor",
       "headpat",
-      "leaning_on_leg",
+      "leaning on leg",
       "blushing",
-      "sweet_smile",
+      "sweet smile",
       "twintails",
       "daylight",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Izumi Hashima resting chin on partner knee enjoying headpats.",

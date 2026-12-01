@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_parfait_finish",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1987,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_parfait_finish",
     "title": "墨染希 · 草莓要放在最上面",
@@ -19,9 +19,9 @@
       "parfait",
       "strawberry",
       "tweezers",
-      "food_preparation",
+      "food preparation",
       "smile",
-      "window_light"
+      "window light"
     ],
     "promptProse": "Nozomi stands behind the cafe counter in her yellow striped waitress dress and white apron. With small serving tweezers she places a sliced strawberry on a parfait, angling the glass toward the viewer. Daylight from the cafe window lights the fruit and cream.",
     "animaCaption": "The serving tweezers hold one strawberry slice directly above the parfait glass.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3457,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "la_folia_rihavein_lingerie_whisper",
     "characterId": "la_folia_rihavein",
@@ -36,25 +36,31 @@
       "close_up"
     ],
     "promptTokens": [
-      "close-up",
-      "indoors",
-      "bedroom",
-      "night",
-      "warm lighting",
       "reclining",
-      "smile",
-      "water",
+      "fur",
+      "chaise lounge",
+      "bedroom",
+      "glass dome",
       "starry sky",
-      "slit sheer floating peignoir",
-      "regal high-end lingerie",
-      "starlight",
       "fireplace",
-      "firelight"
+      "pulling strap",
+      "teasing smile",
+      "night",
+      "starlight",
+      "firelight",
+      "portrait",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "promptProse": "La Folia Rihavein lounges gracefully on silver fur settee, wearing a silver sheer chiffon bandeau bra. Long pure silver hair cascading like waterfall, piercing azure eyes, mischievous royal smile amidst pulling thin sheer strap slightly, starlight streaming from panoramic glass dome ceiling above.",
-    "animaCaption": "La Folia Rihavein lounges gracefully on silver fur settee, wearing a silver sheer chiffon bandeau bra.",
-    "nsfwTokens": [],
+    "animaCaption": "Reclining on silver furs beneath the airship's starry glass dome, La Folia wears a sheer silver bandeau bra and parted peignoir, hooking a thin strap with one finger as she leans forward with a teasing smile. Cold starlight and warm hearth firelight mingle across her bare shoulders.",
+    "nsfwTokens": [
+      "sheer lingerie",
+      "bandeau bra",
+      "cleavage",
+      "bare shoulders",
+      "see-through"
+    ],
     "nsfwProse": ""
   }
 }

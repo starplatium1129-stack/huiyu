@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_school_corridor_wink",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1949,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_ichika_school_corridor_wink",
     "title": "中野一花 · 旭高校走廊的调侃眨眼",
@@ -20,16 +20,16 @@
     "mood": "俏皮灵动",
     "promptProse": "In a bright sunlit school hallway, Nakano Ichika leans comfortably against the windowpane with a yellow cardigan tied around her waist. She gives a playful wink and a teasing smile toward the viewer, her pink hair catching the afternoon glow.",
     "promptTokens": [
-      "school_hallway",
+      "school hallway",
       "window",
-      "leaning_on_railing",
+      "leaning on railing",
       "winking",
-      "playful_smirk",
+      "playful smirk",
       "blush",
-      "looking_at_viewer",
+      "looking at viewer",
       "sunlight",
-      "window_light",
-      "medium_shot"
+      "window light",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Leaning against the sunlit hallway window, she winks playfully with a subtle teasing blush.",

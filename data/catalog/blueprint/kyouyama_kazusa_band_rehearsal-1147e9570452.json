@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_band_rehearsal",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 857,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "背贝斯练习",
     "adult": false,
@@ -28,13 +28,19 @@
     "outfitId": "live_stage",
     "promptProse": "She frets the bass neck with one hand and plucks the strings with the other, concentrating beside the blue-lit amplifier.",
     "promptTokens": [
+      "standing",
       "bass guitar",
+      "playing guitar",
       "amplifier",
       "rehearsal room",
-      "from below",
-      "playing bass",
+      "indoors",
       "focused",
-      "blue light"
+      "slight blush",
+      "looking at viewer",
+      "blue light",
+      "soft lighting",
+      "medium shot",
+      "low angle"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -47,6 +53,6 @@
     ],
     "timeOfDay": "放学后",
     "title": "杏山和纱 · SugarRush 乐队排练室",
-    "animaCaption": "One hand frets the neck while the other plucks beside the amplifier."
+    "animaCaption": "Standing before the humming amplifier in the rehearsal room, Kazusa frets the electric bass neck with steady fingers while glancing up with a faint, startled blush. Cool blue amp light and warm room lamps rim her dark stage outfit."
   }
 }

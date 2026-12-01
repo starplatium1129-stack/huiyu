@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_flower_field",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 579,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "弯腰捡起一朵野花",
     "camera": "medium shot",
@@ -19,13 +19,20 @@
     "outfitId": "white_plain_dress",
     "promptProse": "Still slightly bent on the grassy slope, she extends the freshly picked daisy in her open palm toward the viewer with a shy smile.",
     "promptTokens": [
+      "bending over",
+      "holding flower",
       "daisy",
-      "offering flower",
+      "outstretched hand",
       "shy smile",
-      "field",
+      "looking at viewer",
+      "flower field",
+      "grass",
+      "outdoors",
       "afternoon",
       "sunlight",
-      "soft_lighting"
+      "soft lighting",
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [

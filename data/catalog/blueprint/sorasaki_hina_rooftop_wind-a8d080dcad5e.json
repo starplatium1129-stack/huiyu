@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rooftop_wind",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 846,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "迎风站立警戒远方",
     "adult": false,
@@ -30,7 +30,6 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Hina",
       "cap",
       "blanket",
       "rooftop",

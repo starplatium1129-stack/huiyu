@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1540,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_02",
     "title": "新条茜 · 房间里的怪兽制作台",
@@ -32,13 +32,21 @@
     ],
     "promptProse": "Akane steadies the monster figure with one hand and sands its back fin with the other; work light catches clay dust above the cutting mat.",
     "promptTokens": [
-      "monster figure",
-      "sanding",
+      "1girl",
+      "solo",
+      "sitting",
       "workbench",
+      "kaiju figure",
+      "sanding",
+      "holding tool",
+      "cutting mat",
+      "bedroom",
+      "focused expression",
+      "desk lamp",
+      "warm task lighting",
+      "from side",
       "medium shot",
-      "holding figure",
-      "clay dust",
-      "work light"
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the monster while the other sands its back fin."
+    "animaCaption": "Wearing glasses at her bedroom workbench, she steadies a kaiju figure in one hand while carefully filing its dorsal fin with the other. Warm desk lamp light illuminates fine dust across the cutting mat."
   }
 }

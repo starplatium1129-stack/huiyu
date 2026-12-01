@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1414,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "矮桌旁核对完花束预算合上家计簿，向镜头露出没有超支的满足笑",
     "adult": false,
@@ -27,13 +27,21 @@
     "outfitId": "sfw_bridal",
     "promptProse": "Seated at the low table, Kei rests a hand on the closed household ledger and smiles, an inexpensive fresh bouquet beside it in the morning light.",
     "promptTokens": [
-      "bouquet",
-      "ledger",
-      "cowboy shot",
+      "1girl",
+      "solo",
       "sitting",
-      "hand on ledger",
-      "smile",
-      "morning light"
+      "low table",
+      "flower bouquet",
+      "closed ledger",
+      "hand on book",
+      "looking at viewer",
+      "proud smile",
+      "living room",
+      "morning",
+      "morning light",
+      "soft lighting",
+      "cowboy shot",
+      "eye level"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -50,6 +58,6 @@
     ],
     "timeOfDay": "清晨",
     "title": "白银圭 · 预算表旁的银色花嫁",
-    "animaCaption": "The fresh bouquet rests beside the closed household ledger."
+    "animaCaption": "At the low apartment table in her silver-white wedding gown and lace gloves, she rests a hand on the closed ledger beside a fresh bouquet with a proud, under-budget smile. Gentle morning light softens the room."
   }
 }

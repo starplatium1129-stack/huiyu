@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_bridal_vow_gold_chapel",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 258,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ishtar_bridal_vow_gold_chapel",
     "title": "伊什塔尔 · 金色花嫁的圣约",
@@ -31,13 +31,20 @@
     ],
     "promptProse": "She gathers one side of the gown with one hand and offers the other to the viewer as she walks between the gold-lit temple columns.",
     "promptTokens": [
-      "reaching towards viewer",
-      "temple",
-      "pillar",
       "wide shot",
-      "holding skirt",
+      "full body",
+      "slightly low angle",
       "walking",
-      "golden light"
+      "holding skirt",
+      "reaching toward viewer",
+      "looking at viewer",
+      "proud smile",
+      "ancient temple",
+      "tall pillars",
+      "sunbeam",
+      "golden light",
+      "warm lighting",
+      "backlit"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +58,6 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "One hand gathers the gown while the other reaches toward the viewer."
+    "animaCaption": "Walking down the temple colonnade in her gold-embroidered bridal gown and flower crown, she lifts her skirt with one hand and reaches toward the viewer. Radiant golden light floods the stone pillars."
   }
 }

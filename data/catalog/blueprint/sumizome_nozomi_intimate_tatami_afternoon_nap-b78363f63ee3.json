@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_tatami_afternoon_nap",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2009,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "market_casual",
@@ -23,18 +23,18 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "brown_hair",
+      "brown hair",
       "lying",
       "tatami",
-      "japanese_room",
+      "japanese room",
       "sleeping",
-      "hugging_arm",
-      "wind_chime",
+      "hugging arm",
+      "wind chime",
       "breeze",
       "summer",
       "sunlight",
       "peaceful",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Nozomi sleeps on the tatami while hugging the viewer's arm; only the arm enters the frame.",

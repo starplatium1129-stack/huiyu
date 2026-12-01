@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_warehouse_rainy_warmth",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1952,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_ichika_warehouse_rainy_warmth",
     "title": "中野一花 · 雨夜林间仓库的避雨独处",
@@ -20,17 +20,17 @@
     "mood": "动情与治愈",
     "promptProse": "Inside a rustic log warehouse during a heavy rainstorm, Nakano Ichika sits beside a cozy flickering campfire on a bed of hay. Her pink short hair is slightly damp from the rain, and she warms her hands over the fire with an introspective, gentle blush.",
     "promptTokens": [
-      "wooden_shed",
-      "rainy_night",
-      "sitting_on_floor",
-      "hugging_knees",
+      "wooden shed",
+      "rainy night",
+      "sitting on floor",
+      "hugging knees",
       "firelight",
       "campfire",
-      "warm_lighting",
-      "gentle_smile",
+      "warm lighting",
+      "gentle smile",
       "blush",
-      "looking_at_viewer",
-      "medium_shot"
+      "looking at viewer",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Sitting by the cozy hearth in the rain-sheltered wooden barn, she looks up with flushed cheeks.",

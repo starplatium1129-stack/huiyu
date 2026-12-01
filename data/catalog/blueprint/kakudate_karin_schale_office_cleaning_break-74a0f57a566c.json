@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_schale_office_cleaning_break",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 2102,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kakudate_karin_schale_office_cleaning_break",
     "characterId": "kakudate_karin",
@@ -21,17 +21,23 @@
     "mood": "宁静与神圣",
     "promptProse": "Standing gracefully in a sunny office beside the desk holding a silver tea tray, Kakudate Karin blushes softly beneath her maid headband, looking away with endearing shyness.",
     "promptTokens": [
-      "holding_tray",
-      "office",
+      "cowboy shot",
+      "eye level",
+      "three-quarter view",
+      "standing",
+      "holding tray",
+      "teacup",
+      "pastries",
+      "looking aside",
       "blush",
-      "afternoon",
-      "cowboy_shot",
+      "office",
+      "tall windows",
       "sunlight",
-      "window_light",
-      "warm_lighting"
+      "window light",
+      "afternoon"
     ],
     "negativeTokens": [],
-    "animaCaption": "Karin blushing while serving tea in the sunlit office.",
+    "animaCaption": "Standing beside the office desk holding a silver tray of tea and pastries, she glances slightly aside with a shy blush beneath her maid headdress. Warm afternoon sunlight streams through the tall windows.",
     "isNsfw": false,
     "rating": "All",
     "mature": false

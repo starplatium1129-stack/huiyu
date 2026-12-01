@@ -1,10 +1,10 @@
 {
   "kind": "outfit",
   "id": "futaba_rio/no_visible_apparel",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1181,
   "createdAt": "2026-10-15T14:37:47.276866400+00:00",
-  "updatedAt": "2026-11-01T04:09:32.334972600+00:00",
+  "updatedAt": "2026-12-01T15:50:58.324095600+00:00",
   "data": {
     "characterId": "futaba_rio",
     "outfit": {
@@ -12,12 +12,13 @@
       "name": "晨光散漫亚麻被单",
       "prose": "A pure white linen sheet wraps loosely across the torso, slipping low to reveal bare collarbones and thighs; her feet are bare.",
       "tokens": [
-        "bed_sheet",
-        "draped_sheet",
-        "bare_shoulders",
-        "bare_legs",
-        "barefoot",
-        "boudoir"
+        "bed sheet",
+        "draped sheet",
+        "white linen",
+        "bare shoulders",
+        "collarbone",
+        "bare legs",
+        "barefoot"
       ],
       "characterId": "futaba_rio",
       "default": false,

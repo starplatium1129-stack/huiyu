@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_student_council_teasing_smile",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 358,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "iroha_student_council_teasing_smile",
     "title": "一色彩羽 · 学生会室小恶魔托腮的虚假拒绝",
@@ -32,17 +32,17 @@
     ],
     "promptProse": "Iroha rests her chin in one hand while the other makes a playful dismissive gesture toward the viewer across the desk. Orange sunset touches the council papers and her collar.",
     "promptTokens": [
-      "student_council_room",
-      "office_desk",
+      "student council room",
+      "office desk",
       "sitting",
-      "hand_on_chin",
-      "leaning_forward",
-      "teasing_smile",
+      "hand on chin",
+      "leaning forward",
+      "teasing smile",
       "winking",
-      "soft_blush",
+      "soft blush",
       "sunset",
-      "window_light",
-      "medium_shot"
+      "window light",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_forest_odm",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 979,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "立体机动装置疾驰",
     "camera": "cowboy shot, high-speed ODM flight between giant trees with dual blades drawn",
@@ -20,13 +20,20 @@
     "outfitId": "survey_corps_uniform",
     "promptProse": "Mikasa flies between giant trees with a blade in each hand and taut maneuver lines. Her red scarf trails behind; shafts of daylight break between the trunks and flash on both blades.",
     "promptTokens": [
-      "dual blades",
       "flying",
-      "giant trees",
+      "mid-air",
       "dual wielding",
+      "dual blades",
       "taut cables",
-      "scarf trailing",
-      "light shafts"
+      "trailing scarf",
+      "giant trees",
+      "forest",
+      "focused",
+      "serious",
+      "sunlight",
+      "sunbeam",
+      "cowboy shot",
+      "dynamic pose"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +47,6 @@
     ],
     "timeOfDay": "白天",
     "title": "三笠 · 森林立体机动",
-    "animaCaption": "Both blades catch the daylight between the giant trunks."
+    "animaCaption": "Surging between colossal forest trunks on taut ODM cables, Mikasa levels both steel blades forward while her red scarf streams straight behind her. Sharp shafts of daylight cut through the canopy and glint along her drawn steel."
   }
 }

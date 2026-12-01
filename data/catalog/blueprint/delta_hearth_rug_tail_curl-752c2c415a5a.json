@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_hearth_rug_tail_curl",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2518,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "delta_hearth_rug_tail_curl",
     "characterId": "delta_shadow",
@@ -23,12 +23,12 @@
     "promptTokens": [
       "fireplace",
       "hearth",
-      "fur_rug",
-      "curled_up",
+      "fur rug",
+      "curled up",
       "sleeping",
-      "hugging_tail",
-      "warm_glow",
-      "wide_shot"
+      "hugging tail",
+      "warm glow",
+      "wide shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Curled up asleep on the hearth rug by the fireplace, warm firelight illuminates her fluffy tail.",

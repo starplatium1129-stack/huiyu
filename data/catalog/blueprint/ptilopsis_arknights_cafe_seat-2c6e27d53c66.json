@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_cafe_seat",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3053,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-06T14:56:43.091Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ptilopsis_arknights_cafe_seat",
     "characterId": "ptilopsis_arknights",
@@ -29,17 +29,22 @@
       "medium close-up"
     ],
     "promptProse": "Sitting in a cozy wooden cafe booth, Ptilopsis rests her chin in one hand while gazing directly at the viewer across two ceramic latte mugs. Her laboratory lanyard lies neatly folded beside a saucer as warm pendant lamps illuminate her subtly softened gaze.",
-    "animaCaption": "Resting her chin on her hand, she meets the viewer's gaze with a rare, quiet smile, officially designating the scheduled break interval.",
+    "animaCaption": "Chin propped lightly on one hand across the wooden cafe booth, she meets the viewer's eyes with a rare, quiet smile beside two steaming coffee mugs. Warm pendant lights soften the evening interior around her.",
     "promptTokens": [
-      "sitting at cafe table",
+      "sitting",
+      "head rest",
       "chin on hand",
       "looking at viewer",
-      "faint gentle smile",
-      "two coffee mugs",
-      "ID card on lanyard",
-      "wooden cafe booth",
+      "light smile",
+      "coffee mug",
+      "lanyard",
+      "cafe",
+      "booth",
+      "indoors",
+      "evening",
       "warm lighting",
-      "medium close-up"
+      "upper body",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_sweet_shop_dessert",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 118,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "fern_sweet_shop_dessert",
     "characterId": "fern_frieren",
@@ -26,17 +26,19 @@
     ],
     "promptProse": "She steadies the oversized sundae glass on the table with both hands, cheeks still full after a bite and spoon resting on the saucer; afternoon light catches the frosted glass beneath the shop's warm lamp.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sundae",
-      "strawberry",
-      "puffed cheeks",
+      "sitting",
       "dessert shop",
-      "close up",
-      "holding glass",
+      "cafe table",
+      "holding parfait glass",
       "both hands",
-      "afternoon light",
-      "warm lamp"
+      "giant strawberry sundae",
+      "silver spoon on saucer",
+      "puffed cheeks",
+      "happy expression",
+      "warm pendant lighting",
+      "afternoon window light",
+      "three-quarter view",
+      "eye level"
     ],
     "negativeTokens": [
       "spoon in hands"
@@ -54,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The spoon rests on the saucer beside the glass in her hands."
+    "animaCaption": "Steadying an oversized strawberry sundae glass with both hands at the dessert shop table, she savors a bite with puffed cheeks beside the resting spoon. Warm pendant lamps and afternoon light glint on the frosted glass."
   }
 }

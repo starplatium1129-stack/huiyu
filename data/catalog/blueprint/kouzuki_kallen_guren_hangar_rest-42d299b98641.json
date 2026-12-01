@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_guren_hangar_rest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1986,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kouzuki_kallen_guren_hangar_rest",
     "characterId": "kouzuki_kallen",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "short_hair",
-      "holding_helmet",
+      "short hair",
+      "holding helmet",
       "hangar",
       "mecha",
       "confident",
-      "cowboy_shot",
-      "soft_lighting"
+      "cowboy shot",
+      "soft lighting"
     ],
     "animaCaption": "Kallen holding her helmet with a proud smile in the mecha hangar.",
     "isNsfw": false,

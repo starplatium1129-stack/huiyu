@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3502,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "alpha_shadow_lingerie_whisper",
     "characterId": "alpha_shadow",
@@ -37,18 +37,32 @@
       "aristocratic"
     ],
     "promptTokens": [
-      "elf ears",
-      "black and gold halter robe",
-      "golden hair",
-      "holding scroll",
+      "sitting",
       "velvet chair",
+      "black satin robe",
+      "halterneck",
+      "backless",
+      "gold embroidery",
+      "gold choker",
+      "bare shoulders",
+      "elf ears",
+      "holding scroll",
+      "study",
+      "wall lamp",
+      "warm lighting",
+      "dim lighting",
       "devoted smile",
-      "dramatic light"
+      "looking at viewer",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "promptProse": "Alpha pausing her nocturnal research inside a private study deep within Shadow Garden's headquarters. She is clothed in an alluring backless black satin halter robe bordered in imperial gold embroidery. Holding an ancient parchment with pointed elf ears peeking through cascading golden locks, she rises gracefully with deep, unconditional reverence and warmth shining in her brilliant blue eyes.",
-    "animaCaption": "Alpha pausing her nocturnal research inside a private study deep within Shadow Garden's headquarters. She is clothed in an alluring backless black satin halter robe bordered in imperial gold embroidery.",
-    "nsfwTokens": [],
+    "animaCaption": "Pausing with a parchment scroll in her velvet study chair, she wears a gold-trimmed black satin halter robe and meets the viewer with quiet devotion. Warm wall-lamp light glides over the dark silk.",
+    "nsfwTokens": [
+      "cleavage",
+      "high slit"
+    ],
     "nsfwProse": ""
   }
 }

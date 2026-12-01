@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1600,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_02",
     "title": "战栗的龙卷 · 私人豪华顶层浴缸念动力水波水光湿身",
@@ -39,7 +39,7 @@
       "masturbation",
       "water reflection",
       "medium shot",
-      "soft_lighting"
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

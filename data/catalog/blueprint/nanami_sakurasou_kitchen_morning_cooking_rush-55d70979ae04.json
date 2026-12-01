@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_sakurasou_kitchen_morning_cooking_rush",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2603,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nanami_sakurasou_kitchen_morning_cooking_rush",
     "title": "青山七海 · 樱花庄厨房的破晓早餐颠锅",
@@ -21,15 +21,15 @@
     "promptTokens": [
       "kitchen",
       "stove",
-      "frying_pan",
+      "frying pan",
       "cooking",
       "steam",
-      "food_preparation",
-      "energetic_smile",
-      "determined_eyes",
-      "morning_sunlight",
+      "food preparation",
+      "energetic smile",
+      "determined eyes",
+      "morning sunlight",
       "sunbeams",
-      "wide_shot"
+      "wide shot"
     ],
     "animaCaption": "Bright morning light and cooking steam swirl around her gingham apron as she finishes the dish.",
     "characterId": "aoyama_nanami",

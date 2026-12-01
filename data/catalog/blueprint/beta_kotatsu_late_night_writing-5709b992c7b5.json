@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_kotatsu_late_night_writing",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2512,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "beta_kotatsu_late_night_writing",
     "characterId": "beta_shadow",
@@ -21,14 +21,14 @@
     "mood": "柔媚与神圣",
     "promptProse": "Beta in striped loungewear leans on a manuscript-covered desk hugging a pillow, biting her quill pen in late night writer inspiration.",
     "promptTokens": [
-      "messy_room",
-      "writing_desk",
-      "scattered_papers",
+      "messy room",
+      "writing desk",
+      "scattered papers",
       "quill",
-      "holding_pillow",
+      "holding pillow",
       "lantern",
-      "warm_lighting",
-      "medium_shot"
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Beta in late-night author mode hugging a pillow and chewing her quill over manuscripts.",

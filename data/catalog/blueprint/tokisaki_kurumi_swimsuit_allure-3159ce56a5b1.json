@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3173,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tokisaki_kurumi_swimsuit_allure",
     "characterId": "tokisaki_kurumi",
@@ -37,17 +37,29 @@
       "dangerous_seduction"
     ],
     "promptTokens": [
-      "gothic corset swimsuit",
-      "crimson lace",
+      "leaning",
+      "stone arch",
+      "clocktower",
+      "ocean",
       "clock eye",
-      "clocktower ruins",
-      "ocean sunset",
-      "seductive smile"
+      "hand over mouth",
+      "looking at viewer",
+      "outdoors",
+      "sunset",
+      "dramatic shadows",
+      "cowboy shot",
+      "dutch angle"
     ],
     "negativeTokens": [],
     "promptProse": "Kurumi Tokisaki lounging against the crumbling stone arch of a gothic cliffside clocktower at blood-orange sunset. She wears an intoxicating crimson and onyx lace corset swimdress adorned with delicate clockwork-patterned garters. With her left golden clock-eye glowing mysteriously beneath black parted bangs, she giggles seductively behind gloved fingertips while teasing her shoulder lace strap.",
-    "animaCaption": "Kurumi Tokisaki lounging against the crumbling stone arch of a gothic cliffside clocktower at blood-orange sunset. She wears an intoxicating crimson and onyx lace corset swimdress adorned with delicate clockwork-patterned garters.",
-    "nsfwTokens": [],
+    "animaCaption": "Leaning against a cliffside clocktower arch at crimson sunset, she hides a teasing laugh behind one hand while tugging a slipping strap on her laced corset swimdress. Long dusk shadows frame her golden clock eye.",
+    "nsfwTokens": [
+      "corset swimsuit",
+      "crimson lace",
+      "strap slip",
+      "cleavage",
+      "seductive smile"
+    ],
     "nsfwProse": ""
   }
 }

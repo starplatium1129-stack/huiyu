@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_rain_station",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 541,
   "createdAt": null,
-  "updatedAt": "2026-11-21T19:19:41.751431800+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "站在湿滑站台上，将透明雨伞向刚下车的人侧倾",
     "camera": "three quarter view, cowboy shot",
@@ -20,19 +20,19 @@
     "promptProse": "At Lungmen station, Ch’en stands a step back from the yellow strip beside the rails, one hand in her charcoal trench coat pocket. She tilts a single clear umbrella toward the arriving passenger beside the camera. The train runs away behind her, its amber-lit windows reflected under the canopy columns and along the wet platform. Cool rain outlines the umbrella rim while warm carriage light reaches the pleats of her coat. The three-quarter view includes her face, the umbrella and the far end of the platform.",
     "promptTokens": [
       "train station",
-      "railroad tracks",
-      "train",
       "platform",
+      "train",
       "standing",
+      "hand in pocket",
+      "holding umbrella",
       "transparent umbrella",
       "rain",
       "night",
       "puddle",
       "reflection",
-      "bench",
-      "train interior",
       "looking at viewer",
-      "three quarter view",
+      "warm carriage light",
+      "three-quarter view",
       "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
@@ -46,6 +46,6 @@
     ],
     "timeOfDay": "雨夜",
     "title": "陈 · 雨夜车站",
-    "animaCaption": "There is a single open umbrella. She tips its clear canopy toward the viewer with the hand on its shaft, her other hand tucked into her coat pocket. Amber carriage windows recede down the wet platform."
+    "animaCaption": "Standing beside the rain-slick tracks with one hand tucked in her trench coat pocket, she tilts her single clear umbrella toward the arriving passenger. Warm amber train windows reflect along the wet platform behind her."
   }
 }

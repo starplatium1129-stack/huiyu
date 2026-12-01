@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_hallway_phone_pout_jealousy",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2257,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ayase_hallway_phone_pout_jealousy",
     "characterId": "ayase_aragaki",
@@ -23,14 +23,14 @@
     "promptTokens": [
       "hallway",
       "entryway",
-      "holding_phone",
+      "holding phone",
       "pouting",
-      "puffed_cheeks",
-      "looking_at_viewer",
+      "puffed cheeks",
+      "looking at viewer",
       "blushing",
-      "cowboy_shot",
+      "cowboy shot",
       "sunlight",
-      "warm_lighting"
+      "warm lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Ayase Aragaki pouting with puffed cheeks checking phone in hallway.",

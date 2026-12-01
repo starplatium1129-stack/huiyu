@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1555,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_03",
     "title": "宝多六花 · 电器店柜台百褶裙被抽屉夹住的受力事故",
@@ -49,7 +49,7 @@
       "hand on counter",
       "freeing skirt",
       "sunlight",
-      "warm_lighting"
+      "warm lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",

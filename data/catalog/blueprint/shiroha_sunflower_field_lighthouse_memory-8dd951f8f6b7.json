@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_sunflower_field_lighthouse_memory",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2573,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shiroha_sunflower_field_lighthouse_memory",
     "title": "鸣濑白羽 · 盛夏向日葵海与白色灯塔",
@@ -19,16 +19,16 @@
     "mood": "梦幻空灵",
     "promptProse": "Shiroha stands amid a vibrant sea of blooming sunflowers below a white coastal lighthouse, looking back with a serene, gentle gaze.",
     "promptTokens": [
-      "sunflower_field",
+      "sunflower field",
       "sunflowers",
       "lighthouse",
-      "blue_sky",
+      "blue sky",
       "standing",
-      "looking_over_shoulder",
-      "faint_smile",
-      "bright_sunlight",
-      "golden_light",
-      "wide_shot"
+      "looking over shoulder",
+      "faint smile",
+      "bright sunlight",
+      "golden light",
+      "wide shot"
     ],
     "animaCaption": "Golden sunlight bathes the tall sunflowers as she turns with a faint, peaceful smile.",
     "characterId": "naruse_shiroha",

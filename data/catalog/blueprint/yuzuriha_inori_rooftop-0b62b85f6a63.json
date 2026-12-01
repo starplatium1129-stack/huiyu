@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_rooftop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 330,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "yuzuriha_inori_rooftop",
     "title": "楪祈 · 屋顶对话",
@@ -44,7 +44,7 @@
       "wind",
       "dusk",
       "sunlight",
-      "soft_lighting"
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",

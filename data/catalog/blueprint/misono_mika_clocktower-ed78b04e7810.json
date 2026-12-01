@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_clocktower",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 893,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "站在钟楼俯瞰学院",
     "adult": false,
@@ -28,13 +28,21 @@
     "outfitId": "casual_pink",
     "promptProse": "Mika turns a smile toward the viewer from the clocktower balustrade, the academy spread below. Sunset catches her hair while the clock mechanism casts long shadows over the stone.",
     "promptTokens": [
+      "standing",
+      "leaning on railing",
       "looking back",
+      "looking at viewer",
+      "smile",
+      "wind",
+      "floating hair",
       "clocktower",
       "stone railing",
+      "cityscape",
       "sunset",
-      "smile",
-      "looking at viewer",
-      "long shadows"
+      "warm lighting",
+      "long shadows",
+      "low angle",
+      "wide shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -47,6 +55,6 @@
     ],
     "timeOfDay": "黄昏",
     "title": "圣园未花 · 钟楼顶端的清风",
-    "animaCaption": "The clock mechanism casts long shadows behind the balustrade."
+    "animaCaption": "Leaning on the stone balustrade atop the clocktower, she glances back with a bright smile as dusk wind lifts her hair. Golden sunset light and long clockwork shadows stretch over the academy below."
   }
 }

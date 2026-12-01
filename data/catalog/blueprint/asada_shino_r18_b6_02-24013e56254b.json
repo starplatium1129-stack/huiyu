@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_02",
-  "revision": 13,
+  "revision": 15,
   "sortOrder": 1384,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "asada_shino_r18_b6_02",
     "title": "朝田诗乃 · 现实单身公寓浴室水雾中的战栗水光湿身",
@@ -35,17 +35,19 @@
       "bathroom",
       "bathtub",
       "nude",
+      "sitting",
+      "knees up",
       "black-rimmed glasses",
       "wet hair",
-      "knees up",
-      "masturbation",
-      "tears",
+      "wet skin",
       "steam",
-      "sitting",
+      "masturbation",
       "hand underwater",
+      "tears",
       "dim lighting",
-      "water_reflection",
-      "soft_lighting"
+      "water reflection",
+      "medium shot",
+      "high angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,7 +56,9 @@
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "nsfwTokens": [
-      "nipples"
+      "nipples",
+      "bare breasts",
+      "pussy"
     ],
     "nsfwProse": "",
     "outfitId": "nsfw_boudoir",
@@ -63,6 +67,6 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "One hand remains below the water between her thighs."
+    "animaCaption": "Curled nude in the steaming tub with damp hair clinging near her glasses, she shivers as one hand rubs underwater between her thighs. Dim bathroom light ripples across the water and her tear-streaked cheeks."
   }
 }

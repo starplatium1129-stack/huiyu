@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1165,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "仰卧床榻全裸自抚抽送，黑羽拍打被单，粉色眼眸含泪弓腰失神高潮",
     "adult": true,
@@ -27,7 +27,10 @@
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples",
-      "pussy"
+      "bare breasts",
+      "pussy",
+      "wet pussy",
+      "spread legs"
     ],
     "outfitId": "nsfw_boudoir",
     "promptProse": "She lies on rumpled sheets with her wings against the headboard, one hand between her legs. Moonlight crosses her hair and the pillows.",
@@ -36,14 +39,18 @@
       "nude",
       "lying",
       "on back",
+      "on bed",
+      "bed sheet",
+      "pillow",
       "black wings",
       "masturbation",
+      "arched back",
       "tears",
       "blush",
       "moonlight",
-      "on bed",
-      "bed sheet",
-      "pillow"
+      "night",
+      "medium shot",
+      "high angle"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -72,6 +79,6 @@
       "ahoge",
       "pink_eyes"
     ],
-    "animaCaption": "Her wings rest against the headboard."
+    "animaCaption": "Nude on rumpled sheets with black wings splayed against the headboard, she arches her back and fingers her wet sex. Silver moonlight catches tears brimming in her flushed, overwhelmed eyes."
   }
 }

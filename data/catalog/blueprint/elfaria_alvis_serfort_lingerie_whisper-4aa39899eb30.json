@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3355,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_lingerie_whisper",
     "characterId": "elfaria_alvis_serfort",
@@ -37,20 +37,29 @@
       "lovesick_queen"
     ],
     "promptTokens": [
-      "pale azure silk slip",
       "ice palace",
-      "polar furs",
-      "conjuring ice doll",
-      "deep blue eyes",
-      "longing gaze",
+      "fur bed",
+      "night",
+      "lying",
+      "on side",
+      "ice sculpture",
+      "holding figurine",
+      "gentle longing gaze",
       "fireplace",
       "firelight",
-      "blue lighting"
+      "blue lighting",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "promptProse": "Elfaria Alvis Serfort resting within her majestic frosted tower sanctum late at night. She is attired in an ethereal pale-azure ice-silk slip gown trimmed with delicate crystalline frost lace. Reclining amid white polar furs while conjuring a tiny, detailed ice sculpture of her beloved Will within her palm, her formidable Magia Vande authority dissolves into pure, lovesick devotion. Faint azure luminescence from frozen palace pillars contrasts dramatically with warm golden flames dancing in the stone fireplace beside her plush fur bed.",
-    "animaCaption": "Elfaria Alvis Serfort resting within her majestic frosted tower sanctum late at night. She is attired in an ethereal pale-azure ice-silk slip gown trimmed with delicate crystalline frost lace. Faint azure luminescence from frozen palace pillars contrasts dramatically with warm golden flames dancing in the stone fireplace beside her plush fur bed.",
-    "nsfwTokens": [],
+    "animaCaption": "Reclining amid white polar furs in a pale-azure ice-silk slip, she conjures a tiny ice figurine of Will in her palm with tender longing. Cold blue ice-pillar glow contrasts with warm hearth firelight beside her bed.",
+    "nsfwTokens": [
+      "pale azure silk slip",
+      "frosted lace",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

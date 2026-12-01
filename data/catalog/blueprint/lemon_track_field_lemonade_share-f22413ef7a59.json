@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_track_field_lemonade_share",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2274,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "lemon_track_field_lemonade_share",
     "characterId": "yakishio_lemon",
@@ -23,15 +23,15 @@
     "promptTokens": [
       "stadium",
       "bleachers",
-      "track_field",
+      "track field",
       "sitting",
-      "holding_drink",
-      "canned_drink",
+      "holding drink",
+      "canned drink",
       "sweat",
       "laughing",
       "sunset",
-      "golden_hour",
-      "medium_shot"
+      "golden hour",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Lemon Yakishio laughing happily while sharing lemonade on bleachers.",

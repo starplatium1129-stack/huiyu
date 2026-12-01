@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1690,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_06",
     "title": "艾尔菲利亚 · 旧物盒里的回忆",
@@ -32,17 +32,20 @@
     ],
     "promptProse": "Kneeling beside the open wooden keepsake box, she lifts a worn hairclip and studies it quietly. Lamplight reaches its dulled metal and the old objects inside the box.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "kneeling",
-      "box",
-      "holding hairclip",
       "storage room",
-      "lamplight",
-      "medium shot",
+      "wooden box",
       "open box",
+      "folded cloth",
+      "kneeling",
+      "holding hairclip",
       "looking down",
-      "folded cloth"
+      "nostalgic",
+      "evening",
+      "warm lamp light",
+      "dim lighting",
+      "soft shadows",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She studies the worn hairclip above the open wooden keepsake box."
+    "animaCaption": "Kneeling in the quiet storage room beside an open wooden keepsake box, she lifts a worn childhood hairclip and studies it in silent longing. Warm lamp light catches the dulled metal and neatly folded cloth inside."
   }
 }

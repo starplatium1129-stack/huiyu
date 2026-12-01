@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_night_market_cider_toast",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2530,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "aurora_night_market_cider_toast",
     "characterId": "aurora_shadow",
@@ -21,15 +21,15 @@
     "mood": "温存与释怀",
     "promptProse": "Aurora in a stylish camel trench coat strolls through a vibrant night market, eating a red candied apple with lively sparkling eyes.",
     "promptTokens": [
-      "night_market",
-      "food_stalls",
+      "night market",
+      "food stalls",
       "lanterns",
       "steam",
-      "holding_food",
-      "candied_apple",
+      "holding food",
+      "candied apple",
       "joyful",
-      "sparkling_eyes",
-      "cowboy_shot"
+      "sparkling eyes",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Aurora enjoying a candied apple on a lively evening festival date in a warm trench coat.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_fallen_angel_maid_tea_serving",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2298,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kanzaki_fallen_angel_maid_tea_serving",
     "characterId": "kanzaki_kaori",
@@ -21,16 +21,16 @@
     "mood": "反差动情",
     "promptProse": "Standing in a living room holding a tea tray in a maid dress, Kaori Kanzaki blushes crimson with shy violet eyes and trembling lips.",
     "promptTokens": [
-      "living_room",
+      "living room",
       "maid",
-      "serving_tray",
+      "serving tray",
       "teacup",
       "standing",
-      "blushing_heavily",
-      "looking_down",
-      "high_ponytail",
+      "blushing heavily",
+      "looking down",
+      "high ponytail",
       "daylight",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kaori Kanzaki blushing crimson serving tea in fallen angel maid outfit.",

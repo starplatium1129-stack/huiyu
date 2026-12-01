@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_rain_window",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 599,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "趴在窗台上看雨滴滑落",
     "camera": "medium close-up",
@@ -22,16 +22,19 @@
     "outfitId": "standard",
     "promptProse": "She rests her chin in both hands on the broad salon windowsill, following a raindrop down the glass; soft grey daylight falls across her face as her tail sways.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "leaning on windowsill",
       "chin in hands",
+      "hair salon",
       "window",
       "rain",
-      "hair salon",
-      "close up",
+      "raindrops on glass",
       "daydreaming",
+      "cat ears",
       "swaying tail",
-      "grey lighting"
+      "soft grey light",
+      "overcast light",
+      "three-quarter view",
+      "eye level"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,6 +47,6 @@
     ],
     "timeOfDay": "雨天",
     "title": "澄闪 · 雨窗",
-    "animaCaption": "Her chin rests in both hands as she follows a raindrop down the salon window."
+    "animaCaption": "Resting her chin in both hands along the quiet hair-salon windowsill, she watches raindrops trace down the glass with gently tilted cat ears. Soft overcast grey light settles across her dreamy profile as her tail sways."
   }
 }

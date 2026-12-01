@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "honami_cruise_ship_sunset_breeze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1887,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "honami_cruise_ship_sunset_breeze",
     "characterId": "ichinose_honami",
@@ -34,7 +34,7 @@
       "water reflection",
       "three-quarter view",
       "slightly low angle",
-      "looking back"
+      "looking over shoulder"
     ],
     "sceneTags": [
       "ship",

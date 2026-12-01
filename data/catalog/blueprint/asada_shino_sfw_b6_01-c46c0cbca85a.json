@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_01",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1373,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_01",
     "title": "朝田诗乃 · 图书馆的角落",
@@ -34,15 +34,18 @@
     "promptProse": "She shades a page of military nonfiction with one hand at the window seat. Overcast light reaches the desk between the shelves and rain-streaked glass.",
     "promptTokens": [
       "library",
-      "reading",
-      "book",
-      "window",
-      "rain",
-      "medium shot",
+      "bookshelves",
       "sitting",
+      "reading",
+      "open book",
       "hand over page",
+      "glasses",
+      "rain",
+      "rainy window",
       "overcast light",
-      "rainy window"
+      "window light",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +57,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Her hand shades the page at the window seat."
+    "animaCaption": "Deep in the quietest library window corner, she holds one hand lightly to shade her open book while her glasses slip slightly down her nose. Cool overcast light filters through rain-streaked glass."
   }
 }

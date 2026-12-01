@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_bath_gold_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 263,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ishtar_nsfw_bath_gold_solo",
     "title": "伊什塔尔 · 神泉沐浴的金纱独奏",
@@ -29,30 +29,18 @@
     "promptProse": "Ishtar rests in the glowing sacred pool facing the viewer, wrapped in a sheer gold veil that clings to her wet skin to accentuate her cleavage, delicate collarbone, navel, and bare thighs with glistening water droplets; floating gold ornaments and blue water cast radiant highlights across her arrogant blush.",
     "nsfwProse": "",
     "promptTokens": [
-      "from front",
+      "cowboy shot",
+      "eye level",
       "facing viewer",
-      "looking directly at viewer",
-      "eye contact",
-      "Ishtar Fate",
-      "twintails",
-      "gold jewelry",
-      "sheer gold bath wrap",
-      "wet translucent fabric",
-      "see-through",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare midriff",
-      "navel",
-      "bare thighs",
-      "resting in sacred spring",
-      "floating petals",
-      "glowing water",
+      "looking at viewer",
+      "sitting",
+      "hand on chin",
       "arrogant blush",
-      "cowboy shot"
+      "sacred spring",
+      "floating petals",
+      "water reflections",
+      "warm ambient lighting",
+      "night"
     ],
     "negativeTokens": [
       "from behind",
@@ -68,8 +56,17 @@
     "coverageTags": [
       "iconic"
     ],
-    "nsfwTokens": [],
-    "animaCaption": "Resting in the sacred spring facing the viewer, her sheer wet gold wrap showcases her cleavage, navel, and bare thighs in glowing water.",
+    "nsfwTokens": [
+      "sheer gold wrap",
+      "wet clothes",
+      "see-through",
+      "wet skin",
+      "cleavage",
+      "bare shoulders",
+      "navel",
+      "bare thighs"
+    ],
+    "animaCaption": "Seated on the sacred spring steps with one hand at her chin, she wears a wet sheer gold wrap clinging over her cleavage, navel, and bare thighs. Warm temple reflections and blue caustics light her haughty blush.",
     "adultArtistHint": ""
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_rain_shelter_hot_cocoa",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1507,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "waguri_rain_shelter_hot_cocoa",
     "title": "和栗薰子 · 雨檐下慢慢变暖的双手",
@@ -44,7 +44,7 @@
       "folded umbrella",
       "schoolbag",
       "sunlight",
-      "soft_lighting"
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

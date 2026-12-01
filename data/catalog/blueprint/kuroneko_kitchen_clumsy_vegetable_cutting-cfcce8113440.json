@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_kitchen_clumsy_vegetable_cutting",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2263,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kuroneko_kitchen_clumsy_vegetable_cutting",
     "characterId": "kuroneko",
@@ -24,13 +24,13 @@
       "kitchen",
       "cooking",
       "apron",
-      "holding_spoon",
+      "holding spoon",
       "feeding",
-      "hug_from_behind",
-      "blushing_heavily",
-      "sweet_smile",
-      "morning_sunlight",
-      "cowboy_shot"
+      "hug from behind",
+      "blushing heavily",
+      "sweet smile",
+      "morning sunlight",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Ruri Gokou in apron feeding partner soup lovingly in morning kitchen.",

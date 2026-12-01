@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_flower_press",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2882,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "muelsyse_arknights_flower_press",
     "characterId": "muelsyse_arknights",
@@ -27,19 +27,23 @@
       "medium close-up"
     ],
     "promptProse": "Seated at a sun-splashed wooden studio table, Muelsyse delicately flattens a fresh blue wildflower between crisp sheets of absorbent paper inside an antique wooden botanical press. Tiny floating water droplets hover playfully around her fingertips, while scattered pressed ferns, drying herb bundles, and bottles of nutrient solution line the sunlit workshop shelves.",
-    "animaCaption": "Seated at the wooden workshop table, she smooths a fresh blue wildflower inside an open botanical press while tiny water droplets hover playfully near her fingertips. Golden hour light warms her gentle smile and pressed specimens.",
+    "animaCaption": "Seated at the wooden studio table, she flattens a fresh blue wildflower inside an open botanical press as tiny water droplets float near her fingertips. Golden hour window light warms her gentle smile.",
     "promptTokens": [
       "sitting",
       "wooden table",
+      "open book",
       "flower press",
       "blue flower",
-      "pressing flower",
-      "water droplets",
-      "botanical workshop",
       "pressed flowers",
-      "golden hour lighting",
+      "water droplets",
       "gentle smile",
-      "medium close-up"
+      "workshop",
+      "golden hour",
+      "window light",
+      "warm lighting",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

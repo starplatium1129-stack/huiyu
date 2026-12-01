@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_archive_record",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2088,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ushio_noa_seminar_archive_record",
     "characterId": "ushio_noa",
@@ -21,16 +21,16 @@
     "mood": "温存与宁静",
     "promptProse": "In a quiet futuristic seminar server archive at midnight, Ushio Noa leans gracefully against a console in her tailored white coat, holding a glowing tablet and looking forward with a gentle, knowing smile.",
     "promptTokens": [
-      "holding_tablet",
-      "leaning_against_console",
-      "control_panel",
-      "server_racks",
-      "server_room",
+      "holding tablet",
+      "leaning against console",
+      "control panel",
+      "server racks",
+      "server room",
       "night",
-      "overhead_light",
-      "warm_lighting",
-      "soft_shadows",
-      "medium_shot"
+      "overhead light",
+      "warm lighting",
+      "soft shadows",
+      "medium shot"
     ],
     "negativeTokens": [
       "underexposed",

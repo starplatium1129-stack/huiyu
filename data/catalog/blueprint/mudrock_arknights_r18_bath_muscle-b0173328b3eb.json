@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_bath_muscle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 583,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "action": "单膝跪在石池边，一手提木桶朝抬起的大腿浇水，另一手顺着水流，身后装甲放在干燥处",
     "adult": true,
@@ -38,7 +38,7 @@
       "steam",
       "stone bath",
       "sunlight",
-      "warm_lighting"
+      "warm lighting"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorakado_ao_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3482,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:37.119Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "sorakado_ao_swimsuit_allure",
     "characterId": "sorakado_ao",
@@ -37,17 +37,27 @@
       "nostalgic"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "sky blue tankini",
-      "boy shorts",
-      "leaning on seawall",
-      "tree shadow",
+      "boy shorts swimsuit",
+      "white trim",
+      "barefoot",
+      "reclining",
+      "seawall",
+      "hand over eyes",
+      "popsicle stick",
       "yawning",
-      "summer afternoon",
-      "island"
+      "sleepy",
+      "afternoon",
+      "dappled sunlight",
+      "tree shade",
+      "medium shot",
+      "high angle"
     ],
     "negativeTokens": [],
     "promptProse": "Ao Sorakado lounging comfortably against the warm concrete incline of a coastal sea wall shaded by a leafy summer tree. She wears a casual sky-blue boy-short tankini with clean white athletic trim. One hand shields her sleepy indigo eyes as she lazily yawns, an empty ice-pop stick twirling between her fingers in the nostalgic warmth of an island afternoon.",
-    "animaCaption": "Ao Sorakado lounging comfortably against the warm concrete incline of a coastal sea wall shaded by a leafy summer tree. She wears a casual sky-blue boy-short tankini with clean white athletic trim.",
+    "animaCaption": "Lounging back on the shaded seawall in her sky-blue tankini and boy shorts, she shields her sleepy eyes with one hand while twirling a popsicle stick mid-yawn. Dappled afternoon sunlight warms the concrete.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

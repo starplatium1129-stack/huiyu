@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ciel_winter_park_scarf_hand_pocket",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1334,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "围着红围巾，将一只手伸进视角大衣口袋取暖，呼着热气侧首微笑",
     "camera": "cowboy shot, slightly low-angle three-quarter side-walking view along the snowy park path",
@@ -28,18 +28,19 @@
       "1boy",
       "couple",
       "snowy park",
+      "snow",
       "glasses",
-      "holding hands",
-      "cowboy shot",
       "walking",
-      "hands in pocket",
+      "holding hands",
+      "hand in pocket",
       "steaming breath",
       "happy smile",
       "blush",
-      "streetlight",
-      "three-quarter view",
+      "dusk",
+      "warm street light",
       "slightly low angle",
-      "side angle"
+      "three-quarter view",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -59,6 +60,6 @@
     "timeOfDay": "冬日黄昏",
     "title": "希耶尔 · 冬日公园的暖袋牵手",
     "compositionIntent": "group",
-    "animaCaption": "Captured from a slightly low three-quarter angle along the lamp-lit snowy park path, Ciel walks beside her dark-haired companion in a beige trench coat and red scarf, slipping her chilled hand into his charcoal coat pocket. Steaming winter breath curls in the air as he turns toward her blushing, happy smile."
+    "animaCaption": "Strolling down the snowy park path in her trench coat and red scarf, she tucks her chilled hand into her dark-haired companion's coat pocket. Steaming breath curls in the dusk light as she turns with a blushing smile."
   }
 }

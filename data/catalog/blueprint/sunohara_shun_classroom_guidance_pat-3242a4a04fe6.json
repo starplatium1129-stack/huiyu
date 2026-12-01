@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_classroom_guidance_pat",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2113,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "sunohara_shun_classroom_guidance_pat",
     "characterId": "sunohara_shun",
@@ -23,12 +23,12 @@
     "promptTokens": [
       "classroom",
       "desk",
-      "reaching_out",
-      "loving_smile",
+      "reaching out",
+      "loving smile",
       "blush",
-      "warm_lighting",
+      "warm lighting",
       "sunset",
-      "cowboy_shot"
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Shun reaching out tenderly with an affectionate maternal gaze in the classroom.",

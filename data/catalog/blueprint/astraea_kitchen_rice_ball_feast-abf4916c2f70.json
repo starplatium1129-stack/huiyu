@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_kitchen_rice_ball_feast",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2208,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "astraea_kitchen_rice_ball_feast",
     "characterId": "astraea",
@@ -22,14 +22,14 @@
     "promptProse": "Standing in a sunny kitchen in a knit sweater, Astraea happily shares a giant rice ball with partner, her cheeks puffed like a hamster.",
     "promptTokens": [
       "kitchen",
-      "holding_onigiri",
-      "rice_ball",
-      "cheeks_puffed",
+      "holding onigiri",
+      "rice ball",
+      "cheeks puffed",
       "eating",
-      "sweet_smile",
-      "angel_wings",
-      "morning_sunlight",
-      "cowboy_shot"
+      "sweet smile",
+      "angel wings",
+      "morning sunlight",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Astraea happily sharing a giant rice ball with puffed cheeks in the kitchen.",

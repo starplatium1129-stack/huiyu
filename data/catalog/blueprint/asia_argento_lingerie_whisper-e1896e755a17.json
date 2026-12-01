@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_argento_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3464,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "asia_argento_lingerie_whisper",
     "characterId": "asia_argento",
@@ -37,16 +37,27 @@
       "angelic_healing"
     ],
     "promptTokens": [
-      "mint floral nightgown",
-      "praying hands",
       "kneeling",
-      "emerald eyes",
-      "morning sunlight",
-      "angelic smile"
+      "floor cushion",
+      "beside bed",
+      "bedroom",
+      "mint floral nightgown",
+      "cotton nightgown",
+      "lace ruffles",
+      "barefoot",
+      "praying hands",
+      "looking at viewer",
+      "gentle smile",
+      "sheer curtains",
+      "morning",
+      "sunlight",
+      "window light",
+      "medium shot",
+      "low angle"
     ],
     "negativeTokens": [],
     "promptProse": "Asia Argento concluding her early morning prayers beside her bed bathed in warm sunlight. Clad in a modest pale mint-green calico cotton nightgown trimmed with scalloped ruffles, she kneels with clasped hands upon a floor cushion. Turning around as the morning breeze flutters the lace curtains, she beams with angelic, heartwarming purity.",
-    "animaCaption": "Asia Argento concluding her early morning prayers beside her bed bathed in warm sunlight. Clad in a modest pale mint-green calico cotton nightgown trimmed with scalloped ruffles, she kneels with clasped hands upon a floor cushion.",
+    "animaCaption": "Sunlight filters through lace curtains as she kneels on a floor cushion beside her bed in a ruffled mint floral cotton nightgown. Clasping her hands after morning prayers, she turns with a radiant smile.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

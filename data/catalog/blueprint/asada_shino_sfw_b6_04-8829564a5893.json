@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1376,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_04",
     "title": "朝田诗乃 · 静音礼堂里的蓝色花嫁",
@@ -31,13 +31,19 @@
     ],
     "promptProse": "She touches a blue flower in the bouquet and turns toward the viewer beside the piano. Morning light reaches her fingers and gown.",
     "promptTokens": [
+      "standing",
       "chapel",
-      "bouquet",
-      "piano",
-      "morning",
+      "upright piano",
+      "holding bouquet",
+      "blue flowers",
       "touching flower",
+      "gentle smile",
       "looking at viewer",
-      "morning light"
+      "morning",
+      "morning light",
+      "window light",
+      "cowboy shot",
+      "three-quarter view"
     ],
     "negativeTokens": [
       "glasses worn",
@@ -53,6 +59,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her fingers touch a blue flower beside the piano."
+    "animaCaption": "Next to the chapel's upright piano in her blue-accented white wedding gown, she brushes her fingertips over a blue blossom in her bouquet. Pale morning window light bathes her quiet, resolved smile."
   }
 }

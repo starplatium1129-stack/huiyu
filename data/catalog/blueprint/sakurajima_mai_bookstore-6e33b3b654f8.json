@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_bookstore",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 48,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "sakurajima_mai_bookstore",
     "title": "樱岛麻衣 · 街角书店",
@@ -32,13 +32,21 @@
     ],
     "promptProse": "Leaning against the shelf, Mai hides her smile behind the open book held in both hands and looks toward her off-frame companion. The upper-right pendant warms the page edges, rabbit clip and corduroy texture, leaving shelf recesses dark. Books and paper bookmarks lie on the foreground display; shelves turn into a narrow rear aisle ending at the frosted-glass door.",
     "promptTokens": [
-      "book",
-      "bookstore",
-      "medium shot",
-      "leaning",
-      "holding book",
+      "1girl",
+      "solo",
+      "leaning against bookshelf",
+      "holding open book",
       "both hands",
-      "warm lighting"
+      "book covering mouth",
+      "looking at viewer",
+      "subtle smile",
+      "bookstore",
+      "bookshelves",
+      "pendant light",
+      "warm lighting",
+      "depth of field",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [
       "readable text"
@@ -48,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The open book hides her smile as she looks toward her off-frame companion beside the shelf."
+    "animaCaption": "Leaning against the wooden shelves, she raises an open book in both hands to hide her smile while glancing knowingly toward her companion. Warm pendant light catches the page edges and leaves the deeper stacks dim."
   }
 }

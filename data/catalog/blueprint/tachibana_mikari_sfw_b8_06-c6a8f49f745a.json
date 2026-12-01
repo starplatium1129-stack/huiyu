@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1680,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_06",
     "title": "橘美花莉 · 巧克力盒上的蝴蝶结",
@@ -35,13 +35,22 @@
     ],
     "promptProse": "Seated at the dining table, Mikari reties the chocolate box ribbon when its ends fall unevenly, afternoon light crossing the spare boxes.",
     "promptTokens": [
-      "ribbon on chocolate box",
-      "chocolate box",
-      "table",
-      "medium shot",
       "sitting",
+      "at table",
+      "tying ribbon",
+      "chocolate box",
+      "gift box",
+      "ribbon",
       "concentrating",
-      "afternoon light"
+      "looking down",
+      "dining room",
+      "table",
+      "indoors",
+      "afternoon",
+      "window light",
+      "soft lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +61,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She reties the chocolate-box ribbon until its ends hang evenly."
+    "animaCaption": "Leaning over the dining table in soft afternoon window light, she purses her lips in focus while retying a satin bow on a chocolate box. Spare gift boxes rest scattered beside her elbows."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_desert_recon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 528,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "衣摆猎猎，遥望地平线",
     "camera": "medium shot",
@@ -19,15 +19,20 @@
     "outfitId": "walker",
     "promptProse": "Kal'tsit surveys the horizon from the Sargon ruins, her scholar cloak moving in the wind above the dunes.",
     "promptTokens": [
-      "staff",
-      "astrolabe",
-      "desert",
-      "ruins",
-      "sunset",
       "medium shot",
+      "three-quarter view",
+      "slightly low angle",
+      "standing",
+      "holding staff",
+      "astrolabe",
       "looking at horizon",
+      "calm expression",
       "wind",
-      "dunes"
+      "desert",
+      "ancient ruins",
+      "sand dunes",
+      "sunset",
+      "warm amber lighting"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -39,6 +44,6 @@
     ],
     "timeOfDay": "黄昏",
     "title": "凯尔希 · 荒漠考察",
-    "animaCaption": "Her cloak moves in the wind above the desert dunes."
+    "animaCaption": "Standing beside weathered ruin pillars on a Sargon cliff edge, she gazes across the rolling dunes as dry wind whips her cloak and short hair. Low amber sunset light gilds the dusty desert horizon."
   }
 }

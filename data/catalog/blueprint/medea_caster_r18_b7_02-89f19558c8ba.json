@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_02",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 310,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "medea_caster_r18_b7_02",
     "title": "美狄亚 · 龙牙魔药温汤水光湿身独奏",
@@ -46,7 +46,7 @@
       "blushing ears",
       "water reflection",
       "medium shot",
-      "soft_lighting"
+      "soft lighting"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

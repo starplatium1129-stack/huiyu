@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_nightgown_balcony_moonlight",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19010,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "pc_albedo_overlord_nightgown_balcony_moonlight",
     "characterId": "albedo_overlord",
@@ -35,7 +35,7 @@
     "promptTokens": [
       "balcony",
       "stone railing",
-      "looking back",
+      "looking over shoulder",
       "leaning back",
       "seductive smile",
       "barefoot",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_rain_patrol",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 849,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "与你共撑黑伞在雨夜巡逻，微微仰头让伞面覆盖你们两人，制服下摆沾着雨水",
     "adult": false,
@@ -31,17 +31,19 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Hina",
-      "teacher",
-      "shared umbrella",
-      "rain",
-      "street",
-      "medium shot",
       "walking",
+      "shared umbrella",
+      "black umbrella",
+      "rain",
+      "wet street",
       "looking up",
-      "streetlight",
-      "wet pavement",
-      "water reflection"
+      "gentle gaze",
+      "night",
+      "streetlamp light",
+      "water reflection",
+      "rim light",
+      "medium shot",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -57,6 +59,6 @@
     ],
     "timeOfDay": "雨夜",
     "title": "空崎日奈 · 雨夜巡逻的伞下同行",
-    "animaCaption": "Hina's long silver-purple hair and officer's skirt are rimmed by the streetlights. The short dark-haired teacher wears a long slate raincoat and holds their shared umbrella as she looks up from beside him."
+    "animaCaption": "Walking close under a shared black umbrella beside the raincoated teacher, Hina looks up with softly gleaming purple eyes. Warm streetlamp light rims her long hair and reflects across the wet pavement."
   }
 }

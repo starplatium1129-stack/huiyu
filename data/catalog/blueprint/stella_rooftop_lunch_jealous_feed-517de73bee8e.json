@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_rooftop_lunch_jealous_feed",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2184,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "stella_rooftop_lunch_jealous_feed",
     "characterId": "stella_vermillion",
@@ -23,12 +23,12 @@
     "promptTokens": [
       "rooftop",
       "bench",
-      "holding_chopsticks",
-      "feeding_viewer",
+      "holding chopsticks",
+      "feeding viewer",
       "pouting",
       "blushing",
-      "bright_sunlight",
-      "cowboy_shot"
+      "bright sunlight",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Stella pouting with flushed cheeks while feeding partner on the school rooftop.",

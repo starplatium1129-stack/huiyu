@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_actress_audition_spotlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1950,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_ichika_actress_audition_spotlight",
     "title": "中野一花 · 演艺摄影棚的聚光灯回眸",
@@ -20,16 +20,16 @@
     "mood": "自信从容",
     "promptProse": "On a professional movie studio set, Nakano Ichika turns back under dramatic overhead spotlights. Wearing a sleek tan trench coat and black turtleneck, she lightly touches her dangling earring with a poised, confident expression.",
     "promptTokens": [
-      "photo_studio",
-      "stage_lights",
+      "photo studio",
+      "stage lights",
       "spotlight",
-      "turning_around",
-      "looking_at_viewer",
-      "touching_earring",
-      "confident_smile",
+      "turning around",
+      "looking at viewer",
+      "touching earring",
+      "confident smile",
       "blush",
-      "warm_lighting",
-      "cowboy_shot"
+      "warm lighting",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Turning under the warm studio spotlights, she touches her earring with a confident radiant smile.",

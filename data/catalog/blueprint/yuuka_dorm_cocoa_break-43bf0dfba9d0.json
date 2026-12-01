@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_dorm_cocoa_break",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 946,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "characterId": "hayase_yuuka",
     "outfitId": "pajamas_loungewear",
@@ -18,21 +18,21 @@
     "action": "坐在小桌旁，双手捧着可可杯，闭合的账本放在桌角",
     "promptProse": "Framed from a quiet, slightly elevated three-quarter side angle beside the dorm desk with the closed budget ledger in the soft foreground, Yuuka lifts a steaming cocoa mug in both hands and relaxes her brow in the warm bedside lamplight.",
     "promptTokens": [
-      "hot chocolate",
-      "closed book",
-      "table",
-      "dorm room",
-      "lamplight",
-      "low twintails",
       "sitting",
+      "dorm room",
+      "table",
       "holding mug",
       "both hands",
+      "hot chocolate",
       "steam",
+      "closed book",
+      "gentle smile",
+      "night",
+      "lamp",
+      "warm lighting",
       "medium shot",
       "from side",
-      "three-quarter view",
-      "slightly high angle",
-      "blurred foreground",
+      "high angle",
       "depth of field"
     ],
     "camera": "intimate slightly high three-quarter side angle beside dorm desk lamp, steaming cocoa foreground, medium shot",
@@ -66,6 +66,6 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a quiet slightly elevated three-quarter side angle beside her dorm table, both hands raise a steaming cocoa mug past the closed budget ledger."
+    "animaCaption": "Framed from a slightly high three-quarter angle beside her dorm table, she cradles a steaming cocoa mug in both hands past the closed ledger. Warm bedside lamplight softens her relaxed brow and quiet smile at night."
   }
 }

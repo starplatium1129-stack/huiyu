@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_investigator_rainy_street",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1987,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kouzuki_kallen_investigator_rainy_street",
     "characterId": "kouzuki_kallen",
@@ -23,13 +23,13 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "short_hair",
+      "short hair",
       "rain",
-      "neon_lights",
+      "neon lights",
       "city",
       "night",
       "cool",
-      "medium_shot"
+      "medium shot"
     ],
     "animaCaption": "Kallen walking down a rainy neon street in a leather jacket.",
     "isNsfw": false,

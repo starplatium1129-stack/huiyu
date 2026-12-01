@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_night_festival_fireworks_handhold",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2264,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kuroneko_night_festival_fireworks_handhold",
     "characterId": "kuroneko",
@@ -25,11 +25,11 @@
       "stairs",
       "night",
       "fireworks",
-      "holding_hands",
-      "tears_of_joy",
+      "holding hands",
+      "tears of joy",
       "blushing",
-      "looking_at_viewer",
-      "wide_shot",
+      "looking at viewer",
+      "wide shot",
       "lantern",
       "night sky"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_rumor_notice",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2019,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "saten_ruiko_daily_rumor_notice",
     "title": "佐天泪子 · 公告栏里藏着一条线索",
@@ -14,14 +14,14 @@
       "1girl",
       "solo",
       "standing",
-      "bulletin_board",
+      "bulletin board",
       "photograph",
       "pointing",
-      "looking_back",
+      "looking back",
       "beckoning",
       "curious",
       "street",
-      "afternoon_light"
+      "afternoon light"
     ],
     "promptProse": "Ruiko pauses at a neighborhood bulletin board in her white-and-navy sailor uniform. She points to an old street photograph pinned among the notices and glances back toward the viewer, beckoning with her free hand. Afternoon light falls on the glass-fronted board.",
     "animaCaption": "The clue is a picture of a well in the posted photograph, with no readable headline needed.",

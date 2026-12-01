@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_puzzle_corner",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2008,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "fujiwara_chika_daily_puzzle_corner",
     "title": "藤原千花 · 最后一块在这里",
@@ -15,12 +15,12 @@
       "solo",
       "sitting",
       "bookstore",
-      "jigsaw_puzzle",
-      "holding_puzzle_piece",
+      "jigsaw puzzle",
+      "holding puzzle piece",
       "table",
-      "smug_smile",
-      "looking_at_viewer",
-      "warm_lighting"
+      "smug smile",
+      "looking at viewer",
+      "warm lighting"
     ],
     "promptProse": "In a bookstore game corner, Chika wears a sky-blue striped blouse and cream wide-leg trousers. She positions a corner puzzle piece beside its matching gap on the table and looks toward the viewer with a pleased smile. Warm reading lamps illuminate the puzzle.",
     "animaCaption": "The single loose piece is held just above the empty corner of the puzzle.",

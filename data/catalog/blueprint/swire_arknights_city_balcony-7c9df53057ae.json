@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_city_balcony",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3113,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.134Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "swire_arknights_city_balcony",
     "characterId": "swire_arknights",
@@ -29,18 +29,23 @@
       "medium close-up"
     ],
     "promptProse": "Leaning against the tempered glass railing of a high-rise penthouse terrace, Swire raises a crystal champagne flute toward the viewer with a knowing, confident smile. Behind her, Lungmen's neon-drenched skyscrapers and harbor lights glow against the midnight sky.",
-    "animaCaption": "Clinking her champagne flute lightly toward the viewer, she leans forward against the balustrade with an inviting, competitive grin.",
+    "animaCaption": "Against the high-rise terrace railing in her champagne gown, she lifts a champagne flute toward you with a confident, teasing grin. Warm terrace light frames the glittering night skyline behind her.",
     "promptTokens": [
-      "leaning on balcony railing",
+      "1girl",
+      "solo",
+      "leaning on railing",
+      "balcony",
       "holding champagne flute",
+      "toast",
       "looking at viewer",
       "confident smirk",
-      "rooftop terrace",
-      "glowing city skyline",
-      "neon lights",
-      "harbor reflections",
       "night",
-      "medium close-up"
+      "city skyline",
+      "city lights",
+      "warm lighting",
+      "harbor reflection",
+      "upper body",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

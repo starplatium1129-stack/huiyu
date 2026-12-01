@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_kitchen_receipt_checking",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2226,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "rossweisse_kitchen_receipt_checking",
     "characterId": "rossweisse",
@@ -22,15 +22,15 @@
     "promptProse": "Sitting at a kitchen table with a calculator and bargain receipts, Rossweisse smiles with pure domestic joy as partner hugs her shoulders.",
     "promptTokens": [
       "kitchen",
-      "dining_table",
+      "dining table",
       "sitting",
       "calculator",
-      "holding_pen",
+      "holding pen",
       "receipts",
       "smiling",
       "apron",
-      "warm_lighting",
-      "medium_shot"
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Rossweisse in apron checking grocery receipts happily at the kitchen table.",

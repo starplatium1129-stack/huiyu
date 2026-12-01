@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_morning_jog",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 324,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hatsune_miku_morning_jog",
     "title": "初音未来 · 晨跑",
@@ -32,12 +32,18 @@
     "promptProse": "She slows her jog on the seaside promenade and glances back toward the viewer, keeping her arms in their running rhythm; soft morning light reaches her face as the sea haze clears.",
     "promptTokens": [
       "jogging",
+      "running pose",
       "looking back",
-      "smile",
-      "coast",
-      "morning",
-      "medium shot",
-      "morning light"
+      "looking at viewer",
+      "bright smile",
+      "seaside promenade",
+      "ocean railing",
+      "morning mist",
+      "windblown twintails",
+      "soft morning light",
+      "sunlight",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [
       "river"
@@ -49,6 +55,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She slows her jog and glances back while keeping her arms in running rhythm."
+    "animaCaption": "Slowing her stride along the misty seaside promenade, she keeps her arms in easy running rhythm and glances back with a bright smile as her twintails sway. Soft morning sunlight filters through the clearing coastal haze."
   }
 }

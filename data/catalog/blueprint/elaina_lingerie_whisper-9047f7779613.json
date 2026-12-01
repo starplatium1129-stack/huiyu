@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3219,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elaina_lingerie_whisper",
     "characterId": "elaina",
@@ -37,18 +37,29 @@
       "witch_traveler"
     ],
     "promptTokens": [
-      "lavender silk slip",
+      "inn room",
       "wooden desk",
-      "travel diary",
+      "sitting",
+      "leaning forward",
+      "chin on hand",
+      "open book",
       "quill pen",
-      "ash hair",
-      "smug giggle",
-      "oil lamp"
+      "smug",
+      "giggling",
+      "night",
+      "oil lamp",
+      "warm lamp light",
+      "from side",
+      "upper body"
     ],
     "negativeTokens": [],
     "promptProse": "Elaina admiring her own travel diary by the light of a brass oil lamp in a quaint traveler's inn. Clothed in a charming lavender-purple silk slip dress adorned with whimsical lace and a witch-hat ribbon accent, she rests her cheek upon her hand while spinning a feather quill. Giggling with unabashed self-admiration at her adventures, her amethyst eyes shine with brilliant wanderlust.",
-    "animaCaption": "Elaina admiring her own travel diary by the light of a brass oil lamp in a quaint traveler's inn. Clothed in a charming lavender-purple silk slip dress adorned with whimsical lace and a witch-hat ribbon accent, she rests her cheek upon her hand while spinning a feather quill.",
-    "nsfwTokens": [],
+    "animaCaption": "Leaning over the wooden inn desk in a lacy lavender silk slip, she rests her chin on one hand and twirls a quill while giggling smugly over her travel diary. Warm brass oil-lamp light glows across her shoulders.",
+    "nsfwTokens": [
+      "lavender silk slip",
+      "lace trim",
+      "bare shoulders"
+    ],
     "nsfwProse": ""
   }
 }

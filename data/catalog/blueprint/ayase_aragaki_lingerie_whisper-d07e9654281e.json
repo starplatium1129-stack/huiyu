@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_aragaki_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3468,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T14:37:35.838189900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ayase_aragaki_lingerie_whisper",
     "characterId": "ayase_aragaki",
@@ -37,20 +37,27 @@
       "tsundere_warning"
     ],
     "promptTokens": [
-      "pink camisole",
-      "heart pillow",
-      "kneeling on bed",
-      "dark hair",
-      "furious blush",
-      "cute tsundere",
+      "kneeling",
+      "on bed",
       "bedroom",
-      "soft lighting",
+      "pink camisole",
+      "lace trim",
+      "sleepwear",
+      "bare shoulders",
+      "hugging pillow",
+      "heart pillow",
+      "heavy blush",
+      "angry",
+      "looking at viewer",
       "ceiling light",
-      "warm lighting"
+      "warm lighting",
+      "night",
+      "medium shot",
+      "eye level"
     ],
     "negativeTokens": [],
     "promptProse": "Ayase Aragaki caught completely off guard in a pastel-themed bedroom during a sleepover. Dressed in a dusty-rose modal camisole edged with white lace and matching sleep capris, she scrambles onto the mattress clutching an oversized pink heart cushion defensively against her chest. Her face flushes bright red as she glares with adorable, panicked indignation at the intruder. A warm pastel ceiling light casts a soft rosy glow across the bedroom, illuminating the neat cotton folds of her nightwear and her blushing expression.",
-    "animaCaption": "Ayase Aragaki caught completely off guard in a pastel-themed bedroom during a sleepover. Dressed in a dusty-rose modal camisole edged with white lace and matching sleep capris, she scrambles onto the mattress clutching an oversized pink heart cushion defensively against her chest. A warm pastel ceiling light casts a soft rosy glow across the bedroom, illuminating the neat cotton folds of her nightwear and her blushing expression.",
+    "animaCaption": "Flushing crimson on the bed in a lace-trimmed dusty-rose camisole and sleep capris, she clutches a pink heart pillow defensively to her chest. Warm pastel bedroom light catches her panicked glare toward the doorway.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

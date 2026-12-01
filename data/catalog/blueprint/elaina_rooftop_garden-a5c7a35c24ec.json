@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_rooftop_garden",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 386,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elaina_rooftop_garden",
     "title": "伊雷娜 · 屋顶花园",
@@ -29,18 +29,20 @@
     ],
     "promptProse": "Seated on her broom just above the rooftop flowers, she pauses to look back with a confident little smile. Clear morning light opens across the garden and city skyline.",
     "promptTokens": [
-      "sitting",
-      "broom",
       "rooftop",
       "garden",
       "flowers",
       "cityscape",
-      "morning",
-      "smug",
-      "medium shot",
+      "sitting",
+      "broom",
       "looking back",
       "confident smile",
-      "morning light"
+      "breeze",
+      "morning",
+      "morning light",
+      "soft sunlight",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -48,6 +50,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She sits on her broom just above the rooftop flowers."
+    "animaCaption": "Perched lightly on her broomstick just above blooming rooftop garden beds, she turns back with a confident, unhurried smile. Crisp morning sunlight opens across the colorful flowers and distant city skyline."
   }
 }

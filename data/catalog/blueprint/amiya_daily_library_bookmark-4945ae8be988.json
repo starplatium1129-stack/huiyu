@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_library_bookmark",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1997,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "amiya_daily_library_bookmark",
     "title": "阿米娅 · 暂时不谈工作",
@@ -14,13 +14,13 @@
       "1girl",
       "solo",
       "sitting",
-      "reading_room",
+      "reading room",
       "book",
       "bookmark",
-      "empty_chair",
-      "looking_at_viewer",
-      "gentle_smile",
-      "soft_daylight"
+      "empty chair",
+      "looking at viewer",
+      "gentle smile",
+      "soft daylight"
     ],
     "promptProse": "On her rest day, Amiya sits by the reading-room window in a cream cardigan and indigo midi skirt. She closes a book over a pale blue bookmark and looks toward the viewer, with an empty chair beside her. Soft daylight illuminates her brown hair and upright rabbit ears.",
     "animaCaption": "The blue bookmark remains partly visible between the closed pages.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_cafe_patio_afternoon_sweet",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2162,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "st_louis_cafe_patio_afternoon_sweet",
     "characterId": "st_louis_azur",
@@ -21,15 +21,15 @@
     "mood": "温存与俏皮",
     "promptProse": "Sitting at a chic outdoor cafe terrace in afternoon sun, St. Louis playfully feeds a bite of strawberry cake to her partner with a fond smile.",
     "promptTokens": [
-      "outdoor_cafe",
-      "cafe_table",
-      "feeding_viewer",
-      "holding_fork",
+      "outdoor cafe",
+      "cafe table",
+      "feeding viewer",
+      "holding fork",
       "cake",
-      "happy_smile",
+      "happy smile",
       "day",
-      "cowboy_shot",
-      "dappled_sunlight"
+      "cowboy shot",
+      "dappled sunlight"
     ],
     "negativeTokens": [],
     "animaCaption": "St. Louis feeding a bite of cake at a sunny sidewalk cafe.",

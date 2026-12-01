@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_night_mystic_eyes_slash",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1340,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "反手持短刀侧身踏雪，双眸闪烁湛蓝赤红直死魔眼光芒，风雪中金戈冷冽回眸",
     "camera": "cowboy shot, low angle",
@@ -23,16 +23,21 @@
     "outfitId": "official_kimono_leather_jacket",
     "promptProse": "Shiki draws her knife in a reverse grip at the snowy bamboo grove, amber lamplight catching the blade beneath the blue-and-red glow of her Mystic Eyes.",
     "promptTokens": [
-      "knife",
-      "glowing eyes",
-      "bamboo",
-      "snow",
-      "cowboy shot",
-      "low angle",
+      "1girl",
+      "solo",
+      "standing",
       "holding knife",
       "reverse grip",
+      "mystic eyes",
       "cold gaze",
-      "streetlamp"
+      "windblown hair",
+      "bamboo forest",
+      "snow",
+      "falling snow",
+      "night",
+      "streetlamp light",
+      "cowboy shot",
+      "low angle"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -50,6 +55,6 @@
     "timeOfDay": "暴风雪夜",
     "title": "两仪式 · 踏雪折梅直死断线",
     "identityProseOverride": "Ryougi Shiki from Kara no Kyoukai, with chin-length layered black hair and blue-and-red glowing Mystic Eyes.",
-    "animaCaption": "She draws the knife in reverse grip beneath the blue-red glow of her Mystic Eyes."
+    "animaCaption": "Drawing her knife in a reverse grip on the snowy shrine steps, she fixes a frost-cold gaze ahead as blue-red Mystic Eyes shine in the dark. Amber streetlamp light catches the blade through falling snow."
   }
 }

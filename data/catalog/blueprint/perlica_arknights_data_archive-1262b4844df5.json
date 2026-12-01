@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_data_archive",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 716,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "站在数据架前检索终端",
     "camera": "medium shot",
@@ -19,13 +19,19 @@
     "outfitId": "standard",
     "promptProse": "Her hand remains on the archive terminal between towering data-storage stacks as she turns toward the offscreen Administrator, screen light falling across her attentive face.",
     "promptTokens": [
-      "terminal",
-      "data storage",
+      "standing",
+      "archive room",
+      "server racks",
+      "computer terminal",
+      "hand on console",
       "looking back",
+      "serious",
+      "indoors",
       "screen light",
-      "hand on terminal",
-      "turning",
-      "attentive"
+      "cool lighting",
+      "soft lighting",
+      "medium shot",
+      "over-the-shoulder"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -39,6 +45,6 @@
     "title": "佩丽卡 · 数据档案室",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She turns toward the off-frame Administrator between the data-storage stacks."
+    "animaCaption": "Resting one gloved hand on the illuminated archive console between towering data stacks, she glances back toward the Administrator with focused composure. Soft pale screen light washes across her calm face."
   }
 }

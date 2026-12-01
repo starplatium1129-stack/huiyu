@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_wedding_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1405,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "仰卧床榻双膝微屈，黑发铺散枕面，抬头望向近处，泪笑交织",
     "adult": true,
@@ -28,18 +28,18 @@
     "outfitId": "nsfw_nude",
     "promptProse": "Adult Kaguya lies with bent knees and hair spread on the pillow, removed bridal kimono beside the bed. She lifts a tearful smile toward the viewer in lamplight.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "bent knees",
-      "bed",
+      "cowboy shot",
       "from above",
-      "hair down",
+      "lying on back",
+      "bent knees",
+      "hair spread out",
+      "looking up",
       "tears",
-      "smile",
-      "lamplight",
-      "cowboy shot"
+      "happy smile",
+      "bed",
+      "bedside lamp",
+      "warm lighting",
+      "night"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -56,8 +56,11 @@
     "timeOfDay": "深夜",
     "title": "四宫辉夜 · 花嫁初夜的 conceded 誓约",
     "nsfwTokens": [
+      "nude",
+      "breasts",
       "nipples",
-      "pussy"
+      "pussy",
+      "spread legs"
     ],
     "identityTokensOverride": [
       "shinomiya_kaguya",
@@ -69,6 +72,6 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "Her removed bridal kimono lies beside the bed as she lifts a tearful smile."
+    "animaCaption": "Lying completely nude on the bridal bed beside her shed white kimono, she bends and parts her knees with her bare breasts and sex open to view. Warm bedside lamplight glistens on her tears and surrendered smile."
   }
 }

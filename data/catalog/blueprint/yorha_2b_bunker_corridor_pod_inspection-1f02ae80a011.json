@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_bunker_corridor_pod_inspection",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1109,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yorha_2b_bunker_corridor_pod_inspection",
     "title": "2B · 残破大教堂的纯白誓约花嫁",
@@ -36,14 +36,22 @@
     ],
     "promptProse": "2B holds the white Lunar Tears in both hands near the ruined altar, her uncovered blue eyes turned toward the viewer with a quiet smile. Golden light through the broken stained glass catches the edge of her veil.",
     "promptTokens": [
+      "standing",
+      "ruined cathedral",
+      "stained glass",
+      "ivy",
+      "white flowers",
       "bouquet",
-      "cathedral",
-      "cowboy shot",
-      "holding flowers",
-      "both hands",
-      "uncovered eyes",
-      "smile",
-      "backlighting"
+      "holding bouquet",
+      "blue eyes",
+      "gentle smile",
+      "looking at viewer",
+      "petals",
+      "afternoon",
+      "sunlight",
+      "sunbeam",
+      "backlit",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -58,6 +66,6 @@
       "nier:automata"
     ],
     "identityProseOverride": "YoRHa No.2 Type B from NieR:Automata, an adult android with a silver-white bob, uncovered sapphire-blue eyes and a beauty mark below the left corner of her lips.",
-    "animaCaption": "Both hands hold the Lunar Tears beside the ruined altar."
+    "animaCaption": "Unmasked before the ruined cathedral altar, she holds a white Lunar Tears bouquet in both hands with a rare, tender smile. Golden afternoon sunbeams stream through broken stained glass across her sheer bridal veil."
   }
 }

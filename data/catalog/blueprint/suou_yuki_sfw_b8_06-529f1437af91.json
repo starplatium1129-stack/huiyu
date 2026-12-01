@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 789,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "在玄关凳上系齐半扎发缎带，俏皮歪头检查。",
     "adult": false,
@@ -25,13 +25,21 @@
     "outfitId": "sfw_refined_daily",
     "promptProse": "Seated on the entryway bench, she levels the ribbon ends with both hands behind her head, turning her face into the soft doorway light.",
     "promptTokens": [
-      "hair ribbon",
-      "bench",
-      "medium shot",
-      "sitting",
+      "1girl",
+      "solo",
+      "sitting on bench",
+      "entryway",
       "hands behind head",
-      "ribbon adjustment",
-      "doorway light"
+      "tying hair ribbon",
+      "head tilt",
+      "playful expression",
+      "indoors",
+      "open doorway",
+      "morning",
+      "daylight",
+      "soft lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -48,6 +56,6 @@
     ],
     "timeOfDay": "morning",
     "title": "周防有希 · 周末玄关的发带结",
-    "animaCaption": "Both hands level the ribbon ends behind her head."
+    "animaCaption": "On the wooden entryway bench before heading out, she raises both hands behind her head to even out her hair ribbon and tilts playfully toward the door. Soft morning daylight streams through the open foyer."
   }
 }

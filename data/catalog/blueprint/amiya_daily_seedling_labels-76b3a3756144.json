@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_seedling_labels",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1996,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "amiya_daily_seedling_labels",
     "title": "阿米娅 · 新芽长到了刻度线",
@@ -16,11 +16,11 @@
       "crouching",
       "greenhouse",
       "seedling",
-      "flower_pot",
-      "wooden_marker",
-      "watering_can",
+      "flower pot",
+      "wooden marker",
+      "watering can",
       "smile",
-      "dappled_sunlight"
+      "dappled sunlight"
     ],
     "promptProse": "In a Rhodes Island greenhouse, Amiya wears a gray shirt and sage canvas apron. She crouches beside a seedling tray, comparing a new leaf with the height marks on a small wooden marker. A watering can rests on the floor nearby; sunlight passes through the glass roof onto the plants.",
     "animaCaption": "The measurement marks are simple lines, with no written labels required.",

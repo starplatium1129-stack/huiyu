@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3373,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T17:17:07.929422400+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "si_arknights_swimsuit_allure",
     "characterId": "si_arknights",
@@ -37,17 +37,26 @@
       "intellectual"
     ],
     "promptTokens": [
-      "stone pavilion",
-      "ocean dawn",
-      "data tablet",
+      "1girl",
+      "solo",
+      "halter bikini",
+      "sheer white shawl",
+      "waist chain",
       "bare shoulders",
-      "sea breeze",
-      "intellectual",
-      "serene"
+      "barefoot",
+      "cross-legged",
+      "stone pavilion",
+      "holding tablet",
+      "finger to lips",
+      "serene expression",
+      "dawn",
+      "dawn light",
+      "medium shot",
+      "from side"
     ],
     "negativeTokens": [],
     "promptProse": "Si seated cross-legged on the cool stone steps of a secluded coastal pavilion at first light. She is clothed in an ink-wash gradient white and charcoal-grey structural halter two-piece with clean geometric drapes. Resting an advanced portable data slate on her knees, she muses pensively with a finger to her lip while the brisk sea breeze carries the quiet hush of dawn.",
-    "animaCaption": "Si seated cross-legged on the cool stone steps of a secluded coastal pavilion at first light. She is clothed in an ink-wash gradient white and charcoal-grey structural halter two-piece with clean geometric drapes.",
+    "animaCaption": "On the cool stone pavilion steps in her ink-wash halter bikini and sheer shawl, she rests a data tablet on her knees with one finger to her lips. Pale dawn light outlines the quiet sea horizon.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

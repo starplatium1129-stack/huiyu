@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_lingerie_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3214,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:36.707Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hatsune_miku_lingerie_whisper",
     "characterId": "hatsune_miku",
@@ -37,17 +37,32 @@
       "eternal_diva"
     ],
     "promptTokens": [
-      "black silk camisole",
-      "glowing cyan seams",
-      "holographic platform",
-      "floor length twintails",
+      "sitting",
+      "cross-legged",
+      "floating holographic platform",
+      "futuristic music studio",
+      "floor-length twintails",
       "headphones",
-      "sweet smile"
+      "tapping knees",
+      "looking at viewer",
+      "sweet smile",
+      "holographic particles",
+      "cyan rim light",
+      "soft pink ambient lighting",
+      "medium shot",
+      "low angle"
     ],
     "negativeTokens": [],
     "promptProse": "Hatsune Miku humming softly into the late hours aboard a floating holographic platform in a futuristic studio. She wears a modern black silk camisole and sleep shorts traced with luminescent cyan fiber-optic seams. Her iconic floor-length cyan pigtails pool gracefully over the glass as she keeps time to a melody on her knees, smiling warmly across dimensions.",
-    "animaCaption": "Hatsune Miku humming softly into the late hours aboard a floating holographic platform in a futuristic studio. She wears a modern black silk camisole and sleep shorts traced with luminescent cyan fiber-optic seams.",
-    "nsfwTokens": [],
+    "animaCaption": "Seated barefoot on a floating holographic platform in a black silk camisole and shorts with cyan seams, Miku taps a beat on her knees in headphones. Drifting cyan and pink ambient light warms her sweet smile.",
+    "nsfwTokens": [
+      "black silk camisole",
+      "luminescent cyan seams",
+      "black sleep shorts",
+      "bare shoulders",
+      "bare legs",
+      "barefoot"
+    ],
     "nsfwProse": ""
   }
 }

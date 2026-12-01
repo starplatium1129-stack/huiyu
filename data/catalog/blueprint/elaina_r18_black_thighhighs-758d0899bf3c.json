@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_black_thighhighs",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 389,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "elaina_r18_black_thighhighs",
     "title": "伊雷娜 · 黑丝的旅夜",
@@ -28,18 +28,19 @@
     ],
     "promptProse": "She sits at the bed edge with her stockinged legs crossed, touching one pointed toe with a fingertip and looking toward the viewer with a teasing smile. Warm lantern light catches the fabric and bedside wood.",
     "promptTokens": [
-      "black thighhighs",
-      "nude",
+      "inn room",
+      "bed",
+      "night",
       "sitting",
-      "on bed",
       "crossed legs",
-      "blush",
-      "inn",
-      "full body",
-      "touching toe",
+      "touching foot",
       "looking at viewer",
       "teasing smile",
-      "lantern light"
+      "blush",
+      "warm lantern light",
+      "dim lighting",
+      "pov",
+      "full body"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +48,9 @@
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "nsfwTokens": [
+      "nude",
+      "black thighhighs",
+      "bare breasts",
       "nipples"
     ],
     "nsfwProse": "",
@@ -56,6 +60,6 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One fingertip touches her pointed toe at the bed edge."
+    "animaCaption": "Completely nude save for sheer black thighhighs, she sits sideways along the inn bed edge with long legs crossed, trailing one fingertip over her pointed toe. Warm lantern light grazes her bare breasts and teasing smile."
   }
 }

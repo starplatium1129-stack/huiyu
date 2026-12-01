@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_stargazing_temple_steps_stardust_shake",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2328,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "mayuri_stargazing_temple_steps_stardust_shake",
     "characterId": "shiina_mayuri",
@@ -22,19 +22,19 @@
     "promptProse": "Reaching one hand toward a sparkling starry sky on temple steps, Mayuri turns around with a gentle loving smile under the cool night breeze.",
     "promptTokens": [
       "shrine",
-      "stone_stairs",
-      "starry_sky",
-      "milky_way",
-      "city_lights",
-      "reaching_towards_sky",
-      "looking_back",
-      "blue_hat",
-      "soft_smile",
+      "stone stairs",
+      "starry sky",
+      "milky way",
+      "city lights",
+      "reaching towards sky",
+      "looking back",
+      "blue hat",
+      "soft smile",
       "wind",
       "night",
       "streetlight",
-      "warm_lighting",
-      "medium_shot"
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [
       "underexposed",

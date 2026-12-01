@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_hunting_triumph_pounce",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2476,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "delta_hunting_triumph_pounce",
     "characterId": "delta_shadow",
@@ -25,12 +25,12 @@
       "kneeling",
       "pounce",
       "smiling",
-      "wagging_tail",
+      "wagging tail",
       "fangs",
-      "looking_up",
-      "medium_shot",
-      "dappled_sunlight",
-      "warm_lighting"
+      "looking up",
+      "medium shot",
+      "dappled sunlight",
+      "warm lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Kneeling in the dappled forest sunlight with a wagging tail, she looks up eagerly for affectionate headpats.",

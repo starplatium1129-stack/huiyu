@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3249,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_swimsuit_allure",
     "characterId": "alisa_mikhailovna_kujou",
@@ -19,7 +19,10 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "cleavage",
+      "bare shoulders"
+    ],
     "nsfwProse": "",
     "title": "艾莉莎 · 盛夏午后冰镇汽水与遮阳伞下的微嗔",
     "action": "两手握着冒着白气的冷饮玻璃瓶贴在微红的脸颊旁降温，微偏过头掩饰羞赧，银发随穿堂海风拂动",
@@ -40,21 +43,23 @@
       "tsundere"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
       "light blue bikini",
       "ruffled bikini",
       "off-shoulder shirt",
-      "holding drink against cheek",
+      "white linen shirt",
+      "holding bottle",
+      "bottle against cheek",
       "blush",
-      "flushed face",
-      "cabana shade",
+      "pout",
+      "looking away",
+      "beach cabana",
       "summer afternoon",
       "dappled sunlight",
-      "bokeh",
-      "cinematic lighting"
+      "depth of field",
+      "portrait",
+      "three-quarter view"
     ],
     "promptProse": "Alisa Mikhailovna Kujou presses a chilled condensation-covered drink bottle to her blushing cheek under the breezy beach cabana, wearing her ruffled icy-blue bikini and open linen shirt while pouting with shy affection.",
-    "animaCaption": "Soft afternoon shadows stripe across her silver hair as she tries to hide her flustered expression behind an icy cold bottle."
+    "animaCaption": "Beneath the slatted cabana shade in a ruffled light-blue bikini and slipping white linen shirt, she presses an icy soda bottle to her flushed cheek. Afternoon sunbeams stripe across her averted gaze."
   }
 }

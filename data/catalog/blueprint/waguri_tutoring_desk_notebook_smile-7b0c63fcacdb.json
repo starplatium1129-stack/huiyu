@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_tutoring_desk_notebook_smile",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1504,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "waguri_tutoring_desk_notebook_smile",
     "title": "和栗薰子 · 图书馆里认真核对的一行",
@@ -32,15 +32,22 @@
     ],
     "promptProse": "Her pencil pauses over the corrected sticky note as she looks up at the viewer across the lamplit table, the open notebook steady beneath her free hand.",
     "promptTokens": [
-      "pencil",
-      "notebook",
-      "sticky note",
+      "sitting",
       "library",
-      "medium shot",
-      "holding pencil",
-      "looking up",
+      "wooden desk",
       "open notebook",
-      "lamplight"
+      "sticky note",
+      "holding pencil",
+      "writing",
+      "looking up",
+      "looking at viewer",
+      "gentle smile",
+      "indoors",
+      "afternoon",
+      "desk lamp",
+      "warm lighting",
+      "medium shot",
+      "high angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +58,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her free hand steadies the notebook below the corrected sticky note."
+    "animaCaption": "Seated at a wooden library desk, she steadies her open notebook with one hand while pausing her pencil beside a corrected sticky note. Warm desk lamplight softens her gentle smile as she looks up."
   }
 }

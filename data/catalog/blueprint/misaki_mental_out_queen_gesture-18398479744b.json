@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaki_mental_out_queen_gesture",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 401,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "白手套手指抵太阳穴施展心理掌握，星瞳狡黠，从容微笑",
     "adult": false,
@@ -27,12 +27,19 @@
     "outfitId": "official_tokiwadai_uniform",
     "promptProse": "Misaki touches her temple with a gloved finger as she uses Mental Out, her remote-control bag at her side. Bright courtyard sunlight contrasts with green shade behind her.",
     "promptTokens": [
+      "standing",
       "hand at temple",
-      "courtyard",
-      "remote-control bag",
+      "finger to temple",
+      "shoulder bag",
       "star-shaped pupils",
       "smirk",
+      "confident",
+      "looking at viewer",
+      "school courtyard",
+      "outdoors",
+      "afternoon",
       "sunlight",
+      "dappled sunlight",
       "medium shot"
     ],
     "recommendedSize": "1152x1536",
@@ -49,6 +56,6 @@
     ],
     "timeOfDay": "午后",
     "title": "食蜂操祈 · 心理掌握的女王仪态",
-    "animaCaption": "Her gloved fingertip touches her temple while the remote-control bag rests at her side."
+    "animaCaption": "Touching one white-gloved fingertip gracefully to her temple in the Tokiwadai courtyard, Misaki flashes a sly, regal smirk with star-shaped pupils as her remote-filled bag rests at her hip. Bright afternoon sunlight filters through leafy courtyard shade."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_throne_office",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 989,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "桌前批阅政务",
     "camera": "medium shot",
@@ -20,13 +20,19 @@
     "outfitId": "queen_casual",
     "promptProse": "She steadies the petitions with one hand and writes a marginal note with the other in the daylight of the throne hall.",
     "promptTokens": [
+      "sitting",
       "hair up",
-      "paperwork",
       "desk",
       "throne room",
+      "indoors",
+      "paperwork",
+      "holding pen",
       "writing",
-      "holding papers",
-      "daylight"
+      "focused",
+      "calm expression",
+      "daylight",
+      "window light",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -40,6 +46,6 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 王座理政",
-    "animaCaption": "One hand steadies the petitions while the other writes a marginal note."
+    "animaCaption": "Seated behind the throne-room desk with her blonde hair pinned up, Historia steadies a stack of petitions with one hand while jotting notes in the margin. Clear hall daylight softens her composed, thoughtful brow."
   }
 }

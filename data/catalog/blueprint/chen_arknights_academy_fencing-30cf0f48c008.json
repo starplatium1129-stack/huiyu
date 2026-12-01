@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_academy_fencing",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 646,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "一手握细剑刺向前方，另一手抬在身后保持平衡，呈标准刺击预备姿势",
     "adult": false,
@@ -26,14 +26,19 @@
     "promptProse": "She takes a precise fencing stance with one hand holding the rapier forward and the other raised behind for balance. Tall windows cast cool morning light along the blade and wooden floor.",
     "promptTokens": [
       "fencing hall",
-      "rapier",
-      "thrust stance",
-      "morning",
-      "medium shot",
-      "holding rapier",
-      "raised arm",
       "wooden floor",
-      "window light"
+      "tall windows",
+      "standing",
+      "fencing",
+      "holding rapier",
+      "rapier",
+      "extended arm",
+      "serious",
+      "morning",
+      "cool sunlight",
+      "window light",
+      "eye level",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,6 +50,6 @@
     ],
     "timeOfDay": "上午",
     "title": "陈 · 军校剑术课",
-    "animaCaption": "Her free arm extends behind her for balance."
+    "animaCaption": "Poised in a crisp fencing stance on the polished hall floor, she levels her gloved rapier forward while extending her free arm behind for balance. Cool morning light streams through tall windows across the gleaming blade."
   }
 }

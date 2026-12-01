@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1696,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "vivy_sfw_b9_02",
     "title": "Vivy · 休演日的调音练习",
@@ -30,13 +30,19 @@
     ],
     "promptProse": "Vivy keeps a fingertip on one keyboard key and tilts her head to listen to its fading tone, the note beside the music stand. Soft frontal window light falls over her attentive face and hands.",
     "promptTokens": [
+      "sitting",
       "electronic keyboard",
-      "practice room",
-      "medium shot",
-      "pressing key",
+      "playing keyboard",
       "head tilt",
-      "concentrating",
-      "window light"
+      "focused",
+      "music stand",
+      "practice room",
+      "indoors",
+      "morning",
+      "window light",
+      "soft lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +53,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One fingertip remains on a keyboard key as she listens to its fading tone."
+    "animaCaption": "At the electronic keyboard in a quiet practice room, she holds one finger on a key and tilts her head to listen to the fading tone. Soft morning window light rests gently on her attentive face."
   }
 }

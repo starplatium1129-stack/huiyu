@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3250,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_lingerie_whisper",
     "characterId": "alisa_mikhailovna_kujou",
@@ -37,18 +37,30 @@
       "tsundere_pure"
     ],
     "promptTokens": [
-      "sky blue silk chemise",
+      "sitting",
       "hugging knees",
-      "city skyline window",
+      "chin on knees",
+      "sky blue silk slip",
+      "lace trim",
+      "lingerie",
+      "bare shoulders",
+      "sheepskin rug",
+      "floor-to-ceiling window",
+      "city lights",
       "heavy blush",
+      "looking away",
       "midnight",
-      "glow",
-      "soft lighting"
+      "soft lighting",
+      "high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "promptProse": "Alisa Mikhailovna Kujou sitting curled up upon a white sheepskin floor mat beside a panoramic city-view window late at night. She wears a delicate sky-blue and frosty lace silk chemise. Resting her chin bashfully upon drawn-up knees as her silver locks spill around her, she murmurs affectionate secrets in Russian with glowing ruby-red cheeks in the shimmering nocturnal panorama.",
-    "animaCaption": "Alisa Mikhailovna Kujou sitting curled up upon a white sheepskin floor mat beside a panoramic city-view window late at night. She wears a delicate sky-blue and frosty lace silk chemise.",
-    "nsfwTokens": [],
+    "animaCaption": "Tucked on a sheepskin rug by the tall apartment window in an ice-blue lace silk slip, she rests her chin on her knees with crimson cheeks. Midnight city lights shimmer behind her softly lit silver hair.",
+    "nsfwTokens": [
+      "bare thighs",
+      "collarbone"
+    ],
     "nsfwProse": ""
   }
 }

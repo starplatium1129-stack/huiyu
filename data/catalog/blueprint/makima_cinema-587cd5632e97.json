@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_cinema",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 412,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "makima_cinema",
     "title": "玛奇玛 · 电影院约会",
@@ -30,12 +30,18 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Denji",
+      "denji",
       "cinema",
-      "screen light",
-      "close-up",
+      "theater seats",
       "sitting",
-      "smile"
+      "side by side",
+      "looking at another",
+      "enigmatic smile",
+      "screen light",
+      "dim lighting",
+      "night",
+      "portrait",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -44,6 +50,6 @@
     "characterTokens": [
       "Denji"
     ],
-    "animaCaption": "Makima's low pink braid and ringed eyes catch the screen light from the left seat. To her right, short, tousled blond Denji looks back over his open collar and loose tie."
+    "animaCaption": "Side by side in the darkened cinema, Makima turns from the screen with ringed golden eyes and a quiet, enigmatic smile toward tousled-blond Denji beside her. Cool flickering projector light glides across her white collar and low braid."
   }
 }

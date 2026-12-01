@@ -322,8 +322,15 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
   const preserveTokens = engine === 'anima'
     ? exactIdentity.filter(token => !token.includes('_') || !identityTagKeys.has(tagKey(token)))
     : exactIdentity
+  const sceneBarefoot = !outfitChanged && sceneTokensFiltered.some(token => BAREFOOT_TOKENS.has(normalizeProseKey(token)))
+  const appliedOutfitTokens = sceneBarefoot
+    ? outfitTokens.filter(token => {
+        const key = normalizeProseKey(token)
+        return !SHOE_TOKENS.has(key) && !/(?:^|_)(?:boots|shoes|sneakers|heels|sandals|loafers|slippers)$/.test(key)
+      })
+    : outfitTokens
   const exactControls = [...new Set([
-    ...(((adult && !adultOutfitOverride) || !outfitActive) ? [] : outfitTokens),
+    ...(((adult && !adultOutfitOverride) || !outfitActive) ? [] : appliedOutfitTokens),
     ...exactIdentity,
     ...nsfwTokens,
   ])]

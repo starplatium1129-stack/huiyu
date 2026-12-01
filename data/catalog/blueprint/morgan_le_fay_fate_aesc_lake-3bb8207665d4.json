@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_aesc_lake",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 192,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "negativeTokens": [
       "readable spell text"
@@ -36,17 +36,24 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "Aesc",
-      "staff",
-      "knee-deep water",
-      "glowing fingertips",
-      "lake",
+      "standing",
+      "wading",
       "holding staff",
-      "water reflections"
+      "magic",
+      "raised hand",
+      "calm expression",
+      "lake",
+      "shallow water",
+      "ripples",
+      "daylight",
+      "sunlight",
+      "water reflections",
+      "three-quarter view",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "aesc_savior",
     "coverageTags": [],
-    "animaCaption": "Light gathers at her free fingertips beside the upright staff."
+    "animaCaption": "Standing knee-deep in the fairy lake with her blue hem soaking in the ripples, she steadies her staff while faint spell light gathers at her free fingertips. Bright daylight reflects off the water onto her serene face."
   }
 }

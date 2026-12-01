@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1664,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_01",
     "title": "八奈见杏菜 · 食堂大份定食的满足感",
@@ -34,14 +34,19 @@
     "promptProse": "Yanami sits alone at the nearest cafeteria table, her short blue hair and bright eyes over the tall lunch tray. She brings both palms together before eating. Two students at a separate table far behind her glance over, a short-haired boy in a dark cardigan and a girl with a dark, chin-length bob. Midday window light falls on the tray and Yanami.",
     "promptTokens": [
       "1girl",
+      "sitting",
+      "cafeteria",
+      "lunch tray",
       "large meal",
       "hands together",
-      "canteen",
-      "medium shot",
-      "hands joined",
+      "happy",
       "bright eyes",
-      "midday light",
-      "classmates"
+      "classmates in background",
+      "indoors",
+      "daylight",
+      "window light",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +59,6 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Yanami sits alone at the nearest cafeteria table, her short blue hair and bright eyes over the tall lunch tray. She brings both palms together before eating. Two students at a separate table far behind her glance over, a short-haired boy in a dark cardigan and a girl with a dark, chin-length bob. Midday window light falls on the tray and Yanami."
+    "animaCaption": "Seated at a school cafeteria table behind a towering lunch tray, she presses both palms together with starry-eyed joy before eating. Bright midday window light warms the meal as two distant classmates glance over."
   }
 }

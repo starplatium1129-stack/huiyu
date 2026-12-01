@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_lost_property",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2015,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shirai_kuroko_daily_lost_property",
     "title": "白井黑子 · 失物袋上的小蝴蝶结",
@@ -17,11 +17,11 @@
       "office",
       "desk",
       "hairclip",
-      "transparent_bag",
-      "lost_property",
-      "looking_at_viewer",
+      "transparent bag",
+      "lost property",
+      "looking at viewer",
       "attentive",
-      "window_light"
+      "window light"
     ],
     "promptProse": "Kuroko sits at the Judgment branch desk in her beige school vest and brown skirt. She places a ribbon-shaped hair clip into a clear lost-property bag and looks toward the viewer attentively. Daylight from the office window falls over the neatly arranged items.",
     "animaCaption": "The hair clip is inside the clear bag held above the desk, separate from her own hair ribbons.",

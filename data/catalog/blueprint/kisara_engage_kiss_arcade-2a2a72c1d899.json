@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_arcade",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 512,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kisara_engage_kiss_arcade",
     "title": "木更 · 游戏厅",
@@ -27,13 +27,20 @@
     ],
     "promptProse": "She presses the rhythm-game buttons with both hands, eyes fixed on the glowing note lanes and a competitive smile on her face.",
     "promptTokens": [
-      "rhythm game",
-      "arcade",
-      "screen light",
       "medium shot",
+      "eye level",
+      "three-quarter view",
+      "standing",
+      "playing arcade game",
+      "rhythm game",
       "both hands",
-      "focused",
-      "competitive smile"
+      "focused expression",
+      "competitive smile",
+      "arcade",
+      "arcade cabinets",
+      "screen glow",
+      "ambient lighting",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -41,6 +48,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands press the buttons as her eyes follow the glowing note lanes."
+    "animaCaption": "At the rhythm game cabinet, she taps the lit keys rapidly with both hands and tracks the note lanes with a competitive smile. Colorful screen glow lights her focused face inside the lively arcade."
   }
 }

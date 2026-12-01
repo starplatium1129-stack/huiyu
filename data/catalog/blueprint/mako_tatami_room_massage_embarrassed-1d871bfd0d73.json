@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mako_tatami_room_massage_embarrassed",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 1134,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "跪坐在将臣身后，左手停在他肩头，右手腕被他回伸的右手轻握，侧过脸泛红",
     "camera": "medium landscape side-view two-shot, both people from head to waist",
@@ -24,17 +24,19 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Mako",
+      "arichi masaomi",
       "kneeling",
       "shoulder massage",
-      "wrist holding",
+      "holding wrist",
       "tatami",
-      "sunset",
-      "blush",
+      "shoji",
+      "heavy blush",
+      "embarrassed",
       "looking away",
-      "warm window light",
+      "sunset",
+      "window light",
       "medium shot",
-      "arichi masaomi"
+      "side view"
     ],
     "recommendedSize": "1216x832",
     "sceneTags": [
@@ -54,6 +56,6 @@
       "Masaomi",
       "arichi masaomi"
     ],
-    "animaCaption": "At the center of the side shot, Masaomi reaches back and loosely catches Mako's right wrist beside his shoulder. He sits on the left with cropped dark hair and a slate shirt, his face turned to her. Behind him on the right, Mako kneels in a white apron, long sidelocks framing her blush as her left hand remains on his shoulder. Evening sun warms the paper doors."
+    "animaCaption": "Kneeling behind short-haired Masaomi on the tatami in her frilled apron, Mako flushes bright red and looks away as he turns and gently catches her right wrist while her left hand stays on his shoulder. Warm sunset light filters across the paper sliding doors."
   }
 }

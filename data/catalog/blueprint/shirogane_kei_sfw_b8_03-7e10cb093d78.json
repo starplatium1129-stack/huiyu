@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1413,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "放学后学生会室，她把收据按日期排开贴进账本，动作精准得像机器",
     "adult": false,
@@ -25,12 +25,21 @@
     "outfitId": "sfw_school",
     "promptProse": "Kei pastes sorted receipts into the ledger after the council room empties, sunlight crossing the papers.",
     "promptTokens": [
-      "receipts",
-      "ledger",
+      "1girl",
+      "solo",
+      "sitting at desk",
       "student council room",
+      "ledger",
+      "receipts",
+      "glue stick",
+      "focused expression",
+      "slight smile",
+      "empty classroom",
+      "afternoon",
+      "slanting sunlight",
+      "window light",
       "medium shot",
-      "pasting receipts",
-      "sunlight"
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -48,6 +57,6 @@
     ],
     "timeOfDay": "日间",
     "title": "白银圭 · 初中部学生会的决算",
-    "animaCaption": "She pastes the sorted receipts after the council room empties."
+    "animaCaption": "Alone at the student council desk after school, she neatly pastes sorted receipts into the open ledger and exhales with quiet pride over the balanced accounts. Slanting afternoon sunlight crosses the tidy paperwork."
   }
 }

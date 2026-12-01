@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_lap_pillow_gaming",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2000,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "home_checks",
@@ -23,17 +23,17 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "lap_pillow",
+      "lap pillow",
       "sleeping",
-      "holding_hands",
+      "holding hands",
       "carpet",
-      "living_room",
-      "game_controller",
-      "morning_sun",
+      "living room",
+      "game controller",
+      "morning sun",
       "sunbeam",
-      "warm_lighting",
+      "warm lighting",
       "peaceful",
-      "medium_shot"
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "She rests on the viewer's lap and holds their hand; only the lap and hand enter the frame.",

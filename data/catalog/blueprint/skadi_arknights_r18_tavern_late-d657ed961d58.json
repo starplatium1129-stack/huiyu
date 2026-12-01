@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_tavern_late",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 615,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "坐在酒馆长椅上，一手端着未动的酒杯，另一手留在裙边。",
     "adult": true,
@@ -22,22 +22,30 @@
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
-      "topless"
+      "topless",
+      "bare breasts",
+      "dress pulled down",
+      "bare shoulders",
+      "collarbone"
     ],
     "outfitId": "tavern_coat_dress",
     "promptProse": "On the tavern bench, Skadi holds an untouched glass in one hand, the other beside her skirt; amber lamps light her loose neckline and dark-red coat lining. Faint light from the distant windows remains behind the amber-lit bench.",
     "promptTokens": [
-      "black coat",
-      "black dress",
-      "bench",
-      "glass",
+      "1girl",
+      "solo",
+      "sitting",
       "tavern",
-      "lamplight",
+      "wooden bench",
+      "open black coat",
+      "red coat lining",
+      "holding wine glass",
+      "cool gaze",
+      "looking at viewer",
+      "night",
+      "amber lamplight",
+      "dim lighting",
       "cowboy shot",
-      "red lining",
-      "holding glass",
-      "hand beside skirt",
-      "amber lamps"
+      "eye level"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -50,6 +58,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "斯卡蒂 · 酒馆深夜",
-    "animaCaption": "The untouched glass stays in one hand on the tavern bench."
+    "animaCaption": "After hours on the harbor tavern bench, Skadi holds an untouched glass while her open burgundy-lined coat and lowered black dress leave her bare breasts exposed. Warm amber lamplight gleams softly in the dim corner."
   }
 }

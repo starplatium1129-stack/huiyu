@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_candy_store_engawa_ramune_nap",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2576,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ao_candy_store_engawa_ramune_nap",
     "title": "空门苍 · 粗点心店缘侧的波子汽水微醺梦",
@@ -21,16 +21,16 @@
     "promptTokens": [
       "veranda",
       "engawa",
-      "wind_chime",
-      "ramune_bottle",
-      "snack_shop",
-      "lying_on_table",
-      "hugging_pillow",
+      "wind chime",
+      "ramune bottle",
+      "snack shop",
+      "lying on table",
+      "hugging pillow",
       "yawning",
-      "sleepy_eyes",
-      "dappled_sunlight",
-      "afternoon_sun",
-      "wide_shot"
+      "sleepy eyes",
+      "dappled sunlight",
+      "afternoon sun",
+      "wide shot"
     ],
     "animaCaption": "Dappled garden sunlight warms the wooden porch as she yawns peacefully over her cushion.",
     "characterId": "sorakado_ao",

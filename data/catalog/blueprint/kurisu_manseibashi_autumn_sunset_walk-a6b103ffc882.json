@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_manseibashi_autumn_sunset_walk",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2323,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "kurisu_manseibashi_autumn_sunset_walk",
     "characterId": "makise_kurisu",
@@ -23,14 +23,14 @@
     "promptTokens": [
       "bridge",
       "railing",
-      "train_tracks",
+      "train tracks",
       "sunset",
-      "golden_hour",
-      "holding_hands",
+      "golden hour",
+      "holding hands",
       "blush",
-      "autumn_leaves",
-      "wind_blown_hair",
-      "cowboy_shot"
+      "autumn leaves",
+      "wind blown hair",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Kurisu standing on a Tokyo bridge at sunset holding hands with windblown hair.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_school_gate_steps_playful_hop_headpat",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2622,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "izumi_school_gate_steps_playful_hop_headpat",
     "title": "波岛出海 · 初中校门石阶的欢快飞跃",
@@ -19,16 +19,16 @@
     "mood": "娇憨灵动",
     "promptProse": "Izumi hops down the school gate steps with her bag clutched tight, turning with an eager, sparkling smile waiting for headpats.",
     "promptTokens": [
-      "school_gate",
-      "brick_stairs",
-      "holding_bag",
+      "school gate",
+      "brick stairs",
+      "holding bag",
       "schoolbag",
-      "jumping_pose",
-      "midair_hop",
-      "expectant_smile",
-      "sparkling_eyes",
-      "bright_sunlight",
-      "cowboy_shot"
+      "jumping pose",
+      "midair hop",
+      "expectant smile",
+      "sparkling eyes",
+      "bright sunlight",
+      "cowboy shot"
     ],
     "animaCaption": "Bright afternoon sunlight catches her floating twintails as she lands lightly on the stairs.",
     "characterId": "hashima_izumi",

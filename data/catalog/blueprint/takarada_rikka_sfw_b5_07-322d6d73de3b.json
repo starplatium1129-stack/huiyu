@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_07",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1537,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_07",
     "title": "宝多六花 · 夏祭的捞水球",
@@ -33,12 +33,20 @@
     "promptProse": "Crouching beside the basin, she holds up the caught striped balloon toward her offscreen companion, lantern reflections wavering on the water below.",
     "promptTokens": [
       "crouching",
+      "holding water balloon",
       "water balloon",
-      "festival",
+      "bright smile",
+      "looking at viewer",
+      "summer festival",
+      "water basin",
+      "paper lantern",
+      "outdoors",
+      "night",
+      "lantern light",
+      "warm lighting",
+      "water reflection",
       "cowboy shot",
-      "holding balloon",
-      "striped balloon",
-      "lantern reflections"
+      "high angle"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She raises the caught balloon toward the off-frame companion above the basin."
+    "animaCaption": "Crouching beside the festival stall basin, she holds up her newly caught striped water balloon toward you with an unusually bright smile. Warm paper lantern light shimmers across the rippling water."
   }
 }

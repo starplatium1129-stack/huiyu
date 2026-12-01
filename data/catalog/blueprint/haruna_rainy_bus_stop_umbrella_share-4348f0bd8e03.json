@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_rainy_bus_stop_umbrella_share",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1919,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "haruna_rainy_bus_stop_umbrella_share",
     "characterId": "sairenji_haruna",
@@ -53,7 +53,7 @@
       "overcast soft light"
     ],
     "promptProse": "Short purple-haired Haruna in a pale-pink blouse and white pleated skirt grips a clear umbrella with both hands at the bus stop. Beside her stands a boy with spiky rust-brown hair, a slate-blue shirt and gray pants. Two profiles fit beneath the canopy while she watches the rainwater ripple across the road.",
-    "animaCaption": "Short purple-haired Haruna in a pale-pink blouse and white pleated skirt grips a clear umbrella with both hands at the bus stop. Beside her stands a boy with spiky rust-brown hair, a slate-blue shirt and gray pants. Two profiles fit beneath the canopy while she watches the rainwater ripple across the road.",
+    "animaCaption": "Under a clear umbrella at the bus stop, purple-haired Haruna in a pink blouse and white skirt grips the handle beside a boy in a slate-blue shirt. Soft overcast light mirrors in wet puddles as she glances shyly aside.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"

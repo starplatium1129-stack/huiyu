@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_lingerie_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3235,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:36.598Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "eyjafjalla_arknights_lingerie_whisper",
     "characterId": "eyjafjalla_arknights",
@@ -37,18 +37,30 @@
       "heartwarming_gentle"
     ],
     "promptTokens": [
-      "sheep horns",
-      "pink knit cardigan",
-      "white slip",
-      "cupping ear",
+      "sitting on bed",
       "leaning forward",
+      "hand cupping ear",
+      "looking at viewer",
       "gentle smile",
-      "warm light"
+      "sheep horns",
+      "medical room",
+      "bedside lamp",
+      "soft pillows",
+      "warm bedside lamplight",
+      "soft cream lighting",
+      "three-quarter view",
+      "close-up"
     ],
     "negativeTokens": [],
     "promptProse": "Eyjafjalla sitting gently on her bedside in the Rhodes Island medical wing. She wears a cozy pale-pink fluffy wool cardigan layered over a modest white cotton slip dress, with her spiraled sheep horns resting against her soft curls. Leaning forward with one hand cupping her ear to listen with heartwarming dedication, her pink eyes convey fragile, unwavering affection.",
-    "animaCaption": "Eyjafjalla sitting gently on her bedside in the Rhodes Island medical wing. She wears a cozy pale-pink fluffy wool cardigan layered over a modest white cotton slip dress, with her spiraled sheep horns resting against her soft curls.",
-    "nsfwTokens": [],
+    "animaCaption": "Perched on the bedside in a soft pink cardigan over a lacy white cotton slip, she leans forward cupping one ear to read your lips. Warm lamplight softens her bare collarbone and tender smile.",
+    "nsfwTokens": [
+      "pastel pink knit cardigan",
+      "white cotton slip",
+      "lace neckline",
+      "bare shoulders",
+      "collarbone"
+    ],
     "nsfwProse": ""
   }
 }

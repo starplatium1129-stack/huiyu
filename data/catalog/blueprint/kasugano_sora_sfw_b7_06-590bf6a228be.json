@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1618,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_06",
     "title": "春日野穹 · 赫尔辛基的雪",
@@ -32,13 +32,20 @@
     ],
     "promptProse": "Sora looks back toward the viewer from the snow-covered plaza, her expression quietly relieved. Winter sunlight catches her white breath and the edge of her coat.",
     "promptTokens": [
-      "looking back",
-      "snow",
-      "plaza",
-      "visible breath",
       "medium shot",
+      "eye level",
+      "three-quarter view",
+      "standing",
+      "looking back",
       "relieved expression",
-      "winter sunlight"
+      "visible breath",
+      "snow",
+      "snowy plaza",
+      "european architecture",
+      "winter",
+      "winter sunlight",
+      "soft daylight",
+      "outdoors"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She looks toward the viewer across the snow-covered plaza."
+    "animaCaption": "Standing across the snow-covered Nordic plaza in her white coat and scarf, she looks back with visible white breath and quiet relief. Crisp winter sunlight catches the falling snow along her shoulders."
   }
 }

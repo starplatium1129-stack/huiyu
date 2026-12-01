@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_cafe_parfait_delight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1973,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_itsuki_cafe_parfait_delight",
     "title": "中野五月 · 甜品咖啡厅的巨型芭菲",
@@ -22,17 +22,17 @@
     "promptTokens": [
       "cafe",
       "table",
-      "giant_parfait",
+      "giant parfait",
       "strawberry",
       "dessert",
-      "hands_clasped",
+      "hands clasped",
       "praying",
-      "sparkling_eyes",
+      "sparkling eyes",
       "overjoyed",
       "blush",
       "chandelier",
-      "warm_lighting",
-      "medium_shot"
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Clasping her hands before a towering strawberry parfait, her eyes sparkle with uncontainable foodie joy.",

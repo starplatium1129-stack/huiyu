@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3529,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "aisha_greyrat_lingerie_whisper",
     "characterId": "aisha_greyrat",
@@ -37,18 +37,30 @@
       "playful_clever"
     ],
     "promptTokens": [
-      "peach silk camisole",
-      "lying on rug",
-      "feet up",
+      "lying on stomach",
+      "on rug",
       "chin on hands",
+      "feet up",
+      "barefoot",
+      "peach silk camisole",
+      "lace trim",
+      "lingerie",
       "ledger book",
-      "lamp light",
-      "teasing smile"
+      "teasing smile",
+      "looking up",
+      "bedroom",
+      "oil lamp",
+      "warm lighting",
+      "high angle",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "promptProse": "Aisha Greyrat lounging on the plush rug of her private bedroom late at night. She wears an apron-inspired warm peach silk camisole trimmed with sweet ivory ruffles. Propping her chin within her palms with feet kicked up playfully behind her beside a closed household ledger, she looks up with an affectionate, cunning younger-sister smirk beneath warm oil lantern light.",
-    "animaCaption": "Aisha Greyrat lounging on the plush rug of her private bedroom late at night. She wears an apron-inspired warm peach silk camisole trimmed with sweet ivory ruffles.",
-    "nsfwTokens": [],
+    "animaCaption": "Stretched on the bedroom rug in a lace-trimmed peach silk slip, she props her chin in both palms and kicks her bare feet playfully beside the closed ledger. Warm oil-lamp glow lights her sly smile.",
+    "nsfwTokens": [
+      "bare shoulders",
+      "bare thighs"
+    ],
     "nsfwProse": ""
   }
 }

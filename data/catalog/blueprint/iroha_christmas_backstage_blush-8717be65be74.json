@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_christmas_backstage_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 364,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "iroha_christmas_backstage_blush",
     "title": "一色彩羽 · 圣诞晚会后台的微醺红晕",
@@ -32,15 +32,15 @@
     "promptProse": "Holding the wrapped gift with both hands, Iroha offers it toward the viewer from the auditorium wings. Colored backstage lights warm her shy smile against the cold blue night outside.",
     "promptTokens": [
       "backstage",
-      "christmas_tree",
-      "gift_box",
-      "holding_present",
-      "offering_gift",
-      "shy_smile",
-      "heavy_blush",
-      "fairy_lights",
-      "warm_lighting",
-      "medium_shot"
+      "christmas tree",
+      "gift box",
+      "holding present",
+      "offering gift",
+      "shy smile",
+      "heavy blush",
+      "fairy lights",
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

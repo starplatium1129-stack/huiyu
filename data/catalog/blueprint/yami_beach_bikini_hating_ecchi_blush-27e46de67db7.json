@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_beach_bikini_hating_ecchi_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1226,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "双手护在比基尼胸前，金发化作巨拳微颤，满面通红娇羞咬牙怒斥，水花四溅",
     "camera": "medium landscape side-view two-shot, Yami standing and Rito down in the shallows",
@@ -24,17 +24,20 @@
     "promptTokens": [
       "1girl",
       "1boy",
+      "yuuki rito",
+      "standing",
       "crossed arms",
-      "blush",
+      "heavy blush",
+      "angry",
       "prehensile hair",
       "giant fist",
-      "fallen boy",
-      "surf",
+      "beach",
+      "shallow water",
+      "splash",
       "sunlight",
-      "heavy blush",
       "water reflection",
       "medium shot",
-      "yuuki rito"
+      "from side"
     ],
     "recommendedSize": "1216x832",
     "sceneTags": [
@@ -55,6 +58,6 @@
       "Rito",
       "yuuki rito"
     ],
-    "animaCaption": "Yami stands on the left in a black string bikini with her forearms crossed across her chest. Her golden hair curls up behind her into one large fist, separate from her two real arms. Lower on the right, short brown-haired Rito in navy board shorts has slipped and landed sitting in the shallow surf. He braces one hand against the wet sand and looks up at her angry blush."
+    "animaCaption": "Crossing both arms over her black string bikini with a furious blush, she shapes a golden hair-fist behind her as Rito sprawls in the shallow surf. Bright noon sunlight flashes across the splashing waves and white sand."
   }
 }

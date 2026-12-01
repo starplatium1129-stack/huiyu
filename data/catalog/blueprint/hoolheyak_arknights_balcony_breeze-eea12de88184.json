@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_balcony_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2904,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "hoolheyak_arknights_balcony_breeze",
     "characterId": "hoolheyak_arknights",
@@ -28,22 +28,23 @@
       "medium close-up"
     ],
     "promptProse": "Leaning against an ornate marble balustrade on an elevated terrace under the star-filled Columbia night sky, Ho'olheyak catches her dark silk shawl as evening breezes ruffle her grey hair and feathers. She glances over her bare shoulder with a captivating smirk, while warm terrace sconces and glittering city tower lights spread across the vast skyline below.",
-    "animaCaption": "By the marble terrace balustrade in the evening breeze, she catches her fluttering silk shawl with one hand and glances over her shoulder with a captivating smirk. Warm sconce light meets glittering neon skyline bokeh below.",
+    "animaCaption": "By the marble terrace balustrade in the night breeze, she catches her fluttering silk shawl and glances over her shoulder with a captivating smirk. Warm sconce light meets glittering city skyline bokeh below.",
     "promptTokens": [
       "standing",
       "marble balustrade",
       "terrace",
       "night",
-      "holding shawl",
+      "holding silk shawl",
       "looking over shoulder",
-      "smirk",
+      "looking at viewer",
+      "captivating smirk",
       "starry sky",
       "city lights",
       "bokeh",
-      "warm lighting",
-      "neon lights",
-      "reflections",
-      "medium close-up"
+      "warm sconce lighting",
+      "over-the-shoulder",
+      "three-quarter view",
+      "eye level"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

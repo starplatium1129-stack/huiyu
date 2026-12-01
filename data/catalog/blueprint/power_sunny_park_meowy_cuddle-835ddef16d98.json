@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "power_sunny_park_meowy_cuddle",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1994,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "power_sunny_park_meowy_cuddle",
     "characterId": "power",
@@ -23,16 +23,16 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "long_hair",
+      "long hair",
       "horns",
-      "red_horns",
-      "lying_down",
+      "red horns",
+      "lying down",
       "grass",
-      "holding_cat",
+      "holding cat",
       "cat",
       "sunlight",
       "peaceful",
-      "wide_shot"
+      "wide shot"
     ],
     "animaCaption": "Power napping peacefully on a grassy lawn while cuddling her cat.",
     "isNsfw": false,

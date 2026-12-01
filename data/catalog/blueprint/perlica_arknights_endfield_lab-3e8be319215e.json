@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_endfield_lab",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 712,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "站在全息投影前核对数据",
     "camera": "medium shot",
@@ -22,13 +22,19 @@
     "outfitId": "standard",
     "promptProse": "One hand touches the communicator by her ear as she turns from the glowing energy-network projection toward the offscreen Administrator. Cool laboratory light surrounds the glowing hologram.",
     "promptTokens": [
-      "communication device",
-      "hologram",
+      "standing",
       "laboratory",
-      "day",
-      "hand on communicator",
+      "hologram",
+      "holographic interface",
+      "hand to ear",
+      "headset",
       "turning",
-      "cool light"
+      "looking at viewer",
+      "indoors",
+      "cool lighting",
+      "ambient lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,6 +48,6 @@
     "title": "佩丽卡 · 终末地实验室",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand stays beside the communicator as she turns toward the Administrator."
+    "animaCaption": "Touching the slim communicator beside her ear, she turns from a sweeping holographic energy map to meet the Administrator's gaze with composed authority. Cool laboratory lighting highlights the luminous projection."
   }
 }

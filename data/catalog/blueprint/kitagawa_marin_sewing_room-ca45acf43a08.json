@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_sewing_room",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 494,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "action": "身着高中辣妹制服（解开两颗扣子），双手微张配合量身，脸颊泛红，眼神中满是期待与娇羞",
     "camera": "medium shot, angled three-quarter perspective in the sunlit doll workshop",
@@ -24,7 +24,6 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "Marin",
       "Gojo",
       "measuring tape",
       "arms out",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_canopy_bed_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 768,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_canopy_bed_blush",
     "characterId": "zhuang_fangyi_arknights",
@@ -28,23 +28,22 @@
       "blush"
     ],
     "promptTokens": [
-      "nude",
       "lying on back",
-      "spread legs",
-      "bent knees",
-      "blush",
-      "teary eyes",
-      "satin sheets",
-      "canopy bed",
-      "warm lighting",
-      "lying",
       "grabbing sheets",
       "both hands",
       "knees up",
       "looking up",
-      "tears",
+      "teary eyes",
+      "heavy blush",
+      "satin sheets",
+      "canopy bed",
+      "indoors",
+      "night",
       "moonlight",
-      "wall lamp"
+      "wall lamp",
+      "warm lighting",
+      "from above",
+      "medium shot"
     ],
     "promptProse": "Zhuang Fangyi lies on the satin sheets with both hands gripping their folds, knees drawn up and thighs slightly apart. She looks upward through tears beneath the canopy’s soft moonlight and warm wall lamp.",
     "negativeTokens": [],
@@ -55,10 +54,14 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "adultArtistHint": "@rella",
     "nsfwTokens": [
+      "nude",
+      "completely nude",
+      "bare breasts",
       "nipples",
+      "spread legs",
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Both hands grip the satin folds beneath the canopy."
+    "animaCaption": "Viewed from above on the canopy bed, she lies completely nude on her back with knees bent and legs spread wide as both hands clutch the satin sheets. Hazy moonlight and warm wall lamplight soften her flushed, tearful gaze."
   }
 }

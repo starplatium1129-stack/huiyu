@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1411,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "清晨五点半的住宅区，她骑着自行车穿梭在还亮着路灯的街道，车筐里整齐码着卷好的报纸",
     "adult": false,
@@ -26,13 +26,20 @@
     "outfitId": "sfw_delivery",
     "promptProse": "Kei pedals down the residential street with newspapers in the front basket, her breath visible beneath the remaining streetlights.",
     "promptTokens": [
-      "bicycle",
+      "1girl",
+      "solo",
+      "riding bicycle",
+      "bicycle basket",
       "newspapers",
-      "dawn",
-      "medium shot",
-      "cycling",
+      "residential street",
       "visible breath",
-      "streetlights"
+      "determined expression",
+      "dawn",
+      "cool dawn light",
+      "streetlights",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -51,6 +58,6 @@
     ],
     "timeOfDay": "清晨",
     "title": "白银圭 · 清晨的报纸配送路线",
-    "animaCaption": "The newspapers ride in the front basket beneath the remaining streetlights."
+    "animaCaption": "Pedaling down the quiet residential street with neatly rolled newspapers filling her front basket, she exhales a thin plume of breath in the chilly air. Fading streetlights and pale dawn light guide her morning route."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1695,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "vivy_sfw_b9_01",
     "title": "Vivy · 无人小舞台的每日首唱",
@@ -32,13 +32,20 @@
     ],
     "promptProse": "Vivy stands at her mark and sings toward the empty amusement-park seats. Morning light reaches the small stage and her dress edge.",
     "promptTokens": [
+      "standing",
       "singing",
+      "gentle smile",
       "stage",
       "empty seats",
+      "amusement park",
+      "outdoors",
+      "morning",
+      "morning light",
+      "soft sunlight",
+      "warm lighting",
       "medium shot",
-      "standing",
-      "gentle smile",
-      "morning light"
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +57,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She stands at her mark and sings toward the empty amusement-park seats."
+    "animaCaption": "Standing upright at her mark on the small park stage, she sings serenely toward rows of empty morning seats with a gentle smile. Clear early sunlight washes across the quiet planks and catches the trim of her dress."
   }
 }

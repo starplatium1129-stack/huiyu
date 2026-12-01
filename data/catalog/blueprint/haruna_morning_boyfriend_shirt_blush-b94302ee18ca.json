@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_morning_boyfriend_shirt_blush",
-  "revision": 4,
+  "revision": 6,
   "sortOrder": 1770,
   "createdAt": "2026-10-21T13:40:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "haruna_morning_boyfriend_shirt_blush",
     "title": "西连寺春菜 · 晨光窗边的白衬衫与羞涩回眸",
@@ -36,31 +36,26 @@
     ],
     "description": "清晨微风轻拂窗纱，百叶窗的金色晨光在地板上映出一道道暖影。春菜套着略显宽松的白衬衫，两只长袖垂在手边，侧身站在窗前。察觉到视线，她双手护在身前轻拢衣襟，回头望来，整张清秀面庞泛起动人的羞涩红晕。",
     "promptTokens": [
-      "bedroom",
-      "window",
-      "blinds",
       "standing",
-      "side_view",
-      "from_behind",
-      "short_hair",
-      "two_hair_clips",
-      "heavy_blush",
-      "shy_smile",
-      "looking_at_viewer",
-      "morning_light",
-      "sunbeam",
-      "soft_shadows",
-      "holding shirt",
+      "bedroom",
+      "window blinds",
+      "sheer curtains",
+      "holding oversized shirt",
       "both hands",
       "looking back",
-      "wind",
-      "curtains",
-      "backlighting"
+      "looking at viewer",
+      "heavy blush",
+      "shy smile",
+      "morning light",
+      "sunbeams",
+      "backlighting",
+      "three-quarter view",
+      "eye level"
     ],
     "promptProse": "Standing in profile beside the sunlit bedroom window with sheer white curtains stirring in the morning breeze, Haruna clutches the draped white shirt close to her chest with both hands. Warm diagonal sunbeams rim her shoulder and hair as she turns to glance back at the viewer with an endearing, flushed blush.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands hold the draped shirt against her chest."
+    "animaCaption": "Beside the sunlit bedroom window with sheer curtains stirring, Haruna clutches the loose white shirt to her chest and glances back with a deep blush. Diagonal morning sunbeams through the blinds rim her hair."
   }
 }

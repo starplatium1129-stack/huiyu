@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mahiru_shopping_blush_sidewalk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1473,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "mahiru_shopping_blush_sidewalk",
     "title": "椎名真昼 · 商业街并肩同行的微热红晕",
@@ -33,7 +33,7 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "shiina_mahiru",
+      "shiina mahiru",
       "holding clothes",
       "blush",
       "winter",

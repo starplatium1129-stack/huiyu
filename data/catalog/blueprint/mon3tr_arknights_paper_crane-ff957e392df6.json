@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_paper_crane",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3073,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "mon3tr_arknights_paper_crane",
     "characterId": "mon3tr_arknights",
@@ -27,16 +27,23 @@
       "medium close-up"
     ],
     "promptProse": "Sitting at a low metal worktable in a brightly lit recreation room, Mon3tr carefully folds a small origami paper crane, following step-by-step printed diagrams. Colored paper squares, discarded fold attempts, and warm overhead fluorescent light illuminate her focused expression and cat ears.",
-    "animaCaption": "Seated at a brightly lit recreation room table beside step-by-step diagrams and colored paper squares, she carefully folds a small origami paper crane. Clear overhead light catches her focused expression and neat creases.",
+    "animaCaption": "Seated at the recreation room table amid colored origami squares and folding diagrams, she creases a small paper crane with careful fingers. Clear afternoon light from the side highlights her focused gaze and neat folds.",
     "promptTokens": [
       "sitting",
-      "recreation room table",
-      "folding origami paper crane",
-      "colored paper squares",
-      "step-by-step diagrams",
-      "bright overhead light",
+      "origami",
+      "paper crane",
+      "folding paper",
+      "paper",
+      "table",
+      "indoors",
+      "focused",
       "cat ears",
-      "medium close-up"
+      "afternoon",
+      "window light",
+      "soft lighting",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",

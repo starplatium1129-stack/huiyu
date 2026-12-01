@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_intimate_bedroom_leash",
-  "revision": 8,
+  "revision": 10,
   "sortOrder": 2099,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "amau_ako_intimate_bedroom_leash",
     "characterId": "amau_ako",
@@ -21,25 +21,35 @@
     "mood": "柔媚与神圣",
     "promptProse": "Kneeling on a luxurious soft bed in sheer black lace camisole, Amau Ako tilts her head affectionately into the viewer's palm, looking up with profound, flushed devotion.",
     "promptTokens": [
-      "camisole",
-      "black_camisole",
-      "bare_shoulders",
-      "collarbone",
-      "on_bed",
       "kneeling",
+      "on bed",
+      "bedroom",
+      "black silk camisole",
+      "lace trim",
+      "lingerie",
+      "black silk shorts",
+      "bare shoulders",
+      "collarbone",
+      "leaning into hand",
+      "looking up",
       "blush",
-      "sensual",
+      "watery eyes",
+      "bedside lamp",
+      "warm lighting",
       "night",
-      "medium_shot",
-      "bedside_lamp",
-      "warm_lighting"
+      "medium shot",
+      "high angle"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ako resting sweetly on the bed in a black camisole.",
+    "animaCaption": "On the soft bedroom mattress in a sheer black lace camisole and silk shorts, she kneels and leans her flushed cheek into the viewer's palm. Warm bedside lamplight gleams in her watery, devoted gaze.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
-    "adult": true
+    "adult": true,
+    "nsfwTokens": [
+      "cleavage",
+      "bare thighs"
+    ]
   }
 }

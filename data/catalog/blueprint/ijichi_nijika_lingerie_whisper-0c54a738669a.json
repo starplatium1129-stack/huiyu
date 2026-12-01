@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3406,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "ijichi_nijika_lingerie_whisper",
     "characterId": "ijichi_nijika",
@@ -37,19 +37,25 @@
       "shimokitazawa_angel"
     ],
     "promptTokens": [
+      "medium shot",
+      "eye level",
       "yellow sleeveless hoodie",
+      "grey shorts",
+      "bare legs",
+      "sitting",
       "drum stool",
-      "boba tea",
-      "triangle ahoge",
-      "blonde side ponytail",
+      "holding boba tea",
+      "drinking straw",
       "bright smile",
+      "looking at viewer",
+      "drum set",
       "rehearsal room",
       "spotlight",
       "warm lighting"
     ],
     "negativeTokens": [],
     "promptProse": "Nijika Ijichi radiating pure warmth behind her drum kit in the STARRY rehearsal studio late at night. She sports a sporty sunny-yellow sleeveless cotton lounge hoodie over grey shorts, with her iconic Dorito-shaped ahoge bouncing atop her blonde side ponytail. Sipping boba milk tea with an infectious, sunny grin, she embodies the tireless, uplifting heart of the band. Warm amber and orange practice spotlights in the rehearsal room illuminate the drum kit, wrapping her bright sleeveless hoodie in an energetic golden haze.",
-    "animaCaption": "Nijika Ijichi radiating pure warmth behind her drum kit in the STARRY rehearsal studio late at night. She sports a sporty sunny-yellow sleeveless cotton lounge hoodie over grey shorts, with her iconic Dorito-shaped ahoge bouncing atop her blonde side ponytail. Warm amber and orange practice spotlights in the rehearsal room illuminate the drum kit, wrapping her bright sleeveless hoodie in an energetic golden haze.",
+    "animaCaption": "Sitting backward on her drum stool in a yellow sleeveless hoodie and grey shorts, she holds up a cup of boba milk tea with a radiant smile. Warm amber practice spotlights brighten the rehearsal studio.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

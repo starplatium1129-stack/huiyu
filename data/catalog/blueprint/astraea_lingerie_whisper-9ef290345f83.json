@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3459,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "astraea_lingerie_whisper",
     "characterId": "astraea",
@@ -37,20 +37,31 @@
       "clumsy_angel"
     ],
     "promptTokens": [
+      "lying on stomach",
+      "under blanket",
+      "futon",
+      "white silk slip",
+      "feather trim",
+      "lingerie",
+      "bare shoulders",
       "angel wings",
-      "white feather slip",
-      "caught eating snacks",
-      "futon blanket",
+      "eating snack",
+      "dorayaki",
+      "snack bag",
       "teary eyes",
-      "funny cute",
+      "flustered",
       "flashlight",
       "dim lighting",
-      "glow"
+      "midnight",
+      "medium shot",
+      "high angle"
     ],
     "negativeTokens": [],
     "promptProse": "Astraea caught red-handed hoarding midnight snacks beneath her fluffy futon covers. Wearing a pure white sheer slip chemise accented with soft feather trim, her golden photon wings flutter frantically as she is caught with half a dorayaki in her mouth and a bag of crisps in her arms, tears of panic welling in her large golden eyes. A narrow beam of flashlight illumination from the lifted blanket corner mingles with a faint golden glow from her feathers, creating playful high-contrast shadows.",
-    "animaCaption": "Astraea caught red-handed hoarding midnight snacks beneath her fluffy futon covers. Wearing a pure white sheer slip chemise accented with soft feather trim, her golden photon wings flutter frantically as she is caught with half a dorayaki in her mouth and a bag of crisps in her arms, tears of panic welling in her large golden eyes. A narrow beam of flashlight illumination from the lifted blanket corner mingles with a faint golden glow from her feathers, creating playful high-contrast shadows.",
-    "nsfwTokens": [],
+    "animaCaption": "Caught under the lifted futon in a sheer feather-trimmed white slip, she clutches a chip bag with half a dorayaki in her mouth as her wings flutter in panic. A narrow flashlight beam hits her teary eyes.",
+    "nsfwTokens": [
+      "cleavage"
+    ],
     "nsfwProse": ""
   }
 }

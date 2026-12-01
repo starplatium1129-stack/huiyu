@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_bikini_beach_parasol_sunscreen",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2716,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "atago_azur_bikini_beach_parasol_sunscreen",
     "characterId": "atago_azur",
@@ -23,11 +23,11 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "dog_ears",
-      "golden_eyes",
+      "dog ears",
+      "golden eyes",
       "bikini",
-      "white_bikini",
-      "bare_shoulders",
+      "white bikini",
+      "bare shoulders",
       "collarbone",
       "cleavage",
       "sunscreen",
@@ -36,9 +36,9 @@
       "ocean",
       "sunlight",
       "reclining",
-      "playful_smile",
-      "looking_at_viewer",
-      "cowboy_shot"
+      "playful smile",
+      "looking at viewer",
+      "cowboy shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Atago under a beach parasol in a white bikini holding sunscreen, smiling warmly.",

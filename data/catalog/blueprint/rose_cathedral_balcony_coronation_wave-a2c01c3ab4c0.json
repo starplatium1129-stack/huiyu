@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_cathedral_balcony_coronation_wave",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2522,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "rose_cathedral_balcony_coronation_wave",
     "characterId": "rose_oriana",
@@ -26,10 +26,10 @@
       "doves",
       "banners",
       "cityscape",
-      "hand_on_chest",
+      "hand on chest",
       "regal",
-      "morning_sun",
-      "wide_shot",
+      "morning sun",
+      "wide shot",
       "sunlight"
     ],
     "negativeTokens": [],

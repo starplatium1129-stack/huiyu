@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vladilena_milize_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3310,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:37.327Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "vladilena_milize_swimsuit_allure",
     "characterId": "vladilena_milize",
@@ -37,17 +37,29 @@
       "steadfast_trust"
     ],
     "promptTokens": [
-      "white and navy bikini",
-      "silver hair blowing in wind",
-      "violet eyes",
-      "harbor railing",
-      "blushing",
-      "morning light"
+      "standing",
+      "hand on railing",
+      "windblown hair",
+      "blush",
+      "gentle smile",
+      "looking at viewer",
+      "ocean",
+      "blue sky",
+      "outdoors",
+      "morning",
+      "morning light",
+      "close-up",
+      "low angle"
     ],
     "negativeTokens": [],
     "promptProse": "Vladilena Milizé standing gallantly beside a whitewashed harbor railing beneath a vibrant blue morning sky. She wears a crisp military-inspired halter bikini in immaculate white and Prussian navy with silver emblem accents and a pleated side skirt. Her breathtaking silver hair billows in the offshore gale while her vivid violet eyes turn toward the viewer with an earnest, heartfelt blush.",
-    "animaCaption": "Vladilena Milizé standing gallantly beside a whitewashed harbor railing beneath a vibrant blue morning sky. She wears a crisp military-inspired halter bikini in immaculate white and Prussian navy with silver emblem accents and a pleated side skirt.",
-    "nsfwTokens": [],
+    "animaCaption": "Hand resting on the harbor railing in a white-and-navy halter bikini, she turns toward you with a shy blush as sea wind lifts her silver hair. Crisp morning sunlight gleams against the blue sky.",
+    "nsfwTokens": [
+      "halter bikini",
+      "white bikini",
+      "bare shoulders",
+      "collarbone"
+    ],
     "nsfwProse": ""
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_bedroom_nightgown_tail_touch_giggle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1238,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "侧卧床上被触碰尾巴尖端，满面通红蜷缩娇笑，薄纱睡裙半透雪肌，身姿曼妙",
     "camera": "medium shot, bedside intimate framing, sensitive blush focus",
@@ -24,12 +24,19 @@
     "outfitId": "pajamas_negligee",
     "promptProse": "Lala curls on the sheets with a startled laugh as her off-frame companion accidentally brushes her tail beside the bed. Cool moonlight and the small bedside lamp meet across the folds of the bedding.",
     "promptTokens": [
+      "lying on side",
       "curled up",
       "bed",
+      "duvet",
+      "bedroom",
+      "demon tail",
+      "heart-shaped tail",
+      "heavy blush",
+      "giggling",
+      "startled",
       "moonlight",
-      "blush",
-      "laughing",
       "warm lighting",
+      "night",
       "medium shot"
     ],
     "recommendedSize": "1152x1536",
@@ -48,6 +55,6 @@
     "title": "菈菈 · 闺房薄纱睡裙的尾巴敏感小调",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her off-frame companion accidentally brushes the tail beside the bed."
+    "animaCaption": "Curled on her side amid the white duvet in a sheer pink silk negligee, Lala hunches her shoulders and bursts into a flustered giggle as an off-frame hand brushes her sensitive tail tip. Cool moonlight meets the warm bedside lamp across the sheets."
   }
 }

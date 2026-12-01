@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_laundromat",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 142,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "artoria_laundromat",
     "title": "阿尔托莉雅 · 午后洗衣房的整齐衣角",
@@ -48,7 +48,7 @@
       "both hands",
       "looking down",
       "washing machine",
-      "daylight",
+      "window light",
       "from side",
       "slightly high angle",
       "three-quarter view",

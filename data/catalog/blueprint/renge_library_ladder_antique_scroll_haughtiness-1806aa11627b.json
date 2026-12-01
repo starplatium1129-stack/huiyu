@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_library_ladder_antique_scroll_haughtiness",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2359,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "renge_library_ladder_antique_scroll_haughtiness",
     "characterId": "renge_mangekyou",
@@ -22,17 +22,17 @@
     "promptProse": "Standing on a library ladder in purple hakama, Renge looks down with cool aristocratic charm while holding a dusty antique scroll.",
     "promptTokens": [
       "library",
-      "wooden_ladder",
-      "antique_books",
+      "wooden ladder",
+      "antique books",
       "scrolls",
-      "looking_down",
+      "looking down",
       "hakama",
       "elegant",
-      "dusty_light",
-      "cowboy_shot",
-      "window_light",
-      "ambient_light",
-      "wooden_bookshelves"
+      "dusty light",
+      "cowboy shot",
+      "window light",
+      "ambient light",
+      "wooden bookshelves"
     ],
     "negativeTokens": [],
     "animaCaption": "Renge perched on a rolling library ladder in Taisho hakama, examining ancient scrolls. Light from the lattice windows reveals her face, scroll and cedar shelves.",

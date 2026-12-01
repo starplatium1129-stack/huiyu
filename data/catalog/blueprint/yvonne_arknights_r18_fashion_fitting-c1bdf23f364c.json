@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_fashion_fitting",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 744,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "试衣间镜前半褪上衣回眸坏笑",
     "adult": true,
@@ -23,24 +23,31 @@
       "clear reflection"
     ],
     "nsfwProse": "",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "topless",
+      "bare breasts",
+      "nipples",
+      "clothes lift",
+      "undressing"
+    ],
     "outfitId": "fashion_casual",
     "promptProse": "Yvonne reaches behind to free the zipper while pressing her other hand to her inner thigh beside an opaque mirror, her tail curled clear of her legs.",
     "promptTokens": [
-      "silver belt",
-      "adult",
-      "lowered black top",
-      "topless",
-      "grey asymmetric skirt",
+      "standing",
+      "fitting room",
+      "mirror",
+      "grey skirt",
+      "belt",
+      "sunglasses on head",
       "hand behind back",
       "hand on thigh",
-      "sunglasses on head",
-      "fitting room",
-      "vanity lights",
+      "smirk",
+      "looking at viewer",
+      "indoors",
+      "bright lighting",
+      "warm lighting",
       "cowboy shot",
-      "pulling zipper",
-      "tail beside legs",
-      "opaque mirror"
+      "from side"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -57,6 +64,6 @@
     ],
     "timeOfDay": "白天",
     "title": "伊冯 · 时尚试衣间全身镜心跳",
-    "animaCaption": "One hand reaches for the zipper while the other rests on her thigh, her tail clear of her legs beside the opaque mirror."
+    "animaCaption": "In profile before the VIP fitting-room mirror, she pulls her black top down completely off her bare breasts with one hand at the zipper and the other on her thigh. Bright mirror vanity lighting catches her teasing smirk."
   }
 }

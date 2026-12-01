@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3327,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-06T04:52:37.210Z",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "takarada_rikka_swimsuit_allure",
     "characterId": "takarada_rikka",
@@ -37,18 +37,30 @@
       "relatable_romance"
     ],
     "promptTokens": [
-      "oversized cardigan off shoulder",
-      "black bikini",
-      "sitting on stairs",
+      "sitting",
       "seawall",
+      "stairs",
+      "oversized cardigan",
+      "holding can",
       "soda can",
+      "looking at viewer",
+      "windblown hair",
+      "ocean",
+      "outdoors",
       "dusk",
-      "realistic youth"
+      "warm lighting",
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "promptProse": "Rikka Takarada sitting casually on the steps of a concrete seawall overlooking an evening ocean. Over a minimalist sporty black bikini, she wears a loose, slouchy cream-colored knit cardigan slipping off one shoulder. Resting her cheek toward the breeze while holding a chilled aluminum soda can, her expressive blue eyes meet the viewer's with an effortless blend of relaxed warmth and modern teenage realism.",
-    "animaCaption": "Rikka Takarada sitting casually on the steps of a concrete seawall overlooking an evening ocean. Over a minimalist sporty black bikini, she wears a loose, slouchy cream-colored knit cardigan slipping off one shoulder.",
-    "nsfwTokens": [],
+    "animaCaption": "On the concrete seawall steps at dusk, her loose cream cardigan slips off one bare shoulder over a black bikini as she bends her bare legs. Holding a cold soda can, she turns a soft, curious gaze toward you.",
+    "nsfwTokens": [
+      "black bikini",
+      "off shoulder",
+      "bare shoulders",
+      "thighs"
+    ],
     "nsfwProse": ""
   }
 }

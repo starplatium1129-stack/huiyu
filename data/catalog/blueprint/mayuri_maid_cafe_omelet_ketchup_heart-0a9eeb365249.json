@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_maid_cafe_omelet_ketchup_heart",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2329,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "mayuri_maid_cafe_omelet_ketchup_heart",
     "characterId": "shiina_mayuri",
@@ -22,16 +22,16 @@
     "promptProse": "Leaning forward in her brown maid dress at a cafe table, Mayuri presents an omelet plate with joyful eyes and hands clasped together in delight.",
     "promptTokens": [
       "cafe",
-      "maid_uniform",
-      "frilled_apron",
-      "holding_tray",
+      "maid uniform",
+      "frilled apron",
+      "holding tray",
       "omelet",
-      "joyful_smile",
-      "leaning_forward",
-      "cowboy_shot",
+      "joyful smile",
+      "leaning forward",
+      "cowboy shot",
       "chandelier",
-      "warm_lighting",
-      "soft_lighting"
+      "warm lighting",
+      "soft lighting"
     ],
     "negativeTokens": [],
     "animaCaption": "Mayuri Shiina serving decorated food in her Victorian maid uniform with radiant joy.",

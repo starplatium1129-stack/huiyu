@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_shidou_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3462,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "irina_shidou_lingerie_whisper",
     "characterId": "irina_shidou",
@@ -37,16 +37,26 @@
       "holy_sword_maiden"
     ],
     "promptTokens": [
-      "white holy camisole",
-      "holding glowing crucifix",
+      "medium shot",
+      "eye level",
+      "white silk camisole",
+      "gold embroidery",
+      "white panties",
+      "bare shoulders",
+      "barefoot",
       "kneeling",
-      "twintails",
-      "blushing",
-      "sweet"
+      "bedroom rug",
+      "holding cross pendant",
+      "hands on chest",
+      "blush",
+      "looking at viewer",
+      "bedside lamp",
+      "soft warm lighting",
+      "night"
     ],
     "negativeTokens": [],
     "promptProse": "Irina Shidou finishing her nightly devotions in her room at the Hyoudou residence. Adorned in a pure white silk camisole embroidered with golden angelic crests and matching briefs, she kneels upon a bedroom rug. Clasping a luminous crucifix pendant over her beating heart as her twin tails sway, she turns with an adorable, blushing expression of devout and romantic innocence.",
-    "animaCaption": "Irina Shidou finishing her nightly devotions in her room at the Hyoudou residence. Adorned in a pure white silk camisole embroidered with golden angelic crests and matching briefs, she kneels upon a bedroom rug.",
+    "animaCaption": "Kneeling on the rug in a gold-embroidered white silk camisole and matching briefs, she presses her cross pendant to her chest with a shy blush. Warm bedside lamplight softens the quiet midnight room.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_intimate_bed_pajamas",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1966,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "nakano_yotsuba_intimate_bed_pajamas",
     "title": "中野四叶 · 毛毯裹紧的雨夜依偎",
@@ -23,14 +23,14 @@
       "tatami",
       "futon",
       "blanket",
-      "wrapped_in_blanket",
-      "curled_up",
-      "pulling_sleeve",
+      "wrapped in blanket",
+      "curled up",
+      "pulling sleeve",
       "blushing",
       "flustered",
       "lamp",
-      "warm_lighting",
-      "medium_shot"
+      "warm lighting",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "Curled tightly in a soft blanket during the rainstorm, she shyly tugs the viewer's sleeve for comfort.",

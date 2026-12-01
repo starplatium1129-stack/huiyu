@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_fitz_unbuttoned_desk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 468,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "半解白色执事衬衫坐在书桌沿，墨镜滑落鼻梁",
     "adult": true,
@@ -22,23 +22,28 @@
     "mood": "柔媚诱人",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "open shirt",
+      "bare breasts",
+      "blush",
+      "parted lips"
+    ],
     "outfitId": "silent_fitz_uniform",
     "promptProse": "Sylphiette sits on the heavy desk’s edge, white shirt partly unbuttoned and sunglasses low on her nose, looking toward the viewer in lamplight.",
     "promptTokens": [
-      "adult",
-      "white formal shirt",
-      "white trousers",
-      "sunglasses",
       "sitting",
       "desk",
-      "topless",
-      "medium shot",
-      "sitting on desk",
-      "unbuttoned shirt",
-      "lowered sunglasses",
+      "white shirt",
+      "white shorts",
+      "sunglasses",
       "looking at viewer",
-      "lamplight"
+      "study room",
+      "indoors",
+      "night",
+      "desk lamp",
+      "warm lighting",
+      "medium shot",
+      "from side"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -54,6 +59,6 @@
     ],
     "timeOfDay": "night",
     "title": "希露菲叶特 · 书房课桌·半解执事衬衫与私密暴露",
-    "animaCaption": "Her sunglasses rest low on her nose above the partly unbuttoned shirt."
+    "animaCaption": "Perched on the study desk under a warm lamp, she lets her unbuttoned white shirt fall open to bare her breasts as her sunglasses slip down her nose. Flushed and breathless, she looks up at you through parted lips."
   }
 }

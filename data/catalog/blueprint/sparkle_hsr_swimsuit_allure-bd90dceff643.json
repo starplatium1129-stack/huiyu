@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3301,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "sparkle_hsr_swimsuit_allure",
     "characterId": "sparkle_hsr",
@@ -37,17 +37,26 @@
       "floating"
     ],
     "promptTokens": [
-      "ruffled crimson bikini",
+      "1girl",
+      "solo",
+      "crimson ruffled bikini",
+      "thigh garters",
+      "barefoot",
+      "cross-legged",
       "inflatable flamingo",
-      "kitsune mask",
+      "fox mask",
+      "holding drink",
+      "wink",
       "tongue out",
-      "neon pool",
-      "twintails",
-      "mischief"
+      "swimming pool",
+      "night",
+      "colorful lighting",
+      "medium shot",
+      "low angle"
     ],
     "negativeTokens": [],
     "promptProse": "Sparkle sitting cross-legged playfully atop an oversized pink inflatable flamingo in a luminescent rooftop pool. She wears an eccentric theatrical crimson and black ruffled bikini decorated with miniature golden bells and cheeky garters. Peeking from behind her stylized kitsune mask, she winks and playfully sticks out her tongue amidst neon reflections dancing across the pool water.",
-    "animaCaption": "Sparkle sitting cross-legged playfully atop an oversized pink inflatable flamingo in a luminescent rooftop pool. She wears an eccentric theatrical crimson and black ruffled bikini decorated with miniature golden bells and cheeky garters.",
+    "animaCaption": "Perched cross-legged on a pink flamingo float in her ruffled crimson bikini and garters, she peeks past her fox mask with a cheeky wink and tongue out. Pink-violet pool lights ripple across the night water.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

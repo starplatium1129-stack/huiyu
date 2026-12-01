@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2584,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
     "title": "神尾观铃 · 蝉鸣缘侧的千头恐龙与嘎嗷",
@@ -21,16 +21,16 @@
     "promptTokens": [
       "engawa",
       "veranda",
-      "wind_chime",
-      "dinosaur_plush",
-      "holding_plushie",
-      "sitting_on_porch",
-      "paw_pose",
-      "cute_yawn",
+      "wind chime",
+      "dinosaur plush",
+      "holding plushie",
+      "sitting on porch",
+      "paw pose",
+      "cute yawn",
       "shorts",
-      "dappled_sunlight",
-      "afternoon_sun",
-      "wide_shot"
+      "dappled sunlight",
+      "afternoon sun",
+      "wide shot"
     ],
     "animaCaption": "Gentle summer breeze stirs the porch windchime as she hugs her plushie with a happy grin.",
     "characterId": "kamio_misuzu",

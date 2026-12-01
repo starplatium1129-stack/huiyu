@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiroha_island_seawall_summer_horizon_solitude",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2571,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "shiroha_island_seawall_summer_horizon_solitude",
     "title": "鸣濑白羽 · 鸟白岛防波堤的碧海孤影",
@@ -24,12 +24,12 @@
       "ocean",
       "horizon",
       "waves",
-      "straw_hat",
-      "holding_hat",
+      "straw hat",
+      "holding hat",
       "fluttering",
       "sunlight",
-      "water_glare",
-      "wide_shot"
+      "water glare",
+      "wide shot"
     ],
     "animaCaption": "Sparkling sea glare and ocean wind whip her white sundress along the edge of the seawall.",
     "characterId": "naruse_shiroha",

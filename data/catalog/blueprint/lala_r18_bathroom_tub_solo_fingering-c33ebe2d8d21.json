@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_bathroom_tub_solo_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1244,
   "createdAt": null,
-  "updatedAt": "2026-11-08T18:01:27.986195900+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "倚在浴缸里，一手扶缸沿，一膝抬起，另一手留在身下",
     "adult": true,
@@ -23,24 +23,30 @@
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [],
+    "nsfwTokens": [
+      "see-through",
+      "bare breasts",
+      "nipples",
+      "fingering",
+      "masturbation",
+      "heavy blush"
+    ],
     "outfitId": "pink_bath_camisole",
     "promptProse": "Lala reclines against the tub, gripping its edge while fingering herself underwater as her heart-tipped tail floats beside her raised knee. Soft white night light filters through frosted glass and reflects across the rippling water.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "wet camisole",
-      "bare breasts",
-      "knee up",
-      "fingering",
-      "bath",
-      "steam",
-      "pink camisole",
-      "yellow piping",
       "reclining",
+      "bathtub",
+      "bathroom",
+      "steam",
       "wet hair",
-      "water reflection",
+      "wet clothes",
+      "pink camisole",
+      "knee up",
+      "heart-shaped tail",
+      "moonlight",
+      "soft lighting",
       "medium shot"
     ],
     "recommendedSize": "1536x1152",
@@ -59,6 +65,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "菈菈 · 浴缸水汽中的爱心尾巴私密抚弄",
-    "animaCaption": "Her heart-tipped tail floats beside the raised knee as one hand grips the tub edge."
+    "animaCaption": "Reclining inside the steaming marble bathtub in a soaked, translucent pink camisole exposing her bare breasts, Lala grips the tub rim with one hand while fingering herself underwater beside her floating heart-tipped tail. Pale moonlight through frosted glass shimmers across her flushed skin."
   }
 }

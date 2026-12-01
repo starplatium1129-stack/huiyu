@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_den_restless_night",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2840,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "zeta_shadow_r18_den_restless_night",
     "characterId": "zeta_shadow",
@@ -30,18 +30,20 @@
     ],
     "promptProse": "On the nights her leopard blood runs hot, adult Zeta locks her hideout door, strips off her slime suit and curls naked on the blanket, tail coiling around her thigh, biting her hand quiet as she touches herself. A narrow shaft of cool moonlight cuts through the hideout grate, casting a sharp silvery beam across her restless posture and golden feline gaze.",
     "promptTokens": [
+      "lying",
       "small room",
       "blanket",
-      "night",
-      "nude",
-      "cat ears",
-      "cat tail",
-      "masturbation",
-      "spread legs",
+      "tail around leg",
       "biting hand",
+      "heavy blush",
+      "sweat",
+      "indoors",
+      "night",
       "moonlight",
       "window light",
-      "dim lighting"
+      "dim lighting",
+      "medium shot",
+      "low angle"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -51,10 +53,16 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "nsfwTokens": [
+      "nude",
+      "completely nude",
+      "masturbation",
+      "female masturbation",
+      "spread legs",
+      "bare breasts",
       "nipples",
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "One glance from him at noon is enough to burn all night. Zeta bites down and gives in to the heat. A narrow shaft of cool moonlight cuts through the hideout grate, casting a sharp silvery beam across her restless posture and golden feline gaze."
+    "animaCaption": "Curled completely nude on the hideout blanket with her tail wrapped tight around her thigh, she bites her hand quiet while touching herself between spread legs. A narrow beam of cool moonlight cuts across her flushed skin."
   }
 }

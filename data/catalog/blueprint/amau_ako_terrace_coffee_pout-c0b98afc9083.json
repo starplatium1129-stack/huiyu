@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_terrace_coffee_pout",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 2097,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "amau_ako_terrace_coffee_pout",
     "characterId": "amau_ako",
@@ -21,16 +21,23 @@
     "mood": "傲娇与温存",
     "promptProse": "On a quiet balcony overlooking the city skyline under moonlight, Amau Ako crosses her arms with deeply blushing cheeks, pouting adorably as cool breezes rustle her twin tails.",
     "promptTokens": [
-      "arms_crossed",
-      "blush",
-      "pout",
+      "standing",
       "balcony",
-      "night_sky",
+      "leaning on railing",
+      "arms crossed",
+      "pout",
+      "blush",
+      "looking away",
+      "wind",
+      "night sky",
+      "starry sky",
+      "city lights",
       "moonlight",
-      "medium_shot"
+      "medium shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ako pouting and blushing on a moonlit terrace.",
+    "animaCaption": "Leaning against the high terrace railing with her arms crossed, she puffs her flushed cheeks and glances sideways in a flustered pout. Cool moonlight and distant skyline bokeh soften the evening breeze.",
     "isNsfw": false,
     "rating": "All",
     "mature": false

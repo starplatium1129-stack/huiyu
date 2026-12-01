@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_wonderland_tea_party_sweet_picnic",
-  "revision": 4,
+  "revision": 6,
   "sortOrder": 1807,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "alice_wonderland_tea_party_sweet_picnic",
     "title": "爱丽丝 · 废墟花园童话茶会的草莓点心分享",
@@ -41,37 +41,26 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "greenhouse_ruin",
-      "sunbeams",
-      "vines_and_flowers",
-      "picnic_blanket",
-      "tea_cups",
-      "plate_of_macarons",
-      "holding_sweet",
-      "feeding",
-      "joyful_smile",
-      "sparkling_blue_eyes",
-      "wavy_twintails",
-      "frilly_maid_dress",
-      "white_apron",
-      "warm_golden_hour",
-      "fairy_tale_vibe",
       "kneeling",
-      "holding food",
-      "macaron",
-      "strawberry",
+      "picnic blanket",
+      "holding macaron",
       "both hands",
-      "dappled sunlight",
+      "feeding",
+      "strawberry macaron",
+      "teacup",
+      "joyful smile",
+      "looking at viewer",
       "greenhouse",
-      "ruins",
-      "close up"
+      "vines",
+      "dappled sunlight",
+      "golden hour",
+      "medium close-up",
+      "eye level"
     ],
     "promptProse": "Kneeling on a checkered picnic blanket inside an overgrown sun-dappled greenhouse ruin, Alice wears a frilly pastel-pink bunny maid dress with a white heart apron. Holding a pink strawberry macaron sweetly out toward the viewer with both hands, her long wavy pink pigtails and innocent smiling blue eyes radiate pure fairy-tale warmth.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She offers the strawberry macaron toward the viewer with both hands."
+    "animaCaption": "Kneeling on a checkered blanket in the vine-draped greenhouse ruin, she offers a pink strawberry macaron forward with both hands. Dappled afternoon sunlight warms her bright smile and the tea set."
   }
 }

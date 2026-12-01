@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_royal_garden_promenade",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2197,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "la_folia_royal_garden_promenade",
     "characterId": "la_folia_rihavein",
@@ -25,10 +25,10 @@
       "palace",
       "fountain",
       "roses",
-      "clinging_to_arm",
-      "proud_smile",
-      "afternoon_sunlight",
-      "medium_shot"
+      "clinging to arm",
+      "proud smile",
+      "afternoon sunlight",
+      "medium shot"
     ],
     "negativeTokens": [],
     "animaCaption": "La Folia proudly linking arms in a blooming royal palace garden.",

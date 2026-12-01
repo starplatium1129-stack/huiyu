@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_backless_gown_balcony_breeze",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 2656,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "amau_ako_backless_gown_balcony_breeze",
     "characterId": "amau_ako",
@@ -23,7 +23,6 @@
     "promptTokens": [
       "standing",
       "hand on railing",
-      "looking back",
       "looking over shoulder",
       "wind",
       "marble balcony",
@@ -49,7 +48,6 @@
       "bare back",
       "bare shoulders",
       "high-slit dress",
-      "silver necklace",
       "high heels"
     ],
     "nsfwProse": "She wears a midnight-blue backless evening gown with a dramatic bare back, high side slit, and a slender silver necklace."

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yami_trans_blade_hair_combat_strike",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1221,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "轻盈腾空而起，金色长发化作巨大锋利金属刀刃破空斩击，黑裙翻飞，杀意凌厉",
     "camera": "full body, low angle, airborne figure and two hair blades striking the target visible",
@@ -22,15 +22,21 @@
     "outfitId": "gothic_dress",
     "promptProse": "She cuts a mechanical puppet with two transformed hair blades beneath the overpass. Orange-red sparks from the impact meet cool blue streetlight behind her.",
     "promptTokens": [
-      "hair transformation",
-      "blades",
       "jumping",
+      "airborne",
+      "dynamic pose",
+      "hair transformation",
+      "blade",
       "mechanical target",
-      "overpass",
-      "full body",
-      "two hair blades",
       "sparks",
-      "blue streetlight",
+      "expressionless",
+      "overpass",
+      "concrete",
+      "night",
+      "streetlight",
+      "backlit",
+      "rim lighting",
+      "full body",
       "from below"
     ],
     "recommendedSize": "1536x1152",
@@ -46,6 +52,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "金色暗影 · 杀手本色的金发利刃斩击",
-    "animaCaption": "Two transformed hair blades strike the mechanical target beneath her airborne figure."
+    "animaCaption": "Leaping airborne beneath a concrete overpass, she cleaves a mechanical target with two sharp blades shaped from her golden hair. Hot orange impact sparks flare against cool blue streetlight backlighting."
   }
 }

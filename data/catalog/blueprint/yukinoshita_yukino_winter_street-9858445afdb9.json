@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_winter_street",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 339,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "yukinoshita_yukino_winter_street",
     "title": "雪之下雪乃 · 冬季街头",
@@ -31,13 +31,20 @@
     ],
     "promptProse": "Yukino lifts her plaid scarf over her mouth and nose, her other hand tucked into her coat pocket. She turns a concerned glance toward the viewer as small snowflakes gather in the warm streetlight.",
     "promptTokens": [
-      "hand in pocket",
-      "snow",
-      "streetlights",
+      "standing",
+      "street",
       "scarf over mouth",
+      "adjusting scarf",
+      "hand in pocket",
       "concerned",
       "looking at viewer",
-      "streetlight"
+      "falling snow",
+      "winter",
+      "dusk",
+      "streetlight",
+      "warm lighting",
+      "cowboy shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +54,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the scarf over her face while the other stays in her pocket."
+    "animaCaption": "On a snowy street at dusk, she pulls her tartan scarf over her mouth with one hand and tucks the other into her coat pocket. Warm streetlight catches drifting flakes as she turns a concerned glance back."
   }
 }

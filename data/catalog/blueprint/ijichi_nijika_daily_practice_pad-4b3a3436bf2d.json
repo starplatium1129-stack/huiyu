@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_practice_pad",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 2004,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-10-26T12:45:23.311243+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "ijichi_nijika_daily_practice_pad",
     "title": "伊地知虹夏 · 先把这一拍敲稳",
@@ -14,12 +14,12 @@
       "1girl",
       "solo",
       "sitting",
-      "holding_drumsticks",
-      "practice_pad",
+      "holding drumsticks",
+      "practice pad",
       "metronome",
-      "rehearsal_room",
+      "rehearsal room",
       "focused",
-      "window_light"
+      "window light"
     ],
     "promptProse": "Nijika sits on a drum stool by the rehearsal-room window in an indigo sleeveless top and olive cargo trousers. She holds two sticks above a small practice pad, following the metronome beside it. Daylight gives a clear view of her wrists and the pad surface.",
     "animaCaption": "Each hand holds one stick, both positioned above the practice pad.",

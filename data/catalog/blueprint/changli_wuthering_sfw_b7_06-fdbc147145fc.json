@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1638,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_06",
     "title": "长离 · 晨起的对镜束发",
@@ -33,14 +33,18 @@
     "promptProse": "She uses both hands to arrange her hair before the morning mirror. Sunrise catches the reflected eyes and held strands.",
     "promptTokens": [
       "bedroom",
+      "vanity table",
       "mirror",
       "reflection",
-      "arranging hair",
-      "sunrise",
-      "both hands",
+      "sitting",
+      "tying hair",
+      "arms up",
       "hairpin",
       "comb",
-      "focused",
+      "calm expression",
+      "sunrise",
+      "morning light",
+      "three-quarter view",
       "medium shot"
     ],
     "negativeTokens": [],
@@ -53,6 +57,6 @@
       "daily"
     ],
     "allowRepeatedSubject": true,
-    "animaCaption": "Both hands arrange her hair before the morning mirror."
+    "animaCaption": "Seated before the bedroom vanity at dawn, she lifts both hands to coil her long hair neatly into place beside a comb and jade hairpin. Soft sunrise light touches her reflection as her eyes settle into quiet focus."
   }
 }

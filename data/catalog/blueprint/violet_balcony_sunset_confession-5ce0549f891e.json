@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_balcony_sunset_confession",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1389,
   "createdAt": null,
-  "updatedAt": "2026-11-21T13:28:00.485193500+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "双手轻柔捧起你的脸颊，金发在海风中纷飞，霞光染透湛蓝眼眸，探头微吻",
     "adult": false,
@@ -31,14 +31,20 @@
     "promptTokens": [
       "1girl",
       "1boy",
-      "companion",
-      "kiss",
-      "seaside terrace",
-      "close-up",
+      "standing",
       "hands on face",
+      "mechanical hands",
+      "imminent kiss",
       "windblown hair",
+      "balcony",
+      "ocean",
+      "outdoors",
       "sunset",
-      "water reflection"
+      "backlighting",
+      "water reflection",
+      "warm lighting",
+      "medium close-up",
+      "from side"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -65,6 +71,6 @@
       "mechanical hands"
     ],
     "identityProseOverride": "Violet Evergarden, an Auto Memories Doll with loose golden-blonde hair, red hair ribbons, blue eyes and articulated silver prosthetic hands.",
-    "animaCaption": "Violet's loose blond hair streams off her white-dressed shoulder as her silver hands cup the short dark-haired man's cheeks. His open navy collar sits under their near-kiss."
+    "animaCaption": "Cupping the dark-haired man's cheeks in both silver mechanical hands on the marble terrace, she leans within a breath of a kiss as sea wind sweeps her blonde hair. Pink-gold sunset backlighting rims their profiles."
   }
 }

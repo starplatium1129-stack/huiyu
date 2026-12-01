@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_onsen_steam_passionate_embrace",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2188,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
   "data": {
     "id": "stella_onsen_steam_passionate_embrace",
     "characterId": "stella_vermillion",
@@ -28,7 +28,7 @@
       "wet hair",
       "steam",
       "blush",
-      "looking back",
+      "looking over shoulder",
       "looking at viewer",
       "maple leaves",
       "autumn",

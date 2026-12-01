@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1412,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
   "data": {
     "action": "家中矮桌，她盘腿坐着核对家计簿，计算器、超市传单和笔袋一字排开",
     "adult": false,
@@ -25,13 +25,21 @@
     "outfitId": "sfw_home",
     "promptProse": "Kei checks the household budget at the low table, an unexpected surplus drawing a smile in afternoon light.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
       "cross-legged",
+      "low table",
       "ledger",
       "calculator",
+      "flyers",
+      "holding pen",
+      "pleased smile",
+      "living room",
+      "afternoon",
+      "warm window light",
       "medium shot",
-      "checking ledger",
-      "smile",
-      "afternoon light"
+      "eye level"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
@@ -49,6 +57,6 @@
     ],
     "timeOfDay": "日间",
     "title": "白银圭 · 白银家的家计簿",
-    "animaCaption": "She studies the unexpected surplus at the low table."
+    "animaCaption": "Cross-legged at the low table with a calculator and supermarket flyers lined beside her open ledger, she lets a proud little smile slip at the monthly surplus. Soft afternoon window light warms the quiet room."
   }
 }

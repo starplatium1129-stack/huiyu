@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_school_rooftop_watertower_popsicle_bite",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2625,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
   "data": {
     "id": "michiru_school_rooftop_watertower_popsicle_bite",
     "title": "冰堂美智留 · 椿姬校舍天台水箱下的冰棒抢食",
@@ -19,17 +19,17 @@
     "mood": "洒脱夏日",
     "promptProse": "Michiru sits perched on the sunny school rooftop railing swinging her legs while chomping on an ice popsicle, smiling carefree in the summer sea breeze.",
     "promptTokens": [
-      "school_rooftop",
+      "school rooftop",
       "watertower",
-      "rooftop_railing",
-      "blue_sky",
+      "rooftop railing",
+      "blue sky",
       "cumulonimbus",
       "popsicle",
-      "eating_popsicle",
-      "sitting_on_railing",
-      "carefree_smile",
-      "bright_sunlight",
-      "wide_shot"
+      "eating popsicle",
+      "sitting on railing",
+      "carefree smile",
+      "bright sunlight",
+      "wide shot"
     ],
     "animaCaption": "Deep rooftop shadow contrasts with the blinding sky as she munches on her popsicle.",
     "characterId": "hyoudou_michiru",
