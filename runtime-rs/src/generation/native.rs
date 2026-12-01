@@ -1,24 +1,20 @@
 pub(crate) mod adapters;
 mod config;
-pub(crate) mod manga;
+pub(crate) use queue::manga;
 mod output;
 use output::stage_text;
-mod input;
+use output::input;
 mod model_layout;
 pub(crate) use input::InputFile;
 use input::RunFiles;
 pub(crate) use model_layout::model_issue;
-mod execution;
 mod queue;
 pub(crate) use queue::MAX_PENDING;
 mod moss;
 mod observations;
-pub(in crate::generation) mod recovery;
-pub(crate) mod resources;
-mod results;
+pub(in crate::generation) use queue::recovery;
 mod worker;
 mod worker_job;
-mod wan_attempt;
 use super::*;
 pub(crate) use config::{Settings, installed_runtime_for, load, python_relative};
 pub(super) use results::prune;
@@ -317,4 +313,361 @@ pub(super) async fn cancel(inner: Arc<Inner>, job: Arc<Job>) -> Result<()> {
 }
 fn protocol_error() -> ApiError {
     ApiError::new(502, "NATIVE_PROTOCOL_ERROR", "独立推理协议或结果无效")
+}
+
+mod execution {
+    //! Bounded execution observations from Anima and the manga processor.
+    use super::*;
+
+    fn timings(source: &Value, names: &[&str]) -> Option<Value> {
+        let mut result = json!({});
+        source.as_object()?;
+        for name in names {
+            if let Some(seconds) = source.get(*name) {
+                result[*name] = json!(
+                    seconds
+                        .as_f64()
+                        .filter(|n| n.is_finite() && (0.0..=86_400.0).contains(n))?
+                );
+            }
+        }
+        Some(result)
+    }
+
+    pub(super) fn manga(source: &Value) -> Option<Value> {
+        timings(
+            source,
+            &[
+                "rewriteWallSeconds",
+                "postprocessWallSeconds",
+                "workerWallSeconds",
+            ],
+        )
+    }
+
+    pub(super) fn anima(source: &Value) -> Option<Value> {
+        if source["schemaVersion"] != 1
+            || source["timingMode"] != "cpu-wall-no-extra-sync"
+            || source["timingsAreAdditive"] != false
+        {
+            return None;
+        }
+        let mut cache = json!({});
+        for (key, limit) in [
+            ("hits", 40_000),
+            ("misses", 40_000),
+            ("bytes", 16 * 1024 * 1024),
+        ] {
+            cache[key] = json!(source["ropeCache"][key].as_u64().filter(|n| *n <= limit)?);
+        }
+        let mut compilation = json!({"leafOffload":source["compile"]["leafOffload"].as_bool()?});
+        for (key, limit) in [("compiledBlockCalls", 1_000_000), ("recompileSkips", 80)] {
+            compilation[key] = json!(source["compile"][key].as_u64().filter(|n| *n <= limit)?);
+        }
+        let failures = source["compile"]["failures"].as_array()?;
+        if failures.len() > 8
+            || failures.iter().any(|v| {
+                !matches!(
+                    v.as_str(),
+                    Some(
+                        "TorchDynamoException"
+                            | "BackendCompilerFailed"
+                            | "ConstraintViolationError"
+                            | "Unsupported"
+                            | "InternalTorchDynamoError"
+                            | "UserError"
+                            | "RecompileLimitExceeded"
+                            | "CompilerError"
+                    )
+                )
+            })
+        {
+            return None;
+        }
+        compilation["failures"] = json!(failures);
+        let kernel = match source["kernelBackend"].as_str() {
+            Some("pytorch" | "triton-cosmos-v1" | "rocm-bounded-sdpa")
+                if source["kernelScope"] == "configured" => {
+                source["kernelBackend"].clone()
+            }
+            None => json!("unverified"),
+            _ => return None,
+        };
+        let mut result = json!({"schemaVersion":1,"timingMode":"cpu-wall-no-extra-sync","timingsAreAdditive":false,
+            "timings":timings(&source["timings"], &["encoding", "sampling", "decoding"])?,
+            "ropeCache":cache,"compile":compilation,"kernelBackend":kernel,"kernelScope":"configured","performanceVerified":false});
+        if let Some(value) = source.get("rocmFusedQkCalls") {
+            let calls = value.as_u64().filter(|n| *n <= 1_000_000)?;
+            result["rocmFusedQkCalls"] = json!(calls);
+        }
+        if let Some(cache) = source.get("crossAttentionCache") {
+            let hits = cache["hits"].as_u64().filter(|n| *n <= 1_000_000)?;
+            let peak_bytes = cache["peakBytes"]
+                .as_u64()
+                .filter(|n| *n <= 256 * 1024 * 1024)?;
+            result["crossAttentionCache"] = json!({"hits":hits,"peakBytes":peak_bytes});
+        }
+        Some(result)
+    }
+
+    pub(super) fn qwen_prefix(source: &Value) -> Option<Value> {
+        if source["schemaVersion"] != 1 || source["policy"] != "budgeted-lossless-v1" {
+            return None;
+        }
+        let mut result = json!({"schemaVersion":1,"policy":"budgeted-lossless-v1",
+            "pinFallback":source["pinFallback"].as_bool()?,"performanceVerified":false});
+        for (key, limit) in [
+            ("gpuLayers", 128_u64),
+            ("cpuLayers", 128),
+            ("gpuBytes", 1 << 36),
+            ("cpuBytes", 1 << 36),
+            ("pinnedBytes", 512 * 1024 * 1024),
+            ("stagingBytes", 512 * 1024 * 1024),
+            ("asyncLoads", 100_000),
+            ("prefetchLoads", 100_000),
+            ("prefetchHits", 100_000),
+            ("synchronousLoads", 100_000),
+        ] {
+            result[key] = json!(source[key].as_u64().filter(|n| *n <= limit)?);
+        }
+        for key in ["targetOnlyPasses", "referenceLatentHits"] {
+            if let Some(count) = source[key].as_u64().filter(|n| *n <= 1000) {
+                result[key] = json!(count);
+            }
+        }
+        for key in ["promotedWeightBytes", "fileBackedBytes"] {
+            if let Some(bytes) = source[key].as_u64().filter(|n| *n <= 1 << 36) {
+                result[key] = json!(bytes);
+            }
+        }
+        Some(result)
+    }
+}
+
+mod results {
+    //! Retain validated native PNGs on disk using the existing job result lifecycle.
+    use super::*;
+    use std::{collections::HashSet, path::Path};
+
+    pub(super) async fn publish(
+        inner: &Inner,
+        job: &Job,
+        source: &Path,
+        bytes: u64,
+        cancel: &CancellationToken,
+    ) -> Result<Output> {
+        let video = job.input["mediaKind"] == "video";
+        let directory = inner.config.runtime_root.join(if video {
+            "outputs/video"
+        } else {
+            "outputs/anima"
+        });
+        tokio::fs::create_dir_all(&directory).await?;
+        let root = tokio::fs::canonicalize(&directory).await?;
+        let path = root.join(format!(
+            "native-{}.{}",
+            job.id,
+            if video { "mp4" } else { "png" }
+        ));
+        if cancel.is_cancelled() {
+            return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
+        }
+        recovery::stage(job, &path, bytes).await?;
+        // No await between publication and handing ownership to settle/succeed.
+        // TempPath and the caller's TempDir clean up an unsuccessful publication;
+        // the job removes a collected/discarded file on cancellation, expiry or close.
+        let published = (|| -> Result<()> {
+            let lineart = manga::Publication::stage(job, source, &path)?;
+            tempfile::TempPath::try_from_path(source)?
+                .persist_noclobber(&path)
+                .map_err(|error| ApiError::from(error.error))?;
+            lineart.commit();
+            Ok(())
+        })();
+        if published.is_err() {
+            recovery::forget(&path).await;
+        }
+        published?;
+        Ok(Output::File {
+            path,
+            mime: if video { "video/mp4" } else { "image/png" }.into(),
+            bytes,
+        })
+    }
+
+    // A killed process cannot run job cleanup. Reuse the existing maintenance tick
+    // for expired native-only files; never sweep Comfy outputs or live job results.
+    pub(in crate::generation) async fn prune(inner: &Inner) {
+        // Retire prior native results even when the next session selects ComfyUI.
+        if !matches!(inner.scope, Scope::Images | Scope::Video) {
+            return;
+        }
+        let video = matches!(inner.scope, Scope::Video);
+        let directory = inner.config.runtime_root.join(if video {
+            "outputs/video"
+        } else {
+            "outputs/anima"
+        });
+        if !snapshots::safe_directory(&directory).await {
+            return;
+        }
+        let live: HashSet<_> = inner.state.lock().await.jobs.keys().cloned().collect();
+        let cancel = inner.cancel.clone();
+        let _ = tokio::task::spawn_blocking(move || {
+            let Ok(entries) = std::fs::read_dir(directory) else {
+                return;
+            };
+            for entry in entries.flatten() {
+                if cancel.is_cancelled() {
+                    break;
+                }
+                let name = entry.file_name();
+                let Some(id) = name
+                    .to_str()
+                    .and_then(|name| name.strip_prefix("native-"))
+                    .and_then(|name| name.strip_suffix(if video { ".mp4" } else { ".png" }))
+                    .map(|id| {
+                        if video {
+                            id
+                        } else {
+                            id.strip_suffix("-lineart").unwrap_or(id)
+                        }
+                    })
+                    .filter(|id| {
+                        id.len() == 32
+                            && id
+                                .bytes()
+                                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+                    })
+                else {
+                    continue;
+                };
+                if live.contains(id) {
+                    continue;
+                }
+                // An unreadable/present recovery owner also blocks age-based
+                // deletion, including a manga sidecar and pre-restart results.
+                let owner = entry.path().with_file_name(format!("native-{id}.json"));
+                if !matches!(std::fs::symlink_metadata(owner), Err(error) if error.kind() == std::io::ErrorKind::NotFound) {
+                    continue;
+                }
+                let Ok(metadata) = std::fs::symlink_metadata(entry.path()) else {
+                    continue;
+                };
+                if metadata.is_file()
+                    && !metadata.file_type().is_symlink()
+                    && metadata
+                        .modified()
+                        .ok()
+                        .and_then(|at| at.elapsed().ok())
+                        .is_some_and(|age| age >= Duration::from_secs(30 * 60))
+                {
+                    let _ = std::fs::remove_file(entry.path());
+                }
+            }
+        })
+        .await;
+    }
+}
+
+pub(crate) mod resources {
+    //! Local file identity shared by discovery, status and task admission.
+    //! Call from a blocking filesystem job; readiness does not prove GPU compatibility.
+    use std::path::{Path, PathBuf};
+
+    pub(crate) const REMACRI_FILE: &str = "4x_foolhardy_Remacri.safetensors";
+    pub(crate) const ULTRASHARP_FILE: &str = "4x-UltraSharp.pth";
+    // worker.py dependencies()/--serve, plus the supported RES sampler's sibling.
+    // Conversion, calibration and benchmark tools are separate maintenance entries.
+    pub(super) const ANIMA_WORKER_FILES: &[&str] = &[
+        "anima_validation.py",
+        "masked_anima.py",
+        "clipseg_mask.py",
+        "teacache_anima.py",
+        "anima_cache.py",
+        "worker_lifecycle.py",
+        "anima_local_cache.py",
+        "teacache_profile.py",
+        "resident_anima.py",
+        "anima_text_cache.py",
+        "inference_metrics.py",
+        "anima_execution.py",
+        "anima_dependencies.py",
+        "anima_device.py",
+        "anima_lora.py",
+        "anima_lora_fusion.py",
+        "anima_sampling.py",
+        "anima_res_scheduler.py",
+        "anima_refinement.py",
+        "anima_vae.py",
+        "anima_tiling.py",
+        "anima_postprocess.py",
+        "anima_prompt_weights.py",
+        "anima_upscale.py",
+        "native_hash.py",
+        "mapped_weights.py",
+        "native_upload.py",
+        "anima_loader.py",
+        "anima_memory.py",
+        "locked_identity.py",
+        "anima_acceleration.py",
+        "anima_fused.py",
+        "anima_rocm_fused.py",
+        "native_memory.py",
+        "anima_composition.py",
+        "anima_lllite.py",
+        "anima_regions.py",
+    ];
+    const CLIPSEG_FILES: [&str; 7] = [
+        "config.json",
+        "preprocessor_config.json",
+        "tokenizer_config.json",
+        "special_tokens_map.json",
+        "vocab.json",
+        "merges.txt",
+        "model.safetensors",
+    ];
+
+    pub(crate) fn within(root: &Path, path: &Path) -> Option<PathBuf> {
+        let root = root.canonicalize().ok()?;
+        let path = path.canonicalize().ok()?;
+        (path.starts_with(&root) && path != root).then_some(path)
+    }
+
+    pub(crate) fn file(root: &Path, name: &str, nonempty: bool) -> Option<PathBuf> {
+        let path = within(root, &root.join(name))?;
+        std::fs::metadata(&path)
+            .ok()
+            .filter(|meta| meta.is_file() && (!nonempty || meta.len() > 0))
+            .map(|_| path)
+    }
+
+    pub(crate) fn remacri(root: &Path) -> Option<PathBuf> {
+        file(root, &format!("upscale_models/{REMACRI_FILE}"), true)
+    }
+
+    pub(crate) fn ultrasharp(root: &Path) -> Option<PathBuf> {
+        file(root, &format!("upscale_models/{ULTRASHARP_FILE}"), true)
+    }
+
+    pub(crate) fn clipseg(root: &Path) -> Option<PathBuf> {
+        let path = within(root, &root.join("clipseg-rd64-refined"))?;
+        for name in CLIPSEG_FILES {
+            file(&path, name, true)?;
+        }
+        Some(path)
+    }
+
+    /// The configured entry and its required siblings, never weights or Python dependencies.
+    pub(crate) fn worker_bundle_issue(worker: &Path, files: &[&str]) -> Option<String> {
+        std::iter::once(worker.to_path_buf())
+            .chain(files.iter().map(|name| worker.with_file_name(name)))
+            .find(|path| !std::fs::metadata(path).is_ok_and(|meta| meta.is_file() && meta.len() > 0))
+            .map(|path| {
+                format!(
+                    "缺少或为空的随包推理文件：{}",
+                    path.file_name().unwrap_or_default().to_string_lossy()
+                )
+            })
+    }
 }

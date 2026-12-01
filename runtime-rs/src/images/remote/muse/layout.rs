@@ -37,8 +37,9 @@ pub(super) fn resize_catalog_prompt(payload: &mut Value, width: u64, height: u64
         .ok_or_else(invalid_layout)?;
     let changed = (width, height) != (source_width, source_height);
     for item in items {
-        let [top, left, bottom, right]: [f64; 4] =
-            serde_json::from_value(item["bbox"].clone()).map_err(|_| invalid_layout())?;
+        let [top, left, bottom, right] =
+            <[f64; 4] as serde::Deserialize>::deserialize(&item["bbox"])
+                .map_err(|_| invalid_layout())?;
         let (x0, x1) = scale_interval(left, right, source_width, width)?;
         let (y0, y1) = scale_interval(top, bottom, source_height, height)?;
         if width != source_width {

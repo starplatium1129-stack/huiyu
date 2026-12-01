@@ -36,7 +36,7 @@ impl Worker {
         let tree = process.own_worker_tree()?;
         let input = process.take_input().ok_or_else(protocol_error)?;
         let (stdout, stderr) = process.take_output();
-        let output = BufReader::new(stdout.ok_or_else(protocol_error)?);
+        let output = BufReader::with_capacity(16 * 1024, stdout.ok_or_else(protocol_error)?);
         let mut stderr = stderr.ok_or_else(protocol_error)?;
         let stderr = tokio::spawn(async move {
             let _ = tokio::io::copy(&mut stderr, &mut tokio::io::sink()).await;
@@ -48,7 +48,7 @@ impl Worker {
             input,
             output,
             current_temp,
-            event_line: Vec::new(),
+            event_line: Vec::with_capacity(4096),
             stderr,
             idle: CancellationToken::new(),
             model: model.into(),
@@ -96,9 +96,11 @@ impl Worker {
         output: &std::path::Path,
     ) -> Result<()> {
         let settle = async {
-            self.input
-                .write_all(format!("{}\n", json!({"id": id, "op": "cancel"})).as_bytes())
-                .await?;
+            let mut cancel_wire = Vec::with_capacity(id.len() + 32);
+            cancel_wire.extend_from_slice(br#"{"id":"#);
+            serde_json::to_writer(&mut cancel_wire, id)?;
+            cancel_wire.extend_from_slice(b",\"op\":\"cancel\"}\n");
+            self.input.write_all(&cancel_wire).await?;
             self.input.flush().await?;
             let mut cancelled = false;
             loop {
@@ -163,45 +165,54 @@ impl Drop for ComfyLease {
     }
 }
 impl Engine {
+    async fn acquire_exclusive_gpu(
+        &self,
+        admission_busy: &'static str,
+        slot_busy: &'static str,
+        on_unconfirmed: impl FnOnce(),
+    ) -> Result<(OwnedSemaphorePermit, OwnedSemaphorePermit)> {
+        let admission = self
+            .admission
+            .clone()
+            .try_acquire_many_owned(MAX_PENDING as u32)
+            .map_err(|_| {
+                if self.admission.is_closed() {
+                    release_error()
+                } else {
+                    ApiError::new(409, "DRAWING_BUSY", admission_busy)
+                }
+            })?;
+        let slot = self.slot.clone().try_acquire_owned().map_err(|_| {
+            if self.slot.is_closed() {
+                release_error()
+            } else {
+                ApiError::new(409, "DRAWING_BUSY", slot_busy)
+            }
+        })?;
+        if let Some(mut worker) = self.worker.lock().await.take()
+            && let Err(error) = worker.stop().await
+        {
+            slot.forget();
+            self.block_on_unconfirmed_release();
+            on_unconfirmed();
+            return Err(error);
+        }
+        self.queue.resident(None);
+        self.gpu_owned.store(false, Ordering::SeqCst);
+        Ok((admission, slot))
+    }
+
     pub(crate) async fn comfy_handoff(self: &Arc<Self>) -> Result<ComfyLease> {
         let engine = self.clone();
         // Retirement owns the slot even if preparation's HTTP future disappears.
         tokio::spawn(async move {
-            let admission = engine
-                .admission
-                .clone()
-                .try_acquire_many_owned(MAX_PENDING as u32)
-                .map_err(|_| {
-                    if engine.admission.is_closed() {
-                        release_error()
-                    } else {
-                        ApiError::new(
-                            409,
-                            "DRAWING_BUSY",
-                            "独立推理仍有准备、排队或显存交接，请待任务结束后重试",
-                        )
-                    }
-                })?;
-            let slot = engine.slot.clone().try_acquire_owned().map_err(|_| {
-                if engine.slot.is_closed() {
-                    release_error()
-                } else {
-                    ApiError::new(
-                        409,
-                        "DRAWING_BUSY",
-                        "另一引擎仍在使用或释放显存，请待任务结束后重试",
-                    )
-                }
-            })?;
-            if let Some(mut worker) = engine.worker.lock().await.take() {
-                if let Err(error) = worker.stop().await {
-                    engine.block_on_unconfirmed_release();
-                    slot.forget();
-                    return Err(error);
-                }
-            }
-            engine.queue.resident(None);
-            engine.gpu_owned.store(false, Ordering::SeqCst);
+            let (admission, slot) = engine
+                .acquire_exclusive_gpu(
+                    "独立推理仍有准备、排队或显存交接，请待任务结束后重试",
+                    "另一引擎仍在使用或释放显存，请待任务结束后重试",
+                    || {},
+                )
+                .await?;
             engine.comfy_leased.store(true, Ordering::SeqCst);
             Ok(ComfyLease {
                 engine,
@@ -299,47 +310,16 @@ impl Service {
                 if owner.closed.load(Ordering::Relaxed) || owner.cancel.is_cancelled() {
                     return Err(closed());
                 }
-                // Admission includes prepared, queued and running jobs.
-                let admission = owner
+                // Admission includes prepared, queued and running jobs; settlement and
+                // idle retirement may still hold the GPU slot.
+                let (admission, _slot) = owner
                     .native
-                    .admission
-                    .clone()
-                    .try_acquire_many_owned(MAX_PENDING as u32)
-                    .map_err(|_| {
-                        if owner.native.admission.is_closed() {
-                            release_error()
-                        } else {
-                            ApiError::new(
-                                409,
-                                "DRAWING_BUSY",
-                                "绘图任务尚未结束，请稍后开启本地聊天或改用 API",
-                            )
-                        }
-                    })?;
-                // Settlement and idle retirement may still hold the GPU slot.
-                let slot = owner.native.slot.clone().try_acquire_owned().map_err(|_| {
-                    if owner.native.slot.is_closed() {
-                        release_error()
-                    } else {
-                        ApiError::new(
-                            409,
-                            "DRAWING_BUSY",
-                            "独立绘图仍在结束或释放显存，请稍后重试",
-                        )
-                    }
-                })?;
-                let resident = owner.native.worker.lock().await.take();
-                if let Some(mut worker) = resident {
-                    if let Err(error) = worker.stop().await {
-                        // Do not admit another model if process exit is unconfirmed.
-                        slot.forget();
-                        owner.native.block_on_unconfirmed_release();
-                        owner.admission.close();
-                        return Err(error);
-                    }
-                }
-                owner.native.gpu_owned.store(false, Ordering::SeqCst);
-                owner.native.queue.resident(None);
+                    .acquire_exclusive_gpu(
+                        "绘图任务尚未结束，请稍后开启本地聊天或改用 API",
+                        "独立绘图仍在结束或释放显存，请稍后重试",
+                        || owner.admission.close(),
+                    )
+                    .await?;
                 Ok(Some(admission))
             })
             .await

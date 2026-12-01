@@ -1,7 +1,4 @@
-mod drawing;
-mod memory;
 mod turn;
-mod voice;
 
 pub(super) use drawing::batch_message;
 use voice::{synthesize_voice, voice_fallback};
@@ -368,5 +365,348 @@ impl Context<'_> {
             memories,
             ..Default::default()
         }
+    }
+}
+
+mod drawing {
+    use super::*;
+    use crate::images::remote::muse::companion;
+
+    impl Conversation {
+        pub async fn current_batch(&self, ctx: &Context<'_>) -> Result<Value> {
+            self.load_batch(ctx, &Method::GET).await
+        }
+
+        pub(super) fn can_control_batch(&self, ctx: &Context<'_>) -> bool {
+            ctx.group_member.is_none()
+                || self.batch().and_then(|batch| batch.requested_by.as_deref()) == ctx.group_member
+        }
+
+        pub(super) async fn batch_action(
+            &mut self,
+            ctx: &Context<'_>,
+            id: &str,
+            received_at: u64,
+            command: &str,
+        ) -> Result<Reply> {
+            if self.batch().is_none() {
+                return Ok(Reply::Text("这个手机会话还没有绘图批次。".into()));
+            }
+            let method = match command {
+                "/取消" => Method::DELETE,
+                "/开始绘图" if ctx.drawing => Method::PATCH,
+                _ => Method::GET,
+            };
+            if method != Method::GET && !self.can_control_batch(ctx) {
+                return Ok(Reply::Text("请让发起这批绘图的群成员来操作。".into()));
+            }
+            let value = self.load_batch(ctx, &method).await?;
+            if method == Method::PATCH
+                && value["state"] == "running"
+                && let Some(batch) = &mut self.record.batch
+            {
+                batch.message_id = id.into();
+                batch.received_at = received_at;
+                batch.reply_omitted = false;
+                batch.notified = false;
+                self.save().await?;
+            }
+            if command == "/取图" {
+                return Ok(Reply::Results(value));
+            }
+            Ok(Reply::Text(batch_message(&value)))
+        }
+
+        pub(super) async fn load_batch(&self, ctx: &Context<'_>, method: &Method) -> Result<Value> {
+            let Some(batch) = self.batch() else {
+                return Ok(Value::Null);
+            };
+            self.draw(ctx, method, &batch.id, &[]).await
+        }
+
+        pub(super) async fn draw(
+            &self,
+            ctx: &Context<'_>,
+            method: &Method,
+            id: &str,
+            bytes: &[u8],
+        ) -> Result<Value> {
+            if ctx.cancel.is_cancelled() || !is_current(ctx.app, ctx.storage) {
+                return Err(ApiError::invalid("工作区已切换"));
+            }
+            let _admission = ctx.app.host.admit_owned()?;
+            companion::batch_for_channel(ctx.app, ctx.storage, ctx.principal, method, id, bytes).await
+        }
+    }
+
+    pub(in crate::companion_channels) fn batch_message(batch: &Value) -> String {
+        match batch["state"].as_str() {
+            Some("draft") => format!(
+                "出图方案已准备，共 {} 张。发 /开始绘图 确认，或发 /取消。",
+                batch["jobs"].as_array().map_or(0, Vec::len)
+            ),
+            Some("running") => {
+                let jobs = batch["jobs"].as_array();
+                let done = jobs
+                    .into_iter()
+                    .flatten()
+                    .filter(|job| {
+                        matches!(
+                            job["status"].as_str(),
+                            Some("succeeded" | "failed" | "cancelled")
+                        )
+                    })
+                    .count();
+                format!(
+                    "本机出图已处理 {done}/{} 张。发 /取图 查进度，或发 /取消。",
+                    jobs.map_or(0, Vec::len)
+                )
+            }
+            Some("cancelling") => "正在停止这批图片。".into(),
+            Some("cancelled") => "这批出图已停止。已完成的图可以发 /取图 收取。".into(),
+            Some("paused") => "本机绘图暂停。发 /开始绘图 继续。".into(),
+            Some("succeeded" | "failed") => "这批绘图已处理。发 /取图 收取成图。".into(),
+            _ => "还没有查到这个批次的回执。".into(),
+        }
+    }
+}
+
+mod memory {
+    use super::*;
+    use std::collections::HashSet;
+
+    const STORED_MESSAGES: usize = 96;
+    const RECENT_MESSAGES: usize = 16;
+    const RECENT_TEXT_LIMIT: usize = 6000;
+    const STORED_PHOTOS: usize = 4;
+
+    #[derive(Deserialize, Serialize)]
+    pub(super) struct Photo {
+        batch: String,
+        description: Option<String>,
+        count: usize,
+    }
+
+    pub(super) fn trim(history: &mut Vec<Value>, qq: bool) {
+        let limit = if qq { STORED_MESSAGES } else { 12 };
+        let excess = history.len().saturating_sub(limit);
+        history.drain(..excess);
+    }
+
+    pub(super) fn remember_photo(photos: &mut Vec<Photo>, batch: &Batch) {
+        if let Some(photo) = photos.iter_mut().find(|photo| photo.batch == batch.id) {
+            photo.count = batch.delivered;
+            return;
+        }
+        photos.push(Photo {
+            batch: batch.id.clone(),
+            description: batch.photo_description.clone(),
+            count: batch.delivered,
+        });
+        if photos.len() > STORED_PHOTOS {
+            photos.remove(0);
+        }
+    }
+
+    pub(super) fn context(
+        history: &[Value],
+        photos: &[Photo],
+        in_group: bool,
+    ) -> (Vec<Value>, Vec<String>) {
+        let mut used = 0;
+        let recent_count = history
+            .iter()
+            .rev()
+            .take(RECENT_MESSAGES)
+            .take_while(|message| {
+                used += message["content"]
+                    .as_str()
+                    .unwrap_or("")
+                    .encode_utf16()
+                    .count();
+                used <= RECENT_TEXT_LIMIT
+            })
+            .count();
+        let (older, recent) = history.split_at(history.len() - recent_count);
+        let query = recent
+            .iter()
+            .rev()
+            .find(|message| message["role"] == "user")
+            .and_then(|message| message["content"].as_str())
+            .unwrap_or("");
+        let terms = pairs(utterance(query, in_group));
+        let mut notes = Vec::new();
+        for (i, photo) in photos.iter().rev().take(2).enumerate() {
+            let label = if i == 0 {
+                "最近发过"
+            } else {
+                "再上一批发过"
+            };
+            let detail = photo.description.as_deref().unwrap_or("未记录画面描述");
+            notes.push(format!("{label} {} 张图。{detail}", photo.count));
+        }
+
+        let mut matches = older
+            .iter()
+            .enumerate()
+            .rev()
+            .filter_map(|(i, message)| {
+                let line = message["content"].as_str()?;
+                (message["role"] == "user").then(|| {
+                    (
+                        i,
+                        pairs(utterance(line, in_group))
+                            .intersection(&terms)
+                            .count(),
+                        line,
+                    )
+                })
+            })
+            .collect::<Vec<_>>();
+        // Keep one recent piece of older context, then prefer excerpts that match the new topic.
+        let nearest = matches.first().map(|entry| entry.0);
+        matches
+            .sort_unstable_by_key(|&(i, score, _)| (Some(i) != nearest, std::cmp::Reverse((score, i))));
+        for (i, score, line) in matches {
+            if notes.len() == 4 {
+                break;
+            }
+            if score < 2 && Some(i) != nearest {
+                continue;
+            }
+            let line: String = line.trim().chars().take(100).collect();
+            let label = if in_group {
+                "之前的群聊记录"
+            } else {
+                "对方在之前聊天里提过"
+            };
+            let note = format!("{label}：“{line}”");
+            if !line.is_empty() && !notes.contains(&note) {
+                notes.push(note);
+            }
+        }
+        (recent.to_vec(), notes)
+    }
+
+    fn utterance(text: &str, in_group: bool) -> &str {
+        if in_group {
+            text.split_once('：').map_or(text, |(_, spoken)| spoken)
+        } else {
+            text
+        }
+    }
+
+    fn pairs(text: &str) -> HashSet<(char, char)> {
+        text.chars()
+            .zip(text.chars().skip(1))
+            .filter(|(a, b)| a.is_alphanumeric() && b.is_alphanumeric())
+            .collect()
+    }
+}
+
+mod voice {
+    use super::*;
+
+    impl Conversation {
+        pub(super) async fn voice_command(&self, ctx: &Context<'_>, content: &str) -> Result<Reply> {
+            if !ctx.voice {
+                return Ok(Reply::Text("这会儿发不了语音，我们先用文字聊吧。".into()));
+            }
+            let spoken = if !content.is_empty() {
+                content.to_owned()
+            } else if let Some(last) = self
+                .record
+                .history
+                .iter()
+                .rev()
+                .find(|item| item["role"] == "assistant")
+                .and_then(|item| item["content"].as_str())
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+            {
+                last.to_owned()
+            } else {
+                return Ok(Reply::Text(
+                    "还没有可以朗读的上一条回复，可以直接发送「/语音 要说的话」。".into(),
+                ));
+            };
+            Ok(
+                match synthesize_voice(ctx, &spoken, ChannelSpeech::default()).await {
+                    Ok(audio) => self.voice_reply(ctx, spoken, audio).await,
+                    Err(error) => Reply::Text(voice_fallback(&spoken, &error)),
+                },
+            )
+        }
+
+        pub(super) async fn voice_reply(
+            &self,
+            ctx: &Context<'_>,
+            spoken: String,
+            audio: Bytes,
+        ) -> Reply {
+            let caption = if self.qq {
+                None
+            } else {
+                self.voice_caption(ctx, &spoken).await
+            };
+            Reply::Voice {
+                caption,
+                spoken,
+                audio,
+            }
+        }
+
+        pub(in crate::companion_channels) async fn voice_caption(
+            &self,
+            ctx: &Context<'_>,
+            spoken: &str,
+        ) -> Option<String> {
+            let line: String = spoken.trim().chars().take(500).collect();
+            if !line.chars().any(crate::voice::is_kana) {
+                return Some(line);
+            }
+            let chat = ctx.app.chat.as_ref()?;
+            let message = [json!({"role":"user","content":line})];
+            let reply = tokio::time::timeout(
+                Duration::from_secs(15),
+                chat.channel_turn(
+                    ctx.app,
+                    ctx.character,
+                    &self.session,
+                    &message,
+                    ChannelTurnOptions {
+                        caption_only: true,
+                        provider: ctx.chat_provider,
+                        ..Default::default()
+                    },
+                    ctx.cancel,
+                ),
+            )
+            .await
+            .ok()?
+            .ok()?;
+            let caption = reply.text.trim();
+            (!caption.is_empty()).then(|| caption.chars().take(500).collect())
+        }
+    }
+
+    pub(super) fn voice_fallback(spoken: &str, error: &ApiError) -> String {
+        eprintln!("QQ 语音合成失败：{}", error.code);
+        format!("{}\n{spoken}", DeliveryIssue::Voice.fallback())
+    }
+
+    pub(super) async fn synthesize_voice(
+        ctx: &Context<'_>,
+        text: &str,
+        options: ChannelSpeech<'_>,
+    ) -> Result<Bytes> {
+        let voice = ctx
+            .app
+            .voice
+            .as_ref()
+            .ok_or_else(|| ApiError::new(409, "VOICE_DISABLED", "语音服务未启用"))?;
+        voice
+            .synthesize_channel_mp3(ctx.app, text, ctx.voice_profile, options, ctx.cancel)
+            .await
     }
 }

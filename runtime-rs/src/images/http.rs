@@ -1,18 +1,16 @@
-mod result;
-mod result_part;
 mod submission;
 
-use super::{Result, Service, generation, remote};
+use super::{ApiError, Output, Result, Service, generation, inputs, remote};
 use crate::AppState;
 pub(super) use crate::http_media::result::PART_BYTES;
 use axum::{
     Extension, Json, Router,
+    body::Bytes,
     extract::{ConnectInfo, DefaultBodyLimit, OriginalUri, Path, Query, State},
-    http::{HeaderMap, HeaderValue, StatusCode, header},
+    http::{HeaderMap, HeaderValue, Method, StatusCode, header},
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use result::result;
 use serde_json::{Value, json};
 use std::{collections::HashMap, net::SocketAddr, sync::Arc};
 use submission::{create, upload_raw};
@@ -267,4 +265,150 @@ async fn cancel(
         StatusCode::OK
     };
     response(result, status)
+}
+
+struct SharedBytes(Arc<Vec<u8>>);
+impl AsRef<[u8]> for SharedBytes {
+    fn as_ref(&self) -> &[u8] {
+        self.0.as_slice()
+    }
+}
+
+async fn serve_result_part(
+    source: crate::http_media::Source,
+    total: u64,
+    digest: &str,
+    index: &str,
+    count: Option<&String>,
+    method: &Method,
+) -> Result<Response> {
+    use crate::http_media::{Source, result as result_media};
+    let (start, size) = result_media::part_bounds(
+        total,
+        index,
+        count,
+        "分片从 0 开始，编号超出原图范围",
+        "每次可取 1 至 16 片原图",
+    )?;
+    let bytes = match source {
+        Source::Bytes(bytes) => bytes.slice(start as usize..start as usize + size),
+        Source::Opened(mut file, cancel) => tokio::select! {
+            _ = cancel.cancelled() => return Err(inputs::cancelled()),
+            bytes = result_media::read_part(&mut file, start, size) => bytes?,
+        },
+        Source::Path(_) => return Err(ApiError::new(500, "RESULT_SOURCE_INVALID", "原图尚未打开")),
+    };
+    Ok(result_media::part_response(method, bytes, start, total, digest))
+}
+
+async fn result(
+    State(state): State<AppState>,
+    Extension(http): Extension<Arc<Http>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    OriginalUri(uri): OriginalUri,
+    Path(id): Path<String>,
+    Query(query): Query<HashMap<String, String>>,
+    headers: HeaderMap,
+    method: Method,
+) -> Response {
+    use crate::http_media::{Source, result as result_media};
+    let result = async {
+        state.host.check_running()?;
+        let owner = generation::request_owner(&headers, peer, &query);
+        let family = family(&uri);
+        let lineart = uri.path().ends_with("/lineart");
+        let output = http.service.result(&id, &owner, family).await?;
+        let (output, etag) = if lineart {
+            (
+                http.service.lineart_result(&id, &owner, output).await?,
+                None,
+            )
+        } else {
+            let etag = if http
+                .service
+                .backend
+                .remote_store()
+                .is_some_and(|store| store.owner == owner)
+            {
+                let receipt = http.service.get_job(&id, &owner, family).await?;
+                if receipt["resultBytes"].as_u64() != Some(output.len()) {
+                    return Err(ApiError::new(
+                        409,
+                        "RESULT_CHANGED",
+                        "原图与回执长度不符，请重新查询任务",
+                    ));
+                }
+                let sha = receipt["resultSha256"]
+                    .as_str()
+                    .filter(|sha| sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_hexdigit()))
+                    .ok_or_else(|| {
+                        ApiError::new(
+                            409,
+                            "RESULT_DIGEST_MISSING",
+                            "原图暂缺校验值，请重新查询任务",
+                        )
+                    })?;
+                Some(format!("\"{sha}\""))
+            } else {
+                None
+            };
+            (output, etag)
+        };
+        let mime = output.mime().to_string();
+        let (source, length) = match output {
+            Output::Bytes { bytes, .. } => {
+                let length = bytes.len() as u64;
+                (Source::Bytes(Bytes::from_owner(SharedBytes(bytes))), length)
+            }
+            Output::File { path, bytes, .. } => {
+                let root =
+                    tokio::fs::canonicalize(http.service.config.runtime_root.join("outputs/anima"))
+                        .await?;
+                let file = tokio::fs::canonicalize(path).await?;
+                if !file.starts_with(root) {
+                    return Err(ApiError::new(404, "RESULT_NOT_FOUND", "结果不存在"));
+                }
+                let file = tokio::fs::File::open(file).await?;
+                let stat = file.metadata().await?;
+                if !stat.is_file() {
+                    return Err(ApiError::new(404, "RESULT_NOT_FOUND", "结果不存在"));
+                }
+                if stat.len() != bytes {
+                    return Err(ApiError::new(409, "RESULT_CHANGED", "原图在读取前发生变化"));
+                }
+                (
+                    Source::Opened(file, http.service.shutdown.clone()),
+                    stat.len(),
+                )
+            }
+        };
+        if let Some(part) = query.get("part") {
+            if headers.contains_key(header::RANGE) {
+                return Err(ApiError::invalid(
+                    "分片请求无需 Range；请单独使用 part 或 Range",
+                ));
+            }
+            let digest = etag
+                .as_deref()
+                .and_then(|value| value.strip_prefix('"')?.strip_suffix('"'))
+                .ok_or_else(|| ApiError::invalid("分片只适用于带 SHA-256 回执的远程成图"))?;
+            return serve_result_part(source, length, digest, part, query.get("count"), &method)
+                .await;
+        }
+        result_media::stream(
+            &method,
+            &headers,
+            length,
+            &mime,
+            etag.as_deref(),
+            source,
+            http.service.shutdown.clone(),
+        )
+        .await
+    }
+    .await;
+    match result {
+        Ok(response) => response,
+        Err(error) => error.into_response(),
+    }
 }

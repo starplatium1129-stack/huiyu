@@ -14,13 +14,10 @@ mod batches;
 mod cast;
 pub(crate) use cast::fusion_scene_is_wardrobe_free;
 pub(crate) mod companion;
-mod details;
 mod history;
 mod krea;
 mod layout;
-mod legacy;
 mod library;
-mod preview;
 mod submission;
 pub(crate) mod upscale;
 use library::{PreparedScene, RecipeLibrary, recipe_missing, studio_wardrobe, unavailable};
@@ -303,4 +300,238 @@ async fn draw(
     }
     .await;
     http::response(result, StatusCode::ACCEPTED)
+}
+
+mod details {
+    use super::*;
+
+    pub(super) async fn recipe_detail(
+        State(state): State<crate::AppState>,
+        Extension(muse): Extension<Arc<Muse>>,
+        Path((kind, id)): Path<(String, String)>,
+    ) -> Response {
+        if let Some(response) = muse.search_limit.check(false) {
+            return response;
+        }
+        http::response(describe(&state, kind, id).await, StatusCode::OK)
+    }
+
+    pub(super) async fn describe(state: &crate::AppState, kind: String, id: String) -> Result<Value> {
+        state.host.check_running()?;
+        let config = state.config.clone();
+        tokio::task::spawn_blocking(move || {
+                if !matches!(kind.as_str(), "character" | "scene" | "blueprint" | "outfit") || id.is_empty() || id.len() > 180 {
+                    return Err(ApiError::invalid("请选择目录返回的场景、蓝图或服装 ID"));
+                }
+                if kind == "character" {
+                    let catalog = crate::catalog::Catalog::open_readonly(crate::catalog::Options::from_config(&config))?;
+                    let id = catalog.remote_character_id(&id)?;
+                    let record = catalog.get(&kind, &id)?;
+                    let profile = &record.data["profile"];
+                    let popular = &record.data["popular"];
+                    return Ok(json!({"character":{"id":id,"title":profile.get("name").unwrap_or(&popular["displayName"]),
+                        "franchise":popular.get("franchise").unwrap_or(&profile["source"]),
+                        "characterTokens":popular["characterTokens"],"copyrightTokens":popular["copyrightTokens"],
+                        "identityTokens":popular["identityTokens"],"identityProse":popular["identityProse"],
+                        "visualDna":profile["visual_dna"]}}));
+                }
+                let library = RecipeLibrary::new(&config, PathBuf::new())?;
+                let bundled = library.db.query_row("SELECT EXISTS(SELECT 1 FROM recipes WHERE kind=?1 AND id=?2)", [&kind, &id], |row| row.get::<_,bool>(0))?;
+                if kind == "outfit" {
+                    let mut detail = if id.starts_with("studio/") {
+                        let (character,title,tags): (String,String,String) = library.db.query_row("SELECT character,title,tags FROM studio_wardrobe WHERE id=?", [&id],
+                            |row| Ok((row.get(0)?,row.get(1)?,row.get(2)?))).optional()?.ok_or_else(recipe_missing)?;
+                        json!({"characterId":character,"title":title,"tokens":serde_json::from_str::<Value>(&tags)?,"rating":"Unrated"})
+                    } else {
+                        let record = library.catalog.get(&kind,&id)?;
+                        let outfit = &record.data["outfit"];
+                        json!({"characterId":record.data["characterId"],"title":outfit["name"],"tokens":outfit["tokens"],"prose":outfit["prose"],
+                            "rating":library.catalog.remote_rating(&kind,&id)?})
+                    };
+                    detail["id"] = json!(id);
+                    detail["kind"] = json!(kind);
+                    detail["compatibleModels"] = if bundled { json!(recipe_models()) } else { json!([]) };
+                    return Ok(json!({"outfit":detail}));
+                }
+                let record = library.catalog.get(&kind, &id)?;
+                let data = &record.data;
+                let (seed, source) = if let Some(seed) = data["seed"].as_u64().filter(|seed| *seed <= MAX_SEED) {
+                    (Some(seed), Some("scene"))
+                } else {
+                    let seed = data["audit"]["seed"].as_u64().filter(|seed| *seed <= MAX_SEED);
+                    (seed, seed.map(|_| "reference"))
+                };
+                Ok(json!({"scene":{"kind":kind,"id":id,"title":data["title"],
+                    "characterId":data.get("characterId").unwrap_or(&data["char"]),"outfitId":data["outfitId"],
+                    "size":data["recommendedSize"],"seed":seed,"seedSource":source,"variants":1,"maxVariants":MAX_VARIANTS,"hasBundledRecipe":bundled,
+                    "compatibleModels":if bundled { json!(recipe_models()) } else { json!([]) }}}))
+            }).await.map_err(|_| unavailable())?
+    }
+}
+
+mod preview {
+    use super::*;
+
+    pub(super) async fn draw_preview(
+        State(state): State<crate::AppState>,
+        Extension(muse): Extension<Arc<Muse>>,
+        Json(mut input): Json<Value>,
+    ) -> Response {
+        if let Some(response) = muse.search_limit.check(false) {
+            return response;
+        }
+        let result = async {
+            state.host.check_running()?;
+            input
+                .as_object_mut()
+                .ok_or_else(|| ApiError::invalid("预览请求体必须是 JSON 对象"))?
+                .remove("requestKey");
+            let scene: SceneSelection = serde_json::from_value(input)
+                .map_err(|error| ApiError::invalid(format!("出图参数无效：{error}")))?;
+            let config = state.config.clone();
+            let loras = muse.images.backend.native_settings()?.loras_root;
+            tokio::task::spawn_blocking(move || compile(&config, loras, scene))
+                .await
+                .map_err(|_| unavailable())?
+        }
+        .await;
+        http::response(result, StatusCode::OK)
+    }
+
+    fn compile(config: &crate::config::Config, loras: PathBuf, scene: SceneSelection) -> Result<Value> {
+        // Compile and normalize the same recipe as submission without creating a request receipt.
+        let prepared = submission::prepare_batch(config, loras, vec![scene], None)?
+            .pop()
+            .ok_or_else(unavailable)?;
+        let payload = submission::validate_payload(&prepared.payload, prepared.family)?;
+        let mut result = json!({
+            "preview": true,
+            "modelId": prepared.model_id,
+            "family": prepared.family,
+            "kind": prepared.kind,
+            "id": prepared.id,
+            "variants": prepared.variants,
+            "width": payload["width"],
+            "height": payload["height"],
+            "prompt": payload["prompt"].as_str().unwrap_or_default(),
+            "negative": payload["negative"].as_str().unwrap_or_default(),
+        });
+        for field in [
+            "steps",
+            "cfg",
+            "sampler",
+            "scheduler",
+            "profileId",
+            "loraId",
+            "loraStrength",
+            "styleLoraId",
+            "styleLoraStrength",
+            "styleLoras",
+            "teaCache",
+            "teaCacheThresh",
+            "hiresFix",
+            "hiresScale",
+            "hiresUpscaler",
+            "mossSampler",
+            "mossAcceleration",
+            "mossSpectrumFlexWindow",
+            "mossUpscaleScale",
+        ] {
+            if let Some(value) = payload.get(field).filter(|value| !value.is_null()) {
+                result[field] = value.clone();
+            }
+        }
+        if prepared.family == "krea2" {
+            let styles = krea_styles::selection(&payload, true)?;
+            result["prompt"] = json!(krea_styles::prompt(payload["prompt"].as_str().unwrap_or_default(), &styles)?);
+        }
+        if let Some(seed) = prepared.seed {
+            result["seed"] = json!(seed);
+        }
+        Ok(result)
+    }
+}
+
+mod legacy {
+    //! Single catalog draws used the caller's key directly as a family receipt.
+    //! Those receipts survive upgrades and must never be dispatched a second time.
+    use super::*;
+    use crate::generation::receipts::Receipt;
+
+    pub(super) async fn find(muse: &Muse, key: &str) -> Result<Option<Receipt>> {
+        let owner = &muse.store()?.owner;
+        let mut found = None;
+        for family in ["anima", "moss-image"] {
+            if let Some(receipt) = muse.images.requests.status(key, owner, family).await? {
+                if found.is_some() {
+                    return Err(ApiError::new(
+                        409,
+                        "MUSE_KEY_AMBIGUOUS",
+                        "旧请求在两个模型中用了同一编号，请使用原回执的 statusPath",
+                    ));
+                }
+                found = Some(receipt);
+            }
+        }
+        Ok(found)
+    }
+
+    pub(super) fn matches(receipt: &Receipt, scenes: &mut [PreparedScene]) -> bool {
+        let [scene] = scenes else { return false };
+        if scene.family != receipt.family || scene.variants != 1 || scene.kind == "prompt" {
+            return false;
+        }
+        // The old single-draw route only inserted the seed when the caller supplied it.
+        if let Some(seed) = scene.seed {
+            scene.payload["seed"] = json!(seed);
+        }
+        crate::storage::json_fingerprint(&scene.payload) == receipt.fingerprint
+    }
+
+    pub(super) async fn view(muse: &Muse, receipt: Receipt) -> Result<Value> {
+        let key = receipt.request_key.clone();
+        let family = receipt.family.clone();
+        let route = generation::remote_images::image_route(&family).unwrap();
+        let direct = format!("/api/{route}/requests/{key}");
+        let mut response = muse.images.receipt_value(receipt).await?;
+        let job = &response["job"];
+        let rejection = &response["rejected"];
+        let status = job["status"].as_str().unwrap_or_else(|| {
+            if rejection["code"] == "IMAGE_REQUEST_CANCELLED" {
+                "cancelled"
+            } else if rejection.is_object() {
+                "failed"
+            } else {
+                "waiting"
+            }
+        });
+        let mut item = json!({"requestKey":key,"batchKey":key,"family":family,"variant":1,
+            "jobId":job["id"],"status":status,"statusPath":direct,"cancelPath":direct});
+        for field in [
+            "modelId",
+            "seed",
+            "progress",
+            "progressText",
+            "resultAvailable",
+            "resultUrl",
+            "resultBytes",
+            "resultSha256",
+            "generationMs",
+            "finishedAt",
+            "code",
+            "error",
+        ] {
+            item[field] = job[field].clone();
+        }
+        if rejection.is_object() {
+            item["code"] = rejection["code"].clone();
+            item["error"] = rejection["message"].clone();
+        }
+        response["createdAt"] = job["createdAt"].clone();
+        response["batchKey"] = json!(key);
+        response["statusPath"] = json!(format!("/api/muse/batches/{key}"));
+        response["cancelPath"] = json!(direct);
+        response["items"] = json!([item]);
+        Ok(response)
+    }
 }

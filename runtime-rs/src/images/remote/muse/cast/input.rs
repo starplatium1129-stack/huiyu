@@ -227,6 +227,22 @@ pub(super) fn format_custom_outfit_caption(prompt: &str) -> String {
     }
 }
 
+pub(super) fn parse_outfit_override<'a>(
+    outfit_id: Option<&'a str>,
+    outfit_prompt: Option<&'a str>,
+) -> Result<(Option<&'a str>, Option<&'a str>)> {
+    let trimmed_id = outfit_id.map(str::trim).filter(|s| !s.is_empty());
+    let trimmed_prompt = outfit_prompt.map(str::trim).filter(|s| !s.is_empty());
+    if let (Some(id), Some(_)) = (trimmed_id, trimmed_prompt)
+        && !is_clear_outfit_sentinel(id)
+    {
+        return Err(ApiError::invalid(
+            "同一角色请只传 outfitId 或 outfitPrompt 中的一项（自定义服装时省略 outfitId 或设为 none）",
+        ));
+    }
+    Ok((trimmed_id, trimmed_prompt))
+}
+
 pub(super) fn validate_member_bbox(bbox: [f64; 4], name: &str) -> Result<[f64; 4]> {
     let [y1, x1, y2, x2] = bbox;
     if !(y1.is_finite()

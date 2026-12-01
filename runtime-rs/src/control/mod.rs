@@ -1,20 +1,17 @@
 mod actions;
 mod comfy;
-mod hardware;
+use probe::hardware;
 mod http;
 mod inference;
-mod inference_discovery;
 mod inference_setup;
 mod llama;
-mod logs;
 mod native_setup;
 mod operation_journal;
 mod probe;
-mod settings;
 mod setup;
 mod setup_download;
 mod setup_environment;
-mod setup_http;
+use setup::setup_http;
 mod setup_verify;
 mod voice_profiles;
 
@@ -395,5 +392,204 @@ impl ControlService {
             op["message"] = json!(error.unwrap_or("操作完成".into()));
         }
         self.checkpoint_operation(&mut state, true);
+    }
+}
+
+mod logs {
+    use super::*;
+    use crate::file_identity::{self, Identity, Version};
+    use std::{
+        fs::File,
+        io::{Read, Seek, SeekFrom},
+        path::Path,
+    };
+
+    type Stamp = (Identity, Version);
+    struct Tail {
+        stamp: Stamp,
+        lines: Vec<Arc<String>>,
+    }
+    #[derive(Default)]
+    pub(super) struct Cache {
+        // Fixed runtime paths only; no handles or unredacted log contents survive a read.
+        tails: [Option<Tail>; 3],
+    }
+    fn stamp(file: &File) -> std::io::Result<Stamp> {
+        Ok((file_identity::opened(file)?, Version::of(file)?))
+    }
+    fn current(file: &File, path: &Path, expected: &Stamp) -> bool {
+        stamp(file).ok().as_ref() == Some(expected)
+            && File::open(path).and_then(|file| stamp(&file)).ok().as_ref() == Some(expected)
+    }
+    fn read_tail(
+        service: &ControlService,
+        path: &Path,
+        previous: Option<Tail>,
+    ) -> std::io::Result<(Vec<Arc<String>>, Option<Tail>)> {
+        // Reopen on every poll, including hits: deletion, replacement and denied
+        // read access must never be hidden by a remembered tail.
+        let mut file = File::open(path)?;
+        let before = stamp(&file).ok();
+        if let Some(previous) = previous
+            && before.as_ref() == Some(&previous.stamp)
+            && current(&file, path, &previous.stamp)
+        {
+            return Ok((previous.lines.clone(), Some(previous)));
+        }
+        let length = file.metadata()?.len();
+        file.seek(SeekFrom::Start(length.saturating_sub(64 * 1024)))?;
+        let mut bytes = Vec::new();
+        (&mut file).take(64 * 1024).read_to_end(&mut bytes)?;
+        let text = String::from_utf8_lossy(&bytes);
+        let mut lines: Vec<_> = text
+            .lines()
+            .rev()
+            .filter(|line| !line.is_empty())
+            .take(30)
+            .map(|line| Arc::new(service.redact(line)))
+            .collect();
+        lines.reverse();
+        // Reuse the existing identity/version authority, including change time.
+        // Unstable reads or unsupported identity APIs keep the ordinary fresh-read path.
+        let next = before
+            .filter(|before| current(&file, path, before))
+            .map(|stamp| Tail {
+                stamp,
+                lines: lines.clone(),
+            });
+        Ok((lines, next))
+    }
+    impl ControlService {
+        pub(super) async fn file_logs(self: &Arc<Self>) -> Vec<Arc<String>> {
+            let cancel = self.shutdown.child_token();
+            let _guard = cancel.clone().drop_guard();
+            let service = self.clone();
+            tokio::task::spawn_blocking(move || {
+                let mut lines = Vec::new();
+                for (index, name) in ["gateway.log", "tunnel.log", "control.log"]
+                    .iter()
+                    .enumerate()
+                {
+                    // A blocking read cannot be interrupted, but dropped requests and
+                    // shutdown must not continue on to the remaining log files.
+                    if cancel.is_cancelled() {
+                        break;
+                    }
+                    let path = service.config.runtime_root.join("logs").join(name);
+                    // Taking first also clears the slot on any open/metadata/read failure.
+                    let previous = service.log_tails.lock().unwrap().tails[index].take();
+                    if let Ok((tail, next)) = read_tail(&service, &path, previous) {
+                        lines.extend(tail);
+                        // Concurrent readers may publish out of order; every later
+                        // reuse still reopens the path and validates the full stamp.
+                        service.log_tails.lock().unwrap().tails[index] = next;
+                    }
+                }
+                lines
+            })
+            .await
+            .unwrap_or_default()
+        }
+    }
+}
+
+mod settings {
+    use super::*;
+    use std::io::Write;
+    impl ControlService {
+        /// A single writer preserves unrelated settings. The lock moves into the
+        /// blocking operation, so HTTP cancellation cannot release it mid-commit.
+        pub(super) async fn patch(&self, patch: Value) -> Result<()> {
+            let effective = self.runtime_settings();
+            for (key, env) in [
+                ("sdHost", "SD_HOST"),
+                ("comfyHost", "COMFY_HOST"),
+                ("ttsHost", "TTS_HOST"),
+                ("ollamaHost", "OLLAMA_HOST"),
+            ] {
+                if std::env::var(env).is_ok_and(|v| !v.is_empty())
+                    && patch.get(key).is_some_and(|value| value != &effective[key])
+                {
+                    return Err(ApiError::new(
+                        409,
+                        "CONFIG_ENV_OVERRIDE",
+                        format!("{key} 由启动环境 {env} 指定，请修改启动环境后重启"),
+                    ));
+                }
+            }
+            let guard = self.config_write.clone().lock_owned().await;
+            if self.shutdown.is_cancelled() {
+                return Err(ApiError::new(503, "SHUTTING_DOWN", "运行时正在退出"));
+            }
+            let root = self.config.runtime_root.clone();
+            let snapshot = self.saved.clone();
+            self.tasks
+                .spawn_blocking(move || -> Result<()> {
+                    let _guard = guard;
+                    std::fs::create_dir_all(&root)?;
+                    let file = root.join("config.json");
+                    let mut saved = match std::fs::read(&file) {
+                        Ok(bytes) => serde_json::from_slice::<Value>(&bytes)?,
+                        Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({}),
+                        Err(e) => return Err(e.into()),
+                    };
+                    let object = saved.as_object_mut().ok_or_else(|| {
+                        ApiError::new(409, "INVALID_SAVED_CONFIG", "现有配置无效，拒绝覆盖")
+                    })?;
+                    let Value::Object(patch) = patch else {
+                        return Err(ApiError::invalid("配置必须为对象"));
+                    };
+                    object.extend(patch);
+                    let mut temp = tempfile::NamedTempFile::new_in(&root)?;
+                    temp.write_all(&serde_json::to_vec_pretty(&saved)?)?;
+                    temp.write_all(b"\n")?;
+                    temp.as_file().sync_all()?;
+                    temp.persist(&file)
+                        .map_err(|error| ApiError::from(error.error))?;
+                    *snapshot.write().unwrap() = saved;
+                    Ok(())
+                })
+                .await
+                .map_err(|_| ApiError::new(503, "CONFIG_WRITE_FAILED", "配置保存失败"))??;
+            self.state.lock().unwrap().health_at = None;
+            Ok(())
+        }
+        pub(super) fn config_view(&self) -> Value {
+            let mut result = self.settings();
+            let saved = self.saved.read().unwrap();
+            let mut target = result.clone();
+            for (key, env) in [
+                ("sdHost", "SD_HOST"),
+                ("comfyHost", "COMFY_HOST"),
+                ("ttsHost", "TTS_HOST"),
+                ("ollamaHost", "OLLAMA_HOST"),
+            ] {
+                if std::env::var(env).is_ok_and(|s| !s.is_empty()) {
+                    continue;
+                }
+                if let Some(value) = saved[key]
+                    .as_str()
+                    .and_then(|s| crate::upstream::local_url(s).ok())
+                {
+                    target[key] = json!(value.origin().ascii_serialization());
+                }
+            }
+            if saved["voices"].is_object() {
+                target["voices"] = saved["voices"].clone();
+            }
+            target["ttsEngine"] = json!(super::default_tts_engine(&saved));
+            target["ttsApi"] = super::public_tts_api(&saved);
+            let restart = ["sdHost", "comfyHost", "ollamaHost"]
+                .iter()
+                .any(|key| target[*key] != result[*key]);
+            result["savedConfig"] = target;
+            result["restartRequired"] = json!(restart);
+            result["message"] = json!(if restart {
+                "配置已保存，重新启动应用后生效"
+            } else {
+                "配置已保存并生效"
+            });
+            result
+        }
     }
 }

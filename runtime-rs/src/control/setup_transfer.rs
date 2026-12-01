@@ -2,10 +2,6 @@ use super::*;
 use crate::download_transport::{self as transfer, CopyError, CopyEvent, Error};
 use tokio::io::AsyncSeekExt;
 use tokio::io::AsyncWriteExt;
-#[path = "setup_download/ranges.rs"]
-mod ranges;
-#[path = "setup_sources.rs"]
-mod sources;
 
 fn error(error: Error) -> ApiError {
     match error {
@@ -371,4 +367,373 @@ fn civitai_failure(status: &str) -> ApiError {
             "Civitai 下载来源不可达或需要登录{status}；可从来源页面下载固定版本，在准备页填写已有权重路径后继续，编码器和 VAE 仍会单独准备"
         ),
     )
+}
+
+mod ranges {
+    use super::*;
+    use futures_util::{StreamExt, stream};
+    use std::{
+        convert::Infallible,
+        sync::atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed},
+    };
+
+    pub(super) const MIN_BYTES: u64 = 128 * 1024 * 1024;
+    const SEGMENT_BYTES: u64 = 16 * 1024 * 1024;
+    const CONCURRENCY: usize = 3;
+    const HEADER_TIMEOUT: Duration = Duration::from_secs(20);
+    const IDLE_TIMEOUT: Duration = Duration::from_secs(25);
+
+    struct Progress {
+        received: AtomicU64,
+        retrying: AtomicUsize,
+    }
+
+    pub(super) enum Outcome {
+        Complete(u64),
+        Resume { try_other_source: bool },
+    }
+
+    pub(super) async fn write(
+        plan: &DownloadPlan,
+        source: &str,
+        client: &reqwest::Client,
+        send: &Sender<Value>,
+        cancel: &CancellationToken,
+        output: &mut tokio::io::BufWriter<tokio::fs::File>,
+        start: u64,
+    ) -> Result<Outcome> {
+        stopped(cancel, send)?;
+        let url = url::Url::parse(source).map_err(|_| ApiError::invalid("模型来源地址无效"))?;
+        let host = url.host_str().unwrap_or_default();
+        let total = plan.spec.bytes;
+        let progress = Progress {
+            received: AtomicU64::new(start),
+            retrying: AtomicUsize::new(0),
+        };
+        let mut speed = Speed::new(start);
+        let mut tick = tokio::time::interval(Duration::from_millis(250));
+        tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+        output
+            .seek(std::io::SeekFrom::Start(start))
+            .await
+            .map_err(io_error)?;
+        download_progress(plan, send, "connecting", host, start, None);
+
+        // Ordered writes retain the pre-existing .part format and bound buffered
+        // data to three segments per active file. A drop can only lose the window.
+        let mut jobs = stream::iter((start..total).step_by(SEGMENT_BYTES as usize))
+            .map(|start| {
+                let end = (start + SEGMENT_BYTES).min(total) - 1;
+                fetch_segment(client, &url, start, end, total, cancel, &progress)
+            })
+            .buffered(CONCURRENCY);
+        let mut committed = start;
+        loop {
+            tokio::select! {
+                biased;
+                _ = cancel.cancelled() => return Err(error(Error::Cancelled)),
+                segment = jobs.next() => {
+                    let Some((bytes, result)) = segment else { break };
+                    stopped(cancel, send)?;
+                    if matches!(result, Err(Error::Cancelled)) {
+                        return Err(error(Error::Cancelled));
+                    }
+                    output.write_all(&bytes).await.map_err(io_error)?;
+                    committed += bytes.len() as u64;
+                    if let Err(failure) = result {
+                        output.flush().await.map_err(io_error)?;
+                        let try_other_source = !matches!(failure, Error::Range | Error::Status(200 | 416));
+                        let _ = send.try_send(json!({
+                            "type":"progress","modelId":plan.id,"phase":"retrying",
+                            "bytesRead":committed,"expectedBytes":total,
+                            "message":"分段连接不可用，正在从已写入的位置继续",
+                        }));
+                        return Ok(Outcome::Resume { try_other_source });
+                    }
+                }
+                _ = tick.tick() => {
+                    stopped(cancel, send)?;
+                    let received = progress.received.load(Relaxed);
+                    let rate = speed.sample(received);
+                    let retrying = progress.retrying.load(Relaxed) > 0;
+                    let _ = send.try_send(json!({
+                        "type":"progress","modelId":plan.id,
+                        "phase":if retrying {"retrying"} else if received > start {"downloading"} else {"connecting"},
+                        "bytesRead":received,"expectedBytes":total,"source":host,"bytesPerSecond":rate,
+                        "message":if retrying {"连接波动，正在重试分段"} else {"并行分段下载"},
+                    }));
+                }
+            }
+        }
+        download_progress(
+            plan,
+            send,
+            "downloading",
+            host,
+            committed,
+            speed.sample(committed),
+        );
+        Ok(Outcome::Complete(committed))
+    }
+
+    async fn fetch_segment(
+        client: &reqwest::Client,
+        url: &url::Url,
+        start: u64,
+        end: u64,
+        total: u64,
+        cancel: &CancellationToken,
+        progress: &Progress,
+    ) -> (Vec<u8>, std::result::Result<(), Error>) {
+        let mut bytes = Vec::with_capacity((end - start + 1) as usize);
+        for attempt in 0..3 {
+            let offset = start + bytes.len() as u64;
+            let mut headers = reqwest::header::HeaderMap::new();
+            headers.insert("range", format!("bytes={offset}-{end}").parse().unwrap());
+            let response =
+                transfer::response(client, url.clone(), headers, HEADER_TIMEOUT, cancel, false).await;
+            let mut delay =
+                Duration::from_millis((1000 << attempt) + (start / SEGMENT_BYTES % 7) * 120);
+            let failure = match response {
+                Ok(response) => match transfer::partial_range(&response, offset, end, total, None) {
+                    Ok(()) => {
+                        let mut last = offset;
+                        let copied = transfer::copy(
+                            response,
+                            &mut bytes,
+                            offset,
+                            end + 1,
+                            IDLE_TIMEOUT,
+                            cancel,
+                            |event| {
+                                if let CopyEvent::AfterWrite { received, .. } = event {
+                                    progress.received.fetch_add(received - last, Relaxed);
+                                    last = received;
+                                }
+                                Ok::<_, Infallible>(())
+                            },
+                        )
+                        .await;
+                        match copied {
+                            Ok(_) => return (bytes, Ok(())),
+                            Err(CopyError::Transfer(Error::Size)) => {
+                                progress.received.fetch_sub(last - offset, Relaxed);
+                                bytes.truncate((offset - start) as usize);
+                                Error::Size
+                            }
+                            Err(CopyError::Transfer(failure)) => failure,
+                            Err(CopyError::Observer(never)) => match never {},
+                        }
+                    }
+                    Err(failure) => {
+                        if matches!(failure, Error::Status(429 | 503)) {
+                            delay = retry_after(&response).unwrap_or(delay);
+                        }
+                        failure
+                    }
+                },
+                Err(failure) => failure,
+            };
+            let retryable = matches!(
+                failure,
+                Error::Timeout
+                    | Error::Network
+                    | Error::Incomplete
+                    | Error::Status(408 | 429 | 500..=599)
+            );
+            if !retryable || attempt == 2 || start + bytes.len() as u64 > end {
+                return (bytes, Err(failure));
+            }
+            progress.retrying.fetch_add(1, Relaxed);
+            let cancelled = tokio::select! {
+                biased;
+                _ = cancel.cancelled() => true,
+                _ = tokio::time::sleep(delay) => false,
+            };
+            progress.retrying.fetch_sub(1, Relaxed);
+            if cancelled {
+                return (bytes, Err(Error::Cancelled));
+            }
+        }
+        unreachable!("the last range attempt always returns")
+    }
+
+    fn retry_after(response: &reqwest::Response) -> Option<Duration> {
+        let value = response.headers().get("retry-after")?.to_str().ok()?.trim();
+        let seconds = value.parse::<u64>().ok().or_else(|| {
+            let until = chrono::DateTime::parse_from_rfc2822(value)
+                .ok()?
+                .timestamp();
+            let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_secs() as i64;
+            Some(until.saturating_sub(now).max(0) as u64)
+        })?;
+        Some(Duration::from_secs(seconds.clamp(1, 60)))
+    }
+}
+
+mod sources {
+    //! Race a bounded public-file prefix; never probe credential-bearing mirrors.
+    use super::*;
+    use futures_util::{StreamExt, stream::FuturesUnordered};
+    use std::{
+        collections::HashMap,
+        sync::{LazyLock, Mutex},
+    };
+
+    #[derive(Default)]
+    struct HostHealth {
+        hosts: HashMap<String, i32>,
+    }
+
+    static HOST_HEALTH: LazyLock<Mutex<HostHealth>> =
+        LazyLock::new(|| Mutex::new(HostHealth::default()));
+
+    fn host_key(source: &str) -> Option<String> {
+        url::Url::parse(source)
+            .ok()
+            .and_then(|u| u.host_str().map(str::to_ascii_lowercase))
+    }
+
+    pub(super) fn note_failure(source: &str) {
+        let Some(host) = host_key(source) else {
+            return;
+        };
+        if let Ok(mut state) = HOST_HEALTH.lock() {
+            let entry = state.hosts.entry(host).or_insert(0);
+            *entry = (*entry).min(0).saturating_sub(1).max(-8);
+        }
+    }
+
+    pub(super) fn note_success(source: &str) {
+        let Some(host) = host_key(source) else {
+            return;
+        };
+        if let Ok(mut state) = HOST_HEALTH.lock() {
+            let entry = state.hosts.entry(host).or_insert(0);
+            *entry = (*entry).max(0).saturating_add(1).min(8);
+        }
+    }
+
+    pub(super) fn prioritize(sources: &mut Vec<String>) {
+        if sources.len() < 2 {
+            return;
+        }
+        let Ok(state) = HOST_HEALTH.lock() else {
+            return;
+        };
+        let rank = |source: &str| -> i32 {
+            let score = host_key(source)
+                .and_then(|host| state.hosts.get(&host).copied())
+                .unwrap_or(0);
+            if score < 0 {
+                1
+            } else if score > 0 {
+                -1
+            } else {
+                0
+            }
+        };
+        sources.sort_by_key(|source| rank(source));
+    }
+
+    pub(super) fn model_mirror(plan: &DownloadPlan) -> Option<String> {
+        if !plan.allow_mirror {
+            return None;
+        }
+        static MIRRORS: std::sync::LazyLock<Value> = std::sync::LazyLock::new(|| {
+            serde_json::from_str(include_str!(
+                "../../../tools/inference/managed-model-mirrors.json"
+            ))
+            .expect("bundled model mirror identities")
+        });
+        MIRRORS["files"].as_array()?.iter().find(|file| {
+            file["sourceUrl"] == plan.url
+                && file["bytes"] == plan.spec.bytes
+                && file["sha256"] == plan.spec.sha256
+        })?["mirrorUrl"]
+            .as_str()
+            .map(str::to_owned)
+    }
+
+    pub(super) async fn order(
+        plan: &DownloadPlan,
+        client: &reqwest::Client,
+        cancel: &CancellationToken,
+        sources: &mut Vec<String>,
+        retained: u64,
+    ) -> Result<bool> {
+        prioritize(sources);
+        if sources.len() < 2 || plan.spec.bytes < 32 * 1024 * 1024 {
+            return Ok(false);
+        }
+        let chosen = {
+            let mut attempts = FuturesUnordered::new();
+            for source in sources.iter().cloned() {
+                let client = client.clone();
+                let cancel = cancel.clone();
+                let total = plan.spec.bytes;
+                attempts.push(async move {
+                    probe(&client, &source, total, retained, &cancel)
+                        .await
+                        .then_some(source)
+                });
+            }
+            tokio::select! {
+                biased;
+                _ = cancel.cancelled() => return Err(error(Error::Cancelled)),
+                chosen = async {
+                    while let Some(result) = attempts.next().await {
+                        if result.is_some() { return result; }
+                    }
+                    None
+                } => chosen,
+            }
+        };
+        let Some(chosen) = chosen else {
+            return Ok(false);
+        };
+        note_success(&chosen);
+        sources.retain(|source| source != &chosen);
+        if chosen != plan.url {
+            // A publisher that lost the live probe remains a fallback after the other mirrors.
+            sources.rotate_left(1);
+        }
+        sources.insert(0, chosen);
+        Ok(true)
+    }
+
+    async fn probe(
+        client: &reqwest::Client,
+        source: &str,
+        total: u64,
+        retained: u64,
+        cancel: &CancellationToken,
+    ) -> bool {
+        let bytes = 128 * 1024;
+        let start = retained.max(1024 * 1024).min(total - bytes);
+        let end = start + bytes - 1;
+        let probe = async {
+            let mut headers = reqwest::header::HeaderMap::new();
+            headers.insert("range", format!("bytes={start}-{end}").parse().unwrap());
+            let url = url::Url::parse(source).ok()?;
+            let mut response =
+                transfer::response(client, url, headers, Duration::from_secs(8), cancel, false)
+                    .await
+                    .ok()?;
+            transfer::partial_range(&response, start, end, total, None).ok()?;
+            let mut received = 0;
+            while let Some(chunk) = response.chunk().await.ok()? {
+                received += chunk.len() as u64;
+                if received > bytes {
+                    return None;
+                }
+            }
+            (received == bytes).then_some(())
+        };
+        tokio::select! {
+            biased;
+            _ = cancel.cancelled() => false,
+            result = tokio::time::timeout(Duration::from_secs(8), probe) => matches!(result, Ok(Some(()))),
+        }
+    }
 }
