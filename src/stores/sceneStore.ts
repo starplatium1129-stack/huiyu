@@ -126,6 +126,7 @@ export const useSceneStore = defineStore('scenes', () => {
   const sceneTitles = shallowRef(new Map<string, string>())
   let cachedCuration: CurationData = {}
   const popularCharacters = shallowRef<PopularCharacter[]>([])
+  let popularById = new Map<string, PopularCharacter>()
   const blueprintCatalog = useBlueprintCatalog(() => fetchJson('scene-blueprints.json', version.value))
   const { sceneBlueprints, loadBlueprintCharacter, hasBlueprintCharacter } = blueprintCatalog
 
@@ -156,12 +157,22 @@ export const useSceneStore = defineStore('scenes', () => {
     { file: 'loras.json', required: false, parse: (raw) => requireDataRecords(raw, 'LoRA资料'), apply: (d) => { loras.value = d as LoraMeta[] } },
     { file: 'tags.json', required: false, parse: (raw) => (Array.isArray(raw) ? raw : []), apply: (d) => { tags.value = d as TagMeta[] } },
     { file: 'presets.json', required: false, parse: (raw) => raw ?? [], apply: (d) => { presets.value = d as Record<string, unknown> | unknown[] } },
-    { file: 'popular-characters.json', required: true, parse: (raw) => parsePopularCharactersAsync(requireDataCollection(raw, 'characters')), apply: (d) => { popularCharacters.value = d as PopularCharacter[]; adoptCatalogPendingPortraits(d) } },
+    {
+      file: 'popular-characters.json', required: true,
+      parse: (raw) => parsePopularCharactersAsync(requireDataCollection(raw, 'characters')),
+      apply: (d) => {
+        const list = d as PopularCharacter[]
+        popularCharacters.value = list
+        popularById = new Map(list.map(character => [character.id, character]))
+        adoptCatalogPendingPortraits(list)
+      },
+    },
   ]
 
   const directorySpec: MetaSpec = {
     file: 'popular-directory.json', required: true,
     read: (_epoch, version) => {
+      if (metaOk.has('popular-characters.json')) return Promise.resolve(toRaw(popularCharacters.value))
       const fallback = () => fetchJson<unknown>('popular-characters.json', version)
       return isLocalStudioHost() ? fetchJson('popular-directory.json', version, fallback) : fallback()
     },
@@ -180,11 +191,20 @@ export const useSceneStore = defineStore('scenes', () => {
         ? fullProfiles() : fetchJson('character-archive.json', version, fullProfiles)
     },
     parse: raw => requireDataRecords(raw, '角色档案'),
-    apply: data => { archiveProfiles.value = data as Array<Record<string, unknown>>; adoptCatalogPendingPortraits(data) },
+    apply: data => {
+      const profiles = data as Array<Record<string, unknown>>
+      archiveProfiles.value = profiles
+      // Supply non-graph profiles to shell callers without marking full characters.json (with relationshipGraph) loaded.
+      if (!metaOk.has('characters.json')) characters.value = profiles
+      adoptCatalogPendingPortraits(profiles)
+    },
   }
   const drawingProfilesSpec: MetaSpec = {
     file: 'character-drawing.json', required: true,
     read: async (epoch, version) => {
+      if (metaOk.has('character-archive.json') && !metaOk.has('characters.json')) {
+        return toRaw(archiveProfiles.value)
+      }
       const fullProfiles = async () => {
         const read = await loadMetaSpec(metadata('characters.json'), epoch, version)
         if (!read.ok) throw read.error
@@ -200,16 +220,29 @@ export const useSceneStore = defineStore('scenes', () => {
     file: 'scenes.json', required: true,
     read: (epoch, version) => {
       if (loaded.value) return Promise.resolve(toRaw(scenes.value))
+      if (shardCache.shared?.epoch === epoch && shardCache.nene?.epoch === epoch && shardCache.natsume?.epoch === epoch) {
+        return Promise.resolve(mergeScenes(shardCache.shared.list, shardCache.nene.list, shardCache.natsume.list))
+      }
       const shards = () => Promise.all((['shared', 'nene', 'natsume'] as const)
         .map(shard => loadShard(shard, epoch, version))).then(lists => mergeScenes(...lists))
       return isLocalStudioHost() ? fetchJson('scenes.json', version, shards) : shards()
     },
     parse: raw => sortScenes(requireDataRecords(raw, '工作台场景') as Scene[]),
-    apply: data => { scenes.value = data as Scene[] },
+    apply: data => {
+      const all = data as Scene[]
+      scenes.value = all
+      const grouped: Record<ShardChar, Scene[]> = { nene: [], natsume: [], shared: [] }
+      for (const scene of all) grouped[resolveShard(String(scene.char || ''))].push(scene)
+      shardCache.nene = { epoch: loadEpoch, list: grouped.nene }
+      shardCache.natsume = { epoch: loadEpoch, list: grouped.natsume }
+      shardCache.shared = { epoch: loadEpoch, list: grouped.shared }
+      loaded.value = true
+    },
   }
   const titlesSpec: MetaSpec = {
     file: 'scene-titles.json', required: true,
     read: (epoch, version) => {
+      if (loaded.value || metaOk.has('scenes.json')) return Promise.resolve(toRaw(scenes.value))
       const fallback = () => Promise.all((['shared', 'nene', 'natsume'] as const)
         .map(shard => loadShard(shard, epoch, version))).then(lists => mergeScenes(...lists))
       return isLocalStudioHost() ? fetchJson('scene-titles.json', version, fallback) : fallback()
@@ -291,7 +324,7 @@ export const useSceneStore = defineStore('scenes', () => {
   const loadPresetCatalog = () => loadOne(metadata('presets.json'))
   const loadPopularCharacters = (priority?: 'high' | 'low' | 'auto') => loadOne(metadata('popular-characters.json'), priority)
   const loadedPopularCharacter = (id: string) => metaOk.has('popular-characters.json')
-    ? popularCharacters.value.find(character => character.id === id) : undefined
+    ? popularById.get(id) : undefined
   const loadCharacterDirectory = () => loadOne(directorySpec)
   const loadSceneTitles = () => loadOne(titlesSpec)
   const loadCuration = () => loadOne(metadata('curation.json'))
@@ -359,7 +392,7 @@ export const useSceneStore = defineStore('scenes', () => {
       directoryCharacters.value = []; sceneTitles.value = new Map(); cachedCuration = {}
       scenes.value = []; curation.value = {}; characters.value = []; archiveProfiles.value = []; drawingProfiles.value = []; loras.value = []
       adoptCatalogPendingPortraits([])
-      tags.value = []; presets.value = []; popularCharacters.value = []
+      tags.value = []; presets.value = []; popularCharacters.value = []; popularById = new Map()
       error.value = null
     }
     // Do not cancel or clear old transports here. Their completion handlers
@@ -432,7 +465,9 @@ export const useSceneStore = defineStore('scenes', () => {
 
   function loadCharacterShell(force = false): Promise<void> {
     if (force) invalidate()
-    return loadMeta([metadata('characters.json'), metadata('popular-characters.json')])
+    const profileSpec = metaOk.has('characters.json') || !isLocalStudioHost()
+      ? metadata('characters.json') : archiveSpec
+    return loadMeta([profileSpec, metadata('popular-characters.json')])
   }
   function loadDrawingCatalog() {
     const files = ['curation.json', 'loras.json', 'tags.json']

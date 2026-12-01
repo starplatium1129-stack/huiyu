@@ -214,7 +214,7 @@ async fn change(
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Import {
-    snapshot: Value,
+    snapshot: import::ImportSnapshot,
     #[serde(default)]
     preview: bool,
 }
@@ -226,7 +226,7 @@ async fn import(
 ) -> Result<Response> {
     authorize(&app, &headers, peer)?;
     submission(&app, &headers, body, |c, body: Import| {
-        c.import(&body.snapshot, body.preview)
+        c.import_snapshot_with_policy(body.snapshot, body.preview, import::Policy::Strict)
     })
     .await
 }

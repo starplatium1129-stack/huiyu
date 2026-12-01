@@ -146,19 +146,27 @@ export async function parsePopularCharactersAsync(value: unknown): Promise<Popul
     : Array.isArray(value) ? value : []
   const list: PopularCharacter[] = []
   let deadline = performance.now() + 50
-  for (const item of source) {
+  for (let i = 0; i < source.length; i++) {
     try {
-      const parsed = parsePopularCharacter(item)
+      const parsed = parsePopularCharacter(source[i])
       if (parsed !== null) list.push(parsed)
     } catch (error) {
       console.warn('[popular-data] 跳过无效角色条目：', error instanceof Error ? error.message : String(error))
     }
-    if (performance.now() >= deadline) {
+    if ((i & 31) === 31 && performance.now() >= deadline) {
       await yieldToMainThread()
       deadline = performance.now() + 50
     }
   }
   return finalizePopularCharacters(list)
+}
+
+function sameStringList(raw: unknown, expected: readonly string[]): boolean {
+  if (!Array.isArray(raw) || raw.length !== expected.length) return false
+  for (let i = 0; i < expected.length; i++) {
+    if (raw[i] !== expected[i]) return false
+  }
+  return true
 }
 
 export function parseSceneBlueprint(value: unknown): SceneBlueprint | null {
@@ -170,8 +178,8 @@ export function parseSceneBlueprint(value: unknown): SceneBlueprint | null {
     const prose = generatedRecipe.engine === 'krea2' ? generatedRecipe.prompt : ''
     const tokens = generatedRecipe.engine === 'krea2' ? [] : [generatedRecipe.prompt]
     const negative = generatedRecipe.negative ? [generatedRecipe.negative] : []
-    if (value.promptProse !== prose || JSON.stringify(value.promptTokens) !== JSON.stringify(tokens)
-      || JSON.stringify(value.negativeTokens) !== JSON.stringify(negative)) throw new Error('生成场景提示词与保存配方不一致')
+    if (value.promptProse !== prose || !sameStringList(value.promptTokens, tokens)
+      || !sameStringList(value.negativeTokens, negative)) throw new Error('生成场景提示词与保存配方不一致')
   }
   return {
     id,
@@ -236,14 +244,14 @@ export async function parseSceneBlueprintsAsync(value: unknown): Promise<SceneBl
     : Array.isArray(value) ? value : []
   const list: SceneBlueprint[] = []
   let deadline = performance.now() + 50
-  for (const item of source) {
+  for (let i = 0; i < source.length; i++) {
     try {
-      const parsed = parseSceneBlueprint(item)
+      const parsed = parseSceneBlueprint(source[i])
       if (parsed !== null) list.push(parsed)
     } catch (error) {
       console.warn('[popular-data] 跳过无效场景蓝图条目：', error instanceof Error ? error.message : String(error))
     }
-    if (performance.now() >= deadline) {
+    if ((i & 31) === 31 && performance.now() >= deadline) {
       await yieldToMainThread()
       deadline = performance.now() + 50
     }
@@ -253,8 +261,17 @@ export async function parseSceneBlueprintsAsync(value: unknown): Promise<SceneBl
 
 // ── 查询 ──────────────────────────────────────────────────────────────────
 
+const characterIndexCache = new WeakMap<readonly PopularCharacter[], Map<string, PopularCharacter>>()
+const blueprintIndexCache = new WeakMap<readonly SceneBlueprint[], Map<string, SceneBlueprint>>()
+
 export function findCharacter(characters: PopularCharacter[], id: string): PopularCharacter | null {
-  return characters.find(character => character.id === id) ?? null
+  if (characters.length < 16) return characters.find(character => character.id === id) ?? null
+  let index = characterIndexCache.get(characters)
+  if (!index || index.size !== characters.length) {
+    index = new Map(characters.map(character => [character.id, character]))
+    characterIndexCache.set(characters, index)
+  }
+  return index.get(id) ?? null
 }
 
 export function findOutfit(character: PopularCharacter, outfitId: string): PopularOutfit | null {
@@ -266,7 +283,13 @@ export function defaultOutfit(character: PopularCharacter): PopularOutfit {
 }
 
 export function findBlueprint(blueprints: SceneBlueprint[], id: string): SceneBlueprint | null {
-  return blueprints.find(blueprint => blueprint.id === id) ?? null
+  if (blueprints.length < 16) return blueprints.find(blueprint => blueprint.id === id) ?? null
+  let index = blueprintIndexCache.get(blueprints)
+  if (!index || index.size !== blueprints.length) {
+    index = new Map(blueprints.map(blueprint => [blueprint.id, blueprint]))
+    blueprintIndexCache.set(blueprints, index)
+  }
+  return index.get(id) ?? null
 }
 
 export function eligibleBlueprints(

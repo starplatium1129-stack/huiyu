@@ -18,24 +18,30 @@ pub(super) fn export_ancestor(
     }
     if !was_removed || removed {
         let mut history = connection.prepare_cached(
-            "SELECT record,deleted FROM content_history WHERE kind=?1 AND id=?2 AND revision<=?3",
+            "SELECT revision,record,deleted FROM content_history WHERE kind=?1 AND id=?2 AND revision<=?3 ORDER BY revision ASC",
         )?;
         let mut rows = history.query(params![incoming.kind, incoming.id, incoming.revision])?;
+        let mut decoded_by_rev = std::collections::HashMap::new();
         while let Some(row) = rows.next()? {
-            let record: Record = serde_json::from_str(text_column(row, 0)?)?;
-            if same(previous, &record) && was_removed == row.get::<_, bool>(1)? {
+            let revision: i64 = row.get(0)?;
+            let value = codec::decode_history_stream_value(
+                row.get_ref(1)?,
+                1,
+                revision,
+                &mut decoded_by_rev,
+            )?;
+            let record: Record = serde_json::from_value(value)?;
+            if same(previous, &record) && was_removed == row.get::<_, bool>(2)? {
                 return Ok(());
             }
         }
-        let seed: Option<(String, bool)> = connection
-            .query_row(
-                "SELECT record,deleted FROM content_seed WHERE kind=?1 AND id=?2",
-                params![incoming.kind, incoming.id],
-                |row| Ok((row.get(0)?, row.get(1)?)),
-            )
+        let seed: Option<(Record, bool)> = connection
+            .prepare_cached("SELECT record,deleted FROM content_seed WHERE kind=?1 AND id=?2")?
+            .query_row(params![incoming.kind, incoming.id], |row| {
+                Ok((codec::decode_record_column(row, 0)?, row.get(1)?))
+            })
             .optional()?;
         if let Some((record, deleted)) = seed {
-            let record: Record = serde_json::from_str(&record)?;
             if same(previous, &record) && was_removed == deleted {
                 return Ok(());
             }
@@ -70,22 +76,17 @@ pub(super) fn older_revision(incoming: &Record, accepted: &Record) -> Result<boo
     Ok(dates.is_none_or(|(incoming, accepted)| incoming <= accepted))
 }
 
-/// Bundle records share a previously accepted upstream baseline. This checks
-/// upstream metadata, never the user's independent local revision counter.
-pub(super) fn seed_update(connection: &Connection, incoming: &Record, removed: bool) -> Result<()> {
-    let seed: Option<(String, bool)> = connection
-        .query_row(
-            "SELECT record,deleted FROM content_seed WHERE kind=?1 AND id=?2",
-            params![incoming.kind, incoming.id],
-            |row| Ok((row.get(0)?, row.get(1)?)),
-        )
-        .optional()?;
-    let Some((encoded, deleted)) = seed else {
-        return Ok(());
-    };
-    let before: Record = serde_json::from_str(&encoded)?;
-    let changed = !same(&before, incoming) || deleted != removed;
-    let before_time = updated_at(&before)?;
+/// Checks an existing seed baseline against an incoming upstream record.
+/// Returns `true` when `content_seed` should be updated (changed content/metadata or legacy text).
+pub(super) fn check_seed_update(
+    before: &Record,
+    deleted: bool,
+    is_blob: bool,
+    incoming: &Record,
+    removed: bool,
+) -> Result<bool> {
+    let changed = !same(before, incoming) || deleted != removed;
+    let before_time = updated_at(before)?;
     let next_time = updated_at(incoming)?;
     let stale = incoming.revision < before.revision
         || (incoming.revision == before.revision && changed)
@@ -100,7 +101,110 @@ pub(super) fn seed_update(connection: &Connection, incoming: &Record, removed: b
             ),
         ));
     }
-    Ok(())
+    let metadata_changed = before.revision != incoming.revision
+        || before.created_at != incoming.created_at
+        || before.updated_at != incoming.updated_at;
+    Ok(changed || metadata_changed || !is_blob)
+}
+
+/// Bundle records share a previously accepted upstream baseline. This checks
+/// upstream metadata, never the user's independent local revision counter.
+/// Returns `true` when `content_seed` should be inserted/updated (new, changed, or legacy uncompressed).
+pub(super) fn seed_update(connection: &Connection, incoming: &Record, removed: bool) -> Result<bool> {
+    let seed: Option<(Record, bool, bool)> = connection
+        .prepare_cached("SELECT record,deleted FROM content_seed WHERE kind=?1 AND id=?2")?
+        .query_row(params![incoming.kind, incoming.id], |row| {
+            let is_blob = matches!(row.get_ref(0)?, rusqlite::types::ValueRef::Blob(_));
+            Ok((codec::decode_record_column(row, 0)?, row.get(1)?, is_blob))
+        })
+        .optional()?;
+    let Some((before, deleted, is_blob)) = seed else {
+        return Ok(true);
+    };
+    check_seed_update(&before, deleted, is_blob, incoming, removed)
+}
+
+/// Bulk parallel validation of `content_seed` baselines for large imports.
+pub(super) fn dirty_seed_indices(
+    connection: &Connection,
+    seeds: &[(Record, bool)],
+) -> Result<Vec<usize>> {
+    if seeds.len() < 64 {
+        let mut dirty = Vec::new();
+        for (index, (record, removed)) in seeds.iter().enumerate() {
+            if seed_update(connection, record, *removed)? {
+                dirty.push(index);
+            }
+        }
+        return Ok(dirty);
+    }
+    use rayon::prelude::*;
+    let wanted: std::collections::HashSet<(&str, &str)> = seeds
+        .iter()
+        .map(|(r, _)| (r.kind.as_str(), r.id.as_str()))
+        .collect();
+    let mut raw_seeds: Vec<(String, String, Vec<u8>, bool, bool)> = Vec::with_capacity(wanted.len());
+    {
+        let mut stmt = connection.prepare_cached("SELECT kind,id,record,deleted FROM content_seed")?;
+        let mut rows = stmt.query([])?;
+        while let Some(row) = rows.next()? {
+            let kind = text_column(row, 0)?;
+            let id = text_column(row, 1)?;
+            if !wanted.contains(&(kind, id)) {
+                continue;
+            }
+            let (raw, is_blob) = match row.get_ref(2)? {
+                rusqlite::types::ValueRef::Text(b) => (b.to_vec(), false),
+                rusqlite::types::ValueRef::Blob(b) => (b.to_vec(), true),
+                other => {
+                    return Err(rusqlite::Error::InvalidColumnType(
+                        2,
+                        "record".into(),
+                        other.data_type(),
+                    )
+                    .into());
+                }
+            };
+            raw_seeds.push((kind.to_owned(), id.to_owned(), raw, is_blob, row.get(3)?));
+        }
+    }
+    let decoded: std::collections::HashMap<(String, String), (Record, bool, bool)> = raw_seeds
+        .into_par_iter()
+        .map(|(kind, id, raw, is_blob, deleted)| -> Result<((String, String), (Record, bool, bool))> {
+            let val_ref = if is_blob {
+                rusqlite::types::ValueRef::Blob(&raw)
+            } else {
+                rusqlite::types::ValueRef::Text(&raw)
+            };
+            let codec::StoredPayload::Full(json_bytes) = codec::decode_stored(val_ref, 2)? else {
+                return Err(ApiError::new(
+                    503,
+                    "CATALOG_CORRUPT",
+                    "content_seed 包含不支持的增量记录",
+                ));
+            };
+            let record: Record = serde_json::from_slice(&json_bytes)?;
+            Ok(((kind, id), (record, deleted, is_blob)))
+        })
+        .collect::<Result<std::collections::HashMap<_, _>>>()?;
+
+    let flags: Vec<bool> = seeds
+        .par_iter()
+        .map(|(incoming, removed)| -> Result<bool> {
+            let Some((before, deleted, is_blob)) =
+                decoded.get(&(incoming.kind.clone(), incoming.id.clone()))
+            else {
+                return Ok(true);
+            };
+            check_seed_update(before, *deleted, *is_blob, incoming, *removed)
+        })
+        .collect::<Result<Vec<_>>>()?;
+
+    Ok(flags
+        .into_iter()
+        .enumerate()
+        .filter_map(|(i, dirty)| dirty.then_some(i))
+        .collect())
 }
 
 pub(super) fn export_pins(record: &Record, policy: &Path) -> Result<()> {

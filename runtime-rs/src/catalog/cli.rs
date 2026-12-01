@@ -5,7 +5,7 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
     }
     if args.iter().any(|v| v == "--help") {
         println!(
-            "huiyu-runtime catalog <stats|query|record|history|character|authoring|export|patch|import|check|colors> [--root <content source>] [--seed-root <bundled defaults>] --runtime-root <runtime>\nrecord/history: --kind <kind> --id <id> [--revision <number>]\ncharacter: --character <id> (complete revision-bearing record snapshot)\nauthoring: --character <existing id> returns compact revision-bearing context; --character <new id> --example <existing id> marks a new target with a reference; --kind scene [--id <existing scene>] returns scene context or next scene ID and pin protection\nexport: --out <directory> [--character <id> ...] [--record <kind:id> ...]; an existing destination requires a scope and known ancestry; full backups use a new directory\nquery: --kind <kind> [--character <id>] [--sort newest|updated|title|id|order] [--created-from <RFC3339>] [--created-to <RFC3339>] [--page <number>] [--page-size <number>]\npatch/import: --file <json> [--apply]; preview by default. patch JSON: {{changes:[{{kind,id,expectedRevision,patch|data,createdAt,sortOrder,remove}}]}}\nimport only: --preserve-local keeps complete locally modified records and accepts incoming seeds; reports preservedLocal. Older upstream snapshots and conflicting imports are rejected. For desktop deployment, --sync-bundle also keeps accepted newer upstream revisions and reports keptNewer. stats and CLI receipts identify the actual database."
+            "huiyu-runtime catalog <stats|query|record|history|character|authoring|export|patch|import|check|compact|colors> [--root <content source>] [--seed-root <bundled defaults>] --runtime-root <runtime>\nrecord/history: --kind <kind> --id <id> [--revision <number>]\ncharacter: --character <id> (complete revision-bearing record snapshot)\nauthoring: --character <existing id> returns compact revision-bearing context; --character <new id> --example <existing id> marks a new target with a reference; --kind scene [--id <existing scene>] returns scene context or next scene ID and pin protection\nexport: --out <directory> [--character <id> ...] [--record <kind:id> ...]; an existing destination requires a scope and known ancestry; full backups use a new directory\nquery: --kind <kind> [--character <id>] [--sort newest|updated|title|id|order] [--created-from <RFC3339>] [--created-to <RFC3339>] [--page <number>] [--page-size <number>]\npatch/import: --file <json> [--apply]; preview by default. patch JSON: {{changes:[{{kind,id,expectedRevision,patch|data,createdAt,sortOrder,remove}}]}}\nimport only: --preserve-local keeps complete locally modified records and accepts incoming seeds; reports preservedLocal. Older upstream snapshots and conflicting imports are rejected. For desktop deployment, --sync-bundle also keeps accepted newer upstream revisions and reports keptNewer.\ncompact: compresses content_history/content_seed, optimizes FTS5 segments, and runs VACUUM to shrink catalog.sqlite cleanly. stats and CLI receipts identify the actual database."
         );
         return Ok(Some(json!({"ok":true})));
     }
@@ -117,6 +117,7 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
     let mut result = match action {
         "stats" => catalog.stats()?,
         "check" => catalog.check()?,
+        "compact" => catalog.compact()?,
         "colors" => Ok::<_, ApiError>(
             json!({"ok":true,"output":crate::maintenance::colors::report(&catalog.options.source,&tokio_util::sync::CancellationToken::new()).map_err(|e|ApiError::invalid(e.message))?}),
         )?,
@@ -193,14 +194,14 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
             )?;
             catalog.apply(&changes, !apply)?
         }
-        "import" => catalog.import_with_policy(
-            &serde_json::from_slice(&std::fs::read(absolute("--file")?)?)?,
+        "import" => catalog.import_snapshot_with_policy(
+            serde_json::from_slice(&std::fs::read(absolute("--file")?)?)?,
             !apply,
             import_policy,
         )?,
         _ => {
             return Err(ApiError::invalid(
-                "内容命令需要 stats、query、record、history、character、authoring、export、patch、import、check 或 colors",
+                "内容命令需要 stats、query、record、history、character、authoring、export、patch、import、check、compact 或 colors",
             ));
         }
     };

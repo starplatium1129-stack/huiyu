@@ -6,6 +6,14 @@ pub(super) enum Policy {
     SyncBundle,
 }
 
+#[derive(Deserialize)]
+pub(super) struct ImportSnapshot {
+    pub version: Value,
+    pub records: Vec<Record>,
+    #[serde(default)]
+    pub retired: Vec<Record>,
+}
+
 fn same(left: &Record, right: &Record) -> bool {
     left.data == right.data && left.sort_order == right.sort_order
 }
@@ -27,6 +35,26 @@ impl Catalog {
             Some(value) => Vec::<Record>::deserialize(value)?,
             None => Vec::new(),
         };
+        self.import_records_with_policy(records, retired, preview, policy)
+    }
+    pub(super) fn import_snapshot_with_policy(
+        &mut self,
+        snapshot: ImportSnapshot,
+        preview: bool,
+        policy: Policy,
+    ) -> Result<Value> {
+        if snapshot.version != 1 {
+            return Err(ApiError::invalid("快照版本无效"));
+        }
+        self.import_records_with_policy(snapshot.records, snapshot.retired, preview, policy)
+    }
+    fn import_records_with_policy(
+        &mut self,
+        records: Vec<Record>,
+        retired: Vec<Record>,
+        preview: bool,
+        policy: Policy,
+    ) -> Result<Value> {
         if records.is_empty() && retired.is_empty() {
             return Err(ApiError::invalid("快照不能为空"));
         }
@@ -41,15 +69,8 @@ impl Catalog {
             .map(|r| (r, false))
             .chain(retired.into_iter().map(|r| (r, true)))
             .collect::<Vec<_>>();
-        let mut seen = std::collections::HashSet::new();
-        let read = self.connection.unchecked_transaction()?;
-        let mut current_query = read.prepare_cached(&format!(
-            "SELECT {COLUMNS},deleted FROM content_records WHERE kind=?1 AND id=?2"
-        ))?;
-        let mut seed_query =
-            read.prepare_cached("SELECT record,deleted FROM content_seed WHERE kind=?1 AND id=?2")?;
-        for (incoming, bundle_removed) in &mut seeds {
-            let removed = *bundle_removed;
+        let mut seen = std::collections::HashSet::with_capacity(seeds.len());
+        for (incoming, _) in &seeds {
             validation::key(&incoming.kind, &incoming.id)?;
             if incoming.revision < 1 {
                 return Err(ApiError::invalid("快照修订必须为正整数"));
@@ -57,21 +78,148 @@ impl Catalog {
             if !seen.insert((incoming.kind.clone(), incoming.id.clone())) {
                 return Err(ApiError::invalid("快照记录重复"));
             }
-            let current = current_query
-                .query_row(params![incoming.kind, incoming.id], |r| {
-                    Ok((row(r)?, r.get::<_, bool>(7)?))
+        }
+
+        let bulk = seeds.len() >= 64;
+        let read = self.connection.unchecked_transaction()?;
+        let (mut bulk_current, mut bulk_seeds) = if bulk {
+            use rayon::prelude::*;
+            let wanted: std::collections::HashSet<(&str, &str)> = seeds
+                .iter()
+                .map(|(r, _)| (r.kind.as_str(), r.id.as_str()))
+                .collect();
+            let mut raw_current = Vec::with_capacity(wanted.len());
+            {
+                let mut stmt = read.prepare_cached(&format!(
+                    "SELECT {COLUMNS},deleted FROM content_records"
+                ))?;
+                let mut rows = stmt.query([])?;
+                while let Some(r) = rows.next()? {
+                    let kind = text_column(r, 0)?;
+                    let id = text_column(r, 1)?;
+                    if !wanted.contains(&(kind, id)) {
+                        continue;
+                    }
+                    raw_current.push((
+                        kind.to_owned(),
+                        id.to_owned(),
+                        r.get::<_, i64>(2)?,
+                        r.get::<_, i64>(3)?,
+                        r.get::<_, Option<String>>(4)?,
+                        r.get::<_, Option<String>>(5)?,
+                        r.get::<_, String>(6)?,
+                        r.get::<_, bool>(7)?,
+                    ));
+                }
+            }
+            let mut raw_seeds = Vec::with_capacity(wanted.len());
+            {
+                let mut stmt =
+                    read.prepare_cached("SELECT kind,id,record,deleted FROM content_seed")?;
+                let mut rows = stmt.query([])?;
+                while let Some(r) = rows.next()? {
+                    let kind = text_column(r, 0)?;
+                    let id = text_column(r, 1)?;
+                    if !wanted.contains(&(kind, id)) {
+                        continue;
+                    }
+                    let (raw, is_blob) = match r.get_ref(2)? {
+                        rusqlite::types::ValueRef::Text(b) => (b.to_vec(), false),
+                        rusqlite::types::ValueRef::Blob(b) => (b.to_vec(), true),
+                        other => {
+                            return Err(rusqlite::Error::InvalidColumnType(
+                                2,
+                                "record".into(),
+                                other.data_type(),
+                            )
+                            .into());
+                        }
+                    };
+                    raw_seeds.push((kind.to_owned(), id.to_owned(), raw, is_blob, r.get::<_, bool>(3)?));
+                }
+            }
+            let current_map: std::collections::HashMap<(String, String), (Record, bool)> =
+                raw_current
+                    .into_par_iter()
+                    .map(|(kind, id, revision, sort_order, created_at, updated_at, payload, removed)| -> Result<((String, String), (Record, bool))> {
+                        let data: Value = serde_json::from_str(&payload)?;
+                        let key = (kind.clone(), id.clone());
+                        Ok((
+                            key,
+                            (
+                                Record {
+                                    kind,
+                                    id,
+                                    revision,
+                                    sort_order,
+                                    created_at,
+                                    updated_at,
+                                    data,
+                                },
+                                removed,
+                            ),
+                        ))
+                    })
+                    .collect::<Result<std::collections::HashMap<_, _>>>()?;
+            let seed_map: std::collections::HashMap<(String, String), (Record, bool)> = raw_seeds
+                .into_par_iter()
+                .map(|(kind, id, raw, is_blob, deleted)| -> Result<((String, String), (Record, bool))> {
+                    let val_ref = if is_blob {
+                        rusqlite::types::ValueRef::Blob(&raw)
+                    } else {
+                        rusqlite::types::ValueRef::Text(&raw)
+                    };
+                    let codec::StoredPayload::Full(json_bytes) = codec::decode_stored(val_ref, 2)? else {
+                        return Err(ApiError::new(
+                            503,
+                            "CATALOG_CORRUPT",
+                            "content_seed 包含不支持的增量记录",
+                        ));
+                    };
+                    let record: Record = serde_json::from_slice(&json_bytes)?;
+                    Ok(((kind, id), (record, deleted)))
                 })
-                .optional()?;
-            let base = seed_query
-                .query_row(params![incoming.kind, incoming.id], |r| {
-                    Ok((
-                        serde_json::from_str::<Record>(text_column(r, 0)?),
-                        r.get::<_, bool>(1)?,
-                    ))
-                })
-                .optional()?
-                .map(|(record, removed)| record.map(|record| (record, removed)))
-                .transpose()?;
+                .collect::<Result<std::collections::HashMap<_, _>>>()?;
+            (Some(current_map), Some(seed_map))
+        } else {
+            (None, None)
+        };
+        let mut current_query = (!bulk)
+            .then(|| {
+                read.prepare_cached(&format!(
+                    "SELECT {COLUMNS},deleted FROM content_records WHERE kind=?1 AND id=?2"
+                ))
+            })
+            .transpose()?;
+        let mut seed_query = (!bulk)
+            .then(|| {
+                read.prepare_cached("SELECT record,deleted FROM content_seed WHERE kind=?1 AND id=?2")
+            })
+            .transpose()?;
+        for (incoming, bundle_removed) in &mut seeds {
+            let removed = *bundle_removed;
+            let current = if let Some(map) = bulk_current.as_mut() {
+                map.remove(&(incoming.kind.clone(), incoming.id.clone()))
+            } else {
+                current_query
+                    .as_mut()
+                    .unwrap()
+                    .query_row(params![incoming.kind, incoming.id], |r| {
+                        Ok((row(r)?, r.get::<_, bool>(7)?))
+                    })
+                    .optional()?
+            };
+            let base = if let Some(map) = bulk_seeds.as_mut() {
+                map.remove(&(incoming.kind.clone(), incoming.id.clone()))
+            } else {
+                seed_query
+                    .as_mut()
+                    .unwrap()
+                    .query_row(params![incoming.kind, incoming.id], |r| {
+                        Ok((codec::decode_record_column(r, 0)?, r.get::<_, bool>(1)?))
+                    })
+                    .optional()?
+            };
             if policy == Policy::SyncBundle
                 && let Some((accepted, _)) = &base
                 && provenance::older_revision(incoming, accepted)?

@@ -1,6 +1,7 @@
 mod publication;
 
 use super::*;
+use rayon::prelude::*;
 use sha2::{Digest, Sha256};
 #[derive(Default)]
 pub(super) struct Scope {
@@ -17,20 +18,25 @@ struct SnapshotIdentity {
 impl SnapshotIdentity {
     fn matches(&self, directory: &Path) -> Result<bool> {
         let digest = |name: &str| -> Result<[u8; 32]> {
-            let mut file = std::fs::File::open(directory.join(name))?;
-            let mut hash = Sha256::new();
-            std::io::copy(&mut file, &mut hash)?;
-            Ok(hash.finalize().into())
+            let bytes = std::fs::read(directory.join(name))?;
+            Ok(Sha256::digest(&bytes).into())
         };
         if self.manifest != digest("manifest.json")? {
             return Ok(false);
         }
-        for (name, expected) in self.files.values() {
+        let entries: Vec<&(String, [u8; 32])> = self.files.values().collect();
+        entries.par_iter().try_for_each(|(name, expected)| -> Result<()> {
             if *expected != digest(name)? {
-                return Ok(false);
+                return Err(ApiError::new(409, "CATALOG_EXPORT_CONFLICT", "mismatch"));
             }
-        }
-        Ok(true)
+            Ok(())
+        }).map(|()| true).or_else(|err| {
+            if err.code == "CATALOG_EXPORT_CONFLICT" {
+                Ok(false)
+            } else {
+                Err(err)
+            }
+        })
     }
 }
 
@@ -47,6 +53,7 @@ fn read_snapshot(
     mut identity: Option<&mut SnapshotIdentity>,
 ) -> Result<(Vec<Record>, Vec<Record>)> {
     let manifest_bytes = std::fs::read(directory.join("manifest.json"))?;
+    let want_hash = identity.is_some();
     if let Some(identity) = identity.as_deref_mut() {
         identity.manifest = Sha256::digest(&manifest_bytes).into();
     }
@@ -54,12 +61,11 @@ fn read_snapshot(
     if manifest["version"] != 1 {
         return Err(ApiError::invalid("快照格式版本无效"));
     }
-    let mut records = Vec::new();
-    let mut seen = std::collections::HashSet::new();
-    for entry in manifest["files"]
+    let file_entries = manifest["files"]
         .as_array()
-        .ok_or_else(|| ApiError::invalid("快照清单缺少 files"))?
-    {
+        .ok_or_else(|| ApiError::invalid("快照清单缺少 files"))?;
+    let mut names = Vec::with_capacity(file_entries.len());
+    for entry in file_entries {
         let name = entry
             .as_str()
             .ok_or_else(|| ApiError::invalid("快照文件名无效"))?;
@@ -69,19 +75,28 @@ fn read_snapshot(
         {
             return Err(ApiError::invalid("快照路径无效"));
         }
-        let bytes = std::fs::read(directory.join(name))?;
-        let record: Record = serde_json::from_slice(&bytes)?;
-        validation::key(&record.kind, &record.id)?;
+        names.push(name.to_owned());
+    }
+    let parsed: Vec<(String, Record, Option<[u8; 32]>)> = names
+        .into_par_iter()
+        .map(|name| -> Result<(String, Record, Option<[u8; 32]>)> {
+            let bytes = std::fs::read(directory.join(&name))?;
+            let record: Record = serde_json::from_slice(&bytes)?;
+            validation::key(&record.kind, &record.id)?;
+            let digest = want_hash.then(|| Sha256::digest(&bytes).into());
+            Ok((name, record, digest))
+        })
+        .collect::<Result<Vec<_>>>()?;
+
+    let mut records = Vec::with_capacity(parsed.len());
+    let mut seen = std::collections::HashSet::with_capacity(parsed.len());
+    for (name, record, digest) in parsed {
         if record.revision < 1 || !seen.insert((record.kind.clone(), record.id.clone())) {
             return Err(ApiError::invalid("快照 ID 重复或修订无效"));
         }
-        if let Some(identity) = identity.as_deref_mut() {
+        if let (Some(identity), Some(hash)) = (identity.as_deref_mut(), digest) {
             let key = snapshot_name(&record.kind, &record.id);
-            if identity
-                .files
-                .insert(key, (name.to_owned(), Sha256::digest(&bytes).into()))
-                .is_some()
-            {
+            if identity.files.insert(key, (name, hash)).is_some() {
                 return Err(ApiError::invalid("导出文件名冲突"));
             }
         }
@@ -176,20 +191,50 @@ impl Catalog {
         let mut statement = self.connection.prepare(&format!(
             "SELECT {COLUMNS},deleted FROM content_records{filter} ORDER BY kind,sort_order,id"
         ))?;
-        let mut records = Vec::new();
+        let raw_rows: Vec<(String, String, i64, i64, Option<String>, Option<String>, String, bool)> =
+            statement
+                .query_map(rusqlite::params_from_iter(values), |r| {
+                    Ok((
+                        r.get(0)?,
+                        r.get(1)?,
+                        r.get(2)?,
+                        r.get(3)?,
+                        r.get(4)?,
+                        r.get(5)?,
+                        r.get(6)?,
+                        r.get(7)?,
+                    ))
+                })?
+                .collect::<rusqlite::Result<Vec<_>>>()?;
+        if let Some(transaction) = transaction {
+            transaction.commit()?;
+        }
+        let parsed: Vec<(Record, bool)> = raw_rows
+            .into_par_iter()
+            .map(|(kind, id, revision, sort_order, created_at, updated_at, payload, removed)| -> Result<(Record, bool)> {
+                let data: Value = serde_json::from_str(&payload)?;
+                Ok((
+                    Record {
+                        kind,
+                        id,
+                        revision,
+                        sort_order,
+                        created_at,
+                        updated_at,
+                        data,
+                    },
+                    removed,
+                ))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let mut records = Vec::with_capacity(parsed.len());
         let mut retired = Vec::new();
-        for result in statement.query_map(rusqlite::params_from_iter(values), |r| {
-            Ok((row(r)?, r.get::<_, bool>(7)?))
-        })? {
-            let (record, removed) = result?;
+        for (record, removed) in parsed {
             if removed {
                 retired.push(record);
             } else {
                 records.push(record);
             }
-        }
-        if let Some(transaction) = transaction {
-            transaction.commit()?;
         }
         Ok((records, retired))
     }

@@ -376,15 +376,7 @@ impl Catalog {
     }
     pub fn historical(&self, kind: &str, id: &str, revision: i64) -> Result<Record> {
         validation::key(kind, id)?;
-        let record = self
-            .connection
-            .query_row(
-                "SELECT record FROM content_history WHERE kind=?1 AND id=?2 AND revision=?3",
-                params![kind, id, revision],
-                |r| Ok(serde_json::from_str::<Record>(text_column(r, 0)?)),
-            )
-            .optional()?
-            .ok_or_else(|| ApiError::new(404, "CATALOG_HISTORY_NOT_FOUND", "历史修订不存在"))?;
-        Ok(record?)
+        codec::decode_history_revision(&self.connection, kind, id, revision)?
+            .ok_or_else(|| ApiError::new(404, "CATALOG_HISTORY_NOT_FOUND", "历史修订不存在"))
     }
 }

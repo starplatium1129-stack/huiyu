@@ -1,4 +1,25 @@
 use super::*;
+fn join_json_array(
+    statement: &mut rusqlite::CachedStatement<'_>,
+    params: impl rusqlite::Params,
+    prefix: &[u8],
+    suffix: &[u8],
+) -> Result<Vec<u8>> {
+    let mut out = Vec::with_capacity(prefix.len() + suffix.len() + 4096);
+    out.extend_from_slice(prefix);
+    let mut rows = statement.query(params)?;
+    let mut first = true;
+    while let Some(row) = rows.next()? {
+        if !first {
+            out.push(b',');
+        }
+        first = false;
+        out.extend_from_slice(text_column(row, 0)?.as_bytes());
+    }
+    out.extend_from_slice(suffix);
+    Ok(out)
+}
+
 fn scene_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Value> {
     let mut data = json_column(row, 0)?;
     data["sortOrder"] = row.get::<_, i64>(1)?.into();
@@ -148,6 +169,232 @@ impl Catalog {
         transaction.commit()?;
         Ok(value)
     }
+
+    /// Streams raw JSON bytes directly from SQLite for HTTP projections, avoiding
+    /// intermediate `serde_json::Value` DOM construction and re-serialization.
+    pub(super) fn projection_bytes(&self, name: &str) -> Result<Option<Vec<u8>>> {
+        if [
+            "character-chat.json",
+            "character-chat-directory.json",
+            "character-drawing.json",
+        ]
+        .contains(&name)
+        {
+            let sql = if name == "character-chat-directory.json" {
+                "SELECT json_object('id', payload->>'$.profile.id',
+                    'portrait', json_object('image', payload->>'$.profile.portrait.image'),
+                    'source', payload->>'$.profile.source', 'alias', payload->'$.profile.alias',
+                    'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases',
+                    'originalName', payload->>'$.popular.originalName')
+                 FROM content_records WHERE kind='character' AND deleted=0
+                    AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+            } else if name == "character-chat.json" {
+                "SELECT json_object(
+                    'id', payload->>'$.profile.id', 'name', payload->>'$.profile.name',
+                    'bg_story', payload->>'$.profile.bg_story', 'personality', payload->'$.profile.personality',
+                    'likes', payload->'$.profile.likes', 'speech', payload->>'$.profile.speech',
+                    'identity', payload->'$.profile.identity', 'portrait', payload->'$.profile.portrait',
+                    'source', payload->>'$.profile.source', 'alias', payload->'$.profile.alias',
+                    'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases',
+                    'originalName', payload->>'$.popular.originalName')
+                 FROM content_records WHERE kind='character' AND deleted=0
+                    AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+            } else {
+                "SELECT CASE WHEN payload->>'$.profile.type' = 'popular'
+                    THEN json_object('id', payload->>'$.profile.id', 'accent_color', payload->>'$.profile.accent_color')
+                    ELSE payload->'$.profile' END
+                 FROM content_records WHERE kind='character' AND deleted=0
+                    AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+            };
+            let mut query = self.connection.prepare_cached(sql)?;
+            return Ok(Some(join_json_array(&mut query, [], b"[", b"]")?));
+        }
+        if name == "character-archive.json" {
+            let mut query = self.connection.prepare_cached(
+                "SELECT json_remove(payload->'$.profile', '$.relationshipGraph')
+                 FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile')='object'
+                 ORDER BY sort_order,id",
+            )?;
+            return Ok(Some(join_json_array(&mut query, [], b"[", b"]")?));
+        }
+        if name == "popular-directory.json" {
+            let mut statement = self.connection.prepare_cached(
+                "SELECT json_object(
+                    'id', payload->>'$.popular.id', 'displayName', payload->>'$.popular.displayName',
+                    'originalName', payload->>'$.popular.originalName', 'franchise', payload->>'$.popular.franchise',
+                    'aliases', payload->'$.popular.aliases', 'characterTokens', payload->'$.popular.characterTokens',
+                    'portraitPending', json(CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg'
+                        THEN 'true' ELSE 'false' END))
+                 FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular')='object'
+                 ORDER BY sort_order,id",
+            )?;
+            return Ok(Some(join_json_array(&mut statement, [], b"[", b"]")?));
+        }
+        if name == "characters.json" {
+            let mut statement = self.connection.prepare_cached(
+                "SELECT payload->'$.profile' FROM content_records
+                 WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile') IS NOT NULL
+                 ORDER BY sort_order,id",
+            )?;
+            return Ok(Some(join_json_array(&mut statement, [], b"[", b"]")?));
+        }
+        if name == "scene-blueprints.json" {
+            let mut statement = self.connection.prepare_cached(
+                "SELECT payload FROM content_records WHERE kind='blueprint' AND deleted=0 ORDER BY sort_order,id",
+            )?;
+            return Ok(Some(join_json_array(
+                &mut statement,
+                [],
+                br#"{"version":2,"blueprints":["#,
+                b"]}",
+            )?));
+        }
+        if name == "popular-characters.json" {
+            let mut outfits = std::collections::HashMap::<String, Vec<String>>::new();
+            {
+                let mut statement = self.connection.prepare_cached(
+                    "SELECT payload->>'$.characterId', payload->'$.outfit' FROM content_records
+                     WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
+                )?;
+                let mut rows = statement.query([])?;
+                while let Some(row) = rows.next()? {
+                    let char_id: String = row.get(0)?;
+                    let outfit_json: String = row.get(1)?;
+                    outfits.entry(char_id).or_default().push(outfit_json);
+                }
+            }
+            let mut statement = self.connection.prepare_cached(
+                "SELECT id, payload->'$.popular',
+                    CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg'
+                        THEN 1 ELSE 0 END
+                 FROM content_records
+                 WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular') IS NOT NULL
+                 ORDER BY sort_order,id",
+            )?;
+            let mut out = Vec::with_capacity(1024 * 1024);
+            out.extend_from_slice(br#"{"version":1,"characters":["#);
+            let mut rows = statement.query([])?;
+            let mut first = true;
+            while let Some(row) = rows.next()? {
+                let id: String = row.get(0)?;
+                let popular_raw = text_column(row, 1)?.trim();
+                let portrait_pending: bool = row.get::<_, i64>(2)? != 0;
+                let char_outfits = outfits.remove(&id).unwrap_or_default();
+                if !first {
+                    out.push(b',');
+                }
+                first = false;
+                if popular_raw.starts_with('{')
+                    && popular_raw.ends_with('}')
+                    && !popular_raw.contains("\"portraitPending\"")
+                    && !popular_raw.contains("\"outfits\"")
+                {
+                    let inner = &popular_raw[..popular_raw.len() - 1];
+                    out.extend_from_slice(inner.as_bytes());
+                    if inner.trim_end().len() > 1 {
+                        out.push(b',');
+                    }
+                    out.extend_from_slice(if portrait_pending {
+                        br#""portraitPending":true,"outfits":["#
+                    } else {
+                        br#""portraitPending":false,"outfits":["#
+                    });
+                    for (idx, outfit_json) in char_outfits.iter().enumerate() {
+                        if idx > 0 {
+                            out.push(b',');
+                        }
+                        out.extend_from_slice(outfit_json.as_bytes());
+                    }
+                    out.extend_from_slice(b"]}");
+                } else {
+                    let mut value: Value = serde_json::from_str(popular_raw)?;
+                    value["portraitPending"] = portrait_pending.into();
+                    let parsed_outfits = char_outfits
+                        .iter()
+                        .map(|raw| serde_json::from_str::<Value>(raw))
+                        .collect::<serde_json::Result<Vec<_>>>()?;
+                    value["outfits"] = Value::Array(parsed_outfits);
+                    serde_json::to_writer(&mut out, &value)?;
+                }
+            }
+            out.extend_from_slice(b"]}");
+            return Ok(Some(out));
+        }
+        if [
+            "curation.json",
+            "tags.json",
+            "loras.json",
+            "prompt-pinned-scenes.json",
+            "retired-scenes.json",
+        ]
+        .contains(&name)
+        {
+            let id = name.trim_end_matches(".json");
+            validation::key("document", id)?;
+            let raw: Option<String> = self
+                .connection
+                .prepare_cached(
+                    "SELECT payload FROM content_records WHERE kind='document' AND id=?1 AND deleted=0",
+                )?
+                .query_row([id], |r| r.get(0))
+                .optional()?;
+            let raw = raw.ok_or_else(|| ApiError::new(404, "CATALOG_NOT_FOUND", "记录不存在或已下架"))?;
+            return Ok(Some(raw.into_bytes()));
+        }
+        if [
+            "scenes.json",
+            "scenes-nene.json",
+            "scenes-natsume.json",
+            "scenes-shared.json",
+            "scenes-core.json",
+        ]
+        .contains(&name)
+        {
+            let character = match name {
+                "scenes-nene.json" => Some("nene"),
+                "scenes-natsume.json" => Some("natsume"),
+                "scenes-shared.json" => Some("triad"),
+                _ => None,
+            };
+            if let Some(character) = character {
+                let mut statement = self.connection.prepare_cached(
+                    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at)
+                     FROM content_records WHERE kind='scene' AND deleted=0 AND character_id=?1 ORDER BY sort_order,id",
+                )?;
+                return Ok(Some(join_json_array(&mut statement, [character], b"[", b"]")?));
+            } else if name == "scenes-core.json" {
+                let core = match self
+                    .document("curation")?
+                    .get_mut("personaCoreSceneIds")
+                    .map(Value::take)
+                {
+                    Some(Value::Array(values)) => values,
+                    _ => Vec::new(),
+                };
+                let mut statement = self.connection.prepare_cached(
+                    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at)
+                     FROM content_records WHERE kind='scene' AND deleted=0
+                     AND id IN (SELECT value FROM json_each(?1) WHERE type='text')
+                     ORDER BY sort_order,id",
+                )?;
+                return Ok(Some(join_json_array(
+                    &mut statement,
+                    [serde_json::to_string(&core)?],
+                    b"[",
+                    b"]",
+                )?));
+            } else {
+                let mut statement = self.connection.prepare_cached(
+                    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at)
+                     FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id",
+                )?;
+                return Ok(Some(join_json_array(&mut statement, [], b"[", b"]")?));
+            }
+        }
+        self.projection_owned(name)?
+            .map(|value| serde_json::to_vec(&value).map_err(ApiError::from))
+            .transpose()
+    }
     pub(super) fn projection_owned(&self, name: &str) -> Result<Option<Value>> {
         if ["character-chat.json", "character-chat-directory.json", "character-drawing.json"].contains(&name) {
             let sql = if name == "character-chat-directory.json" {
@@ -233,49 +480,47 @@ impl Catalog {
             ));
         }
         if name == "characters.json" {
-            let mut statement = self.connection.prepare(
-                "SELECT payload FROM content_records WHERE kind='character' AND deleted=0 ORDER BY sort_order,id",
+            let mut statement = self.connection.prepare_cached(
+                "SELECT payload->'$.profile' FROM content_records
+                 WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile') IS NOT NULL
+                 ORDER BY sort_order,id",
             )?;
             let profiles = statement
-                .query_map([], |row| {
-                    Ok(json_column(row, 0)?.get_mut("profile").map(Value::take))
-                })?
-                .filter_map(|item| item.transpose())
+                .query_map([], |row| json_column(row, 0))?
                 .collect::<rusqlite::Result<Vec<_>>>()?;
             return Ok(Some(Value::Array(profiles)));
         }
         if name == "popular-characters.json" {
             let mut outfits = std::collections::HashMap::<String, Vec<Value>>::new();
-            let mut statement = self.connection.prepare(
-                "SELECT payload FROM content_records WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
+            let mut statement = self.connection.prepare_cached(
+                "SELECT payload->>'$.characterId', payload->'$.outfit' FROM content_records
+                 WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
             )?;
             let mut rows = statement.query([])?;
             while let Some(row) = rows.next()? {
-                let mut data = json_column(row, 0)?;
+                let char_id: String = row.get(0)?;
                 outfits
-                    .entry(data["characterId"].as_str().unwrap().into())
+                    .entry(char_id)
                     .or_default()
-                    .push(data.get_mut("outfit").map(Value::take).unwrap_or_default());
+                    .push(json_column(row, 1)?);
             }
-            let mut statement = self.connection.prepare(
-                "SELECT id,payload FROM content_records WHERE kind='character' AND deleted=0 ORDER BY sort_order,id",
+            let mut statement = self.connection.prepare_cached(
+                "SELECT id, payload->'$.popular',
+                    CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg'
+                        THEN 1 ELSE 0 END
+                 FROM content_records
+                 WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular') IS NOT NULL
+                 ORDER BY sort_order,id",
             )?;
             let characters = statement
                 .query_map([], |row| {
                     let id: String = row.get(0)?;
-                    let mut data = json_column(row, 1)?;
-                    let portrait_pending = data
-                        .pointer("/profile/portrait/image")
-                        .and_then(Value::as_str)
-                        == Some("../assets/characters/portrait-pending.svg");
-                    Ok(data.get_mut("popular").map(|popular| {
-                        let mut value = popular.take();
-                        value["portraitPending"] = portrait_pending.into();
-                        value["outfits"] = outfits.remove(&id).unwrap_or_default().into();
-                        value
-                    }))
+                    let mut value = json_column(row, 1)?;
+                    let portrait_pending = row.get::<_, i64>(2)? != 0;
+                    value["portraitPending"] = portrait_pending.into();
+                    value["outfits"] = outfits.remove(&id).unwrap_or_default().into();
+                    Ok(value)
                 })?
-                .filter_map(|item| item.transpose())
                 .collect::<rusqlite::Result<Vec<_>>>()?;
             let mut value = json!({"version":1,"characters":null});
             value["characters"] = Value::Array(characters);

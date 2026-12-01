@@ -69,9 +69,46 @@ fn fields<'a>(record: &'a Record, payload: &str) -> (&'a str, &'a str, &'a str, 
     let search = format!("{} {} {}", record.id, title, payload).to_lowercase();
     (title, character, category, rating, search)
 }
+pub(super) struct PreparedRecord<'a> {
+    pub record: &'a Record,
+    pub removed: bool,
+    pub payload: String,
+    pub title: &'a str,
+    pub character: &'a str,
+    pub category: &'a str,
+    pub rating: &'a str,
+    pub search: String,
+    pub encoded_blob: Vec<u8>,
+}
+
+pub(super) fn prepare_record<'a>(record: &'a Record, removed: bool) -> Result<PreparedRecord<'a>> {
+    let payload = serde_json::to_string(&record.data)?;
+    let (title, character, category, rating, search) = fields(record, &payload);
+    let search = if removed { String::new() } else { search };
+    let encoded_blob = codec::encode_record_fast(record)?;
+    Ok(PreparedRecord {
+        record,
+        removed,
+        payload,
+        title,
+        character,
+        category,
+        rating,
+        search,
+        encoded_blob,
+    })
+}
+
+pub(super) fn put_prepared(connection: &Connection, item: &PreparedRecord<'_>) -> Result<()> {
+    connection.prepare_cached("INSERT INTO content_records(kind,id,revision,sort_order,created_at,updated_at,payload,title,character_id,category,rating,search_text,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(kind,id) DO UPDATE SET revision=excluded.revision,sort_order=excluded.sort_order,created_at=excluded.created_at,updated_at=excluded.updated_at,payload=excluded.payload,title=excluded.title,character_id=excluded.character_id,category=excluded.category,rating=excluded.rating,search_text=excluded.search_text,deleted=excluded.deleted")?.execute(params![item.record.kind,item.record.id,item.record.revision,item.record.sort_order,item.record.created_at,item.record.updated_at,item.payload,item.title,item.character,item.category,item.rating,item.search,item.removed])?;
+    Ok(())
+}
+
 pub(super) fn put(connection: &Connection, record: &Record, removed: bool) -> Result<()> {
     let payload = serde_json::to_string(&record.data)?;
     let (title, character, category, rating, search) = fields(record, &payload);
+    // Retired rows are excluded by all active queries (`deleted=0`), so keep search_text empty.
+    let search = if removed { "" } else { search.as_str() };
     connection.prepare_cached("INSERT INTO content_records(kind,id,revision,sort_order,created_at,updated_at,payload,title,character_id,category,rating,search_text,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(kind,id) DO UPDATE SET revision=excluded.revision,sort_order=excluded.sort_order,created_at=excluded.created_at,updated_at=excluded.updated_at,payload=excluded.payload,title=excluded.title,character_id=excluded.character_id,category=excluded.category,rating=excluded.rating,search_text=excluded.search_text,deleted=excluded.deleted")?.execute(params![record.kind,record.id,record.revision,record.sort_order,record.created_at,record.updated_at,payload,title,character,category,rating,search,removed])?;
     Ok(())
 }
@@ -81,9 +118,9 @@ pub(super) fn history(
     removed: bool,
     batch: &str,
     at: &str,
-) -> Result<String> {
+) -> Result<()> {
     let mut statement = connection.prepare_cached("INSERT INTO content_history(batch,kind,id,revision,at,record,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7)")?;
-    let encoded = serde_json::to_string(record)?;
+    let encoded = codec::encode_record_fast(record)?;
     statement.execute(params![
         batch,
         record.kind,
@@ -93,7 +130,7 @@ pub(super) fn history(
         encoded,
         removed
     ])?;
-    Ok(encoded)
+    Ok(())
 }
 impl Catalog {
     pub fn apply(&mut self, changes: &[Change], preview: bool) -> Result<Value> {
@@ -113,9 +150,7 @@ impl Catalog {
         let transaction = self
             .connection
             .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
-        for (record, removed) in seeds {
-            super::provenance::seed_update(&transaction, record, *removed)?;
-        }
+        let dirty_seeds = super::provenance::dirty_seed_indices(&transaction, seeds)?;
         let seed_index = seeds
             .iter()
             .map(|(r, _)| ((r.kind.as_str(), r.id.as_str()), r))
@@ -459,8 +494,21 @@ impl Catalog {
                 return Err(ApiError::invalid("招牌场景必须同时属于精选场景"));
             }
         }
-        for (record, removed) in seeds {
-            transaction.prepare_cached("INSERT INTO content_seed(kind,id,record,deleted) VALUES(?1,?2,?3,?4) ON CONFLICT(kind,id) DO UPDATE SET record=excluded.record,deleted=excluded.deleted")?.execute(params![record.kind,record.id,serde_json::to_string(record)?,removed])?;
+        if !dirty_seeds.is_empty() {
+            use rayon::prelude::*;
+            let encoded_seeds: Vec<(&Record, bool, Vec<u8>)> = dirty_seeds
+                .par_iter()
+                .map(|&index| -> Result<(&Record, bool, Vec<u8>)> {
+                    let (record, removed) = &seeds[index];
+                    Ok((record, *removed, codec::encode_record_fast(record)?))
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let mut seed_stmt = transaction.prepare_cached(
+                "INSERT INTO content_seed(kind,id,record,deleted) VALUES(?1,?2,?3,?4) ON CONFLICT(kind,id) DO UPDATE SET record=excluded.record,deleted=excluded.deleted",
+            )?;
+            for (record, removed, encoded) in encoded_seeds {
+                seed_stmt.execute(params![record.kind, record.id, encoded, removed])?;
+            }
         }
         if !result.is_empty() {
             transaction.execute(

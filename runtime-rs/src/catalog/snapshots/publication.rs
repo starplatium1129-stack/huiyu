@@ -6,13 +6,11 @@ use crate::{
     catalog::{Catalog, Record, provenance},
     error::{ApiError, Result},
 };
+use rayon::prelude::*;
 use serde::Serialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{
-    io::{BufWriter, Write},
-    path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
 #[derive(Serialize)]
 struct ExportManifest<'a> {
@@ -21,16 +19,31 @@ struct ExportManifest<'a> {
     retired: &'a [Record],
 }
 fn write_export(path: &Path, value: &impl Serialize) -> Result<()> {
-    let mut file = BufWriter::new(std::fs::File::create(path)?);
-    serde_json::to_writer_pretty(&mut file, value).map_err(|error| {
-        if error.is_io() {
-            ApiError::from(std::io::Error::from(error))
-        } else {
-            ApiError::from(error)
+    let mut bytes = serde_json::to_vec_pretty(value)?;
+    bytes.push(b'\n');
+    std::fs::write(path, bytes)?;
+    Ok(())
+}
+fn remove_dir_parallel(root: &Path) -> std::io::Result<()> {
+    let mut files = Vec::new();
+    let mut dirs = vec![root.to_path_buf()];
+    let mut idx = 0;
+    while idx < dirs.len() {
+        for entry in std::fs::read_dir(&dirs[idx])? {
+            let entry = entry?;
+            let path = entry.path();
+            if entry.file_type()?.is_dir() {
+                dirs.push(path);
+            } else {
+                files.push(path);
+            }
         }
-    })?;
-    file.write_all(b"\n")?;
-    file.flush()?;
+        idx += 1;
+    }
+    files.par_iter().try_for_each(std::fs::remove_file)?;
+    for dir in dirs.into_iter().rev() {
+        std::fs::remove_dir(dir)?;
+    }
     Ok(())
 }
 fn export_io_error(from: &Path, to: &Path, error: std::io::Error) -> ApiError {
@@ -184,28 +197,35 @@ impl Catalog {
         source_snapshot.commit()?;
         std::fs::create_dir(&staging)?;
         let _staging_cleanup = Staging(staging.clone());
-        let mut files = Vec::new();
-        for record in records {
-            let name = snapshot_name(&record.kind, &record.id);
-            std::fs::create_dir_all(staging.join(&record.kind))?;
-            if !changed.contains(&name)
-                && let Some((original, expected)) = original_fingerprint
-                    .as_ref()
-                    .and_then(|source| source.files.get(&name))
-            {
-                let source = directory.join(original);
-                let bytes = std::fs::read(&source)?;
-                if <[u8; 32]>::from(Sha256::digest(&bytes)) != *expected {
-                    return Err(export_conflict());
-                }
-                let destination = staging.join(&name);
-                std::fs::write(&destination, bytes)?;
-                std::fs::set_permissions(destination, source.metadata()?.permissions())?;
-            } else {
-                write_export(&staging.join(&name), &record)?;
+        let mut kinds = std::collections::HashSet::new();
+        for record in &records {
+            if kinds.insert(record.kind.as_str()) {
+                std::fs::create_dir_all(staging.join(&record.kind))?;
             }
-            files.push(name);
         }
+        let mut files: Vec<String> = records
+            .par_iter()
+            .map(|record| -> Result<String> {
+                let name = snapshot_name(&record.kind, &record.id);
+                if !changed.contains(&name)
+                    && let Some((original, expected)) = original_fingerprint
+                        .as_ref()
+                        .and_then(|source| source.files.get(&name))
+                {
+                    let source = directory.join(original);
+                    let bytes = std::fs::read(&source)?;
+                    if <[u8; 32]>::from(Sha256::digest(&bytes)) != *expected {
+                        return Err(export_conflict());
+                    }
+                    let destination = staging.join(&name);
+                    std::fs::write(&destination, bytes)?;
+                    std::fs::set_permissions(destination, source.metadata()?.permissions())?;
+                } else {
+                    write_export(&staging.join(&name), record)?;
+                }
+                Ok(name)
+            })
+            .collect::<Result<Vec<_>>>()?;
         files.sort();
         let manifest = ExportManifest {
             version: 1,
@@ -253,7 +273,7 @@ impl Catalog {
             return Err(error.into());
         }
         let cleanup_warning = if !fallback_in_place && backup.exists() {
-            std::fs::remove_dir_all(&backup).err().map(|error| {
+            remove_dir_parallel(&backup).err().map(|error| {
                 format!(
                     "快照已导出，旧目录清理失败，备份保留于 {}：{error}",
                     backup.display()

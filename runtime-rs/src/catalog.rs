@@ -3,6 +3,8 @@ mod authoring;
 mod cache_scope;
 mod check;
 mod cli;
+mod codec;
+mod compact;
 mod dependencies;
 mod facet_cache;
 mod http;
@@ -133,6 +135,12 @@ impl Catalog {
             OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
         )?;
         connection.busy_timeout(std::time::Duration::from_secs(10))?;
+        connection.set_prepared_statement_cache_capacity(64);
+        // Keep mmap disabled on Windows so external catalog replacement/restore never hits ERROR_USER_MAPPED_FILE.
+        #[cfg(windows)]
+        connection.execute_batch("PRAGMA cache_size=-16384; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY;")?;
+        #[cfg(not(windows))]
+        connection.execute_batch("PRAGMA cache_size=-16384; PRAGMA mmap_size=67108864; PRAGMA temp_store=MEMORY;")?;
         let schema: Option<String> = connection
             .query_row(
                 "SELECT value FROM catalog_meta WHERE key='schema'",
@@ -218,7 +226,15 @@ impl Catalog {
     }
     fn connected(connection: Connection, options: Options) -> Result<Self> {
         connection.busy_timeout(std::time::Duration::from_secs(10))?;
-        connection.execute_batch("PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL;")?;
+        connection.set_prepared_statement_cache_capacity(64);
+        #[cfg(windows)]
+        connection.execute_batch(
+            "PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL; PRAGMA cache_size=-16384; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY;",
+        )?;
+        #[cfg(not(windows))]
+        connection.execute_batch(
+            "PRAGMA foreign_keys=ON; PRAGMA synchronous=FULL; PRAGMA cache_size=-16384; PRAGMA mmap_size=67108864; PRAGMA temp_store=MEMORY;",
+        )?;
         Ok(Self {
             connection,
             options,

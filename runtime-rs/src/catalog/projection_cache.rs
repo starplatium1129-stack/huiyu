@@ -83,7 +83,7 @@ enum Read {
     Hit(Projection),
     Wait,
     Unprojected,
-    Encode(Identity, Value),
+    Encode(Identity, Vec<u8>),
 }
 
 impl ProjectionCache {
@@ -136,23 +136,23 @@ impl ProjectionCache {
                     // Don't pin a database snapshot while waiting for a flight.
                     return Ok(Read::Wait);
                 }
-                let Some(value) = catalog.projection_owned(name)? else {
+                let Some(raw) = catalog.projection_bytes(name)? else {
                     return Ok(Read::Unprojected);
                 };
                 transaction.commit()?;
-                Ok(Read::Encode(identity, value))
+                Ok(Read::Encode(identity, raw))
             })?;
-            let (identity, value) = match read {
+            let (identity, raw) = match read {
                 Read::Hit(projection) => return Ok(Some(projection)),
                 Read::Unprojected => return Ok(None),
                 Read::Wait => {
                     guard = Some(flight.lock().unwrap());
                     continue;
                 }
-                Read::Encode(identity, value) => (identity, value),
+                Read::Encode(identity, raw) => (identity, raw),
             };
-            // Serialize and compress after returning the connection to readers.
-            let bytes = Bytes::from(serde_json::to_vec(&value)?);
+            // Compress after returning the connection to readers.
+            let bytes = Bytes::from(raw);
             let vary = bytes.len() >= 32 * 1024;
             let packed = if accepts_gzip && vary {
                 let mut encoder =

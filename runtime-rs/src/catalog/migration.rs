@@ -199,8 +199,10 @@ impl Catalog {
     }
 
     pub(super) fn initialize(&mut self) -> Result<()> {
+        use rayon::prelude::*;
         let snapshot = self.options.source.join("data/catalog");
-        let (records, retired) = if snapshot.join("manifest.json").exists() {
+        let has_snapshot = snapshot.join("manifest.json").exists();
+        let (records, retired) = if has_snapshot {
             snapshots::read(&snapshot)?
         } else {
             (legacy(&self.options.source)?, Vec::new())
@@ -208,18 +210,57 @@ impl Catalog {
         // Personal legacy data is the working authority, never proof of the
         // original defaults. Unknown baselines stay absent so imports preserve
         // those records instead of treating personal edits as untouched seeds.
-        let (seeds, retired_seeds) = if let Some(source) = &self.options.seed_source {
-            let snapshot = source.join("data/catalog");
-            if snapshot.join("manifest.json").exists() {
-                snapshots::read(&snapshot)?
+        let same_as_records = self.options.seed_source.is_none() && has_snapshot;
+        let separate_seeds = if let Some(source) = &self.options.seed_source {
+            let seed_snapshot = source.join("data/catalog");
+            if seed_snapshot.join("manifest.json").exists() {
+                Some(snapshots::read(&seed_snapshot)?)
             } else {
-                (legacy(source)?, Vec::new())
+                Some((legacy(source)?, Vec::new()))
             }
-        } else if snapshot.join("manifest.json").exists() {
-            snapshots::read(&snapshot)?
         } else {
-            (Vec::new(), Vec::new())
+            None
         };
+
+        let all_records: Vec<(&Record, bool)> = records
+            .iter()
+            .map(|r| (r, false))
+            .chain(retired.iter().map(|r| (r, true)))
+            .collect();
+        for &(record, _) in &all_records {
+            validation::key(&record.kind, &record.id)?;
+        }
+        let prepared_records: Vec<write::PreparedRecord<'_>> = all_records
+            .par_iter()
+            .map(|&(record, removed)| write::prepare_record(record, removed))
+            .collect::<Result<Vec<_>>>()?;
+
+        let prepared_separate_seeds: Vec<(&Record, bool, Vec<u8>)> =
+            if let Some((seeds, retired_seeds)) = &separate_seeds {
+                let existing: HashSet<_> = records
+                    .iter()
+                    .chain(retired.iter())
+                    .map(|r| (&r.kind, &r.id))
+                    .collect();
+                let filtered: Vec<(&Record, bool)> = seeds
+                    .iter()
+                    .map(|r| (r, false))
+                    .chain(retired_seeds.iter().map(|r| (r, true)))
+                    .filter(|(r, _)| existing.contains(&(&r.kind, &r.id)))
+                    .collect();
+                for &(record, _) in &filtered {
+                    validation::key(&record.kind, &record.id)?;
+                }
+                filtered
+                    .par_iter()
+                    .map(|&(record, removed)| -> Result<(&Record, bool, Vec<u8>)> {
+                        Ok((record, removed, codec::encode_record_fast(record)?))
+                    })
+                    .collect::<Result<Vec<_>>>()?
+            } else {
+                Vec::new()
+            };
+
         let transaction = self
             .connection
             .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
@@ -233,36 +274,36 @@ impl Catalog {
         }
         let batch = "migration";
         let at = now();
-        for (record, removed) in records
-            .iter()
-            .map(|r| (r, false))
-            .chain(retired.iter().map(|r| (r, true)))
         {
-            validation::key(&record.kind, &record.id)?;
-            write::put(&transaction, record, removed)?;
-            write::history(&transaction, record, removed, batch, &at)?;
-        }
-        let existing: HashSet<_> = records
-            .iter()
-            .chain(retired.iter())
-            .map(|r| (&r.kind, &r.id))
-            .collect();
-        for (record, removed) in seeds
-            .iter()
-            .map(|r| (r, false))
-            .chain(retired_seeds.iter().map(|r| (r, true)))
-            .filter(|(r, _)| existing.contains(&(&r.kind, &r.id)))
-        {
-            validation::key(&record.kind, &record.id)?;
-            transaction.execute(
-                "INSERT INTO content_seed(kind,id,record,deleted) VALUES(?1,?2,?3,?4)",
-                params![
-                    record.kind,
-                    record.id,
-                    serde_json::to_string(record)?,
-                    removed
-                ],
+            let mut history_stmt = transaction.prepare_cached(
+                "INSERT INTO content_history(batch,kind,id,revision,at,record,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7)",
             )?;
+            let mut seed_stmt = transaction.prepare_cached(
+                "INSERT INTO content_seed(kind,id,record,deleted) VALUES(?1,?2,?3,?4)",
+            )?;
+            for item in &prepared_records {
+                write::put_prepared(&transaction, item)?;
+                history_stmt.execute(params![
+                    batch,
+                    item.record.kind,
+                    item.record.id,
+                    item.record.revision,
+                    &at,
+                    &item.encoded_blob,
+                    item.removed
+                ])?;
+                if same_as_records {
+                    seed_stmt.execute(params![
+                        item.record.kind,
+                        item.record.id,
+                        &item.encoded_blob,
+                        item.removed
+                    ])?;
+                }
+            }
+            for (record, removed, encoded) in &prepared_separate_seeds {
+                seed_stmt.execute(params![record.kind, record.id, encoded, removed])?;
+            }
         }
         transaction.execute("INSERT INTO catalog_meta(key,value) VALUES('schema','1'),('seedPolicy','2'),('version','1'),('importedAt',?1)",[at])?;
         // Initial import preserves legacy content exactly. Editing subsequently
