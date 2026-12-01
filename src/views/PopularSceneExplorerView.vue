@@ -1,6 +1,6 @@
 <template>
   <article class="page library-page popular-scene-library" :style="[characterAtmosphereStyle, { '--character-ornament': portraitPalette.accent }]">
-    <header class="library-header">
+    <header class="library-header" data-route-arrive>
       <div class="library-heading-copy">
         <h1 class="page-title" data-screentone-furniture>角色场景</h1>
         <p class="popular-invitation">走进每一位角色的世界，重绘属于她的那一幕。</p>

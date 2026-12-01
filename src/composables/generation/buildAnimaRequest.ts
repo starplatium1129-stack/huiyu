@@ -4,7 +4,7 @@ import type { CharKey } from '@/types/promptHistory'
 import type { DrawSubject } from '@/utils/popularContent'
 import type { ModelProfile } from '@/utils/promptPolicy'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'
-import { endfieldAnimaBinding } from '@/utils/loraCatalog'
+import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 import { ANIMA_LORA_BY_CHARACTER, ANIMA_CHARACTER_BY_CHARACTER, type AnimaRequest } from './animaSessionContract'
 
 export interface BuildAnimaRequestInput {
@@ -41,15 +41,16 @@ export function buildAnimaRequest(input: BuildAnimaRequestInput): AnimaRequest {
     if (!capabilities.noLora) throw new Error('当前底模不支持无角色创作，请选择支持无 LoRA 的底模')
     return { ...settings, loraId: null, loraStrength: null, character: null }
   }
+  const nativeNoLora = isNoLoraNativeAnimaModel(selected ?? { id: state.modelId, capabilities })
   if (popular) {
     if (!capabilities.noLora) throw new Error('当前底模不支持无 LoRA 热门角色创作')
-    const binding = endfieldAnimaBinding(subject.characterId, state.family, state.modelId)
-    if (!binding && endfieldAnimaBinding(subject.characterId, state.family)) throw new Error('当前底模不兼容终末地角色 LoRA，请选择标准 Anima 底模')
+    const binding = nativeNoLora ? null : endfieldAnimaBinding(subject.characterId, state.family, state.modelId)
+    if (!binding && !nativeNoLora && endfieldAnimaBinding(subject.characterId, state.family)) throw new Error('当前底模不兼容终末地角色 LoRA，请选择标准 Anima 底模或 Anima 2.9B')
     if (binding && !state.loras.some(lora => lora.id === binding.loraId && lora.available !== false)) throw new Error('终末地角色 LoRA 尚未安装，请先准备模型文件')
     return { ...settings, loraId: binding?.loraId ?? null, loraStrength: binding ? state.loraStrength : null, character: binding?.character ?? null }
   }
   const charKey = char === 'nene' || char === 'natsume' ? char : null
-  if (charKey && state.characterLoraEnabled === false) {
+  if (charKey && (state.characterLoraEnabled === false || nativeNoLora)) {
     if (!capabilities.noLora) throw new Error('当前底模不支持无角色 LoRA，请更换底模或启用角色 LoRA')
     return { ...settings, loraId: null, loraStrength: null, character: null }
   }

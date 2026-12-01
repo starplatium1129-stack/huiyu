@@ -14,6 +14,7 @@ import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { inspectMangaImage, mangaInputSize, prepareMangaImage, type MangaImage } from '@/composables/manga/mangaImage'
 import { downloadMangaPng } from '@/composables/manga/mangaResult'
 import { createQwenDraftStorage, qwenParentId, type QwenDraftState } from '@/storage/qwenStudioDraft'
+import { directModelSlot, readDirectModelMemory, saveDirectModelMemory, type DirectModelMemory } from '@/storage/directModelMemory'
 import { artworkRepository } from '@/storage/artworkRepository'
 
 const message = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请重试'
@@ -33,7 +34,121 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const restoredInputMissing = ref(false), parentId = ref<string | number | null>(null)
   const draftStatus = ref(''), draftFailed = ref(false), draftRecoveryNeeded = ref(false), draftRecoveryError = ref('')
   const draftStorage = createQwenDraftStorage(mode, editor)
-  let draftTimer: ReturnType<typeof setTimeout> | undefined, draftActive = false, draftVersion = 0
+  const memoryCache = new Map<string, DirectModelMemory>()
+  let draftTimer: ReturnType<typeof setTimeout> | undefined, draftActive = false, draftVersion = 0, reconcilingMemory = false
+  let trackedModelId = form.modelId
+  function snapshotDirectMemory(): DirectModelMemory {
+    return {
+      width: form.width,
+      height: form.height,
+      steps: form.steps,
+      cfg: form.cfg,
+      ...(moss
+        ? {
+            mossAcceleration: form.mossAcceleration,
+            mossSpectrumFlexWindow: form.mossSpectrumFlexWindow,
+            mossWeightPrecision: form.mossWeightPrecision,
+            mossTextPrecision: form.mossTextPrecision,
+            mossCompile: form.mossCompile,
+          }
+        : {}),
+    }
+  }
+  function rememberDirectSlot(modelId = form.modelId, sampler: MossSampler = form.mossSampler, persist = true) {
+    if (!modelId) return
+    const snapshot = snapshotDirectMemory()
+    memoryCache.set(directModelSlot(mode, modelId, sampler), snapshot)
+    if (persist) void saveDirectModelMemory(mode, modelId, sampler, snapshot)
+  }
+  function loadDirectSlot(modelId: string, sampler: MossSampler): DirectModelMemory | null {
+    const key = directModelSlot(mode, modelId, sampler)
+    const cached = memoryCache.get(key)
+    if (cached) return cached
+    const stored = readDirectModelMemory(mode, modelId, sampler)
+    if (stored) memoryCache.set(key, stored)
+    return stored
+  }
+  function fitDirectDimension(value: number) {
+    return Math.max(512, Math.min(maxSize, Math.round(value / alignment) * alignment))
+  }
+  function applyDirectSlot(modelId: string, sampler: MossSampler) {
+    const remembered = loadDirectSlot(modelId, sampler)
+    const targetModel = models.value.find(item => item.id === modelId)
+    reconcilingMemory = true
+    try {
+      if (remembered) {
+        form.width = fitDirectDimension(remembered.width)
+        form.height = fitDirectDimension(remembered.height)
+        form.steps = remembered.steps
+        form.cfg = remembered.cfg
+        if (moss) {
+          const desiredAcc = remembered.mossAcceleration ?? (sampler === 'euler' && targetModel?.mossSpectrum ? MOSS_DEFAULT_ACCELERATION : 'off')
+          form.mossAcceleration = desiredAcc === 'spectrum' && targetModel && !targetModel.mossSpectrum
+            ? 'off'
+            : desiredAcc === 'spectrum-adaptive' && targetModel && !targetModel.mossAdaptiveSpectrum
+              ? (targetModel.mossSpectrum ? 'spectrum' : 'off')
+              : desiredAcc
+          form.mossSpectrumFlexWindow = remembered.mossSpectrumFlexWindow ?? MOSS_DEFAULT_FLEX_WINDOW
+          const desiredWeight = remembered.mossWeightPrecision ?? 'auto'
+          form.mossWeightPrecision = desiredWeight === 'fp16' && targetModel && !targetModel.mossFp16Ready
+            || desiredWeight === 'int8' && targetModel && !targetModel.mossInt8Ready
+            ? 'auto'
+            : desiredWeight
+          const desiredText = remembered.mossTextPrecision ?? 'auto'
+          form.mossTextPrecision = desiredText === 'bf16' && targetModel?.mossTextBf16Ready === false
+            || desiredText === 'fp8' && targetModel && !targetModel.mossFp8
+            || desiredText === 'int8' && targetModel && !targetModel.mossTextInt8Ready
+            ? 'auto'
+            : desiredText
+          form.mossCompile = Boolean(remembered.mossCompile && (!targetModel || targetModel.mossCompile))
+        }
+        return
+      }
+      if (moss) {
+        Object.assign(form, MOSS_SAMPLING[sampler], {
+          mossAcceleration: sampler === 'euler' && (targetModel ? targetModel.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
+          mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
+        })
+      } else if (modelId !== 'qwen-image-2.1-turbo') {
+        form.steps = 40
+        form.cfg = 4
+      }
+    } finally {
+      reconcilingMemory = false
+    }
+  }
+  function resetModelDefaults() {
+    if (locked.value) return false
+    reconcilingMemory = true
+    try {
+      if (moss) {
+        const sampler = form.mossSampler
+        Object.assign(form, MOSS_SAMPLING[sampler], {
+          width: 768,
+          height: 1280,
+          mossAcceleration: sampler === 'euler' && (selected.value ? selected.value.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
+          mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
+          mossWeightPrecision: 'auto',
+          mossTextPrecision: 'auto',
+          mossCompile: false,
+        })
+      } else {
+        Object.assign(form, {
+          width: 1024,
+          height: 1024,
+          steps: turbo.value ? 8 : 40,
+          cfg: 4,
+        })
+      }
+    } finally {
+      reconcilingMemory = false
+    }
+    rememberDirectSlot(form.modelId, form.mossSampler, true)
+    notice.value = moss
+      ? `已恢复 ${form.mossSampler === 'er-sde' ? 'ER-SDE' : 'Euler'} 的推荐参数`
+      : '已恢复当前模型的推荐参数'
+    return true
+  }
   const persistDraft = async () => {
     clearTimeout(draftTimer)
     if (!draftActive || sourceChanged.value) return false
@@ -44,6 +159,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     try {
       await draftStorage.save({ form: { ...form }, randomSeed: randomSeed.value, resize: resize.value, parentId: parentId.value,
         resultTaskId: result.value?.taskId || task.value?.taskId || null, source: source.value, references: references.value.map(value => ({ id: value.id, image: value.image })) })
+      rememberDirectSlot(form.modelId, form.mossSampler, true)
       if (version === draftVersion) { draftFailed.value = false; draftStatus.value = '草稿已保存，重新打开可继续' }
       return version === draftVersion && !lifetime.signal.aborted
     } catch (cause) {
@@ -68,8 +184,16 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const session = useImageTaskSession({ slot, family: mode, kinds: [mode], signal: lifetime.signal, check, validate: validateTask })
   const archiveImage = createImageTaskArchiver(check, lifetime.signal)
   const { task, request, unresolved, accept, release: releaseRequest } = session
+  watch(() => form.modelId, (next, previous) => {
+    const oldModelId = previous || trackedModelId
+    trackedModelId = next
+    if (!ready.value || reconcilingMemory || !oldModelId || !next || next === oldModelId) return
+    rememberDirectSlot(oldModelId, form.mossSampler, true)
+    applyDirectSlot(next, form.mossSampler)
+  }, { flush: 'sync' })
   watch([form, randomSeed, resize, source, references, parentId, result], () => {
     if (!draftActive) return
+    if (ready.value && !reconcilingMemory && form.modelId === trackedModelId) rememberDirectSlot(form.modelId, form.mossSampler, false)
     clearTimeout(draftTimer); draftVersion++; draftStatus.value = '草稿待保存…'
     draftTimer = setTimeout(() => { void persistDraft() }, 400)
   }, { deep: true, flush: 'sync' })
@@ -77,10 +201,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   function selectMossSampler(value: unknown) {
     if (!moss || locked.value || value === form.mossSampler || (value !== 'euler' && value !== 'er-sde')) return
     if (value === 'er-sde' && !selected.value?.mossErSde) return
-    Object.assign(form, MOSS_SAMPLING[value], {
-      mossSampler: value, mossAcceleration: value === 'euler' && selected.value?.mossSpectrum ? MOSS_DEFAULT_ACCELERATION : 'off',
-      mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
-    })
+    rememberDirectSlot(form.modelId, form.mossSampler, true)
+    reconcilingMemory = true
+    try { form.mossSampler = value } finally { reconcilingMemory = false }
+    applyDirectSlot(form.modelId, value)
   }
   if (moss) watch([selected, () => form.mossTextPrecision], ([model, precision]) => {
     if (!model?.available || form.mossUseTaskPrompt) return
@@ -443,7 +567,9 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
           } catch (cause) { check(); error.value = message(cause) }
         }
       }
+      trackedModelId = form.modelId
       draftActive = !restoredInputMissing.value && !draftRecoveryNeeded.value; ready.value = true
+      rememberDirectSlot(form.modelId, form.mossSampler, false)
       if (draftActive) void persistDraft()
       const modelCheck = refresh()
       if (request.value || task.value) void observe()
@@ -452,7 +578,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     finally { initializing.value = false }
   }
   onScopeDispose(() => { stopRuntime(); clearTimeout(draftTimer); void persistDraft(); lifetime.abort(); setUrl(sourceUrl, null); setUrl(resultUrl, null); for (const value of references.value) URL.revokeObjectURL(value.url) })
-  return { modelOptions, models, alignment, maxSize, form, selectMossSampler, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, statusError, task, request, result, resultUrl, resultBlob,
+  return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, statusError, task, request, result, resultUrl, resultBlob,
     busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText,
     ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
     continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, clearResult, initialize }

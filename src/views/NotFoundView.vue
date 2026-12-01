@@ -1,6 +1,6 @@
 <template>
   <article class="page notfound-page tw:flex tw:min-h-[60vh] tw:flex-col tw:items-center tw:justify-center tw:gap-s-3 tw:text-center">
-    <div class="notfound-art-frame">
+    <div class="notfound-art-frame" data-route-arrive>
       <RuntimeImage :src="lostNatsume" v-slot="{ image, loaded, failed }">
         <img v-if="image.src && !failed" v-bind="image" class="notfound-chibi" alt="寻找方向的地图插画" width="1408" height="704" fetchpriority="high" decoding="async" />
         <div v-if="!loaded" class="notfound-chibi-fallback" role="status">

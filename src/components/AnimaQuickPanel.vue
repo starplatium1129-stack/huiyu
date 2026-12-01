@@ -24,6 +24,7 @@ const state = computed(() => props.state)
 const native = computed(() => props.state.provider === 'native')
 const emit = defineEmits<{
   (event: 'update:state', patch: Partial<AnimaGenerationState>): void
+  (event: 'reset-defaults'): void
 }>()
 
 function patch(patch: Partial<AnimaGenerationState>) { emit('update:state', patch) }
@@ -240,6 +241,13 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
       <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'ultrasharp-4x' }, hash: '#control-setup' }">准备 UltraSharp 高清放大</RouterLink>
       <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'remacri-4x' }, hash: '#control-setup' }">准备 Remacri 高清放大</RouterLink>
 
+      <div class="anima-memory-bar">
+        <span class="anima-memory-note">已按当前底模自动记忆参数与画幅</span>
+        <button type="button" class="btn btn-quiet btn-sm" :disabled="busy || !selectedModel" @click="emit('reset-defaults')">
+          <ArchiveIcon name="refresh" />恢复推荐
+        </button>
+      </div>
+
       <details class="anima-prompt-details"><StudioDisclosureSummary>查看底层提示词</StudioDisclosureSummary><div data-disclosure-content>
       <label :for="idOf('prompt')" class="anima-label">正向提示词</label>
       <textarea :id="idOf('prompt')" :value="state.prompt" rows="4" class="input anima-textarea" readonly spellcheck="false" autocorrect="off"></textarea>
@@ -285,6 +293,8 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 .anima-hires-options { display:grid; gap:var(--s-2); min-width:0; padding-top:var(--s-3); border-top:1px solid var(--border-soft); }
 .anima-hires-toggle { width:100%; min-width:0; color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }
 .anima-hires-toggle > span:last-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+.anima-memory-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
+.anima-memory-note { color:var(--text-muted); font-size:var(--fs-label-xs); line-height:var(--lh-label); }
 .anima-label { display:block; margin:var(--s-2) 0; }
 .anima-textarea { font-family:var(--font-mono); }
 .anima-prompt-details { color:var(--text-muted); font-size:var(--fs-label-xs); }

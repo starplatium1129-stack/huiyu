@@ -43,6 +43,7 @@ export interface PromptRenderBindings extends
   animaState: Anima['state']
   generationPresentation: Readonly<Ref<GenerationPresentation>>
   patchAnimaState: Anima['patchState']
+  resetAnimaDefaults: Anima['resetModelDefaults']
   refreshAnimaBackend: Anima['refreshBackend']
   engineTitle: (engine: DrawEngine) => string | undefined
   BUSY_HINT: string

@@ -17,7 +17,7 @@ import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { DrawingRouteRecommendation } from '@/utils/drawingRoute'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import { applyGeneratedSceneSettings } from './applyGeneratedSceneSettings'
-import { endfieldAnimaBinding } from '@/utils/loraCatalog'
+import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SDGenerate = ReturnType<typeof useLegacySdTasks>
@@ -262,7 +262,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       ? status.models.find(model => model.id === modelId && model.family === family && model.available === true) : undefined
     const popularId = pb.subject.kind === 'popular' ? pb.subject.characterId : null
     if (!model || family === 'anima' && (pb.isUnbound && model.capabilities?.noLora !== true || (popularId && (model.capabilities?.noLora !== true
-      || (endfieldAnimaBinding(popularId, 'anima') && !endfieldAnimaBinding(popularId, 'anima', modelId)))))) {
+      || (endfieldAnimaBinding(popularId, 'anima') && !endfieldAnimaBinding(popularId, 'anima', modelId) && !isNoLoraNativeAnimaModel(model)))))) {
       flash('准备的底模当前不可用或不适用于当前角色，请回到控制室重新检查')
       return false
     }

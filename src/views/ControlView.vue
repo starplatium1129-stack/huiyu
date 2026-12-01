@@ -10,6 +10,7 @@
       <aside class="control-rail" aria-label="控制面板导航">
         <RouterLink to="/" class="control-rail-brand"><BrandLogo class="nav-logo" /><span>控制面板</span></RouterLink>
         <nav class="control-rail-nav" aria-label="设置分区">
+          <AnimatedSelection target=".control-rail-link[aria-current='page']" />
           <div v-for="group in groups" :key="group.label" class="control-nav-group">
             <p class="control-nav-label">{{ group.label }}</p>
             <RouterLink v-for="item in group.sections" :key="item.id" class="control-rail-link"
@@ -35,7 +36,7 @@
           <ControlOperation :active-section="activeSection" />
           <!-- Retain opened panels so switching never discards downloads, recovery or unsaved drafts. -->
           <div v-for="item in controlSections" :key="item.id" v-show="activeSection === item.id"
-            class="control-section" :data-control-section="item.id" v-content-motion:right="activeSection === item.id">
+            class="control-section" :data-control-section="item.id" v-content-motion:[sectionMotionDir]="activeSection === item.id" :data-route-arrive="activeSection === item.id ? '' : undefined">
             <template v-if="visited.has(item.id) || item.id === 'control-setup' && localSetupRequested">
               <ControlWelcome v-if="item.id === 'control-overview'" />
               <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" label="绘图与模型" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
@@ -58,11 +59,12 @@
 </template>
 <script setup lang="ts">
 import '@/assets/css/fluid-workspaces.css'
-import { onMounted, onUnmounted, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppearanceLaunchers from '@/components/AppearanceLaunchers.vue'
 import BrandLogo from '@/components/BrandLogo.vue'
 import TaskCenterButton from '@/components/tasks/TaskCenterButton.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AppSoundToggle from '@/components/AppSoundToggle.vue'
 import AppThemeToggle from '@/components/AppThemeToggle.vue'
@@ -79,6 +81,14 @@ const router = useRouter()
 const { status } = provideControlContext()
 const { statusError, serviceChecking, opBusy, pollStatus } = status
 const { activeSection, currentSection, groups, visited, focusNavigation, panelReady } = useControlNavigation(status.imageProvider)
+const sectionMotionDir = ref<'up' | 'down'>('up')
+watch(activeSection, (next, prev) => {
+  const nextIndex = controlSections.findIndex(section => section.id === next)
+  const prevIndex = controlSections.findIndex(section => section.id === prev)
+  if (nextIndex >= 0 && prevIndex >= 0 && nextIndex !== prevIndex) {
+    sectionMotionDir.value = nextIndex > prevIndex ? 'up' : 'down'
+  }
+}, { flush: 'sync' })
 watch(() => activeSection.value === 'control-share', status.setShareVisible, { immediate: true })
 const { localSetupRequested } = useLocalSetupPanelLoading()
 const compactOptions = groups.map(group => ({ label: group.label, options: group.sections.map(section => ({ value: section.id, label: section.label })) }))

@@ -7,7 +7,7 @@
     <div class="route-stage tw:relative tw:grid tw:[align-items:start] tw:min-w-0">
       <p v-if="atelierWindow && !route.matched.length && !routeRecovery" class="startup-route-status" role="status">正在打开画室…</p>
       <RouterView v-slot="{ Component }">
-        <Transition appear :css="false" @before-enter="layoutMotion.onBeforeEnter" @enter="layoutMotion.onEnter" @leave="layoutMotion.onLeave" @enter-cancelled="layoutMotion.onEnterCancelled">
+        <Transition appear :css="false" @before-enter="layoutMotion.onBeforeEnter" @enter="layoutMotion.onEnter" @leave="layoutMotion.onLeave" @enter-cancelled="layoutMotion.onEnterCancelled" @leave-cancelled="layoutMotion.onLeaveCancelled">
           <KeepAlive include="AppLayout"><component :is="Component" v-if="!startupProfilePending || route.matched[0]?.path === '/'" :key="route.matched[0]?.path" :data-route-path="route.fullPath" /></KeepAlive>
         </Transition>
       </RouterView>
@@ -76,7 +76,7 @@ onErrorCaptured((error, instance, info) => {
   if (routeRecovery.value?.kind !== 'route') routeRecovery.value = { kind: 'panel', target: route.fullPath }
   return false
 })
-const layoutMotion = useRouteTransition()
+const layoutMotion = useRouteTransition({ shell: true })
 let detachDesktopNavigation: (() => void) | undefined
 let detachMediaBootstrap: (() => void) | undefined
 let detachDiagnostics: (() => void) | undefined
@@ -139,8 +139,21 @@ onUnmounted(() => window.removeEventListener('pageshow', onPageShow))
 
 <style>
 .startup-route-status { margin:var(--s-6) var(--workspace-gutter); color:var(--text-secondary); }
+.route-stage {
+  overflow-x: clip;
+}
 .route-stage > * {
   grid-area: 1 / 1;
   min-width: 0;
+}
+.route-stage > [data-route-leaving='true'] {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  pointer-events: none;
+}
+.route-stage > [data-route-entering='true'] {
+  position: relative;
+  z-index: var(--z-base);
 }
 </style>

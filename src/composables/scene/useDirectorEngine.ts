@@ -10,7 +10,7 @@ import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAss
 import type { AnimaPhase, AnimaResult } from '@/types/anima'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'
-import { endfieldAnimaBinding } from '@/utils/loraCatalog'
+import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 import { buildAnimaRequest as buildBoundAnimaRequest } from '@/composables/generation/buildAnimaRequest'
 import {
   DRAW_ENGINE_SETTING,
@@ -78,11 +78,12 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
   const currentCapabilities = computed(() => {
     if (drawEngine.value === 'sd') return resolveDrawCapabilities('sd', modelProfileView.value)
     const selected = animaState.value.models.find(model => model.id === animaState.value.modelId)
-    return resolveDrawCapabilities(
+    const caps = resolveDrawCapabilities(
       drawEngine.value === 'krea2' ? 'krea2' : 'anima',
       modelProfileView.value,
       selected?.capabilities ?? null,
     )
+    return isNoLoraNativeAnimaModel(selected) ? { ...caps, lora: false } : caps
   })
 
   /** 自由画面或热门角色在支持 noLora 的底模上不加载角色 LoRA。 */

@@ -51,7 +51,7 @@ onUnmounted(() => { startupRevision++; stop.forEach(remove => remove()) })
 
 <style>
 .companion-route-panel { min-height:100dvh; }
-.companion-route-panel > .async-panel > .async-panel-content { transform:none !important; animation:none !important; }
+.companion-route-panel > .async-panel > .async-panel-content { transform:none !important; translate:none !important; transition:none !important; animation:none !important; }
 .companion-startup-retry {
   position:fixed; inset:auto auto var(--s-4) 50%; transform:translateX(-50%);
   z-index:var(--z-overlay); color:var(--text-primary); background:var(--bg-surface); border:1px solid var(--border-strong);

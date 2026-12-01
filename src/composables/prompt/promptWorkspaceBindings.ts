@@ -165,6 +165,7 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
     resetSdParams,
     animaNoLoraMode: engine.animaNoLoraMode,
     patchAnimaState: animaSession.patchState,
+    resetAnimaDefaults: animaSession.resetModelDefaults,
     refreshAnimaBackend: animaSession.refreshBackend,
     retryAnima,
     vramHint: materials.derived.vramHint,

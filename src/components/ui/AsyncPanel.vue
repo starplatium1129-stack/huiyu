@@ -39,7 +39,7 @@ onBeforeUnmount(() => { disposed = true })
 
 <template>
   <div ref="host" class="async-panel" role="region" :aria-label="label" :aria-busy="loading" tabindex="-1">
-    <div v-if="panel" class="async-panel-content" v-content-motion:up="true"><slot :component="panel" /></div>
+    <div v-if="panel" class="async-panel-content"><slot :component="panel" /></div>
     <slot v-else name="feedback" :failed="failed" :retried="retried" :retry="retry" :reload="reload">
       <div class="async-panel-feedback">
         <p v-if="failed" role="alert">{{ label }}{{ retried ? '仍未加载，请检查连接后重新载入应用。' : '暂未加载，请重新读取。' }}</p>
@@ -52,10 +52,45 @@ onBeforeUnmount(() => { disposed = true })
 
 <style scoped>
 .async-panel { min-width:0; }
-.async-panel-content { min-width:0; height:100%; }
 .async-panel:focus-visible { outline:none; box-shadow:var(--focus-shadow); border-radius:var(--r-md); }
 .async-panel-feedback { display:grid; align-content:center; justify-items:start; min-height:180px; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--text-primary); }
 .async-panel-feedback p { margin:0; line-height:var(--lh-body); }
 .async-panel-loading { display:flex; align-items:center; gap:var(--s-3); }
 @media (forced-colors:active) { .async-panel:focus-visible { outline:2px solid Highlight; outline-offset:2px; box-shadow:none; } }
+</style>
+
+<style>
+.async-panel > .async-panel-content {
+  min-width:0;
+  height:100%;
+  opacity:1;
+  translate:0 0;
+  transition:opacity var(--motion-control) var(--ease-out), translate var(--motion-control) var(--ease-out);
+}
+@starting-style {
+  .async-panel > .async-panel-content {
+    opacity:0;
+    translate:0 6px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root:not([data-motion='full']) .async-panel > .async-panel-content {
+    translate:none;
+    transition-duration:var(--motion-press);
+  }
+  @starting-style {
+    :root:not([data-motion='full']) .async-panel > .async-panel-content {
+      translate:none;
+    }
+  }
+}
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .async-panel > .async-panel-content {
+  translate:none;
+  transition-duration:var(--motion-press);
+}
+@starting-style {
+  :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .async-panel > .async-panel-content {
+    translate:none;
+  }
+}
 </style>

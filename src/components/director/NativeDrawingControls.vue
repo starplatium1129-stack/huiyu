@@ -30,8 +30,8 @@ interface SegmentOption<T extends string> {
 }
 
 const mossSamplerOptions = computed<SegmentOption<'euler' | 'er-sde'>[]>(() => [
-  { value: 'euler', label: 'Euler', sub: '标准 50 步', tip: '标准配方从 50 步、CFG 3.5 开始；切换会重设步数、CFG 与加速' },
-  { value: 'er-sde', label: 'ER-SDE', sub: '预览 25 步', tip: '预览配方从 25 步、CFG 2.5、完整计算开始', disabled: !state.value?.selected.value?.mossErSde },
+  { value: 'euler', label: 'Euler', sub: '标准 50 步', tip: '标准 50 步推荐起步；切换时自动记住各配方已调参数' },
+  { value: 'er-sde', label: 'ER-SDE', sub: '预览 25 步', tip: '预览 25 步推荐起步；切换时自动记住各配方已调参数', disabled: !state.value?.selected.value?.mossErSde },
 ])
 
 const mossAccelerationOptions = computed<SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[]>(() => [
@@ -260,6 +260,12 @@ function editOriginal() {
             <label :for="idOf('seed')">固定种子</label>
             <input :id="idOf('seed')" v-model.number="state.form.seed" class="input input-sm native-num native-mono" type="number" min="0" max="2147483647" step="1" :disabled="drawing.locked.value" spellcheck="false" autocorrect="off" />
           </div>
+          <div class="native-memory-bar">
+            <span class="native-micro-hint">{{ isMoss ? '已按模型与采样配方自动记忆' : '已按当前模型自动记忆' }}</span>
+            <button type="button" class="btn btn-quiet btn-sm" :disabled="drawing.locked.value" @click="state.resetModelDefaults()">
+              <ArchiveIcon name="refresh" />恢复推荐
+            </button>
+          </div>
         </div>
       </details>
 
@@ -309,6 +315,7 @@ function editOriginal() {
 .native-num { width:100%; min-width:0; font-variant-numeric:tabular-nums; }
 .native-mono { font-family:var(--font-mono); }
 .native-switch-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
+.native-memory-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
 .native-segment-block .native-segments.studio-segments[role] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
 .native-segment-block .native-segments--3.studio-segments[role] { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .native-segment-block .native-segments--4.studio-segments[role] { grid-template-columns:repeat(4,minmax(0,1fr)); }

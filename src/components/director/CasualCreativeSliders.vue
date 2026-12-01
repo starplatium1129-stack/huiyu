@@ -5,7 +5,12 @@
         <ArchiveIcon name="spark" />
         <span>画面微调</span>
       </span>
-      <span class="casual-sliders-badge">{{ fixedSampling ? '固定参数' : '即时调整' }}</span>
+      <div class="casual-sliders-actions">
+        <button v-if="drawEngine !== 'sd' && !fixedSampling" type="button" class="btn btn-quiet btn-sm casual-reset-btn" :disabled="disabled || !selectedModel" @click="emit('reset-anima')">
+          <ArchiveIcon name="refresh" />恢复推荐
+        </button>
+        <span class="casual-sliders-badge">{{ fixedSampling ? '固定参数' : '按模型记忆' }}</span>
+      </div>
     </div>
 
     <p v-if="fixedSampling" class="casual-slider-hint">固定采样参数：CFG {{ currentCfg }} · {{ currentSteps }} 步</p>
@@ -61,6 +66,7 @@ const emit = defineEmits<{
   (e: 'update:sdParams', params: SDParams): void
   (e: 'touch-sd', key: keyof SDParams): void
   (e: 'patch-anima', patch: Partial<AnimaGenerationState>): void
+  (e: 'reset-anima'): void
 }>()
 
 const uid = useId()
@@ -122,6 +128,16 @@ function onStepsChange(val: number) {
   @apply tw:flex tw:items-center tw:gap-s-1 tw:font-semibold;
   font-size: var(--fs-label);
   color: var(--accent);
+}
+
+.casual-sliders-actions {
+  @apply tw:flex tw:items-center tw:gap-s-2;
+}
+
+.casual-reset-btn {
+  min-height: 26px;
+  padding-inline: var(--s-2);
+  font-size: var(--fs-label-xs);
 }
 
 .casual-sliders-badge {

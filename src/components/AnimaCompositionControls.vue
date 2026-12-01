@@ -117,7 +117,7 @@ onBeforeUnmount(() => { attached = false; close() })
 .composition-preview { position:relative; width:min(100cqw,calc(100cqh * var(--composition-ratio))); overflow:hidden; border:1px solid var(--border-strong); border-radius:var(--r-md); background:var(--bg-base); }
 .composition-preview > img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
 .composition-empty-preview { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-2); padding:var(--s-4); color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:var(--lh-body); text-align:center; }
-.composition-empty-preview > .archive-icon { width:32px; height:32px; }
+.composition-empty-preview > .archive-icon { width:32px; height:32px; --icon-stroke:var(--icon-stroke-lg); }
 .composition-region-outline { position:absolute; display:block; padding:0; border:2px dashed var(--region-color,var(--accent)); border-radius:0; background:color-mix(in srgb,var(--region-color,var(--accent)) 8%,transparent); cursor:pointer; }
 .composition-region-outline[aria-pressed='true'] { border-style:solid; border-width:3px; background:color-mix(in srgb,var(--region-color,var(--accent)) 15%,transparent); }
 .composition-region-outline > span { position:absolute; top:var(--s-1); left:var(--s-1); max-width:calc(100% - var(--s-2)); padding:var(--s-1) var(--s-2); border-radius:var(--r-xs); background:var(--art-scrim); color:var(--on-art-primary); font:600 var(--fs-label-xs)/var(--lh-label) var(--font-sans); overflow-wrap:anywhere; text-align:left; }

@@ -8,7 +8,7 @@
     <main id="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1" :aria-busy="startupProfilePending || !!pendingPath || undefined">
       <p v-if="startupProfilePending" class="startup-profile-status" role="status">正在连接本机资料…</p>
       <RouterView v-else v-slot="{ Component, route }">
-        <Transition appear :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @enter-cancelled="onEnterCancelled">
+        <Transition appear :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @enter-cancelled="onEnterCancelled" @leave-cancelled="onLeaveCancelled">
           <!-- 缓存页面的筛选、滚动与编辑状态；作品册停用时释放有缩略图的原图，
                仅为返回范围内缺少缩略图的作品保留原图预览。 -->
           <KeepAlive :include="['SceneExplorerView', 'PopularSceneExplorerView', 'GalleryView', 'ShowcaseView', 'PromptBuilderView', 'VideoStudioView']" :max="3">
@@ -61,7 +61,7 @@ import { startupProfilePending } from '@/platform/startupProfile'
 const currentRoute = useRoute()
 const documentationUrl = computed(() => resolveRuntimeUrl('/docs/index.html'))
 function focusMain() { document.getElementById('main')?.focus({ preventScroll: true }) }
-const { onBeforeEnter, onEnter, onLeave, onEnterCancelled } = useRouteTransition()
+const { onBeforeEnter, onEnter, onLeave, onEnterCancelled, onLeaveCancelled } = useRouteTransition()
 const { pendingPath } = useNavigationFeedback()
 // 页脚年份跟随当前年份，避免手写年份过期
 const currentYear = new Date().getFullYear()
@@ -73,8 +73,21 @@ const currentYear = new Date().getFullYear()
 .page-root { --app-navigation-visible-height:var(--app-navigation-height,80px); }
 .page-root:has(> .nav[data-scroll-hidden='true']) { --app-navigation-visible-height:0px; }
 .startup-profile-status { align-self:start; margin:var(--s-6) var(--workspace-gutter); color:var(--text-secondary); }
+.page-main {
+  overflow-x: clip;
+}
 .route-view {
   grid-area: 1 / 1;
+}
+.route-view[data-route-leaving='true'] {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  pointer-events: none;
+}
+.route-view[data-route-entering='true'] {
+  position: relative;
+  z-index: var(--z-base);
 }
 /* 用 skip-link 跳进来时要有可见落点，但鼠标点击不该出现描边 */
 .page-main:focus-visible {

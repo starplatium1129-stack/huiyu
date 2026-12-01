@@ -6,8 +6,9 @@ import type { AnimaGenerationState, AnimaOption, AnimaResult, AnimaResultContext
 import type { CharKey } from '@/stores/promptBuilderStore'
 import { useAnimaTask } from './useAnimaTask'
 import { usePolling } from '@/composables/usePolling'
-import { endfieldAnimaBinding } from '@/utils/loraCatalog'
-import { readDrawingSettings, saveDrawingSettings } from '@/storage/drawingSettings'
+import { useTrackedTask } from '@/composables/useTaskCenter'
+import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
+import { extractModelMemory, readDrawingSettings, readModelDrawingSettings, saveDrawingSettings, type DrawingModelMemory } from '@/storage/drawingSettings'
 import { backendReadiness } from './animaBackendReadiness'
 import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
 import {
@@ -51,7 +52,22 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   const savedSettings = readDrawingSettings(options.getFamily())
   const state = ref<AnimaGenerationState>(initialAnimaState(options.getFamily()))
   let settingsRevision = 0, reconcilingSettings = false, teaCacheSettingsTouched = Boolean(savedSettings), loraStrengthTouched = Boolean(savedSettings)
+  const modelMemoryCache = new Map<string, DrawingModelMemory>()
+  const modelMemoryKey = (family: 'anima' | 'krea2', id: string) => `${family}:${id}`
+  function rememberCurrentModel() {
+    const snapshot = extractModelMemory(state.value)
+    if (snapshot) modelMemoryCache.set(modelMemoryKey(snapshot.family, snapshot.modelId), snapshot)
+  }
+  function getModelMemory(family: 'anima' | 'krea2', id: string): DrawingModelMemory | null {
+    if (!id) return null
+    const cached = modelMemoryCache.get(modelMemoryKey(family, id))
+    if (cached) return cached
+    const stored = readModelDrawingSettings(family, id)
+    if (stored) modelMemoryCache.set(modelMemoryKey(family, id), stored)
+    return stored
+  }
   async function persistSettings() {
+    rememberCurrentModel()
     try { await saveDrawingSettings(state.value) }
     catch { options.flash('绘图参数尚未保存，桌宠暂时无法同步这次设置，请检查本机资料连接') }
   }
@@ -126,7 +142,8 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     const visibleModels = popular || character === 'none'
       ? familyModels.filter(model => model.capabilities?.noLora === true
         && (!popular || !endfieldAnimaBinding(popularCharacterId, family)
-          || endfieldAnimaBinding(popularCharacterId, family, model.id)))
+          || Boolean(endfieldAnimaBinding(popularCharacterId, family, model.id))
+          || isNoLoraNativeAnimaModel(model)))
       : familyModels
     const provider: 'native' | 'comfy' = data.provider === 'native' ? 'native' : 'comfy'
     const providerChanged = state.value.provider !== provider
@@ -140,7 +157,11 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     return { popular, family, provider, styleLoras, visibleModels, modelIdCurrent, endfield, familyLoras, selectedModel }
   }
 
-  function resolveCharacterLora(character: CharKey, loras: AnimaOption[], modelIdCurrent: string) {
+  function resolveCharacterLora(character: CharKey, loras: AnimaOption[], modelIdCurrent: string, models: AnimaOption[] = state.value.models) {
+    const selectedModel = models.find(model => model.id === modelIdCurrent)
+    if (isNoLoraNativeAnimaModel(selectedModel)) {
+      return { loraId: '' }
+    }
     if (options.isPopular()) {
       const binding = endfieldAnimaBinding(options.getPopularCharacterId?.(), options.getFamily(), modelIdCurrent)
       const available = binding && loras.some(lora => lora.id === binding.loraId && lora.available !== false)
@@ -164,7 +185,13 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     const cached = cachedCatalog?.owner === runtimeResourceIdentity() ? cachedCatalog.data : undefined
     if (cached) {
       const projected = projectStatus(cached, character)
-      const loraPatch = resolveCharacterLora(character, projected.familyLoras, projected.modelIdCurrent)
+      const loraPatch = resolveCharacterLora(character, projected.familyLoras, projected.modelIdCurrent, projected.visibleModels)
+      const modelChanged = projected.modelIdCurrent !== state.value.modelId
+      if (modelChanged && state.value.modelId) rememberCurrentModel()
+      const modelPatch = modelChanged && projected.modelIdCurrent
+        ? resolveModelPatch(projected.selectedModel, projected.family, projected.modelIdCurrent, projected.provider, projected.styleLoras)
+        : {}
+      if (modelChanged && projected.modelIdCurrent) defaultsAppliedFor = projected.modelIdCurrent
       patchState({
         ...backendReadiness(cached, projected.selectedModel, projected.family, projected.visibleModels.length, projected.familyLoras.length),
         models: projected.visibleModels,
@@ -173,6 +200,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
         styleLoras: projected.styleLoras,
         ...catalogStyleSelection(projected.styleLoras),
         modelId: projected.modelIdCurrent,
+        ...modelPatch,
         ...loraPatch,
       })
       return
@@ -194,36 +222,123 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     patchState(patch)
   }
 
-  function modelDefaults(model: AnimaOption | undefined, provider = state.value.provider) {
+  function modelDefaults(model: AnimaOption | undefined, provider = state.value.provider, freshModel = false) {
     const defaults = model?.defaults
+    const applyModelTeaCache = freshModel || !teaCacheSettingsTouched
     return {
       steps: Number(defaults?.steps) || state.value.steps,
       cfg: typeof defaults?.cfg === 'number' && Number.isFinite(defaults.cfg) ? defaults.cfg : state.value.cfg,
       sampler: String(defaults?.sampler || state.value.sampler),
       scheduler: String(defaults?.scheduler || state.value.scheduler),
-      ...(!state.value.provider && !loraStrengthTouched && provider === 'native' && !options.isPopular() && ['nene', 'natsume'].includes(options.getCharacter()) && typeof defaults?.loraStrength === 'number'
+      ...((freshModel || (!state.value.provider && !loraStrengthTouched)) && provider === 'native' && !options.isPopular() && ['nene', 'natsume'].includes(options.getCharacter()) && typeof defaults?.loraStrength === 'number'
         ? { loraStrength: defaults.loraStrength } : {}),
-      teaCache: teaCacheSettingsTouched ? state.value.teaCache : typeof defaults?.teaCache === 'boolean' ? defaults.teaCache : state.value.teaCache,
-      teaCacheThresh: teaCacheSettingsTouched ? state.value.teaCacheThresh : typeof defaults?.teaCacheThresh === 'number' ? defaults.teaCacheThresh : state.value.teaCacheThresh,
+      teaCache: applyModelTeaCache && typeof defaults?.teaCache === 'boolean' ? defaults.teaCache : state.value.teaCache,
+      teaCacheThresh: applyModelTeaCache && typeof defaults?.teaCacheThresh === 'number' ? defaults.teaCacheThresh : state.value.teaCacheThresh,
     }
   }
 
-  function applyModel(modelIdToApply: string) {
-    const model = state.value.models.find(item => item.id === modelIdToApply)
+  function resolveModelPatch(
+    model: AnimaOption | undefined,
+    family: 'anima' | 'krea2',
+    modelIdToApply: string,
+    provider = state.value.provider,
+    availableStyleLoras: AnimaGenerationState['styleLoras'] = state.value.styleLoras,
+  ): Partial<AnimaGenerationState> {
+    const remembered = getModelMemory(family, modelIdToApply)
+    if (remembered) {
+      const rememberedSize = `${remembered.width}x${remembered.height}`
+      const fittedSize = closestSupportedSize(model, rememberedSize)
+      const [width, height] = fittedSize.split('x').map(Number)
+      const validPrimaryStyle = family === 'krea2' && remembered.styleLoraId
+        && availableStyleLoras.some(item => item.id === remembered.styleLoraId)
+      const validSecondaryStyle = validPrimaryStyle && remembered.secondaryStyleLoraId
+        && availableStyleLoras.some(item => item.id === remembered.secondaryStyleLoraId)
+      const fixedSamplingPatch = model?.capabilities?.fixedSampling === true
+        ? {
+            steps: Number(model.defaults?.steps) || remembered.steps,
+            cfg: typeof model.defaults?.cfg === 'number' && Number.isFinite(model.defaults.cfg) ? model.defaults.cfg : remembered.cfg,
+            sampler: String(model.defaults?.sampler || remembered.sampler),
+            scheduler: String(model.defaults?.scheduler || remembered.scheduler),
+          }
+        : {}
+      return {
+        ...remembered,
+        ...fixedSamplingPatch,
+        modelId: modelIdToApply,
+        family,
+        ...(validPrimaryStyle
+          ? {
+              styleLoraId: remembered.styleLoraId,
+              styleLoraStrength: remembered.styleLoraStrength,
+              secondaryStyleLoraId: validSecondaryStyle ? remembered.secondaryStyleLoraId : '',
+              secondaryStyleLoraStrength: validSecondaryStyle ? remembered.secondaryStyleLoraStrength : 1,
+            }
+          : kreaStyleState([])),
+        kreaStyleRecipeId: family === 'krea2' ? remembered.kreaStyleRecipeId : '',
+        ...(Number.isInteger(width) && Number.isInteger(height) ? { width, height } : {}),
+      }
+    }
     const currentSize = `${state.value.width}x${state.value.height}`
     const keepCustom = model?.capabilities?.customSize && !model.sizes?.includes(currentSize)
       && supportsDrawingSize(model, currentSize)
     const size = closestSupportedSize(model, keepCustom ? currentSize : options.preferredSize() || currentSize)
     const [width, height] = size.split('x').map(Number)
-    defaultsAppliedFor = modelIdToApply
-    patchState({
+    return {
       modelId: modelIdToApply,
-      family: model?.family === 'krea2' ? 'krea2' : 'anima',
-      ...modelDefaults(model),
-      styleLoraId: '',
+      family,
+      ...modelDefaults(model, provider, true),
+      ...kreaStyleState([]),
+      kreaStyleRecipeId: '',
+      ...(Number.isInteger(width) && Number.isInteger(height) ? { width, height } : {}),
+    }
+  }
+
+  function applyModel(modelIdToApply: string) {
+    if (!modelIdToApply || modelIdToApply === state.value.modelId) return
+    rememberCurrentModel()
+    const model = state.value.models.find(item => item.id === modelIdToApply)
+    const targetFamily: 'anima' | 'krea2' = model?.family === 'krea2' ? 'krea2' : 'anima'
+    const remembered = getModelMemory(targetFamily, modelIdToApply)
+    defaultsAppliedFor = modelIdToApply
+    if (remembered) {
+      teaCacheSettingsTouched = true
+      loraStrengthTouched = true
+    }
+    patchState(resolveModelPatch(model, targetFamily, modelIdToApply))
+    syncCharacter(options.getCharacter())
+  }
+
+  function resetModelDefaults(): boolean {
+    const model = state.value.models.find(item => item.id === state.value.modelId)
+    if (!model) {
+      options.flash('当前底模尚未加载完成，暂无法恢复推荐参数')
+      return false
+    }
+    const targetFamily: 'anima' | 'krea2' = model.family === 'krea2' ? 'krea2' : 'anima'
+    const size = closestSupportedSize(model, options.preferredSize())
+    const [width, height] = size.split('x').map(Number)
+    const defaults = model.defaults
+    defaultsAppliedFor = model.id
+    teaCacheSettingsTouched = false
+    loraStrengthTouched = false
+    modelMemoryCache.delete(modelMemoryKey(targetFamily, model.id))
+    patchState({
+      modelId: model.id,
+      family: targetFamily,
+      steps: Number(defaults?.steps) || INITIAL_STATE.steps,
+      cfg: typeof defaults?.cfg === 'number' && Number.isFinite(defaults.cfg) ? defaults.cfg : INITIAL_STATE.cfg,
+      sampler: String(defaults?.sampler || INITIAL_STATE.sampler),
+      scheduler: String(defaults?.scheduler || INITIAL_STATE.scheduler),
+      loraStrength: typeof defaults?.loraStrength === 'number' && Number.isFinite(defaults.loraStrength) ? defaults.loraStrength : INITIAL_STATE.loraStrength,
+      teaCache: typeof defaults?.teaCache === 'boolean' ? defaults.teaCache : INITIAL_STATE.teaCache,
+      teaCacheThresh: typeof defaults?.teaCacheThresh === 'number' && Number.isFinite(defaults.teaCacheThresh) ? defaults.teaCacheThresh : INITIAL_STATE.teaCacheThresh,
+      ...(targetFamily === 'anima'
+        ? { ...ANIMA_HIRES_PRESET, hiresFix: false }
+        : { hiresFix: false, ...kreaStyleState([]), kreaStyleRecipeId: '' }),
       ...(Number.isInteger(width) && Number.isInteger(height) ? { width, height } : {}),
     })
-    syncCharacter(options.getCharacter())
+    options.flash(`已恢复 ${model.label || model.id} 的推荐参数`)
+    return true
   }
 
   /**
@@ -236,6 +351,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     if (disposed) return Promise.resolve(false)
     const family = options.getFamily()
     if (family !== state.value.family) {
+      rememberCurrentModel()
       const stored = readDrawingSettings(family)
       reconcilingSettings = true
       try {
@@ -290,7 +406,10 @@ export function useAnimaSession(options: AnimaSessionOptions) {
        * 现在：首次拉取 / 底模真的变了（用户换的，或原底模从后端消失导致的回落）
        * 才套用默认值，其余心跳只更新在线状态与候选列表。
        */
+      const modelChanged = state.value.modelId !== modelIdCurrent
       const shouldApplyDefaults = (defaultsAppliedFor !== modelIdCurrent || (state.value.provider && state.value.provider !== provider)) && settingsRevision === initialSettingsRevision
+      const rememberedModel = shouldApplyDefaults && modelIdCurrent ? getModelMemory(family, modelIdCurrent) : null
+      if (modelChanged && state.value.modelId) rememberCurrentModel()
       // 风格 LoRA 只在候选里已经不存在时才清空，而不是每 15 秒清一次
       reconcilingSettings = true
       try {
@@ -299,11 +418,19 @@ export function useAnimaSession(options: AnimaSessionOptions) {
           models: visibleModels, loras: familyLoras, allLoras: Array.isArray(data.loras) ? data.loras : [], styleLoras, ...catalogStyleSelection(styleLoras), modelId: modelIdCurrent, loraId, width, height,
           ...(endfield && loraId === endfield.loraId && state.value.loraId !== loraId ? { loraStrength: endfield.loraStrength } : {}),
           family,
-          ...(shouldApplyDefaults ? modelDefaults(selectedModel, provider) : {}),
+          ...(shouldApplyDefaults
+            ? (rememberedModel
+                ? resolveModelPatch(selectedModel, family, modelIdCurrent, provider, styleLoras)
+                : modelDefaults(selectedModel, provider, modelChanged))
+            : {}),
         })
+        if (rememberedModel) {
+          teaCacheSettingsTouched = true
+          loraStrengthTouched = true
+        }
         // An edit during discovery owns these defaults for this model, including later polls.
         defaultsAppliedFor = modelIdCurrent
-        patchState(resolveCharacterLora(options.getCharacter(), familyLoras, modelIdCurrent))
+        patchState(resolveCharacterLora(options.getCharacter(), familyLoras, modelIdCurrent, visibleModels))
       } finally { reconcilingSettings = false }
       persistSettings()
       return true
@@ -408,6 +535,29 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   const task = useAnimaTask(options, client, state, { capture: captureSubmission, patch: patchState,
     stash: stashCurrentResult, discardStashed: discardStashedResult })
 
+  // Surface direct single-image Anima/Krea 2 runs in TaskCenter when the workspace
+  // runtime task queue is inactive; useTrackedTask automatically yields when active.
+  useTrackedTask(() => {
+    const current = state.value
+    const activeModel = current.models.find(model => model.id === current.modelId)
+    const engineLabel = current.family === 'krea2' ? 'Krea 2' : 'Anima'
+    const modelLabel = activeModel?.label || current.modelId
+    const status = BUSY_PHASES.includes(current.phase) ? 'running'
+      : current.phase === 'succeeded' ? 'succeeded'
+        : current.phase === 'cancelled' ? 'cancelled'
+          : current.phase === 'failed' ? 'failed'
+            : 'idle'
+    return {
+      kind: 'image',
+      title: modelLabel ? `${engineLabel} 绘图 · ${modelLabel}` : `${engineLabel} 绘图`,
+      status,
+      message: current.errorMsg || current.progressText || current.statusText || '',
+      progress: typeof current.progress === 'number' && Number.isFinite(current.progress) ? Math.round(current.progress * 100) : null,
+      route: '/prompt-builder',
+      resultRoute: current.phase === 'succeeded' && current.result ? '/prompt-builder' : undefined,
+    }
+  }, { cancel: () => task.cancel() }, () => state.value.phase !== 'idle')
+
   /** Leaving releases page observations and URLs; accepted execution belongs to the service. */
   function dispose() {
     disposed = true
@@ -433,6 +583,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     restoreSettings,
     syncCharacter,
     applyModel,
+    resetModelDefaults,
     refreshBackend,
     startStatusPolling,
     stopStatusPolling,

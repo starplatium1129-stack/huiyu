@@ -2,7 +2,7 @@
   <article class="page style-page creative-library-page">
     <CreativeLibraryHeader chapter="style" />
 
-    <header class="style-chapter" data-reveal>
+    <header class="style-chapter" data-route-arrive>
       <div>
         <h2>六种心情，六种色调</h2>
       </div>
@@ -21,7 +21,7 @@
       </div>
     </header>
     <p v-if="referenceError || referenceRetryStarted" class="library-reference-feedback"><span role="status">{{ loading ? '正在重新读取样张清单…' : referenceError || '样张清单已更新' }}</span><button type="button" class="btn btn-ghost btn-sm style-reference-retry" :aria-disabled="loading" @click="retryReferences"><ArchiveIcon name="refresh" />{{ loading ? '正在读取…' : '重新读取封面' }}</button></p>
-    <div class="mood-grid style-mood-grid" data-route-arrive data-reveal data-reveal-delay="1">
+    <div class="mood-grid style-mood-grid" data-route-arrive>
       <article v-for="(m, moodIndex) in MOODS" :key="m.id" class="style-mood-card" :style="{ '--mood-color': m.colors[1] }" :data-character="perspective !== 'all' ? perspective : undefined">
         <RuntimeImage :src="referenceUrl(m.sceneId)" v-slot="{ image, loaded, failed }">
           <div class="style-sample-frame" :class="{ 'is-failed': failed }">

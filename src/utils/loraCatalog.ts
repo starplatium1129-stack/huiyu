@@ -17,6 +17,14 @@ export function endfieldAnimaBinding(characterId: string | null | undefined, fam
   return { character: characterId, loraId: endfieldLora.id, loraStrength: endfieldLora.strength }
 }
 
+/** Anima models that natively support no-LoRA generation without accepting 2B character LoRAs (e.g. 2.9B series). */
+export function isNoLoraNativeAnimaModel(
+  model: { id?: string; capabilities?: { lora?: boolean; noLora?: boolean } } | null | undefined,
+): boolean {
+  if (!model?.id) return false
+  return model.capabilities?.noLora === true && (model.capabilities?.lora === false || model.id.includes('2.9b'))
+}
+
 export interface LoraWeightMap {
   portrait?: number
   fullbody?: number

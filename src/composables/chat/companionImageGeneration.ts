@@ -23,7 +23,7 @@ import { interrogateImage } from '@/api/interrogateImage'
 import { assertWorkspaceMediaAuthority, type MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
 import { captureResultContext } from '@/utils/resultContext'
-import { endfieldAnimaBinding } from '@/utils/loraCatalog'
+import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 import { findCharacter } from '@/utils/popularContent'
 import { companionPromptDraft, validateCompanionImageArgs, type CompanionImageArgs } from './companionImagePrompt'
 export type { CompanionImageArgs } from './companionImagePrompt'
@@ -72,8 +72,9 @@ async function prepare(args: CompanionImageArgs, options: { referenceImage?: str
   }
   signal.throwIfAborted()
   const unbound = !studio && !popularMatched && args.allowUnbound === true
-  const binding = endfieldAnimaBinding(studio || unbound ? null : args.character, family, model.id)
-  state.loraId = family === 'krea2' || unbound ? '' : studio ? state.characterLoraEnabled === false ? '' : ANIMA_LORA_BY_CHARACTER[args.character as 'nene' | 'natsume'] : binding?.loraId ?? ''
+  const nativeNoLora = isNoLoraNativeAnimaModel(model)
+  const binding = nativeNoLora ? null : endfieldAnimaBinding(studio || unbound ? null : args.character, family, model.id)
+  state.loraId = family === 'krea2' || unbound || nativeNoLora ? '' : studio ? state.characterLoraEnabled === false ? '' : ANIMA_LORA_BY_CHARACTER[args.character as 'nene' | 'natsume'] : binding?.loraId ?? ''
   if (binding && saved?.loraId !== binding.loraId) state.loraStrength = binding.loraStrength
   if (state.loraId) {
     await useSceneStore().loadLoraCatalog()

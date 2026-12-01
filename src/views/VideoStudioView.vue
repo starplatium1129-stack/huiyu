@@ -1,6 +1,6 @@
 <template>
   <article class="video-studio page">
-    <header class="video-header">
+    <header class="video-header" data-route-arrive>
       <div class="video-header-lead">
         <h1 class="page-title" data-screentone-furniture>故事短片</h1>
         <div class="video-project-entry">
@@ -46,7 +46,7 @@
 
     <VideoDraftNotice />
 
-    <section class="video-mode-strip studio-segments" data-fluid-glass role="group" aria-label="视频创作方式"><AnimatedSelection />
+    <section class="video-mode-strip studio-segments" data-route-arrive data-fluid-glass role="group" aria-label="视频创作方式"><AnimatedSelection />
       <button
         v-for="mode in modes"
         :key="mode.id"

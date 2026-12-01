@@ -1,6 +1,6 @@
 <template>
   <article class="studio-projects page">
-    <header class="studio-title">
+    <header class="studio-title" data-route-arrive>
       <div>
         <h1 class="page-title">创作项目</h1>
         <p v-if="snapshot" class="studio-caption">{{ snapshot.project.title }} · {{ snapshot.shots.length }} 个镜头</p>
@@ -10,7 +10,7 @@
     <p v-if="route.query.import === 'storyboard'" class="studio-caption studio-import-note">
       选好项目后，点击分镜时间线的「导入旧分镜草稿」。
     </p>
-    <div class="studio-project-bar">
+    <div class="studio-project-bar" data-route-arrive>
       <div v-if="projects.length">
         <label for="studio-project-selector">当前项目</label
         ><StudioSelect
@@ -53,7 +53,7 @@
         <img class="studio-empty-art" :src="projectsSpot" width="768" height="525" alt="" aria-hidden="true" draggable="false" />
       </template>
     </ArchiveStatePanel>
-    <div v-if="snapshot && repo" :key="sessionKey + snapshot.project.id" class="studio-project-layout">
+    <div v-if="snapshot && repo" :key="sessionKey + snapshot.project.id" class="studio-project-layout" data-route-arrive>
       <StudioAssetHub
         ref="hub"
         :data="snapshot"

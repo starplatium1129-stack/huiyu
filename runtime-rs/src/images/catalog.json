@@ -38,6 +38,7 @@
       "label": "MiaoMiao Harem Anima 2.9B Beta 1.1",
       "family": "anima",
       "profileId": "anima_miaomiao_29b_beta11",
+      "lora": false,
       "steps": 30,
       "cfg": 4.5,
       "sampler": "euler",

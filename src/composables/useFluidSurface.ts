@@ -112,23 +112,27 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     const existing = motions.get(el)
     if (existing) return existing
     const panel = (panelSelector ? (el.matches(panelSelector) ? el : el.querySelector<HTMLElement>(panelSelector)) : null) ?? el
+    // Reka popper wrappers are transparent positioning shells. Putting opacity or
+    // will-change: opacity on the wrapper creates a Chromium Backdrop Root that
+    // blinds the inner panel's backdrop-filter until the spring finishes settling.
+    const host = panel !== el && el.hasAttribute('data-reka-popper-content-wrapper') ? panel : el
     const original = {
-      opacity: el.style.opacity,
+      opacity: host.style.opacity,
       transform: panel.style.transform,
-      backdrop: el.style.getPropertyValue('--fluid-backdrop-opacity'),
-      willChange: el.style.willChange,
+      backdrop: host.style.getPropertyValue('--fluid-backdrop-opacity'),
+      willChange: host.style.willChange,
       panelWillChange: panel.style.willChange,
-      viewerBackdrop: el.style.getPropertyValue('--viewer-backdrop-opacity'),
+      viewerBackdrop: host.style.getPropertyValue('--viewer-backdrop-opacity'),
     }
     const restore = () => {
-      el.style.opacity = original.opacity
+      host.style.opacity = original.opacity
       panel.style.transform = original.transform
-      el.style.willChange = original.willChange
-      if (panel !== el) panel.style.willChange = original.panelWillChange
-      if (original.backdrop) el.style.setProperty('--fluid-backdrop-opacity', original.backdrop)
-      else el.style.removeProperty('--fluid-backdrop-opacity')
-      if (original.viewerBackdrop) el.style.setProperty('--viewer-backdrop-opacity', original.viewerBackdrop)
-      else el.style.removeProperty('--viewer-backdrop-opacity')
+      host.style.willChange = original.willChange
+      if (panel !== host) panel.style.willChange = original.panelWillChange
+      if (original.backdrop) host.style.setProperty('--fluid-backdrop-opacity', original.backdrop)
+      else host.style.removeProperty('--fluid-backdrop-opacity')
+      if (original.viewerBackdrop) host.style.setProperty('--viewer-backdrop-opacity', original.viewerBackdrop)
+      else host.style.removeProperty('--viewer-backdrop-opacity')
     }
     // Dialogs use their own CSS origin; anchored Reka surfaces own collision
     // geometry. A distant trigger must not pull a centered modal sideways.
@@ -137,7 +141,7 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
 
     // Image previews animate their own source-to-image proxy; moving the
     // containing surface too would shift both ends of that path.
-    const imageTransition = el.hasAttribute('data-image-transition')
+    const imageTransition = host.hasAttribute('data-image-transition')
     const layered = imageTransition ? options.layers : undefined
     // Large image/form surfaces keep their geometry while fading. Scaling them
     // invalidates intrinsic layout and image layers during the opening frames.
@@ -156,22 +160,22 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     const promote = () => {
       // Promote only while moving. rAF style writes otherwise keep large,
       // newly opened forms on the main-thread paint path.
-      if (!layered) el.style.willChange = panel === el && !stationary ? 'opacity, transform' : 'opacity'
-      if (panel !== el && !stationary) panel.style.willChange = 'transform'
+      if (!layered) host.style.willChange = panel === host && !stationary ? 'opacity, transform' : 'opacity'
+      if (panel !== host && !stationary) panel.style.willChange = 'transform'
     }
     const write = (progress: number, backdrop = true, opacity = progress) => {
       promote()
       // The proxy stays opaque while the backdrop and controls arrive separately.
       // This variable changes only at timeline handoff/settle in the native path.
-      if (layered) el.style.setProperty('--viewer-backdrop-opacity', String(opacity))
-      else el.style.opacity = String(opacity)
+      if (layered) host.style.setProperty('--viewer-backdrop-opacity', String(opacity))
+      else host.style.opacity = String(opacity)
       // Native ::backdrop is a separate top-layer surface, not a child: fading
       // the dialog alone leaves a solid scrim that vanishes abruptly on close.
-      if (backdrop && el instanceof HTMLDialogElement) el.style.setProperty('--fluid-backdrop-opacity', String(opacity))
+      if (backdrop && host instanceof HTMLDialogElement) host.style.setProperty('--fluid-backdrop-opacity', String(opacity))
       if (transform) panel.style.transform = transform(progress)
     }
     // The composited path catches unavailable/failed WAAPI and owns its fallback.
-    const motion = compositedMotion(el, panel, initial, spring, damping, transform, write, layered)
+    const motion = compositedMotion(host, panel, initial, spring, damping, transform, write, layered)
     const current = { motion, restore }
     motions.set(el, current)
     return current

@@ -24,7 +24,7 @@
           <button class="titlebar-task-count" type="button" :aria-label="`${statusLabel}，打开任务中心`" @click="openRuntimeTasks">
             <ArchiveIcon :name="connection === 'ready' ? 'success' : connection === 'starting' ? 'info' : 'warning'" />
             <span class="titlebar-connection">{{ connectionLabel }}</span>
-            <span>{{ activeCount }}</span>
+            <span v-if="activeCount" class="titlebar-active-count">{{ activeCount > 99 ? '99+' : activeCount }}</span>
           </button>
         </StudioTooltip>
         <StudioTooltip anchor :content="companionVisible ? '隐藏桌宠' : '显示桌宠'">
@@ -69,7 +69,7 @@ const pageTitle = computed(() => typeof route.meta.title === 'string' ? route.me
 const canBack = computed(() => Boolean(route.fullPath && router.options.history.state.back))
 const canForward = computed(() => Boolean(route.fullPath && router.options.history.state.forward))
 const connectionLabel = computed(() => connection.value === 'ready' ? '网关已连接' : connection.value === 'starting' ? '正在连接网关' : '网关未连接')
-const statusLabel = computed(() => `${connectionLabel.value}，${activeCount.value} 项进行中`)
+const statusLabel = computed(() => activeCount.value ? `${connectionLabel.value}，${activeCount.value} 项进行中` : `${connectionLabel.value} · 任务中心`)
 
 function search(event: MouseEvent) {
   openGlobalSearch(event.detail ? 'pointer' : 'keyboard')
@@ -183,6 +183,7 @@ onUnmounted(() => {
 }
 .titlebar-status button { min-block-size: 24px; border-radius: var(--r-pill); }
 .titlebar-task-count { font-variant-numeric: tabular-nums; }
+.titlebar-active-count { color: var(--accent); font-weight: 600; }
 .titlebar-history button:hover:not(:disabled),
 .titlebar-tools button:hover:not(:disabled),
 .titlebar-tools button[aria-pressed='true'] { color: var(--text-primary); background: var(--bg-elevated); }

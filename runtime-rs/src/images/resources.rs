@@ -276,7 +276,7 @@ fn local_status(root: PathBuf, anima: bool) -> Value {
                 },
             )
             && available("vae", "qwen_image_vae.safetensors");
-        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":available,"defaults":{"steps":model["steps"],"cfg":model["cfg"],"sampler":model["sampler"],"scheduler":model["scheduler"],"teaCacheThresh":model.get("teaCacheThresh").cloned().unwrap_or(json!(0.08))},"sizes":model["sizes"],"capabilities":{"negative":!krea||model["negative"]==true,"fixedSampling":model["fixedSampling"]==true,"lora":!krea,"noLora":krea||model["noLora"]==true,"characterIdentity":!krea,"experimental":krea||model["noLora"]==true}});
+        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":available,"defaults":{"steps":model["steps"],"cfg":model["cfg"],"sampler":model["sampler"],"scheduler":model["scheduler"],"teaCacheThresh":model.get("teaCacheThresh").cloned().unwrap_or(json!(0.08))},"sizes":model["sizes"],"capabilities":{"negative":!krea||model["negative"]==true,"fixedSampling":model["fixedSampling"]==true,"lora":!krea&&model["lora"]!=false,"noLora":krea||model["noLora"]==true,"characterIdentity":!krea,"experimental":krea||model["noLora"]==true}});
         if !krea {
             entry["capabilities"]["customSize"] = validation::anima_size_limits();
         }

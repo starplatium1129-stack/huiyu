@@ -45,10 +45,28 @@ export const archiveGroups: Array<{ heading: string; items: NavItem[] }> = [
 ]
 export const secondaryNav: NavItem[] = archiveGroups.flatMap(g => g.items)
 
+const primaryPaths = new Set(primaryNav.map(item => item.to))
 const pageOrder = [...primaryNav, ...secondaryNav].map(item => item.to)
+
+export interface NavigationRelation {
+  axis: 'horizontal' | 'vertical' | 'depth'
+  direction: -1 | 0 | 1
+}
 
 export function navigationDirection(from: string, to: string): number {
   const previous = pageOrder.indexOf(from)
   const next = pageOrder.indexOf(to)
   return previous < 0 || next < 0 ? 0 : Math.sign(next - previous)
+}
+
+export function navigationRelation(from: string, to: string): NavigationRelation {
+  if (!from || !to || from === to) return { axis: 'vertical', direction: 0 }
+  if (from === '/control' || to === '/control') {
+    return { axis: 'depth', direction: to === '/control' ? 1 : -1 }
+  }
+  const direction = navigationDirection(from, to) as -1 | 0 | 1
+  if (primaryPaths.has(from) && primaryPaths.has(to) && direction !== 0) {
+    return { axis: 'horizontal', direction }
+  }
+  return { axis: 'vertical', direction }
 }

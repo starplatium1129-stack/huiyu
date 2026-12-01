@@ -22,7 +22,7 @@
     />
     <template v-else>
         <CharacterBookshelf v-if="showShelf || shelfVisited" v-show="showShelf" v-content-motion:up="showShelf" ref="bookshelf" :items="directoryItems" :selected-id="lastViewedId" :initial-state="initialShelf" @vue:mounted="shelfVisited = true" @select="selectCharacter" />
-      <div v-if="!showShelf" class="library-layout">
+      <div v-if="!showShelf" class="library-layout" v-content-motion:up="!showShelf">
         <BrowsingCharacterDirectory v-model:search="directorySearch" :items="directoryItems" :selected-id="current?.id || ''" @select="selectCharacter" />
         <div ref="profileAnchor" tabindex="-1" class="library-detail" data-route-arrive>
           <div class="archive-view-switch studio-segments" role="group" aria-label="角色档案内容"><AnimatedSelection />

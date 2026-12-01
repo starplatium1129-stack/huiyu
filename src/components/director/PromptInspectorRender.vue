@@ -14,7 +14,7 @@
         :disabled="generationBusy" :hint="generationBusy ? BUSY_HINT : undefined"
         :options="animaModelOptions" @update:model-value="onAnimaModelSelected" />
     </div>
-    <div v-if="drawEngine === 'anima' && !pb.castRequiresNoLora && !pb.isPopular && (pb.char === 'nene' || pb.char === 'natsume')" class="character-lora-setting">
+    <div v-if="drawEngine === 'anima' && currentCapabilities.lora && !pb.castRequiresNoLora && !pb.isPopular && (pb.char === 'nene' || pb.char === 'natsume')" class="character-lora-setting">
       <ToggleSwitch :model-value="animaState.characterLoraEnabled !== false"
         :disabled="generationBusy || (!supportsNoLora && animaState.characterLoraEnabled !== false)"
         label="使用角色 LoRA" @update:model-value="setCharacterLoraEnabled">
@@ -31,10 +31,10 @@
         <template v-if="advancedLoaded">
           <AsyncPanel v-if="pb.directorMode !== 'pro'" :loader="loadCreativeSliders" label="画面采样微调" v-slot="{ component }">
             <component :is="component" :draw-engine="drawEngine" :disabled="generationBusy"
-              v-model:sd-params="pb.sdParams" :anima-state="animaState" @touch-sd="pb.markParamTouched" @patch-anima="patchAnimaState" />
+              v-model:sd-params="pb.sdParams" :anima-state="animaState" @touch-sd="pb.markParamTouched" @patch-anima="patchAnimaState" @reset-anima="resetAnimaDefaults" />
           </AsyncPanel>
           <AsyncPanel v-else :loader="loadAnimaQuickPanel" label="引擎采样参数" v-slot="{ component }">
-            <component :is="component" :state="animaState" :no-lora="animaNoLoraMode" :studio-lora-disabled="!pb.isPopular && animaState.characterLoraEnabled === false" @update:state="patchAnimaState" />
+            <component :is="component" :state="animaState" :no-lora="animaNoLoraMode" :studio-lora-disabled="!pb.isPopular && animaState.characterLoraEnabled === false" @update:state="patchAnimaState" @reset-defaults="resetAnimaDefaults" />
           </AsyncPanel>
         </template>
       </div>
@@ -64,7 +64,7 @@ function onAdvancedToggle(event: Event) {
 }
 const { pb, generationBusy, generationPresentation, animaState, drawEngine, generationPresetSummary, managedRoute, applyManagedRoute,
   reuseSuccessfulRecipe, BUSY_HINT, selectAnimaModel,
-  animaNoLoraMode, currentCapabilities, patchAnimaState, refreshAnimaBackend, retryAnima } = props.bindings
+  animaNoLoraMode, currentCapabilities, patchAnimaState, resetAnimaDefaults, refreshAnimaBackend, retryAnima } = props.bindings
 const animaModelOptions = computed<StudioSelectOption[]>(() => animaState.value.models.map(model => ({
   value: model.id, label: (model.label || model.id) + (model.available === false ? animaState.value.provider === 'native' ? ' · 原生未就绪' : ' · 暂不可用' : ''),
   disabled: model.available === false,
