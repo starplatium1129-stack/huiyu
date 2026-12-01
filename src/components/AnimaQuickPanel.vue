@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import type { AnimaGenerationState } from '@/types/anima'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
@@ -109,6 +110,16 @@ const nativeAnima = computed(() => native.value && props.state.family === 'anima
 const fixedSampling = computed(() => selectedModel.value?.capabilities?.fixedSampling ?? false)
 /** 热门角色无 LoRA：只在 popular subject + noLora capability 时隐藏 LoRA 选择。 */
 const noLoraMode = computed(() => props.noLora === true && selectedModel.value?.capabilities?.noLora === true)
+const hiresScaleOptions = [{ value: 1.5, label: '1.5×' }, { value: 2.0, label: '2.0×' }] as const
+function onHiresScaleKeydown(event: KeyboardEvent) {
+  if (busy.value) return
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown' && event.key !== 'Home' && event.key !== 'End') return
+  event.preventDefault()
+  const next = event.key === 'Home' ? 1.5 : event.key === 'End' ? 2.0 : (hiresScale.value === 1.5 ? 2.0 : 1.5)
+  hiresScale.value = next
+  const group = event.currentTarget as HTMLElement | null
+  group?.querySelector<HTMLButtonElement>(`button[data-scale="${next}"]`)?.focus()
+}
 function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) }) }
 </script>
 
@@ -119,14 +130,16 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
        <p v-if="capabilities.promptFormat === 'natural-language'" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>Krea 2</strong> · 自然语言生成，无角色 LoRA</p>
         <p v-else-if="selectedLora?.preview" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>实验预览</strong> · 此 LoRA 为实验版</p>
 
-       <div v-if="capabilities.lora && !noLoraMode && !studioLoraDisabled" class="anima-field anima-lora-fields">
-        <div class="anima-form-field">
-          <label :for="idOf('lora')">LoRA</label>
-          <StudioSelect :id="idOf('lora')" v-model="loraId" label="LoRA" :disabled="busy"
+       <div v-if="capabilities.lora && !noLoraMode && !studioLoraDisabled" class="anima-lora-group">
+        <div class="anima-field anima-form-field">
+          <label :for="idOf('lora')">角色 LoRA</label>
+          <StudioSelect :id="idOf('lora')" v-model="loraId" label="角色 LoRA" :disabled="busy"
             :options="state.loras.map(l => ({ value: l.id, label: l.name || l.id }))" />
         </div>
-        <div class="anima-form-field">
-          <label :for="idOf('strength')">强度</label>
+        <div class="anima-field anima-field--slider">
+          <label :for="idOf('strength')">LoRA 强度</label>
+          <StudioSlider v-model="loraStrength" :min="0.65" :max="1" :step="0.05" compact :show-value="false"
+            class="anima-slider" aria-label="LoRA 强度滑块" :disabled="busy" />
           <input :id="idOf('strength')" v-model.number="loraStrength" type="number" min="0.65" max="1" step="0.05" class="input input-sm anima-num" :disabled="busy" />
         </div>
        </div>
@@ -188,28 +201,34 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
             <label :for="idOf('upscaler')">出图时高清放大</label>
             <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" label="出图时高清放大" :disabled="busy || (!(native ? selectedModel?.capabilities?.hires === true : capabilities.hires) && !hiresFix)" :options="hiresModes" />
           </div>
-          <div v-if="hiresFix" class="anima-field anima-form-field">
-            <label :for="idOf('scale')">倍率</label>
-            <StudioSelect :id="idOf('scale')" v-model.number="hiresScale" label="倍率" :disabled="busy"
-              :options="[{ value: 1.5, label: '1.5×' }, { value: 2.0, label: '2.0×' }]" />
+          <div v-if="hiresFix" class="anima-hires-scale-row">
+            <span :id="idOf('scale-label')" class="anima-label-inline">倍率</span>
+            <div class="anima-scale-segments studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('scale-label')" @keydown="onHiresScaleKeydown">
+              <AnimatedSelection target="button[aria-checked='true']" />
+              <button v-for="option in hiresScaleOptions" :key="option.value" type="button" role="radio" :data-scale="option.value" :aria-checked="hiresScale === option.value" :tabindex="hiresScale === option.value ? 0 : -1" :disabled="busy" @click="hiresScale = option.value">{{ option.label }}</button>
+            </div>
+            <output class="anima-output-pill" aria-label="最终画幅">{{ outputSize }}</output>
           </div>
           <template v-if="hiresFix && hiresUpscaler !== 'Remacri'">
-            <div class="anima-field anima-form-field">
-              <label :for="idOf('denoise')">二次重绘幅度</label>
+            <div class="anima-field anima-field--slider">
+              <label :for="idOf('denoise')">重绘幅度</label>
+              <StudioSlider v-model="hiresDenoise" :min="0.1" :max="1" :step="0.05" compact :show-value="false"
+                class="anima-slider" aria-label="二次重绘幅度滑块" :disabled="busy || (!native && comfyHiresPath === 'pixel')" />
               <input :id="idOf('denoise')" v-model.number="hiresDenoise" type="number" min="0.1" max="1" step="0.05" class="input input-sm anima-num" :disabled="busy || (!native && comfyHiresPath === 'pixel')" />
             </div>
-            <div class="anima-field anima-form-field">
-              <label :for="idOf('hires-steps')">高清采样步数</label>
-              <input :id="idOf('hires-steps')" v-model.number="hiresSteps" type="number" min="1" max="60" step="1" class="input input-sm anima-num" :disabled="busy || hiresUpscaler === 'Auto'" />
-            </div>
-            <div class="anima-field anima-form-field">
-              <label :for="idOf('hires-cfg')">高清引导强度 CFG</label>
-              <input :id="idOf('hires-cfg')" v-model.number="hiresCfg" type="number" min="0.5" max="10" step="0.5" class="input input-sm anima-num" :disabled="busy || hiresUpscaler === 'Auto'" />
+            <div class="anima-pair">
+              <div class="anima-field anima-form-field">
+                <label :for="idOf('hires-steps')">高清步数</label>
+                <input :id="idOf('hires-steps')" v-model.number="hiresSteps" type="number" min="1" max="60" step="1" class="input input-sm anima-num" :disabled="busy || hiresUpscaler === 'Auto'" />
+              </div>
+              <div class="anima-field anima-form-field">
+                <label :for="idOf('hires-cfg')">高清 CFG</label>
+                <input :id="idOf('hires-cfg')" v-model.number="hiresCfg" type="number" min="0.5" max="10" step="0.5" class="input input-sm anima-num" :disabled="busy || hiresUpscaler === 'Auto'" />
+              </div>
             </div>
           </template>
         </div>
       </div>
-      <p v-if="hiresFix" class="anima-output-note"><span>最终画幅</span><output>{{ outputSize }}</output></p>
       <p v-if="!native && hiresFix" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">
         <template v-if="comfyHiresPath === 'refine'">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</template>
         <template v-else-if="comfyHiresPath === 'unknown'">路径待确认，请刷新状态。</template>
@@ -245,7 +264,14 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 .anima-field--slider { grid-template-columns:minmax(5.5rem,max-content) minmax(48px,1fr) 4rem; }
 .anima-field-hint { grid-column:1 / -1; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:var(--lh-label); }
 .anima-form-field { display:grid; align-content:start; gap:var(--s-2); min-width:0; }
-.anima-lora-fields { grid-template-columns:minmax(0,1fr) minmax(0,5rem); }
+.anima-lora-group { display:grid; gap:var(--s-2); min-width:0; }
+.anima-pair { display:grid; grid-template-columns:1fr 1fr; gap:var(--s-2); min-width:0; }
+.anima-hires-scale-row { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); min-width:0; }
+.anima-label-inline { color:var(--text-secondary); font-size:var(--fs-label); line-height:var(--lh-label); }
+.anima-hires-scale-row .anima-scale-segments.studio-segments[role] { display:inline-grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.anima-scale-segments button { padding:var(--s-1) var(--s-3); font-variant-numeric:tabular-nums; }
+.anima-scale-segments button:disabled { color:var(--text-disabled); }
+.anima-output-pill { margin-inline-start:auto; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); color:var(--text-primary); font-size:var(--fs-label-xs); font-variant-numeric:tabular-nums; }
 .anima-field label,.anima-label { color:var(--text-secondary); font-size:var(--fs-label); line-height:var(--lh-label); }
 .anima-field label small,.anima-hires-toggle small { color:var(--text-muted); font-size:var(--fs-label-xs); }
 .anima-field .studio-select-wrapper { width:100%; min-width:0; }
@@ -255,8 +281,6 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 .anima-seed-control { display:flex; gap:var(--s-2); min-width:0; }
 .anima-seed-control .anima-num { flex:1; width:0; font-family:var(--font-mono); }
 .anima-seed-control .btn { flex:none; }
-.anima-output-note { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); font-variant-numeric:tabular-nums; }
-.anima-output-note output { color:var(--text-primary); }
 .anima-hires-icon { flex:none; width:16px; height:16px; color:var(--accent); }
 .anima-hires-options { display:grid; gap:var(--s-2); min-width:0; padding-top:var(--s-3); border-top:1px solid var(--border-soft); }
 .anima-hires-toggle { width:100%; min-width:0; color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }

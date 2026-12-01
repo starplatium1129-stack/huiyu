@@ -170,7 +170,10 @@
           <VideoPromptPreview :request="promptPreviewRequest" :model-label="activeModel?.label ?? ''" />
 
           <details class="video-advanced">
-            <StudioDisclosureSummary class="video-disclosure-heading">高级设置</StudioDisclosureSummary>
+            <StudioDisclosureSummary class="video-disclosure-heading">
+              <span>高级设置</span>
+              <span class="video-disclosure-meta">{{ advancedSummary }}</span>
+            </StudioDisclosureSummary>
             <div class="video-advanced-grid" data-disclosure-content>
               <div v-if="!driverKind && selectedMode !== 'first-last-frame'" class="field">
                 <label for="video-motion" class="field-label">默认主体运动</label>
@@ -190,10 +193,14 @@
               </ToggleSwitch>
               <NativeH3RecipeFields v-if="nativeVideo && activeModel?.id === 'minimax-h3' && (activeModel.h3Dwd || activeModel.turboSteps?.length || nativeH3Steps === 2)"
                 :model="activeModel" :default-steps="h3DefaultSteps" :issue="h3Issue" :disabled="submitting" v-model:choice="nativeH3Steps" v-model:light-vae="h3LightVae" />
-              <div v-if="nativeVideo" class="field">
-                <label for="video-attention" class="field-label">{{ activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速' }}</label>
+              <div v-if="nativeVideo" class="field" :class="{ 'field--wide': attentionOptions.length <= 4 }">
+                <label :for="attentionOptions.length > 4 ? 'video-attention' : undefined" class="field-label">{{ activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速' }}</label>
                 <small id="video-attention-hint" class="field-hint">{{ videoAttention === 'h3-fused' ? '内置 Mystic 动作风格' : videoAttention === 'h3-sla' ? '四步权重 · 保留音轨与首尾帧' : '需兼容显卡与本地内核' }}</small>
-                <StudioSelect id="video-attention" v-model="videoAttention" :label="activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速'"
+                <div v-if="attentionOptions.length <= 4" class="video-attention-segments studio-segments studio-segments--compact" role="group" :aria-label="activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速'" aria-describedby="video-attention-hint">
+                  <AnimatedSelection />
+                  <button v-for="opt in attentionOptions" :key="opt.value" type="button" :aria-pressed="videoAttention === opt.value" :disabled="opt.disabled" @click="videoAttention = opt.value">{{ opt.label }}</button>
+                </div>
+                <StudioSelect v-else id="video-attention" v-model="videoAttention" :label="activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速'"
                   aria-describedby="video-attention-hint" :options="attentionOptions" />
               </div>
               <label v-if="supportsNegative" class="field">
@@ -445,7 +452,7 @@ const aspectSelectOptions = computed(() => aspectOptions.value.map(item => {
 }))
 const durationSelectOptions = computed(() => durationOptions.value.map(seconds => ({ value: seconds, label: `${seconds} 秒` })))
 const qualitySelectOptions = computed(() => qualities.value.map(item => ({ value: item.id, label: item.label })))
-const attentionOptions = computed(() => [
+const attentionOptions = computed(() => ([
   { value: 'auto', label: '自动选择' },
   { value: 'sdpa', label: 'PyTorch SDPA' },
   { value: 'sage', label: 'SageAttention' },
@@ -453,10 +460,21 @@ const attentionOptions = computed(() => [
   { value: 'h3-sol', label: 'Sol-Attn · 动态稀疏' },
   { value: 'h3-sla', label: 'Turbo-SLA · 四步稀疏' },
   { value: 'h3-fused', label: 'Fused Turbo · Mystic 动作风格' },
-].filter(option => option.value === videoAttention.value ||
+] as const).filter(option => option.value === videoAttention.value ||
   (activeModel.value?.attentionModes?.some(mode => mode === option.value) ?? !option.value.startsWith('h3-')))
   .map(option => ({ ...option, disabled: ['h3-sla', 'h3-fused'].includes(option.value) && h3Steps.value !== 4 })))
 const motionSelectOptions = motionOptions.map(item => ({ value: item.id, label: item.label }))
+const advancedSummary = computed(() => {
+  const parts: string[] = []
+  if (nativeVideo.value) {
+    const activeAtt = attentionOptions.value.find(option => option.value === videoAttention.value)
+    if (activeAtt) parts.push(activeAtt.label.split(' · ')[0] || activeAtt.label)
+  } else if (activeModel.value?.id === 'minimax-h3') {
+    parts.push(`${steps.value} 步`)
+  }
+  parts.push(seedText.value.trim() ? '固定 Seed' : '随机 Seed')
+  return parts.join(' · ')
+})
 </script>
 
 <style scoped src="@/assets/css/video-studio-view.css"></style>

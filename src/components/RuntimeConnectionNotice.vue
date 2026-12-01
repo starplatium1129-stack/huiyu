@@ -1,5 +1,5 @@
 <template>
-  <section v-if="settingWriteState.error || desktop && (connection !== 'ready' || saveFailed || recoveryAvailable || gateway?.phase === 'failed')" class="runtime-notice tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-3 tw:text-primary" aria-label="本机服务">
+  <section v-if="settingWriteState.error || desktop && (showConnectionNotice || saveFailed || recoveryAvailable || gateway?.phase === 'reconnecting' || gateway?.phase === 'failed')" class="runtime-notice tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-3 tw:text-primary" aria-label="本机服务">
     <p role="status">{{ settingWriteState.error || (recoveryAvailable ? '另一窗口已清空聊天，旧内容未重新写入。本页未保存的草稿可以单独导出。' : saveFailed ? '资料保存尚未完成。请保持窗口打开，草稿会继续保留。' : gatewayMessage) }}</p>
     <button v-if="recoveryAvailable" class="btn btn-ghost btn-sm" type="button" @click="downloadRecovery">导出未保存草稿</button>
     <button v-if="settingWriteState.error || saveFailed || desktop && !hostRecovery && connection !== 'ready'" class="btn btn-ghost btn-sm" type="button" :disabled="retrying" @click="retry">{{ retrying ? '正在处理…' : settingWriteState.error || saveFailed ? '重试保存' : '重新连接' }}</button>
@@ -38,11 +38,25 @@ const gatewayMessage = computed(() => {
   }
   return '本机服务尚未连接，已打开的内容和草稿会保留。'
 })
+const STARTING_GRACE_MS = 600
 const connection = ref(getDesktopRuntime().connection)
+const startingNoticeReady = ref(false)
+let startingGraceTimer: number | undefined
+function syncStartingGrace(next: ReturnType<typeof getDesktopRuntime>['connection']) {
+  window.clearTimeout(startingGraceTimer)
+  startingGraceTimer = undefined
+  if (next !== 'starting') { startingNoticeReady.value = false; return }
+  startingGraceTimer = window.setTimeout(() => {
+    startingGraceTimer = undefined
+    if (connection.value === 'starting') startingNoticeReady.value = true
+  }, STARTING_GRACE_MS)
+}
+const showConnectionNotice = computed(() => connection.value === 'unavailable' || (connection.value === 'starting' && startingNoticeReady.value))
 const saveFailed = ref(Boolean(profileWriteStatus().error) || (profileWriteStatus().blocked && connection.value === 'ready')), retrying = ref(false)
 const recoveryAvailable = ref(hasProfileRecoveryData())
 const stop = desktop ? onDesktopRuntime(state => {
   connection.value = state.connection
+  syncStartingGrace(state.connection)
   if (state.connection === 'ready') synced()
 }) : () => {}
 const failed = () => { saveFailed.value = true; recoveryAvailable.value = hasProfileRecoveryData() }
@@ -72,6 +86,7 @@ async function restartGateway() {
   finally { restarting.value = false }
 }
 onUnmounted(() => {
+  window.clearTimeout(startingGraceTimer)
   stop()
   gatewayObservation?.dispose()
   window.removeEventListener('huiyu:profile-write-error', failed)

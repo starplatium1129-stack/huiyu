@@ -33,4 +33,25 @@ onScopeDispose(stop)
 @media (hover:hover) and (pointer:fine) {
   .studio-disclosure-summary:hover:not(:focus-visible) { color:var(--text-primary); }
 }
+/* Progressive-enhancement native disclosure reveal for all StudioDisclosureSummary
+   accordions (Chromium/Edge 131+ WebView2); unsupported engines toggle cleanly. */
+:where(details:has(> .studio-disclosure-summary))::details-content {
+  interpolate-size:allow-keywords;
+  overflow:clip;
+  contain:layout;
+}
+:where(details:has(> .studio-disclosure-summary):not([open]))::details-content {
+  block-size:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  :where(details:has(> .studio-disclosure-summary))::details-content {
+    transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete;
+  }
+}
+:root[data-motion='full'] :where(details:has(> .studio-disclosure-summary))::details-content {
+  transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete;
+}
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) :where(details:has(> .studio-disclosure-summary))::details-content {
+  transition:none;
+}
 </style>

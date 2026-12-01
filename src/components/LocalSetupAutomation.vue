@@ -89,8 +89,14 @@
             <div class="setup-buttons"><button class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">重新检查</button><button v-if="canChooseWorkspace" class="btn btn-quiet btn-sm" type="button" @click="emit('workspace')">更换工作区</button></div>
           </div>
           <div v-else-if="automation.drawing.value && (snapshot.comfy.installation !== 'present' || automation.rebuildComfy.value)" class="setup-runtime">
-            <strong>Windows · 绘图运行环境</strong>
-            <StudioSelect id="setup-comfy-runtime" v-model="automation.environment.value" label="绘图运行环境" placeholder="选择显卡运行包" :options="[{ value: 'comfy-nvidia', label: 'NVIDIA · CUDA 13.0' }, { value: 'comfy-cu126', label: '旧款 NVIDIA · CUDA 12.6' }, { value: 'comfy-amd', label: 'AMD / Radeon 880M（实验性）' }]" />
+            <span :id="comfyRuntimeLabel" class="setup-field-label">Windows · 绘图运行环境</span>
+            <div class="setup-runtime-segments studio-segments studio-segments--compact" role="group" :aria-labelledby="comfyRuntimeLabel">
+              <AnimatedSelection />
+              <button v-for="opt in comfyRuntimeOptions" :key="opt.value" type="button" :aria-pressed="automation.environment.value === opt.value" @click="automation.environment.value = opt.value">
+                <span>{{ opt.label }}</span>
+                <small>{{ opt.sub }}</small>
+              </button>
+            </div>
             <small v-if="automation.comfyDriverNote.value" class="setup-driver-note" role="status">{{ automation.comfyDriverNote.value }}</small>
             <small v-else-if="automation.environment.value === 'comfy-amd'">需适配驱动 · 原生生成推荐 NVIDIA</small>
             <small v-else>Intel 暂不支持自动安装</small>
@@ -99,7 +105,16 @@
             <ArchiveIcon name="info" /><strong>沿用已有 llama-server.exe</strong>
             <small>仅准备所选模型，不替换运行环境</small>
           </div>
-          <div v-else-if="automation.chatId.value" class="setup-runtime"><label for="setup-llama-runtime">聊天运行环境</label><StudioSelect id="setup-llama-runtime" v-model="automation.llamaEnvironment.value" label="聊天运行环境" :options="[{ value: 'llama-cuda', label: 'NVIDIA · CUDA（默认）' }, { value: 'llama-vulkan', label: 'Vulkan（进阶）' }]" /></div>
+          <div v-else-if="automation.chatId.value" class="setup-runtime">
+            <span :id="llamaRuntimeLabel" class="setup-field-label">聊天运行环境</span>
+            <div class="setup-runtime-segments setup-runtime-segments--2 studio-segments studio-segments--compact" role="group" :aria-labelledby="llamaRuntimeLabel">
+              <AnimatedSelection />
+              <button v-for="opt in llamaRuntimeOptions" :key="opt.value" type="button" :aria-pressed="automation.llamaEnvironment.value === opt.value" @click="automation.llamaEnvironment.value = opt.value">
+                <span>{{ opt.label }}</span>
+                <small>{{ opt.sub }}</small>
+              </button>
+            </div>
+          </div>
         </div>
         <div class="setup-manifest">
           <div class="setup-manifest-heading"><h3>本次下载</h3><strong>{{ formatBytes(automation.downloadBytes.value) }}</strong></div>
@@ -107,6 +122,16 @@
           <ul class="setup-packages">
             <li v-for="model in automation.plan.value" :key="model.id"><ArchiveIcon :name="packagePresent(model) ? 'success' : model.kind === 'runtime' ? 'gear' : model.kind === 'chat' ? 'chat' : 'model'" /><div><strong>{{ packageName(model) }}</strong><span>{{ packagePresent(model) ? '已有文件 · 将校验' : formatBytes(model.preparation!.expectedBytes) }}</span></div><a :href="model.preparation!.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${model.label}的使用许可，在新窗口打开`">许可</a></li>
           </ul>
+          <div v-if="automation.hasSelection.value && automation.workspaceFreeBytes.value != null && automation.workspaceFreeBytes.value > 0" class="setup-capacity">
+            <meter
+              class="setup-capacity-meter"
+              :data-tone="!automation.spaceEnough.value ? 'danger' : capacityRatio > 0.75 ? 'warning' : 'ok'"
+              min="0"
+              :max="automation.workspaceFreeBytes.value"
+              :value="Math.min(automation.estimatedRequiredBytes.value, automation.workspaceFreeBytes.value)"
+              :aria-label="`磁盘空间占用：需 ${formatBytes(automation.estimatedRequiredBytes.value)}，可用 ${formatBytes(automation.workspaceFreeBytes.value)}`"
+            />
+          </div>
           <div class="setup-manifest-note">
             <ArchiveIcon name="folder" />
             <span>
@@ -139,6 +164,7 @@ import type { LocalSetupResponse, LocalSetupDownloadResult, LocalSetupModel } fr
 import StudioSelect from './ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
+import AnimatedSelection from './visual/AnimatedSelection.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { useLocalSetupAutomation } from '../composables/useLocalSetupAutomation'
 import { firstDrawingRoute } from '@/utils/setupDrawingRoute'
@@ -174,6 +200,21 @@ const selectedImage = computed(() => automation.imageModels.value.find(model => 
 const selectedChat = computed(() => automation.chatModels.value.find(model => model.id === automation.chatId.value))
 const chatOptions = computed(() => automation.chatModels.value.map(model => ({ value: model.id, label: model.label + ' · ' + formatBytes(model.preparation!.expectedBytes) })))
 const chatEnabled = computed({ get: () => !!automation.chatId.value, set: (enabled: boolean) => { automation.chatId.value = enabled ? automation.recommendation.value.modelId || automation.chatModels.value[0]?.id || '' : '' } })
+const comfyRuntimeLabel = useId()
+const llamaRuntimeLabel = useId()
+const comfyRuntimeOptions = [
+  { value: 'comfy-nvidia', label: 'NVIDIA', sub: 'CUDA 13.0' },
+  { value: 'comfy-cu126', label: '旧款 NVIDIA', sub: 'CUDA 12.6' },
+  { value: 'comfy-amd', label: 'AMD', sub: '实验性' },
+] as const
+const llamaRuntimeOptions = [
+  { value: 'llama-cuda', label: 'NVIDIA CUDA', sub: '默认' },
+  { value: 'llama-vulkan', label: 'Vulkan', sub: '进阶' },
+] as const
+const capacityRatio = computed(() => {
+  const free = automation.workspaceFreeBytes.value ?? 0
+  return free > 0 ? automation.estimatedRequiredBytes.value / free : 1
+})
 const canRun = computed(() => !props.blocked && props.statusConfirmed && !props.workspaceBlocked && !automation.environmentRequired.value && !automation.serviceMustStop.value && automation.spaceEnough.value && automation.reviewed.value && automation.hasSelection.value)
 const runBlockerId = useId()
 const runBlockerHint = computed(() => {
@@ -247,8 +288,20 @@ function packageName(model: LocalSetupModel) { return model.id === 'qwen-encoder
 .setup-addon span { display:grid; gap:var(--s-1); }
 .setup-addon strong { font-size:var(--fs-label); font-weight:500; }
 .setup-runtime { display:grid; gap:var(--s-2); font-size:var(--fs-label-sm); }
+.setup-runtime .setup-runtime-segments.studio-segments[role] { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+.setup-runtime .setup-runtime-segments--2.studio-segments[role] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.setup-runtime-segments button { display:grid; justify-items:center; align-content:center; gap:1px; padding:var(--s-1) var(--s-2); }
+.setup-runtime-segments button small { color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; line-height:var(--lh-tight); }
+.setup-runtime-segments button[aria-pressed='true'] small { color:var(--text-secondary); }
 .setup-runtime > small { color:var(--text-secondary); line-height:var(--lh-body); }
 .setup-runtime > details { border-top:1px solid var(--border-soft); padding-top:var(--s-2); }
+.setup-capacity { margin-block-start:var(--s-3); }
+.setup-capacity-meter { display:block; inline-size:100%; block-size:6px; appearance:none; border:0 solid; border-radius:var(--r-pill); overflow:clip; background:var(--bg-surface); --meter-fill:var(--accent); }
+.setup-capacity-meter[data-tone='warning'] { --meter-fill:var(--warning-text); }
+.setup-capacity-meter[data-tone='danger'] { --meter-fill:var(--danger-text); }
+.setup-capacity-meter::-webkit-meter-bar { background:transparent; border:0; }
+.setup-capacity-meter::-webkit-meter-optimum-value { background:var(--meter-fill); border-radius:var(--r-pill); }
+.setup-capacity-meter::-moz-meter-bar { background:var(--meter-fill); border-radius:var(--r-pill); }
 .setup-manifest { border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-deep); padding:var(--s-4); }
 .setup-downloads { min-width:0; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-elevated); }
 .setup-downloads .setup-manifest-heading > span { color:var(--text-secondary); font-size:var(--fs-label-sm); font-variant-numeric:tabular-nums; }

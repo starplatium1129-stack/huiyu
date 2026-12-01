@@ -1,54 +1,78 @@
 <template>
   <div class="shell-preferences">
-    <ToggleSwitch class="shell-autostart" :model-value="autostart === true"
-      :disabled="autostart === null || autostartBusy" @update:model-value="changeAutostart">开机启动</ToggleSwitch>
-    <p v-if="autostartFeedback" role="status">{{ autostartFeedback }}</p>
-    <label for="desktop-close-behavior">关闭主窗口时</label>
-    <StudioSelect id="desktop-close-behavior" label="关闭主窗口时" :model-value="preferences?.closeBehavior"
-      :disabled="busy || !preferences" :options="closeModes" @update:model-value="changeCloseBehavior" />
-    <fieldset v-if="preferences" class="shell-shortcuts">
-      <legend>系统快捷键</legend>
-      <div v-for="(shortcut, index) in preferences.shortcuts" :key="shortcutNames[index]" class="shell-shortcut" @focusout="leaveShortcut(index, $event)">
-        <ToggleSwitch class="shell-shortcut-enable" :model-value="shortcut.enabled" :disabled="busy"
-          @update:model-value="setEnabled(index, $event)">
-          {{ shortcutNames[index] }}
-        </ToggleSwitch>
-        <button class="btn btn-ghost btn-sm shell-record" type="button" :disabled="busy"
-          :aria-label="`${recording === index ? '按下组合键…' : displayShortcut(shortcut.accelerator)}，录制${shortcutNames[index]}快捷键`"
-          :aria-pressed="recording === index"
-          @click="startRecording(index)" @keydown="recordKey(index, $event)">
-          {{ recording === index ? '按下组合键…' : displayShortcut(shortcut.accelerator) }}
-        </button>
-        <div v-if="recording === index" class="shell-shortcut-manual">
-          <label :for="`desktop-manual-shortcut-${index}`">手动输入组合键</label>
-          <div>
-            <input :id="`desktop-manual-shortcut-${index}`" v-model="manualShortcut" class="input"
-              autocomplete="off" spellcheck="false" maxlength="48" />
-            <button type="button" class="btn btn-ghost btn-sm" :disabled="!manualShortcut.trim()"
-              @click="saveShortcut(index, manualShortcut.trim().replace(/\s*\+\s*/g, '+').replace(/(^|\+)Win(?=\+)/i, '$1Super'))">
-              应用组合键
-            </button>
-          </div>
+    <div class="shell-behavior-grid">
+      <fieldset class="shell-behavior-item" :disabled="busy || !preferences">
+        <legend class="shell-legend">关闭主窗口</legend>
+        <div class="studio-segments studio-segments--compact shell-close-segments" role="radiogroup" aria-label="关闭主窗口时">
+          <AnimatedSelection target="[aria-checked='true']" />
+          <button
+            v-for="mode in closeModes"
+            :key="mode.value"
+            type="button"
+            role="radio"
+            :tabindex="preferences?.closeBehavior === mode.value || (!preferences && mode.value === 'tray') ? 0 : -1"
+            :aria-checked="preferences?.closeBehavior === mode.value"
+            :disabled="busy || !preferences"
+            @click="changeCloseBehavior(mode.value)"
+          >{{ mode.label }}</button>
         </div>
-        <p v-if="shortcutErrors.get(index)" class="shell-shortcut-error" role="alert">{{ shortcutErrors.get(index) }}</p>
+      </fieldset>
+
+      <div class="shell-autostart-card">
+        <ToggleSwitch class="shell-autostart" :model-value="autostart === true"
+          :disabled="autostart === null || autostartBusy" @update:model-value="changeAutostart">开机自动启动</ToggleSwitch>
+        <p v-if="autostartFeedback" class="shell-note" role="status">{{ autostartFeedback }}</p>
       </div>
-      <button class="btn btn-ghost btn-sm shell-defaults" type="button" :disabled="busy" @click="restoreDefaults">恢复默认快捷键</button>
-    </fieldset>
-    <p v-if="feedback" role="status">{{ feedback }}</p>
+    </div>
+
+    <section v-if="preferences" class="shell-shortcuts" aria-labelledby="shell-shortcuts-title">
+      <header class="shell-shortcuts-head">
+        <h3 id="shell-shortcuts-title" class="shell-shortcuts-title">全局快捷键</h3>
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="busy" @click="restoreDefaults">恢复默认</button>
+      </header>
+      <div class="shell-shortcut-list">
+        <div v-for="(shortcut, index) in preferences.shortcuts" :key="shortcutNames[index]" class="shell-shortcut" @focusout="leaveShortcut(index, $event)">
+          <ToggleSwitch class="shell-shortcut-enable" :model-value="shortcut.enabled" :disabled="busy"
+            @update:model-value="setEnabled(index, $event)">
+            {{ shortcutNames[index] }}
+          </ToggleSwitch>
+          <button class="btn btn-ghost btn-sm shell-record" type="button" :disabled="busy"
+            :aria-label="`${recording === index ? '按下组合键…' : displayShortcut(shortcut.accelerator)}，录制${shortcutNames[index]}快捷键`"
+            :aria-pressed="recording === index"
+            @click="startRecording(index)" @keydown="recordKey(index, $event)">
+            {{ recording === index ? '按下组合键…' : displayShortcut(shortcut.accelerator) }}
+          </button>
+          <div v-if="recording === index" class="shell-shortcut-manual">
+            <label :for="`desktop-manual-shortcut-${index}`">手动输入组合键</label>
+            <div>
+              <input :id="`desktop-manual-shortcut-${index}`" v-model="manualShortcut" class="input input-mono"
+                autocomplete="off" spellcheck="false" maxlength="48" />
+              <button type="button" class="btn btn-ghost btn-sm" :disabled="!manualShortcut.trim()"
+                @click="saveShortcut(index, manualShortcut.trim().replace(/\s*\+\s*/g, '+').replace(/(^|\+)Win(?=\+)/i, '$1Super'))">
+                应用
+              </button>
+            </div>
+          </div>
+          <p v-if="shortcutErrors.get(index)" class="shell-shortcut-error" role="alert">{{ shortcutErrors.get(index) }}</p>
+        </div>
+      </div>
+    </section>
+
+    <p v-if="feedback" class="shell-note" role="status">{{ feedback }}</p>
     <button v-if="!preferences && !busy" class="btn btn-ghost btn-sm shell-defaults" type="button" @click="readPreferences">重新读取桌面设置</button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
-import StudioSelect from '@/components/ui/StudioSelect.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import { desktopShell, type DesktopShellPreferences } from '@/platform/desktop/shell'
 
 const closeModes = [
   { value: 'tray', label: '隐藏到托盘' },
   { value: 'quit', label: '退出绘遇' },
-]
+] as const
 const defaultKeys = ['Ctrl+Shift+P', 'Ctrl+Shift+Space', 'Ctrl+Shift+A', 'Ctrl+Shift+X']
 const shortcutNames = ['整身鼠标穿透', '显示或隐藏桌宠', '打开主画室', '显示或隐藏聊天窗']
 const preferences = ref<DesktopShellPreferences>()
@@ -95,8 +119,8 @@ function setEnabled(index: number, enabled: boolean) {
   void savePreferences({ ...current, shortcuts: current.shortcuts.map((item, slot) => slot === index ? { ...item, enabled } : item) })
 }
 
-function changeCloseBehavior(value: string | number) {
-  if (!preferences.value || (value !== 'tray' && value !== 'quit') || value === preferences.value.closeBehavior) return
+function changeCloseBehavior(value: 'tray' | 'quit') {
+  if (!preferences.value || value === preferences.value.closeBehavior) return
   void savePreferences({ ...preferences.value, closeBehavior: value })
 }
 
@@ -131,7 +155,7 @@ function recordKey(index: number, event: KeyboardEvent) {
   if (['Control', 'Alt', 'Meta', 'Shift', 'AltGraph'].includes(event.key)) return
   if (!(event.ctrlKey || event.altKey || event.metaKey) || event.getModifierState('AltGraph')
     || !/^(?:Key[A-Z]|Digit[0-9]|F(?:[1-9]|1[0-9]|2[0-4])|Space|Arrow(?:Left|Right|Up|Down)|Home|End|PageUp|PageDown|Insert|Delete)$/.test(event.code)) {
-    feedback.value = '请按住 Ctrl、Alt 或 Windows 键，再按字母、数字、空格、方向键或功能键。'
+    feedback.value = '请按住 Ctrl、Alt 或 Win 键，再按字母、数字、空格、方向键或功能键。'
     return
   }
   const key = event.code.replace(/^(Key|Digit)/, '')
@@ -157,18 +181,56 @@ onUnmounted(() => offAutostart?.())
 </script>
 
 <style scoped>
-.shell-preferences { display: grid; gap: var(--s-3); min-inline-size: 0; }
+.shell-preferences { display: grid; gap: var(--s-4); min-inline-size: 0; container-type: inline-size; }
+.shell-behavior-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-items: stretch; }
+.shell-behavior-item, .shell-autostart-card {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+  display: grid;
+  align-content: center;
+  gap: var(--s-2);
+  min-inline-size: 0;
+}
+.shell-legend { padding: 0; font-size: var(--fs-label-xs); font-weight: 600; color: var(--text-secondary); }
+.shell-preferences .shell-close-segments.studio-segments[role] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .shell-autostart, .shell-shortcut-enable { justify-self: start; }
-.shell-shortcuts { min-inline-size: 0; margin: 0; padding: var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
-.shell-shortcuts legend { padding-inline: var(--s-2); color: var(--text-primary); }
-.shell-shortcut { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-block-end: var(--s-2); }
-.shell-record { min-inline-size: 8rem; font-variant-numeric: tabular-nums; }
-.shell-shortcut-error { grid-column: 1 / -1; }
+.shell-shortcuts {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+  display: grid;
+  gap: var(--s-3);
+}
+.shell-shortcuts-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.shell-shortcuts-title { margin: 0; font-size: var(--fs-label-xs); font-weight: 600; color: var(--text-secondary); }
+.shell-shortcut-list { display: grid; }
+.shell-shortcut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding-block: var(--s-2);
+}
+.shell-shortcut + .shell-shortcut { border-top: 1px solid var(--border-soft); }
+.shell-record { min-inline-size: 8.5rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.shell-shortcut-error { grid-column: 1 / -1; margin: 0; color: var(--danger-text); font-size: var(--fs-label-xs); }
 .shell-shortcut-manual { grid-column: 1 / -1; display: grid; gap: var(--s-1); }
+.shell-shortcut-manual label { font-size: var(--fs-label-xs); color: var(--text-secondary); }
 .shell-shortcut-manual > div { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .shell-shortcut-manual .input { flex: 1 1 10rem; min-inline-size: 0; }
-.shell-preferences p { margin: 0; color: var(--text-secondary); font-size: var(--fs-label); }
-.shell-preferences .shell-shortcut-error { color: var(--danger-text); }
+.shell-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-xs); }
 .shell-preferences .btn:disabled { color: var(--text-disabled); }
 .shell-defaults { justify-self: start; }
+@container (max-width: 560px) {
+  .shell-behavior-grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>

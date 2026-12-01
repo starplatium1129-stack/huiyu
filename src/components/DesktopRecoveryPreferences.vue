@@ -53,23 +53,74 @@ function checkUpdates() { window.dispatchEvent(new Event('aics:check-desktop-upd
 
 <template>
   <div v-if="recovery" class="desktop-recovery-preferences">
-    <ToggleSwitch :model-value="isolation === true" :disabled="isolation === undefined || pending"
-      @update:model-value="save('isolation', $event)">Live2D 独立渲染（实验功能，下次启动生效）</ToggleSwitch>
-    <ToggleSwitch :model-value="clipboard === true" :disabled="clipboard === undefined || pending"
-      @update:model-value="save('clipboard', $event)">桌宠剪贴板感知</ToggleSwitch>
-    <p v-if="feedback" role="status">{{ feedback }}</p>
+    <div class="desktop-recovery-toggles">
+      <div class="desktop-recovery-toggle">
+        <ToggleSwitch :model-value="isolation === true" :disabled="isolation === undefined || pending"
+          @update:model-value="save('isolation', $event)">
+          <span class="desktop-recovery-label">
+            <span>Live2D 独立渲染</span>
+            <span class="desktop-recovery-badge">实验 · 重启生效</span>
+          </span>
+        </ToggleSwitch>
+      </div>
+      <div class="desktop-recovery-toggle">
+        <ToggleSwitch :model-value="clipboard === true" :disabled="clipboard === undefined || pending"
+          @update:model-value="save('clipboard', $event)">桌宠剪贴板感知</ToggleSwitch>
+      </div>
+    </div>
+    <p v-if="feedback" class="desktop-recovery-note" role="status">{{ feedback }}</p>
     <div class="desktop-recovery-actions">
       <button class="btn btn-ghost btn-sm" type="button" @click="checkUpdates"><ArchiveIcon name="refresh" />检查更新</button>
       <button class="btn btn-ghost btn-sm" type="button" :disabled="exporting" @click="exportDiagnostics">
         {{ exporting ? '正在导出…' : '导出脱敏诊断包' }}
       </button>
-      <span v-if="version">当前版本 {{ version }}</span>
+      <span v-if="version" class="desktop-recovery-version">v{{ version }}</span>
     </div>
   </div>
 </template>
 
 <style scoped>
-.desktop-recovery-preferences { display: grid; gap: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid var(--border-soft); }
+.desktop-recovery-preferences {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--s-3);
+  padding-block-start: var(--s-4);
+  border-block-start: 1px solid var(--border-soft);
+}
+.desktop-recovery-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.desktop-recovery-toggle {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+}
+.desktop-recovery-label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+.desktop-recovery-badge {
+  padding: 1px var(--s-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-label-xs);
+}
+.desktop-recovery-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-xs); }
 .desktop-recovery-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
-.desktop-recovery-preferences :is(p, span) { margin: 0; color: var(--text-secondary); font-size: var(--fs-label); }
+.desktop-recovery-version {
+  margin-inline-start: auto;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label-xs);
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 560px) {
+  .desktop-recovery-toggles { grid-template-columns: minmax(0, 1fr); }
+}
 </style>

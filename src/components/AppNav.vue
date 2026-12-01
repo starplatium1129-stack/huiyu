@@ -77,7 +77,7 @@ import AppThemeToggle from './AppThemeToggle.vue'
 import TaskCenterButton from './tasks/TaskCenterButton.vue'
 import { useTaskCenter } from '@/composables/useTaskCenter'
 import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
-import { needsDocumentReload } from '@/router/documentPolicy'
+import { hasUnifiedDocumentPolicy, needsDocumentReload } from '@/router/documentPolicy'
 import AnimatedSelection from './visual/AnimatedSelection.vue'
 import { openGlobalSearch } from '@/composables/useGlobalSearch'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
@@ -88,7 +88,7 @@ const route = useRoute()
 const searchShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
 const { activeCount } = useTaskCenter()
 const { pendingPath, intentRoutePath } = useNavigationFeedback()
-function openBesideTask(path: string) { return activeCount.value > 0 && needsDocumentReload(route.path, path) && !location.hostname.includes('tauri') }
+function openBesideTask(path: string) { return activeCount.value > 0 && !hasUnifiedDocumentPolicy() && needsDocumentReload(route.path, path) }
 const menuOpen = ref(false)
 const linksEl = ref<HTMLElement | null>(null)
 const moreEl = ref<HTMLDivElement | null>(null)

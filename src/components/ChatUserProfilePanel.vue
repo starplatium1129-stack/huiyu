@@ -277,9 +277,9 @@ async function save() {
 <style scoped>
 .persona-switcher { display:grid; gap:var(--s-2); margin-bottom:var(--s-3); padding:var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
 .persona-chips { display:flex; flex-wrap:wrap; gap:var(--s-1); }
-.persona-chip { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:1px solid var(--border-soft); border-radius:999px; background:var(--bg-surface); color:var(--text-secondary); font:500 var(--fs-label-xs)/1.4 var(--font-sans); cursor:pointer; }
+.persona-chip { display:inline-flex; align-items:center; gap:var(--s-1); padding:var(--s-1) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); color:var(--text-secondary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-sans); cursor:pointer; }
 .persona-chip.is-selected { border-color:var(--accent); color:var(--text-primary); background:color-mix(in srgb, var(--accent) 12%, var(--bg-surface)); }
-.persona-chip small { color:var(--accent); font-size:10px; }
+.persona-chip small { color:var(--accent); font-size:var(--fs-label-xs); }
 .persona-chip-actions { display:flex; flex-wrap:wrap; gap:var(--s-1); }
 .persona-binding-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); margin-bottom:var(--s-3); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); font:400 var(--fs-label-xs)/1.4 var(--font-sans); color:var(--text-secondary); }
 .persona-binding-bar strong { color:var(--text-primary); }

@@ -21,15 +21,23 @@
           <label class="voice-field">角色
             <StudioSelect v-model="voiceChar" label="角色" :options="voiceCharOptions" />
           </label>
-          <label class="voice-field">语言
-            <StudioSelect v-model="voiceLang" label="语言" :options="[{ value: 'ja', label: '日语配音' }, { value: 'zh', label: '中文配音' }]" />
-          </label>
           <label class="voice-field">情绪
             <StudioSelect v-model="voiceEmotion" label="情绪" :options="VOICE_EMOTIONS.map(e => ({ value: e.id, label: e.label }))" />
           </label>
-          <label class="voice-field">语速
-            <StudioSelect v-model.number="voiceSpeed" label="语速" :options="[{ value: 0.85, label: '慢 0.85×' }, { value: 1, label: '正常 1.0×' }, { value: 1.15, label: '快 1.15×' }]" />
-          </label>
+          <div class="voice-field voice-field--segments">
+            <span>语言</span>
+            <div class="voice-segments studio-segments studio-segments--compact" role="group" aria-label="配音语言">
+              <AnimatedSelection />
+              <button v-for="opt in voiceLangOptions" :key="opt.value" type="button" :aria-pressed="voiceLang === opt.value" @click="voiceLang = opt.value">{{ opt.label }}</button>
+            </div>
+          </div>
+          <div class="voice-field voice-field--segments">
+            <span>语速</span>
+            <div class="voice-segments voice-segments--3 studio-segments studio-segments--compact" role="group" aria-label="配音语速">
+              <AnimatedSelection />
+              <button v-for="opt in voiceSpeedOptions" :key="opt.value" type="button" :aria-pressed="voiceSpeed === opt.value" @click="voiceSpeed = opt.value">{{ opt.label }}</button>
+            </div>
+          </div>
         </div>
         <div>
           <div class="voice-copy-head">
@@ -68,6 +76,7 @@ import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { computed, onMounted, onUnmounted, onActivated, onDeactivated, nextTick, ref, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -118,6 +127,8 @@ const voiceCharOptions = computed(() => {
     label: voiceLabels.value[id] || (id === 'nene' ? '宁宁' : id === 'natsume' ? '夏目' : id),
   }))
 })
+const voiceLangOptions = [{ value: 'ja', label: '日语' }, { value: 'zh', label: '中文' }] as const
+const voiceSpeedOptions = [{ value: 0.85, label: '0.85×' }, { value: 1, label: '1.0×' }, { value: 1.15, label: '1.15×' }] as const
 const voiceChar = ref<string>(resolveInitialVoice(props.initialVoice))
 const voiceLang = ref<'ja' | 'zh'>('ja')
 const voiceCaption = ref('')

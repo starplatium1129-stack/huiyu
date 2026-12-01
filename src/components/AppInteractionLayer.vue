@@ -5,7 +5,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { needsDocumentReload } from '@/router/documentPolicy'
+import { hasUnifiedDocumentPolicy, needsDocumentReload } from '@/router/documentPolicy'
 import { announceNavigationIntent, useNavigationFeedback } from '@/composables/useNavigationFeedback'
 import { playInterfaceTone } from '@/composables/useInterfaceFeedback'
 
@@ -21,7 +21,7 @@ function prefetchRouteChunk(path: string) {
   if (connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType ?? '')) return
   const resolved = router.resolve(path)
   if (!resolved.matched.length || resolved.name === 'not-found') return
-  if (import.meta.env.MODE !== 'desktop' && needsDocumentReload(router.currentRoute.value.path, resolved.path)) return
+  if (!hasUnifiedDocumentPolicy() && needsDocumentReload(router.currentRoute.value.path, resolved.path)) return
   for (const record of resolved.matched) {
     const component = record.components?.default
     if (typeof component !== 'function') continue

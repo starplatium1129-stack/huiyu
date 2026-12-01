@@ -134,10 +134,11 @@ defineExpose({ focusPanel })
 .video-step { @apply tw:text-accent; font:500 var(--fs-label-xs) var(--font-mono); letter-spacing:.08em; @apply tw:uppercase; }
 .video-advanced { @apply tw:mt-s-4 tw:pt-s-4; border-top:1px solid var(--border-soft); }
 .video-advanced summary { @apply tw:min-h-[36px] tw:text-secondary tw:font-semibold tw:cursor-pointer; }
-.video-disclosure-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); min-height:var(--control-height-sm); padding:var(--s-2); margin-inline:calc(-1 * var(--s-2)); border-radius:var(--r-sm); }
+.video-disclosure-heading { display:flex; align-items:center; gap:var(--s-2); min-height:var(--control-height-sm); padding:var(--s-2); margin-inline:calc(-1 * var(--s-2)); border-radius:var(--r-sm); }
 .video-disclosure-heading > span { min-width:0; }
 .video-disclosure-heading:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
-.video-status-pill { padding:3px var(--s-2); @apply tw:rounded-pill; font:700 var(--fs-label) var(--font-mono); }
+.video-status-pill { margin-inline-start:auto; padding:3px var(--s-2); @apply tw:rounded-pill; font:700 var(--fs-label) var(--font-mono); }
+.video-status-pill + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .video-status-pill[data-state="ready"] { background:color-mix(in srgb,var(--success) 14%,transparent); @apply tw:text-success-text; }
 .video-status-pill[data-state="missing"],.video-status-pill[data-state="checking"],.video-status-pill[data-state="planned"] { background:color-mix(in srgb,var(--warning) 14%,transparent); @apply tw:text-warning-text; }
 .video-status-pill[data-state="offline"] { background:color-mix(in srgb,var(--danger) 12%,transparent); @apply tw:text-danger-text; }

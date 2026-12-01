@@ -1,6 +1,24 @@
 import { computed, onScopeDispose, ref } from 'vue'
 import { getDesktopUpdater, type DesktopUpdateState } from '@/platform/desktop/updater'
 
+const AUTO_CHECK_STORAGE_KEY = 'aics:desktop-update-auto-checked-at'
+const AUTO_CHECK_COOLDOWN_MS = 10 * 60 * 1000
+
+function wasRecentlyCheckedClean(): boolean {
+  try {
+    const raw = window.sessionStorage.getItem(AUTO_CHECK_STORAGE_KEY)
+    const timestamp = raw ? Number(raw) : Number.NaN
+    return Number.isFinite(timestamp) && Date.now() - timestamp < AUTO_CHECK_COOLDOWN_MS
+  } catch { return false }
+}
+
+function setAutoCheckClean(clean: boolean) {
+  try {
+    if (clean) window.sessionStorage.setItem(AUTO_CHECK_STORAGE_KEY, String(Date.now()))
+    else window.sessionStorage.removeItem(AUTO_CHECK_STORAGE_KEY)
+  } catch { /* Ignore storage restrictions. */ }
+}
+
 /** The Rust process owns update progress; each banner only subscribes to it. */
 export function useDesktopUpdater() {
   const availableVersion = ref('')
@@ -10,7 +28,10 @@ export function useDesktopUpdater() {
   const statusText = ref('')
   const phase = ref<DesktopUpdateState['phase']>('idle')
   const canCancel = ref(false)
-  const starting = ref(false), cancelPending = ref(false), checking = ref(false)
+  const starting = ref(false), cancelPending = ref(false)
+  const checkKind = ref<'idle' | 'silent' | 'manual'>('idle')
+  // Silent background checks must not pop a visible banner and shift the layout.
+  const checking = computed(() => checkKind.value === 'manual')
   const reminderPending = ref(false)
   const errorText = ref('')
   const latestNotice = ref(false)
@@ -31,6 +52,7 @@ export function useDesktopUpdater() {
   const foundSubscription = api?.onFound(version => {
     if (!disposed && !installing.value && !starting.value && !reminderPending.value) {
       dismissLatest()
+      setAutoCheckClean(false)
       if (version !== availableVersion.value) releaseNotes.value = ''
       availableVersion.value = version
       void check(true)
@@ -51,17 +73,19 @@ export function useDesktopUpdater() {
   // Mounting is optional background work. Explicit actions report IPC failures.
   void ready.catch(() => {})
 
-  async function check(silent = false): Promise<void> {
+  async function check(silent = false, options?: { skipRecent?: boolean }): Promise<void> {
     if (!api || disposed) return
+    if (silent && options?.skipRecent && wasRecentlyCheckedClean()) return
     try {
       await ready
       const preserveTerminal = silent && (phase.value === 'cancelled' || phase.value === 'failed')
-      if (disposed || installing.value || starting.value || checking.value || reminderPending.value
+      if (disposed || installing.value || starting.value || reminderPending.value
+        || (silent ? checkKind.value !== 'idle' : checkKind.value === 'manual')
         || (silent && phase.value !== 'idle' && !(preserveTerminal && !availableVersion.value))) return
       const revision = ++checkRevision
       const request = ++checkRequest
       if (!silent) dismissLatest()
-      checking.value = true
+      checkKind.value = silent ? 'silent' : 'manual'
       const current = () => !disposed && !installing.value && !starting.value && revision === checkRevision
       try {
         const result = await api.check(!silent)
@@ -69,6 +93,7 @@ export function useDesktopUpdater() {
         currentVersion.value = result.currentVersion || currentVersion.value
         availableVersion.value = result.available?.version ?? ''
         releaseNotes.value = result.available?.notes ?? ''
+        setAutoCheckClean(!result.available)
         if (!preserveTerminal) {
           statusText.value = ''
           errorText.value = ''
@@ -80,7 +105,7 @@ export function useDesktopUpdater() {
       } catch (error) {
         if (current() && !preserveTerminal) errorText.value = silent ? '' : message(error)
       } finally {
-        if (!disposed && request === checkRequest) checking.value = false
+        if (!disposed && request === checkRequest) checkKind.value = 'idle'
       }
     } catch (error) {
       if (!disposed && !silent) errorText.value = message(error)

@@ -64,7 +64,10 @@
       </section>
 
       <details id="control-connection-settings" class="panel-card service-config-panel">
-        <StudioDisclosureSummary><span>服务地址与声线</span></StudioDisclosureSummary>
+        <StudioDisclosureSummary>
+          <span>服务地址与声线</span>
+          <span class="voice-count">{{ activeVoiceEngine }} · {{ voiceConfiguredCount }} 套声线</span>
+        </StudioDisclosureSummary>
         <div data-disclosure-content>
         <div class="tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-2 tw:mb-s-3">
           <span class="field-help">语音引擎：{{ activeVoiceEngine }}</span>

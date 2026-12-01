@@ -40,7 +40,7 @@ onMounted(() => {
   if (!supported) return
   window.addEventListener('aics:check-desktop-updates', checkNow)
   stopTray = onDesktopShellMenuAction('check-updates', checkNow)
-  void checkForUpdate(true)
+  void checkForUpdate(true, { skipRecent: true })
 })
 onScopeDispose(() => {
   window.removeEventListener('aics:check-desktop-updates', checkNow)

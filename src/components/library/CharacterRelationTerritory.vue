@@ -44,11 +44,11 @@ const patternId = useId().replaceAll(':', '')
 .territory-cells polygon { fill: color-mix(in srgb, var(--territory-color) 12%, var(--bg-base)); stroke: color-mix(in srgb, var(--territory-color) 24%, transparent); stroke-width: 1; }
 .territory-grain { opacity: .22; }
 .territory-boundary { fill: none; stroke: var(--territory-color); stroke-width: 2; }
-.relation-territory .territory-emblem { position: absolute; z-index: 1; left: 50%; top: 40%; width: 52%; height: 52%; transform: translate(-50%, -50%); stroke-width: .85; opacity: .42; pointer-events: none; }
-.territory-nameplate { position: absolute; z-index: 2; left: 6%; bottom: -12px; display: grid; gap: 3px; min-width: 172px; max-width: 300px; padding: 10px 16px 11px; border-left: 3px solid var(--territory-color); background: var(--bg-elevated); color: var(--text-primary); box-shadow: var(--shadow-md); }
-.territory-overline { color: var(--text-secondary); font: 500 10px/1.3 var(--font-sans); letter-spacing: .18em; }
-.territory-nameplate strong { font: 600 25px/1.3 var(--font-serif); overflow-wrap: anywhere; }
-.territory-count { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font: 500 11px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+.relation-territory .territory-emblem { position: absolute; z-index: var(--z-base); left: 50%; top: 40%; width: 52%; height: 52%; transform: translate(-50%, -50%); stroke-width: .85; opacity: .42; pointer-events: none; }
+.territory-nameplate { position: absolute; z-index: var(--z-canvas); left: 6%; bottom: -12px; display: grid; gap: 3px; min-width: 172px; max-width: 300px; padding: 10px 16px 11px; border-left: 3px solid var(--territory-color); background: var(--bg-elevated); color: var(--text-primary); box-shadow: var(--shadow-md); }
+.territory-overline { color: var(--text-secondary); font: 500 var(--fs-label-xs)/var(--lh-tight) var(--font-sans); letter-spacing: .18em; }
+.territory-nameplate strong { font: 600 var(--fs-title)/var(--lh-tight) var(--font-serif); overflow-wrap: anywhere; }
+.territory-count { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font: 500 var(--fs-label-xs)/var(--lh-label) var(--font-sans); font-variant-numeric: tabular-nums; }
 .territory-count-line { height: 2px; width: 38px; background: var(--territory-color); }
 .territory-go { transform: rotate(-90deg); }
 .relation-territory.is-active { transform: translateY(-5px); }
@@ -60,7 +60,7 @@ const patternId = useId().replaceAll(':', '')
 .is-expanded .territory-emblem { width: 72%; height: 72%; opacity: .13; }
 .is-expanded .territory-nameplate { left: auto; right: -50px; bottom: auto; top: -62px; }
 .is-expanded .territory-boundary { stroke-width: 1.5; opacity: .65; }
-.is-portal .territory-nameplate strong { font-size: 21px; }
+.is-portal .territory-nameplate strong { font-size: var(--fs-title-sm); }
 @media (prefers-reduced-motion: reduce) { :root:not([data-motion='full']) .relation-territory { transition: none; transform: none; } }
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .relation-territory { transition: none; transform: none; }
 @media (forced-colors: active) { .territory-boundary { stroke: CanvasText; } .territory-nameplate { background: Canvas; border-color: Highlight; } }

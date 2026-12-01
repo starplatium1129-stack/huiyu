@@ -236,6 +236,8 @@
   --art-stage: #1b191e;
   --art-frame-line: rgba(245, 239, 233, 0.26);
   --art-frame-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  --terraria-preview-sky: #9ecddd;
+  --terraria-preview-soil: #765039;
 
   /* ---- 立绘舞台底(首页 hero、角色页画框) ----
      这些是"人物身后的空间",随主题翻转:深色是暗房,浅色是画册纸。

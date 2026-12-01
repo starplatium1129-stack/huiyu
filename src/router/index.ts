@@ -4,7 +4,7 @@ import { hasPendingArtworkSource } from '@/platform/web/migrationBarrier'
 import { confirmAction } from '@/composables/useConfirm'
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import { prefersReducedMotion } from '@/utils/motionPreference'
-import { needsDocumentReload } from './documentPolicy'
+import { hasUnifiedDocumentPolicy, needsDocumentReload } from './documentPolicy'
 import { captureScrollAnchor, restoreScrollAnchor, watchForUserScroll } from '@/utils/scrollAnchor'
 import { loadRoom, type RoomPage } from './roomResources'
 
@@ -132,7 +132,7 @@ const ROOM_RESOURCE_PATHS = new Set(['/chat', '/companion', '/companion-chat'])
 // The room panel owns history admission so an unloaded history is never writable.
 router.beforeEach((to, from) => {
   if (!ROOM_RESOURCE_PATHS.has(to.path)) return
-  if (from.matched.length && import.meta.env.MODE !== 'desktop' && needsDocumentReload(from.path, to.path)) return
+  if (from.matched.length && !hasUnifiedDocumentPolicy() && needsDocumentReload(from.path, to.path)) return
   void loadRoom(to.path.slice(1) as RoomPage, typeof to.query.character === 'string' ? to.query.character : '').catch(() => {})
 })
 // Capture while the old page is still laid out. Reading scrollY inside
@@ -151,9 +151,10 @@ router.beforeEach((to, from) => {
 router.beforeEach(async (to, from) => {
   // 初次进入（无 from）由浏览器自己请求文档，CSP 已经对路径生效
   if (!from.matched.length) return true
-  // Bundled desktop documents have the application CSP already; changing a
-  // route never needs a gateway document or drops unsubmitted drafts.
-  if (import.meta.env.MODE === 'desktop') return true
+  // Desktop documents (bundled UI or desktop-managed local gateway) already
+  // carry the unified application CSP; changing a route never needs a document
+  // reload or drops unsubmitted drafts.
+  if (hasUnifiedDocumentPolicy()) return true
   if (!needsDocumentReload(from.path, to.path)) return true
 
   // 进 Live2D 页面换到带 unsafe-eval 的文档；离开时换回严格文档，

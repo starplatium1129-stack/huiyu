@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
+import { realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 
 const runtimeRequire = createRequire(import.meta.url)
@@ -32,14 +33,17 @@ function studioScrollbarStyles() {
  * polyfill option is available; never drop these browser target requirements.
  */
 function componentTailwindPlugin(): Plugin {
-  const sourceRoot = fileURLToPath(new URL('./src/', import.meta.url))
-  const entry = fileURLToPath(new URL('./src/assets/css/tailwind.css', import.meta.url))
+  const isWin = process.platform === 'win32'
+  const norm = (value: string) => isWin ? value.toLowerCase() : value
+  const sourceRoot = norm(fileURLToPath(new URL('./src/', import.meta.url)))
+  const entry = norm(fileURLToPath(new URL('./src/assets/css/tailwind.css', import.meta.url)))
   return {
     name: 'studio-tailwind-component-styles',
     enforce: 'pre',
     async transform(source, id) {
       const file = resolve(id.split('?')[0])
-      if (!file.startsWith(sourceRoot) || file === entry ||
+      const normalized = norm(file)
+      if (!normalized.startsWith(sourceRoot) || normalized === entry ||
           !(/\.css(?:\?|$)|[?&]type=style/.test(id)) ||
           !/@(?:apply|reference|import)\b/.test(source)) return
       const compiler = await compile(source, {
@@ -215,13 +219,15 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     }))
   }
 
+  const projectRoot = realpathSync.native(fileURLToPath(new URL('.', import.meta.url)))
   return {
+  root: projectRoot,
   base: mode === 'desktop' ? './' : '/',
   plugins,
   css: { postcss: { plugins: [studioScrollbarStyles()] } },
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': resolve(projectRoot, 'src')
     }
   },
   // Only application entries participate; runtime/ may contain external research sites.
@@ -270,7 +276,11 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     // 固定构建目标，别随 Vite 默认值漂移；与 package.json 的 browserslist 对齐
     target: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
     rolldownOptions: {
-      input: { main: resolve('index.html'), companion: resolve('companion.html'), 'resource-assistant': resolve('resource-assistant.html') },
+      input: {
+        main: resolve(projectRoot, 'index.html'),
+        companion: resolve(projectRoot, 'companion.html'),
+        'resource-assistant': resolve(projectRoot, 'resource-assistant.html'),
+      },
       preserveEntrySignatures: false,
       output: {
         strictExecutionOrder: true,

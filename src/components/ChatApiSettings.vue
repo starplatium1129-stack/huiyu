@@ -5,9 +5,15 @@
         <span class="api-mark" aria-hidden="true"><ArchiveIcon name="chat" /></span>
         <div><strong>对话模型</strong></div>
       </div>
-      <span class="api-storage-note" role="note" :aria-label="desktopCredentials ? '密钥由 Windows 安全保存' : '密钥仅用于当前页面会话'">
-        <ArchiveIcon name="lock" aria-hidden="true" />{{ desktopCredentials ? '本机保存' : '仅本次会话' }}
-      </span>
+      <div class="api-head-badges">
+        <span class="api-ready-pill" :data-state="readinessBadge.tone">
+          <span class="api-ready-dot" aria-hidden="true"></span>
+          {{ readinessBadge.label }}
+        </span>
+        <span class="api-storage-note" role="note" :aria-label="desktopCredentials ? '密钥由 Windows 安全保存' : '密钥仅用于当前页面会话'">
+          <ArchiveIcon name="lock" aria-hidden="true" />{{ desktopCredentials ? '本机保存' : '仅本次会话' }}
+        </span>
+      </div>
     </div>
 
     <div class="api-provider-row">
@@ -48,7 +54,10 @@
     </div>
 
     <details class="api-connection-settings" :open="connectionOpen" @toggle="onConnectionToggle">
-      <StudioDisclosureSummary>连接设置</StudioDisclosureSummary>
+      <StudioDisclosureSummary>
+        <span>连接设置</span>
+        <span class="api-disclosure-meta" :data-error="Boolean(addressError) || undefined">{{ addressError ? '地址有误' : connectionHostLabel }}</span>
+      </StudioDisclosureSummary>
       <div class="api-connection-body" data-disclosure-content>
         <label class="api-field">
           <span>API 地址</span>
@@ -83,7 +92,10 @@
       </div>
     </div>
     <details v-if="isLocalHost" class="api-host-advanced">
-      <StudioDisclosureSummary>共享给访客</StudioDisclosureSummary>
+      <StudioDisclosureSummary>
+        <span>共享给访客</span>
+        <span class="api-disclosure-meta" :data-active="hostConfigured || undefined">{{ hostConfigured ? '已共享' : '未共享' }}</span>
+      </StudioDisclosureSummary>
       <div data-disclosure-content>
         <p>访客将使用你的模型与额度，密钥保留在后端。</p>
         <div class="api-connection-actions">
@@ -97,7 +109,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onUnmounted, ref, useId, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, useId, watch } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { useChatApiEditor, type ChatApiEditorProps } from '../composables/chat/useChatApiEditor'
@@ -128,6 +140,17 @@ watch(() => props.vendor, () => { showApiKey.value = false })
 const { preset, needsKey, providerGroups, addressError, baseUrlProxy, modelProxy, apiKeyProxy, locked, connectionOpen,
   fetchingModels, clearingKey, state, statusText, modelOptions, freeModelsOnly, filteringFreeModels, usageNote, connectionHint, saveHint, canFetchModels, canSave,
   selectVendor, fetchModels, cancelFetch, clearPersonalKey } = useChatApiEditor(props, emit)
+const readinessBadge = computed<{ tone: 'ready' | 'warning' | 'danger'; label: string }>(() => {
+  if (addressError.value) return { tone: 'danger', label: '地址有误' }
+  if (needsKey.value && !props.apiKey.trim()) return { tone: 'warning', label: '待填密钥' }
+  if (!props.model.trim()) return { tone: 'warning', label: '待选模型' }
+  return { tone: 'ready', label: '可保存' }
+})
+const connectionHostLabel = computed(() => {
+  const raw = props.baseUrl.trim()
+  if (!raw) return '未填地址'
+  try { return new URL(raw).host } catch { return '自定义地址' }
+})
 function onConnectionToggle(event: Event) { connectionOpen.value = (event.currentTarget as HTMLDetailsElement).open }
 
 function handleSubmit(event: Event) {
@@ -162,6 +185,16 @@ function handleSubmit(event: Event) {
 
 <style scoped>
 .api-settings { container:chat-api / inline-size; }
+.api-head-badges { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
+.api-ready-pill { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); font-size:var(--fs-label-xs); font-weight:500; line-height:var(--lh-label); color:var(--text-secondary); }
+.api-ready-pill[data-state='ready'] { color:var(--success-text); }
+.api-ready-pill[data-state='warning'] { color:var(--warning-text); }
+.api-ready-pill[data-state='danger'] { color:var(--danger-text); }
+.api-ready-dot { width:6px; height:6px; border-radius:var(--r-pill); background:currentColor; flex:none; }
+.api-disclosure-meta { margin-inline-start:auto; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; font-family:var(--font-mono); }
+.api-disclosure-meta[data-error='true'] { color:var(--danger-text); font-family:var(--font-sans); }
+.api-disclosure-meta[data-active='true'] { color:var(--success-text); font-family:var(--font-sans); }
+.api-disclosure-meta + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .api-provider-row { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s-2); align-items:end; }
 .api-provider-help { min-height:var(--control-height-sm); align-items:center; }
 .api-provider-description { margin:0; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.6; }

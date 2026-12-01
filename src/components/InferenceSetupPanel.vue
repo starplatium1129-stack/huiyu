@@ -45,6 +45,15 @@
         <div class="setup-model">
           <div class="setup-model-copy"><ArchiveIcon name="model" /><div><span class="setup-label">{{ modelLabel }}</span><strong>{{ modelName }}</strong><small>{{ modelPreparationLabel }}</small></div></div>
           <div class="setup-budget"><span>最多下载<strong>{{ formatSetupBytes(videoDownloadOnly ? selectedModel.downloadBytes : downloadBytes) }}</strong></span><span>所需空间<strong>{{ formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes) }}</strong></span></div>
+          <meter
+            v-if="plan.freeBytes != null && plan.freeBytes > 0"
+            class="setup-space-meter"
+            :data-tone="!(videoDownloadOnly ? modelSpaceEnough : setupSpaceEnough) ? 'danger' : ((videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes) / plan.freeBytes) > 0.75 ? 'warning' : 'ok'"
+            min="0"
+            :max="plan.freeBytes"
+            :value="Math.min(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes, plan.freeBytes)"
+            :aria-label="`所需空间 ${formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes)}，当前可用 ${formatSetupBytes(plan.freeBytes)}`"
+          />
         </div>
         <p v-if="!(videoDownloadOnly ? modelSpaceEnough : setupSpaceEnough)" class="setup-error" role="status">空间不足，请更换存放位置或释放空间后重新检查。</p>
         <div v-if="selectedModel.requiresAccess && !selectedModel.installed && !running" class="setup-field">
@@ -87,7 +96,7 @@
     </div>
     <p v-if="setupBlockerReason" :id="setupBlockerId" class="setup-hint" role="status">{{ setupBlockerReason }}</p>
     <details v-if="plan && !workspacePending && !isVideo" id="control-image-resources" class="setup-details" :open="typeof route.query.resource === 'string' || route.hash === '#control-image-resources'">
-      <StudioDisclosureSummary><span>更多绘图能力<small class="setup-disclosure-hint">自动蒙版 · 高清放大 · 草图 · LoRA</small></span></StudioDisclosureSummary>
+      <StudioDisclosureSummary><span>更多绘图能力</span><small class="setup-disclosure-hint">自动蒙版 · 高清放大 · 草图 · LoRA</small></StudioDisclosureSummary>
       <div class="setup-detail-content">
         <section>
           <div class="setup-field"><label for="native-resource">选择资源</label><StudioSelect id="native-resource" v-model="resourceId" label="辅助模型与 LoRA" :options="resourceOptions" :disabled="locked" /></div>
@@ -299,12 +308,15 @@ onMounted(recheck)
 .inference-setup p, .inference-setup li, .inference-setup small { color:var(--text-secondary); line-height:var(--lh-body); overflow-wrap:anywhere; }
 .setup-label { color:var(--text-secondary); font-size:var(--fs-label-sm); }
 .setup-route { display:flex; flex-wrap:wrap; gap:var(--s-5); padding:0 0 var(--s-2); margin:0; list-style:none; }
-.setup-route li { display:flex; align-items:center; gap:var(--s-2); font-size:var(--fs-label-sm); }
-.setup-route li > span { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--text-secondary); }
+.setup-route li { display:flex; align-items:center; gap:var(--s-2); font-size:var(--fs-label-sm); color:var(--text-secondary); }
+.setup-route li > span { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.setup-route li[aria-current='step'] { color:var(--text-primary); font-weight:600; }
+.setup-route li[aria-current='step'] > span { border-color:var(--accent); background:var(--accent); color:var(--text-inverse); }
 .setup-location { grid-column:1; display:flex; align-items:flex-start; flex-wrap:wrap; align-content:start; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
 .setup-location .setup-actions { width:100%; }
 .setup-model-choice { grid-column:2; align-content:start; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
-.setup-disclosure-hint { display:block; margin-top:var(--s-1); font-size:var(--fs-label-xs); font-weight:400; }
+.setup-disclosure-hint { margin-inline-start:auto; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; }
+.setup-disclosure-hint + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .setup-location > .archive-icon { flex-shrink:0; color:var(--text-secondary); }
 .setup-location > div:first-of-type { display:grid; gap:var(--s-1); min-width:0; flex:1; }
 code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:anywhere; }
@@ -321,6 +333,12 @@ code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:an
 .setup-budget { display:flex; gap:var(--s-5); }
 .setup-budget > span { display:grid; gap:var(--s-1); color:var(--text-secondary); font-size:var(--fs-label-sm); }
 .setup-budget strong { color:var(--text-primary); font-size:var(--fs-body); font-variant-numeric:tabular-nums; }
+.setup-space-meter { flex:1 0 100%; block-size:6px; appearance:none; border:0 solid; border-radius:var(--r-pill); overflow:clip; background:var(--bg-surface); --meter-fill:var(--accent); }
+.setup-space-meter[data-tone='warning'] { --meter-fill:var(--warning-text); }
+.setup-space-meter[data-tone='danger'] { --meter-fill:var(--danger-text); }
+.setup-space-meter::-webkit-meter-bar { background:transparent; border:0; }
+.setup-space-meter::-webkit-meter-optimum-value { background:var(--meter-fill); border-radius:var(--r-pill); }
+.setup-space-meter::-moz-meter-bar { background:var(--meter-fill); border-radius:var(--r-pill); }
 .setup-consent { display:flex; align-items:flex-start; gap:var(--s-2); color:var(--text-primary); line-height:var(--lh-body); }
 .setup-consent input { flex-shrink:0; margin-top:var(--s-1); }
 .setup-hint { margin-top:calc(-1 * var(--s-2)); }

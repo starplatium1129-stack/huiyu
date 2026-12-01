@@ -131,7 +131,8 @@ html .video-studio .video-mode-card:focus-visible { box-shadow:var(--focus-shado
 .video-attention-segments.studio-segments[role] { display:flex; flex-wrap:wrap; width:fit-content; max-width:100%; }
 .video-attention-segments button:disabled { color:var(--text-disabled); }
 .video-disclosure-heading:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
-.video-advanced-grid { @apply tw:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); @apply tw:gap-s-3 tw:mt-s-3; }
+.video-advanced-grid { @apply tw:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); align-items:start; @apply tw:gap-s-3 tw:mt-s-3; }
+.video-advanced-grid .field--wide { grid-column:1 / -1; }
 .video-steps-toggle { @apply tw:flex tw:items-start tw:gap-s-3; padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); @apply tw:rounded-md; background:var(--bg-deep); @apply tw:cursor-pointer tw:text-left; }
 .video-steps-toggle > span { flex:1; }
 .video-steps-toggle strong,.video-steps-toggle small { @apply tw:block; }

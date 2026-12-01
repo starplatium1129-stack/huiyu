@@ -75,12 +75,38 @@
                   @click="activeTheme = d.id"><ArchiveIcon :name="d.iconName" /><span>{{ d.id === 'all' ? '全部分类' : d.label }}</span><em>{{ loading ? '…' : loadError ? '—' : themeCount(d.id) }}</em></button>
               </div>
             </div>
+            <div class="scene-facet-pills">
+              <div class="scene-pill-row">
+                <span class="scene-popover-label">角色</span>
+                <div class="scene-facet-segments studio-segments studio-segments--compact" role="group" aria-label="按角色筛选">
+                  <AnimatedSelection />
+                  <button v-for="opt in SCENE_FILTER_OPTIONS.character" :key="opt.value" type="button" :aria-pressed="fChar === opt.value" @click="fChar = opt.value">{{ opt.value === 'all' ? '全部' : opt.label }}</button>
+                </div>
+              </div>
+              <div class="scene-pill-row">
+                <span class="scene-popover-label">分级</span>
+                <div class="scene-facet-segments studio-segments studio-segments--compact" role="group" aria-label="按分级筛选">
+                  <AnimatedSelection />
+                  <button v-for="opt in SCENE_FILTER_OPTIONS.rating" :key="opt.value" type="button" :aria-pressed="fRating === opt.value" @click="fRating = opt.value">{{ opt.value === 'all' ? '全部' : opt.label }}</button>
+                </div>
+              </div>
+              <div class="scene-pill-row">
+                <span class="scene-popover-label">季节</span>
+                <div class="scene-facet-segments studio-segments studio-segments--compact" role="group" aria-label="按季节筛选">
+                  <AnimatedSelection />
+                  <button v-for="opt in SCENE_FILTER_OPTIONS.season" :key="opt.value" type="button" :aria-pressed="fSeason === opt.value" @click="fSeason = opt.value">{{ opt.value === 'all' ? '全部' : opt.label }}</button>
+                </div>
+              </div>
+              <div class="scene-pill-row">
+                <span class="scene-popover-label">系列</span>
+                <div class="scene-facet-segments studio-segments studio-segments--compact" role="group" aria-label="按系列筛选">
+                  <AnimatedSelection />
+                  <button v-for="opt in SCENE_FILTER_OPTIONS.series" :key="opt.value" type="button" :aria-pressed="fSeries === opt.value" @click="fSeries = opt.value">{{ opt.value === 'all' ? '全部' : opt.label }}</button>
+                </div>
+              </div>
+            </div>
             <div class="scene-facet-grid">
-              <label class="scene-filter-field">角色<StudioSelect v-model="fChar" label="角色" :options="SCENE_FILTER_OPTIONS.character" /></label>
-              <label class="scene-filter-field">季节<StudioSelect v-model="fSeason" label="季节" :options="SCENE_FILTER_OPTIONS.season" /></label>
               <label class="scene-filter-field">时段<StudioSelect v-model="fTime" label="时段" :options="SCENE_FILTER_OPTIONS.time" /></label>
-              <label class="scene-filter-field">系列<StudioSelect v-model="fSeries" label="系列" :options="SCENE_FILTER_OPTIONS.series" /></label>
-              <label class="scene-filter-field">分级<StudioSelect v-model="fRating" label="分级" :options="SCENE_FILTER_OPTIONS.rating" /></label>
               <label class="scene-filter-field">层级<StudioSelect v-model="fTier" label="层级" :options="SCENE_FILTER_OPTIONS.tier" /></label>
               <label class="scene-filter-field">排序<StudioSelect v-model="sortBy" label="排序" :options="SCENE_FILTER_OPTIONS.sort" /></label>
             </div>

@@ -20,7 +20,8 @@
 .showcase-filters[open] { flex-basis:100%; }
 .showcase-filters > summary { gap:var(--s-3); min-height:var(--control-height); @apply tw:text-secondary tw:text-label; }
 .showcase-filters > summary > span:first-child { @apply tw:shrink-0 tw:font-semibold; }
-.filter-summary { @apply tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap tw:text-muted; }
+.filter-summary { margin-inline-start:auto; @apply tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap tw:text-muted; }
+.filter-summary + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .showcase-filters > summary:focus-visible { outline:none; box-shadow:var(--focus-shadow); @apply tw:rounded-sm; }
 .filter-details { @apply tw:flex tw:flex-wrap; align-items:end; gap:var(--s-4); padding:var(--s-3) 0 0; border-top:1px solid var(--border-soft); }
 .filter-dropdowns { @apply tw:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); flex:1 1 320px; @apply tw:min-w-0 tw:gap-s-3 tw:items-center; }

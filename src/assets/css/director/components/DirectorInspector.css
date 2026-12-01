@@ -18,7 +18,7 @@
 
 /* All inspector tabs share native disclosure geometry, independent of lazy panels. */
 .pb .inspector-workbench .inspector-route { padding:var(--s-3) 0; border-top:1px solid var(--border-soft); color:var(--text-secondary); font-size:var(--fs-label); }
-.pb .inspector-workbench .inspector-route > summary { justify-content:space-between; min-height:var(--control-height); padding:0; border:0; border-radius:var(--r-sm); background:transparent; list-style:none; cursor:pointer; }
+.pb .inspector-workbench .inspector-route > summary { justify-content:space-between; min-height:var(--control-height); padding:0 var(--s-1); margin-inline:calc(-1 * var(--s-1)); border:0; border-radius:var(--r-sm); background:transparent; list-style:none; cursor:pointer; }
 .pb .inspector-workbench .inspector-route > summary::-webkit-details-marker { display:none; }
 .pb .inspector-workbench .inspector-route[open] > summary { color:var(--text-primary); }
 .pb .inspector-workbench .inspector-route > summary:focus-visible { outline:none; box-shadow:var(--focus-shadow); }

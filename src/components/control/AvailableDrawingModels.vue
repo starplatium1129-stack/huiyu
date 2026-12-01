@@ -1,23 +1,51 @@
 <template>
   <section v-if="remote || models.length" class="available-models" :aria-labelledby="titleId" :aria-busy="loading">
-    <h3 :id="titleId">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用的绘图模型' : '本机可用的绘图模型' }}</h3>
-    <p role="status">{{ message }}</p>
-    <div v-if="models.length" class="available-model-field">
-      <label :for="modelFieldId">绘图模型</label>
-      <StudioSelect :id="modelFieldId" v-model="modelId" label="绘图模型" :options="models" :disabled="loading" />
-    </div>
-    <div class="available-model-actions">
-      <RouterLink v-if="selected && !loading" class="btn btn-primary" :to="firstDrawingRoute(selected.value, selected.family)">去画室生成第一张图</RouterLink>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="refresh">{{ remote ? '重新检查远端' : '重新检查模型' }}</button>
-      <button v-if="remote" class="btn btn-quiet btn-sm" type="button" @click="emit('local')">准备本机模型</button>
-    </div>
+    <header class="available-models-head">
+      <div class="available-models-title">
+        <h3 :id="titleId">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用模型' : '已就绪模型' }}</h3>
+        <span v-if="models.length" class="available-models-count">{{ models.length }}</span>
+      </div>
+      <div class="available-model-actions">
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="refresh">
+          <ArchiveIcon name="refresh" />
+          {{ loading ? '检查中…' : '刷新' }}
+        </button>
+        <button v-if="remote" class="btn btn-quiet btn-sm" type="button" @click="emit('local')">准备本机</button>
+        <RouterLink v-if="selected && !loading" class="btn btn-primary btn-sm" :to="firstDrawingRoute(selected.value, selected.family)">
+          <ArchiveIcon name="spark" />
+          去画室
+        </RouterLink>
+      </div>
+    </header>
+
+    <fieldset v-if="models.length" class="available-model-fieldset" :disabled="loading">
+      <legend class="sr-only">选择绘图模型</legend>
+      <div class="available-model-grid">
+        <label v-for="model in models" :key="model.value" class="available-model-card">
+          <input
+            v-model="modelId"
+            class="sr-only"
+            type="radio"
+            :name="radioGroupName"
+            :value="model.value"
+          />
+          <span class="available-model-name">{{ model.label }}</span>
+          <span class="available-model-meta">
+            <span class="available-model-family">{{ familyLabel(model.family) }}</span>
+            <ArchiveIcon name="success" class="available-model-check" />
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <p v-if="statusNote" role="status" class="available-models-note">{{ statusNote }}</p>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, onScopeDispose, ref, shallowRef, useId } from 'vue'
 import { useRoute } from 'vue-router'
-import StudioSelect from '@/components/ui/StudioSelect.vue'
+import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { apiClient } from '@/api/client'
 import { mossStatus } from '@/api/mossApi'
 import { qwenStatus } from '@/api/qwenApi'
@@ -28,20 +56,30 @@ import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/setupDrawing
 interface ReadyModel { value: string; label: string; family: SetupDrawingFamily }
 const props = defineProps<{ provider: 'native' | 'remote' | 'comfy' }>()
 const remote = computed(() => props.provider === 'remote')
-const titleId = useId(), modelFieldId = useId()
+const titleId = useId(), radioGroupName = useId()
 const emit = defineEmits<{ local: [] }>()
 const route = useRoute()
 const models = shallowRef<ReadyModel[]>([])
-const modelId = ref(''), loading = ref(true), message = ref('')
+const modelId = ref(''), loading = ref(true), statusNote = ref('')
 const selected = computed(() => models.value.find(model => model.value === modelId.value))
 let controller: AbortController | null = null
+
+function familyLabel(family: SetupDrawingFamily): string {
+  switch (family) {
+    case 'anima': return 'Anima'
+    case 'moss-image': return 'MOSS'
+    case 'qwen-image': return 'Qwen'
+    case 'krea2': return 'Krea 2'
+    default: return family
+  }
+}
 
 async function refresh() {
   if (controller) return
   controller = new AbortController()
   const { signal } = controller
   loading.value = true
-  message.value = remote.value ? '正在检查远端模型…' : '正在检查本机模型…'
+  statusNote.value = models.value.length ? '' : (remote.value ? '正在检查远端模型…' : '正在检查本机模型…')
   const [creative, qwen, moss] = await Promise.allSettled([
     apiClient.request<AnimaStatusResponse>('/api/creative/status', { signal, timeoutMs: 10_000, cachePolicy: 'bypass',
       validate: value => value.ok === true && value.provider === (props.provider === 'comfy' ? 'comfy' : 'native')
@@ -71,10 +109,10 @@ async function refresh() {
   modelId.value = [modelId.value, typeof requested === 'string' ? requested : '', 'anima-miaomiao-v1.6']
     .find(id => ready.some(model => model.value === id)) ?? ready[0]?.value ?? ''
   const failures = [creative, qwen, moss].filter(result => result.status === 'rejected').length
-  message.value = ready.length
-    ? failures ? '已找到可用模型。部分模型清单暂未读取。' : '选择一个已经就绪的模型，即可进入画室。'
-    : failures === 3 ? '暂未读取到远端状态。请确认远端绘遇在运行、地址和密钥正确，再重新检查。'
-      : '远端还没有就绪的绘图模型。请在显卡电脑上的绘遇准备模型，然后重新检查。'
+  statusNote.value = ready.length
+    ? (failures ? '部分模型清单暂未读取，可点刷新重试。' : '')
+    : failures === 3 ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
+      : '远端尚未准备好绘图模型。'
   loading.value = false
 }
 onMounted(refresh)
@@ -82,9 +120,86 @@ onScopeDispose(() => controller?.abort())
 </script>
 
 <style scoped>
-.available-models { display:grid; gap:var(--s-3); margin-block-start:var(--s-4); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-elevated); }
-.available-models :is(h3,p) { margin:0; }
-.available-models p { color:var(--text-secondary); }
-.available-model-field { display:grid; gap:var(--s-2); max-inline-size:28rem; }
-.available-model-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
+.available-models {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--s-3);
+  margin-block-start: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-elevated);
+}
+.available-models-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.available-models-title { display: flex; align-items: center; gap: var(--s-2); }
+.available-models-title h3 { margin: 0; font-size: var(--fs-label); font-weight: 600; color: var(--text-primary); }
+.available-models-count {
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-label-xs);
+  font-variant-numeric: tabular-nums;
+}
+.available-model-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+.available-model-fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.available-model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--s-2);
+}
+.available-model-card {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  min-inline-size: 0;
+}
+.available-model-card:has(> input:checked) {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+.available-model-card:has(> input:focus-visible) { box-shadow: var(--focus-shadow); }
+.available-model-card:has(> input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+.available-model-name {
+  font-size: var(--fs-label-sm);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+.available-model-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: var(--fs-label-xs);
+  color: var(--text-secondary);
+}
+.available-model-family { font-family: var(--font-mono); }
+.available-model-check { width: 15px; height: 15px; opacity: 0; color: var(--success-text); flex-shrink: 0; }
+.available-model-card:has(> input:checked) .available-model-check { opacity: 1; }
+.available-models-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-xs); }
+@media (hover: hover) and (pointer: fine) {
+  .available-model-card:hover:not(:has(> input:disabled)) { border-color: var(--border-strong); }
+}
+@container (max-width: 480px) {
+  .available-model-grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>

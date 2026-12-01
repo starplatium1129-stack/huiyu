@@ -116,18 +116,20 @@
             <div class="qq-disclosure-body" data-disclosure-content>
               <fieldset class="qq-field" :aria-describedby="ownerBond !== 'default' ? 'qq-owner-bond-help' : undefined">
                 <legend class="sr-only">亲密度</legend>
-                <div class="qq-radio-group">
-                  <span v-for="option in ownerBondOptions" :key="option.value" class="qq-radio-option">
+                <div class="qq-radio-group studio-segments studio-segments--compact">
+                  <AnimatedSelection target=":scope > .qq-radio-option:has(> input:checked)" />
+                  <label v-for="option in ownerBondOptions" :key="option.value" class="qq-radio-option" :for="`qq-bond-${option.value}`">
                     <input
                       :id="`qq-bond-${option.value}`"
                       v-model="ownerBond"
+                      class="sr-only"
                       type="radio"
                       name="qq-owner-bond"
                       :value="option.value"
                       :disabled="busy || !loaded"
                     />
-                    <label :for="`qq-bond-${option.value}`">{{ option.label }}</label>
-                  </span>
+                    <span>{{ option.label }}</span>
+                  </label>
                 </div>
                 <template v-if="ownerBond !== 'default'">
                   <p id="qq-owner-bond-help" class="field-help">仅对已认主的你生效。</p>
@@ -167,18 +169,20 @@
           <h3 id="qq-reply-title">聊天与工具</h3>
           <fieldset class="qq-field" :aria-describedby="chatProviderHelp ? 'qq-chat-provider-help' : undefined">
             <legend class="field-label">聊天模型</legend>
-            <div class="qq-radio-group">
-              <span v-for="option in chatProviderOptions" :key="option.value" class="qq-radio-option">
+            <div class="qq-radio-group studio-segments studio-segments--compact">
+              <AnimatedSelection target=":scope > .qq-radio-option:has(> input:checked)" />
+              <label v-for="option in chatProviderOptions" :key="option.value" class="qq-radio-option" :for="`qq-provider-${option.value}`">
                 <input
                   :id="`qq-provider-${option.value}`"
                   v-model="chatProvider"
+                  class="sr-only"
                   type="radio"
                   name="qq-chat-provider"
                   :value="option.value"
                   :disabled="busy || !loaded"
                 />
-                <label :for="`qq-provider-${option.value}`">{{ option.label }}</label>
-              </span>
+                <span>{{ option.label }}</span>
+              </label>
             </div>
             <div v-if="chatProviderHelp || (usesChatGpt && chatGptNotice)" class="qq-field-notes">
               <div v-if="usesChatGpt && chatGptNotice" class="qq-service-status" :class="{ 'qq-error': chatGptNeedsAttention }" role="status">
@@ -208,18 +212,20 @@
 
           <fieldset class="qq-field" :aria-describedby="voiceMode !== 'off' ? 'qq-voice-help' : undefined">
             <legend class="field-label">语音回复</legend>
-            <div class="qq-radio-group">
-              <span v-for="option in voiceModeOptions" :key="option.value" class="qq-radio-option">
+            <div class="qq-radio-group studio-segments studio-segments--compact">
+              <AnimatedSelection target=":scope > .qq-radio-option:has(> input:checked)" />
+              <label v-for="option in voiceModeOptions" :key="option.value" class="qq-radio-option" :for="`qq-voice-${option.value}`">
                 <input
                   :id="`qq-voice-${option.value}`"
                   v-model="voiceMode"
+                  class="sr-only"
                   type="radio"
                   name="qq-voice-mode"
                   :value="option.value"
                   :disabled="busy || !loaded"
                 />
-                <label :for="`qq-voice-${option.value}`">{{ option.label }}</label>
-              </span>
+                <span>{{ option.label }}</span>
+              </label>
             </div>
             <div v-if="voiceMode !== 'off'" class="qq-fields qq-voice-extras">
               <div class="qq-field">
@@ -368,6 +374,7 @@
 
 <script setup lang="ts">
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
@@ -425,10 +432,11 @@ const {
 .qq-pair code { color:var(--text-primary); overflow-wrap:anywhere; }
 .qq-form fieldset,.qq-group-list { min-inline-size:0; padding:0; margin:0; border:0; }
 .qq-field legend { margin-block-end:var(--s-1); }
-.qq-radio-group { display:flex; flex-wrap:wrap; gap:var(--s-1) var(--s-4); }
-.qq-radio-option { display:inline-flex; align-items:center; gap:var(--s-2); min-inline-size:0; }
-.qq-radio-option label { display:flex; align-items:center; min-block-size:var(--control-height-sm); color:var(--text-primary); font-size:var(--fs-label-sm); cursor:pointer; }
-.qq-radio-option input:disabled + label { color:var(--text-disabled); cursor:not-allowed; }
+.qq-radio-group.studio-segments { display:inline-flex; flex-wrap:wrap; width:fit-content; max-width:100%; }
+.qq-radio-option { position:relative; z-index:var(--z-base); display:inline-flex; align-items:center; justify-content:center; min-block-size:var(--control-height-sm); padding:var(--s-1) var(--s-3); border-radius:var(--r-sm); color:var(--text-secondary); font-size:var(--fs-label-sm); font-weight:500; cursor:pointer; user-select:none; }
+.qq-radio-option:has(> input:checked) { color:var(--text-primary); font-weight:600; }
+.qq-radio-option:has(> input:focus-visible) { outline:none; box-shadow:var(--focus-shadow); }
+.qq-radio-option:has(> input:disabled) { color:var(--text-disabled); cursor:not-allowed; }
 .qq-field-notes,.qq-service-status { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1) var(--s-2); }
 .qq-field-notes { gap:var(--s-1) var(--s-4); }
 .qq-service-status { font-size:var(--fs-label-xs); color:var(--text-secondary); overflow-wrap:anywhere; }
@@ -449,6 +457,6 @@ const {
 .qq-group-list li span { min-inline-size:0; overflow-wrap:anywhere; }
 .qq-group-list li button { flex-shrink:0; }
 @media (pointer:coarse) {
-  .qq-bot-chip,.qq-radio-option label,.qq-disclosure > summary { min-block-size:44px; }
+  .qq-bot-chip,.qq-radio-option,.qq-disclosure > summary { min-block-size:44px; }
 }
 </style>

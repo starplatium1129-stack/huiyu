@@ -67,7 +67,7 @@
 .appearance-style-preview { position:relative; display:flex; align-items:end; gap:var(--s-2); height:68px; padding:var(--s-2); background:var(--bg-deep); border:1px solid var(--border-soft); border-radius:var(--r-sm); overflow:hidden; }
 .appearance-style-preview i { display:none; }
 .appearance-style-preview.atelier { background:url('../illustrations/atelier-style-preview.webp') center / cover no-repeat, var(--bg-deep); }
-.appearance-style-preview.terraria { background:url('../illustrations/terraria-forest.webp') center / cover no-repeat, var(--terraria-preview-sky, #9ecddd); border-radius:0; border-bottom:4px solid var(--terraria-preview-soil, #765039); image-rendering:pixelated; }
+.appearance-style-preview.terraria { background:url('../illustrations/terraria-forest.webp') center / cover no-repeat, var(--terraria-preview-sky); border-radius:0; border-bottom:4px solid var(--terraria-preview-soil); image-rendering:pixelated; }
 /* Geometry, selection and interaction belong to studio-segments.css. */
 .appearance-segments button { min-width:0; }
 .appearance-range { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--s-2) var(--s-3); }

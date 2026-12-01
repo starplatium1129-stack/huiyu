@@ -10,6 +10,9 @@
 .pb .voice-body { min-width:0; margin-top:var(--s-3); }
 .pb .voice-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:var(--s-2); margin-bottom:var(--s-3); }
 .pb .voice-field { display:grid; gap:var(--s-1); min-width:0; color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }
+.pb .voice-field--segments .voice-segments.studio-segments[role] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; }
+.pb .voice-field--segments .voice-segments--3.studio-segments[role] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pb .voice-segments button { font-variant-numeric:tabular-nums; }
 .pb .voice-copy-head { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1) var(--s-2); margin-bottom:var(--s-2); }
 .pb .voice-copy-title { color:var(--text-primary); font-size:var(--fs-label); font-weight:600; }
 .pb .voice-copy-note { color:var(--text-secondary); font-size:var(--fs-label-xs); }

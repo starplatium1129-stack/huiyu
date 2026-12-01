@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { conditionText, normalizeGalleryFilterSnapshot, recordedCondition, recordedSeed, UNRECORDED_CONDITION, type GalleryFilterSnapshot, type GalleryGenerationConditions, type GenerationFilterField } from '@/composables/gallery/galleryGenerationConditions'
@@ -45,12 +46,22 @@ async function save() { if (await savePreset(presetName.value)) presetName.value
       <template v-if="conditionsRevealed">
       <div class="generation-heading"><button class="btn btn-quiet btn-sm" type="button" :disabled="!filterCount" @click="emit('clear')">清除生成条件</button></div>
       <div class="generation-fields">
-        <label v-for="field in fields" :key="field.key" class="generation-field"><span>{{ field.label }}</span>
-          <StudioSelect :model-value="conditions[field.key]" :label="`按${field.label}筛选`" :options="[{ value: '', label: field.all }, ...options[field.key]]" @update:model-value="updateCondition(field.key, $event)" />
-        </label>
+        <template v-for="field in fields" :key="field.key">
+          <div v-if="options[field.key].length > 0 && options[field.key].length <= 4" class="generation-field generation-field--pills">
+            <span>{{ field.label }}</span>
+            <div class="generation-segments studio-segments studio-segments--compact" role="group" :aria-label="`按${field.label}筛选`">
+              <AnimatedSelection />
+              <button type="button" :aria-pressed="conditions[field.key] === ''" @click="updateCondition(field.key, '')">全部</button>
+              <button v-for="opt in options[field.key]" :key="opt.value" type="button" :aria-pressed="conditions[field.key] === opt.value" @click="updateCondition(field.key, opt.value)">{{ opt.label }}</button>
+            </div>
+          </div>
+          <label v-else class="generation-field"><span>{{ field.label }}</span>
+            <StudioSelect :model-value="conditions[field.key]" :label="`按${field.label}筛选`" :options="[{ value: '', label: field.all }, ...options[field.key]]" @update:model-value="updateCondition(field.key, $event)" />
+          </label>
+        </template>
         <div class="generation-field">
           <label for="gallery-seed-filter">Seed（精确匹配）</label>
-          <div class="generation-seed"><input id="gallery-seed-filter" v-model="seedInput" class="input input-mono" inputmode="numeric" autocomplete="off" placeholder="输入保存的 Seed" :disabled="conditions.seed === UNRECORDED_CONDITION" />
+          <div class="generation-seed"><input id="gallery-seed-filter" v-model="seedInput" class="input input-mono" inputmode="numeric" autocomplete="off" placeholder="输入 Seed" :disabled="conditions.seed === UNRECORDED_CONDITION" />
             <button class="btn btn-ghost" type="button" :aria-pressed="conditions.seed === UNRECORDED_CONDITION" @click="toggleMissingSeed">{{ conditions.seed === UNRECORDED_CONDITION ? '取消未记录' : '未记录' }}</button>
           </div>
         </div>
@@ -85,7 +96,10 @@ async function save() { if (await savePreset(presetName.value)) presetName.value
 .generation-heading { display:flex; justify-content:flex-end; margin-top:var(--s-2); }
 details { border:0; border-top:1px solid var(--border-soft); background:transparent; }
 .generation-presets { margin-top:var(--s-2); }
-.generation-summary { margin-left:auto; color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:400; }
+.generation-summary { margin-inline-start:auto; color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:400; font-variant-numeric:tabular-nums; }
+.generation-summary + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
+.generation-field--pills { grid-column:1 / -1; }
+.generation-field--pills .generation-segments.studio-segments[role] { display:flex; flex-wrap:wrap; width:fit-content; max-width:100%; }
 :deep(summary) { min-height:44px; padding-inline:var(--s-1); }
 :deep(summary:focus-visible) { outline:none; box-shadow:var(--focus-shadow); }
 .generation-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap:var(--s-3); margin-top:var(--s-3); }
