@@ -90,6 +90,9 @@ def estimate_change(profile, change, step, total, field="phaseEnvelopes"):
 
 def same_inputs(conditioning, padding, lane):
     import torch
+    if (conditioning is lane["conditioning_ref"] and conditioning._version == lane["conditioning_ver"]
+            and padding is lane["padding_ref"] and padding._version == lane["padding_ver"]):
+        return True
     pairs = ((conditioning, lane["conditioning"]), (padding, lane["padding"]))
     if any(current.shape != previous.shape or current.dtype != previous.dtype
            or current.device != previous.device for current, previous in pairs):
@@ -165,8 +168,11 @@ class TeaCacheController:
 
     @staticmethod
     def _new_lane(run):
+        conditioning, padding = run["conditioning"], run["padding"]
         return dict(shape=run["shape"], step=run["step"], timestep=run["timestep"],
-                    conditioning=snapshot(run["conditioning"]), padding=snapshot(run["padding"]),
+                    conditioning=snapshot(conditioning), padding=snapshot(padding),
+                    conditioning_ref=conditioning, conditioning_ver=conditioning._version,
+                    padding_ref=padding, padding_ver=padding._version,
                     proxy=None, residual=None, accumulated=0.0, local_accumulated=0.0, skips=0)
 
     def _start_block(self, hidden, embedded, temb, extra, run):

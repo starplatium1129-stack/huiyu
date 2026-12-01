@@ -7,6 +7,8 @@ from contextlib import contextmanager
 import importlib.util
 
 _DISPATCHERS = {}
+ACTIVE_SAGE = None
+ACTIVE_KITCHEN = None
 
 
 def _dispatcher(original, sage, kitchen, compile_safe):
@@ -68,8 +70,13 @@ def inference_attention(enabled, *, compile_safe=False, moss_int8=False):
         if comfy_kitchen.int8_attention_is_available(torch.device("cuda:0")):
             kitchen = comfy_kitchen.int8_attention
     attention = _dispatcher(original, sage, kitchen, compile_safe)
+    global ACTIVE_SAGE, ACTIVE_KITCHEN
+    prev_sage, prev_kitchen = ACTIVE_SAGE, ACTIVE_KITCHEN
+    ACTIVE_SAGE = sage if kitchen is None else None
+    ACTIVE_KITCHEN = kitchen
     functional.scaled_dot_product_attention = attention
     try:
         yield "comfy-kitchen-int8" if kitchen is not None else "sageattention-2.2" if sage is not None else "pytorch-sdpa"
     finally:
         functional.scaled_dot_product_attention = original
+        ACTIVE_SAGE, ACTIVE_KITCHEN = prev_sage, prev_kitchen

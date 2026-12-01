@@ -1,10 +1,19 @@
 import { apiClient, type ApiResponseObject } from './client.ts'
 import { isLocalStudioHost } from '../utils/runtimeEnvironment.ts'
 
+export type AnimaAcceleration = 'auto' | 'native' | 'compiled-fused' | 'sage' | 'compiled-sage' | 'compiled-fused-sage'
+export interface AccelerationCapabilities {
+  recommended: Exclude<AnimaAcceleration, 'auto'>
+  available: AnimaAcceleration[]
+  compiledFused: boolean
+  sage: boolean
+  triton: boolean
+  computeCapability: [number, number] | null
+}
 export interface InferenceSettings {
   engine: 'comfy' | 'native' | 'remote'
   videoEngine: 'comfy' | 'native'
-  acceleration: 'native' | 'sage' | 'compiled-sage' | 'compiled-fused-sage'
+  acceleration: AnimaAcceleration
   memoryPolicy: 'auto' | 'resident' | 'offload'
   adapterMemoryPolicy: 'resident' | 'offload'
   modelsRoot: string
@@ -67,7 +76,18 @@ export interface InferenceDiscovery {
 export interface InferenceProbeResponse {
   ok: true
   basis: 'active'
-  probe: { id: null; event: 'diagnostic'; valid: true; dependencies: Record<string, string>; cudaAvailable: boolean; deviceName: string | null; backend?: 'cuda' | 'rocm' | 'xpu'; scope: string }
+  probe: {
+    id: null
+    event: 'diagnostic'
+    valid: true
+    dependencies: Record<string, string>
+    cudaAvailable: boolean
+    deviceName: string | null
+    backend?: 'cuda' | 'rocm' | 'xpu'
+    acceleration?: AnimaAcceleration
+    accelerationCapabilities?: AccelerationCapabilities
+    scope: string
+  }
 }
 export interface InferenceSettingsApi {
   diagnose(signal?: AbortSignal): Promise<InferenceProbeResponse>
@@ -76,10 +96,11 @@ export interface InferenceSettingsApi {
 }
 export const inferenceSettingKeys = ['engine', 'videoEngine', 'acceleration', 'memoryPolicy', 'adapterMemoryPolicy', 'modelsRoot', 'lorasRoot', 'python', 'adapterPython', 'worker', 'remoteUrl', 'remoteKey', 'remoteServe', 'remotePort'] as const
 const object = (value: unknown): value is ApiResponseObject => typeof value === 'object' && value !== null && !Array.isArray(value)
+const ACCELERATION_MODES: readonly string[] = ['auto', 'native', 'compiled-fused', 'sage', 'compiled-sage', 'compiled-fused-sage']
 function settings(value: unknown): boolean {
   return object(value) && (value.engine === 'comfy' || value.engine === 'native' || value.engine === 'remote')
     && (value.videoEngine === 'comfy' || value.videoEngine === 'native')
-    && typeof value.acceleration === 'string' && ['native', 'sage', 'compiled-sage', 'compiled-fused-sage'].includes(value.acceleration)
+    && typeof value.acceleration === 'string' && ACCELERATION_MODES.includes(value.acceleration)
     && (value.memoryPolicy === 'auto' || value.memoryPolicy === 'resident' || value.memoryPolicy === 'offload')
     && (value.adapterMemoryPolicy === 'resident' || value.adapterMemoryPolicy === 'offload')
     && ['modelsRoot', 'lorasRoot', 'python', 'worker'].every(key => typeof value[key] === 'string')

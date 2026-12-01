@@ -205,7 +205,7 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
         pipeline = loader(root, data["cfg"], blocks=blocks)
         stage("adapters")
         load_loras(pipeline, job.get("loras", []))
-        if load_mask_tools("anima_acceleration").MODE == "compiled-fused-sage":
+        if getattr(pipeline.transformer, "_huiyu_lora_fusion", None) is not None:
             pipeline.transformer._huiyu_lora_fusion.fuse(pipeline.components,
                 stage_device=device.device if device.memory_policy == "offload" else None)
         memory = load_mask_tools("anima_memory").Residency(pipeline.components, device)
@@ -350,8 +350,10 @@ def main(argv=None):
                     device = load_mask_tools("anima_device").select()
                 except (ValueError, RuntimeError) as exc:
                     raise WorkerError("DEVICE_UNAVAILABLE", str(exc)) from exc
+                acc = load_mask_tools("anima_acceleration")
                 emit(stream, None, "diagnostic", valid=True, dependencies=versions,
                      cudaAvailable=device.device.type == "cuda", memoryPolicy=device.memory_policy,
+                     acceleration=acc.resolve(device), accelerationCapabilities=acc.capabilities(device),
                      scope="imports-and-device-only; no weights loaded or generation tested", **device.diagnostic())
             elif args.validate:
                 root = validate_model(args.validate)

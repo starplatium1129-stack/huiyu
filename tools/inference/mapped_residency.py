@@ -115,11 +115,14 @@ class Residency(memory.Residency):
         self.manager.add(name, module)
 
     def load_record(self, record):
+        warm_text = record["name"] == "text_encoder" and record.get("loaded_once", False)
         for tensor, source in record["sources"].items():
             if self.control is not None:
                 self.control.check()
             if tensor.device.type != "cuda":
-                tensor.data = self.to_cuda(source, record["keep"] or record["name"] == "text_encoder")
+                tensor.data = self.to_cuda(source, record["keep"] or record["name"] == "text_encoder",
+                                           mapped_pages=warm_text)
+        record["loaded_once"] = True
 
     def to_cuda(self, source, retain, *, mapped_pages=False):
         import torch
@@ -141,9 +144,9 @@ class Residency(memory.Residency):
         stream = location[0]
         self.readers[id(stream)] = stream
         if mapped_pages:
-            # A streamed denoiser revisits the same pages every step. Copying
-            # from its read-only view lets Windows keep hot pages in the file
-            # cache without committing a full pageable upload to the driver.
+            # A streamed denoiser or warm text encoder revisits hot OS file
+            # cache pages; copying from its read-only view avoids unbuffered
+            # FileIO readinto syscalls while keeping transfers pinned.
             source_bytes = source.view(torch.uint8).reshape(-1)
         else:
             stream.seek(location[1] + source.storage_offset() * source.element_size())
@@ -180,7 +183,7 @@ class Residency(memory.Residency):
             # A warm prompt may encode around the live denoiser, but its text
             # weights must retire before sampling allocates joint-attention/FFN
             # activations. Keeping both almost fills 16 GB and Windows pages GPU
-            # memory instead of failing promptly, stalling the first new step.
+            # memory instead of failing promptly, stalling the next phase.
             if ((name == "transformer" and record["name"] == "text_encoder")
                     or (not self.retain_components and record["name"] != name
                         and not (name == "vae" and record["name"] == "transformer"))):

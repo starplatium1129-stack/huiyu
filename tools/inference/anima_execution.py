@@ -13,6 +13,8 @@ class Execution:
     def __init__(self, transformer):
         self.active = False
         self.kernel_backend = "pytorch"
+        self.use_sage = False
+        self.effective_acceleration = "native"
         self.task = 0
         self.failures = set()
         self.rope = {}
@@ -183,7 +185,7 @@ class Execution:
                     processor = block.attn1.processor
                     if hasattr(processor, "bind_packed_qkv"):
                         processors.append(processor)
-                        if has_adapters:
+                        if has_adapters or not self.use_sage:
                             processor.compiled_lora_attention = True
                         else:
                             processor.bind_packed_qkv(block.attn1)

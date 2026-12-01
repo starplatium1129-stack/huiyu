@@ -4,7 +4,7 @@ import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
 
 export function useInferenceSettings() {
   const isLocal = isLocalStudioHost()
-  const draft = reactive<InferenceSettings>({ engine: 'native', videoEngine: 'comfy', acceleration: 'native', memoryPolicy: 'auto', adapterMemoryPolicy: 'offload', modelsRoot: '', lorasRoot: '', python: '', adapterPython: null, worker: '', remoteUrl: '', remoteKey: '', remoteServe: false, remotePort: 3211 })
+  const draft = reactive<InferenceSettings>({ engine: 'native', videoEngine: 'comfy', acceleration: 'auto', memoryPolicy: 'auto', adapterMemoryPolicy: 'offload', modelsRoot: '', lorasRoot: '', python: '', adapterPython: null, worker: '', remoteUrl: '', remoteKey: '', remoteServe: false, remotePort: 3211 })
   const snapshot = ref<InferenceSettingsResponse | null>(null)
   const diagnostics = ref<InferenceDiagnostics | null>(null)
   const discovery = ref<InferenceDiscovery | null>(null)
@@ -81,7 +81,21 @@ export function useInferenceSettings() {
     probeController = new AbortController()
     try {
       const result = await inferenceSettingsApi.diagnose(probeController.signal)
-      if (!disposed) probe.value = { ...result, probe: { ...result.probe, dependencies: { ...result.probe.dependencies } } }
+      if (!disposed) probe.value = {
+        ...result,
+        probe: {
+          ...result.probe,
+          dependencies: { ...result.probe.dependencies },
+          ...(result.probe.accelerationCapabilities
+            ? {
+                accelerationCapabilities: {
+                  ...result.probe.accelerationCapabilities,
+                  available: [...result.probe.accelerationCapabilities.available],
+                },
+              }
+            : {}),
+        },
+      }
     } catch (cause) {
       if (!disposed) probeError.value = cause instanceof Error ? cause.message : '依赖检查失败'
     } finally { if (!disposed) probing.value = false }
@@ -91,6 +105,23 @@ export function useInferenceSettings() {
     Object.assign(draft, discovery.value.suggested)
     await save()
   }
+  function resetDraft() {
+    if (!snapshot.value) return
+    const configured = snapshot.value.configured
+    for (const key of inferenceSettingKeys) {
+      if (key === 'engine') draft.engine = configured.engine
+      else if (key === 'videoEngine') draft.videoEngine = configured.videoEngine
+      else if (key === 'acceleration') draft.acceleration = configured.acceleration
+      else if (key === 'memoryPolicy') draft.memoryPolicy = configured.memoryPolicy
+      else if (key === 'adapterMemoryPolicy') draft.adapterMemoryPolicy = configured.adapterMemoryPolicy
+      else if (key === 'adapterPython') draft.adapterPython = configured.adapterPython
+      else if (key === 'remoteServe') draft.remoteServe = configured.remoteServe
+      else if (key === 'remotePort') draft.remotePort = configured.remotePort
+      else draft[key] = configured[key]
+    }
+    error.value = ''
+    notice.value = ''
+  }
   onScopeDispose(() => { disposed = true; controller?.abort(); probeController?.abort() })
-  return { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, loading, saving, error, notice, dirty, refresh, save, probe, probing, probeError, diagnose }
+  return { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose }
 }

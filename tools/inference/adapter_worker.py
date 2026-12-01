@@ -173,7 +173,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
             observation["styleLoraSha256s"] = [identity for _, identity, _ in cache.style_assets]
             observation["styleLoraSha256"] = observation["styleLoraSha256s"][0]
         video.prepare(pipeline, spec, data)
-        if policy == "offload" and spec["family"] in ("qwen-image", "moss-image"):
+        if policy == "offload" and spec["family"] == "qwen-image":
             pipeline.vae.enable_tiling()
         if is_video:
             for path in (job.get("inputImagePath"), job.get("lastFramePath")):

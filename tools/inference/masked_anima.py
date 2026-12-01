@@ -27,7 +27,7 @@ def save_png(image, path, *, retain_limit=0):
             if isinstance(image, bytes):
                 file.write(image)
             else:
-                image.save(file, format="PNG", compress_level=4)
+                image.save(file, format="PNG", compress_level=2)
                 if file.tell() > 32 * 1024 * 1024:
                     file.seek(0)
                     file.truncate()

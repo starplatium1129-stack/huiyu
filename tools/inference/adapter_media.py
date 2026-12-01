@@ -34,7 +34,8 @@ def pixels(value, data, channels, error, *, truncate=False):
 
 def png(value, path, data, error):
     from PIL import Image
-    Image.fromarray(pixels(value, data, (3, 4), error)).save(path, format="PNG")
+    image = Image.fromarray(pixels(value, data, (3, 4), error))
+    image.save(path, format="PNG", compress_level=2)
 
 
 def encoder(error):

@@ -13,6 +13,11 @@ from collections import deque
 import math
 
 
+def _is_finite_tensor(tensor):
+    import torch
+    return torch.isfinite(torch.linalg.vector_norm(tensor, ord=math.inf))
+
+
 class SpectrumCache:
     HISTORY = 6
     WARMUP = 6
@@ -98,7 +103,7 @@ class SpectrumCache:
             return None
         try:
             prediction = self._forecast(lane["history"])
-            finite = bool(torch.isfinite(prediction).all().item())
+            finite = bool(_is_finite_tensor(prediction).item())
         except torch.OutOfMemoryError:
             self._disable_for_memory()
             return None
@@ -124,7 +129,7 @@ class SpectrumCache:
         if lane is not None and not self.adaptive and self.step >= self.WARMUP:
             lane["window"] = round(lane["window"] + self.flex_window, 3)
         try:
-            if not bool(torch.isfinite(features).all().item()):
+            if not bool(_is_finite_tensor(features).item()):
                 self._invalid_history(lane, "nonfinite-actual-features")
                 return
             # No later prediction consumes the last three real features. Their

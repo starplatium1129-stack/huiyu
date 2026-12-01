@@ -148,7 +148,7 @@ pub(super) fn status(settings: &Settings, model_dir: Option<&Path>, available: b
     let reason = if !available {
         Some("当前 Anima 模型或运行库尚未就绪")
     } else if settings.acceleration != "native" {
-        Some("构图控制需在控制室选择 native 加速模式并重启")
+        Some("构图控制需在控制室「性能与加速」选择兼容模式（native）并重启")
     } else if model_dir.and_then(layers) != Some(28) {
         Some("草图控制当前仅支持 28 层 Anima 模型")
     } else if sketch_path(settings).is_none() {
@@ -172,7 +172,7 @@ pub(super) fn prepare(
         return Err(ApiError::new(
             501,
             "NATIVE_COMPOSITION_UNSUPPORTED",
-            "构图控制需选择 native 加速模式并重启，暂不支持 Sage 或编译加速",
+            "构图控制需选择兼容模式（native）并重启，暂不支持自动/编译/Sage 加速",
         ));
     }
     if input["sketchControl"].is_null() {

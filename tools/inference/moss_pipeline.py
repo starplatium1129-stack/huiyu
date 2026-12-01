@@ -282,13 +282,21 @@ class MOSSImagePipeline(DiffusionPipeline):
                 execution.phase('decoding')
             if self.vae is None:
                 raise ValueError('A FLUX.2 VAE is required for decoded output.')
-            z = latents.to(dtype=self.vae.dtype)
+            z = latents.float()
             bn = self.vae.bn
             eps = self.vae.config.batch_norm_eps
-            z = z * (bn.running_var + eps).sqrt().to(z).view(1, -1, 1, 1) + bn.running_mean.to(z).view(1, -1, 1, 1)
+            z = z * (bn.running_var.float() + eps).sqrt().to(z).view(1, -1, 1, 1) + bn.running_mean.float().to(z).view(1, -1, 1, 1)
             b, c, h, w = z.shape
             z = z.reshape(b, c // 4, 2, 2, h, w).permute(0, 1, 4, 2, 5, 3).reshape(b, c // 4, 2 * h, 2 * w)
-            images = self.vae.decode(z, return_dict=False)[0].clamp(-1, 1)
+            z = z.to(dtype=self.vae.dtype)
+            if z.is_cuda:
+                free, _ = torch.cuda.mem_get_info(z.device)
+                needed = max(1024**3, height * width * 1024)
+                if free >= needed:
+                    self.vae.disable_tiling()
+                else:
+                    self.vae.enable_tiling()
+            images = self.vae.decode(z, return_dict=False)[0].float().clamp(-1, 1)
             images = self.image_processor.postprocess(images, output_type=output_type)
         self.maybe_free_model_hooks()
         return ImagePipelineOutput(images=images) if return_dict else (images,)

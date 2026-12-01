@@ -56,17 +56,21 @@ def load(root, control, contract, model_id, *, text_precision="bf16", weight_pre
         else:
             fused = kernels.FusedSiTU(module._situ)
             rotate = kernels.FusedRoPE(module._rotate)
+            block_ops = kernels.FusedBlockOps()
             for block in transformer.layers:
                 block.situ = fused
+                block.fused_ops = block_ops
             for block in (*transformer.layers, *transformer.text_embedder.blocks):
                 block.rotate = rotate
             transformer._huiyu_situ = fused
             transformer._huiyu_rope = rotate
+            transformer._huiyu_block_ops = block_ops
     transformer._huiyu_compiler = load_sibling("moss_execution").Compiler(transformer, encoder)
     control.check()
     control.stage("loading", component="vae")
+    vae_dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float32
     vae = AutoencoderKLFlux2.from_pretrained(str(root / "vae"), local_files_only=True,
-        use_safetensors=True, torch_dtype=torch.float32).eval()
+        use_safetensors=True, torch_dtype=vae_dtype).eval()
     scheduler = module.MOSSImageScheduler.from_config(contract.config(root, root / "scheduler/scheduler_config.json"), shift=spec["shift"])
     return module.MOSSImagePipeline(transformer=transformer, scheduler=scheduler,
         text_encoder=encoder, tokenizer=tokenizer, vae=vae)
@@ -150,6 +154,9 @@ def generate(pipeline, data, control, observation, spec):
     fused_before = fused.calls if fused is not None else 0
     rotate = getattr(pipeline.transformer, "_huiyu_rope", None)
     rope_before = rotate.calls if rotate is not None else 0
+    block_ops = getattr(pipeline.transformer, "_huiyu_block_ops", None)
+    ops_situ_before = block_ops.situ_calls if block_ops is not None else 0
+    ops_rope_before = block_ops.rope_calls if block_ops is not None else 0
     try:
         if preview is not None:
             # Each task owns its pipeline. Leave Diffusers' registered model config intact.
@@ -179,8 +186,10 @@ def generate(pipeline, data, control, observation, spec):
         count = getattr(pipeline.transformer, "_huiyu_int8_count", 0)
         stats.update(sampler=sampler, textPrecision=data["mossTextPrecision"], quantizedLinearCount=count,
                      weightPrecision="int8-convrot" if count else "fp16", compile=compile_stats,
-                     fusedActivationCalls=fused.calls - fused_before if fused is not None else 0,
-                     fusedRopeCalls=rotate.calls - rope_before if rotate is not None else 0)
+                     fusedActivationCalls=(fused.calls - fused_before if fused is not None else 0)
+                                          + (block_ops.situ_calls - ops_situ_before if block_ops is not None else 0),
+                     fusedRopeCalls=(rotate.calls - rope_before if rotate is not None else 0)
+                                    + (block_ops.rope_calls - ops_rope_before if block_ops is not None else 0))
         if preview is not None:
             stats["scheduler"] = "simple"
         observation["mossExecution"] = stats

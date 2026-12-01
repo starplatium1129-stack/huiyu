@@ -39,7 +39,7 @@ pub(crate) struct Settings {
     pub environment_overrides: Vec<String>,
 }
 fn default_acceleration() -> String {
-    "native".into()
+    "auto".into()
 }
 fn default_remote_port() -> u16 {
     3211
@@ -147,7 +147,7 @@ impl Settings {
         }
         if !matches!(
             self.acceleration.as_str(),
-            "native" | "sage" | "compiled-sage" | "compiled-fused-sage"
+            "auto" | "native" | "compiled-fused" | "sage" | "compiled-sage" | "compiled-fused-sage"
         ) {
             return Err(ApiError::invalid("独立推理加速模式无效"));
         }

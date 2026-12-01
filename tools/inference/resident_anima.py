@@ -36,7 +36,7 @@ def _can_unload_adapters(components):
 
 def requires_exact_identity(job, tools, *, calibrated=False):
     return calibrated or bool(job.get("teaCacheProfilePath")) \
-        or tools("anima_acceleration").MODE == "compiled-fused-sage"
+        or tools("anima_acceleration").may_fuse_loras()
 
 
 class PipelineCache:

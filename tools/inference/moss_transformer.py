@@ -85,6 +85,7 @@ class _TextProjection(nn.Module):
 class _Block(nn.Module):
     situ = staticmethod(_situ)
     rotate = None
+    fused_ops = None
 
     def __init__(self, dim, ffn_dim, heads):
         super().__init__()
@@ -97,12 +98,47 @@ class _Block(nn.Module):
         self.proj['ffn_up_gate'] = nn.Linear(dim, 2 * ffn_dim, bias=False)
         self.proj['ffn_down'] = nn.Linear(ffn_dim, dim, bias=False)
 
-    def forward(self, x, rope, modulation):
+    def forward(self, x, rope, modulation, scratch=None):
         shift_a, factor_a, gate_a, shift_f, factor_f, gate_f = modulation
-        y = self.norm1(x) * factor_a + shift_a
         fused = 'qkv' in self.proj
         projection = self.proj['qkv' if fused else 'q']
         dtype = getattr(projection, 'compute_dtype', projection.weight.dtype)
+        ops = self.fused_ops
+        if (ops is not None and fused and ops.can_fuse(x, rope, modulation, self.heads, dtype)):
+            import sys
+            nat = sys.modules.get("huiyu_native_attention")
+            sage = getattr(nat, "ACTIVE_SAGE", None) if nat is not None else None
+            if (sage is not None and self.norm1.weight.dtype == torch.bfloat16
+                    and self.norm2.weight.dtype == torch.bfloat16
+                    and self.q_norm.weight.dtype == torch.bfloat16
+                    and self.k_norm.weight.dtype == torch.bfloat16):
+                y = ops.rms_modulate(x, self.norm1.weight, factor_a, shift_a,
+                                     out=scratch["y"] if scratch is not None else None)
+                if y is not None:
+                    qkv = self.proj['qkv'](y)
+                    qkv_out = ops.qkv_qk_norm_rope_nhd(
+                        qkv, self.q_norm.weight, self.k_norm.weight, rope, self.heads,
+                        oq=scratch["oq"] if scratch is not None else None,
+                        ok=scratch["ok"] if scratch is not None else None)
+                    if qkv_out is not None:
+                        oq, ok, ov = qkv_out
+                        attn_out = sage(oq, ok, ov, tensor_layout="NHD").reshape(1, x.shape[1], x.shape[2])
+                        o = self.proj['o'](attn_out)
+                        res1 = ops.residual_gate_rms_modulate(
+                            x, o, gate_a, self.norm2.weight, factor_f, shift_f,
+                            x_out=scratch["x_mid"] if scratch is not None else None,
+                            y_out=scratch["y"] if scratch is not None else None)
+                        if res1 is not None:
+                            x_mid, y2 = res1
+                            up_gate = self.proj['ffn_up_gate'](y2)
+                            situ_out = ops.situ_packed(up_gate, out=scratch["situ"] if scratch is not None else None)
+                            if situ_out is not None:
+                                down = self.proj['ffn_down'](situ_out)
+                                out = ops.residual_gate(x_mid, down, gate_f,
+                                                        x_out=scratch["x_out"] if scratch is not None else None)
+                                if out is not None:
+                                    return out
+        y = self.norm1(x) * factor_a + shift_a
         y = y.to(dtype)
         q, k, v = self.proj['qkv'](y).chunk(3, -1) if fused else (
             self.proj['q'](y), self.proj['k'](y), self.proj['v'](y))
@@ -245,11 +281,35 @@ class MOSSImageTransformer(ModelMixin, ConfigMixin):
                               if execution is not None else build_context())
                 x = torch.cat((video, text), 1)
                 sample_mod = mod if batch == 1 else tuple(value[index:index + 1] for value in mod)
+                scratch = None
+                ops = getattr(self, "_huiyu_block_ops", None)
+                if (ops is not None and ops.enabled and x.is_cuda and x.dtype == torch.bfloat16
+                        and x.shape[0] == 1 and not torch.compiler.is_compiling()
+                        and torch.is_inference_mode_enabled()
+                        and not getattr(getattr(self, "_huiyu_compiler", None), "enabled", False)):
+                    seq_len, dim = x.shape[1], x.shape[2]
+                    heads = self.config.num_heads
+                    ffn_dim = self.config.ffn_dim
+                    scratch = dict(
+                        y=torch.empty_like(x),
+                        x_mid=torch.empty_like(x),
+                        x_out=torch.empty_like(x),
+                        x_alt=torch.empty_like(x),
+                        oq=torch.empty((1, seq_len, heads, dim // heads), device=x.device, dtype=x.dtype),
+                        ok=torch.empty((1, seq_len, heads, dim // heads), device=x.device, dtype=x.dtype),
+                        situ=torch.empty((1, seq_len, ffn_dim), device=x.device, dtype=x.dtype),
+                    )
                 for layer_index, layer in enumerate(self.layers):
                     if execution is not None:
                         execution.control.check()
                     if layer_index not in skip_layers:
-                        x = layer(x, rope, sample_mod)
+                        if scratch is not None:
+                            # Alternate x_out so the current layer never overwrites its own input x.
+                            target = scratch["x_alt"] if x is scratch["x_out"] else scratch["x_out"]
+                            scratch_step = dict(scratch, x_out=target)
+                            x = layer(x, rope, sample_mod, scratch=scratch_step)
+                        else:
+                            x = layer(x, rope, sample_mod)
                 if cache is not None:
                     cache.update(key, x[:, :height * width])
             else:

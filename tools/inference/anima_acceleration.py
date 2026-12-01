@@ -6,12 +6,73 @@ from functools import lru_cache
 import os
 from pathlib import Path
 
-MODE = os.environ.get("HUIYU_INFERENCE_ACCELERATION", "native")
+MODE = os.environ.get("HUIYU_INFERENCE_ACCELERATION", "auto")
+VALID_MODES = ("auto", "native", "compiled-fused", "sage", "compiled-sage", "compiled-fused-sage")
 PINS = {"sageattention": "2.2.0+cu128torch2.8.0.post3", "triton-windows": "3.4.0.post21"}
 
 
+def _has_triton():
+    return importlib.util.find_spec("triton") is not None
+
+
+def _has_pinned_sage():
+    if os.name != "nt":
+        return False
+    for name, expected in PINS.items():
+        try:
+            if importlib.metadata.version(name) != expected:
+                return False
+        except importlib.metadata.PackageNotFoundError:
+            return False
+    return importlib.util.find_spec("sageattention") is not None
+
+
+def capabilities(device=None):
+    """Inspect local GPU + installed kernels without throwing on missing extras."""
+    import torch
+
+    is_cuda = (device.backend == "cuda") if device is not None else (
+        torch.cuda.is_available() and not getattr(torch.version, "hip", None)
+    )
+    cap = None
+    if is_cuda:
+        try:
+            target = device.device if device is not None else torch.device("cuda:0")
+            cap = tuple(torch.cuda.get_device_capability(target))
+        except RuntimeError:
+            cap = None
+    has_triton = _has_triton()
+    compiled_fused = bool(is_cuda and cap is not None and cap >= (8, 0) and has_triton)
+    sage = bool(is_cuda and cap == (8, 9) and _has_pinned_sage())
+    available = ["auto", "native"]
+    if compiled_fused:
+        available.append("compiled-fused")
+    if sage:
+        available.extend(("sage", "compiled-sage", "compiled-fused-sage"))
+    recommended = "compiled-fused-sage" if sage else ("compiled-fused" if compiled_fused else "native")
+    return {
+        "recommended": recommended,
+        "available": available,
+        "compiledFused": compiled_fused,
+        "sage": sage,
+        "triton": has_triton,
+        "computeCapability": list(cap) if cap is not None else None,
+    }
+
+
+def may_fuse_loras():
+    return MODE in ("auto", "compiled-fused", "compiled-fused-sage")
+
+
+def resolve(device=None):
+    mode = validate()
+    if mode == "auto":
+        return capabilities(device)["recommended"]
+    return mode
+
+
 def rocm_qk_scope(transformer, device, tools, *, calibrated):
-    if (os.name != "nt" or MODE != "native" or device.backend != "rocm" or calibrated
+    if (os.name != "nt" or resolve(device) != "native" or device.backend != "rocm" or calibrated
             or device.arch != "gfx1150" or "880M" not in device.name.upper()):
         return nullcontext()
     import torch
@@ -23,27 +84,33 @@ def rocm_qk_scope(transformer, device, tools, *, calibrated):
 def validate():
     if os.environ.get("DIFFUSERS_ATTN_BACKEND") not in (None, "native"):
         raise ValueError("Use HUIYU_INFERENCE_ACCELERATION instead of overriding DIFFUSERS_ATTN_BACKEND")
-    if MODE not in ("native", "sage", "compiled-sage", "compiled-fused-sage"):
-        raise ValueError("HUIYU_INFERENCE_ACCELERATION must be native, sage, compiled-sage or compiled-fused-sage")
-    if MODE != "native":
+    if MODE not in VALID_MODES:
+        raise ValueError("HUIYU_INFERENCE_ACCELERATION must be auto, native, compiled-fused, sage, compiled-sage or compiled-fused-sage")
+    if MODE in ("sage", "compiled-sage", "compiled-fused-sage"):
         if os.name != "nt":
             raise ValueError("This Sage candidate is validated only with the pinned Windows runtime")
         for name, expected in PINS.items():
             if importlib.metadata.version(name) != expected:
                 raise ValueError(f"{name}=={expected} is required by this acceleration candidate")
         from sageattention import sageattn
+    elif MODE == "compiled-fused" and not _has_triton():
+        raise ValueError("triton is required for compiled-fused acceleration")
     return MODE
 
 
 def configure(transformer, execution, tools, device):
-    mode = validate()
+    mode = resolve(device)
     if mode != "native" and device.backend != "cuda":
-        raise ValueError("Select native acceleration for AMD ROCm or Intel XPU")
+        raise ValueError("Select auto or native acceleration for AMD ROCm or Intel XPU")
     from diffusers.models.transformers.transformer_cosmos import CosmosAttnProcessor2_0
-    # Sage modes already require this exact Triton wheel and the SM89 runtime.
-    # Native mode keeps its dependency-free PyTorch path.
+    use_sage = mode in ("sage", "compiled-sage", "compiled-fused-sage")
+    use_compile = mode in ("compiled-fused", "compiled-sage", "compiled-fused-sage")
+    use_fusion = mode in ("compiled-fused", "compiled-fused-sage")
+    # Accelerated CUDA modes use Triton kernels; native mode stays dependency-free.
     fused = tools("worker_lifecycle").load_sibling("anima_fused") if mode != "native" else None
     attention = _rocm_attention if device.backend == "rocm" else None
+    execution.use_sage = use_sage
+    execution.effective_acceleration = mode
     execution.cache_cross_attention = (
         device.backend == "rocm" and device.shared and not transformer.config.use_crossattn_projection
     )
@@ -61,27 +128,31 @@ def configure(transformer, execution, tools, device):
     if mode == "native":
         return
     import torch
-    from diffusers.models.attention_dispatch import attention_backend
-    if torch.cuda.get_device_capability(device.device) != (8, 9):
-        raise ValueError("This Sage candidate requires the validated Ada SM89 device family")
-    original = transformer.forward
+    cap = torch.cuda.get_device_capability(device.device)
+    if use_sage:
+        from diffusers.models.attention_dispatch import attention_backend
+        if cap != (8, 9):
+            raise ValueError("This Sage candidate requires the validated Ada SM89 device family")
+        original = transformer.forward
 
-    def forward(*args, **kwargs):
-        # Ada's Sage INT8 kernel can produce nonfinite activations with character
-        # LoRAs (including fused weights) and calibrated profiles lock native-sdpa-v1.
-        backend = "native" if getattr(transformer, "peft_config", None) else "sage"
-        with attention_backend(backend):
-            return original(*args, **kwargs)
+        def forward(*args, **kwargs):
+            # Ada's Sage INT8 kernel can produce nonfinite activations with character
+            # LoRAs (including fused weights) and calibrated profiles lock native-sdpa-v1.
+            backend = "native" if getattr(transformer, "peft_config", None) else "sage"
+            with attention_backend(backend):
+                return original(*args, **kwargs)
 
-    transformer.forward = forward
-    if mode == "compiled-fused-sage":
+        transformer.forward = forward
+    elif cap < (8, 0):
+        raise ValueError("compiled-fused acceleration requires Ampere (SM80) or newer NVIDIA CUDA GPU")
+    if use_fusion:
         # -I workers load only a bundled sibling. The resident applies fusion
         # after LoRA loading and restores it before changing adapters/scales.
         spec = importlib.util.spec_from_file_location("huiyu_anima_lora_fusion", Path(__file__).with_name("anima_lora_fusion.py"))
         helper = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(helper)
         transformer._huiyu_lora_fusion = helper.LoraFusionState()
-    if mode in ("compiled-sage", "compiled-fused-sage"):
+    if use_compile:
         for block in transformer.transformer_blocks:
             # TeaCache later wraps this callable, not a compiled Tea decision.
             # The PEFT modules remain in place; Dynamo guards the fused branch
