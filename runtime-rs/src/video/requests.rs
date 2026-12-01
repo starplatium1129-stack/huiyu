@@ -108,21 +108,15 @@ impl Service {
         owner: String,
         local: bool,
     ) -> Result<Value> {
-        let (reply, result) = tokio::sync::oneshot::channel();
         let service = self.clone();
         // Observation may leave even during the first intent write. The service
         // owns that write and its execution handoff through the existing tracker.
-        self.tasks.spawn(async move {
-            let value = service.accept_request_owned(input, key, owner, local).await;
-            let _ = reply.send(value);
-        });
-        result.await.map_err(|_| {
-            error(
-                503,
-                "VIDEO_ACCEPTANCE_UNKNOWN",
-                "视频接收结果未知，请查询原请求",
-            )
-        })?
+        crate::generation::receipts::Requests::run_owned(
+            &self.tasks,
+            async move { service.accept_request_owned(input, key, owner, local).await },
+            || error(503, "VIDEO_ACCEPTANCE_UNKNOWN", "视频接收结果未知，请查询原请求"),
+        )
+        .await
     }
     async fn accept_request_owned(
         self: &Arc<Self>,
@@ -213,20 +207,14 @@ impl Service {
         owner: &str,
         family: &str,
     ) -> Result<Value> {
-        let (reply, result) = tokio::sync::oneshot::channel();
         let service = self.clone();
         let (key, owner, family) = (key.to_owned(), owner.to_owned(), family.to_owned());
-        self.tasks.spawn(async move {
-            let value = service.cancel_request_owned(&key, &owner, &family).await;
-            let _ = reply.send(value);
-        });
-        result.await.map_err(|_| {
-            error(
-                503,
-                "VIDEO_CANCEL_UNKNOWN",
-                "视频取消结果未知，请查询原请求",
-            )
-        })?
+        crate::generation::receipts::Requests::run_owned(
+            &self.tasks,
+            async move { service.cancel_request_owned(&key, &owner, &family).await },
+            || error(503, "VIDEO_CANCEL_UNKNOWN", "视频取消结果未知，请查询原请求"),
+        )
+        .await
     }
     async fn cancel_request_owned(&self, key: &str, owner: &str, family: &str) -> Result<Value> {
         let receipt = self.requests.cancel(key, owner, family).await?;

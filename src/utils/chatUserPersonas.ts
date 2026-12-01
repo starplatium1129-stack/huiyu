@@ -124,11 +124,6 @@ export function resolvePersonaForCharacter(characterId: string): UserPersona {
   return store.personas.find(p => p.id === store.activeId) || store.personas[0]!
 }
 
-export function getBoundPersonaId(characterId: string): string {
-  const store = loadUserPersonaStore()
-  return store.characterBindings[characterId] || ''
-}
-
 export function toChatUserProfile(persona: UserPersona): ChatUserProfile {
   return normalizeChatUserProfile(persona)
 }

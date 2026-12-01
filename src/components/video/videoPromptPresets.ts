@@ -88,9 +88,6 @@ export const videoMusicChoices: readonly VideoAudioChoice[] = [
   ...Object.entries(musicMap).map(([value, option]) => ({ value, label: option.label, text: option.zh })),
 ]
 
-export const videoSoundOptions = videoSoundChoices.map(({ value, label }) => ({ value, label }))
-export const videoMusicOptions = videoMusicChoices.map(({ value, label }) => ({ value, label }))
-
 export const videoPromptGuidance: Record<VideoPromptMode, string> = {
   text: '交代谁在什么地方，再写一个清楚的动作和收尾。',
   image: '从首帧接着写，描述接下来怎么动。',

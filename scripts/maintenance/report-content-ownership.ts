@@ -5,11 +5,25 @@ import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } fr
 // Read-only legacy upgrade-source inventory. Never import builders: some --check paths self-heal.
 const fs: typeof import('fs') = require('fs');
 const path: typeof import('path') = require('path');
-const { parseManualRatings }: typeof import('./classify-scene-ratings') = require('./classify-scene-ratings');
 const { localReader, object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
 const { inspectDomain, summarizeConsistency }: typeof import('../lib/content-impact-consistency') = require('../lib/content-impact-consistency');
 const { FIELD_VALIDATION }: typeof import('../lib/content-impact-checks') = require('../lib/content-impact-checks');
 const records = (v: unknown): v is Record<string, unknown>[] => Array.isArray(v) && v.every(object);
+function parseManualRatings(raw: string) {
+  const text = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').trim();
+  const match = text.match(/^(?:['"]use strict['"];\s*)?module\.exports\s*=\s*\{([\s\S]*)\};?$/);
+  if (!match) throw new Error('Invalid manual ratings table');
+  const result: Record<string, string> = {};
+  const body = match[1].trim().replace(/,\s*$/, '');
+  for (const entry of body ? body.split(',') : []) {
+    const item = entry.trim().match(/^(?:['"](sc\d+)['"]|(sc\d+))\s*:\s*['"](All|R15|R18)['"]$/);
+    if (!item) throw new Error('Invalid manual rating entry');
+    const id = item[1] || item[2];
+    if (Object.hasOwn(result, id)) throw new Error('Duplicate manual rating: ' + id);
+    result[id] = item[3];
+  }
+  return result;
+}
 const DOMAINS: Record<string, { fields: string; readers: string[]; writers: string[]; boundary: string }> = {
   'scene-ratings': { fields: 'data/scenes rating/mature/category/usage：分级及使用元数据，不属于提示词正文', readers: ['scripts/maintenance/classify-scene-ratings.js', 'scripts/maintenance/validate-scenes.js'], writers: ['人工维护 scripts/lib/manual-scene-ratings.js', 'classify-scene-ratings.js --write'], boundary: '人工表覆盖 policy 与成熟标记，pinned 优先保留；人工审核语义与真实画面仍未验证；结构可读取不代表内容质量通过' },
   characters: { fields: 'id/name/alias/voice（缺省回落 speech）/tags/bg_story/personality/likes/identity/portrait/lora：详情与聊天设定档案；详情解析不输出 traits/visual_dna/accent_color；traits 另由提示词组装消费', readers: ['src/stores/sceneStore.ts（原始记录入 store）', 'src/utils/characterProfiles.ts parseCharacterProfiles → src/views/CharacterView.vue（只渲染解析器输出的显式字段）', 'src/utils/characterSettingMemory.ts parseRecord（聊天设定记忆取 bg_story/personality/likes/speech/identity）', 'src/composables/prompt/usePromptAssembly.ts currentTraits（读取 traits 并参与提示词组装）', 'scripts/maintenance/validate-content-contracts.js（契约校验）', 'scripts/maintenance/report-content-coverage.js（仅读 accent_color 做主题覆盖报告，不与 tokens.css 比对）'], writers: ['人工维护 data/characters.json', '保存链 runtime-rs/src/maintenance/scenes/side_effects.rs（POST /api/maintenance/scenes 后自动清洗 lora.recommended_scene 悬空引用）'], boundary: '稳定角色 ID，与热门分片角色 id 同名对齐；详情页只渲染解析器输出的显式字段，JSON 字段存在不代表详情页展示；普通档案文字按资料维护验收，涉及提示词输入的字段变更仍需编译与真实画面复验' },
@@ -125,7 +139,6 @@ function reportOwnership({ root = path.resolve(__dirname, '../..'), domain, cons
       }
     } else if (id === 'scene-ratings') {
       add('scripts/lib/manual-scene-ratings.js', 'source', (raw: unknown): raw is string => { if (typeof raw !== 'string') return false; parseManualRatings(raw); return true; }, true);
-      add('scripts/maintenance/classify-scene-ratings.js', 'source', (raw: unknown): raw is string => typeof raw === 'string' && raw.trim().length > 0, true);
       const scenes = reportOwnership({ root: base, domain: 'scenes' }).domains[0];
       result.entries.push(...scenes.entries.filter(e => e.logicalGroup).map(e => ({ ...e, role: 'product', status: e.status === 'source' ? 'product' : e.status, fields: ['rating', 'mature', 'category', 'usage'] })));
       result.entries.push(...scenes.entries.filter(e => e.path === 'data/scenes/manifest.json'));

@@ -75,18 +75,20 @@ pub async fn guard(
 ) -> Response {
     // SPA document routes accept a trailing slash. Apply the same document
     // policy to both spellings without broadening API routing or authority.
-    let path = request.uri().path().trim_end_matches('/').to_owned();
+    let raw_path = request.uri().path().to_owned();
+    let path = raw_path.trim_end_matches('/').to_owned();
     let headers = request.headers();
     let cors = native_resource_origin(&state, headers, peer.ip(), request.method());
     let preflight = request.method() == Method::OPTIONS;
+    let direct_local = is_direct_local(headers, peer.ip());
     let navigation =
-        local_document_navigation(headers, peer.ip(), request.method(), request.uri().path());
+        local_document_navigation(headers, peer.ip(), request.method(), &raw_path);
     let mut response = if !headers
         .get("host")
         .and_then(|h| h.to_str().ok())
         .is_some_and(host_allowed) {
         ApiError::new(421, "HOST_REJECTED", "Host is not allowed").into_response()
-    } else if !is_direct_local(headers, peer.ip()) && !navigation && cors.is_none() {
+    } else if !direct_local && !navigation && cors.is_none() {
         if let Some(remote) = &state.remote {
             match remote
                 .guard(
@@ -143,7 +145,18 @@ pub async fn guard(
     );
     headers.insert("referrer-policy", HeaderValue::from_static("no-referrer"));
     headers.insert("x-frame-options", HeaderValue::from_static("DENY"));
-    let voice = matches!(path.as_str(), "/chat" | "/companion" | "/companion-chat" | "/companion.html");
+    // Desktop-managed local gateway pages share the same unified CSP/microphone
+    // policy as desktop-tauri/src-tauri/tauri.conf.json so SPA navigation into
+    // /chat avoids full-page reloads. Standalone web and remote-share traffic
+    // remain strictly scoped per route.
+    let desktop_page = state.config.desktop_secret.is_some()
+        && (direct_local || navigation)
+        && crate::static_files::page_path(&raw_path);
+    let voice = desktop_page
+        || matches!(
+            path.as_str(),
+            "/chat" | "/companion" | "/companion-chat" | "/companion.html"
+        );
     headers.insert(
         "permissions-policy",
         HeaderValue::from_static(if voice {
@@ -152,7 +165,7 @@ pub async fn guard(
             "camera=(), microphone=(), geolocation=()"
         }),
     );
-    let script = if matches!(path.as_str(), "/chat" | "/companion") {
+    let script = if desktop_page || matches!(path.as_str(), "/chat" | "/companion") {
         "'self' 'unsafe-eval'"
     } else {
         "'self'"
@@ -234,4 +247,55 @@ fn local_document_navigation(
     let mut projected = headers.clone();
     projected.remove("sec-fetch-site");
     is_direct_local(&projected, peer)
+}
+
+#[cfg(windows)]
+pub(crate) fn dpapi_transform(bytes: &[u8], encrypt: bool) -> std::result::Result<Vec<u8>, ()> {
+    use std::ptr::{null, null_mut};
+    use windows_sys::Win32::{
+        Foundation::LocalFree,
+        Security::Cryptography::{
+            CRYPT_INTEGER_BLOB, CRYPTPROTECT_UI_FORBIDDEN, CryptProtectData, CryptUnprotectData,
+        },
+    };
+    let input = CRYPT_INTEGER_BLOB {
+        cbData: bytes.len().try_into().map_err(|_| ())?,
+        pbData: bytes.as_ptr().cast_mut(),
+    };
+    let mut output = CRYPT_INTEGER_BLOB {
+        cbData: 0,
+        pbData: null_mut(),
+    };
+    // DPAPI binds encryption to the current Windows user account; clear secrets never touch disk.
+    unsafe {
+        let ok = if encrypt {
+            CryptProtectData(
+                &input,
+                null(),
+                null(),
+                null(),
+                null(),
+                CRYPTPROTECT_UI_FORBIDDEN,
+                &mut output,
+            )
+        } else {
+            CryptUnprotectData(
+                &input,
+                null_mut(),
+                null(),
+                null(),
+                null(),
+                CRYPTPROTECT_UI_FORBIDDEN,
+                &mut output,
+            )
+        };
+        if ok == 0 || output.pbData.is_null() {
+            return Err(());
+        }
+        let memory = std::slice::from_raw_parts_mut(output.pbData, output.cbData as usize);
+        let result = memory.to_vec();
+        memory.fill(0);
+        LocalFree(output.pbData.cast());
+        Ok(result)
+    }
 }

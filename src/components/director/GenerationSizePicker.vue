@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { createReusableTemplate } from '@vueuse/core'
 import { computed, ref, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
@@ -49,6 +50,7 @@ const sizeOptions = computed(() => cards.value.map(({ value, label, wide }) => (
 })))
 function change(value: string | number) { if (value !== '') emit('update:size', String(value)) }
 
+const [DefineCustomSizeForm, CustomSizeForm] = createReusableTemplate()
 const fieldId = useId()
 const customOpen = ref(false)
 const customWidth = ref<number | string>('')
@@ -77,6 +79,25 @@ function applyCustom() {
 }
 </script>
 <template>
+  <DefineCustomSizeForm>
+    <form v-if="customSize" class="size-picker-form" novalidate @submit.prevent="applyCustom">
+      <div class="size-picker-fields">
+        <label :for="fieldId + '-width'">宽度（px）
+          <input :id="fieldId + '-width'" v-model.number="customWidth" class="input" type="number" inputmode="numeric"
+            :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
+            :aria-describedby="fieldId + '-help'">
+        </label>
+        <label :for="fieldId + '-height'">高度（px）
+          <input :id="fieldId + '-height'" v-model.number="customHeight" class="input" type="number" inputmode="numeric"
+            :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
+            :aria-describedby="fieldId + '-help'">
+        </label>
+      </div>
+      <p :id="fieldId + '-help'">每边 {{ customSize.min }}–{{ customSize.max }} px，为 {{ customSize.step }} 的倍数，总面积最多 {{ customSize.maxPixels.toLocaleString('zh-CN') }} 像素。</p>
+      <p v-if="showError" class="size-picker-error" role="alert">宽度或高度超出画幅范围，请调整后应用。</p>
+      <button type="submit" class="btn btn-primary" :disabled="busy">应用尺寸</button>
+    </form>
+  </DefineCustomSizeForm>
   <div class="generation-size-picker" :class="{ 'is-compact': compact }" role="group" aria-label="画幅比例">
     <div class="size-picker-heading">
       <strong>画幅</strong>
@@ -86,23 +107,7 @@ function applyCustom() {
           <template #trigger>
             <button type="button" class="btn btn-quiet btn-sm size-picker-custom" aria-label="自定义画幅" :disabled="busy">自定义</button>
           </template>
-          <form class="size-picker-form" novalidate @submit.prevent="applyCustom">
-            <div class="size-picker-fields">
-              <label :for="fieldId + '-width'">宽度（px）
-                <input :id="fieldId + '-width'" v-model.number="customWidth" class="input" type="number" inputmode="numeric"
-                  :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
-                  :aria-describedby="fieldId + '-help'">
-              </label>
-              <label :for="fieldId + '-height'">高度（px）
-                <input :id="fieldId + '-height'" v-model.number="customHeight" class="input" type="number" inputmode="numeric"
-                  :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
-                  :aria-describedby="fieldId + '-help'">
-              </label>
-            </div>
-            <p :id="fieldId + '-help'">每边 {{ customSize.min }}–{{ customSize.max }} px，为 {{ customSize.step }} 的倍数，总面积最多 {{ customSize.maxPixels.toLocaleString('zh-CN') }} 像素。</p>
-            <p v-if="showError" class="size-picker-error" role="alert">宽度或高度超出画幅范围，请调整后应用。</p>
-            <button type="submit" class="btn btn-primary" :disabled="busy">应用尺寸</button>
-          </form>
+          <CustomSizeForm />
         </StudioPopover>
       </div>
     </div>
@@ -122,23 +127,7 @@ function applyCustom() {
       <template #trigger>
         <button type="button" class="btn btn-quiet size-picker-custom" aria-label="自定义画幅" :disabled="busy">自定义</button>
       </template>
-      <form class="size-picker-form" novalidate @submit.prevent="applyCustom">
-        <div class="size-picker-fields">
-          <label :for="fieldId + '-width'">宽度（px）
-            <input :id="fieldId + '-width'" v-model.number="customWidth" class="input" type="number" inputmode="numeric"
-              :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
-              :aria-describedby="fieldId + '-help'">
-          </label>
-          <label :for="fieldId + '-height'">高度（px）
-            <input :id="fieldId + '-height'" v-model.number="customHeight" class="input" type="number" inputmode="numeric"
-              :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
-              :aria-describedby="fieldId + '-help'">
-          </label>
-        </div>
-        <p :id="fieldId + '-help'">每边 {{ customSize.min }}–{{ customSize.max }} px，为 {{ customSize.step }} 的倍数，总面积最多 {{ customSize.maxPixels.toLocaleString('zh-CN') }} 像素。</p>
-        <p v-if="showError" class="size-picker-error" role="alert">宽度或高度超出画幅范围，请调整后应用。</p>
-        <button type="submit" class="btn btn-primary" :disabled="busy">应用尺寸</button>
-      </form>
+      <CustomSizeForm />
     </StudioPopover>
   </div>
 </template>

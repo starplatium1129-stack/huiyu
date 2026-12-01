@@ -9,7 +9,6 @@ export const qqOwnerBonds = ['default', 'close', 'intimate'] as const
 export type QqOwnerBond = typeof qqOwnerBonds[number]
 export const qqVoiceModes = ['off', 'on-demand', 'auto'] as const
 export type QqVoiceMode = typeof qqVoiceModes[number]
-export const qqVoiceProfiles = ['auto', 'nene', 'natsume'] as const
 export type QqVoiceProfile = string
 export const qqMuseContextLimits = [6, 16, 32, 64] as const
 

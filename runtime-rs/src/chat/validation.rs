@@ -46,6 +46,28 @@ pub(super) struct Input {
     pub messages: Vec<Value>,
 }
 
+impl Input {
+    pub(super) fn plain(model: String, messages: Vec<Value>) -> Self {
+        Self {
+            model,
+            session_id: uuid::Uuid::new_v4().to_string(),
+            api: None,
+            tool_result_origin: None,
+            tools: false,
+            channel_tools: false,
+            channel_voice: false,
+            japanese_voice: false,
+            card_tools: false,
+            web_search: false,
+            reasoning: "off".into(),
+            sampling: SamplingOptions::default(),
+            disable_bubble_split: false,
+            matched_lore: Vec::new(),
+            messages,
+        }
+    }
+}
+
 pub(super) fn api(input: &Value) -> Result<Api> {
     parse_api(input, true)
 }

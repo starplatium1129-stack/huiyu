@@ -101,23 +101,25 @@ impl Service {
         family: &'static str,
         local: bool,
     ) -> Result<Value> {
-        let (reply, result) = tokio::sync::oneshot::channel();
         let service = self.clone();
         // The owner includes the first durable write. Dropping HTTP observation
         // cannot leave a saved intent without transferring its preparation.
-        self.uploads.spawn(async move {
-            let value = service
-                .accept_request_owned(body, key, owner, family, local)
-                .await;
-            let _ = reply.send(value);
-        });
-        result.await.map_err(|_| {
-            ApiError::new(
-                503,
-                "IMAGE_ACCEPTANCE_UNKNOWN",
-                "图片接收结果未知，请查询原请求",
-            )
-        })?
+        Requests::run_owned(
+            &self.uploads,
+            async move {
+                service
+                    .accept_request_owned(body, key, owner, family, local)
+                    .await
+            },
+            || {
+                ApiError::new(
+                    503,
+                    "IMAGE_ACCEPTANCE_UNKNOWN",
+                    "图片接收结果未知，请查询原请求",
+                )
+            },
+        )
+        .await
     }
     async fn accept_request_owned(
         self: &Arc<Self>,
@@ -181,20 +183,14 @@ impl Service {
         owner: &str,
         family: &str,
     ) -> Result<Value> {
-        let (reply, result) = tokio::sync::oneshot::channel();
         let service = self.clone();
         let (key, owner, family) = (key.to_owned(), owner.to_owned(), family.to_owned());
-        self.uploads.spawn(async move {
-            let value = service.cancel_request_owned(&key, &owner, &family).await;
-            let _ = reply.send(value);
-        });
-        result.await.map_err(|_| {
-            ApiError::new(
-                503,
-                "IMAGE_CANCEL_UNKNOWN",
-                "图片取消结果未知，请查询原请求",
-            )
-        })?
+        Requests::run_owned(
+            &self.uploads,
+            async move { service.cancel_request_owned(&key, &owner, &family).await },
+            || ApiError::new(503, "IMAGE_CANCEL_UNKNOWN", "图片取消结果未知，请查询原请求"),
+        )
+        .await
     }
     async fn cancel_request_owned(&self, key: &str, owner: &str, family: &str) -> Result<Value> {
         let receipt = self.requests.cancel(key, owner, family).await?;

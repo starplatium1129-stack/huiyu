@@ -1,28 +1,13 @@
 {
   "name": "pixi-live2d-display",
   "version": "0.4.0-huiyu.1",
-  "description": "Live2D plugin for PixiJS",
-  "main": "dist/index.js",
+  "description": "Live2D plugin for PixiJS (type declarations override for wl-live2d; runtime is bundled inside wl-live2d)",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "import": "./dist/index.es.js",
-      "require": "./dist/index.js"
-    },
-    "./cubism2": {
-      "types": "./types/index.d.ts",
-      "import": "./dist/cubism2.es.js",
-      "require": "./dist/cubism2.js"
-    },
-    "./cubism4": {
-      "types": "./types/index.d.ts",
-      "import": "./dist/cubism4.es.js",
-      "require": "./dist/cubism4.js"
+      "types": "./types/index.d.ts"
     },
     "./extra": {
-      "types": "./types/extra.d.ts",
-      "import": "./dist/extra.es.js",
-      "require": "./dist/extra.js"
+      "types": "./types/extra.d.ts"
     }
   },
   "repository": {
@@ -32,9 +17,7 @@
   "author": "guansss <821143943@qq.com>",
   "license": "MIT",
   "files": [
-    "dist",
     "types",
-    "src",
     "LICENSE"
   ],
   "types": "types/index.d.ts",
@@ -51,8 +34,6 @@
     "upstreamVersion": "0.4.0",
     "commit": "12148332b8838ca00ad76764e0e7521abf980e3b",
     "archive": "https://github.com/guansss/pixi-live2d-display/tree/12148332b8838ca00ad76764e0e7521abf980e3b",
-    "changes": "Remove the upstream documentation deployment dependency and scripts. Published dist/types files are unchanged; upstream TypeScript is retained for review. Rebuild with the pinned upstream build configuration and its Cubism submodule.",
-    "build": "https://github.com/guansss/pixi-live2d-display/blob/12148332b8838ca00ad76764e0e7521abf980e3b/scripts/build.js",
-    "publishedIntegrity": "sha512-xeYC6y4Y0Bxe9ksWNlGFZC1rII/MPrzPQK7t1c3ubA8RhkOISIqHJl38fNumXqhGEs+yItmgDOkFT+9dsyGDjA=="
+    "changes": "Remove the upstream documentation deployment dependency and scripts, and omit unused dist/src bundles because wl-live2d ships its own self-contained bundle and only consumes these type declarations."
   }
 }

@@ -9,7 +9,7 @@ import { MAX_BACKUP_BYTES, BACKUP_SIZE_MESSAGE } from '@/utils/backupLimits'
 import { downloadBlob } from '@/utils/downloadBlob'
 import { version as appVersion } from '../../package.json'
 import { collectImageReferences, readBrowserImageReferences } from '@/utils/storageReferences'
-import { ref, getCurrentInstance, onActivated, onDeactivated, onScopeDispose } from 'vue'
+import { computed, ref, getCurrentInstance, onActivated, onDeactivated, onScopeDispose } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { readWebBackupLibrary, readWebBackupCleanup, readWebBackupImages, deleteWebBackupImages } from '../platform/web/profileBackupSource'
 import { createWorkspaceBackup, parseWorkspaceBackupReceipt, createWorkspaceRestoreCandidate, workspaceBackupActive, workspaceStorageHealth, collectWorkspaceGarbage, type WorkspaceBackupReceipt } from '../platform/desktop/backupActions'
@@ -385,5 +385,13 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     }
   }
 
-  return { portable, busy, desktopActive, exportProgress, workspaceProgress, imageExportProgress, nativeImageExport, cancelExport, pending, pendingWorkspace, pendingName, lastBackupAt, exportBackup, exportImages, loadFile, discard, restore, healthCheck, cleanOrphanImages }
+  const BACKUP_REMIND_DAYS = 7
+  const backupStale = computed(() => !lastBackupAt.value || Date.now() - lastBackupAt.value > BACKUP_REMIND_DAYS * 24 * 60 * 60 * 1000)
+  const backupReminder = computed(() => {
+    const last = lastBackupAt.value
+    if (!last) return '尚未备份，建议导出备份'
+    return `距上次备份 ${Math.max(0, Math.floor((Date.now() - last) / (24 * 60 * 60 * 1000)))} 天，建议导出备份`
+  })
+
+  return { portable, busy, desktopActive, exportProgress, workspaceProgress, imageExportProgress, nativeImageExport, cancelExport, pending, pendingWorkspace, pendingName, lastBackupAt, backupStale, backupReminder, exportBackup, exportImages, loadFile, discard, restore, healthCheck, cleanOrphanImages }
 }

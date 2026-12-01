@@ -45,23 +45,7 @@ impl ChatService {
             if let Some(api) = settings.read_host().await {
                 return complete_api(&self.transport, &api, messages, &cancel).await;
             }
-            let input = validation::Input {
-                model: String::new(),
-                session_id: uuid::Uuid::new_v4().to_string(),
-                api: None,
-                tool_result_origin: None,
-                tools: false,
-                channel_tools: false,
-                channel_voice: false,
-                japanese_voice: false,
-                card_tools: false,
-                web_search: false,
-                reasoning: "off".into(),
-                sampling: validation::SamplingOptions::default(),
-                disable_bubble_split: false,
-                matched_lore: Vec::new(),
-                messages,
-            };
+            let input = validation::Input::plain(String::new(), messages);
             let prepared = self
                 .ollama
                 .prepare(&self.transport, settings, input, None, &cancel)
@@ -88,24 +72,8 @@ pub(super) async fn complete_api(
     let target = url::Url::parse(&api.base_url)
         .and_then(|base| base.join(&api.pathname))
         .map_err(|_| Error::invalid("站主 API 地址无效"))?;
-    let session_id = uuid::Uuid::new_v4().to_string();
-    let input = validation::Input {
-        model: api.model.clone(),
-        session_id: session_id.clone(),
-        api: None,
-        tool_result_origin: None,
-        tools: false,
-        channel_tools: false,
-        channel_voice: false,
-        japanese_voice: false,
-        card_tools: false,
-        web_search: false,
-        reasoning: "off".into(),
-        sampling: validation::SamplingOptions::default(),
-        disable_bubble_split: false,
-        matched_lore: Vec::new(),
-        messages,
-    };
+    let input = validation::Input::plain(api.model.clone(), messages);
+    let session_id = input.session_id.clone();
     let mut body = compatible::payload(input, api);
     body["stream"] = json!(false);
     let body = request_body::encode(body, None, cancel).await?;

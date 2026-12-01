@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, Transition } from 'vue'
-import { useModalPortalHost } from '@/composables/useModalPortalHost'
+import { focusPortalTrigger, handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 
 const props = withDefaults(defineProps<{ label: string; contentClass?: string; align?: 'start' | 'center' | 'end'; side?: 'top' | 'right' | 'bottom' | 'left'; prioritizePosition?: boolean; portalTo?: HTMLElement | null; instant?: boolean }>(), { align:'end', side:'bottom', prioritizePosition:false, contentClass:'' })
@@ -18,15 +18,7 @@ onDeactivated(() => {
 })
 onBeforeUnmount(() => { viewActive = false })
 
-function focusTrigger() {
-  const raw = trigger.value
-  const element = (raw && typeof raw === 'object' && '$el' in raw && (raw as { $el?: unknown }).$el instanceof HTMLElement)
-    ? (raw as { $el: HTMLElement }).$el
-    : (raw instanceof HTMLElement ? raw : null)
-  if (element?.isConnected && !element.closest('[inert], [hidden]') && !element.matches(':disabled')) {
-    element.focus({ preventScroll: true })
-  }
-}
+function focusTrigger() { focusPortalTrigger(trigger.value) }
 
 // Cached and unmounted owners must not restore focus from an exiting portal.
 function onCloseAutoFocus(event: Event) {
@@ -48,19 +40,6 @@ function onEscape(event: KeyboardEvent) {
   open.value = false
   focusTrigger()
 }
-function onDismissEscape(event: KeyboardEvent | CustomEvent<{ originalEvent?: KeyboardEvent }>) {
-  const customDetail = 'detail' in event && typeof event.detail === 'object' && event.detail !== null
-    ? (event.detail as { originalEvent?: KeyboardEvent })
-    : null
-  const orig = customDetail?.originalEvent ?? (event instanceof KeyboardEvent ? event : null)
-  if (orig?.isComposing || orig?.keyCode === 229) {
-    event.preventDefault()
-    orig?.preventDefault?.()
-    return
-  }
-  event.stopPropagation?.()
-  orig?.stopPropagation?.()
-}
 </script>
 
 <template>
@@ -69,7 +48,7 @@ function onDismissEscape(event: KeyboardEvent | CustomEvent<{ originalEvent?: Ke
     <PopoverPortal v-if="!instant || open" :to="portalTarget" force-mount>
       <component :is="instant ? Transition : FluidTransition" v-bind="instant ? { css:false } : { small:true, panel:'.studio-popover' }">
         <PopoverContent v-if="open" force-mount :align="align" :side="side" :prioritize-position="prioritizePosition" :side-offset="10" :collision-padding="16" :collision-boundary="collisionBoundary"
-          as-child @escape-key-down="onDismissEscape" @open-auto-focus="emit('openAutoFocus', $event)" @close-auto-focus="onCloseAutoFocus">
+          as-child @escape-key-down="handleDismissEscape" @open-auto-focus="emit('openAutoFocus', $event)" @close-auto-focus="onCloseAutoFocus">
           <div ref="content" data-fluid-glass :aria-label="label" :aria-labelledby="undefined" class="studio-popover" :class="contentClass" @keydown.esc.capture="onEscape"><slot /></div>
         </PopoverContent>
       </component>

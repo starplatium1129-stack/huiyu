@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onActivated, onBeforeUnmount, onDeactivated, ref, shallowRef, watch } from 'vue'
 import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
-import { useModalPortalHost } from '@/composables/useModalPortalHost'
+import { focusPortalTrigger, handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 
 withDefaults(defineProps<{
@@ -25,14 +25,7 @@ function deactivate() { viewActive = false; open.value = false }
 onDeactivated(deactivate)
 onBeforeUnmount(deactivate)
 
-function focusTrigger() {
-  const raw = trigger.value
-  const element = (raw && typeof raw === 'object' && '$el' in raw && (raw as { $el?: unknown }).$el instanceof HTMLElement)
-    ? (raw as { $el: HTMLElement }).$el
-    : (raw instanceof HTMLElement ? raw : null)
-  if (element?.isConnected && element.getClientRects().length && !element.closest('[inert], [hidden]') && !element.matches(':disabled'))
-    element.focus({ preventScroll: true })
-}
+function focusTrigger() { focusPortalTrigger(trigger.value, true) }
 function run(action: () => void) {
   if (!viewActive || !open.value) return
   actionSelected = true
@@ -54,19 +47,6 @@ function onEscape(event: KeyboardEvent) {
   event.stopPropagation()
   open.value = false
   focusTrigger()
-}
-function onDismissEscape(event: KeyboardEvent | CustomEvent<{ originalEvent?: KeyboardEvent }>) {
-  const customDetail = 'detail' in event && typeof event.detail === 'object' && event.detail !== null
-    ? (event.detail as { originalEvent?: KeyboardEvent })
-    : null
-  const orig = customDetail?.originalEvent ?? (event instanceof KeyboardEvent ? event : null)
-  if (orig?.isComposing || orig?.keyCode === 229) {
-    event.preventDefault()
-    orig?.preventDefault?.()
-    return
-  }
-  event.stopPropagation?.()
-  orig?.stopPropagation?.()
 }
 </script>
 
@@ -97,7 +77,7 @@ function onDismissEscape(event: KeyboardEvent | CustomEvent<{ originalEvent?: Ke
         @interact-outside="onInteractOutside"
         @keydown.capture="pointerOpened = false"
         @keydown.esc.capture="onEscape"
-        @escape-key-down="onDismissEscape"
+        @escape-key-down="handleDismissEscape"
       >
         <slot :run="run" />
       </DropdownMenuContent>

@@ -28,20 +28,7 @@ const panelOpen = computed({
   },
 })
 
-const BACKUP_REMIND_DAYS = 7
-const backupStale = computed(() => {
-  const last = backup.lastBackupAt.value
-  if (!last) return true
-  return Date.now() - last > BACKUP_REMIND_DAYS * 24 * 60 * 60 * 1000
-})
-const backupDays = computed(() => {
-  const last = backup.lastBackupAt.value
-  if (!last) return 0
-  return Math.max(0, Math.floor((Date.now() - last) / (24 * 60 * 60 * 1000)))
-})
-const backupReminder = computed(() => backup.lastBackupAt.value
-  ? `距上次备份 ${backupDays.value} 天，建议导出备份`
-  : '尚未备份，建议导出备份')
+const { backupStale, backupReminder } = backup
 
 const activeProgressText = computed(() => {
   if (backup.portable.progress.value) return backup.portable.progress.value

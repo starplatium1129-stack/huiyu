@@ -13,7 +13,6 @@
   .pb .char-source { width:fit-content; max-width:100%; margin-bottom:var(--s-3); }
   .pb .char-source-btn { min-width:0; text-align:center; }
   .pb .char-source-label { @apply tw:whitespace-nowrap; }
-  .pb .char-source-note::before { content:' · '; }
   .pb .char-source-btn > span { @apply tw:min-w-0; }
   .pb .char-source-icon {
     @apply tw:w-[16px] tw:h-[16px] tw:shrink-0;
@@ -28,8 +27,6 @@
     .pb .char-source { @apply tw:w-full; }
     .pb .char-source-btn { flex: 1 1 0; padding-inline: var(--s-2); }
     .pb .char-source-icon { @apply tw:hidden; }
-    .pb .char-source-note { @apply tw:block tw:whitespace-nowrap tw:text-label-sm; }
-    .pb .char-source-note::before { content:none; }
   }
 
 /* 肖像下方留出独立的名字页签，双人选项在同一行保留两位角色。 */

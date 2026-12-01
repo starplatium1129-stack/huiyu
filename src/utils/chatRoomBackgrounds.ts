@@ -53,10 +53,6 @@ export function saveChatRoomBackgrounds(store: ChatRoomBackgroundStore): boolean
   }
 }
 
-export function getChatRoomBackground(characterId: string): ChatRoomBackgroundEntry | null {
-  return loadChatRoomBackgrounds()[characterId] || null
-}
-
 export function setChatRoomBackground(characterId: string, image: CompanionChatImage, opacity?: number): ChatRoomBackgroundEntry {
   const store = loadChatRoomBackgrounds()
   const entry: ChatRoomBackgroundEntry = {

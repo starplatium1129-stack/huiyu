@@ -1,15 +1,14 @@
 use super::super::*;
 use super::{
-    MuseVideo, PART_BYTES,
-    media::{open_verified_video, serve_video_output},
-    response, video_service,
+    MuseVideo, PART_BYTES, attach_verified_output, cancel_muse_request, response,
+    serve_muse_result, take_request_key, video_service,
 };
 use crate::AppState;
 use axum::{
     Extension, Json,
     extract::{ConnectInfo, Path, Query, State},
     http::{HeaderMap, Method, StatusCode},
-    response::{IntoResponse, Response},
+    response::Response,
 };
 use serde::Deserialize;
 use std::{collections::HashMap, net::SocketAddr};
@@ -36,15 +35,8 @@ async fn enrich_batch(
     if batch["concatAvailable"] == true {
         batch["concatUrl"] = json!(format!("/api/muse/video/batches/{id}/result"));
         batch["partBytes"] = json!(PART_BYTES);
-        if let Ok(Output::File { path, mime, bytes }) = service.batch_result(&id, owner).await {
-            batch["concatBytes"] = json!(bytes);
-            batch["concatMime"] = json!(mime);
-            if let Ok((_, sha256)) =
-                open_verified_video(muse, &service.config, path, bytes, cancel).await
-            {
-                batch["concatSha256"] = json!(sha256);
-            }
-        }
+        let output = service.batch_result(&id, owner).await;
+        attach_verified_output(muse, service, batch, "concat", output, cancel).await;
     }
 }
 
@@ -63,14 +55,7 @@ pub(super) async fn create_batch(
         async {
             state.host.check_running()?;
             let service = video_service(&state)?;
-            let key = body
-                .get("requestKey")
-                .and_then(Value::as_str)
-                .ok_or_else(|| ApiError::invalid("分镜批次请求必须携带请求编号 requestKey"))?
-                .to_owned();
-            if let Some(object) = body.as_object_mut() {
-                object.remove("requestKey");
-            }
+            let key = take_request_key(&mut body, "分镜批次请求必须携带请求编号 requestKey")?;
             let owner = generation::request_owner(&headers, peer, &query);
             let mut value = service
                 .accept_request(requests::RequestInput::Batch(body), key, owner.clone(), false)
@@ -250,16 +235,7 @@ pub(super) async fn cancel_batch_request(
     Query(query): Query<HashMap<String, String>>,
     headers: HeaderMap,
 ) -> Response {
-    response(
-        async {
-            state.host.check_running()?;
-            let service = video_service(&state)?;
-            let owner = generation::request_owner(&headers, peer, &query);
-            service.cancel_request(&key, &owner, requests::BATCH).await
-        }
-        .await,
-        StatusCode::ACCEPTED,
-    )
+    cancel_muse_request(state, peer, query, headers, key, requests::BATCH).await
 }
 
 pub(super) async fn batch_result(
@@ -271,16 +247,5 @@ pub(super) async fn batch_result(
     headers: HeaderMap,
     method: Method,
 ) -> Response {
-    match async {
-        state.host.check_running()?;
-        let service = video_service(&state)?;
-        let owner = generation::request_owner(&headers, peer, &query);
-        let output = service.batch_result(&id, &owner).await?;
-        serve_video_output(&state, &muse, service, output, &query, &headers, &method).await
-    }
-    .await
-    {
-        Ok(response) => response,
-        Err(err) => err.into_response(),
-    }
+    serve_muse_result(state, muse, peer, query, headers, method, id, true).await
 }

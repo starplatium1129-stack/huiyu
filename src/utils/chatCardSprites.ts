@@ -141,13 +141,6 @@ export function removeCardSpriteSlot(cardId: string, emotion: CardSpriteEmotion)
   return next
 }
 
-export function clearCardSprites(cardId: string): void {
-  const store = loadCardSpritesStore()
-  if (!store[cardId]) return
-  delete store[cardId]
-  saveCardSpritesStore(store)
-}
-
 export function cardEmotionLabel(emotion: string): string {
   return CARD_SPRITE_EMOTIONS.find(item => item.id === emotion)?.label || ''
 }

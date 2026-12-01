@@ -323,4 +323,19 @@ impl Requests {
         }
         Ok(())
     }
+    pub async fn run_owned<T, Fut>(
+        tasks: &TaskTracker,
+        work: Fut,
+        lost: impl FnOnce() -> ApiError,
+    ) -> Result<T>
+    where
+        T: Send + 'static,
+        Fut: Future<Output = Result<T>> + Send + 'static,
+    {
+        let (reply, result) = tokio::sync::oneshot::channel();
+        tasks.spawn(async move {
+            let _ = reply.send(work.await);
+        });
+        result.await.map_err(|_| lost())?
+    }
 }

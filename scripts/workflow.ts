@@ -33,9 +33,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 import { NATIVE_WORKFLOWS } from './lib/workflow-native';
 
-const { LEGACY_WORKFLOWS } = require('./lib/workflow-legacy') as typeof import('./lib/workflow-legacy');
 const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
-  ...LEGACY_WORKFLOWS,
   'content:autofix': { desc: '蓝图/场景快速自动纠错：本地来源词库、确定规则、按需单次模型；合批写回，外站与出图不阻断',
     cmd: ['node', 'scripts/maintenance/repair-scene-prompts.js'],
     opts: '[--changed | --ids <ID,...> | --character <ID> | --all] [--kind blueprint|scene] [--runtime-root runtime] [--output runtime/scene-repair/automatic] [--model <Anima模型>] [--reviewer <模型>] [--concurrency 1-8] [--limit <数量>] [--apply] [--dry-run] [--no-model] [--online-tags] [--render] [--gateway <URL>]', docs: 'docs/workflow.md',
@@ -129,15 +127,6 @@ const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
   'resource:installed': { desc: '核对专用资源库已安装字节及待恢复状态', cmd: ['node', 'scripts/maintenance/manage-resource-install.js', 'status'], required: ['--config'],
     opts: '--config <可信本地JSON>', docs: 'docs/workflow.md',
     run: { nature: ['guard', 'writes-product', 'delete'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'scripts/lib/resource-install.js:1', unknown: ['状态核验会获取并释放专用锁，不是零写入审计；不证明图片质量'] } },
-  'showcase:review-sheets': { desc: '从候选审核目录生成逐图查看用联系表', cmd: ['python', 'scripts/maintenance/build-scene-manual-audit-sheets.py'], required: ['--audit'], docs: 'docs/workflow.md',
-    run: { nature: ['writes-product'], machine: ['python-pillow'], switches: {}, resume: 'idempotent', evidence: 'scripts/maintenance/build-scene-manual-audit-sheets.py:134-162', unknown: ['联系表未绑定原图字节'], notes: ['输出写在 --audit 目录下，通常在仓库外'] } },
-  'showcase:manual-review': { desc: '汇总明确人工决定；缺少决定的图片保持 pending', cmd: ['node', 'scripts/maintenance/build-scene-manual-review.js'], required: ['--manifest', '--decisions'], docs: 'docs/workflow.md',
-    run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'scripts/maintenance/build-scene-manual-review.js:41-66', unknown: ['审核决定未绑定图片字节'] } },
-  'showcase:scene-publish': { desc: '旧独立场景发布器：校验逐图审核后预览；--apply 写新版本', cmd: ['node', 'scripts/maintenance/publish-scene-showcase-anima11.js'], required: ['--from', '--source', '--target'], docs: 'docs/workflow.md',
-    run: { nature: ['preview'], machine: ['node', 'python-pillow'], switches: { '--apply': ['writes-release'], '--force': ['delete', 'writes-release'] }, resume: 'idempotent', evidence: 'scripts/maintenance/publish-scene-showcase-anima11.js:506-509,511-555', unknown: ['审核与发布未绑定图片字节，暂缓发布'] } },
-  'showcase:rating-refresh': { desc: '仅刷新发布清单分级，默认预览；--apply 写新版本', cmd: ['node', 'scripts/maintenance/publish-rating-refresh.js'], required: ['--source', '--target'], docs: 'docs/workflow.md',
-    opts: '--source <旧版本> --target <新版本> [--decisions <逐图分级JSON>] [--apply]',
-    run: { nature: ['preview'], machine: ['node'], switches: { '--apply': ['writes-release'], '--force': ['delete', 'writes-release'] }, resume: 'idempotent', evidence: 'scripts/maintenance/publish-rating-refresh.js:193-213', unknown: [] } },
   'reference:repair-urls': { desc: '参考 URL 迁移修复并备份；先传 --dry-run 核对清单', cmd: ['node', 'scripts/maintenance/repair-character-reference-urls.js'], docs: 'docs/workflow.md',
     run: { nature: ['writes-source'], machine: ['node'], switches: { '--dry-run': ['preview'] }, resume: 'idempotent', evidence: 'scripts/maintenance/repair-character-reference-urls.js:80,139-142,191-192', unknown: [] } },
   'models:download-h3': { desc: '下载 H3 工作流权重或可选的 pi-H3 DWD 两步适配器，逐项校验字节数和 SHA-256', cmd: ['node', 'scripts/maintenance/download-minimax-h3.js'], required: ['--models-root'], docs: 'docs/guides/setup-and-models.md',
@@ -231,13 +220,6 @@ const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
     docs: 'docs/maintenance.md',
     run: { nature: ['read-only', 'guard'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/validate-content-contracts.js:15', unknown: [] },
   },
-  'content:sync': {
-    desc: '旧分片专用：校验人物/服装/场景，修正清单计数并构建聚合（已迁移项目拒绝；默认只读预览）',
-    cmd: ['node', 'scripts/maintenance/sync-content.js'],
-    docs: 'docs/guides/characters/character-onboarding-workflow.md',
-    opts: '[--apply] [--root=目录]；不登记或补齐角色参考图',
-    run: { nature: ['read-only', 'guard'], machine: ['node'], switches: { '--apply': ['writes-source', 'writes-product'] }, resume: 'idempotent', evidence: 'scripts/maintenance/sync-content.ts', unknown: [], notes: ['有 catalog 快照或迁移身份时，预览和 apply 均拒绝；当前内容维护使用 content:catalog', '不调用模型、不安装、不发布；不读取或写入参考库'] },
-  },
   'reference:build': {
     desc: '从每人物参考分片构建兼容 standards/view 聚合',
     cmd: ['node', 'scripts/maintenance/build-references.js'],
@@ -261,19 +243,6 @@ const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
     needs: '实际生成需 Anima gateway，默认 http://127.0.0.1:3000；预览无需网关',
     run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'], '--retry-unknown': ['external-model', 'writes-product'] }, resume: 'checkpoint', evidence: 'scripts/maintenance/render-all-outfits-references.js:1; scripts/lib/generation-candidates.js:1', unknown: ['真实模型及画面审核未执行'], notes: ['只生成隔离候选，review 保持 pending；已知 job 恢复，未知提交需显式 retry-unknown；不回填活跃库'] },
   },
-  'reference:audit': {
-    desc: '纯视觉审核 4并发 (Gemini)',
-    cmd: ['node', 'scripts/maintenance/pure-vision-audit.js'],
-    docs: 'docs/workflow.md#参考库',
-    opts: '[--force] [--keys char/outfit/pers,...] 强制重审指定项',
-    run: { nature: ['external-model', 'writes-product'], machine: ['vision-api', 'node'], switches: { '--force': ['external-model', 'writes-product'] }, resume: 'checkpoint', evidence: 'scripts/maintenance/pure-vision-audit.js:47-48', unknown: [], notes: ['视觉后端=本地 CLIProxyAPI 127.0.0.1:8317/v1（gemini-3.7-flash-high，回退 8000）'] },
-  },
-  'reference:repair': {
-    desc: '定向修复未通过项（每项3次重渲染+重审）',
-    cmd: ['node', 'scripts/maintenance/fine-tuned-repair.js'],
-    docs: 'docs/workflow.md#参考库',
-    run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: {}, resume: 'checkpoint', evidence: 'scripts/maintenance/fine-tuned-repair.js:35,41,184', unknown: [] },
-  },
   'reference:design': {
     desc: '三视图设计图批量渲染（增量默认跑 pending，--all 重跑）',
     cmd: ['node', 'scripts/maintenance/render-design-sheets.js'],
@@ -283,14 +252,6 @@ const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
     run: { nature: ['external-model', 'writes-product', 'writes-source'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'], '--limit': ['external-model'] }, resume: 'checkpoint', evidence: 'scripts/maintenance/render-design-sheets.ts', unknown: [], notes: ['出图后回填 view.json url（writes-source）；接收未知不重发，任务编号保存在运行目录'] },
   },
   ...(require('./lib/workflows-reference-candidates') as typeof import('./lib/workflows-reference-candidates')).referenceCandidateWorkflows,
-  'showcase:generate': {
-    desc: 'Anima 热门角色 × 蓝图候选出图',
-    cmd: ['node', 'scripts/maintenance/generate-popular-showcase-anima11.js'],
-    docs: 'docs/workflow.md#样张',
-    required: ['--output'],
-    opts: '--output <候选目录> --gateway http://127.0.0.1:3000 --keys popular:角色:蓝图 --model anima-miaomiao-v1.6 --concurrency 3',
-    run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: {}, resume: 'checkpoint', evidence: 'scripts/lib/legacy-showcase-generation.js:1; scripts/lib/generation-gateway.js:1', unknown: ['真实模型及画面审核未执行'], notes: ['隔离候选目录；已知任务续查，未知提交先核对后另用 attempt'] },
-  },
   'showcase:batch-miaomiao': {
     desc: 'MiaoMiao v1.6 场景待审核候选生成（832x1216/1216x832，默认并发3）',
     cmd: ['node', 'scripts/maintenance/generate-all-scenes-showcase-miaomiao.js'],
@@ -298,14 +259,6 @@ const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
     required: ['--output'],
     opts: '--output <候选目录> [--force] [--character <id>] [--limit <n>] [--root <数据根>] [--gateway <url>] [--concurrency <n>] [--dry-run] [--retry-unknown]',
     run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--force': ['external-model', 'writes-product'], '--dry-run': ['preview'], '--retry-unknown': ['external-model', 'writes-product'] }, resume: 'checkpoint', evidence: 'scripts/maintenance/generate-all-scenes-showcase-miaomiao.js:1; scripts/lib/generation-candidates.js:1', unknown: ['真实模型及画面审核未执行'], notes: ['默认网关3000；隔离候选保持 pending，不自动发布；已知 job 可恢复'] },
-  },
-  'showcase:scene-candidates': {
-    desc: '独立场景 MiaoMiao v1.6 候选生成（仅指定 ID，不发布）',
-    cmd: ['node', 'scripts/maintenance/generate-scene-showcase-anima11.js', '--model', 'anima-miaomiao-v1.6'],
-    docs: 'docs/workflow.md#样张',
-    required: ['--output', '--ids'],
-    opts: '--output <候选目录> --ids sc001,sc002 [--concurrency 1] [--dry-run]',
-    run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'] }, resume: 'checkpoint', evidence: 'scripts/lib/legacy-showcase-generation.js:1; scripts/lib/generation-gateway.js:1', unknown: ['真实模型及画面审核未执行'] },
   },
   'scenes:pin-capture': {
     desc: '采纳已审查的单条定稿场景基线，保留其他保护条目',
@@ -324,41 +277,6 @@ const WORKFLOWS: import('./lib/workflow-types').RegisteredWorkflows = {
     required: ['--output'],
     opts: '--output <候选目录> [--manifest <源manifest>] [--only <角色id列表>] [--keys popular:角色:蓝图,...] [--concurrency <n>] [--gateway <url>] [--root <数据根>] [--redo-mine] [--dry-run] [--retry-unknown]',
     run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'], '--retry-unknown': ['external-model', 'writes-product'] }, resume: 'checkpoint', evidence: 'scripts/maintenance/render-showcase-gaps.js:1; scripts/lib/generation-candidates.js:1', unknown: ['真实模型及画面审核未执行'], notes: ['预览零写入，显式隔离候选目录；review 保持 pending，不回填活跃 manifest'] },
-  },
-  'showcase:audit': {
-    required: ['--manifest', '--out'],
-    desc: '批量审核 popular showcase (Gemini 4并发，rella)',
-    cmd: ['node', 'scripts/maintenance/audit-showcase-rella.js'],
-    docs: 'scripts/maintenance/audit-showcase-rella.js:1',
-    run: { nature: ['external-model', 'writes-product'], machine: ['vision-api', 'node'], switches: {}, resume: 'checkpoint', evidence: 'scripts/maintenance/audit-showcase-rella.js:44-48', unknown: ['审核结论未绑定图片字节'] },
-  },
-  'showcase:audit:scene': {
-    required: ['--manifest'],
-    desc: '批量审核 scene showcase (Gemini 4并发，scene 版)',
-    cmd: ['node', 'scripts/maintenance/audit-scene-showcase-run.js'],
-    docs: 'scripts/maintenance/audit-scene-showcase-run.js:1',
-    run: { nature: ['external-model', 'writes-product'], machine: ['vision-api', 'node'], switches: {}, resume: 'checkpoint', evidence: 'scripts/maintenance/audit-scene-showcase-run.js:93-113', unknown: ['审核结论未绑定图片字节'] },
-  },
-  'showcase:publish': {
-    required: ['--from', '--source', '--target'],
-    desc: '预览审核通过的样张发布（--apply 写入版本目录）',
-    cmd: ['node', 'scripts/maintenance/publish-popular-showcase.js'],
-    docs: 'docs/workflow.md#样张',
-    run: { nature: ['preview'], machine: ['node', 'python-pillow'], switches: { '--apply': ['writes-release', 'writes-source'], '--force': ['delete', 'writes-release'] }, resume: 'idempotent', evidence: 'scripts/maintenance/publish-popular-showcase.js:9-12,24-27', unknown: ['审核与发布未绑定图片字节，暂缓发布'], notes: ['--apply 除新版本目录外还写仓库内 assets/characters/popular-<id>.png 立绘'] },
-  },
-  'showcase:batch': {
-    desc: '统一批量调度（替代 8 个 run-batch-* 脚本）',
-    cmd: ['node', 'scripts/maintenance/run-batch.js'],
-    docs: 'scripts/maintenance/run-batch.js:1',
-    opts: '--source popular|scenes --batch-size 10 --concurrency 3',
-    run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'], '--help': ['read-only'] }, resume: 'checkpoint', evidence: 'scripts/maintenance/run-batch.js:35-54,165-166', unknown: ['实际副作用取决于被调度的 generate 脚本'] },
-  },
-  'showcase:full': {
-    desc: '样张链路：generate -> audit -> 发布预览（--output / --source / --target 必填）',
-    cmd: null,
-    docs: 'docs/workflow.md#样张',
-    steps: ['showcase:generate', 'showcase:audit', 'showcase:publish'],
-    run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'vision-api', 'node', 'python-pillow'], switches: {}, resume: 'checkpoint', evidence: 'scripts/workflow.js:200-205; scripts/lib/workflow-runner.js:37-53', unknown: ['审核与发布未绑定图片字节，暂缓发布'], notes: ['复合：生成与审核实际执行，发布步仅预览（--apply 被 plan() 参数白名单拒绝）'] },
   },
   'build:web': {
     desc: '前端构建 + 预算 + 预压',

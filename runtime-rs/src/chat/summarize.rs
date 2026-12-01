@@ -126,29 +126,12 @@ pub(super) async fn summarize(
                 "content": user_prompt
             }),
         ];
-        let input = validation::Input {
-            model: payload["model"].as_str().unwrap_or("").to_owned(),
-            session_id: uuid::Uuid::new_v4().to_string(),
-            api,
-            tool_result_origin: None,
-            tools: false,
-            channel_tools: false,
-            channel_voice: false,
-            japanese_voice: false,
-            card_tools: false,
-            web_search: false,
-            reasoning: "off".into(),
-            sampling: validation::SamplingOptions {
-                temperature: Some(0.3),
-                top_p: None,
-                max_tokens: Some(1000),
-                frequency_penalty: None,
-                presence_penalty: None,
-            },
-            disable_bubble_split: true,
-            matched_lore: Vec::new(),
-            messages,
-        };
+        let mut input =
+            validation::Input::plain(payload["model"].as_str().unwrap_or("").to_owned(), messages);
+        input.api = api;
+        input.sampling.temperature = Some(0.3);
+        input.sampling.max_tokens = Some(1000);
+        input.disable_bubble_split = true;
         let settings = chat.settings(&app).await;
         let managed_auth = app.control.as_ref().map(|control| control.llama_auth());
         let prepared = if chatgpt_provider {

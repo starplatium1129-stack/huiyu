@@ -258,3 +258,82 @@ async fn preview_prompt(
     })();
     response(result, StatusCode::OK)
 }
+
+fn take_request_key(body: &mut Value, missing_message: &str) -> Result<String> {
+    let key = body
+        .get("requestKey")
+        .and_then(Value::as_str)
+        .ok_or_else(|| ApiError::invalid(missing_message))?
+        .to_owned();
+    if let Some(object) = body.as_object_mut() {
+        object.remove("requestKey");
+    }
+    Ok(key)
+}
+
+async fn attach_verified_output(
+    muse: &MuseVideo,
+    service: &Service,
+    target: &mut Value,
+    prefix: &str,
+    output: Result<Output>,
+    cancel: &CancellationToken,
+) {
+    if let Ok(Output::File { path, mime, bytes }) = output {
+        target[format!("{prefix}Bytes")] = json!(bytes);
+        target[format!("{prefix}Mime")] = json!(mime);
+        if let Ok((_, sha256)) =
+            media::open_verified_video(muse, &service.config, path, bytes, cancel).await
+        {
+            target[format!("{prefix}Sha256")] = json!(sha256);
+        }
+    }
+}
+
+async fn cancel_muse_request(
+    state: AppState,
+    peer: std::net::SocketAddr,
+    query: HashMap<String, String>,
+    headers: axum::http::HeaderMap,
+    key: String,
+    kind: &str,
+) -> Response {
+    response(
+        async {
+            state.host.check_running()?;
+            let service = video_service(&state)?;
+            let owner = generation::request_owner(&headers, peer, &query);
+            service.cancel_request(&key, &owner, kind).await
+        }
+        .await,
+        StatusCode::ACCEPTED,
+    )
+}
+
+async fn serve_muse_result(
+    state: AppState,
+    muse: Arc<MuseVideo>,
+    peer: std::net::SocketAddr,
+    query: HashMap<String, String>,
+    headers: axum::http::HeaderMap,
+    method: axum::http::Method,
+    id: String,
+    batch: bool,
+) -> Response {
+    match async {
+        state.host.check_running()?;
+        let service = video_service(&state)?;
+        let owner = generation::request_owner(&headers, peer, &query);
+        let output = if batch {
+            service.batch_result(&id, &owner).await?
+        } else {
+            service.result(&id, &owner).await?
+        };
+        media::serve_video_output(&state, &muse, service, output, &query, &headers, &method).await
+    }
+    .await
+    {
+        Ok(response) => response,
+        Err(err) => err.into_response(),
+    }
+}

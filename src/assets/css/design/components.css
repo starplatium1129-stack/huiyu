@@ -42,41 +42,23 @@
   background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
 }
 .card-create:hover { @apply tw:border-strong; }
-.card-direct {
-  @apply tw:relative tw:overflow-hidden;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--character-accent, var(--accent)) 7%, transparent), transparent 48%), var(--bg-surface);
-  border: 1px solid var(--border-soft);
-  @apply tw:rounded-lg tw:p-s-5;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--motion-hover) var(--ease-out);
-}
-/* 画册精致角标：保留主入口卡片的辨识度与画框感 */
-:where(:root:not([data-theme-style="terraria"])) .card-direct::after {
-  content: "";
-  @apply tw:absolute tw:top-[10px] tw:right-[10px] tw:w-[14px] tw:h-[14px] tw:pointer-events-none;
-  border-top: 1.5px solid color-mix(in srgb, var(--character-accent, var(--accent)) 72%, var(--editorial-gold));
-  border-right: 1.5px solid color-mix(in srgb, var(--character-accent, var(--accent)) 72%, var(--editorial-gold));
-  border-top-right-radius: var(--r-xs);
-  opacity: 0.82;
-}
 @media (forced-colors: active) {
-  .card-create::before, .card-direct::after { display: none; }
+  .card-create::before { display: none; }
 }
 /* Keep the shadow static while the focus edge fades in. */
-.card-create::after, .card-direct::before {
+.card-create::after {
   content: ''; @apply tw:absolute tw:inset-0 tw:pointer-events-none;
   border-radius: inherit; z-index: var(--z-raised);
   box-shadow: var(--focus-shadow);
   opacity: 0; transition: opacity var(--motion-hover);
 }
 @media (hover:hover) and (pointer:fine) {
-  .card-create:hover::after,.card-direct:hover::before { opacity:1; }
+  .card-create:hover::after { opacity:1; }
 }
-.card-create:focus-visible::after,.card-direct:focus-visible::before { opacity:1; transition:none; }
+.card-create:focus-visible::after { opacity:1; transition:none; }
 
 /* shadow 阶梯修饰 — 与三级叠加使用 */
 .card-level-2 { box-shadow: var(--shadow-md); }
-.card-level-3 { box-shadow: var(--shadow-lg); }
 
 /* ---- Button (DESIGN.md §Buttons:同组按钮共享高度/圆角/图标风格/基线) ----
    primary 继续或生成 | ghost 调整或查看 | danger 破坏性或中断
@@ -238,12 +220,11 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
 
 @media (hover: hover) and (pointer: fine) {
   .card-create:hover { transform: translateY(-2px); }
-  .card-direct:hover { transform: translateY(-2px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) :is(.card-create, .card-direct):hover { transform: none; }
+  :root:not([data-motion='full']) .card-create:hover { transform: none; }
 }
-:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) :is(.card-create, .card-direct):hover { transform: none; }
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .card-create:hover { transform: none; }
 
 /* ---- Form controls ---- */
 .field { @apply tw:grid tw:gap-s-1; }

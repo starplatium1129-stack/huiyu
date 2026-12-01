@@ -11,7 +11,6 @@ export const canvases = {
 } as const
 export const keyframeModelId = 'minimax-h3-image-q4'
 export const candidateKinds = ['outfit', 'expression', 'pose', 'keyframe'] as const
-export type CandidateKind = typeof candidateKinds[number]
 const outputKinds = [...candidateKinds, 'character'] as const
 export const guideModes = ['outfit', 'difference', 'scene', 'neutral'] as const
 export type GuideMode = typeof guideModes[number]

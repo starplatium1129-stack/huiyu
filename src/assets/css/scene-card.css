@@ -21,12 +21,12 @@
   box-shadow: var(--shadow-sm);
 }
 /* Skip layout and paint for off-screen grid cards while keeping above-the-fold cards immediate. */
-.sc:not(.sc-strip):nth-child(n+9) {
+.sc:nth-child(n+9) {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 340px;
 }
 @supports not (content-visibility: auto) {
-  .sc:not(.sc-strip):nth-child(n+9) { contain: layout style paint; }
+  .sc:nth-child(n+9) { contain: layout style paint; }
 }
 /* Keep card metadata and secondary actions outside the native preview button. */
 .sc-pick { position:absolute; inset:0; z-index:var(--z-float); width:100%; height:100%; padding:0; border:0; border-radius:inherit; background:transparent; cursor:pointer; --control-press-transform:none; }
@@ -93,11 +93,6 @@
 .sc[data-rating="R18"]:hover .sc-sensitive-cue,
 .sc[data-rating="R18"]:focus-within .sc-sensitive-cue { opacity:0; }
 @media (hover:none), (pointer:coarse), (pointer:none) { .sc-sensitive-cue { transition:none; } }
-.sc-cat {
-  @apply tw:relative; z-index: var(--z-raised);
-  @apply tw:ml-auto tw:text-mono-sm tw:font-bold; letter-spacing: 0.05em;
-  background: var(--art-scrim); color: var(--on-art-primary); padding: 2px var(--s-2); @apply tw:rounded-md;
-}
 .sc-id {
   @apply tw:absolute; z-index: var(--z-raised); @apply tw:left-s-2 tw:bottom-s-2;
   font: 700 var(--fs-mono-xs) var(--font-mono); letter-spacing: 0.12em;
@@ -122,10 +117,6 @@
 .sc-tag:not(:last-child)::after { content: ' ·'; color: var(--text-muted); padding-left: var(--s-1); }
 .sc-meta { @apply tw:flex tw:items-center tw:justify-between tw:gap-s-1 tw:text-label-xs tw:text-muted; font-variant-numeric: tabular-nums; }
 .sc-meta-r { @apply tw:whitespace-nowrap tw:overflow-hidden tw:text-ellipsis tw:text-right; }
-
-/* ---- strip 修饰（首页精选胶片） ---- */
-.sc-strip { @apply tw:w-[240px]; flex: 0 0 240px; scroll-snap-align: start; }
-.sc-strip .sc-rating, .sc-strip .sc-meta, .sc-strip .sc-tags { @apply tw:hidden; }
 
 /* An unavailable preview is explicit; keep frame dimensions stable while it loads. */
 .sc-preview-unavailable { @apply tw:absolute; inset: 0; @apply tw:grid; place-items: center; @apply tw:p-s-4 tw:text-muted tw:text-label-sm; background: var(--bg-deep); }
