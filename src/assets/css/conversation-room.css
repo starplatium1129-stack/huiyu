@@ -125,7 +125,7 @@
 .room-affection-pill { display:inline-flex; align-items:center; gap:4px; max-width:100%; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-base); color:var(--text-secondary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-sans); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .room-affection-pill:hover { color:var(--text-primary); background:var(--bg-hover); border-color:var(--border-strong); }
 .room-affection-pill:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
-.room-affection-pill .archive-icon { width:12px; height:12px; color:var(--accent); flex:none; }
+.room-affection-pill .archive-icon { width:12px; height:12px; color:var(--accent); flex:none; --icon-stroke:var(--icon-stroke-xs); }
 .room-scene-loc { color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; }
 .room-chat-caption i { inline-size:6px; block-size:6px; border-radius:var(--r-pill); background:var(--success); }
 .room-chat-avatar { flex:none; width:36px; height:36px; object-fit:cover; border-radius:50%; }

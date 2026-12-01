@@ -283,7 +283,7 @@ function exportTxt() {
 .palette-swatch:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 .palette-color { display:block; height:56px; background:var(--swatch); transform-origin:bottom; transition:transform var(--palette-duration) var(--spring-soft); }
 .palette-code { display:flex; align-items:center; justify-content:center; gap:var(--s-1); padding:var(--s-2) var(--s-1); color:var(--text-primary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-mono); }
-.palette-code .archive-icon { flex:none; width:12px; height:12px; color:var(--text-secondary); }
+.palette-code .archive-icon { flex:none; width:12px; height:12px; color:var(--text-secondary); --icon-stroke:var(--icon-stroke-xs); }
 .mapping-grid { @apply tw:grid; grid-template-columns:repeat(2,minmax(0,1fr)); @apply tw:gap-s-3; }
 .mapping-item { background:var(--bg-elevated); border:1px solid var(--border-soft); @apply tw:rounded-md tw:p-s-3; }
 .mapping-label { @apply tw:text-label-sm tw:text-muted tw:uppercase; letter-spacing:.05em; @apply tw:mb-s-1; }

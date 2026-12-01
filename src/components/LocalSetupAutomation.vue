@@ -347,7 +347,7 @@ function packageName(model: LocalSetupModel) { return model.id === 'qwen-encoder
 .setup-pipeline li[data-done="true"] { color:var(--success-text); }
 .setup-finished { display:grid; justify-items:center; gap:var(--s-4); padding:var(--s-5); text-align:center; background:var(--bg-deep); border-radius:var(--r-lg); }
 .setup-finished-mark { display:grid; place-items:center; width:64px; height:64px; border:1px solid var(--success-text); border-radius:var(--r-pill); color:var(--success-text); }
-.setup-finished-mark .archive-icon { width:32px; height:32px; }
+.setup-finished-mark .archive-icon { width:32px; height:32px; --icon-stroke:var(--icon-stroke-lg); }
 .setup-finished-items { display:grid; gap:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label); }
 .setup-finished-items span { display:flex; align-items:center; justify-content:center; gap:var(--s-2); }
 .setup-finished small { color:var(--text-secondary); }

@@ -75,7 +75,7 @@
 .artist-card-placeholder .archive-icon { width: 22px; height: 22px; }
 
 .artist-badge { position: absolute; inset-block-start: var(--s-2); inset-inline-start: var(--s-2); display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: var(--r-sm); background: var(--art-scrim); color: var(--on-art-primary); font-size: var(--fs-label-xs); line-height: 1.2; pointer-events: none; }
-.artist-badge .archive-icon { width: 11px; height: 11px; }
+.artist-badge .archive-icon { width: 11px; height: 11px; --icon-stroke: var(--icon-stroke-xs); }
 .artist-badge--signature { background: var(--accent); color: var(--text-inverse); font-weight: 600; }
 .artist-style-grid--compact .artist-badge { display: none; }
 

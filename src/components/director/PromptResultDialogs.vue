@@ -87,7 +87,7 @@ onBeforeUnmount(() => { attached = false; panelRequest++ })
 .header-title h2 > .archive-icon { width:20px; height:20px; flex:none; }
 .modal-header > .btn { flex-shrink:0; }
 .inpaint-panel-feedback { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-3); min-height:0; padding:var(--s-6); overflow:auto; color:var(--text-secondary); text-align:center; }
-.inpaint-panel-feedback > .archive-icon { width:32px; height:32px; flex:none; color:var(--accent); }
+.inpaint-panel-feedback > .archive-icon { width:32px; height:32px; flex:none; color:var(--accent); --icon-stroke:var(--icon-stroke-lg); }
 .inpaint-panel-feedback p { margin:0; overflow-wrap:anywhere; }
 @media (max-width:768px) { .modal-header { padding-inline:var(--s-4); } }
 </style>

@@ -138,7 +138,7 @@ onMounted(restore)
 .qwen-stage { display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); height:clamp(320px,62vh,1000px); overflow:hidden; background:var(--bg-base); border:1px solid var(--border-soft); border-radius:var(--r-lg); }
 .qwen-stage > * { grid-area:1/1; min-width:0; min-height:0; }
 .qwen-empty { display:grid; place-content:center; justify-items:center; gap:var(--s-3); padding:var(--s-6); text-align:center; background:var(--bg-surface); }
-.qwen-empty > .archive-icon { width:48px; height:48px; color:var(--text-secondary); }
+.qwen-empty > .archive-icon { width:48px; height:48px; color:var(--text-secondary); --icon-stroke:var(--icon-stroke-xl); }
 .qwen-empty h3 { margin:0; font-size:var(--fs-title-sm); color:var(--text-primary); }
 .qwen-controls { display:grid; gap:var(--s-4); padding:var(--s-5); background:var(--bg-surface); border:1px solid var(--border-soft); border-radius:var(--r-lg); }
 .qwen-readiness, .qwen-source, .qwen-feedback { display:grid; gap:var(--s-2); }

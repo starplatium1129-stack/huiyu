@@ -89,7 +89,7 @@ html:has(.companion-dialogue-window) dialog[data-fluid-dialog]::backdrop { backg
 .companion-dialogue-presence { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:8px; padding:7px 10px; border-radius:var(--r-md); background:var(--dialogue-control-surface); color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .companion-dialogue-presence > span,
 .companion-dialogue-presence > button { display:inline-flex; align-items:center; gap:4px; }
-.companion-dialogue-presence .archive-icon { width:12px; height:12px; }
+.companion-dialogue-presence .archive-icon { width:12px; height:12px; --icon-stroke:var(--icon-stroke-xs); }
 .companion-dialogue-presence > button { min-height:24px; border:0; padding:2px 4px; background:transparent; color:var(--text-secondary); }
 .companion-dialogue-composer { margin-top:var(--s-2); }
 .companion-dialogue-attachment { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); margin-top:var(--s-3); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--dialogue-control-surface); }

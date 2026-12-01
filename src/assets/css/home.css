@@ -94,7 +94,7 @@
 /* The portrait keeps one fixed frame; only its visibility changes on selection. */
 .hero-fallback { @apply tw:absolute; z-index:var(--z-base); inset:0; @apply tw:grid; place-content:center; justify-items:center; @apply tw:gap-s-3 tw:p-s-4 tw:text-center; background:transparent; color:var(--text-secondary); opacity:0; transition:opacity var(--motion-hover) var(--ease-out); }
 .hero-fallback.is-current { opacity: 1; }
-.hero-fallback .archive-icon { @apply tw:w-[40px] tw:h-[40px]; }
+.hero-fallback .archive-icon { @apply tw:w-[40px] tw:h-[40px]; --icon-stroke:var(--icon-stroke-xl); }
 .hero-fallback .btn .archive-icon { @apply tw:w-[16px] tw:h-[16px]; }
 .hero-fallback-text { @apply tw:text-primary tw:text-body-sm; }
 .hero-fallback-copy p { margin:var(--s-2) 0 0; @apply tw:text-secondary tw:text-label tw:leading-body; }

@@ -54,5 +54,5 @@ const def = computed(() => props.definition ?? (Object.hasOwn(ICON_DEFS, props.n
 <style scoped>
 @reference "../../assets/css/tailwind.css";
 /* Retain the primitive's scoped defaults: parent icon rules rely on this cascade. */
-.archive-icon { @apply tw:inline-block tw:w-[1em] tw:h-[1em] tw:flex-none tw:[vertical-align:-.14em] tw:pointer-events-none; }
+.archive-icon { @apply tw:inline-block tw:w-[1em] tw:h-[1em] tw:flex-none tw:[vertical-align:-.14em] tw:pointer-events-none; stroke-width:var(--icon-stroke,1.65); }
 </style>

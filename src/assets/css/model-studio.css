@@ -44,7 +44,7 @@
 .model-preview-feedback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:var(--s-3); padding:var(--s-5); overflow:auto; overscroll-behavior:contain; text-align:center; color:var(--text-secondary); }
 .model-preview-feedback::before { content:''; position:absolute; inset:var(--s-3); border:1px dashed var(--border-soft); border-radius:var(--r-sm); pointer-events:none; }
 .model-preview-feedback > * { flex-shrink:0; }
-.model-preview-feedback > .archive-icon { width:56px; height:56px; color:var(--accent); }
+.model-preview-feedback > .archive-icon { width:56px; height:56px; color:var(--accent); --icon-stroke:var(--icon-stroke-xl); }
 .model-preview-feedback strong { color:var(--text-primary); font:600 var(--fs-title-sm)/var(--lh-tight) var(--font-serif); }
 .model-preview-feedback span { max-width:28ch; font-size:var(--fs-body-sm); line-height:var(--lh-body); }
 .model-preview-panel > .model-actions { margin-top:var(--s-3); }

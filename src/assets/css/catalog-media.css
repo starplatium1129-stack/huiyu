@@ -36,7 +36,7 @@
 .catalog-media-canvas>span { padding:var(--s-6); color:var(--text-secondary); font-size:var(--fs-body-sm); text-align:center; }
 .catalog-media .is-mature { filter:blur(18px); }
 .catalog-media-empty { display:grid; justify-items:center; align-content:center; min-height:400px; text-align:center; gap:var(--s-3); }
-.catalog-media-empty>.archive-icon { width:42px; height:42px; color:var(--accent); }
+.catalog-media-empty>.archive-icon { width:42px; height:42px; color:var(--accent); --icon-stroke:var(--icon-stroke-xl); }
 .catalog-media-empty h3 { font-size:var(--fs-body); font-weight:500; margin:0; }
 .catalog-media-feedback { color:var(--text-secondary); font-size:var(--fs-body-sm); line-height:1.8; margin:var(--s-4) 0 0; }
 .catalog-media-feedback.catalog-error { color:var(--danger); }

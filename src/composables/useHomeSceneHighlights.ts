@@ -93,12 +93,13 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
       for (const entry of entries) {
         if ((entry.type !== 'scene' && entry.type !== 'popular') || entry.rating === 'R18') continue
         const thumb = entry.thumb || `thumbs/${entry.id}.jpg`
+        const image = entry.image || `images/${entry.id}.jpg`
         if (showcaseImagePath.test(thumb))
           samples.set(entry.id, {
             id: entry.id, title: entry.title, story: entry.story, category: entry.category,
             char: entry.char, type: entry.type, thumb: `/scene-showcase/${thumb}`, rating: entry.rating,
             thumbWidth: entry.thumbWidth, thumbHeight: entry.thumbHeight,
-            image: entry.image && showcaseImagePath.test(entry.image) ? `/scene-showcase/${entry.image}` : undefined,
+            image: showcaseImagePath.test(image) ? `/scene-showcase/${image}` : undefined,
             width: entry.width, height: entry.height,
           })
       }
@@ -108,7 +109,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
     function publish(selection: ReturnType<typeof selectScenes>, records: ReadonlyMap<string, HomeScene>, details: ReadonlyMap<string, ShowcaseEntry>) {
       if (!current()) return
       const rows = (ids: string[]) => ids.map(id => structuredClone(toRaw(records.get(id)!)))
-      featuredScenes.value = selection.featured.map(id => {
+      const entries = selection.featured.map(id => {
         const sample = snapshot.samples?.get(id), popular = sample?.type === 'popular'
         const source = popular ? details.get(id) ?? sample : records.get(id)!
         const text = (key: 'title' | 'story' | 'category') => typeof source[key] === 'string' ? source[key] : sample?.[key] || ''
@@ -124,6 +125,13 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
           fallbackLabel: popular ? '查看角色场景' : '查看场景设定',
         }
       })
+      // Lead card uses a 4:3 frame; promote the first landscape sample when present.
+      const landscape = entries.findIndex(item => {
+        const width = item.width ?? item.thumbWidth, height = item.height ?? item.thumbHeight
+        return Boolean(width && height && width > height)
+      })
+      if (landscape > 0) entries.unshift(entries.splice(landscape, 1)[0]!)
+      featuredScenes.value = entries
       recentScenes.value = rows(selection.recent)
       snapshot.remaining = selection.remaining; snapshot.shown = selection.featured
       canRefresh.value = selection.canRefresh

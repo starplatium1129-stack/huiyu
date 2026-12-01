@@ -15,7 +15,7 @@
 .manga-stage.has-image { background:var(--art-stage); }
 .manga-stage .zoomable-image-viewer { min-height:0; }
 .manga-empty { height:100%; min-height:280px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:var(--s-3); padding:var(--s-4); text-align:center; }
-.manga-empty > .archive-icon { width:48px; height:48px; color:var(--accent); }
+.manga-empty > .archive-icon { width:48px; height:48px; color:var(--accent); --icon-stroke:var(--icon-stroke-xl); }
 .manga-empty h3 { margin:0; font:600 var(--fs-title-sm)/var(--lh-tight) var(--font-sans); }
 .manga-empty p { margin:0 0 var(--s-2); color:var(--text-secondary); font-size:var(--fs-body-sm); line-height:var(--lh-body); }
 .manga-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-sm); overflow-wrap:anywhere; }

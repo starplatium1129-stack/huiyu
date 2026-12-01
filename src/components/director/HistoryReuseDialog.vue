@@ -85,7 +85,7 @@ h2 { margin:0; font-size:var(--fs-title-xs); }
 p { color:var(--text-secondary); font-size:var(--fs-label); line-height:var(--lh-body); margin:var(--s-2) 0 0; overflow-wrap:anywhere; }
 .reuse-body { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; scroll-padding-block:var(--s-2); }
 .reuse-feedback { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-3); min-height:100%; padding:var(--s-3); text-align:center; }
-.reuse-feedback > .archive-icon { width:32px; height:32px; flex:none; color:var(--accent); }
+.reuse-feedback > .archive-icon { width:32px; height:32px; flex:none; color:var(--accent); --icon-stroke:var(--icon-stroke-lg); }
 fieldset { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-3); margin:0 0 var(--s-3); }
 legend { font-size:var(--fs-label); font-weight:600; padding-inline:var(--s-1); }
 label { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); min-height:40px; font-size:var(--fs-label); cursor:pointer; }

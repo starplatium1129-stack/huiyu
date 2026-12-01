@@ -81,7 +81,7 @@ const lighting = computed(() => LIGHTING.find(item => item.id === pb.selections.
 .scene-reference-picture.is-restricted img { filter:blur(24px); transform:scale(1.15); }
 .scene-reference-mask { inset:0; place-items:center; background:var(--art-scrim); color:var(--on-art-primary); }
 .scene-reference-empty { display:grid; justify-items:center; align-content:center; gap:20px; height:100%; line-height:var(--lh-loose); color:var(--text-primary); }
-.scene-reference-empty .archive-icon { width:32px; height:32px; }
+.scene-reference-empty .archive-icon { width:32px; height:32px; --icon-stroke:var(--icon-stroke-lg); }
 figcaption { flex:none; max-width:min(540px, 100%); display:grid; gap:6px; justify-items:center; }
 .scene-reference-label { display:inline-flex; align-items:center; gap:var(--s-1); color:var(--character-ink, var(--accent)); font:600 var(--fs-mono-xs)/var(--lh-label) var(--font-mono); letter-spacing:.08em; }
 .scene-reference-title { display:block; color:var(--text-primary); font:600 var(--fs-title-sm)/var(--lh-tight) var(--font-serif); overflow-wrap:anywhere; }

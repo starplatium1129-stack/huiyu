@@ -75,7 +75,7 @@
 .batch-scene-card.selected .batch-scene-check {
   @apply tw:border-strong; background:var(--bg-elevated); @apply tw:text-primary;
 }
-.batch-scene-check .archive-icon { @apply tw:w-[12px]; }
+.batch-scene-check .archive-icon { @apply tw:w-[12px]; --icon-stroke: var(--icon-stroke-xs); }
 .batch-scene-title {
   @apply tw:min-w-0 tw:text-body-sm tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;
 }
@@ -121,7 +121,7 @@
 .batch-char-card.selected .batch-char-check {
   @apply tw:border-strong; background:var(--bg-elevated); @apply tw:text-primary;
 }
-.batch-char-check .archive-icon { @apply tw:w-[11px]; }
+.batch-char-check .archive-icon { @apply tw:w-[11px]; --icon-stroke: var(--icon-stroke-xs); }
 .batch-char-info { @apply tw:grid tw:gap-[2px] tw:w-full; }
 .batch-char-name {
   @apply tw:text-label-sm tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap;

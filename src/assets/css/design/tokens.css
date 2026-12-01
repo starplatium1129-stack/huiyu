@@ -49,6 +49,10 @@
   --r-dossier:           var(--r-lg);
   --r-terminal:          10px;
   --line-hairline:       1px;
+  --icon-stroke:         1.65;
+  --icon-stroke-xs:      1.95;
+  --icon-stroke-lg:      1.3;
+  --icon-stroke-xl:      1.1;
 
   --nav-bg: var(--bg-base);
   --glass-highlight: rgba(255, 250, 245, 0.055);

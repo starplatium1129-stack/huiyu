@@ -101,7 +101,7 @@ function excerpt(story?: string) { return (story || '一些想留下的光影，
 .journal-art > img { display:block; @apply tw:w-full tw:h-full tw:object-cover; object-position: center 32%; opacity:0; transition:opacity var(--motion-hover) var(--ease-out),transform var(--motion-art-hover) var(--spring-soft); }
 .journal-art > img.ready { opacity:1; }
 .journal-placeholder .journal-art { display:grid; place-items:center; border:1px solid var(--border-soft); border-radius:var(--r-xl); }
-.journal-placeholder .journal-art > .archive-icon { width:40px; height:40px; color:var(--text-muted); }
+.journal-placeholder .journal-art > .archive-icon { width:40px; height:40px; color:var(--text-muted); --icon-stroke:var(--icon-stroke-xl); }
 /* Reuse caption line boxes so the loading spread follows desktop text scaling. */
 .journal-placeholder-line { position:relative; }
 .journal-placeholder-line::after { content:''; position:absolute; left:0; top:50%; width:78%; height:.55em; transform:translateY(-50%); border-radius:var(--r-sm); background:var(--border-soft); }

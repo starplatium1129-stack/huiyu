@@ -18,9 +18,9 @@ async function buildBrandAssets() {
     fs.writeFileSync(path.join(ROOT, `assets/${name}.svg`), svg('0 0 132 48', body));
   }
   const appIcon = path.join(ROOT, 'assets/app-icon.png');
-  const faviconPng = await sharp(appIcon).resize(256, 256).png().toBuffer();
-  const icon = svg('0 0 256 256', `<image width="256" height="256" href="data:image/png;base64,${faviconPng.toString('base64')}"/>`);
-  fs.writeFileSync(path.join(ROOT, 'assets/favicon.svg'), icon);
+  const faviconStyle = '<style>.bg{fill:#FFF8F4;stroke:#211C30;stroke-opacity:.14}.mark{stroke:#9B3E61}@media(prefers-color-scheme:dark){.bg{fill:#211C30;stroke:#F2A8BE;stroke-opacity:.22}.mark{stroke:#F2A8BE}}</style>';
+  const faviconBody = `${faviconStyle}<rect class="bg" x="1.5" y="1.5" width="29" height="29" rx="7.5" stroke-width="1"/><path class="mark" transform="translate(4 4)" d="${outline}" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  fs.writeFileSync(path.join(ROOT, 'assets/favicon.svg'), svg('0 0 32 32', faviconBody));
   const directory = path.join(ROOT, 'desktop-tauri/src-tauri/icons');
   const sizes = [16, 24, 32, 48, 64, 128, 256];
   const entries: any[] = [];
@@ -44,7 +44,7 @@ async function buildBrandAssets() {
   const source = fs.readFileSync(controls, 'utf8');
   if (!/<path id="atelier" d="[^"]+"/.test(source)) throw new Error('Installer brand anchor missing');
   fs.writeFileSync(controls, source.replace(/<path id="atelier" d="[^"]+"/, `<path id="atelier" d="${outline}"`));
-  console.log('HUIYU: outline wordmarks and installer mark, mascot favicon and seven-size Windows ICO generated.');
+  console.log('HUIYU: outline wordmarks, adaptive vector favicon, installer mark and seven-size Windows ICO generated.');
 }
 
 if (require.main === module) {

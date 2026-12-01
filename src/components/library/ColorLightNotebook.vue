@@ -109,7 +109,7 @@ function retryReferences(event: MouseEvent) {
 .study-image img { @apply tw:block tw:w-full tw:h-full tw:object-contain; opacity:0; transition:opacity var(--motion-surface) var(--ease-out); }
 .study-image img.ready { opacity:1; }
 .study-unavailable { position:absolute; inset:0; pointer-events:none; @apply tw:flex tw:items-center tw:justify-center tw:p-s-5 tw:flex-col tw:gap-s-3 tw:text-center tw:text-secondary tw:text-body-sm tw:leading-body; }
-.study-unavailable .archive-icon { @apply tw:w-[36px] tw:h-[36px] tw:text-accent; }
+.study-unavailable .archive-icon { @apply tw:w-[36px] tw:h-[36px] tw:text-accent; --icon-stroke:var(--icon-stroke-lg); }
 .study-image.is-failed .study-unavailable { padding-bottom:calc(var(--control-height) + var(--s-5)); }
 .study-image-retry { position:absolute; z-index:var(--z-raised); inset:auto var(--s-3) var(--s-3); justify-content:center; min-height:var(--control-height); background:var(--bg-surface); }
 figcaption { padding:var(--s-4) var(--s-5); }

@@ -53,7 +53,7 @@ function markFailed(event: Event) {
 @media (forced-colors:active) { .storyboard-sprocket { display:none; } }
 .storyboard-media { aspect-ratio:16 / 10; background:var(--bg-deep); }
 .storyboard-media img { @apply tw:block tw:w-full tw:h-full tw:object-contain; }
-.storyboard-placeholder .archive-icon { @apply tw:w-[36px] tw:h-[36px] tw:text-accent; }
+.storyboard-placeholder .archive-icon { @apply tw:w-[36px] tw:h-[36px] tw:text-accent; --icon-stroke:var(--icon-stroke-lg); }
 .storyboard-caption { padding:var(--s-3) var(--s-3) var(--s-1); }
 .storyboard-caption > span { @apply tw:text-secondary tw:text-label-xs; }
 .storyboard-description { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin:0 var(--s-3) var(--s-3); }
