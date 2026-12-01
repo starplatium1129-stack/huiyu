@@ -199,10 +199,14 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
     } else {
         None
     };
-    let located = match Located::resolve(&base, &relative).await {
+    let webp_fallback = path
+        .starts_with("/assets/")
+        .then(|| webp_fallback_relative(&relative))
+        .flatten();
+    let located = match Located::resolve_with_webp(&base, &relative, webp_fallback.as_deref()).await {
         Some(located) => Some(located),
         None => match fallback {
-            Some(base) => Located::resolve(&base, &relative).await,
+            Some(base) => Located::resolve_with_webp(&base, &relative, webp_fallback.as_deref()).await,
             None => None,
         },
     };
@@ -268,10 +272,16 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         ).await,
         _ => None,
     };
+    let resolved_webp = located.resolved_webp;
     let (file, encoding) = compressed
         .map(|(file, encoding)| (file, Some(encoding)))
         .unwrap_or((located.file, None));
-    let validator = validator(&tag, encoding.unwrap_or("identity"));
+    let variant = if resolved_webp {
+        "webp"
+    } else {
+        encoding.unwrap_or("identity")
+    };
+    let validator = validator(&tag, variant);
     // Only content-hashed `/_app/*` assets are immutable; mutable `/assets/*` and
     // `/scene-showcase/*` rely on cheap pre-open ETag 304 validation so in-place
     // replacements never serve stale images for a year.
@@ -285,6 +295,10 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         headers.insert("cache-control", HeaderValue::from_static(cache));
         if media_type.is_some() {
             headers.append("vary", HeaderValue::from_static("Accept-Encoding"));
+        }
+        if resolved_webp {
+            headers.insert("content-type", HeaderValue::from_static("image/webp"));
+            headers.append("vary", HeaderValue::from_static("Accept"));
         }
         if let (Some(encoding), Some(media_type)) = (encoding, media_type) {
             headers.insert("content-encoding", HeaderValue::from_static(encoding));
@@ -323,19 +337,48 @@ struct Located {
     file: PathBuf,
     logical: PathBuf,
     metadata: std::fs::Metadata,
+    resolved_webp: bool,
 }
 impl Located {
-    async fn resolve(root: &Path, name: &str) -> Option<Self> {
+    async fn resolve_with_webp(root: &Path, name: &str, webp_name: Option<&str>) -> Option<Self> {
+        let canonical_root = tokio::fs::canonicalize(root).await.ok()?;
+        if let Some(found) = Self::resolve_in(&canonical_root, root, name, false).await {
+            return Some(found);
+        }
+        if let Some(webp_name) = webp_name {
+            return Self::resolve_in(&canonical_root, root, webp_name, true).await;
+        }
+        None
+    }
+
+    async fn resolve_in(
+        canonical_root: &Path,
+        root: &Path,
+        name: &str,
+        resolved_webp: bool,
+    ) -> Option<Self> {
         let logical = root.join(name);
-        let (root, file) = tokio::try_join!(
-            tokio::fs::canonicalize(root),
-            tokio::fs::canonicalize(&logical),
-        ).ok()?;
-        if !file.starts_with(&root) {
+        let file = tokio::fs::canonicalize(&logical).await.ok()?;
+        if !file.starts_with(canonical_root) {
             return None;
         }
         let metadata = tokio::fs::metadata(&file).await.ok()?;
-        metadata.is_file().then_some(Self { root, file, logical, metadata })
+        metadata.is_file().then_some(Self {
+            root: canonical_root.to_path_buf(),
+            file,
+            logical,
+            metadata,
+            resolved_webp,
+        })
+    }
+}
+
+fn webp_fallback_relative(relative: &str) -> Option<String> {
+    let (stem, ext) = relative.rsplit_once('.')?;
+    if !stem.is_empty() && !stem.ends_with('/') && ext.eq_ignore_ascii_case("png") {
+        Some(format!("{stem}.webp"))
+    } else {
+        None
     }
 }
 
