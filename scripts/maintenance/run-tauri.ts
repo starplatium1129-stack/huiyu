@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import {
   timeDesktopBuild, type DesktopBuildProfile, desktopBuildEnvironment, assertDesktopBuildEnvironment,
 } from '../lib/desktop-build-environment.ts';
@@ -16,6 +17,7 @@ import path from 'node:path';
 import { withWorkspaceLock } from '../lib/workspace-lock.ts';
 import { prepareTauri } from './prepare-tauri.ts';
 
+const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
 type RunCommandOptions = {
