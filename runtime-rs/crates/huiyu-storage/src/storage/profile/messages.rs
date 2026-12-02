@@ -4,6 +4,21 @@ const DELTA: &str = "huiyu-chat-delta-v1";
 const UPSERT: &str =
     "INSERT INTO chat_message_records VALUES(?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body";
 
+pub(super) fn search_character(key: &str) -> Option<String> {
+    let mut path = serde_json::from_str::<Vec<String>>(key).ok()?.into_iter();
+    match (path.next()?.as_str(), path.len()) {
+        ("history", 2) | ("branch", 3) => path.next(),
+        _ => None,
+    }
+}
+
+pub(super) fn search_text(item: &Value) -> Option<&str> {
+    item["content"]
+        .as_str()
+        .filter(|s| !s.trim().is_empty())
+        .or_else(|| item["text"].as_str())
+}
+
 fn parsed(value: Value) -> Result<(Value, bool)> {
     if let Some(text) = value.as_str() {
         Ok((serde_json::from_str(text)?, true))

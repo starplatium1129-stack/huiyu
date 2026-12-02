@@ -264,21 +264,47 @@ fn ranked_items(c: &Context, f: &Filter, offset: usize, limit: usize) -> Result<
         .map(|(_, time, key)| (*time, key.clone()));
     // Stable sort keeps the SQL time/key order for equal scores.
     hits.sort_by(|a, b| b.0.total_cmp(&a.0));
-    let mut lookup = c.db.prepare_cached(&format!(
-        "SELECT id_json,{},revision,deleted_at FROM artworks WHERE id_key=?",
-        records::GALLERY_BODY
-    ))?;
-    let mut page = Vec::new();
-    for (_, time, key) in hits.into_iter().skip(offset).take(limit) {
-        c.check_cancel()?;
-        let record = lookup.query_row([&key], records::decode_artwork)?;
-        page.push(GalleryItem { record, time, key });
-    }
+    let selected = hits
+        .into_iter()
+        .skip(offset)
+        .take(limit)
+        .map(|(_, time, key)| (time, key))
+        .collect();
     Ok(RankedWindow {
-        page,
+        page: load_ranked_page(c, selected)?,
         next_offset,
         position,
     })
+}
+
+fn load_ranked_page(c: &Context, selected: Vec<(f64, String)>) -> Result<Vec<GalleryItem>> {
+    if selected.is_empty() {
+        return Ok(Vec::new());
+    }
+    c.check_cancel()?;
+    let keys: Vec<_> = selected.iter().map(|(_, key)| key).collect();
+    let keys_json = serde_json::to_string(&keys)?;
+    let mut lookup = c.db.prepare_cached(&format!(
+        "SELECT id_json,{},revision,deleted_at,id_key FROM artworks
+         WHERE id_key IN (SELECT value FROM json_each(?1))",
+        records::GALLERY_BODY
+    ))?;
+    let mut rows = lookup.query([keys_json])?;
+    let mut by_key = HashMap::with_capacity(selected.len());
+    while let Some(row) = rows.next()? {
+        c.check_cancel()?;
+        let key: String = row.get(4)?;
+        by_key.insert(key, records::decode_artwork(row)?);
+    }
+    let mut page = Vec::with_capacity(selected.len());
+    for (time, key) in selected {
+        c.check_cancel()?;
+        let record = by_key
+            .remove(&key)
+            .ok_or(rusqlite::Error::QueryReturnedNoRows)?;
+        page.push(GalleryItem { record, time, key });
+    }
+    Ok(page)
 }
 
 pub(super) struct PageCount {

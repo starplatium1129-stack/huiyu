@@ -25,6 +25,7 @@ struct OpsLimits {
     gallery: RateLimit,
     preview: RateLimit,
     preview_workers: Arc<Semaphore>,
+    preview_cache: Arc<preview::PreviewCache>,
     studio: RateLimit,
 }
 
@@ -34,6 +35,7 @@ pub(crate) fn router() -> Router<AppState> {
         gallery: RateLimit::with("作品册只读查询", 60, 200),
         preview: RateLimit::with("视觉预览", 12, 500),
         preview_workers: Arc::new(Semaphore::new(2)),
+        preview_cache: Arc::new(preview::PreviewCache::new()),
         studio: RateLimit::with("工作室查询", 30, 400),
     });
     Router::new()

@@ -1,4 +1,5 @@
 //! Record content authority. JSON is an explicit seed/export, never a second writer.
+mod alias_cache;
 mod authoring;
 mod cache_scope;
 mod check;

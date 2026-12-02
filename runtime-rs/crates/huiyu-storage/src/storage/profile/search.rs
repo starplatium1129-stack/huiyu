@@ -3,7 +3,9 @@ use huiyu_core::search_semantics::{
     TermGroup, all_expanded_terms, expand_query, extract_snippet, normalize_query, score_text,
 };
 use regex::Regex;
-use std::sync::LazyLock;
+use std::{borrow::Cow, sync::LazyLock};
+
+pub(super) const CHUNKED_ARCHIVE: &str = "huiyu-chat-archive-chunks-v1";
 
 // Only public text contributes to scores, counts and snippets. Clipping first
 // could expose the middle of a data URI or credential without its prefix.
@@ -29,7 +31,7 @@ static PRIVATE_TEXT: LazyLock<Regex> = LazyLock::new(|| {
 "#).expect("valid private-text patterns")
 });
 
-fn safe_character(id: &str) -> bool {
+pub(super) fn safe_character(id: &str) -> bool {
     // User-created cards have a public SHA-256 ID, not a credential.
     let card = id
         .strip_prefix("card-")
@@ -38,6 +40,26 @@ fn safe_character(id: &str) -> bool {
         && !id.chars().any(char::is_control)
         && !id.contains(['/', '\\'])
         && (card || !PRIVATE_TEXT.is_match(id))
+}
+
+pub(super) fn accepts_character(filter: &str, character: &str) -> bool {
+    filter.is_empty()
+        || character.eq_ignore_ascii_case(filter)
+        || (!character.is_ascii() && character.to_lowercase() == filter)
+}
+
+pub(super) fn public_text<'a>(
+    character: &str,
+    item: &Value,
+    text: &'a str,
+) -> Option<Cow<'a, str>> {
+    if !safe_character(character)
+        || super::credential(item)
+        || wrapped(text).is_some_and(|v| super::credential(&v))
+    {
+        return None;
+    }
+    Some(PRIVATE_TEXT.replace_all(text, " "))
 }
 
 fn timestamp(item: &Value) -> i64 {
@@ -73,6 +95,7 @@ struct Hit {
 
 struct Search {
     groups: Vec<TermGroup>,
+    filters: chat_search::Filters,
     character: String,
     limit: usize,
     now: i64,
@@ -80,11 +103,9 @@ struct Search {
     hits: Vec<Hit>,
 }
 
-impl Search {
+impl EntryVisitor for Search {
     fn accepts(&self, character: &str) -> bool {
-        self.character.is_empty()
-            || character.eq_ignore_ascii_case(&self.character)
-            || (!character.is_ascii() && character.to_lowercase() == self.character)
+        accepts_character(&self.character, character)
     }
 
     fn entry(&mut self, source: &'static str, character: &str, item: &Value, text: &str) {
@@ -95,14 +116,10 @@ impl Search {
         let Some(mut score) = score_text(&lower, None, &self.groups) else {
             return;
         };
-        if !safe_character(character)
-            || super::credential(item)
-            || wrapped(text).is_some_and(|v| super::credential(&v))
-        {
+        let Some(clean) = public_text(character, item, text) else {
             return;
-        }
-        let clean = PRIVATE_TEXT.replace_all(text, " ");
-        if let std::borrow::Cow::Owned(clean) = &clean {
+        };
+        if let Cow::Owned(clean) = &clean {
             let Some(public_score) = score_text(&normalize_query(clean), None, &self.groups) else {
                 return;
             };
@@ -146,32 +163,39 @@ impl Search {
             );
         }
     }
+}
+
+pub(super) trait EntryVisitor {
+    fn accepts(&self, _character: &str) -> bool {
+        true
+    }
+    fn entry(&mut self, source: &'static str, character: &str, item: &Value, text: &str);
 
     // Read only documented text fields. Never search serialized envelopes,
     // message attachments, revision maps, IDs, or other arbitrary metadata.
     fn visit(
         &mut self,
-        c: &Context,
+        check_cancel: &impl Fn() -> Result<()>,
         source: &'static str,
         character: &str,
         value: &Value,
         depth: usize,
     ) -> Result<()> {
-        c.check_cancel()?;
+        check_cancel()?;
         if depth > 16 {
             return Ok(());
         }
         match value {
             Value::String(text) => {
                 if let Some(nested) = wrapped(text) {
-                    self.visit(c, source, character, &nested, depth + 1)?;
+                    self.visit(check_cancel, source, character, &nested, depth + 1)?;
                 } else {
                     self.entry(source, character, value, text);
                 }
             }
             Value::Array(items) => {
                 for item in items {
-                    self.visit(c, source, character, item, depth + 1)?;
+                    self.visit(check_cancel, source, character, item, depth + 1)?;
                 }
             }
             Value::Object(map) => {
@@ -216,11 +240,11 @@ impl Search {
                                     id
                                 };
                                 if self.accepts(id) {
-                                    self.visit(c, source, id, entries, depth + 1)?;
+                                    self.visit(check_cancel, source, id, entries, depth + 1)?;
                                 }
                             }
                         } else {
-                            self.visit(c, source, character, child, depth + 1)?;
+                            self.visit(check_cancel, source, character, child, depth + 1)?;
                         }
                     }
                 }
@@ -233,7 +257,7 @@ impl Search {
                         ) && (entries.is_array() || entries.is_object())
                             && self.accepts(id)
                         {
-                            self.visit(c, source, id, entries, depth + 1)?;
+                            self.visit(check_cancel, source, id, entries, depth + 1)?;
                         }
                     }
                 }
@@ -242,33 +266,22 @@ impl Search {
         }
         Ok(())
     }
+}
 
+impl Search {
     fn messages(&mut self, c: &Context) -> Result<()> {
-        // This schema has no indexed timestamp. Walk the newest inserted rows
-        // backwards, with a hard scan bound even for an absent character.
-        let mut stmt = c.db.prepare_cached(
-            "SELECT id,body FROM chat_message_records ORDER BY rowid DESC LIMIT 10000",
-        )?;
-        let mut rows = stmt.query([])?;
+        let (sql, parameters) = self.filters.message_query(&c.db)?;
+        let mut stmt = c.db.prepare_cached(&sql)?;
+        let mut rows = stmt.query(rusqlite::params_from_iter(parameters))?;
         while let Some(row) = rows.next()? {
             c.check_cancel()?;
-            let Ok(path) = serde_json::from_str::<Vec<String>>(text_column(row, 0)?) else {
+            let Some(id) = messages::search_character(text_column(row, 0)?) else {
                 continue;
             };
-            let id = match path.as_slice() {
-                [kind, id, _] if kind == "history" => id,
-                [kind, id, _, _] if kind == "branch" => id,
-                _ => continue,
-            };
-            if self.accepts(id) {
-                let item = records::json_column(row, 1)?;
-                let item = item.as_str().and_then(wrapped).unwrap_or(item);
-                if let Some(text) = item["content"]
-                    .as_str()
-                    .filter(|s| !s.trim().is_empty())
-                    .or_else(|| item["text"].as_str())
-                {
-                    self.entry("message", id, &item, text);
+            if self.accepts(&id) {
+                let item = unwrap_value(records::json_column(row, 1)?);
+                if let Some(text) = messages::search_text(&item) {
+                    self.entry("message", &id, &item, text);
                 }
             }
         }
@@ -277,50 +290,64 @@ impl Search {
 
     fn profile(&mut self, c: &Context, key: &str, source: &'static str) -> Result<()> {
         c.check_cancel()?;
-        let value =
+        let record =
             c.db.prepare_cached(
-                "SELECT body FROM profile_records WHERE domain='chat' AND record_key=?",
+                "SELECT body,revision FROM profile_records WHERE domain='chat' AND record_key=?",
             )?
-            .query_row([key], |r| records::json_column(r, 0))
+            .query_row([key], |r| {
+                Ok((records::json_column(r, 0)?, r.get::<_, i64>(1)?))
+            })
             .optional()?;
-        if let Some(value) = value {
-            let value = value.as_str().and_then(wrapped).unwrap_or(value);
-            if key == CHAT_ARCHIVE && value["storageFormat"] == "huiyu-chat-archive-chunks-v1" {
+        if let Some((value, revision)) = record {
+            let value = unwrap_value(value);
+            if key == CHAT_ARCHIVE && value["storageFormat"] == CHUNKED_ARCHIVE {
                 if !super::credential(&value) {
-                    self.chunked_archive(c, &value)?;
+                    self.chunked_archive(c, &value, revision)?;
                 }
             } else {
-                self.visit(c, source, "", &value, 0)?;
+                self.visit(&|| c.check_cancel(), source, "", &value, 0)?;
             }
         }
         Ok(())
     }
 
-    fn chunked_archive(&mut self, c: &Context, value: &Value) -> Result<()> {
+    fn chunked_archive(&mut self, c: &Context, value: &Value, revision: i64) -> Result<()> {
         // Follow only groups reachable from the committed manifest. Unreferenced
         // uploads are not archive entries. Release each group before reading the next.
         let mut lookup =
             c.db.prepare_cached("SELECT body FROM profile_archive_chunks WHERE hash=?")?;
-        let manifest = chunk_json(c, &mut lookup, &value["manifest"])?;
-        if super::credential(&manifest) {
+        let check_cancel = || c.check_cancel();
+        let Some(archived) = archive_manifest(&mut lookup, value, &check_cancel)? else {
             return Ok(());
-        }
-        let archived = manifest["archived"]
-            .as_object()
-            .ok_or_else(|| invalid("Invalid archive chunk manifest"))?;
-        for (id, groups) in archived {
-            c.check_cancel()?;
-            if self.accepts(id) {
-                for chunks in groups
-                    .as_array()
-                    .ok_or_else(|| invalid("Invalid archive groups"))?
-                {
-                    let messages = chunk_json(c, &mut lookup, chunks)?;
-                    if !messages.is_array() {
-                        return Err(invalid("Invalid archive messages"));
-                    }
-                    self.visit(c, "archive", id, &messages, 0)?;
+        };
+        let candidates =
+            self.filters
+                .archive_candidates(c, revision, &archived, &self.character)?;
+        for (id, groups) in &archived {
+            check_cancel()?;
+            if !self.accepts(id) {
+                continue;
+            }
+            // A private branch name is never stored in the index. Its entries
+            // can override that name with a public character, so keep its scan.
+            let indexed = candidates.as_ref().filter(|_| safe_character(id));
+            if indexed.is_some_and(|ids| ids.is_empty()) {
+                continue;
+            }
+            let mut group = (id.clone(), 0);
+            for (index, chunks) in groups
+                .as_array()
+                .ok_or_else(|| invalid("Invalid archive groups"))?
+                .iter()
+                .enumerate()
+            {
+                check_cancel()?;
+                group.1 = index;
+                if indexed.is_some_and(|ids| !ids.contains(&group)) {
+                    continue;
                 }
+                let messages = archive_messages(&mut lookup, chunks, &check_cancel)?;
+                self.visit(&check_cancel, "archive", id, &messages, 0)?;
             }
         }
         Ok(())
@@ -334,17 +361,48 @@ fn wrapped(text: &str) -> Option<Value> {
         .flatten()
 }
 
-fn chunk_json(
-    c: &Context,
+pub(super) fn unwrap_value(item: Value) -> Value {
+    item.as_str().and_then(wrapped).unwrap_or(item)
+}
+
+pub(super) fn archive_manifest(
+    lookup: &mut rusqlite::CachedStatement<'_>,
+    value: &Value,
+    check_cancel: &impl Fn() -> Result<()>,
+) -> Result<Option<serde_json::Map<String, Value>>> {
+    let mut manifest = chunk_json(lookup, &value["manifest"], check_cancel)?;
+    if super::credential(&manifest) {
+        return Ok(None);
+    }
+    match manifest.get_mut("archived").map(Value::take) {
+        Some(Value::Object(archived)) => Ok(Some(archived)),
+        _ => Err(invalid("Invalid archive chunk manifest")),
+    }
+}
+
+pub(super) fn archive_messages(
     lookup: &mut rusqlite::CachedStatement<'_>,
     chunks: &Value,
+    check_cancel: &impl Fn() -> Result<()>,
+) -> Result<Value> {
+    let messages = chunk_json(lookup, chunks, check_cancel)?;
+    if !messages.is_array() {
+        return Err(invalid("Invalid archive messages"));
+    }
+    Ok(messages)
+}
+
+fn chunk_json(
+    lookup: &mut rusqlite::CachedStatement<'_>,
+    chunks: &Value,
+    check_cancel: &impl Fn() -> Result<()>,
 ) -> Result<Value> {
     let mut text = String::new();
     for hash in chunks
         .as_array()
         .ok_or_else(|| invalid("Invalid archive chunks"))?
     {
-        c.check_cancel()?;
+        check_cancel()?;
         let hash = hash
             .as_str()
             .filter(|hash| media::valid_hash(hash))
@@ -395,10 +453,11 @@ pub(in crate::storage) fn memories(c: &Context, command: &Value) -> Result<Value
     let groups = expand_query(query, true);
     let terms = all_expanded_terms(&groups);
     let mut search = Search {
-        groups,
         character: character.trim().to_lowercase(),
         limit: limit as usize,
         now: now(),
+        filters: chat_search::Filters::new(&groups),
+        groups,
         total: 0,
         hits: Vec::new(),
     };

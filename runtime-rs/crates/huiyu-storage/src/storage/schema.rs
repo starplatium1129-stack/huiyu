@@ -346,6 +346,7 @@ pub(super) fn open(
     )?;
     super::tasks::initialize(&db)?;
     super::artwork_index::initialize(&db)?;
+    super::profile::initialize_search(&db)?;
     let mut context = database_context(db, root, workspace_id, epoch, derivatives, Some(owner));
     migration::repair_activated(&mut context)?;
     super::verification::recover_staging(&context)?;

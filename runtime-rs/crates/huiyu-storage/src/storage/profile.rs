@@ -2,6 +2,8 @@ use super::*;
 use canonical::stringify;
 use rusqlite::{OptionalExtension, params};
 pub(in crate::storage) mod archive;
+mod chat_search;
+pub(super) use chat_search::initialize as initialize_search;
 pub(super) mod media_refs;
 pub(in crate::storage) mod messages;
 pub(super) mod search;
@@ -191,7 +193,7 @@ fn clear_chat(c: &Context) -> Result<()> {
     c.db.execute("DELETE FROM profile_records WHERE domain='chat'", [])?;
     c.db.execute("DELETE FROM profile_archive_chunks", [])?;
     c.db.execute("DELETE FROM chat_message_records", [])?;
-    Ok(())
+    chat_search::clear(&c.db)
 }
 fn snapshot(
     c: &Context,
@@ -403,7 +405,11 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             if domain(key)!=Some(selected)||key=="aics_chat_reset_v1" {return Err(invalid_field())}
             // Chat/draft values often hold a full JSON document as a String.
             // Decode it once for both scans; persist and fingerprint the original.
-            let stored = if key == "aics_chat_v1" { Some(messages::prepare(c, &command["value"])?) } else { None };
+            let stored = if key == "aics_chat_v1" {
+                let stored = messages::prepare(c, &command["value"])?;
+                chat_search::sync_dirty_messages(&c.db, || c.check_cancel())?;
+                Some(stored)
+            } else { None };
             let value=stored.as_ref().unwrap_or(&command["value"]);
             let parsed=value.as_str().and_then(|text|serde_json::from_str::<Value>(text).ok());
             let expanded = if key==CHAT_ARCHIVE { Some(archive::decode(&c.db,parsed.as_ref().unwrap_or(value).clone())?) } else if key == "aics_chat_v1" { let decoded = messages::decode(&c.db, value.clone())?; Some(if let Some(text)=decoded.as_str(){serde_json::from_str(text)?}else{decoded}) } else { None };
@@ -418,7 +424,10 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             drop(parsed);
             drop(expanded);
             c.db.execute("INSERT INTO profile_records VALUES(?,?,?,?) ON CONFLICT(domain,record_key) DO UPDATE SET body=excluded.body,revision=excluded.revision",params![selected,record_key,stringify(value),revision])?;
-            if key==CHAT_ARCHIVE { archive::collect(c,value)?; }
+            if key==CHAT_ARCHIVE {
+                archive::collect(c,value)?;
+                chat_search::sync_archive(&c.db, || c.check_cancel())?;
+            }
             // Callers already retain the exact submitted value. Opt-in writes
             // persist/replay only the acknowledgement, not another full archive.
             if ack_only {
