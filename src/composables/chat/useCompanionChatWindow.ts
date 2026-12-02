@@ -12,11 +12,9 @@ import {
   renderChatGreeting,
 } from '../../utils/companionRegistry.ts'
 import { useChatStorage } from './useChatStorage.ts'
-import { useVoiceInput } from '../useVoiceInput.ts'
-import { useManualSpeechHold } from '../useManualSpeechHold'
+import { useVoiceInput, useManualSpeechHold, createSpeechSession } from '../useSpeechConversation.ts'
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '../../utils/speechInputConfig.ts'
 import { useSpeechInputConfig } from '../useSpeechInputConfig.ts'
-import { createSpeechSession } from '../useSpeechConversation.ts'
 import { createCompanionBehavior, normalizeCompanionConfig } from '../../utils/companionBehavior.ts'
 import { CHAT_RESET_KEY, CHAT_USER_PROFILE_KEY, COMPANION_BEHAVIOR_KEY, COMPANION_CHAT_LIVE_KEY } from '../../utils/storageKeys.ts'
 import { loadChatUserProfile } from '@/storage/chatPreferences'

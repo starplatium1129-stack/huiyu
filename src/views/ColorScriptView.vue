@@ -38,7 +38,7 @@
           </figure>
           <div class="palette-details">
           <div class="palette tw:flex tw:flex-wrap tw:gap-s-2">
-            <button v-for="c in selected.palette" :key="c" type="button" class="palette-swatch" :aria-label="`复制色号 ${c}`" @click="copyWithFeedback(c, `已复制色号 ${c}`)">
+            <button v-for="c in selected.palette" :key="c" type="button" class="palette-swatch" :aria-label="`复制色号 ${c}`" @click="showCopyResult(copyText(c), `已复制色号 ${c}`)">
               <span class="palette-color" :style="{ '--swatch': c }" aria-hidden="true"></span>
               <span class="palette-code">{{ c }}<ArchiveIcon name="copy" /></span>
             </button>
@@ -108,7 +108,8 @@
 
 <script setup lang="ts">
 import '@/assets/css/mood.css'
-import { copyWithFeedback } from '@/composables/useCopyFeedback'
+import { copyText } from '@/utils/clipboard'
+import { showCopyResult } from '@/composables/useToast'
 import CreativeLibraryHeader from '@/components/library/CreativeLibraryHeader.vue'
 import LibraryChoiceMark from '@/components/library/LibraryChoiceMark.vue'
 import MoodPaletteFan from '@/components/library/MoodPaletteFan.vue'
@@ -219,7 +220,7 @@ const colorizedPrompt = computed(() => selected.value?.prompt.split(',').map(tex
 
 async function copyPrompt() {
   if (!selected.value) return false
-  return copyWithFeedback(selected.value.prompt)
+  return showCopyResult(copyText(selected.value.prompt))
 }
 
 function exportTxt() {

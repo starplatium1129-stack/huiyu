@@ -11,8 +11,7 @@ import { readTempResult, resolveTempResultOwner, sameTempResultOwner } from '@/u
 import { IMAGE_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
 import type { AnimaGenerationState, AnimaResult } from '@/types/anima'
-import { nativeAnimaRequestBlocker } from './nativeAnimaCapabilities'
-import { automaticMaskBlocker } from './animaBackendReadiness'
+import { nativeAnimaRequestBlocker, automaticMaskBlocker } from './animaRequest'
 import { animaRequestPayload, type AnimaRequest, type AnimaSessionOptions, type AnimaSubmission } from './animaSessionContract'
 
 const busy = (state: AnimaGenerationState) => ['submitting', 'running', 'cancelling'].includes(state.phase)

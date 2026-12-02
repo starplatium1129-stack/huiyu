@@ -5,7 +5,7 @@ import {
   chatMessageKey, cloneChatMessages, normalizeChatMessage, mergeHistories,
   normalizeChatMessages,
 } from './chatStorageSchema'
-import type { ChatConversation, ChatMessage, ChatState } from '@/composables/chat/chatStorageTypes'
+import type { ChatConversation, ChatMessage, ChatState } from '@/composables/chat/chatStorageState'
 
 /**
  * 聊天记忆归档 —— 纯逻辑核心。

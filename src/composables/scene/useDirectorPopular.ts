@@ -70,7 +70,7 @@ import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { DrawingRouteRecommendation } from '@/utils/drawingRoute'
 import type { DrawEngine } from '@/storage/settingsRepository'
-import { applyGeneratedSceneSettings } from './applyGeneratedSceneSettings'
+import { applyGeneratedSceneSettings } from './directorScenes'
 import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
@@ -102,7 +102,6 @@ export interface UseDirectorPopularInput {
 export function useDirectorPopular(input: UseDirectorPopularInput) {
   const {
     pb,
-    sd,
     drawEngine,
     setDrawEngine,
     applyRecommendedSize,
@@ -345,34 +344,23 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       // replace its saved settings while its catalog is loading or failed.
       || (options.silent && (currentGeneratedRecipe()
         || pb.subject.kind === 'popular' && pb.subject.blueprintId && !pb.popularBlueprintReady))) return
+    if (route.engine === 'sd') return // The dual-character card only lists historical recipes.
     const preservePreparedModel = options.silent && preparedSelection === modelSelection()
       && pb.modelProfiles.some(profile => profile.engine === drawEngine.value && profile.model_id === animaState.value.modelId)
       && animaState.value.models.some(model => model.id === animaState.value.modelId && model.family === drawEngine.value && model.available === true)
     if (preservePreparedModel && route.engine !== drawEngine.value) return
     const targetModelId = preservePreparedModel ? animaState.value.modelId : route.modelId
-    const selectedModel = route.engine === 'sd'
-      ? pb.sdModelName || sd.checkpoint.value
-      : animaState.value.modelId
     const alreadyApplied = drawEngine.value === route.engine
-      && selectedModel.includes(targetModelId)
-      && (route.engine === 'sd' || route.engine === 'krea2' || animaState.value.loraId === route.loraId)
+      && animaState.value.modelId.includes(targetModelId)
+      && (route.engine === 'krea2' || animaState.value.loraId === route.loraId)
     if (alreadyApplied) return
     if (route.engine !== drawEngine.value) setDrawEngine(route.engine, { silent: options.silent })
-    if (route.engine === 'sd') {
-      const model = sd.models.value.find(item => item.includes(route.modelId))
-      if (model) {
-        pb.sdModelName = model
-        pb.applyModelProfile(model, { applySize: false })
-      }
-      applyRecommendedSize(pb.lastRecommendedSize)
-    } else {
-      if (animaState.value.modelId !== targetModelId) applyModel(targetModelId)
-      const binding = pb.subject.kind === 'popular'
-        ? endfieldAnimaBinding(pb.subject.characterId, route.engine, targetModelId) : null
-      patchAnimaState({ loraId: route.loraId, styleLoraId: '',
-        ...(binding && animaState.value.loraId !== binding.loraId ? { loraStrength: binding.loraStrength } : {}) })
-      await refreshAnimaBackend()
-    }
+    if (animaState.value.modelId !== targetModelId) applyModel(targetModelId)
+    const binding = pb.subject.kind === 'popular'
+      ? endfieldAnimaBinding(pb.subject.characterId, route.engine, targetModelId) : null
+    patchAnimaState({ loraId: route.loraId, styleLoraId: '',
+      ...(binding && animaState.value.loraId !== binding.loraId ? { loraStrength: binding.loraStrength } : {}) })
+    await refreshAnimaBackend()
     if (!options.silent) flash(`已采用${route.title}`)
   }
 

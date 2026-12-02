@@ -13,12 +13,11 @@ import {
 import { apiClient } from '@/api/client'
 import { mossArtworkMetadata, mossArtworkRecipe } from '@/application/artwork/mossArtworkMetadata'
 import { taskArtworkId } from '@/application/artwork/taskResultIdentity'
-import { blobArtworkResult } from '@/composables/manga/mangaResult'
+import { blobArtworkResult, archiveTaskResult } from './taskArtwork'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
 import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
-import { archiveTaskResult } from './taskArtwork'
 
 const taskSettled = (task: TaskRecord | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
   && ['succeeded', 'failed', 'cancelled'].includes(task.status)

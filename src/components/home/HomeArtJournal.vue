@@ -37,7 +37,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import { useListTransition } from '@/composables/useListTransition'
-import type { HomeJournalEntry } from '@/composables/useHomeSceneHighlights'
+import type { HomeJournalEntry } from '@/composables/useHomeArtwork'
 const props = defineProps<{ scenes: HomeJournalEntry[]; loading?: boolean; error?: string; canRefresh?: boolean }>()
 const emit = defineEmits<{ refresh: []; approach: [] }>()
 const section = ref<HTMLElement | null>(null), imagesReady = ref(false)

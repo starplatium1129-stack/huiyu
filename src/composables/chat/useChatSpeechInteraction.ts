@@ -1,9 +1,9 @@
 import { ref, computed, watch, onBeforeUnmount, type Ref } from 'vue'
-import { useVoiceInput } from '@/composables/useVoiceInput'
-import { useManualSpeechHold } from '@/composables/useManualSpeechHold'
+import {
+  useVoiceInput, useManualSpeechHold, useSpeechConversation, type SubmitSpeechText,
+} from '@/composables/useSpeechConversation'
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { useSpeechInputConfig } from '@/composables/useSpeechInputConfig'
-import { useSpeechConversation, type SubmitSpeechText } from '@/composables/useSpeechConversation'
 import type { CharacterConfig } from '@/config/characters'
 
 interface UseChatSpeechInteractionOptions {

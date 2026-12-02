@@ -52,8 +52,8 @@
       <div v-if="credentials" class="wechat-credentials">
         <p class="field-help">填入 OpenClaw 插件并替换账号 ID，再在微信发绑定命令（15 分钟有效）。</p>
         <div class="wechat-actions">
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制桥接配置" content-key="wechat-bridge" :action="() => copyWithFeedback(bridgeConfig)" />
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制微信绑定命令" content-key="wechat-pair" :action="() => copyWithFeedback(pairCommand)" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制桥接配置" content-key="wechat-bridge" :action="() => showCopyResult(copyText(bridgeConfig))" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制微信绑定命令" content-key="wechat-pair" :action="() => showCopyResult(copyText(pairCommand))" />
         </div>
       </div>
 
@@ -77,7 +77,8 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
-import { copyWithFeedback } from '@/composables/useCopyFeedback'
+import { copyText } from '@/utils/clipboard'
+import { showCopyResult } from '@/composables/useToast'
 import { companionWeChatApi, type ChannelCharacter, type WeChatChannelStatus } from '@/api/chatApi'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '@/platform/desktop/runtime'
 

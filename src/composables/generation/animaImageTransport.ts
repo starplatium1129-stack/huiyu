@@ -4,8 +4,7 @@ import { waitForDirectImageJob, fetchResultImage, acceptDirectImageRequest } fro
 import { getRuntimeTaskByKey, submitRuntimeTask, waitForRuntimeTask, fetchRuntimeResult, runtimeResultPath, taskMessage, type TaskSummary } from '@/api/runtimeTasks'
 import type { AnimaGenerationState, AnimaResult, AnimaResultContext, SDBackend } from '@/types/anima'
 import { classifySDError } from '@/utils/sdError'
-import { metadataFromJob } from './animaJobMetadata'
-import { animaRequestPayload, type AnimaRequest } from './animaSessionContract'
+import { metadataFromJob, animaRequestPayload, type AnimaRequest } from './animaSessionContract'
 
 export function imageFailurePatch(error: unknown, statusText: string, provider: SDBackend) {
   const report = classifySDError(error, provider)

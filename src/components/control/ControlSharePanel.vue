@@ -22,7 +22,7 @@
           <header class="access-card-head">
             <span class="access-title">本机地址</span>
             <div class="inline-actions tw:flex tw:gap-s-1">
-              <StudioCopyButton class="btn btn-ghost btn-sm" label="复制地址" :content-key="localLink" :action="() => copyWithFeedback(localLink)" />
+              <StudioCopyButton class="btn btn-ghost btn-sm" label="复制地址" :content-key="localLink" :action="() => showCopyResult(copyText(localLink))" />
               <a class="btn btn-quiet btn-sm" :href="localLink" target="_blank" rel="noreferrer">打开</a>
             </div>
           </header>
@@ -31,7 +31,7 @@
         <article class="access-card">
           <header class="access-card-head">
             <span class="access-title">{{ tunnelManaged ? '固定域名邀请' : '临时邀请' }}</span>
-            <StudioCopyButton class="btn btn-ghost btn-sm" label="复制链接" :content-key="shareLink" :disabled="!shareLink" :action="() => copyWithFeedback(shareLink)" />
+            <StudioCopyButton class="btn btn-ghost btn-sm" label="复制链接" :content-key="shareLink" :disabled="!shareLink" :action="() => showCopyResult(copyText(shareLink))" />
           </header>
           <div class="link-value" :class="{ waiting: !shareLink }">{{ inviteDisplay }}</div>
         </article>
@@ -63,7 +63,8 @@
 import { computed } from 'vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
-import { copyWithFeedback } from '@/composables/useCopyFeedback'
+import { copyText } from '@/utils/clipboard'
+import { showCopyResult } from '@/composables/useToast'
 import { useControlContext } from '@/composables/useControlContext'
 const { status, actions } = useControlContext()
 const { tunnelActive, statusLoaded, statusError, tunnelStatus, tunnelManaged, shareLink, localLink, uptime, webBuild, opBusy } = status

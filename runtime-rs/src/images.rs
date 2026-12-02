@@ -69,8 +69,7 @@ impl Prepared {
     }
 }
 pub struct Service {
-    // Credentials of this runtime's bound listener (saved settings can change before restart).
-    agent_cli_endpoint: std::sync::OnceLock<(u16, String)>,
+    in_process_router: std::sync::Mutex<Option<Arc<remote::MuseRoutes>>>,
     backend: Arc<generation::Service>,
     native: bool,
     native_status: native::StatusCache,
@@ -148,7 +147,7 @@ impl Service {
             "图片",
         );
         Ok(Self {
-            agent_cli_endpoint: Default::default(),
+            in_process_router: Default::default(),
             backend,
             native,
             native_status: Default::default(),
@@ -439,6 +438,8 @@ impl Service {
     }
     pub async fn close(&self) {
         self.shutdown.cancel();
+        // Both routers hold image service references. Release the cache before draining workers.
+        self.in_process_router.lock().unwrap().take();
         // An intent write may still be transferring work to the tracker.
         self.requests.wait_for_acceptance().await;
         self.uploads.close();

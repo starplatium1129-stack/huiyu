@@ -15,8 +15,8 @@
 import { computed, ref, watch } from 'vue'
 import SceneArtworkViewer from './SceneArtworkViewer.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { sceneCharacterName, sceneSeasonLabel, sceneTimeLabel, type ExplorerScene } from '@/composables/scene/sceneExplorerPresentation'
-import { quickCreateUrl } from '@/utils/quickCreate'
+import { sceneCharacterName, sceneSeasonLabel, sceneTimeLabel, type ExplorerScene } from '@/composables/scene/useSceneExplorerFilters'
+import { quickCreateUrl } from '@/utils/artworkNavigation'
 
 const props = withDefaults(defineProps<{ scenes?: ExplorerScene[] }>(), { scenes: () => [] })
 const emit = defineEmits<{ 'after-close': [] }>()

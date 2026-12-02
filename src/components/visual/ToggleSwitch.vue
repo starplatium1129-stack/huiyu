@@ -24,7 +24,7 @@
 import { computed, ref, useSlots } from 'vue'
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import ArchiveIcon from './ArchiveIcon.vue'
-import { useToggleMotion } from '@/composables/useToggleMotion'
+import { useToggleMotion } from '@/composables/useMotionPreference'
 
 const slots = useSlots()
 const hasSlotContent = computed(() => Boolean(slots.default))

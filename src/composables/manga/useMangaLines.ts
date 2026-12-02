@@ -2,10 +2,43 @@ import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import {
   mangaManifest, type MangaJob, type MangaLinePolarity, fetchMangaTaskResult, mangaLineIndex,
 } from '@/api/mangaApi'
-import { inspectMangaImage, previewMangaLines, type MangaImage } from './mangaImage'
-import { downloadMangaPng, mangaLineResult } from './mangaResult'
+import { downloadDrawingPng, inspectDrawingImage, type DrawingImage } from '../../utils/drawingImage'
+import { blobArtworkResult } from '../tasks/taskArtwork'
 import type { ArtworkRecord } from '@/types/artwork'
 import { createImageTaskArchiver } from '@/composables/tasks/useImageTaskSession'
+
+/** Local import preview only. Raw bytes and polarity are sent separately to the native worker. */
+async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarity): Promise<Blob> {
+  const bitmap = await createImageBitmap(image.blob)
+  try {
+    const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('无法预览导入线稿，请重新打开窗口')
+    ctx.fillStyle = polarity === 'black-on-white' ? '#fff' : '#000'
+    ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(bitmap, 0, 0)
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const gray = (pixels.data[i]! + pixels.data[i + 1]! + pixels.data[i + 2]!) / 3
+      const value = polarity === 'black-on-white' ? gray : 255 - gray
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = Math.round(value)
+    }
+    ctx.putImageData(pixels, 0, 0)
+    return await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('线稿预览编码失败')), 'image/png'))
+  } finally { bitmap.close() }
+}
+/** Imported previews have no task; retain their upload identity on save retries. */
+function mangaLineResult(blob: Blob, details: {id:string; width:number; height:number; metadata:Record<string, unknown>; name?:string}, checkInput: () => void, source?: ArtworkRecord) {
+  const record: ArtworkRecord = {
+    id: `manga-lineart-${details.id}`, timestamp: Date.now(), engine: 'manga-screen', provider: 'local', artifactKind: 'lineart',
+    sceneTitle: `${source?.sceneTitle || details.name || '图片'} · 线稿`, parent_id: source?.id ?? null,
+    character: source?.character ?? '', characterId: source?.characterId, subject: source?.subject,
+    outfitId: source?.outfitId, blueprintId: source?.blueprintId, project: source?.project ?? '',
+    width: details.width, height: details.height,
+    size: `${details.width} × ${details.height}`, image_url: '', favorite: false, version: 1,
+    prompt: '', manual_tags: ['线稿'], postprocess: structuredClone(details.metadata),
+  }
+  return blobArtworkResult(blob, record, checkInput)
+}
 
 export type MangaLineMode = 'none' | 'auto' | 'external'
 const message = (e: unknown) => e instanceof Error ? e.message : '线稿操作失败'
@@ -13,7 +46,7 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
   source: () => ArtworkRecord | undefined; onSaved: () => void }) {
   const archiveImage = createImageTaskArchiver(options.check, options.signal)
   const mode = ref<MangaLineMode>('auto'), polarity = ref<MangaLinePolarity>('black-on-white'), stretch = ref(false)
-  const imported = shallowRef<MangaImage | null>(null), inputUrl = ref(''), inputBlob = shallowRef<Blob | null>(null)
+  const imported = shallowRef<DrawingImage | null>(null), inputUrl = ref(''), inputBlob = shallowRef<Blob | null>(null)
   const outputUrl = ref(''), outputBlob = shallowRef<Blob | null>(null), expected = shallowRef<MangaJob | null>(null)
   const selected = ref<'input' | 'output'>('input'), error = ref(''), notice = ref(''), downloaded = ref(false)
   const inputResult = shallowRef<ReturnType<typeof mangaLineResult> | null>(null)
@@ -46,7 +79,7 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
     options.loading.value = true; error.value = ''; notice.value = ''
     try {
       options.checkInput()
-      const image = file ? await inspectMangaImage(file, file.name) : imported.value
+      const image = file ? await inspectDrawingImage(file, file.name) : imported.value
       if (!image) return false
       if (Math.max(image.width, image.height) > mangaManifest.maxInputSide || image.width * image.height > mangaManifest.maxInputPixels)
         throw new Error('线稿宽高不得超过 4096，总像素不超过 2097152；请先缩小后再导入')
@@ -80,7 +113,7 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
     try {
       options.check()
       const blob = await fetchMangaTaskResult(current, options.signal, 'lineart')
-      const image = await inspectMangaImage(blob, '任务线稿')
+      const image = await inspectDrawingImage(blob, '任务线稿')
       options.check()
       if (expected.value?.id !== current.id) return
       if (image.width !== current.lineart!.width || image.height !== current.lineart!.height) throw new Error('线稿实际尺寸与任务元数据不符')
@@ -128,7 +161,7 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
     try {
       options.check()
       const id = output ? current!.id.slice(0, 8) : '导入副本'
-      if (await downloadMangaPng(blob, `绘遇-线稿-${id}.png`)) {
+      if (await downloadDrawingPng(blob, `绘遇-线稿-${id}.png`)) {
         options.check()
         if (output && isCurrent()) downloaded.value = true
         if (isSelected()) notice.value = '已发起线稿 PNG 保存（黑线白底）'

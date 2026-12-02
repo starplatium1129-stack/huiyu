@@ -6,7 +6,7 @@ import { artworkRepository } from '@/storage/artworkRepository'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CompanionChatImage } from '@/types/companion'
 import { captureCompanionImageSource } from './chatTurnExecution'
-import type { ChatMessage, ChatProvider } from './chatStorageTypes'
+import type { ChatMessage, ChatProvider } from './chatStorageState'
 
 /** Regeneration reads the original question's media, never later assistant images. */
 export function captureRegenerationImages(images: CompanionChatImage[], controller: AbortController) {

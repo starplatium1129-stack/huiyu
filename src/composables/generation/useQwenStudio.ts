@@ -9,8 +9,9 @@ import { imageTaskSettled as terminal, imageTaskMessage, fetchImageTaskResult, t
 import { MOSS_REQUEST_DRAFT_KEY, QWEN_REQUEST_DRAFT_KEY, QWEN_EDITOR_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
-import { inspectMangaImage, mangaInputSize, prepareMangaImage, type MangaImage } from '@/composables/manga/mangaImage'
-import { downloadMangaPng } from '@/composables/manga/mangaResult'
+import {
+  inspectDrawingImage, drawingInputSize, prepareDrawingImage, type DrawingImage, downloadDrawingPng,
+} from '@/utils/drawingImage'
 import { createQwenDraftStorage, qwenParentId, type QwenDraftState } from '@/storage/qwenStudioDraft'
 import { directModelSlot, readDirectModelMemory, saveDirectModelMemory, type DirectModelMemory } from '@/storage/directModelMemory'
 import { artworkRepository } from '@/storage/artworkRepository'
@@ -27,8 +28,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     mossAcceleration: MOSS_DEFAULT_ACCELERATION as MossAcceleration, mossTextPrecision: 'auto' as 'auto' | 'bf16' | 'fp8' | 'int8', mossCompile: false,
     mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
     mossWeightPrecision: 'auto' as 'auto' | 'fp16' | 'int8', ...(moss ? { mossLayout: '', mossLayoutContext: undefined as string | undefined, mossUseTaskPrompt: false } : {}) })
-  const randomSeed = ref(true), resize = ref(false), source = shallowRef<MangaImage | null>(null), sourceUrl = ref('')
-  const references = shallowRef<{ id: string; image: MangaImage; url: string }[]>([])
+  const randomSeed = ref(true), resize = ref(false), source = shallowRef<DrawingImage | null>(null), sourceUrl = ref('')
+  const references = shallowRef<{ id: string; image: DrawingImage; url: string }[]>([])
   const restoredInputMissing = ref(false), parentId = ref<string | number | null>(null)
   const draftStatus = ref(''), draftFailed = ref(false), draftRecoveryNeeded = ref(false), draftRecoveryError = ref('')
   const draftStorage = createQwenDraftStorage(mode, editor)
@@ -212,8 +213,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   })
   const turbo = computed(() => form.modelId === 'qwen-image-2.1-turbo')
   const locked = computed(() => !ready.value || busy.value || importing.value || observing.value || saving.value || cancelling.value || unresolved.value)
-  const inputSize = computed(() => source.value ? mangaInputSize(source.value) : null)
-  const needsResize = computed(() => inputSize.value?.resized || references.value.some(value => mangaInputSize(value.image).resized))
+  const inputSize = computed(() => source.value ? drawingInputSize(source.value) : null)
+  const needsResize = computed(() => inputSize.value?.resized || references.value.some(value => drawingInputSize(value.image).resized))
   const issue = computed(() => sourceChanged.value ? '请重新打开页面以连接当前工作区'
     : !selected.value?.available ? selected.value?.unavailableReason || statusError.value || `请先准备所选 ${label} 模型`
       : restoredInputMissing.value ? '原任务输入未恢复，请重新读取输入，或移除输入改为文生图'
@@ -243,7 +244,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   async function loadSource(file: File) {
     if (moss || locked.value) return
     importing.value = true; error.value = ''
-    try { check(); const image = await inspectMangaImage(file, file.name); check(); source.value = image; parentId.value = null; draftActive = !draftRecoveryNeeded.value; restoredInputMissing.value = false; resize.value = false; setUrl(sourceUrl, image.blob) }
+    try { check(); const image = await inspectDrawingImage(file, file.name); check(); source.value = image; parentId.value = null; draftActive = !draftRecoveryNeeded.value; restoredInputMissing.value = false; resize.value = false; setUrl(sourceUrl, image.blob) }
     catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { importing.value = false; if (draftActive) void persistDraft() }
   }
@@ -277,12 +278,12 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       if (source.value && references.value.length === (Array.isArray(value.input.referenceImages) ? value.input.referenceImages.length : 0)) { restoredInputMissing.value = false; return }
       throw new Error('请重新导入原图及参考图；原任务和结果保留')
     }
-    const images: MangaImage[] = []
+    const images: DrawingImage[] = []
     const count = 1 + (Array.isArray(value.input.referenceImages) ? value.input.referenceImages.length : 0)
     if (count > 4) throw new Error('原任务输入数量无效')
     for (let index = 0; index < count; index++) {
       const blob = await readQwenTaskInput(value.runtimeTask, index, lifetime.signal); check()
-      images.push(await inspectMangaImage(blob, index === 0 ? '原任务原图' : `原任务参考图 ${index}`)); check()
+      images.push(await inspectDrawingImage(blob, index === 0 ? '原任务原图' : `原任务参考图 ${index}`)); check()
     }
     for (const item of references.value) URL.revokeObjectURL(item.url)
     source.value = images[0]!; setUrl(sourceUrl, source.value.blob)
@@ -300,7 +301,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     if (moss || locked.value || !result.value || !resultBlob.value) return
     importing.value = true; error.value = ''
     try {
-      check(); const output = result.value, image = await inspectMangaImage(resultBlob.value, '上一轮编辑结果'); check()
+      check(); const output = result.value, image = await inspectDrawingImage(resultBlob.value, '上一轮编辑结果'); check()
       await releaseRequest(); check()
       for (const value of references.value) URL.revokeObjectURL(value.url)
       references.value = []; source.value = image; setUrl(sourceUrl, image.blob); restoredInputMissing.value = false
@@ -315,8 +316,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     try {
       check()
       if (files.length + references.value.length > 3) throw new Error('最多添加三张参考图，加上原图共四张；请减少选择后重试')
-      const images: MangaImage[] = []
-      for (const file of files) { images.push(await inspectMangaImage(file, file.name)); check() }
+      const images: DrawingImage[] = []
+      for (const file of files) { images.push(await inspectDrawingImage(file, file.name)); check() }
       references.value = [...references.value, ...images.map(image => ({ id: crypto.randomUUID(), image, url: URL.createObjectURL(image.blob) }))]
       resize.value = false
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
@@ -388,13 +389,13 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         ...(randomSeed.value ? {} : { seed: form.seed }) }
       await releaseRequest(); task.value = null
       if (source.value) {
-        const blob = await prepareMangaImage(source.value, resize.value); check()
+        const blob = await prepareDrawingImage(source.value, resize.value); check()
         if (cancelled) return
         input.initImage = await uploadQwenImage(blob, lifetime.signal); check()
         const names: string[] = []
         for (const value of references.value) {
           if (cancelled) break
-          const reference = await prepareMangaImage(value.image, resize.value); check()
+          const reference = await prepareDrawingImage(value.image, resize.value); check()
           if (cancelled) break
           names.push(await uploadQwenImage(reference, lifetime.signal)); check()
         }
@@ -418,7 +419,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         await archiveImage(output, blob); check()
         if (isCurrent()) { saved.value = true; notice.value = '已存入我的作品' }
       } else if (blob) {
-        const downloaded = await downloadMangaPng(blob, `绘遇-${label}-${output.taskId}.png`); check()
+        const downloaded = await downloadDrawingPng(blob, `绘遇-${label}-${output.taskId}.png`); check()
         if (downloaded && isCurrent()) notice.value = 'PNG 已导出'
       }
     } catch (cause) { if (!lifetime.signal.aborted && isCurrent()) error.value = message(cause) }
@@ -556,7 +557,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
             if (!qwenParentId(artwork.id)) throw new Error('来源作品身份无效，请在作品册核对')
             const blob = await artworkRepository.getImage(artwork.image_id, lifetime.signal); check()
             if (!blob) throw new Error('作品原图无法读取，请重新导入本地图片')
-            source.value = await inspectMangaImage(blob, artwork.sceneTitle || '作品原图'); check()
+            source.value = await inspectDrawingImage(blob, artwork.sceneTitle || '作品原图'); check()
             for (const value of references.value) URL.revokeObjectURL(value.url)
             references.value = []; parentId.value = artwork.id
             setUrl(sourceUrl, source.value.blob); restoredInputMissing.value = false; form.prompt = ''; task.value = null

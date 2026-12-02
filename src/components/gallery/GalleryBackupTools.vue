@@ -6,7 +6,7 @@ import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useBackup, type BackupSummary } from '@/composables/useBackup'
-import { useWorkspaceMigration } from '@/composables/useWorkspaceMigration'
+import { useWorkspaceMigration } from '@/composables/useWorkspaceTransfer'
 import { useToast } from '@/composables/useToast'
 
 const route = useRoute(), router = useRouter()

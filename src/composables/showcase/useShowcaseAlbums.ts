@@ -1,5 +1,5 @@
 import { computed, type Ref } from 'vue'
-import type { ShowcaseEntry, ShowcaseEntryType } from '@/utils/showcaseManifest'
+import { canonicalShowcaseId, catalogShowcaseId, type ShowcaseEntry, type ShowcaseEntryType, type ShowcaseRating } from '@/utils/showcaseManifest'
 import type { PopularCharacter } from '@/types/character'
 import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
 
@@ -65,4 +65,38 @@ function buildShowcaseAlbums(entries: readonly ShowcaseEntry[], characters: read
 
 export function useShowcaseAlbums(entries: Readonly<Ref<readonly ShowcaseEntry[]>>, characters: () => readonly AlbumCharacter[] = () => []) {
   return computed(() => buildShowcaseAlbums(entries.value, characters()))
+}
+
+const SHOWCASE_TYPE_ORDER: Record<ShowcaseEntryType, number> = { scene: 0, popular: 1, artist: 2, lora: 3 }
+const SHOWCASE_RATING_ORDER: Record<ShowcaseRating, number> = { All: 0, R15: 1, R18: 2 }
+const showcaseCollator = new Intl.Collator('zh-CN', { numeric: true })
+
+export function orderShowcaseEntries(entries: readonly ShowcaseEntry[], characterLabel: (id: string) => string) {
+  const rows = entries.map(entry => ({ entry, character: entry.type === 'popular' ? characterLabel(entry.char) : '' }))
+  rows.sort((a, b) => {
+    const first = a.entry, second = b.entry
+    const byType = SHOWCASE_TYPE_ORDER[first.type] - SHOWCASE_TYPE_ORDER[second.type]
+    if (byType) return byType
+    if (first.type === 'popular') {
+      const byCharacter = showcaseCollator.compare(a.character, b.character) || first.char.localeCompare(second.char)
+      const byRating = SHOWCASE_RATING_ORDER[first.rating] - SHOWCASE_RATING_ORDER[second.rating]
+      if (byCharacter || byRating) return byCharacter || byRating
+    }
+    const byTitle = first.type === 'scene' ? 0 : showcaseCollator.compare(first.title, second.title)
+    return byTitle || showcaseCollator.compare(first.id, second.id) || first.id.localeCompare(second.id)
+  })
+  return rows.map(({ entry }) => entry)
+}
+
+export function showcaseDestination(entry: ShowcaseEntry, characters: ReadonlyArray<{ id: string }>, blueprints: ReadonlyArray<{ id: string; characterId?: string }>) {
+  if (entry.type === 'scene') return { to: '/prompt-builder?scene=' + encodeURIComponent(entry.id) + '&step=4', label: '在工作台打开', hint: '载入场景后可调整，不会自动生成。' }
+  if (entry.type === 'popular' && characters.some(character => character.id === entry.char)) {
+    const id = canonicalShowcaseId(entry)
+    const blueprint = blueprints.find(item => item.characterId === entry.char
+      && id === catalogShowcaseId({ kind: 'blueprint', characterId: entry.char, id: item.id }))
+    return { to: '/prompt-builder?popular=' + encodeURIComponent(entry.char) + (blueprint ? '&blueprint=' + encodeURIComponent(blueprint.id) : ''), label: blueprint ? '使用这个角色场景' : '打开角色工作台', hint: blueprint ? '载入角色与场景，不会自动生成。' : '这张样图没有对应的当前场景，仅载入角色。' }
+  }
+  if (entry.type === 'artist') return { to: '/style', label: '查看画风设置', hint: '先选择画风，再开始创作。' }
+  if (entry.type === 'lora') return { to: '/lora', label: '查看模型设置', hint: '查看模型和推荐设置。' }
+  return { to: '/popular-scenes', label: '查找角色场景', hint: '当前角色目录中未找到这张样图的角色。' }
 }

@@ -2,7 +2,8 @@ import { getCurrentInstance, getCurrentScope, onActivated, onDeactivated, onScop
 import { captureGallerySource, recordGalleryMutation } from './galleryStorage';
 import { artworkIdKey, safeImageUrl } from './galleryHelpers';
 import { confirmAction } from '@/composables/useConfirm';
-import { copyWithFeedback } from '@/composables/useCopyFeedback';
+import { copyText } from '@/utils/clipboard'
+import { showCopyResult } from '@/composables/useToast';
 import { ARTWORK_DELETE_BATCH_SIZE, ARTWORK_RESTORE_BATCH_SIZE } from '@/application/artwork/artworkRepository';
 import type { ArtworkRecord } from '@/types/artwork';
 import { storageWriteMessage } from '@/utils/storageKeys';
@@ -440,7 +441,7 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
     async function copyPrompt() {
         const item = current.value;
         if (!item?.prompt) return false;
-        return await copyWithFeedback(item.prompt, 'Prompt 已复制') && !disposed && viewActive && current.value?.id === item.id;
+        return await showCopyResult(copyText(item.prompt), 'Prompt 已复制') && !disposed && viewActive && current.value?.id === item.id;
     }
     const downloading = ref(false);
     async function downloadCurrent() {

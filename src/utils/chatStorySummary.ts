@@ -1,6 +1,6 @@
 import { profileLocalStorage as localStorage } from '@/platform/web/profileStorage'
 import { runtimeFetch } from '@/platform/runtimeUrl'
-import type { ChatMessage, ChatProvider } from '@/composables/chat/chatStorageTypes'
+import type { ChatMessage, ChatProvider } from '@/composables/chat/chatStorageState'
 import { CHAT_STORY_SUMMARY_KEY } from './storageKeys'
 
 export interface StorySummaryEntry {

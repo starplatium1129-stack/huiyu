@@ -5,7 +5,7 @@ import {
   MAX_CHAT_DRAWINGS,
 } from '@/utils/chatStorageSchema'
 import type { CompanionChatImage } from '@/types/companion'
-import type { ChatMessage, ChatState } from './chatStorageTypes'
+import type { ChatMessage, ChatState } from './chatStorageState'
 
 export function useChatBranches(state: ChatState, canWrite: () => boolean, refresh: () => boolean, save: (merge: boolean, char: string) => boolean | undefined,
   copyArchive: (source: string, target: string, forkMessageId: string, followingMessageIds: string[]) => void) {

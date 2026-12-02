@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, onUnmounted, ref, watch } from 'vue'
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
 import { createParticleSnapshot, drawParticleBody, preferredParticleCount, retargetParticles, simulateParticles, type ParticleBodyStyle, type PortraitReferenceSize, type RuntimeParticle } from '@/utils/particleSimulation'
 import {
   createParticleShape, type ParticlePoint, type ParticleShapeId, createParticleGpuRenderer,
@@ -30,7 +30,7 @@ import {
 import { loadPortraitCloud, portraitCloudIdentity, samplePortraitPoints, legibleParticleColor, lightPortraitColor, type PortraitCloud } from '@/utils/particlePortrait'
 import { registerParticleFrame } from '@/utils/particleScheduler'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
-import { useParticlePerformanceLifecycle } from '@/composables/useParticlePerformanceLifecycle'
+import { prefersReducedMotion } from '@/utils/motionPreference'
 
 const props = withDefaults(defineProps<{
   shape: ParticleShapeId
@@ -129,17 +129,49 @@ const sampling = ref({ count: 0, spacing: 0, quality: 1 })
 const snapshot = createParticleSnapshot()
 let gpuRenderer: ReturnType<typeof createParticleGpuRenderer> | undefined
 let lastDrawReport = 0
-const performance = useParticlePerformanceLifecycle({
-  rebuild: () => setShape(false), start: startLoop, stop: stopLoop, resize,
-  cancelDeferred: () => {
-    stopLoop(true)
-    if (paletteFrame) { cancelAnimationFrame(paletteFrame); paletteFrame = 0 }
-    gpuRenderer?.release(); gpuRenderer = undefined; gpuAvailable.value = false; gpuRevision.value++; bodyDirty = true
-  },
-  paletteChanged: schedulePaletteRead,
-  visible: () => visible && windowVisible,
+const active = ref(true)
+const lowEffects = ref(false)
+const reduceMotion = ref(false)
+
+function updatePreference(preference: Ref<boolean>, value: boolean, rebuild: boolean) {
+  if (preference.value === value) return
+  preference.value = value
+  if (rebuild && active.value) {
+    stopLoop()
+    setShape(false)
+    startLoop()
+  }
+}
+
+function syncEffectsPreference(rebuild = true) {
+  const { fluidEffects, reducedGlass } = document.documentElement.dataset
+  updatePreference(lowEffects, fluidEffects === 'low' || reducedGlass === 'true', rebuild)
+}
+
+function onMotionPreference() { updatePreference(reduceMotion, prefersReducedMotion(), true) }
+function onRootPreferenceChanged() {
+  onMotionPreference()
+  syncEffectsPreference()
+  if (active.value) schedulePaletteRead()
+}
+
+onActivated(() => {
+  active.value = true
+  updatePreference(reduceMotion, prefersReducedMotion(), false)
+  syncEffectsPreference(false)
+  resize()
+  startLoop()
 })
-const { lowEffects, reduceMotion } = performance
+onDeactivated(() => {
+  active.value = false
+  stopLoop(true)
+  if (paletteFrame) { cancelAnimationFrame(paletteFrame); paletteFrame = 0 }
+  gpuRenderer?.release()
+  gpuRenderer = undefined
+  gpuAvailable.value = false
+  gpuRevision.value++
+  bodyDirty = true
+})
 
 function preferredCount(): number {
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
@@ -170,7 +202,7 @@ function readPalette() {
  * 这正是深色/浅色切换卡顿的来源之一：合并到下一帧批量执行一次。
  */
 function schedulePaletteRead() {
-  if (!performance.active.value || paletteFrame) return
+  if (!active.value || paletteFrame) return
   paletteFrame = requestAnimationFrame(() => {
     paletteFrame = 0
     readPalette()
@@ -260,7 +292,7 @@ function updateAmbient(step: number) {
 /* compositor-exempt: DESIGN.md 要求交互粒子形象，Canvas/WebGL 须重绘点阵。
  * 交互保留原生刷新率，低效果 20fps，静止漂浮点 12fps，无漂浮点时停表。 */
 function draw(freeze = false) {
-  if (!context || !canvas.value || (!freeze && (!windowVisible || !performance.active.value))) return
+  if (!context || !canvas.value || (!freeze && (!windowVisible || !active.value))) return
   const ctx = context
   ctx.clearRect(0, 0, width, height)
   // Batch portrait colors, retaining distinct points in both themes.
@@ -335,7 +367,7 @@ function renderFrame(now: number) {
 }
 
 function startLoop() {
-  if (!width || !height || !performance.active.value || !visible || !windowVisible || document.hidden || reduceMotion.value) return
+  if (!width || !height || !active.value || !visible || !windowVisible || document.hidden || reduceMotion.value) return
   const nextFps = particlesMoving || pointerActive ? (lowEffects.value ? 20 : 0) : ambient.length ? AMBIENT_FPS : undefined
   if (nextFps === frameLimit && stopScheduledFrame) return
   stopScheduledFrame?.()
@@ -357,7 +389,7 @@ function stopLoop(freeze = false) {
 }
 
 function resize(entries?: ResizeObserverEntry[]) {
-  if (!host.value || !canvas.value || !performance.active.value) return
+  if (!host.value || !canvas.value || !active.value) return
   const rect = entries?.find(entry => entry.target === host.value)?.contentRect ?? host.value.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return
   const nextWidth = Math.max(1, Math.round(rect.width)), nextHeight = Math.max(1, Math.round(rect.height))
@@ -433,11 +465,11 @@ async function applyPortrait(id: string) {
 
 onMounted(() => {
   if (!host.value || !canvas.value) return
-  performance.active.value = true
-  performance.syncEffectsPreference(false)
+  active.value = true
+  syncEffectsPreference(false)
   motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)')
-  performance.onMotionPreference(motionMedia)
-  motionMedia.addEventListener('change', performance.onMotionPreference)
+  onMotionPreference()
+  motionMedia.addEventListener('change', onMotionPreference)
   resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(host.value)
   intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -446,7 +478,7 @@ onMounted(() => {
     else stopLoop()
   }, { rootMargin: '120px' })
   intersectionObserver.observe(host.value)
-  themeObserver = new MutationObserver(performance.onRootPreferenceChanged)
+  themeObserver = new MutationObserver(onRootPreferenceChanged)
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-fluid-effects', 'data-reduced-glass', 'data-motion'] })
   stopWindowVisibility = observeWindowVisibility(value => {
     windowVisible = value
@@ -461,13 +493,13 @@ onBeforeUnmount(() => stopLoop(true))
 onUnmounted(() => {
   portraitToken++; gpuRenderer?.release()
   snapshot.release()
-  performance.active.value = false
+  active.value = false
   stopLoop()
   if (paletteFrame) cancelAnimationFrame(paletteFrame)
   resizeObserver?.disconnect()
   intersectionObserver?.disconnect()
   themeObserver?.disconnect()
-  motionMedia?.removeEventListener('change', performance.onMotionPreference)
+  motionMedia?.removeEventListener('change', onMotionPreference)
   stopWindowVisibility?.()
 })
 </script>

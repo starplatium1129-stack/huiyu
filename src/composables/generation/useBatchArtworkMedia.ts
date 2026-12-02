@@ -2,7 +2,7 @@ import { computed, onActivated, onDeactivated, onUnmounted, reactive, ref, watch
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { cardPreviewImage } from '@/utils/imageThumb'
-import { useGalleryThumbnails } from '../gallery/useGalleryThumbnails'
+import { useArtworkThumbnailCache } from '../gallery/useArtworkThumbnailCache'
 import { useOriginalImage } from '../useOriginalImage'
 import type { BatchDrawJob } from './useBatchDraw'
 
@@ -53,7 +53,7 @@ export function useBatchArtworkThumbnails(options: {
     if (index >= 0) available.slice(Math.max(0, index - 2), index + 3).forEach(job => ids.add(job.id))
     return ids
   })
-  const cache = useGalleryThumbnails(() => demanded.value)
+  const cache = useArtworkThumbnailCache(() => demanded.value)
   const cards = new Map<string, Element>(), identities = new Map<string, string>(), attempted = new Map<string, string>()
   const pending = new Map<string, { controller: AbortController; identity: string }>()
   let observer: IntersectionObserver | null = null, disposed = false, revision = 0

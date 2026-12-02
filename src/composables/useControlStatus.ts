@@ -20,14 +20,12 @@ interface StatusHooks {
 
 export function useControlStatus({ showToast }: StatusHooks) {
   const tunnelActive = ref(false)
-  const sdOnline = ref(false)
   const comfyOnline = ref(false)
   const imageProvider = ref<ControlStatus['imageProvider']>(null)
   const nativeRuntimeFilesReady = ref(false)
   const ttsOnline = ref(false)
   const ollamaOnline = ref(false)
   const llamaOnline=ref(false),llamaManaged=ref(false),llamaLabel=ref('')
-  const webuiManaged = ref(false)
   const comfyManaged = ref(false)
   const ollamaModels = ref<string[]>([])
   const ollamaVram = ref(0)
@@ -38,7 +36,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const serviceChecking = ref(false)
   const statusLoaded = ref(false)
   const statusError = ref('')
-  const scripts = ref({ voiceStart: true, voiceStop: true, webui: true, comfy: true })
+  const scripts = ref({ voiceStart: true, voiceStop: true, comfy: true })
 
   // 轮询只回填没有未确认编辑的配置字段。
   const sdHost = ref('http://127.0.0.1:7860')
@@ -192,7 +190,6 @@ export function useControlStatus({ showToast }: StatusHooks) {
     statusError.value = data.ok === false ? (data.error || '服务状态暂时不可用') : ''
     tunnelActive.value = data.tunnelStatus === 'active' || data.tunnelStatus === 'connecting' || data.shareLinkAvailable
     tunnelManaged.value = data.tunnelManaged === true
-    sdOnline.value = !!data.sdOnline
     comfyOnline.value = !!data.comfyOnline
     ttsOnline.value = !!data.ttsOnline
     const engineLabels: Record<TtsEngine, string> = {
@@ -208,7 +205,6 @@ export function useControlStatus({ showToast }: StatusHooks) {
     ttsApi.value = data.ttsApi ?? null
     ollamaOnline.value = !!data.ollamaOnline
     llamaOnline.value=!!data.llama?.online;llamaManaged.value=!!data.llama?.managed;llamaLabel.value=data.llama?.label||''
-    webuiManaged.value = !!data.webuiManaged
     comfyManaged.value = !!data.comfyManaged
     ollamaModels.value = Array.isArray(data.ollamaModels) ? data.ollamaModels : []
     ollamaVram.value = Number(data.ollamaVram) || 0
@@ -252,7 +248,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     }
 
     actionBusy.value = data.operation?.status === 'running'
-    const imageOnline = data.sdOnline || data.comfyOnline
+    const imageOnline = data.comfyOnline
     imageProvider.value = data.imageProvider === undefined ? 'comfy' : data.imageProvider
     if (imageProvider.value === 'remote') {
       feedbackText.value = data.nativeRuntimeFilesReady ? '远程原生绘图已连接' : '远程原生绘图待连接'
@@ -432,7 +428,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
   }
 
   return {
-    tunnelActive, sdOnline, comfyOnline, ttsOnline, ollamaOnline, llamaOnline,llamaManaged,llamaLabel,webuiManaged, comfyManaged, ollamaModels, ollamaVram, selfHealing,
+    tunnelActive, comfyOnline, ttsOnline, ollamaOnline, llamaOnline,llamaManaged,llamaLabel,comfyManaged, ollamaModels, ollamaVram, selfHealing,
     modeBusy, operation, operationSubmitting, serviceChecking, statusLoaded, statusError, scripts,
     sdHost, comfyHost, ttsHost, ttsEngine, ttsApi, activeVoiceEngine, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice,
     tunnelStatus, tunnelManaged, shareLink, localLink, uptime, actionBusy, webBuild,

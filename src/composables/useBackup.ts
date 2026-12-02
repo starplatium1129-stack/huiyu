@@ -13,7 +13,7 @@ import { createWorkspaceBackup, parseWorkspaceBackupReceipt, createWorkspaceRest
 import { hostApi, invokeHost } from '../platform/desktop/hostApi'
 import { getDesktopRuntime, getDesktopWindowRole, onDesktopRuntime } from '../platform/desktop/runtime'
 import { registerMaintenanceParticipant } from '../platform/maintenanceParticipants'
-import { captureBackupSource, useBackupImageExport } from './useBackupImageExport'
+import { captureBackupSource, useBackupImageExport } from './useWorkspaceTransfer'
 import type { BackupFile, BackupSummary } from '@/utils/backupCore'
 import {
   BACKUP_AT_KEY,

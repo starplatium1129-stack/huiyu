@@ -50,8 +50,7 @@ import ArtworkViewerStage from '@/components/gallery/ArtworkViewerStage.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 import { useFocusTrap } from '@/composables/useFocusTrap'
-import { useArtworkInfoDrawer } from '@/composables/useArtworkInfoDrawer'
-import { useArtworkViewerSurface } from '@/composables/useArtworkViewerSurface'
+import { useArtworkInfoDrawer, useArtworkViewerSurface } from '@/composables/useArtworkViewerSurface'
 
 const props = defineProps<{ items: SceneArtworkPreview[]; sourceImage?: (id: string) => HTMLImageElement | null }>()
 const selectedId = defineModel<string | null>({ required: true })

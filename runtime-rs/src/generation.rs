@@ -234,13 +234,21 @@ impl Service {
             },
             native_images: matches!(scope, Scope::Images | Scope::Video)
                 && native_settings.engine == "native",
-            remote_images: (matches!(scope, Scope::Images)
-                && native_settings.engine == "native"
-                && native_settings.remote_serve)
+            remote_images: (matches!(scope, Scope::Images) && native_settings.engine == "native")
                 .then(|| {
+                    let owner_key = if native_settings.remote_key.len() == 64
+                        && native_settings
+                            .remote_key
+                            .bytes()
+                            .all(|b| b.is_ascii_hexdigit())
+                    {
+                        native_settings.remote_key.as_str()
+                    } else {
+                        remote_images::LOCAL_OWNER_KEY
+                    };
                     Arc::new(remote_images::Store::new(
                         config.runtime_root.clone(),
-                        &native_settings.remote_key,
+                        owner_key,
                     ))
                 }),
             native_settings,

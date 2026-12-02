@@ -99,11 +99,11 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
       loraId: '',
       generationCharacter: null,
       promptFormat: 'danbooru',
-      title: '双人稳定路线',
+      title: '旧双人配方',
       summary: 'WAI v17 · Danbooru 标签 · 宁宁/夏目双 LoRA',
       reasons: [
         '双角色身份需要同时加载两套 LoRA',
-        '沿用已经验证的双人构图与负面词策略',
+        '可查看已有双人作品并沿用画风、镜头与提示词',
       ],
       experimental: false,
     }

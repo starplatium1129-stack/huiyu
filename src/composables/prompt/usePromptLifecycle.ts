@@ -1,8 +1,7 @@
 import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
 import { computed, getCurrentInstance, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onScopeDispose, ref, watch, type Ref } from 'vue';
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
-import { applyGeneratedSceneSettings } from '@/composables/scene/applyGeneratedSceneSettings';
-import { useDirectorDerived } from '@/composables/scene/useDirectorDerived';
+import { applyGeneratedSceneSettings, useDirectorDerived } from '@/composables/scene/directorScenes';
 import { useDirectorPopular, type UseDirectorPopularInput } from '@/composables/scene/useDirectorPopular';
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine';
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession';
@@ -10,12 +9,11 @@ import type { ResultRestoreOwner } from '@/composables/generation/animaSessionCo
 import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly';
 import type { Scene } from '@/stores/promptBuilderStore';
 import { kreaStyleFields, kreaStylesFromState } from '@/utils/kreaStyleSelection';
-import type { QuickCreateSettings } from '@/utils/quickCreate';
 import { readHiddenScenes, recordSceneUsage, rememberRecent } from '@/utils/sceneUX';
 import type { usePromptDeepLink } from './usePromptDeepLink';
 import type { PromptDraftRecovery } from './usePromptWorkspace';
 import type { useTempResult } from './useTempResult';
-import type { usePromptVideoBridge } from './usePromptVideoBridge';
+import type { usePromptVideoBridge } from './usePromptResultActions';
 
 export type SceneCollection = 'core' | 'curated' | 'all';
 export type VoiceStudioHandle = { setSuggestedCaption?: (caption: string) => void };
@@ -121,33 +119,6 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
         derived, popular, sceneLimit, sceneCollection,
         setDirectorMode, setSceneCollection, selectScene, currentBlueprintData, handleLoadBlueprint,
     };
-}
-
-function applyQuickCreateSettings(
-    pb: UseDirectorPopularInput['pb'],
-    sd: UseDirectorPopularInput['sd'],
-    sdSize: Ref<string>,
-    settings: QuickCreateSettings | null,
-) {
-    if (!settings) return;
-    // 快速出图参数等同于用户已经确认过的参数。先标记 touched，避免 checkpoint
-    // 变更触发的异步 watcher 再用 model profile 覆盖刚恢复的值。
-    ['sampler', 'scheduler', 'cfg', 'steps', 'size', 'hiresFix', 'hiresUpscaler', 'hiresScale']
-        .forEach(key => pb.markParamTouched(key));
-    if (settings.checkpoint && sd.models.value.includes(settings.checkpoint)) {
-        pb.sdModelName = settings.checkpoint;
-        pb.applyModelProfile(settings.checkpoint);
-    }
-    if (settings.sampler && sd.samplers.value.includes(settings.sampler)) pb.sdParams.sampler = settings.sampler;
-    if (!settings.scheduler || sd.schedulers.value.includes(settings.scheduler)) pb.sdParams.scheduler = settings.scheduler;
-    if (settings.cfg > 0) pb.sdParams.cfg = settings.cfg;
-    if (settings.steps > 0) pb.sdParams.steps = settings.steps;
-    if (settings.size) sdSize.value = settings.size.replace('×', 'x');
-    pb.sdParams.hiresFix = settings.hiresFix;
-    if (settings.hiresUpscaler && sd.upscalers.value.includes(settings.hiresUpscaler)) {
-        pb.sdParams.hiresUpscaler = settings.hiresUpscaler;
-    }
-    if (settings.hiresScale > 0) pb.sdParams.hiresScale = settings.hiresScale;
 }
 
 export interface PromptLifecycleDeps extends
@@ -338,13 +309,10 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         // Failed navigation must never generate the fallback draft or apply quick settings.
         if (failedDeepLink || typeof query.popular === 'string' && !handledDeepLink) return;
         if (query.quick === '1' && typeof query.companionDraft !== 'string') {
-            const { quickCreateSummary, readQuickCreate } = await import('@/utils/quickCreate');
-            if (!current()) return;
-            const savedQuick = readQuickCreate();
-            applyQuickCreateSettings(pb, sd, sdSize, savedQuick);
+            if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
             // 快速出图深链：Anima 引擎必须收敛到受控路线推荐的底模（工作室角色 → MiaoMiao v1.6），
             // pro 模式不会走 applyManagedRoute，这里显式对齐到当前推荐底模。
-            if (drawEngine.value !== 'sd' && !pb.isPopular) {
+            if (!pb.isPopular) {
                 const route = await refreshManagedRoute();
                 if (!current()) return;
                 if ((route.engine === 'anima' || route.engine === 'krea2')
@@ -356,20 +324,20 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
             await nextTick();
             if (!current()) return;
             if (!engineOnline.value) {
-                pb.flash('快速出图未启动：SD WebUI 当前未连接，Prompt 已保留');
+                pb.flash(`快速出图未启动：${drawEngine.value === 'anima' ? 'Anima' : 'Krea 2'} 当前未连接，提示词已保留`);
             }
             else if (livePrompt.value) {
-                const reused = quickCreateSummary(savedQuick);
-                pb.flash(reused ? `正在快速出图 · ${reused}` : '正在使用当前推荐参数快速出图');
+                pb.flash('正在使用当前推荐参数快速出图');
                 await callGenerate();
             }
         }
         else if (query.generate === '1' && typeof query.companionDraft !== 'string') {
+            if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
             // 样张/场景抽屉的「调整后生成」：场景与词条已在上面载入，这里直接出图
             await nextTick();
             if (!current()) return;
             if (!engineOnline.value) {
-                pb.flash(`${drawEngine.value === 'anima' ? 'Anima' : drawEngine.value === 'krea2' ? 'Krea 2' : 'SD WebUI'} 未连接，场景与词条已就位，可稍后生成`);
+                pb.flash(`${drawEngine.value === 'anima' ? 'Anima' : 'Krea 2'} 未连接，场景与词条已就位，可稍后生成`);
             }
             else if (livePrompt.value) {
                 pb.flash('正在按调整后的场景生成');
@@ -419,8 +387,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
             syncAnimaCharacter(char);
             void refreshAnimaBackend();
             if (char === 'triad') {
-                setDrawEngine('sd');
-                pb.flash('Anima 与 Krea 2 首版暂不支持双角色身份构图，已切回 SD');
+                pb.flash('当前引擎不支持旧双角色配置，请重新选择角色');
             }
         }
         else

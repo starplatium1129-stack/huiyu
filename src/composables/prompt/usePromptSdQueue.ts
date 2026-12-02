@@ -2,13 +2,12 @@ import { getCurrentScope, onScopeDispose, nextTick, ref, watch } from 'vue'
 import { usePromptBuilderStore, type HistoryEntry } from '@/stores/promptBuilderStore'
 import { SD_PENDING_QUEUE_KEY, SD_QUEUE_SNAPSHOT_KEY } from '@/utils/storageKeys'
 import type { SDErrorReport, AnimaResultContext } from '@/types/anima'
-import type { useLegacySdTasks, LegacySdObserveOptions } from '@/composables/generation/useLegacySdTasks'
+import type { useLegacySdTasks, LegacySdObserveOptions, RuntimeSdAttempt } from '@/composables/generation/useLegacySdTasks'
 import { useSDQueue, type SDQueueJob } from '@/composables/generation/useSDQueue'
 import type { GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import { profileDraftStorage, profileLocalStorage as localStorage, profileRuntimeActive, writeProfileDraft } from '@/platform/web/profileStorage'
-import type { RuntimeSdAttempt } from '@/composables/generation/legacySdTaskSession'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SdResultSnapshot = Omit<SDQueueJob, 'id'> & { context: AnimaResultContext; taskId?: string }
@@ -94,16 +93,6 @@ async function preparePendingSdAttempt(job: SDQueueJob, save: Checkpoint): Promi
   const task = await getRuntimeTaskByKey(attempt.key)
   if (!task) throw new Error('上次提交尚未确认，已暂停；请先查询或移出这项任务，不会重复生成')
   return { key: attempt.key, task, cancel: () => cancelPendingSdAttempt(job, save) }
-}
-
-/** Called only after generation; these settings are a convenience, not the result record. */
-async function rememberSdResult(job: Omit<SDQueueJob, 'id'>) {
-  const { writeQuickCreate } = await import('@/utils/quickCreate')
-  writeQuickCreate({
-    checkpoint: job.checkpoint, sampler: job.sampler, scheduler: job.scheduler,
-    cfg: job.cfg, steps: job.steps, size: job.size, hiresFix: job.hiresFix,
-    hiresUpscaler: job.hiresUpscaler, hiresScale: job.hiresScale,
-  })
 }
 
 /** The owner captures the submitted job and result seed before archiving. */
@@ -215,7 +204,6 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
       deps.setResultContext?.(context)
       deps.onGenerated?.(url)
       // Best-effort recent settings must not turn a successful image into a failure.
-      void rememberSdResult(completedJob).catch(() => {})
     }
     return url
   }

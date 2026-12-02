@@ -9,7 +9,7 @@ import { usePolling } from '@/composables/usePolling'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 import { extractModelMemory, readDrawingSettings, readModelDrawingSettings, saveDrawingSettings, type DrawingModelMemory } from '@/storage/drawingSettings'
-import { backendReadiness } from './animaBackendReadiness'
+import { backendReadiness } from './animaRequest'
 import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
 import {
   ANIMA_LORA_BY_CHARACTER,

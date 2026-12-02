@@ -3,7 +3,7 @@ import { confirmAction } from '@/composables/useConfirm'
 import type { ArtworkRecord } from '@/types/artwork'
 import { getCurrentInstance, getCurrentScope, onDeactivated, onScopeDispose, ref, watch, type Ref } from 'vue'
 import type { usePromptBuilderStore, Scene } from '@/stores/promptBuilderStore'
-import { isCharKey } from '@/composables/scene/directorOptions'
+import type { CharKey } from '@/types/prompt'
 import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { COLOR_MOODS } from '@/config/promptConstants'
 import { type ScenarioCharacter, scenarioCastPrompt } from '@/config/scenarios'
@@ -14,6 +14,10 @@ import type { PromptDraftRecovery } from './usePromptWorkspace'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
+
+function isCharKey(value: unknown): value is CharKey {
+  return value === 'nene' || value === 'natsume' || value === 'triad' || value === 'none'
+}
 
 export interface PromptDeepLinkDeps {
   pb: PromptBuilderStore

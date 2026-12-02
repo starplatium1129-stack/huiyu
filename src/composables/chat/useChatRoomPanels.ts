@@ -11,7 +11,7 @@ import {
   type ChatUserProfile,
 } from '@/storage/chatPreferences'
 import type { CompanionChatImage } from '@/types/companion'
-import type { ChatMessage } from './chatStorageTypes'
+import type { ChatMessage } from './chatStorageState'
 import { chatRoomDismissGuardKey, useConversationReading, type ChatRoomDismissGuard } from './chatWindowHelpers'
 
 export type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'settings'

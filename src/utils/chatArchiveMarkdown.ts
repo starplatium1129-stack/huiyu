@@ -1,5 +1,5 @@
 import type { ChatArchive } from './chatArchive'
-import type { ChatBranch } from '@/composables/chat/chatStorageTypes'
+import type { ChatBranch } from '@/composables/chat/chatStorageState'
 import { getCompanionCharacter } from './companionRegistry'
 
 export function exportChatArchiveMarkdown(archive: ChatArchive, characterIds: string[], branches: (id: string) => Pick<ChatBranch, 'id' | 'name'>[]): string {

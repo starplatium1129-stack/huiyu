@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import { computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { routeRecovery } from '@/composables/useRouteRecovery'
+import { routeRecovery } from '@/router/navigationRequests'
 import { getDesktopWindowRole } from '@/platform/desktop/runtime'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 const router = useRouter()

@@ -34,7 +34,7 @@ import ArchiveIcon from './visual/ArchiveIcon.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import CompanionImportRecovery from './CompanionImportRecovery.vue'
-import type { LocalImageImportRecovery } from '../composables/useLocalImageImportRecovery'
+import type { LocalImageImportRecovery } from '../composables/useCompanionClipboardImport'
 
 const props = defineProps<{ recovery: LocalImageImportRecovery; characterId: string; compact?: boolean }>()
 const open = ref(false), revealed = ref(false)

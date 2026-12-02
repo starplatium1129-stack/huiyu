@@ -7,7 +7,7 @@ const CompanionDrawingBatchCard = defineAsyncComponent(() => import('./Companion
 </script>
 
 <script setup lang="ts">
-import type { ChatMessage } from '@/composables/chat/chatStorageTypes'
+import type { ChatMessage } from '@/composables/chat/chatStorageState'
 
 defineProps<{ message: ChatMessage }>()
 </script>

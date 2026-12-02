@@ -13,7 +13,7 @@
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
-import type { ExplorerScene } from '@/composables/scene/sceneExplorerPresentation'
+import type { ExplorerScene } from '@/composables/scene/useSceneExplorerFilters'
 const props = defineProps<{ scene?: ExplorerScene; artwork?: { src: string; alt: string }; icon: ArchiveIconName; full?: boolean }>()
 const { image, src, loaded, failed } = useRuntimeImage(() => props.artwork?.src || (props.scene
   ? `/scene-showcase/${props.full ? 'images' : 'thumbs'}/${props.scene.id.toLowerCase().replace(/[^a-z0-9_-]/g, '')}.jpg` : ''))

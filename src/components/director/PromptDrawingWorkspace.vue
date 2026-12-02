@@ -327,7 +327,7 @@ import { defineAsyncComponent, ref } from 'vue'
 import { DropdownMenuItem, ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
-import { useDirectorLayout } from '@/composables/prompt/useDirectorLayout'
+import { useDirectorLayout, useDrawingWorkspaceControls } from '@/composables/prompt/useDirectorLayout'
 import DirectorResizeHandle from '@/components/director/DirectorResizeHandle.vue'
 import DirectorLayoutControls from '@/components/director/DirectorLayoutControls.vue'
 import DeferredDialogHost from '@/components/director/DeferredDialogHost.vue'
@@ -343,22 +343,20 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import GenerationActionBar from '@/components/director/GenerationActionBar.vue'
 import GenerationSizePicker from '@/components/director/GenerationSizePicker.vue'
 import { usePromptWorkspace } from '@/composables/prompt/usePromptWorkspace'
-import {
-  loadCharacterPanel,
-  loadGeneratedSceneDialog,
-  loadHistoryPanel,
-  loadHistoryReuseDialog,
-  loadImageTools,
-  loadInspectorDelivery,
-  loadInspectorPrompt,
-  loadInspectorRender,
-  loadMaterialScenes,
-  loadNativeControls,
-  loadNativePrompt,
-  loadStoryPanel,
-  useDrawingCanvas,
-  useDrawingWorkspaceControls,
-} from '@/composables/prompt/useDrawingWorkspaceControls'
+import { useDrawingCanvas } from '@/composables/prompt/useNativeDrawing'
+
+const loadGeneratedSceneDialog = () => import('@/components/maintenance/GeneratedSceneDialog.vue')
+const loadInspectorRender = () => import('@/components/director/PromptInspectorRender.vue')
+const loadInspectorPrompt = () => import('@/components/director/PromptInspectorPrompt.vue')
+const loadInspectorDelivery = () => import('@/components/director/PromptInspectorDelivery.vue')
+const loadHistoryReuseDialog = () => import('@/components/director/HistoryReuseDialog.vue')
+const loadHistoryPanel = () => import('@/components/HistoryPanel.vue')
+const loadStoryPanel = () => import('@/components/director/DirectorStoryPanel.vue')
+const loadCharacterPanel = () => import('@/components/director/DirectorCharacterPanel.vue')
+const loadMaterialScenes = () => import('@/components/director/PromptMaterialScenes.vue')
+const loadImageTools = () => import('@/components/director/DirectorImageTools.vue')
+const loadNativeControls = () => import('@/components/director/NativeDrawingControls.vue')
+const loadNativePrompt = () => import('@/components/director/NativeDrawingPrompt.vue')
 
 const OutfitOverrideNotice = defineAsyncComponent(() => import('@/components/director/OutfitOverrideNotice.vue'))
 const PromptResultDialogs = defineAsyncComponent(() => import('@/components/director/PromptResultDialogs.vue'))

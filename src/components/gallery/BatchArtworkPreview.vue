@@ -24,8 +24,7 @@
 import { computed, nextTick, onMounted, ref, useId, watch } from 'vue'
 import { hasBatchArtwork, useBatchArtworkOriginal, type BatchArtworkJob } from '@/composables/generation/useBatchArtworkMedia'
 import { useFluidDialog } from '@/composables/useFluidDialog'
-import { useArtworkViewerSurface } from '@/composables/useArtworkViewerSurface'
-import { useArtworkInfoDrawer } from '@/composables/useArtworkInfoDrawer'
+import { useArtworkViewerSurface, useArtworkInfoDrawer } from '@/composables/useArtworkViewerSurface'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ArtworkViewerStage from './ArtworkViewerStage.vue'
 

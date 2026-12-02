@@ -4,14 +4,12 @@ import { createPinia } from 'pinia'
 import { initializePlatform, isDesktopHost } from './platform/initializePlatform'
 import { setStartupProfile } from './platform/startupProfile'
 import { getDesktopWindowRole } from './platform/desktop/runtime'
-import { attachDesktopWorkspace } from './composables/useDesktopWorkspace'
-import { installRouteRecovery } from './composables/useRouteRecovery'
-import { installNavigationFeedback } from './composables/useNavigationFeedback'
 import { initializeTheme } from './composables/useTheme'
 import { initializeDesktopPreferences, installDesktopInteraction, useDesktopPreferences } from './composables/useDesktopInteraction'
 import { installFluidGlass, glassOptics } from './utils/fluidGlass'
 import { installDesktopZoom } from './composables/useDesktopZoom'
 import { contentMotion, installContentMotion } from './directives/contentMotion'
+
 // 入口只加载主题、utilities 和跨页面材质。场景卡片、色彩卡和查看器
 // 样式由实际使用它们的组件/页面导入，与 director/chat 一起按路由加载。
 import './assets/css/design-system.css'
@@ -31,8 +29,7 @@ import './assets/css/interaction-motion.css'
 // mutations/cleanup keep their own fail-closed checks in that environment.
 let disposed = false
 let stopUi = () => {}
-let stopNavigationFeedback = () => {}
-let stopDesktopWorkspace = () => {}
+let stopNavigation = () => {}
 let stopPlatform = () => {}
 let stopFontLoad = () => {}
 let stopFontPreference = () => {}
@@ -49,12 +46,13 @@ void (async () => {
   if (webHome) void import('./views/HomeView.vue').catch(() => {})
   let root: Component
   const app = createApp(() => h(root)).directive('content-motion', contentMotion).directive('glass-optics', glassOptics).use(createPinia())
-  const routerReady = import('./router').then(async ({ default: router }) => {
+  const routerReady = Promise.all([
+    import('./router'),
+    import('./router/workspaceNavigation'),
+  ]).then(async ([{ default: router }, { attachNavigation }]) => {
     if (disposed) return
-    installRouteRecovery(router)
-    stopNavigationFeedback = installNavigationFeedback(router)
     const atelier = role === 'atelier'
-    if (atelier) stopDesktopWorkspace = attachDesktopWorkspace(router)
+    stopNavigation = attachNavigation(router, atelier)
     const resolvingStartPage = atelier && router.options.history.location === '/'
     app.use(router)
     // Keep the title bar, connection status and recovery actions available
@@ -135,8 +133,7 @@ if (import.meta.hot) import.meta.hot.dispose(() => {
   disposed = true
   stopUi()
   stopPlatform()
-  stopNavigationFeedback()
-  stopDesktopWorkspace()
+  stopNavigation()
   stopFontLoad()
   stopFontPreference()
   void stopArtworkSession().catch(() => {})

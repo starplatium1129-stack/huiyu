@@ -5,13 +5,12 @@ import {
 } from '@/composables/generation/useAnimaSession'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
-import type { usePromptAssembly } from '@/composables/prompt/usePromptAssembly'
 import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly'
 import type { AnimaPhase, AnimaResult } from '@/types/anima'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'
 import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
-import { buildAnimaRequest as buildBoundAnimaRequest } from '@/composables/generation/buildAnimaRequest'
+import { buildAnimaRequest as buildBoundAnimaRequest } from '@/composables/generation/animaRequest'
 import {
   DRAW_ENGINE_SETTING,
   settingsRepository,
@@ -21,7 +20,6 @@ import {
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SDGenerate = ReturnType<typeof useLegacySdTasks>
 type AnimaSession = ReturnType<typeof useAnimaSession>
-type StudioAssembly = ReturnType<typeof usePromptAssembly>
 type UnifiedAssembly = ReturnType<typeof useUnifiedPromptAssembly>
 
 export interface UseDirectorEngineInput {
@@ -41,9 +39,7 @@ export interface UseDirectorEngineInput {
   /** 组装层输出：宿主在组装 composables 创建后注入（引擎请求装配的懒依赖） */
   livePrompt: UnifiedAssembly['positivePrompt']
   effectiveNegative: UnifiedAssembly['negativePrompt']
-  modelProfile: StudioAssembly['modelProfile']
   modelProfileView: UnifiedAssembly['modelProfile']
-  popularProfile: UnifiedAssembly['popular']['profile']
   flash: (message: string) => void
 }
 
@@ -68,9 +64,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     clearAnimaResult,
     livePrompt,
     effectiveNegative,
-    modelProfile,
     modelProfileView,
-    popularProfile,
     flash,
   } = input
 
@@ -226,7 +220,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     try {
       const request = buildBoundAnimaRequest({ subject: pb.subject, char: pb.char, state: animaState.value,
         multiCast: pb.castRequiresNoLora,
-        profile: pb.isPopular ? popularProfile.value : modelProfile.value,
+        profile: modelProfileView.value,
         prompt: livePrompt.value, negative: effectiveNegative.value })
       if (!preview) updateAnimaPromptState()
       return request

@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import FluidTransition from './visual/FluidTransition.vue'
-import type { LocalImageImportRecovery } from '../composables/useLocalImageImportRecovery'
+import type { LocalImageImportRecovery } from '../composables/useCompanionClipboardImport'
 const props = defineProps<{ recovery: LocalImageImportRecovery }>()
 const input = ref<HTMLInputElement>(), heading = ref<HTMLElement>()
 const status = computed(() => props.recovery.status.value)

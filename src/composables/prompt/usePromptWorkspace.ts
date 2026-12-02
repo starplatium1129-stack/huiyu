@@ -1,11 +1,12 @@
-import { useGeneratedSceneCapture } from './useGeneratedSceneCapture';
+import {
+  useGeneratedSceneCapture, usePromptVideoBridge, snapshotResult, useCompareSnapshots,
+  type ResultSnapshot,
+} from './usePromptResultActions';
 import {
     BUSY_HINT,
     createPromptWorkspaceBindings,
-    snapshotResult,
     useDrawingNavigation,
     useGenerationPresentation,
-    type ResultSnapshot,
 } from './promptPanelBindings';
 import { usePromptWorkspaceActions, useResultRestoreOwner } from './usePromptWorkspaceActions';
 
@@ -17,14 +18,12 @@ import { usePromptDeepLink } from '@/composables/prompt/usePromptDeepLink';
 import { usePromptSdQueue } from '@/composables/prompt/usePromptSdQueue';
 import { legacySdHistoryFields } from '@/application/artwork/taskResultHistory';
 
-import { usePromptVideoBridge } from '@/composables/prompt/usePromptVideoBridge';
 import { useTempResult } from '@/composables/prompt/useTempResult';
 
 import { usePromptLifecycle, usePromptMaterials, type VoiceStudioHandle } from './usePromptLifecycle';
 import { usePromptHistoryReuse } from './usePromptHistoryApply';
 import type { ArtworkRecord } from '@/types/artwork';
 import { useDirectorEngine, type UseDirectorEngineInput } from '@/composables/scene/useDirectorEngine';
-import { useCompareSnapshots } from '@/composables/useCompareSnapshots';
 import { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly';
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore';
 import { useSceneStore } from '@/stores/sceneStore';
@@ -126,9 +125,9 @@ function usePromptRenderControls({ pb, sdSize, drawEngine, animaState, livePromp
     }
     function engineTitle(engineName: DrawEngine) {
         if (generationBusy.value) return BUSY_HINT;
-        if (engineName === 'sd') return pb.isPopular ? '热门角色仅支持 Anima 无 LoRA 或 Krea 2' : undefined;
+        if (engineName === 'sd') return '旧 SD 成片仅供查看';
         if (!pb.isPopular && pb.char === 'triad' && !supportsDualCharacter(engineName)) {
-            return '双人模式请使用 SD 引擎';
+            return '当前引擎不支持旧双角色配置，请重新选择角色';
         }
         return undefined;
     }
@@ -222,7 +221,6 @@ export function usePromptWorkspace() {
     const effectiveNegative = unified.negativePrompt;
     const previewPromptView = unified.previewPrompt;
     const modelProfileView = unified.modelProfile;
-    const popular = unified.popular;
     // ── 反推服装顶替（2026-08-29）────────────────────────────────────────────
     const outfitOverridden = computed(() => Boolean(pb.outfitOverride?.tokens.length
         && (!pb.castRequiresNoLora || pb.outfitOverride.presetId)));
@@ -241,9 +239,7 @@ export function usePromptWorkspace() {
         clearAnimaResult,
         livePrompt,
         effectiveNegative,
-        modelProfile,
         modelProfileView,
-        popularProfile: popular.profile,
         flash: message => pb.flash(message),
     });
     const { setDrawEngine, applyRecommendedSize, displayResultUrl, displayResultSeed, drawEngineLabel, generationStatusText, engineOnline, generationBusy: engineGenerationBusy, generationProgress, generationError, generationStopped, engineStatusText, recheckEngineConnection, generationPresetSummary, updateAnimaPromptState } = engine;

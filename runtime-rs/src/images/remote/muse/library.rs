@@ -18,11 +18,7 @@ struct SceneRecipe {
 }
 
 pub(super) fn unavailable() -> ApiError {
-    ApiError::new(
-        503,
-        "SCENE_RECIPES_UNAVAILABLE",
-        "远程资料未安装，请同步桌面端",
-    )
+    ApiError::new(503, "SCENE_RECIPES_UNAVAILABLE", "远程资料未安装，请同步桌面端")
 }
 
 pub(super) fn open_bundled_library(config: &crate::config::Config) -> Result<Connection> {
@@ -38,6 +34,99 @@ pub(super) fn open_bundled_library(config: &crate::config::Config) -> Result<Con
     Ok(db)
 }
 
+pub(super) fn open_catalog(config: &crate::config::Config) -> Result<crate::catalog::Catalog> {
+    crate::catalog::Catalog::open_readonly(crate::catalog::Options::from_config(config))
+}
+
+fn wardrobe_entry<T>(
+    db: &Connection,
+    id: &str,
+    read: impl FnOnce(&rusqlite::Row<'_>) -> rusqlite::Result<T>,
+) -> Result<Option<T>> {
+    Ok(db.query_row("SELECT * FROM studio_wardrobe WHERE id=?1", [id], read).optional()?)
+}
+
+pub(super) fn studio_outfit_tags(db: &Connection, id: &str) -> Result<Option<(String, String)>> {
+    wardrobe_entry(db, id, |row| Ok((row.get("character")?, row.get("tags")?)))
+}
+
+pub(super) fn qualified_outfit_id(character: &str, outfit: &str) -> String {
+    if outfit.contains('/') { outfit.to_owned() } else { format!("{character}/{outfit}") }
+}
+
+pub(super) enum CharacterId<'a> {
+    Exact(&'a str),
+    Cast(&'a str),
+}
+
+impl CharacterId<'_> {
+    pub(super) fn record(self, catalog: &crate::catalog::Catalog) -> Result<huiyu_catalog::catalog::Record> {
+        let get = |id: &str| catalog.get("character", id);
+        let raw = match self {
+            Self::Exact(id) => return get(id),
+            Self::Cast(raw) => raw,
+        };
+        let resolved = catalog.remote_character_id(raw)?;
+        match get(&resolved) {
+            Err(error)
+                if error.code == "CATALOG_NOT_FOUND"
+                    || (resolved == raw && error.code == "INVALID_REQUEST") =>
+            {
+                let id = catalog.cast_character_alias_id(raw)?.ok_or_else(|| {
+                    ApiError::new(
+                        404,
+                        "CAST_CHARACTER_NOT_FOUND",
+                        format!("未找到角色 {raw}，请先用 catalog --kind character 确认角色 ID"),
+                    )
+                })?;
+                get(&id)
+            }
+            result => result,
+        }
+    }
+}
+
+pub(super) fn identity_prose(data: &Value, style: text::Prose) -> Option<String> {
+    data["popular"]["identityProse"]
+        .as_str()
+        .and_then(text::nonempty)
+        .map(|text| style.identity_without_outfit(text))
+}
+
+pub(super) fn display_name(data: &Value) -> Option<&str> {
+    data["popular"]["displayName"].as_str().or_else(|| data["profile"]["name"].as_str())
+}
+
+pub(super) fn scene_record(
+    catalog: &crate::catalog::Catalog,
+    kind: Option<&str>,
+    id: &str,
+) -> Result<huiyu_catalog::catalog::Record> {
+    match kind {
+        Some(kind @ ("scene" | "blueprint")) => catalog.get(kind, id),
+        Some("prompt") | None => catalog.get("scene", id).or_else(|_| {
+            catalog.get("blueprint", id).map_err(|_| {
+                ApiError::new(404, "SCENE_RECIPE_NOT_FOUND", format!("未找到目录场景或蓝图 {id}"))
+            })
+        }),
+        Some(_) => Err(ApiError::invalid(
+            "多角色同框仅支持搭配 scene 或 blueprint 目录场景，不能与 outfit/manga 混用",
+        )),
+    }
+}
+
+pub(super) fn scene_caption<'a>(data: &'a Value, order: [&str; 2]) -> Option<&'a str> {
+    order.into_iter().find_map(|key| data[key].as_str()).and_then(text::nonempty)
+}
+
+pub(super) fn adult_scene_prose(data: &Value) -> Option<&str> {
+    (data["adult"] == true).then(|| data["nsfwProse"].as_str().and_then(text::nonempty)).flatten()
+}
+
+pub(super) fn recommended_size(data: &Value) -> Option<(u64, u64)> {
+    data["recommendedSize"].as_str().and_then(submission::parse_size)
+}
+
 pub(super) fn studio_wardrobe(
     config: &crate::config::Config,
     query: &crate::catalog::Query,
@@ -47,18 +136,11 @@ pub(super) fn studio_wardrobe(
         "SELECT id,character,title FROM studio_wardrobe
          WHERE (?1='' OR character=?1) AND (?2='' OR instr(terms,?2)>0) ORDER BY rowid",
     )?;
-    let rows = statement.query_map(
-        [
-            query.character.as_str(),
-            &query.search.trim().to_lowercase(),
-        ],
-        |row| {
-            Ok(
-                json!({"id":row.get::<_, String>(0)?, "characterId":row.get::<_, String>(1)?,
-            "title":row.get::<_, String>(2)?, "kind":"outfit", "category":"Clothing", "rating":"Unrated"}),
-            )
-        },
-    )?;
+    let rows =
+        statement.query_map([query.character.as_str(), &query.search.trim().to_lowercase()], |row| {
+            Ok(json!({"id":row.get::<_, String>(0)?, "characterId":row.get::<_, String>(1)?,
+            "title":row.get::<_, String>(2)?, "kind":"outfit", "category":"Clothing", "rating":"Unrated"}))
+        })?;
     Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
 }
 
@@ -73,9 +155,7 @@ impl RecipeLibrary {
     pub(super) fn new(config: &crate::config::Config, loras: PathBuf) -> Result<Self> {
         Ok(Self {
             db: open_bundled_library(config)?,
-            catalog: crate::catalog::Catalog::open_readonly(crate::catalog::Options::from_config(
-                config,
-            ))?,
+            catalog: open_catalog(config)?,
             snapshots: config.app_root.join("data/catalog"),
             loras,
         })
@@ -124,24 +204,30 @@ impl RecipeLibrary {
     fn read(&self, kind: &str, id: &str, outfit: Option<&str>) -> Result<SceneRecipe> {
         let bytes: Vec<u8> = self
             .db
-            .query_row(
-                "SELECT recipe FROM recipes WHERE kind=?1 AND id=?2",
-                [kind, id],
-                |row| row.get(0),
-            )
+            .query_row("SELECT recipe FROM recipes WHERE kind=?1 AND id=?2", [kind, id], |row| row.get(0))
             .optional()?
             .ok_or_else(recipe_missing)?;
         let mut decoded = Vec::new();
-        DeflateDecoder::new(bytes.as_slice())
-            .take(131073)
-            .read_to_end(&mut decoded)?;
+        DeflateDecoder::new(bytes.as_slice()).take(131073).read_to_end(&mut decoded)?;
         if decoded.len() > 131072 {
             return Err(unavailable());
         }
         if let Some(outfit) = outfit {
-            let alternate: Vec<u8> = self.db.query_row("SELECT recipe FROM outfit_overrides WHERE kind=?1 AND scene=?2 AND outfit=?3",
-                [kind, id, outfit], |row| row.get(0)).optional()?.ok_or_else(|| ApiError::new(422, "OUTFIT_INCOMPATIBLE",
-                    "这套服装不能用于该场景，请选同一角色的完整服装 ID；多人和无角色场景需要保留原配方"))?;
+            let alternate: Vec<u8> = self
+                .db
+                .query_row(
+                    "SELECT recipe FROM outfit_overrides WHERE kind=?1 AND scene=?2 AND outfit=?3",
+                    [kind, id, outfit],
+                    |row| row.get(0),
+                )
+                .optional()?
+                .ok_or_else(|| {
+                    ApiError::new(
+                        422,
+                        "OUTFIT_INCOMPATIBLE",
+                        "这套服装不能用于该场景，请选同一角色的完整服装 ID；多人和无角色场景需要保留原配方",
+                    )
+                })?;
             let mut reader = Decompress::new(false);
             reader.set_dictionary(&decoded).map_err(|_| unavailable())?;
             let mut replacement = Vec::with_capacity(131073);
@@ -174,9 +260,7 @@ impl RecipeLibrary {
                 ("outfit".into(), id, None)
             }
             _ => {
-                return Err(ApiError::invalid(
-                    "请指定目录 id、独立 outfitId 或自定义 prompt",
-                ));
+                return Err(ApiError::invalid("请指定目录 id、独立 outfitId 或自定义 prompt"));
             }
         };
         if id.is_empty()
@@ -198,9 +282,7 @@ impl RecipeLibrary {
             }
         };
         if scene.has_edit_fields() && family != "anima" {
-            return Err(ApiError::invalid(
-                "目录出图的参考底图、蒙版和构图控制仅适用于 Anima",
-            ));
+            return Err(ApiError::invalid("目录出图的参考底图、蒙版和构图控制仅适用于 Anima"));
         }
         let (max_seed, variants) = submission::limits(&scene, family)?;
         let mut recipe = self.read(&kind, id, outfit)?;
@@ -218,10 +300,7 @@ impl RecipeLibrary {
         {
             recipe.sources.push(source);
         }
-        if !self
-            .catalog
-            .matches_bundled_records(&self.snapshots, &recipe.sources)?
-        {
+        if !self.catalog.matches_bundled_records(&self.snapshots, &recipe.sources)? {
             return Err(ApiError::new(
                 409,
                 "SCENE_RECIPE_CHANGED",
@@ -238,15 +317,13 @@ impl RecipeLibrary {
         };
         let fields = payload.as_object_mut().ok_or_else(unavailable)?;
         fields.insert("modelId".into(), json!(model));
-        if family == "krea2" && let Some(spec) = generation::native::adapters::model(model) {
+        if family == "krea2"
+            && let Some(spec) = generation::native::adapters::model(model)
+        {
             fields.insert("steps".into(), spec["steps"].clone());
             fields.insert("cfg".into(), spec["cfg"].clone());
         }
-        scene.apply_styles(&mut payload, family)?;
-        scene.apply_tea_cache_options(&mut payload, family)?;
-        scene.apply_moss_options(&mut payload, family)?;
-        scene.apply_edit_options(&mut payload, family)?;
-        submission::apply_upscale(&mut payload, family, scene.upscale)?;
+        scene.apply_options(&mut payload, family)?;
         let size = submission::dimensions(scene.width, scene.height)?;
         if let Some((width, height)) = size {
             if family == "moss-image" {
@@ -259,8 +336,7 @@ impl RecipeLibrary {
             || family == "krea2"
             || size.is_some()
             || scene.upscale.is_some()
-            || scene.tea_cache.is_some()
-            || scene.tea_cache_thresh.is_some()
+            || scene.has_tea_cache()
             || scene.has_styles()
             || scene.has_edit_fields()
         {
@@ -293,9 +369,96 @@ pub(super) struct PreparedScene {
 }
 
 pub(super) fn recipe_missing() -> ApiError {
-    ApiError::new(
-        404,
-        "SCENE_RECIPE_NOT_FOUND",
-        "该记录没有打包的出图配方，请确认 kind 和完整 id",
-    )
+    ApiError::new(404, "SCENE_RECIPE_NOT_FOUND", "该记录没有打包的出图配方，请确认 kind 和完整 id")
+}
+
+pub(super) mod details {
+    use super::*;
+
+    pub(in super::super) async fn recipe_detail(
+        State(state): State<crate::AppState>,
+        Extension(muse): Extension<Arc<Muse>>,
+        Path((kind, id)): Path<(String, String)>,
+    ) -> Response {
+        if let Some(response) = muse.search_limit.check(false) {
+            return response;
+        }
+        http::response(describe(&state, kind, id).await, StatusCode::OK)
+    }
+
+    pub(in super::super) async fn describe(
+        state: &crate::AppState,
+        kind: String,
+        id: String,
+    ) -> Result<Value> {
+        state.host.check_running()?;
+        let config = state.config.clone();
+        tokio::task::spawn_blocking(move || lookup_detail(&config, &kind, &id))
+            .await
+            .map_err(|_| unavailable())?
+    }
+
+    fn lookup_detail(config: &crate::config::Config, kind: &str, id: &str) -> Result<Value> {
+        if !matches!(kind, "character" | "scene" | "blueprint" | "outfit") || id.is_empty() || id.len() > 180
+        {
+            return Err(ApiError::invalid("请选择目录返回的场景、蓝图或服装 ID"));
+        }
+        if kind == "character" {
+            let catalog = open_catalog(config)?;
+            let id = catalog.remote_character_id(id)?;
+            let record = CharacterId::Exact(&id).record(&catalog)?;
+            let profile = &record.data["profile"];
+            let popular = &record.data["popular"];
+            return Ok(json!({"character": {
+                "id": id, "title": profile.get("name").unwrap_or(&popular["displayName"]),
+                "franchise": popular.get("franchise").unwrap_or(&profile["source"]),
+                "characterTokens": popular["characterTokens"], "copyrightTokens": popular["copyrightTokens"],
+                "identityTokens": popular["identityTokens"], "identityProse": popular["identityProse"],
+                "visualDna": profile["visual_dna"]
+            }}));
+        }
+
+        let library = RecipeLibrary::new(config, PathBuf::new())?;
+        let bundled: bool = library.db.query_row(
+            "SELECT EXISTS(SELECT 1 FROM recipes WHERE kind=?1 AND id=?2)",
+            [kind, id],
+            |row| row.get(0),
+        )?;
+        let models = || if bundled { json!(recipe_models()) } else { json!([]) };
+        if kind == "outfit" {
+            let mut detail = if id.starts_with("studio/") {
+                let (character, title, tags): (String, String, String) =
+                    wardrobe_entry(&library.db, id, |row| {
+                        Ok((row.get("character")?, row.get("title")?, row.get("tags")?))
+                    })?
+                    .ok_or_else(recipe_missing)?;
+                json!({"characterId": character, "title": title, "tokens": serde_json::from_str::<Value>(&tags)?, "rating": "Unrated"})
+            } else {
+                let record = library.catalog.get(kind, id)?;
+                let outfit = &record.data["outfit"];
+                json!({
+                    "characterId": record.data["characterId"], "title": outfit["name"], "tokens": outfit["tokens"],
+                    "prose": outfit["prose"], "rating": library.catalog.remote_rating(kind, id)?
+                })
+            };
+            detail["id"] = json!(id);
+            detail["kind"] = json!(kind);
+            detail["compatibleModels"] = models();
+            return Ok(json!({"outfit": detail}));
+        }
+        let record = scene_record(&library.catalog, Some(kind), id)?;
+        let data = &record.data;
+        let (seed, source) = if let Some(seed) = data["seed"].as_u64().filter(|seed| *seed <= MAX_SEED) {
+            (Some(seed), Some("scene"))
+        } else {
+            let seed = data["audit"]["seed"].as_u64().filter(|seed| *seed <= MAX_SEED);
+            (seed, seed.map(|_| "reference"))
+        };
+        Ok(json!({"scene": {
+            "kind": kind, "id": id, "title": data["title"],
+            "characterId": data.get("characterId").unwrap_or(&data["char"]), "outfitId": data["outfitId"],
+            "size": data["recommendedSize"], "seed": seed, "seedSource": source,
+            "variants": 1, "maxVariants": MAX_VARIANTS, "hasBundledRecipe": bundled, "compatibleModels": models()
+        }}))
+    }
 }

@@ -16,7 +16,7 @@
 import { nextTick, onMounted, onUnmounted, shallowRef, watch } from 'vue'
 import type { Component, ShallowRef } from 'vue'
 import { useRoute } from 'vue-router'
-import { openGlobalSearch, useGlobalSearchRequest } from '@/composables/useGlobalSearch'
+import { openGlobalSearch, useGlobalSearchRequest } from '@/router/navigationRequests'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 

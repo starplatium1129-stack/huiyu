@@ -79,8 +79,7 @@ import { runtimeResourceCors } from '@/platform/runtimeUrl'
 
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { useImageViewport } from '@/composables/useImageViewport'
-import { useViewerImage } from '@/composables/useViewerImage'
+import { useImageViewport, useViewerImage } from '@/composables/useImageViewport'
 
 const props = defineProps<{
   src: string

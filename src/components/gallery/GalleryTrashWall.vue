@@ -14,7 +14,7 @@
     <ArchiveStatePanel v-else-if="trashError" kind="error" heading-level="h2" title="回收站读取失败" :message="trashError" :compact="!!trashItems.length">
       <button class="btn btn-primary" type="button" :disabled="trashClearing" @click="emit('reload')">重新读取</button>
     </ArchiveStatePanel>
-    <template v-if="trashItems.length">
+    <ArtworkHistoryThumbnails v-if="trashItems.length" v-slot="{ thumbs }" :items="thumbnailItems" active>
       <article
         v-for="entry in visibleEntries"
         :key="entry.id"
@@ -23,9 +23,9 @@
       >
         <div class="artwork-media" style="--art-ratio: 1">
           <img :crossorigin="runtimeResourceCors()"
-            v-if="thumbs[entry.id]"
+            v-if="thumbs.get(String(entry.id))"
             class="artwork-image"
-            :src="resolveRuntimeUrl(thumbs[entry.id])"
+            :src="resolveRuntimeUrl(thumbs.get(String(entry.id)))"
             :alt="trashPrompt(entry)"
             loading="lazy"
             decoding="async"
@@ -46,7 +46,7 @@
           </StudioTooltip>
         </div>
       </article>
-    </template>
+    </ArtworkHistoryThumbnails>
     <StudioPagination
       v-if="pageCount > 1"
       v-model="page"
@@ -63,7 +63,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useHistoryThumbnails } from '@/composables/prompt/useHistoryThumbnails'
+import ArtworkHistoryThumbnails from './ArtworkHistoryThumbnails.vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -88,10 +88,7 @@ const pageCount = computed(() => Math.max(1, Math.ceil(props.trashItems.length /
 watch(pageCount, count => { page.value = Math.min(page.value, count) }, { flush: 'sync' })
 const visibleEntries = computed(() => props.trashItems.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 // Metadata stays complete for restore/clear; only the visible page owns image reads.
-const thumbs = useHistoryThumbnails(
-  () => visibleEntries.value.map(entry => ({ id: entry.id, image_id: entry.imageIds?.[0] })),
-  () => true,
-)
+const thumbnailItems = computed(() => visibleEntries.value.map(entry => ({ id: entry.id, image_id: entry.imageIds?.[0] })))
 
 const emit = defineEmits<{
   (e: 'restore', id: string | number): void

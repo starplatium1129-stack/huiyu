@@ -8,6 +8,8 @@ use std::{
     path::{Path, PathBuf},
 };
 
+pub(crate) const LOCAL_OWNER_KEY: &str = "huiyu-in-process-local-owner";
+
 const RESULT_TTL: i64 = 48 * 60 * 60 * 1000;
 const HISTORY_TTL: i64 = 7 * 24 * 60 * 60 * 1000;
 const RESULT_BUDGET: i64 = 2 * 1024 * 1024 * 1024;

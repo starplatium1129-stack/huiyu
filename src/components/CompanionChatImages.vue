@@ -102,12 +102,13 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, useId, watch } from 'vue'
 import type { CompanionChatImage } from '@/types/companion'
-import { companionImageKey as identity, useCompanionImageMedia } from '@/composables/chat/useCompanionImageMedia'
+import {
+  companionImageKey as identity, useCompanionImageMedia, useDraggableDialog,
+} from '@/composables/chat/useCompanionImageViewer'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import ZoomableImageViewer from '@/components/visual/ZoomableImageViewer.vue'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
-import { useDraggableDialog } from '@/composables/useDraggableDialog'
 
 const dialogTitleId = useId()
 

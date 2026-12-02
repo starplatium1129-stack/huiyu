@@ -1,10 +1,56 @@
-import { ref, readonly, onUnmounted, getCurrentInstance } from 'vue'
+import { ApiClientError } from '@/api/client'
+import { ref, readonly, onUnmounted, getCurrentInstance, type Ref } from 'vue'
 import { legacySdResultFacts, type LegacySdResultInput } from '@/application/artwork/taskResultHistory'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import type { TaskRecord } from '../../../types/tasks'
-import type { RuntimeSdAttempt } from './legacySdTaskSession'
 import type { AnimaResultContext } from '@/types/anima'
 import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
+
+/** Display projection of one runtime attempt; the runtime's task state stays authoritative. */
+function runtimeSdFailure(error: unknown, stopped: boolean, accepted: boolean, cancelRequested: boolean) {
+  if (error instanceof AcceptedTaskTerminalError) return {
+    message: error.status === 'cancelled' ? '任务已取消' : '生成失败', error: error.status === 'failed' ? error.message : '' }
+  if (stopped || error instanceof Error && error.name === 'AbortError') {
+    return {
+      message: cancelRequested ? '已请求取消，请在任务中心核对' : '已停止查看，任务仍由运行时管理', error: '' }
+  }
+  const rejected = !accepted && error instanceof ApiClientError && error.kind === 'http' && error.status < 500
+  return { message: rejected ? '生成失败' : '请在任务中心核对接收与结果状态', error: error instanceof Error ? error.message : String(error) }
+}
+
+export interface RuntimeSdAttempt {
+  key: string
+  task?: TaskRecord
+  cancel(): Promise<void>
+}
+
+/** Observe only a persisted request identity. This module never submits a task. */
+async function observeRuntimeSd(key: string, signal: AbortSignal,
+  fields: { statusText: Ref<string>; progress: Ref<number | null>; provider: Ref<'comfy' | 'webui' | ''>;
+    resultUrl: Ref<string>; resultSeed: Ref<number | null>; resultTaskId: Ref<string>; resultPrompt: Ref<string>; resultContext: Ref<AnimaResultContext | null> },
+  onAccepted?: (task: TaskRecord) => void | Promise<void>, attempt?: RuntimeSdAttempt) {
+  const { getRuntimeTaskByKey, waitForRuntimeTask, fetchRuntimeResult, runtimeResultPath, taskMessage } = await import('@/api/runtimeTasks')
+  signal.throwIfAborted()
+  const accepted = attempt?.task ?? await getRuntimeTaskByKey(key, signal)
+  if (!accepted) throw new Error('原请求接收状态尚未确认；保留原编号核对，不会重新提交。')
+  await onAccepted?.(accepted)
+  signal.throwIfAborted()
+  const task = await waitForRuntimeTask(accepted.taskId, signal, value => {
+    fields.statusText.value = taskMessage(value); fields.progress.value = null
+    fields.provider.value = value.provider === 'webui' ? 'webui' : 'comfy'
+  })
+  const blob = await fetchRuntimeResult(runtimeResultPath(task), signal, task)
+  const { runtimeTaskRecipe, runtimeTaskResultContext } = await import('@/utils/runtimeTaskResult')
+  signal.throwIfAborted()
+  const recipe = runtimeTaskRecipe(task), resultContext = runtimeTaskResultContext(task)
+  const url = URL.createObjectURL(blob)
+  if (fields.resultUrl.value) URL.revokeObjectURL(fields.resultUrl.value)
+  fields.resultUrl.value = url; fields.resultSeed.value = recipe.seed ?? null
+  fields.resultTaskId.value = task.taskId; fields.resultPrompt.value = recipe.prompt ?? ''
+  fields.resultContext.value = resultContext
+  fields.statusText.value = '生成完成 · 已保存在收件箱'
+  return url
+}
 
 export interface LegacySdObserveOptions {
   /** Existing FIFO intent; batch plans continue to own their own request keys. */
@@ -106,7 +152,7 @@ export function useLegacySdTasks() {
       params = JSON.parse(JSON.stringify(params)) as LegacySdResultInput
       if (durableAttempt) {
         if (!durableKey) throw new Error('旧 SD 任务缺少原请求编号，不能创建新任务。')
-        const { observeRuntimeSd } = await import('./legacySdTaskSession')
+
         const url = await observeRuntimeSd(durableKey, controller.signal,
           { statusText, progress, provider, resultUrl, resultSeed, resultTaskId, resultPrompt, resultContext },
           async task => { accepted = true; await options.onAccepted?.(task) }, options.attempt)
@@ -138,7 +184,7 @@ export function useLegacySdTasks() {
     } catch (e) {
       options.onError?.(e)
       if (durableAttempt) {
-        const { runtimeSdFailure } = await import('./legacySdTaskSession')
+
         const failure = runtimeSdFailure(e, controller.signal.aborted, accepted, cancelRequested)
         statusText.value = failure.message; errorMsg.value = failure.error
         return null

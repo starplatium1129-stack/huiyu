@@ -12,10 +12,9 @@ import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import type { CompanionChatCommand } from '@/types/companion'
 import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource';
 import { useCompanionAffection } from '../useCompanionAffection.ts';
-import { useCompanionBehaviorRuntime } from '../useCompanionBehaviorRuntime.ts';
+import { useCompanionBehaviorRuntime, useCompanionPerformance } from '../useCompanionBehaviorRuntime.ts';
 import { useCompanionClipboardImport } from '../useCompanionClipboardImport.ts';
 import { useCompanionSpeechInput } from '../useCompanionSpeechInput.ts';
-import { useCompanionPerformance } from '../useCompanionPerformance.ts';
 import { useCompanionScreenWatch } from './useCompanionScreenWatch';
 import { pickCompanionLine } from '../../config/characters.ts';
 type CompanionPresence = 'quiet' | 'available' | 'reaching-out' | 'attentive' | 'listening' | 'thinking' | 'speaking'

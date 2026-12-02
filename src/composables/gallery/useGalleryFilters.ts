@@ -7,7 +7,7 @@ import { artworkRepository } from '@/storage/artworkRepository';
 import { imageMediaSession } from '@/platform/imageMediaSession';
 import { onDesktopRuntime } from '@/platform/desktop/runtime';
 import { artworkIdKey, artworkTags, dayGroup, searchHaystack } from './galleryHelpers';
-import { buildMasonryGroups, type MasonryGroup } from './useMasonryWall';
+import { buildMasonryGroups, type MasonryGroup } from './useGalleryListMotion';
 import {
   artworkCharacterIds,
   beginGalleryProjectRead,

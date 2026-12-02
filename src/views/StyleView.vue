@@ -101,8 +101,7 @@ import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIc
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { useMoodReferences } from '@/composables/useMoodReferences'
-import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
+import { useMoodReferences, useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/showcaseManifest'
 
 type PerspectiveId = 'all' | 'nene' | 'natsume'

@@ -14,7 +14,7 @@ import {
   streamErrorCode,
   streamErrorMessage,
 } from '../../utils/stream.ts'
-import type { ChatMessage, ChatProvider } from './chatStorageTypes'
+import type { ChatMessage, ChatProvider } from './chatStorageState'
 import { MAX_CHAT_DRAWINGS, parseCompanionChatImage, parseCompanionChatImages } from '@/utils/chatStorageSchema'
 import type { CompanionChatImage, CompanionChatSendOptions } from '@/types/companion'
 import type { CompanionToolContext } from './companionChatTools'

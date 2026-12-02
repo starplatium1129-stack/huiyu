@@ -305,7 +305,7 @@
       <div v-if="pairCommand" class="qq-pair">
         <p class="field-help">请由主人在 QQ 私聊中发送命令。口令 5 分钟内有效。</p>
         <code>{{ pairCommand }}</code>
-        <StudioCopyButton class="btn btn-ghost btn-sm" label="复制绑定命令" :content-key="pairCommand" :action="() => copyWithFeedback(pairCommand)" />
+        <StudioCopyButton class="btn btn-ghost btn-sm" label="复制绑定命令" :content-key="pairCommand" :action="() => showCopyResult(copyText(pairCommand))" />
       </div>
 
       <section v-if="activeBot?.friends" class="qq-groups" aria-labelledby="qq-friends-title">
@@ -323,7 +323,7 @@
         <div v-if="friendPairCommand" class="qq-pair">
           <p class="field-help">请好友在 QQ 私聊中发送命令。口令 5 分钟内有效，可使用一次。</p>
           <code>{{ friendPairCommand }}</code>
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制好友绑定命令" :content-key="friendPairCommand" :action="() => copyWithFeedback(friendPairCommand)" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制好友绑定命令" :content-key="friendPairCommand" :action="() => showCopyResult(copyText(friendPairCommand))" />
         </div>
         <ul v-if="activeBot.friends.length" class="qq-group-list" aria-label="已绑定的私聊好友">
           <li v-for="friend in activeBot.friends" :key="friend.id">
@@ -349,7 +349,7 @@
         <div v-if="groupPairCommand" class="qq-pair">
           <p class="field-help">在目标群 @ 机器人并发送命令。口令 5 分钟内有效。</p>
           <code>{{ groupPairCommand }}</code>
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制群绑定命令" :content-key="groupPairCommand" :action="() => copyWithFeedback(groupPairCommand)" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制群绑定命令" :content-key="groupPairCommand" :action="() => showCopyResult(copyText(groupPairCommand))" />
         </div>
         <ul v-if="activeBot.groups.length" class="qq-group-list" aria-label="已绑定的 QQ 群">
           <li v-for="group in activeBot.groups" :key="group.id">
@@ -379,7 +379,8 @@ import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
-import { copyWithFeedback } from '@/composables/useCopyFeedback'
+import { copyText } from '@/utils/clipboard'
+import { showCopyResult } from '@/composables/useToast'
 import {
   chatProviderOptions, contextOptions, museStatusLabels, ownerBondOptions, phaseLabel, voiceModeOptions,
 } from './companion-qq/qqSettingsPresentation'

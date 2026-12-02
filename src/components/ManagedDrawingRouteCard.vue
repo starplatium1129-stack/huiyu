@@ -11,7 +11,7 @@
       <span class="managed-route-heading"><span>推荐配方与复用<small v-if="route.experimental">实验路线</small></span><strong aria-live="polite">{{ route.title }}</strong></span>
     </StudioDisclosureSummary>
     <div data-disclosure-content class="managed-route-body">
-      <p class="managed-route-kicker">{{ expert ? '系统推荐路线' : '系统自动选择' }}</p>
+      <p class="managed-route-kicker">{{ route.engine === 'sd' ? '旧作品配方' : expert ? '系统推荐路线' : '系统自动选择' }}</p>
       <p>{{ route.summary }}</p>
       <div class="managed-route-facts">
         <span>{{ promptFormatLabel(route.promptFormat) }}</span>
@@ -30,7 +30,7 @@
         </StudioTooltip>
       </div>
       <div class="managed-route-actions" role="group" aria-label="推荐配方操作">
-        <StudioTooltip v-if="expert" anchor :content="busy ? '生成中，完成后可采用推荐路线' : '用推荐配方更新当前绘制设置'">
+        <StudioTooltip v-if="expert && route.engine !== 'sd'" anchor :content="busy ? '生成中，完成后可采用推荐路线' : '用推荐配方更新当前绘制设置'">
           <button class="btn btn-primary btn-sm" type="button" :disabled="busy" @click="$emit('apply')">
             <ArchiveIcon name="spark" /><span class="studio-control-label">采用推荐路线</span>
           </button>

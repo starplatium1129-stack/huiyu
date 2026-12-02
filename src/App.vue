@@ -23,11 +23,17 @@
 </template>
 
 <script setup lang="ts">
+import { characterArtApi, CHARACTER_ART_CHANNEL, CHARACTER_ART_SENDER } from '@/api/characterArtApi'
+import { clearCharacterArtManifest } from '@/platform/characterArtState'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { hasPendingArtworkSource } from '@/platform/web/migrationBarrier'
+import { hasPendingProfileWrites } from '@/platform/web/profileStorage'
+import { settingWriteState } from '@/storage/settingWrites'
 import '@/assets/css/control-feedback.css'
 import { getDesktopCapabilities, onDesktopNavigate } from '@/platform/desktop/capabilities'
 import { getDesktopWindowRole, onDesktopRuntime } from '@/platform/desktop/runtime'
 
-import { computed, defineAsyncComponent, onErrorCaptured, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onErrorCaptured, onMounted, onUnmounted, ref, watch, onScopeDispose } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { TooltipProvider } from 'reka-ui'
 import AppInteractionLayer from '@/components/AppInteractionLayer.vue'
@@ -41,12 +47,86 @@ import DesktopTitleBar from '@/components/DesktopTitleBar.vue'
 import RuntimeConnectionNotice from '@/components/RuntimeConnectionNotice.vue'
 import RouteRecoveryBanner from '@/components/RouteRecoveryBanner.vue'
 import { useRouteTransition } from '@/composables/useRouteTransition'
-import { useCharacterArtRefresh } from '@/composables/useCharacterArtRefresh'
-import { routeRecovery } from '@/composables/useRouteRecovery'
-import { isLocalStudioHost } from '@/platform/desktop/hostApi'
-import { useAtelierIdle } from '@/composables/useAtelierIdle'
+import { routeRecovery } from '@/router/navigationRequests'
+import { isLocalStudioHost, offHostEvent, onHostEvent } from '@/platform/desktop/hostApi'
 import { useDesktopDiagnostics } from '@/composables/useDesktopDiagnostics'
 import { onDesktopShellMenuAction } from '@/platform/desktop/shell'
+
+function useCharacterArtRefresh() {
+  let controller: AbortController | null = null
+  let channel: BroadcastChannel | null = null
+  async function refresh() {
+    controller?.abort()
+    if (!isLocalStudioHost()) { clearCharacterArtManifest(); return }
+    const current = new AbortController(); controller = current
+    try { await characterArtApi.get({ signal: current.signal }) }
+    catch { /* Optional overrides leave the builtin catalog available while disconnected. */ }
+  }
+  watch(runtimeResourceIdentity, () => { clearCharacterArtManifest(); void refresh() })
+  onMounted(() => {
+    void refresh()
+    if (isLocalStudioHost() && typeof BroadcastChannel !== 'undefined') {
+      try {
+        channel = new BroadcastChannel(CHARACTER_ART_CHANNEL)
+        channel.onmessage = ({ data }) => {
+          if (data?.identity === runtimeResourceIdentity() && data?.sender !== CHARACTER_ART_SENDER) void refresh()
+        }
+      } catch { /* Builtin art remains available if this origin disallows channels. */ }
+    }
+  })
+  onUnmounted(() => { controller?.abort(); channel?.close() })
+}
+
+const IDLE_DELAY_MS = 5 * 60_000
+const DIRTY_RECHECK_MS = 30_000
+
+function useAtelierIdle(enabled: boolean) {
+  const idle = ref(false)
+  if (!enabled) return idle
+  let hostVisible = true
+  let hiddenSince = 0
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let subscription: number | undefined
+  function refresh() {
+    if (timer !== undefined) clearTimeout(timer)
+    timer = undefined
+    if (hostVisible && !document.hidden) {
+      hiddenSince = 0
+      if (idle.value) {
+        idle.value = false
+        document.dispatchEvent(new Event('aics:resume-idle-gallery-media'))
+      }
+      return
+    }
+    if (idle.value) return
+    const now = Date.now()
+    hiddenSince ||= now
+    const delay = IDLE_DELAY_MS - (now - hiddenSince)
+    if (delay > 0) {
+      timer = setTimeout(refresh, delay)
+      return
+    }
+    if (hasPendingProfileWrites() || hasPendingArtworkSource() || settingWriteState.value.pending) {
+      timer = setTimeout(refresh, DIRTY_RECHECK_MS)
+      return
+    }
+    idle.value = true
+    document.dispatchEvent(new Event('aics:release-idle-gallery-media'))
+  }
+  onMounted(() => {
+    document.addEventListener('visibilitychange', refresh)
+    subscription = onHostEvent<unknown>('aics:atelier-visibility', visible => {
+      if (typeof visible === 'boolean') { hostVisible = visible; refresh() }
+    }, 'current-window')
+    refresh()
+  })
+  onScopeDispose(() => {
+    document.removeEventListener('visibilitychange', refresh)
+    if (subscription !== undefined) offHostEvent(subscription)
+    if (timer !== undefined) clearTimeout(timer)
+  })
+  return idle
+}
 
 const route = useRoute()
 const desktop = Boolean(getDesktopCapabilities())

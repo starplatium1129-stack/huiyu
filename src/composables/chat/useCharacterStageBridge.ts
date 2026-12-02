@@ -12,7 +12,7 @@ import {
   normalizeCompanionOutfit,
   resolveCompanionAvatar,
 } from '@/utils/companionRegistry'
-import { useLive2D } from '@/composables/useLive2D'
+import { useLive2D } from '@/composables/live2d/useLive2D'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 import { useLive2DPreferences } from '@/composables/live2d/preferences'
 import { createEmotionRuntime, getEmotionRuntimeConfig, type EmotionRuntime } from '@/utils/emotionRuntime'

@@ -23,7 +23,17 @@ pub(crate) fn listening() -> bool {
     LISTENING.load(Ordering::Acquire)
 }
 
-async fn authorize(State(key): State<Arc<String>>, mut request: Request, next: Next) -> Response {
+struct Credentials {
+    key: String,
+    // Built-in tools retain the same task/input owner as an authenticated CLI client.
+    owner_token: Option<HeaderValue>,
+}
+
+async fn authorize(
+    State(auth): State<Arc<Credentials>>,
+    mut request: Request,
+    next: Next,
+) -> Response {
     let supplied = request
         .headers()
         .get("x-token")
@@ -80,19 +90,20 @@ async fn authorize(State(key): State<Arc<String>>, mut request: Request, next: N
         || path.starts_with("/api/muse/batches/");
     let mut response = if !allowed {
         StatusCode::NOT_FOUND.into_response()
-    } else if !crate::remote_content::token_matches(&key, supplied)
+    } else if !crate::remote_content::token_matches(&auth.key, supplied)
         || request.headers().contains_key("origin")
         || request.headers().contains_key("sec-fetch-site")
     {
         StatusCode::UNAUTHORIZED.into_response()
     } else {
-        // The listener is reached through a loopback TCP forwarder. Mark every
-        // authenticated request as remote so it cannot inherit local ownership
-        // or bypass input ownership and rate limits.
+        // Apply the same remote owner and admission limits to both transports.
         request.headers_mut().insert(
             "x-forwarded-for",
             axum::http::HeaderValue::from_static("127.0.0.1"),
         );
+        if let Some(owner_token) = &auth.owner_token {
+            request.headers_mut().insert("x-token", owner_token.clone());
+        }
         next.run(request).await
     };
     response.headers_mut().insert(
@@ -173,8 +184,90 @@ async fn completion(
     Ok((status, [(header::CACHE_CONTROL, "no-store")]).into_response())
 }
 
+pub(in crate::images) struct MuseRoutes {
+    shared: Router<crate::AppState>,
+    pub(super) internal: Router,
+    pub(super) token: HeaderValue,
+}
+
+pub(super) fn routes(state: &crate::AppState) -> Result<Arc<MuseRoutes>> {
+    let images = state.images.as_ref().ok_or_else(closed)?;
+    let mut cache = images.in_process_router.lock().unwrap();
+    if images.shutdown.is_cancelled() {
+        return Err(closed());
+    }
+    if let Some(routes) = cache.as_ref() {
+        return Ok(routes.clone());
+    }
+    let mut secret = [0; 32];
+    aws_lc_rs::rand::fill(&mut secret)
+        .map_err(|_| ApiError::new(503, "DRAWING_CLI_UNAVAILABLE", "无法创建本机绘图凭据"))?;
+    let key = hex::encode(secret);
+    let mut token = HeaderValue::from_str(&key).expect("hexadecimal token");
+    token.set_sensitive(true);
+    let settings = images.backend.native_settings()?;
+    let owner_key = if settings.remote_key.len() == 64
+        && settings.remote_key.bytes().all(|b| b.is_ascii_hexdigit())
+    {
+        settings.remote_key.as_str()
+    } else {
+        generation::remote_images::LOCAL_OWNER_KEY
+    };
+    let mut owner = HeaderValue::from_str(owner_key).expect("ASCII owner token");
+    owner.set_sensitive(true);
+    let owner_token = Some(owner);
+    // muse::router starts the batch dispatcher. Build it exactly once so both
+    // transports share its admission lock, rate limits, wakeups and upload index.
+    let shared = super::super::router(images.clone())
+        .merge(upload_index::router())
+        .layer(Extension(Arc::new(UploadIndex::new(inputs::root(
+            &images.config,
+            true,
+        )))))
+        .layer(Extension(guide::Guide))
+        .merge(super::muse::router(images.clone(), state.host.clone()))
+        .merge(crate::interrogate::muse::router())
+        .merge(crate::video::muse::router())
+        .merge(super::ops::router())
+        .merge(crate::companion_channels::muse_qq_router())
+        .merge(crate::voice::muse::router())
+        .route(guide::PATH, get(guide::read))
+        .merge(
+            Router::new()
+                .route("/api/{family}/requests/{key}/completion", get(completion))
+                .layer(Extension(Arc::new(Semaphore::new(16)))),
+        );
+    let internal = protected(state, shared.clone(), Credentials { key, owner_token });
+    let routes = Arc::new(MuseRoutes {
+        shared,
+        internal,
+        token,
+    });
+    *cache = Some(routes.clone());
+    Ok(routes)
+}
+
+fn protected(
+    state: &crate::AppState,
+    mut app: Router<crate::AppState>,
+    auth: Credentials,
+) -> Router {
+    if let Some(maintenance) = &state.maintenance {
+        app = app.layer(middleware::from_fn_with_state(
+            (maintenance.clone(), state.shutdown.clone()),
+            crate::maintenance::read_barrier,
+        ));
+    }
+    app.layer(middleware::from_fn_with_state(state.clone(), crate::admission::track))
+        .layer(middleware::from_fn_with_state(Arc::new(auth), authorize))
+        .layer(tower_http::timeout::RequestBodyTimeoutLayer::new(
+            std::time::Duration::from_secs(30),
+        ))
+        .with_state(state.clone())
+}
+
 pub(crate) async fn start(state: crate::AppState) -> Option<tokio::task::JoinHandle<()>> {
-    let images = state.images.as_ref()?.clone();
+    let images = state.images.as_ref()?;
     let settings = images.backend.native_settings().ok()?;
     if !settings.remote_serve || settings.engine != "native" {
         return None;
@@ -190,51 +283,18 @@ pub(crate) async fn start(state: crate::AppState) -> Option<tokio::task::JoinHan
             }
         };
     let archive = images.backend.remote_store().cloned();
+    let routes = routes(&state).ok()?;
     let (desktop_chat, desktop_guard) =
         crate::chat::muse::routes(&state, crate::chat::muse::Transport::Relay, &state.shutdown);
-    let mut app = super::super::router(images.clone())
-        .merge(upload_index::router())
-        .layer(Extension(Arc::new(UploadIndex::new(inputs::root(
-            &images.config,
-            true,
-        )))))
-        .layer(Extension(guide::Guide))
-        .merge(super::muse::router(images.clone(), state.host.clone()))
-        .merge(crate::interrogate::muse::router())
-        .merge(crate::video::muse::router())
-        .merge(super::ops::router())
-        .merge(crate::companion_channels::muse_qq_router())
-        .merge(crate::voice::muse::router())
-        .merge(desktop_chat)
-        .route(guide::PATH, get(guide::read))
-        .merge(
-            Router::new()
-                .route("/api/{family}/requests/{key}/completion", get(completion))
-                .layer(Extension(Arc::new(Semaphore::new(16)))),
-        );
-    if let Some(maintenance) = &state.maintenance {
-        app = app.layer(middleware::from_fn_with_state(
-            (maintenance.clone(), state.shutdown.clone()),
-            crate::maintenance::read_barrier,
-        ));
-    }
-    let app = app
-        .layer(middleware::from_fn_with_state(
-            state.clone(),
-            crate::admission::track,
-        ))
-        .layer(middleware::from_fn_with_state(
-            Arc::new(settings.remote_key.clone()),
-            authorize,
-        ))
-        .layer(tower_http::timeout::RequestBodyTimeoutLayer::new(
-            std::time::Duration::from_secs(30),
-        ))
-        .with_state(state.clone())
-        // The base URL advertises only the static guide. The API subtree above
-        // keeps the same authentication and owner checks.
-        .route("/", get(guide::read));
-    let _ = images.agent_cli_endpoint.set((settings.remote_port, settings.remote_key.clone()));
+    let app = protected(
+        &state,
+        routes.shared.clone().merge(desktop_chat),
+        Credentials {
+            key: settings.remote_key.clone(),
+            owner_token: None,
+        },
+    )
+    .route("/", get(guide::read));
     LISTENING.store(true, Ordering::Release);
     let listener = listener.tap_io(|stream| {
         if let Err(error) = stream.set_nodelay(true) {

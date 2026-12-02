@@ -49,7 +49,7 @@ import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { useMoodReferences } from '@/composables/useMoodReferences'
+import { useMoodReferences } from '@/composables/scene/useShowcaseAssets'
 
 const emit = defineEmits<{ choose: [mood: string] }>()
 const props = defineProps<{ active: boolean }>()

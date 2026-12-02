@@ -17,22 +17,20 @@ import type { Scene } from '@/types/scene'
 import type { SceneBlueprint, PopularCharacter } from '../../utils/popularContent.ts'
 import { resolveModelProfile } from '@/utils/promptPolicy'
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
-import { metadataFromJob } from '../generation/animaJobMetadata'
-import { animaRequestPayload, type AnimaRequest } from '../generation/animaSessionContract'
-import { createBatchDrawPlanStorage } from '../generation/batchDrawPlan'
-import { nativeAnimaRequestBlocker } from '../generation/nativeAnimaCapabilities'
+import { metadataFromJob, animaRequestPayload, type AnimaRequest } from '../generation/animaSessionContract'
+import {
+  createBatchDrawPlanStorage, useBatchDraw, type BatchDrawRunnerInput, type BatchDrawRunnerResult,
+} from '../generation/useBatchDraw'
+import { nativeAnimaRequestBlocker } from '../generation/animaRequest'
 import type { useAnimaSession } from '../generation/useAnimaSession.ts'
-import { useBatchDraw, type BatchDrawRunnerInput, type BatchDrawRunnerResult } from '../generation/useBatchDraw.ts'
 import type { useLegacySdTasks, LegacySdObserveOptions } from '../generation/useLegacySdTasks.ts'
 import type { SDQueueJob } from '../generation/useSDQueue.ts'
 import { useTrackedTask } from '../useTaskCenter.ts'
 import { batchHistoryFromMetadata, createPromptBatchRecipe, readPreparedBatch, runtimeBatchInput } from './promptBatchRecipe'
-import type { usePromptAssembly } from './usePromptAssembly.ts'
-import { ref } from 'vue'
+import { type ComputedRef, ref } from 'vue'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
-type PromptAssembly = ReturnType<typeof usePromptAssembly>
 
 interface BatchAnimaOptions {
   requestKey: string
@@ -235,7 +233,7 @@ async function batchFailure(input: BatchDrawRunnerInput, error: unknown, runtime
 export interface PromptBatchRunnersDeps {
   pb: PromptBuilderStore
   sd: ReturnType<typeof useLegacySdTasks>
-  negativePrompt: PromptAssembly['negativePrompt']
+  negativePrompt: ComputedRef<string>
   animaState: AnimaSession['state']
   /** 历史 SD 批次仅通过原任务查询与收集结果。 */
   runJob: (job: Omit<SDQueueJob, 'id'>, opts?: LegacySdObserveOptions & { disableLora?: boolean }) => Promise<string | null>

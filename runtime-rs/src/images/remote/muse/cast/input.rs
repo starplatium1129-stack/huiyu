@@ -1,4 +1,6 @@
 use super::super::*;
+use super::clean::public_tags;
+use super::text::{Prose::Cast, format_custom_outfit_caption, nonempty};
 
 pub(super) const MAX_CAST_MEMBERS: usize = 5;
 pub(super) const MAX_ACTION_CHARS: usize = 600;
@@ -14,10 +16,17 @@ pub(super) enum CastGender {
     Other,
 }
 
-#[derive(Clone, Default, serde::Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+#[serde(transparent)]
 pub(in super::super) struct CastMemberInput {
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(deserialize_with = "deserialize_member")]
+    pub(super) member: CastMember,
+}
+
+#[derive(Clone, Default, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub(super) struct CastMember {
+    #[serde(skip_serializing_if = "Option::is_none", alias = "character")]
     pub(super) character_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) name: Option<String>,
@@ -25,9 +34,9 @@ pub(in super::super) struct CastMemberInput {
     pub(super) appearance: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) gender: Option<CastGender>,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none", alias = "outfit")]
     pub(super) outfit_id: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "Option::is_none", alias = "customOutfit", alias = "outfitText")]
     pub(super) outfit_prompt: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) outfit_explicit: Option<bool>,
@@ -37,65 +46,29 @@ pub(in super::super) struct CastMemberInput {
     pub(super) bbox: Option<[f64; 4]>,
 }
 
-#[derive(serde::Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct CastMemberObject {
-    #[serde(default, alias = "character")]
-    character_id: Option<String>,
-    name: Option<String>,
-    appearance: Option<String>,
-    gender: Option<CastGender>,
-    #[serde(default, alias = "outfit")]
-    outfit_id: Option<String>,
-    #[serde(default, alias = "customOutfit", alias = "outfitText")]
-    outfit_prompt: Option<String>,
-    #[serde(default)]
-    outfit_explicit: Option<bool>,
-    #[serde(default)]
-    action: Option<String>,
-    #[serde(default)]
-    bbox: Option<[f64; 4]>,
-}
-
-#[derive(serde::Deserialize)]
-#[serde(untagged)]
-enum CastMemberRepr {
-    Shorthand(String),
-    Object(CastMemberObject),
-}
-
-impl<'de> serde::Deserialize<'de> for CastMemberInput {
-    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        match CastMemberRepr::deserialize(deserializer)? {
-            CastMemberRepr::Object(obj) => Ok(Self {
-                character_id: obj.character_id,
-                name: obj.name,
-                appearance: obj.appearance,
-                gender: obj.gender,
-                outfit_id: obj.outfit_id,
-                outfit_prompt: obj.outfit_prompt,
-                outfit_explicit: obj.outfit_explicit,
-                action: obj.action,
-                bbox: obj.bbox,
-            }),
-            CastMemberRepr::Shorthand(raw) => parse_shorthand(&raw).map_err(serde::de::Error::custom),
-        }
+fn deserialize_member<'de, D: serde::Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<CastMember, D::Error> {
+    #[derive(serde::Deserialize)]
+    #[serde(untagged)]
+    enum CastMemberRepr {
+        Shorthand(String),
+        Object(CastMember),
+    }
+    use serde::Deserialize;
+    match CastMemberRepr::deserialize(deserializer)? {
+        CastMemberRepr::Object(member) => Ok(member),
+        CastMemberRepr::Shorthand(raw) => parse_shorthand(&raw).map_err(serde::de::Error::custom),
     }
 }
 
-fn parse_shorthand(raw: &str) -> std::result::Result<CastMemberInput, &'static str> {
+fn parse_shorthand(raw: &str) -> std::result::Result<CastMember, &'static str> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return Err("cast 成员不能为空字符串");
     }
     let Some((char_part, rest)) = trimmed.split_once(':') else {
-        return Ok(CastMemberInput {
-            character_id: Some(trimmed.to_owned()),
-            ..Default::default()
-        });
+        return Ok(CastMember { character_id: Some(trimmed.to_owned()), ..Default::default() });
     };
     let character_id = char_part.trim();
     if character_id.is_empty() {
@@ -117,7 +90,7 @@ fn parse_shorthand(raw: &str) -> std::result::Result<CastMemberInput, &'static s
         (None, None, None)
     };
     let action = (!action_part.is_empty()).then(|| action_part.to_owned());
-    Ok(CastMemberInput {
+    Ok(CastMember {
         character_id: Some(character_id.to_owned()),
         outfit_id,
         outfit_prompt,
@@ -127,7 +100,7 @@ fn parse_shorthand(raw: &str) -> std::result::Result<CastMemberInput, &'static s
     })
 }
 
-impl CastMemberInput {
+impl CastMember {
     pub(super) fn is_custom(&self) -> bool {
         self.character_id.as_deref().is_none_or(|id| {
             ["custom", "original", "oc"].iter().any(|value| id.trim().eq_ignore_ascii_case(value))
@@ -135,29 +108,11 @@ impl CastMemberInput {
     }
 }
 
-#[derive(Clone, serde::Serialize)]
-#[serde(untagged)]
+#[derive(Clone, serde::Deserialize, serde::Serialize)]
+#[serde(untagged, expecting = "data did not match any variant of untagged enum Raw")]
 pub(in super::super) enum InteractionInput {
     Single(String),
     List(Vec<String>),
-}
-
-impl<'de> serde::Deserialize<'de> for InteractionInput {
-    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        #[derive(serde::Deserialize)]
-        #[serde(untagged)]
-        enum Raw {
-            Single(String),
-            List(Vec<String>),
-        }
-        match Raw::deserialize(deserializer)? {
-            Raw::Single(s) => Ok(Self::Single(s)),
-            Raw::List(list) => Ok(Self::List(list)),
-        }
-    }
 }
 
 impl InteractionInput {
@@ -182,83 +137,94 @@ impl InteractionInput {
     }
 }
 
-pub(super) fn is_clear_outfit_sentinel(value: &str) -> bool {
+fn is_clear_outfit_sentinel(value: &str) -> bool {
     matches!(
         value.trim().to_ascii_lowercase().as_str(),
         "none" | "custom" | "clear" | "off" | "naked" | "nude"
     )
 }
 
-pub(super) fn format_custom_outfit_caption(prompt: &str) -> String {
-    let trimmed = prompt.trim();
-    if trimmed.is_empty() {
-        return String::new();
-    }
-    let lower = trimmed.to_ascii_lowercase();
-    let already_clause = [
-        "wearing ",
-        "dressed ",
-        "clad ",
-        "in a ",
-        "in an ",
-        "in her ",
-        "in his ",
-        "in their ",
-        "nude",
-        "naked",
-        "topless",
-        "bottomless",
-        "unclothed",
-        "bare",
-        "without ",
-        "no clothes",
-    ]
-    .iter()
-    .any(|prefix| lower.starts_with(prefix))
-        || !trimmed.is_ascii();
-    if already_clause {
-        if trimmed.ends_with(['.', '!', '?', '。', '！', '？']) {
-            trimmed.to_owned()
-        } else {
-            format!("{trimmed}.")
+pub(super) enum OutfitChoice<'a> {
+    Default,
+    Catalog(&'a str),
+    Custom(&'a str),
+    Nude,
+    Clear,
+}
+
+impl<'a> OutfitChoice<'a> {
+    pub(super) fn for_member(member: &'a CastMember) -> Result<Self> {
+        let id = member.outfit_id.as_deref().and_then(nonempty);
+        let prompt = member.outfit_prompt.as_deref().and_then(nonempty);
+        if let Some(id) = id.filter(|id| !is_clear_outfit_sentinel(id)) {
+            if member.is_custom() {
+                return Err(ApiError::invalid(
+                    "原创角色请用 outfitPrompt 描述服装，outfitId 可省略或用于清空默认服",
+                ));
+            }
+            if prompt.is_some() {
+                return Err(ApiError::invalid(
+                    "同一角色请只传 outfitId 或 outfitPrompt 中的一项（自定义服装时省略 outfitId 或设为 none）",
+                ));
+            }
+            return Ok(Self::Catalog(id));
         }
-    } else {
-        format!("Wearing {}.", trimmed.trim_end_matches('.'))
+        Ok(match (prompt, id) {
+            (Some(text), _) => Self::Custom(text),
+            (_, Some(id)) if id.eq_ignore_ascii_case("nude") || id.eq_ignore_ascii_case("naked") => {
+                Self::Nude
+            }
+            (_, Some(_)) => Self::Clear,
+            _ => Self::Default,
+        })
+    }
+
+    pub(super) fn explicit(&self, flag: Option<bool>) -> bool {
+        match self {
+            Self::Default => flag.unwrap_or(false),
+            Self::Catalog(_) => flag.unwrap_or(true),
+            _ => true,
+        }
+    }
+
+    pub(super) fn override_parts(&self) -> Option<(Vec<String>, String)> {
+        match self {
+            Self::Custom(text) => {
+                let cleaned = Cast.clean(text);
+                Some((public_tags(&[&cleaned]), format_custom_outfit_caption(&cleaned)))
+            }
+            Self::Nude => Some((vec!["nude".into()], "Nude.".into())),
+            Self::Clear => Some(Default::default()),
+            _ => None,
+        }
     }
 }
 
-pub(super) fn parse_outfit_override<'a>(
-    outfit_id: Option<&'a str>,
-    outfit_prompt: Option<&'a str>,
-) -> Result<(Option<&'a str>, Option<&'a str>)> {
-    let trimmed_id = outfit_id.map(str::trim).filter(|s| !s.is_empty());
-    let trimmed_prompt = outfit_prompt.map(str::trim).filter(|s| !s.is_empty());
-    if let (Some(id), Some(_)) = (trimmed_id, trimmed_prompt)
-        && !is_clear_outfit_sentinel(id)
-    {
-        return Err(ApiError::invalid(
-            "同一角色请只传 outfitId 或 outfitPrompt 中的一项（自定义服装时省略 outfitId 或设为 none）",
+pub(super) fn catalog_outfit_parts(prose: Option<&str>, tags: Vec<String>) -> (Vec<String>, String) {
+    let caption = Cast.outfit_caption(prose, tags.iter().map(String::as_str));
+    (tags, caption)
+}
+
+pub(super) fn outfit_missing(character: &str, id: &str) -> ApiError {
+    ApiError::new(404, "CAST_OUTFIT_NOT_FOUND", format!("未找到角色 {character} 的服装 {id}"))
+}
+
+pub(super) fn outfit_owner(character: &str, id: &str, owner: &str) -> Result<()> {
+    if character != owner {
+        return Err(ApiError::new(
+            422,
+            "CAST_OUTFIT_MISMATCH",
+            format!("服装 {id} 属于角色 {owner}，不能穿在 {character} 身上"),
         ));
     }
-    Ok((trimmed_id, trimmed_prompt))
+    Ok(())
 }
 
-pub(super) fn validate_member_bbox(bbox: [f64; 4], name: &str) -> Result<[f64; 4]> {
-    let [y1, x1, y2, x2] = bbox;
-    if !(y1.is_finite()
-        && x1.is_finite()
-        && y2.is_finite()
-        && x2.is_finite()
-        && (0.0..=1.0).contains(&y1)
-        && (0.0..=1.0).contains(&y2)
-        && y1 < y2
-        && (0.0..=1.0).contains(&x1)
-        && (0.0..=1.0).contains(&x2)
-        && x1 < x2)
-    {
+pub(super) fn validate_member_bbox(bbox: [f64; 4], name: &str) -> Result<()> {
+    if !layout::valid_relative_box(bbox, 1.0) {
         return Err(ApiError::invalid(format!(
             "角色 {name} 的 bbox 须为 0..1 归一化坐标 [y1, x1, y2, x2]，且 y1 < y2、x1 < x2"
         )));
     }
-    Ok(bbox)
+    Ok(())
 }

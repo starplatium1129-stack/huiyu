@@ -19,7 +19,7 @@ import { watch } from 'vue'
 import { observeWindowVisibility } from '../platform/windowVisibility'
 import type { TaskRequestDraft } from '@/storage/taskRequestDraft'
 import { fetchResultImage, jobPath } from './directImageApi'
-import type { BatchDrawPlan } from '@/composables/generation/batchDrawPlan'
+import type { BatchDrawPlan } from '@/composables/generation/useBatchDraw'
 
 export { hasRuntimeTasks, isRuntimeTaskId } from '../platform/desktop/runtime'
 export type { TaskRecord, TaskSummary } from '../../types/tasks'

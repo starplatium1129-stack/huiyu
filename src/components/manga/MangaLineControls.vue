@@ -38,8 +38,8 @@ import StudioCheckbox from '@/components/ui/StudioCheckbox.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { MangaLinePolarity, MangaStatus } from '@/api/mangaApi'
 import type { MangaLineMode } from '@/composables/manga/useMangaLines'
-import type { MangaImage } from '@/composables/manga/mangaImage'
-const props = defineProps<{ disabled: boolean; redraw: boolean; status: MangaStatus | null; imported: MangaImage | null;
+import type { DrawingImage } from '@/utils/drawingImage'
+const props = defineProps<{ disabled: boolean; redraw: boolean; status: MangaStatus | null; imported: DrawingImage | null;
   targetSize: {width:number; height:number} | null; mismatch: boolean; inputReady: boolean; issue: string; extractionIssue: string }>()
 const mode = defineModel<MangaLineMode>('mode', {required:true})
 const polarity = defineModel<MangaLinePolarity>('polarity', {required:true})

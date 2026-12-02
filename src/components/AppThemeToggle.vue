@@ -12,8 +12,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onDeactivated, ref } from 'vue'
 import { useTheme } from '@/composables/useTheme'
-import { useMotionPreference } from '@/composables/useMotionPreference'
-import { useToggleMotion } from '@/composables/useToggleMotion'
+import { useMotionPreference, useToggleMotion } from '@/composables/useMotionPreference'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 const { theme, toggleTheme, cancelThemeReveal } = useTheme()

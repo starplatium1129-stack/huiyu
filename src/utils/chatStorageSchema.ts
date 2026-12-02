@@ -1,6 +1,6 @@
 import { isRecord as object } from './dataRecords.ts'
 import type { PersistedChatState } from './chatStorageCore'
-import type { ChatState, ChatMessage, ChatReplyVariant } from '@/composables/chat/chatStorageTypes'
+import type { ChatState, ChatMessage, ChatReplyVariant } from '@/composables/chat/chatStorageState'
 import type { CompanionDrawingDraft, CompanionChatImage } from '@/types/companion'
 
 type Settings = Omit<PersistedChatState['settings'], 'apiKey' | 'drafts' | 'volume' | 'live2dOutfit'>

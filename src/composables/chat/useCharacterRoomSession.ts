@@ -13,10 +13,11 @@ import { settingsRepository, CHAT_THINKING_SETTING, type ReasoningLevel } from '
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { useRoomMemory } from '@/composables/chat/useRoomMemory'
 import { useRoomSetup } from '@/composables/chat/useRoomSetup'
-import { useChatStoryActions } from '@/composables/chat/useChatStoryActions'
+import {
+  useChatStoryActions, useCharacterRoomLifecycle, useCharacterStageSync,
+} from '@/composables/chat/useCharacterRoomLifecycle'
 import { screenWatchConnection } from '@/api/chatApi'
 import { readChatPreferences } from '@/storage/chatPreferences'
-import { useCharacterRoomLifecycle, useCharacterStageSync } from '@/composables/chat/useCharacterRoomLifecycle'
 import { useCompanionAffection } from '@/composables/useCompanionAffection'
 import type { ChatRpState } from '@/utils/chatRpSettings'
 import type { ChatConversationOptions } from './chatTurnExecution'

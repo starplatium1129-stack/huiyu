@@ -1,6 +1,10 @@
 import type { ArtworkRecord } from '@/types/artwork'
 import type { StoryOrigin } from '@/types/scene'
 
+export function quickCreateUrl(sceneId: unknown): string {
+  return `/prompt-builder?scene=${encodeURIComponent(String(sceneId || ''))}&quick=1`
+}
+
 export function artworkContinueTarget(item: ArtworkRecord, mode: 'regen' | 'remix' = 'regen') {
   if (item.engine === 'moss-image' && typeof item.taskId === 'string' && item.taskId.trim())
     return { to: `/prompt-builder?engine=moss&job=${encodeURIComponent(item.taskId)}`, label: '查看 MOSS 原任务' }

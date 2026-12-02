@@ -1,6 +1,114 @@
-import type { SpeechInputConfig } from '../utils/speechInputConfig'
+import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
+import type { UseVoiceInput, UseVoiceInputOptions, VoiceInputMode, VoiceInputState, VoiceTextSource } from './voiceInputRecorder'
+import { type SpeechInputConfig, isSpeechInputReady } from '../utils/speechInputConfig'
 import { computed, onScopeDispose, ref, type Ref } from 'vue'
-import type { VoiceTextSource } from '@/composables/useVoiceInput'
+
+type Hold = { kind: 'pointer'; id: number; target: Element } | { kind: 'key'; code: string }
+type ManualVoiceInput = Pick<UseVoiceInput, 'state' | 'autoListening' | 'start' | 'stop' | 'cancel'>
+
+/** One manual gesture owns the recorder until its matching release or cancellation.
+ * Wake listening and text delivery remain with the caller's speech policy. */
+export function useManualSpeechHold(input: ManualVoiceInput, canStart: () => boolean) {
+  let held: Hold | null = null, disposed = false
+
+  function clearHold() {
+    const previous = held
+    held = null
+    if (previous?.kind === 'pointer' && previous.target.hasPointerCapture(previous.id)) {
+      try { previous.target.releasePointerCapture(previous.id) } catch { /* The browser may already have released it. */ }
+    }
+  }
+  function cancel() { clearHold(); input.cancel() }
+  function cancelHeld() { if (held) cancel() }
+  function begin(next: Hold) {
+    if (disposed || held || !canStart()) return false
+    if (input.autoListening.value) input.cancel()
+    if (['acquiring', 'capturing', 'recognizing'].includes(input.state.value)) return false
+    held = next
+    if (next.kind === 'pointer') {
+      try { next.target.setPointerCapture(next.id) }
+      catch { held = null; return false }
+    }
+    void input.start('manual')
+    return true
+  }
+  function release() {
+    // Normal release can dispatch lostpointercapture immediately. Clear its
+    // ownership before releasing capture, so it cannot cancel the new ASR call.
+    clearHold()
+    if (input.state.value === 'acquiring') input.cancel()
+    else input.stop()
+  }
+  function pointerDown(event: PointerEvent) {
+    if (event.button !== 0 || !event.isPrimary || !(event.currentTarget instanceof Element)) return
+    begin({ kind: 'pointer', id: event.pointerId, target: event.currentTarget })
+  }
+  function pointerUp(event: PointerEvent) {
+    if (held?.kind === 'pointer' && held.id === event.pointerId) release()
+  }
+  function pointerCancel(event: PointerEvent) {
+    if (held?.kind === 'pointer' && held.id === event.pointerId) cancel()
+  }
+  function keyDown(event: KeyboardEvent) {
+    if (![' ', 'Enter'].includes(event.key) || event.repeat || event.isComposing || event.keyCode === 229
+      || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return
+    if (begin({ kind: 'key', code: event.code || event.key })) event.preventDefault()
+  }
+  function keyUp(event: KeyboardEvent) {
+    if (held?.kind !== 'key' || held.code !== (event.code || event.key)) return
+    event.preventDefault()
+    release()
+  }
+  window.addEventListener('blur', cancelHeld)
+  onScopeDispose(() => { disposed = true; window.removeEventListener('blur', cancelHeld); cancel() })
+  return { pointerDown, pointerUp, pointerCancel, keyDown, keyUp, cancelHeld, cancel }
+}
+
+export type { VoiceTextSource } from './voiceInputRecorder';
+
+/** Vue owns stable UI state and maintenance admission; the audio implementation
+ * loads only when requested. Unlock AudioContext before the asynchronous import. */
+export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInput {
+  const state = ref<VoiceInputState>('idle'), errorMessage = ref(''), level = ref(0), autoListening = ref(false)
+  const supported = typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia)
+  let recorder: ReturnType<typeof import('./voiceInputRecorder').createVoiceInputRecorder> | null = null
+  let prepared: AudioContext | null = null, generation = 0, disposed = false
+  const releaseMaintenance = registerMaintenanceParticipant(() => {
+    if (['acquiring', 'capturing', 'recognizing'].includes(state.value)) throw new Error('SPEECH_BUSY')
+  })
+  function cancel() {
+    generation++
+    const previous = prepared; prepared = null
+    if (previous && previous.state !== 'closed') void previous.close().catch(() => {})
+    recorder?.cancel(); state.value = 'idle'
+  }
+  async function start(mode: VoiceInputMode = 'manual') {
+    if (disposed || ['acquiring', 'capturing', 'recognizing'].includes(state.value)) return
+    const token = ++generation
+    state.value = 'acquiring'; errorMessage.value = ''
+    try {
+      if (!supported) throw new Error('当前页面无法使用麦克风，请在桌面客户端或本机浏览器中打开。')
+      if (!isSpeechInputReady(options.config())) throw new Error('请先启用语音输入并保存有效的识别服务地址。')
+      const context = new AudioContext()
+      prepared = context
+      const resumed = context.resume()
+      void resumed.catch(() => {})
+      const audio = await import('./voiceInputRecorder')
+      if (disposed || token !== generation) return
+      recorder ??= audio.createVoiceInputRecorder(options, { state, errorMessage, level, autoListening }, supported)
+      prepared = null
+      await recorder.start(mode, { context, resumed })
+    } catch (error) {
+      if (disposed || token !== generation) return
+      cancel()
+      const message = error instanceof Error ? error.message : '无法启动语音输入，请重试。'
+      state.value = 'error'; errorMessage.value = message
+      options.onStateChange?.('error', message); options.onError?.(message)
+    }
+  }
+  function release() { if (disposed) return; disposed = true; cancel(); recorder?.release(); releaseMaintenance() }
+  return { state, errorMessage, level, supported, autoListening, start, stop: () => recorder?.stop(), cancel, release }
+}
 
 /**
  * 语音会话状态机（纯 TS，无 DOM）。

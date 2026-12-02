@@ -29,7 +29,12 @@
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { onMounted } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { storyChips } from '@/composables/scene/directorOptions'
+const storyChips = [
+  '放学后在樱花树下等人的宁宁',
+  '第一次在海边看日出的夏目',
+  '夏夜祭典穿浴衣看烟花',
+  '雪天围围巾的温柔一瞬',
+]
 
 const pb = usePromptBuilderStore()
 const emit = defineEmits<{ ready: [] }>()

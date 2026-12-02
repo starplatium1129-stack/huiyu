@@ -1,5 +1,5 @@
 import { useTaskCenter, approveTaskReload } from '@/composables/useTaskCenter'
-import { closeGlobalSearch } from '@/composables/useGlobalSearch'
+import { closeGlobalSearch } from '@/router/navigationRequests'
 import { hasPendingArtworkSource } from '@/platform/web/migrationBarrier'
 import { confirmAction } from '@/composables/useConfirm'
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'

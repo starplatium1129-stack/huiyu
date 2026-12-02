@@ -1,24 +1,15 @@
 import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
 import { useToast } from '@/composables/useToast';
-import { useSceneExplorerFilters } from './useSceneExplorerFilters';
+import {
+  useSceneExplorerFilters, DEFAULT_RAILS, THEME_DEFS, matchesSeries, matchesTheme, matchesTime,
+  primaryCategory, sceneCharacterName as charName, sceneSeasonLabel as seasonLabel,
+  sceneTimeLabel as timeLabel, sceneVisualLabels, type ExplorerScene,
+} from './useSceneExplorerFilters';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { useSceneStore,type CurationData,type SceneBrowseTarget } from '@/stores/sceneStore';
-import { quickCreateUrl } from '@/utils/quickCreate';
+import { quickCreateUrl } from '@/utils/artworkNavigation';
 import { buildPreferenceProfile, personalScore, readHiddenScenes, readSceneUsage, sceneUsageScore, analyzeQuery as uxAnalyze, isPersonalFavorite as uxIsFav, matchesSearch as uxMatchesSearch, personalReason as uxPersonalReason, prepareSceneSearch, searchScore as uxSearchScore, tier as uxTier, writeHiddenScenes, type PreferenceProfile, type SceneUsageMap, type SceneUsageRecord, type SceneUXConfig } from '@/utils/sceneUX';
 import { captureScrollAnchor,restoreScrollAnchor,watchForUserScroll,type ScrollAnchor } from '@/utils/scrollAnchor';
-import {
-    DEFAULT_RAILS,
-    THEME_DEFS,
-    matchesSeries,
-    matchesTheme,
-    matchesTime,
-    primaryCategory,
-    sceneCharacterName as charName,
-    sceneSeasonLabel as seasonLabel,
-    sceneTimeLabel as timeLabel,
-    sceneVisualLabels,
-    type ExplorerScene,
-} from './sceneExplorerPresentation';
 import { computed,nextTick,onActivated,onDeactivated,onMounted,onUnmounted,ref,shallowRef,watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl';

@@ -110,7 +110,7 @@ import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import { copyText } from '@/utils/clipboard'
 import type { MuseChatStatus } from '@/types/companion'
 import type { ChatGptAuthController } from '@/composables/chat/useChatGptAuth'
-import type { ChatProvider } from '@/composables/chat/chatStorageTypes'
+import type { ChatProvider } from '@/composables/chat/chatStorageState'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 const loadChatModelPicker = () => import('@/components/ChatModelPicker.vue')
 const loadChatGptPlanSettings = () => import('@/components/ChatGptPlanSettings.vue')

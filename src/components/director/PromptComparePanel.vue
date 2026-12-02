@@ -31,7 +31,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { readKreaStyles, describeKreaStyles } from '@/utils/kreaStyleSelection'
-import type { ResultSnapshot } from '@/composables/prompt/promptPanelBindings'
+import type { ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
 
 const props = defineProps<{ open: boolean; previous: ResultSnapshot; current: ResultSnapshot }>()
 const emit = defineEmits<{ close: [] }>()

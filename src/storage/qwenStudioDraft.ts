@@ -1,7 +1,7 @@
 import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { artworkRepository } from './artworkRepository'
-import { inspectMangaImage, type MangaImage } from '@/composables/manga/mangaImage'
+import { inspectDrawingImage, type DrawingImage } from '@/utils/drawingImage'
 import { qwenModels, mossModels, isMossAcceleration, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
 
 // Registered model-draft namespace: profile media_refs recursively retains imageId.
@@ -26,7 +26,7 @@ export interface QwenForm {
 }
 export interface QwenDraftState {
   form: QwenForm; randomSeed: boolean; resize: boolean; parentId: string | number | null
-  resultTaskId: string | null; source: MangaImage | null; references: Array<{ id: string; image: MangaImage }>
+  resultTaskId: string | null; source: DrawingImage | null; references: Array<{ id: string; image: DrawingImage }>
 }
 interface ImageRef { imageId: string; name: string; id: string }
 interface StoredDraft {
@@ -97,7 +97,7 @@ export function createQwenDraftStorage(mode: 'qwen' | 'moss' = 'qwen', editor = 
     const load = async (ref: ImageRef) => {
       const blob = await repository.getImage(ref.imageId, signal); check(); signal.throwIfAborted()
       if (!blob) throw new Error('草稿图片不可用，原草稿已保留；请恢复工作区后重试')
-      const image = await inspectMangaImage(blob, ref.name); check(); signal.throwIfAborted()
+      const image = await inspectDrawingImage(blob, ref.name); check(); signal.throwIfAborted()
       aliases.set(image.blob, ref.imageId); return image
     }
     const source = draft.source ? await load(draft.source) : null, references: QwenDraftState['references'] = []
@@ -111,7 +111,7 @@ export function createQwenDraftStorage(mode: 'qwen' | 'moss' = 'qwen', editor = 
       check()
       const destination = preservePrevious ? selectedKey === key ? recoveryKey : key : selectedKey
       if (!validForm(snapshot.form, models)) throw new Error('请补全数值参数后保存草稿；上一份草稿仍保留')
-      const store = async (image: MangaImage, id: string): Promise<ImageRef> => {
+      const store = async (image: DrawingImage, id: string): Promise<ImageRef> => {
         let imageId = aliases.get(image.blob)
         if (!imageId) { imageId = await repository.putImage(image.blob); check(); aliases.set(image.blob, imageId) }
         return { imageId, name: image.name.slice(0, 500), id }

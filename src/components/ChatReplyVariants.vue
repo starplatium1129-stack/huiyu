@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import type { ChatMessage } from '@/composables/chat/chatStorageTypes'
+import type { ChatMessage } from '@/composables/chat/chatStorageState'
 
 const props = defineProps<{ message: ChatMessage; disabled?: boolean }>()
 const emit = defineEmits<{ select: [mid: string] }>()

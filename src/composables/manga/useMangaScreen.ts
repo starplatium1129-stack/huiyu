@@ -8,8 +8,10 @@ import {
 } from '@/api/mangaApi'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
-import { inspectMangaImage, mangaInputSize, prepareMangaImage, readMangaSource, type MangaImage } from './mangaImage'
-import { downloadMangaPng } from './mangaResult'
+import {
+  inspectDrawingImage, drawingInputSize, prepareDrawingImage, readDrawingSource, type DrawingImage,
+  downloadDrawingPng,
+} from '../../utils/drawingImage'
 import { useMangaLines } from './useMangaLines'
 import type { ArtworkRecord } from '@/types/artwork'
 import { MANGA_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
@@ -24,7 +26,7 @@ export function useMangaScreen(onSaved: () => void) {
   const lastRedraw = shallowRef<{ signature: string; seed: number } | null>(null)
   let submittedRedraw: { signature: string; seed: number } | null = null
   const rewrite = reactive<MangaRewrite>({modelId:mangaManifest.rewrite.defaultModel, prompt:mangaManifest.rewrite.defaultPrompt, width:1440, height:1440, seed:1})
-  const source = shallowRef<MangaImage | null>(null), sourceUrl = ref(''), resize = ref(false)
+  const source = shallowRef<DrawingImage | null>(null), sourceUrl = ref(''), resize = ref(false)
   const result = shallowRef<MangaJob | null>(null), resultBlob = shallowRef<Blob | null>(null), resultUrl = ref('')
   const status = shallowRef<MangaStatus | null>(null), statusError = ref(''), checking = ref(false)
   const error = ref(''), notice = ref(''), loading = ref(false), submitting = ref(false), observing = ref(false), cancelling = ref(false)
@@ -68,7 +70,7 @@ export function useMangaScreen(onSaved: () => void) {
     if (!mangaManifest.operations[value].includes('finish')) lines.mode.value = 'none'
   }, {flush:'sync'})
   watch(lines.previewAvailable, available => { if (!available && preview.value === 'lineart') preview.value = 'original' })
-  const inputSize = computed(() => source.value ? mangaInputSize(source.value) : null)
+  const inputSize = computed(() => source.value ? drawingInputSize(source.value) : null)
   const resizeInWorker = computed(() => {
     const image = source.value
     return !!image && redraw.value && rewrite.modelId === 'qwen-image-2.1-manga-int8'
@@ -149,8 +151,8 @@ export function useMangaScreen(onSaved: () => void) {
     try {
       checkInput()
       const artwork = input instanceof File ? undefined : input.artwork
-      const blob = input instanceof File ? input : await readMangaSource(input.url, artwork, signal)
-      const image = await inspectMangaImage(blob, input instanceof File ? input.name : artwork?.sceneTitle || '当前作品')
+      const blob = input instanceof File ? input : await readDrawingSource(input.url, artwork, signal)
+      const image = await inspectDrawingImage(blob, input instanceof File ? input.name : artwork?.sceneTitle || '当前作品')
       signal.throwIfAborted(); checkInput()
       await session.release(); checkInput()
       source.value = image; parent = artwork ? structuredClone(artwork) : undefined; resize.value = false
@@ -289,7 +291,7 @@ export function useMangaScreen(onSaved: () => void) {
         if (newRedraw && seed === lastRedraw.value?.seed) seed ^= 1
         recipeSnapshot.rewrite.seed = seed
       }
-      const blob = await prepareMangaImage(source.value, resize.value, !!recipeSnapshot.rewrite && resizeInWorker.value); checkInput()
+      const blob = await prepareDrawingImage(source.value, resize.value, !!recipeSnapshot.rewrite && resizeInWorker.value); checkInput()
       if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }
       const name = await uploadMangaImage(blob, lifetime.signal); checkInput()
       if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }
@@ -323,7 +325,7 @@ export function useMangaScreen(onSaved: () => void) {
         if (result.value?.id === current.id) { saved.value = true; notice.value = '已另存漫画副本，可在我的作品中查看' }
         onSaved()
       }
-      else if (await downloadMangaPng(blob!, `绘遇-漫画-${current.id.slice(0, 8)}.png`)) {
+      else if (await downloadDrawingPng(blob!, `绘遇-漫画-${current.id.slice(0, 8)}.png`)) {
         check()
         if (result.value?.id === current.id) { downloaded.value = true; notice.value = '已发起 PNG 保存' }
       }

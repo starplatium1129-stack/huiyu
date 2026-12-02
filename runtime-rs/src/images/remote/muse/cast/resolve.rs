@@ -1,98 +1,173 @@
-use super::clean::{
-    clean_cast_prose, identity_without_outfit, is_wardrobe_token, normalize_key, public_tags,
-};
-use super::input::{format_custom_outfit_caption, is_clear_outfit_sentinel};
-use super::{ResolvedActor, SceneContext, parse_size};
 use super::super::*;
+use super::clean::{is_cast_count_tag, is_wardrobe_token, public_tags};
+use super::input::{
+    CastGender, CastMember, OutfitChoice, catalog_outfit_parts, outfit_missing, outfit_owner,
+};
+use super::input::{MAX_ACTION_CHARS, MAX_OUTFIT_PROMPT_CHARS, validate_member_bbox};
+use super::ref_layout::{ParsedReferenceLayout, reference_people};
+use super::reference_outfit::reference_clothing_and_pose;
+use super::text::{Prose::Cast, normalize_key, unique_tags};
+use super::{CastMemberInput, ResolvedActor, SceneContext, studio};
+use std::collections::HashSet;
+use text::{nonempty, strings};
 
 fn string_list(value: &Value) -> Vec<String> {
-    value
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter_map(Value::as_str)
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .map(str::to_owned)
-        .collect()
+    strings(value).filter_map(nonempty).map(str::to_owned).collect()
 }
 
-pub(super) fn resolve_popular_actor(
+fn name_fields(data: &Value) -> impl Iterator<Item = &str> {
+    let popular = &data["popular"];
+    [popular["originalName"].as_str(), popular["displayName"].as_str(), data["profile"]["name"].as_str()]
+        .into_iter()
+        .flatten()
+}
+
+pub(super) fn actors(
+    catalog: &crate::catalog::Catalog,
+    wardrobe_db: Option<&Connection>,
+    input: &SceneSelection,
+    raw_cast: &[CastMemberInput],
+    reference: Option<&ParsedReferenceLayout>,
+    family: &str,
+) -> Result<Vec<ResolvedActor>> {
+    let ref_people = reference_people(reference);
+    let ref_char_count = ref_people.len();
+    let inherit_ref_outfit = family == "moss-image" && ref_char_count >= raw_cast.len();
+    let source_identity = input.reference_identity_terms.as_deref().unwrap_or_default();
+    let raw_reference_tags = input.reference_tags.as_deref().unwrap_or_default();
+    let count_tags: HashSet<String> = raw_reference_tags
+        .iter()
+        .filter(|tag| is_cast_count_tag(tag))
+        .map(|tag| normalize_key(tag))
+        .collect();
+    let single_count = count_tags.iter().filter(|tag| tag.as_str() != "solo").count() <= 1
+        && count_tags.iter().all(|tag| {
+            tag == "solo"
+                || matches!(tag.replace(' ', "").as_str(), "1girl" | "1boy" | "1person" | "1woman" | "1man")
+        });
+    let mut single_outfit = String::new();
+    if raw_cast.len() > 1 && ref_char_count < 2 && reference.is_none_or(|layout| layout.canvas == "single") {
+        if let Some(person) = ref_people.first() {
+            single_outfit = reference_clothing_and_pose(person, source_identity).0;
+        }
+        if single_outfit.is_empty() && single_count && (ref_char_count == 1 || !count_tags.is_empty()) {
+            single_outfit = unique_tags(
+                raw_reference_tags.iter().filter(|tag| is_wardrobe_token(tag)).map(|tag| normalize_key(tag)),
+            )
+            .join(", ");
+        }
+    }
+
+    let mut seen_keys = HashSet::new();
+    let mut actors = Vec::with_capacity(raw_cast.len());
+    for (index, supplied_member) in raw_cast.iter().map(|input| &input.member).enumerate() {
+        let mut effective = supplied_member.clone();
+        let (mapped_clothing, mapped_pose) = if raw_cast.len() > 1 && ref_char_count > 1 {
+            ref_people
+                .get(index)
+                .map(|item| reference_clothing_and_pose(item, source_identity))
+                .unwrap_or_default()
+        } else if supplied_member
+            .outfit_id
+            .as_deref()
+            .is_some_and(|id| id.trim().eq_ignore_ascii_case("custom"))
+            || supplied_member.outfit_prompt.as_deref().is_some_and(|value| !value.trim().is_empty())
+        {
+            (single_outfit.clone(), String::new())
+        } else {
+            (String::new(), String::new())
+        };
+        if !mapped_clothing.is_empty() {
+            let text = mapped_clothing.strip_prefix("wearing ").unwrap_or(&mapped_clothing);
+            effective.outfit_prompt = Some(
+                text.chars()
+                    .take(MAX_OUTFIT_PROMPT_CHARS)
+                    .collect::<String>()
+                    .trim_end_matches([',', ' '])
+                    .to_owned(),
+            );
+            effective.outfit_id = None;
+            effective.outfit_explicit = Some(true);
+        }
+        let member = &effective;
+        let raw_id = member.character_id.as_deref().unwrap_or("custom").trim();
+        if raw_id.is_empty() || raw_id.chars().count() > 160 || raw_id.chars().any(char::is_control) {
+            return Err(ApiError::invalid("cast 成员的 characterId 须为 1–160 个有效字符"));
+        }
+        if let Some(custom_outfit) = supplied_member.outfit_prompt.as_deref()
+            && custom_outfit.chars().count() > MAX_OUTFIT_PROMPT_CHARS
+        {
+            return Err(ApiError::invalid(format!(
+                "cast 成员的 outfitPrompt 不能超过 {MAX_OUTFIT_PROMPT_CHARS} 字"
+            )));
+        }
+        if let Some(bbox) = member.bbox {
+            validate_member_bbox(bbox, raw_id)?;
+        }
+        let mut action = member
+            .action
+            .as_deref()
+            .map(|text| {
+                Cast.clean(
+                    &text
+                        .replace(['\r', '\n'], " ")
+                        .trim()
+                        .chars()
+                        .take(MAX_ACTION_CHARS)
+                        .collect::<String>(),
+                )
+            })
+            .unwrap_or_default();
+        if family == "anima" && action.is_empty() {
+            action = mapped_pose;
+        }
+        let actor = if member.is_custom() {
+            resolve_custom_actor(member, index, action)?
+        } else if let Some(character) = studio::cast_character(raw_id) {
+            studio::resolve_studio_actor(character, member, action, wardrobe_db)?
+        } else {
+            resolve_popular_actor(catalog, raw_id, member, action, inherit_ref_outfit)?
+        };
+        if !seen_keys.insert(actor.key.clone()) {
+            return Err(ApiError::invalid(format!("cast 中存在重复角色：{}", actor.name)));
+        }
+        actors.push(actor);
+    }
+
+    Ok(actors)
+}
+
+fn resolve_popular_actor(
     catalog: &crate::catalog::Catalog,
     raw_character: &str,
-    outfit_id: Option<&str>,
-    outfit_prompt: Option<&str>,
-    outfit_explicit: Option<bool>,
+    member: &CastMember,
     action: String,
-    bbox: Option<[f64; 4]>,
     inherit_reference_outfit: bool,
 ) -> Result<ResolvedActor> {
-    let resolved_id = catalog.remote_character_id(raw_character)?;
-    let record = match catalog.get("character", &resolved_id) {
-        Ok(record) => record,
-        Err(error) if error.code == "CATALOG_NOT_FOUND"
-            || (resolved_id == raw_character && error.code == "INVALID_REQUEST") => {
-            let Some(id) = catalog.cast_character_alias_id(raw_character)? else {
-                return Err(ApiError::new(
-                    404,
-                    "CAST_CHARACTER_NOT_FOUND",
-                    format!("未找到角色 {raw_character}，请先用 catalog --kind character 确认角色 ID"),
-                ));
-            };
-            catalog.get("character", &id)?
-        }
-        Err(error) => return Err(error),
-    };
-    let resolved_id = record.id.clone();
+    let record = library::CharacterId::Cast(raw_character).record(catalog)?;
+    let resolved_id = &record.id;
     let popular = &record.data["popular"];
-    let profile = &record.data["profile"];
-
-    let (trimmed_id, trimmed_prompt) =
-        super::input::parse_outfit_override(outfit_id, outfit_prompt)?;
-    let cleared_outfit = trimmed_prompt.is_some()
-        || trimmed_id.is_some_and(is_clear_outfit_sentinel);
-    let explicit = cleared_outfit || outfit_explicit.unwrap_or(trimmed_id.is_some());
-
-    let chosen_outfit_id = if cleared_outfit {
-        String::new()
-    } else {
-        match trimmed_id {
-            Some(requested) => {
-                if requested.contains('/') {
-                    requested.to_owned()
-                } else {
-                    format!("{resolved_id}/{requested}")
-                }
+    let display = library::display_name(&record.data).unwrap_or(resolved_id);
+    let choice = OutfitChoice::for_member(member)?;
+    let explicit = choice.explicit(member.outfit_explicit);
+    let chosen = match choice {
+        OutfitChoice::Catalog(id) => Some(library::qualified_outfit_id(resolved_id, id)),
+        OutfitChoice::Default => catalog.default_outfit_id(resolved_id)?,
+        _ => None,
+    };
+    let outfit_record = chosen
+        .as_deref()
+        .filter(|id| !id.is_empty())
+        .map(|id| -> Result<_> {
+            let outfit = catalog.get("outfit", id).map_err(|_| outfit_missing(resolved_id, id))?;
+            if let Some(owner) = outfit.data["characterId"].as_str().filter(|id| !id.is_empty()) {
+                outfit_owner(resolved_id, id, owner)?;
             }
-            None => catalog
-                .default_outfit_id(&resolved_id)?
-                .unwrap_or_default(),
-        }
-    };
-
-    let outfit_record = if !chosen_outfit_id.is_empty() {
-        let rec = catalog.get("outfit", &chosen_outfit_id).map_err(|_| {
-            ApiError::new(
-                404,
-                "CAST_OUTFIT_NOT_FOUND",
-                format!("未找到角色 {resolved_id} 的服装 {chosen_outfit_id}"),
-            )
-        })?;
-        let owner = rec.data["characterId"].as_str().unwrap_or("");
-        if !owner.is_empty() && owner != resolved_id {
-            return Err(ApiError::new(
-                422,
-                "CAST_OUTFIT_MISMATCH",
-                format!("服装 {chosen_outfit_id} 属于角色 {owner}，不能穿在 {resolved_id} 身上"),
-            ));
-        }
-        Some(rec)
-    } else {
-        None
-    };
-
+            Ok(outfit)
+        })
+        .transpose()?;
     let outfit_data = outfit_record.as_ref().map(|rec| &rec.data["outfit"]);
-    let use_identity_override = !inherit_reference_outfit || explicit;
+    let identity_override = outfit_data.filter(|_| !inherit_reference_outfit || explicit);
 
     let raw_char_tokens = string_list(&popular["characterTokens"]);
     let exact_tokens = string_list(&popular["exactTokens"]);
@@ -103,150 +178,55 @@ pub(super) fn resolve_popular_actor(
     };
     let copyright_tokens = string_list(&popular["copyrightTokens"]);
 
-    let override_identity = if use_identity_override {
-        outfit_data
-            .map(|o| string_list(&o["identityTokensOverride"]))
-            .unwrap_or_default()
-    } else {
-        Vec::new()
-    };
+    let override_identity =
+        identity_override.map(|o| string_list(&o["identityTokensOverride"])).unwrap_or_default();
     let base_identity_raw = string_list(&popular["identityTokens"]);
-    let identity_source = if !override_identity.is_empty() {
-        &override_identity
-    } else {
-        &base_identity_raw
-    };
-    let identity_tokens: Vec<String> = public_tags(identity_source)
-        .into_iter()
-        .filter(|token| !is_wardrobe_token(token))
-        .collect();
+    let identity_source = if !override_identity.is_empty() { &override_identity } else { &base_identity_raw };
+    let identity_tokens: Vec<String> =
+        public_tags(identity_source).into_iter().filter(|token| !is_wardrobe_token(token)).collect();
 
-    let raw_prose = popular["identityProse"]
-        .as_str()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .map(identity_without_outfit)
-        .unwrap_or_else(|| {
-            let display = popular["displayName"]
-                .as_str()
-                .or_else(|| profile["name"].as_str())
-                .unwrap_or(&resolved_id);
-            if identity_tokens.is_empty() {
-                display.to_owned()
-            } else {
-                format!(
-                    "{display}, {}",
-                    identity_tokens
-                        .iter()
-                        .map(|t| t.replace('_', " "))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                )
-            }
-        });
-
+    let raw_prose = library::identity_prose(&record.data, Cast).unwrap_or_else(|| {
+        if identity_tokens.is_empty() {
+            display.to_owned()
+        } else {
+            format!("{display}, {}", Cast.humanize_tokens(identity_tokens.iter().map(String::as_str)))
+        }
+    });
     let name = raw_prose
         .split(" from ")
         .next()
-        .unwrap_or(&raw_prose)
+        .unwrap_or("")
         .split(',')
         .next()
-        .unwrap_or(&raw_prose)
-        .trim()
+        .and_then(nonempty)
+        .unwrap_or(display)
         .to_owned();
-    let name = if name.is_empty() {
-        popular["displayName"]
-            .as_str()
-            .or_else(|| profile["name"].as_str())
-            .unwrap_or(&resolved_id)
-            .to_owned()
-    } else {
-        name
-    };
-
-    let identity_prose_override = if use_identity_override {
-        outfit_data
-            .and_then(|o| o["identityProseOverride"].as_str())
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-    } else {
-        None
-    };
-    let identity_caption = clean_cast_prose(&match identity_prose_override {
-        Some(variant) => format!("{name}, {variant}"),
-        None => raw_prose.clone(),
-    });
+    let identity_caption =
+        match identity_override.and_then(|o| o["identityProseOverride"].as_str()).and_then(nonempty) {
+            Some(variant) => Cast.clean(&format!("{name}, {variant}")),
+            None => Cast.clean(&raw_prose),
+        };
 
     let gender = if base_identity_raw.iter().any(|token| {
-        matches!(
-            normalize_key(token).as_str(),
-            "1boy" | "1 boy" | "male" | "man" | "male focus"
-        )
+        matches!(normalize_key(token).as_str(), "1boy" | "1 boy" | "male" | "man" | "male focus")
     }) {
         "boy"
-    } else if base_identity_raw.iter().any(|token| {
-        matches!(
-            normalize_key(token).as_str(),
-            "1girl" | "1 girl" | "female" | "woman"
-        )
-    }) || !raw_prose.to_ascii_lowercase().contains("non-binary")
+    } else if base_identity_raw
+        .iter()
+        .any(|token| matches!(normalize_key(token).as_str(), "1girl" | "1 girl" | "female" | "woman"))
+        || !raw_prose.to_ascii_lowercase().contains("non-binary")
     {
         "girl"
     } else {
         "other"
     };
 
-    let (outfit_tokens, outfit_caption) = if let Some(custom) = trimmed_prompt {
-        let cleaned = clean_cast_prose(custom);
-        (
-            public_tags(&[&cleaned]),
-            format_custom_outfit_caption(&cleaned),
-        )
-    } else if trimmed_id.is_some_and(is_clear_outfit_sentinel) {
-        if trimmed_id.is_some_and(|s| matches!(s.to_ascii_lowercase().as_str(), "nude" | "naked")) {
-            (vec!["nude".into()], "Nude.".into())
-        } else {
-            (Vec::new(), String::new())
-        }
-    } else {
-        let tokens = outfit_data
-            .map(|o| public_tags(&string_list(&o["tokens"])))
-            .unwrap_or_default();
-        let caption = outfit_data
-            .and_then(|o| o["prose"].as_str())
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-            .map(|text| format_custom_outfit_caption(&clean_cast_prose(text)))
-            .unwrap_or_else(|| {
-                if tokens.is_empty() {
-                    String::new()
-                } else {
-                    format!(
-                        "Wearing {}.",
-                        tokens
-                            .iter()
-                            .map(|t| t.replace('_', " "))
-                            .collect::<Vec<_>>()
-                            .join(", ")
-                    )
-                }
-            });
-        (tokens, caption)
-    };
+    let (outfit_tokens, outfit_caption) = choice.override_parts().unwrap_or_else(|| {
+        let Some(outfit) = outfit_data else { return Default::default() };
+        catalog_outfit_parts(outfit["prose"].as_str(), public_tags(&string_list(&outfit["tokens"])))
+    });
 
-    let mut aliases = Vec::new();
-    for field in [
-        popular["originalName"].as_str(),
-        popular["displayName"].as_str(),
-        profile["name"].as_str(),
-    ]
-    .into_iter()
-    .flatten()
-    {
-        if !field.trim().is_empty() {
-            aliases.push(field.trim().to_owned());
-        }
-    }
+    let mut aliases: Vec<_> = name_fields(&record.data).filter_map(nonempty).map(str::to_owned).collect();
     aliases.extend(string_list(&popular["aliases"]));
     aliases.extend(character_tokens.iter().cloned());
     aliases.extend(copyright_tokens.iter().cloned());
@@ -263,7 +243,7 @@ pub(super) fn resolve_popular_actor(
         outfit_caption,
         outfit_explicit: explicit,
         action,
-        bbox,
+        bbox: member.bbox,
         gender,
     })
 }
@@ -276,51 +256,14 @@ pub(super) fn resolve_scene_context(
     if id.is_empty() || id.len() > 180 {
         return Err(ApiError::invalid("目录场景或蓝图 ID 无效"));
     }
-    let (resolved_kind, record) = match kind {
-        Some("scene") => ("scene", catalog.get("scene", id)?),
-        Some("blueprint") => ("blueprint", catalog.get("blueprint", id)?),
-        Some("prompt") | None => match catalog.get("scene", id) {
-            Ok(rec) => ("scene", rec),
-            Err(_) => ("blueprint", catalog.get("blueprint", id).map_err(|_| {
-                ApiError::new(
-                    404,
-                    "SCENE_RECIPE_NOT_FOUND",
-                    format!("未找到目录场景或蓝图 {id}"),
-                )
-            })?),
-        },
-        Some(_) => {
-            return Err(ApiError::invalid(
-                "多角色同框仅支持搭配 scene 或 blueprint 目录场景，不能与 outfit/manga 混用",
-            ));
-        }
-    };
-
+    let record = library::scene_record(catalog, kind, id)?;
     let data = &record.data;
-    let recommended_size = data["recommendedSize"].as_str().and_then(parse_size);
-    let mut prose_parts = Vec::new();
-    if let Some(text) = data["animaCaption"]
-        .as_str()
-        .or_else(|| data["promptProse"].as_str())
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-    {
-        prose_parts.push(text.to_owned());
-    }
-    if data["adult"] == true
-        && let Some(nsfw) = data["nsfwProse"]
-            .as_str()
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-    {
-        prose_parts.push(nsfw.to_owned());
-    }
-    let camera = data["camera"]
-        .as_str()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .unwrap_or("")
-        .to_owned();
+    let prose_parts: Vec<_> =
+        [library::scene_caption(data, ["animaCaption", "promptProse"]), library::adult_scene_prose(data)]
+            .into_iter()
+            .flatten()
+            .collect();
+    let camera = data["camera"].as_str().unwrap_or("").trim().to_owned();
 
     let mut raw_tags = Vec::new();
     if let Some(prompt) = data["prompt"].as_str() {
@@ -332,37 +275,21 @@ pub(super) fn resolve_scene_context(
     }
 
     let mut source_identity_terms = Vec::new();
-    if resolved_kind == "blueprint"
+    if record.kind == "blueprint"
         && let Some(owner_id) = data["characterId"].as_str().filter(|s| !s.is_empty())
-        && let Ok(owner) = catalog.get("character", owner_id)
+        && let Ok(owner) = library::CharacterId::Exact(owner_id).record(catalog)
     {
         let pop = &owner.data["popular"];
-        for field in [
-            pop["originalName"].as_str(),
-            pop["displayName"].as_str(),
-            owner.data["profile"]["name"].as_str(),
-        ]
-        .into_iter()
-        .flatten()
-        {
-            source_identity_terms.push(field.to_owned());
-        }
+        source_identity_terms.extend(name_fields(&owner.data).map(str::to_owned));
         source_identity_terms.extend(string_list(&pop["aliases"]));
         source_identity_terms.extend(string_list(&pop["characterTokens"]));
         source_identity_terms.extend(string_list(&pop["copyrightTokens"]));
-    } else if resolved_kind == "scene" {
-        source_identity_terms.extend([
-            "Ayachi Nene".into(),
-            "Shiki Natsume".into(),
-            "ayachi_nene".into(),
-            "shiki_natsume".into(),
-            "sanoba_witch".into(),
-            "cafe_stella_to_shinigami_no_chou".into(),
-        ]);
+    } else if record.kind == "scene" {
+        source_identity_terms.extend(super::studio::scene_identity_terms());
     }
 
     Ok(SceneContext {
-        recommended_size,
+        recommended_size: library::recommended_size(data),
         prose: prose_parts.join(" "),
         tags: public_tags(&raw_tags),
         camera,
@@ -370,81 +297,50 @@ pub(super) fn resolve_scene_context(
     })
 }
 
-pub(super) mod custom_actor {
-    use super::super::ResolvedActor;
-    use super::super::clean::{clean_cast_prose, ensure_sentence, public_tags};
-    use super::super::input::{CastGender, CastMemberInput, format_custom_outfit_caption, is_clear_outfit_sentinel};
-    use super::super::super::*;
-
-    pub(in super::super) fn resolve_custom_actor(
-        member: &CastMemberInput,
-        index: usize,
-        action: String,
-        bbox: Option<[f64; 4]>,
-    ) -> Result<ResolvedActor> {
-        let name = member.name.as_deref().unwrap_or_default().trim();
-        let appearance = member.appearance.as_deref().unwrap_or_default().trim();
-        if name.chars().count() > 80 || name.chars().any(char::is_control) {
-            return Err(ApiError::invalid("原创角色的 name 须为不超过 80 字的单行文字"));
-        }
-        if appearance.chars().count() > 400 {
-            return Err(ApiError::invalid("原创角色的 appearance 不能超过 400 字"));
-        }
-        if name.is_empty() && appearance.is_empty() {
-            return Err(ApiError::invalid("原创角色至少需要填写 name 或 appearance"));
-        }
-
-        let (gender, subject) = match member.gender.unwrap_or_default() {
-            CastGender::Girl => ("girl", "a girl"),
-            CastGender::Boy => ("boy", "a boy"),
-            CastGender::Other => ("other", "a person"),
-        };
-        let identity_tokens = public_tags(&[if appearance.is_empty() { name } else { appearance }]);
-        let identity_caption = [name, subject, appearance]
-            .into_iter()
-            .filter(|text| !text.is_empty())
-            .collect::<Vec<_>>()
-            .join(", ");
-        let identity_caption = ensure_sentence(&clean_cast_prose(&identity_caption));
-
-        let outfit_id = member.outfit_id.as_deref().unwrap_or_default().trim();
-        let outfit_prompt = member.outfit_prompt.as_deref().unwrap_or_default().trim();
-        if !outfit_id.is_empty() && !is_clear_outfit_sentinel(outfit_id) {
-            return Err(ApiError::invalid(
-                "原创角色请用 outfitPrompt 描述服装，outfitId 可省略或用于清空默认服",
-            ));
-        }
-        let (outfit_tokens, outfit_caption) = if !outfit_prompt.is_empty() {
-            let cleaned = clean_cast_prose(outfit_prompt);
-            (public_tags(&[&cleaned]), format_custom_outfit_caption(&cleaned))
-        } else if matches!(outfit_id.to_ascii_lowercase().as_str(), "nude" | "naked") {
-            (vec!["nude".into()], "Nude.".into())
-        } else {
-            (Vec::new(), String::new())
-        };
-        let aliases = (!name.is_empty()).then(|| name.to_owned()).into_iter().collect();
-        let name = if name.is_empty() {
-            format!("Original character {}", index + 1)
-        } else {
-            name.to_owned()
-        };
-
-        Ok(ResolvedActor {
-            key: format!("custom:{index}"),
-            name,
-            character_tokens: Vec::new(),
-            copyright_tokens: Vec::new(),
-            aliases,
-            identity_tokens,
-            outfit_tokens,
-            identity_caption,
-            outfit_caption,
-            outfit_explicit: member.outfit_explicit == Some(true)
-                || !outfit_id.is_empty()
-                || !outfit_prompt.is_empty(),
-            action,
-            bbox,
-            gender,
-        })
+fn resolve_custom_actor(member: &CastMember, index: usize, action: String) -> Result<ResolvedActor> {
+    let name = member.name.as_deref().unwrap_or_default().trim();
+    let appearance = member.appearance.as_deref().unwrap_or_default().trim();
+    if name.chars().count() > 80 || name.chars().any(char::is_control) {
+        return Err(ApiError::invalid("原创角色的 name 须为不超过 80 字的单行文字"));
     }
+    if appearance.chars().count() > 400 {
+        return Err(ApiError::invalid("原创角色的 appearance 不能超过 400 字"));
+    }
+    if name.is_empty() && appearance.is_empty() {
+        return Err(ApiError::invalid("原创角色至少需要填写 name 或 appearance"));
+    }
+
+    let (gender, subject) = match member.gender.unwrap_or_default() {
+        CastGender::Girl => ("girl", "a girl"),
+        CastGender::Boy => ("boy", "a boy"),
+        CastGender::Other => ("other", "a person"),
+    };
+    let identity_tokens = public_tags(&[if appearance.is_empty() { name } else { appearance }]);
+    let identity_caption = [name, subject, appearance]
+        .into_iter()
+        .filter(|text| !text.is_empty())
+        .collect::<Vec<_>>()
+        .join(", ");
+    let identity_caption = Cast.ensure_sentence(&Cast.clean(&identity_caption));
+
+    let choice = OutfitChoice::for_member(member)?;
+    let (outfit_tokens, outfit_caption) = choice.override_parts().unwrap_or_default();
+    let aliases = (!name.is_empty()).then(|| name.to_owned()).into_iter().collect();
+    let name = if name.is_empty() { format!("Original character {}", index + 1) } else { name.to_owned() };
+
+    Ok(ResolvedActor {
+        key: format!("custom:{index}"),
+        name,
+        character_tokens: Vec::new(),
+        copyright_tokens: Vec::new(),
+        aliases,
+        identity_tokens,
+        outfit_tokens,
+        identity_caption,
+        outfit_caption,
+        outfit_explicit: choice.explicit(member.outfit_explicit),
+        action,
+        bbox: member.bbox,
+        gender,
+    })
 }

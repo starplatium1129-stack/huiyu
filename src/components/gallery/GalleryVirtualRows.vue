@@ -65,7 +65,7 @@ import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMoun
 import { useResizeObserver } from '@vueuse/core'
 import { defaultRangeExtractor, useWindowVirtualizer, type Range } from '@tanstack/vue-virtual'
 import type { ArtworkRecord } from '@/types/artwork'
-import { galleryRatio, type GalleryRow } from '@/composables/gallery/useMasonryWall'
+import { galleryRatio, type GalleryRow } from '@/composables/gallery/useGalleryListMotion'
 
 const props = defineProps<{ rows: GalleryRow[]; ratioOf: (item: ArtworkRecord) => number; enabled: boolean; deferOffscreen?: boolean }>()
 const emit = defineEmits<{ rendered: [] }>()

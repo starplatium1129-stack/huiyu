@@ -3,6 +3,12 @@ import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { readResponse } from '@/api/client'
 import { canonicalShowcaseId, parseShowcaseManifest, type ShowcaseEntry } from '@/utils/showcaseManifest'
 
+/** Reference pages share the revalidated catalogue and keep verified covers on return. */
+export function useMoodReferences(enabled?: () => boolean) {
+  const { entries, hasPublicScene, thumbUrl, loading, error, reload, invalidateAsset } = useShowcaseAssets(undefined, enabled)
+  return { entries, thumbUrl, loading, error, reload, retryReference: invalidateAsset, referenceUrl: (id: string) => hasPublicScene(id) ? thumbUrl(id) : '' }
+}
+
 // Keep catalogue identity across page visits, without retaining images or page instances.
 // Revalidate on entry; only changed records or an explicit upload change image URLs.
 const catalogue = shallowRef<ReadonlyMap<string, ShowcaseEntry>>(new Map())

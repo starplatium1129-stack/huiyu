@@ -77,8 +77,7 @@ import StudioSearch from '@/components/ui/StudioSearch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { useFluidSurface } from '@/composables/useFluidSurface'
-import { useGlobalSearchPanel, useGlobalSearchResults } from '@/composables/useGlobalSearchResults'
-import type { SearchCatalogKind } from '@/composables/useCatalogSearch'
+import { useGlobalSearchPanel, useGlobalSearchResults, type SearchCatalogKind } from '@/composables/useGlobalSearchResults'
 
 const props = defineProps<{
   initialSource?: 'keyboard' | 'pointer'

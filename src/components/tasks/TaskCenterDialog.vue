@@ -22,7 +22,7 @@ import { useTaskCenter, type TaskStatus } from '@/composables/useTaskCenter'
 import { runtimeTasksEnabled } from '@/stores/runtimeTaskState'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 const loadRuntimeTaskList = () => import('./RuntimeTaskList.vue')
-import type { useTaskRecovery } from '@/composables/tasks/useTaskRecovery'
+import type { useTaskRecovery } from '@/components/tasks/TaskCenter.vue'
 import { useFluidDialog, isBackdropClick } from '@/composables/useFluidDialog'
 const { recovery } = defineProps<{ recovery: ReturnType<typeof useTaskRecovery> }>()
 const { refreshing, error: recoveryError, refresh } = recovery

@@ -2,7 +2,7 @@ import { computed, inject, nextTick, onActivated, onBeforeUnmount, onDeactivated
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { ROOM_PRESENTATION_KEY } from '@/utils/storageKeys'
-import type { ChatMessage } from './chatStorageTypes'
+import type { ChatMessage } from './chatStorageState'
 
 /** One inference writer per local origin. A busy window keeps its turn and draft. */
 export async function withChatTurn<T>(run: () => Promise<T>, unavailable: () => void): Promise<void> {

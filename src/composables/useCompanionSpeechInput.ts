@@ -1,10 +1,10 @@
 import { computed, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import { useVoiceInput } from '@/composables/useVoiceInput'
-import { useManualSpeechHold } from '@/composables/useManualSpeechHold'
+import {
+  useVoiceInput, useManualSpeechHold, useSpeechConversation, type SubmitSpeechText,
+} from '@/composables/useSpeechConversation'
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { useSpeechInputConfig } from '@/composables/useSpeechInputConfig'
-import { useSpeechConversation, type SubmitSpeechText } from '@/composables/useSpeechConversation'
 
 export interface CompanionSpeechInputDeps {
   busy: Ref<boolean>

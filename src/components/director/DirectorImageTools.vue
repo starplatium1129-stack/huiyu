@@ -68,8 +68,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useInterrogateReadiness } from '@/composables/useInterrogateReadiness'
-import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
-import { useDeferredToolLauncher } from '@/composables/prompt/useDrawingWorkspace'
+import { useDrawingNavigation, useDeferredToolLauncher } from '@/composables/prompt/promptPanelBindings'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'

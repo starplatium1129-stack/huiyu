@@ -1,8 +1,8 @@
 import { computed, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { copyWithFeedback } from '@/composables/useCopyFeedback'
-import { useMoodReferences } from '@/composables/useMoodReferences'
-import { useToast } from '@/composables/useToast'
+import { copyText } from '@/utils/clipboard'
+import { showCopyResult, useToast } from '@/composables/useToast'
+import { useMoodReferences } from '@/composables/scene/useShowcaseAssets'
 import { useSceneStore } from '@/stores/sceneStore'
 
 /** Optional catalog cast. Existing authored stories remain reusable starting points. */
@@ -215,7 +215,7 @@ export function useScenarioPresentation(options: {
       return false
     }
     const text = buildFullPrompt(a, currentChar.value)
-    return copyWithFeedback(text, '已复制本幕提示词')
+    return showCopyResult(copyText(text), '已复制本幕提示词')
   }
 
   function sendToVideoStudio(actId?: string | Event) {

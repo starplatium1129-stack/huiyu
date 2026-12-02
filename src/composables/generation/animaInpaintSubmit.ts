@@ -6,9 +6,8 @@ import { formatPromptForEngine } from '@/utils/promptPolicy'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
 import type { AnimaInpaintDeps } from './useAnimaInpaint'
 import type { InpaintSubmitPayload } from '@/components/AnimaInpaintModal.vue'
-import { automaticMaskBlocker } from './animaBackendReadiness'
+import { automaticMaskBlocker, nativeAnimaRequestBlocker } from './animaRequest'
 import type { ComfyNodeReadiness } from '@/types/anima'
-import { nativeAnimaRequestBlocker } from './nativeAnimaCapabilities'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 
 export type InpaintSubmissionSnapshot = {

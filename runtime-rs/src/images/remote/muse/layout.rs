@@ -1,16 +1,14 @@
 use super::*;
+use serde_json::Map;
+use text::nonempty;
 
-const MAX_LAYOUT_ITEMS: usize = 16;
+pub(super) const MAX_LAYOUT_ITEMS: usize = 16;
 const MAX_ITEM_CAPTION_CHARS: usize = 2000;
 const MAX_ITEM_TEXT_CHARS: usize = 600;
 const MAX_PROMPT_UTF16: usize = 12_000;
 
 fn invalid_layout() -> ApiError {
-    ApiError::new(
-        503,
-        "SCENE_LAYOUT_INVALID",
-        "目录配方的 MOSS 布局或原始画幅无效，请重新打包远程资料",
-    )
+    ApiError::new(503, "SCENE_LAYOUT_INVALID", "目录配方的 MOSS 布局或原始画幅无效，请重新打包远程资料")
 }
 
 /// Only the catalog owns the source canvas. Custom prompts and saved jobs bypass this step.
@@ -23,23 +21,14 @@ pub(super) fn resize_catalog_prompt(payload: &mut Value, width: u64, height: u64
     if layout["bbox_coord_space"] != "abs_centralized" || layout["bbox_format"] != "yxyx" {
         return Err(invalid_layout());
     }
-    let source_width = payload["width"]
-        .as_u64()
-        .filter(|n| *n > 0)
-        .ok_or_else(invalid_layout)?;
-    let source_height = payload["height"]
-        .as_u64()
-        .filter(|n| *n > 0)
-        .ok_or_else(invalid_layout)?;
-    let items = layout["items"]
-        .as_array_mut()
-        .filter(|items| !items.is_empty())
-        .ok_or_else(invalid_layout)?;
+    let source_width = payload["width"].as_u64().filter(|n| *n > 0).ok_or_else(invalid_layout)?;
+    let source_height = payload["height"].as_u64().filter(|n| *n > 0).ok_or_else(invalid_layout)?;
+    let items =
+        layout["items"].as_array_mut().filter(|items| !items.is_empty()).ok_or_else(invalid_layout)?;
     let changed = (width, height) != (source_width, source_height);
     for item in items {
         let [top, left, bottom, right] =
-            <[f64; 4] as serde::Deserialize>::deserialize(&item["bbox"])
-                .map_err(|_| invalid_layout())?;
+            <[f64; 4] as serde::Deserialize>::deserialize(&item["bbox"]).map_err(|_| invalid_layout())?;
         let (x0, x1) = scale_interval(left, right, source_width, width)?;
         let (y0, y1) = scale_interval(top, bottom, source_height, height)?;
         if width != source_width {
@@ -67,9 +56,7 @@ fn scale_interval(start: f64, end: f64, from: u64, to: u64) -> Result<(i64, i64)
     let low = (start * target / source).floor();
     let high = (end * target / source).ceil();
     if !(low >= -target / 2. && low < high && high <= target / 2.) {
-        return Err(ApiError::invalid(
-            "目标画幅无法容纳目录中的 MOSS 元素框，请检查宽高",
-        ));
+        return Err(ApiError::invalid("目标画幅无法容纳目录中的 MOSS 元素框，请检查宽高"));
     }
     Ok((low as i64, high as i64))
 }
@@ -80,8 +67,7 @@ fn strip_json_fence(source: &str) -> Option<&str> {
         return Some(trimmed);
     }
     let rest = trimmed.strip_prefix("```")?;
-    let body = if let Some(after) = rest.strip_prefix("json").or_else(|| rest.strip_prefix("JSON"))
-    {
+    let body = if let Some(after) = rest.strip_prefix("json").or_else(|| rest.strip_prefix("JSON")) {
         after
     } else {
         rest
@@ -116,44 +102,83 @@ pub(super) fn compile_custom_prompt(
     let Some(json_source) = strip_json_fence(prompt_text) else {
         return Ok(prompt_text.to_owned());
     };
-    let parsed: Value = serde_json::from_str(json_source).map_err(|_| {
-        ApiError::invalid("MOSS 布局 JSON 无法解析，请检查引号、逗号和括号")
-    })?;
+    let parsed: Value = serde_json::from_str(json_source)
+        .map_err(|_| ApiError::invalid("MOSS 布局 JSON 无法解析，请检查引号、逗号和括号"))?;
     compile_layout_value(&parsed, None, width, height)
 }
 
-enum CoordMode {
-    CenteredYxyx,
-    AbsXyxy,
-    NormalizedYxyx,
-    NormalizedXyxy,
-    Rel1000Yxyx,
-    Rel1000Xyxy,
+#[derive(Clone, Copy)]
+pub(super) enum CoordMode {
+    Centered,
+    Pixels,
+    Relative { scale: f64, xyxy: bool },
 }
 
-fn coord_mode(object: &serde_json::Map<String, Value>) -> Result<CoordMode> {
-    let space = object.get("bbox_coord_space").and_then(Value::as_str);
-    let format = object.get("bbox_format").and_then(Value::as_str);
-    if object.get("bbox_coord_space").is_some_and(|v| !v.is_string())
-        || object.get("bbox_format").is_some_and(|v| !v.is_string())
-    {
-        return Err(ApiError::invalid(
-            "bbox_coord_space 和 bbox_format 必须是字符串",
-        ));
-    }
-    match (space, format) {
-        (Some("abs_centralized"), Some("yxyx")) => Ok(CoordMode::CenteredYxyx),
-        (Some("abs"), Some("xyxy")) => Ok(CoordMode::AbsXyxy),
-        (None | Some("normalized" | "rel_0_1"), None | Some("yxyx")) => {
-            Ok(CoordMode::NormalizedYxyx)
+impl CoordMode {
+    pub(super) fn parse(object: &Map<String, Value>, source: &str) -> Result<Self> {
+        let space = object.get("bbox_coord_space").and_then(Value::as_str);
+        let format = object.get("bbox_format").and_then(Value::as_str);
+        match (space, format) {
+            (Some("abs_centralized"), Some("yxyx")) => Ok(Self::Centered),
+            (Some("abs"), Some("xyxy")) => Ok(Self::Pixels),
+            (None, None | Some("yxyx")) => Ok(Self::Relative { scale: 1., xyxy: false }),
+            (Some(space @ ("normalized" | "rel_0_1" | "rel_1000")), None | Some("xyxy" | "yxyx")) => {
+                Ok(Self::Relative {
+                    scale: if space == "rel_1000" { 1000. } else { 1. },
+                    xyxy: format == Some("xyxy"),
+                })
+            }
+            _ => Err(ApiError::invalid(format!(
+                "{source}坐标支持 abs_centralized/yxyx、abs/xyxy、normalized(0..1)/yxyx(或xyxy) 或 rel_1000/yxyx(或xyxy)"
+            ))),
         }
-        (Some("normalized" | "rel_0_1"), Some("xyxy")) => Ok(CoordMode::NormalizedXyxy),
-        (Some("rel_1000"), None | Some("yxyx")) => Ok(CoordMode::Rel1000Yxyx),
-        (Some("rel_1000"), Some("xyxy")) => Ok(CoordMode::Rel1000Xyxy),
-        _ => Err(ApiError::invalid(
-            "MOSS 布局坐标支持 abs_centralized/yxyx、abs/xyxy、normalized(0..1)/yxyx(或xyxy) 或 rel_1000/yxyx(或xyxy)",
-        )),
     }
+
+    fn yxyx(self, coords: [f64; 4]) -> [f64; 4] {
+        match self {
+            Self::Pixels | Self::Relative { xyxy: true, .. } => [coords[1], coords[0], coords[3], coords[2]],
+            _ => coords,
+        }
+    }
+
+    pub(super) fn to_unit(self, coords: [f64; 4], width: f64, height: f64) -> [f64; 4] {
+        let [top, left, bottom, right] = self.yxyx(coords);
+        match self {
+            Self::Relative { scale, .. } => [top, left, bottom, right].map(|n| n / scale),
+            Self::Pixels => [top / height, left / width, bottom / height, right / width],
+            Self::Centered => {
+                let y = |v| (v + height / 2.) / height;
+                let x = |v| (v + width / 2.) / width;
+                [y(top), x(left), y(bottom), x(right)]
+            }
+        }
+    }
+}
+
+pub(super) fn valid_relative_box([y1, x1, y2, x2]: [f64; 4], scale: f64) -> bool {
+    0. <= y1 && y1 < y2 && y2 <= scale && 0. <= x1 && x1 < x2 && x2 <= scale
+}
+
+pub(super) fn layout_items<'a>(object: &'a Map<String, Value>, source: &str) -> Result<&'a Vec<Value>> {
+    object
+        .get("items")
+        .and_then(Value::as_array)
+        .filter(|items| (1..=MAX_LAYOUT_ITEMS).contains(&items.len()))
+        .ok_or_else(|| ApiError::invalid(format!("{source}的 items 须包含 1–{MAX_LAYOUT_ITEMS} 个元素")))
+}
+
+pub(super) fn item_label<'a>(item: &'a Value, context: &str) -> Result<&'a str> {
+    if !item.is_object() {
+        return Err(ApiError::invalid(format!("{context}必须是对象")));
+    }
+    item["label"]
+        .as_str()
+        .filter(|label| matches!(*label, "character" | "object" | "text"))
+        .ok_or_else(|| ApiError::invalid(format!("{context}的 label 仅支持 character、object 或 text")))
+}
+
+pub(super) fn valid_canvas(canvas: &str) -> bool {
+    matches!(canvas, "single" | "multi_panel" | "collage")
 }
 
 fn compile_layout_value(
@@ -162,25 +187,20 @@ fn compile_layout_value(
     width: u64,
     height: u64,
 ) -> Result<String> {
-    let object = value
-        .as_object()
-        .ok_or_else(|| ApiError::invalid("MOSS 布局必须是 JSON 对象"))?;
-    let mode = coord_mode(object)?;
+    let object = value.as_object().ok_or_else(|| ApiError::invalid("MOSS 布局必须是 JSON 对象"))?;
+    if ["bbox_coord_space", "bbox_format"].iter().any(|key| object.get(*key).is_some_and(|v| !v.is_string()))
+    {
+        return Err(ApiError::invalid("bbox_coord_space 和 bbox_format 必须是字符串"));
+    }
+    let mode = CoordMode::parse(object, "MOSS 布局")?;
 
-    if matches!(mode, CoordMode::AbsXyxy) {
-        if let Some(draft_w) = object.get("width")
-            && draft_w.as_u64() != Some(width)
-        {
-            return Err(ApiError::invalid(format!(
-                "MOSS 像素草稿 width 与目标画幅 {width}×{height} 不一致"
-            )));
-        }
-        if let Some(draft_h) = object.get("height")
-            && draft_h.as_u64() != Some(height)
-        {
-            return Err(ApiError::invalid(format!(
-                "MOSS 像素草稿 height 与目标画幅 {width}×{height} 不一致"
-            )));
+    if matches!(mode, CoordMode::Pixels) {
+        for (key, target) in [("width", width), ("height", height)] {
+            if object.get(key).is_some_and(|value| value.as_u64() != Some(target)) {
+                return Err(ApiError::invalid(format!(
+                    "MOSS 像素草稿 {key} 与目标画幅 {width}×{height} 不一致"
+                )));
+            }
         }
     }
 
@@ -190,80 +210,39 @@ fn compile_layout_value(
         Some(_) => return Err(ApiError::invalid("MOSS 布局 summary 必须是对象")),
     };
 
-    let canvas = match summary_obj
-        .and_then(|summary| summary.get("canvas"))
-        .or_else(|| object.get("canvas"))
+    let canvas = match summary_obj.and_then(|summary| summary.get("canvas")).or_else(|| object.get("canvas"))
     {
         None | Some(Value::Null) => "single",
-        Some(Value::String(kind))
-            if matches!(kind.as_str(), "single" | "multi_panel" | "collage") =>
-        {
-            kind.as_str()
-        }
+        Some(Value::String(kind)) if valid_canvas(kind) => kind.as_str(),
         _ => {
-            return Err(ApiError::invalid(
-                "MOSS 布局 canvas 仅支持 single、multi_panel 或 collage",
-            ));
+            return Err(ApiError::invalid("MOSS 布局 canvas 仅支持 single、multi_panel 或 collage"));
         }
     };
 
+    fn field_caption(value: Option<&Value>) -> Option<&str> {
+        value.and_then(Value::as_str).and_then(nonempty)
+    }
     let caption = fallback_caption
-        .map(str::trim)
-        .filter(|text| !text.is_empty())
-        .or_else(|| {
-            summary_obj
-                .and_then(|summary| summary.get("caption"))
-                .and_then(Value::as_str)
-                .map(str::trim)
-                .filter(|text| !text.is_empty())
-        })
-        .or_else(|| {
-            object
-                .get("caption")
-                .and_then(Value::as_str)
-                .map(str::trim)
-                .filter(|text| !text.is_empty())
-        })
+        .and_then(nonempty)
+        .or_else(|| field_caption(summary_obj.and_then(|summary| summary.get("caption"))))
+        .or_else(|| field_caption(object.get("caption")))
         .ok_or_else(|| {
             ApiError::invalid("MOSS 布局需要非空的 summary.caption（或在 prompt 中提供画面总描述）")
         })?;
 
-    let raw_items = object
-        .get("items")
-        .and_then(Value::as_array)
-        .filter(|items| !items.is_empty() && items.len() <= MAX_LAYOUT_ITEMS)
-        .ok_or_else(|| {
-            ApiError::invalid(format!(
-                "MOSS 布局的 items 须包含 1–{MAX_LAYOUT_ITEMS} 个元素"
-            ))
-        })?;
-
+    let raw_items = layout_items(object, "MOSS 布局")?;
     let mut normalized_items = Vec::with_capacity(raw_items.len());
     for (index, item) in raw_items.iter().enumerate() {
-        let ordinal = index + 1;
-        let item_obj = item
-            .as_object()
-            .ok_or_else(|| ApiError::invalid(format!("布局第 {ordinal} 项必须是对象")))?;
-        let label = item_obj
-            .get("label")
-            .and_then(Value::as_str)
-            .filter(|label| matches!(*label, "character" | "object" | "text"))
+        let context = format!("布局第 {} 项", index + 1);
+        let label = item_label(item, &context)?;
+        let item_caption = item["caption"]
+            .as_str()
+            .and_then(nonempty)
+            .filter(|text| text.chars().count() <= MAX_ITEM_CAPTION_CHARS)
             .ok_or_else(|| {
-                ApiError::invalid(format!(
-                    "布局第 {ordinal} 项的 label 仅支持 character、object 或 text"
-                ))
+                ApiError::invalid(format!("{context}需要 1–{MAX_ITEM_CAPTION_CHARS} 字的 caption"))
             })?;
-        let item_caption = item_obj
-            .get("caption")
-            .and_then(Value::as_str)
-            .map(str::trim)
-            .filter(|text| !text.is_empty() && text.chars().count() <= MAX_ITEM_CAPTION_CHARS)
-            .ok_or_else(|| {
-                ApiError::invalid(format!(
-                    "布局第 {ordinal} 项需要 1–{MAX_ITEM_CAPTION_CHARS} 字的 caption"
-                ))
-            })?;
-        let text = match item_obj.get("text") {
+        let text = match item.get("text") {
             None | Some(Value::Null) => None,
             Some(Value::String(text)) => {
                 let trimmed = text.trim();
@@ -271,94 +250,95 @@ fn compile_layout_value(
                     None
                 } else if trimmed.chars().count() > MAX_ITEM_TEXT_CHARS {
                     return Err(ApiError::invalid(format!(
-                        "布局第 {ordinal} 项的 text 不能超过 {MAX_ITEM_TEXT_CHARS} 字"
+                        "{context}的 text 不能超过 {MAX_ITEM_TEXT_CHARS} 字"
                     )));
                 } else {
-                    Some(trimmed.to_owned())
+                    Some(trimmed)
                 }
             }
             Some(_) => {
-                return Err(ApiError::invalid(format!(
-                    "布局第 {ordinal} 项的 text 必须是字符串"
-                )));
+                return Err(ApiError::invalid(format!("{context}的 text 必须是字符串")));
             }
         };
         if label == "text" && text.is_none() {
-            return Err(ApiError::invalid(format!(
-                "布局第 {ordinal} 项 label=text 时必须填写非空 text"
-            )));
+            return Err(ApiError::invalid(format!("{context} label=text 时必须填写非空 text")));
         }
 
-        let raw_box = parse_box(item_obj.get("bbox"), ordinal)?;
-        let centered = convert_box(raw_box, &mode, width, height, ordinal)?;
-
-        let mut out = serde_json::Map::new();
-        out.insert("label".into(), json!(label));
-        out.insert("caption".into(), json!(item_caption));
-        out.insert("bbox".into(), json!(centered));
-        if let Some(text) = text {
-            out.insert("text".into(), json!(text));
-        }
-        normalized_items.push(Value::Object(out));
+        let raw_box = parse_box(&item["bbox"], &context)?;
+        let centered = convert_box(raw_box, mode, width, height, &context)?;
+        normalized_items.push(layout_item(label, item_caption, centered, text));
     }
+    render_layout(
+        canvas,
+        caption,
+        normalized_items,
+        "编译后的 MOSS 布局 JSON 超过 12000 字符上限，请精简描述或元素数量",
+    )
+}
 
+pub(super) fn layout_item(label: &str, caption: &str, bbox: [i64; 4], text: Option<&str>) -> Value {
+    let mut item = json!({"label": label, "caption": caption, "bbox": bbox});
+    if let Some(text) = text {
+        item["text"] = json!(text);
+    }
+    item
+}
+
+pub(super) fn render_layout(
+    canvas: &str,
+    caption: &str,
+    items: Vec<Value>,
+    length_error: &str,
+) -> Result<String> {
     let rendered = serde_json::to_string_pretty(&json!({
         "summary": {
             "canvas": canvas,
             "caption": caption,
         },
-        "items": normalized_items,
+        "items": items,
         "bbox_coord_space": "abs_centralized",
         "bbox_format": "yxyx",
     }))?;
     if rendered.encode_utf16().count() > MAX_PROMPT_UTF16 {
-        return Err(ApiError::invalid(
-            "编译后的 MOSS 布局 JSON 超过 12000 字符上限，请精简描述或元素数量",
-        ));
+        return Err(ApiError::invalid(length_error));
     }
     Ok(rendered)
 }
 
-fn parse_box(value: Option<&Value>, ordinal: usize) -> Result<[f64; 4]> {
+pub(super) fn parse_box(value: &Value, context: &str) -> Result<[f64; 4]> {
     let array = value
-        .and_then(Value::as_array)
+        .as_array()
         .filter(|coords| coords.len() == 4)
-        .ok_or_else(|| {
-            ApiError::invalid(format!("布局第 {ordinal} 项的 bbox 必须是 4 个数字"))
-        })?;
+        .ok_or_else(|| ApiError::invalid(format!("{context}的 bbox 必须是 4 个数字")))?;
     let mut coords = [0.0_f64; 4];
     for (slot, raw) in coords.iter_mut().zip(array.iter()) {
         let number = raw
             .as_f64()
             .filter(|n| n.is_finite())
-            .ok_or_else(|| {
-                ApiError::invalid(format!("布局第 {ordinal} 项的 bbox 包含无效数字"))
-            })?;
+            .ok_or_else(|| ApiError::invalid(format!("{context}的 bbox 包含无效数字")))?;
         *slot = number;
     }
     if !(coords[0] < coords[2] && coords[1] < coords[3]) {
-        return Err(ApiError::invalid(format!(
-            "布局第 {ordinal} 项的 bbox 结束坐标必须大于起始坐标"
-        )));
+        return Err(ApiError::invalid(format!("{context}的 bbox 结束坐标必须大于起始坐标")));
     }
     Ok(coords)
 }
 
 fn convert_box(
     coords: [f64; 4],
-    mode: &CoordMode,
+    mode: CoordMode,
     width: u64,
     height: u64,
-    ordinal: usize,
+    context: &str,
 ) -> Result<[i64; 4]> {
     let half_w = width as f64 / 2.0;
     let half_h = height as f64 / 2.0;
     match mode {
-        CoordMode::CenteredYxyx => {
+        CoordMode::Centered => {
             let [top, left, bottom, right] = coords;
             if !(top >= -half_h && bottom <= half_h && left >= -half_w && right <= half_w) {
                 return Err(ApiError::invalid(format!(
-                    "布局第 {ordinal} 项的 bbox 超出 {width}×{height} 中心坐标范围（y: [-{half_h}, {half_h}], x: [-{half_w}, {half_w}]）"
+                    "{context}的 bbox 超出 {width}×{height} 中心坐标范围（y: [-{half_h}, {half_h}], x: [-{half_w}, {half_w}]）"
                 )));
             }
             let top = top.round() as i64;
@@ -366,17 +346,15 @@ fn convert_box(
             let bottom = bottom.round() as i64;
             let right = right.round() as i64;
             if !(top < bottom && left < right) {
-                return Err(ApiError::invalid(format!(
-                    "布局第 {ordinal} 项的 bbox 取整后面积为零"
-                )));
+                return Err(ApiError::invalid(format!("{context}的 bbox 取整后面积为零")));
             }
             Ok([top, left, bottom, right])
         }
-        CoordMode::AbsXyxy => {
-            let [x1, y1, x2, y2] = coords;
+        CoordMode::Pixels => {
+            let [y1, x1, y2, x2] = mode.yxyx(coords);
             if !(x1 >= 0.0 && x2 <= width as f64 && y1 >= 0.0 && y2 <= height as f64) {
                 return Err(ApiError::invalid(format!(
-                    "布局第 {ordinal} 项的 abs/xyxy bbox 超出 0..{width} × 0..{height} 画幅"
+                    "{context}的 abs/xyxy bbox 超出 0..{width} × 0..{height} 画幅"
                 )));
             }
             let top = (y1.floor() - half_h) as i64;
@@ -390,78 +368,36 @@ fn convert_box(
                 && top < bottom
                 && left < right)
             {
-                return Err(ApiError::invalid(format!(
-                    "布局第 {ordinal} 项的像素框换算后超出 {width}×{height} 画幅"
-                )));
+                return Err(ApiError::invalid(format!("{context}的像素框换算后超出 {width}×{height} 画幅")));
             }
             Ok([top, left, bottom, right])
         }
-        CoordMode::NormalizedYxyx => {
-            normalized_to_centered(coords, width, height, 1.0, ordinal)
-        }
-        CoordMode::NormalizedXyxy => {
-            let [x1, y1, x2, y2] = coords;
-            normalized_to_centered([y1, x1, y2, x2], width, height, 1.0, ordinal)
-        }
-        CoordMode::Rel1000Yxyx => {
-            normalized_to_centered(coords, width, height, 1000.0, ordinal)
-        }
-        CoordMode::Rel1000Xyxy => {
-            let [x1, y1, x2, y2] = coords;
-            normalized_to_centered([y1, x1, y2, x2], width, height, 1000.0, ordinal)
+        CoordMode::Relative { scale, .. } => {
+            if !valid_relative_box(coords, scale) {
+                return Err(ApiError::invalid(format!(
+                    "{context}的归一化 bbox 须满足 0 <= y1 < y2 <= {scale} 且 0 <= x1 < x2 <= {scale}"
+                )));
+            }
+            Ok(unit_to_pixels(mode.to_unit(coords, width as f64, height as f64), width, height))
         }
     }
 }
 
-fn normalized_to_centered(
-    [y1, x1, y2, x2]: [f64; 4],
-    width: u64,
-    height: u64,
-    scale: f64,
-    ordinal: usize,
-) -> Result<[i64; 4]> {
-    if !((0.0..=scale).contains(&y1)
-        && (0.0..=scale).contains(&y2)
-        && y1 < y2
-        && (0.0..=scale).contains(&x1)
-        && (0.0..=scale).contains(&x2)
-        && x1 < x2)
-    {
-        return Err(ApiError::invalid(format!(
-            "布局第 {ordinal} 项的归一化 bbox 须满足 0 <= y1 < y2 <= {scale} 且 0 <= x1 < x2 <= {scale}"
-        )));
+pub(super) fn unit_to_pixels([y1, x1, y2, x2]: [f64; 4], width: u64, height: u64) -> [i64; 4] {
+    // Generated formations can meet the edge of the canvas. Reserve at least one pixel per axis.
+    fn interval(start: f64, end: f64, size: u64) -> (i64, i64) {
+        let size = size as f64;
+        let half = size / 2.;
+        let (min, max) = ((-half).ceil() as i64, half.floor() as i64);
+        let pixel = |n: f64| {
+            let unit = if n.is_finite() { n.clamp(0., 1.) } else { 0. };
+            (unit * size - half).round() as i64
+        };
+        let low = pixel(start).clamp(min, max - 1);
+        let high = pixel(end).clamp(min + 1, max).max(low + 1);
+        (low, high)
     }
-    let ny1 = y1 / scale;
-    let nx1 = x1 / scale;
-    let ny2 = y2 / scale;
-    let nx2 = x2 / scale;
-    let w = width as f64;
-    let h = height as f64;
-    let half_w = w / 2.0;
-    let half_h = h / 2.0;
-    let min_y = (-half_h).ceil() as i64;
-    let max_y = half_h.floor() as i64;
-    let min_x = (-half_w).ceil() as i64;
-    let max_x = half_w.floor() as i64;
-    let clamp_int = |v: f64, lo: i64, hi: i64| (v.round() as i64).clamp(lo, hi);
-
-    let mut top = clamp_int(ny1 * h - half_h, min_y, max_y - 1);
-    let mut bottom = clamp_int(ny2 * h - half_h, min_y + 1, max_y);
-    if bottom <= top {
-        if top < max_y {
-            bottom = top + 1;
-        } else {
-            top = bottom - 1;
-        }
-    }
-    let mut left = clamp_int(nx1 * w - half_w, min_x, max_x - 1);
-    let mut right = clamp_int(nx2 * w - half_w, min_x + 1, max_x);
-    if right <= left {
-        if left < max_x {
-            right = left + 1;
-        } else {
-            left = right - 1;
-        }
-    }
-    Ok([top, left, bottom, right])
+    let (top, bottom) = interval(y1, y2, height);
+    let (left, right) = interval(x1, x2, width);
+    [top, left, bottom, right]
 }

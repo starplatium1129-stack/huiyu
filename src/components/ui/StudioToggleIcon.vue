@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
-import { useToggleMotion } from '@/composables/useToggleMotion'
+import { useToggleMotion } from '@/composables/useMotionPreference'
 
 const props = withDefaults(defineProps<{ active: boolean; name?: ArchiveIconName; angle?: number }>(), { name: 'chevron-down', angle: 180 })
 const icon = ref<{ $el: SVGElement } | null>(null)

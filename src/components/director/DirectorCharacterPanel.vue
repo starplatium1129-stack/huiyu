@@ -80,7 +80,6 @@ import natsumeShelfPortrait from '@/assets/illustrations/natsume-portrait-384.we
 import { characterArtEntry } from '@/platform/characterArtState'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import { charOptions as historicalCharacterOptions } from '@/composables/scene/directorOptions'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterPortrait from '@/components/library/CharacterPortrait.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -132,7 +131,10 @@ function selectStudioCharacter(id: typeof charOptions[number]['id']) {
   if (slot >= 0) pb.selectCastLead(slot)
   else pb.setChar(id)
 }
-const charOptions=historicalCharacterOptions.filter(character=>character.id!=='triad')
+const charOptions = [
+  { id: 'nene', iconName: 'nene', label: '宁宁' },
+  { id: 'natsume', iconName: 'natsume', label: '夏目' },
+] as const
 const popularSearch = ref('')
 
 function selectStudio() {

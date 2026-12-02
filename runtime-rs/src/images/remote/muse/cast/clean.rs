@@ -1,4 +1,5 @@
 use super::super::*;
+use super::text::{Prose::Cast, RE_LORA, RE_PRIVATE_CTRL, collapse_punctuation, normalize_key, split_tokens};
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
@@ -24,9 +25,6 @@ impl CastFormation {
     }
 }
 
-static RE_LORA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)<lora:[^>]*>").unwrap());
-static RE_PRIVATE_CTRL: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\b(?:nene|natsume)_[a-z0-9_]+\b").unwrap());
 static RE_CAST_COUNT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(concat!(
         r"^(?:\d+\+?\s*(?:girls?|boys?|people|persons?|women|woman|men|man|others?|subjects?|characters?)|",
@@ -46,24 +44,6 @@ static RE_NEG_COUNT: LazyLock<Regex> = LazyLock::new(|| {
     ))
     .unwrap()
 });
-static RE_PROSE_ONLY_CHAR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\bis the only (?:prominent |visible )?(?:character|subject|person|figure),?\s*")
-        .unwrap()
-});
-static RE_PROSE_ONLY_FRAME: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i),?\s+the only (?:prominent |visible )?(?:character|subject|person|figure) in the (?:image|frame|shot)\b,?")
-        .unwrap()
-});
-static RE_PROSE_NO_OTHER: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:there (?:is|are) )?(?:no (?:other|second)|without (?:another|a second)) (?:person|people|subject|character|figure)s?(?: (?:is |are )?(?:visible|present|in (?:the )?(?:frame|shot)))?\b")
-        .unwrap()
-});
-static RE_PROSE_SOLO: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:solo(?:[ _]focus)?|single[ _](?:subject|character|person|figure)|\d+[ _]?(?:girls?|boys?)|(?:alone|by (?:her|him|them)self) in (?:the )?(?:frame|shot))\b")
-        .unwrap()
-});
-static RE_PROSE_ZH_SOLO: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?:画面中|镜头里)?(?:只有|仅有)?(?:单人构图|单人入镜|单人镜头)").unwrap());
 static RE_APPEARANCE: LazyLock<Regex> = LazyLock::new(|| {
     let adj = "very|extremely|light|dark|bright|pale|deep|long|short|medium|shoulder.length|waist.length|wavy|straight|curly|braided|flowing|silky|fluffy|spiky|tousled|twin|jet|platinum|golden|blond[e]?|black|white|brown|red|pink|blue|silver|purple|orange|green|grey|gray|auburn|violet|lavender|teal|cyan|aqua|turquoise|multicolored|amber|hazel|tan|tanned|fair|olive";
     Regex::new(&format!(
@@ -71,7 +51,7 @@ static RE_APPEARANCE: LazyLock<Regex> = LazyLock::new(|| {
     ))
     .unwrap()
 });
-static RE_CLOTHING_STATES: LazyLock<Regex> = LazyLock::new(|| {
+pub(super) static RE_CLOTHING_STATES: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)\b(?:(?:(?:fully|completely|entirely|totally)\s+)?(?:nude|naked|unclothed|topless|bottomless|shirtless)|without (?:any )?clothes)\b")
         .unwrap()
 });
@@ -103,10 +83,6 @@ static RE_DANGLING_LINK: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\b(?:with|who|has|have|is|are|and|or)\s*(,|$)").unwrap());
 static RE_BARE_SUBJECT: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^(?:(?:the |a |an |another )?(?:(?:left|right|central|center|rear|front|foreground|background|distant|near|far) )*(?:character|subject|person|figure|woman|man|girl|boy)s?|she|he|they|both|each)(?:[.!?;]+|$)")
-        .unwrap()
-});
-static RE_DARK_SKIN: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)\b(?:dark|tan|tanned|brown|black|olive|bronze|colored|blue|green|purple|red|gray|grey|orange|yellow|pink)\s+skin(?:ned)?\b|^(?:tan|tanned|dark skinned (?:female|male))$")
         .unwrap()
 });
 const GARMENT_NOUNS: &str = concat!(
@@ -153,31 +129,6 @@ pub(crate) fn fusion_scene_is_wardrobe_free(value: &str) -> bool {
         && !RE_FUSION_TRAIT.is_match(value)
 }
 
-pub(super) fn normalize_key(token: &str) -> String {
-    token
-        .trim()
-        .trim_start_matches(['(', '['])
-        .trim_end_matches([')', ']'])
-        .to_ascii_lowercase()
-        .replace(['_', '-'], " ")
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-pub(super) fn split_tokens(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
-    for segment in text.split("BREAK") {
-        for raw in segment.split([',', ';', '\n', '\r']) {
-            let trimmed = raw.trim();
-            if !trimmed.is_empty() {
-                out.push(trimmed.to_owned());
-            }
-        }
-    }
-    out
-}
-
 pub(super) fn is_cast_count_tag(token: &str) -> bool {
     let key = normalize_key(token);
     !key.is_empty() && RE_CAST_COUNT.is_match(&key)
@@ -192,52 +143,19 @@ pub(super) fn is_reference_appearance_token(token: &str) -> bool {
     RE_REFERENCE_TRAIT.is_match(&normalize_key(token))
 }
 
-pub(super) fn conflicts_with_fair_skin(token: &str) -> bool {
-    let key = normalize_key(token);
-    !key.is_empty() && RE_DARK_SKIN.is_match(&key)
-}
-
 pub(super) fn public_tags<S: AsRef<str>>(tokens: &[S]) -> Vec<String> {
     let mut out = Vec::new();
     for raw in tokens {
         for token in split_tokens(raw.as_ref()) {
             let stripped = RE_LORA.replace_all(&token, "");
             let trimmed = stripped.trim();
-            if trimmed.is_empty()
-                || RE_PRIVATE_CTRL.is_match(trimmed)
-                || is_cast_count_tag(trimmed)
-            {
+            if trimmed.is_empty() || RE_PRIVATE_CTRL.is_match(trimmed) || is_cast_count_tag(trimmed) {
                 continue;
             }
             out.push(trimmed.to_owned());
         }
     }
     out
-}
-
-pub(super) fn unique_tags(tokens: impl IntoIterator<Item = String>) -> Vec<String> {
-    let mut seen = HashSet::new();
-    let mut out = Vec::new();
-    for token in tokens {
-        let key = normalize_key(&token);
-        if key.is_empty() || !seen.insert(key) {
-            continue;
-        }
-        out.push(token);
-    }
-    out
-}
-
-pub(super) fn clean_cast_prose(value: &str) -> String {
-    let text = RE_LORA.replace_all(value, "");
-    let text = RE_PRIVATE_CTRL.replace_all(&text, "");
-    let text = text.replace("BREAK", ", ");
-    let text = RE_PROSE_ONLY_CHAR.replace_all(&text, "is ");
-    let text = RE_PROSE_ONLY_FRAME.replace_all(&text, ",");
-    let text = RE_PROSE_NO_OTHER.replace_all(&text, "");
-    let text = RE_PROSE_SOLO.replace_all(&text, "");
-    let text = RE_PROSE_ZH_SOLO.replace_all(&text, "");
-    collapse_punctuation(&text)
 }
 
 pub(super) fn clean_cast_negative(value: &str) -> String {
@@ -251,28 +169,10 @@ pub(super) fn clean_cast_negative(value: &str) -> String {
                     !key.is_empty() && !is_cast_count_tag(token) && !RE_NEG_COUNT.is_match(&key)
                 })
                 .collect();
-            if kept.is_empty() {
-                None
-            } else {
-                Some(kept.join(", "))
-            }
+            if kept.is_empty() { None } else { Some(kept.join(", ")) }
         })
         .collect::<Vec<_>>()
         .join(" BREAK ")
-}
-
-pub(super) fn identity_without_outfit(prose: &str) -> String {
-    let cleaned = clean_cast_prose(prose);
-    let lower = cleaned.to_ascii_lowercase();
-    for marker in [", wearing ", ", dressed in "] {
-        if let Some(index) = lower.rfind(marker) {
-            let prefix = cleaned[..index].trim_end_matches(|c: char| c.is_whitespace() || c == ',');
-            if !prefix.is_empty() {
-                return ensure_sentence(prefix);
-            }
-        }
-    }
-    cleaned
 }
 
 pub(super) fn clean_moss_reference_prose(
@@ -280,26 +180,22 @@ pub(super) fn clean_moss_reference_prose(
     identity_terms: &[String],
     replace_outfit: bool,
 ) -> String {
-    let mut text = RE_LORA.replace_all(value, "").into_owned();
-    text = RE_PRIVATE_CTRL.replace_all(&text, "").into_owned();
-    text = text.replace("BREAK", ", ");
+    let mut text = Cast.strip_controls(value);
 
-    let mut terms: Vec<&str> = identity_terms
-        .iter()
-        .map(|term| term.trim())
-        .filter(|term| term.chars().count() > 1)
-        .collect();
+    let mut terms: Vec<&str> =
+        identity_terms.iter().map(|term| term.trim()).filter(|term| term.chars().count() > 1).collect();
     terms.sort_by(|a, b| b.len().cmp(&a.len()));
     let mut seen = HashSet::new();
     let patterns = terms
         .into_iter()
         .filter(|term| seen.insert(term.to_lowercase()))
-        .map(|term| term
-            .split(|c: char| c.is_whitespace() || c == '_' || c == '-')
-            .filter(|part| !part.is_empty())
-            .map(regex::escape)
-            .collect::<Vec<_>>()
-            .join(r"[\s_-]+"))
+        .map(|term| {
+            term.split(|c: char| c.is_whitespace() || c == '_' || c == '-')
+                .filter(|part| !part.is_empty())
+                .map(regex::escape)
+                .collect::<Vec<_>>()
+                .join(r"[\s_-]+")
+        })
         .filter(|pattern| !pattern.is_empty())
         .collect::<Vec<_>>()
         .join("|");
@@ -334,165 +230,22 @@ pub(super) fn clean_moss_reference_prose(
         {
             continue;
         }
-        sentences.push(ensure_sentence(&cleaned));
+        sentences.push(Cast.ensure_sentence(&cleaned));
     }
     sentences.join(" ")
 }
 
-fn collapse_punctuation(text: &str) -> String {
-    let mut out = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    for (from, to) in [
-        (" ,", ","),
-        (" .", "."),
-        (" !", "!"),
-        (" ?", "?"),
-        (" ;", ";"),
-        (",,", ","),
-        (", ,", ","),
-        (",.", "."),
-        (",!", "!"),
-        (",?", "?"),
-    ] {
-        while out.contains(from) {
-            out = out.replace(from, to);
-        }
-    }
-    out.trim_matches(|c: char| c.is_whitespace() || matches!(c, ',' | ';'))
-        .to_owned()
-}
-
-pub(super) fn ensure_sentence(text: &str) -> String {
-    let trimmed = text.trim();
-    if trimmed.is_empty() {
-        return String::new();
-    }
-    if trimmed.ends_with(['.', '!', '?', '。', '！', '？']) {
-        trimmed.to_owned()
-    } else {
-        format!("{trimmed}.")
-    }
-}
-
-pub(super) fn join_sentences(parts: Vec<String>) -> String {
-    parts
-        .into_iter()
-        .map(|part| clean_cast_prose(&part))
-        .filter(|part| !part.is_empty())
-        .map(|part| ensure_sentence(&part))
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-pub(super) fn count_tags_by_gender(genders: &[&str]) -> Vec<String> {
-    let mut counts: HashMap<&str, usize> = HashMap::new();
-    for &gender in genders {
+pub(super) fn count_tags_by_gender<'a>(genders: impl Iterator<Item = &'a str>) -> Vec<String> {
+    let mut counts = HashMap::new();
+    for gender in genders {
         *counts.entry(gender).or_insert(0) += 1;
     }
-    let mut out = Vec::new();
-    for gender in ["girl", "boy", "other"] {
-        if let Some(&count) = counts.get(gender)
-            && count > 0
-        {
-            if count > 1 {
-                out.push(format!("{count}{gender}s"));
-            } else {
-                out.push(format!("{count}{gender}"));
-            }
-        }
-    }
-    out
-}
-
-pub(super) mod scene_reference {
-    use std::collections::HashSet;
-    use std::sync::LazyLock;
-
-    use regex::Regex;
-
-    use super::{
-        clean_cast_prose, clean_moss_reference_prose, ensure_sentence, is_reference_appearance_token,
-        is_wardrobe_token, normalize_key, public_tags,
-    };
-
-    static CAMERA: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(concat!(
-            r"(?i)\b(?:close[ -]up|face focus|upper body|full body|wide[ -]angle|(?:wide|medium|cowboy|long|water[ -]level) shot|water[ -]level view|",
-            r"camera|framing|portrait|depth of field|(?:high|low|dutch|slightly tilted) angle|slightly tilted|",
-            r"from (?:above|below|behind|the side)|point of view|pov)\b",
-        ))
-        .unwrap()
-    });
-    static SUBJECT: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(
-            r"(?i)^(?:(?:the|a|an|another|first|second|third|left|right|central|center|front|rear|foreground|background|one|two|three|four|five|adult|young|tall|short)\s+)*(?:she|he|they|her|his|their|subject|character|figure|person|people|girl|boy|woman|man|women|men)s?\b",
-        )
-        .unwrap()
-    });
-    static ACTION: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(concat!(
-            r"(?i)^(?:stand(?:s|ing)?|sit(?:s|ting)?|seated|lying|lies|kneel(?:s|ing)?|crouch(?:es|ing)?|squat(?:s|ting)?|",
-            r"lean(?:s|ing)?|hold(?:s|ing)?|hand holding|carrying|looking|gazing|glancing|facing|eye contact|",
-            r"walk(?:s|ing)?|running|smil(?:e|es|ing)|laugh(?:s|ing)?|blush(?:es|ing)?|grin(?:s|ning)?|waving|frown(?:s|ing)?|pout(?:s|ing)?|crying|tears|",
-            r"hug(?:s|ging)?|kiss(?:es|ing)?|embrac(?:es?|ing)|hug from behind|reaching|crossed|wading|partially submerged|",
-            r"closed eyes|open mouth|parted lips|resting|braced|raised|turned|turning|dangling|hands?|arms?)\b",
-        ))
-        .unwrap()
-    });
-    static PLACE: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(concat!(
-            r"(?i)\b(?:next to|beside|behind|under|beneath|across|through|amid|outside|inside|against|at|by|in(?: front of)?|on|near)\s+",
-            r"(?:(?:a|an|the)\s+|(?:(?:sunlit|soft|warm|cool|dim|bright|neon|morning|afternoon|evening|pale|hazy|clear|turquoise|rippling|wet)\s+){0,4}",
-            r"(?:pool|water|beach|ocean|sea|room|bedroom|kitchen|cafe|classroom|library|street|city|skyline|park|forest|garden|church|window|railing|rain|snow|mist|sunlight|moonlight|daylight|dawn|dusk|light|glow)\b)",
-        ))
-        .unwrap()
-    });
-
-    pub(in super::super) fn tags(values: &[String], local_keys: &HashSet<String>) -> Vec<String> {
-        public_tags(values)
-            .into_iter()
-            .filter_map(|token| {
-                let key = normalize_key(&token);
-                if key.is_empty() || local_keys.contains(&key) || is_wardrobe_token(&token) {
-                    return None;
-                }
-                if ACTION.is_match(&key) {
-                    return None;
-                }
-                if is_reference_appearance_token(&token) || SUBJECT.is_match(&key) {
-                    return CAMERA.find(&key).map(|camera| camera.as_str().to_owned());
-                }
-                Some(token)
-            })
-            .collect()
-    }
-
-    pub(in super::super) fn caption(value: &str, identity_terms: &[String]) -> String {
-        let cleaned = clean_cast_prose(&clean_moss_reference_prose(value, identity_terms, true));
-        cleaned
-            .split_terminator(['.', ';', '!', '?'])
-            .filter_map(|sentence| {
-                let parts = sentence
-                    .split(',')
-                    .map(str::trim)
-                    .filter(|part| !part.is_empty())
-                    .filter_map(|part| {
-                        let action = ACTION.is_match(part);
-                        if !action && !SUBJECT.is_match(part) && !is_wardrobe_token(part)
-                            && !is_reference_appearance_token(part)
-                        {
-                            return Some(part);
-                        }
-                        if !action && let Some(camera) = CAMERA.find(part) {
-                            return Some(camera.as_str());
-                        }
-                        PLACE.find_iter(part).map(|place| &part[place.start()..]).find(|setting| {
-                            !is_wardrobe_token(setting) && !is_reference_appearance_token(setting)
-                        })
-                    })
-                    .collect::<Vec<_>>();
-                (!parts.is_empty()).then(|| ensure_sentence(&parts.join(", ")))
-            })
-            .collect::<Vec<_>>()
-            .join(" ")
-    }
+    ["girl", "boy", "other"]
+        .into_iter()
+        .filter_map(|gender| {
+            let count = counts.get(gender)?;
+            let plural = if *count > 1 { "s" } else { "" };
+            Some(format!("{count}{gender}{plural}"))
+        })
+        .collect()
 }

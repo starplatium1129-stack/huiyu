@@ -1,7 +1,7 @@
 import { artworkFacts, characterName as resolveCharacterName, formatDate, readGalleryDerivative, sameArtworkMedia, sceneTitle as resolveSceneTitle, watchArtworkMedia } from './galleryHelpers';
-import { useMasonryColumns } from '@/composables/gallery/useMasonryWall';
+import { useMasonryColumns, useGalleryListMotion } from '@/composables/gallery/useGalleryListMotion';
 import { useFocusTrap } from '@/composables/useFocusTrap';
-import { useArtworkInfoDrawer } from '@/composables/useArtworkInfoDrawer';
+import { useArtworkInfoDrawer } from '@/composables/useArtworkViewerSurface';
 import { useScrollReveal } from '@/composables/useScrollReveal';
 import { useToast } from '@/composables/useToast';
 import { jpegThumbDataUrl } from '@/utils/imageThumb';
@@ -17,8 +17,7 @@ import { cancelGalleryStorageLoad, loadGalleryStorageAction, type GalleryProject
 import { useGalleryFilters } from './useGalleryFilters';
 import { useGalleryComparisonFlow } from './useGalleryComparison';
 import { useGalleryViewer } from './useGalleryViewer';
-import { useGalleryListMotion } from './useGalleryListMotion';
-import { useGalleryThumbnails } from './useGalleryThumbnails';
+import { useArtworkThumbnailCache } from './useArtworkThumbnailCache';
 import { useGalleryCardPreviews } from './useGalleryCardPreviews';
 
 const RATIO_FALLBACK = 0.75;
@@ -124,7 +123,7 @@ export function useGalleryWorkspace() {
     // Legacy/imported artwork IDs may also be Object prototype property names.
     const cardUrls = shallowReactive(new Map<string, string>());
     const collectionPreviewItems = ref<ArtworkRecord[] | null>(null);
-    const { urls: thumbUrls, remember: rememberThumbnail, forget: forgetThumbnail, trim: trimThumbnails, retain: retainThumbnails, clear: clearThumbnails } = useGalleryThumbnails(() =>
+    const { urls: thumbUrls, remember: rememberThumbnail, forget: forgetThumbnail, trim: trimThumbnails, retain: retainThumbnails, clear: clearThumbnails } = useArtworkThumbnailCache(() =>
         collectionPreviewItems.value ? new Set(collectionPreviewItems.value.map(item => String(item.id))) : returnThumbIds);
     const missingImageIds = ref(new Set<string | number>());
     /** 已解码预览回填缩略图时，同一张图并发只生成一次 */

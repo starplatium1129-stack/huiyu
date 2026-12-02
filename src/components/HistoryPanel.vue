@@ -21,45 +21,47 @@
     <div v-if="error && items.length" class="history-empty" role="status">
       <span>{{ error }}</span><button class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="$emit('retry')">{{ loading ? '正在读取…' : '重新读取' }}</button>
     </div>
-    <div v-if="items.length" ref="historyList" class="history-list">
-      <article v-for="item in items" :key="item.id" class="history-item" :data-artwork-id="item.id" :data-selected="selectedSet.has(item.id) || undefined">
-        <div class="history-thumb">
-          <button class="history-preview" type="button" :aria-label="'查看完整作品：' + (item.sceneTitle || item.story || '未命名作品')" @click="openPreview(item, $event)">
-          <img :crossorigin="runtimeResourceCors()" v-if="thumbs[item.id]" :src="resolveRuntimeUrl(thumbs[item.id])" alt="历史作品缩略图" loading="lazy">
-          <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>暂未载入预览</span></div>
-          <span class="history-thumb-badge">v{{ item.version || 1 }}</span>
-          </button>
-          <StudioCheckbox class="history-pick" :checked="selectedSet.has(item.id)"
-            :label="'选择作品：' + (item.sceneTitle || item.story || item.id)"
-            @update:checked="setSelected(item.id, $event)" />
-        </div>
-        <div class="history-main">
-          <div class="history-card-title">{{ item.sceneTitle || item.story || '未命名作品' }}</div>
-          <div class="history-meta">
-            <span v-if="item.engine === 'anima' && item.preview" class="history-preview-badge">实验预览</span>
-            <span v-if="item.engine === 'anima' || item.engine === 'krea2'">{{ engineSummary(item) }}</span>
-            <span class="history-seed">Seed {{ item.seed ?? -1 }}</span>
-            <span aria-hidden="true">·</span>
-            <span>{{ item.size || '未记录尺寸' }}</span>
+    <ArtworkHistoryThumbnails v-slot="{ thumbs }" :items="items" :active="active">
+      <div v-if="items.length" ref="historyList" class="history-list">
+        <article v-for="item in items" :key="item.id" class="history-item" :data-artwork-id="item.id" :data-selected="selectedSet.has(item.id) || undefined">
+          <div class="history-thumb">
+            <button class="history-preview" type="button" :aria-label="'查看完整作品：' + (item.sceneTitle || item.story || '未命名作品')" @click="openPreview(item, $event)">
+            <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" alt="历史作品缩略图" loading="lazy">
+            <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>暂未载入预览</span></div>
+            <span class="history-thumb-badge">v{{ item.version || 1 }}</span>
+            </button>
+            <StudioCheckbox class="history-pick" :checked="selectedSet.has(item.id)"
+              :label="'选择作品：' + (item.sceneTitle || item.story || item.id)"
+              @update:checked="setSelected(item.id, $event)" />
           </div>
-          <div class="history-side">
-            <span v-if="item.favorite" class="history-favorite" role="img" aria-label="已收藏">
-              <ArchiveIcon name="love" />
-            </span>
-            <div class="history-actions" role="group" aria-label="历史操作">
-              <button class="btn btn-ghost btn-sm" type="button" @click="$emit('resume', item)">继续</button>
-              <StudioTooltip anchor content="把这张图加入分镜短片待带入列表">
-              <button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="加入分镜" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
-              </StudioTooltip>
-              <StudioTooltip content="复制配方"><button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="复制配方" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button></StudioTooltip>
-              <StudioTooltip content="删除历史"><button class="btn btn-danger btn-icon btn-sm" type="button" aria-label="删除历史" @click="$emit('delete', item)"><ArchiveIcon name="close" /></button></StudioTooltip>
+          <div class="history-main">
+            <div class="history-card-title">{{ item.sceneTitle || item.story || '未命名作品' }}</div>
+            <div class="history-meta">
+              <span v-if="item.engine === 'anima' && item.preview" class="history-preview-badge">实验预览</span>
+              <span v-if="item.engine === 'anima' || item.engine === 'krea2'">{{ engineSummary(item) }}</span>
+              <span class="history-seed">Seed {{ item.seed ?? -1 }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ item.size || '未记录尺寸' }}</span>
+            </div>
+            <div class="history-side">
+              <span v-if="item.favorite" class="history-favorite" role="img" aria-label="已收藏">
+                <ArchiveIcon name="love" />
+              </span>
+              <div class="history-actions" role="group" aria-label="历史操作">
+                <button class="btn btn-ghost btn-sm" type="button" @click="$emit('resume', item)">继续</button>
+                <StudioTooltip anchor content="把这张图加入分镜短片待带入列表">
+                <button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="加入分镜" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
+                </StudioTooltip>
+                <StudioTooltip content="复制配方"><button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="复制配方" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button></StudioTooltip>
+                <StudioTooltip content="删除历史"><button class="btn btn-danger btn-icon btn-sm" type="button" aria-label="删除历史" @click="$emit('delete', item)"><ArchiveIcon name="close" /></button></StudioTooltip>
+              </div>
             </div>
           </div>
-        </div>
-      </article>
-    </div>
-    <SavedArtworkPreview v-if="previewItem && active" :item="previewItem" :items="items" :source="previewSource" :source-for="previewImageSource" :thumbnail="item => thumbs[item.id] || ''" :request="previewRequest"
-      @close="previewItem = null" @resume="$emit('resume', $event)" />
+        </article>
+      </div>
+      <SavedArtworkPreview v-if="previewItem && active" :item="previewItem" :items="items" :source="previewSource" :source-for="previewImageSource" :thumbnail="item => thumbs.get(String(item.id)) || ''" :request="previewRequest"
+        @close="previewItem = null" @resume="$emit('resume', $event)" />
+    </ArtworkHistoryThumbnails>
   </section>
 </template>
 
@@ -69,7 +71,7 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { computed, defineAsyncComponent, nextTick, ref, shallowRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 const SavedArtworkPreview = defineAsyncComponent(() => import('@/components/gallery/SavedArtworkPreview.vue'))
-import { useHistoryThumbnails } from '@/composables/prompt/useHistoryThumbnails'
+import ArtworkHistoryThumbnails from '@/components/gallery/ArtworkHistoryThumbnails.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioCheckbox from '@/components/ui/StudioCheckbox.vue'
@@ -122,7 +124,6 @@ const selectedEntries = computed(() =>
   props.history.filter(entry => selectedSet.value.has(entry.id)))
 
 const items = computed(() => props.history.toSorted((a, b) => artworkTimestamp(b) - artworkTimestamp(a)).slice(0, 12))
-const thumbs = useHistoryThumbnails(() => items.value, () => props.active)
 
 function engineSummary(item: ArtworkRecord): string {
   const engineName = item.engine === 'krea2' ? 'Krea 2' : 'Anima'

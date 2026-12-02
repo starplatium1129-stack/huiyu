@@ -1,6 +1,12 @@
 import { ref, readonly } from 'vue'
 import { playInterfaceTone, type InterfaceTone } from '@/composables/useInterfaceFeedback'
 
+export async function showCopyResult(operation: Promise<boolean>, success = '已复制到剪贴板'): Promise<boolean> {
+  const copied = await operation
+  useToast().show(copied ? success : '复制未完成，请选中内容后按 Ctrl/Cmd+C 手动复制', copied ? 'success' : 'warning')
+  return copied
+}
+
 export type ToastType = 'info' | 'success' | 'error' | 'warning'
 
 /** 可选内联动作（如删除后的「撤销」）。点击即关 toast 并执行回调。 */

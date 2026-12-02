@@ -184,7 +184,7 @@
 </template>
 
 <script lang="ts">
-import type { CharacterBookshelfState } from '@/composables/useCharacterBookshelf'
+import type { CharacterBookshelfState } from '@/components/library/CharacterBookshelf.vue'
 
 // Keep only browsing values across route unmounts, without retaining the page or its resources.
 let archiveBrowse: { search: string; shelf?: CharacterBookshelfState } = { search: '' }

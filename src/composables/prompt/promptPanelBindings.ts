@@ -1,23 +1,22 @@
-import { computed, inject, reactive, toRef, type ComputedRef, type InjectionKey, type Ref } from 'vue'
+import {
+  computed, inject, reactive, toRef, type ComputedRef, type InjectionKey, type Ref, nextTick,
+  onActivated, onBeforeUnmount, onDeactivated, ref, shallowRef, watch, type Component,
+} from 'vue'
 import type { InpaintSource } from '@/components/inpaint/useInpaintImageSource'
 import type { AnimaCompositionBindings } from '@/composables/generation/useAnimaComposition'
 import type { useAnimaInpaint } from '@/composables/generation/useAnimaInpaint'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
-import type { useDirectorDerived } from '@/composables/scene/useDirectorDerived'
+import type { useDirectorDerived } from '@/composables/scene/directorScenes'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
-import type { useCompareSnapshots } from '@/composables/useCompareSnapshots'
+import type { useCompareSnapshots, ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
 import { useTaskCenter } from '@/composables/useTaskCenter'
 import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly'
-import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import type { useSceneStore } from '@/stores/sceneStore'
-import type { AnimaGenerationState, AnimaPhase } from '@/types/anima'
-import type { KreaStyleLoraSelection } from '@/types/generation'
-import { kreaStyleSnapshot, kreaStylesFromState } from '@/utils/kreaStyleSelection'
-import type { SDParams } from '@/utils/promptBuilderPersistence'
+import type { AnimaPhase } from '@/types/anima'
 import type { PromptBatchRunnersDeps } from './usePromptBatchRunners'
 import type { usePromptMaterials, VoiceStudioHandle } from './usePromptLifecycle'
 import type { usePromptSdQueue } from './usePromptSdQueue'
@@ -43,6 +42,65 @@ export function useDrawingNavigation() {
   const navigation = inject(drawingNavigationKey)
   if (!navigation) throw new Error('绘图工具需在绘图画室内使用')
   return navigation
+}
+
+/** Workspace tools initialize only after intent survives their module import. */
+export function useDeferredToolLauncher(load: () => Promise<{ default: Component }>, disabled: () => boolean, onError: () => void) {
+  const host = ref<HTMLElement | null>(null)
+  const panel = shallowRef<Component | null>(null)
+  const loading = ref(false), requested = ref(false), open = ref(false)
+  let available: Component | null = null, active = true, disposed = false
+  watch(disabled, value => { if (value) requested.value = false }, { flush: 'sync' })
+
+  function dismissPending(event: Event) {
+    if (!event.composedPath().includes(host.value as HTMLElement)) requested.value = false
+  }
+  function pendingKey(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return
+    event.preventDefault(); event.stopPropagation(); requested.value = false
+  }
+  function stopListening() {
+    document.removeEventListener('pointerdown', dismissPending, true)
+    document.removeEventListener('focusin', dismissPending, true)
+    document.removeEventListener('keydown', pendingKey, true)
+  }
+  watch([loading, requested], ([pending, wantsOpen]) => {
+    stopListening()
+    if (!active || !pending || !wantsOpen) return
+    document.addEventListener('pointerdown', dismissPending, { capture: true, passive: true })
+    document.addEventListener('focusin', dismissPending, true)
+    document.addEventListener('keydown', pendingKey, true)
+  }, { flush: 'sync' })
+  function focusTrigger() { host.value?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true }) }
+  async function toggle() {
+    if (disabled()) return
+    requested.value = !requested.value
+    if (loading.value || !requested.value) return
+    loading.value = true
+    try {
+      const component = available ?? (await load()).default
+      if (disposed) return
+      available = component
+      if (!active || !requested.value) return
+      const ownedFocus = Boolean(host.value?.contains(document.activeElement))
+      panel.value = available
+      await nextTick()
+      if (!active || disposed) return
+      // The ready trigger must own focus before its popover hands off to a dialog.
+      if (requested.value || ownedFocus && document.activeElement === document.body) focusTrigger()
+      open.value = requested.value
+      requested.value = false
+    } catch {
+      const notify = requested.value && active && !disposed
+      requested.value = false
+      if (notify) onError()
+    } finally { if (!disposed) loading.value = false }
+  }
+  onActivated(() => { active = true })
+  onDeactivated(() => { active = false; requested.value = false; open.value = false; stopListening() })
+  onBeforeUnmount(() => { disposed = true; active = false; stopListening() })
+  function update(value: boolean) { open.value = value }
+  return { host, panel, loading, requested, open, toggle, update }
 }
 
 // ── Generation Presentation ──────────────────────────────────────────────────
@@ -81,52 +139,6 @@ export function useGenerationPresentation(
 }
 
 export function openGenerationTasks() { useTaskCenter().opened.value = true }
-
-// ── Result Compare Snapshot ──────────────────────────────────────────────────
-
-export interface ResultSnapshot {
-  url: string
-  seed: number | null
-  styleLoraId: string | null
-  styleLoraStrength?: number
-  styleLoras?: KreaStyleLoraSelection[]
-  size: string
-  sampler: string
-  cfg: number
-  steps: number
-  hires: string
-  at: string
-}
-
-export function snapshotResult(ctx: {
-  animaState: Readonly<Ref<AnimaGenerationState>>
-  drawEngine: Readonly<Ref<DrawEngine>>
-  pb: { sdParams: SDParams }
-  sdSize: Readonly<Ref<string>>
-  sd: { samplers: Readonly<Ref<readonly string[]>> }
-  displayResultSeed: Readonly<Ref<number | null>>
-}, persistentUrl: string): ResultSnapshot {
-  const { animaState, drawEngine, displayResultSeed, pb, sdSize, sd } = ctx
-  const metadata = animaState.value.result?.metadata
-  const isComfy = drawEngine.value !== 'sd'
-  const upscaleOnly = isComfy && metadata?.hiresOnly === true
-  const ultraSharp = upscaleOnly && metadata?.hiresUpscaler === '4x-UltraSharp'
-  const upscaleSize = (side: number) => Math.round(side * (metadata?.hiresScale ?? ANIMA_HIRES_PRESET.hiresScale) / 8) * 8
-  return {
-    url: persistentUrl,
-    seed: displayResultSeed.value ?? (isComfy ? metadata?.seed ?? null : (pb.sdParams.seedLock && pb.sdParams.seed >= 0 ? pb.sdParams.seed : null)),
-    ...kreaStyleSnapshot(isComfy ? metadata ?? { styleLoras: kreaStylesFromState(animaState.value) } : null),
-    size: upscaleOnly && metadata ? `${upscaleSize(metadata.width)}x${upscaleSize(metadata.height)}`
-      : isComfy ? `${metadata?.width ?? animaState.value.width}x${metadata?.height ?? animaState.value.height}` : sdSize.value,
-    sampler: upscaleOnly ? (ultraSharp ? 'euler' : 'Remacri') : isComfy ? (metadata?.sampler ?? animaState.value.sampler) : (pb.sdParams.sampler || sd.samplers.value[0] || '—'),
-    cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : isComfy ? (metadata?.cfg ?? animaState.value.cfg) : pb.sdParams.cfg,
-    steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : isComfy ? (metadata?.steps ?? animaState.value.steps) : pb.sdParams.steps,
-    hires: isComfy ? (metadata?.hiresFix === true
-      ? (typeof metadata.hiresScale === 'number' ? `×${metadata.hiresScale}` : '开')
-      : metadata?.hiresFix === false ? '关' : '—') : (pb.sdParams.hiresFix ? `×${pb.sdParams.hiresScale ?? 1.5}` : '关'),
-    at: new Date().toLocaleTimeString(),
-  }
-}
 
 // ── Per-Panel Binding Contracts & Projection ─────────────────────────────────
 
@@ -213,7 +225,7 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
   inpaintAutomaticMaskStatus: Readonly<Ref<import('@/types/anima').ComfyNodeReadiness | undefined>>
   inpaintPreparing: Readonly<Ref<boolean>>
   inpaintImageSource: Readonly<Ref<InpaintSource>>
-  negativePrompt: Assembly['studio']['negativePrompt']
+  negativePrompt: Assembly['negativePrompt']
   closeCompare: Compare['close']
 }
 
@@ -433,7 +445,7 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
     displayResultSeed: engine.displayResultSeed,
     lastResult: compare.lastResult,
     closeCompare: compare.close,
-    negativePrompt: unified.studio.negativePrompt,
+    negativePrompt: unified.studioNegative,
     inpaintCharacter: inpaint.inpaintCharacter,
     handleInpaintSubmit: inpaint.handleInpaintSubmit,
   }
