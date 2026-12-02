@@ -115,7 +115,9 @@ function stageDesktopCli(root: string, gateway: string, io = directIO, local = f
   const source = safe.resolveSafe(root, 'tools/cli-anything-huiyu');
   const target = path.join(gateway, 'tools/cli-anything-huiyu');
   io.directory(target);
-  for (const name of ['cli.mjs', 'drawing.mjs', 'format.mjs', 'muse.mjs', 'diagnostics.mjs', 'download.mjs', 'download-media.mjs', 'wait.mjs', 'voice.mjs', 'channels.mjs', 'upload.mjs', 'interrogate.mjs', 'video.mjs', 'video-ops.mjs', 'gallery.mjs', 'package.json', 'tool.json', 'SKILL.md', 'LICENSE']) {
+  const pkg = safe.readJson(root, 'tools/cli-anything-huiyu/package.json').value as { files?: unknown };
+  const pkgFiles = Array.isArray(pkg?.files) ? pkg.files.filter((f): f is string => typeof f === 'string') : [];
+  for (const name of [...new Set([...pkgFiles, 'package.json', 'LICENSE'])]) {
     io.copy(safe.resolveSafe(source, name), path.join(target, name));
   }
   const launcher = safe.resolveSafe(source, 'launcher.rs');

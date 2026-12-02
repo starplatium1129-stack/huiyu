@@ -1,266 +1,220 @@
+import { createHash, randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
-import { link, mkdir, open, readdir, rename, rmdir } from 'node:fs/promises'
+import { link, lstat, mkdir, open, readdir, rename, rmdir, unlink } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
-import { setTimeout as delay } from 'node:timers/promises'
-import { bytes, exchange, requestKey } from './muse.mjs'
-import { isTerminalItem } from './wait.mjs'
 import {
-  LINK_UNSUPPORTED,
-  PART_BYTES,
-  RANGE_MIN,
-  RETRY_HTTP,
-  SHA256,
-  digest,
-  invalidOriginal,
-  moveWithoutReplacing,
-  problem,
-  removeFile,
-  saveVerifiedMedia,
-  statIfPresent,
-  withTemporaryFile,
-} from './download-media.mjs'
+  FAMILY_ROUTES, PNG_HEADER, SHA256_RE, TRANSIENT_HTTP, bytes, connection, digest,
+  exchange, problem, requestKey, runPool, sleepAbortable,
+} from './muse.mjs'
 
-export { saveVerifiedMedia }
-
-const PNG_HEADER = Buffer.from('89504e470d0a1a0a', 'hex')
-const MAX_PNG = 32 * 1024 * 1024
-const RANGE_CONNECTIONS = 4
-const RESULT_PATH = /^\/api\/(?:anima|moss|creative|qwen|keyframe|manga)\/jobs\/[0-9a-f]{32}\/(?:result|lineart)$/
+const RANGE_MIN = 1024 * 1024
+const PART_BYTES = 128 * 1024
+const LINK_UNSUPPORTED = new Set(['EXDEV', 'EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP', 'EOPNOTSUPP'])
+const RESULT_PATH = new RegExp(`^/api/(?:${FAMILY_ROUTES.join('|')})/jobs/[0-9a-f]{32}/(?:result|lineart)$`)
+const MEDIA_PATH = /^\/api\/muse\/(?:video\/(?:jobs|batches)\/[A-Za-z0-9_-]{1,160}\/result|gallery\/[^/?#\\]{1,512}\/file(?:\?idType=(?:string|number))?)$/
 const CACHED_PART = /^\d+\.([0-9a-f]{64})$/
 
-function validOriginal(data, metadata) {
-  return data.length === metadata.size && data.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)
-    && digest(data) === metadata.sha256
+const invalidOriginal = () => problem('RESULT_INTEGRITY_MISMATCH', '原图与回执不一致，请重新查询任务后取图。')
+const removeFile = p => unlink(p).catch(e => { if (e.code !== 'ENOENT') throw e })
+const statIfPresent = async p => { try { return await lstat(p) } catch (e) { if (e.code !== 'ENOENT') throw e } }
+
+async function moveWithoutReplacing(source, target) {
+  if (process.platform !== 'win32') throw problem('ATOMIC_SAVE_UNAVAILABLE', '目标文件系统不支持原子保存，请选择支持硬链接的目录。')
+  const [{ execFile }, { promisify }] = await Promise.all([import('node:child_process'), import('node:util')])
+  const root = process.env.SystemRoot || 'C:\\Windows'
+  await promisify(execFile)(join(root, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'), [
+    '-NoLogo', '-NoProfile', '-NonInteractive', '-Command',
+    'try { [IO.File]::Move($env:HUIYU_SAVE_SOURCE, $env:HUIYU_SAVE_TARGET) } catch { exit 1 }',
+  ], { env: { SystemRoot: root, HUIYU_SAVE_SOURCE: source, HUIYU_SAVE_TARGET: target }, windowsHide: true, timeout: 15_000 })
 }
 
-function verifyOriginal(data, metadata) {
-  if (!validOriginal(data, metadata)) throw invalidOriginal()
-  return data
-}
-
-function readMetadata(item) {
-  const { resultUrl: url, resultBytes: size, resultSha256: sha256 } = item
-  if (typeof url !== 'string' || !RESULT_PATH.test(url) || !Number.isSafeInteger(size)
-      || size < PNG_HEADER.length || size > MAX_PNG || typeof sha256 !== 'string' || !SHA256.test(sha256)) {
-    throw problem('RESULT_RECEIPT_INVALID', '原图回执的地址、大小或 SHA-256 无效。')
+async function hashHandle(handle, size, requirePng = false) {
+  const hash = createHash('sha256')
+  const buf = Buffer.allocUnsafe(Math.min(size, 256 * 1024))
+  let off = 0
+  while (off < size) {
+    const { bytesRead } = await handle.read(buf, 0, Math.min(buf.length, size - off), off)
+    if (!bytesRead) return null
+    if (requirePng && off === 0 && (bytesRead < 8 || !buf.subarray(0, 8).equals(PNG_HEADER))) return null
+    hash.update(bytesRead === buf.length ? buf : buf.subarray(0, bytesRead))
+    off += bytesRead
   }
-  return { url, size, sha256 }
+  return hash.digest('hex')
 }
 
-async function readResponse(res, status, mime, length, expected = {}) {
-  const declaredLength = res.headers['content-length']
-  if (res.statusCode !== status || res.headers['content-type']?.split(';', 1)[0]?.trim() !== mime
-      || ((mime !== 'image/png' || status === 206 || declaredLength !== undefined) && declaredLength !== String(length))
-      || Object.entries(expected).some(([key, value]) => res.headers[key] !== value)) {
-    res.destroy()
-    throw problem('RESULT_RESPONSE_INVALID', '绘遇返回的原图响应与回执不符。')
-  }
-  const data = await bytes(res, length)
-  if (data.length !== length) throw invalidOriginal()
-  return data
-}
-
-async function whole(metadata, signal) {
-  const response = await exchange('GET', metadata.url, undefined, { signal })
-  if (response.headers['x-result-sha256'] !== undefined && response.headers['x-result-sha256'] !== metadata.sha256) {
-    response.destroy()
-    throw invalidOriginal()
-  }
-  return verifyOriginal(await readResponse(response, 200, 'image/png', metadata.size), metadata)
-}
-
-async function parallelRanges(metadata, signal) {
-  const controller = new AbortController()
-  const requestSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal
-  const etag = `"${metadata.sha256}"`
-  const chunkSize = Math.ceil(metadata.size / RANGE_CONNECTIONS)
-  const requests = Array.from({ length: RANGE_CONNECTIONS }, async (_, index) => {
-    const start = index * chunkSize
-    const end = Math.min(metadata.size, start + chunkSize) - 1
-    const response = await exchange('GET', metadata.url, undefined, {
-      headers: { Range: `bytes=${start}-${end}`, 'If-Range': etag }, signal: requestSignal,
-    })
-    return readResponse(response, 206, 'image/png', end - start + 1, {
-      'content-range': `bytes ${start}-${end}/${metadata.size}`, etag,
-    })
-  })
+async function verifyExisting(filePath, size, sha256, requirePng = false) {
+  const info = await statIfPresent(filePath)
+  if (!info) return false
+  const mismatch = () => problem('OUTPUT_EXISTS', `目标文件已存在且内容不同：${filePath}`)
+  if (!info.isFile() || info.size !== size) throw mismatch()
+  let h
   try {
-    return verifyOriginal(Buffer.concat(await Promise.all(requests), metadata.size), metadata)
-  } finally {
-    controller.abort()
-    await Promise.allSettled(requests)
-  }
+    h = await open(filePath, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
+    const st = await h.stat()
+    if (!st.isFile() || st.size !== size || st.dev !== info.dev || st.ino !== info.ino) throw mismatch()
+    const got = await hashHandle(h, size, requirePng)
+    const after = await statIfPresent(filePath)
+    if (!after?.isFile() || after.size !== size || after.dev !== st.dev || after.ino !== st.ino || got !== sha256) throw mismatch()
+    return true
+  } catch (e) {
+    if (e.code === 'ENOENT') return false
+    if (e.code === 'ELOOP') throw problem('OUTPUT_EXISTS', `目标路径不是普通文件：${filePath}`)
+    throw e
+  } finally { await h?.close() }
 }
 
-async function readBoundedFile(path, size) {
-  const info = await statIfPresent(path)
-  if (!info) return undefined
-  if (!info.isFile() || info.size !== size) return null
-  let file
-  try {
-    file = await open(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
-    const opened = await file.stat()
-    if (!opened.isFile() || opened.size !== size || opened.dev !== info.dev || opened.ino !== info.ino) return null
-    const data = Buffer.alloc(size)
-    let offset = 0
-    while (offset < size) {
-      const { bytesRead } = await file.read(data, offset, size - offset, offset)
-      if (!bytesRead) return null
-      offset += bytesRead
-    }
-    const after = await statIfPresent(path)
-    if (!after?.isFile() || after.size !== size || after.dev !== opened.dev || after.ino !== opened.ino) return null
-    return data
-  } catch (error) {
-    if (error.code === 'ELOOP') return null
-    if (error.code !== 'ENOENT') throw error
-  } finally {
-    await file?.close()
-  }
-}
-
-async function existingOriginal(path, metadata) {
-  const data = await readBoundedFile(path, metadata.size)
-  if (data === undefined) return false
-  if (data && validOriginal(data, metadata)) return true
-  throw problem('OUTPUT_EXISTS', `目标文件已存在且内容不同：${path}`)
-}
-
-async function publishOriginal(path, data, metadata) {
-  await withTemporaryFile(dirname(path), data, async temporary => {
-    try {
-      await link(temporary, path)
-    } catch (error) {
-      if (await existingOriginal(path, metadata)) return
-      if (!LINK_UNSUPPORTED.has(error.code)) throw error
-      try {
-        await moveWithoutReplacing(temporary, path)
-      } catch (moveError) {
-        if (await existingOriginal(path, metadata)) return
-        if (moveError.code === 'ATOMIC_SAVE_UNAVAILABLE') throw moveError
-        throw problem('ATOMIC_SAVE_UNAVAILABLE', '无法将原图原子保存到目标目录，请检查文件系统和写入权限。')
-      }
-    }
-  })
-}
-
-function partCache(path, metadata) {
-  const identity = digest(basename(path) + '\n' + metadata.sha256)
-  return join(dirname(path), `.huiyu-parts-${identity}`)
-}
-
-async function cacheAvailable(cache) {
-  const info = await statIfPresent(cache)
-  if (info && !info.isDirectory()) {
-    throw problem('RESULT_CACHE_INVALID', '原图分片缓存路径不是普通目录。')
-  }
-  return Boolean(info)
-}
-
-async function ensureCache(cache) {
-  await mkdir(cache, { mode: 0o700 }).catch(error => {
-    if (error.code !== 'EEXIST') throw error
-  })
-  if (!await cacheAvailable(cache)) throw problem('RESULT_CACHE_INVALID', '原图分片缓存目录已消失，请重试。')
-}
-
-async function readCachedPart(cache, names, index, length) {
-  for (const name of names) {
-    if (!name.startsWith(`${index}.`)) continue
-    const hash = CACHED_PART.exec(name)?.[1]
-    if (!hash) continue
-    const data = await readBoundedFile(join(cache, name), length)
-    if (data && digest(data) === hash) return data
-  }
-}
-
-async function writeCachedPart(cache, index, sha256, data) {
-  try {
-    await withTemporaryFile(cache, data, temporary => rename(temporary, join(cache, `${index}.${sha256}`)))
-  } catch (error) {
-    // A concurrent download may have completed and removed its cache.
-    if (error.code !== 'ENOENT') throw error
-  }
-}
-
-async function removeCompletedCache(cache) {
-  if (!await cacheAvailable(cache)) return
-  const names = await readdir(cache).catch(error => {
-    if (error.code !== 'ENOENT') throw error
-    return []
-  })
-  for (const name of names) {
-    if (CACHED_PART.test(name)) await removeFile(join(cache, name))
-  }
-  await rmdir(cache).catch(error => {
-    if (!['ENOENT', 'ENOTEMPTY', 'EEXIST'].includes(error.code)) throw error
-  })
-}
-
-async function readPart(metadata, index, length, signal) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      const response = await exchange('GET', `${metadata.url}?part=${index}`, undefined, { signal })
-      const sha256 = response.headers['x-part-sha256']
-      if (typeof sha256 !== 'string' || !SHA256.test(sha256)) {
-        response.destroy()
-        throw invalidOriginal()
-      }
-      const data = await readResponse(response, 200, 'application/octet-stream', length, {
-        'x-result-offset': String(index * PART_BYTES), 'x-result-bytes': String(metadata.size),
-        'x-result-sha256': metadata.sha256,
-      })
-      if (digest(data) !== sha256) throw invalidOriginal()
-      return { data, sha256 }
-    } catch (error) {
-      const retryable = !error.httpStatus || RETRY_HTTP.has(error.httpStatus) || error.code === 'MUSE_RESULT_TRANSFERRING'
-      const delaySeconds = error.retryAfterSeconds ?? 2
-      if (signal?.aborted || attempt >= 2 || !retryable || delaySeconds > 60) throw error
-      await delay(Math.max(1, delaySeconds) * 1_000, undefined, { signal })
+async function publishNoReplace(tmp, targetPath, size, sha256, requirePng) {
+  try { await link(tmp, targetPath) } catch (e) {
+    if (await verifyExisting(targetPath, size, sha256, requirePng)) return
+    if (!LINK_UNSUPPORTED.has(e.code)) throw e
+    try { await moveWithoutReplacing(tmp, targetPath) } catch (m) {
+      if (await verifyExisting(targetPath, size, sha256, requirePng)) return
+      throw m.code === 'ATOMIC_SAVE_UNAVAILABLE' ? m : problem('ATOMIC_SAVE_UNAVAILABLE', '无法原子保存到目标目录，请检查写入权限。')
     }
   }
 }
 
-async function receiveParts(metadata, cache, signal) {
-  await ensureCache(cache)
-  const names = await readdir(cache).catch(error => {
-    if (error.code !== 'ENOENT') throw error
-    return []
-  })
-  const image = Buffer.alloc(metadata.size)
-  for (let offset = 0, index = 0; offset < metadata.size; offset += PART_BYTES, index++) {
+async function retryPart(fn, signal) {
+  for (let i = 0; ; i++) {
+    try { return await fn() } catch (e) {
+      const ok = !e.httpStatus || TRANSIENT_HTTP.has(e.httpStatus) || e.code === 'MUSE_RESULT_TRANSFERRING'
+      const wait = e.retryAfterSeconds ?? 2
+      if (signal?.aborted || i >= 2 || !ok || wait > 60) throw e
+      await sleepAbortable(Math.max(1, wait) * 1000, signal)
+    }
+  }
+}
+
+async function streamWhole(url, meta, file, { requirePng, signal }) {
+  const res = await exchange('GET', url, undefined, { signal, timeoutMs: 180_000 })
+  const mime = res.headers['content-type']?.split(';', 1)[0]?.trim() || null
+  if (res.statusCode !== 200 || (requirePng && mime !== 'image/png')
+      || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
+    res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '媒体下载响应与回执不符。')
+  }
+  const hash = createHash('sha256')
+  let written = 0
+  for await (const chunk of res) {
+    if ((written += chunk.length) > meta.size) { res.destroy(); throw invalidOriginal() }
+    hash.update(chunk)
+    await file.writeFile(chunk)
+  }
+  if (written !== meta.size || hash.digest('hex') !== meta.sha256) throw invalidOriginal()
+  if (requirePng && await hashHandle(file, meta.size, true) !== meta.sha256) throw invalidOriginal()
+  return { method: 'whole', mimeType: meta.mimeType || mime }
+}
+
+async function streamRanges(url, meta, file, { requirePng, chunkSize, signal }) {
+  const etag = `"${meta.sha256}"`
+  const ranges = []
+  for (let off = 0; off < meta.size; off += chunkSize) ranges.push({ off, end: Math.min(meta.size, off + chunkSize) - 1 })
+  let mime = meta.mimeType
+  await runPool(ranges, 4, async ({ off, end }) => {
     signal?.throwIfAborted()
-    const length = Math.min(PART_BYTES, metadata.size - offset)
-    let data = await readCachedPart(cache, names, index, length)
-    if (!data) {
-      const part = await readPart(metadata, index, length, signal)
-      data = part.data
-      await writeCachedPart(cache, index, part.sha256, data)
+    const len = end - off + 1
+    const res = await exchange('GET', url, undefined, { headers: { Range: `bytes=${off}-${end}`, 'If-Range': etag }, signal, timeoutMs: 120_000 })
+    const ctype = res.headers['content-type']?.split(';', 1)[0]?.trim() || null
+    if (res.statusCode !== 206 || res.headers['content-range'] !== `bytes ${off}-${end}/${meta.size}`
+        || (requirePng && ctype !== 'image/png')
+        || (res.headers.etag !== undefined && res.headers.etag !== etag)
+        || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
+      res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '分范围下载响应头与回执不符。')
     }
-    data.copy(image, offset)
-  }
-  if (!validOriginal(image, metadata)) {
-    await removeCompletedCache(cache)
-    throw invalidOriginal()
-  }
-  return image
+    mime ??= ctype
+    const chunk = await bytes(res, len)
+    if (chunk.length !== len) throw invalidOriginal()
+    await file.write(chunk, 0, len, off)
+  })
+  if (await hashHandle(file, meta.size, requirePng) !== meta.sha256) throw invalidOriginal()
+  return { method: 'range', mimeType: mime }
 }
 
-async function receiveOriginal(metadata, cache, { singleConnection, signal }) {
-  const useRanges = !singleConnection && metadata.size >= RANGE_MIN
-  if (!await cacheAvailable(cache)) {
-    try {
-      return await (useRanges ? parallelRanges(metadata, signal) : whole(metadata, signal))
-    } catch (error) {
-      if (signal?.aborted || [401, 403, 404, 410].includes(error.httpStatus)) throw error
+async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCount = 16, singleConnection, cacheDir, requirePng, signal }) {
+  const total = Math.ceil(meta.size / partBytes)
+  const sep = url.includes('?') ? '&' : '?'
+  let batchSize = cacheDir ? 1 : Math.max(1, Math.min(8, maxPartCount))
+  let mime = meta.mimeType
+  let cachedNames = []
+  if (cacheDir) {
+    await mkdir(cacheDir, { mode: 0o700 }).catch(e => { if (e.code !== 'EEXIST') throw e })
+    if (!(await statIfPresent(cacheDir))?.isDirectory()) throw problem('RESULT_CACHE_INVALID', '原图分片缓存路径不是普通目录。')
+    cachedNames = await readdir(cacheDir).catch(() => [])
+  }
+  const fetchWindow = async (partIndex, count) => {
+    const off = partIndex * partBytes
+    const len = Math.min(count * partBytes, meta.size - off)
+    if (cacheDir && count === 1) {
+      for (const name of cachedNames) {
+        const hash = name.startsWith(`${partIndex}.`) ? CACHED_PART.exec(name)?.[1] : null
+        if (!hash) continue
+        try {
+          const h = await open(join(cacheDir, name), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
+          try {
+            const buf = Buffer.allocUnsafe(len)
+            const { bytesRead } = await h.read(buf, 0, len, 0)
+            if (bytesRead === len && digest(buf) === hash) { await file.write(buf, 0, len, off); return }
+          } finally { await h.close() }
+        } catch {}
+      }
+    }
+    const qUrl = count > 1 ? `${url}${sep}part=${partIndex}&count=${count}` : `${url}${sep}part=${partIndex}`
+    const { data, partSha } = await retryPart(async () => {
+      const res = await exchange('GET', qUrl, undefined, { signal, timeoutMs: 90_000 })
+      const sha = res.headers['x-part-sha256']
+      if (res.statusCode !== 200 || res.headers['content-type']?.split(';', 1)[0]?.trim() !== 'application/octet-stream'
+          || res.headers['x-result-offset'] !== String(off) || res.headers['x-result-bytes'] !== String(meta.size)
+          || res.headers['x-result-sha256'] !== meta.sha256 || !SHA256_RE.test(sha ?? '')) {
+        res.destroy(); throw invalidOriginal()
+      }
+      mime ??= res.headers['x-result-mime']?.split(';', 1)[0]?.trim() || null
+      const body = await bytes(res, len)
+      if (body.length !== len || digest(body) !== sha) throw invalidOriginal()
+      return { data: body, partSha: sha }
+    }, signal)
+    if (cacheDir && count === 1) {
+      const tmp = join(cacheDir, `.p-${randomUUID()}.tmp`)
+      await open(tmp, 'wx', 0o600).then(async h => { try { await h.writeFile(data) } finally { await h.close() } })
+        .then(() => rename(tmp, join(cacheDir, `${partIndex}.${partSha}`))).catch(() => removeFile(tmp))
+    }
+    await file.write(data, 0, len, off)
+  }
+  let start = 0
+  if (!cacheDir && total > 0) {
+    try { await fetchWindow(0, Math.min(batchSize, total)); start = Math.min(batchSize, total) } catch (e) {
+      if ((e.httpStatus === 413 || e.httpStatus === 400) && batchSize > 1) { batchSize = 1; await fetchWindow(0, 1); start = 1 } else throw e
     }
   }
-  try {
-    return await receiveParts(metadata, cache, signal)
-  } catch (error) {
-    // Older endpoints or an intermediary may offer only whole-file GET.
-    if (!useRanges || ![400, 404, 405, 416, 501].includes(error.httpStatus)) throw error
-    return whole(metadata, signal)
+  const windows = []
+  for (let p = start; p < total; p += batchSize) windows.push({ p, c: Math.min(batchSize, total - p) })
+  await runPool(windows, singleConnection ? 1 : (cacheDir ? 4 : 3), ({ p, c }) => fetchWindow(p, c))
+  if (await hashHandle(file, meta.size, requirePng) !== meta.sha256) throw invalidOriginal()
+  return { method: 'parts', mimeType: mime }
+}
+
+async function downloadAndPublish({ url, meta, targetPath, singleConnection, requirePng, cacheDir, partBytes, maxPartCount, signal }) {
+  await mkdir(dirname(targetPath), { recursive: true })
+  if (await verifyExisting(targetPath, meta.size, meta.sha256, requirePng)) return { reused: true, mimeType: meta.mimeType }
+  const run = fn => (async () => {
+    const tmp = join(dirname(targetPath), `.huiyu-${randomUUID()}.tmp`)
+    const handle = await open(tmp, 'wx+', 0o600)
+    try {
+      const info = await fn(handle)
+      await handle.close()
+      signal?.throwIfAborted()
+      await publishNoReplace(tmp, targetPath, meta.size, meta.sha256, requirePng)
+      return info
+    } finally { await handle.close().catch(() => {}); await removeFile(tmp) }
+  })()
+  const useRanges = !singleConnection && meta.size >= RANGE_MIN
+  const chunkSize = requirePng ? Math.ceil(meta.size / 4) : 4 * 1024 * 1024
+  const preferParts = connection().mode === 'relay' && !requirePng || (cacheDir && Boolean((await statIfPresent(cacheDir))?.isDirectory()))
+  if (preferParts) return run(h => streamParts(url, meta, h, { partBytes, maxPartCount, singleConnection, cacheDir, requirePng, signal }))
+  try { return await run(h => useRanges ? streamRanges(url, meta, h, { requirePng, chunkSize, signal }) : streamWhole(url, meta, h, { requirePng, signal })) } catch (e) {
+    if (signal?.aborted || [401, 403, 404, 410].includes(e.httpStatus) || e.code === 'OUTPUT_EXISTS') throw e
+    try { return await run(h => streamParts(url, meta, h, { partBytes, maxPartCount, singleConnection, cacheDir, requirePng, signal })) } catch (e2) {
+      if (!requirePng || !useRanges || ![400, 404, 405, 416, 501].includes(e2.httpStatus)) throw e2
+      return run(h => streamWhole(url, meta, h, { requirePng, signal }))
+    }
   }
 }
 
@@ -268,42 +222,51 @@ export async function saveOriginal(receipt, itemNumber, filename, options = {}) 
   const item = receipt.items?.[itemNumber - 1]
   if (!item) throw new Error('批次中没有这一张图，请用 job 查看各项。')
   if (item.resultAvailable !== true) {
-    throw problem(item.code || 'RESULT_UNAVAILABLE', item.error || `原图还不可用，任务状态为 ${item.status}。`, {
-      deliveryStatus: item.deliveryStatus,
-    })
+    throw problem(item.code || 'RESULT_UNAVAILABLE', item.error || `原图还不可用，任务状态为 ${item.status}。`, { deliveryStatus: item.deliveryStatus })
   }
-  const metadata = readMetadata(item)
-  const path = resolve(filename)
-  await mkdir(dirname(path), { recursive: true })
-  const cache = partCache(path, metadata)
-  if (!await existingOriginal(path, metadata)) {
-    const data = await receiveOriginal(metadata, cache, options)
-    options.signal?.throwIfAborted()
-    await publishOriginal(path, data, metadata)
+  const { resultUrl: url, resultBytes: size, resultSha256: sha256 } = item
+  if (typeof url !== 'string' || !RESULT_PATH.test(url) || !Number.isSafeInteger(size) || size < 8 || size > 32 * 1024 * 1024 || !SHA256_RE.test(sha256 ?? '')) {
+    throw problem('RESULT_RECEIPT_INVALID', '原图回执的地址、大小或 SHA-256 无效。')
   }
-  // Cache cleanup is best effort after the complete file has been published.
-  await removeCompletedCache(cache).catch(() => {})
-  return { path, bytes: metadata.size, sha256: metadata.sha256, batchKey: receipt.batchKey, item: itemNumber }
+  const targetPath = resolve(filename)
+  const cacheDir = join(dirname(targetPath), `.huiyu-parts-${digest(`${basename(targetPath)}\n${sha256}`)}`)
+  await downloadAndPublish({ url, meta: { size, sha256, mimeType: 'image/png' }, targetPath, singleConnection: Boolean(options.singleConnection), requirePng: true, cacheDir, signal: options.signal })
+  if ((await statIfPresent(cacheDir))?.isDirectory()) {
+    await Promise.all((await readdir(cacheDir).catch(() => [])).filter(n => CACHED_PART.test(n)).map(n => removeFile(join(cacheDir, n))))
+    await rmdir(cacheDir).catch(() => {})
+  }
+  return { path: targetPath, bytes: size, sha256, batchKey: receipt.batchKey, item: itemNumber }
 }
 
-export async function saveAll(receipt, directory, options = {}) {
+export async function saveAll(receipt, directory, options = {}, isTerminal) {
   if (!Array.isArray(receipt.items)) throw problem('CLI_RESPONSE_INVALID', '回执缺少任务列表。')
-  const batchKey = requestKey(receipt.batchKey)
-  const result = { batchKey, saved: [], pending: [], failed: [] }
-  for (const [index, item] of receipt.items.entries()) {
-    const number = index + 1
-    const row = { item: number, status: item.status, deliveryStatus: item.deliveryStatus }
-    if (item.resultAvailable === true) {
-      try {
-        result.saved.push(await saveOriginal(receipt, number, join(directory, `huiyu-${batchKey}-${number}.png`), options))
-      } catch (error) {
-        result.failed.push({ ...row, code: error.code ?? 'OUTPUT_FAILED', error: error.message })
-      }
-    } else if (isTerminalItem(item)) {
-      result.failed.push({ ...row, code: item.code || 'RESULT_UNAVAILABLE', error: item.error })
-    } else {
-      result.pending.push(row)
-    }
-  }
+  const batchKey = requestKey(receipt.batchKey), result = { batchKey, saved: [], pending: [], failed: [] }, queue = []
+  receipt.items.forEach((item, i) => {
+    const row = { item: i + 1, status: item.status, deliveryStatus: item.deliveryStatus }
+    if (item.resultAvailable === true) queue.push({ number: i + 1, row })
+    else (isTerminal(item) ? result.failed : result.pending).push(isTerminal(item) ? { ...row, code: item.code || 'RESULT_UNAVAILABLE', error: item.error } : row)
+  })
+  const outcomes = await runPool(queue, options.singleConnection ? 1 : 4, async ({ number, row }) => {
+    try { return [true, await saveOriginal(receipt, number, join(directory, `huiyu-${batchKey}-${number}.png`), options)] }
+    catch (e) { return [false, { ...row, code: e.code ?? 'OUTPUT_FAILED', error: e.message }] }
+  })
+  for (const [ok, val] of outcomes) (ok ? result.saved : result.failed).push(val)
   return result
+}
+
+export async function saveVerifiedMedia({ url, bytes: expectedBytes, sha256: expectedSha256, mimeType, partBytes = PART_BYTES, maxPartCount = 16, outputPath, singleConnection = false, signal }) {
+  if (typeof url !== 'string' || !MEDIA_PATH.test(url)) throw problem('RESULT_RECEIPT_INVALID', '媒体下载地址无效。')
+  if (typeof outputPath !== 'string' || !outputPath.trim()) throw new Error('输出文件路径不能为空。')
+  let meta
+  if (Number.isSafeInteger(expectedBytes) && expectedBytes > 0 && SHA256_RE.test(expectedSha256 ?? '')) meta = { size: expectedBytes, sha256: expectedSha256, mimeType: mimeType || null }
+  else {
+    const head = await exchange('HEAD', url, undefined, { signal, timeoutMs: 30_000 })
+    head.resume()
+    const size = Number(head.headers['x-result-bytes'] ?? head.headers['content-length']), sha256 = head.headers['x-result-sha256']
+    if (!Number.isSafeInteger(size) || size < 1 || !SHA256_RE.test(sha256 ?? '')) throw problem('RESULT_RECEIPT_INVALID', '媒体回执缺少有效的大小或 SHA-256。')
+    meta = { size, sha256, mimeType: mimeType || head.headers['content-type']?.split(';', 1)[0]?.trim() || null }
+  }
+  const targetPath = resolve(outputPath)
+  const info = await downloadAndPublish({ url, meta, targetPath, singleConnection, requirePng: false, partBytes, maxPartCount, signal })
+  return { path: targetPath, bytes: meta.size, sha256: meta.sha256, mimeType: info.mimeType ?? meta.mimeType, transport: info.method, reused: Boolean(info.reused) }
 }

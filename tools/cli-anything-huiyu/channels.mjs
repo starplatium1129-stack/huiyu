@@ -1,347 +1,117 @@
 import { randomUUID } from 'node:crypto'
-import { api, readFileBytes, readInput, readStdin, requestKey, uuidKey } from './muse.mjs'
+import { api, checkPlainObject, intRange, readFileBytes, readJsonInput, readStdin, requestKey, sniffMime, uuidKey } from './muse.mjs'
 
-const MAX_INBOX_WAIT = 30
-const QQ_MEDIA_LIMIT = 3 * 1024 * 1024
-const PNG_HEADER = Buffer.from('89504e470d0a1a0a', 'hex')
-const FORBIDDEN_DRAWING_KEYS = new Set(['requestKey', 'action', 'preview'])
+const QQ_LIMIT = 3 * 1024 * 1024
+const FORBIDDEN_DRAW = new Set(['requestKey', 'action', 'preview'])
 
-export const desktopCommand = {
-  usage: '<inbox|reply> [参数]',
-  about: '拉取桌面角色聊天收件箱并回传角色回复（可附带出图批次）。',
-  subcommands: {
-    inbox: {
-      usage: '[--wait 秒]',
-      about: '拉取待回复的桌面聊天消息。--wait 支持 0–30 秒长轮询。',
-      options: ['wait'],
-    },
-    reply: {
-      usage: '<requestKey> (<文字|-> | --file JSON或-) [--drawing-ids ID1,ID2] [--drawing-file JSON或-]',
-      minArgs: 1,
-      args: 2,
-      about: '回复桌面聊天来信。可传文字（- 表示标准输入）或 --file 完整 JSON；可选 --drawing-ids 或 --drawing-file 附带出图批次。',
-      options: ['file', 'drawing-ids', 'drawing-file'],
-      multiple: ['drawing-ids'],
-    },
-  },
-}
-
-export const qqCommand = {
-  usage: '<inbox|targets|context|reply|send|search> [参数]',
-  about: '收发 QQ 群/私聊消息、查询会话上下文与公开网页搜索。',
-  subcommands: {
-    inbox: {
-      usage: '[--wait 秒]',
-      about: '拉取 QQ 待处理来信。--wait 支持 0–30 秒长轮询。',
-      options: ['wait'],
-    },
-    targets: {
-      about: '查看已授权给 Muse 的 QQ 会话列表及主动发言开关。',
-    },
-    context: {
-      usage: '<conversationId>',
-      args: 1,
-      about: '读取指定 QQ 群最近 1 小时最多 64 条上下文消息。',
-    },
-    reply: {
-      usage: '<requestKey> [--text 文字|-] [--image 图片] [--audio MP3] [--mention senderId] [--skip]',
-      args: 1,
-      about: '回复 QQ 来信。可附文字和/或单个附件（JPEG/PNG 或 MP3，均 ≤3 MiB），或传 --skip 跳过非 @ 群消息。',
-      options: ['text', 'image', 'audio', 'mention', 'skip'],
-      booleans: ['skip'],
-    },
-    send: {
-      usage: '<conversationId> [--key UUID] [--text 文字|-] [--image 图片] [--audio MP3] [--mention senderId]',
-      args: 1,
-      about: '向已授权 QQ 会话主动发送文字、图片（JPEG/PNG ≤3 MiB）或语音（MP3 ≤3 MiB），三选一。',
-      options: ['key', 'text', 'image', 'audio', 'mention'],
-    },
-    search: {
-      usage: '<query> (--key 来信编号 | --conversation 会话ID [--key UUID])',
-      args: 1,
-      about: '通过绘遇联网检索公开网页。传 --key 关联来信，或传 --conversation 主动检索。',
-      options: ['key', 'conversation'],
-    },
-  },
-}
-
-function inboxWaitSeconds(raw) {
-  if (raw === undefined) return undefined
-  if (!/^\d+$/.test(raw)) throw new Error('--wait 需要 0–30 的整数秒。')
-  const value = Number(raw)
-  if (!Number.isSafeInteger(value) || value > MAX_INBOX_WAIT) {
-    throw new Error('--wait 需要 0–30 的整数秒。')
-  }
-  return value
-}
-
-function conversationId(raw) {
-  if (typeof raw !== 'string' || !raw.trim() || [...raw].length > 256 || /[\p{Cc}\/\\]/u.test(raw)) {
-    throw new Error('conversationId 格式无效。')
-  }
+const convId = raw => {
+  if (typeof raw !== 'string' || !raw.trim() || [...raw].length > 256 || /[\p{Cc}/\\]/u.test(raw)) throw new Error('conversationId 格式无效。')
   return raw.trim()
 }
-
-function checkPlainObject(value, label) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error(`${label}须为 JSON 对象。`)
-  }
-  return value
-}
-
-function checkDesktopDrawing(drawing) {
-  checkPlainObject(drawing, 'drawing')
-  const keys = Object.keys(drawing)
-  if (!keys.length || keys.some(key => FORBIDDEN_DRAWING_KEYS.has(key))) {
-    throw new Error('drawing 须为非空批次参数对象，且不能包含 requestKey、action 或 preview。')
-  }
-  return drawing
-}
-
-function isMp3Buffer(buffer) {
-  let offset = 0
-  while (offset + 3 <= buffer.length && buffer[offset] === 0x49 && buffer[offset + 1] === 0x44 && buffer[offset + 2] === 0x33) {
-    if (offset + 10 > buffer.length) return false
-    const major = buffer[offset + 3]
-    if (major < 2 || major > 4) return false
-    const s0 = buffer[offset + 6], s1 = buffer[offset + 7], s2 = buffer[offset + 8], s3 = buffer[offset + 9]
+const isMp3 = b => {
+  let off = 0
+  while (off + 3 <= b.length && b[off] === 0x49 && b[off + 1] === 0x44 && b[off + 2] === 0x33) {
+    if (off + 10 > b.length || b[off + 3] < 2 || b[off + 3] > 4) return false
+    const [s0, s1, s2, s3] = [b[off + 6], b[off + 7], b[off + 8], b[off + 9]]
     if ((s0 | s1 | s2 | s3) & 0x80) return false
-    const size = (s0 << 21) | (s1 << 14) | (s2 << 7) | s3
-    const footer = major === 4 && (buffer[offset + 5] & 0x10) !== 0 ? 10 : 0
-    offset += 10 + size + footer
-    if (offset > buffer.length) return false
+    off += 10 + ((s0 << 21) | (s1 << 14) | (s2 << 7) | s3) + (b[off + 3] === 4 && (b[off + 5] & 0x10) ? 10 : 0)
+    if (off > b.length) return false
   }
-  if (offset + 4 > buffer.length) return false
-  const b0 = buffer[offset], b1 = buffer[offset + 1], b2 = buffer[offset + 2]
-  return b0 === 0xff
-    && (b1 & 0xe0) === 0xe0
-    && ((b1 >> 3) & 3) !== 1
-    && ((b1 >> 1) & 3) === 1
-    && (b2 >> 4) !== 15
-    && ((b2 >> 2) & 3) !== 3
+  return off + 4 <= b.length && b[off] === 0xff && (b[off + 1] & 0xe0) === 0xe0
+    && ((b[off + 1] >> 3) & 3) !== 1 && ((b[off + 1] >> 1) & 3) === 1 && (b[off + 2] >> 4) !== 15 && ((b[off + 2] >> 2) & 3) !== 3
 }
 
-function sniffQqImageMime(buffer) {
-  if (buffer.length >= PNG_HEADER.length && buffer.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
-    return 'image/png'
+async function encodeQqMedia(file, isAudio) {
+  const data = await readFileBytes(file, QQ_LIMIT, isAudio ? 'QQ 语音' : 'QQ 图片')
+  if (!data.length) throw new Error(isAudio ? 'QQ 语音文件为空。' : 'QQ 图片文件为空。')
+  if (isAudio) {
+    if (!isMp3(data)) throw new Error('QQ 语音仅支持 MP3 格式（audio/mpeg），且不超过 3 MiB。')
+    return { mimeType: 'audio/mpeg', data: data.toString('base64') }
   }
-  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
-    return 'image/jpeg'
-  }
-  return null
-}
-
-async function encodeQqImage(file) {
-  const data = await readFileBytes(file, QQ_MEDIA_LIMIT, 'QQ 图片')
-  if (!data.length) throw new Error('QQ 图片文件为空。')
-  const mimeType = sniffQqImageMime(data)
-  if (!mimeType) throw new Error('QQ 图片仅支持 JPEG 或 PNG 格式，且不超过 3 MiB。')
+  const mimeType = sniffMime(data)
+  if (!['image/png', 'image/jpeg'].includes(mimeType)) throw new Error('QQ 图片仅支持 JPEG 或 PNG 格式，且不超过 3 MiB。')
   return { mimeType, data: data.toString('base64') }
 }
 
-async function encodeQqAudio(file) {
-  const data = await readFileBytes(file, QQ_MEDIA_LIMIT, 'QQ 语音')
-  if (!data.length) throw new Error('QQ 语音文件为空。')
-  if (!isMp3Buffer(data)) throw new Error('QQ 语音仅支持 MP3 格式（audio/mpeg），且不超过 3 MiB。')
-  return { mimeType: 'audio/mpeg', data: data.toString('base64') }
+const pollInbox = (path, waitRaw) => {
+  const wait = waitRaw === undefined ? undefined : intRange(waitRaw, 0, 30, '--wait')
+  return api('GET', wait === undefined ? path : `${path}?wait=${wait}`, undefined, { timeoutMs: Math.max(45_000, ((wait ?? 0) + 20) * 1000) })
 }
 
-async function readTextOption(raw, label) {
-  if (raw === undefined) return undefined
-  return raw === '-' ? await readStdin(64 * 1024, label) : raw
-}
-
-export async function desktopInbox(options) {
-  const wait = inboxWaitSeconds(options.wait)
-  const path = wait === undefined ? '/api/muse/desktop/inbox' : `/api/muse/desktop/inbox?wait=${wait}`
-  return api('GET', path, undefined, { timeoutMs: Math.max(45_000, ((wait ?? 0) + 20) * 1000) })
-}
-
-export async function desktopReply(options, args) {
+async function desktopReply(opts, args) {
   const key = uuidKey(args[0], '桌面来信 requestKey')
-  const hasTextArg = args.length > 1
-  const hasFile = options.file !== undefined
-  if (hasTextArg === hasFile) {
-    throw new Error('请提供回复文字（或 -），或使用 --file 传入 JSON 文件，两者二选一。')
-  }
-  if (options['drawing-ids'] !== undefined && options['drawing-file'] !== undefined) {
-    throw new Error('--drawing-ids 和 --drawing-file 请只选一个。')
-  }
-
+  if ((args.length > 1) === (opts.file !== undefined)) throw new Error('请提供回复文字（或 -），或使用 --file 传入 JSON 文件，两者二选一。')
+  if (opts['drawing-ids'] !== undefined && opts['drawing-file'] !== undefined) throw new Error('--drawing-ids 和 --drawing-file 请只选一个。')
   let body
-  if (hasFile) {
-    const fileData = checkPlainObject(await readInput(options.file, false), '桌面回复 JSON')
-    if (fileData.requestKey !== undefined && fileData.requestKey !== key) {
-      throw new Error('JSON 文件中的 requestKey 须与命令参数一致。')
-    }
-    body = { ...fileData, requestKey: key }
-  } else {
-    const text = args[1] === '-' ? await readStdin(64 * 1024, '桌面回复文字') : args[1]
-    body = { requestKey: key, text }
-  }
-
-  if (options['drawing-ids'] !== undefined) {
-    const ids = options['drawing-ids'].flatMap(value => value.split(',').map(id => id.trim()))
-    if (!ids.length || ids.some(id => !id)) throw new Error('--drawing-ids 中的每个目录 ID 都不能为空。')
+  if (opts.file !== undefined) {
+    const f = checkPlainObject(await readJsonInput(opts.file), '桌面回复 JSON')
+    if (f.requestKey !== undefined && f.requestKey !== key) throw new Error('JSON 文件中的 requestKey 须与命令参数一致。')
+    body = { ...f, requestKey: key }
+  } else body = { requestKey: key, text: args[1] === '-' ? await readStdin(64 * 1024, '桌面回复文字') : args[1] }
+  if (opts['drawing-ids'] !== undefined) {
+    const ids = opts['drawing-ids'].flatMap(v => v.split(',').map(s => s.trim()))
+    if (!ids.length || ids.some(s => !s)) throw new Error('--drawing-ids 中的每个目录 ID 都不能为空。')
     body.drawing = { ids }
-  } else if (options['drawing-file'] !== undefined) {
-    body.drawing = await readInput(options['drawing-file'], false)
-  }
-
-  if (typeof body.text !== 'string') throw new Error('桌面回复缺少 text 字符串。')
-  const trimmed = body.text.trim()
-  const length = [...trimmed].length
-  if (length < 1 || length > 12000) throw new Error('桌面回复文字须为 1–12000 字。')
+  } else if (opts['drawing-file'] !== undefined) body.drawing = await readJsonInput(opts['drawing-file'])
+  const trimmed = typeof body.text === 'string' ? body.text.trim() : ''
+  if ([...trimmed].length < 1 || [...trimmed].length > 12000) throw new Error('桌面回复文字须为 1–12000 字。')
   body.text = trimmed
-
-  if (body.drawing !== undefined) checkDesktopDrawing(body.drawing)
-
-  const allowedKeys = new Set(['requestKey', 'text', 'drawing'])
-  if (Object.keys(body).some(k => !allowedKeys.has(k))) {
-    throw new Error('桌面回复只接受 requestKey、text 和可选的 drawing 字段。')
+  if (body.drawing !== undefined) {
+    const ks = Object.keys(checkPlainObject(body.drawing, 'drawing'))
+    if (!ks.length || ks.some(k => FORBIDDEN_DRAW.has(k))) throw new Error('drawing 须为非空批次参数对象，且不能包含 requestKey、action 或 preview。')
   }
-
-  try {
-    return await api('POST', '/api/muse/desktop/reply', body)
-  } catch (error) {
-    error.requestKey = key
-    throw error
-  }
+  if (Object.keys(body).some(k => !['requestKey', 'text', 'drawing'].includes(k))) throw new Error('桌面回复只接受 requestKey、text 和可选的 drawing 字段。')
+  try { return await api('POST', '/api/muse/desktop/reply', body) } catch (e) { e.requestKey = key; throw e }
 }
 
-export async function qqInbox(options) {
-  const wait = inboxWaitSeconds(options.wait)
-  const path = wait === undefined ? '/api/muse/qq/inbox' : `/api/muse/qq/inbox?wait=${wait}`
-  return api('GET', path, undefined, { timeoutMs: Math.max(45_000, ((wait ?? 0) + 20) * 1000) })
-}
-
-export async function qqTargets() {
-  return api('GET', '/api/muse/qq/targets')
-}
-
-export async function qqContext(args) {
-  const id = conversationId(args[0])
-  return api('GET', `/api/muse/qq/context/${encodeURIComponent(id)}`)
-}
-
-export async function qqReply(options, args) {
-  const key = requestKey(args[0])
-  if (options.skip) {
-    if (options.text !== undefined || options.image !== undefined || options.audio !== undefined || options.mention !== undefined) {
-      throw new Error('--skip 时不能同时传 --text、--image、--audio 或 --mention。')
-    }
-    try {
-      return await api('POST', '/api/muse/qq/reply', { requestKey: key, skip: true })
-    } catch (error) {
-      error.requestKey = key
-      throw error
-    }
+async function sendQq(endpoint, key, base, opts, strictOne) {
+  const textRaw = opts.text === undefined ? undefined : (opts.text === '-' ? await readStdin(64 * 1024, 'QQ 文字') : opts.text)
+  const count = [textRaw !== undefined, opts.image !== undefined, opts.audio !== undefined].filter(Boolean).length
+  if (strictOne && count !== 1) throw new Error('QQ 主动发送须在 --text、--image、--audio 中严格选一项。')
+  if (!strictOne && (opts.image !== undefined && opts.audio !== undefined || count === 0)) {
+    throw new Error(count === 0 ? '请提供 --text、--image、--audio 中的至少一项，或传 --skip 跳过。' : '一次 QQ 回复只能附带一张图片或一段语音。')
   }
-
-  if (options.image !== undefined && options.audio !== undefined) {
-    throw new Error('一次 QQ 回复只能附带一张图片或一段语音。')
-  }
-  const textRaw = await readTextOption(options.text, 'QQ 回复文字')
-  const text = textRaw === undefined ? undefined : textRaw.trim()
-  if (text !== undefined) {
-    const length = [...text].length
-    if (length < 1 || length > 1600) throw new Error('QQ 回复文字须为 1–1600 字。')
-  }
-  if (text === undefined && options.image === undefined && options.audio === undefined) {
-    throw new Error('请提供 --text、--image、--audio 中的至少一项，或传 --skip 跳过。')
-  }
-  if (options.mention !== undefined) {
-    if (text === undefined) throw new Error('--mention 须配合 --text 一起使用。')
-    if (!options.mention.trim()) throw new Error('--mention 需要有效的 senderId。')
-  }
-
-  const body = { requestKey: key }
-  if (text !== undefined) body.text = text
-  if (options.mention !== undefined) body.mentionSenderId = options.mention.trim()
-  if (options.image !== undefined) body.image = await encodeQqImage(options.image)
-  if (options.audio !== undefined) body.audio = await encodeQqAudio(options.audio)
-
-  try {
-    return await api('POST', '/api/muse/qq/reply', body, { timeoutMs: 90_000 })
-  } catch (error) {
-    error.requestKey = key
-    throw error
-  }
-}
-
-export async function qqSend(options, args) {
-  const id = conversationId(args[0])
-  const key = options.key === undefined ? randomUUID() : uuidKey(options.key, 'QQ 主动发送 --key')
-  const textRaw = await readTextOption(options.text, 'QQ 发送文字')
-  const provided = [textRaw !== undefined, options.image !== undefined, options.audio !== undefined].filter(Boolean).length
-  if (provided !== 1) {
-    throw new Error('QQ 主动发送须在 --text、--image、--audio 中严格选一项。')
-  }
-  if (options.mention !== undefined) {
-    if (textRaw === undefined) throw new Error('--mention 须配合 --text 一起使用。')
-    if (!options.mention.trim()) throw new Error('--mention 需要有效的 senderId。')
-  }
-
-  const body = { requestKey: key, conversationId: id }
+  if (opts.mention !== undefined && (textRaw === undefined || !opts.mention.trim())) throw new Error('--mention 须配合 --text 且提供有效 senderId。')
+  const body = { ...base, requestKey: key }
   if (textRaw !== undefined) {
     const text = textRaw.trim()
-    const length = [...text].length
-    if (length < 1 || length > 1600) throw new Error('QQ 发送文字须为 1–1600 字。')
+    if ([...text].length < 1 || [...text].length > 1600) throw new Error('QQ 文字须为 1–1600 字。')
     body.text = text
-    if (options.mention !== undefined) body.mentionSenderId = options.mention.trim()
-  } else if (options.image !== undefined) {
-    body.image = await encodeQqImage(options.image)
-  } else {
-    body.audio = await encodeQqAudio(options.audio)
+    if (opts.mention !== undefined) body.mentionSenderId = opts.mention.trim()
   }
-
-  try {
-    return await api('POST', '/api/muse/qq/send', body, { timeoutMs: 90_000 })
-  } catch (error) {
-    error.requestKey = key
-    throw error
-  }
+  if (opts.image !== undefined) body.image = await encodeQqMedia(opts.image, false)
+  if (opts.audio !== undefined) body.audio = await encodeQqMedia(opts.audio, true)
+  try { return await api('POST', endpoint, body, { timeoutMs: 90_000 }) } catch (e) { e.requestKey = key; throw e }
 }
 
-export async function qqSearch(options, args) {
-  const query = args[0].trim()
-  const length = [...query].length
-  if (length < 1 || length > 400) throw new Error('搜索关键词须为 1–400 字。')
+export const runDesktop = (sub, opts, args) => sub === 'inbox' ? pollInbox('/api/muse/desktop/inbox', opts.wait)
+  : sub === 'reply' ? desktopReply(opts, args)
+  : (() => { throw new Error(`未知 desktop 子命令：${sub}`) })()
 
-  let key
-  const body = { query }
-  if (options.conversation !== undefined) {
-    body.conversationId = conversationId(options.conversation)
-    key = options.key === undefined ? randomUUID() : uuidKey(options.key, '主动检索 --key')
-  } else if (options.key !== undefined) {
-    key = requestKey(options.key)
-  } else {
-    throw new Error('请传 --key 来信编号，或传 --conversation 会话 ID。')
+export async function runQq(sub, opts, args) {
+  if (sub === 'inbox') return pollInbox('/api/muse/qq/inbox', opts.wait)
+  if (sub === 'targets') return api('GET', '/api/muse/qq/targets')
+  if (sub === 'context') return api('GET', `/api/muse/qq/context/${encodeURIComponent(convId(args[0]))}`)
+  if (sub === 'send') return sendQq('/api/muse/qq/send', opts.key === undefined ? randomUUID() : uuidKey(opts.key, 'QQ 主动发送 --key'), { conversationId: convId(args[0]) }, opts, true)
+  if (sub === 'reply') {
+    const key = requestKey(args[0])
+    if (opts.skip) {
+      if (opts.text !== undefined || opts.image !== undefined || opts.audio !== undefined || opts.mention !== undefined) throw new Error('--skip 时不能同时传 --text、--image、--audio 或 --mention。')
+      try { return await api('POST', '/api/muse/qq/reply', { requestKey: key, skip: true }) } catch (e) { e.requestKey = key; throw e }
+    }
+    return sendQq('/api/muse/qq/reply', key, {}, opts, false)
   }
-  body.requestKey = key
-
-  try {
-    return await api('POST', '/api/muse/qq/search', body, { timeoutMs: 45_000 })
-  } catch (error) {
-    error.requestKey = key
-    throw error
+  if (sub === 'search') {
+    const query = args[0].trim()
+    if ([...query].length < 1 || [...query].length > 400) throw new Error('搜索关键词须为 1–400 字。')
+    const body = { query }
+    let key
+    if (opts.conversation !== undefined) {
+      body.conversationId = convId(opts.conversation)
+      key = opts.key === undefined ? randomUUID() : uuidKey(opts.key, '主动检索 --key')
+    } else if (opts.key !== undefined) key = requestKey(opts.key)
+    else throw new Error('请传 --key 来信编号，或传 --conversation 会话 ID。')
+    try { return await api('POST', '/api/muse/qq/search', { ...body, requestKey: key }, { timeoutMs: 45_000 }) } catch (e) { e.requestKey = key; throw e }
   }
-}
-
-export async function runDesktop(subcommand, options, args) {
-  if (subcommand === 'inbox') return desktopInbox(options)
-  if (subcommand === 'reply') return desktopReply(options, args)
-  throw new Error(`未知 desktop 子命令：${subcommand}`)
-}
-
-export async function runQq(subcommand, options, args) {
-  switch (subcommand) {
-    case 'inbox': return qqInbox(options)
-    case 'targets': return qqTargets()
-    case 'context': return qqContext(args)
-    case 'reply': return qqReply(options, args)
-    case 'send': return qqSend(options, args)
-    case 'search': return qqSearch(options, args)
-    default: throw new Error(`未知 qq 子命令：${subcommand}`)
-  }
+  throw new Error(`未知 qq 子命令：${sub}`)
 }

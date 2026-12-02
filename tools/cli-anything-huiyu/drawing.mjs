@@ -1,375 +1,378 @@
-import { api, readInput, readStdin, submit } from './muse.mjs'
+import {
+  FAMILY_TO_ROUTE, api, apiRaw, bytes, checkOutOpts, checkPlainObject, connection, digest,
+  emitProgress, exchange, finiteNumber, intRange, newRequestKey, nonNegativeInt,
+  oneOf, pollLoop, positiveInt, problem, readFileBytes, readJsonInput, readStdin, requestKey,
+  retryAfterSeconds, runPool, sniffMime, submit, waitInterval, waitTimeout, writeAtomic,
+} from './muse.mjs'
 import { saveAll, saveOriginal } from './download.mjs'
-import { isTerminalItem, waitForBatch } from './wait.mjs'
-import { uploadImage } from './upload.mjs'
 
-const UPLOADED_IMAGE_HANDLE = /^aics_anima_input_[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp)$/i
+const UPLOADED_HANDLE = /^aics_anima_input_[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp)$/i
+const STOPPED = new Set(['failed', 'cancelled', 'interrupted'])
+const DELIVERY_STOPPED = new Set(['expired', 'storageFull', 'integrityError', 'invalidReceipt'])
+const DELIVERY_PENDING = new Set(['onDemand', 'transferring'])
+const DRAWING_TEXT = { model: 'modelId', upscale: 'upscale', 'moss-sampler': 'mossSampler', 'moss-acceleration': 'mossAcceleration', 'style-lora': 'styleLoraId' }
+const DRAWING_NUMS = {
+  'style-lora-strength': ['styleLoraStrength', -2, 2], 'tea-cache-thresh': ['teaCacheThresh', 0, 1],
+  'moss-spectrum-flex-window': ['mossSpectrumFlexWindow', 0, 2], denoise: ['denoisingStrength', 0.1, 1],
+  'mask-threshold': ['maskThreshold', 0.05, 0.95],
+}
+const PROMPT_TEXT = { negative: 'negative', character: 'character', lora: 'loraId', operation: 'operation', 'pen-lines-polarity': 'penLinesPolarity', 'pen-lines-fit': 'penLinesFit' }
 
-export const drawingTextOptions = {
-  model: 'modelId', upscale: 'upscale', 'moss-sampler': 'mossSampler', 'moss-acceleration': 'mossAcceleration',
-  'style-lora': 'styleLoraId',
-}
-export const drawingIntegerOptions = ['seed', 'variants', 'width', 'height', 'grow-mask-by']
-export const drawingNumberOptions = {
-  'style-lora-strength': { field: 'styleLoraStrength', min: -2, max: 2 },
-  'tea-cache-thresh': { field: 'teaCacheThresh', max: 1 },
-  'moss-spectrum-flex-window': { field: 'mossSpectrumFlexWindow', max: 2 },
-  denoise: { field: 'denoisingStrength', min: 0.1, max: 1 },
-  'mask-threshold': { field: 'maskThreshold', min: 0.05, max: 0.95 },
-}
-export const promptTextOptions = {
-  negative: 'negative', character: 'character', lora: 'loraId',
-  operation: 'operation', 'pen-lines-polarity': 'penLinesPolarity', 'pen-lines-fit': 'penLinesFit',
-}
-export const sharedControlOptions = [
-  'init-image', 'ref', 'mask', 'mask-prompt', 'sketch-file', 'regions-file', 'layout-file',
-  'cast', 'cast-file', 'formation', 'interaction',
-]
-export const drawingOptions = [
-  ...Object.keys(drawingTextOptions), ...drawingIntegerOptions, 'tea-cache', ...Object.keys(drawingNumberOptions),
-  ...sharedControlOptions, 'style-loras',
-]
-export const drawingHelp = '通用选项包括 --model 模型ID、--seed 种子、--variants 张数、--width 宽 --height 高、--upscale off|ultrasharp|remacri、--style-lora 风格ID、--style-lora-strength=-0.5（范围 -2 至 2，默认 1）。--style-loras 可传最多两项的 JSON 数组，每项含 id 与 strength。\n'
-  + '    同框（1–5 人）支持重复传 --cast 角色[:服装ID|=自定义服装|none][:动作] 或 --cast-file JSON（原创角色使用对象 name/appearance/gender；服装可传 outfitPrompt 或 outfitId:"none"，另支持 ≤600 字 action 和 MOSS 归一化 bbox）。--interaction 描述对视或共用物品等互动；--formation 支持 row|close|staggered。--prompt 写共享环境/光影/镜头。\n'
-  + '    进阶控制支持 --init-image 底图、--ref 参考图（可多次传）、--mask 蒙版图或 --mask-prompt 蒙版提示词、--mask-threshold 0.05–0.95、--grow-mask-by 0–32、--denoise 0.1–1.0、--sketch-file 线稿JSON、--regions-file 分区JSON、--layout-file MOSS布局JSON。\n'
-  + '    底图/参考图/蒙版支持已上传文件名或本地图片路径（自动 SHA-256 复用或上传）。\n'
-  + '    Anima 加速用 --tea-cache on|off 和 --tea-cache-thresh 0–1；MOSS 加速用 --moss-sampler euler|er-sde、--moss-acceleration off|spectrum|spectrum-adaptive 和 --moss-spectrum-flex-window 0–2。'
+export const isTerminalItem = it =>
+  STOPPED.has(it.status) || DELIVERY_STOPPED.has(it.deliveryStatus)
+  || (it.status === 'succeeded' && !DELIVERY_PENDING.has(it.deliveryStatus))
 
-export function inferUploadFamily(options, input) {
-  const kind = options.kind ?? input?.kind
-  const model = (options.model ?? input?.modelId ?? '').toLowerCase()
-  if (kind === 'manga' || model === 'manga-screen') return 'manga'
-  if (model.startsWith('qwen')) return 'qwen'
-  if (model.startsWith('flux-kontext') || model.startsWith('minimax-h3')) return 'keyframe'
-  if (model.startsWith('moss')) return 'moss'
-  if (model.startsWith('krea2')) return 'krea2'
-  return 'anima'
+function inferFamily(opts, input) {
+  const m = (opts.model ?? input?.modelId ?? '').toLowerCase()
+  if ((opts.kind ?? input?.kind) === 'manga' || m === 'manga-screen') return 'manga'
+  if (m.startsWith('qwen')) return 'qwen'
+  if (m.startsWith('flux-kontext') || m.startsWith('minimax-h3')) return 'keyframe'
+  if (m.startsWith('moss')) return 'moss'
+  return m.startsWith('krea2') ? 'krea2' : 'anima'
 }
 
-export async function resolveImageHandle(value, family, preview = false) {
-  if (typeof value !== 'string' || !value.trim()) throw new Error('图片参数不能为空。')
-  const trimmed = value.trim()
-  if (UPLOADED_IMAGE_HANDLE.test(trimmed)) return trimmed
-  if (preview) throw new Error('预览请传已上传的图片文件名。')
-  return (await uploadImage(trimmed, { family })).name
-}
-
-export function drawingOverrides(options) {
-  const payload = {}
-  for (const [flag, field] of Object.entries(drawingTextOptions)) {
-    if (options[flag] !== undefined) payload[field] = options[flag]
+export async function uploadImages(entries) {
+  const prepared = await Promise.all(entries.map(async ({ filePath, family = 'anima' }) => {
+    const route = FAMILY_TO_ROUTE.get(family)
+    if (!route) throw new Error('--family 须为 anima、krea2、moss、qwen、keyframe 或 manga。')
+    const data = await readFileBytes(filePath, 16 * 1024 * 1024, '参考图')
+    if (!data.length) throw new Error('图片文件为空。')
+    return { family, route, data, sha256: digest(data) }
+  }))
+  const hashes = [...new Set(prepared.map(p => p.sha256))]
+  const found = {}
+  for (let i = 0; i < hashes.length; i += 16) {
+    try { Object.assign(found, (await api('POST', '/api/muse/inputs/lookup', hashes.slice(i, i + 16)))?.inputs) } catch (e) {
+      if (![404, 405].includes(e.httpStatus)) throw e
+      break
+    }
   }
-  for (const field of drawingIntegerOptions) {
-    const raw = options[field]
-    if (raw === undefined) continue
-    const value = Number(raw)
-    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value)) throw new Error(`--${field} 需要非负整数。`)
-    if (field === 'grow-mask-by') {
-      if (value > 32) throw new Error('--grow-mask-by 需要 0–32 的整数。')
-      payload.growMaskBy = value
+  return runPool(prepared, 4, async item => {
+    const existing = found[item.sha256]
+    if (typeof existing === 'string' && existing.length > 0 && existing.length <= 128) {
+      return { ok: true, name: existing, reused: true, sha256: item.sha256, bytes: item.data.length, family: item.family, route: item.route }
+    }
+    if (connection().mode === 'relay') {
+      throw problem('CLI_RELAY_UPLOAD_UNSUPPORTED', 'HTTPS 中转仅支持已缓存参考图的 SHA-256 复用；上传新参考图需使用本机或 Tailscale 直连。')
+    }
+    const up = await apiRaw('POST', `/api/${item.route}/images/raw`, item.data, 'application/octet-stream', { timeoutMs: 90_000 })
+    if (typeof up?.name !== 'string' || !up.name.length || up.name.length > 128) throw problem('CLI_RESPONSE_INVALID', '上传接口未返回有效的文件名。')
+    return { ok: true, name: up.name, reused: false, inputReuse: typeof up.inputReuse === 'boolean' ? up.inputReuse : null, sha256: item.sha256, bytes: item.data.length, family: item.family, route: item.route }
+  })
+}
+export const uploadImage = async (filePath, { family = 'anima' } = {}) => (await uploadImages([{ filePath, family }]))[0]
+
+function checkedBatch(r, key) {
+  if (r?.batchKey !== key || !Array.isArray(r.items) || !r.items.length || r.items.some(i => !i || typeof i !== 'object' || typeof i.status !== 'string')) {
+    throw problem('CLI_RESPONSE_INVALID', '绘遇未返回与查询编号相符的完整批次回执。')
+  }
+  return r
+}
+async function fetchBatch(key, signal) {
+  const res = await exchange('GET', `/api/muse/batches/${key}`, undefined, { signal })
+  let r
+  try { r = JSON.parse((await bytes(res, 16 * 1024 * 1024)).toString('utf8')) } catch { throw problem('CLI_RESPONSE_INVALID', '绘遇未返回完整的 JSON 回执。') }
+  return { receipt: checkedBatch(r, key), retrySeconds: retryAfterSeconds(res.headers['retry-after']) ?? 0 }
+}
+export const readBatch = async (key, { signal } = {}) => (await fetchBatch(requestKey(key), signal)).receipt
+
+function wakePath(pending, mode, batchPath, key, completed) {
+  for (const [row, num] of pending) {
+    if (mode === 'relay') {
+      const p = `${batchPath}/original/${num}`
+      if (row.receivePath === p) return p
     } else {
-      payload[field] = value
+      const route = FAMILY_TO_ROUTE.get(row.family)
+      if (route && typeof row.requestKey === 'string' && /^[A-Za-z0-9_-]{1,160}$/.test(row.requestKey)) {
+        const req = `/api/${route}/requests/${row.requestKey}`
+        if (row.statusPath === `${batchPath}/${row.requestKey}` || (row.statusPath === req && row.requestKey === key)) {
+          const p = `${req}/completion`
+          if (!completed.has(p)) return row.jobId ? p : `${p}?assignment=1`
+        }
+      }
     }
   }
-  for (const [flag, { field, min = 0, max }] of Object.entries(drawingNumberOptions)) {
-    const raw = options[flag]
-    if (raw === undefined) continue
-    const value = Number(raw)
-    if (!raw.trim() || !Number.isFinite(value) || value < min || value > max) throw new Error(`--${flag} 需要 ${min}–${max} 的数值。`)
-    payload[field] = value
-  }
-  if (options['style-loras'] !== undefined) {
-    const styles = JSON.parse(options['style-loras'])
-    if (!Array.isArray(styles) || styles.length > 2) throw new Error('--style-loras 需要最多两个风格的 JSON 数组。')
-    payload.styleLoras = styles
-  }
-  if (options['mask-prompt'] !== undefined) payload.maskPrompt = options['mask-prompt']
-  const teaCache = options['tea-cache']
-  if (teaCache !== undefined) {
-    if (teaCache !== 'on' && teaCache !== 'off') throw new Error('--tea-cache 需要 on 或 off。')
-    payload.teaCache = teaCache === 'on'
-    if (teaCache === 'off' && options['tea-cache-thresh'] === undefined) payload.teaCacheThresh = undefined
-  }
-  return payload
 }
 
-export async function resolveControlOverrides(options, input, overrides, batch, preview = false) {
-  const family = inferUploadFamily(options, input)
-  if (options['init-image'] !== undefined) {
-    overrides.initImage = await resolveImageHandle(options['init-image'], family, preview)
-  }
-  if (options.mask !== undefined) {
-    overrides.maskImage = await resolveImageHandle(options.mask, family, preview)
-  }
-  if (options.ref !== undefined) {
-    const refs = []
-    for (const value of options.ref) {
-      refs.push(await resolveImageHandle(value, family, preview))
-    }
-    overrides.referenceImages = refs
-  }
-  if (!batch && options['pen-lines'] !== undefined) {
-    overrides.penLines = await resolveImageHandle(options['pen-lines'], 'manga', preview)
-  }
-  if (options['sketch-file'] !== undefined) {
-    const sketch = await readInput(options['sketch-file'], false)
-    if (!sketch || typeof sketch !== 'object' || Array.isArray(sketch)) {
-      throw new Error('--sketch-file 须包含一个 JSON 对象。')
-    }
-    if (typeof sketch.image === 'string' && sketch.image.trim()) {
-      sketch.image = await resolveImageHandle(sketch.image, family, preview)
-    }
-    overrides.sketchControl = sketch
-  }
-  if (options['regions-file'] !== undefined) {
-    const regions = await readInput(options['regions-file'], false)
-    if (!Array.isArray(regions)) throw new Error('--regions-file 须包含一个 JSON 数组。')
-    overrides.regions = regions
-  }
-  if (options['layout-file'] !== undefined) {
-    const loaded = await readInput(options['layout-file'], false)
-    if (!loaded || typeof loaded !== 'object' || Array.isArray(loaded)) {
-      throw new Error('--layout-file 须包含一个 MOSS 布局 JSON 对象或反推结果 JSON。')
-    }
-    const baseLayout = loaded.assistLayout && typeof loaded.assistLayout === 'object' ? loaded.assistLayout : loaded
-    const hasCaption = (typeof baseLayout.caption === 'string' && baseLayout.caption.trim())
-      || (typeof baseLayout.summary?.caption === 'string' && baseLayout.summary.caption.trim())
-    overrides.layout = !hasCaption && loaded.assistLayout && typeof loaded.caption === 'string' && loaded.caption.trim()
-      ? { ...baseLayout, caption: loaded.caption.trim() }
-      : baseLayout
-  }
-  await resolveCastOverrides(options, overrides)
+export async function waitForBatch(key, { item, timeout = 300, interval = 2, initial } = {}) {
+  key = requestKey(key)
+  const batchPath = `/api/muse/batches/${key}`, { mode } = connection(), signal = AbortSignal.timeout(Math.ceil(timeout * 1000))
+  const completed = new Set()
+  let canWake = true, receiptRetryAt = 0, lastSig = ''
+  const out = await pollLoop({
+    timeout, interval, signal, initial: initial ? checkedBatch(initial, key) : undefined,
+    step: async () => { const r = await fetchBatch(key, signal); receiptRetryAt = performance.now() + r.retrySeconds * 1000; return { snap: r.receipt, retrySeconds: r.retrySeconds } },
+    onSnap: async (snap, pollAt) => {
+      const targets = item === undefined ? snap.items.map((r, i) => [r, i + 1])
+        : (snap.items[item - 1] ? [[snap.items[item - 1], item]] : (() => { throw problem('MUSE_ITEM_NOT_FOUND', '批次中没有这一张图，请用 job 核对各项。') })())
+      const pending = targets.filter(([r]) => !isTerminalItem(r))
+      const sig = targets.map(([r]) => `${r.status}:${r.progress ?? ''}:${r.deliveryStatus ?? ''}`).join('|')
+      if (sig !== lastSig) { lastSig = sig; emitProgress({ event: 'progress', batchKey: key, pending: pending.length, total: targets.length, statuses: targets.map(([r]) => r.status) }) }
+      if (!pending.length) return { done: true, value: snap }
+      const nextDelay = pending.reduce((s, [r]) => (r.next?.method === 'GET' && r.next.path === batchPath && Number.isFinite(r.next.retryAfterSeconds) ? Math.max(s, r.next.retryAfterSeconds) : s), 0)
+      const retryAt = Math.max(receiptRetryAt, performance.now() + nextDelay * 1000)
+      let nextAt = Math.max(pollAt, retryAt)
+      const path = canWake && wakePath(pending, mode, batchPath, key, completed)
+      if (path) {
+        try {
+          const res = await exchange('GET', path, undefined, { headers: mode === 'relay' ? { Range: 'bytes=0-0', 'Accept-Encoding': 'identity' } : undefined, signal })
+          const retry = retryAfterSeconds(res.headers['retry-after']) ?? 0
+          res.destroy()
+          if (mode !== 'relay' && res.statusCode === 204) { completed.add(path.split('?')[0]); nextAt = retryAt }
+          nextAt = Math.max(nextAt, performance.now() + retry * 1000)
+        } catch (e) {
+          if (signal.aborted) return { nextAt }
+          if ([404, 405, 501].includes(e.httpStatus)) canWake = false
+          else if ([401, 403].includes(e.httpStatus)) throw e
+          nextAt = Math.max(nextAt, performance.now() + (e.retryAfterSeconds ?? 0) * 1000)
+        }
+      }
+      return { nextAt }
+    },
+  })
+  return out.timedOut ? { ...(out.snap ?? { batchKey: key, requestKey: key, statusPath: batchPath, items: [] }), timedOut: true } : out
 }
 
 function parseCastSpec(raw) {
   if (typeof raw !== 'string' || !raw.trim()) throw new Error('--cast 成员不能为空。')
-  const firstColon = raw.indexOf(':')
-  if (firstColon < 0) return { characterId: raw.trim() }
-  const characterId = raw.slice(0, firstColon).trim()
+  const c1 = raw.indexOf(':')
+  if (c1 < 0) return { characterId: raw.trim() }
+  const characterId = raw.slice(0, c1).trim()
   if (!characterId) throw new Error('--cast 缺少角色 ID，格式为 角色ID[:服装ID|=自定义服装|none][:动作]。')
-  const rest = raw.slice(firstColon + 1)
-  const secondColon = rest.indexOf(':')
-  const outfitPart = (secondColon < 0 ? rest : rest.slice(0, secondColon)).trim()
-  const action = secondColon < 0 ? '' : rest.slice(secondColon + 1).trim()
-  const member = { characterId }
-  if (outfitPart.startsWith('=')) {
-    const customOutfit = outfitPart.slice(1).trim()
-    if (!customOutfit) throw new Error('--cast 中 = 后需要填写自定义服装描述。')
-    member.outfitPrompt = customOutfit
-    member.outfitExplicit = true
-  } else if (outfitPart) {
-    member.outfitId = outfitPart
-    member.outfitExplicit = true
-  }
-  if (action) member.action = action
+  const rest = raw.slice(c1 + 1), c2 = rest.indexOf(':')
+  const outfit = (c2 < 0 ? rest : rest.slice(0, c2)).trim(), action = c2 < 0 ? '' : rest.slice(c2 + 1).trim()
+  const member = { characterId, ...(action && { action }) }
+  if (outfit.startsWith('=')) {
+    const custom = outfit.slice(1).trim()
+    if (!custom) throw new Error('--cast 中 = 后需要填写自定义服装描述。')
+    Object.assign(member, { outfitPrompt: custom, outfitExplicit: true })
+  } else if (outfit) Object.assign(member, { outfitId: outfit, outfitExplicit: true })
   return member
 }
 
-async function resolveCastOverrides(options, overrides) {
-  if (options.cast !== undefined && options['cast-file'] !== undefined) {
-    throw new Error('--cast 和 --cast-file 请只选一个。')
-  }
-  if (options.cast !== undefined) {
-    const members = options.cast.map(parseCastSpec)
-    if (!members.length || members.length > 5) throw new Error('--cast 支持 1–5 名角色。')
-    overrides.cast = members
-  } else if (options['cast-file'] !== undefined) {
-    const loaded = await readInput(options['cast-file'], false)
-    if (!Array.isArray(loaded) || !loaded.length || loaded.length > 5) {
-      throw new Error('--cast-file 须包含 1–5 名角色的 JSON 数组。')
-    }
-    overrides.cast = loaded.map(item => typeof item === 'string' ? parseCastSpec(item) : item)
-  }
-  if (options.formation !== undefined) {
-    if (!['row', 'close', 'intimate', 'staggered'].includes(options.formation)) {
-      throw new Error('--formation 仅支持 row、close 或 staggered。')
-    }
-    overrides.formation = options.formation === 'intimate' ? 'close' : options.formation
-  }
-  if (options.interaction !== undefined) {
-    const items = options.interaction.map(text => text.trim()).filter(Boolean)
-    if (!items.length) throw new Error('--interaction 不能为空。')
-    overrides.interaction = items.length === 1 ? items[0] : items
-  }
+const extractLayout = (loaded, fallbackCap) => {
+  const base = loaded.assistLayout && typeof loaded.assistLayout === 'object' ? loaded.assistLayout : loaded
+  const hasCap = (typeof base.caption === 'string' && base.caption.trim()) || (typeof base.summary?.caption === 'string' && base.summary.caption.trim())
+  const cap = fallbackCap ?? (loaded.assistLayout && typeof loaded.caption === 'string' ? loaded.caption.trim() : '')
+  return !hasCap && cap ? { ...base, caption: cap } : base
 }
 
-export function buildFromInterrogate(data, modelId, hasCast = false) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    throw new Error('--from-interrogate 须为反推结果 JSON 对象。')
+function buildFromInterrogate(data, modelId, hasCast) {
+  checkPlainObject(data, '--from-interrogate 反推结果')
+  const m = (modelId ?? '').toLowerCase()
+  const isNatural = ['moss', 'krea2', 'qwen', 'flux', 'minimax'].some(p => m.startsWith(p))
+  const strs = v => Array.isArray(v) ? v.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim()) : []
+  const tags = strs(data.tags), tagsPrompt = tags.join(', ') || undefined
+  const cap = typeof data.caption === 'string' && data.caption.trim() ? data.caption.trim() : undefined
+  const prompt = isNatural ? (cap ?? tagsPrompt) : (tagsPrompt ?? cap)
+  const out = {}
+  if (data.assistLayout && typeof data.assistLayout === 'object' && (m.startsWith('moss') || (hasCast && (!m || m.startsWith('anima'))))) {
+    out[m.startsWith('moss') ? 'layout' : 'referenceLayout'] = extractLayout(data, cap)
   }
-  const model = (modelId ?? '').toLowerCase()
-  const isNatural = model.startsWith('moss') || model.startsWith('krea2') || model.startsWith('qwen')
-    || model.startsWith('flux') || model.startsWith('minimax')
-  const strings = value => Array.isArray(value) ? value.filter(t => typeof t === 'string' && t.trim()).map(t => t.trim()) : []
-  const referenceTags = strings(data.tags)
-  const tagsPrompt = referenceTags.join(', ') || undefined
-  const captionPrompt = typeof data.caption === 'string' && data.caption.trim() ? data.caption.trim() : undefined
-  const prompt = isNatural ? (captionPrompt ?? tagsPrompt) : (tagsPrompt ?? captionPrompt)
-  const result = {}
-  const hasAssistLayout = Boolean(data.assistLayout && typeof data.assistLayout === 'object')
-  if (hasAssistLayout && (model.startsWith('moss') || hasCast && (!model || model.startsWith('anima')))) {
-    const baseLayout = data.assistLayout
-    const hasLayoutCaption = (typeof baseLayout.caption === 'string' && baseLayout.caption.trim())
-      || (typeof baseLayout.summary?.caption === 'string' && baseLayout.summary.caption.trim())
-    const layout = !hasLayoutCaption && captionPrompt
-      ? { ...baseLayout, caption: captionPrompt }
-      : baseLayout
-    if (model.startsWith('moss')) result.layout = layout
-    else result.referenceLayout = layout
-  }
-  if (hasCast && (prompt || result.layout || result.referenceLayout)) {
-    if (referenceTags.length) result.referenceTags = referenceTags
-    if (captionPrompt) result.referenceCaption = captionPrompt
-    const names = [...new Set([...strings(data.characterTags), ...strings(data.copyrightTags)])]
-    if (names.length) result.referenceIdentityTerms = names
-  } else if (prompt) result.prompt = prompt
-  if (!result.prompt && !result.layout && !result.referenceLayout && !result.referenceCaption && !result.referenceTags) {
+  if (hasCast && (prompt || out.layout || out.referenceLayout)) {
+    if (tags.length) out.referenceTags = tags
+    if (cap) out.referenceCaption = cap
+    const names = [...new Set([...strs(data.characterTags), ...strs(data.copyrightTags)])]
+    if (names.length) out.referenceIdentityTerms = names
+  } else if (prompt) out.prompt = prompt
+  if (!out.prompt && !out.layout && !out.referenceLayout && !out.referenceCaption && !out.referenceTags) {
     throw new Error('反推 JSON 中未找到可用的 tags、caption 或 assistLayout。')
   }
-  return result
+  return out
 }
 
-export function promptOptions(options) {
-  const payload = {}
-  for (const [option, field] of Object.entries(promptTextOptions)) {
-    if (options[option] !== undefined) payload[field] = options[option]
-  }
-  if (options.steps !== undefined) payload.steps = positiveInteger(options.steps, '--steps')
-  if (options.cfg !== undefined) payload.cfg = finiteNumber(options.cfg, '--cfg')
-  if (options['lora-strength'] !== undefined) {
-    const strength = finiteNumber(options['lora-strength'], '--lora-strength')
-    if (strength < 0 || strength > 2) throw new Error('--lora-strength 需要 0–2 的数值。')
-    payload.loraStrength = strength
-  }
-  return payload
-}
-
-export function finiteNumber(raw, label) {
-  const value = Number(raw)
-  if (!raw.trim() || !Number.isFinite(value)) throw new Error(`${label} 需要有限数值。`)
-  return value
-}
-
-export function positiveInteger(raw, label) {
-  const value = Number(raw)
-  if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < 1) throw new Error(`${label} 需要正整数。`)
-  return value
-}
-
-export function waitTimeout(raw) {
-  if (raw === undefined) return undefined
-  const value = positiveInteger(raw, '--timeout')
-  if (value > 2_147_483) throw new Error('--timeout 最多为 2147483 秒。')
-  return value
-}
-
-export async function drawingInput(options, args, batch) {
-  if (batch) {
-    const fromFile = args.length > 0
-    const fromIds = options.ids !== undefined
-    if (fromFile === fromIds) throw new Error('请指定批量 JSON 文件、- 或 --ids。')
-    if (args.length) return readInput(args[0], true)
-    const ids = options.ids.flatMap(value => value.split(',').map(id => id.trim()))
-    if (ids.some(id => !id)) throw new Error('--ids 中的每个目录 ID 都不能为空。')
-    return { ids }
-  }
-  const isManga = options.kind === 'manga' || options.model === 'manga-screen'
-  const hasCast = Boolean(options.cast?.length || options['cast-file'] !== undefined)
-  const sources = ['id', 'file'].filter(key => options[key] !== undefined)
-  if (options.prompt !== undefined && options['from-interrogate'] === undefined && !(hasCast && options.id !== undefined)) {
-    sources.push('prompt')
-  }
-  if (options['from-interrogate'] !== undefined) sources.push('from-interrogate')
-  const hasStandaloneControl = Boolean(options.outfit) || Boolean(options['layout-file'])
-    || hasCast || (isManga && options['init-image'] !== undefined)
-  if (sources.length > 1 || (!sources.length && !hasStandaloneControl)) {
-    throw new Error('请选 --id、--prompt、--file、--from-interrogate 中的一项，或传 --cast / --outfit / --layout-file / 漫画模式 --init-image。')
-  }
-  if (options.file !== undefined) return readInput(options.file, false)
-  if (options.id !== undefined) {
-    const result = { id: options.id }
-    if (hasCast && options.prompt !== undefined) {
-      result.prompt = options.prompt === '-' ? await readStdin(64 * 1024, '提示词') : options.prompt
-    }
-    return result
-  }
-  if (options['from-interrogate'] !== undefined) {
-    const data = await readInput(options['from-interrogate'], false)
-    const extracted = buildFromInterrogate(data, options.model, hasCast)
-    if (options.prompt !== undefined) {
-      extracted.prompt = options.prompt === '-' ? await readStdin(64 * 1024, '提示词') : options.prompt
-    }
-    return extracted
-  }
-  if (options.prompt === '-') return { prompt: await readStdin(64 * 1024, '提示词') }
-  return options.prompt === undefined ? {} : { prompt: options.prompt }
-}
-
-export async function saveOneResult(receipt, output, options) {
-  const item = receipt.items?.[0]
-  const result = { saved: [], pending: [], failed: [] }
-  if (item?.resultAvailable === true) {
-    try { result.saved.push(await saveOriginal(receipt, 1, output, options)) }
-    catch (error) { result.failed.push({ item: 1, status: item.status, code: error.code ?? 'OUTPUT_FAILED', error: error.message }) }
-  } else {
-    const rows = item && isTerminalItem(item) ? result.failed : result.pending
-    rows.push({ item: 1, status: item?.status, deliveryStatus: item?.deliveryStatus, code: item?.code, error: item?.error })
-  }
-  return result
-}
-
-export async function drawOrBatch(options, args, session, batch) {
-  const output = batch ? options['out-dir'] : options.out
-  const shouldWait = options.wait || output !== undefined
-  const timeout = waitTimeout(options.timeout)
-  if (timeout !== undefined && !shouldWait) throw new Error('--timeout 需要搭配 --wait 或输出路径。')
-  if (options['single-connection'] && output === undefined) throw new Error('--single-connection 需要输出路径。')
-  if (output !== undefined && (!output.trim() || (!batch && !/\.png$/i.test(output)))) {
-    throw new Error(batch ? '--out-dir 需要目录路径。' : '--out 需要 .png 文件路径。')
-  }
-
-  const overrides = drawingOverrides(options)
+function buildOverrides(opts, batch) {
+  const p = {}
+  for (const [f, k] of Object.entries(DRAWING_TEXT)) if (opts[f] !== undefined) p[k] = opts[f]
+  for (const f of ['seed', 'variants', 'width', 'height']) if (opts[f] !== undefined) p[f] = nonNegativeInt(opts[f], `--${f}`)
+  if (opts['grow-mask-by'] !== undefined) p.growMaskBy = intRange(opts['grow-mask-by'], 0, 32, '--grow-mask-by')
+  for (const [f, [k, min, max]] of Object.entries(DRAWING_NUMS)) if (opts[f] !== undefined) p[k] = finiteNumber(opts[f], `--${f}`, min, max)
+  if (opts['style-loras'] !== undefined) { const s = JSON.parse(opts['style-loras']); if (!Array.isArray(s) || s.length > 2) throw new Error('--style-loras 需要最多两个风格的 JSON 数组。'); p.styleLoras = s }
+  if (opts['mask-prompt'] !== undefined) p.maskPrompt = opts['mask-prompt']
+  if (opts['tea-cache'] !== undefined) { p.teaCache = oneOf(opts['tea-cache'], ['on', 'off'], '--tea-cache') === 'on'; if (!p.teaCache && opts['tea-cache-thresh'] === undefined) p.teaCacheThresh = undefined }
   if (!batch) {
-    if (options.kind !== undefined) {
-      if (!['scene', 'blueprint', 'outfit', 'prompt', 'manga'].includes(options.kind)) {
-        throw new Error('--kind 须为 scene、blueprint、outfit、prompt 或 manga。')
-      }
-      overrides.kind = options.kind
-    }
-    if (options.outfit !== undefined) overrides.outfitId = options.outfit
-    Object.assign(overrides, promptOptions(options))
+    if (opts.kind !== undefined) p.kind = oneOf(opts.kind, ['scene', 'blueprint', 'outfit', 'prompt', 'manga'], '--kind')
+    if (opts.outfit !== undefined) p.outfitId = opts.outfit
+    for (const [f, k] of Object.entries(PROMPT_TEXT)) if (opts[f] !== undefined) p[k] = opts[f]
+    if (opts.steps !== undefined) p.steps = positiveInt(opts.steps, '--steps')
+    if (opts.cfg !== undefined) p.cfg = finiteNumber(opts.cfg, '--cfg')
+    if (opts['lora-strength'] !== undefined) p.loraStrength = finiteNumber(opts['lora-strength'], '--lora-strength', 0, 2)
   }
-  const input = await drawingInput(options, args, batch)
-  if (input?.dryRun !== undefined && typeof input.dryRun !== 'boolean') throw new Error('dryRun 须为布尔值。')
-  const preview = options['dry-run'] === true || input?.dryRun === true
-  if (preview && (batch || shouldWait || options.key !== undefined)) {
-    throw new Error('单图预览请使用 draw --dry-run，省略 --wait、--out 和 --key。')
-  }
-  await resolveControlOverrides(options, input, overrides, batch, preview)
-  if (preview) return previewDrawing(input, overrides)
-  if (!batch && output !== undefined && (overrides.variants ?? input?.variants ?? 1) !== 1) {
-    throw new Error('--out 只能保存一张图。多张图请用 batch --out-dir。')
-  }
-  const submitted = await submit(input, options.key, batch, overrides)
-  session.last = submitted.batchKey
-  if (!shouldWait) return submitted
+  return p
+}
 
-  try {
-    const receipt = await waitForBatch(submitted.batchKey, { timeout, initial: submitted })
-    if (output === undefined) return receipt
-    const saveOptions = { singleConnection: options['single-connection'] }
-    if (batch) return { ...receipt, ...await saveAll(receipt, output, saveOptions) }
-    return { ...receipt, ...await saveOneResult(receipt, output, saveOptions) }
-  } catch (error) {
-    error.requestKey = submitted.batchKey
-    throw error
+async function resolveControls(opts, input, over, batch, preview) {
+  const family = inferFamily(opts, input), pending = [], assign = []
+  const queue = (val, fam, fn) => { pending.push({ val, fam }); assign.push(fn) }
+  if (opts['init-image'] !== undefined) queue(opts['init-image'], family, n => { over.initImage = n })
+  if (opts.mask !== undefined) queue(opts.mask, family, n => { over.maskImage = n })
+  if (opts.ref !== undefined) { over.referenceImages = new Array(opts.ref.length); opts.ref.forEach((v, i) => queue(v, family, n => { over.referenceImages[i] = n })) }
+  if (!batch && opts['pen-lines'] !== undefined) queue(opts['pen-lines'], 'manga', n => { over.penLines = n })
+  if (opts['sketch-file'] !== undefined) {
+    const sketch = checkPlainObject(await readJsonInput(opts['sketch-file']), '--sketch-file')
+    if (typeof sketch.image === 'string' && sketch.image.trim()) queue(sketch.image, family, n => { sketch.image = n })
+    over.sketchControl = sketch
   }
+  if (pending.length) {
+    const toUpload = []
+    pending.forEach(({ val, fam }, i) => {
+      if (typeof val !== 'string' || !val.trim()) throw new Error('图片参数不能为空。')
+      const t = val.trim()
+      if (UPLOADED_HANDLE.test(t)) assign[i](t)
+      else if (preview) throw new Error('预览请传已上传的图片文件名。')
+      else toUpload.push({ i, filePath: t, family: fam })
+    })
+    if (toUpload.length) (await uploadImages(toUpload)).forEach((r, idx) => assign[toUpload[idx].i](r.name))
+  }
+  if (opts['regions-file'] !== undefined) { const r = await readJsonInput(opts['regions-file']); if (!Array.isArray(r)) throw new Error('--regions-file 须包含一个 JSON 数组。'); over.regions = r }
+  if (opts['layout-file'] !== undefined) over.layout = extractLayout(checkPlainObject(await readJsonInput(opts['layout-file']), '--layout-file MOSS 布局'))
+  if (opts.cast !== undefined && opts['cast-file'] !== undefined) throw new Error('--cast 和 --cast-file 请只选一个。')
+  if (opts.cast !== undefined || opts['cast-file'] !== undefined) {
+    const rawList = opts.cast ?? await readJsonInput(opts['cast-file'])
+    if (!Array.isArray(rawList) || !rawList.length || rawList.length > 5) throw new Error('--cast/--cast-file 须包含 1–5 名角色。')
+    over.cast = rawList.map(x => typeof x === 'string' ? parseCastSpec(x) : x)
+  }
+  if (opts.formation !== undefined) { const f = oneOf(opts.formation, ['row', 'close', 'intimate', 'staggered'], '--formation'); over.formation = f === 'intimate' ? 'close' : f }
+  if (opts.interaction !== undefined) { const items = opts.interaction.map(t => t.trim()).filter(Boolean); if (!items.length) throw new Error('--interaction 不能为空。'); over.interaction = items.length === 1 ? items[0] : items }
+}
+
+export async function saveOneResult(receipt, output, options, itemNum = 1) {
+  const item = receipt.items?.[itemNum - 1], res = { saved: [], pending: [], failed: [] }
+  if (item?.resultAvailable === true) {
+    try { res.saved.push(await saveOriginal(receipt, itemNum, output, options)) }
+    catch (e) { res.failed.push({ item: itemNum, status: item.status, code: e.code ?? 'OUTPUT_FAILED', error: e.message }) }
+  } else (item && isTerminalItem(item) ? res.failed : res.pending).push({ item: itemNum, status: item?.status, deliveryStatus: item?.deliveryStatus, code: item?.code, error: item?.error })
+  return res
 }
 
 export async function previewDrawing(input, overrides) {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('预览参数须为 JSON 对象。')
-  const payload = { ...input, ...overrides }
-  delete payload.dryRun
-  delete payload.requestKey
+  const payload = { ...checkPlainObject(input, '预览参数'), ...overrides }
+  delete payload.dryRun; delete payload.requestKey
   return api('POST', '/api/muse/jobs/preview', payload)
+}
+
+export async function drawOrBatch(opts, args, session, batch) {
+  const out = batch ? opts['out-dir'] : opts.out, shouldWait = Boolean(opts.wait) || out !== undefined, timeout = waitTimeout(opts.timeout)
+  checkOutOpts(opts, out, shouldWait, !batch)
+  const over = buildOverrides(opts, batch)
+  let input
+  if (batch) {
+    if ((args.length > 0) === (opts.ids !== undefined)) throw new Error('请指定批量 JSON 文件、- 或 --ids。')
+    input = args.length ? await readJsonInput(args[0], 256 * 1024) : { ids: opts.ids.flatMap(v => v.split(',').map(s => s.trim())) }
+    if (input.ids?.some(s => !s)) throw new Error('--ids 中的每个目录 ID 都不能为空。')
+  } else {
+    const hasCast = Boolean(opts.cast?.length || opts['cast-file'] !== undefined)
+    const sources = ['id', 'file'].filter(k => opts[k] !== undefined)
+    if (opts.prompt !== undefined && opts['from-interrogate'] === undefined && !(hasCast && opts.id !== undefined)) sources.push('prompt')
+    if (opts['from-interrogate'] !== undefined) sources.push('from-interrogate')
+    const standalone = Boolean(opts.outfit || opts['layout-file'] || hasCast || ((opts.kind === 'manga' || opts.model === 'manga-screen') && opts['init-image'] !== undefined))
+    if (sources.length > 1 || (!sources.length && !standalone)) throw new Error('请选 --id、--prompt、--file、--from-interrogate 中的一项，或传 --cast / --outfit / --layout-file / 漫画模式 --init-image。')
+    const readPrompt = () => opts.prompt === '-' ? readStdin(64 * 1024, '提示词') : opts.prompt
+    if (opts.file !== undefined) input = await readJsonInput(opts.file)
+    else if (opts.id !== undefined) input = { id: opts.id, ...(hasCast && opts.prompt !== undefined ? { prompt: await readPrompt() } : {}) }
+    else if (opts['from-interrogate'] !== undefined) {
+      input = buildFromInterrogate(await readJsonInput(opts['from-interrogate']), opts.model, hasCast)
+      if (opts.prompt !== undefined) input.prompt = await readPrompt()
+    } else input = opts.prompt === undefined ? {} : { prompt: await readPrompt() }
+  }
+  if (input?.dryRun !== undefined && typeof input.dryRun !== 'boolean') throw new Error('dryRun 须为布尔值。')
+  const preview = opts['dry-run'] === true || input?.dryRun === true
+  if (preview && (batch || shouldWait || opts.key !== undefined)) throw new Error('单图预览请使用 draw --dry-run，省略 --wait、--out 和 --key。')
+  await resolveControls(opts, input, over, batch, preview)
+  if (preview) return previewDrawing(input, over)
+  if (!batch && out !== undefined && (over.variants ?? input?.variants ?? 1) !== 1) throw new Error('--out 只能保存一张图。多张图请用 batch --out-dir。')
+  const submitted = await submit(input, opts.key, batch, over)
+  session.last = submitted.batchKey
+  if (!shouldWait) return submitted
+  emitProgress({ event: 'submitted', batchKey: submitted.batchKey })
+  try {
+    const r = await waitForBatch(submitted.batchKey, { timeout, initial: submitted })
+    if (out === undefined) return r
+    const saveOpts = { singleConnection: Boolean(opts['single-connection']) }
+    return { ...r, ...(batch ? await saveAll(r, out, saveOpts, isTerminalItem) : await saveOneResult(r, out, saveOpts)) }
+  } catch (e) { e.requestKey = submitted.batchKey; throw e }
+}
+
+export async function waitBatchCommand(key, opts) {
+  if (opts.out !== undefined && opts['out-dir'] !== undefined) throw new Error('--out 和 --out-dir 请只选一个。')
+  checkOutOpts(opts, opts.out ?? opts['out-dir'], true, opts.out !== undefined)
+  const item = opts.item === undefined ? undefined : positiveInt(opts.item, '--item')
+  const r = await waitForBatch(key, { item, timeout: waitTimeout(opts.timeout), interval: waitInterval(opts.interval) })
+  if (r.timedOut) return r
+  const saveOpts = { singleConnection: Boolean(opts['single-connection']) }
+  if (opts['out-dir'] !== undefined) return { ...r, ...await saveAll(r, opts['out-dir'], saveOpts, isTerminalItem) }
+  return opts.out !== undefined ? { ...r, ...await saveOneResult(r, opts.out, saveOpts, item ?? 1) } : r
+}
+
+export const interrogateStatus = () => api('GET', '/api/muse/interrogate/status')
+export async function interrogateJson(payload) {
+  checkPlainObject(payload, '反推请求')
+  const key = requestKey(payload.requestKey ?? newRequestKey())
+  try { return await api('POST', '/api/muse/interrogate', { ...payload, requestKey: key }, { timeoutMs: 180_000 }) } catch (e) { e.requestKey = key; throw e }
+}
+
+export async function runInterrogate(opts, args) {
+  if (args[0] === 'status' && !Object.keys(opts).length) return interrogateStatus()
+  const { mode, assist, layout, 'no-cache': noCache, 'subject-mode': subjectMode, 'out-json': outJson } = opts
+  if (mode !== undefined) oneOf(mode, ['tag', 'caption'], '--mode')
+  const threshold = opts.threshold === undefined ? undefined : finiteNumber(opts.threshold, '--threshold', 0.05, 0.95)
+  if (subjectMode !== undefined) oneOf(subjectMode, ['free', 'bound'], '--subject-mode')
+  if ((layout || subjectMode !== undefined) && !assist) throw new Error('--layout 和 --subject-mode 需要搭配 --assist 开启视觉协同。')
+  if (outJson !== undefined && !outJson.trim()) throw new Error('--out-json 需要有效的输出 JSON 文件路径。')
+  const transport = oneOf(opts.transport ?? 'auto', ['auto', 'raw', 'json'], '--transport')
+  const useJson = transport === 'json' || (transport === 'auto' && connection().mode === 'relay')
+  const data = await readFileBytes(args[0], useJson ? 8 * 1024 * 1024 : 20 * 1024 * 1024, '反推图片')
+  const mimeType = sniffMime(data)
+  if (data.length < 1024 || !['image/png', 'image/jpeg', 'image/webp'].includes(mimeType)) throw new Error('仅支持有效 PNG、JPEG 或 WebP 图片（≥1024 字节）。')
+  const fields = { ...(mode && { mode }), ...(threshold !== undefined && { threshold }), ...(assist && { assist: true }), ...(subjectMode && { subjectMode }), ...(layout && { layout: true }), ...(noCache && { noCache: true }) }
+  const result = useJson
+    ? await interrogateJson({ requestKey: requestKey(opts.key ?? newRequestKey()), imageBase64: data.toString('base64'), mimeType, ...fields })
+    : await apiRaw('POST', (() => { const q = new URLSearchParams(Object.entries(fields).map(([k, v]) => [k, String(v)])); return q.size ? `/api/muse/interrogate?${q}` : '/api/muse/interrogate' })(), data, mimeType, { timeoutMs: 180_000 })
+  return outJson !== undefined ? { ...result, savedJsonPath: await writeAtomic(outJson, JSON.stringify(result, null, 2) + '\n', 'json') } : result
+}
+
+export async function submitUpscale(payload, explicitKey) {
+  checkPlainObject(payload, '放大请求')
+  const key = requestKey(explicitKey ?? payload.requestKey ?? newRequestKey())
+  try {
+    const r = await api('POST', '/api/muse/upscale', { ...payload, requestKey: key }, { timeoutMs: 90_000 })
+    if (r.batchKey && r.batchKey !== key) throw new Error('返回的批次编号与提交编号不符。')
+    return r
+  } catch (e) { e.requestKey = key; throw e }
+}
+
+export async function runUpscale(opts, args, session) {
+  if ((args.length > 0) === (opts['image-id'] !== undefined)) throw new Error('请提供本地图片路径或 --image-id 已上传文件名，两者二选一。')
+  const out = opts.out, shouldWait = Boolean(opts.wait) || out !== undefined, timeout = waitTimeout(opts.timeout)
+  checkOutOpts(opts, out, shouldWait, true)
+  const transport = oneOf(opts.transport ?? 'auto', ['auto', 'base64', 'upload'], '--transport')
+  const payload = {}
+  if (opts['image-id'] !== undefined) payload.initImage = opts['image-id']
+  else if (transport === 'upload') payload.initImage = (await uploadImage(args[0], { family: 'anima' })).name
+  else {
+    let data
+    try { data = await readFileBytes(args[0], 8 * 1024 * 1024, '放大图片') } catch (e) {
+      if (transport === 'base64' || connection().mode === 'relay') throw e
+      payload.initImage = (await uploadImage(args[0], { family: 'anima' })).name
+    }
+    if (data) {
+      const mimeType = sniffMime(data)
+      if (!data.length || !['image/png', 'image/jpeg', 'image/webp'].includes(mimeType)) throw new Error('放大仅支持 PNG、JPEG 或 WebP 图片。')
+      Object.assign(payload, { imageBase64: data.toString('base64'), mimeType })
+    }
+  }
+  if (opts.upscaler !== undefined) payload.upscaler = oneOf(opts.upscaler, ['remacri', 'ultrasharp'], '--upscaler')
+  for (const [f, k] of [['model', 'modelId'], ['source-task', 'sourceTaskId'], ['negative', 'negative']]) if (opts[f] !== undefined) payload[k] = opts[f]
+  if (opts.prompt !== undefined) payload.prompt = opts.prompt === '-' ? await readStdin(64 * 1024, '放大提示词') : opts.prompt
+  for (const [f, k, min, max] of [['scale', 'scale', 1.1, 3.0], ['hires-denoise', 'hiresDenoise', 0.05, 1.0], ['hires-cfg', 'hiresCfg', 0.1, 30]]) if (opts[f] !== undefined) payload[k] = finiteNumber(opts[f], `--${f}`, min, max)
+  if (opts['hires-steps'] !== undefined) payload.hiresSteps = positiveInt(opts['hires-steps'], '--hires-steps')
+  if (opts.seed !== undefined) payload.seed = nonNegativeInt(opts.seed, '--seed')
+  const submitted = await submitUpscale(payload, opts.key)
+  session.last = submitted.batchKey
+  if (!shouldWait) return submitted
+  emitProgress({ event: 'submitted', batchKey: submitted.batchKey })
+  try {
+    const r = await waitForBatch(submitted.batchKey, { timeout, initial: submitted })
+    return out === undefined ? r : { ...r, ...await saveOneResult(r, out, { singleConnection: Boolean(opts['single-connection']) }) }
+  } catch (e) { e.requestKey = submitted.batchKey; throw e }
 }

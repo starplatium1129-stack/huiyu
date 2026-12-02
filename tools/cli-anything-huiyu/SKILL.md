@@ -7,17 +7,17 @@ description: 为 Muse 和其他智能体操作同一台绘遇桌面主机。支�
 
 Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe`。将该目录加入当前终端的 PATH 后，可以直接使用下列命令。源码入口是 `node tools/cli-anything-huiyu/cli.mjs`，需要从任意目录调用时也可以在仓库根目录运行 `npm install --global ./tools/cli-anything-huiyu`。
 
-在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.8.1.tgz`。安装后运行 `cli-anything-huiyu --json help`，即可读取本机可用命令和本说明文件的位置。
+在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.9.0.tgz`。安装后运行 `cli-anything-huiyu --json help` 或 `cli-anything-huiyu --version`，即可读取本机可用命令、版本号和本说明文件的位置。
 
 ## 接到聊天模型（`invoke`）
 
-项目聊天、桌宠和 QQ 使用支持工具调用的模型时，绘遇会注册 `huiyu_drawing`。外部 Muse 或其他模型客户端可以从 `cli-anything-huiyu --json help invoke` 返回的 `commands.invoke.tool` 注册相同的函数。调用时把模型的参数对象编码成 UTF-8 JSON，送入 `cli-anything-huiyu --json invoke` 的标准输入，读取本次进程的成功或错误回执。
+项目聊天、桌宠和 QQ 使用支持工具调用的模型时，绘遇会注册 `huiyu_drawing`。外部 Muse 或其他模型客户端可以从 `cli-anything-huiyu --json help invoke` 返回的 `commands.invoke.tool` 注册相同的函数。调用时把模型的参数对象编码成 UTF-8 JSON，送入 `cli-anything-huiyu --json invoke` 的标准输入，读取本次进程的成功或错误回执；高频批量调用可加 `--stream` 启动逐行 NDJSON 常驻模式，复用同一进程与 HTTP Keep-Alive 连接。
 
 ```powershell
 '{"action":"status"}' | cli-anything-huiyu --json invoke
 ```
 
-- `invoke` 除既有绘图操作（`status`、`key`、`catalog`、`detail`、`models`、`draw`、`draw_preview`、`batch`、`queue`、`recent`、`job`、`errors`、`cancel`、`save`）外，还支持 `health`、`upscale`、`interrogate_status`、`interrogate`、`voice_status`、`voice_say`、`video_status`、`video_preview`、`video_create`、`video_job`、`video_cancel`、`video_batch`、`video_concat`、`gallery_list`、`gallery_show`。
+- `invoke` 除既有绘图操作（`status`、`key`、`catalog`、`detail`、`models`、`draw`、`draw_preview`、`batch`、`queue`、`recent`、`job`、`errors`、`cancel`、`save`）外，还支持 `health`、`upscale`、`interrogate_status`、`interrogate`、`voice_status`、`voice_say`（自动将校验后的音频写入 `HUIYU_CLI_OUTPUT_DIR` 并返回 `path`，避免大 Base64 截断）、`video_status`、`video_preview`、`video_create`、`video_job`、`video_cancel`、`video_batch`、`video_concat`、`video_retry`、`gallery_list`、`gallery_show`。
 - **群聊安全隔离**：设置 `HUIYU_CLI_SCOPE` 时保留 `draw_preview` 等只读配方功能。任务操作仍限本群当前发起人前缀（`<scope>_`）名下的绘图与独立放大任务。全机队列、历史、归档、`health`、`gallery_*`、`interrogate*`、`voice_*`、`video_*` 均默认拒绝（`DRAWING_SCOPE_DENIED`）。
 - 要交给另一位助手接手，先用 `{"action":"key"}` 获取编号，提交时在 `batchKey` 中原样传入。内置工具的 `save` 将 PNG 存入桌面运行目录的 `agent-drawings`；外部工具进程可用 `HUIYU_CLI_OUTPUT_DIR` 指定归档目录，默认使用当前目录。聊天中的大回执会标记 `truncated`，可缩小分页或用对应的只读子命令查看全量。
 
@@ -45,7 +45,7 @@ cli-anything-huiyu --json detail scene <目录ID>
 cli-anything-huiyu --json key
 cli-anything-huiyu --json draw --id <目录ID> --key <requestKey> --out .\成图.png
 cli-anything-huiyu --json batch --ids sc041,sc093 --out-dir .\成图 --timeout 600
-cli-anything-huiyu --json wait <batchKey> --item 2 --timeout 300
+cli-anything-huiyu --json wait <batchKey> --item 2 --timeout 300 --out .\成图.png
 cli-anything-huiyu --json save <batchKey> .\成图 --all
 ```
 

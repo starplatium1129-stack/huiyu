@@ -36,13 +36,14 @@
             "video_cancel",
             "video_batch",
             "video_concat",
+            "video_retry",
             "gallery_list",
             "gallery_show"
           ]
         },
         "batchKey": {
           "type": "string",
-          "description": "提交、查单、取消或归档使用的共享编号（draw/batch/upscale/video_create/video_batch/voice_say/interrogate 可传 requestKey；video_job/video_cancel/video_concat 可传任务或批次 ID/编号）。errors 可省略编号查看近期失败。"
+          "description": "提交、查单、取消或归档使用的共享编号（draw/batch/upscale/video_create/video_batch/voice_say/interrogate 可传 requestKey；video_job/video_cancel/video_concat/video_retry 可传任务或批次 ID/编号）。errors 可省略编号查看近期失败。"
         },
         "item": {
           "type": "integer",
@@ -51,7 +52,7 @@
         },
         "params": {
           "type": "object",
-          "description": "catalog 支持 kind、search、character、category、rating、page、pageSize。detail 传 kind、id。models 可传 modelId、character。draw_preview 与 draw 使用同一套 params，仅返回编译配方，无需 batchKey；draw 也可传 dryRun:true。draw 传 id、独立 outfitId、cast（1–5 人混搭同框数组，每项可传对象 {characterId?, name?, appearance?, gender?, outfitId?, outfitPrompt?, outfitExplicit?, action?, bbox?} 或字符串简写 角色ID[:服装ID|=自定义服装|none][:动作]；原创角色使用 custom/original/oc 或省略 characterId，name 和 appearance 至少填一项，gender 可为 girl|boy|other；穿睡衣/剧情装/换装请用 outfitPrompt 或 outfitId:\"none\" 清空官方默认服；action 支持最多 600 字细写姿态/表情/朝向；MOSS 下可选传归一化 0..1 bbox [y1,x1,y2,x2] 自由叠框；顶层 interaction 传字符串或数组描述角色间对视、牵手、共用物品等关系；formation 可选 row|close|staggered，2–3 人传 interaction 时默认 close 亲密重叠；prompt 只写共同背景、环境、光影和镜头，勿在 prompt 里按位置重复描述每个人，避免重复画人）、prompt、referenceCaption/referenceTags/referenceIdentityTerms（从反推结果传入的独立参考层）、MOSS layout 或 manga initImage；kind 可为 scene、blueprint、outfit、prompt、manga，单人目录 id 可附 outfitId 换装（Krea 2 支持 styleLoraId 与 styleLoraStrength，或最多两项的 styleLoras 数组；每项含 id、strength，强度范围 -2 至 2）。通用出图字段有 modelId、seed、variants、width/height（成对）、upscale（off|ultrasharp|remacri）、teaCache、teaCacheThresh、mossSampler、mossAcceleration、mossSpectrumFlexWindow。进阶控制支持 initImage、denoisingStrength、maskImage/maskPrompt、maskThreshold、growMaskBy、referenceImages、sketchControl、regions、layout 及 manga 字段。batch 传 ids 或 items，通用、cast/formation/interaction 与进阶字段可作整批默认并由 items 逐项覆盖。upscale 传 initImage 或 imageBase64（≤8 MiB）及可选 upscaler（remacri|ultrasharp）、scale、modelId、prompt、negative、hiresDenoise、hiresSteps、hiresCfg、seed。interrogate 传 imageBase64（≤8 MiB）及可选 mimeType、mode（tag|caption）、threshold、assist、subjectMode（free|bound）、layout、noCache（设为 true 跳过结果缓存强制重算）。voice_say 传日语 text 及可选 voice（nene|natsume）、emotion、referenceEmotion、consistency、speed、format。video_status 传可选 modelId；video_preview/video_create/video_batch 传视频生成参数；video_job/video_cancel/video_concat 可传 batch、byRequest。gallery_list 支持 page、pageSize、kind、character、search、favorite、tag、engine、model、reviewState；gallery_show 传 id 与可选 idType。recent/errors 支持 limit、before、since、agent、status。save 将 PNG 归档到工具运行的电脑。",
+          "description": "catalog 支持 kind、search、character、category、rating、page、pageSize。detail 传 kind、id。models 可传 modelId、character。draw_preview 与 draw 共用 params（无需 batchKey；draw 也可传 dryRun:true）。draw 传 id、outfitId、cast（1–5 人数组，对象 {characterId?,name?,appearance?,gender?,outfitId?,outfitPrompt?,outfitExplicit?,action?,bbox?} 或简写 角色ID[:服装ID|=自定义服装|none][:动作]；原创角色省略 characterId 或写 oc，填 name/appearance；自定义换装用 outfitPrompt 或 outfitId:\"none\"；action≤600 字；MOSS 支持 0..1 bbox；顶层 interaction 描述角色互动，formation 支持 row|close|staggered；prompt 只写共同背景光影镜头勿重复写人）、prompt、referenceCaption/referenceTags/referenceIdentityTerms、MOSS layout 或 manga initImage；kind 可为 scene/blueprint/outfit/prompt/manga；Krea 2 支持 styleLoraId/styleLoraStrength 或最多两项 styleLoras。通用字段含 modelId、seed、variants、width/height、upscale（off|ultrasharp|remacri）、teaCache/teaCacheThresh、mossSampler/mossAcceleration/mossSpectrumFlexWindow 及 initImage/denoisingStrength/maskImage/maskPrompt/maskThreshold/growMaskBy/referenceImages/sketchControl/regions/layout。batch 传 ids 或 items。upscale 传 initImage 或 imageBase64（≤8 MiB）及 upscaler（remacri|ultrasharp）、scale、modelId、prompt、negative、hiresDenoise/Steps/Cfg、seed。interrogate 传 imageBase64（≤8 MiB）及 mimeType、mode（tag|caption）、threshold、assist、subjectMode（free|bound）、layout、noCache。voice_say 传日语 text 及 voice（nene|natsume）、emotion、referenceEmotion、consistency、speed、format（自动保存音频并返回本地 path）。video_status 传 modelId；video_preview/create/batch 传视频参数；video_job/cancel/concat 传 batch/byRequest；video_retry 传 shots（1-based 序号数组或逗号串）。gallery_list 支持 page、pageSize、kind、character、search、favorite、tag、engine、model、reviewState；gallery_show 传 id、idType。recent/errors 支持 limit、before、since、agent、status。save 将 PNG 归档到本机。",
           "additionalProperties": true
         }
       },
