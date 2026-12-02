@@ -107,7 +107,7 @@ npm run wf -- models:prepare-pixai --target-dir 'D:\HuiyuAI\PixAI'
 
 | 角色 / 范围 | 文件名 | 放置路径 | 说明 |
 |---|---|---|---|
-| **宁宁 / 夏目** | `ayachi_nene_v21_anima.safetensors`<br>`shiki_natsume_v21_anima.safetensors` | `ComfyUI/models/loras/` | 官方训练 v21 LoRA (~92 MB 各自) |
+| **宁宁 / 夏目** | `ayachi_nene_v21_anima.safetensors`<br>`shiki_natsume_v21_anima.safetensors` | `ComfyUI/models/loras/` | 官方训练 v21 LoRA (~88 MB 各自，固定托管于 [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)) |
 | **终末地角色合集** | `endfield_all_v3-000012.safetensors` | `ComfyUI/models/loras/` | wwyhahaha 制作合集 (~184 MB)，支持管理员、莱万汀、洛茜等 |
 
 ---
@@ -200,7 +200,11 @@ python -I -B tools/inference/studio_export_assets.py --models-root "D:\HuiyuAI\i
 ### 翻译与角色语音
 
 - **M2M100 418M 翻译模型**：CPU 推理，约 1.94 GB。放置于 `Voice/models/translation/m2m100_418m`。
-- **角色配音**：支持 **GPT-SoVITS**（角色双权重 `.ckpt` / `.pth` + 参考音频）与 **VoxCPM2**（基座 + 角色 LoRA）。
+- **角色配音**：支持 **VoxCPM2**（基座 + 角色 LoRA，推荐主力）与 **GPT-SoVITS**（角色双权重 `.ckpt` / `.pth` + 参考音频）。
+- **宁宁 & 夏目官方自训语音包**（固定托管于 [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)，内置相对路径 `profiles.json` 与 6 情绪参考音频）：
+  - [VoxCPM2 v17 语音包](https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voice-nene-natsume-voxcpm2-v17.zip)（约 142 MB，推荐）
+  - [GPT-SoVITS v16 语音包](https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voice-nene-natsume-gpt-sovits-v16.zip)（约 593 MB，备用引擎）
+  - 下载解压后，在桌面端「控制室」$\to$「语音设置」$\to$「本机角色语音」选择解压目录并点击「导入并启用」即可自动识别双角色声线与参考音。
 
 ---
 

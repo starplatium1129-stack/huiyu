@@ -15,7 +15,7 @@
                 <RouterLink :to="{ query: route.query, hash: '#setup-chat-options' }" class="btn btn-ghost btn-sm">准备模型</RouterLink>
                 <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="opBusy" @click="serviceAction('llama','stop')">释放显存</button>
               </template>
-              <template v-else-if="service.key === 'voice' && (virtualVoiceMode || (ttsEngine !== 'gpt-sovits-native' && !scripts.voiceStart))">
+              <template v-else-if="service.key === 'voice' && (virtualVoiceMode || (!['gpt-sovits-native', 'voxcpm2'].includes(ttsEngine) && !scripts.voiceStart))">
                 <RouterLink to="/control?section=control-voice" class="btn btn-ghost btn-sm">语音配置</RouterLink>
               </template>
               <template v-else-if="service.key !== 'ollama' && startingService !== service.key">
@@ -92,7 +92,7 @@
         <details class="voice-config">
           <StudioDisclosureSummary><ArchiveIcon name="sound" /> 角色声线配置 <span class="voice-count">{{ voiceConfiguredCount }} 套已配置</span></StudioDisclosureSummary>
           <div data-disclosure-content>
-          <button v-if="ttsEngine === 'gpt-sovits-native'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? '读取中…' : '读取已有声线' }}</button>
+          <button v-if="ttsEngine === 'gpt-sovits-native' || ttsEngine === 'voxcpm2'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? '读取中…' : '读取已有声线' }}</button>
           <div class="voice-grid">
             <div class="voice-card tw:grid tw:gap-s-2 tw:min-w-0" data-character="nene">
               <div class="voice-card-title"><ArchiveIcon name="nene" /><span>绫地宁宁</span><small>魔女之夜 · 专属声线</small></div>

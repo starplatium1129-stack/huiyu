@@ -9,6 +9,7 @@ mod queue;
 mod speech;
 pub(crate) use speech::{is_pcm_wave, pcm_video_frames};
 mod translation;
+mod voxcpm;
 
 use crate::{
     AppState,
@@ -93,11 +94,13 @@ impl VoiceService {
         self.shutdown.cancel();
         self.speech.close();
         self.speech.native.close().await;
+        self.speech.voxcpm.close().await;
         self.translation.close().await;
         self.probes.close().await;
     }
     pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
         self.speech.native.bind_control(control);
+        self.speech.voxcpm.bind_control(control);
     }
     pub(crate) fn reload(&self, config: &Config) {
         let next = Arc::new(Settings::load(config));
@@ -156,6 +159,15 @@ impl VoiceService {
             native_script: Default::default(),
             native_temp: Default::default(),
             native_log: Default::default(),
+            voxcpm_app_root: Default::default(),
+            voxcpm_ai_root: Default::default(),
+            voxcpm_python: Default::default(),
+            voxcpm_source: Default::default(),
+            voxcpm_base_model: Default::default(),
+            voxcpm_script: Default::default(),
+            voxcpm_config: Default::default(),
+            voxcpm_stdout_log: Default::default(),
+            voxcpm_stderr_log: Default::default(),
         };
         if !settings.openai.configured() {
             return Err(ApiError::invalid("请填写语音接口地址和模型名称"));
@@ -175,6 +187,15 @@ impl VoiceService {
     pub(crate) fn native_selected(&self) -> bool {
         self.speech.current_settings().engine == config::Engine::GptSoVitsNative
     }
+    pub(crate) fn voxcpm_selected(&self) -> bool {
+        self.speech.current_settings().engine == config::Engine::VoxCpm2
+    }
+    pub(crate) fn voxcpm_files_present(&self) -> bool {
+        self.speech.voxcpm.files_present()
+    }
+    pub(crate) fn voxcpm_ready(&self) -> bool {
+        self.speech.voxcpm.ready()
+    }
     pub(crate) fn native_ready(&self) -> bool {
         self.speech.native.ready()
     }
@@ -183,7 +204,34 @@ impl VoiceService {
             let idle = Arc::new(self.speech.queue.try_idle()?);
             self.speech.native.retire(idle).await?;
         }
+        if self.voxcpm_selected() || self.voxcpm_ready() {
+            let _idle = self.speech.queue.try_idle()?;
+            self.speech.voxcpm.retire().await?;
+        }
         Ok(())
+    }
+    pub(crate) async fn start_voxcpm(&self) -> Result<()> {
+        let settings = self.speech.current_settings();
+        let voice = settings
+            .voice_ids()
+            .into_iter()
+            .find(|id| {
+                settings
+                    .profiles
+                    .get(id)
+                    .is_some_and(|profile| profile.voxcpm_files_present())
+            })
+            .ok_or_else(|| {
+                ApiError::new(
+                    409,
+                    "VOICE_UNCONFIGURED",
+                    "请先为角色配置 VoxCPM2 LoRA 权重与参考音频",
+                )
+            })?;
+        let value = payload::validate(&json!({"voice":voice,"text":"準備"}), &settings)?;
+        self.speech
+            .prepare(&value, Deadline::now() + Duration::from_secs(390))
+            .await
     }
     pub(crate) async fn start_native(&self) -> Result<()> {
         let settings = self.speech.current_settings();

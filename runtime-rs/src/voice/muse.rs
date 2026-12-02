@@ -47,8 +47,8 @@ async fn status(State(state): State<AppState>) -> Result<Json<Value>> {
         result["engine"] = observed["engine"].clone();
         if !matches!(id.as_str(), Some("off" | "system")) {
             let voices = &observed["voices"];
-            // A configured native model can serve its first request from cold.
-            let reachable = observed.get("available").unwrap_or(&observed["online"]) == true;
+            // A configured native/VoxCPM2 model can serve its first request from cold.
+            let reachable = observed["online"] == true || observed["available"] == true;
             result["online"] = json!(reachable);
             result["available"] =
                 json!(reachable && (voices["nene"] == true || voices["natsume"] == true));

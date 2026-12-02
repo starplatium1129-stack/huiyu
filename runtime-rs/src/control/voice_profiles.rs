@@ -34,6 +34,24 @@ fn default_catalog_id(id: &str) -> &str {
     }
 }
 
+fn discover_voxcpm_lora(ai_root: &Path, id: &str) -> Option<std::path::PathBuf> {
+    let dir = ai_root.join("Voice").join("models").join(id);
+    let entries = std::fs::read_dir(dir).ok()?;
+    let mut candidates: Vec<(String, std::path::PathBuf)> = Vec::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if !name.to_ascii_lowercase().starts_with("voxcpm") {
+            continue;
+        }
+        let weights = entry.path().join("lora_weights.safetensors");
+        if weights.is_file() {
+            candidates.push((name, weights));
+        }
+    }
+    candidates.sort_by(|a, b| b.0.cmp(&a.0));
+    candidates.into_iter().next().map(|(_, path)| path)
+}
+
 fn profile_files_status(id: &str, profile: &Value) -> Value {
     let exists = |key: &str| -> Value {
         let raw = profile[key].as_str().unwrap_or("").trim();
@@ -97,10 +115,25 @@ async fn existing(Extension(service): Extension<Arc<ControlService>>) -> Result<
     let value: Value = serde_json::from_slice(&bytes)
         .map_err(|_| ApiError::invalid("已有角色声线配置无法读取"))?;
     let mut voices = serde_json::Map::new();
+    let ai_root = &service.config.ai_workspace_root;
     if let Some(entries) = value.as_object() {
         for (id, profile) in entries {
             if crate::voice::is_valid_voice_id(id) && profile.is_object() {
-                voices.insert(id.clone(), profile.clone());
+                let mut cloned = profile.clone();
+                if let Some(obj) = cloned.as_object_mut() {
+                    let has_lora = obj
+                        .get("loraWeightsPath")
+                        .and_then(Value::as_str)
+                        .map(str::trim)
+                        .is_some_and(|p| !p.is_empty() && Path::new(p).is_file());
+                    if !has_lora && let Some(discovered) = discover_voxcpm_lora(ai_root, id) {
+                        obj.insert(
+                            "loraWeightsPath".into(),
+                            Value::String(discovered.to_string_lossy().into_owned()),
+                        );
+                    }
+                }
+                voices.insert(id.clone(), cloned);
             }
         }
     }

@@ -80,10 +80,15 @@ async fn prepare(
     Extension(service): Extension<Arc<VoiceService>>,
     Json(input): Json<Value>,
 ) -> Result<Json<Value>> {
-    let deadline = Deadline::now() + Duration::from_secs(200);
     service.running(&state)?;
     let voice = input["voice"].as_str().unwrap_or("");
     let settings = service.speech.current_settings();
+    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
+        390
+    } else {
+        200
+    };
+    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
     match settings.engine {
         config::Engine::Off | config::Engine::System => {
             return Ok(Json(
@@ -128,9 +133,14 @@ async fn post_audio(
     headers: HeaderMap,
     Json(input): Json<Value>,
 ) -> Result<Response> {
-    let deadline = Deadline::now() + Duration::from_secs(240);
     service.running(&state)?;
     let settings = service.speech.current_settings();
+    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
+        390
+    } else {
+        240
+    };
+    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
     let value = payload::validate(&input, &settings)?;
     let mut response = service
         .speech
@@ -149,7 +159,6 @@ async fn get_audio(
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
 ) -> Result<Response> {
-    let deadline = Deadline::now() + Duration::from_secs(240);
     service.running(&state)?;
     if query
         .get("text")
@@ -163,6 +172,12 @@ async fn get_audio(
     }
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
+    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
+        390
+    } else {
+        240
+    };
+    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
     let value = payload::validate(&input, &settings)?;
     let (bytes, content_type, cached) = service
         .speech
@@ -194,10 +209,15 @@ async fn get_pcm(
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
 ) -> Result<Response> {
-    let deadline = Deadline::now() + Duration::from_secs(180);
     service.running(&state)?;
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
+    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
+        390
+    } else {
+        180
+    };
+    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
     let value = payload::validate(&input, &settings)?;
     let mut response = service
         .speech

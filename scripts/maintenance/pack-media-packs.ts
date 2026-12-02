@@ -7,17 +7,12 @@ import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 
 const RELEASE_REPOSITORY = 'starplatium1129-stack/huiyu';
+const DEFAULT_ASSETS_TAG = 'huiyu-assets';
 const PORTRAIT_FILE = /^popular-[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp)$/i;
 const SHOWCASE_SAMPLE = /^(?:images|thumbs)\/(?:sc\d{3,}|artist_[a-zA-Z0-9_-]+|pc_[a-zA-Z0-9_-]+|lora_[a-zA-Z0-9_-]+)\.(?:jpg|png|webp)$/i;
 
-function resolveDefaultTag(root: string): string {
-  try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-    if (typeof pkg.version === 'string' && /^\d+\.\d+\.\d+$/.test(pkg.version.trim())) {
-      return `v${pkg.version.trim()}`;
-    }
-  } catch { /* fall back */ }
-  return 'media-packs-latest';
+function resolveDefaultTag(): string {
+  return DEFAULT_ASSETS_TAG;
 }
 
 const HELP = `media:pack --out <输出目录> [--portraits] [--showcase-root <已发布样张目录>] [--delta-from <旧版样张目录>] [--from-version <基线版本号>] [--version <版本号>] [--tag <GitHubRelease标签>] [--apply] [--publish]
@@ -28,7 +23,7 @@ const HELP = `media:pack --out <输出目录> [--portraits] [--showcase-root <�
   --from-version <版本>     增量基线版本（默认读取输出目录现有 media-packs.json 的 showcase.version）
   --out <目录>              输出目录（已存在时自动合并更新 media-packs.json 中对应包信息）
   --version <版本>          资源包版本标识（默认当日 YYYYMMDD）
-  --tag <标签>              GitHub Release 标签（默认当前 package.json 版本 v<version>，与桌面安装包合并到同一 Release）
+  --tag <标签>              GitHub Release 标签（默认固定资源标签 ${DEFAULT_ASSETS_TAG}，不随桌面版本号重复上传）
   --apply                   实际写出 ZIP 与 media-packs.json
   --publish                 通过 gh CLI 上传到目标 GitHub Release（目标 Release 已存在时直接 --clobber 追加资产）
 `;
@@ -358,8 +353,8 @@ function publishFiles(root: string, tag: string, files: string[]) {
     execFileSync(cli, [
       'release', 'create', tag, ...files,
       '--repo', RELEASE_REPOSITORY,
-      '--title', '绘遇 HUIYU · 在线资源包（立绘与样张）',
-      '--notes', '供绘遇桌面端首次启动引导与控制室「资源与素材」按需下载的人像立绘包与场景样张资源库。',
+      '--title', '绘遇 HUIYU · 固定资源库（角色 LoRA 与在线资源包）',
+      '--notes', '存放不随软件版本号重复上传的固定资产：官方角色 LoRA（宁宁 / 夏目 / 祀）、许可文件与在线媒体包索引（media-packs.json）及后续资源包。',
       '--latest=false',
     ], { cwd: root, stdio: 'inherit', windowsHide: true });
   } else {
@@ -397,7 +392,7 @@ async function main(argv = process.argv.slice(2)) {
     else if (flag === '--root') root = path.resolve(argv[++i] || '');
     else throw new Error(`未知参数: ${flag}`);
   }
-  if (!tag) tag = resolveDefaultTag(root);
+  if (!tag) tag = resolveDefaultTag();
   if (!outDir) throw new Error('必须指定 --out <输出目录>');
   if (!includePortraits && !showcaseRoot) throw new Error('至少指定 --portraits 或 --showcase-root <目录> 之一');
   if (deltaFrom && !showcaseRoot) throw new Error('--delta-from 必须与 --showcase-root 同时指定');

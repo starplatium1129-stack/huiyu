@@ -1,4 +1,29 @@
 {
   "schemaVersion": 1,
-  "packs": []
+  "packs": [
+    {
+      "id": "nene-natsume-voxcpm2-v17",
+      "name": "绫地宁宁 & 四季夏目 · VoxCPM2 v17 语音包（推荐）",
+      "description": "绘遇作者自训 VoxCPM2 v17 双角色 LoRA 与 6 种情绪日语参考音频，内置相对路径 profiles.json，解压后可在控制室一键导入。",
+      "engine": "voxcpm2",
+      "version": "v17",
+      "characters": ["nene", "natsume"],
+      "fileName": "huiyu-voice-nene-natsume-voxcpm2-v17.zip",
+      "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voice-nene-natsume-voxcpm2-v17.zip",
+      "bytes": 148683155,
+      "sha256": "6a621be9a2f9dea0619c080caaa8cb68cd93d4fa1f9f763337510a600c867605"
+    },
+    {
+      "id": "nene-natsume-gpt-sovits-v16",
+      "name": "绫地宁宁 & 四季夏目 · GPT-SoVITS v16 语音包",
+      "description": "绘遇作者自训 GPT-SoVITS v2ProPlus/v2Pro v16 双权重与 6 种情绪日语参考音频，内置相对路径 profiles.json，解压后可在控制室一键导入。",
+      "engine": "gpt-sovits",
+      "version": "v16",
+      "characters": ["nene", "natsume"],
+      "fileName": "huiyu-voice-nene-natsume-gpt-sovits-v16.zip",
+      "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voice-nene-natsume-gpt-sovits-v16.zip",
+      "bytes": 622226943,
+      "sha256": "ce7dd3cf5258c2c7e59cb14fb0848de92c11cbbdb3d652660f18278edbed92c2"
+    }
+  ]
 }

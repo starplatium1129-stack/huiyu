@@ -11,7 +11,7 @@ use std::{
 use tokio_util::sync::CancellationToken;
 
 pub(super) const DEFAULT_MANIFEST_URL: &str =
-    "https://github.com/starplatium1129-stack/huiyu/releases/latest/download/media-packs.json";
+    "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/media-packs.json";
 pub(super) const DEFAULT_PORTRAITS_ESTIMATE: u64 = 436_500_000;
 pub(super) const DEFAULT_SHOWCASE_ESTIMATE: u64 = 1_650_000_000;
 

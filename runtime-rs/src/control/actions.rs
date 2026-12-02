@@ -183,6 +183,24 @@ impl ControlService {
             }
             return Ok(());
         }
+        if kind == ServiceKind::Voice
+            && self.voice.voxcpm_selected()
+            && (start && self.voice.voxcpm_files_present() || !start && self.voice.voxcpm_ready())
+        {
+            if start {
+                self.voice.start_voxcpm().await?;
+            } else {
+                self.voice.retire_native().await?;
+            }
+            self.state.lock().unwrap().health_at = None;
+            if !op["kind"]
+                .as_str()
+                .is_some_and(|kind| kind.starts_with("mode-"))
+            {
+                self.stage(op, 1);
+            }
+            return Ok(());
+        }
         if !start {
             {
                 let mut state = self.state.lock().unwrap();

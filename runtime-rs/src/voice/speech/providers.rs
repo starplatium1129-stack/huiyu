@@ -127,6 +127,10 @@ impl Speech {
                 self.active.lock().unwrap().voice = value.voice.clone();
                 return Ok(());
             }
+            if settings.engine == Engine::VoxCpm2 {
+                self.voxcpm.ensure_running(&settings, deadline).await?;
+                return self.activate(&settings, value, deadline).await;
+            }
             // A profile without weight paths still needs a real reachability check.
             if self.status().await["online"] != true {
                 return Err(ApiError::new(
@@ -243,6 +247,9 @@ impl Speech {
         permit: Permit,
         deadline: Deadline,
     ) -> Result<(reqwest::Response, Permit, tokio::time::Instant)> {
+        if settings.engine == Engine::VoxCpm2 {
+            self.voxcpm.ensure_running(settings, deadline).await?;
+        }
         let prepared = tokio::time::timeout_at(deadline, self.activate(settings, value, deadline))
             .await
             .map_err(|_| speech_timeout())?;

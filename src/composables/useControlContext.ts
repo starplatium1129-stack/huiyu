@@ -54,11 +54,15 @@ function useControlActions(
     const last = status.lastStatus()
     const voices = last?.restartRequired ? last.savedConfig?.voices : last?.voices
     const combine = (id: 'nene' | 'natsume') => {
-      const imported = status.ttsEngine.value === 'gpt-sovits-native' ? importedVoices.value[id] : undefined, saved = voices?.[id] || {}
+      const engine = status.ttsEngine.value
+      const imported = (engine === 'gpt-sovits-native' || engine === 'voxcpm2') ? importedVoices.value[id] : undefined, saved = voices?.[id] || {}
       if (!imported) return saved
-      const fields = id === 'nene' ? [status.voiceNeneRef, status.voiceNenePrompt, status.voiceNeneGpt, status.voiceNeneSovits]
-        : [status.voiceNatsumeRef, status.voiceNatsumePrompt, status.voiceNatsumeGpt, status.voiceNatsumeSovits]
-      const values = [imported.refAudioPath, imported.promptText, imported.gptWeightsPath, imported.sovitsWeightsPath]
+      const fields = engine === 'voxcpm2'
+        ? (id === 'nene' ? [status.voiceNeneRef, status.voiceNenePrompt, status.voiceNeneLora] : [status.voiceNatsumeRef, status.voiceNatsumePrompt, status.voiceNatsumeLora])
+        : (id === 'nene' ? [status.voiceNeneRef, status.voiceNenePrompt, status.voiceNeneGpt, status.voiceNeneSovits] : [status.voiceNatsumeRef, status.voiceNatsumePrompt, status.voiceNatsumeGpt, status.voiceNatsumeSovits])
+      const values = engine === 'voxcpm2'
+        ? [imported.refAudioPath, imported.promptText, imported.loraWeightsPath]
+        : [imported.refAudioPath, imported.promptText, imported.gptWeightsPath, imported.sovitsWeightsPath]
       if (fields.some((field, index) => field.value.trim() !== values[index]?.trim())) return saved
       const refs = (value: unknown) => value && typeof value === 'object' && !Array.isArray(value) ? value : {}
       return { ...imported, ...saved, references: { ...refs(imported.references), ...refs(saved.references) } }
@@ -90,18 +94,23 @@ function useControlActions(
         if (!field.value.trim() && typeof value === 'string') field.value = value
       }
       let adopted = 0
+      const isVox = status.ttsEngine.value === 'voxcpm2'
       for (const id of ['nene', 'natsume'] as const) {
         const profile = voices[id]
         if (!profile) continue
         const nene = id === 'nene'
-        const fields = [nene ? status.voiceNeneRef : status.voiceNatsumeRef, nene ? status.voiceNenePrompt : status.voiceNatsumePrompt,
-          nene ? status.voiceNeneGpt : status.voiceNatsumeGpt, nene ? status.voiceNeneSovits : status.voiceNatsumeSovits]
-        const values = [profile.refAudioPath, profile.promptText, profile.gptWeightsPath, profile.sovitsWeightsPath]
+        const fields = isVox
+          ? [nene ? status.voiceNeneRef : status.voiceNatsumeRef, nene ? status.voiceNenePrompt : status.voiceNatsumePrompt, nene ? status.voiceNeneLora : status.voiceNatsumeLora]
+          : [nene ? status.voiceNeneRef : status.voiceNatsumeRef, nene ? status.voiceNenePrompt : status.voiceNatsumePrompt, nene ? status.voiceNeneGpt : status.voiceNatsumeGpt, nene ? status.voiceNeneSovits : status.voiceNatsumeSovits]
+        const values = isVox
+          ? [profile.refAudioPath, profile.promptText, profile.loraWeightsPath]
+          : [profile.refAudioPath, profile.promptText, profile.gptWeightsPath, profile.sovitsWeightsPath]
         if (values.some(value => typeof value !== 'string' || !value.trim())) continue
         if (fields.some((field, index) => field.value.trim() && field.value.trim() !== values[index])) continue
         importedVoices.value[id] = structuredClone(profile)
         fill(nene ? status.voiceNeneRef : status.voiceNatsumeRef, profile.refAudioPath)
         fill(nene ? status.voiceNenePrompt : status.voiceNatsumePrompt, profile.promptText)
+        fill(nene ? status.voiceNeneLora : status.voiceNatsumeLora, profile.loraWeightsPath)
         fill(nene ? status.voiceNeneGpt : status.voiceNatsumeGpt, profile.gptWeightsPath)
         fill(nene ? status.voiceNeneSovits : status.voiceNatsumeSovits, profile.sovitsWeightsPath)
         adopted++

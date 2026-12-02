@@ -60,6 +60,16 @@ impl Profile {
             .iter()
             .all(|path| std::path::Path::new(path).is_file())
     }
+
+    pub fn voxcpm_files_present(&self) -> bool {
+        self.configured()
+            && [&self.lora_weights_path, &self.reference.ref_audio_path]
+                .iter()
+                .all(|path| {
+                    let trimmed = path.trim();
+                    !trimmed.is_empty() && std::path::Path::new(trimmed).is_file()
+                })
+    }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -142,6 +152,15 @@ pub(super) struct Settings {
     pub native_script: PathBuf,
     pub native_temp: PathBuf,
     pub native_log: PathBuf,
+    pub voxcpm_app_root: PathBuf,
+    pub voxcpm_ai_root: PathBuf,
+    pub voxcpm_python: PathBuf,
+    pub voxcpm_source: PathBuf,
+    pub voxcpm_base_model: PathBuf,
+    pub voxcpm_script: PathBuf,
+    pub voxcpm_config: PathBuf,
+    pub voxcpm_stdout_log: PathBuf,
+    pub voxcpm_stderr_log: PathBuf,
 }
 impl Settings {
     pub fn needs_translation(&self) -> bool {
@@ -189,7 +208,7 @@ impl Settings {
     fn profile_available(&self, profile: &Profile) -> bool {
         match self.engine {
             Engine::GptSoVitsNative => profile.native_files_present(),
-            Engine::VoxCpm2 => profile.configured() && !profile.lora_weights_path.is_empty(),
+            Engine::VoxCpm2 => profile.voxcpm_files_present(),
             _ => profile.configured(),
         }
     }
@@ -340,6 +359,15 @@ impl Settings {
             native_script: tools.join("voice/native_gpt_sovits.py"),
             native_temp: runtime.join("temp/voice"),
             native_log: runtime.join("logs/voice-native.log"),
+            voxcpm_app_root: root.clone(),
+            voxcpm_ai_root: ai_root.clone(),
+            voxcpm_python: ai_root.join("VoxCPM-env/Scripts/python.exe"),
+            voxcpm_source: ai_root.join("VoxCPM/src"),
+            voxcpm_base_model: ai_root.join("Voice/models/pretrained/VoxCPM2/model.safetensors"),
+            voxcpm_script: tools.join("voxcpm-server.py"),
+            voxcpm_config: runtime.join("config.json"),
+            voxcpm_stdout_log: runtime.join("logs/voxcpm2.stdout.log"),
+            voxcpm_stderr_log: runtime.join("logs/voxcpm2.stderr.log"),
         }
     }
 }

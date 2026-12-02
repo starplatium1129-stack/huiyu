@@ -85,6 +85,7 @@ pub(super) struct Speech {
     cache: Arc<Mutex<AudioCache>>,
     probes: Arc<HealthProbes>,
     pub(super) native: Arc<super::native::Native>,
+    pub(super) voxcpm: Arc<super::voxcpm::VoxCpm>,
 }
 impl Speech {
     pub fn new(
@@ -96,6 +97,7 @@ impl Speech {
     ) -> Arc<Self> {
         let queue = Queue::new(settings.engine.id());
         let native = super::native::Native::new(&settings, cancel.child_token(), translation);
+        let voxcpm = super::voxcpm::VoxCpm::new(&settings, probes.clone(), cancel.child_token());
         let http_client = crate::http_client::tune_proxy(reqwest::Client::builder())
             .connect_timeout(Duration::from_secs(15))
             .build()
@@ -110,6 +112,7 @@ impl Speech {
             cache: Arc::new(Mutex::new(AudioCache::default())),
             probes,
             native,
+            voxcpm,
         })
     }
     pub fn current_settings(&self) -> Arc<Settings> {
@@ -117,6 +120,7 @@ impl Speech {
     }
     pub fn update_settings(&self, next: Arc<Settings>) {
         self.native.update_paths(&next);
+        self.voxcpm.update_paths(&next);
         *self.settings.write().unwrap() = next;
         self.close();
         *self.active.lock().unwrap() = Active::default();
@@ -217,11 +221,15 @@ impl Speech {
         let voice = self.active.lock().unwrap().voice.clone();
         let configured = |id: &str| {
             settings.profiles.get(id).is_some_and(|p| {
-                p.configured()
-                    && (settings.engine != Engine::VoxCpm2 || !p.lora_weights_path.is_empty())
+                if vox {
+                    p.voxcpm_files_present()
+                } else {
+                    p.configured()
+                }
             })
         };
-        json!({"online": online, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": settings.engine == Engine::VoxCpm2,
+        let available = online || (vox && self.voxcpm.files_present());
+        json!({"online": online, "available": available, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": settings.engine == Engine::VoxCpm2,
             "voices": voices_map(&configured), "voiceLabels": voice_labels, "voiceCatalogMap": voice_catalog_map, "activeVoice": voice, "queue": self.queue.status()})
     }
     pub async fn stream(&self, value: Validated, deadline: Deadline) -> Result<Response> {

@@ -19,8 +19,17 @@ from fastapi.responses import Response, StreamingResponse
 import numpy as np
 from pydantic import BaseModel, Field
 import soundfile as sf
-import torch
 import uvicorn
+
+
+def configure_compile_env(ai_root: Path):
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ.setdefault("TORCHINDUCTOR_FX_GRAPH_CACHE", "1")
+    os.environ.setdefault("TORCHINDUCTOR_AUTOGRAD_CACHE", "1")
+    # Windows PyTorch 2.7 SubprocPool fails with "pass_fds not supported" when >1.
+    os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")
+    os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", str(ai_root / "Voice/cache/voxcpm2/inductor"))
+    os.environ.setdefault("TRITON_CACHE_DIR", str(ai_root / "Voice/cache/voxcpm2/triton"))
 
 
 class Request(BaseModel):
@@ -40,8 +49,12 @@ class Engine:
     rate = 48000
 
     def __init__(self, ai_root: Path, config: Path):
+        configure_compile_env(ai_root)
+        import torch
+        torch.set_float32_matmul_precision("high")
+        self.torch = torch
         sys.path.insert(0, str(ai_root / "VoxCPM/src"))
-        from voxcpm.model.voxcpm2 import VoxCPM2Model, LoRAConfig
+        from voxcpm.model.voxcpm2 import LoRAConfig
 
         self.lock = threading.Lock()
         self.voice = ""
@@ -57,9 +70,6 @@ class Engine:
         folder = adapter if adapter.is_dir() else adapter.parent
         lora = json.loads((folder / "lora_config.json").read_text("utf-8"))["lora_config"]
         self.model = self.load_model(ai_root / "Voice/models/pretrained/VoxCPM2", LoRAConfig(**lora), adapter)
-        os.environ.setdefault("TORCHINDUCTOR_COMPILE_THREADS", "1")
-        os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", str(ai_root / "Voice/cache/voxcpm2/inductor"))
-        os.environ.setdefault("TRITON_CACHE_DIR", str(ai_root / "Voice/cache/voxcpm2/triton"))
         self.model.optimize()
         self.optimized = hasattr(self.model, "_feat_encoder_raw")
         if self.optimized:
@@ -69,13 +79,13 @@ class Engine:
             print("正在预热 VoxCPM2 编译加速…", flush=True)
             with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
                 self.model.generate_with_prompt_cache(target_text="こんにちは。", prompt_cache=prompt,
-                    max_len=4, inference_timesteps=10, cfg_value=2.0, seed=1234)
+                    max_len=2, inference_timesteps=10, cfg_value=2.0, seed=1234)
 
     @staticmethod
     def load_model(folder: Path, lora, adapter: Path):
         # The official from_local builds a full CPU model before mapping another
-        # checkpoint copy. On this 32GB Windows host that exceeds commit memory.
-        # Meta parameters and per-tensor placement retain the same runtime dtypes.
+        # checkpoint copy. Direct CUDA placement avoids CPU commit spikes and speeds up startup.
+        import torch
         from accelerate import init_empty_weights
         from accelerate.utils import set_module_tensor_to_device
         from safetensors import safe_open
@@ -95,15 +105,15 @@ class Engine:
             if name in tensors:
                 set_module_tensor_to_device(model, name, "cuda", value=value, dtype=tensors[name].dtype)
 
-        with safe_open(str(folder / "model.safetensors"), framework="pt", device="cpu") as weights:
+        with safe_open(str(folder / "model.safetensors"), framework="pt", device="cuda") as weights:
             for name in weights.keys():
                 if not name.startswith("audio_vae."):
                     place(name, weights.get_tensor(name))
-        vae_state = torch.load(folder / "audiovae.pth", map_location="cpu", weights_only=True)
+        vae_state = torch.load(folder / "audiovae.pth", map_location="cuda", weights_only=True)
         for name, value in vae_state.get("state_dict", vae_state).items():
             place("audio_vae." + name, value)
         adapter_file = adapter / "lora_weights.safetensors" if adapter.is_dir() else adapter
-        with safe_open(str(adapter_file), framework="pt", device="cpu") as weights:
+        with safe_open(str(adapter_file), framework="pt", device="cuda") as weights:
             for name in weights.keys():
                 place(name, weights.get_tensor(name))
         missing = [name for name, parameter in model.named_parameters() if parameter.is_meta]
@@ -128,6 +138,7 @@ class Engine:
         self.voice = request.voice
         key = (str(adapter), str(audio), request.prompt_text)
         if key not in self.prompts:
+            torch = self.torch
             with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
                 prompt = self.model.build_prompt_cache(
                     prompt_text=request.prompt_text, prompt_wav_path=str(audio),
@@ -150,6 +161,7 @@ class Engine:
             prompt = self.activate(request)
             arguments = dict(target_text=request.text, prompt_cache=prompt, seed=request.seed,
                              cfg_value=2.0, inference_timesteps=10, max_len=2000)
+            torch = self.torch
             if request.speed_factor != 1:
                 # Workbench tempo control preserves pitch. Chat streams at speed 1.
                 import librosa
@@ -191,8 +203,10 @@ def application(ai_root: Path, config: Path):
         nonlocal engine
         engine = await anyio.to_thread.run_sync(lambda: Engine(ai_root, config))
         yield
+        torch = engine.torch if engine else None
         engine = None
-        torch.cuda.empty_cache()
+        if torch is not None:
+            torch.cuda.empty_cache()
 
     app = FastAPI(title="VoxCPM2 character voices", lifespan=lifespan)
 
@@ -273,6 +287,7 @@ if __name__ == "__main__":
     parser.add_argument("--host", default="127.0.0.1", choices=["127.0.0.1", "::1"])
     parser.add_argument("--port", type=int, default=9880)
     args = parser.parse_args()
-    os.environ["HF_HUB_OFFLINE"] = "1"
+    configure_compile_env(args.ai_root)
+    import torch
     torch.set_num_threads(4)
     uvicorn.run(application(args.ai_root, args.config), host=args.host, port=args.port, log_level="info")
