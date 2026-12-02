@@ -55,7 +55,14 @@ impl Store {
                 "write_file" => permissions.write_files,
                 "capture_screen" => permissions.capture_screen && screen_authorized,
                 "run_command" => permissions.commands,
-                "get_workspace_info" | "search_drawing_catalog" | "generate_drawing_batch" | "huiyu_drawing" => true,
+                "get_workspace_info"
+                | "search_drawing_catalog"
+                | "generate_drawing_batch"
+                | "huiyu_drawing"
+                | "huiyu_query"
+                | "huiyu_draw"
+                | "huiyu_vision"
+                | "huiyu_media" => true,
                 _ => false,
             };
         if !allowed {

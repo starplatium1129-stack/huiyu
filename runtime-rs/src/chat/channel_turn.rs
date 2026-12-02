@@ -166,7 +166,7 @@ impl ChatService {
             );
             if tools || channel_voice {
                 prompt.system.push_str(
-                    "\n【后台工具细则】按对方要求画图、查素材、交接任务、排错或发语音。发给对方的话用自己的口吻。对方给出共享编号、要其他助手接手或问队列和报错时，用 huiyu_drawing 并按实际回执告知编号、状态或错误原因。普通聊天只简单说明结果。",
+                    "\n【后台工具细则】按对方要求画图、查素材、交接任务、排错或发语音。发给对方的话用自己的口吻。对方给出共享编号、要其他助手接手或问队列和报错时，用 huiyu_query/huiyu_draw/huiyu_vision/huiyu_media 并按实际回执告知编号、状态或错误原因。普通聊天只简单说明结果。",
                 );
             }
             if tools {

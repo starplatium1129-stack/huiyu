@@ -138,6 +138,10 @@ pub(super) fn payload(input: Input, model: &str) -> Value {
                     Some(
                         "search_web"
                             | "huiyu_drawing"
+                            | "huiyu_query"
+                            | "huiyu_draw"
+                            | "huiyu_vision"
+                            | "huiyu_media"
                             | "generate_character_image"
                             | "search_drawing_catalog"
                             | "generate_drawing_batch"

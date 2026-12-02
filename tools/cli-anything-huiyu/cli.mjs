@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 
-const VERSION = '1.9.0'
+const VERSION = '1.10.0'
 const rawArgv = process.argv.slice(2)
 {
   const rest = []; let isJson = false
@@ -27,6 +27,7 @@ const sp = s => s.split(' ')
 const DRAW_OPTS = sp('model upscale moss-sampler moss-acceleration style-lora seed variants width height grow-mask-by tea-cache style-lora-strength tea-cache-thresh moss-spectrum-flex-window denoise mask-threshold init-image ref mask mask-prompt sketch-file regions-file layout-file cast cast-file formation interaction style-loras')
 const commands = {
   invoke: { usage: '[--stream]', options: ['stream'], booleans: ['stream'], about: '读取 stdin 的 huiyu_drawing JSON（--stream 逐行 NDJSON 常驻批处理）；--json help invoke 看工具定义。' },
+  mcp: { about: '启动标准 stdio MCP Server（零依赖 JSON-RPC 2.0，提供 huiyu_query/huiyu_draw/huiyu_vision/huiyu_media 四个强类型工具）。' },
   version: { about: '输出当前 CLI 版本号（同 --version / -v）。' },
   status: { about: '检查出图机连接与中转在线状态。' },
   guide: { about: '读取出图机的 Muse 接口说明。' },
@@ -140,95 +141,110 @@ async function run(name, opts, args, session, sub) {
 }
 
 let toolActions
-async function invokePayload(input) {
+async function invokePayload(input, hostMeta) {
   const [{ join }, muse] = await Promise.all([import('node:path'), load('muse.mjs')])
   if (!toolActions) toolActions = new Set((await import('./tool.json', { with: { type: 'json' } })).default.function.parameters.properties.action.enum)
-  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !['action', 'batchKey', 'item', 'params'].includes(k))) throw new Error('工具请求格式无效。')
-  const { action, batchKey, item, params = {} } = input
-  if (!params || typeof params !== 'object' || Array.isArray(params)) throw new Error('params 须为 JSON 对象。')
-  if (!toolActions.has(action)) throw new Error('请选择有效的绘图操作。')
+  const prevAgent = process.env.HUIYU_CLI_AGENT, prevScope = process.env.HUIYU_CLI_SCOPE
+  const trustedMeta = process.env.HUIYU_CLI_TRUST_HOST_META === '1' && hostMeta && typeof hostMeta === 'object'
+  if (trustedMeta) {
+    if (typeof hostMeta.agent === 'string' && hostMeta.agent) process.env.HUIYU_CLI_AGENT = hostMeta.agent
+    else delete process.env.HUIYU_CLI_AGENT
+    if (typeof hostMeta.scope === 'string' && hostMeta.scope) process.env.HUIYU_CLI_SCOPE = hostMeta.scope
+    else delete process.env.HUIYU_CLI_SCOPE
+  }
   try {
-    const scoped = process.env.HUIYU_CLI_SCOPE
-    if (scoped && (!SCOPED_ACTIONS.has(action) || (action === 'errors' && batchKey === undefined) || (batchKey !== undefined && !muse.requestKey(batchKey).startsWith(`${muse.agentName(scoped)}_`)))) {
-      throw muse.problem('DRAWING_SCOPE_DENIED', '群聊只可操作本群当前发起人名下的共享批次；全机状态、作品册、音视频和原图归档仅在机主私聊可用。')
-    }
-    if (batchKey !== undefined && !BATCH_KEY_ACTIONS.has(action)) throw new Error('该操作不接受 batchKey。')
-    if (item !== undefined && (!['save', 'cancel'].includes(action) || !Number.isSafeInteger(item) || item < 1)) throw new Error('item 仅用于取图或取消，序号从 1 开始。')
-    if (params.dryRun !== undefined && typeof params.dryRun !== 'boolean') throw new Error('dryRun 须为布尔值。')
-    if (action === 'draw_preview' || params.dryRun === true) {
-      if (!['draw', 'draw_preview'].includes(action) || batchKey !== undefined) throw new Error('单图预览请用 draw_preview，省略 batchKey。')
-      return await (await load('drawing.mjs')).previewDrawing(params)
-    }
-    const special = {
-      draw: () => muse.submit(params, muse.requestKey(batchKey), false),
-      batch: () => muse.submit(params, muse.requestKey(batchKey), true),
-      upscale: async () => (await load('drawing.mjs')).submitUpscale(params, muse.requestKey(batchKey)),
-      interrogate_status: async () => (await load('drawing.mjs')).interrogateStatus(),
-      interrogate: async () => (await load('drawing.mjs')).interrogateJson(batchKey !== undefined ? { ...params, requestKey: muse.requestKey(batchKey) } : params),
-      health: async () => (await load('media.mjs')).runHealth(),
-      voice_status: async () => (await load('media.mjs')).voiceStatus(),
-      voice_say: async () => {
-        const { receipt, audio, key } = await (await load('media.mjs')).voiceSynthesize(params, batchKey)
-        const ext = params.format === 'wav' || receipt.mimeType === 'audio/wav' ? 'wav' : 'mp3'
-        const path = await muse.writeAtomic(join(process.env.HUIYU_CLI_OUTPUT_DIR || process.cwd(), `huiyu-voice-${key}.${ext}`), audio, 'voice')
-        const { data: _d, ...meta } = receipt
-        return { ...meta, path, verified: true }
-      },
-      video_status: async () => {
-        if (params.modelId !== undefined && typeof params.modelId !== 'string') throw new Error('video_status 只接受字符串 modelId。')
-        return (await load('media.mjs')).videoStatus({ model: params.modelId })
-      },
-      video_preview: () => muse.api('POST', '/api/muse/video/prompt/preview', params),
-      video_create: () => muse.api('POST', '/api/muse/video/jobs', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
-      video_batch: () => muse.api('POST', '/api/muse/video/batches', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
-      gallery_list: async () => {
-        const map = { page: 'page', pageSize: 'page-size', kind: 'kind', character: 'character', search: 'search', favorite: 'favorite', tag: 'tag', engine: 'engine', model: 'model', reviewState: 'review-state' }
-        const q = {}
-        for (const [k, v] of Object.entries(params)) {
-          if (!map[k] || !(typeof v === 'string' || typeof v === 'boolean' || Number.isSafeInteger(v))) throw new Error(`无效的作品册查询参数：${k}`)
-          q[map[k]] = String(v)
-        }
-        q['page-size'] ??= '10'
-        return (await load('media.mjs')).galleryList(q)
-      },
-      gallery_show: async () => {
-        const isNum = Number.isSafeInteger(params.id)
-        if ((!isNum && typeof params.id !== 'string') || (params.idType !== undefined && typeof params.idType !== 'string')) throw new Error('gallery_show 需要字符串或整数 params.id。')
-        return (await load('media.mjs')).galleryShow(String(params.id), { idType: params.idType ?? (isNum ? 'number' : undefined) })
-      },
-      models: async () => {
-        if (Object.entries(params).some(([k, v]) => !['modelId', 'character'].includes(k) || typeof v !== 'string')) throw new Error('models 只接受可选的 modelId 和 character 文本。')
-        return (await load('diagnostics.mjs')).models(params)
-      },
-    }
-    if (Object.hasOwn(special, action)) return await special[action]()
-    if (['video_job', 'video_cancel', 'video_concat', 'video_retry'].includes(action)) {
-      const id = batchKey ?? params.id
-      if (typeof id !== 'string') throw new Error(`${action} 需要 batchKey 或 params.id。`)
-      const m = await load('media.mjs')
-      if (action === 'video_retry') return await m.videoRetry(id, { shots: params.shots ?? params.indices, key: params.requestKey })
-      if (action === 'video_concat') return await m.videoConcat(id, { byRequest: Boolean(params.byRequest) })
-      return await m[action === 'video_job' ? 'videoJob' : 'videoCancel'](id, { byRequest: Boolean(params.byRequest), batch: Boolean(params.batch) })
-    }
-    let args = []; const opts = {}
-    if (action === 'detail') {
-      if (Object.keys(params).some(k => !['kind', 'id'].includes(k)) || typeof params.id !== 'string' || typeof params.kind !== 'string') throw new Error('detail 需要 params.kind 和 params.id。')
-      args = [params.kind, params.id]
-    } else {
-      const allowed = commands[action].options ?? []
-      for (const [k, v] of Object.entries(params)) {
-        const opt = k === 'pageSize' ? 'page-size' : k
-        if (!['catalog', 'recent', 'errors'].includes(action) || !allowed.includes(opt) || !(typeof v === 'string' || Number.isSafeInteger(v))) throw new Error(`无效的查询参数：${k}`)
-        opts[opt] = String(v)
+    if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !['action', 'batchKey', 'item', 'params'].includes(k))) throw new Error('工具请求格式无效。')
+    const { action, batchKey, item, params = {} } = input
+    if (!params || typeof params !== 'object' || Array.isArray(params)) throw new Error('params 须为 JSON 对象。')
+    if (!toolActions.has(action)) throw new Error('请选择有效的绘图操作。')
+    try {
+      const scoped = process.env.HUIYU_CLI_SCOPE
+      if (scoped && (!SCOPED_ACTIONS.has(action) || (action === 'errors' && batchKey === undefined) || (batchKey !== undefined && !muse.requestKey(batchKey).startsWith(`${muse.agentName(scoped)}_`)))) {
+        throw muse.problem('DRAWING_SCOPE_DENIED', '群聊只可操作本群当前发起人名下的共享批次；全机状态、作品册、音视频和原图归档仅在机主私聊可用。')
       }
+      if (batchKey !== undefined && !BATCH_KEY_ACTIONS.has(action)) throw new Error('该操作不接受 batchKey。')
+      if (item !== undefined && (!['save', 'cancel'].includes(action) || !Number.isSafeInteger(item) || item < 1)) throw new Error('item 仅用于取图或取消，序号从 1 开始。')
+      if (params.dryRun !== undefined && typeof params.dryRun !== 'boolean') throw new Error('dryRun 须为布尔值。')
+      if (action === 'draw_preview' || params.dryRun === true) {
+        if (!['draw', 'draw_preview'].includes(action) || batchKey !== undefined) throw new Error('单图预览请用 draw_preview，省略 batchKey。')
+        return await (await load('drawing.mjs')).previewDrawing(params)
+      }
+      const special = {
+        draw: () => muse.submit(params, muse.requestKey(batchKey), false),
+        batch: () => muse.submit(params, muse.requestKey(batchKey), true),
+        upscale: async () => (await load('drawing.mjs')).submitUpscale(params, muse.requestKey(batchKey)),
+        interrogate_status: async () => (await load('drawing.mjs')).interrogateStatus(),
+        interrogate: async () => (await load('drawing.mjs')).interrogateJson(batchKey !== undefined ? { ...params, requestKey: muse.requestKey(batchKey) } : params),
+        health: async () => (await load('media.mjs')).runHealth(),
+        voice_status: async () => (await load('media.mjs')).voiceStatus(),
+        voice_say: async () => {
+          const { receipt, audio, key } = await (await load('media.mjs')).voiceSynthesize(params, batchKey)
+          const ext = params.format === 'wav' || receipt.mimeType === 'audio/wav' ? 'wav' : 'mp3'
+          const path = await muse.writeAtomic(join(process.env.HUIYU_CLI_OUTPUT_DIR || process.cwd(), `huiyu-voice-${key}.${ext}`), audio, 'voice')
+          const { data: _d, ...meta } = receipt
+          return { ...meta, path, verified: true }
+        },
+        video_status: async () => {
+          if (params.modelId !== undefined && typeof params.modelId !== 'string') throw new Error('video_status 只接受字符串 modelId。')
+          return (await load('media.mjs')).videoStatus({ model: params.modelId })
+        },
+        video_preview: () => muse.api('POST', '/api/muse/video/prompt/preview', params),
+        video_create: () => muse.api('POST', '/api/muse/video/jobs', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
+        video_batch: () => muse.api('POST', '/api/muse/video/batches', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
+        gallery_list: async () => {
+          const map = { page: 'page', pageSize: 'page-size', kind: 'kind', character: 'character', search: 'search', favorite: 'favorite', tag: 'tag', engine: 'engine', model: 'model', reviewState: 'review-state' }
+          const q = {}
+          for (const [k, v] of Object.entries(params)) {
+            if (!map[k] || !(typeof v === 'string' || typeof v === 'boolean' || Number.isSafeInteger(v))) throw new Error(`无效的作品册查询参数：${k}`)
+            q[map[k]] = String(v)
+          }
+          q['page-size'] ??= '10'
+          return (await load('media.mjs')).galleryList(q)
+        },
+        gallery_show: async () => {
+          const isNum = Number.isSafeInteger(params.id)
+          if ((!isNum && typeof params.id !== 'string') || (params.idType !== undefined && typeof params.idType !== 'string')) throw new Error('gallery_show 需要字符串或整数 params.id。')
+          return (await load('media.mjs')).galleryShow(String(params.id), { idType: params.idType ?? (isNum ? 'number' : undefined) })
+        },
+        models: async () => {
+          if (Object.entries(params).some(([k, v]) => !['modelId', 'character'].includes(k) || typeof v !== 'string')) throw new Error('models 只接受可选的 modelId 和 character 文本。')
+          return (await load('diagnostics.mjs')).models(params)
+        },
+      }
+      if (Object.hasOwn(special, action)) return await special[action]()
+      if (['video_job', 'video_cancel', 'video_concat', 'video_retry'].includes(action)) {
+        const id = batchKey ?? params.id
+        if (typeof id !== 'string') throw new Error(`${action} 需要 batchKey 或 params.id。`)
+        const m = await load('media.mjs')
+        if (action === 'video_retry') return await m.videoRetry(id, { shots: params.shots ?? params.indices, key: params.requestKey })
+        if (action === 'video_concat') return await m.videoConcat(id, { byRequest: Boolean(params.byRequest) })
+        return await m[action === 'video_job' ? 'videoJob' : 'videoCancel'](id, { byRequest: Boolean(params.byRequest), batch: Boolean(params.batch) })
+      }
+      let args = []; const opts = {}
+      if (action === 'detail') {
+        if (Object.keys(params).some(k => !['kind', 'id'].includes(k)) || typeof params.id !== 'string' || typeof params.kind !== 'string') throw new Error('detail 需要 params.kind 和 params.id。')
+        args = [params.kind, params.id]
+      } else {
+        const allowed = commands[action].options ?? []
+        for (const [k, v] of Object.entries(params)) {
+          const opt = k === 'pageSize' ? 'page-size' : k
+          if (!['catalog', 'recent', 'errors'].includes(action) || !allowed.includes(opt) || !(typeof v === 'string' || Number.isSafeInteger(v))) throw new Error(`无效的查询参数：${k}`)
+          opts[opt] = String(v)
+        }
+      }
+      if (['job', 'cancel', 'save'].includes(action) || batchKey !== undefined) args = [muse.requestKey(batchKey)]
+      if (action === 'catalog') opts['page-size'] ??= '5'
+      if (action === 'recent' || (action === 'errors' && batchKey === undefined)) opts.limit ??= '10'
+      if (item !== undefined) opts.item = String(item)
+      if (action === 'save') args.push(join(process.env.HUIYU_CLI_OUTPUT_DIR || process.cwd(), `huiyu-${args[0]}-${item ?? 1}.png`))
+      return await run(action, opts, args, {})
+    } catch (e) { throw Object.assign(e, { command: action }) }
+  } finally {
+    if (trustedMeta) {
+      if (prevAgent === undefined) delete process.env.HUIYU_CLI_AGENT; else process.env.HUIYU_CLI_AGENT = prevAgent
+      if (prevScope === undefined) delete process.env.HUIYU_CLI_SCOPE; else process.env.HUIYU_CLI_SCOPE = prevScope
     }
-    if (['job', 'cancel', 'save'].includes(action) || batchKey !== undefined) args = [muse.requestKey(batchKey)]
-    if (action === 'catalog') opts['page-size'] ??= '5'
-    if (action === 'recent' || (action === 'errors' && batchKey === undefined)) opts.limit ??= '10'
-    if (item !== undefined) opts.item = String(item)
-    if (action === 'save') args.push(join(process.env.HUIYU_CLI_OUTPUT_DIR || process.cwd(), `huiyu-${args[0]}-${item ?? 1}.png`))
-    return await run(action, opts, args, {})
-  } catch (e) { throw Object.assign(e, { command: action }) }
+  }
 }
 
 async function execute(argv, session, json, compact) {
@@ -258,12 +274,23 @@ async function execute(argv, session, json, compact) {
   const max = spec.args ?? 0, label = sub ? `${name} ${sub}` : name
   if (positionals.length < (spec.minArgs ?? max) || positionals.length > max) throw new Error(`用法：${label} ${spec.usage ?? ''}`)
   delete values.json; delete values.compact; delete values.help
+  if (name === 'mcp') {
+    const [{ runMcpServer }, { chatReceipt, failure }] = await Promise.all([load('mcp.mjs'), load('diagnostics.mjs')])
+    return runMcpServer(async payload => chatReceipt(await invokePayload(payload)), failure)
+  }
   if (name === 'invoke' && values.stream) {
-    const [{ createInterface }, { chatReceipt, compactReceipt, failure }] = await Promise.all([import('node:readline/promises'), load('diagnostics.mjs')])
-    for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
-      if (!line.trim()) continue
-      try { const raw = await invokePayload(JSON.parse(line)); process.stdout.write(JSON.stringify(chatReceipt(compact ? compactReceipt(raw) : raw)) + '\n') }
-      catch (e) { process.stdout.write(JSON.stringify(failure(e, e.command ?? 'invoke')) + '\n') }
+    const [{ createInterface }, { chatReceipt, compactReceipt, failure }, { normalizeToolCall }] = await Promise.all([import('node:readline/promises'), load('diagnostics.mjs'), load('mcp.mjs')])
+    const trustMeta = process.env.HUIYU_CLI_TRUST_HOST_META === '1'
+    for await (const rawLine of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
+      const line = rawLine.replace(/^\uFEFF/, '').trim()
+      if (!line) continue
+      try {
+        const parsed = JSON.parse(line)
+        const envelope = trustMeta && parsed && typeof parsed === 'object' && parsed.__hostEnvelope === true
+        const payload = envelope ? normalizeToolCall(parsed.tool ?? 'huiyu_drawing', parsed.args) : parsed
+        const raw = await invokePayload(payload, envelope ? parsed.meta : undefined)
+        process.stdout.write(JSON.stringify(chatReceipt(compact ? compactReceipt(raw) : raw)) + '\n')
+      } catch (e) { process.stdout.write(JSON.stringify(failure(e, e.command ?? 'invoke')) + '\n') }
     }
     return
   }

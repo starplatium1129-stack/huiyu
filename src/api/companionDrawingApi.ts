@@ -72,8 +72,9 @@ export function companionDrawingBatch(id: string, method: 'GET' | 'POST' | 'DELE
   return request<CompanionBatch>('/' + encodeURIComponent(id), method, value => value === null || validBatch(value, id), signal, input)
 }
 
-export function callSharedDrawingTool(args: Record<string, unknown>, signal: AbortSignal) {
-  return request<Record<string, unknown>>('/agent', 'POST', object, signal, args, 65_000)
+export function callSharedDrawingTool(args: Record<string, unknown>, signal: AbortSignal, tool = 'huiyu_drawing') {
+  const payload = tool === 'huiyu_drawing' ? args : { tool, args }
+  return request<Record<string, unknown>>('/agent', 'POST', object, signal, payload, 65_000)
 }
 
 function validBatch(value: unknown, id: string): boolean {

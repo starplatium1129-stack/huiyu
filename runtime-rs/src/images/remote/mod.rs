@@ -245,11 +245,24 @@ pub(crate) mod agent_cli {
         borrow::Cow,
         path::{Path, PathBuf},
         process::Stdio,
+        sync::LazyLock,
         time::Duration,
     };
-    use tokio::{io::AsyncWriteExt, process::Command, sync::Semaphore};
+    use tokio::{
+        io::{AsyncBufReadExt, AsyncWriteExt, BufReader, Lines},
+        process::{Child, ChildStdin, ChildStdout, Command},
+        sync::Mutex,
+    };
 
-    static WORKERS: Semaphore = Semaphore::const_new(4);
+    struct PersistentWorker {
+        _child: Child,
+        stdin: ChildStdin,
+        stdout: Lines<BufReader<ChildStdout>>,
+        port: u16,
+        token: String,
+    }
+
+    static WORKER: LazyLock<Mutex<Option<PersistentWorker>>> = LazyLock::new(|| Mutex::new(None));
 
     /// Node's main-module resolution on Windows fails with EISDIR on `\\?\` verbatim paths
     /// produced by `Path::canonicalize()`. Strip the verbatim prefix before invoking Node.
@@ -266,34 +279,7 @@ pub(crate) mod agent_cli {
         Cow::Borrowed(path)
     }
 
-    /// The desktop, QQ and external agents use the same CLI command dispatcher.
-    /// Only the host chooses the executable, local listener, credentials and export directory.
-    pub(crate) async fn invoke(
-        app: &AppState,
-        input: &Value,
-        agent: &str,
-        scoped: bool,
-    ) -> Result<Value> {
-        app.host.check_running()?;
-        let images = app.images.as_ref().ok_or_else(super::super::closed)?;
-        let (port, token) = images
-            .agent_cli_endpoint
-            .get()
-            .filter(|_| super::listening())
-            .ok_or_else(|| {
-                ApiError::new(
-                    503,
-                    "DRAWING_LISTENER_OFFLINE",
-                    "请开启「允许其他绘遇连接本机绘图」，保存后重启桌面端",
-                )
-            })?;
-        let _slot = WORKERS
-            .try_acquire()
-            .map_err(|_| ApiError::new(429, "DRAWING_CLI_BUSY", "共享绘图工具正忙，请稍后再查"))?;
-        let payload = serde_json::to_vec(input)?;
-        if payload.len() > 256 * 1024 {
-            return Err(ApiError::invalid("绘图工具请求过大"));
-        }
+    fn spawn_worker(app: &AppState, port: u16, token: &str) -> std::io::Result<PersistentWorker> {
         let node_raw = if app.config.is_packaged() {
             app.config.app_root.join("qq-sdk/node.exe")
         } else {
@@ -311,20 +297,75 @@ pub(crate) mod agent_cli {
         command
             .current_dir(node_path(&app.config.app_root).as_ref())
             .arg(node_path(&script_raw).as_ref())
-            .args(["--json", "invoke"])
+            .args(["--json", "invoke", "--stream"])
             .env("HUIYU_CLI_PORT", port.to_string())
             .env("HUIYU_CLI_TOKEN", token)
-            .env("HUIYU_CLI_AGENT", agent)
+            .env("HUIYU_CLI_TRUST_HOST_META", "1")
             .env("HUIYU_CLI_OUTPUT_DIR", node_path(&output_dir_raw).as_ref())
+            .env(
+                "NODE_COMPILE_CACHE",
+                std::env::temp_dir().join("huiyu-cli-v8-cache"),
+            )
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
+            .stderr(Stdio::null())
             .kill_on_drop(true);
-        if scoped {
-            command.env("HUIYU_CLI_SCOPE", agent);
-        }
         #[cfg(windows)]
         command.creation_flags(0x08000000);
+        let mut child = command.spawn()?;
+        let stdin = child
+            .stdin
+            .take()
+            .ok_or_else(|| std::io::Error::other("missing stdin"))?;
+        let stdout = child
+            .stdout
+            .take()
+            .ok_or_else(|| std::io::Error::other("missing stdout"))?;
+        Ok(PersistentWorker {
+            _child: child,
+            stdin,
+            stdout: BufReader::new(stdout).lines(),
+            port,
+            token: token.to_string(),
+        })
+    }
+
+    /// The desktop, QQ and external agents use the same persistent CLI dispatcher.
+    /// Host metadata (agent/scope) is injected outside model arguments so callers cannot spoof it.
+    pub(crate) async fn invoke_tool(
+        app: &AppState,
+        tool: &str,
+        input: &Value,
+        agent: &str,
+        scoped: bool,
+    ) -> Result<Value> {
+        app.host.check_running()?;
+        let images = app.images.as_ref().ok_or_else(super::super::closed)?;
+        let (port, token) = images
+            .agent_cli_endpoint
+            .get()
+            .filter(|_| super::listening())
+            .ok_or_else(|| {
+                ApiError::new(
+                    503,
+                    "DRAWING_LISTENER_OFFLINE",
+                    "请开启「允许其他绘遇连接本机绘图」，保存后重启桌面端",
+                )
+            })?;
+        let envelope = json!({
+            "__hostEnvelope": true,
+            "tool": tool,
+            "args": input,
+            "meta": {
+                "agent": agent,
+                "scope": if scoped { Some(agent) } else { None },
+            }
+        });
+        let mut line = serde_json::to_vec(&envelope)?;
+        if line.len() > 256 * 1024 {
+            return Err(ApiError::invalid("绘图工具请求过大"));
+        }
+        line.push(b'\n');
 
         let unavailable = || {
             ApiError::new(
@@ -334,41 +375,77 @@ pub(crate) mod agent_cli {
             )
         };
         let work = async {
-            let mut child = command.spawn().map_err(|error| {
-                eprintln!("agent_cli spawn failed ({}): {error}", node_raw.display());
-                unavailable()
-            })?;
-            let mut stdin = child.stdin.take().ok_or_else(unavailable)?;
-            stdin.write_all(&payload).await.map_err(|error| {
-                eprintln!("agent_cli stdin write failed: {error}");
-                unavailable()
-            })?;
-            drop(stdin);
-            let output = child.wait_with_output().await.map_err(|error| {
-                eprintln!("agent_cli wait failed: {error}");
-                unavailable()
-            })?;
-            let data = if output.status.success() {
-                &output.stdout
-            } else {
-                &output.stderr
+            let mut guard = WORKER.lock().await;
+            let needs_spawn = match guard.as_ref() {
+                Some(w) => w.port != *port || w.token != *token,
+                None => true,
             };
-            serde_json::from_slice::<Value>(data).map_err(|error| {
-                let preview = String::from_utf8_lossy(data);
+            if needs_spawn {
+                *guard = None;
+                *guard = Some(spawn_worker(app, *port, token).map_err(|error| {
+                    eprintln!("agent_cli persistent spawn failed: {error}");
+                    unavailable()
+                })?);
+            }
+            // Write request; if the persistent worker died while idle, respawn once safely before sending.
+            let write_ok = if let Some(w) = guard.as_mut() {
+                w.stdin.write_all(&line).await.is_ok() && w.stdin.flush().await.is_ok()
+            } else {
+                false
+            };
+            if !write_ok {
+                *guard = None;
+                let mut fresh = spawn_worker(app, *port, token).map_err(|error| {
+                    eprintln!("agent_cli respawn failed: {error}");
+                    unavailable()
+                })?;
+                fresh.stdin.write_all(&line).await.map_err(|error| {
+                    eprintln!("agent_cli stdin write failed: {error}");
+                    unavailable()
+                })?;
+                fresh.stdin.flush().await.map_err(|error| {
+                    eprintln!("agent_cli stdin flush failed: {error}");
+                    unavailable()
+                })?;
+                *guard = Some(fresh);
+            }
+            let reply = match guard.as_mut().unwrap().stdout.next_line().await {
+                Ok(Some(text)) => text,
+                Ok(None) => {
+                    *guard = None;
+                    eprintln!("agent_cli worker closed stdout unexpectedly");
+                    return Err(unavailable());
+                }
+                Err(error) => {
+                    *guard = None;
+                    eprintln!("agent_cli stdout read failed: {error}");
+                    return Err(unavailable());
+                }
+            };
+            serde_json::from_str::<Value>(&reply).map_err(|error| {
                 eprintln!(
-                    "agent_cli invalid JSON (status={:?}, err={error}): {}",
-                    output.status.code(),
-                    preview.chars().take(400).collect::<String>()
+                    "agent_cli invalid JSON (err={error}): {}",
+                    reply.chars().take(400).collect::<String>()
                 );
                 unavailable()
             })
         };
         tokio::select! {
-            _ = app.shutdown.cancelled() => Err(unavailable()),
-            result = tokio::time::timeout(Duration::from_secs(60), work) => result.unwrap_or_else(|_| Ok(json!({
-                "ok":false, "code":"DRAWING_CLI_TIMEOUT", "requestKey":input["batchKey"],
-                "message":"等待绘图工具超时，请用原编号查回执后再决定是否重试。"
-            }))),
+            _ = app.shutdown.cancelled() => {
+                *WORKER.lock().await = None;
+                Err(unavailable())
+            }
+            result = tokio::time::timeout(Duration::from_secs(60), work) => match result {
+                Ok(outcome) => outcome,
+                Err(_) => {
+                    // Drop wedged worker so next call starts cleanly.
+                    *WORKER.lock().await = None;
+                    Ok(json!({
+                        "ok":false, "code":"DRAWING_CLI_TIMEOUT", "requestKey":input["batchKey"],
+                        "message":"等待绘图工具超时，请用原编号查回执后再决定是否重试。"
+                    }))
+                }
+            },
         }
     }
 }

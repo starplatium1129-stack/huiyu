@@ -7,11 +7,12 @@ description: 为 Muse 和其他智能体操作同一台绘遇桌面主机。支�
 
 Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe`。将该目录加入当前终端的 PATH 后，可以直接使用下列命令。源码入口是 `node tools/cli-anything-huiyu/cli.mjs`，需要从任意目录调用时也可以在仓库根目录运行 `npm install --global ./tools/cli-anything-huiyu`。
 
-在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.9.0.tgz`。安装后运行 `cli-anything-huiyu --json help` 或 `cli-anything-huiyu --version`，即可读取本机可用命令、版本号和本说明文件的位置。
+在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.10.0.tgz`。安装后运行 `cli-anything-huiyu --json help` 或 `cli-anything-huiyu --version`，即可读取本机可用命令、版本号和本说明文件的位置。
 
-## 接到聊天模型（`invoke`）
+## 原生 MCP Server（`mcp`）与聊天工具（`invoke`）
 
-项目聊天、桌宠和 QQ 使用支持工具调用的模型时，绘遇会注册 `huiyu_drawing`。外部 Muse 或其他模型客户端可以从 `cli-anything-huiyu --json help invoke` 返回的 `commands.invoke.tool` 注册相同的函数。调用时把模型的参数对象编码成 UTF-8 JSON，送入 `cli-anything-huiyu --json invoke` 的标准输入，读取本次进程的成功或错误回执；高频批量调用可加 `--stream` 启动逐行 NDJSON 常驻模式，复用同一进程与 HTTP Keep-Alive 连接。
+- **标准 stdio MCP Server**：运行 `cli-anything-huiyu mcp` 即可启动零依赖 JSON-RPC 2.0 stdio MCP 服务（同时兼容 NDJSON 与 `Content-Length` 帧头），暴露 `huiyu_query`、`huiyu_draw`、`huiyu_vision`、`huiyu_media` 四个带精确字段级 JSON Schema 的工具，可供 Antigravity、Claude Desktop、Cursor、OpenClaw 等 MCP 客户端即插即用。
+- **内置聊天与传统 `invoke`**：绘遇内置桌面聊天、桌宠与 QQ 通道直接使用上述四个强类型工具（常驻进程复用 Keep-Alive 连接，同时兼容旧 `huiyu_drawing`）。外部客户端仍可从 `cli-anything-huiyu --json help invoke` 获取兼容定义，并通过 `cli-anything-huiyu --json invoke`（或 `--stream` 逐行 NDJSON 常驻批处理）调用。
 
 ```powershell
 '{"action":"status"}' | cli-anything-huiyu --json invoke

@@ -1,14 +1,30 @@
 use serde_json::{Value, json};
 use std::sync::LazyLock;
 
+pub(in crate::chat) const SHARED_CLI_TOOLS: [&str; 5] = [
+    "huiyu_query",
+    "huiyu_draw",
+    "huiyu_vision",
+    "huiyu_media",
+    "huiyu_drawing",
+];
+
 static TOOLS: LazyLock<Vec<Value>> = LazyLock::new(|| {
     let mut tools: Vec<Value> = serde_json::from_str(include_str!("../tools.json")).unwrap();
-    tools.push(
-        serde_json::from_str(include_str!(
-            "../../../../tools/cli-anything-huiyu/tool.json"
-        ))
-        .unwrap(),
-    );
+    let mcp_tools: Vec<Value> = serde_json::from_str(include_str!(
+        "../../../../tools/cli-anything-huiyu/mcp-tools.json"
+    ))
+    .unwrap();
+    for entry in mcp_tools {
+        tools.push(json!({
+            "type": "function",
+            "function": {
+                "name": entry["name"],
+                "description": entry["description"],
+                "parameters": entry["inputSchema"],
+            }
+        }));
+    }
     tools
 });
 
@@ -91,6 +107,7 @@ static CHANNEL_VOICE_TOOL: LazyLock<Value> = LazyLock::new(|| {
 
 pub(in crate::chat) fn known_tool(name: &str) -> bool {
     name == "send_voice_message"
+        || SHARED_CLI_TOOLS.contains(&name)
         || CHANNEL_DRAWING_TOOLS
             .iter()
             .any(|tool| tool["function"]["name"] == name)
@@ -121,7 +138,14 @@ pub(in crate::chat) fn channel_tools(drawing: bool, voice: bool) -> Vec<Value> {
                 .filter(|tool| {
                     matches!(
                         tool["function"]["name"].as_str(),
-                        Some("search_drawing_catalog" | "generate_drawing_batch" | "huiyu_drawing")
+                        Some(
+                            "search_drawing_catalog"
+                                | "generate_drawing_batch"
+                                | "huiyu_query"
+                                | "huiyu_draw"
+                                | "huiyu_vision"
+                                | "huiyu_media"
+                        )
                     )
                 })
                 .cloned()

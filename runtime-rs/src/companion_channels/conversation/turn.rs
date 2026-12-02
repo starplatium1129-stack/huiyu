@@ -128,8 +128,12 @@ impl Conversation {
                         can_auto_voice: false,
                     });
                 }
+                let is_shared_cli_tool = matches!(
+                    tool.name.as_str(),
+                    "huiyu_drawing" | "huiyu_query" | "huiyu_draw" | "huiyu_vision" | "huiyu_media"
+                );
                 let result = match tool.name.as_str() {
-                    "huiyu_drawing" => {
+                    name if is_shared_cli_tool => {
                         let agent = if let Some(group) = &self.qq_group {
                             let member = ctx.group_member.ok_or_else(|| ApiError::invalid("共享绘图缺少群成员身份"))?;
                             qq::group_drawing_agent(group, member)
@@ -140,7 +144,7 @@ impl Conversation {
                         };
                         tokio::select! {
                             _ = ctx.cancel.cancelled() => return Ok(RespondOutcome::Silent),
-                            result = crate::images::remote::agent_cli::invoke(ctx.app, &arguments, &agent, self.qq_group.is_some()) => result,
+                            result = crate::images::remote::agent_cli::invoke_tool(ctx.app, name, &arguments, &agent, self.qq_group.is_some()) => result,
                         }
                     }
                     "generate_drawing_batch" => {
@@ -190,7 +194,7 @@ impl Conversation {
                     eprintln!("手机聊天工具 {} 未完成：{}", tool.name, error.code);
                     let message = if error.status.is_client_error()
                         || error.code == "SCENE_RECIPES_UNAVAILABLE"
-                        || tool.name == "huiyu_drawing"
+                        || is_shared_cli_tool
                     {
                         error.message.as_str()
                     } else {

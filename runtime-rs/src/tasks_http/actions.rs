@@ -18,20 +18,24 @@ pub(super) async fn companion_draw(
     use crate::images::remote::muse::companion;
     let result = match (method.as_str(), path) {
         ("POST", [_, endpoint]) if endpoint == "agent" => {
+            let raw: Value = serde_json::from_slice(body)?;
+            let (tool_name, tool_args) = match (raw.get("tool").and_then(Value::as_str), raw.get("args")) {
+                (Some(name), Some(args)) => (name, args),
+                _ => ("huiyu_drawing", &raw),
+            };
             state
                 .desktop_tools
                 .as_ref()
                 .ok_or_else(|| ApiError::new(403, "TOOL_PERMISSION_DENIED", "本机工具未启用"))?
-                .check_drawing_permission("huiyu_drawing")
+                .check_drawing_permission(tool_name)
                 .await?;
-            let input: Value = serde_json::from_slice(body)?;
-            match crate::images::remote::agent_cli::invoke(state, &input, "desktop", false).await {
+            match crate::images::remote::agent_cli::invoke_tool(state, tool_name, tool_args, "desktop", false).await {
                 Ok(receipt) => receipt,
                 Err(error) => json!({
                     "ok": false,
                     "code": error.code,
                     "message": error.message,
-                    "requestKey": input["batchKey"]
+                    "requestKey": tool_args["batchKey"]
                 }),
             }
         }

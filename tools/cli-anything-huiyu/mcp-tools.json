@@ -1,0 +1,167 @@
+[
+  {
+    "name": "huiyu_query",
+    "description": "查询绘遇出图机状态、健康度、模型与 LoRA、素材目录/详情、队列、近期任务、错误排错、生成共享编号(key)以及只读作品册(gallery_list/gallery_show)。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["status", "health", "key", "models", "catalog", "detail", "queue", "recent", "job", "errors", "gallery_list", "gallery_show"]
+        },
+        "batchKey": { "type": "string", "description": "job/errors 使用的共享批次编号；errors 省略时查近期失败。" },
+        "kind": { "type": "string", "description": "catalog(media|scene|blueprint|character|outfit)、detail(character|outfit|scene|blueprint) 或 gallery_list(all|image|video|audio)。" },
+        "id": { "type": ["string", "integer"], "description": "detail 或 gallery_show 的完整 ID。" },
+        "idType": { "type": "string", "enum": ["string", "number"], "description": "gallery_show 可选 ID 类型。" },
+        "search": { "type": "string", "description": "catalog/gallery_list 搜索关键词。" },
+        "character": { "type": "string", "description": "角色 ID（如 nene/natsume）。" },
+        "category": { "type": "string" },
+        "rating": { "type": "string", "description": "分级筛选（如 SFW/R18）。" },
+        "modelId": { "type": "string", "description": "models 筛选模型 ID。" },
+        "model": { "type": "string", "description": "gallery_list 模型筛选。" },
+        "engine": { "type": "string", "description": "gallery_list 引擎筛选。" },
+        "tag": { "type": "string", "description": "gallery_list 标签筛选。" },
+        "favorite": { "type": "boolean", "description": "gallery_list 仅看收藏。" },
+        "reviewState": { "type": "string", "enum": ["candidate", "preferred", "rejected"] },
+        "agent": { "type": "string", "description": "recent/errors 按助手前缀筛选。" },
+        "status": { "type": "string", "description": "recent 状态筛选。" },
+        "since": { "type": "string" },
+        "before": { "type": "string", "description": "翻页游标 nextBefore。" },
+        "page": { "type": "integer", "minimum": 1 },
+        "pageSize": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+      },
+      "required": ["action"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "huiyu_draw",
+    "description": "提交单图/多角色同框/换装/图生图/蒙版/MOSS布局绘图(draw)、配方预览(draw_preview)、批量出图(batch)、取消(cancel)或归档保存(save)。提交前先用 huiyu_query(action=key) 取号并传入 batchKey，重试沿用原编号。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["draw", "draw_preview", "batch", "cancel", "save"] },
+        "batchKey": { "type": "string", "description": "draw/batch/cancel/save 的共享编号；draw_preview 省略。" },
+        "item": { "type": "integer", "minimum": 1, "description": "cancel/save 单张 1-based 序号。" },
+        "dryRun": { "type": "boolean" },
+        "id": { "type": "string", "description": "目录场景/蓝图/服装 ID。" },
+        "kind": { "type": "string", "enum": ["scene", "blueprint", "outfit", "prompt", "manga"] },
+        "outfitId": { "type": "string", "description": "同角色换装服装 ID。" },
+        "prompt": { "type": "string", "description": "正向提示词；多角色同框时只写共同环境/光影/镜头，勿重复写每个人。" },
+        "negative": { "type": "string" },
+        "modelId": { "type": "string" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "variants": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "upscale": { "type": "string", "enum": ["off", "ultrasharp", "remacri"] },
+        "cast": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "1-5 人同框成员，每项为对象 {characterId?,name?,appearance?,gender?,outfitId?,outfitPrompt?,outfitExplicit?,action?,bbox?} 或简写 角色ID[:服装ID|=自定义服装|none][:动作]。"
+        },
+        "interaction": { "type": ["string", "array"], "description": "角色间互动关系（对视、牵手、共用物品等，<=1000字）。" },
+        "formation": { "type": "string", "enum": ["row", "close", "staggered"] },
+        "ids": { "type": "array", "items": { "type": "string" }, "description": "batch 目录 ID 列表。" },
+        "items": { "type": "array", "description": "batch 逐项参数数组。" },
+        "initImage": { "type": "string", "description": "已上传底图文件名。" },
+        "denoisingStrength": { "type": "number", "minimum": 0.1, "maximum": 1 },
+        "maskImage": { "type": "string" },
+        "maskPrompt": { "type": "string" },
+        "maskThreshold": { "type": "number", "minimum": 0.05, "maximum": 0.95 },
+        "growMaskBy": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "referenceImages": { "type": "array", "items": { "type": "string" } },
+        "styleLoraId": { "type": "string" },
+        "styleLoraStrength": { "type": "number", "minimum": -2, "maximum": 2 },
+        "styleLoras": { "type": "array", "maxItems": 2 },
+        "teaCache": { "type": "boolean" },
+        "teaCacheThresh": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mossSampler": { "type": "string", "enum": ["euler", "er-sde"] },
+        "mossAcceleration": { "type": "string", "enum": ["off", "spectrum", "spectrum-adaptive"] },
+        "mossSpectrumFlexWindow": { "type": "number", "minimum": 0, "maximum": 2 },
+        "layout": { "type": "object" },
+        "regions": { "type": "array" },
+        "sketchControl": { "type": "object" },
+        "referenceCaption": { "type": "string" },
+        "referenceTags": { "type": "array", "items": { "type": "string" } },
+        "referenceIdentityTerms": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["action"],
+      "additionalProperties": true
+    }
+  },
+  {
+    "name": "huiyu_vision",
+    "description": "独立图像放大(upscale，Remacri纯像素/UltraSharp重绘)与远程图像反推(interrogate_status/interrogate，支持 PixAI 标签、视觉描述与 MOSS 构图布局)。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["upscale", "interrogate_status", "interrogate"] },
+        "batchKey": { "type": "string", "description": "upscale/interrogate 共享请求编号。" },
+        "initImage": { "type": "string", "description": "upscale 已上传文件名。" },
+        "imageBase64": { "type": "string", "description": "原图 Base64（<=8 MiB）。" },
+        "mimeType": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp"] },
+        "upscaler": { "type": "string", "enum": ["remacri", "ultrasharp"] },
+        "scale": { "type": "number", "minimum": 1.1, "maximum": 3.0 },
+        "modelId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "negative": { "type": "string" },
+        "hiresDenoise": { "type": "number", "minimum": 0.05, "maximum": 1.0 },
+        "hiresSteps": { "type": "integer", "minimum": 1 },
+        "hiresCfg": { "type": "number", "minimum": 0.1, "maximum": 30 },
+        "seed": { "type": "integer", "minimum": 0 },
+        "mode": { "type": "string", "enum": ["tag", "caption"] },
+        "threshold": { "type": "number", "minimum": 0.05, "maximum": 0.95 },
+        "assist": { "type": "boolean" },
+        "subjectMode": { "type": "string", "enum": ["free", "bound"] },
+        "layout": { "type": "boolean" },
+        "noCache": { "type": "boolean" }
+      },
+      "required": ["action"],
+      "additionalProperties": true
+    }
+  },
+  {
+    "name": "huiyu_media",
+    "description": "远程日语语音合成(voice_status/voice_say，自动保存音频并返回 path)以及短视频生成、预览、分镜批次、拼接、重试与取消(video_*)。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["voice_status", "voice_say", "video_status", "video_preview", "video_create", "video_job", "video_cancel", "video_batch", "video_concat", "video_retry"]
+        },
+        "batchKey": { "type": "string", "description": "请求编号或视频任务/批次 ID。" },
+        "id": { "type": "string", "description": "video_job/cancel/concat/retry 目标 ID。" },
+        "batch": { "type": "boolean", "description": "目标是否为分镜批次。" },
+        "byRequest": { "type": "boolean", "description": "按 requestKey 查询。" },
+        "text": { "type": "string", "description": "voice_say 日语台词（1-500字）。" },
+        "voice": { "type": "string", "enum": ["nene", "natsume"] },
+        "emotion": { "type": "string", "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad"] },
+        "referenceEmotion": { "type": "string", "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad"] },
+        "consistency": { "type": "string", "enum": ["locked", "adaptive"] },
+        "speed": { "type": "number", "minimum": 0.25, "maximum": 4.0 },
+        "format": { "type": "string", "enum": ["mp3", "wav"] },
+        "modelId": { "type": "string", "description": "视频模型 ID（如 minimax-h3、wan2.2-i2v-a14b-gguf）。" },
+        "prompt": { "type": "string" },
+        "negative": { "type": "string" },
+        "duration": { "type": "number" },
+        "steps": { "type": "integer", "minimum": 1 },
+        "h3Decoder": { "type": "string", "enum": ["dwd", "lightvae", "original"] },
+        "videoAttention": { "type": "string", "enum": ["auto", "sdpa", "sage", "flash2", "h3-sol", "h3-sla", "h3-fused"] },
+        "wanResolution": { "type": "integer", "enum": [480, 720] },
+        "aspectRatio": { "type": "string" },
+        "camera": { "type": "string" },
+        "motion": { "type": "string" },
+        "quality": { "type": "string" },
+        "image": { "type": "string", "description": "已上传首帧素材 ID。" },
+        "lastFrame": { "type": "string" },
+        "references": { "type": "array", "items": { "type": "string" } },
+        "shots": { "type": ["array", "string"], "description": "video_batch 分镜列表，或 video_retry 要重试的 1-based 序号。" }
+      },
+      "required": ["action"],
+      "additionalProperties": true
+    }
+  }
+]

@@ -80,10 +80,12 @@ export async function executeSerializedCompanionChatTool(call: { name: string; a
   return executeCompanionChatTool(call.name, args as Record<string, unknown>, context, completedDrawings)
 }
 
+const SHARED_CLI_TOOLS = new Set(['huiyu_drawing', 'huiyu_query', 'huiyu_draw', 'huiyu_vision', 'huiyu_media'])
+
 export async function executeCompanionChatTool(name: string, args: Record<string, unknown>, context: CompanionToolContext, completedDrawings?: Map<string, CompanionToolResult>): Promise<CompanionToolResult> {
   context.signal.throwIfAborted()
   if (context.character.startsWith('card-')) {
-    if (!['search_web', 'huiyu_drawing', 'search_drawing_catalog', 'generate_drawing_batch', 'generate_character_image', 'generate_image_from_reference'].includes(name)) {
+    if (!SHARED_CLI_TOOLS.has(name) && !['search_web', 'search_drawing_catalog', 'generate_drawing_batch', 'generate_character_image', 'generate_image_from_reference'].includes(name)) {
       return { ok: false, output: '该工具不适用于导入的角色卡。' }
     }
     const card = getCompanionCharacter(context.character)
@@ -104,9 +106,9 @@ export async function executeCompanionChatTool(name: string, args: Record<string
     const catalog = await searchDrawingCatalog(args, context.signal)
     return { ok: true, output: JSON.stringify(catalog) }
   }
-  if (name === 'huiyu_drawing') {
+  if (SHARED_CLI_TOOLS.has(name)) {
     const { callSharedDrawingTool } = await import('@/api/companionDrawingApi')
-    const receipt = await callSharedDrawingTool(args, context.signal)
+    const receipt = await callSharedDrawingTool(args, context.signal, name)
     return { ok: !!receipt && receipt.ok !== false, output: JSON.stringify(receipt) }
   }
   if (name === 'generate_drawing_batch') {
