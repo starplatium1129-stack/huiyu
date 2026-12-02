@@ -1,10 +1,9 @@
 mod activation;
-mod authority;
 mod portable;
 
 pub(crate) use activation::open_task_workspace;
-pub(crate) use authority::{OwnedWriteGuard, now_ms};
-pub use authority::{HostAuthority, Session};
+pub(crate) use huiyu_storage::authority::{OwnedWriteGuard, now_ms};
+pub use huiyu_storage::authority::{HostAuthority, Session};
 
 use crate::{
     AppState,
@@ -64,7 +63,7 @@ async fn perform(
     let origin = input["origin"].as_str().unwrap_or("");
     if !["atelier", "companion", "companion-chat"].contains(&window)
         || input["sourceProfileId"].as_str() != state.config.source_profile_id.as_deref()
-        || !state.host.origin_registered(state, origin)
+        || !state.host.origin_registered(&state.config.gateway_origin, origin)
     {
         return Err(ApiError::new(
             403,

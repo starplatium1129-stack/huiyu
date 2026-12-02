@@ -2,53 +2,38 @@ mod startup;
 pub use startup::run;
 mod admission;
 mod bootstrap;
-mod byte_buffer;
 mod catalog;
 mod character_art;
 mod chat;
 mod companion_channels;
-mod collation;
-mod config;
 mod control;
 mod desktop_tools;
-mod download_transport;
-mod error;
 mod execution;
-mod extract_7z;
-pub(crate) mod file_identity;
-mod file_lock;
-mod file_paths;
 mod generation;
 mod guest_share;
 mod host;
-mod http_body;
-pub(crate) mod http_client;
-mod http_media;
-mod image_decode;
 mod images;
 mod interrogate;
-mod live2d;
 mod maintenance;
-mod media_packs;
-mod native_images;
 mod native_python;
-pub(crate) mod processes;
 mod reference;
 mod remote_content;
-mod resources;
 mod security;
 mod speech_input;
 mod static_files;
-mod storage;
-mod task_contract;
 mod task_runtime;
-mod studio_workflows;
 mod tasks_http;
 mod upstream;
 mod video;
 mod voice;
 mod workspace_http;
-mod workspace_jobs;
+
+use huiyu_core::{
+    byte_buffer, collation, config, download_transport, error, extract_7z, file_identity, file_lock,
+    file_paths, http_body, http_client, http_media, image_decode, native_images, processes,
+};
+use huiyu_resources::{live2d, media_packs, resources};
+use huiyu_storage::{storage, studio_workflows, task_contract, workspace_jobs};
 
 use axum::{
     Json, Router,
@@ -155,7 +140,7 @@ pub(crate) fn router(state: AppState) -> Router {
         router = router.merge(generation::router(service.clone()));
     }
     if let Some(service) = &state.live2d {
-        router = router.merge(live2d::router(service.clone()));
+        router = router.merge(live2d::router(service.clone()).with_state(()));
     }
     if let Some(service) = &state.desktop_tools {
         router = router.merge(desktop_tools::router(service.clone()));
@@ -171,10 +156,14 @@ pub(crate) fn router(state: AppState) -> Router {
         router = router.merge(interrogate::router(service.clone()));
     }
     if let Some(service) = &state.resources {
-        router = router.merge(resources::router(service.clone()));
+        router = router.merge(
+            resources::router(service.clone()).with_state(state.host.clone()),
+        );
     }
     if let Some(service) = &state.media_packs {
-        router = router.merge(media_packs::router(service.clone()));
+        router = router.merge(
+            media_packs::router(service.clone()).with_state(state.host.clone()),
+        );
     }
     if let Some(service) = &state.control {
         router = router.merge(control::router(service.clone()));

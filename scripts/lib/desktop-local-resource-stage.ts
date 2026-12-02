@@ -4,15 +4,26 @@ import * as safe from './delivery-paths.ts';
 import type { FileIdentity, Snapshot } from './delivery-types.ts';
 
 type BytesIdentity = Pick<FileIdentity, 'bytes' | 'sha256'>;
-type PlannedFile = { input: string; identity: BytesIdentity; changed: boolean };
+type Scan = ReturnType<typeof safe.pathScan>;
+type CheckedPath = ReturnType<Scan>;
+type VerifiedFile = { identity: FileIdentity; checked: CheckedPath };
+type PlannedFile = VerifiedFile & { changed: boolean };
 type StageChange = { name: string; prior?: string; installed?: boolean };
 const rel = (root: string, file: string) => safe.relative(path.relative(root, file));
 const same = (a: BytesIdentity, b: BytesIdentity) => a.bytes === b.bytes && a.sha256 === b.sha256;
 
-function fileIdentity(root: string, name: string, scan?: ReturnType<typeof safe.pathScan>): FileIdentity {
-  const info = safe.fileEntry(root, name, scan);
+function verifyFile(root: string, name: string, scan: Scan, checked = scan(name)): VerifiedFile {
+  const info = safe.fileEntry(root, name, scan, checked);
   if (info.status !== 'file') throw Error('Cannot stage resource ' + name + ': ' + info.message);
-  return info;
+  return { identity: info, checked };
+}
+
+function verifyBinding(root: string, scan: Scan, item: VerifiedFile, checked = scan(item.identity.path)) {
+  if (checked.file === item.checked.file && safe.cacheableFile(checked.stat)
+    && safe.sameFile(checked.stat, item.checked.stat)) return;
+  const current = verifyFile(root, item.identity.path, scan, checked);
+  if (!same(current.identity, item.identity)) throw Error('Staged resource changed: ' + item.identity.path);
+  item.checked = checked;
 }
 
 function regular(file: string) {
@@ -26,12 +37,13 @@ function regular(file: string) {
  * products like Vite, Node, SDK modules and generated resource summaries. */
 export class LocalResourceStage {
   private readonly inputs = new Map<string, FileIdentity>();
-  private readonly priorFiles = new Set<string>();
+  private readonly priorFiles = new Map<string, VerifiedFile | undefined>();
   private readonly priorDirs = new Set<string>();
   private readonly files = new Map<string, PlannedFile>();
   private readonly dirs = new Set<string>();
-  private readonly priorScan: ReturnType<typeof safe.pathScan>;
-  private readonly sourceScan: ReturnType<typeof safe.pathScan>;
+  private readonly priorScan: Scan;
+  private readonly sourceScan: Scan;
+  private readonly candidateScan: Scan;
   private readonly changes: StageChange[] = [];
   requiresRecovery = false;
   private readonly removedDirs: string[] = [];
@@ -52,25 +64,31 @@ export class LocalResourceStage {
     this.backup = path.join(scratch, 'rollback');
     fs.mkdirSync(this.candidates);
     fs.mkdirSync(this.backup);
-    this.walk(stage);
+    this.candidateScan = safe.pathScan(this.candidates);
+    this.walk(stage, this.priorDirs, (name, checked) => {
+      const identity = safe.cachedFileEntry(name, checked);
+      this.priorFiles.set(name, identity && { identity, checked });
+    });
   }
 
-  private walk(directory: string, files = this.priorFiles, dirs = this.priorDirs) {
+  private walk(directory: string, dirs: Set<string>, visit: (name: string, checked: CheckedPath) => void, prefix = '') {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      const file = path.join(directory, entry.name);
-      const name = rel(this.stage, file);
+      const name = safe.relative(prefix + entry.name);
       const checked = this.priorScan(name);
       if (entry.isDirectory() && checked.stat.isDirectory()) {
         dirs.add(name);
-        this.walk(file, files, dirs);
-      } else if (entry.isFile() && checked.stat.isFile() && checked.stat.nlink === 1n) files.add(name);
-      else throw Error('Staging refuses non-regular or linked files: ' + file);
+        this.walk(checked.file, dirs, visit, name + '/');
+      } else if (entry.isFile() && checked.stat.isFile() && checked.stat.nlink === 1n) visit(name, checked);
+      else throw Error('Staging refuses non-regular or linked files: ' + checked.file);
     }
   }
 
   directory(destination: string) {
-    let name = rel(this.stage, destination);
-    while (name !== '.') {
+    this.includeDirectory(rel(this.stage, destination));
+  }
+
+  private includeDirectory(name: string) {
+    while (name !== '.' && !this.dirs.has(name)) {
       this.dirs.add(name);
       name = path.posix.dirname(name);
     }
@@ -82,7 +100,9 @@ export class LocalResourceStage {
     if (!checked.stat.isFile() || checked.stat.nlink !== 1n) throw Error('Staging refuses non-regular or linked files: ' + file);
     const expected = this.inputs.get(name);
     if (expected && checked.stat.size !== BigInt(expected.bytes)) throw Error('Source changed during desktop staging: ' + name);
-    return expected ?? fileIdentity(this.root, name, this.sourceScan);
+    const current = verifyFile(this.root, name, this.sourceScan, checked).identity;
+    if (expected && current.sha256 !== expected.sha256) throw Error('Source changed during desktop staging: ' + name);
+    return current;
   }
 
   readSource(file: string) {
@@ -94,8 +114,9 @@ export class LocalResourceStage {
     return data;
   }
 
-  copy(source: string, destination: string) {
+  copy(source: string, destination: string, include?: (sourceBytes: number) => boolean) {
     const identity = this.source(source);
+    if (include && !include(identity.bytes)) return;
     this.plan(destination, identity, candidate => {
       fs.copyFileSync(safe.resolveSafe(this.root, rel(this.root, source)), candidate, fs.constants.COPYFILE_EXCL);
       if (!same(identity, this.source(source))) throw Error('Source changed during desktop staging: ' + source);
@@ -111,37 +132,36 @@ export class LocalResourceStage {
   private plan(destination: string, expected: BytesIdentity, produce: (candidate: string) => void) {
     const name = rel(this.stage, destination);
     if (this.files.has(name)) throw Error('Duplicate bundled resource: ' + name);
-    if (path.dirname(destination) !== this.stage) this.directory(path.dirname(destination));
+    this.includeDirectory(path.posix.dirname(name));
     if (this.priorFiles.has(name)) {
-      const current = fileIdentity(this.stage, name, this.priorScan);
-      if (same(current, expected)) {
-        this.files.set(name, { input: current.path, identity: current, changed: false });
+      const current = this.priorFiles.get(name) ?? verifyFile(this.stage, name, this.priorScan);
+      if (same(current.identity, expected)) {
+        this.files.set(name, { ...current, changed: false });
         return;
       }
     }
     const candidate = safe.resolveSafe(this.candidates, name, true);
     fs.mkdirSync(path.dirname(candidate), { recursive: true });
     produce(candidate);
-    const identity = fileIdentity(this.candidates, name);
-    if (!same(identity, expected)) throw Error('Copied resource differs from source: ' + name);
-    this.files.set(name, { input: identity.path, identity, changed: true });
+    const candidateFile = verifyFile(this.candidates, name, this.candidateScan);
+    if (!same(candidateFile.identity, expected)) throw Error('Copied resource differs from source: ' + name);
+    this.files.set(name, { ...candidateFile, changed: true });
   }
 
   stagedBytes(name: string) {
     const item = this.files.get(name);
     if (!item) throw Error('Missing staged resource: ' + name);
     const tree = item.changed ? this.candidates : this.stage;
-    const data = fs.readFileSync(safe.resolveSafe(tree, item.input));
+    const data = fs.readFileSync(safe.resolveSafe(tree, name));
     if (!same(item.identity, { bytes: data.length, sha256: safe.sha256(data) })) throw Error('Staged resource changed: ' + name);
     return data;
   }
 
   inventory() {
-    return [...this.files.entries()].map(([name, item]) => {
-      const tree = item.changed ? this.candidates : this.stage;
-      const current = fileIdentity(tree, name, item.changed ? undefined : this.priorScan);
-      if (!same(current, item.identity)) throw Error('Staged resource changed: ' + name);
-      return { path: name, bytes: current.bytes, sha256: current.sha256 };
+    return Array.from(this.files, ([path, item]) => {
+      if (item.changed) verifyBinding(this.candidates, this.candidateScan, item);
+      else verifyBinding(this.stage, this.priorScan, item);
+      return { path, bytes: item.identity.bytes, sha256: item.identity.sha256 };
     }).sort((a, b) => a.path.localeCompare(b.path, 'en'));
   }
 
@@ -153,13 +173,14 @@ export class LocalResourceStage {
     fs.renameSync(destination, prior);
     const change = { name, prior, installed: false };
     this.changes.push(change);
+    safe.forgetLocalFileHash(destination);
     return change;
   }
 
   publish() {
     let written = 0;
     try {
-      for (const name of this.priorFiles) {
+      for (const name of this.priorFiles.keys()) {
         if (!this.files.has(name) || this.files.get(name)?.changed) this.retire(name);
       }
       for (const name of [...this.priorDirs].filter(name => !this.dirs.has(name)).sort((a, b) => b.length - a.length)) {
@@ -185,16 +206,15 @@ export class LocalResourceStage {
         change.installed = true;
         written++;
       }
-      const files = new Set<string>(), dirs = new Set<string>();
-      this.walk(this.stage, files, dirs);
-      if (files.size !== this.files.size || dirs.size !== this.dirs.size
-          || [...files].some(name => !this.files.has(name)) || [...dirs].some(name => !this.dirs.has(name))) {
+      const pending = new Map(this.files), dirs = new Set<string>();
+      this.walk(this.stage, dirs, (name, checked) => {
+        const planned = pending.get(name);
+        if (!planned) throw Error('Unexpected staged resource: ' + name);
+        verifyBinding(this.stage, this.priorScan, planned, checked);
+        pending.delete(name);
+      });
+      if (pending.size || dirs.size !== this.dirs.size || [...dirs].some(name => !this.dirs.has(name))) {
         throw Error('Resource staging contents changed before publication');
-      }
-      for (const [name, planned] of this.files) {
-        if (!same(planned.identity, fileIdentity(this.stage, name, this.priorScan))) {
-          throw Error('Published resource differs from its binding: ' + name);
-        }
       }
     } catch (error) {
       try {

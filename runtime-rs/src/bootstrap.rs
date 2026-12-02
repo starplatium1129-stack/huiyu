@@ -1,9 +1,9 @@
 mod compress;
-pub(crate) mod tags;
+use huiyu_catalog::{maintenance::data_build_invalid as invalid, tags};
 
 use crate::{
     config::Config,
-    maintenance::{self, Error, Options, Result, blueprints, fs, transaction::Transaction},
+    maintenance::{self, Options, Result, blueprints, fs, transaction::Transaction},
 };
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
@@ -22,14 +22,6 @@ const PRODUCTS: &[&str] = &[
     "character-reference-standards.json",
     "character-reference-view.json",
 ];
-fn invalid(message: impl Into<String>) -> Error {
-    Error {
-        status: axum::http::StatusCode::CONFLICT,
-        code: "DATA_BUILD_INVALID".into(),
-        message: message.into(),
-        extra: Box::new(json!({})),
-    }
-}
 fn cancelled(cancel: &CancellationToken) -> Result<()> {
     if cancel.is_cancelled() {
         Err(invalid("启动聚合已取消"))

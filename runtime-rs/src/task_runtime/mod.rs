@@ -1,7 +1,6 @@
 mod actions;
 mod dependencies;
 mod execution;
-mod fingerprint;
 mod hooks;
 mod image_batch_artwork;
 mod image_batches;
@@ -25,7 +24,7 @@ use crate::{
         TaskPatch, TaskRecord, TaskStatus,
     },
 };
-use fingerprint::Fingerprint;
+use huiyu_storage::task_fingerprint::Fingerprint;
 use serde_json::{Value, json};
 use std::{
     collections::HashMap,

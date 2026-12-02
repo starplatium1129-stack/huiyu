@@ -1,38 +1,19 @@
-mod backup;
-pub mod blueprints;
 pub mod cli;
-mod codec;
-pub(crate) mod colors;
-mod content_products;
-mod context;
-pub(crate) mod contracts;
-pub(crate) mod fs;
-pub(crate) mod generated;
-mod identity;
-pub mod journal;
-mod prompt;
-pub mod recovery;
-mod recovery_claim;
 mod request_body;
-mod save;
-pub(crate) mod scenes;
-mod showcase;
-pub(crate) mod state;
 
-pub mod transaction;
-pub(crate) mod validation;
-
+pub(crate) use huiyu_catalog::maintenance::{
+    Error, Options, Result, blueprints, fs, journal, recovery, scenes, state, transaction,
+};
 use crate::{AppState, config::Config, security};
 use axum::{
     Extension, Json, Router,
     body::{Body, Bytes, to_bytes},
     extract::{ConnectInfo, DefaultBodyLimit, FromRequest, OriginalUri, Request, State},
-    http::{HeaderMap, Method, StatusCode},
+    http::{HeaderMap, Method},
     middleware::Next,
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-pub use context::Options;
 use serde_json::{Value, json};
 use std::{
     sync::{Arc, Mutex},
@@ -41,56 +22,6 @@ use std::{
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
 use tokio_util::sync::CancellationToken;
 
-pub type Result<T> = std::result::Result<T, Error>;
-#[derive(Debug)]
-pub struct Error {
-    pub status: StatusCode,
-    pub code: String,
-    pub message: String,
-    pub extra: Box<Value>,
-}
-impl Error {
-    fn new(status: u16, code: &str, message: impl Into<String>) -> Self {
-        Self {
-            status: StatusCode::from_u16(status).unwrap_or(StatusCode::CONFLICT),
-            code: code.into(),
-            message: message.into(),
-            extra: Box::new(json!({})),
-        }
-    }
-    fn path(message: impl Into<String>) -> Self {
-        Self::new(409, "MAINTENANCE_PATH", message)
-    }
-    fn journal(message: impl Into<String>) -> Self {
-        Self::new(409, "MAINTENANCE_INVALID_JOURNAL", message)
-    }
-    fn conflict(message: impl Into<String>) -> Self {
-        Self::new(409, "MAINTENANCE_CONFLICT", message)
-    }
-    fn invalid(message: impl Into<String>) -> Self {
-        Self::new(400, "MAINTENANCE_ARGUMENT", message)
-    }
-}
-impl std::fmt::Display for Error {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}: {}", self.code, self.message)
-    }
-}
-impl std::error::Error for Error {}
-impl From<std::io::Error> for Error {
-    fn from(error: std::io::Error) -> Self {
-        Self::path(error.to_string())
-    }
-}
-impl IntoResponse for Error {
-    fn into_response(self) -> Response {
-        let mut value = json!({"ok":false,"error":self.message,"msg":self.message,"code":self.code,"recoveryRequired":false});
-        if let Some(extra) = self.extra.as_object() {
-            value.as_object_mut().unwrap().extend(extra.clone());
-        }
-        (self.status, [("cache-control", "no-store")], Json(value)).into_response()
-    }
-}
 pub struct MaintenanceService {
     options: Options,
     hero: Mutex<Option<(std::time::Instant, Value)>>,
@@ -103,7 +34,7 @@ impl MaintenanceService {
         self.options.showcase.clone()
     }
     pub fn new(config: &Config) -> Self {
-        let showcase = showcase::root(config);
+        let showcase = crate::resources::offline::showcase_root(config);
         Self {
             options: Options {
                 assets_root: Some(config.assets_root()),
@@ -124,7 +55,7 @@ impl MaintenanceService {
         {
             return value.clone();
         }
-        let value = showcase::hero(self.options.showcase.as_deref());
+        let value = huiyu_catalog::maintenance::hero(self.options.showcase.as_deref());
         *cache = Some((std::time::Instant::now(), value.clone()));
         value
     }
@@ -185,7 +116,7 @@ async fn backups(
     headers: HeaderMap,
 ) -> Result<Response> {
     authorize(&app, &service, &headers, peer)?;
-    let value = blocking(move || backup::list(&context::Context::new(&service.options)?)).await?;
+    let value = blocking(move || huiyu_catalog::maintenance::list_backups(&service.options)).await?;
     Ok(([("cache-control", "no-store")], Json(value)).into_response())
 }
 async fn save_content(
@@ -223,7 +154,7 @@ async fn save_content(
         .map_err(|error| Error::new(error.status.as_u16(), &error.code, error.message))?;
     let value = blocking(move || {
         let _guards = (lock, admission);
-        let result = content_products::save(
+        let result = huiyu_catalog::maintenance::save_showcase(
             &service.options,
             &prepared.0,
             uri.path() == "/api/maintenance/home-hero",

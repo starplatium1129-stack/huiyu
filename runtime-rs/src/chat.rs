@@ -1,7 +1,6 @@
 mod compatible;
 mod card_library;
 mod chatgpt;
-pub(crate) use card_library::validate_catalog_card;
 mod completion;
 mod channel_turn;
 pub(crate) use channel_turn::{

@@ -1,4 +1,8 @@
-use super::*;
+use super::{Catalog, Change, ExportScope, ImportPolicy, Options, Query, prompt_policy};
+use crate::error::{ApiError, Result};
+use serde_json::{Value, json};
+use std::path::PathBuf;
+
 pub fn run(args: &[String]) -> Result<Option<Value>> {
     if args.first().map(String::as_str) != Some("catalog") {
         return Ok(None);
@@ -11,19 +15,19 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
     }
     let action = args.get(1).map(String::as_str).unwrap_or("stats");
     let mut flags = std::collections::HashMap::new();
-    let mut scope = snapshots::Scope::default();
+    let mut scope = ExportScope::default();
     let mut apply = false;
-    let mut import_policy = import::Policy::Strict;
+    let mut import_policy = ImportPolicy::Strict;
     let mut at = 2;
     while at < args.len() {
         if matches!(args[at].as_str(), "--preserve-local" | "--sync-bundle") {
-            if action != "import" || import_policy != import::Policy::Strict {
+            if action != "import" || import_policy != ImportPolicy::Strict {
                 return Err(ApiError::invalid("import 只能选择一种合并策略"));
             }
             import_policy = if args[at] == "--sync-bundle" {
-                import::Policy::SyncBundle
+                ImportPolicy::SyncBundle
             } else {
-                import::Policy::PreserveLocal
+                ImportPolicy::PreserveLocal
             };
             at += 1;
             continue;
@@ -118,9 +122,7 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
         "stats" => catalog.stats()?,
         "check" => catalog.check()?,
         "compact" => catalog.compact()?,
-        "colors" => Ok::<_, ApiError>(
-            json!({"ok":true,"output":crate::maintenance::colors::report(&catalog.options.source,&tokio_util::sync::CancellationToken::new()).map_err(|e|ApiError::invalid(e.message))?}),
-        )?,
+        "colors" => json!({"ok":true,"output":catalog.color_report(&tokio_util::sync::CancellationToken::new())?}),
         "query" => catalog.query(&Query {
             kind: flags
                 .get("--kind")
@@ -161,7 +163,7 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
             value
         }
         "history" => catalog.history(required("--kind")?, required("--id")?)?,
-        "character" => catalog.snapshot_selected(&snapshots::Scope {
+        "character" => catalog.snapshot_selected(&ExportScope {
             characters: vec![required("--character")?.into()],
             records: vec![],
         })?,
@@ -207,7 +209,7 @@ pub fn run(args: &[String]) -> Result<Option<Value>> {
     };
     result["source"] = catalog.source_info();
     if action == "authoring" {
-        result["promptPolicy"] = super::prompt_guard::policy();
+        result["promptPolicy"] = prompt_policy();
     }
     Ok(Some(result))
 }

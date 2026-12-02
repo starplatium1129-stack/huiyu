@@ -3,6 +3,7 @@ mod io;
 mod release;
 mod shards;
 pub(crate) use shards::source_products;
+use crate::config::reference_root;
 
 use crate::{AppState, error::ApiError, security};
 use axum::{
@@ -14,9 +15,8 @@ use axum::{
 };
 use serde_json::json;
 use std::{
-    env,
     net::SocketAddr,
-    path::{Path as FsPath, PathBuf},
+    path::PathBuf,
     sync::Arc,
 };
 use tokio::sync::Mutex;
@@ -156,37 +156,6 @@ async fn with_reader<T: Send + 'static>(
         _ = cancelled.cancelled() => Err(unavailable()),
         result = work => result,
     }
-}
-
-fn absolute(path: PathBuf) -> PathBuf {
-    if path.is_absolute() {
-        path
-    } else {
-        env::current_dir().unwrap_or_default().join(path)
-    }
-}
-
-pub(crate) fn reference_root(root: &FsPath) -> Option<PathBuf> {
-    // An invalid explicit root is retained so initialization fails closed.
-    if let Some(explicit) = env::var_os("AICS_CHARACTER_REF_ROOT").filter(|v| !v.is_empty()) {
-        return Some(absolute(explicit.into()));
-    }
-    let sibling = root.parent().unwrap_or(root).join("AI");
-    let workspace = env::var_os("AI_WORKSPACE_ROOT")
-        .map(PathBuf::from)
-        .map(absolute)
-        .unwrap_or_else(|| sibling.clone());
-    let assets = env::var_os("AICS_ASSETS_ROOT")
-        .map(PathBuf::from)
-        .map(absolute)
-        .unwrap_or_else(|| root.join("assets"));
-    [
-        workspace.join("CharacterReferences"),
-        sibling.join("CharacterReferences"),
-        assets.join("character-references"),
-    ]
-    .into_iter()
-    .find(|p| p.is_dir())
 }
 
 struct Reader {

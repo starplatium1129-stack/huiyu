@@ -39,7 +39,7 @@ async fn handle(
 ) -> Response {
     let allowed = state
         .host
-        .allows_origin(&state, &headers, peer.ip(), &method);
+        .allows_origin(&state.config.gateway_origin, &headers, peer.ip(), &method);
     let mut response = perform(&state, peer, &uri, &method, &headers, &body)
         .await
         .unwrap_or_else(|error| failure(error, "任务请求未完成"));
@@ -103,7 +103,7 @@ async fn perform(
         )
     })?;
     if method == Method::OPTIONS {
-        if !state.host.allows_origin(state, headers, peer.ip(), method) {
+        if !state.host.allows_origin(&state.config.gateway_origin, headers, peer.ip(), method) {
             return Err(ApiError::new(
                 403,
                 "WORKSPACE_AUTH",
@@ -127,7 +127,7 @@ async fn perform(
     }
     let reading = matches!(*method, Method::GET | Method::HEAD);
     let session = state.host.authenticate(
-        state,
+        &state.config.gateway_origin,
         headers,
         peer.ip(),
         method,

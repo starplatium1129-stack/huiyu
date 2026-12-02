@@ -1,0 +1,32 @@
+[package]
+name = "huiyu-resources"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+huiyu-core.workspace = true
+huiyu-storage.workspace = true
+huiyu-catalog.workspace = true
+axum.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+flate2.workspace = true
+hex.workspace = true
+uuid.workspace = true
+url.workspace = true
+ryu-js.workspace = true
+futures-util.workspace = true
+percent-encoding.workspace = true
+image.workspace = true
+reqwest.workspace = true
+unicode-normalization.workspace = true
+regex.workspace = true
+libc.workspace = true
+tempfile.workspace = true

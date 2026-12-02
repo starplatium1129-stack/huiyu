@@ -1304,6 +1304,92 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9"
 
 [[package]]
+name = "huiyu-catalog"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "brotli 8.0.4",
+ "chrono",
+ "flate2",
+ "hex",
+ "hmac",
+ "huiyu-core",
+ "lru",
+ "percent-encoding",
+ "rayon",
+ "regex",
+ "rusqlite",
+ "ryu-js",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "huiyu-core"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "futures-util",
+ "hex",
+ "icu_collator",
+ "icu_locale",
+ "image",
+ "libc",
+ "libloading",
+ "rayon",
+ "reqwest 0.13.5",
+ "rusqlite",
+ "ryu-js",
+ "serde",
+ "serde_json",
+ "sevenz-rust2",
+ "sha2 0.10.9",
+ "sys-locale",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "huiyu-resources"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "flate2",
+ "futures-util",
+ "hex",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-storage",
+ "image",
+ "libc",
+ "percent-encoding",
+ "regex",
+ "reqwest 0.13.5",
+ "ryu-js",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "tower-http",
+ "unicode-normalization",
+ "url",
+ "uuid",
+]
+
+[[package]]
 name = "huiyu-runtime"
 version = "0.1.0"
 dependencies = [
@@ -1317,16 +1403,16 @@ dependencies = [
  "hex",
  "hmac",
  "http-body",
- "icu_collator",
- "icu_locale",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-resources",
+ "huiyu-storage",
  "image",
  "libc",
- "libloading",
  "lru",
  "mime",
  "percent-encoding",
  "png",
- "rayon",
  "regex",
  "reqwest 0.13.5",
  "rusqlite",
@@ -1335,12 +1421,9 @@ dependencies = [
  "ryu-js",
  "serde",
  "serde_json",
- "sevenz-rust2",
  "sha1",
  "sha2 0.10.9",
- "sys-locale",
  "tempfile",
- "thiserror",
  "tokio",
  "tokio-tungstenite",
  "tokio-util",
@@ -1350,6 +1433,31 @@ dependencies = [
  "uuid",
  "webpki-roots 1.0.12",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "huiyu-storage"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "hex",
+ "hmac",
+ "huiyu-core",
+ "image",
+ "regex",
+ "rusqlite",
+ "ryu-js",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
 ]
 
 [[package]]

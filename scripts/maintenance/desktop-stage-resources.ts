@@ -43,24 +43,26 @@ function includeTools(parts:string[],file:string):boolean {
   if(parts[0]==='voice') return parts.length===1 ? fs.statSync(file).isDirectory() : parts.length===2&&(parts[1]==='native_gpt_sovits.py'||parts[1]==='managed-voice-packs.json');
   return parts.length===1&&TOOLS.has(parts[0].replace(/\.(?:br|gz)$/i,''));
 }
-function includeData(parts:string[],file:string,catalogSnapshot=false):boolean {
+function includeData(parts: string[], file: string, catalogSnapshot = false, entry?: fs.Dirent): boolean {
   if(parts.some(part=>part.startsWith('.')))return false;
   if(catalogSnapshot&&parts.length===1&&/\.(?:br|gz)$/i.test(parts[0])&&CATALOG_PROJECTED_DATA.has(parts[0].replace(/\.(?:br|gz)$/i,'')))return false;
   // Current installs seed SQLite from the validated snapshot. Legacy shards
   // remain available to old source workspaces, never as a second bundled seed.
   if(catalogSnapshot&&['blueprints','popular','scenes'].includes(parts[0]))return false;
-  if(parts.length===1&&DATA_SHARDS.has(parts[0]))return fs.statSync(file).isDirectory();
   // Nested shards are read locally; HTTP only exposes the named root products.
   // Their precompressed copies have no desktop consumer.
-  if(DATA_SHARDS.has(parts[0]))return fs.statSync(file).isDirectory()||/\.json$/i.test(parts.at(-1)!);
+  if (DATA_SHARDS.has(parts[0])) {
+    const directory = !entry?.isFile() && fs.statSync(file).isDirectory();
+    return directory || (parts.length > 1 && /\.json$/i.test(parts.at(-1)!));
+  }
   return parts.length===1&&DATA_ROOTS.has(parts[0].replace(/\.(?:br|gz)$/i,''));
 }
-function copyDir(src: string, dest: string, include: (file: string) => boolean = () => true, io = directIO) {
+function copyDir(src: string, dest: string, include: (file: string, entry: fs.Dirent) => boolean = () => true, io = directIO) {
   if (fs.lstatSync(src).isSymbolicLink()) throw Error(`Staging refuses linked directories: ${src}`);
   io.directory(dest);
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const from = path.join(src, entry.name), to = path.join(dest, entry.name);
-    if (!include(from)) continue;
+    if (!include(from, entry)) continue;
     if (entry.isSymbolicLink()) throw Error(`Staging refuses linked inputs: ${from}`);
     if (entry.isDirectory()) copyDir(from, to, include, io);
     else if (entry.isFile()) io.copy(from, to);
@@ -186,17 +188,21 @@ function writeResourceInventory(stage: string) {
 function resourceInventory(files: { path: string; bytes: number; sha256: string }[]) {
   return Buffer.from(JSON.stringify({ schemaVersion: 1, kind: 'huiyu-bundled-resources', files }));
 }
-function stageResources(options: StageOptions = {}) {
-  return safe.withLocalFileHashes(() => stageResourcesBound(options));
+async function stageResources(options: StageOptions = {}) {
+  const root = fs.realpathSync(options.root || ROOT);
+  const buildProfile = options.buildProfile || 'release';
+  return safe.withLocalFileHashes(() => stageResourcesBound(root, buildProfile, options),
+    buildProfile === 'desktop-local'
+      ? { buildProfile, cacheFile: path.join(root, 'runtime/desktop-build-cache/local-file-hashes.json') }
+      : { buildProfile });
 }
-async function stageResourcesBound(options: StageOptions) {
-  const root = fs.realpathSync(options.root || ROOT), stage = path.resolve(options.stage || path.join(root, 'desktop-tauri/src-tauri/resources'));
+async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfile, options: StageOptions) {
+  const stage = path.resolve(options.stage || path.join(root, 'desktop-tauri/src-tauri/resources'));
   const rel = path.relative(root, stage).replaceAll('\\', '/');
   if (!rel || rel.startsWith('../') || path.isAbsolute(rel) || ['data', 'assets', 'dist', 'tools', 'docs', 'runtime-rs'].some(dir => rel === dir || rel.startsWith(dir + '/'))) throw Error('Staging destination must be an isolated child of workspace');
   safe.resolveSafe(root, rel, true);
   const logger = options.logger || console.log, profile = options.resourceProfile || process.env.AICS_DESKTOP_RESOURCE_PROFILE || 'full';
   if (!['full', 'base', 'slim'].includes(profile)) throw Error('Resource profile must be full, base or slim');
-  const buildProfile = options.buildProfile || 'release';
   const runtime = runtimeBuild(root, buildProfile); // Fail before replacing or copying anything if source/executable binding is stale.
   const catalogRows = catalog.read(root);
   const catalogSnapshot = catalogRows !== null;
@@ -222,9 +228,10 @@ async function stageResourcesBound(options: StageOptions) {
     io.copy(safe.resolveSafe(root, 'desktop-tauri/src-tauri/installer/generated/HuiyuResourceCleanup.exe'), path.join(gateway, 'installer-resource-cleanup.exe'));
     for (const source of ENTRIES) {
       const from = safe.resolveSafe(root, source);
-      copyDir(from, path.join(gateway, source), file => {
+      const assetStage = source === 'assets' ? incremental : undefined;
+      copyDir(from, path.join(gateway, source), (file, entry) => {
         const rel = path.relative(from, file).split(path.sep);
-        if(source==='data'&&!includeData(rel,file,catalogSnapshot))return false;
+        if (source === 'data' && !includeData(rel, file, catalogSnapshot, incremental ? entry : undefined)) return false;
         if(source==='tools'&&!includeTools(rel,file))return false;
         // Desktop Chromium and modern browsers use Brotli; other clients can
         // still use the original file. Shipping both variants duplicates bytes.
@@ -233,13 +240,14 @@ async function stageResourcesBound(options: StageOptions) {
         // Promotional screenshots are referenced only by repository READMEs.
         if (source === 'docs' && rel[0] === 'images' && rel[1] === 'software-preview') return false;
         return !/\.(?:[cm]?ts|map)$/i.test(file) && !['node_modules', '.git', '__pycache__'].includes(path.basename(file));
-      }, incremental && source === 'assets' ? {
+      }, assetStage ? {
         directory: io.directory,
         copy(file, destination) {
-          const relative = path.relative(from, file).replaceAll('\\', '/');
-          const entry = { rel: relative, sourceBytes: fs.lstatSync(file).size };
-          assets.push(entry);
-          if (!profileTransformsAsset(entry, profile)) io.copy(file, destination);
+          assetStage.copy(file, destination, sourceBytes => {
+            const entry = { rel: path.relative(from, file).replaceAll('\\', '/'), sourceBytes };
+            assets.push(entry);
+            return !profileTransformsAsset(entry, profile);
+          });
         },
       } : io);
       logger(`[stage] ${source} -> gateway/${source}`);

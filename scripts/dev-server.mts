@@ -7,7 +7,7 @@ import { developmentNativeEnvironment } from './maintenance/desktop-rust-inputs.
 import { developmentCargo, buildDevelopmentRuntime } from './lib/rust-development.ts';
 const defaultRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const ROOT_INPUTS=new Set(['runtime-rs/Cargo.toml','runtime-rs/Cargo.lock','runtime-rs/build.rs','runtime-rs/native-dependencies.windows-x64.json']);
-const SOURCE_DIRECTORIES=['runtime-rs/src','runtime-rs/native-data','data','native'];
+const SOURCE_DIRECTORIES=['runtime-rs/src','runtime-rs/crates','runtime-rs/native-data','data','native'];
 interface Running {secret:string;profile:string;origin:string}
 function waitExit(child:ChildProcess,timeout:number):Promise<void>{
   if(child.exitCode!==null||child.signalCode!==null)return Promise.resolve();

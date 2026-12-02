@@ -16,7 +16,7 @@ use codec::{
 };
 use export::{export_card, read_card_bundle};
 pub(super) use export::load_card;
-pub(crate) use codec::validate_catalog_card;
+pub(super) use huiyu_catalog::card::is_id;
 use rusqlite::{OptionalExtension, params};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -44,14 +44,6 @@ pub(super) fn router() -> Router<AppState> {
         )
         .route("/api/chat/cards/{id}/avatar", get(avatar))
         .route("/api/chat/cards/{id}/export", get(export_card))
-}
-
-pub(super) fn is_id(id: &str) -> bool {
-    id.strip_prefix("card-").is_some_and(|s| {
-        s.len() == 64
-            && s.bytes()
-                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-    })
 }
 
 fn import_card(root: &FsPath, bytes: &[u8]) -> Result<Value> {

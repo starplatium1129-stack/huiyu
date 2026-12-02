@@ -1,5 +1,6 @@
 use super::{HISTORY_LIMIT, length};
-use super::super::{Error, Result};
+pub(in crate::chat) use huiyu_catalog::card::CardData;
+use huiyu_catalog::card::{LoreEntry, Lorebook};
 use regex::RegexBuilder;
 use serde::Deserialize;
 use serde_json::Value;
@@ -9,49 +10,6 @@ use std::sync::LazyLock;
 #[derive(Deserialize)]
 struct CharacterCard {
     data: CardData,
-}
-
-#[derive(Default, Deserialize)]
-#[serde(default)]
-pub(in crate::chat) struct CardData {
-    pub name: String,
-    pub(super) system_prompt: String,
-    pub description: String,
-    pub first_mes: String,
-    alternate_greetings: Vec<String>,
-    pub(super) personality: String,
-    pub(super) scenario: String,
-    pub(super) mes_example: String,
-    pub(super) post_history_instructions: String,
-    pub(super) extensions: CardExtensions,
-    pub(super) character_book: Option<Lorebook>,
-}
-
-#[derive(Default, Deserialize)]
-#[serde(default)]
-pub(super) struct CardExtensions {
-    pub(super) depth_prompt: Option<DepthPrompt>,
-    huiyu: Value,
-}
-
-#[derive(Deserialize)]
-pub(super) struct DepthPrompt {
-    pub(super) prompt: String,
-    #[serde(default = "default_depth")]
-    pub(super) depth: usize,
-}
-
-fn default_depth() -> usize {
-    1
-}
-
-#[derive(Default, Deserialize)]
-#[serde(default)]
-pub(super) struct Lorebook {
-    scan_depth: Option<usize>,
-    token_budget: Option<usize>,
-    recursive_scanning: Option<bool>,
-    entries: Vec<LoreEntry>,
 }
 
 #[derive(Default, Deserialize)]
@@ -75,64 +33,39 @@ pub(in crate::chat) struct LoreMatch {
     pub position: LorePosition,
 }
 
-#[derive(Default, Deserialize)]
-#[serde(default)]
-pub(in crate::chat) struct LoreEntry {
-    #[serde(alias = "name")]
-    pub comment: String,
-    #[serde(alias = "key")]
-    pub keys: Vec<String>,
-    #[serde(alias = "keysecondary")]
-    pub secondary_keys: Vec<String>,
-    pub enabled: Option<bool>,
-    pub disable: Option<bool>,
-    pub constant: bool,
-    pub selective: bool,
-    pub case_sensitive: bool,
-    pub use_regex: bool,
-    pub whole_words: bool,
-    #[serde(alias = "order")]
-    pub insertion_order: i64,
-    pub position: Value,
-    pub depth: Option<usize>,
-    pub content: String,
+fn is_enabled(entry: &LoreEntry) -> bool {
+    entry.enabled != Some(false) && entry.disable != Some(true)
 }
 
-impl LoreEntry {
-    fn is_enabled(&self) -> bool {
-        self.enabled != Some(false) && self.disable != Some(true)
-    }
-
-    fn parsed_position(&self) -> LorePosition {
-        let depth = self.depth.unwrap_or(4).min(16);
-        match &self.position {
-            Value::String(raw) => match raw.trim() {
-                "before_char" | "0" => LorePosition::BeforeChar,
-                "at_depth" | "4" => LorePosition::AtDepth(depth),
-                _ => LorePosition::AfterChar,
-            },
-            Value::Number(num) => match num.as_i64() {
-                Some(0) => LorePosition::BeforeChar,
-                Some(4) => LorePosition::AtDepth(depth),
-                _ => LorePosition::AfterChar,
-            },
+fn parsed_position(entry: &LoreEntry) -> LorePosition {
+    let depth = entry.depth.unwrap_or(4).min(16);
+    match &entry.position {
+        Value::String(raw) => match raw.trim() {
+            "before_char" | "0" => LorePosition::BeforeChar,
+            "at_depth" | "4" => LorePosition::AtDepth(depth),
             _ => LorePosition::AfterChar,
-        }
+        },
+        Value::Number(num) => match num.as_i64() {
+            Some(0) => LorePosition::BeforeChar,
+            Some(4) => LorePosition::AtDepth(depth),
+            _ => LorePosition::AfterChar,
+        },
+        _ => LorePosition::AfterChar,
     }
+}
 
-    fn title(&self) -> String {
-        let comment = self.comment.trim();
-        if !comment.is_empty() {
-            return comment.chars().take(48).collect();
-        }
-        if let Some(first_key) = self.keys.iter().find(|k| !k.trim().is_empty()) {
-            return first_key.trim().chars().take(32).collect();
-        }
-        if self.constant {
-            return "常驻设定".into();
-        }
-        "世界书条目".into()
+fn title(entry: &LoreEntry) -> String {
+    let comment = entry.comment.trim();
+    if !comment.is_empty() {
+        return comment.chars().take(48).collect();
     }
+    if let Some(first_key) = entry.keys.iter().find(|k| !k.trim().is_empty()) {
+        return first_key.trim().chars().take(32).collect();
+    }
+    if entry.constant {
+        return "常驻设定".into();
+    }
+    "世界书条目".into()
 }
 
 fn parse_slash_regex(key: &str) -> (&str, Option<bool>) {
@@ -264,14 +197,14 @@ pub(in crate::chat) fn match_lore(
         pool.extend(
             book.entries
                 .iter()
-                .filter(|e| e.is_enabled() && !e.content.trim().is_empty()),
+                .filter(|e| is_enabled(e) && !e.content.trim().is_empty()),
         );
     }
     if let Some(ext) = external {
         pool.extend(
             ext.entries
                 .iter()
-                .filter(|e| e.is_enabled() && !e.content.trim().is_empty()),
+                .filter(|e| is_enabled(e) && !e.content.trim().is_empty()),
         );
     }
     if pool.is_empty() {
@@ -326,93 +259,12 @@ pub(in crate::chat) fn match_lore(
         .map(|idx| {
             let entry = pool[idx];
             LoreMatch {
-                title: entry.title(),
+                title: title(entry),
                 content: entry.content.trim().to_owned(),
-                position: entry.parsed_position(),
+                position: parsed_position(entry),
             }
         })
         .collect()
-}
-
-impl Lorebook {
-    pub(in crate::chat) fn len(&self) -> usize {
-        self.entries.len()
-    }
-}
-
-impl CardData {
-    pub(in crate::chat) fn lore_count(&self) -> usize {
-        self.character_book.as_ref().map_or(0, |book| book.len())
-    }
-
-    pub(in crate::chat) fn catalog_id(&self) -> Option<&str> {
-        self.extensions.huiyu["character_id"].as_str().filter(|id| {
-            !id.is_empty()
-                && id.len() <= 80
-                && id
-                    .bytes()
-                    .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
-        })
-    }
-
-    pub(in crate::chat) fn voice_id(&self) -> Option<&str> {
-        self.extensions.huiyu["voice_id"].as_str().map(str::trim).filter(|id| {
-            !id.is_empty()
-                && id.len() <= 64
-                && id
-                    .bytes()
-                    .enumerate()
-                    .all(|(idx, b)| {
-                        b.is_ascii_lowercase()
-                            || b.is_ascii_digit()
-                            || (idx > 0 && matches!(b, b'_' | b'-'))
-                    })
-        })
-    }
-
-    pub(in crate::chat) fn greeting(&self) -> &str {
-        if self.first_mes.trim().is_empty() {
-            self.alternate_greetings
-                .iter()
-                .find(|s| !s.trim().is_empty())
-                .map_or("", String::as_str)
-        } else {
-            &self.first_mes
-        }
-    }
-
-    pub(in crate::chat) fn greetings(&self) -> Vec<&str> {
-        let mut out = Vec::new();
-        for candidate in std::iter::once(self.first_mes.as_str())
-            .chain(self.alternate_greetings.iter().map(String::as_str))
-        {
-            if candidate.trim().is_empty() || length(candidate) > 16000 {
-                continue;
-            }
-            if !out.contains(&candidate) {
-                out.push(candidate);
-            }
-        }
-        out
-    }
-
-    pub(in crate::chat) fn validate_import(&self) -> Result<()> {
-        if self.name.trim().is_empty()
-            || length(&self.name) > 80
-            || self.name.chars().any(char::is_control)
-        {
-            return Err(Error::invalid("角色名不能为空、含控制符或超过 80 字"));
-        }
-        if length(self.greeting()) > 16000
-            || self
-                .alternate_greetings
-                .iter()
-                .any(|item| !item.trim().is_empty() && length(item) > 16000)
-        {
-            return Err(Error::invalid("开场白超过 16000 字"));
-        }
-        Ok(())
-    }
 }
 
 static NENE: LazyLock<CharacterCard> =

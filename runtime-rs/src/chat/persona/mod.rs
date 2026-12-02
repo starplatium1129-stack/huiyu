@@ -2,6 +2,7 @@ mod card;
 mod prompt;
 mod tools;
 
+pub(super) use huiyu_catalog::card::utf16_len as length;
 use serde_json::Value;
 use std::borrow::Cow;
 
@@ -17,10 +18,6 @@ pub(super) use prompt::{
     single_system_messages,
 };
 pub(super) use tools::{channel_tools, known_tool, tools};
-
-pub(super) fn length(text: &str) -> usize {
-    text.encode_utf16().count()
-}
 
 pub(super) fn string(value: &Value) -> String {
     match value {

@@ -1,12 +1,33 @@
 [package]
 name = "huiyu-runtime"
+build = "src/build.rs"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 publish = false
 license = "AGPL-3.0-or-later"
 
-[dependencies]
+[workspace]
+members = [
+    "crates/huiyu-core",
+    "crates/huiyu-storage",
+    "crates/huiyu-catalog",
+    "crates/huiyu-resources",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+huiyu-core = { path = "crates/huiyu-core" }
+huiyu-storage = { path = "crates/huiyu-storage" }
+huiyu-catalog = { path = "crates/huiyu-catalog" }
+huiyu-resources = { path = "crates/huiyu-resources" }
 axum = { version = "0.8", features = ["multipart"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "fs", "io-util", "sync", "time", "process"] }
 tokio-util = { version = "0.7", features = ["io", "rt"] }
@@ -49,10 +70,51 @@ libloading = "0.9"
 libc = "0.2"
 tempfile = "3"
 sevenz-rust2 = "0.25"
-
-[target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
+[dependencies]
+huiyu-core.workspace = true
+huiyu-storage.workspace = true
+huiyu-catalog.workspace = true
+huiyu-resources.workspace = true
+axum.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+sha2.workspace = true
+sha1.workspace = true
+brotli.workspace = true
+flate2.workspace = true
+hmac.workspace = true
+hex.workspace = true
+base64.workspace = true
+uuid.workspace = true
+url.workspace = true
+ryu-js.workspace = true
+futures-util.workspace = true
+http-body.workspace = true
+mime.workspace = true
+percent-encoding.workspace = true
+image.workspace = true
+lru.workspace = true
+png.workspace = true
+reqwest.workspace = true
+rustls.workspace = true
+webpki-roots.workspace = true
+aws-lc-rs.workspace = true
+tokio-tungstenite.workspace = true
+unicode-normalization.workspace = true
+regex.workspace = true
+rustxng.workspace = true
+chrono.workspace = true
+libc.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
 
 [profile.release]
 opt-level = 3

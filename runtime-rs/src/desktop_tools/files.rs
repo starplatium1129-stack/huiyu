@@ -1,6 +1,5 @@
 use super::{Error, Result, paths, text, workers::Image};
-use icu_collator::{Collator, options::CollatorOptions};
-use icu_locale::Locale;
+use crate::collation::{CollationError, LocaleCollator, system_locale};
 use serde_json::{Value, json};
 use std::path::Path;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -30,11 +29,10 @@ pub(super) fn list_directory(directory: &Path, cancel: &CancellationToken) -> Re
     if cancel.is_cancelled() {
         return Err(Error::cancelled());
     }
-    let locale: Locale = crate::collation::system_locale()
-        .parse()
-        .map_err(|_| Error::plain("目录排序区域设置不可用"))?;
-    let collator = Collator::try_new(locale.into(), CollatorOptions::default())
-        .map_err(|_| Error::plain("目录排序不可用"))?;
+    let collator = LocaleCollator::new(&system_locale()).map_err(|error| match error {
+        CollationError::InvalidLocale => Error::plain("目录排序区域设置不可用"),
+        CollationError::Unavailable => Error::plain("目录排序不可用"),
+    })?;
     // ICU can consider distinct names equal. Preserve their enumeration order
     // when selecting the first page, just as the previous stable full sort did.
     let compare = |(ad, an, ai): &(bool, String, usize), (bd, bn, bi): &(bool, String, usize)| {
