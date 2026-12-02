@@ -1,11 +1,15 @@
 import { computed, getCurrentInstance, onUnmounted, ref, shallowReactive, watch } from 'vue'
-import { readTaskHistory, updateTaskHistory } from '@/platform/web/taskHistory'
+import { kvGet, kvUpdate } from '@/platform/web/kvStore'
+import { TASK_CENTER_KV_KEY } from '@/utils/storageKeys'
 import { recordDiagnosticTask } from '../utils/localDiagnostics.ts'
 import type { GenerationStage } from '@/utils/generationTask'
 import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
 import { runtimeTaskActiveCount, runtimeTasksEnabled } from '@/stores/runtimeTaskState'
-import { registerTaskActivity } from '@/platform/taskWindowActivity'
-export { approveTaskReload, consumeTaskReloadApproval } from '@/platform/taskWindowActivity'
+import { registerTaskActivity } from '@/platform/maintenanceParticipants'
+export { approveTaskReload, consumeTaskReloadApproval } from '@/platform/maintenanceParticipants'
+
+const readTaskHistory = (): Promise<unknown> => kvGet(TASK_CENTER_KV_KEY)
+const updateTaskHistory = <T>(merge: (current: unknown) => T): Promise<T> => kvUpdate(TASK_CENTER_KV_KEY, merge)
 
 export type TaskStatus = 'idle' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'interrupted'
 export interface TaskSummary {

@@ -1,22 +1,141 @@
-import { computed, onScopeDispose, type ComputedRef, type Ref } from 'vue'
+import { computed, onActivated, onDeactivated, onScopeDispose, watch, type ComputedRef, type Ref } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
+import { apiClient } from '@/api/client'
+import { parseAssistLayout, type InterrogateResult } from '@/api/interrogateResult'
+import type { ResultRestoreOwner } from '@/composables/generation/animaSessionContract'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
-import type { AnimaPixelUpscaler } from '@/config/animaHires'
+import { ANIMA_HIRES_PRESET, type AnimaPixelUpscaler } from '@/config/animaHires'
+import { animaArtistTag } from '@/config/artistStyles'
+import { CHAR_PROMPT, LIGHTING, SHOT, STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
+import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { isActiveDrawEngine, type DrawEngine } from '@/storage/settingsRepository'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
+import type { AnimaResult, AnimaResultContext } from '@/types/anima'
 import { copyText } from '@/utils/clipboard'
-import type { HiresSource } from './promptGenerationActions'
+import { mossReferencePerformance, referenceCastPeople, referenceOutfitText, singleReferenceCastOutfit } from '@/utils/mossCast'
+import { defaultOutfit, findBlueprint, findCharacter, findOutfit } from '@/utils/popularContent'
+import { isOutfitToken, standaloneIdentityTokens } from '@/utils/popularIdentity'
+import { cloneReferenceInput } from '@/utils/promptBuilderPersistence'
+import { isCustomCastOutfit, referenceCharacterCount } from '@/utils/promptCast'
+import { normalizeKey, tokenize } from '@/utils/promptPolicy'
 import type { usePromptSdQueue } from './usePromptSdQueue'
-import type { useResultRestoreOwner } from './useResultRestoreOwner'
+
+const FREE_INTERROGATE_MIN_WINNING_SCORE = 0.6
+const FREE_INTERROGATE_MIN_SCORE_GAP = 0.2
+const FREE_INTERROGATE_COUNT = /^([1-9]\d*)(\+?)(girls?|boys?|others?|people)$/
+const FREE_INTERROGATE_MULTIPLE = /^(?:multiple_(?:girls|boys|others|people)|crowd|group)$/
+const FREE_INTERROGATE_MULTI_VIEW = /^(?:break|comic|[234]koma|panels?|multiple_(?:panels|views|frames)|split_(?:screen|view|image)|diptych|triptych|collage|montage|sequence|before_and_after|transformation|reference_sheet|character_sheet|reflection|mirror)$/
+
+function resolveFreeInterrogateTags(
+  tags: readonly string[],
+  scores: Readonly<Record<string, unknown>> | undefined,
+  characterTags: readonly string[],
+): { tags: string[]; removed: string[] } {
+  const confidence = new Map<string, number | undefined>()
+  for (const tag of tags) {
+    const key = normalizeKey(tag), value = scores?.[tag]
+    const score = typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1 ? value : undefined
+    const previous = confidence.get(key)
+    confidence.set(key, previous === undefined ? score : Math.max(previous, score ?? previous))
+  }
+  const keys = [...confidence.keys()]
+  if (keys.some(key => FREE_INTERROGATE_MULTI_VIEW.test(key))) return { tags: [...tags], removed: [] }
+  const removed = new Set<string>()
+  const wins = (winner: number | undefined, loser: number | undefined) =>
+    winner !== undefined && loser !== undefined && winner >= FREE_INTERROGATE_MIN_WINNING_SCORE && winner - loser >= FREE_INTERROGATE_MIN_SCORE_GAP
+
+  function resolve(groups: string[][]) {
+    const present = groups.map(group => group.filter(key => confidence.has(key) && !removed.has(key))).filter(group => group.length)
+    if (present.length < 2 || present.some(group => group.some(key => confidence.get(key) === undefined))) return
+    const ranked = present.map(group => ({ keys: group, score: Math.max(...group.map(key => confidence.get(key)!)) }))
+      .sort((a, b) => b.score - a.score)
+    if (!wins(ranked[0].score, ranked[1].score)) return
+    for (const group of ranked.slice(1)) for (const key of group.keys) removed.add(key)
+  }
+
+  resolve([['day', 'daytime', 'daylight', 'noon'], ['night', 'nighttime', 'midnight']])
+
+  const counts = keys.flatMap(key => {
+    const match = FREE_INTERROGATE_COUNT.exec(key)
+    return match ? [{ key, count: Number(match[1]), atLeast: Boolean(match[2]), kind: match[3].replace(/s$/, '') }] : []
+  })
+  for (const kind of new Set(counts.map(item => item.kind))) {
+    const exact = counts.filter(item => item.kind === kind && !item.atLeast)
+    resolve([...new Set(exact.map(item => item.count))].map(count => exact.filter(item => item.count === count).map(item => item.key)))
+  }
+
+  const retainedCounts = counts.filter(item => !removed.has(item.key))
+  const kinds = new Set(retainedCounts.map(item => item.kind))
+  const plural = keys.filter(key => !removed.has(key) && (FREE_INTERROGATE_MULTIPLE.test(key)
+    || retainedCounts.some(item => item.key === key && (item.count > 1 || item.atLeast))))
+  const multipleSubjects = plural.length > 0 || kinds.size > 1 || new Set(characterTags.map(normalizeKey)).size > 1
+  if (multipleSubjects) {
+    const pluralScore = Math.max(-1, ...plural.map(key => confidence.get(key) ?? -1))
+    const mixedScore = kinds.size > 1 ? Math.min(...retainedCounts.map(item => confidence.get(item.key) ?? -1)) : -1
+    if (wins(Math.max(pluralScore, mixedScore), confidence.get('solo'))) removed.add('solo')
+  } else if ((confidence.get('solo') ?? 0) >= FREE_INTERROGATE_MIN_WINNING_SCORE) {
+    resolve([['standing'], ['sitting'], ['lying']])
+    resolve([['open_mouth'], ['closed_mouth']])
+    if (!keys.some(key => /^(?:one_eye_closed|wink|winking)$/.test(key))) {
+      resolve([['open_eyes', 'wide_eyes'], ['closed_eyes', 'eyes_closed']])
+    }
+  }
+
+  return {
+    tags: tags.filter(tag => !removed.has(normalizeKey(tag))),
+    removed: tags.filter(tag => removed.has(normalizeKey(tag))),
+  }
+}
 
 type Store = ReturnType<typeof usePromptBuilderStore>
 type Anima = ReturnType<typeof useAnimaSession>
 type Engine = ReturnType<typeof useDirectorEngine>
 type Popular = ReturnType<typeof useDirectorPopular>
 type Queue = ReturnType<typeof usePromptSdQueue>
+
+interface HiresSource {
+  anima: ReturnType<Anima['resultSubmission']>
+  result: AnimaResult
+  context: AnimaResultContext | null
+}
+
+/**
+ * Owns the restore-visit lifecycle of the prompt workspace: a pending result
+ * restore stays current only while the same visit, media session and route
+ * survive. KeepAlive deactivation, route changes and desktop runtime identity
+ * switches renew or abort the visit so a late restore never lands elsewhere.
+ */
+export function useResultRestoreOwner(route: RouteLocationNormalizedLoaded) {
+  let disposed = false
+  let interrogateActive = true
+  let restoreVisit = new AbortController()
+  let restoreMediaSession = imageMediaSession()
+  function renewRestoreVisit() { restoreVisit.abort(); restoreVisit = new AbortController() }
+  function refreshRestoreMedia() {
+    const next = imageMediaSession()
+    if (next !== restoreMediaSession) { restoreMediaSession = next; renewRestoreVisit() }
+  }
+  const stopRestoreRuntime = onDesktopRuntime(refreshRestoreMedia)
+  watch(runtimeResourceIdentity, refreshRestoreMedia, { flush: 'sync' })
+  watch(() => JSON.stringify([route.path, route.query]), renewRestoreVisit, { flush: 'sync' })
+  onActivated(() => { interrogateActive = true; if (restoreVisit.signal.aborted) restoreVisit = new AbortController() })
+  onDeactivated(() => { interrogateActive = false; restoreVisit.abort() })
+  onScopeDispose(() => { disposed = true; restoreVisit.abort(); stopRestoreRuntime() }, true)
+  function getRestoreOwner(): ResultRestoreOwner {
+    const visit = restoreVisit, session = imageMediaSession()
+    return { signal: visit.signal, current: () => !disposed && interrogateActive && route.path === '/prompt-builder' && restoreVisit === visit && session === imageMediaSession() }
+  }
+  return {
+    getRestoreOwner,
+    isDisposed: () => disposed,
+    isInterrogateActive: () => interrogateActive,
+  }
+}
+
 type Restore = ReturnType<typeof useResultRestoreOwner>
 
 export interface PromptWorkspaceActionsDeps {
@@ -42,6 +161,246 @@ export interface PromptWorkspaceActionsDeps {
   restoredCount: number
 }
 
+async function applyInterrogateResult(pb: Store, result: unknown, current: () => boolean = () => true, usingMoss = false) {
+  if (!current() || !result || typeof result !== 'object') return
+  if ((result as { engine?: string }).engine === 'heuristic') {
+    pb.flash('反推暂不可用，请稍后重试')
+    return
+  }
+  const payload = result as Partial<InterrogateResult>
+  function flash(message: string, captionAdopted = false, boundAssist = false) {
+    const assistLabel = payload.assistProvider === 'chatgpt' ? ' ChatGPT' : '聊天 API'
+    const assistNote = payload.assistUsed && captionAdopted
+      ? `；已通过${assistLabel}协同补全${boundAssist ? '动作与环境描述' : '描述'}`
+      : ''
+    if (payload.warning) pb.flash(`${payload.warning}；${message}`, 5200, 'warning')
+    else pb.flash(`${message}${assistNote}`)
+  }
+  const strings = (value: unknown): string[] => Array.isArray(value) ? value.filter((tag): tag is string => typeof tag === 'string' && Boolean(tag.trim())).map(tag => tag.trim()) : []
+  const rawTags = strings(payload.tags), characterTags = strings(payload.characterTags)
+  const copyrightTags = strings(payload.copyrightTags)
+  const rawCaption = typeof payload.caption === 'string' ? payload.caption.trim() : ''
+  const sourceIdentityTerms = [...new Set([...characterTags, ...copyrightTags])]
+  const subjectMode = payload.assistSubjectMode ?? (pb.isUnbound ? 'free' : 'bound')
+  const tagMetadata = payload.mode === 'tag' || usingMoss
+  const artistTags = tagMetadata ? strings(payload.styleTags).map(animaArtistTag) : []
+  const { isCensorTag, characterConflictNote, collectInterrogateContext, mergeInterrogatedTags } = await import('@/utils/interrogateMerge')
+  if (!current()) return
+  if (pb.isUnbound) {
+    const resolved = resolveFreeInterrogateTags(rawTags, payload.scores, characterTags)
+    // Older runtimes lack copyright predictions. Only use an explicit catalogue mapping as fallback.
+    const characterKeys = new Set(characterTags.map(normalizeKey))
+    const works = copyrightTags.length ? copyrightTags : [...Object.values(STUDIO_PROMPT_SUBJECTS), ...pb.popularCharacters]
+      .filter(subject => subject.characterTokens?.some(tag => characterKeys.has(normalizeKey(tag))))
+      .flatMap(subject => subject.copyrightTokens ?? [])
+    const rating = (['general', 'sensitive', 'questionable', 'explicit'] as const)
+      .map(key => [key, payload.rating?.[key]] as const)
+      .filter((item): item is readonly [keyof InterrogateResult['rating'], number] => typeof item[1] === 'number' && Number.isFinite(item[1]) && item[1] > 0 && item[1] <= 1)
+      .sort((a, b) => b[1] - a[1])[0]?.[0]
+    const source = [...new Set([...resolved.tags, ...characterTags, ...works, ...artistTags])]
+    const tags = source.filter(tag => !isCensorTag(tag))
+    const caption = (payload.mode === 'caption' || payload.assistUsed) && !payload.captionDerived && typeof payload.caption === 'string' ? payload.caption.trim() : ''
+    const layout = payload.assistUsed ? parseAssistLayout(payload.assistLayout) : null
+    if (!tags.length && !caption && !layout) { flash('未找到可采用的反推内容，请调整阈值后重试'); return }
+    if (tagMetadata && rating && tags.length) tags.unshift(rating === 'general' ? 'safe' : rating)
+    const prior = pb.referenceInput
+    const unchangedCaption = prior?.captionInEditor && pb.visualDescription === prior.caption
+    const handwritten = usingMoss && !unchangedCaption ? pb.visualDescription : ''
+    pb.clearScene({ keepStory: true })
+    pb.setArtistStyleIds([])
+    if (!usingMoss) pb.sdParams.negativeCustom = ''
+    pb.manualTags = new Set(tags)
+    pb.referenceInput = cloneReferenceInput({
+      tags, characterTokens: characterTags, copyrightTokens: works,
+      rawTags, rawCaption, sourceIdentityTerms, subjectMode, caption,
+      captionInEditor: Boolean(caption && !usingMoss), ...(layout ? { layout } : {}),
+    })
+    pb.visualDescription = usingMoss ? handwritten : caption
+    pb.concise = false
+    const filtered = source.filter(isCensorTag).length
+    const adopted = [caption && '原图描述', tags.length && `${tags.length} 个原图词条`].filter(Boolean).join('和') || '原图布局'
+    flash(`已采用${adopted}${usingMoss && layout ? `；已识别 ${layout.items.length} 个布局区域` : ''}${handwritten.trim() ? '；已保留手写说明' : ''}${filtered ? `；已去除 ${filtered} 个马赛克、遮挡或噪点词条` : ''}${resolved.removed.length ? `；已略去 ${resolved.removed.length} 个置信度明显较低的冲突词条` : ''}`, Boolean(caption))
+    return
+  }
+  const { isReferenceWardrobeTag, splitReferenceTags } = await import('@/utils/interrogateReference')
+  if (!current()) return
+  const castCharacters = pb.cast.flatMap(member => member.source === 'studio' ? [] :
+    pb.popularCharacters.filter(character => character.id === member.characterId))
+  const castAliases = [...Object.values(STUDIO_PROMPT_SUBJECTS).flatMap(character => character.characterTokens),
+    ...castCharacters.flatMap(character => [...character.identityTokens, character.displayName, character.originalName])]
+  const reference = splitReferenceTags(rawTags, {
+    knownCharacterTags: [...characterTags, ...copyrightTags, ...castAliases,
+      ...pb.popularCharacters.flatMap(character => [...character.exactTokens, ...character.aliases])],
+    catalog: pb.tags,
+  })
+  const assistCaption = payload.assistUsed && payload.assistSubjectMode === 'bound'
+    && !payload.captionDerived && typeof payload.caption === 'string' ? payload.caption.trim() : ''
+  const assistLayout = payload.assistUsed ? parseAssistLayout(payload.assistLayout) : null
+  const characterBoxes = referenceCharacterCount(assistLayout)
+  const referenceOutfits = pb.cast.length > 1 ? referenceCastPeople(assistLayout ?? undefined) : []
+  const singleOutfit = pb.cast.length > 1 ? singleReferenceCastOutfit({
+    tags: reference.tags, rawTags, sourceIdentityTerms, layout: assistLayout ?? undefined,
+  }) : ''
+  const wardrobePreset = pb.outfitOverride?.presetId ? pb.outfitOverride : null
+  // A free caption can mix identity with clothes and scenery. Only structured tags
+  // and bound-mode de-identified assist prose/layout enter the transferable layer;
+  // never overwrite the user's own prose.
+  if (!reference.tags.length && !artistTags.length && !assistCaption && !assistLayout) {
+    flash('未找到可安全套用的非身份词条；人物特征与无法拆分的描述未写入，请核对后手动补充衣服、姿势或背景')
+    return
+  }
+  const subject = pb.subject
+  const popularChar = subject.kind === 'popular' ? findCharacter(pb.popularCharacters, subject.characterId) : null
+  const legacyOutfit = subject.kind === 'popular' && popularChar && subject.outfitId !== defaultOutfit(popularChar)?.id
+  const keepLeadOutfit = Boolean((pb.castLead?.outfitExplicit ?? legacyOutfit) || wardrobePreset)
+  const useFlatOutfit = pb.cast.length <= 1 && characterBoxes < 2 && !keepLeadOutfit
+  const blueprint = subject.kind === 'popular' && subject.blueprintId ? findBlueprint(pb.sceneBlueprints, subject.blueprintId) : null
+  const studioScene = subject.kind === 'studio' ? pb.activeScene : null
+  const context = collectInterrogateContext(subject.kind === 'popular'
+    ? {
+        kind: 'popular', character: popularChar ? {
+          identityTokens: popularChar.identityTokens,
+          exactTokens: popularChar.exactTokens,
+          aliases: popularChar.aliases,
+          outfitTokens: pb.outfitOverride?.tokens ?? (findOutfit(popularChar, subject.outfitId) ?? defaultOutfit(popularChar))?.tokens,
+        } : null,
+      }
+    : { kind: 'studio', charPrompt: pb.charPrompt })
+  const castIdentity = [...context.identityTokens, ...castCharacters.flatMap(character => character.identityTokens),
+    ...pb.cast.filter(member => member.source === 'studio').flatMap(member => tokenize(CHAR_PROMPT[member.characterId]))]
+  const priorReference = new Set((pb.referenceInput?.tags ?? []).map(normalizeKey))
+  const userTags = new Set([...pb.manualTags].filter(tag => !priorReference.has(normalizeKey(tag))))
+  const referenceArtists = pb.artistStyleIds.length || [...userTags].some(tag => normalizeKey(tag).startsWith('@')) ? [] : artistTags
+  // The new picture replaces the previous reference layer, never unrelated
+  // explicit user edits. The target's identity is supplied only by its own data.
+  const identityOnly = standaloneIdentityTokens(castIdentity)
+  const inheritedShot = pb.directorSources.shot === 'scene'
+  const inheritedLighting = pb.directorSources.lighting === 'scene'
+  // Explicit director choices participate in the same conflict rules as manual
+  // edits. Inherited scene defaults will be cleared below, so cannot veto the reference.
+  const protectedTags = new Set([
+    ...userTags,
+    ...tokenize(!inheritedShot ? SHOT.find(option => option.id === pb.selections.shot)?.prompt ?? '' : ''),
+    ...tokenize(!inheritedLighting ? LIGHTING.find(option => option.id === pb.selections.lighting)?.prompt ?? '' : ''),
+  ])
+  const merged = mergeInterrogatedTags({
+    tags: useFlatOutfit ? reference.tags : reference.tags.filter(tag => !isReferenceWardrobeTag(tag) && !isOutfitToken(tag)),
+    manualTags: protectedTags,
+    protectedManualTags: protectedTags,
+    identityTokens: subject.kind === 'popular' ? identityOnly : castIdentity,
+    sceneTokens: [],
+    shot: inheritedShot ? null : pb.selections.shot,
+    replaceOutfit: subject.kind === 'popular',
+  })
+  const next = new Set(userTags)
+  const accepted = new Set(merged.accepted)
+  const rejected = new Set([...merged.conflicts.map(item => item.tag), ...merged.filtered])
+  // Capture even clothing duplicated by the current role. Otherwise switching
+  // to a different role would lose same-family clothes, shirts or coats.
+  const referenceOutfit = subject.kind === 'popular' && useFlatOutfit ? reference.tags.filter(tag => {
+    const key = normalizeKey(tag)
+    return !rejected.has(key) && isOutfitToken(key)
+  }).map(normalizeKey) : []
+  for (const tag of accepted) if (!referenceOutfit.includes(tag)) next.add(tag)
+  for (const tag of referenceArtists) next.add(tag)
+  if (!accepted.size && !referenceOutfit.length && !referenceArtists.length && !assistCaption && !assistLayout && !singleOutfit) {
+    flash('参考词条与现有设置重复或冲突，已保留当前手动设置')
+    return
+  }
+  // A reference replaces inherited rendering input in both subject modes.
+  // Detach the studio scene only after accepting transferable tags; retain
+  // handwritten prose, edited story and explicit edits, retiring inherited story.
+  if (studioScene) {
+    const style = pb.snapshotStyleLayers(), description = pb.visualDescription
+    pb.clearScene({ keepStory: pb.story !== pb.sceneBaseStory })
+    pb.restoreStyleLayers({ ...style, randomVariation: null, referenceInput: null })
+    pb.outfitOverride = wardrobePreset
+    pb.visualDescription = description
+  }
+  if (blueprint) pb.setPopularBlueprint(null)
+  pb.clearInheritedDirectorValues()
+  if (subject.kind === 'popular') {
+    if (referenceOutfit.length) pb.setOutfitOverride(referenceOutfit, merged.replacedOutfitGroup)
+    else if (!pb.outfitOverride?.presetId) pb.clearOutfitOverride()
+  }
+  pb.manualTags = next
+  const userKeys = new Set([...userTags].map(tag => normalizeKey(pb.tagDictionary.canonicalize(tag))))
+  const sourceTags = [...pb.manualTags].filter(tag => !userKeys.has(normalizeKey(tag)))
+  pb.referenceInput = cloneReferenceInput({
+    tags: sourceTags, subjectMode, rawTags, rawCaption, sourceIdentityTerms,
+    characterTokens: characterTags, copyrightTokens: copyrightTags,
+    ...(assistCaption ? { caption: assistCaption, captionInEditor: false } : {}),
+    ...(assistLayout ? { layout: assistLayout } : {}),
+  })
+  let dressedActors = 0
+  if (pb.cast.length > 1) pb.cast.forEach((member, index) => {
+    if (referenceOutfits.length > 1) {
+      const person = referenceOutfits[index]
+      if (!member.outfitExplicit && !isCustomCastOutfit(member.outfitId) && !(index === pb.leadPosition && wardrobePreset?.presetId) && person
+        && referenceOutfitText(mossReferencePerformance(person, sourceIdentityTerms).outfit)) dressedActors++
+    } else if (member.outfitId === 'custom' && singleOutfit) {
+      pb.updateCastMember(index, { outfitPrompt: singleOutfit })
+      dressedActors++
+    }
+  })
+  const note = characterConflictNote(characterTags, castIdentity, [...context.aliases, ...castAliases,
+    ...castCharacters.flatMap(character => character.aliases)])
+  const adoptedTagCount = new Set([...accepted, ...referenceOutfit, ...referenceArtists]).size
+  const parts = [adoptedTagCount
+    ? `已采用 ${adoptedTagCount} 个参考词条，可连续切换角色；人物身份跟随目标角色`
+    : `已采用参考${assistCaption ? '画面描述' : '画面布局'}，可连续切换角色；人物身份跟随目标角色`]
+  if (usingMoss && assistLayout) parts.push(`已识别 ${assistLayout.items.length} 个布局区域`)
+  const castSize = pb.cast.length
+  if (usingMoss && characterBoxes > castSize && castSize) {
+    parts.push(`参考图有 ${characterBoxes} 位人物，可添加同框角色替换其余位置`)
+  } else if (castSize > 1 && characterBoxes < castSize) {
+    parts.push(usingMoss ? '将保留参考图氛围并为演员表重新站位' : '保留参考图氛围，各角色使用自己的服装')
+  }
+  if (dressedActors) parts.push(referenceOutfits.length > 1
+    ? '已按参考图从左到右替换 ' + dressedActors + ' 位角色的服装'
+    : '已给 ' + dressedActors + ' 位自定义服装角色套用同一套参考服装')
+  if (referenceOutfit.length) parts.push('参考服装已独立保留')
+  if (referenceArtists.length) parts.push('反推画师已放入画师段')
+  if (reference.excludedIdentity.length) parts.push(`已排除参考人物特征 ${reference.excludedIdentity.length} 项`)
+  if (reference.uncertain.length) parts.push(`另有 ${reference.uncertain.length} 项描述无法可靠区分，未自动套用`)
+  if (assistCaption) {
+    if (pb.visualDescription.trim()) parts.push('已保留手写画面描述')
+  } else if (payload.mode === 'caption') {
+    parts.push('已采用结构化标签，原始散文未覆盖手写画面描述')
+  }
+  if (merged.conflicts.length) parts.push(`保留现有设置，跳过冲突词条 ${merged.conflicts.length} 项：${merged.conflicts[0].reason}`)
+  if (merged.filtered.length) parts.push(`过滤噪点或元数据 ${merged.filtered.length} 项`)
+  if (note) parts.push(note)
+  flash(parts.join('；'), Boolean(assistCaption), true)
+}
+
+async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpscaler, signal: AbortSignal) {
+  const { blob, metadata } = source.result
+  const recipe = source.anima?.request ?? metadata
+  if (!recipe.prompt || !recipe.modelId || !Number.isSafeInteger(recipe.seed) || recipe.seed! < 0
+    || !Number.isInteger(recipe.steps) || recipe.steps < 1 || !Number.isFinite(recipe.cfg)) {
+    throw new Error('当前成片缺少原始采样配方，请先重新出图')
+  }
+  const bitmap = await createImageBitmap(blob)
+  const { width, height } = bitmap
+  bitmap.close()
+  signal.throwIfAborted()
+  const uploaded = await apiClient.request<{ ok: boolean; name: string }>('/api/anima/images/raw', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: blob, signal, timeoutMs: 30_000,
+  })
+  if (!uploaded.ok || !uploaded.name) throw new Error('放大原图上传失败')
+  return {
+    family: 'anima' as const,
+    context: source.anima?.context ?? source.context,
+    request: {
+      prompt: recipe.prompt, negative: recipe.negative, modelId: recipe.modelId, profileId: recipe.profileId,
+      loraId: recipe.loraId, loraStrength: recipe.loraStrength, character: recipe.character,
+      width, height, steps: recipe.steps, cfg: recipe.cfg, seed: recipe.seed,
+      ...ANIMA_HIRES_PRESET, hiresUpscaler: method, hiresOnly: true, initImage: uploaded.name, teaCache: false,
+    },
+  }
+}
+
 /** Owns prompt workspace user actions: generate, upscale, cancel, stash/seed reuse, interrogate & copy. */
 export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   const {
@@ -63,10 +422,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   async function handleInterrogateResult(result: unknown, requestCurrent: () => boolean) {
     const current = () => !restore.isDisposed() && restore.isInterrogateActive() && requestCurrent()
     if (!current()) return
-    const [{ applyInterrogateResult }] = await Promise.all([
-      import('@/composables/prompt/applyInterrogateResult'),
-      pb.loadPopularCatalog(),
-    ])
+    await pb.loadPopularCatalog()
     if (current()) await applyInterrogateResult(pb, result, current, route.query.engine === 'moss')
   }
 
@@ -158,8 +514,10 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
       catch { pb.flash('角色词条暂时无法读取，请重试。'); return }
       if (restore.isDisposed() || !pb.isUnbound || pb.subject !== subject || activeEngine !== drawEngine.value) return
     }
-    const { callGenerateAction } = await import('./promptGenerationActions')
-    await callGenerateAction({ pb, applyManagedRoute, livePrompt, generationBusy, generateAnima: animaSession.generate })
+    if (generationBusy.value) return
+    if (pb.directorMode === 'basic') await applyManagedRoute({ silent: true })
+    if (!livePrompt.value) { pb.flash('请先选择场景或填写故事'); return }
+    await animaSession.generate()
   }
 
   async function upscaleCurrentResult(method: AnimaPixelUpscaler): Promise<void> {
@@ -179,8 +537,6 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     hiresPreparation = preparation
     hiresPreparing.value = true
     try {
-      const { prepareResultUpscale } = await import('./promptGenerationActions')
-      if (!current()) return
       const submission = await prepareResultUpscale(source, method, preparation.signal)
       if (!current()) return
       cancelHiresPreparation()

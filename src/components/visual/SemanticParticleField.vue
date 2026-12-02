@@ -23,15 +23,12 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, onUnmounted, ref, watch } from 'vue'
-import { retargetParticles, simulateParticles, type RuntimeParticle } from '@/utils/particleSimulation'
+import { createParticleSnapshot, drawParticleBody, preferredParticleCount, retargetParticles, simulateParticles, type ParticleBodyStyle, type PortraitReferenceSize, type RuntimeParticle } from '@/utils/particleSimulation'
 import { createParticleShape, type ParticlePoint, type ParticleShapeId } from '@/utils/particleShapes'
 import { loadPortraitCloud, portraitCloudIdentity, samplePortraitPoints, legibleParticleColor, lightPortraitColor, type PortraitCloud } from '@/utils/particlePortrait'
 import { registerParticleFrame } from '@/utils/particleScheduler'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { useParticlePerformanceLifecycle } from '@/composables/useParticlePerformanceLifecycle'
-import { preferredParticleCount, type PortraitReferenceSize } from '@/utils/particleDensity'
-import { createParticleSnapshot } from '@/utils/particleSnapshot'
-import { drawParticleBody, type ParticleBodyStyle } from '@/utils/particleBody'
 import { createParticleGpuRenderer } from '@/utils/particleGpu'
 
 const props = withDefaults(defineProps<{

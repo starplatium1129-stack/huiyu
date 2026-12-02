@@ -322,12 +322,11 @@ const CompanionWorkspaceSettings = defineAsyncComponent(() => import('@/componen
 const StudioPopover = defineAsyncComponent(() => import('@/components/ui/StudioPopover.vue'))
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import { usePetGestures } from '@/composables/chat/usePetGestures'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
 import { companionWindow } from '@/platform/desktop/capabilities'
 import type { CompanionReadyKind } from '@/types/desktop'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { submitChatOnEnter } from '@/utils/chatInput'
+import { submitChatOnEnter } from '@/composables/chat/chatWindowHelpers'
 const ChatCharacterStage = defineAsyncComponent(() => import('@/components/ChatCharacterStage.vue'))
 const ChatCardPortrait = defineAsyncComponent(() => import('@/components/ChatCardPortrait.vue'))
 const ChatMessageAttachments = defineAsyncComponent(() => import('@/components/ChatMessageAttachments.vue'))
@@ -335,7 +334,7 @@ const ChatMessageAttachments = defineAsyncComponent(() => import('@/components/C
 const Live2DQualityControl = defineAsyncComponent(() => import('@/components/Live2DQualityControl.vue'))
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 const loadSpeechInputSettings = () => import('@/components/SpeechInputSettings.vue')
-import { useCompanionWorkspace } from "@/composables/chat/useCompanionWorkspace"
+import { useCompanionWorkspace, usePetGestures } from "@/composables/chat/useCompanionWorkspace"
 const {
 chatListRef,characterStageRef,activeChar,
 desktopBridge,

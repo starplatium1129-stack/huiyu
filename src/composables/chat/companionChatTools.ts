@@ -1,5 +1,5 @@
-import { executeCompanionTool, type CompanionToolResult } from './executeCompanionTool'
-import type { captureCompanionImageSource } from './companionChatImages'
+import { companionToolAllowed, executeCompanionTool, loadCompanionToolPermissions, type CompanionToolResult } from './executeCompanionTool'
+import type { captureCompanionImageSource } from './chatTurnExecution'
 import type { ArtworkRepository } from '@/storage/artworkRepository'
 import type { CompanionChatImage } from '@/types/companionDrawing'
 import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'
@@ -7,7 +7,6 @@ import { readWorkspaceMediaSource } from '@/platform/desktop/workspaceMediaRead'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
 import { chatResetRevision } from '@/utils/chatReset'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
-import { loadCompanionToolPermissions, companionToolAllowed } from './useCompanionToolPermissions'
 
 /** Loaded only when a tool reads the reference already selected by its turn. */
 export async function readCompanionImage(image: CompanionChatImage, repository: ArtworkRepository, authority: string | undefined,

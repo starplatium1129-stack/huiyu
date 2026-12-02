@@ -1,12 +1,47 @@
+import { watch, type Ref } from 'vue'
 import type { ArtworkRecord } from '@/types/artwork'
+import type { ArtworkDerivativeLease, ArtworkRepository } from '@/application/artwork/artworkRepository'
 import type { TrashEntry } from '@/storage/artworkRepository'
 import type { LoraMeta } from '@/stores/sceneStore'
 import type { CharacterDirectoryEntry } from '@/types/character'
 import { artworkSearchText } from '@/application/artwork/searchIndex'
-import { artworkTags } from './artworkTags'
 import { tagKey } from '@/utils/animaPromptOrder'
 import { splitBreaks, tokenize } from '@/utils/promptPrimitives'
 import { STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
+
+type ArtworkMediaIdentity = Pick<ArtworkRecord, 'id' | 'image_id' | 'image_url' | 'image_data'>
+
+/** Compare source fields directly; embedded image data is never hashed or copied. */
+export function sameArtworkMedia(left: ArtworkMediaIdentity | undefined, right: ArtworkMediaIdentity | undefined): boolean {
+  return Boolean(left && right && left.id === right.id && left.image_id === right.image_id
+    && left.image_url === right.image_url && left.image_data === right.image_data)
+}
+
+/** Snapshot media ownership separately from mutable metadata and revoke only changed sources. */
+export function watchArtworkMedia(history: Ref<ArtworkRecord[]>, invalidate: (id: string | number) => void) {
+  let sources = new Map<string | number, ArtworkMediaIdentity>()
+  watch(() => history.value.map(({ id, image_id, image_url, image_data }) => ({ id, image_id, image_url, image_data })), records => {
+    const previous = sources
+    sources = new Map(records.map(record => [record.id, record]))
+    for (const [id, record] of previous) if (!sameArtworkMedia(record, sources.get(id))) invalidate(id)
+  }, { immediate: true, flush: 'sync' })
+  return (record: ArtworkRecord) => sameArtworkMedia(record, sources.get(record.id))
+}
+
+/** Tags are saved metadata, never inferred by splitting the generation prompt. */
+export function artworkTags(item: ArtworkRecord): string[] {
+  const values = [...(Array.isArray(item.collectionTags) ? item.collectionTags : []), ...(Array.isArray(item.manual_tags) ? item.manual_tags : []), ...(Array.isArray(item.tags) ? item.tags : [])]
+  return [...new Set(values.filter((tag): tag is string => typeof tag === 'string').map(tag => tag.trim()).filter(Boolean))]
+}
+
+/** The web repository stores Data URLs. Both owners use the same release path. */
+export async function readGalleryDerivative(repository: ArtworkRepository, id: string,
+  width?: number, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null> {
+  if (repository.getImageDerivative) return repository.getImageDerivative(id, width, signal)
+  const url = width === undefined ? await repository.getThumbnail(id) : await repository.getPreview?.(id, width, signal)
+  signal?.throwIfAborted()
+  return url?.startsWith('data:image/') ? { url, bytes: url.length * 2, release() {} } : null
+}
 
 /** Legacy numeric IDs and their serialized references identify the same artwork. */
 export const artworkIdKey = (id: string | number): string => String(id).trim()

@@ -1,17 +1,14 @@
 import { configureArtworkRepository } from '@/storage/artworkRepository'
 import { createWebArtworkRepository } from './web/artworkRepository'
-import { assertMigrationAuthority } from './web/migrationAuthority'
-import { hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
+import { assertMigrationAuthority, hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
 import { activateProfileStorage, hasPendingProfileWrites, hasProfileRecoveryData, profileRuntimeActive, profileWriteStatus, refreshProfileStorage, setProfileConnectionBlocked } from './web/profileStorage'
 import { createProfilePort } from './web/profilePort'
 import { workspaceRequest } from '@/api/workspace'
 import { getDesktopRuntime, getDesktopWindowRole, initializeDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from './desktop/runtime'
-import { hostApi } from './desktop/hostApi'
+import { hostApi, isNativeDesktopOrigin } from './desktop/hostApi'
 import { onProfileChange } from './desktop/profileChanges'
 import type { ProfileDomain } from '../../types/profile'
-import { consumeTaskReloadApproval, windowTasksBusy } from './taskWindowActivity'
-import { isNativeDesktopOrigin } from './desktopOrigins.ts'
-import { artworkCleanupFrozen, maintenanceFrozen } from './maintenanceParticipants'
+import { artworkCleanupFrozen, consumeTaskReloadApproval, maintenanceFrozen, windowTasksBusy } from './maintenanceParticipants'
 
 export function isDesktopHost(): boolean {
   return '__TAURI_INTERNALS__' in window || Boolean(hostApi()) || isNativeDesktopOrigin(location.origin)

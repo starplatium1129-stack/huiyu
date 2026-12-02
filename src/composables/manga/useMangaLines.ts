@@ -4,7 +4,7 @@ import { fetchMangaTaskResult, mangaLineIndex } from '@/api/mangaTasks'
 import { inspectMangaImage, previewMangaLines, type MangaImage } from './mangaImage'
 import { downloadMangaPng, mangaLineResult } from './mangaResult'
 import type { ArtworkRecord } from '@/types/artwork'
-import { createImageTaskArchiver } from '@/composables/tasks/imageTaskArtwork'
+import { createImageTaskArchiver } from '@/composables/tasks/useImageTaskSession'
 
 export type MangaLineMode = 'none' | 'auto' | 'external'
 const message = (e: unknown) => e instanceof Error ? e.message : '线稿操作失败'

@@ -4,7 +4,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
 import type { SmartAlbumRule } from '@/application/artwork/smartAlbums'
-import { UNASSIGNED_CHARACTER_ID } from '@/composables/gallery/galleryAlbumRules'
+import { UNASSIGNED_CHARACTER_ID } from '@/composables/gallery/galleryStorage'
 import { emptyGenerationConditions, GENERATION_FILTER_FIELDS, generationConditionLabel, type GalleryFilterSnapshot, type GenerationFilterField } from '@/composables/gallery/galleryGenerationConditions'
 
 const panels = shallowRef<{ collection: typeof import('./GalleryCollectionFilters.vue')['default']; generation: typeof import('./GalleryGenerationFilters.vue')['default'] } | null>(null)

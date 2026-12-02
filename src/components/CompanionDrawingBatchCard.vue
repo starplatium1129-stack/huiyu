@@ -62,7 +62,7 @@
 import { computed, defineAsyncComponent, nextTick, ref, useId } from 'vue'
 import type { CompanionBatchJob } from '@/api/companionDrawingApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { drawingBatchActive, useCompanionDrawingCard } from '@/composables/chat/useCompanionDrawingCard'
+import { drawingBatchActive, useCompanionDrawingCard } from '@/composables/chat/companionDrawingBatch'
 import { parseCompanionChatImages, type CompanionChatImage } from '@/types/companionDrawing'
 
 const CompanionChatImages = defineAsyncComponent(() => import('./CompanionChatImages.vue'))

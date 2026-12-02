@@ -1,7 +1,7 @@
 import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, watch, type Ref } from 'vue'
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 import { FluidSpring } from '@/utils/fluidSpring'
-import { GALLERY_SPRING } from '@/utils/controlSprings'
+import { GALLERY_SPRING } from '@/utils/fluidSpring'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 
 export interface CoverFlowTravel { readonly from:number; readonly to:number; readonly velocity:number; readonly coast:number; readonly duration:number; readonly samples:readonly number[] }

@@ -5,11 +5,8 @@ import { readBrowserImageReferences } from '../../utils/storageReferences.ts'
 import { imgDeleteMany, imgGetRecord, imgPutRecord } from './imageStore.ts'
 import { parseArtworkRecords, type ArtworkRecord } from '../../types/artwork.ts'
 import { ARTWORK_DELETE_BATCH_SIZE, ARTWORK_RESTORE_BATCH_SIZE, type ArtworkRepository, type ArtworkSoftDeleteResult, type ArtworkRestoreResult, type TrashEntry, type ArtworkTrashSelection } from '../../application/artwork/artworkRepository.ts'
-import { type ArtworkKvAdapter, type ArtworkImageAdapter, ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ARTWORK_TRASH_RETENTION_DAYS, record, comparableId, recordId, imageId, unique, arrayValue, callSafely } from './artworkStorage.ts'
-import { createArtworkReads } from './artworkReads.ts'
-import { createArtworkMedia } from './artworkMedia.ts'
-import type { createArtworkOrganization } from './artworkOrganization.ts'
-import type { createArtworkProjects } from './artworkProjects.ts'
+import { type ArtworkKvAdapter, type ArtworkImageAdapter, ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ARTWORK_TRASH_RETENTION_DAYS, record, comparableId, recordId, imageId, unique, arrayValue, callSafely, createArtworkReads, createArtworkMedia } from './artworkStorage.ts'
+import type { createArtworkOrganization, createArtworkProjects } from './artworkMutations.ts'
 import { ArtworkTrashConflictError } from '../../application/artwork/artworkMutationOutcome.ts'
 
 
@@ -154,7 +151,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     return readBrowserImageReferences(localStorage, sessionStorage, assertArtworkCleanupCurrent)
   }
   async function purgeExpiredTrashNow(): Promise<{ purged: number }> {
-    const { purgeWebTrash } = await import('./artworkTrashPurge.ts')
+    const { purgeWebTrash } = await import('./artworkMutations.ts')
     assertArtworkCleanupCurrent()
     const trash = await readTrash()
     const deadline = Date.now() - ARTWORK_TRASH_RETENTION_DAYS * 24 * 60 * 60 * 1000
@@ -167,7 +164,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
   function purgeTrash(entries: ArtworkTrashSelection[]): Promise<{ purged: number }> {
     const snapshot = structuredClone(entries)
     return enqueue(async () => {
-      const { purgeWebTrash } = await import('./artworkTrashPurge.ts')
+      const { purgeWebTrash } = await import('./artworkMutations.ts')
       assertArtworkCleanupCurrent()
       let purged = 0
       for (let offset = 0; offset < snapshot.length; offset += ARTWORK_DELETE_BATCH_SIZE) {
@@ -293,14 +290,14 @@ export function createWebArtworkRepository(): ArtworkRepository {
   function loadOrganization() {
     // Both public methods already own enqueue below; keep one undo authority,
     // and do not recursively acquire its library lock after loading.
-    return organization ??= import('./artworkOrganization.ts')
+    return organization ??= import('./artworkMutations.ts')
       .then(({ createArtworkOrganization }) => createArtworkOrganization({ kv, enqueue: work => work() }))
       .catch(error => { organization = undefined; throw error })
   }
   let projects: Promise<ReturnType<typeof createArtworkProjects>> | undefined
   function loadProjects() {
     // Admission precedes loading; the caller already owns the same library lock.
-    return projects ??= import('./artworkProjects.ts')
+    return projects ??= import('./artworkMutations.ts')
       .then(({ createArtworkProjects }) => createArtworkProjects(kv, work => work()))
       .catch(error => { projects = undefined; throw error })
   }
@@ -327,7 +324,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     },
     resolveArtworkImport: (input, command, access) => {
       const snapshot = structuredClone(input), action = { ...command }
-      return import('./artworkImport.ts').then(({ importWebArtwork }) => {
+      return import('./artworkMutations.ts').then(({ importWebArtwork }) => {
         access.check()
         return enqueue(() => importWebArtwork(snapshot, action, access))
       })

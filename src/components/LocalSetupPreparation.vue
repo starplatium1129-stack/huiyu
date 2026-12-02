@@ -111,8 +111,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import StudioProgressDownload from '@/components/ui/StudioProgressDownload.vue'
 import type { LocalSetupModel, LocalSetupResponse, LocalSetupVerificationResult, LocalSetupDownloadResult } from '../../types/local-setup.ts'
 import { modelPreparationState as state, formatSetupBytes as formatBytes } from '../utils/localSetupPreparation.ts'
-import { useLocalSetupVerification } from '../composables/useLocalSetupVerification.ts'
-import { useLocalSetupDownload } from '../composables/useLocalSetupDownload.ts'
+import { useLocalSetupDownload, useLocalSetupVerification } from '../composables/useLocalSetupDownload.ts'
 import { copyText } from '../utils/clipboard.ts'
 
 const props = defineProps<{ snapshot: LocalSetupResponse; desktop: boolean; blocked: boolean; workspacePending?: boolean; workspaceUnconfirmed?: boolean }>()

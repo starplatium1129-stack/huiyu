@@ -9,7 +9,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
-import { useDrawingNavigation } from '@/composables/prompt/useDrawingNavigation'
+import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
 
 const props = defineProps<{ drawing: NativeDrawing; busy: boolean }>()

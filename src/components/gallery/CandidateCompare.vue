@@ -25,10 +25,8 @@
 import { computed, nextTick, onDeactivated, onUnmounted, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CandidateViewport from './CandidateViewport.vue'
-import { sameArtworkMedia } from '@/composables/gallery/artworkMediaIdentity'
-import { useCandidateMedia } from '@/composables/gallery/useCandidateMedia'
-import { useCandidateViewport } from '@/composables/gallery/useCandidateViewport'
-import { candidateParameterRows } from '@/composables/gallery/candidateParameters'
+import { sameArtworkMedia } from '@/composables/gallery/galleryHelpers'
+import { candidateParameterRows, useCandidateMedia, useCandidateViewport } from '@/composables/gallery/useCandidateCompare'
 import { artworkContinueTarget } from '@/utils/artworkNavigation'
 
 import type { ArtworkRecord } from '@/types/artwork'

@@ -2,7 +2,7 @@ import { nextTick, onActivated, onDeactivated, onMounted, onScopeDispose, watch 
 import { useRoute } from 'vue-router'
 import { navigationRelation, type NavigationRelation } from '@/router/navigationItems'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { cssTimeToMilliseconds } from '@/utils/motionTiming'
+import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 import { markUiFluidityForPath } from '@/utils/uiFluidityMeasurement'
 
 const MAX_STAGGER_SURFACES = 4

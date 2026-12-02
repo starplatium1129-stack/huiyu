@@ -68,7 +68,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
 import { RouterLink } from 'vue-router'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import { openGenerationTasks, type GenerationPresentation } from '@/composables/prompt/useGenerationPresentation'
+import { openGenerationTasks, type GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
 // 主行动同步加载；组件统一管理停靠与独立两种内部布局。
 import '@/assets/css/director/components/GenerationActionBar.css'
 

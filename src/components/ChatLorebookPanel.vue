@@ -166,7 +166,7 @@ import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ChatLoreKeywordsInput from '@/components/ChatLoreKeywordsInput.vue'
 import { confirmAction } from '@/composables/useConfirm'
-import { useChatRoomDismissGuard } from '@/composables/chat/useChatRoomDismissGuard'
+import { useChatRoomDismissGuard } from '@/composables/chat/chatWindowHelpers'
 import { listCompanionUiCharacters } from '@/utils/companionRegistry'
 import { downloadBlob } from '@/utils/downloadBlob'
 import {

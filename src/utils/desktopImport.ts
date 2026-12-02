@@ -8,8 +8,31 @@ import { registerMigrationArtworkSource } from '../platform/web/migrationBarrier
 import { LOCAL_IMAGE_IMPORT_PENDING_PREFIX } from './storageKeys'
 import { imageFormat, withImageMime } from './imageFormat'
 import { imageBlobDigest } from './imageBlobDigest'
-import { measureImageBlob } from './measureImageBlob'
-import { buildImportedRecord, filterImageFiles, type ImportResult, type ImportSourceFile } from './desktopImportCore'
+import type { ArtworkRecord } from '../types/artwork.ts'
+import { measureImageBlob } from './imageThumb'
+
+const MAX_IMPORT_BATCH = 8
+const MAX_IMPORT_BYTES = 24 * 1024 * 1024
+
+export interface ImportResult { imported: number; skipped: number; pending: string[] }
+export interface ImportSourceFile { name: string; size: number; type: string; blob: Blob }
+
+function isImageFile(file: ImportSourceFile): boolean {
+  return (/^image\/(?:png|jpeg|webp|gif|bmp|avif)$/i.test(file.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name))
+    && file.size > 0 && file.size <= MAX_IMPORT_BYTES
+}
+function filterImageFiles(files: readonly ImportSourceFile[]): ImportSourceFile[] {
+  return files.filter(isImageFile).slice(0, MAX_IMPORT_BATCH)
+}
+function buildImportedRecord(file: ImportSourceFile, imageId: string, measured: { width: number | null; height: number | null }): ArtworkRecord {
+  const now = Date.now()
+  const size = measured.width && measured.height ? `${measured.width}×${measured.height}` : '本地导入'
+  return {
+    id: `local-${crypto.randomUUID()}`, timestamp: now,
+    prompt: `本地导入：${file.name.replace(/\.(png|jpe?g|webp|gif|bmp|avif|heic)$/i, '')}`,
+    size, width: measured.width, height: measured.height, rating: {}, favorite: false, image_id: imageId, image_url: '', version: 1,
+  }
+}
 
 interface Pending {
   id: string

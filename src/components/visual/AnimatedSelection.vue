@@ -15,7 +15,7 @@
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { frame, cancelFrame } from 'motion'
 import { createFluidMotion } from '@/utils/fluidSpring'
-import { SELECTION_SPRING } from '@/utils/controlSprings'
+import { SELECTION_SPRING } from '@/utils/fluidSpring'
 import '@/assets/css/studio-segments.css'
 
 const props = withDefaults(defineProps<{

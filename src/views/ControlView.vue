@@ -74,9 +74,8 @@ import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ControlWelcome from '@/components/control/ControlWelcome.vue'
 import ControlOperation from '@/components/control/ControlOperation.vue'
-import { controlSections, useControlNavigation } from '@/composables/useControlNavigation'
+import { controlSections, useControlNavigation, useLocalSetupPanelLoading } from '@/composables/useControlNavigation'
 import { provideControlContext } from '@/composables/useControlContext'
-import { useLocalSetupPanelLoading } from '@/composables/useLocalSetupPanelLoading'
 const router = useRouter()
 const { status } = provideControlContext()
 const { statusError, serviceChecking, opBusy, pollStatus } = status

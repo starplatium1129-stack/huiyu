@@ -1,9 +1,50 @@
 import { onScopeDispose, ref, type Ref } from 'vue'
+import { workspaceRequest } from '@/api/workspace'
 import type { BackupExportProgress } from '@/utils/backupExport'
 import { buildArtworkFileName } from '@/utils/artworkFileName'
+import { artworkRepository } from '@/storage/artworkRepository'
+import { imgCount, imgPage } from '@/platform/web/imageStore'
 import { readWebBackupImage } from '../platform/web/profileBackupSource'
-import { captureBackupSource } from './backupSource'
+import { exportArtworkImages, workspaceBackupActive } from '../platform/desktop/backupActions'
+import { onDesktopRuntime } from '../platform/desktop/runtime'
+import { imageMediaSession } from '../platform/imageMediaSession'
 import { hostApi } from '@/platform/desktop/hostApi'
+
+/** Each backup operation retains its source until its own completion or cancellation. */
+export function captureBackupSource(controller: AbortController, desktop: boolean) {
+  const repository = artworkRepository, session = imageMediaSession()
+  const checkOwner = () => {
+    if (repository !== artworkRepository || session !== imageMediaSession() || desktop !== workspaceBackupActive())
+      controller.abort(new Error('备份来源连接已变化，请回到原资料后重新操作'))
+  }
+  const release = onDesktopRuntime(checkOwner)
+  return { repository, release, signal: controller.signal, check: () => { checkOwner(); controller.signal.throwIfAborted() } }
+}
+
+interface ExportImage { id: string; name: string; created_at: string | number; blob?: Blob | null }
+interface ExportPage { items: Array<{ imageId: string; title: string; timestamp: string | number | null }>; nextCursor: string | null; revision: number; total: number | null }
+async function* backupImagePages(desktop: boolean, signal: AbortSignal): AsyncGenerator<{ entries: ExportImage[]; total: number }> {
+  let cursor: string | null = null, revision: number | undefined, total = desktop ? 0 : await imgCount()
+  do {
+    signal.throwIfAborted()
+    if (desktop) {
+      const page: ExportPage = await workspaceRequest<ExportPage>(
+        { kind: 'readArtworkExportPage', ...(cursor === null ? {} : { cursor, revision }) }, signal)
+      if (!Number.isSafeInteger(page.revision) || page.revision < 0 || revision !== undefined && revision !== page.revision
+        || !Array.isArray(page.items) || page.items.length > 64 || page.items.some(row => typeof row.imageId !== 'string' || !row.imageId)
+        || page.nextCursor !== null && typeof page.nextCursor !== 'string') throw new Error('原图导出分页无效，请重新读取')
+      revision = page.revision
+      if (cursor === null) { if (!Number.isSafeInteger(page.total) || page.total! < 0) throw new Error('原图导出计数无效'); total = page.total! }
+      yield { entries: page.items.map(row => ({ id: row.imageId, name: row.title, created_at: row.timestamp ?? '' })), total }
+      if (page.nextCursor !== null && cursor !== null && page.nextCursor <= cursor) throw new Error('原图导出游标未前进')
+      cursor = page.nextCursor
+    } else {
+      const page = await imgPage(cursor ?? undefined, 1)
+      yield { entries: page.entries, total }
+      cursor = page.nextCursor
+    }
+  } while (cursor !== null)
+}
 
 interface BackupImageExportOptions {
   busy: Ref<boolean>
@@ -56,12 +97,10 @@ export function useBackupImageExport({ busy, desktopActive, onFlash }: BackupIma
     try {
       check()
       if (desktop && nativeImageExport) {
-        const { exportArtworkImages } = await import('@/platform/desktop/artworkImageExport')
         const message = await exportArtworkImages(controller.signal, value => { if (!disposed) imageExportProgress.value = value })
         if (!disposed) onFlash(message)
         return
       }
-      const { backupImagePages } = await import('./backupImagePages')
       check()
       for await (const { entries, total } of backupImagePages(desktop,controller.signal)) for (const record of entries) {
         imageExportProgress.value = { completed, total }

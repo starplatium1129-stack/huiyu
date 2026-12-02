@@ -2,23 +2,239 @@ import type { ComputedRef, Ref } from 'vue'
 import type { useChatStorage } from './useChatStorage'
 import type { useVoice } from '../useVoice'
 import type { ChatUserProfile } from '@/utils/chatUserProfile'
-import type { ChatConnectionOptions, createChatTurnConnection } from './chatTurnConnection'
 import { runtimeFetch } from '../../platform/runtimeUrl.ts'
 import type { CompanionToolResult as ToolCallResult } from './executeCompanionTool'
 import type { CharacterConfig } from '../../config/characters.ts'
+import { chatApiAddressError, chatApiEndpoint, chatApiPreset, chatApiVendorFor } from '@/config/chatApi'
+import { loadSavedApiKeyDrafts } from '@/utils/chatApiDrafts'
+import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
 import {
   isAbortError,
   parseNdjsonResponse,
   streamErrorCode,
   streamErrorMessage,
 } from '../../utils/stream.ts'
-import type { ChatMessage } from './chatStorageTypes'
-import { MAX_CHAT_DRAWINGS, parseCompanionChatImages, type CompanionChatSendOptions } from '@/types/companionDrawing'
+import type { ChatMessage, ChatProvider } from './chatStorageTypes'
+import { MAX_CHAT_DRAWINGS, parseCompanionChatImage, parseCompanionChatImages, type CompanionChatImage, type CompanionChatSendOptions } from '@/types/companionDrawing'
 import type { CompanionToolContext } from './companionChatTools'
-import type { startTurnWatchdog } from './chatTurnWatchdog'
-import { buildChatFallbackCandidates, shouldFallbackOnError, type ChatFallbackCandidate } from './chatTurnFallback'
+import { artworkRepository } from '@/storage/artworkRepository'
+import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'
+import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { imageMediaSession } from '@/platform/imageMediaSession'
 import { abortableTask } from '@/utils/abortableTask'
 import type { ChatRpState } from '@/utils/chatRpSettings'
+
+export interface ChatConnectionOptions {
+  storage: Pick<ReturnType<typeof useChatStorage>, 'setApiSettings' | 'setModel'>
+  onError: (message: string, kind?: string, timeout?: number, code?: string) => void
+  chatProvider: Ref<ChatProvider>
+  currentModel: Ref<string>
+  chatgptModel?: Ref<string>
+  chatgptClientId?: Ref<string>
+  apiBaseUrl: Ref<string>
+  hostApiBaseUrl?: Ref<string>
+  hostApiConfigured?: Ref<boolean>
+  hostApiModel?: Ref<string>
+  apiModel: Ref<string>
+  apiKey: Ref<string>
+  webSearchEnabled: Ref<boolean>
+  /** 使用站主托管配置（访客模式）：前端不带 key，服务端代填 */
+  useHostConfig: Ref<boolean>
+  /** 启用桌宠本地工具（companionTools）：仅桌面应用 + API/ChatGPT 模式生效 */
+  companionTools: Ref<boolean>
+  /** 模型推理强度（off/low/medium/high，用户可调；API/ChatGPT 模式生效） */
+  reasoning: Ref<'off' | 'low' | 'medium' | 'high'>
+}
+
+export function createChatTurnConnection(options: ChatConnectionOptions) {
+  function captureConnection() {
+    return { provider: options.chatProvider.value, currentModel: options.currentModel.value,
+      chatgptModel: options.chatgptModel?.value || '', chatgptClientId: options.chatgptClientId?.value || '',
+      baseUrl: options.apiBaseUrl.value, apiModel: options.apiModel.value, apiKey: options.apiKey.value,
+      hostConfig: options.useHostConfig.value, webSearch: options.webSearchEnabled.value,
+      tools: options.companionTools.value, reasoning: options.reasoning.value, hostBaseUrl: options.hostApiBaseUrl?.value || '' }
+  }
+  type TurnConnection = ReturnType<typeof captureConnection>
+  const connectionMatches = (connection: TurnConnection) => {
+    const live = captureConnection()
+    return (Object.keys(connection) as Array<keyof TurnConnection>).every(key => live[key] === connection[key])
+  }
+
+  // A stream may canonicalize its own model, but never a newer connection draft.
+  function applyModelWriteback(rawModel: unknown, hostMode: boolean, useVision: boolean, connection: TurnConnection) {
+    if (connection.provider === 'muse' || connection.provider === 'chatgpt') return
+    if (connection.provider === 'api' && !hostMode && !useVision && String(rawModel) === connection.apiModel) return
+    const ownsDraft = connectionMatches(connection)
+    if (connection.provider === 'api' && !hostMode && !useVision) {
+      connection.apiModel = String(rawModel)
+      if (!ownsDraft) return
+      options.apiModel.value = connection.apiModel
+      void Promise.resolve(options.storage.setApiSettings({
+        baseUrl: connection.baseUrl, model: connection.apiModel, apiKey: connection.apiKey,
+      }, 'model')).catch(() => { if (connectionMatches(connection)) options.onError('模型配置未能安全保存，当前回复不受影响，请稍后重试。') })
+    } else if (connection.provider !== 'api' || hostMode) {
+      connection.currentModel = String(rawModel)
+      if (!ownsDraft) return
+      options.currentModel.value = connection.currentModel
+      options.storage.setModel(connection.currentModel)
+    }
+  }
+  return { captureConnection, connectionMatches, applyModelWriteback }
+}
+
+// Include module loading, connection/queue waits and interrupted streams.
+const CHAT_FIRST_EVENT_TIMEOUT_MS = 180_000
+const CHAT_STREAM_IDLE_MS = 180_000
+const WATCHDOG_INTERVAL_MS = 4_000
+
+export function startTurnWatchdog(controller: AbortController) {
+  const state = { firstEventAt: 0, idleTimedOut: false, lastEventAt: Date.now() }
+  const handle = window.setInterval(() => {
+    const silentFor = Date.now() - state.lastEventAt
+    if ((!state.firstEventAt && silentFor > CHAT_FIRST_EVENT_TIMEOUT_MS)
+      || (state.firstEventAt && silentFor > CHAT_STREAM_IDLE_MS)) {
+      state.idleTimedOut = true
+      controller.abort()
+    }
+  }, WATCHDOG_INTERVAL_MS)
+  return {
+    touch() {
+      const now = Date.now()
+      if (!state.firstEventAt) state.firstEventAt = now
+      state.lastEventAt = now
+    },
+    stop() { window.clearInterval(handle) },
+    get sawFirstEvent() { return Boolean(state.firstEventAt) },
+    get idleTimedOut() { return state.idleTimedOut },
+  }
+}
+
+/** A turn selects its reference now; later tool rounds only read that same owner. */
+export function captureCompanionImageSource(raw: CompanionChatImage | undefined, expectedAuthority: string | undefined, controller: AbortController) {
+  const image = parseCompanionChatImage(raw)
+  if (!image) return undefined
+  const repository = artworkRepository, session = imageMediaSession()
+  const signal = controller.signal
+  function checkOwner() {
+    if (repository !== artworkRepository || session !== imageMediaSession()) controller.abort()
+  }
+  const stopRuntime = onDesktopRuntime(checkOwner)
+  function check() {
+    checkOwner()
+    signal.throwIfAborted()
+  }
+  async function read(): Promise<string | Readonly<MediaSource>> {
+    check()
+    const { readCompanionImage } = await import('./companionChatTools')
+    check()
+    return readCompanionImage(image!, repository, expectedAuthority, signal, check)
+  }
+  return { read, release: () => { stopRuntime(); controller.abort() } }
+}
+
+export interface ChatFallbackCandidate {
+  kind: 'api' | 'host'
+  label: string
+  baseUrl: string
+  model: string
+  apiKey: string
+}
+
+interface PrimaryConnectionSnapshot {
+  provider: ChatProvider
+  baseUrl: string
+  apiModel: string
+  apiKey: string
+  hostConfig: boolean
+  hostBaseUrl: string
+}
+
+const NON_FALLBACK_CODES = new Set([
+  'ABORTED',
+  'DESKTOP_DRAINING',
+  'LOCAL_ONLY',
+  'TOOL_DESTINATION_CHANGED',
+  'INVALID_REQUEST',
+  'UPSTREAM_REQUEST_SIZE',
+  'PRIVATE_UPSTREAM_FORBIDDEN',
+])
+
+function shouldFallbackOnError(error: unknown, aborted: boolean, watchdogIdleTimedOut: boolean, sawFirstEvent: boolean): boolean {
+  if (aborted) return watchdogIdleTimedOut && !sawFirstEvent
+  const code = streamErrorCode(error)
+  if (code && NON_FALLBACK_CODES.has(code)) return false
+  return true
+}
+
+function candidateKey(baseUrl: string, model: string): string {
+  return `${chatApiEndpoint(baseUrl) || baseUrl.trim().toLowerCase()}|${model.trim().toLowerCase()}`
+}
+
+function formatApiLabel(baseUrl: string, model: string): string {
+  const vendor = chatApiPreset(chatApiVendorFor(baseUrl)).label
+  return model ? `${vendor} · ${model}` : vendor
+}
+
+/**
+ * Build an ordered, deduplicated list of fallback API models that already have
+ * a saved API key (plus the configured host API as final fallback when active).
+ */
+async function buildChatFallbackCandidates(
+  primary: PrimaryConnectionSnapshot,
+  host: { configured: boolean; baseUrl: string; model: string },
+): Promise<ChatFallbackCandidate[]> {
+  if (!isLocalStudioHost() || (primary.provider !== 'chatgpt' && primary.provider !== 'api')) return []
+  const seen = new Set<string>()
+  if (primary.provider === 'api') {
+    const primaryUrl = primary.hostConfig ? primary.hostBaseUrl : primary.baseUrl
+    const primaryModel = primary.hostConfig ? host.model : primary.apiModel
+    if (primaryUrl && primaryModel) seen.add(candidateKey(primaryUrl, primaryModel))
+  }
+  const candidates: ChatFallbackCandidate[] = []
+  const pushApi = (baseUrl: string, model: string, apiKey: string) => {
+    const cleanUrl = baseUrl.trim()
+    const cleanKey = apiKey.trim()
+    if (!cleanUrl || !cleanKey || chatApiAddressError(cleanUrl)) return
+    const preset = chatApiPreset(chatApiVendorFor(cleanUrl))
+    const cleanModel = model.trim() || preset.models[0]?.value || ''
+    if (!cleanModel) return
+    const key = candidateKey(cleanUrl, cleanModel)
+    if (seen.has(key)) return
+    seen.add(key)
+    candidates.push({
+      kind: 'api',
+      label: formatApiLabel(cleanUrl, cleanModel),
+      baseUrl: cleanUrl,
+      model: cleanModel,
+      apiKey: cleanKey,
+    })
+  }
+
+  if (primary.provider === 'chatgpt') {
+    pushApi(primary.baseUrl, primary.apiModel, primary.apiKey)
+  }
+
+  const drafts = await loadSavedApiKeyDrafts()
+  for (const draft of drafts) {
+    pushApi(draft.baseUrl, draft.model, draft.apiKey)
+  }
+
+  if (host.configured && host.baseUrl.trim() && host.model.trim() && !(primary.provider === 'api' && primary.hostConfig)) {
+    const key = candidateKey(host.baseUrl, host.model)
+    if (!seen.has(key)) {
+      seen.add(key)
+      candidates.push({
+        kind: 'host',
+        label: `${formatApiLabel(host.baseUrl, host.model)}（托管）`,
+        baseUrl: host.baseUrl.trim(),
+        model: host.model.trim(),
+        apiKey: '',
+      })
+    }
+  }
+
+  return candidates
+}
 
 export type ChatStorage = ReturnType<typeof useChatStorage>
 export type VoiceController = ReturnType<typeof useVoice>

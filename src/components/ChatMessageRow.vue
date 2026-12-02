@@ -66,7 +66,7 @@ import ChatMessageAttachments from '@/components/ChatMessageAttachments.vue'
 import ChatTurnIndicator from '@/components/ChatTurnIndicator.vue'
 import ChatMessageActions from '@/components/ChatMessageActions.vue'
 import type { ChatMessage } from '@/composables/chat/chatStorageTypes'
-import { chatMessageBubbles } from '@/utils/chatMessageBubbles'
+import { chatMessageBubbles } from '@/composables/chat/chatWindowHelpers'
 import type { ChatRegexRule } from '@/utils/chatRpSettings'
 import { confirmAction } from '@/composables/useConfirm'
 

@@ -25,7 +25,7 @@
  */
 import { onActivated, onDeactivated, onMounted, onScopeDispose } from 'vue'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { cssTimeToMilliseconds } from '@/utils/motionTiming'
+import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 
 /** Visual feedback only. Native click, disabled state and keyboard activation stay with the button. */
 export function usePressRipple(enabled: () => boolean = () => true) {

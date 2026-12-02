@@ -1,20 +1,123 @@
 import { ref, type Ref } from 'vue'
+import type { NativeAnimationDirective, NativeMotionPriority } from '@soullink-emotion/engine'
 import type { EmotionRuntime } from '@/utils/emotionRuntime'
-import { createLive2dNativeAdapter } from '@/utils/live2dNativeAdapter'
-import { createBlinkScheduler } from '@/utils/blinkScheduler'
+
+export interface BlinkScheduler { update(deltaSeconds: number): number; reset(): void }
+type BlinkPhase = 'open' | 'closing' | 'closed' | 'opening'
+function createBlinkScheduler(): BlinkScheduler {
+  const minIntervalMs = 2500, maxIntervalMs = 5000
+  const closingSeconds = 0.09, closedSeconds = 0.06, openingSeconds = 0.16
+  let phase: BlinkPhase = 'open', phaseElapsed = 0
+  const nextDelay = () => minIntervalMs + Math.random() * (maxIntervalMs - minIntervalMs)
+  let timerMs = nextDelay()
+  const valueFor = () => phase === 'open' ? 1 : phase === 'closing' ? 1 - Math.min(1, phaseElapsed / closingSeconds) : phase === 'closed' ? 0 : Math.min(1, phaseElapsed / openingSeconds)
+  function update(deltaSeconds: number): number {
+    const dt = Math.min(0.25, Math.max(0, deltaSeconds))
+    phaseElapsed += dt
+    if (phase === 'open') { timerMs -= dt * 1000; if (timerMs <= 0) { phase = 'closing'; phaseElapsed = 0 } }
+    else if (phase === 'closing' && phaseElapsed >= closingSeconds) { phase = 'closed'; phaseElapsed = 0 }
+    else if (phase === 'closed' && phaseElapsed >= closedSeconds) { phase = 'opening'; phaseElapsed = 0 }
+    else if (phase === 'opening' && phaseElapsed >= openingSeconds) { phase = 'open'; phaseElapsed = 0; timerMs = nextDelay() }
+    return valueFor()
+  }
+  function reset() { phase = 'open'; phaseElapsed = 0; timerMs = nextDelay() }
+  return { update, reset }
+}
+
+interface NativeAnimationModel {
+  motion?(group: string, index: number, priority?: number): Promise<boolean> | boolean
+  expression?(name: string): Promise<boolean> | boolean
+}
+interface VerifiedNativeMotion { group: string; index: number; priority: NativeMotionPriority; maxDurationMs: number; suppressParamIds: readonly string[] }
+type NativeAnimationPolicies = Readonly<Record<string, { expressions: readonly string[]; motions: readonly VerifiedNativeMotion[] }>>
+const LIVE2D_NATIVE_POLICIES: NativeAnimationPolicies = { nene: { expressions: [], motions: [] }, natsume: { expressions: [], motions: [] } }
+const NATIVE_PRIORITIES: Record<NativeMotionPriority, number> = { idle: 1, normal: 2, force: 3 }
+function createLive2dNativeAdapter(policies: NativeAnimationPolicies = LIVE2D_NATIVE_POLICIES) {
+  let lastToken = -1, generation = 0
+  let releaseTimer: ReturnType<typeof globalThis.setTimeout> | null = null
+  let suppressed = new Set<string>()
+  function clearActive() { if (releaseTimer !== null) clearTimeout(releaseTimer); releaseTimer = null; suppressed = new Set() }
+  function reset() { generation += 1; lastToken = -1; clearActive() }
+  async function apply(directive: NativeAnimationDirective | null, model: NativeAnimationModel, character: string): Promise<boolean> {
+    if (!directive) { clearActive(); return false }
+    if (directive.token === lastToken) return false
+    lastToken = directive.token; clearActive()
+    const policy = policies[character]
+    if (!policy) return false
+    if (directive.expression && !policy.expressions.includes(directive.expression)) return false
+    const motion = directive.motion
+    if (motion && typeof motion.index !== 'number') return false
+    const verifiedMotion = motion ? policy.motions.find(item => item.group === motion.group && item.index === motion.index) : null
+    if (motion && !verifiedMotion) return false
+    if (!directive.expression && !verifiedMotion) return false
+    const requestGeneration = generation
+    try {
+      if (directive.expression) {
+        if (typeof model.expression !== 'function') return false
+        if (await Promise.resolve(model.expression(directive.expression)) !== true) return false
+      }
+      if (verifiedMotion) {
+        if (typeof model.motion !== 'function') return false
+        const started = await Promise.resolve(model.motion(verifiedMotion.group, verifiedMotion.index, NATIVE_PRIORITIES[verifiedMotion.priority]))
+        if (started !== true || requestGeneration !== generation) return false
+        suppressed = new Set(verifiedMotion.suppressParamIds)
+        releaseTimer = globalThis.setTimeout(clearActive, verifiedMotion.maxDurationMs)
+      }
+      return requestGeneration === generation
+    } catch { clearActive(); return false }
+  }
+  return { apply, activeSuppressedParamIds: (): ReadonlySet<string> => suppressed, reset }
+}
 import type {
   Live2DBackendKind,
   Live2DModelHandle,
+  Live2DQuality,
   Live2DStageBackend,
   Live2DStageSession,
 } from '@/live2d/types'
-import type { Live2DCatalog } from '@/composables/live2d/catalog'
 import { DEFAULT_LIVE2D_OUTFIT } from '@/config/characters'
-import type { Live2DQuality } from '@/live2d/quality'
 import type {
   CompiledLive2DAdapter,
   Live2DAdapterCapabilityReport,
 } from '@/live2d/adapterProfile'
+
+/**
+ * Live2D 目录（/api/live2d-status）宽松解析：
+ * 纯函数，未知字段给安全默认值，顶层格式错误立即抛错。
+ */
+export interface Live2DModelInfo {
+  available: boolean
+  modelUrl: string
+  source: string
+  missing: string[]
+  canvas?: { width: number; height: number }
+}
+
+export interface Live2DCatalog {
+  models: Record<string, Live2DModelInfo>
+}
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null
+}
+
+export function readLive2DCatalog(value: unknown): Live2DCatalog {
+  if (!isRecord(value) || !isRecord(value.models)) throw new Error('Live2D 状态响应格式无效')
+  const models: Record<string, Live2DModelInfo> = {}
+  for (const [character, raw] of Object.entries(value.models)) {
+    if (!isRecord(raw)) continue
+    models[character] = {
+      available: Boolean(raw.available),
+      modelUrl: typeof raw.modelUrl === 'string' ? raw.modelUrl : '',
+      source: typeof raw.source === 'string' ? raw.source : '',
+      missing: Array.isArray(raw.missing) ? raw.missing.filter((item): item is string => typeof item === 'string') : [],
+      canvas: isRecord(raw.canvas)
+        ? { width: Number(raw.canvas.width) || 420, height: Number(raw.canvas.height) || 610 }
+        : undefined,
+    }
+  }
+  return { models }
+}
 
 export interface Live2DStatus {
   state: 'checking' | 'idle' | 'static' | 'loading' | 'ready' | 'degraded' | 'fallback'

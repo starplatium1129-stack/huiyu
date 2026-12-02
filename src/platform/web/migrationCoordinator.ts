@@ -1,10 +1,223 @@
-import type { MigrationCandidateSelection, MigrationEnvelope, MigrationStatus } from '../../../types/migration'
-import { createMigrationDirectoryBackup, readMigrationDirectoryBackup } from './migrationBackup'
-import { exportMigrationSource } from './migrationExport'
-import { migrationFingerprint } from './migrationFingerprint'
-import { importMigrationBackup, type MigrationCandidatePort } from './migrationImport'
+import type { MigrationCandidateSelection, MigrationEnvelope, MigrationIdentity, MigrationRecord, MigrationRecordManifest, MigrationStatus } from '../../../types/migration'
+import { imgPage } from './imageStore'
+import { kvPage } from './kvStore'
 import { assertMigrationArtworkSourcesReady, freezeMigrationSource, migrationRecoveryPending, WRITE_LOCK, WINDOW_LOCK,
-  type MigrationSourceSnapshot, type MigrationSourceAck, type MigrationSourcePreparedAck } from './migrationBarrier'
+  type MigrationCandidatePort, type MigrationSourceSnapshot, type MigrationSourceAck, type MigrationSourcePreparedAck } from './migrationBarrier'
+import { classifyMigrationKey, credentialFields, parseMigrationValue } from './migrationClassification'
+
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical)
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([key, item]) => [key, canonical(item)]))
+  return value
+}
+
+async function migrationSha(bytes: Uint8Array): Promise<string> {
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)))).map(byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
+const migrationFingerprint = (value: unknown): Promise<string> => migrationSha(new TextEncoder().encode(JSON.stringify(canonical(value))))
+
+export interface MigrationSink {
+  record(id: string, value: MigrationRecord): Promise<void>
+  media(alias: string, offset: number, bytes: Uint8Array): Promise<void>
+  manifest(envelope: MigrationEnvelope): Promise<void>
+  verify(envelope: MigrationEnvelope): Promise<void>
+}
+
+interface MigrationBackupReader {
+  readRecord(id: string): Promise<MigrationRecord>
+  readMedia(alias: string, offset: number): Promise<Uint8Array>
+}
+
+interface MigrationDirectoryBackup extends MigrationSink, MigrationBackupReader {
+  backupName: string
+}
+
+async function createMigrationDirectoryBackup(directory: FileSystemDirectoryHandle): Promise<MigrationDirectoryBackup> {
+  const backup = await directory.getDirectoryHandle(`huiyu-migration-${crypto.randomUUID()}`, { create: true })
+  const records = await backup.getDirectoryHandle('records', { create: true })
+  const media = await backup.getDirectoryHandle('media', { create: true })
+  const write = async (target: FileSystemDirectoryHandle, name: string, data: string | Uint8Array, offset?: number) => {
+    const file = await target.getFileHandle(name, { create: true })
+    const stream = await file.createWritable({ keepExistingData: offset !== undefined })
+    try {
+      if (offset !== undefined) await stream.seek(offset)
+      await stream.write(typeof data === 'string' ? data : new Uint8Array(data))
+      await stream.close()
+    } catch (error) { await stream.abort().catch(() => {}); throw error }
+  }
+  async function verify(envelope: MigrationEnvelope) {
+    const saved = JSON.parse(await (await (await backup.getFileHandle('manifest.json')).getFile()).text()) as MigrationEnvelope
+    if (JSON.stringify(saved) !== JSON.stringify(envelope)) throw new Error('迁移备份清单读回不一致。')
+    for (const record of envelope.records) {
+      const value: unknown = JSON.parse(await (await (await records.getFileHandle(`${record.id}.json`)).getFile()).text())
+      if (await migrationFingerprint(value) !== record.sha256) throw new Error('迁移备份记录读回校验失败。')
+    }
+    for (const entry of envelope.media) {
+      const file = await (await media.getFileHandle(await migrationFingerprint(entry.alias))).getFile()
+      const hash = await migrationSha(new Uint8Array(await file.arrayBuffer()))
+      if (file.size !== entry.bytes || hash !== entry.sha256) throw new Error('迁移备份原图读回校验失败。')
+    }
+  }
+  return {
+    backupName: backup.name,
+    readRecord: async id => JSON.parse(await (await (await records.getFileHandle(`${id}.json`)).getFile()).text()) as MigrationRecord,
+    readMedia: async (alias, offset) => new Uint8Array(await (await (await media.getFileHandle(await migrationFingerprint(alias))).getFile()).slice(offset, offset + 1024 * 1024).arrayBuffer()),
+    record: (id, record) => write(records, `${id}.json`, JSON.stringify(record)),
+    media: async (alias, offset, bytes) => write(media, await migrationFingerprint(alias), bytes, offset),
+    manifest: envelope => write(backup, 'manifest.json', JSON.stringify(envelope)),
+    verify,
+  }
+}
+
+async function readMigrationDirectoryBackup(directory: FileSystemDirectoryHandle) {
+  const envelope = JSON.parse(await (await (await directory.getFileHandle('manifest.json')).getFile()).text()) as MigrationEnvelope
+  const records = await directory.getDirectoryHandle('records'), media = await directory.getDirectoryHandle('media')
+  return {
+    envelope,
+    async readRecord(id: string) {
+      if (!envelope.records.some(record => record.id === id)) throw new Error('记录不在迁移清单中。')
+      return JSON.parse(await (await (await records.getFileHandle(`${id}.json`)).getFile()).text()) as MigrationRecord
+    },
+    async readMedia(alias: string, offset: number) {
+      if (!envelope.media.some(entry => entry.alias === alias)) throw new Error('媒体不在迁移清单中。')
+      const file = await (await media.getFileHandle(await migrationFingerprint(alias))).getFile()
+      return new Uint8Array(await file.slice(offset, offset + 1024 * 1024).arrayBuffer())
+    },
+  }
+}
+
+async function exportMigrationSource(options: {
+  sourceProfileId: string; expectedOrigin: string; sink: MigrationSink; signal?: AbortSignal
+  target?: MigrationEnvelope['target']
+  migrateCredential?: (reference: string, secret: string) => Promise<boolean>
+  consume: (envelope: MigrationEnvelope) => Promise<void>
+}): Promise<void> {
+  if (!options.sourceProfileId || location.origin !== options.expectedOrigin) throw new Error('来源 profile 或 origin 不匹配，不能迁移。')
+  return freezeMigrationSource(async snapshot => {
+    const source: MigrationIdentity = { sourceProfileId: options.sourceProfileId, origin: location.origin, windowIds: snapshot.windowIds }
+    const records: MigrationRecordManifest[] = [], media: MigrationEnvelope['media'] = [], blockers: string[] = []
+    const references: string[] = []
+    async function append(record: MigrationRecord) {
+      options.signal?.throwIfAborted()
+      const id = await migrationFingerprint([record.source, record.windowId || '', record.key, record.index ?? null])
+      const secretPaths = credentialFields(record.value)
+      if (record.domain === 'credential' || secretPaths.length) {
+        blockers.push(`credential:${id}`)
+        return
+      }
+      if (record.domain === 'unknown') blockers.push(`unknown:${id}`)
+      if (record.domain === 'transient') return
+      const { value: _value, ...fields } = record
+      records.push({ ...fields, id, sha256: await migrationFingerprint(record), bytes: new TextEncoder().encode(JSON.stringify(record)).length })
+      await options.sink.record(id, record)
+    }
+    let cursor: string | undefined
+    do {
+      const page = await kvPage(cursor)
+      for (const entry of page.entries) {
+        const domain = classifyMigrationKey('kv', entry.key)
+        if (Array.isArray(entry.value) && entry.value.length) {
+          for (let index = 0; index < entry.value.length; index++) await append({ source: 'kv', key: entry.key, index, domain, value: entry.value[index] })
+        } else await append({ source: 'kv', key: entry.key, domain, value: entry.value })
+      }
+      cursor = page.nextCursor ?? undefined
+    } while (cursor !== undefined)
+    const { visitStudioMigrationRows } = await import('./studioProjectRepository')
+    const studioKeys = { studioProjects: 'huiyu:studio:projects', studioAssets: 'huiyu:studio:assets',
+      studioVersions: 'huiyu:studio:versions', studioShots: 'huiyu:studio:shots' } as const
+    await visitStudioMigrationRows((store, value, index) => append({ source: 'kv', key: studioKeys[store], index, domain: 'studio', value }))
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index)!
+      const raw = localStorage.getItem(key)!
+      const parsed = parseMigrationValue(raw)
+      const fields = credentialFields(parsed)
+      if (fields.length) {
+        const body = parsed as Record<string, unknown>
+        const known = key === 'aics_chat_v1' ? ['settings.apiKey', 'apiKey', 'api.apiKey'] : []
+        const draft = key === 'aics_chat_api_drafts'
+        let valid = Boolean(options.migrateCredential)
+        for (const field of fields) {
+          const parts = field.split('.')
+          const owner = parts.slice(0, -1).reduce<unknown>((current, part) => current && typeof current === 'object' ? (current as Record<string, unknown>)[part] : null, body) as Record<string, unknown>
+          if (!known.includes(field) && !(draft && parts.length === 2 && parts[1] === 'apiKey')) { valid = false; break }
+          const settings = body.settings as Record<string, unknown> | undefined
+          const endpoint = String(owner.apiBaseUrl || owner.baseUrl || settings?.apiBaseUrl || '')
+          let reference = endpoint
+          try { const url = new URL(endpoint); if (draft) { url.hash = `huiyu-api-draft-${parts[0]}`; reference = url.href } } catch { valid = false; break }
+          if (!await options.migrateCredential?.(reference, String(owner[parts.at(-1)!]))) { valid = false; break }
+          references.push(reference)
+          owner[parts.at(-1)!] = ''
+        }
+        if (!valid) { blockers.push(`credential:${await migrationFingerprint(['local', key])}`); continue }
+        await append({ source: 'local', key, domain: classifyMigrationKey('local', key), value: JSON.stringify(parsed) })
+      } else await append({ source: 'local', key, domain: classifyMigrationKey('local', key), value: raw })
+    }
+    for (const [windowId, values] of Object.entries(snapshot.sessions)) {
+      for (const [key, value] of Object.entries(values)) {
+        if (credentialFields(parseMigrationValue(value)).length) { blockers.push(`credential:${await migrationFingerprint(['session', key])}`); continue }
+        await append({ source: 'session', key, windowId, domain: classifyMigrationKey('session', key), value })
+      }
+    }
+    cursor = undefined
+    do {
+      const page = await imgPage(cursor, 20, true)
+      for (const entry of page.entries) {
+        options.signal?.throwIfAborted()
+        if (!(entry.blob instanceof Blob) || entry.blob.size <= 0) { blockers.push(`media:${entry.id}`); continue }
+        const bytes = new Uint8Array(await entry.blob.arrayBuffer())
+        const { blob: _blob, ...metadata } = entry
+        if (credentialFields(metadata).length) { blockers.push(`credential:${await migrationFingerprint(['media', entry.id])}`); continue }
+        media.push({ alias: entry.id, sha256: await migrationSha(bytes), bytes: bytes.length, mime: entry.type || entry.blob.type,
+          metadata, derived: entry.id.startsWith('thumb:') })
+        for (let offset = 0; offset < bytes.length; offset += 1024 * 1024) {
+          options.signal?.throwIfAborted()
+          await options.sink.media(entry.id, offset, bytes.subarray(offset, offset + 1024 * 1024))
+        }
+      }
+      cursor = page.nextCursor ?? undefined
+    } while (cursor !== undefined)
+    const credentials = { references, verified: !blockers.some(item => item.startsWith('credential:')) }
+    const unsigned = { format: 'huiyu-migration' as const, version: 1 as const, migrationId: crypto.randomUUID(), source,
+      ...(options.target ? { target: options.target } : {}), createdAt: Date.now(), records, media, blockers, credentials }
+    const envelope: MigrationEnvelope = { ...unsigned, fingerprint: await migrationFingerprint(unsigned) }
+    await options.sink.manifest(envelope)
+    await options.sink.verify(envelope)
+    await options.consume(envelope)
+  }, options.signal)
+}
+
+async function importMigrationBackup(envelope: MigrationEnvelope, reader: MigrationBackupReader, candidate: MigrationCandidatePort,
+  options: { signal?: AbortSignal; onProgress?: (phase: 'import' | 'verify', completed: number, total: number) => void } = {}): Promise<MigrationStatus> {
+  const { fingerprint, ...unsigned } = envelope
+  if (await migrationFingerprint(unsigned) !== fingerprint || envelope.blockers.length) throw new Error('迁移备份指纹不一致或有未解决的来源问题。')
+  const migrationId = envelope.migrationId
+  const request = <T>(command: Record<string, unknown>) => candidate.request<T>(command, options.signal)
+  const started = await request<MigrationStatus>({ kind: 'migration.begin', operationId: `${migrationId}:begin`, envelope })
+  if (started.state === 'verified' || started.state === 'activated') return started
+  const total = envelope.records.length + envelope.media.length
+  let completed = 0
+  for (const record of envelope.records) {
+    const value = await reader.readRecord(record.id)
+    const bytes = new TextEncoder().encode(JSON.stringify(value))
+    if (bytes.length > 512 * 1024) {
+      for (let offset = 0; offset < bytes.length; offset += 1024 * 1024) {
+        await request({ kind: 'migration.recordChunk', operationId: `${migrationId}:record:${record.id}:${offset}`, migrationId,
+          itemId: record.id, offset, data: bytes.subarray(offset, offset + 1024 * 1024) })
+      }
+    } else await request({ kind: 'migration.record', operationId: `${migrationId}:record:${record.id}`, migrationId, itemId: record.id, record: value })
+    options.onProgress?.('import', ++completed, total)
+  }
+  for (const media of envelope.media) {
+    for (let offset = 0; offset < media.bytes; offset += 1024 * 1024) {
+      const data = await reader.readMedia(media.alias, offset)
+      await request({ kind: 'migration.media', operationId: `${migrationId}:media:${media.sha256}:${offset}`, migrationId, alias: media.alias, offset, data })
+    }
+    options.onProgress?.('import', ++completed, total)
+  }
+  options.onProgress?.('verify', completed, total)
+  return request<MigrationStatus>({ kind: 'migration.verify', operationId: `${migrationId}:verify`, migrationId })
+}
 
 /** Loaded only for an explicit migration/export. All browser identity and native
  * marker operations belong to the source captured before this module loaded. */
@@ -20,8 +233,6 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
     return freeze()
   })
   async function freeze(): Promise<T> {
-    // The coordinator lock proves an old marker has no owner. Adopt it while
-    // writes stay blocked; never infer liveness from a timestamp or thaw early.
     const requestId = crypto.randomUUID()
     const held = await navigator.locks.query()
     const expected = new Set([...(held.held || []), ...(held.pending || [])].map(item => item.name || '').filter(name => name.startsWith(WINDOW_LOCK)).map(name => name.slice(WINDOW_LOCK.length)))
@@ -53,8 +264,6 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
           if (prepared.size === expected.size) finish()
         }, finish)
       })
-      // Participants may need these locks while flushing. Acquire them only
-      // afterwards, preserving the ordinary backup lock order.
       return await navigator.locks.request('huiyu-artwork-library', { signal }, () =>
         navigator.locks.request('aics_chat_archive_v1', { signal }, () =>
           navigator.locks.request(WRITE_LOCK, { mode: 'exclusive', signal }, snapshot)))
@@ -98,9 +307,7 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
     }
   }
 }
-/** Run from the original origin/profile. The selected directory receives and
- * verifies a complete independent backup before a candidate sees any records.
- * Activation, if requested by the host, remains inside the maintenance barrier. */
+
 export async function migrateProfileToCandidate(options: {
   sourceProfileId: string
   expectedOrigin: string
@@ -117,8 +324,6 @@ export async function migrateProfileToCandidate(options: {
   assertMigrationArtworkSourcesReady()
   const { prepareLegacyStudioMigration } = await import('./legacyStudioClips')
   await prepareLegacyStudioMigration(options.sourceProfileId, options.expectedOrigin, options.signal)
-  // A candidate already changes the host descriptor. Check every source window
-  // under the existing freeze before that change, not only during later export.
   const candidate = await freezeMigrationSource(async () => {
     assertMigrationArtworkSourcesReady()
     return options.prepareCandidate({ mode: 'new' })
@@ -145,8 +350,6 @@ async function resumeProfileMigration(options: Parameters<typeof migrateProfileT
   const sourceSnapshot = ({ source, records, media, credentials }: MigrationEnvelope) => ({ source, records, media, credentials })
   await exportMigrationSource({ sourceProfileId: options.sourceProfileId, expectedOrigin: options.expectedOrigin,
     signal: options.signal, migrateCredential: options.migrateCredential,
-    // Existing independently saved files remain the backup; this pass verifies
-    // the live source has not changed before reusing the saved checkpoint.
     sink: { record: async () => {}, media: async () => {}, manifest: async () => {}, verify: async () => {} },
     consume: async current => {
       if (current.blockers.length || await migrationFingerprint(sourceSnapshot(current)) !== await migrationFingerprint(sourceSnapshot(reader.envelope))) {

@@ -1,21 +1,158 @@
 import { computed, shallowRef } from 'vue'
 import type { TaskRecord } from '../../../types/tasks'
 import type { AnimaPublicJob } from '@/types/anima'
-import { hasRuntimeTasks, getRuntimeTask } from '@/api/runtimeTasks'
+import type { ArtworkRecord } from '@/types/artwork'
+import { cancelRuntimeTaskKey, getRuntimeTask, getRuntimeTaskByKey, hasRuntimeTasks, submitRuntimeTask, waitForRuntimeTask } from '@/api/runtimeTasks'
 import { acceptDirectImageRequest, cancelDirectImageRequest } from '@/api/directImageRequests'
 import { waitForDirectImageJob, jobPath, imageJob } from '@/api/directImageJobs'
-import { imageTaskSettled, imageTaskMessage, type ImageTask } from '@/api/imageTask'
+import { fetchImageTaskResult, imageTaskSettled, imageTaskMessage, type ImageTask } from '@/api/imageTask'
 import { apiClient } from '@/api/client'
 import { DirectRequestRejected } from '@/api/directGenerationRequests'
+import { mossArtworkMetadata, mossArtworkRecipe } from '@/application/artwork/mossArtworkMetadata'
+import { taskArtworkId } from '@/application/artwork/taskResultIdentity'
+import { blobArtworkResult } from '@/composables/manga/mangaResult'
+import { useTrackedTask } from '@/composables/useTaskCenter'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
 import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
-import { useAcceptedTaskSession } from './useAcceptedTaskSession'
-import { useTrackedTask } from '@/composables/useTaskCenter'
+import { archiveTaskResult } from './taskArtwork'
+
+const taskSettled = (task: TaskRecord | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
+  && ['succeeded', 'failed', 'cancelled'].includes(task.status)
+
+/** One durable acceptance key per visit. Unknown admission is queried or cancelled, never resubmitted. */
+function useAcceptedTaskSession(options: {
+  slot: string; kinds: TaskRequestDraft['kind'][]; signal: AbortSignal; check: () => void
+  validate: (task: TaskRecord) => void; onAccepted?: () => void
+}) {
+  const request = shallowRef<TaskRequestDraft | null>(null), task = shallowRef<TaskRecord | null>(null)
+  const settled = computed(() => taskSettled(task.value) && (!request.value || task.value?.requestKey === request.value.key))
+  const unresolved = computed(() => !!(request.value || task.value) && !settled.value)
+  function check() {
+    options.signal.throwIfAborted(); options.check()
+    if (request.value) assertRequestOwner(request.value, hasRuntimeTasks())
+  }
+  function accept(value: TaskRecord) {
+    check()
+    const owned = request.value
+    if (!options.kinds.includes(value.kind as TaskRequestDraft['kind']) || owned && (value.kind !== owned.kind
+      || value.requestKey !== owned.key || owned.taskId && value.taskId !== owned.taskId))
+      throw new Error('任务回执与原请求不符，请在任务中心核对')
+    options.validate(value)
+    if (task.value?.taskId === value.taskId && value.revision < task.value.revision) return false
+    task.value = structuredClone(value); options.onAccepted?.()
+    return true
+  }
+  function restore() {
+    const saved = readTaskRequestDraft(options.slot)
+    if (saved && (saved.transport !== 'runtime' || !options.kinds.includes(saved.kind)))
+      throw new Error('保存的任务请求类型无效，已保留记录，请核对任务中心')
+    request.value = saved
+    return saved
+  }
+  async function remember(owned: TaskRequestDraft, value: TaskRecord) {
+    check()
+    if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
+    accept(value)
+    const updated = { ...owned, taskId: value.taskId }
+    await writeRequestDraft(options.slot, updated); check()
+    if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
+    request.value = updated
+  }
+  async function resolve() {
+    check()
+    const owned = request.value
+    if (!owned) return task.value
+    const value = await getRuntimeTaskByKey(owned.key, options.signal); check()
+    if (value) await remember(owned, value)
+    return value
+  }
+  async function observe() {
+    const value = await resolve()
+    if (!value) throw new Error('接收状态仍待确认，请在任务中心查询原操作，或请求取消；不会重复提交')
+    const completed = await waitForRuntimeTask(value.taskId, options.signal, check,
+      { timeoutMs: 11 * 60_000, onDetail: value => { accept(value) } })
+    check(); accept(completed)
+    return completed
+  }
+  async function release() {
+    check()
+    const owned = request.value
+    if (!owned) return
+    if (!settled.value) throw new Error('请先确认原任务已经结束，或请求取消')
+    await clearRequestDraft(options.slot, owned); check()
+    if (request.value?.key === owned.key) request.value = null
+  }
+  async function submit(kind: TaskRequestDraft['kind'], input: Record<string, unknown>, context?: Record<string, unknown>,
+    details?: Record<string, unknown>, cancelled: () => boolean = () => false) {
+    check()
+    if (!options.kinds.includes(kind) || request.value || unresolved.value) throw new Error('请先确认原任务已经结束')
+    const owned = newTaskRequestDraft(kind, input, true, context, details)
+    owned.submitted = true; request.value = owned; task.value = null
+    await writeRequestDraft(options.slot, owned); check()
+    if (cancelled()) return
+    const value = await submitRuntimeTask(kind, owned.input, owned.key, owned.context, { signal: options.signal, onSubmitting: check })
+    await remember(owned, value)
+  }
+  async function cancel() {
+    check()
+    const owned = request.value, key = owned?.key || task.value?.requestKey
+    if (!key || settled.value) return task.value
+    const value = await cancelRuntimeTaskKey(key, options.signal); check()
+    if (value) { if (owned) await remember(owned, value); else accept(value) }
+    else if (owned) {
+      await clearRequestDraft(options.slot, owned); check()
+      if (request.value?.key === owned.key) { request.value = null; task.value = null }
+    }
+    return value
+  }
+  return { task, request, settled, unresolved, accept, restore, resolve, observe, release, submit, cancel }
+}
+
+export const imageTaskArtworkId = (task: ImageTask, index = 0) => task.runtimeTask ? taskArtworkId(task.taskId, index) : `image-job-${task.taskId}-${index}`
+
+export function createImageTaskArchiver(check: () => void, signal: AbortSignal) {
+  const results = new Map<string, ReturnType<typeof blobArtworkResult>>()
+  return async (task: ImageTask, blob: Blob | null, index = 0, parent?: ArtworkRecord) => {
+    check()
+    if (task.runtimeTask) return archiveTaskResult(task.taskId, index)
+    const id = imageTaskArtworkId(task, index)
+    let result = results.get(id)
+    if (!result) {
+      const image = blob || await fetchImageTaskResult(task, signal, index); check()
+      const bitmap = await createImageBitmap(image)
+      const width = bitmap.width, height = bitmap.height; bitmap.close(); check()
+      const input = { ...task.input, ...task.metadata }, manga = task.kind === 'manga' || task.kind === 'lineart'
+      const line = task.kind === 'lineart' || index === 1
+      const context = task.metadata.context as Record<string, unknown> | undefined
+      const source = parent ?? context?.mangaSource as Partial<ArtworkRecord> | undefined
+      const record: ArtworkRecord = { id, timestamp: task.createdAt, image_url: '', favorite: false, version: 1,
+        engine: manga ? 'manga-screen' : task.kind === 'moss' ? 'moss-image' : 'qwen-image', provider: 'native',
+        artifactKind: manga ? line ? 'lineart' : 'manga' : undefined,
+        sceneTitle: manga ? `${source?.sceneTitle || '图片'} · ${line ? '线稿' : '漫画版'}` : String(context?.sceneTitle || (task.kind === 'moss' ? 'MOSS 创作' : 'Qwen 创作')),
+        parent_id: source?.id ?? (typeof context?.parentId === 'string' || typeof context?.parentId === 'number' ? context.parentId : null),
+        character: source?.character || String(context?.character || ''), characterId: source?.characterId, subject: source?.subject,
+        outfitId: source?.outfitId, blueprintId: source?.blueprintId, project: source?.project || '',
+        width, height, size: `${width} × ${height}`, manual_tags: manga ? [line ? '线稿' : '漫画'] : [],
+        postprocess: { ...structuredClone(input), directJobId: task.taskId }, checkpoint: typeof input.modelId === 'string' ? input.modelId : undefined }
+      for (const key of ['prompt', 'negative', 'sampler', 'scheduler']) if (typeof input[key] === 'string') record[key] = input[key]
+      for (const key of ['seed', 'steps', 'cfg']) if (typeof input[key] === 'number') record[key] = input[key]
+      if (!manga) for (const key of ['character', 'characterId', 'outfitId', 'blueprintId', 'story', 'visualDescription']) {
+        if (typeof context?.[key] === 'string') record[key] = context[key]
+      }
+      if (task.kind === 'moss') Object.assign(record, mossArtworkRecipe(context), mossArtworkMetadata(input, record.sceneTitle!))
+      result = blobArtworkResult(image, record, check); results.set(id, result)
+    }
+    const saved = await result.save()
+    results.delete(id)
+    return saved
+  }
+}
 
 function runtimeView(task: TaskRecord): ImageTask {
   return { ...task, kind: task.kind as ImageTask['kind'], runtimeTask: task, resultAvailable: task.resultState === 'available', outputs: task.resultRefs.filter(v => v.mime === 'image/png').map(v => v.index) }
 }
+
 /** Same two transports as ordinary drawing; a direct receipt never impersonates a workspace task. */
 export function useImageTaskSession(options: { slot: string; kinds: TaskRequestDraft['kind'][]; family: 'qwen' | 'moss' | 'manga'; signal: AbortSignal; check: () => void; validate: (task: ImageTask) => void; onAccepted?: () => void }) {
   if (hasRuntimeTasks()) {

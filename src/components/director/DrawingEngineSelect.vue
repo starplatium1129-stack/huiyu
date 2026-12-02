@@ -2,7 +2,7 @@
 import { computed, nextTick, ref } from 'vue'
 import { ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
-import { useDrawingNavigation } from '@/composables/prompt/useDrawingNavigation'
+import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { isActiveDrawEngine } from '@/storage/settingsRepository'
 
 const props = defineProps<{

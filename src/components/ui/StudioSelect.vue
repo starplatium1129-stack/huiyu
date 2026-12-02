@@ -2,7 +2,7 @@
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, useAttrs, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { useModalPortalHost } from '@/composables/useModalPortalHost'
-import { usePageScrollLock } from '@/composables/usePageScrollLock'
+import { usePageScrollLock } from '@/composables/useFocusTrap'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
 import {
   SelectRoot,

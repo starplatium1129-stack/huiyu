@@ -1,8 +1,8 @@
 import { onDeactivated, onUnmounted } from 'vue'
 import { createFluidMotion, FluidSpring } from '@/utils/fluidSpring'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { cssTimeToMilliseconds } from '@/utils/motionTiming'
-import { SURFACE_DAMPING, SURFACE_FREQUENCY } from '@/utils/controlSprings'
+import { cssTimeToMilliseconds } from '@/utils/motionPreference'
+import { SURFACE_DAMPING, SURFACE_FREQUENCY } from '@/utils/fluidSpring'
 
 /** 全屏与超大图查看器类名清单 */
 const FLUID_FULLSCREEN_SELECTORS = [

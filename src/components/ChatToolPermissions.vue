@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useCompanionToolPermissions, type CompanionToolPermissions } from '@/composables/chat/useCompanionToolPermissions'
+import { useCompanionToolPermissions, type CompanionToolPermissions } from '@/composables/chat/executeCompanionTool'
 const { permissions, saving, error, update } = useCompanionToolPermissions()
 const choices: Array<{ key: keyof CompanionToolPermissions; label: string }> = [
   { key: 'readFiles', label: '读取文件与图片' }, { key: 'writeFiles', label: '写入创作文件' },

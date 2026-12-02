@@ -3,11 +3,9 @@ import { artworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import type { ArtworkRecord } from '@/types/artwork'
 import { blobThumbDataUrl } from '@/utils/imageThumb'
-import { safeImageUrl } from './galleryHelpers'
+import { readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
 import { cardPreviewImage } from '@/utils/cardPreviewImage'
-import { sameArtworkMedia } from './artworkMediaIdentity'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
-import { readGalleryDerivative } from './readGalleryDerivative'
 
 interface CardPreviewOptions {
   shell: Ref<HTMLElement | null>

@@ -1,12 +1,154 @@
-import { computed, nextTick, ref, watch, type Ref } from 'vue'
+import { computed, nextTick, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch, type Ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
+import { runtimeResourceCors, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { useSceneStore } from '@/stores/sceneStore'
+import type { CharacterProfile as ArchiveCharacterProfile } from '@/types/character'
 import {
   parseCharacterProfiles,
   parseCharacterScenes,
   type CharacterScene,
 } from '@/utils/characterProfiles'
+import { captureScrollAnchor, restoreScrollAnchor, watchForUserScroll, type ScrollAnchor } from '@/utils/scrollAnchor'
+
+export interface PortraitSources { id: string; main: string; thumb: string }
+interface PortraitFrame {
+  id: string; identity: string; src: string; source: string; token: string
+  state: 'main' | 'fallback' | 'missing'; reason: 'empty' | 'broken' | 'nothumb'
+  crossorigin?: 'anonymous'; continued?: boolean
+}
+
+/** Each source configuration gets one bounded attempt chain; event tokens exclude stale DOM events. */
+export function usePortraitFallback(sources: Readonly<Ref<PortraitSources>>) {
+  const generation = ref(0), retryVersion = ref(0)
+  const failed = ref(new Set<string>())
+  const painted = shallowRef<PortraitFrame | null>(null)
+  let alive = true
+  onScopeDispose(() => { alive = false; painted.value = null })
+  function reset(manual = false) {
+    generation.value += 1
+    failed.value = new Set()
+    retryVersion.value = manual ? generation.value : 0
+  }
+  watch([() => sources.value.id, () => sources.value.main, () => sources.value.thumb, runtimeResourceIdentity], ([id, main, thumb, identity], previous) => {
+    if (id !== previous?.[0] || identity !== previous?.[3] || (!main && !thumb)) painted.value = null
+    reset()
+  }, { immediate: true, flush: 'sync' })
+
+  const view = computed<PortraitFrame>(() => {
+    const { main, thumb } = sources.value
+    const fallback = thumb && thumb !== main ? thumb : ''
+    const state = main && !failed.value.has(main) ? 'main'
+      : fallback && !failed.value.has(fallback) ? 'fallback' : 'missing'
+    const source = state === 'main' ? main : state === 'fallback' ? fallback : ''
+    let src = source
+    if (src && retryVersion.value && !/^(data:|blob:)/.test(src)) {
+      try { const url = new URL(src, location.href); url.searchParams.set('_portraitRetry', String(retryVersion.value)); src = url.href }
+      catch { /* Invalid URLs still reach the bounded native image-error path. */ }
+    }
+    const reason = !main && !fallback ? 'empty' : fallback ? 'broken' : 'nothumb'
+    return { id: sources.value.id, identity: runtimeResourceIdentity(), state, src, source, reason,
+      crossorigin: runtimeResourceCors(), token: `${generation.value}:${state}:${src}` }
+  })
+  const frames = computed(() => [
+    ...(painted.value ? [painted.value] : []),
+    ...(view.value.src && view.value.token !== painted.value?.token ? [view.value] : []),
+  ])
+  const pending = computed(() => !!view.value.src && view.value.token !== painted.value?.token)
+  const error = computed(() => view.value.state === 'missing' && view.value.reason !== 'empty')
+  function current(token: string, image: HTMLImageElement) {
+    const frame = frames.value.find(item => item.token === token)
+    return alive && frame && frame.id === sources.value.id && frame.identity === runtimeResourceIdentity()
+      && image.isConnected && image.dataset.attemptToken === token && image.getAttribute('src') === frame.src ? frame : null
+  }
+  function fail(token: string, image: HTMLImageElement) {
+    if (!current(token, image)) return
+    if (painted.value?.token === token) painted.value = null
+    if (token === view.value.token && view.value.state !== 'missing')
+      failed.value = new Set(failed.value).add(view.value.source)
+  }
+  async function loaded(token: string, image: HTMLImageElement) {
+    if (token !== view.value.token || painted.value?.token === token || !current(token, image) || !image.naturalWidth || !image.naturalHeight) return
+    try { if (typeof image.decode === 'function') await image.decode() }
+    catch { fail(token, image); return }
+    if (token === view.value.token && current(token, image) && image.complete && image.naturalWidth && image.naturalHeight) {
+      painted.value = { ...view.value, continued: !!painted.value }
+    }
+  }
+  function retry() { if (alive) reset(true) }
+  return { view, frames, painted: readonly(painted), pending, error, fail, loaded, retry }
+}
+
+/** The URL owns the open profile; the shelf keeps its own browsing position. */
+export function useCharacterArchiveNavigation(
+  characters: Ref<ArchiveCharacterProfile[]>,
+  profileAnchor: Ref<HTMLElement | null>,
+  restoreShelfFocus: () => void,
+) {
+  const route = useRoute()
+  const router = useRouter()
+  const requestedId = computed(() => typeof route.query.character === 'string' ? route.query.character : '')
+  const current = computed(() => characters.value.find(character => character.id === requestedId.value) ?? null)
+  const showShelf = computed(() => !current.value)
+  const lastViewedId = ref('')
+  let shelfAnchor: ScrollAnchor | null = null
+  let cancelRestore = () => {}
+  let stopUserScroll = () => {}
+  let revision = 0
+  let enteringFromShelf = false
+  function cancel() { revision++; cancelRestore(); stopUserScroll() }
+  onDeactivated(cancel)
+  onScopeDispose(cancel)
+
+  watch(current, character => {
+    if (character) lastViewedId.value = character.id
+  }, { immediate: true })
+
+  watch(requestedId, async (id, previous) => {
+    cancel()
+    const version = revision
+    await nextTick()
+    if (version !== revision || id !== requestedId.value || route.path !== '/character') return
+    if (showShelf.value) {
+      if (previous) {
+        restoreShelfFocus()
+        if (shelfAnchor) {
+          stopUserScroll = watchForUserScroll(cancel)
+          cancelRestore = restoreScrollAnchor(shelfAnchor, {
+            immediate: true,
+            shouldContinue: () => version === revision && showShelf.value && route.path === '/character',
+            onRestored: () => stopUserScroll(),
+            onAbandoned: () => stopUserScroll(),
+          })
+        }
+      }
+      return
+    }
+    const anchor = profileAnchor.value
+    if (!anchor) return
+    if (enteringFromShelf) { enteringFromShelf = false; anchor.focus({ preventScroll: true }) }
+    const rect = anchor.getBoundingClientRect()
+    if (rect.top < 70 || rect.top >= window.innerHeight * 0.9) {
+      anchor.scrollIntoView({ behavior: 'instant', block: 'start' })
+    }
+  }, { flush: 'post' })
+
+  function selectCharacter(id: string) {
+    if (id === requestedId.value || !characters.value.some(character => character.id === id)) return
+    if (showShelf.value) { shelfAnchor = captureScrollAnchor(); enteringFromShelf = true }
+    const target = { query: { ...route.query, character: id }, hash: route.hash }
+    void (showShelf.value ? router.push(target) : router.replace(target))
+  }
+
+  function showBookshelf() {
+    const query = { ...route.query }
+    delete query.character
+    void router.push({ query, hash: route.hash })
+  }
+
+  return { current, showShelf, lastViewedId, selectCharacter, showBookshelf }
+}
 
 type CharacterProfile = ReturnType<typeof parseCharacterProfiles>[number]
 

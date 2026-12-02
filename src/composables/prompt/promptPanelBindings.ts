@@ -1,21 +1,137 @@
-import type { Ref } from 'vue'
+import { computed, inject, reactive, toRef, type ComputedRef, type InjectionKey, type Ref } from 'vue'
 import type { InpaintSource } from '@/components/inpaint/useInpaintImageSource'
-import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
+import type { AnimaCompositionBindings } from '@/composables/generation/useAnimaComposition'
 import type { useAnimaInpaint } from '@/composables/generation/useAnimaInpaint'
-import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
+import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
+import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
 import type { useDirectorDerived } from '@/composables/scene/useDirectorDerived'
+import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
-import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly'
 import type { useCompareSnapshots } from '@/composables/useCompareSnapshots'
+import { useTaskCenter } from '@/composables/useTaskCenter'
+import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly'
+import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
 import type { DrawEngine } from '@/storage/settingsRepository'
-import type { usePromptMaterials, VoiceStudioHandle } from './usePromptMaterials'
-import type { usePromptSdQueue } from './usePromptSdQueue'
+import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
+import type { useSceneStore } from '@/stores/sceneStore'
+import type { AnimaGenerationState, AnimaPhase } from '@/types/anima'
+import type { KreaStyleLoraSelection } from '@/types/generation'
+import { kreaStyleSnapshot, kreaStylesFromState } from '@/utils/kreaStyleSelection'
+import type { SDParams } from '@/utils/promptBuilderPersistence'
 import type { PromptBatchRunnersDeps } from './usePromptBatchRunners'
-import type { ResultSnapshot } from './promptResultSnapshot'
-import type { GenerationPresentation } from './useGenerationPresentation'
+import type { usePromptMaterials, VoiceStudioHandle } from './usePromptLifecycle'
+import type { usePromptSdQueue } from './usePromptSdQueue'
+
+export const BUSY_HINT = '生成中，请稍候'
+
+// ── Drawing Navigation Injection ─────────────────────────────────────────────
+
+export type DrawingEngine = 'anima' | 'krea2' | 'moss' | 'qwen'
+
+export interface DrawingNavigation {
+  mode: Readonly<Ref<'moss' | 'qwen' | null>>
+  selectEngine: (engine: DrawingEngine) => Promise<void>
+  editImage: (url: string) => Promise<void>
+  importing: Ref<boolean>
+  openingEditor: Ref<boolean>
+  error: Ref<string>
+}
+
+export const drawingNavigationKey: InjectionKey<DrawingNavigation> = Symbol('drawing-navigation')
+
+export function useDrawingNavigation() {
+  const navigation = inject(drawingNavigationKey)
+  if (!navigation) throw new Error('绘图工具需在绘图画室内使用')
+  return navigation
+}
+
+// ── Generation Presentation ──────────────────────────────────────────────────
+
+export interface GenerationPresentation {
+  phase: AnimaPhase | 'preparing'
+  message: string
+  progress: number | null
+  needsReview: boolean
+  completed: boolean
+  canRetryCancellation: boolean
+  review(): void
+}
+
+/** Presentation follows receipts and preparation; it never advances task state. */
+export function useGenerationPresentation(
+  engine: Pick<ReturnType<typeof useDirectorEngine>,
+    'generationPhase' | 'generationStatusText' | 'generationRunningText' | 'generationProgress' | 'generationNeedsReview' | 'generationError'>,
+  preparation: () => string,
+  completed: () => boolean,
+  review: () => void = openGenerationTasks,
+) {
+  return computed<GenerationPresentation>(() => {
+    const preparing = preparation(), phase = preparing ? 'preparing' : engine.generationPhase.value
+    const needsReview = !preparing && engine.generationNeedsReview.value
+    const value = engine.generationProgress.value
+    // Native stages and step counts are product copy; other provider node names stay diagnostic.
+    const runningMessage = phase === 'running' && !needsReview ? engine.generationRunningText.value || '正在绘制…' : ''
+    return {
+      phase, needsReview, review, completed: !preparing && phase === 'succeeded' && completed(),
+      canRetryCancellation: phase === 'cancelling' && Boolean(engine.generationError.value),
+      message: preparing || runningMessage || engine.generationStatusText.value || ({ submitting: '正在提交生成…', cancelling: '正在停止，等待确认…' } as Partial<Record<AnimaPhase, string>>)[phase as AnimaPhase] || '',
+      progress: phase === 'running' && typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : null,
+    }
+  })
+}
+
+export function openGenerationTasks() { useTaskCenter().opened.value = true }
+
+// ── Result Compare Snapshot ──────────────────────────────────────────────────
+
+export interface ResultSnapshot {
+  url: string
+  seed: number | null
+  styleLoraId: string | null
+  styleLoraStrength?: number
+  styleLoras?: KreaStyleLoraSelection[]
+  size: string
+  sampler: string
+  cfg: number
+  steps: number
+  hires: string
+  at: string
+}
+
+export function snapshotResult(ctx: {
+  animaState: Readonly<Ref<AnimaGenerationState>>
+  drawEngine: Readonly<Ref<DrawEngine>>
+  pb: { sdParams: SDParams }
+  sdSize: Readonly<Ref<string>>
+  sd: { samplers: Readonly<Ref<readonly string[]>> }
+  displayResultSeed: Readonly<Ref<number | null>>
+}, persistentUrl: string): ResultSnapshot {
+  const { animaState, drawEngine, displayResultSeed, pb, sdSize, sd } = ctx
+  const metadata = animaState.value.result?.metadata
+  const isComfy = drawEngine.value !== 'sd'
+  const upscaleOnly = isComfy && metadata?.hiresOnly === true
+  const ultraSharp = upscaleOnly && metadata?.hiresUpscaler === '4x-UltraSharp'
+  const upscaleSize = (side: number) => Math.round(side * (metadata?.hiresScale ?? ANIMA_HIRES_PRESET.hiresScale) / 8) * 8
+  return {
+    url: persistentUrl,
+    seed: displayResultSeed.value ?? (isComfy ? metadata?.seed ?? null : (pb.sdParams.seedLock && pb.sdParams.seed >= 0 ? pb.sdParams.seed : null)),
+    ...kreaStyleSnapshot(isComfy ? metadata ?? { styleLoras: kreaStylesFromState(animaState.value) } : null),
+    size: upscaleOnly && metadata ? `${upscaleSize(metadata.width)}x${upscaleSize(metadata.height)}`
+      : isComfy ? `${metadata?.width ?? animaState.value.width}x${metadata?.height ?? animaState.value.height}` : sdSize.value,
+    sampler: upscaleOnly ? (ultraSharp ? 'euler' : 'Remacri') : isComfy ? (metadata?.sampler ?? animaState.value.sampler) : (pb.sdParams.sampler || sd.samplers.value[0] || '—'),
+    cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : isComfy ? (metadata?.cfg ?? animaState.value.cfg) : pb.sdParams.cfg,
+    steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : isComfy ? (metadata?.steps ?? animaState.value.steps) : pb.sdParams.steps,
+    hires: isComfy ? (metadata?.hiresFix === true
+      ? (typeof metadata.hiresScale === 'number' ? `×${metadata.hiresScale}` : '开')
+      : metadata?.hiresFix === false ? '关' : '—') : (pb.sdParams.hiresFix ? `×${pb.sdParams.hiresScale ?? 1.5}` : '关'),
+    at: new Date().toLocaleTimeString(),
+  }
+}
+
+// ── Per-Panel Binding Contracts & Projection ─────────────────────────────────
 
 type Store = ReturnType<typeof usePromptBuilderStore>
+type SceneStore = ReturnType<typeof useSceneStore>
 type Anima = ReturnType<typeof useAnimaSession>
 type Engine = ReturnType<typeof useDirectorEngine>
 type Derived = ReturnType<typeof useDirectorDerived>
@@ -25,6 +141,7 @@ type Queue = ReturnType<typeof usePromptSdQueue>
 type Assembly = ReturnType<typeof useUnifiedPromptAssembly>
 type Inpaint = ReturnType<typeof useAnimaInpaint>
 type Compare = ReturnType<typeof useCompareSnapshots<ResultSnapshot>>
+type LegacySd = ReturnType<typeof useLegacySdTasks>
 
 /** Ref identities are shared with their owners; each async panel receives only its own contract. */
 export interface PromptMaterialBindings extends
@@ -98,4 +215,237 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
   inpaintImageSource: Readonly<Ref<InpaintSource>>
   negativePrompt: Assembly['studio']['negativePrompt']
   closeCompare: Compare['close']
+}
+
+export interface PromptWorkspaceBindingsDeps {
+  pb: Store
+  sceneStore: SceneStore
+  sd: LegacySd
+  drawEngine: Ref<DrawEngine>
+  currentCharacterId: Readonly<Ref<string>>
+  animaSession: Anima
+  engine: Engine
+  generationBusy: ComputedRef<boolean>
+  generationPresentation: Readonly<Ref<GenerationPresentation>>
+  unified: Assembly
+  materials: Materials
+  sdQueue: Queue['sdQueue']
+  runJob: Queue['runJob']
+  inpaint: Pick<Inpaint, 'inpaintOpen' | 'inpaintCharacter' | 'handleInpaintSubmit'>
+  compare: Pick<Compare, 'prevResult' | 'lastResult' | 'compareOpen' | 'close'>
+  displayedResultHistoryId: Readonly<Ref<string | number | null>>
+  inpaintPreparing: Ref<boolean>
+  compositionPreparing: Ref<boolean>
+  cancelCompositionPreparation: Ref<(() => void) | null>
+  voiceStudioRef: Ref<VoiceStudioHandle | null>
+  autoSaveToGallery: Ref<boolean>
+  batchRunning: Ref<boolean>
+  batchOpen: Ref<boolean>
+  engineTitle: (engine: DrawEngine) => string | undefined
+  resetSdParams: () => void
+  reuseSuccessfulRecipe: (id: string | number) => Promise<void>
+  reuseLastSeed: () => void
+  retryAnima: () => void
+  onArtistLimitReached: (max: number) => void
+  copyPrompt: () => Promise<boolean>
+  queuePausedReason: Readonly<Ref<string>>
+  retryInitialization: () => Promise<void>
+}
+
+/** Projects workspace state into explicit per-panel capability contracts. */
+export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps) {
+  const {
+    pb, sceneStore, sd, drawEngine, currentCharacterId, animaSession, engine,
+    generationBusy, generationPresentation, unified, materials, sdQueue, runJob,
+    inpaint, compare, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
+    cancelCompositionPreparation, voiceStudioRef, autoSaveToGallery, batchRunning, batchOpen,
+    engineTitle, resetSdParams, reuseSuccessfulRecipe, reuseLastSeed, retryAnima,
+    onArtistLimitReached, copyPrompt, queuePausedReason, retryInitialization,
+  } = deps
+
+  const animaState = animaSession.state
+
+  // ── 多场景批量出图（编排由 BatchSceneDrawPanel 持有，宿主只注入依赖快照）──
+  const batchPanelDeps: PromptBatchRunnersDeps = {
+    pb,
+    sd,
+    negativePrompt: unified.negativePrompt,
+    animaState,
+    runJob,
+    sceneBlueprints: () => sceneStore.sceneBlueprints,
+    scenes: () => pb.scenes,
+    currentPlan: () => unified.structuredPlan.value,
+    popularCharacters: () => sceneStore.popularCharacters,
+    currentLivePrompt: () => unified.positivePrompt.value,
+  }
+
+  const compositionBindings: AnimaCompositionBindings = {
+    state: animaState,
+    busy: generationBusy,
+    preparing: compositionPreparing,
+    cancelPreparation: cancelCompositionPreparation,
+    contextKey: computed(() => JSON.stringify([drawEngine.value, currentCharacterId.value, pb.projectId, animaState.value.modelId, animaState.value.width, animaState.value.height])),
+    capture: animaSession.captureSubmission,
+    generate: animaSession.generate,
+    flash: message => pb.flash(message),
+  }
+
+  // Each lazy panel receives a stable, explicit capability surface. Store fields are
+  // projected with toRef, so writes still reach the single existing state owner.
+  const materialBindings: PromptMaterialBindings = {
+    popularBlueprintPool: materials.popular.popularBlueprintPool,
+    blueprintCategories: materials.popular.blueprintCategories,
+    recommendedBlueprints: materials.popular.recommendedBlueprints,
+    filteredPopularBlueprints: materials.popular.filteredPopularBlueprints,
+    popularCategory: materials.popular.popularCategory,
+    showAllBlueprints: materials.popular.showAllBlueprints,
+    availableScenes: materials.derived.availableScenes,
+    visibleScenes: materials.derived.visibleScenes,
+    sceneCollection: materials.sceneCollection,
+    personaCoreCount: materials.derived.personaCoreCount,
+    curatedCount: materials.derived.curatedCount,
+    personaCoreIds: materials.derived.personaCoreIds,
+    sceneLimit: materials.sceneLimit,
+    selectBlueprint: materials.popular.selectBlueprint,
+    rotateBlueprintSet: materials.popular.rotateBlueprintSet,
+    toggleBlueprintList: materials.popular.toggleBlueprintList,
+    setSceneCollection: materials.setSceneCollection,
+    selectScene: materials.selectScene,
+    retryInitialization,
+  }
+
+  const renderBindings: PromptRenderBindings = {
+    pb: reactive({
+      directorMode: toRef(pb, 'directorMode'),
+      history: toRef(pb, 'history'),
+      subject: toRef(pb, 'subject'),
+      isPopular: toRef(pb, 'isPopular'),
+      char: toRef(pb, 'char'),
+      visualDescription: toRef(pb, 'visualDescription'),
+      castRequiresNoLora: toRef(pb, 'castRequiresNoLora'),
+      sdModelName: toRef(pb, 'sdModelName'),
+      sdParams: toRef(pb, 'sdParams'),
+      markParamTouched: pb.markParamTouched,
+    }),
+    displayResultUrl: engine.displayResultUrl,
+    generationBusy,
+    generationPresentation,
+    animaState,
+    drawEngine,
+    generationPresetSummary: engine.generationPresetSummary,
+    managedRoute: materials.popular.managedRoute,
+    applyManagedRoute: materials.popular.applyManagedRoute,
+    reuseSuccessfulRecipe,
+    engineTitle,
+    setDrawEngine: engine.setDrawEngine,
+    supportsDualCharacter: engine.supportsDualCharacter,
+    currentCapabilities: engine.currentCapabilities,
+    BUSY_HINT,
+    selectAnimaModel: engine.selectAnimaModel,
+    displayResultSeed: engine.displayResultSeed,
+    reuseLastSeed,
+    resetSdParams,
+    animaNoLoraMode: engine.animaNoLoraMode,
+    patchAnimaState: animaSession.patchState,
+    resetAnimaDefaults: animaSession.resetModelDefaults,
+    refreshAnimaBackend: animaSession.refreshBackend,
+    retryAnima,
+    vramHint: materials.derived.vramHint,
+    vramLevel: materials.derived.vramLevel,
+    baseResolutionRisk: materials.derived.baseResolutionRisk,
+    baseResolutionHint: materials.derived.baseResolutionHint,
+    canUseFaceDetailer: materials.derived.canUseFaceDetailer,
+  }
+
+  const styleBindings: PromptStyleBindings = {
+    pb: reactive({
+      directorMode: toRef(pb, 'directorMode'),
+      artistStyleIds: toRef(pb, 'artistStyleIds'),
+      currentCuratedArtistStyles: toRef(pb, 'currentCuratedArtistStyles'),
+      setArtistStyleIds: pb.setArtistStyleIds,
+    }),
+    drawEngine,
+    onArtistLimitReached,
+  }
+
+  const healthBindings: PromptHealthBindings = {
+    pb: reactive({
+      directorMode: toRef(pb, 'directorMode'),
+      isPopular: toRef(pb, 'isPopular'),
+      manualTags: toRef(pb, 'manualTags'),
+    }),
+    structuredPlan: unified.structuredPlan,
+    previewPromptView: unified.previewPrompt,
+    previewContext: unified.previewContext,
+    modelProfileView: unified.modelProfile,
+    reportView: unified.promptReport,
+    artViolationsView: unified.artViolations,
+    loraSpecs: unified.studio.loraSpecs,
+    copyPrompt,
+    saveDraft: pb.saveDraft,
+  }
+
+  const deliveryBindings: PromptDeliveryBindings = {
+    pb: reactive({
+      char: toRef(pb, 'char'),
+      activeScene: toRef(pb, 'activeScene'),
+      story: toRef(pb, 'story'),
+    }),
+    voiceStudioRef,
+    legacyProgress: computed(() => sd.progress.value === null ? null : sd.progress.value / 100),
+    animaOnline: computed(() => animaState.value.online),
+    scenes: toRef(sceneStore, 'sceneBlueprints'),
+    generationBusy,
+    sdQueue: {
+      total: sdQueue.total,
+      done: sdQueue.done,
+      paused: sdQueue.paused,
+      activeJob: sdQueue.activeJob,
+      queue: sdQueue.queue,
+      pause: sdQueue.pause,
+      resume: sdQueue.resume,
+      clear: sdQueue.clear,
+      remove: sdQueue.remove,
+    },
+    BUSY_HINT,
+    autoSaveToGallery,
+    batchRunning,
+    batchOpen,
+    queuePausedReason,
+    batchPanelDeps,
+  }
+
+  const dialogBindings: PromptDialogBindings = {
+    inpaintProvider: computed(() => animaState.value.provider),
+    inpaintManagedStartAvailable: computed(() => animaState.value.managedStartAvailable === true),
+    inpaintAutomaticMaskAvailable: computed(() => animaState.value.automaticMaskAvailable === true),
+    inpaintAutomaticMaskStatus: computed(() => animaState.value.automaticMaskStatus),
+    inpaintImageSource: computed(() => ({
+      url: engine.displayResultUrl.value,
+      blob: animaState.value.result?.blob,
+      historyId: displayedResultHistoryId.value,
+    })),
+    generationBusy,
+    inpaintPreparing,
+    prevResult: compare.prevResult,
+    inpaintOpen: inpaint.inpaintOpen,
+    compareOpen: compare.compareOpen,
+    displayResultSeed: engine.displayResultSeed,
+    lastResult: compare.lastResult,
+    closeCompare: compare.close,
+    negativePrompt: unified.studio.negativePrompt,
+    inpaintCharacter: inpaint.inpaintCharacter,
+    handleInpaintSubmit: inpaint.handleInpaintSubmit,
+  }
+
+  return {
+    batchPanelDeps,
+    compositionBindings,
+    materialBindings,
+    renderBindings,
+    styleBindings,
+    healthBindings,
+    deliveryBindings,
+    dialogBindings,
+  }
 }

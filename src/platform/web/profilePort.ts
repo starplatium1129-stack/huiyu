@@ -8,9 +8,9 @@ export function createProfilePort(request: <T>(command: Record<string, unknown>)
     // attempt settles. Rebuild from that input, never the newer optimistic cache.
     const { key, value, baseValue, changedCharacters, ...fields } = input
     const stored = key === 'aics_chat_archive_v1' && value !== null
-      ? await (await import('./chatArchiveChunks')).prepareChatArchiveChunks(value, String(input.expectedReset ?? ''), request) : value
+      ? await (await import('./chatRecordCodec')).prepareChatArchiveChunks(value, String(input.expectedReset ?? ''), request) : value
     const payload = key === 'aics_chat_v1' && value !== null
-      ? (await import('./chatRecordDelta')).chatRecordDelta(baseValue, value, changedCharacters as string[] | undefined) : stored
+      ? (await import('./chatRecordCodec')).chatRecordDelta(baseValue, value, changedCharacters as string[] | undefined) : stored
     const saved = await request<Pick<ProfileRecord, 'key' | 'revision' | 'version'>>({ kind, ...fields, key, value: payload, ackOnly: true })
     if (saved.key !== key || !Number.isSafeInteger(saved.revision) || saved.revision < 1) throw new Error('资料保存回执无效，请重新连接。')
     return { key, value: structuredClone(value), revision: saved.revision, version: saved.version }

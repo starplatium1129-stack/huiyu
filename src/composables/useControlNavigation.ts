@@ -1,7 +1,33 @@
-import { computed, nextTick, onMounted, reactive, watch, type Ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch, type Ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
+import { settingsRepository } from '@/storage/settingsRepository'
+import { LOCAL_SETUP_DRAFT_SETTING } from '@/utils/localSetupDraft'
+
+export function useLocalSetupPanelLoading() {
+  const hasOperation = () => !!settingsRepository.get(LOCAL_SETUP_DRAFT_SETTING)?.operation
+  const localSetupRequested = ref(hasOperation())
+  function checkRecovery() {
+    if (hasOperation()) localSetupRequested.value = true
+  }
+  function onStorage(event: StorageEvent) {
+    if (event.key === null || event.key === LOCAL_SETUP_DRAFT_SETTING.key) checkRecovery()
+  }
+  onMounted(() => {
+    window.addEventListener('huiyu:setup-operation', checkRecovery)
+    window.addEventListener('huiyu:profile-sync-complete', checkRecovery)
+    window.addEventListener('storage', onStorage)
+    // Catch hydration or a late operation receipt between setup and mounting.
+    checkRecovery()
+  })
+  onUnmounted(() => {
+    window.removeEventListener('huiyu:setup-operation', checkRecovery)
+    window.removeEventListener('huiyu:profile-sync-complete', checkRecovery)
+    window.removeEventListener('storage', onStorage)
+  })
+  return { localSetupRequested }
+}
 
 export const controlSections: Array<{ id: string; group: string; label: string; icon: ArchiveIconName; description?: string }> = [
   { id: 'control-overview', group: '开始使用', label: '总览与入门', icon: 'eye' },

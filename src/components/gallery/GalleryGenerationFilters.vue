@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onActivated, ref } from 'vue'
+import { useEventListener } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { conditionText, normalizeGalleryFilterSnapshot, recordedCondition, recordedSeed, UNRECORDED_CONDITION, type GalleryFilterSnapshot, type GalleryGenerationConditions, type GenerationFilterField } from '@/composables/gallery/galleryGenerationConditions'
-import { useGallerySavedFilters } from '@/composables/gallery/useGallerySavedFilters'
-import { GALLERY_FILTER_NAME_LIMIT } from '@/storage/galleryFilterPreferences'
+import { GALLERY_FILTER_NAME_LIMIT, galleryFilterPreferences, type GalleryFilterPreset } from '@/storage/galleryFilterPreferences'
+import { GALLERY_FILTER_PRESETS_KEY } from '@/utils/storageKeys'
 
 const conditions = defineModel<GalleryGenerationConditions>('conditions', { required: true })
 const props = defineProps<{
@@ -31,9 +32,35 @@ function updateCondition(field: GenerationFilterField, value: string | number) {
   conditions.value = { ...conditions.value, [field]: String(value) }
 }
 function toggleMissingSeed() { updateCondition('seed', conditions.value.seed === UNRECORDED_CONDITION ? '' : UNRECORDED_CONDITION) }
-const { presets, matchedPresetId, busy, error, message, savePreset, applyPreset, removePreset } = useGallerySavedFilters({
-  snapshot: () => normalizeGalleryFilterSnapshot(props.snapshot), apply: filters => emit('apply', filters),
+const presets = ref<GalleryFilterPreset[]>([]), busy = ref(false), error = ref(''), message = ref('')
+function reloadPresets() {
+  try { presets.value = galleryFilterPreferences.read(); error.value = '' }
+  catch (cause) { error.value = cause instanceof Error ? cause.message : String(cause) }
+}
+reloadPresets()
+onActivated(reloadPresets)
+if (typeof window !== 'undefined') useEventListener(window, 'storage', event => { if (event.key === GALLERY_FILTER_PRESETS_KEY || event.key === null) reloadPresets() })
+const matchedPresetId = computed(() => {
+  if (!presets.value.length) return ''
+  const signature = JSON.stringify(normalizeGalleryFilterSnapshot(props.snapshot))
+  return presets.value.find(preset => JSON.stringify(preset.filters) === signature)?.id || ''
 })
+function applyPreset(id: string) {
+  const preset = presets.value.find(value => value.id === id)
+  if (preset) { emit('apply', preset.filters); message.value = `已沿用组合：${preset.name}` }
+}
+async function mutatePreset(action: () => Promise<GalleryFilterPreset[]>, success: string) {
+  if (busy.value) return false
+  busy.value = true; error.value = ''; message.value = ''
+  try { presets.value = await action(); message.value = success; return true }
+  catch (cause) { error.value = cause instanceof Error ? cause.message : String(cause); return false }
+  finally { busy.value = false }
+}
+const savePreset = (name: string) => {
+  const snapshot = normalizeGalleryFilterSnapshot(props.snapshot)
+  return mutatePreset(() => galleryFilterPreferences.save(name, snapshot), '筛选组合已保存，同名组合会更新为当前条件。')
+}
+const removePreset = (id: string) => mutatePreset(() => galleryFilterPreferences.remove(id), '筛选组合已移除。')
 const presetOptions = computed(() => [{ value: '', label: '选择常用组合' }, ...presets.value.map(preset => ({ value: preset.id, label: preset.name }))])
 async function save() { if (await savePreset(presetName.value)) presetName.value = '' }
 </script>

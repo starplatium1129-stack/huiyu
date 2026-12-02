@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
-import { exportDirectorBlueprint } from '@/utils/directorBlueprintFile'
+import { exportDirectorBlueprint } from '@/utils/downloadBlob'
 
 defineProps<{ getBlueprint: () => Record<string, unknown>; linkError: string; linkRetrying: boolean; generationBusy: boolean }>()
 defineEmits<{ retryLink: [] }>()

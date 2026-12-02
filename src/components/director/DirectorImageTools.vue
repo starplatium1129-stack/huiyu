@@ -19,9 +19,16 @@
             <button class="btn btn-quiet btn-sm" type="button" :disabled="interrogateBusy" :aria-disabled="readiness.checking.value || undefined" :aria-busy="readiness.checking.value" @click="!readiness.checking.value && readiness.refresh()">重新检查</button>
           </div>
         </details>
-        <DeferredToolLauncher v-if="drawEngine === 'anima'" class="image-tool-entry" row label="构图控制" icon="rule3" :loader="loadComposition" :disabled="generationBusy">
-          <template #default="{ component, open, update }"><component :is="component" :bindings="composition" :open="open" @update:open="update" /></template>
-        </DeferredToolLauncher>
+        <div v-if="drawEngine === 'anima'" :ref="el => { compositionLauncher.host.value = el as HTMLElement | null }" class="deferred-tool-launcher image-tool-entry">
+          <component :is="compositionLauncher.panel.value" v-if="compositionLauncher.panel.value" :bindings="composition" :open="compositionLauncher.open.value" @update:open="compositionLauncher.update" />
+          <button v-else class="btn btn-quiet image-tool-action" type="button" data-control-motion
+            aria-label="构图控制" aria-haspopup="dialog" :aria-expanded="compositionLauncher.requested.value" :aria-busy="compositionLauncher.loading.value" :disabled="generationBusy" @click="compositionLauncher.toggle">
+            <span v-if="compositionLauncher.loading.value && compositionLauncher.requested.value" class="tool-launcher-spinner"><StudioOrbitSpinner /></span><ArchiveIcon v-else name="rule3" />
+            <span class="studio-control-label">构图控制</span>
+            <ArchiveIcon name="chevron-down" class="image-tool-chevron" />
+          </button>
+          <span v-if="compositionLauncher.loading.value && compositionLauncher.requested.value" class="sr-only" role="status">正在准备构图控制…</span>
+        </div>
       </div>
       <p v-if="interrogateError" class="image-tools-error" role="alert">{{ interrogateError }}</p>
     </section>
@@ -59,15 +66,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useInterrogateReadiness } from '@/composables/useInterrogateReadiness'
-import { useDrawingNavigation } from '@/composables/prompt/useDrawingNavigation'
+import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
+import { useDeferredToolLauncher } from '@/composables/prompt/useDrawingWorkspace'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import MangaScreenLauncher from '@/components/manga/MangaScreenLauncher.vue'
-import DeferredToolLauncher from '@/components/director/DeferredToolLauncher.vue'
 import type { AnimaCompositionBindings } from '@/composables/generation/useAnimaComposition'
 import type { AnimaPixelUpscaler } from '@/config/animaHires'
 import '@/assets/css/director/components/DirectorImageTools.css'
@@ -90,6 +98,14 @@ const readiness = useInterrogateReadiness(true)
 const drawing = useDrawingNavigation()
 const supportsContinuation = computed(() => props.drawEngine === 'anima' || props.drawEngine === 'sd')
 const loadComposition = () => import('@/components/AnimaCompositionLauncher.vue')
+const compositionLauncher = useDeferredToolLauncher(
+  loadComposition,
+  () => props.generationBusy || props.drawEngine !== 'anima',
+  () => props.composition.flash('构图控制暂未加载，请刷新页面后重试。'),
+)
+watch(() => props.drawEngine, engine => {
+  if (engine !== 'anima') compositionLauncher.update(false)
+})
 function onReferenceToggle(event: Event) {
   if ((event.currentTarget as HTMLDetailsElement).open) void readiness.refresh()
 }
@@ -109,3 +125,9 @@ defineEmits<{
   goShots: []
 }>()
 </script>
+
+<style scoped>
+.deferred-tool-launcher { display:inline-flex; align-items:center; min-width:0; }
+.tool-launcher-spinner { display:grid; place-items:center; flex:none; width:18px; height:18px; }
+.tool-launcher-spinner :deep(.studio-orbit-spinner) { transform:scale(.45); }
+</style>

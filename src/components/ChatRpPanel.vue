@@ -277,10 +277,9 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import { useChatRpPanel } from '@/composables/chat/useChatRpPanel'
-import type { useChatRpSettings } from '@/composables/chat/useChatRpSettings'
+import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { useCompanionAffection } from '@/composables/useCompanionAffection'
-import type { useChatSceneState } from '@/composables/chat/useChatSceneState'
-import type { useChatRoomBackground } from '@/composables/chat/useChatRoomBackground'
+import type { useChatRoomBackground } from '@/composables/chat/useChatRoomPanels'
 
 const props = defineProps<{
   rp: ReturnType<typeof useChatRpSettings>

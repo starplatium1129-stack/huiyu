@@ -1,7 +1,7 @@
 import { getCurrentInstance, onDeactivated, onUnmounted } from 'vue'
 import { prefersReducedMotion } from '@/utils/motionPreference'
 import { FluidSpring } from '@/utils/fluidSpring'
-import { cssTimeToMilliseconds } from '@/utils/motionTiming'
+import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 
 type ImageRect = { left: number; top: number; width: number; height: number }
 type Origin = { rect: ImageRect; src: string; clipPath?: string }

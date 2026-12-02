@@ -1,6 +1,19 @@
 /** AICGImageStore 的 TypeScript 替代：IndexedDB 图片 Blob 存储 */
 import { withMigrationWrite, assertWebArtworkWritable } from './migrationBarrier.ts'
-import { createStudioStores, studioMediaEnd, studioMediaPrefix } from './studioStores.ts'
+
+export const studioStores = ['studioProjects', 'studioAssets', 'studioVersions', 'studioShots'] as const
+export type StudioStore = typeof studioStores[number]
+export const studioMediaPrefix = 'studio-media-'
+// The next lexicographic prefix bounds all studio aliases in the shared image store.
+const studioMediaEnd = 'studio-media.'
+
+function createStudioStores(db: IDBDatabase) {
+  for (const name of studioStores) {
+    const store = db.createObjectStore(name, { keyPath: 'id' })
+    if (name === 'studioVersions') store.createIndex('assetNumber', ['assetId', 'number'], { unique: true })
+    if (name === 'studioShots') store.createIndex('projectPosition', ['projectId', 'position'], { unique: true })
+  }
+}
 
 const DB_NAME = 'aics_image_store'
 const DB_VERSION = 2

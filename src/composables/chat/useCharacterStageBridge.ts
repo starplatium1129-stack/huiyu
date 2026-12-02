@@ -1,5 +1,7 @@
 import { computed, onBeforeUnmount, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
-import type { CharacterStageProps } from '@/types/characterStage'
+import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
+import { STAGE_FRAMING_KEY } from '@/utils/storageKeys'
+import type { CharacterStageProps, StageSurface } from '@/types/characterStage'
 import { useAnime25DStage } from '@/composables/useAnime25DStage'
 import {
   getCompanionDefaultOutfit,
@@ -12,13 +14,102 @@ import {
 } from '@/utils/companionRegistry'
 import { useLive2D } from '@/composables/useLive2D'
 import { useMotionPreference } from '@/composables/useMotionPreference'
-import { useCharacterPetControls } from '@/composables/chat/useCharacterPetControls'
 import { useLive2DPreferences } from '@/composables/live2d/preferences'
 import { createEmotionRuntime, getEmotionRuntimeConfig, type EmotionRuntime } from '@/utils/emotionRuntime'
-import { profileEmotionConfig } from '@/live2d/companionEmotion'
+import { profileEmotionConfig, profileExpressionOptions } from '@/live2d/companionEmotion'
 import type { Live2DBackendKind } from '@/live2d/types'
 import type { CompanionReadyKind } from '@/types/desktop'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
+
+export type { StageSurface }
+
+export interface CharacterPetControls {
+  ready: boolean
+  motions: { id: string; label: string }[]
+  expressions: { id: string; label: string }[]
+  hint: string
+}
+
+interface PetRuntime {
+  ready: Ref<boolean>
+  enabled: Ref<boolean>
+  loadedCharacter: Ref<string>
+  interactionHint: Ref<string>
+  playPetMotion: (id: string) => void
+  setExpression: (id: string) => Promise<boolean>
+}
+
+/** Menus expose only the active registered model's authored capabilities. */
+export function useCharacterPetControls(character: () => string, runtime: PetRuntime) {
+  const petControls = computed<CharacterPetControls>(() => {
+    const config = resolveCompanionAvatar(character())
+    return {
+      ready: runtime.ready.value && runtime.loadedCharacter.value === character(),
+      motions: Object.entries(config?.profile?.interactions || {}).map(([id, motion]) => ({ id, label: motion.hint || motion.group })),
+      expressions: [...(config?.avatar.expressions || []).map(({ id, label }) => ({ id, label })), ...profileExpressionOptions(config?.profile)],
+      hint: !runtime.ready.value || runtime.loadedCharacter.value !== character()
+        ? runtime.enabled.value ? '动态立绘尚未就绪，加载完成后再试；加载失败可在设置中重试。' : '先在设置中加载动态立绘，再试试表情和动作。'
+        : runtime.interactionHint.value,
+    }
+  })
+  function playPetMotion(id: string) {
+    runtime.playPetMotion(id)
+  }
+  async function setPetExpression(id: string) {
+    if (!petControls.value.ready || (id && !petControls.value.expressions.some(item => item.id === id))) return false
+    return runtime.setExpression(id)
+  }
+  return { petControls, playPetMotion, setPetExpression }
+}
+
+type Framing = { zoom: number; x: number; y: number }
+
+/** Room defaults are calibrated independently; other surfaces keep their own framing. */
+function defaultStageFraming(character: string, surface: StageSurface): Framing {
+  if (surface === 'room') {
+    if (character === 'hatsune_miku') return { zoom: 1, x: 0, y: 0 }
+    if (character === 'natsume') return { zoom: .9, x: 0, y: 0 }
+    if (character === 'nene') return { zoom: 1.1, x: 0, y: 0 }
+  }
+  if (character === 'hatsune_miku') return surface === 'immersive'
+    ? { zoom: 1, x: 0, y: -12 } : { zoom: 1, x: 0, y: 0 }
+  return { zoom: 1, x: 0, y: 0 }
+}
+
+function normalizeFraming(value: Partial<Framing> | null, fallback: Framing): Framing {
+  const clamp = (v: unknown, base: number, min: number, max: number) => typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : base
+  return { zoom: clamp(value?.zoom, fallback.zoom, .65, 2.2), x: clamp(value?.x, fallback.x, -25, 25), y: clamp(value?.y, fallback.y, -25, 25) }
+}
+
+/** Presentation-only calibration. Author assets and outfit state are untouched. */
+export function useStageFraming(character: Ref<string>, surface: () => StageSurface) {
+  const defaults = (): Framing => defaultStageFraming(character.value, surface())
+  const framing = ref<Framing>(defaults())
+  function read() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STAGE_FRAMING_KEY) || '{}')[`${surface()}:${character.value}`]
+      framing.value = normalizeFraming(saved, defaults())
+    } catch { framing.value = defaults() }
+  }
+  function save() {
+    try {
+      const all = JSON.parse(localStorage.getItem(STAGE_FRAMING_KEY) || '{}')
+      localStorage.setItem(STAGE_FRAMING_KEY, JSON.stringify({ ...all, [`${surface()}:${character.value}`]: framing.value }))
+    } catch { /* Storage may be unavailable; the current view remains adjustable. */ }
+  }
+  function update(field: keyof Framing, value: number) {
+    framing.value = normalizeFraming({ ...framing.value, [field]: value }, defaults())
+    save()
+  }
+  function reset() { framing.value = defaults(); save() }
+  watch([character, surface], read, { immediate: true })
+  const framingStyle = computed(() => ({
+    '--stage-zoom': framing.value.zoom,
+    '--stage-x': `${framing.value.x}%`,
+    '--stage-y': `${framing.value.y}%`,
+  }))
+  return { framing, framingStyle, update, reset }
+}
 
 const companionCharacters = listCompanionUiCharacters()
 const CHARACTER_IDS = listCompanionCharacterIds()

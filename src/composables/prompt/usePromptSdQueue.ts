@@ -1,18 +1,19 @@
 import { getCurrentScope, onScopeDispose, nextTick, ref, watch } from 'vue'
 import { usePromptBuilderStore, type HistoryEntry } from '@/stores/promptBuilderStore'
-import type { SdResultSnapshot } from './sdResultActions'
-import { SD_QUEUE_SNAPSHOT_KEY } from '@/utils/storageKeys'
+import { SD_PENDING_QUEUE_KEY, SD_QUEUE_SNAPSHOT_KEY } from '@/utils/storageKeys'
 import type { SDErrorReport } from '@/utils/sdError'
-import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
-import type { LegacySdObserveOptions } from '@/composables/generation/useLegacySdTasks'
+import type { useLegacySdTasks, LegacySdObserveOptions } from '@/composables/generation/useLegacySdTasks'
 import { useSDQueue, type SDQueueJob } from '@/composables/generation/useSDQueue'
 import type { AnimaResultContext } from '@/types/anima'
+import type { GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
 import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
-import { profileLocalStorage as localStorage } from '@/platform/web/profileStorage'
-import { createPendingSdQueueStorage } from './sdQueuePersistence'
+import { runtimeFetch } from '@/platform/runtimeUrl'
+import { profileDraftStorage, profileLocalStorage as localStorage, profileRuntimeActive, writeProfileDraft } from '@/platform/web/profileStorage'
 import type { RuntimeSdAttempt } from '@/composables/generation/legacySdTaskSession'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
+type SdResultSnapshot = Omit<SDQueueJob, 'id'> & { context: AnimaResultContext; taskId?: string }
+type Checkpoint = () => Promise<void>
 
 export interface PromptSdQueueDeps {
   pb: PromptBuilderStore
@@ -23,6 +24,107 @@ export interface PromptSdQueueDeps {
   setResultContext?: (ctx: AnimaResultContext | null) => void
   /** Ephemeral presentation signal, emitted only for a newly completed generation. */
   onGenerated?: (url: string) => void
+}
+
+function assertQueueAuthority() {
+  if (!profileRuntimeActive()) throw new Error('工作区队列尚未连接，请重新连接后再操作')
+}
+
+function decodePendingSdQueue(raw: string | null): SDQueueJob[] {
+  if (!raw) return []
+  const value = JSON.parse(raw)
+  if (value?.version !== 1 || !Array.isArray(value.jobs) || value.jobs.some((job: SDQueueJob) =>
+    !job || typeof job.id !== 'string' || typeof job.prompt !== 'string'
+    || (job.attempt && (typeof job.attempt.key !== 'string' || !job.attempt.key || typeof job.attempt.submitted !== 'boolean')))) {
+    throw new Error('已保存的队列无法读取，请保留窗口并检查工作区')
+  }
+  return value.jobs
+}
+
+function createPendingSdQueueStorage() {
+  let observed: string | null = null
+  return {
+    read() { assertQueueAuthority(); observed = profileDraftStorage.getItem(SD_PENDING_QUEUE_KEY); return decodePendingSdQueue(observed) },
+    async persist(jobs: readonly SDQueueJob[]) {
+      assertQueueAuthority()
+      // A profile refresh may advance its shared revision independently of this
+      // page. Do not borrow that revision to overwrite a changed queue body.
+      if (profileDraftStorage.getItem(SD_PENDING_QUEUE_KEY) !== observed) throw new Error('待处理队列已更新，请刷新窗口后重试')
+      const next = JSON.stringify({ version: 1, jobs })
+      const receipt = writeProfileDraft(SD_PENDING_QUEUE_KEY, next)
+      observed = next
+      await receipt.confirm()
+    },
+  }
+}
+
+async function cancelPendingSdAttempt(job: SDQueueJob, save: Checkpoint): Promise<void> {
+  const attempt = job.attempt
+  if (!attempt) return
+  attempt.cancelRequested = true
+  await save()
+  const { cancelRuntimeTaskKey } = await import('@/api/runtimeTasks')
+  const task = await cancelRuntimeTaskKey(attempt.key)
+  // Another recovery may already have updated the saved row. A late receipt
+  // cannot erase that row's current attempt.
+  if (job.attempt?.key !== attempt.key) return
+  // A null receipt acknowledges the original pre-acceptance cancellation fence.
+  // A cleared legacy attempt cannot create a replacement identity.
+  if (!task || (task.upstreamSettled && ['failed', 'cancelled'].includes(task.status))) delete job.attempt
+  else attempt.cancelRequested = false
+  await save()
+}
+
+async function removePendingSdJob(job: SDQueueJob, save: Checkpoint): Promise<void> {
+  job.removeRequested = true
+  await save()
+  if (job.attempt?.submitted || job.attempt?.cancelRequested) {
+    const { cancelRuntimeTaskKey } = await import('@/api/runtimeTasks')
+    await cancelRuntimeTaskKey(job.attempt.key)
+  }
+  // The caller removes the row only after the cancellation intent is accepted.
+  // A lost receipt leaves this marker available to replay the same DELETE.
+}
+
+async function preparePendingSdAttempt(job: SDQueueJob, save: Checkpoint): Promise<RuntimeSdAttempt> {
+  if (job.removeRequested) throw new Error('这项任务正在移出队列，请重试移出')
+  if (job.attempt?.cancelRequested) await cancelPendingSdAttempt(job, save)
+  if (!job.attempt?.submitted) throw new Error('SD 新生成已退役；未提交的旧项可移出，已接收项只查询原编号。')
+  const attempt = job.attempt
+  const { getRuntimeTaskByKey } = await import('@/api/runtimeTasks')
+  const task = await getRuntimeTaskByKey(attempt.key)
+  if (!task) throw new Error('上次提交尚未确认，已暂停；请先查询或移出这项任务，不会重复生成')
+  return { key: attempt.key, task, cancel: () => cancelPendingSdAttempt(job, save) }
+}
+
+/** Called only after generation; these settings are a convenience, not the result record. */
+async function rememberSdResult(job: Omit<SDQueueJob, 'id'>) {
+  const { writeQuickCreate } = await import('@/utils/quickCreate')
+  writeQuickCreate({
+    checkpoint: job.checkpoint, sampler: job.sampler, scheduler: job.scheduler,
+    cfg: job.cfg, steps: job.steps, size: job.size, hiresFix: job.hiresFix,
+    hiresUpscaler: job.hiresUpscaler, hiresScale: job.hiresScale,
+  })
+}
+
+/** The owner captures the submitted job and result seed before archiving. */
+async function archiveSdResult(job: SdResultSnapshot, url: string,
+  commit: (entry: GeneratedArtworkInput) => Promise<HistoryEntry | null>): Promise<HistoryEntry | null> {
+  const response = await runtimeFetch(url)
+  const contentType = response.headers.get('content-type') || ''
+  if (!response.ok || !contentType.startsWith('image/')) throw new Error('成片响应不是图片')
+  const blob = await response.blob()
+  if (!blob.size) throw new Error('成片数据已失效')
+  const history = JSON.parse(JSON.stringify(job.context.history || {})) as Partial<HistoryEntry>
+  return commit({
+    taskId: job.taskId,
+    context: job.context, blob, seed: job.seed,
+    size: job.size, negative: job.negative, prompt: job.prompt,
+    story: job.story, scene: job.sceneId ?? null, sceneTitle: job.sceneTitle || undefined,
+    hiresFix: job.hiresFix, hiresScale: job.hiresScale, hiresUpscaler: job.hiresUpscaler,
+    hiresSteps: job.hiresSteps, hiresDenoise: job.denoisingStrength, faceDetailer: job.faceDetailer,
+    ...history,
+  })
 }
 
 /** Restores and observes legacy SD identities; archives frozen results without new admission. */
@@ -104,15 +206,17 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
       // Zero is a valid seed; failed attempts must not reuse an old display seed.
       if (sd.resultSeed.value !== null) pb.sdParams.seed = sd.resultSeed.value
       const loras = sd.lastLoras.value.map(lora => ({ ...lora }))
-      context.history = { ...context.history, seed: sd.resultSeed.value ?? undefined,
-        loras, loraId: loras[0]?.id ?? null, loraStrength: loras[0]?.strength ?? null }
+      context.history = {
+        ...context.history, seed: sd.resultSeed.value ?? undefined,
+        loras, loraId: loras[0]?.id ?? null, loraStrength: loras[0]?.strength ?? null,
+      }
       const completedJob: SdResultSnapshot = { ...submitted, context, seed: sd.resultSeed.value ?? -1, taskId: sd.resultTaskId?.value || undefined }
       // The view receives its own context; its edits cannot mutate archive input.
       completedJobs.set(job, JSON.parse(JSON.stringify(completedJob)) as SdResultSnapshot)
       deps.setResultContext?.(context)
       deps.onGenerated?.(url)
       // Best-effort recent settings must not turn a successful image into a failure.
-      void import('./sdResultActions').then(({ rememberSdResult }) => rememberSdResult(completedJob)).catch(() => {})
+      void rememberSdResult(completedJob).catch(() => {})
     }
     return url
   }
@@ -128,7 +232,6 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
     const context = completed?.context ?? jobResultContext(job)
     const seed = completed ? completed.seed : context.history?.seed ?? sd.resultSeed.value ?? -1
     const snapshot: SdResultSnapshot = { ...(completed ?? job), context, seed }
-    const { archiveSdResult } = await import('./sdResultActions')
     return archiveSdResult(snapshot, url, pb.commitHistoryEntry)
   }
 
@@ -141,7 +244,6 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
         await queueStorage!.persist(jobs)
       },
       beforeRemove: async (job: SDQueueJob) => {
-        const { removePendingSdJob } = await import('./sdQueueActions')
         if (!disposed) await removePendingSdJob(job, sdQueue.checkpoint)
       },
     } : {}),
@@ -149,7 +251,6 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
       const diagnostic = ++diagnosticRevision
       let attempt: RuntimeSdAttempt | undefined
       if (durable) {
-        const { preparePendingSdAttempt } = await import('./sdQueueActions')
         if (disposed) return { status: 'cancelled' as const }
         attempt = await preparePendingSdAttempt(job, sdQueue.checkpoint)
       }
@@ -209,8 +310,6 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
       if (disposed) return
       if (job.removeRequested) await sdQueue.remove(job.id)
       else if (job.attempt?.cancelRequested) {
-        const { cancelPendingSdAttempt } = await import('./sdQueueActions')
-        if (disposed) return
         await cancelPendingSdAttempt(job, sdQueue.checkpoint)
       }
     }
@@ -219,16 +318,10 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
     pb.flash(`已恢复 ${restoredCount} 个排队任务（已暂停，点「继续」逐张生成）`)
   }
 
-
-
-
-
   return {
     sdErrorReport,
-
     runJob,
     sdQueue,
     restoredCount,
-
   }
 }

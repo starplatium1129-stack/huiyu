@@ -1,7 +1,6 @@
 import type { MigrationCandidateSelection } from '../../../types/migration'
 import type { DesktopBootstrap, DesktopWorkspaceSession } from '../../../types/desktop-bootstrap.ts'
-import { isNativeDesktopOrigin } from '../desktopOrigins.ts'
-import { invokeHost as invoke } from './hostApi.ts'
+import { invokeHost as invoke, isNativeDesktopOrigin } from './hostApi.ts'
 
 function decodeDesktopBootstrap(value: unknown): DesktopBootstrap {
   if (!value || typeof value !== 'object') throw new Error('桌面启动响应无效')

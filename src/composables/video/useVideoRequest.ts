@@ -1,11 +1,112 @@
-import { computed, shallowRef, ref, onActivated, onDeactivated, onScopeDispose } from 'vue'
+import { computed, shallowRef, ref, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
 import { DirectRequestRejected } from '@/api/directGenerationRequests'
 import { TaskSubmissionRejected } from '@/api/acceptedTaskOutcome'
 import { hasRuntimeTasks } from '@/api/runtimeTasks'
-import type { VideoJob, VideoBatch } from '@/api/videoApi'
+import type {
+  H3Decoder, H3StepChoice, H3Steps, VideoAttention, VideoBatch, VideoDefaults,
+  VideoJob, VideoMode, VideoModelStatus, VideoStatusResponse,
+} from '@/api/videoApi'
+import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
+
+export type StudioMode = VideoMode | 'shots'
+
+/** Keep the user's choice separate from the default resolved for this machine. */
+export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>, attention?: Ref<VideoAttention>) {
+  const choice = ref<H3StepChoice>('auto')
+  const lightVae = ref(true)
+  const fourOnly = computed(() => attention?.value === 'h3-sla' || attention?.value === 'h3-fused')
+  const defaultSteps = computed<H3Steps>(() => model.value?.h3Dwd && !fourOnly.value ? 2 : model.value?.turboSteps?.[0] ?? 4)
+  const steps = computed(() => choice.value === 'auto' ? defaultSteps.value : choice.value)
+  const issue = computed(() => {
+    if (model.value?.id !== 'minimax-h3') return ''
+    if (steps.value === 2 && !model.value.h3Dwd) return '2 步 pi-H3 DWD 权重尚未就绪，请导入权重或选择 Turbo 配方。'
+    if (fourOnly.value && steps.value !== 4) return '当前稀疏注意力需要 4 步 Turbo，请切换采样配方或注意力。'
+    if (attention?.value.startsWith('h3-') && !model.value.attentionModes?.includes(attention.value))
+      return '草稿所选的 H3 注意力尚未就绪，请重新选择注意力。'
+    if (steps.value !== 2 && model.value.turboSteps && !model.value.turboSteps.includes(steps.value))
+      return `${steps.value} 步 Turbo 权重尚未就绪，请选择已安装的配方。`
+    return ''
+  })
+  const input = computed<{ steps?: H3Steps; h3Decoder?: H3Decoder }>(() => {
+    if (model.value?.id !== 'minimax-h3') return {}
+    if (choice.value === 'auto' && !fourOnly.value) return {}
+    if (steps.value === 2) return { steps: 2, h3Decoder: 'dwd' }
+    if (!model.value.turboSteps) return {}
+    return { steps: steps.value, h3Decoder: lightVae.value && model.value.h3LightVae ? 'lightvae' : 'original' }
+  })
+  return { choice, lightVae, steps, defaultSteps, issue, input }
+}
+
+export function useVideoModeOptions(
+  status: Ref<VideoStatusResponse | null>, statusLoading: Ref<boolean>, statusReadError: Ref<string>,
+  selectedMode: Ref<StudioMode>, quality: Ref<VideoDefaults['quality']>, activeModel: Readonly<Ref<VideoModelStatus | null>>,
+) {
+  const modes: Array<{ id: StudioMode; label: string; icon: ArchiveIconName }> = [
+    { id: 'text', label: '文字成片', icon: 'play' },
+    { id: 'image', label: '图片动起来', icon: 'image' },
+    { id: 'first-last-frame', label: '首尾帧过渡', icon: 'gallery' },
+    { id: 'shots', label: '分镜短片', icon: 'gallery' },
+  ]
+
+  const motionOptions: Array<{ id: VideoDefaults['motion']; label: string }> = [
+    { id: 'subtle', label: '细微运动 · 最稳' },
+    { id: 'natural', label: '自然动作' },
+    { id: 'expressive', label: '表现动作' },
+  ]
+
+  // H3 readiness controls generation, never access to draft editing or recovery.
+  const shotsModeReady = computed(() =>
+    status.value?.models.some(model => model.id === 'minimax-h3' && model.available
+      && (status.value?.provider !== 'native' || model.h3Dwd !== undefined)) === true)
+
+  const unsupportedMode = computed(() => {
+    const mode = selectedMode.value
+    return mode !== 'shots' && !!status.value && !status.value.models.some(model => model.executable && model.modes.includes(mode))
+  })
+
+  const modeBadge = computed(() => {
+    const mode = selectedMode.value
+    if (statusLoading.value) return '检测中 · 可编辑'
+    if (statusReadError.value) return '待重新检测 · 可编辑'
+    if (!status.value) return '待检测'
+    if (unsupportedMode.value) return '当前引擎暂不支持 · 可编辑'
+    const modelReady = mode === 'shots' ? shotsModeReady.value
+      : status.value.models.some(model => model.executable && model.available && model.modes.includes(mode))
+    if (!modelReady) return '待装权重 · 可编辑'
+    return status.value.online ? '可生成' : '离线 · 可编辑'
+  })
+
+  const aspectOptions = computed(() => {
+    const base: Array<{ id: VideoDefaults['aspectRatio']; label: string }> = [
+      { id: 'landscape', label: '横屏' },
+      { id: 'portrait', label: '竖屏' },
+      { id: 'square', label: '方形' },
+    ]
+    if (activeModel.value?.canvases) return base.filter(option => activeModel.value?.canvases?.[option.id])
+    if (selectedMode.value === 'image' || selectedMode.value === 'first-last-frame') {
+      base.push({ id: 'original', label: '跟随原图' })
+    }
+    return base
+  })
+
+  const qualities = computed(() => (status.value?.qualities ?? []).filter(item =>
+    !activeModel.value?.qualities || activeModel.value.qualities.includes(item.id)))
+  const activeQuality = computed(() => qualities.value.find(item => item.id === quality.value))
+
+  const aspectSize = computed(() => (id: string) => {
+    if (id === 'original') return '自动匹配'
+    const canvas = activeModel.value?.canvases?.[id]
+    if (canvas) return canvas.join(' × ')
+    return activeQuality.value?.sizes[id] ?? ''
+  })
+
+  const durationOptions = computed<Array<VideoDefaults['duration']>>(() =>
+    activeModel.value?.durations ?? (activeModel.value?.id === 'minimax-h3' ? [3, 5, 10, 15] : [3, 5]))
+  return { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities }
+}
 
 type Result = VideoJob | VideoBatch
 export const videoRequestSettled = (value: Result | null) => Boolean(value && value.upstreamSettled && !value.unknown

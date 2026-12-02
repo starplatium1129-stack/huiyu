@@ -153,7 +153,7 @@ import CatalogRecordEditor from '@/components/maintenance/CatalogRecordEditor.vu
 import CatalogListFilters from '@/components/maintenance/CatalogListFilters.vue'
 const CatalogChangePreview = defineAsyncComponent(() => import('@/components/maintenance/CatalogChangePreview.vue'))
 import { useCatalogMaintenance } from '@/composables/scene/useCatalogMaintenance'
-import { CATALOG_LABELS, catalogTitle, catalogRating, catalogCategory, catalogDate, recordTitle } from '@/composables/scene/catalogPresentation'
+import { CATALOG_LABELS, catalogTitle, catalogRating, catalogCategory, catalogDate, recordTitle } from '@/composables/scene/catalogFields'
 import type { CatalogChange, CatalogKind, CatalogSummary } from '@/api/catalogApi'
 import { catalogApi } from '@/api/catalogApi'
 import type { BackupEntry } from '@/api/maintenanceApi'

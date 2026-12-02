@@ -77,7 +77,7 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import type { VideoModelStatus, VideoStatusResponse } from '@/api/videoApi'
-import type { StudioMode } from '@/composables/video/useVideoModeOptions'
+import type { StudioMode } from '@/composables/video/useVideoRequest'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 

@@ -1,19 +1,291 @@
-import { bindStageContextEvents, createStageVisibility } from './stageVisibility'
+import { mediaStatusApi } from '@/api/mediaStatusApi'
+import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { selectLive2DBackend } from '@/live2d/createBackend'
-import { compileAdapterProfile } from '@/live2d/adapterProfile'
-import { NATIVE_RENDER_STOPPED, type Live2DBackendKind, type Live2DModelHandle, type Live2DStageSession } from '@/live2d/types'
-import { normalizeLive2DQuality } from '@/live2d/quality'
-import { isStageHidden, prefersReducedMotion, type Live2DCtx, type Live2DStatus } from '@/composables/live2d/context'
-import { LEAVE_PLAY_MS } from '@/composables/live2d/constants'
-import { type Live2DModelInfo } from '@/composables/live2d/catalog'
+import { compileAdapterProfile, ENTRANCE_MAX_MS, LEAVE_PLAY_MS } from '@/live2d/adapterProfile'
+import {
+  live2DTextureScale,
+  NATIVE_RENDER_STOPPED,
+  normalizeLive2DQuality,
+  type Live2DBackendKind,
+  type Live2DModelHandle,
+  type Live2DStageSession,
+} from '@/live2d/types'
+import {
+  isRecord,
+  isStageHidden,
+  prefersReducedMotion,
+  readLive2DCatalog,
+  type Live2DCtx,
+  type Live2DModelInfo,
+  type Live2DStatus,
+} from '@/composables/live2d/context'
 import {
   normalizeCompanionOutfit,
   resolveCompanionAvatar,
 } from '@/utils/companionRegistry'
-import { connectSession, recoverBrowserAfterNativeFailure } from './lifecycleConnect'
-import { createEntranceController } from './lifecycleEntrance'
-import { errorMessage, isCatchable } from './lifecycleUtils'
-import { createLifecycleCatalog } from './lifecycleCatalog'
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+function isCatchable(value: unknown): value is { catch(handler: (error: unknown) => void): unknown } {
+  return isRecord(value) && typeof value.catch === 'function'
+}
+
+/** The catalog belongs to one runtime, independently of a rendered model session. */
+function createLifecycleCatalog(
+  ctx: Live2DCtx,
+  recover: () => Promise<void>,
+  failed: (detail: string) => void,
+  releaseRuntime: () => void,
+) {
+  let pending: Promise<boolean> | null = null
+  let request: AbortController | null = null
+  let unsubscribe: (() => void) | undefined
+  let revision = 0
+  function invalidate() {
+    revision++
+    ctx.catalog = null
+    request?.abort(); request = null; pending = null
+  }
+  function load(): Promise<boolean> {
+    if (ctx.catalog) return Promise.resolve(true)
+    if (pending) return pending
+    const controller = new AbortController()
+    request = controller
+    pending = (async () => {
+      try {
+        const catalog = readLive2DCatalog(await mediaStatusApi.getLive2DStatus({ signal: controller.signal }))
+        if (ctx.destroyed.value || controller.signal.aborted || request !== controller) return false
+        ctx.catalog = catalog
+        return true
+      } catch (error) {
+        if (!ctx.destroyed.value && !controller.signal.aborted) failed(errorMessage(error))
+        return false
+      } finally { if (request === controller) { request = null; pending = null } }
+    })()
+    return pending
+  }
+  function listen() {
+    if (unsubscribe) return
+    const identity = (state: ReturnType<typeof getDesktopRuntime>) => {
+      const runtime = state.bootstrap?.runtime
+      return `${runtime?.origin || ''}:${runtime?.runtimeEpoch || ''}`
+    }
+    let previous = getDesktopRuntime()
+    unsubscribe = onDesktopRuntime(state => {
+      const changed = identity(state) !== identity(previous)
+        || previous.connection === 'ready' && state.connection !== 'ready'
+      const reconnected = state.connection === 'ready' && previous.connection !== 'ready'
+      previous = state
+      if (ctx.destroyed.value) return
+      if (changed) {
+        invalidate(); releaseRuntime()
+        failed('服务连接已变化；连接恢复后可重新检查模型资源。')
+      }
+      if (state.connection !== 'ready' || !changed && !reconnected || ctx.catalog) return
+      const current = revision
+      // A ready event may race the failed initial request. Settle that request
+      // first, then recover once; periodic bootstrap refreshes do not retry it.
+      void (pending ?? Promise.resolve()).then(() => {
+        if (current === revision && getDesktopRuntime().connection === 'ready' && !ctx.catalog) return recover()
+      })
+    })
+  }
+  function destroy() { invalidate(); unsubscribe?.(); unsubscribe = undefined }
+  function modelInfo(char: string) {
+    const info = ctx.catalog?.models?.[char]
+    const registered = resolveCompanionAvatar(char)
+    return info && registered ? { ...info, modelUrl: registered.avatar.modelPath } : null
+  }
+  return { load, invalidate, listen, destroy, modelInfo }
+}
+
+interface ConnectOptions {
+  ctx: Live2DCtx
+  char: string
+  info: Live2DModelInfo
+  signal: AbortSignal
+  preferOptimizedBrowserModel: boolean
+}
+
+/** Starts one backend connection without adding an extra promise hop. */
+function connectSession(options: ConnectOptions): Promise<Live2DStageSession> {
+  const { ctx, char, info, signal, preferOptimizedBrowserModel } = options
+  if (!ctx.backend) throw new Error('Live2D backend is not initialized')
+  return ctx.backend.connect({
+    signal,
+    selector: ctx.hostSelector,
+    modelUrl: preferOptimizedBrowserModel && ctx.quality.value !== 'original'
+      ? `/api/live2d-model/${char}/${ctx.quality.value}`
+      : info.modelUrl,
+    textureScale: live2DTextureScale(ctx.quality.value),
+    canvasWidth: info.canvas?.width || 420,
+    canvasHeight: info.canvas?.height || 610,
+    character: char,
+    adapter: ctx.adapter || undefined,
+  })
+}
+
+interface BrowserFallbackOptions extends ConnectOptions {
+  error: unknown
+  isCurrent: () => boolean
+  selectAdapter: (char: string, backendKind?: 'browser' | 'native') => boolean
+  fallback: (text: string, detail: string) => void
+}
+
+/** Performs the one authoritative native→browser retry after a native connect failure. */
+async function recoverBrowserAfterNativeFailure(options: BrowserFallbackOptions): Promise<Live2DStageSession | null> {
+  const { ctx, char, error, isCurrent, selectAdapter, fallback } = options
+  if (!isCurrent()) return null
+  const message = errorMessage(error)
+  if (ctx.backendKind.value !== 'native' || ctx.backend?.kind !== 'native') {
+    fallback('Live2D 初始化失败', message)
+    return null
+  }
+
+  const selection = selectLive2DBackend('browser')
+  ctx.backend = selection.backend
+  ctx.backendKind.value = 'browser'
+  if (!selectAdapter(char, 'browser')) {
+    fallback('Live2D 适配失败', '当前 Profile 不支持原生回退后的浏览器后端')
+    return null
+  }
+  ctx.backendFallback.value = `原生 Live2D 初始化失败，已回退到浏览器渲染：${message}`
+  if (ctx.hostEl) ctx.hostEl.dataset.backend = 'browser-fallback'
+  console.warn('[live2d]', ctx.backendFallback.value)
+
+  try {
+    return await connectSession({ ...options, preferOptimizedBrowserModel: true })
+  } catch (browserError) {
+    if (isCurrent()) fallback('Live2D 初始化失败', errorMessage(browserError))
+    return null
+  }
+}
+
+/** Owns the browser-side entrance-motion retry loop and its cancellable timer. */
+function createEntranceController(ctx: Live2DCtx, getGeneration: () => number) {
+  let timer = 0
+
+  function cancel() {
+    clearTimeout(timer)
+    timer = 0
+  }
+
+  function play() {
+    cancel()
+    if (prefersReducedMotion() || !ctx.model) return
+    const motionFn = ctx.model.motion
+    const generation = getGeneration()
+    if (typeof motionFn !== 'function') return
+    // Native backends own entrance playback; this loop is browser-only.
+    const entranceGroup = ctx.adapter?.entranceGroup
+    if (!entranceGroup || !(ctx.model.hasMotionGroup?.(entranceGroup) ?? false)) return
+
+    let attempts = 0
+    const tryStart = () => {
+      if (attempts++ > 40 || generation !== getGeneration() || !ctx.enabled.value || ctx.destroyed.value || !ctx.model) return
+      const result = motionFn.call(ctx.model, entranceGroup, undefined, 2)
+      const started = isCatchable(result)
+        ? result.then((value: unknown) => value === true).catch(() => false)
+        : Promise.resolve(result === true)
+      void started.then((ok: boolean) => {
+        if (generation !== getGeneration() || !ctx.enabled.value || ctx.destroyed.value) return
+        if (ok) {
+          ctx.entranceUntil = performance.now() + ENTRANCE_MAX_MS
+          return
+        }
+        timer = window.setTimeout(tryStart, 250)
+      })
+    }
+    tryStart()
+  }
+
+  return { play, cancel }
+}
+
+function createStageVisibility(ctx: Live2DCtx, controllers: {
+  layoutFit: { layout(): void }
+  emotionClock: { start(): void; stop(): void }
+  interactions: { stopAudio(): void }
+}, recover: () => Promise<void>) {
+  let removeMotionListener: (() => void) | undefined
+
+  function observeSize() {
+    if (!ctx.hostEl) return
+    if ('ResizeObserver' in window && !ctx.resizeObserver) {
+      ctx.resizeObserver = new ResizeObserver(() => controllers.layoutFit.layout()); ctx.resizeObserver.observe(ctx.hostEl)
+    } else {
+      window.addEventListener('resize', (ctx.onResize = () => controllers.layoutFit.layout()))
+    }
+  }
+
+  function bindVisibility() {
+    if (ctx.visibilityHandler) return
+    ctx.visibilityHandler = syncPause
+    document.addEventListener('visibilitychange', ctx.visibilityHandler)
+    ctx.motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null
+    ctx.motionPreferenceHandler = syncPause
+    const media = ctx.motionQuery
+    if (typeof media?.addEventListener === 'function') {
+      media.addEventListener('change', syncPause); removeMotionListener = () => media.removeEventListener('change', syncPause)
+    } else if (typeof media?.addListener === 'function') {
+      media.addListener(syncPause); removeMotionListener = () => media.removeListener(syncPause)
+    }
+    window.addEventListener('atelier:motion-preference', syncPause)
+  }
+
+  function resumeRendering(refreshLayout = true) {
+    if (!ctx.session || isStageHidden(ctx) || prefersReducedMotion()) return
+    if (refreshLayout) controllers.layoutFit.layout()
+    if (ctx.session.capability.parameterOverride === false && !ctx.nativeOverlayReady) return
+    ctx.session.setPaused(false)
+    controllers.emotionClock.start()
+  }
+
+  function syncPause() {
+    if (!ctx.session) { void recover(); return }
+    // 减少动态效果：渲染一帧把立绘摆正，然后停住，不做待机循环
+    const waitingForNativeBounds = ctx.session?.capability.parameterOverride === false && !ctx.nativeOverlayReady
+    const shouldPause = isStageHidden(ctx) || prefersReducedMotion() || waitingForNativeBounds
+    if (ctx.session.kind === 'browser' && ctx.ready.value && ctx.model?.visible
+      && prefersReducedMotion() && !isStageHidden(ctx)) ctx.session.setPaused(true, true)
+    else ctx.session.setPaused(shouldPause)
+    if (shouldPause) {
+      controllers.emotionClock.stop()
+      if (ctx.frames.gaze) window.cancelAnimationFrame(ctx.frames.gaze)
+      ctx.frames.gaze = 0
+      ctx.lastParamFrame = 0
+      if (isStageHidden(ctx)) controllers.interactions.stopAudio()
+    }
+    else controllers.emotionClock.start()
+  }
+
+  function dispose() {
+    ctx.resizeObserver?.disconnect()
+    if (ctx.onResize) window.removeEventListener('resize', ctx.onResize)
+    if (ctx.visibilityHandler) { document.removeEventListener('visibilitychange', ctx.visibilityHandler); ctx.visibilityHandler = null }
+    removeMotionListener?.(); removeMotionListener = undefined
+    window.removeEventListener('atelier:motion-preference', syncPause)
+    ctx.motionQuery = null; ctx.motionPreferenceHandler = null
+  }
+  return { observeSize, bindVisibility, resumeRendering, syncPause, dispose }
+}
+
+function bindStageContextEvents(ctx: Live2DCtx, fallback: (text: string, detail: string) => void, retry: () => void) {
+  if (!ctx.hostEl) return
+  const cvs = ctx.session?.canvasElement?.() as HTMLCanvasElement | null
+  if (!cvs || cvs.dataset.contextEvents === '1') return
+  cvs.dataset.contextEvents = '1'
+  cvs.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault()
+    // 销毁/卸载阶段（disable、角色切换）移除 canvas 也会触发该事件，
+    // 此时模型已经下线，不能再用"图形上下文已暂停"覆盖退出提示。
+    if (!ctx.ready.value || !ctx.model) return
+    fallback('Live2D 图形上下文已暂停', 'WebGL context lost')
+  })
+  cvs.addEventListener('webglcontextrestored', () => retry())
+}
 
 /**
  * 生命周期域（拆分 Step 7 自 useLive2D.ts 原样搬出）：

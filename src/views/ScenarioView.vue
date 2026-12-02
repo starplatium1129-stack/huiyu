@@ -241,14 +241,14 @@ import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
-import { useScenarioCasting } from '@/composables/scene/useScenarioCasting'
 import {
   SCENARIO_CHARACTER_OPTIONS as CHARACTER_OPTIONS,
   SCENARIO_LOCK_PARAMS as LOCK_PARAMS,
+  useScenarioCasting,
   useScenarioPresentation,
 } from '@/composables/scene/useScenarioPresentation'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
-import { focusReadingPanel } from '@/utils/focusReadingPanel'
+import { focusReadingPanel } from '@/utils/scrollAnchor'
 import {
   SCENARIOS,
   SCENARIO_CHARACTERS,

@@ -1,7 +1,20 @@
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { computed, getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useChatStorage, type ChatState } from './useChatStorage.ts'
-import { parseChatStatus, type ChatModel } from '../../utils/chatStatus.ts'
+export interface ChatModel { name: string; parameters?: string }
+interface ChatStatus { online: boolean; model: string; models: ChatModel[] }
+const isChatRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
+function parseChatStatus(value: unknown): ChatStatus {
+  const status = isChatRecord(value) ? value : {}
+  const models = Array.isArray(status.models)
+    ? status.models.flatMap((item): ChatModel[] => {
+        if (!isChatRecord(item) || typeof item.name !== 'string' || !item.name.trim()) return []
+        const parameters = typeof item.parameters === 'string' && item.parameters.trim() ? item.parameters : undefined
+        return [{ name: item.name.trim(), parameters }]
+      })
+    : []
+  return { online: status.online === true, model: typeof status.model === 'string' ? status.model : '', models }
+}
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressError, type ApiVendor } from '../../config/chatApi.ts'
 import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'

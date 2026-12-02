@@ -133,14 +133,14 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
     ? previous.value ?? null : structuredClone(previous?.value ?? null)
   // Strings/null already have JSON value semantics and cannot share mutable state.
   const sendValue: unknown = typeof value === 'string' || value === null ? value : JSON.parse(JSON.stringify(value))
-  const operation: import('./profileWriteOperation').ProfileWriteOperation = {
+  const operation: import('./profileOperations').ProfileWriteOperation = {
     domain, key, session, operationId: crypto.randomUUID(), expectedReset: resetRevision,
     baseValue, sendValue, changedCharacters, previous, queuedPredecessor: Boolean(queuedPredecessor), mergedSetting,
   }
   const delivery = createProfileWriteReceipt(key, resumeWrites)
   latestWrites.set(identity, delivery.receipt)
   outbox.push({ delivery, run: async () => {
-    const { runProfileWrite } = await import('./profileWriteOperation')
+    const { runProfileWrite } = await import('./profileOperations')
     return runProfileWrite(operation, {
       port: selected, windowId,
       check: () => { if (epoch !== generation) throw new Error('Profile authority changed') },
@@ -332,7 +332,7 @@ export async function confirmProfileKeys(keys: readonly string[], session = fals
   await Promise.all(keys.map(key => latestWrites.get(cacheKey(key, session))?.confirm()))
 }
 
-function chatActions(): import('./profileChatActions').ChatActions {
+function chatActions(): import('./profileOperations').ChatActions {
   if (!port) throw new Error('Profile runtime is not active')
   return {
     port, values, revisions, optimistic: optimisticRecords,
@@ -348,6 +348,6 @@ function chatActions(): import('./profileChatActions').ChatActions {
     },
   }
 }
-export async function readProfileChatArchive(): Promise<unknown> { return (await import('./profileChatActions')).readArchive(chatActions()) }
-export async function writeProfileChatArchive(value: unknown): Promise<void> { return (await import('./profileChatActions')).writeArchive(chatActions(),value) }
-export async function resetProfileChat(): Promise<void> { return (await import('./profileChatActions')).resetChat(chatActions()) }
+export async function readProfileChatArchive(): Promise<unknown> { return (await import('./profileOperations')).readArchive(chatActions()) }
+export async function writeProfileChatArchive(value: unknown): Promise<void> { return (await import('./profileOperations')).writeArchive(chatActions(),value) }
+export async function resetProfileChat(): Promise<void> { return (await import('./profileOperations')).resetChat(chatActions()) }

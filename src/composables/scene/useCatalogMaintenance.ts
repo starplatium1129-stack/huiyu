@@ -6,7 +6,7 @@ import { useSceneStore } from '@/stores/sceneStore'
 import { confirmAction } from '@/composables/useConfirm'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { blankPopularCharacter, blankRecord, fieldValue } from './catalogFields'
-import { recordTitle } from './catalogPresentation'
+import { recordTitle } from './catalogFields'
 import { downloadBlob } from '@/utils/downloadBlob'
 import { markCatalogPendingPortrait } from '@/utils/popularPortraitSource'
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T

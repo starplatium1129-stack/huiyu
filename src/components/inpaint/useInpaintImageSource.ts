@@ -1,6 +1,12 @@
 import { runtimeFetch } from '../../platform/runtimeUrl.ts'
 import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
-import { inpaintCanvasSize } from '../../utils/inpaintCanvas.ts'
+const INPAINT_MAX_EDGE = 1216
+const INPAINT_MAX_AREA = 1_400_000
+function inpaintCanvasSize(sourceWidth: number, sourceHeight: number): { width: number; height: number } | null {
+  if (!Number.isFinite(sourceWidth) || !Number.isFinite(sourceHeight) || sourceWidth <= 0 || sourceHeight <= 0) return null
+  const scale = Math.min(1, INPAINT_MAX_EDGE / Math.max(sourceWidth, sourceHeight), Math.sqrt(INPAINT_MAX_AREA / (sourceWidth * sourceHeight)))
+  return { width: Math.max(512, Math.floor((sourceWidth * scale) / 16) * 16), height: Math.max(512, Math.floor((sourceHeight * scale) / 16) * 16) }
+}
 import { useToast } from '../../composables/useToast.ts'
 
 export interface InpaintSource {

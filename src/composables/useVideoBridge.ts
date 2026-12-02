@@ -18,6 +18,51 @@ export function checkVideoTransfer(owner: VideoTransferOwner) {
 }
 export function readShotsCount(): number { return useVideoStore().pendingShotCtxs.length }
 
+const VIDEO_DROP_TAG = /^(safe|score_\d+|best quality|high quality|masterpiece|absurdres|highres|newest|ultra[- ]detailed|amateur|official art|rating:\S+|source:\S+)$/i
+const VIDEO_SUBJECT_PHRASE: Record<string, string> = {
+  '1girl': 'a girl', '2girls': 'two girls', '1boy': 'a boy', '2boys': 'two boys',
+  '1woman': 'a woman', '1man': 'a man', 'solo': 'solo', 'no_humans': 'no humans',
+}
+const VIDEO_CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/
+
+function normalizeVideoToken(token: string): string {
+  let value = token.trim().replace(/^\((.+):\d+(?:\.\d+)?\)$/, '$1')
+  if (/^\(.+\)$/.test(value) && (value.match(/\(/g) || []).length === (value.match(/\)/g) || []).length) {
+    value = value.slice(1, -1)
+  }
+  return value.replace(/_/g, ' ').trim()
+}
+
+function looksLikeTagStream(prompt: string): boolean {
+  const tokens = prompt.split(',').map(token => token.trim()).filter(Boolean)
+  if (tokens.length < 5) return false
+  if (tokens.some(token => Object.prototype.hasOwnProperty.call(VIDEO_SUBJECT_PHRASE, normalizeVideoToken(token).toLowerCase()))) return true
+  return tokens.reduce((sum, token) => sum + token.length, 0) / tokens.length <= 25
+}
+
+/** 词条流 → 视频提示词自然语言；已像自然语言的输入原样返回。 */
+export function tagsToVideoProse(prompt: string): string {
+  const input = String(prompt || '').trim()
+  if (!input || VIDEO_CJK_RE.test(input) || !looksLikeTagStream(input)) return input
+  const tokens = input.split(',').map(token => token.trim()).filter(Boolean)
+  const kept: string[] = []
+  let subject = '', hair = '', eyes = ''
+  for (const token of tokens) {
+    const normalized = normalizeVideoToken(token)
+    const lower = normalized.toLowerCase()
+    if (!normalized || VIDEO_DROP_TAG.test(normalized)) continue
+    if (Object.prototype.hasOwnProperty.call(VIDEO_SUBJECT_PHRASE, lower) && !subject) { subject = VIDEO_SUBJECT_PHRASE[lower]; continue }
+    if (/hair$/i.test(lower) && !hair) { hair = normalized; continue }
+    if (/eyes?$/i.test(lower) && !eyes) { eyes = normalized; continue }
+    kept.push(normalized)
+  }
+  const looks = [hair, eyes].filter(Boolean)
+  const head = subject
+    ? `${subject}${looks.length ? ' with ' + looks.join(' and ') : ''}`
+    : looks.length ? `a figure with ${looks.join(' and ')}` : ''
+  return [head, ...kept].filter(Boolean).join(', ')
+}
+
 /** Media I/O and acknowledgement belong to this lazy bridge, never the Store.
  * A published ctx is already a recovery source; unknown flushes retain its alias. */
 export function createVideoTransfer() {

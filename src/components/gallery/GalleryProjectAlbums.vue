@@ -28,7 +28,7 @@ import { computed, nextTick, onMounted, onBeforeUnmount, reactive, ref, watch } 
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useListTransition } from '@/composables/useListTransition'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
-import type { GalleryProjectAlbum } from '@/composables/gallery/useGalleryProjectAlbums'
+import type { GalleryProjectAlbum } from '@/composables/gallery/useGalleryCollections'
 import '@/assets/css/album-cards.css'
 
 const props = withDefaults(defineProps<{ albums: readonly GalleryProjectAlbum[]; selectedId: string; characters?: boolean; busy?: boolean }>(), { characters: false, busy: false })

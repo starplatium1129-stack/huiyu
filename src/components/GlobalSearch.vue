@@ -77,8 +77,7 @@ import StudioSearch from '@/components/ui/StudioSearch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { useFluidSurface } from '@/composables/useFluidSurface'
-import { useGlobalSearchPanel } from '@/composables/useGlobalSearchPanel'
-import { useGlobalSearchResults } from '@/composables/useGlobalSearchResults'
+import { useGlobalSearchPanel, useGlobalSearchResults } from '@/composables/useGlobalSearchResults'
 import type { SearchCatalogKind } from '@/composables/useCatalogSearch'
 
 const props = defineProps<{

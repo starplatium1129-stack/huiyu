@@ -1,4 +1,4 @@
-import { WIDE_TOKENS, CLOSE_TOKENS, MID_TOKENS } from './promptFramingTokens.ts'
+import { WIDE_TOKENS, CLOSE_TOKENS, MID_TOKENS } from './sceneFraming.ts'
 import { normalizeKey, tokenize, splitBreaks } from './promptPrimitives.ts'
 import { resolveDrawCapabilities } from './drawCapabilities.ts'
 import type { PromptPart, PromptEngine, ModelProfile } from './promptPolicyTypes.ts'

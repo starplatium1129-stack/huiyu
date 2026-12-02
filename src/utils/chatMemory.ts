@@ -43,3 +43,32 @@ export function changeStoredChatMemory(change: (state: ChatMemoryState) => boole
   saveChatMemoryState(normalized)
   return normalized
 }
+
+const MAX_CONTEXT_ITEMS = 4
+const MAX_CONTEXT_ITEM_LENGTH = 240
+const MAX_CONTEXT_TOTAL_LENGTH = 1000
+
+function memoryContextEntry(value: string): string {
+  const clean = value.replace(/[\ud800-\udfff]/gu, '')
+    .replace(/[\u0000-\u001f\u007f-\u009f\ufeff\s]+/gu, ' ').trim()
+  let text = ''
+  for (const character of clean) {
+    if (text.length + character.length > MAX_CONTEXT_ITEM_LENGTH) break
+    text += character
+  }
+  return text.trimEnd()
+}
+
+export function packChatMemoryContext(settings: readonly string[], facts: readonly string[]): string[] {
+  const settingEntries = settings.map(memoryContextEntry).filter(Boolean)
+  const candidates = [...settingEntries.slice(0, 1), ...facts.map(memoryContextEntry), ...settingEntries.slice(1)]
+  const packed: string[] = []
+  let used = 0
+  for (const entry of candidates) {
+    if (!entry || packed.includes(entry) || used + entry.length > MAX_CONTEXT_TOTAL_LENGTH) continue
+    packed.push(entry)
+    used += entry.length
+    if (packed.length === MAX_CONTEXT_ITEMS) break
+  }
+  return packed
+}

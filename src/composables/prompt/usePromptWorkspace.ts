@@ -1,40 +1,152 @@
-import { usePromptRenderControls } from './usePromptRenderControls';
 import { useGeneratedSceneCapture } from './useGeneratedSceneCapture';
-import { snapshotResult, type ResultSnapshot } from './promptResultSnapshot';
-import { createPromptWorkspaceBindings } from './promptWorkspaceBindings';
-import { usePromptWorkspaceActions } from './usePromptWorkspaceActions';
+import {
+    BUSY_HINT,
+    createPromptWorkspaceBindings,
+    snapshotResult,
+    useDrawingNavigation,
+    useGenerationPresentation,
+    type ResultSnapshot,
+} from './promptPanelBindings';
+import { usePromptWorkspaceActions, useResultRestoreOwner } from './usePromptWorkspaceActions';
 
 import { useAnimaInpaint } from '@/composables/generation/useAnimaInpaint';
 import { useAnimaSession } from '@/composables/generation/useAnimaSession';
 import { readDrawingSettings } from '@/storage/drawingSettings';
 import { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks';
 import { usePromptDeepLink } from '@/composables/prompt/usePromptDeepLink';
-import { usePromptDraftRecovery } from './usePromptDraftRecovery';
-import { useResultRestoreOwner } from './useResultRestoreOwner';
 import { usePromptSdQueue } from '@/composables/prompt/usePromptSdQueue';
 import { legacySdHistoryFields } from '@/utils/legacySdResult';
 
 import { usePromptVideoBridge } from '@/composables/prompt/usePromptVideoBridge';
 import { useTempResult } from '@/composables/prompt/useTempResult';
 
-import { usePromptMaterials } from './usePromptMaterials';
-import { usePromptLifecycle } from './usePromptLifecycle';
-import { usePromptWorkspaceUi } from './usePromptWorkspaceUi';
-import { usePromptHistoryReuse } from './usePromptHistoryReuse';
-import { useDrawingNavigation } from './useDrawingNavigation';
+import { usePromptLifecycle, usePromptMaterials, type VoiceStudioHandle } from './usePromptLifecycle';
+import { usePromptHistoryReuse } from './usePromptHistoryApply';
 import type { ArtworkRecord } from '@/types/artwork';
-import { useGenerationPresentation } from './useGenerationPresentation';
-import { useDirectorEngine } from '@/composables/scene/useDirectorEngine';
+import { useDirectorEngine, type UseDirectorEngineInput } from '@/composables/scene/useDirectorEngine';
 import { useCompareSnapshots } from '@/composables/useCompareSnapshots';
 import { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly';
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore';
 import { useSceneStore } from '@/stores/sceneStore';
 import type { AnimaResult, AnimaResultContext } from '@/types/anima';
 import { captureResultContext as snapshotResultContext } from '@/utils/resultContext';
-import { computed, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import { DRAW_ENGINE_SETTING, STARTER_MODEL_SETTING, settingsRepository, type DrawEngine } from '@/storage/settingsRepository';
+import { computed, onActivated, onDeactivated, ref, shallowReactive, watch, type Ref } from 'vue';
+import { useRoute, useRouter, type RouteLocationNormalizedLoaded } from 'vue-router';
+import { AUTO_SAVE_TO_GALLERY_SETTING, DRAW_ENGINE_SETTING, STARTER_MODEL_SETTING, settingsRepository, type DrawEngine } from '@/storage/settingsRepository';
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere';
+
+/** Shared by cold workspace setup and URL resume; KeepAlive retains this owner. */
+function usePromptDraftRecovery(pb: ReturnType<typeof usePromptBuilderStore>) {
+    const recovery = shallowReactive({
+        initialized: false,
+        textRevision: 0,
+        restoredRevision: null as number | null,
+        restoreDraft,
+    });
+
+    // Catalog/profile/backend defaults do not write these two editable text fields.
+    // A revision also preserves edits that return to their original text.
+    watch([() => pb.story, () => pb.visualDescription], () => {
+        if (!recovery.initialized) recovery.textRevision++;
+    }, { flush: 'sync' });
+
+    async function restoreDraft(isCurrent = () => true): Promise<boolean> {
+        const restored = await pb.restoreDraft(() => isCurrent()
+            && (recovery.initialized || recovery.textRevision === 0));
+        if (restored && !recovery.initialized) {
+            // The synchronous restore itself changes text; only its successful result
+            // adopts that revision. Later edits must still block old recipe recovery.
+            recovery.restoredRevision = recovery.textRevision;
+        }
+        return restored;
+    }
+
+    return recovery;
+}
+
+export type PromptDraftRecovery = ReturnType<typeof usePromptDraftRecovery>;
+
+/** Ephemeral view handles and panel visibility; no generation state. */
+function usePromptWorkspaceUi(route: RouteLocationNormalizedLoaded) {
+    const router = useRouter();
+    const inspector = ref<InstanceType<typeof import('@/components/director/DirectorInspector.vue')['default']> | null>(null);
+    const materialDrawer = ref<InstanceType<typeof import('@/components/director/DirectorMaterialDrawer.vue')['default']> | null>(null);
+    const voiceStudioRef = ref<VoiceStudioHandle | null>(null);
+    const batchOpen = ref(false);
+    const batchRunning = ref(false);
+    const active = ref(true);
+    const autoSaveToGallery = ref(settingsRepository.get(AUTO_SAVE_TO_GALLERY_SETTING) ?? false);
+    watch(autoSaveToGallery, value => settingsRepository.set(AUTO_SAVE_TO_GALLERY_SETTING, value));
+    onDeactivated(() => { active.value = false; batchOpen.value = false; });
+    onActivated(() => { active.value = true; });
+    watch([() => route.query.taskCenter, inspector, active], async ([intent, panel, attached], _previous, cleanup) => {
+        if (intent !== 'batch' || !panel || !attached) return;
+        let current = true;
+        cleanup(() => { current = false; });
+        // Mount the deferred task tools before opening their modal.
+        await panel.selectSection('delivery');
+        if (!current) return;
+        batchOpen.value = true;
+        await router.replace({ path: route.path, query: { ...route.query, taskCenter: undefined }, hash: route.hash });
+    }, { immediate: true, flush: 'post' });
+
+    return { inspector, materialDrawer, voiceStudioRef, batchOpen, batchRunning, autoSaveToGallery };
+}
+
+type RenderControlInputs = Pick<UseDirectorEngineInput, 'pb' | 'sdSize' | 'drawEngine' | 'animaState' | 'livePrompt'>;
+
+function usePromptRenderControls({ pb, sdSize, drawEngine, animaState, livePrompt }: RenderControlInputs,
+    engine: ReturnType<typeof useDirectorEngine>, generationBusy: Readonly<Ref<boolean>>) {
+    const { applyRecommendedSize, supportsDualCharacter, currentCapabilities, engineOnline, engineStatusText } = engine;
+    // SD 直写 sdSize；Anima/Krea 2 通过底模的尺寸规则同步双引擎。
+    const genBarSize = computed({
+        get: () => drawEngine.value === 'sd'
+            ? sdSize.value
+            : `${animaState.value.width}x${animaState.value.height}`,
+        set: (value: string) => {
+            if (drawEngine.value === 'sd') { sdSize.value = value; pb.markParamTouched('size'); }
+            else applyRecommendedSize(value);
+        },
+    });
+    /** 画幅预设保留当前生效尺寸，供紧凑选择器显示。 */
+    const animaBarSizes = computed<string[]>(() => {
+        const activeModel = animaState.value.models.find(model => model.id === animaState.value.modelId);
+        const sizes = activeModel?.sizes?.length ? [...activeModel.sizes] : ['832x1216', '1024x1024', '1216x832'];
+        const current = `${animaState.value.width}x${animaState.value.height}`;
+        if (!sizes.includes(current)) sizes.unshift(current);
+        return sizes;
+    });
+    function resetSdParams() {
+        if (pb.resetParamsToProfile()) {
+            applyRecommendedSize(pb.lastRecommendedSize);
+            pb.flash('已恢复这套底模的推荐参数');
+        } else {
+            pb.flash('当前底模没有对应的推荐参数档位，未能恢复');
+        }
+    }
+    function engineTitle(engineName: DrawEngine) {
+        if (generationBusy.value) return BUSY_HINT;
+        if (engineName === 'sd') return pb.isPopular ? '热门角色仅支持 Anima 无 LoRA 或 Krea 2' : undefined;
+        if (!pb.isPopular && pb.char === 'triad' && !supportsDualCharacter(engineName)) {
+            return '双人模式请使用 SD 引擎';
+        }
+        return undefined;
+    }
+    const generateBlockReason = computed(() => {
+        if (drawEngine.value === 'sd') return '当前仅查看旧 SD 成片；新生成请切到 Anima 或 Krea 2';
+        if (!livePrompt.value) return '先选择场景或填写故事';
+        if (drawEngine.value === 'anima' && pb.castRequiresNoLora && !currentCapabilities.value.noLora)
+            return '同框创作需要支持无角色 LoRA 的 Anima 底模';
+        if (!engineOnline.value) return engineStatusText.value;
+        if (drawEngine.value === 'anima' && !pb.castRequiresNoLora && !pb.isPopular && !pb.isUnbound) {
+            if (pb.char === 'triad' && !currentCapabilities.value.dualCharacter) return '当前模型不支持双角色，请选择单个角色';
+            if (currentCapabilities.value.lora && currentCapabilities.value.characterIdentity && (animaState.value.characterLoraEnabled === false ? !currentCapabilities.value.noLora : !animaState.value.loraId))
+                return animaState.value.characterLoraEnabled === false ? '当前底模不支持无角色 LoRA，请更换底模或启用角色 LoRA' : '缺少角色 LoRA，请准备角色包，或关闭角色 LoRA';
+        }
+        return '';
+    });
+    return { genBarSize, animaBarSizes, resetSdParams, engineTitle, generateBlockReason };
+}
 
 /** Owns workspace state and lifecycle; the view only binds presentation. */
 export function usePromptWorkspace() {
@@ -253,7 +365,8 @@ export function usePromptWorkspace() {
     });
     const drawingNavigation = useDrawingNavigation();
     const nativeHistoryRecipe = ref<ArtworkRecord | null>(null);
-    const historyReuse = usePromptHistoryReuse({ pb, animaState, patchAnimaState: animaSession.restoreSettings,
+    const historyReuse = usePromptHistoryReuse({
+        pb, animaState, patchAnimaState: animaSession.restoreSettings,
         clearAnimaResult, refreshAnimaBackend, setDrawEngine, resetBlueprintRotation, sdSize, drawEngine, generationBusy,
         onApplied: (record, selection) => {
             setDirectorMode('pro');
@@ -264,7 +377,8 @@ export function usePromptWorkspace() {
                 // Cold history links must survive the model switch so initialization can replay the same recipe.
                 void router.replace({ path: route.path, query: { ...route.query, engine: 'moss' }, hash: route.hash });
             } else void drawingNavigation.selectEngine('moss');
-        } });
+        },
+    });
     const { applyHistory, resumeHistory, duplicateHistory, deleteHistory, reuseSuccessfulRecipe } = historyReuse;
     watch(() => route.fullPath, () => historyReuse.cancelReuse());
     // ── 深链参数应用（已下沉 usePromptDeepLink）───────────────────────────────

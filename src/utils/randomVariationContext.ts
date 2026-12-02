@@ -2,8 +2,18 @@ import type { Scene } from '../types/scene'
 import type { SceneBlueprint } from '../types/sceneBlueprint'
 import type { DraftRandomVariation, PromptBuilderDraft } from './promptBuilderPersistence'
 import { sceneShot, sceneLighting, sceneComposition, sceneColorMood } from './sceneInference.ts'
-import { renderRandomVariationProse } from './randomVariationProse.ts'
-import { inferBlueprintLighting } from './blueprintLighting.ts'
+import { SHOT } from '../config/promptConstants.ts'
+import { hasCameraPhrase, renderCameraProse } from './promptCamera.ts'
+import { inferBlueprintLighting, renderLightingProse } from './promptLighting.ts'
+
+export const hasVariableCamera = hasCameraPhrase
+
+/** Re-evaluate against current controls, including manual edits after a roll. */
+export function renderRandomVariationProse(prose: string, shot: string | null, lighting: string | null, sourceLighting: string | null): string {
+  const shotText = SHOT.find(option => option.id === shot)?.prompt
+  const result = shotText ? renderCameraProse(prose, [shotText]) : prose
+  return renderLightingProse(result, sourceLighting, lighting)
+}
 import { DIRECTOR_CONTROL_KEYS, isManualDirectorValue } from './promptDirector.ts'
 import type { DirectorControlSources } from '../types/promptDirector.ts'
 import { inferBlueprintDecisions } from './popularBlueprintDecisions.ts'

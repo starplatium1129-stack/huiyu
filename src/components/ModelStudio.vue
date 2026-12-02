@@ -149,7 +149,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useModelStudio } from '@/composables/useModelStudio'
-import type { CalibrationBinding } from '@/live2d/modelCalibration'
+import type { CalibrationBinding } from '@/live2d/modelInspector'
 import { listCompanionUiCharacters } from '@/utils/companionRegistry'
 import ModelCalibrationFields from './ModelCalibrationFields.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'

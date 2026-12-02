@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { getDesktopRecovery } from '@/platform/desktop/recovery'
+import { getDesktopRecovery } from '@/platform/desktop/hostApi'
 import { useToast } from '@/composables/useToast'
 
 const exporting = ref(false)

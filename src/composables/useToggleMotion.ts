@@ -1,6 +1,6 @@
 import { onActivated, onDeactivated, onMounted, onScopeDispose, watch } from 'vue'
 import { createFluidMotion } from '@/utils/fluidSpring'
-import { TOGGLE_SPRING } from '@/utils/controlSprings'
+import { TOGGLE_SPRING } from '@/utils/fluidSpring'
 
 /** Binary control artwork follows one continuous spring; native state commits
  * immediately. CSS reversing-shortening must not accelerate repeated presses. */

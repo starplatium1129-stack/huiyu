@@ -1,6 +1,5 @@
 import { particleNeedsOutline } from './particlePortrait'
-import type { ParticleBodyPoint, ParticleBodyStyle } from './particleBody'
-import { LIGHT_PARTICLE_SCALE, PARTICLE_EDGE_SCALE, LIGHT_PARTICLE_EDGE_ALPHA, LIGHT_PARTICLE_TAIL_ALPHA } from './particleBody'
+import { LIGHT_PARTICLE_SCALE, PARTICLE_EDGE_SCALE, LIGHT_PARTICLE_EDGE_ALPHA, LIGHT_PARTICLE_TAIL_ALPHA, type ParticleBodyPoint, type ParticleBodyStyle } from './particleSimulation'
 
 const vertex = `#version 300 es
 precision highp float;

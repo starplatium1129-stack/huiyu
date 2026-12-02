@@ -42,7 +42,12 @@
             class="btn btn-ghost btn-sm" type="button" @click="editDescription">
             <ArchiveIcon name="spark" />编辑描述
           </button>
-          <DirectorModeSwitch :model-value="pb.directorMode" @update:model-value="setDirectorMode" />
+          <ToggleGroupRoot type="single" :model-value="pb.directorMode" orientation="horizontal"
+            class="studio-segments studio-segments--compact" data-fluid-glass data-segment-keyboard="managed" aria-label="切换绘图工作模式" @update:model-value="onSelectDirectorMode">
+            <AnimatedSelection />
+            <ToggleGroupItem value="basic" data-spring-button><span class="studio-control-label">场景模式</span></ToggleGroupItem>
+            <ToggleGroupItem value="pro" data-spring-button><span class="studio-control-label">专家模式</span></ToggleGroupItem>
+          </ToggleGroupRoot>
           <DirectorLayoutControls v-if="!pb.focusMode" :collapsed="directorLayout.collapsed.value" @toggle="toggleLayout" />
           <button class="focus-mode-btn" type="button" data-spring-button
             :aria-label="pb.focusMode ? '退出专注模式' : '进入专注模式'"
@@ -319,14 +324,14 @@
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'
 import { defineAsyncComponent, ref } from 'vue'
-import { DropdownMenuItem } from 'reka-ui'
+import { DropdownMenuItem, ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 import { useDirectorLayout } from '@/composables/prompt/useDirectorLayout'
 import DirectorResizeHandle from '@/components/director/DirectorResizeHandle.vue'
 import DirectorLayoutControls from '@/components/director/DirectorLayoutControls.vue'
 import DeferredDialogHost from '@/components/director/DeferredDialogHost.vue'
-import DirectorModeSwitch from '@/components/director/DirectorModeSwitch.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import DirectorMaterialDrawer from '@/components/director/DirectorMaterialDrawer.vue'
 import DirectorInspector from '@/components/director/DirectorInspector.vue'
@@ -338,7 +343,6 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import GenerationActionBar from '@/components/director/GenerationActionBar.vue'
 import GenerationSizePicker from '@/components/director/GenerationSizePicker.vue'
 import { usePromptWorkspace } from '@/composables/prompt/usePromptWorkspace'
-import { useDrawingCanvas } from '@/composables/prompt/useDrawingCanvas'
 import {
   loadCharacterPanel,
   loadGeneratedSceneDialog,
@@ -352,6 +356,7 @@ import {
   loadNativeControls,
   loadNativePrompt,
   loadStoryPanel,
+  useDrawingCanvas,
   useDrawingWorkspaceControls,
 } from '@/composables/prompt/useDrawingWorkspaceControls'
 
@@ -401,6 +406,9 @@ const {
   openMaterials, openRecovery, toggleLayout, closeCompactMaterials,
   resetLayout, editDescription, focusDescription, clearCanvasResult,
 } = useDrawingWorkspaceControls({ workspace, layoutRoot, stagePanel, directorLayout })
+function onSelectDirectorMode(value: AcceptableValue | AcceptableValue[]) {
+  if (value === 'basic' || value === 'pro') setDirectorMode(value)
+}
 </script>
 
 <style scoped src="@/assets/css/director/view-shell.css"></style>

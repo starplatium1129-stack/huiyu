@@ -6,9 +6,10 @@ import type { CompanionDesktopBridge } from '@/types/desktop'
 import { controlApi } from '@/api/controlApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
+import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
+import { hostApi, isNativeDesktopOrigin } from '@/platform/desktop/hostApi'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
-import { createCompanionTaskReader } from './companionTaskSnapshot'
 import { pickCompanionLine } from '@/config/characters'
 import { pickEnvironmentGreeting } from '@/utils/environmentContext'
 import { createCompanionBehavior, normalizeCompanionConfig, type CompanionReminder } from '@/utils/companionBehavior'
@@ -17,8 +18,58 @@ import {
   EVENT_NOTIFY_TITLE,
   EVENT_ROUTE,
   type CompanionDetectedEvent,
+  type CompanionTaskSnapshot,
 } from '@/utils/companionEvents'
 import { COMPANION_BEHAVIOR_KEY } from '@/utils/storageKeys'
+
+/** Observe accepted results, never media aliases created by imports or staging. */
+function createCompanionTaskReader() {
+  let revision: number | undefined
+  let snapshot: CompanionTaskSnapshot[] = []
+  function reset() { revision = undefined; snapshot = [] }
+  const copy = () => snapshot.map(task => ({ ...task }))
+
+  async function read(signal: AbortSignal): Promise<CompanionTaskSnapshot[]> {
+    signal.throwIfAborted()
+    if (hasRuntimeTasks()) {
+      const { readRuntimeTaskPage } = await import('@/api/runtimeTasks')
+      if (revision !== undefined) {
+        const changes = await readRuntimeTaskPage('all', { after: revision, limit: 1, signal })
+        signal.throwIfAborted()
+        if (!changes.items.length) {
+          revision = changes.throughRevision
+          return copy()
+        }
+      }
+      const tasks: CompanionTaskSnapshot[] = []
+      let before: number | undefined, through: number | undefined
+      do {
+        const page = await readRuntimeTaskPage('overview', { before, through, limit: 100, signal })
+        signal.throwIfAborted()
+        for (const task of page.items) {
+          if (!['generation', 'anima', 'creative', 'qwen', 'manga', 'lineart'].includes(task.kind)) continue
+          tasks.push({ id: task.taskId, createdAt: task.createdAt,
+            ready: task.status === 'succeeded' && task.upstreamSettled && task.recoveryState === 'normal'
+              && task.deliveryState !== 'discarded' && task.resultState === 'available'
+              && task.resultRefs.some(media => media.mime.startsWith('image/')) })
+        }
+        through = page.throughRevision
+        before = page.nextCursor ?? undefined
+      } while (before !== undefined)
+      revision = through
+      snapshot = tasks
+      return copy()
+    }
+    if (isNativeDesktopOrigin(location.origin) || hostApi() && getDesktopRuntime().connection !== 'ready')
+      throw new Error('任务资料来源尚未确认，请恢复原工作区连接。')
+    const { readBrowserTaskRecords } = await import('./useTaskCenter')
+    const records = await readBrowserTaskRecords()
+    signal.throwIfAborted()
+    return records.filter(task => task.kind === 'image' || task.kind === 'batch' && task.route.startsWith('/prompt-builder'))
+      .map(task => ({ id: task.id, createdAt: task.createdAt, ready: task.status === 'succeeded' }))
+  }
+  return { read, reset }
+}
 
 export interface CompanionBehaviorRuntimeDeps {
   activeChar: Ref<string>

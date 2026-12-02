@@ -1,7 +1,7 @@
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import type { CanvasParticleMotion } from '@/utils/canvasTextureParticles'
-import type { GenerationOrbitSurface } from '@/utils/generationOrbit'
+import type { GenerationOrbitSurface } from '@/utils/generationPalette'
 
 /** The live orbit owns the wait. Only departing and arriving images need a texture surface. */
 export function useCanvasGenerationMotion(host: Ref<HTMLElement | null>, enabled: Readonly<Ref<boolean>>,

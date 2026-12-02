@@ -7,6 +7,7 @@
  *
  * 文档高度变化时才重新判断能否到达锚点，超时后回报实际落点。
  */
+import { scrollBehavior } from './motionPreference'
 
 export interface ScrollAnchor {
   left: number
@@ -119,4 +120,15 @@ export function watchForUserScroll(onUserScroll: () => void): () => void {
   window.addEventListener('touchstart', onTouch, { passive: true })
   window.addEventListener('keydown', onKeydown)
   return stop
+}
+
+/** A visible reader can take focus without scrolling its adjacent choices away. */
+export function focusReadingPanel(panel: HTMLElement | null) {
+  if (!panel?.isConnected || panel.closest('[inert]')) return
+  panel.focus({ preventScroll: true })
+  const heading = panel.querySelector('header')?.getBoundingClientRect()
+  const inset = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0
+  if (heading && (heading.top < inset || heading.bottom > window.innerHeight)) {
+    panel.scrollIntoView({ block: 'start', behavior: scrollBehavior() })
+  }
 }

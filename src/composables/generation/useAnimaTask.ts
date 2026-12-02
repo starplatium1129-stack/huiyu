@@ -101,7 +101,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       }
       view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? '查询原请求…' : '准备绘图…', errorMsg: '', errorReport: null })
       // All lazy code and local preparation precede durable admission.
-      const transport = runtime ? await import('./runtimeImageSession') : await import('./animaJobPolling')
+      const transport = await import('./animaImageTransport')
       if (!resuming && isLocalStudioHost()) await client.request('/api/local-setup/llama', { method: 'DELETE', signal: abort.signal, timeoutMs: 15_000, validate: value => value.ok === true })
       if (!current()) return
       assertDirectImageRuntime(activeRuntime)
@@ -143,7 +143,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
           : { phase: 'succeeded', backendStatus: undefined, statusText: runtime ? '生成完成 · 已保存在收件箱' : '生成完成', progressText: '生成完成' })
       }
       assertRequestOwner(draft, hasRuntimeTasks())
-      if ('runRuntimeAnima' in transport) await transport.runRuntimeAnima({ input: animaRequestPayload(request), key: draft.key, resume: resuming,
+      if (runtime) await transport.runRuntimeAnima({ input: animaRequestPayload(request), key: draft.key, resume: resuming,
         signal: abort.signal, family, context: submission.context, state, isCurrent: () => current() && sameTempResultOwner(owned.owner),
         onSubmitting: () => { assertRequestOwner(owned, hasRuntimeTasks()) }, discardStashed: view.discardStashed, onResult })
       else await transport.runDirectAnima({ client, request, family, signal: abort.signal, current, requestKey: draft.key, resume: resuming,
@@ -155,7 +155,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       if (definitive && draft) {
         try { await acknowledge(draft) } catch (failure) { if (current() && (!restoreCurrent || restoreCurrent())) options.flash(failure instanceof Error ? failure.message : String(failure)) }
       }
-      const { imageFailurePatch } = await import('./runtimeImageSession')
+      const { imageFailurePatch } = await import('./animaImageTransport')
       if (!current() || restoreCurrent && !restoreCurrent()) return
       view.patch(error instanceof AcceptedTaskTerminalError && error.status === 'cancelled'
         ? { phase: 'cancelled', statusText: '任务已取消', errorMsg: '', errorReport: null }

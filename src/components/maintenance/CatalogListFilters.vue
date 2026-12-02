@@ -5,7 +5,7 @@ import StudioPopover from '@/components/ui/StudioPopover.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { catalogCategory, catalogRating } from '@/composables/scene/catalogPresentation'
+import { catalogCategory, catalogRating } from '@/composables/scene/catalogFields'
 
 const props = defineProps<{
   facets?: CatalogPage['facets']

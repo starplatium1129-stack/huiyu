@@ -1,5 +1,5 @@
 import { FluidSpring } from './fluidSpring'
-import { SURFACE_DAMPING, SURFACE_FREQUENCY } from './controlSprings'
+import { SURFACE_DAMPING, SURFACE_FREQUENCY } from './fluidSpring'
 import { prefersReducedMotion } from './motionPreference'
 
 export type SpringPresentation = { values: number[]; velocities: number[] }

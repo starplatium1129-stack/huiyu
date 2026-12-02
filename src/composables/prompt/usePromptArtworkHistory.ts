@@ -1,10 +1,69 @@
-import { prepareGeneratedArtwork, type GeneratedArtworkInput, type LegacyArtworkDefaults } from '@/application/artwork/artworkSaveInput'
-import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
-import { storeToRefs } from 'pinia'
-import type { HistoryEntry } from '@/types/promptHistory'
-import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
+import { prepareGeneratedArtwork, type ArtworkSaveSnapshot, type GeneratedArtworkInput, type LegacyArtworkDefaults } from '@/application/artwork/artworkSaveInput'
+import { saveArtworkSnapshot } from '@/application/artwork/saveGeneratedArtwork'
+import { taskResultHistory } from '@/application/artwork/taskResultHistory'
+import { archiveTaskResult } from '@/composables/tasks/taskArtwork'
+import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
-import type { ArtworkSaveSnapshot } from '@/application/artwork/artworkSaveInput'
+import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
+import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
+import type { HistoryEntry } from '@/types/promptHistory'
+import { measureImageBlob } from '@/utils/imageThumb'
+import { storeToRefs } from 'pinia'
+
+function artworkOwner(repository: ArtworkRepository, expectedAuthority?: string) {
+  const authority = () => {
+    const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
+    return JSON.stringify([workspace?.workspaceId, workspace?.principalId])
+  }
+  const expected = expectedAuthority ?? authority()
+  const current = () => repository === artworkRepository && authority() === expected
+  const check = () => { if (!current()) throw new Error('作品库身份已变化，请回到原工作区保存这张图片') }
+  return { current, check }
+}
+
+/** Runtime outputs already own their bytes and frozen generation metadata. */
+export async function persistTaskArtwork(taskId: string, index: number, historyStore: ReturnType<typeof usePromptHistoryStore>,
+  repository: ArtworkRepository, expectedAuthority?: string) {
+  const { current, check } = artworkOwner(repository, expectedAuthority)
+  check()
+  const entry = await archiveTaskResult(taskId, index, repository)
+  if (current()) historyStore.rememberArtwork(entry)
+  return taskResultHistory(entry)
+}
+
+async function persistPromptArtwork(snapshot: ArtworkSaveSnapshot, historyStore: ReturnType<typeof usePromptHistoryStore>,
+  repository: ArtworkRepository = artworkRepository, expectedAuthority?: string) {
+  if (snapshot.entry.taskId) {
+    return persistTaskArtwork(snapshot.entry.taskId, snapshot.entry.resultIndex ?? 0, historyStore, repository, expectedAuthority)
+  }
+  const { current, check } = artworkOwner(repository, expectedAuthority)
+  check()
+  const result = await saveArtworkSnapshot(snapshot, {
+    withStaging: work => repository.withStaging(async () => {
+      check()
+      const saved = await work()
+      if (saved.ok) { if (current()) historyStore.rememberArtwork(saved.entry) }
+      else console.warn('commitHistoryEntry failed', { error: saved.error, operationId: saved.operationId, cleanup: saved.cleanup })
+      return saved
+    }),
+    putImage: blob => { check(); return repository.putImage(blob) }, deleteImage: id => { check(); return repository.deleteImage(id) },
+    cacheThumbnail: async (id, blob) => { check(); return repository.cacheThumbnail(id, blob) }, measureBlob: measureImageBlob,
+    now: () => Date.now(), nextId: historyStore.historyIdSeq,
+    readArtwork: id => { check(); return repository.readArtwork(id) },
+    normalizeArtistStyleIds, appendArtwork: entry => { check(); return repository.appendArtwork(entry) },
+  })
+  if (!result.ok && ['commit-unknown', 'identity-pending', 'upload-pending'].includes(result.cleanup.status)) {
+    try {
+      const { useToast } = await import('@/composables/useToast')
+      useToast().show(result.cleanup.status === 'identity-pending'
+        ? result.error instanceof Error ? result.error.message : '入册身份尚未写稳，尚未提交；请恢复连接后重试同一张图片。'
+        : result.cleanup.status === 'upload-pending'
+        ? '图片上传尚未确认，恢复标记已保留。连接恢复后请重试保存同一张图片。'
+        : '保存结果暂时无法确认，原图已保留。请先到作品册核对，再决定是否重新保存。', 'warning')
+    } catch { /* Optional feedback cannot change the persistence outcome. */ }
+  }
+  return result.ok ? result.entry : null
+}
 
 /** Storage adapter: the use case owns saving, historyStore owns publication. */
 export function usePromptArtworkHistory(resolveLegacyArtworkDefaults: (entry: GeneratedArtworkInput) => LegacyArtworkDefaults) {
@@ -17,7 +76,6 @@ export function usePromptArtworkHistory(resolveLegacyArtworkDefaults: (entry: Ge
     const snapshot = prepareGeneratedArtwork(entry, resolveLegacyArtworkDefaults)
     const owner = owners.get(snapshot) ?? { repository, authority }
     owners.set(snapshot, owner)
-    const { persistPromptArtwork } = await import('./persistPromptArtwork')
     return persistPromptArtwork(snapshot, historyStore, owner.repository, owner.authority)
   }
 

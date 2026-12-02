@@ -1,6 +1,5 @@
 import type { DesktopWorkspaceSession } from '../../types/desktop-bootstrap'
-import { bindMigrationCandidate } from '../platform/web/migrationAuthority'
-import { assertMigrationArtworkSourcesReady, markMigrationActivation, migrationRecoveryPending, watchMigrationRecovery, reconcileMigrationAuthority, recoverMigrationAuthority } from '../platform/web/migrationBarrier'
+import { assertMigrationArtworkSourcesReady, bindMigrationCandidate, markMigrationActivation, migrationRecoveryPending, watchMigrationRecovery, reconcileMigrationAuthority, recoverMigrationAuthority } from '../platform/web/migrationBarrier'
 import { computed, ref, onScopeDispose } from 'vue'
 import { getDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from '../platform/desktop/runtime'
 import { prepareDesktopWorkspace, activateDesktopWorkspace, enableDesktopBundledUi } from '../platform/desktop/bootstrap'

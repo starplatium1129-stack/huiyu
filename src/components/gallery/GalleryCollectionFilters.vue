@@ -11,7 +11,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import type { SmartAlbumRule } from '@/application/artwork/smartAlbums'
-import { smartAlbumSummary } from '@/composables/gallery/galleryAlbumRules'
+import { smartAlbumSummary } from '@/composables/gallery/galleryStorage'
 const props = defineProps<{ characters: { value: string; label: string }[]; tags: { value: string; label: string }[]; smartRule?: SmartAlbumRule; characterName: (id: string) => string; disabled: boolean }>()
 const emit = defineEmits<{ save: []; edit: [] }>()
 const character = defineModel<string>('character', { required: true })

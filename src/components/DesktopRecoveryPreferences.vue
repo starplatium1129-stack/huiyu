@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useDesktopDiagnostics } from '@/composables/useDesktopDiagnostics'
-import { getDesktopRecovery } from '@/platform/desktop/recovery'
+import { getDesktopRecovery } from '@/platform/desktop/hostApi'
 import { getDesktopUpdater } from '@/platform/desktop/updater'
 
 const recovery = getDesktopRecovery()

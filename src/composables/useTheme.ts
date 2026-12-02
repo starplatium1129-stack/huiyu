@@ -1,7 +1,7 @@
 import { nextTick, readonly, ref } from 'vue'
 import { settingsRepository, THEME_SETTING, type Theme } from '@/storage/settingsRepository'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { cssTimeToMilliseconds } from '@/utils/motionTiming'
+import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 import '@/assets/css/theme-motion.css'
 
 function preferredTheme(): Theme { return settingsRepository.get(THEME_SETTING) || 'dark' }

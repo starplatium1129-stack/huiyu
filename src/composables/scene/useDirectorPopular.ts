@@ -2,7 +2,6 @@ import { computed, ref, watch, type Ref } from 'vue'
 import { apiClient } from '@/api/client'
 import { supportsDrawingSize, type AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
 import { inferBlueprintDecisions } from '@/utils/popularBlueprintDecisions'
-import { recommendBlueprints } from '@/utils/blueprintRecommendations'
 import {
   blueprintCategories as collectBlueprintCategories,
   eligibleBlueprints,
@@ -11,6 +10,61 @@ import {
   type PopularCharacter,
   type SceneBlueprint,
 } from '@/utils/popularContent'
+
+function hashString(value: string): number {
+  let hash = 2166136261
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+function mulberry32(seed: number): () => number {
+  let state = seed
+  return () => {
+    state |= 0
+    state = (state + 0x6D2B79F5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function rotateBlueprints(list: SceneBlueprint[], key: string, cursor: number): SceneBlueprint[] {
+  const rng = mulberry32(hashString(`${key}#${cursor}`))
+  const shuffled = [...list]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const target = Math.floor(rng() * (index + 1))
+    ;[shuffled[index], shuffled[target]] = [shuffled[target], shuffled[index]]
+  }
+  return shuffled
+}
+
+function sameBlueprintIds(left: SceneBlueprint[], right: string[] | null): boolean {
+  if (!right || !right.length || left.length !== right.length) return false
+  return left.every((blueprint, index) => blueprint.id === right[index])
+}
+
+function recommendBlueprints(
+  list: SceneBlueprint[],
+  key: string,
+  cursor: number,
+  previousIds: string[] | null,
+  count = 3,
+  characterId?: string | null,
+): SceneBlueprint[] {
+  const pool = characterId ? list.filter(blueprint => blueprint.characterId === characterId) : list
+  if (pool.length === 0) return []
+  const maxAttempts = pool.length <= count ? 1 : 8
+  let attempt = cursor
+  let picked = rotateBlueprints(pool, key, attempt).slice(0, count)
+  while (sameBlueprintIds(picked, previousIds) && attempt < cursor + maxAttempts) {
+    attempt += 1
+    picked = rotateBlueprints(pool, key, attempt).slice(0, count)
+  }
+  return picked
+}
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'

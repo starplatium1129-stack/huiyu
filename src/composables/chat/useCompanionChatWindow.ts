@@ -1,9 +1,9 @@
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { createChatDraftPersistence } from './chatDraftPersistence'
+import { createChatDraftPersistence, useChatRegenerationEligibility, useConversationReading } from './chatWindowHelpers'
 import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
 
-import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onUnmounted, reactive, ref, watch, type Ref } from 'vue'
 import { usePolling } from '../usePolling.ts'
 import { useRouter } from 'vue-router'
 import {
@@ -21,14 +21,31 @@ import { createCompanionBehavior, normalizeCompanionConfig } from '../../utils/c
 import { CHAT_RESET_KEY, CHAT_USER_PROFILE_KEY, COMPANION_BEHAVIOR_KEY, COMPANION_CHAT_LIVE_KEY } from '../../utils/storageKeys.ts'
 import { loadChatUserProfile } from '@/utils/chatUserProfile'
 
-import { useConversationReading } from './useConversationReading.ts'
 import { relayChatCommand, relayChatTurn } from '../../utils/chatRelayReceipt.ts'
 import type { ChatStoryAction } from '@/types/companionDrawing'
-import { useChatRegenerationEligibility } from './useChatRegenerationEligibility'
 import { useCompanionChatAttachments } from './useCompanionChatAttachments'
 import { decodeCompanionChatLiveState, type CompanionChatLiveState } from '@/utils/companionChatLiveState'
 import { copyText } from '@/utils/clipboard'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
+
+/** Inline settings replace their focused content; keep the persistent entry usable. */
+export function useInlinePanelFocus(open: Ref<boolean>, panel: () => HTMLElement | null, trigger: Ref<HTMLElement | null>) {
+  let revision = 0, active = true
+  watch(open, value => {
+    const current = ++revision
+    const enteredFromTrigger = document.activeElement === trigger.value
+    const leavingPanel = panel()?.contains(document.activeElement)
+    void nextTick().then(() => {
+      if (!active || current !== revision) return
+      if (value && enteredFromTrigger) panel()?.focus({ preventScroll: true })
+      else if (!value && leavingPanel && trigger.value?.isConnected && trigger.value.getClientRects().length
+        && !trigger.value.closest('[inert], [hidden]')) trigger.value.focus({ preventScroll: true })
+    })
+  }, { flush: 'sync' })
+  onActivated(() => { active = true })
+  onDeactivated(() => { active = false; revision++ })
+  onBeforeUnmount(() => { active = false; revision++ })
+}
 
 export function useCompanionChatWindow() {
 

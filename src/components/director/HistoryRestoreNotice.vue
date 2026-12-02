@@ -23,12 +23,35 @@
   </Teleport>
 </template>
 <script setup lang="ts">
-import { computed, onDeactivated, ref } from 'vue'
+import { computed, onDeactivated, ref, type Ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { compareRecipes } from '@/utils/recipeComparison'
-import { previewRecipeSubmission, type RecipePreviewContext } from '@/composables/prompt/recipeSubmissionPreview'
+import type { AnimaRequest } from '@/composables/generation/animaSessionContract'
+import type { DrawEngine } from '@/storage/settingsRepository'
+import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
+import { compareRecipes, type RecipeSnapshot } from '@/utils/recipeComparison'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
+
+interface RecipePreviewContext {
+  engine: Ref<DrawEngine>
+  kreaStyleRecipeId(): string
+  animaRequest(): AnimaRequest | null
+}
+
+/** Read the same compiler/request builder as submission, without changing the form or contacting a provider. */
+function previewRecipeSubmission(context: RecipePreviewContext): RecipeSnapshot | null {
+  if (context.engine.value === 'sd') return null
+  const request = context.animaRequest()
+  if (!request) return null
+  return {
+    engine: context.engine.value, model: request.modelId, size: `${request.width}x${request.height}`, seed: request.seed ?? -1,
+    steps: request.steps, cfg: request.cfg, sampler: '底模默认', scheduler: '底模默认',
+    lora: request.loraId ? `${request.loraId}${request.loraStrength == null ? '' : `:${request.loraStrength}`}` : null,
+    ...kreaStyleSnapshot(request), ...(context.engine.value === 'krea2' ? { kreaStyleRecipeId: context.kreaStyleRecipeId() } : {}),
+    hiresFix: Boolean(request.hiresFix), hiresScale: request.hiresScale ?? null,
+    hiresDenoise: request.hiresDenoise ?? null, faceDetailer: false, prompt: request.prompt, negative: request.negative,
+  }
+}
 const props = defineProps<{ context: RecipePreviewContext; mode: string }>()
 const emit = defineEmits<{ expert: [] }>()
 const pb = usePromptBuilderStore(), dialog = ref<HTMLDialogElement | null>(null), differencesOnly = ref(true)

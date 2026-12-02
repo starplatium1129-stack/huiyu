@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, watch } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
-import { clampCandidatePose, initialCandidatePose, type CandidatePose, type CandidateFit, type CandidateViewportState } from '@/composables/gallery/useCandidateViewport'
+import { clampCandidatePose, initialCandidatePose, type CandidatePose, type CandidateFit, type CandidateViewportState } from '@/composables/gallery/useCandidateCompare'
 const props = defineProps<{ id: string | number; src: string; title: string; viewport: CandidateViewportState; loading: boolean; error: string; revision: number; active: boolean }>()
 const emit = defineEmits<{ retry: [] }>()
 const stage = ref<HTMLElement | null>(null), image = ref<HTMLImageElement | null>(null)

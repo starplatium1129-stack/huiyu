@@ -2,11 +2,13 @@ import type { EmotionRuntime } from '@/utils/emotionRuntime'
 import { resolveCompanionAvatar } from '@/utils/companionRegistry'
 import { profileExpressionOptions } from '@/live2d/companionEmotion'
 import { createLive2DCtx, prefersReducedMotion, type Live2DStatus } from '@/composables/live2d/context'
-import { createPointerGazeController } from '@/composables/live2d/pointerGaze'
+import {
+  createNativeEmotionClock,
+  createParameterFrame,
+  createPointerGazeController,
+} from '@/composables/live2d/motionFrame'
 import { createInteractionController } from '@/composables/live2d/interactions'
-import { createNativeEmotionClock } from '@/composables/live2d/emotionClock'
 import { createLayoutFitController } from '@/composables/live2d/layoutFit'
-import { createParameterFrame } from '@/composables/live2d/parameterFrame'
 import { createLifecycleController } from '@/composables/live2d/lifecycle'
 
 

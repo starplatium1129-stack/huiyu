@@ -1,7 +1,27 @@
 import { ApiClientError } from '@/api/client'
 import { generationApi, type GenerationJobEnvelope } from '@/api/generationApi'
 import { mediaStatusApi } from '@/api/mediaStatusApi'
-import { parseSDOptionList, parseSDStatus } from '@/utils/sdStatus'
+export interface SDStatus { online: boolean; checkpoint: string; samplers: string[]; models: string[]; schedulers: string[]; upscalers: string[] }
+const isSdRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
+function sdOptionName(value: unknown, fields: string[]): string {
+  if (typeof value === 'string') return value.trim()
+  if (!isSdRecord(value)) return ''
+  for (const field of fields) if (typeof value[field] === 'string' && value[field].trim()) return value[field].trim()
+  return ''
+}
+function parseSDOptionList(value: unknown, fields: string[] = ['name']): string[] {
+  return Array.isArray(value) ? value.map(item => sdOptionName(item, fields)).filter(Boolean) : []
+}
+function parseSDStatus(value: unknown): SDStatus {
+  const status = isSdRecord(value) ? value : {}
+  return {
+    online: status.online === true, checkpoint: typeof status.checkpoint === 'string' ? status.checkpoint : '',
+    models: parseSDOptionList(status.models, ['title', 'model_name', 'name']),
+    samplers: parseSDOptionList(status.samplers),
+    schedulers: parseSDOptionList(status.schedulers, ['name', 'label']),
+    upscalers: parseSDOptionList(status.upscalers),
+  }
+}
 import { runtimeFetch } from '../runtimeUrl'
 import { AcceptedTaskTerminalError } from '@/api/acceptedTaskOutcome'
 export interface WebGenerationStatus {

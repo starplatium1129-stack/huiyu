@@ -27,7 +27,7 @@ import { computed, reactive } from 'vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import type { CatalogReceipt, CatalogRecord } from '@/api/catalogApi'
 import { CATALOG_FIELDS, fieldValue } from '@/composables/scene/catalogFields'
-import { CATALOG_LABELS, recordTitle } from '@/composables/scene/catalogPresentation'
+import { CATALOG_LABELS, recordTitle } from '@/composables/scene/catalogFields'
 const props = defineProps<{ preview: CatalogReceipt }>()
 const revealedDiffs = reactive(new Set<string>())
 const diffs = computed(() => props.preview.diffs.map(diff => ({ ...diff, fields: changedFields(diff.before, diff.after) })))

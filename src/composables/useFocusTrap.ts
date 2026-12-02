@@ -1,5 +1,39 @@
-import { ref, watch, onActivated, onDeactivated, onUnmounted, nextTick, type Ref } from 'vue'
-import { acquirePageScrollLock } from '@/utils/pageScrollLock'
+import { ref, watch, watchEffect, onActivated, onDeactivated, onUnmounted, nextTick, type Ref } from 'vue'
+
+let scrollLockCount = 0
+let restoreScrollLock: (() => void) | undefined
+
+/** Custom overlays and native dialogs share the document's scroll owner. */
+export function acquirePageScrollLock() {
+  if (!scrollLockCount) {
+    const root = document.documentElement
+    const overflow = root.style.overflow, scrollbarGutter = root.style.scrollbarGutter
+    const hasScrollbar = window.innerWidth > root.clientWidth
+    const gutter = getComputedStyle(root).scrollbarGutter
+    if (hasScrollbar && !gutter.includes('stable')) root.style.scrollbarGutter = 'stable'
+    root.style.overflow = 'hidden'
+    restoreScrollLock = () => {
+      root.style.overflow = overflow
+      root.style.scrollbarGutter = scrollbarGutter
+    }
+  }
+  scrollLockCount++
+  let held = true
+  return () => {
+    if (!held) return
+    held = false
+    if (--scrollLockCount === 0) { restoreScrollLock?.(); restoreScrollLock = undefined }
+  }
+}
+
+export function usePageScrollLock(open: () => boolean) {
+  const attached = ref(true)
+  watchEffect(cleanup => {
+    if (attached.value && open()) cleanup(acquirePageScrollLock())
+  }, { flush: 'sync' })
+  onActivated(() => { attached.value = true })
+  onDeactivated(() => { attached.value = false })
+}
 
 /**
  * 弹层焦点管理。

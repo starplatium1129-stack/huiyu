@@ -15,7 +15,7 @@ import { getDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from '@/pl
 import { flushProfileWrites, profileWriteStatus, hasProfileRecoveryData, exportProfileRecovery } from '@/platform/web/profileStorage'
 import { downloadBlob } from '@/utils/downloadBlob'
 import { settingWriteState, retrySettingWrites } from '@/storage/settingWrites'
-import { getDesktopRecovery, type GatewayRecovery } from '@/platform/desktop/recovery'
+import { getDesktopRecovery, type GatewayRecovery } from '@/platform/desktop/hostApi'
 import { useDesktopDiagnostics } from '@/composables/useDesktopDiagnostics'
 const desktop = Boolean(getDesktopCapabilities())
 const hostRecovery = getDesktopRecovery()

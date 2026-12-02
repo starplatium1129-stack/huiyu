@@ -2,10 +2,53 @@ import { reactive, shallowReactive } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '../../platform/runtimeUrl.ts'
 import { isAbortError } from '../../utils/stream.ts'
 import type { VoicePcmStream } from '../voicePcmStream.ts'
-import { VoiceReplayCache } from '../voiceReplayCache.ts'
-import { playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceAudioPlayback.ts'
-import { cancelSystemSpeech, playSystemSpeech } from '../voiceSpeechSynthesis.ts'
+import { cancelSystemSpeech, playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
 import { voiceErrorMessage } from '../useVoicePreparation.ts'
+
+// Only WAV blobs are bounded; lightweight /api/tts URLs remain replayable.
+// The backend may synthesize again once its own bounded cache evicts a clip.
+const MAX_REPLAY_MESSAGES = 8
+const MAX_REPLAY_BYTES = 16 * 1024 * 1024
+interface ReplayCacheClip { url: string }
+interface ReplayCacheEntry { mid: string; url: string; fallback: string; bytes: number; pinned: boolean; removed: boolean }
+
+class VoiceReplayCache {
+  private entries = new Map<ReplayCacheClip, ReplayCacheEntry>()
+  private bytes = 0
+
+  remember(mid: string, clip: ReplayCacheClip, blob: Blob, fallback: string) {
+    clip.url = fallback
+    if (blob.size > MAX_REPLAY_BYTES) return
+    const entry = { mid, url: URL.createObjectURL(blob), fallback, bytes: blob.size, pinned: false, removed: false }
+    clip.url = entry.url
+    this.entries.set(clip, entry); this.bytes += entry.bytes
+    while (this.bytes > MAX_REPLAY_BYTES || new Set([...this.entries.values()].map(value => value.mid)).size > MAX_REPLAY_MESSAGES) {
+      const oldest = [...this.entries].find(([, value]) => !value.pinned)
+      if (!oldest) break
+      this.remove(oldest[0])
+    }
+  }
+
+  // Removing a message during replay must not revoke its currently playing URL.
+  pin(clip: ReplayCacheClip): () => void {
+    const entry = this.entries.get(clip)
+    if (!entry) return () => {}
+    entry.pinned = true
+    return () => {
+      entry.pinned = false
+      if (entry.removed) this.remove(clip)
+    }
+  }
+
+  remove(clip: ReplayCacheClip) {
+    const entry = this.entries.get(clip)
+    if (!entry) return
+    clip.url = entry.fallback
+    if (entry.pinned) { entry.removed = true; return }
+    this.entries.delete(clip); this.bytes -= entry.bytes
+    URL.revokeObjectURL(entry.url)
+  }
+}
 
 export interface ReplayClip {
   url: string

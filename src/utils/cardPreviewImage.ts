@@ -1,4 +1,4 @@
-import { imageSizeWithinDecodeBudget } from '@/utils/imageDecodeBudget'
+import { imageSizeWithinDecodeBudget } from '@/utils/imageThumb'
 
 interface CardPreviewImage {
   blob: Blob

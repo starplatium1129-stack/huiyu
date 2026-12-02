@@ -1,9 +1,20 @@
+import { getCurrentInstance, getCurrentScope, onActivated, onDeactivated, onScopeDispose, onUnmounted, readonly, ref, watch, type Ref } from 'vue';
 import { captureGallerySource, recordGalleryMutation } from './galleryStorage';
+import { artworkIdKey, safeImageUrl } from './galleryHelpers';
 import { confirmAction } from '@/composables/useConfirm';
+import { copyWithFeedback } from '@/composables/useCopyFeedback';
 import { ARTWORK_DELETE_BATCH_SIZE, ARTWORK_RESTORE_BATCH_SIZE } from '@/application/artwork/artworkRepository';
 import { type ArtworkRecord } from '@/types/artwork';
-import { storageWriteMessage } from '@/utils/storageWriteError';
+import { storageWriteMessage } from '@/utils/storageKeys';
 import { ArtworkMutationUnconfirmedError, ArtworkTrashConflictError } from '@/application/artwork/artworkMutationOutcome';
+import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl';
+import { getDesktopCapabilities } from '@/platform/desktop/capabilities';
+import { onDesktopRuntime } from '@/platform/desktop/runtime';
+import { imageMediaSession } from '@/platform/imageMediaSession';
+import { artworkRepository } from '@/storage/artworkRepository';
+import { buildArtworkFileName } from '@/utils/artworkFileName';
+import { formatA1111Parameters, injectPngMetadata } from '@/utils/pngMetadata';
+import { imageFormat } from '@/utils/imageFormat';
 import type { useGalleryWorkspace } from './useGalleryWorkspace';
 type Context = Pick<ReturnType<typeof useGalleryWorkspace>, "showToast" | "deleting" | "viewerIndex" | "visible" | "indexOf" | "history" | "releaseCardResources" | "pendingDeleteId" | "closeViewer" | "openViewer" | "bulkDeleting" | "selectedIds" | "loadGalleryStorage"> & {
     onDeleted?: (ids: Array<string | number>) => void;
@@ -279,4 +290,274 @@ async function undoDeleteAction(ctx: Context, item: ArtworkRecord, source: Retur
         } else if (e instanceof ArtworkTrashConflictError) showToast(e.message, 'warning');
         else showToast('恢复失败，请重试');
     }
+}
+
+type TrashContext = Pick<ReturnType<typeof useGalleryWorkspace>, 'trashMode' | 'trashItems' | 'trashBusy' | 'showToast' | 'loadGalleryStorage'>;
+
+export function useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, loadGalleryStorage }: TrashContext): {
+    loadTrash: () => Promise<void>;
+    restoreTrashItem: (id: string | number) => Promise<void>;
+    clearTrash: () => Promise<void>;
+    trashClearing: Ref<boolean>;
+    trashLoading: Ref<boolean>;
+    trashError: Ref<string>;
+} {
+    const trashClearing = ref(false);
+    const trashLoading = ref(false), trashError = ref('');
+    let loadVersion = 0;
+    let restoreVersion = 0;
+    let viewRevision = 0;
+    let active = true;
+    let disposed = false;
+    let entriesSource: ReturnType<typeof captureGallerySource> | undefined;
+    function invalidateLoads() { loadVersion++; trashLoading.value = false; }
+    function invalidateView() { viewRevision++; invalidateLoads(); }
+    onDeactivated(() => { active = false; invalidateView(); });
+    onUnmounted(() => { disposed = true; active = false; invalidateView(); });
+    onActivated(() => {
+        const returning = !active;
+        active = true;
+        if (returning && trashMode.value) void loadTrash();
+    });
+    // Opening trash is owned by toggleTrashMode; only invalidate on closing here.
+    watch(trashMode, visible => { if (!visible) invalidateView(); }, { flush: 'sync' });
+    async function loadTrash() {
+        if (disposed || !active || !trashMode.value || trashClearing.value) return;
+        const version = ++loadVersion;
+        const restoration = restoreVersion;
+        const source = captureGallerySource();
+        const current = () => source.isCurrent() && version === loadVersion && restoration === restoreVersion;
+        if (!entriesSource?.isCurrent()) trashItems.value = [];
+        trashLoading.value = true;
+        trashError.value = '';
+        try {
+            const entries = await source.repository.listTrash();
+            if (!current()) return;
+            entries.sort((a, b) => Number(b.deletedAt) - Number(a.deletedAt));
+            entriesSource = source;
+            trashItems.value = entries;
+        } catch (e) {
+            if (current()) trashError.value = '暂时无法读取回收站，请重新读取。';
+            console.warn('[gallery] load trash failed', e);
+        } finally {
+            source.release();
+            if (version === loadVersion) trashLoading.value = false;
+        }
+    }
+
+    async function restoreTrashItem(id: string | number) {
+        if (trashBusy.value !== null || trashClearing.value) return;
+        const source = entriesSource;
+        if (!source?.isCurrent()) return loadTrash();
+        trashBusy.value = id;
+        try {
+            const result = await source.repository.restoreArtwork(id);
+            if (!source.isCurrent()) return;
+            if (result.restored) {
+                // A list started before this restore must not republish the removed entry.
+                restoreVersion++;
+                showToast('已恢复，放回展墙', 'success');
+                trashItems.value = trashItems.value.filter(entry => artworkIdKey(entry.id) !== artworkIdKey(id));
+                await loadGalleryStorage();
+            } else {
+                showToast(result.missingImageIds?.length
+                    ? '原图已缺失，无法完整恢复；回收站快照仍保留'
+                    : '这条作品已不在回收站，无法恢复', 'warning');
+                await loadTrash();
+            }
+        } catch (e) {
+            if (!source.isCurrent()) return;
+            console.warn('[gallery] restore trash failed', e);
+            if (e instanceof ArtworkMutationUnconfirmedError) {
+                showToast('恢复结果尚未确认，正在重新读取；请核对展墙和回收站后再操作', 'warning');
+                restoreVersion++;
+                await Promise.all([loadGalleryStorage(), loadTrash()]);
+            } else showToast(e instanceof ArtworkTrashConflictError ? e.message : '恢复失败，请重试', 'warning');
+        } finally {
+            trashBusy.value = null;
+        }
+    }
+
+    async function clearTrash() {
+        if (disposed || !active || !trashMode.value || trashClearing.value || trashBusy.value !== null || !trashItems.value.length) return;
+        const revision = viewRevision;
+        const source = entriesSource;
+        if (!source?.isCurrent()) return loadTrash();
+        const entries = trashItems.value.map(({ id, deletedAt }) => ({ id, deletedAt }));
+        trashClearing.value = true;
+        let accepted = false;
+        try {
+            const confirmed = await confirmAction({
+                title: `清空回收站中的 ${entries.length} 幅作品？`,
+                message: '清空后无法从回收站恢复。仍在其他作品或草稿中使用的图片会保留。',
+                confirmLabel: '永久清空', danger: true,
+            });
+            if (!confirmed || !source.isCurrent() || disposed || !active || !trashMode.value || revision !== viewRevision) return;
+            accepted = true;
+            invalidateLoads();
+            restoreVersion++;
+            const { purged } = await source.repository.purgeTrash(entries);
+            if (!source.isCurrent()) return;
+            showToast(purged ? `已永久清理 ${purged} 幅回收站作品` : '回收站已变化，未删除新的作品', purged ? 'success' : 'info');
+        } catch (error) {
+            if (!source.isCurrent()) return;
+            console.warn('[gallery] clear trash failed', error);
+            showToast('清理未完成，请重新查看回收站后重试', 'warning');
+        } finally {
+            trashClearing.value = false;
+            if (accepted || !source.isCurrent() || revision !== viewRevision) await loadTrash();
+        }
+    }
+
+    return { loadTrash, restoreTrashItem, clearTrash, trashClearing, trashLoading, trashError };
+}
+
+type ExportContext = Pick<ReturnType<typeof useGalleryWorkspace>, 'current' | 'stamp' | 'sceneTitle' | 'characterName' | 'showToast'>;
+
+export function useGalleryExports({ current, stamp, sceneTitle, characterName, showToast }: ExportContext): {
+    downloading: Readonly<Ref<boolean>>;
+    downloadCurrent: () => Promise<void>;
+    copyPrompt: () => Promise<boolean>;
+} {
+    let disposed = false, viewActive = true;
+    let downloadController: AbortController | null = null;
+    const downloadUrls = new Map<string, number>();
+    function releaseDownloadUrl(url: string) {
+        window.clearTimeout(downloadUrls.get(url));
+        downloadUrls.delete(url);
+        URL.revokeObjectURL(url);
+    }
+    function stopDownloads() {
+        downloadController?.abort();
+        downloadController = null;
+        for (const url of downloadUrls.keys()) releaseDownloadUrl(url);
+    }
+    if (getCurrentInstance()) {
+        onActivated(() => { viewActive = true; });
+        onDeactivated(() => { viewActive = false; stopDownloads(); });
+    }
+    if (getCurrentScope()) onScopeDispose(() => { disposed = true; stopDownloads(); });
+    async function copyPrompt() {
+        const item = current.value;
+        if (!item?.prompt) return false;
+        return await copyWithFeedback(item.prompt, 'Prompt 已复制') && !disposed && viewActive && current.value?.id === item.id;
+    }
+    const downloading = ref(false);
+    async function downloadCurrent() {
+        const selected = current.value;
+        if (!selected || downloading.value || disposed || !viewActive) return;
+        let item = { ...selected };
+        downloading.value = true;
+        const controller = new AbortController();
+        downloadController = controller;
+        const repository = artworkRepository, session = imageMediaSession(), desktop = getDesktopCapabilities();
+        let sourceChanged = false;
+        function checkSource() {
+            if (!controller.signal.aborted && (repository !== artworkRepository || session !== imageMediaSession())) {
+                sourceChanged = true;
+                controller.abort(new Error('图片连接已变化，请重新下载原图'));
+            }
+        }
+        const stopRuntime = onDesktopRuntime(checkSource);
+        const stopResources = watch(runtimeResourceIdentity, checkSource, { flush: 'sync' });
+        const check = () => { checkSource(); controller.signal.throwIfAborted(); };
+        const canNotify = () => !disposed && viewActive && downloadController === controller;
+        try {
+            check();
+            if (item._gallerySummary) {
+                const complete = await repository.readArtwork(item.id, controller.signal);
+                check();
+                if (!complete) throw new Error('这幅作品已不在作品册');
+                item = { ...complete };
+            }
+            // 捕获作品记录；翻页后也不能拿另一张图的查看器 URL 配上本图文件名。
+            let rawBlob: Blob | null = null;
+            let readError: Error | undefined;
+            try { rawBlob = await repository.getImage(String(item.image_id || item.id), controller.signal); }
+            catch (error) {
+                check(); // A cancelled source cannot start its fallback against a new runtime.
+                readError = error instanceof Error ? error : new Error('原图暂时无法读取，请重试');
+            }
+            check();
+            if (!rawBlob) {
+                const source = safeImageUrl(item.image_url) || (item.image_data?.startsWith('data:image/') ? item.image_data : '');
+                if (!source) throw readError ?? new Error('原图已丢失，无法下载；缩略图不能替代原图');
+                const response = await runtimeFetch(source, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30_000)]) });
+                check();
+                if (!response.ok) throw new Error(`原图读取失败（${response.status}），请稍后重试`);
+                rawBlob = await response.blob();
+            }
+            check();
+            const buffer = await rawBlob.arrayBuffer();
+            check();
+            const format = imageFormat(buffer);
+            const ts = stamp(item);
+            const fileName = buildArtworkFileName({
+                title: sceneTitle(item.scene, item),
+                character: item.character ? characterName(item.character, item) : undefined,
+                timestamp: ts > 0 ? ts : undefined, seed: item.seed, id: item.id, ext: format.ext,
+            });
+            const metaText = formatA1111Parameters({
+                prompt: item.prompt ? String(item.prompt) : undefined,
+                negative: item.negative ? String(item.negative) : undefined,
+                steps: item.steps != null ? Number(item.steps) : undefined,
+                sampler: item.sampler ? String(item.sampler) : undefined,
+                cfg: item.cfg != null ? Number(item.cfg) : undefined,
+                seed: item.seed ?? undefined,
+                size: item.size ? String(item.size) : undefined,
+                model: item.model ? String(item.model) : undefined,
+                character: item.character ? String(item.character) : undefined,
+            });
+            let data = new Uint8Array(buffer);
+            let metadataWritten = false;
+            if (format.ext === 'png' && metaText) {
+                try { data = injectPngMetadata(buffer, metaText); metadataWritten = true; } catch { /* 原始字节仍可保存 */ }
+            }
+            const detail = metadataWritten ? '（已嵌入生成参数）' : '（保留原始格式）';
+            check();
+            if (desktop) {
+                try {
+                    // The native handoff owns these bytes now; source invalidation cannot undo a file save.
+                    const result = await desktop.saveImage({ data, name: fileName });
+                    if (!canNotify()) return;
+                    if (result.saved) showToast(`已保存到 ${result.filePath || '所选位置'}${detail}`);
+                    else if (result.error) showToast(`保存失败：${result.error}`, 'warning');
+                    return;
+                } catch {
+                    checkSource();
+                    if (controller.signal.aborted) {
+                        if (canNotify() && sourceChanged) showToast('本机保存回执尚未确认；图片连接已变化，请先核对所选位置', 'warning');
+                        return;
+                    }
+                    // Only the still-current operation may use the existing browser fallback.
+                }
+            }
+            check();
+            const url = URL.createObjectURL(new Blob([data], { type: format.mime }));
+            let anchor: HTMLAnchorElement | undefined;
+            let started = false;
+            try {
+                anchor = document.createElement('a');
+                anchor.href = url;
+                anchor.download = fileName;
+                document.body.appendChild(anchor);
+                anchor.click();
+                started = true;
+                showToast(`已发起原图下载${detail}`);
+            } finally {
+                try { anchor?.remove(); } finally {
+                    if (started && !controller.signal.aborted) downloadUrls.set(url, window.setTimeout(() => releaseDownloadUrl(url), 60_000));
+                    else URL.revokeObjectURL(url);
+                }
+            }
+        } catch (error) {
+            if (canNotify() && (!controller.signal.aborted || sourceChanged))
+                showToast(error instanceof Error ? error.message : '原图下载失败，请重试', 'warning');
+        } finally {
+            stopRuntime(); stopResources();
+            downloadController = null;
+            downloading.value = false;
+        }
+    }
+    return { downloading: readonly(downloading), downloadCurrent, copyPrompt };
 }

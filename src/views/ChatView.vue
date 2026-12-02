@@ -247,22 +247,17 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import ConversationComposer from '@/components/ConversationComposer.vue'
 import ChatMessageText from '@/components/ChatMessageText.vue'
 import ChatTurnIndicator from '@/components/ChatTurnIndicator.vue'
-import { useChatMessageArrival } from '@/composables/chat/useChatMessageArrival'
+import { useChatMessageArrival, useRoomPresentation } from '@/composables/chat/chatWindowHelpers'
 import StudioSendButton from '@/components/ui/StudioSendButton.vue'
 import '@/assets/css/chat.css'
 import '@/assets/css/conversation-room.css'
-import { useChatHistoryWindow } from '@/composables/chat/useChatHistoryWindow'
-import { useChatCardImport } from '@/composables/chat/useChatCardImport'
 import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
 import { getDesktopWindowRole } from '@/platform/desktop/runtime'
 import { useRoute } from 'vue-router'
-import { useRoomPresentation } from '@/composables/chat/useRoomPresentation'
 import { computed, defineAsyncComponent, nextTick, provide, ref, watch } from 'vue'
 import { useTextareaAutosize } from '@vueuse/core'
 import { useCharacterRoomSession } from '@/composables/chat/useCharacterRoomSession'
-import { useChatRpSettings } from '@/composables/chat/useChatRpSettings'
-import { useChatSceneState } from '@/composables/chat/useChatSceneState'
-import { useChatRoomBackground } from '@/composables/chat/useChatRoomBackground'
+import { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { CompanionChatImage } from '@/types/companionDrawing'
 import { CHATGPT_USAGE_SETTINGS_URL } from '@/composables/chat/useChatGptAuth'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
@@ -271,8 +266,7 @@ import { characterArtEntry } from '@/platform/characterArtState'
 import { resolveCompanionAvatar } from '@/utils/companionRegistry'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useChatSpeechInteraction } from '@/composables/chat/useChatSpeechInteraction'
-import { submitChatOnEnter } from '@/utils/chatInput'
-import { chatMessageBubbles } from '@/utils/chatMessageBubbles'
+import { chatMessageBubbles, submitChatOnEnter } from '@/composables/chat/chatWindowHelpers'
 import { copyText } from '@/utils/clipboard'
 import { buildChatExtraPayload, useChatAutoSummary } from '@/composables/chat/useChatAutoSummary'
 import {
@@ -281,6 +275,9 @@ import {
   loadSpeechInputSettings,
   loadSpeechPopover,
   roomToolLoaders,
+  useChatCardImport,
+  useChatHistoryWindow,
+  useChatRoomBackground,
   useChatRoomPanels,
 } from '@/composables/chat/useChatRoomPanels'
 

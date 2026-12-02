@@ -2,9 +2,8 @@ import type { StudioAsset, StudioAssetVersion, StudioProject, StudioProjectSnaps
 import type { StudioProjectRepository, StudioShotEdit } from '../../application/studio/projectRepository'
 import { checkedImport, studioShotEdit, studioText, studioWorkbench } from '../../application/studio/projectRepository'
 import { imageBlobDigest } from '../../utils/imageBlobDigest'
-import { openImageDatabase, imgGet, type StoredImageRecord } from './imageStore'
+import { openImageDatabase, imgGet, studioMediaPrefix, studioStores, type StoredImageRecord, type StudioStore } from './imageStore'
 import { assertWebArtworkWritable, withMigrationWrite } from './migrationBarrier'
-import { studioMediaPrefix, studioStores, type StudioStore } from './studioStores'
 import { normalizeStudioMedia } from '../../application/studio/studioMedia'
 
 function result<T>(req: IDBRequest<T>) {

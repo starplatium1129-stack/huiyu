@@ -7,11 +7,10 @@ import { desktopRuntimeIdentity, getDesktopRuntime, onDesktopRuntime } from './r
 import { assertWorkspaceMediaAuthority, workspaceMediaAuthority } from './workspaceMediaSource.ts'
 import { trackMaintenanceWrite } from '../maintenanceParticipants.ts'
 import { preferenceHistoryRows } from '../../application/artwork/preferenceHistory.ts'
-import { compareArtworkKeys, parseArtworkSearchPage, parseArtworkRow, type ArtworkRow as Row } from './artworkReadModel.ts'
+import { compareArtworkKeys, createArtworkCommandWriter, parseArtworkSearchPage, parseArtworkRow, type ArtworkRow as Row } from './artworkCommands.ts'
 import { normalizeArtworkOrganization, type ArtworkOrganizationRequest, type ArtworkOrganizationReceipt, type ArtworkOrganizationUndoResult } from '../../application/artwork/organization.ts'
 import { normalizeNewArtworkProject, type ArtworkProjectDraft } from '../../application/artwork/projects.ts'
 import { normalizeSmartAlbumDraft, normalizeSmartAlbumRemoval, parseSmartAlbumRule, shouldDeleteSmartAlbum, shouldWriteSmartAlbum, SmartAlbumConflictError, type SmartAlbumDraft, type SmartAlbumRemoval } from '../../application/artwork/smartAlbums.ts'
-import { createArtworkCommandWriter } from './artworkCommands.ts'
 
 interface Page { items: Row[]; nextCursor: string | null; revision: number; artworkRevision: number }
 interface Receipt { changed?: boolean; purged?: number }
@@ -28,8 +27,8 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
   let loadedHistory: ArtworkRecord[] = [], loadedProjects: ArtworkProjectRecord[] = []
   let historyLoaded = false, projectsLoaded = false
   let historyArtworkRevision: number | undefined
-  let galleryRead: Promise<ReturnType<typeof import('./artworkGalleryReads.ts')['createDesktopGalleryReads']>> | undefined
-  const galleryReads = () => galleryRead ??= import('./artworkGalleryReads.ts').then(module => module.createDesktopGalleryReads(
+  let galleryRead: Promise<ReturnType<typeof import('./artworkTransfers.ts')['createDesktopGalleryReads']>> | undefined
+  const galleryReads = () => galleryRead ??= import('./artworkTransfers.ts').then(module => module.createDesktopGalleryReads(
     workspaceRequest, readSession, () => historyLoaded ? loadedHistory : null, () => mutationVersion))
     .catch(error => { galleryRead = undefined; throw error })
   let loadedPreferences: unknown[] | undefined
@@ -358,14 +357,14 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     async putImage(blob) {
       requireAuthority()
       const authority = workspaceMediaAuthority()
-      const { putDesktopArtworkImage } = await import('./artworkUpload.ts')
+      const { putDesktopArtworkImage } = await import('./artworkTransfers.ts')
       assertWorkspaceMediaAuthority(authority)
       return putDesktopArtworkImage(blob, workspaceRequest)
     },
     async resolveArtworkImport(input, command, access) {
       const snapshot = structuredClone(input), action = { ...command }
       try {
-        const { importDesktopArtwork } = await import('./artworkImport.ts')
+        const { importDesktopArtwork } = await import('./artworkTransfers.ts')
         access.check()
         return await importDesktopArtwork(snapshot, action, access, workspaceRequest)
       } finally { invalidateSnapshots() }

@@ -63,7 +63,7 @@ import CatalogPromptPreview from './CatalogPromptPreview.vue'
 import type { CatalogChange, CatalogRecord } from '@/api/catalogApi'
 import { catalogApi } from '@/api/catalogApi'
 import { CATALOG_FIELDS, fieldValue, setField, type CatalogField } from '@/composables/scene/catalogFields'
-import { CATALOG_LABELS, recordTitle } from '@/composables/scene/catalogPresentation'
+import { CATALOG_LABELS, recordTitle } from '@/composables/scene/catalogFields'
 import type { CatalogFieldError } from '@/composables/scene/useCatalogMaintenance'
 const props = defineProps<{ disabled: boolean; characterNames: Record<string, string>; pending: CatalogChange[]; dirty: boolean; advanced: string | null; advancedError: string; fieldError: CatalogFieldError | null; editorSession: number }>()
 const fieldErrorId = `catalog-field-error-${useId()}`

@@ -12,7 +12,7 @@ import type { ShotDraft } from './shotListTypes';
 import { useReferenceCards, removeCastSlot } from './useReferenceCards';
 import { useShotAiTools } from './useShotAiTools';
 import { useShotBatchMachine } from './useShotBatchMachine';
-import { useNativeH3Recipe } from '@/composables/video/useNativeH3Recipe'
+import { useNativeH3Recipe } from '@/composables/video/useVideoRequest'
 import { useShotDraft } from './useShotDraft';
 import { useShotFirstFrames } from './useShotFirstFrames';
 import { useShotImport } from './useShotImport';

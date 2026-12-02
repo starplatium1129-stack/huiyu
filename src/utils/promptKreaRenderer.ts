@@ -5,12 +5,59 @@ import { lightingOverride, lightingTokenId } from './promptLighting.ts'
 import { kreaSetting, matchingRandomSetting } from './randomSceneSettings.ts'
 import { tokenize } from './promptPrimitives.ts'
 import { isGarmentToken } from './popularIdentity.ts'
-import { sanitizeKreaProse, sanitizeKreaTokens } from './promptVisualText.ts'
+import { QUALITY_WORDS } from './promptDiagnostics.ts'
 import { resolveCameraTags } from './promptCamera.ts'
 import { SHOT, LIGHTING } from '../config/promptConstants.ts'
 import { CANONICAL_OUTFITS } from './canonicalOutfits.ts'
-import { cleanPromptProse as clean, promptSentence as sentence, plainEnglish } from './promptProse.ts'
 import { proseToken, normalizeProseKey, actionPhrase, outfitPhrase, moodPhrase, compactMood, cameraPhrase, lightPhrase, environmentPhrase, isEnvironmentKey, removeIndoorSkyPhrases } from './promptPhraseTables.ts'
+
+/** Shared text cleanup; model-specific token conversion stays in its renderer. */
+export function cleanPromptProse(value: string): string {
+  return value.replace(/<lora:[^>]+>/gi, '').replace(/\bBREAK\b/g, ', ').replace(/\s+/g, ' ').trim()
+}
+
+export function promptSentence(value: string): string {
+  const text = cleanPromptProse(value)
+  if (!text) return ''
+  const body = text.replace(/[.!?]+$/, '')
+  return `${body.charAt(0).toUpperCase()}${body.slice(1)}.`
+}
+
+/** Current input contract accepts ASCII visual descriptions; this is not a model language claim. */
+export function plainEnglish(value: unknown): string {
+  const text = String(value || '').trim()
+  return text && /^[\x20-\x7e]+$/.test(text) ? text : ''
+}
+
+const clean = cleanPromptProse
+const sentence = promptSentence
+
+/** Remove literal fire metaphors while preserving the authored body part. */
+export function sanitizeVisualArtifacts(text: string): string {
+  return text
+    .replace(/\b(?:ears?\s+(?:burn(?:ing)?|flam(?:ing)?)(?:\s+completely)?(?:\s+bright)?(?:\s+red)?|(?:burn(?:ing)?|flam(?:ing)?)\s+(?:bright\s+)?red\s+ears?)\b/gi, 'flushed ears')
+    .replace(/\bburning_red_ears\b/gi, 'red ears')
+    .replace(/\bburning\s+(?:face|cheeks?)\b/gi, 'flushed cheeks')
+}
+
+const KREA_BANNED_WORDS_RE = new RegExp(`\\b(?:${QUALITY_WORDS.map(word => word.replace(/_/g, '[ _-]+')).join('|')}|score[ _-]*\\d+)\\b`, 'gi')
+
+/** All Krea text, including tag-derived fragments, passes this compiler boundary. */
+export function sanitizeKreaProse(value: string): string {
+  return sanitizeVisualArtifacts(String(value || '')
+    .replace(/<lora:[^>]+>/gi, '')
+    .replace(/\bBREAK\b/g, ', ')
+    .replace(/\(([^()\n]*[a-z][^()\n]*):\s*-?\d+(?:\.\d+)?\s*\)/gi, '$1')
+    .replace(/\\([()])/g, '$1')
+    .replace(KREA_BANNED_WORDS_RE, '')
+    .replace(/_/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim())
+}
+
+export function sanitizeKreaTokens(tokens: readonly string[]): string[] {
+  return tokens.map(sanitizeKreaProse).filter(Boolean)
+}
 
 const proseList = (values: string[]): string => [...new Set(values.map(proseToken).filter(Boolean))].join(', ').replace(/(?:,\s*){2,}/g, ', ')
 

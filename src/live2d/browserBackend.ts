@@ -8,6 +8,7 @@ import { resolveRuntimeUrl } from '../platform/runtimeUrl.ts'
 
 import {
   BROWSER_CAPABILITY,
+  enumerateModelParameters,
   type Live2DConnectOptions,
   type Live2DModelHandle,
   type Live2DStageBackend,
@@ -118,9 +119,9 @@ function releasePreviewTextureCache(model: WlLive2DModel, options: Live2DConnect
 }
 
 /** 包装 wl-live2d model 为统一句柄（原 useLive2D 中对 model 的全部操作都在这里） */
-function wrapModel(model: WlLive2DModel, enumerate: typeof import('./modelParameters').enumerateModelParameters): Live2DModelHandle {
+function wrapModel(model: WlLive2DModel): Live2DModelHandle {
   return {
-    enumerateParameters: () => enumerate(model.internalModel?.coreModel),
+    enumerateParameters: () => enumerateModelParameters(model.internalModel?.coreModel),
     stopAnimation() {
       const manager = model.internalModel?.motionManager
       manager?.stopAllMotions?.()
@@ -201,7 +202,7 @@ export function createBrowserLive2DBackend(): Live2DStageBackend {
     capability: BROWSER_CAPABILITY,
 
     async connect(options: Live2DConnectOptions): Promise<Live2DStageSession> {
-      const [library, { enumerateModelParameters }] = await Promise.all([loadLibrary(), import('./modelParameters')])
+      const library = await loadLibrary()
       options.signal?.throwIfAborted()
       if (typeof document === 'undefined') throw new Error('wl-live2d 需要浏览器 DOM')
       let app: WlLive2DApp
@@ -272,7 +273,7 @@ export function createBrowserLive2DBackend(): Live2DStageBackend {
           model.autoUpdate = false
           privateTicker.add(advanceModel, undefined, 50)
         }
-        modelHandle = wrapModel(model, enumerateModelParameters)
+        modelHandle = wrapModel(model)
         screenSize = {
           width: Number(application?.screen?.width) || options.canvasWidth,
           height: Number(application?.screen?.height) || options.canvasHeight,

@@ -1,20 +1,60 @@
-import { hasVariableCamera } from './randomVariationProse.ts'
+import { hasVariableCamera } from './randomVariationContext.ts'
 import { isStableIdentityToken } from './interrogateReference.ts'
 import { canVarySceneOutfit, sceneAllowsAction, randomSceneLightOptions, randomSceneWardrobe, sceneVariationOverlay, type RandomSceneContext } from './randomSceneVariation.ts'
 import { cameraTokensFromText } from './promptCamera.ts'
 import { sceneLighting, sceneShot } from './sceneInference.ts'
-import { inferBlueprintLighting } from './blueprintLighting.ts'
+import { inferBlueprintLighting } from './promptLighting.ts'
 import type { DraftRandomVariation } from './promptBuilderPersistence.ts'
 import type { DirectorControlSources } from '../types/promptDirector.ts'
 import pools from '../config/randomInspirationPools.json' with { type: 'json' }
 import type { ArtistStyleOption } from '../config/artistStyles.ts'
 import { normalizeArtistStyleIds, ARTIST_STYLE_CANDIDATES } from '../config/artistStyles.ts'
 import { COLOR_MOODS, COMPOSITION, EMOTION, LIGHTING, SHOT } from '../config/promptConstants.ts'
-import { normalizeKey } from './promptPolicy.ts'
-import { fitsRandomFacts, compatibleRandomDetail, outfitFitsSetting, randomTokens, visibleInRandomShot } from './randomPromptConstraints.ts'
+import { mutualGroupWithCategory, normalizeKey, tokenize } from './promptPolicy.ts'
 import { RANDOM_SETTINGS } from './randomSceneSettings.ts'
 import { isGarmentToken, isOutfitToken } from './popularIdentity.ts'
 import { isWardrobeContextTag, wardrobeTokens } from './wardrobeContent.ts'
+
+function randomTokens(value: string): string[] {
+  return tokenize(value).map(token => token.trim().replace(/\s+/g, '_')).filter(Boolean)
+}
+function visibleInRandomShot(token: string, shot: string | null): boolean {
+  if (shot !== 'close' && shot !== 'detail' && shot !== 'medium') return true
+  const key = normalizeKey(token)
+  return !/(?:^|_)(?:boots?|shoes?|sneakers?|heels?|sandals?|socks?|stockings?|thighhighs|thigh_highs|tabi|legwear|feet|legs|kneehighs|pantyhose)(?:_|$)/.test(key)
+    && !['barefoot', 'footjob'].includes(key)
+    && (shot === 'medium' || !['walking', 'running', 'jumping', 'on_desk', 'on_floor', 'sitting_on_sofa'].includes(key))
+}
+function fitsRandomFacts(token: string, facts: readonly string[]): boolean {
+  const hit = mutualGroupWithCategory(token)
+  return !hit || !facts.some(fact => {
+    const other = mutualGroupWithCategory(fact)
+    return other?.category === hit.category && other.group !== hit.group
+  })
+}
+function outfitFitsSetting(tokens: readonly string[], location: string | undefined, settingTags: readonly string[]): boolean {
+  if (!location) return true
+  const clothing = tokens.map(normalizeKey).join(' ')
+  if (/swimsuit|swimwear|bikini|monokini/.test(clothing)) return ['beach', 'pool', 'onsen'].includes(location)
+  if (/pajamas|sleepwear|nightgown/.test(clothing)) return ['bedroom', 'living_room', 'hotel_room'].includes(location)
+  if (settingTags.includes('snow')) return /coat|jacket|sweater|hoodie|winter|cardigan/.test(clothing)
+  return true
+}
+function compatibleRandomDetail(token: string, category: 'Lighting' | 'Camera', shot: string | null, lighting: string | null, diffuse: boolean): boolean {
+  const key = normalizeKey(token)
+  if (category === 'Lighting') {
+    if (['rim_lighting', 'soft_shadows', 'diffused_light'].includes(key)) return true
+    if (['dappled_light', 'sunbeam', 'volumetric_lighting', 'lens_flare'].includes(key)) return !diffuse && (lighting === 'golden' || lighting === 'window')
+    return false
+  }
+  if (key === 'macro_shot') return shot === 'detail'
+  if (['low_angle', 'from_below'].includes(key)) return shot === 'low'
+  if (['high_angle', 'from_above'].includes(key)) return shot === 'high'
+  if (key === 'three_quarter_view') return ['close', 'medium', 'wide'].includes(shot ?? '')
+  if (key === 'dutch_angle') return shot !== 'detail'
+  if (['depth_of_field', 'blurry_background', 'cinematic_composition'].includes(key)) return true
+  return false
+}
 
 /**
  * 随机灵感采样器（2026-08-29，详见 docs/guides/engineering/random-prompt-assembler-design.md）。
@@ -347,4 +387,45 @@ export function randomPromptPlan(options: RandomInspirationOptions): RandomDraw 
     manualTags: reference.length ? [...new Set([...reference, ...manualTags])] : manualTags,
     artistStyleIds,
   }
+}
+
+const MAX_RANDOM_CANDIDATES = 8
+export interface RandomRecipe {
+  schemaVersion: 1
+  poolVersion: number
+  algorithm: 'huiyu-random-v3'
+  seed: number
+  config: Omit<RandomInspirationOptions, 'rng' | 'identityExclude'> & { identityExclude?: string[] }
+}
+function validateSeed(seed: number) {
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('种子须为 0–4294967295 的整数')
+}
+function seededRandom(seed: number) {
+  validateSeed(seed)
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let x = Math.imul(state ^ (state >>> 15), 1 | state)
+    x ^= x + Math.imul(x ^ (x >>> 7), 61 | x)
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296
+  }
+}
+function randomRecipe(options: RandomInspirationOptions, seed: number): RandomRecipe {
+  const { rng: _rng, identityExclude, ...config } = options
+  return {
+    schemaVersion: 1, poolVersion: pools.version, algorithm: 'huiyu-random-v3', seed,
+    config: JSON.parse(JSON.stringify({ ...config, ...(identityExclude ? { identityExclude: [...identityExclude] } : {}) })),
+  }
+}
+function replayRandomRecipe(recipe: RandomRecipe) {
+  if (recipe.schemaVersion !== 1 || recipe.poolVersion !== pools.version || recipe.algorithm !== 'huiyu-random-v3') throw new Error('随机配方版本不兼容')
+  return randomPromptPlan({ ...recipe.config, identityExclude: recipe.config.identityExclude ? new Set(recipe.config.identityExclude) : undefined, rng: seededRandom(recipe.seed) })
+}
+export function randomCandidates(options: RandomInspirationOptions, seed: number, count: number) {
+  if (!Number.isInteger(count) || count < 1 || count > MAX_RANDOM_CANDIDATES) throw new Error(`候选数量须为 1–${MAX_RANDOM_CANDIDATES}`)
+  validateSeed(seed)
+  return Array.from({ length: count }, (_, i) => {
+    const recipe = randomRecipe(options, (seed + i) >>> 0)
+    return { recipe, draw: replayRandomRecipe(recipe) }
+  })
 }

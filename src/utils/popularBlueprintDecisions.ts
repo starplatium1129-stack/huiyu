@@ -1,5 +1,5 @@
 import type { SceneBlueprint } from '../types/sceneBlueprint'
-import { inferBlueprintLighting } from './blueprintLighting.ts'
+import { inferBlueprintLighting } from './promptLighting.ts'
 
 export interface PopularBlueprintDecision {
   shot: string | null

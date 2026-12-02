@@ -10,10 +10,9 @@ import {
   type ChatRpPreset,
   type ChatSamplingSettings,
 } from '@/utils/chatRpSettings'
-import type { useChatRpSettings } from '@/composables/chat/useChatRpSettings'
+import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { useCompanionAffection } from '@/composables/useCompanionAffection'
-import type { useChatSceneState } from '@/composables/chat/useChatSceneState'
-import type { useChatRoomBackground } from '@/composables/chat/useChatRoomBackground'
+import type { useChatRoomBackground } from '@/composables/chat/useChatRoomPanels'
 
 export interface ChatRpPanelProps {
   rp: ReturnType<typeof useChatRpSettings>

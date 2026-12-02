@@ -1,7 +1,7 @@
 import type { StoredImageRecord } from '@/platform/web/imageStore'
 import { createBackup, normalizeBackup, summarizeBackup } from './backupCore'
 import { withImageMime } from './imageFormat'
-import { MAX_BACKUP_BYTES, BACKUP_SIZE_MESSAGE } from './backupLimits'
+import { BACKUP_SIZE_MESSAGE, MAX_BACKUP_BYTES } from './storageKeys'
 
 export interface BackupExportProgress { completed: number; total: number }
 

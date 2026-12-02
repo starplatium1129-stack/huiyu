@@ -17,7 +17,7 @@ import {
   type ChatMemoryState,
 } from '@/utils/chatMemory'
 import { characterSettingCard, loadCharacterSettingCard, recallCharacterSetting } from '@/utils/characterSettingMemory'
-import { packChatMemoryContext } from '@/utils/chatMemoryContext'
+import { packChatMemoryContext } from '@/utils/chatMemory'
 import { chatResetRevision } from '@/utils/chatReset'
 import { loadChatUserProfile, saveChatUserProfile, type ChatUserProfile } from '@/utils/chatUserProfile'
 import { CHAT_MEMORY_KEY, CHAT_USER_PROFILE_KEY, CHAT_TURN_KEY, CHAT_RESET_KEY } from '@/utils/storageKeys'

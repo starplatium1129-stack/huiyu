@@ -9,7 +9,7 @@ import { normalizeKey, tokenize } from '@/utils/promptPrimitives'
 import type { PromptPreviewContext } from '@/utils/promptPreview'
 import { buildCastPlan, resolveBoundReference } from '@/utils/promptCastPlan'
 import { cleanCastNegative, isCustomCastOutfit, referenceCharacterCount } from '@/utils/promptCast'
-import { renderPromptPlan } from '@/utils/promptCompilerCore'
+import { renderCorePromptPlan as renderPromptPlan } from '@/utils/promptCompiler'
 import { analyzeParts, checkArtDirection } from '@/utils/promptPolicy'
 import type { CastFormation, PromptPlan } from '@/types/prompt'
 export type UnifiedPromptAssemblyState = PromptAssemblyState & PopularPromptAssemblyState & {

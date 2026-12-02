@@ -23,7 +23,7 @@ export type { PromptScene } from './sceneFraming.ts'
 //       framing 冲突消解、场景模板净化、结构健康报告
 
 import { resolveDrawCapabilities } from './drawCapabilities.ts'
-import { sanitizeSoloTemplate } from './soloTemplateSanitize.ts'
+import { sanitizeSoloTemplate } from './promptPolicyHelpers.ts'
 import { compositionIntent, compositionNegative } from './blueprintComposition.ts'
 
 /**
@@ -244,7 +244,7 @@ export function isManualR18Tags(tags: Iterable<string>, matureTokens?: ReadonlyS
  * 主控制词负责选择服装身份，后续词负责锁定官方配色、剪裁和腿部细节。
  * 这里故意不使用近义词或自然语言改写，避免网站提示词与训练语汇脱节。
  */
-export { characterControlTokens } from './characterControlTokens.ts'
+export { characterControlTokens } from './promptPolicyHelpers.ts'
 
 export function profileRatingTag(profile: ModelProfile | null, scene: unknown): string {
   if (!profile || profile.rating_mode === 'prompt') return ''
@@ -420,4 +420,4 @@ export function sceneTemplateText(
   return filterFraming(opts.engine === 'moss' ? template : formatPromptForProfile(template, opts.profile || null, opts.engine || 'sd'), framingShot(opts.shot, scene.camera))
 }
 
-export { parseScenePromptLoras, resolveLoraSpecs, loraSpecText, type LoraSpec, type SceneLoraRef } from './sceneLoras.ts'
+export { parseScenePromptLoras, resolveLoraSpecs, loraSpecText, type LoraSpec, type SceneLoraRef } from './promptPolicyHelpers.ts'

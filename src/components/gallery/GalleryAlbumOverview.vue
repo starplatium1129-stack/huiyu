@@ -17,7 +17,7 @@
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import GalleryProjectAlbums from './GalleryProjectAlbums.vue'
-import type { GalleryProjectAlbum } from '@/composables/gallery/useGalleryProjectAlbums'
+import type { GalleryProjectAlbum } from '@/composables/gallery/useGalleryCollections'
 import characterOriginal from '@/assets/illustrations/atelier-character-spot.webp'
 import collectionOriginal from '@/assets/illustrations/atelier-collection-spot.webp'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'

@@ -112,7 +112,7 @@ import {
   setCardAppearanceTags,
   type CardSpriteEmotion,
 } from '@/utils/chatCardSprites'
-import { dispatchChatCardSpritesChanged } from '@/utils/chatCardSpriteEvents'
+import { dispatchChatCardSpritesChanged } from '@/utils/chatCardSprites'
 
 const props = defineProps<{
   character: CharacterConfig
@@ -207,7 +207,7 @@ async function inferFromAvatar() {
   inferring.value = true
   statusText.value = '正在识别角色头像特征…'
   try {
-    const { inferCardAppearanceTags } = await import('@/composables/chat/cardSpriteGeneration')
+    const { inferCardAppearanceTags } = await import('@/composables/chat/companionImageGeneration')
     if (!isCurrentOperation(controller, targetCharId)) return
     const tags = await inferCardAppearanceTags(image, controller.signal)
     if (!isCurrentOperation(controller, targetCharId)) return
@@ -238,7 +238,7 @@ async function generateSingle(emotion: CardSpriteEmotion) {
   activeController = controller
   busy.value = true
   try {
-    const { generateCardEmotionSprite } = await import('@/composables/chat/cardSpriteGeneration')
+    const { generateCardEmotionSprite } = await import('@/composables/chat/companionImageGeneration')
     if (!isCurrentOperation(controller, targetCharId)) return
     const image = await generateCardEmotionSprite({
       cardId: targetCharId,
@@ -276,7 +276,7 @@ async function generateMissing() {
   activeController = controller
   busy.value = true
   try {
-    const { generateCardSpriteSet } = await import('@/composables/chat/cardSpriteGeneration')
+    const { generateCardSpriteSet } = await import('@/composables/chat/companionImageGeneration')
     if (!isCurrentOperation(controller, targetCharId)) return
     const count = await generateCardSpriteSet({
       cardId: targetCharId,

@@ -13,7 +13,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { useVisualActivity } from '@/composables/useVisualActivity'
 import { registerParticleFrame } from '@/utils/particleScheduler'
 import { visibleGenerationPigment } from '@/utils/generationPalette'
-import { generationOrbitPoint, generationOrbitPose } from '@/utils/generationOrbit'
+import { generationOrbitPoint, generationOrbitPose } from '@/utils/generationPalette'
 
 const props = defineProps<{ progress: number | null; palette?: readonly string[] }>()
 const host = ref<HTMLElement | null>(null)

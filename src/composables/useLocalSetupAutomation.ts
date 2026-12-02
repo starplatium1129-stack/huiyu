@@ -1,13 +1,96 @@
-import { computed, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
-import type { LocalSetupModel, LocalSetupResponse, LocalSetupDownloadResult } from '../../types/local-setup'
+import { computed, onMounted, onScopeDispose, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
+import type { LocalSetupDownloadProgress, LocalSetupModel, LocalSetupResponse, LocalSetupDownloadResult } from '../../types/local-setup'
 import type { ControlActionResult } from '../types/api'
+import { downloadLocalSetupBatch } from '@/api/localSetupDownload'
 import { localSetupApi } from '../api/localSetupApi'
 import { controlApi } from '../api/controlApi'
 import { inferenceSettingsApi } from '../api/inferenceSettingsApi'
 import { waitLocalSetupOperation } from '../api/localSetupOperation'
-import { useLocalSetupBatchDownload } from './useLocalSetupBatchDownload'
 import { LOCAL_SETUP_DRAFT_SETTING, clearSetupOperation, readSetupDraft, setupOperationKind, type SetupDraft } from '../utils/localSetupDraft'
-import { localChatRecommendation } from '../utils/localChatRecommendation'
+
+interface DownloadRow {
+  model: LocalSetupModel
+  phase: LocalSetupDownloadProgress['phase'] | 'queued' | 'ready' | 'failed'
+  bytesRead: number
+  expectedBytes: number
+  source?: string
+  bytesPerSecond?: number | null
+  message?: string
+}
+
+function useLocalSetupBatchDownload(workspace: Ref<string>, onResult: (result: LocalSetupDownloadResult) => void) {
+  const rows = shallowRef<DownloadRow[]>([])
+  let controller: AbortController | undefined
+  const cancel = () => { controller?.abort() }
+
+  async function run(models: LocalSetupModel[], confirmedWorkspace: string) {
+    if (!models.length) return
+    if (controller || confirmedWorkspace !== workspace.value) throw new Error('AI 工作区或下载状态已改变，请重新检查')
+    const request = new AbortController()
+    controller = request
+    rows.value = models.map(model => ({
+      model, phase: 'queued', bytesRead: 0, expectedBytes: model.preparation!.expectedBytes,
+    }))
+    const update = (id: string, value: Partial<DownloadRow>) => {
+      request.signal.throwIfAborted()
+      rows.value = rows.value.map(row => row.model.id === id ? { ...row, ...value } : row)
+    }
+    const manifest = new Map(models.map(model => [model.id, model]))
+    try {
+      await downloadLocalSetupBatch(models.map(model => model.id), {
+        workspacePath: confirmedWorkspace,
+        signal: request.signal,
+        onProgress(event) {
+          if (event.expectedBytes !== manifest.get(event.modelId)?.preparation?.expectedBytes) {
+            throw new Error('下载进度与固定清单不一致，请重新检查')
+          }
+          update(event.modelId, {
+            phase: event.phase, bytesRead: event.bytesRead, source: event.source,
+            bytesPerSecond: event.bytesPerSecond, message: event.message,
+          })
+        },
+        onResult(event) {
+          const model = manifest.get(event.modelId)!
+          if (event.path !== model.path || workspace.value !== confirmedWorkspace) {
+            throw new Error('下载结果与当前工作区不一致，请重新检查')
+          }
+          const failed = event.state === 'failed'
+          if (!failed && (event.bytes !== model.preparation?.expectedBytes || event.sha256 !== model.preparation.sha256)) {
+            throw new Error('下载完整性结果与固定清单不一致，请重新检查')
+          }
+          update(model.id, {
+            phase: failed ? 'failed' : 'ready', bytesRead: event.bytes ?? 0,
+            source: undefined, bytesPerSecond: undefined, message: failed ? event.message : undefined,
+          })
+          onResult(event)
+        },
+      })
+      const failures = rows.value.filter(row => row.phase === 'failed')
+      if (failures.length) {
+        throw new Error(failures.map(row => `${row.model.label} · ${row.message}`).join('；'))
+      }
+    } finally {
+      controller = undefined
+      rows.value = []
+    }
+  }
+
+  watch(workspace, cancel, { flush: 'sync' })
+  onScopeDispose(cancel)
+  return { rows, run, cancel }
+}
+function localChatRecommendation(hardware: import('../../types/local-setup').LocalSetupResponse['hardware']) {
+  if (hardware.devices.some(device => /Radeon.*(?:880M|890M)/i.test(device.name)) && (hardware.ramBytes ?? 0) >= 24 * 1024 ** 3) {
+    return { modelId: 'chat-qwen-4b', label: '核显轻量 · Qwen3.5 4B', note: 'Vulkan 候选；核显共享系统内存，先使用较短上下文，绘图时释放聊天模型。' }
+  }
+  const device = hardware.devices.filter(device => device.type === 'cuda').sort((a, b) => (b.vramBytes ?? 0) - (a.vramBytes ?? 0))[0]
+  const gib = (device?.vramBytes ?? 0) / 1024 ** 3
+  if (gib < 6) return { modelId: '', label: '优先使用 API', note: '显存较少或设备尚未确认，填写服务商密钥即可聊天。' }
+  if (gib < 10) return { modelId: 'chat-qwen-4b', label: '轻量 · Qwen3.5 4B', note: '6–8 GB 档候选，优先保留运行余量。' }
+  if (gib < 16) return { modelId: 'chat-qwen-9b', label: '平衡 · Qwen3.5 9B', note: '10–12 GB 档候选；绘图时释放聊天模型。' }
+  if (gib < 24) return { modelId: 'chat-qwen-27b-iq3', label: '性能 · Qwen3.8 27B IQ3', note: '16 GB 档候选；较紧张时可改选 9B。' }
+  return { modelId: 'chat-qwen-27b-q4', label: '高精度 · Qwen3.8 27B Q4', note: '24 GB 及以上候选；实际余量、上下文和速度仍以本机为准。' }
+}
 import { modelPreparationState, drawingSetupReadiness } from '../utils/localSetupPreparation'
 import { useChatStorage } from './chat/useChatStorage'
 import { settingsRepository, DRAW_ENGINE_SETTING, STARTER_MODEL_SETTING } from '../storage/settingsRepository'

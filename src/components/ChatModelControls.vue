@@ -100,7 +100,7 @@
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ChatToolPermissions from '@/components/ChatToolPermissions.vue'
-import { useCompanionToolPermissions } from '@/composables/chat/useCompanionToolPermissions'
+import { useCompanionToolPermissions } from '@/composables/chat/executeCompanionTool'
 const { saving: toolsSaving } = useCompanionToolPermissions()
 import { computed, ref } from 'vue'
 import { chatApiVendorFor } from '@/config/chatApi'

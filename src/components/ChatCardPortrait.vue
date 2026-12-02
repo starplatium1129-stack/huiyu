@@ -12,7 +12,7 @@ import {
   type CardSpriteEmotion,
   type CardSpriteRecord,
 } from '@/utils/chatCardSprites'
-import { onChatCardSpritesChanged } from '@/utils/chatCardSpriteEvents'
+import { onChatCardSpritesChanged } from '@/utils/chatCardSprites'
 
 const props = defineProps<{
   character: CharacterConfig

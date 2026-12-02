@@ -1,29 +1,238 @@
 import { runtimeFetch } from '../../platform/runtimeUrl.ts'
+import { ApiClientError } from '@/api/client'
+import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/api/acceptedTaskOutcome'
+import { DirectRequestRejected } from '@/api/directGenerationRequests'
+import { fetchResultImage, waitForDirectImageJob } from '@/api/directImageJobs'
+import { acceptDirectImageRequest } from '@/api/directImageRequests'
 import { hasRuntimeTasks } from '../../api/runtimeTaskAuthority'
-import { createBatchDrawPlanStorage } from '../generation/batchDrawPlan'
-import { readPreparedBatch, recoverBatchTask, batchFailure, batchHistoryFromMetadata, runtimeBatchInput } from './batchGenerationPlan'
-import { pendingBatchSaves, pendingBatchImage, persistBatchArtwork, batchSaveAuthority, ownsPendingSave, updateArtworkSource, type BatchArtworkSource } from './batchArtworkSave'
-import { createPromptBatchRecipe } from './promptBatchRecipe'
-import { useTrackedTask } from '../useTaskCenter.ts'
+import { fetchRuntimeResult, getRuntimeTaskByKey, recoverRuntimeTaskRequest, runtimeResultPath, taskMessage, waitForRuntimeTask } from '@/api/runtimeTasks'
+import { ArtworkSaveSupersededError, type GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
+import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { registerMigrationArtworkSource } from '@/platform/web/migrationBarrier'
+import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
+import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
 import type { usePromptBuilderStore } from '../../stores/promptBuilderStore.ts'
-import { createBatchAnimaTransport } from './batchAnimaJob.ts'
-import { nativeAnimaRequestBlocker } from '../generation/nativeAnimaCapabilities'
-import type { SceneBlueprint, PopularCharacter } from '../../utils/popularContent.ts'
-import type { useAnimaSession } from '../generation/useAnimaSession.ts'
-import type { useLegacySdTasks, LegacySdObserveOptions } from '../generation/useLegacySdTasks.ts'
-import type { usePromptAssembly } from './usePromptAssembly.ts'
-import { useBatchDraw } from '../generation/useBatchDraw.ts'
-import type { SDQueueJob } from '../generation/useSDQueue.ts'
-import { artworkRepository } from '@/storage/artworkRepository'
-import { tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
-import type { Scene } from '@/types/scene'
+import type { AnimaJobMetadata } from '@/types/anima'
+import type { HistoryEntry } from '@/types/promptHistory'
 import type { PromptPlan } from '@/types/prompt'
+import type { Scene } from '@/types/scene'
+import type { SceneBlueprint, PopularCharacter } from '../../utils/popularContent.ts'
 import { resolveModelProfile } from '@/utils/promptPolicy'
+import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
+import { metadataFromJob } from '../generation/animaJobMetadata'
+import { animaRequestPayload, type AnimaRequest } from '../generation/animaSessionContract'
+import { createBatchDrawPlanStorage } from '../generation/batchDrawPlan'
+import { nativeAnimaRequestBlocker } from '../generation/nativeAnimaCapabilities'
+import type { useAnimaSession } from '../generation/useAnimaSession.ts'
+import { useBatchDraw, type BatchDrawRunnerInput, type BatchDrawRunnerResult } from '../generation/useBatchDraw.ts'
+import type { useLegacySdTasks, LegacySdObserveOptions } from '../generation/useLegacySdTasks.ts'
+import type { SDQueueJob } from '../generation/useSDQueue.ts'
+import { useTrackedTask } from '../useTaskCenter.ts'
+import { batchHistoryFromMetadata, createPromptBatchRecipe, readPreparedBatch, runtimeBatchInput } from './promptBatchRecipe'
+import type { usePromptAssembly } from './usePromptAssembly.ts'
 import { ref } from 'vue'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
 type PromptAssembly = ReturnType<typeof usePromptAssembly>
+
+interface BatchAnimaOptions {
+  requestKey: string
+  onAccepted?: (id: string) => void | Promise<void>
+  onSubmitting?: () => void
+  signal: AbortSignal
+  resumeId?: string
+  reconnect?: boolean
+  family: 'anima' | 'krea2'
+}
+
+type BatchArtworkSource = { kind: 'task'; taskId: string } | { kind: 'image'; entry: GeneratedArtworkInput }
+type PendingBatchSave = {
+  source: BatchArtworkSource
+  repository: ArtworkRepository
+  authority: string
+  owner?: TempResultOwner
+  runtimeOwned: boolean
+  preview?: Blob
+  saved?: HistoryEntry
+  admission?: BatchDrawRunnerInput['commitPrepared']
+  flight?: Promise<HistoryEntry | null>
+}
+
+// Route disposal stops observation. Unarchived results keep their original
+// request identity until this application session can finish saving them.
+const pendingBatchSaves = new Map<string, PendingBatchSave>()
+let releaseArtworkSource: (() => void) | undefined
+const hasUndurableBatchSource = () => [...pendingBatchSaves.values()].some(pending => !pending.saved
+  && pending.source.kind === 'image' && !(pending.runtimeOwned && pending.source.entry.taskId))
+
+function updateArtworkSource() {
+  if (hasUndurableBatchSource()) releaseArtworkSource ??= registerMigrationArtworkSource(hasUndurableBatchSource)
+  else { releaseArtworkSource?.(); releaseArtworkSource = undefined }
+}
+
+function batchSaveAuthority() {
+  const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
+  return JSON.stringify([workspace?.workspaceId, workspace?.principalId])
+}
+
+const ownsPendingSave = (pending: Pick<PendingBatchSave, 'repository' | 'authority' | 'owner'>) => pending.repository === artworkRepository
+  && pending.authority === batchSaveAuthority() && Boolean(pending.owner && sameTempResultOwner(pending.owner))
+
+function pendingBatchImage(requestKey: string): Blob | null {
+  const pending = pendingBatchSaves.get(requestKey)
+  return pending && ownsPendingSave(pending) ? pending.source.kind === 'image' ? pending.source.entry.blob : pending.preview ?? null : null
+}
+
+async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: PendingBatchSave,
+  commit: (entry: GeneratedArtworkInput, repository: ArtworkRepository) => Promise<HistoryEntry | null>): Promise<BatchDrawRunnerResult> {
+  const key = input.requestKey
+  pendingBatchSaves.set(key, pending)
+  updateArtworkSource()
+  const changed = () => ({ ok: false, unresolved: true, pendingImage: true,
+    error: '作品库身份已变化，原图和请求编号已保留；请回到原工作区继续入册' })
+  if (!ownsPendingSave(pending)) return changed()
+  // A remount waits for the old flight; it cannot authorize that worker with a new callback.
+  if (pending.flight) await pending.flight
+  if (!ownsPendingSave(pending)) return changed()
+  if (!pending.saved) {
+    pending.admission = input.commitPrepared
+    const save = async () => {
+      try {
+        if (pending.source.kind === 'task') {
+          const { persistTaskArtwork } = await import('./usePromptArtworkHistory')
+          return await persistTaskArtwork(pending.source.taskId, 0, usePromptHistoryStore(), pending.repository, pending.authority)
+        }
+        pending.source.entry.pendingCommit ??= input.pendingCommit
+        pending.source.entry.beforeAppend ??= async identity => {
+          const admission = pending.admission
+          if (!admission) throw new ArtworkSaveSupersededError(false)
+          await admission(identity)
+        }
+        return await commit(pending.source.entry, pending.repository)
+      } catch { return null } // Keep original bytes and identity for save-only recovery.
+    }
+    pending.flight = save().then(saved => {
+      if (saved) { pending.saved = saved; updateArtworkSource() }
+      return saved
+    }).finally(() => { pending.flight = undefined; pending.admission = undefined })
+    await pending.flight
+  }
+  const saved = pending.saved
+  if (!ownsPendingSave(pending)) return changed()
+  if (!saved) {
+    // The task owns the original. Download only for an unsaved result's preview;
+    // cancellation or a failed read must never discard its stable task identity.
+    if (pending.source.kind === 'task' && !pending.preview) {
+      try {
+        const blob = await fetchRuntimeResult(runtimeResultPath(pending.source), input.signal)
+        if (ownsPendingSave(pending)) pending.preview = blob
+      } catch { /* The durable task remains recoverable without preview bytes. */ }
+    }
+    if (!ownsPendingSave(pending)) return changed()
+    return { ok: false, unresolved: true, pendingImage: true, error: '图片已生成，入册失败；继续会重新保存，不重复出图' }
+  }
+  pendingBatchSaves.delete(key)
+  updateArtworkSource()
+  return { ok: true, historyId: saved.id, imageId: saved.image_id }
+}
+
+function pause(ms: number, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    signal.throwIfAborted()
+    const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(new DOMException('停止查看', 'AbortError')) }
+    const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, ms)
+    signal.addEventListener('abort', stop, { once: true })
+  })
+}
+
+/** Transport observes accepted tasks; page disposal only aborts its own reads. */
+function createBatchAnimaTransport() {
+  let observer: AbortController | null = null, disposed = false
+  async function run(request: AnimaRequest, context: Record<string, unknown>, cancelled: () => boolean,
+    report: ((message: string) => void) | undefined, options: BatchAnimaOptions): Promise<{ taskId: string } | { blob: Blob; seed?: number; metadata: AnimaJobMetadata }> {
+    if (disposed) throw new DOMException('工作台已关闭', 'AbortError')
+    observer = new AbortController()
+    const signal = AbortSignal.any([observer.signal, options.signal])
+    const payload = animaRequestPayload(request), selected = options.family
+    try {
+      signal.throwIfAborted()
+      if (hasRuntimeTasks()) {
+        const kind = selected === 'krea2' ? 'creative' : 'anima'
+        const { submitRuntimeTask } = await import('../../api/runtimeTasks')
+        signal.throwIfAborted()
+        if (options.reconnect) throw new Error('原任务必须沿批次按键恢复入口查询，不能重新提交。')
+        const task = await submitRuntimeTask(kind, payload, options.requestKey, context, { signal, onSubmitting: options.onSubmitting })
+        await options.onAccepted?.(task.taskId)
+        signal.throwIfAborted()
+        const done = await waitForRuntimeTask(task.taskId, signal, value => report?.(taskMessage(value)))
+        signal.throwIfAborted()
+        return { taskId: done.taskId }
+      }
+      const family = selected === 'krea2' ? 'krea2' : 'anima'
+      let submitted = Boolean(options.reconnect), jobId = options.resumeId
+      const admissionDeadline = Date.now() + 120_000
+      while (!jobId && Date.now() < admissionDeadline) {
+        if (cancelled()) throw new DOMException('批量已停止', 'AbortError')
+        try {
+          jobId = (await acceptDirectImageRequest(family, payload, options.requestKey, {
+            signal, resume: submitted,
+            onSubmitting: () => { options.onSubmitting?.(); submitted = true },
+          })).id
+        } catch (error) {
+          if (!(error instanceof DirectRequestRejected) || error.status !== 429) throw error
+          submitted = false
+          report?.('队列暂满，等待空位…可点停止结束等待')
+          await pause(5000, signal)
+        }
+      }
+      if (!jobId) throw new ApiClientError('队列持续繁忙，请稍后重试本项', { kind: 'http', status: 429 })
+      await options.onAccepted?.(jobId)
+      const job = await waitForDirectImageJob(family, jobId, signal, {
+        timeoutMs: 10 * 60 * 1000,
+        update: job => report?.(job.status === 'queued' ? '已接收，等待生成…' : '正在生成…'),
+        reconnecting: () => report?.('连接暂时中断，正在重连同一任务…'),
+      })
+      const blob = await fetchResultImage(job.resultUrl, signal)
+      const metadata = metadataFromJob(job, request, selected === 'krea2' ? 'krea2' : 'anima')
+      return { blob, seed: metadata.seed, metadata }
+    } finally { observer = null }
+  }
+  return { run, dispose() { disposed = true; observer?.abort() } }
+}
+
+/** Resume observes the original task, or fences an absent request before settling it. */
+async function recoverBatchTask(input: BatchDrawRunnerInput): Promise<{ taskId: string }> {
+  const task = await recoverRuntimeTaskRequest(input.requestKey, input.signal)
+  await input.accepted(task.taskId)
+  const done = await waitForRuntimeTask(task.taskId, input.signal, value => input.report?.(taskMessage(value)))
+  input.signal.throwIfAborted()
+  return { taskId: done.taskId }
+}
+
+/** Only a definite rejection or runtime-settled failure permits a later new attempt. */
+async function batchFailure(input: BatchDrawRunnerInput, error: unknown, runtimeOwned: boolean): Promise<BatchDrawRunnerResult> {
+  const message = error instanceof Error ? error.message : '生成状态暂时无法核对'
+  if (error instanceof TaskSubmissionRejected && error.requestKey === input.requestKey) return { ok: false, cancelled: error.code === 'TASK_REQUEST_CANCELLED', error: message }
+  if (error instanceof DirectRequestRejected) return { ok: false, cancelled: error.code === 'IMAGE_REQUEST_CANCELLED', error: message }
+  if (!runtimeOwned) {
+    if (error instanceof AcceptedTaskTerminalError && error.taskId === input.taskId) {
+      return { ok: false, cancelled: error.status === 'cancelled', error: error.status === 'failed' ? message : undefined }
+    }
+    return { ok: false, unresolved: true, error: message }
+  }
+  try {
+    const task = await getRuntimeTaskByKey(input.requestKey, input.signal)
+    if (task) {
+      await input.accepted(task.taskId)
+      if (task.upstreamSettled && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
+        if (task.status === 'cancelled') return { ok: false, cancelled: true }
+        if (task.status === 'failed') return { ok: false, error: taskMessage(task) || message }
+      }
+    }
+  } catch { /* Keep the stable request identity while the authority cannot be read. */ }
+  return { ok: false, unresolved: true, error: message }
+}
 
 export interface PromptBatchRunnersDeps {
   pb: PromptBuilderStore
@@ -81,14 +290,17 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
   const batchStorage = createBatchDrawPlanStorage()
   const batchDraw = useBatchDraw({
     runtimePlan: runtimeBatchInput,
-    storage: { async write(plan) { checkPlanOwner(); await batchStorage.write(plan) },
-      async clear() { checkPlanOwner(); await batchStorage.clear() }, read() {
-      if (planOwner.repository !== artworkRepository || planOwner.authority !== batchSaveAuthority()) throw new Error('批次资料来源已更换，请回到原工作区读取计划')
-      const plan = batchStorage.read()
-      planOwner.owner = plan?.owner
-      if (plan?.version === 1) plan.jobs.forEach(job => { if (pendingSaves.has(job.requestKey)) { job.pendingImage = true; job.status = 'unknown' } })
-      return plan
-    } },
+    storage: {
+      async write(plan) { checkPlanOwner(); await batchStorage.write(plan) },
+      async clear() { checkPlanOwner(); await batchStorage.clear() },
+      read() {
+        if (planOwner.repository !== artworkRepository || planOwner.authority !== batchSaveAuthority()) throw new Error('批次资料来源已更换，请回到原工作区读取计划')
+        const plan = batchStorage.read()
+        planOwner.owner = plan?.owner
+        if (plan?.version === 1) plan.jobs.forEach(job => { if (pendingSaves.has(job.requestKey)) { job.pendingImage = true; job.status = 'unknown' } })
+        return plan
+      },
+    },
     prepare: input => {
       if (!recipe) throw new Error('批次参数快照尚未准备')
       return clone(recipe.prepare(input)) as unknown as Record<string, unknown>
@@ -119,26 +331,33 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
           if (!input.reconnect) return { ok: false, error: 'SD 新生成已退役；仅核对原批次中已接收的任务。' }
           if (input.reconnect && !input.taskId) return { ok: false, unresolved: true, error: '当前生成环境未提供可恢复的 SD 接收编号；请核对原任务，本批不会重新提交。' }
           let generationError: unknown
-          const url = await runJob(plan.job, { disableLora: plan.disableLora, requestKey: input.requestKey, signal: input.signal,
+          const url = await runJob(plan.job, {
+            disableLora: plan.disableLora, requestKey: input.requestKey, signal: input.signal,
             onAcceptedId: input.accepted, resumeId: input.taskId,
             onError: error => { generationError = error },
-            onAccepted: task => input.accepted(task.taskId) })
+            onAccepted: task => input.accepted(task.taskId),
+          })
           if (!url) return batchFailure(input, generationError || new Error(sd.errorMsg.value || 'SD 生成失败'), batchDraw.runtimeOwned())
           input.signal.throwIfAborted()
           const response = await runtimeFetch(url, { cache: 'no-store', signal: input.signal })
           if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('成片响应不是图片')
           const blob = await response.blob()
-          return save({ kind: 'image', entry: { ...plan.history, blob, seed: input.seed >= 0 ? input.seed : sd.resultSeed.value ?? undefined,
-            ...(input.taskId && batchDraw.runtimeOwned() ? { taskId: input.taskId } : sd.resultTaskId?.value ? { taskId: sd.resultTaskId.value } : {}) } })
+          return save({
+            kind: 'image', entry: {
+              ...plan.history, blob, seed: input.seed >= 0 ? input.seed : sd.resultSeed.value ?? undefined,
+              ...(input.taskId && batchDraw.runtimeOwned() ? { taskId: input.taskId } : sd.resultTaskId?.value ? { taskId: sd.resultTaskId.value } : {}),
+            },
+          })
         }
         const nativeBlocker = !input.reconnect && deps.animaState.value.provider === 'native' && nativeAnimaRequestBlocker(deps.animaState.value.models, plan.request)
         if (nativeBlocker) return { ok: false, error: nativeBlocker }
         if (!input.reconnect) await input.admit()
         checkPlanOwner()
-        const result = await animaTransport.run(plan.request, plan.context, () => batchDraw.cancelRequested.value, input.report,
-          { requestKey: input.requestKey, onAccepted: input.accepted, signal: input.signal, resumeId: input.reconnect ? input.taskId : undefined,
-            onSubmitting: input.submitting,
-            reconnect: input.reconnect, family: plan.engine })
+        const result = await animaTransport.run(plan.request, plan.context, () => batchDraw.cancelRequested.value, input.report, {
+          requestKey: input.requestKey, onAccepted: input.accepted, signal: input.signal, resumeId: input.reconnect ? input.taskId : undefined,
+          onSubmitting: input.submitting,
+          reconnect: input.reconnect, family: plan.engine,
+        })
         if ('taskId' in result) return save({ kind: 'task', taskId: result.taskId })
         return save({ kind: 'image', entry: { ...batchHistoryFromMetadata(plan, result.metadata), blob: result.blob, seed: result.seed } })
       } catch (error) {

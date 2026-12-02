@@ -71,7 +71,7 @@ import { confirmAction } from '@/composables/useConfirm'
 import type { ChatProvider } from '@/composables/chat/chatStorageTypes'
 import type { ChatMemoryItem } from '@/utils/chatMemory'
 import { normalizeChatMemoryText } from '@/utils/chatMemoryCore'
-import { selectChatFacts } from '@/utils/chatMemoryRecall'
+import { selectChatFacts } from '@/utils/chatMemoryCore'
 import {
   clearStorySummary,
   getStorySummary,

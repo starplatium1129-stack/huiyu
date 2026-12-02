@@ -1,3 +1,12 @@
+/** Exact bundled application origins; a hostname substring never grants access. */
+export const ELECTRON_UI_ORIGIN = 'https://huiyu.localhost'
+const NATIVE_DESKTOP_ORIGINS: readonly string[] = Object.freeze([
+  'http://tauri.localhost', 'https://tauri.localhost', 'tauri://localhost', ELECTRON_UI_ORIGIN,
+])
+export function isNativeDesktopOrigin(origin: unknown): origin is string {
+  return NATIVE_DESKTOP_ORIGINS.includes(origin as string)
+}
+
 interface DesktopHostApi {
   core: { invoke<T>(command: string, args?: Record<string, unknown> | Uint8Array, options?: { headers?: HeadersInit }): Promise<T> }
   event: {
@@ -31,4 +40,41 @@ export function onHostEvent<T>(name: string, listener: (payload: T) => void, sco
 export function offHostEvent(id: number): void {
   const entry = subscriptions.get(id)
   if (entry) { entry.cancelled = true; entry.remove?.(); subscriptions.delete(id) }
+}
+
+const recoveryPhases = ['starting', 'ready', 'reconnecting', 'failed'] as const
+export interface GatewayRecovery {
+  revision: number
+  phase: typeof recoveryPhases[number]
+  reason: string
+}
+
+export function getDesktopRecovery() {
+  const host = hostApi()
+  if (!host || host.window.getCurrentWindow().label !== 'atelier') return null
+  return {
+    retryGateway: () => invokeHost<void>('desktop_gateway_retry'),
+    exportDiagnostics: () => invokeHost<boolean>('desktop_export_diagnostics'),
+    getRendererIsolation: () => invokeHost<boolean>('desktop_live2d_isolation'),
+    setRendererIsolation: (enabled: boolean) => invokeHost<void>('desktop_set_live2d_isolation', { enabled }),
+    getClipboardAwareness: () => invokeHost<boolean>('desktop_get_clipboard_awareness'),
+    setClipboardAwareness: (enabled: boolean) => invokeHost<void>('desktop_set_clipboard_awareness', { enabled }),
+    observeGateway(listener: (state: GatewayRecovery) => void) {
+      let current = -1, disposed = false
+      const accept = (raw: unknown) => {
+        const value = raw as Partial<GatewayRecovery> | undefined
+        if (disposed || !value || typeof value.revision !== 'number' || !Number.isSafeInteger(value.revision)
+          || value.revision <= current || !value.phase || !recoveryPhases.includes(value.phase) || typeof value.reason !== 'string') return
+        current = value.revision
+        listener({ revision: value.revision, phase: value.phase, reason: value.reason })
+      }
+      let unlisten: (() => void) | undefined
+      const ready = host.event.listen<unknown>('aics:gateway-recovery', event => accept(event.payload), { target: 'atelier' }).then(async remove => {
+        if (disposed) { remove(); return }
+        unlisten = remove
+        accept(await invokeHost<unknown>('desktop_gateway_recovery'))
+      })
+      return { ready, dispose() { disposed = true; unlisten?.() } }
+    },
+  }
 }

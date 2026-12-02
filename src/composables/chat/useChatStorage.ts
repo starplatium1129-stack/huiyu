@@ -1,32 +1,295 @@
-import { profileLocalStorage as localStorage, profileRuntimeActive, writeProfileChatHistory, ensureProfileChatHistory } from '../../platform/web/profileStorage.ts'
+import { profileLocalStorage as localStorage, flushProfileWrites, profileRuntimeActive, writeProfileChatHistory, ensureProfileChatHistory } from '../../platform/web/profileStorage.ts'
 import { reactive, ref, getCurrentScope, onScopeDispose, watch } from 'vue'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { useChatArchiveStorage } from './useChatArchiveStorage'
+import { readChatArchive, writeChatArchive, withChatArchiveMutation } from '@/storage/chatArchiveRepository'
 import { createChatCredentials } from '@/utils/chatCredentials'
 import { assertChatVersion } from '@/utils/chatVersion'
 import { assertStoredChatVersion } from '@/storage/chatVersionStorage'
 import { chatResetRevision } from '@/utils/chatReset'
-import { CHAT_ARCHIVE_CHANGED_KEY, CHAT_DRAFT_PREFIX, CHAT_VOLUME_KEY, CHAT_MEMORY_KEY, CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
-import { preserveRetiredCompanionChat } from '@/utils/retiredCompanionChat'
+import { withChatTurn } from './chatWindowHelpers'
+import { CHAT_ARCHIVE_CHANGED_KEY, CHAT_DRAFT_PREFIX, CHAT_VOLUME_KEY, CHAT_MEMORY_KEY, CHAT_PREFERENCES_KEY, RETIRED_COMPANION_CHAT_KEY, storageWriteMessage } from '@/utils/storageKeys'
+
+function preserveRetiredCompanionChat(raw: unknown) {
+  const state = raw as { histories?: Record<string, unknown>; settings?: { drafts?: Record<string, unknown> } } | null
+  const history = state?.histories?.raiden_shogun
+  const draft = state?.settings?.drafts?.raiden_shogun
+  if (!Array.isArray(history) && typeof draft !== 'string') return
+  const previous = JSON.parse(localStorage.getItem(RETIRED_COMPANION_CHAT_KEY) || '{}')
+  let memories: unknown
+  let archive: unknown
+  try { memories = JSON.parse(localStorage.getItem(CHAT_MEMORY_KEY) || '{}').byCharacter?.raiden_shogun } catch { /* Keep the original memory store untouched. */ }
+  try { archive = JSON.parse(localStorage.getItem(CHAT_ARCHIVE_KEY) || '{}').archived?.raiden_shogun } catch { /* Keep the original archive untouched. */ }
+  localStorage.setItem(RETIRED_COMPANION_CHAT_KEY, JSON.stringify({ ...previous, raiden_shogun: { ...previous?.raiden_shogun, history, draft, memories, ...(archive ? { archive } : {}) } }))
+}
 import { STORAGE_KEY, STORAGE_VERSION, MAX_LOCAL_MESSAGES } from '@/config/characters'
-import { listCompanionCharacterIds } from '@/utils/companionRegistry'
+import { getCompanionDefaultOutfit, listCompanionCharacterIds, normalizeCompanionOutfit } from '@/utils/companionRegistry'
 import {
-  normalizeChatStorage, sameChatApiBinding, serializeChatStorage, type PersistedChatState,
+  normalizeChatStorage, sameChatApiBinding, serializeChatStorage, type ChatStorageOptions, type PersistedChatMessage, type PersistedChatState,
 } from '@/utils/chatStorageCore'
 import {
   CHAT_ARCHIVE_KEY,
   archiveCounts,
+  archiveMessages,
+  emptyChatArchive,
   forkChatArchiveMessages,
+  mergeArchiveIntoHistory,
+  normalizeChatArchive,
   serializeChatArchive,
+  type ChatArchive,
 } from '@/utils/chatArchive'
-import { chatBranchArchiveKey, emptyChatConversation, mergeChatConversationStates, rememberChatConversations } from '@/utils/chatConversationStorage'
+import { cloneChatMessages } from '@/utils/chatMessageStorage'
+import {
+  captureChatConversations,
+  chatBranchArchiveKey,
+  emptyChatConversation,
+  mergeChatConversationStates,
+  projectChatConversations,
+  registerArchivedChatBranches,
+  rememberChatConversations,
+} from '@/utils/chatConversationStorage'
 import { useChatBranches } from './useChatBranches'
 import { createChatPreferences, readChatPreferences, type ChatPreferences } from '@/storage/chatPreferences'
-import { chatHistorySnapshot, clearActiveChatHistories } from './chatHistorySnapshot'
 import { createChatNormalizeOptions, createChatStorageState } from './chatStorageState'
-import { createChatPreferenceSetters } from './chatPreferenceSetters'
-import type { ChatMessage, ChatState } from './chatStorageTypes'
+import type { ChatMessage, ChatProvider, ChatState } from './chatStorageTypes'
 export type { ChatMessage, ChatState } from './chatStorageTypes'
+
+type ArchiveMutation = { character: string; revision: string; characterRevision?: string; all?: boolean; characterAll?: boolean; messages?: PersistedChatMessage[] }
+
+/** All archive writers serialize the read/modify/write under one origin-wide lock.
+ * A per-character clear epoch rejects additions queued against a deleted snapshot.
+ * Failed operations stay in memory for retry; the persisted record is never removed.
+ */
+function useChatArchiveStorage(characterIds: string[], canWrite: () => boolean, onError: (message: string) => void) {
+  const archive = ref<ChatArchive>(emptyChatArchive(characterIds))
+  let pending: ArchiveMutation[] = []
+  let running: Promise<boolean> | undefined
+  let generation = 0
+  const read = () => readChatArchive(characterIds)
+  function apply(base: ChatArchive, mutations: ArchiveMutation[]) {
+    base.revisions ||= {}
+    for (const mutation of mutations) {
+      if (mutation.all) {
+        for (const id of Object.keys(base.archived)) {
+          base.archived[id] = []
+          Object.defineProperty(base.revisions, id, { value: mutation.revision, writable: true, enumerable: true, configurable: true })
+        }
+      } else if (mutation.characterAll) {
+        for (const id of new Set([...Object.keys(base.archived), mutation.character])) if (id === mutation.character || id.startsWith(`${mutation.character}::`)) {
+          base.archived[id] = []; base.revisions[id] = mutation.revision
+        }
+      } else if (!mutation.messages) {
+        base.archived[mutation.character] = []
+        Object.defineProperty(base.revisions, mutation.character, { value: mutation.revision, writable: true, enumerable: true, configurable: true })
+      } else if ((typeof base.revisions[mutation.character] === 'string' ? base.revisions[mutation.character] : '') === mutation.revision
+        && (base.revisions[mutation.character.split('::')[0]] || '') === mutation.characterRevision) {
+        archiveMessages(base, mutation.character, mutation.messages)
+      }
+    }
+    return base
+  }
+  let ready: Promise<void> | undefined
+  function refresh(synchronized = false) {
+    const started = generation
+    const loading = Promise.resolve().then(async () => {
+      const value = await (synchronized ? withChatArchiveMutation(read) : read())
+      if (ready === loading && started === generation) archive.value = apply(value, pending)
+    })
+    ready = loading
+    void loading.catch(() => {})
+    return loading
+  }
+  function reset() {
+    generation++
+    pending = []
+    archive.value = emptyChatArchive(characterIds)
+  }
+  function add(character: string, messages: PersistedChatMessage[], imported = false) {
+    if ((!imported && !characterIds.some(id => character === id || character.startsWith(`${id}::`))) || !messages.length) return
+    const revision = typeof archive.value.revisions?.[character] === 'string' ? archive.value.revisions[character] : ''
+    const characterRevision = archive.value.revisions?.[character.split('::')[0]] || ''
+    const mutation = { character, revision, characterRevision, messages: cloneChatMessages(messages) }
+    pending.push(mutation)
+    archive.value = apply(archive.value, [mutation])
+  }
+  function clear(character?: string) {
+    if (character && !Object.hasOwn(archive.value.archived, character)) return
+    const mutation = { character: character || '', all: !character, revision: crypto.randomUUID() }
+    pending.push(mutation)
+    archive.value = apply(archive.value, [mutation])
+  }
+  function clearCharacter(character: string) {
+    const mutation = { character, characterAll: true, revision: crypto.randomUUID() }
+    pending.push(mutation)
+    archive.value = apply(archive.value, [mutation])
+  }
+  function save(): Promise<boolean> {
+    if (running) return running.then(success => success && pending.length ? save() : success)
+    if (!pending.length) return Promise.resolve(true)
+    const started = generation
+    running = Promise.resolve().then(async () => {
+      try {
+        await (ready ?? refresh())
+        return await withChatArchiveMutation(async () => {
+          if (started !== generation || !canWrite()) return false
+          const batch = pending.slice()
+          const next = apply(await read(), batch)
+          if (started !== generation || !canWrite()) return false
+          await writeChatArchive(next)
+          if (started !== generation) return false
+          generation++
+          pending.splice(0, batch.length)
+          archive.value = apply(next, pending)
+          return true
+        })
+      } catch (error) {
+        onError(error instanceof Error && error.message.includes('浏览器不支持') ? error.message : storageWriteMessage(error, '聊天归档') + '；内容保留在当前窗口，请重试保存。')
+        return false
+      }
+    }).finally(() => { running = undefined })
+    return running
+  }
+  return { archive, get ready() { return ready ?? refresh() }, refresh, reset, add, clear, clearCharacter, save }
+}
+
+/** Legacy preferences are retained for old imports; only the separate preference record advances them. */
+function chatHistorySnapshot(state: ChatState, legacy: string | null, options: ChatStorageOptions, characters?: string[]): PersistedChatState {
+  const previous = JSON.parse(legacy || '{}')
+  const metadata = normalizeChatStorage({ ...previous, histories: {}, conversations: {} }, '', options).state
+  metadata.settings.apiSettingsRevision = typeof previous?.settings?.apiSettingsRevision === 'string' ? previous.settings.apiSettingsRevision.slice(0, 80) : ''
+  const selected = new Set(characters || options.characterIds)
+  const histories = Object.fromEntries(options.characterIds.map(char => [char, selected.has(char) ? state.histories[char] : previous?.histories?.[char] || []]))
+  const conversations = Object.fromEntries(options.characterIds.filter(char => !selected.has(char))
+    .map(char => [char, previous?.conversations?.[char] || emptyChatConversation(histories[char])]))
+  Object.assign(conversations, projectChatConversations(state, [...selected]))
+  return { version: state.version, historiesRevision: state.historiesRevision, historiesRevisions: { ...state.historiesRevisions },
+    histories, conversations, active: metadata.active, settings: metadata.settings }
+}
+
+function clearActiveChatHistories(state: ChatState, characters: readonly string[], persist: () => boolean) {
+  const previous = {
+    histories: { ...state.histories },
+    conversations: state.conversations,
+    historiesRevision: state.historiesRevision,
+    historiesRevisions: { ...state.historiesRevisions },
+  }
+  state.conversations = { ...state.conversations }
+  const nextRevision = Math.max(state.historiesRevision + 1, Date.now())
+  for (const id of characters) {
+    const conversation = captureChatConversations(state, [id])[id]
+    const active = conversation.branches.find(branch => branch.id === conversation.activeId)
+    if (active) active.messages = []
+    state.histories[id] = []
+    state.conversations[id] = conversation
+    state.historiesRevisions[id] = Math.max((state.historiesRevisions[id] || 0) + 1, nextRevision)
+  }
+  state.historiesRevision = nextRevision
+  if (persist()) return true
+  Object.assign(state, previous)
+  return false
+}
+
+function createChatPreferenceSetters(state: ChatState, characterIds: string[],
+  savePreferences: (patch: Partial<ChatPreferences>) => unknown,
+  savePreference: (key: string, value: string) => void) {
+  function setActive(char: string) {
+    if (!characterIds.includes(char)) return
+    state.active = char
+    state.settings.live2dOutfit = state.settings.live2dOutfits[state.active] || getCompanionDefaultOutfit(char)
+    savePreferences({ active: char })
+  }
+  function setModel(model: string) { if (state.settings.model === String(model || '')) return; state.settings.model = String(model || ''); savePreferences({ model: state.settings.model }) }
+  function setProvider(provider: ChatProvider) {
+    state.settings.provider = provider
+    savePreferences({ provider })
+  }
+  function setWebSearchEnabled(value: boolean) { state.settings.webSearchEnabled = Boolean(value); savePreferences({ webSearchEnabled: state.settings.webSearchEnabled }) }
+  function setLive2dEnabled(value: boolean) { state.settings.live2dEnabled = Boolean(value); savePreferences({ live2dEnabled: state.settings.live2dEnabled }) }
+  function live2dOutfit(char = state.active) {
+    return state.settings.live2dOutfits[char] || getCompanionDefaultOutfit(char)
+  }
+  function setLive2dOutfit(char: string, value: string) {
+    if (!characterIds.includes(char)) return
+    const next = normalizeCompanionOutfit(char, value)
+    state.settings.live2dOutfits = { ...state.settings.live2dOutfits, [char]: next }
+    if (char === state.active) state.settings.live2dOutfit = next
+    savePreferences({ live2dOutfits: { [char]: next } })
+  }
+  function setAutoVoice(v: boolean) { state.settings.autoVoice = Boolean(v); savePreferences({ autoVoice: state.settings.autoVoice }) }
+  function setVolume(v: number) {
+    state.settings.volume = Math.max(0, Math.min(100, Number.isFinite(Number(v)) ? Math.round(Number(v)) : 80))
+    savePreference(CHAT_VOLUME_KEY, String(state.settings.volume))
+  }
+  function draft(char = state.active) { return state.settings.drafts[char] || '' }
+  function setDraft(char: string, val: string) {
+    if (!characterIds.includes(char)) return
+    state.settings.drafts[char] = String(val || '').slice(0, 16000)
+    savePreference(CHAT_DRAFT_PREFIX + char, JSON.stringify(state.settings.drafts[char]))
+  }
+  return {
+    setActive, setModel, setProvider, setWebSearchEnabled, setLive2dEnabled,
+    live2dOutfit, setLive2dOutfit, setAutoVoice, setVolume, draft, setDraft,
+  }
+}
+
+async function importChatArchive(text: string, characters: string[], state: ChatState, access: {
+  current: () => boolean
+  canWrite: () => boolean
+  archiveStorage: ReturnType<typeof useChatArchiveStorage>
+  saveArchive: () => Promise<boolean>
+  save: () => boolean
+}): Promise<number> {
+  if (!access.current() || !access.canWrite()) throw new Error('聊天状态已变化，请重新选择归档文件。')
+  const incoming = normalizeChatArchive(JSON.parse(text), characters)
+  await access.archiveStorage.refresh()
+  if (!access.current() || !access.canWrite()) throw new Error('聊天状态已变化，请重新选择归档文件。')
+  const before = archiveCounts(access.archiveStorage.archive.value, characters)
+  for (const [char, messages] of Object.entries(incoming.archived)) access.archiveStorage.add(char, messages, true)
+  if (!await access.saveArchive() || !access.current()) throw new Error('归档尚未保存，请重新选择文件后重试。')
+  if (registerArchivedChatBranches(state, Object.keys(incoming.archived)) && !access.save()) throw new Error('归档已保存，但剧情目录尚未保存，请重试导入。')
+  await flushProfileWrites()
+  const after = archiveCounts(access.archiveStorage.archive.value, characters)
+  return Object.keys(after).reduce((sum, id) => sum + Math.max(0, after[id] - (before[id] || 0)), 0)
+}
+
+/** Restoring live history shares the writer with replies and story edits. */
+async function restoreChatArchive(access: {
+  current: () => boolean
+  refresh: () => boolean
+  readArchive: () => Promise<ChatMessage[]>
+  history: () => ChatMessage[]
+  replaceHistory: (history: ChatMessage[]) => void
+  save: () => boolean
+}): Promise<number> {
+  const reset = chatResetRevision(), runtime = profileRuntimeActive()
+  const current = () => access.current() && reset === chatResetRevision() && runtime === profileRuntimeActive()
+  const refresh = () => {
+    if (!current() || !access.refresh() || !current()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
+  }
+  let added = 0
+  await withChatTurn(async () => {
+    refresh()
+    const archived = await access.readArchive()
+    refresh()
+    if (!archived.length) return
+    const history = access.history()
+    const merged = mergeArchiveIntoHistory(history, archived)
+    added = merged.length - history.length
+    if (JSON.stringify(merged) !== JSON.stringify(history)) {
+      // Keep the complete history and the source archive; a later trim deduplicates it.
+      access.replaceHistory(merged)
+      const restoring = access.history()
+      if (!access.save()) {
+        if (access.history() === restoring) access.replaceHistory(history)
+        throw new Error('并入的对话尚未保存，原归档已保留，请重试。')
+      }
+    }
+    // save() publishes synchronously before this await. The existing profile
+    // outbox owns confirmation and retry; a failed flush retains retryable state.
+    await flushProfileWrites()
+    if (!current()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
+  }, () => { throw new Error('聊天正在回复或整理剧情，请等当前操作结束后再并入归档。') })
+  return added
+}
 
 /**
  * 2026-08-16 审计：多窗口并发聊天时单键 last-writer-wins 会静默丢消息。
@@ -434,7 +697,6 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   async function importArchiveJson(textValue: string, isCurrent: () => boolean = () => true): Promise<number> {
     if (!isCurrent() || !canWrite()) throw new Error('聊天归档受版本保护，无法安全修改。')
     const revision = resetRevision, current = () => !disposed && isCurrent() && revision === chatResetRevision()
-    const { importChatArchive } = await import('./restoreChatArchive')
     return importChatArchive(textValue, characterIds, state, { current, canWrite, archiveStorage, saveArchive, save })
   }
   /** 把该角色归档并回当前对话；返回并入条数。 */
@@ -448,7 +710,6 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     const current = () => !disposed && isCurrent() && reset === chatResetRevision() && runtime === profileRuntimeActive()
       && branch === branchStorage.branchId(char) && selection === state.conversations[char].selectionRevision
       && revision === (state.historiesRevisions[char] ?? state.historiesRevision)
-    const { restoreChatArchive } = await import('./restoreChatArchive')
     if (!current() || !canWrite()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
     return restoreChatArchive({
       current,

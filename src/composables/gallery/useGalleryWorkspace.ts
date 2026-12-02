@@ -1,28 +1,113 @@
-import { sameArtworkMedia, watchArtworkMedia } from './artworkMediaIdentity';
-import { artworkFacts, characterName as resolveCharacterName, formatDate, sceneTitle as resolveSceneTitle } from './galleryHelpers';
-import { useArtworkRatios } from '@/composables/gallery/useArtworkRatios';
+import { artworkFacts, characterName as resolveCharacterName, formatDate, readGalleryDerivative, sameArtworkMedia, sceneTitle as resolveSceneTitle, watchArtworkMedia } from './galleryHelpers';
 import { useMasonryColumns } from '@/composables/gallery/useMasonryWall';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { useArtworkInfoDrawer } from '@/composables/useArtworkInfoDrawer';
 import { useScrollReveal } from '@/composables/useScrollReveal';
 import { useToast } from '@/composables/useToast';
+import { jpegThumbDataUrl } from '@/utils/imageThumb';
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl';
 import { artworkRepository, type TrashEntry } from '@/storage/artworkRepository';
 import { useSceneStore } from '@/stores/sceneStore';
 import { artworkTimestamp, type ArtworkRecord } from '@/types/artwork';
-import { computed, onActivated, onDeactivated, onMounted, onUnmounted, ref, shallowReactive, shallowRef, watch } from 'vue';
+import { computed, onActivated, onDeactivated, onMounted, onUnmounted, reactive, ref, shallowReactive, shallowRef, watch, type ComputedRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { bulkDeleteAction, confirmDeleteAction, toggleFavoriteAction } from './galleryMutations';
+import { bulkDeleteAction, confirmDeleteAction, toggleFavoriteAction, useGalleryExports, useGalleryTrash } from './galleryMutations';
 import { cancelGalleryStorageLoad, loadGalleryStorageAction, type GalleryProject } from './galleryStorage';
-import { useGalleryExports } from './useGalleryExports';
-import { useGalleryTrash } from './useGalleryTrash';
 import { useGalleryFilters } from './useGalleryFilters';
-import { useGalleryComparisonFlow } from './useGalleryComparisonFlow';
-import { useGallerySelection } from './useGallerySelection';
+import { useGalleryComparisonFlow } from './useGalleryComparison';
 import { useGalleryViewer } from './useGalleryViewer';
 import { useGalleryListMotion } from './useGalleryListMotion';
 import { useGalleryThumbnails } from './useGalleryThumbnails';
 import { useGalleryCardPreviews } from './useGalleryCardPreviews';
-import { readGalleryDerivative } from './readGalleryDerivative';
+
+const RATIO_FALLBACK = 0.75;
+const RATIO_UPDATE_EPSILON = 0.001;
+
+/** 作品画幅（宽高比）的实测与纠正：真实解码 naturalWidth/Height 优先，元数据兜底。 */
+function useArtworkRatios(deps: {
+    pending: Set<string>;
+    hasThumb: (item: ArtworkRecord) => boolean;
+    signal: () => AbortSignal;
+    current: (item: ArtworkRecord) => boolean;
+    saveThumb: (item: ArtworkRecord, dataUrl: string, imageId: string) => Promise<void>;
+}) {
+    const measuredRatios = reactive(new Map<string, number>());
+    function sanitizeRatio(r: number): number {
+        return Number.isFinite(r) && r > 0 ? r : RATIO_FALLBACK;
+    }
+    function ratioOf(item: ArtworkRecord): number {
+        const measured = measuredRatios.get(String(item.id));
+        if (measured) return sanitizeRatio(measured);
+        let w = Number(item.width || item.image_width || item.actual?.width);
+        let h = Number(item.height || item.image_height || item.actual?.height);
+        if (!(w > 0 && h > 0)) {
+            const m = String(item.size || '').match(/(\d{2,5})\s*[x×]\s*(\d{2,5})/i);
+            if (m) { w = Number(m[1]); h = Number(m[2]); }
+        }
+        return sanitizeRatio(w > 0 && h > 0 ? w / h : RATIO_FALLBACK);
+    }
+    async function backfillThumb(item: ArtworkRecord, img: HTMLImageElement) {
+        const imageId = item.image_id;
+        const signal = deps.signal();
+        const runtime = runtimeResourceIdentity();
+        if (!imageId || signal.aborted || !deps.current(item) || deps.pending.has(imageId) || deps.hasThumb(item)) return;
+        deps.pending.add(imageId);
+        try {
+            const dataUrl = await jpegThumbDataUrl(img);
+            if (dataUrl && !signal.aborted && runtime === runtimeResourceIdentity()
+                && deps.current(item) && !deps.hasThumb(item)) await deps.saveThumb(item, dataUrl, imageId);
+        } catch { /* 缩略图只是缓存，失败不影响展示 */ }
+        finally { deps.pending.delete(imageId); }
+    }
+    function measure(item: ArtworkRecord, e: Event) {
+        const img = e.target as HTMLImageElement;
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const r = img.naturalWidth / img.naturalHeight;
+        if (Math.abs(ratioOf(item) - r) > RATIO_UPDATE_EPSILON) measuredRatios.set(String(item.id), r);
+        if (img.naturalWidth >= 700) void backfillThumb(item, img);
+    }
+    function forgetRatio(id: string | number) { measuredRatios.delete(String(id)); }
+    return { ratioOf, measure, forgetRatio };
+}
+
+/** Owns multi-select state and batch selection helpers on the gallery wall. */
+function useGallerySelection(visible: ComputedRef<ArtworkRecord[]>) {
+    const selectMode = ref(false);
+    const selectedIds = ref(new Set<string | number>());
+    let anchor: string | number | null = null;
+    function toggleSelectMode() {
+        selectMode.value = !selectMode.value;
+        if (!selectMode.value) clearSelection();
+    }
+    function toggleSelect(id: string | number, extend = false) {
+        const checked = !selectedIds.value.has(id);
+        const start = visible.value.findIndex(item => item.id === anchor);
+        const end = visible.value.findIndex(item => item.id === id);
+        const range = extend && start >= 0 && end >= 0
+            ? visible.value.slice(Math.min(start, end), Math.max(start, end) + 1).map(item => item.id) : [id];
+        for (const key of range) {
+            if (checked) selectedIds.value.add(key);
+            else selectedIds.value.delete(key);
+        }
+        if (!extend || start < 0) anchor = id;
+    }
+    const allVisibleSelected = computed(() =>
+        visible.value.length > 0 && visible.value.every(item => selectedIds.value.has(item.id))
+    );
+    function selectAllVisible() {
+        anchor = null;
+        if (allVisibleSelected.value) {
+            selectedIds.value = new Set();
+            return;
+        }
+        selectedIds.value = new Set(visible.value.map(item => item.id));
+    }
+    function clearSelection() {
+        anchor = null;
+        selectedIds.value = new Set();
+    }
+    return { selectMode, selectedIds, toggleSelectMode, toggleSelect, allVisibleSelected, selectAllVisible, clearSelection };
+}
 /** Owns workspace state and lifecycle; the view only binds presentation. */
 export function useGalleryWorkspace() {
     const sceneStore = useSceneStore();

@@ -8,7 +8,7 @@
 import { computed } from 'vue'
 import PromptPreviewContent from '@/components/director/PromptPreviewContent.vue'
 import { promptPreviewScopes } from '@/utils/promptPreview'
-import { artworkTags } from '@/composables/gallery/artworkTags'
+import { artworkTags } from '@/composables/gallery/galleryHelpers'
 import type { ArtworkRecord } from '@/types/artwork'
 const props = defineProps<{ artwork: ArtworkRecord }>()
 defineEmits<{ filter: [tag: string] }>()

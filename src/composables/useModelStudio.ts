@@ -3,9 +3,11 @@ import { downloadBlob } from '../utils/downloadBlob'
 import { writeProfileLocal, type ProfileWriteReceipt, profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { computed, onUnmounted, reactive, ref, shallowRef } from 'vue'
 import { apiClient } from '../api/client.ts'
-import { inspectModelFiles, type ModelInspection } from '../live2d/modelInspector.ts'
-import { connectModelPreview, createModelPreviewUrls } from '../live2d/modelPreview.ts'
-import { buildCalibratedProfile, calibrationValue, calibratedBinding, type CalibrationBinding, type ModelParameter } from '../live2d/modelCalibration.ts'
+import {
+  buildCalibratedProfile, calibratedBinding, calibrationValue, connectModelPreview,
+  createModelPreviewUrls, inspectModelFiles,
+  type CalibrationBinding, type ModelInspection, type ModelParameter,
+} from '../live2d/modelInspector.ts'
 import { validateAdapterProfile, type Live2DAdapterProfile } from '../live2d/adapterProfile.ts'
 import type { Live2DModelHandle, Live2DStageSession } from '../live2d/types.ts'
 import { getCompanionCharacter, resolveCompanionAvatar } from '../utils/companionRegistry.ts'

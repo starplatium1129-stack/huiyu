@@ -36,3 +36,9 @@ export function listenMotionChanges(preference: () => void, visibility = prefere
 export function scrollBehavior(): ScrollBehavior {
   return prefersReducedMotion() ? 'auto' : 'smooth'
 }
+
+/** CSS minification can rewrite 260ms as .26s; WAAPI always expects milliseconds. */
+export function cssTimeToMilliseconds(value: string): number {
+  const time = value.trim()
+  return Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000)
+}

@@ -122,7 +122,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import { COLOR_MOODS } from '@/config/promptConstants'
 import { BANNED_TAGS } from '@/utils/promptDiagnostics'
 import { scrollBehavior } from '@/utils/motionPreference'
-import { focusReadingPanel } from '@/utils/focusReadingPanel'
+import { focusReadingPanel } from '@/utils/scrollAnchor'
 import { downloadBlob } from '@/utils/downloadBlob'
 const loadNotebook = () => import('@/components/library/ColorLightNotebook.vue')
 

@@ -1,8 +1,7 @@
 /** Original WebGL2 texture-particle implementation; Telegram-inspired dust motion,
  * independently written. Image particles meet the fine-line waiting surface at both ends. */
 import { registerParticleFrame } from './particleScheduler'
-import { sampleGenerationPalette, visibleGenerationPigment } from './generationPalette'
-import { generationOrbitPose, smoothGenerationPhase, type GenerationOrbitSurface } from './generationOrbit'
+import { generationOrbitPose, sampleGenerationPalette, smoothGenerationPhase, visibleGenerationPigment, type GenerationOrbitSurface } from './generationPalette'
 
 export interface CanvasParticleReveal { stop: () => void; finished: Promise<void>; resize?: () => void }
 export interface CanvasParticleMotion {

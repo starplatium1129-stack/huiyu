@@ -17,7 +17,7 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { CalibrationBinding, ModelParameter } from '@/live2d/modelCalibration'
+import type { CalibrationBinding, ModelParameter } from '@/live2d/modelInspector'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 const props = defineProps<{ title: string; binding: CalibrationBinding; parameters: ModelParameter[]; disabled?: boolean }>()
 defineEmits<{ update: [value: CalibrationBinding, select: boolean] }>()

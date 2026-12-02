@@ -4,7 +4,7 @@ import { importLocalImages, retryLocalImageImport } from '@/utils/desktopImport'
 import { useLocalImageImportRecovery } from './useLocalImageImportRecovery'
 import { imageMediaSession } from '../platform/imageMediaSession'
 import { onDesktopRuntime } from '../platform/desktop/runtime'
-import type { ImportSourceFile } from '@/utils/desktopImportCore'
+import type { ImportSourceFile } from '@/utils/desktopImport'
 import {
   captureScreenFrame,
   imageForInspection,

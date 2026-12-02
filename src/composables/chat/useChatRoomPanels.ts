@@ -1,8 +1,22 @@
-import { nextTick, provide, ref, watch, type Ref } from 'vue'
+import { computed, nextTick, onScopeDispose, provide, ref, watch, type Ref } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { artworkRepository } from '@/storage/artworkRepository'
+import { fetchRuntimeResult, isRuntimeResultPath } from '@/api/runtimeTasks'
+import { CHAT_ROOM_BG_KEY } from '@/utils/storageKeys'
+import {
+  clearChatRoomBackground,
+  loadChatRoomBackgrounds,
+  setChatRoomBackground,
+  updateChatRoomBackground,
+  type ChatRoomBackgroundEntry,
+  type ChatRoomBackgroundStore,
+} from '@/utils/chatRoomBackgrounds'
+import type { CompanionChatImage } from '@/types/companionDrawing'
 import type { ChatUserProfile } from '@/utils/chatUserProfile'
-import { chatRoomDismissGuardKey, type ChatRoomDismissGuard } from './useChatRoomDismissGuard'
+import type { ChatMessage } from './chatStorageTypes'
+import { chatRoomDismissGuardKey, useConversationReading, type ChatRoomDismissGuard } from './chatWindowHelpers'
 
 export type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'settings'
 
@@ -176,5 +190,239 @@ export function useChatRoomPanels(options: UseChatRoomPanelsOptions) {
     returnSpeechFocus,
     focusSpeechSettings,
     bindSpeechSettingsOpen,
+  }
+}
+
+const HISTORY_WINDOW_SIZE = 120
+const HISTORY_PAGE_SIZE = 60
+
+/** Bound mounted rows without trimming the conversation used by export or story edits. */
+export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null>, messages: Ref<ChatMessage[]>, context: Ref<string>) {
+  const fixedStart = ref<number | null>(null)
+  const tailStart = computed(() => Math.max(0, messages.value.length - HISTORY_WINDOW_SIZE))
+  const start = computed(() => Math.min(fixedStart.value ?? tailStart.value, tailStart.value))
+  const visibleMessages = computed(() => messages.value.slice(start.value, start.value + HISTORY_WINDOW_SIZE))
+  const hasEarlier = computed(() => start.value > 0)
+  const hasLater = computed(() => start.value + HISTORY_WINDOW_SIZE < messages.value.length)
+  const reading = useConversationReading(element, () => messages.value.length > 0, context)
+  const paging = ref(false)
+  let generation = 0
+  watch(reading.following, following => {
+    if (!following && fixedStart.value === null) fixedStart.value = start.value
+    else if (following && !hasLater.value) fixedStart.value = null
+  }, { flush: 'sync' })
+  watch(context, () => { generation++; fixedStart.value = null; paging.value = false }, { flush: 'sync' })
+  onScopeDispose(() => { generation++ })
+
+  async function latest() {
+    generation++
+    paging.value = false
+    fixedStart.value = null
+    await reading.latest()
+  }
+
+  async function page(direction: -1 | 1) {
+    const el = element.value
+    if (!el || paging.value) return
+    const nextStart = Math.max(0, Math.min(tailStart.value, start.value + direction * HISTORY_PAGE_SIZE))
+    if (nextStart === start.value) return
+    const revision = ++generation
+    const retained = new Set(messages.value.slice(nextStart, nextStart + HISTORY_WINDOW_SIZE).map(message => message.mid))
+    const rows = [...el.querySelectorAll<HTMLElement>('[data-mid]')].filter(row => retained.has(row.dataset.mid || ''))
+    const top = el.getBoundingClientRect().top
+    const anchor = rows.find(row => row.getBoundingClientRect().bottom > top) || rows.at(-1)
+    const offset = anchor?.getBoundingClientRect().top
+    const active = document.activeElement
+    paging.value = true
+    reading.pause()
+    fixedStart.value = nextStart
+    await nextTick()
+    if (revision !== generation || element.value !== el) return
+    if (anchor?.isConnected && offset !== undefined) el.scrollTo({ top: el.scrollTop + anchor.getBoundingClientRect().top - offset, behavior: 'instant' })
+    paging.value = false
+    await nextTick()
+    if (revision !== generation || element.value !== el) return
+    if (active instanceof HTMLElement && (!active.isConnected || document.activeElement === document.body)) {
+      (active.isConnected ? active : anchor)?.focus({ preventScroll: true })
+    }
+  }
+
+  return { visibleMessages, hasEarlier, hasLater, paging, latest,
+    showLatest: computed(() => hasLater.value || reading.showLatest.value),
+    loadEarlier: () => page(-1), loadLater: () => page(1) }
+}
+
+export function useChatCardImport(allowed: () => boolean, active: () => string, select: (id: string) => void,
+  notice: (text: string, kind: string, timeout?: number) => void) {
+  const pending = ref(false), progress = ref('')
+  const failures = ref<string[]>([])
+  let operation: AbortController | undefined
+  let disposed = false
+  onScopeDispose(() => { disposed = true; operation?.abort() })
+
+  async function importFiles(files: File[]) {
+    if (!allowed() || pending.value || !files.length) return
+    const controller = new AbortController(), original = active()
+    const owner = runtimeResourceIdentity()
+    operation = controller
+    pending.value = true
+    failures.value = []
+    let first = '', count = 0
+    const failed: string[] = []
+    try {
+      const { importChatCard, announceChatCardsChanged } = await import('@/utils/chatCards')
+      for (const [i, file] of files.entries()) {
+        if (controller.signal.aborted || owner !== runtimeResourceIdentity()) break
+        progress.value = `正在导入 ${i + 1}/${files.length} · ${file.name}`
+        try {
+          if (!/\.(png|json)$/i.test(file.name)) throw new Error('请选择 PNG 或 JSON 角色卡')
+          const limit = /\.png$/i.test(file.name) ? 16 : 1
+          if (!file.size || file.size > limit * 1024 * 1024) throw new Error(`文件须非空且不超过 ${limit} MiB`)
+          const id = await importChatCard(file, AbortSignal.any([controller.signal, AbortSignal.timeout(60000)]))
+          first ||= id
+          count++
+        } catch (error) {
+          if (controller.signal.aborted) break
+          failed.push(`${file.name}（${error instanceof Error ? error.message : '读取失败'}）`)
+        }
+      }
+      if (owner !== runtimeResourceIdentity()) {
+        if (!disposed) notice('工作区已切换，已停止导入剩余角色卡。', 'info')
+        return
+      }
+      if (count) announceChatCardsChanged()
+      if (disposed) return
+      if (first && active() === original && allowed() && !controller.signal.aborted) select(first)
+      const summary = `${controller.signal.aborted ? '已停止。' : ''}已导入 ${count} 张角色卡`
+      failures.value = failed
+      notice(failed.length ? `${summary}，${failed.length} 张失败。` : summary, failed.length ? 'warning' : 'info', failed.length ? 0 : 4000)
+    } catch (error) {
+      if (!disposed) notice(error instanceof Error ? error.message : '导入失败，请重试', 'error')
+    } finally {
+      operation = undefined
+      pending.value = false
+      progress.value = ''
+    }
+  }
+  function choose(event: Event) {
+    const input = event.currentTarget as HTMLInputElement
+    const files = Array.from(input.files || [])
+    input.value = ''
+    void importFiles(files)
+  }
+  function dragOver(event: DragEvent) {
+    if (!event.dataTransfer?.types.includes('Files')) return
+    event.preventDefault()
+    event.dataTransfer.dropEffect = allowed() && !pending.value ? 'copy' : 'none'
+  }
+  function drop(event: DragEvent) {
+    if (!event.dataTransfer?.types.includes('Files')) return
+    event.preventDefault()
+    void importFiles(Array.from(event.dataTransfer.files))
+  }
+  return { pending, progress, failures, choose, dragOver, drop, importFiles, cancel: () => operation?.abort() }
+}
+
+export function useChatRoomBackground(activeChar: Ref<string>) {
+  const store = ref<ChatRoomBackgroundStore>(loadChatRoomBackgrounds())
+  const imageUrl = ref('')
+  let activeObjectUrl = ''
+  let resolverController: AbortController | null = null
+  let disposed = false
+
+  const entry = computed<ChatRoomBackgroundEntry | null>(() => store.value[activeChar.value] || null)
+
+  function releaseUrl() {
+    if (activeObjectUrl) {
+      URL.revokeObjectURL(activeObjectUrl)
+      activeObjectUrl = ''
+    }
+    imageUrl.value = ''
+  }
+
+  async function resolveCurrentUrl() {
+    resolverController?.abort()
+    const current = entry.value
+    if (!current || !current.enabled) {
+      releaseUrl()
+      return
+    }
+    const controller = new AbortController()
+    resolverController = controller
+    const image = current.image
+    try {
+      const id = image.imageId || (/^(?:image-|img_|task-)/.test(image.path) ? image.path : '')
+      let blob = id ? await artworkRepository.getImage(id, controller.signal).catch(() => null) : null
+      if (controller.signal.aborted || disposed) return
+      if (!blob && isRuntimeResultPath(image.path)) {
+        blob = await fetchRuntimeResult(image.path, controller.signal).catch(() => null)
+      }
+      if (controller.signal.aborted || disposed) return
+      if (blob && blob.size && blob.type.startsWith('image/')) {
+        const nextUrl = URL.createObjectURL(blob)
+        releaseUrl()
+        activeObjectUrl = nextUrl
+        imageUrl.value = nextUrl
+        return
+      }
+      const thumb = id ? await artworkRepository.getThumbnail(id).catch(() => null) : null
+      if (controller.signal.aborted || disposed) return
+      releaseUrl()
+      imageUrl.value = thumb?.startsWith('data:image/') ? thumb : ''
+    } catch {
+      if (!controller.signal.aborted && !disposed) releaseUrl()
+    }
+  }
+
+  watch(
+    [activeChar, () => entry.value?.enabled, () => entry.value?.image?.imageId, () => entry.value?.image?.path],
+    () => { void resolveCurrentUrl() },
+    { immediate: true },
+  )
+
+  function onStorage(event: StorageEvent) {
+    if (event.key === null || event.key === CHAT_ROOM_BG_KEY) {
+      store.value = loadChatRoomBackgrounds()
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', onStorage)
+  }
+
+  onScopeDispose(() => {
+    disposed = true
+    resolverController?.abort()
+    releaseUrl()
+    if (typeof window !== 'undefined') window.removeEventListener('storage', onStorage)
+  })
+
+  function setBackground(image: CompanionChatImage, characterId = activeChar.value) {
+    setChatRoomBackground(characterId, image)
+    store.value = loadChatRoomBackgrounds()
+  }
+
+  function setOpacity(opacity: number, characterId = activeChar.value) {
+    updateChatRoomBackground(characterId, { opacity })
+    store.value = loadChatRoomBackgrounds()
+  }
+
+  function setEnabled(enabled: boolean, characterId = activeChar.value) {
+    updateChatRoomBackground(characterId, { enabled })
+    store.value = loadChatRoomBackgrounds()
+  }
+
+  function clearBackground(characterId = activeChar.value) {
+    clearChatRoomBackground(characterId)
+    store.value = loadChatRoomBackgrounds()
+  }
+
+  return {
+    entry,
+    imageUrl,
+    setBackground,
+    setOpacity,
+    setEnabled,
+    clearBackground,
   }
 }

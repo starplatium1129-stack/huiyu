@@ -6,7 +6,24 @@ import type { PromptPlan } from '@/types/prompt'
 import { isGarmentToken } from '@/utils/popularIdentity'
 import { authoredSceneCaption } from '@/utils/promptCaption'
 import { isStableIdentityToken } from '@/utils/interrogateReference'
-import { roamingIdentityReferences } from '@/utils/promptRoaming'
+import { normalizeProseKey } from '@/utils/promptPhraseTables'
+
+const roamingWords = (value: string) => normalizeProseKey(value).replace(/[^a-z0-9_]/g, '_').split('_').filter(Boolean)
+function roamingIdentityReferences(caption: string, sourceNames: readonly string[], targetTraits: readonly string[]): string[] {
+  const text = ` ${roamingWords(caption).join(' ')} `
+  const target = targetTraits.map(value => roamingWords(value).join(' ')).filter(Boolean)
+  const references = sourceNames.map(value => roamingWords(value).join(' '))
+    .filter(name => name.length >= 3 && text.includes(` ${name} `))
+  const tokens = roamingWords(caption)
+  for (let start = 0; start < tokens.length; start++) {
+    for (let length = 1; length <= 4 && start + length <= tokens.length; length++) {
+      const phrase = tokens.slice(start, start + length).join(' ')
+      const retained = target.some(trait => phrase === trait || phrase.endsWith(` ${trait}`) || trait.endsWith(` ${phrase}`))
+      if (isStableIdentityToken(phrase) && !retained) references.push(phrase)
+    }
+  }
+  return [...new Set(references)].filter(value => !references.some(other => other !== value && value.endsWith(` ${other}`)))
+}
 import type { DirectorControlSources } from '@/types/promptDirector'
 import type { PromptLoraMetadata } from '@/utils/studioPromptBuilder'
 import type { DraftOutfitOverride } from '@/utils/promptBuilderPersistence'
@@ -23,11 +40,64 @@ import { CHAR_PROMPT, COLOR_MOODS, STUDIO_PROMPT_SUBJECTS } from '@/config/promp
 import { mutualGroupWithCategory, normalizeKey, tokenize, type ModelProfile } from '@/utils/promptPolicy'
 import { isManualDirectorValue, sceneDirectorSources } from '@/utils/promptDirector'
 import { sceneShot, sceneLighting, sceneComposition, sceneColorMood, sceneRecommendedSize } from '@/utils/sceneInference'
-import { ANIMA_LORA_BY_CHARACTER, closestSupportedSize } from '../generation/animaSessionContract'
+import { ANIMA_LORA_BY_CHARACTER, animaRequestPayload, closestSupportedSize } from '../generation/animaSessionContract'
 import { buildAnimaRequest } from '../generation/buildAnimaRequest'
+import type { AnimaRequest } from '../generation/useAnimaSession'
+import type { SDQueueJob } from '../generation/useSDQueue'
 import type { BatchDrawRunnerInput, BatchTargetItem } from '../generation/useBatchDraw'
-import type { PreparedBatchImage } from './batchGenerationPlan'
+import type { BatchDrawPlan } from '../generation/batchDrawPlan'
+import type { RuntimeImageBatchInput } from '@/api/imageBatches'
+import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
+import type { AnimaJobMetadata } from '@/types/anima'
 import { withoutSuppressedOutfitTags } from '@/utils/outfitReplacement'
+
+type HistoryInput = Parameters<ReturnType<typeof usePromptBuilderStore>['commitHistoryEntry']>[0]
+type HistorySnapshot = Omit<HistoryInput, 'blob'>
+export type PreparedBatchImage = { adult: boolean; history: HistorySnapshot } & (
+  { engine: 'sd'; job: Omit<SDQueueJob, 'id'>; disableLora: boolean }
+  | { engine: 'anima' | 'krea2'; request: AnimaRequest; context: Record<string, unknown> }
+)
+const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+
+/** Direct jobs supply their own recipe; creative fields remain in the prepared plan. */
+export function batchHistoryFromMetadata(plan: Exclude<PreparedBatchImage, { engine: 'sd' }>, metadata: AnimaJobMetadata): HistorySnapshot {
+  return {
+    ...plan.history,
+    engine: metadata.engine, provider: metadata.provider,
+    prompt: metadata.prompt, negative: metadata.negative, seed: metadata.seed,
+    profile: metadata.profileId, model: metadata.modelId,
+    lora: metadata.loraId, loraId: metadata.loraId, loraStrength: metadata.loraStrength,
+    loras: metadata.loras?.map(lora => ({ ...lora })), noLora: !metadata.loraId,
+    ...kreaStyleSnapshot(metadata), preview: metadata.preview === true,
+    cfg: metadata.cfg, steps: metadata.steps, sampler: metadata.sampler, scheduler: metadata.scheduler,
+    size: `${metadata.width}x${metadata.height}`,
+    hiresFix: metadata.hiresFix ?? Boolean(plan.request.hiresFix),
+    hiresScale: metadata.hiresScale ?? plan.request.hiresScale,
+    hiresDenoise: metadata.hiresDenoise ?? plan.request.hiresDenoise,
+    hiresUpscaler: metadata.hiresUpscaler !== undefined ? metadata.hiresUpscaler ?? '' : plan.request.hiresUpscaler,
+    hiresSteps: metadata.hiresSteps, hiresCfg: metadata.hiresCfg, faceDetailer: metadata.faceDetailer ?? false,
+  }
+}
+
+export function readPreparedBatch(value: unknown): PreparedBatchImage | null {
+  if (!isRecord(value) || typeof value.adult !== 'boolean' || !isRecord(value.history) || typeof value.history.prompt !== 'string') return null
+  if (value.engine === 'sd') {
+    if (!isRecord(value.job) || typeof value.job.prompt !== 'string' || typeof value.job.size !== 'string'
+      || typeof value.disableLora !== 'boolean') return null
+  } else if (value.engine === 'anima' || value.engine === 'krea2') {
+    if (!isRecord(value.request) || !isRecord(value.context) || typeof value.request.prompt !== 'string'
+      || typeof value.request.modelId !== 'string' || !Number.isFinite(value.request.width) || !Number.isFinite(value.request.height)) return null
+  } else return null
+  return JSON.parse(JSON.stringify(value)) as PreparedBatchImage
+}
+
+export function runtimeBatchInput(plan: BatchDrawPlan): RuntimeImageBatchInput {
+  return { ...plan, jobs: plan.jobs.map(job => {
+    const prepared = readPreparedBatch(job.snapshot)
+    if (!prepared || prepared.engine === 'sd' || job.status !== 'pending') throw new Error('批次中有不可执行的配方，请调整后重新开始')
+    return { ...job, taskInput: animaRequestPayload(prepared.request) }
+  }) }
+}
 
 interface PromptBatchSource {
   subject: DrawSubject

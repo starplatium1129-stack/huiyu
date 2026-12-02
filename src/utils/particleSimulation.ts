@@ -1,4 +1,240 @@
+import { particleNeedsOutline } from './particlePortrait'
 import type { ParticlePoint } from './particleShapes'
+
+export interface PortraitReferenceSize { width: number; height: number }
+
+function portraitAreaMultiplier(aspect: number, width: number, height: number, reference: PortraitReferenceSize): number {
+  if (![aspect, width, height, reference.width, reference.height].every(n => Number.isFinite(n) && n > 0)) return 1
+  const fittedHeight = Math.min(height, width / aspect)
+  const referenceHeight = Math.min(reference.height, reference.width / aspect)
+  return (fittedHeight / referenceHeight) ** 2
+}
+
+export function preferredParticleCount(options: {
+  density: 'backdrop' | 'ambient' | 'hero'; compact: boolean; lowMemory: boolean
+  reduceMotion: boolean; lowEffects: boolean; quality: number
+  portraitAspect?: number; width: number; height: number; reference?: PortraitReferenceSize
+}): number {
+  const { density, compact, lowMemory, reduceMotion, lowEffects, quality, portraitAspect, reference } = options
+  let count = density === 'backdrop' ? (compact ? 220 : 380) : compact || lowMemory ? 520 : density === 'ambient' ? 780 : 1380
+  if (portraitAspect) count = Math.max(count, reference ? 6000 : compact ? 2400 : density === 'hero' ? 8000 : 6000)
+  if (reduceMotion) count = 420
+  if (portraitAspect && reference) count *= portraitAreaMultiplier(portraitAspect, options.width, options.height, reference)
+  count = Math.min(48000, count)
+  return Math.round(count * (reduceMotion && !reference ? 1 : (reference ? 1 : quality) * (lowEffects ? 0.65 : 1)))
+}
+
+export const LIGHT_PARTICLE_SCALE = 1.32
+export const PARTICLE_EDGE_SCALE = 1.08
+export const LIGHT_PARTICLE_EDGE_ALPHA = .38
+export const LIGHT_PARTICLE_TAIL_ALPHA = .16
+
+export interface ParticleBodyPoint {
+  x: number; y: number; prevX: number; prevY: number; targetX: number; targetY: number
+  tone: 0 | 1 | 2; paint: number; size: number
+}
+
+export interface ParticleBodyStyle {
+  paints: string[] | null; radii: number[]; darkTheme: boolean; energyScale: number
+  surface: string; outline: string
+  palette: { primary: string; secondary: string; accent: string }
+}
+
+export function drawParticleBody(ctx: CanvasRenderingContext2D, particles: readonly ParticleBodyPoint[], style: ParticleBodyStyle) {
+  const { paints, radii, darkTheme, energyScale, surface, outline, palette } = style
+  const paths = paints ? paints.map(() => new Path2D()) : [new Path2D(), new Path2D(), new Path2D()]
+  const tailPaths = paths.map(() => new Path2D())
+  const shadowFlags = paints && !darkTheme ? paints.map(color => particleNeedsOutline(color, surface)) : null
+  const shadowPaths = shadowFlags?.some(Boolean) ? shadowFlags.map(need => need ? new Path2D() : null) : null
+  const underColor = outline
+
+  for (const particle of particles) {
+    const pathIndex = paints ? Math.min(paths.length - 1, Math.max(0, particle.paint)) : particle.tone
+    const path = paths[pathIndex]
+    const baseRadius = paints ? (radii[pathIndex] || 1) : particle.tone === 2 ? 1.55 : particle.tone === 1 ? 1.05 : 0.78
+    const radius = baseRadius * (paints && !darkTheme ? LIGHT_PARTICLE_SCALE : 1) * energyScale * particle.size
+    const dx = particle.x - particle.prevX
+    const dy = particle.y - particle.prevY
+    if (dx * dx + dy * dy > 0.12) {
+      tailPaths[pathIndex].moveTo(particle.prevX, particle.prevY)
+      tailPaths[pathIndex].lineTo(particle.x, particle.y)
+    }
+    if (shadowPaths) {
+      const shadow = shadowPaths[pathIndex]
+      if (shadow) {
+        shadow.moveTo(particle.x + radius * PARTICLE_EDGE_SCALE, particle.y)
+        shadow.arc(particle.x, particle.y, radius * PARTICLE_EDGE_SCALE, 0, Math.PI * 2)
+      }
+    }
+    path.moveTo(particle.x + radius, particle.y)
+    path.arc(particle.x, particle.y, radius, 0, Math.PI * 2)
+  }
+  ctx.lineCap = 'round'
+  if (paints) {
+    ctx.globalCompositeOperation = darkTheme ? 'screen' : 'source-over'
+    if (shadowPaths) {
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.globalAlpha = LIGHT_PARTICLE_EDGE_ALPHA
+      ctx.fillStyle = underColor
+      shadowPaths.forEach((path) => { if (path) ctx.fill(path) })
+      ctx.globalCompositeOperation = darkTheme ? 'screen' : 'source-over'
+    }
+    if (!darkTheme) {
+      ctx.globalAlpha = LIGHT_PARTICLE_TAIL_ALPHA
+      ctx.strokeStyle = underColor
+      ctx.lineWidth = 2.4
+      tailPaths.forEach((path) => ctx.stroke(path))
+    }
+    paints.forEach((color, index) => {
+      ctx.globalAlpha = .32
+      ctx.strokeStyle = color
+      ctx.lineWidth = 1.4
+      ctx.stroke(tailPaths[index])
+    })
+    ctx.globalAlpha = darkTheme ? .88 : 1
+    paints.forEach((color, index) => {
+      ctx.fillStyle = color
+      ctx.fill(paths[index])
+    })
+    ctx.globalCompositeOperation = 'source-over'
+  } else {
+    ctx.globalAlpha = .28
+    ctx.strokeStyle = palette.primary
+    ctx.lineWidth = 1.2
+    ctx.stroke(tailPaths[0])
+    ctx.strokeStyle = palette.secondary
+    ctx.stroke(tailPaths[1])
+    ctx.strokeStyle = palette.accent
+    ctx.stroke(tailPaths[2])
+    ctx.globalAlpha = darkTheme ? .72 : 1
+    ctx.fillStyle = palette.primary
+    ctx.fill(paths[0])
+    ctx.globalAlpha = darkTheme ? .46 : .9
+    ctx.fillStyle = palette.secondary
+    ctx.fill(paths[1])
+    ctx.globalAlpha = .9
+    ctx.fillStyle = palette.accent
+    ctx.fill(paths[2])
+  }
+  ctx.globalAlpha = 1
+}
+
+interface DirtyRect { x: number; y: number; width: number; height: number }
+
+function paintMargin(point: ParticleBodyPoint, style: ParticleBodyStyle, dpr: number): number {
+  const index = style.paints ? Math.min(style.paints.length - 1, Math.max(0, point.paint)) : point.tone
+  const base = style.paints ? (style.radii[index] || 1) : point.tone === 2 ? 1.55 : point.tone === 1 ? 1.05 : .78
+  const radius = base * (style.paints && !style.darkTheme ? LIGHT_PARTICLE_SCALE : 1) * style.energyScale * point.size
+  return Math.max(radius * PARTICLE_EDGE_SCALE, 1.2) + 1 / dpr
+}
+
+function particleDirtyRect(points: readonly ParticleBodyPoint[], style: ParticleBodyStyle, width: number, height: number, dpr: number): DirtyRect | null {
+  let left = width, top = height, right = 0, bottom = 0
+  for (const point of points) {
+    if (Math.abs(point.x - point.targetX) <= .001 && Math.abs(point.y - point.targetY) <= .001
+      && Math.abs(point.prevX - point.targetX) <= .001 && Math.abs(point.prevY - point.targetY) <= .001) continue
+    const margin = paintMargin(point, style, dpr)
+    left = Math.min(left, point.targetX - margin, point.x - margin, point.prevX - margin)
+    top = Math.min(top, point.targetY - margin, point.y - margin, point.prevY - margin)
+    right = Math.max(right, point.targetX + margin, point.x + margin, point.prevX + margin)
+    bottom = Math.max(bottom, point.targetY + margin, point.y + margin, point.prevY + margin)
+  }
+  left = Math.max(0, Math.floor(left * dpr)) / dpr
+  top = Math.max(0, Math.floor(top * dpr)) / dpr
+  right = Math.min(Math.round(width * dpr), Math.ceil(right * dpr)) / dpr
+  bottom = Math.min(Math.round(height * dpr), Math.ceil(bottom * dpr)) / dpr
+  return right > left && bottom > top ? { x: left, y: top, width: right - left, height: bottom - top } : null
+}
+
+function particleDirtyRegions(points: readonly ParticleBodyPoint[], style: ParticleBodyStyle, width: number, height: number, dpr: number): DirtyRect[] {
+  const tile = Math.ceil(64 * dpr), w = Math.round(width * dpr), h = Math.round(height * dpr)
+  const cols = Math.ceil(w / tile), rows = Math.ceil(h / tile)
+  const dirty = new Uint8Array(cols * rows)
+  for (const point of points) {
+    if (Math.abs(point.x - point.targetX) <= .001 && Math.abs(point.y - point.targetY) <= .001
+      && Math.abs(point.prevX - point.targetX) <= .001 && Math.abs(point.prevY - point.targetY) <= .001) continue
+    const margin = paintMargin(point, style, dpr)
+    const left = Math.max(0, Math.floor((Math.min(point.x, point.prevX, point.targetX) - margin) * dpr / tile))
+    const right = Math.min(cols - 1, Math.floor((Math.max(point.x, point.prevX, point.targetX) + margin) * dpr / tile))
+    const top = Math.max(0, Math.floor((Math.min(point.y, point.prevY, point.targetY) - margin) * dpr / tile))
+    const bottom = Math.min(rows - 1, Math.floor((Math.max(point.y, point.prevY, point.targetY) + margin) * dpr / tile))
+    if (left > right || top > bottom) continue
+    for (let y = top; y <= bottom; y++) dirty.fill(1, y * cols + left, y * cols + right + 1)
+  }
+  const regions: DirtyRect[] = []
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      if (!dirty[y * cols + x]) continue
+      const start = x
+      while (x + 1 < cols && dirty[y * cols + x + 1]) x++
+      regions.push({ x: start * tile / dpr, y: y * tile / dpr,
+        width: (Math.min(w, (x + 1) * tile) - start * tile) / dpr,
+        height: (Math.min(h, (y + 1) * tile) - y * tile) / dpr })
+    }
+  }
+  return regions
+}
+
+export function createParticleSnapshot() {
+  let image: HTMLCanvasElement | null = null
+  let valid = false
+  return {
+    invalidate() { valid = false },
+    draw(context: CanvasRenderingContext2D, width: number, height: number, dpr: number,
+      points: readonly ParticleBodyPoint[], style: ParticleBodyStyle): number {
+      image ??= document.createElement('canvas')
+      if (image.width !== Math.round(width * dpr) || image.height !== Math.round(height * dpr)) {
+        image.width = Math.round(width * dpr); image.height = Math.round(height * dpr); valid = false
+      }
+      if (!valid) {
+        const body = image.getContext('2d', context.getContextAttributes())
+        if (!body) { drawParticleBody(context, points, style); return points.length }
+        body.setTransform(dpr, 0, 0, dpr, 0, 0)
+        body.clearRect(0, 0, width, height)
+        drawParticleBody(body, points.map(point => ({ ...point,
+          x: point.targetX, y: point.targetY, prevX: point.targetX, prevY: point.targetY })), style)
+        valid = true
+      }
+      const rect = particleDirtyRect(points, style, width, height, dpr)
+      let regions = rect ? [rect] : []
+      if (rect && !style.darkTheme) {
+        const tiles = particleDirtyRegions(points, style, width, height, dpr).map(tile => {
+          const x = Math.max(rect.x, tile.x), y = Math.max(rect.y, tile.y)
+          return { x, y, width: Math.min(rect.x + rect.width, tile.x + tile.width) - x,
+            height: Math.min(rect.y + rect.height, tile.y + tile.height) - y }
+        }).filter(tile => tile.width > 0 && tile.height > 0)
+        if (tiles.reduce((area, tile) => area + tile.width * tile.height, 0) < rect.width * rect.height * .85) regions = tiles
+      }
+      if (regions.reduce((area, region) => area + region.width * region.height, 0) > width * height * .65) {
+        drawParticleBody(context, points, style)
+        return points.length
+      }
+      context.save()
+      context.setTransform(1, 0, 0, 1, 0, 0)
+      context.globalAlpha = 1
+      context.globalCompositeOperation = 'source-over'
+      context.drawImage(image, 0, 0)
+      context.restore()
+      if (!rect) return 0
+      const affected = points.filter(point => {
+        const margin = paintMargin(point, style, dpr)
+        return regions.some(region => Math.max(point.x, point.prevX) + margin >= region.x
+          && Math.min(point.x, point.prevX) - margin <= region.x + region.width
+          && Math.max(point.y, point.prevY) + margin >= region.y
+          && Math.min(point.y, point.prevY) - margin <= region.y + region.height)
+      })
+      context.save()
+      context.beginPath()
+      for (const region of regions) context.rect(region.x, region.y, region.width, region.height)
+      context.clip()
+      context.clearRect(0, 0, width, height)
+      drawParticleBody(context, affected, style)
+      context.restore()
+      return affected.length
+    },
+    release() { if (image) { image.width = 0; image.height = 0 }; image = null; valid = false },
+  }
+}
 
 export interface RuntimeParticle {
   x: number

@@ -1,6 +1,39 @@
 import { getCompanionCharacterConfig } from '@/utils/companionRegistry'
-import { computeOverlayRect } from '@/utils/live2dOverlayLayout'
 import { isStageHidden, prefersReducedMotion, type Live2DCtx } from '@/composables/live2d/context'
+
+interface OverlayRectCss { left: number; top: number; width: number; height: number }
+interface OverlayWindowBounds { x: number; y: number; width: number; height: number }
+interface OverlayMonitor { x: number; y: number; width: number; height: number }
+interface OverlayLayoutInput { stageRect: OverlayRectCss; dpr: number; windowBounds?: OverlayWindowBounds | null; monitors?: readonly OverlayMonitor[] }
+interface OverlayRect { x: number; y: number; width: number; height: number }
+const OVERLAY_EPS = 1e-6
+
+function clampToMonitors(rect: OverlayRect, monitors?: readonly OverlayMonitor[]): OverlayRect {
+  if (!monitors || monitors.length === 0) return { ...rect }
+  let { x, y, width, height } = rect
+  for (const monitor of monitors) {
+    const maxX = monitor.x + monitor.width, maxY = monitor.y + monitor.height
+    if (x >= monitor.x - OVERLAY_EPS && y >= monitor.y - OVERLAY_EPS && x + width <= maxX + OVERLAY_EPS && y + height <= maxY + OVERLAY_EPS) {
+      return { x, y, width, height }
+    }
+    const right = Math.min(x + width, maxX), bottom = Math.min(y + height, maxY)
+    const nx = Math.max(x, monitor.x), ny = Math.max(y, monitor.y)
+    if (right > nx + OVERLAY_EPS && bottom > ny + OVERLAY_EPS) { x = nx; y = ny; width = right - nx; height = bottom - ny }
+  }
+  return { x: Math.round(x), y: Math.round(y), width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height)) }
+}
+
+function computeOverlayRect(input: OverlayLayoutInput): OverlayRect {
+  const { stageRect, dpr } = input
+  const bounds = input.windowBounds ?? { x: 0, y: 0, width: 0, height: 0 }
+  const d = Math.max(0.25, Number(dpr) || 1)
+  return clampToMonitors({
+    x: Math.round((bounds.x || 0) + stageRect.left * d),
+    y: Math.round((bounds.y || 0) + stageRect.top * d),
+    width: Math.max(1, Math.round(stageRect.width * d)),
+    height: Math.max(1, Math.round(stageRect.height * d)),
+  }, input.monitors)
+}
 
 /**
  * 桌面窗口物理像素 bounds（IPC 注入）。Companion 单窗口，属全局窗口状态：

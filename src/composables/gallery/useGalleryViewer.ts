@@ -1,11 +1,9 @@
-import { sameArtworkMedia } from './artworkMediaIdentity'
 import { computed, onDeactivated, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { useOriginalImage } from '../useOriginalImage'
 import type { ArtworkRecord } from '@/types/artwork'
-import { artworkIndexById, safeImageUrl } from './galleryHelpers'
+import { artworkIndexById, readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
-import { readGalleryDerivative } from './readGalleryDerivative'
 
 /** Gallery owns the image until its enclosing transition actually finishes. */
 export function useGalleryViewer(options: {

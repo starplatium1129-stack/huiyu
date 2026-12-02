@@ -1,6 +1,6 @@
 import { resolveRuntimeUrl, runtimeResourceCors } from '../../platform/runtimeUrl.ts'
 import { useCompanionAffection } from '../useCompanionAffection.ts'
-import type { Live2DInteraction } from './constants.ts'
+import type { Live2DInteraction } from '../../live2d/adapterProfile.ts'
 import type { Live2DCtx, Live2DStatus } from './context.ts'
 import { prefersReducedMotion } from './context.ts'
 import { resolveCompanionAvatar } from '../../utils/companionRegistry.ts'

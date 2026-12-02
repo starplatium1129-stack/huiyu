@@ -179,7 +179,7 @@ export function useTempResult(deps: TempResultDeps) {
       const owner = source?.owner ?? tempResultOwner(), snapshot = freeze(partial)
       if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error('原图属于另一资料来源，请恢复原工作区')
       if (source) source.owner ??= owner
-      const { captureTempResult } = await import('./tempResultActions')
+      const { captureTempResult } = await import('./tempResultOperations')
       await captureTempResult({ partial: snapshot, blob, repository, owner }, {
         current: () => mutation === tempMutation && current() && repository === artworkRepository && sameTempResultOwner(owner),
         pending: () => source?.intent?.prepared, durable: () => handoffSource(source), flash: message => pb.flash(message),
@@ -198,7 +198,7 @@ export function useTempResult(deps: TempResultDeps) {
       || record?.pendingCommit && (!saved || String(record.pendingCommit.entry.id) !== String(saved.id)))) return
     const owner = record ? resolveTempResultOwner(record) : tempResultOwner()
     const revision = tempMutation, archived = saved ? { image_id: saved.image_id } : undefined
-    const { releaseTempResult } = await import('./tempResultActions')
+    const { releaseTempResult } = await import('./tempResultOperations')
     await releaseTempResult({ record, repository, owner, revision, saved: archived }, {
       mutation: () => tempMutation, claim: () => ++tempMutation, cleared: () => { storedResultUrl.value = '' },
     })
@@ -240,7 +240,7 @@ export function useTempResult(deps: TempResultDeps) {
     intent.url = url
     intent.binding = { beforeAppend: async pending => {
       intent.prepared = pending
-      const { admitTempResultSave } = await import('./tempResultActions')
+      const { admitTempResultSave } = await import('./tempResultOperations')
       await admitTempResultSave(pending, { repository, owner, url, partial, record, capturedMutation }, {
         current, mutation: () => tempMutation, claim: () => ++tempMutation, storedUrl: () => storedResultUrl.value,
         retainedSource: () => Boolean(intent.source && pendingAnimaSources.get(intent.source.key) === intent.source),
@@ -280,7 +280,7 @@ export function useTempResult(deps: TempResultDeps) {
       const context = freeze(source ? source.context : deps.animaState.value.resultContext ?? null)
       const input = { result: captured, current: active, context, autoSave,
         artwork: captureAnimaArtworkInput(captured, context, { story: String(pb.story || '').trim(), scene: pb.sceneId }, runtimeTaskId) }
-      const { handleAnimaResultAction } = await import('./tempResultActions')
+      const { handleAnimaResultAction } = await import('./tempResultOperations')
       await handleAnimaResultAction(input, { pb, displayedResultHistoryId, captureTemp, releaseTemp,
         commitResult: async entry => {
           if (!active()) return null
@@ -356,7 +356,7 @@ export function useTempResult(deps: TempResultDeps) {
       // Start persistence now: compatibility defaults and the first repository
       // are captured before loading completion UI. Observe rejection immediately.
       const outcome = commitIntent(intent).then(entry => ({ entry }), error => ({ error }))
-      const { finishManualTempSave } = await import('./tempResultActions')
+      const { finishManualTempSave } = await import('./tempResultOperations')
       await finishManualTempSave(outcome, {
         current: () => current() && intent.repository === artworkRepository && sameTempResultOwner(intent.owner),
         pb, displayedResultHistoryId, releaseTemp,
@@ -389,8 +389,8 @@ export function useTempResult(deps: TempResultDeps) {
           try { adopt(); publishedCurrent = ownsResult(url); return true }
           finally { publishingRestore = false }
         }
-        let restoreActions: typeof import('./tempResultRestore')
-        try { restoreActions = await import('./tempResultRestore') }
+        let restoreActions: typeof import('./tempResultOperations')
+        try { restoreActions = await import('./tempResultOperations') }
         catch { if (active()) pb.flash('成片恢复模块暂时无法读取，原图与恢复身份已保留'); return false }
         if (!active()) return false
         const candidates = [...pendingAnimaSources.values()].filter(source => source.repository === repository
