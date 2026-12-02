@@ -6,7 +6,7 @@ import { mkdir, open, rename, unlink } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
-export const CLI_VERSION = '1.11.0'
+export const CLI_VERSION = '1.0.0'
 export const SHA256_RE = /^[0-9a-f]{64}$/
 export const PNG_HEADER = Buffer.from('89504e470d0a1a0a', 'hex')
 export const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504])

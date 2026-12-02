@@ -4,7 +4,7 @@
 
 <p align="center">本地运行的 AI 角色创作工作室 · 绘图、短片、灵感画册、作品收藏与桌面陪伴</p>
 
-<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">下载 Windows 桌面版</a> · <a href="docs/INDEX.md#发行说明">文档与更新说明</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">下载 Windows 桌面版</a> · <a href="AGENT_INSTALL.md">让 AI 帮你安装</a> · <a href="docs/INDEX.md#发行说明">文档与更新说明</a> · <a href="README.md">English</a></p>
 
 从角色与场景出发，挑选衣装、镜头和光影，把脑海中的那一幕整理成 CG 或连续短片，并将成片与生成配方留在私人作品册里。
 
@@ -69,6 +69,14 @@
 4. **开始创作**：进入绘制工作台或角色灵感挑选一幕开画，成片自动留在「我的作品」。
 
 > **成品无需安装 Node.js 或 Rust。** 浏览作品与离线素材可完全断网使用；模型权重不随程序安装包捆绑。*以上截图均由作者提供，点击图片可看原图。*
+
+### 让 AI 助手全程帮你安装与配环境
+
+觉得自己查显存、挑模型包、装环境和配 MCP 太麻烦？直接把下面这句话发给 **Antigravity、Claude Code、Codex CLI 或 Cursor**：
+
+> 请阅读 `https://raw.githubusercontent.com/starplatium1129-stack/huiyu/main/AGENT_INSTALL.md`，先帮我检测显卡和硬盘空间，再一步步帮我下载安装绘遇（AI-CG-Studio）、配置原生推理环境与推荐模型，并接好原生 MCP。
+
+完整智能体安装协议与安全确认边界见 [AGENT_INSTALL.md](AGENT_INSTALL.md)。
 
 ## <img src="docs/images/icons/manager.svg" width="24" height="24" alt=""> 从源码运行与架构
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 
-const VERSION = '1.11.0'
+const VERSION = '1.0.0'
 const rawArgv = process.argv.slice(2)
 {
   const rest = []; let isJson = false
@@ -72,6 +72,18 @@ const commands = {
     list: { usage: '[--search 关键词]', options: ['search'], about: '列出或搜索角色卡。' },
     show: { usage: '<卡片ID>', args: 1, about: '查看角色卡详情。' },
   } },
+  setup: { usage: '<status|plan|prepare|runtime|download|pixai|activate|operation|cancel|remote>', about: '仅限本机 127.0.0.1 的首次安装向导：硬件体检、装推理环境、下模型、激活并开启本机连接。', subcommands: {
+    status: { usage: '[--port 3000]', options: ['port'], about: '探测本机桌面网关状态、推理引擎与当前安装任务。' },
+    plan: { usage: '[--model ID] [--port 3000]', options: sp('model port'), about: '查看硬件/磁盘检查、运行库状态与可下载受管模型清单。' },
+    prepare: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '预览或一键准备原生推理环境与模型（默认仅预览，加 --yes 执行）。' },
+    runtime: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '仅安装原生 Python/CUDA 推理运行库（加 --yes 执行）。' },
+    download: { usage: '--model <ID> [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '下载并校验指定受管模型（加 --yes 执行）。' },
+    pixai: { usage: '[--yes] [--wait] [--timeout 1800] [--interval 2] [--port 3000]', options: sp('yes wait timeout interval port'), booleans: sp('yes wait'), about: '安装 PixAI 本地图片反推组件（加 --yes 执行）。' },
+    activate: { usage: '[--model ID] [--yes] [--port 3000]', options: sp('model yes port'), booleans: ['yes'], about: '校验模型并激活本机原生推理引擎（加 --yes 执行）。' },
+    operation: { usage: '[--id 任务ID] [--port 3000]', options: sp('id port'), about: '查看当前或最近一次本机安装/下载任务进度。' },
+    cancel: { usage: '[--id 任务ID] [--port 3000]', options: sp('id port'), about: '安全取消进行中的本机安装/下载任务。' },
+    remote: { usage: '[--enable|--disable] [--remote-port 3211] [--reveal-key] [--port 3000]', options: sp('enable disable remote-port reveal-key port'), booleans: sp('enable disable reveal-key'), about: '查看或开关本机 Muse/MCP 连接服务（不传 --reveal-key 不输出密钥）。' },
+  } },
 }
 
 const HISTORY_STATUSES = new Set(sp('waiting queued running cancelling succeeded failed cancelled interrupted completed'))
@@ -101,7 +113,7 @@ async function recentJobs({ agent, status: st, ...page }) {
 }
 
 async function run(name, opts, args, session, sub) {
-  if (process.env.HUIYU_CLI_SCOPE && ['preview', 'memory', 'studio', 'cards', 'gallery', 'save'].includes(name)) {
+  if (process.env.HUIYU_CLI_SCOPE && ['preview', 'memory', 'studio', 'cards', 'gallery', 'save', 'setup'].includes(name)) {
     throw (await load('muse.mjs')).problem('DRAWING_SCOPE_DENIED', '作品、缩略图、记忆和工作室操作仅在机主私聊可用。')
   }
   const direct = {
@@ -135,6 +147,7 @@ async function run(name, opts, args, session, sub) {
       const media = await load('media.mjs')
       return sub === 'list' ? media.cardList(opts) : media.cardShow(args[0])
     },
+    setup: async () => (await load('setup.mjs')).runSetup(sub, opts),
     desktop: async () => (await load('channels.mjs')).runDesktop(sub, opts, args),
     qq: async () => (await load('channels.mjs')).runQq(sub, opts, args),
     queue: async () => (await load('muse.mjs')).api('GET', '/api/muse/queue'),

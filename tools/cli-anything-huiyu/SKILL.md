@@ -7,7 +7,21 @@ description: 为 Muse 和其他智能体操作同一台绘遇桌面主机。支�
 
 Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe`。将该目录加入当前终端的 PATH 后，可以直接使用下列命令。源码入口是 `node tools/cli-anything-huiyu/cli.mjs`，需要从任意目录调用时也可以在仓库根目录运行 `npm install --global ./tools/cli-anything-huiyu`。
 
-在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.11.0.tgz`。运行 `cli-anything-huiyu --json help` 可查看实际加载的 CLI 版本、可用命令和本说明文件的位置。Windows 启动器的 `--version` 显示启动器内置的版本号。
+在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.0.0.tgz`。运行 `cli-anything-huiyu --json help` 可查看实际加载的 CLI 版本、可用命令和本说明文件的位置。Windows 启动器的 `--version` 显示启动器内置的版本号。
+
+## 本机首次安装与环境向导（`setup`，仅限 `127.0.0.1`）
+
+本机新装绘遇后（尚未开启 3211 远程端口或未配置 `HUIYU_CLI_TOKEN` 之前），AI 助手可直接用 `setup` 子命令与运行中的桌面端本机控制网关（自动探测 `127.0.0.1:3000–3015`）协作完成体检、安装运行库、下载校验模型、激活原生引擎与开启本机 MCP 接入。该命令**严禁走远程中转或群聊**，写操作默认仅预览，须显式传 `--yes` 执行。完整无人值守流程见仓库根目录的 [AGENT_INSTALL.md](../../AGENT_INSTALL.md)。
+
+```powershell
+cli-anything-huiyu --json setup status
+cli-anything-huiyu --json setup plan
+cli-anything-huiyu --json setup prepare --model anima-miaomiao-v1.6               # 仅预览下载体积
+cli-anything-huiyu --json setup prepare --model anima-miaomiao-v1.6 --yes --wait  # 确认后执行并追踪进度
+cli-anything-huiyu --json setup pixai --yes --wait                                # 可选：装 PixAI 本地反推
+cli-anything-huiyu --json setup activate --model anima-miaomiao-v1.6 --yes
+cli-anything-huiyu --json setup remote --enable --reveal-key                      # 可选：启用 3211 并读取密钥
+```
 
 ## 原生 MCP Server（`mcp`）与聊天工具（`invoke`）
 
@@ -22,7 +36,7 @@ Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiy
 - 设置 `HUIYU_CLI_SCOPE` 后，群聊工具只能操作当前发起人前缀（`<scope>_`）名下的绘图与放大任务，并可查询目录、预览配方。全机队列、历史、归档、健康、作品册、成图缩略图、记忆、工作室、角色卡、图像反推和音视频操作仅供机主私聊使用。
 - 要交给另一位助手接手，先用 `{"action":"key"}` 获取编号，提交时在 `batchKey` 中原样传入。内置工具的 `save` 将 PNG 存入桌面运行目录的 `agent-drawings`；外部工具进程可用 `HUIYU_CLI_OUTPUT_DIR` 指定归档目录，默认使用当前目录。聊天中的大回执会标记 `truncated`，可缩小分页或用对应的只读子命令查看全量。
 
-## v1.11.0 成图自检与工作室
+## 成图自检与工作室（1.0.0 正式版）
 
 出图后向 MCP 的 `huiyu_query` 传 `{"action":"job","batchKey":"…","item":2,"includePreview":true}`，即可同时读取整批状态并查看第 2 张成图。只看图用 `preview`，通过 `batchKey` 或作品 `id` 选图。`gallery_show` 和 `huiyu_draw` 的 `save` 也支持 `includePreview`、`previewMaxEdge`。图片单独放在 MCP 的 `image` 内容块里。任务仍在生成或作品是音视频时，主回执保留，原因见 `preview.reason`。
 

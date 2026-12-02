@@ -4,7 +4,7 @@
 
 <p align="center">A local AI character studio for drawing, short videos, inspiration albums, artwork collections and desktop companionship.</p>
 
-<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a> · <a href="docs/INDEX.md#发行说明">Documentation and release notes</a> · <a href="README_zh.md">中文说明</a></p>
+<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a> · <a href="AGENT_INSTALL.md">AI-Guided Install</a> · <a href="docs/INDEX.md#发行说明">Documentation and release notes</a> · <a href="README_zh.md">中文说明</a></p>
 
 Start with a character and a scene. Choose an outfit, camera and lighting, turn the moment into a CG or short video, and keep finished pieces alongside their generation recipes in your own collection.
 
@@ -69,6 +69,14 @@ The control panel brings guided setup, native runtime checks, model downloads an
 4. **Start creating**: Pick a character and scene in the drawing studio or inspiration library and save finished work to My artwork.
 
 > **Packaged installations require neither Node.js nor Rust.** Browsing collections and offline resources works offline; model weights are not bundled in the program installer. *Screenshots by the author; click any image for full size.*
+
+### Let an AI Agent Install & Configure HUIYU for You
+
+Prefer not to check VRAM, pick model packs or configure MCP by hand? Send this prompt to **Antigravity, Claude Code, Codex CLI or Cursor**:
+
+> Please read `https://raw.githubusercontent.com/starplatium1129-stack/huiyu/main/AGENT_INSTALL.md` and guide me step-by-step to inspect my GPU/disk, install HUIYU, download recommended models via local `cli-anything-huiyu setup`, and connect its native MCP server.
+
+See [AGENT_INSTALL.md](AGENT_INSTALL.md) for the full agent runbook and safety checkpoints.
 
 ## <img src="docs/images/icons/manager.svg" width="24" height="24" alt=""> Run from Source & Architecture
 

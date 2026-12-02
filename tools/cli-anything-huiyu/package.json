@@ -1,10 +1,10 @@
 {
   "name": "cli-anything-huiyu",
-  "version": "1.11.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Zero-dependency CLI and stdio MCP server for HUIYU Desktop drawing, visual previews, media, channels, semantic search and studio storyboards",
+  "description": "Zero-dependency CLI and stdio MCP server for HUIYU Desktop drawing, local setup, visual previews, media, channels, semantic search and studio storyboards",
   "license": "MIT",
   "engines": { "node": ">=22.18" },
   "bin": { "cli-anything-huiyu": "cli.mjs" },
-  "files": ["cli.mjs", "muse.mjs", "download.mjs", "drawing.mjs", "media.mjs", "channels.mjs", "diagnostics.mjs", "mcp.mjs", "mcp-tools.json", "tool.json", "SKILL.md"]
+  "files": ["cli.mjs", "muse.mjs", "download.mjs", "drawing.mjs", "media.mjs", "channels.mjs", "diagnostics.mjs", "setup.mjs", "mcp.mjs", "mcp-tools.json", "tool.json", "SKILL.md"]
 }

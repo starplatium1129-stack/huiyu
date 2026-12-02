@@ -9,6 +9,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [项目说明](../README_zh.md) / [English](../README.md) | 产品、下载与功能入口 |
+| [AI 智能体安装手册](../AGENT_INSTALL.md) | 面向 Claude Code / Codex / Antigravity / Cursor 的无人值守安装、配环境、下模型与接 MCP 协议 |
 | [启动与排错](../STARTUP.md) | 安装、源码启动与常见故障 |
 | [项目状态](project-status.md) | 当前能力、源码/发行/安装身份和已知限制 |
 | [未来规划](roadmap.md) | 待开发、待验收、暂停与待决策事项 |
@@ -22,7 +23,7 @@
 
 ## 发行说明
 
-[1.1.0](releases/v1.1.0.md) · [1.0.0](releases/v1.0.0.md)
+[1.2.0](releases/v1.2.0.md) · [1.1.0](releases/v1.1.0.md) · [1.0.0](releases/v1.0.0.md)
 
 ## 架构与验收
 
