@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { errorStack } from '../lib/runtime-errors';
-'use strict';
+import { errorStack } from '../lib/runtime-errors.ts';
 
 /**
  * scripts/maintenance/stage-resource-pack.js — resource:pack 入口（离线资源候选包暂存导出）
@@ -34,9 +33,9 @@ import { errorStack } from '../lib/runtime-errors';
  *   2  参数或环境问题（包名非法、参数缺失或无法识别、root 不可用、清单路径越界或不可读）
  */
 
-const path: typeof import('node:path') = require('node:path');
-const { UsageError, planResourcePack, stageResourcePack }: typeof import('../lib/resource-pack') = require('../lib/resource-pack');
-const { planResourcePackDelta, stageResourcePackDelta }: typeof import('../lib/resource-pack-delta') = require('../lib/resource-pack-delta');
+import path from 'node:path';
+import { UsageError, planResourcePack, stageResourcePack } from '../lib/resource-pack.ts';
+import { planResourcePackDelta, stageResourcePackDelta } from '../lib/resource-pack-delta.ts';
 
 const HELP = [
   'resource:pack [options] — 离线资源候选包暂存导出（受控复制；不是安装器或下载器）',
@@ -59,7 +58,7 @@ const HELP = [
 ].join('\n');
 
 function main(args: string[] = process.argv.slice(2)) {
-  let root = path.resolve(__dirname, '..', '..');
+  let root = path.resolve(import.meta.dirname, '..', '..');
   let manifestPath = null;
   let baseManifestPath = null;
   let name = null;
@@ -113,4 +112,4 @@ function main(args: string[] = process.argv.slice(2)) {
   }
 }
 
-if (require.main === module) process.exitCode = main();
+if (import.meta.main) process.exitCode = main();

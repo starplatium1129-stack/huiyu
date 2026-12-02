@@ -1,13 +1,12 @@
 #!/usr/bin/env node
-'use strict';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { execFile }: typeof import('node:child_process') = require('node:child_process');
-const { promisify }: typeof import('node:util') = require('node:util');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { planRelease, applyRelease }: typeof import('../lib/offline-release') = require('../lib/offline-release');
-const { noLinks, readBytes, writeAtomic, mkdir }: typeof import('../lib/resource-install-fs') = require('../lib/resource-install-fs');
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { createHash } from 'node:crypto';
+import { planRelease, applyRelease } from '../lib/offline-release.ts';
+import { noLinks, readBytes, writeAtomic, mkdir } from '../lib/resource-install-fs.ts';
 
 const HELP = `offline:pack --showcase-root <published-directory> --release <safe-id> --out <new-output-parent> [--root <project>] [--base-release <previous release.json>] [--apply]
 Default: read-only plan and source hashing. --help/--plan do not read target files.
@@ -32,7 +31,7 @@ function parse(argv: string[]) {
 async function main(argv = process.argv.slice(2)) {
   if (argv.includes('--help') || argv.includes('--plan')) { console.log(HELP); return; }
   const flags = parse(argv);
-  const root = path.resolve(String(flags['--root'] || path.resolve(__dirname, '../..')));
+  const root = path.resolve(String(flags['--root'] || path.resolve(import.meta.dirname, '../..')));
   const destination = path.join(path.resolve(String(flags['--out'])), String(flags['--release']));
   const plan = planRelease({ root, showcaseRoot: path.resolve(String(flags['--showcase-root'])), releaseId: String(flags['--release']), destination,
     ...(flags['--base-release'] ? { baseRelease: path.resolve(String(flags['--base-release'])) } : {}) });
@@ -50,7 +49,7 @@ async function main(argv = process.argv.slice(2)) {
     const result = await applyRelease({ ...plan, options: { ...plan.options, destination: candidate } }, abort.signal);
     const archive = candidate + '.zip';
     await promisify(execFile)('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File',
-      path.join(__dirname, 'archive-offline-release.ps1'), '-Source', candidate, '-Archive', archive],
+      path.join(import.meta.dirname, 'archive-offline-release.ps1'), '-Source', candidate, '-Archive', archive],
     { windowsHide: true, timeout: 900_000, signal: abort.signal });
     const stat = noLinks(fs, archive)!;
     const hash = createHash('sha256');
@@ -77,4 +76,4 @@ async function main(argv = process.argv.slice(2)) {
     throw new Error('Incomplete distribution retained in staging: ' + staging, { cause: error });
   } finally { process.removeListener('SIGINT', cancel); process.removeListener('SIGTERM', cancel); }
 }
-if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+if (import.meta.main) main().catch(error => { console.error(error); process.exitCode = 1; });

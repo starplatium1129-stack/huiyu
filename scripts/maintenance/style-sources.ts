@@ -1,4 +1,3 @@
-'use strict';
 
 /**
  * scripts/maintenance/style-sources.js
@@ -11,11 +10,10 @@
  * 所有门槛必须从这里取文件，新增样式载体也只改这一处。
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const tailwind: typeof import('../lib/tailwind-style-audit') = require('../lib/tailwind-style-audit');
+import fs from 'fs';
+import path from 'path';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 function rel(abs: string) {
   return path.relative(ROOT, abs).split(path.sep).join('/');
@@ -80,7 +78,7 @@ function sfcStyleBlocks(source: string) {
 /** 设计系统 token 定义所在的文件（应用加载的那一份） */
 const DESIGN_SYSTEM = 'src/assets/css/design/tokens.css';
 
-export = {
+export {
   ROOT,
   rel,
   read,
@@ -91,5 +89,5 @@ export = {
   legacyDocsCssFiles,
   sfcStyleBlocks,
   DESIGN_SYSTEM,
-  ...tailwind,
 };
+export * from '../lib/tailwind-style-audit.ts';

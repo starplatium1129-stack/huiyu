@@ -1,14 +1,13 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 
-const { isDeepStrictEqual: equal }: typeof import('node:util') = require('node:util');
-const { collectGitHistory }: typeof import('./content-impact-git') = require('./content-impact-git');
-const { localReader, canonicalSceneId, object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-const { inspectDomain, summarizeConsistency }: typeof import('../lib/content-impact-consistency') = require('../lib/content-impact-consistency');
-const { keyFor }: typeof import('../lib/content-history-snapshot') = require('../lib/content-history-snapshot');
-const { relations, relationshipIssues, target }: typeof import('../lib/content-history-relations') = require('../lib/content-history-relations');
-const { WORKFLOWS }: typeof import('../workflow') = require('../workflow');
+import { isDeepStrictEqual as equal } from 'node:util';
+import { collectGitHistory } from './content-impact-git.ts';
+import { localReader, canonicalSceneId, object } from '../lib/content-history-reader.ts';
+import { inspectDomain, summarizeConsistency } from '../lib/content-impact-consistency.ts';
+import { keyFor } from '../lib/content-history-snapshot.ts';
+import { relations, relationshipIssues, target } from '../lib/content-history-relations.ts';
+import { WORKFLOWS } from '../workflow.ts';
 type Snapshot = ReturnType<typeof inspectDomain>;
 type Row = Snapshot['rows'][number];
 type Relation = ReturnType<typeof relations>[number];
@@ -61,7 +60,7 @@ function historyImpact(opts: ImpactOptions, captureSnapshots?: (snapshots: Captu
   const recommend = (name: string) => {
     const definition = WORKFLOWS[name];
     if (definition && !result.recommendations.some(entry => entry.name === name)) result.recommendations.push({ name,
-      argv: ['node', 'scripts/workflow.js', name], nature: definition.run.nature, executed: false });
+      argv: ['node', 'scripts/workflow.ts', name], nature: definition.run.nature, executed: false });
   };
   if (!baseReader) {
     add('mustChange', 'git-history', '--base', git.reason);
@@ -258,4 +257,4 @@ function buildPlan(result: HistoryResult, targets: Affected[], globalReasons: st
     acceptance: 'A scoped equality/relationship pass never means all content, assets or rendering passed' };
 }
 
-export = { historyImpact };
+export { historyImpact };

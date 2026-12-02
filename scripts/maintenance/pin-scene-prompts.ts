@@ -1,7 +1,9 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 import { createHash } from 'node:crypto';
-import { writeJsonAtomic } from '../lib/atomic-files';
-import catalogSnapshot = require('../lib/catalog-snapshot');
+import { writeJsonAtomic } from '../lib/atomic-files.ts';
+import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
 /**
  * 定稿场景提示词保护（pinned scene prompts）
  *
@@ -30,13 +32,12 @@ import catalogSnapshot = require('../lib/catalog-snapshot');
  * 取值窗口从 2026-08-22 倒推优化批次开始；更早的定点修已被底模换代（v14→v21）淘汰，
  * 冻结它们会复活过期写法。sc033/sc234 以 PNG 字节基准为准（source: png-reference）。
  */
-'use strict';
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { execFileSync }: typeof import('child_process') = require('child_process');
+import fs from 'fs';
+import path from 'path';
+import { execFileSync } from 'child_process';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const BASELINE_PATH = path.join(ROOT, 'data', 'prompt-pinned-scenes.json');
 const SHARDS_DIR = path.join(ROOT, 'data', 'scenes');
 
@@ -111,7 +112,7 @@ function loadShards() {
   if (records) return records.filter(record => record.kind === 'scene')
     .map(record => ({ file: record.id, arr: [record.data] }));
   const manifest = JSON.parse(fs.readFileSync(path.join(SHARDS_DIR, 'manifest.json'), 'utf8'));
-  const { expandShardFiles }: typeof import('../lib/scene-store') = require('../lib/scene-store');
+  const { expandShardFiles }: typeof import('../lib/scene-store.ts') = require('../lib/scene-store.ts');
   const shards: any[] = [];
   for (const entry of manifest.files) {
     // 批次感知：存在 base.1.json 时按批次展开，否则读单文件
@@ -213,7 +214,7 @@ if (!['--report', '--apply', '--capture', '--check'].includes(mode) || !['auto',
     || process.argv.slice(3).some(arg => !/^--source=(auto|baseline|history)$|^--id=.+$|^--candidate=.+$/.test(arg))
     || ((captureId || candidateFile) && mode !== '--capture') || (candidateFile && !captureId)
     || ['--source=', '--id=', '--candidate='].some(prefix => process.argv.filter(arg => arg.startsWith(prefix)).length > 1)) {
-  console.error(`usage: node ${path.basename(__filename)} [--report|--apply|--capture|--check] [--source=auto|baseline|history] [--capture: --id=<scene> --candidate=<record JSON>]`);
+  console.error(`usage: node ${path.basename(import.meta.filename)} [--report|--apply|--capture|--check] [--source=auto|baseline|history] [--capture: --id=<scene> --candidate=<record JSON>]`);
   process.exitCode = 2;
 } else if (mode === '--capture' && captureId) {
   captureSelectedScene(captureId, candidateFile);

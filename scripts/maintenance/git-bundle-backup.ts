@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
-import { PathLike } from 'node:fs';
-import workspaceLock = require('../lib/workspace-lock');
+import type { PathLike } from 'node:fs';
+import * as workspaceLock from '../lib/workspace-lock.ts';
 
 /**
  * git bundle 异地快照（2026-08-29 产品运营审计 P0-2；2026-08-31 改增量链）。
@@ -31,11 +30,11 @@ import workspaceLock = require('../lib/workspace-lock');
  * 增量 bundle 依赖其基点之前的链条，请按时间戳顺序逐个 fetch。
  */
 
-const { execFileSync }: typeof import('child_process') = require('child_process');
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
+import { execFileSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const BACKUP_DIR = path.join(ROOT, 'runtime', 'git-backups');
 const STATE_FILE = path.join(BACKUP_DIR, '.chain-state.json');
 

@@ -1,5 +1,7 @@
-import { writeTextAtomic } from './atomic-files';
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { writeTextAtomic } from './atomic-files.ts';
+import { object } from './content-history-reader.ts';
 
 type PopularOutfit = Record<string, unknown> & { id: string; name: string; prose?: string; tokens?: string[];
   default?: boolean; isDefault?: boolean; isNsfw?: boolean };
@@ -38,9 +40,9 @@ function readCharacters(value: unknown): PopularCharacter[] {
  * 合并顺序 = manifest.files 顺序（首次出现顺序），因此聚合产物按系列分组；
  * 新增角色 = 往对应系列文件追加；新增系列 = 新建文件 + manifest 追加条目（split 会自动补）。
  */
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { resolveContentRoot }: typeof import('./content-contract-root') = require('./content-contract-root');
+import fs from 'fs';
+import path from 'path';
+import { resolveContentRoot } from './content-contract-root.ts';
 
 const root = resolveContentRoot();
 const dataDir = path.join(root, 'data');
@@ -82,7 +84,7 @@ function readManifest() {
 }
 
 function loadPopularShards() {
-  const catalog = require('./catalog-snapshot') as typeof import('./catalog-snapshot');
+  const catalog = require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts');
   const records = catalog.read(root);
   if (records) {
     const characters = readCharacters(catalog.views(records).popular);
@@ -120,7 +122,7 @@ function aggregateIsCurrent() {
 /** 聚合 -> 分片（覆盖写入）：按 franchise 分组保持组内顺序，
  *  manifest 按首次出现顺序维护；聚合中已消失的系列文件会被清理。 */
 function writePopularShards() {
-  (require('./catalog-snapshot') as typeof import('./catalog-snapshot')).assertLegacyWrite(root);
+  (require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts')).assertLegacyWrite(root);
   const aggregate = readJson(aggregatePath);
   if (!object(aggregate) || !Array.isArray(aggregate.characters)) throw new Error('Popular aggregate must contain characters');
   const characters = readCharacters(aggregate.characters);
@@ -171,16 +173,4 @@ function writePopularShards() {
   return characters.length;
 }
 
-export = {
-  aggregatePath,
-  manifestPath,
-  shardsDir,
-  aggregateIsCurrent,
-  franchiseSlug,
-  jsonText,
-  loadPopularShards,
-  readCharacters,
-  readJson,
-  writePopularAggregate,
-  writePopularShards
-};
+export { aggregatePath, manifestPath, shardsDir, aggregateIsCurrent, franchiseSlug, jsonText, loadPopularShards, readCharacters, readJson, writePopularAggregate, writePopularShards };

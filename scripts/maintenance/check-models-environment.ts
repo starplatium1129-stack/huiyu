@@ -2,10 +2,10 @@ import os from 'node:os'
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { COMFY_KNOWN_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest'
-import { matchesModel } from '../lib/model-download'
-import { errorMessage } from '../lib/runtime-errors'
-import pixaiManifest from '../../tools/interrogate/pixai-manifest.json'
+import { COMFY_KNOWN_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest.ts'
+import { matchesModel } from '../lib/model-download.ts'
+import { errorMessage } from '../lib/runtime-errors.ts'
+import pixaiManifest from '../../tools/interrogate/pixai-manifest.json' with { type: 'json' }
 
 interface FileCheck {
   path: string
@@ -159,9 +159,9 @@ async function main(): Promise<void> {
     return
   }
   if (args.some(arg => !['--json', '--verify-hashes'].includes(arg))) throw Error('Unknown models:check argument; use --help')
-  const report = await checkModels(process.env.AICS_APP_ROOT || path.resolve(__dirname, '../..'), process.env, args.includes('--verify-hashes'))
+  const report = await checkModels(process.env.AICS_APP_ROOT || path.resolve(import.meta.dirname, '../..'), process.env, args.includes('--verify-hashes'))
   console.log(JSON.stringify(report, null, 2))
   if (!args.includes('--json')) console.log('\n文件状态只表示当前字节；请按 docs/guides/setup-and-models.md 完成断网真实功能验收。')
 }
 
-if (require.main === module) void main().catch(error => { console.error(errorMessage(error)); process.exitCode = 1 })
+if (import.meta.main) void main().catch(error => { console.error(errorMessage(error)); process.exitCode = 1 })

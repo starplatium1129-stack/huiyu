@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-import { errorCode, errorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorCode, errorMessage } from '../lib/runtime-errors.ts';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createResourceInstaller }: typeof import('../lib/resource-install') = require('../lib/resource-install');
-const { createResourceDownloader }: typeof import('../lib/resource-download') = require('../lib/resource-download');
-const { readJson, fail, object }: typeof import('../lib/resource-install-fs') = require('../lib/resource-install-fs');
+import fs from 'node:fs';
+import path from 'node:path';
+import { createResourceInstaller } from '../lib/resource-install.ts';
+import { createResourceDownloader } from '../lib/resource-download.ts';
+import { readJson, fail, object } from '../lib/resource-install-fs.ts';
 
 const HELP = `Resource lifecycle (local CLI; no server/URL endpoint)
   node scripts/maintenance/manage-resource-install.js <import|download|recover|rollback|status>
@@ -74,7 +73,7 @@ async function main(argv: string[] = process.argv.slice(2)) {
     process.removeListener('SIGTERM', cancel);
   }
 }
-if (require.main === module) main().catch((error: unknown) => {
+if (import.meta.main) main().catch((error: unknown) => {
   const code = errorCode(error) || 'FAILED';
   const fields = object(error) ? error : {};
   process.stderr.write(JSON.stringify({ ok: false, code, message: errorMessage(error),

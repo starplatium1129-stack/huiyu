@@ -1,7 +1,6 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
-const { loadDomain }: typeof import('./content-history-snapshot') = require('./content-history-snapshot');
-const { compareReferenceProjection }: typeof import('../maintenance/content-impact-references') = require('../maintenance/content-impact-references');
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import { loadDomain } from './content-history-snapshot.ts';
+import { compareReferenceProjection } from '../maintenance/content-impact-references.ts';
 
 // Only import pure inspection functions. In particular do not import builders,
 // stores with a process-global root, or the production-data contract test suite.
@@ -27,4 +26,4 @@ function summarizeConsistency(snapshot: ReturnType<typeof loadDomain>) {
   untracked: ['compressed products', 'DATA_VERSION', 'schema/semantic validation', 'asset existence and review authenticity'] };
 }
 
-export = { inspectDomain, summarizeConsistency };
+export { inspectDomain, summarizeConsistency };

@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { inspectModelFiles, mapModelReferences, modelFile, modelFormat, type ModelManifest } from '../lib/live2d/live2d-manifest'
-import { localLive2dRoot } from '../lib/live2d/live2d-local'
+import { inspectModelFiles, mapModelReferences, modelFile, modelFormat, type ModelManifest } from '../lib/live2d/live2d-manifest.ts'
+import { localLive2dRoot } from '../lib/live2d/live2d-local.ts'
 
 interface Candidate {
   id: string; name: string; shortName?: string; directory: string; entry?: string; blocked?: string
@@ -178,9 +178,9 @@ function importCandidates(root: string, apply = false, only?: string[], refresh 
   })
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   const args = process.argv.slice(2)
   const rootAt = args.indexOf('--root')
   const idsAt = args.indexOf('--ids')
-  console.log(JSON.stringify(importCandidates(rootAt >= 0 ? path.resolve(args[rootAt + 1]) : path.resolve(__dirname, '../..'), args.includes('--apply'), idsAt >= 0 ? args[idsAt + 1].split(',') : undefined, args.includes('--refresh')), null, 2))
+  console.log(JSON.stringify(importCandidates(rootAt >= 0 ? path.resolve(args[rootAt + 1]) : path.resolve(import.meta.dirname, '../..'), args.includes('--apply'), idsAt >= 0 ? args[idsAt + 1].split(',') : undefined, args.includes('--refresh')), null, 2))
 }

@@ -1,4 +1,3 @@
-'use strict';
 
 // audit:impact 的人类可读渲染层：只把 report() 已产出的对象排版为文字。
 // 不重新查文件、不执行推荐命令、不产生新判定、不修改推荐范围；完整结构
@@ -242,4 +241,4 @@ function formatImpactReport(result: unknown) {
   return blocks.map((block) => block.join('\n')).join('\n\n');
 }
 
-export = { formatImpactReport };
+export { formatImpactReport };

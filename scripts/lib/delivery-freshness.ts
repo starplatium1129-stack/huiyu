@@ -1,11 +1,10 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { GateBinding, GateInspection, IdentityGroup, Machine, Snapshot, TrackingInspection } from './delivery-types';
-'use strict';
-const { object, canonical, relative, fileEntry }: typeof import('./delivery-paths') = require('./delivery-paths');
-const { compareSnapshot }: typeof import('./delivery-identity') = require('./delivery-identity');
-const { readGateBinding }: typeof import('./delivery-records') = require('./delivery-records');
-const { get, state, gatePath, MAIN_FIELDS }: typeof import('./delivery-state') = require('./delivery-state');
-const { isReboundGate }: typeof import('./delivery-finalize') = require('./delivery-finalize');
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { GateBinding, GateInspection, IdentityGroup, Machine, Snapshot, TrackingInspection } from './delivery-types.ts';
+import { object, canonical, relative, fileEntry } from './delivery-paths.ts';
+import { compareSnapshot } from './delivery-identity.ts';
+import { readGateBinding } from './delivery-records.ts';
+import { get, state, gatePath, MAIN_FIELDS } from './delivery-state.ts';
+import { isReboundGate } from './delivery-finalize.ts';
 
 function inspectTracking(root: string, document: unknown): TrackingInspection {
   const record = get(document, 'tracking');
@@ -67,4 +66,4 @@ function bindGate(root: string, value: unknown, dependsOn: IdentityGroup[], iden
   if (state(value) === 'passed' && !reports.length) throw Error('通过结果必须提供 root 内实际 log/transcript/report 文件');
   return { dependsOn, identities: Object.fromEntries(dependsOn.map(k => [k, identities[k].sha256])), machine, reports };
 }
-export = { inspectTracking, inspectGate, bindGate };
+export { inspectTracking, inspectGate, bindGate };

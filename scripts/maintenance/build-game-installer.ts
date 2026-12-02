@@ -1,13 +1,13 @@
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 // Pinned Tauri payload/data removal, with product UI, owned shortcuts and stop guards.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const crypto: typeof import('node:crypto') = require('node:crypto');
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-type Sharp = (input?: any, options?: any) => any;
-const sharp: Sharp = require('sharp');
-const ROOT = path.resolve(__dirname, '../..');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import sharp from 'sharp';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const INSTALLER = path.join(ROOT, 'desktop-tauri/src-tauri/installer');
 const TEMPLATE_HASH = 'd00089d3b1a2c4a30d7b6e098079100cb8f25e980f84d4515aca4597b95e967d';
 
@@ -130,7 +130,7 @@ async function buildGameInstaller({ preview = false, capture = false, page = 'we
   const generated = path.join(INSTALLER, 'generated');
   fs.mkdirSync(generated, { recursive: true });
   // Embedded in the uninstaller itself, not in the directory it will delete.
-  if (vendor) (require('./build-modern-installer') as typeof import('./build-modern-installer')).buildModernInstaller({ uninstall: true });
+  if (vendor) (require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts')).buildModernInstaller({ uninstall: true });
   const framework = path.join(process.env.WINDIR || 'C:/Windows', 'Microsoft.NET/Framework64/v4.0.30319');
   const cleanupExe = path.join(generated, 'HuiyuResourceCleanup.exe');
   const cleanupReceipt = path.join(generated, 'resource-cleanup-build.json');
@@ -174,7 +174,7 @@ async function buildGameInstaller({ preview = false, capture = false, page = 'we
     if (result.error || result.status !== 0) throw new Error(`NSIS preview compile failed: ${result.error?.message || result.status}`);
     console.log(`Preview: ${path.join(generated, `atelier-preview-${page}.exe`)}`);
     if (capture) {
-      const windows: typeof import('../lib/installer-window-capture') = require('../lib/installer-window-capture');
+      const windows: typeof import('../lib/installer-window-capture.ts') = require('../lib/installer-window-capture.ts');
       const exe = path.join(generated, `atelier-preview-${page}.exe`).replace(/'/g, "''");
       const pid = Number(windows.powershell(`(Start-Process -FilePath '${exe}' -WindowStyle Hidden -PassThru).Id`));
       try {
@@ -191,9 +191,9 @@ async function buildGameInstaller({ preview = false, capture = false, page = 'we
   console.log('[installer] game pages and bitmap ready (Tauri 2.12.5 pinned)');
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   const args = process.argv.slice(2);
   if (args.includes('--help')) console.log('Build native installer UI. Options: --resources-only | --preview [--capture] [--theme=system|dark|light] [--page=welcome|directory|install|finish|maintenance|uninstall|uninstall-progress|uninstall-finish]');
   else buildGameInstaller({ resourcesOnly: args.includes('--resources-only'), preview: args.includes('--preview'), capture: args.includes('--capture'), page: args.find((arg: any) => arg.startsWith('--page='))?.slice(7) || 'welcome', theme: args.find((arg: any) => arg.startsWith('--theme='))?.slice(8) || 'system' }).catch((error: any) => { console.error(error.message); process.exitCode = 1; });
 }
-export = { buildGameInstaller };
+export { buildGameInstaller };

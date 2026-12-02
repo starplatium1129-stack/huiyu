@@ -1,10 +1,10 @@
-import fs = require('node:fs');
-import path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import identity = require('./delivery-identity');
-import safe = require('./delivery-paths');
-import type { FileIdentity as SnapshotFile } from './delivery-types';
-import { desktopBuildProfile, desktopHostExecutable } from './desktop-build-profile';
+import * as identity from './delivery-identity.ts';
+import * as safe from './delivery-paths.ts';
+import type { FileIdentity as SnapshotFile } from './delivery-types.ts';
+import { desktopBuildProfile, desktopHostExecutable } from './desktop-build-profile.ts';
 
 type FileIdentity = Pick<SnapshotFile, 'path' | 'bytes' | 'sha256'>;
 type DeploymentManifest = { schemaVersion: 1; kind: 'desktop-installer-deployment'; sourceSha256: string; installer: FileIdentity; files: FileIdentity[] };
@@ -177,7 +177,7 @@ async function main() {
   else if (action === 'inspect' && args.length === 1) console.log(JSON.stringify(await inspectInstalled(installer, args[0])));
   else throw Error('仅支持固定安装包 prepare / freeze / verify / inspect');
 }
-if (require.main === module) void main().catch(error => {
+if (import.meta.main) void main().catch(error => {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
 });

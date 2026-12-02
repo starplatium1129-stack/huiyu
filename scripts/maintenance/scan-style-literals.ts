@@ -1,9 +1,8 @@
-'use strict';
 // 一次性巡检:统计页内 <style> 块里尚未收敛到 token 的字面量。
 // 用法: node scripts/maintenance/scan-style-literals.js [file...]
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const sources: typeof import('./style-sources') = require('./style-sources');
+import fs from 'fs';
+import path from 'path';
+import * as sources from './style-sources.ts';
 const root = sources.ROOT;
 
 const args = process.argv.slice(2).filter((a: any) => !a.startsWith('--'));

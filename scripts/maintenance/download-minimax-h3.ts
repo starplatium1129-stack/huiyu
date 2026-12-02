@@ -1,7 +1,7 @@
 import path from 'node:path'
-import { H3_DWD_FILE, H3_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest'
-import { downloadPlan, runModelDownloads } from '../lib/model-download'
-import { errorMessage } from '../lib/runtime-errors'
+import { H3_DWD_FILE, H3_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest.ts'
+import { downloadPlan, runModelDownloads } from '../lib/model-download.ts'
+import { errorMessage } from '../lib/runtime-errors.ts'
 
 function h3Url(entry: ModelFile, source: 'official' | 'mirror' | 'modelscope'): string {
   if (source === 'mirror') return officialUrl(entry).replace('https://huggingface.co/', 'https://hf-mirror.com/')
@@ -36,6 +36,6 @@ async function main(): Promise<void> {
   console.log(`H3 已按发布清单验证 ${files.length} 个文件。`)
 }
 
-if (require.main === module) void main().catch(error => {
+if (import.meta.main) void main().catch(error => {
   console.error(errorMessage(error)); if (process.exitCode !== 130) process.exitCode = 1
 })

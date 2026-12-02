@@ -1,11 +1,10 @@
-'use strict';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const os: typeof import('node:os') = require('node:os');
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-const identity: typeof import('./delivery-identity') = require('./delivery-identity');
-const ROOT = path.resolve(__dirname, '../..');
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import * as identity from './delivery-identity.ts';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const SDK_PARTS = ['Core/include/Live2DCubismCore.h', 'Core/lib/windows/x86_64/143/Live2DCubismCore_MD.lib', 'Framework/src/CubismFramework.cpp'];
 
 type EnvironmentOptions = {
@@ -117,4 +116,4 @@ function assertDesktopBuildEnvironment(root = ROOT) {
   return report;
 }
 
-export = { resolveSdkRoot, sdkInputSnapshot, desktopBuildEnvironment, inspectDesktopBuildEnvironment, assertDesktopBuildEnvironment };
+export { resolveSdkRoot, sdkInputSnapshot, desktopBuildEnvironment, inspectDesktopBuildEnvironment, assertDesktopBuildEnvironment };

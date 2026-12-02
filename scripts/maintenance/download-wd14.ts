@@ -1,7 +1,7 @@
 import path from 'node:path'
-import { WD14_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest'
-import { downloadPlan, runModelDownloads } from '../lib/model-download'
-import { errorMessage } from '../lib/runtime-errors'
+import { WD14_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest.ts'
+import { downloadPlan, runModelDownloads } from '../lib/model-download.ts'
+import { errorMessage } from '../lib/runtime-errors.ts'
 
 function wd14Url(entry: ModelFile, source: 'official' | 'mirror' | 'modelscope'): string {
   if (source === 'mirror') return officialUrl(entry).replace('https://huggingface.co/', 'https://hf-mirror.com/')
@@ -25,7 +25,7 @@ async function main(): Promise<void> {
   if (sources.length > 1) throw Error('Choose one model source')
   const source = args.includes('--mirror') ? 'mirror' : args.includes('--modelscope') ? 'modelscope' : 'official'
   const index = args.indexOf('--target-dir')
-  const root = path.resolve(index >= 0 ? args[index + 1]! : process.env.AICS_WD14_MODEL_DIR || path.join(__dirname, '../../runtime/models/interrogate'))
+  const root = path.resolve(index >= 0 ? args[index + 1]! : process.env.AICS_WD14_MODEL_DIR || path.join(import.meta.dirname, '../../runtime/models/interrogate'))
   const url = (entry: ModelFile) => wd14Url(entry, source)
   if (args.includes('--plan')) { console.log(JSON.stringify(downloadPlan(root, WD14_FILES, url), null, 2)); return }
   console.log(`WD14 source: ${source}; target: ${root}`)
@@ -33,6 +33,6 @@ async function main(): Promise<void> {
   console.log('WD14 文件已通过字节校验。检查 /api/interrogate/status 和一张真实反推；原生 DLL 与设备状态需另验。')
 }
 
-if (require.main === module) void main().catch(error => {
+if (import.meta.main) void main().catch(error => {
   console.error(errorMessage(error)); if (process.exitCode !== 130) process.exitCode = 1
 })

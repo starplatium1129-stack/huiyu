@@ -1,7 +1,7 @@
-import fs = require('node:fs');
-import path = require('node:path');
-import safe = require('./delivery-paths');
-import type { FileIdentity, Snapshot } from './delivery-types';
+import fs from 'node:fs';
+import path from 'node:path';
+import * as safe from './delivery-paths.ts';
+import type { FileIdentity, Snapshot } from './delivery-types.ts';
 
 type BytesIdentity = Pick<FileIdentity, 'bytes' | 'sha256'>;
 type PlannedFile = { input: string; identity: BytesIdentity; changed: boolean };
@@ -39,7 +39,12 @@ export class LocalResourceStage {
   private readonly candidates: string;
   private readonly backup: string;
 
-  constructor(private readonly root: string, private readonly stage: string, scratch: string, source?: Snapshot) {
+  private readonly root: string;
+  private readonly stage: string;
+
+  constructor(root: string, stage: string, scratch: string, source?: Snapshot) {
+    this.root = root;
+    this.stage = stage;
     for (const entry of source?.entries ?? []) if (entry.status === 'file') this.inputs.set(entry.path, entry);
     this.priorScan = safe.pathScan(stage);
     this.sourceScan = safe.pathScan(root);

@@ -1,14 +1,13 @@
-'use strict';
 
 // Publication creates an immutable sibling version. The active directory and
 // project indexes are never overwritten; configuration activation is explicit.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { randomUUID }: typeof import('node:crypto') = require('node:crypto');
-const { CODE_ROOT, hash, noLinks }: typeof import('./generation-candidates') = require('./generation-candidates');
-const { lockFile, writeJson, flushDir }: typeof import('./resource-install-fs') = require('./resource-install-fs');
-const R: typeof import('./reference-candidate-review') = require('./reference-candidate-review');
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { CODE_ROOT, hash, noLinks } from './generation-candidates.ts';
+import { lockFile, writeJson, flushDir } from './resource-install-fs.ts';
+import * as R from './reference-candidate-review.ts';
+import { object } from './content-history-reader.ts';
 const MARKER = 'reference-release.json';
 const VIEW = 'character-reference-view.json';
 type ImageFile = { path: string; bytes: number; sha256: string };
@@ -226,4 +225,4 @@ async function publishReferenceCandidates(options: PublicationOptions) {
   } finally { unlock(); }
 }
 
-export = { publishReferenceCandidates };
+export { publishReferenceCandidates };

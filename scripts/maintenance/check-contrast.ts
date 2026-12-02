@@ -1,4 +1,5 @@
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 // 对比度核算 —— 验证设计 token 是否满足 DESIGN.md §Colors 的 WCAG AA。
 // 核算深色基线与应用真实加载的浅色覆盖；解析失败必须报错。
@@ -7,8 +8,8 @@
 // 只核算"会被当文字色使用"的 token(功能色 + mood + 角色品牌色)。
 // AA 正文阈值 4.5:1;大号文字/图形 3:1。这里一律按 4.5 严格核算。
 
-const sources: typeof import('./style-sources') = require('./style-sources');
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
+import * as sources from './style-sources.ts';
+import { object } from '../lib/content-history-reader.ts';
 type Tokens = Partial<Record<string, string>>;
 type RGB = readonly [number, number, number];
 type Theme = [string, Tokens];
@@ -330,7 +331,7 @@ function run() {
   return failures + nonTextFailures + sfcFailures;
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   const failures = run();
   if (process.argv.includes('--check') && failures) process.exitCode = 1;
 }

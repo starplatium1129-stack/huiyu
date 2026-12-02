@@ -1,12 +1,11 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { CaptureOptions, FileIdentity, HandoffInspection, Machine, MainRequirement, Repository, TrackedDocument, TrackingInspection } from './delivery-types';
-'use strict';
-const { object, canonical, evidencePath, fileEntry, readJson }: typeof import('./delivery-paths') = require('./delivery-paths');
-const { snapshot, repository, HASH }: typeof import('./delivery-identity') = require('./delivery-identity');
-const { get, set, state, gatePath, identityGroup, MAIN_FIELDS }: typeof import('./delivery-state') = require('./delivery-state');
-const { trackedDocument }: typeof import('./delivery-records') = require('./delivery-records');
-const { inspectTracking, inspectGate, bindGate }: typeof import('./delivery-freshness') = require('./delivery-freshness');
-const { createFinalization, inspectFinalization }: typeof import('./delivery-finalize') = require('./delivery-finalize');
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { CaptureOptions, FileIdentity, HandoffInspection, Machine, MainRequirement, Repository, TrackedDocument, TrackingInspection } from './delivery-types.ts';
+import { object, canonical, evidencePath, fileEntry, readJson } from './delivery-paths.ts';
+import { snapshot, repository, HASH } from './delivery-identity.ts';
+import { get, set, state, gatePath, identityGroup, MAIN_FIELDS } from './delivery-state.ts';
+import { trackedDocument } from './delivery-records.ts';
+import { inspectTracking, inspectGate, bindGate } from './delivery-freshness.ts';
+import { createFinalization, inspectFinalization } from './delivery-finalize.ts';
 
 const environment = (machine: Machine) => ({ machine, platform: process.platform, node: process.version, arch: process.arch });
 const mainRequirements: MainRequirement[] = [
@@ -145,4 +144,4 @@ function inspectHandoff(root: string, document: unknown, freshness: TrackingInsp
   result.status = result.errors.length ? 'failed' : result.pending.length ? 'pending' : 'passed';
   return result;
 }
-export = { capture, inspectHandoff };
+export { capture, inspectHandoff };

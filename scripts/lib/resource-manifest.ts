@@ -1,7 +1,7 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { ManifestEntry, ManifestIssue } from './resource-manifest-types';
-import { SCAN_ROOT, EXCLUDED_PATHS, UsageError, checkManifestPath, isExcluded, isInsideRoot, resolveRealpathBoundary, resolveRoot, type ManifestOptions } from './resource-manifest/paths';
-import { SCHEMA_VERSION, DIFF_SCOPE, comparePath, parseManifestStructure, compareManifests } from './resource-manifest/schema';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { ManifestEntry, ManifestIssue } from './resource-manifest-types.ts';
+import { SCAN_ROOT, EXCLUDED_PATHS, UsageError, checkManifestPath, isExcluded, isInsideRoot, resolveRealpathBoundary, resolveRoot, type ManifestOptions } from './resource-manifest/paths.ts';
+import { SCHEMA_VERSION, DIFF_SCOPE, comparePath, parseManifestStructure, compareManifests } from './resource-manifest/schema.ts';
 
 /**
  * scripts/lib/resource-manifest.js — 本地资源清单生成与校验（只读纯函数，schemaVersion 1）
@@ -32,9 +32,9 @@ import { SCHEMA_VERSION, DIFF_SCOPE, comparePath, parseManifestStructure, compar
  * 哈希相等只证明字节一致；文件存在不代表内容已交付、图片质量或审核通过。
  */
 
-const nodeFs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
+import nodeFs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 type ScanItem = { kind: string; path: string; message?: string };
 
@@ -298,4 +298,4 @@ function compareManifestFiles({ root, manifestPath, compareManifestPath, io = no
   return { ...base, ...compareManifests({ oldManifest, newManifest }) };
 }
 
-export = { SCHEMA_VERSION, UsageError, generateManifest, verifyManifest, verifyManifestEntries, compareManifests, compareManifestFiles, checkManifestPath, resolveRealpathBoundary, resolveRoot };
+export { SCHEMA_VERSION, UsageError, generateManifest, verifyManifest, verifyManifestEntries, compareManifests, compareManifestFiles, checkManifestPath, resolveRealpathBoundary, resolveRoot };

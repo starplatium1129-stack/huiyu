@@ -1,10 +1,9 @@
-'use strict';
 import type { Manifest } from 'vite';
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { readPageMappings, pageBundleReport }: typeof import('../lib/page-bundle-report') = require('../lib/page-bundle-report');
+import fs from 'fs';
+import path from 'path';
+import { createHash } from 'node:crypto';
+import { readPageMappings, pageBundleReport } from '../lib/page-bundle-report.ts';
 
 const DEFAULT_BUDGETS = Object.freeze({
   // PromptBuilder carries the three server-backed engines and their history
@@ -152,7 +151,7 @@ function largestBy<T>(entries: readonly T[], bytes: (entry: T) => number): T {
   return entries.reduce((largest, entry) => bytes(entry) > bytes(largest) ? entry : largest);
 }
 
-function run(distDir = path.resolve(__dirname, '../../dist'), options: { json?: boolean } = {}) {
+function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options: { json?: boolean } = {}) {
   const manifestPath = path.join(distDir, '.vite', 'manifest.json');
   if (!fs.existsSync(manifestPath)) {
     throw new Error(`Vite manifest missing: ${manifestPath}`);
@@ -164,7 +163,7 @@ function run(distDir = path.resolve(__dirname, '../../dist'), options: { json?: 
     pageMeasurement?: { mode: string; unit: string; scope: string; manifestSha256: string; routerSha256: string };
     entryClosureJavaScript?: number;
   } = evaluateManifest(manifest, sizeOf);
-  const routerSource = fs.readFileSync(path.resolve(__dirname, '../../src/router/index.ts'), 'utf8');
+  const routerSource = fs.readFileSync(path.resolve(import.meta.dirname, '../../src/router/index.ts'), 'utf8');
   result.pages = pageBundleReport(manifest, readPageMappings(routerSource), sizeOf);
   result.pageMeasurement = {
     mode: 'report-only', unit: 'uncompressed JavaScript bytes',
@@ -240,7 +239,7 @@ function run(distDir = path.resolve(__dirname, '../../dist'), options: { json?: 
   return result;
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   try {
     const args = process.argv.slice(2);
     const dist = args.find(argument => !argument.startsWith('--'));

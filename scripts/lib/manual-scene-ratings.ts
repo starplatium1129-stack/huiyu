@@ -1,4 +1,3 @@
-'use strict';
 
 /**
  * 2026-09-09: User requested explicit adult source content be classified R18.
@@ -19,7 +18,7 @@
  *   - scripts/maintenance/validate-scenes.js —— 校验非 mature 场景时信任人工评级，
  *     不做 tag 反推交叉检查。
  */
-export = {
+export default {
   sc063: 'R15',
   sc087: 'R15',
   sc139: 'R18',

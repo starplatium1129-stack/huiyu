@@ -1,13 +1,12 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-
-'use strict'
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
 
-const fs: typeof import('node:fs') = require('node:fs')
 
-const path: typeof import('node:path') = require('node:path')
+import fs from 'node:fs';
 
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process')
+import path from 'node:path';
+
+import { spawnSync } from 'node:child_process';
 
 
 function powershell(script: any, options: any = {}) {
@@ -164,4 +163,4 @@ function terminateOwnedPids(pids: any) {
   const list = unique.join(',')
   powershell(`$ids = @(${list}); foreach ($id in $ids) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }`)
 }
-export = {powershell, windowsForProcess, captureWindow, terminateOwnedPids};
+export { powershell, windowsForProcess, captureWindow, terminateOwnedPids };

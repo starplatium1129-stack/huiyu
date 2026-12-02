@@ -1,13 +1,13 @@
-import fs = require('node:fs');
-import os = require('node:os');
-import path = require('node:path');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import identity = require('./delivery-identity');
-import safe = require('./delivery-paths');
-import dataVersion = require('./data-version');
-import { desktopHostExecutable } from './desktop-build-profile';
-import { COMPRESSIBLE } from './precompressed-artifacts';
-import type { Selection, Snapshot } from './delivery-types';
+import * as identity from './delivery-identity.ts';
+import * as safe from './delivery-paths.ts';
+import * as dataVersion from './data-version.ts';
+import { desktopHostExecutable } from './desktop-build-profile.ts';
+import { COMPRESSIBLE } from './precompressed-artifacts.ts';
+import type { Selection, Snapshot } from './delivery-types.ts';
 
 const hostExe = desktopHostExecutable('desktop-local');
 const uiTrees = ['dist', 'desktop-tauri/web'];

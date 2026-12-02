@@ -1,10 +1,9 @@
-'use strict';
 
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const sharp: typeof import('sharp') = require('sharp');
-const { noLinks, child, within, readBytes, digest, writeAtomic }: typeof import('./resource-install-fs') = require('./resource-install-fs');
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { noLinks, child, within, readBytes, digest, writeAtomic } from './resource-install-fs.ts';
 
 const isPortrait = (relative: string) => /^characters\/popular-[a-z0-9_-]+\.(png|jpe?g|webp)$/i.test(relative);
 /** Brand masters produce the shipped SVG/ICO/tray assets; they are not runtime URLs.
@@ -156,4 +155,4 @@ async function applyResourceProfile({ root, gatewayRoot, profile = 'full', local
   else writeAtomic(fs, path.join(gatewayRoot, 'resource-layers.json'), bytes);
   return report;
 }
-export = { applyResourceProfile, includeAsset, profileTransformsAsset };
+export { applyResourceProfile, includeAsset, profileTransformsAsset };

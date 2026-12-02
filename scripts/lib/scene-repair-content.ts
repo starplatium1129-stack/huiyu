@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -8,10 +10,9 @@ import { parsePopularCharacter, parseSceneBlueprint, defaultOutfit } from '../..
 import { parsePromptScenes, parsePromptLoras } from '../../src/utils/promptCatalog.ts';
 import { parsePresetCatalog } from '../../src/utils/modelProfileDefaults.ts';
 import { resolveModelProfile, parseScenePromptLoras } from '../../src/utils/promptPolicy.ts';
-import models = require('./generation/anima-model-catalog');
+import * as models from './generation/anima-model-catalog.ts';
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
-  endfieldAnimaBinding: (id: string, family: string, model: string) =>
-    { character: string; loraId: string; loraStrength: number } | null;
+  endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { loraId: string; loraStrength: number } | null;
 };
 
 export type Data = Record<string, unknown>;
@@ -37,13 +38,19 @@ export class RepairCatalog {
   private executable?: string;
   private authoringCache = new Map<string, Promise<Data>>();
   invalidate() { this.authoringCache.clear(); }
-  constructor(readonly root: string, readonly runtime: string, readonly signal: AbortSignal) {
+  readonly root: string;
+  readonly runtime: string;
+  readonly signal: AbortSignal;
+  constructor(root: string, runtime: string, signal: AbortSignal) {
+    this.root = root;
+    this.runtime = runtime;
+    this.signal = signal;
     if (!fs.existsSync(path.join(runtime, 'content/catalog.sqlite'))) throw new Error('权威内容库不存在，停止；不会从快照新建');
   }
   async call(action: string, args: string[] = []): Promise<Data> {
     this.signal.throwIfAborted();
     this.initialized ??= (async () => {
-      await runFile(process.execPath, [path.join(this.root, 'scripts/maintenance/run-rust-runtime.js'),
+      await runFile(process.execPath, [path.join(this.root, 'scripts/maintenance/run-rust-runtime.ts'),
         'catalog', 'stats', '--root', this.root, '--runtime-root', this.runtime],
       { cwd: this.root, windowsHide: true, encoding: 'utf8', signal: this.signal, timeout: 180000, maxBuffer: 4 * 1024 * 1024 });
       const binary = path.join(this.root, 'runtime-rs/target/debug', process.platform === 'win32' ? 'huiyu-runtime.exe' : 'huiyu-runtime');

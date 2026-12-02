@@ -1,4 +1,3 @@
-'use strict';
 /**
  * lint-animations.js —— 动效合成器铁律门禁（2026-08-27 审计立项）
  *
@@ -19,9 +18,9 @@
  * SPA 高频 UI，与 style-sources 取样口径的差异在此显式声明而非隐式遗漏）。
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const sources: typeof import('./style-sources') = require('./style-sources');
+import fs from 'fs';
+import path from 'path';
+import * as sources from './style-sources.ts';
 const root = sources.ROOT;
 type Finding = { kind: string; snippet: string; exempt: boolean; warnOnly?: boolean; repaintProp?: string };
 type FileFinding = Finding & { file: string };
@@ -243,4 +242,4 @@ function main() {
   console.log('动效合成器铁律门禁通过。');
 }
 
-if (require.main === module) main();
+if (import.meta.main) main();

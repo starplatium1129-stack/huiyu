@@ -1,5 +1,5 @@
-import fs = require('node:fs');
-import crypto = require('node:crypto');
+import fs from 'node:fs';
+import crypto from 'node:crypto';
 import type { WithImplicitCoercion } from 'node:buffer';
 import type { PathOrFileDescriptor } from 'node:fs';
 

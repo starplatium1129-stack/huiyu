@@ -1,6 +1,5 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { ManifestEntry, ManifestIssue, ResourceManifest, DeltaMetadata, DeltaTotals, ManifestIdentity } from './resource-manifest-types';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { ManifestEntry, ManifestIssue, ResourceManifest, DeltaMetadata, DeltaTotals, ManifestIdentity } from './resource-manifest-types.ts';
 
 /**
  * scripts/lib/resource-pack-verify.js — 增量候选包与基线的只读兼容核验（G15）
@@ -36,10 +35,10 @@ import type { ManifestEntry, ManifestIssue, ResourceManifest, DeltaMetadata, Del
  * manifestContentIdentity。io 可注入（测试用记录型 fs 证明访问与写入边界）。
  */
 
-const nodeFs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { SCHEMA_VERSION, UsageError, compareManifests, resolveRealpathBoundary, verifyManifestEntries, resolveRoot }: typeof import('./resource-manifest') = require('./resource-manifest');
-const { manifestContentIdentity }: typeof import('./resource-pack-delta') = require('./resource-pack-delta');
+import nodeFs from 'node:fs';
+import path from 'node:path';
+import { SCHEMA_VERSION, UsageError, compareManifests, resolveRealpathBoundary, verifyManifestEntries, resolveRoot } from './resource-manifest.ts';
+import { manifestContentIdentity } from './resource-pack-delta.ts';
 
 const DELTA_KIND = 'resource-pack-delta';
 const HEX64_RE = /^[0-9a-fA-F]{64}$/;
@@ -437,4 +436,4 @@ function verifyDeltaPack({ root, baseManifestPath, packPath, io = nodeFs }: { ro
   };
 }
 
-export = { verifyDeltaPackContent, verifyDeltaPack, checkDeltaMetadataForm, UsageError };
+export { verifyDeltaPackContent, verifyDeltaPack, checkDeltaMetadataForm, UsageError };

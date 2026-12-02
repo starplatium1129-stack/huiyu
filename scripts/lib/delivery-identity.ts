@@ -1,9 +1,8 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { Repository, Selection, Snapshot, SnapshotChange, SnapshotComparison, SnapshotEntry } from './delivery-types';
-'use strict';
-const fs: typeof import('node:fs') = require('node:fs');
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-const { object, canonical, sha256, relative, excluded, pathScan, fileEntry, fileEntriesParallel }: typeof import('./delivery-paths') = require('./delivery-paths');
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { Repository, Selection, Snapshot, SnapshotChange, SnapshotComparison, SnapshotEntry } from './delivery-types.ts';
+import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { object, canonical, sha256, relative, excluded, pathScan, fileEntry, fileEntriesParallel } from './delivery-paths.ts';
 const HASH = /^[a-f\d]{64}$/;
 
 function hasTreeAncestor(name: string, trees: ReadonlySet<string>): boolean {
@@ -165,4 +164,4 @@ function repository(root: string): Repository {
     return { status: 'recorded', commit: commit.toLowerCase(), worktree: worktree ? 'dirty' : 'clean' };
   } catch (error) { return { status: 'unknown', commit: null, worktree: 'unknown', message: runtimeErrorMessage(error) }; }
 }
-export = { HASH, selectors, snapshot, snapshotParallel, validateSnapshot, compareSnapshot, repository };
+export { HASH, selectors, snapshot, snapshotParallel, validateSnapshot, compareSnapshot, repository };

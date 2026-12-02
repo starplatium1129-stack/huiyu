@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
-const path: typeof import('node:path') = require('node:path');
-const { hash, runCli }: typeof import('../lib/generation-candidates') = require('../lib/generation-candidates');
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
-const R: typeof import('../lib/reference-candidate-review') = require('../lib/reference-candidate-review');
-const { publishReferenceCandidates }: typeof import('../lib/reference-candidate-publish') = require('../lib/reference-candidate-publish');
-import type { GenerationOptions } from '../lib/generation-types';
+import path from 'node:path';
+import { hash, runCli } from '../lib/generation-candidates.ts';
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
+import * as R from '../lib/reference-candidate-review.ts';
+import { publishReferenceCandidates } from '../lib/reference-candidate-publish.ts';
+import type { GenerationOptions } from '../lib/generation-types.ts';
 
 function parse(args: string[], env: NodeJS.ProcessEnv) {
   if (args.includes('--help') || args.includes('-h') || args.includes('--plan')) return { help: true as const };
@@ -80,7 +81,7 @@ async function main(args: string[] = process.argv.slice(2), deps: GenerationOpti
     return { exitCode: 0 };
   }
   if (options.action === 'full') {
-    const generator: typeof import('./render-all-outfits-references') = require('./render-all-outfits-references');
+    const generator: typeof import('./render-all-outfits-references.ts') = require('./render-all-outfits-references.ts');
     const generationArgs = ['--output', options.output, '--root', options.root];
     for (const key of ['gateway', 'ids', 'keys', 'concurrency'] as const) if (options[key]) generationArgs.push('--' + key, options[key]);
     for (const key of ['dry-run', 'retry-unknown'] as const) if (options[key]) generationArgs.push('--' + key);
@@ -116,4 +117,4 @@ async function main(args: string[] = process.argv.slice(2), deps: GenerationOpti
   return output;
 }
 
-if (require.main === module) runCli(main);
+if (import.meta.main) runCli(main);

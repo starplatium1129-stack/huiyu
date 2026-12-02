@@ -1,9 +1,10 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import type { WorkflowDefinition } from '../lib/workflow-types';
-'use strict';
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { validateRun, PASSIVE_EFFECTS }: typeof import('../lib/workflow-runner') = require('../lib/workflow-runner');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import type { WorkflowDefinition } from '../lib/workflow-types.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import { validateRun, PASSIVE_EFFECTS } from '../lib/workflow-runner.ts';
 
 type ReportOptions = {
   root?: string;
@@ -11,8 +12,8 @@ type ReportOptions = {
 };
 type EffectList = NonNullable<WorkflowDefinition['run']>['nature'];
 
-function reportConditions({ root = path.resolve(__dirname, '../..'), domain }: ReportOptions = {}) {
-  const registry = (require('../workflow') as typeof import('../workflow')).WORKFLOWS;
+function reportConditions({ root = path.resolve(import.meta.dirname, '../..'), domain }: ReportOptions = {}) {
+  const registry = (require('../workflow.ts') as typeof import('../workflow.ts')).WORKFLOWS;
   const base = fs.realpathSync(root);
   const exists = (file: string) => {
     try {
@@ -92,4 +93,4 @@ function main(argv = process.argv.slice(2)) {
   console.log(json ? JSON.stringify(result, null, 2) : formatConditions(result));
   return result.ok ? 0 : 1;
 }
-if (require.main === module) { try { process.exitCode = main(); } catch (error) { console.error(runtimeErrorMessage(error)); process.exitCode = 1; } }
+if (import.meta.main) { try { process.exitCode = main(); } catch (error) { console.error(runtimeErrorMessage(error)); process.exitCode = 1; } }

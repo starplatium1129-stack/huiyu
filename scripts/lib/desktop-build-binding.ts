@@ -1,12 +1,14 @@
-import fs = require('node:fs');
-import path = require('node:path');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import identity = require('./delivery-identity');
-import deliveryPaths = require('./delivery-paths');
-import installerBinding = require('./desktop-installer-binding');
-import type { Selection, Snapshot } from './delivery-types';
-import { desktopBuildProfile, desktopHostExecutable, desktopRuntimeExecutable, type DesktopBuildProfile } from './desktop-build-profile';
+import * as identity from './delivery-identity.ts';
+import * as deliveryPaths from './delivery-paths.ts';
+import * as installerBinding from './desktop-installer-binding.ts';
+import type { Selection, Snapshot } from './delivery-types.ts';
+import { desktopBuildProfile, desktopHostExecutable, desktopRuntimeExecutable, type DesktopBuildProfile } from './desktop-build-profile.ts';
 
 const receiptPath = 'runtime/delivery-evidence/desktop-build-binding.json';
 type LocalInputs = { frontend: string; host: string; data?: string };
@@ -127,7 +129,7 @@ function sourceIdentityParallel(root: string) {
   return completeSnapshotParallel(root, sourceSelection(root), '发行源码身份不完整，请检查源码文件后完整构建');
 }
 function sdkIdentity(root: string, env: NodeJS.ProcessEnv = process.env) {
-  const { resolveSdkRoot, sdkInputSnapshot }: typeof import('./desktop-build-environment') = require('./desktop-build-environment');
+  const { resolveSdkRoot, sdkInputSnapshot }: typeof import('./desktop-build-environment.ts') = require('./desktop-build-environment.ts');
   const sdkRoot = resolveSdkRoot(root, env);
   if (!sdkRoot) throw Error('缺少实际 Cubism SDK 输入，不能绑定桌面构建');
   return { root:sdkRoot, inputs:sdkInputSnapshot(sdkRoot) };
@@ -152,7 +154,7 @@ function buildSelection(root: string, includeBundle = true, profile: DesktopBuil
   return selected;
 }
 function verifyRecordedInputs(root: string, sdkBefore: ReturnType<typeof sdkIdentity>, profile: DesktopBuildProfile) {
-  const { sdkInputSnapshot }: typeof import('./desktop-build-environment') = require('./desktop-build-environment');
+  const { sdkInputSnapshot }: typeof import('./desktop-build-environment.ts') = require('./desktop-build-environment.ts');
   const sdk = {root:sdkBefore.root,inputs:sdkInputSnapshot(sdkBefore.root)};
   if (sdk.inputs.sha256 !== sdkBefore.inputs.sha256) throw Error('构建期间 Cubism SDK 输入发生变化，请重新完整构建');
   const runtime = JSON.parse(fs.readFileSync(path.join(root, 'desktop-tauri/src-tauri/resources/gateway/rust-runtime-build.json'), 'utf8'));
@@ -344,6 +346,5 @@ async function main() {
     await verifyDeployment(path.resolve(args[0]), args[1] || undefined);
   }
 }
-if (require.main === module) void main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode=1; });
-export = { receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel, verifyBuild, verifyBuildParallel,
-  verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution, verifyDistribution };
+if (import.meta.main) void main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode=1; });
+export { receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel, verifyBuild, verifyBuildParallel, verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution, verifyDistribution };

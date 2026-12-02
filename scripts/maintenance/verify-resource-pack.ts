@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { errorStack } from '../lib/runtime-errors';
-'use strict';
+import { errorStack } from '../lib/runtime-errors.ts';
 
 /**
  * scripts/maintenance/verify-resource-pack.js — resource:verify-delta 入口（只读，G15）
@@ -31,8 +30,8 @@ import { errorStack } from '../lib/runtime-errors';
  * 来源、当前安装状态或质量验收。实现见 scripts/lib/resource-pack-verify.js。
  */
 
-const path: typeof import('node:path') = require('node:path');
-const { UsageError, verifyDeltaPack }: typeof import('../lib/resource-pack-verify') = require('../lib/resource-pack-verify');
+import path from 'node:path';
+import { UsageError, verifyDeltaPack } from '../lib/resource-pack-verify.ts';
 
 const HELP = [
   'resource:verify-delta [options] — 增量候选包与基线的只读兼容核验（不是安装器，不代表已安装更新）',
@@ -57,7 +56,7 @@ const HELP = [
 ].join('\n');
 
 function main(args: string[] = process.argv.slice(2)) {
-  let root = path.resolve(__dirname, '..', '..');
+  let root = path.resolve(import.meta.dirname, '..', '..');
   let baseManifestPath = null;
   let packPath = null;
   for (let i = 0; i < args.length; i++) {
@@ -94,4 +93,4 @@ function main(args: string[] = process.argv.slice(2)) {
   }
 }
 
-if (require.main === module) process.exitCode = main();
+if (import.meta.main) process.exitCode = main();

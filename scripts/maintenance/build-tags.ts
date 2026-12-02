@@ -7,13 +7,13 @@ import {
   aggregateIsCurrent,
   loadTagShards,
   writeTagAggregate,
-} from '../lib/tag-store';
-import { errorMessage } from '../lib/runtime-errors';
+} from '../lib/tag-store.ts';
+import { errorMessage } from '../lib/runtime-errors.ts';
 
-const { expectedDataVersion } = require('../lib/data-version');
-const { refreshPrecompressed } = require('../lib/ensure-data-build');
+import { expectedDataVersion } from '../lib/data-version.ts';
+import { refreshPrecompressed } from '../lib/ensure-data-build.ts';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const check = process.argv.includes('--check');
 
 const { tags, sources } = loadTagShards();

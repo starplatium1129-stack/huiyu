@@ -20,14 +20,14 @@ export type ShowcaseManifest = {
   file: string; status: string; reason?: string;
   entries: { index: number; id: string; type: Scalar; char: Scalar; rating: Scalar; attempt: Scalar; reviewPresent: boolean; matchedBy: string[] }[];
 };
-export type CurrentImpact = Parameters<typeof import('../maintenance/content-impact-references').referenceImpact>[2] & {
+export type CurrentImpact = Parameters<typeof import('../maintenance/content-impact-references.ts').referenceImpact>[2] & {
   version: number; readOnly: boolean;
   input: { character: string | null; outfit: string | null; scene: string | null; paths: string[] };
   mustChange: { domain: string; object: string; reason: string }[];
   revalidate: { domain: string; object: string; reason: string }[];
   related: { domain: string; object: string; reason: string }[];
-  recommendations: { name: string; argv: string[]; nature: typeof import('../workflow').WORKFLOWS[string]['run']['nature']; executed: boolean }[];
-  gitChanges?: ReturnType<typeof import('../maintenance/content-impact-git').collectGitChanges>;
+  recommendations: { name: string; argv: string[]; nature: typeof import('../workflow.ts').WORKFLOWS[string]['run']['nature']; executed: boolean }[];
+  gitChanges?: ReturnType<typeof import('../maintenance/content-impact-git.ts').collectGitChanges>;
   scenes?: SceneImpact[];
   themes?: ThemeImpact[];
   outfitDefaults?: OutfitDefault[];

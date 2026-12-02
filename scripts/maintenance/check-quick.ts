@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 /**
  * 秒级手动快检入口（默认只检查 git 改动命中的域；--all 运行全量静态检查）。
  * 严禁挂入 pre-commit 自动阻塞提交，仅作手动按需自检。
  */
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { spawn }: typeof import('node:child_process') = require('node:child_process');
-const { desktopBuildEnvironment }: typeof import('../lib/desktop-build-environment') = require('../lib/desktop-build-environment');
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { desktopBuildEnvironment } from '../lib/desktop-build-environment.ts';
 
-const ROOT = path.resolve(__dirname, '../..');
+const ROOT = path.resolve(import.meta.dirname, '../..');
 
 interface CheckTask {
   name: string;
@@ -94,12 +95,12 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
         { name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] },
         { name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] },
         { name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] },
-        { name: 'lint:js', cmd: node, args: [eslintBin, '-c', 'eslint.config.mjs', 'src', 'scripts', 'tools'] },
-        { name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.js')] },
-        { name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.js')] },
-        { name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.js')] },
-        { name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.js')] },
-        { name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.js'), 'audit:workflows', '--json'] },
+        { name: 'lint:js', cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', 'src', 'scripts', 'tools'] },
+        { name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts')] },
+        { name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts')] },
+        { name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts')] },
+        { name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] },
+        { name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] },
         { name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env },
         { name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env },
       ],
@@ -127,21 +128,21 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
   );
 
   if (srcTyped) tasks.push({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] });
-  if (lintFiles.length) tasks.push({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mjs', ...lintFiles] });
+  if (lintFiles.length) tasks.push({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...lintFiles] });
   if (srcStyled) {
-    tasks.push({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.js')] });
-    tasks.push({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.js')] });
-    tasks.push({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.js')] });
+    tasks.push({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts')] });
+    tasks.push({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts')] });
+    tasks.push({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts')] });
   }
   if (scriptsChanged) {
     tasks.push({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] });
-    tasks.push({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.js'), 'audit:workflows', '--json'] });
+    tasks.push({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] });
   }
   if (browserToolsChanged) {
     tasks.push({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] });
   }
   if (docsChanged) {
-    tasks.push({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.js')] });
+    tasks.push({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] });
   }
   if (runtimeRsChanged) {
     tasks.push({ name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env });
@@ -196,6 +197,6 @@ async function main() {
   }
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   void main();
 }

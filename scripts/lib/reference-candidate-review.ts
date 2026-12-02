@@ -1,13 +1,12 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
 // Candidate integrity and human decisions are separate evidence. This module
 // never calls a model, edits a candidate, or decides whether an image is good.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { CODE_ROOT, hash, noLinks }: typeof import('./generation-candidates') = require('./generation-candidates');
-const { validatePng }: typeof import('./generation-gateway') = require('./generation-gateway');
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
+import fs from 'node:fs';
+import path from 'node:path';
+import { CODE_ROOT, hash, noLinks } from './generation-candidates.ts';
+import { validatePng } from './generation-gateway.ts';
+import { object } from './content-history-reader.ts';
 
 type ReferenceRecord = Record<string, unknown> & {
   candidateId: string; attempt: number; characterId: string; outfitId: string; persId: string;
@@ -177,5 +176,4 @@ function saveReview(inspection: ReturnType<typeof inspectCandidates>, output: st
   return target;
 }
 
-export = { SOURCE, SHA, bytes, json, within, relativeImage, jsonHash,
-    inspectCandidates, collectReview, attachReview, saveReview };
+export { SOURCE, SHA, bytes, json, within, relativeImage, jsonHash, inspectCandidates, collectReview, attachReview, saveReview };

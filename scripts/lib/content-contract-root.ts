@@ -1,8 +1,7 @@
-'use strict';
 
-let path: typeof import('path') = require('path');
+import path from 'path';
 
-let REPO_ROOT = path.resolve(__dirname, '..', '..');
+let REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 /**
  * G11：内容契约校验统一数据根。
@@ -18,4 +17,4 @@ function resolveContentRoot(env?: NodeJS.ProcessEnv) {
   return path.resolve(env.AICS_DATA_ROOT || env.AICS_APP_ROOT || REPO_ROOT);
 }
 
-export = { resolveContentRoot };
+export { resolveContentRoot };

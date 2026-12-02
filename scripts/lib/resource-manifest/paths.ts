@@ -1,6 +1,6 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../runtime-errors';
-import nodeFs = require('node:fs');
-import path = require('node:path');
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../runtime-errors.ts';
+import nodeFs from 'node:fs';
+import path from 'node:path';
 
 export const SCAN_ROOT = 'assets';
 export const EXCLUDED_PATHS = Object.freeze(['assets/character-references', 'assets/live2d-candidates']);

@@ -1,5 +1,5 @@
-import type { ManifestEntry, ManifestIssue } from '../resource-manifest-types';
-import { checkManifestPath } from './paths';
+import type { ManifestEntry, ManifestIssue } from '../resource-manifest-types.ts';
+import { checkManifestPath } from './paths.ts';
 
 export const SCHEMA_VERSION = 1;
 

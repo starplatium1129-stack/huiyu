@@ -1,5 +1,9 @@
 // Catalog used by offline showcase planning; no HTTP service or job state.
-const generationContract: typeof import('./anima-generation-contract') = require('./anima-generation-contract');
+const generationContract = {
+  ANIMA_DEFAULTS: Object.freeze({ steps: 30, cfg: 4.5, sampler: 'res_multistep', scheduler: 'simple' }),
+  MIAOMIAO_V16_DEFAULTS: Object.freeze({ steps: 30, cfg: 4.5, sampler: 'euler', scheduler: 'normal', teaCacheThresh: 0.10 }),
+  KREA_DEFAULTS: Object.freeze({ steps: 12, cfg: 1, sampler: 'er_sde', scheduler: 'simple' }),
+};
 
 interface ModelDefinition {
   file: string;
@@ -87,4 +91,4 @@ let LORAS: Readonly<Record<string, LoraDefinition>> = Object.freeze({
   }
 });
 
-export = { MODELS, LORAS };
+export { MODELS, LORAS };

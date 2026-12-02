@@ -1,7 +1,6 @@
-'use strict';
-const { keyFor }: typeof import('./content-history-snapshot') = require('./content-history-snapshot');
-const { validId, object }: typeof import('./content-history-reader') = require('./content-history-reader');
-type Snapshot = ReturnType<typeof import('./content-history-snapshot').loadDomain>;
+import { keyFor } from './content-history-snapshot.ts';
+import { validId, object } from './content-history-reader.ts';
+type Snapshot = ReturnType<typeof import('./content-history-snapshot.ts').loadDomain>;
 type Row = Snapshot['rows'][number];
 type Snapshots = Record<string, Snapshot | undefined>;
 
@@ -135,4 +134,4 @@ function relationshipIssues(snapshots: Snapshots, { keys }: { keys?: ReadonlySet
   return issues;
 }
 
-export = { relations, relationshipIssues, target };
+export { relations, relationshipIssues, target };

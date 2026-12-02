@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import type { Identity, PopularCharacter, PopularRow, ViewRow, ViewOutfit, ThemeInput, ReferenceInput, ReferenceCoverage, CoverageReport } from '../lib/coverage-types';
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import type { Identity, PopularCharacter, PopularRow, ViewRow, ViewOutfit, ThemeInput, ReferenceInput, ReferenceCoverage, CoverageReport } from '../lib/coverage-types.ts';
 
-import { PathOrFileDescriptor } from 'node:fs';
+import type { PathOrFileDescriptor } from 'node:fs';
 
 /**
  * scripts/maintenance/report-content-coverage.js — 只读内容覆盖差额报告（计划 006 W1/D1 配套）
@@ -39,14 +40,11 @@ import { PathOrFileDescriptor } from 'node:fs';
  * 2 = 参数错误（--character/--outfit 语法或未知 ID）。
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-const {
-  parseSelectionArgs, collectKnownIds, assertSelectionKnown,
-  collectScopedRefUrls, scopeFileExists, filterReportToScope,
-}: typeof import('../lib/coverage-selection') = require('../lib/coverage-selection');
+import fs from 'fs';
+import path from 'path';
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
+import { object } from '../lib/content-history-reader.ts';
+import { parseSelectionArgs, collectKnownIds, assertSelectionKnown, collectScopedRefUrls, scopeFileExists, filterReportToScope } from '../lib/coverage-selection.ts';
 
 /** 兼容旧版静态主题时，默认主题仍只允许工作室角色 nene。动态主题由运行时
  *  characterTheme.ts 从 characters.json 注入，新增角色不再需要写 tokens.css。 */
@@ -211,7 +209,7 @@ function analyseReferences({ popular, standards, view, fileExists }: ReferenceIn
 /** 由 URL 判定素材文件是否存在的工厂；返回 true|false|null（null=无法核实）。
  *  解析语义与 scripts/maintenance/check-ref-urls.js auditReferenceView 一致。 */
 function makeFileExists({ appRoot, env }: { appRoot: string; env: NodeJS.ProcessEnv }) {
-  const { resolveCharRefRoot }: typeof import('../lib/content/asset-roots') = require('../lib/content/asset-roots');
+  const { resolveCharRefRoot }: typeof import('../lib/content/asset-roots.ts') = require('../lib/content/asset-roots.ts');
   const assetsRoot = path.resolve(env.AICS_ASSETS_ROOT || path.join(appRoot, 'assets'));
   const structureOnly = env.AICS_REFERENCE_AUDIT_MODE === 'structure';
   return function fileExists(url: unknown) {
@@ -433,6 +431,6 @@ function main(argv: string[] = process.argv.slice(2)) {
   process.exitCode = output.structuralErrors.length ? 1 : 0;
 }
 
-if (require.main === module) main();
+if (import.meta.main) main();
 
-export = { extractThemeSelectors, DEFAULT_THEME_ALLOWED };
+export { extractThemeSelectors, DEFAULT_THEME_ALLOWED };

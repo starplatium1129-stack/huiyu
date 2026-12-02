@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-'use strict';
-import type { ReferenceStandards, ReferenceView, ReferenceViewOutfit, ViewReference } from '../lib/reference-standards';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import type { ReferenceStandards, ReferenceView, ReferenceViewOutfit, ViewReference } from '../lib/reference-standards.ts';
 
 
 /**
@@ -23,10 +24,10 @@ import type { ReferenceStandards, ReferenceView, ReferenceViewOutfit, ViewRefere
  * 门禁：validate-content-contracts.js 的 checkReferenceViewUrls 会在断链回潮时报红。
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
+import fs from 'fs';
+import path from 'path';
 
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 const ROOT = resolveContentRoot();
 const VIEW_FILE = path.join(ROOT, 'data', 'character-reference-view.json');
 const STANDARDS_FILE = path.join(ROOT, 'data', 'character-reference-standards.json');
@@ -159,7 +160,7 @@ function countBroken(view: ReferenceView) {
 }
 
 function main() {
-  const { view, standards } = (require('../lib/reference-store') as typeof import('../lib/reference-store')).readReferenceLibrary(ROOT);
+  const { view, standards } = (require('../lib/reference-store.ts') as typeof import('../lib/reference-store.ts')).readReferenceLibrary(ROOT);
   const beforeRefs = Object.values(view).reduce((n, p) => n + p.outfits.reduce((m, o) => m + (o.references || []).length, 0), 0);
 
   const renames = repairDriftedFiles(view);
@@ -187,7 +188,7 @@ function main() {
   }
 
   const backupDir = snapshotBackup(renames);
-  (require('../lib/reference-store') as typeof import('../lib/reference-store')).writeReferenceLibrary(ROOT, standards, view);
+  (require('../lib/reference-store.ts') as typeof import('../lib/reference-store.ts')).writeReferenceLibrary(ROOT, standards, view);
   console.log(`[ref-url-repair] 已备份并写盘: ${path.relative(ROOT, backupDir)}`);
 }
 

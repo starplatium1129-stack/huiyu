@@ -1,11 +1,10 @@
-import { errorCode as runtimeErrorCode } from './runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode } from './runtime-errors.ts';
 
 // Shared filesystem boundary. No function creates anything unless explicitly asked.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const crypto: typeof import('node:crypto') = require('node:crypto');
-const { VERSIONED_FILES }: typeof import('./data-version') = require('./data-version');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { VERSIONED_FILES } from './data-version.ts';
 
 function failure(code: string, message: string) {
   return Object.assign(new Error(message), { code, statusCode: 409, recoveryRequired: true });
@@ -194,5 +193,4 @@ function unseal(value: unknown, key: Buffer) {
   return body;
 }
 
-export = { fs, path, crypto, failure, keyPath, samePath, within, object, canonical, digest, equal, safePath, directoryIdentity,
-  ensureDirectory, syncDirectory, readBytes, fileState, snapshotFiles, atomicWrite, removeFile, writeJson, readJson, context, targetPath, readKey, seal, unseal };
+export { fs, path, crypto, failure, keyPath, samePath, within, object, canonical, digest, equal, safePath, directoryIdentity, ensureDirectory, syncDirectory, readBytes, fileState, snapshotFiles, atomicWrite, removeFile, writeJson, readJson, context, targetPath, readKey, seal, unseal };

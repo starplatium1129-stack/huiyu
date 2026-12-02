@@ -1,5 +1,4 @@
-'use strict';
-import type { Identity, PopularRow, StandardRow, ViewRow, Selection, FileExists, CoverageReport } from './coverage-types';
+import type { Identity, PopularRow, StandardRow, ViewRow, Selection, FileExists, CoverageReport } from './coverage-types.ts';
 
 /**
  * scripts/lib/coverage-selection.js — audit:coverage 的 --character/--outfit 筛选纯辅助。
@@ -144,11 +143,4 @@ function filterReportToScope(report: CoverageReport, selection: Selection): Cove
   };
 }
 
-export = {
-    parseSelectionArgs,
-    collectKnownIds,
-    assertSelectionKnown,
-    collectScopedRefUrls,
-    scopeFileExists,
-    filterReportToScope
-};
+export { parseSelectionArgs, collectKnownIds, assertSelectionKnown, collectScopedRefUrls, scopeFileExists, filterReportToScope };

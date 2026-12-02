@@ -1,11 +1,12 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import { hashInstallerFile } from '../lib/installer-integrity';
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import { hashInstallerFile } from '../lib/installer-integrity.ts';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-const ROOT = path.resolve(__dirname, '../..');
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const BASE = path.join(ROOT, 'desktop-tauri/src-tauri/installer');
 const SOURCE = path.join(BASE, 'modern');
 const GENERATED = path.join(BASE, 'generated/modern');
@@ -21,7 +22,7 @@ function buildModernInstaller({ payload, output, upgradeVerifier, nsisFile = pat
   if (uninstall && (payload || upgrade || upgradeVerifier)) throw new Error('Uninstaller UI cannot embed an installation payload');
   if (!preview && !uninstall && (!payload || !fs.existsSync(payload))) throw new Error('A verified NSIS payload is required');
   if (!preview && upgrade && !upgradeVerifier) throw Error('An upgrade requires its bound resource verifier');
-  const binding = !preview && !uninstall ? require('../lib/desktop-build-binding') as typeof import('../lib/desktop-build-binding') : undefined;
+  const binding = !preview && !uninstall ? require('../lib/desktop-build-binding.ts') as typeof import('../lib/desktop-build-binding.ts') : undefined;
   const selected = upgrade ? [payload, upgradeVerifier] : payload;
   binding?.verifyBuildPayloads(ROOT, selected, checkpoint);
   if (!['dark', 'light'].includes(theme) || !(uninstall ? ['ready', 'confirm', 'installing', 'done', 'error'] : ['ready', 'installing', 'done', 'error']).includes(state)) throw new Error('Unknown preview theme or state');
@@ -83,11 +84,11 @@ namespace Ayaki.Installer { internal static class PayloadInfo {
 }
 
 
-if (require.main === module) {
+if (import.meta.main) {
   const args = process.argv.slice(2);
   const value = (key: string|any[], fallback: string|undefined) => args.find((arg: any) => arg.startsWith(`--${key}=`))?.slice(key.length + 3) || fallback;
   if (args.includes('--help')) console.log('Build modern installer: --preview [--upgrade|--uninstall --capture --theme=dark|light --state=ready|confirm|installing|done|error --dpi=96|120|144] or --payload=<NSIS exe> --output=<wrapper exe> [--upgrade-verifier=<bound verifier>]. --uninstall builds the embedded NSIS presentation helper.');
   else try { buildModernInstaller({ uninstall: args.includes('--uninstall'), preview: args.includes('--preview'), upgrade: args.includes('--upgrade') || Boolean(value('upgrade-verifier', undefined)), upgradeVerifier: value('upgrade-verifier', undefined), capture: args.includes('--capture'), theme: value('theme', 'dark'), state: value('state', 'ready'), dpi: Number(value('dpi', '96')), payload: value('payload', undefined), output: value('output', undefined) }); }
   catch (error) { console.error(runtimeErrorMessage(error)); process.exitCode = 1; }
 }
-export = { buildModernInstaller };
+export { buildModernInstaller };

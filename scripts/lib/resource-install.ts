@@ -1,15 +1,60 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
-const { randomUUID }: typeof import('node:crypto') = require('node:crypto');
-const { context, access, locked, child, noLinks, mkdir, readJson, writeJson, unlink, ensureSpace,
-  cancelled, yieldForCancellation, fail, flushDir, cleanAtomicTemps }: typeof import('./resource-install-fs') = require('./resource-install-fs');
-const { HASH, releasePolicy, reference, readPack, targetManifest, verifyTree }: typeof import('./resource-install-policy') = require('./resource-install-policy');
-const { equal, readState, verifyVersion, existingVersion, nextState, readJournal }: typeof import('./resource-install-state') = require('./resource-install-state');
-const { copyEntry, fileMatches }: typeof import('./resource-install-copy') = require('./resource-install-copy');
+import { randomUUID } from 'node:crypto';
+import { context, access, locked, child, noLinks, mkdir, readJson, writeJson, unlink, ensureSpace, cancelled, yieldForCancellation, fail, flushDir, cleanAtomicTemps, object } from './resource-install-fs.ts';
+import { HASH, releasePolicy, reference, readPack, targetManifest, verifyTree, manifest, validateReference } from './resource-install-policy.ts';
+import { manifestContentIdentity } from './resource-pack-delta.ts';
+import { copyEntry, fileMatches } from './resource-install-copy.ts';
 type Context = ReturnType<typeof context>;
-type State = ReturnType<typeof readState>;
-type Journal = NonNullable<ReturnType<typeof readJournal>>;
+type Reference = ReturnType<typeof validateReference>;
+type State = { schemaVersion: 1; sequence: number; current: Reference | null; previous: Reference | null };
+type Journal = { schemaVersion: 1; id: string; phase: 'copying' | 'prepared'; before: State; target: Reference } & (
+  { kind: 'install'; releaseId: string; packageIdentity: string } | { kind: 'rollback'; releaseId?: unknown; packageIdentity?: unknown }
+);
+function emptyState(): State { return { schemaVersion: 1, sequence: 0, current: null, previous: null }; }
+function equal(a: unknown, b: unknown) { return JSON.stringify(a) === JSON.stringify(b); }
+function validateState(ctx: Context, state: unknown): State {
+  if (!object(state) || state.schemaVersion !== 1 || typeof state.sequence !== 'number' || !Number.isSafeInteger(state.sequence) || state.sequence < 0
+    || !Object.hasOwn(state, 'current') || !Object.hasOwn(state, 'previous')) throw fail('STATE_INVALID', 'Installed state is malformed');
+  for (const ref of [state.current, state.previous]) if (ref !== null) validateReference(ctx, ref);
+  return state as State;
+}
+function readState(ctx: Context) {
+  return validateState(ctx, readJson(ctx.io, child(ctx.store, 'current.json'), true) || emptyState());
+}
+function verifyVersion(ctx: Context, input: unknown) {
+  const ref = validateReference(ctx, input);
+  const root = child(ctx.store, 'versions/' + ref.identity);
+  const saved = manifest(readJson(ctx.io, child(root, 'manifest.json')));
+  if (manifestContentIdentity(saved) !== ref.identity) fail('INSTALLED_TAMPERED', 'Installed manifest identity differs from approved target');
+  const receipt = readJson(ctx.io, child(root, 'receipt.json'));
+  if (!equal(receipt, { schemaVersion: 1, reference: ref })) fail('INSTALLED_TAMPERED', 'Installed receipt is invalid');
+  const verification = verifyTree(ctx, root, saved, ['manifest.json', 'receipt.json']);
+  return { root, manifest: saved, reference: ref, verification };
+}
+function existingVersion(ctx: Context, identity: string) {
+  const root = child(ctx.store, 'versions/' + identity);
+  if (!noLinks(ctx.io, root, { missing: true })) return null;
+  const receipt = readJson(ctx.io, child(root, 'receipt.json'));
+  if (!object(receipt) || !object(receipt.reference) || receipt.reference.identity !== identity) throw fail('INSTALLED_TAMPERED', 'Existing target has an invalid receipt');
+  return verifyVersion(ctx, receipt.reference);
+}
+function nextState(journal: Journal): State {
+  return { schemaVersion: 1, sequence: journal.before.sequence + 1, current: journal.target, previous: journal.before.current };
+}
+function readJournal(ctx: Context): Journal | null {
+  const journal = readJson(ctx.io, child(ctx.store, 'pending.json'), true);
+  if (!journal) return null;
+  if (!object(journal) || journal.schemaVersion !== 1 || typeof journal.id !== 'string' || !/^[\da-f-]{36}$/.test(journal.id)
+    || (journal.kind !== 'install' && journal.kind !== 'rollback') || (journal.phase !== 'copying' && journal.phase !== 'prepared')
+    || (journal.kind === 'install' && (typeof journal.releaseId !== 'string' || typeof journal.packageIdentity !== 'string'))) {
+    throw fail('JOURNAL_INVALID', 'Recovery journal is malformed');
+  }
+  const before = validateState(ctx, journal.before);
+  validateReference(ctx, journal.target);
+  if (!Number.isSafeInteger(before.sequence + 1)) fail('JOURNAL_INVALID', 'State sequence overflow');
+  return journal as Journal;
+}
 
 function savedJournal(ctx: Context, journal: Journal) { writeJson(ctx.io, child(ctx.store, 'pending.json'), journal); }
 function forgetJournal(ctx: Context) { unlink(ctx.io, child(ctx.store, 'pending.json')); }
@@ -232,4 +277,4 @@ function createResourceInstaller(options: Parameters<typeof context>[0]) {
     },
   };
 }
-export = { createResourceInstaller };
+export { createResourceInstaller };

@@ -1,6 +1,5 @@
-import type { AuditComparison, AuditEntry, AuditRecord, AuditRecommendation, AuditReport, RepositoryHead, RepositoryWorktree } from './delivery-types';
-'use strict';
-const { object }: typeof import('./delivery-paths') = require('./delivery-paths');
+import type { AuditComparison, AuditEntry, AuditRecord, AuditRecommendation, AuditReport, RepositoryHead, RepositoryWorktree } from './delivery-types.ts';
+import { object } from './delivery-paths.ts';
 
 // audit:delivery 的人类可读渲染层：只把 report() 已产出的对象排版为文字。
 // 不产生新判定、不补齐未启用的检查、不执行推荐命令；未知/未运行/待验/失败/通过
@@ -161,4 +160,4 @@ function formatReport(r: AuditReport) {
   return lines.join('\n');
 }
 
-export = { formatReport };
+export { formatReport };

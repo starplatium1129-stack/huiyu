@@ -1,13 +1,12 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
-import { PathLike } from 'node:fs';
+import type { PathLike } from 'node:fs';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { TextDecoder }: typeof import('node:util') = require('node:util');
-const { safeRelative }: typeof import('./content-history-reader') = require('./content-history-reader');
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { TextDecoder } from 'node:util';
+import { safeRelative } from './content-history-reader.ts';
 const hash = (value: string|NodeJS.ArrayBufferView<ArrayBufferLike>|NonSharedBuffer) => createHash('sha256').update(value).digest('hex');
 const jsonHash = (value: unknown) => hash(JSON.stringify(value));
 const SHA = /^[a-f0-9]{64}$/;
@@ -101,4 +100,4 @@ function explicitSource(root: string, embedded: string, allowed: readonly string
   return allowed.find((file: string) => same(file, relative)) || null;
 }
 
-export = { hash, jsonHash, SHA, evidencePath, evidenceReader, explicitSource };
+export { hash, jsonHash, SHA, evidencePath, evidenceReader, explicitSource };

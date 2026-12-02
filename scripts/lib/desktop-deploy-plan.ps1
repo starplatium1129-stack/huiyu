@@ -100,7 +100,7 @@ if (-not ($DirectInstall -or $UseInstaller -or $ResourcesOnly -or $StartupRepair
     Write-DeploymentLog '[desktop:auto] 选择：发行完整包安装/修复'
   } else {
     Write-Host '  · 正在核对源码、构建和已安装文件 ...' -ForegroundColor DarkGray
-    $planJson = & node (Join-Path $root 'scripts\lib\desktop-build-binding.js') --deployment-plan $root $installDir 1 2>&1
+    $planJson = & node (Join-Path $root 'scripts\lib\desktop-build-binding.ts') --deployment-plan $root $installDir 1 2>&1
     if ($LASTEXITCODE -ne 0) { throw "部署检测失败：$($planJson -join ' ')" }
     $plan = ($planJson | Out-String) | ConvertFrom-Json
     $modeText = switch ($plan.mode) {
@@ -174,7 +174,7 @@ if ($UseInstaller) {
 }
 function Assert-FixedInstaller {
   param([switch]$Installed)
-  $bindingArgs = @((Join-Path $root 'scripts\lib\desktop-installer-binding.js'), 'verify', $InstallerPath, $InstallerManifestSha256)
+  $bindingArgs = @((Join-Path $root 'scripts\lib\desktop-installer-binding.ts'), 'verify', $InstallerPath, $InstallerManifestSha256)
   if ($Installed) { $bindingArgs += $installDir }
   $verification = & node @bindingArgs 2>&1
   if ($LASTEXITCODE -ne 0) { throw "DESKTOP_INSTALLER_BINDING: 固定安装包、校验清单或已安装文件不匹配。$($verification -join ' ')" }
@@ -183,11 +183,11 @@ function Freeze-FixedInstaller {
   param([string]$Candidate)
     # Older packages gain a portable manifest from their original verified build
     # record and host bytes, without reading current application source or SDK.
-    $preparedInstaller = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.js') prepare $Candidate $root
+    $preparedInstaller = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.ts') prepare $Candidate $root
     if ($LASTEXITCODE -ne 0) { throw '指定安装包的固定身份无法确认；未关闭应用。' }
     $manifestHash = ($preparedInstaller | ConvertFrom-Json).manifestSha256
     $deploymentCopy = Resolve-DesktopChildPath -Root $root -Relative ('runtime\desktop-deploy-packages\' + [Guid]::NewGuid().ToString('N'))
-    $frozenInstaller = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.js') freeze $Candidate $deploymentCopy $manifestHash
+    $frozenInstaller = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.ts') freeze $Candidate $deploymentCopy $manifestHash
     if ($LASTEXITCODE -ne 0) { throw '本次安装包副本无法确认；未关闭应用。' }
     return ($frozenInstaller | ConvertFrom-Json)
 }

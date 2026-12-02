@@ -1,10 +1,10 @@
-import fs = require('node:fs');
-import path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import snapshot = require('./catalog-snapshot');
-import delivery = require('./delivery-paths');
+import * as snapshot from './catalog-snapshot.ts';
+import * as delivery from './delivery-paths.ts';
 
 const CATALOG_FILES = ['catalog.sqlite', 'catalog.sqlite-wal', 'catalog.sqlite-shm', 'catalog.identity.json'];
 const PIN_FILES = ['data/prompt-pinned-scenes.json', 'data/prompt-pinned-scenes.json.br', 'data/prompt-pinned-scenes.json.gz'];
@@ -206,7 +206,7 @@ function updateCatalog(app: string, runtime: string, adopt = false) {
   return { changed: applied.items.length, preservedLocal: applied.preservedLocal, keptNewer: applied.keptNewer, evidence };
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   try {
     const [app, runtime, mode] = process.argv.slice(2);
     if (!app || !runtime) throw Error('需要安装网关和个人运行目录');

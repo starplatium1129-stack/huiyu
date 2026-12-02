@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { errorStack } from '../lib/runtime-errors';
-'use strict';
+import { errorStack } from '../lib/runtime-errors.ts';
 
 /**
  * scripts/maintenance/report-resource-manifest.js — audit:resource-manifest 入口（只读）
@@ -25,8 +24,8 @@ import { errorStack } from '../lib/runtime-errors';
  * 清单不代表可信发布源。实现见 scripts/lib/resource-manifest.js。
  */
 
-const path: typeof import('node:path') = require('node:path');
-const { generateManifest, verifyManifest, compareManifestFiles, UsageError }: typeof import('../lib/resource-manifest') = require('../lib/resource-manifest');
+import path from 'node:path';
+import { generateManifest, verifyManifest, compareManifestFiles, UsageError } from '../lib/resource-manifest.ts';
 
 const HELP = [
   'audit:resource-manifest [options] — 只读本地资源清单生成、校验与差异比较',
@@ -48,7 +47,7 @@ const HELP = [
 ].join('\n');
 
 function main(args: string[] = process.argv.slice(2)) {
-  let root = path.resolve(__dirname, '..', '..');
+  let root = path.resolve(import.meta.dirname, '..', '..');
   let manifestPath = null;
   let compareManifestPath = null;
   for (let i = 0; i < args.length; i++) {
@@ -94,4 +93,4 @@ function main(args: string[] = process.argv.slice(2)) {
   }
 }
 
-if (require.main === module) process.exitCode = main();
+if (import.meta.main) process.exitCode = main();

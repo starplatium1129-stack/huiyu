@@ -1,8 +1,8 @@
 import { createPromptTagDictionary, type PromptTagSource } from '../../src/utils/promptTagDictionary.ts';
 import { tokenize } from '../../src/utils/promptPrimitives.ts';
 import { tagKey } from '../../src/utils/animaPromptOrder.ts';
-import { object, hash, type Data, type Kind } from './scene-repair-content';
-import type { Issue } from './scene-repair-model';
+import { object, hash, type Data, type Kind } from './scene-repair-content.ts';
+import type { Issue } from './scene-repair-model.ts';
 
 interface Proof { canonicalTag: string; url: string; checkedAt: string; postCount: number; category: string }
 export interface TagFinding { token: string; status: 'verified' | 'alias' | 'unverified' | 'control'; proof?: Proof }
@@ -34,8 +34,14 @@ export class RepairTags {
   private checked = new Set<string>();
   private pending = new Map<string, Promise<void>>();
   private enrichment = Promise.resolve();
-  constructor(tags: unknown, readonly signal: AbortSignal, readonly saveRaw: (label: string, value: unknown) => void,
-    readonly online = false, cache?: unknown) {
+  readonly signal: AbortSignal;
+  readonly saveRaw: (label: string, value: unknown) => void;
+  readonly online: boolean;
+  constructor(tags: unknown, signal: AbortSignal, saveRaw: (label: string, value: unknown) => void,
+    online = false, cache?: unknown) {
+    this.signal = signal;
+    this.saveRaw = saveRaw;
+    this.online = online;
     if (!Array.isArray(tags) || !tags.every(object)) throw new Error('权威词条库无效');
     const verified: PromptTagSource[] = [];
     for (const tag of tags) {

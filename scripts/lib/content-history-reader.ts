@@ -1,13 +1,12 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
-import { PathLike } from 'node:fs';
+import type { PathLike } from 'node:fs';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { TextDecoder }: typeof import('node:util') = require('node:util');
-const { isSceneId }: typeof import('./scene-id') = require('./scene-id');
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { TextDecoder } from 'node:util';
+import { isSceneId } from './scene-id.ts';
 
 const MAX_BYTES = 16 * 1024 * 1024;
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -136,4 +135,4 @@ function reader(source: ReaderSource) {
   };
 }
 
-export = { MAX_BYTES, object, validId, canonicalSceneId, safeRelative, assertWorktreePaths, localReader, reader };
+export { MAX_BYTES, object, validId, canonicalSceneId, safeRelative, assertWorktreePaths, localReader, reader };

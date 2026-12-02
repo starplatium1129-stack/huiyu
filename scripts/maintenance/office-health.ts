@@ -1,14 +1,13 @@
-'use strict';
 
 /**
  * 办公机快速状态检查。
  * 目标：在开始开发前快速确认工作区、依赖和关键入口是否正常。
  */
 
-const fs = (require('node:fs') as typeof import('node:fs'));
-const path = (require('node:path') as typeof import('node:path'));
+import fs from 'node:fs';
+import path from 'node:path';
 
-const root = path.resolve(__dirname, '..', '..');
+const root = path.resolve(import.meta.dirname, '..', '..');
 interface HealthCheck { name: string; passed: boolean; detail: string }
 const checks: HealthCheck[] = [];
 

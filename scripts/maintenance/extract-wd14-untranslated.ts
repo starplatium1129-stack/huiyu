@@ -5,9 +5,9 @@
  * Legacy generalTop/characterTop arguments and AICS_WD14_MODEL_DIR remain supported.
  * Reads only; English fallbacks and partial glosses remain translation candidates.
  */
-const fs: typeof import('node:fs') = require('node:fs')
-const path: typeof import('node:path') = require('node:path')
-const { resolveTagMeaning }: typeof import('../../src/utils/tagMeaning.mts') = require('../../src/utils/tagMeaning.mts')
+import fs from 'node:fs';
+import path from 'node:path';
+import { resolveTagMeaning } from '../../src/utils/tagMeaning.mts';
 
 type Coverage = ReturnType<typeof resolveTagMeaning>['coverage']
 type Category = 'general' | 'character'
@@ -125,4 +125,4 @@ function main(args = process.argv.slice(2)): number {
   }
 }
 
-if (require.main === module) process.exitCode = main()
+if (import.meta.main) process.exitCode = main()

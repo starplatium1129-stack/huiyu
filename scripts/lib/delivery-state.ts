@@ -1,6 +1,5 @@
-import type { GateState, IdentityGroup, JsonRecord } from './delivery-types';
-'use strict';
-const { object }: typeof import('./delivery-paths') = require('./delivery-paths');
+import type { GateState, IdentityGroup, JsonRecord } from './delivery-types.ts';
+import { object } from './delivery-paths.ts';
 const get = (value: unknown, key: string): unknown => key.split('.').reduce<unknown>((a, k) => object(a) && Object.hasOwn(a, k) ? a[k] : undefined, value);
 const MAIN_FIELDS = ['installation', 'deviceAcceptance', 'modelAcceptance'];
 const gatePath = (value: unknown): value is string => typeof value === 'string' && /^(fullGate|gate|checks\.[a-zA-Z][a-zA-Z\d_]*)$/.test(value);
@@ -27,4 +26,4 @@ function state(v: unknown): GateState {
   if (s === 'passed' && v.passed === false) s = 'failed';
   return s;
 }
-export = { MAIN_FIELDS, gatePath, identityGroup, get, set, state };
+export { MAIN_FIELDS, gatePath, identityGroup, get, set, state };

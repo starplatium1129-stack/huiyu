@@ -1,12 +1,11 @@
-'use strict';
 
 
 // 设计 token 统一检查：扫描 HTML <style> 块和 CSS 文件中未被 token 替代的硬编码颜色
 // 用法: node scripts/maintenance/lint-colors.js
 // npm 快捷: npm run lint:colors
 
-let fs: typeof import('fs') = require('fs');
-let path: typeof import('path') = require('path');
+import fs from 'fs';
+import path from 'path';
 
 let HEX_RE = /(?<!#)(?:#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})\b/g;
 
@@ -50,7 +49,7 @@ let ALLOWED = new Set([
 // 必须扫应用真正加载的样式:src/assets/css + SFC 的 <style> 块。
 // 曾经只扫 tools/docs/css,而 SPA 一个字节都不加载它们 —— 于是 ALLOWED 越长越大,
 // 把 HomeView/CharacterView 的硬编码渐变当"允许"收了进来。
-let sources: typeof import('./style-sources') = require('./style-sources');
+import * as sources from './style-sources.ts';
 let scanDirs = ['src', 'docs', 'css'];
 
 // 注释里的 hex 是文档示例（常常正是在解释为什么某个值不合格），不是漂移。
@@ -119,7 +118,7 @@ function scanFile(filepath: any) {
 }
 
 function main() {
-  let root = path.join(__dirname, '..', '..');
+  let root = path.join(import.meta.dirname, '..', '..');
   let allWarnings: any[] = [];
 
   scanDirs.forEach(function (dir: any) {
@@ -172,4 +171,4 @@ function main() {
   if (process.argv.includes('--check')) process.exitCode = 1;
 }
 
-if (require.main === module) main();
+if (import.meta.main) main();

@@ -1,4 +1,5 @@
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 /**
  * scripts/lib/ensure-data-build.js — 数据聚合产物自愈构建
@@ -20,44 +21,20 @@
  * 无新鲜度检查，不刷新会端出陈旧 .br/.gz。
  */
 
-const fs: typeof import('fs') = require('fs');
-const { resolveContentRoot }: typeof import('./content-contract-root') = require('./content-contract-root');
-const referenceStore: typeof import('./reference-store') = require('./reference-store');
-const {
-  aggregatePath: scenesAggregatePath,
-  browserShardPath,
-  corePath,
-  indexPath,
-  loadSceneShards,
-  aggregateIsCurrent: scenesIsCurrent,
-  writeAggregate,
-}: typeof import('./scene-store') = require('./scene-store');
-const {
-  aggregatePath: popularAggregatePath,
-  aggregateIsCurrent: popularIsCurrent,
-  writePopularAggregate,
-}: typeof import('./popular-store') = require('./popular-store');
-const {
-  aggregatePath: blueprintsAggregatePath,
-  aggregateIsCurrent: blueprintsIsCurrent,
-  writeBlueprintAggregate,
-  loadBlueprintShards,
-}: typeof import('./blueprint-store') = require('./blueprint-store');
-const {
-  aggregatePath: tagsAggregatePath,
-  dictionaryPath: tagsDictionaryPath,
-  manifestPath: tagsManifestPath,
-  aggregateIsCurrent: tagsIsCurrent,
-  writeTagAggregate,
-  loadTagShards,
-}: typeof import('./tag-store') = require('./tag-store');
+import fs from 'fs';
+import { resolveContentRoot } from './content-contract-root.ts';
+import * as referenceStore from './reference-store.ts';
+import { aggregatePath as scenesAggregatePath, browserShardPath, corePath, indexPath, loadSceneShards, aggregateIsCurrent as scenesIsCurrent, writeAggregate } from './scene-store.ts';
+import { aggregatePath as popularAggregatePath, aggregateIsCurrent as popularIsCurrent, writePopularAggregate } from './popular-store.ts';
+import { aggregatePath as blueprintsAggregatePath, aggregateIsCurrent as blueprintsIsCurrent, writeBlueprintAggregate, loadBlueprintShards } from './blueprint-store.ts';
+import { aggregatePath as tagsAggregatePath, dictionaryPath as tagsDictionaryPath, manifestPath as tagsManifestPath, aggregateIsCurrent as tagsIsCurrent, writeTagAggregate, loadTagShards } from './tag-store.ts';
 
 /** 复用 precompressed-artifacts 的压缩参数（质量 11 brotli / level 9 gzip / MIN_BYTES），
  *  单一事实源防漂移；缺失（如精简安装）时只跳过刷新，不阻塞重建。 */
 function refreshPrecompressed(files: string[]) {
   let compress;
   try {
-    ({ compress } = (require('./precompressed-artifacts') as typeof import('./precompressed-artifacts')));
+    ({ compress } = (require('./precompressed-artifacts.ts') as typeof import('./precompressed-artifacts.ts')));
   } catch (error) {
     return;
   }
@@ -127,12 +104,12 @@ function ensureReferencesBuilt({ onlyIfMissing = false } = {}) {
  *    已构建但陈旧时不动手——"改源忘重建"必须继续由 --check 门禁报红，
  *    自愈不能把守卫静默抹掉。 */
 function ensureAll({ onlyIfMissing = false } = {}) {
-  const catalog = require('./catalog-snapshot') as typeof import('./catalog-snapshot');
+  const catalog = require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts');
   const root = resolveContentRoot();
   const records = catalog.read(root);
   if (records) {
     const view = catalog.views(records);
-    const atomic = require('./atomic-files') as typeof import('./atomic-files');
+    const atomic = require('./atomic-files.ts') as typeof import('./atomic-files.ts');
     for (const [name, value] of [['characters', view.characters], ['curation', view.documents.curation], ['loras', view.documents.loras], ['tags', view.documents.tags]] as const) {
       if (value === undefined) continue;
       const file = require('node:path').join(root, 'data', name + '.json');
@@ -148,7 +125,4 @@ function ensureAll({ onlyIfMissing = false } = {}) {
   return { scenes, popular, blueprints, tags, references };
 }
 
-export = {
-    ensureAll,
-    refreshPrecompressed
-};
+export { ensureAll, refreshPrecompressed };

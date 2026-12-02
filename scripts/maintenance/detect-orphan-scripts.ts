@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-'use strict';
 
 /**
  * 孤儿维护脚本探测器（2026-08-31 七维审计 P2「16 孤儿脚本归档」前置检测）。
@@ -20,10 +19,10 @@
  * 仅当 basename 作为独立 token（被 / " ' = 空格 等分隔）出现才算引用。
  */
 
-const fs = (require('fs') as typeof import('fs'));
-const path = (require('path') as typeof import('path'));
+import fs from 'fs';
+import path from 'path';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const MAINT = path.join(ROOT, 'scripts', 'maintenance');
 
 // 扫描语料时跳过这些目录（构建产物 / 运行时 / 依赖 / 归档区本身）

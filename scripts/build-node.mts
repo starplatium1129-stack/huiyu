@@ -2,21 +2,45 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import ts from 'typescript';
+import type tsTypes from 'typescript';
 
-/** Bootstrap from TypeScript itself; works on a clean checkout before any JS exists. */
+/**
+ * Runtime TypeScript builder (Node 24 native TS edition).
+ *
+ * Node scripts under scripts/ execute natively on Node 24+ via erasable TypeScript
+ * (scripts/package.json sets "type": "module"), eliminating 189 shadow .js files.
+ * Default build (`npm run build:runtime`) compiles only:
+ *   1. The 6 classic browser-target scripts (`tsconfig.browser-tools.json`).
+ *   2. The standalone QQ SDK worker (`scripts/maintenance/qq-sdk-worker.mjs`)
+ *      copied into desktop staging and spawned by the Rust gateway.
+ *   3. Thin 1-line ESM forwarders for `start.ps1` (`git-bundle-backup.js`, `run-rust-runtime.js`).
+ *
+ * `--check` strictly typechecks both `tsconfig.node.json` and `tsconfig.browser-tools.json`.
+ */
 const PROJECTS = {
   node: 'tsconfig.node.json',
   browser: 'tsconfig.browser-tools.json',
 } as const;
 type ProjectName = keyof typeof PROJECTS;
 interface BuildOptions { check?: boolean; force?: boolean; projects?: ProjectName[]; quiet?: boolean }
-const filesystemMethods = ['readFile', 'fileExists', 'directoryExists', 'getDirectories', 'realpath', 'readDirectory'] as const;
+const filesystemMethods = ['readFile', 'fileExists', 'directoryExists', 'getDirectories', 'realpath'] as const;
 type FilesystemMethod = typeof filesystemMethods[number];
 interface FilesystemQuery { method: FilesystemMethod; args: unknown[]; value: string }
-interface BuildRecord { version: 2; fingerprint: string; queries: FilesystemQuery[]; outputs: Record<string, string> }
+interface BuildRecord { version: 3; fingerprint: string; queries: FilesystemQuery[]; outputs: Record<string, string> }
 interface BuildManifest { outputs: Record<string, string>; cache?: BuildRecord }
-interface BuildResult { project: ProjectName; sources: number; outputs: number; cached: boolean }
+interface BuildResult { project: ProjectName | 'compat'; sources: number; outputs: number; cached: boolean }
+
+const COMPAT_FORWARDERS: Readonly<Record<string, string>> = {
+  'scripts/maintenance/git-bundle-backup.js': "import './git-bundle-backup.ts';\n",
+  'scripts/maintenance/run-rust-runtime.js': "import './run-rust-runtime.ts';\n",
+};
+const STANDALONE_WORKERS: ReadonlyArray<{ source: string; output: string }> = [
+  { source: 'scripts/maintenance/qq-sdk-worker.mts', output: 'scripts/maintenance/qq-sdk-worker.mjs' },
+];
+const RETAINED_SCRIPT_JS = new Set([
+  ...Object.keys(COMPAT_FORWARDERS),
+  ...STANDALONE_WORKERS.map(w => w.output),
+]);
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const digest = (data: string | Buffer) => crypto.createHash('sha256').update(data).digest('hex');
@@ -24,7 +48,13 @@ const posix = (value: string) => value.replaceAll('\\', '/');
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 
-function formatDiagnostics(diagnostics: readonly ts.Diagnostic[], root: string): string {
+let tsPromise: Promise<typeof tsTypes> | undefined;
+async function loadTypeScript(): Promise<typeof tsTypes> {
+  tsPromise ??= import('typescript').then(mod => mod.default);
+  return tsPromise;
+}
+
+function formatDiagnostics(ts: typeof tsTypes, diagnostics: readonly tsTypes.Diagnostic[], root: string): string {
   return ts.formatDiagnosticsWithColorAndContext(diagnostics, {
     getCanonicalFileName: (file) => file,
     getCurrentDirectory: () => root,
@@ -32,12 +62,12 @@ function formatDiagnostics(diagnostics: readonly ts.Diagnostic[], root: string):
   });
 }
 
-function loadProject(root: string, project: ProjectName): ts.ParsedCommandLine {
+function loadProject(ts: typeof tsTypes, root: string, project: ProjectName): tsTypes.ParsedCommandLine {
   const file = path.join(root, PROJECTS[project]);
   const loaded = ts.readConfigFile(file, ts.sys.readFile);
-  if (loaded.error) throw new Error(formatDiagnostics([loaded.error], root));
+  if (loaded.error) throw new Error(formatDiagnostics(ts, [loaded.error], root));
   const parsed = ts.parseJsonConfigFileContent(loaded.config, ts.sys, root, undefined, file);
-  if (parsed.errors.length) throw new Error(formatDiagnostics(parsed.errors, root));
+  if (parsed.errors.length) throw new Error(formatDiagnostics(ts, parsed.errors, root));
   if (!parsed.options.strict || parsed.options.noCheck || parsed.options.allowJs) {
     throw new Error(`${PROJECTS[project]} must strictly check TypeScript sources`);
   }
@@ -81,6 +111,18 @@ function outputForSource(source: string): string {
   return source.replace(/\.mts$/, '.mjs').replace(/\.cts$/, '.cjs').replace(/\.ts$/, '.js');
 }
 
+function sourceForOutput(relative: string): string {
+  return relative.replace(/\.d\.ts$/, '.ts').replace(/\.mjs$/, '.mts')
+    .replace(/\.cjs$/, '.cts').replace(/\.js$/, '.ts');
+}
+
+function ownedOutput(project: ProjectName, relative: string): boolean {
+  if (!canonicalRelative(relative) || !/\.(?:[cm]?js|d\.ts)$/.test(relative)) return false;
+  if (project === 'browser') return /^(?:tools\/|assets\/theme-bootstrap\.|docs\/guides\/prompts\/)/.test(relative);
+  return /^(?:scripts\/|eslint\.config\.)/.test(relative)
+    && !relative.startsWith('scripts/archive/') && !relative.includes('/vendor/');
+}
+
 function readManifest(file: string): BuildManifest | undefined {
   try {
     const value: unknown = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -88,13 +130,11 @@ function readManifest(file: string): BuildManifest | undefined {
       || !Object.values(value.outputs).every(item => typeof item === 'string')) return;
     const outputs = value.outputs as Record<string, string>;
     const queries = value.queries;
-    const cache: BuildRecord | undefined = value.version === 2 && typeof value.fingerprint === 'string'
+    const cache: BuildRecord | undefined = value.version === 3 && typeof value.fingerprint === 'string'
       && Array.isArray(queries) && queries.length > 0
       && queries.every((query: unknown): query is FilesystemQuery => isRecord(query) && filesystemMethods.some(method => method === query.method)
         && Array.isArray(query.args) && typeof query.args[0] === 'string' && typeof query.value === 'string')
-      ? { version: 2, fingerprint: value.fingerprint, queries, outputs } : undefined;
-    // Output ownership survives cache invalidation. Only the current input
-    // schema can certify a hit; unchanged orphan outputs can still be retired.
+      ? { version: 3, fingerprint: value.fingerprint, queries, outputs } : undefined;
     return { outputs, cache };
   } catch { return; }
 }
@@ -103,24 +143,40 @@ function filesystemValue(method: FilesystemMethod, value: unknown): string {
   return method === 'readFile' && typeof value === 'string' ? digest(value) : JSON.stringify(value) ?? 'undefined';
 }
 
-/** Replay the compiler's reads and resolution probes before allocating another AST.
- * Missing candidates, directory enumeration and package metadata matter too: a new
- * source can change module resolution even when every previously read file is unchanged.
- */
+function probeFilesystem(method: FilesystemMethod, rawArgs: unknown[]): unknown {
+  const target = String(rawArgs[0]);
+  if (method === 'readFile') {
+    try { return fs.readFileSync(target, 'utf8'); } catch { return undefined; }
+  }
+  if (method === 'fileExists') {
+    try { return fs.statSync(target).isFile(); } catch { return false; }
+  }
+  if (method === 'directoryExists') {
+    try { return fs.statSync(target).isDirectory(); } catch { return false; }
+  }
+  if (method === 'realpath') {
+    try { return fs.realpathSync(target); } catch { return target; }
+  }
+  if (method === 'getDirectories') {
+    try {
+      return fs.readdirSync(target, { withFileTypes: true })
+        .filter(ent => ent.isDirectory())
+        .map(ent => ent.name)
+        .sort();
+    } catch { return []; }
+  }
+  return undefined;
+}
+
+/** Replay the compiler's reads and probes using node:fs directly (no TypeScript import on warm hit). */
 function inputsCurrent(queries: FilesystemQuery[]): boolean {
   try {
-    return queries.every(query => {
-      const operation = ts.sys[query.method];
-      return operation && filesystemValue(query.method,
-        Reflect.apply(operation, ts.sys, query.args.map(arg => arg === null ? undefined : arg))) === query.value;
-    });
+    return queries.every(query => filesystemValue(query.method, probeFilesystem(query.method, query.args)) === query.value);
   } catch { return false; }
 }
 
-function recordingHost(options: ts.CompilerOptions, queries: Map<string, FilesystemQuery>): ts.CompilerHost {
+function recordingHost(ts: typeof tsTypes, options: tsTypes.CompilerOptions, queries: Map<string, FilesystemQuery>): tsTypes.CompilerHost {
   const host = ts.createCompilerHost(options);
-  // Programs for classic browser scripts keep separate scopes, but read the
-  // same libraries. Reuse filesystem results only within this synchronous build.
   const values = new Map<string, unknown>();
   for (const method of filesystemMethods) {
     const operation = host[method];
@@ -137,107 +193,180 @@ function recordingHost(options: ts.CompilerOptions, queries: Map<string, Filesys
   return host;
 }
 
-function sourceForOutput(relative: string): string {
-  return relative.replace(/\.d\.ts$/, '.ts').replace(/\.mjs$/, '.mts')
-    .replace(/\.cjs$/, '.cts').replace(/\.js$/, '.ts');
+/** Fast browser-project fingerprint check that avoids importing TypeScript on a warm cache hit. */
+function browserQuickFingerprint(root: string, builderHash: string, dependencyHash: string | null): string {
+  const configText = fs.readFileSync(path.join(root, PROJECTS.browser), 'utf8');
+  const roots: string[] = [];
+  const walk = (dir: string, recursive: boolean) => {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) { if (recursive && ent.name !== 'node_modules') walk(full, true); }
+      else if (ent.isFile() && ent.name.endsWith('.ts') && !ent.name.endsWith('.d.ts')) roots.push(posix(full));
+    }
+  };
+  walk(path.join(root, 'tools'), true);
+  if (fs.existsSync(path.join(root, 'assets/theme-bootstrap.ts'))) roots.push(posix(path.join(root, 'assets/theme-bootstrap.ts')));
+  walk(path.join(root, 'docs/guides/prompts'), false);
+  roots.sort();
+  return digest(JSON.stringify({ builder: builderHash, config: configText, dependencies: dependencyHash, roots }));
 }
 
-function ownedOutput(project: ProjectName, relative: string): boolean {
-  if (!canonicalRelative(relative) || !/\.(?:[cm]?js|d\.ts)$/.test(relative)) return false;
-  if (project === 'browser') return /^(?:tools\/|assets\/theme-bootstrap\.|docs\/guides\/prompts\/)/.test(relative);
-  return /^(?:scripts\/|eslint\.config\.)/.test(relative)
-    && !relative.startsWith('scripts/archive/') && !relative.includes('/vendor/');
+function cleanupLegacyShadowFiles(root: string): void {
+  const legacyRecord = path.join(root, '.cache/typescript-build/node.json');
+  const legacyEslint = path.join(root, 'eslint.config.mjs');
+  const legacyWorkflow = path.join(root, 'scripts/workflow.js');
+  if (!fs.existsSync(legacyRecord) && !fs.existsSync(legacyEslint) && !fs.existsSync(legacyWorkflow)) return;
+  if (fs.existsSync(legacyRecord)) fs.unlinkSync(legacyRecord);
+  if (fs.existsSync(legacyEslint)) fs.unlinkSync(legacyEslint);
+  const walk = (folder: string) => {
+    const dir = path.join(root, folder);
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const relative = `${folder}/${ent.name}`;
+      if (ent.isDirectory()) {
+        if (relative === 'scripts/archive' || relative === 'scripts/maintenance/ui-shots' || ent.name === 'vendor') continue;
+        walk(relative);
+      } else if (ent.isFile() && /\.(?:[cm]?js|d\.ts)$/.test(ent.name) && !RETAINED_SCRIPT_JS.has(relative)) {
+        if (fs.existsSync(path.join(root, sourceForOutput(relative))) || relative === 'scripts/workflow.js') {
+          const file = buildPath(root, relative);
+          if (fs.existsSync(file)) fs.unlinkSync(file);
+        }
+      }
+    }
+  };
+  walk('scripts');
+}
+
+async function ensureCompatOutputs(root: string, force: boolean): Promise<BuildResult> {
+  let built = 0;
+  const total = Object.keys(COMPAT_FORWARDERS).length + STANDALONE_WORKERS.length;
+  for (const [relative, content] of Object.entries(COMPAT_FORWARDERS)) {
+    const target = buildPath(root, relative);
+    if (!force && fs.existsSync(target) && fs.readFileSync(target, 'utf8') === content) continue;
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, content, 'utf8');
+    built++;
+  }
+  const cacheFile = buildPath(root, '.cache/typescript-build/compat.json');
+  let cache: Record<string, { sourceSha: string; outputSha: string }> = {};
+  try {
+    const raw = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+    if (isRecord(raw)) cache = raw as typeof cache;
+  } catch { /* fresh cache */ }
+  let cacheDirty = false;
+  for (const worker of STANDALONE_WORKERS) {
+    const srcFile = path.join(root, worker.source);
+    const outFile = buildPath(root, worker.output);
+    const srcText = fs.readFileSync(srcFile, 'utf8');
+    const sourceSha = digest(srcText);
+    const entry = cache[worker.output];
+    if (!force && entry?.sourceSha === sourceSha && fs.existsSync(outFile)
+      && digest(fs.readFileSync(outFile)) === entry.outputSha) {
+      continue;
+    }
+    const ts = await loadTypeScript();
+    const result = ts.transpileModule(srcText, {
+      fileName: srcFile,
+      compilerOptions: {
+        target: ts.ScriptTarget.ES2022,
+        module: ts.ModuleKind.NodeNext,
+        moduleResolution: ts.ModuleResolutionKind.NodeNext,
+        isolatedModules: true,
+        sourceMap: false,
+      },
+    });
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    if (!fs.existsSync(outFile) || fs.readFileSync(outFile, 'utf8') !== result.outputText) {
+      fs.writeFileSync(outFile, result.outputText, 'utf8');
+    }
+    cache[worker.output] = { sourceSha, outputSha: digest(result.outputText) };
+    cacheDirty = true;
+    built++;
+  }
+  if (cacheDirty) {
+    fs.mkdirSync(path.dirname(cacheFile), { recursive: true });
+    fs.writeFileSync(cacheFile, `${JSON.stringify(cache, null, 2)}\n`);
+  }
+  return { project: 'compat', sources: total, outputs: total, cached: built === 0 };
 }
 
 /** No output is published until every selected project passes type checking. */
-function buildProjects(root: string, options: BuildOptions = {}): BuildResult[] {
+async function buildProjects(root: string, options: BuildOptions = {}): Promise<BuildResult[]> {
   root = fs.realpathSync(root);
+  const selected: ProjectName[] = options.projects ?? (options.check ? ['node', 'browser'] : ['browser']);
   const pending: Array<{ project: ProjectName; recordFile: string; previous?: BuildManifest;
     record: BuildRecord; contents: Map<string, string> }> = [];
   const results: BuildResult[] = [];
   const lock = path.join(root, 'package-lock.json');
   const builderHash = digest(fs.readFileSync(fileURLToPath(import.meta.url)));
   const dependencyHash = fs.existsSync(lock) ? digest(fs.readFileSync(lock)) : null;
-  for (const project of options.projects || Object.keys(PROJECTS) as ProjectName[]) {
-    const parsed = loadProject(root, project);
-    const fingerprint = digest(JSON.stringify({ compiler: ts.version, options: parsed.options,
-      builder: builderHash, roots: parsed.fileNames,
-      config: fs.readFileSync(path.join(root, PROJECTS[project]), 'utf8'),
-      dependencies: dependencyHash }));
+
+  for (const project of selected) {
     const recordFile = buildPath(root, `.cache/typescript-build/${project}.json`);
     const previous = readManifest(recordFile);
     const cachedRecord = previous?.cache;
+    // Fast warm-hit path for browser project without loading the 9MB TypeScript compiler.
+    if (project === 'browser' && !options.check && !options.force && cachedRecord) {
+      const quickFingerprint = browserQuickFingerprint(root, builderHash, dependencyHash);
+      if (cachedRecord.fingerprint === quickFingerprint
+        && inputsCurrent(cachedRecord.queries)
+        && Object.entries(cachedRecord.outputs).every(([relative, hash]) => {
+          if (!ownedOutput(project, relative)) return false;
+          const file = buildPath(root, relative);
+          return fs.existsSync(file) && digest(fs.readFileSync(file)) === hash;
+        })) {
+        const count = Object.keys(cachedRecord.outputs).length;
+        results.push({ project, sources: count, outputs: count, cached: true });
+        continue;
+      }
+    }
+
+    const ts = await loadTypeScript();
+    const parsed = loadProject(ts, root, project);
+    const fingerprint = project === 'browser'
+      ? browserQuickFingerprint(root, builderHash, dependencyHash)
+      : digest(JSON.stringify({ compiler: ts.version, options: parsed.options, builder: builderHash,
+          roots: parsed.fileNames, config: fs.readFileSync(path.join(root, PROJECTS[project]), 'utf8'),
+          dependencies: dependencyHash }));
     const expected = new Set(parsed.fileNames.filter(file => !file.endsWith('.d.ts'))
       .flatMap(file => {
         const relative = relativeInside(root, outputForSource(file));
         return parsed.options.declaration ? [relative, relative.replace(/\.js$/, '.d.ts')] : [relative];
       }));
-    const cached = !options.check && !options.force && cachedRecord?.fingerprint === fingerprint
-      && expected.size === Object.keys(cachedRecord.outputs).length
-      && inputsCurrent(cachedRecord.queries)
-      && [...expected].every(relative => {
-        if (!ownedOutput(project, relative) || !cachedRecord.outputs[relative]) return false;
-        const file = buildPath(root, relative);
-        return fs.existsSync(file) && digest(fs.readFileSync(file)) === cachedRecord.outputs[relative];
-      });
-    if (cached) {
-      results.push({ project, sources: parsed.fileNames.length, outputs: expected.size, cached: true });
-      continue;
-    }
-    // Classic browser scripts execute on different pages, in their own scopes.
+
     const groups = project === 'browser' ? parsed.fileNames.map(file => [file]) : [parsed.fileNames];
-    const isolatedEmit = project === 'node';
     const queries = new Map<string, FilesystemQuery>();
-    const compilerOptions = { ...parsed.options, noEmit: isolatedEmit,
-      ...(isolatedEmit ? { isolatedModules: true, allowImportingTsExtensions: true } : {}),
+    const compilerOptions = { ...parsed.options, noEmit: options.check || project === 'node',
       noEmitOnError: true, sourceMap: false, declarationMap: false, incremental: false };
-    const host = recordingHost(compilerOptions, queries);
+    const host = recordingHost(ts, compilerOptions, queries);
     const programs = groups.map(files => ts.createProgram(files, compilerOptions, host));
     const contents = new Map<string, string>();
     const ownedSources = new Set(parsed.fileNames.map(file => path.resolve(file)));
     for (const program of programs) {
       const diagnostics = ts.getPreEmitDiagnostics(program);
-      if (diagnostics.length) throw new Error(formatDiagnostics(diagnostics, root));
-      if (options.check) continue;
-      if (isolatedEmit) {
-        // Full strict checking above includes native TypeScript imports from maintenance helpers.
-        // Transform those checked sources without repeating per-file diagnostics
-        // or rewriting their working import paths.
-        for (const sourceFile of parsed.fileNames.filter(file => !file.endsWith('.d.ts'))) {
-          const source = program.getSourceFile(sourceFile);
-          if (!source) throw new Error(`Missing checked source: ${sourceFile}`);
-          const result = ts.transpileModule(source.text, {
-            fileName: sourceFile,
-            compilerOptions: { ...parsed.options, noEmit: false, noEmitOnError: false,
-              isolatedModules: true, allowImportingTsExtensions: false, declaration: false,
-              declarationMap: false, sourceMap: false, incremental: false },
-          });
-          const relative = relativeInside(root, outputForSource(sourceFile));
-          if (!ownedOutput(project, relative)) throw new Error(`Unexpected ${project} output: ${relative}`);
-          contents.set(relative, result.outputText);
-        }
-        continue;
-      }
+      if (diagnostics.length) throw new Error(formatDiagnostics(ts, diagnostics, root));
+      if (options.check || project === 'node') continue;
       const emitted = program.emit(undefined, (file, text, _bom, _error, sourceFiles) => {
-        // Pure type imports from the SPA
-        // participate in checking but must not create a second set of runtime files.
         if (!sourceFiles?.some(source => ownedSources.has(path.resolve(source.fileName)))) return;
         const relative = relativeInside(root, file);
         if (!ownedOutput(project, relative)) throw new Error(`Unexpected ${project} output: ${relative}`);
         contents.set(relative, text);
       });
-      if (emitted.emitSkipped || emitted.diagnostics.length) throw new Error(formatDiagnostics(emitted.diagnostics, root) || `Emit failed: ${project}`);
+      if (emitted.emitSkipped || emitted.diagnostics.length) {
+        throw new Error(formatDiagnostics(ts, emitted.diagnostics, root) || `Emit failed: ${project}`);
+      }
     }
-    if (!options.check) {
+    if (!options.check && project === 'browser') {
       if (expected.size !== contents.size || [...expected].some(relative => !contents.has(relative))) {
         throw new Error(`${project}: source/output inventory is incomplete`);
       }
-      pending.push({ project, recordFile, previous, contents, record: { version: 2, fingerprint, queries: [...queries.values()],
+      pending.push({ project, recordFile, previous, contents, record: { version: 3, fingerprint, queries: [...queries.values()],
         outputs: Object.fromEntries([...contents].map(([file, text]) => [file, digest(text)])) } });
     }
-    results.push({ project, sources: parsed.fileNames.length, outputs: options.check ? 0 : contents.size, cached: false });
+    results.push({ project, sources: parsed.fileNames.length, outputs: options.check || project === 'node' ? 0 : contents.size, cached: false });
   }
-  // Preflight every managed path before publishing any selected project's files.
+
   for (const item of pending) {
     for (const relative of new Set([...item.contents.keys(), ...Object.keys(item.previous?.outputs || {})])) {
       if (ownedOutput(item.project, relative)) buildPath(root, relative);
@@ -254,26 +383,18 @@ function buildProjects(root: string, options: BuildOptions = {}): BuildResult[] 
       if (item.contents.has(relative) || !ownedOutput(item.project, relative)
         || fs.existsSync(path.join(root, sourceForOutput(relative)))) continue;
       const file = buildPath(root, relative);
-      // Only remove a stale output previously produced by this builder, unchanged.
       if (fs.existsSync(file) && digest(fs.readFileSync(file)) === hash) fs.unlinkSync(file);
     }
     fs.mkdirSync(path.dirname(item.recordFile), { recursive: true });
     buildPath(root, relativeInside(root, item.recordFile));
     fs.writeFileSync(item.recordFile, `${JSON.stringify(item.record, null, 2)}\n`);
-    if (item.project === 'node') {
-      for (const folder of ['scripts/maintenance', 'scripts/lib']) {
-        const dir = path.join(root, folder);
-        if (!fs.existsSync(dir)) continue;
-        for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-          if (!ent.isFile() || !/\.(?:[cm]?js|d\.ts)$/.test(ent.name)) continue;
-          const relative = `${folder}/${ent.name}`;
-          if (item.contents.has(relative) || fs.existsSync(path.join(root, sourceForOutput(relative)))) continue;
-          const file = buildPath(root, relative);
-          if (fs.existsSync(file)) fs.unlinkSync(file);
-        }
-      }
-    }
   }
+
+  if (!options.check && !options.projects) {
+    cleanupLegacyShadowFiles(root);
+    results.push(await ensureCompatOutputs(root, Boolean(options.force)));
+  }
+
   if (!options.quiet) for (const result of results) {
     console.log(`[typescript] ${result.project}: ${result.sources} sources; ${options.check ? 'checked' : result.cached ? 'current' : `${result.outputs} outputs built`}`);
   }
@@ -281,7 +402,7 @@ function buildProjects(root: string, options: BuildOptions = {}): BuildResult[] 
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
-  try {
+  (async () => {
     const options: BuildOptions = {};
     for (let index = 2; index < process.argv.length; index++) {
       const argument = process.argv[index];
@@ -292,13 +413,13 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
         if (!project || !(project in PROJECTS)) throw new Error('Project must be node or browser');
         (options.projects ||= []).push(project as ProjectName);
       } else if (argument === '--help' || argument === '--plan') {
-        console.log('build-node.mts [--check] [--force] [--project node|browser]\nStrictly check and compile source files in place. --check writes nothing.\nProjects: ' + Object.values(PROJECTS).join(', '));
+        console.log('build-node.mts [--check] [--force] [--project node|browser]\nCompiles browser-target scripts and runtime compat shims; Node scripts run natively on Node 24+. --check strictly checks both projects without writing.\nProjects: ' + Object.values(PROJECTS).join(', '));
         process.exit(0);
       } else throw new Error(`Unknown argument: ${argument}`);
     }
-    buildProjects(defaultRoot, options);
-  } catch (error) {
+    await buildProjects(defaultRoot, options);
+  })().catch(error => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;
-  }
+  });
 }

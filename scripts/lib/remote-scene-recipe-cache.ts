@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 import fs from 'node:fs';
 import { registerHooks } from 'node:module';
 import { availableParallelism } from 'node:os';
@@ -5,16 +7,16 @@ import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { Worker, parentPort, workerData } from 'node:worker_threads';
-import safe = require('./delivery-paths');
-import type { CompiledRecipe, Row } from './remote-scene-recipes';
+import * as safe from './delivery-paths.ts';
+import type { CompiledRecipe, Row } from './remote-scene-recipes.ts';
 
 const FILE = 'remote-scene-recipes.sqlite';
 const CACHE = 'runtime/desktop-build-cache';
-const COMPILER = './remote-scene-recipes';
+const COMPILER = './remote-scene-recipes.ts';
 type Job = { recipeRows: SharedArrayBuffer; lane: number; lanes: number; compilerSha256: string };
 type PackedRecipes = { data: Uint8Array; entries: (Omit<CompiledRecipe, 'data'> & { start: number; end: number })[] };
 type CacheReceipt = { inputs: string; sha256: string; count: number };
-let loaded: { compiler: typeof import('./remote-scene-recipes'); files: string[]; digest: string } | undefined;
+let loaded: { compiler: typeof import('./remote-scene-recipes.ts'); files: string[]; digest: string } | undefined;
 
 function compilerDigest(files: string[]) {
   const hash = createHash('sha256').update(JSON.stringify(process.versions));
@@ -24,7 +26,7 @@ function compilerDigest(files: string[]) {
 
 function loadCompiler() {
   if (!loaded) {
-    const files = new Set([__filename, path.resolve(__dirname, '../../package.json')]);
+    const files = new Set([import.meta.filename, path.resolve(import.meta.dirname, '../../package.json')]);
     // CommonJS's module.children omits transitive ES module imports.
     const hooks = registerHooks({
       resolve(specifier, context, next) {
@@ -34,7 +36,7 @@ function loadCompiler() {
       },
     });
     try {
-      const compiler: typeof import('./remote-scene-recipes') = require(COMPILER);
+      const compiler: typeof import('./remote-scene-recipes.ts') = require(COMPILER);
       const dependencies = [...files].sort();
       loaded = { compiler, files: dependencies, digest: compilerDigest(dependencies) };
     } finally {
@@ -67,7 +69,7 @@ async function parallelRecipes(rows: Buffer, lanes: number, compilerSha256: stri
   const workers: Worker[] = [];
   try {
     const batches = await Promise.all(Array.from({ length: lanes }, (_, lane) => new Promise<PackedRecipes>((resolve, reject) => {
-      const worker = new Worker(__filename, { workerData: { recipeRows, lane, lanes, compilerSha256 } satisfies Job });
+      const worker = new Worker(import.meta.filename, { workerData: { recipeRows, lane, lanes, compilerSha256 } satisfies Job });
       workers.push(worker);
       worker.once('message', resolve);
       worker.once('error', reject);
@@ -116,7 +118,7 @@ function save(root: string, file: string, inputs: string, count: number) {
 export async function stageRemoteSceneRecipes(root: string, gateway: string, rows: Row[], local: boolean, logger: (message: string) => void) {
   const destination = path.join(gateway, FILE);
   if (!local) {
-    const compiler: typeof import('./remote-scene-recipes') = require(COMPILER);
+    const compiler: typeof import('./remote-scene-recipes.ts') = require(COMPILER);
     return compiler.writeRecipes(destination, compiler.compileRecipes(rows));
   }
   const { compiler, files, digest } = loadCompiler();

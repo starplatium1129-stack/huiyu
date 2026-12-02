@@ -1,9 +1,9 @@
 /** Byte preservation for this pinned native dependency audit, not a general
  * repository exemption mechanism. The caller supplies index or worktree bytes. */
-import fs = require('node:fs');
-import path = require('node:path');
-import crypto = require('node:crypto');
-import safe = require('./delivery-paths');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import * as safe from './delivery-paths.ts';
 
 const NATIVE_MANIFEST = 'runtime-rs/native-dependencies.windows-x64.json';
 const MATERIAL_ROOT = 'runtime-rs/native-licenses/';

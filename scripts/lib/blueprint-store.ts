@@ -1,4 +1,6 @@
-import { writeTextAtomic } from './atomic-files';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { writeTextAtomic } from './atomic-files.ts';
 
 type Blueprint = { characterId?: any; [key: string]: any };
 type BlueprintManifestEntry = { file: string; franchise?: any; count?: number };
@@ -16,10 +18,10 @@ type BlueprintManifest = { version?: number; files: BlueprintManifestEntry[] };
  * 新增系列/角色场景 = 往对应系列分片文件写入/追加；
  * 聚合产物在网关启动及 CI 中可由 ensure-data-build 自动自愈重建。
  */
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { resolveContentRoot }: typeof import('./content-contract-root') = require('./content-contract-root');
-const { franchiseSlug, loadPopularShards }: typeof import('./popular-store') = require('./popular-store');
+import fs from 'fs';
+import path from 'path';
+import { resolveContentRoot } from './content-contract-root.ts';
+import { franchiseSlug, loadPopularShards } from './popular-store.ts';
 
 const root = resolveContentRoot();
 const dataDir = path.join(root, 'data');
@@ -46,7 +48,7 @@ function readManifest() {
 }
 
 function loadBlueprintShards() {
-  const catalog = require('./catalog-snapshot') as typeof import('./catalog-snapshot');
+  const catalog = require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts');
   const records = catalog.read(root);
   if (records) {
     const view = catalog.views(records);
@@ -85,7 +87,7 @@ function aggregateIsCurrent() {
 /** 聚合 -> 分片（拆解回写）：依据 popular 体系的角色 franchise 归属，
  *  按系列拆分写入 data/blueprints/<franchise-slug>.json。 */
 function writeBlueprintShards() {
-  (require('./catalog-snapshot') as typeof import('./catalog-snapshot')).assertLegacyWrite(root);
+  (require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts')).assertLegacyWrite(root);
   const aggregate = readJson(aggregatePath);
   const blueprints = Array.isArray(aggregate.blueprints) ? aggregate.blueprints : [];
 
@@ -166,14 +168,4 @@ function writeBlueprintShards() {
   return blueprints.length;
 }
 
-export = {
-  aggregatePath,
-  manifestPath,
-  shardsDir,
-  aggregateIsCurrent,
-  jsonText,
-  loadBlueprintShards,
-  readJson,
-  writeBlueprintAggregate,
-  writeBlueprintShards,
-};
+export { aggregatePath, manifestPath, shardsDir, aggregateIsCurrent, jsonText, loadBlueprintShards, readJson, writeBlueprintAggregate, writeBlueprintShards };

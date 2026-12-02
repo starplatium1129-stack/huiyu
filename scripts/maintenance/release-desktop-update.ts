@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage, errorOutput as runtimeErrorOutput } from '../lib/runtime-errors';
-import { timeDesktopBuild } from '../lib/desktop-build-timing';
-import { hashInstallerFile, verifyUpdaterSignature } from '../lib/installer-integrity';
-import safe = require('../lib/delivery-paths');
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage, errorOutput as runtimeErrorOutput } from '../lib/runtime-errors.ts';
+import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
+import { hashInstallerFile, verifyUpdaterSignature } from '../lib/installer-integrity.ts';
+import * as safe from '../lib/delivery-paths.ts';
 
 /**
  * 桌面端更新发布（2026-08-29 产品运营审计 P1：Tauri updater 落地）。
@@ -20,15 +21,15 @@ import safe = require('../lib/delivery-paths');
  *           版本时提示，日常发版必须 bump，否则永远检不到更新。
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { execFileSync }: typeof import('child_process') = require('child_process');
-const { resolveNpmInvocation }: typeof import('./desktop-stage-resources') = require('./desktop-stage-resources');
+import fs from 'fs';
+import path from 'path';
+import { execFileSync } from 'child_process';
+import { resolveNpmInvocation } from './desktop-stage-resources.ts';
 
 // 盘符大写归一（2026-08-31 破案）：bash 会话下 __dirname 可能带小写盘符 e:\，
 // 作为 execFileSync 的 cwd 会让 npm/vite 模块 ID 盘符分裂，build 秒失败且零输出。
 // 与工作区记忆配方一致：大写 cwd 一切正常。
-const ROOT = path.resolve(__dirname, '..', '..').replace(/^([a-z]):/i, (_: any, letter: any) => letter.toUpperCase() + ':');
+const ROOT = path.resolve(import.meta.dirname, '..', '..').replace(/^([a-z]):/i, (_: any, letter: any) => letter.toUpperCase() + ':');
 const KEY_FILE = process.env.TAURI_SIGNING_PRIVATE_KEY_PATH || path.join(ROOT, 'runtime', 'keys', 'aics-updater.key');
 const OUT_DIR = path.join(ROOT, 'runtime', 'desktop-updates');
 const BUNDLE_DIR = path.join(ROOT, 'desktop-tauri', 'src-tauri', 'target', 'release', 'bundle', 'nsis');
@@ -47,8 +48,8 @@ const RESOURCE_PROFILE = FULL_RESOURCES ? 'full' : (RESOURCE_PROFILE_ARG || proc
 const INSTALL_DIR_INDEX = process.argv.indexOf('--install-dir');
 const INSTALL_DIR = INSTALL_DIR_INDEX < 0 ? undefined : process.argv[INSTALL_DIR_INDEX + 1];
 const RELEASE_REPOSITORY = 'starplatium1129-stack/huiyu';
-const binding: typeof import('../lib/desktop-build-binding') = require('../lib/desktop-build-binding');
-const { assertNativeReleaseIntegrity }: typeof import('./desktop-rust-inputs') = require('./desktop-rust-inputs');
+import * as binding from '../lib/desktop-build-binding.ts';
+import { assertNativeReleaseIntegrity } from './desktop-rust-inputs.ts';
 const MANUAL_MARKER = '<!-- huiyu-release-mode: manual -->';
 
 function ghCommand() {
@@ -227,14 +228,14 @@ async function main() {
   if (INSTALL_DIR_INDEX >= 0 && !UPGRADE_ONLY) fail('--install-dir 仅用于 --upgrade-only 本机升级封装');
   if (UPGRADE_ONLY) return safe.withLocalFileHashes(async () => {
     if (!SKIP_BUILD) {
-      const status = await (require('./run-tauri') as typeof import('./run-tauri')).runTauri(['build', '--local', '--no-bundle', '--ci', '--no-sign']);
+      const status = await (require('./run-tauri.ts') as typeof import('./run-tauri.ts')).runTauri(['build', '--local', '--no-bundle', '--ci', '--no-sign']);
       if (status !== 0) throw Error('Local desktop build failed');
     }
-    const upgrade = await (require('../lib/desktop-upgrade-installer') as typeof import('../lib/desktop-upgrade-installer'))
+    const upgrade = await (require('../lib/desktop-upgrade-installer.ts') as typeof import('../lib/desktop-upgrade-installer.ts'))
       .buildUpgradeInstaller(ROOT, { installDir: INSTALL_DIR, local: true, prepareInstallerAssets: SKIP_BUILD });
     const version = readPackage().version;
     const executable = path.join(OUT_DIR, `AI-CG-Studio_${version}_x64-local-upgrade-setup.exe`);
-    const modern = require('./build-modern-installer') as typeof import('./build-modern-installer');
+    const modern = require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts');
     const wrapper = await timeDesktopBuild('local upgrade wrapper', () => modern.buildModernInstaller({ payload: upgrade.payload, output: executable,
       upgradeVerifier: upgrade.verifier, nsisFile: upgrade.nsisFile, checkpoint: upgrade.checkpoint }));
     fs.writeFileSync(`${executable}.sha256`, `${hashInstallerFile(executable, 'sha256').toString('hex').toUpperCase()}  ${path.basename(executable)}\n`);
@@ -256,9 +257,9 @@ async function main() {
         `(Get-Item -LiteralPath '${binary.replace(/'/g, "''")}').VersionInfo.ProductVersion`],
       { encoding: 'utf8', windowsHide: true }).trim();
       if (binaryVersion !== version) fail(`已构建程序版本 ${binaryVersion} 与发行版本 ${version} 不一致，请完整构建`);
-      execFileSync(process.execPath, [path.join(ROOT, 'scripts/maintenance/build-game-installer.js')], { cwd: ROOT, stdio: 'inherit' });
+      execFileSync(process.execPath, [path.join(ROOT, 'scripts/maintenance/build-game-installer.ts')], { cwd: ROOT, stdio: 'inherit' });
     }
-    const buildEnv = (require('../lib/desktop-build-environment') as typeof import('../lib/desktop-build-environment')).desktopBuildEnvironment();
+    const buildEnv = (require('../lib/desktop-build-environment.ts') as typeof import('../lib/desktop-build-environment.ts')).desktopBuildEnvironment();
     if (!['full', 'base', 'slim'].includes(RESOURCE_PROFILE)) fail(`未知资源档位: ${RESOURCE_PROFILE}（slim|full|base）`);
     buildEnv.AICS_DESKTOP_RESOURCE_PROFILE = RESOURCE_PROFILE;
     if (MANUAL) {
@@ -297,7 +298,7 @@ async function main() {
   if (PUBLISH) assertNativeReleaseIntegrity(path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway'));
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  const upgrade = FULL_ONLY ? null : await (require('../lib/desktop-upgrade-installer') as typeof import('../lib/desktop-upgrade-installer')).buildUpgradeInstaller(ROOT);
+  const upgrade = FULL_ONLY ? null : await (require('../lib/desktop-upgrade-installer.ts') as typeof import('../lib/desktop-upgrade-installer.ts')).buildUpgradeInstaller(ROOT);
   const variants = [
     { kind:'full', payload:path.join(BUNDLE_DIR, artifact.exe), verifier:undefined },
     ...(upgrade ? [{ kind:'upgrade', payload:upgrade.payload, verifier:upgrade.verifier }] : []),
@@ -308,7 +309,7 @@ async function main() {
   signerEnv.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ??= '';
   delete signerEnv.TAURI_SIGNING_PRIVATE_KEY;
   const updater = JSON.parse(fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')).plugins.updater;
-  const modern = require('./build-modern-installer') as typeof import('./build-modern-installer');
+  const modern = require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts');
   const names = installerNames(version);
   for (const variant of variants) {
     const exeName = variant.kind === 'full' ? names.full : names.upgrade;
@@ -354,4 +355,4 @@ async function main() {
   }
 }
 
-if (require.main === module) main().catch(error => { console.error(runtimeErrorMessage(error)); process.exitCode = 1; });
+if (import.meta.main) main().catch(error => { console.error(runtimeErrorMessage(error)); process.exitCode = 1; });

@@ -1,19 +1,18 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import type { AuditComparison, AuditDetails, AuditReport, JsonRecord, RepositoryWorktree, VerifiedFile } from '../lib/delivery-types';
-'use strict';
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-const { WORKFLOWS }: typeof import('../workflow') = require('../workflow');
-const { formatReport }: typeof import('../lib/delivery-report-format') = require('../lib/delivery-report-format');
-const { state, get }: typeof import('../lib/delivery-state') = require('../lib/delivery-state');
-const { object }: typeof import('../lib/delivery-paths') = require('../lib/delivery-paths');
-const { inspectTracking, inspectGate }: typeof import('../lib/delivery-freshness') = require('../lib/delivery-freshness');
-const { inspectHandoff }: typeof import('../lib/delivery-handoff') = require('../lib/delivery-handoff');
-const { validateSnapshot }: typeof import('../lib/delivery-identity') = require('../lib/delivery-identity');
-const { isReboundGate }: typeof import('../lib/delivery-finalize') = require('../lib/delivery-finalize');
-const ROOT = path.resolve(__dirname, '../..');
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import type { AuditComparison, AuditDetails, AuditReport, JsonRecord, RepositoryWorktree, VerifiedFile } from '../lib/delivery-types.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { WORKFLOWS } from '../workflow.ts';
+import { formatReport } from '../lib/delivery-report-format.ts';
+import { state, get } from '../lib/delivery-state.ts';
+import { object } from '../lib/delivery-paths.ts';
+import { inspectTracking, inspectGate } from '../lib/delivery-freshness.ts';
+import { inspectHandoff } from '../lib/delivery-handoff.ts';
+import { validateSnapshot } from '../lib/delivery-identity.ts';
+import { isReboundGate } from '../lib/delivery-finalize.ts';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const text = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 const help = 'audit:delivery --evidence <JSON> [--require <gate.path>] [--expect-commit <SHA>] [--expect-build <field=SHA256>] [--root <directory>] [--json] [--help] [--plan]\n--require 可重复；路径相对于证据根对象。未指定时识别 fullGate/gate/checks.fullGate/checks.gateFull。退出 0=记录检查通过，1=错误，2=输入错误，3=仍有未知/未运行/待验。只读，不执行推荐命令。';
 type Options = {
@@ -302,4 +301,4 @@ function main(args: string[]) {
   console.log(o.json ? JSON.stringify(r, null, 2) : formatReport(r));
   return r.exitCode;
 }
-if (require.main === module) process.exitCode = main(process.argv.slice(2));
+if (import.meta.main) process.exitCode = main(process.argv.slice(2));

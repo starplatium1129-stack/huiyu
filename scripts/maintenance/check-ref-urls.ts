@@ -1,13 +1,12 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
-import { PathLike } from 'node:fs';
+import type { PathLike } from 'node:fs';
 
 // 与网关共用参考图根目录；缺素材仍然失败，不将开发机缺图变成虚假通过。
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { resolveCharRefRoot }: typeof import('../lib/content/asset-roots') = require('../lib/content/asset-roots');
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import fs from 'fs';
+import path from 'path';
+import { resolveCharRefRoot } from '../lib/content/asset-roots.ts';
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 
 function auditReferenceView(data: { [s: string]: any; }|ArrayLike<any>, root: string, env: any = process.env) {
   const appRoot = path.resolve(env.AICS_APP_ROOT || root);
@@ -140,5 +139,5 @@ function main(args: any = process.argv.slice(2)) {
   return 0;
 }
 
-if (require.main === module) process.exitCode = main();
-export = { auditReferenceView };
+if (import.meta.main) process.exitCode = main();
+export { auditReferenceView };

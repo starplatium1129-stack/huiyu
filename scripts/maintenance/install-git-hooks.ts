@@ -1,16 +1,15 @@
-'use strict';
 
 /**
  * scripts/maintenance/install-git-hooks.js —— postinstall 挂钩。
  * 清理指向已移除目录的旧配置，保留用户自设钩子。
  */
 
-const { execFileSync }: typeof import('child_process') = require('child_process');
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
+import { execFileSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
 import type { ExecFileSyncOptionsWithStringEncoding } from 'node:child_process';
 function migrateHooks() {
-  const root = path.resolve(__dirname, '../..');
+  const root = path.resolve(import.meta.dirname, '../..');
   const options: ExecFileSyncOptionsWithStringEncoding = { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true };
   let configured;
   try {
@@ -23,4 +22,4 @@ function migrateHooks() {
   return 'removed obsolete .githooks override';
 }
 
-if (require.main === module) console.log(`[hooks] ${migrateHooks()}`);
+if (import.meta.main) console.log(`[hooks] ${migrateHooks()}`);

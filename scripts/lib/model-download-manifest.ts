@@ -1,5 +1,5 @@
-import imageResources from '../../tools/inference/managed-image-resources.json'
-import setupModels from '../../runtime-rs/src/control/setup-models.json'
+import imageResources from '../../tools/inference/managed-image-resources.json' with { type: 'json' }
+import setupModels from '../../runtime-rs/src/control/setup-models.json' with { type: 'json' }
 
 /** Publisher metadata checked on 2026-09-30; no model weights were downloaded.
  * Revisions and digests describe the app's exact workflow, not each upstream's latest model.

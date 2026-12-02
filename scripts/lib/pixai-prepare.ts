@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
-import type { ModelFile } from './model-download-manifest'
-import manifest from '../../tools/interrogate/pixai-manifest.json'
-import { matchesModel } from './model-download'
+import type { ModelFile } from './model-download-manifest.ts'
+import manifest from '../../tools/interrogate/pixai-manifest.json' with { type: 'json' }
+import { matchesModel } from './model-download.ts'
 
 export const PIXAI_MANIFEST = manifest
 export const PIXAI_FILES: readonly ModelFile[] = manifest.files.map(entry => ({

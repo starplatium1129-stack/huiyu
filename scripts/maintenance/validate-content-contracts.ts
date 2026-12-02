@@ -1,12 +1,13 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 
-let fs: typeof import('fs') = require('fs');
-let path: typeof import('path') = require('path');
-let zlib: typeof import('zlib') = require('zlib');
-let expectedDataVersion = (require('../lib/data-version') as typeof import('../lib/data-version')).expectedDataVersion;
-let resolveContentRoot = (require('../lib/content-contract-root') as typeof import('../lib/content-contract-root')).resolveContentRoot;
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
+let expectedDataVersion = (require('../lib/data-version.ts') as typeof import('../lib/data-version.ts')).expectedDataVersion;
+let resolveContentRoot = (require('../lib/content-contract-root.ts') as typeof import('../lib/content-contract-root.ts')).resolveContentRoot;
 
 /**
  * 数据根：AICS_DATA_ROOT || AICS_APP_ROOT || 仓库根（G11，与维护保存/store 链一致）。
@@ -292,7 +293,7 @@ function checkPrecompressArtifacts() {
       if (Buffer.compare(raw, decoded) !== 0) {
         if (process.argv.includes('--fix')) {
           try {
-            const { compress } = require('../lib/precompressed-artifacts');
+            const { compress } = require('../lib/precompressed-artifacts.ts');
             compress(source);
             console.log(`[fix] Recompressed stale artifact: ${source}`);
             return;
@@ -322,7 +323,7 @@ function checkReferenceViewUrls() {
   }
   // 参考核对与数据读取使用同一统一根：auditReferenceView 内部优先 env.AICS_APP_ROOT，
   // 当 AICS_DATA_ROOT 命中时必须把它对齐到 ROOT，避免两套根各查各的。
-  let result = (require('./check-ref-urls') as typeof import('./check-ref-urls')).auditReferenceView(view, ROOT,
+  let result = (require('./check-ref-urls.ts') as typeof import('./check-ref-urls.ts')).auditReferenceView(view, ROOT,
     Object.assign({}, process.env, { AICS_APP_ROOT: ROOT }));
   let errors = result.errors.map(function (error: any) { return 'character-reference-view: ' + error; });
   if (result.missing) errors.push('参考图缺失 ' + result.missing + '/' + result.total
@@ -363,9 +364,11 @@ function main() {
   let errors = loadErrors.slice();
   if (!loadErrors.length) {
     errors = errors.concat(validateContent(data, function (relative: any) {
-      // 样张/立绘 URL 允许携带缓存版本串（如 popular-*.png?v=2），存在性检查需剥离。
+      // 样张/立绘 URL 允许携带缓存版本串（如 popular-*.png?v=2），存在性检查需剥离；
+      // 静态立绘迁移为 WebP 后网关透明解析 .png -> .webp，允许同干 .webp 兜底。
       let pathOnly = String(relative).replace(/\?.*$/, '');
-      return fs.existsSync(path.resolve(ROOT, 'data', pathOnly));
+      let target = path.resolve(ROOT, 'data', pathOnly);
+      return fs.existsSync(target) || (/\.png$/i.test(target) && fs.existsSync(target.replace(/\.png$/i, '.webp')));
     }));
     errors = errors.concat(validateSceneShards(data));
     errors = errors.concat(checkSceneRatingInterlock(data));
@@ -383,5 +386,5 @@ function main() {
   console.log('Content contracts passed: ' + data.characters.length + ' characters, ' + data.loras.length + ' LoRAs, ' + data.scenes.length + ' scenes');
 }
 
-if (require.main === module) main();
-export = { validateContent:validateContent };
+if (import.meta.main) main();
+export { validateContent };

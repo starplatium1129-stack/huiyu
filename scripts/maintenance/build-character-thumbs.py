@@ -49,9 +49,13 @@ def build_one(src: Path, dst: Path, force: bool) -> str:
 
 def main() -> int:
     force = "--force" in sys.argv
-    sources = sorted(SRC_DIR.glob("popular-*.png"))
+    by_stem: dict[str, Path] = {}
+    for pattern in ("popular-*.webp", "popular-*.png"):
+        for src in sorted(SRC_DIR.glob(pattern)):
+            by_stem[src.stem] = src
+    sources = [by_stem[stem] for stem in sorted(by_stem)]
     if not sources:
-        print(f"no popular-*.png under {SRC_DIR}")
+        print(f"no popular-*.webp or popular-*.png under {SRC_DIR}")
         return 1
     pending: list[tuple[Path, Path]] = []
     skipped = 0

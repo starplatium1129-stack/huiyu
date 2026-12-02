@@ -1,4 +1,3 @@
-'use strict';
 
 // Existing IDs keep their spelling; numbers beyond 999 simply gain digits.
 function isSceneId(value: unknown): value is string {
@@ -23,4 +22,4 @@ function missingSceneIdRanges(activeIds: readonly unknown[] = [], retiredIds: re
   return missing;
 }
 
-export = { isSceneId, formatSceneId, missingSceneIdRanges };
+export { isSceneId, formatSceneId, missingSceneIdRanges };

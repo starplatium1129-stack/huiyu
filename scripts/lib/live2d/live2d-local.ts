@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { inspectModelFiles, modelFile, modelFormat } from './live2d-manifest'
+import { inspectModelFiles, modelFile, modelFormat } from './live2d-manifest.ts'
 
 interface LocalCompanion {
   character: Record<string, any> & { id: string; personaPrompt: string }

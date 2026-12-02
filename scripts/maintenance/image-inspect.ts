@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 /**
  * image-inspect.js — 通用识图脚本（本地视觉模型）
  *
@@ -26,13 +28,12 @@ import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
  *
  * 环境变量（可选覆盖）：VISION_BASE_URL / VISION_API_KEY / VISION_MODEL / VISION_FALLBACK_BASE_URL
  */
-'use strict';
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const http: typeof import('http') = require('http');
-const https: typeof import('https') = require('https');
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
+import fs from 'fs';
+import path from 'path';
+import http from 'http';
+import https from 'https';
+import { object } from '../lib/content-history-reader.ts';
 type Options = {
   task: string; mode: string; model: string | null; prompt: string | null; expect: string | null;
   out: string | null; json: boolean; maxTokens: number; timeoutMs: number; help: boolean;
@@ -56,7 +57,7 @@ function resolveVisionApiKey() {
   const fromEnv = String(process.env.VISION_API_KEY || '').trim();
   if (fromEnv) return fromEnv;
   try {
-    const keyFile = path.join(__dirname, '..', '..', 'runtime', 'vision-api-key.txt');
+    const keyFile = path.join(import.meta.dirname, '..', '..', 'runtime', 'vision-api-key.txt');
     const fromFile = fs.readFileSync(keyFile, 'utf8').split(/\r?\n/)[0].trim();
     if (fromFile) return fromFile;
   } catch { /* 文件不存在视为未配置 */ }
@@ -436,6 +437,6 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   main().catch(function (error: unknown) { console.error('[错误]', runtimeErrorMessage(error)); process.exit(1); });
 }

@@ -1,12 +1,11 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { FileIdentity, FileFailure, JsonRecord } from './delivery-types';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { FileIdentity, FileFailure, JsonRecord } from './delivery-types.ts';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
-'use strict';
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
 type FileStat = import('node:fs').BigIntStats;
 type CheckedPath = { file: string; stat: FileStat };
 const localHashes = new AsyncLocalStorage<Map<string, { stat: FileStat; sha256: string }>>();
@@ -133,7 +132,7 @@ async function fileEntriesParallel(root: string, names: readonly string[]) {
   const workers = new Set<Worker>();
   try {
     const results = await Promise.all(lanes.map(lane => new Promise<(FileIdentity | FileFailure)[]>((resolve, reject) => {
-      const worker = new Worker(path.join(__dirname, 'delivery-file-worker.js'), { workerData: { root, names: lane } });
+      const worker = new Worker(path.join(import.meta.dirname, 'delivery-file-worker.ts'), { workerData: { root, names: lane } });
       workers.add(worker);
       worker.once('message', resolve);
       worker.once('error', reject);
@@ -170,5 +169,4 @@ function saveJson(root: string, name: string, value: unknown) {
   // Exclusive creation preserves earlier evidence; an existing file is never overwritten.
   fs.writeFileSync(resolveSafe(root, name, true), `${JSON.stringify(value, null, 2)}\n`, { flag: 'wx' });
 }
-export = { object, canonical, sha256, relative, within, excluded, evidencePath, rootPath, resolveSafe, pathScan, sameFile, fileEntry,
-  fileEntriesParallel, withLocalFileHashes, readJson, saveJson };
+export { object, canonical, sha256, relative, within, excluded, evidencePath, rootPath, resolveSafe, pathScan, sameFile, fileEntry, fileEntriesParallel, withLocalFileHashes, readJson, saveJson };

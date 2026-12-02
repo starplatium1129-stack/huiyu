@@ -1,6 +1,6 @@
-import fs = require('node:fs');
-import os = require('node:os');
-import path = require('node:path');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 
 const MSVC_LINKER = 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER';
@@ -88,4 +88,4 @@ async function buildDevelopmentRuntime(root: string, context?: DevelopmentCargo)
   return { executable, env: prepared.env };
 }
 
-export = { developmentCargo, buildDevelopmentRuntime, bundledMsvcLinker };
+export { developmentCargo, buildDevelopmentRuntime, bundledMsvcLinker };

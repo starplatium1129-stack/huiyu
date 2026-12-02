@@ -1,11 +1,13 @@
-import { writeTextAtomic } from './atomic-files';
-import type { Scene } from '../../src/types/scene';
-const { parsePromptScenes }: typeof import('../../src/utils/promptCatalog.ts') = require('../../src/utils/promptCatalog.ts');
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { writeTextAtomic } from './atomic-files.ts';
+import type { Scene } from '../../src/types/scene.ts';
+import { parsePromptScenes } from '../../src/utils/promptCatalog.ts';
+import { object } from './content-history-reader.ts';
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { resolveContentRoot }: typeof import('./content-contract-root') = require('./content-contract-root');
+import fs from 'fs';
+import path from 'path';
+import { resolveContentRoot } from './content-contract-root.ts';
 
 const root = resolveContentRoot();
 const dataDir = path.join(root, 'data');
@@ -84,7 +86,7 @@ function expandShardFiles(entry: SceneManifestEntry) {
 }
 
 function loadSceneShards(): SceneShards {
-  const catalog = require('./catalog-snapshot') as typeof import('./catalog-snapshot');
+  const catalog = require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts');
   const records = catalog.read(root);
   if (records) {
     const scenes = parsePromptScenes(catalog.views(records).scenes);
@@ -148,7 +150,7 @@ function writeShardBatches(manifest: SceneManifest, baseFile: string, items: Sce
 }
 
 function writeSceneShards(scenes: Scene[]) {
-  (require('./catalog-snapshot') as typeof import('./catalog-snapshot')).assertLegacyWrite(root);
+  (require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts')).assertLegacyWrite(root);
   const manifest = readManifest();
   const groups = new Map<string, Scene[]>();
   manifest.files.forEach((entry) => groups.set(entry.file, []));
@@ -258,20 +260,4 @@ function aggregateIsCurrent(scenes: Scene[]) {
   return fs.readFileSync(indexPath, 'utf8') === jsonText(index);
 }
 
-export = {
-  aggregatePath,
-  browserShardPath,
-  corePath,
-  indexPath,
-  shardsDir,
-  batchSizeFor,
-  expandShardFiles,
-  jsonText,
-  loadSceneShards,
-  readJson,
-  sortScenes,
-  targetFile,
-  writeAggregate,
-  writeSceneShards,
-  aggregateIsCurrent
-};
+export { aggregatePath, browserShardPath, corePath, indexPath, shardsDir, batchSizeFor, expandShardFiles, jsonText, loadSceneShards, readJson, sortScenes, targetFile, writeAggregate, writeSceneShards, aggregateIsCurrent };

@@ -16,16 +16,15 @@
  *   node scripts/maintenance/sync-desktop-content.js --apply --clear-webview-cache
  *   node scripts/maintenance/sync-desktop-content.js --content-root=<目录> --source=<目录>
  */
-'use strict';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const crypto: typeof import('node:crypto') = require('node:crypto');
-const zlib: typeof import('node:zlib') = require('node:zlib');
-const io: typeof import('../lib/maintenance-recovery-fs') = require('../lib/maintenance-recovery-fs');
-const { includeData }: typeof import('./desktop-stage-resources') = require('./desktop-stage-resources');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import * as io from '../lib/maintenance-recovery-fs.ts';
+import { includeData } from './desktop-stage-resources.ts';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const WEBVIEW_CACHE_DIRS = ['Cache', 'Code Cache', 'GPUCache'];
 // Catalog migration.rs / views.rs: four record kinds and their seed/export projections.
 // References, tag shards and file-backed policy/model metadata still have consumers.
@@ -195,6 +194,6 @@ function main(args = process.argv.slice(2)) {
   }
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   try { main(); } catch (error) { console.error(`[desktop:content-sync] ${error instanceof Error ? error.message : String(error)}`); process.exitCode = 1; }
 }

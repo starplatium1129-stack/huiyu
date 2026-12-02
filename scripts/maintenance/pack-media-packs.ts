@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-'use strict';
 
-import fs = require('node:fs');
-import path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
@@ -382,7 +381,7 @@ async function main(argv = process.argv.slice(2)) {
   let tag = '';
   let apply = false;
   let publish = false;
-  let root = path.resolve(__dirname, '../..');
+  let root = path.resolve(import.meta.dirname, '../..');
 
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
@@ -583,5 +582,5 @@ async function main(argv = process.argv.slice(2)) {
   console.log(JSON.stringify({ applied: true, published: publish, indexPath, packs: existingPacks }, null, 2));
 }
 
-if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-export = { collectPortraits, collectShowcase, diffShowcase, writeStoreZip };
+if (import.meta.main) main().catch(error => { console.error(error); process.exitCode = 1; });
+export { collectPortraits, collectShowcase, diffShowcase, writeStoreZip };

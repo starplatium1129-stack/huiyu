@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import gateway = require('../lib/generation-gateway');
-import catalog = require('../lib/generation/anima-model-catalog');
-import type { GatewayRecord } from '../lib/generation-types';
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import * as gateway from '../lib/generation-gateway.ts';
+import * as catalog from '../lib/generation/anima-model-catalog.ts';
+import type { GatewayRecord } from '../lib/generation-types.ts';
+import { object } from '../lib/content-history-reader.ts';
 
 
 /**
@@ -45,13 +44,13 @@ const { object }: typeof import('../lib/content-history-reader') = require('../l
  *   AI_WORKSPACE_ROOT 默认 <项目根>/../AI（参考图根目录所在）
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const crypto: typeof import('crypto') = require('crypto');
-const { compress }: typeof import('../lib/precompressed-artifacts') = require('../lib/precompressed-artifacts');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { compress } from '../lib/precompressed-artifacts.ts';
 
 const HOST = gateway.gatewayUrl();
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 const ROOT = resolveContentRoot();
 const VIEW_FILE = path.join(ROOT, 'data', 'character-reference-view.json');
 const REF_ROOT = process.env.AI_WORKSPACE_ROOT
@@ -209,7 +208,7 @@ function targetRelPath(charId: string, outfitId: string, view: string, isDefault
 }
 
 // ── 收集任务 ─────────────────────────────────────────────────────────────────
-const referenceStore: typeof import('../lib/reference-store') = require('../lib/reference-store');
+import * as referenceStore from '../lib/reference-store.ts';
 const { view, standards } = referenceStore.readReferenceLibrary(ROOT);
 const stdByChar = new Map(standards.characters.map(c => [c.id, c]));
 

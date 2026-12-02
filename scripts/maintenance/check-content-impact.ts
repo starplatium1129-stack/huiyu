@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
-const path: typeof import('node:path') = require('node:path');
-const { parse: parseImpact }: typeof import('./report-content-impact') = require('./report-content-impact');
-const { historyImpact }: typeof import('./content-impact-history') = require('./content-impact-history');
-const { selectExecution, executePredicates }: typeof import('../lib/content-impact-checks') = require('../lib/content-impact-checks');
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import path from 'node:path';
+import { parse as parseImpact } from './report-content-impact.ts';
+import { historyImpact } from './content-impact-history.ts';
+import { selectExecution, executePredicates } from '../lib/content-impact-checks.ts';
 
 const HELP = `check-content-impact --base <local-commit/ref> [--execute] [--full] [--root <directory>] [--json]
 Explicit --execute runs only in-process read-only predicates. Default is preview; --help/--plan read nothing.
@@ -60,4 +59,4 @@ function main(args = process.argv.slice(2)) {
     return result.exitCode;
   } catch (error) { console.log(JSON.stringify({ error: runtimeErrorMessage(error), executed: false, status: 'error', exitCode: 1 })); return 1; }
 }
-if (require.main === module) process.exitCode = main();
+if (import.meta.main) process.exitCode = main();

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 /**
  * scripts/maintenance/generate-all-scenes-showcase-miaomiao.js
@@ -15,15 +16,14 @@
  * - 存储：显式 --output 隔离目录，PNG 原图与 generation-manifest.json；不自动发布
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const safety: typeof import('../lib/generation-candidates') = require('../lib/generation-candidates');
-const { sceneRecommendedSize }: typeof import('../../src/utils/sceneInference.ts') = require('../../src/utils/sceneInference.ts');
+import fs from 'fs';
+import path from 'path';
+import * as safety from '../lib/generation-candidates.ts';
+import { sceneRecommendedSize } from '../../src/utils/sceneInference.ts';
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
-  endfieldAnimaBinding: (character: string | null | undefined, family?: string, modelId?: string) =>
-    { character: string; loraId: string; loraStrength: number } | null;
+  endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { character: string; loraId: string; loraStrength: number } | null;
 };
-import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types';
+import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types.ts';
 type Options = CandidateOptions & { character?: string; franchise?: string; limit: number; 'scenes-only'?: boolean; 'popular-only'?: boolean };
 type SceneTask = {
   id: string; characterId: string; title: string; prompt: string; negative: string;
@@ -223,12 +223,12 @@ function candidateTasks(tasks: SceneTask[]): CandidateTask[] {
 
 async function main(args: string[] = process.argv.slice(2), deps: GenerationOptions = {}) {
   const parsed = safety.parseArgs(args, { force: 'flag', character: 'value', franchise: 'value', limit: 'value', 'scenes-only': 'flag', 'popular-only': 'flag' });
-  if (parsed.help) return safety.help(__filename, '[--force] [--scenes-only] [--popular-only] [--franchise <name>] [--character <id>] [--limit <n>]');
+  if (parsed.help) return safety.help(import.meta.filename, '[--force] [--scenes-only] [--popular-only] [--franchise <name>] [--character <id>] [--limit <n>]');
   const opts = { ...parsed, limit: Number(parsed.limit || 0) };
   if (!Number.isInteger(opts.limit) || opts.limit < 0) throw new Error('limit must be a non-negative integer');
   const input = loadInputs(opts);
   const tasks = candidateTasks(collectAllSceneTasks(opts, input));
-  return safety.runCandidates({ opts, script: __filename, tasks, sources: input.sources }, deps);
+  return safety.runCandidates({ opts, script: import.meta.filename, tasks, sources: input.sources }, deps);
 }
 
-if (require.main === module) safety.runCli(main);
+if (import.meta.main) safety.runCli(main);

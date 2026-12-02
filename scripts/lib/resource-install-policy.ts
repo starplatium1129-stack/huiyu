@@ -1,12 +1,11 @@
-'use strict';
-import type { ResourceManifest, DeltaMetadata } from './resource-manifest-types';
+import type { ResourceManifest, DeltaMetadata } from './resource-manifest-types.ts';
 
-const path: typeof import('node:path') = require('node:path');
-const { compareManifests, checkManifestPath, verifyManifestEntries }: typeof import('./resource-manifest') = require('./resource-manifest');
-const { manifestContentIdentity }: typeof import('./resource-pack-delta') = require('./resource-pack-delta');
-const { verifyDeltaPackContent, checkDeltaMetadataForm }: typeof import('./resource-pack-verify') = require('./resource-pack-verify');
-const { access, fail, object, digest, child, noLinks, readBytes, relativePath }: typeof import('./resource-install-fs') = require('./resource-install-fs');
-type Context = ReturnType<typeof import('./resource-install-fs').context>;
+import path from 'node:path';
+import { compareManifests, checkManifestPath, verifyManifestEntries } from './resource-manifest.ts';
+import { manifestContentIdentity } from './resource-pack-delta.ts';
+import { verifyDeltaPackContent, checkDeltaMetadataForm } from './resource-pack-verify.ts';
+import { access, fail, object, digest, child, noLinks, readBytes, relativePath } from './resource-install-fs.ts';
+type Context = ReturnType<typeof import('./resource-install-fs.ts').context>;
 type Release = {
   approved: true; releaseId: string; packageIdentity: string; targetIdentity: string;
   kind: 'full' | 'delta'; sourceId: string; path: string;
@@ -153,5 +152,4 @@ function targetManifest(pack: ReturnType<typeof decodePack>, base: ResourceManif
   if (manifestContentIdentity(target) !== release.targetIdentity) fail('TARGET_MISMATCH', 'Reconstructed target differs from approval');
   return target;
 }
-export = { HASH, ID, manifest, releasePolicy, reference, validateReference, packageIdentity, decodePack,
-  inventory, verifyTree, packRoot, readPack, targetManifest };
+export { HASH, ID, manifest, releasePolicy, reference, validateReference, packageIdentity, decodePack, inventory, verifyTree, packRoot, readPack, targetManifest };

@@ -1,16 +1,15 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { CandidateOptions, CandidateRecord, CandidateSource, CandidateTask, GenerationOptions } from './generation-types';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { CandidateOptions, CandidateRecord, CandidateSource, CandidateTask, GenerationOptions } from './generation-types.ts';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const os: typeof import('node:os') = require('node:os');
-const crypto: typeof import('node:crypto') = require('node:crypto');
-const gateway: typeof import('./generation-gateway') = require('./generation-gateway');
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
-const { resolveContentRoot }: typeof import('./content-contract-root') = require('./content-contract-root');
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import * as gateway from './generation-gateway.ts';
+import { object } from './content-history-reader.ts';
+import { resolveContentRoot } from './content-contract-root.ts';
 
-const CODE_ROOT = path.resolve(__dirname, '..', '..');
+const CODE_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const hash = (value: string | NodeJS.ArrayBufferView) => crypto.createHash('sha256').update(value).digest('hex');
 const now = () => new Date().toISOString();
 
@@ -342,4 +341,4 @@ function runCli(main: (args: string[], deps: GenerationOptions) => Promise<{ exi
   });
 }
 
-export = { CODE_ROOT, hash, parseArgs, help, snapshot, noLinks, assertOutput, lockDirectory, runCandidates, runCli };
+export { CODE_ROOT, hash, parseArgs, help, snapshot, noLinks, assertOutput, lockDirectory, runCandidates, runCli };

@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-'use strict';
 
 /**
  * 按参考标准生成 4 视角待审核候选；--output 必须显式指定隔离目录。
@@ -12,14 +11,15 @@
  * - 帮助/预览不写文件、不请求模型；候选不回填参考库、不自动审核。
  */
 
-const safety: typeof import('../lib/generation-candidates') = require('../lib/generation-candidates');
+import { createRequire } from 'node:module';
+import * as safety from '../lib/generation-candidates.ts';
+const require = createRequire(import.meta.url);
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
-  endfieldAnimaBinding: (character: string | null | undefined, family?: string, modelId?: string) =>
-    { character: string; loraId: string; loraStrength: number } | null;
+  endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { loraId: string; loraStrength: number } | null;
 };
-import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types';
+import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types.ts';
 import { readReferenceStandards, type ReferenceOutfit as Outfit, type ReferenceCharacter as Character,
-  type ReferenceStandards as Standards } from '../lib/reference-standards';
+  type ReferenceStandards as Standards } from '../lib/reference-standards.ts';
 
 type Options = CandidateOptions & { ids?: string; keys?: string };
 
@@ -129,11 +129,11 @@ function buildPayload(char: Character, outfit: Outfit, persId: string, seed: num
 
 async function main(args: string[] = process.argv.slice(2), deps: GenerationOptions = {}) {
   const opts = safety.parseArgs(args, { ids: 'value', keys: 'value', force: 'flag' });
-  if (opts.help) return safety.help(__filename, '[--ids=a,b,c] [--keys <reference keys>] [--force]');
+  if (opts.help) return safety.help(import.meta.filename, '[--ids=a,b,c] [--keys <reference keys>] [--force]');
   const input = safety.snapshot(opts.root, ['data/character-reference-standards.json']);
   const tasks = collectTasks(readReferenceStandards(input.data['data/character-reference-standards.json']), opts);
-  return safety.runCandidates({ opts, script: __filename, tasks, sources: input.sources, maxAttempts: 5 }, deps);
+  return safety.runCandidates({ opts, script: import.meta.filename, tasks, sources: input.sources, maxAttempts: 5 }, deps);
 }
 
-export = { main };
-if (require.main === module) safety.runCli(main);
+export { main };
+if (import.meta.main) safety.runCli(main);

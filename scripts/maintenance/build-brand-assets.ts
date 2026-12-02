@@ -1,10 +1,9 @@
-'use strict';
 
 // The outline master supplies wordmarks; the mascot master supplies app icons.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const sharp: typeof import('sharp') = require('sharp');
-const ROOT = path.resolve(__dirname, '../..');
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 
 async function buildBrandAssets() {
   const master = fs.readFileSync(path.join(ROOT, 'assets/brand-mark.svg'), 'utf8');
@@ -47,7 +46,7 @@ async function buildBrandAssets() {
   console.log('HUIYU: outline wordmarks, adaptive vector favicon, installer mark and seven-size Windows ICO generated.');
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   if (process.argv.includes('--help')) console.log('Build HUIYU wordmarks from assets/brand-mark.svg and app icons from assets/app-icon.png. No arguments.');
   else buildBrandAssets().catch((error: any) => { console.error(error); process.exitCode = 1; });
 }

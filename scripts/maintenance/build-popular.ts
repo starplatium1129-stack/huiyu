@@ -1,12 +1,12 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 /** Build the browser-facing data/popular-characters.json from per-franchise shards. */
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { aggregatePath, aggregateIsCurrent, loadPopularShards, writePopularAggregate }: typeof import('../lib/popular-store') = require('../lib/popular-store');
-const { expectedDataVersion }: typeof import('../lib/data-version') = require('../lib/data-version');
-const { refreshPrecompressed } = require('../lib/ensure-data-build');
+import fs from 'fs';
+import path from 'path';
+import { aggregatePath, aggregateIsCurrent, loadPopularShards, writePopularAggregate } from '../lib/popular-store.ts';
+import { expectedDataVersion } from '../lib/data-version.ts';
+import { refreshPrecompressed } from '../lib/ensure-data-build.ts';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const check = process.argv.includes('--check');
 const { characters, sources } = loadPopularShards();
 const counts = sources.map(({ entry, characters: items }: any) => entry.file + '=' + items.length).join(', ');

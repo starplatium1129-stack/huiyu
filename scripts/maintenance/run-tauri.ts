@@ -1,24 +1,25 @@
-'use strict';
-import { timeDesktopBuild } from '../lib/desktop-build-timing';
-import { errorStack } from '../lib/runtime-errors';
-import fs = require('node:fs');
-import os = require('node:os');
-import identity = require('../lib/delivery-identity');
-import * as localReuse from '../lib/desktop-local-reuse';
-import type { Snapshot } from '../lib/delivery-types';
-import development = require('../lib/rust-development');
-import nativeInputs = require('./desktop-rust-inputs');
-import type { DesktopBuildProfile } from '../lib/desktop-build-profile';
-import safe = require('../lib/delivery-paths');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
+import { errorStack } from '../lib/runtime-errors.ts';
+import fs from 'node:fs';
+import os from 'node:os';
+import * as identity from '../lib/delivery-identity.ts';
+import * as localReuse from '../lib/desktop-local-reuse.ts';
+import type { Snapshot } from '../lib/delivery-types.ts';
+import * as development from '../lib/rust-development.ts';
+import * as nativeInputs from './desktop-rust-inputs.ts';
+import type { DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
+import * as safe from '../lib/delivery-paths.ts';
 
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-const path: typeof import('node:path') = require('node:path');
-const { withWorkspaceLock }: typeof import('../lib/workspace-lock') = require('../lib/workspace-lock');
-const { prepareTauri }: typeof import('./prepare-tauri') = require('./prepare-tauri');
-const { desktopBuildEnvironment, assertDesktopBuildEnvironment }: typeof import('../lib/desktop-build-environment') = require('../lib/desktop-build-environment');
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { withWorkspaceLock } from '../lib/workspace-lock.ts';
+import { prepareTauri } from './prepare-tauri.ts';
+import { desktopBuildEnvironment, assertDesktopBuildEnvironment } from '../lib/desktop-build-environment.ts';
 
-const ROOT = path.resolve(__dirname, '../..');
-const binding: typeof import('../lib/desktop-build-binding') = require('../lib/desktop-build-binding');
+const ROOT = path.resolve(import.meta.dirname, '../..');
+import * as binding from '../lib/desktop-build-binding.ts';
 
 type RunCommandOptions = {
   cwd?: string;
@@ -125,7 +126,7 @@ async function runTauri(argv: string[]): Promise<number> {
     assertDesktopBuildEnvironment(workspaceRoot);
     if (mode === 'build') {
       // Packaging must refresh stale ignored products before either UI captures DATA_VERSION.
-      const dataStatus = await timeDesktopBuild('data preparation', () => runCommand(process.execPath, ['-e', 'require(process.argv[1]).ensureAll()', path.join(workspaceRoot, 'scripts/lib/ensure-data-build.js')], {
+      const dataStatus = await timeDesktopBuild('data preparation', () => runCommand(process.execPath, ['-e', 'require(process.argv[1]).ensureAll()', path.join(workspaceRoot, 'scripts/lib/ensure-data-build.ts')], {
         cwd: workspaceRoot, env: { ...process.env, AICS_DATA_ROOT: workspaceRoot, AICS_APP_ROOT: workspaceRoot },
       }));
       if (dataStatus !== 0) return dataStatus;
@@ -152,7 +153,7 @@ async function runTauri(argv: string[]): Promise<number> {
       const outputs = [['dist', []], ['desktop-tauri/web', ['--mode', 'desktop']]] as const;
       const missingUi = outputs.some(([directory]) => !fs.existsSync(path.join(workspaceRoot, directory, 'index.html')));
       if (refreshUi || missingUi) {
-        const dataStatus = runCommand(process.execPath, ['-e', 'require(process.argv[1]).ensureAll()', path.join(workspaceRoot, 'scripts/lib/ensure-data-build.js')], {
+        const dataStatus = runCommand(process.execPath, ['-e', 'require(process.argv[1]).ensureAll()', path.join(workspaceRoot, 'scripts/lib/ensure-data-build.ts')], {
           cwd: workspaceRoot, env: { ...env, AICS_DATA_ROOT: workspaceRoot, AICS_APP_ROOT: workspaceRoot },
         });
         if (dataStatus !== 0) return dataStatus;
@@ -203,7 +204,7 @@ async function runTauri(argv: string[]): Promise<number> {
   return localBuild ? safe.withLocalFileHashes(build) : build();
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   runTauri(process.argv.slice(2)).then(status => {
     process.exitCode = status;
   }).catch((error: unknown) => {
@@ -212,4 +213,4 @@ if (require.main === module) {
   });
 }
 
-export = { runTauri };
+export { runTauri };

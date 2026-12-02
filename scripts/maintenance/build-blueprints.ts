@@ -1,24 +1,18 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 /**
  * scripts/maintenance/build-blueprints.js — 从按系列分片的 data/blueprints/*.json 构建 data/scene-blueprints.json
  *
  * 用法：node scripts/maintenance/build-blueprints.js [--check]
  */
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const {
-  aggregatePath,
-  aggregateIsCurrent,
-  loadBlueprintShards,
-  writeBlueprintAggregate,
-}: typeof import('../lib/blueprint-store') = require('../lib/blueprint-store');
-const { expectedDataVersion }: typeof import('../lib/data-version') = require('../lib/data-version');
-const { refreshPrecompressed } = require('../lib/ensure-data-build');
+import fs from 'fs';
+import path from 'path';
+import { aggregatePath, aggregateIsCurrent, loadBlueprintShards, writeBlueprintAggregate } from '../lib/blueprint-store.ts';
+import { expectedDataVersion } from '../lib/data-version.ts';
+import { refreshPrecompressed } from '../lib/ensure-data-build.ts';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const check = process.argv.includes('--check');
 const { blueprints, sources } = loadBlueprintShards();
 const counts = sources.map(({ entry, blueprints: items }: any) => entry.file + '=' + items.length).join(', ');

@@ -1,4 +1,4 @@
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
+import { object } from './content-history-reader.ts';
 
 export type ReferenceOutfit = Record<string, unknown> & { id: string; name: string; tokens?: string[]; prose?: string; isNsfw?: boolean; isDefault?: boolean };
 export type ReferenceCharacter = Record<string, unknown> & { id: string; displayName: string; identityProse?: string; identityTokens?: string[]; outfits: ReferenceOutfit[] };

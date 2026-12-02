@@ -1,6 +1,5 @@
-'use strict';
 
-const io: typeof import('./maintenance-recovery-fs') = require('./maintenance-recovery-fs');
+import * as io from './maintenance-recovery-fs.ts';
 const { fs, path, crypto, failure } = io;
 
 type ContextOptions = Parameters<typeof io.context>[0];
@@ -96,4 +95,4 @@ function restoreEntries(options: ContextOptions, entries: readonly RestoreEntry[
   }
 }
 
-export = { saveSnapshotBackup, readBackup, restoreEntries };
+export { saveSnapshotBackup, readBackup, restoreEntries };

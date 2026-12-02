@@ -1,12 +1,12 @@
-import fs = require('node:fs');
-import path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import binding = require('./desktop-build-binding');
-import installer = require('./desktop-installer-binding');
-import safe = require('./delivery-paths');
-import { desktopHostExecutable } from './desktop-build-profile';
-import type { FileIdentity } from './delivery-types';
-import { errorCode, errorMessage } from './runtime-errors';
+import * as binding from './desktop-build-binding.ts';
+import * as installer from './desktop-installer-binding.ts';
+import * as safe from './delivery-paths.ts';
+import { desktopHostExecutable } from './desktop-build-profile.ts';
+import type { FileIdentity } from './delivery-types.ts';
+import { errorCode, errorMessage } from './runtime-errors.ts';
 
 type InstallFile = Pick<FileIdentity, 'path' | 'bytes' | 'sha256'>;
 type Plan = {
@@ -219,4 +219,4 @@ async function main() {
   console.log(JSON.stringify(result));
 }
 
-if (require.main === module) main().catch((error: unknown) => { console.error(errorMessage(error)); process.exitCode = 1; });
+if (import.meta.main) main().catch((error: unknown) => { console.error(errorMessage(error)); process.exitCode = 1; });

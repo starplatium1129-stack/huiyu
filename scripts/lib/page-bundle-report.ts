@@ -1,5 +1,5 @@
-import ts = require('typescript');
-import path = require('node:path');
+import ts from 'typescript';
+import path from 'node:path';
 
 interface PageMapping { route: string; sources: string[]; unknown: string[] }
 type Manifest = Record<string, { file?: string; src?: string; name?: string; isEntry?: boolean; imports?: string[] }>;

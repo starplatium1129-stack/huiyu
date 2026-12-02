@@ -242,7 +242,7 @@ function Test-DesktopDirectInstall {
 }
 
 function Invoke-BoundDirectDeployment([string]$Action, [string]$Id, [string]$Sha256) {
-  $arguments = @((Join-Path $root 'scripts\lib\desktop-direct-install.js'), $Action, $root, $installDir, $Id)
+  $arguments = @((Join-Path $root 'scripts\lib\desktop-direct-install.ts'), $Action, $root, $installDir, $Id)
   if ($Sha256) { $arguments += $Sha256 }
   $output = & node @arguments 2>&1
   if ($LASTEXITCODE -ne 0) { throw "本机绑定部署失败：$($output -join ' ')" }
@@ -272,7 +272,7 @@ function Select-CurrentFullInstaller {
   if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) {
     throw "完整包缺少同名部署清单：$manifest。请从发行附件保留 .deployment.json 后再部署。"
   }
-  $verification = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.js') verify $full.FullName 2>&1
+  $verification = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.ts') verify $full.FullName 2>&1
   if ($LASTEXITCODE -ne 0) { throw "完整安装包校验失败：$($verification -join ' ')" }
   Write-Host "[desktop:auto] 使用当前版本完整包：$($full.FullName)" -ForegroundColor Cyan
   Write-DeploymentLog "[desktop:auto] 使用当前版本完整包：$($full.FullName)"
@@ -321,24 +321,16 @@ function Test-DirectDeploymentCurrent($Plan) {
 
 
 function Find-StaleDeploymentScript {
-  # A successful compile can preserve the output timestamp when emitted bytes
-  # match (for example after a comment change). Its receipt certifies that case.
-  $receipt = Join-Path $root '.cache\typescript-build\node.json'
+  # Node 24 executes scripts/**/*.ts natively; only browser tools and the standalone QQ worker need emitted JS.
+  $receipt = Join-Path $root '.cache\typescript-build\browser.json'
   if (-not (Test-Path -LiteralPath $receipt -PathType Leaf)) { return $receipt }
-  $builtAt = (Get-Item -LiteralPath $receipt).LastWriteTimeUtc
-  foreach ($file in @('tsconfig.node.json', 'package-lock.json', 'scripts\build-node.mts')) {
-    if ((Get-Item -LiteralPath (Join-Path $root $file)).LastWriteTimeUtc -gt $builtAt) { return $file }
-  }
-  $sourceDir = Join-Path $root 'scripts'
-  $sources = Get-ChildItem -LiteralPath $sourceDir -File -Recurse | Where-Object { $_.Extension -in @('.ts','.mts') }
-  foreach ($source in $sources) {
-    $relative = $source.FullName.Substring($sourceDir.Length + 1)
-    if ($relative -match '^(?:archive|maintenance\\ui-shots)\\|\.d\.ts$') { continue }
-    $ext = if ($source.Extension -eq '.mts') { '.mjs' } else { '.js' }
-    $output = [IO.Path]::ChangeExtension($source.FullName, $ext)
-    if (-not (Test-Path -LiteralPath $output -PathType Leaf)) { return $relative }
-    if ($source.LastWriteTimeUtc -gt $builtAt -and
-        $source.LastWriteTimeUtc -gt (Get-Item -LiteralPath $output).LastWriteTimeUtc) { return $relative }
+  $qqSource = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mts'
+  $qqOutput = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mjs'
+  if ((Test-Path -LiteralPath $qqSource -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $qqOutput -PathType Leaf)) { return 'scripts\maintenance\qq-sdk-worker.mts' }
+    if ((Get-Item -LiteralPath $qqSource).LastWriteTimeUtc -gt (Get-Item -LiteralPath $qqOutput).LastWriteTimeUtc) {
+      return 'scripts\maintenance\qq-sdk-worker.mts'
+    }
   }
 }
 

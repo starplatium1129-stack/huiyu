@@ -1,12 +1,12 @@
-import type { GatewayRecord } from './generation-types';
-import gateway = require('./generation-gateway');
-import fs = require('node:fs');
-import path = require('node:path');
-import crypto = require('node:crypto');
+import type { GatewayRecord } from './generation-types.ts';
+import * as gateway from './generation-gateway.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { errorMessage } from './runtime-errors';
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
-const { noLinks }: typeof import('./generation-candidates') = require('./generation-candidates');
+import { errorMessage } from './runtime-errors.ts';
+import { object } from './content-history-reader.ts';
+import { noLinks } from './generation-candidates.ts';
 
 type SavedCandidate = Record<string, unknown> & GatewayRecord & { key: string; attempt: number; recordId: string; error?: string };
 

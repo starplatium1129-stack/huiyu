@@ -1,8 +1,7 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
-const io: typeof import('./maintenance-recovery-fs') = require('./maintenance-recovery-fs');
-const backups: typeof import('./maintenance-recovery-backup') = require('./maintenance-recovery-backup');
+import * as io from './maintenance-recovery-fs.ts';
+import * as backups from './maintenance-recovery-backup.ts';
 const { fs, path, crypto, failure } = io;
 const phases = new Set(['preparing', 'writing', 'rolling-back', 'committed', 'rolled-back', 'recovering', 'recovery-failed', 'recovered', 'INCONSISTENT']);
 type Context = ReturnType<typeof io.context>;
@@ -168,4 +167,4 @@ function acquireMaintenanceLease(options: ContextOptions) {
   return handle;
 }
 
-export = { acquireMaintenanceLease };
+export { acquireMaintenanceLease };

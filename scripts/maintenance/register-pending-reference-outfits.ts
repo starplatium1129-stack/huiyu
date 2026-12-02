@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-'use strict';
 
-import { PathOrFileDescriptor } from 'node:fs';
-import { readReferenceLibrary, writeReferenceLibrary } from '../lib/reference-store';
-import type { ReferenceOutfit, ReferencePerspective } from '../lib/reference-standards';
-const popularStore: typeof import('../lib/popular-store') = require('../lib/popular-store');
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
+import type { PathOrFileDescriptor } from 'node:fs';
+import { readReferenceLibrary, writeReferenceLibrary } from '../lib/reference-store.ts';
+import type { ReferenceOutfit, ReferencePerspective } from '../lib/reference-standards.ts';
+import * as popularStore from '../lib/popular-store.ts';
+import { object } from '../lib/content-history-reader.ts';
 type PopularCharacter = ReturnType<typeof popularStore.readCharacters>[number];
 type PopularOutfit = NonNullable<PopularCharacter['outfits']>[number];
 
@@ -31,10 +30,10 @@ type PopularOutfit = NonNullable<PopularCharacter['outfits']>[number];
  *   node scripts/maintenance/register-pending-reference-outfits.js [--dry-run] [--ids a,b,c]
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
+import fs from 'fs';
+import path from 'path';
 
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 const ROOT = resolveContentRoot();
 const POPULAR_FILE = path.join(ROOT, 'data', 'popular-characters.json');
 

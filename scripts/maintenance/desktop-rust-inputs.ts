@@ -1,10 +1,10 @@
-import fs = require('node:fs');
-import path = require('node:path');
-import crypto = require('node:crypto');
-import identity = require('../lib/delivery-identity');
-import safe = require('../lib/delivery-paths');
-import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt, type DesktopBuildProfile } from '../lib/desktop-build-profile';
-import { loadNativeLicenseMaterials, readNativeMaterialFromWorktree, verifyNativeLicenseMaterial } from '../lib/native-license-materials';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import * as identity from '../lib/delivery-identity.ts';
+import * as safe from '../lib/delivery-paths.ts';
+import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt, type DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
+import { loadNativeLicenseMaterials, readNativeMaterialFromWorktree, verifyNativeLicenseMaterial } from '../lib/native-license-materials.ts';
 
 const SOURCES = [{ kind: 'tree', path: 'runtime-rs/src' }, { kind: 'file', path: 'runtime-rs/Cargo.toml' }, { kind: 'file', path: 'runtime-rs/Cargo.lock' },
   { kind: 'file', path: 'tools/cli-anything-huiyu/tool.json' },
@@ -88,4 +88,4 @@ function assertNativeReleaseIntegrity(gateway: string): void {
   checkedBytes(gateway, 'huiyu-runtime.exe', report.runtime);
   for (const file of manifest.files) checkedBytes(gateway, `native/${file.name}`, file);
 }
-export = { SOURCES, runtimeBuild, copyRustPayload, developmentNativeEnvironment, assertNativeReleaseIntegrity };
+export { SOURCES, runtimeBuild, copyRustPayload, developmentNativeEnvironment, assertNativeReleaseIntegrity };

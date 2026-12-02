@@ -1,11 +1,10 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-const { isDeepStrictEqual: equal }: typeof import('node:util') = require('node:util');
+import fs from 'node:fs';
+import path from 'node:path';
+import { object } from '../lib/content-history-reader.ts';
+import { isDeepStrictEqual as equal } from 'node:util';
 type Identity<K extends string> = Record<string, unknown> & Record<K, string>;
 type ViewOutfit = Identity<'outfitId'> & { references: Identity<'id'>[] };
 type ViewCharacter = Record<string, unknown> & { outfits: ViewOutfit[] };
@@ -115,4 +114,4 @@ function referenceImpact(opts: { root: string; character?: string; outfit?: stri
     }
   }
 }
-export = { referenceImpact, compareReferenceProjection };
+export { referenceImpact, compareReferenceProjection };

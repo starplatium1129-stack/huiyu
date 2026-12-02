@@ -1,13 +1,15 @@
-import fs = require('node:fs');
-import path = require('node:path');
-import crypto = require('node:crypto');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import binding = require('./desktop-build-binding');
-import { compareInstalledFilesParallel } from './desktop-installer-binding';
-import safe = require('./delivery-paths');
-import lock = require('./workspace-lock');
-import { timeDesktopBuild } from './desktop-build-timing';
-import { desktopBuildProfile, desktopHostExecutable } from './desktop-build-profile';
+import * as binding from './desktop-build-binding.ts';
+import { compareInstalledFilesParallel } from './desktop-installer-binding.ts';
+import * as safe from './delivery-paths.ts';
+import * as lock from './workspace-lock.ts';
+import { timeDesktopBuild } from './desktop-build-timing.ts';
+import { desktopBuildProfile, desktopHostExecutable } from './desktop-build-profile.ts';
 
 type Asset = { path: string; bytes: number; sha256: string };
 // Character pictures and particle grids change with content updates and ship in the upgrade.
@@ -136,7 +138,7 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
     if (!options.local && !receipt.build.entries.some((entry: { path: string; status: string }) => entry.path === renderedPath && entry.status === 'file'))
       throw Error('Rendered NSIS inputs are not bound; perform a fresh desktop build');
     if (options.local && options.prepareInstallerAssets) {
-      const { buildGameInstaller }: typeof import('../maintenance/build-game-installer') = require('../maintenance/build-game-installer');
+      const { buildGameInstaller }: typeof import('../maintenance/build-game-installer.ts') = require('../maintenance/build-game-installer.ts');
       await timeDesktopBuild('installer assets', () => buildGameInstaller());
     }
     const resourcePrefix = 'desktop-tauri/src-tauri/resources/';
@@ -181,7 +183,7 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
       const target = path.join(directory, 'target');
       fs.mkdirSync(path.join(target, 'release'), { recursive: true });
       fs.copyFileSync(hostExecutable, path.join(target, 'release/ai-cg-studio-desktop.exe'));
-      const env: NodeJS.ProcessEnv = { ...(require('./desktop-build-environment') as typeof import('./desktop-build-environment')).desktopBuildEnvironment(root), CARGO_TARGET_DIR: target };
+      const env: NodeJS.ProcessEnv = { ...(require('./desktop-build-environment.ts') as typeof import('./desktop-build-environment.ts')).desktopBuildEnvironment(root), CARGO_TARGET_DIR: target };
       delete env.TAURI_SIGNING_PRIVATE_KEY; delete env.TAURI_SIGNING_PRIVATE_KEY_PATH; delete env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD;
       await timeDesktopBuild('local upgrade NSIS bundle', () => command(process.execPath, [require.resolve('@tauri-apps/cli/tauri.js'), 'bundle', '--bundles', 'nsis', '--ci', '--no-sign',
         '--config', path.join(root, 'desktop-tauri/tauri.local.json'), '--config', JSON.stringify({ bundle: { windows: { nsis: { template: script } } } })], path.join(root, 'desktop-tauri'), env));

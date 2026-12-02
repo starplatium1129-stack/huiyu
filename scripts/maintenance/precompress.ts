@@ -1,4 +1,3 @@
-'use strict';
 
 /**
  * scripts/maintenance/precompress.js
@@ -17,17 +16,17 @@
  * 由 npm run build:web:run 在 Vite 构建和包体校验后执行。
  */
 
-const fs: typeof import('fs') = require('fs');
-const os: typeof import('os') = require('os');
-const path: typeof import('path') = require('path');
-const zlib: typeof import('zlib') = require('zlib');
-const { promisify }: typeof import('util') = require('util');
-import { COMPRESSIBLE, MIN_BYTES, compressAsync } from '../lib/precompressed-artifacts';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import zlib from 'zlib';
+import { promisify } from 'util';
+import { COMPRESSIBLE, MIN_BYTES, compressAsync } from '../lib/precompressed-artifacts.ts';
 
 const brotliDecompress = promisify(zlib.brotliDecompress);
 const gunzip = promisify(zlib.gunzip);
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const TARGET_DIRS = ['dist', 'data'];
 
 function walk(dir: string, skipDir?: string): string[] {
@@ -230,6 +229,6 @@ async function main(root = ROOT, argv = process.argv.slice(2)) {
   return 0;
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   main().then(code => { process.exitCode = code; }).catch(error => { console.error(error); process.exitCode = 1; });
 }

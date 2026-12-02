@@ -1,10 +1,9 @@
-'use strict';
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-import type { WorkflowDefinition, WorkflowRegistry, WorkflowStep } from './workflow-types';
-import { errorMessage } from './runtime-errors';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import type { WorkflowDefinition, WorkflowRegistry, WorkflowStep } from './workflow-types.ts';
+import { errorMessage } from './runtime-errors.ts';
 const isRecord = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /**
@@ -200,4 +199,4 @@ function main(argv: string[], registry: WorkflowRegistry, root: string) {
   }
 }
 
-export = { main, validateRun, PASSIVE_EFFECTS };
+export { main, validateRun, PASSIVE_EFFECTS };

@@ -1,18 +1,19 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 
-import { PathLike } from 'node:fs';
+import type { PathLike } from 'node:fs';
 
-const path: typeof import('node:path') = require('node:path');
-const { isDeepStrictEqual: equal }: typeof import('node:util') = require('node:util');
-const { inspectDomain, summarizeConsistency }: typeof import('./content-impact-consistency') = require('./content-impact-consistency');
-const { localReader, object }: typeof import('./content-history-reader') = require('./content-history-reader');
-const { PRODUCTS }: typeof import('./content-history-snapshot') = require('./content-history-snapshot');
-const { relations, relationshipIssues }: typeof import('./content-history-relations') = require('./content-history-relations');
+import path from 'node:path';
+import { isDeepStrictEqual as equal } from 'node:util';
+import { inspectDomain, summarizeConsistency } from './content-impact-consistency.ts';
+import { localReader, object } from './content-history-reader.ts';
+import { PRODUCTS } from './content-history-snapshot.ts';
+import { relations, relationshipIssues } from './content-history-relations.ts';
 type Snapshot = ReturnType<typeof inspectDomain>;
 type Snapshots = Record<string, Snapshot>;
-type History = ReturnType<typeof import('../maintenance/content-impact-history').historyImpact>;
-type HistoryContext = Parameters<NonNullable<Parameters<typeof import('../maintenance/content-impact-history').historyImpact>[1]>>[0];
+type History = ReturnType<typeof import('../maintenance/content-impact-history.ts').historyImpact>;
+type HistoryContext = Parameters<NonNullable<Parameters<typeof import('../maintenance/content-impact-history.ts').historyImpact>[1]>>[0];
 type CheckIssue = { reason?: string; key?: string; file?: string; location?: string; field?: string; path?: string; schemaPath?: string; domain?: string };
 type UnknownFinding = string | { domain: string; reason: string };
 
@@ -180,7 +181,7 @@ function fullFieldChecks(reader: ReturnType<typeof localReader>, snapshots: Snap
   const checks = [];
   // The exported validator is pure. Do not call its CLI or private I/O helpers.
   try {
-    const { validateContent }: typeof import('../maintenance/validate-content-contracts') = require('../maintenance/validate-content-contracts');
+    const { validateContent }: typeof import('../maintenance/validate-content-contracts.ts') = require('../maintenance/validate-content-contracts.ts');
     const data = { characters: reader.json('data/characters.json'), loras: reader.json('data/loras.json'), scenes: reader.json('data/scenes.json') };
     const issues = validateContent(data, () => true).map((reason) => ({ reason }));
     checks.push(outcome('existing-core-field-contract', 'validateContent; portrait existence excluded', issues));
@@ -233,4 +234,4 @@ function executePredicates(selection: ReturnType<typeof selectExecution>, contex
     evidence: [...reader.evidence.values()], wholeLibrary: 'not-validated', exitCode: failed ? 1 : 3 };
 }
 
-export = { DOMAINS, FIELD_VALIDATION, selectExecution, executePredicates };
+export { DOMAINS, FIELD_VALIDATION, selectExecution, executePredicates };

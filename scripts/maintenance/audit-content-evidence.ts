@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
-const path: typeof import('node:path') = require('node:path');
-const { evidencePath, SHA }: typeof import('../lib/content-evidence-io') = require('../lib/content-evidence-io');
-const { auditContentEvidence }: typeof import('../lib/content-evidence-audit') = require('../lib/content-evidence-audit');
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import path from 'node:path';
+import { evidencePath, SHA } from '../lib/content-evidence-io.ts';
+import { auditContentEvidence } from '../lib/content-evidence-audit.ts';
 
 const HELP = `audit-content-evidence --manifest <candidate-relative generation-manifest.json> [--root <source-root>]
   [--candidate-root <directory>] [--source <root-relative file>]... [--recipe <root-relative file>]
@@ -17,7 +16,7 @@ File bytes, structure, decision bindings and publication evidence are separate; 
 type AuditOptions = Parameters<typeof auditContentEvidence>[0] & { help?: false; json?: boolean; sources: string[] };
 function parse(args: string[]): AuditOptions | { help: true } {
   if (args.includes('--help') || args.includes('--plan')) return { help: true };
-  const opts: AuditOptions = { root: path.resolve(__dirname, '../..'), sources: [], manifest: '' };
+  const opts: AuditOptions = { root: path.resolve(import.meta.dirname, '../..'), sources: [], manifest: '' };
   const names: Record<string, Exclude<keyof AuditOptions, 'json' | 'help'>> = { '--root': 'root', '--candidate-root': 'candidateRoot', '--manifest': 'manifest', '--source': 'sources',
     '--recipe': 'recipe', '--decisions': 'decisions', '--publication': 'publication', '--published-root': 'publishedRoot', '--expect-manifest-sha256': 'expectManifestSha256' };
   const seen = new Set();
@@ -56,4 +55,4 @@ function main(args = process.argv.slice(2)) {
   ].join('\n'));
   return result.exitCode;
 }
-if (require.main === module) process.exitCode = main();
+if (import.meta.main) process.exitCode = main();

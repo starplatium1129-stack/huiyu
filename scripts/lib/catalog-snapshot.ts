@@ -1,5 +1,5 @@
-import fs = require('node:fs');
-import path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 type RecordRow = { kind: string; id: string; revision: number; sortOrder: number; createdAt: string | null; updatedAt: string | null; data: any };
 function canonical(value: any): string {
   return JSON.stringify(value, (_key, item) => item && typeof item === 'object' && !Array.isArray(item)
@@ -36,7 +36,8 @@ function read(root: string): RecordRow[] | null {
       if (typeof image !== 'string' || !image.startsWith('../assets/characters/')) continue;
       const relative = image.split('?')[0].slice('../assets/characters/'.length);
       const asset = path.resolve(assetRoot, relative);
-      const hasOriginal = asset.startsWith(assetRoot + path.sep) && fs.existsSync(asset) && fs.statSync(asset).isFile();
+      const isExistingFile = (file: string) => file.startsWith(assetRoot + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile();
+      const hasOriginal = isExistingFile(asset) || (/\.png$/i.test(relative) && isExistingFile(asset.replace(/\.png$/i, '.webp')));
       if (hasOriginal) continue;
       if (slimDeferred && SLIM_DEFERRED_PORTRAIT.test(relative)) {
         const thumb = path.resolve(thumbRoot, relative.replace(/\.[^.]+$/, '.webp'));
@@ -101,4 +102,4 @@ function views(records: RecordRow[]) {
 function assertLegacyWrite(root: string) {
   if ([path.join(root, 'data/catalog/manifest.json'), path.join(root, 'catalog.identity.json'), path.join(root, 'runtime/content/catalog.identity.json')].some(file => fs.existsSync(file))) throw Error('内容已迁入记录库；请使用场景管理或 content:catalog patch/import，保存后显式 export 项目快照。旧聚合/分片不能回写为主库。');
 }
-export = { read, views, assertLegacyWrite };
+export { read, views, assertLegacyWrite };

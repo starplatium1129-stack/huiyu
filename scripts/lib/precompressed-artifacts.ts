@@ -1,5 +1,5 @@
-import fs = require('node:fs');
-import zlib = require('node:zlib');
+import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { promisify } from 'node:util';
 
 const brotliCompress = promisify(zlib.brotliCompress);

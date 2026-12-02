@@ -389,7 +389,7 @@ function Invoke-DesktopResourceCleanup {
       $previousPreference = $ErrorActionPreference
       try {
         $ErrorActionPreference = 'Continue'
-        $verification = & node (Join-Path $Root 'scripts\lib\desktop-installer-binding.js') verify $candidate 2>&1
+        $verification = & node (Join-Path $Root 'scripts\lib\desktop-installer-binding.ts') verify $candidate 2>&1
         $verifyExitCode = $LASTEXITCODE
       } finally { $ErrorActionPreference = $previousPreference }
       if ($verifyExitCode -ne 0) { continue }

@@ -1,13 +1,49 @@
 /** Per-character reference sources; aggregate files remain compatible build products. */
-import fs = require('node:fs');
-import path = require('node:path');
-import io = require('./maintenance-recovery-fs');
-import { readReferenceStandards, readReferenceView } from './reference-standards';
-import type { ReferenceStandards, ReferenceView } from './reference-standards';
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
-const { acquireMaintenanceLease }: typeof import('./maintenance-lease') = require('./maintenance-lease');
-const { prepareMaintenanceTransaction, commitMaintenanceTransaction, rollbackMaintenanceTransaction }: typeof import('./maintenance-transaction') = require('./maintenance-transaction');
-const { resolveContentRoot }: typeof import('./content-contract-root') = require('./content-contract-root');
+import fs from 'node:fs';
+import path from 'node:path';
+import * as io from './maintenance-recovery-fs.ts';
+import { readReferenceStandards, readReferenceView } from './reference-standards.ts';
+import type { ReferenceStandards, ReferenceView } from './reference-standards.ts';
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import { object } from './content-history-reader.ts';
+import { acquireMaintenanceLease } from './maintenance-lease.ts';
+import * as backups from './maintenance-recovery-backup.ts';
+import { resolveContentRoot } from './content-contract-root.ts';
+
+type Lease = ReturnType<typeof acquireMaintenanceLease>;
+type ContextOptions = Parameters<typeof io.context>[0];
+function prepareMaintenanceTransaction(lease: Lease, options: ContextOptions, snapshot: ReturnType<typeof io.snapshotFiles>, label = 'content') {
+  lease.assertOwned();
+  const ctx = io.context(options);
+  for (const item of snapshot) {
+    const expected = { exists: item.exists, sha256: item.exists ? io.digest(item.content) : null, size: item.exists ? item.content.length : 0 };
+    if (!io.equal(io.fileState(io.targetPath(ctx, item.file)), expected)) throw io.failure('MAINTENANCE_CONFLICT', '快照准备后文件已变化：' + item.file);
+  }
+  const directory = backups.saveSnapshotBackup(snapshot, ctx.backupRoot, label, options);
+  lease.setBackup(directory);
+  return directory;
+}
+function commitMaintenanceTransaction(lease: Lease) {
+  lease.complete('committed');
+  lease.release();
+}
+function rollbackMaintenanceTransaction(lease: Lease | null | undefined, options: ContextOptions) {
+  if (!lease) return { ok: true };
+  try {
+    const journal = lease.assertOwned();
+    if (journal.backup) {
+      lease.beginRollback();
+      const backup = backups.readBackup(options, journal.backup.id, journal.backup.sha256);
+      backups.restoreEntries(options, backup.entries, lease.assertOwned);
+      lease.complete('rolled-back');
+    }
+    lease.release();
+    return { ok: true };
+  } catch (error) {
+    try { lease.markInconsistent(runtimeErrorMessage(error)); } catch { /* A lost or damaged lease stays blocked. */ }
+    return { ok: false, error: runtimeErrorMessage(error), dataIntegrity: 'INCONSISTENT' };
+  }
+}
 
 export type Library = { standards: ReferenceStandards; view: ReferenceView };
 const json = (value: unknown) => JSON.stringify(value, null, 2) + '\n';

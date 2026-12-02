@@ -1,6 +1,5 @@
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage, errorStack } from './runtime-errors';
-import type { ManifestEntry, ManifestIssue, ResourceManifest } from './resource-manifest-types';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage, errorStack } from './runtime-errors.ts';
+import type { ManifestEntry, ManifestIssue, ResourceManifest } from './resource-manifest-types.ts';
 
 /**
  * scripts/lib/resource-pack.js — 离线资源候选包暂存导出（受控复制，G10）
@@ -31,10 +30,10 @@ import type { ManifestEntry, ManifestIssue, ResourceManifest } from './resource-
  * io 可注入（测试用记录型 fs 证明访问与写入边界）。
  */
 
-const nodeFs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { SCHEMA_VERSION, UsageError, verifyManifest, verifyManifestEntries, resolveRealpathBoundary, checkManifestPath, resolveRoot }: typeof import('./resource-manifest') = require('./resource-manifest');
+import nodeFs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { SCHEMA_VERSION, UsageError, verifyManifest, verifyManifestEntries, resolveRealpathBoundary, checkManifestPath, resolveRoot } from './resource-manifest.ts';
 
 const PACKS_DIR_SEGMENTS = Object.freeze(['scripts', 'archive', 'resource-packs']);
 const PACK_NAME_RE = /^[A-Za-z0-9_-]{1,64}$/;
@@ -443,4 +442,4 @@ function stageResourcePack({ root, name, manifestPath, io = nodeFs, platform = p
   return applyPackPlan({ plan, io, platform, resultKind: 'resource-pack-result', buildMetadata: fullPackMetadata });
 }
 
-export = { UsageError, BYTE_ONLY_NOTE, checkDestination, loadVerifiedManifest, planResourcePack, applyPackPlan, stageResourcePack };
+export { UsageError, BYTE_ONLY_NOTE, checkDestination, loadVerifiedManifest, planResourcePack, applyPackPlan, stageResourcePack };

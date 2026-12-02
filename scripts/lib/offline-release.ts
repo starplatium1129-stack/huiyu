@@ -1,14 +1,22 @@
-'use strict';
 
 // Build inputs are explicit. Export only files used by the current viewer; never
 // discover private references, local model candidates, user art or review attempts.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { child, noLinks, readBytes, digest, within, mkdir, writeAtomic, relativePath }: typeof import('./resource-install-fs') = require('./resource-install-fs');
-const { serviceable }: typeof import('./resource-install-resolver') = require('./resource-install-resolver');
-const { manifest, packageIdentity }: typeof import('./resource-install-policy') = require('./resource-install-policy');
-const { manifestContentIdentity }: typeof import('./resource-pack-delta') = require('./resource-pack-delta');
-const catalogSnapshot: typeof import('./catalog-snapshot') = require('./catalog-snapshot');
+import fs from 'node:fs';
+import path from 'node:path';
+import { child, noLinks, readBytes, digest, within, mkdir, writeAtomic, relativePath } from './resource-install-fs.ts';
+import { manifest, packageIdentity } from './resource-install-policy.ts';
+import { manifestContentIdentity } from './resource-pack-delta.ts';
+import * as catalogSnapshot from './catalog-snapshot.ts';
+
+// Serving allowlist (inlined from resource-install-resolver): SVG/CSS/HTML/scripts, fonts,
+// arbitrary JSON, source data, and package metadata are intentionally excluded.
+function serviceable(rel: string) {
+  if (!rel.startsWith('assets/') || rel.split('/').some(part => part.startsWith('.'))
+    || /^assets\/(?:character-references|live2d-candidates)(?:\/|$)/i.test(rel)) return false;
+  if (/\.(?:png|jpe?g|webp|avif|gif|ico|mp3|ogg|wav|flac|m4a|mp4|webm)$/i.test(rel)) return true;
+  return rel.startsWith('assets/live2d/') && (/\.(?:moc3?|mtn)$/i.test(rel)
+    || /\.(?:model3?|physics3?|pose3?|motion3|exp3?|cdi3)\.json$/i.test(rel));
+}
 
 interface Entry { path: string; bytes: number; sha256: string }
 interface Input { path: string; source?: string; contents?: Buffer; entry: Entry }
@@ -176,4 +184,4 @@ async function applyRelease(plan: ReturnType<typeof planRelease>, signal?: Abort
     throw new Error(`Offline release incomplete; retained staging: ${staging}`, { cause: error });
   }
 }
-export = { planRelease, applyRelease };
+export { planRelease, applyRelease };

@@ -1,11 +1,10 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 
-const fs: typeof import('node:fs') = require('node:fs');
-const childProcess: typeof import('node:child_process') = require('node:child_process');
-const { TextDecoder }: typeof import('node:util') = require('node:util');
-const { MAX_BYTES, safeRelative, assertWorktreePaths, reader }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
+import fs from 'node:fs';
+import childProcess from 'node:child_process';
+import { TextDecoder } from 'node:util';
+import { MAX_BYTES, safeRelative, assertWorktreePaths, reader } from '../lib/content-history-reader.ts';
 
 function validateRevision(value: string) {
   if (typeof value !== 'string' || value.length > 200
@@ -174,4 +173,4 @@ function collectGitChanges(root: string) {
   } catch (error) { result.reason = runtimeErrorMessage(error); }
   return result;
 }
-export = { collectGitChanges, collectGitHistory, validateRevision };
+export { collectGitChanges, collectGitHistory, validateRevision };

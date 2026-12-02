@@ -1,6 +1,5 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { ManifestEntry as PackEntry, ResourceManifest } from './resource-manifest-types';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { ManifestEntry as PackEntry, ResourceManifest } from './resource-manifest-types.ts';
 
 /**
  * scripts/lib/resource-pack-delta.js — 增量资源候选包：只复制差异文件（G13）
@@ -24,11 +23,11 @@ import type { ManifestEntry as PackEntry, ResourceManifest } from './resource-ma
  * 不冒充数字签名/可信来源；不实现安装，不执行删除；io 可注入（测试用记录型 fs）。
  */
 
-const nodeFs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { SCHEMA_VERSION, UsageError, compareManifests, resolveRealpathBoundary }: typeof import('./resource-manifest') = require('./resource-manifest');
-const { BYTE_ONLY_NOTE, checkDestination, loadVerifiedManifest, applyPackPlan }: typeof import('./resource-pack') = require('./resource-pack');
+import nodeFs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { SCHEMA_VERSION, UsageError, compareManifests, resolveRealpathBoundary } from './resource-manifest.ts';
+import { BYTE_ONLY_NOTE, checkDestination, loadVerifiedManifest, applyPackPlan } from './resource-pack.ts';
 
 const IDENTITY_BASIS = 'contentIdentity = SHA-256(JSON.stringify(按码元顺序排序的 [path, bytes, sha256小写] 三元组数组))；只由清单条目决定，不含 generatedAt/root 等非条目字段，不受生成时间影响';
 function comparePath(a: string, b: string) { return a < b ? -1 : a > b ? 1 : 0; }
@@ -205,4 +204,4 @@ function stageResourcePackDelta({ root, name, manifestPath, baseManifestPath, io
   return { ...result, baseManifestPath: plan.baseManifestPath, delta: plan.delta };
 }
 
-export = { manifestContentIdentity, planResourcePackDelta, stageResourcePackDelta };
+export { manifestContentIdentity, planResourcePackDelta, stageResourcePackDelta };

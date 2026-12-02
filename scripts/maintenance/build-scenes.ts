@@ -1,15 +1,12 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 /** Build the browser-facing data/scenes.json from canonical scene shards. */
-const fs: typeof import('fs') = require('fs');
-const {
-  aggregatePath, browserShardPath, corePath, indexPath,
-  aggregateIsCurrent, loadSceneShards, writeAggregate,
-}: typeof import('../lib/scene-store') = require('../lib/scene-store');
-const { expectedDataVersion }: typeof import('../lib/data-version') = require('../lib/data-version');
-const { refreshPrecompressed } = require('../lib/ensure-data-build');
-const path: typeof import('path') = require('path');
+import fs from 'fs';
+import { aggregatePath, browserShardPath, corePath, indexPath, aggregateIsCurrent, loadSceneShards, writeAggregate } from '../lib/scene-store.ts';
+import { expectedDataVersion } from '../lib/data-version.ts';
+import { refreshPrecompressed } from '../lib/ensure-data-build.ts';
+import path from 'path';
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const check = process.argv.includes('--check');
 const { scenes, sources } = loadSceneShards();
 const counts = sources.map(({ file, scenes: items }: any) => file + '=' + items.length).join(', ');

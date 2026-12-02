@@ -1,11 +1,10 @@
-import { errorCode as runtimeErrorCode } from './runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode } from './runtime-errors.ts';
 
 // Private, local resource storage. No app files, artwork, links, or package code are executed.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const os: typeof import('node:os') = require('node:os');
-const { randomUUID, createHash }: typeof import('node:crypto') = require('node:crypto');
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { randomUUID, createHash } from 'node:crypto';
 
 interface LockOwner { host: string; pid: number; token: string; }
 interface ResourceContext {
@@ -198,7 +197,7 @@ function context(options: Partial<ContextOptions> = {}): ResourceContext {
   const io = fs;
   const userRoot = path.resolve(options.userDataRoot);
   const store = path.join(userRoot, STORE_NAME);
-  const protectedRoots = [path.resolve(__dirname, '../..'), ...(options.protectedRoots || [])];
+  const protectedRoots = [path.resolve(import.meta.dirname, '../..'), ...(options.protectedRoots || [])];
   for (const root of protectedRoots) {
     if (typeof root !== 'string' || !path.isAbsolute(root)) fail('CONFIG_REQUIRED', 'protectedRoots must be absolute paths');
     if (within(root, store) || within(store, root)) fail('PROTECTED_ROOT', 'Resource storage overlaps application/artwork storage');
@@ -285,6 +284,4 @@ async function locked<T>(ctx: ResourceContext, fn: () => T | Promise<T>): Promis
   const release = lockFile(ctx);
   try { return await fn(); } finally { release(); }
 }
-export = { ResourceError, fail, object, digest, within, relativePath, child,
-  noLinks, mkdir, readBytes, readJson, writeAtomic, writeJson, writeAll, unlink, flushDir, cleanAtomicTemps,
-  cancelled, yieldForCancellation, access, context, ensureSpace, lockFile, locked };
+export { ResourceError, fail, object, digest, within, relativePath, child, noLinks, mkdir, readBytes, readJson, writeAtomic, writeJson, writeAll, unlink, flushDir, cleanAtomicTemps, cancelled, yieldForCancellation, access, context, ensureSpace, lockFile, locked };

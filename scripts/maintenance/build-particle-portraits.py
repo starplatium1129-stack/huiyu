@@ -155,9 +155,10 @@ def build_one(char_id: str, source: Path) -> bool:
 def main() -> None:
     only = set(sys.argv[1:])
     targets: dict[str, Path] = {}
-    for path in sorted(CHAR_DIR.glob("popular-*.png")):
-        char_id = path.stem.removeprefix("popular-")
-        targets[char_id] = path
+    for pattern in ("popular-*.webp", "popular-*.png"):
+        for path in sorted(CHAR_DIR.glob(pattern)):
+            char_id = path.stem.removeprefix("popular-")
+            targets[char_id] = path
     for char_id, name in STUDIO_PORTRAITS.items():
         path = CHAR_DIR / name
         if path.exists():

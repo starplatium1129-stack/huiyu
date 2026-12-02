@@ -1,5 +1,5 @@
 import { parentPort, workerData } from 'node:worker_threads';
-import safe = require('./delivery-paths');
+import * as safe from './delivery-paths.ts';
 
 const { root, names } = workerData as { root: string; names: string[] };
 safe.withLocalFileHashes(() => {

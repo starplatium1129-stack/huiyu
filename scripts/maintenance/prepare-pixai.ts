@@ -1,10 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
-import { officialUrl } from '../lib/model-download-manifest'
-import { downloadPlan, matchesModel, runModelDownloads } from '../lib/model-download'
-import { adoptCandidate, checkPython, installTimm, PIXAI_FILES, PIXAI_MANIFEST, resolvePython, TIMM_FILE } from '../lib/pixai-prepare'
-import { errorMessage } from '../lib/runtime-errors'
+import { officialUrl } from '../lib/model-download-manifest.ts'
+import { downloadPlan, matchesModel, runModelDownloads } from '../lib/model-download.ts'
+import { adoptCandidate, checkPython, installTimm, PIXAI_FILES, PIXAI_MANIFEST, resolvePython, TIMM_FILE } from '../lib/pixai-prepare.ts'
+import { errorMessage } from '../lib/runtime-errors.ts'
 
 function nativePython(appRoot: string, aiRoot: string): string | undefined {
   for (const [manifest, requirements] of [['managed-runtime.windows-x64.json', 'requirements.txt'],
@@ -42,7 +42,7 @@ async function main(): Promise<void> {
     return
   }
   if (flags.has('--plan') && flags.has('--check')) throw Error('Choose --plan or --check')
-  const appRoot = path.resolve(__dirname, '../..')
+  const appRoot = path.resolve(import.meta.dirname, '../..')
   const root = path.resolve(values.get('--target-dir') || path.join(process.env.AICS_RUNTIME_ROOT || path.join(appRoot, 'runtime'), 'pixai'))
   const modelDir = path.join(root, 'model'), depsDir = path.join(root, 'deps')
   const aiRoot = process.env.AI_WORKSPACE_ROOT || path.resolve(appRoot, '../AI')
@@ -99,6 +99,6 @@ async function main(): Promise<void> {
   console.log('PixAI 本机文件与依赖已核验。GPU 模型按 runtime 生命周期保持，准备命令没有执行推理。')
 }
 
-if (require.main === module) void main().catch(error => {
+if (import.meta.main) void main().catch(error => {
   console.error(errorMessage(error)); if (process.exitCode !== 130) process.exitCode = 1
 })

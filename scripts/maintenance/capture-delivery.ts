@@ -1,12 +1,11 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import type { CaptureOptions } from '../lib/delivery-types';
-'use strict';
-const path: typeof import('node:path') = require('node:path');
-const { rootPath, evidencePath, saveJson }: typeof import('../lib/delivery-paths') = require('../lib/delivery-paths');
-const { selectors }: typeof import('../lib/delivery-identity') = require('../lib/delivery-identity');
-const { gatePath, identityGroup }: typeof import('../lib/delivery-state') = require('../lib/delivery-state');
-const { capture }: typeof import('../lib/delivery-handoff') = require('../lib/delivery-handoff');
-const ROOT = path.resolve(__dirname, '../..');
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import type { CaptureOptions } from '../lib/delivery-types.ts';
+import path from 'node:path';
+import { rootPath, evidencePath, saveJson } from '../lib/delivery-paths.ts';
+import { selectors } from '../lib/delivery-identity.ts';
+import { gatePath, identityGroup } from '../lib/delivery-state.ts';
+import { capture } from '../lib/delivery-handoff.ts';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const HELP = `capture-delivery --scope <说明> --source-file <路径>|--source-tree <目录> --build-file <路径>|--build-tree <目录>
   [--gate <field=source,build>] [--root <目录>] [--save runtime/delivery-evidence/<新文件>.json] [--json]
 capture-delivery --baseline runtime/delivery-evidence/<快照>.json [--record runtime/delivery-evidence/<结果>.json]
@@ -74,4 +73,4 @@ function main(args: string[]) {
     return [document.tracking.source, document.tracking.build].every(v => v.status === 'complete') ? 0 : 1;
   } catch (error) { console.error(runtimeErrorMessage(error)); return 1; }
 }
-if (require.main === module) process.exitCode = main(process.argv.slice(2));
+if (import.meta.main) process.exitCode = main(process.argv.slice(2));

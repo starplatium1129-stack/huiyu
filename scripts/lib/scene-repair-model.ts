@@ -1,5 +1,5 @@
-import { inspectContent, isInspectAvailable } from '../maintenance/image-inspect';
-import { object, type Data, type Kind } from './scene-repair-content';
+import { inspectContent, isInspectAvailable } from '../maintenance/image-inspect.ts';
+import { object, type Data, type Kind } from './scene-repair-content.ts';
 
 const blueprintFields = ['promptTokens', 'promptProse', 'animaCaption', 'nsfwTokens', 'nsfwProse', 'negativeTokens'];
 const sceneFields = ['prompt', 'negative', 'animaCaption', 'promptProse'];
@@ -55,8 +55,15 @@ export function validatePatch(kind: Kind, source: Data, value: unknown): Data {
 export class RepairModel {
   private availability?: Promise<boolean>;
   private unavailable = false;
-  constructor(readonly model: string | undefined, readonly signal: AbortSignal,
-    readonly saveRaw: (label: string, value: unknown) => void) {}
+  readonly model: string | undefined;
+  readonly signal: AbortSignal;
+  readonly saveRaw: (label: string, value: unknown) => void;
+  constructor(model: string | undefined, signal: AbortSignal,
+    saveRaw: (label: string, value: unknown) => void) {
+    this.model = model;
+    this.signal = signal;
+    this.saveRaw = saveRaw;
+  }
 
   async available() {
     this.availability ??= isInspectAvailable(this.signal);

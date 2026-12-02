@@ -3,13 +3,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import identity = require('../lib/delivery-identity');
-import nativeInputs = require('./desktop-rust-inputs');
-import development = require('../lib/rust-development');
-import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt } from '../lib/desktop-build-profile';
+import * as identity from '../lib/delivery-identity.ts';
+import * as nativeInputs from './desktop-rust-inputs.ts';
+import * as development from '../lib/rust-development.ts';
+import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt } from '../lib/desktop-build-profile.ts';
 
 
-const root = path.resolve(__dirname, '../..');
+const root = path.resolve(import.meta.dirname, '../..');
 const manifest = path.join(root, 'runtime-rs', 'Cargo.toml');
 const cargoHome = process.env.CARGO_HOME || path.join(os.homedir(), '.cargo');
 const candidate = path.join(cargoHome, 'bin', process.platform === 'win32' ? 'cargo.exe' : 'cargo');

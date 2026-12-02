@@ -1,10 +1,10 @@
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const catalogSnapshot: typeof import('../lib/catalog-snapshot') = require('../lib/catalog-snapshot');
+import fs from 'fs';
+import path from 'path';
+import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
 
 interface AuditScene { id: string; title: string; char?: string; prompt?: string }
 
-const root = path.resolve(__dirname, '..', '..');
+const root = path.resolve(import.meta.dirname, '..', '..');
 const records = catalogSnapshot.read(root);
 const scenes: AuditScene[] = records
   ? catalogSnapshot.views(records).scenes

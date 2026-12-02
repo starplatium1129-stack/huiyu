@@ -1,10 +1,9 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-import type { GatewayRecord, GenerationOptions } from './generation-types';
-'use strict';
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import type { GatewayRecord, GenerationOptions } from './generation-types.ts';
 
-const zlib: typeof import('node:zlib') = require('node:zlib');
-const { setTimeout: delay }: typeof import('node:timers/promises') = require('node:timers/promises');
-const { object }: typeof import('./content-history-reader') = require('./content-history-reader');
+import zlib from 'node:zlib';
+import { setTimeout as delay } from 'node:timers/promises';
+import { object } from './content-history-reader.ts';
 
 function gatewayUrl(explicit?: string | null, env: NodeJS.ProcessEnv = process.env) {
   const value = explicit ?? env.GATEWAY_URL ?? env.BASE ?? env.AICS_COMMS_BASE ?? 'http://127.0.0.1:3000';
@@ -162,4 +161,4 @@ async function generate<T extends GatewayRecord>(record: T, save: (record: T) =>
   throw new Error('gateway job timed out; saved job ID can be resumed');
 }
 
-export = { gatewayUrl, validatePng, generate };
+export { gatewayUrl, validatePng, generate };

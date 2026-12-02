@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import gateway = require('./generation-gateway');
-import safety = require('./generation-candidates');
-import { generateShowcaseCandidate, matchesShowcaseImage, saveShowcaseImage } from './legacy-showcase-generation';
-import type { GatewayRecord } from './generation-types';
-import { hash, object, type Data, type Context, type compile } from './scene-repair-content';
-import type { Diagnosis, Visual } from './scene-repair-model';
-import type { RepairTags } from './scene-repair-tags';
+import * as gateway from './generation-gateway.ts';
+import * as safety from './generation-candidates.ts';
+import { generateShowcaseCandidate, matchesShowcaseImage, saveShowcaseImage } from './legacy-showcase-generation.ts';
+import type { GatewayRecord } from './generation-types.ts';
+import { hash, object, type Data, type Context, type compile } from './scene-repair-content.ts';
+import type { Diagnosis, Visual } from './scene-repair-model.ts';
+import type { RepairTags } from './scene-repair-tags.ts';
 const { noLinks } = safety;
 
 export type Compiled = ReturnType<typeof compile>;
@@ -27,7 +27,9 @@ export class RepairSession {
   private readonly id: string;
   private readonly lockFile: string;
   private readonly items = new Map<string, Item>();
-  constructor(readonly output: string, runtime: string, identity: unknown) {
+  readonly output: string;
+  constructor(output: string, runtime: string, identity: unknown) {
+    this.output = output;
     const relative = path.relative(runtime, output);
     if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative))
       throw new Error('--output 必须在 runtime 内的独立子目录');

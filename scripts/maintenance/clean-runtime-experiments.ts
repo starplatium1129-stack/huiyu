@@ -2,9 +2,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { errorMessage } from '../lib/runtime-errors';
+import { errorMessage } from '../lib/runtime-errors.ts';
 
-const ROOT = fs.realpathSync(path.resolve(__dirname, '..', '..'));
+const ROOT = fs.realpathSync(path.resolve(import.meta.dirname, '..', '..'));
 const RUNTIME = path.join(ROOT, 'runtime');
 const DATA = path.join(ROOT, 'data');
 const UPDATES = path.join(RUNTIME, 'desktop-updates');
@@ -325,7 +325,7 @@ function main(args: string[]): void {
   console.log('已清理 ' + removed + '/' + reclaimable.length + ' 项，共 ' + mib(freed) + '。');
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   try { main(process.argv.slice(2)); }
   catch (error) { console.error(firstLine(error)); process.exitCode = 1; }
 }

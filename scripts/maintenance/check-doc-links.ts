@@ -1,8 +1,7 @@
-'use strict';
-const fs = (require('node:fs') as typeof import('node:fs'));
-const path = (require('node:path') as typeof import('node:path'));
-const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
-const root = path.resolve(__dirname, '../..');
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+const root = path.resolve(import.meta.dirname, '../..');
 
 function documents(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -70,4 +69,4 @@ function check() {
   console.log(`Documentation: ${files.length} files, ${links} local links, ${Object.keys(redirects).length} redirects, ${errors.length} broken links.`);
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 }
-if (require.main === module) check();
+if (import.meta.main) check();

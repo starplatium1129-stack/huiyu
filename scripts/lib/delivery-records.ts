@@ -1,7 +1,7 @@
-import type { GateBinding, JsonRecord, Tracking, TrackedDocument } from './delivery-types';
-const { object }: typeof import('./delivery-paths') = require('./delivery-paths');
-const { HASH, validateSnapshot }: typeof import('./delivery-identity') = require('./delivery-identity');
-const { gatePath, identityGroup, MAIN_FIELDS }: typeof import('./delivery-state') = require('./delivery-state');
+import type { GateBinding, JsonRecord, Tracking, TrackedDocument } from './delivery-types.ts';
+import { object } from './delivery-paths.ts';
+import { HASH, validateSnapshot } from './delivery-identity.ts';
+import { gatePath, identityGroup, MAIN_FIELDS } from './delivery-state.ts';
 
 function readGateBinding(value: unknown): GateBinding {
   if (!object(value) || !Array.isArray(value.dependsOn) || !value.dependsOn.length
@@ -37,4 +37,4 @@ function trackedDocument(value: JsonRecord): TrackedDocument {
   return { ...value, tracking: readTracking(value.tracking) };
 }
 
-export = { readGateBinding, trackedDocument };
+export { readGateBinding, trackedDocument };

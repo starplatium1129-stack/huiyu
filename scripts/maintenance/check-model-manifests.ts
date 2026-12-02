@@ -2,7 +2,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { posix, resolve } from 'node:path';
 
 type Row = Record<string, unknown>;
-const root = resolve(__dirname, '../..');
+const root = resolve(import.meta.dirname, '../..');
 const catalogFile = 'runtime-rs/src/images/catalog.json';
 const overlayFile = 'runtime-rs/src/images/endfield-lora.json';
 const setupFile = 'runtime-rs/src/control/setup-models.json';

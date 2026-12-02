@@ -1,8 +1,9 @@
+import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
 import { deflateRawSync } from 'node:zlib';
-import type snapshots = require('./catalog-snapshot');
-import anima = require('./generation/anima-model-catalog');
-import adapters from '../../tools/inference/adapter-models.json';
+import * as snapshots from './catalog-snapshot.ts';
+import * as anima from './generation/anima-model-catalog.ts';
+import adapters from '../../tools/inference/adapter-models.json' with { type: 'json' };
 import { compilePromptRecipe, type PromptRecipe } from '../../src/utils/promptRecipe.ts';
 import { parsePopularCharacter, parseSceneBlueprint, defaultOutfit, findOutfit } from '../../src/utils/popularContent.ts';
 import { parsePromptScenes, parsePromptLoras } from '../../src/utils/promptCatalog.ts';
@@ -12,12 +13,12 @@ import { sceneRecommendedSize } from '../../src/utils/sceneInference.ts';
 import { MOSS_NEGATIVE, renderMossDrawingPrompt } from '../../src/utils/mossPrompt.ts';
 import { MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW } from '../../src/config/directImageModels.ts';
 import { OUTFIT_BUNDLES } from '../../src/composables/scene/useDirectorCatalog.ts';
-import { closestSceneSize } from './scene-repair-content';
-import presets from '../../data/presets.json';
+import { closestSceneSize } from './scene-repair-content.ts';
+import presets from '../../data/presets.json' with { type: 'json' };
 
+const require = createRequire(import.meta.url);
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
-  endfieldAnimaBinding: (id: string, family: string, model: string) =>
-    { character: string; loraId: string; loraStrength: number } | null;
+  endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { character: string; loraId: string; loraStrength: number } | null;
 };
 
 export type Row = NonNullable<ReturnType<typeof snapshots.read>>[number];

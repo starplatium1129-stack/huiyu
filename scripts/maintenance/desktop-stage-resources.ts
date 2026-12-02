@@ -1,26 +1,26 @@
-'use strict';
 // Stage the Rust gateway and the tools that it launches on demand.
-import fs = require('node:fs');
-import path = require('node:path');
-import crypto = require('node:crypto');
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-const { withWorkspaceLock }: typeof import('../lib/workspace-lock') = require('../lib/workspace-lock');
-const { copyRustPayload, runtimeBuild }: typeof import('./desktop-rust-inputs') = require('./desktop-rust-inputs');
-const catalog: typeof import('../lib/catalog-snapshot') = require('../lib/catalog-snapshot');
-import { stageRemoteSceneRecipes } from '../lib/remote-scene-recipe-cache';
-import { timeDesktopBuild } from '../lib/desktop-build-timing';
-import buildEnvironment = require('../lib/desktop-build-environment');
-import type { Snapshot } from '../lib/delivery-types';
-import { LocalResourceStage } from '../lib/desktop-local-resource-stage';
-const { includeAsset, profileTransformsAsset }: typeof import('../lib/resource-install-packaging') = require('../lib/resource-install-packaging');
-import safe = require('../lib/delivery-paths');
-import type { DesktopBuildProfile } from '../lib/desktop-build-profile';
+const require = createRequire(import.meta.url);
+import { withWorkspaceLock } from '../lib/workspace-lock.ts';
+import { copyRustPayload, runtimeBuild } from './desktop-rust-inputs.ts';
+import * as catalog from '../lib/catalog-snapshot.ts';
+import { stageRemoteSceneRecipes } from '../lib/remote-scene-recipe-cache.ts';
+import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
+import * as buildEnvironment from '../lib/desktop-build-environment.ts';
+import type { Snapshot } from '../lib/delivery-types.ts';
+import { LocalResourceStage } from '../lib/desktop-local-resource-stage.ts';
+import { includeAsset, profileTransformsAsset } from '../lib/resource-install-packaging.ts';
+import * as safe from '../lib/delivery-paths.ts';
+import type { DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
 type Logger = (message: string) => void;
 interface StageOptions { root?: string; stage?: string; resourceProfile?: string; buildProfile?: DesktopBuildProfile; logger?: Logger; source?: Snapshot }
 type StagingIO = { directory: (file: string) => void; copy: (source: string, destination: string) => void };
 const directIO: StagingIO = { directory: file => { fs.mkdirSync(file, { recursive: true }); }, copy: fs.copyFileSync };
-const ROOT = path.resolve(__dirname, '../..');
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const ENTRIES = ['docs', 'data', 'dist', 'assets', 'tools'];
 const DATA_ROOTS=new Set(['character-reference-standards.json','character-reference-view.json','characters.json','curation.json','loras.json','popular-characters.json','popular-onboarding.json','presets.json','prompt-pinned-scenes.json','retired-scenes.json','scene-blueprints.json','scenes-core.json','scenes-index.json','scenes-natsume.json','scenes-nene.json','scenes-shared.json','scenes.json','tags-dictionary.json','tags.json']);
 const DATA_SHARDS=new Set(['catalog','blueprints','popular','references','scenes','tags']);
@@ -248,7 +248,7 @@ async function stageResourcesBound(options: StageOptions) {
     for (const name of ['prepare-inference.py', 'inspect-anima-checkpoint.py', 'convert-anima-checkpoint.py', 'calibrate-anima-teacache.py', 'import-anima-directory.py']) io.copy(safe.resolveSafe(root, `scripts/maintenance/${name}`), path.join(inferencePrep, name));
     if (incremental) {
       const staged = incremental;
-      const { applyResourceProfile }: typeof import('../lib/resource-install-packaging') = require('../lib/resource-install-packaging');
+      const { applyResourceProfile }: typeof import('../lib/resource-install-packaging.ts') = require('../lib/resource-install-packaging.ts');
       assets.sort((a, b) => a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0);
       await applyResourceProfile({ root, gatewayRoot: gateway, profile, local: {
         assets,
@@ -258,7 +258,7 @@ async function stageResourcesBound(options: StageOptions) {
         stageReport: bytes => staged.write(path.join(gateway, 'resource-layers.json'), bytes),
       } });
     } else {
-      execFileSync(process.execPath, [path.join(__dirname, 'desktop-resource-profile.js'), root, gateway, profile], { windowsHide: true, stdio: 'pipe' });
+      execFileSync(process.execPath, [path.join(import.meta.dirname, 'desktop-resource-profile.ts'), root, gateway, profile], { windowsHide: true, stdio: 'pipe' });
     }
     if (catalogRows) {
       const count = await timeDesktopBuild('remote scene recipes', () =>
@@ -283,5 +283,5 @@ async function stageResourcesBound(options: StageOptions) {
     }
   }
 }
-if (require.main === module) withWorkspaceLock({ workspaceRoot: ROOT }, () => stageResources()).catch((error: any) => { console.error(`[stage] FAIL ${error.message}`); process.exitCode = 1; });
-export = { includeData, resolveNpmInvocation, stageDesktopCli, stageResources };
+if (import.meta.main) withWorkspaceLock({ workspaceRoot: ROOT }, () => stageResources()).catch((error: any) => { console.error(`[stage] FAIL ${error.message}`); process.exitCode = 1; });
+export { includeData, resolveNpmInvocation, stageDesktopCli, stageResources };

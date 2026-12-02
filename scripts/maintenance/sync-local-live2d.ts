@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { readLocalCompanions } from '../lib/live2d/live2d-local'
-import { modelFile } from '../lib/live2d/live2d-manifest'
+import { readLocalCompanions } from '../lib/live2d/live2d-local.ts'
+import { modelFile } from '../lib/live2d/live2d-manifest.ts'
 
 const hash = (bytes: Buffer) => crypto.createHash('sha256').update(bytes).digest('hex')
 
@@ -47,7 +47,7 @@ function syncLocalLive2d(source: string, target: string, apply = false) {
   })
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   const args = process.argv.slice(2)
   const value = (flag: string) => { const at = args.indexOf(flag); if (at < 0 || !args[at + 1]) throw new Error('Missing ' + flag); return args[at + 1] }
   console.log(JSON.stringify(syncLocalLive2d(value('--source'), value('--target'), args.includes('--apply')), null, 2))

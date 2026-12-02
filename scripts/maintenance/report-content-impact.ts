@@ -1,22 +1,23 @@
 #!/usr/bin/env node
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import type { Entity, SourceRow, SceneManifestEntry, SceneRow, SceneGroup, SceneImpact, ThemeImpact, OutfitDefault, ShowcaseManifest, CurrentImpact, AddImpact } from '../lib/content-impact-current-types';
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import type { Entity, SourceRow, SceneManifestEntry, SceneRow, SceneGroup, SceneImpact, ThemeImpact, OutfitDefault, ShowcaseManifest, CurrentImpact, AddImpact } from '../lib/content-impact-current-types.ts';
 
-import { PathLike } from 'node:fs';
+import type { PathLike } from 'node:fs';
 
 // Read-only D2 slice. Never import builders: even their --check can self-heal.
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
-const { isDeepStrictEqual }: typeof import('node:util') = require('node:util');
-const { collectGitChanges, validateRevision }: typeof import('./content-impact-git') = require('./content-impact-git');
-const { historyImpact }: typeof import('./content-impact-history') = require('./content-impact-history');
-const { canonicalSceneId, localReader, object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-const { referenceImpact }: typeof import('./content-impact-references') = require('./content-impact-references');
-const { WORKFLOWS }: typeof import('../workflow') = require('../workflow');
-const { formatImpactReport }: typeof import('../lib/content-impact-format') = require('../lib/content-impact-format');
-const { extractThemeSelectors, DEFAULT_THEME_ALLOWED }: typeof import('./report-content-coverage') = require('./report-content-coverage');
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import fs from 'node:fs';
+import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { collectGitChanges, validateRevision } from './content-impact-git.ts';
+import { historyImpact } from './content-impact-history.ts';
+import { canonicalSceneId, localReader, object } from '../lib/content-history-reader.ts';
+import { referenceImpact } from './content-impact-references.ts';
+import { WORKFLOWS } from '../workflow.ts';
+import { formatImpactReport } from '../lib/content-impact-format.ts';
+import { extractThemeSelectors, DEFAULT_THEME_ALLOWED } from './report-content-coverage.ts';
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 
 const HELP = 'audit:impact [--character <canonical-id> [--outfit <id>]] [--scene <scNNN>] [--path <repo-relative-path>]... [--root <fixture-root>] [--json]\n只读报告；--path 接收明确 Git 变更路径（不自动读取 Git、不比较历史字段）。场景路径支持 data/scenes/<逻辑组.json 或实际批次.N.json>，按当前 manifest 展开。\n--plan 与 --help 仅展示用法，不读取数据。退出码 0=报告（可能有未知范围），1=结构问题，2=参数错误。';
 
@@ -379,7 +380,7 @@ function report(opts: ImpactOptions) {
   const recommend = (name: string) => {
     const def = WORKFLOWS[name];
     if (!def) throw new Error(`未注册推荐入口 ${name}`);
-    if (!result.recommendations.some(r => r.name === name)) result.recommendations.push({ name, argv: ['node', 'scripts/workflow.js', name], nature: def.run.nature, executed: false });
+    if (!result.recommendations.some(r => r.name === name)) result.recommendations.push({ name, argv: ['node', 'scripts/workflow.ts', name], nature: def.run.nature, executed: false });
   };
   function shards(domain: string, key: string, aggregate: string, version: number) {
     try {
@@ -489,5 +490,5 @@ function main(argv: string[] = process.argv.slice(2)) {
   console.log(opts.json ? JSON.stringify(output, null, 2) : human);
   return output.mustChange.length ? 1 : 0;
 }
-if (require.main === module) process.exitCode = main();
-export = { parse };
+if (import.meta.main) process.exitCode = main();
+export { parse };

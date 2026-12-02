@@ -1,12 +1,11 @@
-'use strict';
-import type { ManifestEntry } from './resource-manifest-types';
+import type { ManifestEntry } from './resource-manifest-types.ts';
 
-const path: typeof import('node:path') = require('node:path');
-const { createHash }: typeof import('node:crypto') = require('node:crypto');
-const { child, noLinks, mkdir, ensureSpace, writeAll, yieldForCancellation, cancelled, fail, digest, flushDir, unlink }: typeof import('./resource-install-fs') = require('./resource-install-fs');
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { child, noLinks, mkdir, ensureSpace, writeAll, yieldForCancellation, cancelled, fail, digest, flushDir, unlink } from './resource-install-fs.ts';
 
 const CHUNK = 512 * 1024;
-type Context = ReturnType<typeof import('./resource-install-fs').context>;
+type Context = ReturnType<typeof import('./resource-install-fs.ts').context>;
 function fileMatches(ctx: Context, file: string, entry: { bytes: number; sha256: string }) {
   const st = noLinks(ctx.io, file, { missing: true });
   if (!st) return false;
@@ -80,4 +79,4 @@ async function copyEntry(ctx: Context, { sourceRoot, tree, parts, entry, signal 
   flushDir(ctx.io, path.dirname(target));
   await yieldForCancellation(signal);
 }
-export = { fileMatches, copyEntry };
+export { fileMatches, copyEntry };

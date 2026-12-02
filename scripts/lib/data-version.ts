@@ -10,9 +10,9 @@
  *   - scripts/maintenance/build-popular.js （构建后计算）
  *   - scripts/maintenance/validate-content-contracts.js （校验一致性）
  */
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const crypto: typeof import('crypto') = require('crypto');
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
 
 /** 哈希域 = 浏览器直接读取的 13 个 data 产物（与 validate-content-contracts.js 口径一致）。 */
 const VERSIONED_FILES = [
@@ -34,4 +34,4 @@ function expectedDataVersion(root: string) {
   return Number.parseInt(hash.digest('hex').slice(0, 8), 16);
 }
 
-export = { VERSIONED_FILES, expectedDataVersion };
+export { VERSIONED_FILES, expectedDataVersion };

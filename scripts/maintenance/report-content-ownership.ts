@@ -1,17 +1,16 @@
 #!/usr/bin/env node
-import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-'use strict';
+import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 // Read-only legacy upgrade-source inventory. Never import builders: some --check paths self-heal.
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { localReader, object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-const { inspectDomain, summarizeConsistency }: typeof import('../lib/content-impact-consistency') = require('../lib/content-impact-consistency');
-const { FIELD_VALIDATION }: typeof import('../lib/content-impact-checks') = require('../lib/content-impact-checks');
+import fs from 'fs';
+import path from 'path';
+import { localReader, object } from '../lib/content-history-reader.ts';
+import { inspectDomain, summarizeConsistency } from '../lib/content-impact-consistency.ts';
+import { FIELD_VALIDATION } from '../lib/content-impact-checks.ts';
 const records = (v: unknown): v is Record<string, unknown>[] => Array.isArray(v) && v.every(object);
 function parseManualRatings(raw: string) {
   const text = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').trim();
-  const match = text.match(/^(?:['"]use strict['"];\s*)?module\.exports\s*=\s*\{([\s\S]*)\};?$/);
+  const match = text.match(/^(?:['"]use strict['"];\s*)?(?:module\.exports\s*=|export\s+default)\s*\{([\s\S]*)\};?$/);
   if (!match) throw new Error('Invalid manual ratings table');
   const result: Record<string, string> = {};
   const body = match[1].trim().replace(/,\s*$/, '');
@@ -50,7 +49,7 @@ const FIELD_CONTRACTS: Record<string, { source: string; derived: string[]; rule:
     implementation: ['scripts/lib/scene-store.js', 'scripts/maintenance/build-scenes.js'], unknown: ['compressed files', 'DATA_VERSION', 'rating policy semantics', 'compiled prompt/rendering'] },
   references: { source: 'data/references/manifest.json + per-character shards', derived: ['data/character-reference-standards.json', 'data/character-reference-view.json'],
     rule: 'reference-store reconstructs standards and view preserving fields and declared order; registration writes pending source records then rebuilds compatible products',
-    implementation: ['scripts/maintenance/sync-multi-outfit-standards.js', 'scripts/maintenance/register-pending-reference-outfits.js'],
+    implementation: ['scripts/maintenance/register-pending-reference-outfits.ts'],
     unknown: ['popular-to-standards: heroine constants/asset filtering', 'merge-writer history', 'URL/fileName/pending/review', 'asset existence'] },
   curation: { source: 'data/curation.json', derived: ['data/scenes-core.json', 'data/scenes-index.json'],
     rule: 'scene-store.readCuration/tierIds/writeCoreAndIndex consume personaCoreSceneIds; curated/signature membership is separately read by sceneStore',
@@ -67,7 +66,7 @@ type DomainOwnership = typeof DOMAINS[string] & {
   readWriteCoverage: { status: string; completeness: string; basis: string };
   machine: { report: string; contentAcceptance: string }; entries: Entry[];
 };
-function reportOwnership({ root = path.resolve(__dirname, '../..'), domain, consistency = false }: Options = {}): { schemaVersion: number; root: string; domains: DomainOwnership[]; scope: string } {
+function reportOwnership({ root = path.resolve(import.meta.dirname, '../..'), domain, consistency = false }: Options = {}): { schemaVersion: number; root: string; domains: DomainOwnership[]; scope: string } {
   if (domain && !Object.hasOwn(DOMAINS, domain)) throw new Error('Unknown domain: ' + domain);
   const base = fs.realpathSync(root);
   const inside = (target: string) => { const rel = path.relative(base, target); return !path.isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + path.sep); };
@@ -138,7 +137,7 @@ function reportOwnership({ root = path.resolve(__dirname, '../..'), domain, cons
         add('data/scenes-index.json', 'product', (v: unknown): v is Record<string, unknown> => object(v) && object(v.shards) && Number.isInteger(v.total));
       }
     } else if (id === 'scene-ratings') {
-      add('scripts/lib/manual-scene-ratings.js', 'source', (raw: unknown): raw is string => { if (typeof raw !== 'string') return false; parseManualRatings(raw); return true; }, true);
+      add('scripts/lib/manual-scene-ratings.ts', 'source', (raw: unknown): raw is string => { if (typeof raw !== 'string') return false; parseManualRatings(raw); return true; }, true);
       const scenes = reportOwnership({ root: base, domain: 'scenes' }).domains[0];
       result.entries.push(...scenes.entries.filter(e => e.logicalGroup).map(e => ({ ...e, role: 'product', status: e.status === 'source' ? 'product' : e.status, fields: ['rating', 'mature', 'category', 'usage'] })));
       result.entries.push(...scenes.entries.filter(e => e.path === 'data/scenes/manifest.json'));
@@ -185,4 +184,4 @@ function main(args = process.argv.slice(2)) {
       || (opts.consistency && ['unknown', 'mismatch'].includes(d.consistency.status))) ? 1 : 0;
   } catch (error) { console.error(runtimeErrorMessage(error)); return 2; }
 }
-if (require.main === module) process.exitCode = main();
+if (import.meta.main) process.exitCode = main();

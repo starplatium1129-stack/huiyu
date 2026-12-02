@@ -5,7 +5,7 @@ import https from 'node:https'
 import { createHash, randomUUID } from 'node:crypto'
 import { pipeline } from 'node:stream/promises'
 import { Transform } from 'node:stream'
-import type { ModelFile } from './model-download-manifest'
+import type { ModelFile } from './model-download-manifest.ts'
 
 interface DownloadOptions {
   signal?: AbortSignal

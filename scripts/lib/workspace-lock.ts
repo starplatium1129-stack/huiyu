@@ -1,9 +1,8 @@
-'use strict';
 
-const crypto: typeof import('node:crypto') = require('node:crypto');
-const fs: typeof import('node:fs') = require('node:fs');
-const os: typeof import('node:os') = require('node:os');
-const path: typeof import('node:path') = require('node:path');
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const DEFAULT_WAIT_TIMEOUT_MS = 10 * 60 * 1000;
 const DEFAULT_STALE_MS = 6 * 60 * 60 * 1000;
@@ -24,8 +23,12 @@ type LockOwner = {
 };
 
 class WorkspaceLockTimeoutError extends Error {
-  constructor(readonly lockPath: string, readonly owner: LockOwner | null) {
+  readonly lockPath: string;
+  readonly owner: LockOwner | null;
+  constructor(lockPath: string, owner: LockOwner | null) {
     super(`workspace lock timeout: ${lockPath}; owner=${JSON.stringify(owner)}`);
+    this.lockPath = lockPath;
+    this.owner = owner;
     this.name = 'WorkspaceLockTimeoutError';
   }
 }
@@ -148,7 +151,4 @@ async function withWorkspaceLock<T>(options: LockOptions, callback: () => T | Pr
   }
 }
 
-export = {
-  withWorkspaceLock,
-  WorkspaceLockTimeoutError,
-};
+export { withWorkspaceLock, WorkspaceLockTimeoutError };

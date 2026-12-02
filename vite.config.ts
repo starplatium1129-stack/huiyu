@@ -1,17 +1,194 @@
 import { build, defineConfig, type Plugin, type ResolvedConfig, type UserConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
-import { compile, Polyfills, toSourceMap } from '@tailwindcss/node'
-import { dirname, resolve } from 'node:path'
+import { compile as compileWithNode, Polyfills, toSourceMap } from '@tailwindcss/node'
+import { compile as compileTailwind } from 'tailwindcss'
+import { createHash } from 'node:crypto'
+import { dirname, join, resolve } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
-import { realpathSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 
 const runtimeRequire = createRequire(import.meta.url)
 const startupAssets = ['favicon.svg', 'logo.svg', 'logo-light.svg', 'theme-bootstrap.js']
 const startupAssetPaths = new Set(startupAssets.map(name => `/assets/${name}`))
+
+interface CachedTailwindEntry {
+  sourceSha: string
+  depShas: Record<string, string>
+  code: string
+  map?: string
+}
+
+interface TailwindCacheStore {
+  version: number
+  tailwindVersion: string
+  entries: Record<string, CachedTailwindEntry>
+}
+
+function createTailwindComponentCache(projectRoot: string) {
+  const isWin = process.platform === 'win32'
+  const norm = (value: string) => isWin ? value.toLowerCase() : value
+  const sha = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
+  const twPkgPath = runtimeRequire.resolve('tailwindcss/package.json')
+  const twPkgDir = dirname(twPkgPath)
+  const twVersion = String((JSON.parse(readFileSync(twPkgPath, 'utf8')) as { version?: string }).version ?? 'unknown')
+  const cacheFile = resolve(projectRoot, '.cache/tailwind-component-css.json')
+
+  const sheetCache = new Map<string, string>()
+  const resolveCache = new Map<string, string>()
+  const digestCache = new Map<string, string | null>()
+  const entries = new Map<string, CachedTailwindEntry>()
+  let dirty = false
+
+  try {
+    if (existsSync(cacheFile)) {
+      const parsed = JSON.parse(readFileSync(cacheFile, 'utf8')) as Partial<TailwindCacheStore>
+      if (parsed.version === 1 && parsed.tailwindVersion === twVersion && parsed.entries && typeof parsed.entries === 'object') {
+        for (const [key, entry] of Object.entries(parsed.entries)) {
+          if (entry && typeof entry.sourceSha === 'string' && typeof entry.code === 'string' && entry.depShas && typeof entry.depShas === 'object') {
+            entries.set(key, entry)
+          }
+        }
+      }
+    }
+  } catch { /* corrupt cache is rebuilt cleanly */ }
+
+  function fileDigest(filePath: string): string | null {
+    const key = norm(filePath)
+    if (digestCache.has(key)) return digestCache.get(key)!
+    let content = sheetCache.get(key)
+    if (content === undefined) {
+      if (!existsSync(filePath)) {
+        digestCache.set(key, null)
+        return null
+      }
+      content = readFileSync(filePath, 'utf8')
+      sheetCache.set(key, content)
+    }
+    const hash = sha(content)
+    digestCache.set(key, hash)
+    return hash
+  }
+
+  function resolveStylesheet(id: string, base: string): string | null {
+    const key = `${norm(base)}\0${id}`
+    const cached = resolveCache.get(key)
+    if (cached !== undefined) return cached
+    let target: string | null = null
+    if (id === 'tailwindcss') target = join(twPkgDir, 'index.css')
+    else if (id.startsWith('tailwindcss/')) target = join(twPkgDir, id.slice('tailwindcss/'.length))
+    else if (id.startsWith('.')) {
+      const candidate = resolve(base, id)
+      target = existsSync(candidate) ? candidate : existsSync(`${candidate}.css`) ? `${candidate}.css` : null
+    }
+    if (target) resolveCache.set(key, target)
+    return target
+  }
+
+  function invalidate(changedFile: string) {
+    const target = norm(resolve(changedFile))
+    sheetCache.delete(target)
+    digestCache.delete(target)
+    for (const [k, v] of resolveCache) {
+      if (norm(v) === target) resolveCache.delete(k)
+    }
+    for (const [key, entry] of entries) {
+      if (key.startsWith(`${target}\0`) || Object.keys(entry.depShas).some(dep => norm(dep) === target)) {
+        entries.delete(key)
+        dirty = true
+      }
+    }
+  }
+
+  async function transformCss(
+    source: string,
+    file: string,
+    needsSourceMap: boolean,
+    addWatchFile: (dep: string) => void,
+  ): Promise<{ code: string; map: string | { mappings: '' } }> {
+    const cacheKey = `${norm(file)}\0${needsSourceMap ? 'map' : 'nomap'}`
+    const sourceSha = sha(source)
+    const cached = entries.get(cacheKey)
+    if (cached && cached.sourceSha === sourceSha) {
+      let valid = true
+      for (const [dep, depSha] of Object.entries(cached.depShas)) {
+        if (fileDigest(dep) !== depSha) { valid = false; break }
+      }
+      if (valid) {
+        for (const dep of Object.keys(cached.depShas)) addWatchFile(dep)
+        return { code: cached.code, map: needsSourceMap && cached.map ? cached.map : { mappings: '' } }
+      }
+    }
+
+    const deps = new Set<string>()
+    const recordDep = (dep: string) => { deps.add(dep); addWatchFile(dep) }
+    let code: string
+    let map: string | undefined
+
+    try {
+      const compiler = await compileTailwind(source, {
+        base: dirname(file),
+        from: needsSourceMap ? file : undefined,
+        polyfills: Polyfills.AtProperty,
+        async loadStylesheet(id, base) {
+          const resolved = resolveStylesheet(id, base)
+          if (!resolved) throw new Error(`FALLBACK_RESOLVE:${id}`)
+          recordDep(resolved)
+          const key = norm(resolved)
+          let content = sheetCache.get(key)
+          if (content === undefined) {
+            content = readFileSync(resolved, 'utf8')
+            sheetCache.set(key, content)
+          }
+          return { path: resolved, base: dirname(resolved), content }
+        },
+      })
+      code = compiler.build([])
+      if (needsSourceMap) map = toSourceMap(compiler.buildSourceMap()).raw
+    } catch (error) {
+      if (!(error instanceof Error) || !error.message.startsWith('FALLBACK_RESOLVE:')) throw error
+      deps.clear()
+      const compiler = await compileWithNode(source, {
+        base: dirname(file),
+        from: file,
+        polyfills: Polyfills.AtProperty,
+        onDependency: recordDep,
+      })
+      code = compiler.build([])
+      if (needsSourceMap) map = toSourceMap(compiler.buildSourceMap()).raw
+    }
+
+    const depShas: Record<string, string> = {}
+    for (const dep of deps) {
+      const hash = fileDigest(dep)
+      if (hash) depShas[dep] = hash
+    }
+    entries.set(cacheKey, { sourceSha, depShas, code, ...(map !== undefined ? { map } : {}) })
+    dirty = true
+    return { code, map: map ?? { mappings: '' } }
+  }
+
+  function flush() {
+    if (!dirty) return
+    dirty = false
+    try {
+      mkdirSync(dirname(cacheFile), { recursive: true })
+      const payload: TailwindCacheStore = {
+        version: 1,
+        tailwindVersion: twVersion,
+        entries: Object.fromEntries(entries),
+      }
+      writeFileSync(cacheFile, JSON.stringify(payload), 'utf8')
+    } catch { /* non-fatal cache write */ }
+  }
+
+  return { norm, transformCss, invalidate, flush }
+}
+
+type TailwindComponentCache = ReturnType<typeof createTailwindComponentCache>
 
 /** Shared scrollbar geometry also applies to compact component utilities. */
 function studioScrollbarStyles() {
@@ -32,33 +209,40 @@ function studioScrollbarStyles() {
  * official plugin for utility discovery/HMR. Remove this hook when its public
  * polyfill option is available; never drop these browser target requirements.
  */
-function componentTailwindPlugin(): Plugin {
-  const isWin = process.platform === 'win32'
-  const norm = (value: string) => isWin ? value.toLowerCase() : value
-  const sourceRoot = norm(fileURLToPath(new URL('./src/', import.meta.url)))
-  const entry = norm(fileURLToPath(new URL('./src/assets/css/tailwind.css', import.meta.url)))
+function componentTailwindPlugin(cache: TailwindComponentCache): Plugin {
+  const sourceRoot = cache.norm(fileURLToPath(new URL('./src/', import.meta.url)))
+  const entry = cache.norm(fileURLToPath(new URL('./src/assets/css/tailwind.css', import.meta.url)))
+  let needsSourceMap = false
   return {
     name: 'studio-tailwind-component-styles',
     enforce: 'pre',
-    async transform(source, id) {
-      const file = resolve(id.split('?')[0])
-      const normalized = norm(file)
-      if (!normalized.startsWith(sourceRoot) || normalized === entry ||
-          !(/\.css(?:\?|$)|[?&]type=style/.test(id)) ||
-          !/@(?:apply|reference|import)\b/.test(source)) return
-      const compiler = await compile(source, {
-        base: dirname(file), from: file, polyfills: Polyfills.AtProperty,
-        onDependency: dependency => this.addWatchFile(dependency),
-      })
-      const code = compiler.build([])
-      return { code, map: toSourceMap(compiler.buildSourceMap()).raw }
+    configResolved(config) {
+      needsSourceMap = config.command === 'serve' || Boolean(config.build.sourcemap)
+    },
+    watchChange(id) {
+      cache.invalidate(id)
+    },
+    buildEnd() {
+      cache.flush()
+    },
+    transform: {
+      filter: {
+        id: /\.css(?:\?|$)|[?&]type=style/,
+        code: /@(?:apply|reference|import)\b/,
+      },
+      async handler(source, id) {
+        const file = resolve(id.split('?')[0])
+        const normalized = cache.norm(file)
+        if (!normalized.startsWith(sourceRoot) || normalized === entry) return
+        return cache.transformCss(source, file, needsSourceMap, dep => this.addWatchFile(dep))
+      },
     },
   }
 }
 
 /** Static manuals use the same compiled tokens and utilities as the app.
  * Emit their existing URLs inside dist so desktop staging includes every style. */
-function manualStylesPlugin(): Plugin {
+function manualStylesPlugin(cache: TailwindComponentCache): Plugin {
   return {
     name: 'studio-manual-styles',
     apply: 'build',
@@ -66,18 +250,16 @@ function manualStylesPlugin(): Plugin {
       for (const fileName of ['src/assets/css/design-system.css', 'src/assets/css/light-theme.css', 'css/docs.css']) {
         const file = fileURLToPath(new URL(`./${fileName}`, import.meta.url))
         this.addWatchFile(file)
-        const compiler = await compile(await readFile(file, 'utf8'), {
-          base: dirname(file), from: file, polyfills: Polyfills.AtProperty,
-          onDependency: dependency => this.addWatchFile(dependency),
-        })
-        this.emitFile({ type: 'asset', fileName, source: compiler.build([]) })
+        const { code } = await cache.transformCss(await readFile(file, 'utf8'), file, false, dep => this.addWatchFile(dep))
+        this.emitFile({ type: 'asset', fileName, source: code })
       }
+      cache.flush()
     },
   }
 }
 
 /** Keep the public guest page outside the private application's chunk graph. */
-function guestShareBuild(): Plugin {
+function guestShareBuild(cache: TailwindComponentCache): Plugin {
   let config: ResolvedConfig
   return {
     name: 'huiyu-guest-share',
@@ -89,7 +271,7 @@ function guestShareBuild(): Plugin {
         root: config.root,
         publicDir: false,
         logLevel: 'warn',
-        plugins: [vue(), componentTailwindPlugin(), tailwindcss()],
+        plugins: [vue(), componentTailwindPlugin(cache), tailwindcss()],
         resolve: { alias: { '@': resolve(config.root, 'src') } },
         build: {
           outDir: resolve(config.root, config.build.outDir, '_guest'),
@@ -110,16 +292,22 @@ function dataVersionPlugin(): Plugin {
   const resolvedId = '\0' + virtualId
   return {
     name: 'virtual-data-version',
-    resolveId(id) { return id === virtualId ? resolvedId : undefined },
-    load(id) {
-      if (id !== resolvedId) return undefined
-      const root = process.cwd()
-      // Fresh checkouts do not carry ignored aggregate products. Rebuild only
-      // missing products here; stale products remain the responsibility of the
-      // content gate and are never silently corrected by a read-only check.
-      runtimeRequire('./scripts/lib/ensure-data-build.js').ensureAll({ onlyIfMissing: true })
-      const version = runtimeRequire('./scripts/lib/data-version.js').expectedDataVersion(root)
-      return `export const DATA_VERSION = ${version}\n`
+    resolveId: {
+      filter: { id: /^virtual:data-version$/ },
+      handler(id) { return id === virtualId ? resolvedId : undefined },
+    },
+    load: {
+      filter: { id: /^\0virtual:data-version$/ },
+      handler(id) {
+        if (id !== resolvedId) return undefined
+        const root = process.cwd()
+        // Fresh checkouts do not carry ignored aggregate products. Rebuild only
+        // missing products here; stale products remain the responsibility of the
+        // content gate and are never silently corrected by a read-only check.
+        runtimeRequire('./scripts/lib/ensure-data-build.ts').ensureAll({ onlyIfMissing: true })
+        const version = runtimeRequire('./scripts/lib/data-version.ts').expectedDataVersion(root)
+        return `export const DATA_VERSION = ${version}\n`
+      },
     },
   }
 }
@@ -129,12 +317,15 @@ function chatCardPresentation(): Plugin {
   return {
     name: 'chat-card-presentation',
     enforce: 'pre',
-    transform(source, id) {
-      if (!id.endsWith('.json?chat-presentation')) return
-      const { name, first_mes } = JSON.parse(source).data
-      if (!name || !first_mes || typeof name !== 'string' || typeof first_mes !== 'string')
-        this.error(`Missing chat card presentation in ${id}`)
-      return { code: `export default ${JSON.stringify({ data: { name, first_mes } })}`, moduleType: 'js', map: null }
+    transform: {
+      filter: { id: /\.json\?chat-presentation$/ },
+      handler(source, id) {
+        if (!id.endsWith('.json?chat-presentation')) return
+        const { name, first_mes } = JSON.parse(source).data
+        if (!name || !first_mes || typeof name !== 'string' || typeof first_mes !== 'string')
+          this.error(`Missing chat card presentation in ${id}`)
+        return { code: `export default ${JSON.stringify({ data: { name, first_mes } })}`, moduleType: 'js', map: null }
+      },
     },
   }
 }
@@ -191,14 +382,16 @@ function featureChunk(id: string) {
 // Rust gateway 默认运行在 3000 端口；Vite dev server 在 5173
 // 生产时 Rust gateway 直接 serve dist/
 export default defineConfig(async ({ mode }): Promise<UserConfig> => {
+  const projectRoot = realpathSync.native(fileURLToPath(new URL('.', import.meta.url)))
+  const tailwindCache = createTailwindComponentCache(projectRoot)
   const plugins = [
-    componentTailwindPlugin(),
+    componentTailwindPlugin(tailwindCache),
     tailwindcss(),
     vue(),
     dataVersionPlugin(),
     chatCardPresentation(),
-    manualStylesPlugin(),
-    ...(mode === 'desktop' ? [] : [guestShareBuild()]),
+    manualStylesPlugin(tailwindCache),
+    ...(mode === 'desktop' ? [] : [guestShareBuild(tailwindCache)]),
   ]
   if (mode === 'desktop') plugins.push({
     name: 'desktop-startup-assets',
@@ -219,7 +412,6 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     }))
   }
 
-  const projectRoot = realpathSync.native(fileURLToPath(new URL('.', import.meta.url)))
   return {
   root: projectRoot,
   base: mode === 'desktop' ? './' : '/',

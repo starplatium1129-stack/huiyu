@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 /**
  * scripts/maintenance/render-showcase-gaps.js — 样张缺口补齐（showcase:fill-gaps）
@@ -19,12 +20,12 @@
  *       --output <候选目录> [--gateway <url>] [--dry-run] [--redo-mine] [--manifest <源manifest>]
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const safety: typeof import('../lib/generation-candidates') = require('../lib/generation-candidates');
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
-import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types';
-import type { PopularCharacter, SceneBlueprint } from '../../src/utils/popularContent';
+import fs from 'fs';
+import path from 'path';
+import * as safety from '../lib/generation-candidates.ts';
+import { object } from '../lib/content-history-reader.ts';
+import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types.ts';
+import type { PopularCharacter, SceneBlueprint } from '../../src/utils/popularContent.ts';
 
 type Options = CandidateOptions & { only?: string; keys?: string; 'redo-mine'?: boolean; manifest?: string };
 
@@ -34,7 +35,7 @@ const ENGINE = 'anima';
 
 function resolveManifest(opts: Options) {
   if (opts.manifest) return safety.noLinks(path.resolve(opts.manifest));
-  const { resolveSceneShowcaseDir }: typeof import('../lib/content/asset-roots') = require('../lib/content/asset-roots');
+  const { resolveSceneShowcaseDir }: typeof import('../lib/content/asset-roots.ts') = require('../lib/content/asset-roots.ts');
   const workspace = opts.env.AI_WORKSPACE_ROOT || path.resolve(opts.root, '..', 'AI');
   const directory = resolveSceneShowcaseDir(opts.root, opts.env.SCENE_SHOWCASE_DIR, workspace);
   if (!directory) throw new Error('no source showcase manifest; supply --manifest explicitly');
@@ -148,11 +149,11 @@ function seedFor(entryId: string, attempt: number) {
 
 async function main(args: string[] = process.argv.slice(2), deps: GenerationOptions = {}) {
   const opts = safety.parseArgs(args, { only: 'value', keys: 'value', 'redo-mine': 'flag', manifest: 'value' });
-  if (opts.help) return safety.help(__filename, '[--only a,b] [--keys popular:角色:蓝图,...] [--redo-mine] [--manifest <source manifest>]');
+  if (opts.help) return safety.help(import.meta.filename, '[--only a,b] [--keys popular:角色:蓝图,...] [--redo-mine] [--manifest <source manifest>]');
   const input = loadInputs(opts);
   const tasks = collectTasks(opts, input);
-  return safety.runCandidates({ opts, script: __filename, tasks, sources: input.sources, maxAttempts: 1,
+  return safety.runCandidates({ opts, script: import.meta.filename, tasks, sources: input.sources, maxAttempts: 1,
     pollMs: 1500, timeoutMs: 300000, protectedPaths: [path.dirname(input.manifestFile)] }, deps);
 }
 
-if (require.main === module) safety.runCli(main);
+if (import.meta.main) safety.runCli(main);

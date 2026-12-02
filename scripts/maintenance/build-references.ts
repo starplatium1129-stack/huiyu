@@ -1,8 +1,8 @@
-import path = require('node:path');
-import fs = require('node:fs');
-import { aggregateIsCurrent, loadReferenceShards, writeReferenceAggregate } from '../lib/reference-store';
+import path from 'node:path';
+import fs from 'node:fs';
+import { aggregateIsCurrent, loadReferenceShards, writeReferenceAggregate } from '../lib/reference-store.ts';
 
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 const root = resolveContentRoot();
 try {
   const check = process.argv.includes('--check');

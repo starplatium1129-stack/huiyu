@@ -15,7 +15,7 @@ $hostExecutable = $null
 function Assert-CurrentBuildBinding {
   if ($DirectInstall) { $null = Invoke-BoundDirectDeployment -Action validate -Id $DirectPlanId -Sha256 $DirectPlanSha256; return }
   if ($installWithPackage) { Assert-FixedInstaller; return }
-  & node (Join-Path $root 'scripts\lib\desktop-build-binding.js') $root $InstallerPath
+  & node (Join-Path $root 'scripts\lib\desktop-build-binding.ts') $root $InstallerPath
   if ($LASTEXITCODE -ne 0) { throw 'DESKTOP_BUILD_BINDING: 源码/资源/安装包与构建回执不匹配；请重新完整构建。' }
   $buildReceipt = Get-Content -LiteralPath (Join-Path $root 'runtime\delivery-evidence\desktop-build-binding.json') -Raw -Encoding UTF8 | ConvertFrom-Json
   $buildProfile = if ($buildReceipt.buildProfile) { $buildReceipt.buildProfile } else { 'release' }
@@ -45,7 +45,7 @@ if ($DirectInstall) {
   Write-Host '[1/6] 准备本机快速构建与轻量升级包 ...' -ForegroundColor Cyan
   $candidate = $null
   if (-not $SkipBuild -and -not $ForceBuild -and -not $DeploymentPlanApplied) {
-    $selection = & node (Join-Path $root 'scripts\lib\desktop-build-binding.js') --deployment-plan $root
+    $selection = & node (Join-Path $root 'scripts\lib\desktop-build-binding.ts') --deployment-plan $root
     if ($LASTEXITCODE -ne 0) { throw '无法判断构建复用状态；部署已停止。' }
     $plan = $selection | ConvertFrom-Json
     Write-Host "[desktop:auto] $($plan.reason)" -ForegroundColor Cyan
@@ -150,7 +150,7 @@ if ($DirectInstall) {
 if ($SyncLocalModels) {
   $modelSource = Join-Path $root 'runtime\live2d-imports'
   $modelTarget = Join-Path $configRoot 'gateway\live2d-imports'
-  node (Join-Path $root 'scripts\maintenance\sync-local-live2d.js') --source $modelSource --target $modelTarget --apply
+  node (Join-Path $root 'scripts\maintenance\sync-local-live2d.ts') --source $modelSource --target $modelTarget --apply
   if ($LASTEXITCODE -ne 0) { throw '本机 Live2D 同步核验失败' }
 }
 Write-DesktopDuration '安装与资源同步'
@@ -164,7 +164,7 @@ if (-not $StartupRepair) {
 }
 Write-DesktopDuration '安装后校验'
 if (-not $StartupRepair) {
-  $catalogArguments = @((Join-Path $root 'scripts\lib\desktop-catalog-update.js'), $gatewayDir, (Join-Path $configRoot 'gateway'))
+  $catalogArguments = @((Join-Path $root 'scripts\lib\desktop-catalog-update.ts'), $gatewayDir, (Join-Path $configRoot 'gateway'))
   if ($AdoptProjectCatalog) { $catalogArguments += '--adopt-project-catalog' }
   $previousPreference = $ErrorActionPreference
   $catalogRaw = @()
@@ -214,7 +214,7 @@ if (-not $StartupRepair) {
         Copy-Item -LiteralPath $source -Destination (Join-Path $referenceShards "$id.json")
       }
       $contentData = Join-Path $configRoot 'gateway\content\data'
-      & node (Join-Path $root 'scripts\maintenance\sync-desktop-content.js') "--source=$referenceSource" "--content-root=$contentData" --apply
+      & node (Join-Path $root 'scripts\maintenance\sync-desktop-content.ts') "--source=$referenceSource" "--content-root=$contentData" --apply
       if ($LASTEXITCODE -ne 0) { throw '个人参考分片同步未完成；请检查上述错误及备份。' }
     } finally {
       try { Remove-DesktopReferenceCopy $referenceCopyId }

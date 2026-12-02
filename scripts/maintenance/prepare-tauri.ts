@@ -1,15 +1,16 @@
-'use strict';
-import fs = require('node:fs');
-import path = require('node:path');
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+import fs from 'node:fs';
+import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
-import { timeDesktopBuild } from '../lib/desktop-build-timing';
-import { purgeWoffFonts } from './precompress';
-import { errorStack } from '../lib/runtime-errors';
-import type { DesktopBuildProfile } from '../lib/desktop-build-profile';
-import type { Snapshot } from '../lib/delivery-types';
-const { withWorkspaceLock }: typeof import('../lib/workspace-lock') = require('../lib/workspace-lock');
-const { stageResources, resolveNpmInvocation }: typeof import('./desktop-stage-resources') = require('./desktop-stage-resources');
-const ROOT = path.resolve(__dirname, '../..');
+import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
+import { purgeWoffFonts } from './precompress.ts';
+import { errorStack } from '../lib/runtime-errors.ts';
+import type { DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
+import type { Snapshot } from '../lib/delivery-types.ts';
+import { withWorkspaceLock } from '../lib/workspace-lock.ts';
+import { stageResources, resolveNpmInvocation } from './desktop-stage-resources.ts';
+const ROOT = path.resolve(import.meta.dirname, '../..');
 
 type PrepareOptions = {
   root?: string;
@@ -44,10 +45,10 @@ async function prepareTauri(options: PrepareOptions = {}) {
   const webEnvironment: NodeJS.ProcessEnv = { ...process.env, AICS_PRECOMPRESS_FAST: local ? '1' : '0' };
   if (local) webEnvironment.UV_THREADPOOL_SIZE ??= '8';
   const assets = () => timeDesktopBuild(options.direct ? 'resource cleanup tool' : 'installer assets', () =>
-    runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/build-game-installer.js'),
+    runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/build-game-installer.ts'),
       ...(options.direct ? ['--resources-only'] : [])], root, local));
   const runtime = () => timeDesktopBuild(`Rust runtime (${buildProfile})`, () =>
-    runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/run-rust-runtime.js'), 'build', '--profile', buildProfile], root, local));
+    runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/run-rust-runtime.ts'), 'build', '--profile', buildProfile], root, local));
   const gatewayWeb = () => {
     const npm = resolveNpmInvocation();
     // The caller's desktop entry point already compiled runtime tools.
@@ -64,7 +65,7 @@ async function prepareTauri(options: PrepareOptions = {}) {
     if (options.reuseUi) {
       console.log('[tauri] Reusing verified dist and desktop-tauri/web');
       if (options.refreshDataSidecars) await timeDesktopBuild('data precompression', () =>
-        runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/precompress.js'), '--data-only'], root, true, webEnvironment));
+        runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/precompress.ts'), '--data-only'], root, true, webEnvironment));
       return;
     }
     if (options.buildWeb) await gatewayWeb();
@@ -83,5 +84,5 @@ async function prepareTauri(options: PrepareOptions = {}) {
   console.log(`[tauri] Rust candidate prepared; releaseReady=${staged.releaseReady}`);
   return { webDir, ...staged };
 }
-if (require.main === module) withWorkspaceLock({ workspaceRoot: ROOT }, () => prepareTauri()).catch((error: unknown) => { console.error(`[tauri] prepare failed: ${errorStack(error)}`); process.exitCode = 1; });
-export = { prepareTauri };
+if (import.meta.main) withWorkspaceLock({ workspaceRoot: ROOT }, () => prepareTauri()).catch((error: unknown) => { console.error(`[tauri] prepare failed: ${errorStack(error)}`); process.exitCode = 1; });
+export { prepareTauri };

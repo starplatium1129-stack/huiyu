@@ -1,7 +1,6 @@
-import { errorMessage as runtimeErrorMessage } from './runtime-errors';
-'use strict';
-const { isDeepStrictEqual: equal }: typeof import('node:util') = require('node:util');
-const { object, validId, canonicalSceneId }: typeof import('./content-history-reader') = require('./content-history-reader');
+import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import { isDeepStrictEqual as equal } from 'node:util';
+import { object, validId, canonicalSceneId } from './content-history-reader.ts';
 
 const TIERS = ['curatedSceneIds', 'signatureSceneIds', 'personaCoreSceneIds'] as const;
 const PRODUCTS: Record<string, string> = { popular: 'data/popular-characters.json', blueprints: 'data/scene-blueprints.json', scenes: 'data/scenes.json' };
@@ -23,7 +22,7 @@ function validManifest(value: unknown): value is Record<string, unknown> & { fil
     && new Set(value.files.map((entry: ManifestEntry) => entry.file)).size === value.files.length;
 }
 
-function loadDomain(reader: ReturnType<typeof import('./content-history-reader').reader>, domain: string) {
+function loadDomain(reader: ReturnType<typeof import('./content-history-reader.ts').reader>, domain: string) {
   const result: DomainSnapshot = { domain, complete: true, rows: [], groups: {}, metadata: {}, unknown: [], issues: [], checks: [], files: [] };
   const issue = (file: string, reason: string) => result.issues.push({ file, reason });
   const unknown = (file: string, reason: string) => { result.complete = false; result.unknown.push(`${file}: ${reason}`); };
@@ -235,4 +234,4 @@ function loadDomain(reader: ReturnType<typeof import('./content-history-reader')
   return result;
 }
 
-export = { loadDomain, PRODUCTS, keyFor };
+export { loadDomain, PRODUCTS, keyFor };

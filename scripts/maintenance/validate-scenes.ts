@@ -1,30 +1,32 @@
-import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors';
-import { PathOrFileDescriptor } from 'node:fs';
-import type { Scene } from '../../src/types/scene';
-const { object }: typeof import('../lib/content-history-reader') = require('../lib/content-history-reader');
+import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
+import type { PathOrFileDescriptor } from 'node:fs';
+import type { Scene } from '../../src/types/scene.ts';
+import { object } from '../lib/content-history-reader.ts';
 
 /**
  * 绫季绘境 scene and character data quality gate.
  * Run with: npm run validate
  */
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { isSceneId, formatSceneId, missingSceneIdRanges }: typeof import('../lib/scene-id') = require('../lib/scene-id');
-const { loadSceneShards }: typeof import('../lib/scene-store') = require('../lib/scene-store');
-const { renderedScene }: typeof import('../lib/scene-render-contract') = require('../lib/scene-render-contract');
-const {
-  adultSafetyIssues,
-  auMetadataIssues,
-  framingConflicts,
-  gazeConflicts,
-  poseConflicts,
-  ratingFor,
-  scenePositiveKeys,
-  tokenKey
-}: typeof import('../lib/prompt-policy') = require('../lib/prompt-policy');
+import fs from 'fs';
+import path from 'path';
+import { isSceneId, formatSceneId, missingSceneIdRanges } from '../lib/scene-id.ts';
+import { loadSceneShards } from '../lib/scene-store.ts';
+import { assembleNegative, sceneTemplateText } from '../../src/utils/promptPolicy.ts';
+import { sceneShot } from '../../src/utils/sceneInference.ts';
+/** 与工作台相同的默认镜头、模板过滤和负向组装。检索 tags 不自动发送给模型。 */
+function renderedScene(scene: Scene) {
+  const shot = sceneShot(scene);
+  return {
+    ...scene,
+    tags: [],
+    prompt: sceneTemplateText(scene, { char: scene.char, shot, engine: 'anima' }),
+    negative: assembleNegative(null, scene, 'anima', { character: scene.char, shot }),
+  };
+}
+import { adultSafetyIssues, auMetadataIssues, framingConflicts, gazeConflicts, poseConflicts, ratingFor, scenePositiveKeys, tokenKey } from '../lib/prompt-policy.ts';
 // 2026-08-15 样张视觉定级的人工评级覆盖：非 mature 场景也信任人工评级，不做 tag 反推交叉检查。
-const MANUAL_SCENE_RATINGS: typeof import('../lib/manual-scene-ratings.js') = require('../lib/manual-scene-ratings.js');
-const { resolveContentRoot }: typeof import('../lib/content-contract-root') = require('../lib/content-contract-root');
+import MANUAL_SCENE_RATINGS from '../lib/manual-scene-ratings.ts';
+import { resolveContentRoot } from '../lib/content-contract-root.ts';
 
 // 数据根与 scene-store 等维护脚本同链解析：夹具经 AICS_DATA_ROOT 运行时，
 // 本脚本全部数据输入（分片与 characters/presets/curation/retired/pinned）取自同一根；

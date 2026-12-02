@@ -1,15 +1,14 @@
 #!/usr/bin/env node
-'use strict';
 
 /**
  * 纯只读源码文件规模巡检：统计核心目录中超过阈值的源码文件，不阻断开发。
  * 用法：npm run wf -- audit:file-size [--limit 500] [--json]
  */
 
-const fs: typeof import('node:fs') = require('node:fs');
-const path: typeof import('node:path') = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
-const ROOT = path.resolve(__dirname, '../..');
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const TARGET_DIRS = [
   'src',
   'runtime-rs/src',
@@ -62,4 +61,4 @@ function main() {
   }
 }
 
-if (require.main === module) main();
+if (import.meta.main) main();

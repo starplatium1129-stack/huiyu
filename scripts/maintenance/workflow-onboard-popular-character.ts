@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-'use strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 
 /**
  * AI-CG-Studio 热门角色全流程自动化接入与资产流水线 (Character Onboarding Pipeline)
@@ -15,16 +16,15 @@
  *   node scripts/maintenance/workflow-onboard-popular-character.js --character <id> [--skip-render] [--deploy]
  */
 
-const fs: typeof import('fs') = require('fs');
-const path: typeof import('path') = require('path');
-const { execSync }: typeof import('child_process') = require('child_process');
-const { expectedDataVersion }: typeof import('../lib/data-version') = require('../lib/data-version');
+import fs from 'fs';
+import path from 'path';
+import { execSync } from 'child_process';
+import { expectedDataVersion } from '../lib/data-version.ts';
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
-  endfieldAnimaBinding: (character: string | null | undefined, family?: string, modelId?: string) =>
-    { character: string; loraId: string; loraStrength: number } | null;
+  endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { loraId: string; loraStrength: number } | null;
 };
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const POPULAR_FILE = path.join(DATA_DIR, 'popular-characters.json');
 const BLUEPRINTS_FILE = path.join(DATA_DIR, 'scene-blueprints.json');
@@ -35,7 +35,7 @@ const CHECKPOINT = 'miaomiaoHarem_anima16.safetensors';
 // resolveSceneShowcaseDir 已读 v25，样张落错目录导致「效果样子没有新角色」）。
 // 复用网关同一份解析：含 manifest.json 的版本子目录按名倒序取最新（排除
 // .building-*），SCENE_SHOWCASE_DIR 环境变量显式覆盖契约与网关一致。
-const { resolveSceneShowcaseDir }: typeof import('../lib/content/asset-roots') = require('../lib/content/asset-roots');
+import { resolveSceneShowcaseDir } from '../lib/content/asset-roots.ts';
 const AI_WORKSPACE = process.env.AI_WORKSPACE_ROOT || path.resolve(ROOT, '..', 'AI');
 const SHOWCASE_DIR = resolveSceneShowcaseDir(ROOT, process.env.SCENE_SHOWCASE_DIR, AI_WORKSPACE);
 const MANIFEST_FILE = path.join(SHOWCASE_DIR, 'manifest.json');
@@ -238,7 +238,7 @@ async function runPipeline(charId: any, opts: any = {}) {
 
   execSync('npm run typecheck:app', { cwd: ROOT, stdio: 'inherit' });
   execSync('npm run build', { cwd: ROOT, stdio: 'inherit' });
-  execSync('node scripts/maintenance/validate-content-contracts.js', { cwd: ROOT, stdio: 'inherit' });
+  execSync('node scripts/maintenance/validate-content-contracts.ts', { cwd: ROOT, stdio: 'inherit' });
 
   if (opts.deploy) {
     console.log(`\n[桌面部署] 正在增量同步至桌面端...`);
@@ -276,7 +276,7 @@ async function main() {
   await runPipeline(charId, { skipRender, deploy });
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   main().catch((err: any) => {
     console.error('Pipeline failed:', err);
     process.exit(1);

@@ -1,5 +1,4 @@
-'use strict';
-import type { Scene } from '../../src/types/scene';
+import type { Scene } from '../../src/types/scene.ts';
 type PolicyScene = Partial<Pick<Scene, 'title' | 'story' | 'tags' | 'prompt' | 'negative' | 'char' | 'rating' | 'category'>> | null | undefined;
 
 /**
@@ -140,13 +139,4 @@ function auMetadataIssues(scene: PolicyScene) {
   return issues;
 }
 
-export = {
-    adultSafetyIssues,
-    auMetadataIssues,
-    framingConflicts,
-    gazeConflicts,
-    poseConflicts,
-    ratingFor,
-    scenePositiveKeys,
-    tokenKey
-};
+export { adultSafetyIssues, auMetadataIssues, framingConflicts, gazeConflicts, poseConflicts, ratingFor, scenePositiveKeys, tokenKey };
