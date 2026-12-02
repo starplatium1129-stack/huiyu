@@ -26,4 +26,4 @@
 - **定稿保护**：`data/prompt-pinned-scenes.json` 字节级保护，批处理跳过；单条修改须真实出图后跑 `npm run scenes:pin-capture` 更新并附凭据。
 - **UI 标准**：严格支持双主题与 WCAG 2.2 AA；禁用文字用 `--text-disabled`（严禁 opacity 压字）；高频动效仅用 `transform`/`opacity`；图标统一用 `ArchiveIcon.vue` 手绘单线 SVG，不用 Emoji 或实心图标。
 - **数据权威**：开发权威为 `runtime/content/catalog.sqlite`（`--runtime-root runtime`），`data/catalog/` 为导出快照；修改角色/蓝图/场景走 `content:catalog authoring` → patch 预览/应用 → 定向导出（见 [维护手册](docs/maintenance.md)）。
-- **交付与卫生**：用通俗中文逐项说明改动、核实方式及限制；严禁生成任何总结报告文件或聊天内嵌报告。临时日志、测试图与原始 JSON 放入被忽略的 `runtime/`。
+- **交付与卫生**：用通俗中文逐项说明改动、核实方式及限制；严禁生成任何总结报告文件或聊天内嵌报告。临时日志、测试图、草稿脚本与原始 JSON 一律放入被忽略的 `runtime/tmp/<任务名>/`（禁止直接散落在 `runtime/` 根目录），定期用 `npm run wf -- runtime:clean` 清理。
