@@ -10,6 +10,9 @@ from concurrent.futures import ThreadPoolExecutor
 import os
 import sys
 import tempfile
+import threading
+
+_SIBLING_LOCK = threading.RLock()
 
 ALGORITHM = "huiyu-anima-first-norm-residual-v1"
 PHASE_ALGORITHM = "huiyu-anima-phase-envelope-v2"
@@ -38,12 +41,17 @@ def canonical_sha256(value):
 
 
 def _sibling(name):
-    lc = sys.modules.get("huiyu_worker_lifecycle")
-    if lc is None:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", Path(__file__).with_name("worker_lifecycle.py").resolve())
-        lc = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(lc)
+    with _SIBLING_LOCK:
+        lc = sys.modules.get("huiyu_worker_lifecycle")
+        if lc is None:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", Path(__file__).with_name("worker_lifecycle.py").resolve())
+            lc = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+            try:
+                spec.loader.exec_module(lc)
+            except BaseException:
+                sys.modules.pop(spec.name, None)
+                raise
     return lc.load_sibling(name)
 
 
@@ -55,8 +63,9 @@ def adapter_identity(loras):
     """Hash every supplied adapter byte, preserving request order and strength."""
     if not loras:
         return []
+    hash_file = _sibling("native_hash").file_sha256
     with ThreadPoolExecutor(max_workers=min(4, len(loras))) as pool:
-        hashes = list(pool.map(file_sha256, [Path(row["path"]) for row in loras]))
+        hashes = list(pool.map(hash_file, [Path(row["path"]) for row in loras]))
     return [{"sha256": digest, "strength": row["strength"]} for row, digest in zip(loras, hashes)]
 
 
@@ -82,8 +91,9 @@ def model_identity(root, loras, *, shared_only=False):
     if shared_only:
         base_files = [path for path in files if path.relative_to(root).parts[0] in SHARED_COMPONENTS]
     paths = base_files + [Path(row["path"]) for row in loras]
+    hash_file = _sibling("native_hash").file_sha256
     with ThreadPoolExecutor(max_workers=max(1, min(4, len(paths)))) as pool:
-        hashes = list(pool.map(file_sha256, paths))
+        hashes = list(pool.map(hash_file, paths))
     identities = [[path.relative_to(root).as_posix(), digest] for path, digest in zip(base_files, hashes)]
     components = SHARED_COMPONENTS if shared_only else COMPONENTS
     return {**({} if shared_only else {"modelSha256": canonical_sha256(identities)}),

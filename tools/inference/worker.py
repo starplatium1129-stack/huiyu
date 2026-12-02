@@ -8,6 +8,9 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import sys
+import threading
+
+_LIFECYCLE_LOCK = threading.RLock()
 
 # Set before any ML imports. Component classes and paths below are explicit.
 for _key in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE", "HF_HUB_DISABLE_TELEMETRY", "DO_NOT_TRACK"):
@@ -19,20 +22,21 @@ COMPONENTS = WEIGHTS + ("tokenizer", "t5_tokenizer", "scheduler")
 
 def _lifecycle():
     path = Path(__file__).with_name("worker_lifecycle.py").resolve()
-    mod = sys.modules.get("huiyu_worker_lifecycle")
-    if mod is not None:
-        if Path(getattr(mod, "__file__", "")).resolve() != path:
-            raise ImportError("Bundled worker lifecycle belongs to another runtime")
+    with _LIFECYCLE_LOCK:
+        mod = sys.modules.get("huiyu_worker_lifecycle")
+        if mod is not None:
+            if Path(getattr(mod, "__file__", "")).resolve() != path:
+                raise ImportError("Bundled worker lifecycle belongs to another runtime")
+            return mod
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
+        mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except BaseException:
+            sys.modules.pop(spec.name, None)
+            raise
         return mod
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
-    mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(mod)
-    except BaseException:
-        sys.modules.pop(spec.name, None)
-        raise
-    return mod
 
 
 def __getattr__(name):

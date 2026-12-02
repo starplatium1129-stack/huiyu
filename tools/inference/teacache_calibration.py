@@ -12,6 +12,9 @@ import math
 import os
 from pathlib import Path
 import sys
+import threading
+
+_LIFECYCLE_LOCK = threading.RLock()
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -28,12 +31,17 @@ DISCLAIMER = ("Pixel metrics measure numerical image differences only. Inspect e
 
 
 def load(name):
-    lc = sys.modules.get("huiyu_worker_lifecycle")
-    if lc is None:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", HERE / "worker_lifecycle.py")
-        lc = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(lc)
+    with _LIFECYCLE_LOCK:
+        lc = sys.modules.get("huiyu_worker_lifecycle")
+        if lc is None:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", HERE / "worker_lifecycle.py")
+            lc = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+            try:
+                spec.loader.exec_module(lc)
+            except BaseException:
+                sys.modules.pop(spec.name, None)
+                raise
     return lc.load_sibling(name)
 
 

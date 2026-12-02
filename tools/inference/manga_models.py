@@ -3,6 +3,7 @@
 The plain MangaScreen path never imports this module.
 Network definitions and their MIT notice are shipped separately.
 """
+import gc
 import hashlib
 import pickle
 from pathlib import Path

@@ -11,7 +11,10 @@ import math
 import os
 from pathlib import Path
 import sys
+import threading
 import time
+
+_SIBLING_LOCK = threading.RLock()
 
 if sys.platform == "win32" and os.environ.get("HUIYU_INFERENCE_MEMORY") in ("auto", "offload"):
     # PyTorch's Windows mimalloc must return freed weight pages between stages,
@@ -41,35 +44,37 @@ def load_sibling(name, *, error=None):
         raise err_cls("RUNTIME_INCOMPLETE", "Invalid bundled module name")
     path = Path(__file__).with_name(f"{name}.py").resolve()
     module_name = f"huiyu_{name}"
-    module = sys.modules.get(module_name)
-    if module is not None:
-        if Path(getattr(module, "__file__", "")).resolve() != path:
-            raise err_cls("RUNTIME_INCOMPLETE", f"Bundled module belongs to another runtime: {name}")
-        return module
-    try:
-        spec = importlib.util.spec_from_file_location(module_name, path)
-        if spec is None or spec.loader is None:
-            raise FileNotFoundError(path)
-        module = sys.modules[module_name] = importlib.util.module_from_spec(spec)
+    with _SIBLING_LOCK:
+        module = sys.modules.get(module_name)
+        if module is not None:
+            if Path(getattr(module, "__file__", "")).resolve() != path:
+                raise err_cls("RUNTIME_INCOMPLETE", f"Bundled module belongs to another runtime: {name}")
+            return module
         try:
-            spec.loader.exec_module(module)
-        except BaseException:
-            sys.modules.pop(module_name, None)
+            spec = importlib.util.spec_from_file_location(module_name, path)
+            if spec is None or spec.loader is None:
+                raise FileNotFoundError(path)
+            module = sys.modules[module_name] = importlib.util.module_from_spec(spec)
+            try:
+                spec.loader.exec_module(module)
+            except BaseException:
+                sys.modules.pop(module_name, None)
+                raise
+            return module
+        except (OSError, ImportError, AttributeError) as exc:
+            if error is not None:
+                raise err_cls("RUNTIME_INCOMPLETE", f"Cannot load bundled {name}.py: {exc}") from exc
             raise
-        return module
-    except (OSError, ImportError, AttributeError) as exc:
-        if error is not None:
-            raise err_cls("RUNTIME_INCOMPLETE", f"Cannot load bundled {name}.py: {exc}") from exc
-        raise
 
 
 def clear_sibling_cache(*, keep=("worker_lifecycle",)):
     directory, kept = Path(__file__).resolve().parent, {f"huiyu_{n}" for n in keep}
-    for key in list(sys.modules):
-        if key.startswith("huiyu_") and key not in kept:
-            mod_file = getattr(sys.modules.get(key), "__file__", None)
-            if mod_file and Path(mod_file).resolve().parent == directory:
-                sys.modules.pop(key, None)
+    with _SIBLING_LOCK:
+        for key in list(sys.modules):
+            if key.startswith("huiyu_") and key not in kept:
+                mod_file = getattr(sys.modules.get(key), "__file__", None)
+                if mod_file and Path(mod_file).resolve().parent == directory:
+                    sys.modules.pop(key, None)
 
 
 def is_reparse_or_link(path):

@@ -1,25 +1,29 @@
 """Native MangaScreen with optional local Qwen/lineart stages; no ComfyUI."""
 from pathlib import Path
 import sys
+import threading
+
+_LIFECYCLE_LOCK = threading.RLock()
 
 
 def _lifecycle():
     # Direct -I entry and nested adapter imports must share this fixed owner.
     path = Path(__file__).with_name("worker_lifecycle.py").resolve()
-    mod = sys.modules.get("huiyu_worker_lifecycle")
-    if mod is not None:
-        if Path(getattr(mod, "__file__", "")).resolve() != path:
-            raise ImportError("Bundled worker lifecycle belongs to another runtime")
+    with _LIFECYCLE_LOCK:
+        mod = sys.modules.get("huiyu_worker_lifecycle")
+        if mod is not None:
+            if Path(getattr(mod, "__file__", "")).resolve() != path:
+                raise ImportError("Bundled worker lifecycle belongs to another runtime")
+            return mod
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
+        mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except BaseException:
+            sys.modules.pop(spec.name, None)
+            raise
         return mod
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("huiyu_worker_lifecycle", path)
-    mod = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(mod)
-    except BaseException:
-        sys.modules.pop(spec.name, None)
-        raise
-    return mod
 
 
 def sibling(name):
