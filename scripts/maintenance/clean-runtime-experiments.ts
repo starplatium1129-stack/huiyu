@@ -10,7 +10,7 @@ const DATA = path.join(ROOT, 'data');
 const UPDATES = path.join(RUNTIME, 'desktop-updates');
 const ARCHIVE = path.join(ROOT, 'scripts', 'archive');
 
-const PROTECTED_DIR = /^(?:\.git|\.cache|ai|archive|cache|catalog-backups|checkpoints|content|content-sync-backups|delivery-evidence|desktop-build-cache|desktop-build-sdk|desktop-deploy-logs|desktop-deploy-packages|desktop-updates|downloads|git-backups|history|inference|inputs|jobs|keys|live2d-imports|logs|maintenance-backups|media|models|node_modules|outputs|pixai|pose-openpose-full|projects|render-batch|review|scene-repair|state|tmp|translation|user-data|user-workspace|workspace)$/i;
+const PROTECTED_DIR = /^(?:\.git|\.cache|ai|archive|cache|catalog-backups|checkpoints|content|content-sync-backups|delivery-evidence|desktop-build-cache|desktop-build-sdk|desktop-deploy-logs|desktop-deploy-packages|desktop-updates|downloads|git-backups|history|inference|inputs|jobs|keys|live2d-imports|logs|maintenance-backups|media|models|node_modules|outputs|pixai|pose-openpose-full|projects|render-batch|review|rust-evidence|scene-repair|state|tmp|translation|user-data|user-workspace|workspace)$/i;
 const PROTECTED_FILE = /^(?:ai-workspace\.json|desktop-deploy-last\.log|desktop-deploy-build\.log|offline-install-pending\.json|desktop-deploy-timing\.json|desktop-deploy\.lock|\.env(?:\..*)?)$|\.(?:sqlite3?|db)(?:[-.].*)?$|\.(?:safetensors|ckpt|gguf|onnx|bin|pt|pth|keras|h5|pb|npz|pkl|joblib|weights|tflite)$|\.model3\.json$/i;
 const EXPERIMENT = /^(?:tmp-|anima-|adult-blueprint-|functional-|frontend-|moss-|natsume-|nene-|roxy-|gpu-|native-|character-|recipe-|showcase-|catalog-|upstream-|h3-|wan-|adult-|qq-|release-|python-|manga-|ui-|global-|voice-|reart-|muse-|priority-|perf(?:$|[-_.])|phase\d*(?:$|[-_.])|desktop-(?:png-cache|reference-sync|ui-)$|desktop-ui-|video-studio-|navbar-browser-|pixai-cold-load-|artist-reference-|karin-hair-|polish-|scratch-|cold-load-|page-browse-|blue-archive-tag-|asada-cafe-|comfy-native-parity-|companion-|duo-scene-|model-cold-|png-lossless-|rating-adjustment-|bookshelf-canvas-|canvas-docked-|surtr-colorful-|offline-session-|resources\.previous-)/i;
 const TEMP_FILE = /\.(?:log|jsonl?|png|jpe?g|webp|py|m?js|cjs|patch|txt|headers|md|html|zip)$/i;
@@ -20,7 +20,7 @@ const EXPERIMENTS = new Set([
   'agent-mail-pycache', 'arknights-intake', 'card-batches', 'chat-card-handoff',
   'chrome-perf-traces', 'drive-card-intake', 'home-hero-candidates', 'japanese-voice-ui',
   'krea2-conversion-inputs', 'outfit-expansion', 'pi-h3-native', 'pr85-published-portraits',
-  'r15-reclassification', 'remodels', 'rust-evidence', 'wardrobe-legwear', '__pycache__',
+  'r15-reclassification', 'remodels', 'wardrobe-legwear', '__pycache__',
 ]);
 const ARCHIVES = new Set(['huiyu-v4-final-bundle.zip', 'local-studio-audit-code.zip']);
 const CATALOG_STAGE = /^\.catalog-export-(backup-)?[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
