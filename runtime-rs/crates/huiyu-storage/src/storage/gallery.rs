@@ -3,13 +3,16 @@ pub(super) use catalog::{CatalogCache, read as catalog};
 
 use super::*;
 use gallery_index::FIELDS;
+use huiyu_core::search_semantics::{TermGroup, expand_query, score_text};
 use rusqlite::{params_from_iter, types::Value as SqlValue};
 
 const FROM: &str = "artwork_gallery_index g JOIN artwork_read_index i USING(id_key)";
+const RANK_WINDOW: usize = 500;
 #[derive(Default)]
 struct Filter {
     clauses: Vec<String>,
     values: Vec<SqlValue>,
+    groups: Vec<TermGroup>,
 }
 impl Filter {
     fn and(&mut self, sql: impl Into<String>) {
@@ -49,9 +52,17 @@ impl Filter {
         self.and("EXISTS(SELECT 1 FROM projects WHERE id_key=? AND json_type(body,'$.smartRule') IS NULL)");
         self.bind(id);
     }
-    fn search(&mut self, search: &str) {
+    fn search(&mut self, search: &str, indexed: bool) {
         let search = search.to_lowercase();
-        let terms: std::collections::BTreeSet<_> = search.split_whitespace().collect();
+        let unique: std::collections::BTreeSet<_> = search.split_whitespace().collect();
+        let terms: Vec<_> = unique.into_iter().map(str::to_owned).collect();
+        if indexed && !terms.is_empty() {
+            let (table, anchor) = artwork_search::anchor(&terms);
+            self.and(format!(
+                "i.rowid IN (SELECT rowid FROM {table} WHERE {table} MATCH ?)"
+            ));
+            self.bind(anchor);
+        }
         // Long pasted searches must not exceed SQLite's expression depth.
         if terms.len() > 32 {
             self.and("NOT EXISTS(SELECT 1 FROM json_each(?) term WHERE instr(i.search_text,term.value)=0)");
@@ -63,6 +74,19 @@ impl Filter {
             self.bind(term);
         }
     }
+    fn semantic_search(&mut self, search: &str) {
+        let groups = expand_query(search, true);
+        if groups.is_empty() {
+            self.and("0");
+        }
+        for group in &groups {
+            let any = vec!["instr(i.search_text,?)>0"; group.variants.len()].join(" OR ");
+            self.and(format!("({any})"));
+            self.values
+                .extend(group.variants.iter().cloned().map(SqlValue::Text));
+        }
+        self.groups = groups;
+    }
     fn rule(&mut self, rule: &Value) -> Result<()> {
         let rule = project_commands::normalize_rule(rule)?;
         self.member("characters", rule["characterId"].as_str().unwrap());
@@ -70,7 +94,7 @@ impl Filter {
         if rule["favoriteOnly"] == true {
             self.and("json_extract(g.facets,'$.favorite')=1");
         }
-        self.search(rule["search"].as_str().unwrap());
+        self.search(rule["search"].as_str().unwrap(), false);
         let tags = rule["tags"].as_array().unwrap();
         if !tags.is_empty() {
             self.and(format!(
@@ -108,7 +132,19 @@ fn filter(c: &Context, query: &Value) -> Result<Filter> {
     };
     f.member("characters", text("characterId")?);
     f.member("tags", text("tag")?);
-    f.search(text("search")?);
+    let search = text("search")?.trim();
+    let semantic = query
+        .get("semantic")
+        .map(Value::as_bool)
+        .unwrap_or(Some(false))
+        .ok_or_else(|| invalid("Invalid gallery semantic flag"))?;
+    if !search.is_empty() {
+        if semantic {
+            f.semantic_search(search);
+        } else {
+            f.search(search, artwork_search::ready(c)?);
+        }
+    }
     if query["favoriteOnly"] == true {
         f.and("json_extract(g.facets,'$.favorite')=1");
     }
@@ -162,6 +198,11 @@ struct GalleryItem {
     time: f64,
     key: String,
 }
+impl GalleryItem {
+    fn position(&self) -> (f64, String) {
+        (self.time, self.key.clone())
+    }
+}
 
 fn items(c: &Context, f: &Filter, limit: i64) -> Result<Vec<GalleryItem>> {
     let sql = format!(
@@ -182,6 +223,64 @@ fn items(c: &Context, f: &Filter, limit: i64) -> Result<Vec<GalleryItem>> {
     }
     Ok(items)
 }
+
+struct RankedWindow {
+    page: Vec<GalleryItem>,
+    next_offset: Option<usize>,
+    position: Option<(f64, String)>,
+}
+
+fn ranked_items(c: &Context, f: &Filter, offset: usize, limit: usize) -> Result<RankedWindow> {
+    let mut stmt = c.db.prepare(&format!(
+        "SELECT g.time,g.id_key,i.search_text,CAST(coalesce(nullif(json_extract(i.summary,'$.title'),''),
+            nullif(json_extract(i.summary,'$.sceneTitle'),''),json_extract(i.summary,'$.scene'),'') AS TEXT),
+            json_extract(g.facets,'$.favorite') FROM {FROM} WHERE {}
+         ORDER BY g.time DESC,g.id_key LIMIT {RANK_WINDOW}", f.sql()
+    ))?;
+    let mut rows = stmt.query(params_from_iter(&f.values))?;
+    let mut hits = Vec::new();
+    let mut newest = None;
+    while let Some(row) = rows.next()? {
+        c.check_cancel()?;
+        let time: f64 = row.get(0)?;
+        let title = text_column(row, 3)?.to_lowercase();
+        if let Some(score) = score_text(text_column(row, 2)?, Some(&title), &f.groups) {
+            // Anchor recency to this snapshot, so successive pages rank identically.
+            let age = *newest.get_or_insert(time) - time;
+            let recency = 0.5 / (1.0 + age / (30.0 * 86_400_000.0));
+            let favorite = if row.get::<_, bool>(4)? { 2.0 } else { 0.0 };
+            hits.push((score + favorite + recency, time, row.get::<_, String>(1)?));
+        }
+    }
+    if offset > 0 && offset >= hits.len() {
+        return Err(invalid("Invalid gallery relevance offset"));
+    }
+    let consumed = (offset + limit).min(hits.len());
+    let next_offset = (consumed < hits.len()).then_some(consumed);
+    // Desktop clients also verify that every time/key cursor moves forward.
+    // Advance that position in chronological order, independently of the displayed order.
+    let position = hits[..consumed]
+        .last()
+        .map(|(_, time, key)| (*time, key.clone()));
+    // Stable sort keeps the SQL time/key order for equal scores.
+    hits.sort_by(|a, b| b.0.total_cmp(&a.0));
+    let mut lookup = c.db.prepare_cached(&format!(
+        "SELECT id_json,{},revision,deleted_at FROM artworks WHERE id_key=?",
+        records::GALLERY_BODY
+    ))?;
+    let mut page = Vec::new();
+    for (_, time, key) in hits.into_iter().skip(offset).take(limit) {
+        c.check_cancel()?;
+        let record = lookup.query_row([&key], records::decode_artwork)?;
+        page.push(GalleryItem { record, time, key });
+    }
+    Ok(RankedWindow {
+        page,
+        next_offset,
+        position,
+    })
+}
+
 pub(super) struct PageCount {
     revision: i64,
     projects: String,
@@ -194,6 +293,12 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     if !(1..=200).contains(&limit) {
         return Err(invalid("Gallery limit must be 1–200"));
     }
+    let relevance = match command["query"].get("sort") {
+        None => false,
+        Some(v) if v == "newest" => false,
+        Some(v) if v == "relevance" => true,
+        _ => return Err(invalid("Invalid gallery sort")),
+    };
     let revision = artwork_index::revision(c)?;
     let projects = project_version(c)?;
     let query = canonical::fingerprint(&command["query"]);
@@ -212,7 +317,7 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
             .filter(|t| t.is_finite())
             .ok_or_else(|| invalid("Invalid gallery cursor"))?;
         let key = string(cursor, "key")?;
-        Some((time, key))
+        Some((time, key.to_owned()))
     } else {
         None
     };
@@ -238,23 +343,56 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
             total
         }
     };
-    if let Some((time, key)) = cursor {
-        f.and("(g.time<? OR (g.time=? AND g.id_key>?))");
-        f.values.extend([
-            SqlValue::Real(time),
-            SqlValue::Real(time),
-            SqlValue::Text(key.into()),
-        ]);
+    let mut after = cursor;
+    let mut page = Vec::new();
+    let mut next_offset = None;
+    let mut read_by_time = true;
+    if relevance && !f.groups.is_empty() {
+        // Existing time/key cursors continue by time. Only a cursor issued for
+        // the ranked window carries an offset; beyond that window time resumes.
+        let offset = command["cursor"]
+            .get("offset")
+            .map(|v| {
+                v.as_u64()
+                    .filter(|&n| n > 0 && n < RANK_WINDOW as u64)
+                    .ok_or_else(|| invalid("Invalid gallery relevance offset"))
+            })
+            .transpose()?;
+        if after.is_none() || offset.is_some() {
+            let window = ranked_items(c, &f, offset.unwrap_or(0) as usize, limit as usize)?;
+            page = window.page;
+            after = window.position;
+            next_offset = window.next_offset;
+            read_by_time = next_offset.is_none() && total > RANK_WINDOW as i64;
+        }
     }
-    let mut page = items(c, &f, limit + 1)?;
-    let more = page.len() > limit as usize;
-    page.truncate(limit as usize);
-    let next = if more {
-        let last = page.last().unwrap();
-        json!({"time":last.time,"key":last.key,"revision":revision,"projects":projects,"query":query})
+    let position = if read_by_time {
+        if let Some((time, key)) = &after {
+            f.and("(g.time<? OR (g.time=? AND g.id_key>?))");
+            f.values.extend([
+                SqlValue::Real(*time),
+                SqlValue::Real(*time),
+                SqlValue::Text(key.clone()),
+            ]);
+        }
+        let remaining = limit as usize - page.len();
+        let mut recent = items(c, &f, remaining as i64 + 1)?;
+        let more = recent.len() > remaining;
+        recent.truncate(remaining);
+        let last = recent.last().map(GalleryItem::position).or(after);
+        page.extend(recent);
+        last.filter(|_| more)
     } else {
-        Value::Null
+        after.filter(|_| next_offset.is_some())
     };
+    let next = position.map(|(time, key)| {
+        let mut cursor =
+            json!({"time":time,"key":key,"revision":revision,"projects":projects,"query":query});
+        if let Some(offset) = next_offset {
+            cursor["offset"] = offset.into();
+        }
+        cursor
+    });
     let mut value = json!({"items":null,"total":total,"nextCursor":next,"revision":revision,"projectsVersion":projects});
     value["items"] = Value::Array(page.into_iter().map(|item| item.record).collect());
     Ok(value)

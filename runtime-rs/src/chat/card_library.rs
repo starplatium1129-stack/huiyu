@@ -2,7 +2,7 @@ mod codec;
 mod export;
 
 use super::{Error, Result, local, request_body, running};
-use crate::{AppState, catalog::Options};
+use crate::{AppState, catalog::Options, error::ApiError, images::remote::ops::public_text};
 use axum::{
     Json, Router,
     extract::{ConnectInfo, DefaultBodyLimit, Multipart, Path, Query, State},
@@ -123,6 +123,25 @@ async fn import(
 #[derive(Deserialize)]
 struct CardFilter { id: Option<String> }
 
+impl From<Error> for ApiError {
+    fn from(error: Error) -> Self {
+        Self::new(error.status.as_u16(), error.code, error.message)
+    }
+}
+
+fn desktop_error(error: ApiError) -> Error {
+    Error::new(error.status.as_u16(), &error.code, error.message)
+}
+
+fn add_card_metadata(summary: &mut Value, document: &Value) {
+    let data = document.get("data").unwrap_or(document);
+    for field in ["tags", "creator", "description"] {
+        if let Some(value) = data.get(field) {
+            summary[field] = value.clone();
+        }
+    }
+}
+
 async fn list(
     State(app): State<AppState>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
@@ -131,67 +150,99 @@ async fn list(
 ) -> Result<Response> {
     local(&headers, peer)?;
     running(&app)?;
-    if filter.id.as_deref().is_some_and(|id| !is_id(id)) { return Err(not_found()); }
+    if filter.id.as_deref().is_some_and(|id| !is_id(id)) {
+        return Err(not_found());
+    }
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
-    let cards = tokio::task::spawn_blocking(move || -> Result<Vec<Value>> {
-        let mut cards = match project_catalog(catalog)? {
-            Some(catalog) => catalog.chat_cards(filter.id.as_deref()).map_err(storage_error)?,
-            None => Vec::new(),
-        };
-        for card in &mut cards {
-            card["source"] = json!("catalog");
-            card["overridden"] = json!(false);
-        }
-        if !root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)? {
-            return Ok(cards);
-        }
-        let project_indices: HashMap<String, usize> = cards
-            .iter()
-            .enumerate()
-            .filter_map(|(i, card)| Some((card["id"].as_str()?.to_owned(), i)))
-            .collect();
-        let db = database(&root)?;
-        let mut query = db
-            .prepare("SELECT id, summary, avatar IS NOT NULL, document FROM cards WHERE (?1 IS NULL OR id = ?1) ORDER BY rowid")
-            .map_err(storage_error)?;
-        let rows = query
-            .query_map(params![filter.id], |r| {
-                Ok((
-                    r.get::<_, String>(0)?,
-                    r.get::<_, String>(1)?,
-                    r.get::<_, bool>(2)?,
-                    r.get::<_, Vec<u8>>(3)?,
-                ))
-            })
-            .map_err(storage_error)?;
-        for row in rows {
-            let (id, summary, exists, document) = row.map_err(storage_error)?;
-            let is_catalog = project_indices.contains_key(&id);
-            let parsed_summary = if let Ok((_, card)) = parse_document(&document) {
-                build_summary(&id, &card, if is_catalog { "catalog" } else { "user" }, is_catalog)
-            } else {
-                let mut fallback: Value = serde_json::from_str(&summary).map_err(storage_error)?;
-                fallback["source"] = json!(if is_catalog { "catalog" } else { "user" });
-                fallback["overridden"] = json!(is_catalog);
-                fallback
-            };
-            let entry = with_avatar(parsed_summary, &id, exists);
-            if let Some(&index) = project_indices.get(&id) {
-                cards[index] = entry;
-            } else {
-                cards.push(entry);
-            }
-        }
-        Ok(cards)
+    let cards = tokio::task::spawn_blocking(move || {
+        list_cards_sync(&root, catalog, filter.id.as_deref(), false)
     })
     .await
-    .map_err(storage_error)??;
+    .map_err(storage_error)?
+    .map_err(desktop_error)?;
     Ok((
         [("cache-control", "no-store")],
         Json(json!({"cards":cards})),
     )
         .into_response())
+}
+
+pub(crate) fn list_cards_sync(
+    root: &FsPath,
+    options: Options,
+    id: Option<&str>,
+    include_metadata: bool,
+) -> crate::error::Result<Vec<Value>> {
+    let mut cards = Vec::new();
+    if let Some(catalog) = project_catalog(options)? {
+        cards = catalog.chat_cards(id).map_err(storage_error)?;
+        // Load the catalog document once. chat_cards supplies the active character order and IDs.
+        let documents = if include_metadata && !cards.is_empty() {
+            Some(catalog.document("chat-cards").map_err(storage_error)?)
+        } else {
+            None
+        };
+        for card in &mut cards {
+            card["source"] = json!("catalog");
+            card["overridden"] = json!(false);
+            if let Some(documents) = &documents
+                && let Some(entry) = card["catalogId"].as_str().and_then(|id| documents.get(id))
+            {
+                add_card_metadata(card, &entry["document"]);
+            }
+        }
+    }
+    if !root
+        .join("state/chat-cards.sqlite")
+        .try_exists()
+        .map_err(storage_error)?
+    {
+        return Ok(cards);
+    }
+    let project_indices: HashMap<String, usize> = cards
+        .iter()
+        .enumerate()
+        .filter_map(|(i, card)| Some((card["id"].as_str()?.to_owned(), i)))
+        .collect();
+    let db = database(root)?;
+    let mut query = db
+        .prepare("SELECT id, summary, avatar IS NOT NULL, document FROM cards WHERE (?1 IS NULL OR id = ?1) ORDER BY rowid")
+        .map_err(storage_error)?;
+    let rows = query
+        .query_map([id], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, bool>(2)?,
+                r.get::<_, Vec<u8>>(3)?,
+            ))
+        })
+        .map_err(storage_error)?;
+    for row in rows {
+        let (id, summary, has_avatar, document) = row.map_err(storage_error)?;
+        let index = project_indices.get(&id);
+        let source = if index.is_some() { "catalog" } else { "user" };
+        let summary = if let Ok((doc, card)) = parse_document(&document) {
+            let mut value = build_summary(&id, &card, source, index.is_some());
+            if include_metadata {
+                add_card_metadata(&mut value, &doc);
+            }
+            value
+        } else {
+            let mut value: Value = serde_json::from_str(&summary).map_err(storage_error)?;
+            value["source"] = json!(source);
+            value["overridden"] = json!(index.is_some());
+            value
+        };
+        let entry = with_avatar(summary, &id, has_avatar);
+        if let Some(&index) = index {
+            cards[index] = entry;
+        } else {
+            cards.push(entry);
+        }
+    }
+    Ok(cards)
 }
 
 async fn avatar(
@@ -242,30 +293,146 @@ async fn detail(
     }
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
-    let id_clone = id.clone();
-    let body = tokio::task::spawn_blocking(move || -> Result<Value> {
-        let (doc_bytes, card, avatar, source, overridden) =
-            read_card_bundle(&root, catalog, &id_clone)?;
-        let (document, _) = normalize_document(
-            serde_json::from_slice(&doc_bytes).map_err(storage_error)?,
-        )?;
-        let summary = with_avatar(
-            build_summary(&id_clone, &card, source, overridden),
-            &id_clone,
-            avatar.is_some(),
-        );
-        Ok(json!({
-            "ok": true,
-            "id": id_clone,
-            "source": source,
-            "overridden": overridden,
-            "summary": summary,
-            "document": document,
-        }))
+    let body = tokio::task::spawn_blocking(move || get_card_detail_sync(&root, catalog, &id))
+        .await
+        .map_err(storage_error)?
+        .map_err(desktop_error)?;
+    Ok(([("cache-control", "no-store")], Json(body)).into_response())
+}
+
+pub(crate) fn get_card_detail_sync(
+    root: &FsPath,
+    catalog: Options,
+    id: &str,
+) -> crate::error::Result<Value> {
+    let (doc_bytes, card, avatar, source, overridden) = read_card_bundle(root, catalog, id)?;
+    let (document, _) =
+        normalize_document(serde_json::from_slice(&doc_bytes).map_err(storage_error)?)?;
+    let summary = with_avatar(
+        build_summary(id, &card, source, overridden),
+        id,
+        avatar.is_some(),
+    );
+    Ok(
+        json!({ "ok": true, "id": id, "source": source, "overridden": overridden, "summary": summary, "document": document }),
+    )
+}
+
+fn public_field<'a>(value: &'a Value, field: &str) -> &'a str {
+    public_text(value[field].as_str().unwrap_or_default())
+}
+
+fn sanitized_summary(summary: &Value, data: &Value) -> Value {
+    let tags: Vec<_> = data["tags"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(public_text)
+        .collect();
+    let greeting = summary["greeting"]
+        .as_str()
+        .filter(|s| !s.trim().is_empty())
+        .or_else(|| {
+            summary["alternateGreetings"]
+                .as_array()?
+                .iter()
+                .filter_map(Value::as_str)
+                .find(|s| !s.trim().is_empty())
+        })
+        .unwrap_or_default();
+    json!({
+        "id": public_field(summary, "id"), "name": public_field(summary, "name"),
+        "source": public_field(summary, "source"), "overridden": summary["overridden"] == true,
+        "tags": tags, "characterId": summary["catalogId"].as_str().map(public_text),
+        "hasAvatar": summary["avatarUrl"].as_str().is_some_and(|url| !url.is_empty()),
+        "creator": public_field(data, "creator"), "greetingPreview": public_text(greeting).chars().take(200).collect::<String>()
+    })
+}
+
+pub(crate) async fn list_sanitized_cards(
+    app: &AppState,
+    search: Option<&str>,
+) -> crate::error::Result<Vec<Value>> {
+    let root = app.config.runtime_root.clone();
+    let options = Options::from_config(&app.config);
+    let search = search
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_lowercase);
+    tokio::task::spawn_blocking(move || {
+        let cards = list_cards_sync(&root, options, None, true)?;
+        Ok(cards
+            .iter()
+            .filter(|raw| {
+                search.as_ref().is_none_or(|needle| {
+                    [public_field(raw, "name"), public_field(raw, "description")]
+                        .into_iter()
+                        .chain(
+                            raw["tags"]
+                                .as_array()
+                                .into_iter()
+                                .flatten()
+                                .filter_map(Value::as_str)
+                                .map(public_text),
+                        )
+                        .any(|s| s.to_lowercase().contains(needle))
+                })
+            })
+            .map(|raw| sanitized_summary(raw, raw))
+            .collect())
     })
     .await
-    .map_err(storage_error)??;
-    Ok(([("cache-control", "no-store")], Json(body)).into_response())
+    .map_err(storage_error)?
+}
+
+pub(crate) async fn get_sanitized_card(app: &AppState, id: &str) -> crate::error::Result<Value> {
+    if !is_id(id) {
+        return Err(not_found().into());
+    }
+    let root = app.config.runtime_root.clone();
+    let options = Options::from_config(&app.config);
+    let id = id.to_owned();
+    tokio::task::spawn_blocking(move || {
+        let detail = get_card_detail_sync(&root, options, &id)?;
+        let summary = &detail["summary"];
+        let data = &detail["document"]["data"];
+        let mut card = sanitized_summary(summary, data);
+        for (field, source) in [
+            ("description", "description"),
+            ("personality", "personality"),
+            ("scenario", "scenario"),
+            ("firstMessage", "first_mes"),
+        ] {
+            card[field] = public_field(data, source).into();
+        }
+        card["characterBookCount"] = summary["loreCount"].clone();
+        card["extensionsSummary"] = json!({
+            "hasDepthPrompt": data["extensions"]["depth_prompt"].is_object(),
+            "hasHuiyu": data["extensions"]["huiyu"].is_object()
+        });
+        Ok(card)
+    })
+    .await
+    .map_err(storage_error)?
+}
+
+impl super::ChatService {
+    pub(crate) async fn list_sanitized_cards(
+        app: &AppState,
+        search: Option<&str>,
+    ) -> crate::error::Result<Vec<Value>> {
+        running(app)?;
+        list_sanitized_cards(app, search).await
+    }
+
+    pub(crate) async fn get_sanitized_card(
+        app: &AppState,
+        id: &str,
+    ) -> crate::error::Result<Value> {
+        running(app)?;
+        get_sanitized_card(app, id).await
+    }
 }
 
 async fn create(

@@ -89,6 +89,45 @@ pub(super) async fn dispatch(client: &Client<'_>, call: Call<'_>) -> Result<Valu
         "recent" | "errors" => history(client, &call).await,
         "gallery_list" => gallery_list(client, &call).await,
         "gallery_show" => gallery_show(client, &call).await,
+        "preview" => preview(client, &call).await,
+        "memory_search" => memory_search(client, &call).await,
+        "studio_projects" => {
+            call.no_params()?;
+            client.get("/api/muse/studio/projects").await
+        }
+        "studio_project" | "card_show" => {
+            call.allow_params(&["id"])?;
+            let id = call
+                .params
+                .get("id")
+                .and_then(Value::as_str)
+                .ok_or("请提供字符串 id。")?;
+            let resource = if call.action == "card_show" {
+                if !huiyu_catalog::card::is_id(id) {
+                    return Err("角色卡 ID 无效。".into());
+                }
+                "cards"
+            } else {
+                if !super::super::ops::studio::valid_project_id(id) {
+                    return Err("工作室项目 ID 无效。".into());
+                }
+                "projects"
+            };
+            client
+                .get(&format!("/api/muse/studio/{resource}/{}", segment(id)))
+                .await
+        }
+        "card_list" => {
+            call.allow_params(&["search"])?;
+            let mut q = Query::new();
+            if let Some(search) = call.params.get("search") {
+                let text = search.as_str().ok_or("search 须为字符串。")?;
+                if !text.is_empty() {
+                    q.insert("search".into(), safe_text(text, 160, "search")?.into());
+                }
+            }
+            client.get(&path("/api/muse/studio/cards", &q)).await
+        }
         _ => Err("请选择有效的绘图操作。".into()),
     }
 }
@@ -101,6 +140,8 @@ fn history_or_catalog_params(call: &Call<'_>) -> Result<Query> {
             "character",
             "category",
             "rating",
+            "semantic",
+            "sort",
             "page",
             "pageSize",
         ],
@@ -110,7 +151,15 @@ fn history_or_catalog_params(call: &Call<'_>) -> Result<Query> {
     let mut q = Query::new();
     for (k, v) in &call.params {
         let name = if k == "page-size" { "pageSize" } else { k };
-        if !allowed.contains(&name) || !(v.is_string() || safe_integer(v).is_some()) {
+        let valid = match name {
+            "semantic" => v.is_boolean(),
+            "sort" => matches!(
+                v.as_str(),
+                Some("relevance" | "order" | "title" | "newest" | "updated")
+            ),
+            _ => v.is_string() || safe_integer(v).is_some(),
+        };
+        if !allowed.contains(&name) || !valid {
             return Err(format!("无效的查询参数：{k}").into());
         }
         q.insert(name.into(), js_string(v));
@@ -305,6 +354,8 @@ async fn gallery_list(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
         }
         let text = js_string(v);
         let text = match k.as_str() {
+            "semantic" if v.is_boolean() => text,
+            "sort" if matches!(v.as_str(), Some("relevance" | "newest")) => text,
             "page" => int_range(&text, 200, "--page")?.to_string(),
             "pageSize" => int_range(&text, 50, "--page-size")?.to_string(),
             "kind" | "favorite" | "reviewState" => {
@@ -341,8 +392,8 @@ async fn gallery_list(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
     client.get(&path("/api/muse/gallery", &q)).await
 }
 
-async fn gallery_show(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
-    let invalid = "gallery_show 需要字符串或整数 params.id。";
+fn gallery_target(call: &Call<'_>) -> Result<(String, Query)> {
+    let invalid = "作品查询需要字符串或整数 id。";
     let id = call.params.get("id").ok_or(invalid)?;
     let numeric = safe_integer(id).is_some();
     if !numeric && !id.is_string() {
@@ -357,6 +408,7 @@ async fn gallery_show(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
     let raw = js_string(id);
     let id = raw.trim();
     if id.is_empty()
+        || id == "."
         || raw.chars().count() > 256
         || raw.chars().any(char::is_control)
         || raw.contains(['/', '\\'])
@@ -371,7 +423,87 @@ async fn gallery_show(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
         }
         q.insert("idType".into(), t.into());
     }
-    client
-        .get(&path(&format!("/api/muse/gallery/{}", segment(id)), &q))
-        .await
+    Ok((format!("/api/muse/gallery/{}", segment(id)), q))
+}
+
+async fn gallery_show(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
+    call.allow_params(&["id", "idType", "includePreview", "previewMaxEdge"])?;
+    let edge = call.preview_edge()?;
+    let (route, mut q) = gallery_target(call)?;
+    let mut receipt = client.get(&path(&route, &q)).await?;
+    if let Some(edge) = edge {
+        q.insert("maxEdge".into(), edge.to_string());
+        // Bind the preview to the exact ID type selected by the initial lookup.
+        if let Some(t) = receipt["item"]["idType"].as_str() {
+            q.insert("idType".into(), t.into());
+        }
+        let preview = client.get(&path(&format!("{route}/preview"), &q)).await;
+        super::receipt::attach_preview(&mut receipt, preview);
+    }
+    Ok(receipt)
+}
+
+async fn preview(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
+    let (route, mut q) = if call.batch.is_some() {
+        call.allow_params(&["maxEdge", "quality", "format"])?;
+        let key = call.required_key()?;
+        let item = call.item_number().unwrap_or(1);
+        (
+            format!("/api/muse/preview/batch/{key}"),
+            Query::from([("item".into(), item.to_string())]),
+        )
+    } else {
+        call.allow_params(&["id", "idType", "maxEdge", "quality", "format"])?;
+        let (route, q) = gallery_target(call)?;
+        (format!("{route}/preview"), q)
+    };
+    for (field, range) in [("maxEdge", 128..=768), ("quality", 40..=92)] {
+        if let Some(value) = call.params.get(field) {
+            let n = safe_integer(value)
+                .filter(|n| range.contains(n))
+                .ok_or_else(|| {
+                    format!("{field} 须为 {} 至 {} 的整数。", range.start(), range.end())
+                })?;
+            q.insert(field.into(), n.to_string());
+        }
+    }
+    if let Some(format) = call.params.get("format") {
+        let format = format
+            .as_str()
+            .filter(|s| matches!(*s, "jpeg" | "webp"))
+            .ok_or("format 须为 jpeg 或 webp。")?;
+        q.insert("format".into(), format.into());
+    }
+    client.get(&path(&route, &q)).await
+}
+
+async fn memory_search(client: &Client<'_>, call: &Call<'_>) -> Result<Value> {
+    call.allow_params(&["search", "q", "character", "limit", "includeArchive"])?;
+    let mut q = Query::new();
+    let search = match (call.params.get("search"), call.params.get("q")) {
+        (Some(v), None) | (None, Some(v)) => v.as_str(),
+        _ => None,
+    }
+    .ok_or("请用 search 或 q 提供一个记忆搜索词。")?;
+    q.insert("search".into(), safe_text(search, 200, "search")?.into());
+    if let Some(value) = call.params.get("character") {
+        let character = value.as_str().ok_or("character 须为字符串。")?;
+        if !character.is_empty() {
+            q.insert(
+                "character".into(),
+                safe_text(character, 160, "character")?.into(),
+            );
+        }
+    }
+    if let Some(value) = call.params.get("limit") {
+        let limit = safe_integer(value)
+            .filter(|n| (1..=30).contains(n))
+            .ok_or("limit 须为 1 至 30 的整数。")?;
+        q.insert("limit".into(), limit.to_string());
+    }
+    if let Some(value) = call.params.get("includeArchive") {
+        let archive = value.as_bool().ok_or("includeArchive 须为布尔值。")?;
+        q.insert("includeArchive".into(), archive.to_string());
+    }
+    client.get(&path("/api/muse/memories/search", &q)).await
 }

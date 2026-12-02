@@ -239,28 +239,95 @@ export async function runVoice(sub, opts, args) {
 
 export const runHealth = () => api('GET', '/api/muse/health')
 
+function optionalText(query, key, value, max) {
+  if (value === undefined || (typeof value === 'string' && !value.trim())) return
+  query.set(key, checkSafeText(value, max, key))
+}
+
 export async function galleryList(opts = {}) {
   const q = new URLSearchParams()
   if (opts.page !== undefined) q.set('page', String(intRange(opts.page, 1, 200, '--page')))
   if (opts['page-size'] !== undefined) q.set('pageSize', String(intRange(opts['page-size'], 1, 50, '--page-size')))
+  if (opts.semantic !== undefined) q.set('semantic', String(opts.semantic))
+  if (opts.sort !== undefined) q.set('sort', oneOf(opts.sort, ['newest', 'relevance'], '--sort'))
   if (opts.kind !== undefined) q.set('kind', oneOf(opts.kind.trim().toLowerCase(), ['all', 'image', 'video', 'audio'], '--kind'))
   if (opts.favorite !== undefined) q.set('favorite', oneOf(opts.favorite.trim().toLowerCase(), ['true', 'false', '1', '0'], '--favorite'))
   if (opts['review-state'] !== undefined) q.set('reviewState', oneOf(opts['review-state'], ['candidate', 'preferred', 'rejected'], '--review-state'))
   for (const [f, max] of [['character', 160], ['search', 200], ['tag', 160], ['engine', 80], ['model', 160]]) {
-    if (opts[f] !== undefined && opts[f].trim()) q.set(f, checkSafeText(opts[f], max, `--${f}`))
+    optionalText(q, f, opts[f], max)
   }
   return api('GET', q.size ? `/api/muse/gallery?${q}` : '/api/muse/gallery')
 }
 
-export async function galleryShow(id, { idType } = {}) {
-  if (typeof id !== 'string' || !id.trim() || [...id].length > 256 || /[\p{Cc}/\\]/u.test(id) || id.includes('..')) throw new Error('作品 ID 格式无效。')
-  if (idType !== undefined && !['string', 'number'].includes(idType)) throw new Error('--id-type 须为 string 或 number。')
-  return api('GET', `/api/muse/gallery/${encodeURIComponent(id.trim())}${idType ? `?idType=${idType}` : ''}`)
+function galleryItemPath(id, idType, query) {
+  if (Number.isSafeInteger(id)) {
+    id = String(id)
+    if (idType === undefined) idType = 'number'
+  }
+  if (typeof id !== 'string' || !id.trim() || [...id].length > 256 || /[\p{Cc}/\\]/u.test(id) || id.trim() === '.' || id.includes('..')) throw new Error('作品 ID 格式无效。')
+  if (idType !== undefined) query.set('idType', oneOf(idType, ['string', 'number'], '--id-type'))
+  return `/api/muse/gallery/${encodeURIComponent(id.trim())}`
+}
+
+export async function fetchPreview({ batchKey, item, id, idType, maxEdge = 512, format = 'jpeg', quality = 78, out }, { mcp = false } = {}) {
+  const batch = batchKey !== undefined
+  if (batch === (id !== undefined)) throw new Error('preview 需要批次编号或作品 ID，两者只能选一个。')
+  if (batch && idType !== undefined) throw new Error('--id-type 只用于作品册缩略图。')
+  if (!batch && item !== undefined) throw new Error('--item 只用于批次缩略图。')
+  checkOutOpts({}, out, false)
+  const q = new URLSearchParams()
+  const path = batch ? `/api/muse/preview/batch/${requestKey(batchKey)}` : `${galleryItemPath(id, idType, q)}/preview`
+  if (batch) {
+    item = positiveInt(item ?? 1, '--item')
+    q.set('item', String(item))
+  }
+  q.set('maxEdge', String(intRange(maxEdge, 128, 768, '--max-edge')))
+  q.set('format', oneOf(format, ['jpeg', 'webp'], '--format'))
+  q.set('quality', String(intRange(quality, 40, 92, '--quality')))
+  const { data, ...meta } = await api('GET', `${path}?${q}`)
+  if (batch && (meta.batchKey !== batchKey || meta.item !== item)) throw problem('PREVIEW_RECEIPT_INVALID', '缩略图与请求的批次或序号不符。')
+  if (!Number.isSafeInteger(meta.bytes) || meta.bytes < 1 || typeof data !== 'string' || data.length !== 4 * Math.ceil(meta.bytes / 3) || !BASE64_RE.test(data)) {
+    throw problem('PREVIEW_RECEIPT_INVALID', '缩略图回执的字节数或 Base64 数据无效。')
+  }
+  const bytes = Buffer.from(data, 'base64')
+  if (bytes.length !== meta.bytes || !['image/jpeg', 'image/webp'].includes(meta.mimeType) || sniffMime(bytes) !== meta.mimeType) {
+    throw problem('PREVIEW_RECEIPT_INVALID', '缩略图数据与回执中的大小或图片类型不符。')
+  }
+  if (out !== undefined) return { ...meta, path: await writeAtomic(out, bytes, 'preview'), saved: true }
+  if (mcp) return { ...meta, __mcpImages: [{ data, mimeType: meta.mimeType }] }
+  return { ...meta, data }
+}
+
+export async function attachPreview(receipt, target, context) {
+  const unavailable = reason => ({ ...receipt, preview: { available: false, reason } })
+  if (process.env.HUIYU_CLI_SCOPE) return unavailable('群聊仅可查询批次状态，缩略图仅在机主私聊可用。')
+  try {
+    const row = receipt.items?.[(target.item ?? 1) - 1]
+    if (target.batchKey !== undefined && Array.isArray(receipt.items)) {
+      if (!row) return unavailable('批次中没有这一张图。')
+      if (!row.resultAvailable && !['succeeded', 'completed'].includes(row.status)) return unavailable(`该图当前状态为 ${row.status}。`)
+    }
+    if (['audio', 'video'].includes(receipt.item?.mediaType ?? receipt.item?.kind)) return unavailable('该作品是音频或视频，无法提供图片缩略图。')
+    const { __mcpImages, ...preview } = await fetchPreview(target, context)
+    const saved = receipt.saved?.find(file => file.item === target.item)
+    const originalHash = row?.resultSha256 ?? receipt.item?.sha256 ?? receipt.sha256 ?? saved?.sha256
+    if (originalHash && originalHash !== (preview.resultSha256 ?? preview.sha256)) return unavailable('原图已变化，请重新获取回执和缩略图。')
+    return { ...receipt, preview: { ...preview, available: true }, ...(__mcpImages && { __mcpImages }) }
+  } catch (error) {
+    return unavailable(error.message)
+  }
+}
+
+export async function galleryShow(id, { idType, includePreview, previewMaxEdge } = {}, context) {
+  const q = new URLSearchParams()
+  const path = galleryItemPath(id, idType, q)
+  const receipt = await api('GET', q.size ? `${path}?${q}` : path)
+  return includePreview ? attachPreview(receipt, { id, idType: idType ?? receipt?.item?.idType, maxEdge: previewMaxEdge }, context) : receipt
 }
 
 export async function runGallery(sub, opts, args) {
   if (sub === 'list') return galleryList(opts)
-  if (sub === 'show') return galleryShow(args[0], { idType: opts['id-type'] })
+  if (sub === 'show') return galleryShow(args[0], { idType: opts['id-type'], includePreview: opts.preview, previewMaxEdge: opts['max-edge'] })
   if (sub === 'save') {
     const item = (await galleryShow(args[0], { idType: opts['id-type'] }))?.item
     if (!item || item.hasFile !== true || typeof item.fileUrl !== 'string') throw problem('GALLERY_MEDIA_NOT_FOUND', '该作品当前没有可下载的关联原文件。')
@@ -271,3 +338,39 @@ export async function runGallery(sub, opts, args) {
   }
   throw new Error(`未知 gallery 子命令：${sub}`)
 }
+
+export function memorySearch({ search, character, limit = 10, includeArchive = true }) {
+  if (typeof includeArchive !== 'boolean') throw new Error('includeArchive 须为布尔值。')
+  const q = new URLSearchParams({ search: checkSafeText(search, 200, '记忆搜索词') })
+  optionalText(q, 'character', character, 160)
+  q.set('limit', String(intRange(limit, 1, 30, '--limit')))
+  q.set('includeArchive', String(includeArchive))
+  return api('GET', `/api/muse/memories/search?${q}`)
+}
+
+function studioId(id, label) {
+  const value = checkSafeText(Number.isSafeInteger(id) ? String(id) : id, 160, label)
+  if (value === '.' || value.includes('..') || /[/\\]/.test(value)) throw new Error(`${label} 格式无效。`)
+  return encodeURIComponent(value)
+}
+
+export const studioProjects = () => api('GET', '/api/muse/studio/projects')
+export const studioProject = id => api('GET', `/api/muse/studio/projects/${studioId(id, '项目 ID')}`)
+
+export function studioStoryboard({ blueprintId, intent }) {
+  if (typeof blueprintId !== 'string' || !blueprintId.trim()) throw new Error('storyboard 需要目录蓝图 ID。')
+  const body = { blueprintId: blueprintId.trim() }
+  if (intent !== undefined) {
+    if (typeof intent !== 'string' || [...intent].length > 120) throw new Error('导演意图须为 120 字以内的文本。')
+    body.intent = intent
+  }
+  return api('POST', '/api/muse/studio/storyboard', body)
+}
+
+export function cardList({ search } = {}) {
+  const q = new URLSearchParams()
+  optionalText(q, 'search', search, 160)
+  return api('GET', q.size ? `/api/muse/studio/cards?${q}` : '/api/muse/studio/cards')
+}
+
+export const cardShow = id => api('GET', `/api/muse/studio/cards/${studioId(id, '角色卡 ID')}`)

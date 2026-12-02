@@ -145,6 +145,7 @@ async fn dispatch(
                 .map_err(|e| e.key(&key))
         }
         "job" | "cancel" | "save" | "errors" if action != "errors" || call.batch.is_some() => {
+            let mut preview_edge = None;
             if action == "errors" {
                 query::check_history_params(&call)?;
                 if !call.params.is_empty() {
@@ -152,18 +153,20 @@ async fn dispatch(
                         "按批次查询时只需批次编号。历史筛选参数适用于不带编号的查询。".into(),
                     );
                 }
+            } else if matches!(action, "job" | "save") {
+                call.allow_params(&["includePreview", "previewMaxEdge"])?;
+                preview_edge = call.preview_edge()?;
             } else {
                 call.no_params()?;
             }
             let key = call.required_key()?;
-            batch_action(client, action, key, call.item_number(), root)
+            batch_action(client, action, key, call.item_number(), root, preview_edge)
                 .await
                 .map_err(|e| e.key(key))
         }
-        "voice_status" | "voice_say" | "video_status" | "video_preview" | "video_create"
-        | "video_batch" | "video_job" | "video_cancel" | "video_concat" | "video_retry" => {
-            media::dispatch(client, call, agent, root).await
-        }
+        "storyboard" | "voice_status" | "voice_say" | "video_status" | "video_preview"
+        | "video_create" | "video_batch" | "video_job" | "video_cancel" | "video_concat"
+        | "video_retry" => media::dispatch(client, call, agent, root).await,
         _ => query::dispatch(client, call).await,
     }
 }
@@ -174,6 +177,7 @@ async fn batch_action(
     batch_key: &str,
     item: Option<usize>,
     root: &Path,
+    preview_edge: Option<u32>,
 ) -> Result<Value> {
     let path = format!("/api/muse/batches/{batch_key}");
     let response = client.exchange(Method::GET, &path, None).await?;
@@ -189,14 +193,22 @@ async fn batch_action(
         })
         .ok_or_else(|| Failure::invalid_response("绘遇未返回与查询编号相符的完整批次回执。"))?;
     match action {
-        "job" => Ok(receipt),
+        "job" => Ok(files::with_batch_preview(
+            client,
+            receipt,
+            batch_key,
+            item.unwrap_or(1),
+            preview_edge,
+        )
+        .await),
         "errors" => query::errors(&receipt, Some(batch_key), None),
         "save" => {
             let n = item.unwrap_or(1);
             let row = rows
                 .get(n - 1)
                 .ok_or("批次中没有这一张图，请用 job 查看各项。")?;
-            files::save_image(client, root, batch_key, n, row).await
+            let saved = files::save_image(client, root, batch_key, n, row).await?;
+            Ok(files::with_batch_preview(client, saved, batch_key, n, preview_edge).await)
         }
         _ => {
             let (target, expected) = match item {

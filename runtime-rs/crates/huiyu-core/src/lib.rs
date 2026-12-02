@@ -16,3 +16,4 @@ pub mod image_decode;
 pub mod local_request;
 pub mod native_images;
 pub mod processes;
+pub mod search_semantics;

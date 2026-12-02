@@ -1,13 +1,13 @@
 ---
 name: cli-anything-huiyu
-description: 为 Muse 和其他智能体操作同一台绘遇桌面主机。支持本机、Tailscale 和 HTTPS 中转，统一覆盖绘图（含图生图/参考图/蒙版/构图/keyframe/manga/Krea 2/MOSS 布局）、独立放大、图像反推、短视频生成与分镜拼接、日语语音合成、桌面与 QQ 消息通道、以及只读健康与作品册查询归档。
+description: 为 Muse 和其他智能体操作同一台绘遇桌面主机。支持本机、Tailscale 和 HTTPS 中转，覆盖绘图、视觉自检、图像反推与放大、短视频、语音和消息通道，以及目录与作品册语义检索、角色记忆、工作室分镜和角色卡。
 ---
 
 # 操作绘遇桌面全功能 CLI
 
 Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe`。将该目录加入当前终端的 PATH 后，可以直接使用下列命令。源码入口是 `node tools/cli-anything-huiyu/cli.mjs`，需要从任意目录调用时也可以在仓库根目录运行 `npm install --global ./tools/cli-anything-huiyu`。
 
-在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.10.0.tgz`。安装后运行 `cli-anything-huiyu --json help` 或 `cli-anything-huiyu --version`，即可读取本机可用命令、版本号和本说明文件的位置。
+在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.11.0.tgz`。运行 `cli-anything-huiyu --json help` 可查看实际加载的 CLI 版本、可用命令和本说明文件的位置。Windows 启动器的 `--version` 显示启动器内置的版本号。
 
 ## 原生 MCP Server（`mcp`）与聊天工具（`invoke`）
 
@@ -19,8 +19,29 @@ Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiy
 ```
 
 - `invoke` 除既有绘图操作（`status`、`key`、`catalog`、`detail`、`models`、`draw`、`draw_preview`、`batch`、`queue`、`recent`、`job`、`errors`、`cancel`、`save`）外，还支持 `health`、`upscale`、`interrogate_status`、`interrogate`、`voice_status`、`voice_say`（自动将校验后的音频写入 `HUIYU_CLI_OUTPUT_DIR` 并返回 `path`，避免大 Base64 截断）、`video_status`、`video_preview`、`video_create`、`video_job`、`video_cancel`、`video_batch`、`video_concat`、`video_retry`、`gallery_list`、`gallery_show`。
-- **群聊安全隔离**：设置 `HUIYU_CLI_SCOPE` 时保留 `draw_preview` 等只读配方功能。任务操作仍限本群当前发起人前缀（`<scope>_`）名下的绘图与独立放大任务。全机队列、历史、归档、`health`、`gallery_*`、`interrogate*`、`voice_*`、`video_*` 均默认拒绝（`DRAWING_SCOPE_DENIED`）。
+- 设置 `HUIYU_CLI_SCOPE` 后，群聊工具只能操作当前发起人前缀（`<scope>_`）名下的绘图与放大任务，并可查询目录、预览配方。全机队列、历史、归档、健康、作品册、成图缩略图、记忆、工作室、角色卡、图像反推和音视频操作仅供机主私聊使用。
 - 要交给另一位助手接手，先用 `{"action":"key"}` 获取编号，提交时在 `batchKey` 中原样传入。内置工具的 `save` 将 PNG 存入桌面运行目录的 `agent-drawings`；外部工具进程可用 `HUIYU_CLI_OUTPUT_DIR` 指定归档目录，默认使用当前目录。聊天中的大回执会标记 `truncated`，可缩小分页或用对应的只读子命令查看全量。
+
+## v1.11.0 成图自检与工作室
+
+出图后向 MCP 的 `huiyu_query` 传 `{"action":"job","batchKey":"…","item":2,"includePreview":true}`，即可同时读取整批状态并查看第 2 张成图。只看图用 `preview`，通过 `batchKey` 或作品 `id` 选图。`gallery_show` 和 `huiyu_draw` 的 `save` 也支持 `includePreview`、`previewMaxEdge`。图片单独放在 MCP 的 `image` 内容块里。任务仍在生成或作品是音视频时，主回执保留，原因见 `preview.reason`。
+
+```powershell
+cli-anything-huiyu --json job <batchKey> --item 2 --preview
+cli-anything-huiyu --json preview --gallery <作品ID> --id-type string --max-edge 512 --format webp --quality 78 --out .\preview.webp
+cli-anything-huiyu --json catalog --search 雨夜 --semantic --sort relevance
+cli-anything-huiyu --json gallery list --search "rainy night" --semantic --sort relevance
+cli-anything-huiyu --json memory "上次约定" --character nene --limit 10 --no-archive
+cli-anything-huiyu --json studio projects
+cli-anything-huiyu --json studio project <项目ID>
+cli-anything-huiyu --json studio storyboard <蓝图ID> --intent "先拍窗外的雨，再切到人物近景"
+cli-anything-huiyu --json cards list --search 宁宁
+cli-anything-huiyu --json cards show <卡片ID>
+```
+
+- CLI 的 `preview` 默认返回最长边不超过 512 像素、质量 78 的 JPEG，`--json` 中的 `data` 可直接解码。加 `--out` 会保存图片并返回路径。`--max-edge` 可取 128–768，`--quality` 可取 40–92。`save --all --preview` 会附上首张成功归档的图片。
+- `--semantic` 启用中英同义词检索，`--no-semantic` 关闭。目录排序支持 `relevance|order|title|newest|updated`，作品册支持 `newest|relevance`。
+- MCP 查询动作是 `memory_search`、`studio_projects`、`studio_project`、`card_list` 和 `card_show`。记忆默认包含归档，可传 `includeArchive: false`。生成分镜用 `huiyu_media` 的 `storyboard`，传 `blueprintId` 和可选的 `intent`（最多 120 字）。旧版 `invoke` 使用相同动作名，筛选和预览选项放在 `params`，`batchKey` 和 `item` 放在顶层。
 
 ## 连接配置
 

@@ -153,6 +153,51 @@ impl Muse {
     }
 }
 
+/// Resolve just the requested slot, using the same owner, ordering and durable receipts as batch status.
+pub(super) async fn batch_preview_job(
+    images: &Service,
+    key: &str,
+    item: usize,
+) -> Result<Option<(String, String)>> {
+    let store = images.backend.remote_store().ok_or_else(closed)?;
+    let Some(offset) = item.checked_sub(1).and_then(|n| i64::try_from(n).ok()) else {
+        return Ok(None);
+    };
+    let batch = key.to_owned();
+    let row = store
+        .work(move |db, store| {
+            let row = db.query_row(
+                "SELECT request, family, job, status FROM muse_items
+                 WHERE owner=?1 AND batch=?2 ORDER BY pos LIMIT 1 OFFSET ?3",
+                rusqlite::params![store.owner, batch, offset],
+                |r| {
+                    Ok((
+                        r.get::<_, String>(0)?,
+                        r.get::<_, String>(1)?,
+                        r.get::<_, Option<String>>(2)?,
+                        r.get::<_, String>(3)?,
+                    ))
+                },
+            ).optional()?;
+            Ok(row)
+        })
+        .await?;
+    match row {
+        Some((_, family, Some(job), _)) => Ok(Some((job, family))),
+        Some((request, family, None, status)) if status == "waiting" => {
+            let receipt = images
+                .requests
+                .status(&request, &store.owner, &family)
+                .await?;
+            Ok(receipt.and_then(|r| r.job_id).map(|id| (id, family)))
+        }
+        None if item == 1 => Ok(legacy::find_owned(images, &store.owner, key)
+            .await?
+            .and_then(|receipt| receipt.job_id.map(|id| (id, receipt.family)))),
+        _ => Ok(None),
+    }
+}
+
 #[derive(serde::Deserialize)]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 struct Search {
@@ -161,6 +206,8 @@ struct Search {
     character: String,
     category: String,
     rating: String,
+    semantic: Option<bool>,
+    sort: Option<String>,
     page: i64,
     page_size: i64,
 }
@@ -173,6 +220,8 @@ impl Default for Search {
             character: String::new(),
             category: String::new(),
             rating: String::new(),
+            semantic: None,
+            sort: None,
             page: 1,
             page_size: 15,
         }
@@ -220,10 +269,17 @@ async fn lookup(state: &crate::AppState, input: Search) -> Result<Value> {
             "查询类型或分页参数无效，pageSize 须为 1–500",
         ));
     }
+    let sort = input.sort.as_deref().unwrap_or("relevance");
+    if !matches!(sort, "relevance" | "order" | "title" | "newest" | "updated") {
+        return Err(ApiError::invalid(
+            "sort 仅支持 relevance、order、title、newest 或 updated",
+        ));
+    }
     let config = state.config.clone();
     let mut query = crate::catalog::Query {
         kind: kind.into(),
-        sort: "relevance".into(),
+        sort: sort.into(),
+        semantic: input.semantic.unwrap_or(!input.search.trim().is_empty()),
         search: input.search,
         character: input.character,
         category: input.category,
@@ -392,10 +448,17 @@ mod legacy {
     use crate::generation::receipts::Receipt;
 
     pub(super) async fn find(muse: &Muse, key: &str) -> Result<Option<Receipt>> {
-        let owner = &muse.store()?.owner;
+        find_owned(&muse.images, &muse.store()?.owner, key).await
+    }
+
+    pub(super) async fn find_owned(
+        images: &Service,
+        owner: &str,
+        key: &str,
+    ) -> Result<Option<Receipt>> {
         let mut found = None;
         for family in ["anima", "moss-image"] {
-            if let Some(receipt) = muse.images.requests.status(key, owner, family).await? {
+            if let Some(receipt) = images.requests.status(key, owner, family).await? {
                 if found.is_some() {
                     return Err(ApiError::new(
                         409,

@@ -133,15 +133,30 @@ pub(super) fn studio_wardrobe(
 ) -> Result<Vec<Value>> {
     let db = open_bundled_library(config)?;
     let mut statement = db.prepare(
-        "SELECT id,character,title FROM studio_wardrobe
-         WHERE (?1='' OR character=?1) AND (?2='' OR instr(terms,?2)>0) ORDER BY rowid",
+        "SELECT id,character,title,terms FROM studio_wardrobe
+         WHERE (?1='' OR character=?1) ORDER BY rowid",
     )?;
-    let rows =
-        statement.query_map([query.character.as_str(), &query.search.trim().to_lowercase()], |row| {
-            Ok(json!({"id":row.get::<_, String>(0)?, "characterId":row.get::<_, String>(1)?,
-            "title":row.get::<_, String>(2)?, "kind":"outfit", "category":"Clothing", "rating":"Unrated"}))
-        })?;
-    Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    let groups = huiyu_core::search_semantics::expand_query(&query.search, query.semantic);
+    let mut results = Vec::new();
+    let mut rows = statement.query([query.character.as_str()])?;
+    while let Some(row) = rows.next()? {
+        let id: String = row.get(0)?;
+        let character: String = row.get(1)?;
+        let title: String = row.get(2)?;
+        let terms: String = row.get(3)?;
+        if !groups.is_empty() {
+            let title_lower = title.to_lowercase();
+            let haystack = format!("{title_lower} {}", terms.to_lowercase());
+            if huiyu_core::search_semantics::score_text(&haystack, Some(&title_lower), &groups)
+                .is_none()
+            {
+                continue;
+            }
+        }
+        results.push(json!({"id":id, "characterId":character,
+            "title":title, "kind":"outfit", "category":"Clothing", "rating":"Unrated"}));
+    }
+    Ok(results)
 }
 
 pub(super) struct RecipeLibrary {

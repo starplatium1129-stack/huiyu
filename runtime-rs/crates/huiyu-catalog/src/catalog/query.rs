@@ -1,4 +1,6 @@
 use super::*;
+use huiyu_core::search_semantics::{TermGroup, all_expanded_terms, expand_query, score_text};
+use rusqlite::types::Value as SqlValue;
 use std::sync::Arc;
 
 #[derive(Serialize)]
@@ -13,6 +15,8 @@ pub struct Page {
     page_size: i64,
     #[serde(serialize_with = "Value::serialize")]
     facets: Arc<Value>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    expanded_terms: Vec<String>,
 }
 
 #[derive(Default, Deserialize)]
@@ -33,9 +37,82 @@ pub struct Query {
     pub created_from: String,
     #[serde(default)]
     pub created_to: String,
+    #[serde(default)]
+    pub semantic: bool,
     pub page: Option<i64>,
     pub page_size: Option<i64>,
 }
+
+const PAGE_COLUMNS: &str =
+    "kind,id,revision,sort_order,created_at,updated_at,title,character_id,category,rating";
+
+fn page_item(r: &rusqlite::Row<'_>) -> rusqlite::Result<Value> {
+    Ok(
+        json!({"kind":text_column(r,0)?,"id":text_column(r,1)?,"revision":r.get::<_,i64>(2)?,
+        "sortOrder":r.get::<_,i64>(3)?,"createdAt":optional_text_column(r,4)?,"updatedAt":optional_text_column(r,5)?,
+        "title":text_column(r,6)?,"characterId":text_column(r,7)?,"category":text_column(r,8)?,"rating":text_column(r,9)?}),
+    )
+}
+
+fn add_search(
+    connection: &Connection,
+    filter: &mut String,
+    values: &mut Vec<SqlValue>,
+    search: &str,
+    semantic: Option<&[TermGroup]>,
+) -> Result<()> {
+    let candidates = if let Some(groups) = semantic {
+        if groups.is_empty() {
+            filter.push_str(" AND 0");
+        }
+        for group in groups {
+            let any = vec!["instr(search_text,?)>0"; group.variants.len()].join(" OR ");
+            filter.push_str(&format!(" AND ({any})"));
+            values.extend(group.variants.iter().cloned().map(SqlValue::Text));
+        }
+        super::indexes::semantic_candidates(groups)
+    } else {
+        // Literal punctuation stays part of the word, including for older UI clients.
+        let terms: std::collections::BTreeSet<_> = search.split_whitespace().collect();
+        if terms.len() > 32 {
+            filter.push_str(
+                " AND NOT EXISTS(SELECT 1 FROM json_each(?) t WHERE instr(search_text,t.value)=0)",
+            );
+            values.push(serde_json::to_string(&terms)?.into());
+        } else {
+            for term in &terms {
+                filter.push_str(" AND instr(search_text,?)>0");
+                values.push((*term).to_owned().into());
+            }
+        }
+        terms
+            .into_iter()
+            .filter(|t| !t.contains('\0') && t.chars().nth(2).is_some())
+            .max_by_key(|term| term.len())
+            .and_then(super::indexes::literal_candidates)
+    };
+    // Read-only snapshots can predate the derived FTS table or its triggers.
+    if let Some(candidates) = candidates
+        && super::indexes::ready(connection)?
+    {
+        filter.push_str(
+            " AND rowid IN (SELECT rowid FROM catalog_search WHERE catalog_search MATCH ?)",
+        );
+        values.push(candidates.into());
+    }
+    Ok(())
+}
+
+#[derive(PartialOrd, Ord, PartialEq, Eq)]
+enum PageRow {
+    Additional(usize),
+    Catalog(i64),
+}
+
+fn page_for_total(requested: i64, size: i64, total: i64) -> i64 {
+    requested.min(1 + (total - 1).max(0) / size)
+}
+
 impl Catalog {
     pub fn remote_rating(&self, kind: &str, id: &str) -> Result<String> {
         Ok(self.connection.query_row(
@@ -79,7 +156,11 @@ impl Catalog {
                 )
                 .map(str::trim)
                 .map(|name| {
-                    if name == character { 2 } else { u8::from(name.to_lowercase() == folded) }
+                    if name == character {
+                        2
+                    } else {
+                        u8::from(name.to_lowercase() == folded)
+                    }
                 })
                 .max()
                 .unwrap_or(0);
@@ -96,7 +177,10 @@ impl Catalog {
             return Err(ApiError::new(
                 422,
                 "CAST_CHARACTER_AMBIGUOUS",
-                format!("角色别名 {character} 对应多名角色，请使用角色 ID：{}", ids.join("、")),
+                format!(
+                    "角色别名 {character} 对应多名角色，请使用角色 ID：{}",
+                    ids.join("、")
+                ),
             ));
         }
         Ok(ids.pop())
@@ -149,10 +233,12 @@ impl Catalog {
                 item["displayTitle"] = json!(display);
             }
         }
-        Ok(
-            json!({"items":items,"total":result.total,"page":result.page,"pageSize":result.page_size,
-                "nextPage":next_page,"ratings":result.facets["ratings"]}),
-        )
+        let mut response = json!({"items":items,"total":result.total,"page":result.page,"pageSize":result.page_size,
+            "nextPage":next_page,"ratings":result.facets["ratings"]});
+        if !result.expanded_terms.is_empty() {
+            response["expandedTerms"] = result.expanded_terms.into();
+        }
+        Ok(response)
     }
 
     pub fn query(&self, query: &Query) -> Result<Value> {
@@ -165,10 +251,14 @@ impl Catalog {
             page,
             page_size,
             facets,
+            expanded_terms,
         } = self.query_cached(query, None)?;
         let mut value = json!({"ok":ok,"version":version,"characterVersion":character_version,"items":null,"total":total,"page":page,"pageSize":page_size,"facets":null});
         value["items"] = Value::Array(items);
         value["facets"] = Arc::unwrap_or_clone(facets);
+        if !expanded_terms.is_empty() {
+            value["expandedTerms"] = expanded_terms.into();
+        }
         Ok(value)
     }
     pub fn query_cached(&self, query: &Query, cache: Option<&FacetCache>) -> Result<Page> {
@@ -203,9 +293,16 @@ impl Catalog {
         }
         let page = query.page.unwrap_or(1).max(1);
         let size = query.page_size.unwrap_or(24).clamp(1, max_page_size);
+        let search = query.search.trim().to_lowercase();
+        let groups = (query.semantic && !search.is_empty()).then(|| expand_query(&search, true));
+        let additional = if groups.as_ref().is_some_and(Vec::is_empty) {
+            &[]
+        } else {
+            additional
+        };
         let order = match query.sort.as_str() {
             "title" => "title COLLATE NOCASE,sort_order,id",
-            "relevance" if !query.search.trim().is_empty() => {
+            "relevance" if !search.is_empty() && groups.is_none() => {
                 "CASE WHEN lower(title)=? THEN 0 WHEN instr(lower(title),?)=1 THEN 1 WHEN instr(lower(title),?)>0 THEN 2 ELSE 3 END,sort_order,id"
             }
             "relevance" => "sort_order,id",
@@ -232,32 +329,30 @@ impl Catalog {
         };
         // Omitted filters must not hide indexed predicates behind optional ORs.
         // Bind every supplied value; only the fixed SQL fragments are assembled.
-        let (mut filter, mut values): (String, Vec<rusqlite::types::Value>) =
-            if query.kind == "media" {
-                (
-                    "kind IN (?,?) AND deleted=0".into(),
-                    vec![first_kind.to_owned().into(), second_kind.to_owned().into()],
-                )
-            } else {
-                // A single equality lets catalog_order satisfy pagination directly;
-                // a duplicate-value IN still introduces a temporary sort in SQLite.
-                (
-                    "kind=? AND deleted=0".into(),
-                    vec![query.kind.clone().into()],
-                )
-            };
-        let search = query.search.trim().to_lowercase();
-        // Trigrams retain literal substring semantics, including Chinese and punctuation.
-        // Short searches have no trigram and keep the existing substring path.
-        if let Some(candidates) = super::indexes::literal_candidates(&search) {
-            filter.push_str(
-                " AND rowid IN (SELECT rowid FROM catalog_search WHERE catalog_search MATCH ?)",
-            );
-            values.push(candidates.into());
+        let (mut filter, mut values): (String, Vec<SqlValue>) = if query.kind == "media" {
+            (
+                "kind IN (?,?) AND deleted=0".into(),
+                vec![first_kind.to_owned().into(), second_kind.to_owned().into()],
+            )
+        } else {
+            // A single equality lets catalog_order satisfy pagination directly;
+            // a duplicate-value IN still introduces a temporary sort in SQLite.
+            (
+                "kind=? AND deleted=0".into(),
+                vec![query.kind.clone().into()],
+            )
+        };
+        let mut narrowed = !search.is_empty();
+        if narrowed {
+            add_search(
+                &self.connection,
+                &mut filter,
+                &mut values,
+                &search,
+                groups.as_deref(),
+            )?;
         }
-        let mut narrowed = false;
         for (predicate, value) in [
-            ("instr(search_text,lower(?))>0", search.as_str()),
             ("character_id=?", query.character.as_str()),
             ("category=?", query.category.as_str()),
             ("rating=?", query.rating.as_str()),
@@ -286,36 +381,40 @@ impl Catalog {
             }
             None => (None, self.facets(first_kind, second_kind)?),
         };
-        let total: i64 = if narrowed {
-            self.connection.query_row(
-                &format!("SELECT count(*) FROM content_records WHERE {filter}"),
-                rusqlite::params_from_iter(&values),
-                |r| r.get(0),
-            )?
+        let (items, total, selected_page) = if let Some(groups) =
+            groups.as_deref().filter(|_| query.sort == "relevance")
+        {
+            self.ranked_page(&filter, &values, groups, additional, page, size)?
         } else {
-            unfiltered_total
-        } + additional.len() as i64;
-        let selected_page = page.min(((total + size - 1) / size).max(1));
-        let offset = (selected_page - 1) * size;
-        let mut items: Vec<_> = additional
-            .iter()
-            .skip(offset as usize)
-            .take(size as usize)
-            .cloned()
-            .collect();
-        let mut statement = self.connection.prepare(&format!("SELECT kind,id,revision,sort_order,created_at,updated_at,title,character_id,category,rating FROM content_records WHERE {filter} ORDER BY {order} LIMIT ? OFFSET ?"))?;
-        if query.sort == "relevance" && !search.is_empty() {
-            values.extend((0..3).map(|_| search.clone().into()));
-        }
-        values.extend([
-            (size - items.len() as i64).into(),
-            (offset - additional.len() as i64).max(0).into(),
-        ]);
-        let rows = statement.query_map(rusqlite::params_from_iter(&values), |r| {
-            Ok(json!({"kind":text_column(r,0)?,"id":text_column(r,1)?,"revision":r.get::<_,i64>(2)?,"sortOrder":r.get::<_,i64>(3)?,"createdAt":optional_text_column(r,4)?,"updatedAt":optional_text_column(r,5)?,
-                "title":text_column(r,6)?,"characterId":text_column(r,7)?,"category":text_column(r,8)?,"rating":text_column(r,9)?}))
-        })?.collect::<rusqlite::Result<Vec<_>>>()?;
-        items.extend(rows);
+            let total: i64 = if narrowed {
+                self.connection.query_row(
+                    &format!("SELECT count(*) FROM content_records WHERE {filter}"),
+                    rusqlite::params_from_iter(&values),
+                    |r| r.get(0),
+                )?
+            } else {
+                unfiltered_total
+            } + additional.len() as i64;
+            let selected_page = page_for_total(page, size, total);
+            let offset = (selected_page - 1) * size;
+            let mut items: Vec<_> = additional
+                .iter()
+                .skip(offset as usize)
+                .take(size as usize)
+                .cloned()
+                .collect();
+            let mut statement = self.connection.prepare(&format!("SELECT {PAGE_COLUMNS} FROM content_records WHERE {filter} ORDER BY {order} LIMIT ? OFFSET ?"))?;
+            if query.sort == "relevance" && !search.is_empty() {
+                values.extend((0..3).map(|_| search.clone().into()));
+            }
+            values.extend([
+                (size - items.len() as i64).into(),
+                (offset - additional.len() as i64).max(0).into(),
+            ]);
+            let rows = statement.query_map(rusqlite::params_from_iter(&values), page_item)?;
+            items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+            (items, total, selected_page)
+        };
         let value = Page {
             ok: true,
             version,
@@ -325,6 +424,10 @@ impl Catalog {
             page: selected_page,
             page_size: size,
             facets,
+            expanded_terms: groups
+                .as_deref()
+                .map(all_expanded_terms)
+                .unwrap_or_default(),
         };
         transaction.commit()?;
         if let (Some(cache), Some(generation)) = (cache, publish_generation) {
@@ -337,6 +440,95 @@ impl Catalog {
         }
         Ok(value)
     }
+
+    fn ranked_page(
+        &self,
+        filter: &str,
+        values: &[SqlValue],
+        groups: &[TermGroup],
+        additional: &[Value],
+        page: i64,
+        size: i64,
+    ) -> Result<(Vec<Value>, i64, i64)> {
+        use std::{cmp::Reverse, collections::BinaryHeap};
+        let end = usize::try_from(page.saturating_mul(size)).unwrap_or(usize::MAX);
+        let mut best = BinaryHeap::new();
+        let mut total = 0;
+        let mut consider = |score: f64, order: i64, id: &str, row: PageRow| {
+            // Count while scoring so the OR/AND filter only scans the catalog once.
+            total += 1;
+            // Scores are finite and nonnegative, so their IEEE bits have the
+            // same order. The heap root is the worst retained hit.
+            let rank = (Reverse(score.to_bits()), order, id.to_owned(), row);
+            if best.len() < end {
+                best.push(rank);
+            } else if let Some(mut worst) = best.peek_mut()
+                && rank < *worst
+            {
+                *worst = rank;
+            }
+        };
+        let mut scan = self.connection.prepare(&format!(
+            "SELECT rowid,sort_order,id,title,search_text FROM content_records WHERE {filter}"
+        ))?;
+        let mut rows = scan.query(rusqlite::params_from_iter(values))?;
+        while let Some(row) = rows.next()? {
+            let title = text_column(row, 3)?.to_lowercase();
+            if let Some(score) = score_text(text_column(row, 4)?, Some(&title), groups) {
+                consider(
+                    score,
+                    row.get(1)?,
+                    text_column(row, 2)?,
+                    PageRow::Catalog(row.get(0)?),
+                );
+            }
+        }
+        // The wardrobe provider already filters its rows, including terms it
+        // does not project. Keep such hits even if only their provider saw the match.
+        for (index, item) in additional.iter().enumerate() {
+            let id = item["id"].as_str().unwrap_or_default();
+            let title = item["title"].as_str().unwrap_or_default().to_lowercase();
+            let text = [
+                "id",
+                "title",
+                "characterId",
+                "category",
+                "rating",
+                "terms",
+                "searchText",
+            ]
+            .iter()
+            .filter_map(|key| item[*key].as_str())
+            .collect::<Vec<_>>()
+            .join(" ")
+            .to_lowercase();
+            consider(
+                score_text(&text, Some(&title), groups).unwrap_or_default(),
+                item["sortOrder"].as_i64().unwrap_or_default(),
+                id,
+                PageRow::Additional(index),
+            );
+        }
+        // Only materialize the requested page, using indexed rowid lookups in
+        // the same snapshot. No candidate cap can hide matches on later pages.
+        let mut lookup = self.connection.prepare_cached(&format!(
+            "SELECT {PAGE_COLUMNS} FROM content_records WHERE rowid=?"
+        ))?;
+        let selected_page = page_for_total(page, size, total);
+        let offset = ((selected_page - 1) * size) as usize;
+        let items = best
+            .into_sorted_vec()
+            .into_iter()
+            .skip(offset)
+            .take(size as usize)
+            .map(|(_, _, _, row)| match row {
+                PageRow::Additional(index) => Ok(additional[index].clone()),
+                PageRow::Catalog(rowid) => Ok(lookup.query_row([rowid], page_item)?),
+            })
+            .collect::<Result<Vec<_>>>()?;
+        Ok((items, total, selected_page))
+    }
+
     fn facets(&self, first_kind: &str, second_kind: &str) -> Result<(Arc<Value>, i64)> {
         let mut facets = self.connection.prepare("SELECT character_id,category,rating,count(*) FROM content_records WHERE kind IN (?1,?2) AND deleted=0 GROUP BY character_id,category,rating")?;
         let mut characters = std::collections::BTreeSet::new();

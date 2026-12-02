@@ -27,7 +27,7 @@ pub(super) fn initialize(db: &Connection) -> Result<()> {
     Ok(())
 }
 
-fn anchor(terms: &[String]) -> (&'static str, String) {
+pub(super) fn anchor(terms: &[String]) -> (&'static str, String) {
     if let Some(term) = terms
         .iter()
         .filter(|term| !term.contains('\0') && term.chars().nth(2).is_some())

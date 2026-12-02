@@ -18,6 +18,24 @@ use tokio_util::sync::CancellationToken;
 const PNG: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
 const MAX_IMAGE: i64 = 32 * 1024 * 1024;
 
+pub(super) async fn with_batch_preview(
+    client: &Client<'_>,
+    mut receipt: Value,
+    key: &str,
+    item: usize,
+    edge: Option<u32>,
+) -> Value {
+    if let Some(edge) = edge {
+        let preview = client
+            .get(&format!(
+                "/api/muse/preview/batch/{key}?item={item}&maxEdge={edge}"
+            ))
+            .await;
+        super::receipt::attach_preview(&mut receipt, preview);
+    }
+    receipt
+}
+
 fn valid_hash(s: &str) -> bool {
     s.len() == 64
         && s.bytes()

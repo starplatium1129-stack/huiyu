@@ -3,7 +3,7 @@ use std::{
     process::{self, Command, ExitStatus},
 };
 
-const VERSION: &str = "1.10.0";
+const VERSION: &str = "1.11.0";
 
 #[cfg(windows)]
 #[link(name = "bcrypt")]

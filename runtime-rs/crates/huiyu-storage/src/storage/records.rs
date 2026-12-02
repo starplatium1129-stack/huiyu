@@ -59,6 +59,7 @@ pub(super) fn project_header(c: &Context, key: &str) -> Result<Option<ProjectHea
 }
 pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     match string(command, "kind")? {
+        "searchChatMemories" => super::profile::search::memories(c, command),
         "readGalleryPage" => super::gallery::read(c, command),
         "readGalleryCatalog" => super::gallery::catalog(c),
         "readArtworkExportPage" => super::artwork_export::page(c, command),

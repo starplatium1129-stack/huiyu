@@ -127,7 +127,7 @@ impl Storage {
         }
         if matches!(
             command["kind"].as_str(),
-            Some("listArtworks" | "getArtwork" | "getArtworks" | "listProjects")
+            Some("listArtworks" | "getArtwork" | "getArtworks" | "listProjects" | "searchChatMemories")
         ) {
             validate_operation_id(&command)?;
             return self.read(move |context| records::read(context, &command)).await;

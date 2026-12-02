@@ -4,6 +4,7 @@ use rusqlite::{OptionalExtension, params};
 pub(in crate::storage) mod archive;
 pub(super) mod media_refs;
 pub(in crate::storage) mod messages;
+pub(super) mod search;
 const CHAT_ARCHIVE: &str = "aics_chat_archive_v1";
 const CHAT: &[&str] = &[
     "aics_chat_v1",
@@ -92,18 +93,7 @@ pub(super) fn credential(value: &Value) -> bool {
     }
     match value {
         Value::Object(object) => object.iter().any(|(key, value)| {
-            let key = key.to_ascii_lowercase().replace(['-', '_'], "");
-            (matches!(
-                key.as_str(),
-                "apikey"
-                    | "authorization"
-                    | "password"
-                    | "secret"
-                    | "accesstoken"
-                    | "refreshtoken"
-                    | "token"
-            ) && !value.is_null()
-                && value != "")
+            credential_field(key, value)
                 || ((value.is_object() || value.is_array()) && credential(value))
         }),
         Value::Array(array) => array
@@ -112,6 +102,14 @@ pub(super) fn credential(value: &Value) -> bool {
             .any(credential),
         _ => false,
     }
+}
+fn credential_field(key: &str, value: &Value) -> bool {
+    !value.is_null()
+        && value != ""
+        && matches!(
+            key.to_ascii_lowercase().replace(['-', '_'], "").as_str(),
+            "apikey" | "authorization" | "password" | "secret" | "accesstoken" | "refreshtoken" | "token"
+        )
 }
 fn reset(c: &Context) -> Result<String> {
     let value:Option<String>=c.db.query_row("SELECT body FROM profile_records WHERE domain='chat' AND record_key='aics_chat_reset_v1'",[],|r|r.get(0)).optional()?;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 
-const VERSION = '1.10.0'
+const VERSION = '1.11.0'
 const rawArgv = process.argv.slice(2)
 {
   const rest = []; let isJson = false
@@ -34,7 +34,7 @@ const commands = {
   models: { usage: '[--model ID] [--character 角色]', options: ['model', 'character'], about: '查看已安装模型、尺寸、LoRA 与加速能力。' },
   doctor: { about: '并发检查连接、凭据、出图机状态与全部能力开关。' },
   key: { about: '生成跨助手共享请求编号。' },
-  catalog: { usage: '[--kind --search --character --category --rating --page --page-size]', options: sp('kind search character category rating page page-size'), about: '搜索角色、服装、场景和蓝图。' },
+  catalog: { usage: '[--kind --search --character --category --rating --page --page-size] [--semantic|--no-semantic] [--sort relevance|order|title|newest|updated]', options: sp('kind search character category rating page page-size semantic no-semantic sort'), booleans: sp('semantic no-semantic'), about: '搜索角色、服装、场景和蓝图。' },
   detail: { usage: '类型 ID', args: 2, about: '读取角色、服装、场景或蓝图详情。' },
   draw: { usage: '(--id|--outfit|--cast|--prompt|--file|--from-interrogate|--layout-file|--init-image) [选项]', about: '提交单图/变体或 --dry-run 预览；--out 等待并校验保存原图。', options: [...sp('id outfit kind prompt file from-interrogate dry-run key wait timeout out single-connection negative character lora operation pen-lines-polarity pen-lines-fit steps cfg lora-strength pen-lines'), ...DRAW_OPTS], booleans: sp('dry-run wait single-connection'), multiple: sp('ref cast interaction') },
   batch: { usage: '(批量.json|-|--ids ID1,ID2) [选项]', args: 1, minArgs: 0, about: '提交批次（≤16 张），--out-dir 并发校验保存。', options: [...sp('ids key wait timeout out-dir single-connection'), ...DRAW_OPTS], booleans: sp('wait single-connection'), multiple: sp('ids ref cast interaction') },
@@ -44,21 +44,39 @@ const commands = {
   queue: { about: '查看当前队列与进度。' },
   recent: { usage: '[--agent --status --since --before --limit]', options: sp('agent status since before limit'), about: '查看近期任务，用 nextBefore 翻页。' },
   errors: { usage: '[批次编号|--agent] [分页]', minArgs: 0, args: 1, options: sp('agent since before limit'), about: '查批次或历史页的生成与交付错误。' },
-  job: { usage: '批次编号', args: 1, about: '按 batchKey 查看每张图状态。' },
+  job: { usage: '批次编号 [--preview] [--item N] [--max-edge 像素]', args: 1, options: sp('preview item max-edge'), booleans: ['preview'], about: '查看每张图的状态，可附上指定成图的缩略图。' },
+  preview: {
+    usage: '(<批次编号>|--gallery <ID>) [--item N] [--id-type string|number] [--max-edge 512] [--format jpeg|webp] [--quality 78] [--out 文件]',
+    args: 1, minArgs: 0, options: sp('gallery item id-type max-edge format quality out'), about: '读取批次或作品缩略图，加 --out 保存图片。',
+  },
   wait: { usage: '批次编号 [--item --timeout --interval --out|--out-dir]', args: 1, options: sp('item timeout interval out out-dir single-connection'), booleans: ['single-connection'], about: '等待任务结束，可选 --out/--out-dir 一步保存。' },
   cancel: { usage: '批次编号 [--item 序号]', args: 1, options: ['item'], about: '取消整批或指定单张。' },
-  save: { usage: '批次编号 (目标.png|--all 目录)', args: 2, options: sp('item all single-connection'), booleans: sp('all single-connection'), about: '校验并保存原图（--all 并发保存整批）。' },
+  save: { usage: '批次编号 (目标.png|--all 目录) [--preview] [--max-edge 像素]', args: 2, options: sp('item all single-connection preview max-edge'), booleans: sp('all single-connection preview'), about: '校验并保存原图，归档后可附上缩略图。' },
   voice: { usage: '<status|say>', about: '远程日语语音状态与合成。', subcommands: { status: { about: '查语音引擎与声线状态。' }, say: { usage: '<台词|-> [选项]', args: 1, options: sp('voice emotion reference-emotion consistency speed format key out'), about: '合成日语台词并校验保存。' } } },
   desktop: { usage: '<inbox|reply>', about: '桌面角色聊天收发。', subcommands: { inbox: { usage: '[--wait 秒]', options: ['wait'], about: '拉取待回复来信。' }, reply: { usage: '<requestKey> (<文字|->|--file JSON)', minArgs: 1, args: 2, options: sp('file drawing-ids drawing-file'), multiple: ['drawing-ids'], about: '回复桌面聊天来信。' } } },
   qq: { usage: '<inbox|targets|context|reply|send|search>', about: 'QQ 群/私聊消息与联网搜索。', subcommands: { inbox: { usage: '[--wait 秒]', options: ['wait'], about: '拉取 QQ 来信。' }, targets: { about: '查看授权会话列表。' }, context: { usage: '<conversationId>', args: 1, about: '读 QQ 群近期上下文。' }, reply: { usage: '<requestKey> [选项]', args: 1, options: sp('text image audio mention skip'), booleans: ['skip'], about: '回复 QQ 来信或跳过。' }, send: { usage: '<conversationId> [选项]', args: 1, options: sp('key text image audio mention'), about: '主动发送文字/图片/语音。' }, search: { usage: '<query> (--key|--conversation)', args: 1, options: sp('key conversation'), about: '联网检索公开网页。' } } },
   video: { usage: '<status|preview|upload|create|job|wait|cancel|save|batch|concat|retry>', about: '远程短视频生成、并发上传与分镜拼接。', subcommands: { status: { usage: '[--model ID]', options: ['model'], about: '查视频服务状态。' }, preview: { usage: '(--file|--model)', options: sp('file model mode duration camera motion prompt negative aspect-ratio quality'), about: '预览编译后的视频提示词。' }, upload: { usage: '<文件> [--kind --mode]', args: 1, options: sp('kind mode'), about: '上传视频素材。' }, create: { usage: '(--file|--model) [选项]', options: sp('file prompt duration steps seed ref wan-resolution image-file last-frame-file ref-file driving-audio-file driving-video-file key wait timeout out single-connection model negative aspect-ratio camera motion quality h3-decoder video-attention image last-frame driving-audio driving-video'), booleans: sp('wait single-connection'), multiple: sp('ref ref-file'), about: '提交单个视频任务。' }, job: { usage: '<ID|编号>', args: 1, options: sp('by-request batch'), booleans: sp('by-request batch'), about: '查视频任务或批次状态。' }, wait: { usage: '<ID|编号>', args: 1, options: sp('by-request batch timeout interval'), booleans: sp('by-request batch'), about: '等待视频任务或批次结束。' }, cancel: { usage: '<ID|编号>', args: 1, options: sp('by-request batch'), booleans: sp('by-request batch'), about: '取消视频任务或批次。' }, save: { usage: '<ID|编号> <输出>', args: 2, options: sp('by-request batch shot single-connection'), booleans: sp('by-request batch single-connection'), about: '并发校验下载视频成片。' }, batch: { usage: '<批量.json|->', args: 1, options: sp('key wait timeout concat out single-connection'), booleans: sp('wait concat single-connection'), about: '提交视频分镜批次。' }, concat: { usage: '<批次ID|编号>', args: 1, options: sp('by-request out single-connection'), booleans: sp('by-request single-connection'), about: '拼接分镜批次并可选下载。' }, retry: { usage: '<批次ID> --shots 1,3', args: 1, options: sp('shots key wait timeout'), booleans: ['wait'], multiple: ['shots'], about: '重试失败或取消的分镜。' } } },
   health: { about: '只读查询主机各模块在线状态与能力。' },
-  gallery: { usage: '<list|show|save>', about: '只读查询作品册并并发校验下载。', subcommands: { list: { usage: '[筛选]', options: sp('page page-size kind character search favorite tag engine model review-state'), about: '分页查询作品册列表。' }, show: { usage: '<ID>', args: 1, options: ['id-type'], about: '读取作品详情。' }, save: { usage: '<ID> <输出>', args: 2, options: sp('id-type single-connection'), booleans: ['single-connection'], about: '校验下载作品原文件。' } } },
+  gallery: { usage: '<list|show|save>', about: '只读查询作品册并并发校验下载。', subcommands: {
+    list: { usage: '[筛选] [--semantic|--no-semantic] [--sort newest|relevance]', options: sp('page page-size kind character search favorite tag engine model review-state semantic no-semantic sort'), booleans: sp('semantic no-semantic'), about: '分页查询作品册列表。' },
+    show: { usage: '<ID> [--id-type string|number] [--preview] [--max-edge 像素]', args: 1, options: sp('id-type preview max-edge'), booleans: ['preview'], about: '读取作品详情，可附上图片缩略图。' },
+    save: { usage: '<ID> <输出>', args: 2, options: sp('id-type single-connection'), booleans: ['single-connection'], about: '校验下载作品原文件。' },
+  } },
+  memory: { usage: '<搜索词> [--character 角色ID] [--limit 10] [--no-archive]', args: 1, options: sp('character limit no-archive'), booleans: ['no-archive'], about: '搜索角色记忆，默认包含归档记忆。' },
+  studio: { usage: '<projects|project|storyboard>', about: '查看工作室项目，按蓝图生成分镜。', subcommands: {
+    projects: { about: '列出工作室项目。' },
+    project: { usage: '<ID>', args: 1, about: '查看项目、镜头与素材数量。' },
+    storyboard: { usage: '<蓝图ID> [--intent 导演意图]', args: 1, options: ['intent'], about: '从目录蓝图生成分镜，可附 120 字以内的导演意图。' },
+  } },
+  cards: { usage: '<list|show>', about: '查询工作室角色卡。', subcommands: {
+    list: { usage: '[--search 关键词]', options: ['search'], about: '列出或搜索角色卡。' },
+    show: { usage: '<卡片ID>', args: 1, about: '查看角色卡详情。' },
+  } },
 }
 
 const HISTORY_STATUSES = new Set(sp('waiting queued running cancelling succeeded failed cancelled interrupted completed'))
 const SCOPED_ACTIONS = new Set(sp('status key catalog detail models draw draw_preview batch upscale job errors cancel'))
-const BATCH_KEY_ACTIONS = new Set(sp('job errors cancel save draw batch upscale interrogate voice_say video_create video_job video_cancel video_batch video_concat video_retry'))
+const BATCH_KEY_ACTIONS = new Set(sp('job errors cancel save preview draw batch upscale interrogate voice_say video_create video_job video_cancel video_batch video_concat video_retry'))
 
 const modCache = new Map()
 const load = name => modCache.get(name) ?? (modCache.set(name, import(`./${name}`)), modCache.get(name))
@@ -83,6 +101,9 @@ async function recentJobs({ agent, status: st, ...page }) {
 }
 
 async function run(name, opts, args, session, sub) {
+  if (process.env.HUIYU_CLI_SCOPE && ['preview', 'memory', 'studio', 'cards', 'gallery', 'save'].includes(name)) {
+    throw (await load('muse.mjs')).problem('DRAWING_SCOPE_DENIED', '作品、缩略图、记忆和工作室操作仅在机主私聊可用。')
+  }
   const direct = {
     version: () => ({ name: 'cli-anything-huiyu', version: VERSION }),
     key: async () => ({ requestKey: (await load('muse.mjs')).newRequestKey() }),
@@ -99,11 +120,31 @@ async function run(name, opts, args, session, sub) {
     video: async () => (await load('media.mjs')).runVideo(sub, opts, args),
     health: async () => (await load('media.mjs')).runHealth(),
     gallery: async () => (await load('media.mjs')).runGallery(sub, opts, args),
+    preview: async () => (await load('media.mjs')).fetchPreview({
+      batchKey: args[0] === '@last' ? session.last : args[0], item: opts.item,
+      id: opts.gallery, idType: opts['id-type'], maxEdge: opts['max-edge'], format: opts.format, quality: opts.quality, out: opts.out,
+    }),
+    memory: async () => (await load('media.mjs')).memorySearch({ search: args[0], character: opts.character, limit: opts.limit, includeArchive: !opts['no-archive'] }),
+    studio: async () => {
+      const media = await load('media.mjs')
+      if (sub === 'projects') return media.studioProjects()
+      if (sub === 'project') return media.studioProject(args[0])
+      return media.studioStoryboard({ blueprintId: args[0], intent: opts.intent })
+    },
+    cards: async () => {
+      const media = await load('media.mjs')
+      return sub === 'list' ? media.cardList(opts) : media.cardShow(args[0])
+    },
     desktop: async () => (await load('channels.mjs')).runDesktop(sub, opts, args),
     qq: async () => (await load('channels.mjs')).runQq(sub, opts, args),
     queue: async () => (await load('muse.mjs')).api('GET', '/api/muse/queue'),
     recent: () => recentJobs(opts),
-    catalog: () => { const q = { ...opts }; if (q['page-size'] !== undefined) { q.pageSize = q['page-size']; delete q['page-size'] } return queryApi('/api/muse/catalog', q) },
+    catalog: async () => {
+      const { 'page-size': pageSize, ...q } = opts
+      if (pageSize !== undefined) q.pageSize = pageSize
+      if (q.sort !== undefined) (await load('muse.mjs')).oneOf(q.sort, ['relevance', 'order', 'title', 'newest', 'updated'], '--sort')
+      return queryApi('/api/muse/catalog', q)
+    },
     detail: async () => {
       const [kind, id] = args, parts = id.split('/')
       if (!['character', 'outfit', 'scene', 'blueprint'].includes(kind) || parts.some(p => !p || p === '.' || p === '..')) throw new Error('请使用目录返回的类型和完整 ID。')
@@ -117,20 +158,27 @@ async function run(name, opts, args, session, sub) {
     return (await load('diagnostics.mjs')).errorsFrom(await queryApi('/api/muse/jobs', page), { agent })
   }
   if (name === 'errors' && Object.keys(opts).length) throw new Error('按批次查询时只需批次编号。历史筛选参数适用于不带编号的查询。')
-  const { FAMILY_ROUTES, api, positiveInt, requestKey } = await load('muse.mjs')
+  const { FAMILY_ROUTES, agentName, api, positiveInt, problem, requestKey } = await load('muse.mjs')
   const key = requestKey(args[0] === '@last' ? session.last : args[0]), path = `/api/muse/batches/${key}`
+  const scope = process.env.HUIYU_CLI_SCOPE
+  if (scope && !key.startsWith(`${agentName(scope)}_`)) throw problem('DRAWING_SCOPE_DENIED', '群聊只可操作本群当前发起人名下的批次。')
   try {
     if (name === 'wait') return await (await load('drawing.mjs')).waitBatchCommand(key, opts)
     if (name === 'save' && opts.all && opts.item !== undefined) throw new Error('--all 和 --item 请只选一个。')
     const { isTerminalItem, readBatch } = await load('drawing.mjs')
-    const receipt = await readBatch(key)
-    if (name === 'job') return receipt
-    if (name === 'errors') return (await load('diagnostics.mjs')).errorsFrom(receipt, { batchKey: key })
     const idx = opts.item === undefined ? 1 : positiveInt(opts.item, '--item')
+    let receipt = await readBatch(key)
+    if (name === 'errors') return (await load('diagnostics.mjs')).errorsFrom(receipt, { batchKey: key })
     if (name === 'save') {
       const { saveAll, saveOriginal } = await load('download.mjs')
       const sOpts = { singleConnection: Boolean(opts['single-connection']) }
-      return opts.all ? saveAll(receipt, args[1], sOpts, isTerminalItem) : saveOriginal(receipt, idx, args[1], sOpts)
+      receipt = opts.all ? await saveAll(receipt, args[1], sOpts, isTerminalItem) : await saveOriginal(receipt, idx, args[1], sOpts)
+    }
+    if (name === 'job' || name === 'save') {
+      if (!opts.preview) return receipt
+      if (opts.all && !receipt.saved.length) return { ...receipt, preview: { available: false, reason: '该批次尚无已归档的图片。' } }
+      const item = opts.all ? receipt.saved[0].item : idx
+      return (await load('media.mjs')).attachPreview(receipt, { batchKey: key, item, maxEdge: opts['max-edge'] }, session)
     }
     const target = opts.item ? receipt.items?.[idx - 1] : receipt
     if (!target) throw new Error('请用 job 核对批次中的序号。')
@@ -141,7 +189,7 @@ async function run(name, opts, args, session, sub) {
 }
 
 let toolActions
-async function invokePayload(input, hostMeta) {
+async function invokePayload(input, { hostMeta, mcp = false } = {}) {
   const [{ join }, muse] = await Promise.all([import('node:path'), load('muse.mjs')])
   if (!toolActions) toolActions = new Set((await import('./tool.json', { with: { type: 'json' } })).default.function.parameters.properties.action.enum)
   const prevAgent = process.env.HUIYU_CLI_AGENT, prevScope = process.env.HUIYU_CLI_SCOPE
@@ -163,7 +211,13 @@ async function invokePayload(input, hostMeta) {
         throw muse.problem('DRAWING_SCOPE_DENIED', '群聊只可操作本群当前发起人名下的共享批次；全机状态、作品册、音视频和原图归档仅在机主私聊可用。')
       }
       if (batchKey !== undefined && !BATCH_KEY_ACTIONS.has(action)) throw new Error('该操作不接受 batchKey。')
-      if (item !== undefined && (!['save', 'cancel'].includes(action) || !Number.isSafeInteger(item) || item < 1)) throw new Error('item 仅用于取图或取消，序号从 1 开始。')
+      if (item !== undefined && (!['save', 'cancel', 'preview', 'job'].includes(action) || !Number.isSafeInteger(item) || item < 1)) throw new Error('item 仅用于 save、cancel、preview 或 job，序号从 1 开始。')
+      if (params.semantic !== undefined && typeof params.semantic !== 'boolean') throw new Error('semantic 须为布尔值。')
+      if (params.includePreview !== undefined || params.previewMaxEdge !== undefined) {
+        if (!['job', 'gallery_show', 'save'].includes(action)) throw new Error('仅 job、gallery_show 和 save 支持附带缩略图。')
+        if (params.includePreview !== undefined && typeof params.includePreview !== 'boolean') throw new Error('includePreview 须为布尔值。')
+        if (params.previewMaxEdge !== undefined) muse.intRange(params.previewMaxEdge, 128, 768, 'previewMaxEdge')
+      }
       if (params.dryRun !== undefined && typeof params.dryRun !== 'boolean') throw new Error('dryRun 须为布尔值。')
       if (action === 'draw_preview' || params.dryRun === true) {
         if (!['draw', 'draw_preview'].includes(action) || batchKey !== undefined) throw new Error('单图预览请用 draw_preview，省略 batchKey。')
@@ -191,21 +245,27 @@ async function invokePayload(input, hostMeta) {
         video_preview: () => muse.api('POST', '/api/muse/video/prompt/preview', params),
         video_create: () => muse.api('POST', '/api/muse/video/jobs', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
         video_batch: () => muse.api('POST', '/api/muse/video/batches', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
+        preview: async () => {
+          if (Object.keys(params).some(k => !['id', 'idType', 'maxEdge', 'format', 'quality'].includes(k))) throw new Error('preview 仅接受 id、idType、maxEdge、format 和 quality。保存缩略图请用 CLI --out。')
+          return (await load('media.mjs')).fetchPreview({ ...params, batchKey, item }, { mcp })
+        },
+        memory_search: async () => (await load('media.mjs')).memorySearch(params),
+        studio_projects: async () => (await load('media.mjs')).studioProjects(),
+        studio_project: async () => (await load('media.mjs')).studioProject(params.id),
+        card_list: async () => (await load('media.mjs')).cardList(params),
+        card_show: async () => (await load('media.mjs')).cardShow(params.id),
+        storyboard: async () => (await load('media.mjs')).studioStoryboard(params),
         gallery_list: async () => {
-          const map = { page: 'page', pageSize: 'page-size', kind: 'kind', character: 'character', search: 'search', favorite: 'favorite', tag: 'tag', engine: 'engine', model: 'model', reviewState: 'review-state' }
+          const map = { page: 'page', pageSize: 'page-size', kind: 'kind', character: 'character', search: 'search', favorite: 'favorite', tag: 'tag', engine: 'engine', model: 'model', reviewState: 'review-state', semantic: 'semantic', sort: 'sort' }
           const q = {}
           for (const [k, v] of Object.entries(params)) {
-            if (!map[k] || !(typeof v === 'string' || typeof v === 'boolean' || Number.isSafeInteger(v))) throw new Error(`无效的作品册查询参数：${k}`)
+            if (!Object.hasOwn(map, k) || !(typeof v === 'string' || typeof v === 'boolean' || Number.isSafeInteger(v))) throw new Error(`无效的作品册查询参数：${k}`)
             q[map[k]] = String(v)
           }
           q['page-size'] ??= '10'
           return (await load('media.mjs')).galleryList(q)
         },
-        gallery_show: async () => {
-          const isNum = Number.isSafeInteger(params.id)
-          if ((!isNum && typeof params.id !== 'string') || (params.idType !== undefined && typeof params.idType !== 'string')) throw new Error('gallery_show 需要字符串或整数 params.id。')
-          return (await load('media.mjs')).galleryShow(String(params.id), { idType: params.idType ?? (isNum ? 'number' : undefined) })
-        },
+        gallery_show: async () => (await load('media.mjs')).galleryShow(params.id, params, { mcp }),
         models: async () => {
           if (Object.entries(params).some(([k, v]) => !['modelId', 'character'].includes(k) || typeof v !== 'string')) throw new Error('models 只接受可选的 modelId 和 character 文本。')
           return (await load('diagnostics.mjs')).models(params)
@@ -224,11 +284,15 @@ async function invokePayload(input, hostMeta) {
       if (action === 'detail') {
         if (Object.keys(params).some(k => !['kind', 'id'].includes(k)) || typeof params.id !== 'string' || typeof params.kind !== 'string') throw new Error('detail 需要 params.kind 和 params.id。')
         args = [params.kind, params.id]
+      } else if (action === 'job' || action === 'save') {
+        if (Object.keys(params).some(k => !['includePreview', 'previewMaxEdge'].includes(k))) throw new Error(`${action} 仅接受 includePreview 和 previewMaxEdge。`)
+        opts.preview = params.includePreview
+        opts['max-edge'] = params.previewMaxEdge
       } else {
         const allowed = commands[action].options ?? []
         for (const [k, v] of Object.entries(params)) {
           const opt = k === 'pageSize' ? 'page-size' : k
-          if (!['catalog', 'recent', 'errors'].includes(action) || !allowed.includes(opt) || !(typeof v === 'string' || Number.isSafeInteger(v))) throw new Error(`无效的查询参数：${k}`)
+          if (!['catalog', 'recent', 'errors'].includes(action) || !allowed.includes(opt) || opt === 'no-semantic' || !(typeof v === 'string' || Number.isSafeInteger(v) || opt === 'semantic')) throw new Error(`无效的查询参数：${k}`)
           opts[opt] = String(v)
         }
       }
@@ -237,7 +301,7 @@ async function invokePayload(input, hostMeta) {
       if (action === 'recent' || (action === 'errors' && batchKey === undefined)) opts.limit ??= '10'
       if (item !== undefined) opts.item = String(item)
       if (action === 'save') args.push(join(process.env.HUIYU_CLI_OUTPUT_DIR || process.cwd(), `huiyu-${args[0]}-${item ?? 1}.png`))
-      return await run(action, opts, args, {})
+      return await run(action, opts, args, { mcp })
     } catch (e) { throw Object.assign(e, { command: action }) }
   } finally {
     if (trustedMeta) {
@@ -274,12 +338,18 @@ async function execute(argv, session, json, compact) {
   const max = spec.args ?? 0, label = sub ? `${name} ${sub}` : name
   if (positionals.length < (spec.minArgs ?? max) || positionals.length > max) throw new Error(`用法：${label} ${spec.usage ?? ''}`)
   delete values.json; delete values.compact; delete values.help
+  if (values['no-semantic']) {
+    if (values.semantic) throw new Error('--semantic 和 --no-semantic 只能选一个。')
+    values.semantic = false
+    delete values['no-semantic']
+  }
+  if (values['max-edge'] !== undefined) values['max-edge'] = (await load('muse.mjs')).intRange(values['max-edge'], 128, 768, '--max-edge')
   if (name === 'mcp') {
-    const [{ runMcpServer }, { chatReceipt, failure }] = await Promise.all([load('mcp.mjs'), load('diagnostics.mjs')])
-    return runMcpServer(async payload => chatReceipt(await invokePayload(payload)), failure)
+    const [{ runMcpServer }, { failure }] = await Promise.all([load('mcp.mjs'), load('diagnostics.mjs')])
+    return runMcpServer(invokePayload, failure)
   }
   if (name === 'invoke' && values.stream) {
-    const [{ createInterface }, { chatReceipt, compactReceipt, failure }, { normalizeToolCall }] = await Promise.all([import('node:readline/promises'), load('diagnostics.mjs'), load('mcp.mjs')])
+    const [{ createInterface }, { compactReceipt, failure }, { normalizeToolCall, toolTextReceipt }] = await Promise.all([import('node:readline/promises'), load('diagnostics.mjs'), load('mcp.mjs')])
     const trustMeta = process.env.HUIYU_CLI_TRUST_HOST_META === '1'
     for await (const rawLine of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
       const line = rawLine.replace(/^\uFEFF/, '').trim()
@@ -288,17 +358,29 @@ async function execute(argv, session, json, compact) {
         const parsed = JSON.parse(line)
         const envelope = trustMeta && parsed && typeof parsed === 'object' && parsed.__hostEnvelope === true
         const payload = envelope ? normalizeToolCall(parsed.tool ?? 'huiyu_drawing', parsed.args) : parsed
-        const raw = await invokePayload(payload, envelope ? parsed.meta : undefined)
-        process.stdout.write(JSON.stringify(chatReceipt(compact ? compactReceipt(raw) : raw)) + '\n')
+        const raw = await invokePayload(payload, { hostMeta: envelope ? parsed.meta : undefined, mcp: Boolean(envelope) })
+        process.stdout.write(JSON.stringify(toolTextReceipt(compact ? compactReceipt(raw) : raw, envelope ? undefined : payload.action)) + '\n')
       } catch (e) { process.stdout.write(JSON.stringify(failure(e, e.command ?? 'invoke')) + '\n') }
     }
     return
   }
-  const receipt = name === 'invoke' ? await invokePayload(JSON.parse(await (await load('muse.mjs')).readStdin(12 * 1024 * 1024, '工具请求'))) : await run(name, values, positionals, session, sub)
-  const { chatReceipt, compactReceipt, display } = await load('diagnostics.mjs')
+  const { compactReceipt, display } = await load('diagnostics.mjs')
+  if (name === 'invoke') {
+    const payload = JSON.parse(await (await load('muse.mjs')).readStdin(12 * 1024 * 1024, '工具请求'))
+    const receipt = await invokePayload(payload)
+    const { toolTextReceipt } = await load('mcp.mjs')
+    return display(toolTextReceipt(compact ? compactReceipt(receipt) : receipt, payload.action), json)
+  }
+  const receipt = await run(name, values, positionals, session, sub)
   const result = compact ? compactReceipt(receipt, label) : receipt
   const forceJson = values.out !== undefined || values['out-dir'] !== undefined || values['out-json'] !== undefined || Boolean(values.all) || result?.timedOut === true || (sub === 'save' && ['video', 'gallery'].includes(name))
-  display(name === 'invoke' ? chatReceipt(result) : result, json || forceJson)
+  if (!json && ['memory', 'studio', 'cards'].includes(name) && Array.isArray(result.items)) {
+    const { items, ...metadata } = result
+    display(metadata, false)
+    if (items.length) console.table(items)
+    return
+  }
+  display(result, json || forceJson)
 }
 
 const session = {}

@@ -117,7 +117,29 @@ fn chat_len(v: &Value) -> usize {
     huiyu_core::canonical::stringify(v).encode_utf16().count()
 }
 
+pub(super) fn attach_preview(receipt: &mut Value, preview: Result<Value>) {
+    receipt["preview"] = match preview {
+        Ok(mut value) => {
+            value["available"] = true.into();
+            value
+        }
+        Err(error) => json!({ "available": false, "code": error.code, "message": error.message }),
+    };
+}
+
 pub(super) fn chat_receipt(mut value: Value) -> Value {
+    // Strip image bytes even for tiny previews, before measuring the text budget.
+    if value["mimeType"]
+        .as_str()
+        .is_some_and(|mime| mime.starts_with("image/"))
+        && let Some(fields) = value.as_object_mut()
+        && fields.remove("data").is_some()
+    {
+        fields.insert("available".into(), true.into());
+    }
+    if let Some(preview) = value.get_mut("preview").and_then(Value::as_object_mut) {
+        preview.remove("data");
+    }
     if chat_len(&value) <= 13_000 {
         return value;
     }
@@ -155,6 +177,9 @@ pub(super) fn chat_receipt(mut value: Value) -> Value {
     });
     if let Some(key) = value.get("batchKey") {
         summary["batchKey"] = key.clone();
+    }
+    if let Some(preview) = value.get("preview") {
+        summary["preview"] = preview.clone();
     }
     summary
 }

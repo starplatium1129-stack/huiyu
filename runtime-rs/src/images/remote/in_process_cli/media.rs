@@ -14,6 +14,25 @@ pub(super) async fn dispatch(
     root: &Path,
 ) -> Result<Value> {
     match call.action {
+        "storyboard" => {
+            call.allow_params(&["blueprintId", "id", "intent"])?;
+            let id = ["blueprintId", "id"]
+                .into_iter()
+                .filter_map(|field| call.params.get(field).and_then(Value::as_str))
+                .map(str::trim)
+                .find(|id| !id.is_empty())
+                .ok_or("请提供 blueprintId 或 id。")?;
+            let mut body = super::Params::new();
+            body.insert("blueprintId".into(), safe_text(id, 256, "蓝图 ID")?.into());
+            if let Some(value) = call.params.get("intent") {
+                let intent = value
+                    .as_str()
+                    .filter(|s| s.chars().count() <= 120)
+                    .ok_or("intent 须为 120 字以内的文本。")?;
+                body.insert("intent".into(), intent.into());
+            }
+            client.post("/api/muse/studio/storyboard", body).await
+        }
         "voice_status" => client.get("/api/muse/voice/status").await,
         "voice_say" => {
             let key = call.submission_key(agent)?;

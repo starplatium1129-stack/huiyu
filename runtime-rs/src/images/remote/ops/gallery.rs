@@ -28,6 +28,8 @@ pub(super) struct GalleryListQuery {
     media_type: Option<String>,
     character: Option<String>,
     search: Option<String>,
+    semantic: Option<String>,
+    sort: Option<String>,
     favorite: Option<String>,
     tag: Option<String>,
     engine: Option<String>,
@@ -35,14 +37,14 @@ pub(super) struct GalleryListQuery {
     review_state: Option<String>,
 }
 
-fn parse_optional_bool(value: Option<&str>) -> Result<Option<bool>> {
+fn parse_optional_bool(value: Option<&str>, label: &str) -> Result<Option<bool>> {
     let Some(raw) = value.map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(None);
     };
     match raw.to_ascii_lowercase().as_str() {
         "1" | "true" | "yes" => Ok(Some(true)),
         "0" | "false" | "no" => Ok(Some(false)),
-        _ => Err(ApiError::invalid("favorite 须为 true/false 或 1/0")),
+        _ => Err(ApiError::invalid(format!("{label} 须为 true/false 或 1/0"))),
     }
 }
 
@@ -111,7 +113,13 @@ pub(super) async fn gallery_list(
             }
             let kind_filter =
                 parse_media_kind(query.kind.as_deref(), query.media_type.as_deref())?;
-            let favorite = parse_optional_bool(query.favorite.as_deref())?;
+            let favorite = parse_optional_bool(query.favorite.as_deref(), "favorite")?;
+            let semantic = parse_optional_bool(query.semantic.as_deref(), "semantic")?;
+            let sort = query.sort.as_deref()
+                .or((semantic == Some(true)).then_some("relevance"));
+            if sort.is_some_and(|sort| !matches!(sort, "newest" | "relevance")) {
+                return Err(ApiError::invalid("sort 仅支持 newest 或 relevance"));
+            }
             let character = validate_short_filter(query.character.as_deref(), 160, "character")?;
             let search = validate_short_filter(query.search.as_deref(), 200, "search")?;
             let tag = validate_short_filter(query.tag.as_deref(), 160, "tag")?;
@@ -128,6 +136,12 @@ pub(super) async fn gallery_list(
             }
 
             let mut filter = Map::new();
+            if semantic == Some(true) {
+                filter.insert("semantic".into(), json!(true));
+            }
+            if let Some(sort) = sort {
+                filter.insert("sort".into(), json!(sort));
+            }
             if let Some(character) = character {
                 filter.insert("characterId".into(), json!(character));
             }
@@ -247,25 +261,24 @@ fn validate_artwork_id_segment(id: &str) -> Result<()> {
     Ok(())
 }
 
+pub(super) fn numeric_artwork_id(raw: &str) -> Option<Value> {
+    if raw.trim() != raw {
+        return None;
+    }
+    let number: f64 = raw.parse().ok()?;
+    number.is_finite().then(|| json!(number))
+}
+
 pub(super) async fn lookup_artwork(
     storage: &Storage,
     id: &str,
     id_type: Option<&str>,
 ) -> Result<Value> {
     validate_artwork_id_segment(id)?;
-    let parse_num = |raw: &str| -> Option<Value> {
-        if raw.trim() != raw {
-            return None;
-        }
-        let n: f64 = raw.parse().ok()?;
-        if !n.is_finite() {
-            return None;
-        }
-        Some(json!(n))
-    };
     let record = match id_type {
         Some("number") => {
-            let num = parse_num(id).ok_or_else(|| ApiError::invalid("数字类型作品编号无效"))?;
+            let num = numeric_artwork_id(id)
+                .ok_or_else(|| ApiError::invalid("数字类型作品编号无效"))?;
             storage
                 .request(json!({"kind": "getArtwork", "id": num}), READ_PRINCIPAL)
                 .await?
@@ -281,7 +294,7 @@ pub(super) async fn lookup_artwork(
                 .await?;
             if !by_str.is_null() {
                 by_str
-            } else if let Some(num) = parse_num(id) {
+            } else if let Some(num) = numeric_artwork_id(id) {
                 storage
                     .request(json!({"kind": "getArtwork", "id": num}), READ_PRINCIPAL)
                     .await?

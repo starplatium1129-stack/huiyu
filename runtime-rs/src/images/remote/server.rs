@@ -46,6 +46,9 @@ async fn authorize(
         || path.starts_with("/api/muse/desktop/")
         || path.starts_with("/api/muse/voice/")
         || path.starts_with("/api/muse/video/")
+        || path.starts_with("/api/muse/preview/")
+        || path.starts_with("/api/muse/memories/")
+        || path.starts_with("/api/muse/studio/")
         || path == crate::interrogate::muse::STATUS_PATH
         || path == crate::interrogate::muse::INTERROGATE_PATH
         || path == super::muse::upscale::UPSCALE_PATH
@@ -61,7 +64,7 @@ async fn authorize(
             || super::relay::voice_route(request.method(), path)))
         || super::relay::interrogate_route(request.method(), path, has_query)
         || super::relay::video_direct_route(request.method(), path, has_query)
-        || super::relay::ops_direct_route(request.method(), path, has_query)
+        || super::relay::ops_direct_route(request.method(), request.uri())
         || [
             "/api/anima/",
             "/api/creative/",

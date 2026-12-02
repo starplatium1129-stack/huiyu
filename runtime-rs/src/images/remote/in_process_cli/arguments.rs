@@ -20,6 +20,7 @@ const SCOPED_ACTIONS: &[&str] = &[
 ];
 const BATCH_KEY_ACTIONS: &[&str] = &[
     "job",
+    "preview",
     "errors",
     "cancel",
     "save",
@@ -43,7 +44,7 @@ static ACTIONS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
     let actions = |schema: &Value| {
         serde_json::from_value(schema["properties"]["action"]["enum"].clone()).expect("action enum")
     };
-    let mut map: HashMap<_, _> = tools
+    let mut map: HashMap<String, Vec<String>> = tools
         .iter()
         .map(|t| {
             (
@@ -56,6 +57,28 @@ static ACTIONS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
         "huiyu_drawing".into(),
         actions(&legacy["function"]["parameters"]),
     );
+    // Keep both tool shapes usable across schema/runtime update order.
+    let queries: &[&str] = &[
+        "preview",
+        "memory_search",
+        "studio_projects",
+        "studio_project",
+        "card_list",
+        "card_show",
+    ];
+    for (tool, extra) in [
+        ("huiyu_query", queries),
+        ("huiyu_media", &["storyboard"][..]),
+    ] {
+        for name in [tool, "huiyu_drawing"] {
+            let actions = map.entry(name.to_owned()).or_default();
+            for &action in extra {
+                if !actions.iter().any(|value| value == action) {
+                    actions.push(action.to_owned());
+                }
+            }
+        }
+    }
     map
 });
 
@@ -166,10 +189,16 @@ impl<'a> Call<'a> {
         if self.batch.is_some() {
             self.required_key()?;
         }
-        if self.item.is_some()
-            && (!matches!(action, "save" | "cancel") || self.item_number().is_none())
-        {
-            return Err("item 仅用于取图或取消，序号从 1 开始。".into());
+        if self.item.is_some() {
+            let accepts_item = matches!(action, "save" | "cancel")
+                || (action == "preview" && self.batch.is_some())
+                || (action == "job"
+                    && self.params.get("includePreview") == Some(&Value::Bool(true)));
+            if !accepts_item || self.item_number().is_none() {
+                return Err(
+                    "item 仅用于批次预览、带预览的 job、取图或取消，序号从 1 开始。".into(),
+                );
+            }
         }
         if let Some(dry_run) = self.params.get("dryRun")
             && !dry_run.is_boolean()
@@ -207,10 +236,34 @@ impl<'a> Call<'a> {
     }
 
     pub fn no_params(&self) -> Result<()> {
-        if let Some(k) = self.params.keys().next() {
+        self.allow_params(&[])
+    }
+
+    pub fn allow_params(&self, allowed: &[&str]) -> Result<()> {
+        if let Some(k) = self.params.keys().find(|k| !allowed.contains(&k.as_str())) {
             return Err(format!("无效的查询参数：{k}").into());
         }
         Ok(())
+    }
+
+    pub fn preview_edge(&self) -> Result<Option<u32>> {
+        let include = self
+            .params
+            .get("includePreview")
+            .map(|v| v.as_bool().ok_or("includePreview 须为布尔值。"))
+            .transpose()?
+            .unwrap_or(false);
+        let edge = self
+            .params
+            .get("previewMaxEdge")
+            .map(|v| {
+                safe_integer(v)
+                    .filter(|n| (128..=768).contains(n))
+                    .ok_or("previewMaxEdge 须为 128 至 768 的整数。")
+            })
+            .transpose()?
+            .unwrap_or(512);
+        Ok(include.then_some(edge as u32))
     }
 }
 
@@ -234,6 +287,8 @@ pub(super) fn check_scope(input: &Value, agent: &str, scoped: bool) -> Result<()
     let batch = input.get("batchKey");
     if scoped
         && (!SCOPED_ACTIONS.contains(&action)
+            || (action == "job"
+                && (input["includePreview"] == true || input["params"]["includePreview"] == true))
             || (action == "errors" && batch.is_none())
             || batch.is_some_and(|v| {
                 !v.as_str()

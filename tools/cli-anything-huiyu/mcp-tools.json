@@ -1,19 +1,28 @@
 [
   {
     "name": "huiyu_query",
-    "description": "查询绘遇出图机状态、健康度、模型与 LoRA、素材目录/详情、队列、近期任务、错误排错、生成共享编号(key)以及只读作品册(gallery_list/gallery_show)。",
+    "description": "查询主机、模型、队列与批次，生成共享编号。支持目录与作品册语义检索、成图缩略图自检、记忆搜索，以及工作室项目和角色卡查询。",
     "inputSchema": {
       "type": "object",
       "properties": {
         "action": {
           "type": "string",
-          "enum": ["status", "health", "key", "models", "catalog", "detail", "queue", "recent", "job", "errors", "gallery_list", "gallery_show"]
+          "enum": ["status", "health", "key", "models", "catalog", "detail", "queue", "recent", "job", "errors", "gallery_list", "gallery_show", "preview", "memory_search", "studio_projects", "studio_project", "card_list", "card_show"]
         },
-        "batchKey": { "type": "string", "description": "job/errors 使用的共享批次编号；errors 省略时查近期失败。" },
+        "batchKey": { "type": "string", "description": "job/errors 或批次 preview 的共享编号。errors 省略时查近期失败。" },
+        "item": { "type": "integer", "minimum": 1, "description": "preview 或 job(includePreview) 指定的 1-based 批次序号，默认 1。" },
         "kind": { "type": "string", "description": "catalog(media|scene|blueprint|character|outfit)、detail(character|outfit|scene|blueprint) 或 gallery_list(all|image|video|audio)。" },
-        "id": { "type": ["string", "integer"], "description": "detail 或 gallery_show 的完整 ID。" },
-        "idType": { "type": "string", "enum": ["string", "number"], "description": "gallery_show 可选 ID 类型。" },
-        "search": { "type": "string", "description": "catalog/gallery_list 搜索关键词。" },
+        "id": { "type": ["string", "integer"], "description": "detail、studio_project、card_show 的 ID，或 gallery_show、作品册 preview 的作品 ID。" },
+        "idType": { "type": "string", "enum": ["string", "number"], "description": "gallery_show 或作品册 preview 的 ID 类型。" },
+        "search": { "type": "string", "description": "catalog、gallery_list、memory_search 或 card_list 的搜索词。" },
+        "semantic": { "type": "boolean", "description": "catalog/gallery_list 开启中英同义语义检索与相关性排序。" },
+        "sort": { "type": "string", "enum": ["relevance", "order", "title", "newest", "updated"], "description": "catalog 或 gallery_list 排序方式。" },
+        "includePreview": { "type": "boolean", "description": "job/gallery_show 顺带返回轻量 JPEG 视觉缩略图（MCP 自动附带 image 内容块供多模态自检）。" },
+        "previewMaxEdge": { "type": "integer", "minimum": 128, "maximum": 768, "description": "缩略图最大边像素（默认 512）。" },
+        "maxEdge": { "type": "integer", "minimum": 128, "maximum": 768, "description": "preview 缩略图最大边像素（默认 512）。" },
+        "format": { "type": "string", "enum": ["jpeg", "webp"], "description": "preview 编码格式（默认 jpeg）。" },
+        "quality": { "type": "integer", "minimum": 40, "maximum": 92, "description": "preview 压缩质量（默认 78）。" },
+        "includeArchive": { "type": "boolean", "description": "memory_search 是否同时检索归档记忆（默认 true）。" },
         "character": { "type": "string", "description": "角色 ID（如 nene/natsume）。" },
         "category": { "type": "string" },
         "rating": { "type": "string", "description": "分级筛选（如 SFW/R18）。" },
@@ -29,7 +38,7 @@
         "before": { "type": "string", "description": "翻页游标 nextBefore。" },
         "page": { "type": "integer", "minimum": 1 },
         "pageSize": { "type": "integer", "minimum": 1, "maximum": 50 },
-        "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+        "limit": { "type": "integer", "minimum": 1, "maximum": 100, "description": "recent/errors 每页最多 100 条。memory_search 每次取 1–30 条，默认 10 条。" }
       },
       "required": ["action"],
       "additionalProperties": false
@@ -44,6 +53,8 @@
         "action": { "type": "string", "enum": ["draw", "draw_preview", "batch", "cancel", "save"] },
         "batchKey": { "type": "string", "description": "draw/batch/cancel/save 的共享编号；draw_preview 省略。" },
         "item": { "type": "integer", "minimum": 1, "description": "cancel/save 单张 1-based 序号。" },
+        "includePreview": { "type": "boolean", "description": "save 归档后附上 JPEG 缩略图供视觉自检。" },
+        "previewMaxEdge": { "type": "integer", "minimum": 128, "maximum": 768, "description": "save 缩略图最大边像素（默认 512）。" },
         "dryRun": { "type": "boolean" },
         "id": { "type": "string", "description": "目录场景/蓝图/服装 ID。" },
         "kind": { "type": "string", "enum": ["scene", "blueprint", "outfit", "prompt", "manga"] },
@@ -124,15 +135,17 @@
   },
   {
     "name": "huiyu_media",
-    "description": "远程日语语音合成(voice_status/voice_say，自动保存音频并返回 path)以及短视频生成、预览、分镜批次、拼接、重试与取消(video_*)。",
+    "description": "从目录蓝图生成工作室分镜（storyboard），合成并保存日语语音（voice_*），或预览、生成、拼接、重试与取消短视频（video_*）。",
     "inputSchema": {
       "type": "object",
       "properties": {
         "action": {
           "type": "string",
-          "enum": ["voice_status", "voice_say", "video_status", "video_preview", "video_create", "video_job", "video_cancel", "video_batch", "video_concat", "video_retry"]
+          "enum": ["voice_status", "voice_say", "video_status", "video_preview", "video_create", "video_job", "video_cancel", "video_batch", "video_concat", "video_retry", "storyboard"]
         },
         "batchKey": { "type": "string", "description": "请求编号或视频任务/批次 ID。" },
+        "blueprintId": { "type": "string", "description": "storyboard 使用的目录蓝图 ID。" },
+        "intent": { "type": "string", "maxLength": 120, "description": "storyboard 可选导演意图（<=120字）。" },
         "id": { "type": "string", "description": "video_job/cancel/concat/retry 目标 ID。" },
         "batch": { "type": "boolean", "description": "目标是否为分镜批次。" },
         "byRequest": { "type": "boolean", "description": "按 requestKey 查询。" },

@@ -63,7 +63,7 @@ fn text(value: &Value, fallback: &str) -> String {
             _ => crate::storage::stringify(value),
         })
 }
-fn build(blueprint: &Value, intent: &Value) -> Value {
+pub(crate) fn build_for_blueprint(blueprint: &Value, intent: &str) -> Value {
     let description = text(&blueprint["description"], "");
     let name = TITLE
         .captures(&description)
@@ -75,7 +75,6 @@ fn build(blueprint: &Value, intent: &Value) -> Value {
     let lighting = text(&blueprint["lighting"], "柔和光线");
     let mood = text(&blueprint["mood"], "静谧");
     let day = text(&blueprint["timeOfDay"], "白昼");
-    let intent = text(intent, "");
     let mut count = 0;
     let intent: String = intent
         .trim()
@@ -112,6 +111,35 @@ fn build(blueprint: &Value, intent: &Value) -> Value {
     value["shots"] = Value::Array(shots);
     value
 }
+
+pub(crate) async fn generate_for_blueprint(
+    app: &AppState,
+    blueprint_id: &str,
+    intent: Option<&str>,
+) -> Result<Value> {
+    let options = crate::catalog::Options::from_config(&app.config);
+    let id = blueprint_id.to_owned();
+    let intent = intent.unwrap_or_default().to_owned();
+    tokio::task::spawn_blocking(move || {
+        let catalog = crate::catalog::Catalog::open(options)?;
+        let record = catalog.get("blueprint", &id)?;
+        Ok(build_for_blueprint(&record.data, &intent))
+    })
+    .await
+    .map_err(|_| ApiError::new(503, "STORYBOARD_UNAVAILABLE", "剧本读取失败"))?
+}
+
+impl super::Service {
+    pub(crate) async fn generate_for_blueprint(
+        app: &AppState,
+        id: &str,
+        intent: Option<&str>,
+    ) -> Result<Value> {
+        app.host.check_available()?;
+        generate_for_blueprint(app, id, intent).await
+    }
+}
+
 pub(super) fn router() -> Router<AppState> {
     Router::new().route(
         "/api/video/storyboard",
@@ -132,18 +160,11 @@ async fn handle(
         ));
     }
     app.host.check_available()?;
-    let options = crate::catalog::Options::from_config(&app.config);
-    let value = tokio::task::spawn_blocking(move || -> Result<Value> {
-        let id = body["blueprintId"]
-            .as_str()
-            .ok_or_else(|| ApiError::invalid("blueprintId 需为字符串"))?;
-        let catalog = crate::catalog::Catalog::open(options)?;
-        let record = catalog.get("blueprint", id)?;
-        let blueprint = &record.data;
-        Ok(build(blueprint, &body["intent"]))
-    })
-    .await
-    .map_err(|_| ApiError::new(503, "STORYBOARD_UNAVAILABLE", "剧本读取失败"))??;
+    let id = body["blueprintId"]
+        .as_str()
+        .ok_or_else(|| ApiError::invalid("blueprintId 需为字符串"))?;
+    let intent = text(&body["intent"], "");
+    let value = generate_for_blueprint(&app, id, Some(&intent)).await?;
     let mut response = json!({"ok":true,"storyboard":null});
     response["storyboard"] = value;
     Ok((

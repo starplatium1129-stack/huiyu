@@ -15,6 +15,9 @@ pub(super) use routes::{
     voice_route,
 };
 
+// The connector buffers up to 2 MiB per JSON reply. Only its loopback client sets this hint.
+pub(super) const PREVIEW_RELAY_HEADER: &str = "x-muse-relay-preview";
+
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Config {
@@ -96,9 +99,15 @@ pub(super) async fn run(
             .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(Duration::from_secs(6))
     };
+    let mut local_headers = reqwest::header::HeaderMap::new();
+    local_headers.insert(
+        PREVIEW_RELAY_HEADER,
+        reqwest::header::HeaderValue::from_static("1"),
+    );
     let (Ok(local), Ok(cloud), Ok(media)) = (
         crate::http_client::tune_http1(make())
             .no_proxy()
+            .default_headers(local_headers)
             .pool_max_idle_per_host(16)
             .timeout(Duration::from_secs(25))
             .build(),
@@ -186,6 +195,8 @@ pub(super) async fn run(
 }
 
 mod routes {
+    use super::super::ops::{preview, studio};
+    use axum::http::Uri;
     use reqwest::Method;
 
     fn valid_key(s: &str) -> bool {
@@ -195,48 +206,36 @@ mod routes {
                 .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
     }
 
-    fn hex_nibble(b: u8) -> Option<u8> {
-        match b {
-            b'0'..=b'9' => Some(b - b'0'),
-            b'a'..=b'f' => Some(b - b'a' + 10),
-            b'A'..=b'F' => Some(b - b'A' + 10),
-            _ => None,
+    fn valid_escapes(raw: &str) -> bool {
+        raw.match_indices('%').all(|(i, _)| {
+            raw.as_bytes()
+                .get(i + 1..i + 3)
+                .is_some_and(|pair| pair.iter().all(u8::is_ascii_hexdigit))
+        })
+    }
+
+    fn decoded_id(raw: &str) -> Option<std::borrow::Cow<'_, str>> {
+        if raw.is_empty()
+            || raw.len() > 1920
+            || !raw
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"%-_.!~*'()".contains(&b))
+            || !valid_escapes(raw)
+        {
+            return None;
         }
+        let id = percent_encoding::percent_decode_str(raw)
+            .decode_utf8()
+            .ok()?;
+        (!id.contains(['/', '\\'])
+            && !id.contains("..")
+            && id != "."
+            && !id.chars().any(char::is_control))
+        .then_some(id)
     }
 
     fn valid_gallery_id(s: &str) -> bool {
-        if s.is_empty() || s.len() > 512 || s == "." || s == ".." || s.contains("..") {
-            return false;
-        }
-        let bytes = s.as_bytes();
-        let mut decoded = Vec::with_capacity(bytes.len());
-        let mut i = 0;
-        while i < bytes.len() {
-            let b = bytes[i];
-            if b == b'%' {
-                if i + 2 >= bytes.len() {
-                    return false;
-                }
-                let (Some(hi), Some(lo)) = (hex_nibble(bytes[i + 1]), hex_nibble(bytes[i + 2])) else {
-                    return false;
-                };
-                decoded.push((hi << 4) | lo);
-                i += 3;
-            } else if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) {
-                decoded.push(b);
-                i += 1;
-            } else {
-                return false;
-            }
-        }
-        if decoded.is_empty()
-            || decoded
-                .iter()
-                .any(|&b| b == 0 || b == b'/' || b == b'\\' || b < 0x20 || b == 0x7f)
-        {
-            return false;
-        }
-        !decoded.windows(2).any(|w| w == b"..")
+        s.len() <= 512 && decoded_id(s).is_some()
     }
 
     fn valid_part_query(query: Option<&str>, require_part: bool, allow_id_type: bool) -> bool {
@@ -361,16 +360,58 @@ mod routes {
         }
     }
 
-    pub(in super::super) fn ops_direct_route(method: &Method, path: &str, has_query: bool) -> bool {
-        let parts: Vec<_> = path.split('/').collect();
+    fn well_formed_query(query: &str) -> bool {
+        !query.is_empty()
+            && query.split('&').all(|pair| {
+                let Some((key, value)) = pair.split_once('=') else {
+                    return false;
+                };
+                !key.is_empty()
+                    && key.bytes().all(|b| b.is_ascii_alphanumeric())
+                    && valid_escapes(value)
+                    && percent_encoding::percent_decode_str(value)
+                        .decode_utf8()
+                        .is_ok()
+            })
+    }
+
+    fn studio_or_preview_route(method: &Method, parts: &[&str], uri: &Uri) -> bool {
+        let get = *method == Method::GET;
+        let plain = uri.query().is_none();
+        let allowed = match parts {
+            ["", "api", "muse", "gallery", id, "preview"] => {
+                get && decoded_id(id)
+                    .is_some_and(|id| id.len() <= 256 && preview::valid_query(uri, Some(&id)))
+            }
+            ["", "api", "muse", "preview", "batch", key] => {
+                get && crate::generation::receipts::valid_request_key(key)
+                    && preview::valid_query(uri, None)
+            }
+            ["", "api", "muse", "memories", "search"] => get && studio::valid_memory_query(uri),
+            ["", "api", "muse", "studio", "storyboard"] => *method == Method::POST && plain,
+            ["", "api", "muse", "studio", "projects"] => get && plain,
+            ["", "api", "muse", "studio", "projects", id] => {
+                get && plain && decoded_id(id).is_some_and(|id| studio::valid_project_id(&id))
+            }
+            ["", "api", "muse", "studio", "cards"] => get && studio::valid_card_query(uri),
+            ["", "api", "muse", "studio", "cards", id] => {
+                get && plain && huiyu_catalog::card::is_id(id)
+            }
+            _ => false,
+        };
+        allowed && uri.query().is_none_or(well_formed_query)
+    }
+
+    pub(in super::super) fn ops_direct_route(method: &Method, uri: &Uri) -> bool {
+        let parts: Vec<_> = uri.path().split('/').collect();
         match parts.as_slice() {
-            ["", "api", "muse", "health"] => *method == Method::GET && !has_query,
+            ["", "api", "muse", "health"] => *method == Method::GET && uri.query().is_none(),
             ["", "api", "muse", "gallery"] => *method == Method::GET,
             ["", "api", "muse", "gallery", id] => *method == Method::GET && valid_gallery_id(id),
             ["", "api", "muse", "gallery", id, "file"] => {
                 (*method == Method::GET || *method == Method::HEAD) && valid_gallery_id(id)
             }
-            _ => false,
+            _ => studio_or_preview_route(method, &parts, uri),
         }
     }
 
@@ -411,6 +452,7 @@ mod routes {
             route,
             super::super::upload_index::PATH
                 | super::super::muse::PREVIEW_PATH
+                | "/api/muse/studio/storyboard"
                 | "/api/muse/video/prompt/preview"
                 | "/api/muse/video/inputs"
         ) && !is_video_concat_route(route)
@@ -540,7 +582,7 @@ mod routes {
                     && valid_image_result_id(id)
                     && valid_part_query(query, true, false)
             }
-            _ => false,
+            _ => path.parse::<Uri>().is_ok_and(|uri| studio_or_preview_route(method, &parts, &uri)),
         }
     }
 }

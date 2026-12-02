@@ -1,8 +1,8 @@
 {
   "name": "cli-anything-huiyu",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "private": true,
-  "description": "Shared agent CLI and stdio MCP server for HUIYU Desktop drawing, vision interrogate, upscale, short video, voice, channels and gallery over local, Tailscale and Muse connections",
+  "description": "Zero-dependency CLI and stdio MCP server for HUIYU Desktop drawing, visual previews, media, channels, semantic search and studio storyboards",
   "license": "MIT",
   "engines": { "node": ">=22.18" },
   "bin": { "cli-anything-huiyu": "cli.mjs" },

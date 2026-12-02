@@ -1,8 +1,10 @@
 import mcpTools from './mcp-tools.json' with { type: 'json' }
+import { chatReceipt } from './diagnostics.mjs'
 import { CLI_VERSION } from './muse.mjs'
 
 const TOOL_ACTIONS = new Map(mcpTools.map(t => [t.name, new Set(t.inputSchema.properties.action.enum)]))
 const SCOPED_ACTIONS = new Set(['status', 'key', 'catalog', 'detail', 'models', 'draw', 'draw_preview', 'batch', 'upscale', 'job', 'errors', 'cancel'])
+const UNPAGED_ACTIONS = new Set(['preview', 'memory_search', 'studio_projects', 'studio_project', 'card_list', 'card_show', 'storyboard'])
 
 export function normalizeToolCall(toolName, args) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) throw new Error('工具参数须为 JSON 对象。')
@@ -16,6 +18,17 @@ export function normalizeToolCall(toolName, args) {
   if (item !== undefined) out.item = item
   if (Object.keys(rest).length) out.params = rest
   return out
+}
+
+export function toolTextReceipt(receipt, action) {
+  if (Array.isArray(receipt?.__mcpImages)) {
+    const { __mcpImages, ...metadata } = receipt
+    receipt = metadata
+  }
+  // Keep the full primary receipt with an explicitly requested preview, including its availability.
+  if (UNPAGED_ACTIONS.has(action) || (['job', 'gallery_show', 'save'].includes(action) && typeof receipt?.preview?.available === 'boolean')) return receipt
+  const summary = chatReceipt(receipt)
+  return summary?.truncated && typeof receipt.preview?.available === 'boolean' ? { ...summary, preview: receipt.preview } : summary
 }
 
 function visibleMcpTools() {
@@ -64,13 +77,16 @@ export async function runMcpServer(dispatch, formatFailure) {
         const toolArgs = params?.arguments ?? {}
         try {
           const payload = normalizeToolCall(name, toolArgs)
-          const receipt = await dispatch(payload)
+          const receipt = await dispatch(payload, { mcp: true })
+          const cleanReceipt = toolTextReceipt(receipt, payload.action)
+          const content = [{ type: 'text', text: JSON.stringify(cleanReceipt) }]
+          if (Array.isArray(receipt?.__mcpImages)) {
+            for (const { data, mimeType } of receipt.__mcpImages) content.push({ type: 'image', data, mimeType })
+          }
           return hasId && send({
             jsonrpc: '2.0', id,
             result: {
-              content: [{ type: 'text', text: JSON.stringify(receipt) }],
-              structuredContent: receipt,
-              isError: receipt?.ok === false,
+              content, structuredContent: cleanReceipt, isError: receipt?.ok === false,
             },
           })
         } catch (err) {

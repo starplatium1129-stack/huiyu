@@ -1,12 +1,12 @@
 use super::*;
+use huiyu_core::search_semantics::TermGroup;
 
 pub(super) fn ready(connection: &Connection) -> Result<bool> {
-    Ok(connection.query_row(
+    Ok(connection.prepare_cached(
         "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='catalog_search')
          AND (SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name IN ('catalog_search_insert','catalog_search_delete','catalog_search_update'))=3
          AND (SELECT count(*) FROM sqlite_schema WHERE type='index' AND name IN ('catalog_history_kind','catalog_character_order','catalog_updated'))=3",
-        [], |row| row.get(0),
-    )?)
+    )?.query_row([], |row| row.get(0))?)
 }
 
 /// Additive derived indexes. Triggers also cover writes by older runtime binaries.
@@ -56,4 +56,24 @@ pub(super) fn literal_candidates(search: &str) -> Option<String> {
         })
         .collect();
     Some(grams.into_iter().collect::<Vec<_>>().join(" AND "))
+}
+
+/// Any mandatory group can narrow the scan, but *every* alternative in that
+/// group must have a trigram. Prefer the group with the fewest alternatives.
+pub(super) fn semantic_candidates(groups: &[TermGroup]) -> Option<String> {
+    let group = groups
+        .iter()
+        .filter(|g| {
+            !g.variants.is_empty()
+                && g.variants
+                    .iter()
+                    .all(|v| !v.contains('\0') && v.chars().nth(2).is_some())
+        })
+        .min_by_key(|g| g.variants.len())?;
+    let alternatives = group
+        .variants
+        .iter()
+        .map(|variant| literal_candidates(variant).map(|grams| format!("({grams})")))
+        .collect::<Option<Vec<_>>>()?;
+    Some(alternatives.join(" OR "))
 }

@@ -1,17 +1,21 @@
-//! Strictly read-only remote health summary and desktop gallery query/download endpoints.
-//! Never exposes arbitrary file paths, secrets, tokens, environment variables, or mutations.
+//! Authenticated, read-only Muse operations over local media, catalog and workspace data.
 mod gallery;
+pub(super) mod preview;
+pub(super) mod studio;
 
 use crate::{AppState, error::Result, generation::RateLimit};
 use axum::{
     Extension, Json, Router,
+    extract::DefaultBodyLimit,
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
-    routing::get,
+    routing::{get, post},
 };
 use serde_json::{Value, json};
 use std::sync::Arc;
+use tokio::sync::Semaphore;
 
+pub(crate) use sanitize::public_text;
 pub(crate) use crate::http_media::result::{MAX_PART_COUNT, PART_BYTES};
 pub(crate) const MAX_GALLERY_PAGE_SIZE: usize = 50;
 const READ_PRINCIPAL: &str = "muse:readonly";
@@ -19,19 +23,57 @@ const READ_PRINCIPAL: &str = "muse:readonly";
 struct OpsLimits {
     health: RateLimit,
     gallery: RateLimit,
+    preview: RateLimit,
+    preview_workers: Arc<Semaphore>,
+    studio: RateLimit,
 }
 
 pub(crate) fn router() -> Router<AppState> {
     let limits = Arc::new(OpsLimits {
         health: RateLimit::with("远程健康检查", 30, 500),
         gallery: RateLimit::with("作品册只读查询", 60, 200),
+        preview: RateLimit::with("视觉预览", 12, 500),
+        preview_workers: Arc::new(Semaphore::new(2)),
+        studio: RateLimit::with("工作室查询", 30, 400),
     });
     Router::new()
         .route("/api/muse/health", get(health::health))
         .route("/api/muse/gallery", get(gallery::gallery_list))
         .route("/api/muse/gallery/{id}", get(gallery::gallery_item))
         .route("/api/muse/gallery/{id}/file", get(gallery::gallery_file))
+        .route("/api/muse/gallery/{id}/preview", get(preview::gallery))
+        .route("/api/muse/preview/batch/{key}", get(preview::batch))
+        .route("/api/muse/memories/search", get(studio::memories))
+        .route(
+            "/api/muse/studio/storyboard",
+            post(studio::storyboard).layer(DefaultBodyLimit::max(8 * 1024)),
+        )
+        .route("/api/muse/studio/projects", get(studio::projects))
+        .route("/api/muse/studio/projects/{id}", get(studio::project))
+        .route("/api/muse/studio/cards", get(studio::cards))
+        .route("/api/muse/studio/cards/{id}", get(studio::card))
         .layer(Extension(limits))
+}
+
+async fn limited_read(
+    state: &AppState,
+    limit: &RateLimit,
+    read: impl Future<Output = Result<Value>>,
+) -> Response {
+    if let Some(response) = limit.check(false) {
+        return response;
+    }
+    json_response(
+        async {
+            state.host.check_running()?;
+            tokio::select! {
+                biased;
+                _ = state.shutdown.cancelled() => Err(crate::images::closed()),
+                result = read => result,
+            }
+        }
+        .await,
+    )
 }
 
 fn json_response(result: Result<Value>) -> Response {
@@ -270,6 +312,11 @@ mod health {
                         "qq": true,
                         "desktopChat": desktop_chat_enabled,
                         "gallery": workspace_available,
+                        "visualPreview": true,
+                        "semanticSearch": true,
+                        "studio": workspace_available,
+                        "memories": workspace_available,
+                        "cards": true,
                         "partDownload": true,
                         "rangeDownload": true,
                         "partBytes": PART_BYTES
@@ -284,6 +331,25 @@ mod health {
 mod sanitize {
     use super::PART_BYTES;
     use serde_json::{Map, Value, json};
+
+    // Free-text fields can also contain pasted credentials, inline media or file paths.
+    // Withhold the whole field so quoted paths and credentials containing spaces stay private.
+    pub(crate) fn public_text(text: &str) -> &str {
+        static PRIVATE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+            regex::Regex::new(r#"(?ix)
+                \b[a-z]:[\\/]|\\\\|file:/|(?:^|[\s("'=:：])(?:/(?:[^/\s])|(?:~|\.{1,2}|\$home|%[\w]+%)[\\/])
+                |(?:[\w.-]+[\\/])+[\w.-]+\.(?:png|jpe?g|webp|gif|mp4|wav|sqlite|json|safetensors)\b
+                |data:[^,\s]*;base64,|[a-z0-9+/]{256,}={0,2}
+                |\b(?:bearer|basic)\s+[\w+/=.~-]+|\b(?:sk-|github_pat_|gh[pousr]_|glpat-|hf_|xox[baprs]-)[a-z0-9_-]{8,}
+                |(?:api[-_]?key|(?:access[-_]?|refresh[-_]?|session[-_]?)?token|password|secret|authorization|密钥|密码|令牌)["']?\s*[:=：]
+            "#).unwrap()
+        });
+        if PRIVATE.is_match(text) {
+            "[已隐藏]"
+        } else {
+            text
+        }
+    }
 
     pub(super) fn safe_alias(body: &Value) -> Option<&str> {
         for key in ["image_id", "mediaAlias", "video_id", "videoAlias", "imageId"] {
