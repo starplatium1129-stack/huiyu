@@ -191,16 +191,17 @@ let archiveBrowse: { search: string; shelf?: CharacterBookshelfState } = { searc
 </script>
 
 <script setup lang="ts">
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { popularPortraitFullSrc } from '@/utils/popularPortraitSource'
 import neneShelfPortrait from '@/assets/illustrations/nene-portrait-384.webp'
 import natsumeShelfPortrait from '@/assets/illustrations/natsume-portrait-384.webp'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { characterParticleTheme } from '@/utils/characterParticleTheme'
-import { clearCharacterAtmosphere } from '@/utils/characterTheme'
+import { characterParticleTheme, clearCharacterAtmosphere } from '@/utils/characterTheme'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
-import { useCharacterRecommendations } from '@/composables/useCharacterRecommendations'
+import {
+  useCharacterRecommendations, useCharacterArchiveNavigation, usePortraitFallback,
+} from '@/composables/useCharacterRecommendations'
 import { CHARACTERS } from '@/config/characters'
 
 import CharacterParticleStage from '@/components/library/CharacterParticleStage.vue'
@@ -212,7 +213,6 @@ import { ref, computed, nextTick, onActivated, onBeforeUnmount, onMounted, toRaw
 import { useSceneStore } from '@/stores/sceneStore'
 import CharacterBookshelf from '@/components/library/CharacterBookshelf.vue'
 import CharacterContextNav from '@/components/library/CharacterContextNav.vue'
-import { useCharacterArchiveNavigation, usePortraitFallback } from '@/composables/useCharacterRecommendations'
 import BrowsingCharacterDirectory from '@/components/library/BrowsingCharacterDirectory.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'

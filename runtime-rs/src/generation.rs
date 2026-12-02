@@ -17,8 +17,6 @@ mod transport;
 mod types;
 mod validation;
 mod video_output;
-mod webui;
-mod webui_results;
 mod workflow;
 
 use crate::{
@@ -29,21 +27,22 @@ use crate::{
 pub(crate) use http::{RateLimit, limit_request, owner as request_owner};
 use plan::Execution;
 pub(crate) use plan::{ComfyPlan, MediaKind};
-pub(crate) use recovery::RecoveryTask;
+pub(crate) use recovery::{RecoveryTask, webui_retired};
 pub(crate) use resources::{super_res, super_res_name};
 use serde_json::{Value, json};
 pub(crate) use snapshots::write as write_job_record;
 use std::{
-    collections::{HashMap, VecDeque},
+    collections::HashMap,
     sync::{
         Arc,
-        atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering},
+        atomic::{AtomicBool, AtomicI64, Ordering},
     },
     time::{Duration, Instant},
 };
 use tokio::sync::{Mutex, Notify, OnceCell, OwnedSemaphorePermit, Semaphore};
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
-pub use types::{Config, Input};
+pub use types::Config;
+use types::Input;
 pub(crate) use validation::truthy;
 
 /// Prepared owns admission capacity and the validated execution input. Its public
@@ -93,9 +92,6 @@ struct Inner {
     admission: Arc<Semaphore>,
     state: Mutex<State>,
     tasks: TaskTracker,
-    probe_lock: Mutex<()>,
-    probe_cache: Mutex<Option<(Instant, types::WebUiStatus)>>,
-    probe_generation: AtomicU64,
     initialized: OnceCell<Initialized>,
 }
 #[derive(Clone, Copy)]
@@ -135,8 +131,6 @@ struct Initialized {
 struct State {
     jobs: HashMap<String, Arc<Job>>,
     lost: HashMap<String, Lost>,
-    queue: VecDeque<Arc<Job>>,
-    runner: bool,
 }
 struct Job {
     id: String,
@@ -226,7 +220,6 @@ impl Service {
         scope: Scope,
         native_engine: Option<Arc<native::Engine>>,
     ) -> Result<Self> {
-        crate::upstream::local_url(&config.sd_host)?;
         crate::upstream::local_url(&config.comfy_host)?;
         let cancel = shutdown.child_token();
         let mut native_settings = native::load(&config)?;
@@ -260,9 +253,6 @@ impl Service {
             admission: Arc::new(Semaphore::new(scope.capacity())),
             state: Mutex::new(State::default()),
             tasks: TaskTracker::new(),
-            probe_lock: Mutex::new(()),
-            probe_cache: Mutex::new(None),
-            probe_generation: AtomicU64::new(0),
             initialized: OnceCell::new(),
         });
         Ok(Self {
@@ -381,8 +371,6 @@ impl Service {
         let job = jobs::find(&self.inner, id, owner, false).await?;
         if job.provider == "native" {
             native::cancel(self.inner.clone(), job.clone()).await?;
-        } else if job.provider == "webui" {
-            webui::cancel(self.inner.clone(), job.clone()).await?;
         } else {
             comfy::cancel(self.inner.clone(), job.clone()).await?;
         }

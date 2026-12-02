@@ -1,14 +1,14 @@
-import { randomVariationContext, randomVariationSource } from '@/utils/randomVariationContext'
+import {
+  randomVariationContext, randomVariationSource, type RandomSceneContext,
+} from '@/utils/randomVariationContext'
 import { ref, watch } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import { type RandomInspirationOptions } from '@/utils/randomPromptAssembler'
+import { type RandomInspirationOptions, randomCandidates, type RandomRecipe } from '@/utils/randomPromptAssembler'
 import { defaultOutfit, findCharacter, findOutfit } from '@/utils/popularContent.ts'
-import { randomCandidates, type RandomRecipe } from '@/utils/randomPromptAssembler'
 import { sceneSupportsCharacter } from '@/utils/promptPolicy'
 import { sceneShot, sceneLighting, sceneComposition, sceneColorMood } from '@/utils/sceneInference'
-import { inferBlueprintDecisions } from '@/utils/popularBlueprintDecisions'
-import type { RandomSceneContext } from '@/utils/randomSceneVariation'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
+import { downloadBlob } from '@/utils/artworkDownload'
 import { supplementalReferenceCaption } from '@/utils/promptBuilderPersistence'
 
 /**

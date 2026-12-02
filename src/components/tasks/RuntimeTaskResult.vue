@@ -28,7 +28,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import { abortableTask } from '@/utils/abortableTask'
 import { archiveTaskResult } from '@/composables/tasks/taskArtwork'
 import { taskArtworkId } from '@/application/artwork/taskResultIdentity'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { artworkRepository } from '@/storage/artworkRepository'
 const props = defineProps<{ task: TaskRecord }>()
 const local = isLocalStudioHost()

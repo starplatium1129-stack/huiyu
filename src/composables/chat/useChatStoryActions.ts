@@ -1,11 +1,10 @@
 import { computed, nextTick, onScopeDispose, ref, type Ref } from 'vue'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
-import { canRegenerateChatMessage } from '@/utils/chatMessageStorage'
-import { withChatTurn } from './chatWindowHelpers'
-import { chatResetRevision } from '@/utils/chatReset'
+import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
+import { withChatTurn, useChatRegenerationEligibility } from './chatWindowHelpers'
+import { chatResetRevision } from '@/storage/chatMaintenance'
 import { CHAT_TURN_KEY } from '@/utils/storageKeys'
-import type { ChatStoryAction } from '@/types/companionDrawing'
-import { useChatRegenerationEligibility } from './chatWindowHelpers'
+import type { ChatStoryAction } from '@/types/companion'
 import type { useChatStorage } from './useChatStorage'
 
 export interface StoryActionOptions {

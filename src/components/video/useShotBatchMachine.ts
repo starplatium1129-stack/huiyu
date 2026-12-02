@@ -1,7 +1,7 @@
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, type ComputedRef, type Ref } from 'vue'
 import { cancelVideoBatch, concatVideoBatch, fetchVideoBatch, type CreateVideoBatchInput, type VideoBatch, type VideoQuality } from '@/api/videoApi'
-import { prepareRuntimeVideoRetry } from '@/api/runtimeVideo'
+import { prepareRuntimeVideoRetry } from '@/api/videoRequests'
 import { hasRuntimeTasks, isRuntimeTaskId } from '@/api/runtimeTasks'
 import { useVideoRequest, videoRequestSettled } from '@/composables/video/useVideoRequest'
 import { VIDEO_BATCH_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'

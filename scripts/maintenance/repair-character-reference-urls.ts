@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-import type { ReferenceStandards, ReferenceView, ReferenceViewOutfit, ViewReference } from '../lib/reference-standards.ts';
+import type { ReferenceStandards, ReferenceView, ReferenceViewOutfit, ViewReference } from '../lib/reference-store.ts';
 
 
 /**

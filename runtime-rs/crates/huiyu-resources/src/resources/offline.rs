@@ -30,7 +30,6 @@ impl Options {
             runtime_root: self.runtime.clone(),
             ai_workspace_root: self.runtime.join("unused-ai"),
             sd_host: "http://127.0.0.1:1".into(),
-            sd_auth: None,
             comfy_host: "http://127.0.0.1:1".into(),
             bind: "127.0.0.1:0".parse().unwrap(),
             token: String::new(),

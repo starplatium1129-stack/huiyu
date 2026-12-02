@@ -10,7 +10,7 @@ import {
   type VideoAiScriptShot,
   type VideoAiStatusResponse,
 } from '@/api/videoAiApi'
-import { isVideoShotSize, isVideoCamera, isVideoMotion } from '@/api/videoApiResponse'
+import { isVideoShotSize, isVideoCamera, isVideoMotion } from '@/api/videoRequests'
 import type { ShotDraft } from './shotListTypes'
 import type { ReferenceCard } from './useReferenceCards'
 

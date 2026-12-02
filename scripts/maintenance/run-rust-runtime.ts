@@ -3,10 +3,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import * as identity from '../lib/delivery-identity.ts';
+import * as identity from '../lib/delivery-core.ts';
 import * as nativeInputs from './desktop-rust-inputs.ts';
 import * as development from '../lib/rust-development.ts';
-import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt } from '../lib/desktop-build-profile.ts';
+import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt } from '../lib/desktop-build-environment.ts';
 
 
 const root = path.resolve(import.meta.dirname, '../..');

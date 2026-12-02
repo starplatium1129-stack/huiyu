@@ -2,13 +2,14 @@ import { computed, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, 
 import { catalogApi, type CatalogChange, type CatalogRecord } from '@/api/catalogApi'
 import { useSceneStore } from '@/stores/sceneStore'
 import { ANIMA_LORA_BY_CHARACTER } from '@/composables/generation/animaSessionContract'
-import { parsePopularCharacter, parseSceneBlueprint, defaultOutfit } from '@/utils/popularContent'
+import {
+  parsePopularCharacter, parseSceneBlueprint, defaultOutfit, parseGeneratedRecipe,
+} from '@/utils/popularContent'
 import { parsePromptLoras, parsePromptScenes } from '@/utils/promptCatalog'
 import { parsePresetCatalog, fillMissingModelProfiles } from '@/utils/modelProfileDefaults'
 import { resolveModelProfile, tokenize, type ModelProfile } from '@/utils/promptPolicy'
 import { compilePromptRecipe } from '@/utils/promptRecipe'
-import { sceneDirectorSources } from '@/utils/promptDirector'
-import { parseGeneratedRecipe } from '@/utils/generatedSceneDraft'
+import { sceneDirectorSources } from '@/utils/promptPrimitives'
 import { artistStyleProse, artistTagsForEngine } from '@/config/artistStyles'
 import { COLOR_MOODS, EMOTION } from '@/config/promptConstants'
 import type { PopularCharacter } from '@/types/character'

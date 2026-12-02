@@ -1,7 +1,7 @@
-import { WIDE_TOKENS, CLOSE_TOKENS, MID_TOKENS } from './sceneFraming.ts'
+import { WIDE_TOKENS, CLOSE_TOKENS, MID_TOKENS } from './sceneInference.ts'
 import { normalizeKey, tokenize, splitBreaks } from './promptPrimitives.ts'
 import { resolveDrawCapabilities } from './drawCapabilities.ts'
-import type { PromptPart, PromptEngine, ModelProfile } from './promptPolicyTypes.ts'
+import type { PromptPart, PromptEngine, ModelProfile } from '../types/prompt.ts'
 export const BANNED_TAGS = [
   'neon', 'glowing', 'oversaturated', 'vivid colors', 'vivid', 'rainbow',
   'high contrast', 'harsh lighting', 'extremely detailed', 'ultra detailed',

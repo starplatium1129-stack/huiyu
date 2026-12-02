@@ -1,9 +1,14 @@
 import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
-import type { GatewayRecord, GenerationOptions } from './generation-types.ts';
-
 import zlib from 'node:zlib';
 import { setTimeout as delay } from 'node:timers/promises';
 import { object } from './content-history-reader.ts';
+
+export type GenerationOptions = { signal?: AbortSignal; pollMs?: number; timeoutMs?: number };
+export type GatewayRecord = {
+  gateway: string; payload: Record<string, unknown>; status: string; jobId?: string | null; seed?: unknown;
+  serverMetadata?: unknown; serverCode?: unknown; serverError?: unknown;
+  resultUrl?: string; provider?: string; actualSeed?: unknown;
+};
 
 function gatewayUrl(explicit?: string | null, env: NodeJS.ProcessEnv = process.env) {
   const value = explicit ?? env.GATEWAY_URL ?? env.BASE ?? env.AICS_COMMS_BASE ?? 'http://127.0.0.1:3000';

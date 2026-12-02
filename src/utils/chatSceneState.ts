@@ -1,3 +1,4 @@
+import { isRecord } from './dataRecords.ts'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { CHAT_SCENE_STATE_KEY } from './storageKeys.ts'
 
@@ -16,9 +17,6 @@ export interface ExtractedStatusUpdate {
   location?: string
   outfit?: string
 }
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v)
 
 const clean = (value: unknown, maxLength: number): string =>
   typeof value === 'string'

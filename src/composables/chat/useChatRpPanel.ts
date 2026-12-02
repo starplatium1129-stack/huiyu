@@ -1,6 +1,6 @@
 import { computed, reactive, ref } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import {
   CONTEXT_BUDGET_TIERS,
   exportChatRpPresetJson,

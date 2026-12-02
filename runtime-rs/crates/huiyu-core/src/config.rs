@@ -18,7 +18,6 @@ pub struct Config {
     pub runtime_root: PathBuf,
     pub ai_workspace_root: PathBuf,
     pub sd_host: String,
-    pub sd_auth: Option<String>,
     pub comfy_host: String,
     pub bind: SocketAddr,
     pub token: String,
@@ -253,9 +252,6 @@ impl Config {
             runtime_root,
             ai_workspace_root,
             sd_host,
-            sd_auth: env::var("SD_API_AUTH")
-                .ok()
-                .filter(|value| !value.is_empty()),
             comfy_host,
             bind,
             gateway_origin: format!("http://{bind}"),

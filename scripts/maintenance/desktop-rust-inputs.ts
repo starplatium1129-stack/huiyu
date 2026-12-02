@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import * as identity from '../lib/delivery-identity.ts';
+import * as identity from '../lib/delivery-core.ts';
 import * as safe from '../lib/delivery-paths.ts';
-import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt, type DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
+import { desktopBuildProfile, desktopRuntimeExecutable, desktopRuntimeReceipt, type DesktopBuildProfile } from '../lib/desktop-build-environment.ts';
 import { loadNativeLicenseMaterials, readNativeMaterialFromWorktree, verifyNativeLicenseMaterial } from '../lib/native-license-materials.ts';
 
 const SOURCES = [{ kind: 'tree', path: 'runtime-rs/src' }, { kind: 'tree', path: 'runtime-rs/crates' },

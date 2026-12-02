@@ -1,12 +1,5 @@
-/* ============================================================
-   绘遇 · Director workspace (modular entry)
-   原 1633 行单文件已按职责拆为 director/* 四片，入口仅做串联，
-   便于局部审阅与按需覆写；打包体积与原文件一致。
-   ============================================================ */
+/* Director workspace styles, in cascade order. */
 @import './director/tokens.css';
 @import './director/layout.css';
-@import './director/stage.css';
-@import './director/panels.css';
-
 @import './director/workspace.css';
 @import './director/atelier.css';

@@ -1,7 +1,7 @@
 import { computed, shallowRef, ref, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
-import { DirectRequestRejected } from '@/api/directGenerationRequests'
-import { TaskSubmissionRejected } from '@/api/acceptedTaskOutcome'
+import { DirectRequestRejected } from '@/api/directImageApi'
+import { TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { hasRuntimeTasks } from '@/api/runtimeTasks'
 import type {
   H3Decoder, H3StepChoice, H3Steps, VideoAttention, VideoBatch, VideoDefaults,

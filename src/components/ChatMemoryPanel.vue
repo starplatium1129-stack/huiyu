@@ -286,7 +286,13 @@ async function requestDelete(id: string) {
 }
 </script>
 
-<style scoped src="@/assets/css/components/ChatMemoryPanel-0.css"></style>
+<style scoped>
+.memory-empty { padding:var(--s-4); border:1px dashed var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); text-align:center; }
+.memory-list { min-width:0; display:grid; gap:var(--s-3); }
+.memory-item { min-width:0; display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
+.memory-item > div { display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:var(--s-2); }
+.memory-item > div span { margin-right:auto; color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-mono); }
+</style>
 <style scoped>
 .story-summary-card { display:grid; gap:var(--s-2); margin-bottom:var(--s-4); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
 .story-summary-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--s-2); }

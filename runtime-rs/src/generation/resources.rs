@@ -1,24 +1,5 @@
 use super::*;
-use regex::Regex;
-use std::sync::LazyLock;
-static SUFFIX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\s*(?:\[[^\]]*\]|\([^)]*\))\s*$").unwrap());
-static EXT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\.(?:safetensors|ckpt|pt)$").unwrap());
-static SPACES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[\s-]+").unwrap());
-static UNDERSCORES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"_+").unwrap());
-static WAI_CHECKPOINT: LazyLock<String> =
-    LazyLock::new(|| normalize_checkpoint(constants::CHECKPOINT));
-pub fn normalize_checkpoint(value: &str) -> String {
-    let basename = value.trim().rsplit(['\\', '/']).next().unwrap_or("");
-    let stripped = SUFFIX.replace(basename, "");
-    let stripped = EXT.replace(stripped.trim(), "");
-    let normalized = SPACES.replace_all(stripped.trim(), "_");
-    UNDERSCORES.replace_all(&normalized, "_").to_lowercase()
-}
-pub fn is_wai_checkpoint(value: &str) -> bool {
-    normalize_checkpoint(value) == WAI_CHECKPOINT.as_str()
-}
+
 async fn available(config: &Config, kind: &str, file: &str) -> bool {
     tokio::fs::metadata(
         config

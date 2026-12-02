@@ -5,9 +5,8 @@ const require = createRequire(import.meta.url);
 import path from 'node:path';
 import { hash, runCli } from '../lib/generation-candidates.ts';
 import { resolveContentRoot } from '../lib/content-contract-root.ts';
-import * as R from '../lib/reference-candidate-review.ts';
-import { publishReferenceCandidates } from '../lib/reference-candidate-publish.ts';
-import type { GenerationOptions } from '../lib/generation-types.ts';
+import { collectReview, inspectCandidates, publishReferenceCandidates, readCandidateBytes, saveReview, within } from '../lib/reference-candidates.ts';
+import type { GenerationOptions } from '../lib/generation-gateway.ts';
 
 function parse(args: string[], env: NodeJS.ProcessEnv) {
   if (args.includes('--help') || args.includes('-h') || args.includes('--plan')) return { help: true as const };
@@ -52,17 +51,17 @@ function parse(args: string[], env: NodeJS.ProcessEnv) {
   return { ...common, action: 'inspect' as const, from: required('from') };
 }
 
-function inspectedSummary(inspection: ReturnType<typeof R.inspectCandidates>) {
+function inspectedSummary(inspection: ReturnType<typeof inspectCandidates>) {
   return { kind: inspection.kind, runId: inspection.runId, manifestSha256: inspection.manifestSha256,
     items: inspection.items, review: 'pending', explanation: 'Integrity checks do not assess image quality or constitute human approval.' };
 }
 
-function reviewCandidates(options: { decisions: string; out?: string }, inspection: ReturnType<typeof R.inspectCandidates>) {
+function reviewCandidates(options: { decisions: string; out?: string }, inspection: ReturnType<typeof inspectCandidates>) {
   const decisionsFile = path.resolve(options.decisions);
-  if (!R.within(inspection.directory, decisionsFile)) throw new Error('Keep the explicit decisions file in the candidate directory');
-  const input = R.bytes(decisionsFile);
-  const review = R.collectReview(inspection, JSON.parse(input.toString('utf8')), { file: path.basename(decisionsFile), sha256: hash(input) });
-  const out = R.saveReview(inspection, options.out || path.join(inspection.directory, 'manual-review.json'), review);
+  if (!within(inspection.directory, decisionsFile)) throw new Error('Keep the explicit decisions file in the candidate directory');
+  const input = readCandidateBytes(decisionsFile);
+  const review = collectReview(inspection, JSON.parse(input.toString('utf8')), { file: path.basename(decisionsFile), sha256: hash(input) });
+  const out = saveReview(inspection, options.out || path.join(inspection.directory, 'manual-review.json'), review);
   return { out, review };
 }
 
@@ -88,7 +87,7 @@ async function main(args: string[] = process.argv.slice(2), deps: GenerationOpti
     const generated = await generator.main(generationArgs, deps);
     if (generated.exitCode || options['dry-run']) return generated;
     const from = path.join(path.resolve(options.output), 'reference-generation-manifest.json');
-    const inspection = R.inspectCandidates({ from, root: options.root });
+    const inspection = inspectCandidates({ from, root: options.root });
     if (!options.review && !options.decisions) {
       const result = { ...inspectedSummary(inspection), exitCode: 3, publication: 'pending-human-review' };
       console.log(JSON.stringify(result, null, 2));
@@ -104,7 +103,7 @@ async function main(args: string[] = process.argv.slice(2), deps: GenerationOpti
     console.log(JSON.stringify(result, null, 2));
     return result;
   }
-  const inspection = R.inspectCandidates(options);
+  const inspection = inspectCandidates(options);
   if (options.action === 'inspect') {
     const result = { ...inspectedSummary(inspection), exitCode: inspection.items.every(item => item.integrity === 'pass') ? 0 : 1 };
     console.log(JSON.stringify(result, null, 2));

@@ -5,9 +5,8 @@ import { ApiClientError } from '@/api/client'
 import { useSceneStore } from '@/stores/sceneStore'
 import { confirmAction } from '@/composables/useConfirm'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { blankPopularCharacter, blankRecord, fieldValue } from './catalogFields'
-import { recordTitle } from './catalogFields'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { blankPopularCharacter, blankRecord, fieldValue, recordTitle } from './catalogFields'
+import { downloadBlob } from '@/utils/artworkDownload'
 import { markCatalogPendingPortrait } from '@/utils/popularPortraitSource'
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 const key = (kind: string, id: string) => `${kind}:${id}`

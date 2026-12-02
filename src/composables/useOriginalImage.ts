@@ -3,7 +3,7 @@ import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepo
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { createImageReadSlot } from '@/utils/imageReadSlot'
+import { createImageReadSlot } from '@/utils/imageMedia'
 
 interface OriginalRead {
   read: (signal: AbortSignal, repository: ArtworkRepository) => Promise<Blob | string | null>

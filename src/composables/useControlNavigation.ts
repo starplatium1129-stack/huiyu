@@ -3,7 +3,7 @@ import { useRoute } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { settingsRepository } from '@/storage/settingsRepository'
-import { LOCAL_SETUP_DRAFT_SETTING } from '@/utils/localSetupDraft'
+import { LOCAL_SETUP_DRAFT_SETTING } from '@/storage/inferenceSetupRecovery'
 
 export function useLocalSetupPanelLoading() {
   const hasOperation = () => !!settingsRepository.get(LOCAL_SETUP_DRAFT_SETTING)?.operation

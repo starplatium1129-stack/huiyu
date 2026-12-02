@@ -3,10 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { parseArgs } from 'node:util';
-import { RepairCatalog, changedIds, compile, hash, object, protectedReason, referenceId, type Data, type Kind } from '../lib/scene-repair-content.ts';
-import { RepairModel, validatePatch, type Diagnosis } from '../lib/scene-repair-model.ts';
-import { RepairTags } from '../lib/scene-repair-tags.ts';
-import { RepairSession, type Item } from '../lib/scene-repair-session.ts';
+import {
+  RepairCatalog, changedIds, compile, hash, object, protectedReason, referenceId, type Data,
+  type Kind, RepairTags,
+} from '../lib/scene-repair-content.ts';
+import { RepairModel, validatePatch, type Diagnosis, RepairSession, type Item } from '../lib/scene-repair-session.ts';
 import { errorMessage } from '../lib/runtime-errors.ts';
 import { tagKey } from '../../src/utils/animaPromptOrder.ts';
 import { tokenize } from '../../src/utils/promptPrimitives.ts';
@@ -156,8 +157,8 @@ async function main(signal: AbortSignal) {
   }
   const session = new RepairSession(opts.output, opts.runtime, { version: 2, root, runtime: opts.runtime, kind: opts.kind,
     model: opts.model, reviewer: opts.reviewer || process.env.VISION_MODEL || 'gemini-3.7-flash-high', render: !!opts.render, gateway: opts.gateway,
-    online: !!opts['online-tags'], policy: hash(['content', 'local', 'tags', 'model'].map(name =>
-      fs.readFileSync(path.join(root, `scripts/lib/scene-repair-${name}.ts`), 'utf8'))) });
+    online: !!opts['online-tags'], policy: hash(['scene-repair-content.ts', 'scene-repair-session.ts', 'generation/anima-model-catalog.ts'].map(file =>
+      fs.readFileSync(path.join(root, 'scripts/lib', file), 'utf8'))) });
   try {
     const tagsRecord = await catalog.read<unknown[]>('document', 'tags');
     let cache: unknown;

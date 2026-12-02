@@ -1,7 +1,7 @@
 import { onScopeDispose, ref, type Ref } from 'vue'
 import { workspaceRequest } from '@/api/workspace'
 import type { BackupExportProgress } from '@/utils/backupExport'
-import { buildArtworkFileName } from '@/utils/artworkFileName'
+import { buildArtworkFileName } from '@/utils/artworkDownload'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { imgCount, imgPage } from '@/platform/web/imageStore'
 import { readWebBackupImage } from '../platform/web/profileBackupSource'

@@ -1,9 +1,12 @@
 import { preferenceHistoryRows } from '../../application/artwork/preferenceHistory.ts'
 import { searchArtworkRecords } from '../../application/artwork/searchIndex.ts'
-import type { ArtworkProjectRecord } from '../../application/artwork/artworkRepository.ts'
-import { artworkTimestamp, parseArtworkRecords, type ArtworkRecord } from '../../types/artwork.ts'
-import { blobThumbDataUrl, thumbKey } from '../../utils/imageThumb.ts'
-import { ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY, ARTWORK_TRASH_KV_KEY } from '../../utils/storageKeys.ts'
+import {
+  type ArtworkProjectRecord, artworkTimestamp, parseArtworkRecords,
+} from '../../application/artwork/artworkRepository.ts'
+import type { ArtworkRecord } from '../../types/artwork.ts'
+import {
+  thumbKey, ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY, ARTWORK_TRASH_KV_KEY,
+} from '../../utils/storageKeys.ts'
 import { imgCount, imgGet, imgPut, type ImageRecordInput, type StoredImageRecord } from './imageStore.ts'
 import { kvInit } from './kvStore.ts'
 
@@ -95,6 +98,7 @@ export function createArtworkMedia(kv: ArtworkKvAdapter, images: ArtworkImageAda
 
   async function cacheThumbnail(id: string, blob: Blob): Promise<void> {
     try {
+      const { blobThumbDataUrl } = await import('../../utils/imageThumb.ts')
       const dataUrl = await blobThumbDataUrl(blob)
       if (dataUrl) await setThumbnail(id, dataUrl)
     } catch { /* Thumbnails remain best-effort derived data. */ }

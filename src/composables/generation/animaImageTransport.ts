@@ -1,10 +1,9 @@
 import type { Ref } from 'vue'
 import type { ApiClient } from '@/api/client'
-import { waitForDirectImageJob, fetchResultImage } from '@/api/directImageJobs'
-import { acceptDirectImageRequest } from '@/api/directImageRequests'
+import { waitForDirectImageJob, fetchResultImage, acceptDirectImageRequest } from '@/api/directImageApi'
 import { getRuntimeTaskByKey, submitRuntimeTask, waitForRuntimeTask, fetchRuntimeResult, runtimeResultPath, taskMessage, type TaskSummary } from '@/api/runtimeTasks'
-import type { AnimaGenerationState, AnimaResult, AnimaResultContext } from '@/types/anima'
-import { classifySDError, type SDBackend } from '@/utils/sdError'
+import type { AnimaGenerationState, AnimaResult, AnimaResultContext, SDBackend } from '@/types/anima'
+import { classifySDError } from '@/utils/sdError'
 import { metadataFromJob } from './animaJobMetadata'
 import { animaRequestPayload, type AnimaRequest } from './animaSessionContract'
 

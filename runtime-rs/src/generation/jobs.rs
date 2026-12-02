@@ -1,25 +1,23 @@
 use super::*;
-pub(super) fn wai_metadata(input: &Input, provider: &str) -> Value {
+pub(super) fn wai_metadata(input: &Input) -> Value {
     let loras = input
         .loras
         .iter()
         .map(|l| json!({"id":l.id,"strength":l.strength}))
         .collect::<Vec<_>>();
-    let mut metadata = json!({"engine":"sd","provider":provider,"modelId":input.model_id,"profileId":input.profile,"loras":loras,"loraId":input.loras.first().map(|l|&l.id),"loraStrength":input.loras.first().map(|l|l.strength),"width":input.width,"height":input.height,"steps":input.steps,"cfg":input.cfg,"sampler":input.sampler,"scheduler":input.scheduler,"seed":input.seed,"hiresFix":input.hires_fix,"hiresUpscaler":if input.hires_fix{Some(&input.hires_upscaler)}else{None},"hiresScale":input.hires_fix.then_some(input.hires_scale)});
+    let mut metadata = json!({"engine":"sd","provider":"comfy","modelId":input.model_id,"profileId":input.profile,"loras":loras,"loraId":input.loras.first().map(|l|&l.id),"loraStrength":input.loras.first().map(|l|l.strength),"width":input.width,"height":input.height,"steps":input.steps,"cfg":input.cfg,"sampler":input.sampler,"scheduler":input.scheduler,"seed":input.seed,"hiresFix":input.hires_fix,"hiresUpscaler":if input.hires_fix{Some(&input.hires_upscaler)}else{None},"hiresScale":input.hires_fix.then_some(input.hires_scale)});
     if let Some(requested) = &input.requested_hires_upscaler {
         metadata["requestedHiresUpscaler"] = json!(requested);
     }
     if let Some(model) = &input.super_res_model {
         metadata["superResModel"] = json!(model);
     }
-    if provider == "comfy" {
-        metadata["prompt"] = json!(input.prompt);
-        metadata["negative"] = json!(input.negative);
-        metadata["character"] = input.character.clone();
-        metadata["hiresSteps"] = json!(input.hires_steps);
-        metadata["denoisingStrength"] = json!(input.denoising_strength);
-        metadata["faceDetailer"] = json!(input.face_detailer);
-    }
+    metadata["prompt"] = json!(input.prompt);
+    metadata["negative"] = json!(input.negative);
+    metadata["character"] = input.character.clone();
+    metadata["hiresSteps"] = json!(input.hires_steps);
+    metadata["denoisingStrength"] = json!(input.denoising_strength);
+    metadata["faceDetailer"] = json!(input.face_detailer);
     metadata
 }
 pub(super) fn create(
@@ -34,7 +32,6 @@ pub(super) fn create(
     drop(prepared.input);
     let input = prepared.execution.input();
     let mut metadata = match &mut prepared.execution {
-        Execution::Webui(input) => wai_metadata(input, "webui"),
         Execution::Comfy(plan) => std::mem::take(&mut plan.metadata),
         Execution::Native(plan) => {
             let mut metadata = plan.input.as_ref().clone();
@@ -159,45 +156,40 @@ pub(super) async fn public(job: &Job) -> Result<Value> {
     public["resultSha256"] = json!(state.result_sha256.as_ref().filter(|_| available));
     public["upstreamSettled"] = json!(state.settled && !state.collection_pending);
     public["unknown"] = json!(state.unknown);
-    let tracked = matches!(job.provider, "comfy" | "native");
-    if tracked {
-        public["progress"] = if state.status == "succeeded" {
-            json!(1)
-        } else if state.status == "queued" {
-            json!(0)
-        } else {
-            json!(state.progress)
-        };
-        public["elapsedSeconds"] =
-            json!((state.finished.unwrap_or_else(now) - job.created).max(0) / 1000);
-        let started = job.started_at.load(Ordering::Relaxed);
-        public["finishedAt"] = json!(state.finished);
-        public["generationMs"] = json!(
-            state
-                .finished
-                .filter(|_| started > 0)
-                .map(|end| (end - started).max(0))
-        );
-        public["currentNode"] = json!(state.current_node);
-        public["progressText"] = json!(state.progress_text);
-        if state.status == "running" && let Some(preview) = &state.preview_data_url {
-            public["previewDataUrl"] = json!(preview);
-        }
+    public["progress"] = if state.status == "succeeded" {
+        json!(1)
+    } else if state.status == "queued" {
+        json!(0)
+    } else {
+        json!(state.progress)
+    };
+    public["elapsedSeconds"] =
+        json!((state.finished.unwrap_or_else(now) - job.created).max(0) / 1000);
+    let started = job.started_at.load(Ordering::Relaxed);
+    public["finishedAt"] = json!(state.finished);
+    public["generationMs"] = json!(
+        state
+            .finished
+            .filter(|_| started > 0)
+            .map(|end| (end - started).max(0))
+    );
+    public["currentNode"] = json!(state.current_node);
+    public["progressText"] = json!(state.progress_text);
+    if state.status == "running" && let Some(preview) = &state.preview_data_url {
+        public["previewDataUrl"] = json!(preview);
     }
     drop(state);
     public["metadata"] = Arc::unwrap_or_clone(metadata);
     public["metadata"]["provider"] = json!(job.provider);
-    if tracked {
-        public["modelId"] = job.input["modelId"].clone();
-        if let Some(character) = job.input.get("character") {
-            public["character"] = character.clone();
-        }
-        if let Some(lora) = job.input.get("loraId") {
-            public["loraId"] = lora.clone();
-        }
-        public["createdAt"] = json!(job.created);
-        public["metadata"]["resultUrl"] = json!(result_url);
+    public["modelId"] = job.input["modelId"].clone();
+    if let Some(character) = job.input.get("character") {
+        public["character"] = character.clone();
     }
+    if let Some(lora) = job.input.get("loraId") {
+        public["loraId"] = lora.clone();
+    }
+    public["createdAt"] = json!(job.created);
+    public["metadata"]["resultUrl"] = json!(result_url);
     Ok(public)
 }
 pub(super) async fn observe(inner: &Arc<Inner>, id: &str, owner: &str) -> Result<Observation> {
@@ -361,7 +353,7 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, output: Output) 
         let mut state = job.state.lock().await;
         if state.status != "running" {
             drop(state);
-            if matches!(job.provider, "webui" | "native") {
+            if job.provider == "native" {
                 snapshots::remove(inner, &job.id).await;
             }
             if let Output::File { path, .. } = output {
@@ -394,8 +386,7 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, output: Output) 
     }
     let worker = inner.clone();
     let job = job.clone();
-    // Keep completion above in the queue runner so a late cancel sees a terminal
-    // job. Even the first storage attempt must not block the next WebUI request.
+    // A storage retry must not hold up the next generation.
     inner.tasks.spawn(async move {
         if try_collect(&worker, &job).await {
             return;
@@ -464,7 +455,7 @@ async fn try_collect(inner: &Inner, job: &Job) -> bool {
         {
             native::recovery::forget(path).await;
         }
-        if matches!(job.provider, "webui" | "native") {
+        if job.provider == "native" {
             snapshots::remove(inner, &job.id).await;
         }
     }

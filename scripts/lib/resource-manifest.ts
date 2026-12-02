@@ -1,7 +1,9 @@
 import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
-import type { ManifestEntry, ManifestIssue } from './resource-manifest-types.ts';
-import { SCAN_ROOT, EXCLUDED_PATHS, UsageError, checkManifestPath, isExcluded, isInsideRoot, resolveRealpathBoundary, resolveRoot, type ManifestOptions } from './resource-manifest/paths.ts';
-import { SCHEMA_VERSION, DIFF_SCOPE, comparePath, parseManifestStructure, compareManifests } from './resource-manifest/schema.ts';
+import {
+  type ManifestEntry, type ManifestIssue, SCAN_ROOT, EXCLUDED_PATHS, UsageError, checkManifestPath,
+  isExcluded, isInsideRoot, resolveRealpathBoundary, resolveRoot, type ManifestOptions,
+  SCHEMA_VERSION, DIFF_SCOPE, comparePath, parseManifestStructure, compareManifests,
+} from './resource-manifest/schema.ts';
 
 /**
  * scripts/lib/resource-manifest.js — 本地资源清单生成与校验（只读纯函数，schemaVersion 1）

@@ -6,7 +6,7 @@ import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
-import type { HistoryEntry } from '@/types/promptHistory'
+import type { HistoryEntry } from '@/types/prompt'
 import { measureImageBlob } from '@/utils/imageThumb'
 import { storeToRefs } from 'pinia'
 

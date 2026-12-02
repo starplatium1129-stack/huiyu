@@ -1,3 +1,6 @@
+import type { PopularCharacter, PopularOutfit } from '@/types/character'
+import { wardrobeTokens } from '../utils/wardrobeContent.ts'
+
 // 剧本模式数据：ScenarioView 展示，PromptBuilderView 消费 ?scenario= 深链。
 // 抽出来是为了避免视图之间互相 import；两处共用同一份数据与替换逻辑。
 
@@ -97,4 +100,18 @@ export const SCENARIOS: Scenario[] = [
 
 export function findScenario(id: string): Scenario | null {
   return SCENARIOS.find(scenario => scenario.id === id) ?? null
+}
+
+/** Replace authored placeholders, preserving act-specific props and actions. */
+export function scenarioCastPrompt(template: string, base: ScenarioCharacter, cast?: PopularCharacter, outfit?: PopularOutfit): string {
+  if (!cast || !outfit) return substituteScenarioPrompt(template, base)
+  const lines = template.split('\n')
+  const identity = wardrobeTokens(outfit.identityTokensOverride ?? [])
+  lines[1] = `1girl, solo, ${(identity.length ? identity : cast.identityTokens).join(', ')}`
+  const wardrobe = wardrobeTokens(outfit.tokens).join(', ')
+  if (!wardrobe) return lines.join('\n')
+  lines[2] = /\bschool uniform\b/i.test(lines[2] || '')
+    ? lines[2].replace(/\bschool uniform\b/ig, wardrobe)
+    : `${wardrobe}, ${lines[2] || ''}`
+  return lines.join('\n')
 }

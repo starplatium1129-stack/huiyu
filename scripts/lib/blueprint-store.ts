@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-import { writeTextAtomic } from './atomic-files.ts';
+import { jsonText, readJson, writeTextAtomic } from './atomic-files.ts';
 
 type Blueprint = { characterId?: any; [key: string]: any };
 type BlueprintManifestEntry = { file: string; franchise?: any; count?: number };
@@ -29,22 +29,13 @@ const shardsDir = path.join(dataDir, 'blueprints');
 const manifestPath = path.join(shardsDir, 'manifest.json');
 const aggregatePath = path.join(dataDir, 'scene-blueprints.json');
 
-function readJson(source: string) {
-  return JSON.parse(fs.readFileSync(source, 'utf8'));
-}
-
-function jsonText(value: any) {
-  return JSON.stringify(value, null, 2) + '\n';
-}
-
-
 
 function readManifest() {
-  const manifest = readJson(manifestPath);
+  const manifest = readJson<BlueprintManifest>(manifestPath);
   if (!manifest || !Array.isArray(manifest.files) || !manifest.files.length) {
     throw new Error('data/blueprints/manifest.json must define a non-empty files array');
   }
-  return manifest as BlueprintManifest;
+  return manifest;
 }
 
 function loadBlueprintShards() {
@@ -61,11 +52,11 @@ function loadBlueprintShards() {
   const manifest = readManifest();
   const sources = manifest.files.map((entry) => {
     const source = path.join(shardsDir, entry.file);
-    const data = readJson(source);
+    const data = readJson<{ blueprints?: Blueprint[] }>(source);
     if (!data || !Array.isArray(data.blueprints)) {
       throw new Error(entry.file + ' root must be { blueprints: [...] }');
     }
-    return { entry, source, blueprints: data.blueprints as Blueprint[] };
+    return { entry, source, blueprints: data.blueprints };
   });
   return { manifest, sources, blueprints: sources.flatMap((item) => item.blueprints) };
 }
@@ -88,7 +79,7 @@ function aggregateIsCurrent() {
  *  按系列拆分写入 data/blueprints/<franchise-slug>.json。 */
 function writeBlueprintShards() {
   (require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts')).assertLegacyWrite(root);
-  const aggregate = readJson(aggregatePath);
+  const aggregate = readJson<{ blueprints?: Blueprint[] }>(aggregatePath);
   const blueprints = Array.isArray(aggregate.blueprints) ? aggregate.blueprints : [];
 
   // 建立 characterId -> franchise 映射

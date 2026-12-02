@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { RelationPerson } from '@/types/characterRelations'
+import type { RelationPerson } from '@/types/character'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'

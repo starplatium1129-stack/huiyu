@@ -2,8 +2,7 @@
 import { Handle, Position } from '@vue-flow/core'
 import CharacterPortrait from './CharacterPortrait.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import type { RelationPerson } from '@/types/characterRelations'
-import type { CharacterProfile } from '@/types/character'
+import type { RelationPerson, CharacterProfile } from '@/types/character'
 defineProps<{ data: { person: RelationPerson; profile?: CharacterProfile; image: string; selected: boolean; isHighlighted?: boolean } }>()
 const emit = defineEmits<{ select: [id: string]; hover: [id: string, enter: boolean]; focus: []; move: [id: string, dx: number, dy: number] }>()
 const sides = [Position.Top, Position.Right, Position.Bottom, Position.Left]

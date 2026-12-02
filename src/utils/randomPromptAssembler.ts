@@ -1,19 +1,18 @@
-import { hasVariableCamera } from './randomVariationContext.ts'
+import {
+  hasVariableCamera, canVarySceneOutfit, sceneAllowsAction, randomSceneLightOptions,
+  randomSceneWardrobe, sceneVariationOverlay, type RandomSceneContext,
+} from './randomVariationContext.ts'
 import { isStableIdentityToken } from './interrogateReference.ts'
-import { canVarySceneOutfit, sceneAllowsAction, randomSceneLightOptions, randomSceneWardrobe, sceneVariationOverlay, type RandomSceneContext } from './randomSceneVariation.ts'
-import { cameraTokensFromText } from './promptCamera.ts'
+import { cameraTokensFromText, inferBlueprintLighting } from './promptDirection.ts'
 import { sceneLighting, sceneShot } from './sceneInference.ts'
-import { inferBlueprintLighting } from './promptLighting.ts'
 import type { DraftRandomVariation } from './promptBuilderPersistence.ts'
-import type { DirectorControlSources } from '../types/promptDirector.ts'
+import type { DirectorControlSources } from '../types/prompt.ts'
 import pools from '../config/randomInspirationPools.json' with { type: 'json' }
-import type { ArtistStyleOption } from '../config/artistStyles.ts'
-import { normalizeArtistStyleIds, ARTIST_STYLE_CANDIDATES } from '../config/artistStyles.ts'
+import { type ArtistStyleOption, normalizeArtistStyleIds, ARTIST_STYLE_CANDIDATES } from '../config/artistStyles.ts'
 import { COLOR_MOODS, COMPOSITION, EMOTION, LIGHTING, SHOT } from '../config/promptConstants.ts'
 import { mutualGroupWithCategory, normalizeKey, tokenize } from './promptPolicy.ts'
 import { RANDOM_SETTINGS } from './randomSceneSettings.ts'
-import { isGarmentToken, isOutfitToken } from './popularIdentity.ts'
-import { isWardrobeContextTag, wardrobeTokens } from './wardrobeContent.ts'
+import { isGarmentToken, isOutfitToken, isWardrobeContextTag, wardrobeTokens } from './wardrobeContent.ts'
 
 function randomTokens(value: string): string[] {
   return tokenize(value).map(token => token.trim().replace(/\s+/g, '_')).filter(Boolean)

@@ -1,5 +1,6 @@
 use super::*;
 use std::{
+    collections::VecDeque,
     path::{Path, PathBuf},
     sync::Mutex as SyncMutex,
 };

@@ -232,7 +232,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, reactive, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, reactive, watch } from 'vue'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
 import SceneCard from '@/components/SceneCard.vue'
@@ -240,7 +240,6 @@ import CharacterContextNav from '@/components/library/CharacterContextNav.vue'
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import InspirationDeck from '@/components/scene/InspirationDeck.vue'
 import SceneStoryDialog from '@/components/scene/SceneStoryDialog.vue'
-import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -259,6 +258,8 @@ import { SCENE_FILTER_OPTIONS } from '@/composables/scene/useSceneExplorerFilter
 import { useSceneExplorerWorkspace } from '@/composables/scene/useSceneExplorerWorkspace'
 import { useListTransition } from '@/composables/useListTransition'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+
+const StudioSelect = defineAsyncComponent(() => import('@/components/ui/StudioSelect.vue'))
 
 const {
   companionId, activeFilters, activeThemeLabel, scenes, manualCompanion, moodRails, applyMoodRail,

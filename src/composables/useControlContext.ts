@@ -1,6 +1,6 @@
 import { computed, inject, provide, ref, watch, type InjectionKey } from 'vue'
 import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
-import { downloadBlob } from '../utils/downloadBlob.ts'
+import { downloadBlob } from '../utils/artworkDownload.ts'
 import { localSetupApi } from '@/api/localSetupApi'
 import { controlApi, type ControlService, type ControlServiceAction } from '../api/controlApi.ts'
 import { maintenanceApi } from '../api/maintenanceApi.ts'

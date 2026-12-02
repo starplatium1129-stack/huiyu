@@ -103,16 +103,12 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { CharacterConfig } from '@/config/characters'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { fetchRuntimeResult, isRuntimeResultPath } from '@/api/runtimeTasks'
+import { fetchRuntimeResult } from '@/api/runtimeTasks'
+import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import {
-  CARD_SPRITE_EMOTIONS,
-  getCardSpriteRecord,
-  removeCardSpriteSlot,
-  saveCardSpriteSlot,
-  setCardAppearanceTags,
-  type CardSpriteEmotion,
+  CARD_SPRITE_EMOTIONS, getCardSpriteRecord, removeCardSpriteSlot, saveCardSpriteSlot,
+  setCardAppearanceTags, type CardSpriteEmotion, dispatchChatCardSpritesChanged,
 } from '@/utils/chatCardSprites'
-import { dispatchChatCardSpritesChanged } from '@/utils/chatCardSprites'
 
 const props = defineProps<{
   character: CharacterConfig

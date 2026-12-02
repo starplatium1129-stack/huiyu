@@ -1,9 +1,8 @@
 import { computed, nextTick, onScopeDispose, ref, shallowRef, toRaw, watch, type Ref } from 'vue'
 import { ApiClientError } from '@/api/client'
 import { getRuntimeTaskSummary, readRuntimeTaskPage, retryRuntimeMangaTask } from '@/api/runtimeTasks'
-import { pendingTaskRequests, runtimeTasks } from '@/stores/runtimeTaskState'
+import { pendingTaskRequests, runtimeTasks, summarizeTask } from '@/stores/runtimeTaskState'
 import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
-import { summarizeTask } from '@/utils/runtimeTaskSummary'
 import type { TaskPage, TaskSummary } from '../../../types/tasks'
 
 const PAGE_SIZE = 30

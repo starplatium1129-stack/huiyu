@@ -1,11 +1,10 @@
 import type { Scene } from '../types/scene'
-import type { DraftOutfitOverride } from './promptBuilderPersistence'
+import type { DraftOutfitOverride } from '../types/prompt.ts'
+import { isGarmentToken, isOutfitToken, isWardrobeContextTag, wardrobeTokens } from './wardrobeContent.ts'
 import { OUTFIT_BUNDLES } from '../composables/scene/useDirectorCatalog.ts'
 import { UNIVERSAL_WARDROBE_PRESETS } from '../config/universalWardrobe.ts'
 import { CANONICAL_OUTFITS } from './canonicalOutfits.ts'
-import { isGarmentToken, isOutfitToken } from './popularIdentity.ts'
 import { normalizeKey, splitBreaks, tokenize } from './promptPolicy.ts'
-import { isWardrobeContextTag, wardrobeTokens } from './wardrobeContent.ts'
 
 /** Keep previous hand-picked clothing available when the replacement is removed. */
 export function suppressedOutfitTags(tags: Iterable<string>): string[] {

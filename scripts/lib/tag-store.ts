@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { randomUUID } from 'node:crypto';
+import { jsonText, readJson } from './atomic-files.ts';
 
 export interface TagDictionaryPolicy {
   duplicates?: Record<string, { canonical: string; members: string[]; meaning?: string }>;
@@ -264,13 +265,6 @@ function categorySlug(category: string): string {
   return slug || 'other';
 }
 
-function readJson<T = any>(source: string): T {
-  return JSON.parse(fs.readFileSync(source, 'utf8'));
-}
-
-function jsonText(value: unknown): string {
-  return JSON.stringify(value, null, 2) + '\n';
-}
 
 function readManifest(): TagManifest {
   checkTagPath(root, manifestPath);

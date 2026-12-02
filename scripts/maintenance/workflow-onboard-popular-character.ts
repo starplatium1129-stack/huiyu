@@ -35,7 +35,7 @@ const CHECKPOINT = 'miaomiaoHarem_anima16.safetensors';
 // resolveSceneShowcaseDir 已读 v25，样张落错目录导致「效果样子没有新角色」）。
 // 复用网关同一份解析：含 manifest.json 的版本子目录按名倒序取最新（排除
 // .building-*），SCENE_SHOWCASE_DIR 环境变量显式覆盖契约与网关一致。
-import { resolveSceneShowcaseDir } from '../lib/content/asset-roots.ts';
+import { resolveSceneShowcaseDir } from '../lib/content-contract-root.ts';
 const AI_WORKSPACE = process.env.AI_WORKSPACE_ROOT || path.resolve(ROOT, '..', 'AI');
 const SHOWCASE_DIR = resolveSceneShowcaseDir(ROOT, process.env.SCENE_SHOWCASE_DIR, AI_WORKSPACE);
 const MANIFEST_FILE = path.join(SHOWCASE_DIR, 'manifest.json');

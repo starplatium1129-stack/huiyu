@@ -16,15 +16,16 @@ import { useVoiceInput } from '../useVoiceInput.ts'
 import { useManualSpeechHold } from '../useManualSpeechHold'
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '../../utils/speechInputConfig.ts'
 import { useSpeechInputConfig } from '../useSpeechInputConfig.ts'
-import { createSpeechSession } from '../../utils/speechSession.ts'
+import { createSpeechSession } from '../useSpeechConversation.ts'
 import { createCompanionBehavior, normalizeCompanionConfig } from '../../utils/companionBehavior.ts'
 import { CHAT_RESET_KEY, CHAT_USER_PROFILE_KEY, COMPANION_BEHAVIOR_KEY, COMPANION_CHAT_LIVE_KEY } from '../../utils/storageKeys.ts'
-import { loadChatUserProfile } from '@/utils/chatUserProfile'
+import { loadChatUserProfile } from '@/storage/chatPreferences'
 
-import { relayChatCommand, relayChatTurn } from '../../utils/chatRelayReceipt.ts'
-import type { ChatStoryAction } from '@/types/companionDrawing'
+import {
+  relayChatCommand, relayChatTurn, decodeCompanionChatLiveState, type CompanionChatLiveState,
+} from '../../utils/companionChatRelay.ts'
+import type { ChatStoryAction } from '@/types/companion'
 import { useCompanionChatAttachments } from './useCompanionChatAttachments'
-import { decodeCompanionChatLiveState, type CompanionChatLiveState } from '@/utils/companionChatLiveState'
 import { copyText } from '@/utils/clipboard'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 

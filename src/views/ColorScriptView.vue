@@ -123,7 +123,7 @@ import { COLOR_MOODS } from '@/config/promptConstants'
 import { BANNED_TAGS } from '@/utils/promptDiagnostics'
 import { scrollBehavior } from '@/utils/motionPreference'
 import { focusReadingPanel } from '@/utils/scrollAnchor'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 const loadNotebook = () => import('@/components/library/ColorLightNotebook.vue')
 
 const GOOD_TAGS = ['soft colors','pastel tones','warm atmosphere','gentle palette','muted tones','harmonious colors','warm soft lighting','backlit glow']

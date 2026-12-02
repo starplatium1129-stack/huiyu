@@ -167,8 +167,9 @@ import SetupTransferProgress from '@/components/control/SetupTransferProgress.vu
 import AnimatedSelection from './visual/AnimatedSelection.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { useLocalSetupAutomation } from '../composables/useLocalSetupAutomation'
-import { firstDrawingRoute } from '@/utils/setupDrawingRoute'
-import { formatSetupBytes as formatBytes, modelPreparationState } from '../utils/localSetupPreparation'
+import {
+  firstDrawingRoute, formatSetupBytes as formatBytes, modelPreparationState,
+} from '@/utils/localSetupPreparation'
 const props = defineProps<{ snapshot: LocalSetupResponse; workspaceBlocked: boolean; blocked: boolean; settingsRevision: number; statusConfirmed: boolean; canRestart: boolean; canChooseWorkspace: boolean; restarting: boolean }>()
 const emit = defineEmits<{ refresh: []; configured: []; 'download-result': [result: LocalSetupDownloadResult]; 'model-selected': [modelId: string]; phase: [value: 'selection' | 'preparing' | 'ready']; restart: []; workspace: [] }>()
 const automation = useLocalSetupAutomation(toRef(props, 'snapshot'), computed(() => props.blocked || props.workspaceBlocked), result => emit('download-result', result), () => emit('refresh'), toRef(props, 'statusConfirmed'), () => emit('configured'))

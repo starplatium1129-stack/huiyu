@@ -1,4 +1,4 @@
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { ref, type ComputedRef, type Ref } from 'vue'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import type { AnimaResultContext } from '@/types/anima'

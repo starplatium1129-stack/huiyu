@@ -9,9 +9,10 @@ import { useToast } from '@/composables/useToast'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { artworkTimestamp, type ArtworkSearchSummary } from '@/types/artwork'
+import { artworkTimestamp } from '@/application/artwork/artworkRepository'
+import type { ArtworkSearchSummary } from '@/types/artwork'
 import { artworkContinueTarget } from '@/utils/artworkNavigation'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 function indexArtworkSearch(records: readonly ArtworkSearchSummary[]) {

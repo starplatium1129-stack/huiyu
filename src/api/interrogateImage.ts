@@ -1,7 +1,72 @@
+import {
+  interrogateRecord, isProbability, parseAssistLayout, referenceCharacterCount,
+} from '../application/artwork/interrogateLayout.ts'
+import type { InterrogateMode, InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
 import { runtimeFetch } from '@/platform/runtimeUrl'
-import { readInterrogateReadiness } from './interrogateReadiness'
-import { decodeInterrogateResult, type InterrogateMode, type InterrogateResult, type InterrogateSubjectMode } from './interrogateResult'
+import { readInterrogateReadiness } from './generationApi'
 import { assertWorkspaceMediaAuthority, type MediaSource } from '@/platform/desktop/workspaceMediaSource'
+import type { CastMember, PromptPlan, DraftReferenceInput } from '@/types/prompt'
+
+export type { InterrogateAssistLayout, InterrogateAssistLayoutCanvas, InterrogateAssistLayoutItem } from '../types/generation'
+
+function tags(value: unknown, limit = Infinity): value is string[] {
+  return Array.isArray(value) && value.length <= limit
+    && value.every(tag => typeof tag === 'string' && tag.trim() === tag && tag.length > 0)
+    && new Set(value).size === value.length
+}
+
+/** Keep the model's categories separate; never turn character/style/meta rows into general tags. */
+export function decodeInterrogateResult(value: unknown, mode: InterrogateMode): InterrogateResult {
+  const data = interrogateRecord(value)
+  if (data?.engine === 'heuristic') {
+    throw new Error('反推暂不可用，请稍后重试')
+  }
+  const scores = interrogateRecord(data?.scores)
+  const rating = interrogateRecord(data?.rating)
+  const characterTags = data?.characterTags
+  // Older installed runtimes omit these categories; keep their original result usable.
+  const copyrightTags = data?.copyrightTags === undefined ? [] : data.copyrightTags
+  const styleTags = data?.styleTags === undefined ? [] : data.styleTags
+  const assistLayout = data?.assistLayout === undefined ? undefined : parseAssistLayout(data.assistLayout)
+  if (!data || data.engine !== 'pixai' || data.model !== 'pixai-tagger-v1.0'
+    || data.mode !== mode || !isProbability(data.threshold)
+    || !tags(data.tags, 100) || !tags(characterTags, 100) || !tags(copyrightTags, 100) || !tags(styleTags, 100)
+    || typeof data.caption !== 'string' || !scores || !rating
+    || Object.values(scores).some(score => !isProbability(score))
+    || data.tags.some(tag => !isProbability(scores[tag]) || characterTags.includes(tag) || copyrightTags.includes(tag) || styleTags.includes(tag))
+    || !isProbability(rating.general) || !isProbability(rating.sensitive)
+    || !isProbability(rating.questionable) || !isProbability(rating.explicit)
+    || (data.captionDerived !== undefined && data.captionDerived !== 'pixai-tags')
+    || (data.warning !== undefined && typeof data.warning !== 'string')
+    || (data.assistUsed !== undefined && typeof data.assistUsed !== 'boolean')
+    || (data.assistProvider !== undefined && data.assistProvider !== 'chatgpt' && data.assistProvider !== 'api')
+    || (data.assistModel !== undefined && typeof data.assistModel !== 'string')
+    || (data.assistFallbackReason !== undefined && typeof data.assistFallbackReason !== 'string')
+    || (data.assistSubjectMode !== undefined && data.assistSubjectMode !== 'free' && data.assistSubjectMode !== 'bound')
+    || (data.assistLayout !== undefined && !assistLayout)
+    || (data.cacheHit !== undefined && typeof data.cacheHit !== 'boolean')
+    || (data.cachedAt !== undefined && (typeof data.cachedAt !== 'number' || !Number.isFinite(data.cachedAt)))) {
+    throw new Error('反推结果异常，请重试')
+  }
+  return {
+    engine: 'pixai', model: 'pixai-tagger-v1.0', mode, threshold: data.threshold,
+    tags: [...data.tags], scores: { ...scores } as Record<string, number>,
+    characterTags: [...characterTags], caption: data.caption,
+    copyrightTags: [...copyrightTags], styleTags: [...styleTags],
+    rating: { general: rating.general, sensitive: rating.sensitive,
+      questionable: rating.questionable, explicit: rating.explicit },
+    ...(data.captionDerived === 'pixai-tags' ? { captionDerived: 'pixai-tags' as const } : {}),
+    ...(typeof data.warning === 'string' ? { warning: data.warning } : {}),
+    ...(typeof data.assistUsed === 'boolean' ? { assistUsed: data.assistUsed } : {}),
+    ...(data.assistProvider === 'chatgpt' || data.assistProvider === 'api' ? { assistProvider: data.assistProvider } : {}),
+    ...(typeof data.assistModel === 'string' ? { assistModel: data.assistModel } : {}),
+    ...(typeof data.assistFallbackReason === 'string' ? { assistFallbackReason: data.assistFallbackReason } : {}),
+    ...(data.assistSubjectMode === 'free' || data.assistSubjectMode === 'bound' ? { assistSubjectMode: data.assistSubjectMode } : {}),
+    ...(assistLayout ? { assistLayout } : {}),
+    ...(typeof data.cacheHit === 'boolean' ? { cacheHit: data.cacheHit } : {}),
+    ...(typeof data.cachedAt === 'number' && Number.isFinite(data.cachedAt) ? { cachedAt: data.cachedAt } : {}),
+  }
+}
 
 export interface InterrogateRequestOptions {
   subjectMode?: InterrogateSubjectMode
@@ -78,4 +143,99 @@ export async function interrogateImage(source: string | Readonly<MediaSource>, s
     if (active.aborted && !signal.aborted) throw new Error('图片反推等待超时，请检查反推服务后重试')
     throw error
   }
+}
+
+export interface FuseCastMemberPayload {
+  slot: string
+  name: string
+  identity: string
+  outfitMode: 'reference' | 'explicit' | 'none'
+  outfit: string
+  action: string
+}
+
+export interface FuseCastResult {
+  fused: boolean
+  prompt: string
+  provider?: string | null
+  model?: string | null
+  cacheHit?: boolean
+  warning?: string
+}
+
+function buildCastSummaryPayload(
+  plan: PromptPlan | null,
+  cast: readonly CastMember[],
+  reference: DraftReferenceInput | null,
+): FuseCastMemberPayload[] {
+  const subjects = plan?.mossLayout?.subjects ?? []
+  const refBoxes = referenceCharacterCount(reference?.layout)
+  const useReference = refBoxes >= cast.length && refBoxes > 0
+  return subjects.map((subject, index) => {
+    const member = cast[index]
+    const outfitMode: FuseCastMemberPayload['outfitMode'] = member?.outfitId === 'none'
+      ? 'none'
+      : subject.outfitExplicit || !useReference
+        ? 'explicit'
+        : 'reference'
+    return {
+      slot: `#${index + 1}`,
+      name: subject.name || member?.name || member?.characterId || `Character ${index + 1}`,
+      identity: subject.identityCaption || subject.caption || '',
+      outfitMode,
+      outfit: outfitMode === 'explicit' ? (subject.outfitCaption || '') : '',
+      action: subject.action || '',
+    }
+  })
+}
+
+/**
+ * Best-effort Chat-API semantic fusion for multi-character MOSS layouts.
+ * Always falls back cleanly to `draftPrompt` when offline, unconfigured, or timed out.
+ */
+export async function fuseMossCastPrompt(params: {
+  draftPrompt: string
+  plan: PromptPlan | null
+  cast: readonly CastMember[]
+  interaction: string
+  userDescription: string
+  reference: DraftReferenceInput | null
+  signal?: AbortSignal
+}): Promise<FuseCastResult> {
+  const { draftPrompt, plan, cast, interaction, userDescription, reference } = params
+  const timeout = AbortSignal.timeout(18_000)
+  const signal = params.signal ? AbortSignal.any([params.signal, timeout]) : timeout
+  const fallback: FuseCastResult = { fused: false, prompt: draftPrompt, warning: 'API 协调未完成，已使用工作台的构图与动作。' }
+  try {
+    const { interrogateChatHeaders } = await import('./interrogateChatSettings')
+    const personal = await interrogateChatHeaders(signal, true).catch(() => ({}))
+    const response = await runtimeFetch('/api/interrogate/fuse-cast', {
+      method: 'POST',
+      signal,
+      redirect: 'error',
+      headers: { 'Content-Type': 'application/json', ...personal },
+      body: JSON.stringify({
+        draftPrompt,
+        cast: buildCastSummaryPayload(plan, cast, reference),
+        interaction: interaction.trim() || undefined,
+        userDescription: userDescription.trim() || undefined,
+        referenceScene: reference?.layout?.scene || undefined,
+      }),
+    })
+    if (!response.ok) return fallback
+    const data = await response.json().catch(() => null) as Record<string, unknown> | null
+    if (data && data.ok === true && data.fused === true && typeof data.prompt === 'string' && data.prompt.trim()) {
+      return {
+        fused: true,
+        prompt: data.prompt,
+        provider: typeof data.provider === 'string' ? data.provider : null,
+        model: typeof data.model === 'string' ? data.model : null,
+        cacheHit: data.cacheHit === true,
+      }
+    }
+  } catch {
+    if (params.signal?.aborted) return { fused: false, prompt: draftPrompt }
+    if (timeout.aborted) return { ...fallback, warning: 'API 协调超时，已使用工作台的构图与动作。' }
+  }
+  return fallback
 }

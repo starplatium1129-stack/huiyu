@@ -1,12 +1,11 @@
 import { computed, onMounted, onScopeDispose, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
 import type { LocalSetupDownloadProgress, LocalSetupModel, LocalSetupResponse, LocalSetupDownloadResult } from '../../types/local-setup'
 import type { ControlActionResult } from '../types/api'
-import { downloadLocalSetupBatch } from '@/api/localSetupDownload'
-import { localSetupApi } from '../api/localSetupApi'
+import { downloadLocalSetupBatch, localSetupApi } from '@/api/localSetupApi'
 import { controlApi } from '../api/controlApi'
-import { inferenceSettingsApi } from '../api/inferenceSettingsApi'
+import { inferenceSettingsApi } from '../api/inferenceSetupApi'
 import { waitLocalSetupOperation } from '../api/localSetupOperation'
-import { LOCAL_SETUP_DRAFT_SETTING, clearSetupOperation, readSetupDraft, setupOperationKind, type SetupDraft } from '../utils/localSetupDraft'
+import { LOCAL_SETUP_DRAFT_SETTING, clearSetupOperation, readSetupDraft, setupOperationKind, type SetupDraft } from '../storage/inferenceSetupRecovery'
 
 interface DownloadRow {
   model: LocalSetupModel

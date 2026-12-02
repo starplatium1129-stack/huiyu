@@ -3,8 +3,8 @@ import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import { useTrackedTask } from './useTaskCenter.ts'
 import { abortableTask } from '@/utils/abortableTask'
 import { getCurrentScope, getCurrentInstance, onActivated, onDeactivated, onScopeDispose, ref } from 'vue'
-import type { InterrogateMode, InterrogateResult, InterrogateSubjectMode } from '../api/interrogateResult.ts'
-export type { InterrogateResult, InterrogateSubjectMode } from '../api/interrogateResult.ts';
+import type { InterrogateMode, InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
+export type { InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
 
 // Requests write the same reference draft within an application. The latest
 // request owns it, while separate application roots remain independent.

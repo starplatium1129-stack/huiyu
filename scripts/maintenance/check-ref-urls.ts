@@ -5,8 +5,7 @@ import type { PathLike } from 'node:fs';
 // 与网关共用参考图根目录；缺素材仍然失败，不将开发机缺图变成虚假通过。
 import fs from 'fs';
 import path from 'path';
-import { resolveCharRefRoot } from '../lib/content/asset-roots.ts';
-import { resolveContentRoot } from '../lib/content-contract-root.ts';
+import { resolveCharRefRoot, resolveContentRoot } from '../lib/content-contract-root.ts';
 
 function auditReferenceView(data: { [s: string]: any; }|ArrayLike<any>, root: string, env: any = process.env) {
   const appRoot = path.resolve(env.AICS_APP_ROOT || root);

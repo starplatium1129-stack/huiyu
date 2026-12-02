@@ -212,6 +212,19 @@ impl TaskRuntime {
         {
             return Ok(current);
         }
+        if current.is_legacy_webui() {
+            // A retired provider has no live job to reconcile, even if the installation changed.
+            let task = if current.upstream_settled && current.status.terminal() {
+                current
+            } else {
+                let retired = storage
+                    .task(TaskCommand::RetireWebui { task_id: id.into() }, principal)
+                    .await?;
+                serde_json::from_value(retired)?
+            };
+            self.jobs.lock().unwrap().remove(&identity(storage, id));
+            return Ok(task);
+        }
         if current.upstream_settled
             && (current.status != TaskStatus::Succeeded
                 || current.result_state == ResultState::Available
@@ -273,10 +286,7 @@ impl TaskRuntime {
             self.recover_provider(storage, principal, &current, &mut cancellation)
                 .await
         };
-        if job.is_some()
-            && current.provider != "webui"
-            && observed.as_ref().map_or(true, |o| o.unknown)
-        {
+        if job.is_some() && observed.as_ref().map_or(true, |o| o.unknown) {
             recovered_single = current.kind != TaskKind::Batch;
             observed = self
                 .recover_provider(storage, principal, &current, &mut cancellation)

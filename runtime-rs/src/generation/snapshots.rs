@@ -1,25 +1,15 @@
 use super::*;
 use std::path::Path;
 use tokio::io::AsyncWriteExt;
-fn providers(inner: &Inner) -> &'static [&'static str] {
-    match inner.scope {
-        Scope::Wai => &["webui", "comfy"],
-        Scope::Images | Scope::Video => &["comfy"],
-    }
-}
 
-pub(super) fn directory(inner: &Inner, provider: &str) -> std::path::PathBuf {
+fn directory(inner: &Inner) -> std::path::PathBuf {
     inner
         .config
         .runtime_root
         .join("jobs")
-        .join(if provider == "webui" {
-            "wai-webui"
-        } else {
-            inner.scope.namespace()
-        })
+        .join(inner.scope.namespace())
 }
-pub(super) fn safe_id(value: &str) -> bool {
+fn safe_id(value: &str) -> bool {
     !value.is_empty()
         && value.len() <= 80
         && value
@@ -38,18 +28,11 @@ pub(super) async fn safe_directory(directory: &Path) -> bool {
     true
 }
 pub(crate) async fn write<T: serde::Serialize + ?Sized>(path: &Path, value: &T) -> Result<()> {
-    prepare(path, value)
+    prepare_bytes(path, &serde_json::to_vec(value)?)
         .await?
         .persist(path)
         .map_err(|error| ApiError::from(error.error))?;
     Ok(())
-}
-
-pub(super) async fn prepare<T: serde::Serialize + ?Sized>(
-    path: &Path,
-    value: &T,
-) -> Result<tempfile::TempPath> {
-    prepare_bytes(path, &serde_json::to_vec(value)?).await
 }
 
 async fn prepare_bytes(path: &Path, bytes: &[u8]) -> Result<tempfile::TempPath> {
@@ -68,7 +51,7 @@ async fn prepare_bytes(path: &Path, bytes: &[u8]) -> Result<tempfile::TempPath> 
 }
 
 pub(super) async fn save(inner: &Inner, job: &Job) -> Result<()> {
-    let directory = directory(inner, job.provider);
+    let directory = directory(inner);
     let jobs = directory.parent().unwrap();
     tokio::fs::create_dir_all(jobs).await?;
     if !tokio::fs::symlink_metadata(jobs).await?.is_dir() {
@@ -81,116 +64,78 @@ pub(super) async fn save(inner: &Inner, job: &Job) -> Result<()> {
     write(&directory.join(format!("{}.json",job.id)),&json!({"id":job.id,"owner":job.owner,"status":"running","createdAt":job.created,"estimatedSeconds":null,"input":{"modelId":job.input["modelId"],"width":job.input["width"],"height":job.input["height"],"duration":null,"family":job.input.get("family")}})).await
 }
 pub(super) async fn remove(inner: &Inner, id: &str) {
-    if safe_id(id) {
-        for provider in providers(inner) {
-            let directory = directory(inner, provider);
-            if safe_directory(&directory).await {
-                let _ = tokio::fs::remove_file(directory.join(format!("{id}.json"))).await;
-                if *provider == "webui" {
-                    let _ = tokio::fs::remove_file(directory.join(format!("{id}.png"))).await;
-                }
-            }
-        }
+    let directory = directory(inner);
+    if safe_id(id) && safe_directory(&directory).await {
+        let _ = tokio::fs::remove_file(directory.join(format!("{id}.json"))).await;
     }
 }
 async fn drain(inner: &Inner) -> HashMap<String, Lost> {
+    let directory = directory(inner);
+    if !safe_directory(&directory).await {
+        return HashMap::new();
+    }
+    let Ok(mut files) = tokio::fs::read_dir(&directory).await else {
+        return HashMap::new();
+    };
     let mut records = Vec::new();
-    for provider in providers(inner) {
-        let directory = directory(inner, provider);
-        if !safe_directory(&directory).await {
-            continue;
-        }
-        let Ok(mut files) = tokio::fs::read_dir(&directory).await else {
+    while let Ok(Some(entry)) = files.next_entry().await {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let Some(id) = name.strip_suffix(".json").filter(|id| safe_id(id)) else {
             continue;
         };
-        while let Ok(Some(entry)) = files.next_entry().await {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            let Some(id) = name.strip_suffix(".json").filter(|id| safe_id(id)) else {
-                continue;
-            };
-            let Ok(metadata) = entry.metadata().await else {
-                continue;
-            };
-            if !entry.file_type().await.is_ok_and(|t| t.is_file()) || metadata.len() > 16 * 1024 {
-                continue;
-            }
-            let Ok(bytes) = tokio::fs::read(entry.path()).await else {
-                continue;
-            };
-            let Ok(mut value) = serde_json::from_slice::<Value>(&bytes) else {
-                continue;
-            };
-            let Some(owner) = value["owner"]
-                .as_str()
-                .filter(|s| !s.is_empty() && s.len() <= 256 && s.chars().all(|c| !c.is_control()))
-                .map(str::to_owned)
-            else {
-                continue;
-            };
-            if value["id"] != id || value["status"] != "running" {
-                continue;
-            }
-            let lost_at = value["lostAt"]
-                .as_i64()
-                .filter(|n| *n > 0)
-                .unwrap_or_else(now)
-                .min(now());
-            if now() - lost_at >= 7 * 24 * 60 * 60 * 1000 {
-                let _ = tokio::fs::remove_file(entry.path()).await;
-                continue;
-            }
-            // Record loss once. Reopening an unchanged recovery ledger must not
-            // rewrite and sync every entry before the first status request.
-            if value["lostAt"].as_i64() != Some(lost_at) {
-                value["lostAt"] = json!(lost_at);
-                let _ = write(&entry.path(), &value).await;
-            }
-            // Completed WebUI images are recoverable, unlike ordinary lost
-            // jobs. Keep them ahead of metadata-only records within the same
-            // 256-record startup budget; their separate TTL remains two hours.
-            let pending_result = *provider == "webui"
-                && value["webuiResult"]["expiresAt"]
-                    .as_i64()
-                    .is_some_and(|t| t > now() && t <= now() + 2 * 60 * 60 * 1000)
-                && tokio::fs::symlink_metadata(entry.path().with_extension("png"))
-                    .await
-                    .is_ok_and(|m| {
-                        m.is_file()
-                            && m.len() > 0
-                            && m.len() <= constants::MAX_IMAGE as u64
-                            && Some(m.len()) == value["webuiResult"]["bytes"].as_u64()
-                    });
-            let ordered_at = if pending_result {
-                value["webuiResult"]["expiresAt"].as_i64().unwrap()
-            } else {
-                lost_at
-            };
-            records.push((
-                pending_result,
-                ordered_at,
-                id.to_string(),
-                Lost {
-                    owner,
-                    family: value["input"]["family"].as_str().map(str::to_owned),
-                },
-                entry.path(),
-                *provider == "webui",
-            ));
+        let Ok(metadata) = entry.metadata().await else {
+            continue;
+        };
+        if !entry.file_type().await.is_ok_and(|t| t.is_file()) || metadata.len() > 16 * 1024 {
+            continue;
         }
+        let Ok(bytes) = tokio::fs::read(entry.path()).await else {
+            continue;
+        };
+        let Ok(mut value) = serde_json::from_slice::<Value>(&bytes) else {
+            continue;
+        };
+        let Some(owner) = value["owner"]
+            .as_str()
+            .filter(|s| !s.is_empty() && s.len() <= 256 && s.chars().all(|c| !c.is_control()))
+            .map(str::to_owned)
+        else {
+            continue;
+        };
+        if value["id"] != id || value["status"] != "running" {
+            continue;
+        }
+        let lost_at = value["lostAt"]
+            .as_i64()
+            .filter(|n| *n > 0)
+            .unwrap_or_else(now)
+            .min(now());
+        if now() - lost_at >= 7 * 24 * 60 * 60 * 1000 {
+            let _ = tokio::fs::remove_file(entry.path()).await;
+            continue;
+        }
+        // Record loss once. Reopening an unchanged recovery ledger must not
+        // rewrite and sync every entry before the first status request.
+        if value["lostAt"].as_i64() != Some(lost_at) {
+            value["lostAt"] = json!(lost_at);
+            let _ = write(&entry.path(), &value).await;
+        }
+        records.push((
+            lost_at,
+            id.to_string(),
+            Lost {
+                owner,
+                family: value["input"]["family"].as_str().map(str::to_owned),
+            },
+            entry.path(),
+        ));
     }
-    records.sort_by(|a, b| {
-        b.0.cmp(&a.0)
-            .then_with(|| b.1.cmp(&a.1))
-            .then_with(|| a.2.cmp(&b.2))
-    });
+    records.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
     let mut lost = HashMap::new();
-    for (index, (_, _, id, owner, path, webui)) in records.into_iter().enumerate() {
+    for (index, (_, id, owner, path)) in records.into_iter().enumerate() {
         if index < 256 {
             lost.insert(id, owner);
         } else {
-            if webui {
-                let _ = tokio::fs::remove_file(path.with_extension("png")).await;
-            }
             let _ = tokio::fs::remove_file(path).await;
         }
     }
@@ -242,7 +187,6 @@ async fn prune_jobs(inner: &Inner) {
         .collect::<Vec<_>>();
     for job in jobs {
         let retention = match &job.execution {
-            Execution::Webui(_) => 2 * 60 * 60 * 1000,
             Execution::Native(_) => 30 * 60 * 1000,
             Execution::Comfy(plan) => plan.retention.as_millis() as i64,
         };
@@ -266,7 +210,6 @@ pub(super) async fn initialize(inner: Arc<Inner>) -> Result<()> {
         .initialized
         .get_or_try_init(|| async {
             let client_id = client_id(&inner).await?;
-            webui_results::prune(&inner).await;
             prune_outputs(&inner).await;
             let lost = drain(&inner).await;
             inner.state.lock().await.lost = lost;
@@ -284,7 +227,6 @@ pub(super) async fn initialize(inner: Arc<Inner>) -> Result<()> {
                         _ = tokio::time::sleep(Duration::from_secs(60)) => {}
                     }
                     let Some(inner) = weak.upgrade() else { return };
-                    webui_results::prune(&inner).await;
                     prune_jobs(&inner).await;
                     prune_outputs(&inner).await;
                 }

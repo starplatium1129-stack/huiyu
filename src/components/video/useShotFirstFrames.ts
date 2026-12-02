@@ -1,9 +1,10 @@
-import { fetchResultImage, waitForDirectImageJob } from '@/api/directImageJobs'
-import { acceptDirectImageRequest, cancelDirectImageRequest } from '@/api/directImageRequests'
-import { DirectRequestRejected } from '@/api/directGenerationRequests'
+import {
+  fetchResultImage, waitForDirectImageJob, acceptDirectImageRequest, cancelDirectImageRequest,
+  DirectRequestRejected,
+} from '@/api/directImageApi'
 import { apiClient } from '@/api/client'
 import type { AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
-import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/api/acceptedTaskOutcome'
+import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { imageMediaSession } from '@/platform/imageMediaSession'
@@ -13,7 +14,8 @@ import { useTrackedTask } from '@/composables/useTaskCenter'
 import { importVideoImage, uploadVideoImage, type VideoImageUploadResponse } from '@/api/videoApi'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { hasRuntimeTasks, submitRuntimeTask, recoverRuntimeTaskRequest, waitForRuntimeTask, fetchRuntimeResult, runtimeResultPath, cancelRuntimeTaskKey } from '@/api/runtimeTasks'
-import { readFirstFrameRequest, type FirstFrameRequest } from '@/types/firstFrameRequest'
+import { readFirstFrameRequest } from '@/application/studio/videoInputs'
+import type { FirstFrameRequest } from '@/types/generation'
 import type { ShotDraft } from './shotListTypes'
 
 const KREA2_SIZE_BY_ASPECT = {

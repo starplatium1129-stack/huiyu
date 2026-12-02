@@ -1,7 +1,8 @@
 import { computed, getCurrentScope, onScopeDispose, ref } from 'vue'
-import { chatApi, type ChatGptModel, type ChatGptStatus } from '@/api/chatApi'
+import { chatApi } from '@/api/chatApi'
+import type { ChatGptModel, ChatGptStatus } from '@/types/companion'
 import { ApiClientError } from '@/api/client'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
 export const CHATGPT_USAGE_SETTINGS_URL = 'https://chatgpt.com/settings/usage'
 const SYNC_CHANNEL = 'huiyu-chatgpt-auth'

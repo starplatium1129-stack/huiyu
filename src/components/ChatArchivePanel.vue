@@ -33,10 +33,10 @@
 </template>
 
 <script setup lang="ts">
-import { downloadBlob } from "@/utils/downloadBlob"
+import { downloadBlob } from "@/utils/artworkDownload"
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed, onScopeDispose, ref, watch } from 'vue'
-import { chatResetRevision } from '@/utils/chatReset'
+import { chatResetRevision } from '@/storage/chatMaintenance'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import { confirmAction } from '@/composables/useConfirm'
@@ -192,4 +192,13 @@ async function clearArchive() {
 }
 </script>
 
-<style scoped src="@/assets/css/components/ChatArchivePanel-0.css"></style>
+<style scoped>
+.archive-counts { display:flex; flex-wrap:wrap; gap:var(--s-2); color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }
+.archive-counts > span { min-width:0; max-width:100%; display:inline-flex; flex-wrap:wrap; align-items:center; gap:var(--s-1); padding:var(--s-1) var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-sm); background:var(--bg-base); overflow-wrap:anywhere; }
+.archive-counts strong { color:var(--accent); }
+.archive-empty { display:flex; align-items:center; gap:var(--s-3); padding:var(--s-4); border:1px dashed var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
+.archive-empty .archive-icon { flex:none; width:24px; height:24px; }
+.archive-empty strong { font-weight:600; }
+.archive-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
+.archive-file-input { display:none; }
+</style>

@@ -1,6 +1,8 @@
+import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient } from './client'
-import { hasRuntimeTasks } from './runtimeTaskAuthority'
-import { desktopRuntimeFetch, desktopRuntimeIdentity, getDesktopRuntime } from '@/platform/desktop/runtime'
+import {
+  hasRuntimeTasks, desktopRuntimeFetch, desktopRuntimeIdentity, getDesktopRuntime,
+} from '../platform/desktop/runtime'
 import { trackMaintenanceWrite } from '@/platform/maintenanceParticipants'
 
 export const videoModes = { 'first-last': '首尾帧', first: '仅首帧', dialogue: '角色对白' } as const
@@ -140,9 +142,6 @@ export interface StudioVideoPort {
   preview(run: StudioVideoRun, signal: AbortSignal): Promise<Blob>
 }
 
-function object(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value)
-}
 const text = (value: unknown): value is string => typeof value === 'string' && !!value
 const nullableId = (value: unknown) => value === null || text(value)
 const integer = (value: unknown, min: number) => Number.isSafeInteger(value) && Number(value) >= min

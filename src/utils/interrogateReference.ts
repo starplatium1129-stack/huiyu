@@ -1,6 +1,6 @@
 import { identityDomainOf } from './interrogateMerge.ts'
 import { normalizeKey, CLOSED_EYES_TOKENS, GAZE_AND_EYE_DETAIL_TOKENS } from './promptPolicy.ts'
-import { isGarmentToken } from './popularIdentity.ts'
+import { isGarmentToken } from './wardrobeContent.ts'
 
 export interface ReferenceTagOptions {
   knownCharacterTags?: readonly string[]

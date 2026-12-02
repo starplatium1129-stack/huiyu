@@ -1,8 +1,7 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { MarkerType, type Edge, type Node } from '@vue-flow/core'
-import type { CharacterProfile } from '@/types/character'
-import type { CharacterRelation, CharacterRelationGraph, RelationPerson } from '@/types/characterRelations'
-import { indexRelationProfiles } from '@/utils/characterRelations'
+import type { CharacterProfile, CharacterRelation, CharacterRelationGraph, RelationPerson } from '@/types/character'
+import { indexRelationProfiles } from '@/utils/characterProfiles'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 

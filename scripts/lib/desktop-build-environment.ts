@@ -1,9 +1,9 @@
-
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import * as identity from './delivery-identity.ts';
+import * as identity from './delivery-core.ts';
+
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const SDK_PARTS = ['Core/include/Live2DCubismCore.h', 'Core/lib/windows/x86_64/143/Live2DCubismCore_MD.lib', 'Framework/src/CubismFramework.cpp'];
 
@@ -114,6 +114,33 @@ function assertDesktopBuildEnvironment(root = ROOT) {
   const report = inspectDesktopBuildEnvironment({ root });
   if (!report.ready) throw new Error('桌面构建环境未就绪：\n' + report.checks.filter(check => !check.ready).map(check => `${check.name}: ${check.help}`).join('\n'));
   return report;
+}
+
+export type DesktopBuildProfile = 'release' | 'desktop-local';
+
+export function desktopBuildProfile(value: unknown = 'release'): DesktopBuildProfile {
+  if (value !== 'release' && value !== 'desktop-local') throw Error(`Unsupported desktop build profile: ${String(value)}`);
+  return value;
+}
+
+export function desktopHostExecutable(profile: DesktopBuildProfile) {
+  return `desktop-tauri/src-tauri/target/${profile}/ai-cg-studio-desktop.exe`;
+}
+
+export function desktopRuntimeExecutable(profile: DesktopBuildProfile) {
+  return `runtime-rs/target/${profile}/huiyu-runtime${process.platform === 'win32' ? '.exe' : ''}`;
+}
+
+export function desktopRuntimeReceipt(profile: DesktopBuildProfile) {
+  return `runtime/rust-evidence/${profile === 'release' ? 'build' : 'build-desktop-local'}.json`;
+}
+
+/** Keep timings in the existing build log, including phases that fail. */
+export async function timeDesktopBuild<T>(phase: string, run: () => T | Promise<T>): Promise<T> {
+  const started = performance.now();
+  console.log(`[desktop:stage] ${phase} ...`);
+  try { return await run(); }
+  finally { console.log(`[desktop:timing] ${phase}: ${((performance.now() - started) / 1000).toFixed(2)}s`); }
 }
 
 export { resolveSdkRoot, sdkInputSnapshot, desktopBuildEnvironment, inspectDesktopBuildEnvironment, assertDesktopBuildEnvironment };

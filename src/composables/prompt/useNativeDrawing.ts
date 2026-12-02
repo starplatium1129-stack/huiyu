@@ -20,7 +20,6 @@ import { compileMossLayout, isMossLayoutInput } from '@/utils/mossLayout'
 import { isCustomCastOutfit } from '@/utils/promptCast'
 import { captureResultContext } from '@/utils/resultContext'
 import { mossModels } from '@/config/directImageModels'
-import { fuseMossCastPrompt } from '@/api/fuseCastLayout'
 
 function layoutHash(input: string) {
   let hash = 2166136261
@@ -233,6 +232,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
         if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value || draftKey() !== before) return
         if (assist && !usingMossTaskPrompt.value && !mossLayout.value && pb.cast.length >= 2 && isMossLayoutInput(finalMossPrompt)) {
           coordinatingCast.value = true
+          const { fuseMossCastPrompt } = await import('@/api/interrogateImage.ts')
           const fused = await fuseMossCastPrompt({
             draftPrompt: finalMossPrompt,
             plan: workspace.mossPlan.value,

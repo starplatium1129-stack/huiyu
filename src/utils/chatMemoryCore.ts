@@ -1,4 +1,4 @@
-import { assertChatVersion } from './chatVersion.ts'
+import { assertChatVersion } from './storageKeys.ts'
 import {
   isCompanionCharacterId,
   listCompanionCharacterIds,

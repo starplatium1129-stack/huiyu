@@ -59,7 +59,6 @@ pub(super) async fn confirm_timeout_absent(inner: &Inner, job: &Job, id: &str, h
     }
     let absent = inner
         .json(
-            "comfy",
             Method::GET,
             "/queue",
             None,
@@ -96,7 +95,6 @@ pub(super) async fn confirm_timeout_absent(inner: &Inner, job: &Job, id: &str, h
 pub(super) async fn targeted(inner: &Inner, id: &str) -> Result<bool> {
     let (status, _) = inner
         .raw_json(
-            "comfy",
             Method::POST,
             &format!("/api/jobs/{}/cancel", encode(id)),
             None,
@@ -116,7 +114,6 @@ pub(super) async fn targeted(inner: &Inner, id: &str) -> Result<bool> {
     }
     let queue = inner
         .json(
-            "comfy",
             Method::GET,
             "/queue",
             None,
@@ -127,7 +124,6 @@ pub(super) async fn targeted(inner: &Inner, id: &str) -> Result<bool> {
     if contains(queue_items(&queue, "queue_pending", "pending"), id) {
         inner
             .json(
-                "comfy",
                 Method::POST,
                 "/queue",
                 Some(&json!({"delete":[id]})),
@@ -258,7 +254,6 @@ pub(super) async fn confirm(inner: &Inner, job: &Job, id: &str) -> bool {
     let observation = async {
         let queue = inner
             .json(
-                "comfy",
                 Method::GET,
                 "/queue",
                 None,
@@ -273,7 +268,6 @@ pub(super) async fn confirm(inner: &Inner, job: &Job, id: &str) -> bool {
         }
         let history = inner
             .json(
-                "comfy",
                 Method::GET,
                 &format!("/history/{}", encode(id)),
                 None,

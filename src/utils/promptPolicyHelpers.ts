@@ -1,7 +1,7 @@
 import { TRAINED_OUTFIT_BUNDLES } from './canonicalOutfits.ts'
-import type { LoraMeta } from './promptPolicyTypes.ts'
+import type { LoraMeta } from '../types/prompt.ts'
 import { normalizeKey, sceneRating, splitBreaks, tokenize } from './promptPrimitives.ts'
-import { resolveFramingMode, type PromptScene } from './sceneFraming.ts'
+import { resolveFramingMode, type PromptScene } from './sceneInference.ts'
 
 const SOLO_EXTRA_SUBJECT_TOKENS = new Set([
   '1boy', '1man', '1woman', '1boy1girl', '1girl1boy', '1man1woman',

@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
-import { mediaPacksApi, type MediaPackId, type MediaPacksStatus } from '@/api/mediaPacksApi'
+import { mediaPacksApi, type MediaPackId, type MediaPacksStatus } from '@/api/resourceApi'
 import { setDownloadedPortraitIdentity } from '@/platform/mediaPackPortraits'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
 const status = ref<MediaPacksStatus | null>(null)
 const loading = ref(false)

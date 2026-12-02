@@ -1,5 +1,7 @@
+import type { MossLayoutSide } from '../types/prompt.ts'
+export type { MossLayoutSide } from '../types/prompt.ts'
+import { isRecord as record } from './dataRecords.ts'
 export interface MossCanvasSize { width: number; height: number }
-export type MossLayoutSide = 'left' | 'right'
 export type MossLayoutCanvas = 'single' | 'multi_panel' | 'collage'
 type Box = [number, number, number, number]
 
@@ -12,10 +14,6 @@ export interface MossLayoutItem {
 
 const centered = 'abs_centralized'
 const modelOrder = 'yxyx'
-
-function record(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
 
 function nonempty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0

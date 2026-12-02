@@ -40,6 +40,10 @@ impl<'a> From<&'a TaskRecord> for RecoveryTask<'a> {
     }
 }
 
+pub(crate) fn webui_retired() -> ApiError {
+    ApiError::new(410, "WEBUI_RETIRED", "SD WebUI 已退役，无法重新提交历史任务")
+}
+
 impl Service {
     pub(crate) async fn resume_prepared(
         &self,
@@ -47,61 +51,23 @@ impl Service {
         provider: &str,
         cancel: CancellationToken,
     ) -> Result<Prepared> {
-        let input: Input = serde_json::from_value(frozen)
-            .map_err(|_| ApiError::new(409, "TASK_RESUME_UNSAFE", "已保存的生成参数不能恢复"))?;
-        if provider == "comfy" {
-            return self
-                .prepare_comfy(plan::wai(input, &self.inner.config)?, cancel)
-                .await;
-        }
-        if provider != "webui" {
-            return Err(ApiError::new(
+        match provider {
+            "comfy" => {
+                self.prepare_comfy(plan::wai(frozen, &self.inner.config)?, cancel).await
+            }
+            "webui" => Err(webui_retired()),
+            _ => Err(ApiError::new(
                 409,
                 "TASK_RESUME_UNSAFE",
                 "已保存的生成提供方无效",
-            ));
+            )),
         }
-        if self.inner.cancel.is_cancelled() {
-            return Err(closed());
-        }
-        let status = probe::webui_status(&self.inner, true, &cancel).await;
-        let available = status.online
-            && status.wai_available
-            && (status.samplers.is_empty() || status.samplers.contains(&input.sampler))
-            && (input.webui_scheduler.is_empty()
-                || status.schedulers.is_empty()
-                || status
-                    .schedulers
-                    .iter()
-                    .any(|s| s.eq_ignore_ascii_case(&input.webui_scheduler)))
-            && (!input.hires_fix
-                || status.upscalers.is_empty()
-                || status.upscalers.contains(&input.hires_upscaler));
-        if !available {
-            return Err(ApiError::new(
-                503,
-                "WEBUI_CAPABILITY_UNAVAILABLE",
-                "当前 WebUI 无法执行已保存的参数",
-            ));
-        }
-        let permit = self
-            .inner
-            .admission
-            .clone()
-            .try_acquire_owned()
-            .map_err(|_| ApiError::new(429, "GENERATION_QUEUE_FULL", "生成队列已满"))?;
-        Ok(Prepared {
-            input: serde_json::to_value(&input)?,
-            execution: Execution::Webui(Box::new(input)),
-            permit,
-            gpu: None,
-        })
     }
-    /// This is the same installation identity used by the Node task provider.
+    /// Keep the historical fingerprint keys and values so older Comfy tasks can resume.
     /// An address alone cannot prove that a restarted server owns an old prompt.
     pub(crate) fn provider_identity(&self, unbound_epoch: &str) -> Value {
         // A native image task belongs to this frozen engine configuration. It
-        // has no Comfy/WebUI installation or address dependency.
+        // has its own installation identity.
         if self.inner.native_images {
             return json!({"native":self.inner.native_settings});
         }
@@ -116,7 +82,7 @@ impl Service {
             let root = root.strip_prefix(r"\\?\").unwrap_or(&root);
             Some(json!({"root":root,"created":created.as_secs() as f64*1000.0+created.subsec_nanos() as f64/1_000_000.0,"inode":inode as f64}))
         })().unwrap_or_else(|| json!({"unboundEpoch":unbound_epoch}));
-        json!({"comfy":self.inner.config.comfy_host,"webui":self.inner.config.sd_host,"identity":identity})
+        json!({"comfy":self.inner.config.comfy_host,"webui":self.inner.config.legacy_sd_host,"identity":identity})
     }
 
     pub(crate) async fn recover_task(
@@ -124,7 +90,7 @@ impl Service {
         task: RecoveryTask<'_>,
         cancellation: &mut Option<u8>,
     ) -> Result<Observation> {
-        let initial = || Observation {
+        let mut result = Observation {
             status: task.status.into(),
             settled: false,
             unknown: false,
@@ -132,17 +98,6 @@ impl Service {
             metadata: Value::Object(task.metadata.clone()),
             outputs: vec![],
         };
-        if task.provider == "webui" {
-            snapshots::initialize(self.inner.clone()).await?;
-            if let Some(recovered) = webui_results::recover(&self.inner, &task).await? {
-                return Ok(recovered);
-            }
-            let mut result = initial();
-            result.unknown = true;
-            result.error_code = Some("WEBUI_RESTART_INTERRUPTED".into());
-            return Ok(result);
-        }
-        let mut result = initial();
         if task.provider == "native" {
             if let Some(recovered) = native::recovery::recover(&self.inner, &task).await? {
                 return Ok(recovered);
@@ -151,6 +106,13 @@ impl Service {
             result.settled = true;
             result.error_code = Some("NATIVE_RESTART_INTERRUPTED".into());
             return Ok(result);
+        }
+        if task.provider != "comfy" {
+            return Err(ApiError::new(
+                409,
+                "TASK_RECOVERY_UNAVAILABLE",
+                "该提供方无法恢复生成任务",
+            ));
         }
         let Some(id) = task.upstream_id.filter(|s| !s.is_empty()) else {
             result.unknown = true;
@@ -165,7 +127,6 @@ impl Service {
         let history = self
             .inner
             .json(
-                "comfy",
                 Method::GET,
                 &format!("/history/{encoded}"),
                 None,
@@ -244,7 +205,6 @@ impl Service {
                 let queue = self
                     .inner
                     .json(
-                        "comfy",
                         Method::GET,
                         "/queue",
                         None,
@@ -291,7 +251,6 @@ impl Service {
         let (status, _) = self
             .inner
             .raw_json(
-                "comfy",
                 Method::POST,
                 &format!("/api/jobs/{encoded}/cancel"),
                 None,
@@ -312,7 +271,6 @@ impl Service {
         let queue = self
             .inner
             .json(
-                "comfy",
                 Method::GET,
                 "/queue",
                 None,
@@ -323,7 +281,6 @@ impl Service {
         if queued(&queue, "queue_pending", "pending", id) {
             self.inner
                 .json(
-                    "comfy",
                     Method::POST,
                     "/queue",
                     Some(&json!({"delete":[id]})),

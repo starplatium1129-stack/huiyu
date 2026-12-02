@@ -111,7 +111,7 @@ import {
   EMPTY_CHAT_USER_PROFILE,
   normalizeChatUserProfile,
   type ChatUserProfile,
-} from '@/utils/chatUserProfile'
+} from '@/storage/chatPreferences'
 import {
   createBlankPersona,
   loadUserPersonaStore,
@@ -273,7 +273,16 @@ async function save() {
 }
 </script>
 
-<style scoped src="@/assets/css/components/ChatUserProfilePanel-0.css"></style>
+<style scoped>
+.room-tool-panel.chat-user-profile { grid-template-rows:auto minmax(0,1fr) auto; }
+.profile-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:var(--s-3); }
+.profile-grid label { min-width:0; display:grid; gap:var(--s-2); }
+.profile-grid label > span { color:var(--text-secondary); font:600 var(--fs-label)/var(--lh-label) var(--font-sans); }
+.profile-note { grid-column:1 / -1; }
+.profile-note small { justify-self:end; color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-mono); }
+.profile-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:var(--s-2); padding:var(--s-3) var(--s-4); border-top:1px solid var(--border-soft); }
+.profile-actions > p { flex-basis:100%; margin:0; color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); overflow-wrap:anywhere; }
+</style>
 <style scoped>
 .persona-switcher { display:grid; gap:var(--s-2); margin-bottom:var(--s-3); padding:var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
 .persona-chips { display:flex; flex-wrap:wrap; gap:var(--s-1); }

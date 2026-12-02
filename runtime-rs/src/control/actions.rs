@@ -27,12 +27,21 @@ pub(super) async fn output<R: AsyncRead + Unpin>(
     data
 }
 impl ControlService {
-    pub(super) fn script(&self, index: usize) -> PathBuf {
-        match index {
-            0 => self.config.app_root.join("scripts/lib/managed-webui.ps1"),
-            1 => self.config.app_root.join("scripts/lib/managed-comfyui.ps1"),
-            _ => self.config.app_root.join("scripts/lib/managed-voice.ps1"),
-        }
+    pub(super) fn comfy_script(&self) -> PathBuf {
+        self.config.app_root.join("scripts/lib/managed-comfyui.ps1")
+    }
+    pub(super) fn voice_script(&self) -> PathBuf {
+        self.config.app_root.join("scripts/lib/managed-voice.ps1")
+    }
+    pub(super) fn script_paths(&self) -> Value {
+        let voice = self.voice_script();
+        let comfy = self.comfy_script();
+        let voice_exists = voice.is_file();
+        json!({
+            "voiceStart": voice, "voiceStop": voice, "webui": "", "comfy": comfy,
+            "voiceStartExists": voice_exists, "voiceStopExists": voice_exists,
+            "webuiExists": false, "comfyExists": comfy.is_file()
+        })
     }
     fn voice_args(&self, start: bool, settings: &Value) -> Vec<String> {
         vec![
@@ -127,17 +136,15 @@ impl ControlService {
         }
         Ok(parsed)
     }
-    pub(super) async fn service_action(&self, index: usize, start: bool, op: &Value) -> Result<()> {
-        if index == 0 {
-            return Err(ApiError::new(
-                410,
-                "SD_RETIRED",
-                "SD 新生成与受管启动已退役，请使用 ComfyUI",
-            ));
-        }
-        if index == 3 {
+    pub(super) async fn service_action(
+        &self,
+        kind: ServiceKind,
+        start: bool,
+        op: &Value,
+    ) -> Result<()> {
+        if kind == ServiceKind::Translation {
             tokio::select! {result=self.voice.prepare_translation()=>result?,_=self.shutdown.cancelled()=>return Err(ApiError::new(499,"ABORTED","翻译恢复已取消"))};
-            if !self.online(3, &Value::Null).await {
+            if !self.online(kind, &Value::Null).await {
                 return Err(ApiError::new(
                     502,
                     "TRANSLATION_UNAVAILABLE",
@@ -147,10 +154,10 @@ impl ControlService {
             return Ok(());
         }
         let settings = self.runtime_settings();
-        if index == 2 {
+        if kind == ServiceKind::Voice {
             let engine = settings["ttsEngine"].as_str().unwrap_or("system");
             if matches!(engine, "off" | "system" | "openai-tts")
-                || (!start && !self.script(2).is_file())
+                || (!start && !self.voice_script().is_file())
             {
                 if !op["kind"]
                     .as_str()
@@ -161,7 +168,7 @@ impl ControlService {
                 return Ok(());
             }
         }
-        if index == 2 && self.voice.native_selected() {
+        if kind == ServiceKind::Voice && self.voice.native_selected() {
             if start {
                 self.voice.start_native().await?;
             } else {
@@ -179,15 +186,15 @@ impl ControlService {
         if !start {
             {
                 let mut state = self.state.lock().unwrap();
-                state.managed[index].desired = false;
-                state.managed[index].next = None;
+                state.managed[kind as usize].desired = false;
+                state.managed[kind as usize].next = None;
             }
             self.save_managed().await?;
         }
-        if start && self.online(index, &settings).await {
-            if index == 1 {
+        if start && self.online(kind, &settings).await {
+            if kind == ServiceKind::Comfy {
                 let owned = self.comfy_owned().await;
-                self.state.lock().unwrap().managed[1].owned = owned;
+                self.state.lock().unwrap().managed[ServiceKind::Comfy as usize].owned = owned;
                 self.comfy_cancel.lock().unwrap().take();
             }
             if !op["kind"]
@@ -198,23 +205,18 @@ impl ControlService {
             }
             return Ok(());
         }
-        let seconds = match (index, start) {
-            (2, true) if settings["ttsEngine"] == "voxcpm2" => 390,
-            (2, true) => 120,
-            (2, false) => 30,
-            _ => 120,
-        };
-        let result = if index == 1 {
+        let result = if kind == ServiceKind::Comfy {
             self.run_comfy(start).await
         } else {
-            self.run_script(
-                self.script(index),
-                self.voice_args(start, &settings),
-                seconds,
-            )
-            .await
+            let seconds = match (start, settings["ttsEngine"].as_str()) {
+                (true, Some("voxcpm2")) => 390,
+                (true, _) => 120,
+                (false, _) => 30,
+            };
+            self.run_script(self.voice_script(), self.voice_args(start, &settings), seconds)
+                .await
         };
-        if index == 1 {
+        if kind == ServiceKind::Comfy {
             self.comfy_cancel.lock().unwrap().take();
             if start && result.is_err() {
                 return result.map(|_| ());
@@ -229,7 +231,7 @@ impl ControlService {
         {
             self.stage(op, if op["kind"] == "comfy-start" { 2 } else { 1 });
         }
-        let online = self.online(index, &settings).await;
+        let online = self.online(kind, &settings).await;
         if online != start {
             return Err(result.err().unwrap_or_else(|| {
                 ApiError::new(
@@ -242,7 +244,7 @@ impl ControlService {
         let owned = start && result.as_ref().is_ok_and(|v| v["managed"] == true);
         {
             let mut state = self.state.lock().unwrap();
-            let m = &mut state.managed[index];
+            let m = &mut state.managed[kind as usize];
             m.owned = owned;
             m.desired = owned;
             state.health_at = None;
@@ -259,7 +261,7 @@ impl ControlService {
     async fn save_managed(&self) -> Result<()> {
         let managed = {
             let state = self.state.lock().unwrap();
-            json!({"webui":state.managed[0].desired,"comfy":state.managed[1].desired, "comfyHost":self.config.comfy_host, "comfyRoot":self.comfy_root()})
+            json!({"webui":false,"comfy":state.managed[ServiceKind::Comfy as usize].desired, "comfyHost":self.config.comfy_host, "comfyRoot":self.comfy_root()})
         };
         self.patch(json!({"managedServices":managed})).await?;
         Ok(())
@@ -373,7 +375,7 @@ impl ControlService {
                         if native_drawing {
                             service.active_inference()?.validate_image_files().await?;
                         }
-                        service.service_action(2, false, &op).await?;
+                        service.service_action(ServiceKind::Voice, false, &op).await?;
                         service.stage(&op, 1);
                         service.stop_llama().await?;
                         if service.runtime_setting("ollamaHost").is_string()
@@ -386,7 +388,7 @@ impl ControlService {
                             service.release_comfy_models().await?;
                             service.log("独立绘图入口文件就绪，首次生成时按需加载模型；依赖与 CUDA 需另行检查");
                         } else {
-                            service.service_action(1, true, &op).await?;
+                            service.service_action(ServiceKind::Comfy, true, &op).await?;
                         }
                         service.stage(&op, 3);
                         Ok(())
@@ -406,7 +408,7 @@ impl ControlService {
                             service.stop_comfy_for_native().await?;
                             service.stage(&op, 1);
                             if service.voice.native_files_present() {
-                                if let Err(error) = service.service_action(2, true, &op).await {
+                                if let Err(error) = service.service_action(ServiceKind::Voice, true, &op).await {
                                     service.log(&format!("未启用本机语音（{}），仍可进入聊天", error.message));
                                 }
                             } else {
@@ -417,10 +419,10 @@ impl ControlService {
                             service.release_comfy_models().await?;
                             service.stage(&op, 1);
                             let dir = if engine == "voxcpm2" { "VoxCPM" } else { "GPT-SoVITS" };
-                            if service.script(2).is_file()
+                            if service.voice_script().is_file()
                                 && service.config.ai_workspace_root.join(dir).is_dir()
                             {
-                                if let Err(error) = service.service_action(2, true, &op).await {
+                                if let Err(error) = service.service_action(ServiceKind::Voice, true, &op).await {
                                     service.log(&format!("本地语音未启动（{}），仍可进入聊天", error.message));
                                 }
                             } else {
@@ -434,12 +436,12 @@ impl ControlService {
                         let (name, action) = kind
                             .split_once('-')
                             .ok_or_else(|| ApiError::invalid("Invalid operation"))?;
-                        let index = match name {
-                            "webui" => 0,
-                            "comfy" => 1,
-                            _ => 2,
+                        let kind = match name {
+                            "comfy" => ServiceKind::Comfy,
+                            "voice" => ServiceKind::Voice,
+                            _ => return Err(ApiError::invalid("不支持的服务操作")),
                         };
-                        service.service_action(index, action == "start", &op).await
+                        service.service_action(kind, action == "start", &op).await
                     }
                 }
             };

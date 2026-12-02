@@ -1,6 +1,7 @@
 import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
-import { mangaManifest, type MangaJob, type MangaLinePolarity } from '@/api/mangaApi'
-import { fetchMangaTaskResult, mangaLineIndex } from '@/api/mangaTasks'
+import {
+  mangaManifest, type MangaJob, type MangaLinePolarity, fetchMangaTaskResult, mangaLineIndex,
+} from '@/api/mangaApi'
 import { inspectMangaImage, previewMangaLines, type MangaImage } from './mangaImage'
 import { downloadMangaPng, mangaLineResult } from './mangaResult'
 import type { ArtworkRecord } from '@/types/artwork'

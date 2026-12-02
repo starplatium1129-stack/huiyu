@@ -1,18 +1,13 @@
 import type { ComputedRef, Ref } from 'vue'
-import type { StoryOrigin } from '@/types/storyOrigin'
-import type { Scene } from '@/types/scene'
-import type { CharKey, Selections } from '@/types/promptHistory'
-import type { DirectorControlSources, DirectorControlValues } from '@/types/promptDirector'
-import type { GeneratedArtworkInput, LegacyArtworkDefaults } from '@/application/artwork/artworkSaveInput'
+import type { StoryOrigin, Scene } from '@/types/scene'
 import type {
-  DraftOutfitOverride,
-  DraftRandomVariation,
+  CharKey, Selections, DirectorControlSources, DirectorControlValues, DraftOutfitOverride,
   DraftReferenceInput,
-  SDParams,
-} from '@/utils/promptBuilderPersistence'
-import { cloneReferenceInput } from '@/utils/promptBuilderPersistence'
+} from '@/types/prompt'
+import type { GeneratedArtworkInput, LegacyArtworkDefaults } from '@/application/artwork/artworkSaveInput'
+import { type DraftRandomVariation, type SDParams, cloneReferenceInput } from '@/utils/promptBuilderPersistence'
 import type { DrawSubject, PopularCharacter, SceneBlueprint } from '@/utils/popularContent'
-import { normalizeDirectorSources, sceneDirectorSources } from '@/utils/promptDirector'
+import { normalizeDirectorSources, sceneDirectorSources } from '@/utils/promptPrimitives'
 import { sceneColorMood, sceneComposition, sceneLighting, sceneRecommendedSize, sceneShot } from '@/utils/sceneInference'
 import { normalizeArtistStyleIds } from '@/config/artistStyles'
 

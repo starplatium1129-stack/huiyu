@@ -1,4 +1,4 @@
-﻿# 部署参数、用户目录、工具更新与辅助操作。
+﻿# 部署参数、用户目录、日志与终端输出。
 # 由 deploy-desktop-quick.ps1 在入口作用域内加载。
 
 function Write-DeploymentLog([string]$Message) {
@@ -67,7 +67,201 @@ $installDir = Resolve-DesktopInstallDirectory $InstallDir
 $gatewayDir = Join-Path $installDir 'gateway'
 $configRoot = Join-Path $profileAppData 'com.aics.studio'
 . (Join-Path $root 'scripts\lib\desktop-deploy-guard.ps1')
-. (Join-Path $root 'scripts\lib\desktop-deploy-output.ps1')
+$script:DesktopStageNames = @{
+  'data preparation' = '准备数据与配置'
+  'source identity' = '计算源码指纹'
+  'Rust runtime (desktop-local)' = '编译 Rust 网关（快速档）'
+  'Rust runtime (release)' = '编译 Rust 网关（发行档）'
+  'web build and precompression' = '构建前端与预压缩'
+  'desktop UI' = '构建桌面端界面'
+  'resource cleanup tool' = '准备资源清理工具'
+  'installer assets' = '准备安装器素材'
+  'resource staging' = '暂存静态资源'
+  'remote scene recipes' = '准备远程场景配方'
+  'frontend artifact identity' = '校验前端产物指纹'
+  'Tauri native build and bundle' = '编译桌面宿主程序'
+  'build binding' = '生成构建绑定回执'
+  'cached frontend verification' = '校验前端复用缓存'
+  'data precompression' = '刷新数据预压缩'
+  'upgrade source verification' = '核对升级包构建来源'
+  'upgrade retained file selection' = '筛选可复用已安装文件'
+  'installed upgrade prerequisites' = '预检目标目录升级条件'
+  'local upgrade NSIS bundle' = '封装本机增量升级包'
+  'upgrade NSIS compression' = '压缩升级安装包'
+  'upgrade payload binding' = '绑定升级包校验清单'
+}
+
+function Format-DesktopStageName {
+  param([string]$Name)
+  $trimmed = $Name.Trim()
+  if ($script:DesktopStageNames.ContainsKey($trimmed)) { return $script:DesktopStageNames[$trimmed] }
+  return $trimmed
+}
+
+function Write-DesktopRule {
+  param([ConsoleColor]$Color = 'DarkGray')
+  Write-Host '------------------------------------------------------------' -ForegroundColor $Color
+}
+
+function Write-DesktopBanner {
+  param(
+    [string]$Version,
+    [string]$GitInfo,
+    [string]$BranchWarning,
+    [string]$InstallDir,
+    [string]$InstallState,
+    [string]$RunningState
+  )
+  Write-Host ''
+  Write-Host '============================================================' -ForegroundColor Cyan
+  Write-Host '  绘遇 HUIYU · 桌面端自动部署' -ForegroundColor Cyan
+  Write-Host '============================================================' -ForegroundColor Cyan
+  $versionLine = if ($GitInfo) { "v$Version  ($GitInfo)" } else { "v$Version" }
+  Write-Host '  · 工作区版本  ' -NoNewline -ForegroundColor DarkGray; Write-Host $versionLine -ForegroundColor White
+  if ($BranchWarning) {
+    Write-Host '  ! 分支提醒    ' -NoNewline -ForegroundColor Yellow; Write-Host $BranchWarning -ForegroundColor Yellow
+  }
+  Write-Host '  · 安装目录    ' -NoNewline -ForegroundColor DarkGray; Write-Host $InstallDir -ForegroundColor White
+  Write-Host '  · 当前状态    ' -NoNewline -ForegroundColor DarkGray; Write-Host "$InstallState  |  $RunningState" -ForegroundColor Gray
+  Write-Host '  · 日志位置    ' -NoNewline -ForegroundColor DarkGray; Write-Host 'runtime\desktop-deploy-last.log / desktop-deploy-build.log' -ForegroundColor DarkGray
+  Write-DesktopRule
+}
+
+function Write-DesktopDecision {
+  param([string]$Mode, [string]$Reason)
+  Write-Host '  ▸ 部署方案    ' -NoNewline -ForegroundColor Cyan; Write-Host $Mode -ForegroundColor White
+  if ($Reason) {
+    Write-Host '  · 判定依据    ' -NoNewline -ForegroundColor DarkGray; Write-Host $Reason -ForegroundColor Gray
+  }
+  Write-DesktopRule
+}
+
+function Write-DesktopRelayLine {
+  param([string]$Line)
+  if (-not $Line) { return }
+  if ($Line -match '^\[([1-6]/6)\]\s*(.+)$') {
+    Write-Host "[$($Matches[1])] $($Matches[2])" -ForegroundColor Cyan
+    return
+  }
+  if ($Line -match '^\[desktop:stage\]\s*(.+?)\s*(?:\.\.\.)?$') {
+    $label = Format-DesktopStageName $Matches[1]
+    Write-Host "    ▸ $label ..." -ForegroundColor DarkCyan
+    return
+  }
+  if ($Line -match '^\[desktop:timing\]\s*(.+?):\s*([0-9.]+s)$') {
+    $label = Format-DesktopStageName $Matches[1]
+    $color = if ($label -eq '部署总耗时') { 'Green' } else { 'DarkGray' }
+    Write-Host "    ✓ $label（$($Matches[2])）" -ForegroundColor $color
+    return
+  }
+  if ($Line -match '^\[desktop:(direct|catalog|ok)\]\s*(.+)$') {
+    Write-Host "  ✓ $($Matches[2])" -ForegroundColor Green
+    return
+  }
+  if ($Line -match '^\[desktop:(auto|detect)\]\s*(.+)$') {
+    Write-Host "  ▸ $($Matches[2])" -ForegroundColor Cyan
+    return
+  }
+  if ($Line -match '^\[desktop:(cleanup|cache)\]\s*(.+)$') {
+    Write-Host "    · $($Matches[2])" -ForegroundColor DarkGray
+    return
+  }
+  if ($Line -match '^\[desktop:(recovery|warn)\]\s*(.+)$') {
+    Write-Host "  ! $($Matches[2])" -ForegroundColor Yellow
+    return
+  }
+  if ($Line -match '^\[desktop:detail\]\s*(.*)$') {
+    Write-Host "    | $($Matches[1])" -ForegroundColor DarkRed
+    return
+  }
+  if ($Line -match '^\[desktop:failed\]\s*(.+)$') {
+    Write-Host "  ✗ $($Matches[1])" -ForegroundColor Red
+    return
+  }
+  if ($Line -match '^DESKTOP_') {
+    Write-Host "  ✗ $Line" -ForegroundColor Red
+    return
+  }
+}
+
+function Write-DesktopSummary {
+  param(
+    [ValidateSet('success', 'cancelled', 'busy', 'error')][string]$Kind,
+    [string]$Title,
+    [string[]]$Details = @()
+  )
+  $color = switch ($Kind) {
+    'success' { 'Green' }
+    'cancelled' { 'Yellow' }
+    'busy' { 'Yellow' }
+    default { 'Red' }
+  }
+  $icon = switch ($Kind) {
+    'success' { '✓' }
+    'cancelled' { '!' }
+    'busy' { '!' }
+    default { '✗' }
+  }
+  Write-Host ''
+  Write-DesktopRule -Color $color
+  Write-Host "  $icon $Title" -ForegroundColor $color
+  foreach ($item in $Details) {
+    if ($item) { Write-Host "    $item" -ForegroundColor Gray }
+  }
+  Write-DesktopRule -Color $color
+}
+
+function Invoke-DesktopNpm {
+  param(
+    [string[]]$Arguments,
+    [switch]$PrettyConsole
+  )
+  # Windows PowerShell turns native stderr into ErrorRecord objects. Stream it
+  # as progress text and judge success only by the native process exit code.
+  $previousPreference = $ErrorActionPreference
+  $npmCommand = Get-Command npm.cmd -CommandType Application -ErrorAction Stop
+  $detailPath = Join-Path $root 'runtime\desktop-deploy-build.log'
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $detailPath) | Out-Null
+  $detailStream = [IO.File]::Open($detailPath, [IO.FileMode]::Append, [IO.FileAccess]::Write, [IO.FileShare]::ReadWrite)
+  $detailWriter = New-Object IO.StreamWriter($detailStream, (New-Object Text.UTF8Encoding($false)))
+  try {
+    $detailWriter.WriteLine(("`n[{0:yyyy-MM-dd HH:mm:ss}] npm {1}" -f (Get-Date), ($Arguments -join ' ')))
+    $ErrorActionPreference = 'Continue'
+    & $npmCommand.Source @Arguments 2>&1 | ForEach-Object {
+      $line = $_.ToString()
+      $detailWriter.WriteLine($line)
+      if ($line -match '^\[desktop:(stage|timing)\]') {
+        if ($PrettyConsole) {
+          Write-DesktopRelayLine $line
+          if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog $line }
+        } else {
+          Write-Host $line
+        }
+      } elseif ($line -match '^error(?:\[|:|\s)|^npm (?:ERR!|error)') {
+        if ($PrettyConsole) {
+          Write-Host "    | $line" -ForegroundColor DarkRed
+          if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog "[desktop:detail] $line" }
+        } else {
+          Write-Host $line
+        }
+      }
+    }
+    $buildExitCode = $LASTEXITCODE
+  } finally { $ErrorActionPreference = $previousPreference; $detailWriter.Dispose() }
+  if ($buildExitCode -ne 0) {
+    if ($PrettyConsole) {
+      Write-Host '  ✗ 构建输出末尾（最近 20 行）：' -ForegroundColor Red
+      Get-Content -LiteralPath $detailPath -Tail 20 -Encoding UTF8 | ForEach-Object {
+        Write-Host "    | $_" -ForegroundColor DarkRed
+        if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog "[desktop:detail] $_" }
+      }
+    } else {
+      Write-Host '[desktop:detail] 构建输出末尾：' -ForegroundColor Red
+      Get-Content -LiteralPath $detailPath -Tail 20 -Encoding UTF8 | ForEach-Object { Write-Host "[desktop:detail] $_" }
+    }
+    throw "桌面构建/封装失败（退出码 $buildExitCode）；未关闭应用。完整输出：$detailPath"
+  }
+}
 $deploymentLogPath = Resolve-DesktopChildPath -Root $root -Relative $logRelative
 New-Item -ItemType Directory -Path (Split-Path -Parent $deploymentLogPath) -Force | Out-Null
 function Publish-DeploymentLog {
@@ -183,164 +377,4 @@ function Start-DesktopClientAndWait {
   Write-Host "  ✓ 宿主与 Rust 网关已就绪，$visible（PID $($startup.hostPid)）" -ForegroundColor Green
   Write-DeploymentLog "[desktop:ok] 宿主与 Rust 网关已就绪，$visible（PID $($startup.hostPid)）"
   return [pscustomobject]@{ hostPid = $startup.hostPid; visible = $visible }
-}
-function Get-DesktopProductVersion {
-  (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
-}
-function Get-DesktopGitSummary {
-  $git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue
-  if (-not $git) { return [pscustomobject]@{ Text = ''; Warning = '' } }
-  try {
-    $branch = (& $git.Source -C $root branch --show-current 2>$null | Out-String).Trim()
-    $head = (& $git.Source -C $root rev-parse --short HEAD 2>$null | Out-String).Trim()
-    $dirty = (& $git.Source -C $root status --porcelain 2>$null | Out-String).Trim()
-    $label = if ($branch) { $branch } else { 'detached' }
-    $suffix = if ($dirty) { ' · 有未提交改动' } else { '' }
-    $text = if ($head) { "分支 $label @ $head$suffix" } else { "分支 $label$suffix" }
-    $warning = if ($branch -and $branch -ne 'main') { "当前位于分支 $branch（建议在 main 工作区执行桌面部署）" } else { '' }
-    return [pscustomobject]@{ Text = $text; Warning = $warning }
-  } catch {
-    return [pscustomobject]@{ Text = ''; Warning = '' }
-  }
-}
-function Get-DesktopDirectInstallEligibility {
-  $version = Get-DesktopProductVersion
-  if ($installDir -notmatch '^[a-zA-Z]:\\.+') {
-    return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '安装路径不是本机子目录，需通过安装包处理' }
-  }
-  $hostPath = Resolve-DesktopChildPath -Root $installDir -Relative 'ai-cg-studio-desktop.exe'
-  $uninstaller = Resolve-DesktopChildPath -Root $installDir -Relative 'uninstall.exe'
-  if (-not [IO.File]::Exists($hostPath)) {
-    return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '未检测到已安装的桌面宿主，需使用完整安装包' }
-  }
-  $installedVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($hostPath).ProductVersion
-  if (-not [IO.File]::Exists($uninstaller)) {
-    return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = '缺少卸载程序，需通过安装包修复登记' }
-  }
-  if ($installedVersion -ne $version) {
-    return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = "版本变化（已装 v$installedVersion → 目标 v$version），需通过升级包更新安装登记" }
-  }
-  $versions = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AI-CG-Studio', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\AI-CG-Studio') |
-    ForEach-Object { Get-ItemProperty -LiteralPath $_ -ErrorAction SilentlyContinue } |
-    Where-Object { $_.InstallLocation -and (Resolve-DesktopInstallDirectory $_.InstallLocation) -ieq $installDir } |
-    Select-Object -ExpandProperty DisplayVersion -Unique
-  if (@($versions).Count -ne 1 -or $versions -ne $version) {
-    return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = '系统卸载登记版本与目标版本不一致，需通过安装包同步登记' }
-  }
-  $webview = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
-  foreach ($prefix in @('HKLM:\Software','HKLM:\Software\WOW6432Node','HKCU:\Software','HKCU:\Software\WOW6432Node')) {
-    $installedWebview = (Get-ItemProperty -LiteralPath "$prefix\Microsoft\EdgeUpdate\Clients\$webview" -ErrorAction SilentlyContinue).pv
-    $parsed = $null
-    if ([Version]::TryParse($installedWebview, [ref]$parsed) -and $parsed.Major -gt 0) {
-      return [pscustomobject]@{ Eligible = $true; InstalledVersion = $installedVersion; Reason = "已登记同版本（v$version）安装，可直接按清单快速直写差异" }
-    }
-  }
-  return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = '未检测到 WebView2 运行时，需通过安装包引导安装' }
-}
-function Test-DesktopDirectInstall {
-  return (Get-DesktopDirectInstallEligibility).Eligible
-}
-
-function Invoke-BoundDirectDeployment([string]$Action, [string]$Id, [string]$Sha256) {
-  $arguments = @((Join-Path $root 'scripts\lib\desktop-direct-install.ts'), $Action, $root, $installDir, $Id)
-  if ($Sha256) { $arguments += $Sha256 }
-  $output = & node @arguments 2>&1
-  if ($LASTEXITCODE -ne 0) { throw "本机绑定部署失败：$($output -join ' ')" }
-  return ($output | Out-String | ConvertFrom-Json)
-}
-function Find-CurrentFullInstaller {
-  $version = Get-DesktopProductVersion
-  $name = "AI-CG-Studio_${version}_x64-full-setup.exe"
-  $searchRoots = @((Join-Path $root 'runtime\desktop-updates'), $root)
-  if ($env:USERPROFILE) { $searchRoots += (Join-Path $env:USERPROFILE 'Downloads') }
-  $desktop = $profileDesktop
-  if ($desktop) { $searchRoots += $desktop }
-  foreach ($directory in ($searchRoots | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) } | Select-Object -Unique)) {
-    $candidate = Join-Path $directory $name
-    if (Test-Path -LiteralPath $candidate -PathType Leaf) { return Get-Item -LiteralPath $candidate }
-  }
-  return $null
-}
-function Select-CurrentFullInstaller {
-  param([string]$State)
-  $version = Get-DesktopProductVersion
-  $full = Find-CurrentFullInstaller
-  if (-not $full) {
-    throw "检测到$State，但未找到当前版本 $version 的完整安装包。`n请下载 AI-CG-Studio_${version}_x64-full-setup.exe 及同名 .deployment.json，放到 runtime\desktop-updates 或 Downloads；也可运行 deploy-desktop.bat -UseInstaller -InstallerPath <完整包>。"
-  }
-  $manifest = "$($full.FullName).deployment.json"
-  if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) {
-    throw "完整包缺少同名部署清单：$manifest。请从发行附件保留 .deployment.json 后再部署。"
-  }
-  $verification = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.ts') verify $full.FullName 2>&1
-  if ($LASTEXITCODE -ne 0) { throw "完整安装包校验失败：$($verification -join ' ')" }
-  Write-Host "[desktop:auto] 使用当前版本完整包：$($full.FullName)" -ForegroundColor Cyan
-  Write-DeploymentLog "[desktop:auto] 使用当前版本完整包：$($full.FullName)"
-  return $full.FullName
-}
-function Complete-CurrentDeployment {
-  $allProcesses = @(Get-DesktopInstallationProcesses -InstallDir $installDir)
-  $hosts = @($allProcesses | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
-  if ($hosts.Count -gt 1 -or ($hosts.Count -eq 0 -and $allProcesses.Count -gt 0)) {
-    Write-Host "[desktop:auto] 检测到异常或重复桌面端实例（PID $($allProcesses.Id -join ', ')），正在自动清理 ..." -ForegroundColor Yellow
-    Stop-DesktopForDeployment -InstallDir $installDir -ConfigRoot $configRoot
-    $allProcesses = @()
-    $hosts = @()
-  }
-  $elapsed = '{0:F1}s' -f $script:overallTimer.Elapsed.TotalSeconds
-  if ($NoRestart) {
-    Write-DeploymentLog '[desktop:auto] 已是最新，按 -NoRestart 不启动桌面端。'
-    Write-DesktopSummary -Kind 'success' -Title "已是最新版本，无需部署（总耗时 $elapsed）" -Details @('按 -NoRestart 参数保持桌面端关闭。')
-    return 0
-  }
-  if ($hosts.Count -eq 1) {
-    $startup = Wait-DesktopDeploymentReady -InstallDir $installDir -ConfigRoot $configRoot -TimeoutSeconds 15
-    Write-DeploymentLog "[desktop:ok] 已是最新，宿主和网关正在运行（PID $($startup.hostPid)）。"
-    Write-DesktopSummary -Kind 'success' -Title "已是最新版本，无需重新安装（总耗时 $elapsed）" -Details @(
-      "宿主与 Rust 网关正在运行（PID $($startup.hostPid)）",
-      "安装目录：$installDir"
-    )
-    return 0
-  }
-  Write-Host '  ▸ 文件已是最新，无需重复安装，正在启动桌面端 ...' -ForegroundColor Cyan
-  Write-DeploymentLog '[desktop:auto] 已是最新，无需重复安装；启动或唤起桌面端并确认窗口显示。'
-  $started = Start-DesktopClientAndWait -Prefix '[desktop:auto]'
-  $elapsed = '{0:F1}s' -f $script:overallTimer.Elapsed.TotalSeconds
-  Write-DesktopSummary -Kind 'success' -Title "已是最新版本，桌面端已启动（总耗时 $elapsed）" -Details @(
-    "运行状态：$($started.visible)（PID $($started.hostPid)）",
-    "安装目录：$installDir"
-  )
-  return 0
-}
-
-function Test-DirectDeploymentCurrent($Plan) {
-  return $Plan.mode -eq 'current' -and
-    (Test-Path -LiteralPath (Join-Path $installDir '.huiyu-installed-resources.json') -PathType Leaf) -and
-    -not ($SyncLocalModels -or $AdoptProjectCatalog -or $referenceIdList.Count)
-}
-
-
-function Find-StaleDeploymentScript {
-  # Node 24 executes scripts/**/*.ts natively; only browser tools and the standalone QQ worker need emitted JS.
-  $receipt = Join-Path $root '.cache\typescript-build\browser.json'
-  if (-not (Test-Path -LiteralPath $receipt -PathType Leaf)) { return $receipt }
-  $qqSource = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mts'
-  $qqOutput = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mjs'
-  if ((Test-Path -LiteralPath $qqSource -PathType Leaf)) {
-    if (-not (Test-Path -LiteralPath $qqOutput -PathType Leaf)) { return 'scripts\maintenance\qq-sdk-worker.mts' }
-    if ((Get-Item -LiteralPath $qqSource).LastWriteTimeUtc -gt (Get-Item -LiteralPath $qqOutput).LastWriteTimeUtc) {
-      return 'scripts\maintenance\qq-sdk-worker.mts'
-    }
-  }
-}
-
-function Update-DesktopDeploymentScripts {
-  # The parent has already validated the scripts before selecting a plan.
-  if ($DeferRestart) { return }
-  $stale = Find-StaleDeploymentScript
-  if (-not $stale) { return }
-  Write-Host "  · 更新部署辅助脚本（$stale） ..." -ForegroundColor DarkGray
-  Push-Location $root
-  try { Invoke-DesktopNpm -Arguments @('run','build:runtime') -PrettyConsole:$true }
-  finally { Pop-Location }
 }

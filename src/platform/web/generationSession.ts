@@ -1,6 +1,6 @@
 import { ApiClientError } from '@/api/client'
-import { generationApi, type GenerationJobEnvelope } from '@/api/generationApi'
-import { mediaStatusApi } from '@/api/mediaStatusApi'
+import { generationApi, type GenerationJobEnvelope, mediaStatusApi } from '@/api/generationApi'
+import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
 export interface SDStatus { online: boolean; checkpoint: string; samplers: string[]; models: string[]; schedulers: string[]; upscalers: string[] }
 const isSdRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 function sdOptionName(value: unknown, fields: string[]): string {
@@ -23,7 +23,6 @@ function parseSDStatus(value: unknown): SDStatus {
   }
 }
 import { runtimeFetch } from '../runtimeUrl'
-import { AcceptedTaskTerminalError } from '@/api/acceptedTaskOutcome'
 export interface WebGenerationStatus {
   online: boolean; checkpoint?: string; models?: string[]; samplers?: string[]; schedulers?: string[]; upscalers?: string[]
 }

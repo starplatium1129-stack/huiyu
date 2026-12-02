@@ -1,4 +1,4 @@
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { withArtworkStaging } from '@/storage/artworkSession'
 import { useVideoStore, type VideoCtxPayload } from '@/stores/videoStore'
 import type { ArtworkRepository } from '@/storage/artworkRepository'

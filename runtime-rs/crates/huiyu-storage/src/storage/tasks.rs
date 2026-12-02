@@ -167,11 +167,19 @@ pub(super) fn execute_command(
             patch: change,
         } => Ok(patch_record(c, principal, &task_id, expected_revision, *change)?.into_value()?),
         TaskCommand::Cancel { request_key } => cancel(c, principal, &request_key),
+        TaskCommand::RetireWebui { task_id } => resolve_webui(c, principal, &task_id, None),
         TaskCommand::ResolveWebui {
             task_id,
             expected_revision,
             upstream_stopped,
-        } => resolve_webui(c, principal, &task_id, expected_revision, upstream_stopped),
+        } => {
+            if !upstream_stopped || expected_revision < 0 {
+                return Err(invalid(
+                    "Explicit WebUI stop confirmation and revision are required",
+                ));
+            }
+            resolve_webui(c, principal, &task_id, Some(expected_revision))
+        }
     }
 }
 
@@ -378,57 +386,68 @@ fn resolve_webui(
     c: &mut Context,
     principal: &str,
     id: &str,
-    expected_revision: i64,
-    upstream_stopped: bool,
+    confirmation_revision: Option<i64>,
 ) -> Result<Value> {
-    if !upstream_stopped || expected_revision < 0 {
-        return Err(invalid(
-            "Explicit WebUI stop confirmation and revision are required",
-        ));
-    }
     c.transaction(|c| {
         let mut task = require(c, principal, id)?;
-        let previous = task.metadata.get("webuiRelease");
-        if task.upstream_settled
-            && previous.is_some_and(|receipt| {
-                receipt["confirmedBy"] == principal
-                    && receipt["expectedRevision"] == expected_revision
-            })
-        {
-            return Ok(task.into_value()?);
-        }
-        if task.revision != expected_revision {
-            return Err(conflict(
-                "REVISION_CONFLICT",
-                "Task revision changed; read it again before confirming",
-            ));
-        }
-        if task.kind != TaskKind::Generation
-            || task.provider != "webui"
-            || task.recovery_state != crate::task_contract::RecoveryState::Unknown
-            || !task.submission_intent_at.is_some_and(|at| at != 0)
-            || task.upstream_settled
-        {
+        if !task.is_legacy_webui() {
             return Err(conflict(
                 "TASK_RESOLUTION_UNSAFE",
-                "Only submitted unknown WebUI tasks can be released",
+                "Only legacy WebUI tasks can be released",
             ));
         }
-        // This is the authenticated user's declaration, not a runtime probe.
-        // Preserve the original submission, media and diagnostics; never replay
-        // or globally interrupt a WebUI request to resolve this ledger entry.
-        task.metadata.insert(
-            "webuiRelease".into(),
-            json!({
-                "confirmedBy":principal, "confirmedAt":now(), "expectedRevision":expected_revision,
-                "evidence":"user-confirmation", "previousStatus":task.status,
-                "previousErrorCode":task.error_code
-            }),
-        );
-        task.status = TaskStatus::Failed;
+        let settled = task.upstream_settled && task.status.terminal();
+        if let Some(revision) = confirmation_revision {
+            // A lost confirmation response or a concurrent startup recovery can be replayed.
+            let released = task.metadata.get("webuiRelease").is_some_and(|receipt| {
+                (receipt["confirmedBy"] == principal || receipt["evidence"] == "provider-retired")
+                    && (receipt["expectedRevision"] == revision || task.revision == revision)
+            });
+            if settled && released {
+                return Ok(task.into_value()?);
+            }
+            if task.revision != revision {
+                return Err(conflict(
+                    "REVISION_CONFLICT",
+                    "Task revision changed; read it again before confirming",
+                ));
+            }
+            if settled {
+                return Err(conflict("TASK_RESOLUTION_UNSAFE", "Task is already settled"));
+            }
+        } else if settled {
+            return Ok(task.into_value()?);
+        }
+        let mut receipt = json!({
+            "expectedRevision": task.revision, "previousStatus": task.status,
+            "previousErrorCode": task.error_code, "evidence": "provider-retired"
+        });
+        if confirmation_revision.is_some() {
+            receipt["confirmedBy"] = json!(principal);
+            receipt["confirmedAt"] = json!(now());
+            receipt["evidence"] = json!("user-confirmation");
+        }
+        task.metadata.insert("webuiRelease".into(), receipt);
+        if !task.status.terminal() {
+            let cancelling = task.status == TaskStatus::Cancelling || task.cancel_requested_at.is_some();
+            task.status = if cancelling {
+                TaskStatus::Cancelled
+            } else if task.result_state == ResultState::Available {
+                TaskStatus::Succeeded
+            } else {
+                TaskStatus::Failed
+            };
+        }
         task.recovery_state = crate::task_contract::RecoveryState::Normal;
         task.upstream_settled = true;
-        task.error_code = Some("WEBUI_STOP_CONFIRMED".into());
+        if task.status != TaskStatus::Succeeded {
+            let code = if confirmation_revision.is_some() {
+                "WEBUI_STOP_CONFIRMED"
+            } else {
+                "WEBUI_RETIRED"
+            };
+            task.error_code = Some(code.into());
+        }
         if task.result_state != ResultState::Available {
             task.result_state = ResultState::Unavailable;
         }

@@ -1,5 +1,5 @@
 import type { StudioKeyframeOrigin } from '../../../types/studioProject'
-import type { KeyframeModel } from '@/api/keyframeApi'
+import type { KeyframeModel } from '@/api/directModelApi'
 
 export const canvases = {
   landscape: { label: '横幅 · 768 × 512', width: 768, height: 512 },

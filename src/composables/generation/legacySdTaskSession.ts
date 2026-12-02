@@ -2,7 +2,7 @@ import type { Ref } from 'vue'
 import { getRuntimeTaskByKey, waitForRuntimeTask, fetchRuntimeResult, runtimeResultPath, taskMessage, type TaskRecord } from '@/api/runtimeTasks'
 import type { AnimaResultContext } from '@/types/anima'
 import { ApiClientError } from '@/api/client'
-import { AcceptedTaskTerminalError } from '@/api/acceptedTaskOutcome'
+import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
 
 /** Display projection of one runtime attempt; the runtime's task state stays authoritative. */
 export function runtimeSdFailure(error: unknown, stopped: boolean, accepted: boolean, cancelRequested: boolean) {

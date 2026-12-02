@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { ref, onScopeDispose, onDeactivated } from 'vue'
 import { useVideoStore } from '@/stores/videoStore'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import { confirmAction } from '@/composables/useConfirm'
 const store = useVideoStore(), busy = ref(false), error = ref('')
 let confirmation: AbortController | undefined

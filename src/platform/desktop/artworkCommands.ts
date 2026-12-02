@@ -1,7 +1,8 @@
 import { WorkspaceRequestError } from '../../api/workspace.ts'
 import { ArtworkMutationUnconfirmedError } from '../../application/artwork/artworkMutationOutcome.ts'
 import { parseArtworkSearchSummaries } from '../../application/artwork/searchIndex.ts'
-import { parseArtworkRecords, type ArtworkRecord } from '../../types/artwork.ts'
+import { parseArtworkRecords } from '../../application/artwork/artworkRepository.ts'
+import type { ArtworkRecord } from '../../types/artwork.ts'
 
 interface Command { kind: string; operationId: string; [key: string]: unknown }
 type Request = <T>(command: Record<string, unknown>) => Promise<T>

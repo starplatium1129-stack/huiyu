@@ -33,7 +33,7 @@ import { contentMotion as vContentMotion } from '@/directives/contentMotion'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import type { ArtworkRecord } from '@/types/artwork'
-import type { HistoryRecipeParts, HistoryReuseSelection } from '@/types/historyReuse'
+import type { HistoryRecipeParts, HistoryReuseSelection } from '@/types/prompt'
 const props = defineProps<{ record: ArtworkRecord; busy: boolean; loading: boolean; error: string }>()
 const emit = defineEmits<{ apply: [selection: HistoryReuseSelection]; cancel: []; retry: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null), mode = ref<'full' | 'parts'>('full')

@@ -1,5 +1,8 @@
 import { computed, onDeactivated, onScopeDispose, reactive, ref, shallowRef, watch, type Ref } from 'vue'
-import type { AnimaGenerationState } from '@/types/anima'
+import type {
+  AnimaGenerationState, AnimaCompositionCapabilities, AnimaCompositionRequest,
+  AnimaPromptRegion, AnimaRegionPreset,
+} from '@/types/anima'
 import type { AnimaSubmission } from './animaSessionContract'
 import type { useAnimaSession } from './useAnimaSession'
 import { apiClient } from '@/api/client'
@@ -7,9 +10,6 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { ANIMA_REGION_PROMPT_LIMIT, ANIMA_SKETCH_MAX_BYTES, MAX_ANIMA_REGIONS,
-  type AnimaCompositionCapabilities, type AnimaCompositionRequest,
-  type AnimaPromptRegion, type AnimaRegionPreset } from '@/types/animaComposition'
 
 type Sketch = { blob: Blob; name: string; url: string; width: number; height: number }
 export interface AnimaCompositionBindings {
@@ -187,3 +187,9 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     selectSketch, removeSketch, addRegion, removeRegion, applyPreset, updateBounds, generate }
 }
 export type AnimaCompositionSession = ReturnType<typeof useAnimaComposition>
+
+export const MAX_ANIMA_REGIONS = 4
+
+export const ANIMA_REGION_PROMPT_LIMIT = 1200
+
+export const ANIMA_SKETCH_MAX_BYTES = 16 * 1024 * 1024

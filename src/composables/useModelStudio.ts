@@ -1,5 +1,5 @@
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
-import { downloadBlob } from '../utils/downloadBlob'
+import { downloadBlob } from '../utils/artworkDownload'
 import { writeProfileLocal, type ProfileWriteReceipt, profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { computed, onUnmounted, reactive, ref, shallowRef } from 'vue'
 import { apiClient } from '../api/client.ts'
@@ -11,7 +11,7 @@ import {
 import { validateAdapterProfile, type Live2DAdapterProfile } from '../live2d/adapterProfile.ts'
 import type { Live2DModelHandle, Live2DStageSession } from '../live2d/types.ts'
 import { getCompanionCharacter, resolveCompanionAvatar } from '../utils/companionRegistry.ts'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment.ts'
+import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 
 interface SavedModel { id: string; revision: string; fingerprint: string; profile: Live2DAdapterProfile; disabled?: boolean; canRollback?: boolean }

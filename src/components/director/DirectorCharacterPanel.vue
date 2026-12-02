@@ -86,7 +86,6 @@ import CharacterPortrait from '@/components/library/CharacterPortrait.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 const loadPopularCharacterPicker = () => import('@/components/popular/PopularCharacterPicker.vue')
 import type { PopularCharacter } from '@/utils/popularContent'
-import '@/assets/css/director/components/DirectorCharacterPanel.css'
 
 defineProps<{
   engine: string
@@ -141,3 +140,67 @@ function selectStudio() {
   else emit('selectSource', 'studio')
 }
 </script>
+
+<style>
+@reference "../../assets/css/tailwind.css";
+  /* ============================================================
+   DirectorCharacterPanel 面板样式 —— 随 defineAsyncComponent 组件懒加载
+   （2026-08-27 P0 审计分产：自 director/panels.css 规则级切出，
+    保留选择器层叠；基础声明由 Tailwind 工具类编译。此文件按需加载）
+   ============================================================ */
+  /* Character */
+  .pb .char-row { @apply tw:flex tw:gap-s-3; }
+  .pb .traits-row { @apply tw:flex tw:gap-s-2 tw:flex-wrap tw:mt-s-3; }
+  .pb .trait-chip { padding: 3px var(--s-3); background: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent-soft)); border: 1px solid color-mix(in srgb, var(--border-soft) 80%, var(--accent-soft)); @apply tw:rounded-pill; font:inherit; @apply tw:text-label-sm tw:text-primary tw:cursor-pointer; transition: border-color var(--motion-hover), color var(--motion-hover), background var(--motion-hover), transform var(--motion-press) var(--ease-out); }
+  .pb .trait-chip:hover:not(:focus-visible) { @apply tw:border-strong tw:text-primary; background: transparent; box-shadow: none; }
+  .pb .traits-row:empty { @apply tw:mt-0; }
+  .pb .char-source { width:fit-content; max-width:100%; margin-bottom:var(--s-3); }
+  .pb .char-source-btn { min-width:0; text-align:center; }
+  .pb .char-source-label { @apply tw:whitespace-nowrap; }
+  .pb .char-source-btn > span { @apply tw:min-w-0; }
+  .pb .char-source-icon {
+    @apply tw:w-[16px] tw:h-[16px] tw:shrink-0;
+    color: currentColor;
+  }
+  .pb .trait-chip.active {
+    background:var(--bg-elevated); @apply tw:text-primary;
+    box-shadow:var(--shadow-sm);
+  }
+  /* Narrow expert rails keep complete labels instead of a column of characters. */
+  @container (max-width: 360px) {
+    .pb .char-source { @apply tw:w-full; }
+    .pb .char-source-btn { flex: 1 1 0; padding-inline: var(--s-2); }
+    .pb .char-source-icon { @apply tw:hidden; }
+  }
+
+/* 肖像下方留出独立的名字页签，双人选项在同一行保留两位角色。 */
+.pb .studio-character-gallery { @apply tw:grid; grid-template-columns:repeat(2,minmax(0,192px)); @apply tw:gap-s-2; }
+.pb .char-btn.studio-character-choice { @apply tw:relative tw:flex tw:flex-col tw:items-stretch tw:p-0 tw:gap-0 tw:overflow-hidden tw:whitespace-normal tw:text-left; box-shadow:none; }
+.pb .studio-character-art { @apply tw:flex tw:min-w-0; }
+.pb .studio-character-art .character-portrait { @apply tw:w-full tw:h-auto; max-height:176px; aspect-ratio:1 / 1; border:0; border-radius:0; }
+.pb .studio-character-art .character-portrait img { transform:none; object-position:center 18%; }
+.pb .studio-character-copy { @apply tw:flex tw:flex-col tw:gap-s-1; padding:var(--s-2) var(--s-3); }
+.pb .studio-character-copy strong { @apply tw:text-primary tw:text-body tw:leading-label; }
+.pb .studio-character-copy small { @apply tw:text-secondary tw:text-body-sm tw:leading-label tw:font-normal; }
+.pb .studio-character-check { @apply tw:absolute tw:top-s-2 tw:right-s-2 tw:w-[24px] tw:h-[24px] tw:p-[4px] tw:text-primary; background:var(--bg-surface); border:1px solid var(--border-strong); @apply tw:rounded-pill; }
+.pb .studio-character-check-enter-active { transition:transform var(--motion-surface) var(--spring-soft),opacity var(--motion-control) var(--ease-out); }
+.pb .studio-character-check-leave-active { transition:transform var(--motion-control) var(--ease-out),opacity var(--motion-control) var(--ease-out); }
+.pb .studio-character-check-enter-from,.pb .studio-character-check-leave-to { opacity:0; transform:translateY(3px) scale(.72); }
+.pb .studio-character-gallery:has(:focus-visible) .studio-character-check { transition:none; }
+.pb .studio-character-choice:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
+.pb .char-btn.studio-character-choice { @apply tw:rounded-lg tw:border-soft; background:var(--bg-surface); transition:transform var(--motion-hover) var(--ease-out); }
+.pb .char-btn.studio-character-choice.active { @apply tw:border-strong; box-shadow:var(--shadow-sm); }
+.pb .studio-character-copy { padding-block:var(--s-3); }
+@media (hover:hover) and (pointer:fine) {
+  .pb .char-btn.studio-character-choice:hover:not(:focus-visible) { transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root:not([data-motion='full']) .pb .char-btn.studio-character-choice { transition:none; transform:none; }
+  :root:not([data-motion='full']) .pb .studio-character-check { transition:none; }
+}
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .pb .studio-character-check { transition:none; }
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .pb .char-btn.studio-character-choice { transition:none; transform:none; }
+.pb .studio-traits-label { margin:var(--s-4) 0 0; @apply tw:text-secondary tw:text-body-sm; }
+.pb .studio-traits-label + .traits-row { @apply tw:mt-s-2; }
+.pb .trait-chip { @apply tw:min-h-[32px] tw:text-body-sm; }
+</style>

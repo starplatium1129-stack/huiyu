@@ -1,12 +1,10 @@
 import type { PromptPlan, PromptSceneContext } from '../types/prompt'
 import { sceneLighting, sceneShot } from './sceneInference.ts'
-import { authoredSceneCaption } from './promptCaption.ts'
-import { lightingOverride, lightingTokenId } from './promptLighting.ts'
+import { authoredSceneCaption, lightingOverride, lightingTokenId, resolveCameraTags } from './promptDirection.ts'
 import { kreaSetting, matchingRandomSetting } from './randomSceneSettings.ts'
 import { tokenize } from './promptPrimitives.ts'
-import { isGarmentToken } from './popularIdentity.ts'
+import { isGarmentToken } from './wardrobeContent.ts'
 import { QUALITY_WORDS } from './promptDiagnostics.ts'
-import { resolveCameraTags } from './promptCamera.ts'
 import { SHOT, LIGHTING } from '../config/promptConstants.ts'
 import { CANONICAL_OUTFITS } from './canonicalOutfits.ts'
 import { proseToken, normalizeProseKey, actionPhrase, outfitPhrase, moodPhrase, compactMood, cameraPhrase, lightPhrase, environmentPhrase, isEnvironmentKey, removeIndoorSkyPhrases } from './promptPhraseTables.ts'
@@ -187,7 +185,6 @@ function atmosphereSentence(direction: string, atmosphere: string, palette: stri
   return parts.length ? sentence(parts.join(', ')) : ''
 }
 
-
 function outfitPhrases(plan: PromptPlan): string[] {
   if (plan.outfitProse) return [clean(plan.outfitProse)]
   const keys = new Set([...plan.exactControls, ...plan.sceneVisualFragments, ...plan.manual].map(normalizeProseKey))
@@ -210,7 +207,6 @@ function outfitPhrases(plan: PromptPlan): string[] {
     .map(proseToken)
     .filter(Boolean)
 }
-
 
 function mappedPhrases(value: unknown, mappings: ReadonlyArray<readonly [RegExp, string]>): string[] {
   const text = String(value || '').trim()

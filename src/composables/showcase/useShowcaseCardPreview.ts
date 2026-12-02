@@ -1,6 +1,5 @@
 import { computed, onActivated, onDeactivated, onScopeDispose, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { cardPreviewImage } from '@/utils/cardPreviewImage'
 
 interface ImageObserver {
   visible: (value: boolean) => void
@@ -115,6 +114,7 @@ async function createPreview(source: string, width: number, signal: AbortSignal)
     const providedWidth = Number(response.headers.get('X-Huiyu-Preview-Width'))
     if (providedWidth > 0) return { blob, width: providedWidth }
     // Earlier gateways ignore the size query and return the original.
+    const { cardPreviewImage } = await import('@/utils/imageThumb')
     return await cardPreviewImage(blob, width, bounded)
   } finally {
     workers--

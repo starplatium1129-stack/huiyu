@@ -1,5 +1,5 @@
 import { readKreaStyles, kreaStyleState } from '@/utils/kreaStyleSelection'
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { parseHistoryRecipe } from '@/utils/historyRecipe'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
 import type { AnimaGenerationState } from '@/types/anima'
@@ -7,7 +7,8 @@ import type { ArtworkRecord } from '@/types/artwork'
 import { getCurrentInstance, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, toRaw, type Ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import type { DrawEngine } from '@/storage/settingsRepository'
-import { parseOutfitOverride, restoreHistorySceneStory } from '@/utils/promptBuilderPersistence'
+import { parseOutfitOverride } from '@/utils/wardrobeContent'
+import { restoreHistorySceneStory } from '@/utils/promptBuilderPersistence'
 import {
   findBlueprint as findPopularBlueprint,
   findCharacter as findPopularCharacter,
@@ -17,7 +18,7 @@ import { ANIMA_LORA_BY_CHARACTER, type useAnimaSession } from '@/composables/gen
 import { confirmAction } from '@/composables/useConfirm'
 import { useToast } from '@/composables/useToast'
 import { snapshotHistoricalRecipe } from '@/utils/recipeComparison'
-import type { HistoryRecipeParts, HistoryReuseSelection } from '@/types/historyReuse'
+import type { HistoryRecipeParts, HistoryReuseSelection } from '@/types/prompt'
 import { ArtworkMutationUnconfirmedError, ArtworkTrashConflictError } from '@/application/artwork/artworkMutationOutcome'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>

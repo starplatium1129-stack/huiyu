@@ -3,18 +3,14 @@ import { useResizeObserver } from '@vueuse/core'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { fetchRuntimeResult, isRuntimeResultPath } from '@/api/runtimeTasks'
+import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { CHAT_ROOM_BG_KEY } from '@/utils/storageKeys'
 import {
-  clearChatRoomBackground,
-  loadChatRoomBackgrounds,
-  setChatRoomBackground,
-  updateChatRoomBackground,
-  type ChatRoomBackgroundEntry,
-  type ChatRoomBackgroundStore,
-} from '@/utils/chatRoomBackgrounds'
-import type { CompanionChatImage } from '@/types/companionDrawing'
-import type { ChatUserProfile } from '@/utils/chatUserProfile'
+  clearChatRoomBackground, loadChatRoomBackgrounds, setChatRoomBackground,
+  updateChatRoomBackground, type ChatRoomBackgroundEntry, type ChatRoomBackgroundStore,
+  type ChatUserProfile,
+} from '@/storage/chatPreferences'
+import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from './chatStorageTypes'
 import { chatRoomDismissGuardKey, useConversationReading, type ChatRoomDismissGuard } from './chatWindowHelpers'
 
@@ -355,7 +351,7 @@ export function useChatRoomBackground(activeChar: Ref<string>) {
       let blob = id ? await artworkRepository.getImage(id, controller.signal).catch(() => null) : null
       if (controller.signal.aborted || disposed) return
       if (!blob && isRuntimeResultPath(image.path)) {
-        blob = await fetchRuntimeResult(image.path, controller.signal).catch(() => null)
+        blob = await import('@/api/runtimeTasks').then(api => api.fetchRuntimeResult(image.path, controller.signal)).catch(() => null)
       }
       if (controller.signal.aborted || disposed) return
       if (blob && blob.size && blob.type.startsWith('image/')) {

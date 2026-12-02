@@ -1,7 +1,6 @@
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
-import { assertStoredChatVersion } from '../storage/chatVersionStorage.ts'
+import { assertStoredChatVersion, chatResetRevision } from '../storage/chatMaintenance.ts'
 import { CHAT_MEMORY_KEY } from './storageKeys.ts'
-import { chatResetRevision } from './chatReset.ts'
 import {
   emptyChatMemoryState as emptyState, normalizeChatMemoryState as normalizeState,
   mergeChatMemoryStates as mergeStates, type ChatMemoryState,

@@ -2,7 +2,7 @@ import { computed, shallowReactive } from 'vue'
 import { catalogApi } from '../api/catalogApi'
 import { parseSceneBlueprints, parseSceneBlueprintsAsync, type SceneBlueprint } from '../utils/popularContent.ts'
 import { requireDataCollection } from '../utils/dataRecords.ts'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment'
+import { isLocalStudioHost } from '../platform/desktop/hostApi'
 
 /** Only requested characters enter reactive state; remote fallback shares in-flight parsing. */
 export function useBlueprintCatalog(fetchFallback: () => Promise<unknown>) {

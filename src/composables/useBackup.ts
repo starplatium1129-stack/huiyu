@@ -1,12 +1,11 @@
 import { flushProfileWrites, profileLocalStorage as localStorage, profileDraftStorage as sessionStorage } from '../platform/web/profileStorage.ts'
 import { readChatArchive, withChatArchiveMutation } from '@/storage/chatArchiveRepository'
 import { CHAT_ARCHIVE_KEY, serializeChatArchive } from '@/utils/chatArchive'
-import { withArtworkMutation } from '@/storage/artworkMutation'
+import { withArtworkMutation, collectImageReferences, readBrowserImageReferences } from '@/storage/artworkMutation'
 import { withArtworkCleanup, assertArtworkCleanupCurrent, readArtworkCleanupImageReferences } from '@/storage/artworkSession'
 import type { BackupExportProgress } from '@/utils/backupExport'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import { version as appVersion } from '../../package.json'
-import { collectImageReferences, readBrowserImageReferences } from '@/utils/storageReferences'
 import { computed, ref, getCurrentInstance, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { readWebBackupLibrary, readWebBackupCleanup, readWebBackupImages, deleteWebBackupImages } from '../platform/web/profileBackupSource'
@@ -141,7 +140,6 @@ function readLastBackupAt(): number {
     return Number.isFinite(value) && value > 0 ? value : 0
   } catch { return 0 }
 }
-
 
 async function collectSettings(check: () => void, signal: AbortSignal): Promise<Record<string, string>> {
   // 活键统一登记在 src/utils/storageKeys.ts：精确键 + 训练动态前缀。

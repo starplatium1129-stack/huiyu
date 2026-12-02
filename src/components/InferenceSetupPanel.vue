@@ -156,15 +156,14 @@ import { RouterLink, useRoute } from 'vue-router'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
-import { setupTransferPhase } from '@/utils/setupOperationProgress'
+import {
+  setupTransferPhase, formatSetupBytes, videoReturnLocation, firstDrawingRoute,
+} from '@/utils/localSetupPreparation'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CompanionWorkspaceSettings from './CompanionWorkspaceSettings.vue'
 import { useInferenceSetup } from '@/composables/useInferenceSetup'
 import { inferenceImportModels, type PreparedInferencePaths } from '@/api/inferenceSetupApi'
-import type { InferenceSettings } from '@/api/inferenceSettingsApi'
-import { formatSetupBytes } from '@/utils/localSetupPreparation'
-import { videoReturnLocation } from '@/utils/videoNavigation'
-import { firstDrawingRoute } from '@/utils/setupDrawingRoute'
+import type { InferenceSettings } from '@/types/generation'
 const props = defineProps<{ configured: InferenceSettings; blocked: boolean }>()
 const emit = defineEmits<{ prepared: [paths: PreparedInferencePaths]; busy: [value: boolean]; working: [value: boolean]; activated: [] }>()
 const route = useRoute()

@@ -1,7 +1,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { loadChatCards, announceChatCardsChanged, onChatCardsChanged, type ChatCard } from '@/utils/chatCards'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import { useChatRoomDismissGuard } from './chatWindowHelpers'
 import {
   fetchChatCardExport,

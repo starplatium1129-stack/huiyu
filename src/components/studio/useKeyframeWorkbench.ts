@@ -1,7 +1,7 @@
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue'
-import { cancelKeyframe, generateKeyframe, listKeyframeModels } from '@/api/keyframeApi'
-import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/api/acceptedTaskOutcome'
-import { DirectRequestRejected } from '@/api/directGenerationRequests'
+import { cancelKeyframe, generateKeyframe, listKeyframeModels } from '@/api/directModelApi'
+import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
+import { DirectRequestRejected } from '@/api/directImageApi'
 import type { captureStudioProjectRepository, StudioAssetVersion, StudioProjectSnapshot } from '@/storage/studioProjectRepository'
 import { assetLabels, projectAssetIndex, referenceIssue } from './projectAssets'
 import {

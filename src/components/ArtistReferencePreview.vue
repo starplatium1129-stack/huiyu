@@ -194,8 +194,7 @@ import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.v
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { ArtistStyleEngine, ArtistStyleOption } from '@/config/artistStyles'
 import { ARTIST_TRAIT_LABELS } from '@/config/artistStyleCatalog'
-import type { ArtistSampleIndex } from '@/utils/artistSamples'
-import type { ShowcaseEntry } from '@/utils/showcaseManifest'
+import type { ArtistSampleIndex, ShowcaseEntry } from '@/utils/showcaseManifest'
 
 interface SelectedArtistView {
   id: string

@@ -1,4 +1,5 @@
-import { artworkTimestamp, parseArtworkRecords, type ArtworkRecord, type ArtworkSearchSummary } from '../../types/artwork.ts'
+import { artworkTimestamp, parseArtworkRecords } from './artworkRepository.ts'
+import type { ArtworkRecord, ArtworkSearchSummary } from '../../types/artwork.ts'
 
 export function artworkSearchText(item: ArtworkRecord): string {
   return [item.title, item.sceneTitle, item.scene, item.character, item.characterId, item.story, item.project, item.prompt]

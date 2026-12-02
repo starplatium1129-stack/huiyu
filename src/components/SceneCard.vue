@@ -57,7 +57,7 @@ import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.v
 
 import { computed, shallowRef, watch } from 'vue'
 import { sceneRecommendedSize } from '@/utils/sceneInference'
-import { cachedImageDimensions, rememberImageDimensions } from '@/utils/imageDimensions'
+import { cachedImageDimensions, rememberImageDimensions } from '@/utils/imageMedia'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 export interface SceneCardScene {

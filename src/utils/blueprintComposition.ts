@@ -1,5 +1,5 @@
-import type { BlueprintCompositionIntent } from '../types/sceneBlueprint'
-export type { BlueprintCompositionIntent } from '../types/sceneBlueprint'
+import type { BlueprintCompositionIntent } from '../types/scene'
+export type { BlueprintCompositionIntent } from '../types/scene'
 type CompositionSource = { adult?: boolean; compositionIntent?: BlueprintCompositionIntent; allowRepeatedSubject?: boolean; promptTokens?: readonly string[] }
 
 export function compositionIntent(source?: CompositionSource | null): BlueprintCompositionIntent {

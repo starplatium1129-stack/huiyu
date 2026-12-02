@@ -1,4 +1,4 @@
-import { mediaStatusApi } from '@/api/mediaStatusApi'
+import { mediaStatusApi } from '@/api/generationApi'
 import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { selectLive2DBackend } from '@/live2d/createBackend'
 import { compileAdapterProfile, ENTRANCE_MAX_MS, LEAVE_PLAY_MS } from '@/live2d/adapterProfile'

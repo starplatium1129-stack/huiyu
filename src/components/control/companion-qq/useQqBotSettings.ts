@@ -1,17 +1,10 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
-import { chatApi, type ChatGptStatus } from '@/api/chatApi'
 import {
-  companionQqApi,
-  type QqBotsResponse,
-  type QqChannelStatus,
-  type QqCharacterId,
-  type QqChatCardOption,
-  type QqChatProvider,
-  type QqOwnerBond,
-  type QqVoiceMode,
-  type QqVoiceProfile,
-  type QqVoiceServiceStatus,
-} from '@/api/companionChannelsApi'
+  chatApi, companionQqApi, type QqBotsResponse, type QqChannelStatus, type QqCharacterId,
+  type QqChatCardOption, type QqChatProvider, type QqOwnerBond, type QqVoiceMode,
+  type QqVoiceProfile, type QqVoiceServiceStatus,
+} from '@/api/chatApi'
+import type { ChatGptStatus } from '@/types/companion'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { useQqCharacterOptions, useQqServiceStatus, useQqVoiceProfileOptions } from './qqSettingsPresentation'
 

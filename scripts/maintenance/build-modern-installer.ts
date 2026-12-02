@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
-import { hashInstallerFile } from '../lib/installer-integrity.ts';
+import { hashInstallerFile } from '../lib/desktop-installer-binding.ts';
 
 import fs from 'node:fs';
 import path from 'node:path';

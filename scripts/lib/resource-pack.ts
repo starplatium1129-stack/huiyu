@@ -1,5 +1,5 @@
 import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage, errorStack } from './runtime-errors.ts';
-import type { ManifestEntry, ManifestIssue, ResourceManifest } from './resource-manifest-types.ts';
+import type { ManifestEntry, ManifestIssue, ResourceManifest } from './resource-manifest/schema.ts';
 
 /**
  * scripts/lib/resource-pack.js — 离线资源候选包暂存导出（受控复制，G10）

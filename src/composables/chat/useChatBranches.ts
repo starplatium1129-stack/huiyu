@@ -1,7 +1,10 @@
 import { createMessageId } from '@/config/characters'
-import { captureChatConversations, chatBranchArchiveKey, emptyChatConversation } from '@/utils/chatConversationStorage'
-import { applyReplyVariant, chatMessageKey, cloneChatMessages, mergeReplyVariants, replySnapshot } from '@/utils/chatMessageStorage'
-import { MAX_CHAT_DRAWINGS, type CompanionChatImage } from '@/types/companionDrawing'
+import { captureChatConversations, chatBranchArchiveKey, emptyChatConversation } from '@/utils/chatArchive'
+import {
+  applyReplyVariant, chatMessageKey, cloneChatMessages, mergeReplyVariants, replySnapshot,
+  MAX_CHAT_DRAWINGS,
+} from '@/utils/chatStorageSchema'
+import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage, ChatState } from './chatStorageTypes'
 
 export function useChatBranches(state: ChatState, canWrite: () => boolean, refresh: () => boolean, save: (merge: boolean, char: string) => boolean | undefined,

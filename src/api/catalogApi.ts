@@ -1,3 +1,4 @@
+import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient, type ApiResponseObject } from './client'
 export type CatalogKind = 'character' | 'outfit' | 'scene' | 'blueprint' | 'document'
 export interface CatalogRecord {
@@ -12,7 +13,6 @@ export interface CatalogPromptReview { policy: string; checkedFields: number; vi
 export interface CatalogReceipt { ok: true; preview: boolean; version: number; batch: string; items: Array<{ kind: CatalogKind; id: string; revision: number; removed: boolean }>; diffs: Array<{ kind: CatalogKind; id: string; before: CatalogRecord | null; after: CatalogRecord | null }>; retiredImports?: CatalogRecord[]; promptReview?: CatalogPromptReview }
 export interface CatalogSnapshot { version: 1; records: CatalogRecord[]; retired: CatalogRecord[] }
 const kinds: CatalogKind[] = ['character', 'outfit', 'scene', 'blueprint', 'document']
-const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every(item => typeof item === 'string')
 const key = (v: Record<string, unknown>) => kinds.includes(v.kind as CatalogKind) && typeof v.id === 'string' && !!v.id
 function isCatalogMetadata(v: unknown): v is Omit<CatalogRecord, 'data'> & Record<string, unknown> {

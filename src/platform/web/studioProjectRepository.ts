@@ -1,7 +1,9 @@
 import type { StudioAsset, StudioAssetVersion, StudioProject, StudioProjectSnapshot, StudioShot } from '../../../types/studioProject'
-import type { StudioProjectRepository, StudioShotEdit } from '../../application/studio/projectRepository'
-import { checkedImport, studioShotEdit, studioText, studioWorkbench } from '../../application/studio/projectRepository'
-import { imageBlobDigest } from '../../utils/imageBlobDigest'
+import {
+  type StudioProjectRepository, type StudioShotEdit, checkedImport, studioShotEdit, studioText,
+  studioWorkbench,
+} from '../../application/studio/projectRepository'
+import { imageBlobDigest } from '../../utils/imageMedia'
 import { openImageDatabase, imgGet, studioMediaPrefix, studioStores, type StoredImageRecord, type StudioStore } from './imageStore'
 import { assertWebArtworkWritable, withMigrationWrite } from './migrationBarrier'
 import { normalizeStudioMedia } from '../../application/studio/studioMedia'

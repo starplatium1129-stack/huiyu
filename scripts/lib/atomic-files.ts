@@ -2,11 +2,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { PathLike } from 'node:fs';
 
+export function readJson<T = unknown>(file: string): T {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+export function jsonText(value: unknown): string {
+  return JSON.stringify(value, null, 2) + '\n';
+}
+
 /** Candidate reports create their output directory and retain the established JSON bytes. */
 export function writeJsonAtomic(file: string, value: unknown): void {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+  fs.writeFileSync(temporary, jsonText(value), 'utf8');
   fs.renameSync(temporary, file);
 }
 

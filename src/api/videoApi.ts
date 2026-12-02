@@ -1,15 +1,13 @@
 import { apiClient } from './client'
 import type { VideoInputMode, VideoPromptPreview, VideoPromptPreviewRequest } from '../../types/videoPrompt'
-import { validVideoDriverName, type DrivingInput } from '@/types/videoDriver'
-export type { DrivingInput, VideoDriver } from '@/types/videoDriver'
+import { validVideoDriverName } from '@/application/studio/videoInputs'
+import type { DrivingInput } from '@/types/generation'
+export type { DrivingInput, VideoDriver } from '@/types/generation'
 import { isRuntimeTaskId, getRuntimeTask, cancelRuntimeTask, actOnRuntimeTask } from './runtimeTasks'
-import { taskVideoJob, taskVideoBatch, readRuntimeVideoBatch } from './runtimeVideo'
 import {
-  videoBatchResponse,
-  videoJobResponse,
-  isVideoStatusResponse,
-  isVideoStoryboard,
-} from './videoApiResponse'
+  taskVideoJob, taskVideoBatch, readRuntimeVideoBatch, videoBatchResponse, videoJobResponse,
+  isVideoStatusResponse, isVideoStoryboard,
+} from './videoRequests'
 
 export type VideoMode = VideoInputMode
 export type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
@@ -114,7 +112,6 @@ export interface VideoImageUploadResponse {
   name: string
   bytes: number
 }
-
 
 export function fetchVideoStatus(signal?: AbortSignal, modelId?: string): Promise<VideoStatusResponse> {
   const query = modelId ? '?' + new URLSearchParams({ modelId }).toString() : ''
@@ -313,7 +310,6 @@ export interface VideoBatchResponse {
   ok: true
   batch: VideoBatch
 }
-
 
 export function fetchVideoBatch(id: string, signal?: AbortSignal): Promise<VideoBatchResponse> {
   if (isRuntimeTaskId(id)) return readRuntimeVideoBatch(id, signal).then(batch => ({ ok: true, batch }))

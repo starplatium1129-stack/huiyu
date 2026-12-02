@@ -1,8 +1,8 @@
+import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient } from './client'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 
 const base = '/api/tasks/v1/companion-draw'
-const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 const batchStates = ['draft', 'running', 'paused', 'cancelling', 'cancelled', 'failed', 'succeeded']
 const jobStates = ['pending', 'running', 'accepted', 'unknown', 'cancelled', 'failed', 'succeeded']
 

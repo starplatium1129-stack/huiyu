@@ -1,7 +1,7 @@
 import { computed, ref } from 'vue'
 import { resourceApi } from '../api/resourceApi'
 import { ApiClientError } from '../api/client'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment'
+import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import type { ResourceAction, ResourceStatus } from '../../types/resources'
 
 export function useResourceLibrary(active: () => boolean) {

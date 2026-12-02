@@ -156,7 +156,6 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import '@/assets/css/model-studio.css'
 const hostId = `model-preview-${crypto.randomUUID()}`
 const studio = useModelStudio(hostId)
 const selected = ref('')
@@ -195,3 +194,73 @@ function chooseProfile(event: Event) {
   input.value = ''
 }
 </script>
+
+<style>
+@reference "../assets/css/tailwind.css";
+.model-studio { @apply tw:box-border; width: min(1080px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); @apply tw:m-auto tw:p-0 tw:text-primary; background: var(--bg-elevated); border: 1px solid var(--border-soft); @apply tw:rounded-lg; box-shadow: var(--shadow-lg); }
+.model-studio[open] { @apply tw:flex tw:flex-col; }
+.model-studio::backdrop { background: var(--art-backdrop); }
+.model-studio-heading, .model-studio-footer { @apply tw:flex tw:items-center tw:justify-between tw:gap-s-3 tw:p-s-4; flex: 0 0 auto; }
+.model-studio-footer { justify-content:flex-end; }
+.model-studio-heading { border-bottom: 1px solid var(--border-soft); }
+.model-studio-heading h2 { @apply tw:m-0 tw:text-title-sm; font-family: var(--font-serif); }
+.model-studio-heading small { @apply tw:text-secondary; }
+.model-studio-heading svg { @apply tw:w-[20px] tw:h-[20px]; }
+.model-studio-scroll { @apply tw:overflow-auto; overscroll-behavior: contain; @apply tw:min-h-0 tw:p-s-4; }
+.model-studio-grid { @apply tw:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); @apply tw:gap-s-5; }
+.model-studio label { @apply tw:grid tw:gap-s-2; margin: var(--s-2) 0; @apply tw:text-primary tw:text-body; }
+.model-studio input[type=file] { width:100%; }
+.model-studio :disabled { @apply tw:text-disabled; opacity: 1; @apply tw:cursor-not-allowed; }
+.model-card-section { min-width: 0; margin: 0 0 var(--s-4); padding: var(--s-4); border: 1px solid var(--border-soft); border-radius: var(--r-lg); background: var(--bg-surface); box-shadow: inset 0 1px 0 var(--glass-highlight); }
+.model-card-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2); margin-bottom: var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid color-mix(in srgb, var(--border-soft) 70%, transparent); }
+.model-card-title { margin: 0; font: 500 var(--fs-title-sm)/var(--lh-tight) var(--font-serif); color: var(--text-primary); }
+.model-card-subtitle { color: var(--text-muted); font: 400 var(--fs-label-xs)/var(--lh-label) var(--font-mono); }
+.model-slider-field { display: grid; gap: var(--s-1); margin: var(--s-3) 0; }
+.model-slider-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); font-size: var(--fs-label-sm); color: var(--text-secondary); }
+.model-slider-val { color: var(--text-primary); font: 500 var(--fs-mono-xs)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.model-expression-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--s-2); margin: var(--s-2) 0 var(--s-3); }
+.model-expression-card { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--bg-surface); color: var(--text-primary); text-align: left; cursor: pointer; }
+.model-expression-card:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+.model-expression-card[aria-pressed='true'] { border-color: var(--border-strong); background: var(--bg-elevated); box-shadow: var(--shadow-sm); }
+.model-expression-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated)); color: var(--accent); flex-shrink: 0; }
+.model-expression-card.is-reset .model-expression-icon { background: var(--bg-elevated); color: var(--text-secondary); }
+.model-expression-icon .archive-icon { width: 15px; height: 15px; }
+.model-expression-copy { display: grid; min-width: 0; }
+.model-expression-copy strong { font-size: var(--fs-label-sm); font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.model-expression-copy small { font-size: var(--fs-label-xs); color: var(--text-muted); }
+.model-studio p, .model-studio li { @apply tw:text-secondary tw:leading-body tw:text-body; overflow-wrap: anywhere; }
+.model-studio details { padding: var(--s-3) 0; border-bottom: 1px solid var(--border-soft); }
+.model-studio summary { display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); min-height:var(--control-height-sm); padding:var(--s-2); margin-inline:calc(-1 * var(--s-2)); border-radius:var(--r-sm); @apply tw:cursor-pointer tw:text-body tw:text-primary; }
+.model-actions { @apply tw:flex tw:flex-wrap tw:gap-s-2; }
+.model-actions .btn { @apply tw:whitespace-normal; overflow-wrap: anywhere; }
+.model-endpoints { @apply tw:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); @apply tw:gap-s-3; }
+.model-preview-panel, .model-config-panel { @apply tw:min-w-0; }
+.model-preview-frame { @apply tw:relative tw:h-[480px] tw:overflow-hidden tw:rounded-md; isolation:isolate; border:1px solid var(--border-soft); background:var(--bg-surface); }
+.model-preview-host { position:absolute; inset:0; overflow:hidden; opacity:0; transition:opacity var(--motion-surface) var(--ease-out); }
+.model-preview-frame.is-ready .model-preview-host { opacity:1; }
+.model-preview-host canvas { @apply tw:max-w-full; }
+.model-preview-feedback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:safe center; gap:var(--s-3); padding:var(--s-5); overflow:auto; overscroll-behavior:contain; text-align:center; color:var(--text-secondary); }
+.model-preview-feedback::before { content:''; position:absolute; inset:var(--s-3); border:1px dashed var(--border-soft); border-radius:var(--r-sm); pointer-events:none; }
+.model-preview-feedback > * { flex-shrink:0; }
+.model-preview-feedback > .archive-icon { width:56px; height:56px; color:var(--accent); --icon-stroke:var(--icon-stroke-xl); }
+.model-preview-feedback strong { color:var(--text-primary); font:600 var(--fs-title-sm)/var(--lh-tight) var(--font-serif); }
+.model-preview-feedback span { max-width:28ch; font-size:var(--fs-body-sm); line-height:var(--lh-body); }
+.model-preview-panel > .model-actions { margin-top:var(--s-3); }
+.model-status { @apply tw:p-s-3; background: var(--bg-surface); @apply tw:rounded-md; }
+.model-studio code { @apply tw:block; overflow-wrap: anywhere; @apply tw:text-secondary; }
+.model-parameter-list { @apply tw:max-h-[220px] tw:overflow-auto; }
+.model-studio-footer { border-top: 1px solid var(--border-soft); }
+.model-studio-footer .btn { @apply tw:shrink-0; }
+.model-studio :focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+/* Calibrating a long form must not scroll the model out of its neighboring viewport. */
+@media (min-width:721px) {
+  .model-studio-scroll { display:flex; flex:1; overflow:hidden; }
+  .model-studio-grid { flex:1; min-height:0; grid-template-rows:minmax(0,1fr); }
+  .model-preview-panel, .model-config-panel { min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding:var(--s-1); scroll-padding-block:var(--s-2); }
+}
+@media (max-width: 720px) { .model-studio-grid { grid-template-columns: minmax(0, 1fr); } .model-preview-frame { @apply tw:h-[320px]; } .model-studio-footer { @apply tw:flex-wrap; } .model-studio-footer .btn { @apply tw:w-full; } }
+/* A short desktop keeps the preview actions near the frame instead of below 480px of canvas. */
+@media (max-height:680px) { .model-preview-frame { height:clamp(180px,calc(100dvh - var(--desktop-chrome-height,0px) - 270px),320px); } }
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .model-preview-host { transition:none; }
+@media (prefers-reduced-motion:reduce) { :root:not([data-motion='full']) .model-preview-host { transition:none; } }
+</style>

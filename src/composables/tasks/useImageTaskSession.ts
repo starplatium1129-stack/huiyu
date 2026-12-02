@@ -2,12 +2,15 @@ import { computed, shallowRef } from 'vue'
 import type { TaskRecord } from '../../../types/tasks'
 import type { AnimaPublicJob } from '@/types/anima'
 import type { ArtworkRecord } from '@/types/artwork'
-import { cancelRuntimeTaskKey, getRuntimeTask, getRuntimeTaskByKey, hasRuntimeTasks, submitRuntimeTask, waitForRuntimeTask } from '@/api/runtimeTasks'
-import { acceptDirectImageRequest, cancelDirectImageRequest } from '@/api/directImageRequests'
-import { waitForDirectImageJob, jobPath, imageJob } from '@/api/directImageJobs'
-import { fetchImageTaskResult, imageTaskSettled, imageTaskMessage, type ImageTask } from '@/api/imageTask'
+import {
+  cancelRuntimeTaskKey, getRuntimeTask, getRuntimeTaskByKey, hasRuntimeTasks, submitRuntimeTask,
+  waitForRuntimeTask, fetchImageTaskResult, imageTaskSettled, imageTaskMessage, type ImageTask,
+} from '@/api/runtimeTasks'
+import {
+  acceptDirectImageRequest, cancelDirectImageRequest, waitForDirectImageJob, jobPath, imageJob,
+  DirectRequestRejected,
+} from '@/api/directImageApi'
 import { apiClient } from '@/api/client'
-import { DirectRequestRejected } from '@/api/directGenerationRequests'
 import { mossArtworkMetadata, mossArtworkRecipe } from '@/application/artwork/mossArtworkMetadata'
 import { taskArtworkId } from '@/application/artwork/taskResultIdentity'
 import { blobArtworkResult } from '@/composables/manga/mangaResult'

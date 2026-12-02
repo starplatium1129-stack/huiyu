@@ -48,7 +48,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
-import { characterParticleTheme } from '@/utils/characterParticleTheme'
+import { characterParticleTheme } from '@/utils/characterTheme'
 import { useCharacterArtManager } from '@/composables/scene/useCharacterArtManager'
 const props = defineProps<{ initialCharacterId?: string }>()
 const { selectedId, previewUrl, feedback, error, loading, saving, reading, ready, file, fileReady,

@@ -5,7 +5,7 @@ import {
   normalizeChatUserProfile,
   saveChatUserProfile,
   type ChatUserProfile,
-} from './chatUserProfile'
+} from '../storage/chatPreferences'
 import { CHAT_USER_PERSONAS_KEY } from './storageKeys'
 
 export interface UserPersona extends ChatUserProfile {

@@ -4,15 +4,13 @@ import RuntimeImage from './visual/RuntimeImage.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import type { CharacterConfig } from '@/config/characters'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { fetchRuntimeResult, isRuntimeResultPath } from '@/api/runtimeTasks'
+import { fetchRuntimeResult } from '@/api/runtimeTasks'
+import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { CHAT_CARD_SPRITES_KEY } from '@/utils/storageKeys'
 import {
-  cardEmotionLabel,
-  getCardSpriteRecord,
-  type CardSpriteEmotion,
-  type CardSpriteRecord,
+  cardEmotionLabel, getCardSpriteRecord, type CardSpriteEmotion, type CardSpriteRecord,
+  onChatCardSpritesChanged,
 } from '@/utils/chatCardSprites'
-import { onChatCardSpritesChanged } from '@/utils/chatCardSprites'
 
 const props = defineProps<{
   character: CharacterConfig

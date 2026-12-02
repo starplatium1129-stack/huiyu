@@ -1,6 +1,6 @@
 import { onBeforeUnmount, onDeactivated, ref, shallowRef, type Ref } from 'vue'
 import type { AnimaGenerationState, AnimaResult, AnimaResultContext } from '@/types/anima'
-import type { DrawEngine, HistorySnapshot } from '@/types/promptHistory'
+import type { DrawEngine, HistorySnapshot } from '@/types/prompt'
 import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
 import { historyFromResultContext } from '@/utils/resultContext'
 import { runtimeFetch } from '@/platform/runtimeUrl'

@@ -1,6 +1,6 @@
 import { ref, computed, watch, type Ref } from 'vue'
 import type { Scene } from '@/types/scene'
-import type { CharKey } from '@/types/promptHistory'
+import type { CharKey } from '@/types/prompt'
 
 /** Display controls and scene filtering, independent of drafts and generation. */
 export function usePromptSceneFilters(scenes: Readonly<Ref<Scene[]>>, char: Readonly<Ref<CharKey>>) {

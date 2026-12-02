@@ -23,7 +23,8 @@ import { sceneRecommendedSize } from '../../src/utils/sceneInference.ts';
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
   endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { character: string; loraId: string; loraStrength: number } | null;
 };
-import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types.ts';
+import type { GenerationOptions } from '../lib/generation-gateway.ts';
+import type { CandidateOptions, CandidateTask } from '../lib/generation-candidates.ts';
 type Options = CandidateOptions & { character?: string; franchise?: string; limit: number; 'scenes-only'?: boolean; 'popular-only'?: boolean };
 type SceneTask = {
   id: string; characterId: string; title: string; prompt: string; negative: string;

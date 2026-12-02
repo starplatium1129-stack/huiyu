@@ -9,6 +9,9 @@ impl TaskRuntime {
     ) -> Result<Value> {
         self.check_running()?;
         let task = Self::get(&storage, &principal, &id).await?;
+        if task.is_legacy_webui() {
+            return Err(crate::generation::webui_retired());
+        }
         if task.submission_intent_at.is_some()
             || task.cancel_requested_at.is_some()
             || task.status != TaskStatus::Queued

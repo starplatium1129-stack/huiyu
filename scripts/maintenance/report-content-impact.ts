@@ -2,7 +2,11 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
-import type { Entity, SourceRow, SceneManifestEntry, SceneRow, SceneGroup, SceneImpact, ThemeImpact, OutfitDefault, ShowcaseManifest, CurrentImpact, AddImpact } from '../lib/content-impact-current-types.ts';
+import {
+  type Entity, type SourceRow, type SceneManifestEntry, type SceneRow, type SceneGroup,
+  type SceneImpact, type ThemeImpact, type OutfitDefault, type ShowcaseManifest, type CurrentImpact,
+  type AddImpact, formatImpactReport,
+} from '../lib/content-impact-format.ts';
 
 import type { PathLike } from 'node:fs';
 
@@ -12,10 +16,9 @@ import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { collectGitChanges, validateRevision } from './content-impact-git.ts';
 import { historyImpact } from './content-impact-history.ts';
-import { canonicalSceneId, localReader, object } from '../lib/content-history-reader.ts';
+import { isSceneId, localReader, object } from '../lib/content-history-reader.ts';
 import { referenceImpact } from './content-impact-references.ts';
 import { WORKFLOWS } from '../workflow.ts';
-import { formatImpactReport } from '../lib/content-impact-format.ts';
 import { extractThemeSelectors, DEFAULT_THEME_ALLOWED } from './report-content-coverage.ts';
 import { resolveContentRoot } from '../lib/content-contract-root.ts';
 
@@ -42,7 +45,7 @@ function parse(argv: string[]) {
     }
   }
   if (opts.outfit && !opts.character) throw new Error('--outfit 必须同时指定 --character');
-  if (opts.scene && !canonicalSceneId(opts.scene)) throw new Error('--scene 必须为 canonical scNNN 或 sc1000+，不接受 sc0001 等冗余前导零');
+  if (opts.scene && !isSceneId(opts.scene)) throw new Error('--scene 必须为 canonical scNNN 或 sc1000+，不接受 sc0001 等冗余前导零');
   if (opts.base) validateRevision(opts.base);
   if (!opts.character && !opts.scene && !opts.paths.length && !opts.gitDiff && !opts.base) throw new Error('需要 --character、--scene、--path、--git-diff 或 --base');
   opts.root = path.resolve(opts.root);

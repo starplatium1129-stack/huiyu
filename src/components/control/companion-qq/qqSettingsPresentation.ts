@@ -1,6 +1,6 @@
 import { computed, type Ref } from 'vue'
 import type { StudioSelectGroup, StudioSelectOption } from '@/components/ui/StudioSelect.vue'
-import type { ChatGptStatus } from '@/api/chatApi'
+import type { ChatGptStatus } from '@/types/companion'
 import {
   qqMuseContextLimits,
   type QqChannelStatus,
@@ -10,7 +10,7 @@ import {
   type QqOwnerBond,
   type QqVoiceMode,
   type QqVoiceServiceStatus,
-} from '@/api/companionChannelsApi'
+} from '@/api/chatApi'
 
 const builtinCharacters: readonly StudioSelectOption[] = [
   { value: 'nene', label: '绫地宁宁 · nene' },

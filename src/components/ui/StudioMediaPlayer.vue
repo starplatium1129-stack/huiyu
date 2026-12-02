@@ -3,7 +3,7 @@ import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMoun
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useTaskMediaSource } from '@/composables/tasks/useTaskMediaSource'
-import { isRuntimeResultPath } from '@/api/runtimeTasks'
+import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import '@/assets/css/components/studio-slider.css'
 
 /**
@@ -268,4 +268,51 @@ onMounted(() => { document.addEventListener('fullscreenchange', syncFullscreen) 
   </figure>
 </template>
 
-<style src="@/assets/css/components/ui/StudioMediaPlayer-0.css"></style>
+<style>
+@reference "../../assets/css/tailwind.css";
+/* Shared control bases retain selector precedence and avoid repeated template payload. */
+.studio-media { @apply tw:grid tw:gap-s-2 tw:m-0 tw:min-w-0; grid-template-columns:minmax(0,1fr); }
+.studio-media-frame { @apply tw:block tw:w-full tw:[max-height:var(--media-max-height,_60vh)] tw:border tw:border-solid tw:border-soft tw:rounded-xl tw:bg-deep tw:cursor-pointer; }
+.studio-media-bar { @apply tw:flex tw:items-center tw:gap-s-2 tw:min-h-[44px] tw:py-s-1 tw:px-s-2 tw:border tw:border-solid tw:border-soft tw:rounded-lg tw:bg-surface; min-width:0; }
+.studio-media-btn { @apply tw:grid tw:place-items-center tw:[flex:0_0_34px] tw:w-[34px] tw:h-[34px] tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-md tw:bg-transparent tw:text-primary tw:cursor-pointer; }
+/* Seek track/thumb geometry and states are owned by studio-slider.css (.studio-slider-input). */
+.studio-media-seek { @apply tw:flex-auto tw:min-w-0; }
+.studio-media-time { @apply tw:flex-none tw:text-secondary tw:[font:500_var(--fs-label-sm)_var(--font-mono)] tw:tabular-nums tw:whitespace-nowrap; }
+.studio-media-transcript { @apply tw:p-s-3 tw:border tw:border-solid tw:border-soft tw:rounded-md tw:bg-surface tw:text-secondary tw:text-body-sm; min-width:0; overflow-wrap:anywhere; }
+.studio-media-error { @apply tw:m-0 tw:[color:var(--danger-text)] tw:text-label-sm; }
+
+.studio-media[data-kind='audio'] .studio-media-audio { display: none; }
+.studio-media-btn {
+  transition:none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .studio-media-btn:hover { border-color:var(--border-soft); background:var(--bg-hover); }
+}
+.studio-media-btn:disabled { color: var(--text-disabled); cursor: not-allowed; }
+.studio-media-btn .archive-icon {
+  grid-area:1 / 1;
+  width:16px;
+  height:16px;
+  transition:opacity var(--control-feedback-duration,var(--motion-press)) var(--ease-out),
+    transform var(--control-feedback-duration,var(--motion-control)) var(--spring-soft);
+}
+.studio-media-btn[data-active='false'] > .archive-icon:last-of-type,
+.studio-media-btn[data-active='true'] > .archive-icon:first-of-type {
+  opacity:0;
+  transform:scale(.75);
+}
+
+@media (max-width: 600px) {
+  .studio-media-btn { flex-basis: 40px; width: 40px; height: 40px; }
+}
+@media (pointer: coarse) {
+  .studio-media-btn { flex-basis: 44px; width: 44px; height: 44px; }
+}
+@media (forced-colors: active) {
+  .studio-media-bar { border-color: CanvasText; }
+}
+
+/* Keep the shared controls in the fullscreen subtree, with the video fitting its remaining space. */
+.studio-media:fullscreen { grid-template-rows:minmax(0,1fr) auto; padding:var(--s-3); background:var(--bg-deep); }
+.studio-media:fullscreen .studio-media-frame { min-height:0; height:100%; max-height:100%; object-fit:contain; }
+</style>

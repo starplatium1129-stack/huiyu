@@ -1,12 +1,12 @@
+import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient } from './client.ts'
 import { adoptCharacterArtManifest, characterArtManifest, type CharacterArtEntry, type CharacterArtManifest } from '../platform/characterArtState.ts'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment.ts'
+import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 
 export const CHARACTER_ART_CHANNEL = 'huiyu-character-art'
 export const CHARACTER_ART_SENDER = crypto.randomUUID()
 export type CharacterArtSavePayload = { baseVersion: string; id: string; image?: string; reset?: true }
-const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 function parseCharacterArtManifest(value: unknown): CharacterArtManifest {
   if (!object(value) || value.ok !== true || typeof value.version !== 'string' || !object(value.entries)) throw new Error('角色立绘清单格式无效')
   const entries: Record<string, CharacterArtEntry> = {}

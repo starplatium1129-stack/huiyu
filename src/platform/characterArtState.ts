@@ -1,5 +1,5 @@
 import { readonly, shallowRef } from 'vue'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment.ts'
+import { isLocalStudioHost } from './desktop/hostApi.ts'
 
 export interface CharacterArtEntry {
   revision: string

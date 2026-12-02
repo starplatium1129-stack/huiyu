@@ -2,16 +2,21 @@ mod client;
 mod health;
 pub(crate) use health::HealthProbes;
 pub mod progress;
-mod proxy;
 
 use crate::AppState;
-use axum::{Extension, Router, http::HeaderValue, routing::any};
-use base64::{Engine, engine::general_purpose::STANDARD};
-use std::sync::Arc;
+use axum::{
+    Json, Router,
+    extract::Request,
+    http::{Method, StatusCode},
+    response::{IntoResponse, Response},
+    routing::any,
+};
+use serde_json::json;
 
 pub(crate) use client::diagnostic_message;
 pub use client::{LocalUpstream, local_url};
 
+// Older clients receive empty model catalogs and checkpoint settings at these paths.
 pub(crate) const READ_PATHS: &[&str] = &[
     "/sdapi/v1/sd-models",
     "/sdapi/v1/samplers",
@@ -31,32 +36,47 @@ const BLOCKED: &[&str] = &[
     "view",
 ];
 
-struct Proxy {
-    transport: LocalUpstream,
-    sd_host: String,
-    sd_auth: Option<HeaderValue>,
-}
-
-pub fn router(config: &crate::config::Config) -> Router<AppState> {
-    router_with(Proxy {
-        transport: LocalUpstream::new(),
-        sd_host: config.sd_host.clone(),
-        sd_auth: config.sd_auth.as_ref().map(|auth| {
-            HeaderValue::try_from(format!("Basic {}", STANDARD.encode(auth)))
-                .expect("Base64 authorization contains only valid header bytes")
-        }),
-    })
-}
-
-fn router_with(proxy: Proxy) -> Router<AppState> {
+pub fn router() -> Router<AppState> {
     let mut router = Router::new();
     for path in READ_PATHS {
-        router = router.route(path, any(proxy::forward));
+        router = router.route(path, any(retired_sd_read));
     }
     for prefix in BLOCKED {
         router = router
-            .route(&format!("/{prefix}"), any(proxy::unavailable))
-            .route(&format!("/{prefix}/{{*path}}"), any(proxy::unavailable));
+            .route(&format!("/{prefix}"), any(unavailable))
+            .route(&format!("/{prefix}/{{*path}}"), any(unavailable));
     }
-    router.layer(Extension(Arc::new(proxy)))
+    router
+}
+
+async fn retired_sd_read(request: Request) -> Response {
+    if !matches!(*request.method(), Method::GET | Method::HEAD) {
+        return failure(
+            StatusCode::METHOD_NOT_ALLOWED,
+            "METHOD_NOT_ALLOWED",
+            "该原生 SD 接口不支持此请求方法",
+        );
+    }
+    Json(if request.uri().path().ends_with("/options") {
+        json!({"sd_model_checkpoint": ""})
+    } else {
+        json!([])
+    })
+    .into_response()
+}
+
+async fn unavailable(request: Request) -> Response {
+    failure(
+        StatusCode::NOT_FOUND,
+        "NOT_FOUND",
+        &format!("该接口未开放：{}", request.uri().path()),
+    )
+}
+
+fn failure(status: StatusCode, code: &str, message: &str) -> Response {
+    (
+        status,
+        Json(json!({"ok": false, "error": message, "msg": message, "code": code})),
+    )
+        .into_response()
 }

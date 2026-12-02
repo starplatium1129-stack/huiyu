@@ -1,8 +1,8 @@
 import { chatApiAddressError, chatApiPreset, chatApiVendorFor } from '@/config/chatApi'
 import { readChatPreferences } from '@/storage/chatPreferences'
 import { abortableTask } from '@/utils/abortableTask'
-import { createChatCredentials } from '@/utils/chatCredentials'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { createChatCredentials } from '@/utils/chatApiDrafts'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
 export async function interrogateChatHeaders(signal: AbortSignal, includeSecret: boolean): Promise<Record<string, string>> {
   // Only the trusted loopback runtime receives personal settings. The status

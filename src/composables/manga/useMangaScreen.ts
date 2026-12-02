@@ -1,15 +1,17 @@
 import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { ApiClientError } from '@/api/client'
-import { AcceptedTaskTerminalError } from '@/api/acceptedTaskOutcome'
-import { defaultMangaParameters, mangaManifest, mangaStatus, uploadMangaImage,
-  type MangaJob, type MangaOperation, type MangaRequest, type MangaStatus, type MangaRewrite } from '@/api/mangaApi'
+import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
+import {
+  defaultMangaParameters, mangaManifest, mangaStatus, uploadMangaImage, type MangaJob,
+  type MangaOperation, type MangaRequest, type MangaStatus, type MangaRewrite,
+  fetchMangaTaskResult, mangaTaskView,
+} from '@/api/mangaApi'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { inspectMangaImage, mangaInputSize, prepareMangaImage, readMangaSource, type MangaImage } from './mangaImage'
 import { downloadMangaPng } from './mangaResult'
 import { useMangaLines } from './useMangaLines'
 import type { ArtworkRecord } from '@/types/artwork'
-import { fetchMangaTaskResult, mangaTaskView } from '@/api/mangaTasks'
 import { MANGA_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { createImageTaskArchiver, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'

@@ -175,7 +175,7 @@ import {
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import { characterParticleTheme } from '@/utils/characterParticleTheme'
+import { characterParticleTheme } from '@/utils/characterTheme'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
 import { franchiseLabel, franchiseKey } from '@/utils/franchiseLabel'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'

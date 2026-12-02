@@ -2,9 +2,8 @@ import { computed, nextTick, type Ref } from 'vue'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import type { ArtworkRecord } from '@/types/artwork'
-import { blobThumbDataUrl } from '@/utils/imageThumb'
+import { blobThumbDataUrl, cardPreviewImage } from '@/utils/imageThumb'
 import { readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
-import { cardPreviewImage } from '@/utils/cardPreviewImage'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
 
 interface CardPreviewOptions {

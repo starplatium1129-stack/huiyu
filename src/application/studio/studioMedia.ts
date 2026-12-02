@@ -1,5 +1,5 @@
 import type { StudioAssetKind } from '../../../types/studioProject'
-import { imageFormat } from '../../utils/imageFormat'
+import { imageFormat } from '../../utils/imageMedia'
 import { studioMediaMatches } from './projectRepository'
 
 export async function normalizeStudioMedia(blob: Blob, kind: StudioAssetKind): Promise<Blob> {

@@ -6,10 +6,11 @@ import { ARTWORK_ORGANIZATION_RECEIPT_LIMIT, COLLECTION_TAG_LIMIT, collectionTag
 import { normalizeNewArtworkProject, type ArtworkProjectDraft } from '../../application/artwork/projects.ts'
 import { normalizeSmartAlbumDraft, normalizeSmartAlbumRemoval, shouldDeleteSmartAlbum, shouldWriteSmartAlbum, type SmartAlbumDraft, type SmartAlbumRemoval } from '../../application/artwork/smartAlbums.ts'
 import { assertArtworkCleanupCurrent, readArtworkCleanupImageReferences } from '../../storage/artworkSession.ts'
-import { imageBlobDigest } from '../../utils/imageBlobDigest.ts'
-import { thumbKey } from '../../utils/imageThumb.ts'
-import { ARTWORK_HISTORY_QUARANTINE_KEY, LOCAL_IMAGE_IMPORT_RECEIPT_PREFIX } from '../../utils/storageKeys.ts'
-import { collectImageReferences } from '../../utils/storageReferences.ts'
+import { imageBlobDigest } from '../../utils/imageMedia.ts'
+import {
+  thumbKey, ARTWORK_HISTORY_QUARANTINE_KEY, LOCAL_IMAGE_IMPORT_RECEIPT_PREFIX,
+} from '../../utils/storageKeys.ts'
+import { collectImageReferences } from '../../storage/artworkMutation.ts'
 import { ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ArtworkDeletionError, arrayValue, callSafely, comparableId, imageId, imageRecordInput, record, recordId, unique, type ArtworkImageAdapter, type ArtworkKvAdapter } from './artworkStorage.ts'
 import { imgGetRecord, imgPutRecord } from './imageStore.ts'
 import { kvGet, kvSetMany } from './kvStore.ts'

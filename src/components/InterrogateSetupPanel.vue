@@ -61,9 +61,8 @@ import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
-import { setupTransferPhase } from '@/utils/setupOperationProgress'
+import { setupTransferPhase, formatSetupBytes } from '@/utils/localSetupPreparation'
 import { useInterrogateSetup } from '@/composables/useInterrogateSetup'
-import { formatSetupBytes } from '@/utils/localSetupPreparation'
 
 const { plan, operation, readiness, checking, submitting, running, busy, ready, enoughSpace, canPrepare, canCancel,
   otherBusy, workspacePending, operationUncertain, cancelState, error, message, initialize, refresh, reconcile, prepare, cancel, retryAvailable, retry } = useInterrogateSetup()

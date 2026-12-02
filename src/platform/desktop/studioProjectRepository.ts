@@ -1,10 +1,11 @@
 import type { ArtworkRepository } from '../../application/artwork/artworkRepository'
-import type { StudioProjectRepository } from '../../application/studio/projectRepository'
-import { checkedImport, studioShotEdit, studioText, studioWorkbench } from '../../application/studio/projectRepository'
+import {
+  type StudioProjectRepository, checkedImport, studioShotEdit, studioText, studioWorkbench,
+} from '../../application/studio/projectRepository'
 import { studioProjects, studioProject, studioShot, studioVersion, studioSnapshot } from '../../application/studio/decodeStudioProject'
 import { normalizeStudioMedia } from '../../application/studio/studioMedia'
 import { workspaceRequest, WorkspaceRequestError } from '../../api/workspace'
-import { imageBlobDigest } from '../../utils/imageBlobDigest'
+import { imageBlobDigest } from '../../utils/imageMedia'
 import { createArtworkCommandWriter } from './artworkCommands'
 import { workspaceMediaAuthority, workspaceMediaSource } from './workspaceMediaSource'
 import { trackMaintenanceWrite } from '../maintenanceParticipants'

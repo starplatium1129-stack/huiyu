@@ -1,10 +1,11 @@
-import { mergeChatConversationStates, rememberChatConversations } from '../../utils/chatConversationStorage'
+import {
+  mergeChatConversationStates, rememberChatConversations, mergeChatArchives,
+  normalizeChatArchive,
+} from '../../utils/chatArchive.ts'
 import { normalizeChatStorage } from '../../utils/chatStorageCore'
 import { createChatNormalizeOptions } from '../../composables/chat/chatStorageState'
 import { STORAGE_VERSION } from '../../config/characters'
-import { mergeChatArchives, normalizeChatArchive } from '../../utils/chatArchive.ts'
-import { assertChatVersion } from '../../utils/chatVersion.ts'
-import { CHAT_PREFERENCES_KEY, FEATURED_ARTISTS_KEY } from '../../utils/storageKeys.ts'
+import { assertChatVersion, CHAT_PREFERENCES_KEY, FEATURED_ARTISTS_KEY } from '../../utils/storageKeys.ts'
 
 type RecordBody = Record<string, unknown>
 const object = (value: unknown): RecordBody => value && typeof value === 'object' && !Array.isArray(value) ? value as RecordBody : {}

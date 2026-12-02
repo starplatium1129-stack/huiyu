@@ -4,8 +4,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import * as binding from './desktop-build-binding.ts';
 import * as installer from './desktop-installer-binding.ts';
 import * as safe from './delivery-paths.ts';
-import { desktopHostExecutable } from './desktop-build-profile.ts';
-import type { FileIdentity } from './delivery-types.ts';
+import { desktopHostExecutable } from './desktop-build-environment.ts';
+import type { FileIdentity } from './delivery-core.ts';
 import { errorCode, errorMessage } from './runtime-errors.ts';
 
 type InstallFile = Pick<FileIdentity, 'path' | 'bytes' | 'sha256'>;

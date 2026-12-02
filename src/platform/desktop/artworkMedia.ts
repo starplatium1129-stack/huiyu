@@ -1,4 +1,3 @@
-import { blobThumbDataUrl } from '../../utils/imageThumb.ts'
 import type { ArtworkDerivativeLease } from '../../application/artwork/artworkRepository.ts'
 import { desktopRuntimeFetch, desktopRuntimeIdentity } from './runtime.ts'
 import { rememberWorkspaceMedia, workspaceMediaAuthority } from './workspaceMediaSource.ts'
@@ -231,6 +230,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     const rendering = {}
     renderingThumbnails.set(identity, rendering)
     try {
+      const { blobThumbDataUrl } = await import('../../utils/imageThumb.ts')
       const value = await blobThumbDataUrl(blob)
       // Deletion, explicit publication or a newer render supersedes this work.
       if (value && renderingThumbnails.get(identity) === rendering && key(id) === identity) remember(identity, value)

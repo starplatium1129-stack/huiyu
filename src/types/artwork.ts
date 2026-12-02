@@ -1,8 +1,8 @@
-import type { ArtworkCastSnapshot, DraftReferenceInput } from '@/utils/promptBuilderPersistence'
+import type { ArtworkCastSnapshot, DraftReferenceInput } from '@/types/prompt'
 
 export interface ArtworkRecord extends ArtworkCastSnapshot {
   referenceInput?: DraftReferenceInput | null
-  storyOrigin?: import('./storyOrigin').StoryOrigin
+  storyOrigin?: import('./scene').StoryOrigin
   id: string | number
   engine?: string
   subject?: string
@@ -44,28 +44,4 @@ export interface ArtworkSearchSummary {
   scene?: unknown
   timestamp?: unknown
   size?: unknown
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-export function parseArtworkRecords(value: unknown): ArtworkRecord[] {
-  if (!Array.isArray(value)) return []
-  return value.filter((item): item is ArtworkRecord => {
-    if (!isRecord(item)) return false
-    return (typeof item.id === 'string' && item.id.trim() !== '') || (typeof item.id === 'number' && Number.isFinite(item.id))
-  })
-}
-
-export function artworkTimestamp(item: { id: string | number; timestamp?: unknown }): number {
-  const timestamp = item.timestamp
-  const parsed = typeof timestamp === 'number'
-    ? timestamp
-    : typeof timestamp === 'string'
-      ? new Date(timestamp).getTime()
-      : Number.NaN
-  if (Number.isFinite(parsed)) return parsed
-  const fromId = Number(item.id)
-  return Number.isFinite(fromId) ? fromId : 0
 }

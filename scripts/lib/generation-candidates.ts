@@ -1,13 +1,29 @@
 import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
-import type { CandidateOptions, CandidateRecord, CandidateSource, CandidateTask, GenerationOptions } from './generation-types.ts';
+import * as gateway from './generation-gateway.ts';
+import type { GenerationOptions, GatewayRecord } from './generation-gateway.ts';
 
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
-import * as gateway from './generation-gateway.ts';
 import { object } from './content-history-reader.ts';
 import { resolveContentRoot } from './content-contract-root.ts';
+
+export type CandidateRecord = GatewayRecord & Record<string, unknown> & {
+  schemaVersion: 1; runId: string; generator: string; candidateId: string; key: string; recordId: string;
+  attempt: number; createdAt: string; payloadSha256: string; image: string;
+  review: { verdict: 'pending'; recordId: string; reviewedAt?: unknown };
+};
+export type CandidateTask = {
+  key: string;
+  metadata: Record<string, unknown> & { batch: 'reference' | 'popular' | 'scene' };
+  payload: (attempt: number) => Record<string, unknown> & { seed: number };
+};
+export type CandidateOptions = {
+  help?: false; env: NodeJS.ProcessEnv; root: string; gateway: string; dryRun: boolean;
+  retryUnknown: boolean; output: string | null; concurrency: number; force?: boolean;
+};
+export type CandidateSource = { path: string; bytes: number; sha256: string };
 
 const CODE_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const hash = (value: string | NodeJS.ArrayBufferView) => crypto.createHash('sha256').update(value).digest('hex');

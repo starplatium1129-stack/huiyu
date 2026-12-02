@@ -164,7 +164,7 @@ mod guide {
             "quickDraw": {
                 "submit": "已有目录 id 或 prompt 时，直接 POST /api/muse/jobs，无需先查目录或队列。",
                 "receive": "中转回执含 receivePath 时可直接 GET 长轮询（≤20s）；202 或 pending=true 按 Retry-After 续查，收到 PNG 后校验长度与 SHA-256。查进度或并行下载 GET statusPath。",
-                "cli": "py tools/muse-relay/get_result.py <HTTPS根地址> @request.json 成图.png --submit（自动生成 requestKey 并等待校验保存；断线后凭 batchKey 续取）。"
+                "cli": "设置 HUIYU_CLI_URL 和对应凭据后，用 cli-anything-huiyu --json draw --file request.json --out 成图.png 提交并校验保存。断线后用 cli-anything-huiyu --json wait <batchKey> --out 成图.png 续取。"
             },
             "upscale": {
                 "field": "upscale", "family": "anima", "scale": 1.5,

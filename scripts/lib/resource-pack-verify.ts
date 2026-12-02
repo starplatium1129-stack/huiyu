@@ -1,5 +1,5 @@
 import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
-import type { ManifestEntry, ManifestIssue, ResourceManifest, DeltaMetadata, DeltaTotals, ManifestIdentity } from './resource-manifest-types.ts';
+import type { ManifestEntry, ManifestIssue, ResourceManifest, DeltaMetadata, DeltaTotals, ManifestIdentity } from './resource-manifest/schema.ts';
 
 /**
  * scripts/lib/resource-pack-verify.js — 增量候选包与基线的只读兼容核验（G15）

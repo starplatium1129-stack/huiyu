@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
-import type { PromptPreviewLayer } from '@/utils/promptPreview'
+import type { PromptPreviewLayer } from '@/utils/animaPromptOrder'
 
 withDefaults(defineProps<{ prompt: string; positiveCount?: number; negativeCount?: number; scopes: PromptPreviewLayer[][]; negativeText: string; label?: string }>(), { label: '正向提示词' })
 </script>

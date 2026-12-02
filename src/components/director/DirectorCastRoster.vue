@@ -108,7 +108,8 @@ import type { CastMember } from '@/types/prompt'
 import { CANONICAL_OUTFITS } from '@/utils/canonicalOutfits'
 import { singleReferenceCastOutfit } from '@/utils/mossCast'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
-import { castMemberKey, isCustomCastOutfit, parseCastFormation, referenceCharacterCount } from '@/utils/promptCast'
+import { castMemberKey, isCustomCastOutfit, parseCastFormation } from '@/utils/promptCast'
+import { referenceCharacterCount } from '@/application/artwork/interrogateLayout'
 
 const props = defineProps<{ engine: string; canvasSize: string; sizeManuallySet: boolean; customMossLayout: boolean }>()
 const pb = usePromptBuilderStore()

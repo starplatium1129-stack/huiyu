@@ -1,9 +1,9 @@
+import { isRecord as record } from './dataRecords.ts'
 import { studioOutfitBundle } from '@/composables/scene/useDirectorCatalog'
 import type { PopularCharacter } from '@/types/character'
 import { isStableIdentityToken } from './interrogateReference'
-import { isGarmentToken } from './popularIdentity'
+import { isGarmentToken, wardrobeProse, wardrobeTokens } from './wardrobeContent'
 import { normalizeKey } from './promptPolicy'
-import { wardrobeProse, wardrobeTokens } from './wardrobeContent'
 
 export interface CatalogWardrobeRecipe {
   id: string
@@ -16,9 +16,6 @@ export interface CatalogWardrobeRecipe {
   identity: string[]
   searchWords: string[]
 }
-
-const record = (value: unknown): value is Record<string, unknown> =>
-  !!value && typeof value === 'object' && !Array.isArray(value)
 
 export function catalogWardrobe(profiles: readonly Record<string, unknown>[], popular: readonly PopularCharacter[], characterId?: string) {
   const recipes: CatalogWardrobeRecipe[] = []

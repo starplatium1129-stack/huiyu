@@ -338,7 +338,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { videoReturnLocation } from '@/utils/videoNavigation'
+import { videoReturnLocation } from '@/utils/localSetupPreparation'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -352,7 +352,7 @@ import { flushProfileWrites } from '@/platform/web/profileStorage'
 import { copyText } from '@/utils/clipboard'
 const loadInferenceSetup = () => import('./InferenceSetupPanel.vue')
 import type { PreparedInferencePaths } from '@/api/inferenceSetupApi'
-import type { AnimaAcceleration } from '@/api/inferenceSettingsApi'
+import type { AnimaAcceleration } from '@/types/anima'
 import { useInferenceSettings } from '@/composables/useInferenceSettings'
 
 const { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose } = useInferenceSettings()

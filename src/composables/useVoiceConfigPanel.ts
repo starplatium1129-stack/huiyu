@@ -4,7 +4,7 @@ import { voiceApi } from '@/api/voiceApi'
 import { useControlContext } from '@/composables/useControlContext'
 import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
-import { loadChatCharacterProfiles } from '@/utils/chatCharacterProfiles'
+import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
 import type { TtsApiPatch, TtsEngine, VoicePackImportResult, VoiceProfileView, VoiceSetupStatus } from '@/types/api'
 

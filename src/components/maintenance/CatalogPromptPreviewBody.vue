@@ -6,7 +6,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import PromptPreviewContent from '@/components/director/PromptPreviewContent.vue'
 import { useCatalogPromptPreview } from '@/composables/scene/useCatalogPromptPreview'
-import { promptPreviewScopes } from '@/utils/promptPreview'
+import { promptPreviewScopes } from '@/utils/animaPromptOrder'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'
 import { tokenize } from '@/utils/promptPolicy'
 import { copyText } from '@/utils/clipboard'

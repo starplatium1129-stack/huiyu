@@ -5,7 +5,7 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import type { ArtworkRecord } from '@/types/artwork'
 import { blobThumbDataUrl } from '@/utils/imageThumb'
-import { createImageReadSlot } from '@/utils/imageReadSlot'
+import { createImageReadSlot } from '@/utils/imageMedia'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
 
 /** Only the visible history tab owns reads. Keep small previews, never original Blob URLs. */

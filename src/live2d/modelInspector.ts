@@ -1,4 +1,4 @@
-import { createImageReadSlot } from '../utils/imageReadSlot'
+import { createImageReadSlot } from '../utils/imageMedia'
 import { validateAdapterProfile, type Live2DAdapterProfile } from './adapterProfile'
 import { createBrowserLive2DBackend } from './browserBackend'
 import type { Live2DModelHandle, Live2DStageSession } from './types'

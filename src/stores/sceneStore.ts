@@ -1,5 +1,5 @@
 import type { CharacterDirectoryEntry } from '../types/character'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment'
+import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import { runtimeFetch, runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import type { CatalogReceipt } from '../api/catalogApi'
 import { catalogInvalidation } from './catalogInvalidation'

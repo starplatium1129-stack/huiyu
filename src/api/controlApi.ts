@@ -1,4 +1,5 @@
-import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
+import { isRecord as isObject } from '../utils/dataRecords.ts'
+import { ApiClientError, apiClient, isApiSuccess, type ApiResponseObject } from './client.ts'
 import type {
   ControlActionResult,
   ControlConfigPayload,
@@ -38,10 +39,6 @@ export interface ControlApi {
   start(enableTunnel: boolean, options?: ControlCallOptions): Promise<ControlActionResult>
   stop(options?: ControlCallOptions): Promise<ControlActionResult>
   getDiagnostics(options?: ControlCallOptions): Promise<ControlDiagnostics>
-}
-
-function isObject(value: unknown): value is ApiResponseObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function isVoiceProfiles(value: ApiResponseObject): boolean {
@@ -126,10 +123,6 @@ function isLogs(value: ApiResponseObject): boolean {
     && (value.operation === null || isControlOperation(value.operation))
 }
 
-function isSuccess(value: ApiResponseObject): boolean {
-  return value.ok === true
-}
-
 function isDiagnostics(value: ApiResponseObject): boolean {
   return typeof value.timestamp === 'string'
     && typeof value.uptime === 'number'
@@ -141,18 +134,18 @@ function isDiagnostics(value: ApiResponseObject): boolean {
 function post<T extends object>(path: string, body: unknown, options: ControlCallOptions): Promise<T> {
   return apiClient.request<T>(path, {
     method: 'POST', cache: 'no-store', body, signal: options.signal,
-    timeoutMs: CONTROL_API_TIMEOUTS.action, validate: isSuccess,
+    timeoutMs: CONTROL_API_TIMEOUTS.action, validate: isApiSuccess,
   })
+}
+
+function get<T extends object>(path: string, options: ControlCallOptions,
+  validate: (value: ApiResponseObject) => boolean, timeoutMs: number = CONTROL_API_TIMEOUTS.quick): Promise<T> {
+  return apiClient.request<T>(path, { cache: 'no-store', signal: options.signal, timeoutMs, validate })
 }
 
 async function getStatus(options: ControlStatusOptions = {}): Promise<ControlStatus> {
   try {
-    return await apiClient.request<ControlStatus>(`/api/status${options.fresh ? '?fresh=1' : ''}`, {
-      cache: 'no-store',
-      signal: options.signal,
-      timeoutMs: CONTROL_API_TIMEOUTS.quick,
-      validate: isControlStatus,
-    })
+    return await get<ControlStatus>(`/api/status${options.fresh ? '?fresh=1' : ''}`, options, isControlStatus)
   } catch (error) {
     const body = error instanceof ApiClientError ? error.responseBody : null
     if (error instanceof ApiClientError && error.status === 200 && body && isDegradedControlStatus(body)) {
@@ -164,66 +157,14 @@ async function getStatus(options: ControlStatusOptions = {}): Promise<ControlSta
 
 export const controlApi: ControlApi = {
   getStatus,
-
-  getShareLink(options: ControlCallOptions = {}) {
-    return apiClient.request<ControlShareLinkResult>('/api/share-link', {
-      cache: 'no-store',
-      signal: options.signal,
-      timeoutMs: CONTROL_API_TIMEOUTS.quick,
-      validate: isShareLink,
-    })
-  },
-
-  getLogs(since: number, options: ControlCallOptions = {}) {
-    return apiClient.request<ControlLogs>(`/api/logs?since=${encodeURIComponent(String(since))}`, {
-      cache: 'no-store',
-      signal: options.signal,
-      timeoutMs: CONTROL_API_TIMEOUTS.quick,
-      validate: isLogs,
-    })
-  },
-
-  saveConfig(payload, options = {}) {
-    return post('/api/config', payload, options)
-  },
-
-  existingVoiceProfiles(options = {}) {
-    return apiClient.request('/api/voice/existing-profiles', {
-      cache: 'no-store', signal: options.signal, timeoutMs: CONTROL_API_TIMEOUTS.quick,
-      validate: isVoiceProfiles,
-    })
-  },
-
-  savePreference(autoStartVoice: boolean, options: ControlCallOptions = {}) {
-    return post('/api/preference', { autoStartVoice }, options)
-  },
-
-  serviceAction(
-    service: ControlService,
-    action: ControlServiceAction,
-    options: ControlCallOptions = {},
-  ) {
-    return post(`/api/service/${service}`, { action }, options)
-  },
-
-  switchMode(mode: 'draw' | 'chat', options: ControlCallOptions = {}) {
-    return post('/api/mode', { mode }, options)
-  },
-
-  start(enableTunnel, options = {}) {
-    return post('/api/start', { enableTunnel }, options)
-  },
-
-  stop(options: ControlCallOptions = {}) {
-    return post('/api/stop', {}, options)
-  },
-
-  getDiagnostics(options: ControlCallOptions = {}) {
-    return apiClient.request<ControlDiagnostics>('/api/diagnostics', {
-      cache: 'no-store',
-      signal: options.signal,
-      timeoutMs: CONTROL_API_TIMEOUTS.action,
-      validate: isDiagnostics,
-    })
-  },
+  getShareLink: (options = {}) => get('/api/share-link', options, isShareLink),
+  getLogs: (since, options = {}) => get(`/api/logs?since=${encodeURIComponent(String(since))}`, options, isLogs),
+  saveConfig: (payload, options = {}) => post('/api/config', payload, options),
+  existingVoiceProfiles: (options = {}) => get('/api/voice/existing-profiles', options, isVoiceProfiles),
+  savePreference: (autoStartVoice, options = {}) => post('/api/preference', { autoStartVoice }, options),
+  serviceAction: (service, action, options = {}) => post(`/api/service/${service}`, { action }, options),
+  switchMode: (mode, options = {}) => post('/api/mode', { mode }, options),
+  start: (enableTunnel, options = {}) => post('/api/start', { enableTunnel }, options),
+  stop: (options = {}) => post('/api/stop', {}, options),
+  getDiagnostics: (options = {}) => get('/api/diagnostics', options, isDiagnostics, CONTROL_API_TIMEOUTS.action),
 }

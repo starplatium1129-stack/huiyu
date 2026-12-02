@@ -66,9 +66,8 @@ import { useRoute } from 'vue-router'
 import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from './SetupTransferProgress.vue'
-import { isInferenceSetupOperation } from '@/api/inferenceSetupApi'
-import { isInterrogateSetupOperation } from '@/api/interrogateSetupApi'
-import { setupOperationLabels, setupTransferPhase } from '@/utils/setupOperationProgress'
+import { isInferenceSetupOperation, isInterrogateSetupOperation } from '@/api/inferenceSetupApi'
+import { setupOperationLabels, setupTransferPhase } from '@/utils/localSetupPreparation'
 import { useControlContext } from '@/composables/useControlContext'
 const props = defineProps<{ activeSection: string }>()
 const route = useRoute()

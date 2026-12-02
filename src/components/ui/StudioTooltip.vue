@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, defineComponent, onActivated, onDeactivated, onMounted, onBeforeUnmount, ref, watch } from "vue"
-import { TooltipArrow, TooltipContent, TooltipPortal, TooltipRoot, TooltipTrigger, injectTooltipRootContext } from "reka-ui"
+import { defineAsyncComponent, defineComponent, onActivated, onDeactivated, onMounted, onBeforeUnmount, ref, watch } from "vue"
+import { TooltipRoot, TooltipTrigger, injectTooltipRootContext } from "reka-ui"
 import { useModalPortalHost } from '@/composables/useModalPortalHost'
-import FluidTransition from '@/components/visual/FluidTransition.vue'
+
+const StudioTooltipContent = defineAsyncComponent(() => import('./StudioTooltipContent.vue'))
 
 /**
  * 原生 title 属性的替身。
@@ -122,7 +123,6 @@ function onAnchorBlur(e: FocusEvent) {
 }
 
 const { portalTarget, syncPortalHost } = useModalPortalHost(() => anchorEl.value, open)
-const inDialog = computed(() => !!portalTarget.value)
 let observer: MutationObserver | null = null
 let active = true
 
@@ -167,22 +167,7 @@ watch([() => props.anchor, () => Boolean(props.content)], () => { stopObserver()
     <TooltipRoot v-model:open="open" :disabled="!content" :delay-duration="delay">
       <TooltipLifecycle />
       <TooltipTrigger as-child><slot /></TooltipTrigger>
-      <TooltipPortal v-if="hasOpened && content" :to="portalTarget">
-        <FluidTransition small panel=".studio-tooltip">
-        <TooltipContent
-          v-if="open" force-mount
-          :data-fluid-glass="inDialog ? undefined : ''"
-          :side="side"
-          :side-offset="6"
-          :collision-padding="12"
-          class="studio-tooltip"
-          :data-in-dialog="inDialog ? '' : undefined"
-        >
-          {{ content }}
-          <TooltipArrow class="studio-tooltip-arrow" :width="10" :height="5" />
-        </TooltipContent>
-        </FluidTransition>
-      </TooltipPortal>
+      <StudioTooltipContent v-if="hasOpened && content" :open="open" :content="content" :side="side" :target="portalTarget" />
     </TooltipRoot>
   </span>
 </template>

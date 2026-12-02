@@ -1,7 +1,7 @@
 import { computed, ref, shallowReactive, watch } from 'vue'
 import { catalogApi } from '@/api/catalogApi'
 import { useSceneStore } from '@/stores/sceneStore'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
 /** Each view owns its selection and retry state; the store shares the character read. */
 export function useCharacterBlueprints(characterId: () => string) {

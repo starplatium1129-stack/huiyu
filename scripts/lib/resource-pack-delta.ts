@@ -1,5 +1,5 @@
 import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
-import type { ManifestEntry as PackEntry, ResourceManifest } from './resource-manifest-types.ts';
+import type { ManifestEntry as PackEntry, ResourceManifest } from './resource-manifest/schema.ts';
 
 /**
  * scripts/lib/resource-pack-delta.js — 增量资源候选包：只复制差异文件（G13）

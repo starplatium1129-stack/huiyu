@@ -13,7 +13,6 @@ import { sceneRecommendedSize } from '../../src/utils/sceneInference.ts';
 import { MOSS_NEGATIVE, renderMossDrawingPrompt } from '../../src/utils/mossPrompt.ts';
 import { MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW } from '../../src/config/directImageModels.ts';
 import { OUTFIT_BUNDLES } from '../../src/composables/scene/useDirectorCatalog.ts';
-import { closestSceneSize } from './scene-repair-content.ts';
 import presets from '../../data/presets.json' with { type: 'json' };
 
 const require = createRequire(import.meta.url);
@@ -52,8 +51,8 @@ export function* compileRecipes(rows: Row[], lane = 0, lanes = 1): Generator<Com
   const model = anima.MODELS[ANIMA];
   function bytes(recipe: PromptRecipe, desired: string, sources: string[][], binding: Binding | null = null) {
     const size = desired.replace('×', 'x');
-    const [width, height] = closestSceneSize(model.sizes, size).split('x').map(Number);
-    const [mossWidth, mossHeight] = closestSceneSize(MOSS.sizes, size).split('x').map(Number);
+    const [width, height] = anima.closestSceneSize(model.sizes, size).split('x').map(Number);
+    const [mossWidth, mossHeight] = anima.closestSceneSize(MOSS.sizes, size).split('x').map(Number);
     const renderAnima = (input: PromptRecipe) => {
       const { prompt, negative } = compilePromptRecipe(input);
       return { prompt, negative, width, height, steps: model.steps, cfg: model.cfg, sampler: model.sampler, scheduler: model.scheduler };

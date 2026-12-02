@@ -6,20 +6,15 @@ import type { CompanionDesktopBridge } from '@/types/desktop'
 import { controlApi } from '@/api/controlApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
-import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
+import { hasRuntimeTasks, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { hostApi, isNativeDesktopOrigin } from '@/platform/desktop/hostApi'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { pickCompanionLine } from '@/config/characters'
-import { pickEnvironmentGreeting } from '@/utils/environmentContext'
-import { createCompanionBehavior, normalizeCompanionConfig, type CompanionReminder } from '@/utils/companionBehavior'
 import {
-  createCompanionEventDetector,
-  EVENT_NOTIFY_TITLE,
-  EVENT_ROUTE,
-  type CompanionDetectedEvent,
-  type CompanionTaskSnapshot,
-} from '@/utils/companionEvents'
+  pickEnvironmentGreeting, createCompanionBehavior, normalizeCompanionConfig,
+  type CompanionReminder, createCompanionEventDetector, EVENT_NOTIFY_TITLE, EVENT_ROUTE,
+  type CompanionDetectedEvent, type CompanionTaskSnapshot,
+} from '@/utils/companionBehavior'
 import { COMPANION_BEHAVIOR_KEY } from '@/utils/storageKeys'
 
 /** Observe accepted results, never media aliases created by imports or staging. */

@@ -1,7 +1,8 @@
 import { onActivated, onDeactivated, onUnmounted, ref, watch } from 'vue'
 import { desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
-import { resolveRuntimeResult, isRuntimeResultPath } from '@/api/runtimeTasks'
+import { resolveRuntimeResult } from '@/api/runtimeTasks'
+import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
 
 /** Native media elements receive a short-lived, one-object capability, never the session token. */

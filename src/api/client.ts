@@ -1,18 +1,125 @@
+import type { ApiClientErrorKind, ApiClientErrorOptions, ApiResponseObject } from '../types/api.ts'
+import { isRecord as isResponseObject } from '../utils/dataRecords.ts'
 import { startDiagnosticRequest } from '../utils/localDiagnostics.ts'
 
-import { ApiClientError, applyResponseContract, errorDetail, readResponse, type ApiResponseObject } from './httpResponse.ts'
-export { ApiClientError, type ApiResponseObject } from './httpResponse.ts'
+export class ApiClientError extends Error {
+  readonly kind: ApiClientErrorKind
+  readonly status: number
+  readonly code: string | undefined
+  readonly detail: string | undefined
+  readonly retryAfterSeconds: number | undefined
+  readonly responseBody: ApiResponseObject | null
 
-export type FetchImplementation = (
-  input: RequestInfo | URL,
-  init?: RequestInit,
-) => Promise<Response>
+  constructor(message: string, options: ApiClientErrorOptions) {
+    super(message)
+    this.name = 'ApiClientError'
+    this.kind = options.kind
+    this.status = options.status ?? 0
+    this.code = options.code
+    this.detail = options.detail
+    this.retryAfterSeconds = options.retryAfterSeconds
+    this.responseBody = options.responseBody ?? null
+  }
+}
 
-/** 应用内内存缓存策略，与 HTTP `cache` 选项互不影响：
- * `cache: 'no-store'` 只关闭浏览器 HTTP 缓存，不等于绕过内存 TTL（chatApi 正是两者并存）。
- * - `default`：读同 URL 缓存，并可搭车同 URL 进行中的 GET；
- * - `refresh`：跳过缓存并强制新传输（不搭车写前 inflight），成功后回填缓存；
- * - `bypass`：完全不参与内存缓存：不读、不搭车、不登记、不回填。 */
+function stringField(value: ApiResponseObject, key: string): string | undefined {
+  const field = value[key]
+  return typeof field === 'string' && field.trim() ? field.trim() : undefined
+}
+
+function retryAfter(value: ApiResponseObject, response: Response): number | undefined {
+  const bodyValue = value.retryAfterSeconds
+  if (typeof bodyValue === 'number' && Number.isFinite(bodyValue) && bodyValue >= 0) return bodyValue
+
+  const header = response.headers.get('retry-after')?.trim()
+  if (!header) return undefined
+  const seconds = Number(header)
+  if (Number.isFinite(seconds) && seconds >= 0) return seconds
+  const date = Date.parse(header)
+  if (!Number.isFinite(date)) return undefined
+  return Math.max(0, Math.ceil((date - Date.now()) / 1000))
+}
+
+function invalidResponse(
+  status: number,
+  detail: string,
+  responseBody: ApiResponseObject | null = null,
+): ApiClientError {
+  return new ApiClientError(`服务器返回了无效响应：${detail}`, {
+    kind: 'invalid-response',
+    status,
+    detail,
+    responseBody,
+  })
+}
+
+function httpFailure(response: Response, body: ApiResponseObject | null = null): ApiClientError {
+  const fields = body ?? {}
+  const detail = stringField(fields, 'detail')
+  const fallback = response.ok ? '请求返回了失败状态' : `请求失败（HTTP ${response.status}）`
+  const primary = stringField(fields, 'error') || fallback
+  return new ApiClientError(detail && detail !== primary ? `${primary}：${detail}` : primary, {
+    // An unstructured 4xx does not establish whether a write was admitted.
+    kind: body || response.status >= 500 ? 'http' : 'invalid-response',
+    status: response.status,
+    code: stringField(fields, 'code'),
+    detail,
+    retryAfterSeconds: retryAfter(fields, response),
+    responseBody: body,
+  })
+}
+
+export async function readResponse(response: Response, signal: AbortSignal): Promise<ApiResponseObject> {
+  const invalidBody = (detail: string) => response.ok
+    ? invalidResponse(response.status, detail)
+    : httpFailure(response)
+  let text: string
+  try {
+    text = await response.text()
+  } catch {
+    signal.throwIfAborted()
+    throw invalidBody('响应正文未能完整读取')
+  }
+  signal.throwIfAborted()
+  if (!text.trim()) throw invalidBody('响应正文为空')
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(text)
+  } catch {
+    throw invalidBody('响应正文不是完整、有效的 JSON')
+  }
+  if (!isResponseObject(parsed)) throw invalidBody('JSON 顶层必须是对象')
+  if (!response.ok || parsed.ok === false) throw httpFailure(response, parsed)
+  return parsed
+}
+
+export const isApiSuccess = (value: ApiResponseObject): boolean => value.ok === true
+
+export function errorDetail(error: unknown): string | undefined {
+  if (error instanceof Error && error.message) return error.message
+  const detail = String(error ?? '').trim()
+  return detail || undefined
+}
+
+/** 每个消费者在自己的传输结果上应用自己的响应契约（2026-09-10 复核 R2）。
+ * 共享层只负责传输、解析与通用 HTTP 错误；首个消费者的专属校验不得代表其他消费者。 */
+export function applyResponseContract<T extends object>(
+  value: ApiResponseObject,
+  status: number,
+  validate: ((value: ApiResponseObject) => boolean) | undefined,
+): T {
+  if (validate && !validate(value)) {
+    throw invalidResponse(status, '响应对象不符合预期格式', value)
+  }
+  return value as T
+}
+
+export type { ApiResponseObject } from '../types/api.ts'
+
+export type FetchImplementation = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
+
+/** GET 内存策略独立于 HTTP cache。default 可复用，refresh 强制重读，bypass 跳过缓存。 */
 type ApiCachePolicy = 'default' | 'refresh' | 'bypass'
 
 interface ApiRequestOptions extends Omit<RequestInit, 'body' | 'signal'> {
@@ -20,8 +127,7 @@ interface ApiRequestOptions extends Omit<RequestInit, 'body' | 'signal'> {
   signal?: AbortSignal
   timeoutMs?: number
   validate?: (value: ApiResponseObject) => boolean
-  /** GET 响应内存缓存时长（毫秒）。默认不缓存（任务态端点必须直连）；
-   * 仅准静态配置类端点显式声明。任何写请求成功后自动失效同 URL 缓存并推进代际。 */
+  /** 只有显式指定 TTL 的 GET 才缓存，写入成功即作废同 URL 缓存。 */
   cacheTtlMs?: number
   /** 内存缓存策略，见 ApiCachePolicy。非 GET 或带 body 的请求固定等价于 `bypass`。 */
   cachePolicy?: ApiCachePolicy
@@ -39,15 +145,7 @@ const defaultFetch: FetchImplementation = (input, init) => globalThis.fetch(inpu
 
 const GET_METHOD = 'GET'
 
-/** Cached/shared bodies come only from JSON.parse, so every consumer can receive
- * a structuredClone without mutating the transport's retained JSON object. */
-function cloneResponse(value: ApiResponseObject): ApiResponseObject {
-  return structuredClone(value)
-}
-
-/** GET 请求并发去重与显式 TTL 缓存（2026-08-28 审计 P1-8）。
- * inflight：同 URL 同代 GET 并发时共享一次底层请求；搭车者的 abort/timeout 只作用于自己。
- * 缓存：仅显式传 cacheTtlMs 的 GET 走内存 TTL 缓存；写请求成功即失效同 URL 缓存并推进代际。 */
+/** 缓存和共享传输保留原始 JSON，各消费者独立复制并校验。 */
 interface TransportedResponse {
   /** 传输层解析结果：内存中唯一副本，只用于缓存与共享，不直接交给消费者。 */
   value: ApiResponseObject
@@ -58,8 +156,12 @@ interface CacheEntry extends TransportedResponse {
   expiresAt: number
 }
 
-function requestKey(url: string, method: string): string {
-  return `${method} ${url}`
+function transportError(kind: 'aborted' | 'network', error?: unknown): ApiClientError {
+  return new ApiClientError(kind === 'aborted' ? '请求已取消' : '网络请求失败', { kind, detail: errorDetail(error) })
+}
+
+function timeoutError(timeoutMs: number, error?: unknown): ApiClientError {
+  return new ApiClientError(`请求超时（${Math.ceil(timeoutMs / 1000)} 秒）`, { kind: 'timeout', detail: errorDetail(error) })
 }
 
 function createApiClient(fetchImplementation: FetchImplementation = defaultFetch): ApiClient {
@@ -87,30 +189,21 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
     }
   }
 
-  function releaseSharedConsumer(key: string, entry: InflightEntry) {
-    if (entry.consumers > 0) entry.consumers -= 1
-    if (entry.consumers !== 0 || entry.settled) return
-    entry.cancelled = true
-    // A refresh may have replaced this map entry; the old transport still
-    // needs to be cancelled, but must not delete the replacement.
-    if (inflight.get(key) === entry) inflight.delete(key)
-    entry.controller.abort()
-  }
-
-  function trackSharedConsumer(
-    key: string,
-    entry: InflightEntry,
-    callerSignal: AbortSignal | undefined,
-  ): () => void {
+  function trackSharedConsumer(key: string, entry: InflightEntry, callerSignal?: AbortSignal): () => void {
     let released = false
     const release = () => {
       if (released) return
       released = true
-      releaseSharedConsumer(key, entry)
+      if (entry.consumers > 0) entry.consumers -= 1
+      if (entry.consumers !== 0 || entry.settled) return
+      entry.cancelled = true
+      // A refresh may have replaced this entry while its old transport was pending.
+      if (inflight.get(key) === entry) inflight.delete(key)
+      entry.controller.abort()
     }
-    if (callerSignal) callerSignal.addEventListener('abort', release, { once: true })
+    callerSignal?.addEventListener('abort', release, { once: true })
     return () => {
-      if (callerSignal) callerSignal.removeEventListener('abort', release)
+      callerSignal?.removeEventListener('abort', release)
       release()
     }
   }
@@ -126,31 +219,22 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
     let timer: ReturnType<typeof setTimeout> | undefined
     const guard = new Promise<never>((_, reject) => {
       if (callerSignal?.aborted) {
-        reject(new ApiClientError('请求已取消', { kind: 'aborted' }))
+        reject(transportError('aborted'))
         return
       }
       if (callerSignal) {
-        abortListener = () => reject(new ApiClientError('请求已取消', { kind: 'aborted' }))
+        abortListener = () => reject(transportError('aborted'))
         callerSignal.addEventListener('abort', abortListener, { once: true })
       }
       if (Number.isFinite(timeoutMs) && timeoutMs > 0) {
-        timer = setTimeout(() => {
-          reject(
-            new ApiClientError(`请求超时（${Math.ceil(timeoutMs / 1000)} 秒）`, { kind: 'timeout' }),
-          )
-        }, timeoutMs)
+        timer = setTimeout(() => reject(timeoutError(timeoutMs)), timeoutMs)
       }
     })
     try {
       return await Promise.race([shared, guard])
     } catch (error) {
       if (error instanceof ApiClientError) throw error
-      // 最后一个共享消费者离开后，底层可能以原生 AbortError 结束；
-      // 其余保持 network 语义，与非共享请求路径一致。
-      if ((error as Error)?.name === 'AbortError') {
-        throw new ApiClientError('请求已取消', { kind: 'aborted', detail: errorDetail(error) })
-      }
-      throw new ApiClientError('网络请求失败', { kind: 'network', detail: errorDetail(error) })
+      throw transportError((error as Error)?.name === 'AbortError' ? 'aborted' : 'network', error)
     } finally {
       if (timer !== undefined) clearTimeout(timer)
       if (callerSignal && abortListener) callerSignal.removeEventListener('abort', abortListener)
@@ -159,38 +243,34 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
 
   const client: ApiClient = {
     async request<T extends object>(url: string, options: ApiRequestOptions = {}): Promise<T> {
-      const callerSignal = options.signal
-      if (callerSignal?.aborted) {
-        throw new ApiClientError('请求已取消', { kind: 'aborted' })
-      }
-
-      const headers = new Headers(options.headers)
-      const hasBody = options.body !== undefined
-      const method = (options.method ?? GET_METHOD).toUpperCase()
-      const isCacheableGet = method === GET_METHOD && !hasBody
-
       const {
-        body: _body,
-        signal: _signal,
-        timeoutMs: _timeoutMs,
-        cacheTtlMs: _cacheTtlMs,
-        cachePolicy: requestedCachePolicy,
-        validate,
+        body, signal: callerSignal, timeoutMs: requestedTimeout, cacheTtlMs: _cacheTtlMs,
+        cachePolicy: requestedCachePolicy, validate,
         ...requestInit
       } = options
+      if (callerSignal?.aborted) throw transportError('aborted')
+      const timeoutMs = requestedTimeout ?? DEFAULT_TIMEOUT_MS
+      const headers = new Headers(requestInit.headers)
+      const hasBody = body !== undefined
+      const method = (requestInit.method ?? GET_METHOD).toUpperCase()
+      const isCacheableGet = method === GET_METHOD && !hasBody
+      function consume(result: TransportedResponse, isolate = true): T {
+        const value = isolate ? structuredClone(result.value) : result.value
+        return applyResponseContract<T>(value, result.status, validate)
+      }
 
       // 只有 GET 才参与内存缓存；写请求与带 body 的 GET 固定按 bypass 处理。
       const cachePolicy: ApiCachePolicy = isCacheableGet ? requestedCachePolicy ?? 'default' : 'bypass'
       const usesMemoryCache = isCacheableGet && cachePolicy !== 'bypass'
       const joinsInflight = isCacheableGet && cachePolicy === 'default'
       const generation = generationOf(url)
-      const key = requestKey(url, method)
+      const key = `${method} ${url}`
 
       if (joinsInflight) {
         const cached = responseCache.get(url)
         if (cached && cached.expiresAt > Date.now()) {
           // 缓存命中同样要过本调用的校验，且返回独立副本
-          return applyResponseContract<T>(cloneResponse(cached.value), cached.status, validate)
+          return consume(cached)
         }
         if (cached) responseCache.delete(url)
 
@@ -202,16 +282,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
           pending.consumers += 1
           const release = trackSharedConsumer(key, pending, callerSignal)
           try {
-            const transported = await awaitShared(
-              pending.response,
-              callerSignal,
-              options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
-            )
-            return applyResponseContract<T>(
-              cloneResponse(transported.value),
-              transported.status,
-              validate,
-            )
+            return consume(await awaitShared(pending.response, callerSignal, timeoutMs))
           } finally {
             releaseRead(url, readState)
             release()
@@ -222,7 +293,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
       let serializedBody: string | Blob | undefined
       if (hasBody) {
         try {
-          serializedBody = options.body instanceof Blob ? options.body : JSON.stringify(options.body)
+          serializedBody = body instanceof Blob ? body : JSON.stringify(body)
         } catch (error) {
           throw new ApiClientError('请求数据无法序列化', {
             kind: 'network',
@@ -236,18 +307,15 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
       let abortSource: 'caller' | 'timeout' | null = null
       let timeoutId: ReturnType<typeof setTimeout> | undefined
       let abortFromCaller: (() => void) | undefined
-      const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
 
-      // Shared GETs use awaitShared for each consumer. The underlying
-      // controller is aborted only when the last consumer releases it;
-      // non-shared requests keep the original one-caller cancellation path.
+      // Each shared reader owns its timeout. The last departing reader cancels the transport.
       if (!usesMemoryCache) {
         abortFromCaller = () => {
           if (abortSource !== null) return
           abortSource = 'caller'
           controller.abort()
         }
-        if (callerSignal) callerSignal.addEventListener('abort', abortFromCaller, { once: true })
+        callerSignal?.addEventListener('abort', abortFromCaller, { once: true })
 
         if (Number.isFinite(timeoutMs) && timeoutMs > 0) {
           timeoutId = setTimeout(() => {
@@ -258,8 +326,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
         }
       }
 
-      // 发起前先占位 inflight：并发到达的同代 GET 在底层 fetch 未完成前即可搭车。
-      // 失败的请求同样从 inflight 移除（finally），同 URL 后续请求重新发起。
+      // Register the read before fetching so concurrent GETs can share this generation.
       let readState = usesMemoryCache ? readVersions.get(url) : undefined
       if (usesMemoryCache && !readState) {
         readState = { version: 0, pending: 0 }
@@ -298,7 +365,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
 
       try {
         const transported = await (usesMemoryCache
-          ? awaitShared(shared, callerSignal, options.timeoutMs ?? DEFAULT_TIMEOUT_MS)
+          ? awaitShared(shared, callerSignal, timeoutMs)
           : shared)
         if (usesMemoryCache) {
           const ttl = options.cacheTtlMs
@@ -308,11 +375,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
             || generation !== generationOf(url)
             || readVersion !== readState?.version
           if (!superseded && typeof ttl === 'number' && Number.isFinite(ttl) && ttl > 0) {
-            responseCache.set(url, {
-              value: transported.value,
-              status: transported.status,
-              expiresAt: Date.now() + ttl,
-            })
+            responseCache.set(url, { ...transported, expiresAt: Date.now() + ttl })
           } else if (!superseded && cachePolicy === 'refresh') {
             // 显式刷新成功后不得再让旧缓存服务后续读取：本次未声明 TTL 时也要作废旧条目
             responseCache.delete(url)
@@ -322,24 +385,11 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
           if (readVersions.has(url)) generations.set(url, generationOf(url) + 1)
           responseCache.delete(url)
         }
-        // 参与内存缓存／共享的 GET 结果必须隔离后再交给消费者；其余请求结果仅本调用持有
-        const value = usesMemoryCache ? cloneResponse(transported.value) : transported.value
-        return applyResponseContract<T>(value, transported.status, validate)
+        return consume(transported, usesMemoryCache)
       } catch (error) {
         if (error instanceof ApiClientError) throw error
-        if (abortSource === 'caller') {
-          throw new ApiClientError('请求已取消', { kind: 'aborted', detail: errorDetail(error) })
-        }
-        if (abortSource === 'timeout') {
-          throw new ApiClientError(`请求超时（${Math.ceil(timeoutMs / 1000)} 秒）`, {
-            kind: 'timeout',
-            detail: errorDetail(error),
-          })
-        }
-        throw new ApiClientError('网络请求失败', {
-          kind: 'network',
-          detail: errorDetail(error),
-        })
+        if (abortSource === 'timeout') throw timeoutError(timeoutMs, error)
+        throw transportError(abortSource === 'caller' ? 'aborted' : 'network', error)
       } finally {
         releaseRead(url, readState)
         if (timeoutId !== undefined) clearTimeout(timeoutId)

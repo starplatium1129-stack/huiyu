@@ -2,7 +2,7 @@ import { onMounted, onUnmounted, watch } from 'vue'
 import { characterArtApi, CHARACTER_ART_CHANNEL, CHARACTER_ART_SENDER } from '@/api/characterArtApi'
 import { clearCharacterArtManifest } from '@/platform/characterArtState'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
 export function useCharacterArtRefresh() {
   let controller: AbortController | null = null

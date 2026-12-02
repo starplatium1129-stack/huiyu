@@ -1,15 +1,27 @@
+import {
+  parseRuntimeResultPath, AcceptedTaskTerminalError, TaskSubmissionRejected,
+} from '../application/artwork/taskResultIdentity'
+export { isRuntimeResultPath } from '../application/artwork/taskResultIdentity'
 import { apiClient, ApiClientError } from './client'
-import { desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime } from '../platform/desktop/runtime.ts'
+import {
+  desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime, hasRuntimeTasks,
+  hasRuntimeTaskSession, assertRuntimeTaskSession,
+} from '../platform/desktop/runtime.ts'
 import type { TaskRecord, TaskSubmission, TaskSummary, TaskListScope, TaskPage } from '../../types/tasks'
-import { runtimeTasksEnabled, runtimeTaskError, runtimeTaskActiveCount, pendingTaskRequests, runtimeMangaRetryKey, markTaskRequestSubmitting, releaseUnsubmittedTaskRequest, mergeTasks, rememberTask, forgetTaskRequest, clearRuntimeTasks, resetRuntimeTaskWorkspace } from '../stores/runtimeTaskState'
-import { hasRuntimeTasks, hasRuntimeTaskSession, assertRuntimeTaskSession } from './runtimeTaskAuthority'
-import { AcceptedTaskTerminalError, TaskSubmissionRejected } from './acceptedTaskOutcome'
-import { summarizeTask } from '../utils/runtimeTaskSummary'
-import { downloadBlob } from '../utils/downloadBlob'
+import {
+  runtimeTasksEnabled, runtimeTaskError, runtimeTaskActiveCount, pendingTaskRequests,
+  runtimeMangaRetryKey, markTaskRequestSubmitting, releaseUnsubmittedTaskRequest, mergeTasks,
+  rememberTask, forgetTaskRequest, clearRuntimeTasks, resetRuntimeTaskWorkspace, summarizeTask,
+} from '../stores/runtimeTaskState'
+import { downloadBlob } from '../utils/artworkDownload'
 import { rememberWorkspaceMedia, workspaceMediaAuthority, assertWorkspaceMediaAuthority } from '../platform/desktop/workspaceMediaSource'
 import { watch } from 'vue'
 import { observeWindowVisibility } from '../platform/windowVisibility'
-export { hasRuntimeTasks, isRuntimeTaskId } from './runtimeTaskAuthority'
+import type { TaskRequestDraft } from '@/storage/taskRequestDraft'
+import { fetchResultImage, jobPath } from './directImageApi'
+import type { BatchDrawPlan } from '@/composables/generation/batchDrawPlan'
+
+export { hasRuntimeTasks, isRuntimeTaskId } from '../platform/desktop/runtime'
 export type { TaskRecord, TaskSummary } from '../../types/tasks'
 
 const base = '/api/tasks/v1'
@@ -21,11 +33,6 @@ function ensureAuthority() {
   if (!hasRuntimeTaskSession()) throw new Error('本机任务队列暂未连接，请重启绘遇后重试。')
 }
 export const runtimeResultPath = (task: Pick<TaskRecord, 'taskId'>, index = 0) => `${base}/${encodeURIComponent(task.taskId)}/results/${index}`
-function parseRuntimeResultPath(url: string) {
-  const match = /^\/api\/tasks\/v1\/([\w-]+)\/results\/(0|[1-9]\d*)$/.exec(url)
-  return match && Number.isSafeInteger(Number(match[2])) ? { taskId: match[1], index: Number(match[2]) } : null
-}
-export const isRuntimeResultPath = (url: string) => parseRuntimeResultPath(url) !== null
 
 function remember(task: TaskRecord): TaskRecord { return rememberTask(task, epoch()) }
 async function request<T>(path: string, method = 'GET', body?: unknown, signal?: AbortSignal, onSubmitting?: () => void, priority?: 'high' | 'low' | 'auto'): Promise<T> {
@@ -368,4 +375,35 @@ export function startRuntimeTaskPolling(): () => void {
     window.removeEventListener('focus', onFocus)
     stopReading()
   }
+}
+
+export interface ImageTask {
+  taskId: string; kind: TaskRequestDraft['kind']; provider: string; input: Record<string, unknown>; metadata: Record<string, unknown>
+  status: string; upstreamSettled: boolean; recoveryState: string; resultAvailable: boolean; outputs: number[]
+  requestKey: string; createdAt: number; runtimeTask?: TaskRecord
+}
+
+export const imageTaskSettled = (task: ImageTask | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
+  && ['succeeded', 'failed', 'cancelled'].includes(task.status)
+export const imageTaskMessage = (task: ImageTask) => task.runtimeTask ? taskMessage(task.runtimeTask)
+  : String(task.metadata.progressText || task.metadata.error || ({ succeeded: '处理完成', failed: '处理失败', cancelled: '已取消', queued: '正在排队' }[task.status] || '正在处理…'))
+
+export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal, index = 0): Promise<Blob> {
+  if (!task.outputs.includes(index)) throw new Error('任务尚无这张图片')
+  if (task.runtimeTask) return fetchRuntimeResult(runtimeResultPath(task.runtimeTask, index), signal, task.runtimeTask)
+  return fetchResultImage(`${jobPath(task.kind === 'lineart' ? 'manga' : task.kind as 'qwen' | 'moss' | 'manga', task.taskId)}/${index === 1 ? 'lineart' : 'result'}`, signal)
+}
+
+export type RuntimeImageBatch = BatchDrawPlan & { id: string; state: 'running' | 'paused' | 'failed' | 'succeeded'; revision: number; error?: string }
+export type RuntimeImageBatchInput = BatchDrawPlan & { jobs: Array<BatchDrawPlan['jobs'][number] & { taskInput: Record<string, unknown> }> }
+export async function imageBatchRequest(id: string, action?: 'create' | 'pause' | 'resume' | 'retry', plan?: RuntimeImageBatchInput, signal?: AbortSignal): Promise<RuntimeImageBatch | null> {
+  const epoch = getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch
+  if (!epoch) throw new Error('私人工作区尚未连接')
+  const body = action === 'create' ? plan : undefined
+  const reply = await apiClient.request<{ result: RuntimeImageBatch | null; runtimeEpoch: string }>(
+    `/api/tasks/v1/image-batches/${encodeURIComponent(id)}${action && action !== 'create' ? `/${action}` : ''}`,
+    { method: action ? 'POST' : 'GET', body, signal, timeoutMs: 30_000, cachePolicy: 'bypass' })
+  if (epoch !== reply.runtimeEpoch || epoch !== getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch) throw new Error('批次工作区已变化，请回到原连接')
+  if (reply.result && (reply.result.id !== id || !Array.isArray(reply.result.jobs) || !['running','paused','failed','succeeded'].includes(reply.result.state))) throw new Error('批次回执无效，请核对原批次')
+  return reply.result
 }

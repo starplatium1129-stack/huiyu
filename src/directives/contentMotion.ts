@@ -1,6 +1,6 @@
 import type { ObjectDirective } from 'vue'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { createContentSpring, type ContentSpring } from '@/utils/contentSpring'
+import { createContentSpring, type ContentSpring } from '@/utils/fluidSpring'
 
 // One owner per reading surface; state changes never wait for motion.
 const active = new Map<HTMLElement, { motion: ContentSpring; base: string }>()

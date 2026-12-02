@@ -1,18 +1,17 @@
-import type { PromptPlan } from '../types/prompt'
+import type { PromptPlan, MossLayoutSide } from '../types/prompt.ts'
 import { normalizeArtistStyleIds, parseArtistStyleItem } from '../config/artistStyles.ts'
 import { CANONICAL_OUTFITS } from './canonicalOutfits.ts'
-import { authoredSceneCaption } from './promptCaption.ts'
-import { resolveCameraTags } from './promptCamera.ts'
+import { authoredSceneCaption, resolveCameraTags } from './promptDirection.ts'
 import { normalizeKey, tokenize } from './promptPrimitives.ts'
 import { proseToken } from './promptPhraseTables.ts'
 import { tagKey } from './animaPromptOrder.ts'
-import { isGarmentToken } from './popularIdentity.ts'
+import { isGarmentToken } from './wardrobeContent.ts'
 import { mutualGroupWithCategory } from './promptDiagnostics.ts'
 import { cleanCastNegative, cleanCastProse } from './promptCast.ts'
 import { buildMossCastLayout, cleanMossCastText, formatCastOutfitClause, mossReferencePerformance } from './mossCast.ts'
 import {
-  compileMossLayout, isMossLayoutInput, mossLayoutJson, mossNormalizedBox, mossSubjectBox, mossTextBox, mossTriptychBox,
-  type MossCanvasSize, type MossLayoutItem, type MossLayoutSide,
+  compileMossLayout, isMossLayoutInput, mossLayoutJson, mossNormalizedBox, mossSubjectBox,
+  mossTextBox, mossTriptychBox, type MossCanvasSize, type MossLayoutItem,
 } from './mossLayout.ts'
 
 // MIAOKA's shared BASE v1.0/v1.1 positive and negative recipe.

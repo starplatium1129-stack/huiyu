@@ -1,5 +1,5 @@
 import type { LensDimensions } from './fluidGlassLens.worker'
-import { observeGlassSurfaces } from './fluidGlassSurfaces'
+import { observeGlassSurfaces } from './fluidGlass'
 import { listenMotionChanges, prefersReducedMotion } from './motionPreference'
 
 const CHROME_SELECTOR = [

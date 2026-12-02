@@ -1,6 +1,7 @@
 import { computed, nextTick, onActivated, onDeactivated, onMounted, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue';
 import type { LocationQueryRaw, RouteLocationNormalizedLoaded, Router } from 'vue-router';
-import { artworkTimestamp, type ArtworkRecord } from '@/types/artwork';
+import { artworkTimestamp } from '@/application/artwork/artworkRepository'
+import type { ArtworkRecord } from '@/types/artwork'
 import type { GalleryCatalog, GalleryCursor, GalleryQuery } from '@/application/artwork/galleryQuery';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { imageMediaSession } from '@/platform/imageMediaSession';

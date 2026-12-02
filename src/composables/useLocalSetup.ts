@@ -1,7 +1,7 @@
 import { computed, onMounted, onUnmounted, ref, type Ref } from 'vue'
 import { drawingSetupReadiness } from '../utils/localSetupPreparation.ts'
 import { localSetupApi } from '../api/localSetupApi.ts'
-import { isLocalStudioHost } from '../utils/runtimeEnvironment.ts'
+import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
 import { STARTER_MODEL_SETTING, settingsRepository } from '../storage/settingsRepository'
 import { flushProfileWrites } from '../platform/web/profileStorage'

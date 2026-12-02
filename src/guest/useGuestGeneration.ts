@@ -1,9 +1,10 @@
 import { onScopeDispose, ref } from 'vue'
-import { AcceptedTaskTerminalError } from '@/api/acceptedTaskOutcome'
+import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
 import { apiClient, ApiClientError } from '@/api/client'
-import { jobPath, fetchResultImage, waitForDirectImageJob } from '@/api/directImageJobs'
-import { acceptDirectImageRequest, cancelDirectImageRequest } from '@/api/directImageRequests'
-import { DirectRequestRejected } from '@/api/directGenerationRequests'
+import {
+  jobPath, fetchResultImage, waitForDirectImageJob, acceptDirectImageRequest,
+  cancelDirectImageRequest, DirectRequestRejected,
+} from '@/api/directImageApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 export interface GuestSubmission {

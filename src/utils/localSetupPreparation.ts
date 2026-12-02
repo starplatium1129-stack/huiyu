@@ -1,4 +1,6 @@
 import type { LocalSetupModel, LocalSetupResponse } from '../../types/local-setup.ts'
+import type { InferenceSetupOperation, InterrogateSetupOperation } from '@/api/inferenceSetupApi'
+import type { LocationQuery } from 'vue-router'
 
 /** Length checks intentionally do not claim SHA-256 or inference verification. */
 export function modelPreparationState(model: LocalSetupModel): 'missing' | 'unknown' | 'size-mismatch' | 'bytes-match' {
@@ -33,4 +35,54 @@ export function drawingSetupReadiness(snapshot: LocalSetupResponse, modelId?: st
     : !steps[3].ready ? `缺少工作流节点：${snapshot.nodes.missing.join('、')}。按下方说明检查扩展，重启 ComfyUI 后重新检查。`
     : '前往绘图画室选择角色和场景、检查提示词与参数。模型就绪的机器可继续生成一张全龄图片。'
   return { complete, steps, nextStep }
+}
+
+type SetupOperation = InferenceSetupOperation | InterrogateSetupOperation
+
+// Match the stage contracts in native_setup/jobs.rs, flow.rs and pixai/flow.rs.
+// Installer output may update `stage` while leaving the last file's `phase` intact.
+// Only file stages may display byte percentages; installation never reuses a stale 100%.
+export function setupTransferPhase(operation: SetupOperation | null): string {
+  if (!operation) return 'preparing'
+  const { kind, stageIndex, phase } = operation
+  const stage = 'stage' in operation ? operation.stage : undefined
+  if (kind === 'prepare-native-engine' || kind === 'prepare-pixai') {
+    if (stageIndex === 1 || stageIndex === 4) return phase || 'downloading'
+    if (stageIndex === 2) return stage === 'validating' ? 'validating' : 'installing'
+    if (stageIndex === 5) return phase === 'converting' ? 'converting' : 'validating'
+    if (stageIndex === (kind === 'prepare-pixai' ? 6 : 7)) return 'activating'
+    return stageIndex === 0 ? 'preparing' : 'prepared'
+  }
+  if (kind === 'install-native-runtime' || kind === 'download-native-model') {
+    if (stageIndex === 1) return phase || 'downloading'
+    if (stageIndex === 2) return phase === 'converting' ? 'converting'
+      : kind === 'install-native-runtime' && stage !== 'validating' ? 'installing' : 'validating'
+    return stageIndex === 0 ? 'preparing' : 'prepared'
+  }
+  return phase || 'preparing'
+}
+
+export const setupOperationLabels: Record<SetupOperation['kind'], string> = {
+  'prepare-native-engine': '准备原生绘图',
+  'install-native-runtime': '准备绘图运行库',
+  'download-native-model': '准备绘图模型',
+  'download-native-resource': '准备辅助模型与资源',
+  'prepare-inference-runtime': '准备离线运行环境',
+  'import-inference-model': '导入绘图模型',
+  'prepare-pixai': '准备图片反推',
+}
+
+export type SetupDrawingFamily = 'anima' | 'krea2' | 'moss-image' | 'qwen-image'
+
+export function firstDrawingRoute(modelId: string, family: SetupDrawingFamily) {
+  const engine = family === 'moss-image' ? 'moss' : family === 'qwen-image' ? 'qwen' : undefined
+  return { path: '/prompt-builder', query: { preparedModel: modelId, firstDraw: '1', engine } }
+}
+
+/** Carry the selected task and storyboard view back from environment setup. */
+export function videoReturnLocation(query: LocationQuery) {
+  return { path: '/video-studio', query: {
+    ...(typeof query.videoJob === 'string' ? { job: query.videoJob } : {}),
+    ...(query.videoMode === 'shots' ? { mode: 'shots' } : {}),
+  } }
 }

@@ -1,5 +1,5 @@
 import { computed, getCurrentScope, onScopeDispose, ref } from 'vue'
-import { readInterrogateReadiness, type InterrogateReadiness } from '@/api/interrogateReadiness'
+import { readInterrogateReadiness, type InterrogateReadiness } from '@/api/generationApi'
 
 export function useInterrogateReadiness(includePersonal = false) {
   const status = ref<InterrogateReadiness>({ state: 'idle', message: '尚未检查' })

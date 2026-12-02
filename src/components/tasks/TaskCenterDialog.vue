@@ -20,7 +20,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import { useTaskCenter, type TaskStatus } from '@/composables/useTaskCenter'
 import { runtimeTasksEnabled } from '@/stores/runtimeTaskState'
-import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
+import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 const loadRuntimeTaskList = () => import('./RuntimeTaskList.vue')
 import type { useTaskRecovery } from '@/composables/tasks/useTaskRecovery'
 import { useFluidDialog, isBackdropClick } from '@/composables/useFluidDialog'

@@ -1,8 +1,8 @@
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { isLocalStudioHost } from './runtimeEnvironment'
+import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import { forgetChatCard, listCompanionCharacterIds, registerCompanionCharacter } from './companionRegistry'
-import { loadChatCharacterProfiles } from './chatCharacterProfiles'
+import { loadChatCharacterProfiles } from './chatCardApi'
 
 export interface ChatCard {
   id: string

@@ -13,7 +13,7 @@ import { onActivated, onDeactivated, ref, watch } from 'vue'
 import { useElementVisibility } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useOriginalImage } from '@/composables/useOriginalImage'
-import { cardPreviewImage } from '@/utils/cardPreviewImage'
+import { cardPreviewImage } from '@/utils/imageThumb'
 import type { StudioAssetVersion } from '@/storage/studioProjectRepository'
 import { imageVersion } from './projectAssets'
 const props = defineProps<{ version?: StudioAssetVersion }>()

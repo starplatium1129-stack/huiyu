@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { MediaPacksTask } from '@/api/mediaPacksApi'
+import type { MediaPacksTask } from '@/api/resourceApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { formatPackBytes, formatPackSpeed } from '@/composables/useMediaPacks'
 

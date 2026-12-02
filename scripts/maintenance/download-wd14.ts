@@ -1,6 +1,5 @@
 import path from 'node:path'
-import { WD14_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest.ts'
-import { downloadPlan, runModelDownloads } from '../lib/model-download.ts'
+import { WD14_FILES, officialUrl, type ModelFile, downloadPlan, runModelDownloads } from '../lib/model-download.ts';
 import { errorMessage } from '../lib/runtime-errors.ts'
 
 function wd14Url(entry: ModelFile, source: 'official' | 'mirror' | 'modelscope'): string {

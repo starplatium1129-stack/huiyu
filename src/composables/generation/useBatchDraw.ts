@@ -1,9 +1,9 @@
 import { computed, readonly, ref } from 'vue'
-import { TaskSubmissionRejected } from '@/api/acceptedTaskOutcome'
+import { TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import type { BatchDrawPlan, BatchDrawPlanStorage, BatchDrawReference } from './batchDrawPlan'
 import { ArtworkSaveSupersededError, type ArtworkCommitIdentity } from '@/application/artwork/artworkSaveInput'
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
-import { imageBatchRequest, type RuntimeImageBatch, type RuntimeImageBatchInput } from '@/api/imageBatches'
+import { imageBatchRequest, type RuntimeImageBatch, type RuntimeImageBatchInput } from '@/api/runtimeTasks'
 
 export interface BatchTargetItem {
   id: string

@@ -187,7 +187,7 @@ import ResourceInstallEntry from '@/components/control/ResourceInstallEntry.vue'
 import { hasResourceAssistant } from '@/platform/desktop/resourceAssistant'
 import { useResourceLibrary } from '../composables/useResourceLibrary'
 import { formatPackBytes, formatPackSpeed, useMediaPacks } from '@/composables/useMediaPacks'
-import type { MediaPackItem } from '@/api/mediaPacksApi'
+import type { MediaPackItem } from '@/api/resourceApi'
 const props = defineProps<{ active: boolean }>()
 const library = useResourceLibrary(() => props.active)
 const mediaPacks = useMediaPacks()

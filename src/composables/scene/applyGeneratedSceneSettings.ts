@@ -1,10 +1,10 @@
 import { readKreaStyles, kreaStyleState } from '@/utils/kreaStyleSelection'
 import type { UseDirectorPopularInput } from './useDirectorPopular'
-import { parseGeneratedRecipe } from '@/utils/generatedSceneDraft'
+import { parseGeneratedRecipe } from '@/utils/popularContent'
 import type { AnimaGenerationState } from '@/types/anima'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
-import { sceneDirectorSources } from '@/utils/promptDirector'
-import { parseOutfitOverride } from '@/utils/promptBuilderPersistence'
+import { sceneDirectorSources } from '@/utils/promptPrimitives'
+import { parseOutfitOverride } from '@/utils/wardrobeContent'
 import { supportsDrawingSize } from '@/composables/generation/animaSessionContract'
 
 /** Apply the recorded engine before its settings; unsupported resources are reported explicitly. */

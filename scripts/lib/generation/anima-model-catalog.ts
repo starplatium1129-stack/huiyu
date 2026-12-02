@@ -92,3 +92,14 @@ let LORAS: Readonly<Record<string, LoraDefinition>> = Object.freeze({
 });
 
 export { MODELS, LORAS };
+
+export function closestSceneSize(sizes: readonly string[], requested: string): string {
+  const size = /^(\d+)x(\d+)$/.exec(requested);
+  if (!size) throw new Error('场景画幅格式无效');
+  if (sizes.includes(requested)) return requested;
+  const ratio = Number(size[1]) / Number(size[2]);
+  return [...sizes].sort((a, b) => {
+    const [aw, ah] = a.split('x').map(Number), [bw, bh] = b.split('x').map(Number);
+    return Math.abs(aw / ah - ratio) - Math.abs(bw / bh - ratio);
+  })[0];
+}

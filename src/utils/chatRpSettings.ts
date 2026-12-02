@@ -1,3 +1,4 @@
+import { isRecord } from './dataRecords.ts'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { CHAT_RP_SETTINGS_KEY } from './storageKeys.ts'
 
@@ -125,9 +126,6 @@ export const DEFAULT_CHAT_RP_STATE: ChatRpState = {
   statusBarEnabled: false,
   affectionPromptEnabled: true,
 }
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v)
 
 const clampInt = (value: unknown, min: number, max: number, fallback: number): number => {
   const num = Number(value)

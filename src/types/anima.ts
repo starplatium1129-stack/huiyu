@@ -1,8 +1,7 @@
 import type { AnimaPhase, AnimaJobMetadata } from './generation'
-import type { HistorySnapshot } from './promptHistory'
-export type { AnimaPhase, AnimaJobMetadata } from './generation'
+import type { HistorySnapshot } from './prompt'
 
-import type { SDErrorReport } from '@/utils/sdError'
+export type { AnimaPhase, AnimaJobMetadata } from './generation'
 
 export interface AnimaPublicJob {
   upstreamSettled?: boolean
@@ -161,3 +160,74 @@ export interface AnimaGenerationState {
    */
   errorReport: SDErrorReport | null
 }
+
+export interface AnimaSketchControl {
+  image: string
+  strength: number
+  start: number
+  end: number
+}
+export interface AnimaPromptRegion {
+  id: string
+  prompt: string
+  x: number
+  y: number
+  width: number
+  height: number
+}
+export interface AnimaCompositionRequest {
+  sketchControl?: AnimaSketchControl
+  regions?: AnimaPromptRegion[]
+}
+export interface AnimaCompositionCapabilities {
+  regionalPrompting?: boolean
+  sketchControl?: boolean
+  sketchControlStatus?: { available: boolean; reason?: string; file?: string; source?: string }
+}
+export type AnimaRegionPreset = 'left' | 'right' | 'top' | 'bottom' | 'center'
+
+export type AnimaAcceleration = 'auto' | 'native' | 'compiled-fused' | 'sage' | 'compiled-sage' | 'compiled-fused-sage'
+
+export interface AccelerationCapabilities {
+  recommended: Exclude<AnimaAcceleration, 'auto'>
+  available: AnimaAcceleration[]
+  compiledFused: boolean
+  sage: boolean
+  triton: boolean
+  computeCapability: [number, number] | null
+}
+
+// SD 出图错误分类与恢复建议 — 从重构前 tools/sd-error.js 迁移
+// 目的：失败时给出可执行的下一步，而不是丢一句 "生成失败"
+
+export type SDErrorKind =
+  | 'cancelled' | 'oom' | 'lora' | 'model' | 'sampler'
+  | 'timeout' | 'gateway' | 'offline' | 'parameters' | 'unknown'
+
+export type SDRecoveryId =
+  | 'retry_light' | 'retry_without_lora' | 'retry_current_model'
+  | 'retry_safe_sampler' | 'recheck_connection' | 'open_settings'
+
+export interface SDRecoveryAction {
+  id: SDRecoveryId
+  label: string
+}
+
+export interface SDErrorReport {
+  kind: SDErrorKind
+  title: string
+  message: string
+  action: SDRecoveryAction | null
+  details: string
+  /** 产生本次错误的后端；UI 据此判断恢复动作是否适用。 */
+  backend: SDBackend
+}
+
+/**
+ * 出图后端（2026-08-30 UX 审计）。
+ *
+ * 本分类器原先只在 SD/WebUI 路径被调用，文案里写死了「WebUI」。Anima / Krea 2
+ * 可使用 ComfyUI 或独立推理。分类使用任务提交时冻结的实际后端，恢复动作
+ * 是否适用仍由 UI 判断。
+ */
+export type SDBackend = 'webui' | 'comfy' | 'native'

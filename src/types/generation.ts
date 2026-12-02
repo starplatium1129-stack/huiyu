@@ -1,4 +1,5 @@
-import type { AnimaSketchControl, AnimaPromptRegion } from './animaComposition'
+import type { AnimaSketchControl, AnimaPromptRegion, AnimaAcceleration, AccelerationCapabilities } from './anima'
+
 export interface KreaStyleLoraSelection { id: string; strength: number }
 
 export type AnimaPhase = 'idle' | 'submitting' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
@@ -99,4 +100,139 @@ export interface GenerationStatus {
 export interface GenerationJobEnvelope {
   ok: boolean
   job: GenerationJob
+}
+
+export type DrivingInput = 'video' | 'audio'
+
+export interface VideoDriver {
+  kind: DrivingInput
+  name: string
+  label: string
+}
+
+/** Saved before submission; edits and failed result mounting never replace this key. */
+export interface FirstFrameRequest {
+  key: string
+  transport: 'direct' | 'runtime'
+  authority: string
+  state: 'pending' | 'succeeded' | 'failed' | 'cancelled'
+  input: { prompt: string; modelId: 'krea2-turbo' | 'krea2-turbo-fp8'; width: number; height: number }
+}
+
+export type InterrogateAssistLayoutCanvas = 'single' | 'multi_panel' | 'collage'
+
+export interface InterrogateAssistLayoutItem {
+  label: 'character' | 'object' | 'text'
+  caption: string
+  bbox: [number, number, number, number]
+  clothing?: string
+  pose?: string
+  text?: string
+}
+
+export interface InterrogateAssistLayout {
+  canvas: InterrogateAssistLayoutCanvas
+  scene?: string
+  items: InterrogateAssistLayoutItem[]
+}
+
+export type InterrogateMode = 'tag' | 'caption'
+
+export type InterrogateAssistProvider = 'chatgpt' | 'api'
+
+export type InterrogateSubjectMode = 'free' | 'bound'
+
+export interface InterrogateResult {
+  engine: 'pixai'
+  model: 'pixai-tagger-v1.0'
+  mode: InterrogateMode
+  threshold: number
+  tags: string[]
+  scores: Record<string, number>
+  caption: string
+  captionDerived?: 'pixai-tags'
+  characterTags: string[]
+  copyrightTags: string[]
+  /** PixAI artist-style predictions, kept separate from general visual tags. */
+  styleTags: string[]
+  rating: Record<'general' | 'sensitive' | 'questionable' | 'explicit', number>
+  warning?: string
+  assistUsed?: boolean
+  assistProvider?: InterrogateAssistProvider
+  assistModel?: string
+  assistFallbackReason?: string
+  assistSubjectMode?: InterrogateSubjectMode
+  assistLayout?: InterrogateAssistLayout
+  cacheHit?: boolean
+  cachedAt?: number
+}
+
+export interface InferenceSettings {
+  engine: 'comfy' | 'native' | 'remote'
+  videoEngine: 'comfy' | 'native'
+  acceleration: AnimaAcceleration
+  memoryPolicy: 'auto' | 'resident' | 'offload'
+  adapterMemoryPolicy: 'resident' | 'offload'
+  modelsRoot: string
+  lorasRoot: string
+  python: string
+  adapterPython?: string | null
+  worker: string
+  remoteUrl: string
+  remoteKey: string
+  remoteServe: boolean
+  remotePort: number
+}
+
+export interface InferenceSettingsResponse {
+  ok: true
+  active: InferenceSettings
+  configured: InferenceSettings
+  restartRequired: boolean
+  environmentOverrides: string[]
+  remoteListening: boolean
+  remoteAddress?: string | null
+  museRelayUrl?: string | null
+}
+
+export interface InferenceDiagnostics {
+  basis: 'configured'
+  configuration: 'valid' | 'invalid'
+  files: Record<'modelsRoot' | 'lorasRoot' | 'python' | 'worker', boolean>
+  dependencies: 'unchecked'
+  runtime: 'unverified'
+  message: string
+}
+
+export interface InferenceStatusResponse extends InferenceSettingsResponse {
+  diagnostics: InferenceDiagnostics
+  discovery: InferenceDiscovery
+}
+
+export interface InferenceDiscovery {
+  suggested: InferenceSettings
+  canAdopt: boolean
+  modelCount: number
+  loraCount: number
+  missing: string[]
+  runtimeReceipt: string | null
+  preservesSavedSettings: boolean
+  scope: 'local-files-only'
+}
+
+export interface InferenceProbeResponse {
+  ok: true
+  basis: 'active'
+  probe: {
+    id: null
+    event: 'diagnostic'
+    valid: true
+    dependencies: Record<string, string>
+    cudaAvailable: boolean
+    deviceName: string | null
+    backend?: 'cuda' | 'rocm' | 'xpu'
+    acceleration?: AnimaAcceleration
+    accelerationCapabilities?: AccelerationCapabilities
+    scope: string
+  }
 }

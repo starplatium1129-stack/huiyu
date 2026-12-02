@@ -1,9 +1,99 @@
+import ts from 'typescript';
+import path from 'node:path';
 import type { Manifest } from 'vite';
-
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { readPageMappings, pageBundleReport } from '../lib/page-bundle-report.ts';
+
+interface PageMapping { route: string; sources: string[]; unknown: string[] }
+
+/** Read actual router nesting without importing browser code or guessing layout names. */
+function readPageMappings(source: string): PageMapping[] {
+  const file = ts.createSourceFile('router.ts', source, ts.ScriptTarget.Latest, true);
+  const pages: PageMapping[] = [];
+  function property(node: ts.ObjectLiteralExpression, key: string): ts.Expression | undefined {
+    const value = node.properties.find(item => ts.isPropertyAssignment(item) && item.name.getText(file).replace(/['"]/g, '') === key);
+    return value && ts.isPropertyAssignment(value) ? value.initializer : undefined;
+  }
+  function componentSource(value: ts.Expression | undefined): string | null {
+    if (!value || !ts.isArrowFunction(value) || !ts.isCallExpression(value.body)
+      || value.body.expression.kind !== ts.SyntaxKind.ImportKeyword) return null;
+    const target = value.body.arguments[0];
+    if (!target || !ts.isStringLiteral(target)) return null;
+    if (target.text.startsWith('@/')) return 'src/' + target.text.slice(2);
+    if (target.text.startsWith('.')) return path.posix.normalize('src/router/' + target.text);
+    return null;
+  }
+  function walk(routes: ts.ArrayLiteralExpression, parentPath = '', ancestors: string[] = [], inheritedUnknown: string[] = []) {
+    for (const item of routes.elements) {
+      if (!ts.isObjectLiteralExpression(item)) {
+        pages.push({ route: '(unresolved route)', sources: ancestors, unknown: [...inheritedUnknown, 'non-literal route record'] });
+        continue;
+      }
+      const routePath = property(item, 'path');
+      const route = routePath && ts.isStringLiteral(routePath)
+        ? (routePath.text.startsWith('/') ? routePath.text : `${parentPath}/${routePath.text}`).replace(/\/{2,}/g, '/').replace(/\/$/, '') || '/'
+        : '(unresolved path)';
+      const component = property(item, 'component');
+      const resolved = componentSource(component);
+      const sources = resolved ? [...ancestors, resolved] : [...ancestors];
+      const unknown = [...inheritedUnknown];
+      if (route === '(unresolved path)') unknown.push('non-literal route path');
+      if (component && !resolved) unknown.push('unresolved component import');
+      if (property(item, 'components')) unknown.push('named views require explicit resolution');
+      const children = property(item, 'children');
+      if (children && ts.isArrayLiteralExpression(children)) walk(children, route, sources, unknown);
+      else if (!property(item, 'redirect')) {
+        if (children) unknown.push('non-literal child routes');
+        if (!sources.length) unknown.push('no resolved route component');
+        pages.push({ route, sources, unknown });
+      }
+    }
+  }
+  function visit(node: ts.Node) {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'createRouter') {
+      const config = node.arguments[0];
+      const routes = config && ts.isObjectLiteralExpression(config) ? property(config, 'routes') : undefined;
+      if (routes && ts.isArrayLiteralExpression(routes)) walk(routes);
+      else pages.push({ route: '(unresolved router)', sources: [], unknown: ['non-literal router configuration'] });
+      return;
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(file);
+  return pages.length ? pages : [{ route: '(unresolved router)', sources: [], unknown: ['createRouter routes not found'] }];
+}
+
+function pageBundleReport(manifest: Manifest, mappings: PageMapping[], sizeOf: (file: string) => number) {
+  // The offline assistant is a separate bundled document, not an ancestor of
+  // router pages. Trace only their actual index.html entry.
+  const entries = Object.keys(manifest).filter(key => manifest[key].isEntry && (key === 'index.html' || manifest[key].src === 'index.html'));
+  return mappings.map(mapping => {
+    const unknown = [...mapping.unknown];
+    const roots = [...entries];
+    if (entries.length !== 1) unknown.push(`expected one index.html application entry, found ${entries.length}`);
+    for (const source of mapping.sources) {
+      const exact = Object.keys(manifest).filter(key => key === source || manifest[key].src === source);
+      // Rollup can omit src for facade-free named chunks. Accept only a unique
+      // explicit name match, never a fuzzy key substring or an arbitrary fallback.
+      const candidates = exact.length ? exact : Object.keys(manifest).filter(key =>
+        !manifest[key].src && manifest[key].name === path.posix.basename(source, '.vue'));
+      if (candidates.length === 1) roots.push(candidates[0]);
+      else unknown.push(`${source}: ${candidates.length ? 'ambiguous' : 'missing'} manifest mapping`);
+    }
+    const files = new Set<string>();
+    for (const key of staticClosureKeys(manifest, roots)) {
+      const entry = manifest[key];
+      if (!entry) unknown.push(`missing static dependency: ${key}`);
+      else if (!entry.file) unknown.push(`missing output file: ${key}`);
+      else if (entry.file.endsWith('.js')) files.add(entry.file);
+    }
+    const javascriptFiles = [...files].sort();
+    const knownJavaScript = javascriptFiles.reduce((total, file) => total + sizeOf(file), 0);
+    return { route: mapping.route, sources: mapping.sources, roots: [...new Set(roots)],
+      status: unknown.length ? 'unknown' : 'measured', pageJavaScript: unknown.length ? null : knownJavaScript,
+      knownJavaScript, javascriptFiles, unknown };
+  });
+}
 
 const DEFAULT_BUDGETS = Object.freeze({
   // PromptBuilder carries the three server-backed engines and their history
@@ -75,24 +165,16 @@ function entryEntry(manifest: Manifest) {
 
 // 静态 import 闭包（不含 dynamicImports）：从起点沿 imports BFS 收集全部
 // manifest key。闭包大小只统计 .js 产物（CSS 已有独立预算），去重后求和。
-function staticClosureKeys(manifest: Manifest, startKey: string) {
-  const seen = new Set([startKey]);
-  const queue = [startKey];
-  while (queue.length) {
-    const entry = manifest[queue.shift()!];
-    if (!entry) continue;
-    for (const dep of entry.imports || []) {
-      if (!seen.has(dep)) {
-        seen.add(dep);
-        queue.push(dep);
-      }
-    }
+function staticClosureKeys(manifest: Manifest, roots: readonly string[]) {
+  const seen = new Set(roots);
+  for (const key of seen) {
+    for (const dependency of manifest[key]?.imports ?? []) seen.add(dependency);
   }
   return [...seen];
 }
 
 function staticClosureSize(manifest: Manifest, startKey: string, sizeOf: (file: string) => number) {
-  return staticClosureKeys(manifest, startKey).reduce((total, key) => {
+  return staticClosureKeys(manifest, [startKey]).reduce((total, key) => {
     const file = manifest[key] && manifest[key].file;
     return file && /\.js$/.test(file) ? total + sizeOf(file) : total;
   }, 0);
@@ -134,7 +216,7 @@ function evaluateManifest(manifest: Manifest, sizeOf: (file: string) => number) 
   const entry = entryEntry(manifest);
   // Initial styles can belong to a shared bootstrap chunk. Count their actual
   // static closure once, without including asynchronously loaded font styles.
-  const entryCssFiles: string[] = entry ? [...new Set<string>(staticClosureKeys(manifest, entry.key)
+  const entryCssFiles: string[] = entry ? [...new Set<string>(staticClosureKeys(manifest, [entry.key])
     .flatMap(key => manifest[key]?.css || []))] : [];
   const entryCss = entryCssFiles.reduce((total, file) => total + sizeOf(file), 0);
   if (entryCss > DEFAULT_BUDGETS.entryCss) {

@@ -1,7 +1,7 @@
 import { computed, onMounted, onScopeDispose, readonly, shallowRef, watch } from 'vue'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
-import type { CompanionChatImage } from '@/types/companionDrawing'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
+import type { CompanionChatImage } from '@/types/companion'
 import { confirmAction } from '@/composables/useConfirm'
 
 export interface CompanionToolPermissions {

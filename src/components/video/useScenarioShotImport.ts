@@ -2,7 +2,7 @@ import { computed, type Ref } from 'vue'
 import { useVideoStore } from '@/stores/videoStore'
 import type { ShotDraft } from './shotListTypes'
 import type { ReferenceCard } from './useReferenceCards'
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { VIDEO_SHOTS_DRAFT_KEY, VIDEO_SCENARIO_CONTEXT_KEY } from '@/utils/storageKeys'
 
 /** Persist imported text and receipts before acknowledging the pending script. */

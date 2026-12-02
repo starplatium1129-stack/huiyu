@@ -1,4 +1,4 @@
-import type { CompanionDetectedEvent } from '@/utils/companionEvents'
+import type { CompanionDetectedEvent } from '@/utils/companionBehavior'
 import neneCard from '../../runtime-rs/src/chat/cards/nene.json?chat-presentation' with { type: 'json' }
 import natsumeCard from '../../runtime-rs/src/chat/cards/natsume.json?chat-presentation' with { type: 'json' }
 

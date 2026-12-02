@@ -1,6 +1,164 @@
 ﻿# 检测安装与构建状态，在提权前确定并绑定部署载荷。
 # 由 deploy-desktop-quick.ps1 在入口作用域内加载。
 
+function Get-DesktopProductVersion {
+  (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
+}
+function Get-DesktopGitSummary {
+  $git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue
+  if (-not $git) { return [pscustomobject]@{ Text = ''; Warning = '' } }
+  try {
+    $branch = (& $git.Source -C $root branch --show-current 2>$null | Out-String).Trim()
+    $head = (& $git.Source -C $root rev-parse --short HEAD 2>$null | Out-String).Trim()
+    $dirty = (& $git.Source -C $root status --porcelain 2>$null | Out-String).Trim()
+    $label = if ($branch) { $branch } else { 'detached' }
+    $suffix = if ($dirty) { ' · 有未提交改动' } else { '' }
+    $text = if ($head) { "分支 $label @ $head$suffix" } else { "分支 $label$suffix" }
+    $warning = if ($branch -and $branch -ne 'main') { "当前位于分支 $branch（建议在 main 工作区执行桌面部署）" } else { '' }
+    return [pscustomobject]@{ Text = $text; Warning = $warning }
+  } catch {
+    return [pscustomobject]@{ Text = ''; Warning = '' }
+  }
+}
+function Get-DesktopDirectInstallEligibility {
+  $version = Get-DesktopProductVersion
+  if ($installDir -notmatch '^[a-zA-Z]:\\.+') {
+    return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '安装路径不是本机子目录，需通过安装包处理' }
+  }
+  $hostPath = Resolve-DesktopChildPath -Root $installDir -Relative 'ai-cg-studio-desktop.exe'
+  $uninstaller = Resolve-DesktopChildPath -Root $installDir -Relative 'uninstall.exe'
+  if (-not [IO.File]::Exists($hostPath)) {
+    return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '未检测到已安装的桌面宿主，需使用完整安装包' }
+  }
+  $installedVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($hostPath).ProductVersion
+  if (-not [IO.File]::Exists($uninstaller)) {
+    return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = '缺少卸载程序，需通过安装包修复登记' }
+  }
+  if ($installedVersion -ne $version) {
+    return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = "版本变化（已装 v$installedVersion → 目标 v$version），需通过升级包更新安装登记" }
+  }
+  $versions = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AI-CG-Studio', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\AI-CG-Studio') |
+    ForEach-Object { Get-ItemProperty -LiteralPath $_ -ErrorAction SilentlyContinue } |
+    Where-Object { $_.InstallLocation -and (Resolve-DesktopInstallDirectory $_.InstallLocation) -ieq $installDir } |
+    Select-Object -ExpandProperty DisplayVersion -Unique
+  if (@($versions).Count -ne 1 -or $versions -ne $version) {
+    return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = '系统卸载登记版本与目标版本不一致，需通过安装包同步登记' }
+  }
+  $webview = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+  foreach ($prefix in @('HKLM:\Software','HKLM:\Software\WOW6432Node','HKCU:\Software','HKCU:\Software\WOW6432Node')) {
+    $installedWebview = (Get-ItemProperty -LiteralPath "$prefix\Microsoft\EdgeUpdate\Clients\$webview" -ErrorAction SilentlyContinue).pv
+    $parsed = $null
+    if ([Version]::TryParse($installedWebview, [ref]$parsed) -and $parsed.Major -gt 0) {
+      return [pscustomobject]@{ Eligible = $true; InstalledVersion = $installedVersion; Reason = "已登记同版本（v$version）安装，可直接按清单快速直写差异" }
+    }
+  }
+  return [pscustomobject]@{ Eligible = $false; InstalledVersion = $installedVersion; Reason = '未检测到 WebView2 运行时，需通过安装包引导安装' }
+}
+
+function Invoke-BoundDirectDeployment([string]$Action, [string]$Id, [string]$Sha256) {
+  $arguments = @((Join-Path $root 'scripts\lib\desktop-direct-install.ts'), $Action, $root, $installDir, $Id)
+  if ($Sha256) { $arguments += $Sha256 }
+  $output = & node @arguments 2>&1
+  if ($LASTEXITCODE -ne 0) { throw "本机绑定部署失败：$($output -join ' ')" }
+  return ($output | Out-String | ConvertFrom-Json)
+}
+function Find-CurrentFullInstaller {
+  $version = Get-DesktopProductVersion
+  $name = "AI-CG-Studio_${version}_x64-full-setup.exe"
+  $searchRoots = @((Join-Path $root 'runtime\desktop-updates'), $root)
+  if ($env:USERPROFILE) { $searchRoots += (Join-Path $env:USERPROFILE 'Downloads') }
+  $desktop = $profileDesktop
+  if ($desktop) { $searchRoots += $desktop }
+  foreach ($directory in ($searchRoots | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) } | Select-Object -Unique)) {
+    $candidate = Join-Path $directory $name
+    if (Test-Path -LiteralPath $candidate -PathType Leaf) { return Get-Item -LiteralPath $candidate }
+  }
+  return $null
+}
+function Select-CurrentFullInstaller {
+  param([string]$State)
+  $version = Get-DesktopProductVersion
+  $full = Find-CurrentFullInstaller
+  if (-not $full) {
+    throw "检测到$State，但未找到当前版本 $version 的完整安装包。`n请下载 AI-CG-Studio_${version}_x64-full-setup.exe 及同名 .deployment.json，放到 runtime\desktop-updates 或 Downloads；也可运行 deploy-desktop.bat -UseInstaller -InstallerPath <完整包>。"
+  }
+  $manifest = "$($full.FullName).deployment.json"
+  if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) {
+    throw "完整包缺少同名部署清单：$manifest。请从发行附件保留 .deployment.json 后再部署。"
+  }
+  $verification = & node (Join-Path $root 'scripts\lib\desktop-installer-binding.ts') verify $full.FullName 2>&1
+  if ($LASTEXITCODE -ne 0) { throw "完整安装包校验失败：$($verification -join ' ')" }
+  Write-Host "[desktop:auto] 使用当前版本完整包：$($full.FullName)" -ForegroundColor Cyan
+  Write-DeploymentLog "[desktop:auto] 使用当前版本完整包：$($full.FullName)"
+  return $full.FullName
+}
+function Complete-CurrentDeployment {
+  $allProcesses = @(Get-DesktopInstallationProcesses -InstallDir $installDir)
+  $hosts = @($allProcesses | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
+  if ($hosts.Count -gt 1 -or ($hosts.Count -eq 0 -and $allProcesses.Count -gt 0)) {
+    Write-Host "[desktop:auto] 检测到异常或重复桌面端实例（PID $($allProcesses.Id -join ', ')），正在自动清理 ..." -ForegroundColor Yellow
+    Stop-DesktopForDeployment -InstallDir $installDir -ConfigRoot $configRoot
+    $allProcesses = @()
+    $hosts = @()
+  }
+  $elapsed = '{0:F1}s' -f $script:overallTimer.Elapsed.TotalSeconds
+  if ($NoRestart) {
+    Write-DeploymentLog '[desktop:auto] 已是最新，按 -NoRestart 不启动桌面端。'
+    Write-DesktopSummary -Kind 'success' -Title "已是最新版本，无需部署（总耗时 $elapsed）" -Details @('按 -NoRestart 参数保持桌面端关闭。')
+    return 0
+  }
+  if ($hosts.Count -eq 1) {
+    $startup = Wait-DesktopDeploymentReady -InstallDir $installDir -ConfigRoot $configRoot -TimeoutSeconds 15
+    Write-DeploymentLog "[desktop:ok] 已是最新，宿主和网关正在运行（PID $($startup.hostPid)）。"
+    Write-DesktopSummary -Kind 'success' -Title "已是最新版本，无需重新安装（总耗时 $elapsed）" -Details @(
+      "宿主与 Rust 网关正在运行（PID $($startup.hostPid)）",
+      "安装目录：$installDir"
+    )
+    return 0
+  }
+  Write-Host '  ▸ 文件已是最新，无需重复安装，正在启动桌面端 ...' -ForegroundColor Cyan
+  Write-DeploymentLog '[desktop:auto] 已是最新，无需重复安装；启动或唤起桌面端并确认窗口显示。'
+  $started = Start-DesktopClientAndWait -Prefix '[desktop:auto]'
+  $elapsed = '{0:F1}s' -f $script:overallTimer.Elapsed.TotalSeconds
+  Write-DesktopSummary -Kind 'success' -Title "已是最新版本，桌面端已启动（总耗时 $elapsed）" -Details @(
+    "运行状态：$($started.visible)（PID $($started.hostPid)）",
+    "安装目录：$installDir"
+  )
+  return 0
+}
+
+function Test-DirectDeploymentCurrent($Plan) {
+  return $Plan.mode -eq 'current' -and
+    (Test-Path -LiteralPath (Join-Path $installDir '.huiyu-installed-resources.json') -PathType Leaf) -and
+    -not ($SyncLocalModels -or $AdoptProjectCatalog -or $referenceIdList.Count)
+}
+
+
+function Find-StaleDeploymentScript {
+  # Node 24 executes scripts/**/*.ts natively; only browser tools and the standalone QQ worker need emitted JS.
+  $receipt = Join-Path $root '.cache\typescript-build\browser.json'
+  if (-not (Test-Path -LiteralPath $receipt -PathType Leaf)) { return $receipt }
+  $qqSource = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mts'
+  $qqOutput = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mjs'
+  if ((Test-Path -LiteralPath $qqSource -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $qqOutput -PathType Leaf)) { return 'scripts\maintenance\qq-sdk-worker.mts' }
+    if ((Get-Item -LiteralPath $qqSource).LastWriteTimeUtc -gt (Get-Item -LiteralPath $qqOutput).LastWriteTimeUtc) {
+      return 'scripts\maintenance\qq-sdk-worker.mts'
+    }
+  }
+}
+
+function Update-DesktopDeploymentScripts {
+  # The parent has already validated the scripts before selecting a plan.
+  if ($DeferRestart) { return }
+  $stale = Find-StaleDeploymentScript
+  if (-not $stale) { return }
+  Write-Host "  · 更新部署辅助脚本（$stale） ..." -ForegroundColor DarkGray
+  Push-Location $root
+  try { Invoke-DesktopNpm -Arguments @('run','build:runtime') -PrettyConsole:$true }
+  finally { Pop-Location }
+}
+
 Update-DesktopDeploymentScripts
 $productVersion = Get-DesktopProductVersion
 $installHost = Join-Path $installDir 'ai-cg-studio-desktop.exe'

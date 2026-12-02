@@ -6,10 +6,8 @@ import { getDesktopRuntime, onDesktopRuntime } from '../platform/desktop/runtime
 import { registerMaintenanceParticipant } from '../platform/maintenanceParticipants'
 import { registerMigrationArtworkSource } from '../platform/web/migrationBarrier'
 import { LOCAL_IMAGE_IMPORT_PENDING_PREFIX } from './storageKeys'
-import { imageFormat, withImageMime } from './imageFormat'
-import { imageBlobDigest } from './imageBlobDigest'
+import { imageFormat, withImageMime, imageBlobDigest } from './imageMedia'
 import type { ArtworkRecord } from '../types/artwork.ts'
-import { measureImageBlob } from './imageThumb'
 
 const MAX_IMPORT_BATCH = 8
 const MAX_IMPORT_BYTES = 24 * 1024 * 1024
@@ -137,6 +135,8 @@ async function preparePending(item: Pending, check: () => void): Promise<LocalIm
   try { format = imageFormat(header) } catch { throw new RejectedImage('原图格式无法识别，请选择有效图片') }
   if (item.owner.kind === 'workspace' && format.mime === 'image/bmp') throw new RejectedImage('桌面作品库暂不支持 BMP，请先另存为 PNG')
   const blob = await withImageMime(file.blob, format.mime); check()
+  const { measureImageBlob } = await import('./imageThumb')
+  check()
   const measured = await measureImageBlob(blob); check()
   const digest = await imageBlobDigest(blob, check), alias = `image-${crypto.randomUUID()}`
   item.intent = { version: 1, owner: item.owner, name: item.name,

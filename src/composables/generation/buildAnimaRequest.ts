@@ -1,6 +1,6 @@
 import { kreaStylesFromState, kreaStyleFields } from '@/utils/kreaStyleSelection'
 import type { AnimaGenerationState } from '@/types/anima'
-import type { CharKey } from '@/types/promptHistory'
+import type { CharKey } from '@/types/prompt'
 import type { DrawSubject } from '@/utils/popularContent'
 import type { ModelProfile } from '@/utils/promptPolicy'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'

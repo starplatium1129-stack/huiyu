@@ -1,7 +1,7 @@
 import { artworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import type { ArtworkRecord } from '@/types/artwork'
 /** Imported previews have no task; retain their upload identity on save retries. */
 export function mangaLineResult(blob: Blob, details: {id:string; width:number; height:number; metadata:Record<string, unknown>; name?:string}, checkInput: () => void, source?: ArtworkRecord) {

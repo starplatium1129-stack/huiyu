@@ -2,8 +2,10 @@
 import { nextTick, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { contentMotion as vContentMotion } from '@/directives/contentMotion'
-import { ANIMA_REGION_PROMPT_LIMIT, MAX_ANIMA_REGIONS, type AnimaRegionPreset } from '@/types/animaComposition'
-import type { AnimaCompositionSession } from '@/composables/generation/useAnimaComposition'
+import {
+  ANIMA_REGION_PROMPT_LIMIT, MAX_ANIMA_REGIONS, type AnimaCompositionSession,
+} from '@/composables/generation/useAnimaComposition'
+import type { AnimaRegionPreset } from '@/types/anima'
 
 const props = defineProps<{ session: AnimaCompositionSession }>()
 const { regions, selectedId, selectedRegion, locked, regionIssue } = props.session

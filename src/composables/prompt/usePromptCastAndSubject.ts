@@ -1,16 +1,14 @@
 import { computed, onScopeDispose, ref, watch, type ComputedRef, type Ref } from 'vue'
-import type { StoryOrigin } from '@/types/storyOrigin'
-import type { Scene } from '@/types/scene'
-import type { CharKey, Selections } from '@/types/promptHistory'
-import type { DirectorControlSources } from '@/types/promptDirector'
-import type { CastFormation, CastMember } from '@/types/prompt'
-import type { DraftOutfitOverride, DraftReferenceInput } from '@/utils/promptBuilderPersistence'
-import type { PopularCharacter, SceneBlueprint } from '@/utils/popularContent'
-import { defaultOutfit, type DrawSubject } from '@/utils/popularContent'
-import { sceneDirectorSources } from '@/utils/promptDirector'
+import type { StoryOrigin, Scene } from '@/types/scene'
+import type {
+  CharKey, Selections, DirectorControlSources, CastFormation, CastMember, DraftOutfitOverride,
+  DraftReferenceInput,
+} from '@/types/prompt'
+import { sanitizeOutfitOverride } from '@/utils/wardrobeContent'
+import { type PopularCharacter, type SceneBlueprint, defaultOutfit, type DrawSubject } from '@/utils/popularContent'
+import { sceneDirectorSources } from '@/utils/promptPrimitives'
 import { normalizeKey, sceneSupportsCharacter } from '@/utils/promptPolicy'
 import { castMemberKey, isCustomCastOutfit, parseCastMember, parseLeadPosition } from '@/utils/promptCast'
-import { sanitizeOutfitOverride } from '@/utils/wardrobeContent'
 import type { useSceneStore } from '@/stores/sceneStore'
 
 export function usePromptCastAndSubject(params: {

@@ -1,5 +1,5 @@
 import { computed, ref, watch, type Ref } from 'vue'
-import type { KeyframeModel } from '@/api/keyframeApi'
+import type { KeyframeModel } from '@/api/directModelApi'
 import { useSceneStore } from '@/stores/sceneStore'
 import { UNIVERSAL_WARDROBE_PRESETS } from '@/config/universalWardrobe'
 import { OUTFIT_PRESETS } from '@/components/inpaint/useInpaintOutfitPresets'

@@ -1,8 +1,7 @@
 import { ApiClientError, apiClient } from './client'
-import { acceptVideoRequest, cancelVideoRequest } from './videoRequests'
+import { acceptVideoRequest, cancelVideoRequest, videoJobResponse } from './videoRequests'
 import { fetchVideoStatus, uploadStudioDialogueAudio, uploadVideoImage, type VideoJob } from './videoApi'
-import { videoJobResponse } from './videoApiResponse'
-import { hasRuntimeTasks } from './runtimeTaskAuthority'
+import { hasRuntimeTasks } from '../platform/desktop/runtime'
 import {
   decodeStudioVideoBoard,
   gpuQueue,
@@ -17,7 +16,7 @@ import { browserStudioVideoKey, recoverLegacyStudioClips } from '@/platform/web/
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { newTaskRequestDraft } from '@/storage/taskRequestDraft'
 import { tempResultOwner, sameTempResultOwner } from '@/utils/tempResult'
-import { imageBlobDigest } from '@/utils/imageBlobDigest'
+import { imageBlobDigest } from '@/utils/imageMedia'
 import type { StudioProjectRepository } from '@/storage/studioProjectRepository'
 
 const wan = 'wan2.2-i2v-a14b-gguf'

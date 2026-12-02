@@ -47,11 +47,10 @@ import { computed, onMounted, onScopeDispose, ref, shallowRef, useId } from 'vue
 import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { apiClient } from '@/api/client'
-import { mossStatus } from '@/api/mossApi'
-import { qwenStatus } from '@/api/qwenApi'
+import { mossStatus, qwenStatus } from '@/api/directModelApi'
 import { mossModels, qwenModels } from '@/config/directImageModels'
 import type { AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
-import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/setupDrawingRoute'
+import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/localSetupPreparation'
 
 interface ReadyModel { value: string; label: string; family: SetupDrawingFamily }
 const props = defineProps<{ provider: 'native' | 'remote' | 'comfy' }>()

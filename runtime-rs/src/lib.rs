@@ -127,7 +127,7 @@ pub(crate) fn router(state: AppState) -> Router {
         .merge(reference::router())
         .merge(character_art::router())
         .merge(catalog::router())
-        .merge(upstream::router(&state.config))
+        .merge(upstream::router())
         .merge(speech_input::router())
         .merge(tasks_http::router());
     if let Some(service) = &state.chat {

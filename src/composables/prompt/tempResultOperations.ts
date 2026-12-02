@@ -3,9 +3,10 @@ import type { HistoryEntry } from '../../stores/promptBuilderStore'
 import type { AnimaResult, AnimaResultContext } from '../../types/anima'
 import type { TempResultDeps, PendingAnimaSource } from './useTempResult'
 import type { ResultRestoreOwner } from '../generation/animaSessionContract'
-import type { GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
-import { ArtworkSaveSupersededError, type ArtworkCommitIdentity } from '@/application/artwork/artworkSaveInput'
-import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
+import {
+  type GeneratedArtworkInput, ArtworkSaveSupersededError, type ArtworkCommitIdentity,
+} from '@/application/artwork/artworkSaveInput'
+import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import type { TaskSummary } from '../../../types/tasks'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { withArtworkStaging } from '@/storage/artworkSession'

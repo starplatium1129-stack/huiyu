@@ -5,7 +5,7 @@ import {
   getCompanionDefaultOutfit,
   normalizeCompanionOutfit,
 } from '@/utils/companionRegistry'
-import { emptyChatConversation } from '@/utils/chatConversationStorage'
+import { emptyChatConversation } from '@/utils/chatArchive'
 import type { ChatState } from './chatStorageTypes'
 
 export function createChatStorageState(characterIds: string[]): ChatState {

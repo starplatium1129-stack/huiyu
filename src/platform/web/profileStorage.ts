@@ -1,8 +1,7 @@
 import type { ProfileDomain, ProfileRecord, ProfileSnapshot } from '../../../types/profile'
 import { createProfileWriteReceipt, type ProfileWriteReceipt } from './profileWriteReceipt.ts'
 export type { ProfileWriteReceipt } from './profileWriteReceipt.ts'
-import { CHAT_PREFERENCES_KEY, FEATURED_ARTISTS_KEY } from '../../utils/storageKeys.ts'
-import { assertChatJsonVersion } from '../../utils/chatVersion.ts'
+import { CHAT_PREFERENCES_KEY, FEATURED_ARTISTS_KEY, assertChatJsonVersion } from '../../utils/storageKeys.ts'
 import { classifyMigrationKey } from './migrationClassification.ts'
 const profileDomainForKey = (key: string): ProfileDomain | null => {
   const domain = classifyMigrationKey('local', key)

@@ -1,8 +1,9 @@
 import { isMossAcceleration, validMossSpectrumFlexWindow } from '@/config/directImageModels'
 import type { ArtworkRecord } from '@/types/artwork'
-import { normalizeDirectorSources } from '@/utils/promptDirector'
-import { parseOutfitOverride, parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { normalizeDirectorSources } from '@/utils/promptPrimitives'
+import { parseOutfitOverride } from '@/utils/wardrobeContent'
+import { parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 
 /** Director inputs for rebuilding a prompt. Sampling facts still come from the task. */
 export function mossArtworkRecipe(context: Record<string, unknown> | undefined): Partial<ArtworkRecord> {

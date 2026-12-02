@@ -2,8 +2,7 @@ import os from 'node:os'
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { COMFY_KNOWN_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest.ts'
-import { matchesModel } from '../lib/model-download.ts'
+import { COMFY_KNOWN_FILES, officialUrl, type ModelFile, matchesModel } from '../lib/model-download.ts';
 import { errorMessage } from '../lib/runtime-errors.ts'
 import pixaiManifest from '../../tools/interrogate/pixai-manifest.json' with { type: 'json' }
 

@@ -10,7 +10,7 @@
 import { useRouter } from 'vue-router'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import type { CompanionDrawingDraft } from '@/types/companionDrawing'
+import type { CompanionDrawingDraft } from '@/types/companion'
 const props = defineProps<{ draft: CompanionDrawingDraft }>()
 const router = useRouter()
 function open() {

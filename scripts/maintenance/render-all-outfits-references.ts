@@ -17,9 +17,10 @@ const require = createRequire(import.meta.url);
 const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
   endfieldAnimaBinding: (characterId: string | null | undefined, family?: string, modelId?: string) => { loraId: string; loraStrength: number } | null;
 };
-import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types.ts';
+import type { GenerationOptions } from '../lib/generation-gateway.ts';
+import type { CandidateOptions, CandidateTask } from '../lib/generation-candidates.ts';
 import { readReferenceStandards, type ReferenceOutfit as Outfit, type ReferenceCharacter as Character,
-  type ReferenceStandards as Standards } from '../lib/reference-standards.ts';
+  type ReferenceStandards as Standards } from '../lib/reference-store.ts';
 
 type Options = CandidateOptions & { ids?: string; keys?: string };
 

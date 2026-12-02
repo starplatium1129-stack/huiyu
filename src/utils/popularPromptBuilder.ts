@@ -1,6 +1,6 @@
 import type { PopularCharacter, PopularOutfit } from '../types/character'
-import type { SceneBlueprint } from '../types/sceneBlueprint'
-import type { DirectorControlSources } from '../types/promptDirector'
+import type { SceneBlueprint } from '../types/scene'
+import type { DirectorControlSources } from '../types/prompt'
 import { createPromptPlan, renderPromptPlan, type PromptCompilerInput, type PromptPlan } from './promptCompiler.ts'
 import {
   assembleNegative,
@@ -14,18 +14,20 @@ import {
 import { KREA_STYLE_RECIPES, resolveStyleRecipe, type ResolvedStyle } from '../config/kreaStyleRecipes.ts'
 import { normalizeProseKey } from './promptPhraseTables.ts'
 import { compositionNegative, compositionTokens } from './blueprintComposition.ts'
-import { cameraTokensFromText, mergeCameraControls } from './promptCamera.ts'
+import {
+  cameraTokensFromText, mergeCameraControls, inferBlueprintLighting, withoutReplacedPose,
+} from './promptDirection.ts'
 import { tagKey } from './animaPromptOrder.ts'
-import { inferBlueprintLighting } from './promptLighting.ts'
-import { inferBlueprintDecisions } from './popularBlueprintDecisions.ts'
-import { isManualDirectorValue } from './promptDirector.ts'
+import { inferBlueprintDecisions } from './popularScenePresentation.ts'
+import { isManualDirectorValue } from './promptPrimitives.ts'
 import { SHOT, LIGHTING, COMPOSITION } from '../config/promptConstants.ts'
-import { isGarmentToken, isOutfitToken, standaloneIdentityTokens, standaloneIdentityProse } from './popularIdentity.ts'
+import {
+  isGarmentToken, isOutfitToken, standaloneIdentityTokens, standaloneIdentityProse,
+  isWardrobeContextTag, wardrobeProse, wardrobeTokens,
+} from './wardrobeContent.ts'
 import { renderMossDrawingPrompt } from './mossPrompt.ts'
-import { withoutReplacedPose } from './promptCaption.ts'
 import { sceneProseWithChangedOutfit } from './outfitReplacement.ts'
-import { isWardrobeContextTag, wardrobeProse, wardrobeTokens } from './wardrobeContent.ts'
-import type { InterrogateAssistLayout } from '../api/interrogateResult.ts'
+import type { InterrogateAssistLayout } from '../types/generation.ts'
 
 // ── Prompt 组装（唯一渲染层 = createPromptPlan + renderPromptPlan） ─────────
 

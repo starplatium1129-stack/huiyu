@@ -78,7 +78,7 @@ import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { copyWithFeedback } from '@/composables/useCopyFeedback'
-import { companionWeChatApi, type ChannelCharacter, type WeChatChannelStatus } from '@/api/companionChannelsApi'
+import { companionWeChatApi, type ChannelCharacter, type WeChatChannelStatus } from '@/api/chatApi'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '@/platform/desktop/runtime'
 
 const props = defineProps<{ active: boolean }>()

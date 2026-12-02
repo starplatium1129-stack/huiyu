@@ -1,6 +1,10 @@
 import { computed, onScopeDispose, reactive, ref } from 'vue'
-import { inferenceSettingsApi, inferenceSettingKeys, type InferenceSettings, type InferenceSettingsResponse, type InferenceDiagnostics, type InferenceProbeResponse, type InferenceDiscovery } from '@/api/inferenceSettingsApi'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { inferenceSettingsApi, inferenceSettingKeys } from '@/api/inferenceSetupApi'
+import type {
+  InferenceSettings, InferenceSettingsResponse, InferenceDiagnostics,
+  InferenceProbeResponse, InferenceDiscovery,
+} from '@/types/generation'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
 export function useInferenceSettings() {
   const isLocal = isLocalStudioHost()

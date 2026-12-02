@@ -1,5 +1,5 @@
 import { particleNeedsOutline } from './particlePortrait'
-import type { ParticlePoint } from './particleShapes'
+import type { ParticlePoint } from './particleField'
 
 export interface PortraitReferenceSize { width: number; height: number }
 

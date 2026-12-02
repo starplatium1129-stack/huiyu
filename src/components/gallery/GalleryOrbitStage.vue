@@ -61,7 +61,6 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { useGalleryCoverFlow } from '@/composables/gallery/useGalleryCoverFlow'
 import type { ArtworkRecord } from '@/types/artwork'
 import '@/assets/css/components/studio-slider.css'
-import '@/assets/css/gallery-orbit.css'
 
 const props = defineProps<{
   total?: number; items: T[]; index: number; active: boolean; currentSrc: string; previewSrc: string
@@ -178,3 +177,40 @@ onUpdated(() => { refreshCards(); paint(travel.value?.to ?? getPosition()) })
 onBeforeUnmount(() => { focusRevision++; cancelTravel(); cardNodes = [] })
 watch(() => props.items.map(item => item.id), (items, previous) => { if (items.length >= previous.length && previous.every((id, index) => id === items[index])) return; failed.value.clear(); imageRatios.clear(); reset() })
 </script>
+
+<style>
+@reference "../../assets/css/tailwind.css";
+/* Shared by the artwork and reference viewers; the image stage owns its own styles. */
+:is(.art-viewer,.showcase-viewer) .gallery-orbit { position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto; gap:var(--s-2); width:100%; height:100%; min-width:0; min-height:0; outline:none; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit:focus-visible { outline:none; box-shadow:var(--focus-shadow); border-radius:var(--r-md); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-surface { position:relative; min-height:0; container-type:size; perspective:var(--orbit-perspective,1400px); transform-style:preserve-3d; touch-action:pan-y; pointer-events:none; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-card { position:absolute; inset:0; display:grid; grid-template-rows:minmax(0,1fr); justify-items:center; min-height:0; max-height:100%; transform-style:preserve-3d; opacity:0; visibility:hidden; backface-visibility:hidden; pointer-events:none; }
+/* Use the stage for wide artwork while leaving neighboring covers visible.
+   Current and neighboring cards share their fit so selection keeps its size. */
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-card > :is(.zoomable-image-viewer,.gallery-orbit-neighbor) { grid-area:1/1; width:78%; height:100%; max-height:100%; min-width:0; min-height:0; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-card > .zoomable-image-viewer { z-index:1; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-card.is-current > .zoomable-image-viewer { pointer-events:none; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit .zoomable-img { pointer-events:auto; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit :is(.zoom-toolbar,.zoom-recovery,.viewer-fallback) { pointer-events:auto; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-neighbor { display:flex; align-items:center; justify-content:center; padding:0 0 56px; border:0; background:transparent; cursor:pointer; pointer-events:none; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-picture { position:relative; display:block; width:min(100%,calc((100cqh - 56px) * var(--orbit-image-ratio))); aspect-ratio:var(--orbit-image-ratio); max-height:100%; min-width:0; overflow:hidden; border:1px solid var(--art-frame-line); border-radius:var(--r-md); box-shadow:var(--art-frame-shadow); background:var(--art-stage); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-shade { position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:var(--art-stage); opacity:0; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-preview { display:block; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; pointer-events:auto; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-card.is-current { z-index:var(--z-raised); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit :is(.gallery-orbit-neighbor,.zoomable-image-viewer:not(.is-zoomed)) { cursor:var(--cursor-grab, grab); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit.is-dragging :is(.gallery-orbit-surface,.gallery-orbit-neighbor,.zoomable-image-viewer) { cursor:var(--cursor-grabbing, grabbing); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-caption { display:grid; justify-items:center; gap:var(--s-1); min-width:0; padding-inline:var(--s-2); color:var(--text-secondary); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-title { width:min(100%,560px); margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:var(--text-primary); font:600 var(--fs-body)/var(--lh-tight) var(--font-serif); }
+:root[data-theme-style='terraria'] :is(.art-viewer,.showcase-viewer) .gallery-orbit-title { font-family:var(--font-display); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation { display:flex; align-items:center; gap:var(--s-3); width:min(100%,480px); box-sizing:border-box; padding:var(--s-1) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation span { flex:0 0 auto; font:500 var(--fs-mono-xs)/var(--lh-label) var(--font-mono); font-variant-numeric:tabular-nums; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation input.gallery-orbit-slider { flex:1; min-width:0; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-hints { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--s-3); color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-hint { display:inline-flex; align-items:center; gap:var(--s-1); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-hint .archive-icon { width:13px; height:13px; color:var(--text-muted); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-hint .hint-arrow { transform:rotate(-90deg); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-hint.is-active { color:var(--text-primary); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-hint.is-active .archive-icon { color:var(--accent); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit.is-reduced .gallery-orbit-surface { perspective:none; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit.is-reduced .gallery-orbit-card > .zoomable-image-viewer { width:100%; }
+</style>

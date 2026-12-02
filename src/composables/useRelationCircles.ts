@@ -1,8 +1,7 @@
 import { computed, nextTick, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import { Position, type Edge, type Node, type NodeChange, type ViewportTransform } from '@vue-flow/core'
-import type { CharacterProfile } from '@/types/character'
-import type { CharacterRelation, RelationPerson } from '@/types/characterRelations'
-import { arrangeTerritories, atlasIdentity, atlasShape, atlasPortraitField, type AtlasShape } from '@/utils/relationAtlas'
+import type { CharacterProfile, CharacterRelation, RelationPerson } from '@/types/character'
+import { arrangeTerritories, atlasIdentity, atlasShape, atlasPortraitField, type AtlasShape } from '@/utils/characterProfiles'
 
 type CanvasSize = { width: number; height: number }
 

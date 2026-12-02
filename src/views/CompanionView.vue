@@ -303,7 +303,7 @@
 <script setup lang="ts">
 
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { glassOptics as vGlassOptics } from '@/utils/fluidGlassSurfaces'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 const CompanionPreferences = defineAsyncComponent(() => import('@/components/CompanionPreferences.vue'))
 const VoiceGlow = defineAsyncComponent(() => import('@/components/visual/VoiceGlow.vue'))
 const CompanionScreenWatch = defineAsyncComponent(() => import('@/components/CompanionScreenWatch.vue'))

@@ -153,17 +153,16 @@
 <script setup lang="ts">
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { computed, defineAsyncComponent, ref } from 'vue'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import neneWallpaper from '@/assets/illustrations/nene-webchat-wallpaper.webp'
 import natsumeWallpaper from '@/assets/illustrations/natsume-webchat-wallpaper.webp'
 import neneCutout from '@/assets/illustrations/nene-companion-512.webp'
 import natsumeCutout from '@/assets/illustrations/natsume-companion-512.webp'
-import type { CharacterStageProps } from '../types/characterStage'
 import Anime25DSettings from '@/components/Anime25DSettings.vue'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 import Live2DQualityControl from '@/components/Live2DQualityControl.vue'
 import CharacterStageSettings from '@/components/CharacterStageSettings.vue'
-import { useCharacterStageBridge, useStageFraming } from '@/composables/chat/useCharacterStageBridge'
+import { useCharacterStageBridge, useStageFraming, type CharacterStageProps } from '../composables/chat/useCharacterStageBridge'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -289,4 +288,8 @@ defineExpose({
 })
 </script>
 
-<style scoped src="@/assets/css/components/ChatCharacterStage-0.css"></style>
+<style scoped>
+@reference "../assets/css/tailwind.css";
+.anime25d-host { position: absolute; z-index: var(--z-raised); inset: 0; pointer-events: none; transform-origin: 50% 100%; transform: translate(var(--stage-x, 0%), var(--stage-y, 0%)) scale(var(--stage-zoom, 1)); }
+.anime25d-host :deep(canvas) { display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>

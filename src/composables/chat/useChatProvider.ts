@@ -18,13 +18,13 @@ function parseChatStatus(value: unknown): ChatStatus {
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressError, type ApiVendor } from '../../config/chatApi.ts'
 import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'
-import { chatApi, type MuseChatStatus } from '../../api/chatApi.ts'
+import { chatApi } from '../../api/chatApi.ts'
+import type { MuseChatStatus } from '../../types/companion.ts'
 import type { ChatProvider } from './chatStorageTypes'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { ApiClientError } from '../../api/client.ts'
 import { rememberSavedChatApiDraft } from '../../utils/chatApiDrafts.ts'
 import { useChatGptAuth } from './useChatGptAuth.ts'
-
 
 type ChatStorage = ReturnType<typeof useChatStorage>
 

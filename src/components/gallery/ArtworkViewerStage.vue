@@ -20,13 +20,14 @@
 </template>
 
 <script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id' | 'width' | 'height' | 'image_width' | 'image_height' | 'actual'>">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import type { ArtworkRecord } from '@/types/artwork'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import ZoomableImageViewer from '@/components/visual/ZoomableImageViewer.vue'
-import GalleryOrbitStage from './GalleryOrbitStage.vue'
 import '@/assets/css/viewer.css'
 import '@/assets/css/gallery-viewer.css'
+
+const GalleryOrbitStage = defineAsyncComponent(() => import('./GalleryOrbitStage.vue'))
+const ZoomableImageViewer = defineAsyncComponent(() => import('@/components/visual/ZoomableImageViewer.vue'))
 
 const props = withDefaults(defineProps<{
   total?: number; items: T[]; index: number; active: boolean; original: boolean; src: string; previewSrc?: string;

@@ -19,17 +19,14 @@ impl ControlService {
             .await
             .map(|(status, body)| (status, body.ok()))
     }
-    pub(super) async fn online(&self, index: usize, settings: &Value) -> bool {
-        self.online_observed(index, settings, true).await
+    pub(super) async fn online(&self, kind: ServiceKind, settings: &Value) -> bool {
+        self.online_observed(kind, settings, true).await
     }
-    async fn online_observed(&self, index: usize, settings: &Value, fresh: bool) -> bool {
-        if index == 0 {
-            return false;
-        }
-        if index == 3 {
+    async fn online_observed(&self, kind: ServiceKind, settings: &Value, fresh: bool) -> bool {
+        if kind == ServiceKind::Translation {
             return self.voice.translation_status(fresh).await["ready"] == true;
         }
-        if index == 2 {
+        if kind == ServiceKind::Voice {
             match settings["ttsEngine"].as_str() {
                 Some("system") => return true,
                 Some("off") => return false,
@@ -39,10 +36,10 @@ impl ControlService {
             }
         }
         let probes = self.voice.health_probes();
-        let host = settings[if index == 1 { "comfyHost" } else { "ttsHost" }]
+        let host = settings[if kind == ServiceKind::Comfy { "comfyHost" } else { "ttsHost" }]
             .as_str()
             .unwrap_or("");
-        if index == 2 && settings["ttsEngine"] == "voxcpm2" {
+        if kind == ServiceKind::Voice && settings["ttsEngine"] == "voxcpm2" {
             return probes
                 .read(
                     host,
@@ -63,7 +60,7 @@ impl ControlService {
         match probes
             .read(
                 host,
-                if index == 1 { "/system_stats" } else { "/docs" },
+                if kind == ServiceKind::Comfy { "/system_stats" } else { "/docs" },
                 Duration::from_secs(3),
                 8 * 1024 * 1024,
                 fresh,
@@ -71,8 +68,8 @@ impl ControlService {
             .await
         {
             Some(probe) => {
-                (200..if index == 1 { 300 } else { 500 }).contains(&probe.status)
-                    && (index != 2
+                (200..if kind == ServiceKind::Comfy { 300 } else { 500 }).contains(&probe.status)
+                    && (kind != ServiceKind::Voice
                         || !probes
                             .read(
                                 host,
@@ -89,7 +86,7 @@ impl ControlService {
                                     .is_some_and(|v| v["engine"] == "VoxCPM2")
                             }))
             }
-            None if index == 2 => probes
+            None if kind == ServiceKind::Voice => probes
                 .read(host, "/", Duration::from_secs(3), 8 * 1024 * 1024, fresh)
                 .await
                 .is_some_and(|probe| (200..500).contains(&probe.status)),
@@ -149,15 +146,14 @@ impl ControlService {
             return value;
         }
         let settings = self.runtime_settings();
-        let (sd, comfy, tts, translation, mut result, llama) = tokio::join!(
-            self.online_observed(0, &settings, fresh),
-            self.online_observed(1, &settings, fresh),
-            self.online_observed(2, &settings, fresh),
-            self.online_observed(3, &settings, fresh),
+        let (comfy, tts, translation, mut result, llama) = tokio::join!(
+            self.online_observed(ServiceKind::Comfy, &settings, fresh),
+            self.online_observed(ServiceKind::Voice, &settings, fresh),
+            self.online_observed(ServiceKind::Translation, &settings, fresh),
             self.ollama(&settings),
             self.llama_status()
         );
-        result["sdOnline"] = json!(sd);
+        result["sdOnline"] = json!(false);
         result["comfyOnline"] = json!(comfy);
         result["ttsOnline"] = json!(tts);
         result["translationOnline"] = json!(translation);
@@ -179,7 +175,7 @@ impl ControlService {
         });
         let comfy_owned = self.comfy_owned().await;
         let mut state = self.state.lock().unwrap();
-        result["webuiManaged"] = json!(state.managed[0].owned);
+        result["webuiManaged"] = json!(false);
         result["comfyManaged"] = json!(comfy_owned);
         let result = Arc::new(result);
         state.health = result.clone();
@@ -193,8 +189,9 @@ impl ControlService {
     pub(super) async fn watchdog(self: &Arc<Self>) {
         {
             let mut state = self.state.lock().unwrap();
-            state.managed[3].owned = self.voice.translation_owned();
-            state.managed[3].desired = state.managed[3].owned;
+            let translation = &mut state.managed[ServiceKind::Translation as usize];
+            translation.owned = self.voice.translation_owned();
+            translation.desired = translation.owned;
         }
         let selected = {
             let state = self.state.lock().unwrap();
@@ -205,23 +202,22 @@ impl ControlService {
             {
                 return;
             }
-            state
-                .managed
-                .iter()
-                .enumerate()
-                .filter(|(_, m)| m.desired && m.owned)
-                .map(|(i, _)| i)
+            ServiceKind::ALL.into_iter()
+                .filter(|kind| {
+                    let managed = &state.managed[*kind as usize];
+                    managed.desired && managed.owned
+                })
                 .collect::<Vec<_>>()
         };
-        for index in selected {
-            if index == 1 && self.native_gpu_owned() {
+        for kind in selected {
+            if kind == ServiceKind::Comfy && self.native_gpu_owned() {
                 continue;
             }
             if self.shutdown.is_cancelled() {
                 return;
             }
             let sequence = self.state.lock().unwrap().seq;
-            let healthy = self.online(index, &self.runtime_settings()).await;
+            let healthy = self.online(kind, &self.runtime_settings()).await;
             let ready = {
                 let mut state = self.state.lock().unwrap();
                 // An explicit operation or another watchdog restart supersedes
@@ -235,14 +231,14 @@ impl ControlService {
                 {
                     continue;
                 }
-                if index == 3 {
+                if kind == ServiceKind::Translation {
                     let health = Arc::make_mut(&mut state.health);
                     if !health.is_object() {
                         *health = json!({});
                     }
                     health["translationOnline"] = json!(healthy);
                 }
-                let entry = &mut state.managed[index];
+                let entry = &mut state.managed[kind as usize];
                 if !entry.desired || !entry.owned {
                     false
                 } else if healthy {
@@ -264,7 +260,7 @@ impl ControlService {
             else {
                 return;
             };
-            let result = self.service_action(index, true, &op).await;
+            let result = self.service_action(kind, true, &op).await;
             {
                 let mut state = self.state.lock().unwrap();
                 if self.shutdown.is_cancelled()
@@ -275,7 +271,7 @@ impl ControlService {
                 {
                     return;
                 }
-                let entry = &mut state.managed[index];
+                let entry = &mut state.managed[kind as usize];
                 entry.last_restart = now();
                 if let Err(error) = &result {
                     entry.attempt = entry.attempt.saturating_add(1);
@@ -297,12 +293,17 @@ impl ControlService {
     }
     pub(super) fn watchdog_status(&self) -> Value {
         let state = self.state.lock().unwrap();
-        let mut services = json!({});
-        for (index, name) in ["webui", "comfy", "tts", "translation"].iter().enumerate() {
-            let m = &state.managed[index];
-            let healthy = state.health
-                [["sdOnline", "comfyOnline", "ttsOnline", "translationOnline"][index]]
-                == true;
+        let mut services = json!({"webui": {
+            "healthy": false, "managed": false, "restarting": false,
+            "attempt": 0, "lastError": "", "lastRestartAt": 0
+        }});
+        for (kind, name, online) in [
+            (ServiceKind::Comfy, "comfy", "comfyOnline"),
+            (ServiceKind::Voice, "tts", "ttsOnline"),
+            (ServiceKind::Translation, "translation", "translationOnline"),
+        ] {
+            let m = &state.managed[kind as usize];
+            let healthy = state.health[online] == true;
             services[name] = json!({"healthy":healthy,"managed":m.desired&&m.owned,"restarting":m.next.is_some(),"attempt":m.attempt,"lastError":self.redact(&m.last_error),"lastRestartAt":m.last_restart});
         }
         json!({"running":!self.shutdown.is_cancelled(),"services":services})

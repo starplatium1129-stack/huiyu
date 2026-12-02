@@ -1,17 +1,20 @@
 import { CHAR_PROMPT, STUDIO_PROMPT_SUBJECTS } from '../config/promptConstants.ts'
 import type { PopularCharacter } from '../types/character'
-import type { CastFormation, CastMember, PromptPlan } from '../types/prompt'
+import type {
+  CastFormation, CastMember, PromptPlan, DraftOutfitOverride, DraftReferenceInput,
+} from '../types/prompt.ts'
 import { tagKey } from './animaPromptOrder.ts'
 import { CANONICAL_OUTFITS } from './canonicalOutfits.ts'
 import { isReferenceWardrobeTag, isStableIdentityToken, splitReferenceTags } from './interrogateReference.ts'
 import { cleanCastReferenceSceneProse, cleanMossReferenceProse, formatCastOutfitClause, isPerCharacterReferenceTag, mossReferencePerformance, referenceCastPeople, referenceOutfitText } from './mossCast.ts'
 import { defaultOutfit, findOutfit } from './popularContent.ts'
-import { isOutfitToken, standaloneIdentityProse, standaloneIdentityTokens } from './popularIdentity.ts'
-import type { DraftOutfitOverride, DraftReferenceInput } from './promptBuilderPersistence'
-import { cleanCastNegative, cleanCastProse, isCastCountTag, isCustomCastOutfit, parseLeadPosition, referenceCharacterCount } from './promptCast.ts'
+import { isOutfitToken, standaloneIdentityProse, standaloneIdentityTokens, wardrobeProse } from './wardrobeContent.ts'
+import {
+  cleanCastNegative, cleanCastProse, isCastCountTag, isCustomCastOutfit, parseLeadPosition,
+} from './promptCast.ts'
+import { referenceCharacterCount } from '../application/artwork/interrogateLayout.ts'
 import { normalizeKey, splitBreaks, tokenize } from './promptPrimitives.ts'
 import { studioSubjectProse } from './studioPromptBuilder.ts'
-import { wardrobeProse } from './wardrobeContent.ts'
 
 const studioDefaults = { nene: 'neneSchool', natsume: 'natsumeCafe' } as const
 const studioNames = { nene: 'Ayachi Nene', natsume: 'Shiki Natsume' } as const

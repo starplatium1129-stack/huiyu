@@ -1,9 +1,5 @@
-/**
- * PNG Chunk / Civitai & A1111 兼容元数据写入工具
- * 在 PNG 图像中注入 tEXt 'parameters' 数据段
- */
-
-const PNG_SIGNATURE = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])
+export { isPng } from './imageMedia'
+import { isPng } from './imageMedia'
 
 const CRC_TABLE = new Uint32Array(256)
 for (let n = 0; n < 256; n++) {
@@ -53,16 +49,6 @@ export function formatA1111Parameters(meta: GenerationMetadata): string {
 
   if (params.length > 0) parts.push(params.join(', '))
   return parts.join('\n')
-}
-
-/** 检查 ArrayBuffer 是否为有效 PNG */
-export function isPng(buffer: ArrayBuffer): boolean {
-  if (buffer.byteLength < 8) return false
-  const head = new Uint8Array(buffer, 0, 8)
-  for (let i = 0; i < 8; i++) {
-    if (head[i] !== PNG_SIGNATURE[i]) return false
-  }
-  return true
 }
 
 /** 在 PNG 文件中注入 tEXt parameters 数据段并返回新的 Uint8Array */

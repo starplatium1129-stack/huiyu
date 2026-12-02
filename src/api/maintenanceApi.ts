@@ -1,4 +1,5 @@
-import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
+import { isRecord as isObject } from '../utils/dataRecords.ts'
+import { ApiClientError, apiClient, isApiSuccess, type ApiResponseObject } from './client.ts'
 import type {
   MaintenanceBuildWebResult,
   HomeHeroCharacter,
@@ -8,13 +9,8 @@ import type {
   ShowcaseSaveResult,
 } from '../types/api.ts'
 
-const MAINTENANCE_API_TIMEOUTS = {
-  query: 10_000,
-  upload: 120_000,
-  buildWeb: 120_000,
-  run: 130_000,
-  scenes: 390_000,
-} as const
+const MAINTENANCE_QUERY_MS = 10_000
+const MAINTENANCE_UPLOAD_MS = 120_000
 
 export interface MaintenanceCallOptions {
   signal?: AbortSignal
@@ -47,11 +43,6 @@ export interface MaintenanceApi {
   listBackups(options?: MaintenanceCallOptions): Promise<BackupListResult>
 }
 
-function isObject(value: unknown): value is ApiResponseObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-function isSuccess(value: ApiResponseObject): boolean { return value.ok === true }
-
 function isHomeHeroManifest(value: ApiResponseObject): boolean {
   return value.ok === true
     && typeof value.version === 'number'
@@ -73,58 +64,21 @@ export function maintenanceFailure(error: unknown): MaintenanceFailure | null {
   return error.responseBody as unknown as MaintenanceFailure
 }
 
+function maintenanceRead<T extends object>(path: string, options: MaintenanceCallOptions, validate: (value: ApiResponseObject) => boolean): Promise<T> {
+  return apiClient.request<T>('/api/maintenance/' + path, { cache: 'no-store', signal: options.signal, timeoutMs: MAINTENANCE_QUERY_MS, validate })
+}
+
+function maintenanceWrite<T extends object>(path: string, body: unknown, options: MaintenanceCallOptions): Promise<T> {
+  return apiClient.request<T>('/api/maintenance/' + path, {
+    method: 'POST', cache: 'no-store', body, signal: options.signal, timeoutMs: MAINTENANCE_UPLOAD_MS, validate: isApiSuccess,
+  })
+}
+
 export const maintenanceApi: MaintenanceApi = {
-  buildWeb(options: MaintenanceCallOptions = {}) {
-    return apiClient.request<MaintenanceBuildWebResult>('/api/maintenance/build-web', { method: 'POST', cache: 'no-store', signal: options.signal, timeoutMs: MAINTENANCE_API_TIMEOUTS.buildWeb, validate: isSuccess })
-  },
-  saveShowcase(payload: SaveShowcasePayload, options: MaintenanceCallOptions = {}) {
-    return apiClient.request<ShowcaseSaveResult>('/api/maintenance/showcase', {
-      method: 'POST',
-      cache: 'no-store',
-      body: payload,
-      signal: options.signal,
-      timeoutMs: MAINTENANCE_API_TIMEOUTS.upload,
-      validate: isSuccess,
-    })
-  },
-
-  getHomeHero(options: MaintenanceCallOptions = {}) {
-    return apiClient.request<HomeHeroManifestResult>('/api/maintenance/home-hero', {
-      cache: 'no-store',
-      signal: options.signal,
-      timeoutMs: MAINTENANCE_API_TIMEOUTS.query,
-      validate: isHomeHeroManifest,
-    })
-  },
-
-  resetHomeHero(character: HomeHeroCharacter, options: MaintenanceCallOptions = {}) {
-    return apiClient.request<HomeHeroSaveResult>('/api/maintenance/home-hero', {
-      method: 'POST',
-      cache: 'no-store',
-      body: { character, action: 'reset' },
-      signal: options.signal,
-      timeoutMs: MAINTENANCE_API_TIMEOUTS.upload,
-      validate: isSuccess,
-    })
-  },
-
-  saveHomeHero(character: HomeHeroCharacter, image: string, options: MaintenanceCallOptions = {}) {
-    return apiClient.request<HomeHeroSaveResult>('/api/maintenance/home-hero', {
-      method: 'POST',
-      cache: 'no-store',
-      body: { character, image },
-      signal: options.signal,
-      timeoutMs: MAINTENANCE_API_TIMEOUTS.upload,
-      validate: isSuccess,
-    })
-  },
-
-  listBackups(options: MaintenanceCallOptions = {}) {
-    return apiClient.request<BackupListResult>('/api/maintenance/backups', {
-      cache: 'no-store',
-      signal: options.signal,
-      timeoutMs: MAINTENANCE_API_TIMEOUTS.query,
-      validate: isBackupList,
-    })
-  },
+  buildWeb: (options = {}) => maintenanceWrite('build-web', undefined, options),
+  saveShowcase: (payload, options = {}) => maintenanceWrite('showcase', payload, options),
+  getHomeHero: (options = {}) => maintenanceRead('home-hero', options, isHomeHeroManifest),
+  resetHomeHero: (character, options = {}) => maintenanceWrite('home-hero', { character, action: 'reset' }, options),
+  saveHomeHero: (character, image, options = {}) => maintenanceWrite('home-hero', { character, image }, options),
+  listBackups: (options = {}) => maintenanceRead('backups', options, isBackupList),
 }

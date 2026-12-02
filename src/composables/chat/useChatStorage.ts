@@ -2,12 +2,14 @@ import { profileLocalStorage as localStorage, flushProfileWrites, profileRuntime
 import { reactive, ref, getCurrentScope, onScopeDispose, watch } from 'vue'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { readChatArchive, writeChatArchive, withChatArchiveMutation } from '@/storage/chatArchiveRepository'
-import { createChatCredentials } from '@/utils/chatCredentials'
-import { assertChatVersion } from '@/utils/chatVersion'
-import { assertStoredChatVersion } from '@/storage/chatVersionStorage'
-import { chatResetRevision } from '@/utils/chatReset'
+import { createChatCredentials } from '@/utils/chatApiDrafts'
+import {
+  assertChatVersion, CHAT_ARCHIVE_CHANGED_KEY, CHAT_DRAFT_PREFIX, CHAT_VOLUME_KEY,
+  CHAT_MEMORY_KEY, CHAT_PREFERENCES_KEY, RETIRED_COMPANION_CHAT_KEY, storageWriteMessage,
+} from '@/utils/storageKeys'
+import { cloneChatMessages } from '@/utils/chatStorageSchema'
+import { assertStoredChatVersion, chatResetRevision } from '@/storage/chatMaintenance'
 import { withChatTurn } from './chatWindowHelpers'
-import { CHAT_ARCHIVE_CHANGED_KEY, CHAT_DRAFT_PREFIX, CHAT_VOLUME_KEY, CHAT_MEMORY_KEY, CHAT_PREFERENCES_KEY, RETIRED_COMPANION_CHAT_KEY, storageWriteMessage } from '@/utils/storageKeys'
 
 function preserveRetiredCompanionChat(raw: unknown) {
   const state = raw as { histories?: Record<string, unknown>; settings?: { drafts?: Record<string, unknown> } } | null
@@ -27,26 +29,12 @@ import {
   normalizeChatStorage, sameChatApiBinding, serializeChatStorage, type ChatStorageOptions, type PersistedChatMessage, type PersistedChatState,
 } from '@/utils/chatStorageCore'
 import {
-  CHAT_ARCHIVE_KEY,
-  archiveCounts,
-  archiveMessages,
-  emptyChatArchive,
-  forkChatArchiveMessages,
-  mergeArchiveIntoHistory,
-  normalizeChatArchive,
-  serializeChatArchive,
-  type ChatArchive,
-} from '@/utils/chatArchive'
-import { cloneChatMessages } from '@/utils/chatMessageStorage'
-import {
-  captureChatConversations,
-  chatBranchArchiveKey,
-  emptyChatConversation,
-  mergeChatConversationStates,
-  projectChatConversations,
-  registerArchivedChatBranches,
+  CHAT_ARCHIVE_KEY, archiveCounts, archiveMessages, emptyChatArchive, forkChatArchiveMessages,
+  mergeArchiveIntoHistory, normalizeChatArchive, serializeChatArchive, type ChatArchive,
+  captureChatConversations, chatBranchArchiveKey, emptyChatConversation,
+  mergeChatConversationStates, projectChatConversations, registerArchivedChatBranches,
   rememberChatConversations,
-} from '@/utils/chatConversationStorage'
+} from '@/utils/chatArchive'
 import { useChatBranches } from './useChatBranches'
 import { createChatPreferences, readChatPreferences, type ChatPreferences } from '@/storage/chatPreferences'
 import { createChatNormalizeOptions, createChatStorageState } from './chatStorageState'

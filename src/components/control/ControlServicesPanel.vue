@@ -155,7 +155,7 @@ import { isDesktopHost } from '@/platform/initializePlatform'
 defineProps<{ active: boolean }>()
 const desktop = isDesktopHost()
 import { useRoute } from 'vue-router'
-import { videoReturnLocation } from '@/utils/videoNavigation'
+import { videoReturnLocation } from '@/utils/localSetupPreparation'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'

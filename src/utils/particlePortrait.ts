@@ -1,6 +1,6 @@
 import { runtimeFetch, runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { characterArtEntry, characterArtRevision } from '../platform/characterArtState.ts'
-import type { ParticlePoint } from './particleShapes.ts'
+import type { ParticlePoint } from './particleField.ts'
 import { isPopularPortraitPending } from './popularPortraitSource.ts'
 
 /** Prepare once per portrait: deepen pale highlights and boost chroma so light paper silhouettes stay crisp. */

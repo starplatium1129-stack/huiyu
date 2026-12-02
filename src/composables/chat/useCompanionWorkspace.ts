@@ -5,8 +5,11 @@ import { profileLocalStorage as localStorage } from '../../platform/web/profileS
 
 import { useCharacterRoomSession } from './useCharacterRoomSession.ts';
 import { useConversationReading, useRoomPresentation } from './chatWindowHelpers';
-import { isChatRelayCancelled, publishChatReceipt } from '../../utils/chatRelayReceipt.ts';
-import { parseCompanionChatImage, type CompanionChatCommand } from '@/types/companionDrawing';
+import {
+  isChatRelayCancelled, publishChatReceipt, type CompanionChatLiveState,
+} from '../../utils/companionChatRelay.ts'
+import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
+import type { CompanionChatCommand } from '@/types/companion'
 import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource';
 import { useCompanionAffection } from '../useCompanionAffection.ts';
 import { useCompanionBehaviorRuntime } from '../useCompanionBehaviorRuntime.ts';
@@ -29,7 +32,6 @@ function resolveCompanionPresence(input: CompanionPresenceInput) {
 }
 import { scrollBehavior } from '../../utils/motionPreference.ts';
 import { COMPANION_CHAT_LIVE_KEY,COMPANION_LIVE2D_KEY } from '../../utils/storageKeys.ts';
-import type { CompanionChatLiveState } from '../../utils/companionChatLiveState';
 import { computed,onMounted,onUnmounted,ref,watch } from 'vue';
 import { loadCompanionDirectory, savedCompanionCharacter } from '@/router/companionResources'
 

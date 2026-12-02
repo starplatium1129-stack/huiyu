@@ -300,7 +300,7 @@ import { ARTIST_COMBO_PRESETS } from '@/config/artistComboPresets'
 import { ARTIST_STYLE_OPTIONS, ARTIST_TRAIT_FILTERS, ARTIST_TRAIT_LABELS } from '@/config/artistStyleCatalog'
 import { sortByStyleFunnel, useArtistStyleFunnel } from '@/composables/useArtistStyleFunnel'
 import { useFeaturedArtists } from '@/composables/useFeaturedArtists'
-import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/artistSamples'
+import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/showcaseManifest'
 import { mossArtistTags } from '@/utils/mossPrompt'
 
 const props = withDefaults(defineProps<{

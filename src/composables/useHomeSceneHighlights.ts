@@ -5,7 +5,7 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { profileLocalStorage } from '@/platform/web/profileStorage'
 import { SCENE_DATA_TIMEOUT_MS, useSceneStore, type CurationData, type Scene, type SceneIndex } from '@/stores/sceneStore'
 import { readRecent } from '@/utils/sceneUX'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import type { ShowcaseEntry } from '@/utils/showcaseManifest'
 import { readShowcaseDetails, readShowcaseEntries } from './scene/useShowcaseAssets'
 

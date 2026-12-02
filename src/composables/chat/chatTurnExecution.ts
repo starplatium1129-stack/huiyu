@@ -1,13 +1,13 @@
 import type { ComputedRef, Ref } from 'vue'
 import type { useChatStorage } from './useChatStorage'
 import type { useVoice } from '../useVoice'
-import type { ChatUserProfile } from '@/utils/chatUserProfile'
+import type { ChatUserProfile } from '@/storage/chatPreferences'
 import { runtimeFetch } from '../../platform/runtimeUrl.ts'
 import type { CompanionToolResult as ToolCallResult } from './executeCompanionTool'
 import type { CharacterConfig } from '../../config/characters.ts'
 import { chatApiAddressError, chatApiEndpoint, chatApiPreset, chatApiVendorFor } from '@/config/chatApi'
 import { loadSavedApiKeyDrafts } from '@/utils/chatApiDrafts'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import {
   isAbortError,
   parseNdjsonResponse,
@@ -15,7 +15,8 @@ import {
   streamErrorMessage,
 } from '../../utils/stream.ts'
 import type { ChatMessage, ChatProvider } from './chatStorageTypes'
-import { MAX_CHAT_DRAWINGS, parseCompanionChatImage, parseCompanionChatImages, type CompanionChatImage, type CompanionChatSendOptions } from '@/types/companionDrawing'
+import { MAX_CHAT_DRAWINGS, parseCompanionChatImage, parseCompanionChatImages } from '@/utils/chatStorageSchema'
+import type { CompanionChatImage, CompanionChatSendOptions } from '@/types/companion'
 import type { CompanionToolContext } from './companionChatTools'
 import { artworkRepository } from '@/storage/artworkRepository'
 import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'

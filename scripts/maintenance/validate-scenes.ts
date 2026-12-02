@@ -1,7 +1,7 @@
 import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 import type { PathOrFileDescriptor } from 'node:fs';
 import type { Scene } from '../../src/types/scene.ts';
-import { object } from '../lib/content-history-reader.ts';
+import { object, isSceneId, formatSceneId, missingSceneIdRanges } from '../lib/content-history-reader.ts';
 
 /**
  * 绫季绘境 scene and character data quality gate.
@@ -9,7 +9,6 @@ import { object } from '../lib/content-history-reader.ts';
  */
 import fs from 'fs';
 import path from 'path';
-import { isSceneId, formatSceneId, missingSceneIdRanges } from '../lib/scene-id.ts';
 import { loadSceneShards } from '../lib/scene-store.ts';
 import { assembleNegative, sceneTemplateText } from '../../src/utils/promptPolicy.ts';
 import { sceneShot } from '../../src/utils/sceneInference.ts';

@@ -1,6 +1,6 @@
 import { computed, onActivated, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { readResponse } from '@/api/httpResponse'
+import { readResponse } from '@/api/client'
 import { canonicalShowcaseId, parseShowcaseManifest, type ShowcaseEntry } from '@/utils/showcaseManifest'
 
 // Keep catalogue identity across page visits, without retaining images or page instances.

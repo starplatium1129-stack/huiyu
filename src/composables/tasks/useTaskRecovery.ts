@@ -1,7 +1,7 @@
 import { onUnmounted, ref, watch } from 'vue'
 import { hydrateTasks, updateTask, useTaskCenter, type TaskRecord, type TaskSummary } from '@/composables/useTaskCenter'
 import { generationTask } from '@/utils/generationTask'
-import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
+import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import { runtimeTasksEnabled } from '@/stores/runtimeTaskState'
 
 async function queryTask(task: TaskRecord, signal?: AbortSignal): Promise<Partial<TaskSummary>> {

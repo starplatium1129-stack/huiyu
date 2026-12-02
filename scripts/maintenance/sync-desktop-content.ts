@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import * as io from '../lib/maintenance-recovery-fs.ts';
+import * as io from '../lib/maintenance-lease.ts';
 import { includeData } from './desktop-stage-resources.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');

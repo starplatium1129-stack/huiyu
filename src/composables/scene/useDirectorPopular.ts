@@ -1,7 +1,7 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { apiClient } from '@/api/client'
 import { supportsDrawingSize, type AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
-import { inferBlueprintDecisions } from '@/utils/popularBlueprintDecisions'
+import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
 import {
   blueprintCategories as collectBlueprintCategories,
   eligibleBlueprints,

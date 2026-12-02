@@ -1,12 +1,12 @@
 import type { VideoDefaults, VideoShotSize } from '@/api/videoApi'
-import type { FirstFrameRequest } from '@/types/firstFrameRequest'
+import type { FirstFrameRequest } from '@/types/generation'
 
 /**
  * 分镜编辑器的镜头草稿（编辑态）。提交时由 useShotBatchMachine 组装为
  * 服务端载荷（prompt 前置身份锚点、seed 解析、参考图挂载）。
  */
 export interface ShotDraft {
-  storyOrigin?: import('@/types/storyOrigin').StoryOrigin
+  storyOrigin?: import('@/types/scene').StoryOrigin
   prompt: string
   dialogue: string
   shotSize: VideoShotSize | ''

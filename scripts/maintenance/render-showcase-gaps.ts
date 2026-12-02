@@ -24,7 +24,8 @@ import fs from 'fs';
 import path from 'path';
 import * as safety from '../lib/generation-candidates.ts';
 import { object } from '../lib/content-history-reader.ts';
-import type { CandidateOptions, CandidateTask, GenerationOptions } from '../lib/generation-types.ts';
+import type { GenerationOptions } from '../lib/generation-gateway.ts';
+import type { CandidateOptions, CandidateTask } from '../lib/generation-candidates.ts';
 import type { PopularCharacter, SceneBlueprint } from '../../src/utils/popularContent.ts';
 
 type Options = CandidateOptions & { only?: string; keys?: string; 'redo-mine'?: boolean; manifest?: string };
@@ -35,7 +36,7 @@ const ENGINE = 'anima';
 
 function resolveManifest(opts: Options) {
   if (opts.manifest) return safety.noLinks(path.resolve(opts.manifest));
-  const { resolveSceneShowcaseDir }: typeof import('../lib/content/asset-roots.ts') = require('../lib/content/asset-roots.ts');
+  const { resolveSceneShowcaseDir }: typeof import('../lib/content-contract-root.ts') = require('../lib/content-contract-root.ts');
   const workspace = opts.env.AI_WORKSPACE_ROOT || path.resolve(opts.root, '..', 'AI');
   const directory = resolveSceneShowcaseDir(opts.root, opts.env.SCENE_SHOWCASE_DIR, workspace);
   if (!directory) throw new Error('no source showcase manifest; supply --manifest explicitly');

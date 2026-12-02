@@ -8,7 +8,8 @@ import { jpegThumbDataUrl } from '@/utils/imageThumb';
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl';
 import { artworkRepository, type TrashEntry } from '@/storage/artworkRepository';
 import { useSceneStore } from '@/stores/sceneStore';
-import { artworkTimestamp, type ArtworkRecord } from '@/types/artwork';
+import { artworkTimestamp } from '@/application/artwork/artworkRepository'
+import type { ArtworkRecord } from '@/types/artwork'
 import { computed, onActivated, onDeactivated, onMounted, onUnmounted, reactive, ref, shallowReactive, shallowRef, watch, type ComputedRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { bulkDeleteAction, confirmDeleteAction, toggleFavoriteAction, useGalleryExports, useGalleryTrash } from './galleryMutations';

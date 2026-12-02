@@ -1,4 +1,5 @@
-import { blobThumbDataUrl, thumbKey } from './imageThumb'
+import { blobThumbDataUrl } from './imageThumb'
+import { thumbKey } from './storageKeys'
 import { isDesktopHost } from '@/platform/initializePlatform'
 
 export interface ThumbnailWarmupDependencies {

@@ -1,7 +1,7 @@
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, watch, type Ref } from 'vue'
 import { useVisualActivity } from '@/composables/useVisualActivity'
 import type { ArtworkRecord } from '@/types/artwork'
-import { createContentSpring, type ContentSpring, type SpringPresentation } from '@/utils/contentSpring'
+import { createContentSpring, type ContentSpring, type SpringPresentation } from '@/utils/fluidSpring'
 
 type Dissolve = typeof import('@/utils/canvasDissolve')['startCanvasDissolve']
 const MAX_DUST_CARDS = 2

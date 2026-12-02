@@ -42,7 +42,7 @@ function showcaseDestination(entry: ShowcaseEntry, characters: ReadonlyArray<{ i
   if (entry.type === 'lora') return { to: '/lora', label: '查看模型设置', hint: '查看模型和推荐设置。' }
   return { to: '/popular-scenes', label: '查找角色场景', hint: '当前角色目录中未找到这张样图的角色。' }
 }
-import { characterParticleTheme } from '@/utils/characterParticleTheme'
+import { characterParticleTheme } from '@/utils/characterTheme'
 import type StudioSearch from '@/components/ui/StudioSearch.vue'
 import { useShowcaseAlbums } from '@/composables/showcase/useShowcaseAlbums'
 import { useAlbumNavigation } from '@/composables/gallery/useAlbumNavigation'

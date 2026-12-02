@@ -1,5 +1,7 @@
+import { isRecord } from './dataRecords.ts'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
-import { parseCompanionChatImage, type CompanionChatImage } from '@/types/companionDrawing'
+import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
+import type { CompanionChatImage } from '@/types/companion'
 import { CHAT_CARD_SPRITES_KEY } from './storageKeys.ts'
 
 export type CardSpriteEmotion = 'neutral' | 'happy' | 'gentle' | 'shy' | 'serious' | 'sad'
@@ -49,9 +51,6 @@ export interface CardSpriteRecord {
 }
 
 export type CardSpritesStore = Record<string, CardSpriteRecord>
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v)
 
 const VALID_EMOTIONS = new Set<string>(CARD_SPRITE_EMOTIONS.map(item => item.id))
 

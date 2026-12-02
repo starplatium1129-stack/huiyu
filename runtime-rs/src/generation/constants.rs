@@ -1,16 +1,6 @@
 pub const CHECKPOINT: &str = "waiIllustriousSDXL_v170.safetensors";
 pub const MAX_PENDING: usize = 4;
-pub const MAX_JSON: usize = 8 * 1024 * 1024;
 pub const MAX_IMAGE: usize = 16 * 1024 * 1024;
-pub const UPSCALERS: &[&str] = &[
-    "Auto",
-    "4x-UltraSharp",
-    "Remacri",
-    "Latent",
-    "Latent (nearest-exact)",
-    "R-ESRGAN 4x+ Anime6B",
-    "R-ESRGAN 4x+",
-];
 pub const SUPER_RES: &[&str] = &["Remacri", "4x-UltraSharp", "R-ESRGAN 4x+ Anime6B", "R-ESRGAN 4x+"];
 pub const SUPER_RES_FILES: &[(&str, &str)] = &[
     ("4x_foolhardy_Remacri.safetensors", "Remacri"),

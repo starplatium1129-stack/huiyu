@@ -41,18 +41,13 @@ export function useScenarioCasting(baseCharacter: Ref<string>) {
 import { CHARACTERS } from '@/config/characters'
 import { companionChatAvatars } from '@/config/companionChatAvatars'
 import {
-  SCENARIO_CHARACTERS,
-  SCENARIO_RES_MAP,
-  type Scenario,
-  type ScenarioAct,
-  type ScenarioCharacter,
-  type ScenarioResolution,
+  SCENARIO_CHARACTERS, SCENARIO_RES_MAP, type Scenario, type ScenarioAct,
+  type ScenarioCharacter, type ScenarioResolution, scenarioCastPrompt,
 } from '@/config/scenarios'
 import { characterArtEntry } from '@/platform/characterArtState'
 import { useVideoStore, type StagedScenarioAct } from '@/stores/videoStore'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { BANNED_TAGS } from '@/utils/promptDiagnostics'
-import { scenarioCastPrompt } from '@/utils/scenarioCasting'
 
 export const SCENARIO_LOCK_PARAMS = '底模参数由工作台按引擎自动锁定'
 export const SCENARIO_CHARACTER_OPTIONS = [...SCENARIO_CHARACTERS] as const

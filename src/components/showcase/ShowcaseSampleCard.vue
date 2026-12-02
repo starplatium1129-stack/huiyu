@@ -38,7 +38,7 @@ import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
 import ShowcasePreviewSource from './ShowcasePreviewSource.vue'
 import { useOpacityLeave } from '@/composables/useOpacityLeave'
 import type { ShowcaseEntry } from '@/utils/showcaseManifest'
-import { cachedImageDimensions, rememberImageDimensions } from '@/utils/imageDimensions'
+import { cachedImageDimensions, rememberImageDimensions } from '@/utils/imageMedia'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { computed, shallowRef, watch } from 'vue'
 

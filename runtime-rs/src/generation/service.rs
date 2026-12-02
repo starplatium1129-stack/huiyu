@@ -50,13 +50,6 @@ pub(super) async fn submit(
     }
     if job.provider == "native" {
         native::submit(inner.clone(), job.clone()).await;
-    } else if job.provider == "webui" {
-        let mut state = inner.state.lock().await;
-        state.queue.push_back(job.clone());
-        if !state.runner {
-            state.runner = true;
-            inner.tasks.spawn(webui::run_queue(inner.clone()));
-        }
     } else {
         comfy::submit(inner.clone(), job.clone()).await?;
     }
@@ -64,37 +57,17 @@ pub(super) async fn submit(
 }
 
 pub(super) async fn status(inner: Arc<Inner>) -> Result<Value> {
-    let (webui, comfy_online) = tokio::join!(
-        probe::webui_status(&inner, false, &inner.cancel),
-        probe::comfy_status(&inner, &inner.cancel)
-    );
+    let comfy_online = probe::comfy_status(&inner, &inner.cancel).await;
     let root = inner.config.ai_workspace_root.join("ComfyUI/models");
     let local = tokio::task::spawn_blocking(move || resources::local_status(root, comfy_online))
         .await
         .map_err(|_| ApiError::new(503, "SD_STATUS_UNAVAILABLE", "生成资源状态暂不可用"))?;
     let comfy = local.comfy;
-    let web = webui.online && webui.wai_available;
-    let super_res = local.super_res;
     let mut hires = Vec::new();
-    if comfy
-        || (web
-            && (webui.upscalers.is_empty()
-                || webui.upscalers.iter().any(|s| s == "R-ESRGAN 4x+ Anime6B")))
-    {
-        hires.push("Auto".to_string());
-    }
     if comfy {
-        hires.extend(local.upscalers.into_iter().map(str::to_owned));
-    }
-    if comfy || webui.upscalers.iter().any(|s| s == "Latent") {
-        hires.extend(["Latent".into(), "Latent (nearest-exact)".into()]);
-    }
-    if web {
-        for name in &webui.upscalers {
-            if constants::UPSCALERS.contains(&name.as_str()) && !hires.contains(name) {
-                hires.push(name.clone());
-            }
-        }
+        hires.push("Auto");
+        hires.extend(local.upscalers);
+        hires.extend(["Latent", "Latent (nearest-exact)"]);
     }
     let jobs = inner
         .state
@@ -104,23 +77,24 @@ pub(super) async fn status(inner: Arc<Inner>) -> Result<Value> {
         .values()
         .cloned()
         .collect::<Vec<_>>();
-    let (mut web_pending, mut comfy_pending) = (0, 0);
+    let mut comfy_pending = 0;
     for job in jobs {
         if job.state.lock().await.permit.is_some() {
-            if job.provider == "webui" {
-                web_pending += 1
-            } else {
-                comfy_pending += 1
-            }
+            comfy_pending += 1;
         }
     }
-    let mut result = json!({"online":web||comfy,"provider":if comfy{Some("comfy")}else if web{Some("webui")}else{None},"webuiOnline":web,"comfyFallbackOnline":comfy,"checkpoint":if !webui.checkpoint.is_empty(){webui.checkpoint}else if comfy{constants::CHECKPOINT.into()}else{String::new()},"samplers":null,"schedulers":null,"models":null,"loras":null,"capabilities":{"basic":web||comfy,"hires":web||comfy,"hiresUpscalers":null,"faceDetailer":web,"superResModel":super_res},"pending":constants::MAX_PENDING-inner.admission.available_permits(),"maxPending":constants::MAX_PENDING,"webuiPending":web_pending,"comfyPending":comfy_pending});
-    result["samplers"] = webui.samplers.into();
-    result["schedulers"] = webui.schedulers.into();
-    result["models"] = webui.models.into();
-    result["loras"] = Value::Array(local.loras);
-    result["capabilities"]["hiresUpscalers"] = hires.into();
-    Ok(result)
+    Ok(json!({
+        "online": comfy, "provider": comfy.then_some("comfy"),
+        "webuiOnline": false, "comfyFallbackOnline": comfy,
+        "checkpoint": if comfy { constants::CHECKPOINT } else { "" },
+        "samplers": [], "schedulers": [], "models": [], "loras": local.loras,
+        "capabilities": {
+            "basic": comfy, "hires": comfy, "hiresUpscalers": hires,
+            "faceDetailer": false, "superResModel": local.super_res
+        },
+        "pending": constants::MAX_PENDING - inner.admission.available_permits(),
+        "maxPending": constants::MAX_PENDING, "webuiPending": 0, "comfyPending": comfy_pending
+    }))
 }
 
 pub(super) async fn close(inner: Arc<Inner>) {
@@ -145,8 +119,7 @@ pub(super) async fn close(inner: Arc<Inner>) {
     }
     let jobs = std::mem::take(&mut inner.state.lock().await.jobs);
     for job in jobs.values() {
-        let preserve =
-            matches!(job.provider, "webui" | "native") && job.state.lock().await.collection_pending;
+        let preserve = job.provider == "native" && job.state.lock().await.collection_pending;
         if !preserve {
             jobs::discard_output(job).await;
         }

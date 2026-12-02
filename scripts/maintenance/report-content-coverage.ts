@@ -2,7 +2,12 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
-import type { Identity, PopularCharacter, PopularRow, ViewRow, ViewOutfit, ThemeInput, ReferenceInput, ReferenceCoverage, CoverageReport } from '../lib/coverage-types.ts';
+import {
+  type Identity, type PopularCharacter, type PopularRow, type ViewRow, type ViewOutfit,
+  type ThemeInput, type ReferenceInput, type ReferenceCoverage, type CoverageReport,
+  parseSelectionArgs, collectKnownIds, assertSelectionKnown, collectScopedRefUrls, scopeFileExists,
+  filterReportToScope,
+} from '../lib/coverage-selection.ts';
 
 import type { PathOrFileDescriptor } from 'node:fs';
 
@@ -19,7 +24,7 @@ import type { PathOrFileDescriptor } from 'node:fs';
  *   - 覆盖差额是「覆盖待办」，不是悬空引用；本命令不登记服装、不出图、不改主题，
  *     退出码不因差额数量失败（信息性报告），仅结构错误才退出 1。
  *   - URL 非空只代表索引声明；「缺实图」以与 check-ref-urls 相同的素材根解析
- *     （scripts/lib/content/asset-roots.resolveCharRefRoot）实际 statSync 为准；素材根不存在时归为
+ *     （scripts/lib/content-contract-root.ts resolveCharRefRoot）实际 statSync 为准；素材根不存在时归为
  *     unverified，不冒充缺图，也不冒充通过。
  *
  * 按 popular-store 的 manifest 顺序只读加载；使用显式 root 避免该模块的环境变量
@@ -44,7 +49,6 @@ import fs from 'fs';
 import path from 'path';
 import { resolveContentRoot } from '../lib/content-contract-root.ts';
 import { object } from '../lib/content-history-reader.ts';
-import { parseSelectionArgs, collectKnownIds, assertSelectionKnown, collectScopedRefUrls, scopeFileExists, filterReportToScope } from '../lib/coverage-selection.ts';
 
 /** 兼容旧版静态主题时，默认主题仍只允许工作室角色 nene。动态主题由运行时
  *  characterTheme.ts 从 characters.json 注入，新增角色不再需要写 tokens.css。 */
@@ -209,7 +213,7 @@ function analyseReferences({ popular, standards, view, fileExists }: ReferenceIn
 /** 由 URL 判定素材文件是否存在的工厂；返回 true|false|null（null=无法核实）。
  *  解析语义与 scripts/maintenance/check-ref-urls.js auditReferenceView 一致。 */
 function makeFileExists({ appRoot, env }: { appRoot: string; env: NodeJS.ProcessEnv }) {
-  const { resolveCharRefRoot }: typeof import('../lib/content/asset-roots.ts') = require('../lib/content/asset-roots.ts');
+  const { resolveCharRefRoot }: typeof import('../lib/content-contract-root.ts') = require('../lib/content-contract-root.ts');
   const assetsRoot = path.resolve(env.AICS_ASSETS_ROOT || path.join(appRoot, 'assets'));
   const structureOnly = env.AICS_REFERENCE_AUDIT_MODE === 'structure';
   return function fileExists(url: unknown) {

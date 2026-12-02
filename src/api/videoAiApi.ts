@@ -1,6 +1,7 @@
+import { isRecord as record } from '../utils/dataRecords.ts'
 import { apiClient, ApiClientError } from './client'
 import type { VideoDefaults, VideoShotSize } from './videoApi'
-import { isVideoShotSize, isVideoCamera, isVideoMotion, isVideoDuration } from './videoApiResponse'
+import { isVideoShotSize, isVideoCamera, isVideoMotion, isVideoDuration } from './videoRequests'
 
 export interface VideoAiStatusResponse {
   ok: true
@@ -128,8 +129,6 @@ export interface VideoAiScriptResponse {
   shots: VideoAiScriptShot[]
 }
 
-const record = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
 const text = (value: unknown): value is string => typeof value === 'string'
 function invalid(detail: string): never {
   throw new ApiClientError(`AI 分镜响应无效：${detail}，原镜头已保留。`, { kind: 'invalid-response' })

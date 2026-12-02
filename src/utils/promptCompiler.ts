@@ -6,11 +6,12 @@ import { SHOT } from '../config/promptConstants.ts'
 import { orderedAnimaTags } from './animaPromptOrder.ts'
 import { compositionIntent, compositionTokens } from './blueprintComposition.ts'
 import { resolveDrawCapabilities } from './drawCapabilities.ts'
-import { cameraTokensFromText, mergeCameraControls, resolveCameraTags } from './promptCamera.ts'
-import { authoredSceneCaption } from './promptCaption.ts'
+import {
+  cameraTokensFromText, mergeCameraControls, resolveCameraTags, authoredSceneCaption,
+  lightingOverride, lightingTokenId,
+} from './promptDirection.ts'
 import { cleanPromptProse as clean, plainEnglish, promptSentence as sentence, renderKreaPrompt, sanitizeVisualArtifacts } from './promptKreaRenderer.ts'
-import { lightingOverride, lightingTokenId } from './promptLighting.ts'
-import { escapedLiteralExactTokens, escapeKnownLiteralTags } from './promptLiteralTags.ts'
+import { escapedLiteralExactTokens, escapeKnownLiteralTags } from './promptPrimitives.ts'
 import { normalizeProseKey } from './promptPhraseTables.ts'
 import { formatPromptForEngine, normalizeKey, tokenize, type ModelProfile } from './promptPolicy.ts'
 import { sceneShot } from './sceneInference.ts'

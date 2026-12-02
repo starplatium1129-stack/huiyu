@@ -262,3 +262,25 @@ export function storageWriteMessage(error: unknown, subject = '草稿'): string 
 /** One byte limit for both directions; never offer a file this version rejects. */
 export const MAX_BACKUP_BYTES = 512 * 1024 * 1024
 export const BACKUP_SIZE_MESSAGE = '备份文件超过 512 MB，暂不支持直接恢复；请先分批导出原图'
+
+/** Missing versions are the supported pre-version format; numbered formats
+ * migrate through the existing field allowlists. Never coerce version strings. */
+export function assertChatVersion(value: unknown, current: number): void {
+  if (value == null) return
+  if (typeof value !== 'object' || Array.isArray(value)) throw new Error('聊天数据格式损坏，原件已保留，无法安全修改。')
+  const version = (value as Record<string, unknown>).version
+  if (version === undefined) return
+  if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 1) {
+    throw new Error('聊天数据版本无效，原件已保留，无法安全修改。')
+  }
+  if (version > current) throw new Error('聊天数据来自更新版本，原件已保留，请升级后再发送或修改。')
+}
+
+export function assertChatJsonVersion(raw: string | null, current: number): void {
+  if (raw === null) return
+  const value: unknown = JSON.parse(raw)
+  if (value === null) throw new Error('聊天数据格式损坏，原件已保留。')
+  assertChatVersion(value, current)
+}
+
+export const thumbKey = (imageId: string) => `thumb:${imageId}`

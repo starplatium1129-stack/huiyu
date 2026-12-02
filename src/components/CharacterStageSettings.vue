@@ -52,4 +52,18 @@ function onBackdrop(event: MouseEvent) { if (isBackdropClick(event, dialog.value
 defineExpose({ open, close })
 </script>
 
-<style scoped src="@/assets/css/components/CharacterStageSettings-0.css"></style>
+<style scoped>
+@reference "../assets/css/tailwind.css";
+.character-controls > summary { @apply tw:flex tw:items-center tw:justify-end tw:gap-s-2 tw:text-primary tw:cursor-pointer tw:text-label-sm; min-height:var(--control-height-sm); list-style: none; }
+.character-controls > summary svg { @apply tw:w-[16px] tw:h-[16px]; }
+.character-controls-panel { @apply tw:absolute tw:left-s-3 tw:right-s-3; z-index: var(--z-popover); bottom:calc(100% + var(--s-2)); max-height:min(520px,65dvh); @apply tw:overflow-auto tw:p-s-4; border:1px solid var(--border-soft); @apply tw:rounded-lg; background:var(--bg-elevated); box-shadow:var(--shadow-lg); }
+.character-settings-dialog { @apply tw:box-border; width: min(440px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); @apply tw:m-auto tw:p-0 tw:overflow-hidden tw:text-primary; background: var(--bg-elevated); border: 1px solid var(--border-soft); @apply tw:rounded-lg; box-shadow: var(--shadow-lg); }
+.character-settings-dialog[open] { @apply tw:flex tw:flex-col; }
+.character-settings-dialog::backdrop { background: var(--art-backdrop); }
+.character-settings-heading { @apply tw:flex; flex: 0 0 auto; @apply tw:items-center tw:justify-between tw:gap-s-3 tw:p-s-3; border-bottom: 1px solid var(--border-soft); }
+.character-settings-heading h2 { @apply tw:m-0 tw:text-body tw:leading-body; }
+.character-settings-close { @apply tw:grid; place-items: center; flex: 0 0 44px; @apply tw:h-[44px]; border: 1px solid var(--border-soft); @apply tw:rounded-md; background: var(--bg-surface); @apply tw:text-primary tw:cursor-pointer; }
+.character-settings-close svg { @apply tw:w-[20px] tw:h-[20px]; }
+.character-settings-dialog .character-controls-panel { @apply tw:static tw:min-h-0; max-height: none; @apply tw:overflow-auto; overscroll-behavior: contain; @apply tw:p-s-4; border: 0; border-radius: 0; box-shadow: none; }
+.character-settings-dialog :focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+</style>

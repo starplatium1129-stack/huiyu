@@ -51,7 +51,7 @@
 import { computed, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
-import type { DrawEngine } from '@/types/promptHistory'
+import type { DrawEngine } from '@/types/prompt'
 import type { SDParams } from '@/utils/promptBuilderPersistence'
 import type { AnimaGenerationState } from '@/types/anima'
 

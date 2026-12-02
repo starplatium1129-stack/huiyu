@@ -8,14 +8,17 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use configuration::{config, preference};
+use configuration::{config, get_config, preference};
 use status::{diagnostics, logs, share, status};
 use std::net::SocketAddr;
 pub(super) use web_build::Cache as WebBuildCache;
 
+const WEBUI_RETIRED: &str = "SD WebUI 托管已退役，请使用原生推理或 ComfyUI";
+
 pub fn router(service: Arc<ControlService>) -> Router<crate::AppState> {
     Router::new()
         .route("/api/status", get(status))
+        .route("/api/control/status", get(status))
         .merge(inference::routes())
         .merge(inference_setup::routes())
         .merge(native_setup::routes())
@@ -25,10 +28,12 @@ pub fn router(service: Arc<ControlService>) -> Router<crate::AppState> {
         .route("/api/logs", get(logs))
         .route("/api/diagnostics", get(diagnostics))
         .route("/api/config", post(config))
+        .route("/api/control/config", get(get_config))
         .route("/api/preference", post(preference))
         .route("/api/start", post(start))
         .route("/api/stop", post(stop))
         .route("/api/service/{service}", post(action))
+        .route("/api/control/service", post(control_service))
         .route("/api/mode", post(mode))
         .route("/api/maintenance/build-web", post(build))
         .layer(DefaultBodyLimit::max(32 * 1024))
@@ -56,17 +61,30 @@ async fn action(
     Path(service): Path<String>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>> {
+    launch_service(&s, &service, &body)
+}
+async fn control_service(
+    Extension(s): Extension<Arc<ControlService>>,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>> {
+    let service = body["service"]
+        .as_str()
+        .or_else(|| body.as_str())
+        .unwrap_or("");
+    launch_service(&s, service, &body)
+}
+fn launch_service(s: &Arc<ControlService>, service: &str, body: &Value) -> Result<Json<Value>> {
+    if service == "webui" {
+        return Err(ApiError::new(410, "WEBUI_RETIRED", WEBUI_RETIRED));
+    }
     let action = body["action"].as_str().unwrap_or("");
-    if !matches!(
-        service.as_str(),
-        "webui" | "comfy" | "voice" | "ollama" | "llama"
-    ) || if service == "ollama" {
-        action != "unload"
-    } else if service == "llama" {
-        action != "stop"
-    } else {
-        !matches!(action, "start" | "stop")
-    } {
+    let supported = match service {
+        "comfy" | "voice" => matches!(action, "start" | "stop"),
+        "ollama" => action == "unload",
+        "llama" => action == "stop",
+        _ => false,
+    };
+    if !supported {
         return Err(ApiError::invalid("不支持的服务操作"));
     }
     Ok(Json(s.launch(format!("{service}-{action}"))?))
@@ -152,59 +170,11 @@ async fn build(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Valu
         json!({"ok":true,"durationMs":started.elapsed().as_millis(),"tail":"","webBuild":status}),
     ))
 }
-async fn sd_status(Extension(s): Extension<Arc<ControlService>>) -> Response {
-    let host = s
-        .runtime_setting("sdHost")
-        .as_str()
-        .unwrap_or("")
-        .to_string();
-    let (models, samplers, schedulers, upscalers, options) = tokio::join!(
-        s.request(&host, "/sdapi/v1/sd-models", None, 5),
-        s.request(&host, "/sdapi/v1/samplers", None, 5),
-        s.request(&host, "/sdapi/v1/schedulers", None, 5),
-        s.request(&host, "/sdapi/v1/upscalers", None, 5),
-        s.request(&host, "/sdapi/v1/options", None, 5)
-    );
-    let online = models
-        .as_ref()
-        .is_ok_and(|(status, _)| (200..300).contains(status));
-    let names = |response: Result<(u16, Option<Value>)>, keys: &[&str]| -> Vec<Value> {
-        response
-            .ok()
-            .and_then(|(_, v)| v)
-            .and_then(|v| match v {
-                Value::Array(items) => Some(items),
-                _ => None,
-            })
-            .unwrap_or_default()
-            .into_iter()
-            .filter_map(|mut value| {
-                let key = keys.iter().copied().find(|key| {
-                    value
-                        .get(*key)
-                        .is_some_and(|v| v.as_str().is_some_and(|s| !s.is_empty()))
-                });
-                if let Some(key) = key {
-                    Some(value[key].take())
-                } else {
-                    match value {
-                        Value::String(text) if !text.is_empty() => Some(Value::String(text)),
-                        _ => None,
-                    }
-                }
-            })
-            .collect()
-    };
-    let mut value = json!({"online":online,"host":host,"models":null,"samplers":null,"schedulers":null,"upscalers":null,"checkpoint":options.ok().and_then(|(_,v)|v).and_then(|v|v["sd_model_checkpoint"].as_str().map(str::to_owned)).unwrap_or_default(),"error":if online{String::new()}else{format!("SD WebUI 未响应（{host}）")}});
-    value["models"] = Value::Array(if online {
-        names(models, &["title", "model_name", "name"])
-    } else {
-        vec![]
-    });
-    value["samplers"] = Value::Array(names(samplers, &["name"]));
-    value["schedulers"] = Value::Array(names(schedulers, &["name", "label"]));
-    value["upscalers"] = Value::Array(names(upscalers, &["name"]));
-    let mut response = Json(value).into_response();
+async fn sd_status() -> Response {
+    let mut response = Json(json!({
+        "online": false, "host": "", "models": [], "samplers": [],
+        "schedulers": [], "upscalers": [], "checkpoint": "", "error": WEBUI_RETIRED
+    })).into_response();
     response
         .headers_mut()
         .insert("cache-control", HeaderValue::from_static("no-store"));
@@ -285,7 +255,9 @@ mod configuration {
         let mut result = serde_json::Map::new();
         for (key, value) in object {
             let value = match key.as_str() {
-                "sdHost" | "comfyHost" | "ttsHost" | "ollamaHost" => {
+                // Older clients include this field when saving unrelated voice settings.
+                "sdHost" if value.is_string() => continue,
+                "comfyHost" | "ttsHost" | "ollamaHost" => {
                     let raw = value
                         .as_str()
                         .ok_or_else(|| ApiError::invalid("服务地址必须为字符串"))?;
@@ -316,6 +288,12 @@ mod configuration {
             result.insert(key, value);
         }
         Ok(Value::Object(result))
+    }
+    pub(super) async fn get_config(Extension(s): Extension<Arc<ControlService>>) -> Json<Value> {
+        let mut value = s.config_view();
+        value["ok"] = json!(true);
+        value["scripts"] = s.script_paths();
+        Json(value)
     }
     pub(super) async fn config(
         Extension(s): Extension<Arc<ControlService>>,
@@ -442,12 +420,13 @@ mod status {
     async fn file_status(s: &ControlService) -> (bool, Value) {
         let tunnel_enabled = !s.tunnel_disabled();
         let tunnel = s.tunnel_path();
-        let scripts = [s.script(0), s.script(1), s.script(2)];
+        let voice_script = s.voice_script();
+        let comfy_script = s.comfy_script();
         tokio::task::spawn_blocking(move || {
-            let voice = scripts[2].is_file();
+            let voice = voice_script.is_file();
             (
                 tunnel_enabled && tunnel.is_file(),
-                json!({"voiceStart":voice,"voiceStop":voice,"webui":scripts[0].is_file(),"comfy":scripts[1].is_file()}),
+                json!({"voiceStart":voice,"voiceStop":voice,"webui":false,"comfy":comfy_script.is_file()}),
             )
         })
         .await
@@ -552,7 +531,7 @@ mod status {
         value["runtimeConfig"] = redact_config(&s, &s.saved.read().unwrap());
         value["token"] = json!({"present":!s.config.token.is_empty(),"length":s.config.token.len(),"suffix":"[redacted]"});
         value["operation"] = json!(s.state.lock().unwrap().operation);
-        value["scripts"] = json!({"voiceStart":s.script(2),"voiceStop":s.script(2),"webui":s.script(0),"comfy":s.script(1),"voiceStartExists":s.script(2).is_file(),"voiceStopExists":s.script(2).is_file(),"webuiExists":s.script(0).is_file(),"comfyExists":s.script(1).is_file()});
+        value["scripts"] = s.script_paths();
         value["sceneShowcaseDir"] = json!(
             std::env::var("SCENE_SHOWCASE_DIR")
                 .ok()

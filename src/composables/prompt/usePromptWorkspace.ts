@@ -15,7 +15,7 @@ import { readDrawingSettings } from '@/storage/drawingSettings';
 import { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks';
 import { usePromptDeepLink } from '@/composables/prompt/usePromptDeepLink';
 import { usePromptSdQueue } from '@/composables/prompt/usePromptSdQueue';
-import { legacySdHistoryFields } from '@/utils/legacySdResult';
+import { legacySdHistoryFields } from '@/application/artwork/taskResultHistory';
 
 import { usePromptVideoBridge } from '@/composables/prompt/usePromptVideoBridge';
 import { useTempResult } from '@/composables/prompt/useTempResult';

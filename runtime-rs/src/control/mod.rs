@@ -66,6 +66,16 @@ pub struct ControlService {
     build_cache: Mutex<http::WebBuildCache>,
     log_tails: Mutex<logs::Cache>,
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ServiceKind {
+    Comfy,
+    Voice,
+    Translation,
+}
+impl ServiceKind {
+    const ALL: [Self; 3] = [Self::Comfy, Self::Voice, Self::Translation];
+}
+
 #[derive(Default)]
 struct Managed {
     owned: bool,
@@ -83,7 +93,7 @@ struct ControlState {
     seq: u64,
     logs: VecDeque<Arc<String>>,
     log_seq: u64,
-    managed: [Managed; 4],
+    managed: [Managed; ServiceKind::ALL.len()],
     health: Arc<Value>,
     health_at: Option<Instant>,
 }
@@ -153,10 +163,9 @@ impl ControlService {
                 .filter(|s| crate::upstream::local_url(s).is_ok())
                 .unwrap_or(default.into())
         };
-        let settings = json!({"sdHost":config.sd_host,"comfyHost":config.comfy_host,"ttsHost":host("TTS_HOST","ttsHost","http://127.0.0.1:9880"),"ttsEngine":default_tts_engine(&saved),"ttsApi":public_tts_api(&saved),"ollamaHost":host("OLLAMA_HOST","ollamaHost","http://127.0.0.1:11434"),"llamaHost":host("LLAMA_HOST","llamaHost","http://127.0.0.1:8000"),"llamaModel":saved["llamaModel"],"voices":saved.get("voices").filter(|v|v.is_object()).cloned().unwrap_or(json!({})),"autoStartVoice":saved["autoStartVoice"]==true});
+        let settings = json!({"sdHost":"","comfyHost":config.comfy_host,"ttsHost":host("TTS_HOST","ttsHost","http://127.0.0.1:9880"),"ttsEngine":default_tts_engine(&saved),"ttsApi":public_tts_api(&saved),"ollamaHost":host("OLLAMA_HOST","ollamaHost","http://127.0.0.1:11434"),"llamaHost":host("LLAMA_HOST","llamaHost","http://127.0.0.1:8000"),"llamaModel":saved["llamaModel"],"voices":saved.get("voices").filter(|v|v.is_object()).cloned().unwrap_or(json!({})),"autoStartVoice":saved["autoStartVoice"]==true});
         let inference = crate::generation::native::load(&crate::generation::Config {
-            sd_host: config.sd_host.clone(),
-            sd_auth: config.sd_auth.clone(),
+            legacy_sd_host: config.sd_host.clone(),
             comfy_host: config.comfy_host.clone(),
             ai_workspace_root: config.ai_workspace_root.clone(),
             runtime_root: config.runtime_root.clone(),
@@ -207,7 +216,7 @@ impl ControlService {
         });
         // Restore only the explicitly managed Comfy intent. Opening the app does
         // not launch a model: the first generation wakes it, then watchdog owns it.
-        service.state.lock().unwrap().managed[1].desired = service.saved_comfy_intent();
+        service.state.lock().unwrap().managed[ServiceKind::Comfy as usize].desired = service.saved_comfy_intent();
         let weak = Arc::downgrade(&service);
         let cancel = service.shutdown.clone();
         service.tasks.spawn(async move {loop {tokio::select! {_=cancel.cancelled()=>break,_=tokio::time::sleep(Duration::from_secs(5))=>{}}
@@ -502,7 +511,6 @@ mod settings {
         pub(super) async fn patch(&self, patch: Value) -> Result<()> {
             let effective = self.runtime_settings();
             for (key, env) in [
-                ("sdHost", "SD_HOST"),
                 ("comfyHost", "COMFY_HOST"),
                 ("ttsHost", "TTS_HOST"),
                 ("ollamaHost", "OLLAMA_HOST"),
@@ -559,7 +567,6 @@ mod settings {
             let saved = self.saved.read().unwrap();
             let mut target = result.clone();
             for (key, env) in [
-                ("sdHost", "SD_HOST"),
                 ("comfyHost", "COMFY_HOST"),
                 ("ttsHost", "TTS_HOST"),
                 ("ollamaHost", "OLLAMA_HOST"),
@@ -579,7 +586,7 @@ mod settings {
             }
             target["ttsEngine"] = json!(super::default_tts_engine(&saved));
             target["ttsApi"] = super::public_tts_api(&saved);
-            let restart = ["sdHost", "comfyHost", "ollamaHost"]
+            let restart = ["comfyHost", "ollamaHost"]
                 .iter()
                 .any(|key| target[*key] != result[*key]);
             result["savedConfig"] = target;

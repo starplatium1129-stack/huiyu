@@ -54,7 +54,6 @@ pub(super) async fn submit(inner: Arc<Inner>, job: Arc<Job>) -> Result<()> {
     if family.as_deref() != Some(plan.family) {
         let _ = inner
             .json(
-                "comfy",
                 Method::POST,
                 "/free",
                 Some(&json!({"unload_models":true,"free_memory":true})),
@@ -95,7 +94,6 @@ pub(super) async fn submit(inner: Arc<Inner>, job: Arc<Job>) -> Result<()> {
     };
     let response = inner
         .json_payload(
-            "comfy",
             Method::POST,
             "/prompt",
             &payload,
@@ -313,7 +311,6 @@ mod poll {
             if completed.is_none() {
                 let history = match inner
                     .json(
-                        "comfy",
                         Method::GET,
                         &format!("/history/{}", encode(&id)),
                         None,

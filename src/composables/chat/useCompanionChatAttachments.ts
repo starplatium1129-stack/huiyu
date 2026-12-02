@@ -1,14 +1,14 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import type { CompanionChatImage } from '@/types/companionDrawing'
+import type { CompanionChatImage } from '@/types/companion'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { workspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
-import { imageFormat, withImageMime } from '@/utils/imageFormat'
+import { imageFormat, withImageMime } from '@/utils/imageMedia'
 import { imageForInspection } from '@/utils/companionVision'
 import { useCompanionClipboardImport } from '@/composables/useCompanionClipboardImport'
-import { relayChatTurn } from '@/utils/chatRelayReceipt'
+import { relayChatTurn } from '@/utils/companionChatRelay'
 
 interface SelectedImage {
   blob: Blob; name: string; previewUrl: string

@@ -2,7 +2,7 @@ import { profileDraftStorage as sessionStorage } from '../platform/web/profileSt
 import { computed, ref } from 'vue'
 import { videoDraftCodec as codec } from '@/storage/videoDraftCodec'
 import { createVideoDraftStorage } from '@/storage/videoDraftStorage'
-import type { FirstFrameRequest } from '@/types/firstFrameRequest'
+import type { FirstFrameRequest } from '@/types/generation'
 import { defineStore } from 'pinia'
 import {
   VIDEO_CONTEXT_KEY,
@@ -25,7 +25,7 @@ import {
  */
 
 export interface VideoCtxPayload {
-  storyOrigin?: import('@/types/storyOrigin').StoryOrigin
+  storyOrigin?: import('@/types/scene').StoryOrigin
   imageId: string
   /** 最近一次实际出图的完整提示词（视频提示词首选源）。 */
   prompt: string
@@ -43,7 +43,7 @@ export interface VideoCtxPayload {
 
 /** 剧本模式一幕 → 分镜镜头（无图纯文本；首帧走分镜的「一键首帧」或手动上传）。 */
 export interface StagedScenarioAct {
-  storyOrigin?: import('@/types/storyOrigin').StoryOrigin
+  storyOrigin?: import('@/types/scene').StoryOrigin
   /** Stable receipt for this pending act; legacy lists are upgraded on import. */
   importId?: string
   prompt: string
@@ -108,7 +108,7 @@ export interface ShotSubmissionRecord {
 }
 
 export interface ShotsDraftShot {
-  storyOrigin?: import('@/types/storyOrigin').StoryOrigin
+  storyOrigin?: import('@/types/scene').StoryOrigin
   /** Explicit submission provenance; absent on legacy or unsubmitted rows. */
   submission?: ShotSubmissionRecord
   /** Opaque per-submission row identity; never copied onto editable row objects. */
@@ -158,22 +158,17 @@ const SHOTS_CTX_KEY = VIDEO_SHOTS_CONTEXT_KEY
 /** 剧本模式分幕 → 分镜短片：无图纯文本载荷，视频页一次性消费。 */
 const SCENARIO_CTX_KEY = VIDEO_SCENARIO_CONTEXT_KEY
 
-
-
-
 function isVideoTaskRecord(value: unknown): value is VideoTaskRecord {
   if (typeof value !== 'object' || value === null) return false
   const record = value as Partial<VideoTaskRecord>
   return typeof record.jobId === 'string' && record.jobId.length > 0
 }
 
-
 function isShotsBatchRecord(value: unknown): value is ShotsBatchRecord {
   if (typeof value !== 'object' || value === null) return false
   const record = value as Partial<ShotsBatchRecord>
   return typeof record.batchId === 'string' && record.batchId.length > 0
 }
-
 
 function readTaskHistory<T>(key: string, validate: (value: unknown) => value is T): { record: T | null; issue: string } {
   try {
@@ -185,12 +180,9 @@ function readTaskHistory<T>(key: string, validate: (value: unknown) => value is 
   } catch { return { record: null, issue: '旧任务身份无法读取，记录已保留；请核对原任务，不能重复提交' } }
 }
 
-
 function removeKey(key: string): void {
   try { sessionStorage.removeItem(key) } catch { /* 忽略 */ }
 }
-
-
 
 export const useVideoStore = defineStore('videoStudio', () => {
   const drafts = createVideoDraftStorage()

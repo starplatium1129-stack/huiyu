@@ -1,11 +1,11 @@
 import type { PendingMediaUpload } from './mediaUpload.ts'
-import type { HistoryEntry } from '@/types/promptHistory'
+import type { HistoryEntry, DirectorControlSources } from '@/types/prompt'
 import type { AnimaResultContext } from '@/types/anima'
 import type { ArtworkRecord } from '@/types/artwork'
 import { historyFromResultContext } from '@/utils/resultContext'
-import { parseOutfitOverride, parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
-import { normalizeDirectorSources } from '@/utils/promptDirector'
-import type { DirectorControlSources } from '@/types/promptDirector'
+import { parseOutfitOverride } from '@/utils/wardrobeContent'
+import { parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
+import { normalizeDirectorSources } from '@/utils/promptPrimitives'
 
 /** Existing commit input; callers can keep their snapshots and parent identity unchanged. */
 export type GeneratedArtworkInput = Partial<HistoryEntry> & {
@@ -49,7 +49,6 @@ export interface SaveGeneratedArtworkDependencies {
 export type SaveGeneratedArtworkResult =
   | { ok: true; entry: HistoryEntry }
   | { ok: false; error: unknown; operationId: string; cleanup: { status: 'not-needed' | 'completed' | 'failed' | 'commit-unknown' | 'identity-pending' | 'upload-pending'; imageId?: string; error?: unknown; upload?: PendingMediaUpload } }
-
 
 export interface ArtworkSaveSnapshot { entry: GeneratedArtworkInput; defaults: LegacyArtworkDefaults }
 export interface ArtworkCommitIdentity { operationId: string; entry: HistoryEntry }

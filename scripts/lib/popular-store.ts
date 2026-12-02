@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-import { writeTextAtomic } from './atomic-files.ts';
+import { jsonText, readJson, writeTextAtomic } from './atomic-files.ts';
 import { object } from './content-history-reader.ts';
 
 type PopularOutfit = Record<string, unknown> & { id: string; name: string; prose?: string; tokens?: string[];
@@ -49,15 +49,6 @@ const dataDir = path.join(root, 'data');
 const shardsDir = path.join(dataDir, 'popular');
 const manifestPath = path.join(shardsDir, 'manifest.json');
 const aggregatePath = path.join(dataDir, 'popular-characters.json');
-
-function readJson(source: string): unknown {
-  return JSON.parse(fs.readFileSync(source, 'utf8'));
-}
-
-function jsonText(value: unknown) {
-  return JSON.stringify(value, null, 2) + '\n';
-}
-
 
 
 /** franchise -> 文件名 slug：小写、撇号去掉、其余非字母数字转连字符

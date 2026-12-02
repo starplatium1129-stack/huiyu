@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onDeactivated } from 'vue'
-import { createContentSpring } from '@/utils/contentSpring'
+import { createContentSpring } from '@/utils/fluidSpring'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 
 /** Decoded thumbnails release their skeleton without Vue's body-wide CSS reflow. */

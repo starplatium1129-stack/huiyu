@@ -1,6 +1,5 @@
 use super::*;
 use crate::byte_buffer::Buffer;
-use base64::{Engine, engine::general_purpose::STANDARD};
 
 const BLOCKING_THRESHOLD: usize = 512 * 1024;
 
@@ -18,10 +17,6 @@ impl Default for Decoder {
             closed: std::sync::Mutex::new(false),
         }
     }
-}
-pub(super) struct WebuiImage {
-    pub bytes: Vec<u8>,
-    pub seed: Option<u64>,
 }
 fn cancelled(request: &CancellationToken, shutdown: &CancellationToken) -> Result<()> {
     if shutdown.is_cancelled() {
@@ -105,20 +100,11 @@ impl Decoder {
     }
     pub async fn json(
         &self,
-        provider: &str,
         status: u16,
         bytes: Buffer,
         request: &CancellationToken,
         shutdown: &CancellationToken,
     ) -> Result<Value> {
-        if bytes.as_ref().len() > constants::MAX_JSON {
-            return Err(ApiError::new(
-                502,
-                "UPSTREAM_RESPONSE_TOO_LARGE",
-                "上游响应过大",
-            ));
-        }
-        let webui = provider == "webui";
         self.run(bytes.as_ref().len(), request, shutdown, move || {
             if bytes.as_ref().is_empty() {
                 Ok(Value::Null)
@@ -129,60 +115,9 @@ impl Decoder {
                     }))
                 }))
             } else {
-                serde_json::from_slice(bytes.as_ref()).map_err(|_| {
-                    ApiError::new(
-                        502,
-                        if webui {
-                            "INVALID_UPSTREAM_RESPONSE"
-                        } else {
-                            "COMFY_INVALID_RESPONSE"
-                        },
-                        "上游返回无效 JSON",
-                    )
-                })
+                serde_json::from_slice(bytes.as_ref())
+                    .map_err(|_| ApiError::new(502, "COMFY_INVALID_RESPONSE", "上游返回无效 JSON"))
             }
-        })
-        .await
-    }
-    pub async fn image(&self, mut value: Value, cancel: &CancellationToken) -> Result<WebuiImage> {
-        let image = value
-            .get_mut("images")
-            .and_then(Value::as_array_mut)
-            .and_then(|images| images.first_mut())
-            .map(Value::take);
-        let Some(Value::String(image)) =
-            image.filter(|image| image.as_str().is_some_and(|s| !s.is_empty()))
-        else {
-            return Err(ApiError::new(502, "SD_NO_IMAGE", "WebUI 未返回图片"));
-        };
-        let info = value
-            .get_mut("info")
-            .map(Value::take)
-            .unwrap_or(Value::Null);
-        let size = image
-            .len()
-            .saturating_add(info.as_str().map(str::len).unwrap_or(0));
-        if size > constants::MAX_JSON {
-            return Err(ApiError::new(
-                502,
-                "UPSTREAM_RESPONSE_TOO_LARGE",
-                "上游响应过大",
-            ));
-        }
-        self.run(size, cancel, cancel, move || {
-            let bytes = STANDARD
-                .decode(image)
-                .map_err(|_| ApiError::new(502, "SD_INVALID_IMAGE", "WebUI 返回无效图片编码"))?;
-            let info = match info {
-                Value::String(text) => serde_json::from_str::<Value>(&text).unwrap_or(Value::Null),
-                info => info,
-            };
-            Ok(WebuiImage {
-                bytes,
-                seed: info["seed"]
-                    .as_u64()
-                    .filter(|s| *s <= 9_007_199_254_740_991),
-            })
         })
         .await
     }

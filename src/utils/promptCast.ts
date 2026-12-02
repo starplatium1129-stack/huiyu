@@ -1,7 +1,7 @@
-import type { InterrogateAssistLayout } from '../types/interrogate'
+export { referenceCharacterCount } from '../application/artwork/interrogateLayout.ts'
 import type { CastFormation, CastMember } from '../types/prompt'
 import { tagKey } from './animaPromptOrder.ts'
-import { isRecord } from './popularParseGuards.ts'
+import { isRecord } from './dataRecords.ts'
 import { splitBreaks, tokenize } from './promptPrimitives.ts'
 
 function castText(value: unknown, limit: number): string | undefined {
@@ -53,10 +53,6 @@ export function parseCastFormation(value: unknown): CastFormation | undefined {
 
 export function parseLeadPosition(value: unknown, companions: number): number {
   return typeof value === 'number' && Number.isInteger(value) ? Math.max(0, Math.min(value, companions)) : 0
-}
-
-export function referenceCharacterCount(layout: InterrogateAssistLayout | null | undefined): number {
-  return layout?.items.filter(item => item.label === 'character').length ?? 0
 }
 
 export function isCastCountTag(token: string): boolean {

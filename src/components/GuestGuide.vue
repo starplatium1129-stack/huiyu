@@ -47,7 +47,7 @@
 import { defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, useId } from 'vue'
 import { appearanceFocusOrigin } from '@/composables/useDesktopInteraction'
 import { settingsRepository, GUEST_GUIDE_DISMISSED_SETTING } from '@/storage/settingsRepository.ts'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { useRouter } from 'vue-router'
 
 const isLocalHost = isLocalStudioHost()

@@ -5,7 +5,7 @@ import type { ReferenceCard, useReferenceCards } from './useReferenceCards'
 import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 
 interface ShotDraftDeps {
   aspectRatio: Ref<VideoBatch['aspectRatio']>

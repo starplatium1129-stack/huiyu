@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef } from 'vue'
+import { computed, defineAsyncComponent, ref, shallowRef } from 'vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
-import CompanionCharacterDialog from './CompanionCharacterDialog.vue'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 import { loadCompanionDirectory } from '@/router/companionResources'
+
+const CompanionCharacterDialog = defineAsyncComponent(() => import('./CompanionCharacterDialog.vue'))
 
 const props = withDefaults(defineProps<{ modelValue: string; label?: string }>(), { label: '切换角色' })
 const emit = defineEmits<{ 'update:modelValue': [id: string] }>()

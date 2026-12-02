@@ -4,18 +4,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
 import { withWorkspaceLock } from '../lib/workspace-lock.ts';
 import { copyRustPayload, runtimeBuild } from './desktop-rust-inputs.ts';
 import * as catalog from '../lib/catalog-snapshot.ts';
-import { stageRemoteSceneRecipes } from '../lib/remote-scene-recipe-cache.ts';
-import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
-import * as buildEnvironment from '../lib/desktop-build-environment.ts';
-import type { Snapshot } from '../lib/delivery-types.ts';
-import { LocalResourceStage } from '../lib/desktop-local-resource-stage.ts';
-import { includeAsset, profileTransformsAsset } from '../lib/resource-install-packaging.ts';
+import { desktopBuildEnvironment, timeDesktopBuild, type DesktopBuildProfile } from '../lib/desktop-build-environment.ts';
+import type { Snapshot } from '../lib/delivery-core.ts';
+import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-local-resource-stage.ts';
+import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
-import type { DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
 type Logger = (message: string) => void;
 interface StageOptions { root?: string; stage?: string; resourceProfile?: string; buildProfile?: DesktopBuildProfile; logger?: Logger; source?: Snapshot }
 type StagingIO = { directory: (file: string) => void; copy: (source: string, destination: string) => void };
@@ -123,7 +119,7 @@ function stageDesktopCli(root: string, gateway: string, io = directIO, local = f
     io.copy(safe.resolveSafe(source, name), path.join(target, name));
   }
   const launcher = safe.resolveSafe(source, 'launcher.rs');
-  const env = buildEnvironment.desktopBuildEnvironment(root);
+  const env = desktopBuildEnvironment(root);
   const executable = path.join(target, 'cli-anything-huiyu.exe');
   if (local) io.copy(cachedLauncher(root, launcher, env), executable);
   else compileLauncher(root, launcher, executable, env);
@@ -258,7 +254,6 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     for (const name of ['prepare-inference.py', 'inspect-anima-checkpoint.py', 'convert-anima-checkpoint.py', 'calibrate-anima-teacache.py', 'import-anima-directory.py']) io.copy(safe.resolveSafe(root, `scripts/maintenance/${name}`), path.join(inferencePrep, name));
     if (incremental) {
       const staged = incremental;
-      const { applyResourceProfile }: typeof import('../lib/resource-install-packaging.ts') = require('../lib/resource-install-packaging.ts');
       assets.sort((a, b) => a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0);
       await applyResourceProfile({ root, gatewayRoot: gateway, profile, local: {
         assets,

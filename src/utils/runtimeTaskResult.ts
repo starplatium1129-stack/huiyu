@@ -1,6 +1,6 @@
 import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
 import type { TaskRecord } from '../../types/tasks'
-import type { HistoryEntry } from '@/types/promptHistory'
+import type { HistoryEntry } from '@/types/prompt'
 import type { AnimaJobMetadata, AnimaResultContext } from '@/types/anima'
 
 const metadataKeys = [

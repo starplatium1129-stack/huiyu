@@ -1,25 +1,22 @@
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
-import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
+import {
+  timeDesktopBuild, type DesktopBuildProfile, desktopBuildEnvironment, assertDesktopBuildEnvironment,
+} from '../lib/desktop-build-environment.ts';
 import { errorStack } from '../lib/runtime-errors.ts';
 import fs from 'node:fs';
 import os from 'node:os';
-import * as identity from '../lib/delivery-identity.ts';
-import * as localReuse from '../lib/desktop-local-reuse.ts';
-import type { Snapshot } from '../lib/delivery-types.ts';
+import * as identity from '../lib/delivery-core.ts';
+import type { Snapshot } from '../lib/delivery-core.ts';
+import * as binding from '../lib/desktop-build-binding.ts';
 import * as development from '../lib/rust-development.ts';
 import * as nativeInputs from './desktop-rust-inputs.ts';
-import type { DesktopBuildProfile } from '../lib/desktop-build-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
 
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { withWorkspaceLock } from '../lib/workspace-lock.ts';
 import { prepareTauri } from './prepare-tauri.ts';
-import { desktopBuildEnvironment, assertDesktopBuildEnvironment } from '../lib/desktop-build-environment.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-import * as binding from '../lib/desktop-build-binding.ts';
 
 type RunCommandOptions = {
   cwd?: string;
@@ -54,30 +51,30 @@ function localMsvcLinker(root: string, env: NodeJS.ProcessEnv) {
 
 async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, args: string[], env: NodeJS.ProcessEnv,
     useCachedOutputs: boolean, direct: boolean) {
-  const frontend = localReuse.frontendInput(root, source, env);
-  const previous = useCachedOutputs ? localReuse.readLocalReuse(root, binding.receiptPath) : undefined;
+  const frontend = binding.frontendInput(root, source, env);
+  const previous = useCachedOutputs ? binding.readLocalReuse(root) : undefined;
   let reusedUi: Snapshot | undefined;
   if (previous?.inputs.frontend === frontend) {
-    const existing = await timeDesktopBuild('cached frontend verification', () => identity.snapshotParallel(root, localReuse.uiOutputs));
-    if (localReuse.matchOutputs(existing, previous.build, localReuse.uiOutputs)) reusedUi = existing;
+    const existing = await timeDesktopBuild('cached frontend verification', () => identity.snapshotParallel(root, binding.uiOutputs));
+    if (binding.matchOutputs(existing, previous.build, binding.uiOutputs)) reusedUi = existing;
   }
   await prepareTauri({ root, buildProfile: 'desktop-local', source, buildWeb: true, direct,
-    reuseUi: Boolean(reusedUi), refreshDataSidecars: Boolean(reusedUi) && previous?.inputs.data !== localReuse.dataCompressionState(root) });
-  if (localReuse.frontendInput(root, source, env) !== frontend) {
+    reuseUi: Boolean(reusedUi), refreshDataSidecars: Boolean(reusedUi) && previous?.inputs.data !== binding.dataCompressionState(root) });
+  if (binding.frontendInput(root, source, env) !== frontend) {
     throw Error('前端输入在构建期间发生变化，请重新构建');
   }
-  const ui = reusedUi ?? await timeDesktopBuild('frontend artifact identity', () => identity.snapshotParallel(root, localReuse.uiOutputs));
+  const ui = reusedUi ?? await timeDesktopBuild('frontend artifact identity', () => identity.snapshotParallel(root, binding.uiOutputs));
   if (ui.status !== 'complete') throw Error('桌面前端产物不完整，请重新构建');
-  const host = localReuse.hostInput(root, source, sdk, ui, args, env);
+  const host = binding.hostInput(root, source, sdk, ui, args, env);
   let reusedHost: Snapshot | undefined;
   if (host && previous?.inputs.host === host) {
-    const existing = await identity.snapshotParallel(root, localReuse.hostOutputs);
-    if (localReuse.matchOutputs(existing, previous.build, localReuse.hostOutputs)) reusedHost = existing;
+    const existing = await identity.snapshotParallel(root, binding.hostOutputs);
+    if (binding.matchOutputs(existing, previous.build, binding.hostOutputs)) reusedHost = existing;
   }
   return {
     reusedHost,
-    inputs: host ? { frontend, host, data: localReuse.dataCompressionState(root) } : undefined,
-    verifyOutputs: (build: Snapshot) => localReuse.assertBoundOutputs(build, ui, reusedHost),
+    inputs: host ? { frontend, host, data: binding.dataCompressionState(root) } : undefined,
+    verifyOutputs: (build: Snapshot) => binding.assertBoundOutputs(build, ui, reusedHost),
   };
 }
 

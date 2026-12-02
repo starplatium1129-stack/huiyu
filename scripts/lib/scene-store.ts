@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-import { writeTextAtomic } from './atomic-files.ts';
+import { jsonText, readJson, writeTextAtomic } from './atomic-files.ts';
 import type { Scene } from '../../src/types/scene.ts';
 import { parsePromptScenes } from '../../src/utils/promptCatalog.ts';
 import { object } from './content-history-reader.ts';
@@ -31,15 +31,6 @@ type SceneManifest = Record<string, unknown> & { files: SceneManifestEntry[]; ba
 type BrowserGroups = { nene: Scene[]; natsume: Scene[]; shared: Scene[] };
 type SceneSource = { entry: SceneManifestEntry; source: string; file: string; scenes: Scene[] };
 type SceneShards = { manifest: SceneManifest; sources: SceneSource[]; scenes: Scene[] };
-
-function readJson(source: string): unknown {
-  return JSON.parse(fs.readFileSync(source, 'utf8'));
-}
-
-function jsonText(value: unknown) {
-  return JSON.stringify(value, null, 2) + '\n';
-}
-
 
 
 function sceneNumber(scene: Scene) {

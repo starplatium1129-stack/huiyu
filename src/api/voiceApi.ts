@@ -1,3 +1,4 @@
+import { isRecord as isObject } from '../utils/dataRecords.ts'
 import type { TranslateRequest, TtsRequest, VoicePrepareRequest } from '../../types/voice.ts'
 import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
@@ -58,10 +59,6 @@ async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCal
     clearTimeout(timer)
     options.signal?.removeEventListener('abort', abort)
   }
-}
-
-function isObject(value: unknown): value is ApiResponseObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function isTtsStatus(value: ApiResponseObject): boolean {

@@ -1,12 +1,15 @@
 import { errorCode as runtimeErrorCode } from './runtime-errors.ts';
 import type { IncomingMessage, OutgoingHttpHeaders } from 'node:http';
-import type { ManifestEntry } from './resource-manifest-types.ts';
+import type { ManifestEntry } from './resource-manifest/schema.ts';
 
 import path from 'node:path';
 import https from 'node:https';
-import { context, locked, access, child, mkdir, noLinks, readJson, writeJson, writeAtomic, unlink, ensureSpace, writeAll, yieldForCancellation, cancelled, fail, object, digest, flushDir, ResourceError, cleanAtomicTemps, relativePath } from './resource-install-fs.ts';
-import { releasePolicy, decodePack, readPack, verifyTree } from './resource-install-policy.ts';
-import { fileMatches } from './resource-install-copy.ts';
+import {
+  context, locked, access, child, mkdir, noLinks, readJson, writeJson, writeAtomic, unlink,
+  ensureSpace, writeAll, yieldForCancellation, cancelled, fail, object, digest, flushDir,
+  ResourceError, cleanAtomicTemps, relativePath, fileMatches,
+} from './resource-install-fs.ts';
+import { releasePolicy, decodePack, readPack, verifyTree } from './resource-install.ts';
 type Context = ReturnType<typeof context>;
 type Release = ReturnType<typeof releasePolicy>;
 type RequestOptions = { headers?: OutgoingHttpHeaders; signal?: AbortSignal; timeoutMs?: number };

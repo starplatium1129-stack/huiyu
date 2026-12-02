@@ -25,8 +25,8 @@ export interface CompanionDesktopBridge {
   hideChatWindow(): Promise<unknown>
   setChatDocked?(docked: boolean): Promise<boolean>
   getChatDocked?(): Promise<boolean>
-  chatRelay(payload: import('./companionDrawing').CompanionChatCommand): Promise<unknown>
-  onChatCommand(listener: (payload: import('./companionDrawing').CompanionChatCommand) => void): number
+  chatRelay(payload: import('./companion').CompanionChatCommand): Promise<unknown>
+  onChatCommand(listener: (payload: import('./companion').CompanionChatCommand) => void): number
   offChatCommand(subscriptionId: number): void
   setIgnoreMouseEvents(ignore: boolean): void
   setLive2dEnabled(enabled: boolean): void

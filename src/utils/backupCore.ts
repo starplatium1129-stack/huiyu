@@ -1,4 +1,4 @@
-import { parseChatPreferences } from './chatPreferencesCore'
+import { parseChatPreferences } from './chatStorageSchema'
 const BACKUP_APP = 'ai-cg-studio'
 const BACKUP_TYPE = 'aics-personal-backup'
 const BACKUP_SCHEMA_VERSION = 2

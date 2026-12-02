@@ -2,7 +2,6 @@
 @import "./companion/conversation.css";
 @import "./companion/stage.css";
 @import "./companion/behavior.css";
-@import "./companion/controls.css";
 @import "./companion/desktop.css";
 
 /* Route stylesheet entry. Import order preserves the existing cascade. */

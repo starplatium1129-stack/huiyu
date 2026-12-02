@@ -1,30 +1,127 @@
+import {
+  isRecord, negativeStringList, parseCompositionIntent, requiredString,
+  requiredStringList, stringList, stringValue,
+} from './dataRecords.ts'
+import { kreaStyleSnapshot } from './kreaStyleSelection.ts'
+import type { SceneDraft, SceneRating } from '@/types/api'
+import type { BlueprintCompositionIntent, SceneBlueprint } from '@/types/scene'
+import type { GeneratedRecipe, HistorySnapshot } from '@/types/prompt'
+import { parseOutfitOverride } from './wardrobeContent.ts'
+import { normalizeDirectorSources } from './promptPrimitives.ts'
 import type { AdultEligibility, CharacterDirectoryEntry, PopularOutfit, PopularCharacter } from '../types/character'
+
+export interface GeneratedSceneSource {
+  recipe: HistorySnapshot
+  scene?: SceneDraft
+  blueprint?: SceneBlueprint
+}
+export interface GeneratedSceneDetails {
+  id: string
+  title: string
+  story: string
+  rating: SceneRating
+  category?: string
+  compositionIntent?: BlueprintCompositionIntent
+}
+
+const textKeys = ['character', 'characterId', 'outfitId', 'blueprintId', 'subject', 'scene', 'sceneTitle',
+  'story', 'visualDescription', 'shot', 'lighting', 'composition', 'colorMood', 'lora', 'loraId',
+  'checkpoint', 'model', 'profile', 'provider', 'sampler', 'scheduler', 'size', 'kreaStyleRecipeId', 'hiresUpscaler'] as const
+const numberKeys = ['seed', 'steps', 'cfg', 'loraStrength', 'width', 'height', 'hiresScale', 'hiresSteps', 'hiresCfg', 'hiresDenoise'] as const
+const booleanKeys = ['noLora', 'hiresFix', 'faceDetailer', 'outfitExplicit'] as const
+const listKeys = ['emotion', 'manual_tags', 'artistStyleIds'] as const
+function parameters(value: Record<string, unknown>): HistorySnapshot {
+  const output: Record<string, unknown> = {}
+  for (const key of textKeys) if (typeof value[key] === 'string' || value[key] === null) output[key] = value[key]
+  for (const key of numberKeys) {
+    const raw = value[key]
+    if (typeof raw === 'number' && Number.isFinite(raw)) output[key] = raw
+    else if ((key === 'steps' || key === 'cfg') && typeof raw === 'string' && raw.trim() && Number.isFinite(Number(raw))) output[key] = raw
+  }
+  for (const key of booleanKeys) if (typeof value[key] === 'boolean') output[key] = value[key]
+  for (const key of listKeys) if (Array.isArray(value[key]) && value[key].every(item => typeof item === 'string')) output[key] = [...value[key]]
+  if ('styleLoraId' in value || 'styleLoras' in value) Object.assign(output, kreaStyleSnapshot(value))
+  if (value.outfitOverride !== undefined) output.outfitOverride = parseOutfitOverride(value.outfitOverride)
+  if (value.directorSources !== undefined) output.directorSources = normalizeDirectorSources(value.directorSources)
+  if (Array.isArray(value.loras) && value.loras.every(item => isRecord(item) && typeof item.id === 'string'
+    && typeof item.strength === 'number' && Number.isFinite(item.strength))) {
+    output.loras = value.loras.map(item => ({ id: item.id, strength: item.strength }))
+  }
+  return output as HistorySnapshot
+}
+
+/** Reject malformed saved provenance and discard unrelated fields at the data boundary. */
+export function parseGeneratedRecipe(value: unknown): GeneratedRecipe {
+  if (!isRecord(value) || value.version !== 1 || !['sd', 'anima', 'krea2'].includes(String(value.engine))
+    || typeof value.prompt !== 'string' || !value.prompt.trim() || typeof value.negative !== 'string'
+    || !isRecord(value.parameters) || (value.engine === 'krea2' && value.negative !== '')) {
+    throw new Error('生成配方不完整，请重新生成后保存场景')
+  }
+  return { version: 1, engine: value.engine as GeneratedRecipe['engine'], prompt: value.prompt,
+    negative: value.negative, parameters: parameters(value.parameters) }
+}
+
+export function buildGeneratedSceneDraft(source: GeneratedSceneSource, details: GeneratedSceneDetails):
+  { kind: 'scene'; draft: SceneDraft } | { kind: 'blueprint'; draft: SceneBlueprint } {
+  if (!details.id.trim() || !details.title.trim() || !details.story.trim()
+    || !['All', 'R15', 'R18'].includes(details.rating)) throw new Error('请填写名称、画面说明和分级')
+  const input = source.recipe
+  const recipe = parseGeneratedRecipe({ version: 1, engine: input.engine, prompt: input.prompt,
+    negative: input.negative, parameters: input })
+  const category = details.category?.trim() || '我的场景'
+  const size = typeof input.size === 'string' ? input.size.replace('×', 'x') : ''
+  const recommendedSize = /^\d{3,4}x\d{3,4}$/.test(size) ? size : ''
+  if (!recommendedSize || recommendedSize.split('x').some(part => Number(part) < 512 || Number(part) > 4096 || Number(part) % 8 !== 0)) {
+    throw new Error('生成结果缺少有效画幅记录，请重新生成后保存')
+  }
+  if (input.subject === 'popular') {
+    if (!input.characterId || !input.outfitId) throw new Error('生成结果缺少角色或服装记录，请重新生成后保存')
+    const base = source.blueprint
+    const draft: SceneBlueprint = {
+      id: details.id, title: details.title.trim(), category, description: details.story.trim(),
+      characterId: input.characterId, outfitId: input.outfitId,
+      location: base?.location || '', action: base?.action || '', timeOfDay: base?.timeOfDay || '',
+      lighting: input.lighting || '', camera: input.shot || '', mood: (input.emotion || []).join(', '),
+      sceneTags: [...(base?.sceneTags || [])],
+      // A rendered request is not a tag inventory. Keep it intact; never split weighted commas.
+      promptTokens: recipe.engine === 'krea2' ? [] : [recipe.prompt],
+      promptProse: recipe.engine === 'krea2' ? recipe.prompt : '',
+      negativeTokens: recipe.negative ? [recipe.negative] : [],
+      recommendedSize: recommendedSize || base?.recommendedSize || '832x1216',
+      adult: details.rating === 'R18', sampleRating: details.rating,
+      compositionIntent: details.compositionIntent || base?.compositionIntent || 'single',
+      generatedRecipe: recipe,
+    }
+    return { kind: 'blueprint', draft }
+  }
+  if (input.subject !== undefined && input.subject !== 'studio') throw new Error('生成结果的角色类型无效')
+  const char = input.characterId || input.character
+  if (char !== 'nene' && char !== 'natsume' && char !== 'triad') throw new Error('生成结果缺少工作室角色记录')
+  const base = source.scene
+  const draft: SceneDraft = {
+    id: details.id, title: details.title.trim(), category, char,
+    character: char === 'triad' ? ['nene', 'natsume'] : [char],
+    lora: input.lora || input.loraId || '', emotion: (input.emotion || []).join(', '),
+    season: typeof base?.season === 'string' ? base.season : '', time: '', timeOfDay: 'all_day',
+    rating: details.rating, mature: details.rating === 'R18',
+    location: base?.location || '', weather: base?.weather || '', camera: input.shot || '', lighting: input.lighting || '',
+    tags: [...(base?.tags || [])], usage: [], story: details.story.trim(), storyJa: '',
+    prompt: recipe.prompt, negative: recipe.negative, generatedRecipe: recipe,
+    ...(recommendedSize ? { recommendedSize: recommendedSize.replace('x', '×') } : {}),
+  }
+  return { kind: 'scene', draft }
+}
+
 export type { AdultEligibility, PopularOutfit, PopularCharacter } from '../types/character'
 
 // 热门角色无 LoRA 创作模式 —— 数据解析、资格门控与结构化输入构建。
 // 纯 TS 无 DOM：数据经 sceneStore 单例加载后传入，本模块只做派生与门控。
-// 命名遵循 src/utils/ 既有风格（promptPolicy / sceneInference）。
 
-import type { SceneBlueprint } from '../types/sceneBlueprint'
-export type { SceneBlueprint } from '../types/sceneBlueprint'
-
-import {
-  isRecord,
-  negativeStringList,
-  parseCompositionIntent,
-  requiredString,
-  requiredStringList,
-  stringList,
-  stringValue,
-} from './popularParseGuards.ts'
-import { parseGeneratedRecipe } from './generatedSceneDraft.ts'
+export type { SceneBlueprint } from '../types/scene'
 
 export type DrawSubject =
   | { kind: 'studio' }
   | { kind: 'popular'; characterId: string; outfitId: string; blueprintId: string | null; outfitExplicit?: boolean }
-
-// ── 严格解析 ───────────────────────────────────────────────────────────────
-// 解析守卫已收敛至 ./popularParseGuards.ts（2026-09-05 单体拆分）。
 
 function parseAdultEligibility(value: unknown): AdultEligibility {
   if (value === 'adult' || value === 'unknown' || value === 'underage') return value
@@ -96,14 +193,34 @@ export function parsePopularCharacter(value: unknown): PopularCharacter | null {
  * 角色/蓝图解析整体抛错（2026-08-16 审计：fail-hard 会因一条录入错误
  * 丢掉全部数据）。重复 id 等跨条目完整性检查仍由调用方保留（真数据 bug 必须报错）。
  */
-function parsePopularList<T>(source: unknown[], parseOne: (item: unknown) => T | null, label: string): T[] {
+function catalogRows(value: unknown, key: 'characters' | 'blueprints'): unknown[] {
+  const rows = isRecord(value) ? value[key] : undefined
+  return Array.isArray(rows) ? rows : Array.isArray(value) ? value : []
+}
+
+function appendParsed<T>(list: T[], item: unknown, parse: (item: unknown) => T | null, label: string) {
+  try {
+    const parsed = parse(item)
+    if (parsed !== null) list.push(parsed)
+  } catch (error) {
+    console.warn(`[popular-data] 跳过无效${label}条目：`, error instanceof Error ? error.message : String(error))
+  }
+}
+
+function parsePopularList<T>(rows: unknown[], parse: (item: unknown) => T | null, label: string): T[] {
   const list: T[] = []
-  for (const item of source) {
-    try {
-      const parsed = parseOne(item)
-      if (parsed !== null) list.push(parsed)
-    } catch (error) {
-      console.warn(`[popular-data] 跳过无效${label}条目：`, error instanceof Error ? error.message : String(error))
+  for (const item of rows) appendParsed(list, item, parse, label)
+  return list
+}
+
+async function parsePopularListAsync<T>(rows: unknown[], parse: (item: unknown) => T | null, label: string): Promise<T[]> {
+  const list: T[] = []
+  let deadline = performance.now() + 50
+  for (let i = 0; i < rows.length; i++) {
+    appendParsed(list, rows[i], parse, label)
+    if ((i & 31) === 31 && performance.now() >= deadline) {
+      await yieldToMainThread()
+      deadline = performance.now() + 50
     }
   }
   return list
@@ -124,10 +241,7 @@ function finalizePopularCharacters(list: PopularCharacter[]): PopularCharacter[]
 }
 
 export function parsePopularCharacters(value: unknown): PopularCharacter[] {
-  const source = isRecord(value) && Array.isArray(value.characters)
-    ? value.characters
-    : Array.isArray(value) ? value : []
-  return finalizePopularCharacters(parsePopularList(source, parsePopularCharacter, '角色'))
+  return finalizePopularCharacters(parsePopularList(catalogRows(value, 'characters'), parsePopularCharacter, '角色'))
 }
 
 async function yieldToMainThread(): Promise<void> {
@@ -141,24 +255,7 @@ async function yieldToMainThread(): Promise<void> {
 
 /** 分片解析热门角色目录，每 ~50ms 主动让出主线程以防冷切换卡顿。 */
 export async function parsePopularCharactersAsync(value: unknown): Promise<PopularCharacter[]> {
-  const source = isRecord(value) && Array.isArray(value.characters)
-    ? value.characters
-    : Array.isArray(value) ? value : []
-  const list: PopularCharacter[] = []
-  let deadline = performance.now() + 50
-  for (let i = 0; i < source.length; i++) {
-    try {
-      const parsed = parsePopularCharacter(source[i])
-      if (parsed !== null) list.push(parsed)
-    } catch (error) {
-      console.warn('[popular-data] 跳过无效角色条目：', error instanceof Error ? error.message : String(error))
-    }
-    if ((i & 31) === 31 && performance.now() >= deadline) {
-      await yieldToMainThread()
-      deadline = performance.now() + 50
-    }
-  }
-  return finalizePopularCharacters(list)
+  return finalizePopularCharacters(await parsePopularListAsync(catalogRows(value, 'characters'), parsePopularCharacter, '角色'))
 }
 
 function sameStringList(raw: unknown, expected: readonly string[]): boolean {
@@ -231,32 +328,12 @@ function finalizeSceneBlueprints(list: SceneBlueprint[]): SceneBlueprint[] {
 }
 
 export function parseSceneBlueprints(value: unknown): SceneBlueprint[] {
-  const source = isRecord(value) && Array.isArray(value.blueprints)
-    ? value.blueprints
-    : Array.isArray(value) ? value : []
-  return finalizeSceneBlueprints(parsePopularList(source, parseSceneBlueprint, '场景蓝图'))
+  return finalizeSceneBlueprints(parsePopularList(catalogRows(value, 'blueprints'), parseSceneBlueprint, '场景蓝图'))
 }
 
 /** 分片解析场景蓝图全量文件，每 ~50ms 主动让出主线程以防远程回退或全量载入掉帧。 */
 export async function parseSceneBlueprintsAsync(value: unknown): Promise<SceneBlueprint[]> {
-  const source = isRecord(value) && Array.isArray(value.blueprints)
-    ? value.blueprints
-    : Array.isArray(value) ? value : []
-  const list: SceneBlueprint[] = []
-  let deadline = performance.now() + 50
-  for (let i = 0; i < source.length; i++) {
-    try {
-      const parsed = parseSceneBlueprint(source[i])
-      if (parsed !== null) list.push(parsed)
-    } catch (error) {
-      console.warn('[popular-data] 跳过无效场景蓝图条目：', error instanceof Error ? error.message : String(error))
-    }
-    if ((i & 31) === 31 && performance.now() >= deadline) {
-      await yieldToMainThread()
-      deadline = performance.now() + 50
-    }
-  }
-  return finalizeSceneBlueprints(list)
+  return finalizeSceneBlueprints(await parsePopularListAsync(catalogRows(value, 'blueprints'), parseSceneBlueprint, '场景蓝图'))
 }
 
 // ── 查询 ──────────────────────────────────────────────────────────────────
@@ -264,14 +341,18 @@ export async function parseSceneBlueprintsAsync(value: unknown): Promise<SceneBl
 const characterIndexCache = new WeakMap<readonly PopularCharacter[], Map<string, PopularCharacter>>()
 const blueprintIndexCache = new WeakMap<readonly SceneBlueprint[], Map<string, SceneBlueprint>>()
 
-export function findCharacter(characters: PopularCharacter[], id: string): PopularCharacter | null {
-  if (characters.length < 16) return characters.find(character => character.id === id) ?? null
-  let index = characterIndexCache.get(characters)
-  if (!index || index.size !== characters.length) {
-    index = new Map(characters.map(character => [character.id, character]))
-    characterIndexCache.set(characters, index)
+function findById<T extends { id: string }>(rows: T[], id: string, cache: WeakMap<readonly T[], Map<string, T>>): T | null {
+  if (rows.length < 16) return rows.find(row => row.id === id) ?? null
+  let index = cache.get(rows)
+  if (!index || index.size !== rows.length) {
+    index = new Map(rows.map(row => [row.id, row]))
+    cache.set(rows, index)
   }
   return index.get(id) ?? null
+}
+
+export function findCharacter(characters: PopularCharacter[], id: string): PopularCharacter | null {
+  return findById(characters, id, characterIndexCache)
 }
 
 export function findOutfit(character: PopularCharacter, outfitId: string): PopularOutfit | null {
@@ -283,13 +364,7 @@ export function defaultOutfit(character: PopularCharacter): PopularOutfit {
 }
 
 export function findBlueprint(blueprints: SceneBlueprint[], id: string): SceneBlueprint | null {
-  if (blueprints.length < 16) return blueprints.find(blueprint => blueprint.id === id) ?? null
-  let index = blueprintIndexCache.get(blueprints)
-  if (!index || index.size !== blueprints.length) {
-    index = new Map(blueprints.map(blueprint => [blueprint.id, blueprint]))
-    blueprintIndexCache.set(blueprints, index)
-  }
-  return index.get(id) ?? null
+  return findById(blueprints, id, blueprintIndexCache)
 }
 
 export function eligibleBlueprints(

@@ -103,8 +103,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     ));
     let voice = Arc::new(crate::voice::VoiceService::new(&config, shutdown.clone()));
     let model_config = crate::generation::Config {
-        sd_host: config.sd_host.clone(),
-        sd_auth: config.sd_auth.clone(),
+        legacy_sd_host: config.sd_host.clone(),
         comfy_host: config.comfy_host.clone(),
         ai_workspace_root: config.ai_workspace_root.clone(),
         runtime_root: config.runtime_root.clone(),

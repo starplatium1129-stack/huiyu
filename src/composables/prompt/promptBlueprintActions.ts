@@ -1,17 +1,21 @@
 import { readKreaStyles, kreaStyleState } from '@/utils/kreaStyleSelection'
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import type { Ref } from 'vue'
 import type { PromptDraftState } from './usePromptDraft'
 import { hasEditedSceneStyle, sceneStyleBaseline } from '@/utils/randomVariationContext'
-import { normalizeDirectorSources, restoreDirectorSources } from '@/utils/promptDirector'
-import { inferBlueprintDecisions } from '@/utils/popularBlueprintDecisions'
+import { normalizeDirectorSources, restoreDirectorSources } from '@/utils/promptPrimitives'
+import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
 import { sceneLighting, sceneShot, sceneColorMood, sceneComposition, sceneRecommendedSize } from '@/utils/sceneInference'
 import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { COLOR_MOODS, COMPOSITION, EMOTION, LIGHTING, SHOT } from '@/config/promptConstants'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { usePromptBuilderStore, Scene } from '@/stores/promptBuilderStore'
-import { cloneReferenceInput, parseReferenceInput, readPromptCastSnapshot, parseOutfitOverride, isSDParamKey, type DraftRandomVariation, type PromptBuilderDraft, type SDParams } from '@/utils/promptBuilderPersistence'
+import {
+  cloneReferenceInput, parseReferenceInput, readPromptCastSnapshot, isSDParamKey,
+  type DraftRandomVariation, type PromptBuilderDraft, type SDParams,
+} from '@/utils/promptBuilderPersistence'
+import { parseOutfitOverride } from '@/utils/wardrobeContent'
 import { defaultOutfit, findBlueprint, findCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
 import type { DrawEngine } from '@/storage/settingsRepository'
 

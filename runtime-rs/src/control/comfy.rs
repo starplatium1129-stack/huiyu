@@ -62,7 +62,7 @@ impl ControlService {
 
     pub(crate) fn comfy_start_available(&self) -> bool {
         !self.shutdown.is_cancelled()
-            && self.state.lock().unwrap().managed[1].desired
+            && self.state.lock().unwrap().managed[ServiceKind::Comfy as usize].desired
             && self.comfy_root().join("main.py").is_file()
             && self.comfy_python().is_file()
     }
@@ -92,7 +92,7 @@ impl ControlService {
         if cancel.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "生成请求已取消"));
         }
-        if self.online(1, &self.runtime_settings()).await {
+        if self.online(ServiceKind::Comfy, &self.runtime_settings()).await {
             // Drawing already releases our local chat from the UI. Keep the
             // same owned-only memory handoff for direct and durable API callers.
             self.voice.retire_native().await?;
@@ -155,7 +155,7 @@ impl ControlService {
                 }
                 if current["status"] != "running" {
                     if current["status"] == "completed"
-                        && self.online(1, &self.runtime_settings()).await
+                        && self.online(ServiceKind::Comfy, &self.runtime_settings()).await
                     {
                         return Ok(());
                     }
@@ -221,7 +221,7 @@ impl ControlService {
             return Err(ApiError::new(499, "CANCELLED", "启动已取消"));
         }
         let settings = self.runtime_settings();
-        if self.online(1, &settings).await {
+        if self.online(ServiceKind::Comfy, &settings).await {
             return Ok(json!({"managed":self.comfy_owned().await}));
         }
         // Only replace our own failed/unhealthy child; never discover or kill
@@ -319,7 +319,7 @@ impl ControlService {
             let online = tokio::select! {
                 biased;
                 _ = cancel.cancelled() => continue,
-                online = self.online(1, &settings) => online,
+                online = self.online(ServiceKind::Comfy, &settings) => online,
             };
             if online {
                 break;
@@ -427,7 +427,7 @@ impl ControlService {
             .await
             .ok()
             .flatten();
-        if listening != Some(false) && self.online(1, &settings).await {
+        if listening != Some(false) && self.online(ServiceKind::Comfy, &settings).await {
             return Err(ApiError::new(
                 409,
                 "COMFY_RELEASE_UNCONFIRMED",

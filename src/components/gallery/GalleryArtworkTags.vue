@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import PromptPreviewContent from '@/components/director/PromptPreviewContent.vue'
-import { promptPreviewScopes } from '@/utils/promptPreview'
+import { promptPreviewScopes } from '@/utils/animaPromptOrder'
 import { artworkTags } from '@/composables/gallery/galleryHelpers'
 import type { ArtworkRecord } from '@/types/artwork'
 const props = defineProps<{ artwork: ArtworkRecord }>()

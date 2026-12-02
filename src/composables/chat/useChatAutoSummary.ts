@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import type { ChatSceneState } from '@/utils/chatSceneState'
-import type { CompanionChatImage } from '@/types/companionDrawing'
+import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from '@/composables/chat/chatStorageTypes'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'

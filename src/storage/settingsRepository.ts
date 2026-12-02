@@ -10,7 +10,7 @@ import {
 } from '../utils/storageKeys.ts'
 
 // Historical result/recipe projections keep SD; new selections do not.
-export type { DrawEngine } from '../types/promptHistory'
+export type { DrawEngine } from '../types/prompt'
 export type ActiveDrawEngine = 'anima' | 'krea2'
 export function isActiveDrawEngine(value: unknown): value is ActiveDrawEngine { return value === 'anima' || value === 'krea2' }
 export const STARTER_MODEL_SETTING: SettingDefinition<string> = {

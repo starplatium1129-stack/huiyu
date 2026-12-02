@@ -1,9 +1,11 @@
 import type { KreaStyleLoraSelection } from '@/types/generation'
 import { readKreaStyles, kreaStyleFields } from '@/utils/kreaStyleSelection'
 import type { ApiClient } from '@/api/client'
-import type { AnimaGenerationState, AnimaOption, AnimaSizeLimits, ComfyNodeReadiness, AnimaResult, AnimaResultContext } from '@/types/anima'
+import type {
+  AnimaGenerationState, AnimaOption, AnimaSizeLimits, ComfyNodeReadiness, AnimaResult,
+  AnimaResultContext, AnimaSketchControl, AnimaPromptRegion,
+} from '@/types/anima'
 import type { CharKey } from '@/stores/promptBuilderStore'
-import type { AnimaSketchControl, AnimaPromptRegion } from '@/types/animaComposition'
 import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
 
 export interface AnimaStatusResponse {

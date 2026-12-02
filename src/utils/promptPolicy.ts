@@ -1,8 +1,8 @@
 import { normalizeKey, tokenize, splitBreaks, sceneRating } from './promptPrimitives.ts'
 export { normalizeKey, tokenize, splitBreaks, sceneRating } from './promptPrimitives.ts'
-export { resolveFramingMode, applyFraming } from './sceneFraming.ts'
-import type { PromptPart, PromptEngine, ModelProfile } from './promptPolicyTypes.ts'
-export type { PromptPart, PromptEngine, DrawCapabilities, ModelProfile, LoraMeta } from './promptPolicyTypes.ts'
+export { resolveFramingMode, applyFraming } from './sceneInference.ts'
+import type { PromptPart, PromptEngine, ModelProfile } from '../types/prompt.ts'
+export type { PromptPart, PromptEngine, DrawCapabilities, ModelProfile, LoraMeta } from '../types/prompt.ts'
 import { mutualGroupWithCategory } from './promptDiagnostics.ts'
 export {
   checkArtDirection,
@@ -16,8 +16,8 @@ export {
   GAZE_AND_EYE_DETAIL_TOKENS,
 } from './promptDiagnostics.ts'
 export type { MutualGroupCategory, MutualGroupHit, PromptReport } from './promptDiagnostics.ts'
-import { filterFraming, framingShot, type PromptScene } from './sceneFraming.ts'
-export type { PromptScene } from './sceneFraming.ts'
+import { filterFraming, framingShot, type PromptScene } from './sceneInference.ts'
+export type { PromptScene } from './sceneInference.ts'
 // Prompt policy — 从重构前 tools/prompt-policy.js + prompt-builder/prompt.js 迁移
 // 负责：标签格式化、模型 profile 质量/负面前缀、LoRA 权重策略、
 //       framing 冲突消解、场景模板净化、结构健康报告

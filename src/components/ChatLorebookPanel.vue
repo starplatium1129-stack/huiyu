@@ -168,7 +168,7 @@ import ChatLoreKeywordsInput from '@/components/ChatLoreKeywordsInput.vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { useChatRoomDismissGuard } from '@/composables/chat/chatWindowHelpers'
 import { listCompanionUiCharacters } from '@/utils/companionRegistry'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import {
   createBlankLorebook,
   createBlankLoreEntry,

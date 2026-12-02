@@ -1,5 +1,5 @@
 import type { Scene } from '@/types/scene'
-import type { LoraMeta } from './promptPolicyTypes'
+import type { LoraMeta } from '../types/prompt'
 import type { PromptTagSource } from './promptTagDictionary'
 import type { CharacterLora } from '@/types/character'
 

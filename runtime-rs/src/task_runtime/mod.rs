@@ -157,6 +157,9 @@ impl TaskRuntime {
                 let Some(task): Option<TaskRecord> = serde_json::from_value(task)? else {
                     return Ok(Value::Null);
                 };
+                if task.is_legacy_webui() {
+                    return runtime.reconcile(&storage, &principal, &task.task_id).await;
+                }
                 if let Some(binding) = runtime
                     .jobs
                     .lock()
@@ -179,7 +182,6 @@ impl TaskRuntime {
                 let kind = task.kind;
                 drop(task);
                 if let Some(job) = runtime.job(&storage, &id).filter(|job| !job.is_empty()) {
-                    // The live registry proves ownership of WebUI's global interrupt.
                     let _ = runtime.cancel_provider(kind, &job, &principal).await;
                 }
                 runtime.reconcile(&storage, &principal, &id).await

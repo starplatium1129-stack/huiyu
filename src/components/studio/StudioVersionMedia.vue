@@ -21,7 +21,7 @@ import { onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import { runtimeResultFilename } from '@/api/runtimeTasks'
-import { downloadBlob } from '@/utils/downloadBlob'
+import { downloadBlob } from '@/utils/artworkDownload'
 import type { StudioProjectRepository, StudioProjectSnapshot } from '@/storage/studioProjectRepository'
 const props = withDefaults(
   defineProps<{

@@ -8,8 +8,7 @@ import * as binding from './desktop-build-binding.ts';
 import { compareInstalledFilesParallel } from './desktop-installer-binding.ts';
 import * as safe from './delivery-paths.ts';
 import * as lock from './workspace-lock.ts';
-import { timeDesktopBuild } from './desktop-build-timing.ts';
-import { desktopBuildProfile, desktopHostExecutable } from './desktop-build-profile.ts';
+import { timeDesktopBuild, desktopBuildProfile, desktopHostExecutable, desktopBuildEnvironment } from './desktop-build-environment.ts';
 
 type Asset = { path: string; bytes: number; sha256: string };
 // Character pictures and particle grids change with content updates and ship in the upgrade.
@@ -183,7 +182,7 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
       const target = path.join(directory, 'target');
       fs.mkdirSync(path.join(target, 'release'), { recursive: true });
       fs.copyFileSync(hostExecutable, path.join(target, 'release/ai-cg-studio-desktop.exe'));
-      const env: NodeJS.ProcessEnv = { ...(require('./desktop-build-environment.ts') as typeof import('./desktop-build-environment.ts')).desktopBuildEnvironment(root), CARGO_TARGET_DIR: target };
+      const env: NodeJS.ProcessEnv = { ...desktopBuildEnvironment(root), CARGO_TARGET_DIR: target };
       delete env.TAURI_SIGNING_PRIVATE_KEY; delete env.TAURI_SIGNING_PRIVATE_KEY_PATH; delete env.TAURI_SIGNING_PRIVATE_KEY_PASSWORD;
       await timeDesktopBuild('local upgrade NSIS bundle', () => command(process.execPath, [require.resolve('@tauri-apps/cli/tauri.js'), 'bundle', '--bundles', 'nsis', '--ci', '--no-sign',
         '--config', path.join(root, 'desktop-tauri/tauri.local.json'), '--config', JSON.stringify({ bundle: { windows: { nsis: { template: script } } } })], path.join(root, 'desktop-tauri'), env));

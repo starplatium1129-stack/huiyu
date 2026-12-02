@@ -1,4 +1,4 @@
-import { readStoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { getCurrentScope, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import type { ShotDraft } from './shotListTypes'
 import type { ReferenceCard } from './useReferenceCards'

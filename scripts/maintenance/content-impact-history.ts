@@ -3,10 +3,9 @@ import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 
 import { isDeepStrictEqual as equal } from 'node:util';
 import { collectGitHistory } from './content-impact-git.ts';
-import { localReader, canonicalSceneId, object } from '../lib/content-history-reader.ts';
-import { inspectDomain, summarizeConsistency } from '../lib/content-impact-consistency.ts';
-import { keyFor } from '../lib/content-history-snapshot.ts';
-import { relations, relationshipIssues, target } from '../lib/content-history-relations.ts';
+import { localReader, isSceneId, object } from '../lib/content-history-reader.ts';
+import { inspectDomain, summarizeConsistency } from '../lib/content-impact-checks.ts';
+import { keyFor, relations, relationshipIssues, target } from '../lib/content-history-snapshot.ts';
 import { WORKFLOWS } from '../workflow.ts';
 type Snapshot = ReturnType<typeof inspectDomain>;
 type Row = Snapshot['rows'][number];
@@ -166,7 +165,7 @@ function historyImpact(opts: ImpactOptions, captureSnapshots?: (snapshots: Captu
         if (!object(value)) continue;
         const core = object(value.tiers) ? value.tiers.core : undefined;
         for (const id of [...(Array.isArray(value.orderedIds) ? value.orderedIds : []), ...(Array.isArray(core) ? core : [])]) {
-          if (canonicalSceneId(id)) seeds.add(keyFor('scene', id));
+          if (isSceneId(id)) seeds.add(keyFor('scene', id));
         }
       }
     }

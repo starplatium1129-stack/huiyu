@@ -1,6 +1,6 @@
 import { nextTick } from 'vue'
 import { installArtworkCleanupCoordinator, startArtworkSession, stopArtworkSession } from '../../storage/artworkSession'
-import { collectImageReferences } from '../../utils/storageReferences'
+import { collectImageReferences } from '../../storage/artworkMutation'
 import { readSessionImageReferences } from '../../utils/localImageReferences'
 import { maintenanceFrozen, maintenanceParticipants, setArtworkCleanupPhase } from '../maintenanceParticipants'
 import { flushProfileWrites, hasPendingProfileWrites, hasProfileRecoveryData, profileDraftStorage } from '../web/profileStorage'

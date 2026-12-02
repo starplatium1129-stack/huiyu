@@ -1,8 +1,11 @@
+export type { DraftReferenceInput, PromptCastSnapshot, ArtworkCastSnapshot, DraftOutfitOverride } from '../types/prompt.ts'
+export { parseOutfitOverride } from './wardrobeContent.ts'
 import { normalizeKey } from './promptPrimitives.ts'
-import { sanitizeOutfitOverride } from './wardrobeContent.ts'
-import { parseAssistLayout, type InterrogateAssistLayout, type InterrogateSubjectMode } from '../api/interrogateResult.ts'
-import type { DirectorControlSources, DirectorControlValues } from '../types/promptDirector.ts'
-import type { CastFormation, CastMember } from '../types/prompt'
+import type {
+  DraftOutfitOverride, DirectorControlSources, DirectorControlValues, DraftReferenceInput,
+  PromptCastSnapshot, ArtworkCastSnapshot,
+} from '../types/prompt.ts'
+import { parseAssistLayout } from '../application/artwork/interrogateLayout.ts'
 import { parseCastFormation, parseCastInteraction, parseCastMember, parseCastMembers, parseLeadPosition } from './promptCast.ts'
 
 export type DraftCharKey = 'nene' | 'natsume' | 'triad' | 'none'
@@ -32,51 +35,6 @@ export interface DraftSelections {
   shot: string | null
   lighting: string | null
   composition: string | null
-}
-
-export interface DraftOutfitOverride {
-  tokens: string[]
-  replaced: string | null
-  presetId?: string
-  label?: string
-  prose?: string
-  suppressedTags?: string[]
-}
-
-export function parseOutfitOverride(value: unknown): DraftOutfitOverride | null {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
-  const input = value as Record<string, unknown>
-  const tokens = Array.isArray(input.tokens)
-    ? [...new Set(input.tokens.filter((token): token is string => typeof token === 'string').map(token => token.trim()).filter(Boolean))]
-    : []
-  if (!tokens.length) return null
-  const optionalText = (value: unknown, max: number) => typeof value === 'string' && value.trim() && value.length <= max ? value.trim() : undefined
-  const presetId = optionalText(input.presetId, 512), label = optionalText(input.label, 512), prose = optionalText(input.prose, 4000)
-  const suppressedTags = Array.isArray(input.suppressedTags)
-    ? [...new Set(input.suppressedTags.filter((tag): tag is string => typeof tag === 'string' && !!tag.trim()).map(tag => tag.trim()))].slice(0, 256)
-    : []
-  return sanitizeOutfitOverride({ tokens, replaced: typeof input.replaced === 'string' ? input.replaced : null,
-    ...(presetId ? { presetId } : {}), ...(label ? { label } : {}), ...(prose ? { prose } : {}),
-    ...(suppressedTags.length ? { suppressedTags } : {}) })
-}
-
-/** Content owned by the active reference picture. User-owned tags are excluded. */
-export interface DraftReferenceInput {
-  tags: string[]
-  /** Original interrogation data. The adopted tags retain their existing edit ownership. */
-  rawTags?: string[]
-  rawCaption?: string
-  sourceIdentityTerms?: string[]
-  subjectMode?: InterrogateSubjectMode
-  /** A real picture caption. Derived PixAI tag summaries never enter this layer. */
-  caption?: string
-  /** Earlier engine workflows place the source caption directly in the editable description. */
-  captionInEditor?: boolean
-  /** Normalized visual layout regions extracted by vision assist for MOSS. */
-  layout?: InterrogateAssistLayout
-  /** Model categories retained for ordering, including names absent from the local catalogue. */
-  characterTokens?: string[]
-  copyrightTokens?: string[]
 }
 
 /** Clone the reference layer and retire classification for removed source tags. */
@@ -115,14 +73,6 @@ export function parseReferenceInput(value: unknown): DraftReferenceInput | null 
   })
 }
 
-export type PromptCastSnapshot = {
-  coStars?: CastMember[]
-  castFormation?: CastFormation
-  castInteraction?: string
-  leadCast?: CastMember
-  leadPosition?: number
-}
-
 export function readPromptCastSnapshot(value: unknown): PromptCastSnapshot {
   if (!isRecord(value) || Array.isArray(value)) return {}
   const coStars = parseCastMembers(value.coStars)
@@ -132,10 +82,6 @@ export function readPromptCastSnapshot(value: unknown): PromptCastSnapshot {
   const leadPosition = parseLeadPosition(value.leadPosition, coStars.length)
   return { ...(coStars.length ? { coStars } : {}), ...(castFormation ? { castFormation } : {}), ...(castInteraction ? { castInteraction } : {}),
     ...(leadCast ? { leadCast } : {}), ...(leadPosition ? { leadPosition } : {}) }
-}
-
-export type ArtworkCastSnapshot = PromptCastSnapshot & {
-  coStarIds?: string[]
 }
 
 export function readArtworkCastSnapshot(value: unknown): ArtworkCastSnapshot {
@@ -159,7 +105,7 @@ export interface DraftRandomVariation {
 }
 
 export interface PromptBuilderDraft extends PromptCastSnapshot {
-  storyOrigin?: import('@/types/storyOrigin').StoryOrigin
+  storyOrigin?: import('@/types/scene').StoryOrigin
   randomVariation?: DraftRandomVariation | null
   sceneStyleBaseline?: DirectorControlValues
   directorSources?: DirectorControlSources

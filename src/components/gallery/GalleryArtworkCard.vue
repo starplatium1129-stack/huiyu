@@ -118,10 +118,9 @@ import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioCheckbox from '@/components/ui/StudioCheckbox.vue'
 import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
-import { artworkContinueTarget } from '@/utils/artworkNavigation'
+import { artworkContinueTarget, readStoryOrigin, storyOriginRoute } from '@/utils/artworkNavigation'
 import { useOpacityLeave } from '@/composables/useOpacityLeave'
 import { useArtworkTilt } from '@/composables/useArtworkTilt'
-import { readStoryOrigin, storyOriginRoute } from '@/types/storyOrigin'
 const props = defineProps<{
   item: ArtworkRecord; title: string; character: string; characterAccent?: string; formattedDate: string; ratio: number;
   thumbUrls: ReadonlyMap<string, string>; cardUrls: ReadonlyMap<string, string>; cors?: 'anonymous'; missing: boolean;

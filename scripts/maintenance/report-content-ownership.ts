@@ -5,8 +5,7 @@ import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } fr
 import fs from 'fs';
 import path from 'path';
 import { localReader, object } from '../lib/content-history-reader.ts';
-import { inspectDomain, summarizeConsistency } from '../lib/content-impact-consistency.ts';
-import { FIELD_VALIDATION } from '../lib/content-impact-checks.ts';
+import { inspectDomain, summarizeConsistency, FIELD_VALIDATION } from '../lib/content-impact-checks.ts';
 const records = (v: unknown): v is Record<string, unknown>[] => Array.isArray(v) && v.every(object);
 function parseManualRatings(raw: string) {
   const text = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').trim();

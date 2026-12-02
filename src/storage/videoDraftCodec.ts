@@ -1,7 +1,7 @@
 import type { VideoCtxPayload, VideoDraftPayload, StagedScenarioAct, ShotsDraftPayload, ShotsDraftShot } from '@/stores/videoStore'
-import { readFirstFrameRequest, type FirstFrameRequest } from '@/types/firstFrameRequest'
-import { readStoryOrigin } from '@/types/storyOrigin'
-import { validVideoDriverName, type VideoDriver } from '@/types/videoDriver'
+import { readFirstFrameRequest, validVideoDriverName } from '@/application/studio/videoInputs'
+import type { FirstFrameRequest, VideoDriver } from '@/types/generation'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { videoPromptModes, videoVisualSlots, type VideoPromptDrafts, type VideoPromptRecipe } from '../../types/videoPrompt'
 
 type RecordValue = Record<string, unknown>

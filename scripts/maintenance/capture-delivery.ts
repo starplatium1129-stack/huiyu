@@ -1,9 +1,7 @@
 import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
-import type { CaptureOptions } from '../lib/delivery-types.ts';
+import { type CaptureOptions, selectors, gatePath, identityGroup } from '../lib/delivery-core.ts';
 import path from 'node:path';
 import { rootPath, evidencePath, saveJson } from '../lib/delivery-paths.ts';
-import { selectors } from '../lib/delivery-identity.ts';
-import { gatePath, identityGroup } from '../lib/delivery-state.ts';
 import { capture } from '../lib/delivery-handoff.ts';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const HELP = `capture-delivery --scope <说明> --source-file <路径>|--source-tree <目录> --build-file <路径>|--build-tree <目录>

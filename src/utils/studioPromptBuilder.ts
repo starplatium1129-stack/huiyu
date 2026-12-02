@@ -1,6 +1,6 @@
 import type { ResolvedStyle } from '../config/kreaStyleRecipes.ts'
 import type { Scene } from '../types/scene'
-import type { DirectorControlSources } from '../types/promptDirector'
+import type { DirectorControlSources, MossLayoutSide, DraftOutfitOverride } from '../types/prompt.ts'
 import { CHAR_PROMPT, STUDIO_PROMPT_SUBJECTS, SHOT, LIGHTING, COMPOSITION, COLOR_MOODS } from '../config/promptConstants.ts'
 import {
   assembleNegative, characterControlTokens, isManualR18Tags, profileRatingTag,
@@ -9,8 +9,7 @@ import {
 import { sceneComposition, sceneLighting, sceneShot, sceneColorMood } from './sceneInference.ts'
 import { createPromptPlan, plainEnglish, renderPromptPlan } from './promptCompiler.ts'
 import { tagKey } from './animaPromptOrder.ts'
-import { isManualDirectorValue } from './promptDirector.ts'
-import type { MossLayoutSide } from './mossLayout.ts'
+import { isManualDirectorValue } from './promptPrimitives.ts'
 import { actionPhrase, normalizeProseKey } from './promptPhraseTables.ts'
 import { renderMossDrawingPrompt } from './mossPrompt.ts'
 
@@ -43,10 +42,9 @@ function studioDualSubject(template: string): {
   for (const block of blocks) scenePrompt = scenePrompt.replace(block[0], '')
   return { subjectProse: subjects.map(subject => subject.caption).join('. '), scenePrompt, subjects }
 }
-import type { DraftOutfitOverride } from './promptBuilderPersistence'
-import type { InterrogateAssistLayout } from '../api/interrogateResult.ts'
-import { studioSceneWithOutfit, withoutSuppressedOutfitTags } from './outfitReplacement.ts'
 import { sanitizeOutfitOverride, wardrobeProse, wardrobeTokens } from './wardrobeContent.ts'
+import type { InterrogateAssistLayout } from '../types/generation.ts'
+import { studioSceneWithOutfit, withoutSuppressedOutfitTags } from './outfitReplacement.ts'
 
 export interface PromptLoraMetadata {
   id?: string

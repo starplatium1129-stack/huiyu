@@ -103,7 +103,7 @@ import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.v
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useMoodReferences } from '@/composables/useMoodReferences'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
-import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/artistSamples'
+import { buildArtistSampleIndex, primaryArtistSample } from '@/utils/showcaseManifest'
 
 type PerspectiveId = 'all' | 'nene' | 'natsume'
 const PERSPECTIVES: ReadonlyArray<{ id: PerspectiveId; label: string; icon: ArchiveIconName }> = [

@@ -44,7 +44,7 @@ import { computed, nextTick, ref, shallowRef, watch, type ComponentPublicInstanc
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
-import { characterParticleTheme } from '@/utils/characterParticleTheme'
+import { characterParticleTheme } from '@/utils/characterTheme'
 import { loadPortraitCloudResult, portraitCloudIdentity } from '@/utils/particlePortrait'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 import * as gateway from '../lib/generation-gateway.ts';
+import type { GatewayRecord } from '../lib/generation-gateway.ts';
 import * as catalog from '../lib/generation/anima-model-catalog.ts';
-import type { GatewayRecord } from '../lib/generation-types.ts';
 import { object } from '../lib/content-history-reader.ts';
 
 

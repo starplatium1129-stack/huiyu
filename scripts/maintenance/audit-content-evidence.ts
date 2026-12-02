@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { errorMessage as runtimeErrorMessage } from '../lib/runtime-errors.ts';
 import path from 'node:path';
-import { evidencePath, SHA } from '../lib/content-evidence-io.ts';
-import { auditContentEvidence } from '../lib/content-evidence-audit.ts';
+import { evidencePath, SHA, auditContentEvidence } from '../lib/content-evidence.ts';
 
 const HELP = `audit-content-evidence --manifest <candidate-relative generation-manifest.json> [--root <source-root>]
   [--candidate-root <directory>] [--source <root-relative file>]... [--recipe <root-relative file>]

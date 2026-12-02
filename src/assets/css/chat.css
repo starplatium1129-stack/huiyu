@@ -1,6 +1,5 @@
 @import "./chat/stage.css";
 @import "./chat/controls.css";
-@import "./chat/messages.css";
 @import "./chat/responsive.css";
 
 /* Route stylesheet entry. Import order preserves the existing cascade. */

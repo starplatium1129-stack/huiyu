@@ -25,7 +25,8 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { readStoryOrigin, storyOriginRoute, type StoryOrigin } from '@/types/storyOrigin'
+import { readStoryOrigin, storyOriginRoute } from '@/utils/artworkNavigation'
+import type { StoryOrigin } from '@/types/scene'
 const props = defineProps<{ shots: readonly { imageUrl?: string; prompt: string; duration: number; shotSize: string; storyOrigin?: StoryOrigin }[] }>()
 const origins = computed(() => [...new Map(props.shots.flatMap(shot => { const origin = readStoryOrigin(shot.storyOrigin); return origin ? [[`${origin.scenarioId}:${origin.actId}`, origin] as const] : [] })).values()])
 const emit = defineEmits<{ locate: [index: number] }>()

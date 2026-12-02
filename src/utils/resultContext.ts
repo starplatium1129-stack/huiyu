@@ -1,13 +1,13 @@
-import type { CharKey, HistoryEntry } from '@/types/promptHistory'
+import type {
+  CharKey, HistoryEntry, CastFormation, CastMember, DirectorControlSources, DraftOutfitOverride,
+  DraftReferenceInput,
+} from '@/types/prompt'
 import type { AnimaResultContext } from '@/types/anima'
-import {
-  parseOutfitOverride, parseReferenceInput, readArtworkCastSnapshot,
-  type DraftOutfitOverride, type DraftReferenceInput,
-} from './promptBuilderPersistence'
-import type { CastFormation, CastMember } from '@/types/prompt'
-import type { DirectorControlSources } from '../types/promptDirector'
-import { normalizeDirectorSources } from './promptDirector'
-import { readStoryOrigin, type StoryOrigin } from '@/types/storyOrigin'
+import { parseOutfitOverride } from './wardrobeContent'
+import { parseReferenceInput, readArtworkCastSnapshot } from './promptBuilderPersistence'
+import { normalizeDirectorSources } from './promptPrimitives'
+import { readStoryOrigin } from '@/utils/artworkNavigation'
+import type { StoryOrigin } from '@/types/scene'
 
 /** 页面适配传入当前需要的创作字段；普通对象即可，不要求 Store/Pinia。 */
 export interface ResultContextInput {

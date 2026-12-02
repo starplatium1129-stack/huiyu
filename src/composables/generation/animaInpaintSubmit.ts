@@ -1,7 +1,7 @@
 import { resolveInpaintRequestBinding } from './useAnimaSession'
 import type { AnimaSubmission } from './animaSessionContract'
 import { apiClient } from '@/api/client'
-import { escapeKnownLiteralTags } from '@/utils/promptLiteralTags.ts'
+import { escapeKnownLiteralTags } from '@/utils/promptPrimitives.ts'
 import { formatPromptForEngine } from '@/utils/promptPolicy'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
 import type { AnimaInpaintDeps } from './useAnimaInpaint'

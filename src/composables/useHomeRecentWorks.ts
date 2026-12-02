@@ -1,11 +1,12 @@
 import { nextTick, onUnmounted, reactive, readonly, ref, watch, type Ref } from 'vue'
 import { useDevicePixelRatio, useIntersectionObserver, useResizeObserver } from '@vueuse/core'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { artworkTimestamp, type ArtworkRecord } from '@/types/artwork'
+import { artworkTimestamp } from '@/application/artwork/artworkRepository'
+import type { ArtworkRecord } from '@/types/artwork'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { cardPreviewImage } from '@/utils/cardPreviewImage'
+import { cardPreviewImage } from '@/utils/imageThumb'
 
 // Seed returning cards only after the repository has confirmed their current IDs.
 // The three bounded strings need no Blob URL lease while the home page is closed.

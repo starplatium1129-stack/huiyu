@@ -1,11 +1,10 @@
 import { ref, readonly, onUnmounted, getCurrentInstance } from 'vue'
-import { legacySdResultFacts, type LegacySdResultInput } from '@/utils/legacySdResult'
-import { hasRuntimeTasks } from '@/api/runtimeTaskAuthority'
+import { legacySdResultFacts, type LegacySdResultInput } from '@/application/artwork/taskResultHistory'
+import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import type { TaskRecord } from '../../../types/tasks'
 import type { RuntimeSdAttempt } from './legacySdTaskSession'
 import type { AnimaResultContext } from '@/types/anima'
-import { AcceptedTaskTerminalError } from '@/api/acceptedTaskOutcome'
-
+import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
 
 export interface LegacySdObserveOptions {
   /** Existing FIFO intent; batch plans continue to own their own request keys. */

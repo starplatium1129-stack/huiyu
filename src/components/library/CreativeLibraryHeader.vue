@@ -35,4 +35,36 @@ const chapters = {
 const current = computed(() => chapters[props.chapter])
 </script>
 
-<style src="@/assets/css/creative-library.css"></style>
+<style>
+@reference "../../assets/css/tailwind.css";
+/* One reading frame for the four creative-library routes; their bodies keep their own task layouts. */
+.page.creative-library-page { --page-max:1600px; padding:clamp(var(--s-5),2.4vw,var(--s-6)) clamp(var(--s-5),2.4vw,var(--s-6)) var(--s-8); }
+.creative-library-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--s-4) var(--s-6);
+  padding-bottom:var(--s-5);
+  margin-bottom:var(--s-5);
+  border-bottom:1px solid var(--border-soft);
+}
+.creative-library-heading { display:flex; align-items:center; gap:var(--s-4); }
+.creative-library-heading h1 { margin:0; color:var(--text-primary); font:500 clamp(1.65rem,2.3vw,var(--fs-display))/var(--lh-tight) var(--font-serif); }
+.library-reference-feedback { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3); margin:0 0 var(--s-4); color:var(--text-secondary); font-size:var(--fs-body-sm); overflow-wrap:anywhere; }
+.library-reference-feedback > span { min-width:0; flex:1 1 20rem; }
+.creative-library-mark { width:clamp(68px,7vw,96px); height:auto; aspect-ratio:1; flex:none; object-fit:contain; }
+:root[data-theme-style='terraria'] .creative-library-mark { image-rendering:pixelated; }
+html body .creative-library-nav.studio-segments[role] {
+  display:grid;
+  width:min(100%,37rem);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.creative-library-nav a { min-width:0; }
+.creative-library-nav .archive-icon { width:18px; height:18px; flex:none; }
+@media (max-width:650px) {
+  html body .creative-library-nav.studio-segments[role] { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page.creative-library-page { padding-inline:var(--s-4); }
+  .creative-library-header { padding-bottom:var(--s-4); }
+}
+</style>

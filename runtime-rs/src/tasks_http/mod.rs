@@ -16,7 +16,7 @@ use axum::{
     extract::{ConnectInfo, DefaultBodyLimit, OriginalUri, State},
     http::{HeaderMap, Method, StatusCode, Uri},
     response::{IntoResponse, Response},
-    routing::any,
+    routing::{any, post},
 };
 use serde_json::{Value, json};
 use std::{net::SocketAddr, time::Duration};
@@ -26,6 +26,10 @@ pub fn router() -> Router<AppState> {
         .route("/api/tasks/v1", any(handle))
         .route("/api/tasks/v1/", any(handle))
         .route("/api/tasks/v1/{*path}", any(handle))
+        .route(
+            "/api/tasks/{id}/confirm-webui-stopped",
+            post(handle).options(handle),
+        )
         .layer(DefaultBodyLimit::max(4 * 1024 * 1024))
 }
 
@@ -71,10 +75,14 @@ fn failure(error: ApiError, message: &str) -> Response {
 }
 
 fn path_segments(uri: &Uri) -> Result<Vec<String>> {
-    uri.path()
-        .strip_prefix("/api/tasks/v1")
-        .unwrap_or("")
-        .trim_matches('/')
+    let path = uri.path()
+        .strip_prefix("/api/tasks/")
+        .ok_or_else(|| ApiError::invalid("Invalid task path"))?;
+    let path = match path {
+        "v1" => "",
+        other => other.strip_prefix("v1/").unwrap_or(other),
+    };
+    path.trim_matches('/')
         .split('/')
         .filter(|part| !part.is_empty())
         .map(|part| {
@@ -156,15 +164,25 @@ async fn perform(
             "Task request is too large",
         ));
     }
-    if path.first().is_some_and(|part| part == "studio-video") {
-        return studio_video::route(state, &storage, &session, method, &path, body).await;
+    if uri.path().starts_with("/api/tasks/v1/") {
+        match path.first().map(String::as_str) {
+            Some("studio-video") => {
+                return studio_video::route(state, &storage, &session, method, &path, body).await;
+            }
+            Some("companion-draw") => {
+                return actions::companion_draw(state, &storage, &session, peer, uri, method, headers, &path, body).await;
+            }
+            Some("image-batches") => {
+                return actions::image_batch(state, &storage, &session, method, &path, body).await;
+            }
+            _ => {}
+        }
     }
-    if path.first().is_some_and(|part| part == "companion-draw") {
-        return actions::companion_draw(state, &storage, &session, peer, uri, method, headers, &path, body)
-            .await;
-    }
-    if path.first().is_some_and(|part| part == "image-batches") {
-        return actions::image_batch(state, &storage, &session, method, &path, body).await;
+    if *method == Method::POST
+        && let [id, action] = path.as_slice()
+        && action == "confirm-webui-stopped"
+    {
+        return actions::confirm_webui_stopped(&storage, &session, id, body).await;
     }
     // Scoped reads and actions must remain reachable when another task's
     // recovery fails. In particular, persist cancellation before any probe.

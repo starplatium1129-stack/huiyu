@@ -64,7 +64,6 @@ pub(super) async fn materialize_scoped(
         .finish();
     let timeout = Duration::from_secs(20);
     let request = inner.request(
-        "comfy",
         Method::GET,
         &format!("/view?{query}"),
         None,
@@ -74,7 +73,7 @@ pub(super) async fn materialize_scoped(
         let response = request
             .send()
             .await
-            .map_err(|error| transport::network_error("comfy", error))?;
+            .map_err(transport::network_error)?;
         let status = response.status().as_u16();
         let mime = response
             .headers()
@@ -90,7 +89,7 @@ pub(super) async fn materialize_scoped(
             .content_length()
             .is_some_and(|n| n > constants::MAX_IMAGE as u64)
         {
-            return Err(transport::too_large("comfy"));
+            return Err(transport::too_large());
         }
         let mut stream = response.bytes_stream();
         let mut header = Vec::with_capacity(12);
@@ -100,10 +99,10 @@ pub(super) async fn materialize_scoped(
             let Some(chunk) = stream.next().await else {
                 break;
             };
-            let chunk = chunk.map_err(|error| transport::network_error("comfy", error))?;
+            let chunk = chunk.map_err(transport::network_error)?;
             length = length.saturating_add(chunk.len());
             if length > constants::MAX_IMAGE {
-                return Err(transport::too_large("comfy"));
+                return Err(transport::too_large());
             }
             let count = (12 - header.len()).min(chunk.len());
             header.extend_from_slice(&chunk[..count]);
@@ -128,10 +127,10 @@ pub(super) async fn materialize_scoped(
         } else {
             drop(remainder);
             while let Some(chunk) = stream.next().await {
-                let chunk = chunk.map_err(|error| transport::network_error("comfy", error))?;
+                let chunk = chunk.map_err(transport::network_error)?;
                 length = length.saturating_add(chunk.len());
                 if length > constants::MAX_IMAGE {
-                    return Err(transport::too_large("comfy"));
+                    return Err(transport::too_large());
                 }
             }
             return Err(if !(200..300).contains(&status) {
@@ -160,10 +159,10 @@ pub(super) async fn materialize_scoped(
         .await;
         drop(header);
         while let Some(chunk) = stream.next().await {
-            let chunk = chunk.map_err(|error| transport::network_error("comfy", error))?;
+            let chunk = chunk.map_err(transport::network_error)?;
             length = length.saturating_add(chunk.len());
             if length > constants::MAX_IMAGE {
-                return Err(transport::too_large("comfy"));
+                return Err(transport::too_large());
             }
             if let Ok((file, _, _)) = &mut save
                 && let Err(error) = file.write_all(&chunk).await

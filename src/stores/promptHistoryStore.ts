@@ -1,7 +1,8 @@
 import { onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { artworkTimestamp, parseArtworkRecords, type ArtworkRecord } from '@/types/artwork'
+import { artworkTimestamp, parseArtworkRecords } from '@/application/artwork/artworkRepository'
+import type { ArtworkRecord } from '@/types/artwork'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 

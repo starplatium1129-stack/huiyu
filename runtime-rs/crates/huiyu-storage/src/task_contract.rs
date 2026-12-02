@@ -126,6 +126,9 @@ pub struct TaskRecord {
 }
 
 impl TaskRecord {
+    pub fn is_legacy_webui(&self) -> bool {
+        self.kind == TaskKind::Generation && self.provider == "webui"
+    }
     pub fn can_retry_manga(&self) -> bool {
         self.kind.is_manga()
             && self.provider == "native"
@@ -369,6 +372,9 @@ pub enum TaskCommand {
     },
     #[serde(rename = "task.cancel", rename_all = "camelCase")]
     Cancel { request_key: String },
+    // Runtime recovery can settle a retired provider without an upstream confirmation.
+    #[serde(skip)]
+    RetireWebui { task_id: String },
     #[serde(rename = "task.resolve-webui", rename_all = "camelCase")]
     ResolveWebui {
         task_id: String,

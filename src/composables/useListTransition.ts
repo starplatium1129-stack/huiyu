@@ -3,7 +3,7 @@
 // MIT Copyright (c) 2024-2026 rahulv.dev; notice: assets/licenses/inspira-ui.txt.
 import { computed, onActivated, onDeactivated, onMounted, onScopeDispose, watch, type Ref } from 'vue'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { createContentSpring, type ContentSpring, type SpringPresentation } from '@/utils/contentSpring'
+import { createContentSpring, type ContentSpring, type SpringPresentation } from '@/utils/fluidSpring'
 
 const MAX_MEASURED = 64
 const MAX_ANIMATED = 20

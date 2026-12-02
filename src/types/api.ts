@@ -370,3 +370,16 @@ export interface MaintenanceBuildWebResult {
   tail: string
   webBuild: ControlWebBuildStatus
 }
+
+export type ApiClientErrorKind = 'http' | 'timeout' | 'aborted' | 'network' | 'invalid-response'
+
+export type ApiResponseObject = Record<string, unknown>
+
+export interface ApiClientErrorOptions {
+  kind: ApiClientErrorKind
+  status?: number
+  code?: string
+  detail?: string
+  retryAfterSeconds?: number
+  responseBody?: ApiResponseObject | null
+}

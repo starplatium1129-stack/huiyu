@@ -1,5 +1,5 @@
 import { nextTick, ref, watch } from 'vue'
-import type { ModelProfile } from '@/utils/promptPolicyTypes'
+import type { ModelProfile } from '@/types/prompt'
 import type { useSceneStore } from './sceneStore'
 
 export function usePromptCatalogData(sceneStore: ReturnType<typeof useSceneStore>, applyModelProfile: () => void) {

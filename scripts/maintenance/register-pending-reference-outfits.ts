@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 import type { PathOrFileDescriptor } from 'node:fs';
-import { readReferenceLibrary, writeReferenceLibrary } from '../lib/reference-store.ts';
-import type { ReferenceOutfit, ReferencePerspective } from '../lib/reference-standards.ts';
+import {
+  readReferenceLibrary, writeReferenceLibrary, type ReferenceOutfit, type ReferencePerspective,
+} from '../lib/reference-store.ts';
 import * as popularStore from '../lib/popular-store.ts';
 import { object } from '../lib/content-history-reader.ts';
 type PopularCharacter = ReturnType<typeof popularStore.readCharacters>[number];

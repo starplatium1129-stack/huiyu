@@ -1,8 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { readLocalCompanions } from '../lib/live2d/live2d-local.ts'
-import { modelFile } from '../lib/live2d/live2d-manifest.ts'
+import { readLocalCompanions, modelFile } from '../lib/live2d/live2d-manifest.ts';
 
 const hash = (bytes: Buffer) => crypto.createHash('sha256').update(bytes).digest('hex')
 

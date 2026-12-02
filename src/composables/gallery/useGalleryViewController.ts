@@ -4,7 +4,7 @@ import { useGalleryWorkspace } from '@/composables/gallery/useGalleryWorkspace'
 import { useGalleryCollections } from '@/composables/gallery/useGalleryCollections'
 import { artworkCharacterIds } from '@/composables/gallery/galleryStorage'
 import { useArtworkViewerSurface } from '@/composables/useArtworkViewerSurface'
-import { characterParticleTheme } from '@/utils/characterParticleTheme'
+import { characterParticleTheme } from '@/utils/characterTheme'
 
 type GestureViewerHost = Pick<ReturnType<typeof useGalleryWorkspace>, 'current' | 'viewerIndex' | 'viewerEl' | 'closeBtn' | 'compareMode'>
 

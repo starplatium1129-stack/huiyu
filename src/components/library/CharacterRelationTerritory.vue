@@ -3,7 +3,7 @@ import { useId } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { atlasDefs, type AtlasEmblemName } from '@/components/visual/icons/atlas'
-import type { AtlasShape } from '@/utils/relationAtlas'
+import type { AtlasShape } from '@/utils/characterProfiles'
 defineProps<{ data: {
   label: string; count: number; dimension: string; active?: boolean; expanded?: boolean; portal?: boolean
   shape: AtlasShape; origin: { x: number; y: number }; color: string; emblem: AtlasEmblemName

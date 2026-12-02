@@ -88,6 +88,33 @@ pub(super) async fn image_batch(
         .await
 }
 
+pub(super) async fn confirm_webui_stopped(
+    storage: &Storage,
+    session: &Session,
+    id: &str,
+    body: &[u8],
+) -> Result<Response> {
+    let input: Value = serde_json::from_slice(body)?;
+    let revision = input["expectedRevision"]
+        .as_i64()
+        .filter(|value| (0..=9_007_199_254_740_991).contains(value))
+        .ok_or_else(|| ApiError::invalid("Missing or invalid task revision"))?;
+    if input["upstreamStopped"] != true {
+        return Err(ApiError::invalid("Confirm that WebUI has stopped or restarted"));
+    }
+    let result = storage
+        .task(
+            crate::task_contract::TaskCommand::ResolveWebui {
+                task_id: id.into(),
+                expected_revision: revision,
+                upstream_stopped: true,
+            },
+            &session.principal_id,
+        )
+        .await?;
+    encode_response(json!({"ok":true,"result":result,"runtimeEpoch":storage.runtime_epoch()})).await
+}
+
 pub(super) async fn write(
     state: &AppState,
     storage: &Storage,
@@ -133,20 +160,6 @@ pub(super) async fn write(
         ("POST", [id, action]) if action == "reconcile" => {
             runtime
                 .reconcile(storage, &session.principal_id, id)
-                .await?
-        }
-        ("POST", [id, action]) if action == "confirm-webui-stopped" => {
-            let revision = input["expectedRevision"]
-                .as_i64()
-                .filter(|value| (0..=9_007_199_254_740_991).contains(value))
-                .ok_or_else(|| ApiError::invalid("Missing or invalid task revision"))?;
-            if input["upstreamStopped"] != true {
-                return Err(ApiError::invalid(
-                    "Confirm that WebUI has stopped or restarted",
-                ));
-            }
-            runtime
-                .resolve_webui(storage, &session.principal_id, id, revision, true)
                 .await?
         }
         ("POST", [id, action]) if action == "resume" => {

@@ -23,30 +23,24 @@ pub(crate) enum MediaKind {
     Video,
 }
 pub(super) enum Execution {
-    Webui(Box<Input>),
     Comfy(Box<ComfyPlan>),
     Native(Box<native::Plan>),
 }
 impl Execution {
     pub fn provider(&self) -> &'static str {
         match self {
-            Self::Webui(_) => "webui",
             Self::Comfy(_) => "comfy",
             Self::Native(_) => "native",
         }
     }
     pub fn input(&self) -> Arc<Value> {
         match self {
-            Self::Webui(input) => serde_json::to_value(input)
-                .expect("validated input is JSON")
-                .into(),
             Self::Comfy(plan) => plan.input.clone(),
             Self::Native(plan) => plan.input.clone(),
         }
     }
     pub fn route_base(&self) -> &str {
         match self {
-            Self::Webui(_) => "/api/generation",
             Self::Comfy(plan) => plan.route_base,
             Self::Native(plan) if plan.input["mediaKind"] == "video" => "/api/video",
             Self::Native(plan) => match plan.input["family"].as_str() {
@@ -61,14 +55,17 @@ impl Execution {
         }
     }
 }
-pub(super) fn wai(input: Input, config: &Config) -> Result<ComfyPlan> {
+pub(super) fn wai(frozen: Value, config: &Config) -> Result<ComfyPlan> {
+    use serde::Deserialize;
+    let input = Input::deserialize(&frozen)
+        .map_err(|_| ApiError::new(409, "TASK_RESUME_UNSAFE", "已保存的生成参数不能恢复"))?;
     let root = config.ai_workspace_root.join("ComfyUI/models");
     let mut resources = vec![root.join("checkpoints").join(constants::CHECKPOINT)];
     resources.extend(input.loras.iter().map(|l| root.join("loras").join(&l.file)));
     Ok(ComfyPlan {
         workflow: workflow::build(&input)?,
-        metadata: jobs::wai_metadata(&input, "comfy"),
-        input: serde_json::to_value(&input)?.into(),
+        metadata: jobs::wai_metadata(&input),
+        input: frozen.into(),
         resources,
         family: "sd",
         namespace: "wai",
@@ -198,7 +195,6 @@ mod optional_nodes {
     async fn available(inner: &Inner, name: &str, cancel: &CancellationToken) -> Option<bool> {
         let info = inner
             .json(
-                "comfy",
                 reqwest::Method::GET,
                 &format!("/object_info/{name}"),
                 None,

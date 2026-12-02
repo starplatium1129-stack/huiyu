@@ -66,13 +66,15 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
    - 保存前校验 PNG 文件头（`89504e470d0a1a0a`）、`resultBytes` 与 `resultSha256`。
    - 断线续传可带 `Range: bytes=N-` 与 `If-Range: <ETag>`；弱网可按 `resultUrl?part=0` 逐片拉取 128 KiB 分片并核对 `X-Part-Sha256` 与 `X-Result-Offset`。
 3. **长轮询 `receivePath`**：支持直接向 `receivePath` 发起最长 20s 的 `GET` 等待；收到 `202` 或含 `"pending":true` 的 JSON 时按 `Retry-After`（默认 2s）续查。`deliveryStatus=transferring` 表示中转正在收图，`ready` 表示可离线下载。
-4. **命令行工具（Python 3.11+）**：
-   ```powershell
-   # 取已有批次结果（密钥交互输入或设 MUSE_TOKEN 环境变量）
-   py tools/muse-relay/get_result.py <HTTPS地址> <batchKey> 成图.png [--item 2] [--single-connection]
+4. **用 CLI 提交和收图**。先将 `HUIYU_CLI_URL` 设为中转 HTTPS 根地址，将 `MUSE_TOKEN` 设为该中转的 X-Token。
 
-   # 一条命令提交并等待保存原图
-   py tools/muse-relay/get_result.py <HTTPS地址> '@request.json' 成图.png --submit
+   ```powershell
+   # 提交单图请求，等待并校验保存原图
+   cli-anything-huiyu --json draw --file .\request.json --out .\成图.png
+
+   # 断线后用回执中的 batchKey 续取。批量结果可加 --item 2 取第二张
+   $batchKey = Read-Host "输入回执中的 batchKey"
+   cli-anything-huiyu --json wait $batchKey --out .\成图.png
    ```
 
 ---

@@ -1,9 +1,9 @@
 import { computed, onScopeDispose, ref, shallowRef } from 'vue'
 import { ApiClientError } from '@/api/client'
-import { interrogateSetupApi, isInterrogateSetupOperation, type InterrogateSetupInput, type InterrogateSetupOperation, type InterrogateSetupPlan } from '@/api/interrogateSetupApi'
+import { interrogateSetupApi, isInterrogateSetupOperation, type InterrogateSetupInput, type InterrogateSetupOperation, type InterrogateSetupPlan } from '@/api/inferenceSetupApi'
 import type { ControlOperationView } from '@/types/api'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
-import { isLocalStudioHost } from '@/utils/runtimeEnvironment'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { useInterrogateReadiness } from './useInterrogateReadiness'
 
 export function useInterrogateSetup() {

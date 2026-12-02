@@ -1,17 +1,142 @@
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { createHash, randomUUID } from 'node:crypto';
-import * as identity from './delivery-identity.ts';
+import { spawnSync, execFileSync } from 'node:child_process';
+import * as identity from './delivery-core.ts';
+import type { Selection, Snapshot } from './delivery-core.ts';
 import * as deliveryPaths from './delivery-paths.ts';
+import * as dataVersion from './data-version.ts';
+import {
+  desktopHostExecutable, desktopBuildProfile, desktopRuntimeExecutable, resolveSdkRoot, sdkInputSnapshot,
+  type DesktopBuildProfile,
+} from './desktop-build-environment.ts';
+import { COMPRESSIBLE } from './precompressed-artifacts.ts';
+import { createHash, randomUUID } from 'node:crypto';
 import * as installerBinding from './desktop-installer-binding.ts';
-import type { Selection, Snapshot } from './delivery-types.ts';
-import { desktopBuildProfile, desktopHostExecutable, desktopRuntimeExecutable, type DesktopBuildProfile } from './desktop-build-profile.ts';
+
+const uiOutputs: Selection[] = ['dist', 'desktop-tauri/web'].map(path => ({ kind: 'tree', path }));
+const hostOutputs: Selection[] = [{ kind: 'file', path: desktopHostExecutable('desktop-local') }];
+const uiSections = ['src/', 'public/', 'css/', 'assets/chibi/', 'types/'];
+const uiFiles = new Set([
+  'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'tsconfig.app.json',
+  'index.html', 'companion.html', 'resource-assistant.html', 'try.html',
+  'assets/favicon.svg', 'assets/logo.svg', 'assets/logo-light.svg', 'assets/theme-bootstrap.js',
+  'data/popular-onboarding.json', 'data/presets.json', 'data/tags-dictionary.json',
+  'scripts/lib/data-version.ts', 'scripts/lib/precompressed-artifacts.ts',
+  'scripts/maintenance/check-bundle-budget.ts', 'scripts/maintenance/precompress.ts',
+]);
+const viteEnvFiles = ['.env', '.env.local', '.env.production', '.env.production.local', '.env.desktop', '.env.desktop.local'];
+const viteEnvPattern = /^(?:VITE_|BROWSERSLIST|NODE_ENV$|NODE_OPTIONS$)/i;
+const nativeEnvPattern = /^(?:TAURI_|AICS_BUNDLED_UI_VERIFIED$|CARGO_(?:HOME$|BUILD_|TARGET_|PROFILE_)|RUST(?:FLAGS|C|UP_TOOLCHAIN$)|(?:CC|CXX|AR|CFLAGS|CXXFLAGS|LDFLAGS)(?:_|$)|LIB(?:PATH)?$|INCLUDE$|LINK$)/i;
+
+type LocalBuildInputs = { frontend: string; host: string; data?: string };
+type LocalReuse = { build: Snapshot; inputs: LocalBuildInputs };
+
+function digest(value: unknown) {
+  return deliveryPaths.sha256(deliveryPaths.canonical(value));
+}
+
+function relevantEnv(env: NodeJS.ProcessEnv, pattern: RegExp) {
+  return Object.fromEntries(Object.entries(env).filter(([key]) => pattern.test(key)));
+}
+
+function fileInputs(root: string, names: string[]) {
+  const scan = deliveryPaths.pathScan(root);
+  return names.sort().map(name => {
+    const entry = deliveryPaths.fileEntry(root, name, scan);
+    if (entry.status !== 'file' && entry.status !== 'missing') throw Error(`Unsafe desktop build input: ${name}`);
+    return entry.status === 'file' ? [entry.path, entry.bytes, entry.sha256] : [entry.path, null];
+  });
+}
+
+function frontendEnvAndData(root: string) {
+  return fileInputs(root, [...viteEnvFiles, ...dataVersion.VERSIONED_FILES.map(file => `data/${file}`)]);
+}
+
+function frontendInput(root: string, source: Snapshot, env: NodeJS.ProcessEnv) {
+  const entries = source.entries.filter(({ path }) => uiFiles.has(path) || uiSections.some(prefix => path.startsWith(prefix))
+    // Static JSON modules are imported from these runtime source trees.
+    || (/^(runtime-rs\/src\/|tools\/inference\/).*\.json$/i.test(path)));
+  // Vite copies public/ itself, including any local files ignored by Git.
+  const publicFiles = identity.snapshot(root, [{ kind: 'tree', path: 'public' }]);
+  if (publicFiles.status !== 'complete') throw Error('Unsafe or missing frontend public inputs');
+  return digest({ entries, publicFiles: publicFiles.sha256, external: frontendEnvAndData(root),
+    versions: process.versions, env: relevantEnv(env, viteEnvPattern) });
+}
+
+function dataCompressionState(root: string) {
+  const directory = deliveryPaths.resolveSafe(root, 'data');
+  const names = fs.readdirSync(directory).filter(name => COMPRESSIBLE.test(name.replace(/\.(?:br|gz)$/i, '')));
+  // Only root-level data sidecars are eligible for the desktop resource map.
+  return digest(fileInputs(root, names.map(name => `data/${name}`)));
+}
+
+function cargoConfigInputs(root: string, env: NodeJS.ProcessEnv) {
+  const directories = new Set<string>([path.join(root, 'desktop-tauri/src-tauri'), path.join(root, 'desktop-tauri'), root]);
+  for (let parent = path.dirname(root); !directories.has(parent); parent = path.dirname(parent)) {
+    directories.add(parent);
+    if (parent === path.dirname(parent)) break;
+  }
+  const configs = [...directories].map(directory => path.join(directory, '.cargo'));
+  configs.push(env.CARGO_HOME || path.join(os.homedir(), '.cargo'));
+  return [...new Set(configs)].map(directory => {
+    if (!fs.existsSync(directory)) return [directory, null];
+    // Cargo may load either spelling. Record both; any unsafe config disables reuse.
+    if (fs.lstatSync(directory).isSymbolicLink()) throw Error('Unsafe Cargo configuration directory');
+    return [directory, fileInputs(deliveryPaths.rootPath(directory), ['config', 'config.toml'])];
+  });
+}
+
+function hostToolchain(root: string, env: NodeJS.ProcessEnv) {
+  const options = { cwd: path.join(root, 'desktop-tauri'), env, encoding: 'utf8', windowsHide: true } as const;
+  const rustc = spawnSync(env.RUSTC || env.CARGO_BUILD_RUSTC || 'rustc', ['-vV'], options);
+  const cargo = spawnSync('cargo', ['-V'], options);
+  if (rustc.status !== 0 || cargo.status !== 0) return;
+  return [rustc.stdout.trim(), cargo.stdout.trim(), cargoConfigInputs(root, env)];
+}
+
+function hostInput(root: string, source: Snapshot, sdk: string, ui: Snapshot, args: string[], env: NodeJS.ProcessEnv) {
+  try {
+    const toolchain = hostToolchain(root, env);
+    if (!toolchain) return;
+    // Gateway resources are copied beside the EXE. Tauri only embeds frontendDist.
+    const sources = source.entries.filter(({ path }) => path.startsWith('desktop-tauri/src-tauri/')
+      || path.startsWith('desktop-tauri/native-live2d/') || path === 'package-lock.json');
+    return digest({
+      sources, sdk, toolchain, args, env: relevantEnv(env, nativeEnvPattern),
+      web: projection(ui, [{ kind: 'tree', path: 'desktop-tauri/web' }]),
+    });
+  } catch { return; }
+}
+
+function readLocalReuse(root: string): LocalReuse | undefined {
+  try {
+    const { value } = deliveryPaths.readJson(root, receiptPath, true);
+    if (value.schemaVersion !== 1 || value.kind !== 'desktop-build-binding' || value.buildProfile !== 'desktop-local') return;
+    const inputs = value.localInputs;
+    if (!deliveryPaths.object(inputs) || typeof inputs.frontend !== 'string' || !identity.HASH.test(inputs.frontend)
+      || typeof inputs.host !== 'string' || !identity.HASH.test(inputs.host)) return;
+    const build = identity.validateSnapshot(value.build);
+    if (build.status !== 'complete') return;
+    return { build, inputs: { frontend: inputs.frontend, host: inputs.host, data: typeof inputs.data === 'string' ? inputs.data : undefined } };
+  } catch { return; }
+}
+
+function projection(build: Snapshot, outputs: Selection[]) {
+  return build.entries.filter(entry => outputs.some(({ kind, path }) => entry.path === path || (kind === 'tree' && entry.path.startsWith(`${path}/`))));
+}
+
+function matchOutputs(current: Snapshot, previous: Snapshot, outputs: Selection[]) {
+  return current.status === 'complete' && digest(projection(current, outputs)) === digest(projection(previous, outputs));
+}
+
+function assertBoundOutputs(final: Snapshot, ui: Snapshot, reusedHost?: Snapshot) {
+  if (!matchOutputs(final, ui, uiOutputs) || (reusedHost && !matchOutputs(final, reusedHost, hostOutputs))) {
+    throw Error('桌面前端或复用宿主在构建期间发生变化，请重新构建');
+  }
+}
 
 const receiptPath = 'runtime/delivery-evidence/desktop-build-binding.json';
-type LocalInputs = { frontend: string; host: string; data?: string };
 type BuildReceipt = {
   schemaVersion: 1;
   kind: 'desktop-build-binding';
@@ -21,7 +146,7 @@ type BuildReceipt = {
   sdk: ReturnType<typeof sdkIdentity>;
   build: Snapshot;
   buildCommit: string | null;
-  localInputs?: LocalInputs;
+  localInputs?: LocalBuildInputs;
   derivedPayloads?: Snapshot;
   distribution?: Snapshot;
   releaseCommit?: string | null;
@@ -129,7 +254,6 @@ function sourceIdentityParallel(root: string) {
   return completeSnapshotParallel(root, sourceSelection(root), '发行源码身份不完整，请检查源码文件后完整构建');
 }
 function sdkIdentity(root: string, env: NodeJS.ProcessEnv = process.env) {
-  const { resolveSdkRoot, sdkInputSnapshot }: typeof import('./desktop-build-environment.ts') = require('./desktop-build-environment.ts');
   const sdkRoot = resolveSdkRoot(root, env);
   if (!sdkRoot) throw Error('缺少实际 Cubism SDK 输入，不能绑定桌面构建');
   return { root:sdkRoot, inputs:sdkInputSnapshot(sdkRoot) };
@@ -154,7 +278,6 @@ function buildSelection(root: string, includeBundle = true, profile: DesktopBuil
   return selected;
 }
 function verifyRecordedInputs(root: string, sdkBefore: ReturnType<typeof sdkIdentity>, profile: DesktopBuildProfile) {
-  const { sdkInputSnapshot }: typeof import('./desktop-build-environment.ts') = require('./desktop-build-environment.ts');
   const sdk = {root:sdkBefore.root,inputs:sdkInputSnapshot(sdkBefore.root)};
   if (sdk.inputs.sha256 !== sdkBefore.inputs.sha256) throw Error('构建期间 Cubism SDK 输入发生变化，请重新完整构建');
   const runtime = JSON.parse(fs.readFileSync(path.join(root, 'desktop-tauri/src-tauri/resources/gateway/rust-runtime-build.json'), 'utf8'));
@@ -169,7 +292,7 @@ function recordBuild(root: string, before: Snapshot, includeBundle = true, sdkBe
   writeReceipt(root, { schemaVersion:1, kind:'desktop-build-binding', buildProfile:profile, includeBundle, source:before, sdk, build, buildCommit:identity.repository(root).commit }, '构建绑定');
 }
 async function recordBuildParallel(root: string, before: Snapshot, includeBundle: boolean, sdkBefore: ReturnType<typeof sdkIdentity>,
-  profile: DesktopBuildProfile, localInputs?: LocalInputs, verifyOutputs?: (build: Snapshot) => void) {
+  profile: DesktopBuildProfile, localInputs?: LocalBuildInputs, verifyOutputs?: (build: Snapshot) => void) {
   if (profile !== 'desktop-local') return recordBuild(root, before, includeBundle, sdkBefore, profile);
   if ((await sourceIdentityParallel(root)).sha256 !== before.sha256) throw Error('构建期间源码发生变化，请重新完整构建');
   const sdk = verifyRecordedInputs(root, sdkBefore, profile);
@@ -347,4 +470,10 @@ async function main() {
   }
 }
 if (import.meta.main) void main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode=1; });
-export { receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel, verifyBuild, verifyBuildParallel, verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution, verifyDistribution };
+
+export {
+  assertBoundOutputs, dataCompressionState, frontendInput, hostInput, hostOutputs, matchOutputs, readLocalReuse,
+  uiOutputs, receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel,
+  verifyBuild, verifyBuildParallel, verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution,
+  verifyDistribution,
+};

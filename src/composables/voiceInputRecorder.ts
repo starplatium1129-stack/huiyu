@@ -1,7 +1,7 @@
 import type { Ref } from 'vue'
 import type { VadSegmenter } from '@/utils/vadSegmenter'
 import { normalizeSpeechInputConfig, isSpeechInputReady, type SpeechInputConfig } from '@/utils/speechInputConfig'
-import { encodeWav16k, resampleTo16k } from '@/utils/pcmWav'
+import { encodeWav16k, resampleTo16k } from '@/composables/voicePcmStream'
 
 export type VoiceInputState = 'idle' | 'acquiring' | 'capturing' | 'recognizing' | 'error'
 export type VoiceInputMode = 'manual' | 'auto'

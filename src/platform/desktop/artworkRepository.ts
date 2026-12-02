@@ -1,5 +1,9 @@
-import { ARTWORK_DELETE_BATCH_SIZE, ARTWORK_RESTORE_BATCH_SIZE, type ArtworkRepository, type ArtworkProjectRecord, type ArtworkSoftDeleteResult, type ArtworkRestoreResult } from '../../application/artwork/artworkRepository.ts'
-import { artworkTimestamp, parseArtworkRecords, type ArtworkRecord, type ArtworkSearchSummary } from '../../types/artwork.ts'
+import {
+  ARTWORK_DELETE_BATCH_SIZE, ARTWORK_RESTORE_BATCH_SIZE, type ArtworkRepository,
+  type ArtworkProjectRecord, type ArtworkSoftDeleteResult, type ArtworkRestoreResult,
+  artworkTimestamp, parseArtworkRecords,
+} from '../../application/artwork/artworkRepository.ts'
+import type { ArtworkRecord, ArtworkSearchSummary } from '../../types/artwork.ts'
 import { artworkSearchTerms, searchArtworkRecords } from '../../application/artwork/searchIndex.ts'
 import { createDesktopArtworkMedia } from './artworkMedia.ts'
 import { workspaceRequest as request, WorkspaceRequestError } from '../../api/workspace.ts'

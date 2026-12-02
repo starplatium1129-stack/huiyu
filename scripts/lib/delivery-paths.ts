@@ -1,7 +1,7 @@
 import { errorCode as runtimeErrorCode, errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
 import * as cacheFs from './resource-install-fs.ts';
-import type { DesktopBuildProfile } from './desktop-build-profile.ts';
-import type { FileIdentity, FileFailure, JsonRecord } from './delivery-types.ts';
+import type { DesktopBuildProfile } from './desktop-build-environment.ts';
+import type { FileIdentity, FileFailure, JsonRecord } from './delivery-core.ts';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';

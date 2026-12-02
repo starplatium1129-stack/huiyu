@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { readMuseRelayStatus, readMuseToken, type MuseRelayStatus } from '@/api/inferenceSettingsApi'
+import { readMuseRelayStatus, readMuseToken, type MuseRelayStatus } from '@/api/inferenceSetupApi'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { copyText } from '@/utils/clipboard'

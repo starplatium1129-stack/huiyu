@@ -1,8 +1,8 @@
 import { onScopeDispose, ref, shallowRef } from 'vue'
-import type { CompanionChatImage } from '@/types/companionDrawing'
+import type { CompanionChatImage } from '@/types/companion'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
-import { fetchRuntimeResult, isRuntimeResultPath } from '@/api/runtimeTasks'
-import { blobThumbDataUrl } from '@/utils/imageThumb'
+import { fetchRuntimeResult } from '@/api/runtimeTasks'
+import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { useOriginalImage } from '../useOriginalImage'
 import { imageMediaSession as mediaSession } from '@/platform/imageMediaSession'
@@ -68,6 +68,8 @@ export function useCompanionImageMedia(isActive: () => boolean, onSessionChange:
           if (!current()) return
           if (!thumbnail?.startsWith('data:image/')) {
             const blob = await readOriginal(image, request.signal, repository)
+            if (!current()) return
+            const { blobThumbDataUrl } = await import('@/utils/imageThumb')
             if (!current()) return
             thumbnail = await blobThumbDataUrl(blob)
             if (!current()) return

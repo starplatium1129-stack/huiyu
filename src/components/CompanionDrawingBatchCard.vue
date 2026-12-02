@@ -63,7 +63,8 @@ import { computed, defineAsyncComponent, nextTick, ref, useId } from 'vue'
 import type { CompanionBatchJob } from '@/api/companionDrawingApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { drawingBatchActive, useCompanionDrawingCard } from '@/composables/chat/companionDrawingBatch'
-import { parseCompanionChatImages, type CompanionChatImage } from '@/types/companionDrawing'
+import { parseCompanionChatImages } from '@/utils/chatStorageSchema'
+import type { CompanionChatImage } from '@/types/companion'
 
 const CompanionChatImages = defineAsyncComponent(() => import('./CompanionChatImages.vue'))
 const props = defineProps<{ batchId: string; savedImages?: CompanionChatImage[] }>()

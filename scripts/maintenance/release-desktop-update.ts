@@ -2,8 +2,8 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { errorMessage as runtimeErrorMessage, errorOutput as runtimeErrorOutput } from '../lib/runtime-errors.ts';
-import { timeDesktopBuild } from '../lib/desktop-build-timing.ts';
-import { hashInstallerFile, verifyUpdaterSignature } from '../lib/installer-integrity.ts';
+import { timeDesktopBuild } from '../lib/desktop-build-environment.ts';
+import { hashInstallerFile, verifyUpdaterSignature } from '../lib/desktop-installer-binding.ts';
 import * as safe from '../lib/delivery-paths.ts';
 
 /**

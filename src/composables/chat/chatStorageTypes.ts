@@ -1,4 +1,4 @@
-import type { CompanionChatImage, CompanionDrawingDraft } from '@/types/companionDrawing'
+import type { CompanionChatImage, CompanionDrawingDraft } from '@/types/companion'
 
 export type ChatProvider = 'local' | 'api' | 'chatgpt' | 'muse'
 

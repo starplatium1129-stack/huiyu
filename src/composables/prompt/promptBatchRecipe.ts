@@ -1,10 +1,11 @@
 import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
-import type { AnimaGenerationState } from '@/types/anima'
-import type { CharKey, HistoryEntry, Selections } from '@/types/promptHistory'
+import type { AnimaGenerationState, AnimaJobMetadata } from '@/types/anima'
+import type {
+  CharKey, HistoryEntry, Selections, PromptPlan, DirectorControlSources, DraftOutfitOverride,
+} from '@/types/prompt'
 import type { Scene } from '@/types/scene'
-import type { PromptPlan } from '@/types/prompt'
-import { isGarmentToken } from '@/utils/popularIdentity'
-import { authoredSceneCaption } from '@/utils/promptCaption'
+import { isGarmentToken } from '@/utils/wardrobeContent'
+import { authoredSceneCaption } from '@/utils/promptDirection'
 import { isStableIdentityToken } from '@/utils/interrogateReference'
 import { normalizeProseKey } from '@/utils/promptPhraseTables'
 
@@ -24,21 +25,18 @@ function roamingIdentityReferences(caption: string, sourceNames: readonly string
   }
   return [...new Set(references)].filter(value => !references.some(other => other !== value && value.endsWith(` ${other}`)))
 }
-import type { DirectorControlSources } from '@/types/promptDirector'
 import type { PromptLoraMetadata } from '@/utils/studioPromptBuilder'
-import type { DraftOutfitOverride } from '@/utils/promptBuilderPersistence'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
 import { identityDomainOf } from '@/utils/interrogateMerge'
 import { sceneStyleBaseline } from '@/utils/randomVariationContext'
 import { artistStyleProse, artistTagsForEngine } from '@/config/artistStyles'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { compilePromptRecipe } from '@/utils/promptRecipe'
-import { inferBlueprintDecisions } from '@/utils/popularBlueprintDecisions'
-import { blueprintContext } from '@/utils/popularScenePresentation'
+import { inferBlueprintDecisions, blueprintContext } from '@/utils/popularScenePresentation'
 import { findCharacter as findPopularCharacter, defaultOutfit, findOutfit, type DrawSubject, type SceneBlueprint, type PopularCharacter } from '@/utils/popularContent'
 import { CHAR_PROMPT, COLOR_MOODS, STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
 import { mutualGroupWithCategory, normalizeKey, tokenize, type ModelProfile } from '@/utils/promptPolicy'
-import { isManualDirectorValue, sceneDirectorSources } from '@/utils/promptDirector'
+import { isManualDirectorValue, sceneDirectorSources } from '@/utils/promptPrimitives'
 import { sceneShot, sceneLighting, sceneComposition, sceneColorMood, sceneRecommendedSize } from '@/utils/sceneInference'
 import { ANIMA_LORA_BY_CHARACTER, animaRequestPayload, closestSupportedSize } from '../generation/animaSessionContract'
 import { buildAnimaRequest } from '../generation/buildAnimaRequest'
@@ -46,9 +44,8 @@ import type { AnimaRequest } from '../generation/useAnimaSession'
 import type { SDQueueJob } from '../generation/useSDQueue'
 import type { BatchDrawRunnerInput, BatchTargetItem } from '../generation/useBatchDraw'
 import type { BatchDrawPlan } from '../generation/batchDrawPlan'
-import type { RuntimeImageBatchInput } from '@/api/imageBatches'
+import type { RuntimeImageBatchInput } from '@/api/runtimeTasks'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import type { AnimaJobMetadata } from '@/types/anima'
 import { withoutSuppressedOutfitTags } from '@/utils/outfitReplacement'
 
 type HistoryInput = Parameters<ReturnType<typeof usePromptBuilderStore>['commitHistoryEntry']>[0]

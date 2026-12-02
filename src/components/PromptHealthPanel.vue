@@ -36,7 +36,7 @@ import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import PromptPreviewContent from '@/components/director/PromptPreviewContent.vue'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import type { PromptReport } from '@/utils/promptPolicy'
-import { promptPreviewScopes, type PromptPreviewContext } from '@/utils/promptPreview'
+import { promptPreviewScopes, type PromptPreviewContext } from '@/utils/animaPromptOrder'
 
 const props = defineProps<{
   prompt: string

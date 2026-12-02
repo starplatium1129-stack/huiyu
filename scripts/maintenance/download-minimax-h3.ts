@@ -1,6 +1,7 @@
 import path from 'node:path'
-import { H3_DWD_FILE, H3_FILES, officialUrl, type ModelFile } from '../lib/model-download-manifest.ts'
-import { downloadPlan, runModelDownloads } from '../lib/model-download.ts'
+import {
+  H3_DWD_FILE, H3_FILES, officialUrl, type ModelFile, downloadPlan, runModelDownloads,
+} from '../lib/model-download.ts';
 import { errorMessage } from '../lib/runtime-errors.ts'
 
 function h3Url(entry: ModelFile, source: 'official' | 'mirror' | 'modelscope'): string {
