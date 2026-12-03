@@ -390,8 +390,9 @@ impl Bridge {
         } else if route == "/api/muse/batches" {
             // Includes the cast-fusion budget, input validation, and queue persistence.
             upstream = upstream.timeout(Duration::from_secs(40));
-        } else if message || cmd.path == "/api/muse/voice/synthesize" {
-            // Allow for QQ uploads or a cold voice model.
+        } else if cmd.path == "/api/muse/voice/synthesize" {
+            upstream = upstream.timeout(crate::voice::MUSE_TRANSPORT_TIMEOUT);
+        } else if message {
             upstream = upstream.timeout(Duration::from_secs(85));
         } else if is_large_upload {
             upstream = upstream.timeout(Duration::from_secs(65));

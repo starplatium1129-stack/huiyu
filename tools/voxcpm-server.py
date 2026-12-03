@@ -33,7 +33,7 @@ def configure_compile_env(ai_root: Path):
 
 
 class Request(BaseModel):
-    voice: str = Field(pattern="^(nene|natsume)$")
+    voice: str = Field(pattern="^[a-z0-9][a-z0-9_-]{0,63}$")
     text: str = Field(default="準備", min_length=1, max_length=2000)
     ref_audio_path: str
     prompt_text: str = Field(min_length=1, max_length=2000)

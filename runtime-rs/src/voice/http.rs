@@ -83,12 +83,7 @@ async fn prepare(
     service.running(&state)?;
     let voice = input["voice"].as_str().unwrap_or("");
     let settings = service.speech.current_settings();
-    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
-        390
-    } else {
-        200
-    };
-    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
+    let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 200);
     match settings.engine {
         config::Engine::Off | config::Engine::System => {
             return Ok(Json(
@@ -135,12 +130,7 @@ async fn post_audio(
 ) -> Result<Response> {
     service.running(&state)?;
     let settings = service.speech.current_settings();
-    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
-        390
-    } else {
-        240
-    };
-    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
+    let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
     let value = payload::validate(&input, &settings)?;
     let mut response = service
         .speech
@@ -172,12 +162,7 @@ async fn get_audio(
     }
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
-    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
-        390
-    } else {
-        240
-    };
-    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
+    let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
     let value = payload::validate(&input, &settings)?;
     let (bytes, content_type, cached) = service
         .speech
@@ -212,12 +197,7 @@ async fn get_pcm(
     service.running(&state)?;
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
-    let timeout_secs = if settings.engine == config::Engine::VoxCpm2 && !service.voxcpm_ready() {
-        390
-    } else {
-        180
-    };
-    let deadline = Deadline::now() + Duration::from_secs(timeout_secs);
+    let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 180);
     let value = payload::validate(&input, &settings)?;
     let mut response = service
         .speech

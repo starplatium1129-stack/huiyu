@@ -22,8 +22,10 @@ impl Speech {
     }
 
     pub async fn audio(self: &Arc<Self>, value: Validated, deadline: Deadline) -> Result<Response> {
-        let settings = self.current_settings();
-        if !matches!(settings.engine, Engine::GptSoVitsNative | Engine::OpenAiTts) {
+        if !matches!(
+            value.settings.engine,
+            Engine::GptSoVitsNative | Engine::OpenAiTts
+        ) {
             return self.stream(value, deadline).await;
         }
         let (bytes, content_type, cached) = self.buffered(value, deadline).await?;

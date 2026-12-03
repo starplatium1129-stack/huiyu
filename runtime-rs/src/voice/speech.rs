@@ -125,11 +125,11 @@ impl Speech {
         self.close();
         *self.active.lock().unwrap() = Active::default();
     }
-    pub async fn status(&self) -> Value {
-        self.status_observed(true).await
-    }
     pub async fn status_observed(&self, fresh: bool) -> Value {
         let settings = self.current_settings();
+        self.status_for(&settings, fresh).await
+    }
+    pub(super) async fn status_for(&self, settings: &Settings, fresh: bool) -> Value {
         let voice_ids = settings.voice_ids();
         let voice_labels = settings.voice_labels();
         let voice_catalog_map = settings.voice_catalog_map();
@@ -184,39 +184,33 @@ impl Speech {
                     "queue": self.queue.status()
                 });
             }
-            Engine::GptSoVitsNative => return self.native_status(&settings),
+            Engine::GptSoVitsNative => return self.native_status(settings),
             Engine::GptSoVits | Engine::VoxCpm2 => {}
         }
         let vox = settings.engine == Engine::VoxCpm2;
         let wait = Duration::from_millis(1500);
-        let health = self.probes.read(
-            &settings.tts_host,
-            "/health",
-            wait,
-            if vox { 1024 * 1024 } else { 64 * 1024 },
-            fresh,
-        );
-        let online = if vox {
-            health.await.is_some_and(|probe| {
-                (200..300).contains(&probe.status)
-                    && probe
-                        .json
-                        .as_ref()
-                        .is_some_and(|v| v["online"] == true && v["engine"] == "VoxCPM2")
-            })
+        let (online, available) = if vox {
+            match self.voxcpm.endpoint_ready(&settings.tts_host, fresh).await {
+                Ok(online) => (online, online || self.voxcpm.files_present()),
+                Err(_) => (false, false),
+            }
         } else {
             // The docs response confirms the API, while health distinguishes Vox.
+            let health = self
+                .probes
+                .read(&settings.tts_host, "/health", wait, 64 * 1024, fresh);
             let docs = self
                 .probes
                 .read(&settings.tts_host, "/docs", wait, 1024 * 1024, fresh);
             let (docs, health) = tokio::join!(docs, health);
-            docs.is_some_and(|probe| (200..500).contains(&probe.status))
+            let online = docs.is_some_and(|probe| (200..500).contains(&probe.status))
                 && !health.is_some_and(|probe| {
                     probe
                         .json
                         .as_ref()
                         .is_some_and(|v| v["engine"] == "VoxCPM2")
-                })
+                });
+            (online, online)
         };
         let voice = self.active.lock().unwrap().voice.clone();
         let configured = |id: &str| {
@@ -228,13 +222,11 @@ impl Speech {
                 }
             })
         };
-        let available = online || (vox && self.voxcpm.files_present());
         json!({"online": online, "available": available, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": settings.engine == Engine::VoxCpm2,
             "voices": voices_map(&configured), "voiceLabels": voice_labels, "voiceCatalogMap": voice_catalog_map, "activeVoice": voice, "queue": self.queue.status()})
     }
     pub async fn stream(&self, value: Validated, deadline: Deadline) -> Result<Response> {
-        let settings = self.current_settings();
-        let key = self.cache_key(&settings, &value);
+        let key = self.cache_key(&value);
         if let Some(response) = self.cached_response(&key, false) {
             return Ok(response);
         }
@@ -245,8 +237,7 @@ impl Speech {
         value: Validated,
         deadline: Deadline,
     ) -> Result<(Bytes, String, bool)> {
-        let settings = self.current_settings();
-        let key = self.cache_key(&settings, &value);
+        let key = self.cache_key(&value);
         let (mut subscriber, hit) = {
             let mut cache = self.cache.lock().unwrap();
             if let Some((_, audio)) = cache.entries.iter().find(|(cached, _)| *cached == key) {
@@ -267,7 +258,7 @@ impl Speech {
                 tokio::spawn(async move {
                     // Shared work gets one budget from its real entry. A later
                     // listener cannot extend it or cancel another listener's work.
-                    let deadline = Deadline::now() + Duration::from_secs(240);
+                    let deadline = Deadline::now() + speech.timeout_for(value.settings.engine, 240);
                     let result = tokio::select! {
                         biased;
                         _ = task_send.closed() => None,
@@ -318,7 +309,15 @@ impl Speech {
             }
         }
     }
-    fn cache_key(&self, settings: &Settings, value: &Validated) -> String {
+    pub(super) fn timeout_for(&self, engine: Engine, warm_seconds: u64) -> Duration {
+        if engine == Engine::VoxCpm2 && !self.voxcpm.ready() {
+            super::VOXCPM_COLD_TIMEOUT
+        } else {
+            Duration::from_secs(warm_seconds)
+        }
+    }
+    fn cache_key(&self, value: &Validated) -> String {
+        let settings = &value.settings;
         let mut hash = BufWriter::with_capacity(8 * 1024, Sha256::new());
         // A tuple preserves the existing JSON array encoding while borrowing
         // the validated payload instead of copying its tree and encoded bytes.

@@ -12,6 +12,7 @@ pub(super) const EMOTIONS: &[&str] = &["neutral", "gentle", "happy", "shy", "ser
 static JAPANESE_REPLACEMENTS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"绫地宁宁|綾地寧々|綾地寧寧|四季夏目|四季ナツメ|\.\.\.").unwrap());
 pub(super) struct Validated {
+    pub settings: Arc<Settings>,
     pub voice: String,
     pub profile: Arc<Profile>,
     pub payload: Value,
@@ -26,7 +27,7 @@ fn numeric(value: Option<f64>, default: f64, min: f64, max: f64, round: bool) ->
     let value = value.filter(|v| v.is_finite()).unwrap_or(default);
     (if round { value.round() } else { value }).clamp(min, max)
 }
-pub(super) fn validate(input: &Value, settings: &Settings) -> Result<Validated> {
+pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Validated> {
     let voice = field(input, "voice", "");
     let language = field(input, "language", "ja").to_lowercase();
     let raw = field(input, "text", "").trim();
@@ -81,6 +82,7 @@ pub(super) fn validate(input: &Value, settings: &Settings) -> Result<Validated> 
                 "speed": numeric(speed, 1.0, 0.25, 4.0, false),
             });
             return Ok(Validated {
+                settings: Arc::clone(settings),
                 voice: voice.into(),
                 profile: Arc::new(Profile::default()),
                 payload,
@@ -170,6 +172,7 @@ pub(super) fn validate(input: &Value, settings: &Settings) -> Result<Validated> 
         payload["lora_weights_path"] = profile.lora_weights_path.clone().into();
     }
     Ok(Validated {
+        settings: Arc::clone(settings),
         voice: voice.into(),
         profile,
         payload,

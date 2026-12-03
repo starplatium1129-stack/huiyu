@@ -16,7 +16,7 @@ impl Speech {
         if let Some(audio) = self.cached_audio(key) {
             return Ok((audio.bytes, audio.content_type));
         }
-        let settings = self.current_settings();
+        let settings = &value.settings;
         let (mut bytes, content_type) = match settings.engine {
             Engine::Off => return Err(ApiError::new(409, "VOICE_DISABLED", "当前已关闭语音朗读")),
             Engine::System => {
@@ -27,20 +27,18 @@ impl Speech {
                 ));
             }
             Engine::OpenAiTts => {
-                self.synthesize_openai(&settings, &value.payload, deadline)
+                self.synthesize_openai(settings, &value.payload, deadline)
                     .await?
             }
             Engine::GptSoVitsNative => {
                 let audio = self
-                    .native
-                    .execute(&value, permit.as_ref().unwrap(), deadline, true)
+                    .execute_native(&value, permit.as_ref().unwrap(), deadline, true)
                     .await?;
-                self.active.lock().unwrap().voice = value.voice.clone();
                 (audio.to_vec(), "audio/wav".to_owned())
             }
             Engine::GptSoVits | Engine::VoxCpm2 => {
                 let (response, held, deadline) = self
-                    .upstream(&settings, &value, permit.take().unwrap(), deadline)
+                    .upstream(&value, permit.take().unwrap(), deadline)
                     .await?;
                 permit = Some(held);
                 let mime = response

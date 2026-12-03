@@ -209,9 +209,16 @@ export function runVideo(sub, opts, args) {
 export const voiceStatus = () => api('GET', '/api/muse/voice/status')
 export async function voiceSynthesize(payload, explicitKey) {
   checkPlainObject(payload, '语音合成参数')
+  if (payload.engine !== undefined) oneOf(payload.engine, ['voxcpm2', 'gpt-sovits-native'], '--engine')
+  if (payload.voice !== undefined && (typeof payload.voice !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(payload.voice))) {
+    throw new Error('--voice 需要有效的声线 ID，可用 voice status 查看。')
+  }
   const key = requestKey(explicitKey ?? payload.requestKey ?? newRequestKey())
   let r
-  try { r = await api('POST', '/api/muse/voice/synthesize', { language: 'ja', ...payload, requestKey: key }, { timeoutMs: 95_000 }) } catch (e) { e.requestKey = key; throw e }
+  try { r = await api('POST', '/api/muse/voice/synthesize', { language: 'ja', ...payload, requestKey: key }, { timeoutMs: 420_000 }) } catch (e) { e.requestKey = key; throw e }
+  if (payload.engine !== undefined && r?.engineId !== payload.engine) {
+    throw problem('VOICE_ENGINE_MISMATCH', '主机回执中的引擎与请求不符，请检查主机版本。', { requestKey: key })
+  }
   if (typeof r?.data !== 'string' || !r.data.length || r.data.length % 4 !== 0 || !BASE64_RE.test(r.data) || !Number.isSafeInteger(r.bytes) || r.bytes < 1 || !SHA256_RE.test(r.sha256 ?? '')) {
     throw problem('VOICE_RECEIPT_INVALID', '语音回执缺少有效的音频数据、字节数或 SHA-256。', { requestKey: key })
   }
@@ -226,7 +233,8 @@ export async function runVoice(sub, opts, args) {
   const text = (args[0] === '-' ? await readStdin(16 * 1024, '日语台词') : args[0]).trim()
   if ([...text].length < 1 || [...text].length > 500) throw new Error('日语台词长度须为 1–500 字。')
   const payload = { text, language: 'ja' }
-  if (opts.voice !== undefined) payload.voice = oneOf(opts.voice, ['nene', 'natsume'], '--voice')
+  if (opts.engine !== undefined) payload.engine = opts.engine
+  if (opts.voice !== undefined) payload.voice = opts.voice
   for (const [f, k] of [['emotion', 'emotion'], ['reference-emotion', 'referenceEmotion']]) if (opts[f] !== undefined) payload[k] = oneOf(opts[f], [...EMOTIONS], `--${f}`)
   if (opts.consistency !== undefined) payload.consistency = oneOf(opts.consistency, ['locked', 'adaptive'], '--consistency')
   if (opts.speed !== undefined) payload.speed = finiteNumber(opts.speed, '--speed', 0.25, 4.0)

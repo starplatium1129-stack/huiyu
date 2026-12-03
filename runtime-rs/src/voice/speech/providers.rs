@@ -4,13 +4,29 @@ use crate::voice::queue::Permit;
 use futures_util::StreamExt;
 
 impl Speech {
-    async fn activate(
+    pub(super) async fn execute_native(
         &self,
-        settings: &Settings,
         value: &Validated,
+        permit: &Permit,
         deadline: Deadline,
-    ) -> Result<()> {
+        synthesize: bool,
+    ) -> Result<Bytes> {
+        self.voxcpm.retire().await?;
+        let audio = self
+            .native
+            .execute(value, permit, deadline, synthesize)
+            .await?;
+        *self.active.lock().unwrap() = Active {
+            voice: value.voice.clone(),
+            ..Default::default()
+        };
+        Ok(audio)
+    }
+    async fn activate(&self, value: &Validated, permit: &Permit, deadline: Deadline) -> Result<()> {
+        let settings = &value.settings;
         if settings.engine == Engine::VoxCpm2 {
+            self.native.retire(permit.serial.clone()).await?;
+            self.voxcpm.ensure_running(settings, deadline).await?;
             let same = {
                 let active = self.active.lock().unwrap();
                 active.voice == value.voice && active.lora == value.profile.lora_weights_path
@@ -42,6 +58,11 @@ impl Speech {
                 };
             }
             return Ok(());
+        }
+        // HTTP GPT-SoVITS and VoxCPM2 use the same configured host.
+        if self.voxcpm.ready() {
+            self.voxcpm.retire().await?;
+            *self.active.lock().unwrap() = Active::default();
         }
         let (sovits, gpt) = {
             // Dropping a request future during a partial model switch skips
@@ -95,7 +116,7 @@ impl Speech {
         Ok(())
     }
     pub async fn prepare(&self, value: &Validated, deadline: Deadline) -> Result<()> {
-        let settings = self.current_settings();
+        let settings = &value.settings;
         match settings.engine {
             Engine::Off => return Err(ApiError::new(409, "VOICE_DISABLED", "当前已关闭语音朗读")),
             Engine::System => return Ok(()),
@@ -123,23 +144,20 @@ impl Speech {
                 )
                 .await?;
             if settings.engine == Engine::GptSoVitsNative {
-                self.native.execute(value, &permit, deadline, false).await?;
-                self.active.lock().unwrap().voice = value.voice.clone();
+                self.execute_native(value, &permit, deadline, false).await?;
                 return Ok(());
             }
-            if settings.engine == Engine::VoxCpm2 {
-                self.voxcpm.ensure_running(&settings, deadline).await?;
-                return self.activate(&settings, value, deadline).await;
-            }
             // A profile without weight paths still needs a real reachability check.
-            if self.status().await["online"] != true {
+            if settings.engine == Engine::GptSoVits
+                && self.status_for(settings, true).await["online"] != true
+            {
                 return Err(ApiError::new(
                     503,
                     "TTS_UNAVAILABLE",
                     "当前语音引擎尚未运行",
                 ));
             }
-            self.activate(&settings, value, deadline).await
+            self.activate(value, &permit, deadline).await
         };
         let result = tokio::time::timeout_at(deadline, work)
             .await
@@ -242,15 +260,12 @@ impl Speech {
     }
     pub(super) async fn upstream(
         &self,
-        settings: &Settings,
         value: &Validated,
         permit: Permit,
         deadline: Deadline,
     ) -> Result<(reqwest::Response, Permit, tokio::time::Instant)> {
-        if settings.engine == Engine::VoxCpm2 {
-            self.voxcpm.ensure_running(settings, deadline).await?;
-        }
-        let prepared = tokio::time::timeout_at(deadline, self.activate(settings, value, deadline))
+        let settings = &value.settings;
+        let prepared = tokio::time::timeout_at(deadline, self.activate(value, &permit, deadline))
             .await
             .map_err(|_| speech_timeout())?;
         remaining(deadline, Duration::MAX, speech_timeout)?;

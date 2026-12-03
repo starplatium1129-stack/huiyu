@@ -50,15 +50,14 @@ impl Speech {
         mut value: Validated,
         deadline: Deadline,
     ) -> Result<Response> {
-        let settings = self.current_settings();
-        if settings.engine != Engine::VoxCpm2 {
+        if value.settings.engine != Engine::VoxCpm2 {
             return Err(ApiError::new(
                 409,
                 "TTS_STREAM_UNAVAILABLE",
                 "当前语音引擎未提供 PCM 分片",
             ));
         }
-        let key = self.cache_key(&settings, &value);
+        let key = self.cache_key(&value);
         if let Some(response) = self.cached_response(&key, true) {
             return Ok(response);
         }
@@ -73,7 +72,6 @@ impl Speech {
         raw_pcm: bool,
         deadline: Deadline,
     ) -> Result<Response> {
-        let settings = self.current_settings();
         let permit = self
             .queue
             .enter(
@@ -95,7 +93,7 @@ impl Speech {
                 .insert("x-accel-buffering", HeaderValue::from_static("no"));
             return Ok(response);
         }
-        let (response, permit, deadline) = self.upstream(&settings, &value, permit, deadline).await?;
+        let (response, permit, deadline) = self.upstream(&value, permit, deadline).await?;
         let mime = response
             .headers()
             .get("content-type")

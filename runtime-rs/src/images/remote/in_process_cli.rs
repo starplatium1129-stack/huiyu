@@ -87,10 +87,15 @@ pub(crate) async fn invoke_tool(
             Err(error) => error.receipt(action, target()),
         })
     };
+    let timeout = if input["action"] == "voice_say" {
+        crate::voice::MUSE_TRANSPORT_TIMEOUT
+    } else {
+        Duration::from_secs(60)
+    };
     tokio::select! {
         biased;
         _ = app.shutdown.cancelled() => Err(ApiError::new(503, "DRAWING_CLI_UNAVAILABLE", "绘图服务正在关闭")),
-        result = tokio::time::timeout(Duration::from_secs(60), work) => result.unwrap_or_else(|_| Ok(json!({
+        result = tokio::time::timeout(timeout, work) => result.unwrap_or_else(|_| Ok(json!({
             "ok":false, "code":"DRAWING_CLI_TIMEOUT", "command":input["action"].as_str().unwrap_or("invoke"),
             "requestKey":input["batchKey"], "message":"等待绘图工具超时，请用原编号查回执后再决定是否重试。"
         }))),

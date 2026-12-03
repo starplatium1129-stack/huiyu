@@ -50,7 +50,7 @@ export const publicGuide = {
     webSearch: 'POST search 传原 requestKey + query（主动检索传新 UUID + conversationId + query），返回 title/url/snippet。',
   },
   voice: { status: VOICE_STATUS, synthesize: VOICE_SYNTHESIZE, language: 'ja',
-    usage: 'GET status 确认所选声线可用，再 POST synthesize 提交 requestKey 和 1–500 字的日语台词 text。按 mimeType 保存并核对 bytes 与 sha256。' },
+    usage: 'GET status 查看默认引擎与 engines 中各引擎的声线。POST synthesize 提交 requestKey 和 1–500 字日语 text，可传 engine（voxcpm2 或 gpt-sovits-native）和 voice。按 mimeType 保存并核对 bytes 与 sha256。' },
   interrogate: { status: INTERROGATE_STATUS, run: INTERROGATE_RUN, maxJsonImageBytes: 8 * 1024 * 1024,
     usage: 'POST /api/muse/interrogate 传 JSON {requestKey,imageBase64,mimeType?,mode?,threshold?,assist?,subjectMode?,layout?,noCache?}（原图 ≤8 MiB，HTTP 超时 ≥110s；默认按图片 SHA-256 与参数启用服务端持久化结果缓存，仅缓存成功结果）。' },
   upscale: { path: UPSCALE_PATH, maxJsonImageBytes: 8 * 1024 * 1024,

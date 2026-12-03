@@ -1,4 +1,8 @@
-use super::{config::Engine, payload, queue};
+use super::{
+    config::{Engine, Settings},
+    payload, queue,
+    speech::Speech,
+};
 use crate::{
     AppState,
     error::{ApiError, Result},
@@ -16,7 +20,7 @@ use base64::{Engine as _, engine::general_purpose::STANDARD};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{io::ErrorKind, process::Stdio, time::Duration};
+use std::{io::ErrorKind, process::Stdio};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     process::Command,
@@ -26,6 +30,7 @@ use tokio::{
 
 // Leaves room in both 2 MiB relay envelopes for Base64 and JSON metadata.
 const MAX_AUDIO: usize = 1_400_000;
+const LOCAL_ENGINES: [Engine; 2] = [Engine::GptSoVitsNative, Engine::VoxCpm2];
 static SLOTS: Semaphore = Semaphore::const_new(2);
 
 pub(crate) fn router() -> Router<AppState> {
@@ -35,26 +40,48 @@ pub(crate) fn router() -> Router<AppState> {
         .layer(DefaultBodyLimit::max(64 * 1024))
 }
 
+fn inactive_status(engine: Engine) -> Value {
+    json!({"engineId":engine.id(), "engine":engine.label(), "online":false,
+        "available":false, "voices":{"nene":false,"natsume":false}})
+}
+
+async fn engine_status(speech: &Speech, settings: &Settings) -> Value {
+    if matches!(settings.engine, Engine::Off | Engine::System) {
+        return inactive_status(settings.engine);
+    }
+    let observed = speech.status_for(settings, false).await;
+    let voices = &observed["voices"];
+    // A configured local model can serve its first request from cold.
+    let reachable = observed["online"] == true || observed["available"] == true;
+    let has_voice = voices
+        .as_object()
+        .is_some_and(|voices| voices.values().any(|v| v.as_bool() == Some(true)));
+    json!({"engineId":settings.engine.id(), "engine":settings.engine.label(), "voices":voices,
+        "online":reachable, "available":reachable && has_voice})
+}
+
 async fn status(State(state): State<AppState>) -> Result<Json<Value>> {
     state.host.check_running()?;
-    let mut result = json!({"ok":true, "online":false, "available":false, "engineId":"off",
-        "engine":Engine::Off.label(), "voices":{"nene":false,"natsume":false}, "formats":["mp3","wav"]});
+    let mut result = inactive_status(Engine::Off);
+    let mut engines = serde_json::Map::new();
     if let Some(service) = &state.voice {
         service.running(&state)?;
-        let observed = service.speech.status_observed(false).await;
-        let id = &observed["engineId"];
-        result["engineId"] = id.clone();
-        result["engine"] = observed["engine"].clone();
-        if !matches!(id.as_str(), Some("off" | "system")) {
-            let voices = &observed["voices"];
-            // A configured native/VoxCPM2 model can serve its first request from cold.
-            let reachable = observed["online"] == true || observed["available"] == true;
-            result["online"] = json!(reachable);
-            result["available"] =
-                json!(reachable && (voices["nene"] == true || voices["natsume"] == true));
-            result["voices"] = voices.clone();
+        let settings = service.speech.current_settings();
+        result = engine_status(&service.speech, &settings).await;
+        if settings.engine != Engine::Off {
+            for engine in LOCAL_ENGINES {
+                let entry = if engine == settings.engine {
+                    result.clone()
+                } else {
+                    engine_status(&service.speech, &settings.for_engine(engine)).await
+                };
+                engines.insert(engine.id().into(), entry);
+            }
         }
     }
+    result["ok"] = true.into();
+    result["formats"] = json!(["mp3", "wav"]);
+    result["engines"] = engines.into();
     Ok(Json(result))
 }
 
@@ -63,6 +90,7 @@ async fn status(State(state): State<AppState>) -> Result<Json<Value>> {
 struct Input {
     request_key: String,
     text: String,
+    engine: Option<String>,
     voice: Option<String>,
     language: Option<String>,
     emotion: Option<String>,
@@ -114,8 +142,23 @@ async fn synthesize(State(state): State<AppState>, Json(input): Json<Input>) -> 
             .into_response());
     };
     let started = Instant::now();
-    let deadline = started + Duration::from_secs(80);
-    let settings = service.speech.current_settings();
+    let mut settings = service.speech.current_settings();
+    if let Some(id) = input.engine.as_deref() {
+        let engine = LOCAL_ENGINES
+            .into_iter()
+            .find(|engine| engine.id() == id)
+            .ok_or_else(|| {
+                ApiError::new(
+                    400,
+                    "VOICE_INVALID",
+                    "engine 须为 voxcpm2 或 gpt-sovits-native",
+                )
+            })?;
+        if settings.engine != Engine::Off {
+            settings = settings.for_engine(engine);
+        }
+    }
+    let deadline = started + service.speech.timeout_for(settings.engine, 80);
     let value = payload::validate(
         &json!({"text":input.text, "voice":voice, "language":"ja",
         "emotion":emotion, "referenceEmotion":reference, "consistency":consistency, "speed":input.speed}),

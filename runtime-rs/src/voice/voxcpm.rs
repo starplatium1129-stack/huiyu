@@ -131,17 +131,32 @@ impl VoxCpm {
         self.ready.load(Ordering::Acquire)
     }
 
-    pub async fn is_online(&self, host: &str, fresh: bool) -> bool {
-        self.probes
-            .read(host, "/health", Duration::from_millis(1500), 64 * 1024, fresh)
+    pub async fn endpoint_ready(&self, host: &str, fresh: bool) -> Result<bool> {
+        let Some(probe) = self
+            .probes
+            .read(
+                host,
+                "/health",
+                Duration::from_millis(1500),
+                1024 * 1024,
+                fresh,
+            )
             .await
-            .is_some_and(|probe| {
-                (200..300).contains(&probe.status)
-                    && probe
-                        .json
-                        .as_ref()
-                        .is_some_and(|v| v["online"] == true && v["engine"] == "VoxCPM2")
-            })
+        else {
+            return Ok(false);
+        };
+        let health = probe
+            .json
+            .as_ref()
+            .filter(|v| v["engine"] == "VoxCPM2")
+            .ok_or_else(|| {
+                ApiError::new(
+                    409,
+                    "VOICE_PORT_IN_USE",
+                    "语音端口正由其他服务使用，请先释放端口或更改语音服务地址",
+                )
+            })?;
+        Ok((200..300).contains(&probe.status) && health["online"] == true)
     }
 
     fn arm_idle(self: &Arc<Self>, worker: &mut ManagedWorker) {
@@ -183,7 +198,7 @@ impl VoxCpm {
         if self.cancel.is_cancelled() {
             return Err(cancelled());
         }
-        if self.is_online(&settings.tts_host, true).await {
+        if self.endpoint_ready(&settings.tts_host, true).await? {
             self.touch_idle().await;
             return Ok(());
         }
@@ -211,7 +226,7 @@ impl VoxCpm {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        if self.is_online(&settings.tts_host, true).await {
+        if self.endpoint_ready(&settings.tts_host, true).await? {
             if let Some(worker) = slot.as_mut() {
                 self.arm_idle(worker);
             }
@@ -233,10 +248,11 @@ impl VoxCpm {
         }
 
         let control = self.control.read().unwrap().upgrade();
-        if let Some(control) = control {
-            // Coordinate GPU handoff with native drawing / ComfyUI before loading VoxCPM2.
-            let _handoff = control.native_voice_handoff().await?;
-        }
+        // Keep the GPU handoff through startup, including when another engine is the desktop default.
+        let _handoff = match control {
+            Some(control) => Some(control.native_voice_handoff().await?),
+            None => None,
+        };
 
         let (listen_host, port) = parse_bind(&settings.tts_host)?;
         let process = self.spawn(&paths, &listen_host, port)?;
@@ -255,7 +271,7 @@ impl VoxCpm {
                 let _ = worker.process.stop().await;
                 return Err(speech_timeout());
             }
-            if self.is_online(&settings.tts_host, true).await {
+            if self.endpoint_ready(&settings.tts_host, true).await? {
                 worker.ready.store(true, Ordering::Release);
                 self.arm_idle(&mut worker);
                 *slot = Some(worker);

@@ -136,6 +136,7 @@ fn parse_openai_tts(value: &Value) -> OpenAiTtsConfig {
     }
 }
 
+#[derive(Clone)]
 pub(super) struct Settings {
     pub engine: Engine,
     pub tts_host: String,
@@ -163,6 +164,16 @@ pub(super) struct Settings {
     pub voxcpm_stderr_log: PathBuf,
 }
 impl Settings {
+    pub fn for_engine(self: &Arc<Self>, engine: Engine) -> Arc<Self> {
+        if engine == self.engine {
+            return Arc::clone(self);
+        }
+        Arc::new(Self {
+            engine,
+            ..(**self).clone()
+        })
+    }
+
     pub fn needs_translation(&self) -> bool {
         matches!(
             self.engine,

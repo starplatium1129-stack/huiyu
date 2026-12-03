@@ -7,7 +7,7 @@ description: 为 Muse 和其他智能体操作同一台绘遇桌面主机。支�
 
 Windows 安装包的入口是安装目录下的 `gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe`。将该目录加入当前终端的 PATH 后，可以直接使用下列命令。源码入口是 `node tools/cli-anything-huiyu/cli.mjs`，需要从任意目录调用时也可以在仓库根目录运行 `npm install --global ./tools/cli-anything-huiyu`。
 
-在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.0.0.tgz`。运行 `cli-anything-huiyu --json help` 可查看实际加载的 CLI 版本、可用命令和本说明文件的位置。Windows 启动器的 `--version` 显示启动器内置的版本号。
+在另一台助手主机上，将命令行包复制过去，用 Node.js 22.18 或以上版本运行 `npm install --global ./cli-anything-huiyu-1.1.0.tgz`。运行 `cli-anything-huiyu --json help` 可查看实际加载的 CLI 版本、可用命令和本说明文件的位置。Windows 启动器的 `--version` 显示启动器内置的版本号。
 
 ## 本机首次安装与环境向导（`setup`，仅限 `127.0.0.1`）
 
@@ -163,9 +163,13 @@ cli-anything-huiyu --json video cancel <id或requestKey> [--batch]
 ```powershell
 cli-anything-huiyu --json voice status
 cli-anything-huiyu --json voice say "おかえりなさい、今日も頑張ったね。" --voice nene --emotion gentle --format mp3 --out .\nene.mp3
+cli-anything-huiyu --json voice say "おかえりなさい。" --engine voxcpm2 --voice nene --out .\nene-vox.mp3
+cli-anything-huiyu --json voice say "おかえりなさい。" --engine gpt-sovits-native --voice nene --out .\nene-gpt.mp3
 ```
 
-- 支持 `--voice nene|natsume`、`--emotion` / `--reference-emotion`（`neutral|gentle|happy|shy|serious|sad`）、`--consistency locked|adaptive`、`--speed`（0.25–4.0）、`--format mp3|wav`、`--key`、`--out`。自动校验 `bytes` 与 `sha256` 后解码保存。
+- `voice status` 的 `engineId` 是桌面默认引擎。支持按次选引擎的主机会返回 `engines`，其中 `available` 表示可以合成，`voices` 中值为 `true` 的声线 ID 可传给 `--voice`。旧版主机可省略 `--engine` 使用默认引擎。桌面关闭语音时，请先在控制室启用语音。
+- `--engine` 只对这一次合成生效，省略时使用桌面默认引擎。回执的 `engineId` 显示实际使用的引擎。MCP 的 `huiyu_media` 可传 `{"action":"voice_say","engine":"voxcpm2","voice":"nene","text":"おかえりなさい。"}`。首次加载 VoxCPM2 可能需要几分钟。
+- 还支持 `--emotion` / `--reference-emotion`（`neutral|gentle|happy|shy|serious|sad`）、`--consistency locked|adaptive`、`--speed`（0.25–4.0）、`--format mp3|wav`、`--key`、`--out`。自动校验 `bytes` 与 `sha256` 后解码保存。
 
 ## 桌面聊天与 QQ 通道（`desktop` / `qq`）
 

@@ -254,7 +254,7 @@ export function rpcTimeout(barePath, defaultTimeout, { mediaPart, interrogate, s
   if (mediaPart) timeout = 45000
   if (barePath === '/api/muse/batches') timeout = 50000
   if (interrogate) timeout = 170000
-  if (synthesize) timeout = 95000
+  if (synthesize) timeout = 410000 // Includes a cold VoxCPM2 start on the host.
   return timeout
 }
 

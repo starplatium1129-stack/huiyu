@@ -23,6 +23,10 @@ use std::{sync::Arc, time::Duration};
 use tokio::time::Instant as Deadline;
 use tokio_util::sync::CancellationToken;
 
+const VOXCPM_COLD_TIMEOUT: Duration = Duration::from_secs(390);
+pub(crate) const MUSE_TRANSPORT_TIMEOUT: Duration =
+    Duration::from_secs(VOXCPM_COLD_TIMEOUT.as_secs() + 10);
+
 pub struct VoiceService {
     speech: Arc<speech::Speech>,
     translation: Arc<translation::Translation>,
@@ -175,6 +179,7 @@ impl VoiceService {
         if settings.openai.response_format.is_empty() {
             settings.openai.response_format = "mp3".into();
         }
+        let settings = Arc::new(settings);
         let validated = payload::validate(
             &json!({"voice":"nene","language":"zh","text":text}),
             &settings,
@@ -230,7 +235,7 @@ impl VoiceService {
             })?;
         let value = payload::validate(&json!({"voice":voice,"text":"準備"}), &settings)?;
         self.speech
-            .prepare(&value, Deadline::now() + Duration::from_secs(390))
+            .prepare(&value, Deadline::now() + VOXCPM_COLD_TIMEOUT)
             .await
     }
     pub(crate) async fn start_native(&self) -> Result<()> {

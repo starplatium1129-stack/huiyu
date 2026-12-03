@@ -169,8 +169,8 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
 
 | 操作 | 路径与方法 | 说明 |
 | --- | --- | --- |
-| 查询语音状态 | `GET /api/muse/voice/status` | 返回引擎、声线（`nene`/`natsume`）与支持格式 |
-| 合成日语语音 | `POST /api/muse/voice/synthesize` | 传 `requestKey`、日语 `text`（1–500 字）及可选 `voice`/`emotion`/`referenceEmotion`/`consistency`/`speed`/`format`（`mp3`/`wav`），返回 Base64 `data` + `bytes` + `sha256` |
+| 查询语音状态 | `GET /api/muse/voice/status` | 顶层 `engineId`、`voices` 描述桌面默认引擎。`engines` 按本机引擎 ID 给出 `available` 及各声线的可用状态 |
+| 合成日语语音 | `POST /api/muse/voice/synthesize` | 传 `requestKey`、日语 `text`（1–500 字）。可用 `engine` 为这一次请求选择 `voxcpm2` 或 `gpt-sovits-native`，省略时跟随桌面设置。可选 `voice`/`emotion`/`referenceEmotion`/`consistency`/`speed`/`format`（`mp3`/`wav`）。回执含实际 `engineId`、Base64 `data`、`bytes` 和 `sha256` |
 
 ### 只读健康检查与桌面作品册（`/api/muse/health`、`/api/muse/gallery*`）
 
