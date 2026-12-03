@@ -306,15 +306,25 @@ pub(super) fn capture(value: &Value) -> Value {
             let dwd = value["h3Decoder"] == "dwd" && value["h3Sampler"] == "pi-flow-v2"
                 && value["h3Steps"] == 2 && value["h3VideoShift"] == 12 && value["h3AudioShift"] == 3
                 && value["h3DwdDecodeMs"].as_f64().is_some_and(|n| n.is_finite() && n >= 0.);
-            if id == "minimax-h3" && value["nativeModelFormat"] == "h3-comfy-packed-v1"
-                && (dwd || matches!(value["turboSteps"].as_u64(), Some(4 | 8))) {
+            let turbo = matches!(value["turboSteps"].as_u64(), Some(4 | 8));
+            let reference = id == "minimax-h3-ref2va" && value["nativeModelFormat"] == "h3-ref2va-comfy-packed-v1"
+                && value["h3VideoShift"] == 12 && value["h3AudioShift"] == 3
+                && (value["h3Steps"] == 20 || turbo && value["h3Steps"] == value["turboSteps"])
+                && value["h3ReferenceImages"].as_u64().is_some_and(|n| (1..=9).contains(&n));
+            if reference || id == "minimax-h3" && value["nativeModelFormat"] == "h3-comfy-packed-v1" && (dwd || turbo) {
                 result["nativeModelFormat"] = value["nativeModelFormat"].clone();
+                if reference {
+                    result["h3Steps"] = value["h3Steps"].clone();
+                    result["h3ReferenceImages"] = value["h3ReferenceImages"].clone();
+                }
                 if dwd {
                     for key in ["h3Decoder", "h3Sampler", "h3Steps", "h3DwdDecodeMs"] {
                         result[key] = value[key].clone();
                     }
                 } else {
-                    result["turboSteps"] = value["turboSteps"].clone();
+                    if turbo {
+                        result["turboSteps"] = value["turboSteps"].clone();
+                    }
                     if matches!(value["h3Decoder"].as_str(), Some("original" | "lightvae-lite-fp16")) {
                         result["h3Decoder"] = value["h3Decoder"].clone();
                     }
@@ -326,6 +336,7 @@ pub(super) fn capture(value: &Value) -> Value {
                 if let Some(counts) = value.get("h3Conditioning") {
                     let mut captured = json!({});
                     for key in ["textHits", "textMisses", "visionHits", "visionMisses", "keyframeHits", "keyframeMisses",
+                                "referenceHits", "referenceMisses",
                                 "nvfp4FusedMatrices", "nvfp4EagerMatrices",
                                 "textProjectionHits", "textProjectionMisses", "tokenRefinerHits", "tokenRefinerMisses",
                                 "qkvLoraGroupedMatrices"] {

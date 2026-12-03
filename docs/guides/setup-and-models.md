@@ -123,7 +123,7 @@ npm run wf -- models:prepare-pixai --target-dir 'D:\HuiyuAI\PixAI'
   - `text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors`
   - `vae/wan2.2_vae.safetensors`
 - **MiniMax H3 联合音视频**：六文件全套约 43.99 GB，可通过 `npm run wf -- models:download-h3 --models-root "D:\HuiyuAI\ComfyUI\models"` 校验下载。
-- **MiniMax H3 参考图生视频**：在同一命令末尾加 `--ref2va`，下载独立的 Ref2VA 权重并复用已有的 H3 编码器和 VAE。启动带 MiniMax H3 T8 节点的 ComfyUI 后，在「故事短片 → 参考图生视频」添加图片。
+- **MiniMax H3 参考图生视频**：在控制室启用原生视频引擎并准备 **MiniMax H3 · 参考图**。如果 ComfyUI 模型目录已有对应权重，准备流程会校验并导入原生模型目录。在「AI 视频创作 → 参考图生视频」选择该模型，添加参考图并生成。导入 Ref2VA 的 4 步 Turbo 权重后，自动采样会使用 4 步，高级设置仍可手动选择 20 步。使用 ComfyUI 引擎时，可在同一下载命令末尾加 `--ref2va`，并启用 MiniMax H3 T8 节点。
 
 已导入原生 H3 INT8 ConvRot 主干的桌面端，可加装 **pi-H3 DWD 两步加速**。在源码根目录运行以下命令，将示例路径换成控制室显示的 AI 工作区。已有官方适配器时，第二条命令的 `--accelerators` 可直接指向文件所在目录。
 

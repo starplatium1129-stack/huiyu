@@ -1,4 +1,4 @@
-"""Register the local FL2VA quantized release for native Diffusers inference."""
+"""Register the local FL2VA or Ref2VA quantized release for native inference."""
 import hashlib
 import json
 import math
@@ -79,8 +79,8 @@ def _ordinary(path, *, directory=False):
     return info
 
 
-def _accelerator_receipt(kind, rows):
-    return dict(schemaVersion=1, modelId="minimax-h3", accelerator=kind, files=rows)
+def _accelerator_receipt(model_id, kind, rows):
+    return dict(schemaVersion=1, modelId=model_id, accelerator=kind, files=rows)
 
 
 def _read_receipt(path):
@@ -89,19 +89,19 @@ def _read_receipt(path):
     return json.loads(path.read_bytes())
 
 
-def prepared_accelerators(root):
+def prepared_accelerators(root, model_id="minimax-h3"):
     """Recognize individually published, pinned optional assets under the model's identity lease."""
     root = Path(root)
     prepared = {}
     try:
         _ordinary(root / "accelerators", directory=True)
-        specs = read_catalog("adapter-models.json")["models"]["minimax-h3"]["localPack"]["accelerators"]
+        specs = read_catalog("adapter-models.json")["models"][model_id]["localPack"]["accelerators"]
     except (OSError, KeyError, ValueError):
         return prepared
     for kind, rows in specs.items():
         marker = root / "accelerators" / (kind + ".receipt")
         try:
-            if _read_receipt(marker) != _accelerator_receipt(kind, rows):
+            if _read_receipt(marker) != _accelerator_receipt(model_id, kind, rows):
                 continue
             stamp = marker.stat().st_mtime_ns
             for row in rows:
@@ -120,14 +120,14 @@ def _verify(path, row):
         raise ValueError(f"Accelerator differs from the pinned release: {path.name}")
 
 
-def _publish_accelerator(root, directory, kind, rows):
+def _publish_accelerator(root, directory, model_id, kind, rows):
     import shutil
     import tempfile
     folder = root / "accelerators"
     folder.mkdir(exist_ok=True)
     _ordinary(folder, directory=True)
     marker = folder / (kind + ".receipt")
-    receipt = _accelerator_receipt(kind, rows)
+    receipt = _accelerator_receipt(model_id, kind, rows)
     if os.path.lexists(marker) and _read_receipt(marker) != receipt:
         raise FileExistsError(f"Unrecognized accelerator receipt: {marker}")
     with tempfile.TemporaryDirectory(prefix=".h3-accelerator-", dir=root.parent) as temp:
@@ -167,15 +167,19 @@ def _publish_accelerator(root, directory, kind, rows):
         temporary_marker.replace(marker)
 
 
-def register_accelerators(source, models_root, apply):
-    root = models_root / "minimax-h3"
-    pack = read_catalog("adapter-models.json")["models"]["minimax-h3"]["localPack"]
+def register_accelerators(source, models_root, apply, *, model_id="minimax-h3"):
+    root = models_root / model_id
+    spec = read_catalog("adapter-models.json")["models"][model_id]
+    pack = spec["localPack"]
     base = _read_receipt(root / "huiyu-model.json")
-    if (base.get("modelId") != "minimax-h3" or base.get("representation") != pack["format"]
-            or base.get("sourceRevision") != pack["revision"] or base.get("scope") != "converted-local-weights-sha256"):
-        raise ValueError("These accelerators require the locally prepared H3 FL2VA Turbo model")
+    local = (base.get("scope") == "converted-local-weights-sha256" and base.get("representation") == pack["format"]
+             and base.get("sourceRevision") == pack["revision"])
+    managed = model_id == "minimax-h3-ref2va" and base.get("scope") == "downloaded-files-sha256"
+    if (base.get("schemaVersion") != 1 or base.get("modelId") != model_id
+            or base.get("revision") != spec["revision"] or not (local or managed)):
+        raise ValueError(f"Prepare the native packed {model_id} model before installing accelerators")
     specs = pack["accelerators"]
-    installed = prepared_accelerators(root)
+    installed = prepared_accelerators(root, model_id)
     found = [kind for kind, rows in specs.items()
              if kind in installed or (source / Path(rows[0]["path"]).name).is_file()]
     if not found:
@@ -184,15 +188,14 @@ def register_accelerators(source, models_root, apply):
         for kind in found:
             if kind not in installed:
                 print(f"Preparing H3 {kind}", file=sys.stderr, flush=True)
-                _publish_accelerator(root, source, kind, specs[kind])
-        installed = prepared_accelerators(root)
+                _publish_accelerator(root, source, model_id, kind, specs[kind])
+        installed = prepared_accelerators(root, model_id)
         if any(kind not in installed for kind in found):
             raise OSError("H3 accelerator publication could not be verified")
-    return dict(ok=True, preparedModel="minimax-h3", modelDir=str(root), available=found, installed=list(installed))
+    return dict(ok=True, preparedModel=model_id, modelDir=str(root), available=found, installed=list(installed))
 
 
-def register(source_root, models_root, apply, *, discover_dwd=False):
-    model_id = "minimax-h3"
+def register(source_root, models_root, apply, *, model_id="minimax-h3", discover_dwd=False):
     pack = read_catalog("adapter-models.json")["models"][model_id]["localPack"]
     bundle = next(row for row in read_catalog("managed-adapter-models.json")["models"] if row["id"] == model_id)
     inputs = []
@@ -257,17 +260,17 @@ def register(source_root, models_root, apply, *, discover_dwd=False):
                        scope="converted-local-weights-sha256", representation=pack["format"],
                        sourceRevision=pack["revision"], sources=sources, files=files)
         (stage / "huiyu-model.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
-        if discover_dwd:
-            rows = pack["accelerators"]["dwd"]
+        discover = ("turbo-4", "turbo-8", "lightvae") if model_id == "minimax-h3-ref2va" else ("dwd",) if discover_dwd else ()
+        for kind in discover:
+            rows = pack["accelerators"][kind]
             folder = source_root / "loras"
             if (folder / Path(rows[0]["path"]).name).is_file():
                 try:
-                    _publish_accelerator(stage, folder, "dwd", rows)
-                    result["h3Dwd"] = True
+                    _publish_accelerator(stage, folder, model_id, kind, rows)
+                    if kind == "dwd":
+                        result["h3Dwd"] = True
                 except (ValueError, OSError) as exc:
-                    # Optional discovery during a base import must not strand a usable Turbo pack.
-                    # The explicit --accelerators import surfaces verification errors to the caller.
-                    print(f"Skipping optional pi-H3 DWD: {exc}", file=sys.stderr, flush=True)
+                    print(f"Skipping optional H3 {kind}: {exc}", file=sys.stderr, flush=True)
         stage.rename(destination)
     return dict(result, ok=True)
 
@@ -279,14 +282,16 @@ if __name__ == "__main__":
     source.add_argument("--comfy-models", type=Path)
     source.add_argument("--accelerators", type=Path, help="Directory with optional author-released H3 checkpoints")
     parser.add_argument("--models-root", type=Path, required=True)
+    parser.add_argument("--model-id", choices=("minimax-h3", "minimax-h3-ref2va"), default="minimax-h3")
     parser.add_argument("--discover-dwd", action="store_true", help="Also import a verified pi-H3 DWD adapter from ComfyUI/models/loras on initial setup")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
         if args.accelerators:
-            result = register_accelerators(args.accelerators.resolve(), args.models_root.resolve(), args.apply)
+            result = register_accelerators(args.accelerators.resolve(), args.models_root.resolve(), args.apply, model_id=args.model_id)
         else:
-            result = register(args.comfy_models.resolve(), args.models_root.resolve(), args.apply, discover_dwd=args.discover_dwd)
+            result = register(args.comfy_models.resolve(), args.models_root.resolve(), args.apply,
+                              model_id=args.model_id, discover_dwd=args.discover_dwd)
         print(json.dumps(result))
     except (OSError, ValueError, KeyError, FloatingPointError) as exc:
         parser.exit(1, f"{exc}\n")

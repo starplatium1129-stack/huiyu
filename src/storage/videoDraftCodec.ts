@@ -128,7 +128,7 @@ export const videoDraftCodec = {
       wanResolution: choice(v.wanResolution, [480, 720] as const, 480),
       prompt: text(v.prompt), negative: text(v.negative), modelId: text(v.modelId),
       ...(v.promptRecipes === undefined ? {} : { promptRecipes: promptRecipes(v.promptRecipes) }),
-      nativeH3Steps: choice(v.nativeH3Steps, ['auto', 2, 4, 8] as const, 'auto'),
+      nativeH3Steps: choice(v.nativeH3Steps, ['auto', 2, 4, 8, 20] as const, 'auto'),
       videoAttention: choice(v.videoAttention, ['auto', 'sdpa', 'sage', 'flash2', 'h3-sol', 'h3-sla', 'h3-fused'] as const, 'auto'),
       h3LightVae: v.h3LightVae !== false,
       ...(driver ? { driver } : {}),

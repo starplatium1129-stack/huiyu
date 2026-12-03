@@ -170,7 +170,7 @@ class Residency(mapped.Residency):
     def __init__(self, components, data):
         self.codecs = {}
         self.loaded_codec = None
-        self.h3_blocks = set(components["transformer"].transformer_blocks) if data.get("_h3TurboSteps") else set()
+        self.h3_blocks = set(components["transformer"].transformer_blocks) if data.get("_h3Packed") else set()
         self.held_blocks = {}
         self.h3_stats = {}
         self.can_retain = False
@@ -184,7 +184,8 @@ class Residency(mapped.Residency):
         self.report["strategy"] = "h3-file-backed-blocks-v2" if self.h3_blocks else "video-file-backed-offload-v1"
 
     def sampling_pixels(self, data):
-        return data["width"] * data["height"] * (1 + (data["frames"] - 1) // self.temporal_stride)
+        return (data["width"] * data["height"] * (1 + (data["frames"] - 1) // self.temporal_stride)
+                + data.get("_h3ReferencePixels", 0))
 
     def refresh_budget(self):
         budget = super().refresh_budget()
@@ -429,7 +430,7 @@ class Residency(mapped.Residency):
             # and the partially uploaded current group remain intact.
             super().load_record(record)
 
-    def to_cuda(self, source, retain):
+    def to_cuda(self, source, retain, *, mapped_pages=False):
         if self.h3_blocks:
             # Stream immutable packed INT8/NVFP4 views through bounded pinned
             # buffers, including groups which are sent again on every step.
@@ -437,7 +438,7 @@ class Residency(mapped.Residency):
             if self.h3_stats and self.active == "transformer":
                 self.h3_stats["uploadedTransformerBytes"] += source.numel() * source.element_size()
             return result
-        return super().to_cuda(source, retain)
+        return super().to_cuda(source, retain, mapped_pages=mapped_pages)
 
     def observation(self):
         report = super().observation()

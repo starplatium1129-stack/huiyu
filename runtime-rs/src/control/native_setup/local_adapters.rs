@@ -28,7 +28,7 @@ pub(super) enum LocalSource<'a> {
 }
 impl VideoImport {
     pub(super) fn download_bytes(&self, model: &ModelBundle) -> u64 {
-        if model.id != "minimax-h3" {
+        if self.script != "import_h3.py" {
             return 0;
         }
         // The H3 importer fetches each unique config once and links duplicates.
@@ -65,8 +65,8 @@ fn video(id: &str) -> Option<&'static VideoImport> {
             required_bytes: 25_000_000_000,
         }
     });
-    static H3: LazyLock<VideoImport> = LazyLock::new(|| {
-        let pack = &crate::generation::native::adapters::model("minimax-h3").unwrap()["localPack"];
+    fn h3(id: &str) -> VideoImport {
+        let pack = &crate::generation::native::adapters::model(id).unwrap()["localPack"];
         VideoImport {
             script: "import_h3.py",
             weights: Vec::deserialize(&pack["files"]).expect("bundled H3 checkpoints"),
@@ -74,10 +74,13 @@ fn video(id: &str) -> Option<&'static VideoImport> {
             // Both paths are under the same ordinary workspace directory.
             required_bytes: 128 * 1024 * 1024,
         }
-    });
+    }
+    static H3: LazyLock<VideoImport> = LazyLock::new(|| h3("minimax-h3"));
+    static REF2VA: LazyLock<VideoImport> = LazyLock::new(|| h3("minimax-h3-ref2va"));
     match id {
         "wan2.2-ti2v-5b" => Some(&WAN),
         "minimax-h3" => Some(&H3),
+        "minimax-h3-ref2va" => Some(&REF2VA),
         _ => None,
     }
 }
@@ -263,7 +266,8 @@ impl ControlService {
             .join(match source { LocalSource::Video(import) => import.script, LocalSource::Krea(_) => "import_krea_int8.py" });
         let mut command = crate::native_python::command(&settings.python, &script);
         match source {
-            LocalSource::Video(_) => {
+            LocalSource::Video(import) => {
+                if import.script == "import_h3.py" { command.arg("--model-id").arg(&model.id); }
                 if model.id == "minimax-h3" { command.arg("--discover-dwd"); }
                 command.arg("--comfy-models").arg(workspace.join("ComfyUI/models"));
             }

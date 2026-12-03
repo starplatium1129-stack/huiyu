@@ -164,7 +164,7 @@ pub(super) fn adapter_request(
         input[key] = plan.input[key].clone();
     }
     if plan.input["mediaKind"] == "video" {
-        if plan.input["modelId"] == "minimax-h3" {
+        if matches!(plan.input["modelId"].as_str(), Some("minimax-h3" | "minimax-h3-ref2va")) {
             input["nativeModelFormat"] = json!(plan.input["nativeModelFormat"].as_str().unwrap_or("diffusers"));
             if let Some(decoder) = plan.input.get("h3Decoder") {
                 input["h3Decoder"] = decoder.clone();
@@ -249,6 +249,7 @@ pub(super) fn stage_text(event: &Value) -> Result<String> {
         Some("text_encoder_2") => " · 第二文本编码器",
         Some("text_conditioner") => " · 文本条件模型",
         Some("transformer") => " · 扩散模型",
+        Some("transformer_ref") => " · 参考图扩散模型",
         Some("vae") => " · VAE",
         Some("dwd") => " · DWD 像素头",
         Some("audio_vae") => " · 音频 VAE",

@@ -77,8 +77,8 @@ fn sd_cpp(model: &Value) -> bool {
     matches!(model["runner"].as_str(), Some("sd-cpp" | "wan-a14b-sd"))
 }
 
-pub(crate) fn h3_packed_steps(root: &Path) -> Option<Vec<u64>> {
-    let spec = model("minimax-h3")?;
+pub(crate) fn h3_packed_steps(root: &Path, id: &str) -> Option<Vec<u64>> {
+    let spec = model(id)?;
     let pack = &spec["localPack"];
     let marker = resources::file(root, "huiyu-model.json", true)?;
     let meta = marker.metadata().ok()?;
@@ -87,23 +87,23 @@ pub(crate) fn h3_packed_steps(root: &Path) -> Option<Vec<u64>> {
     }
     let prepared_at = meta.modified().ok()?;
     let receipt: Value = serde_json::from_slice(&std::fs::read(marker).ok()?).ok()?;
-    if receipt["schemaVersion"] != 1 || receipt["modelId"] != "minimax-h3"
-        || receipt["scope"] != "converted-local-weights-sha256"
-        || receipt["revision"] != spec["revision"] || receipt["representation"] != pack["format"]
-        || receipt["sourceRevision"] != pack["revision"] {
+    let converted = receipt["scope"] == "converted-local-weights-sha256"
+        && receipt["representation"] == pack["format"] && receipt["sourceRevision"] == pack["revision"];
+    let managed = spec["workflow"] == "ref2va" && receipt["scope"] == "downloaded-files-sha256";
+    if receipt["schemaVersion"] != 1 || receipt["modelId"] != id
+        || receipt["revision"] != spec["revision"] || !(converted || managed) {
         return None;
     }
-    let files = receipt["files"].as_array()?;
-    let mut steps = vec![4];
+    let files = receipt["files"].as_array();
+    let mut steps = vec![pack["standardSteps"].as_u64().unwrap_or(4)];
     for asset in pack["files"].as_array()? {
         let name = asset["path"].as_str()?;
-        let file = files.iter().find(|row| row["path"] == name);
+        let file = files.and_then(|rows| rows.iter().find(|row| row["path"] == name));
         if asset["optional"] == true && file.is_none() && !root.join(name).exists() {
             continue;
         }
-        let file = file?;
         let meta = resources::file(root, name, true)?.metadata().ok()?;
-        if file["sha256"] != asset["sha256"] || file["bytes"] != asset["bytes"]
+        if converted && file.is_none_or(|file| file["sha256"] != asset["sha256"] || file["bytes"] != asset["bytes"])
             || meta.len() != asset["bytes"].as_u64()? || meta.modified().ok()? > prepared_at {
             return None;
         }
@@ -114,15 +114,15 @@ pub(crate) fn h3_packed_steps(root: &Path) -> Option<Vec<u64>> {
     Some(steps)
 }
 
-pub(crate) fn h3_accelerator(root: &Path, name: &str) -> bool {
+pub(crate) fn h3_accelerator(root: &Path, id: &str, name: &str) -> bool {
     let verify = || -> Option<bool> {
-        let files = model("minimax-h3")?["localPack"]["accelerators"][name].as_array()?;
+        let files = model(id)?["localPack"]["accelerators"][name].as_array()?;
         let marker = resources::file(root, &format!("accelerators/{name}.receipt"), true)?;
         let meta = marker.metadata().ok()?;
         if meta.len() > 16 * 1024 { return None; }
         let stamp = meta.modified().ok()?;
         let receipt: Value = serde_json::from_slice(&std::fs::read(marker).ok()?).ok()?;
-        if receipt["schemaVersion"] != 1 || receipt["modelId"] != "minimax-h3" || receipt["accelerator"] != name
+        if receipt["schemaVersion"] != 1 || receipt["modelId"] != id || receipt["accelerator"] != name
             || receipt["files"].as_array()? != files { return None; }
         for row in files {
             let meta = resources::file(root, row["path"].as_str()?, true)?.metadata().ok()?;
@@ -164,8 +164,8 @@ pub(crate) fn model_issue(root: &Path, id: &str) -> Option<String> {
             if model["packedManga"] == true {
                 super::model_layout::inspect_managed_bundle(root, id, true)?;
             }
-            if id == "minimax-h3" && root.join("transformer/comfy.safetensors").is_file()
-                && h3_packed_steps(root).is_none() {
+            if (model["workflow"] == "ref2va" || id == "minimax-h3" && root.join("transformer/comfy.safetensors").is_file())
+                && h3_packed_steps(root, id).is_none() {
                 return Err("H3 本地权重与导入凭据不匹配，请在控制室重新准备。".into());
             }
             if model["family"] == "moss-image" {

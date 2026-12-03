@@ -59,7 +59,7 @@ export const ARTIST_CATEGORIES: ReadonlyArray<{ id: 'all' | ArtistCategory; labe
 ] as const
 
 const ARTIST_STYLE_IDS = new Set(
-  'kantoku shirabi bunbun morikura_en anmi rella mika_pikazo nardack fuzichoco hxxg swav so-bin muririn kobuichi yoneyama_mai hiten_(hitenkei) lam_(ramdayo) tiv lack ask_(askzy) azuuru paryi hisasi suimya mignon tsunako atdan jazz_jack rucarachi misaka_12003-gou kousaki_rui xinzoruo nekotomi_chao momoco_haru ponkan8 shirotaka abe_tsukasa fujiwara_cocoa kazutake_hazano fujimoto_tatsuki takeuchi_takashi gweda eufoniuz solar_(happymonk) alllisso mesilmen xiayehongming huanxiang_heitu liduke alchemaniac namie-kun ryuuzaki_ichi sho_(sho_lwlw) banban_(vvvviiiiiia) norizc yuji_(fantasia) lm7_(op-center) cenm0 chuzenji skade wenquangua infukun m9nokuro starshadowmagician five-fall asano_kyoji isayama_hajime yokoyari_mengo wei_at_w hidulume yabuki_kentarou betanonbeet blue_archive_style oouso okkimon uof dairi ebifurya hammer_(sunset_beach) haruyama_kazunori ruu_(tksymkw) itomugi-kun yaegashi_nan mizuki_hitoshi kouji_(campus_life) kanon_(kurogane_knights)'.split(' '),
+  'kantoku shirabi bunbun morikura_en anmi rella mika_pikazo nardack fuzichoco hxxg swav so-bin muririn kobuichi yoneyama_mai hiten_(hitenkei) lam_(ramdayo) tiv lack ask_(askzy) azuuru paryi hisasi suimya mignon tsunako atdan jazz_jack rucarachi misaka_12003-gou maccha_(mochancc) kousaki_rui xinzoruo nekotomi_chao momoco_haru ponkan8 shirotaka abe_tsukasa fujiwara_cocoa kazutake_hazano fujimoto_tatsuki takeuchi_takashi gweda eufoniuz solar_(happymonk) alllisso mesilmen xiayehongming huanxiang_heitu liduke alchemaniac namie-kun ryuuzaki_ichi sho_(sho_lwlw) banban_(vvvviiiiiia) norizc yuji_(fantasia) lm7_(op-center) cenm0 chuzenji skade wenquangua infukun m9nokuro starshadowmagician five-fall asano_kyoji isayama_hajime yokoyari_mengo wei_at_w hidulume yabuki_kentarou betanonbeet blue_archive_style oouso okkimon uof dairi ebifurya hammer_(sunset_beach) haruyama_kazunori ruu_(tksymkw) itomugi-kun yaegashi_nan mizuki_hitoshi kouji_(campus_life) kanon_(kurogane_knights)'.split(' '),
 )
 
 /** Lightweight sampling candidates derived from the same whitelist as normalization. */
@@ -144,6 +144,17 @@ const ARTIST_STYLE_ALIASES: Record<string, string> = {
   'misaka_12003': 'misaka_12003-gou',
   '御坂12003': 'misaka_12003-gou',
   '御坂12003号': 'misaka_12003-gou',
+  // 抹茶 / maccha (mochancc)
+  maccha: 'maccha_(mochancc)',
+  mochancc: 'maccha_(mochancc)',
+  matchach: 'maccha_(mochancc)',
+  'maccha (mochancc)': 'maccha_(mochancc)',
+  'maccha \\(mochancc\\)': 'maccha_(mochancc)',
+  '@maccha (mochancc)': 'maccha_(mochancc)',
+  '@maccha \\(mochancc\\)': 'maccha_(mochancc)',
+  '抹茶': 'maccha_(mochancc)',
+  '抹茶專門店AM': 'maccha_(mochancc)',
+  '抹茶专门店AM': 'maccha_(mochancc)',
 }
 
 function artistDisplayName(id: string): string {
@@ -287,6 +298,7 @@ const KREA_ARTIST_PROSE: Record<string, string> = {
   wei_at_w: 'sleek futuristic anime concept illustration with sharp architectural linework, cool cyan-and-steel atmospheric lighting, crisp tactical fabric textures, and cinematic depth',
   yabuki_kentarou: 'exquisite luminous Japanese anime illustration with ultra-smooth translucent skin shading, glistening expressive eyes, delicate fine linework, and warm airy clarity',
   'misaka_12003-gou': 'high-craft polished anime character illustration with luminous translucent skin rendering, crisp specular water-and-silk highlights, expressive jewel-like eyes, refined fabric and stocking sheen, and radiant clear lighting',
+  'maccha_(mochancc)': 'textured painterly anime illustration with soft watercolor-and-chalk brush grain, luminous warm facial highlights contrasted with cool hue-shifted shadows, richly layered flowing hair with colorful specular reflections, glossy expressive eyes, and dreamy cozy atmospheric depth',
 }
 
 export function artistStyleProse(ids: readonly string[], engine: ArtistStyleEngine = 'sd'): string {

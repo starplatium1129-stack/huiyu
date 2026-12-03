@@ -19,10 +19,14 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
   onDeactivated(leave)
   onScopeDispose(leave)
 
-  async function add(event: Event) {
+  function choose(event: Event) {
     const input = event.target as HTMLInputElement
     const files = Array.from(input.files ?? [])
     input.value = ''
+    return add(files)
+  }
+
+  async function add(files: File[]) {
     if (!files.length || busy.value || !active || !sameTempResultOwner(owner)) return
     error.value = ''
     if (images.value.length + files.length > MAX_VIDEO_REFERENCES) {
@@ -60,6 +64,17 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
     error.value = ''
   }
 
+  function move(index: number, by: -1 | 1) {
+    const target = index + by
+    if (busy.value || !images.value[index] || !images.value[target]) return false
+    const next = [...images.value]
+    const [image] = next.splice(index, 1)
+    if (!image) return false
+    next.splice(target, 0, image)
+    images.value = next
+    return true
+  }
+
   async function resolve(signal: AbortSignal) {
     const sources = images.value, repository = artworkRepository, session = imageMediaSession()
     const check = () => {
@@ -81,5 +96,5 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
     return { references }
   }
 
-  return { busy, error, add, remove, resolve }
+  return { busy, error, add, choose, move, remove, resolve }
 }

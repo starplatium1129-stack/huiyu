@@ -340,4 +340,16 @@ export const CURATED_STYLE_OPTIONS: readonly ArtistStyleOption[] = Object.freeze
     verification: 'curated',
     keywords: ['御坂12003', '御坂12003号', 'misaka12003', 'misaka 12003-gou', 'msk', '原神', '崩铁', '星穹铁道', '绝区零', '碧蓝航线', '水润', '通透', '丝袜', '高光', '肤质'],
   },
+  {
+    id: 'maccha_(mochancc)',
+    name: 'Maccha',
+    cnName: '抹茶',
+    waiTag: 'maccha_(mochancc)',
+    animaTag: '@maccha \\(mochancc\\)',
+    description: '肌理笔触半厚涂、冷暖色相偏移光影与丰盈层次感发丝',
+    masterpiece: '《碧蓝航线》《原神》《鸣潮》及初音未来高人气精美同人与个人插画',
+    category: 'pure',
+    verification: 'curated',
+    keywords: ['maccha', 'mochancc', 'matchach', 'maccha (mochancc)', '@maccha \\(mochancc\\)', '抹茶', '抹茶專門店AM', '抹茶专门店AM', '肌理', '半厚涂', '水彩', '通透', '发丝', '碧蓝航线', '原神', '鸣潮', '初音'],
+  },
 ])

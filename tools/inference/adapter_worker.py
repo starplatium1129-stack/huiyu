@@ -115,7 +115,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
         emit(control.stream, job["id"], "result", outputPath=job["outputPath"], nativeRuntime=observation)
         return
     root = contract.layout(job["modelDir"], spec)
-    local_steps = contract.local_h3(root, spec)
+    local_steps = contract.local_h3(root, spec, data["modelId"])
     actual_format = spec["localPack"]["format"] if local_steps is not None else "diffusers"
     if data.get("nativeModelFormat", actual_format) != actual_format:
         raise Error("MODEL_CHANGED", "视频模型已更换，请使用当前模型重新提交任务。")
@@ -153,8 +153,13 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
     cache = sibling("resident_adapters").PipelineCache() if owned else resident
     pipeline = None
     images = []
+    references = None
     success = False
     try:
+        if spec.get("workflow") == "ref2va":
+            control.stage("preparing_image")
+            references = video.h3_references(job["referenceImagePaths"], data, control, media, Error)
+
         def load_pipeline(model_identity, protection):
             return _loading.load_adapter_pipeline(root, spec, data, policy, control, is_video=is_video,
                 video_device=video_device, device_backend=device_backend, memory_pixels=memory_pixels,
@@ -193,24 +198,28 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
                         images.append(frame.convert("RGB"))
             report = dict(device=device_backend, requested=data["videoAttention"], selected=selected,
                           calls=dict(sdpa=0, slicedSdpa=0, flash2=0, sage=0))
+            transformer = video.denoiser(pipeline)
             if local_steps is not None:
                 observation["nativeModelFormat"] = actual_format
+                if references is not None:
+                    observation.update(h3Steps=data["steps"], h3ReferenceImages=len(references))
                 if data.get("h3Decoder") != "dwd":
-                    observation["turboSteps"] = data["steps"]
+                    if data.get("_h3TurboSteps"):
+                        observation["turboSteps"] = data["steps"]
                     observation["h3Decoder"] = getattr(pipeline.vae, "_huiyu_video_decoder", "original")
                 observation["h3VideoShift"] = data["h3VideoShift"]
                 observation["h3AudioShift"] = 3
                 observation["h3Conditioning"] = getattr(pipeline, "_huiyu_h3_conditioning", {})
-                observation["h3Modulation"] = sibling("h3_modulation").begin(pipeline.transformer)
+                observation["h3Modulation"] = sibling("h3_modulation").begin(transformer)
             observation["videoAcceleration"] = report
-            rotary = sibling("h3_rotary").rotary(pipeline.transformer) if local_steps is not None else contextlib.nullcontext()
-            with torch.inference_mode(), acceleration.attention(pipeline, control, report,
+            rotary = sibling("h3_rotary").rotary(transformer) if local_steps is not None else contextlib.nullcontext()
+            with torch.inference_mode(), acceleration.attention(transformer, control, report,
                     dwd=data.get("h3Decoder") == "dwd"), rotary as rotary_stats:
                 if rotary_stats is not None:
                     observation["h3Rotary"] = rotary_stats
                 frames, soundtrack, sample_rate = video.generate(pipeline, spec, data, control, device=video_device,
                     image=images[0] if images else None, last_frame=images[1] if len(images) == 2 else None,
-                    driving_video=job.get("drivingVideoPath"))
+                    driving_video=job.get("drivingVideoPath"), references=references)
             if data.get("h3Decoder") == "dwd":
                 observation.update(pipeline._huiyu_dwd_observation)
             control.stage("saving")
@@ -322,6 +331,8 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
     finally:
         for image in images:
             image.close()
+        for reference in references or ():
+            reference.image.close()
         # Retire the task-local shell/solver before acknowledging cleanup. Manga
         # calls without a cache still release Qwen before CPU line extraction.
         pipeline = None

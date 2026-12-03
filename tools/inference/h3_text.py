@@ -144,13 +144,20 @@ class ConditionStep:
         return self.call(self.block, components, state)
 
 
+def reference_images(references):
+    if any(ref.kind != "image" or ref.has_audio for ref in references):
+        return None
+    return [ref.image for ref in references]
+
+
 class Conditioning:
     def __init__(self, entries, control):
         self.entries, self.control = entries, control
         self.images = {}
         self.vision_frames = ()
         self.report = dict(textHits=0, textMisses=0, visionHits=0, visionMisses=0,
-                           keyframeHits=0, keyframeMisses=0, nvfp4FusedMatrices=0, nvfp4EagerMatrices=0)
+                           keyframeHits=0, keyframeMisses=0, referenceHits=0, referenceMisses=0,
+                           nvfp4FusedMatrices=0, nvfp4EagerMatrices=0)
 
     def frame_key(self, image):
         identity = id(image)
@@ -184,8 +191,9 @@ class Conditioning:
 
     def text(self, block, components, state):
         args = block.get_block_state(state)
-        images = getattr(args, "keyframes", None) or ()
-        if not isinstance(args.prompt, str) or any(getattr(image, "mode", None) != "RGB" for image in images):
+        references = getattr(args, "normalized_references", None)
+        images = (getattr(args, "keyframes", None) or ()) if references is None else reference_images(references)
+        if images is None or not isinstance(args.prompt, str) or any(getattr(image, "mode", None) != "RGB" for image in images):
             return block(components, state)
         frames = tuple(self.frame_key(image) for image in images)
         device = components._execution_device
@@ -210,24 +218,33 @@ class Conditioning:
 
     def keyframes(self, block, components, state):
         args = block.get_block_state(state)
-        if any(getattr(image, "mode", None) != "RGB" for image in args.keyframes):
+        references = getattr(args, "normalized_references", None)
+        if references is None:
+            input_name, kind = "keyframes", "keyframe"
+            sources = images = args.keyframes
+        else:
+            input_name, kind = "normalized_references", "reference"
+            sources, images = references, reference_images(references)
+        if images is None or any(getattr(image, "mode", None) != "RGB" for image in images):
             return block(components, state)
         recipe = (components._execution_device, components.vae.dtype, components.keyframe_encode_seed,
                   tuple(components.pixel_mean), tuple(components.pixel_std))
         args.condition_latents = []
-        for image in args.keyframes:
+        for source, image in zip(sources, images):
             key = (self.frame_key(image), recipe)
 
             def encode():
                 # Upstream already runs the VAE once per image, using a fresh,
                 # fixed-seed posterior generator each time. Preserve that in a
                 # private state. Later anchor noise still uses the job generator.
-                single = type(state)(values={"keyframes": [image]})
+                single = type(state)(values={input_name: [source]})
                 _, single = block(components, single)
                 return (single.get("condition_latents")[0],)
 
-            latent, = self.cached("keyframe", key, encode)
+            latent, = self.cached(kind, key, encode)
             args.condition_latents.append(latent)
+        if references is not None:
+            args.audio_condition_latents = []
         block.set_block_state(state, args)
         return components, state
 
@@ -235,15 +252,16 @@ class Conditioning:
 def bind_conditioning(pipeline, entries, control):
     from diffusers.modular_pipelines.minimax_h3.encoders import (
         MiniMaxH3FL2VATextEncoderStep, MiniMaxH3KeyframeVaeEncoderStep, MiniMaxH3TextEncoderStep,
+        MiniMaxH3Ref2VAReferenceEncoderStep, MiniMaxH3Ref2VATextEncoderStep,
     )
     task = Conditioning(entries, control)
     # ModularPipeline.blocks returns a deepcopy. __call__ invokes _blocks,
     # the flattened per-task workflow selected by the pipeline constructor.
     leaves = pipeline._blocks.sub_blocks
     for name, block in leaves.items():
-        if isinstance(block, (MiniMaxH3TextEncoderStep, MiniMaxH3FL2VATextEncoderStep)):
+        if isinstance(block, (MiniMaxH3TextEncoderStep, MiniMaxH3FL2VATextEncoderStep, MiniMaxH3Ref2VATextEncoderStep)):
             leaves[name] = ConditionStep(block, task.text)
-        elif isinstance(block, MiniMaxH3KeyframeVaeEncoderStep):
+        elif isinstance(block, (MiniMaxH3KeyframeVaeEncoderStep, MiniMaxH3Ref2VAReferenceEncoderStep)):
             leaves[name] = ConditionStep(block, task.keyframes)
     pipeline._huiyu_h3_conditioning = task.report
 

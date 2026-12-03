@@ -206,6 +206,15 @@ async fn attempt(
                         if plan.input["h3Decoder"] == "dwd" && runtime_observation["h3Decoder"] != "dwd" {
                             return Err(ApiError::new(502, "H3_DWD_UNVERIFIED", "工作进程没有返回两步 DWD 采样及像素解码记录"));
                         }
+                        if plan.input["modelId"] == "minimax-h3-ref2va" {
+                            let decoder = if plan.input["h3Decoder"] == "lightvae" { "lightvae-lite-fp16" } else { "original" };
+                            if runtime_observation["nativeModelFormat"] != plan.input["nativeModelFormat"]
+                                || runtime_observation["h3Decoder"] != decoder
+                                || runtime_observation["h3Steps"] != plan.input["steps"]
+                                || runtime_observation["h3ReferenceImages"] != json!(plan.input["references"].as_array().map_or(0, Vec::len)) {
+                                return Err(ApiError::new(502, "H3_REF2VA_UNVERIFIED", "工作进程没有返回匹配的原生参考图采样与解码记录"));
+                            }
+                        }
                         // Single-shot CLI adapters report no resident context. Accept an
                         // affirmative runtime observation before advertising retained weights.
                         worker.model_loaded = event["modelReused"].is_boolean()

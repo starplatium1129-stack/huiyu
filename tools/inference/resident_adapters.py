@@ -71,7 +71,7 @@ class PipelineCache:
     def weight_scope(root, data, policy, styles):
         return (str(root), data["modelId"], policy, data.get("mossTextPrecision", "bf16"), data.get("mossWeightPrecision", "auto"),
                 tuple(str(path) for path, _ in styles) if styles else None, data.get("_h3TurboSteps"),
-                data.get("h3Decoder", "original"), data.get("_h3AccelerationPath"), data.get("_h3DwdPath"),
+                data.get("h3Decoder", "original"), data.get("_h3AccelerationPath"), data.get("_h3DwdPath"), data.get("_h3TurboPath"),
                 bool(data.get("_h3DwdPath") and data.get("_videoImage")))
 
     def styles_valid(self, *, require_protection):

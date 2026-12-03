@@ -1,48 +1,11 @@
 <template>
   <article class="video-studio page">
     <header class="video-header" data-route-arrive>
-      <div class="video-header-lead">
-        <h1 class="page-title" data-screentone-furniture>故事短片</h1>
-        <div class="video-project-entry">
-          <RouterLink to="/studio-projects?tool=video" class="btn btn-primary btn-sm">
-            <ArchiveIcon name="clap" />进入分镜首尾帧
-          </RouterLink>
-        </div>
-      </div>
-      <div class="video-header-actions">
-        <RouterLink class="btn btn-ghost btn-sm" to="/studio-projects"><ArchiveIcon name="folder" />关键帧工坊</RouterLink>
-        <span class="video-connection" :data-state="archiveState" role="status">{{ archiveStatus }}</span>
-        <button
-          class="btn btn-ghost btn-sm video-env-trigger"
-          type="button"
-          :aria-expanded="envDrawerOpen"
-          aria-controls="video-environment"
-          @click="envDrawerOpen = !envDrawerOpen"
-        >
-          <ArchiveIcon name="model" />
-          <span>{{ activeModel?.label || '视频模型' }}</span>
-          <span class="video-status-pill" :data-state="environmentState">{{ environmentLabel }}</span>
-        </button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="statusLoading" @click="loadStatus">
-          <ArchiveIcon name="refresh" />
-          {{ statusLoading ? '检测中' : '重新检测' }}
-        </button>
-      </div>
+      <h1 class="page-title" data-screentone-furniture>AI 视频创作</h1>
+      <RouterLink to="/studio-projects?tool=video" class="btn btn-ghost">
+        <ArchiveIcon name="clap" />分镜项目 · 首尾帧
+      </RouterLink>
     </header>
-
-    <VideoEnvironmentDrawer
-      ref="environmentPanel"
-      v-model:open="envDrawerOpen"
-      :status="status"
-      :active-model="activeModel"
-      :selected-model-id="selectedModelId"
-      :selected-mode="selectedMode"
-      :native-video="nativeVideo"
-      :environment-state="environmentState"
-      :environment-label="environmentLabel"
-      :status-error="statusError"
-      @choose-model="chooseModel"
-    />
 
     <VideoDraftNotice />
 
@@ -54,41 +17,47 @@
         type="button"
         :class="{ active: selectedMode === mode.id }"
         :aria-pressed="selectedMode === mode.id"
-        :aria-describedby="selectedMode === mode.id ? 'video-mode-description' : undefined"
         :disabled="submitting"
-        @click="selectedMode = mode.id"
+        @click="changeMode(mode.id)"
       >
         <span class="video-mode-icon studio-control-icon"><ArchiveIcon :name="mode.icon" /></span>
         <strong class="studio-control-label">{{ mode.label }}</strong>
       </button>
     </section>
-    <div class="video-mode-context">
-      <p id="video-mode-description"><strong>{{ modeBadge }}</strong></p>
-      <nav v-if="selectedMode !== 'shots'" class="video-jump-nav tw:p-s-1 tw:rounded-md" aria-label="视频工作区导航">
-        <RouterLink v-if="selectedMode !== 'text'" :to="{ query: $route.query, hash: '#video-frames' }">准备画面</RouterLink>
-        <RouterLink :to="{ query: $route.query, hash: '#video-workbench' }">提示词工作台</RouterLink>
-        <RouterLink :to="{ query: $route.query, hash: '#video-brief' }">镜头描述</RouterLink>
-        <RouterLink :to="{ query: $route.query, hash: '#video-settings' }">画幅与时长</RouterLink>
-        <RouterLink :to="{ query: $route.query, hash: '#video-queue' }">查看成片</RouterLink>
-      </nav>
+    <div class="video-model-toolbar video-panel">
+      <div v-if="selectedMode !== 'shots'" class="field video-model-field">
+        <label for="video-active-model" class="field-label">视频模型</label>
+        <StudioSelect id="video-active-model" :model-value="selectedModelId" :options="modelOptions" label="视频模型"
+          placeholder="等待检测" :disabled="submitting || !modelOptions.length" @update:model-value="chooseModel(String($event))" />
+      </div>
+      <div v-else class="video-model-field">
+        <span class="field-label">分镜模型</span>
+        <strong>{{ displayedModel?.label || 'MiniMax H3' }}</strong>
+      </div>
+      <div class="video-engine-state" role="status">
+        <span>{{ status ? (nativeVideo ? '本机原生' : 'ComfyUI') : '引擎待检测' }}</span>
+        <span class="video-status-pill" :data-state="environmentState">{{ environmentLabel }}</span>
+      </div>
+      <div class="video-environment-actions">
+        <button ref="environmentTrigger" class="btn btn-ghost" type="button" :aria-expanded="envDrawerOpen"
+          :aria-controls="envDrawerOpen ? 'video-environment' : undefined" @click="envDrawerOpen ? closeEnvironment() : showEnvironment($event)">
+          <ArchiveIcon name="model" />环境诊断
+        </button>
+        <button ref="detectButton" class="btn btn-ghost" type="button" :aria-disabled="statusLoading" @click="!statusLoading && loadStatus()">
+          <ArchiveIcon name="refresh" />重新检测
+        </button>
+      </div>
+      <p v-if="selectedMode === 'shots' && displayedModel && environmentState === 'missing'" class="video-toolbar-notice">
+        {{ displayedModel.reason || '原生分镜批量需要已导入的 MiniMax H3 量化权重。' }}
+      </p>
+      <p class="video-toolbar-notice" role="status">{{ modelNotice }}</p>
     </div>
-    <VideoGenerationBar v-if="selectedMode !== 'shots'" id="video-settings"
-      v-model:aspect-ratio="aspectRatio" v-model:duration="duration" v-model:quality="quality"
-      :aspect-options="aspectSelectOptions"
-      :duration-options="durationSelectOptions"
-      :quality-options="qualitySelectOptions"
-      :can-generate="canGenerate" :submitting="submitting" :submit-title="submitTitle" :submit-description="submitDescription"
-      @generate="submitVideo">
-      <template v-if="wan" #resolution>
-        <label class="video-generation-field"><span>分辨率</span>
-          <StudioSelect v-model="wanResolution" :options="wanResolutions" label="选择视频分辨率" :disabled="submitting" />
-        </label>
-      </template>
-      <template #recovery>
-        <button v-if="status && !statusLoading && (unsupportedMode || !status.online || activeModel && !activeModel.available)"
-          class="btn btn-quiet btn-sm" type="button" @click="showEnvironment">查看视频环境</button>
-      </template>
-    </VideoGenerationBar>
+    <VideoEnvironmentDrawer
+      ref="environmentPanel"
+      :open="envDrawerOpen" :status="status" :active-model="displayedModel"
+      :selected-model-id="displayedModel?.id ?? selectedModelId" :selected-mode="selectedMode"
+      :native-video="nativeVideo" :status-error="statusError" @close="closeEnvironment"
+    />
     <div class="video-workspace" data-route-arrive :class="{ 'video-workspace--shots': selectedMode === 'shots' }" v-content-motion:up="selectedMode">
       <div class="video-creation-column">
         <KeepAlive><AsyncPanel v-if="selectedMode === 'shots'" :loader="loadShotListEditor" label="分镜工作台" v-slot="{ component }"><component :is="component" :status="status" /></AsyncPanel></KeepAlive>
@@ -121,7 +90,7 @@
           <div v-if="driverKind" class="field">
             <label for="video-driving-file" class="field-label">{{ driverKind === 'audio' ? '角色配音' : '动作参考视频' }}</label>
             <small id="video-driving-hint" class="field-hint">{{ driverKind === 'audio' ? '选择 PCM WAV 配音（20 MiB 以内）。' : '选择 H.264 MP4 视频（20 MiB 以内），时长需覆盖所选镜头。' }}</small>
-            <input id="video-driving-file" type="file" class="input" :accept="driverKind === 'audio' ? '.wav,audio/wav' : '.mp4,video/mp4'"
+            <input id="video-driving-file" ref="driverInput" type="file" class="input" :accept="driverKind === 'audio' ? '.wav,audio/wav' : '.mp4,video/mp4'"
               aria-describedby="video-driving-hint" :disabled="driverBusy || submitting" @change="chooseDriver" />
             <span v-if="driverBusy || driver" role="status">{{ driverBusy ? '正在上传…' : driver?.label }}</span>
             <button v-if="driver" type="button" class="btn btn-quiet btn-sm" :disabled="driverBusy || submitting" @click="clearDriver">移除素材</button>
@@ -133,23 +102,40 @@
             <h2 id="video-references-title">参考图</h2>
             <span class="video-count">{{ referenceImages.length }} / {{ MAX_VIDEO_REFERENCES }}</span>
           </div>
-          <p class="field-hint">在镜头描述里用 <code>&lt;Picture 1&gt;</code> 指定图 1 中要保留的人物、服装或场景。模型会重新构图。</p>
           <ol v-if="referenceImages.length" class="video-reference-list" role="list">
             <li v-for="(reference, index) in referenceImages" :key="reference.imageId">
-              <VideoReferencePreview :image-id="reference.imageId" />
-              <span class="video-reference-name" :title="reference.name">图 {{ index + 1 }} · {{ reference.name }}</span>
-              <button type="button" class="btn btn-quiet btn-sm" :aria-label="`移除图 ${index + 1}`"
-                :disabled="submitting || referenceBusy" @click="removeReference(reference.imageId)">移除</button>
+              <div class="video-reference-thumb">
+                <VideoReferencePreview :image-id="reference.imageId" />
+                <span class="video-reference-index">图 {{ index + 1 }}</span>
+              </div>
+              <span class="video-reference-name">{{ reference.name }}</span>
+              <div class="video-reference-actions">
+                <button type="button" class="btn btn-ghost btn-sm" :aria-label="`前移图 ${index + 1}`"
+                  :aria-disabled="submitting || referenceBusy || index === 0" @click="moveReference($event, index, -1)">
+                  <ArchiveIcon name="chevron-down" class="video-reference-up" />
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" :aria-label="`后移图 ${index + 1}`"
+                  :aria-disabled="submitting || referenceBusy || index === referenceImages.length - 1" @click="moveReference($event, index, 1)">
+                  <ArchiveIcon name="chevron-down" />
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" :aria-label="`移除图 ${index + 1}`"
+                  :disabled="submitting || referenceBusy" @click="removeReference(reference.imageId, index)">
+                  <ArchiveIcon name="trash" />
+                </button>
+              </div>
             </li>
           </ol>
           <div class="field">
-            <label for="video-reference-files" class="field-label">添加参考图</label>
-            <small id="video-reference-hint" class="field-hint">PNG、JPEG 或 WebP，每张不超过 20 MiB。</small>
-            <input id="video-reference-files" ref="referenceInput" type="file" class="input" multiple
-              accept="image/png,image/jpeg,image/webp" :aria-describedby="referenceError ? 'video-reference-hint video-reference-error' : 'video-reference-hint'"
-              :aria-invalid="referenceError ? true : undefined" :disabled="submitting || referenceBusy || referenceImages.length >= MAX_VIDEO_REFERENCES"
-              @change="references.add" />
-            <span v-if="referenceBusy" role="status">正在保存参考图…</span>
+            <label ref="referenceDropZone" class="video-upload-drop video-reference-drop" tabindex="-1" :data-dragover="referenceDragging || undefined"
+              :data-disabled="referenceInputDisabled || undefined" @dragover="overReferences" @dragleave="leaveReferences" @drop="dropReferences">
+              <input ref="referenceInput" type="file" multiple accept="image/png,image/jpeg,image/webp"
+                :aria-describedby="referenceError ? 'video-reference-hint video-reference-error' : 'video-reference-hint'"
+                :aria-invalid="referenceError ? true : undefined" :disabled="referenceInputDisabled" @change="references.choose" />
+              <ArchiveIcon name="image" />
+              <strong>{{ referenceBusy ? '正在保存参考图…' : referenceImages.length >= MAX_VIDEO_REFERENCES ? '已添加 9 张参考图' : '拖入图片或点击添加参考图' }}</strong>
+            </label>
+            <small id="video-reference-hint" class="field-hint">可多选 PNG、JPEG 或 WebP，每张至多 20 MiB。</small>
+            <span class="tw:sr-only" role="status">{{ referenceOrderNotice }}</span>
             <span v-if="referenceError" id="video-reference-error" class="video-inline-message error" role="alert">{{ referenceError }}</span>
           </div>
         </section>
@@ -171,16 +157,24 @@
             <p v-if="driverKind" id="video-description-hint" class="field-hint">
               {{ videoPromptGuidance[promptMode] }}
             </p>
-            <textarea id="video-shot-description" v-model="prompt" name="prompt" class="textarea video-prompt"
+            <div v-if="selectedMode === 'reference' && referenceImages.length" class="video-picture-chips" role="group" aria-label="插入参考图引用">
+              <span class="field-hint">插入引用</span>
+              <button v-for="(reference, index) in referenceImages" :key="reference.imageId" class="btn btn-ghost btn-sm" type="button"
+                :aria-label="`插入图 ${index + 1} 的引用 <Picture ${index + 1}>`" :disabled="submitting" @click="insertReference(index)">
+                <code>{{ `<Picture ${index + 1}>` }}</code>
+              </button>
+            </div>
+            <textarea id="video-shot-description" ref="descriptionInput" v-model="prompt" name="prompt" class="textarea video-prompt"
               maxlength="4000" rows="4" :aria-describedby="driverKind ? 'video-description-hint' : undefined"
-              :placeholder="driverKind ? undefined : videoPromptGuidance[promptMode]"
+              :placeholder="selectedMode === 'reference' ? '描述镜头动作，并用上方引用指定人物或场景。' : driverKind ? undefined : videoPromptGuidance[promptMode]"
               spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+            <small v-if="referenceInsertError && selectedMode === 'reference'" class="video-inline-message error" role="alert">{{ referenceInsertError }}</small>
           </div>
 
           <VideoPromptPreview :request="promptPreviewRequest" :model-label="activeModel?.label ?? ''" />
 
-          <details class="video-advanced">
-            <StudioDisclosureSummary class="video-disclosure-heading">
+          <details ref="advancedSettings" class="video-advanced">
+            <StudioDisclosureSummary id="video-advanced-summary" class="video-disclosure-heading">
               <span>高级设置</span>
               <span class="video-disclosure-meta">{{ advancedSummary }}</span>
             </StudioDisclosureSummary>
@@ -201,17 +195,17 @@
                   <small>关闭用 8 步</small>
                 </span>
               </ToggleSwitch>
-              <NativeH3RecipeFields v-if="nativeVideo && activeModel?.id === 'minimax-h3' && (activeModel.h3Dwd || activeModel.turboSteps?.length || nativeH3Steps === 2)"
+              <NativeH3RecipeFields v-if="nativeVideo && activeModel?.family === 'minimax-h3' && activeModel.turboSteps"
                 :model="activeModel" :default-steps="h3DefaultSteps" :issue="h3Issue" :disabled="submitting" v-model:choice="nativeH3Steps" v-model:light-vae="h3LightVae" />
               <div v-if="nativeVideo" class="field" :class="{ 'field--wide': attentionOptions.length <= 4 }">
                 <label :for="attentionOptions.length > 4 ? 'video-attention' : undefined" class="field-label">{{ activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速' }}</label>
                 <small id="video-attention-hint" class="field-hint">{{ videoAttention === 'h3-fused' ? '内置 Mystic 动作风格' : videoAttention === 'h3-sla' ? '四步权重 · 保留音轨与首尾帧' : '需兼容显卡与本地内核' }}</small>
                 <div v-if="attentionOptions.length <= 4" class="video-attention-segments studio-segments studio-segments--compact" role="group" :aria-label="activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速'" aria-describedby="video-attention-hint">
                   <AnimatedSelection />
-                  <button v-for="opt in attentionOptions" :key="opt.value" type="button" :aria-pressed="videoAttention === opt.value" :disabled="opt.disabled" @click="videoAttention = opt.value">{{ opt.label }}</button>
+                  <button v-for="opt in attentionOptions" :key="opt.value" type="button" :aria-pressed="videoAttention === opt.value" :disabled="submitting" @click="chooseAttention(opt.value)">{{ opt.label }}</button>
                 </div>
-                <StudioSelect v-else id="video-attention" v-model="videoAttention" :label="activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速'"
-                  aria-describedby="video-attention-hint" :options="attentionOptions" />
+                <StudioSelect v-else id="video-attention" :model-value="videoAttention" :label="activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速'"
+                  aria-describedby="video-attention-hint" :options="attentionOptions" :disabled="submitting" @update:model-value="selectAttention" />
               </div>
               <label v-if="supportsNegative" class="field">
                 <span class="field-label">负向描述</span>
@@ -228,7 +222,7 @@
               </label>
               <label class="field">
                 <span class="field-label">固定 Seed</span>
-                <input v-model="seedText" class="input input-mono" inputmode="numeric" placeholder="留空则随机" spellcheck="false" autocorrect="off" />
+                <input ref="seedInput" v-model="seedText" class="input input-mono" inputmode="numeric" placeholder="留空则随机" spellcheck="false" autocorrect="off" />
               </label>
             </div>
           </details>
@@ -238,10 +232,26 @@
       </div>
 
       <aside class="video-side-column">
-        <section id="video-queue" ref="queuePanel" class="video-panel video-queue-panel video-monitor-stage" aria-live="polite" aria-labelledby="video-queue-title" tabindex="-1">
+        <VideoGenerationBar v-if="selectedMode !== 'shots'" id="video-settings"
+          v-model:aspect-ratio="aspectRatio" v-model:duration="duration" v-model:quality="quality"
+          :aspect-options="aspectSelectOptions"
+          :duration-options="durationSelectOptions"
+          :quality-options="qualitySelectOptions"
+          :can-generate="canGenerate" :submitting="submitting" :submit-title="submitTitle" :submit-description="submitDescription"
+          :notice="[settingNotice, h3Notice].filter(Boolean).join(' ')" :error="statusError"
+          @generate="submitVideo">
+          <template v-if="wan" #resolution>
+            <label class="video-generation-field"><span>分辨率</span>
+              <StudioSelect v-model="wanResolution" :options="wanResolutions" label="选择视频分辨率" :disabled="submitting" />
+            </label>
+          </template>
+          <template #recovery>
+            <button v-if="recoveryLabel" class="btn btn-ghost btn-sm" type="button" @click="recoverBlocker">{{ recoveryLabel }}</button>
+          </template>
+        </VideoGenerationBar>
+        <section id="video-queue" ref="queuePanel" class="video-panel video-queue-panel video-monitor-stage" aria-labelledby="video-queue-title" tabindex="-1">
           <div class="video-panel-heading video-panel-heading--compact">
             <div>
-              <span class="video-step">FILM MONITOR · 胶片监看台</span>
               <h2 id="video-queue-title">{{ jobSelectionPending && job ? '上次读取的成片' : '当前成片监看' }}</h2>
             </div>
             <span v-if="t8State" class="video-t8-badge" :data-state="t8State.available ? 'fast' : 'slow'">
@@ -330,28 +340,11 @@
       </aside>
     </div>
 
-    <section v-if="job?.status === 'succeeded' && job.resultUrl" class="video-result-panel">
-      <div class="video-result-heading">
-        <div>
-          <span class="video-step">03 · 成片预览</span>
-          <h2>检查连贯性，再决定是否加长</h2>
-        </div>
-        <TaskMediaDownload class="btn btn-ghost" :src="job.resultUrl">下载 MP4</TaskMediaDownload>
-      </div>
-      <RouterLink class="btn btn-ghost" :to="{ query: $route.query, hash: '#video-queue' }">回到成片播放器</RouterLink>
-      <div class="video-review-checklist">
-        <span>身份是否稳定</span>
-        <span>脸与手是否连续</span>
-        <span>动作是否自然</span>
-        <span>镜头是否符合意图</span>
-        <span>背景是否闪烁</span>
-      </div>
-    </section>
   </article>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, onDeactivated } from 'vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -377,11 +370,21 @@ import { useVideoWorkspace } from "@/composables/video/useVideoWorkspace"
 function openTaskCenter() { useTaskCenter().opened.value = true }
 const queuePanel = ref<HTMLElement | null>(null)
 const environmentPanel = ref<InstanceType<typeof VideoEnvironmentDrawer> | null>(null)
+const environmentTrigger = ref<HTMLButtonElement | null>(null)
+const detectButton = ref<HTMLButtonElement | null>(null)
 const envDrawerOpen = ref(false)
-async function showEnvironment() {
+let environmentReturn: HTMLElement | null = null
+async function showEnvironment(event: MouseEvent) {
+  environmentReturn = event.currentTarget as HTMLElement
   envDrawerOpen.value = true
   await nextTick()
   environmentPanel.value?.focusPanel()
+}
+function closeEnvironment() {
+  envDrawerOpen.value = false
+  const target = environmentReturn?.isConnected ? environmentReturn : environmentTrigger.value
+  environmentReturn = null
+  target?.focus()
 }
 function retrySelectedTask() { queuePanel.value?.focus({ preventScroll: true }); void retrySelectedJob() }
 type FrameSlot = 'first' | 'last'
@@ -390,9 +393,78 @@ function setFrameInput(slot: FrameSlot, element: unknown) {
   frameInputs[slot] = element instanceof HTMLInputElement ? element : undefined
 }
 const referenceInput = ref<HTMLInputElement | null>(null)
-function removeReference(id: string) {
+const referenceDropZone = ref<HTMLElement | null>(null)
+const driverInput = ref<HTMLInputElement | null>(null)
+const descriptionInput = ref<HTMLTextAreaElement | null>(null)
+const advancedSettings = ref<HTMLDetailsElement | null>(null)
+const seedInput = ref<HTMLInputElement | null>(null)
+const referenceDragging = ref(false)
+const referenceOrderNotice = ref('')
+const referenceInsertError = ref('')
+onDeactivated(() => { referenceDragging.value = false; environmentReturn = null })
+
+function remapPictureTags(previous: readonly { imageId: string }[]) {
+  const order = new Map(referenceImages.value.map((item, index) => [item.imageId, index + 1]))
+  prompt.value = prompt.value.replace(/<Picture ([1-9])>/gi, (tag, number: string) => {
+    const original = previous[Number(number) - 1]
+    if (!original) return tag
+    const next = order.get(original.imageId)
+    return next === undefined ? '' : `<Picture ${next}>`
+  })
+}
+function removeReference(id: string, index: number) {
+  const previous = referenceImages.value
   references.remove(id)
+  remapPictureTags(previous)
+  referenceOrderNotice.value = `已移除图 ${index + 1}。现有 ${referenceImages.value.length} 张参考图。`
+  referenceInsertError.value = ''
   void nextTick(() => referenceInput.value?.focus({ preventScroll: true }))
+}
+function moveReference(event: MouseEvent, index: number, by: -1 | 1) {
+  const button = event.currentTarget as HTMLButtonElement
+  const hadFocus = document.activeElement === button
+  const previous = referenceImages.value
+  if (submitting.value || !references.move(index, by)) return
+  remapPictureTags(previous)
+  referenceOrderNotice.value = `图 ${index + 1} 已移至第 ${index + by + 1} 位。`
+  void nextTick(() => {
+    if (hadFocus && document.activeElement === document.body) button.focus({ preventScroll: true })
+  })
+}
+function overReferences(event: DragEvent) {
+  if (!event.dataTransfer?.types.includes('Files')) return
+  event.preventDefault()
+  event.dataTransfer.dropEffect = referenceInputDisabled.value ? 'none' : 'copy'
+  referenceDragging.value = !referenceInputDisabled.value
+}
+function leaveReferences(event: DragEvent) {
+  if (event.relatedTarget instanceof Node && referenceDropZone.value?.contains(event.relatedTarget)) return
+  referenceDragging.value = false
+}
+function dropReferences(event: DragEvent) {
+  event.preventDefault()
+  referenceDragging.value = false
+  if (!referenceInputDisabled.value) void references.add(Array.from(event.dataTransfer?.files ?? []))
+}
+async function insertReference(index: number) {
+  const field = descriptionInput.value
+  if (!field || submitting.value) return
+  const left = prompt.value.slice(0, field.selectionStart)
+  const right = prompt.value.slice(field.selectionEnd)
+  const before = left && !/\s$/.test(left) ? ' ' : ''
+  const after = !right || !/^\s/.test(right) ? ' ' : ''
+  const insertion = `${before}<Picture ${index + 1}>${after}`
+  const updated = left + insertion + right
+  if (updated.length > field.maxLength) {
+    referenceInsertError.value = '镜头描述已接近字数上限，请缩短后再插入。'
+    field.focus()
+    return
+  }
+  referenceInsertError.value = ''
+  prompt.value = updated
+  await nextTick()
+  field.focus()
+  field.setSelectionRange(left.length + insertion.length, left.length + insertion.length)
 }
 async function removeFrame(event: MouseEvent, slot: FrameSlot) {
   const button = event.currentTarget as HTMLElement, ownedFocus = document.activeElement === button, mode = selectedMode.value
@@ -403,16 +475,13 @@ async function removeFrame(event: MouseEvent, slot: FrameSlot) {
   if (ownedFocus && !button.isConnected && document.activeElement === document.body && selectedMode.value === mode && target?.isConnected && target.getClientRects().length) target.focus({ preventScroll: true })
 }
 const {
-chooseModel, driverKind, driver, driverBusy, chooseDriver, clearDriver,
-archiveStatus,
-archiveState,
+chooseModel, changeMode, displayedModel, modelNotice, settingNotice, readyAlternative, blocker,
+driverKind, driver, driverBusy, chooseDriver, clearDriver,
 nativeVideo,
 statusLoading,
 loadStatus,
 modes,
 selectedMode,
-modeBadge,
-unsupportedMode,
 t8State,
 status,
 videoImageUrl,
@@ -442,8 +511,8 @@ wan, wanResolution,
 durationOptions,
 duration,
 activeModel,
-steps, h3Steps, h3DefaultSteps, nativeH3Steps, h3Issue,
-videoAttention,
+steps, h3DefaultSteps, nativeH3Steps, h3Issue, h3Notice,
+videoAttention, chooseAttention,
 h3LightVae,
 negative,
 seedText,
@@ -479,6 +548,58 @@ const videoFrameSlots = computed(() => {
   return slots
 })
 const { busy: referenceBusy, error: referenceError } = references
+const referenceInputDisabled = computed(() => submitting.value || referenceBusy.value || referenceImages.value.length >= MAX_VIDEO_REFERENCES)
+const modelOptions = computed(() => (status.value?.models ?? []).filter(model => model.executable)
+  .map(model => ({ value: model.id, label: model.available ? model.label : `${model.label}（待准备）` })))
+const recoveryLabel = computed(() => {
+  switch (blocker.value?.action) {
+    case 'environment': return '查看环境诊断'
+    case 'detect': return '重新检测'
+    case 'model': return `切到 ${readyAlternative.value?.label ?? '可用模型'}`
+    case 'first': return '上传首帧'
+    case 'last': return '上传尾帧'
+    case 'reference': return '添加参考图'
+    case 'driver': return '选择文件'
+    case 'prompt': return '填写镜头描述'
+    case 'seed': return '修改 Seed'
+    case 'task-center': return '打开任务中心'
+    case 'monitor': return '查看生成进度'
+    case 'selected-task': return '重新读取任务'
+    case 'original': return '查询原请求'
+    case 'recipe': return '恢复自动配方'
+    default: return ''
+  }
+})
+function recoverBlocker(event: MouseEvent) {
+  switch (blocker.value?.action) {
+    case 'environment': void showEnvironment(event); break
+    case 'detect': detectButton.value?.focus(); void loadStatus(); break
+    case 'model':
+      if (readyAlternative.value) chooseModel(readyAlternative.value.id)
+      document.getElementById('video-active-model')?.focus()
+      break
+    case 'first': case 'last': pickFile(frameInputs[blocker.value.action]); break
+    case 'reference': pickFile(referenceInput.value); break
+    case 'driver': pickFile(driverInput.value); break
+    case 'prompt': descriptionInput.value?.focus(); break
+    case 'seed':
+      if (advancedSettings.value) advancedSettings.value.open = true
+      seedInput.value?.focus()
+      break
+    case 'task-center': openTaskCenter(); break
+    case 'monitor': queuePanel.value?.focus(); break
+    case 'selected-task': retrySelectedTask(); break
+    case 'original': queuePanel.value?.focus(); void reconnectVideo(); break
+    case 'recipe':
+      chooseAttention('auto'); nativeH3Steps.value = 'auto'
+      document.getElementById('video-advanced-summary')?.focus()
+      break
+  }
+}
+function pickFile(input?: HTMLInputElement | null) {
+  input?.focus()
+  input?.click()
+}
 const wanResolutions = [{ value: 480, label: '480p' }, { value: 720, label: '720p' }]
 const aspectSelectOptions = computed(() => aspectOptions.value.map(item => {
   const size = aspectSize.value(item.id)
@@ -497,8 +618,11 @@ const attentionOptions = computed(() => ([
   { value: 'h3-sla', label: 'Turbo-SLA · 四步稀疏' },
   { value: 'h3-fused', label: 'Fused Turbo · Mystic 动作风格' },
 ] as const).filter(option => option.value === videoAttention.value ||
-  (activeModel.value?.attentionModes?.some(mode => mode === option.value) ?? !option.value.startsWith('h3-')))
-  .map(option => ({ ...option, disabled: ['h3-sla', 'h3-fused'].includes(option.value) && h3Steps.value !== 4 })))
+  (activeModel.value?.attentionModes?.some(mode => mode === option.value) ?? !option.value.startsWith('h3-'))))
+function selectAttention(value: string | number) {
+  const option = attentionOptions.value.find(item => item.value === value)
+  if (option) chooseAttention(option.value)
+}
 const motionSelectOptions = motionOptions.map(item => ({ value: item.id, label: item.label }))
 const advancedSummary = computed(() => {
   const parts: string[] = []

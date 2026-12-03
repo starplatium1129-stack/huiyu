@@ -11,22 +11,25 @@ pub(super) struct PackedH3 {
     fused: bool,
 }
 
-fn local_pack(root: &Path) -> Option<PackedH3> {
-    let steps = adapters::h3_packed_steps(root)?;
-    Some(PackedH3 { steps, dwd: adapters::h3_accelerator(root, "dwd"),
-        lightvae: adapters::h3_accelerator(root, "lightvae"), sla: adapters::h3_accelerator(root, "sla"),
-        fused: adapters::h3_accelerator(root, "fused") })
+fn local_pack(root: &Path, id: &str) -> Option<PackedH3> {
+    let mut steps = adapters::h3_packed_steps(root, id)?;
+    let installed = |kind| adapters::h3_accelerator(root, id, kind);
+    if id == catalog::REF2VA {
+        if installed("turbo-4") { steps.insert(0, 4); }
+        if installed("turbo-8") { steps.push(8); }
+    }
+    Some(PackedH3 { steps, dwd: installed("dwd"), lightvae: installed("lightvae"),
+        sla: installed("sla"), fused: installed("fused") })
 }
 
 pub(super) async fn packed_h3(
     settings: &generation::native::Settings,
     id: &Value,
 ) -> Result<Option<PackedH3>> {
-    if id != "minimax-h3" {
-        return Ok(None);
-    }
-    let root = settings.models_root.join("minimax-h3");
-    tokio::task::spawn_blocking(move || local_pack(&root)).await
+    let Some(id @ ("minimax-h3" | catalog::REF2VA)) = id.as_str() else { return Ok(None) };
+    let root = settings.models_root.join(id);
+    let id = id.to_owned();
+    tokio::task::spawn_blocking(move || local_pack(&root, &id)).await
         .map_err(|_| error(503, "NATIVE_STATUS_UNAVAILABLE", "读取本机 H3 配方失败，请重新检查"))
 }
 
@@ -48,7 +51,7 @@ pub(super) fn validate(
         }
         input["h3Decoder"] = raw.get("h3Decoder").cloned()
             .unwrap_or_else(|| json!(if input["steps"] == 2 { "dwd" } else if pack.lightvae { "lightvae" } else { "original" }));
-        input["h3VideoShift"] = json!(if input["steps"] == 4 && input["videoAttention"] != "h3-fused" { 6 } else { 12 });
+        input["h3VideoShift"] = json!(if id != catalog::REF2VA && input["steps"] == 4 && input["videoAttention"] != "h3-fused" { 6 } else { 12 });
         input["nativeModelFormat"] = spec["localPack"]["format"].clone();
     }
     Ok(input)
@@ -66,6 +69,25 @@ pub(super) fn video_model(id: &str) -> Result<&'static Value> {
 }
 fn supported(input: &Value, spec: &Value) -> Result<()> {
     validation::validate_frames(input, spec)?;
+    let reference = spec["workflow"] == "ref2va";
+    if reference && input["aspectRatio"] == "original" {
+        return Err(error(400, "INVALID_PARAMETER", "参考图模式请选横屏、竖屏或方形画幅。"));
+    }
+    let references = validation::reference_images(input, reference, reference, true)?;
+    if reference {
+        if input["steps"] == 2 || input["h3Decoder"] == "dwd"
+            || input["videoAttention"].as_str().is_some_and(|mode| mode.starts_with("h3-")) {
+            return Err(error(400, "UNSUPPORTED_ACCELERATION", "Ref2VA 支持标准 20 步和已导入的 Ref2VA Turbo 4/8 步，不支持 DWD、Sol、SLA 或 FL2VA 融合权重。"));
+        }
+        if let Some(prompt) = input["prompt"].as_str() {
+            static PICTURE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(||
+                regex::Regex::new(r"(?i)<Picture ([0-9]+)>").unwrap());
+            if let Some(tag) = PICTURE.captures_iter(prompt).find(|tag|
+                !tag[1].parse::<usize>().is_ok_and(|index| (1..=references.len()).contains(&index))) {
+                return Err(error(400, "INVALID_PARAMETER", format!("{} 没有对应的参考图。", &tag[0])));
+            }
+        }
+    }
     if spec["runner"] == "wan-a14b-sd" && !validation::present(&input["image"]) {
         return Err(error(400, "MODEL_INPUT_MODE", "Wan A14B 图生视频需要首帧。"));
     }
@@ -89,12 +111,12 @@ fn supported(input: &Value, spec: &Value) -> Result<()> {
             "首尾帧模式需要同时提供首帧和尾帧",
         ));
     }
-    for key in ["references", "dialogue", "dialogueLang", "shotSize"] {
-        if generation::truthy(&input[key]) {
+    for (key, label) in [("dialogue", "独立对白"), ("dialogueLang", "对白语言"), ("shotSize", "独立景别")] {
+        if validation::present(&input[key]) {
             return Err(error(
                 501,
                 "NATIVE_VIDEO_UNSUPPORTED",
-                format!("该原生视频入口尚未接入 {key}"),
+                format!("所选原生模型不支持{label}（{key}）参数，请在镜头描述中表达。"),
             ));
         }
     }
@@ -122,6 +144,10 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
     }
     let spec = video_model(input["modelId"].as_str().unwrap_or(""))?;
     supported(&input, spec)?;
+    let reference = spec["workflow"] == "ref2va";
+    if reference && pack.is_none() {
+        return Err(error(503, "VIDEO_REFERENCE_UNAVAILABLE", "请在控制室准备 MiniMax H3 参考图原生权重和运行环境。"));
+    }
     let format = pack.map(|_| &spec["localPack"]["format"]);
     if input.get("nativeModelFormat") != format {
         return Err(error(409, "TASK_RESUME_UNSAFE", "此任务保存的模型配方与本机视频权重不匹配，请核对所选模型"));
@@ -139,12 +165,12 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
         && !input["steps"].as_u64().is_some_and(|n| options.contains(&n))
     {
         let supported = options.iter().map(u64::to_string).collect::<Vec<_>>().join(" 或 ");
-        return Err(error(400, "INVALID_PARAMETER", format!("本机 H3 Turbo 支持 {supported} 步，请调整生成步数")));
+        return Err(error(400, "INVALID_PARAMETER", format!("本机 H3 已准备 {supported} 步的配方，请调整生成步数")));
     }
     match input.get("videoAttention").map(Value::as_str) {
         None => input["videoAttention"] = json!("auto"),
         Some(Some("auto" | "sdpa" | "sage" | "flash2")) => {}
-        Some(Some("h3-sol")) if pack.is_some() => {}
+        Some(Some("h3-sol")) if pack.is_some() && !reference => {}
         Some(Some("h3-sla")) if pack.is_some_and(|p| p.sla) && input["steps"] == 4 => {}
         Some(Some("h3-sla")) => return Err(error(400, "UNSUPPORTED_ACCELERATION", "SLA 加速需要本机的 H3 四步 SLA 权重")),
         Some(Some("h3-fused")) if pack.is_some_and(|p| p.fused) && input["steps"] == 4 => {}
@@ -162,7 +188,7 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
         // Jobs saved by the original importer used 12 for both adapter releases.
         if input.get("h3VideoShift").is_none() { input["h3VideoShift"] = json!(12); }
         if !matches!(input["h3VideoShift"].as_u64(), Some(12))
-            && !(input["steps"] == 4 && input["h3VideoShift"] == 6) {
+            && !(!reference && input["steps"] == 4 && input["h3VideoShift"] == 6) {
             return Err(error(409, "TASK_RESUME_UNSAFE", "H3 视频采样参数与保存的配方不符"));
         }
     }
@@ -223,6 +249,12 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
             ));
         }
     }
+    if reference && (!spec["qualities"].as_array().is_some_and(|qualities| qualities.contains(&input["quality"]))
+        || catalog::constants()["QUALITIES"][input["quality"].as_str().unwrap_or("")]["sizes"]
+            .get(input["aspectRatio"].as_str().unwrap_or("")).is_none_or(|size|
+                size["width"] != input["width"] || size["height"] != input["height"])) {
+        return Err(error(400, "INVALID_PARAMETER", "原生 Ref2VA 支持快速或标准画质，以及横屏、竖屏或方形画幅。"));
+    }
     if spec["runner"] == "wan-a14b-sd"
         && (input["wanResolution"] == 720 || input["width"].as_u64().unwrap() * input["height"].as_u64().unwrap() >= 960 * 960)
         && input["duration"].as_u64().unwrap() > u64::from(crate::studio_workflows::WAN_720_MAX_SECONDS)
@@ -257,7 +289,8 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
             let mut status = runtime.model(id);
             status["executable"] = json!(true);
             status["durations"] = json!([2, 3, 5, 10, 15].into_iter().filter(|s| spec["durationFrames"].get(s.to_string()).is_some()).collect::<Vec<_>>());
-            status["qualities"] = if spec["canvases"].is_object() { json!(["standard"]) } else { json!(["fast", "standard", "fine"]) };
+            status["qualities"] = if let Some(qualities) = spec.get("qualities") { qualities.clone() }
+                else if spec["canvases"].is_object() { json!(["standard"]) } else { json!(["fast", "standard", "fine"]) };
             status["supportsNegative"] = spec["negative"].clone();
             status["supportsGeneratedAudio"] = json!(prompt_compiler::supports_audio(spec));
             if spec["runner"] == "musetalk-native" {
@@ -278,12 +311,12 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 _ => "原生生成无声视频",
             });
             status["remaining"] = adapters::manifest()["pendingVideo"][id].clone();
-            if id == "minimax-h3"
-                && let Some(pack) = local_pack(&settings.models_root.join(id))
+            if matches!(id, "minimax-h3" | catalog::REF2VA)
+                && let Some(pack) = local_pack(&settings.models_root.join(id), id)
             {
                 let steps = &pack.steps;
                 status["h3LightVae"] = json!(pack.lightvae);
-                status["h3Dwd"] = json!(pack.dwd);
+                if id == "minimax-h3" { status["h3Dwd"] = json!(pack.dwd); }
                 status["attentionModes"] = json!(spec["localPack"]["attentionModes"].as_array().unwrap()
                     .iter().filter(|mode| (**mode != "h3-sla" || pack.sla) && (**mode != "h3-fused" || pack.fused)).collect::<Vec<_>>());
                 if pack.dwd {
@@ -294,9 +327,11 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                     status["label"] = json!(label);
                 }
                 status["defaults"]["steps"] = json!(if pack.dwd { 2 } else { steps[0] });
-                status["summary"] = json!(if pack.dwd { "原生音视频，默认使用 pi-H3 DWD 两步生成" }
+                status["summary"] = json!(if id == catalog::REF2VA { "用 1–9 张参考图生成画面与音轨" }
+                    else if pack.dwd { "原生音视频，默认使用 pi-H3 DWD 两步生成" }
                     else if steps.contains(&8) { "原生音视频，可选 4 步或 8 步" } else { "原生音视频，4 步生成" });
-                status["turboSteps"] = json!(steps);
+                status["turboSteps"] = json!(steps.iter().filter(|&&n| n == 4 || n == 8).collect::<Vec<_>>());
+                if id == catalog::REF2VA { status["h3StandardSteps"] = spec["steps"].clone(); }
             }
             if spec["runner"] == "wan-a14b-sd" {
                 status["summary"] = json!("单张首帧或首尾帧，双专家 LightX2V，分块视频解码");
@@ -308,8 +343,21 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 Some("wan-a14b-sd") => "sd.cpp CUDA 原生视频执行器",
                 _ => "独立 adapters Python 环境",
             };
-            status["requirements"] = json!([environment, format!("{id}/ 完整模型目录"), "本机 ffmpeg"]);
-            status["missing"] = if status["available"] == true { json!([]) } else { json!([reason]) };
+            let mut requirements = vec![environment.to_owned(), format!("{id}/ 完整模型目录"), "本机 ffmpeg".to_owned()];
+            let mut missing = if status["available"] == true { Vec::new() } else { vec![reason] };
+            if id == catalog::REF2VA && let Some(files) = spec["localPack"]["files"].as_array() {
+                for asset in files {
+                    let path = asset["path"].as_str().unwrap();
+                    let name = format!("{id}/{path}");
+                    if !std::fs::metadata(settings.models_root.join(&name)).is_ok_and(|meta|
+                        meta.is_file() && Some(meta.len()) == asset["bytes"].as_u64()) {
+                        missing.push(name.clone());
+                    }
+                    requirements.push(name);
+                }
+            }
+            status["requirements"] = json!(requirements);
+            status["missing"] = json!(missing);
             models.push(status);
         }
         models

@@ -3,22 +3,22 @@ import { computed, useId } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import type { H3StepChoice, H3Steps, VideoModelStatus } from '@/api/videoApi'
+import { h3StepLabels } from '@/composables/video/useVideoRequest'
 
 const props = defineProps<{ model: VideoModelStatus; defaultSteps: H3Steps; issue: string; disabled?: boolean }>()
 const choice = defineModel<H3StepChoice>('choice', { required: true })
 const lightVae = defineModel<boolean>('lightVae', { required: true })
 const id = useId()
 const effective = computed(() => choice.value === 'auto' ? props.defaultSteps : choice.value)
-const names = { 2: 'pi-H3 DWD · 2 步', 4: 'Turbo · 4 步', 8: 'Turbo · 8 步' }
 const options = computed(() => [
-  { value: 'auto', label: `自动 · ${names[props.defaultSteps]}` },
-  ...([2, 4, 8] as const).map(value => {
-    const ready = value === 2 ? props.model.h3Dwd : props.model.turboSteps?.includes(value)
-    return { value, label: names[value] + (ready ? '' : '（待导入）'), disabled: !ready }
+  { value: 'auto', label: `自动 · ${h3StepLabels[props.defaultSteps]}` },
+  ...(props.model.h3StandardSteps ? [20, 4, 8] as const : [2, 4, 8] as const).map(value => {
+    const ready = value === 2 ? props.model.h3Dwd : value === 20 || props.model.turboSteps?.includes(value)
+    return { value, label: h3StepLabels[value] + (ready ? '' : '（待导入）'), disabled: !ready }
   }),
 ])
 function choose(value: string | number) {
-  if (value === 'auto' || value === 2 || value === 4 || value === 8) {
+  if (value === 'auto' || value === 2 || value === 4 || value === 8 || value === 20) {
     choice.value = value
     if (value === 'auto') lightVae.value = true
   }

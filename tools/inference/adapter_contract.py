@@ -19,29 +19,33 @@ def document(path):
 MANIFEST = document(Path(__file__).with_name("adapter-models.json"))
 
 
-def local_h3(root, spec):
+def local_h3(root, spec, model_id="minimax-h3"):
     pack = spec.get("localPack")
-    if not pack or not (root / "transformer/comfy.safetensors").exists():
+    reference = spec.get("workflow") == "ref2va"
+    if not pack or (not reference and not (root / "transformer/comfy.safetensors").exists()):
         return None
     marker = root / "huiyu-model.json"
     receipt = config(root, marker)
     stamp = marker.stat().st_mtime_ns
-    if (receipt.get("schemaVersion") != 1 or receipt.get("modelId") != "minimax-h3" or receipt.get("revision") != spec["revision"]
-            or receipt.get("scope") != "converted-local-weights-sha256"
-            or receipt.get("representation") != pack["format"] or receipt.get("sourceRevision") != pack["revision"]):
+    converted = (receipt.get("scope") == "converted-local-weights-sha256" and receipt.get("representation") == pack["format"]
+                 and receipt.get("sourceRevision") == pack["revision"])
+    managed = reference and receipt.get("scope") == "downloaded-files-sha256"
+    if (receipt.get("schemaVersion") != 1 or receipt.get("modelId") != model_id
+            or receipt.get("revision") != spec["revision"] or not (converted or managed)):
         raise AdapterError("MODEL_INVALID", "H3 本地权重缺少匹配的导入凭据，请重新导入")
     files = receipt.get("files")
-    if not isinstance(files, list) or any(not isinstance(item, dict) or not isinstance(item.get("path"), str) for item in files):
+    if converted and (not isinstance(files, list) or any(not isinstance(item, dict)
+            or not isinstance(item.get("path"), str) for item in files)):
         raise AdapterError("MODEL_INVALID", "H3 本地权重缺少文件校验记录")
-    recorded = {item["path"]: item for item in files}
-    steps = [4]
+    recorded = {item["path"]: item for item in files} if converted else {}
+    steps = [pack.get("standardSteps", 4)]
     for asset in pack["files"]:
         name = asset["path"]
         if asset.get("optional") and name not in recorded and not (root / name).exists():
             continue
         info = safe_file(root, root / name).stat()
-        if (recorded.get(name, {}).get("bytes") != asset["bytes"] or recorded.get(name, {}).get("sha256") != asset["sha256"]
-                or info.st_size != asset["bytes"] or info.st_mtime_ns > stamp):
+        if (info.st_size != asset["bytes"] or info.st_mtime_ns > stamp or converted and
+                (recorded.get(name, {}).get("bytes") != asset["bytes"] or recorded.get(name, {}).get("sha256") != asset["sha256"])):
             raise AdapterError("MODEL_INVALID", f"H3 本地权重与导入凭据不匹配：{name}")
         if name == "loras/turbo-8.safetensors":
             steps.append(8)
@@ -60,7 +64,22 @@ def resolve_local_h3(root, spec, data, local_steps, *, auto_steps):
         return
     mode = data.get("videoAttention", "auto")
     decoder = data.get("h3Decoder")
-    extras = load_sibling("import_h3").prepared_accelerators(root) if local_steps else {}
+    extras = load_sibling("import_h3").prepared_accelerators(root, data["modelId"]) if local_steps else {}
+    if spec.get("workflow") == "ref2va":
+        steps = data["steps"]
+        turbo = extras.get(f"turbo-{steps}")
+        if steps != spec["steps"] and not turbo:
+            raise AdapterError("UNSUPPORTED_ACCELERATION", "请导入对应的 Ref2VA Turbo 权重，或使用标准采样。")
+        if mode.startswith("h3-") or decoder == "dwd" or decoder == "lightvae" and "lightvae" not in extras:
+            raise AdapterError("UNSUPPORTED_ACCELERATION", "此 Ref2VA 配方不支持所选注意力或视频解码器。")
+        if turbo:
+            data["_h3TurboSteps"] = steps
+            data["_h3TurboPath"] = safe_file(root, root / turbo[0]["path"])
+        data["_h3Packed"] = True
+        data.setdefault("h3VideoShift", 12)
+        if data["h3VideoShift"] != 12:
+            raise AdapterError("INVALID_PARAMETER", "Ref2VA 视频采样需要 shift 12。")
+        return
     if auto_steps and local_steps:
         use_dwd = decoder == "dwd" or (decoder is None and "dwd" in extras and mode not in ("h3-sla", "h3-fused"))
         data["steps"] = 2 if use_dwd else local_steps[0]
@@ -81,6 +100,7 @@ def resolve_local_h3(root, spec, data, local_steps, *, auto_steps):
         return
     elif steps not in local_steps:
         raise AdapterError("INVALID_PARAMETER", f"本地 H3 Turbo 已安装的步数为 {local_steps}，请重新选择步数。")
+    data["_h3Packed"] = True
     data["_h3TurboSteps"] = steps
     data.setdefault("h3VideoShift", 6 if steps == 4 and mode != "h3-fused" else 12)
     if mode in ("h3-sla", "h3-fused") or decoder == "lightvae":
@@ -317,7 +337,10 @@ def validate(job):
     references = job.get("referenceImagePaths", [])
     if not isinstance(references, list):
         raise AdapterError("INVALID_PARAMETER", "参考图路径必须为列表。")
-    if references and (len(references) > 3 or spec["family"] not in ("qwen-image", "keyframe")
+    reference_video = is_video and "reference" in spec["modes"]
+    if reference_video and not 1 <= len(references) <= spec["maxReferenceImages"]:
+        raise AdapterError("INVALID_PARAMETER", f"Ref2VA 需要 1–{spec['maxReferenceImages']} 张参考图。")
+    if not reference_video and references and (len(references) > 3 or spec["family"] not in ("qwen-image", "keyframe")
                        or not job.get("inputImagePath")):
         raise AdapterError("UNSUPPORTED_OPTION", "此模型无法使用所选参考图。多图编辑支持一张底图和最多三张附图。")
     seen = set()
@@ -326,7 +349,7 @@ def validate(job):
         if not supported or not isinstance(job["inputImagePath"], str) or not Path(job["inputImagePath"]).is_absolute():
             raise AdapterError("UNSUPPORTED_OPTION", "This model requires a supported local image input")
         first = Path(job["inputImagePath"])
-        seen.add(safe_file(first.parent.resolve(), first))
+        seen.add(safe_file(first.parent.resolve(), first).resolve())
     if job.get("lastFramePath") is not None:
         last = job["lastFramePath"]
         if (not job.get("inputImagePath") or "first-last-frame" not in spec["modes"]
@@ -342,7 +365,7 @@ def validate(job):
     for path in references:
         if not isinstance(path, str) or not Path(path).is_absolute() or not Path(path).is_file():
             raise AdapterError("INVALID_PARAMETER", "参考图需为宿主提供的本机图片文件。")
-        reference = safe_file(Path(path).parent.resolve(), Path(path))
+        reference = safe_file(Path(path).parent.resolve(), Path(path)).resolve()
         if reference in seen:
             raise AdapterError("INVALID_PARAMETER", "参考图不能重复或与底图相同。")
         seen.add(reference)

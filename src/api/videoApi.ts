@@ -18,7 +18,7 @@ export type WanResolution = 480 | 720
 export type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
 export type VideoQuality = 'fast' | 'standard' | 'fine'
 export type VideoAttention = 'auto' | 'sdpa' | 'sage' | 'flash2' | 'h3-sol' | 'h3-sla' | 'h3-fused'
-export type H3Steps = 2 | 4 | 8
+export type H3Steps = 2 | 4 | 8 | 20
 export type H3StepChoice = 'auto' | H3Steps
 export type H3Decoder = 'dwd' | 'lightvae' | 'original'
 
@@ -48,6 +48,8 @@ export interface VideoModelStatus {
   turboSteps?: (4 | 8)[]
   h3LightVae?: boolean
   h3Dwd?: boolean
+  h3StandardSteps?: 20
+  defaults?: { steps?: H3Steps }
   canvases?: Record<string, [number, number]> | null
   requirements: string[]
   missing: string[]

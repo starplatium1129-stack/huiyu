@@ -86,10 +86,30 @@ def _video_tensors(name, tensor, config):
     yield name.replace(".ff.w1.", ".ff.net.0.proj.").replace(".ff.w2.", ".ff.net.2."), tensor
 
 
-def load_vae(root, name, control, contract, *, lightvae=False, encoder_only=False):
+def _decode_convrot(reader, name, tensor, error):
+    from json import loads
+    key = name.removesuffix(".weight")
+    scale = reader.get_tensor(key + ".weight_scale")
+    recipe = reader.get_tensor(key + ".comfy_quant")
+    if (tensor.ndim != 2 or tensor.shape[1] % 256 or scale.shape != (tensor.shape[0], 1)
+            or scale.dtype != torch.float32 or recipe.dtype != torch.uint8 or recipe.numel() > 512
+            or loads(bytes(recipe.tolist())) != {"format": "int8_tensorwise", "convrot": True, "convrot_groupsize": 256}):
+        raise error("MODEL_INVALID", f"H3 VAE 的 ConvRot 配置不匹配：{key}")
+    basis = load_sibling("moss_int8").convrot_basis(torch.device("cpu"), torch.float32)
+    # Only the decoder projections are quantized. Undo the checkpoint's input
+    # rotation blockwise and keep the existing FP16 Diffusers decoder layout.
+    value = torch.empty_like(tensor, dtype=torch.float16)
+    for start in range(0, tensor.shape[0], 256):
+        rows = tensor[start:start + 256].float()
+        value[start:start + len(rows)] = (rows.reshape(-1, 256) @ basis.T).reshape_as(rows) * scale[start:start + len(rows)]
+    return value
+
+
+def load_vae(root, name, control, contract, *, lightvae=False, encoder_only=False, model_id="minimax-h3"):
     from accelerate import init_empty_weights
     from diffusers import AutoencoderKLMiniMaxH3, AutoencoderKLMiniMaxH3Audio
     video = name == "vae"
+    convrot = video and model_id == "minimax-h3-ref2va"
     if name not in ("vae", "audio_vae"):
         raise contract.AdapterError("UNSUPPORTED_MODEL", f"Unknown H3 VAE: {name}")
     config = contract.config(root, root / name / "config.json")
@@ -98,7 +118,7 @@ def load_vae(root, name, control, contract, *, lightvae=False, encoder_only=Fals
     lite_path = None
     if video and lightvae:
         resources = load_sibling("import_h3")
-        if "lightvae" not in resources.prepared_accelerators(root):
+        if "lightvae" not in resources.prepared_accelerators(root, model_id):
             raise contract.AdapterError("MODEL_INCOMPLETE", "H3 LightVAE 缺少已校验的 12 层解码权重")
         lite_path = contract.safe_file(root, root / resources.LIGHT_DECODER)
         config = {**config, "decoder_num_layers": 12}
@@ -127,8 +147,12 @@ def load_vae(root, name, control, contract, *, lightvae=False, encoder_only=Fals
             control.check()
             if (lite_path or encoder_only) and source.startswith(("decoder.", "post_quant_conv.")):
                 continue
+            if convrot and source.endswith((".weight_scale", ".comfy_quant")):
+                continue
             tensor = reader.get_tensor(source)
-            if tensor.dtype != source_dtype:
+            if convrot and tensor.dtype == torch.int8 and source.startswith("decoder.") and source.endswith(".weight"):
+                tensor = _decode_convrot(reader, source, tensor, contract.AdapterError)
+            if tensor.dtype != source_dtype and not (convrot and tensor.dtype == torch.float32):
                 raise contract.AdapterError("MODEL_INVALID", f"H3 {name} 权重精度不符：{source}")
             if source in ("latents_mean", "latents_std"):
                 if (tensor.shape != (config["latent_channels"],) or not torch.isfinite(tensor).all()
@@ -148,6 +172,8 @@ def load_vae(root, name, control, contract, *, lightvae=False, encoder_only=Fals
                 # matrices remain file-backed FP16, and audio stays FP32.
                 if video and set(target.split(".")).intersection(model._keep_in_fp32_modules):
                     value = value.float()
+                elif convrot:
+                    value = value.half()
                 state[target] = value
     if set(normals) != {"latents_mean", "latents_std"}:
         raise contract.AdapterError("MODEL_INVALID", f"H3 {name} 缺少潜变量归一化数据")
@@ -159,7 +185,8 @@ def load_vae(root, name, control, contract, *, lightvae=False, encoder_only=Fals
                 control.check()
                 value = reader.get_tensor(key)
                 if key in normals:
-                    if value.shape != (config["latent_channels"],) or value.half().float().tolist() != normals[key]:
+                    original = torch.tensor(normals[key], dtype=torch.float16)
+                    if value.shape != original.shape or not torch.equal(value.half(), original):
                         raise contract.AdapterError("MODEL_INVALID", f"LightVAE 潜变量归一化不匹配：{key}")
                     continue
                 dtype = torch.float32 if set(key.split(".")).intersection(model._keep_in_fp32_modules) else torch.float16

@@ -177,6 +177,11 @@ export const ARTIST_STYLE_PROFILES: Readonly<Record<string, ArtistStyleProfile>>
     works: ['《原神》高人气同人', '《崩坏：星穹铁道》同人', '《绝区零》《碧蓝航线》同人'],
     bestFor: '高完成度美少女立绘、水润通透光影、细腻肤质与丝袜/布料高光质感',
   },
+  'maccha_(mochancc)': {
+    traits: ['semi-impasto', 'watercolor', 'luminous'],
+    works: ['《碧蓝航线》同人插画', '《原神》《鸣潮》同人', '初音未来与个人原创插画'],
+    bestFor: '细腻纸纹水彩半厚涂、冷暖色相柔光过渡、层次丰盈发丝与梦幻柔和少女特写',
+  },
 
   // ── Anima 特色画师标签 ──────────────────────────────────────────
   uof: {

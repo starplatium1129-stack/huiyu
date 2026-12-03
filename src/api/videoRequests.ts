@@ -76,12 +76,14 @@ function isVideoModelStatus(value: unknown): value is VideoModelStatus {
     && (value.qualities === undefined || Array.isArray(value.qualities) && value.qualities.length > 0 && value.qualities.every(id => ['fast', 'standard', 'fine'].includes(id)))
     && (value.supportsNegative === undefined || typeof value.supportsNegative === 'boolean')
     && (value.supportsGeneratedAudio === undefined || typeof value.supportsGeneratedAudio === 'boolean')
-    && (value.turboSteps === undefined || ['minimax-h3', 'wan2.2-i2v-a14b-gguf'].includes(String(value.id)) && Array.isArray(value.turboSteps)
-      && value.turboSteps[0] === 4 && (value.turboSteps.length === 1 || value.turboSteps.length === 2 && value.turboSteps[1] === 8))
+    && (value.turboSteps === undefined || ['minimax-h3', 'minimax-h3-ref2va', 'wan2.2-i2v-a14b-gguf'].includes(String(value.id))
+      && Array.isArray(value.turboSteps) && value.turboSteps.every(step => step === 4 || step === 8)
+      && new Set(value.turboSteps).size === value.turboSteps.length)
     && (value.drivingInput === undefined || value.drivingInput === 'audio' || value.drivingInput === 'video')
     && (value.attentionModes === undefined || Array.isArray(value.attentionModes) && value.attentionModes.length > 0
       && value.attentionModes.every(mode => ['auto', 'sdpa', 'sage', 'flash2', 'h3-sol', 'h3-sla', 'h3-fused'].includes(mode)))
-    && (value.h3LightVae === undefined || value.id === 'minimax-h3' && typeof value.h3LightVae === 'boolean')
+    && (value.h3LightVae === undefined || ['minimax-h3', 'minimax-h3-ref2va'].includes(String(value.id)) && typeof value.h3LightVae === 'boolean')
+    && (value.h3StandardSteps === undefined || value.id === 'minimax-h3-ref2va' && value.h3StandardSteps === 20)
     && (value.h3Dwd === undefined || value.id === 'minimax-h3' && typeof value.h3Dwd === 'boolean')
     && (value.canvases == null || isRecord(value.canvases) && Object.values(value.canvases).every(size =>
       Array.isArray(size) && size.length === 2 && size.every(n => Number.isSafeInteger(n) && n > 0)))
@@ -195,7 +197,8 @@ function isVideoBatch(value: unknown): value is VideoBatch {
     && isNonEmptyText(value.modelId)
     && ['landscape', 'portrait', 'square'].includes(String(value.aspectRatio))
     && ['fast', 'standard', 'fine'].includes(String(value.quality))
-    && (value.modelId === 'minimax-h3' && value.steps === 2 || value.steps === 4 || value.steps === 8)
+    && (value.modelId === 'minimax-h3' && value.steps === 2 || value.steps === 4 || value.steps === 8
+      || value.modelId === 'minimax-h3-ref2va' && value.steps === 20)
     && typeof value.linkLastFrame === 'boolean'
     && isRecord(value.progress)
     && isFiniteNumber(value.progress.total) && value.progress.total >= 0 && Number.isInteger(value.progress.total)

@@ -58,10 +58,11 @@ def refine_context(transformer, counts):
 
 
 class _Weights:
-    def __init__(self, reader, contract, *, fused=False, overlay=None):
+    def __init__(self, reader, contract, *, fused=False, overlay=None, reference=False):
         self.reader, self.contract = reader, contract
         self.fused = fused
         self.overlay = overlay
+        self.reference = reference
         self.remaining = set(reader.keys())
 
     def take(self, key, shape, dtype):
@@ -139,7 +140,7 @@ class _Projection(nn.Linear):
         self.multiplier = float(lora.take(key + ".alpha", (), "F32")) / rank
         # The Comfy QKV LoRA concatenates A and block-diagonalizes B. Its
         # alpha is multiplied by three to keep the original training scale.
-        if self.multiplier != (1.0 if steps == 4 else 0.0625):
+        if self.multiplier != (1.0 if steps == 4 and not lora.reference else 0.0625):
             raise lora.contract.AdapterError("MODEL_INVALID", f"H3 {steps} 步 LoRA 的 alpha / rank 不匹配：{key}")
 
     def forward(self, value):
@@ -249,25 +250,30 @@ def _adapt_block(block, path, config, weights, lora, steps, backend):
         block.adaln_proj = _Modulation(linear, hidden)
 
 
-def load_transformer(root, steps, control, contract, *, sla_path=None, fused_path=None, dwd_path=None):
-    """Load exactly one recipe on the packed FL2VA backbone."""
+def load_transformer(root, steps, control, contract, *, component="transformer", turbo_path=None,
+                     sla_path=None, fused_path=None, dwd_path=None):
+    """Load the selected packed backbone and its matching acceleration weights."""
+    reference = component == "transformer_ref"
     dwd = dwd_path is not None
     if dwd and (steps != 2 or sla_path is not None or fused_path is not None):
         raise contract.AdapterError("UNSUPPORTED_ACCELERATION", "pi-H3 DWD 需要独立的 2 步配方")
-    if not dwd and steps not in (4, 8):
+    if not reference and not dwd and steps not in (4, 8):
         raise contract.AdapterError("INVALID_PARAMETER", "本地 H3 Turbo 需要 4 或 8 步，2 步需要 pi-H3 DWD 权重")
+    if reference and (dwd or fused_path is not None or sla_path is not None
+                      or steps not in (4, 8, 20) or bool(turbo_path) != (steps in (4, 8))):
+        raise contract.AdapterError("UNSUPPORTED_ACCELERATION", "Ref2VA 需要标准 20 步或对应的 Ref2VA Turbo 权重。")
     if sla_path is not None and steps != 4:
         raise contract.AdapterError("UNSUPPORTED_ACCELERATION", "H3 SLA 权重仅支持 4 步")
     fused = fused_path is not None
     if fused and (steps != 4 or sla_path is not None):
         raise contract.AdapterError("UNSUPPORTED_ACCELERATION", "H3 融合版权重需要独立四步配方")
     from diffusers import MiniMaxH3Transformer3DModel
-    config = contract.config(root, root / "transformer/config.json")
+    config = contract.config(root, root / component / "config.json")
     if [config.get(k) for k in ("hidden_size", "num_layers", "num_refiner_layers", "num_attention_heads",
                                 "attention_head_dim", "ffn_dim")] != [5376, 50, 2, 56, 128, 14336]:
-        raise contract.AdapterError("UNSUPPORTED_MODEL", "本地 H3 压缩权重需要 FL2VA 配置")
+        raise contract.AdapterError("UNSUPPORTED_MODEL", f"本地 H3 权重配置不匹配：{component}")
     reader = load_sibling("mapped_weights").ReadOnlyWeights
-    checkpoint_name = fused_path if fused else "transformer/comfy.safetensors"
+    checkpoint_name = fused_path if fused else f"{component}/comfy.safetensors"
     checkpoint = contract.safe_file(root, root / checkpoint_name)
     adapter = None
     if fused:
@@ -281,13 +287,16 @@ def load_transformer(root, steps, control, contract, *, sla_path=None, fused_pat
         adapter = contract.safe_file(root, root / dwd_path)
         if len(rows) != 1 or adapter.resolve() != (root / rows[0]["path"]).resolve():
             raise contract.AdapterError("MODEL_CHANGED", "pi-H3 DWD 权重与已验证的安装记录不符")
+    elif reference:
+        if turbo_path:
+            adapter = contract.safe_file(root, root / turbo_path)
     else:
         # The trained SLA adapter replaces regular Turbo in this branch.
         adapter_name = sla_path if sla_path is not None else f"loras/turbo-{steps}.safetensors"
         adapter = contract.safe_file(root, root / adapter_name)
     backend = quant.require_backend(contract)
     with reader(checkpoint) as base, (reader(adapter) if adapter is not None else nullcontext()) as delta:
-        lora = _Weights(delta, contract) if delta is not None else None
+        lora = _Weights(delta, contract, reference=reference) if delta is not None else None
         weights = _Weights(base, contract, fused=fused, overlay=lora if dwd else None)
         table = weights.take("adaln_t_table", (1025, 8), "F32")
         if fused:

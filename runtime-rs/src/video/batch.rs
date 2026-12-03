@@ -155,6 +155,9 @@ impl Service {
         let pack = if self.backend.native_enabled() {
             let pack = native::packed_h3(&self.backend.native_settings()?, &raw["modelId"]).await?;
             if pack.is_none() {
+                if raw["modelId"] == catalog::REF2VA {
+                    return Err(error(503, "VIDEO_REFERENCE_UNAVAILABLE", "请在控制室准备 MiniMax H3 参考图原生权重和运行环境。"));
+                }
                 if raw["modelId"] == "minimax-h3" && (raw["steps"] == 2 || raw["h3Decoder"] == "dwd") {
                     return Err(error(400, "UNSUPPORTED_ACCELERATION", "本机尚未验证 H3 INT8 主干和 pi-H3 DWD 两步权重，请先导入。"));
                 }
@@ -180,6 +183,9 @@ impl Service {
         }
         let id = input["modelId"].clone();
         let linked = input["linkLastFrame"] == true;
+        if native && linked && id == catalog::REF2VA {
+            return Err(error(409, "TASK_RESUME_UNSAFE", "参考图分镜不能启用尾帧衔接，请重新创建任务。"));
+        }
         let shots = input["shots"]
             .as_array_mut()
             .filter(|a| !a.is_empty() && a.len() <= 30)

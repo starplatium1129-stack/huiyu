@@ -1,10 +1,10 @@
 import { computed, onBeforeUnmount, onMounted, onScopeDispose, ref, watch, onActivated, onDeactivated, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { canExecuteVideo, generationTask } from '@/utils/generationTask'
+import { generationTask } from '@/utils/generationTask'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import {
-  fetchVideoJob, fetchVideoStatus, uploadVideoDriver, REFERENCE_VIDEO_MODEL, WAN_720_MAX_SECONDS, WAN_720_DURATION_LIMIT,
-  type DrivingInput, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type VideoStatusResponse, type WanResolution,
+  fetchVideoJob, fetchVideoStatus, uploadVideoDriver, REFERENCE_VIDEO_MODEL, WAN_720_DURATION_LIMIT,
+  type DrivingInput, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type VideoModelStatus, type VideoStatusResponse, type WanResolution,
 } from '@/api/videoApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { classifySDError } from '@/utils/sdError'
@@ -133,10 +133,27 @@ export function useVideoWorkspace() {
   const references = useVideoReferences(referenceImages)
 
   const activeModel = computed(() => status.value?.models.find(model => model.id === selectedModelId.value) || null)
+  const displayedModel = computed(() => selectedMode.value === 'shots'
+    ? status.value?.models.find(model => model.id === 'minimax-h3') ?? null
+    : activeModel.value)
+  const modelNotice = ref('')
+  const settingNotice = ref('')
+  function matchingModels(mode: StudioMode) {
+    return (status.value?.models ?? []).filter(model => model.executable
+      && (mode === 'shots' ? model.id === 'minimax-h3' : model.modes.includes(mode)))
+  }
+  function bestModel(candidates: VideoModelStatus[]) {
+    return candidates.find(model => model.available && !model.drivingInput)
+      ?? candidates.find(model => model.available)
+      ?? candidates.find(model => !model.drivingInput)
+      ?? candidates[0]
+  }
+  const readyAlternative = computed(() => bestModel(matchingModels(selectedMode.value)
+    .filter(model => model.available && model.id !== displayedModel.value?.id)))
   const h3 = useNativeH3Recipe(activeModel, videoAttention)
   const { choice: nativeH3Steps, lightVae: h3LightVae } = h3
-  const { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan } =
-    useVideoModeOptions(status, statusLoading, statusReadError, selectedMode, quality, activeModel, wanResolution)
+  const { modes, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan } =
+    useVideoModeOptions(status, selectedMode, quality, activeModel, wanResolution)
   const driverKind = computed(() => selectedMode.value === 'image' ? activeModel.value?.drivingInput : undefined)
   const promptMode = computed<VideoPromptMode>(() => {
     if (driverKind.value === 'video') return 'motion-driver'
@@ -170,47 +187,41 @@ export function useVideoWorkspace() {
       ? { ...promptSource.value, mode: selectedMode.value } : null)
   const { source: driverSource, selected: driver, choose: chooseDriver, busy: driverBusy } = useVideoDriver(driverKind, checkOwner, statusError)
 
-  watch([activeModel, videoAttention], ([model, attention]) => {
-    if (!model || model.id === 'minimax-h3') return
-    if ((model.attentionModes && !model.attentionModes.includes(attention))
-      || (attention.startsWith('h3-') && !model.attentionModes?.includes(attention))) videoAttention.value = 'auto'
-  })
-  watch(aspectOptions, options => {
-    if (options[0] && !options.some(option => option.id === aspectRatio.value)) aspectRatio.value = options[0].id
-  })
   /** Readiness belongs to the selected video engine, independently of image services. */
-  const nativeVideo = computed(() => status.value?.provider === 'native' && selectedModelId.value !== REFERENCE_VIDEO_MODEL)
+  const nativeVideo = computed(() => status.value?.provider === 'native')
   const environmentState = computed(() => {
     if (statusLoading.value) return 'checking'
-    if (statusReadError.value) return 'unconfirmed'
-    if (!nativeVideo.value && !status.value?.online) return 'offline'
-    if (activeModel.value && !activeModel.value.executable) return 'planned'
-    if (activeModel.value?.available) return 'ready'
+    if (!status.value || statusReadError.value) return 'unconfirmed'
+    if (!nativeVideo.value && !status.value.online) return 'offline'
+    if (displayedModel.value && !displayedModel.value.executable) return 'planned'
+    if (displayedModel.value?.available && (selectedMode.value !== 'shots' || !nativeVideo.value || displayedModel.value.h3Dwd !== undefined)) return 'ready'
     return 'missing'
   })
   const environmentLabel = computed(() => ({
     checking: '检测中', unconfirmed: '状态待确认', offline: 'ComfyUI 离线',
-    ready: '可以生成', missing: nativeVideo.value ? '模型与环境待准备' : '权重待安装',
+    ready: '模型就绪', missing: nativeVideo.value ? '待准备' : '权重待安装',
     planned: '配方待适配',
   })[environmentState.value])
-  const archiveStatus = computed(() => {
-    if (job.value?.status === 'running') return '生成中'
-    if (job.value?.status === 'succeeded') return '成片已就绪'
-    return environmentLabel.value
-  })
-  const archiveState = computed<'idle' | 'active' | 'success' | 'warning'>(() => {
-    if (job.value?.status === 'running' || statusLoading.value) return 'active'
-    if (job.value?.status === 'succeeded' || environmentState.value === 'ready') return 'success'
-    return environmentState.value === 'offline' || environmentState.value === 'missing' ? 'warning' : 'idle'
-  })
   const h3Issue = computed(() => nativeVideo.value ? h3.issue.value : '')
-  watch([durationOptions, duration], ([options, value]) => {
-    if (activeModel.value && options[0] && !options.includes(value)) {
-      duration.value = wan.value && wanResolution.value === 720 ? WAN_720_MAX_SECONDS : options[0]
+  watch([aspectOptions, durationOptions, qualities, aspectRatio, duration, quality], ([aspects, durations, levels]) => {
+    if (!activeModel.value) return
+    const changes: string[] = []
+    if (aspects[0] && !aspects.some(option => option.id === aspectRatio.value)) {
+      aspectRatio.value = aspects[0].id
+      changes.push(`画幅调为${aspects[0].label}`)
     }
-  })
-  watch([qualities, quality], ([options, value]) => {
-    if (options[0] && !options.some(option => option.id === value)) quality.value = options[0].id
+    if (durations[0] && !durations.includes(duration.value)) {
+      const previous = duration.value
+      duration.value = durations.reduce((nearest, candidate) =>
+        Math.abs(candidate - previous) < Math.abs(nearest - previous) ? candidate : nearest)
+      changes.push(`时长调为 ${duration.value} 秒`)
+    }
+    if (levels[0] && !levels.some(option => option.id === quality.value)) {
+      const next = levels.find(option => option.id === 'standard') ?? levels[0]
+      quality.value = next.id
+      changes.push(`画质调为${next.label}`)
+    }
+    if (changes.length) settingNotice.value = `${changes.join('，')}。`
   })
 
   const parsedSeed = computed(() => {
@@ -300,74 +311,52 @@ export function useVideoWorkspace() {
   const { reconnectState, recoveryError, pollError, jobReading, jobActive, jobSelectionPending, selectedJobReading, selectedJobError } = observation
   const statusFeedback = computed(() => statusError.value || statusReadError.value || recoveryError.value || pollError.value)
 
-  // 首尾帧模式素材就绪：首帧（绘图页带入 或 本地上传）与尾帧（本地上传）齐备。
-  const firstFrameReady = computed(() => hasFirstFrame.value && hasLastFrame.value)
   const jobNeedsReview = computed(() => Boolean(job.value?.needsReview))
-
-  const canGenerate = computed(() => {
+  type Recovery = 'environment' | 'detect' | 'model' | 'first' | 'last' | 'reference' | 'driver'
+    | 'prompt' | 'seed' | 'task-center' | 'monitor' | 'selected-task' | 'original' | 'recipe'
+  const blocker = computed<{ text: string; action?: Recovery } | null>(() => {
     const mode = selectedMode.value
-    // 分镜模式走 ShotListEditor 自己的提交链路，不进单任务生成。
-    if (mode === 'shots') return false
-    if (mode === 'image' && !hasFirstFrame.value) return false
-    if (mode === 'first-last-frame' && !firstFrameReady.value) return false
-    if (mode === 'reference' && (references.busy.value || !referenceImages.value.length)) return false
-    return promptContent.value
-      && prompt.value.length <= 4000
-      && parsedSeed.value !== null
-      && canExecuteVideo(activeModel.value, mode, status.value?.online === true)
-      && !h3Issue.value
-      && !statusLoading.value && !statusReadError.value
-      && !submitting.value && !requestPending.value && !videoStore.videoTaskIssue
-      && !uploadingImage.value
-      && !driverBusy.value && (!driverKind.value || !!driver.value)
-      && !jobActive.value
-      && !jobNeedsReview.value
-      && reconnectState.value === 'idle'
-      && !jobSelectionPending.value && !selectedJobReading.value
-  })
-
-  const submitTitle = computed(() => {
-    if (jobSelectionPending.value || selectedJobReading.value) return selectedJobError.value ? '请先重新读取所选视频任务' : '正在读取所选视频任务'
-    if (reconnectState.value !== 'idle') return reconnectState.value === 'reading' ? '正在读取上次视频任务' : '请先重新读取上次任务或到任务中心核对'
-    if (jobNeedsReview.value) return '请先核对当前视频任务'
-    if (jobActive.value) return '已有视频正在生成'
-    if (statusLoading.value) return '正在检测视频环境'
-    if (statusReadError.value) return '请重新检测视频环境'
-    if (unsupportedMode.value) return '当前引擎没有支持此模式的模型'
-    if (activeModel.value && !activeModel.value.executable) return '当前模型暂不支持生成'
-    if (selectedMode.value === 'reference' && !activeModel.value?.available) return activeModel.value?.reason || '请准备参考图视频模型'
-    if (!status.value?.online) return nativeVideo.value ? '先准备视频模型与运行环境' : '先启动 ComfyUI'
-    if (!activeModel.value?.available) return '先安装本地视频权重'
-    if (h3Issue.value) return h3Issue.value
-    if (selectedMode.value !== 'shots' && !activeModel.value.modes.includes(selectedMode.value)) return '当前模型不支持该创作方式'
-    if (selectedMode.value === 'first-last-frame' && !firstFrameReady.value) {
-      return hasFirstFrame.value ? '先上传一张尾帧图' : '先准备首帧与尾帧图'
+    if (mode === 'shots') return { text: '请在分镜工作台生成' }
+    if (submitting.value) return { text: '正在提交视频' }
+    if (jobSelectionPending.value || selectedJobReading.value) return selectedJobError.value
+      ? { text: '所选视频任务暂未读取', action: 'selected-task' } : { text: '正在读取所选视频任务' }
+    if (videoStore.videoTaskIssue) return { text: videoStore.videoTaskIssue, action: 'task-center' }
+    if (reconnectState.value === 'reading') return { text: '正在读取上次视频任务' }
+    if (jobNeedsReview.value || requestPending.value && !jobActive.value || reconnectState.value === 'failed')
+      return { text: '上次视频请求待核对', action: 'original' }
+    if (jobActive.value) return { text: '已有视频正在生成', action: 'monitor' }
+    if (statusLoading.value) return { text: '正在检测视频环境' }
+    if (statusReadError.value || !status.value) return { text: '视频环境状态待确认', action: 'detect' }
+    if (!nativeVideo.value && !status.value.online) return { text: '请在控制室启动 ComfyUI', action: 'environment' }
+    if (!activeModel.value?.executable || !activeModel.value.modes.includes(mode))
+      return { text: '当前模型不支持此创作方式', action: readyAlternative.value ? 'model' : 'environment' }
+    if (!activeModel.value.available)
+      return { text: activeModel.value.reason || '当前模型缺少运行环境或权重', action: readyAlternative.value ? 'model' : 'environment' }
+    if (h3Issue.value) return { text: h3Issue.value, action: 'recipe' }
+    if (uploadingImage.value) return { text: '正在准备帧图' }
+    if ((mode === 'image' || mode === 'first-last-frame') && !hasFirstFrame.value)
+      return { text: mode === 'first-last-frame' && !hasLastFrame.value ? '还需要首帧和尾帧' : '还需要首帧', action: 'first' }
+    if (mode === 'first-last-frame' && !hasLastFrame.value) return { text: '还需要尾帧', action: 'last' }
+    if (mode === 'reference') {
+      if (references.busy.value) return { text: '正在保存参考图' }
+      if (!referenceImages.value.length) return { text: '至少添加一张参考图', action: 'reference' }
+      const missingTag = [...prompt.value.matchAll(/<Picture (\d+)>/gi)].find(([, number]) => {
+        const index = Number(number)
+        return index < 1 || index > referenceImages.value.length
+      })
+      if (missingTag) return { text: `${missingTag[0]} 没有对应的参考图`, action: 'prompt' }
     }
-    if (selectedMode.value === 'image' && !hasFirstFrame.value) return '先带入一张首帧图'
-    if (selectedMode.value === 'reference') {
-      if (references.busy.value) return '正在保存参考图'
-      if (!referenceImages.value.length) return '先添加至少一张参考图'
-    }
-    if (driverBusy.value) return '正在准备驱动素材'
-    if (driverKind.value && !driver.value) return driverKind.value === 'audio' ? '请选择角色配音 WAV' : '请选择动作参考视频'
-    if (uploadingImage.value) return '正在准备帧图'
-    if (!promptContent.value) return '选择场景预设、积木或填写镜头描述'
-    if (prompt.value.length > 4000) return '请将镜头描述缩短到 4000 字符以内'
-    if (parsedSeed.value === null) return 'Seed 格式不正确'
-    return `${duration.value} 秒 · ${activeModel.value.label} · 本地生成`
+    if (driverBusy.value) return { text: '正在准备驱动素材' }
+    if (driverKind.value && !driver.value)
+      return { text: driverKind.value === 'audio' ? '还需要角色配音 WAV' : '还需要动作参考视频', action: 'driver' }
+    if (!promptContent.value) return { text: '填写镜头描述，或选择场景预设、积木', action: 'prompt' }
+    if (prompt.value.length > 4000) return { text: '镜头描述最多 4000 字符', action: 'prompt' }
+    if (parsedSeed.value === null) return { text: 'Seed 需为 0 到 2147483647 的整数', action: 'seed' }
+    return null
   })
-
-  const submitDescription = computed(() => {
-    if (jobNeedsReview.value) return '原任务与输入已保留，可重新读取状态或到任务中心核对。'
-    if (jobActive.value) return '请等待当前任务完成，或取消任务。'
-    if (statusLoading.value) return '正在确认本机连接与可用模型，镜头内容可以继续编辑。'
-    if (statusReadError.value) return '请重新检测服务状态。'
-    if (unsupportedMode.value) return '可以先编辑草稿，再到视频引擎设置切换执行路线。'
-    if (activeModel.value && !activeModel.value.executable) return '请在下方更换已支持的模型，当前镜头描述会保留。'
-    if (!status.value?.online) return nativeVideo.value ? activeModel.value?.reason || '在控制面板准备原生运行环境后重新检测。' : '在控制面板启动 ComfyUI 后重新检测。'
-    if (!activeModel.value?.available) return '请补齐右侧列出的模型文件。'
-    return wan.value && wanResolution.value === 720 ? WAN_720_DURATION_LIMIT : ''
-  })
+  const canGenerate = computed(() => !blocker.value)
+  const submitTitle = computed(() => blocker.value?.text ?? `${duration.value} 秒 · ${activeModel.value?.label ?? ''}`)
+  const submitDescription = computed(() => wan.value && wanResolution.value === 720 ? WAN_720_DURATION_LIMIT : '')
 
   async function reconnectVideo() {
     const previousError = reconnectState.value === 'failed' ? statusError.value : ''
@@ -390,7 +379,7 @@ export function useVideoWorkspace() {
         && !submission.request.value && !videoStore.videoTask && !route.query.job
       status.value = next
       statusReadError.value = ''
-      if (newNativeDraft) selectedModelId.value = next.models.find(model => model.available)?.id ?? next.defaults.modelId
+      if (newNativeDraft) selectedModelId.value = next.defaults.modelId
       else if (!next.models.some(model => model.id === selectedModelId.value)) selectedModelId.value = next.defaults.modelId
       const prepared = route.query.preparedModel
       if (typeof prepared === 'string') {
@@ -409,17 +398,33 @@ export function useVideoWorkspace() {
   }
 
   function chooseModel(id: string) {
+    if (submitting.value || selectedMode.value === 'shots') return
+    const model = status.value?.models.find(item => item.id === id && item.executable)
+    if (!model) return
+    modelNotice.value = ''
     selectedModelId.value = id
-    if (selectedMode.value !== 'shots' && activeModel.value?.executable && activeModel.value.modes[0]
-      && !activeModel.value.modes.includes(selectedMode.value)) selectedMode.value = activeModel.value.modes[0]
+    if (!model.modes.includes(selectedMode.value) && model.modes[0]) {
+      selectedMode.value = model.modes[0]
+      modelNotice.value = `已切换为${modes.find(mode => mode.id === selectedMode.value)?.label ?? '适用的创作方式'}。`
+    }
   }
 
   function selectModelForMode() {
     const mode = selectedMode.value
-    if (mode === 'shots' || !status.value || activeModel.value?.modes.includes(mode) && activeModel.value.executable) return
-    const candidates = status.value.models.filter(model => model.executable && model.modes.includes(mode))
-    const model = candidates.find(item => item.available) ?? candidates[0]
-    if (model) selectedModelId.value = model.id
+    if (mode === 'shots' || activeModel.value?.modes.includes(mode) && activeModel.value.executable) return
+    const model = bestModel(matchingModels(mode))
+    if (model) {
+      selectedModelId.value = model.id
+      modelNotice.value = `已切换到 ${model.label}。`
+    }
+  }
+
+  function changeMode(mode: StudioMode) {
+    if (selectedMode.value === mode) return
+    modelNotice.value = ''
+    selectedMode.value = mode
+    if (mode === 'shots' && selectedModelId.value !== 'minimax-h3' && displayedModel.value)
+      modelNotice.value = `分镜使用 ${displayedModel.value.label}。`
   }
 
   const commands = useVideoJobCommands({
@@ -436,11 +441,7 @@ export function useVideoWorkspace() {
   })
   const { submitVideo, cancelJob } = commands
 
-  // 离开图生视频/首尾帧模式时把「跟随原图」复位，避免文字成片带着 original 画幅被后端 400。
-  watch(selectedMode, (mode) => {
-    if (mode !== 'image' && mode !== 'first-last-frame' && aspectRatio.value === 'original') aspectRatio.value = 'landscape'
-    selectModelForMode()
-  })
+  watch(selectedMode, selectModelForMode)
 
   let activatedOnce = false
   let initialRestorePending = true
@@ -526,15 +527,16 @@ export function useVideoWorkspace() {
   })
 
   return {
-    chooseModel, driverKind, driver, driverBusy, chooseDriver, clearDriver: () => { driverSource.value = null },
-    archiveStatus, archiveState, statusLoading, loadStatus, modes, selectedMode, nativeVideo,
-    modeBadge, unsupportedMode, t8State, status, videoImageUrl, clearFirstFrame, hasFirstFrame, hasLastFrame,
+    chooseModel, changeMode, displayedModel, modelNotice, settingNotice, readyAlternative, blocker,
+    driverKind, driver, driverBusy, chooseDriver, clearDriver: () => { driverSource.value = null },
+    statusLoading, loadStatus, modes, selectedMode, nativeVideo,
+    t8State, status, videoImageUrl, clearFirstFrame, hasFirstFrame, hasLastFrame,
     uploadingImage, handleFrameFile, lastFrameUrl, clearLastFrame, prompt, promptMode, promptRecipe, promptPreviewRequest,
     referenceImages, references,
     supportsGeneratedAudio, supportsDialogueAndMusic, supportsNegative, aspectOptions,
     aspectRatio, aspectSize, motion, motionOptions,
     quality, qualities, durationOptions, duration, wan, wanResolution, activeModel, steps, nativeH3Steps, h3Steps: h3.steps,
-    h3DefaultSteps: h3.defaultSteps, h3Issue, videoAttention, h3LightVae, negative,
+    h3DefaultSteps: h3.defaultSteps, h3Issue, videoAttention, chooseAttention: h3.chooseAttention, h3Notice: h3.notice, h3LightVae, negative,
     seedText, canGenerate, submitTitle, submitDescription, submitVideo, submitting,
     environmentState, environmentLabel, statusError: statusFeedback, selectedModelId, job, jobStatusLabel,
     formatTime, progressPercent, formatSeconds, progressWarning, jobErrorReport, cancelling,

@@ -6,6 +6,41 @@ from contextlib import contextmanager, nullcontext
 from huiyu_worker_lifecycle import load_sibling
 
 
+def denoiser(pipeline):
+    reference = getattr(pipeline, "transformer_ref", None)
+    return pipeline.transformer if reference is None else reference
+
+
+def h3_reference_pipeline(pipeline_class, spec):
+    class NativeRef2VAPipeline(pipeline_class):
+        @property
+        def min_duration(self):
+            # The app admits 73-frame previews. They use full VAE chunks, as
+            # do the longer cuts, and retain the requested synchronized audio.
+            return spec["minFrames"] / spec["fps"]
+
+    return NativeRef2VAPipeline(workflow="ref2va")
+
+
+def h3_references(paths, data, control, media, error):
+    from PIL import ImageOps
+    from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3ImageReference
+    short_edge = min(data["width"], data["height"], 544)
+    result = []
+    for index, path in enumerate(paths, 1):
+        control.check()
+        with media.input_image(path, error) as source:
+            image = ImageOps.exif_transpose(source).convert("RGB")
+        width, height = image.size
+        if max(width, height) > 4 * min(width, height):
+            raise error("INVALID_IMAGE", f"参考图 {index} 的宽高比需在 1:4 至 4:1 之间。")
+        image.thumbnail((4 * short_edge, 4 * short_edge))
+        result.append(MiniMaxH3ImageReference(image=image))
+    data["_h3ReferenceShortEdge"] = short_edge
+    data["_h3ReferencePixels"] = sum(round(short_edge**2 * max(ref.image.size) / min(ref.image.size)) for ref in result)
+    return result
+
+
 def load(root, spec, data, control, contract):
     import torch
     import diffusers
@@ -14,28 +49,32 @@ def load(root, spec, data, control, contract):
         kwargs = {"workflow": spec["workflow"]} if spec.get("workflow") else {}
         cls = getattr(diffusers, spec["pipeline"])
         dwd = data.get("h3Decoder") == "dwd"
-        pipeline = load_sibling("h3_piflow").pipeline(cls, data["_videoImage"]) if dwd else cls(**kwargs)
+        if spec.get("workflow") == "ref2va":
+            pipeline = h3_reference_pipeline(cls, spec)
+        else:
+            pipeline = load_sibling("h3_piflow").pipeline(cls, data["_videoImage"]) if dwd else cls(**kwargs)
         index = contract.config(root, root / spec["indexFile"])
         components = {}
-        for name in contract.MANIFEST["layouts"][spec["pipeline"]]:
+        for name in contract.MANIFEST["layouts"][spec.get("layout", spec["pipeline"])]:
             if dwd and name not in pipeline.pretrained_component_names:
                 continue
             control.stage("loading", component=name)
             library, class_name = index[name][:2]
             cls = getattr(transformers if library == "transformers" else diffusers, class_name)
             kwargs = {"local_files_only": True}
-            if name in ("text_encoder", "image_encoder", "transformer", "vae", "audio_vae"):
+            if name in ("text_encoder", "image_encoder", "transformer", "transformer_ref", "vae", "audio_vae"):
                 kwargs.update(torch_dtype=torch.bfloat16, use_safetensors=True)
             if library == "transformers":
                 kwargs["trust_remote_code"] = False
-            if data.get("_h3TurboSteps"):
-                if name == "transformer":
+            if data.get("_h3Packed"):
+                if name in ("transformer", "transformer_ref"):
                     packed = load_sibling("h3_packed")
                     variant = data.get("_h3AccelerationPath")
                     extra = {("fused_path" if data["videoAttention"] == "h3-fused" else "sla_path"): variant} if variant else {}
                     if dwd:
                         extra["dwd_path"] = data["_h3DwdPath"]
-                    components[name] = packed.load_transformer(root, data["steps"], control, contract, **extra)
+                    components[name] = packed.load_transformer(root, data["steps"], control, contract,
+                        component=name, turbo_path=data.get("_h3TurboPath"), **extra)
                     continue
                 if name == "text_encoder":
                     components[name] = load_sibling("h3_text").load_encoder(root, control)
@@ -44,7 +83,7 @@ def load(root, spec, data, control, contract):
                     vae = load_sibling("h3_vae")
                     components[name] = vae.load_vae(root, name, control, contract,
                         lightvae=name == "vae" and data.get("h3Decoder") == "lightvae",
-                        encoder_only=name == "vae" and dwd)
+                        encoder_only=name == "vae" and dwd, model_id=data["modelId"])
                     continue
             component = cls.from_pretrained(str(root / name), **kwargs)
             if name == "text_encoder" and spec["pipeline"] == "MiniMaxH3ModularPipeline":
@@ -76,7 +115,9 @@ def load(root, spec, data, control, contract):
 
 def task_pipeline(pipeline_class, components, parameters, spec, image_conditioned, *, dwd=False):
     if spec.get("blocks"):
-        kwargs = {"workflow": "fl2va" if image_conditioned else "t2va"} if spec["pipeline"] == "MiniMaxH3ModularPipeline" else {}
+        kwargs = {}
+        if spec["pipeline"] == "MiniMaxH3ModularPipeline":
+            kwargs["workflow"] = "fl2va" if image_conditioned else spec["workflow"]
         pipeline = load_sibling("h3_piflow").pipeline(pipeline_class, image_conditioned) if dwd else pipeline_class(**kwargs)
         # A modular workflow creates its own preprocessing components from
         # config, including the keyframe resizer for fl2va.
@@ -97,19 +138,25 @@ def task_pipeline(pipeline_class, components, parameters, spec, image_conditione
 
 
 def placement(components, policy, data, spec, device, backend):
-    local_video = data["modelId"] == "wan2.2-ti2v-5b" or data.get("_h3TurboSteps")
+    # Placement uses one name for the active DiT, independent of the workflow's component slots.
+    if "transformer_ref" in components:
+        components = dict(components)
+        components["transformer"] = components.pop("transformer_ref")
+    local_video = data["modelId"] == "wan2.2-ti2v-5b" or data.get("_h3Packed")
     if local_video and policy == "offload" and backend == "cuda" and device.index in (0, None):
         return load_sibling("video_memory").Residency(components, data)
     return load_sibling("native_memory").Residency(components, policy, device=device)
 
 
 def prepare(pipeline, spec, data):
+    if spec.get("workflow") == "ref2va":
+        pipeline.register_to_config(reference_image_short_edge=data["_h3ReferenceShortEdge"])
     if spec["pipeline"] == "HunyuanVideo15Pipeline":
         from diffusers import ClassifierFreeGuidance
         # The fresh task's guider owns CFG, never the cached model components.
         pipeline.guider = ClassifierFreeGuidance.from_config(pipeline.guider.config, guidance_scale=data["cfg"])
     if (spec["pipeline"] in ("HunyuanVideo15Pipeline", "LTX2Pipeline", "Kandinsky6TI2VAPipeline")
-            or data.get("_h3TurboSteps") and getattr(pipeline, "vae", None) is not None
+            or data.get("_h3Packed") and getattr(pipeline, "vae", None) is not None
             or spec["pipeline"] in ("WanPipeline", "WanAnimate2DistilledModularPipeline")
             and pipeline._huiyu_memory.policy == "offload"):
         pipeline.vae.enable_tiling()
@@ -146,7 +193,7 @@ def observe_scheduler(scheduler, control):
         scheduler.step = original
 
 
-def generate(pipeline, spec, data, control, *, device, image=None, last_frame=None, driving_video=None):
+def generate(pipeline, spec, data, control, *, device, image=None, last_frame=None, driving_video=None, references=None):
     if spec["pipeline"] == "WanAnimate2DistilledModularPipeline":
         return load_sibling("wan_motion").generate(pipeline, data, control, device, image, driving_video)
     import torch
@@ -161,16 +208,16 @@ def generate(pipeline, spec, data, control, *, device, image=None, last_frame=No
     name = spec["pipeline"]
     if name == "MiniMaxH3ModularPipeline":
         context = nullcontext()
-        if data.get("_h3TurboSteps"):
-            context = load_sibling("h3_packed").refine_context(pipeline.transformer, pipeline._huiyu_h3_conditioning)
+        if references is not None:
+            args["references"] = references
+        if data.get("_h3Packed"):
+            context = load_sibling("h3_packed").refine_context(denoiser(pipeline), pipeline._huiyu_h3_conditioning)
             if data.get("h3Decoder") == "dwd":
                 with context:
                     return load_sibling("h3_piflow").generate(pipeline, args, data, control, device, observe_scheduler)
-            # The installed four-step adapter is the 768p release. The eight-step
-            # adapter is the 544p release, whose video noise shift differs.
             pipeline.scheduler.set_shift(float(data["h3VideoShift"]))
             pipeline.audio_scheduler.set_shift(3.0)
-            # MiniMaxH3Scheduler includes zero in its grid. N Turbo evaluations
+            # MiniMaxH3Scheduler includes zero in its grid. N evaluations
             # require N+1 grid points on both the video and audio schedules.
             args["num_inference_steps"] = data["steps"] + 1
         with context, observe_scheduler(pipeline.audio_scheduler, control):

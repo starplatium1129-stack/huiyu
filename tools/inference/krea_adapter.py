@@ -450,7 +450,7 @@ class Residency(mapped.Residency):
                 self.bounded_upload = available is not None and available < missing + self.report["activationReserveBytes"] + GIB
         super().load_record(record)
 
-    def to_cuda(self, source, retain):
+    def to_cuda(self, source, retain, *, mapped_pages=False):
         import torch
         if source.dtype in (torch.float8_e4m3fn, torch.int8):
             value = super().to_cuda(source, retain, mapped_pages=True)
@@ -460,7 +460,7 @@ class Residency(mapped.Residency):
                 self.transport.report["uploads"] += 1
                 self.transport.report["packedBytes"] += source.numel()
             return value
-        return super().to_cuda(source, retain, mapped_pages=self.bounded_upload and not retain)
+        return super().to_cuda(source, retain, mapped_pages=mapped_pages or (self.bounded_upload and not retain))
 
     def close(self):
         try:

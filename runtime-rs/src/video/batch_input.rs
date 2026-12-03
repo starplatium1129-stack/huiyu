@@ -51,13 +51,17 @@ pub(super) fn validate_batch(body: &Value, pack: Option<&native::PackedH3>) -> R
     if catalog::constants()["QUALITIES"].get(quality).is_none() {
         return Err(error(400, "INVALID_PARAMETER", "不支持的画质档位"));
     }
+    let native_references = pack.is_some() && model["id"] == catalog::REF2VA;
     let linked = if body["linkLastFrame"].is_null() {
-        true
+        !native_references
     } else {
         body["linkLastFrame"]
             .as_bool()
             .ok_or_else(|| error(400, "INVALID_PARAMETER", "linkLastFrame 需为布尔值"))?
     };
+    if native_references && linked {
+        return Err(error(400, "MODEL_INPUT_MODE", "参考图分镜不能使用尾帧衔接，请关闭自动衔接。"));
+    }
     let steps = if validation::present(&body["steps"]) {
         validation::integer(&body["steps"]).unwrap_or(0)
     } else { 8 };

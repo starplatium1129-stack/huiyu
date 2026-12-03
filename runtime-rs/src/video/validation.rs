@@ -92,13 +92,17 @@ pub(super) fn duration_for(body: &Value, native: Option<&Value>, h3: bool) -> Re
             }
         })
         .ok_or_else(|| {
-            invalid(if native.is_some() {
-                "所选原生模型不支持此时长"
+            if let Some(spec) = native {
+                let levels = [2, 3, 5, 10, 15].into_iter().filter_map(|seconds| {
+                    let seconds = seconds.to_string();
+                    spec["durationFrames"].get(&seconds).map(|_| seconds)
+                }).collect::<Vec<_>>().join("/");
+                invalid(&format!("所选原生模型支持 {levels} 秒。"))
             } else if h3 && body["modelId"] != catalog::REF2VA {
-                "时长支持 3/5/10/15 秒"
+                invalid("时长支持 3/5/10/15 秒")
             } else {
-                "时长只支持 3 秒或 5 秒"
-            })
+                invalid("时长只支持 3 秒或 5 秒")
+            }
         })
 }
 pub(super) fn validate_motion(body: &Value) -> Result<()> {
@@ -114,6 +118,28 @@ pub(super) fn validate_motion(body: &Value) -> Result<()> {
 }
 pub fn validate(body: &Value, original_size: Option<(u32, u32)>) -> Result<Value> {
     validate_for(body, original_size, None)
+}
+pub(super) fn reference_images(body: &Value, allowed: bool, required: bool, native: bool) -> Result<Vec<Value>> {
+    let Some(value) = body.get("references").filter(|value| !value.is_null()) else {
+        return if required { Err(invalid("请提供 1–9 张参考图")) } else { Ok(Vec::new()) };
+    };
+    if !allowed {
+        return Err(error(400, "MODEL_INPUT_MODE", "所选模型不接收参考图，请切换到 MiniMax H3 · 参考图。"));
+    }
+    let array = value.as_array().filter(|array| (1..=9).contains(&array.len()))
+        .ok_or_else(|| invalid("参考图需为 1–9 张"))?;
+    let mut seen = std::collections::HashSet::new();
+    for item in array {
+        let name = item.as_str().filter(|name| inputs::valid_name(name, true))
+            .ok_or_else(|| invalid("参考图引用格式不受支持"))?;
+        if required && !seen.insert(name) {
+            return Err(invalid("参考图不能重复"));
+        }
+        if !native && name.starts_with("huiyu_video_ref_") {
+            return Err(error(409, "VIDEO_REFERENCE_ENGINE_CHANGED", "参考图来自原生引擎，请在 ComfyUI 模式下重新上传参考图。"));
+        }
+    }
+    Ok(array.clone())
 }
 pub(super) fn validate_for(
     body: &Value,
@@ -168,30 +194,7 @@ pub(super) fn validate_for(
     if native.is_none() {
         validate_frames(body, model)?;
     }
-    let references = if let Some(value) = object.get("references").filter(|v| !v.is_null()) {
-        if !h3 {
-            return Err(error(400, "MODEL_INPUT_MODE", "参考图仅支持 MiniMax H3"));
-        }
-        let array = value
-            .as_array()
-            .filter(|a| !a.is_empty() && a.len() <= 9)
-            .ok_or_else(|| invalid("参考图需为 1—9 张"))?;
-        let mut seen = std::collections::HashSet::new();
-        for item in array {
-            if !item.as_str().is_some_and(|s| inputs::valid_name(s, true)) {
-                return Err(invalid("参考图引用格式不受支持"));
-            }
-            if reference_only && !seen.insert(item.as_str()) {
-                return Err(invalid("参考图不能重复"));
-            }
-        }
-        array.clone()
-    } else {
-        Vec::new()
-    };
-    if reference_only && references.is_empty() {
-        return Err(invalid("请提供 1—9 张参考图"));
-    }
+    let references = reference_images(body, native.map_or(h3, |spec| spec["workflow"] == "ref2va"), reference_only, native.is_some())?;
     if present(&body["dialogue"]) {
         if !h3 {
             return Err(error(400, "MODEL_INPUT_MODE", "对白仅支持 MiniMax H3"));
@@ -236,8 +239,11 @@ pub(super) fn validate_for(
     } else {
         8
     };
-    if reference_only && (body.get("steps").is_some_and(|steps| steps != 20) || quality == "fine") {
+    if native.is_none() && reference_only && (body.get("steps").is_some_and(|steps| steps != 20) || quality == "fine") {
         return Err(invalid("参考图模式使用 20 步，支持快速或标准画质"));
+    }
+    if native.and_then(|spec| spec["qualities"].as_array()).is_some_and(|items| !items.iter().any(|item| item == quality)) {
+        return Err(invalid("所选原生模型不支持此画质档位"));
     }
     if native.is_none() && !reference_only && ![4, 8].contains(&steps) {
         return Err(invalid("步数只支持 4（极速）或 8（标准）"));

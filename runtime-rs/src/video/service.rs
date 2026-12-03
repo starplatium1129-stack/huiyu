@@ -61,10 +61,13 @@ impl Service {
         self.backend.bind_control(control);
     }
     pub(super) fn uses_native_model(&self, id: &Value) -> bool {
-        id != catalog::REF2VA && (self.backend.native_enabled() || id == crate::studio_workflows::MODEL || id == crate::studio_workflows::DIALOGUE)
+        self.backend.native_enabled() || id == crate::studio_workflows::MODEL || id == crate::studio_workflows::DIALOGUE
     }
     fn upload_destination(&self, kind: crate::images::ImageKind) -> (PathBuf, crate::images::ImageKind) {
         use crate::images::ImageKind;
+        if self.backend.native_enabled() && matches!(kind, ImageKind::VideoReference) {
+            return (inputs::native_root(&self.config), ImageKind::NativeVideoReference);
+        }
         if matches!(kind, ImageKind::StudioAudio) || (self.backend.native_enabled() && matches!(kind, ImageKind::DrivingAudio)) {
             return (inputs::native_root(&self.config), ImageKind::StudioAudio);
         }
@@ -177,8 +180,8 @@ impl Service {
             || raw["drivingAudio"].as_str().is_some_and(|s| s.starts_with("huiyu_video_audio_"))) {
             return Err(error(409,"NATIVE_VIDEO_REQUIRED","请在控制室选择本机原生推理后生成分镜视频"));
         }
-        let size = if raw["aspectRatio"] == "original" {
-            Some(inputs::size(&self.config, raw["image"].as_str().unwrap_or("")).await?)
+        let size = if raw["aspectRatio"] == "original" && let Some(name) = raw["image"].as_str() {
+            Some(inputs::size(&self.config, name).await?)
         } else {
             None
         };
@@ -232,9 +235,11 @@ impl Service {
         let first = originals.frame(&input["image"])?;
         let last = originals.frame(&input["lastFrame"])?;
         let driver = originals.frame(input.get("drivingAudio").unwrap_or(&input["drivingVideo"]))?;
+        let references = originals.references(&input["references"])?;
         let mut plan = generation::native::adapters::plan(settings, input, first).await?;
         *plan.last_frame.get_mut().unwrap() = last;
         *plan.driving_media.get_mut().unwrap() = driver;
+        *plan.reference_images.get_mut().unwrap() = references;
         let backend = self.backend.prepare_native(plan, permit, cancel)?;
         Ok(Prepared { backend, originals })
     }
@@ -384,17 +389,7 @@ impl Service {
     pub async fn get_status(&self) -> Result<Value> {
         let root = self.config.ai_workspace_root.join("ComfyUI/models");
         if self.backend.native_enabled() {
-            let (native, reference) = tokio::join!(native::status(&self.backend), async {
-                let model = tokio::task::spawn_blocking(move || resources::reference_model(&root)).await
-                    .map_err(|_| error(503, "VIDEO_STATUS_UNAVAILABLE", "参考图模型检查未完成"))?;
-                let t8 = model["available"] == true && self.t8(&self.shutdown).await;
-                Ok::<_, ApiError>(resources::reference_readiness(model, t8))
-            });
-            let mut status = native?;
-            let reference = reference?;
-            if reference["available"] == true { status["online"] = json!(true); }
-            status["models"].as_array_mut().unwrap().push(reference);
-            return Ok(status);
+            return native::status(&self.backend).await;
         }
         // One filesystem job per poll, alongside the existing network probes.
         // Every request still inspects the current model files.

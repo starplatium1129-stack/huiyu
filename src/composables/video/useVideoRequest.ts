@@ -1,4 +1,4 @@
-import { computed, shallowRef, ref, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
+import { computed, shallowRef, ref, watch, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
 import { WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type WanResolution } from '@/api/videoApi'
 import { DirectRequestRejected } from '@/api/directImageApi'
@@ -13,36 +13,83 @@ import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/stor
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
 
 export type StudioMode = VideoMode | 'shots'
+export const h3StepLabels = { 2: 'pi-H3 DWD · 2 步', 4: 'Turbo · 4 步', 8: 'Turbo · 8 步', 20: '标准 · 20 步' }
+const needsFourSteps = (attention?: VideoAttention) => attention === 'h3-sla' || attention === 'h3-fused'
 
 /** Keep the user's choice separate from the default resolved for this machine. */
 export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>, attention?: Ref<VideoAttention>) {
-  const choice = ref<H3StepChoice>('auto')
+  const preferredSteps = ref<H3StepChoice>('auto')
   const lightVae = ref(true)
-  const fourOnly = computed(() => attention?.value === 'h3-sla' || attention?.value === 'h3-fused')
-  const defaultSteps = computed<H3Steps>(() => model.value?.h3Dwd && !fourOnly.value ? 2 : model.value?.turboSteps?.[0] ?? 4)
+  const notice = ref('')
+  const fourOnly = computed(() => needsFourSteps(attention?.value))
+  const packed = computed(() => model.value?.family === 'minimax-h3' && model.value.turboSteps !== undefined)
+  const supportsSteps = (steps: H3Steps) => steps === 2 ? !!model.value?.h3Dwd
+    : steps === 20 ? model.value?.h3StandardSteps === 20 : model.value?.turboSteps?.includes(steps) === true
+  const defaultSteps = computed<H3Steps>(() => {
+    if (fourOnly.value) return 4
+    if (model.value?.h3Dwd) return 2
+    const reported = model.value?.defaults?.steps
+    if (reported && supportsSteps(reported)) return reported
+    return model.value?.h3StandardSteps ?? model.value?.turboSteps?.[0] ?? 4
+  })
+  const choice = computed({
+    get: () => preferredSteps.value,
+    set: (value: H3StepChoice) => {
+      preferredSteps.value = value
+      const resetAttention = !!attention && fourOnly.value && value !== 'auto' && value !== 4
+      if (attention && resetAttention) {
+        attention.value = 'auto'
+      }
+      notice.value = value === 2
+        ? `已启用 DWD 两步解码。${resetAttention ? '注意力改为自动。' : ''}`
+        : resetAttention ? '注意力改为自动，以匹配所选步数。' : ''
+    },
+  })
   const steps = computed(() => choice.value === 'auto' ? defaultSteps.value : choice.value)
+  function chooseAttention(value: VideoAttention) {
+    if (!attention) return
+    notice.value = ''
+    if (needsFourSteps(value) && steps.value !== 4) {
+      preferredSteps.value = 4
+      notice.value = '所选注意力需要 4 步 Turbo，已调整采样。'
+    }
+    attention.value = value
+  }
+  watch([model, preferredSteps, () => attention?.value], ([current]) => {
+    if (!current) return
+    const changes: string[] = []
+    if (attention && (current.attentionModes && !current.attentionModes.includes(attention.value)
+      || attention.value.startsWith('h3-') && !current.attentionModes?.includes(attention.value))) {
+      attention.value = 'auto'
+      changes.push('注意力改为自动')
+    }
+    if (current.available && packed.value && preferredSteps.value !== 'auto' && !supportsSteps(preferredSteps.value)) {
+      preferredSteps.value = 'auto'
+      changes.push(`采样改为${h3StepLabels[defaultSteps.value]}`)
+    }
+    if (fourOnly.value && preferredSteps.value !== 'auto' && preferredSteps.value !== 4) {
+      preferredSteps.value = 4
+      changes.push('采样调为 4 步 Turbo')
+    }
+    if (changes.length) notice.value = `${changes.join('，')}。`
+  })
   const issue = computed(() => {
-    if (model.value?.id !== 'minimax-h3') return ''
-    if (steps.value === 2 && !model.value.h3Dwd) return '2 步 pi-H3 DWD 权重尚未就绪，请导入权重或选择 Turbo 配方。'
+    if (!packed.value) return ''
     if (fourOnly.value && steps.value !== 4) return '当前稀疏注意力需要 4 步 Turbo，请切换采样配方或注意力。'
-    if (attention?.value.startsWith('h3-') && !model.value.attentionModes?.includes(attention.value))
-      return '草稿所选的 H3 注意力尚未就绪，请重新选择注意力。'
-    if (steps.value !== 2 && model.value.turboSteps && !model.value.turboSteps.includes(steps.value))
-      return `${steps.value} 步 Turbo 权重尚未就绪，请选择已安装的配方。`
+    if (!supportsSteps(steps.value)) return `${h3StepLabels[steps.value]}尚未就绪，请选择已安装的配方。`
     return ''
   })
   const input = computed<{ steps?: H3Steps; h3Decoder?: H3Decoder }>(() => {
-    if (model.value?.id !== 'minimax-h3') return {}
+    if (!packed.value) return {}
     if (choice.value === 'auto' && !fourOnly.value) return {}
     if (steps.value === 2) return { steps: 2, h3Decoder: 'dwd' }
-    if (!model.value.turboSteps) return {}
-    return { steps: steps.value, h3Decoder: lightVae.value && model.value.h3LightVae ? 'lightvae' : 'original' }
+    return { steps: steps.value, h3Decoder: lightVae.value && model.value?.h3LightVae ? 'lightvae' : 'original' }
   })
-  return { choice, lightVae, steps, defaultSteps, issue, input }
+  return { choice, chooseAttention, lightVae, steps, defaultSteps, issue, notice, input }
 }
 
 export function useVideoModeOptions(
-  status: Ref<VideoStatusResponse | null>, statusLoading: Ref<boolean>, statusReadError: Ref<string>,
+  status: Ref<VideoStatusResponse | null>,
   selectedMode: Ref<StudioMode>, quality: Ref<VideoDefaults['quality']>, activeModel: Readonly<Ref<VideoModelStatus | null>>,
   wanResolution: Ref<WanResolution>,
 ) {
@@ -60,28 +107,6 @@ export function useVideoModeOptions(
     { id: 'natural', label: '自然动作' },
     { id: 'expressive', label: '表现动作' },
   ]
-
-  // H3 readiness controls generation, never access to draft editing or recovery.
-  const shotsModeReady = computed(() =>
-    status.value?.models.some(model => model.id === 'minimax-h3' && model.available
-      && (status.value?.provider !== 'native' || model.h3Dwd !== undefined)) === true)
-
-  const unsupportedMode = computed(() => {
-    const mode = selectedMode.value
-    return mode !== 'shots' && !!status.value && !status.value.models.some(model => model.executable && model.modes.includes(mode))
-  })
-
-  const modeBadge = computed(() => {
-    const mode = selectedMode.value
-    if (statusLoading.value) return '检测中 · 可编辑'
-    if (statusReadError.value) return '待重新检测 · 可编辑'
-    if (!status.value) return '待检测'
-    if (unsupportedMode.value) return '当前引擎暂不支持 · 可编辑'
-    const modelReady = mode === 'shots' ? shotsModeReady.value
-      : status.value.models.some(model => model.executable && model.available && model.modes.includes(mode))
-    if (!modelReady) return '待装权重 · 可编辑'
-    return status.value.online ? '可生成' : '离线 · 可编辑'
-  })
 
   const aspectOptions = computed(() => {
     const base: Array<{ id: VideoDefaults['aspectRatio']; label: string }> = [
@@ -116,7 +141,7 @@ export function useVideoModeOptions(
     const options = activeModel.value?.durations ?? (activeModel.value?.id === 'minimax-h3' ? [3, 5, 10, 15] : [3, 5])
     return wan.value && wanResolution.value === 720 ? options.filter(seconds => seconds <= WAN_720_MAX_SECONDS) : options
   })
-  return { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan }
+  return { modes, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan }
 }
 
 type Result = VideoJob | VideoBatch

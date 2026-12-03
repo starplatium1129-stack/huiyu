@@ -9,7 +9,7 @@ static INPUT: LazyLock<Regex> = LazyLock::new(|| {
     .unwrap()
 });
 static REFERENCE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)^aics_video_ref_[a-f0-9]{16,40}\.(?:png|jpg|jpeg|webp)$").unwrap()
+    Regex::new(r"(?i)^(?:aics|huiyu)_video_ref_[a-f0-9]{16,40}\.(?:png|jpg|jpeg|webp)$").unwrap()
 });
 static MOTION: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^aics_video_motion_[a-f0-9]{40}\.mp4$").unwrap());
@@ -51,6 +51,11 @@ pub(super) struct Captured {
     pub originals: Vec<Original>,
 }
 impl Captured {
+    pub fn references(&self, names: &Value) -> Result<Vec<generation::native::InputFile>> {
+        names.as_array().into_iter().flatten().map(|name| {
+            self.frame(name)?.ok_or_else(|| error(409, "TASK_INPUT_MISSING", "找不到已接收的参考图"))
+        }).collect()
+    }
     pub fn frame(&self, name: &Value) -> Result<Option<generation::native::InputFile>> {
         name.as_str()
             .map(|name| {
@@ -58,7 +63,7 @@ impl Captured {
                     .iter()
                     .find(|original| original.name == name)
                     .map(|original| original.file.clone())
-                    .ok_or_else(|| error(409, "TASK_INPUT_MISSING", "找不到已接收的关键帧"))
+                    .ok_or_else(|| error(409, "TASK_INPUT_MISSING", "找不到已接收的图片或驱动素材"))
             })
             .transpose()
     }
@@ -92,7 +97,7 @@ pub(super) fn native_root(config: &Config) -> PathBuf {
     config.runtime_root.join("inputs/studio-video")
 }
 fn input_root(config: &Config, name: &str) -> PathBuf {
-    if name.starts_with("huiyu_video_frame_") || name.starts_with("huiyu_video_audio_") {
+    if name.starts_with("huiyu_video_frame_") || name.starts_with("huiyu_video_audio_") || name.starts_with("huiyu_video_ref_") {
         native_root(config)
     } else {
         config.ai_workspace_root.join("ComfyUI/input")

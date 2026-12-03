@@ -228,11 +228,15 @@ def model_identity(root, model_id, control, *, moss_weight_precision="auto", mos
                 identity = converted_identity(root, receipt, recipe["convertedFiles"], control)
                 if identity:
                     return identity
-        if model_id == "minimax-h3" and spec and contract.local_h3(root, model):
+        if model.get("localPack") and spec and contract.local_h3(root, model, model_id) is not None:
             pack = model["localPack"]
             assets = [row for row in pack["files"] if not row.get("optional") or (root / row["path"]).exists()]
             configs = [row for row in spec["files"] if row["path"] in pack["configs"]]
-            extras = sibling("import_h3").prepared_accelerators(root) if (root / "accelerators").is_dir() else {}
+            extras = sibling("import_h3").prepared_accelerators(root, model_id)
+            # Managed Ref2VA receipts bind the preset file list at download time.
+            # Fold in separately verified accelerators under the same model lease.
+            if receipt.get("scope") == "downloaded-files-sha256":
+                receipt = {**receipt, "files": spec["files"]}
             identity = converted_identity(root, receipt, [*assets, *configs], control,
                                           verified_extras=[row for rows in extras.values() for row in rows])
             if identity:

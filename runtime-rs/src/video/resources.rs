@@ -1,6 +1,10 @@
 use super::*;
 use generation::{ComfyPlan, MediaKind};
 pub(super) fn requirements(config: &Config, input: &Value, t8: bool) -> Result<Vec<PathBuf>> {
+    let names = inputs::names(input);
+    if names.iter().any(|name| name.starts_with("huiyu_video_ref_")) {
+        return Err(error(409, "VIDEO_REFERENCE_ENGINE_CHANGED", "此任务使用原生参考图。请切回原生引擎，或重新提交 ComfyUI 任务。"));
+    }
     if generation::truthy(&input["references"]) && !t8 {
         return Err(error(
             503,
@@ -22,7 +26,7 @@ pub(super) fn requirements(config: &Config, input: &Value, t8: bool) -> Result<V
                 .join(r[1].as_str().unwrap())
         })
         .collect::<Vec<_>>();
-    for name in inputs::names(input) {
+    for name in names {
         resources.push(inputs::path(config, name)?);
     }
     Ok(resources)
@@ -34,9 +38,6 @@ pub(super) fn local_models(root: PathBuf) -> Vec<Value> {
         .iter()
         .map(|model| available(&root, model))
         .collect()
-}
-pub(super) fn reference_model(root: &std::path::Path) -> Value {
-    available(root, catalog::model(catalog::REF2VA).unwrap())
 }
 pub(super) fn reference_readiness(mut model: Value, t8: bool) -> Value {
     if model["available"] == true && !t8 {
