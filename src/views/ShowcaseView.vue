@@ -7,7 +7,7 @@
       <div class="hero-actions tw:flex tw:gap-s-2 tw:flex-wrap"><button class="btn btn-primary" type="button" :disabled="manifestLoading || !filtered.length" @click="openRandom"><ArchiveIcon name="spark" /> 随机样张</button><RouterLink to="/scene-explorer" class="btn btn-ghost"><ArchiveIcon name="scene" />场景画廊</RouterLink><button class="btn btn-ghost showcase-refresh" type="button" :disabled="manifestLoading" :aria-label="manifestLoading ? '正在读取画册' : '刷新画册'" @click="loadManifest(true)"><ArchiveIcon name="refresh" /></button></div>
     </header>
 
-    <div class="browse-toolbar showcase-toolbar" :class="{ 'is-albums': albumsOpen }" aria-label="样张筛选" data-reveal>
+    <div class="browse-toolbar showcase-toolbar" :class="{ 'is-albums': albumsOpen }" data-fluid-glass="regular" data-liquid-only v-glass-optics aria-label="样张筛选" data-reveal>
       <div class="search-row tw:flex tw:items-center tw:gap-s-3 tw:flex-wrap">
         <div class="showcase-browse-modes studio-segments" role="group" aria-label="画册浏览方式"><AnimatedSelection /><button class="filter-pill" type="button" :class="{ active: !albumsOpen }" :aria-pressed="!albumsOpen" @click="showImages">{{ !selectedAlbum && typeFilter === 'all' ? '全部样张' : '画册样张' }}</button><button class="filter-pill" type="button" :class="{ active: albumsOpen }" :aria-pressed="albumsOpen" @click="showAlbums"><ArchiveIcon name="book" />按画册 <span>{{ albums.length }}</span></button></div>
         <StudioSearch v-show="!albumsOpen" ref="searchInput" v-model="searchQuery" class="search-field" id="showcaseSearch" label="搜索画册" placeholder="搜索样张、角色或场景…" />
@@ -94,7 +94,7 @@
             :src="imgSrc(currentEntry)" :preview-src="viewerSurface.previewSrc.value" :thumbnail-for="thumbSrc" :title="entry => entry.title"
             @select="openViewer(filtered[$event].id)" @close="closeViewer" @toggle-original="toggleOriginalViewer" @dismiss-info="closeViewerInfo"
             @error="viewerImageFailed = true" @close-button="viewerClose = $event">
-            <template #tools><button ref="viewerInfoToggle" class="viewer-info-toggle" data-fluid-glass type="button" aria-label="作品信息" aria-controls="showcase-viewer-info" :aria-expanded="viewerInfoOpen" @click="openViewerInfo"><ArchiveIcon name="info" /></button></template>
+            <template #tools><button ref="viewerInfoToggle" class="viewer-info-toggle" data-fluid-glass="clear" v-glass-optics type="button" aria-label="作品信息" aria-controls="showcase-viewer-info" :aria-expanded="viewerInfoOpen" @click="openViewerInfo"><ArchiveIcon name="info" /></button></template>
           </ArtworkViewerStage>
           <aside id="showcase-viewer-info" ref="viewerInfoEl" class="viewer-info" :style="viewerCharacterStyle" :inert="narrowViewer && !viewerInfoOpen" :aria-hidden="narrowViewer && !viewerInfoOpen ? true : undefined" aria-labelledby="showcase-viewer-title">
             <header class="viewer-info-header"><span class="viewer-kicker">参考画册</span><button ref="viewerInfoClose" class="viewer-info-close" type="button" @click="closeViewerInfo"><ArchiveIcon name="close" />关闭信息</button></header>
@@ -150,6 +150,7 @@ import ShowcaseAlbums from '@/components/showcase/ShowcaseAlbums.vue'
 import ShowcaseSampleCard from '@/components/showcase/ShowcaseSampleCard.vue'
 import ShowcaseLoadingGrid from '@/components/showcase/ShowcaseLoadingGrid.vue'
 import { useShowcaseView } from '@/composables/useShowcaseView'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const StudioSelect = defineAsyncComponent(() => import('@/components/ui/StudioSelect.vue'))
 const filtersVisited = ref(false)

@@ -314,38 +314,42 @@ def validate(job):
         raise AdapterError("INVALID_PARAMETER", "Turbo requires its declared step count and guidance")
     if spec["family"] == "qwen-image" and bool(negative) != (result["cfg"] > 1):
         raise AdapterError("INVALID_PARAMETER", "Qwen negative prompt requires cfg > 1; empty negative requires cfg <= 1")
+    references = job.get("referenceImagePaths", [])
+    if not isinstance(references, list):
+        raise AdapterError("INVALID_PARAMETER", "参考图路径必须为列表。")
+    if references and (len(references) > 3 or spec["family"] not in ("qwen-image", "keyframe")
+                       or not job.get("inputImagePath")):
+        raise AdapterError("UNSUPPORTED_OPTION", "此模型无法使用所选参考图。多图编辑支持一张底图和最多三张附图。")
+    seen = set()
     if job.get("inputImagePath") is not None:
         supported = "image" in spec["modes"] if is_video else spec["edit"]
         if not supported or not isinstance(job["inputImagePath"], str) or not Path(job["inputImagePath"]).is_absolute():
             raise AdapterError("UNSUPPORTED_OPTION", "This model requires a supported local image input")
         first = Path(job["inputImagePath"])
-        safe_file(first.parent.resolve(), first)
+        seen.add(safe_file(first.parent.resolve(), first))
     if job.get("lastFramePath") is not None:
         last = job["lastFramePath"]
         if (not job.get("inputImagePath") or "first-last-frame" not in spec["modes"]
                 or not isinstance(last, str) or not Path(last).is_absolute()):
             raise AdapterError("UNSUPPORTED_OPTION", "A last frame requires a supported first/last-frame model and first frame")
         safe_file(Path(last).parent.resolve(), Path(last))
-    references = job.get("referenceImagePaths", [])
     if spec.get("runner") == "wan-a14b-sd" and not job.get("inputImagePath"):
         raise AdapterError("INVALID_PARAMETER", "Wan A14B 图生视频需要首帧。")
     if spec.get("runner") == "wan-a14b-sd" and result["width"] * result["height"] > 1280 * 720:
         raise AdapterError("INVALID_PARAMETER", "Wan A14B 的 16GB 配方最大支持 720p。")
     if spec.get("runner") == "sd-cpp" and not job.get("inputImagePath"):
         raise AdapterError("INVALID_PARAMETER", "关键帧编辑需要一张底图。")
-    if (not isinstance(references, list) or len(references) > 3
-            or references and (spec["family"] not in ("qwen-image", "keyframe") or not job.get("inputImagePath"))):
-        raise AdapterError("UNSUPPORTED_OPTION", "此模型无法使用所选参考图。多图编辑支持一张底图和最多三张附图。")
-    seen = {job.get("inputImagePath")}
     for path in references:
-        if (not isinstance(path, str) or not Path(path).is_absolute() or not Path(path).is_file() or path in seen):
-            raise AdapterError("INVALID_PARAMETER", "Expected distinct host-owned reference images")
-        safe_file(Path(path).parent.resolve(), Path(path))
-        seen.add(path)
+        if not isinstance(path, str) or not Path(path).is_absolute() or not Path(path).is_file():
+            raise AdapterError("INVALID_PARAMETER", "参考图需为宿主提供的本机图片文件。")
+        reference = safe_file(Path(path).parent.resolve(), Path(path))
+        if reference in seen:
+            raise AdapterError("INVALID_PARAMETER", "参考图不能重复或与底图相同。")
+        seen.add(reference)
     suffix = ".mp4" if spec["media"] == "video" else ".png"
     if not isinstance(job.get("outputPath"), str) or not Path(job["outputPath"]).is_absolute() or Path(job["outputPath"]).suffix != suffix:
         raise AdapterError("INVALID_OUTPUT", f"Expected a host-selected absolute {suffix} output")
-    if spec["media"] == "video":
+    if is_video:
         attention = data.get("videoAttention", "auto")
         modes = spec.get("attentionModes", ("auto", "sdpa", "sage", "flash2"))
         if attention not in modes and attention not in spec.get("localPack", {}).get("attentionModes", ()):
@@ -353,6 +357,11 @@ def validate(job):
         result["videoAttention"] = attention
         result["_videoImage"] = job.get("inputImagePath") is not None
         result["frames"] = number(data, "frames", None, spec["minFrames"], spec["maxFrames"], True)
+        if spec.get("runner") == "wan-a14b-sd":
+            pixels = result["width"] * result["height"]
+            tokens = (result["width"] // 16) * (result["height"] // 16) * ((result["frames"] + 3) // 4)
+            if tokens > 52_000 or (pixels >= 960 * 960 and result["frames"] > 49):
+                raise AdapterError("INVALID_PARAMETER", "Wan A14B 720p 在 16GB 显存配方下支持 2 秒或 3 秒；5 秒请切换 480p。")
         if (result["frames"] - spec["frameOffset"]) % spec["frameMultiple"] or data.get("fps") != spec["fps"]:
             raise AdapterError("INVALID_PARAMETER", "Video frame count/rate does not match this model")
         if result["cfg"] != spec["cfg"] or ("audioFrames" not in data and result["frames"] not in spec["durationFrames"].values()):

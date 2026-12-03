@@ -10,7 +10,13 @@ use image::{
     imageops::FilterType,
 };
 use serde_json::Value;
-use std::{collections::VecDeque, fs, io::Write, path::Path, sync::{Mutex, OnceLock}};
+use std::{
+    fs,
+    io::Write,
+    num::NonZeroUsize,
+    path::Path,
+    sync::{Mutex, OnceLock},
+};
 
 static DECODERS: OnceLock<queue::Queue> = OnceLock::new();
 
@@ -26,37 +32,77 @@ pub struct DerivativeResponse {
     pub image: Option<Derivative>,
 }
 
-#[derive(Default)]
-pub(super) struct Cache(Mutex<VecDeque<(String, Derivative)>>);
+pub(super) struct Cache(Mutex<CacheInner>);
+
+struct CacheInner {
+    entries: lru::LruCache<String, Derivative>,
+    bytes: usize,
+}
+
+impl Default for Cache {
+    fn default() -> Self {
+        Self(Mutex::new(CacheInner {
+            entries: lru::LruCache::new(NonZeroUsize::new(Self::MAX_ENTRIES).unwrap()),
+            bytes: 0,
+        }))
+    }
+}
 
 impl Cache {
-    const MAX_BYTES: usize = 24 * 1024 * 1024;
-    const MAX_ENTRIES: usize = 128;
+    const MAX_BYTES: usize = 48 * 1024 * 1024;
+    const MAX_ENTRIES: usize = 512;
 
     fn get(&self, key: &str) -> Option<Derivative> {
-        let mut entries = self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let index = entries.iter().position(|(entry_key, _)| entry_key == key)?;
-        let entry = entries.remove(index)?;
-        let value = entry.1.clone();
-        entries.push_back(entry);
-        Some(value)
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .entries
+            .get(key)
+            .cloned()
     }
 
     fn put(&self, key: String, value: Derivative) {
-        if value.bytes.len() > Self::MAX_BYTES { return; }
-        let mut entries = self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        entries.retain(|(entry_key, _)| entry_key != &key);
-        let mut total = value.bytes.len() + entries.iter().map(|(_, entry)| entry.bytes.len()).sum::<usize>();
-        while entries.len() >= Self::MAX_ENTRIES || total > Self::MAX_BYTES {
-            let Some((_, old)) = entries.pop_front() else { break };
-            total -= old.bytes.len();
+        if value.bytes.len() > Self::MAX_BYTES {
+            return;
         }
-        entries.push_back((key, value));
+        let mut inner = self
+            .0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some(old) = inner.entries.pop(&key) {
+            inner.bytes = inner.bytes.saturating_sub(old.bytes.len());
+        }
+        while inner.entries.len() >= Self::MAX_ENTRIES
+            || inner.bytes + value.bytes.len() > Self::MAX_BYTES
+        {
+            let Some((_, old)) = inner.entries.pop_lru() else {
+                break;
+            };
+            inner.bytes = inner.bytes.saturating_sub(old.bytes.len());
+        }
+        inner.bytes += value.bytes.len();
+        inner.entries.put(key, value);
     }
 
     pub(super) fn forget(&self, source_hash: &str) {
-        self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
-            .retain(|(key, _)| !key.rsplit_once('/').is_some_and(|(_, file)| file.starts_with(source_hash)));
+        let mut inner = self
+            .0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let keys: Vec<String> = inner
+            .entries
+            .iter()
+            .filter_map(|(key, _)| {
+                key.rsplit_once('/')
+                    .is_some_and(|(_, file)| file.starts_with(source_hash))
+                    .then(|| key.clone())
+            })
+            .collect();
+        for key in keys {
+            if let Some(old) = inner.entries.pop(&key) {
+                inner.bytes = inner.bytes.saturating_sub(old.bytes.len());
+            }
+        }
     }
 }
 
@@ -125,15 +171,6 @@ pub(super) async fn read_binary(
         return Ok(Some(DerivativeResponse { etag, immutable, image: None }));
     }
     let root = storage.root.clone();
-    let source = match tokio::select! { biased;
-        _ = cancelled.cancelled() => return Err(super::unavailable()),
-        verified = storage.verification.verify(root.clone(), source, storage.sender.clone()) => verified,
-    } {
-        Ok(verified) => verified.media,
-        Err(error) if error.status.as_u16() == 404 => return Ok(None),
-        Err(error) => return Err(error),
-    };
-    let response = move |image| DerivativeResponse { etag, immutable, image: Some(image) };
     let suffix = if width == 560 {
         String::new()
     } else {
@@ -141,29 +178,77 @@ pub(super) async fn read_binary(
     };
     let relative = format!("cache/{version}/{}{suffix}.{extension}", source.sha256);
     let memory = storage.derivatives.clone();
-    if let Some(value) = memory.get(&relative) { return Ok(Some(response(value))); }
+    if let Some(value) = memory.get(&relative) {
+        match tokio::select! { biased;
+            _ = cancelled.cancelled() => return Err(super::unavailable()),
+            present = storage.verification.check_source_present(root.clone(), &source) => present,
+        } {
+            Ok(true) => {
+                return Ok(Some(DerivativeResponse {
+                    etag,
+                    immutable,
+                    image: Some(value),
+                }));
+            }
+            Ok(false) => {}
+            Err(error) if error.status.as_u16() == 404 => {
+                memory.forget(&source.sha256);
+                return Ok(None);
+            }
+            Err(error) => return Err(error),
+        }
+    }
     let owner = storage.sender.clone();
     let (cache_root, cache_relative, read_cancel) =
         (root.clone(), relative.clone(), cancelled.clone());
-    let (cache, cached, reader, owner) = tokio::task::spawn_blocking(move || {
-        // Warm reads still validate every ancestor. Keep their lifetime with
-        // the worker too, so close drains an abandoned filesystem read.
+    let source_path = source.path.clone();
+    let source_bytes = source.total_bytes;
+    let source_relative = source_path
+        .strip_prefix(root.as_path())
+        .map_err(|_| super::invalid("Media path escapes workspace"))?
+        .to_path_buf();
+    let (cache, cached, source_ok, source_missing, reader, owner) = tokio::task::spawn_blocking(move || {
+        // Warm reads validate ancestors + source presence before falling back to full SHA-256.
         if read_cancel.is_cancelled() {
             return Err(super::unavailable());
+        }
+        schema::safe(&cache_root, &source_relative)?;
+        let (source_ok, source_missing) = match fs::metadata(&source_path) {
+            Ok(meta) if meta.is_file() => (meta.len() == source_bytes, false),
+            Ok(_) => (false, false),
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => (false, true),
+            Err(err) => return Err(err.into()),
+        };
+        if source_missing || !source_ok {
+            let cache = schema::safe(&cache_root, Path::new(&cache_relative))?;
+            return Ok::<_, ApiError>((cache, None, source_ok, source_missing, reader, owner));
         }
         let cache = schema::safe(&cache_root, Path::new(&cache_relative))?;
         let cached = read_cached(&cache)?;
         if read_cancel.is_cancelled() {
             return Err(super::unavailable());
         }
-        Ok::<_, ApiError>((cache, cached, reader, owner))
+        Ok::<_, ApiError>((cache, cached, true, false, reader, owner))
     })
     .await
     .map_err(|_| worker_failed())??;
-    if let Some(value) = cached {
+    if source_missing {
+        memory.forget(&source.sha256);
+        return Ok(None);
+    }
+    let response = move |image| DerivativeResponse { etag, immutable, image: Some(image) };
+    if source_ok && let Some(value) = cached {
         memory.put(relative, value.clone());
         return Ok(Some(response(value)));
     }
+    let source = match tokio::select! { biased;
+        _ = cancelled.cancelled() => return Err(super::unavailable()),
+        verified = storage.verification.verify(root.clone(), source, owner.clone()) => verified,
+    } {
+        Ok(verified) => verified.media,
+        Err(error) if error.status.as_u16() == 404 => return Ok(None),
+        Err(error) => return Err(error),
+    };
     let queue = DECODERS.get_or_init(queue::Queue::new);
     // Coalesce the same workspace/hash/cache-version before taking a decoder
     // slot. Otherwise two windows can both miss the cache and decode it twice.

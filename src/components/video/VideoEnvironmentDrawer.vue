@@ -24,7 +24,7 @@
             <strong>{{ activeModel.label }}</strong>
             <p>{{ activeModel.summary }}</p>
           </div>
-          <p v-if="nativeVideo && !activeModel.available && activeModel.reason" class="video-install-note">当前原因：{{ activeModel.reason }}</p>
+          <p v-if="!activeModel.available && activeModel.reason" class="video-install-note">{{ activeModel.reason }}</p>
           <template v-if="nativeVideo && !activeModel.available && activeModel.requirements.length">
             <p class="video-install-note">准备 {{ activeModel.label }} 需要：</p>
             <ul class="video-missing-list"><li v-for="requirement in activeModel.requirements" :key="requirement">{{ requirement }}</li></ul>
@@ -41,7 +41,7 @@
           </p>
         </template>
         <div class="video-env-links">
-          <RouterLink v-if="status && !nativeVideo && !status.online" class="btn btn-ghost btn-sm" :to="comfyControlTarget">打开服务与连接</RouterLink>
+          <RouterLink v-if="status && !nativeVideo && (!status.online || selectedMode === 'reference' && !activeModel?.available)" class="btn btn-ghost btn-sm" :to="comfyControlTarget">打开服务与连接</RouterLink>
           <RouterLink class="btn btn-ghost btn-sm" :to="videoControlTarget">
             {{ nativeVideo && !activeModel?.available ? '准备视频运行环境' : '视频引擎设置' }}
           </RouterLink>

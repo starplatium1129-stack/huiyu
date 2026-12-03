@@ -97,8 +97,8 @@ function useRandomInspiration(mossNegative: () => string | undefined) {
 
   // Previews and exported recipes describe the state they were created for.
   // Manual edits must not be overwritten by a now-stale preview.
-  watch(() => pb.snapshotStyleLayers(), () => {
-    if (applying) return
+  watch(() => (candidates.value.length || lastRecipe.value) ? pb.snapshotStyleLayers() : null, (current) => {
+    if (!current || applying) return
     clearCandidates()
     lastRecipe.value = null
   }, { deep: true, flush: 'sync' })

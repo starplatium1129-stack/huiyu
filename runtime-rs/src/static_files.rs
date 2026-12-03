@@ -203,14 +203,49 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         .starts_with("/assets/")
         .then(|| webp_fallback_relative(&relative))
         .flatten();
-    let located = match Located::resolve_with_webp(&base, &relative, webp_fallback.as_deref()).await {
-        Some(located) => Some(located),
-        None => match fallback {
-            Some(base) => Located::resolve_with_webp(&base, &relative, webp_fallback.as_deref()).await,
-            None => None,
-        },
-    };
-    let Some(located) = located else {
+    let media_type = (path != "/scene-showcase/manifest.json"
+        && !crate::remote_content::is_private_asset_path(raw)
+        && !path.starts_with("/tools/"))
+    .then(|| crate::remote_content::compressed_content_type(&relative))
+    .flatten();
+    let accept_encoding = media_type.and_then(|_| {
+        request
+            .headers()
+            .get("accept-encoding")
+            .and_then(|value| value.to_str().ok())
+            .map(str::to_owned)
+    });
+    let resolve_relative = relative.clone();
+    let resolved = tokio::task::spawn_blocking(move || {
+        let located = Located::resolve_with_webp_sync(
+            &base,
+            &resolve_relative,
+            webp_fallback.as_deref(),
+        )
+        .or_else(|| {
+            fallback.and_then(|base| {
+                Located::resolve_with_webp_sync(
+                    &base,
+                    &resolve_relative,
+                    webp_fallback.as_deref(),
+                )
+            })
+        })?;
+        let compressed = match (accept_encoding.as_deref(), located.metadata.modified()) {
+            (Some(encoding), Ok(modified)) => crate::remote_content::precompressed_sync(
+                &located.root,
+                &located.logical,
+                modified,
+                encoding,
+            ),
+            _ => None,
+        };
+        Some((located, compressed))
+    })
+    .await
+    .ok()
+    .flatten();
+    let Some((located, compressed)) = resolved else {
         return StatusCode::NOT_FOUND.into_response();
     };
     if path == "/scene-showcase/manifest.json" {
@@ -261,17 +296,9 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         .unwrap_or(0);
     let tag = format!("{:x}-{modified:x}", located.metadata.len());
     let condition = request.headers().get("if-none-match").cloned();
-    let media_type = (!crate::remote_content::is_private_asset_path(raw) && !path.starts_with("/tools/"))
-        .then(|| crate::remote_content::compressed_content_type(&relative)).flatten();
     if condition.is_some() {
         request.headers_mut().remove("if-modified-since");
     }
-    let compressed = match (media_type, located.metadata.modified()) {
-        (Some(_), Ok(modified)) => crate::remote_content::precompressed(
-            &located.root, &located.logical, modified, request.headers(),
-        ).await,
-        _ => None,
-    };
     let resolved_webp = located.resolved_webp;
     let (file, encoding) = compressed
         .map(|(file, encoding)| (file, Some(encoding)))
@@ -340,29 +367,29 @@ struct Located {
     resolved_webp: bool,
 }
 impl Located {
-    async fn resolve_with_webp(root: &Path, name: &str, webp_name: Option<&str>) -> Option<Self> {
-        let canonical_root = tokio::fs::canonicalize(root).await.ok()?;
-        if let Some(found) = Self::resolve_in(&canonical_root, root, name, false).await {
+    fn resolve_with_webp_sync(root: &Path, name: &str, webp_name: Option<&str>) -> Option<Self> {
+        let canonical_root = std::fs::canonicalize(root).ok()?;
+        if let Some(found) = Self::resolve_in_sync(&canonical_root, root, name, false) {
             return Some(found);
         }
         if let Some(webp_name) = webp_name {
-            return Self::resolve_in(&canonical_root, root, webp_name, true).await;
+            return Self::resolve_in_sync(&canonical_root, root, webp_name, true);
         }
         None
     }
 
-    async fn resolve_in(
+    fn resolve_in_sync(
         canonical_root: &Path,
         root: &Path,
         name: &str,
         resolved_webp: bool,
     ) -> Option<Self> {
         let logical = root.join(name);
-        let file = tokio::fs::canonicalize(&logical).await.ok()?;
+        let file = std::fs::canonicalize(&logical).ok()?;
         if !file.starts_with(canonical_root) {
             return None;
         }
-        let metadata = tokio::fs::metadata(&file).await.ok()?;
+        let metadata = std::fs::metadata(&file).ok()?;
         metadata.is_file().then_some(Self {
             root: canonical_root.to_path_buf(),
             file,

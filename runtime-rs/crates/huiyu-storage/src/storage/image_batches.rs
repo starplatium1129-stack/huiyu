@@ -1,6 +1,22 @@
 use super::*;
 use rusqlite::{OptionalExtension, params};
 
+pub(super) fn read_command(c: &Context, principal: &str, command: &Value) -> Result<Value> {
+    let kind = string(command, "kind")?;
+    let id = string(command, "id")?;
+    if uuid::Uuid::parse_str(id).is_err() {
+        return Err(invalid("Invalid image batch identity"));
+    }
+    if kind == "imageBatch.get" {
+        return read(c, principal, id);
+    }
+    if kind == "imageBatch.input" {
+        let body: String = c.db.query_row("SELECT i.body FROM image_batch_inputs i JOIN image_batch_plans p ON p.id=i.batch_id WHERE p.id=? AND p.principal=? AND i.job_index=?",
+            params![id,principal,command["index"].as_i64().filter(|index| *index >= 0).ok_or_else(|| invalid("Invalid batch index"))?], |row| row.get(0))?;
+        return Ok(serde_json::from_str(&body)?);
+    }
+    Err(invalid("Unknown image batch command"))
+}
 pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
     if kind == "imageBatch.list" {
@@ -25,17 +41,12 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         c.image_batch_recovery = Some((principal.into(), plans.clone()));
         return Ok(plans);
     }
+    if matches!(kind, "imageBatch.get" | "imageBatch.input") {
+        return read_command(c, principal, command);
+    }
     let id = string(command, "id")?;
     if uuid::Uuid::parse_str(id).is_err() {
         return Err(invalid("Invalid image batch identity"));
-    }
-    if kind == "imageBatch.get" {
-        return read(c, principal, id);
-    }
-    if kind == "imageBatch.input" {
-        let body: String = c.db.query_row("SELECT i.body FROM image_batch_inputs i JOIN image_batch_plans p ON p.id=i.batch_id WHERE p.id=? AND p.principal=? AND i.job_index=?",
-            params![id,principal,command["index"].as_i64().filter(|index| *index >= 0).ok_or_else(|| invalid("Invalid batch index"))?], |row| row.get(0))?;
-        return Ok(serde_json::from_str(&body)?);
     }
     c.writer()?;
     c.transaction(|c| {

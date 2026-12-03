@@ -4,7 +4,11 @@ use super::{
     fs, identity,
 };
 use serde_json::{Value, json};
-use std::path::PathBuf;
+use std::{
+    path::{Path, PathBuf},
+    sync::Mutex,
+    time::SystemTime,
+};
 
 pub(super) struct Journal {
     pub value: Value,
@@ -204,6 +208,158 @@ pub fn assert_token(options: &Options, token: &Option<String>) -> Result<()> {
         Err(Error::conflict("读取期间维护事务已变化，请重新读取"))
     } else {
         Ok(())
+    }
+}
+
+#[derive(Clone, PartialEq, Eq)]
+struct FileStamp {
+    len: u64,
+    modified: Option<SystemTime>,
+    identity: crate::file_identity::Identity,
+}
+
+struct CachedFence {
+    root: PathBuf,
+    runtime: PathBuf,
+    showcase: Option<PathBuf>,
+    ctx: Context,
+    state_stamp: crate::file_identity::Identity,
+    epoch_stamp: Option<FileStamp>,
+    key_stamp: Option<FileStamp>,
+    token: Option<String>,
+}
+
+#[derive(Default)]
+pub struct ReadFence(Mutex<Option<CachedFence>>);
+
+fn is_reparse(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if meta.file_attributes() & 0x400 != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+fn file_stamp(path: &Path, meta: &std::fs::Metadata) -> Result<FileStamp> {
+    if !meta.is_file() || is_reparse(meta) {
+        return Err(Error::path("文件类型不符"));
+    }
+    let identity = identity::path(path, false)?;
+    if identity.links != 1 {
+        return Err(Error::path("拒绝硬链接文件"));
+    }
+    Ok(FileStamp {
+        len: meta.len(),
+        modified: meta.modified().ok(),
+        identity,
+    })
+}
+
+impl ReadFence {
+    pub fn invalidate(&self) {
+        *self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = None;
+    }
+
+    fn fast_check(&self, options: &Options) -> Option<Option<String>> {
+        let guard = self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let cached = guard.as_ref()?;
+        if cached.root != options.root
+            || cached.runtime != options.runtime
+            || cached.showcase != options.showcase
+        {
+            return None;
+        }
+        // Only bypass full tree inspection when no lease directory exists and
+        // state/epoch/key filesystem stamps match our last verified snapshot.
+        let Err(lease_err) = std::fs::symlink_metadata(&cached.ctx.lease) else {
+            return None;
+        };
+        if lease_err.kind() != std::io::ErrorKind::NotFound {
+            return None;
+        }
+        let state_meta = std::fs::symlink_metadata(&cached.ctx.state).ok()?;
+        if !state_meta.is_dir() || is_reparse(&state_meta) {
+            return None;
+        }
+        if identity::path(&cached.ctx.state, true).ok()? != cached.state_stamp {
+            return None;
+        }
+        let epoch_path = cached.ctx.state.join("epoch.json");
+        match std::fs::symlink_metadata(&epoch_path) {
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                if cached.epoch_stamp.is_none() {
+                    return Some(cached.token.clone());
+                }
+                return None;
+            }
+            Ok(meta) => {
+                let current_epoch = file_stamp(&epoch_path, &meta).ok()?;
+                if cached.epoch_stamp.as_ref() != Some(&current_epoch) {
+                    return None;
+                }
+                let key_path = cached.ctx.state.join("key");
+                let key_meta = std::fs::symlink_metadata(&key_path).ok()?;
+                let current_key = file_stamp(&key_path, &key_meta).ok()?;
+                if cached.key_stamp.as_ref() != Some(&current_key) {
+                    return None;
+                }
+                return Some(cached.token.clone());
+            }
+            Err(_) => return None,
+        }
+    }
+
+    pub fn read_token(&self, options: &Options) -> Result<Option<String>> {
+        if let Some(token) = self.fast_check(options) {
+            return Ok(token);
+        }
+        self.invalidate();
+        let token = read_token(options)?;
+        if let Ok(ctx) = Context::new(options)
+            && let Ok(state_stamp) = identity::path(&ctx.state, true)
+        {
+            let epoch_path = ctx.state.join("epoch.json");
+            let epoch_stamp = std::fs::symlink_metadata(&epoch_path)
+                .ok()
+                .and_then(|meta| file_stamp(&epoch_path, &meta).ok());
+            let key_stamp = if epoch_stamp.is_some() {
+                let key_path = ctx.state.join("key");
+                std::fs::symlink_metadata(&key_path)
+                    .ok()
+                    .and_then(|meta| file_stamp(&key_path, &meta).ok())
+            } else {
+                None
+            };
+            if token.is_none() == epoch_stamp.is_none() {
+                *self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner) =
+                    Some(CachedFence {
+                        root: options.root.clone(),
+                        runtime: options.runtime.clone(),
+                        showcase: options.showcase.clone(),
+                        ctx,
+                        state_stamp,
+                        epoch_stamp,
+                        key_stamp,
+                        token: token.clone(),
+                    });
+            }
+        }
+        Ok(token)
+    }
+
+    pub fn assert_token(&self, options: &Options, token: &Option<String>) -> Result<()> {
+        if &self.read_token(options)? != token {
+            self.invalidate();
+            Err(Error::conflict("读取期间维护事务已变化，请重新读取"))
+        } else {
+            Ok(())
+        }
     }
 }
 pub(super) fn write(ctx: &Context, mut value: Value) -> Result<()> {

@@ -10,6 +10,11 @@ import {
 } from './videoRequests'
 
 export type VideoMode = VideoInputMode
+export const REFERENCE_VIDEO_MODEL = 'minimax-h3-ref2va'
+export const WAN_A14B_VIDEO_MODEL = 'wan2.2-i2v-a14b-gguf'
+export const WAN_720_MAX_SECONDS = 3
+export const WAN_720_DURATION_LIMIT = '720p 支持 2 或 3 秒，5 秒请选择 480p。'
+export type WanResolution = 480 | 720
 export type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
 export type VideoQuality = 'fast' | 'standard' | 'fine'
 export type VideoAttention = 'auto' | 'sdpa' | 'sage' | 'flash2' | 'h3-sol' | 'h3-sla' | 'h3-fused'

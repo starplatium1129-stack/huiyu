@@ -7,7 +7,8 @@ import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMoun
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
-import '@/assets/css/components/studio-slider.css'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 /** Native media elements receive a short-lived, one-object capability, never the session token. */
 function useTaskMediaSource(source: () => string) {
@@ -156,11 +157,9 @@ async function togglePlay() {
   }
 }
 
-function onSeek(event: Event) {
+function onSeek(next: number) {
   const element = media.value
-  if (!element) return
-  const next = Number((event.target as HTMLInputElement).value)
-  if (!Number.isFinite(next)) return
+  if (!element || !Number.isFinite(next)) return
   if (resumeAt !== null) resumeAt = next
   element.currentTime = next
   currentTime.value = next
@@ -299,23 +298,23 @@ onMounted(() => { document.addEventListener('fullscreenchange', syncFullscreen) 
       @error="onMediaError"
     ></audio>
 
-    <div class="studio-media-bar">
+    <div class="studio-media-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
       <button type="button" class="studio-media-btn" :data-active="playing" :aria-label="playing ? `暂停${label}` : `播放${label}`" @click="togglePlay">
         <ArchiveIcon name="play" />
         <ArchiveIcon name="pause" />
       </button>
-      <input
-        class="studio-slider-input studio-slider-compact studio-media-seek"
-        type="range"
-        min="0"
+      <StudioSlider
+        class="studio-media-seek"
+        compact
+        :show-value="false"
+        :min="0"
         :max="duration || 0"
-        step="0.01"
-        :value="currentTime"
+        :step="0.01"
+        :model-value="currentTime"
         :disabled="!duration"
         :aria-label="`${label}播放进度`"
-        :aria-valuetext="`${formatTime(currentTime)} / ${formatTime(duration)}`"
-        :style="{ '--slider-progress': progressPercent + '%' }"
-        @input="onSeek"
+        :value-text="`${formatTime(currentTime)} / ${formatTime(duration)}`"
+        @update:model-value="onSeek"
       />
       <span class="studio-media-time">{{ formatTime(currentTime) }} / {{ formatTime(duration) }}</span>
       <button type="button" class="studio-media-btn" :data-active="muted" :aria-label="muted ? `取消静音${label}` : `静音${label}`" @click="toggleMute">

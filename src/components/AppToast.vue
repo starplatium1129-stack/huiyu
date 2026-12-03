@@ -24,6 +24,9 @@
         <div
           class="toast-item"
           :class="`toast-${t.type}`"
+          data-fluid-glass="regular"
+          data-liquid-only
+          v-glass-optics
           @pointerdown="onPointerDown($event, t.id)"
           @pointermove="onPointerMove($event)"
           @pointerup="onPointerUp($event, t.id)"
@@ -60,6 +63,7 @@ import { onMounted, onUnmounted, ref, watch, computed, nextTick, onScopeDispose,
 import { prefersReducedMotion } from '@/utils/motionPreference'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { useToast, type ToastItem, type ToastType } from '@/composables/useToast'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 /** Lucian #070 · MIT (c) 2026 Seokwoooo. Stack geometry is independent of
  * each notice's entrance and pointer motion. No per-frame Vue updates. */

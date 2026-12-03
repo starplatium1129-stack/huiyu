@@ -7,7 +7,7 @@ mod precompressed;
 mod projection;
 
 pub use paths::{PUBLIC_DATA_FILES, is_private_asset_path};
-pub(crate) use precompressed::{content_type as compressed_content_type, select as precompressed};
+pub(crate) use precompressed::{content_type as compressed_content_type, select_sync as precompressed_sync};
 pub(crate) use precompressed::quality as encoding_quality;
 
 use crate::{

@@ -85,6 +85,8 @@ pub(super) fn duration_for(body: &Value, native: Option<&Value>, h3: bool) -> Re
         .filter(|n| {
             if let Some(spec) = native {
                 spec["durationFrames"].get(n.to_string()).is_some()
+            } else if body["modelId"] == catalog::REF2VA {
+                [3, 5].contains(n)
             } else {
                 [3, 5].contains(n) || (h3 && body["duration"].is_number() && [10, 15].contains(n))
             }
@@ -92,7 +94,7 @@ pub(super) fn duration_for(body: &Value, native: Option<&Value>, h3: bool) -> Re
         .ok_or_else(|| {
             invalid(if native.is_some() {
                 "所选原生模型不支持此时长"
-            } else if h3 {
+            } else if h3 && body["modelId"] != catalog::REF2VA {
                 "时长支持 3/5/10/15 秒"
             } else {
                 "时长只支持 3 秒或 5 秒"
@@ -153,6 +155,7 @@ pub(super) fn validate_for(
         ));
     }
     let h3 = model["family"] == "minimax-h3";
+    let reference_only = id == catalog::REF2VA;
     let quality = if present(&body["quality"]) {
         body["quality"].as_str().unwrap_or("")
     } else {
@@ -173,15 +176,22 @@ pub(super) fn validate_for(
             .as_array()
             .filter(|a| !a.is_empty() && a.len() <= 9)
             .ok_or_else(|| invalid("参考图需为 1—9 张"))?;
+        let mut seen = std::collections::HashSet::new();
         for item in array {
             if !item.as_str().is_some_and(|s| inputs::valid_name(s, true)) {
                 return Err(invalid("参考图引用格式不受支持"));
+            }
+            if reference_only && !seen.insert(item.as_str()) {
+                return Err(invalid("参考图不能重复"));
             }
         }
         array.clone()
     } else {
         Vec::new()
     };
+    if reference_only && references.is_empty() {
+        return Err(invalid("请提供 1—9 张参考图"));
+    }
     if present(&body["dialogue"]) {
         if !h3 {
             return Err(error(400, "MODEL_INPUT_MODE", "对白仅支持 MiniMax H3"));
@@ -219,12 +229,17 @@ pub(super) fn validate_for(
         integer(body.get("steps").unwrap_or(&default_steps))
             .filter(|n| (spec["minSteps"].as_u64().unwrap_or(1)..=100).contains(n))
             .ok_or_else(|| invalid("原生模型步数超出支持范围"))?
+    } else if reference_only {
+        20
     } else if present(&body["steps"]) {
         integer(&body["steps"]).unwrap_or(0)
     } else {
         8
     };
-    if native.is_none() && ![4, 8].contains(&steps) {
+    if reference_only && (body.get("steps").is_some_and(|steps| steps != 20) || quality == "fine") {
+        return Err(invalid("参考图模式使用 20 步，支持快速或标准画质"));
+    }
+    if native.is_none() && !reference_only && ![4, 8].contains(&steps) {
         return Err(invalid("步数只支持 4（极速）或 8（标准）"));
     }
     if native.is_none() && !h3 && present(&body["steps"]) {
@@ -299,6 +314,9 @@ pub(super) fn validate_for(
         )
     };
     let duration = duration_for(body, native, h3)?;
+    if wan_resolution == Some(720) && duration > u64::from(crate::studio_workflows::WAN_720_MAX_SECONDS) {
+        return Err(invalid(crate::studio_workflows::WAN_720_DURATION_LIMIT));
+    }
     validate_motion(body)?;
     let seed = if present(&body["seed"]) {
         integer(&body["seed"])
@@ -308,7 +326,8 @@ pub(super) fn validate_for(
         (uuid::Uuid::new_v4().as_u128() % 0x7fffffff) as u64
     };
     let (prompt, original, negative) = if structured {
-        if ["dialogue", "dialogueLang", "shotSize", "references"].iter().any(|key| present(&body[*key])) {
+        if ["dialogue", "dialogueLang", "shotSize"].iter().any(|key| present(&body[*key]))
+            || (!reference_only && !references.is_empty()) {
             return Err(invalid("积木请求请在工作台选择景别和对白，角色参考图请使用分镜入口"));
         }
         let compiled = prompt_compiler::compile(body, model, prompt_compiler::input_mode(body)?, duration)?;
@@ -324,7 +343,8 @@ pub(super) fn validate_for(
             let base = catalog::constants()["WAN_NEGATIVE"].as_str().unwrap();
             if extra.is_empty() { base.into() } else { format!("{base}，{extra}") }
         };
-        (prose::prompt(body, h3 && native.is_none(), duration, &references), user.to_owned(), Some(negative))
+        let identity_references = if reference_only { &[][..] } else { &references };
+        (prose::prompt(body, h3 && native.is_none(), duration, identity_references), user.to_owned(), Some(negative))
     };
     let mut input = json!({"prompt":prompt,"originalPrompt":original,"modelId":id,"aspectRatio":aspect,"quality":quality,"width":width,"height":height,"duration":duration,"frames":if h3{prose::frame_count(duration)}else{if duration==3{73}else{121}},"fps":24,"camera":body["camera"],"motion":body["motion"],"seed":seed,"image":if generation::truthy(&body["image"]){body["image"].clone()}else{Value::Null},"lastFrame":if generation::truthy(&body["lastFrame"]){body["lastFrame"].clone()}else{Value::Null},"references":if references.is_empty(){Value::Null}else{json!(references)},"dialogue":if generation::truthy(&body["dialogue"]){body["dialogue"].clone()}else{Value::Null},"dialogueLang":if language=="auto"{None}else{Some(language)},"shotSize":shot,"steps":if h3{steps}else{20},"cfg":5});
     if let Some(negative) = negative {

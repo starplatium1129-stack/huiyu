@@ -1447,6 +1447,7 @@ dependencies = [
  "hmac",
  "huiyu-core",
  "image",
+ "lru",
  "regex",
  "rusqlite",
  "ryu-js",

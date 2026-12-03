@@ -7,12 +7,40 @@ export const BANNED_TAGS = [
   'high contrast', 'harsh lighting', 'extremely detailed', 'ultra detailed',
 ]
 
+const BANNED_TAG_PAIRS = BANNED_TAGS.map(
+  tag => [tag, normalizeKey(tag), tag.toLowerCase(), tag.toLowerCase().replace(/\s/g, '_')] as const,
+)
+const ART_DIRECTION_DEFAULTS_CACHE = new Map<string, Set<string>>()
+let lastArtText = ''
+let lastArtPrefix = ''
+let lastArtResult: string[] = []
+
+function artDirectionDefaults(prefix: string): Set<string> {
+  let cached = ART_DIRECTION_DEFAULTS_CACHE.get(prefix)
+  if (!cached) {
+    if (ART_DIRECTION_DEFAULTS_CACHE.size >= 16) ART_DIRECTION_DEFAULTS_CACHE.clear()
+    cached = new Set(tokenize(prefix).map(normalizeKey))
+    ART_DIRECTION_DEFAULTS_CACHE.set(prefix, cached)
+  }
+  return cached
+}
+
 export function checkArtDirection(text: string, profile?: ModelProfile | null): string[] {
-  const lower = String(text || '').toLowerCase()
-  const modelDefaults = new Set(tokenize(profile?.quality_prefix || '').map(normalizeKey))
-  return BANNED_TAGS.filter(t => !modelDefaults.has(normalizeKey(t)) && (
-    lower.includes(t.toLowerCase()) || lower.includes(t.toLowerCase().replace(/\s/g, '_'))),
-  )
+  const source = String(text || '')
+  const prefix = profile?.quality_prefix || ''
+  if (source === lastArtText && prefix === lastArtPrefix) return [...lastArtResult]
+  const lower = source.toLowerCase()
+  const modelDefaults = artDirectionDefaults(prefix)
+  const matches: string[] = []
+  for (const [tag, key, spaced, underscored] of BANNED_TAG_PAIRS) {
+    if (!modelDefaults.has(key) && (lower.includes(spaced) || lower.includes(underscored))) {
+      matches.push(tag)
+    }
+  }
+  lastArtText = source
+  lastArtPrefix = prefix
+  lastArtResult = matches
+  return [...matches]
 }
 
 /** 质量词唯一权威清单（Danbooru 下划线形式）。
@@ -197,6 +225,18 @@ export interface PromptReport {
   warnings: string[]
 }
 
+const FACE_CLOSEUP_TOKENS = ['face_focus', 'extreme_close_up', 'close_up_detail', 'macro', 'upper_face'] as const
+const FOOTWEAR_LIST = ['boots', 'shoes', 'sneakers', 'heels', 'sandals', 'socks', 'stockings', 'thighhighs', 'thigh_highs', 'over_knee_socks', 'knee_socks', 'tights', 'pantyhose', 'leggings', 'footwear', 'barefoot', 'bare_feet', 'feet'] as const
+const FRONT_CHEST_TOKENS = ['cleavage', 'breasts', 'bare_breasts', 'chest', 'necklace', 'neck_tie', 'breast_hold', 'breast_between_cheeks'] as const
+const BACK_VIEW_TOKENS = ['back_view', 'turned_back', 'from_behind', 'looking_back'] as const
+const BAREFOOT_CONFLICT_SHOES = ['boots', 'shoes', 'sneakers', 'heels', 'sandals'] as const
+const EYE_DETAIL_RE = /^(?:sparkling_eyes|detailed_eyes|glowing_eyes|wide_eyes|dilated_pupils|sparkling_pupils)$/
+const KREA_WEIGHT_RE = /\(([^()\n]*[a-z][^()\n]*):\s*-?\d+(?:\.\d+)?\s*\)/gi
+const KREA_UNDERSCORE_RE = /[a-z0-9]+_[a-z0-9_]+/gi
+const KREA_SCORE_QUALITY_RE = new RegExp(`\\b(?:${QUALITY_WORDS.join('|')}|score_\\d+)\\b`, 'gi')
+const NON_ASCII_RE = /[^\x20-\x7e\n\r]/
+const POSE_CONFLICT_TOKENS = ['standing', 'sitting', 'lying', 'kneeling'] as const
+
 /** 逗号标签数统计（不冒充具体模型 tokenizer）。
  *  engine 可选：传入非 SD 家族时启用引擎契约违规检测（Krea 权重语法/下划线/
  *  score 质量词/负面恒空、Anima 与 Krea 的非 ASCII 混入、负面 token 重复）。 */
@@ -222,29 +262,23 @@ export function analyzeParts(parts: PromptPart[], engine?: PromptEngine, profile
   ).filter(Boolean))
   if (framingFamilies.size > 1) warnings.push('镜头景别相互竞争')
   if (!hasBreak && positive.includes('closed_eyes') && positive.includes('looking_at_viewer')) warnings.push('闭眼与直视镜头冲突')
-  if (!hasBreak && ['standing', 'sitting', 'lying', 'kneeling'].filter(pose => positive.includes(pose)).length > 1) {
+  if (!hasBreak && POSE_CONFLICT_TOKENS.filter(pose => positive.includes(pose)).length > 1) {
     warnings.push('主体姿势相互冲突')
   }
   // ── 镜头可见性与硬冲突（2026-08-30 K2 引擎 §10.1/§10.3 落地）───────────
   // 先确定构图，再删除镜头看不到的细节：特写不写鞋、背面不写正面胸饰、
   // 遮眼不写瞳孔、赤脚与穿鞋互斥、俯拍与仰拍互斥、正面与背面互斥。
   const positiveSet = new Set(positive)
-  const FACE_CLOSEUP = new Set(['face_focus', 'extreme_close_up', 'close_up_detail', 'macro', 'upper_face'])
-  const FOOTWEAR = new Set(['boots', 'shoes', 'sneakers', 'heels', 'sandals', 'socks', 'stockings', 'thighhighs', 'thigh_highs', 'over_knee_socks', 'knee_socks', 'tights', 'pantyhose', 'leggings', 'footwear', 'barefoot', 'bare_feet', 'feet'])
-  const FRONT_CHEST = new Set(['cleavage', 'breasts', 'bare_breasts', 'chest', 'necklace', 'neck_tie', 'breast_hold', 'breast_between_cheeks'])
-  const BACK_VIEWS = new Set(['back_view', 'turned_back', 'from_behind', 'looking_back'])
-  if ([...FACE_CLOSEUP].some(t => positiveSet.has(t)) && [...FOOTWEAR].some(t => positiveSet.has(t))) {
+  if (FACE_CLOSEUP_TOKENS.some(t => positiveSet.has(t)) && FOOTWEAR_LIST.some(t => positiveSet.has(t))) {
     warnings.push('特写镜头下鞋子/脚部不可见（镜头可见性）：面颊特写不写鞋')
   }
-  if ([...BACK_VIEWS].some(t => positiveSet.has(t)) && [...FRONT_CHEST].some(t => positiveSet.has(t))) {
+  if (BACK_VIEW_TOKENS.some(t => positiveSet.has(t)) && FRONT_CHEST_TOKENS.some(t => positiveSet.has(t))) {
     warnings.push('背面镜头下前胸/领饰不可见（镜头可见性）：背面不写正面胸饰')
   }
-  if (positiveSet.has('closed_eyes') && [...positiveSet].some(t =>
-    /^(?:sparkling_eyes|detailed_eyes|glowing_eyes|wide_eyes|dilated_pupils|sparkling_pupils)$/.test(t),
-  )) {
+  if (positiveSet.has('closed_eyes') && positive.some(t => EYE_DETAIL_RE.test(t))) {
     warnings.push('闭眼状态下瞳孔/眼神细节不可见（镜头可见性）')
   }
-  if (positiveSet.has('barefoot') && ['boots', 'shoes', 'sneakers', 'heels', 'sandals'].some(t => positiveSet.has(t))) {
+  if (positiveSet.has('barefoot') && BAREFOOT_CONFLICT_SHOES.some(t => positiveSet.has(t))) {
     warnings.push('赤脚与穿鞋互斥（硬冲突）：barefoot 与鞋子不能同屏')
   }
   if (positiveSet.has('from_above') && positiveSet.has('from_below')) warnings.push('俯拍与仰拍互斥（硬冲突）')
@@ -274,17 +308,17 @@ export function analyzeParts(parts: PromptPart[], engine?: PromptEngine, profile
   // 非 SD 家族已把渲染结果作为单个 part 传入，SD 家族仍传分块 parts。
   const rawPositiveText = parts.filter(part => part.cls !== 'n').map(part => part.text).join('\n')
   if (isNaturalLanguage) {
-    const weights = rawPositiveText.match(/\(([^()\n]*[a-z][^()\n]*):\s*-?\d+(?:\.\d+)?\s*\)/gi) || []
+    const weights = rawPositiveText.match(KREA_WEIGHT_RE) || []
     if (weights.length) warnings.push(`Krea 自然描述中残留权重语法（模型不识别）：${[...new Set(weights)].slice(0, 3).join('、')}`)
-    const underscored = rawPositiveText.match(/[a-z0-9]+_[a-z0-9_]+/gi) || []
+    const underscored = rawPositiveText.match(KREA_UNDERSCORE_RE) || []
     if (underscored.length) warnings.push(`Krea 自然描述中混入带下划线的标签词：${[...new Set(underscored)].slice(0, 3).join('、')}`)
-    const scoreQuality = rawPositiveText.match(new RegExp(`\\b(?:${QUALITY_WORDS.join('|')}|score_\\d+)\\b`, 'gi')) || []
+    const scoreQuality = rawPositiveText.match(KREA_SCORE_QUALITY_RE) || []
     if (scoreQuality.length) warnings.push(`Krea 自然描述中混入打分/质量词（建议移除）：${[...new Set(scoreQuality)].slice(0, 3).join('、')}`)
     if (negative.length && !capabilities.negative) warnings.push('Krea 自然语言引擎无需负面词，生成时将自动忽略')
   }
   if (capabilities.promptFormat !== 'danbooru') {
     // 换行是标签流/散文的可审计边界（renderPromptPlan anima 分支），不算非 ASCII 混入。
-    if (/[^\x20-\x7e\n\r]/.test(rawPositiveText)) warnings.push('提示词混入非英文字符（绘图模型无法直接理解，生成时已自动过滤）')
+    if (NON_ASCII_RE.test(rawPositiveText)) warnings.push('提示词混入非英文字符（绘图模型无法直接理解，生成时已自动过滤）')
   }
   const duplicateNegatives = [...new Set(negative.filter((token, index) => negative.indexOf(token) !== index))]
   if (duplicateNegatives.length) warnings.push(`负面词重复：${duplicateNegatives.slice(0, 3).join('、')}`)

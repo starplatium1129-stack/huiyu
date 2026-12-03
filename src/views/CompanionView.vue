@@ -12,7 +12,7 @@
   >
     <button v-if="desktopBridge" type="button" class="skip-link" :aria-expanded="petGestures.controlsOpen.value"
       @click="petGestures.controlsOpen.value = !petGestures.controlsOpen.value">桌宠菜单</button>
-    <header class="companion-toolbar" :class="{ 'companion-orbit-preferences-host': desktopBridge }" v-glass-optics>
+    <header class="companion-toolbar" :class="{ 'companion-orbit-preferences-host': desktopBridge }" data-fluid-glass="clear" v-glass-optics>
       <div class="companion-identity" aria-live="polite">
         <span>陪伴模式</span>
         <h1>与{{ currentCharacter.name }}相伴</h1>
@@ -50,9 +50,9 @@
             <ToggleSwitch v-if="behaviorEnabled" class="companion-pop-item companion-pop-switch" :model-value="dnd" label="勿扰模式" @update:model-value="toggleDnd">
               <span>勿扰模式<small>暂停主动问候</small></span>
             </ToggleSwitch>
-            <label class="companion-pop-item companion-pop-volume"><span>音量 <small>{{ volume }}%</small></span>
-              <input type="range" v-model.number="volume" min="0" max="100" aria-label="桌宠音量" @input="onVolumeChange" />
-            </label>
+            <div class="companion-pop-item companion-pop-volume"><span>音量 <small>{{ volume }}%</small></span>
+              <StudioSlider class="companion-pop-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="桌宠音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" />
+            </div>
           </div>
           <input
             ref="importInputRef"
@@ -322,6 +322,7 @@ const CompanionWorkspaceSettings = defineAsyncComponent(() => import('@/componen
 const StudioPopover = defineAsyncComponent(() => import('@/components/ui/StudioPopover.vue'))
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
 import { companionWindow } from '@/platform/desktop/capabilities'
 import type { CompanionReadyKind } from '@/types/desktop'

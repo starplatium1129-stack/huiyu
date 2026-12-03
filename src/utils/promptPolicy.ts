@@ -86,36 +86,72 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-function formatAnimaToken(token: string, exactTokens: readonly string[] = [], exactPrefixes: readonly string[] = []): string {
-  const scores: string[] = []
-  const exact: string[] = []
-  let protectedToken = token.replace(/\bscore_(\d+)\b/gi, (_match, value: string) => {
-    const marker = `ZZAICSSCORE${scores.length}ZZ`
-    scores.push(`score_${value}`)
-    return marker
-  })
-  const protectedExact = [...new Set(exactTokens)].concat(
-    tokenize(token).filter(value => /^(?:nene_|natsume_)[a-z0-9_]+$/i.test(value)),
-    tokenize(token).filter(value => exactPrefixes.some(prefix => value.toLowerCase().startsWith(prefix.toLowerCase()))),
-  )
-  ;[...new Set(protectedExact)]
+const EXACT_ALT_RE_CACHE = new Map<string, RegExp | null>()
+function getExactAltRegex(sortedTokens: readonly string[]): RegExp | null {
+  if (!sortedTokens.length) return null
+  const key = sortedTokens.join('\0')
+  if (EXACT_ALT_RE_CACHE.has(key)) return EXACT_ALT_RE_CACHE.get(key) ?? null
+  const compiled = new RegExp(`(^|[^A-Za-z0-9_])(${sortedTokens.map(escapeRegExp).join('|')})(?=$|[^A-Za-z0-9_])`, 'g')
+  if (EXACT_ALT_RE_CACHE.size >= 128) {
+    const oldest = EXACT_ALT_RE_CACHE.keys().next().value
+    if (oldest !== undefined) EXACT_ALT_RE_CACHE.delete(oldest)
+  }
+  EXACT_ALT_RE_CACHE.set(key, compiled)
+  return compiled
+}
+
+function normalizeExactTokens(tokens: readonly string[]): string[] {
+  return [...new Set(tokens)]
     .filter(value => value.trim())
     .sort((a, b) => b.length - a.length)
-    .forEach(value => {
+}
+
+function formatAnimaToken(
+  token: string,
+  baseExactTokens: readonly string[],
+  baseExactRegex: RegExp | null,
+  lowerPrefixes: readonly string[],
+): string {
+  const hasPrefixCandidate = lowerPrefixes.length > 0 || /(?:nene_|natsume_)/i.test(token)
+  const hasScore = /score_\d+/i.test(token)
+  if (!hasPrefixCandidate && !hasScore && !token.includes('_') && !/\s{2,}/.test(token)) {
+    return token.trim()
+  }
+  const scores: string[] = []
+  const exact: string[] = []
+  let protectedToken = hasScore
+    ? token.replace(/\bscore_(\d+)\b/gi, (_match, value: string) => {
+        const marker = `ZZAICSSCORE${scores.length}ZZ`
+        scores.push(`score_${value}`)
+        return marker
+      })
+    : token
+  let activeRegex = baseExactRegex
+  if (hasPrefixCandidate) {
+    const parts = tokenize(token)
+    const dynamicExact = parts.filter(value =>
+      /^(?:nene_|natsume_)[a-z0-9_]+$/i.test(value)
+      || lowerPrefixes.some(prefix => value.toLowerCase().startsWith(prefix)),
+    )
+    if (dynamicExact.length) {
+      activeRegex = getExactAltRegex(normalizeExactTokens([...baseExactTokens, ...dynamicExact]))
+    }
+  }
+  if (activeRegex) {
+    activeRegex.lastIndex = 0
+    protectedToken = protectedToken.replace(activeRegex, (_match, prefix: string, value: string) => {
       const marker = `ZZAICSEXACT${exact.length}ZZ`
-      const pattern = new RegExp(`(^|[^A-Za-z0-9_])(${escapeRegExp(value)})(?=$|[^A-Za-z0-9_])`, 'g')
-      protectedToken = protectedToken.replace(pattern, `$1${marker}`)
       exact.push(value)
+      return `${prefix}${marker}`
     })
+  }
   let formatted = protectedToken.replace(/_/g, ' ').replace(/\s+/g, ' ').trim()
-  scores.slice().reverse().forEach((score, reverseIndex) => {
-    const index = scores.length - reverseIndex - 1
-    formatted = formatted.replace(`ZZAICSSCORE${index}ZZ`, score)
-  })
-  exact.slice().reverse().forEach((value, reverseIndex) => {
-    const index = exact.length - reverseIndex - 1
-    formatted = formatted.replace(`ZZAICSEXACT${index}ZZ`, value)
-  })
+  for (let index = scores.length - 1; index >= 0; index--) {
+    formatted = formatted.replace(`ZZAICSSCORE${index}ZZ`, scores[index])
+  }
+  for (let index = exact.length - 1; index >= 0; index--) {
+    formatted = formatted.replace(`ZZAICSEXACT${index}ZZ`, exact[index])
+  }
   return formatted
 }
 
@@ -125,8 +161,11 @@ export function formatPromptForEngine(text: string, engine: PromptEngine = 'sd',
   if (engine === 'sd') return norm(raw)
   if (engine === 'krea2') return raw.replace(/<lora:[^>]+>/gi, '').replace(/\bBREAK\b/g, ', ').trim()
   const clean = raw.replace(/<lora:[^>]+>/gi, '')
+  const baseExactTokens = normalizeExactTokens(exactTokens)
+  const baseExactRegex = getExactAltRegex(baseExactTokens)
+  const lowerPrefixes = exactPrefixes.map(prefix => prefix.toLowerCase())
   return splitBreaks(dedupeText(clean))
-     .map(section => tokenize(section).map(token => formatAnimaToken(token, exactTokens, exactPrefixes)).filter(Boolean).join(', '))
+    .map(section => tokenize(section).map(token => formatAnimaToken(token, baseExactTokens, baseExactRegex, lowerPrefixes)).filter(Boolean).join(', '))
     .filter(Boolean)
     .join(' BREAK ')
 }

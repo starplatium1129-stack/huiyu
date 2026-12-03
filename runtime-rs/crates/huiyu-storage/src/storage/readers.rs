@@ -94,6 +94,8 @@ impl Storage {
                     storage.workspace_id.to_string(),
                     storage.runtime_epoch.to_string(),
                     storage.derivatives.clone(),
+                    storage.gallery_catalog.clone(),
+                    storage.gallery_page_count.clone(),
                 )?,
             };
             context.cancel = request_cancel;

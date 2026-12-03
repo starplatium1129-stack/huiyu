@@ -198,6 +198,8 @@ pub(super) fn open(
     epoch: String,
     create: bool,
     derivatives: Arc<super::thumbnail::Cache>,
+    gallery_catalog: Arc<std::sync::Mutex<Option<super::gallery::CatalogCache>>>,
+    gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
 ) -> Result<Context> {
     let root = normalize_root(root)?;
     if !root.is_absolute()
@@ -347,11 +349,20 @@ pub(super) fn open(
     super::tasks::initialize(&db)?;
     super::artwork_index::initialize(&db)?;
     super::profile::initialize_search(&db)?;
-    let mut context = database_context(db, root, workspace_id, epoch, derivatives, Some(owner));
+    let mut context = database_context(
+        db,
+        root,
+        workspace_id,
+        epoch,
+        derivatives,
+        gallery_catalog,
+        gallery_page_count,
+        Some(owner),
+    );
     migration::repair_activated(&mut context)?;
     super::verification::recover_staging(&context)?;
     context.db.execute_batch(
-        "PRAGMA synchronous=FULL; PRAGMA temp_store=MEMORY;
+        "PRAGMA synchronous=NORMAL; PRAGMA temp_store=MEMORY;
          PRAGMA cache_size=-32768; PRAGMA mmap_size=134217728;",
     )?;
     Ok(context)
@@ -362,6 +373,8 @@ pub(super) fn open_reader(
     workspace_id: String,
     epoch: String,
     derivatives: Arc<super::thumbnail::Cache>,
+    gallery_catalog: Arc<std::sync::Mutex<Option<super::gallery::CatalogCache>>>,
+    gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
 ) -> Result<Context> {
     let root = normalize_root(root)?;
     let file = safe(&root, "huiyu.sqlite3")?;
@@ -379,7 +392,16 @@ pub(super) fn open_reader(
          PRAGMA mmap_size=33554432; PRAGMA temp_store=MEMORY;",
     )?;
     verify_identity(&db, &workspace_id, VERSION)?;
-    Ok(database_context(db, root, workspace_id, epoch, derivatives, None))
+    Ok(database_context(
+        db,
+        root,
+        workspace_id,
+        epoch,
+        derivatives,
+        gallery_catalog,
+        gallery_page_count,
+        None,
+    ))
 }
 
 fn database_context(
@@ -388,13 +410,15 @@ fn database_context(
     workspace_id: String,
     epoch: String,
     derivatives: Arc<super::thumbnail::Cache>,
+    gallery_catalog: Arc<std::sync::Mutex<Option<super::gallery::CatalogCache>>>,
+    gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
     owner: Option<Owner>,
 ) -> Context {
     Context {
         db,
         derivatives,
-        gallery_catalog: Default::default(),
-        gallery_page_count: Default::default(),
+        gallery_catalog,
+        gallery_page_count,
         image_batch_recovery: None,
         task_payloads: Default::default(),
         root,

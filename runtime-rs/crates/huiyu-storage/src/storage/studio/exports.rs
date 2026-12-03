@@ -243,15 +243,21 @@ fn advance(c: &mut Context, owner: &str, cmd: &Value) -> Result<Value> {
     }
     Ok(job)
 }
-pub(super) fn execute(c: &mut Context, owner: &str, cmd: &Value) -> Result<Value> {
+pub(super) fn read_command(c: &Context, owner: &str, cmd: &Value) -> Result<Value> {
     match cmd["kind"].as_str() {
-        Some("studio.exportEnqueue") => c.transaction(|c|enqueue(c,owner,cmd)),
         Some("studio.exportList") => {
-            let project = id(cmd,"projectId")?;
-            required(c,"studio_projects",project)?;
+            let project = id(cmd, "projectId")?;
+            required(c, "studio_projects", project)?;
             Ok(rows(c,"SELECT json_remove(body,'$._inputs','$._publication') FROM studio_exports WHERE project_id=? AND principal=? ORDER BY created_at DESC,rowid DESC",params![project,owner])?.into())
         }
         Some("studio.exportPending") => Ok(rows(c,"SELECT body FROM studio_exports WHERE principal=? AND done=0 ORDER BY created_at,rowid",[owner])?.into()),
+        _ => Err(invalid("未知的成片导出操作")),
+    }
+}
+pub(super) fn execute(c: &mut Context, owner: &str, cmd: &Value) -> Result<Value> {
+    match cmd["kind"].as_str() {
+        Some("studio.exportEnqueue") => c.transaction(|c|enqueue(c,owner,cmd)),
+        Some("studio.exportList" | "studio.exportPending") => read_command(c, owner, cmd),
         _ => c.transaction(|c|advance(c,owner,cmd)),
     }
 }

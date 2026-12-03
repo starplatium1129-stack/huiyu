@@ -91,6 +91,65 @@ pub(super) fn anchor(terms: &[String]) -> (&'static str, String) {
         .join(" AND ");
     ("artwork_search_chars", query)
 }
+pub(super) fn semantic_anchor(
+    groups: &[huiyu_core::search_semantics::TermGroup],
+) -> Option<(&'static str, String)> {
+    if let Some(group) = groups
+        .iter()
+        .filter(|g| {
+            !g.variants.is_empty()
+                && g.variants
+                    .iter()
+                    .all(|v| !v.contains('\0') && v.chars().nth(2).is_some())
+        })
+        .min_by_key(|g| g.variants.len())
+    {
+        let mut alternatives = Vec::with_capacity(group.variants.len());
+        for variant in &group.variants {
+            let chars: Vec<_> = variant.chars().collect();
+            let last = chars.len() - 3;
+            let grams: BTreeSet<String> = (0..8)
+                .map(|index| {
+                    let start = last * index / 7;
+                    let gram: String = chars[start..start + 3].iter().collect();
+                    format!("\"{}\"", gram.replace('"', "\"\""))
+                })
+                .collect();
+            alternatives.push(format!(
+                "({})",
+                grams.into_iter().collect::<Vec<_>>().join(" AND ")
+            ));
+        }
+        return Some(("artwork_search_fts", alternatives.join(" OR ")));
+    }
+    let group = groups
+        .iter()
+        .filter(|g| {
+            !g.variants.is_empty()
+                && g.variants.len() <= 24
+                && g.variants
+                    .iter()
+                    .all(|v| !v.is_empty() && !v.contains('\0'))
+        })
+        .min_by_key(|g| g.variants.len())?;
+    let mut alternatives = Vec::with_capacity(group.variants.len());
+    for variant in &group.variants {
+        let mut chars = BTreeSet::new();
+        for ch in variant.chars() {
+            chars.insert(ch);
+            if chars.len() > 8 {
+                let _ = chars.pop_first();
+            }
+        }
+        let query = chars
+            .into_iter()
+            .map(|ch| format!("\"u{:x}\"", ch as u32))
+            .collect::<Vec<_>>()
+            .join(" AND ");
+        alternatives.push(format!("({query})"));
+    }
+    Some(("artwork_search_chars", alternatives.join(" OR ")))
+}
 fn character_tokens(text: &str) -> String {
     let mut ascii = [false; 128];
     let mut other = BTreeSet::new();

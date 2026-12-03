@@ -1,6 +1,6 @@
 use super::super::{Error, Result, local, persona::CardData, running};
 use super::codec::{
-    database, normalize_document, not_found, parse_document, project_catalog, storage_error,
+    normalize_document, not_found, parse_document, project_catalog, storage_error, with_database,
 };
 use super::is_id;
 use crate::{AppState, catalog::Options};
@@ -28,15 +28,15 @@ pub(super) fn read_card_bundle(
         .flatten();
 
     if root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)? {
-        if let Some((doc, avatar)) = database(root)?
-            .query_row(
+        if let Some((doc, avatar)) = with_database(root, |db| {
+            db.query_row(
                 "SELECT document, avatar FROM cards WHERE id=?",
                 [id],
                 |r| Ok((r.get::<_, Vec<u8>>(0)?, r.get::<_, Option<Vec<u8>>>(1)?)),
             )
             .optional()
-            .map_err(storage_error)?
-        {
+            .map_err(storage_error)
+        })? {
             let (_, card) = parse_document(&doc)?;
             let is_catalog = in_catalog.is_some();
             return Ok((
@@ -144,10 +144,11 @@ pub(in crate::chat) async fn load_card(app: &AppState, id: &str) -> Result<CardD
     let id = id.to_owned();
     tokio::task::spawn_blocking(move || {
         if root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)?
-            && let Some(source) = database(&root)?
-                .query_row("SELECT document FROM cards WHERE id=?", [&id], |r| r.get::<_, Vec<u8>>(0))
-                .optional()
-                .map_err(storage_error)?
+            && let Some(source) = with_database(&root, |db| {
+                db.query_row("SELECT document FROM cards WHERE id=?", [&id], |r| r.get::<_, Vec<u8>>(0))
+                    .optional()
+                    .map_err(storage_error)
+            })?
         {
             return parse_document(&source).map(|(_, card)| card);
         }

@@ -1,6 +1,6 @@
 <template>
   <!-- 桌面常驻侧栏；窄窗口独立吸附于整个编辑区，保留尺寸、生成与停止。 -->
-  <div ref="generationBar" class="gen-bar" :data-docked="docked || undefined" role="group" aria-label="出图尺寸与生成">
+  <div ref="generationBar" class="gen-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics :data-docked="docked || undefined" role="group" aria-label="出图尺寸与生成">
     <GenerationSizePicker v-if="showSize" class="gen-bar-size" compact v-bind="{ engine, size, animaSizes, busy, customSize }" @update:size="$emit('update:size', $event)" />
     <div class="gen-bar-meta">
       <div class="gen-bar-status">
@@ -68,6 +68,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
 import { RouterLink } from 'vue-router'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import { openGenerationTasks, type GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
 // 主行动同步加载；组件统一管理停靠与独立两种内部布局。
 import '@/assets/css/director/components/GenerationActionBar.css'

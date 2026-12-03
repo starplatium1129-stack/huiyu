@@ -68,7 +68,7 @@
             <div class="room-settings-options">
               <ToggleSwitch v-if="(chatProvider === 'api' || chatProvider === 'chatgpt') && isLocalHost" v-model="webSearchEnabled" label="联网检索">联网检索</ToggleSwitch>
               <ToggleSwitch v-if="currentCharacter.voice" :model-value="autoVoice" label="自动播放语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">自动播放语音</ToggleSwitch>
-              <label v-if="currentCharacter.voice" class="room-volume"><span>音量 <small>{{ volume }}%</small></span><input type="range" v-model.number="volume" min="0" max="100" aria-label="播放音量" @input="onVolumeChange" /></label>
+              <div v-if="currentCharacter.voice" class="room-volume"><span>音量 <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="播放音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
             </div>
             <p v-if="(chatProvider === 'api' || chatProvider === 'chatgpt') && isLocalHost">联网检索由 RustXNG 提供，搜索词会发送给第三方搜索源。<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" aria-label="查看绘遇源码与许可，在新窗口打开">源码与许可</a></p>
             <div class="room-settings-voice">
@@ -267,6 +267,7 @@ import { companionChatAvatars } from '@/config/companionChatAvatars'
 import { characterArtEntry } from '@/platform/characterArtState'
 import { resolveCompanionAvatar } from '@/utils/companionRegistry'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { useChatSpeechInteraction } from '@/composables/chat/useChatSpeechInteraction'
 import { copyText } from '@/utils/clipboard'
 import { buildChatExtraPayload, useChatAutoSummary } from '@/composables/chat/useChatAutoSummary'

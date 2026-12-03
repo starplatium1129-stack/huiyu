@@ -1,4 +1,3 @@
-use axum::http::HeaderMap;
 use std::{
     path::{Path, PathBuf},
     time::SystemTime,
@@ -41,13 +40,12 @@ pub(crate) fn quality(header: &str, encoding: &str) -> f32 {
 
 /// Use the already confined and inspected source. Sidecars get their own
 /// confinement check because a valid source does not authorize its siblings.
-pub(crate) async fn select(
+pub(crate) fn select_sync(
     root: &Path,
     source: &Path,
     modified: SystemTime,
-    headers: &HeaderMap,
+    encoding: &str,
 ) -> Option<(PathBuf, &'static str)> {
-    let encoding = headers.get("accept-encoding")?.to_str().ok()?;
     let mut candidates = [
         ("br", ".br", quality(encoding, "br")),
         ("gzip", ".gz", quality(encoding, "gzip")),
@@ -61,11 +59,11 @@ pub(crate) async fn select(
         }
         let mut sibling = source.as_os_str().to_os_string();
         sibling.push(suffix);
-        let Ok(file) = tokio::fs::canonicalize(sibling).await else {
+        let Ok(file) = std::fs::canonicalize(sibling) else {
             continue;
         };
         if file.starts_with(root)
-            && tokio::fs::metadata(&file).await.is_ok_and(|meta| {
+            && std::fs::metadata(&file).is_ok_and(|meta| {
                 meta.is_file() && meta.modified().is_ok_and(|time| time >= modified)
             })
         {

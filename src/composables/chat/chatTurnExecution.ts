@@ -406,61 +406,110 @@ export async function streamChatAttempt(params: {
     signal: attemptSignal,
   })
 
-  await parseNdjsonResponse(response, event => {
-    checkCurrent()
-    watchdog.touch()
-    if (event.type === 'meta') {
-      if (event.model && !activeFallbackLabel) applyModelWriteback(event.model, hostMode, useVision, activeConnection)
-      if (event.matchedLore?.length) turn.assistant.matchedLore = [...event.matchedLore]
+  let pendingTokens = ''
+  let pendingFrame = 0
+  let pendingTimer: ReturnType<typeof setTimeout> | undefined
+  const cancelPendingSchedule = () => {
+    if (pendingFrame && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(pendingFrame)
+      pendingFrame = 0
     }
-    if (event.type === 'tool-call') {
-      if (event.id && event.name) {
-        if (!toolCalls.length && streamedSpeech) options.voice.stop({ preserveMessageAudio: true })
-        toolCalls.push({ id: event.id, name: event.name, arguments: String(event.arguments || '{}'), thoughtSignature: event.thoughtSignature })
-      }
-      return
+    if (pendingTimer !== undefined) {
+      clearTimeout(pendingTimer)
+      pendingTimer = undefined
     }
-    if (event.type === 'drawing' && museDrawing) {
-      drawing = event.drawing
-      return
-    }
-    if (event.type === 'reasoning') {
-      roundReasoning += event.content || ''
-      if (canPresent()) options.onThinking?.(event.content || '')
-      return
-    }
-    if (event.type === 'japanese-speech-mode' && japaneseVoice) {
-      speechState.separateSpeech = true
-      speechFirst = event.speechFirst === true
-      return
-    }
-    if (event.type === 'japanese-speech-chunk' && speechState.separateSpeech) {
-      if (toolCalls.length) return
-      const script = event.content?.trim()
-      if (speechFirst) textHasSpeech = Boolean(script)
-      if (!script || (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim())) return
-      if (speechFirst) {
-        const unvoiced = turn.assistant.content.slice(speechState.spokenThrough)
-        if (unvoiced.trim()) {
-          options.voice.append(unvoiced)
-          options.voice.finishTurn()
-        }
-      }
-      options.voice.appendJapanese(script)
-      streamedSpeech = true
-      speechState.spokenThrough = turn.assistant.content.length
-      return
-    }
-    if (event.type === 'japanese-speech' && speechState.separateSpeech) {
-      legacySpeech = event.content || ''
-      return
-    }
-    if (event.type !== 'token') return
+  }
+  const flushPendingTokens = () => {
+    cancelPendingSchedule()
+    if (!pendingTokens) return
+    const delta = pendingTokens
+    pendingTokens = ''
     if (canPresent()) options.onThinking?.(null)
-    tracker.applyTokenDelta(turn.assistant, event.content || '')
+    tracker.applyTokenDelta(turn.assistant, delta)
     if (textHasSpeech) speechState.spokenThrough = turn.assistant.content.length
     if (options.nearBottom()) options.scrollBottom()
-  })
+  }
+  const scheduleTokenFlush = () => {
+    if (pendingFrame || pendingTimer !== undefined) return
+    if (typeof requestAnimationFrame === 'function') {
+      pendingFrame = requestAnimationFrame(() => {
+        pendingFrame = 0
+        flushPendingTokens()
+      })
+    } else {
+      pendingTimer = setTimeout(() => {
+        pendingTimer = undefined
+        flushPendingTokens()
+      }, 16)
+    }
+  }
+
+  try {
+    await parseNdjsonResponse(response, event => {
+      checkCurrent()
+      watchdog.touch()
+      if (event.type === 'meta') {
+        if (event.model && !activeFallbackLabel) applyModelWriteback(event.model, hostMode, useVision, activeConnection)
+        if (event.matchedLore?.length) turn.assistant.matchedLore = [...event.matchedLore]
+      }
+      if (event.type === 'tool-call') {
+        flushPendingTokens()
+        if (event.id && event.name) {
+          if (!toolCalls.length && streamedSpeech) options.voice.stop({ preserveMessageAudio: true })
+          toolCalls.push({ id: event.id, name: event.name, arguments: String(event.arguments || '{}'), thoughtSignature: event.thoughtSignature })
+        }
+        return
+      }
+      if (event.type === 'drawing' && museDrawing) {
+        flushPendingTokens()
+        drawing = event.drawing
+        return
+      }
+      if (event.type === 'reasoning') {
+        flushPendingTokens()
+        roundReasoning += event.content || ''
+        if (canPresent()) options.onThinking?.(event.content || '')
+        return
+      }
+      if (event.type === 'japanese-speech-mode' && japaneseVoice) {
+        speechState.separateSpeech = true
+        speechFirst = event.speechFirst === true
+        return
+      }
+      if (event.type === 'japanese-speech-chunk' && speechState.separateSpeech) {
+        flushPendingTokens()
+        if (toolCalls.length) return
+        const script = event.content?.trim()
+        if (speechFirst) textHasSpeech = Boolean(script)
+        if (!script || (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim())) return
+        if (speechFirst) {
+          const unvoiced = turn.assistant.content.slice(speechState.spokenThrough)
+          if (unvoiced.trim()) {
+            options.voice.append(unvoiced)
+            options.voice.finishTurn()
+          }
+        }
+        options.voice.appendJapanese(script)
+        streamedSpeech = true
+        speechState.spokenThrough = turn.assistant.content.length
+        return
+      }
+      if (event.type === 'japanese-speech' && speechState.separateSpeech) {
+        flushPendingTokens()
+        legacySpeech = event.content || ''
+        return
+      }
+      if (event.type !== 'token') return
+      if (!pendingTokens && canPresent()) options.onThinking?.(null)
+      const chunk = event.content || ''
+      if (!chunk) return
+      pendingTokens += chunk
+      scheduleTokenFlush()
+    })
+    flushPendingTokens()
+  } finally {
+    cancelPendingSchedule()
+  }
 
   return { roundReasoning, drawing, streamedSpeech, legacySpeech }
 }

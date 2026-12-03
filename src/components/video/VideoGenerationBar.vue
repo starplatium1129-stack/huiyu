@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import type { VideoDefaults } from '@/api/videoApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect, { type StudioSelectOption } from '@/components/ui/StudioSelect.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const props = defineProps<{
   aspectOptions: readonly StudioSelectOption[]
@@ -26,12 +27,13 @@ function generate(event: MouseEvent) {
 </script>
 
 <template>
-  <section ref="region" class="video-generation-bar" data-fluid-glass aria-label="视频生成设置" tabindex="-1" :data-ready="canGenerate || undefined">
-    <div class="video-generation-fields">
+  <section ref="region" class="video-generation-bar" data-fluid-glass v-glass-optics aria-label="视频生成设置" tabindex="-1" :data-ready="canGenerate || undefined">
+    <div class="video-generation-fields" :class="{ 'has-resolution': $slots.resolution }">
       <label class="video-generation-field video-generation-aspect"><span>画幅</span>
         <StudioSelect :model-value="aspectRatio" :options="aspectOptions" label="选择视频画幅" :disabled="submitting"
           @update:model-value="aspectRatio = $event as VideoDefaults['aspectRatio']" />
       </label>
+      <slot name="resolution" />
       <label class="video-generation-field"><span>时长</span>
         <StudioSelect :model-value="duration" :options="durationOptions" label="选择视频时长" :disabled="submitting"
           @update:model-value="duration = $event as VideoDefaults['duration']" />
@@ -60,6 +62,7 @@ function generate(event: MouseEvent) {
 .video-generation-bar[data-ready="true"] { border-color: color-mix(in srgb, var(--accent) 40%, var(--border-soft)); }
 .video-generation-bar:focus-visible { outline:2px solid var(--focus-color); outline-offset:2px; }
 .video-generation-fields { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(2, minmax(0, 1fr)); gap: var(--s-3); min-width: 0; }
+.video-generation-fields.has-resolution { grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); }
 .video-generation-field { display: grid; gap: var(--s-1); min-width: 0; }
 .video-generation-field > span { color: var(--text-secondary); font-size: var(--fs-label-sm); font-weight: 600; }
 .video-generation-summary { min-width: 0; }
@@ -75,7 +78,7 @@ function generate(event: MouseEvent) {
   .video-generation-summary { align-self:center; }
 }
 @container video-generation (max-width:25rem) {
-  .video-generation-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .video-generation-fields, .video-generation-fields.has-resolution { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .video-generation-aspect { grid-column:1 / -1; }
 }
 @media (forced-colors:active) { .video-generation-bar:focus-visible { outline:2px solid Highlight; outline-offset:2px; } }

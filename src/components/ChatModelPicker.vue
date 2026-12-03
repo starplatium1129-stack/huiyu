@@ -7,6 +7,7 @@ import '@/assets/css/components/ui/StudioSelect-0.css'
 import { useModalPortalHost } from '@/composables/useModalPortalHost'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const props = withDefaults(defineProps<{
   options: readonly { value: string; label: string }[]
@@ -54,7 +55,7 @@ watch(() => props.disabled, disabled => { if (disabled) open.value = false })
       </ComboboxAnchor>
       <ComboboxPortal :to="portalTarget">
         <FluidTransition small panel=".studio-select-content">
-        <ComboboxContent v-if="open" force-mount class="studio-select-content chat-model-picker-content" position="popper" align="start" :side-offset="6" :collision-padding="12" :collision-boundary="collisionBoundary" data-fluid-glass
+        <ComboboxContent v-if="open" force-mount class="studio-select-content chat-model-picker-content" position="popper" align="start" :side-offset="6" :collision-padding="12" :collision-boundary="collisionBoundary" data-fluid-glass v-glass-optics
           :data-pointer-open="pointerOpened" @keydown.capture="pointerOpened = false" @keydown.esc.capture="onEscape" @escape-key-down="onDismissEscape">
           <ComboboxViewport class="studio-select-viewport">
             <ComboboxEmpty class="chat-model-picker-empty">{{ allowCustom ? '可直接输入模型名' : '没有匹配的模型' }}</ComboboxEmpty>

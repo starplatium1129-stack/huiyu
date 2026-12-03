@@ -1,10 +1,59 @@
 use super::*;
 use crate::{config::Config, maintenance::fs};
+use lru::LruCache;
 use serde_json::json;
 use std::{
     io::{Read, Write},
-    path::Path,
+    num::NonZeroUsize,
+    path::{Path, PathBuf},
+    sync::{LazyLock, Mutex},
+    time::SystemTime,
 };
+
+#[derive(Clone, PartialEq, Eq)]
+struct FileStamp {
+    len: u64,
+    modified: Option<SystemTime>,
+    identity: crate::file_identity::Identity,
+}
+
+static MANIFEST_CACHE: LazyLock<Mutex<Option<(PathBuf, Option<FileStamp>, Value)>>> =
+    LazyLock::new(|| Mutex::new(None));
+static VERIFIED_ASSETS: LazyLock<Mutex<LruCache<PathBuf, (FileStamp, String)>>> =
+    LazyLock::new(|| Mutex::new(LruCache::new(NonZeroUsize::new(512).unwrap())));
+
+fn stamp_of(path: &Path) -> Result<Option<FileStamp>> {
+    let meta = match std::fs::symlink_metadata(path) {
+        Ok(meta) => meta,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(_) => return Err(corrupt()),
+    };
+    if !meta.is_file() || meta.file_type().is_symlink() {
+        return Err(corrupt());
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if meta.file_attributes() & 0x400 != 0 {
+            return Err(corrupt());
+        }
+    }
+    let identity = crate::file_identity::path(path, false).map_err(|_| corrupt())?;
+    Ok(Some(FileStamp {
+        len: meta.len(),
+        modified: meta.modified().ok(),
+        identity,
+    }))
+}
+
+fn etag_matches(condition: Option<&str>, etag: &str) -> bool {
+    condition.is_some_and(|value| {
+        value.split(',').any(|part| {
+            let part = part.trim();
+            part == "*" || part.trim_start_matches("W/") == etag.trim_start_matches("W/")
+        })
+    })
+}
 fn disk<T>(value: crate::maintenance::Result<T>) -> Result<T> {
     value.map_err(|_| corrupt())
 }
@@ -23,8 +72,25 @@ fn revision_ok(value: &str) -> bool {
 }
 pub(super) fn read(root: &Path) -> Result<Value> {
     let file = root.join("manifest.json");
+    let current_stamp = stamp_of(&file)?;
+    {
+        let cache = MANIFEST_CACHE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some((cached_path, cached_stamp, cached_value)) = cache.as_ref()
+            && cached_path == &file
+            && cached_stamp == &current_stamp
+        {
+            return Ok(cached_value.clone());
+        }
+    }
     let Some(bytes) = disk(fs::read_limited(&file, true, Some(1024 * 1024)))? else {
-        return Ok(json!({"ok":true,"version":"0","entries":{}}));
+        let empty = json!({"ok":true,"version":"0","entries":{}});
+        *MANIFEST_CACHE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) =
+            Some((file, None, empty.clone()));
+        return Ok(empty);
     };
     let value: Value = serde_json::from_slice(&bytes).map_err(|_| corrupt())?;
     if value["ok"] != true || value["version"].as_str().is_none_or(|v| !revision_ok(v)) {
@@ -66,6 +132,10 @@ pub(super) fn read(root: &Path) -> Result<Value> {
             }
         }
     }
+    *MANIFEST_CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) =
+        Some((file, stamp_of(&root.join("manifest.json")).ok().flatten(), value.clone()));
     Ok(value)
 }
 fn busy() -> ApiError {
@@ -190,12 +260,18 @@ pub(super) fn save(config: &Config, mut body: Value, cancel: &CancellationToken)
     disk(fs::write_json(&root.join("manifest.json"), &manifest))?;
     Ok(manifest)
 }
-pub(super) fn asset(
+pub(super) enum AssetResponse {
+    NotModified { etag: String },
+    Body { bytes: Vec<u8>, mime: &'static str, etag: String },
+}
+
+pub(super) fn asset_conditional(
     root: &Path,
     id: &str,
     revision: &str,
     file: &str,
-) -> Result<(Vec<u8>, &'static str)> {
+    if_none_match: Option<&str>,
+) -> Result<AssetResponse> {
     let shelf = file == "shelf.webp";
     let file = if shelf { "thumbnail.png" } else { file };
     if !id_ok(id)
@@ -209,28 +285,69 @@ pub(super) fn asset(
     if entry["revision"] != revision {
         return Err(ApiError::new(404, "NOT_FOUND", "头像资源已更新"));
     }
+    let expected_hash = entry["hashes"][file].as_str().ok_or_else(corrupt)?;
+    let etag = format!("W/\"{expected_hash}\"");
     let path = root.join(id).join(revision).join(file);
+    let current_stamp = stamp_of(&path)?.ok_or_else(corrupt)?;
+    let verified_hit = {
+        let mut cache = VERIFIED_ASSETS
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        cache
+            .get(&path)
+            .is_some_and(|(stamp, hash)| stamp == &current_stamp && hash == expected_hash)
+    };
+    if verified_hit {
+        if etag_matches(if_none_match, &etag) {
+            return Ok(AssetResponse::NotModified { etag });
+        }
+        if shelf {
+            let key = format!("character-shelf/{expected_hash}");
+            if let Some(image) = crate::static_files::preview::cached(key, || None) {
+                return Ok(AssetResponse::Body {
+                    bytes: image.bytes.to_vec(),
+                    mime: image.mime,
+                    etag,
+                });
+            }
+        }
+    }
     let bytes =
         disk(fs::read_limited(&path, false, Some(140 * 1024 * 1024)))?.ok_or_else(corrupt)?;
-    if entry["hashes"][file] != derive::hash(&bytes) {
+    if expected_hash != derive::hash(&bytes) {
         return Err(corrupt());
     }
+    if let Some(post_stamp) = stamp_of(&path)?
+        && post_stamp == current_stamp
+    {
+        VERIFIED_ASSETS
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .put(path, (post_stamp, expected_hash.to_owned()));
+    }
+    if etag_matches(if_none_match, &etag) {
+        return Ok(AssetResponse::NotModified { etag });
+    }
     if shelf {
-        let hash = entry["hashes"][file].as_str().ok_or_else(corrupt)?;
-        let key = format!("character-shelf/{hash}");
+        let key = format!("character-shelf/{expected_hash}");
         let image = crate::static_files::preview::cached(key, || {
             crate::static_files::preview::resize(&bytes, 288, true)
         });
         if let Some(image) = image {
-            return Ok((image.bytes.to_vec(), image.mime));
+            return Ok(AssetResponse::Body {
+                bytes: image.bytes.to_vec(),
+                mime: image.mime,
+                etag,
+            });
         }
     }
-    Ok((
+    Ok(AssetResponse::Body {
         bytes,
-        if file == "particles.json" {
+        mime: if file == "particles.json" {
             "application/json"
         } else {
             "image/png"
         },
-    ))
+        etag,
+    })
 }

@@ -112,6 +112,7 @@
             />
           </div>
         </div>
+        <p v-if="!dialogue && form.resolution === 720" class="studio-caption" role="status">{{ WAN_720_DURATION_LIMIT }}</p>
         <div v-if="dialogue" class="studio-actions">
           <span class="studio-caption">按各镜头绑定的角色首帧与配音生成口型和微表情。</span>
           <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || !inputShot" @click="editInputs">
@@ -236,6 +237,7 @@
 </template>
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { WAN_720_DURATION_LIMIT, WAN_720_MAX_SECONDS } from '@/api/videoApi'
 import {
   videoModes,
   videoCameras,
@@ -307,8 +309,13 @@ const modeOptions = computed(() =>
   ),
   cameraOptions = options(videoCameras),
   motionOptions = options(videoMotions)
-const resolutions = [480, 720].map((value) => ({ value, label: value + 'p' })),
-  durations = [2, 3, 5].map((value) => ({ value, label: value + ' 秒' }))
+const resolutions = [480, 720].map((value) => ({ value, label: value + 'p' }))
+const durations = computed(() => [2, 3, 5]
+  .filter(value => form.resolution !== 720 || value <= WAN_720_MAX_SECONDS)
+  .map(value => ({ value, label: value + ' 秒' })))
+watch(() => form.resolution, (resolution) => {
+  if (resolution === 720 && form.seconds > WAN_720_MAX_SECONDS) form.seconds = WAN_720_MAX_SECONDS
+})
 const locked = ref(false),
   seedText = ref(''),
   templateId = ref('')

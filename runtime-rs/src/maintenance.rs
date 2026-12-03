@@ -25,6 +25,7 @@ use tokio_util::sync::CancellationToken;
 pub struct MaintenanceService {
     options: Options,
     hero: Mutex<Option<(std::time::Instant, Value)>>,
+    read_fence: Arc<journal::ReadFence>,
     write_slots: Arc<tokio::sync::Semaphore>,
     write_lock: Arc<tokio::sync::Mutex<()>>,
     read_slots: Arc<Semaphore>,
@@ -43,9 +44,10 @@ impl MaintenanceService {
                 showcase,
             },
             hero: Mutex::new(None),
+            read_fence: Arc::new(journal::ReadFence::default()),
             write_slots: Arc::new(tokio::sync::Semaphore::new(8)),
             write_lock: Arc::new(tokio::sync::Mutex::new(())),
-            read_slots: Arc::new(Semaphore::new(2)),
+            read_slots: Arc::new(Semaphore::new(24)),
         }
     }
     fn home_hero(&self) -> Value {
@@ -154,6 +156,7 @@ async fn save_content(
         .map_err(|error| Error::new(error.status.as_u16(), &error.code, error.message))?;
     let value = blocking(move || {
         let _guards = (lock, admission);
+        service.read_fence.invalidate();
         let result = huiyu_catalog::maintenance::save_showcase(
             &service.options,
             &prepared.0,
@@ -161,6 +164,7 @@ async fn save_content(
             &cancel,
         );
         *service.hero.lock().unwrap() = None;
+        service.read_fence.invalidate();
         // Tuple field order keeps admission until the parsed body is destroyed,
         // including cancellation while queued or a detached blocking transaction.
         drop(prepared);
@@ -205,13 +209,24 @@ pub async fn read_barrier(
             }
         }
     };
+    let head = *request.method() == Method::HEAD;
     let options = service.options.clone();
-    let token = match blocking(move || journal::read_token(&options)).await {
+    let fence = service.read_fence.clone();
+    let token = match blocking(move || fence.read_token(&options)).await {
         Ok(token) => token,
         Err(error) => return error.into_response(),
     };
     let response = next.run(request).await;
     let (parts, body) = response.into_parts();
+    if head || parts.status == axum::http::StatusCode::NOT_MODIFIED {
+        drop(body);
+        let options = service.options.clone();
+        let fence = service.read_fence.clone();
+        if let Err(error) = blocking(move || fence.assert_token(&options, &token)).await {
+            return error.into_response();
+        }
+        return Response::from_parts(parts, Body::empty());
+    }
     let bytes = tokio::select! { biased;
         _ = shutdown.cancelled() => return read_blocked("受保护文件读取已停止"),
         collected = tokio::time::timeout(Duration::from_secs(60), to_bytes(body, 64 * 1024 * 1024)) => {
@@ -222,7 +237,8 @@ pub async fn read_barrier(
         }
     };
     let options = service.options.clone();
-    if let Err(error) = blocking(move || journal::assert_token(&options, &token)).await {
+    let fence = service.read_fence.clone();
+    if let Err(error) = blocking(move || fence.assert_token(&options, &token)).await {
         return error.into_response();
     }
     let body = if bytes.is_empty() {

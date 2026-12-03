@@ -71,7 +71,7 @@ function isVideoModelStatus(value: unknown): value is VideoModelStatus {
   return isNonEmptyText(value.id) && isText(value.label) && isText(value.family) && isText(value.tier)
     && isText(value.summary) && typeof value.executable === 'boolean' && typeof value.available === 'boolean'
     && isText(value.reason) && Array.isArray(value.modes)
-    && value.modes.every((mode: unknown) => ['text', 'image', 'first-last-frame'].includes(String(mode)))
+    && value.modes.every((mode: unknown) => ['text', 'image', 'first-last-frame', 'reference'].includes(String(mode)))
     && (value.durations === undefined || Array.isArray(value.durations) && value.durations.length > 0 && value.durations.every(isModelDuration))
     && (value.qualities === undefined || Array.isArray(value.qualities) && value.qualities.length > 0 && value.qualities.every(id => ['fast', 'standard', 'fine'].includes(id)))
     && (value.supportsNegative === undefined || typeof value.supportsNegative === 'boolean')

@@ -17,6 +17,7 @@ const RESULT_BUDGET: i64 = 2 * 1024 * 1024 * 1024;
 pub(crate) struct Store {
     root: PathBuf,
     ready: std::sync::Mutex<bool>,
+    connections: std::sync::Mutex<Vec<Connection>>,
     pub(crate) owner: String,
     epoch: String,
     pub(crate) published: tokio::sync::Notify,
@@ -27,6 +28,7 @@ impl Store {
         Self {
             root,
             ready: std::sync::Mutex::new(false),
+            connections: std::sync::Mutex::new(Vec::new()),
             owner: hex::encode(Sha256::digest(key.as_bytes())),
             epoch: uuid::Uuid::new_v4().simple().to_string(),
             published: tokio::sync::Notify::new(),
@@ -38,9 +40,22 @@ impl Store {
         work: impl FnOnce(&mut Connection, &Self) -> Result<T> + Send + 'static,
     ) -> Result<T> {
         let store = self.clone();
-        tokio::task::spawn_blocking(move || work(&mut store.open()?, &store))
-            .await
-            .map_err(|_| unavailable())?
+        tokio::task::spawn_blocking(move || {
+            let mut db = match store.connections.lock().unwrap().pop() {
+                Some(db) => db,
+                None => store.open()?,
+            };
+            let result = work(&mut db, &store);
+            if result.is_ok() {
+                let mut pool = store.connections.lock().unwrap();
+                if pool.len() < 4 {
+                    pool.push(db);
+                }
+            }
+            result
+        })
+        .await
+        .map_err(|_| unavailable())?
     }
 
     fn open(&self) -> Result<Connection> {
@@ -53,9 +68,14 @@ impl Store {
         }
         let db = Connection::open(path)?;
         db.busy_timeout(Duration::from_secs(3))?;
+        db.set_prepared_statement_cache_capacity(32);
+        db.execute_batch(
+            "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;
+             PRAGMA temp_store=MEMORY; PRAGMA cache_size=-8192;",
+        )?;
         let mut ready = self.ready.lock().unwrap();
         if !*ready {
-            db.execute_batch("PRAGMA journal_mode=WAL;
+            db.execute_batch("
                 CREATE TABLE IF NOT EXISTS image_jobs (
                     id TEXT PRIMARY KEY, owner TEXT NOT NULL, epoch TEXT NOT NULL,
                     family TEXT NOT NULL, model TEXT NOT NULL, seed INTEGER NOT NULL,
@@ -216,39 +236,114 @@ impl Store {
         limit: u32,
     ) -> Result<Vec<Value>> {
         self.work(move |db, store| {
+            enum Entry {
+                Batch { key: String, created: i64 },
+                Job { id: String, value: Value },
+            }
             let (time, id) = before.unwrap_or((i64::MAX, String::new()));
-            let mut statement = db.prepare(&format!("SELECT * FROM (
+            let mut statement = db.prepare_cached(&format!("SELECT * FROM (
                 SELECT {COLUMNS}, 'job' AS entry, 'job:'||id AS sort_id FROM image_jobs WHERE owner=?1 AND created>=?2
                 UNION ALL
                 SELECT key,'','','',0,created,NULL,'',NULL,NULL,NULL,NULL,'{{}}',NULL,'batch','batch:'||key
                 FROM muse_batches WHERE owner=?1 AND created>=?2
             ) WHERE (created,sort_id)<(?3,?4) ORDER BY created DESC,sort_id DESC LIMIT ?5"))?;
-            let rows = statement.query_map(params![store.owner, since, time, id, limit], |row| {
-                if row.get_ref("entry")?.as_str()? == "batch" {
-                    let key: String = row.get(0)?;
-                    let path = format!("/api/muse/batches/{key}");
-                    let (count, active, done, failed, cancelled): (i64,i64,i64,i64,i64) = db.query_row(
-                        "SELECT count(*),coalesce(sum(state IN ('waiting','queued','running','cancelling')),0),
-                            coalesce(sum(state='succeeded'),0),coalesce(sum(state IN ('failed','interrupted')),0),coalesce(sum(state='cancelled'),0)
-                         FROM (SELECT CASE WHEN i.status<>'assigned' THEN i.status
-                            WHEN j.finished IS NULL AND j.epoch<>?3 THEN 'interrupted' ELSE coalesce(j.status,'interrupted') END AS state
-                         FROM muse_items i LEFT JOIN image_jobs j ON j.id=i.job AND j.owner=i.owner WHERE i.owner=?1 AND i.batch=?2)",
-                        params![store.owner,key,store.epoch], |counts| Ok((counts.get(0)?,counts.get(1)?,counts.get(2)?,counts.get(3)?,counts.get(4)?)))?;
-                    let status = if active > 0 { "queued" } else if count == done { "succeeded" }
-                        else if count == failed { "failed" } else if count == cancelled { "cancelled" } else { "completed" };
-                    Ok(json!({"entryType":"batch","id":key,"requestKey":key,"batchKey":key,"status":status,"createdAt":row.get::<_,i64>(5)?,
-                        "itemCount":count,"activeCount":active,"succeededCount":done,"failedCount":failed,"cancelledCount":cancelled,"statusPath":path,"cancelPath":path}))
-                } else {
-                    let mut job = row_value(row, store)?;
-                    let id: &str = row.get_ref(0)?.as_str()?;
-                    let batch: Option<String> = db.query_row("SELECT batch FROM muse_items WHERE owner=?1 AND job=?2 LIMIT 1",
-                        params![store.owner,id], |r| r.get(0)).optional()?;
-                    job["entryType"] = json!("image");
-                    job["batchKey"] = json!(batch);
-                    Ok(job)
+            let mut batch_keys = Vec::new();
+            let mut job_ids = Vec::new();
+            let entries = statement
+                .query_map(params![store.owner, since, time, id, limit], |row| {
+                    if row.get_ref("entry")?.as_str()? == "batch" {
+                        let key: String = row.get(0)?;
+                        batch_keys.push(key.clone());
+                        Ok(Entry::Batch {
+                            key,
+                            created: row.get(5)?,
+                        })
+                    } else {
+                        let id = row.get::<_, String>(0)?;
+                        let job = row_value(row, store)?;
+                        job_ids.push(id.clone());
+                        Ok(Entry::Job { id, value: job })
+                    }
+                })?
+                .collect::<rusqlite::Result<Vec<_>>>()?;
+            drop(statement);
+
+            let mut batch_counts: HashMap<String, (i64, i64, i64, i64, i64)> =
+                HashMap::with_capacity(batch_keys.len());
+            if !batch_keys.is_empty() {
+                let mut counts_stmt = db.prepare_cached(
+                    "SELECT i.batch, count(*),
+                        coalesce(sum(state IN ('waiting','queued','running','cancelling')),0),
+                        coalesce(sum(state='succeeded'),0),
+                        coalesce(sum(state IN ('failed','interrupted')),0),
+                        coalesce(sum(state='cancelled'),0)
+                     FROM (SELECT i.batch, CASE WHEN i.status<>'assigned' THEN i.status
+                        WHEN j.finished IS NULL AND j.epoch<>?3 THEN 'interrupted' ELSE coalesce(j.status,'interrupted') END AS state
+                        FROM muse_items i LEFT JOIN image_jobs j ON j.id=i.job AND j.owner=i.owner
+                        WHERE i.owner=?1 AND i.batch IN (SELECT value FROM json_each(?2))) i
+                     GROUP BY i.batch",
+                )?;
+                let mut rows = counts_stmt.query(params![
+                    store.owner,
+                    serde_json::to_string(&batch_keys)?,
+                    store.epoch
+                ])?;
+                while let Some(row) = rows.next()? {
+                    batch_counts.insert(
+                        row.get(0)?,
+                        (
+                            row.get(1)?,
+                            row.get(2)?,
+                            row.get(3)?,
+                            row.get(4)?,
+                            row.get(5)?,
+                        ),
+                    );
                 }
-            })?;
-            Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+            }
+
+            let mut job_batches: HashMap<String, String> = HashMap::with_capacity(job_ids.len());
+            if !job_ids.is_empty() {
+                let mut batch_stmt = db.prepare_cached(
+                    "SELECT job, batch FROM muse_items WHERE owner=?1 AND job IN (SELECT value FROM json_each(?2))",
+                )?;
+                let mut rows = batch_stmt.query(params![
+                    store.owner,
+                    serde_json::to_string(&job_ids)?
+                ])?;
+                while let Some(row) = rows.next()? {
+                    job_batches.entry(row.get(0)?).or_insert(row.get(1)?);
+                }
+            }
+
+            Ok(entries
+                .into_iter()
+                .map(|entry| match entry {
+                    Entry::Batch { key, created } => {
+                        let (count, active, done, failed, cancelled) =
+                            batch_counts.get(&key).copied().unwrap_or((0, 0, 0, 0, 0));
+                        let path = format!("/api/muse/batches/{key}");
+                        let status = if active > 0 {
+                            "queued"
+                        } else if count == done {
+                            "succeeded"
+                        } else if count == failed {
+                            "failed"
+                        } else if count == cancelled {
+                            "cancelled"
+                        } else {
+                            "completed"
+                        };
+                        json!({"entryType":"batch","id":key,"requestKey":key,"batchKey":key,"status":status,"createdAt":created,
+                            "itemCount":count,"activeCount":active,"succeededCount":done,"failedCount":failed,"cancelledCount":cancelled,"statusPath":path,"cancelPath":path})
+                    }
+                    Entry::Job { id, mut value } => {
+                        value["entryType"] = json!("image");
+                        value["batchKey"] = json!(job_batches.get(&id).cloned());
+                        value
+                    }
+                })
+                .collect())
         })
         .await
     }
@@ -257,14 +352,38 @@ impl Store {
         let (id, family) = (id.to_owned(), family.to_owned());
         self.work(move |db, store| {
             Ok(db
-                .query_row(
-                    &format!(
-                        "SELECT {COLUMNS} FROM image_jobs WHERE id=?1 AND family=?2 AND owner=?3"
-                    ),
-                    params![id, family, store.owner],
-                    |row| row_value(row, store),
-                )
+                .prepare_cached(&format!(
+                    "SELECT {COLUMNS} FROM image_jobs WHERE id=?1 AND family=?2 AND owner=?3"
+                ))?
+                .query_row(params![id, family, store.owner], |row| row_value(row, store))
                 .optional()?)
+        })
+        .await
+    }
+
+    pub(super) async fn get_many(
+        self: &Arc<Self>,
+        pairs: Vec<(String, String)>,
+    ) -> Result<HashMap<String, Value>> {
+        if pairs.is_empty() {
+            return Ok(HashMap::new());
+        }
+        self.work(move |db, store| {
+            let expected: HashMap<String, String> = pairs.into_iter().collect();
+            let ids: Vec<&String> = expected.keys().collect();
+            let mut stmt = db.prepare_cached(&format!(
+                "SELECT {COLUMNS} FROM image_jobs WHERE owner=?1 AND id IN (SELECT value FROM json_each(?2))"
+            ))?;
+            let mut rows = stmt.query(params![store.owner, serde_json::to_string(&ids)?])?;
+            let mut found = HashMap::with_capacity(expected.len());
+            while let Some(row) = rows.next()? {
+                let id: String = row.get(0)?;
+                let family: String = row.get(2)?;
+                if expected.get(&id).is_some_and(|want| want == &family) {
+                    found.insert(id, row_value(row, store)?);
+                }
+            }
+            Ok(found)
         })
         .await
     }

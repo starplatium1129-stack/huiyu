@@ -28,7 +28,7 @@
             :aria-pressed="pb.manualTags.has(tag.en)"
             @click="pb.toggleManualTag(tag.en)">
             <ArchiveIcon name="success" class="tag-option-check" />
-            <strong>{{ tagMeaning(tag.en, tag.cn) }}</strong><small>{{ displayTag(tag.en) }}</small>
+            <strong>{{ tag._meaning }}</strong><small>{{ displayTagCached(tag.en) }}</small>
           </button>
         </StudioTooltip>
         <div v-if="hiddenTagCount" :key="visibleTags.length" ref="tagLoadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
@@ -119,9 +119,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, useId, watch } from 'vue'
+import { ref, computed, onScopeDispose, useId, watch } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
-import { createPromptTagMatcher, type PromptTagEntry, type PromptTagSource } from '@/utils/promptTagDictionary'
+import { lookupKey, type PromptTagEntry, type PromptTagSource } from '@/utils/promptTagDictionary'
 import { formatPromptForEngine, type DrawCapabilities, type ModelProfile } from '@/utils/promptPolicy'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { usePromptTagTools } from '@/composables/prompt/usePromptTagTools'
@@ -141,6 +141,12 @@ import '@/assets/css/director/components/DirectorTagWorkbench.css'
 
 type TagEntry = PromptTagSource
 
+interface IndexedTagEntry extends TagEntry {
+  _entry: PromptTagEntry
+  _meaning: string
+  _searchKeys: string[]
+}
+
 const pb = usePromptBuilderStore()
 const props = defineProps<{ promptFormat: DrawCapabilities['promptFormat'] | 'moss-layout'; modelProfile: ModelProfile | null }>()
 const isAnima = computed(() => props.promptFormat === 'anima-tags')
@@ -153,10 +159,32 @@ function displayTag(tag: string): string {
   return isAnima.value ? formatPromptForEngine(tag, 'anima', props.modelProfile?.exact_tokens || [], props.modelProfile?.exact_prefixes || []) : tag
 }
 const { tagMeaning, tagLabel, tagWeightTier, addTag } = usePromptTagTools(pb)
-const dictionaryTags = computed<TagEntry[]>(() => pb.tagDictionary.entries.map(tag => ({
-  en: tag.canonicalTag, cn: tag.zhLabel, cat: tag.category, desc: tag.description,
-  aliases: tag.aliases, source: tag.source, verification: tag.verification,
-})))
+const dictionaryTags = computed<IndexedTagEntry[]>(() => pb.tagDictionary.entries.map(tag => {
+  const meaning = tag.zhLabel || tag.canonicalTag.replace(/_/g, ' ')
+  const searchKeys = [tag.canonicalTag, tag.zhLabel || '', ...tag.aliases, tag.description || '', meaning].map(lookupKey)
+  return {
+    en: tag.canonicalTag, cn: tag.zhLabel, cat: tag.category, desc: tag.description,
+    aliases: tag.aliases, source: tag.source, verification: tag.verification,
+    _entry: tag, _meaning: meaning, _searchKeys: searchKeys,
+  }
+}))
+const displayLabelMap = computed(() => {
+  const map = new Map<string, string>()
+  const format = props.promptFormat
+  const exactTokens = props.modelProfile?.exact_tokens || []
+  const exactPrefixes = props.modelProfile?.exact_prefixes || []
+  const moss = format === 'moss-layout'
+  const anima = format === 'anima-tags'
+  for (const tag of dictionaryTags.value) {
+    if (moss) map.set(tag.en, tag.en.replace(/^\((.*):\s*-?\d+(?:\.\d+)?\)$/, '$1').replace(/_/g, ' '))
+    else if (anima) map.set(tag.en, formatPromptForEngine(tag.en, 'anima', exactTokens, exactPrefixes))
+    else map.set(tag.en, tag.en)
+  }
+  return map
+})
+function displayTagCached(tag: string): string {
+  return displayLabelMap.value.get(tag) ?? displayTag(tag)
+}
 const verifiedTagCount = computed(() => dictionaryTags.value.filter(tag => tag.source === 'gelbooru' && tag.verification?.canonicalTag === tag.en).length)
 const gelbooruDictionary = computed(() => verifiedTagCount.value > 0 && dictionaryTags.value.every(tag =>
   tag.source === 'huiyu/lora' || tag.source === 'gelbooru' && tag.verification?.canonicalTag === tag.en))
@@ -168,6 +196,25 @@ function tagDescription(tag: TagEntry): string {
 }
 
 const tagSearch = ref('')
+const debouncedTagSearch = ref('')
+let tagSearchTimer: ReturnType<typeof setTimeout> | undefined
+watch(tagSearch, value => {
+  if (tagSearchTimer !== undefined) {
+    clearTimeout(tagSearchTimer)
+    tagSearchTimer = undefined
+  }
+  if (!value.trim()) {
+    debouncedTagSearch.value = value
+    return
+  }
+  tagSearchTimer = setTimeout(() => {
+    tagSearchTimer = undefined
+    debouncedTagSearch.value = value
+  }, 100)
+})
+onScopeDispose(() => {
+  if (tagSearchTimer !== undefined) clearTimeout(tagSearchTimer)
+})
 const tagInputText = ref('')
 const tagInput = ref<HTMLInputElement | null>(null)
 const suggestListboxId = useId()
@@ -194,10 +241,10 @@ function removeTag(tag: string, event: MouseEvent) {
 const inputSuggestions = computed(() => {
   const query = tagInputText.value.trim(), suggestions: PromptTagEntry[] = []
   if (!query || /[,，、\r\n]/.test(tagInputText.value)) return suggestions
-  const matches = createPromptTagMatcher(query)
-  for (const tag of pb.tagDictionary.entries) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean).map(lookupKey)
+  for (const tag of dictionaryTags.value) {
     if (isMoss.value && tag.source === 'huiyu/lora') continue
-    if (matches({ en: tag.canonicalTag, cn: tag.zhLabel, cat: tag.category, aliases: tag.aliases })) suggestions.push(tag)
+    if (words.every(word => tag._searchKeys.some(field => field.includes(word)))) suggestions.push(tag._entry)
     if (suggestions.length === 12) break
   }
   return suggestions
@@ -314,14 +361,15 @@ watch([tagSearch, tagCategory], () => {
 })
 
 const matchedTags = computed(() => {
-  const q = tagSearch.value.trim(), matches = createPromptTagMatcher(q)
+  const q = debouncedTagSearch.value.trim()
+  const words = q ? q.toLowerCase().split(/\s+/).filter(Boolean).map(lookupKey) : []
   return tagCatalog.value.filter(tag => (tagCategory.value === 'all' || categoryForTag(tag) === tagCategory.value)
-    && (!q || matches(tag, tagMeaning(tag.en, tag.cn))))
+    && (!words.length || words.every(word => tag._searchKeys.some(field => field.includes(word)))))
 })
 
 const visibleTags = computed(() => {
   // Selection changes only reorder the visible slice; they never repeat the search.
-  const selected: TagEntry[] = [], others: TagEntry[] = []
+  const selected: IndexedTagEntry[] = [], others: IndexedTagEntry[] = []
   for (const tag of matchedTags.value) {
     if (pb.manualTags.has(tag.en)) selected.push(tag)
     else if (others.length < tagLimit.value) others.push(tag)

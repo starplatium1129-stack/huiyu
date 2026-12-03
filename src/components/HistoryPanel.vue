@@ -1,12 +1,15 @@
 <template>
   <section class="history-wrap" aria-label="作品历史">
     <div class="history-head">
-      <h3 class="panel-title">最近作品</h3>
+      <div class="history-heading">
+        <h3 class="panel-title">最近作品</h3>
+        <span v-if="items.length" class="history-count">{{ items.length }}</span>
+      </div>
       <span v-if="selectedEntries.length" class="history-batch" role="group" aria-label="已选作品操作">
         <button class="btn btn-primary btn-sm" type="button" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots-batch', selectedEntries)">
           <ArchiveIcon name="gallery" />加入分镜 ({{ selectedEntries.length }})
         </button>
-        <button class="btn btn-quiet btn-sm" type="button" @click="clearSelection">取消选择</button>
+        <button class="btn btn-quiet btn-sm" type="button" @click="clearSelection">取消</button>
       </span>
     </div>
     <div v-if="loading && !items.length" class="history-empty" role="status">正在读取最近作品…</div>
@@ -26,34 +29,45 @@
         <article v-for="item in items" :key="item.id" class="history-item" :data-artwork-id="item.id" :data-selected="selectedSet.has(item.id) || undefined">
           <div class="history-thumb">
             <button class="history-preview" type="button" :aria-label="'查看完整作品：' + (item.sceneTitle || item.story || '未命名作品')" @click="openPreview(item, $event)">
-            <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" alt="历史作品缩略图" loading="lazy">
-            <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>暂未载入预览</span></div>
-            <span class="history-thumb-badge">v{{ item.version || 1 }}</span>
+              <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" alt="历史作品缩略图" loading="lazy">
+              <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>暂未载入预览</span></div>
+              <span class="history-thumb-scrim" aria-hidden="true" />
             </button>
             <StudioCheckbox class="history-pick" :checked="selectedSet.has(item.id)"
               :label="'选择作品：' + (item.sceneTitle || item.story || item.id)"
               @update:checked="setSelected(item.id, $event)" />
+            <div class="history-thumb-pills" aria-hidden="true">
+              <span v-if="item.favorite" class="history-fav-pill" title="已收藏"><ArchiveIcon name="love" /></span>
+              <span v-if="item.engine === 'anima' && item.preview" class="history-preview-pill">预览</span>
+              <span class="history-version-pill">v{{ item.version || 1 }}</span>
+            </div>
           </div>
           <div class="history-main">
-            <div class="history-card-title">{{ item.sceneTitle || item.story || '未命名作品' }}</div>
-            <div class="history-meta">
-              <span v-if="item.engine === 'anima' && item.preview" class="history-preview-badge">实验预览</span>
-              <span v-if="item.engine === 'anima' || item.engine === 'krea2'">{{ engineSummary(item) }}</span>
-              <span class="history-seed">Seed {{ item.seed ?? -1 }}</span>
-              <span aria-hidden="true">·</span>
-              <span>{{ item.size || '未记录尺寸' }}</span>
+            <div class="history-title-row">
+              <div class="history-card-title">{{ item.sceneTitle || item.story || '未命名作品' }}</div>
+              <span v-if="item.favorite" class="sr-only">已收藏</span>
             </div>
-            <div class="history-side">
-              <span v-if="item.favorite" class="history-favorite" role="img" aria-label="已收藏">
-                <ArchiveIcon name="love" />
+            <div class="history-meta">
+              <span v-if="item.engine === 'anima' || item.engine === 'krea2'" class="history-chip history-chip--engine">
+                <i class="history-chip-dot" aria-hidden="true" />{{ engineSummary(item) }}
               </span>
-              <div class="history-actions" role="group" aria-label="历史操作">
-                <button class="btn btn-ghost btn-sm" type="button" @click="$emit('resume', item)">继续</button>
+              <span v-if="item.size" class="history-chip history-chip--mono">{{ item.size.replace('x', ' × ') }}</span>
+              <span class="history-seed">Seed {{ item.seed ?? -1 }}</span>
+            </div>
+            <div class="history-footer" role="group" aria-label="历史操作">
+              <button class="btn btn-ghost btn-sm history-resume-btn" type="button" @click="$emit('resume', item)">
+                <ArchiveIcon name="spark" /><span>继续创作</span>
+              </button>
+              <div class="history-tool-group">
                 <StudioTooltip anchor content="把这张图加入分镜短片待带入列表">
-                <button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="加入分镜" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="加入分镜" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
                 </StudioTooltip>
-                <StudioTooltip content="复制配方"><button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="复制配方" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button></StudioTooltip>
-                <StudioTooltip content="删除历史"><button class="btn btn-danger btn-icon btn-sm" type="button" aria-label="删除历史" @click="$emit('delete', item)"><ArchiveIcon name="close" /></button></StudioTooltip>
+                <StudioTooltip content="复制配方">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="复制配方" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button>
+                </StudioTooltip>
+                <StudioTooltip content="删除历史">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn history-delete-btn" type="button" aria-label="删除历史" @click="$emit('delete', item)"><ArchiveIcon name="trash" /></button>
+                </StudioTooltip>
               </div>
             </div>
           </div>
@@ -138,47 +152,108 @@ function engineSummary(item: ArtworkRecord): string {
 </script>
 
 <style scoped>
-/* The material drawer owns the outer panel; history owns its list and cards. */
+/* The material drawer owns the outer panel; history owns its editorial card list. */
 .history-wrap { display:grid; min-width:0; gap:var(--s-3); }
 .history-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); min-width:0; }
+.history-heading { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; }
 .history-head .panel-title { margin:0; color:var(--text-secondary); font:600 var(--fs-label)/var(--lh-label) var(--font-sans); }
+.history-count {
+  display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 var(--s-2);
+  border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-elevated);
+  color:var(--text-secondary); font:600 var(--fs-mono-xs)/1 var(--font-mono); font-variant-numeric:tabular-nums;
+}
 .history-batch { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); max-width:100%; }
-.history-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-2); min-width:0; padding:var(--s-5) var(--s-4); border:1px dashed var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); color:var(--text-secondary); text-align:center; font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
+.history-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-2); min-width:0; padding:var(--s-5) var(--s-4); border:1px dashed var(--border-soft); border-radius:var(--r-xl); background:var(--bg-base); color:var(--text-secondary); text-align:center; font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
 .history-empty-icon { width:24px; height:24px; flex:none; color:var(--text-secondary); }
 .history-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:var(--s-3); min-width:0; }
-.history-item { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); transition:transform var(--motion-hover) var(--ease-out); }
+.history-item {
+  display:flex; flex-direction:column; min-width:0; overflow:hidden;
+  border:1px solid var(--border-soft); border-radius:var(--r-xl);
+  background:var(--bg-surface); box-shadow:inset 0 1px 0 var(--glass-highlight);
+  transition:transform var(--motion-hover) var(--ease-out),border-color var(--motion-hover) var(--ease-out);
+}
 .history-item[data-selected='true'] { border-color:var(--border-strong); box-shadow:var(--selection-shadow); }
-.history-thumb { position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--bg-base); }
-.history-preview { display:block; width:100%; height:100%; padding:0; border:0; background:transparent; color:inherit; cursor:var(--cursor-zoom-in, zoom-in); }
+.history-thumb { position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--art-stage); }
+.history-preview { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:transparent; color:inherit; cursor:var(--cursor-zoom-in, zoom-in); }
 .history-preview:focus-visible { outline:2px solid var(--focus-color); outline-offset:-3px; }
-.history-thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 20%; transition:transform var(--motion-surface) var(--ease-out); }
+.history-thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 18%; transition:transform var(--motion-surface) var(--ease-out); }
+.history-thumb-scrim {
+  position:absolute; inset:auto 0 0; height:36%; pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,color-mix(in oklab,var(--ink-base) 42%,transparent) 100%);
+}
 .history-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-2); width:100%; height:100%; color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .history-placeholder > .archive-icon { width:24px; height:24px; }
-.history-thumb-badge { position:absolute; left:var(--s-2); bottom:var(--s-2); padding:2px var(--s-2); border:1px solid var(--on-art-line); border-radius:var(--r-pill); background:var(--art-scrim); color:var(--on-art-primary); font:600 var(--fs-label-xs)/var(--lh-label) var(--font-mono); }
+.history-thumb-pills {
+  position:absolute; top:var(--s-2); right:var(--s-2); z-index:var(--z-raised);
+  display:inline-flex; align-items:center; gap:var(--s-1); pointer-events:none;
+}
+.history-version-pill,
+.history-preview-pill,
+.history-fav-pill {
+  display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 var(--s-2);
+  border:1px solid var(--on-art-line); border-radius:var(--r-pill);
+  background:color-mix(in oklab,var(--art-scrim) 72%,transparent);
+  color:var(--on-art-primary); font:600 var(--fs-mono-xs)/1 var(--font-mono);
+  -webkit-backdrop-filter:var(--glass-disabled, blur(10px) saturate(160%));
+  backdrop-filter:var(--glass-disabled, blur(10px) saturate(160%));
+}
+.history-fav-pill { width:22px; padding:0; color:var(--accent); }
+.history-fav-pill > .archive-icon { width:12px; height:12px; }
+.history-preview-pill { color:var(--warning-text); font-family:var(--font-sans); }
 /* Keep the full hit area transparent; only the checkbox covers the artwork. */
 .history-thumb > .history-pick { position:absolute; top:0; left:0; z-index:var(--z-raised); grid-template-columns:1fr; place-items:center; width:calc(var(--control-height) + var(--s-1)); height:calc(var(--control-height) + var(--s-1)); padding:0; }
-.history-thumb > .history-pick :deep(.studio-checkbox-box) { width:24px; height:24px; border-color:var(--on-art-primary); background:var(--art-scrim); color:var(--on-art-primary); box-shadow:0 0 0 1px var(--art-scrim); }
+.history-thumb > .history-pick :deep(.studio-checkbox-box) {
+  width:22px; height:22px; border-radius:var(--r-sm);
+  border-color:color-mix(in oklab,var(--on-art-primary) 78%,transparent);
+  background:color-mix(in oklab,var(--art-scrim) 68%,transparent);
+  color:var(--on-art-primary); box-shadow:0 1px 4px color-mix(in oklab,var(--ink-base) 38%,transparent);
+  -webkit-backdrop-filter:var(--glass-disabled, blur(8px));
+  backdrop-filter:var(--glass-disabled, blur(8px));
+}
 .history-thumb > .history-pick :deep(.studio-checkbox-input:checked + .studio-checkbox-box) { border-color:var(--on-art-primary); background:var(--on-art-primary); color:var(--art-stage); }
 .history-thumb > .history-pick :deep(.studio-checkbox-input:focus-visible + .studio-checkbox-box) { box-shadow:0 0 0 2px var(--art-scrim), 0 0 0 4px var(--on-art-primary); }
-.history-thumb > .history-pick :deep(.studio-checkbox-box .archive-icon) { width:16px; height:16px; }
+.history-thumb > .history-pick :deep(.studio-checkbox-box .archive-icon) { width:14px; height:14px; }
 .history-main { display:flex; flex-direction:column; flex:1; gap:var(--s-2); min-width:0; padding:var(--s-3); }
-.history-card-title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; color:var(--text-primary); font:600 var(--fs-body)/var(--lh-label) var(--font-sans); }
-.history-meta { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1) var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:var(--lh-label); }
-.history-preview-badge { color:var(--warning-text); }
-.history-seed { font-family:var(--font-mono); }
-.history-side { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); min-width:0; margin-top:auto; }
-.history-favorite { display:inline-flex; align-items:center; color:var(--accent); }
-.history-favorite > .archive-icon { width:16px; height:16px; }
-.history-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1); min-width:0; max-width:100%; margin-inline-start:auto; }
+.history-title-row { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--s-2); min-width:0; }
+.history-card-title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; color:var(--text-primary); font:650 var(--fs-body)/1.35 var(--font-sans); letter-spacing:-.01em; }
+.history-meta { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1); min-width:0; }
+.history-chip {
+  display:inline-flex; align-items:center; gap:5px; max-width:100%; padding:2px var(--s-2);
+  border:1px solid var(--border-soft); border-radius:var(--r-sm); background:var(--bg-base);
+  color:var(--text-secondary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-sans);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.history-chip--mono { font-family:var(--font-mono); font-size:var(--fs-mono-xs); font-variant-numeric:tabular-nums; }
+.history-chip-dot { width:5px; height:5px; flex:none; border-radius:50%; background:var(--character-accent,var(--accent)); }
+.history-seed {
+  margin-inline-start:2px; color:var(--text-muted);
+  font:500 var(--fs-mono-xs)/var(--lh-label) var(--font-mono); font-variant-numeric:tabular-nums;
+}
+.history-footer {
+  display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); min-width:0;
+  margin-top:auto; padding-top:var(--s-2); border-top:1px solid var(--border-soft);
+}
+.history-resume-btn {
+  flex:1 1 auto; justify-content:center; min-width:0; gap:var(--s-1);
+  border-radius:var(--r-pill); background:var(--bg-elevated);
+  border-color:var(--border-soft); color:var(--text-primary); font-weight:600;
+}
+.history-resume-btn > .archive-icon { width:14px; height:14px; color:var(--accent); flex:none; }
+.history-tool-group { display:inline-flex; align-items:center; gap:2px; flex:none; }
+.history-tool-btn { min-width:32px; min-height:32px; border-radius:var(--r-md); color:var(--text-secondary); }
+.history-delete-btn:hover:not(:disabled),
+.history-delete-btn:focus-visible { color:var(--danger-text); }
 @media (hover:hover) and (pointer:fine) {
-  .history-item:hover:not(:focus-within) { transform:translateY(-2px); border-color:var(--border-strong); box-shadow:var(--shadow-sm); }
-  .history-item:hover:not(:focus-within) .history-thumb img { transform:scale(1.025); }
+  .history-item:hover:not(:focus-within) { transform:translateY(-2px); border-color:var(--border-strong); box-shadow:var(--shadow-md); }
+  .history-item:hover:not(:focus-within) .history-thumb img { transform:scale(1.035); }
+  .history-resume-btn:hover:not(:disabled) { border-color:var(--border-strong); background:color-mix(in oklab,var(--accent) 10%,var(--bg-elevated)); }
 }
 @media (prefers-reduced-motion:reduce) { :root:not([data-motion='full']) :is(.history-item,.history-thumb img) { transition:none; transform:none; } }
 :root:is([data-motion='reduce'],[data-motion='reduced']) :is(.history-item,.history-thumb img) { transition:none; transform:none; }
 @media (forced-colors:active) {
   .history-item[data-selected='true'] { border-color:Highlight; outline:2px solid Highlight; outline-offset:-3px; }
-  .history-thumb > .history-pick :deep(.studio-checkbox-box) { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; }
+  .history-version-pill,.history-preview-pill,.history-fav-pill { background:Canvas; color:CanvasText; border-color:CanvasText; backdrop-filter:none; }
+  .history-thumb > .history-pick :deep(.studio-checkbox-box) { color:CanvasText; background:Canvas; border-color:CanvasText; box-shadow:none; backdrop-filter:none; }
   .history-thumb > .history-pick :deep(.studio-checkbox-input:checked + .studio-checkbox-box) { color:HighlightText; background:Highlight; border-color:Highlight; }
   .history-thumb > .history-pick :deep(.studio-checkbox-input:focus-visible + .studio-checkbox-box) { outline:2px solid Highlight; outline-offset:2px; box-shadow:none; }
 }

@@ -3,7 +3,7 @@
     <Transition :css="false" @enter="searchMotion.enter" @leave="searchMotion.leave" @after-leave="searchMotion.dispose">
     <div v-show="open" class="global-search" :inert="!open" @pointerdown.self="close()">
       <ListboxRoot ref="listbox" as-child highlight-on-hover :model-value="''" @highlight="activeKey = typeof $event?.value === 'string' ? $event.value : undefined" @update:model-value="run">
-      <div ref="panelEl" class="gs-panel" :data-trigger="triggerSource" role="dialog" aria-modal="true" aria-label="全局搜索" @keydown.capture="recordSelectionKey">
+      <div ref="panelEl" class="gs-panel" :data-trigger="triggerSource" data-fluid-glass="regular" data-liquid-only v-glass-optics role="dialog" aria-modal="true" aria-label="全局搜索" @keydown.capture="recordSelectionKey">
         <header class="gs-heading">
           <h2>全局搜索</h2>
           <StudioTooltip content="关闭搜索（Esc）">
@@ -77,6 +77,7 @@ import StudioSearch from '@/components/ui/StudioSearch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { useFluidSurface } from '@/composables/useFluidSurface'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import { useGlobalSearchPanel, useGlobalSearchResults, type SearchCatalogKind } from '@/composables/useGlobalSearchResults'
 
 const props = defineProps<{

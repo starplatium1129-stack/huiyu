@@ -9,8 +9,18 @@ pub(super) fn run(
     opened: oneshot::Sender<Result<()>>,
     sender: mpsc::WeakSender<Work>,
     derivatives: Arc<thumbnail::Cache>,
+    gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
+    gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
 ) {
-    let mut context = match schema::open(root, id, epoch, create, derivatives) {
+    let mut context = match schema::open(
+        root,
+        id,
+        epoch,
+        create,
+        derivatives,
+        gallery_catalog,
+        gallery_page_count,
+    ) {
         Ok(context) => {
             if opened.send(Ok(())).is_err() {
                 return;

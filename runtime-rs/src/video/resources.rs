@@ -35,6 +35,16 @@ pub(super) fn local_models(root: PathBuf) -> Vec<Value> {
         .map(|model| available(&root, model))
         .collect()
 }
+pub(super) fn reference_model(root: &std::path::Path) -> Value {
+    available(root, catalog::model(catalog::REF2VA).unwrap())
+}
+pub(super) fn reference_readiness(mut model: Value, t8: bool) -> Value {
+    if model["available"] == true && !t8 {
+        model["available"] = json!(false);
+        model["reason"] = json!("请启动带 MiniMax H3 T8 节点的 ComfyUI，再重新检测。");
+    }
+    model
+}
 fn available(root: &std::path::Path, model: &Value) -> Value {
     let mut missing = Vec::new();
     let mut requirements = Vec::new();

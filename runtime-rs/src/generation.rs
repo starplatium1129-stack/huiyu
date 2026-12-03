@@ -310,6 +310,47 @@ impl Service {
             Err(error) => Err(error),
         }
     }
+    pub(crate) async fn image_jobs_batch(
+        &self,
+        items: &[(String, String)],
+        owner: &str,
+    ) -> Result<HashMap<String, Result<Value>>> {
+        let mut results = HashMap::with_capacity(items.len());
+        let mut misses: Vec<(String, String, ApiError)> = Vec::new();
+        for (id, family) in items {
+            match jobs::find_scoped(&self.inner, id, owner, false, Some(family)).await {
+                Ok(job) => {
+                    results.insert(id.clone(), jobs::public(&job).await);
+                }
+                Err(error) if matches!(error.status.as_u16(), 404 | 410) => {
+                    misses.push((id.clone(), family.clone(), error));
+                }
+                Err(error) => {
+                    results.insert(id.clone(), Err(error));
+                }
+            }
+        }
+        if !misses.is_empty() {
+            let store = self.remote_store().filter(|store| store.owner == owner);
+            let mut stored = if let Some(store) = store {
+                let pairs = misses
+                    .iter()
+                    .map(|(id, family, _)| (id.clone(), family.clone()))
+                    .collect();
+                store.get_many(pairs).await?
+            } else {
+                HashMap::new()
+            };
+            for (id, _, error) in misses {
+                if let Some(job) = stored.remove(&id) {
+                    results.insert(id, Ok(job));
+                } else {
+                    results.insert(id, Err(error));
+                }
+            }
+        }
+        Ok(results)
+    }
     pub(crate) async fn wait_image_completion(
         &self,
         id: &str,

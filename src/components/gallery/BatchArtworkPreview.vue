@@ -6,7 +6,7 @@
         :load-failed="!!imageError" :reload="retryImage"
         :preview-src="surface.previewSrc.value || thumbUrls.get(String(current?.id || '')) || ''" :thumb-urls="neighborThumbs" :title="job => job.sceneTitle" @select="select" @close="close"
         @toggle-original="toggleOriginal" @dismiss-info="closeInfo" @close-button="viewerClose = $event">
-        <template #tools><button ref="infoTrigger" class="viewer-info-toggle" type="button" aria-label="作品信息" :aria-controls="infoId" :aria-expanded="infoOpen" @click="openInfo"><ArchiveIcon name="info" /></button></template>
+        <template #tools><button ref="infoTrigger" class="viewer-info-toggle" data-fluid-glass="clear" data-liquid-only v-glass-optics type="button" aria-label="作品信息" :aria-controls="infoId" :aria-expanded="infoOpen" @click="openInfo"><ArchiveIcon name="info" /></button></template>
       </ArtworkViewerStage>
       <aside :id="infoId" ref="infoPanel" class="viewer-info" :inert="infoHidden" :aria-hidden="infoHidden ? true : undefined" :aria-labelledby="`${infoId}-title`">
         <header class="viewer-info-header"><span class="viewer-kicker">批量作品</span><button ref="infoClose" class="viewer-info-close" type="button" @click="closeInfo"><ArchiveIcon name="close" />关闭信息</button></header>

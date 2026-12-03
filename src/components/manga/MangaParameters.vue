@@ -10,11 +10,19 @@
             <StudioSelect v-model="parameters[group][field.key]" :label="`${groupNames[group]} · ${labels[field.key]}`" :disabled="disabled"
               :options="field.options" />
           </div>
-          <label v-else class="manga-field manga-number">
-            <span>{{ labels[field.key] }}<output>{{ parameters[group][field.key] }}</output></span>
-            <input v-model.number="parameters[group][field.key]" type="range" :min="field.min" :max="field.max" :step="field.integer ? 1 : 0.01"
-              :disabled="disabled" :aria-label="`${groupNames[group]} · ${labels[field.key]}`" />
-          </label>
+          <StudioSlider
+            v-else
+            class="manga-field manga-number"
+            compact
+            :label="labels[field.key]"
+            :aria-label="`${groupNames[group]} · ${labels[field.key]}`"
+            :min="field.min"
+            :max="field.max"
+            :step="field.integer ? 1 : 0.01"
+            :disabled="disabled"
+            :model-value="Number(parameters[group][field.key])"
+            @update:model-value="parameters[group][field.key] = $event"
+          />
         </template>
         <p v-if="group === 'panel'" class="manga-hint">选择固定画幅会裁切图片；裁切位置的 0 对应左侧或顶部，1 对应右侧或底部。边框与留白单位为像素。</p>
       </div>
@@ -25,6 +33,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { mangaManifest, type MangaOperation, type MangaParameters } from '@/api/mangaApi'

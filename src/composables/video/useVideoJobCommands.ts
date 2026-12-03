@@ -1,6 +1,6 @@
 import { computed, onActivated, onDeactivated, onScopeDispose, ref, watch, type ComputedRef, type Ref } from 'vue'
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
-import { cancelVideoJob, fetchVideoJob, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob } from '@/api/videoApi'
+import { cancelVideoJob, fetchVideoJob, WAN_A14B_VIDEO_MODEL, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type WanResolution } from '@/api/videoApi'
 import { generationTask } from '@/utils/generationTask'
 import { classifySDError } from '@/utils/sdError'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
@@ -131,6 +131,7 @@ export interface VideoJobCommandsDeps {
   selectedModelId: Ref<string>
   aspectRatio: Ref<VideoDefaults['aspectRatio']>
   quality: Ref<VideoDefaults['quality']>
+  wanResolution: Ref<WanResolution>
   steps: Ref<4 | 8>
   videoAttention: Ref<VideoAttention>
   nativeVideo: ComputedRef<boolean>
@@ -202,6 +203,7 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
         aspectRatio: deps.aspectRatio.value,
         seed: typeof deps.parsedSeed.value === 'number' ? deps.parsedSeed.value : undefined,
         quality: deps.quality.value,
+        ...(deps.selectedModelId.value === WAN_A14B_VIDEO_MODEL ? { wanResolution: deps.wanResolution.value } : {}),
         ...(deps.driver.value?.kind === 'audio' ? { drivingAudio: deps.driver.value.name }
           : deps.driver.value?.kind === 'video' ? { drivingVideo: deps.driver.value.name } : {}),
         ...(deps.nativeVideo.value ? { videoAttention: deps.videoAttention.value } : {}),

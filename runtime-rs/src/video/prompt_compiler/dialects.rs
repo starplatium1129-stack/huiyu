@@ -155,7 +155,7 @@ pub(super) fn format_prompt(parts: PromptParts<'_>) -> String {
             parts.sound
         );
         match prose::h3_alignment(
-            parts.input_mode != "text",
+            matches!(parts.input_mode, "image" | "first-last-frame"),
             parts.input_mode == "first-last-frame",
             parts.duration,
         ) {

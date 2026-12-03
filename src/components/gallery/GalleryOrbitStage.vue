@@ -25,20 +25,20 @@
     </div>
     <div class="gallery-orbit-caption">
       <p class="gallery-orbit-title">{{ currentTitle }}</p>
-      <div class="gallery-orbit-navigation" data-fluid-glass v-glass-optics>
+      <div class="gallery-orbit-navigation" data-fluid-glass="clear" v-glass-optics>
         <span>{{ index + 1 }} / {{ total ?? items.length }}</span>
-        <input
-          class="studio-slider-input studio-slider-compact gallery-orbit-slider"
-          type="range"
+        <StudioSlider
+          class="gallery-orbit-slider"
+          compact
+          :show-value="false"
           aria-label="选择作品"
-          min="0"
+          :min="0"
           :max="Math.max(0, items.length - 1)"
-          step="1"
-          :value="index"
+          :step="1"
+          :model-value="index"
           :disabled="items.length < 2"
-          :style="{ '--slider-progress': `${sliderProgress}%` }"
-          :aria-valuetext="`第 ${index + 1} 幅，共 ${total ?? items.length} 幅：${currentTitle}`"
-          @input="select(Number(($event.target as HTMLInputElement).value))"
+          :value-text="`第 ${index + 1} 幅，共 ${total ?? items.length} 幅：${currentTitle}`"
+          @update:model-value="select($event)"
         />
       </div>
       <div class="gallery-orbit-hints" :aria-label="dragging ? '松开选定作品' : '图上滚轮缩放，图外滚轮切换，方向键逐幅浏览'">
@@ -304,9 +304,9 @@ function useGalleryCoverFlow(host: Ref<HTMLElement | null>, options: {
 <script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id' | 'width' | 'height' | 'image_width' | 'image_height' | 'actual'>">
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ZoomableImageViewer from '@/components/visual/ZoomableImageViewer.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import type { ArtworkRecord } from '@/types/artwork'
-import '@/assets/css/components/studio-slider.css'
 
 const props = defineProps<{
   total?: number; items: T[]; index: number; active: boolean; currentSrc: string; previewSrc: string
@@ -335,7 +335,6 @@ const { getPosition, windowCenter, width, reduced, dragging, travel, select, res
 // perspective would magnify a rotated cover's near edge on a 4K viewport.
 const depthScale = computed(() => Math.max(1, width.value / 1100))
 const currentTitle = computed(() => props.items[props.index] ? props.title(props.items[props.index]) : '')
-const sliderProgress = computed(() => props.items.length > 1 ? Math.round((props.index / (props.items.length - 1)) * 1000) / 10 : 0)
 const cards = computed(() => {
   const motion = travel.value
   // A short native flight retains its finite path. Long jumps and dragging
@@ -450,7 +449,7 @@ watch(() => props.items.map(item => item.id), (items, previous) => { if (items.l
 :root[data-theme-style='terraria'] :is(.art-viewer,.showcase-viewer) .gallery-orbit-title { font-family:var(--font-display); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation { display:flex; align-items:center; gap:var(--s-3); width:min(100%,480px); box-sizing:border-box; padding:var(--s-1) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation span { flex:0 0 auto; font:500 var(--fs-mono-xs)/var(--lh-label) var(--font-mono); font-variant-numeric:tabular-nums; }
-:is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation input.gallery-orbit-slider { flex:1; min-width:0; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation .gallery-orbit-slider { flex:1; min-width:0; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-hints { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:var(--s-3); color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-hint { display:inline-flex; align-items:center; gap:var(--s-1); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-hint .archive-icon { width:13px; height:13px; color:var(--text-muted); }

@@ -314,11 +314,8 @@ fn snapshot(
     }
     Ok(snapshot)
 }
-pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
+pub(super) fn read_command(c: &Context, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
-    if matches!(kind, "profile.archiveMissing" | "profile.archiveChunk") {
-        return archive::execute(c, command);
-    }
     if kind == "profile.readChatArchive" {
         let known = command
             .get("ifVersion")
@@ -356,6 +353,22 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             .transpose()?
             .unwrap_or("full");
         return snapshot(c, domain, window, known, archive, projection);
+    }
+    Err(invalid("Unknown profile command"))
+}
+pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
+    let kind = string(command, "kind")?;
+    if matches!(kind, "profile.archiveMissing" | "profile.archiveChunk") {
+        return archive::execute(c, command);
+    }
+    if matches!(
+        kind,
+        "profile.readChatArchive"
+            | "profile.readSettings"
+            | "profile.readChat"
+            | "profile.readDrafts"
+    ) {
+        return read_command(c, command);
     }
     match kind {
         "profile.saveSetting"

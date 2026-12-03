@@ -10,7 +10,7 @@ import { artworkRepository, type TrashEntry } from '@/storage/artworkRepository'
 import { useSceneStore } from '@/stores/sceneStore';
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
 import type { ArtworkRecord } from '@/types/artwork'
-import { computed, onActivated, onDeactivated, onMounted, onUnmounted, reactive, ref, shallowReactive, shallowRef, watch, type ComputedRef } from 'vue';
+import { computed, onActivated, onDeactivated, onMounted, onScopeDispose, onUnmounted, ref, shallowReactive, shallowRef, watch, type ComputedRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { bulkDeleteAction, confirmDeleteAction, toggleFavoriteAction, useGalleryExports, useGalleryTrash } from './galleryMutations';
 import { cancelGalleryStorageLoad, loadGalleryStorageAction, type GalleryProject } from './galleryStorage';
@@ -31,12 +31,40 @@ function useArtworkRatios(deps: {
     current: (item: ArtworkRecord) => boolean;
     saveThumb: (item: ArtworkRecord, dataUrl: string, imageId: string) => Promise<void>;
 }) {
-    const measuredRatios = reactive(new Map<string, number>());
+    const measuredRatios = shallowRef(new Map<string, number>());
+    const pendingRatios = new Map<string, number>();
+    let ratioFlushRaf: number | null = null;
+    let ratioFlushTimer: ReturnType<typeof setTimeout> | null = null;
+    function cancelRatioFlush() {
+        if (ratioFlushRaf !== null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(ratioFlushRaf);
+        if (ratioFlushTimer !== null) clearTimeout(ratioFlushTimer);
+        ratioFlushRaf = null;
+        ratioFlushTimer = null;
+    }
+    function flushRatios() {
+        ratioFlushRaf = null;
+        ratioFlushTimer = null;
+        if (!pendingRatios.size) return;
+        const next = new Map(measuredRatios.value);
+        for (const [key, value] of pendingRatios) next.set(key, value);
+        pendingRatios.clear();
+        measuredRatios.value = next;
+    }
+    function scheduleRatioFlush() {
+        if (ratioFlushRaf !== null || ratioFlushTimer !== null) return;
+        if (typeof requestAnimationFrame === 'function') ratioFlushRaf = requestAnimationFrame(flushRatios);
+        else ratioFlushTimer = setTimeout(flushRatios, 16);
+    }
+    onScopeDispose(() => {
+        cancelRatioFlush();
+        pendingRatios.clear();
+    });
     function sanitizeRatio(r: number): number {
         return Number.isFinite(r) && r > 0 ? r : RATIO_FALLBACK;
     }
     function ratioOf(item: ArtworkRecord): number {
-        const measured = measuredRatios.get(String(item.id));
+        const key = String(item.id);
+        const measured = pendingRatios.get(key) ?? measuredRatios.value.get(key);
         if (measured) return sanitizeRatio(measured);
         let w = Number(item.width || item.image_width || item.actual?.width);
         let h = Number(item.height || item.image_height || item.actual?.height);
@@ -63,10 +91,21 @@ function useArtworkRatios(deps: {
         const img = e.target as HTMLImageElement;
         if (!img.naturalWidth || !img.naturalHeight) return;
         const r = img.naturalWidth / img.naturalHeight;
-        if (Math.abs(ratioOf(item) - r) > RATIO_UPDATE_EPSILON) measuredRatios.set(String(item.id), r);
+        if (Math.abs(ratioOf(item) - r) > RATIO_UPDATE_EPSILON) {
+            pendingRatios.set(String(item.id), r);
+            scheduleRatioFlush();
+        }
         if (img.naturalWidth >= 700) void backfillThumb(item, img);
     }
-    function forgetRatio(id: string | number) { measuredRatios.delete(String(id)); }
+    function forgetRatio(id: string | number) {
+        const key = String(id);
+        pendingRatios.delete(key);
+        if (measuredRatios.value.has(key)) {
+            const next = new Map(measuredRatios.value);
+            next.delete(key);
+            measuredRatios.value = next;
+        }
+    }
     return { ratioOf, measure, forgetRatio };
 }
 

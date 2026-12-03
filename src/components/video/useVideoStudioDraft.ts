@@ -1,6 +1,6 @@
 import { onScopeDispose, watch, type Ref } from 'vue'
-import { useVideoStore, type VideoDraftPayload } from '@/stores/videoStore'
-import { type H3StepChoice, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoMode } from '@/api/videoApi'
+import { useVideoStore, type VideoDraftPayload, type VideoReferenceImage } from '@/stores/videoStore'
+import type { H3StepChoice, VideoAttention, VideoDefaults, VideoDriver, VideoMode, WanResolution } from '@/api/videoApi'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
@@ -16,6 +16,7 @@ export interface VideoStudioDraftDeps {
   selectedModelId: Ref<string>
   aspectRatio: Ref<VideoDefaults['aspectRatio']>
   quality: Ref<VideoDefaults['quality']>
+  wanResolution: Ref<WanResolution>
   steps: Ref<4 | 8>
   nativeH3Steps: Ref<H3StepChoice>
   videoAttention: Ref<VideoAttention>
@@ -27,6 +28,7 @@ export interface VideoStudioDraftDeps {
   seedText: Ref<string>
   videoImageId: Ref<string>
   lastFrameImageId: Ref<string>
+  referenceImages: Ref<VideoReferenceImage[]>
   /** 草稿写入/恢复失败的用户可见通道（view 的 statusError）。 */
   onPersistError: (message: string) => void
 }
@@ -72,6 +74,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
       modelId: deps.selectedModelId.value,
       aspectRatio: deps.aspectRatio.value,
       quality: deps.quality.value,
+      wanResolution: deps.wanResolution.value,
       steps: deps.steps.value,
       nativeH3Steps: deps.nativeH3Steps.value,
       videoAttention: deps.videoAttention.value,
@@ -84,6 +87,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
       videoImageId: deps.videoImageId.value,
       ...(importSourceImageId ? { importSourceImageId } : {}),
       lastFrameImageId: deps.lastFrameImageId.value,
+      ...(deps.referenceImages.value.length ? { referenceImages: deps.referenceImages.value } : {}),
       updatedAt: Date.now(),
     }
     saveFailed = !videoStore.saveVideoDraft(draft)
@@ -110,8 +114,8 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
     })
     const stop = watch(
       [deps.selectedMode, deps.prompt, deps.promptRecipes, deps.negative, deps.selectedModelId, deps.aspectRatio,
-        deps.quality, deps.steps, deps.nativeH3Steps, deps.videoAttention, deps.h3LightVae, deps.duration, deps.camera, deps.motion, deps.seedText,
-        deps.videoImageId, deps.lastFrameImageId, deps.driver],
+        deps.quality, deps.wanResolution, deps.steps, deps.nativeH3Steps, deps.videoAttention, deps.h3LightVae, deps.duration, deps.camera, deps.motion, deps.seedText,
+        deps.videoImageId, deps.lastFrameImageId, deps.referenceImages, deps.driver],
       () => {
         window.clearTimeout(draftTimer)
         draftTimer = window.setTimeout(persistDraft, 350)
@@ -135,7 +139,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
     restoring = true
     try {
       importSourceImageId = typeof draft.importSourceImageId === 'string' ? draft.importSourceImageId : ''
-      if (['text', 'image', 'first-last-frame'].includes(draft.mode)) {
+      if (['text', 'image', 'first-last-frame', 'reference'].includes(draft.mode)) {
         deps.selectedMode.value = draft.mode as VideoMode
       }
       deps.prompt.value = draft.prompt || ''
@@ -148,6 +152,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
       if (['fast', 'standard', 'fine'].includes(draft.quality)) {
         deps.quality.value = draft.quality as VideoDefaults['quality']
       }
+      deps.wanResolution.value = draft.wanResolution ?? 480
       if (draft.steps === 4 || draft.steps === 8) deps.steps.value = draft.steps
       deps.nativeH3Steps.value = draft.nativeH3Steps ?? 'auto'
       deps.videoAttention.value = draft.videoAttention ?? 'auto'
@@ -165,6 +170,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
       deps.seedText.value = draft.seedText || ''
       deps.videoImageId.value = draft.videoImageId || ''
       deps.lastFrameImageId.value = draft.lastFrameImageId || ''
+      deps.referenceImages.value = draft.referenceImages ?? []
     } finally {
       restoring = false
     }

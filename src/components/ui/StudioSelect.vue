@@ -4,6 +4,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { useModalPortalHost } from '@/composables/useModalPortalHost'
 import { usePageScrollLock } from '@/composables/useFocusTrap'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import {
   SelectRoot,
   SelectTrigger,
@@ -295,6 +296,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
           force-mount
           :body-lock="false"
           data-fluid-glass
+          v-glass-optics
           position="popper"
           :reference="selectTrigger?.$el"
           align="start"

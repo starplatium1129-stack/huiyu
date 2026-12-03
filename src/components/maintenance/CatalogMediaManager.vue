@@ -1,6 +1,6 @@
 <template>
   <section class="catalog-media" aria-label="样张与封面">
-    <div class="catalog-media-tabs tw:p-s-1 tw:rounded-pill" data-fluid-glass>
+    <div class="catalog-media-tabs tw:p-s-1 tw:rounded-pill">
       <div class="studio-segments studio-segments--compact" role="group" aria-label="图片用途"><AnimatedSelection />
       <button type="button" :aria-pressed="mode === 'samples'" @click="mode = 'samples'"><ArchiveIcon name="gallery" />场景样张</button>
       <button type="button" :aria-pressed="mode === 'covers'" @click="mode = 'covers'"><ArchiveIcon name="image" />首页封面</button>

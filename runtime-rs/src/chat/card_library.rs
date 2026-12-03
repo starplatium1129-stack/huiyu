@@ -11,8 +11,9 @@ use axum::{
     routing::{get, post},
 };
 use codec::{
-    MAX_JSON, MAX_UPLOAD, build_summary, database, normalize_document, not_found, parse_document,
-    parse_mutation_request, project_catalog, storage_error, unpack_png, with_avatar,
+    MAX_JSON, MAX_UPLOAD, build_summary, normalize_document, not_found, parse_document,
+    parse_mutation_request, project_catalog, storage_error, unpack_png, with_avatar, with_catalog,
+    with_database,
 };
 use export::{export_card, read_card_bundle};
 pub(super) use export::load_card;
@@ -59,16 +60,16 @@ fn import_card(root: &FsPath, bytes: &[u8]) -> Result<Value> {
     let source = serde_json::to_vec(&document).map_err(storage_error)?;
     let id = format!("card-{:x}", Sha256::digest(&source));
     let summary = build_summary(&id, &card, "user", false);
-    let db = database(root)?;
-    let has_avatar: bool = db
-        .query_row(
+    let has_avatar: bool = with_database(root, |db| {
+        db.query_row(
             "INSERT INTO cards(id, document, summary, avatar) VALUES (?1,?2,?3,?4)
         ON CONFLICT(id) DO UPDATE SET avatar = coalesce(excluded.avatar, cards.avatar)
         RETURNING avatar IS NOT NULL",
             params![id, source, summary.to_string(), avatar],
             |row| row.get(0),
         )
-        .map_err(storage_error)?;
+        .map_err(storage_error)
+    })?;
     Ok(with_avatar(summary, &id, has_avatar))
 }
 
@@ -155,8 +156,9 @@ async fn list(
     }
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let cards = tokio::task::spawn_blocking(move || {
-        list_cards_sync(&root, catalog, filter.id.as_deref(), false)
+        list_cards_sync(&root, catalog, Some(&reader), filter.id.as_deref(), false)
     })
     .await
     .map_err(storage_error)?
@@ -171,28 +173,32 @@ async fn list(
 pub(crate) fn list_cards_sync(
     root: &FsPath,
     options: Options,
+    reader: Option<&crate::catalog::Reader>,
     id: Option<&str>,
     include_metadata: bool,
 ) -> crate::error::Result<Vec<Value>> {
     let mut cards = Vec::new();
-    if let Some(catalog) = project_catalog(options)? {
-        cards = catalog.chat_cards(id).map_err(storage_error)?;
-        // Load the catalog document once. chat_cards supplies the active character order and IDs.
-        let documents = if include_metadata && !cards.is_empty() {
-            Some(catalog.document("chat-cards").map_err(storage_error)?)
-        } else {
-            None
-        };
-        for card in &mut cards {
-            card["source"] = json!("catalog");
-            card["overridden"] = json!(false);
-            if let Some(documents) = &documents
-                && let Some(entry) = card["catalogId"].as_str().and_then(|id| documents.get(id))
-            {
-                add_card_metadata(card, &entry["document"]);
+    with_catalog(options, reader, |catalog| {
+        if let Some(catalog) = catalog {
+            cards = catalog.chat_cards(id).map_err(storage_error)?;
+            // Load the catalog document once. chat_cards supplies the active character order and IDs.
+            let documents = if include_metadata && !cards.is_empty() {
+                Some(catalog.document("chat-cards").map_err(storage_error)?)
+            } else {
+                None
+            };
+            for card in &mut cards {
+                card["source"] = json!("catalog");
+                card["overridden"] = json!(false);
+                if let Some(documents) = &documents
+                    && let Some(entry) = card["catalogId"].as_str().and_then(|id| documents.get(id))
+                {
+                    add_card_metadata(card, &entry["document"]);
+                }
             }
         }
-    }
+        Ok(())
+    })?;
     if !root
         .join("state/chat-cards.sqlite")
         .try_exists()
@@ -205,43 +211,64 @@ pub(crate) fn list_cards_sync(
         .enumerate()
         .filter_map(|(i, card)| Some((card["id"].as_str()?.to_owned(), i)))
         .collect();
-    let db = database(root)?;
-    let mut query = db
-        .prepare("SELECT id, summary, avatar IS NOT NULL, document FROM cards WHERE (?1 IS NULL OR id = ?1) ORDER BY rowid")
-        .map_err(storage_error)?;
-    let rows = query
-        .query_map([id], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, bool>(2)?,
-                r.get::<_, Vec<u8>>(3)?,
-            ))
-        })
-        .map_err(storage_error)?;
-    for row in rows {
-        let (id, summary, has_avatar, document) = row.map_err(storage_error)?;
-        let index = project_indices.get(&id);
-        let source = if index.is_some() { "catalog" } else { "user" };
-        let summary = if let Ok((doc, card)) = parse_document(&document) {
-            let mut value = build_summary(&id, &card, source, index.is_some());
-            if include_metadata {
-                add_card_metadata(&mut value, &doc);
+    with_database(root, |db| {
+        let mut query = db
+            .prepare_cached("SELECT id, summary, avatar IS NOT NULL FROM cards WHERE (?1 IS NULL OR id = ?1) ORDER BY rowid")
+            .map_err(storage_error)?;
+        let rows = query
+            .query_map([id], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, bool>(2)?,
+                ))
+            })
+            .map_err(storage_error)?
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .map_err(storage_error)?;
+        for (id, summary, has_avatar) in rows {
+            let index = project_indices.get(&id);
+            let source = if index.is_some() { "catalog" } else { "user" };
+            let cached_summary = (!include_metadata)
+                .then(|| serde_json::from_str::<Value>(&summary).ok())
+                .flatten()
+                .filter(|v| {
+                    v.get("name").and_then(Value::as_str).is_some()
+                        && v["greetings"].is_array()
+                        && v["loreCount"].is_number()
+                });
+            let summary = if let Some(mut value) = cached_summary {
+                value["source"] = json!(source);
+                value["overridden"] = json!(index.is_some());
+                value
+            } else {
+                let document: Vec<u8> = db
+                    .prepare_cached("SELECT document FROM cards WHERE id=?1")
+                    .map_err(storage_error)?
+                    .query_row([&id], |r| r.get(0))
+                    .map_err(storage_error)?;
+                if let Ok((doc, card)) = parse_document(&document) {
+                    let mut value = build_summary(&id, &card, source, index.is_some());
+                    if include_metadata {
+                        add_card_metadata(&mut value, &doc);
+                    }
+                    value
+                } else {
+                    let mut value: Value = serde_json::from_str(&summary).map_err(storage_error)?;
+                    value["source"] = json!(source);
+                    value["overridden"] = json!(index.is_some());
+                    value
+                }
+            };
+            let entry = with_avatar(summary, &id, has_avatar);
+            if let Some(&index) = index {
+                cards[index] = entry;
+            } else {
+                cards.push(entry);
             }
-            value
-        } else {
-            let mut value: Value = serde_json::from_str(&summary).map_err(storage_error)?;
-            value["source"] = json!(source);
-            value["overridden"] = json!(index.is_some());
-            value
-        };
-        let entry = with_avatar(summary, &id, has_avatar);
-        if let Some(&index) = index {
-            cards[index] = entry;
-        } else {
-            cards.push(entry);
         }
-    }
+        Ok(())
+    })?;
     Ok(cards)
 }
 
@@ -258,8 +285,8 @@ async fn avatar(
     }
     let root = app.config.runtime_root.clone();
     let image = tokio::task::spawn_blocking(move || -> Result<Vec<u8>> {
-        database(&root)?
-            .query_row(
+        with_database(&root, |db| {
+            db.query_row(
                 "SELECT avatar FROM cards WHERE id=? AND avatar IS NOT NULL",
                 [&id],
                 |r| r.get(0),
@@ -267,6 +294,7 @@ async fn avatar(
             .optional()
             .map_err(storage_error)?
             .ok_or_else(not_found)
+        })
     })
     .await
     .map_err(storage_error)??;
@@ -356,12 +384,13 @@ pub(crate) async fn list_sanitized_cards(
 ) -> crate::error::Result<Vec<Value>> {
     let root = app.config.runtime_root.clone();
     let options = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let search = search
         .map(str::trim)
         .filter(|s| !s.is_empty())
         .map(str::to_lowercase);
     tokio::task::spawn_blocking(move || {
-        let cards = list_cards_sync(&root, options, None, true)?;
+        let cards = list_cards_sync(&root, options, Some(&reader), None, true)?;
         Ok(cards
             .iter()
             .filter(|raw| {
@@ -464,12 +493,13 @@ async fn create(
         let id = format!("card-{:x}", hasher.finalize());
         let summary = build_summary(&id, &card, "user", false);
         let has_avatar = payload.avatar.is_some();
-        database(&root)?
-            .execute(
+        with_database(&root, |db| {
+            db.execute(
                 "INSERT INTO cards(id, document, summary, avatar) VALUES (?1,?2,?3,?4)",
                 params![id, source, summary.to_string(), payload.avatar],
             )
-            .map_err(storage_error)?;
+            .map_err(storage_error)
+        })?;
         Ok(with_avatar(summary, &id, has_avatar))
     })
     .await
@@ -514,13 +544,14 @@ async fn update(
         };
         let summary = build_summary(&id, &card, source_kind, is_catalog);
         let has_avatar = next_avatar.is_some();
-        database(&root)?
-            .execute(
+        with_database(&root, |db| {
+            db.execute(
                 "INSERT INTO cards(id, document, summary, avatar) VALUES (?1,?2,?3,?4)
                 ON CONFLICT(id) DO UPDATE SET document = excluded.document, summary = excluded.summary, avatar = excluded.avatar",
                 params![id, doc_bytes, summary.to_string(), next_avatar],
             )
-            .map_err(storage_error)?;
+            .map_err(storage_error)
+        })?;
         Ok(with_avatar(summary, &id, has_avatar))
     })
     .await
@@ -549,9 +580,10 @@ async fn remove(
             .flatten()
             .is_some();
         let affected = if root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)? {
-            database(&root)?
-                .execute("DELETE FROM cards WHERE id=?", [&id])
-                .map_err(storage_error)?
+            with_database(&root, |db| {
+                db.execute("DELETE FROM cards WHERE id=?", [&id])
+                    .map_err(storage_error)
+            })?
         } else {
             0
         };

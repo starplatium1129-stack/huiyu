@@ -1,0 +1,85 @@
+import { onActivated, onDeactivated, onScopeDispose, ref, type Ref } from 'vue'
+import { uploadVideoImage } from '@/api/videoApi'
+import { imageMediaSession } from '@/platform/imageMediaSession'
+import { artworkRepository } from '@/storage/artworkRepository'
+import { withArtworkStaging } from '@/storage/artworkSession'
+import type { VideoReferenceImage } from '@/stores/videoStore'
+import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
+
+export const MAX_VIDEO_REFERENCES = 9
+const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
+
+export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
+  const busy = ref(false), error = ref('')
+  const owner = tempResultOwner()
+  let active = true
+  let selection = 0
+  function leave() { active = false; selection++ }
+  onActivated(() => { active = true })
+  onDeactivated(leave)
+  onScopeDispose(leave)
+
+  async function add(event: Event) {
+    const input = event.target as HTMLInputElement
+    const files = Array.from(input.files ?? [])
+    input.value = ''
+    if (!files.length || busy.value || !active || !sameTempResultOwner(owner)) return
+    error.value = ''
+    if (images.value.length + files.length > MAX_VIDEO_REFERENCES) {
+      error.value = '最多可添加 9 张参考图，请减少本次选择的图片。'
+      return
+    }
+    if (files.some(file => !imageTypes.includes(file.type) || file.size === 0 || file.size > 20 * 1024 ** 2)) {
+      error.value = '请选择每张 20 MiB 以内的 PNG、JPEG 或 WebP 图片。'
+      return
+    }
+    const repository = artworkRepository, session = imageMediaSession(), version = ++selection
+    const current = () => active && selection === version && sameTempResultOwner(owner)
+      && repository === artworkRepository && session === imageMediaSession()
+    busy.value = true
+    try {
+      await withArtworkStaging(async () => {
+        for (const file of files) {
+          if (!current()) return
+          const imageId = await repository.putImage(file)
+          if (!current()) return
+          if (!images.value.some(image => image.imageId === imageId)) {
+            images.value = [...images.value, { imageId, name: file.name }]
+          }
+        }
+      })
+    } catch (cause) {
+      if (current()) error.value = cause instanceof Error ? cause.message : '参考图保存失败，请重新选择。'
+    } finally {
+      busy.value = false
+    }
+  }
+
+  function remove(imageId: string) {
+    images.value = images.value.filter(image => image.imageId !== imageId)
+    error.value = ''
+  }
+
+  async function resolve(signal: AbortSignal) {
+    const sources = images.value, repository = artworkRepository, session = imageMediaSession()
+    const check = () => {
+      signal.throwIfAborted()
+      if (!active || !sameTempResultOwner(owner) || sources !== images.value
+        || session !== imageMediaSession() || repository !== artworkRepository) throw new Error('参考图已变化，请确认后再生成。')
+    }
+    const references: string[] = []
+    for (const { imageId, name } of sources) {
+      check()
+      const blob = await repository.getImage(imageId, signal)
+      check()
+      if (!blob?.size) throw new Error(`无法读取参考图「${name}」，请重新选择。`)
+      const { name: uploaded } = await uploadVideoImage(blob, 'reference', signal)
+      if (references.includes(uploaded)) throw new Error('参考图中有重复图片，请移除重复项。')
+      references.push(uploaded)
+    }
+    check()
+    return { references }
+  }
+
+  return { busy, error, add, remove, resolve }
+}

@@ -72,6 +72,8 @@ pub struct Storage {
     thumbnails: Arc<readers::Activity>,
     readers: Arc<readers::Pool>,
     derivatives: Arc<thumbnail::Cache>,
+    gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
+    gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
     result_writes: Arc<tokio::sync::Semaphore>,
     search_warming: Arc<AtomicBool>,
     pub jobs: Arc<crate::workspace_jobs::Jobs>,
@@ -140,8 +142,8 @@ impl Drop for CancelOnDrop {
 pub(super) struct Context {
     db: Connection,
     derivatives: Arc<thumbnail::Cache>,
-    gallery_catalog: std::cell::RefCell<Option<gallery::CatalogCache>>,
-    gallery_page_count: std::cell::RefCell<Option<gallery::PageCount>>,
+    gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
+    gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
     image_batch_recovery: Option<(String, Value)>,
     task_payloads: std::cell::RefCell<tasks::PayloadCache>,
     root: PathBuf,
@@ -164,6 +166,47 @@ impl Context {
         match result {
             Ok(value) => { restore?; Ok(value) }
             Err(error) => Err(error),
+        }
+    }
+
+    fn execute_read(&self, command: &Value, principal: &str) -> Result<Value> {
+        self.check_cancel()?;
+        if principal.is_empty() {
+            return Err(ApiError::new(
+                401,
+                "UNAUTHORIZED",
+                "Desktop principal is required",
+            ));
+        }
+        let kind = string(command, "kind")?;
+        if kind.starts_with("studio.") {
+            return studio::read_command(self, principal, command);
+        }
+        if kind.starts_with("imageBatch.") {
+            return image_batches::read_command(self, principal, command);
+        }
+        validate_operation_id(command)?;
+        match kind {
+            "status" => Ok(
+                json!({"workspaceId": self.workspace_id,"databaseKind":"huiyu-workspace","schemaVersion":schema::VERSION,"writerEpoch":self.epoch,"revision":self.revision()?,"artworkRevision":artwork_index::revision(self)?,"sqliteVersion":rusqlite::version()}),
+            ),
+            "readArtworkExportPage" => records::read(self, command),
+            "getOperation" => self
+                .operation(principal, string(command, "operationId")?)?
+                .map(|row| saves::state(self, row, false))
+                .transpose()
+                .map(|value| value.unwrap_or(Value::Null)),
+            "countMedia" => Ok(json!(self.db.query_row(
+                "SELECT count(*) FROM media_aliases",
+                [],
+                |r| r.get::<_, i64>(0)
+            )?)),
+            kind if kind.starts_with("profile.") => profile::read_command(self, command),
+            _ => Err(ApiError::new(
+                501,
+                "COMMAND_NOT_MIGRATED",
+                "Workspace command is not implemented by the Rust runtime",
+            )),
         }
     }
 

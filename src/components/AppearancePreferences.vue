@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <dialog ref="dialog" class="appearance-dialog" aria-labelledby="appearance-title" @close="onClosed" @cancel.prevent="close()" @click="backdropClose">
+    <dialog ref="dialog" class="appearance-dialog" data-fluid-glass="regular" data-liquid-only v-glass-optics aria-labelledby="appearance-title" @close="onClosed" @cancel.prevent="close()" @click="backdropClose">
       <header class="appearance-heading">
         <div><h2 id="appearance-title">{{ section === 'keyboard' ? '键盘快捷键' : '外观与动态效果' }}</h2><p v-if="section === 'appearance'" class="appearance-save-note">自动保存</p></div>
         <button class="btn btn-quiet btn-icon appearance-close" type="button" aria-label="关闭" autofocus @click="close()"><ArchiveIcon name="close" /></button>
@@ -24,6 +24,7 @@ import { useRoute } from 'vue-router'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { appearanceFocusOrigin, desktopShortcutAllowed } from '@/composables/useDesktopInteraction'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import '@/assets/css/appearance-preferences.css'
 type AppearanceSection = 'appearance' | 'keyboard'
 type AppearanceRequest = { section: AppearanceSection; trigger: HTMLElement | null }

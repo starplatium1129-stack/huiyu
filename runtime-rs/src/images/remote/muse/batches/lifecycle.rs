@@ -253,10 +253,30 @@ pub(super) async fn read(
                     item["code"] = json!(error.code);
                 }
             }
+        }
+        let pairs: Vec<(String, String)> = items
+            .iter()
+            .filter_map(|item| {
+                Some((
+                    item["jobId"].as_str()?.to_owned(),
+                    item["family"].as_str()?.to_owned(),
+                ))
+            })
+            .collect();
+        let mut batch_jobs = if !pairs.is_empty() {
+            muse.images.get_jobs_batch(&pairs, &store.owner).await?
+        } else {
+            None
+        };
+        for item in &mut items {
             let (Some(id), Some(family)) = (item["jobId"].as_str(), item["family"].as_str()) else {
                 continue;
             };
-            let found = match muse.images.get_job(id, &store.owner, family).await {
+            let result = match batch_jobs.as_mut().and_then(|map| map.remove(id)) {
+                Some(result) => result,
+                None => muse.images.get_job(id, &store.owner, family).await,
+            };
+            let found = match result {
                 Ok(job) => Some(job),
                 Err(error) if matches!(error.status.as_u16(), 404 | 410) => {
                     item["status"] = json!("failed");

@@ -1,6 +1,6 @@
 use super::*;
 
-const BUDGET: usize = 128;
+const BUDGET: usize = 4096;
 
 #[derive(Clone)]
 struct NumericCursor {
@@ -112,10 +112,10 @@ impl Search {
             if ready(c)? {
                 if let Some(ids) = self.candidate_ids(c)? {
                     self.candidates = ids;
-                    self.phase = Phase::Small;
+                    let items = self.small_candidates(c)?;
+                    c.check_cancel()?;
+                    return Ok(Step::Complete(self.response(items, None)));
                 }
-                // The bounded FTS probe used this turn's candidate budget.
-                return Ok(Step::Continue(self));
             }
         }
         if self.phase == Phase::Small {

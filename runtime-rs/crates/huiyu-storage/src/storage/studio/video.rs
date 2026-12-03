@@ -239,30 +239,8 @@ fn set_current(c: &Context, mut shot: Value, clip: &Value) -> Result<()> {
     )?;
     Ok(())
 }
-pub(super) fn execute(c: &mut Context, principal: &str, cmd: &Value) -> Result<Value> {
+pub(super) fn read_command(c: &Context, principal: &str, cmd: &Value) -> Result<Value> {
     match cmd["kind"].as_str() {
-        Some("studio.videoSelect") => c.transaction(|c| {
-            let run = one(c, principal, id(cmd, "runId")?)?;
-            let shot = required(c, "studio_shots", id(cmd, "shotId")?)?;
-            if run["projectId"] != cmd["projectId"]
-                || run["shotId"] != shot["id"]
-                || run["status"] != "succeeded"
-                || !run["clipVersionId"].is_string()
-            {
-                return Err(invalid("仅可选用本镜头已完成的历史片段"));
-            }
-            if shot["currentClipVersionId"] != run["clipVersionId"] {
-                check_revision(&shot, cmd)?;
-                set_current(c, shot, &run["clipVersionId"])?;
-                c.next_revision()?;
-            }
-            Ok(Value::Null)
-        }),
-        Some("studio.videoEnqueue") => c.transaction(|c| enqueue(c, principal, cmd)),
-        Some("studio.videoFrame") => c.transaction(|c| frames::advance(c, principal, cmd)),
-        Some("studio.videoCancel" | "studio.videoAdvance") => {
-            c.transaction(|c| advance(c, principal, cmd))
-        }
         Some("studio.videoRun") => {
             let row = one(c, principal, id(cmd, "id")?)?;
             if row["projectId"] != cmd["projectId"] {
@@ -295,6 +273,36 @@ pub(super) fn execute(c: &mut Context, principal: &str, cmd: &Value) -> Result<V
                 .query_map([], |row| row.get::<_, String>(0))?
                 .collect::<rusqlite::Result<Vec<_>>>()?;
             Ok(owners.into())
+        }
+        _ => Err(invalid("未知的分镜视频操作")),
+    }
+}
+pub(super) fn execute(c: &mut Context, principal: &str, cmd: &Value) -> Result<Value> {
+    match cmd["kind"].as_str() {
+        Some("studio.videoSelect") => c.transaction(|c| {
+            let run = one(c, principal, id(cmd, "runId")?)?;
+            let shot = required(c, "studio_shots", id(cmd, "shotId")?)?;
+            if run["projectId"] != cmd["projectId"]
+                || run["shotId"] != shot["id"]
+                || run["status"] != "succeeded"
+                || !run["clipVersionId"].is_string()
+            {
+                return Err(invalid("仅可选用本镜头已完成的历史片段"));
+            }
+            if shot["currentClipVersionId"] != run["clipVersionId"] {
+                check_revision(&shot, cmd)?;
+                set_current(c, shot, &run["clipVersionId"])?;
+                c.next_revision()?;
+            }
+            Ok(Value::Null)
+        }),
+        Some("studio.videoEnqueue") => c.transaction(|c| enqueue(c, principal, cmd)),
+        Some("studio.videoFrame") => c.transaction(|c| frames::advance(c, principal, cmd)),
+        Some("studio.videoCancel" | "studio.videoAdvance") => {
+            c.transaction(|c| advance(c, principal, cmd))
+        }
+        Some("studio.videoRun" | "studio.videoList" | "studio.videoPending" | "studio.videoOwners") => {
+            read_command(c, principal, cmd)
         }
         _ => Err(invalid("未知的分镜视频操作")),
     }

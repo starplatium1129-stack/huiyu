@@ -98,12 +98,17 @@
               </ToggleSwitch>
               <button type="button" class="btn btn-quiet btn-sm" @click="roomBackground.clearBackground()">恢复默认背景</button>
             </div>
-            <label class="rp-inline-row">
-              <span class="studio-field-label">背景柔化透明度（{{ Math.round(roomBackground.entry.value.opacity * 100) }}%）</span>
-              <input type="range" min="0.12" max="0.45" step="0.02"
-                :value="roomBackground.entry.value.opacity"
-                @input="roomBackground.setOpacity(Number(($event.target as HTMLInputElement).value))" />
-            </label>
+            <StudioSlider
+              class="rp-bg-opacity-slider"
+              compact
+              label="背景柔化透明度"
+              :min="0.12"
+              :max="0.45"
+              :step="0.02"
+              :model-value="roomBackground.entry.value.opacity"
+              :format-value="v => `${Math.round(v * 100)}%`"
+              @update:model-value="roomBackground.setOpacity($event)"
+            />
           </template>
           <p v-else class="rp-help">提示：点击任意对话图片查看大图，在右上角点「场景」图标即可将其设为当前角色的聊天室背景。</p>
         </div>
@@ -276,6 +281,7 @@
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { useChatRpPanel } from '@/composables/chat/useChatRpPanel'
 import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { useCompanionAffection } from '@/composables/useCompanionAffection'

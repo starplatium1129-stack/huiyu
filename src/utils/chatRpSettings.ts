@@ -311,18 +311,35 @@ export function importChatRpPresetJson(rawText: string): ChatRpPreset {
   return normalized
 }
 
+const DISPLAY_REGEX_CACHE = new Map<string, RegExp | null>()
+
+function compiledDisplayRegex(pattern: string, rawFlags: string): RegExp | null {
+  const flags = rawFlags.includes('g') ? rawFlags : `${rawFlags}g`
+  const key = `${pattern}\0${flags}`
+  if (DISPLAY_REGEX_CACHE.has(key)) return DISPLAY_REGEX_CACHE.get(key) ?? null
+  let compiled: RegExp | null = null
+  try {
+    compiled = new RegExp(pattern, flags)
+  } catch {
+    compiled = null
+  }
+  if (DISPLAY_REGEX_CACHE.size >= 256) {
+    const oldest = DISPLAY_REGEX_CACHE.keys().next().value
+    if (oldest !== undefined) DISPLAY_REGEX_CACHE.delete(oldest)
+  }
+  DISPLAY_REGEX_CACHE.set(key, compiled)
+  return compiled
+}
+
 export function applyChatDisplayRegex(text: string, rules?: readonly ChatRegexRule[]): string {
   if (!text || !rules?.length) return text
   let out = text
   for (const rule of rules) {
     if (!rule.enabled || !rule.pattern) continue
-    try {
-      const flags = rule.flags.includes('g') ? rule.flags : `${rule.flags}g`
-      const regex = new RegExp(rule.pattern, flags)
-      out = out.replace(regex, rule.replacement)
-    } catch {
-      /* skip invalid rule */
-    }
+    const regex = compiledDisplayRegex(rule.pattern, rule.flags)
+    if (!regex) continue
+    regex.lastIndex = 0
+    out = out.replace(regex, rule.replacement)
   }
   return out
 }

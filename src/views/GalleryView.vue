@@ -17,7 +17,7 @@
       </div>
     </header>
 
-    <div class="gallery-toolbar" aria-label="作品筛选" data-reveal>
+    <div class="gallery-toolbar" data-fluid-glass="regular" data-liquid-only v-glass-optics aria-label="作品筛选" data-reveal>
       <div class="gallery-browse-controls studio-segments" role="group" aria-label="浏览作品">
       <AnimatedSelection />
       <button class="gallery-filter" :class="{ active: !albumsOpen && !favoriteOnly && !trashMode && !projectFilter && !characterFilter }" type="button"
@@ -47,7 +47,7 @@
       </div>
     </div>
 
-    <div ref="selectionDock" class="gallery-selection-dock" :data-fluid-glass="selectMode ? '' : undefined" v-glass-optics="selectMode">
+    <div ref="selectionDock" class="gallery-selection-dock" :data-fluid-glass="selectMode ? 'clear' : undefined" v-glass-optics="selectMode">
     <div v-if="selectMode" class="gallery-bulkbar" role="region" aria-label="批量操作">
       <span class="gallery-bulk-count" aria-live="polite"><ArchiveIcon name="success" />已选 <strong>{{ selectedIds.size }}</strong><span>/ {{ visible.length }}</span></span>
       <span class="gallery-bulk-actions">
@@ -185,11 +185,11 @@
         </template>
         <template #tools>
         <StudioTooltip v-if="hasComparableImage && viewerUrl" :content="compareMode ? '退出对比' : '开启对比滑块'">
-          <button class="viewer-compare-toggle" :class="{ active: compareMode }" type="button" :aria-pressed="compareMode" @click="compareMode = !compareMode">
+          <button class="viewer-compare-toggle" data-fluid-glass="clear" data-liquid-only v-glass-optics :class="{ active: compareMode }" type="button" :aria-pressed="compareMode" @click="compareMode = !compareMode">
             <ArchiveIcon name="spark" /> 对比
           </button>
         </StudioTooltip>
-        <button ref="infoToggleBtn" class="viewer-info-toggle" data-fluid-glass type="button" aria-label="作品信息" aria-controls="viewer-info" :aria-expanded="infoOpen" @click="toggleInfoDrawer"><ArchiveIcon name="info" /></button>
+        <button ref="infoToggleBtn" class="viewer-info-toggle" data-fluid-glass="clear" v-glass-optics type="button" aria-label="作品信息" aria-controls="viewer-info" :aria-expanded="infoOpen" @click="toggleInfoDrawer"><ArchiveIcon name="info" /></button>
         </template>
       </ArtworkViewerStage>
 
@@ -282,6 +282,7 @@ import '@/assets/css/viewer.css'
 import { defineAsyncComponent } from 'vue'
 import { runtimeResourceCors } from '@/platform/runtimeUrl'
 import { contentMotion as vContentMotion } from '@/directives/contentMotion'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 import GalleryRefinement from '@/components/gallery/GalleryRefinement.vue'
 import StudioCheckbox from '@/components/ui/StudioCheckbox.vue'

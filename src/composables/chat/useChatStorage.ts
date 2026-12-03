@@ -142,8 +142,13 @@ function useChatArchiveStorage(characterIds: string[], canWrite: () => boolean, 
 }
 
 /** Legacy preferences are retained for old imports; only the separate preference record advances them. */
-function chatHistorySnapshot(state: ChatState, legacy: string | null, options: ChatStorageOptions, characters?: string[]): PersistedChatState {
-  const previous = JSON.parse(legacy || '{}')
+function chatHistorySnapshot(
+  state: ChatState,
+  legacy: string | null | Record<string, unknown>,
+  options: ChatStorageOptions,
+  characters?: string[],
+): PersistedChatState {
+  const previous = typeof legacy === 'string' || legacy === null ? JSON.parse(legacy || '{}') : legacy
   const metadata = normalizeChatStorage({ ...previous, histories: {}, conversations: {} }, '', options).state
   metadata.settings.apiSettingsRevision = typeof previous?.settings?.apiSettingsRevision === 'string' ? previous.settings.apiSettingsRevision.slice(0, 80) : ''
   const selected = new Set(characters || options.characterIds)
@@ -318,7 +323,10 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
         return false
       }
       readChatPreferences()
-      assertStoredChatVersion(STORAGE_KEY, STORAGE_VERSION)
+      const currentStorageText = localStorage.getItem(STORAGE_KEY)
+      if (currentStorageText === null || currentStorageText !== synchronizedText) {
+        assertStoredChatVersion(STORAGE_KEY, STORAGE_VERSION)
+      }
       assertStoredChatVersion(CHAT_ARCHIVE_KEY, 1)
       assertStoredChatVersion(CHAT_MEMORY_KEY, 1)
       writeBlocked.value = false
@@ -342,6 +350,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }))
   const messageSnapshots = new Map<string, string>()
   let synchronizedText: string | null | undefined
+  let synchronizedParsed: Record<string, unknown> | undefined
   function includeCharacter(id: string) {
     if (characterIds.includes(id)) return
     characterIds.push(id)
@@ -351,6 +360,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     state.settings.drafts[id] = ''
     state.settings.live2dOutfits[id] = ''
     synchronizedText = undefined
+    synchronizedParsed = undefined
   }
   watch(listCompanionCharacterIds, ids => ids.forEach(includeCharacter), { flush: 'sync' })
   // A different window can save a new card's branch before our directory refresh arrives.
@@ -361,9 +371,15 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }
   function rememberMessages(characters?: string[]) { rememberChatConversations(state, messageSnapshots, characters) }
   function writeHistory(characters?: string[]) {
-    const text = serializeChatStorage(chatHistorySnapshot(state, localStorage.getItem(STORAGE_KEY), normalizeOptions, characters))
+    const legacyText = localStorage.getItem(STORAGE_KEY)
+    const legacySource = legacyText !== null && legacyText === synchronizedText && synchronizedParsed
+      ? synchronizedParsed
+      : legacyText
+    const snapshot = chatHistorySnapshot(state, legacySource, normalizeOptions, characters)
+    const text = serializeChatStorage(snapshot)
     writeProfileChatHistory(text, characters)
     synchronizedText = text
+    synchronizedParsed = snapshot as unknown as Record<string, unknown>
   }
 
   /** 把 localStorage 中其他窗口更新的历史合并进内存（按 mid 去重，零丢失）。 */
@@ -380,6 +396,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       const remote = normalizeChatStorage(raw, '', { ...normalizeOptions, maxMessages: Number.MAX_SAFE_INTEGER }).state
       mergeChatConversationStates(state, remote, messageSnapshots)
       synchronizedText = text
+      synchronizedParsed = raw as Record<string, unknown>
       return true
     } catch {
       /* 解析失败保持现状，下次保存仍会重试. */
@@ -492,6 +509,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       connectionSnapshot = JSON.stringify(readConnection())
       applyPersisted(normalized.state)
       synchronizedText = stored || null
+      synchronizedParsed = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : undefined
       loadFrequentPreferences()
       neverConfigured.value = normalized.neverConfigured
 

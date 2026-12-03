@@ -223,6 +223,12 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
             ));
         }
     }
+    if spec["runner"] == "wan-a14b-sd"
+        && (input["wanResolution"] == 720 || input["width"].as_u64().unwrap() * input["height"].as_u64().unwrap() >= 960 * 960)
+        && input["duration"].as_u64().unwrap() > u64::from(crate::studio_workflows::WAN_720_MAX_SECONDS)
+    {
+        return Err(error(400, "INVALID_PARAMETER", crate::studio_workflows::WAN_720_DURATION_LIMIT));
+    }
     input["family"] = spec["family"].clone();
     input["mediaKind"] = json!("video");
     input["nativeAdapterVersion"] = json!(1);

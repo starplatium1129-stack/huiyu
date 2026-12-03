@@ -110,25 +110,37 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
         if (!current()) return
         fallback = safeImageUrl(complete?.image_url) || (complete?.image_data?.startsWith('data:image/') ? complete.image_data : '')
       }
-      if (!thumbnail && item.image_id && !brokenThumbnails.has(item.id)) {
+      const canDerivative = Boolean(item.image_id && !brokenThumbnails.has(item.id) && !brokenDerivatives.has(item.id) && (repository.getImageDerivative || repository.getPreview))
+      const wantThumbnail = Boolean(!thumbnail && item.image_id && !brokenThumbnails.has(item.id))
+      const highResPromise = width > 560 && canDerivative
+        ? readGalleryDerivative(repository, item.image_id!, Math.min(width, 8192), signal).catch(() => null)
+        : null
+      if (wantThumbnail) {
         try {
-          thumbnailLease = await readGalleryDerivative(repository, item.image_id, undefined, signal)
+          thumbnailLease = await readGalleryDerivative(repository, item.image_id!, undefined, signal)
           thumbnail = thumbnailLease?.url || ''
         }
         catch { /* A failed optional thumbnail must not prevent original recovery. */ }
       }
-      if (!current()) return
+      if (!current()) {
+        if (highResPromise) void highResPromise.then(p => p?.release(), () => undefined)
+        return
+      }
       if (thumbnailLease) {
         options.rememberThumbnail(item.id, thumbnailLease)
         thumbnailLease = null
       }
       // The thumbnail contract is at most 560 px and never enlarges a small
       // original. The card reports decode errors from its own image element.
-      if (thumbnail && width <= 560 && !brokenThumbnails.has(item.id)) { satisfied.set(item.id, 560); return }
-      if (item.image_id && !brokenThumbnails.has(item.id) && !brokenDerivatives.has(item.id) && (repository.getImageDerivative || repository.getPreview)) {
+      if (thumbnail && width <= 560 && !brokenThumbnails.has(item.id)) {
+        if (highResPromise) void highResPromise.then(p => p?.release(), () => undefined)
+        satisfied.set(item.id, 560)
+        return
+      }
+      if (canDerivative) {
         // Workspace derivatives survive the card's bounded memory cache. The
         // authority rounds up the requested size and never upscales originals.
-        let preview = await readGalleryDerivative(repository, item.image_id, Math.min(width, 8192), signal).catch(() => null)
+        let preview = await (highResPromise ?? readGalleryDerivative(repository, item.image_id!, Math.min(width, 8192), signal).catch(() => null))
         try {
           if (!current()) return
           if (preview) {
@@ -192,7 +204,7 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
     } finally { thumbnailLease?.release() }
   }
   function pump() {
-    while (options.active() && workers < 2 && queue.size) {
+    while (options.active() && workers < 4 && queue.size) {
       const [id, read] = queue.entries().next().value!, { item } = read
       queue.delete(id)
       const width = wantedWidth(id)

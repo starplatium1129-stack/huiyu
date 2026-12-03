@@ -3,16 +3,28 @@ use serde_json::Value;
 use std::{
     collections::{HashMap, HashSet},
     fs,
+    num::NonZeroUsize,
     path::{Path, PathBuf},
+    sync::Mutex,
+    time::SystemTime,
 };
 use tokio_util::sync::CancellationToken;
 
+#[derive(Clone, PartialEq, Eq)]
+struct VerifiedStamp {
+    len: u64,
+    modified: Option<SystemTime>,
+    identity: crate::file_identity::Identity,
+    hash: String,
+}
+
 pub(super) struct Release {
     root: PathBuf,
-    marker: Vec<u8>,
+    marker_hash: String,
     control_hashes: [String; 3],
     view: Value,
     files: HashMap<String, (u64, String)>,
+    verified: Mutex<lru::LruCache<PathBuf, VerifiedStamp>>,
 }
 
 #[derive(Debug)]
@@ -218,12 +230,73 @@ impl Release {
         // Subsequent profile reads revalidate the control bytes but reuse parsed JSON.
         Ok(Some(Self {
             root: root.to_owned(),
-            marker,
+            marker_hash: io::digest(&marker),
             control_hashes: ["viewSha256", "sourceStandardsSha256", "sourceViewSha256"]
                 .map(|key| manifest[key].as_str().unwrap().to_owned()),
             view,
             files,
+            verified: Mutex::new(lru::LruCache::new(NonZeroUsize::new(2048).unwrap())),
         }))
+    }
+
+    fn verify_cached(
+        &self,
+        path: &Path,
+        expected_len: Option<u64>,
+        expected_hash: &str,
+        cancel: &CancellationToken,
+    ) -> Result<u64> {
+        io::no_links(path)?;
+        let meta = fs::metadata(path).map_err(|_| invalid_release())?;
+        if !meta.is_file() {
+            return Err(invalid_release());
+        }
+        let len = meta.len();
+        if expected_len.is_some_and(|want| want != len) {
+            return Err(invalid_release());
+        }
+        let modified = meta.modified().ok();
+        let identity = crate::file_identity::path(path, false).map_err(|_| invalid_release())?;
+        if identity.links != 1 {
+            return Err(invalid_release());
+        }
+        {
+            let mut cache = self
+                .verified
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(stamp) = cache.get(path)
+                && stamp.len == len
+                && stamp.modified == modified
+                && stamp.identity == identity
+                && stamp.hash == expected_hash
+            {
+                return Ok(len);
+            }
+        }
+        let (actual_len, actual_hash) = io::file_digest(path, cancel)?;
+        if expected_len.is_some_and(|want| want != actual_len) || actual_hash != expected_hash {
+            return Err(invalid_release());
+        }
+        if let Ok(post_meta) = fs::metadata(path)
+            && let Ok(post_id) = crate::file_identity::path(path, false)
+            && post_meta.len() == actual_len
+            && post_id == identity
+        {
+            self.verified
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .put(
+                    path.to_path_buf(),
+                    VerifiedStamp {
+                        len: actual_len,
+                        modified: post_meta.modified().ok(),
+                        identity: post_id,
+                        hash: actual_hash,
+                    },
+                );
+        }
+        Ok(actual_len)
     }
 
     pub(super) fn read(
@@ -239,9 +312,12 @@ impl Release {
         })
     }
     fn controls(&self, app_root: &Path, cancel: &CancellationToken) -> Result<()> {
-        if io::bytes(&self.root.join("reference-release.json"), cancel)? != self.marker {
-            return Err(invalid_release());
-        }
+        self.verify_cached(
+            &self.root.join("reference-release.json"),
+            None,
+            &self.marker_hash,
+            cancel,
+        )?;
         for (path, expected) in [
             self.root.join("character-reference-view.json"),
             app_root.join("data/character-reference-standards.json"),
@@ -250,10 +326,7 @@ impl Release {
         .into_iter()
         .zip(&self.control_hashes)
         {
-            let (_, hash) = io::file_digest(&path, cancel)?;
-            if expected != &hash {
-                return Err(invalid_release());
-            }
+            self.verify_cached(&path, None, expected, cancel)?;
         }
         Ok(())
     }
@@ -272,20 +345,18 @@ impl Release {
             return Ok(None);
         };
         let path = self.root.join(relative);
-        // HEAD and conditional hits still verify all image bytes, but do not
-        // retain an image-sized allocation for a response with no body.
         let (bytes, length, hash) = if collect(expected_hash) {
             let bytes = io::bytes(&path, cancel)?;
             let length = bytes.len() as u64;
             let hash = io::digest(&bytes);
+            if length != *expected_length || hash != *expected_hash {
+                return Err(invalid_release());
+            }
             (Some(bytes), length, hash)
         } else {
-            let (length, hash) = io::file_digest(&path, cancel)?;
-            (None, length, hash)
+            let length = self.verify_cached(&path, Some(*expected_length), expected_hash, cancel)?;
+            (None, length, expected_hash.clone())
         };
-        if length != *expected_length || hash != *expected_hash {
-            return Err(invalid_release());
-        }
         self.controls(app_root, cancel)?;
         Ok(Some(Image {
             bytes,

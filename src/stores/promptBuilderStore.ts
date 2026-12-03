@@ -149,7 +149,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     outfitOverride.value = { ...outfitOverride.value, suppressedTags: outfitOverride.value.suppressedTags.filter(tag => normalizeKey(tag) !== key) }
   }
   function toggleManualTag(input: string) { releaseSuppressedTag(input); releaseReferenceTag(input); toggleTag(input) }
-  watch([manualTags, tagDictionary], () => {
+  watch([() => [...manualTags.value], tagDictionary], () => {
     if (!referenceInput.value) return
     const canonicalize = tagDictionary.value.canonicalize
     const current = new Set([...manualTags.value].map(normalizeKey))
@@ -159,7 +159,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
       characterTokens: referenceInput.value.characterTokens?.map(canonicalize),
       copyrightTokens: referenceInput.value.copyrightTokens?.map(canonicalize),
     })
-  }, { deep: true, flush: 'sync' })
+  }, { flush: 'sync' })
 
   const characters = computed(() => parsePromptCharacters(sceneStore.drawingProfiles))
   const popularCharacters = computed(() => sceneStore.popularCharacters)

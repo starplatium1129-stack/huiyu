@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, useAttrs, useId } from 'vue'
+import { computed, onBeforeUnmount, ref, useAttrs, useId } from 'vue'
+import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import '@/assets/css/components/studio-slider.css'
 
 defineOptions({ inheritAttrs: false })
@@ -44,20 +46,18 @@ const emit = defineEmits<{ change: [value: number] }>()
 const attrs = useAttrs()
 const generatedId = useId()
 const inputId = computed(() => props.id || generatedId)
+const labelId = computed(() => `${inputId.value}-label`)
+const thumbRef = ref<{ $el?: HTMLElement } | HTMLElement | null>(null)
+const dragging = ref(false)
 
 const wrapperClass = computed(() => attrs.class)
 const wrapperStyle = computed(() => attrs.style as Record<string, string> | string | undefined)
-const inputAttrs = computed(() => {
+const thumbAttrs = computed(() => {
   const { class: _class, style: _style, id: _id, ...rest } = attrs
   return rest
 })
 
-const progressPercent = computed(() => {
-  const span = props.max - props.min
-  if (!Number.isFinite(span) || span <= 0) return 0
-  const clamped = Math.min(props.max, Math.max(props.min, modelValue.value))
-  return ((clamped - props.min) / span) * 100
-})
+const sliderValues = computed(() => [modelValue.value])
 
 const displayValue = computed(() => {
   if (props.formatValue) return props.formatValue(modelValue.value)
@@ -67,26 +67,48 @@ const displayValue = computed(() => {
 const computedValueText = computed(() => props.valueText ?? (props.unit || props.formatValue ? displayValue.value : undefined))
 const shouldShowValue = computed(() => props.showValue ?? Boolean(props.label || props.unit || props.formatValue))
 
-function onInput(event: Event) {
-  const next = Number((event.target as HTMLInputElement).value)
-  if (Number.isFinite(next)) modelValue.value = next
+function onSliderUpdate(values: number[] | undefined) {
+  const next = values?.[0]
+  if (typeof next === 'number' && Number.isFinite(next)) modelValue.value = next
 }
 
-function onChange(event: Event) {
-  const next = Number((event.target as HTMLInputElement).value)
-  if (Number.isFinite(next)) emit('change', next)
+function onSliderCommit(values: number[]) {
+  const next = values[0]
+  if (typeof next === 'number' && Number.isFinite(next)) emit('change', next)
 }
+
+function endDrag() {
+  dragging.value = false
+  window.removeEventListener('pointerup', endDrag)
+  window.removeEventListener('pointercancel', endDrag)
+}
+
+function startDrag(event: PointerEvent) {
+  if (props.disabled || event.button !== 0) return
+  dragging.value = true
+  window.addEventListener('pointerup', endDrag, { once: true })
+  window.addEventListener('pointercancel', endDrag, { once: true })
+}
+
+function focusThumb() {
+  if (props.disabled) return
+  const raw = thumbRef.value
+  const el = raw instanceof HTMLElement ? raw : raw?.$el
+  el?.focus()
+}
+
+onBeforeUnmount(endDrag)
 </script>
 
 <template>
   <div
     class="studio-slider"
-    :class="[wrapperClass, { 'is-disabled': disabled, 'is-compact': compact }]"
+    :class="[wrapperClass, { 'is-disabled': disabled, 'is-compact': compact, 'is-dragging': dragging }]"
     :style="wrapperStyle"
     :data-character="character || undefined"
   >
     <div v-if="label || $slots.label || shouldShowValue || $slots.value" class="studio-slider-header">
-      <label v-if="label || $slots.label" class="studio-slider-label" :for="inputId">
+      <label v-if="label || $slots.label" :id="labelId" class="studio-slider-label" :for="inputId" @click.prevent="focusThumb">
         <slot name="label">{{ label }}</slot>
       </label>
       <output v-if="shouldShowValue || $slots.value" class="studio-slider-value" :for="inputId">
@@ -95,23 +117,36 @@ function onChange(event: Event) {
     </div>
 
     <div class="studio-slider-row">
-      <input
-        :id="inputId"
-        v-bind="inputAttrs"
-        type="range"
-        class="studio-slider-input"
-        :class="{ 'studio-slider-compact': compact }"
+      <SliderRoot
+        class="studio-slider-root"
+        :class="{ 'studio-slider-compact': compact, 'is-dragging': dragging }"
+        :model-value="sliderValues"
         :min="min"
         :max="max"
         :step="step"
-        :value="modelValue"
         :disabled="disabled"
-        :aria-label="!label && !$slots.label ? (ariaLabel || undefined) : undefined"
-        :aria-valuetext="computedValueText"
-        :style="{ '--slider-progress': `${progressPercent}%` }"
-        @input="onInput"
-        @change="onChange"
-      />
+        @update:model-value="onSliderUpdate"
+        @value-commit="onSliderCommit"
+        @pointerdown="startDrag"
+      >
+        <SliderTrack class="studio-slider-track">
+          <SliderRange class="studio-slider-range" />
+        </SliderTrack>
+        <SliderThumb
+          ref="thumbRef"
+          :id="inputId"
+          v-bind="thumbAttrs"
+          class="studio-slider-thumb"
+          :class="{ 'is-dragging': dragging }"
+          :data-fluid-glass="dragging && !disabled ? 'clear' : undefined"
+          :data-glass-droplet="dragging && !disabled ? '' : undefined"
+          data-liquid-only
+          v-glass-optics="dragging && !disabled"
+          :aria-label="!label && !$slots.label ? (ariaLabel || undefined) : undefined"
+          :aria-labelledby="label || $slots.label ? labelId : undefined"
+          :aria-valuetext="computedValueText"
+        />
+      </SliderRoot>
       <slot name="actions" />
     </div>
 

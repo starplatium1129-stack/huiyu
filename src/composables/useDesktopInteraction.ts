@@ -46,8 +46,19 @@ export function initializeDesktopPreferences() {
   let applyingTheme = false
   let reading = false
   let lastLegacy: string | null | undefined
+  let tintFrame = 0
+  let tintSaveTimer: ReturnType<typeof setTimeout> | undefined
+  function clearTintSave() {
+    if (tintSaveTimer !== undefined) { clearTimeout(tintSaveTimer); tintSaveTimer = undefined }
+  }
+  function flushTintSave() {
+    if (tintSaveTimer === undefined) return
+    clearTimeout(tintSaveTimer); tintSaveTimer = undefined
+    save()
+  }
   function read() {
     reading = true
+    clearTintSave()
     try {
       const raw = localStorage.getItem(KEY)
       const legacy = localStorage.getItem(THEME_SETTING.key)
@@ -96,10 +107,16 @@ export function initializeDesktopPreferences() {
   }
   read()
   const appearanceReady = apply()
-  watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode], () => { if (!reading) { save(); apply() } }, { flush: 'sync' })
-  // Tint previews only change CSS; avoid resaving the theme and notifying every motion consumer per slider step.
-  watch(glassTint, value => {
-    if (!reading) { save(); document.documentElement.style.setProperty('--glass-tint', String(value / 100)) }
+  watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode], () => { if (!reading) { clearTintSave(); save(); apply() } }, { flush: 'sync' })
+  // Tint previews coalesce CSS updates per frame and debounce storage writes to keep slider dragging lockstep smooth.
+  watch(glassTint, () => {
+    if (reading) return
+    if (!tintFrame) tintFrame = requestAnimationFrame(() => {
+      tintFrame = 0
+      document.documentElement.style.setProperty('--glass-tint', String(glassTint.value / 100))
+    })
+    clearTimeout(tintSaveTimer)
+    tintSaveTimer = setTimeout(flushTintSave, 180)
   }, { flush: 'sync' })
   // Existing sun/moon controls are an explicit choice and cancel system-following.
   watch(theme, value => { if (!applyingTheme) themeMode.value = value }, { flush: 'sync' })
@@ -107,6 +124,7 @@ export function initializeDesktopPreferences() {
   function syncAppearance() { if (read()) apply() }
   window.addEventListener('storage', event => { if (event.key === KEY || event.key === null) syncAppearance() })
   window.addEventListener('huiyu:profile-sync-complete', syncAppearance)
+  window.addEventListener('pagehide', flushTintSave)
   return appearanceReady
 }
 

@@ -141,7 +141,8 @@ cli-anything-huiyu --json video create --model minimax-h3 --image-file .\first.p
 # 已配置原生 H3 并导入 pi-H3 DWD 加速包
 cli-anything-huiyu --json video create --model minimax-h3 --duration 5 --steps 2 --h3-decoder dwd --video-attention auto --prompt "gentle breeze" --out .\dwd.mp4
 # 原生 Wan A14B 图生视频，使用 720p 和本机已准备的四步配方
-cli-anything-huiyu --json video create --model wan2.2-i2v-a14b-gguf --image-file .\first.png --duration 5 --wan-resolution 720 --steps 4 --prompt "gentle breeze" --out .\wan.mp4
+cli-anything-huiyu --json video create --model wan2.2-i2v-a14b-gguf --image-file .\first.png --duration 3 --wan-resolution 720 --steps 4 --prompt "gentle breeze" --out .\wan.mp4
+cli-anything-huiyu --json video create --model minimax-h3-ref2va --ref-file .\character.png --quality fast --duration 3 --prompt "<Picture 1> turns toward the window." --out .\reference.mp4
 cli-anything-huiyu --json video job <id或requestKey>
 cli-anything-huiyu --json video wait <id或requestKey> --timeout 1800
 cli-anything-huiyu --json video save <id或requestKey> .\clip.mp4

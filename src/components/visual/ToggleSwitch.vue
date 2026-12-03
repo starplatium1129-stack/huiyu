@@ -1,17 +1,25 @@
 <template>
   <SwitchRoot
     class="toggle-switch"
-    :class="{ 'toggle-switch-icon-only': !hasSlotContent }"
+    :class="{ 'toggle-switch-icon-only': !hasSlotContent, 'is-pressing': pressing }"
     :data-character="character || undefined"
     :model-value="modelValue"
     :disabled="disabled"
     :aria-label="label || undefined"
+    @pointerdown="startPress"
+    @click.capture="onClickCapture"
     @update:model-value="onChange"
   >
     <span ref="slider" class="toggle-slider" aria-hidden="true">
       <span ref="fill" class="toggle-fill" />
       <SwitchThumb class="toggle-knob">
-        <span class="toggle-knob-surface" />
+        <span
+          class="toggle-knob-surface"
+          :data-fluid-glass="pressing && !disabled ? 'clear' : undefined"
+          :data-glass-droplet="pressing && !disabled ? '' : undefined"
+          data-liquid-only
+          v-glass-optics="pressing && !disabled"
+        />
         <ArchiveIcon class="toggle-off" name="minus" />
         <ArchiveIcon class="toggle-on" name="success" />
       </SwitchThumb>
@@ -21,9 +29,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useSlots } from 'vue'
+import { computed, onBeforeUnmount, ref, useSlots } from 'vue'
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import ArchiveIcon from './ArchiveIcon.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import { useToggleMotion } from '@/composables/useMotionPreference'
 
 const slots = useSlots()
@@ -40,7 +49,14 @@ const props = withDefaults(defineProps<{
 
 const slider = ref<HTMLElement | null>(null)
 const fill = ref<HTMLElement | null>(null)
-useToggleMotion(() => props.modelValue, progress => {
+const pressing = ref(false)
+type DragState = { id: number; startX: number; baseProgress: number; progress: number; dragged: boolean; rtl: boolean }
+let drag: DragState | undefined
+let dragFrame = 0
+let suppressClick = false
+let suppressTimer: ReturnType<typeof setTimeout> | undefined
+
+function paintProgress(progress: number) {
   const knob = slider.value?.lastElementChild as HTMLElement | undefined
   const off = knob?.children[1] as SVGElement | undefined
   const on = knob?.children[2] as SVGElement | undefined
@@ -49,7 +65,59 @@ useToggleMotion(() => props.modelValue, progress => {
   if (fill.value) fill.value.style.opacity = String(opacity)
   if (off) { off.style.opacity = String(1 - opacity); off.style.transform = `scale(${1 - .2 * progress})` }
   if (on) { on.style.opacity = String(opacity); on.style.transform = `scale(${.6 + .4 * progress}) rotate(${-30 * (1 - progress)}deg)` }
-})
+}
+function onDragMove(event: PointerEvent) {
+  if (!drag || event.pointerId !== drag.id) return
+  const rawDx = event.clientX - drag.startX
+  const dx = drag.rtl ? -rawDx : rawDx
+  if (!drag.dragged) {
+    if (Math.abs(rawDx) < 6) return
+    drag.dragged = true
+  }
+  drag.progress = Math.max(0, Math.min(1, drag.baseProgress + dx / 16))
+  if (!dragFrame) dragFrame = requestAnimationFrame(() => {
+    dragFrame = 0
+    if (drag) paintProgress(drag.progress)
+  })
+}
+function endPress(event?: PointerEvent) {
+  pressing.value = false
+  window.removeEventListener('pointermove', onDragMove)
+  window.removeEventListener('pointerup', endPress)
+  window.removeEventListener('pointercancel', endPress)
+  cancelAnimationFrame(dragFrame); dragFrame = 0
+  const current = drag
+  drag = undefined
+  if (!current?.dragged) return
+  if (event?.type === 'pointercancel') {
+    paintProgress(props.modelValue ? 1 : 0)
+    return
+  }
+  suppressClick = true
+  clearTimeout(suppressTimer)
+  suppressTimer = setTimeout(() => { suppressClick = false }, 80)
+  const target = current.progress >= 0.5
+  if (target !== props.modelValue) onChange(target)
+  else paintProgress(props.modelValue ? 1 : 0)
+}
+function startPress(event: PointerEvent) {
+  if (props.disabled || event.button !== 0) return
+  pressing.value = true
+  const rtl = slider.value ? getComputedStyle(slider.value).direction === 'rtl' : false
+  drag = { id: event.pointerId, startX: event.clientX, baseProgress: props.modelValue ? 1 : 0, progress: props.modelValue ? 1 : 0, dragged: false, rtl }
+  window.addEventListener('pointermove', onDragMove, { passive: true })
+  window.addEventListener('pointerup', endPress, { once: true })
+  window.addEventListener('pointercancel', endPress, { once: true })
+}
+function onClickCapture(event: MouseEvent) {
+  if (!suppressClick) return
+  suppressClick = false
+  clearTimeout(suppressTimer)
+  event.preventDefault()
+  event.stopPropagation()
+}
+onBeforeUnmount(() => { clearTimeout(suppressTimer); endPress() })
+useToggleMotion(() => props.modelValue, paintProgress)
 
 const emit = defineEmits<{
   (event: 'update:modelValue', value: boolean): void
@@ -73,7 +141,7 @@ function onChange(value: boolean) {
 :root[data-theme='light']:not([data-theme-style='terraria']) .toggle-switch { --toggle-active-track:var(--character-ink, var(--accent)); }
 :root:not([data-theme-style='terraria']) .toggle-switch[data-character='nene'] { --toggle-active-track:var(--nene-violet); }
 :root:not([data-theme-style='terraria']) .toggle-switch[data-character='natsume'] { --toggle-active-track:var(--natsume-amber); }
-.toggle-slider { position:relative; display:inline-block; flex-shrink:0; width:40px; height:24px; border-radius:var(--r-pill); background:var(--bg-elevated); box-shadow:inset 0 0 0 1px var(--border-strong); }
+.toggle-slider { position:relative; display:inline-block; flex-shrink:0; width:40px; height:24px; border-radius:var(--r-pill); background:var(--bg-elevated); box-shadow:inset 0 0 0 1px var(--border-strong); touch-action:pan-y; }
 .toggle-fill { position:absolute; inset:0; border-radius:inherit; background:var(--toggle-active-track); box-shadow:inset 0 1px 0 var(--glass-highlight); opacity:0; }
 .toggle-knob { position:absolute; display:grid; place-items:center; width:18px; height:18px; left:3px; top:3px; transform:translateX(0); }
 .toggle-knob-surface { position:absolute; inset:0; border-radius:var(--r-pill); background:var(--text-secondary); transform-origin:left center; transition:transform var(--motion-control) var(--ease-out); }

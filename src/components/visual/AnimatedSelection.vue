@@ -8,6 +8,10 @@
       'animated-selection--bookmark': variant === 'bookmark',
       'animated-selection--character': tone === 'character',
     }"
+    :data-fluid-glass="dropletActive ? 'clear' : undefined"
+    :data-glass-droplet="dropletActive ? '' : undefined"
+    data-liquid-only
+    v-glass-optics="dropletActive"
     aria-hidden="true"
   ><span ref="highlight" class="animated-selection-highlight"></span></span>
 </template>
@@ -16,6 +20,7 @@ import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from '
 import { frame, cancelFrame } from 'motion'
 import { createFluidMotion } from '@/utils/fluidSpring'
 import { SELECTION_SPRING } from '@/utils/fluidSpring'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const props = withDefaults(defineProps<{
   target?: string
@@ -45,6 +50,38 @@ let parent: HTMLElement | null = null
 let observing = false
 let parentBox = ''
 let keyboardInput = false
+let liquidMoving = false
+const dropletActive = ref(false)
+let scrubbing = false
+let scrubFrame = 0
+let scrubTransform = ''
+let suppressOrigin: HTMLElement | null = null
+let suppressTimer: ReturnType<typeof setTimeout> | undefined
+let settleGuardTimer: ReturnType<typeof setTimeout> | undefined
+type ScrubBox = { el: HTMLElement; x: number; y: number; w: number; h: number }
+let scrubState: {
+  startX: number
+  offset: number
+  parentLeft: number
+  minX: number
+  rightEdge: number
+  baseW: number
+  baseY: number
+  origin: HTMLElement | null
+  controls: ScrubBox[]
+  hovered: HTMLElement | null
+} | null = null
+
+function supportsDropletVariant() {
+  return props.variant !== 'underline' && props.variant !== 'bookmark'
+}
+
+function setLiquidMoving(next: boolean) {
+  if (liquidMoving === next) return
+  liquidMoving = next
+  indicator.value?.toggleAttribute('data-liquid-moving', next)
+  dropletActive.value = next && supportsDropletVariant() && document.documentElement.dataset.glassMaterial === 'liquid'
+}
 
 function keyboard(event: KeyboardEvent) {
   // Keep keyboard selection and its painted state together in every group;
@@ -103,15 +140,154 @@ function focusSegment(button: HTMLButtonElement) {
   if (x || y) window.scrollBy({ left: x, top: y, behavior: 'instant' })
 }
 
-function pointer() { keyboardInput = false }
+function stopScrub() {
+  cancelAnimationFrame(scrubFrame)
+  scrubFrame = 0
+  window.removeEventListener('pointermove', onScrubMove)
+  window.removeEventListener('pointerup', onScrubEnd)
+  window.removeEventListener('pointercancel', onScrubCancel)
+  clearTimeout(settleGuardTimer)
+  settleGuardTimer = undefined
+  scrubState = null
+  scrubbing = false
+}
+function preventSegmentDrag(event: DragEvent) {
+  if (scrubState || scrubbing) event.preventDefault()
+}
+function onScrubMove(event: PointerEvent) {
+  const state = scrubState
+  const el = indicator.value
+  if (!state || !el) return
+  if (!scrubbing) {
+    if (Math.abs(event.clientX - state.startX) < 6) return
+    scrubbing = true
+    fluid?.dispose()
+    fluid = undefined
+    setLiquidMoving(true)
+  }
+  const localPointerX = event.clientX - state.parentLeft
+  let closest = state.controls.find(box => localPointerX >= box.x && localPointerX <= box.x + box.w)
+  if (!closest) {
+    closest = state.controls[0]
+    let bestDist = Infinity
+    for (const box of state.controls) {
+      const dist = Math.abs((box.x + box.w / 2) - localPointerX)
+      if (dist < bestDist) { bestDist = dist; closest = box }
+    }
+  }
+  state.hovered = closest.el
+  const pointerX = localPointerX - state.offset
+  const clampedX = Math.max(state.minX, Math.min(state.rightEdge - closest.w, pointerX))
+  const scaleX = (closest.w / Math.max(1, state.baseW)) * 1.03
+  scrubTransform = `translate(${clampedX}px,${closest.y}px) scale(${scaleX},1.06)`
+  if (!scrubFrame) scrubFrame = requestAnimationFrame(() => {
+    scrubFrame = 0
+    if (scrubbing && indicator.value) indicator.value.style.transform = scrubTransform
+  })
+}
+function snapIndicatorToDestination() {
+  setLiquidMoving(false)
+  if (destination && indicator.value) {
+    indicator.value.style.width = destination.width + 'px'
+    indicator.value.style.height = destination.height + 'px'
+    indicator.value.style.transform = `translate(${destination.x}px,${destination.y}px) scale(1,1)`
+  }
+}
+function onScrubEnd() {
+  const wasScrubbing = scrubbing
+  const hovered = scrubState?.hovered ?? null
+  const origin = scrubState?.origin ?? null
+  stopScrub()
+  if (!wasScrubbing) return
+  const current = selectedElement()
+  if (hovered && hovered !== current) {
+    // Dispatch the target click BEFORE arming origin click suppression so we never
+    // swallow our own programmatic commit; only a stray trailing click on origin is blocked.
+    hovered.focus({ preventScroll: true })
+    hovered.click()
+    if (origin && origin !== hovered) {
+      suppressOrigin = origin
+      clearTimeout(suppressTimer)
+      suppressTimer = setTimeout(() => { suppressOrigin = null }, 60)
+    }
+    settleGuardTimer = setTimeout(() => {
+      if (!scrubbing) {
+        setLiquidMoving(false)
+        refreshLayout()
+      }
+    }, 450)
+  } else {
+    if (origin) {
+      suppressOrigin = origin
+      clearTimeout(suppressTimer)
+      suppressTimer = setTimeout(() => { suppressOrigin = null }, 60)
+    }
+    snapIndicatorToDestination()
+    refreshLayout()
+  }
+}
+function onScrubCancel() {
+  const wasScrubbing = scrubbing
+  stopScrub()
+  if (!wasScrubbing) return
+  snapIndicatorToDestination()
+}
+function onParentClickCapture(event: MouseEvent) {
+  if (!suppressOrigin) return
+  if (event.target instanceof Node && suppressOrigin.contains(event.target)) {
+    suppressOrigin = null
+    clearTimeout(suppressTimer)
+    event.preventDefault()
+    event.stopPropagation()
+  }
+}
+function pointer(event: PointerEvent) {
+  keyboardInput = false
+  if (event.button !== 0 || !parent || !supportsDropletVariant()) return
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const isSegments = parent.classList.contains('studio-segments')
+  const isNavLinks = parent.classList.contains('nav-links') && props.variant === 'pill'
+  if (!isSegments && !isNavLinks) return
+  if (document.documentElement.dataset.glassMaterial !== 'liquid') return
+  const controlSelector = isNavLinks ? ':scope > a' : 'button, [role="tab"], [role="radio"]'
+  const controls = Array.from(parent.querySelectorAll<HTMLElement>(controlSelector)).filter(control =>
+    !control.matches(':disabled') && control.getAttribute('aria-disabled') !== 'true' && control.offsetWidth > 0)
+  if (controls.length < 2) return
+  const current = selectedElement() ?? controls[0]
+  const origin = event.target instanceof Element
+    ? event.target.closest<HTMLElement>(isNavLinks ? 'a' : 'button, [role="tab"], [role="radio"]')
+    : null
+  const boxes: ScrubBox[] = controls.map(el => ({ el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }))
+  const minX = Math.min(...boxes.map(b => b.x))
+  const rightEdge = Math.max(...boxes.map(b => b.x + b.w))
+  const rect = parent.getBoundingClientRect()
+  const activeBox = boxes.find(b => b.el === current) ?? boxes[0]
+  scrubState = {
+    startX: event.clientX,
+    offset: Math.max(0, Math.min(activeBox.w, event.clientX - (rect.left + activeBox.x))),
+    parentLeft: rect.left,
+    minX,
+    rightEdge,
+    baseW: destination?.width || activeBox.w,
+    baseY: activeBox.y,
+    origin,
+    controls: boxes,
+    hovered: current,
+  }
+  window.addEventListener('pointermove', onScrubMove, { passive: true })
+  window.addEventListener('pointerup', onScrubEnd, { once: true })
+  window.addEventListener('pointercancel', onScrubCancel, { once: true })
+}
 function cancelScheduled() {
   cancelFrame(render)
   measurement = destination = null
 }
 function onVisibilityChange() {
   if (typeof document !== 'undefined' && document.hidden) {
+    stopScrub()
     stopObserving()
     cancelScheduled()
+    setLiquidMoving(false)
     fluid?.dispose()
     fluid = undefined
   } else {
@@ -157,8 +333,10 @@ function resized(entries: ResizeObserverEntry[]) {
     parentBox = box
     if (reflowed) {
       // A row/size change belongs to layout, not selection travel. Snap before
-      // the next indicator paint. Keep every observer's reads ahead of writes.
+      // the next indicator paint and discard stale spring width/scale.
       cancelScheduled()
+      fluid?.dispose()
+      fluid = undefined
     }
   }
   // Sibling resizes can move the selection. Read only the active control after
@@ -201,6 +379,7 @@ function render() {
   const el = indicator.value
   if (!el || suspended || document.hidden) return
   if (!measurement) {
+    setLiquidMoving(false)
     fluid?.dispose()
     fluid = undefined
     destination = null
@@ -235,16 +414,17 @@ function render() {
     el.style.transform = `translate(${leadingLeft}px,${top}px) scale(${(width + extension) / baseWidth},${(height / baseHeight) * squishY})`
     // Light travels with the existing geometry spring and disappears when settled.
     // No timer, layout read, restarting keyframe or extra animation loop on rapid input.
+    const energy = Math.min(1, Math.hypot(dx, targetY - top, (baseWidth - width) * 0.5, (baseHeight - height) * 0.5) / Math.max(40, baseWidth))
+    setLiquidMoving(liquid && !keyboardInput && energy > 0.14)
     const light = highlight.value
     if (light) {
-      const energy = Math.min(1, Math.hypot(dx, targetY - top, (baseWidth - width) * 0.5, (baseHeight - height) * 0.5) / Math.max(40, baseWidth))
       light.style.opacity = String(energy * (liquid ? 0.85 : 0.42))
       light.style.transform = `translateX(${Math.sign(dx) * energy * (liquid ? 22 : 14)}%)`
     }
   }, SELECTION_SPRING.frequency, SELECTION_SPRING.damping)
   // Layout changes under the same selection snap. Selecting another control
   // retargets the current spring and preserves its velocity.
-  fluid.to([x, y, width, height], !previous || previous.control === control)
+  fluid.to([x, y, width, height], !previous || previous.control === control, () => setLiquidMoving(false))
 }
 
 onMounted(() => {
@@ -256,6 +436,8 @@ onMounted(() => {
   startObserving()
   parent.addEventListener('keydown', keyboard, true)
   parent.addEventListener('pointerdown', pointer, true)
+  parent.addEventListener('click', onParentClickCapture, true)
+  parent.addEventListener('dragstart', preventSegmentDrag)
 })
 onActivated(() => {
   suspended = false
@@ -264,22 +446,30 @@ onActivated(() => {
 })
 onDeactivated(() => {
   suspended = true
+  stopScrub()
+  clearTimeout(suppressTimer); suppressOrigin = null
   unbindGlobalListeners()
   stopObserving()
   cancelScheduled()
+  setLiquidMoving(false)
   fluid?.dispose()
   fluid = undefined
 })
 watch(() => props.target, refreshLayout, { flush: 'post' })
 onUnmounted(() => {
   suspended = true
+  stopScrub()
+  clearTimeout(suppressTimer); suppressOrigin = null
   unbindGlobalListeners()
   stopObserving()
+  setLiquidMoving(false)
   fluid?.dispose()
   fluid = undefined
   cancelScheduled()
   parent?.removeEventListener('keydown', keyboard, true)
   parent?.removeEventListener('pointerdown', pointer, true)
+  parent?.removeEventListener('click', onParentClickCapture, true)
+  parent?.removeEventListener('dragstart', preventSegmentDrag)
 })
 </script>
 <style>
@@ -324,6 +514,8 @@ html body .studio-segments[role] :is(button, a) {
   font: 500 var(--fs-label)/var(--lh-label) var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
   transition:none;
 }
 html body .studio-segments--compact[role] :is(button, a) { min-height: var(--control-height-sm); padding: var(--s-1) var(--s-2); }

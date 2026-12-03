@@ -1,6 +1,6 @@
 <template>
   <div class="conversation-compose" :data-density="density">
-    <div class="conversation-compose-dock" :data-tools="hasTools || undefined">
+    <div class="conversation-compose-dock" data-fluid-glass="regular" data-liquid-only v-glass-optics :data-tools="hasTools || undefined">
       <div class="conversation-compose-editor"><slot /></div>
       <div v-if="hasTools" class="conversation-compose-tools">
         <slot name="tools" />
@@ -11,6 +11,7 @@
 </template>
 
 <script setup lang="ts">
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 defineProps<{ density: 'compact' | 'room'; hasTools: boolean }>()
 </script>
 

@@ -402,8 +402,8 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
   onDeactivated(() => { moreObserver?.disconnect(); });
   onScopeDispose(() => { moreObserver?.disconnect(); moreObserver = null; });
 
-  watch(() => JSON.stringify([route.path, route.query.fav, route.query.project, route.query.character, route.query.q, route.query.tag,
-    ...GENERATION_FILTER_FIELDS.map(field => route.query[generationQueryKeys[field]])]), restoreFiltersFromQuery);
+  watch(() => [route.path, route.query.fav, route.query.project, route.query.character, route.query.q, route.query.tag,
+    ...GENERATION_FILTER_FIELDS.map(field => route.query[generationQueryKeys[field]])], restoreFiltersFromQuery);
 
   return {
     tagFilter, tagOptions, characterFilter, query, visibleTotal,

@@ -5,14 +5,17 @@ fn node(class: &str, inputs: Value) -> Value {
     node
 }
 pub fn build(input: &Value, t8: bool) -> Value {
-    if input["modelId"] == "minimax-h3" {
+    if matches!(input["modelId"].as_str(), Some("minimax-h3" | catalog::REF2VA)) {
         h3(input, t8)
     } else {
         wan(input)
     }
 }
 fn h3(input: &Value, t8: bool) -> Value {
-    let mut graph = json!({"1":node("UNETLoader",json!({"unet_name":"minimax_h3_fl2va_pruned_int8_convrot.safetensors","weight_dtype":"default"})),"2":node("CLIPLoader",json!({"clip_name":"qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors","type":"minimax","device":"default"})),"3":node("VAELoader",json!({"vae_name":"minimax_h3_video_vae_int8_convrot.safetensors"})),"4":node("VAELoader",json!({"vae_name":"minimax_h3_audio_vae_fp32.safetensors"}))});
+    let reference_only = input["modelId"] == catalog::REF2VA;
+    let unet = if reference_only { "minimax_h3_ref2va_pruned_int8_convrot.safetensors" }
+        else { "minimax_h3_fl2va_pruned_int8_convrot.safetensors" };
+    let mut graph = json!({"1":node("UNETLoader",json!({"unet_name":unet,"weight_dtype":"default"})),"2":node("CLIPLoader",json!({"clip_name":"qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors","type":"minimax","device":"default"})),"3":node("VAELoader",json!({"vae_name":"minimax_h3_video_vae_int8_convrot.safetensors"})),"4":node("VAELoader",json!({"vae_name":"minimax_h3_audio_vae_fp32.safetensors"}))});
     let image = generation::truthy(&input["image"]);
     let last = generation::truthy(&input["lastFrame"]);
     let references = input["references"].as_array().filter(|a| !a.is_empty());
@@ -37,13 +40,15 @@ fn h3(input: &Value, t8: bool) -> Value {
             "MiniMaxH3AudioConditioningT8",
             json!({"clip":["2",0],"video_vae":["3",0],"audio_vae":["4",0],"prompt":input["prompt"],"width":input["width"],"height":input["height"],"length":input["frames"],"task_type":task,"audio_mode":"native","audio_denoise_strength":1,"add_source_as_reference":false,"prompt_primary_audio_ordinal":0,"strict_prompt_tags":true,"ref_image_size":"match","reference_video_policy":"official_2_to_15s"}),
         );
-        graph["15"] = node(
-            "LoraLoaderBypassModelOnly",
-            json!({"model":["1",0],"lora_name":turbo_lora,"strength_model":1}),
-        );
+        if !reference_only {
+            graph["15"] = node(
+                "LoraLoaderBypassModelOnly",
+                json!({"model":["1",0],"lora_name":turbo_lora,"strength_model":1}),
+            );
+        }
         graph["16"] = node(
             "MiniMaxH3DualClockSamplerT8",
-            json!({"model":["15",0],"av_latent":["5",1],"steps":input["steps"],"shift_video":12,"shift_audio":3}),
+            json!({"model":[if reference_only { "1" } else { "15" },0],"av_latent":["5",1],"steps":input["steps"],"shift_video":12,"shift_audio":3}),
         );
     } else {
         graph["5"] = node(

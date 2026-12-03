@@ -1,4 +1,4 @@
-import { computed, onActivated, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue'
+import { computed, markRaw, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { readResponse } from '@/api/client'
 import { canonicalShowcaseId, parseShowcaseManifest, type ShowcaseEntry } from '@/utils/showcaseManifest'
@@ -43,6 +43,18 @@ function syncIdentity() {
   sessionVersion.value = Date.now()
 }
 
+function freezeRaw<T>(value: T): T {
+  if (value && typeof value === 'object') {
+    if (Array.isArray(value)) {
+      for (const item of value) freezeRaw(item)
+    } else {
+      for (const item of Object.values(value as Record<string, unknown>)) freezeRaw(item)
+    }
+    return markRaw(Object.freeze(value))
+  }
+  return value
+}
+
 function updateCatalogue(entries: readonly ShowcaseEntry[], counts: Map<unknown, number>, refreshImages: boolean) {
   const nextVersions = new Map(versions.value)
   const nextEntries = new Map<string, ShowcaseEntry>()
@@ -55,7 +67,7 @@ function updateCatalogue(entries: readonly ShowcaseEntry[], counts: Map<unknown,
       const value = entry[key], before = previous[key]
       return before === value || typeof value === 'object' && JSON.stringify(before) === JSON.stringify(value)
     })
-    nextEntries.set(entry.id, unchanged ? previous : entry)
+    nextEntries.set(entry.id, unchanged ? previous : freezeRaw(entry))
     if (refreshImages || (previous && !unchanged)) {
       nextVersions.set(entry.id, Math.max(Date.now(), (nextVersions.get(entry.id) ?? sessionVersion.value) + 1))
       versionChanged = true
@@ -201,8 +213,8 @@ export function useShowcaseAssets(
   return {
     loading, error, reload,
     refresh: () => reload(true, true),
-    entries: computed(() => readonly([...catalogue.value.values()])),
-    entryFor: (id: string) => { const entry = catalogueEntry(id); return entry ? readonly(entry) : undefined },
+    entries: computed(() => Object.freeze([...catalogue.value.values()])),
+    entryFor: (id: string): Readonly<ShowcaseEntry> | undefined => catalogueEntry(id),
     initialLoading: computed(() => loading.value && !catalogue.value.size),
     thumbUrl: (id: string) => assetUrl(id, 'thumb'),
     imageUrl: (id: string) => assetUrl(id, 'image'),

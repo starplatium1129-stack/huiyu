@@ -1,7 +1,7 @@
 <template>
   <section class="viewer-stage" @click.self="emit('dismiss-info')">
-    <button :ref="element => emit('close-button', element as HTMLButtonElement | null)" class="viewer-close" data-fluid-glass v-glass-optics type="button" aria-label="关闭" @click="emit('close')"><ArchiveIcon name="close" /></button>
-    <button class="viewer-nav viewer-prev" data-fluid-glass v-glass-optics type="button" aria-label="上一幅" :disabled="index <= 0" @click="emit('select', index - 1)"><ArchiveIcon name="chevron-down" /></button>
+    <button :ref="element => emit('close-button', element as HTMLButtonElement | null)" class="viewer-close" data-fluid-glass="clear" v-glass-optics type="button" aria-label="关闭" @click="emit('close')"><ArchiveIcon name="close" /></button>
+    <button class="viewer-nav viewer-prev" data-fluid-glass="clear" v-glass-optics="hasPrevious" type="button" aria-label="上一幅" :disabled="!hasPrevious" @click="emit('select', index - 1)"><ArchiveIcon name="chevron-down" /></button>
     <slot name="image">
       <GalleryOrbitStage v-if="!original && items[index]" :total="total" :items="items" :index="index" :active="active"
         :current-src="src" :preview-src="currentPreview" :card-urls="cardUrls" :thumb-urls="thumbUrls" :neighbor-urls="neighborUrls" :thumbnail-for="thumbnailFor" :load-failed="loadFailed" :reload="reload"
@@ -12,8 +12,8 @@
       </ZoomableImageViewer>
       <div v-else class="viewer-fallback"><ArchiveIcon name="image" /></div>
     </slot>
-    <button class="viewer-nav viewer-next" data-fluid-glass v-glass-optics type="button" aria-label="下一幅" :disabled="index >= (total ?? items.length) - 1" @click="emit('select', index + 1)"><ArchiveIcon name="chevron-down" /></button>
-    <button class="viewer-mode-switch" data-fluid-glass v-glass-optics type="button" :aria-pressed="original" @click="emit('toggle-original')"><ArchiveIcon name="image" />{{ original ? '立体观画' : '原图 / 缩放' }}</button>
+    <button class="viewer-nav viewer-next" data-fluid-glass="clear" v-glass-optics="hasNext" type="button" aria-label="下一幅" :disabled="!hasNext" @click="emit('select', index + 1)"><ArchiveIcon name="chevron-down" /></button>
+    <button class="viewer-mode-switch" data-fluid-glass="clear" v-glass-optics type="button" :aria-pressed="original" @click="emit('toggle-original')"><ArchiveIcon name="image" />{{ original ? '立体观画' : '原图 / 缩放' }}</button>
     <slot name="tools" />
     <div v-if="original || !items[index]" class="viewer-position">{{ index + 1 }} / {{ total ?? items.length }}</div>
   </section>
@@ -36,6 +36,8 @@ const props = withDefaults(defineProps<{
   title: (item: T) => string;
   loadFailed?: boolean; reload?: () => Promise<void>;
 }>(), { previewSrc: '', cardUrls: () => new Map(), thumbUrls: () => new Map(), neighborUrls: () => Object.create(null) })
+const hasPrevious = computed(() => props.index > 0)
+const hasNext = computed(() => props.index + 1 < (props.total ?? props.items.length))
 const currentPreview = computed(() => {
   const item = props.items[props.index]
   return props.previewSrc || (item ? props.cardUrls.get(String(item.id)) || props.neighborUrls[item.id] || props.thumbUrls.get(String(item.id)) || props.thumbnailFor?.(item) || '' : '')

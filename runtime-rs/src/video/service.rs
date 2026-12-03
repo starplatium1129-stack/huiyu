@@ -61,7 +61,7 @@ impl Service {
         self.backend.bind_control(control);
     }
     pub(super) fn uses_native_model(&self, id: &Value) -> bool {
-        self.backend.native_enabled() || id == crate::studio_workflows::MODEL || id == crate::studio_workflows::DIALOGUE
+        id != catalog::REF2VA && (self.backend.native_enabled() || id == crate::studio_workflows::MODEL || id == crate::studio_workflows::DIALOGUE)
     }
     fn upload_destination(&self, kind: crate::images::ImageKind) -> (PathBuf, crate::images::ImageKind) {
         use crate::images::ImageKind;
@@ -131,7 +131,7 @@ impl Service {
         let mut cache = self.t8.lock().await;
         if cache
             .1
-            .is_some_and(|t| t.elapsed() < Duration::from_secs(60))
+            .is_some_and(|t| t.elapsed() < Duration::from_secs(if cache.0 { 60 } else { 3 }))
         {
             return cache.0;
         }
@@ -382,19 +382,32 @@ impl Service {
             .map_err(|_| error(503, "IMAGE_WRITE_FAILED", "图片导入结果未知"))?
     }
     pub async fn get_status(&self) -> Result<Value> {
+        let root = self.config.ai_workspace_root.join("ComfyUI/models");
         if self.backend.native_enabled() {
-            return native::status(&self.backend).await;
+            let (native, reference) = tokio::join!(native::status(&self.backend), async {
+                let model = tokio::task::spawn_blocking(move || resources::reference_model(&root)).await
+                    .map_err(|_| error(503, "VIDEO_STATUS_UNAVAILABLE", "参考图模型检查未完成"))?;
+                let t8 = model["available"] == true && self.t8(&self.shutdown).await;
+                Ok::<_, ApiError>(resources::reference_readiness(model, t8))
+            });
+            let mut status = native?;
+            let reference = reference?;
+            if reference["available"] == true { status["online"] = json!(true); }
+            status["models"].as_array_mut().unwrap().push(reference);
+            return Ok(status);
         }
         // One filesystem job per poll, alongside the existing network probes.
         // Every request still inspects the current model files.
-        let root = self.config.ai_workspace_root.join("ComfyUI/models");
         let (models, t8, online) = tokio::join!(
             tokio::task::spawn_blocking(move || resources::local_models(root)),
             self.t8(&self.shutdown),
             self.backend.comfy_online(),
         );
-        let models =
+        let mut models =
             models.map_err(|_| error(503, "VIDEO_STATUS_UNAVAILABLE", "视频资源状态暂不可用"))?;
+        if let Some(model) = models.iter_mut().find(|m| m["id"] == catalog::REF2VA) {
+            *model = resources::reference_readiness(model.take(), online && t8);
+        }
         let qualities = catalog::constants()["QUALITIES"]
             .as_object()
             .unwrap()

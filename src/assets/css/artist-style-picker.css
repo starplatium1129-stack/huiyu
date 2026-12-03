@@ -61,6 +61,9 @@
 .artist-style-grid--gallery .artist-card--deferred { content-visibility: auto; contain-intrinsic-size: auto none auto 17rem; }
 .artist-style-grid--compact .artist-card { flex-direction: row; align-items: stretch; }
 .artist-style-grid--compact .artist-card--deferred { content-visibility: auto; contain-intrinsic-size: auto none auto 5.2rem; }
+@supports not (content-visibility: auto) {
+  .artist-card--deferred { contain: layout style paint; }
+}
 
 .artist-card--focused { border-color: var(--border-strong); }
 :is(.artist-combo-btn, .artist-card)[aria-pressed='true'] { border-color: var(--accent); background: var(--bg-elevated); box-shadow: var(--shadow-sm); }

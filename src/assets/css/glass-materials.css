@@ -1,147 +1,361 @@
 @reference "./tailwind.css";
-/* Atelier Liquid Glass: clean Apple-style luminous crystal chrome, razor-sharp
-   Fresnel specular rims, subtle convex edge refraction, and tactile droplet pills. */
+/* Atelier Liquid Glass: luminous crystal chrome, 0ms vector Fresnel rims,
+   single-pass BMP displacement refraction, and tactile droplet pills. */
 :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] {
-  --material-fill:color-mix(in oklab,var(--bg-surface) calc(44% + var(--glass-tint,.35) * 34%),transparent);
-  --material-menu-fill:color-mix(in oklab,var(--bg-surface) calc(62% + var(--glass-tint,.35) * 24%),transparent);
-  --material-nav-fill:color-mix(in oklab,var(--bg-surface) calc(58% + var(--glass-tint,.35) * 26%),transparent);
-  --material-blur:22px;
-  --liquid-brightness:1.06;
-  --liquid-edge:color-mix(in oklab,var(--on-art-primary) 16%,var(--border-soft));
-  --liquid-rim-top:color-mix(in oklab,var(--on-art-primary) 26%,transparent);
-  --liquid-rim-ring:color-mix(in oklab,var(--on-art-primary) 10%,transparent);
-  --liquid-rim-bottom:color-mix(in oklab,var(--on-art-primary) 8%,transparent);
+  --material-fill:color-mix(in oklab,var(--bg-surface) calc(56% + var(--glass-tint,.35) * 26%),transparent);
+  --material-menu-fill:color-mix(in oklab,var(--bg-surface) calc(68% + var(--glass-tint,.35) * 20%),transparent);
+  --material-nav-fill:color-mix(in oklab,var(--bg-surface) calc(52% + var(--glass-tint,.35) * 28%),transparent);
+  --material-dialog-fill:color-mix(in oklab,var(--bg-surface) calc(74% + var(--glass-tint,.35) * 18%),transparent);
+  --material-heavy-dialog-fill:color-mix(in oklab,var(--bg-surface) calc(90% + var(--glass-tint,.35) * 6%),transparent);
+  --material-blur:20px;
+  --liquid-regular-blur:14px;
+  --liquid-menu-blur:16px;
+  --liquid-brightness:1.05;
+  --liquid-clear-fill:color-mix(in oklab,var(--bg-deep) calc(22% + var(--glass-tint,.35) * 28%),transparent);
+  --liquid-clear-fill-hover:color-mix(in oklab,var(--bg-surface) calc(32% + var(--glass-tint,.35) * 28%),transparent);
+  --liquid-clear-edge:color-mix(in oklab,var(--on-art-primary) 28%,var(--border-soft));
+  --liquid-clear-sheen-a:color-mix(in oklab,var(--on-art-primary) 16%,transparent);
+  --liquid-clear-sheen-b:color-mix(in oklab,var(--on-art-primary) 5%,transparent);
+  --liquid-clear-brightness:1.04;
+  --liquid-clear-ink-shadow:0 1px 2px color-mix(in oklab,var(--ink-base) 72%,transparent);
+  --liquid-clear-icon-shadow:drop-shadow(0 1px 1.5px color-mix(in oklab,var(--ink-base) 68%,transparent));
+  --liquid-rim-opacity:calc(0.96 - var(--glass-tint,.35) * 0.22);
+  --liquid-edge:color-mix(in oklab,var(--on-art-primary) 20%,var(--border-soft));
+  --liquid-rim-top:color-mix(in oklab,var(--on-art-primary) 30%,transparent);
+  --liquid-rim-ring:color-mix(in oklab,var(--on-art-primary) 12%,transparent);
+  --liquid-rim-bottom:color-mix(in oklab,var(--on-art-primary) 9%,transparent);
   --liquid-sheen-a:color-mix(in oklab,var(--on-art-primary) 10%,transparent);
   --liquid-sheen-b:color-mix(in oklab,var(--on-art-primary) 4%,transparent);
-  --liquid-track-fill:color-mix(in oklab,var(--ink-base) 34%,color-mix(in oklab,var(--bg-surface) 76%,transparent));
+  --liquid-track-fill:color-mix(in oklab,var(--ink-base) 34%,color-mix(in oklab,var(--bg-surface) 74%,transparent));
   --liquid-track-inset:color-mix(in oklab,var(--ink-base) 36%,transparent);
-  --liquid-pill-fill:color-mix(in oklab,var(--on-art-primary) 12%,var(--bg-elevated));
-  --liquid-pill-edge:color-mix(in oklab,var(--on-art-primary) 22%,transparent);
+  --liquid-pill-fill:color-mix(in oklab,var(--on-art-primary) 13%,color-mix(in oklab,var(--bg-elevated) 84%,transparent));
+  --liquid-pill-edge:color-mix(in oklab,var(--on-art-primary) 24%,transparent);
   --liquid-pill-shadow:0 1px 3px color-mix(in oklab,var(--ink-base) 34%,transparent),0 6px 14px -4px color-mix(in oklab,var(--ink-base) 42%,transparent);
   --liquid-shadow:0 1px 2px color-mix(in oklab,var(--ink-base) 22%,transparent),0 10px 28px -8px color-mix(in oklab,var(--ink-base) 38%,transparent),0 22px 46px -18px color-mix(in oklab,var(--ink-base) 28%,transparent);
-  --liquid-nav-shadow:0 6px 24px -12px color-mix(in oklab,var(--ink-base) 44%,transparent);
-}
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'][data-theme='light'] {
-  --material-fill:color-mix(in oklab,var(--on-art-primary) calc(56% + var(--glass-tint,.35) * 28%),transparent);
-  --material-menu-fill:color-mix(in oklab,var(--on-art-primary) calc(72% + var(--glass-tint,.35) * 20%),transparent);
-  --material-nav-fill:color-mix(in oklab,var(--on-art-primary) calc(68% + var(--glass-tint,.35) * 22%),transparent);
-  --liquid-brightness:1.02;
-  --liquid-edge:color-mix(in oklab,var(--on-art-primary) 72%,var(--border-strong));
-  --liquid-rim-top:color-mix(in oklab,var(--on-art-primary) 98%,transparent);
-  --liquid-rim-ring:color-mix(in oklab,var(--on-art-primary) 68%,transparent);
-  --liquid-rim-bottom:color-mix(in oklab,var(--on-art-primary) 46%,transparent);
-  --liquid-sheen-a:color-mix(in oklab,var(--on-art-primary) 42%,transparent);
-  --liquid-sheen-b:color-mix(in oklab,var(--on-art-primary) 18%,transparent);
-  --liquid-track-fill:color-mix(in oklab,var(--ink-base) 4.5%,color-mix(in oklab,var(--bg-surface) 88%,transparent));
-  --liquid-track-inset:color-mix(in oklab,var(--ink-base) 6%,transparent);
-  --liquid-pill-fill:color-mix(in oklab,var(--on-art-primary) 94%,var(--bg-surface));
-  --liquid-pill-edge:color-mix(in oklab,var(--on-art-primary) 92%,var(--border-soft));
-  --liquid-pill-shadow:0 1px 2px color-mix(in oklab,var(--ink-base) 7%,transparent),0 4px 10px -2px color-mix(in oklab,var(--ink-base) 9%,transparent);
-  --liquid-shadow:0 1px 2px color-mix(in oklab,var(--ink-base) 5%,transparent),0 10px 26px -8px color-mix(in oklab,var(--ink-base) 11%,transparent),0 20px 42px -18px color-mix(in oklab,var(--ink-base) 8%,transparent);
-  --liquid-nav-shadow:0 4px 18px -10px color-mix(in oklab,var(--ink-base) 10%,transparent);
+  --liquid-nav-shadow:0 8px 28px -12px color-mix(in oklab,var(--ink-base) 46%,transparent);
+
+  &[data-theme='light'] {
+    --material-fill:color-mix(in oklab,var(--on-art-primary) calc(58% + var(--glass-tint,.35) * 26%),transparent);
+    --material-menu-fill:color-mix(in oklab,var(--on-art-primary) calc(72% + var(--glass-tint,.35) * 20%),transparent);
+    --material-nav-fill:color-mix(in oklab,var(--on-art-primary) calc(56% + var(--glass-tint,.35) * 26%),transparent);
+    --material-dialog-fill:color-mix(in oklab,var(--on-art-primary) calc(78% + var(--glass-tint,.35) * 16%),transparent);
+    --material-heavy-dialog-fill:color-mix(in oklab,var(--on-art-primary) calc(92% + var(--glass-tint,.35) * 5%),transparent);
+    --liquid-brightness:1.02;
+    --liquid-clear-fill:color-mix(in oklab,var(--on-art-primary) calc(28% + var(--glass-tint,.35) * 28%),transparent);
+    --liquid-clear-fill-hover:color-mix(in oklab,var(--on-art-primary) calc(42% + var(--glass-tint,.35) * 26%),transparent);
+    --liquid-clear-edge:color-mix(in oklab,var(--ink-base) 16%,color-mix(in oklab,var(--on-art-primary) 74%,transparent));
+    --liquid-clear-sheen-a:color-mix(in oklab,var(--on-art-primary) 34%,transparent);
+    --liquid-clear-sheen-b:color-mix(in oklab,var(--on-art-primary) 12%,transparent);
+    --liquid-clear-brightness:1.03;
+    --liquid-clear-ink-shadow:0 1px 2px color-mix(in oklab,var(--on-art-primary) 82%,transparent);
+    --liquid-clear-icon-shadow:drop-shadow(0 1px 1.5px color-mix(in oklab,var(--on-art-primary) 78%,transparent));
+    --liquid-rim-opacity:calc(0.98 - var(--glass-tint,.35) * 0.18);
+    --liquid-edge:color-mix(in oklab,var(--on-art-primary) 74%,var(--border-strong));
+    --liquid-rim-top:color-mix(in oklab,var(--on-art-primary) 98%,transparent);
+    --liquid-rim-ring:color-mix(in oklab,var(--on-art-primary) 70%,transparent);
+    --liquid-rim-bottom:color-mix(in oklab,var(--on-art-primary) 48%,transparent);
+    --liquid-sheen-a:color-mix(in oklab,var(--on-art-primary) 42%,transparent);
+    --liquid-sheen-b:color-mix(in oklab,var(--on-art-primary) 18%,transparent);
+    --liquid-track-fill:color-mix(in oklab,var(--ink-base) 4.5%,color-mix(in oklab,var(--bg-surface) 84%,transparent));
+    --liquid-track-inset:color-mix(in oklab,var(--ink-base) 6%,transparent);
+    --liquid-pill-fill:color-mix(in oklab,var(--on-art-primary) 88%,var(--bg-surface));
+    --liquid-pill-edge:color-mix(in oklab,var(--on-art-primary) 92%,var(--border-soft));
+    --liquid-pill-shadow:0 1px 2px color-mix(in oklab,var(--ink-base) 7%,transparent),0 4px 10px -2px color-mix(in oklab,var(--ink-base) 9%,transparent);
+    --liquid-shadow:0 1px 2px color-mix(in oklab,var(--ink-base) 5%,transparent),0 10px 26px -8px color-mix(in oklab,var(--ink-base) 11%,transparent),0 20px 42px -18px color-mix(in oklab,var(--ink-base) 8%,transparent);
+    --liquid-nav-shadow:0 6px 22px -10px color-mix(in oklab,var(--ink-base) 12%,transparent);
+  }
+
+  [data-fluid-glass='sidebar'] { --material-fill:var(--material-menu-fill); }
+
+  /* Floating regular glass surfaces, docks, menus, and toolbars. */
+  body :is(.nav,.nav-more-menu,[data-fluid-glass]:where(:not([data-fluid-glass="clear"], .gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
+    border-color:var(--liquid-edge);
+    background:linear-gradient(148deg,var(--liquid-sheen-a) 0%,transparent 44%,var(--liquid-sheen-b) 100%),var(--material-fill);
+    box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
+    --accent-soft:color-mix(in oklab,var(--accent) 14%,var(--bg-surface));
+    -webkit-backdrop-filter:blur(var(--liquid-regular-blur)) saturate(125%) brightness(var(--liquid-brightness));
+    backdrop-filter:blur(var(--liquid-regular-blur)) saturate(125%) brightness(var(--liquid-brightness));
+  }
+  body .nav {
+    background:linear-gradient(180deg,var(--liquid-sheen-a) 0%,transparent 55%),var(--material-nav-fill);
+    border-bottom-color:var(--liquid-edge);
+    box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-nav-shadow);
+    -webkit-backdrop-filter:blur(16px) saturate(185%) brightness(var(--liquid-brightness));
+    backdrop-filter:blur(16px) saturate(185%) brightness(var(--liquid-brightness));
+  }
+  body :is(.nav-more-menu,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)):is(.studio-select-content,.studio-dropdown-menu,.studio-popover,.chat-more-menu,.wardrobe-menu)) {
+    --material-fill:var(--material-menu-fill);
+    isolation:isolate;
+    box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
+    -webkit-backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+    backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+  }
+
+  /* Clear optical chrome over artwork/canvas. */
+  body [data-fluid-glass='clear'] {
+    isolation:isolate;
+    border-color:var(--liquid-clear-edge);
+    background:linear-gradient(148deg,var(--liquid-clear-sheen-a) 0%,transparent 48%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill);
+    box-shadow:inset 0 1px 0 var(--liquid-rim-ring),var(--liquid-shadow);
+    text-shadow:var(--liquid-clear-ink-shadow);
+    -webkit-backdrop-filter:blur(6px) saturate(155%) brightness(var(--liquid-clear-brightness));
+    backdrop-filter:blur(6px) saturate(155%) brightness(var(--liquid-clear-brightness));
+    .archive-icon { filter:var(--liquid-clear-icon-shadow); }
+    :is(.zoom-control,.artwork-tool):not(:disabled) { color:var(--text-primary); background:transparent; }
+    &:focus-visible { outline:2px solid var(--focus-color); outline-offset:2px; }
+  }
+  body button[data-fluid-glass='clear']:where(:not(.directory-pocket)) { color:var(--text-primary); }
+  body button[data-fluid-glass='clear']:disabled { color:var(--text-disabled); background:var(--bg-surface); text-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  body button[data-fluid-glass='clear'][aria-pressed='true'] { border-color:var(--focus-color); box-shadow:inset 0 0 0 1px var(--focus-color),var(--liquid-shadow); }
+
+  /* Lightweight inset specular rim (zero mask/blend offscreen pass). */
+  body .fluid-glass-chrome::after {
+    content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(135deg,color-mix(in oklab,var(--on-art-primary) 26%,transparent) 0%,transparent 44%,color-mix(in oklab,var(--on-art-primary) 12%,transparent) 100%);
+    box-shadow:inset 1px 1px 0 color-mix(in oklab,var(--on-art-primary) 72%,transparent),inset -0.75px -0.75px 0 color-mix(in oklab,var(--on-art-primary) 34%,transparent),inset 0 0 0 1px color-mix(in oklab,var(--on-art-primary) 16%,transparent);
+    opacity:var(--liquid-rim-opacity);
+  }
+
+  /* Optical refraction filters (small optical widgets only; paused on window blur/hidden). */
+  &:not([data-glass-paused]) body .fluid-glass-chrome.fluid-glass-refractive {
+    -webkit-backdrop-filter:var(--fluid-glass-filter) saturate(140%) brightness(var(--liquid-clear-brightness));
+    backdrop-filter:var(--fluid-glass-filter) saturate(140%) brightness(var(--liquid-clear-brightness));
+  }
+  &[data-glass-paused] body .fluid-glass-chrome {
+    -webkit-backdrop-filter:blur(6px) saturate(135%); backdrop-filter:blur(6px) saturate(135%);
+  }
+
+  /* Segmented controls & AppNav sliding liquid capsule. */
+  body .studio-segments[role] { border-color:var(--border-soft); background:var(--liquid-track-fill); box-shadow:inset 0 1px 2px var(--liquid-track-inset),inset 0 -1px 0 var(--liquid-rim-bottom); }
+  body :is(.nav-links,.studio-segments[role]) .animated-selection:not(.animated-selection--underline):not(.animated-selection--bookmark) {
+    border-color:var(--liquid-pill-edge);
+    background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 58%,var(--liquid-sheen-b) 100%),var(--liquid-pill-fill);
+    box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-pill-shadow);
+  }
+  body :is(.nav-links,.studio-segments[role]) .animated-selection-highlight {
+    background:linear-gradient(104deg,transparent 14%,var(--liquid-rim-ring) 40%,var(--liquid-rim-top) 52%,var(--liquid-rim-ring) 64%,transparent 86%);
+  }
+  body .nav .nav-links .animated-selection:not([data-liquid-moving]) { border-color:transparent; }
+
+  /* Tactile press physics & inner nested-glass suppression. */
+  body :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass] { transition:transform var(--spring-press-duration) var(--spring-press-ease); }
+  body :is(.viewer-close,.viewer-nav)[data-fluid-glass]:active:not(:disabled) { transform:scale(1.06); transition-duration:var(--motion-press); transition-timing-function:var(--ease-out); }
+  body :is(.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled) { transform:scale(1.04,0.96); transition-duration:var(--motion-press); transition-timing-function:var(--ease-out); }
+  body .studio-select-content[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)) .studio-select-item[data-state='checked']:not([data-disabled]) { color:var(--text-primary); }
+  body :is(.companion-toolbar,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) [data-fluid-glass]:where(:not([data-glass-droplet], [data-glass-lens], .gallery-toolbar *, .browse-toolbar *, .studio-segments)) {
+    background:color-mix(in oklab,var(--bg-surface) 22%,transparent); box-shadow:inset 0 1px 0 var(--liquid-rim-ring); -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  body :is(.nav,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) :is(.btn,.nav-links a,.nav-more-trigger) { border-color:transparent; }
+  body :is(.nav,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) :is(button:disabled,.badge) { background:var(--bg-surface); }
+
+  /* Full-effects controls (disabled automatically under reduced-glass or low-effects). */
+  &:not([data-reduced-glass='true']):not([data-fluid-effects='low']) {
+    body :is(.pb .gen-bar,.conversation-compose-dock,.gallery-toolbar,.browse-toolbar,.studio-media-bar) {
+      border-color:var(--liquid-edge);
+      background:linear-gradient(148deg,var(--liquid-sheen-a) 0%,transparent 48%,var(--liquid-sheen-b) 100%),var(--material-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
+      -webkit-backdrop-filter:blur(var(--liquid-regular-blur)) saturate(180%) brightness(var(--liquid-brightness));
+      backdrop-filter:blur(var(--liquid-regular-blur)) saturate(180%) brightness(var(--liquid-brightness));
+    }
+    body :is(.gallery-page .gallery-toolbar,.browse-toolbar) { border:1px solid var(--liquid-edge); border-radius:var(--r-xl); padding:var(--s-2) var(--s-3); margin-block-end:var(--s-3); }
+    body :is(.gs-panel,.confirm-panel,.appearance-dialog,.companion-settings-popover,.companion-workspace-settings,.studio-dialog[data-size='sm']) {
+      border-color:var(--liquid-edge);
+      background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 40%,var(--liquid-sheen-b) 100%),var(--material-dialog-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
+      -webkit-backdrop-filter:blur(12px) saturate(155%) brightness(var(--liquid-brightness));
+      backdrop-filter:blur(12px) saturate(155%) brightness(var(--liquid-brightness));
+    }
+    body :is(.batch-panel,.task-center,.modal-card,.studio-dialog:not([data-size='sm'])) {
+      border-color:var(--liquid-edge);
+      background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 32%),var(--material-heavy-dialog-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
+      -webkit-backdrop-filter:blur(12px) saturate(145%) brightness(var(--liquid-brightness));
+      backdrop-filter:blur(12px) saturate(145%) brightness(var(--liquid-brightness));
+    }
+    body :is(.studio-tooltip,.toast-item[data-fluid-glass]) {
+      border-color:var(--liquid-edge);
+      background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 60%),var(--material-menu-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
+      -webkit-backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+      backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+    }
+    body .studio-tooltip .studio-tooltip-arrow { fill:var(--material-menu-fill); }
+    body :is(.studio-select-trigger,.studio-search,.blueprint-cat-btn,.filter-pill,.gallery-filter) { border-color:var(--liquid-pill-edge); box-shadow:inset 0 1px 0 var(--liquid-rim-ring); }
+    body .companion-orbit .orbit-option {
+      border-color:var(--liquid-edge);
+      background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 52%,var(--liquid-sheen-b) 100%),var(--material-menu-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-pill-shadow);
+      -webkit-backdrop-filter:blur(10px) saturate(160%) brightness(var(--liquid-brightness));
+      backdrop-filter:blur(10px) saturate(160%) brightness(var(--liquid-brightness));
+    }
+    body .image-compare-slider .compare-badge[data-fluid-glass='clear'] { border-radius:var(--r-pill); color:var(--text-primary); }
+    body .image-compare-slider .compare-handle[data-fluid-glass='clear'] { width:34px; height:34px; border-color:var(--liquid-clear-edge); color:var(--text-primary); }
+    body .image-compare-slider .compare-surface.is-dragging .compare-handle[data-fluid-glass='clear'] {
+      transform:translate(-50%,-50%) scale(1.22); border-color:var(--liquid-rim-top);
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 52%,var(--liquid-clear-sheen-b) 100%),color-mix(in oklab,var(--liquid-clear-fill) 42%,transparent);
+      color:var(--text-primary);
+    }
+
+    /* Pointer-following specular sheen. */
+    body .fluid-glass-light-anchor { position:relative; isolation:isolate; }
+    body .fluid-glass-optics { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; z-index:0; }
+    body .fluid-glass-sheen {
+      position:absolute; left:50%; top:50%; width:112px; height:112px; border-radius:50%; opacity:0; pointer-events:none;
+      background:radial-gradient(circle,color-mix(in oklab,var(--on-art-primary) 42%,transparent) 0%,transparent 72%);
+      transition:opacity var(--motion-hover) var(--ease-out);
+    }
+    &[data-theme='light'] body .fluid-glass-sheen { background:radial-gradient(circle,color-mix(in oklab,var(--on-art-primary) 72%,transparent) 0%,transparent 72%); }
+
+    /* Active droplets: segmented indicator, slider thumb (Reka + WebKit + Firefox), and switch knob. */
+    body :is(.nav-links,.studio-segments[role]) .animated-selection[data-liquid-moving]:not(.animated-selection--underline):not(.animated-selection--bookmark),
+    body [data-glass-droplet] {
+      border-color:var(--liquid-rim-top);
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 52%,var(--liquid-clear-sheen-b) 100%),color-mix(in oklab,var(--liquid-clear-fill) 42%,transparent);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
+    }
+    body .studio-slider-root:not([data-disabled]) .studio-slider-thumb {
+      inline-size:26px; block-size:16px; border:1.5px solid var(--liquid-clear-edge); border-radius:var(--r-pill);
+      background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 56%),var(--liquid-pill-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),var(--liquid-pill-shadow);
+    }
+    body .studio-slider-root.studio-slider-compact:not([data-disabled]) .studio-slider-thumb { inline-size:22px; block-size:14px; }
+    body .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:scale(1.36,1.24); z-index:var(--z-raised); }
+
+    body .studio-slider-input:not(:disabled)::-webkit-slider-thumb {
+      inline-size:24px; block-size:16px; margin-block-start:calc((var(--slider-track-size) - 16px) / 2);
+      border:1.5px solid var(--liquid-clear-edge); border-radius:var(--r-pill);
+      background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 56%),var(--liquid-pill-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),var(--liquid-pill-shadow);
+    }
+    body .studio-slider-input.studio-slider-compact:not(:disabled)::-webkit-slider-thumb { inline-size:20px; block-size:14px; margin-block-start:calc((var(--slider-track-size) - 14px) / 2); }
+    body .studio-slider-input:not(:disabled):active::-webkit-slider-thumb {
+      border-color:var(--liquid-rim-top);
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 58%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
+      -webkit-backdrop-filter:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness)); backdrop-filter:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness));
+      transform:scale(1.26,1.18);
+    }
+    body .studio-slider-input:not(:disabled)::-moz-range-thumb {
+      inline-size:24px; block-size:16px; border:1.5px solid var(--liquid-clear-edge); border-radius:var(--r-pill);
+      background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 56%),var(--liquid-pill-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),var(--liquid-pill-shadow);
+    }
+    body .studio-slider-input.studio-slider-compact:not(:disabled)::-moz-range-thumb { inline-size:20px; block-size:14px; }
+    body .studio-slider-input:not(:disabled):active::-moz-range-thumb {
+      border-color:var(--liquid-rim-top);
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 58%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
+      backdrop-filter:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness));
+      transform:scale(1.26,1.18);
+    }
+    body .toggle-switch { --toggle-press-scale:1.32; }
+    body .toggle-switch:not([data-disabled]) .toggle-slider { box-shadow:inset 0 1px 2px var(--liquid-track-inset),inset 0 0 0 1px var(--border-strong); }
+    body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob-surface {
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 60%),var(--liquid-clear-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 1px var(--liquid-clear-edge),var(--liquid-pill-shadow);
+    }
+    body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob-surface:not(.fluid-glass-refractive) {
+      -webkit-backdrop-filter:blur(2px) saturate(170%) brightness(var(--liquid-clear-brightness));
+      backdrop-filter:blur(2px) saturate(170%) brightness(var(--liquid-clear-brightness));
+    }
+    body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob .archive-icon { color:var(--text-primary); }
+  }
 }
 
-/* Navigation sidebars sit behind dense labels, so keep a steady frosted body. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] [data-fluid-glass='sidebar'] {
-  --material-fill:color-mix(in oklab,var(--bg-surface) calc(68% + var(--glass-tint,.35) * 20%),transparent);
-  --material-blur:24px;
+/* Desktop floating AppNav islands & sticky browse toolbars. */
+@media (min-width:1001px) {
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:not([data-reduced-glass='true']):not([data-fluid-effects='low']) body .nav {
+    border-bottom-color:transparent; background:transparent; box-shadow:none; pointer-events:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+    .u212-progress { opacity:0; }
+    :is(.nav-brand,.nav-links,.nav-utilities,.nav-menu-toggle) { pointer-events:auto; }
+    :is(.nav-brand,.nav-links,.nav-utilities) {
+      position:relative; isolation:isolate; border:1px solid var(--liquid-edge); border-radius:var(--r-pill);
+      background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 52%,var(--liquid-sheen-b) 100%),var(--material-nav-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
+      -webkit-backdrop-filter:blur(var(--liquid-regular-blur)) saturate(185%) brightness(var(--liquid-brightness));
+      backdrop-filter:blur(var(--liquid-regular-blur)) saturate(185%) brightness(var(--liquid-brightness));
+    }
+    .nav-brand { padding:4px 14px; }
+    :is(.nav-links,.nav-utilities) { padding:3px 6px; }
+    .nav-links :is(> a,.nav-more-trigger) { border-radius:var(--r-pill); }
+    .nav-utilities :is(.nav-search,.task-center-button,.app-theme-toggle,.sound-toggle) { border-color:transparent; border-radius:var(--r-pill); background:transparent; box-shadow:none; }
+    .nav-utilities :is(.nav-search,.task-center-button,.sound-toggle):hover:not(:disabled) { background:color-mix(in oklab,var(--on-art-primary) 10%,transparent); }
+  }
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'][data-theme='light']:not([data-reduced-glass='true']):not([data-fluid-effects='low']) body .nav .nav-utilities :is(.nav-search,.task-center-button,.sound-toggle):hover:not(:disabled) {
+    background:color-mix(in oklab,var(--ink-base) 6%,transparent);
+  }
+}
+@media (min-width:1001px) and (min-height:38rem) {
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:not([data-reduced-glass='true']):not([data-fluid-effects='low']) body :is(.gallery-page .gallery-toolbar,.browse-toolbar) {
+    top:calc(var(--app-navigation-visible-height,0px) + var(--s-2));
+  }
 }
 
-/* Floating liquid-glass surfaces: nav, popovers, docks, and viewer pills (never inline segments). */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.nav-more-menu,.companion-toolbar,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
-  border-color:var(--liquid-edge);
-  background:linear-gradient(148deg,var(--liquid-sheen-a) 0%,transparent 44%,var(--liquid-sheen-b) 100%),var(--material-fill);
-  box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
-  --accent-soft:color-mix(in oklab,var(--accent) 14%,var(--bg-surface));
-  -webkit-backdrop-filter:blur(var(--material-blur)) saturate(180%) brightness(var(--liquid-brightness));
-  backdrop-filter:blur(var(--material-blur)) saturate(180%) brightness(var(--liquid-brightness));
+@media (hover:hover) and (pointer:fine) {
+  :root:where(:not([data-theme-style='terraria']))[data-glass-material='liquid'] body [data-fluid-glass='clear'] :is(.zoom-control,.artwork-tool):hover:not(:disabled) {
+    background:color-mix(in oklab,var(--text-primary) 12%,transparent); border-color:var(--liquid-clear-edge);
+  }
+  :root[data-glass-material='liquid'] body :is(button,.studio-glass--interactive)[data-fluid-glass='clear']:hover:not(:disabled) {
+    background:linear-gradient(148deg,var(--liquid-clear-sheen-a) 0%,transparent 48%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill-hover);
+  }
 }
 
-/* Top navigation bar: crisp luminous full-width crystal ribbon without edge warp. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body .nav {
-  background:linear-gradient(180deg,var(--liquid-sheen-a) 0%,transparent 55%),var(--material-nav-fill);
-  border-bottom-color:var(--liquid-edge);
-  box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-nav-shadow);
-  -webkit-backdrop-filter:blur(24px) saturate(185%) brightness(var(--liquid-brightness));
-  backdrop-filter:blur(24px) saturate(185%) brightness(var(--liquid-brightness));
+@supports (corner-shape:squircle) {
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav-more-menu,.studio-select-content,.studio-dropdown-menu,.studio-popover,.studio-tooltip,.chat-more-menu,.wardrobe-menu,.toast-item,.studio-segments[role],.animated-selection:not(.animated-selection--pill):not(.animated-selection--underline),.studio-glass--squircle,.pb .gen-bar,.video-generation-bar,.studio-media-bar,.conversation-compose-dock,.studio-dialog,.appearance-dialog,.modal-card,.confirm-panel,.task-center,.gs-panel,.gallery-toolbar,.browse-toolbar,.orbit-selection,.orbit-feedback) {
+    corner-shape:squircle;
+  }
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body .fluid-glass-chrome::after { corner-shape:inherit; }
 }
-
-/* Menus and popovers float above dense UI: instant GPU-native frosted crystal with zero decode flicker. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav-more-menu,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)):is(.studio-select-content,.studio-popover,.chat-more-menu,.wardrobe-menu)) {
-  --material-fill:var(--material-menu-fill);
-  isolation:isolate;
-  box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
-  -webkit-backdrop-filter:blur(28px) saturate(185%) brightness(var(--liquid-brightness));
-  backdrop-filter:blur(28px) saturate(185%) brightness(var(--liquid-brightness));
-}
-
-/* Rounded floating optical chrome over artwork/canvas: crisp Fresnel rim + pre-decoded convex edge lens. */
-:root:where(:not([data-theme-style='terraria']))[data-glass-material='liquid'] body .fluid-glass-chrome:is(.companion-toolbar,[data-fluid-glass]) {
-  isolation:isolate;
-  -webkit-backdrop-filter:blur(18px) saturate(185%) brightness(var(--liquid-brightness));
-  backdrop-filter:blur(18px) saturate(185%) brightness(var(--liquid-brightness));
-}
-:root:where(:not([data-theme-style='terraria']))[data-glass-material='liquid']:not([data-glass-scrolling]) body .fluid-glass-chrome.fluid-glass-refractive,
-:root:where(:not([data-theme-style='terraria']))[data-glass-material='liquid'] body .companion-toolbar.fluid-glass-refractive {
-  -webkit-backdrop-filter:var(--fluid-glass-filter) saturate(175%) brightness(var(--liquid-brightness));
-  backdrop-filter:var(--fluid-glass-filter) saturate(175%) brightness(var(--liquid-brightness));
-}
-:root[data-glass-material='liquid'][data-glass-scrolling] body .fluid-glass-chrome:not(.companion-toolbar) {
-  -webkit-backdrop-filter:blur(8px) saturate(150%) brightness(var(--liquid-brightness));
-  backdrop-filter:blur(8px) saturate(150%) brightness(var(--liquid-brightness));
-}
-
-/* Inline segmented controls stay clean inside panels: subtle recessed glass well + floating liquid droplet pill. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body .studio-segments[role] {
-  border-color:var(--border-soft);
-  background:var(--liquid-track-fill);
-  box-shadow:inset 0 1px 2px var(--liquid-track-inset),inset 0 -1px 0 var(--liquid-rim-bottom);
-}
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav-links,.studio-segments[role]) .animated-selection:not(.animated-selection--underline):not(.animated-selection--bookmark) {
-  border-color:var(--liquid-pill-edge);
-  background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 58%,var(--liquid-sheen-b) 100%),var(--liquid-pill-fill);
-  box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-pill-shadow);
-}
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav-links,.studio-segments[role]) .animated-selection-highlight {
-  background:linear-gradient(104deg,transparent 14%,var(--liquid-rim-ring) 40%,var(--liquid-rim-top) 52%,var(--liquid-rim-ring) 64%,transparent 86%);
-}
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body .nav .nav-links .animated-selection { border:0; }
-
-/* Tactile press feedback on standalone floating glass buttons. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket)[data-fluid-glass] {
-  transition:transform var(--spring-press-duration) var(--spring-press-ease);
-}
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket)[data-fluid-glass]:active:not(:disabled) {
-  transform:scale(0.94);
-}
-
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body .studio-select-content[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)) .studio-select-item[data-state='checked']:not([data-disabled]) {
-  color:var(--text-primary);
-}
-
-/* Only nested glass surfaces share a backdrop. Painted fields keep their own fill. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.companion-toolbar,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)) {
-  background:color-mix(in oklab,var(--bg-surface) 22%,transparent);
-  box-shadow:inset 0 1px 0 var(--liquid-rim-ring);
-  -webkit-backdrop-filter:none; backdrop-filter:none;
-}
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) :is(.btn,.nav-links a,.nav-more-trigger) { border-color:transparent; }
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) :is(button:disabled,.badge) { background:var(--bg-surface); }
 
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] { --material-fill:var(--bg-surface); --material-menu-fill:var(--bg-surface); --material-nav-fill:var(--bg-surface); }
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body { --material-fill:var(--bg-surface); --material-menu-fill:var(--bg-surface); --material-nav-fill:var(--bg-surface); --liquid-clear-fill:var(--bg-surface); --liquid-clear-fill-hover:var(--bg-elevated); }
 }
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:is([data-reduced-glass='true'],[data-fluid-effects='low']) body :is(.nav,.nav-more-menu,.companion-toolbar,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
-  background:var(--bg-surface) !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+
+/* Reduced-motion, reduced-transparency, high-contrast & forced-colors fallbacks. */
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true'])[data-glass-material='liquid'] body {
+  .fluid-glass-optics { display:none; }
+  :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled),
+  .studio-slider-input:not(:disabled):active::-webkit-slider-thumb,
+  .studio-slider-input:not(:disabled):active::-moz-range-thumb,
+  .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:none; }
+  .image-compare-slider .compare-surface.is-dragging .compare-handle[data-fluid-glass='clear'] { transform:translate(-50%,-50%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root:not([data-motion='full'])[data-glass-material='liquid'] body {
+    .fluid-glass-optics { display:none; }
+    :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled),
+    .studio-slider-input:not(:disabled):active::-webkit-slider-thumb,
+    .studio-slider-input:not(:disabled):active::-moz-range-thumb,
+    .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:none; }
+    .image-compare-slider .compare-surface.is-dragging .compare-handle[data-fluid-glass='clear'] { transform:translate(-50%,-50%); }
+  }
+}
+
+:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:is([data-reduced-glass='true'],[data-fluid-effects='low']) body {
+  :is(.nav,.nav-more-menu,.companion-toolbar,.pb .gen-bar,.video-generation-bar,.studio-media-bar,.conversation-compose-dock,.gallery-toolbar,.browse-toolbar,.studio-dialog,.appearance-dialog,.modal-card,.confirm-panel,.task-center,.gs-panel,.batch-panel,.companion-settings-popover,.companion-workspace-settings,.studio-tooltip,.studio-dropdown-menu,.toast-item,.orbit-selection,.orbit-feedback,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
+    background:var(--bg-surface) !important; box-shadow:none !important; text-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+  :is(.fluid-glass-chrome::after,.fluid-glass-optics) { display:none !important; }
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
-  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.nav-more-menu,.companion-toolbar,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
-    background:var(--bg-surface) !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body {
+    :is(.nav,.nav-more-menu,.companion-toolbar,.pb .gen-bar,.video-generation-bar,.studio-media-bar,.conversation-compose-dock,.gallery-toolbar,.browse-toolbar,.studio-dialog,.appearance-dialog,.modal-card,.confirm-panel,.task-center,.gs-panel,.batch-panel,.companion-settings-popover,.companion-workspace-settings,.studio-tooltip,.studio-dropdown-menu,.toast-item,.orbit-selection,.orbit-feedback,.companion-orbit .orbit-option,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
+      background:var(--bg-surface) !important; box-shadow:none !important; text-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+    }
+    .image-compare-slider .compare-handle[data-fluid-glass='clear'] { background:var(--bg-elevated) !important; color:var(--text-primary) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    [data-fluid-glass='clear'] .archive-icon { filter:none !important; }
+    :is(.fluid-glass-chrome::after,.fluid-glass-optics) { display:none !important; }
+    :is(.nav-links,.studio-segments[role]) .animated-selection[data-liquid-moving] { background:var(--bg-elevated) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    .studio-slider-input:not(:disabled):active::-webkit-slider-thumb { background:var(--bg-surface) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    .studio-slider-input:not(:disabled):active::-moz-range-thumb { background:var(--bg-surface) !important; backdrop-filter:none !important; }
+    .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { background:var(--bg-surface) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    .toggle-switch:is(:active,.is-pressing):not([data-disabled]) .toggle-knob-surface { background:var(--text-primary) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   }
 }
 @media(forced-colors:active) {
-  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.nav-more-menu,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) { background:Canvas !important; color:CanvasText; border:1px solid CanvasText; }
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.nav-more-menu,.studio-tooltip,.studio-dropdown-menu,.toast-item,.orbit-selection,.orbit-feedback,.companion-orbit .orbit-option,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) { background:Canvas !important; color:CanvasText; border:1px solid CanvasText; }
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body .studio-tooltip .studio-tooltip-arrow { fill:Canvas !important; }
 }
 @media(prefers-contrast:more) {
-  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.nav-more-menu,.companion-toolbar,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) { border:1px solid var(--text-primary); }
+  :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] body :is(.nav,.nav-more-menu,.companion-toolbar,.studio-tooltip,.studio-dropdown-menu,.toast-item,.orbit-selection,.orbit-feedback,.companion-orbit .orbit-option,.pb [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)),[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) { border:1px solid var(--text-primary); }
 }

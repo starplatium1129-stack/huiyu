@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, useId, watch } from 'vue'
-import { CALIBRATION_FIELDS, type CalibrationKey } from '@/anime25d/calibration'
+import { CALIBRATION_FIELDS } from '@/anime25d/calibration'
 import type { useAnime25DStage } from '@/composables/useAnime25DStage'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 
 const props = defineProps<{ runtime: ReturnType<typeof useAnime25DStage> }>()
 const uid = useId()
 const expanded = ref(false), preview = ref<HTMLCanvasElement | null>(null)
 watch([expanded, preview], () => props.runtime.calibration.setPreview(expanded.value ? preview.value : null), { flush: 'post' })
 onBeforeUnmount(() => props.runtime.calibration.setPreview(null))
-function update(key: CalibrationKey, event: Event) {
-  props.runtime.calibration.update(key, Number((event.target as HTMLInputElement).value))
-}
 </script>
 
 <template>
@@ -29,10 +27,20 @@ function update(key: CalibrationKey, event: Event) {
       </div>
       <fieldset :disabled="runtime.busy.value || runtime.calibration.saving.value">
         <legend>运动与差分对齐</legend>
-        <div v-for="field in CALIBRATION_FIELDS" :key="field.key" class="anime25d-calibration-field">
-          <div><label :for="`${uid}-${field.key}`">{{ field.label }}</label><output :for="`${uid}-${field.key}`">{{ runtime.calibration.value.value[field.key] }}{{ field.unit }}</output></div>
-          <input :id="`${uid}-${field.key}`" type="range" :min="field.min" :max="field.max" step="1" :value="runtime.calibration.value.value[field.key]" :aria-valuetext="`${runtime.calibration.value.value[field.key]}${field.unit}`" @input="update(field.key, $event)" />
-        </div>
+        <StudioSlider
+          v-for="field in CALIBRATION_FIELDS"
+          :id="`${uid}-${field.key}`"
+          :key="field.key"
+          compact
+          :label="field.label"
+          :unit="field.unit"
+          :min="field.min"
+          :max="field.max"
+          :step="1"
+          :disabled="runtime.busy.value || runtime.calibration.saving.value"
+          :model-value="runtime.calibration.value.value[field.key]"
+          @update:model-value="runtime.calibration.update(field.key, $event)"
+        />
       </fieldset>
       <div class="anime25d-calibration-actions">
         <button class="btn btn-ghost" type="button" :disabled="runtime.busy.value" @click="runtime.calibration.reset">恢复自动绑定</button>
@@ -52,10 +60,6 @@ function update(key: CalibrationKey, event: Event) {
 .anime25d-calibration-preview canvas { display: block; inline-size: min(100%, 240px, 24dvh); block-size: auto; border-radius: var(--r-md); background: var(--bg-surface); }
 .anime25d-calibration-body fieldset { display: grid; gap: var(--s-3); min-inline-size: 0; padding: 0; border: 0; }
 .anime25d-calibration-body legend { padding: 0 0 var(--s-2); font-weight: 600; }
-.anime25d-calibration-field { display: grid; gap: var(--s-1); }
-.anime25d-calibration-field > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); }
-.anime25d-calibration-field output { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-.anime25d-calibration-field input { inline-size: 100%; }
 .anime25d-calibration-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .anime25d-calibration-body [role="alert"] { color: var(--danger); }
 .anime25d-calibration-body button:disabled, .anime25d-calibration-body fieldset:disabled :is(label, output) { color: var(--text-disabled); }

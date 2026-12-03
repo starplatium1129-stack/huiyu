@@ -122,13 +122,70 @@ pub(super) fn time(body: &Value) -> f64 {
 pub(super) fn initialize(db: &Connection) -> Result<()> {
     db.execute_batch("CREATE TABLE IF NOT EXISTS artwork_gallery_index(id_key TEXT PRIMARY KEY, facets TEXT NOT NULL, time REAL NOT NULL);
         CREATE INDEX IF NOT EXISTS artwork_gallery_time ON artwork_gallery_index(time DESC,id_key);
-        CREATE INDEX IF NOT EXISTS artwork_gallery_favorite ON artwork_gallery_index(json_extract(facets,'$.favorite'),time DESC,id_key);")?;
+        CREATE INDEX IF NOT EXISTS artwork_gallery_favorite ON artwork_gallery_index(json_extract(facets,'$.favorite'),time DESC,id_key);
+        CREATE TABLE IF NOT EXISTS artwork_gallery_facets(
+            facet_kind TEXT NOT NULL,
+            facet_value TEXT NOT NULL,
+            time REAL NOT NULL,
+            id_key TEXT NOT NULL,
+            PRIMARY KEY(facet_kind, facet_value, time DESC, id_key)
+        ) WITHOUT ROWID;
+        CREATE INDEX IF NOT EXISTS artwork_gallery_facets_id ON artwork_gallery_facets(id_key);")?;
     let initialized = db
-        .prepare("SELECT 1 FROM meta WHERE key='artworkGalleryIndexVersion' AND value='1'")?
+        .prepare("SELECT 1 FROM meta WHERE key='artworkGalleryIndexVersion' AND value='2'")?
         .exists([])?;
     if !initialized {
-        db.execute_batch("DELETE FROM artwork_gallery_index; INSERT OR IGNORE INTO artwork_read_dirty SELECT id_key FROM artworks;
-        INSERT OR REPLACE INTO meta VALUES('artworkGalleryIndexVersion','1');")?;
+        db.execute_batch("DELETE FROM artwork_gallery_index; DELETE FROM artwork_gallery_facets; INSERT OR IGNORE INTO artwork_read_dirty SELECT id_key FROM artworks;
+        INSERT OR REPLACE INTO meta VALUES('artworkGalleryIndexVersion','2');")?;
+    }
+    Ok(())
+}
+pub(super) fn write_facets(
+    db: &Connection,
+    id_key: &str,
+    facets: &Value,
+    time: f64,
+) -> Result<()> {
+    db.prepare_cached("DELETE FROM artwork_gallery_facets WHERE id_key=?")?
+        .execute([id_key])?;
+    let mut insert = db.prepare_cached(
+        "INSERT OR IGNORE INTO artwork_gallery_facets VALUES(?,?,?,?)",
+    )?;
+    let characters = facets["characters"]
+        .as_array()
+        .map(Vec::as_slice)
+        .unwrap_or(&[]);
+    if characters.is_empty() {
+        insert.execute(rusqlite::params!["characters_unassigned", "", time, id_key])?;
+    } else {
+        for value in characters {
+            if let Some(s) = value.as_str() {
+                insert.execute(rusqlite::params!["characters", s, time, id_key])?;
+            }
+        }
+    }
+    if let Some(tags) = facets["tags"].as_array() {
+        for value in tags {
+            if let Some(s) = value.as_str() {
+                insert.execute(rusqlite::params!["tags", s, time, id_key])?;
+            }
+        }
+    }
+    for field in FIELDS {
+        let values = facets["generation"][field]
+            .as_array()
+            .map(Vec::as_slice)
+            .unwrap_or(&[]);
+        if values.is_empty() {
+            insert.execute(rusqlite::params!["generation_missing", field, time, id_key])?;
+        } else {
+            let kind = format!("generation.{field}");
+            for value in values {
+                if let Some(s) = value.as_str() {
+                    insert.execute(rusqlite::params![kind, s, time, id_key])?;
+                }
+            }
+        }
     }
     Ok(())
 }

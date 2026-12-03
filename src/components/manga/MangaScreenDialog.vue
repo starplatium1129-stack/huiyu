@@ -204,10 +204,6 @@ function loadInitialSource() { return loadSource({url:props.sourceUrl || '', art
 .manga-field { display:grid; gap:var(--s-2); min-width:0; }
 .manga-field > span { display:flex; justify-content:space-between; gap:var(--s-2); font-size:var(--fs-label); color:var(--text-primary); }
 .manga-field output { font-family:var(--font-mono); color:var(--text-secondary); }
-.manga-number input { width:100%; min-height:24px; margin:0; accent-color:var(--accent); cursor:pointer; }
-.manga-number input:focus-visible { outline:2px solid var(--text-secondary); outline-offset:3px; border-radius:var(--r-sm); }
-.manga-number:has(input:disabled) span,.manga-number:has(input:disabled) output { color:var(--text-disabled); }
-.manga-number input:disabled { cursor:default; }
 .manga-scope { margin-top:var(--s-4); }
 .manga-resize { margin-bottom:var(--s-4); }
 .manga-models { display:grid; gap:var(--s-2); padding-bottom:var(--s-4); margin-bottom:var(--s-4); border-bottom:1px solid var(--border-soft); }

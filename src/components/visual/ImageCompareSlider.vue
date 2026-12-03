@@ -21,19 +21,19 @@
   >
     <!-- 底层 (After: 高清/修复后) -->
     <img v-if="after.src.value && !after.failed.value" v-bind="after.image.value" class="compare-img after-img tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:pointer-events-none" :alt="afterLabel" decoding="async" draggable="false" />
-    <span class="compare-badge badge-after">{{ afterLabel }}</span>
+    <span class="compare-badge badge-after" data-fluid-glass="clear" data-liquid-only v-glass-optics>{{ afterLabel }}</span>
 
     <!-- 顶层 (Before: 原图，根据 splitRatio 裁剪) -->
     <div ref="clippedLayer" class="compare-overlay tw:absolute tw:inset-0 tw:w-full tw:h-full tw:pointer-events-none">
       <div ref="clippedContent" class="compare-content tw:absolute tw:inset-0">
       <img v-if="before.src.value && !before.failed.value" v-bind="before.image.value" class="compare-img before-img tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:pointer-events-none" :alt="beforeLabel" decoding="async" draggable="false" />
-      <span class="compare-badge badge-before">{{ beforeLabel }}</span>
+      <span class="compare-badge badge-before" data-fluid-glass="clear" data-liquid-only v-glass-optics>{{ beforeLabel }}</span>
       </div>
     </div>
 
     <!-- 分割线与拖拽手柄 -->
     <div ref="divider" class="compare-divider tw:absolute tw:top-0 tw:bottom-0 tw:left-0 tw:w-[2px] tw:[background:color-mix(in_srgb,_var(--accent)_80%,_var(--text-primary))] tw:shadow-(--shadow-md) tw:pointer-events-none tw:[z-index:var(--z-overlay)]">
-      <div class="compare-handle tw:absolute tw:top-1/2 tw:left-1/2 tw:flex tw:items-center tw:justify-center tw:gap-[2px] tw:w-[28px] tw:h-[28px] tw:rounded-full tw:bg-elevated tw:[border:1px_solid_var(--accent)] tw:text-accent tw:shadow-(--shadow-md) tw:text-body-sm tw:font-bold" aria-hidden="true">
+      <div class="compare-handle tw:absolute tw:top-1/2 tw:left-1/2 tw:flex tw:items-center tw:justify-center tw:gap-[2px] tw:w-[28px] tw:h-[28px] tw:rounded-full tw:bg-elevated tw:[border:1px_solid_var(--accent)] tw:text-accent tw:shadow-(--shadow-md) tw:text-body-sm tw:font-bold" data-fluid-glass="clear" :data-glass-droplet="isDragging ? '' : undefined" data-liquid-only v-glass-optics aria-hidden="true">
         <ArchiveIcon name="compare" />
       </div>
     </div>
@@ -53,6 +53,7 @@ import { useEventListener } from '@vueuse/core'
 import { computed, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 function clampPosition(value: number) {
   return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 50

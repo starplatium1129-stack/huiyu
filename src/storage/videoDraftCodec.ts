@@ -2,7 +2,7 @@ import type { VideoCtxPayload, VideoDraftPayload, StagedScenarioAct, ShotsDraftP
 import { readFirstFrameRequest, validVideoDriverName } from '@/application/studio/videoInputs'
 import type { FirstFrameRequest, VideoDriver } from '@/types/generation'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
-import { videoPromptModes, videoVisualSlots, type VideoPromptDrafts, type VideoPromptRecipe } from '../../types/videoPrompt'
+import { videoPromptDraftModes, videoVisualSlots, type VideoPromptDrafts, type VideoPromptRecipe } from '../../types/videoPrompt'
 
 type RecordValue = Record<string, unknown>
 function object(value: unknown): RecordValue {
@@ -56,7 +56,7 @@ function dimensions(v: RecordValue) {
 function promptRecipes(value: unknown): VideoPromptDrafts {
   const stored = object(value)
   const drafts: VideoPromptDrafts = {}
-  for (const mode of videoPromptModes) {
+  for (const mode of videoPromptDraftModes) {
     if (stored[mode] === undefined) continue
     const source = object(stored[mode])
     const recipe: VideoPromptRecipe = {}
@@ -124,7 +124,8 @@ export const videoDraftCodec = {
       }
       driver = { kind: source.kind, name: text(source.name), label: text(source.label) }
     }
-    return { ...dimensions(v), mode: choice(v.mode, ['text', 'image', 'first-last-frame', 'shots'], 'text'),
+    return { ...dimensions(v), mode: choice(v.mode, ['text', 'image', 'first-last-frame', 'reference', 'shots'], 'text'),
+      wanResolution: choice(v.wanResolution, [480, 720] as const, 480),
       prompt: text(v.prompt), negative: text(v.negative), modelId: text(v.modelId),
       ...(v.promptRecipes === undefined ? {} : { promptRecipes: promptRecipes(v.promptRecipes) }),
       nativeH3Steps: choice(v.nativeH3Steps, ['auto', 2, 4, 8] as const, 'auto'),
@@ -133,6 +134,10 @@ export const videoDraftCodec = {
       ...(driver ? { driver } : {}),
       camera: choice(v.camera, cameras, 'still'), motion: choice(v.motion, motions, 'subtle'),
       duration: choice(v.duration, [2, ...durations], 5), seedText: text(v.seedText), videoImageId: text(v.videoImageId), lastFrameImageId: text(v.lastFrameImageId),
+      ...(v.referenceImages === undefined ? {} : { referenceImages: list(v.referenceImages).slice(0, 9).map(value => {
+        const image = object(value)
+        return { imageId: identity(image.imageId), name: text(image.name) }
+      }) }),
       ...(v.importSourceImageId === undefined ? {} : { importSourceImageId: identity(v.importSourceImageId) }) }
   },
   shots(value: unknown): ShotsDraftPayload {

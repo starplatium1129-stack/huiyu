@@ -4,12 +4,12 @@
     <div class="nav-inner">
       <!-- 用真 RouterLink:role="link" 的 div 没有 href,没有右键菜单、
            中键新标签页,而 Space 激活链接也不是标准行为 -->
-      <RouterLink to="/" class="nav-brand">
+      <RouterLink to="/" class="nav-brand" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout">
         <BrandLogo class="nav-logo" />
       </RouterLink>
 
-      <div id="primary-navigation" ref="linksEl" class="nav-links" :class="{ open: menuOpen, 'show-secondary': menuOpen && moreOpen }" @keydown="onNavigationKey">
-        <AnimatedSelection target=":scope > a.active" variant="underline" stretch />
+      <div id="primary-navigation" ref="linksEl" class="nav-links" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" :class="{ open: menuOpen, 'show-secondary': menuOpen && moreOpen }" @keydown="onNavigationKey">
+        <AnimatedSelection target=":scope > a.active" :variant="effectiveGlassMode === 'liquid' && !compactLayout ? 'pill' : 'underline'" stretch />
         <!-- 主导航。aria-current 让读屏也能知道当前页,不只靠 class 上色 -->
         <RouterLink
           v-for="item in primaryNav"
@@ -39,7 +39,7 @@
       </div>
 
       <!-- 高频工具在紧凑窗口中也保持可达。 -->
-      <div class="nav-utilities" role="group" aria-label="工作台工具">
+      <div class="nav-utilities" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" role="group" aria-label="工作台工具">
         <button
           type="button"
           class="nav-search tw:cursor-pointer" data-spring-button
@@ -86,6 +86,7 @@ import AnimatedSelection from './visual/AnimatedSelection.vue'
 import { openGlobalSearch } from '@/router/navigationRequests'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { archiveGroups, primaryNav, secondaryNav } from '@/router/navigationItems'
+import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 
 // Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212
 
@@ -188,6 +189,7 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
 }
 
 const route = useRoute()
+const { effectiveGlassMode } = useDesktopPreferences()
 const searchShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
 const { activeCount } = useTaskCenter()
 const { pendingPath, intentRoutePath } = useNavigationFeedback()
@@ -372,7 +374,7 @@ onUnmounted(deactivateNavigation)
 .nav-brand { @apply tw:gap-s-3 tw:shrink-0; }
 .nav-brand-note { display:none; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; padding-left:var(--s-3); border-left:1px solid var(--border-soft); }
 .nav-links { --selection-radius: var(--r-md); --selection-shadow: none; --selection-ink: var(--accent); border-color:transparent; background:transparent; box-shadow:none; }
-.nav-links :deep(.animated-selection) { background:none; border-color:transparent; }
+.nav-links :deep(.animated-selection--underline) { background:none; border-color:transparent; }
 .nav-links :deep(.animated-selection--underline::after) { inset:auto 18% 3px; background: var(--selection-ink, var(--accent)); }
 .nav-links > a { white-space:nowrap; isolation:isolate; }
 /* Press feedback moves the contents within a stationary navigation target. */

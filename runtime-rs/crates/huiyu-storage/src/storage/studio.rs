@@ -379,12 +379,12 @@ fn change(c: &Context, data: &Value) -> Result<Value> {
         _ => Err(invalid("未知的创作操作")),
     }
 }
-pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
+pub(super) fn read_command(c: &Context, principal: &str, command: &Value) -> Result<Value> {
     if command["kind"].as_str().is_some_and(|key| key.starts_with("studio.export")) {
-        return exports::execute(c, principal, command);
+        return exports::read_command(c, principal, command);
     }
     if command["kind"].as_str().is_some_and(|key| key.starts_with("studio.video")) {
-        return video::execute(c, principal, command);
+        return video::read_command(c, principal, command);
     }
     match command["kind"].as_str() {
         Some("studio.list") => {
@@ -397,6 +397,18 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
                 "assets":rows(c,"SELECT body FROM studio_assets ORDER BY rowid",[])?,
                 "versions":rows(c,"SELECT body FROM studio_versions ORDER BY asset_id,number",[])?}))
         }
+        _ => Err(invalid("未知的创作工作区命令")),
+    }
+}
+pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
+    if command["kind"].as_str().is_some_and(|key| key.starts_with("studio.export")) {
+        return exports::execute(c, principal, command);
+    }
+    if command["kind"].as_str().is_some_and(|key| key.starts_with("studio.video")) {
+        return video::execute(c, principal, command);
+    }
+    match command["kind"].as_str() {
+        Some("studio.list" | "studio.get") => read_command(c, principal, command),
         Some("studio.write") => {
             text(command, "operationId", 200, false)?;
             c.transaction(|c| {

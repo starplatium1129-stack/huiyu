@@ -146,14 +146,11 @@ pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
                 .join(" ")
                 .to_lowercase();
             let body: Value = serde_json::from_str(text_column(row, 12)?)?;
-            c.db.execute(
-                "INSERT OR REPLACE INTO artwork_gallery_index VALUES(?1,?2,?3)",
-                params![
-                    key,
-                    serde_json::to_string(&super::gallery_index::facets(&body))?,
-                    super::gallery_index::time(&body)
-                ],
-            )?;
+            let facets = super::gallery_index::facets(&body);
+            let time = super::gallery_index::time(&body);
+            c.db.prepare_cached("INSERT OR REPLACE INTO artwork_gallery_index VALUES(?1,?2,?3)")?
+                .execute(params![key, serde_json::to_string(&facets)?, time])?;
+            super::gallery_index::write_facets(&c.db, &key, &facets, time)?;
             insert.execute(params![
                 key,
                 text_column(row, 0)?,
@@ -164,8 +161,12 @@ pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
                 text
             ])?;
         } else {
-            c.db.execute("DELETE FROM artwork_read_index WHERE id_key=?", [&key])?;
-            c.db.execute("DELETE FROM artwork_gallery_index WHERE id_key=?", [&key])?;
+            c.db.prepare_cached("DELETE FROM artwork_read_index WHERE id_key=?")?
+                .execute([&key])?;
+            c.db.prepare_cached("DELETE FROM artwork_gallery_index WHERE id_key=?")?
+                .execute([&key])?;
+            c.db.prepare_cached("DELETE FROM artwork_gallery_facets WHERE id_key=?")?
+                .execute([&key])?;
         }
         drop(rows);
         c.db.execute("DELETE FROM artwork_read_dirty WHERE id_key=?", [&key])?;

@@ -36,7 +36,13 @@ impl Storage {
         let (id, thread_epoch) = (workspace_id.clone(), epoch.clone());
         let weak_sender = sender.downgrade();
         let derivatives = Arc::new(thumbnail::Cache::default());
+        let gallery_catalog = Arc::new(std::sync::Mutex::new(None));
+        let gallery_page_count = Arc::new(std::sync::Mutex::new(lru::LruCache::new(
+            std::num::NonZeroUsize::new(64).unwrap(),
+        )));
         let derivative_cache = derivatives.clone();
+        let worker_catalog = gallery_catalog.clone();
+        let worker_page_count = gallery_page_count.clone();
         std::thread::Builder::new()
             .name("workspace-sqlite".into())
             .spawn(move || {
@@ -49,6 +55,8 @@ impl Storage {
                     opened,
                     weak_sender,
                     derivative_cache,
+                    worker_catalog,
+                    worker_page_count,
                 )
             })?;
         ready.await.map_err(|_| unavailable())??;
@@ -62,6 +70,8 @@ impl Storage {
             thumbnails: Arc::new(readers::Activity::new()),
             readers: Arc::new(readers::Pool::new()),
             derivatives,
+            gallery_catalog,
+            gallery_page_count,
             result_writes: Arc::new(tokio::sync::Semaphore::new(1)),
             search_warming: Arc::new(AtomicBool::new(false)),
             jobs: Arc::default(),
@@ -131,6 +141,34 @@ impl Storage {
         ) {
             validate_operation_id(&command)?;
             return self.read(move |context| records::read(context, &command)).await;
+        }
+        if matches!(
+            command["kind"].as_str(),
+            Some(
+                "status"
+                    | "readArtworkExportPage"
+                    | "getOperation"
+                    | "countMedia"
+                    | "profile.readSettings"
+                    | "profile.readChat"
+                    | "profile.readChatArchive"
+                    | "profile.readDrafts"
+                    | "studio.list"
+                    | "studio.get"
+                    | "studio.videoList"
+                    | "studio.videoPending"
+                    | "studio.videoOwners"
+                    | "studio.videoRun"
+                    | "studio.exportPending"
+                    | "studio.exportList"
+                    | "imageBatch.get"
+                    | "imageBatch.input"
+            )
+        ) {
+            let principal = principal.to_owned();
+            return self
+                .read(move |context| context.execute_read(&command, &principal))
+                .await;
         }
         let mutation = !is_read(command["kind"].as_str().unwrap_or(""));
         let cancellation = job

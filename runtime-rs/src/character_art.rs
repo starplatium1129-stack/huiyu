@@ -34,7 +34,7 @@ pub fn router() -> Router<AppState> {
         .layer(DefaultBodyLimit::max(21 * 1024 * 1024))
         .layer(Extension(Arc::new(Service {
             writes: Arc::new(Semaphore::new(1)),
-            reads: Arc::new(Semaphore::new(2)),
+            reads: Arc::new(Semaphore::new(16)),
         })))
 }
 fn authorize(app: &AppState, headers: &HeaderMap, peer: SocketAddr) -> Result<()> {
@@ -136,39 +136,59 @@ async fn asset(
         }
     };
     app.host.check_available()?;
+    let condition = headers
+        .get("if-none-match")
+        .and_then(|value| value.to_str().ok())
+        .map(str::to_owned);
     let cancel = app.shutdown.child_token();
     let _drop = cancel.clone().drop_guard();
-    let (bytes, mime) = blocking(move || {
+    let outcome = blocking(move || {
         if cancel.is_cancelled() {
             return Err(unavailable());
         }
-        let (bytes, mime) = store::asset(
+        let outcome = store::asset_conditional(
             &app.config.runtime_root.join("character-art"),
             &id,
             &revision,
             &file,
+            condition.as_deref(),
         )?;
         if cancel.is_cancelled() {
             return Err(unavailable());
         }
-        Ok((
-            Bytes::from_owner(AssetBody {
-                bytes,
-                _permit: permit,
-            }),
-            mime,
-        ))
+        Ok(match outcome {
+            store::AssetResponse::NotModified { etag } => Ok(etag),
+            store::AssetResponse::Body { bytes, mime, etag } => Err((
+                Bytes::from_owner(AssetBody {
+                    bytes,
+                    _permit: permit,
+                }),
+                mime,
+                etag,
+            )),
+        })
     })
     .await?;
-    Ok((
-        [
-            ("cache-control", "private, no-store"),
-            ("content-type", mime),
-            ("x-content-type-options", "nosniff"),
-        ],
-        bytes,
-    )
-        .into_response())
+    match outcome {
+        Ok(etag) => Ok((
+            axum::http::StatusCode::NOT_MODIFIED,
+            [
+                ("cache-control", "private, no-cache"),
+                ("etag", etag.as_str()),
+            ],
+        )
+            .into_response()),
+        Err((bytes, mime, etag)) => Ok((
+            [
+                ("cache-control", "private, no-cache"),
+                ("content-type", mime),
+                ("etag", etag.as_str()),
+                ("x-content-type-options", "nosniff"),
+            ],
+            bytes,
+        )
+            .into_response()),
+    }
 }
 
 // The worker owns the slot after a disconnect; the returned bytes then retain

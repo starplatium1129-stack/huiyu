@@ -54,6 +54,12 @@ export const H3_FILES: readonly ModelFile[] = [
   file(H3_REPO, H3_REVISION, 'loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors', 1956192992,
     'c396a9a06f58399e9df9754b18299818d84a2ddd371724ba48fe4a41221437dc'),
 ]
+export const H3_REF2VA_FILES: readonly ModelFile[] = [
+  file(H3_REPO, 'a2ace76bc68463b68f688b73a746d02e86f90eb4',
+    'diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors', 20970379616,
+    '9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779'),
+  ...H3_FILES.filter(entry => entry.path.startsWith('text_encoders/') || entry.path.startsWith('vae/')),
+]
 
 const ANIMA_REPO = 'circlestone-labs/Anima'
 const ANIMA_REVISION = 'f973fc41ec7545364ac9776c2440285f43ff2a30'
@@ -100,7 +106,7 @@ const KREA_STYLE_FILES: readonly ModelFile[] = imageResources.files
 const WAI_FILE: ModelFile = { ...file('', '2883731', 'checkpoints/waiIllustriousSDXL_v170.safetensors', 6938040682,
   'f116b0c78ff441467b0cdc8f1936e1ed18ea31e9997c7b132b1b8db533f0bd04'), sourceUrl: 'https://civitai.com/api/download/models/2883731?fileId=2763986' }
 
-export const COMFY_KNOWN_FILES = [...ANIMA_FILES, ...COMMUNITY_ANIMA_FILES, ...KREA_FILES, ...KREA_STYLE_FILES, ...WAN_FILES, ...H3_FILES, H3_DWD_FILE, WAI_FILE]
+export const COMFY_KNOWN_FILES = [...ANIMA_FILES, ...COMMUNITY_ANIMA_FILES, ...KREA_FILES, ...KREA_STYLE_FILES, ...WAN_FILES, ...H3_FILES, H3_REF2VA_FILES[0]!, H3_DWD_FILE, WAI_FILE]
 export function officialUrl(entry: ModelFile): string {
   if (entry.sourceUrl) return entry.sourceUrl
   return `https://huggingface.co/${entry.repo}/resolve/${entry.revision}/${entry.remotePath}`

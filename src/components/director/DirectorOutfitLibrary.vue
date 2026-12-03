@@ -159,6 +159,18 @@ const outfitTypes = (value: string) => {
   return matches.length ? matches : ['other']
 }
 
+const UNIVERSAL_ITEMS: BundleOutfit[] = UNIVERSAL_WARDROBE_PRESETS.map(preset => ({
+  id: `universal/${preset.id}`, kind: 'universal', name: preset.label, sourceName: '通用套装',
+  description: preset.description, tokens: wardrobeTokens(preset.tags),
+  search: searchText([preset.label, preset.id, preset.description, ...preset.tags].join(' ')),
+  types: outfitTypes([preset.label, preset.id, ...preset.tags].join(' ')),
+}))
+
+function computeRecipeKey(tokens: readonly string[], prose: string, canonicalize: (token: string) => string): string | null {
+  const applied = [...new Set(tokens.map(canonicalize))]
+  return applied.length ? 'recipe/' + JSON.stringify([applied, prose]) : null
+}
+
 function useOutfitPresetLibrary(
   search: Readonly<Ref<string>>,
   tags: Readonly<Ref<readonly PromptTagSource[]>>,
@@ -169,47 +181,78 @@ function useOutfitPresetLibrary(
   const { toggleOutfitBundle } = usePromptTagTools(pb)
   const limit = ref(48), type = ref('all'), source = ref('all')
   const canApply = computed(() => pb.isPopular || (!pb.isUnbound && pb.char !== 'triad'))
-  const items = computed<OutfitItem[]>(() => {
-    const universal: BundleOutfit[] = UNIVERSAL_WARDROBE_PRESETS.map(preset => ({
-      id: `universal/${preset.id}`, kind: 'universal', name: preset.label, sourceName: '通用套装',
-      description: preset.description, tokens: wardrobeTokens(preset.tags),
-      search: searchText([preset.label, preset.id, preset.description, ...preset.tags].join(' ')),
-      types: outfitTypes([preset.label, preset.id, ...preset.tags].join(' ')),
-    }))
-    const bundles: BundleOutfit[] = OUTFIT_BUNDLES
+  const catalogItems = computed<CatalogOutfit[]>(() =>
+    catalogWardrobe(scenes.drawingProfiles, pb.popularCharacters).map(recipe => ({
+      ...recipe, kind: 'catalog', search: searchText(recipe.searchWords.join(' ')),
+      types: outfitTypes([recipe.outfitId, recipe.name, ...recipe.tokens].join(' ')),
+    })),
+  )
+  const clothingTagItems = computed<ClothingTag[]>(() =>
+    tags.value.map(tag => {
+      const meaning = tagMeaning(tag.en, tag.cn)
+      return { id: `tag/${tag.en}`, kind: 'tag', name: meaning, sourceName: '服装词条', tag,
+        search: searchText([tag.en, meaning, tag.cn || '', ...(tag.aliases || []), tag.desc || ''].join(' ')),
+        types: outfitTypes([tag.en, meaning, tag.cn || '', ...(tag.aliases || [])].join(' ')) }
+    }),
+  )
+  const bundleItems = computed<BundleOutfit[]>(() =>
+    OUTFIT_BUNDLES
       .filter(bundle => !pb.isPopular && (pb.char === 'triad' || bundle.character === pb.char))
       .map(bundle => ({
         id: `bundle/${bundle.id}`, kind: 'bundle', name: bundle.label.split(' · ').slice(1).join(' · '),
         sourceName: `${bundle.label.split(' · ')[0]} · 角色词包`, description: wardrobeTokens(bundle.tags).join(', '), tokens: wardrobeTokens(bundle.tags),
         search: searchText([bundle.label, bundle.id, ...bundle.tags].join(' ')),
         types: outfitTypes([bundle.label, bundle.id, ...bundle.tags].join(' ')),
-      }))
-    const clothingTags: ClothingTag[] = tags.value.map(tag => {
-      const meaning = tagMeaning(tag.en, tag.cn)
-      return { id: `tag/${tag.en}`, kind: 'tag', name: meaning, sourceName: '服装词条', tag,
-        search: searchText([tag.en, meaning, tag.cn || '', ...(tag.aliases || []), tag.desc || ''].join(' ')),
-        types: outfitTypes([tag.en, meaning, tag.cn || '', ...(tag.aliases || [])].join(' ')) }
-    })
-    const catalog: CatalogOutfit[] = catalogWardrobe(scenes.drawingProfiles, pb.popularCharacters).map(recipe => ({
-      ...recipe, kind: 'catalog', search: searchText(recipe.searchWords.join(' ')),
-      types: outfitTypes([recipe.outfitId, recipe.name, ...recipe.tokens].join(' ')),
-    }))
+      })),
+  )
+  const items = computed<OutfitItem[]>(() => {
     // Show each source on the first page, even when the character catalog is large.
-    const groups: OutfitItem[][] = [universal, catalog, bundles, clothingTags]
-    const combined: OutfitItem[] = [], longest = Math.max(...groups.map(group => group.length))
+    const sources: OutfitItem[][] = [UNIVERSAL_ITEMS, catalogItems.value, bundleItems.value, clothingTagItems.value]
+    const combined: OutfitItem[] = [], longest = Math.max(...sources.map(group => group.length))
     for (let index = 0; index < longest; index++) {
-      for (const group of groups) {
+      for (const group of sources) {
         const item = group[index]
         if (item) combined.push(item)
       }
     }
     return combined
   })
-  const groups = computed(() => groupOutfits(items.value, item => {
-    const { tokens, prose } = item.kind === 'catalog' ? prepareCatalogOutfit(item) : { tokens: item.tokens, prose: '' }
-    const applied = [...new Set(tokens.map(pb.tagDictionary.canonicalize))]
-    return applied.length ? 'recipe/' + JSON.stringify([applied, prose]) : null
-  }))
+  const universalRecipeKeys = computed(() => {
+    const canonicalize = pb.tagDictionary.canonicalize
+    return new Map(UNIVERSAL_ITEMS.map(item => [item.id, computeRecipeKey(item.tokens, '', canonicalize)]))
+  })
+  const catalogRecipeKeys = computed(() => {
+    const canonicalize = pb.tagDictionary.canonicalize
+    const map = new Map<string, { generic: string | null; own: string | null }>()
+    for (const item of catalogItems.value) {
+      const genericPrep = prepareCatalogWardrobe(item, false)
+      const generic = computeRecipeKey(genericPrep.tokens, genericPrep.prose, canonicalize)
+      const hasStudioControl = item.tokens.some(token => /^(?:nene|natsume)_/i.test(token.trim()))
+      const own = hasStudioControl
+        ? (() => {
+            const ownPrep = prepareCatalogWardrobe(item, true)
+            return computeRecipeKey(ownPrep.tokens, ownPrep.prose, canonicalize)
+          })()
+        : generic
+      map.set(item.id, { generic, own })
+    }
+    return map
+  })
+  const groups = computed(() => {
+    const canonicalize = pb.tagDictionary.canonicalize
+    const ownChar = !pb.isPopular ? pb.char : ''
+    const universalKeys = universalRecipeKeys.value
+    const catalogKeys = catalogRecipeKeys.value
+    return groupOutfits(items.value, item => {
+      if (item.kind === 'universal') return universalKeys.get(item.id) ?? null
+      if (item.kind === 'catalog') {
+        const entry = catalogKeys.get(item.id)
+        if (!entry) return null
+        return ownChar && ownChar === item.sourceId ? entry.own : entry.generic
+      }
+      return computeRecipeKey(item.tokens, '', canonicalize)
+    })
+  })
   const matched = computed(() => {
     const terms = searchText(search.value.trim()).split(/\s+/).filter(Boolean)
     if (!terms.length && type.value === 'all' && source.value === 'all') return groups.value
@@ -237,11 +280,15 @@ function useOutfitPresetLibrary(
   })
   watch([search, source, type], () => { limit.value = 48 })
 
+  const canonicalOutfitOverrideTokens = computed(() =>
+    pb.outfitOverride ? pb.outfitOverride.tokens.map(pb.tagDictionary.canonicalize) : null,
+  )
+
   function isPresetActive(tokens: string[]): boolean {
     if (!tokens.length) return false
     const canonical = [...new Set(tokens.map(pb.tagDictionary.canonicalize))]
-    if (pb.outfitOverride) {
-      const selected = pb.outfitOverride.tokens.map(pb.tagDictionary.canonicalize)
+    const selected = canonicalOutfitOverrideTokens.value
+    if (selected) {
       return canonical.length === selected.length && canonical.every((token, i) => token === selected[i])
     }
     return canonical.every(token => pb.manualTags.has(token))

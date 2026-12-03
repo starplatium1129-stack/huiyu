@@ -6,14 +6,16 @@ use std::{
     time::{Duration, Instant, SystemTime},
 };
 
-const READER_IDLE_CLOSE: Duration = Duration::from_secs(5);
+const READER_IDLE_CLOSE: Duration = Duration::from_secs(30);
+const MAX_POOLED_READERS: usize = 4;
 
 #[derive(Default)]
 pub struct Reader(Arc<Mutex<ReaderSlot>>);
 
 #[derive(Default)]
 struct ReaderSlot {
-    open: Option<OpenReader>,
+    pool: Vec<OpenReader>,
+    verified: Vec<Identity>,
     reaper_scheduled: bool,
 }
 
@@ -33,39 +35,43 @@ impl Reader {
         options: Options,
         read: impl FnOnce(&Catalog, &Identity, (uuid::Uuid, i64)) -> Result<T>,
     ) -> Result<T> {
-        let mut slot = self
-            .0
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
         let (identity, modified) = match file_stamp(&options.database) {
             Ok(stamp) => stamp,
             Err(error) => {
-                slot.open = None;
+                let mut slot = self
+                    .0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                slot.pool.clear();
+                slot.verified.clear();
                 return Err(error);
             }
         };
-        let existing = slot.open.take();
+        let (existing, already_verified) = {
+            let mut slot = self
+                .0
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            slot.pool
+                .retain(|reader| reader.identity == identity && reader.catalog.options.database == options.database);
+            (slot.pool.pop(), slot.verified.contains(&identity))
+        };
         let mut reader = match existing {
-            Some(reader)
-                if reader.identity == identity
-                    && reader.catalog.options.database == options.database =>
-            {
-                reader
-            }
-            stale => {
-                // Explicitly drop any previous SQLite handle before opening/repairing.
-                drop(stale);
-                OpenReader::open(options, &identity)?
-            }
+            Some(reader) => reader,
+            None => OpenReader::open(options.clone(), &identity, already_verified)?,
         };
         let data_version = pragma(&reader.catalog, "data_version")?;
         if reader.modified != modified || reader.data_version != data_version {
             let schema_version = pragma(&reader.catalog, "schema_version")?;
             if reader.schema_version != schema_version || !schema_policy_current(&reader.catalog)? {
-                // Drop the old SQLite handle before any additive repair.
                 let options = reader.catalog.options.clone();
                 drop(reader);
-                reader = OpenReader::open(options, &identity)?;
+                self.0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .verified
+                    .retain(|id| id != &identity);
+                reader = OpenReader::open(options, &identity, false)?;
             } else {
                 reader.modified = modified;
                 reader.data_version = data_version;
@@ -77,7 +83,19 @@ impl Reader {
             (reader.generation, reader.data_version),
         );
         reader.last_used = Instant::now();
-        slot.open = Some(reader);
+        let mut slot = self
+            .0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if slot.verified.len() > 16 {
+            slot.verified.clear();
+        }
+        if !slot.verified.contains(&identity) {
+            slot.verified.push(identity);
+        }
+        if slot.pool.len() < MAX_POOLED_READERS {
+            slot.pool.push(reader);
+        }
         if !slot.reaper_scheduled
             && let Ok(handle) = tokio::runtime::Handle::try_current()
         {
@@ -89,12 +107,9 @@ impl Reader {
                     let mut slot = shared
                         .lock()
                         .unwrap_or_else(std::sync::PoisonError::into_inner);
-                    let expired = slot
-                        .open
-                        .as_ref()
-                        .is_none_or(|reader| reader.last_used.elapsed() >= READER_IDLE_CLOSE);
-                    if expired {
-                        slot.open = None;
+                    slot.pool
+                        .retain(|reader| reader.last_used.elapsed() < READER_IDLE_CLOSE);
+                    if slot.pool.is_empty() {
                         slot.reaper_scheduled = false;
                         break;
                     }
@@ -106,11 +121,19 @@ impl Reader {
 }
 
 impl OpenReader {
-    fn open(options: Options, expected: &Identity) -> Result<Self> {
+    fn open(options: Options, expected: &Identity, skip_repair: bool) -> Result<Self> {
         // Retain the one-time migration and identity-marker contract of older
         // catalogs. The reused serving connection itself is read-only.
-        drop(Catalog::open_existing(options.clone())?);
+        if !skip_repair {
+            drop(Catalog::open_existing(options.clone())?);
+        }
         let catalog = Catalog::open_readonly(options)?;
+        if skip_repair && !schema_policy_current(&catalog)? {
+            let options = catalog.options.clone();
+            drop(catalog);
+            drop(Catalog::open_existing(options.clone())?);
+            return Self::open(options, expected, false);
+        }
         catalog.connection.set_prepared_statement_cache_capacity(64);
         // Keep mmap disabled on Windows so external catalog replacement/restore never hits ERROR_USER_MAPPED_FILE.
         #[cfg(windows)]

@@ -34,7 +34,7 @@
 .video-connection[data-state="warning"]::before { background:var(--warning); }
 .video-connection[data-state="active"]::before { background:var(--accent); }
 .video-header .archive-icon { @apply tw:w-[1rem]; }
-.video-studio .video-mode-strip { @apply tw:grid tw:gap-s-1 tw:p-s-1; grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:var(--s-2); }
+.video-studio .video-mode-strip { @apply tw:grid tw:gap-s-1 tw:p-s-1; grid-template-columns:repeat(5,minmax(0,1fr)); margin-bottom:var(--s-2); }
 .video-mode-context { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-4); margin-bottom:var(--s-4); }
 .video-mode-context p { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--s-3); min-width:0; margin:0; color:var(--text-secondary); font-size:var(--fs-label-sm); }
 .video-mode-context p strong { color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:500; }
@@ -88,6 +88,10 @@ html .video-studio .video-mode-card:focus-visible { box-shadow:var(--focus-shado
 .video-prompt { resize:vertical; @apply tw:text-body tw:leading-loose; }
 .video-first-frame-panel .video-panel-heading { @apply tw:items-center; }
 .video-dual-frame-grid { @apply tw:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr)); @apply tw:gap-s-3; }
+.video-reference-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr)); gap:var(--s-3); padding:0; list-style:none; }
+.video-reference-list li { display:grid; gap:var(--s-1); align-content:start; min-inline-size:0; }
+.video-reference-preview { inline-size:100%; aspect-ratio:4/3; object-fit:contain; border-radius:var(--r-sm); background:var(--bg-base); }
+.video-reference-name { min-inline-size:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--text-secondary); font-size:var(--fs-body-sm); }
 .video-upload-drop {
   position:relative; isolation:isolate;
   @apply tw:grid; place-items:center; @apply tw:gap-s-2 tw:min-h-[180px] tw:p-s-4;

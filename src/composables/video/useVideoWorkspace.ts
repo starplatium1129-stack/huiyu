@@ -3,15 +3,16 @@ import { useRoute, useRouter } from 'vue-router'
 import { canExecuteVideo, generationTask } from '@/utils/generationTask'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import {
-  fetchVideoJob, fetchVideoStatus, uploadVideoDriver,
-  type DrivingInput, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type VideoStatusResponse,
+  fetchVideoJob, fetchVideoStatus, uploadVideoDriver, REFERENCE_VIDEO_MODEL, WAN_720_MAX_SECONDS, WAN_720_DURATION_LIMIT,
+  type DrivingInput, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type VideoStatusResponse, type WanResolution,
 } from '@/api/videoApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { classifySDError } from '@/utils/sdError'
-import { useVideoStore } from '@/stores/videoStore'
+import { useVideoStore, type VideoReferenceImage } from '@/stores/videoStore'
 import { VIDEO_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { useVideoFrames } from '@/components/video/useVideoFrames'
+import { useVideoReferences } from '@/components/video/useVideoReferences'
 import { useVideoStudioDraft } from '@/components/video/useVideoStudioDraft'
 import { hasVideoPromptContent } from '@/components/video/videoPromptPresets'
 import type { VideoPromptDrafts, VideoPromptMode, VideoPromptPreviewRequest, VideoPromptRecipe, VideoPromptSource } from '../../../types/videoPrompt'
@@ -81,6 +82,7 @@ export function useVideoWorkspace() {
   const selectedModelId = ref('minimax-h3')
   const aspectRatio = ref<VideoDefaults['aspectRatio']>('landscape')
   const quality = ref<VideoDefaults['quality']>('standard')
+  const wanResolution = ref<WanResolution>(480)
   const steps = ref<4 | 8>(8)
   const videoAttention = ref<VideoAttention>('auto')
   const duration = ref<VideoDefaults['duration']>(3)
@@ -127,27 +129,32 @@ export function useVideoWorkspace() {
   const videoImageId = ref('')
   // ── 首尾帧过渡（FL2VA）状态：首帧可来自绘图页或本地上传，尾帧仅本地上传 ────
   const lastFrameImageId = ref('')
+  const referenceImages = ref<VideoReferenceImage[]>([])
+  const references = useVideoReferences(referenceImages)
 
   const activeModel = computed(() => status.value?.models.find(model => model.id === selectedModelId.value) || null)
   const h3 = useNativeH3Recipe(activeModel, videoAttention)
   const { choice: nativeH3Steps, lightVae: h3LightVae } = h3
-  const { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities } =
-    useVideoModeOptions(status, statusLoading, statusReadError, selectedMode, quality, activeModel)
+  const { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan } =
+    useVideoModeOptions(status, statusLoading, statusReadError, selectedMode, quality, activeModel, wanResolution)
   const driverKind = computed(() => selectedMode.value === 'image' ? activeModel.value?.drivingInput : undefined)
   const promptMode = computed<VideoPromptMode>(() => {
     if (driverKind.value === 'video') return 'motion-driver'
     if (driverKind.value === 'audio') return 'voice-driver'
-    return selectedMode.value === 'shots' ? 'text' : selectedMode.value
+    const mode = selectedMode.value
+    return mode === 'shots' || mode === 'reference' ? 'text' : mode
   })
   const emptyRecipe: VideoPromptRecipe = {}
+  const recipeMode = computed(() => selectedMode.value === 'reference' ? 'reference' : promptMode.value)
   const promptRecipe = computed<VideoPromptRecipe>({
-    get: () => promptRecipes.value[promptMode.value] ?? emptyRecipe,
-    set: value => { promptRecipes.value = { ...promptRecipes.value, [promptMode.value]: value } },
+    get: () => promptRecipes.value[recipeMode.value] ?? emptyRecipe,
+    set: value => { promptRecipes.value = { ...promptRecipes.value, [recipeMode.value]: value } },
   })
   const supportsGeneratedAudio = computed(() => activeModel.value?.supportsGeneratedAudio
-    ?? ['minimax-h3', 'ltx-2.3', 'ltx-2.5-distilled', 'kandinsky-6-lite-distill'].includes(selectedModelId.value))
+    ?? ['minimax-h3', REFERENCE_VIDEO_MODEL, 'ltx-2.3', 'ltx-2.5-distilled', 'kandinsky-6-lite-distill'].includes(selectedModelId.value))
   const supportsDialogueAndMusic = computed(() => supportsGeneratedAudio.value && selectedModelId.value !== 'kandinsky-6-lite-distill')
-  const supportsNegative = computed(() => activeModel.value?.supportsNegative ?? selectedModelId.value !== 'minimax-h3')
+  const supportsNegative = computed(() => activeModel.value?.supportsNegative
+    ?? !['minimax-h3', REFERENCE_VIDEO_MODEL].includes(selectedModelId.value))
   const promptContent = computed(() => hasVideoPromptContent(promptMode.value, promptRecipe.value, prompt.value))
   const promptSource = computed<VideoPromptSource>(() => ({
     prompt: prompt.value.trim(),
@@ -172,7 +179,7 @@ export function useVideoWorkspace() {
     if (options[0] && !options.some(option => option.id === aspectRatio.value)) aspectRatio.value = options[0].id
   })
   /** Readiness belongs to the selected video engine, independently of image services. */
-  const nativeVideo = computed(() => status.value?.provider === 'native')
+  const nativeVideo = computed(() => status.value?.provider === 'native' && selectedModelId.value !== REFERENCE_VIDEO_MODEL)
   const environmentState = computed(() => {
     if (statusLoading.value) return 'checking'
     if (statusReadError.value) return 'unconfirmed'
@@ -198,7 +205,9 @@ export function useVideoWorkspace() {
   })
   const h3Issue = computed(() => nativeVideo.value ? h3.issue.value : '')
   watch([durationOptions, duration], ([options, value]) => {
-    if (activeModel.value && options[0] && !options.includes(value)) duration.value = options[0]
+    if (activeModel.value && options[0] && !options.includes(value)) {
+      duration.value = wan.value && wanResolution.value === 720 ? WAN_720_MAX_SECONDS : options[0]
+    }
   })
   watch([qualities, quality], ([options, value]) => {
     if (options[0] && !options.some(option => option.id === value)) quality.value = options[0].id
@@ -265,9 +274,9 @@ export function useVideoWorkspace() {
   })
 
   const videoDraftTools = useVideoStudioDraft({
-    selectedMode, prompt, promptRecipes, negative, selectedModelId, aspectRatio, quality,
+    selectedMode, prompt, promptRecipes, negative, selectedModelId, aspectRatio, quality, wanResolution,
     steps, nativeH3Steps, videoAttention, h3LightVae, driver: driverSource, duration, camera, motion, seedText,
-    videoImageId, lastFrameImageId,
+    videoImageId, lastFrameImageId, referenceImages,
     onPersistError: (message) => { statusError.value = message },
   })
   const stopDraftWatch = videoDraftTools.startDraftWatch()
@@ -301,6 +310,7 @@ export function useVideoWorkspace() {
     if (mode === 'shots') return false
     if (mode === 'image' && !hasFirstFrame.value) return false
     if (mode === 'first-last-frame' && !firstFrameReady.value) return false
+    if (mode === 'reference' && (references.busy.value || !referenceImages.value.length)) return false
     return promptContent.value
       && prompt.value.length <= 4000
       && parsedSeed.value !== null
@@ -325,6 +335,7 @@ export function useVideoWorkspace() {
     if (statusReadError.value) return '请重新检测视频环境'
     if (unsupportedMode.value) return '当前引擎没有支持此模式的模型'
     if (activeModel.value && !activeModel.value.executable) return '当前模型暂不支持生成'
+    if (selectedMode.value === 'reference' && !activeModel.value?.available) return activeModel.value?.reason || '请准备参考图视频模型'
     if (!status.value?.online) return nativeVideo.value ? '先准备视频模型与运行环境' : '先启动 ComfyUI'
     if (!activeModel.value?.available) return '先安装本地视频权重'
     if (h3Issue.value) return h3Issue.value
@@ -333,6 +344,10 @@ export function useVideoWorkspace() {
       return hasFirstFrame.value ? '先上传一张尾帧图' : '先准备首帧与尾帧图'
     }
     if (selectedMode.value === 'image' && !hasFirstFrame.value) return '先带入一张首帧图'
+    if (selectedMode.value === 'reference') {
+      if (references.busy.value) return '正在保存参考图'
+      if (!referenceImages.value.length) return '先添加至少一张参考图'
+    }
     if (driverBusy.value) return '正在准备驱动素材'
     if (driverKind.value && !driver.value) return driverKind.value === 'audio' ? '请选择角色配音 WAV' : '请选择动作参考视频'
     if (uploadingImage.value) return '正在准备帧图'
@@ -351,7 +366,7 @@ export function useVideoWorkspace() {
     if (activeModel.value && !activeModel.value.executable) return '请在下方更换已支持的模型，当前镜头描述会保留。'
     if (!status.value?.online) return nativeVideo.value ? activeModel.value?.reason || '在控制面板准备原生运行环境后重新检测。' : '在控制面板启动 ComfyUI 后重新检测。'
     if (!activeModel.value?.available) return '请补齐右侧列出的模型文件。'
-    return ''
+    return wan.value && wanResolution.value === 720 ? WAN_720_DURATION_LIMIT : ''
   })
 
   async function reconnectVideo() {
@@ -410,13 +425,14 @@ export function useVideoWorkspace() {
   const commands = useVideoJobCommands({
     route, router, videoStore, submission, observation,
     job, submitting, cancelling, ownsTrackedTask, unboundTaskStatus, statusError, selectedTaskId,
-    selectedMode, selectedModelId, aspectRatio, quality, steps, videoAttention, nativeVideo,
+    selectedMode, selectedModelId, aspectRatio, quality, wanResolution, steps, videoAttention, nativeVideo,
     promptSource, parsedSeed, driver, h3Input: h3.input, canGenerate,
     isDisposed: () => disposed,
     isPageActive: () => pageActive,
     getSelectionVersion: () => selectionVersion,
     bumpSelectionVersion: () => ++selectionVersion,
-    checkOwner, resolveSubmitFrames, loadStatus, reconnectVideo, retrySelectedJob,
+    checkOwner, resolveSubmitFrames: (mode, signal) => mode === 'reference' ? references.resolve(signal) : resolveSubmitFrames(mode, signal),
+    loadStatus, reconnectVideo, retrySelectedJob,
   })
   const { submitVideo, cancelJob } = commands
 
@@ -514,9 +530,10 @@ export function useVideoWorkspace() {
     archiveStatus, archiveState, statusLoading, loadStatus, modes, selectedMode, nativeVideo,
     modeBadge, unsupportedMode, t8State, status, videoImageUrl, clearFirstFrame, hasFirstFrame, hasLastFrame,
     uploadingImage, handleFrameFile, lastFrameUrl, clearLastFrame, prompt, promptMode, promptRecipe, promptPreviewRequest,
+    referenceImages, references,
     supportsGeneratedAudio, supportsDialogueAndMusic, supportsNegative, aspectOptions,
     aspectRatio, aspectSize, motion, motionOptions,
-    quality, qualities, durationOptions, duration, activeModel, steps, nativeH3Steps, h3Steps: h3.steps,
+    quality, qualities, durationOptions, duration, wan, wanResolution, activeModel, steps, nativeH3Steps, h3Steps: h3.steps,
     h3DefaultSteps: h3.defaultSteps, h3Issue, videoAttention, h3LightVae, negative,
     seedText, canGenerate, submitTitle, submitDescription, submitVideo, submitting,
     environmentState, environmentLabel, statusError: statusFeedback, selectedModelId, job, jobStatusLabel,

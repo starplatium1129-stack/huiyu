@@ -4,6 +4,7 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -326,7 +327,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                 <label class="field-label" for="brushSizeInput">画笔大小 <span class="param-value">{{ brushSize }} px</span></label>
                 <span class="wheel-shortcut-hint">Alt+滚轮</span>
               </div>
-              <input id="brushSizeInput" v-model.number="brushSize" class="slider" type="range" min="8" max="96" step="4" />
+              <StudioSlider id="brushSizeInput" v-model="brushSize" class="slider" compact :show-value="false" :min="8" :max="96" :step="4" aria-label="画笔大小" :value-text="`${brushSize} px`" />
               <div class="mask-action-btns">
                 <StudioTooltip anchor content="撤销上一步笔画 (Ctrl+Z)">
                   <button

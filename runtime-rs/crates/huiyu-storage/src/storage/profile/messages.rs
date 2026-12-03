@@ -85,19 +85,44 @@ pub(in crate::storage) fn decode(db: &Connection, mut value: Value) -> Result<Va
         return Ok(value);
     }
     let mut header = value["header"].take();
-    let mut lookup = db.prepare_cached("SELECT body FROM chat_message_records WHERE id=?")?;
+    let mut needed = Vec::new();
+    lists(&mut header, |list, _| {
+        let ids = list["$messages"]
+            .as_array()
+            .ok_or_else(|| invalid("Invalid message index"))?;
+        for id in ids {
+            let key = id
+                .as_str()
+                .ok_or_else(|| invalid("Invalid message reference"))?;
+            needed.push(key.to_owned());
+        }
+        Ok(())
+    })?;
+    let mut bodies: HashMap<String, String> = HashMap::with_capacity(needed.len());
+    if !needed.is_empty() {
+        let mut lookup = db.prepare_cached(
+            "SELECT id, body FROM chat_message_records WHERE id IN (SELECT value FROM json_each(?1))",
+        )?;
+        for chunk in needed.chunks(4096) {
+            let mut rows = lookup.query([serde_json::to_string(chunk)?])?;
+            while let Some(row) = rows.next()? {
+                bodies.insert(row.get(0)?, row.get(1)?);
+            }
+        }
+    }
     lists(&mut header, |list, _| {
         let ids = list["$messages"]
             .as_array()
             .ok_or_else(|| invalid("Invalid message index"))?;
         let mut messages = Vec::with_capacity(ids.len());
         for id in ids {
-            let body: String = lookup.query_row(
-                [id.as_str()
-                    .ok_or_else(|| invalid("Invalid message reference"))?],
-                |r| r.get(0),
-            )?;
-            messages.push(serde_json::from_str::<Value>(&body)?);
+            let key = id
+                .as_str()
+                .ok_or_else(|| invalid("Invalid message reference"))?;
+            let body = bodies
+                .get(key)
+                .ok_or(rusqlite::Error::QueryReturnedNoRows)?;
+            messages.push(serde_json::from_str::<Value>(body)?);
         }
         *list = Value::Array(messages);
         Ok(())

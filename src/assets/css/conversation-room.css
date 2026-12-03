@@ -40,30 +40,7 @@
 .room-volume { @apply tw:flex tw:items-center tw:gap-s-2 tw:text-secondary tw:text-label; }
 .room-volume span { @apply tw:inline-flex tw:items-baseline tw:gap-s-1; }
 .room-volume small { @apply tw:text-muted tw:text-label-xs; }
-.room-volume input[type="range"] {
-  @apply tw:w-[96px] tw:h-[24px] tw:m-0;
-  border: 0;
-  outline: 0;
-  background: linear-gradient(to bottom, transparent 10px, var(--border-strong) 10px 14px, transparent 14px);
-  -webkit-appearance: none;
-  appearance: none;
-}
-.room-volume input[type="range"]::-webkit-slider-thumb {
-  @apply tw:w-[14px] tw:h-[14px];
-  border: 2px solid var(--bg-surface);
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: var(--shadow-sm);
-  -webkit-appearance: none;
-}
-.room-volume input[type="range"]::-moz-range-thumb {
-  @apply tw:w-[10px] tw:h-[10px];
-  border: 2px solid var(--bg-surface);
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: var(--shadow-sm);
-}
-.room-volume input[type="range"]:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+.room-volume-slider { @apply tw:w-[108px] tw:min-w-0; }
 .room-surface .chat-list { @apply tw:p-s-4; padding-inline:clamp(var(--s-3),3cqi,var(--s-6)); gap:var(--s-4); scrollbar-gutter:stable; @apply tw:min-h-0; overscroll-behavior:contain; background:var(--bg-surface); }
 .room-surface .chat-empty { flex-shrink:0; width:100%; max-width:540px; margin:auto; padding:var(--s-4); color:var(--text-primary); font:400 var(--fs-body)/var(--lh-body) var(--font-sans); }
 .room-surface .chat-empty-greeting { text-align:start; }

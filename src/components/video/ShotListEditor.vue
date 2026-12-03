@@ -62,7 +62,7 @@
           </div>
         </div>
         <div class="shot-toolbar-shell">
-          <div class="shot-toolbar shot-toolbar-primary tw:p-s-2 tw:rounded-lg" data-fluid-glass>
+          <div class="shot-toolbar shot-toolbar-primary tw:p-s-2 tw:rounded-lg">
             <button class="btn btn-primary btn-sm" type="button" :disabled="batchActive || submitting" @click="addShot"><ArchiveIcon name="plus" />添加镜头</button>
             <button class="btn btn-ghost btn-sm" type="button" :disabled="!shots.length || submitting || firstFrameBusy" @click="openProjectImport"><ArchiveIcon name="folder" />转入创作项目</button>
             <StudioTooltip anchor content="写个故事梗概，AI 直接生成完整分镜表（无首帧纯文字 T2VA 也可生成）">

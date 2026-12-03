@@ -17,13 +17,16 @@ use serde_json::json;
 use std::{
     net::SocketAddr,
     path::PathBuf,
-    sync::Arc,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
 };
-use tokio::sync::Mutex;
+use tokio::sync::RwLock;
 use tokio_util::sync::CancellationToken;
 
 type Result<T> = std::result::Result<T, ApiError>;
-type ReaderState = Arc<Mutex<Option<Reader>>>;
+type ReaderState = Arc<RwLock<Option<Arc<Reader>>>>;
 
 fn unavailable() -> ApiError {
     ApiError::new(503, "REFERENCE_UNAVAILABLE", "参考档案暂不可用")
@@ -52,8 +55,8 @@ pub fn router() -> Router<AppState> {
         .route("/api/character-reference-profile/{id}/", get(profile))
         .route("/data/character-reference-view.json", get(view))
         .route("/character-references/{*file}", get(assets::serve))
-        .layer(Extension(Arc::new(Mutex::new(None::<Reader>))))
-        .layer(Extension(Arc::new(tokio::sync::Semaphore::new(4))))
+        .layer(Extension(Arc::new(RwLock::new(None::<Arc<Reader>>))))
+        .layer(Extension(Arc::new(tokio::sync::Semaphore::new(8))))
 }
 
 async fn profile(
@@ -122,30 +125,47 @@ async fn with_reader<T: Send + 'static>(
     root: PathBuf,
     app_root: PathBuf,
     shutdown: &CancellationToken,
-    operation: impl FnOnce(&mut Reader, &CancellationToken) -> Result<T> + Send + 'static,
+    operation: impl FnOnce(&Reader, &CancellationToken) -> Result<T> + Send + 'static,
 ) -> Result<T> {
     let cancelled = shutdown.child_token();
     let _cancel = cancelled.clone().drop_guard();
     let work = async {
-        // Waiting for the shared reader must not occupy Tokio's blocking pool:
-        // first-use release verification can be much slower than ordinary reads.
-        let mut slot =
-            tokio::time::timeout(std::time::Duration::from_secs(30), readers.lock_owned())
+        let existing = {
+            let slot = tokio::time::timeout(std::time::Duration::from_secs(30), readers.read())
                 .await
                 .map_err(|_| unavailable())?;
+            slot.clone()
+        };
+        let reader = match existing {
+            Some(reader) => reader,
+            None => {
+                let mut slot =
+                    tokio::time::timeout(std::time::Duration::from_secs(30), readers.write())
+                        .await
+                        .map_err(|_| unavailable())?;
+                if let Some(reader) = slot.clone() {
+                    reader
+                } else {
+                    let worker_cancel = cancelled.clone();
+                    let (init_root, init_app_root) = (root.clone(), app_root.clone());
+                    let reader = tokio::task::spawn_blocking(move || {
+                        check_cancel(&worker_cancel)?;
+                        let reader =
+                            Reader::new(init_root, reference_root(&init_app_root), &worker_cancel)?;
+                        check_cancel(&worker_cancel)?;
+                        Ok::<_, ApiError>(Arc::new(reader))
+                    })
+                    .await
+                    .map_err(|_| unavailable())??;
+                    *slot = Some(reader.clone());
+                    reader
+                }
+            }
+        };
         let worker_cancel = cancelled.clone();
         tokio::task::spawn_blocking(move || {
-            // Keep the guard in the worker even if the HTTP future is dropped.
-            // A queued blocking job can then skip all I/O after cancellation;
-            // a running filesystem call retains exclusive access until it ends.
             check_cancel(&worker_cancel)?;
-            if slot.is_none() {
-                let reader = Reader::new(root, reference_root(&app_root), &worker_cancel)?;
-                // An abandoned first request must not cache partial initialization.
-                check_cancel(&worker_cancel)?;
-                *slot = Some(reader);
-            }
-            let result = operation(slot.as_mut().unwrap(), &worker_cancel);
+            let result = operation(&reader, &worker_cancel);
             check_cancel(&worker_cancel)?;
             result
         })
@@ -162,7 +182,7 @@ struct Reader {
     app_root: PathBuf,
     reference_root: Option<PathBuf>,
     release: Option<release::Release>,
-    blocked: bool,
+    blocked: AtomicBool,
 }
 
 impl Reader {
@@ -181,20 +201,20 @@ impl Reader {
                 app_root,
                 reference_root,
                 release: release.flatten(),
-                blocked: false,
+                blocked: AtomicBool::new(false),
             },
             Err(_) => Self {
                 app_root,
                 reference_root,
                 release: None,
-                blocked: true,
+                blocked: AtomicBool::new(true),
             },
         })
     }
 
-    fn read(&mut self, id: Option<&str>, cancel: &CancellationToken) -> Result<Option<Response>> {
+    fn read(&self, id: Option<&str>, cancel: &CancellationToken) -> Result<Option<Response>> {
         check_cancel(cancel)?;
-        if self.blocked {
+        if self.blocked.load(Ordering::Acquire) {
             return Err(invalid_release());
         }
         if let Some(release) = &self.release {
@@ -204,7 +224,7 @@ impl Reader {
             return match result {
                 Ok(value) => Ok(value.map(|profile| Json(profile).into_response())),
                 Err(_) => {
-                    self.blocked = true;
+                    self.blocked.store(true, Ordering::Release);
                     Err(invalid_release())
                 }
             };

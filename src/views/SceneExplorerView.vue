@@ -36,7 +36,7 @@
     </section>
 
     <!-- 单行主工具栏：移出 scene-atlas 成为直接子元素，长列表滚动时可平滑吸顶。 -->
-    <div class="browse-toolbar scene-toolbar">
+    <div class="browse-toolbar scene-toolbar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
       <div id="scenePersonalViews" class="scene-personal-nav studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="我的场景视图">
         <AnimatedSelection />
         <button type="button"
@@ -243,6 +243,7 @@ import SceneStoryDialog from '@/components/scene/SceneStoryDialog.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'

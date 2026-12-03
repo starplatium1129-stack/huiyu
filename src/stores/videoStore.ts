@@ -60,7 +60,12 @@ export interface StagedScenarioAct {
 // 图片本体不入草稿：首帧/尾帧只记耐久图片 ID，恢复时重读预览；
 // 每次明确生成再从原图/工作区引用确认受控输入，受控名不作恢复凭据。
 
-/** 单任务模式（文字/图生/首尾帧）的编辑草稿。 */
+export interface VideoReferenceImage {
+  imageId: string
+  name: string
+}
+
+/** 单任务视频的编辑草稿。 */
 export interface VideoDraftPayload {
   mode: string
   prompt: string
@@ -69,6 +74,7 @@ export interface VideoDraftPayload {
   modelId: string
   aspectRatio: string
   quality: string
+  wanResolution?: import('@/api/videoApi').WanResolution
   steps: number
   nativeH3Steps?: import('@/api/videoApi').H3StepChoice
   videoAttention?: import('@/api/videoApi').VideoAttention
@@ -84,6 +90,7 @@ export interface VideoDraftPayload {
   importSourceImageId?: string
   /** 尾帧 IndexedDB 图片 id（空串=未带图）。 */
   lastFrameImageId: string
+  referenceImages?: VideoReferenceImage[]
   updatedAt: number
 }
 

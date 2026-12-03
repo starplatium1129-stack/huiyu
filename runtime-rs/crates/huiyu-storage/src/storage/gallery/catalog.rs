@@ -1,5 +1,6 @@
 use super::*;
 
+#[derive(Clone)]
 pub(in crate::storage) struct CatalogCache {
     revision: i64,
     projects: String,
@@ -13,23 +14,30 @@ fn generation(c: &Context) -> Result<Value> {
         result[field] = json!([]);
         missing.insert(field.to_owned(), 0i64);
     }
-    // One traversal supplies all six dimensions, including empty arrays.
-    let mut statement = c.db.prepare_cached("SELECT f.key,v.value,count(*) FROM artwork_gallery_index g,json_each(g.facets,'$.generation') f LEFT JOIN json_each(f.value) v ON 1 GROUP BY f.key,v.value ORDER BY f.key,count(*) DESC,v.value")?;
+    let mut statement = c.db.prepare_cached(
+        "SELECT facet_kind,facet_value,count(*)
+         FROM artwork_gallery_facets
+         WHERE facet_kind IN ('generation.engine','generation.model','generation.outfit','generation.seed','generation.size','generation.reviewState','generation_missing')
+         GROUP BY facet_kind,facet_value
+         ORDER BY facet_kind,count(*) DESC,facet_value",
+    )?;
     let mut rows = statement.query([])?;
     while let Some(row) = rows.next()? {
         c.check_cancel()?;
-        let field: String = row.get(0)?;
-        let Some(absent) = missing.get_mut(&field) else {
-            continue;
-        };
+        let kind: String = row.get(0)?;
+        let value: String = row.get(1)?;
         let count: i64 = row.get(2)?;
-        if let Some(value) = row.get::<_, Option<String>>(1)? {
-            result[&field]
+        if kind == "generation_missing" {
+            if let Some(absent) = missing.get_mut(&value) {
+                *absent = count;
+            }
+        } else if let Some(field) = kind.strip_prefix("generation.")
+            && missing.contains_key(field)
+        {
+            result[field]
                 .as_array_mut()
                 .unwrap()
                 .push(json!({"value":format!("v:{value}"),"count":count}));
-        } else {
-            *absent = count;
         }
     }
     for field in FIELDS {
@@ -41,10 +49,12 @@ fn generation(c: &Context) -> Result<Value> {
     Ok(result)
 }
 
-fn buckets(c: &Context, path: &str) -> Result<Value> {
-    let mut stmt = c.db.prepare(&format!("SELECT value,count(*) FROM artwork_gallery_index,json_each(facets,'$.{path}') GROUP BY value ORDER BY count(*) DESC,value"))?;
+fn buckets(c: &Context, kind: &str) -> Result<Value> {
+    let mut stmt = c.db.prepare_cached(
+        "SELECT facet_value,count(*) FROM artwork_gallery_facets WHERE facet_kind=?1 GROUP BY facet_value ORDER BY count(*) DESC,facet_value",
+    )?;
     let values = stmt
-        .query_map([], |r| {
+        .query_map([kind], |r| {
             Ok(json!({"value":r.get::<_,String>(0)?,"count":r.get::<_,i64>(1)?}))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
@@ -86,9 +96,12 @@ fn grouped(
 pub(in crate::storage) fn read(c: &Context) -> Result<Value> {
     let revision = artwork_index::revision(c)?;
     let projects = project_version(c)?;
-    if let Some(cache) = c.gallery_catalog.borrow().as_ref()
-        && cache.revision == revision
-        && cache.projects == projects
+    if let Some(cache) = c
+        .gallery_catalog
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .as_ref()
+        .filter(|cache| cache.revision == revision && cache.projects == projects)
     {
         return Ok(cache.value.clone());
     }
@@ -99,7 +112,13 @@ pub(in crate::storage) fn read(c: &Context) -> Result<Value> {
         "SELECT p.id_key AS group_id,g.id_key,g.time FROM projects p JOIN project_artworks m ON m.project_key=p.id_key JOIN artwork_gallery_index g ON g.id_key=m.artwork_key JOIN artwork_read_index i ON i.id_key=g.id_key WHERE json_type(p.body,'$.smartRule') IS NULL",
         &mut covers,
     )?;
-    let mut characters = grouped(c, "SELECT COALESCE(j.value,'__unassigned__') AS group_id,g.id_key,g.time FROM artwork_gallery_index g JOIN artwork_read_index i USING(id_key) LEFT JOIN json_each(g.facets,'$.characters') j ON 1", &mut covers)?.into_values().collect::<Vec<_>>();
+    let mut characters = grouped(
+        c,
+        "SELECT CASE WHEN f.facet_kind='characters_unassigned' THEN '__unassigned__' ELSE f.facet_value END AS group_id,f.id_key,f.time FROM artwork_gallery_facets f WHERE f.facet_kind IN ('characters','characters_unassigned')",
+        &mut covers,
+    )?
+    .into_values()
+    .collect::<Vec<_>>();
     characters.sort_by(|a, b| {
         (a["id"] == "__unassigned__")
             .cmp(&(b["id"] == "__unassigned__"))
@@ -133,7 +152,9 @@ pub(in crate::storage) fn read(c: &Context) -> Result<Value> {
     let value = json!({"revision":revision,"projectsVersion":projects,"total":count(c,&Filter::default())?,
         "favoriteCount":count(c,&filter(c,&json!({"favoriteOnly":true}))?)?,"tags":buckets(c,"tags")?,"generation":generation,
         "albums":albums,"characters":characters,"covers":covers.into_values().collect::<Vec<_>>()});
-    *c.gallery_catalog.borrow_mut() = Some(CatalogCache {
+    *c.gallery_catalog
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(CatalogCache {
         revision,
         projects,
         value: value.clone(),

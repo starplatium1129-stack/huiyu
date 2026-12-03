@@ -24,7 +24,7 @@
           </StudioTooltip>
         </div>
       </div>
-      <section v-if="category" class="orbit-selection" :class="{ 'orbit-selection-compact': compact }" :aria-label="categoryLabel">
+      <section v-if="category" class="orbit-selection" :class="{ 'orbit-selection-compact': compact }" data-fluid-glass="regular" data-liquid-only v-glass-optics :aria-label="categoryLabel">
         <header>
           <button type="button" aria-label="返回常用操作" @click="category = null"><ArchiveIcon name="chevron-down" /></button>
           <strong>{{ categoryLabel }}</strong><span>{{ options.length }} 项</span>
@@ -44,7 +44,7 @@
           <button class="btn btn-ghost btn-sm" type="button" aria-label="下一页" :disabled="page + 1 === pages" @click="page++">下一页</button>
         </footer>
       </section>
-      <p v-if="feedback || category === 'motions' && controls?.hint" class="orbit-feedback" role="status">{{ feedback || controls?.hint }}</p>
+      <p v-if="feedback || category === 'motions' && controls?.hint" class="orbit-feedback" data-fluid-glass="regular" data-liquid-only v-glass-optics role="status">{{ feedback || controls?.hint }}</p>
     </section>
   </FluidTransition>
   <AsyncPanel v-if="characterOpener" class="orbit-picker-loader" :loader="loadCharacterDialog" label="角色列表">
@@ -70,6 +70,7 @@ import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { useWindowSize } from '@vueuse/core'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import FluidTransition from './visual/FluidTransition.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import AsyncPanel from './ui/AsyncPanel.vue'
 import StudioTooltip from './ui/StudioTooltip.vue'
 import type { ArchiveIconName } from './visual/icons/types'

@@ -388,8 +388,56 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     async patchArtwork(id, patch) { return { updated: Boolean((await mutate('patchArtwork', id, { patch }))?.changed) } },
     async patchArtworks(patches) {
       if (!patches.length) return
+      const items = structuredClone(patches)
       const session = writeSession()
-      for (const { id, patch } of structuredClone(patches)) await mutate('patchArtwork', id, { patch }, session)
+      if (items.length === 1) {
+        await mutate('patchArtwork', items[0].id, { patch: items[0].patch }, session)
+        return
+      }
+      const key = (id: string | number) => String(id).trim()
+      const uniqueIds = [...new Map(items.map(item => [key(item.id), item.id])).values()]
+      const revisions = new Map<string, number>()
+      for (let offset = 0; offset < uniqueIds.length; offset += 200) {
+        const chunk = uniqueIds.slice(offset, offset + 200)
+        const rows = await readArtworkRevisions(chunk, session)
+        rows.forEach((row, index) => {
+          if (row) revisions.set(key(chunk[index]), row.revision)
+        })
+      }
+      const applyOne = async (item: { id: string | number; patch: Record<string, unknown> }) => {
+        checkWriteSession(session)
+        const itemKey = key(item.id)
+        const expectedRevision = revisions.get(itemKey)
+        if (expectedRevision === undefined) {
+          invalidateSnapshots()
+          return
+        }
+        await writeArtworkCommand({
+          patch: item.patch,
+          kind: 'patchArtwork',
+          id: item.id,
+          operationId: crypto.randomUUID(),
+          expectedRevision,
+        }, value => {
+          if (typeof value.changed !== 'boolean') throw new Error('作品操作回执无效')
+          const artwork = parseArtworkRow(value.artwork, item.id)
+          if (!artwork || (value.changed && artwork.revision !== value.revision)) throw new Error('作品操作回执无效')
+          revisions.set(itemKey, artwork.revision)
+          return value as Receipt
+        })
+      }
+      if (uniqueIds.length === items.length) {
+        let cursor = 0
+        const concurrency = Math.min(6, items.length)
+        await Promise.all(Array.from({ length: concurrency }, async () => {
+          while (cursor < items.length) {
+            const item = items[cursor++]
+            await applyOne(item)
+          }
+        }))
+      } else {
+        for (const item of items) await applyOne(item)
+      }
     },
     async softDeleteArtwork(id) { return { deleted: Boolean((await mutate('softDeleteArtwork', id))?.changed) } },
     softDeleteArtworks,

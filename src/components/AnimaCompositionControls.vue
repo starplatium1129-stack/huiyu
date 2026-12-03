@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import AnimaCompositionRegions from '@/components/AnimaCompositionRegions.vue'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import type { AnimaCompositionSession } from '@/composables/generation/useAnimaComposition'
@@ -74,7 +75,7 @@ onBeforeUnmount(() => { attached = false; close() })
               <p class="composition-help">PNG / JPEG / WebP · ≤ 16 MiB</p>
               <fieldset v-if="sketch" class="composition-sketch-settings" :disabled="locked || !!sketchIssue">
                 <legend class="sr-only">草图引导参数</legend>
-                <label class="composition-field"><span>控制强度 <output>{{ Number(sketchSettings.strength).toFixed(2) }}</output></span><input v-model.number="sketchSettings.strength" type="range" min="0" max="2" step="0.05" /></label>
+                <StudioSlider v-model="sketchSettings.strength" compact label="控制强度" :min="0" :max="2" :step="0.05" :format-value="v => v.toFixed(2)" />
                 <div class="composition-proportions">
                   <label class="composition-field"><span>开始比例</span><input v-model.number="sketchSettings.start" type="number" min="0" max="1" step="0.05" /></label>
                   <label class="composition-field"><span>结束比例</span><input v-model.number="sketchSettings.end" type="number" min="0" max="1" step="0.05" /></label>

@@ -1,6 +1,6 @@
 import { ApiClientError, apiClient } from './client'
 import { acceptVideoRequest, cancelVideoRequest, videoJobResponse } from './videoRequests'
-import { fetchVideoStatus, uploadStudioDialogueAudio, uploadVideoImage, type VideoJob } from './videoApi'
+import { fetchVideoStatus, uploadStudioDialogueAudio, uploadVideoImage, WAN_720_DURATION_LIMIT, WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type VideoJob } from './videoApi'
 import { hasRuntimeTasks } from '../platform/desktop/runtime'
 import {
   decodeStudioVideoBoard,
@@ -19,7 +19,7 @@ import { tempResultOwner, sameTempResultOwner } from '@/utils/tempResult'
 import { imageBlobDigest } from '@/utils/imageMedia'
 import type { StudioProjectRepository } from '@/storage/studioProjectRepository'
 
-const wan = 'wan2.2-i2v-a14b-gguf'
+const wan = WAN_A14B_VIDEO_MODEL
 const portrait = 'musetalk-1.5'
 const modelFor = (mode: StudioVideoRun['settings']['mode']) => (mode === 'dialogue' ? portrait : wan)
 const templates: StudioVideoTemplate[] = [
@@ -320,6 +320,7 @@ export function captureBrowserStudioVideoApi(
     )
       throw rejected('镜头资料已改变，请重新核对首尾帧。')
     const { mode, camera, motion, quality, resolution, seconds } = choice
+    if (mode !== 'dialogue' && resolution === 720 && seconds > WAN_720_MAX_SECONDS) throw rejected(WAN_720_DURATION_LIMIT)
     const seed = choice.seed ?? crypto.getRandomValues(new Uint32Array(1))[0] >>> 1
     const prompt = choice.prompt?.trim() || shot.prompt.trim() || shot.title
     const lastId = mode === 'first-last' ? shot.lastVersionId : null

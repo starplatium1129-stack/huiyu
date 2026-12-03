@@ -1,5 +1,6 @@
 import { computed, shallowRef, ref, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
+import { WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type WanResolution } from '@/api/videoApi'
 import { DirectRequestRejected } from '@/api/directImageApi'
 import { TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { hasRuntimeTasks } from '@/api/runtimeTasks'
@@ -43,11 +44,14 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
 export function useVideoModeOptions(
   status: Ref<VideoStatusResponse | null>, statusLoading: Ref<boolean>, statusReadError: Ref<string>,
   selectedMode: Ref<StudioMode>, quality: Ref<VideoDefaults['quality']>, activeModel: Readonly<Ref<VideoModelStatus | null>>,
+  wanResolution: Ref<WanResolution>,
 ) {
+  const wan = computed(() => activeModel.value?.id === WAN_A14B_VIDEO_MODEL)
   const modes: Array<{ id: StudioMode; label: string; icon: ArchiveIconName }> = [
     { id: 'text', label: '文字成片', icon: 'play' },
     { id: 'image', label: '图片动起来', icon: 'image' },
     { id: 'first-last-frame', label: '首尾帧过渡', icon: 'gallery' },
+    { id: 'reference', label: '参考图生视频', icon: 'image' },
     { id: 'shots', label: '分镜短片', icon: 'gallery' },
   ]
 
@@ -93,19 +97,26 @@ export function useVideoModeOptions(
   })
 
   const qualities = computed(() => (status.value?.qualities ?? []).filter(item =>
-    !activeModel.value?.qualities || activeModel.value.qualities.includes(item.id)))
+    (!activeModel.value?.qualities || activeModel.value.qualities.includes(item.id)) && (!wan.value || item.id !== 'fast')))
   const activeQuality = computed(() => qualities.value.find(item => item.id === quality.value))
 
   const aspectSize = computed(() => (id: string) => {
     if (id === 'original') return '自动匹配'
+    if (wan.value) {
+      const short = wanResolution.value, long = short === 720 ? 1280 : 832, square = short === 720 ? 960 : 624
+      if (id === 'square') return `${square} × ${square}`
+      return id === 'portrait' ? `${short} × ${long}` : `${long} × ${short}`
+    }
     const canvas = activeModel.value?.canvases?.[id]
     if (canvas) return canvas.join(' × ')
     return activeQuality.value?.sizes[id] ?? ''
   })
 
-  const durationOptions = computed<Array<VideoDefaults['duration']>>(() =>
-    activeModel.value?.durations ?? (activeModel.value?.id === 'minimax-h3' ? [3, 5, 10, 15] : [3, 5]))
-  return { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities }
+  const durationOptions = computed<Array<VideoDefaults['duration']>>(() => {
+    const options = activeModel.value?.durations ?? (activeModel.value?.id === 'minimax-h3' ? [3, 5, 10, 15] : [3, 5])
+    return wan.value && wanResolution.value === 720 ? options.filter(seconds => seconds <= WAN_720_MAX_SECONDS) : options
+  })
+  return { modes, modeBadge, unsupportedMode, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan }
 }
 
 type Result = VideoJob | VideoBatch

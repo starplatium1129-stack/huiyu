@@ -29,7 +29,7 @@ export interface PromptTagEntry {
   verification?: PromptTagVerification
 }
 
-const lookupKey = (value: string) => value.trim().toLowerCase().replace(/[\s_]+/g, '_')
+export const lookupKey = (value: string) => value.trim().toLowerCase().replace(/[\s_]+/g, '_')
 
 export function createPromptTagDictionary(catalog: readonly PromptTagSource[]) {
   const entries = new Map<string, PromptTagEntry>()

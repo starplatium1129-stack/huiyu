@@ -2,7 +2,7 @@
   <div v-content-motion:fade="pb.isPopular" class="panel step-panel" id="stepScene">
     <template v-if="pb.isPopular">
       <!-- Blueprint 是内部数据结构的名字，不该出现在用户看得见的标题上 -->
-      <div class="panel-title">场景建议<span v-if="pb.popularBlueprintReady && !pb.popularBlueprintLoading" class="scene-count-badge">{{ popularBlueprintPool.length }}</span></div>
+      <div class="panel-title scene-panel-head"><span>场景建议</span><span v-if="pb.popularBlueprintReady && !pb.popularBlueprintLoading" class="scene-count-badge">{{ popularBlueprintPool.length }}</span></div>
       <PopularBlueprintPicker
         :pool="popularBlueprintPool"
         :categories="blueprintCategories"
@@ -214,7 +214,12 @@ const emit = defineEmits<{
 .pb .scene-card-meta > span { padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-sm); font-size:var(--fs-label-xs); line-height:var(--lh-label); }
 .pb .scene-core-mark { color:var(--accent); background:var(--accent-soft); font-weight:600; }
 .pb .scene-cat-tag { color:var(--text-secondary); background:var(--bg-base); }
-.pb .scene-count-badge { color:var(--text-secondary); font-weight:600; }
+.pb .scene-panel-head { display:inline-flex; align-items:center; gap:var(--s-2); }
+.pb .scene-count-badge {
+  display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 var(--s-2);
+  border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-elevated);
+  color:var(--text-secondary); font:600 var(--fs-mono-xs)/1 var(--font-mono); font-variant-numeric:tabular-nums;
+}
 @media (hover:hover) and (pointer:fine) { .pb button.scene-card:hover:not(:focus-visible) { transform:translateY(-2px); border-color:var(--border-strong); box-shadow:var(--shadow-sm); } }
 @media (prefers-reduced-motion:reduce) { :root:not([data-motion='full']) .pb button.scene-card { transition:none; transform:none; } }
 :root:is([data-motion='reduce'],[data-motion='reduced']) .pb button.scene-card { transition:none; transform:none; }

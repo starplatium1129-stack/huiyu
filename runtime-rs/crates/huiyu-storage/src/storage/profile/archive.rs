@@ -9,15 +9,33 @@ pub(in crate::storage) fn decode(db: &Connection, value: Value) -> Result<Value>
     let branches = value["archived"]
         .as_object()
         .ok_or_else(|| invalid("Invalid archive chunk manifest"))?;
+    let mut hashes = Vec::new();
+    for groups in branches.values() {
+        for chunks in groups
+            .as_array()
+            .ok_or_else(|| invalid("Invalid archive groups"))?
+        {
+            for hash in chunks
+                .as_array()
+                .ok_or_else(|| invalid("Invalid archive chunks"))?
+            {
+                let hash = hash
+                    .as_str()
+                    .filter(|hash| media::valid_hash(hash))
+                    .ok_or_else(|| invalid("Invalid archive chunk digest"))?;
+                hashes.push(hash.to_owned());
+            }
+        }
+    }
+    let mut chunk_map = fetch_chunks(db, &hashes)?;
     let mut archived = serde_json::Map::new();
-    let mut lookup = db.prepare_cached("SELECT body FROM profile_archive_chunks WHERE hash=?")?;
     for (id, groups) in branches {
         let mut messages = Vec::new();
         for chunks in groups
             .as_array()
             .ok_or_else(|| invalid("Invalid archive groups"))?
         {
-            let text = join(&mut lookup, chunks)?;
+            let text = join_cached(&mut chunk_map, chunks)?;
             let Value::Array(mut group) = serde_json::from_str(&text)? else {
                 return Err(invalid("Invalid archive messages"));
             };
@@ -26,6 +44,47 @@ pub(in crate::storage) fn decode(db: &Connection, value: Value) -> Result<Value>
         archived.insert(id.clone(), Value::Array(messages));
     }
     Ok(json!({"version":value["version"],"archived":archived,"revisions":value["revisions"]}))
+}
+fn fetch_chunks(db: &Connection, hashes: &[String]) -> Result<HashMap<String, String>> {
+    let mut map = HashMap::with_capacity(hashes.len());
+    if hashes.is_empty() {
+        return Ok(map);
+    }
+    let mut lookup = db.prepare_cached(
+        "SELECT hash, body FROM profile_archive_chunks WHERE hash IN (SELECT value FROM json_each(?1))",
+    )?;
+    for chunk in hashes.chunks(4096) {
+        let mut rows = lookup.query([serde_json::to_string(chunk)?])?;
+        while let Some(row) = rows.next()? {
+            let hash: String = row.get(0)?;
+            let data: String = row.get(1)?;
+            if canonical::digest(data.as_bytes()) != hash {
+                return Err(invalid("Chat archive chunk digest mismatch"));
+            }
+            map.insert(hash, data);
+        }
+    }
+    Ok(map)
+}
+fn join_cached(chunks_map: &mut HashMap<String, String>, chunks: &Value) -> Result<String> {
+    let mut text = String::new();
+    for hash in chunks
+        .as_array()
+        .ok_or_else(|| invalid("Invalid archive chunks"))?
+    {
+        let hash = hash
+            .as_str()
+            .filter(|hash| media::valid_hash(hash))
+            .ok_or_else(|| invalid("Invalid archive chunk digest"))?;
+        let data = chunks_map.get(hash).ok_or_else(|| {
+            conflict(
+                "ARCHIVE_CHUNK_MISSING",
+                "Chat archive chunk is missing; retry the save",
+            )
+        })?;
+        text.push_str(data);
+    }
+    Ok(text)
 }
 fn join(lookup: &mut rusqlite::CachedStatement<'_>, chunks: &Value) -> Result<String> {
     let mut text = String::new();

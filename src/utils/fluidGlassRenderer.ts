@@ -1,51 +1,155 @@
-import type { LensDimensions } from './fluidGlassLens.worker'
 import { observeGlassSurfaces } from './fluidGlass'
 import { listenMotionChanges, prefersReducedMotion } from './motionPreference'
 
-const CHROME_SELECTOR = [
-  '.companion-toolbar',
-  '.gallery-selection-dock[data-fluid-glass]',
-  '.gallery-orbit-navigation[data-fluid-glass]',
-  '.drawing-jump-links[data-fluid-glass]',
-  '.viewer-close[data-fluid-glass]',
-  '.viewer-nav[data-fluid-glass]',
-  '.viewer-mode-switch[data-fluid-glass]',
-  '.directory-pocket[data-fluid-glass]',
-].join(', ')
-const SVG_NS = 'http://www.w3.org/2000/svg'
-let sequence = 0
+type GlassOpticalProfile = 'clear' | 'droplet' | 'lens'
+type CacheEntry = { filter: SVGFilterElement; url: string; refs: number }
 
-function preloadMap(dataUrl: string): Promise<void> {
-  return new Promise(resolve => {
-    const img = new Image()
-    img.src = dataUrl
-    if (typeof img.decode === 'function') {
-      img.decode().then(() => resolve(), () => resolve())
-    } else {
-      img.onload = () => resolve()
-      img.onerror = () => resolve()
-    }
-  })
+const LIGHT_SELECTOR = ':is(button,a,.studio-glass--interactive)[data-fluid-glass]:not(.nav-brand), .nav .nav-brand, .viewer-close, .viewer-nav, .viewer-mode-switch, .directory-pocket, .compare-handle[data-fluid-glass]'
+const SVG_NS = 'http://www.w3.org/2000/svg'
+const MAX_REFRACT_PIXELS = 160 * 1024
+const CACHE_LIMIT = 48
+const PROFILES: Record<GlassOpticalProfile, { rimFactor: number; rimCap: number; zoomRatio: number; zoomCap: number; bend: number; disp: number }> = {
+  lens:    { rimFactor: 0.275, rimCap: Infinity, zoomRatio: 1.29, zoomCap: Infinity, bend: 1.7,  disp: 0.065 },
+  droplet: { rimFactor: 0.42,  rimCap: 20,       zoomRatio: 1.22, zoomCap: 20,       bend: 1.42, disp: 0 },
+  clear:   { rimFactor: 0.28,  rimCap: 34,       zoomRatio: 1.12, zoomCap: 24,       bend: 1.15, disp: 0 },
 }
 
-/** Static backdrop refraction is sized only on mount/resize. Pointer motion
- * continues to use the existing transform/opacity light, never animated filters. */
+function resolveOpticalProfile(element: HTMLElement): GlassOpticalProfile | null {
+  if (element.hasAttribute('data-glass-lens')) return 'lens'
+  if (element.hasAttribute('data-glass-droplet')) return 'droplet'
+  if (element.getAttribute('data-fluid-glass') === 'clear' || element.classList.contains('companion-toolbar')) return 'clear'
+  return null
+}
+let sequence = 0
+
+function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>) {
+  const node = document.createElementNS(SVG_NS, tag)
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v))
+  return node
+}
+
+function buildDisplacementFilter(width: number, height: number, radius: number, squircle: boolean, profile: GlassOpticalProfile): Omit<CacheEntry, 'refs'> {
+  const cfg = PROFILES[profile]
+  const shortSide = Math.min(width, height), longSide = Math.max(width, height)
+  const rim = Math.min(cfg.rimCap, shortSide * cfg.rimFactor)
+  const zoomScale = Math.min(longSide * (1 - 1 / cfg.zoomRatio), cfg.zoomCap)
+  const bevelScale = 2 * rim * cfg.bend / (1 - zoomScale / longSide)
+  const totalScale = zoomScale + bevelScale
+  const halfScale = totalScale * 0.5 || 1
+
+  const scale = width <= 64 && height <= 64 ? 1 : Math.min(0.5, 192 / width, 144 / height)
+  const cw = Math.max(2, Math.ceil(width * scale)), ch = Math.max(2, Math.ceil(height * scale))
+  const buf = new ArrayBuffer(56 + cw * ch * 4)
+  const dv = new DataView(buf)
+  dv.setUint16(0, 0x424d)
+  dv.setUint32(2, buf.byteLength, true)
+  dv.setUint32(10, 56, true)
+  dv.setUint32(14, 40, true)
+  dv.setInt32(18, cw, true)
+  dv.setInt32(22, -ch, true)
+  dv.setUint16(26, 1, true)
+  dv.setUint16(28, 32, true)
+  new Uint32Array(buf, 56).fill(0xff808080)
+  const bytes = new Uint8Array(buf, 56)
+
+  const halfW = width / 2, halfH = height / 2
+  const cr = Math.min(halfW, halfH, Math.max(0, radius))
+  const innerW = Math.max(0, halfW - cr), innerH = Math.max(0, halfH - cr)
+  const halfCh = (ch + 1) >> 1, halfCw = (cw + 1) >> 1
+
+  for (let y = 0; y < halfCh; y++) {
+    const py = (y + 0.5) * height / ch - halfH
+    const qy = -py - innerH
+    const cy = qy > 0 ? qy : 0
+    const magY = (-py / longSide) * zoomScale
+    for (let x = 0; x < halfCw; x++) {
+      const px = (x + 0.5) * width / cw - halfW
+      const qx = -px - innerW
+      const cx = qx > 0 ? qx : 0
+      let depth = cr - Math.max(qx, qy), nx = qx >= qy ? -1 : 0, ny = qx < qy ? -1 : 0
+      if (cx > 0 && cy > 0) {
+        const level = squircle ? (cx ** 4 + cy ** 4) ** 0.25 : Math.hypot(cx, cy)
+        const gx = squircle ? (cx / level) ** 3 : cx / level
+        const gy = squircle ? (cy / level) ** 3 : cy / level
+        const slope = squircle ? Math.hypot(gx, gy) : 1
+        depth = (cr - level) / slope; nx = -gx / slope; ny = -gy / slope
+      }
+      const bend = depth >= 0 && depth < rim ? 1 - Math.sqrt((depth / rim) * (2 - depth / rim)) : 0
+      const magX = (-px / longSide) * zoomScale
+      const dx = Math.min(127, Math.round(((magX - nx * bend * bevelScale * 0.5) / halfScale) * 127))
+      const dy = Math.min(127, Math.round(((magY - ny * bend * bevelScale * 0.5) / halfScale) * 127))
+      const rx = cw - 1 - x, ry = ch - 1 - y
+      let i = (y * cw + x) * 4; bytes[i + 2] = 128 + dx; bytes[i + 1] = 128 + dy
+      i = (y * cw + rx) * 4; bytes[i + 2] = 128 - dx; bytes[i + 1] = 128 + dy
+      i = (ry * cw + x) * 4; bytes[i + 2] = 128 + dx; bytes[i + 1] = 128 - dy
+      i = (ry * cw + rx) * 4; bytes[i + 2] = 128 - dx; bytes[i + 1] = 128 - dy
+    }
+  }
+
+  const url = URL.createObjectURL(new Blob([buf], { type: 'image/bmp' }))
+  const filter = el('filter', { id: `atelier-glass-${++sequence}`, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', x: 0, y: 0, width, height, 'color-interpolation-filters': 'sRGB' })
+  filter.append(el('feImage', { href: url, x: 0, y: 0, width, height, preserveAspectRatio: 'none', result: 'map' }))
+
+  if (cfg.disp === 0) {
+    filter.append(el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: totalScale.toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G' }))
+  } else {
+    const disp = bevelScale * cfg.disp
+    const channels = [
+      ['red', totalScale - disp, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0'],
+      ['green', totalScale, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0'],
+      ['blue', totalScale + disp, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0'],
+    ] as const
+    for (const [name, s, row] of channels) {
+      filter.append(
+        el('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', scale: s.toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: `s-${name}` }),
+        el('feColorMatrix', { in: `s-${name}`, type: 'matrix', values: `${row}  0 0 0 0 1`, result: name }),
+      )
+    }
+    filter.append(
+      el('feBlend', { in: 'red', in2: 'green', mode: 'screen', result: 'rg' }),
+      el('feBlend', { in: 'rg', in2: 'blue', mode: 'screen', result: 'rgb' }),
+      el('feComposite', { in: 'rgb', in2: 's-green', operator: 'in' }),
+    )
+  }
+  return { filter, url }
+}
+
 function mountFluidGlassOptics() {
-  const definitions = document.createElementNS(SVG_NS, 'svg')
-  definitions.classList.add('fluid-glass-definitions')
-  definitions.setAttribute('aria-hidden', 'true'); definitions.setAttribute('focusable', 'false')
-  definitions.setAttribute('width', '0'); definitions.setAttribute('height', '0')
+  const definitions = el('svg', { class: 'fluid-glass-definitions', 'aria-hidden': 'true', focusable: 'false', width: 0, height: 0 })
   const defs = document.createElementNS(SVG_NS, 'defs')
   definitions.append(defs); document.body.append(definitions)
-  const filters = window.CSS.supports('backdrop-filter', 'url("#fluid-glass")')
-  type Surface = { filter?: SVGFilterElement; geometry: string; visible: boolean; requested?: LensDimensions }
-  const surfaces = new Map<HTMLElement, Surface>()
-  const maps = new Map<string, string | null>()
-  let worker: Worker | undefined
-  let workingOn: string | undefined
-  let canGenerate = filters && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
+  const canRefract = CSS.supports('backdrop-filter', 'url("#fluid-glass")') && /\b(?:Chrome|Chromium)\//.test(navigator.userAgent)
+
+  const surfaces = new Map<HTMLElement, { cacheKey?: string; visible: boolean; positioned?: boolean }>()
+  const cache = new Map<string, CacheEntry>()
   const pending = new Set<HTMLElement>()
   let frame = 0, paused = false
+
+  function evictIfNeeded() {
+    if (cache.size <= CACHE_LIMIT) return
+    for (const [k, entry] of cache) {
+      if (entry.refs <= 0) { entry.filter.remove(); URL.revokeObjectURL(entry.url); cache.delete(k) }
+      if (cache.size <= CACHE_LIMIT) break
+    }
+  }
+  function detachFilter(element: HTMLElement, state: { cacheKey?: string }) {
+    if (state.cacheKey) {
+      const prev = cache.get(state.cacheKey)
+      if (prev) prev.refs = Math.max(0, prev.refs - 1)
+      state.cacheKey = undefined
+    }
+    element.classList.remove('fluid-glass-refractive')
+    element.style.removeProperty('--fluid-glass-filter')
+  }
+  function release(element: HTMLElement) {
+    const state = surfaces.get(element)
+    if (!state) return
+    sizes.unobserve(element); intersection.unobserve(element); pending.delete(element)
+    detachFilter(element, state)
+    if (state.positioned) element.classList.remove('fluid-glass-positioned')
+    element.classList.remove('fluid-glass-chrome')
+    surfaces.delete(element)
+  }
   function queue(element: HTMLElement) {
     pending.add(element)
     if (!frame && !paused) frame = requestAnimationFrame(paint)
@@ -53,12 +157,6 @@ function mountFluidGlassOptics() {
   const sizes = new ResizeObserver(entries => {
     for (const entry of entries) if (entry.target instanceof HTMLElement) queue(entry.target)
   })
-  function release(element: HTMLElement) {
-    sizes.unobserve(element); intersection.unobserve(element); pending.delete(element)
-    surfaces.get(element)?.filter?.remove(); surfaces.delete(element)
-    element.classList.remove('fluid-glass-chrome', 'fluid-glass-refractive')
-    element.style.removeProperty('--fluid-glass-filter')
-  }
   const intersection = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!(entry.target instanceof HTMLElement)) continue
@@ -68,228 +166,150 @@ function mountFluidGlassOptics() {
       if (state.visible) queue(entry.target)
     }
   })
-  function applyMap(element: HTMLElement, state: Surface, { width, height, rim }: LensDimensions, map: string) {
-    const filter = state.filter ?? document.createElementNS(SVG_NS, 'filter')
-    if (!state.filter) { filter.id = `atelier-glass-${++sequence}`; defs.append(filter); state.filter = filter }
-    filter.setAttribute('filterUnits', 'userSpaceOnUse'); filter.setAttribute('primitiveUnits', 'userSpaceOnUse')
-    filter.setAttribute('x', '-16'); filter.setAttribute('y', '-16')
-    filter.setAttribute('width', String(width + 32)); filter.setAttribute('height', String(height + 32))
-    filter.setAttribute('color-interpolation-filters', 'sRGB')
-    const blur = document.createElementNS(SVG_NS, 'feGaussianBlur')
-    blur.setAttribute('in', 'SourceGraphic')
-    blur.setAttribute('stdDeviation', '5.5')
-    blur.setAttribute('result', 'softened')
-    const image = document.createElementNS(SVG_NS, 'feImage')
-    image.setAttribute('x', '0'); image.setAttribute('y', '0')
-    image.setAttribute('href', map); image.setAttribute('width', String(width)); image.setAttribute('height', String(height))
-    image.setAttribute('preserveAspectRatio', 'none'); image.setAttribute('result', 'lens')
-    const bend = document.createElementNS(SVG_NS, 'feDisplacementMap')
-    bend.setAttribute('in', 'softened'); bend.setAttribute('in2', 'lens')
-    bend.setAttribute('scale', Math.min(16, rim * 1.35).toFixed(2))
-    bend.setAttribute('xChannelSelector', 'R'); bend.setAttribute('yChannelSelector', 'G')
-    filter.replaceChildren(blur, image, bend)
-    const geometry = state.geometry
-    void preloadMap(map).then(() => {
-      if (!element.isConnected || surfaces.get(element) !== state || state.geometry !== geometry) return
-      element.style.setProperty('--fluid-glass-filter', `url("#${filter.id}")`)
-      element.classList.add('fluid-glass-refractive')
-    })
-  }
-  function stopWorker() {
-    canGenerate = false
-    worker?.terminate()
-    worker = undefined
-    workingOn = undefined
-  }
-  function updateMaps() {
-    if (paused) return
-    let next: Surface | undefined
-    for (const [element, state] of surfaces) {
-      if (!state.requested || !state.visible || !element.isConnected) continue
-      const map = maps.get(state.geometry)
-      if (map === undefined) {
-        next ??= state
-      } else {
-        if (map) applyMap(element, state, state.requested, map)
-        state.requested = undefined
-      }
-    }
-    if (!next || workingOn || !canGenerate) return
-    try {
-      if (!worker) {
-        worker = new Worker(new URL('./fluidGlassLens.worker.ts', import.meta.url), { type: 'module' })
-        worker.onerror = stopWorker
-        worker.onmessageerror = stopWorker
-        worker.onmessage = (event: MessageEvent<string | null>) => {
-          if (!workingOn) return
-          if (maps.size >= 16) maps.delete(maps.keys().next().value!)
-          maps.set(workingOn, event.data)
-          workingOn = undefined
-          updateMaps()
-        }
-      }
-      workingOn = next.geometry
-      worker.postMessage(next.requested)
-    } catch { stopWorker() }
-  }
+
   function paint() {
     frame = 0
     if (paused) return
-    const measurements = [...pending].filter(element => element.isConnected && surfaces.get(element)?.visible).map(element => {
-      const width = element.offsetWidth, height = element.offsetHeight
-      const raw = getComputedStyle(element).borderTopLeftRadius
-      const corner = Number.parseFloat(raw) || 0
-      const radius = Math.min(width / 2, height / 2, raw.endsWith('%') ? Math.min(width, height) * corner / 100 : corner)
-      return { element, width, height, radius }
-    })
+    const dpr = window.devicePixelRatio || 1
+    const items = [...pending]
     pending.clear()
-    for (const { element, width, height, radius } of measurements) {
+    for (const element of items) {
       const state = surfaces.get(element)
-      if (!state || !element.isConnected || !width || !height || !filters) continue
-      const geometry = `${width}:${height}:${radius}`
-      if (state.geometry === geometry) continue
-      const rim = Math.min(13, Math.max(7, Math.min(width, height) * .18))
-      state.geometry = geometry
-      state.requested = { width, height, radius, rim }
+      const width = element.offsetWidth, height = element.offsetHeight
+      if (!state || !state.visible || !element.isConnected || !width || !height) continue
+      const style = getComputedStyle(element)
+      if (style.position === 'static' && !state.positioned) { element.classList.add('fluid-glass-positioned'); state.positioned = true }
+      const profile = resolveOpticalProfile(element)
+      if (!profile || !canRefract || width * height * dpr * dpr > MAX_REFRACT_PIXELS) { detachFilter(element, state); continue }
+
+      const raw = style.borderTopLeftRadius, corner = Number.parseFloat(raw) || 0
+      const radius = Math.min(width / 2, height / 2, raw.endsWith('%') ? Math.min(width, height) * corner / 100 : corner)
+      const curve = style.getPropertyValue('corner-top-left-shape')
+      const squircle = curve === 'squircle' || curve === 'superellipse(2)'
+      const key = `${width}:${height}:${radius}:${squircle}:${profile}`
+      if (state.cacheKey === key) continue
+
+      detachFilter(element, state)
+      let entry = cache.get(key)
+      if (entry) { cache.delete(key); cache.set(key, entry) }
+      else {
+        const built = buildDisplacementFilter(width, height, radius, squircle, profile)
+        defs.append(built.filter)
+        entry = { ...built, refs: 0 }
+        cache.set(key, entry)
+        evictIfNeeded()
+      }
+      entry.refs++
+      state.cacheKey = key
+      element.style.setProperty('--fluid-glass-filter', `url("#${entry.filter.id}")`)
+      element.classList.add('fluid-glass-refractive')
     }
-    updateMaps()
   }
+
   const unobserve = observeGlassSurfaces((element, mounted) => {
     if (!mounted) { release(element); return }
-    if (element.parentElement?.closest(CHROME_SELECTOR) || element.closest('.gallery-toolbar, .browse-toolbar')) return
-    surfaces.set(element, { geometry: '', visible: false })
+    if (!resolveOpticalProfile(element)) return
+    if (!element.hasAttribute('data-glass-droplet') && !element.hasAttribute('data-glass-lens')
+      && element.parentElement?.closest('[data-fluid-glass="clear"], .companion-toolbar, .gallery-toolbar, .browse-toolbar')) return
+    surfaces.set(element, { visible: false })
     element.classList.add('fluid-glass-chrome')
     sizes.observe(element); intersection.observe(element)
   })
+
   return {
     setPaused(value: boolean) {
       if (paused === value) return
       paused = value
       if (paused) { cancelAnimationFrame(frame); frame = 0 }
-      else {
-        if (pending.size) frame = requestAnimationFrame(paint)
-        else updateMaps()
-      }
+      else if (pending.size) frame = requestAnimationFrame(paint)
     },
     stop() {
       unobserve(); sizes.disconnect(); intersection.disconnect(); cancelAnimationFrame(frame); pending.clear()
-      stopWorker(); maps.clear()
       for (const element of surfaces.keys()) release(element)
-      definitions.remove()
+      for (const entry of cache.values()) { entry.filter.remove(); URL.revokeObjectURL(entry.url) }
+      cache.clear(); definitions.remove()
     },
   }
 }
 
-// Match floating glass chrome only; inline segmented controls stay clean inside panels.
-const FLUID_GLASS_SELECTOR = '.nav, .nav-more-menu, .companion-toolbar, [data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))'
-const lights = new WeakMap<HTMLElement, { layer: HTMLElement; light: HTMLElement }>()
-
-/** Native backdrop filters paint the material. JS moves one compositor light. */
-export function mountFluidGlass() {
-  if (!window.CSS?.supports('backdrop-filter', 'blur(1px)')) return
-  const stopOptics = mountFluidGlassOptics()
-  const root = document.documentElement
-  let surfaceTarget: HTMLElement | undefined, lit: HTMLElement | undefined, box: DOMRect | undefined
-  let frame = 0, x = 0, y = 0, pressed = false, centered = false, paused = false
-  let scrollTimer: ReturnType<typeof setTimeout> | undefined
-  function clear() {
-    cancelAnimationFrame(frame); frame = 0; pressed = centered = false
-    if (lit) lights.get(lit)?.light.style.removeProperty('opacity')
-    lit = surfaceTarget = box = undefined
+function mountGlassLight(selector: string) {
+  const clip = document.createElement('span'), shine = document.createElement('span')
+  clip.className = 'fluid-glass-optics'; clip.setAttribute('aria-hidden', 'true'); shine.className = 'fluid-glass-sheen'
+  clip.append(shine)
+  let target: HTMLElement | undefined, bounds: DOMRect | undefined, frame = 0, x = 0, y = 0, pressed = false, keyboard = false, paused = false
+  const clear = () => { cancelAnimationFrame(frame); frame = 0; clip.remove(); target?.classList.remove('fluid-glass-light-anchor'); target = bounds = undefined; pressed = keyboard = false }
+  const select = (source: EventTarget | null) => {
+    if (paused || prefersReducedMotion()) return false
+    const next = source instanceof Element ? source.closest<HTMLElement>(selector) : null
+    if (!next || next.matches(':disabled')) { if (target) clear(); return false }
+    if (next !== target) { clear(); target = next }
+    return true
   }
-  function surface(target: EventTarget | null) {
-    const element = target instanceof Element ? target.closest(FLUID_GLASS_SELECTOR) : null
-    return element instanceof HTMLElement ? element : undefined
+  const paint = () => {
+    frame = 0
+    if (!target?.isConnected) { clear(); return }
+    bounds ??= target.getBoundingClientRect()
+    if (clip.parentElement !== target) {
+      if (getComputedStyle(target).position === 'static') target.classList.add('fluid-glass-light-anchor')
+      target.append(clip)
+    }
+    const dx = keyboard ? 0 : x - bounds.left - bounds.width / 2, dy = keyboard ? 0 : y - bounds.top - bounds.height / 2
+    shine.style.transform = `translate3d(calc(-50% + ${dx}px),calc(-50% + ${dy}px),0) scale(${pressed ? 1.12 : 1})`
+    shine.style.opacity = pressed ? '.36' : '.22'
   }
-  function createLight(element: HTMLElement, needsPosition: boolean) {
-    const layer = document.createElement('div'), light = document.createElement('div')
-    layer.className = 'fluid-glass-optics'; layer.setAttribute('aria-hidden', 'true')
-    light.className = 'fluid-glass-sheen'; layer.append(light)
-    if (needsPosition) element.classList.add('fluid-glass-positioned')
-    element.classList.add('fluid-glass-lit')
-    element.prepend(layer)
-    const entry = { layer, light }
-    lights.set(element, entry)
-    return entry
-  }
-  function present() {
-    if (frame || paused) return
-    frame = requestAnimationFrame(() => {
-      frame = 0
-      const element = surfaceTarget
-      if (!element?.isConnected) { clear(); return }
-      box ??= element.getBoundingClientRect()
-      if (!centered && (x < box.left || x > box.right || y < box.top || y > box.bottom)) { clear(); return }
-      const existing = lights.get(element)
-      const needsPosition = existing?.layer.parentElement !== element && getComputedStyle(element).position === 'static'
-      // Do every layout read before writing or attaching the first light.
-      if (lit && lit !== element) lights.get(lit)?.light.style.removeProperty('opacity')
-      const { light } = existing?.layer.parentElement === element ? existing : createLight(element, needsPosition)
-      lit = element
-      const dx = centered ? 0 : x - box.left - box.width / 2
-      const dy = centered ? 0 : y - box.top - box.height / 2
-      const scale = pressed ? ' scale(1.12)' : ''
-      light.style.transform = `translate3d(calc(-50% + ${dx}px),calc(-50% + ${dy}px),0)${scale}`
-      light.style.opacity = pressed ? '.36' : '.22'
-    })
-  }
-  function move(event: PointerEvent) {
-    if (paused || event.pointerType === 'touch' || prefersReducedMotion()) return
-    const element = surface(event.target)
-    if (!element) { clear(); return }
-    if (surfaceTarget !== element) { surfaceTarget = element; box = undefined }
-    centered = false; x = event.clientX; y = event.clientY; present()
-  }
-  function press(event: PointerEvent) {
-    move(event)
-    if (surfaceTarget) { pressed = true; present() }
-  }
-  function release() { if (centered) clear(); else { pressed = false; if (surfaceTarget) present() } }
-  function leave(event: PointerEvent) { if (!event.relatedTarget) clear() }
-  function key(event: KeyboardEvent) {
-    if (paused || event.repeat || prefersReducedMotion() || !['Enter', ' '].includes(event.key) || !(event.target instanceof Element)
-      || !event.target.closest('button,a,[role="button"],[role="tab"],[role="radio"]')) return
-    const element = surface(event.target)
-    if (!element) return
-    if (surfaceTarget !== element) { surfaceTarget = element; box = undefined }
-    centered = pressed = true; present()
-  }
-  function refreshGeometry() { box = undefined; if (surfaceTarget) present() }
-  function stopScrolling() {
-    clearTimeout(scrollTimer); scrollTimer = undefined
-    delete root.dataset.glassScrolling
-  }
-  function scroll() {
-    if (paused) return
-    refreshGeometry()
-    if (scrollTimer === undefined) root.dataset.glassScrolling = ''
-    else clearTimeout(scrollTimer)
-    scrollTimer = setTimeout(stopScrolling, 140)
-  }
+  const schedule = () => { if (!frame && target) frame = requestAnimationFrame(paint) }
+  const pointer = (e: PointerEvent) => { if (e.pointerType === 'touch') { if (target) clear(); return }; if (select(e.target)) { x = e.clientX; y = e.clientY; pressed = e.buttons !== 0; keyboard = false; schedule() } }
+  const leave = (e: PointerEvent) => { if (target && !(e.relatedTarget instanceof Node && target.contains(e.relatedTarget))) clear() }
+  const key = (e: KeyboardEvent) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target instanceof Element && e.target.closest('button,a,[role="button"],[role="tab"],[role="radio"]') && select(e.target)) { pressed = keyboard = true; schedule() } }
+  const release = () => { if (keyboard) clear(); else if (pressed) { pressed = false; schedule() } }
+  const resize = () => { bounds = undefined; schedule() }
   const stopMotion = listenMotionChanges(() => { if (prefersReducedMotion()) clear() })
-  document.addEventListener('pointermove', move, { passive: true })
-  document.addEventListener('pointerdown', press, { passive: true })
-  document.addEventListener('pointerout', leave, { passive: true })
+  document.addEventListener('pointermove', pointer, { passive: true })
+  document.addEventListener('pointerdown', pointer, { passive: true })
+  document.addEventListener('pointerout', leave)
   document.addEventListener('keydown', key)
-  window.addEventListener('pointerup', release)
-  window.addEventListener('pointercancel', clear)
-  window.addEventListener('keyup', release)
-  window.addEventListener('scroll', scroll, { passive: true, capture: true })
-  window.addEventListener('resize', refreshGeometry)
-  window.addEventListener('blur', clear)
+  window.addEventListener('pointerup', release); window.addEventListener('pointercancel', clear)
+  window.addEventListener('keyup', release); window.addEventListener('resize', resize)
   return {
-    setPaused(value: boolean) {
-      paused = value
-      if (value) { clear(); stopScrolling() }
-      stopOptics.setPaused(value)
-    },
+    setPaused(value: boolean) { paused = value; if (value) clear() },
     stop() {
-      clear(); stopScrolling(); stopMotion(); stopOptics.stop()
-      document.removeEventListener('pointermove', move); document.removeEventListener('pointerdown', press)
+      clear(); stopMotion()
+      document.removeEventListener('pointermove', pointer); document.removeEventListener('pointerdown', pointer)
       document.removeEventListener('pointerout', leave); document.removeEventListener('keydown', key)
       window.removeEventListener('pointerup', release); window.removeEventListener('pointercancel', clear)
-      window.removeEventListener('keyup', release); window.removeEventListener('scroll', scroll, true)
-      window.removeEventListener('resize', refreshGeometry); window.removeEventListener('blur', clear)
+      window.removeEventListener('keyup', release); window.removeEventListener('resize', resize)
+    },
+  }
+}
+
+/** Mount optical backdrop refraction and pointer sheen with window-blur pause degradation. */
+export function mountFluidGlass() {
+  if (!CSS.supports('backdrop-filter', 'blur(1px)') && !CSS.supports('-webkit-backdrop-filter', 'blur(1px)')) return
+  const stopOptics = mountFluidGlassOptics(), glassLight = mountGlassLight(LIGHT_SELECTOR)
+  const root = document.documentElement
+  let hiddenPaused = false, windowBlurred = typeof document.hasFocus === 'function' ? !document.hasFocus() : false
+  let scrollTimer: ReturnType<typeof setTimeout> | undefined
+  const syncPaused = () => {
+    const paused = hiddenPaused || windowBlurred
+    if (paused) root.dataset.glassPaused = ''
+    else delete root.dataset.glassPaused
+    const throttle = paused || scrollTimer !== undefined
+    stopOptics.setPaused(throttle); glassLight.setPaused(throttle)
+  }
+  syncPaused()
+  const wakeFromFocus = () => { if (windowBlurred && !hiddenPaused) { windowBlurred = false; syncPaused() } }
+  const stopScrolling = () => { clearTimeout(scrollTimer); scrollTimer = undefined; syncPaused() }
+  const scroll = () => { if (hiddenPaused || windowBlurred) return; const starting = scrollTimer === undefined; clearTimeout(scrollTimer); scrollTimer = setTimeout(stopScrolling, 140); if (starting) syncPaused() }
+  const handleBlur = () => { windowBlurred = true; syncPaused() }
+  const handleFocus = () => { windowBlurred = false; syncPaused() }
+  document.addEventListener('pointerdown', wakeFromFocus, { passive: true }); document.addEventListener('keydown', wakeFromFocus)
+  window.addEventListener('scroll', scroll, { passive: true, capture: true }); window.addEventListener('blur', handleBlur); window.addEventListener('focus', handleFocus)
+  return {
+    setPaused(value: boolean) { hiddenPaused = value; if (value) stopScrolling(); syncPaused() },
+    stop() {
+      clearTimeout(scrollTimer); stopOptics.stop(); glassLight.stop(); delete root.dataset.glassPaused
+      document.removeEventListener('pointerdown', wakeFromFocus); document.removeEventListener('keydown', wakeFromFocus)
+      window.removeEventListener('scroll', scroll, true); window.removeEventListener('blur', handleBlur); window.removeEventListener('focus', handleFocus)
     },
   }
 }

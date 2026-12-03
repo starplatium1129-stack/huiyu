@@ -7,14 +7,16 @@ use std::{
     collections::HashMap,
     fs::File,
     io::Seek,
+    num::NonZeroUsize,
     path::PathBuf,
     sync::{Arc, Mutex, Weak},
 };
 use tokio::sync::{Mutex as AsyncMutex, Semaphore};
 use tokio_util::sync::CancellationToken;
 
-const WORKERS: u32 = 2;
-const CHECKERS: u32 = 4;
+const WORKERS: u32 = 4;
+const CHECKERS: u32 = 16;
+const CACHE_CAPACITY: usize = 8192;
 pub struct OpenedMedia {
     pub media: Media,
     pub file: tokio::fs::File,
@@ -26,7 +28,7 @@ pub(super) struct Verifier {
     workers: Arc<Semaphore>,
     checks: Arc<Semaphore>,
     paths: Mutex<HashMap<PathBuf, Weak<AsyncMutex<()>>>>,
-    cache: Mutex<HashMap<PathBuf, media::FileIdentity>>,
+    cache: Mutex<lru::LruCache<PathBuf, media::FileIdentity>>,
     closed: CancellationToken,
 }
 impl Verifier {
@@ -35,9 +37,44 @@ impl Verifier {
             workers: Arc::new(Semaphore::new(WORKERS as usize)),
             checks: Arc::new(Semaphore::new(CHECKERS as usize)),
             paths: Mutex::new(HashMap::new()),
-            cache: Mutex::new(HashMap::new()),
+            cache: Mutex::new(lru::LruCache::new(
+                NonZeroUsize::new(CACHE_CAPACITY).unwrap(),
+            )),
             closed: CancellationToken::new(),
         }
+    }
+    pub(super) async fn check_source_present(
+        self: &Arc<Self>,
+        root: Arc<PathBuf>,
+        source: &Media,
+    ) -> Result<bool> {
+        let Ok(relative) = source.path.strip_prefix(root.as_path()) else {
+            return Err(invalid("Media path escapes workspace"));
+        };
+        let relative = relative.to_path_buf();
+        let path = source.path.clone();
+        let expected_bytes = source.total_bytes;
+        let permit = tokio::select! { biased;
+            _ = self.closed.cancelled() => return Err(unavailable()),
+            permit = self.checks.clone().acquire_owned() => permit.map_err(|_| unavailable())?,
+        };
+        let cancelled = self.closed.child_token();
+        let _cancel = cancelled.clone().drop_guard();
+        tokio::task::spawn_blocking(move || {
+            let _permit = permit;
+            check(&cancelled)?;
+            schema::safe(&root, &relative)?;
+            match std::fs::metadata(&path) {
+                Ok(meta) if meta.is_file() => Ok(meta.len() == expected_bytes),
+                Ok(_) => Ok(false),
+                Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                    Err(ApiError::new(404, "MEDIA_NOT_FOUND", "Media file missing"))
+                }
+                Err(err) => Err(err.into()),
+            }
+        })
+        .await
+        .map_err(|_| unavailable())?
     }
     pub async fn verify(
         self: &Arc<Self>,
@@ -63,7 +100,7 @@ impl Verifier {
         };
         let cancelled = self.closed.child_token();
         let _cancel = cancelled.clone().drop_guard();
-        let known = self.cache.lock().unwrap().contains_key(&source.path);
+        let known = self.cache.lock().unwrap().contains(&source.path);
         let (source, guard, owner, cached) = if known {
             let permit = tokio::select! { biased;
                 _ = self.closed.cancelled() => return Err(unavailable()),
@@ -150,12 +187,7 @@ impl Verifier {
             }
             check(&cancelled)?;
             let mut cache = verifier.cache.lock().unwrap();
-            if cache.len() >= 256
-                && let Some(key) = cache.keys().next().cloned()
-            {
-                cache.remove(&key);
-            }
-            cache.insert(source.path.clone(), before.clone());
+            cache.put(source.path.clone(), before.clone());
             file.rewind()?;
             Ok(OpenedMedia {
                 media: source,

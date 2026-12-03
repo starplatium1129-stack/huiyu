@@ -56,8 +56,16 @@ export async function kvSetMany(entries: Array<{ key: string; value: unknown }>,
   if (entries.some(entry => artworkKeys.has(entry.key))) assertWebArtworkWritable()
   return withMigrationWrite(() => commitEntries(entries, check))
 }
+function clonePlainValue<T>(value: T): T {
+  try {
+    return structuredClone(value)
+  } catch {
+    return JSON.parse(JSON.stringify(value)) as T
+  }
+}
+
 async function commitEntries(entries: Array<{ key: string; value: unknown }>, check?: () => void): Promise<void> {
-  const snapshot = JSON.parse(JSON.stringify(entries)) as Array<{ key: string; value: unknown }>
+  const snapshot = clonePlainValue(entries)
   const db = await openDb()
   check?.()
   return new Promise((resolve, reject) => {
@@ -89,7 +97,7 @@ async function updateEntry<T>(key: string, update: (current: unknown) => T): Pro
     request.onsuccess = () => {
       try {
         result = update(request.result?.value ?? null)
-        store.put({ key, value: JSON.parse(JSON.stringify(result)) })
+        store.put({ key, value: clonePlainValue(result) })
       } catch (error) { tx.abort(); reject(error) }
     }
   })

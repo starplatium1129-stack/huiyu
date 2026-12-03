@@ -197,19 +197,129 @@ export function createWebArtworkRepository(): ArtworkRepository {
       || parseArtworkRecords(ids.map(id => ({ id }))).length !== ids.length) throw new Error('作品恢复批次无效')
     const snapshot = ids.slice()
     return enqueue(async () => {
-      const results: ArtworkRestoreResult[] = []
-      const outcomes = new Map<string, Omit<ArtworkRestoreResult, 'id'>>()
-      for (const id of snapshot) {
-        const key = String(id).trim()
-        let result = outcomes.get(key)
-        if (!result) {
-          try { result = await restoreArtworkNow(id) }
-          catch (error) { result = { restored: false, code: error instanceof ArtworkTrashConflictError ? ArtworkTrashConflictError.code : 'RESTORE_UNCONFIRMED' } }
-          outcomes.set(key, result)
-        }
-        results.push(structuredClone({ id, ...result }))
+      if (snapshot.length === 1) {
+        let result: Omit<ArtworkRestoreResult, 'id'>
+        try { result = await restoreArtworkNow(snapshot[0]) }
+        catch (error) { result = { restored: false, code: error instanceof ArtworkTrashConflictError ? ArtworkTrashConflictError.code : 'RESTORE_UNCONFIRMED' } }
+        return [structuredClone({ id: snapshot[0], ...result })]
       }
-      return results
+      const [trash, historySnapshot, projectsSnapshot] = await Promise.all([
+        readTrash(),
+        kv.get(ARTWORK_HISTORY_KEY),
+        kv.get(ARTWORK_PROJECTS_KEY),
+      ])
+      const trashById = new Map<string, TrashEntry>()
+      for (const item of trash) {
+        if (!trashById.has(item.id)) trashById.set(item.id, item)
+      }
+      const history = arrayValue(historySnapshot) ?? []
+      const historyIds = new Set<string>()
+      for (const item of history) {
+        const key = recordId(item)
+        if (key) historyIds.add(key)
+      }
+      const candidateImages = new Set<string>()
+      const seenKeys = new Set<string>()
+      for (const id of snapshot) {
+        const rawKey = String(id).trim()
+        if (seenKeys.has(rawKey)) continue
+        seenKeys.add(rawKey)
+        const targetId = comparableId(id)
+        if (!targetId || historyIds.has(targetId)) continue
+        const entry = trashById.get(targetId)
+        if (!entry) continue
+        if (Array.isArray(entry.imageIds)) for (const img of entry.imageIds) if (typeof img === 'string' && img) candidateImages.add(img)
+        if (Array.isArray(entry.historyEntries)) for (const h of entry.historyEntries) { const img = imageId(h); if (img) candidateImages.add(img) }
+      }
+      const imagePresence = new Map<string, boolean>()
+      if (candidateImages.size) {
+        const list = [...candidateImages]
+        const found = await Promise.all(list.map(img => images.get(img).then(Boolean, () => false)))
+        list.forEach((img, index) => imagePresence.set(img, found[index]))
+      }
+      const outcomes = new Map<string, Omit<ArtworkRestoreResult, 'id'>>()
+      const restoredTargets = new Set<string>()
+      const restoredPrefixes: unknown[][] = []
+      const restoredProjectOps: Array<{ targetId: string; restoredId: string | number; entry: TrashEntry }> = []
+      for (const id of snapshot) {
+        const rawKey = String(id).trim()
+        if (outcomes.has(rawKey)) continue
+        const targetId = comparableId(id)
+        if (!targetId) {
+          outcomes.set(rawKey, { restored: false, code: 'RESTORE_UNCONFIRMED' })
+          continue
+        }
+        const entry = trashById.get(targetId)
+        if (!entry) {
+          outcomes.set(rawKey, { restored: false })
+          continue
+        }
+        if (historyIds.has(targetId)) {
+          outcomes.set(rawKey, { restored: false, code: ArtworkTrashConflictError.code })
+          continue
+        }
+        const requiredImageIds = unique([
+          ...(Array.isArray(entry.imageIds) ? entry.imageIds : []),
+          ...(Array.isArray(entry.historyEntries) ? entry.historyEntries.map(imageId) : []),
+        ])
+        const missingImageIds = requiredImageIds.filter(img => !imagePresence.get(img))
+        if (missingImageIds.length) {
+          outcomes.set(rawKey, { restored: false, missingImageIds })
+          continue
+        }
+        const restoredId = record(entry.historyEntries.find(item => recordId(item) === targetId))?.id
+        if (typeof restoredId !== 'string' && typeof restoredId !== 'number') {
+          outcomes.set(rawKey, { restored: false, code: 'RESTORE_UNCONFIRMED' })
+          continue
+        }
+        historyIds.add(targetId)
+        restoredTargets.add(targetId)
+        restoredPrefixes.push(entry.historyEntries)
+        restoredProjectOps.push({ targetId, restoredId, entry })
+        outcomes.set(rawKey, { restored: true })
+      }
+      if (restoredTargets.size > 0) {
+        const nextHistory = [...restoredPrefixes.reverse().flat(), ...history]
+        const projects = arrayValue(projectsSnapshot) ?? []
+        let refsRestored = 0
+        const nextProjects = projects.map(project => {
+          const source = record(project)
+          if (!source || Object.hasOwn(source, 'smartRule') || !Array.isArray(source.history_ids)) return project
+          const sourceProjectKey = comparableId(source.id)
+          let existingIds: Set<string> | null = null
+          let addedIds: Array<string | number> | null = null
+          for (const op of restoredProjectOps) {
+            const ref = op.entry.projectRefs.find(r => comparableId(r.projectId) === sourceProjectKey)
+            if (!ref || !ref.hadReference) continue
+            if (!existingIds) {
+              existingIds = new Set<string>()
+              for (const x of source.history_ids) {
+                const k = comparableId(x)
+                if (k) existingIds.add(k)
+              }
+            }
+            if (existingIds.has(op.targetId)) continue
+            existingIds.add(op.targetId)
+            addedIds ??= []
+            addedIds.push(op.restoredId)
+            refsRestored += 1
+          }
+          return addedIds ? { ...source, history_ids: [...source.history_ids, ...addedIds] } : project
+        })
+        try {
+          await kv.setMany([
+            { key: ARTWORK_HISTORY_KEY, value: nextHistory },
+            ...(refsRestored > 0 ? [{ key: ARTWORK_PROJECTS_KEY, value: nextProjects }] : []),
+            { key: ARTWORK_TRASH_KEY, value: trash.filter(item => !restoredTargets.has(item.id)) },
+          ])
+        } catch {
+          for (const id of snapshot) {
+            const rawKey = String(id).trim()
+            if (outcomes.get(rawKey)?.restored) outcomes.set(rawKey, { restored: false, code: 'RESTORE_UNCONFIRMED' })
+          }
+        }
+      }
+      return snapshot.map(id => structuredClone({ id, ...(outcomes.get(String(id).trim()) ?? { restored: false }) }))
     })
   }
 

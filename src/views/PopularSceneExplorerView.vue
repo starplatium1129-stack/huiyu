@@ -32,7 +32,7 @@
     </ArchiveStatePanel>
 
     <div v-else class="pop-content" data-route-arrive v-content-motion:up="true">
-      <div class="browse-toolbar pop-toolbar">
+      <div class="browse-toolbar pop-toolbar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
         <div class="pop-toolbar-row">
           <StudioSearch v-model="query" class="pop-search-field" id="popularSceneSearch" label="搜索场景" placeholder="搜索场景、地点或氛围…" />
           <div class="pop-rating-filters studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="分级筛选">
@@ -175,6 +175,7 @@ import {
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import { characterParticleTheme } from '@/utils/characterTheme'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
 import { franchiseLabel, franchiseKey } from '@/utils/franchiseLabel'

@@ -3,6 +3,7 @@ import { onActivated, onBeforeUnmount, onDeactivated, ref, shallowRef, watch } f
 import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
 import { focusPortalTrigger, handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 withDefaults(defineProps<{
   label: string
@@ -62,6 +63,7 @@ function onEscape(event: KeyboardEvent) {
         force-mount
         class="studio-dropdown-menu"
         data-fluid-glass
+        v-glass-optics
         data-elevation="2"
         :align="align"
         :side="side"

@@ -105,7 +105,7 @@
         <div
           v-if="outfitOptions.length > 1 && wardrobeOpen"
           :id="`${activeId}-wardrobe-menu`"
-          class="wardrobe-menu" data-fluid-glass v-content-motion:down="wardrobeOpen"
+          class="wardrobe-menu" data-fluid-glass v-glass-optics v-content-motion:down="wardrobeOpen"
           role="group"
           :aria-label="`${character.name}服装`"
         >
@@ -129,9 +129,9 @@
       <button v-if="live2d.ready.value" type="button" class="btn btn-ghost" @click="handleAvatarAction">切换为静态立绘</button>
       <fieldset v-if="live2d.ready.value || anime.active.value" class="stage-framing">
         <legend>角色取景</legend>
-        <label>大小 <input type="range" min="0.65" max="2.2" step="0.05" :value="framing.zoom" aria-label="角色大小" @input="updateFraming('zoom', Number(($event.target as HTMLInputElement).value))" /></label>
-        <label>左右 <input type="range" min="-25" max="25" step="1" :value="framing.x" aria-label="角色左右位置" @input="updateFraming('x', Number(($event.target as HTMLInputElement).value))" /></label>
-        <label>高低 <input type="range" min="-25" max="25" step="1" :value="framing.y" aria-label="角色高低位置" @input="updateFraming('y', Number(($event.target as HTMLInputElement).value))" /></label>
+        <div class="stage-framing-row"><span>大小</span><StudioSlider compact :show-value="false" :min="0.65" :max="2.2" :step="0.05" :model-value="framing.zoom" aria-label="角色大小" @update:model-value="updateFraming('zoom', $event)" /></div>
+        <div class="stage-framing-row"><span>左右</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.x" aria-label="角色左右位置" @update:model-value="updateFraming('x', $event)" /></div>
+        <div class="stage-framing-row"><span>高低</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.y" aria-label="角色高低位置" @update:model-value="updateFraming('y', $event)" /></div>
         <button class="btn btn-ghost" type="button" @click="resetFraming">恢复默认取景</button>
       </fieldset>
       <Live2DCapabilityReport v-if="live2d.adapterReport.value" :report="live2d.adapterReport.value" />
@@ -164,11 +164,13 @@ import Live2DQualityControl from '@/components/Live2DQualityControl.vue'
 import CharacterStageSettings from '@/components/CharacterStageSettings.vue'
 import { useCharacterStageBridge, useStageFraming, type CharacterStageProps } from '../composables/chat/useCharacterStageBridge'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import '@/assets/css/character-stage.css'
 import Live2DCapabilityReport from './Live2DCapabilityReport.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const AsyncPanel = defineAsyncComponent(() => import('@/components/ui/AsyncPanel.vue'))
 const loadModelStudio = () => import('./ModelStudio.vue')

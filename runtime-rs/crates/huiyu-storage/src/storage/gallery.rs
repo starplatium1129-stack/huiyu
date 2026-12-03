@@ -33,11 +33,10 @@ impl Filter {
             return;
         }
         if path == "characters" && value == "__unassigned__" {
-            self.and("json_array_length(g.facets,'$.characters')=0");
+            self.and("g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind='characters_unassigned' AND facet_value='')");
         } else {
-            self.and(format!(
-                "EXISTS(SELECT 1 FROM json_each(g.facets,'$.{path}') WHERE value=?)"
-            ));
+            self.and("g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind=? AND facet_value=?)");
+            self.bind(path);
             self.bind(value);
         }
     }
@@ -74,10 +73,15 @@ impl Filter {
             self.bind(term);
         }
     }
-    fn semantic_search(&mut self, search: &str) {
+    fn semantic_search(&mut self, search: &str, indexed: bool) {
         let groups = expand_query(search, true);
         if groups.is_empty() {
             self.and("0");
+        } else if indexed && let Some((table, anchor)) = artwork_search::semantic_anchor(&groups) {
+            self.and(format!(
+                "i.rowid IN (SELECT rowid FROM {table} WHERE {table} MATCH ?)"
+            ));
+            self.bind(anchor);
         }
         for group in &groups {
             let any = vec!["instr(i.search_text,?)>0"; group.variants.len()].join(" OR ");
@@ -87,20 +91,20 @@ impl Filter {
         }
         self.groups = groups;
     }
-    fn rule(&mut self, rule: &Value) -> Result<()> {
+    fn rule(&mut self, rule: &Value, indexed: bool) -> Result<()> {
         let rule = project_commands::normalize_rule(rule)?;
         self.member("characters", rule["characterId"].as_str().unwrap());
         self.manual(rule["projectId"].as_str().unwrap());
         if rule["favoriteOnly"] == true {
             self.and("json_extract(g.facets,'$.favorite')=1");
         }
-        self.search(rule["search"].as_str().unwrap(), false);
+        self.search(rule["search"].as_str().unwrap(), indexed);
         let tags = rule["tags"].as_array().unwrap();
         if !tags.is_empty() {
             self.and(format!(
                 "({})",
                 tags.iter()
-                    .map(|_| "EXISTS(SELECT 1 FROM json_each(g.facets,'$.tags') WHERE value=?)")
+                    .map(|_| "g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind='tags' AND facet_value=?)")
                     .collect::<Vec<_>>()
                     .join(if rule["tagMatch"] == "any" {
                         " OR "
@@ -138,11 +142,21 @@ fn filter(c: &Context, query: &Value) -> Result<Filter> {
         .map(Value::as_bool)
         .unwrap_or(Some(false))
         .ok_or_else(|| invalid("Invalid gallery semantic flag"))?;
+    let mut search_ready = None;
+    let is_indexed = |cache: &mut Option<bool>| -> Result<bool> {
+        if let Some(value) = *cache {
+            return Ok(value);
+        }
+        let value = artwork_search::ready(c)?;
+        *cache = Some(value);
+        Ok(value)
+    };
     if !search.is_empty() {
+        let indexed = is_indexed(&mut search_ready)?;
         if semantic {
-            f.semantic_search(search);
+            f.semantic_search(search, indexed);
         } else {
-            f.search(search, artwork_search::ready(c)?);
+            f.search(search, indexed);
         }
     }
     if query["favoriteOnly"] == true {
@@ -153,7 +167,8 @@ fn filter(c: &Context, query: &Value) -> Result<Filter> {
         match records::project_header(c, project)? {
             Some(p) if p.smart => {
                 let record = records::project(c, project)?;
-                if record.is_none_or(|p| f.rule(&p["body"]["smartRule"]).is_err()) {
+                let indexed = is_indexed(&mut search_ready)?;
+                if record.is_none_or(|p| f.rule(&p["body"]["smartRule"], indexed).is_err()) {
                     f.and("0");
                 }
             }
@@ -162,14 +177,14 @@ fn filter(c: &Context, query: &Value) -> Result<Filter> {
         }
     }
     if let Some(rule) = query.get("rule") {
-        f.rule(rule)?;
+        let indexed = is_indexed(&mut search_ready)?;
+        f.rule(rule, indexed)?;
     }
     for field in FIELDS {
         let selected = query["generation"][field].as_str().unwrap_or("");
         if selected == "missing" {
-            f.and(format!(
-                "json_array_length(g.facets,'$.generation.{field}')=0"
-            ));
+            f.and("g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind='generation_missing' AND facet_value=?)");
+            f.bind(field);
         } else if let Some(value) = selected.strip_prefix("v:") {
             f.member(&format!("generation.{field}"), value);
         } else if !selected.is_empty() {
@@ -307,13 +322,6 @@ fn load_ranked_page(c: &Context, selected: Vec<(f64, String)>) -> Result<Vec<Gal
     Ok(page)
 }
 
-pub(super) struct PageCount {
-    revision: i64,
-    projects: String,
-    query: String,
-    total: i64,
-}
-
 pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     let limit = command["limit"].as_i64().unwrap_or(24);
     if !(1..=200).contains(&limit) {
@@ -348,24 +356,21 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
         None
     };
     let mut f = filter(c, &command["query"])?;
+    let cache_key = (revision, projects.clone(), query.clone());
     let cached = c
         .gallery_page_count
-        .borrow()
-        .as_ref()
-        .filter(|page| {
-            page.revision == revision && page.projects == projects && page.query == query
-        })
-        .map(|page| page.total);
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .get(&cache_key)
+        .copied();
     let total = match cached {
         Some(total) => total,
         None => {
             let total = count(c, &f)?;
-            *c.gallery_page_count.borrow_mut() = Some(PageCount {
-                revision,
-                projects: projects.clone(),
-                query: query.clone(),
-                total,
-            });
+            c.gallery_page_count
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .put(cache_key, total);
             total
         }
     };

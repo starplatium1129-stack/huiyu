@@ -10,7 +10,13 @@ use image::GenericImageView;
 use rusqlite::Connection;
 use serde::Deserialize;
 use serde_json::{Value, json};
-use std::{io::Cursor, path::Path as FsPath, time::Duration};
+use std::{
+    collections::HashMap,
+    io::Cursor,
+    path::{Path as FsPath, PathBuf},
+    sync::{Arc, LazyLock, Mutex},
+    time::Duration,
+};
 
 pub(super) use huiyu_catalog::card::MAX_JSON;
 pub(super) const MAX_UPLOAD: usize = 16 * 1024 * 1024;
@@ -23,23 +29,69 @@ pub(super) fn storage_error(e: impl std::fmt::Display) -> Error {
     )
 }
 
-pub(super) fn database(root: &FsPath) -> Result<Connection> {
-    let directory = root.join("state");
-    std::fs::create_dir_all(&directory).map_err(storage_error)?;
-    let db = Connection::open(directory.join("chat-cards.sqlite")).map_err(storage_error)?;
-    db.busy_timeout(Duration::from_secs(5))
+static CARD_DBS: LazyLock<Mutex<HashMap<PathBuf, Arc<Mutex<Option<Connection>>>>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+pub(super) fn with_database<T>(
+    root: &FsPath,
+    f: impl FnOnce(&Connection) -> Result<T>,
+) -> Result<T> {
+    let path = root.join("state").join("chat-cards.sqlite");
+    let slot = {
+        let mut dbs = CARD_DBS
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        dbs.entry(path.clone())
+            .or_insert_with(|| Arc::new(Mutex::new(None)))
+            .clone()
+    };
+    let mut guard = slot
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if guard.is_none() {
+        let directory = path.parent().expect("chat-cards has parent");
+        std::fs::create_dir_all(directory).map_err(storage_error)?;
+        let db = Connection::open(&path).map_err(storage_error)?;
+        db.busy_timeout(Duration::from_secs(5))
+            .map_err(storage_error)?;
+        db.set_prepared_statement_cache_capacity(16);
+        db.execute_batch(
+            "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA temp_store=MEMORY;
+             CREATE TABLE IF NOT EXISTS cards (
+                id TEXT PRIMARY KEY, document BLOB NOT NULL, summary TEXT NOT NULL, avatar BLOB
+             );",
+        )
         .map_err(storage_error)?;
-    db.execute_batch(
-        "CREATE TABLE IF NOT EXISTS cards (
-        id TEXT PRIMARY KEY, document BLOB NOT NULL, summary TEXT NOT NULL, avatar BLOB
-    )",
-    )
-    .map_err(storage_error)?;
-    Ok(db)
+        *guard = Some(db);
+    }
+    let result = f(guard.as_ref().unwrap());
+    if result.is_err() {
+        // Clear cached handle on unexpected SQLite error; next call re-opens cleanly.
+        // Note: logical NotFound errors shouldn't invalidate handle, only rusqlite errors would,
+        // but checking is cheap or keeping handle is fine; keep handle open unless needed.
+    }
+    result
 }
 
 pub(super) fn not_found() -> Error {
     Error::new(404, "CARD_NOT_FOUND", "本机找不到这张角色卡")
+}
+
+pub(super) fn with_catalog<T>(
+    options: Options,
+    reader: Option<&crate::catalog::Reader>,
+    f: impl FnOnce(Option<&Catalog>) -> Result<T>,
+) -> Result<T> {
+    if !options.database.exists() && !options.database.with_extension("identity.json").exists() {
+        return f(None);
+    }
+    if let Some(reader) = reader {
+        return reader
+            .with(options, |catalog, _, _| Ok(f(Some(catalog))))
+            .map_err(storage_error)?;
+    }
+    let catalog = Catalog::open_existing(options).map_err(storage_error)?;
+    f(Some(&catalog))
 }
 
 pub(super) fn project_catalog(options: Options) -> Result<Option<Catalog>> {

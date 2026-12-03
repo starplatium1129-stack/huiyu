@@ -499,7 +499,7 @@
       "source": "https://github.com/Wan-Video/Wan2.2", "license": "Apache-2.0",
       "licenseUrl": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B/blob/main/LICENSE.txt",
       "steps": 4, "minSteps": 4, "stepOptions": [4, 8], "cfg": 1, "boundaryRatio": 0.9, "distilled": true,
-      "graphBudgetGiB": {"balanced480": 5, "conservative480": 4, "highTokenCount": 7},
+      "graphBudgetGiB": {"balanced480": 5, "conservative480": 4, "highTokenCount": 7, "highTokenCount720": 11},
       "attentionModes": ["auto"], "executable": "sd-server.exe",
       "minSize": 480, "maxSize": 1280, "alignment": 16, "edit": false, "negative": false,
       "fps": 16, "minFrames": 5, "maxFrames": 81, "frameMultiple": 4, "frameOffset": 1,
@@ -639,7 +639,7 @@
     }
   },
   "pendingVideo": {
-    "minimax-h3": "支持 5 秒和 10 秒、本地量化、2 步 pi-H3 DWD 及 4/8 步 Turbo。Ref2VA 与对白专用参数尚未接入。",
+    "minimax-h3": "支持 5 秒和 10 秒、本地量化、2 步 pi-H3 DWD 及 4/8 步 Turbo。独立 Ref2VA 模型通过 ComfyUI 生成参考图视频。",
     "wan2.2-14b": "尚缺独立 I2V 权重及图生视频、LightX2V/量化；当前仅 T2V A14B 双噪声模型。",
     "hunyuan-video-1.5": "尚缺 720p、I2V、蒸馏与超分；当前固定 480p T2V 版本和 standard 画质画布。",
     "ltx-2.3": "尚缺多阶段超分与 distilled 配方；当前使用 2.3 基础单阶段联合音视频。"

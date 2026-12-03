@@ -30,7 +30,7 @@ pub(crate) use admission::{Kind as ImageKind, owner_matches_for, store_for, stor
 pub use catalog::catalog;
 pub use generation::Config;
 use serde_json::{Value, json};
-use std::{path::PathBuf, sync::Arc};
+use std::{collections::HashMap, path::PathBuf, sync::Arc};
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 pub use validation::validate;
 pub use workflow::build as build_workflow;
@@ -335,6 +335,16 @@ impl Service {
             return remote.job(id, owner, family, &self.shutdown).await;
         }
         self.backend.image_job(id, owner, family).await
+    }
+    pub(crate) async fn get_jobs_batch(
+        &self,
+        items: &[(String, String)],
+        owner: &str,
+    ) -> Result<Option<HashMap<String, Result<Value>>>> {
+        if self.remote.is_some() {
+            return Ok(None);
+        }
+        Ok(Some(self.backend.image_jobs_batch(items, owner).await?))
     }
     pub async fn query(&self, id: &str, owner: &str, family: &str) -> Result<Observation> {
         self.query_with_receipt(id, owner, family, None).await

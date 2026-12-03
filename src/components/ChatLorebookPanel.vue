@@ -12,10 +12,17 @@
 
     <div class="room-tool-body clb-body">
       <section class="clb-global-bar" aria-label="世界书全局扫描设置">
-        <label class="clb-budget-label">
-          <span>单轮世界书字数预算：<strong>{{ store.budget }} 字</strong></span>
-          <input v-model.number="store.budget" type="range" min="500" max="16000" step="500" @change="persist" />
-        </label>
+        <StudioSlider
+          v-model="store.budget"
+          class="clb-budget-slider"
+          compact
+          label="单轮世界书字数预算"
+          unit=" 字"
+          :min="500"
+          :max="16000"
+          :step="500"
+          @change="persist"
+        />
         <ToggleSwitch v-model="store.recursive" label="递归扫描" @update:model-value="persist">
           递归扫描（命中条目的正文可继续触发下一条世界书）
         </ToggleSwitch>
@@ -164,6 +171,7 @@ import { computed, onBeforeUnmount, reactive, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import StudioSlider from '@/components/ui/StudioSlider.vue'
 import ChatLoreKeywordsInput from '@/components/ChatLoreKeywordsInput.vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { useChatRoomDismissGuard } from '@/composables/chat/chatWindowHelpers'
@@ -322,7 +330,7 @@ function exportBook(book: Lorebook) {
 .clb-kicker { display:block; color:var(--text-secondary); font:600 var(--fs-label-xs)/var(--lh-label) var(--font-mono); letter-spacing:0.08em; }
 .clb-body { display:grid; gap:var(--s-3); align-content:start; }
 .clb-global-bar { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
-.clb-budget-label { display:grid; gap:var(--s-1); font:500 var(--fs-label)/1.4 var(--font-sans); color:var(--text-primary); }
+.clb-budget-slider { min-width:0; }
 .clb-global-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
 .clb-empty { padding:var(--s-5); border:1px dashed var(--border-soft); border-radius:var(--r-lg); text-align:center; color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
 .clb-book-tabs { display:flex; flex-wrap:wrap; gap:var(--s-2); }

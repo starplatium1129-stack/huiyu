@@ -1,31 +1,30 @@
 @reference "./tailwind.css";
 .fluid-glass-definitions { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
-.fluid-glass-optics { display:none; }
-:root[data-glass-material='liquid'] .fluid-glass-positioned { position:relative; }
-:root[data-glass-material='liquid'] .fluid-glass-lit { isolation:isolate; }
-:root[data-glass-material='liquid'] .fluid-glass-optics { display:block; }
-.fluid-glass-optics { position:absolute; inset:0; z-index:var(--z-base); overflow:hidden; border-radius:inherit; pointer-events:none; mix-blend-mode:soft-light; }
-.fluid-glass-sheen { position:absolute; left:50%; top:50%; width:min(280px,115%); height:min(140px,170%); border-radius:50%; opacity:0; pointer-events:none;
-  background:radial-gradient(ellipse at center,var(--on-art-primary) 0%,color-mix(in oklab,var(--on-art-primary) 34%,transparent) 34%,transparent 72%);
-  transform:translate3d(-50%,-50%,0);
-  transition:opacity var(--motion-hover) var(--ease-out); }
-@media(prefers-reduced-motion:reduce) { :root:not([data-motion='full']) .fluid-glass-sheen { transition:none; } }
-:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .fluid-glass-sheen { transition:none; }
-/* Keep low-effects mode cheap even for stable panels outside material groups. */
-:root:is([data-fluid-effects='low'],[data-reduced-glass='true']) { --glass-fill:var(--bg-surface); --glass-fill-strong:var(--bg-elevated); --nav-bg:var(--bg-surface); }
-:root:is([data-fluid-effects='low'],[data-reduced-glass='true']) dialog::backdrop { -webkit-backdrop-filter:none; backdrop-filter:none; }
-:root:is([data-fluid-effects='low'],[data-reduced-glass='true']) body :is(.nav-links,.local-status-panel,.card,.card-info,.card-create) { background:var(--bg-surface); -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+:where(:root[data-glass-material='liquid']) .fluid-glass-positioned { position:relative; }
+:root, dialog::backdrop { --glass-disabled:none; }
+:root[data-glass-material="liquid"]:not([data-fluid-effects="low"],[data-reduced-glass="true"]) { --glass-disabled:initial; }
 
-/* Authored backdrop declarations use this inherited switch. Liquid mode
-   resets it so each surface can use its own filter. */
-:root,
-dialog::backdrop { --glass-disabled:none; }
-:root[data-glass-material="liquid"] { --glass-disabled:initial; }
-:root[data-glass-material="liquid"] dialog::backdrop { --glass-disabled:initial; }
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material="light"]:not([data-reduced-glass="true"]) body :is(.nav,.nav-more-menu,.companion-toolbar,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
-  background:linear-gradient(125deg,color-mix(in srgb,var(--glass-highlight) 45%,transparent),transparent 42%),color-mix(in srgb,var(--bg-surface) 96%,transparent);
-  box-shadow:var(--shadow-glass-sm);
+:root:where(:not([data-theme-style="terraria"]))[data-glass-material="light"]:not([data-reduced-glass="true"]) body {
+  :is(.nav,.nav-more-menu,.companion-toolbar,[data-fluid-glass]:where(:not([data-liquid-only], .gallery-toolbar *, .browse-toolbar *, .studio-segments))) {
+    background:linear-gradient(125deg,color-mix(in srgb,var(--glass-highlight) 45%,transparent),transparent 42%),color-mix(in srgb,var(--bg-surface) 96%,transparent);
+    box-shadow:var(--shadow-glass-sm);
+  }
+  .nav { border-bottom:1px solid var(--glass-edge); }
 }
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material="light"]:not([data-reduced-glass="true"]) body .nav {
-  border-bottom:1px solid var(--glass-edge);
+:root:is([data-fluid-effects='low'],[data-reduced-glass='true']) {
+  --glass-fill:var(--bg-surface); --glass-fill-strong:var(--bg-elevated); --nav-bg:var(--bg-surface);
+  dialog::backdrop { -webkit-backdrop-filter:none; backdrop-filter:none; }
+  body :is(.nav-links,.local-status-panel,.card,.card-info,.card-create) { background:var(--bg-surface); -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+}
+:root:where(:not([data-theme-style="terraria"])):is([data-fluid-effects="low"],[data-reduced-glass="true"]) body :is(.nav,.nav-more-menu,.companion-toolbar,[data-fluid-glass]:not(.studio-segments)) {
+  background:var(--bg-surface) !important; box-shadow:none; text-shadow:none; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+:root:where(:not([data-theme-style="terraria"]))[data-reduced-glass="true"] .artwork-tools .artwork-tool:not(:disabled) { color:var(--text-primary); }
+:root:where(:not([data-theme-style="terraria"]))[data-reduced-glass="true"] .artwork-tools .artwork-tool:disabled { color:var(--text-disabled); }
+@media (forced-colors:active) {
+  :root[data-reduced-glass="true"] body :is(.nav,.nav-more-menu,.companion-toolbar,[data-fluid-glass]:not(.studio-segments)) { background:Canvas !important; color:CanvasText; border-color:CanvasText; }
+  :root[data-reduced-glass="true"] body button[data-fluid-glass]:disabled { color:GrayText; }
+}
+@media (prefers-contrast:more) and (forced-colors:none) {
+  :root[data-reduced-glass="true"] body :is(.nav,.nav-more-menu,.companion-toolbar,[data-fluid-glass]:not(.studio-segments)) { border-color:var(--text-primary); }
 }

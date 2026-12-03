@@ -1,5 +1,19 @@
 use super::*;
-use std::{path::PathBuf, sync::LazyLock};
+use std::{
+    collections::HashMap,
+    path::PathBuf,
+    sync::{LazyLock, Mutex},
+    time::SystemTime,
+};
+
+struct CachedRedirects {
+    path: PathBuf,
+    len: u64,
+    modified: Option<SystemTime>,
+    targets: HashMap<String, String>,
+}
+
+static REDIRECTS: LazyLock<Mutex<Option<CachedRedirects>>> = LazyLock::new(|| Mutex::new(None));
 pub(super) static SHOWCASE: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r"(?i)^/(?:manifest\.json|00-cover\.jpg|README\.txt|home/(?:nene|natsume)\.jpg|(?:images|thumbs)/(?:sc\d{3,}|artist_[a-z0-9_-]+|pc_[a-z0-9_-]+|lora_[a-z0-9_-]+)\.(?:jpg|png|webp)|sheets/[a-z0-9_-]+/[a-z0-9_.-]+\.jpg)$").unwrap()
 });
@@ -67,11 +81,36 @@ pub(super) async fn redirect(
     if !path.starts_with("/docs/") {
         return None;
     }
-    let bytes = tokio::fs::read(state.config.app_root.join("docs/redirects.json"))
-        .await
-        .ok()?;
-    let map: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
-    let target = map[path].as_str()?;
+    let path_owned = path.to_owned();
+    let redirect_file = state.config.app_root.join("docs/redirects.json");
+    let target = tokio::task::spawn_blocking(move || -> Option<String> {
+        let meta = std::fs::metadata(&redirect_file).ok()?;
+        let len = meta.len();
+        let modified = meta.modified().ok();
+        {
+            let guard = REDIRECTS.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(cached) = guard.as_ref()
+                && cached.path == redirect_file
+                && cached.len == len
+                && cached.modified == modified
+            {
+                return cached.targets.get(path_owned.as_str()).cloned();
+            }
+        }
+        let bytes = std::fs::read(&redirect_file).ok()?;
+        let map: HashMap<String, String> = serde_json::from_slice(&bytes).ok()?;
+        let found = map.get(path_owned.as_str()).cloned();
+        *REDIRECTS.lock().unwrap_or_else(std::sync::PoisonError::into_inner) =
+            Some(CachedRedirects {
+                path: redirect_file,
+                len,
+                modified,
+                targets: map,
+            });
+        found
+    })
+    .await
+    .ok()??;
     if !target.starts_with("/docs/") || target.contains(['\\', '\r', '\n']) {
         return None;
     }

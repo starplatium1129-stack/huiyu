@@ -41,6 +41,9 @@ pub(super) fn supports_audio(model: &Value) -> bool {
 }
 
 pub(super) fn input_mode(body: &Value) -> Result<&'static str> {
+    if body["modelId"] == catalog::REF2VA {
+        return Ok("reference");
+    }
     match (
         validation::present(&body["image"]),
         validation::present(&body["lastFrame"]),
@@ -62,7 +65,7 @@ pub(super) fn compile(
     input_mode: &str,
     duration: u64,
 ) -> Result<Compiled> {
-    if !["text", "image", "first-last-frame"].contains(&input_mode)
+    if !["text", "image", "first-last-frame", "reference"].contains(&input_mode)
         || !input::supports_mode(model, input_mode)
     {
         return Err(error(400, "MODEL_INPUT_MODE", "所选模型不支持当前创作方式"));
@@ -70,6 +73,7 @@ pub(super) fn compile(
     let mode = match model["drivingInput"].as_str() {
         Some("video") => "motion-driver",
         Some("audio") => "voice-driver",
+        _ if input_mode == "reference" => "text",
         _ => input_mode,
     };
     let driven = mode.ends_with("-driver");
@@ -98,7 +102,7 @@ pub(super) fn compile(
     let [framing, subject, action, camera, atmosphere, ending] = recipe_parsed
         .slots
         .map(|item| item.map(|value| input::phrase(value, locale)).unwrap_or_default());
-    let frame_direction = input_mode != "text" && (!camera.is_empty() || !ending.is_empty());
+    let frame_direction = matches!(input_mode, "image" | "first-last-frame") && (!camera.is_empty() || !ending.is_empty());
     if !frame_direction
         && [subject, action, atmosphere, &description]
             .iter()

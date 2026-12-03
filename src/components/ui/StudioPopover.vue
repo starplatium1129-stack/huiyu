@@ -3,6 +3,7 @@ import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka
 import { nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, Transition } from 'vue'
 import { focusPortalTrigger, handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
+import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const props = withDefaults(defineProps<{ label: string; contentClass?: string; align?: 'start' | 'center' | 'end'; side?: 'top' | 'right' | 'bottom' | 'left'; prioritizePosition?: boolean; portalTo?: HTMLElement | null; instant?: boolean }>(), { align:'end', side:'bottom', prioritizePosition:false, contentClass:'' })
 const open = defineModel<boolean>('open', { default:false })
@@ -49,7 +50,7 @@ function onEscape(event: KeyboardEvent) {
       <component :is="instant ? Transition : FluidTransition" v-bind="instant ? { css:false } : { small:true, panel:'.studio-popover' }">
         <PopoverContent v-if="open" force-mount :align="align" :side="side" :prioritize-position="prioritizePosition" :side-offset="10" :collision-padding="{ top: 88, right: 16, bottom: 16, left: 16 }" :collision-boundary="collisionBoundary"
           as-child @escape-key-down="handleDismissEscape" @open-auto-focus="emit('openAutoFocus', $event)" @close-auto-focus="onCloseAutoFocus">
-          <div ref="content" data-fluid-glass :aria-label="label" :aria-labelledby="undefined" class="studio-popover" :class="contentClass" @keydown.esc.capture="onEscape"><slot /></div>
+          <div ref="content" data-fluid-glass v-glass-optics :aria-label="label" :aria-labelledby="undefined" class="studio-popover" :class="contentClass" @keydown.esc.capture="onEscape"><slot /></div>
         </PopoverContent>
       </component>
     </PopoverPortal>

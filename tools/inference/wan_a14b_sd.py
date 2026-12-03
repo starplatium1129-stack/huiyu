@@ -25,6 +25,7 @@ OOM = re.compile(r"out of (?:device |host )?memory|cudaErrorMemoryAllocation|fai
                  r"available under current VRAM limits", re.I)
 WINDOW_FLAGS = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 PASS_TIME = re.compile(rb"sampling(\(high noise\))? completed, taking (\d+(?:\.\d+)?)s")
+VAE_TIME = re.compile(rb"(encode|decode)_first_stage completed, taking (\d+(?:\.\d+)?)[ \t]*(ms|s)")
 LOG_ERROR = re.compile(r"\[E\]|assert|error|fatal|exception|failed|insufficient|exceed|cannot allocat", re.I)
 
 
@@ -47,16 +48,15 @@ def preview_image(encoded):
 
 
 def graph_budget(data, spec, tier):
-    # The 720p 33-frame graph needs 6207 MiB for its first transformer
-    # block. Longer 480p shots can have the same temporal/spatial token count.
-    pixels = data["width"] * data["height"]
     tokens = (data["width"] // 16) * (data["height"] // 16) * ((data["frames"] + 3) // 4)
     budgets = spec["graphBudgetGiB"]
-    if pixels >= 1280 * 720 or tokens >= 30_000:
-        return budgets["highTokenCount"]
     if tier == "conservative" and tokens <= 16_384:
         return budgets["conservative480"]
-    return budgets["balanced480"]
+    if tokens <= 35_000:
+        if data["width"] * data["height"] >= 960 * 960 or tokens > 16_384:
+            return budgets["highTokenCount"]
+        return budgets["balanced480"]
+    return budgets.get("highTokenCount720", 11)
 
 
 def encode_clip(result, output, data, control):
@@ -263,6 +263,9 @@ class WanServer:
         weights = tuple((str(path), sha, path.stat().st_mtime_ns) for path, sha in components.values())
         group = (str(runner), weights)
         budget = graph_budget(data, spec, tier)
+        tile = 128 if tier == "conservative" else (
+            384 if budget > spec["graphBudgetGiB"]["highTokenCount"] else 256
+        )
         if tier == "balanced" and self.identity and self.identity[:-1] == group:
             # A live 720p context can also render the next 480p shot.
             budget = max(budget, self.identity[-1])
@@ -279,7 +282,6 @@ class WanServer:
         sigmas = [5 * t / (1 + 4 * t) for t in times]
         sampling = {"scheduler": "discrete", "sample_method": "euler", "sample_steps": half,
                     "flow_shift": 5.0, "custom_sigmas": sigmas, "guidance": {"txt_cfg": 1.0}}
-        tile = 96 if tier == "conservative" else 128
         control.stage("preparing_image")
         params = {"prompt": data["prompt"], "width": width, "height": height, "seed": data["seed"],
                   "video_frames": data["frames"], "fps": data["fps"], "moe_boundary": spec["boundaryRatio"],
@@ -362,7 +364,7 @@ class WanServer:
                 raise Error("MODEL_CHANGED", f"Wan 权重在推理期间变化：{source.name}")
         control.stage("saving")
         encode_clip(status["result"], output, data, control)
-        tensor_loads, expert_times = 0, {}
+        tensor_loads, expert_times, vae_times = 0, {}, {}
         with log_path.open("rb") as log:
             log.seek(log_offset)
             # Count actual transfers reported by sd.cpp; a retained context on a
@@ -372,6 +374,10 @@ class WanServer:
                 timing = PASS_TIME.search(line)
                 if timing:
                     expert_times["high" if timing.group(1) else "low"] = float(timing.group(2))
+                timing = VAE_TIME.search(line)
+                if timing:
+                    stage, value, units = timing.groups()
+                    vae_times[stage.decode("ascii")] = float(value) / (1000 if units == b"ms" else 1)
         self.completed += 1
         return {"adapter": data["modelId"], "modelSha256": components["diffusion-model"][1],
                 "modelIdentityScope": "full-byte-chunk-sha256", "weightReuse": reused, "modelReused": reused,
@@ -380,6 +386,6 @@ class WanServer:
                 "firstLastFrame": bool(job.get("lastFramePath")), "tiledVae": True, "vaeTilePixels": tile,
                 "attentionPolicy": "cuda-flash-requested", "parameterBackend": "disk-mmap",
                 "vramBudgetGiB": budget, "minCommitBytes": self.min_commit,
-                "distillation": "lightx2v-260412-dual-checkpoint", "expertPassSeconds": expert_times,
+                "distillation": "lightx2v-260412-dual-checkpoint", "expertPassSeconds": expert_times, "vaeSeconds": vae_times,
                 "tensorLoadEvents": tensor_loads, "componentSha256": {k: sha for k, (_, sha) in components.items()},
                 "highNoiseSteps": half, "lowNoiseSteps": half, "nativeRelease": contract.MANIFEST["keyframeRuntime"]["release"]}

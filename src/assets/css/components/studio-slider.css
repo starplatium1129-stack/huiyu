@@ -52,12 +52,115 @@
   color: var(--text-disabled);
 }
 
-.studio-slider[data-character='nene'] .studio-slider-input {
+.studio-slider[data-character='nene'] :is(.studio-slider-input,.studio-slider-root) {
   --slider-fill-color: var(--nene-violet);
 }
 
-.studio-slider[data-character='natsume'] .studio-slider-input {
+.studio-slider[data-character='natsume'] :is(.studio-slider-input,.studio-slider-root) {
   --slider-fill-color: var(--natsume-amber);
+}
+
+/* Reka UI SliderRoot / Track / Range / Thumb (used by StudioSlider.vue so liquid
+   glass mode can mount a real refractive optical droplet lens on SliderThumb). */
+.studio-slider-root {
+  --slider-track-size: 6px;
+  --slider-thumb-size: 18px;
+  --slider-track-radius: var(--r-pill);
+  --slider-thumb-radius: 50%;
+  --slider-track-color: color-mix(in srgb, var(--text-secondary) 48%, var(--bg-surface));
+  --slider-fill-color: var(--character-accent, var(--accent));
+  --slider-fill-highlight: color-mix(in srgb, var(--slider-fill-color) 76%, var(--accent-hover));
+  --slider-thumb-bg: var(--bg-surface);
+  --slider-thumb-ring: var(--slider-fill-color);
+  --slider-thumb-halo: var(--bg-surface);
+  --slider-thumb-scale: 1;
+  --slider-thumb-hover: 1.14;
+  --slider-thumb-press: 1.22;
+  --slider-thumb-duration: var(--spring-press-duration);
+  --slider-thumb-ease: var(--spring-press-ease);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: var(--control-height-sm);
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.studio-slider-root.studio-slider-compact {
+  --slider-track-size: 5px;
+  --slider-thumb-size: 16px;
+  block-size: 28px;
+}
+
+.studio-slider-track {
+  position: relative;
+  flex: 1 1 auto;
+  block-size: var(--slider-track-size);
+  overflow: hidden;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.studio-slider-range {
+  position: absolute;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--slider-fill-highlight), var(--slider-fill-color));
+}
+
+.studio-slider-root:dir(rtl) .studio-slider-range {
+  background: linear-gradient(to left, var(--slider-fill-highlight), var(--slider-fill-color));
+}
+
+.studio-slider-thumb {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2.5px solid var(--slider-thumb-ring);
+  border-radius: var(--slider-thumb-radius);
+  background: radial-gradient(
+    circle at 35% 32%,
+    var(--slider-thumb-bg) 0%,
+    color-mix(in srgb, var(--slider-fill-color) 16%, var(--slider-thumb-bg)) 100%
+  );
+  box-shadow: 0 0 0 2px var(--slider-thumb-halo), var(--shadow-sm);
+  cursor: inherit;
+  transform: scale(var(--slider-thumb-scale));
+  transition: transform var(--slider-thumb-duration) var(--slider-thumb-ease);
+}
+
+.studio-slider-thumb:focus-visible {
+  outline: 2px solid var(--focus-color, var(--text-secondary));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-slider-root:not([data-disabled]):hover {
+    --slider-thumb-scale: var(--slider-thumb-hover);
+  }
+}
+
+.studio-slider-root:not([data-disabled]).is-dragging {
+  --slider-thumb-scale: var(--slider-thumb-press);
+  --slider-thumb-duration: var(--motion-press);
+  --slider-thumb-ease: var(--ease-out);
+  cursor: grabbing;
+}
+
+.studio-slider-root[data-disabled] {
+  --slider-fill-color: var(--text-disabled);
+  --slider-fill-highlight: var(--text-disabled);
+  --slider-thumb-ring: var(--text-disabled);
+  --slider-track-color: var(--border-soft);
+  --slider-thumb-scale: 1;
+  cursor: not-allowed;
 }
 
 /* Shared native range input styling — reusable standalone (e.g. StudioMediaPlayer). */
@@ -105,17 +208,17 @@
 }
 
 /* Light theme: preserve >= 3:1 contrast on paper surfaces for track and active fill. */
-:root[data-theme='light'] .studio-slider-input {
+:root[data-theme='light'] :is(.studio-slider-input,.studio-slider-root) {
   --slider-track-color: color-mix(in srgb, var(--text-secondary) 66%, var(--bg-surface));
   --slider-fill-color: var(--character-ink, var(--accent));
   --slider-fill-highlight: color-mix(in srgb, var(--slider-fill-color) 84%, var(--accent-hover));
 }
 
-:root[data-theme='light'] .studio-slider[data-character='nene'] .studio-slider-input {
+:root[data-theme='light'] .studio-slider[data-character='nene'] :is(.studio-slider-input,.studio-slider-root) {
   --slider-fill-color: var(--nene-violet);
 }
 
-:root[data-theme='light'] .studio-slider[data-character='natsume'] .studio-slider-input {
+:root[data-theme='light'] .studio-slider[data-character='natsume'] :is(.studio-slider-input,.studio-slider-root) {
   --slider-fill-color: var(--natsume-amber);
 }
 
@@ -213,32 +316,35 @@
 
 @media (pointer: coarse) {
   .studio-slider-input,
-  .studio-slider-input.studio-slider-compact {
+  .studio-slider-input.studio-slider-compact,
+  .studio-slider-root,
+  .studio-slider-root.studio-slider-compact {
     block-size: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) .studio-slider-input {
+  :root:not([data-motion='full']) :is(.studio-slider-input,.studio-slider-root) {
     --slider-thumb-hover: 1;
     --slider-thumb-press: 1;
     --slider-thumb-duration: 0s;
   }
 }
 
-:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .studio-slider-input {
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) :is(.studio-slider-input,.studio-slider-root) {
   --slider-thumb-hover: 1;
   --slider-thumb-press: 1;
   --slider-thumb-duration: 0s;
 }
 
-:root[data-theme-style='terraria'] .studio-slider-input {
+:root[data-theme-style='terraria'] :is(.studio-slider-input,.studio-slider-root) {
   --slider-track-radius: 0px;
   --slider-thumb-radius: 0px;
 }
 
 @media (forced-colors: active) {
-  .studio-slider-input {
+  .studio-slider-input,
+  .studio-slider-root {
     --slider-track-color: CanvasText;
     --slider-fill-color: Highlight;
     --slider-fill-highlight: Highlight;
@@ -247,7 +353,8 @@
     --slider-thumb-halo: Canvas;
   }
 
-  .studio-slider-input:focus-visible {
+  .studio-slider-input:focus-visible,
+  .studio-slider-thumb:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }

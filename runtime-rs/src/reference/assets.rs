@@ -24,13 +24,13 @@ impl AsRef<[u8]> for Published {
 }
 impl Reader {
     pub(super) fn asset(
-        &mut self,
+        &self,
         relative: &str,
         collect: impl FnOnce(&str) -> bool,
         cancel: &CancellationToken,
     ) -> Result<Asset> {
         check_cancel(cancel)?;
-        if self.blocked {
+        if self.blocked.load(Ordering::Acquire) {
             return Err(invalid_release());
         }
         if let Some(release) = &self.release {
@@ -40,7 +40,7 @@ impl Reader {
                 Ok(Some(image)) => Ok(Asset::Published(image)),
                 Ok(None) => Ok(Asset::Missing),
                 Err(_) => {
-                    self.blocked = true;
+                    self.blocked.store(true, Ordering::Release);
                     Err(invalid_release())
                 }
             };

@@ -2,7 +2,7 @@
   <Teleport v-if="companion" to="body">
     <dialog ref="dialog" class="character-settings-dialog open-character-stage" :data-character="characterId" aria-label="角色取景与外观"
       @cancel.prevent.stop="close" @click="onBackdrop" @keydown.esc.stop>
-      <header class="character-settings-heading" data-fluid-glass>
+      <header class="character-settings-heading">
         <h2>角色取景与外观</h2>
         <button type="button" class="character-settings-close" aria-label="关闭角色设置" autofocus @click="close"><ArchiveIcon name="close" /></button>
       </header>

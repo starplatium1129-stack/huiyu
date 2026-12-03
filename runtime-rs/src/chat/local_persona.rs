@@ -1,7 +1,31 @@
 use super::{request_body::Admission, settings::Settings};
 use serde_json::Value;
-use std::path::{Path, PathBuf};
+use std::{
+    collections::HashMap,
+    path::{Path, PathBuf},
+    sync::{LazyLock, Mutex},
+    time::{Duration, Instant, SystemTime},
+};
 use tokio_util::sync::CancellationToken;
+
+const PERSONA_CACHE_TTL: Duration = Duration::from_secs(4);
+
+#[derive(Clone)]
+struct CachedPersona {
+    checked_at: Instant,
+    companion_stamp: (u64, Option<SystemTime>),
+    manifest_path: PathBuf,
+    manifest_stamp: (u64, Option<SystemTime>),
+    persona: Option<String>,
+}
+
+static PERSONA_CACHE: LazyLock<Mutex<HashMap<PathBuf, CachedPersona>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+fn path_stamp(path: &Path) -> Option<(u64, Option<SystemTime>)> {
+    let meta = std::fs::metadata(path).ok()?;
+    meta.is_file().then(|| (meta.len(), meta.modified().ok()))
+}
 
 fn check_cancel(cancel: &CancellationToken) -> Option<()> {
     (!cancel.is_cancelled()).then_some(())
@@ -71,7 +95,7 @@ pub(super) async fn read(
     // Batch filesystem checks without retaining a CPU-worker slot. The job and
     // its unpolled result retain admission even when the request goes away.
     let work = tokio::task::spawn_blocking(move || {
-        let persona = read_blocking(&directory, &id, &scope);
+        let persona = read_cached(&directory, &id, &scope);
         (persona, admission)
     });
     tokio::select! {
@@ -81,88 +105,160 @@ pub(super) async fn read(
     }
 }
 
-fn read_blocking(directory: &Path, id: &str, cancel: &CancellationToken) -> Option<String> {
+fn read_cached(directory: &Path, id: &str, cancel: &CancellationToken) -> Option<String> {
     check_cancel(cancel)?;
-    // Canonical comparison rejects a completed-import directory replaced by a link.
-    let actual = std::fs::canonicalize(directory).ok()?;
-    check_cancel(cancel)?;
-    let expected = std::path::absolute(directory).ok()?;
-    #[cfg(windows)]
-    let same = actual
-        .to_string_lossy()
-        .trim_start_matches("\\\\?\\")
-        .eq_ignore_ascii_case(expected.to_string_lossy().trim_start_matches("\\\\?\\"));
-    #[cfg(not(windows))]
-    let same = actual == expected;
-    if !same {
-        return None;
-    }
-    let data = json(&actual, "companion.json", cancel)?;
-    if data["disabled"] == true || data["character"]["id"] != id || !data["files"].is_array() {
-        return None;
-    }
-    let persona = data["character"]["personaPrompt"].as_str()?.to_owned();
-    let model = json(&actual, data["manifest"].as_str()?, cancel)?;
-    let modern = model["Version"] == 3
-        && model["FileReferences"]["Moc"].is_string()
-        && model["FileReferences"]["Textures"]
-            .as_array()
-            .is_some_and(|v| !v.is_empty());
-    if !modern
-        && !(model["model"].is_string()
-            && model["textures"].as_array().is_some_and(|v| !v.is_empty()))
+    let companion_path = directory.join("companion.json");
+    if let Some(cached) = PERSONA_CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .get(directory)
+        .cloned()
+        && cached.checked_at.elapsed() < PERSONA_CACHE_TTL
+        && path_stamp(&companion_path) == Some(cached.companion_stamp)
+        && path_stamp(&cached.manifest_path) == Some(cached.manifest_stamp)
     {
-        return None;
+        return cached.persona;
     }
-    let refs = if modern {
-        &model["FileReferences"]
+    let (persona, manifest_path, companion_stamp, manifest_stamp) =
+        read_blocking_with_stamps(directory, id, cancel);
+    let mut cache = PERSONA_CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if cache.len() >= 64 {
+        cache.clear();
+    }
+    if let (Some(manifest_path), Some(companion_stamp), Some(manifest_stamp)) =
+        (manifest_path, companion_stamp, manifest_stamp)
+    {
+        cache.insert(
+            directory.to_path_buf(),
+            CachedPersona {
+                checked_at: Instant::now(),
+                companion_stamp,
+                manifest_path,
+                manifest_stamp,
+                persona: persona.clone(),
+            },
+        );
     } else {
-        &model
-    };
-    let mut files = Vec::new();
-    for key in if modern {
-        vec!["Moc", "Physics", "Pose", "DisplayInfo", "UserData"]
-    } else {
-        vec!["model", "physics", "pose"]
-    } {
+        cache.remove(directory);
+    }
+    persona
+}
+
+fn read_blocking_with_stamps(
+    directory: &Path,
+    id: &str,
+    cancel: &CancellationToken,
+) -> (
+    Option<String>,
+    Option<PathBuf>,
+    Option<(u64, Option<SystemTime>)>,
+    Option<(u64, Option<SystemTime>)>,
+) {
+    let Some(actual) = (|| -> Option<PathBuf> {
         check_cancel(cancel)?;
-        if let Some(value) = refs.get(key).filter(|v| truthy(v)) {
+        let actual = std::fs::canonicalize(directory).ok()?;
+        check_cancel(cancel)?;
+        let expected = std::path::absolute(directory).ok()?;
+        #[cfg(windows)]
+        let same = actual
+            .to_string_lossy()
+            .trim_start_matches("\\\\?\\")
+            .eq_ignore_ascii_case(expected.to_string_lossy().trim_start_matches("\\\\?\\"));
+        #[cfg(not(windows))]
+        let same = actual == expected;
+        same.then_some(actual)
+    })() else {
+        return (None, None, None, None);
+    };
+    let companion_stamp = path_stamp(&actual.join("companion.json"));
+    let Some(data) = json(&actual, "companion.json", cancel) else {
+        return (None, None, None, None);
+    };
+    if data["disabled"] == true || data["character"]["id"] != id || !data["files"].is_array() {
+        return (None, None, None, None);
+    }
+    let Some(persona) = data["character"]["personaPrompt"].as_str().map(str::to_owned) else {
+        return (None, None, None, None);
+    };
+    let Some(manifest_rel) = data["manifest"].as_str() else {
+        return (None, None, None, None);
+    };
+    let Some(manifest_file) = model_file(&actual, manifest_rel, cancel) else {
+        return (None, None, None, None);
+    };
+    let manifest_stamp = path_stamp(&manifest_file);
+    let Some(model) = json(&actual, manifest_rel, cancel) else {
+        return (None, None, None, None);
+    };
+    let ok = (|| -> Option<()> {
+        let modern = model["Version"] == 3
+            && model["FileReferences"]["Moc"].is_string()
+            && model["FileReferences"]["Textures"]
+                .as_array()
+                .is_some_and(|v| !v.is_empty());
+        if !modern
+            && !(model["model"].is_string()
+                && model["textures"].as_array().is_some_and(|v| !v.is_empty()))
+        {
+            return None;
+        }
+        let refs = if modern {
+            &model["FileReferences"]
+        } else {
+            &model
+        };
+        let mut files = Vec::new();
+        for key in if modern {
+            vec!["Moc", "Physics", "Pose", "DisplayInfo", "UserData"]
+        } else {
+            vec!["model", "physics", "pose"]
+        } {
+            check_cancel(cancel)?;
+            if let Some(value) = refs.get(key).filter(|v| truthy(v)) {
+                files.push(value.as_str()?);
+            }
+        }
+        for value in refs[if modern { "Textures" } else { "textures" }].as_array()? {
+            check_cancel(cancel)?;
             files.push(value.as_str()?);
         }
-    }
-    for value in refs[if modern { "Textures" } else { "textures" }].as_array()? {
-        check_cancel(cancel)?;
-        files.push(value.as_str()?);
-    }
-    if let Some(expressions) = refs.get(if modern { "Expressions" } else { "expressions" }) {
-        for item in expressions.as_array()? {
-            check_cancel(cancel)?;
-            files.push(item[if modern { "File" } else { "file" }].as_str()?);
-        }
-    }
-    if let Some(motions) = refs.get(if modern { "Motions" } else { "motions" }) {
-        for motion in motions.as_object()?.values() {
-            check_cancel(cancel)?;
-            for item in motion.as_array()? {
+        if let Some(expressions) = refs.get(if modern { "Expressions" } else { "expressions" }) {
+            for item in expressions.as_array()? {
                 check_cancel(cancel)?;
-                for key in if modern {
-                    ["File", "Sound"]
-                } else {
-                    ["file", "sound"]
-                } {
+                files.push(item[if modern { "File" } else { "file" }].as_str()?);
+            }
+        }
+        if let Some(motions) = refs.get(if modern { "Motions" } else { "motions" }) {
+            for motion in motions.as_object()?.values() {
+                check_cancel(cancel)?;
+                for item in motion.as_array()? {
                     check_cancel(cancel)?;
-                    if let Some(value) = item.get(key).filter(|value| truthy(value)) {
-                        files.push(value.as_str()?);
+                    for key in if modern {
+                        ["File", "Sound"]
+                    } else {
+                        ["file", "sound"]
+                    } {
+                        check_cancel(cancel)?;
+                        if let Some(value) = item.get(key).filter(|value| truthy(value)) {
+                            files.push(value.as_str()?);
+                        }
                     }
                 }
             }
         }
+        for reference in files {
+            model_file(&actual, reference, cancel)?;
+        }
+        check_cancel(cancel)?;
+        Some(())
+    })();
+    if ok.is_some() {
+        (Some(persona), Some(manifest_file), companion_stamp, manifest_stamp)
+    } else {
+        (None, None, None, None)
     }
-    for reference in files {
-        model_file(&actual, reference, cancel)?;
-    }
-    check_cancel(cancel)?;
-    Some(persona)
 }
 
 fn truthy(value: &Value) -> bool {

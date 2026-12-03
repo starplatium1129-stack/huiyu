@@ -6,6 +6,8 @@ use std::{collections::BTreeMap, path::PathBuf};
 
 pub const MODEL: &str = "wan2.2-i2v-a14b-gguf";
 pub const DIALOGUE: &str = "musetalk-1.5";
+pub const WAN_720_MAX_SECONDS: u32 = 3;
+pub const WAN_720_DURATION_LIMIT: &str = "Wan 720p 支持 2 或 3 秒，5 秒请选择 480p。";
 fn invalid(message: &str) -> ApiError {
     ApiError::new(400, "STUDIO_VIDEO_WORKFLOW", message)
 }
@@ -200,6 +202,9 @@ impl Choice {
             || self.seed.is_some_and(|n| n > i32::MAX as u32)
         {
             return Err(invalid("视频分辨率、时长或种子无效"));
+        }
+        if template.model_id == MODEL && self.resolution == 720 && self.seconds > WAN_720_MAX_SECONDS {
+            return Err(invalid(WAN_720_DURATION_LIMIT));
         }
         let selected = self
             .prompt

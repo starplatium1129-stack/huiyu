@@ -2,34 +2,7 @@
 /* Shared, borderless character presentation; view chrome belongs to each surface. */
 .open-character-stage .stage-framing { @apply tw:grid tw:gap-s-2 tw:min-w-0; padding: var(--s-3) 0; border: 0; @apply tw:text-primary; }
 .open-character-stage .stage-framing legend { @apply tw:text-secondary tw:text-label; }
-.open-character-stage .stage-framing label { @apply tw:grid; grid-template-columns: 2em minmax(0, 1fr); @apply tw:items-center tw:gap-s-3 tw:whitespace-nowrap; }
-.open-character-stage .stage-framing input[type="range"] {
-  @apply tw:w-full tw:min-w-0 tw:h-[28px] tw:m-0;
-  border: 0;
-  outline: 0;
-  background: linear-gradient(to bottom, transparent 11px, var(--border-strong) 11px 17px, transparent 17px);
-  -webkit-appearance: none;
-  appearance: none;
-}
-.open-character-stage .stage-framing input[type="range"]::-webkit-slider-thumb {
-  @apply tw:w-[16px] tw:h-[16px];
-  border: 3px solid var(--bg-surface);
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: var(--shadow-sm);
-  -webkit-appearance: none;
-}
-.open-character-stage .stage-framing input[type="range"]::-moz-range-thumb {
-  @apply tw:w-[10px] tw:h-[10px];
-  border: 3px solid var(--bg-surface);
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: var(--shadow-sm);
-}
-.open-character-stage .stage-framing input[type="range"]:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-shadow);
-}
+.open-character-stage .stage-framing .stage-framing-row { @apply tw:grid; grid-template-columns: 2em minmax(0, 1fr); @apply tw:items-center tw:gap-s-3 tw:whitespace-nowrap; }
 .open-character-stage .character-controls-panel { @apply tw:text-primary; }
 .open-character-stage .character-about summary { @apply tw:text-secondary; }
 

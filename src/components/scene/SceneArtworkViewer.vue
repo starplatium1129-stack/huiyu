@@ -12,7 +12,7 @@
             @close-button="closeButton = $event" @toggle-original="original = !original"
             @dismiss-info="closeInfo">
             <template #tools>
-              <button ref="infoToggle" class="viewer-info-toggle" data-fluid-glass type="button" aria-label="场景信息"
+              <button ref="infoToggle" class="viewer-info-toggle" data-fluid-glass="clear" v-glass-optics type="button" aria-label="场景信息"
                 :aria-controls="infoId" :aria-expanded="infoOpen" @click="toggleInfo"><ArchiveIcon name="info" /></button>
             </template>
           </ArtworkViewerStage>

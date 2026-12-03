@@ -64,7 +64,7 @@
                 </div>
                 <div class="artist-presets-row">
                   <StudioTooltip
-                    v-for="combo in ARTIST_COMBO_PRESETS"
+                    v-for="combo in comboCards"
                     :key="combo.id"
                     :content="`${combo.tagline} · ${combo.mood}`"
                   >
@@ -72,13 +72,13 @@
                       type="button"
                       class="artist-combo-btn"
                       data-control-motion
-                      :aria-pressed="isComboActive(combo.artistIds)"
+                      :aria-pressed="combo.active"
                       @click="applyCombo(combo.artistIds)"
                       @pointerenter="previewCombo(combo.artistIds)"
                       @focus="previewCombo(combo.artistIds)"
                     >
-                      <div v-if="comboThumbs(combo.artistIds).length" class="combo-collage" aria-hidden="true">
-                        <span v-for="thumb in comboThumbs(combo.artistIds)" :key="thumb.id" class="combo-collage-tile">
+                      <div v-if="combo.thumbs.length" class="combo-collage" aria-hidden="true">
+                        <span v-for="thumb in combo.thumbs" :key="thumb.id" class="combo-collage-tile">
                           <ShowcasePreviewSource :src="thumb.src" v-slot="{ image, loaded, failed }">
                             <img v-if="image.src && !failed" v-bind="image" :class="{ ready: loaded }" alt="" loading="lazy" decoding="async" />
                           </ShowcasePreviewSource>
@@ -89,7 +89,7 @@
                         <span class="combo-label">{{ combo.label }}</span>
                       </div>
                       <small class="combo-tagline">{{ combo.tagline }}</small>
-                      <ArchiveIcon v-if="isComboActive(combo.artistIds)" class="artist-selected-check" name="success" />
+                      <ArchiveIcon v-if="combo.active" class="artist-selected-check" name="success" />
                     </button>
                   </StudioTooltip>
                 </div>
@@ -629,6 +629,16 @@ function clearSelected() {
   limitHint.value = ''
   emit('update:selected', [])
 }
+
+const activeArtistKey = computed(() => normalizeArtistStyleIds(props.selected).sort().join('\0'))
+const comboCards = computed(() => ARTIST_COMBO_PRESETS.map(combo => {
+  const targetKey = normalizeArtistStyleIds(combo.artistIds).sort().join('\0')
+  return {
+    ...combo,
+    active: activeArtistKey.value === targetKey,
+    thumbs: comboThumbs(combo.artistIds),
+  }
+}))
 
 function isComboActive(artistIds: readonly string[]): boolean {
   const currentNorm = normalizeArtistStyleIds(props.selected).sort()

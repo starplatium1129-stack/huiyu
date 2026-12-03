@@ -55,6 +55,7 @@
         :class="{ active: selectedMode === mode.id }"
         :aria-pressed="selectedMode === mode.id"
         :aria-describedby="selectedMode === mode.id ? 'video-mode-description' : undefined"
+        :disabled="submitting"
         @click="selectedMode = mode.id"
       >
         <span class="video-mode-icon studio-control-icon"><ArchiveIcon :name="mode.icon" /></span>
@@ -63,7 +64,7 @@
     </section>
     <div class="video-mode-context">
       <p id="video-mode-description"><strong>{{ modeBadge }}</strong></p>
-      <nav v-if="selectedMode !== 'shots'" class="video-jump-nav tw:p-s-1 tw:rounded-md" data-fluid-glass aria-label="视频工作区导航">
+      <nav v-if="selectedMode !== 'shots'" class="video-jump-nav tw:p-s-1 tw:rounded-md" aria-label="视频工作区导航">
         <RouterLink v-if="selectedMode !== 'text'" :to="{ query: $route.query, hash: '#video-frames' }">准备画面</RouterLink>
         <RouterLink :to="{ query: $route.query, hash: '#video-workbench' }">提示词工作台</RouterLink>
         <RouterLink :to="{ query: $route.query, hash: '#video-brief' }">镜头描述</RouterLink>
@@ -78,6 +79,11 @@
       :quality-options="qualitySelectOptions"
       :can-generate="canGenerate" :submitting="submitting" :submit-title="submitTitle" :submit-description="submitDescription"
       @generate="submitVideo">
+      <template v-if="wan" #resolution>
+        <label class="video-generation-field"><span>分辨率</span>
+          <StudioSelect v-model="wanResolution" :options="wanResolutions" label="选择视频分辨率" :disabled="submitting" />
+        </label>
+      </template>
       <template #recovery>
         <button v-if="status && !statusLoading && (unsupportedMode || !status.online || activeModel && !activeModel.available)"
           class="btn btn-quiet btn-sm" type="button" @click="showEnvironment">查看视频环境</button>
@@ -87,21 +93,31 @@
       <div class="video-creation-column">
         <KeepAlive><AsyncPanel v-if="selectedMode === 'shots'" :loader="loadShotListEditor" label="分镜工作台" v-slot="{ component }"><component :is="component" :status="status" /></AsyncPanel></KeepAlive>
         <template v-if="selectedMode !== 'shots'">
-        <section v-if="selectedMode === 'image'" id="video-frames" class="video-panel video-first-frame-panel">
+        <section v-if="selectedMode === 'image' || selectedMode === 'first-last-frame'" id="video-frames" class="video-panel video-first-frame-panel">
           <div class="video-panel-heading video-panel-heading--compact">
-            <div>
-              <span class="video-step">00 · 首帧</span>
-              <h2>选择首帧</h2>
-            </div>
-            <button v-if="hasFirstFrame" class="btn btn-ghost" type="button" @click="removeFrame($event, 'first')">移除</button>
+            <h2>{{ selectedMode === 'image' ? '选择首帧' : '首尾画面' }}</h2>
           </div>
-          <RuntimeImage v-if="videoImageUrl" :src="videoImageUrl" v-slot="{ image, loaded, failed }"><div class="video-frame-preview"><img v-if="image.src && !failed" v-bind="image" class="video-first-frame" :class="{ 'is-ready': loaded }" alt="视频首帧" /><span v-if="!loaded" role="status">{{ failed ? '首帧图片加载失败，请移除后重新选择' : '正在加载首帧图片…' }}</span></div></RuntimeImage>
-          <label v-else class="video-upload-drop video-upload-drop--single" tabindex="-1" :data-busy="uploadingImage || undefined">
-            <input ref="firstFrameInput" type="file" accept="image/*" aria-label="上传视频首帧" :disabled="uploadingImage" @change="handleFrameFile($event, 'first')" />
-            <span class="video-upload-icon" aria-hidden="true"><ArchiveIcon name="image" /></span>
-            <strong>{{ uploadingImage ? '正在准备首帧…' : '上传首帧' }}</strong>
-            <span>拖入或点击选择图片</span>
-          </label>
+          <div :class="{ 'video-dual-frame-grid': selectedMode === 'first-last-frame' }">
+            <div v-for="frame in videoFrameSlots" :key="frame.slot" class="video-frame-slot tw:grid tw:gap-s-2 tw:content-start">
+              <span v-if="selectedMode === 'first-last-frame'" class="field-label">{{ frame.label }}</span>
+              <RuntimeImage v-if="frame.url" :src="frame.url" v-slot="{ image, loaded, failed }">
+                <div class="video-frame-preview">
+                  <img v-if="image.src && !failed" v-bind="image" class="video-first-frame" :class="{ 'is-ready': loaded }" :alt="'视频' + frame.label" />
+                  <span v-if="!loaded" role="status">{{ failed ? '图片加载失败，请移除后重新选择' : '正在加载' + frame.label + '…' }}</span>
+                </div>
+              </RuntimeImage>
+              <label v-else class="video-upload-drop" :class="{ 'video-upload-drop--single': selectedMode === 'image' }"
+                tabindex="-1" :data-busy="uploadingImage || undefined">
+                <input :ref="element => setFrameInput(frame.slot, element)" type="file" accept="image/*" :aria-label="'上传视频' + frame.label"
+                  :disabled="uploadingImage || submitting" @change="handleFrameFile($event, frame.slot)" />
+                <span class="video-upload-icon" aria-hidden="true"><ArchiveIcon name="image" /></span>
+                <strong>{{ uploadingImage ? '正在准备…' : '上传' + frame.label }}</strong>
+                <span v-if="selectedMode === 'image'">拖入或点击选择图片</span>
+              </label>
+              <button v-if="frame.present" type="button" class="btn btn-ghost btn-block" :disabled="submitting"
+                @click="removeFrame($event, frame.slot)">移除{{ frame.label }}</button>
+            </div>
+          </div>
           <div v-if="driverKind" class="field">
             <label for="video-driving-file" class="field-label">{{ driverKind === 'audio' ? '角色配音' : '动作参考视频' }}</label>
             <small id="video-driving-hint" class="field-hint">{{ driverKind === 'audio' ? '选择 PCM WAV 配音（20 MiB 以内）。' : '选择 H.264 MP4 视频（20 MiB 以内），时长需覆盖所选镜头。' }}</small>
@@ -112,35 +128,29 @@
           </div>
         </section>
 
-        <section v-else-if="selectedMode === 'first-last-frame'" id="video-frames" class="video-panel video-first-frame-panel">
+        <section v-else-if="selectedMode === 'reference'" id="video-frames" class="video-panel" aria-labelledby="video-references-title">
           <div class="video-panel-heading video-panel-heading--compact">
-            <div>
-              <span class="video-step">00 · 首尾帧</span>
-              <h2>首尾画面</h2>
-            </div>
-            <span class="video-count">首尾画面衔接</span>
+            <h2 id="video-references-title">参考图</h2>
+            <span class="video-count">{{ referenceImages.length }} / {{ MAX_VIDEO_REFERENCES }}</span>
           </div>
-          <div class="video-dual-frame-grid">
-            <div class="video-frame-slot tw:grid tw:gap-s-2 tw:content-start">
-              <span class="field-label">首帧</span>
-              <RuntimeImage v-if="videoImageUrl" :src="videoImageUrl" v-slot="{ image, loaded, failed }"><div class="video-frame-preview"><img v-if="image.src && !failed" v-bind="image" class="video-first-frame" :class="{ 'is-ready': loaded }" alt="视频首帧" /><span v-if="!loaded" role="status">{{ failed ? '首帧图片加载失败，请移除后重新选择' : '正在加载首帧图片…' }}</span></div></RuntimeImage>
-              <label v-else class="video-upload-drop" tabindex="-1" :data-busy="uploadingImage || undefined">
-                <input ref="firstFrameInput" type="file" accept="image/*" aria-label="上传视频首帧" :disabled="uploadingImage" @change="handleFrameFile($event, 'first')" />
-                <span class="video-upload-icon" aria-hidden="true"><ArchiveIcon name="image" /></span>
-                <span>上传首帧</span>
-              </label>
-              <button v-if="hasFirstFrame" class="btn btn-ghost btn-block" type="button" @click="removeFrame($event, 'first')">移除首帧</button>
-            </div>
-            <div class="video-frame-slot tw:grid tw:gap-s-2 tw:content-start">
-              <span class="field-label">尾帧</span>
-              <RuntimeImage v-if="lastFrameUrl" :src="lastFrameUrl" v-slot="{ image, loaded, failed }"><div class="video-frame-preview"><img v-if="image.src && !failed" v-bind="image" class="video-first-frame" :class="{ 'is-ready': loaded }" alt="视频尾帧" /><span v-if="!loaded" role="status">{{ failed ? '尾帧暂时无法展开，请移除后重新选择' : '正在展开尾帧…' }}</span></div></RuntimeImage>
-              <label v-else class="video-upload-drop" tabindex="-1" :data-busy="uploadingImage || undefined">
-                <input ref="lastFrameInput" type="file" accept="image/*" aria-label="上传视频尾帧" :disabled="uploadingImage" @change="handleFrameFile($event, 'last')" />
-                <span class="video-upload-icon" aria-hidden="true"><ArchiveIcon name="image" /></span>
-                <span>上传尾帧</span>
-              </label>
-              <button v-if="hasLastFrame" class="btn btn-ghost btn-block" type="button" @click="removeFrame($event, 'last')">移除尾帧</button>
-            </div>
+          <p class="field-hint">在镜头描述里用 <code>&lt;Picture 1&gt;</code> 指定图 1 中要保留的人物、服装或场景。模型会重新构图。</p>
+          <ol v-if="referenceImages.length" class="video-reference-list" role="list">
+            <li v-for="(reference, index) in referenceImages" :key="reference.imageId">
+              <VideoReferencePreview :image-id="reference.imageId" />
+              <span class="video-reference-name" :title="reference.name">图 {{ index + 1 }} · {{ reference.name }}</span>
+              <button type="button" class="btn btn-quiet btn-sm" :aria-label="`移除图 ${index + 1}`"
+                :disabled="submitting || referenceBusy" @click="removeReference(reference.imageId)">移除</button>
+            </li>
+          </ol>
+          <div class="field">
+            <label for="video-reference-files" class="field-label">添加参考图</label>
+            <small id="video-reference-hint" class="field-hint">PNG、JPEG 或 WebP，每张不超过 20 MiB。</small>
+            <input id="video-reference-files" ref="referenceInput" type="file" class="input" multiple
+              accept="image/png,image/jpeg,image/webp" :aria-describedby="referenceError ? 'video-reference-hint video-reference-error' : 'video-reference-hint'"
+              :aria-invalid="referenceError ? true : undefined" :disabled="submitting || referenceBusy || referenceImages.length >= MAX_VIDEO_REFERENCES"
+              @change="references.add" />
+            <span v-if="referenceBusy" role="status">正在保存参考图…</span>
+            <span v-if="referenceError" id="video-reference-error" class="video-inline-message error" role="alert">{{ referenceError }}</span>
           </div>
         </section>
 
@@ -354,6 +364,8 @@ import VideoEnvironmentDrawer from '@/components/video/VideoEnvironmentDrawer.vu
 import VideoGenerationBar from '@/components/video/VideoGenerationBar.vue'
 import VideoPromptWorkbench from '@/components/video/VideoPromptWorkbench.vue'
 import VideoPromptPreview from '@/components/video/VideoPromptPreview.vue'
+import VideoReferencePreview from '@/components/video/VideoReferencePreview.vue'
+import { MAX_VIDEO_REFERENCES } from '@/components/video/useVideoReferences'
 import NativeH3RecipeFields from '@/components/video/NativeH3RecipeFields.vue'
 import { videoPromptGuidance } from '@/components/video/videoPromptPresets'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
@@ -372,12 +384,21 @@ async function showEnvironment() {
   environmentPanel.value?.focusPanel()
 }
 function retrySelectedTask() { queuePanel.value?.focus({ preventScroll: true }); void retrySelectedJob() }
-const firstFrameInput = ref<HTMLInputElement | null>(null), lastFrameInput = ref<HTMLInputElement | null>(null)
-async function removeFrame(event: MouseEvent, slot: 'first' | 'last') {
+type FrameSlot = 'first' | 'last'
+const frameInputs: Partial<Record<FrameSlot, HTMLInputElement>> = {}
+function setFrameInput(slot: FrameSlot, element: unknown) {
+  frameInputs[slot] = element instanceof HTMLInputElement ? element : undefined
+}
+const referenceInput = ref<HTMLInputElement | null>(null)
+function removeReference(id: string) {
+  references.remove(id)
+  void nextTick(() => referenceInput.value?.focus({ preventScroll: true }))
+}
+async function removeFrame(event: MouseEvent, slot: FrameSlot) {
   const button = event.currentTarget as HTMLElement, ownedFocus = document.activeElement === button, mode = selectedMode.value
   if (slot === 'first') clearFirstFrame(); else clearLastFrame()
   await nextTick()
-  const input = slot === 'first' ? firstFrameInput.value : lastFrameInput.value
+  const input = frameInputs[slot]
   const target = input?.disabled ? input.parentElement : input
   if (ownedFocus && !button.isConnected && document.activeElement === document.body && selectedMode.value === mode && target?.isConnected && target.getClientRects().length) target.focus({ preventScroll: true })
 }
@@ -402,6 +423,7 @@ uploadingImage,
 handleFrameFile,
 lastFrameUrl,
 clearLastFrame,
+referenceImages, references,
 prompt,
 promptMode,
 promptRecipe,
@@ -416,6 +438,7 @@ motion,
 motionOptions,
 quality,
 qualities,
+wan, wanResolution,
 durationOptions,
 duration,
 activeModel,
@@ -446,12 +469,25 @@ reconnectState, reconnectVideo, requestPending,
 jobReading, refreshJob,
 jobSelectionPending, selectedJobReading, selectedJobError, retrySelectedJob,
 } = useVideoWorkspace()
+const videoFrameSlots = computed(() => {
+  const slots: Array<{ slot: FrameSlot; label: string; present: boolean; url: string }> = [
+    { slot: 'first', label: '首帧', present: hasFirstFrame.value, url: videoImageUrl.value },
+  ]
+  if (selectedMode.value === 'first-last-frame') {
+    slots.push({ slot: 'last', label: '尾帧', present: hasLastFrame.value, url: lastFrameUrl.value })
+  }
+  return slots
+})
+const { busy: referenceBusy, error: referenceError } = references
+const wanResolutions = [{ value: 480, label: '480p' }, { value: 720, label: '720p' }]
 const aspectSelectOptions = computed(() => aspectOptions.value.map(item => {
   const size = aspectSize.value(item.id)
   return { value: item.id, label: `${item.label}${size ? ` · ${size}` : ''}` }
 }))
 const durationSelectOptions = computed(() => durationOptions.value.map(seconds => ({ value: seconds, label: `${seconds} 秒` })))
-const qualitySelectOptions = computed(() => qualities.value.map(item => ({ value: item.id, label: item.label })))
+const qualitySelectOptions = computed(() => qualities.value.map(item => ({ value: item.id,
+  label: wan.value ? item.id === 'fine' ? '精细 · 8 步' : '快速 · 4 步' : item.label,
+})))
 const attentionOptions = computed(() => ([
   { value: 'auto', label: '自动选择' },
   { value: 'sdpa', label: 'PyTorch SDPA' },
