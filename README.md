@@ -4,7 +4,7 @@
 
 <p align="center">A local AI character studio for drawing, short videos, inspiration albums, artwork collections and desktop companionship.</p>
 
-<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a> · <a href="AGENT_INSTALL.md">AI-Guided Install</a> · <a href="docs/INDEX.md#发行说明">Documentation and release notes</a> · <a href="README_zh.md">中文说明</a></p>
+<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a> · <a href="#">AI-Guided Install</a> · <a href="docs/INDEX.md#发行说明">Documentation and release notes</a> · <a href="README_zh.md">中文说明</a></p>
 
 Start with a character and a scene. Choose an outfit, camera and lighting, turn the moment into a CG or short video, and keep finished pieces alongside their generation recipes in your own collection.
 
@@ -76,7 +76,7 @@ Prefer not to check VRAM, pick model packs or configure MCP by hand? Send this p
 
 > Please read `https://raw.githubusercontent.com/starplatium1129-stack/huiyu/main/AGENT_INSTALL.md` and guide me step-by-step to inspect my GPU/disk, install HUIYU, download recommended models via local `cli-anything-huiyu setup`, and connect its native MCP server.
 
-See [AGENT_INSTALL.md](AGENT_INSTALL.md) for the full agent runbook and safety checkpoints.
+See AGENT_INSTALL.md for the full agent runbook and safety checkpoints.
 
 ## <img src="docs/images/icons/manager.svg" width="24" height="24" alt=""> Run from Source & Architecture
 
@@ -97,12 +97,12 @@ npm run start:run
 | `runtime-rs/` | Rust gateway, durable task runtime, SQLite workspace and model/channel bridges |
 | `types/`, `tools/`, `scripts/` | Shared contracts, Python inference workers, build and maintenance tools |
 
-The runtime's `content/catalog.sqlite` serves as the working authority for characters, outfits, scenes and blueprints, while `data/catalog/` stores explicitly exported snapshots. See [startup & troubleshooting](STARTUP.md), [desktop deployment](docs/desktop-deployment.md), [engineering contracts](docs/engineering-contracts.md) and [workflow guide](docs/workflow.md).
+The runtime's `content/catalog.sqlite` serves as the working authority for characters, outfits, scenes and blueprints, while `data/catalog/` stores explicitly exported snapshots. See [startup & troubleshooting](STARTUP.md), [desktop deployment](docs/desktop-deployment.md), engineering contracts and [workflow guide](docs/workflow.md).
 
-Muse and local agents can use the same CLI to search the catalog, submit drawings, render videos, synthesize voice and save original outputs, handing off work by batch key. [Desktop CLI setup](tools/cli-anything-huiyu/SKILL.md)
+Muse and local agents can use the same CLI to search the catalog, submit drawings, render videos, synthesize voice and save original outputs, handing off work by batch key. Desktop CLI setup
 
 ## Project & Licensing
 
 HUIYU is a personal, non-commercial hobby project occasionally shared with friends. Original HUIYU code remains under the [MIT license](LICENSE). The Rust runtime links [RustXNG](https://github.com/sahenjp/RustXNG/tree/08338038491d57adcfa4990ddf3d8925af292f4e), making the combined runtime subject to [AGPL-3.0-or-later](assets/licenses/rustxng-AGPL-3.0.txt) (releases must provide corresponding source and retain its [notice](assets/licenses/rustxng-NOTICE.txt)). Models, characters, Live2D assets and images retain their respective licenses; this project is not affiliated with any original anime or game rights holders.
 
-[Project status](docs/project-status.md) · [Roadmap](docs/roadmap.md) · [Documentation](docs/INDEX.md) · [Report an issue](https://github.com/starplatium1129-stack/huiyu/issues)
+Project status · Roadmap · [Documentation](docs/INDEX.md) · [Report an issue](https://github.com/starplatium1129-stack/huiyu/issues)

@@ -190,11 +190,16 @@ export function checkArchiveIconHygiene(rootDir = ROOT): UiContractViolation[] {
 export function checkDesignTokenParity(rootDir = ROOT): UiContractViolation[] {
   const designPath = path.join(rootDir, 'DESIGN.md');
   const tokensPath = path.join(rootDir, 'src/assets/css/design/tokens.css');
-  if (!fs.existsSync(designPath) || !fs.existsSync(tokensPath)) return [];
+  if (!fs.existsSync(tokensPath)) return [];
+  if (!fs.existsSync(designPath)) {
+    return [{ rule: 'design-token-parity', file: 'DESIGN.md', line: 1, detail: 'DESIGN.md color frontmatter is missing.' }];
+  }
 
   const designRaw = fs.readFileSync(designPath, 'utf8');
   const fmMatch = designRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!fmMatch) return [];
+  if (!fmMatch) {
+    return [{ rule: 'design-token-parity', file: 'DESIGN.md', line: 1, detail: 'DESIGN.md has no YAML color frontmatter.' }];
+  }
 
   const fmColors: Record<string, string> = {};
   const colorsBlock = fmMatch[1].match(/^colors:\r?\n((?:[ \t]+.*\r?\n)*)/m);

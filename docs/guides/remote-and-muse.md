@@ -4,7 +4,7 @@
 
 > [!NOTE]
 > - 桌面端「另一台绘遇」点对点原生绘图连接见 [独立推理指南](independent-inference.md#在另一台绘遇上使用原生绘图)。
-> - 桌宠配置、QQ/微信绑定与微信群卡片见 [桌面陪伴与手机聊天](desktop/companion-dsh-agent-architecture.md) 与 [Muse 微信群卡片](../../tools/muse-wechat-card/README.md)。
+> - 桌宠配置、QQ/微信绑定与微信群卡片见 桌面陪伴与手机聊天 与 [Muse 微信群卡片](../../tools/muse-wechat-card/README.md)。
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### 核心 API 速查
 
-Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、图像反推、独立放大、短视频、语音、桌面与 QQ 通道、以及只读健康与作品册查询。原创角色与单图编译预览从 **1.8.0** 起支持。HTTPS 中转使用 `HUIYU_CLI_URL` 和 `MUSE_TOKEN`，任务通过 `batchKey` 交接。用 `--json errors <batchKey>` 查询生成与交付错误。只支持 HTTP 的助手可直接使用下表接口。[多助手操作说明](../../tools/cli-anything-huiyu/SKILL.md)
+Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、图像反推、独立放大、短视频、语音、桌面与 QQ 通道、以及只读健康与作品册查询。原创角色与单图编译预览从 **1.8.0** 起支持。HTTPS 中转使用 `HUIYU_CLI_URL` 和 `MUSE_TOKEN`，任务通过 `batchKey` 交接。用 `--json errors <batchKey>` 查询生成与交付错误。只支持 HTTP 的助手可直接使用下表接口。多助手操作说明
 
 | 用途 | 路径与方法 | 关键参数与说明 |
 | --- | --- | --- |
