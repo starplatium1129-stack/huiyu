@@ -1,0 +1,240 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+
+import { boundaryViolation } from '../lib/module-boundaries.mts';
+import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
+import {
+  checkCssContracts,
+  checkNativeControls,
+  checkTailwindTemplateHygiene,
+  collectUiContractViolations,
+} from '../maintenance/lint-ui-contracts.ts';
+import { compilePromptRecipe } from '../../src/utils/promptRecipe.ts';
+import { MOSS_NEGATIVE } from '../../src/utils/mossPrompt.ts';
+import type { ModelProfile } from '../../src/utils/promptPolicy.ts';
+import type { PopularCharacter, PopularOutfit } from '../../src/types/character.ts';
+import type { SceneBlueprint } from '../../src/types/scene.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '../..');
+
+function loadPresetProfile(modelId: string): ModelProfile {
+  const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/presets.json'), 'utf8')) as {
+    model_profiles: ModelProfile[];
+  };
+  const found = presets.model_profiles.find(p => p.model_id === modelId || p.id === modelId);
+  assert.ok(found, `Missing preset profile ${modelId}`);
+  return found;
+}
+
+const SAMPLE_CHARACTER: PopularCharacter = {
+  id: 'test_char',
+  name: '测试角色',
+  nameEn: 'Test Char',
+  work: 'Test Series',
+  workEn: 'Test Series',
+  characterTokens: ['frieren'],
+  copyrightTokens: ['sousou no frieren'],
+  exactTokens: [],
+  aliases: [],
+  identityTokens: ['1girl', 'solo', 'frieren', 'white hair', 'green eyes', 'pointy ears'],
+  identityProse: 'Frieren is a petite elf mage with long white hair and green eyes.',
+  outfits: [],
+} as unknown as PopularCharacter;
+
+const SAMPLE_OUTFIT: PopularOutfit = {
+  id: 'default_coat',
+  name: '白色法袍',
+  default: true,
+  tokens: ['white jacket', 'striped shirt', 'white skirt', 'black tights', 'brown boots'],
+  prose: 'wearing a white mage jacket over a striped shirt, white skirt, black tights, and brown boots',
+} as unknown as PopularOutfit;
+
+test('module-boundaries enforces layer, PhotoSwipe, storage, and tools isolation', () => {
+  assert.ok(boundaryViolation('/repo/src/views/GalleryView.vue', 'photoswipe'));
+  assert.equal(boundaryViolation('/repo/src/components/gallery/PhotoSwipeStage.vue', 'photoswipe'), null);
+
+  assert.ok(boundaryViolation('/repo/src/application/artwork/save.ts', 'vue'));
+  assert.ok(boundaryViolation('/repo/src/application/artwork/save.ts', '@/stores/promptHistoryStore'));
+  assert.ok(boundaryViolation('/repo/src/application/artwork/save.ts', '@/platform/desktop/runtime'));
+  assert.ok(boundaryViolation('/repo/src/application/artwork/save.ts', 'node:fs'));
+
+  assert.ok(boundaryViolation('/repo/src/storage/requestDraft.ts', '@/views/HomeView.vue'));
+  assert.ok(boundaryViolation('/repo/src/storage/requestDraft.ts', '@/stores/promptBuilderStore'));
+
+  assert.ok(boundaryViolation('/repo/src/stores/promptBuilderStore.ts', '@/storage/requestDraft'));
+  assert.equal(boundaryViolation('/repo/src/stores/promptBuilderStore.ts', '@/storage/requestDraft', true), null);
+
+  assert.ok(boundaryViolation('/repo/tools/cli-anything-huiyu/cli.mjs', '../../src/utils/promptRecipe.ts'));
+  assert.ok(boundaryViolation('/repo/tools/muse-relay/index.ts', '@/types/prompt'));
+  assert.equal(boundaryViolation('/repo/tools/promotional-film/scale-comparison.mjs', '../../src/components/visual/icons/nav.ts'), null);
+});
+
+test('lint-ui-contracts rejects raw native controls, disabled opacity, bg-clip misuse, and bad Tailwind patterns', () => {
+  assert.equal(checkNativeControls('src/views/Demo.vue', '<template><select><option>a</option></select></template>').length, 1);
+  assert.equal(checkNativeControls('src/views/Demo.vue', '<template><audio controls src="a.mp3" /></template>').length, 1);
+  assert.equal(checkNativeControls('src/views/Demo.vue', '<template><video controls src="a.mp4" /></template>').length, 1);
+  assert.equal(checkNativeControls('src/components/ui/StudioMediaPlayer.vue', '<template><audio controls /></template>').length, 0);
+
+  assert.equal(checkCssContracts('src/views/Demo.vue', 'button:disabled { opacity: 0.45; }').length, 1);
+  assert.equal(checkCssContracts('src/views/Demo.vue', 'button:not(:disabled) { opacity: 0.5; }').length, 0);
+  assert.equal(checkCssContracts('src/views/Demo.vue', 'button:disabled { opacity: 1; color: var(--text-disabled); }').length, 0);
+
+  assert.equal(checkCssContracts('src/views/Demo.vue', '.body-copy { background-clip: text; }').length, 1);
+  assert.equal(checkCssContracts('src/views/Demo.vue', '.hero-title { background-clip: text; }').length, 0);
+
+  assert.equal(checkCssContracts('src/views/Demo.vue', '@import "../assets/css/tailwind.css";').length, 1);
+  assert.equal(checkTailwindTemplateHygiene('src/views/Demo.vue', 'const c = `tw:bg-${color}`').length, 1);
+});
+
+test('repository passes all UI & architecture contracts with zero violations', () => {
+  const violations = collectUiContractViolations(ROOT);
+  assert.deepEqual(violations, []);
+});
+
+test('prompt compiler enforces Anima 6-segment order, animaCaption precedence, fair-skin collision, and aesthetic stripping', () => {
+  const miaomiao = loadPresetProfile('anima-miaomiao-v1.6');
+  const aesthetic = loadPresetProfile('anima-aesthetic-v1.1');
+
+  const adultBlueprint = {
+    id: 'bp_adult_test',
+    characterId: 'test_char',
+    outfitId: 'default_coat',
+    title: 'Test Adult',
+    adult: true,
+    rating: 'R18',
+    promptTokens: ['lying on bed', 'bedroom', 'warm lamp light'],
+    nsfwTokens: ['nude', 'spread legs'],
+    promptProse: 'She lies across the bed in warm lamplight.',
+    nsfwProse: 'NSFW_PROSE_SHOULD_NOT_OVERRIDE_ANIMACAPTION',
+    animaCaption: 'She rests nude on the sheets under a warm bedside lamp.',
+    negativeTokens: [],
+  } as unknown as SceneBlueprint;
+
+  const withCaption = compilePromptRecipe({
+    kind: 'popular',
+    character: SAMPLE_CHARACTER,
+    outfit: SAMPLE_OUTFIT,
+    blueprint: adultBlueprint,
+    engine: 'anima',
+    profile: miaomiao,
+  });
+  const [tagLine, captionLine = ''] = withCaption.prompt.split('\n');
+  const tagList = tagLine.split(',').map(s => s.trim());
+  assert.ok(tagList.includes('frieren'), 'character token present');
+  assert.ok(tagList.includes('sousou no frieren'), 'copyright token present');
+  assert.ok(tagList.includes('nude'), 'nsfw token enters tag segment');
+  assert.ok(tagList.indexOf('frieren') < tagList.indexOf('sousou no frieren'), 'character precedes copyright');
+  assert.ok(tagList.indexOf('sousou no frieren') < tagList.indexOf('lying on bed'), 'copyright precedes general tags');
+  assert.ok(captionLine.includes('bedside lamp'), 'Anima uses animaCaption');
+  assert.ok(!captionLine.includes('NSFW_PROSE_SHOULD_NOT_OVERRIDE_ANIMACAPTION'), 'Anima ignores nsfwProse when animaCaption is set');
+
+  const darkSkinChar = {
+    ...SAMPLE_CHARACTER,
+    identityTokens: ['1girl', 'solo', 'dark skin', 'white hair'],
+  } as unknown as PopularCharacter;
+  const darkCompiled = compilePromptRecipe({
+    kind: 'popular',
+    character: darkSkinChar,
+    outfit: SAMPLE_OUTFIT,
+    blueprint: null,
+    engine: 'anima',
+    profile: miaomiao,
+    manual: ['standing', 'outdoors'],
+  });
+  assert.ok(!/\bfair skin\b/i.test(darkCompiled.prompt), 'MiaoMiao 1.6 strips fair skin when dark skin is present');
+
+  const aestheticCompiled = compilePromptRecipe({
+    kind: 'free',
+    engine: 'anima',
+    profile: aesthetic,
+    manual: ['masterpiece', 'score_9', '1girl', 'forest'],
+  });
+  assert.ok(!/\bscore_9\b|\bmasterpiece\b/i.test(aestheticCompiled.prompt), 'anima-aesthetic-v1.1 strips quality tokens');
+});
+
+test('prompt compiler enforces Krea 2 prose-only & empty negative and MOSS text-negative stripping', () => {
+  const krea = loadPresetProfile('krea2-turbo');
+  const kreaCompiled = compilePromptRecipe({
+    kind: 'free',
+    engine: 'krea2',
+    profile: krea,
+    visualDescription: 'A girl standing by a rainy cafe window holding a warm ceramic mug.',
+  });
+  assert.equal(kreaCompiled.negative, '', 'local Krea 2 branch outputs empty negative');
+  assert.ok(kreaCompiled.prompt.includes('rainy cafe window'));
+  assert.ok(!/\([a-z ]+:\d+\.\d+\)/.test(kreaCompiled.prompt), 'Krea 2 output has no weighted tag parens');
+
+  const mossWithText = compilePromptRecipe({
+    kind: 'free',
+    engine: 'moss',
+    visualDescription: 'A poster at the top edge with title text reading "SPRING FESTIVAL".',
+  });
+  assert.ok(mossWithText.prompt.includes('SPRING FESTIVAL'));
+  assert.ok(!/(?:^|,\s*)(?:english\s+)?text(?:,|$)/i.test(mossWithText.negative), 'MOSS strips text/english text from MOSS_NEGATIVE when text is requested');
+  assert.ok(MOSS_NEGATIVE.includes('english text'));
+});
+
+test('catalog snapshots satisfy outfit, blueprint, and scene source contracts', () => {
+  const records = catalogSnapshot.read(ROOT);
+  assert.ok(records && records.length > 0, 'tracked data/catalog snapshot present');
+  const views = catalogSnapshot.views(records);
+  const chars = (views.popular ?? []) as Array<{ id: string; outfits?: Array<{ id: string; default?: boolean; prose?: string }> }>;
+  assert.ok(chars.length > 0, 'popular characters present');
+
+  const badDefaultChars: string[] = [];
+  const cjkOutfitProse: string[] = [];
+  for (const c of chars) {
+    const outfits = c.outfits ?? [];
+    const defaultCount = outfits.filter(o => o.default === true).length;
+    if (defaultCount !== 1) badDefaultChars.push(`${c.id}(${defaultCount})`);
+    for (const o of outfits) {
+      if (o.prose && /[\u4e00-\u9fff]/.test(o.prose)) {
+        cjkOutfitProse.push(`${c.id}/${o.id}`);
+      }
+    }
+  }
+  assert.deepEqual(badDefaultChars, [], 'every popular character has exactly 1 default outfit');
+  assert.deepEqual(cjkOutfitProse, [], 'outfit.prose must be English (no CJK)');
+
+  const placeholderRe = /\{\{[^{}\r\n]+\}\}|\$\{[^{}\r\n]+\}|<(?:character|character_id|outfit|outfit_id|scene|prompt|name)>/i;
+  const retrievalRe = /(?:^|[^a-z0-9_])(?:official[ _]cg|visual[ _]audited)(?:$|[^a-z0-9_])/i;
+  const boilerplateNegs = new Set([
+    'worst quality', 'low quality', 'normal quality', 'bad quality',
+    'score 1', 'score 2', 'score 3',
+    'bad anatomy', 'bad hands', 'bad fingers', 'extra fingers', 'missing fingers',
+    'extra limbs', 'missing limbs', 'mutated hands', 'blurry', 'jpeg artifacts', 'artist name',
+  ]);
+
+  const blueprints = (views.blueprints ?? []) as Array<Record<string, unknown>>;
+  const bpIssues: string[] = [];
+  for (const bp of blueprints) {
+    const id = String(bp.id ?? '');
+    const promptFields = [
+      ...(Array.isArray(bp.promptTokens) ? bp.promptTokens : []),
+      ...(Array.isArray(bp.nsfwTokens) ? bp.nsfwTokens : []),
+      bp.promptProse, bp.nsfwProse, bp.animaCaption,
+    ].filter((v): v is string => typeof v === 'string');
+    for (const text of promptFields) {
+      if (placeholderRe.test(text)) bpIssues.push(`${id}: placeholder`);
+      if (retrievalRe.test(text)) bpIssues.push(`${id}: retrieval token`);
+    }
+    if (!bp.generatedRecipe && Array.isArray(bp.negativeTokens)) {
+      for (const tok of bp.negativeTokens) {
+        if (typeof tok === 'string' && boilerplateNegs.has(tok.trim().toLowerCase().replace(/_/g, ' '))) {
+          bpIssues.push(`${id}: negative boilerplate (${tok})`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(bpIssues, [], 'editorial blueprints satisfy prompt_guard source rules');
+
+  const pinCheck = spawnSync(process.execPath, [path.join(ROOT, 'scripts/maintenance/pin-scene-prompts.ts'), '--check'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    windowsHide: true,
+  });
+  assert.equal(pinCheck.status, 0, `pinned scene prompts drifted:\n${pinCheck.stdout}\n${pinCheck.stderr}`);
+});

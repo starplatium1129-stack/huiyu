@@ -16,9 +16,14 @@ def activation_reserve(pixels, image_conditioned):
 
 class Residency(memory.Residency):
     def __init__(self, components, policy, pixels, *, image_conditioned, decode_pixels, retain_components=False,
-                 stream_text=False, stream_mapped_dit=False):
+                 stream_text=False, stream_mapped_dit=False, dynamic_blocks=False, device="cuda:0",
+                 preserve_dtype=False, async_block_upload=False):
+        import torch
         self.records, self.entry_hooks, self.active = [], [], None
-        self.readers, self.staging, self.staging_views = {}, None, None
+        self.demand = memory.DynamicBlocks() if dynamic_blocks else None
+        self.preserve_dtype = preserve_dtype
+        self.async_block_upload = async_block_upload
+        self.staging = self.staging_views = None
         self.copy_events, self.copy_active, self.copy_index = [], [False, False], 0
         self.control = None
         self.retain_components = retain_components
@@ -28,14 +33,13 @@ class Residency(memory.Residency):
         self.cast_reserve = 0
         self.block_reserves = {}
         self.decode_reserve = max(1024**3, decode_pixels * 1536)
-        super().__init__(components, policy, activation_reserve=activation_reserve(pixels, image_conditioned))
+        super().__init__(components, policy, activation_reserve=activation_reserve(pixels, image_conditioned), device=device)
         if retain_components:
-            import torch
             self.cast_reserve = max((sum(t.numel() * 2 for t in module.parameters(recurse=False)
                 if t.dtype == torch.float8_e4m3fn) for component in self.modules.values()
                 for module in component.modules() if not (getattr(module, "_huiyu_packed_linear", False)
                                                           and module.fast)), default=0)
-        self.report["strategy"] = "mapped-retained-offload-v1"
+        self.report["strategy"] = "dynamic-block-offload-v1" if self.demand else "mapped-retained-offload-v1"
 
     def add(self, name, module):
         import torch
@@ -62,7 +66,7 @@ class Residency(memory.Residency):
         budget = self.report["weightBudgetBytes"]
         mode = "block_level" if blocks and largest + remainder <= budget else "leaf_level"
         self.grouped.append(module)
-        apply_group_offloading(module, onload_device=torch.device("cuda:0"),
+        apply_group_offloading(module, onload_device=self.device,
             offload_device=torch.device("cpu"), offload_type=mode,
             num_blocks_per_group=1 if mode == "block_level" else None,
             block_modules=sorted(ancestors), use_stream=False, non_blocking=False)
@@ -80,6 +84,7 @@ class Residency(memory.Residency):
         vision = getattr(getattr(module, "model", module), "visual", None) if name == "text_encoder" else None
         vision_tensors = ({id(tensor) for tensor in (*vision.parameters(), *vision.buffers())}
                           if isinstance(vision, torch.nn.Module) else set())
+        first = len(self.records)
         for group in groups:
             tensors = {tensor for child in group.modules for tensor in (*child.parameters(), *child.buffers())}
             tensors.update(group.parameters)
@@ -92,7 +97,7 @@ class Residency(memory.Residency):
             keep = size <= budget or amount <= available
             if keep:
                 available -= amount
-            offloaded = {tensor: (torch.empty(0, dtype=torch.bfloat16) if source.dtype == torch.float16 else source)
+            offloaded = {tensor: (torch.empty(0, dtype=torch.bfloat16) if not self.preserve_dtype and source.dtype == torch.float16 else source)
                          for tensor, source in original.items()}
             record = dict(name=name, sources=original, offloaded=offloaded, keep=keep, group=group, bytes=amount,
                           vision_only=bool(tensors) and all(id(tensor) in vision_tensors for tensor in tensors))
@@ -101,13 +106,22 @@ class Residency(memory.Residency):
 
             def onload(record=record):
                 self.enter(record["name"])
-                self.load_record(record)
+                if "device_probe" in record:
+                    if self.control is not None:
+                        self.control.check()
+                    self.demand.load(record, self)
+                else:
+                    self.load_record(record)
 
             def offload(record=record):
-                if not record["keep"] or self.active != record["name"]:
+                if "device_probe" in record:
+                    self.demand.finish(record, self.restore)
+                elif not record["keep"] or self.active != record["name"]:
                     self.restore(record)
 
             group.onload_, group.offload_ = onload, offload
+        if self.demand and name == "transformer":
+            self.demand.register(module, mode, self.records[first:])
         self.entry_hooks.append(module.register_forward_pre_hook(lambda *_args: self.enter(name)))
         row.update(mode=mode, blocksPerGroup=1, retainedWeightBytes=sum(
             source.numel() * source.element_size() for record in self.records
@@ -116,12 +130,25 @@ class Residency(memory.Residency):
 
     def load_record(self, record):
         warm_text = record["name"] == "text_encoder" and record.get("loaded_once", False)
+        if self.demand and "device_probe" not in record:
+            incoming = sum(source.numel() * source.element_size() for tensor, source in record["sources"].items()
+                           if tensor.device != self.device)
+            if incoming:
+                self.make_room(self.demand.reserve + incoming, blocks_only=True)
+        # These immutable Anima weights stay owned by the record until the
+        # worker retires. Submit a streamed block on its consumer's stream;
+        # the next kernel already waits for all its DMA in stream order.
+        stream_on_demand = (self.async_block_upload and "device_probe" in record
+                            and (not record["keep"] or record.get("loaded_once", False)))
         for tensor, source in record["sources"].items():
             if self.control is not None:
                 self.control.check()
             if tensor.device.type != "cuda":
-                tensor.data = self.to_cuda(source, record["keep"] or record["name"] == "text_encoder",
-                                           mapped_pages=warm_text)
+                if stream_on_demand:
+                    tensor.data = source.to(self.device, non_blocking=True)
+                else:
+                    tensor.data = self.to_cuda(source, record["keep"] or record["name"] == "text_encoder",
+                                               mapped_pages=warm_text)
         record["loaded_once"] = True
 
     def to_cuda(self, source, retain, *, mapped_pages=False):
@@ -129,20 +156,25 @@ class Residency(memory.Residency):
         mapped_pages = mapped_pages or (self.stream_mapped_dit and not retain)
         location = getattr(source.untyped_storage(), "_huiyu_file_slice", None)
         size = source.numel() * source.element_size()
-        dtype = torch.bfloat16 if source.dtype == torch.float16 else source.dtype
+        dtype = torch.bfloat16 if not self.preserve_dtype and source.dtype == torch.float16 else source.dtype
         if not (retain or mapped_pages) or location is None or not source.is_contiguous() or size < 16 * 1024**2:
-            return source.to(device="cuda:0", dtype=dtype, non_blocking=False)
+            return source.to(device=self.device, dtype=dtype, non_blocking=False)
         # Like Comfy's fast-disk path, avoid faulting a complete mapped tensor
         # through CUDA's pageable-memory upload. Two bounded pinned buffers
         # overlap file reads and transfers without staging a second checkpoint.
         if self.staging is None:
-            self.staging = torch.empty((2, 32 * 1024**2), dtype=torch.uint8, pin_memory=True)
+            page = memory.pinned_page_bytes(32 * 1024**2)
+            if not page:
+                return source.to(device=self.device, dtype=dtype)
+            try:
+                self.staging = torch.empty((2, page), dtype=torch.uint8, pin_memory=True)
+            except (torch.OutOfMemoryError, MemoryError):
+                return source.to(device=self.device, dtype=dtype)
             self.staging_views = [memoryview(buffer.numpy()) for buffer in self.staging]
             self.copy_events = [torch.cuda.Event(), torch.cuda.Event()]
         # Keep the originally opened file, including across drive-letter remaps;
         # never reopen an unprotected path halfway through a request.
         stream = location[0]
-        self.readers[id(stream)] = stream
         if mapped_pages:
             # A streamed denoiser or warm text encoder revisits hot OS file
             # cache pages; copying from its read-only view avoids unbuffered
@@ -150,7 +182,7 @@ class Residency(memory.Residency):
             source_bytes = source.view(torch.uint8).reshape(-1)
         else:
             stream.seek(location[1] + source.storage_offset() * source.element_size())
-        target = torch.empty_like(source, device="cuda:0")
+        target = torch.empty_like(source, device=self.device)
         target_bytes = target.view(torch.uint8).reshape(-1)
         capacity = self.staging.shape[1]
         for offset in range(0, size, capacity):
@@ -166,7 +198,7 @@ class Residency(memory.Residency):
             elif stream.readinto(self.staging_views[slot][:count]) != count:
                 raise OSError("Checkpoint ended during pinned weight upload")
             target_bytes[offset:offset + count].copy_(self.staging[slot, :count], non_blocking=True)
-            self.copy_events[slot].record(torch.cuda.current_stream())
+            self.copy_events[slot].record(torch.cuda.current_stream(self.device))
             self.copy_active[slot] = True
         return target.to(dtype=dtype)
 
@@ -174,6 +206,17 @@ class Residency(memory.Residency):
     def restore(record):
         for tensor, source in record["offloaded"].items():
             tensor.data = source
+
+    def stage_offloads(self, hooks, model_id, model, execution_device):
+        if self.demand:
+            # Accelerate may upload the whole codec inside encode/decode, before
+            # any of its ordinary PyTorch child hooks have a chance to run.
+            if model is self.modules.get("vae"):
+                self.enter("vae")
+            elif model is self.modules.get("text_conditioner"):
+                self.enter("text_conditioner")
+                self.make_room(self.demand.reserve + memory.tensor_bytes(model), blocks_only=True)
+        return hooks
 
     def enter(self, name):
         import torch
@@ -199,10 +242,14 @@ class Residency(memory.Residency):
         # lifetimes with short FFN buffers fragments Windows' CUDA allocator and
         # can spill to shared RAM even while live tensors fit in dedicated VRAM.
         for record in self.records:
-            if record["name"] == name and record["keep"]:
+            if record["name"] == name and record["keep"] and "device_probe" not in record:
                 self.load_record(record)
         if name == "vae":
-            weights = memory.tensor_bytes(self.modules["vae"]) if self.retain_components else 0
+            vae = self.modules["vae"]
+            if self.demand:
+                weights = memory.tensor_bytes(vae) if next(vae.parameters()).device != self.device else 0
+            else:
+                weights = memory.tensor_bytes(vae) if self.retain_components else 0
             self.make_room(self.decode_reserve + weights)
 
     def prepare_manga_vae(self, pixels, *, decode):
@@ -215,27 +262,45 @@ class Residency(memory.Residency):
         # 600 elements per input pixel to encode and 900 per output pixel to decode.
         activations = pixels * (900 if decode else 600) * vae.dtype.itemsize
         required = memory.tensor_bytes(vae) + max(self.decode_reserve, activations)
-        self.make_room(required)
-        vae.use_tiling = torch.cuda.mem_get_info()[0] < required
+        free, _ = self.make_room(required)
+        vae.use_tiling = free < required
 
-    def make_room(self, required):
+    def available(self):
         import torch
-        free, _ = torch.cuda.mem_get_info()
-        released, seen = 0, set()
-        # Reclaim text weights before retiring the denoiser, which will be used
-        # again for the next image. Legacy offload retains only the denoiser.
+        if self.demand:
+            return memory.cuda_room(self.device, reuse_limit=getattr(self.demand, "largest", 0),
+                                    capacity=self.demand.capacity)
+        return torch.cuda.mem_get_info(self.device)[0]
+
+    def make_room(self, required, *, blocks_only=False):
+        import torch
+        room = self.available()
+        if room >= required:
+            return room, 0
         order = ("text_encoder", "transformer") if self.retain_components else ("transformer",)
-        candidates = [record for name in order for record in reversed(self.records) if record["name"] == name]
+        candidates = (reversed(self.demand.blocks) if blocks_only else
+                      (r for name in order for r in reversed(self.records) if r["name"] == name))
+        released = pending = 0
         for record in candidates:
-            if free + released >= required:
-                break
-            for tensor in record["sources"]:
-                if tensor.device.type == "cuda" and id(tensor) not in seen:
-                    seen.add(id(tensor))
-                    released += tensor.numel() * tensor.element_size()
+            if self.demand and id(record) in self.demand.executing:
+                continue
+            size = sum(t.numel() * t.element_size() for t in record["sources"] if t.device == self.device)
+            if not size:
+                continue
             self.restore(record)
-        if released:
+            if self.demand and "device_probe" in record:
+                self.demand.stats["pressureEvictedBytes"] += size
+            released += size
+            pending += size
+            if room + pending >= required:
+                torch.cuda.empty_cache()
+                room, pending = self.available(), 0
+                if room >= required:
+                    break
+        if pending:
             torch.cuda.empty_cache()
+            room = self.available()
+        return room, released
 
     def finish(self):
         # Retain denoiser weights across decode and the next request. They remain
@@ -243,6 +308,11 @@ class Residency(memory.Residency):
         for record in self.records:
             if record["name"] != "transformer":
                 self.restore(record)
+        if self.demand:
+            for hook in self.manager.model_hooks or ():
+                if hook.model not in self.grouped:
+                    hook.offload()
+            self.active = self.control = None
 
     def plan(self, pixels, *, image_conditioned=False, control=None, decode_pixels, available_bytes=None,
              capacity_bytes=None, lookahead_bytes=None, activation_bytes=None):
@@ -250,7 +320,7 @@ class Residency(memory.Residency):
         self.control = control
         self.decode_reserve = max(1024**3, decode_pixels * 1536)
         torch.cuda.empty_cache()
-        free, _ = torch.cuda.mem_get_info()
+        free, _ = torch.cuda.mem_get_info(self.device)
         if callable(available_bytes):
             available_bytes = available_bytes()
         owned = {id(tensor): tensor for module in self.modules.values()
@@ -270,12 +340,16 @@ class Residency(memory.Residency):
             # These denoisers have large joint-attention blocks. Leave another
             # block of headroom for transient allocations on shared desktops.
             reserve += self.block_reserves.get("transformer", 0)
-        allocatable = min(free, available_bytes) if available_bytes is not None else free
+        allocatable = memory.cuda_room(self.device, reuse_limit=0) if self.demand else free
+        if available_bytes is not None:
+            allocatable = min(allocatable, available_bytes)
         capacity = allocatable + sum(t.numel() * t.element_size() for t in owned.values())
         if capacity_bytes is not None:
             capacity = min(capacity, capacity_bytes)
         budget = max(0, capacity - reserve)
         self.report.update(freeBytes=free, activationReserveBytes=reserve, weightBudgetBytes=budget)
+        if self.demand:
+            self.demand.begin(reserve, capacity_bytes)
         remaining = budget
         text_stream = max((record["bytes"] for record in self.records
                           if record["name"] == "text_encoder" and not record["vision_only"]), default=0)
@@ -323,9 +397,19 @@ class Residency(memory.Residency):
 
     def offload_all(self):
         self.active = None
+        if self.demand:
+            self.demand.executing.clear()
         for record in self.records:
             self.restore(record)
         super().offload_all()
+
+    def observation(self):
+        report = super().observation()
+        if self.demand:
+            blocks = self.demand.blocks
+            report["dynamicBlocks"] = dict(self.demand.stats, managedBlocks=len(blocks), retainedBytes=sum(
+                r["bytes"] for r in blocks if r["device_probe"].device == self.device))
+        return report
 
     def close(self):
         for event, active in zip(self.copy_events, self.copy_active):
@@ -335,10 +419,14 @@ class Residency(memory.Residency):
         for hook in self.entry_hooks:
             hook.remove()
         self.entry_hooks.clear()
+        # Hooks are detached. Break group -> callback -> record -> group cycles
+        # before the next model or LoRA group needs the CPU backing tensors.
+        for record in self.records:
+            vars(record["group"]).pop("onload_", None)
+            vars(record["group"]).pop("offload_", None)
         self.records.clear()
-        for reader in self.readers.values():
-            reader.close()
-        self.readers.clear()
+        if self.demand:
+            self.demand.blocks.clear()
         self.staging_views = self.staging = None
         self.copy_events.clear()
         self.block_reserves.clear()
@@ -357,7 +445,7 @@ class QwenResidency(Residency):
         if os.name == "nt":
             total = torch.cuda.get_device_properties(self.device).total_memory
             self.capacity = total - min(total // 4, 4 * 1024**3)
-            commit = load_sibling("video_memory").available_commit()
+            commit = memory.available_commit()
             if commit is not None:
                 headroom = max(0, commit - 2 * 1024**3)
         super().plan(pixels, image_conditioned=image_conditioned, control=control, decode_pixels=decode_pixels,
@@ -380,7 +468,7 @@ class QwenResidency(Residency):
         free, _ = torch.cuda.mem_get_info(device)
         reusable = torch.cuda.memory_reserved(device) - used
         available = min(self.capacity - used, free + reusable - 1024**3)
-        commit = load_sibling("video_memory").available_commit()
+        commit = memory.available_commit()
         if commit is not None:
             available = min(available, max(0, commit - 2 * 1024**3))
         # Limit growth to half the expired prefill arena after K/V staging.
@@ -392,20 +480,23 @@ class QwenResidency(Residency):
         for record in self.records:
             modules = record["group"].modules
             if (not record["keep"] and 0 < record["bytes"] <= room and len(modules) == 1
+                    and not ("device_probe" in record and record["device_probe"].device == self.device)
                     and modules[0] in main_blocks):
                 record["keep"] = True  # Uploaded by its normal next-use hook.
                 promoted += record["bytes"]
                 room -= record["bytes"]
         if promoted:
+            if self.demand:
+                self.demand.reserve = reserve
             # The long-lived weights need contiguous slabs. Release fragmented
             # prefill scratch once at the phase boundary before their first use.
             torch.cuda.empty_cache()
         return promoted
 
-    def make_room(self, required):
+    def make_room(self, required, *, blocks_only=False):
         import torch
-        if self.capacity is not None:
+        if self.capacity is not None and not self.demand:
             free, _ = torch.cuda.mem_get_info(self.device)
             allowed = max(0, self.capacity - torch.cuda.memory_reserved(self.device))
             required += max(0, free - allowed)
-        super().make_room(required)
+        return super().make_room(required, blocks_only=blocks_only)

@@ -396,9 +396,11 @@ mod execution {
         let mut result = json!({"schemaVersion":1,"timingMode":"cpu-wall-no-extra-sync","timingsAreAdditive":false,
             "timings":timings(&source["timings"], &["encoding", "sampling", "decoding"])?,
             "ropeCache":cache,"compile":compilation,"kernelBackend":kernel,"kernelScope":"configured","performanceVerified":false});
-        if let Some(value) = source.get("rocmFusedQkCalls") {
-            let calls = value.as_u64().filter(|n| *n <= 1_000_000)?;
-            result["rocmFusedQkCalls"] = json!(calls);
+        for key in ["rocmFusedQkCalls", "cudaRopeCalls", "cudaRmsRopeCalls"] {
+            if let Some(value) = source.get(key) {
+                let calls = value.as_u64().filter(|n| *n <= 1_000_000)?;
+                result[key] = json!(calls);
+            }
         }
         if let Some(cache) = source.get("crossAttentionCache") {
             let hits = cache["hits"].as_u64().filter(|n| *n <= 1_000_000)?;
@@ -608,12 +610,16 @@ pub(crate) mod resources {
         "mapped_weights.py",
         "native_upload.py",
         "anima_loader.py",
+        "qwen_tokenizer.py",
         "anima_memory.py",
         "locked_identity.py",
         "anima_acceleration.py",
         "anima_fused.py",
+        "anima_cuda_rope.py",
         "anima_rocm_fused.py",
         "native_memory.py",
+        "wddm_budget.py",
+        "mapped_residency.py",
         "anima_composition.py",
         "anima_lllite.py",
         "anima_regions.py",

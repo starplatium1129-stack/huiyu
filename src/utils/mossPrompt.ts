@@ -9,13 +9,12 @@ import { isGarmentToken } from './wardrobeContent.ts'
 import { mutualGroupWithCategory } from './promptDiagnostics.ts'
 import { cleanCastNegative, cleanCastProse } from './promptCast.ts'
 import { buildMossCastLayout, cleanMossCastText, formatCastOutfitClause, mossReferencePerformance } from './mossCast.ts'
+import { withMossQuality } from './mossQuality.mts'
 import {
   compileMossLayout, isMossLayoutInput, mossLayoutJson, mossNormalizedBox, mossSubjectBox,
   mossTextBox, mossTriptychBox, type MossCanvasSize, type MossLayoutItem,
 } from './mossLayout.ts'
 
-// MIAOKA's shared BASE v1.0/v1.1 positive and negative recipe.
-const MOSS_QUALITY = 'masterpiece, best quality, very aesthetic, ultra-detailed, high contrast'
 export const MOSS_NEGATIVE = 'extra toes, lowres, (bad), text, error, fewer, extra, missing, worst quality, jpeg artifacts, low quality, watermark, unfinished, displeasing, oldest, early, signature, artistic error, username, bad feet, scan, [abstract], english text, shiny hair'
 
 /** MOSS consumes names/styles as tags; it does not parse artist weights. */
@@ -357,10 +356,8 @@ function mossTextNegative(negative: string, hasText: boolean): string {
 export function compileMossPrompt(prompt: string, negative: string, size?: MossCanvasSize) {
   const text = prompt.trim()
   if (isMossLayoutInput(text)) {
-    const layout = compileMossLayout(text, size)
+    const layout = compileMossLayout(text, size, true)
     return { prompt: layout.prompt, negative: mossTextNegative(negative, layout.hasText || mossTextIntent(layout.caption)) }
   }
-  const authored = new Set(text.split(/[,\n]/).map(token => token.trim().toLowerCase()))
-  const quality = MOSS_QUALITY.split(', ').filter(token => !authored.has(token))
-  return { prompt: [quality.join(', '), text].filter(Boolean).join('\n'), negative: mossTextNegative(negative, mossTextIntent(text)) }
+  return { prompt: withMossQuality(text, '\n'), negative: mossTextNegative(negative, mossTextIntent(text)) }
 }

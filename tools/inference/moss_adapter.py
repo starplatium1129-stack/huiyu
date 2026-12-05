@@ -4,6 +4,7 @@ Architecture: OpenMOSS-Team/MOSS-Image-Base@85975793d8b3d432f1b6e27f352abaa4c2a4
 Never load model-directory Python or apply Anima LoRA/TeaCache recipes.
 """
 from huiyu_worker_lifecycle import load_sibling
+from concurrent.futures import ThreadPoolExecutor
 import re
 
 
@@ -12,9 +13,16 @@ def pipeline_class():
 
 
 def load(root, control, contract, model_id, *, text_precision="bf16", weight_precision="auto"):
+    from transformers import Qwen2TokenizerFast
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="moss-tokenizer") as pool:
+        tokenizer = pool.submit(load_sibling("qwen_tokenizer").load, Qwen2TokenizerFast, root / "tokenizer")
+        return _load(root, control, contract, model_id, text_precision, weight_precision, tokenizer)
+
+
+def _load(root, control, contract, model_id, text_precision, weight_precision, tokenizer):
     import torch
     from diffusers import AutoencoderKLFlux2
-    from transformers import Qwen3_5Model, Qwen2TokenizerFast
+    from transformers import Qwen3_5Model
     module = load_sibling("moss_pipeline")
     quant = load_sibling("moss_int8")
     spec = contract.model(model_id)
@@ -44,7 +52,6 @@ def load(root, control, contract, model_id, *, text_precision="bf16", weight_pre
             if isinstance(layer, torch.nn.Linear) and not any(re.search(pattern, name) for pattern in skip):
                 apply_layerwise_casting(layer, storage_dtype=torch.float8_e4m3fn,
                     compute_dtype=torch.bfloat16, skip_modules_pattern=None)
-    tokenizer = Qwen2TokenizerFast.from_pretrained(str(root / "tokenizer"), local_files_only=True, trust_remote_code=False)
     control.check()
     control.stage("loading", component="transformer")
     transformer = load_transformer(root, control, contract, variant, backend)
@@ -73,7 +80,7 @@ def load(root, control, contract, model_id, *, text_precision="bf16", weight_pre
         use_safetensors=True, torch_dtype=vae_dtype).eval()
     scheduler = module.MOSSImageScheduler.from_config(contract.config(root, root / "scheduler/scheduler_config.json"), shift=spec["shift"])
     return module.MOSSImagePipeline(transformer=transformer, scheduler=scheduler,
-        text_encoder=encoder, tokenizer=tokenizer, vae=vae)
+        text_encoder=encoder, tokenizer=tokenizer.result(), vae=vae)
 
 
 def load_transformer(root, control, contract, variant, backend):

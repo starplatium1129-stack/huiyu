@@ -161,9 +161,15 @@ def attention(transformer, control, report, *, dwd=False):
         calls["sdpa"] += 1
         return result
 
+    def start_sampling(*_args):
+        first_forward.remove()
+        control.stage("sampling")
+
     with scope as sparse:
+        first_forward = transformer.register_forward_pre_hook(start_sampling)
         module.dispatch_attention_fn = dispatch
         try:
             yield
         finally:
             module.dispatch_attention_fn = original
+            first_forward.remove()

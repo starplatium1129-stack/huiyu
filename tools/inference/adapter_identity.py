@@ -187,7 +187,7 @@ def converted_identity(root, receipt, trusted, control, *, read_extra_configs=Fa
 
 def imported_weight_digest(root, asset, control):
     path = contract.safe_file(root, root / asset["path"])
-    checksum = sibling("native_hash").file_sha256(path, check=control.check)
+    checksum = sibling("native_hash").file_sha256(path, check=control.check, prefetch=True)
     if checksum != asset["sha256"]:
         raise Error("MODEL_CHANGED", "MOSS INT8 权重校验不符，请重新导入该文件")
     return asset["path"].encode() + b"\0" + bytes.fromhex(checksum)

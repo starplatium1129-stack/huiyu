@@ -3,7 +3,7 @@ use super::*;
 fn memory_observation(source: &Value) -> Option<Value> {
     if !matches!(
         source["strategy"].as_str(),
-        Some("budgeted-offload-v1" | "mapped-retained-offload-v1" | "video-file-backed-offload-v1" | "h3-file-backed-blocks-v2")
+        Some("budgeted-offload-v1" | "mapped-retained-offload-v1" | "dynamic-block-offload-v1" | "video-file-backed-offload-v1" | "h3-file-backed-blocks-v2")
     ) {
         return None;
     }
@@ -14,7 +14,8 @@ fn memory_observation(source: &Value) -> Option<Value> {
     let mut result = json!({"strategy":source["strategy"],"components":[]});
     for key in [
         "freeBytes", "activationReserveBytes", "weightBudgetBytes", "availableCommitBytes",
-        "minimumAvailableCommitBytes",
+        "minimumAvailableCommitBytes", "wddmLocalBudgetBytes", "wddmLocalUsageBytes",
+        "wddmNonLocalUsageBytes",
     ] {
         if let Some(value) = source.get(key) {
             result[key] = json!(value.as_u64().filter(|n| *n <= 1_u64 << 40)?);
@@ -68,6 +69,15 @@ fn memory_observation(source: &Value) -> Option<Value> {
         rows.push(row);
     }
     result["components"] = json!(rows);
+    if result["strategy"] == "dynamic-block-offload-v1" {
+        let stats = source.get("dynamicBlocks")?;
+        let mut captured = json!({});
+        for key in ["managedBlocks", "blockHits", "streamedBlocks", "uploadRetries",
+                    "uploadedBytes", "pressureEvictedBytes", "retainedBytes"] {
+            captured[key] = json!(stats[key].as_u64().filter(|n| *n <= 1_u64 << 48)?);
+        }
+        result["dynamicBlocks"] = captured;
+    }
     if let Some(stats) = source.get("h3BlockTransfers") {
         let mut captured = json!({});
         for key in ["plannedBlockBytes", "peakHeldBlockBytes", "blockHits", "uploadedTransformerBytes", "pressureReleases",

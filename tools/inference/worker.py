@@ -70,7 +70,8 @@ def dependencies(*, full=True):
     # worker freezes those modules after successful initialization.
     lc = _lifecycle()
     lc.clear_sibling_cache()
-    return load_mask_tools("anima_dependencies").check(load_mask_tools, lc.WorkerError, full=full)
+    with lc.model_imports():
+        return load_mask_tools("anima_dependencies").check(load_mask_tools, lc.WorkerError, full=full)
 
 
 def number(data, key, default, low, high, integer=False):
@@ -113,7 +114,33 @@ def load_pipeline(root, cfg, blocks=None, reusable=None, stage=None, *, device):
         blocks, reusable, load_mask_tools, device, stage=stage)
 
 
-def generate(job, stream, *, collect_teacache=False, teacache_profile=None, measure_teacache=False, resident=None, cache_text=True, cache_mask=True, collect_cache_strategy="phase-envelope", control=None, prepared=None):
+def generate(job, stream, **options):
+    retry_device = None
+    def select(device, *args):
+        nonlocal retry_device
+        selected = load_mask_tools("anima_memory").select_placement(device, *args)
+        if device.memory_policy == "auto" and selected.memory_policy == "resident":
+            retry_device = selected
+        return selected
+    try:
+        return _generate(job, stream, select, **options)
+    except RuntimeError as exc:
+        if retry_device is None or not isinstance(exc, sys.modules["torch"].OutOfMemoryError):
+            raise
+    # The failed frame and its tensors must be gone before loading staged weights.
+    if control := options.get("control"):
+        control.check()
+    if resident := options.get("resident"):
+        resident.clear(keep_fingerprint=True)
+    import gc
+    gc.collect()
+    retry_device.api.empty_cache()
+    retry_device.memory_policy, retry_device.dynamic_vram = "offload", True
+    options["prepared"] = None
+    return _generate(job, stream, lambda *_: retry_device, **options)
+
+
+def _generate(job, stream, select_placement, *, collect_teacache=False, teacache_profile=None, measure_teacache=False, resident=None, cache_text=True, cache_mask=True, collect_cache_strategy="phase-envelope", control=None, prepared=None):
     import time
     from functools import partial
 
@@ -198,6 +225,7 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
     blocks = load_mask_tools("anima_vae").apply_blocks(blocks, load_mask_tools("anima_tiling"), check=control.check if control is not None else None)
     started = time.perf_counter()
     post_load_fingerprint, reused = 0, False
+    device = select_placement(device, root, job, data, resident, identity)
     loader = partial(load_pipeline, stage=stage, device=device)
     if resident is None:
         pipeline = loader(root, data["cfg"], blocks=blocks)
@@ -205,14 +233,16 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
         load_loras(pipeline, job.get("loras", []))
         if getattr(pipeline.transformer, "_huiyu_lora_fusion", None) is not None:
             pipeline.transformer._huiyu_lora_fusion.fuse(pipeline.components,
-                stage_device=device.device if device.memory_policy == "offload" else None)
+                stage_device=device.device if device.memory_policy == "offload" else None,
+                check=control.check if control is not None else None)
         memory = load_mask_tools("anima_memory").Residency(pipeline.components, device)
         memory.bind(pipeline)
     else:
         key = {"root": str(root), **identity}
         stage("adapters")
         pipeline, reused = resident.acquire(key, root, data["cfg"], blocks, job.get("loras", []), loader, load_loras, try_hotswap_loras,
-            memory_tools=load_mask_tools("anima_memory"), device=device)
+            memory_tools=load_mask_tools("anima_memory"), device=device,
+            check=control.check if control is not None else None)
         if resident.weights_loaded:
             protected_load = resident.file_identity.cached
             verified_at = time.perf_counter()
@@ -222,6 +252,7 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
             if loaded_identity != identity or (protected_load and not resident.file_identity.reused):
                 resident.clear()
                 raise WorkerError("MODEL_CHANGED", "Model or LoRA bytes changed while loading; retry after preparation completes")
+    pipeline._huiyu_memory.prepare(data, has_input=image is not None, masked=mask_tools is not None, control=control)
     metrics.model_acquired(started, tea_report, reused, resident_fingerprint, post_load_fingerprint, pipeline)
     pipeline.vae._huiyu_vae_events = []
     sampling = load_mask_tools("anima_sampling")
@@ -265,9 +296,10 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
     execution = pipeline.transformer._huiyu_execution
     started = time.perf_counter()
     try:
-        qk_scope = load_mask_tools("anima_acceleration").rocm_qk_scope(
+        qk_scope = load_mask_tools("anima_acceleration").native_qk_scope(
             pipeline.transformer, device, load_mask_tools,
-            calibrated=collect_teacache or measure_teacache or teacache_profile is not None or bool(job.get("teaCacheProfilePath")))
+            reference=cached_png is not None or collect_teacache or measure_teacache
+            or teacache_profile is not None or bool(job.get("teaCacheProfilePath")))
         optimize_attention = (cached_png is None and not composition.active and not capture and not job.get("teaCacheProfilePath"))
         with qk_scope as qk_kernel, execution.track(pipeline, stage, control.check if control is not None else lambda: None,
                                                     optimize_attention=optimize_attention):
@@ -290,6 +322,8 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
                         stream, job["id"], "progress", step=step, total=total, **extra))
         if tea is not None:
             tea.finish()
+        pipeline._huiyu_memory.finish()
+        metrics.memory_scheduling = pipeline._huiyu_memory.observation()
     finally:
         if tea is not None:
             tea.clear()
@@ -300,7 +334,9 @@ def generate(job, stream, *, collect_teacache=False, teacache_profile=None, meas
     metrics.pipeline_finished(started, tea_report, tea, resident is not None and cache_text)
     metrics.execution = execution.result
     if qk_kernel is not None:
-        metrics.execution["rocmFusedQkCalls"] = qk_kernel.calls
+        metrics.execution["cudaRopeCalls" if device.backend == "cuda" else "rocmFusedQkCalls"] = qk_kernel.calls
+        if device.backend == "cuda":
+            metrics.execution["cudaRmsRopeCalls"] = qk_kernel.rms_calls
     if capture:
         tea_report["schedule"] = ({"schemaVersion": 2, "passes": refinement["schedules"]} if data.get("hiresFix") else
             load_mask_tools("resident_benchmark").capture_schedule(pipeline.scheduler, step))

@@ -51,7 +51,9 @@ class Device:
             # PyTorch reads this on its first eligible attention dispatch. The
             # per-shape probe still owns Flash admission in anima_acceleration.
             os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
-        self.memory_policy = self._memory_policy(os.environ.get("HUIYU_INFERENCE_MEMORY", "auto"), torch)
+        requested = os.environ.get("HUIYU_INFERENCE_MEMORY", "auto")
+        self.dynamic_vram = False
+        self.memory_policy = self._memory_policy(requested, torch)
 
     def _rocm_bf16(self, torch):
         try:
@@ -63,6 +65,8 @@ class Device:
     def _memory_policy(self, requested, torch):
         if requested != "auto":
             return requested
+        if self.backend == "cuda" and not self.shared:
+            return "auto"
         if self.backend == "xpu" or self.shared:
             return "offload"
         if self.backend == "rocm" and (self.dtype == torch.float32 or self.api.mem_get_info(self.device)[0] < 12 * GIB):

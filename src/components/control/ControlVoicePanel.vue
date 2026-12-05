@@ -137,7 +137,7 @@
 
       <div v-if="testAudioUrl" class="voice-preview-player">
         <span class="setup-label">试听回放</span>
-        <audio controls :src="testAudioUrl" />
+        <StudioMediaPlayer kind="audio" :src="testAudioUrl" label="语音接口试听回放" />
       </div>
     </section>
 
@@ -256,6 +256,7 @@ import { computed, ref, useId, watch } from 'vue'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
 

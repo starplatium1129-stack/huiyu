@@ -182,8 +182,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
             cache.memory.plan_video(data, control)
         observation = {"adapter": data["modelId"], "validation": "待主力机验证", "modelSha256": identity["sha256"],
                        "modelIdentityScope": identity["scope"],
-                       "memoryPolicy": policy, "weightReuse": reused,
-                       "memoryScheduling": cache.memory.observation()}
+                       "memoryPolicy": policy, "weightReuse": reused}
         if styles:
             observation["styleLoraSha256s"] = [identity for _, identity, _ in cache.style_assets]
             observation["styleLoraSha256"] = observation["styleLoraSha256s"][0]
@@ -228,6 +227,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
             report["encoder"] = media.video(frames, job["outputPath"], data, control, Error, soundtrack,
                                             sample_rate, device_backend=device_backend)
             control.check()
+            observation["memoryScheduling"] = cache.memory.observation()
             success = True
             return
 
@@ -313,6 +313,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
             # Upstream MangaFinish and its line annotator truncate the VAE channels.
             redraw = media.pixels(output.images[0], data, (3, 4), Error, truncate=packed_manga)
         control.check()
+        observation["memoryScheduling"] = cache.memory.observation()
         success = True
         if manga_pixels is not None:
             return redraw

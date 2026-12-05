@@ -145,6 +145,7 @@ function onChange(value: boolean) {
 .toggle-fill { position:absolute; inset:0; border-radius:inherit; background:var(--toggle-active-track); box-shadow:inset 0 1px 0 var(--glass-highlight); opacity:0; }
 .toggle-knob { position:absolute; display:grid; place-items:center; width:18px; height:18px; left:3px; top:3px; transform:translateX(0); }
 .toggle-knob-surface { position:absolute; inset:0; border-radius:var(--r-pill); background:var(--text-secondary); transform-origin:left center; transition:transform var(--motion-control) var(--ease-out); }
+/* contrast-exempt: icon sits on .toggle-knob-surface (--text-secondary), not page surface */
 .toggle-knob .archive-icon { position:absolute; width:12px; height:12px; color:var(--bg-surface); --icon-stroke:var(--icon-stroke-xs); }
 .toggle-on { opacity:0; transform:scale(.6) rotate(-30deg); }
 .toggle-switch[data-state='checked'] .toggle-fill { opacity:1; }
@@ -163,6 +164,7 @@ function onChange(value: boolean) {
 .toggle-switch[data-disabled] .toggle-slider { background:var(--bg-elevated); box-shadow:inset 0 0 0 1px var(--border-soft); }
 .toggle-switch[data-disabled] .toggle-fill { opacity:0 !important; }
 .toggle-switch[data-disabled] .toggle-knob-surface { background:var(--text-disabled); }
+/* contrast-exempt: icon sits on .toggle-knob-surface (--text-disabled), not page surface */
 .toggle-switch[data-disabled] .archive-icon { color:var(--bg-elevated); }
 @media (pointer:coarse) {
   .toggle-switch { min-height:44px; min-width:44px; }

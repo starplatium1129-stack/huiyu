@@ -42,7 +42,8 @@ def prepare_protected_start(root, data, spec, resident, control, ready, styles):
 
     def import_pipeline():
         try:
-            identity.dependencies(data["modelId"])
+            with sibling("worker_lifecycle").model_imports() if spec["family"] == "moss-image" else contextlib.nullcontext():
+                identity.dependencies(data["modelId"])
         finally:
             ready()
 
@@ -270,7 +271,7 @@ def load_adapter_pipeline(root, spec, data, policy, control, *, is_video, video_
             placement = owner(template.components, policy, memory_pixels,
                 image_conditioned=conditioned, decode_pixels=render_pixels,
                 retain_components=spec["family"] == "moss-image", stream_text=qwen,
-                stream_mapped_dit=spec["family"] == "qwen-image")
+                stream_mapped_dit=spec["family"] == "qwen-image", dynamic_blocks=True)
         control.check()
         return template, placement
     except BaseException:

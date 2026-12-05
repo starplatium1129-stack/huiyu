@@ -40,22 +40,25 @@
   "memoryPolicy": {
     "settingsField": "inference.memoryPolicy",
     "environmentVariable": "HUIYU_INFERENCE_MEMORY",
-    "default": "resident",
+    "default": "auto",
     "modes": [
+      "auto",
       "resident",
       "offload"
     ],
-    "implementation": "native_memory.py shares pinned Diffusers ComponentsManager stage ownership with Anima/adapters; offload replans per task from free CUDA bytes minus max(1 GiB, total/4), using synchronous block/leaf groups for over-budget text encoders/denoisers. VAE/vocoder keep component placement and existing tiling because encode/decode can bypass root forward. No prefetch/dtype changes. Tea temporary forwards run inside group onload/post-offload; all Anima weights retire before Remacri",
-    "fusion": "merge transformer and conditioner on CUDA one component at a time, then retire to CPU; do not replace CUDA fusion with CPU arithmetic",
-    "limits": "No CPU inference fallback or quantization; activation budgets are conservative estimates, not shape-specific OOM guarantees. A single leaf and activations must still fit GPU. Offload uses host RAM and transfers; explicit LoRA fusion still needs a whole component on CUDA",
-    "validation": "Budgeted grouping and protected adapter residency require current CUDA acceptance. The 2026-10-13 RTX 4070 Ti SUPER comparison covers the historical component-only implementation, not these changes. No general 4/8GB compatibility claim."
+    "implementation": "On NVIDIA CUDA, auto checks the selected weights, adapters, image size and available memory before loading. Models that fit use the resident loader. Larger jobs stream groups onto CUDA and expose their transfers in memoryScheduling.dynamicBlocks. Admission accounts for the allocator quota, dedicated board memory, the worker's WDDM local budget when available and Windows commit. Compiled-fused modes enqueue streamed independent Anima weights on the compute stream. The worker can retry a resident CUDA allocation failure once with staged weights.",
+    "fusion": "Staged LoRA fusion moves one adapted linear projection to the accelerator, merges it at the model precision and returns it to CPU before the next projection.",
+    "limits": "The active group, working tensors and codec still need device space. On local Windows NTFS, staged base tensors can use read-only file views. Adapted weights and tensors requiring conversion can need private RAM.",
+    "validation": "RTX 4070 Ti SUPER 16 GB, 832x1216, 20 steps, LoRA and TeaCache. Five distinct seeds in auto matched explicit resident PNGs byte for byte. A 35% CUDA allocator quota selected staged execution and returning to the full quota restored resident execution. Lowering the quota to 27% after admission exercised the single retry."
   },
   "optionalAcceleration": {
     "environmentVariable": "HUIYU_INFERENCE_ACCELERATION",
     "settingsField": "inference.acceleration; persisted by the host and forwarded to worker/diagnosis; environment override takes precedence",
-    "default": "native",
+    "default": "auto",
     "modes": [
+      "auto",
       "native",
+      "compiled-fused",
       "sage",
       "compiled-sage",
       "compiled-fused-sage"
@@ -64,7 +67,8 @@
     "revision": "cosmos-v3-sage220-cu128torch280-post3-triton340post21-norm-rope-v1",
     "nativeRevision": "cosmos-v3-native-no-kv-repeat-v1",
     "rocmQkRope": {"device":"Radeon 880M (gfx1150)","runtime":"Windows ROCm 7, BF16","headDimension":128,"codeObject":"anima_qk_gfx1150.co","sha256":"faa1f27e8ac0401288a41128e38e5e4763d7335191c495d9bd35f4fd08f9789b","source":"poc/anima-rocm/fused_qk_rope.hip","observation":"nativeRuntime.execution.rocmFusedQkCalls"},
-    "nativeAttention": "Exact stock Cosmos processor types use the existing bundled processor to skip K/V repeat_interleave copies only when repeats=1; native dispatch, projections, normalization, rotary and non-unit repeats remain. K/V layout changes; source/API and compilation reviewed, no current CUDA timing or image acceptance. Only native Tea scopes require fresh calibration for this change",
+    "cudaRope": {"device":"Windows NVIDIA SM89, BF16","headDimension":128,"codeObject":"anima_rope_sm89.cubin","sha256":"51e2406a232f88f707e95a206072a5a48efae895953b4be02683bdef3fb53f6f","source":"tools/inference/cuda/anima_rope.cu","observation":"nativeRuntime.execution.cudaRopeCalls","fusedNormalization":"nativeRuntime.execution.cudaRmsRopeCalls"},
+    "nativeAttention": "On supported Ada self-attention shapes the native backend rotates Q and K together. Torch 2.8.0 workers can fuse the stock 128-wide BF16 RMS normalizations with rotation on the same stream. Tea calibration and profile-bound requests retain their reference math.",
     "scope": "Cosmos attention only; conditioner and VAE attention retain their original paths. compiled-sage keeps PEFT projections; compiled-fused-sage explicitly merges supported Linear LoRAs into resident weights",
     "fusion": "Opt-in compiled-fused-sage: protected base-preserving adapters restore exact safetensors bytes within <=32 MiB active read/conversion buffers. Same-dtype CUDA groups larger than 16 MiB with rows <=16 MiB use two slots <=16 MiB each, overlapping reads with current-stream copies; Events gate reuse and success/failure drains before releasing buffers/host cache. Exact-device grouping; CPU/cast/small/large-row groups remain serial. Independent CPU snapshot fallback remains without a source lease. Safe merge retains packed CUDA storage; restore precedes PEFT mutation, never rounded delta subtraction. Current device performance/restoration evidence unverified",
     "fusionRevision": "cosmos-v3-sage220-cu128torch280-post3-triton340post21-norm-rope-v1-fusion-cpu-base-v1",

@@ -21,7 +21,7 @@ TYPES = {"F64": ("float64", 8), "F32": ("float32", 4), "F16": ("float16", 2),
 
 
 @contextlib.contextmanager
-def windows_weight_reads(*, private_tensors=False):
+def windows_weight_reads(*, private_tensors=False, protect=False):
     if sys.platform != "win32":
         yield
         return
@@ -36,7 +36,7 @@ def windows_weight_reads(*, private_tensors=False):
     os.environ["HF_DEACTIVATE_ASYNC_LOAD"] = "1"
 
     def safe_open(*args, **kwargs):
-        return ReadOnlyWeights(*args, **kwargs, private_tensors=private_tensors)
+        return ReadOnlyWeights(*args, **kwargs, private_tensors=private_tensors, protect=protect)
 
     # The pinned loader's writable mmap reserves Windows commit for whole files.
     # Use immutable file views during weight loading, then restore readers.
@@ -77,7 +77,7 @@ class TensorSlice:
 
 
 class ReadOnlyWeights:
-    def __init__(self, filename, framework="pt", device="cpu", *, backend=None, private_tensors=False):
+    def __init__(self, filename, framework="pt", device="cpu", *, backend=None, private_tensors=False, protect=False):
         if framework == "metadata":
             self.device = None
         elif framework in ("pt", "pytorch"):
@@ -86,7 +86,16 @@ class ReadOnlyWeights:
         else:
             raise ValueError("Read-only weights support PyTorch or metadata inspection")
         self.private_tensors = private_tensors
-        self.file = open(filename, "rb", buffering=0)
+        if protect:
+            from huiyu_worker_lifecycle import load_sibling
+            try:
+                self.file = load_sibling("locked_identity").open_weight_file(filename)
+            except OSError:
+                # Removable/network files retain an independent snapshot.
+                self.private_tensors, protect = True, False
+        if not protect:
+            self.file = open(filename, "rb", buffering=0)
+        self.separate_views = protect
         try:
             file_size = os.fstat(self.file.fileno()).st_size
             size = struct.unpack("<Q", self.file.read(8))[0]
@@ -156,11 +165,19 @@ class ReadOnlyWeights:
         dtype = getattr(torch, TYPES[entry["dtype"]][0])
         if start == end:
             return torch.empty(entry["shape"], dtype=dtype, device=self.device)
-        buffer = memoryview(self.mapping)[self.offset + start:self.offset + end]
+        offset, length = self.offset + start, end - start
+        if self.separate_views and length >= 1024**2:
+            # A fused projection retires its original view. Small surviving
+            # weights in the same shard must not pin those pages in the worker.
+            delta = offset % mmap.ALLOCATIONGRANULARITY
+            view = mmap.mmap(self.file.fileno(), delta + length, access=mmap.ACCESS_READ, offset=offset - delta)
+            buffer = memoryview(view)[delta:]
+        else:
+            buffer = memoryview(self.mapping)[offset:offset + length]
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message="The given buffer is not writable")
             tensor = torch.frombuffer(buffer, dtype=dtype).reshape(entry["shape"])
-        tensor.untyped_storage()._huiyu_file_slice = (self.file, self.offset + start)
+        tensor.untyped_storage()._huiyu_file_slice = (self.file, offset)
         return tensor.to(self.device, copy=self.private_tensors)
 
     def get_tensors(self):

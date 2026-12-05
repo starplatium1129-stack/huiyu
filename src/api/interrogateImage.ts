@@ -6,6 +6,7 @@ import { runtimeFetch } from '@/platform/runtimeUrl'
 import { readInterrogateReadiness } from './generationApi'
 import { assertWorkspaceMediaAuthority, type MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CastMember, PromptPlan, DraftReferenceInput } from '@/types/prompt'
+import { compileMossLayout, type MossCanvasSize } from '@/utils/mossLayout'
 
 export type { InterrogateAssistLayout, InterrogateAssistLayoutCanvas, InterrogateAssistLayoutItem } from '../types/generation'
 
@@ -195,6 +196,7 @@ function buildCastSummaryPayload(
  */
 export async function fuseMossCastPrompt(params: {
   draftPrompt: string
+  size: MossCanvasSize
   plan: PromptPlan | null
   cast: readonly CastMember[]
   interaction: string
@@ -227,7 +229,7 @@ export async function fuseMossCastPrompt(params: {
     if (data && data.ok === true && data.fused === true && typeof data.prompt === 'string' && data.prompt.trim()) {
       return {
         fused: true,
-        prompt: data.prompt,
+        prompt: compileMossLayout(data.prompt, params.size, true).prompt,
         provider: typeof data.provider === 'string' ? data.provider : null,
         model: typeof data.model === 'string' ? data.model : null,
         cacheHit: data.cacheHit === true,

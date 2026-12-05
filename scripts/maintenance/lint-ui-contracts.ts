@@ -1,0 +1,276 @@
+#!/usr/bin/env node
+/**
+ * lint-ui-contracts.ts — Mechanically enforces UI, icon, CSS, Tailwind, routing,
+ * and DESIGN.md ↔ CSS token parity rules that were previously prose-only.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import * as sources from './style-sources.ts';
+
+export interface UiContractViolation {
+  rule: string;
+  file: string;
+  line: number;
+  detail: string;
+}
+
+const ROOT = sources.ROOT;
+
+const DESIGN_TOKEN_MAP: ReadonlyArray<readonly [string, string]> = [
+  ['primary', '--accent'],
+  ['on-primary', '--text-inverse'],
+  ['primary-hover', '--accent-hover'],
+  ['secondary', '--accent-violet'],
+  ['neutral', '--bg-base'],
+  ['neutral-deep', '--bg-deep'],
+  ['surface', '--bg-surface'],
+  ['surface-elevated', '--bg-elevated'],
+  ['text-primary', '--text-primary'],
+  ['text-secondary', '--text-secondary'],
+  ['disabled-text', '--text-disabled'],
+  ['success', '--success'],
+  ['warning', '--warning'],
+  ['danger', '--danger'],
+  ['info', '--info'],
+  ['nene', '--nene-violet'],
+  ['natsume', '--natsume-amber'],
+];
+
+const BG_CLIP_TEXT_ALLOWLIST = /(?:^|[\s,+~>])(?:\.hero-title|\.page-header(?:\s+h[1-6])?|\.title-gradient)\b/;
+
+function lineNumber(text: string, index: number): number {
+  return text.slice(0, index).split('\n').length;
+}
+
+function stripCssComments(css: string): string {
+  return css.replace(/\/\*[\s\S]*?\*\//g, block => block.replace(/[^\n]/g, ' '));
+}
+
+function stripHtmlComments(html: string): string {
+  return html.replace(/<!--[\s\S]*?-->/g, block => block.replace(/[^\n]/g, ' '));
+}
+
+export function checkNativeControls(relPath: string, source: string): UiContractViolation[] {
+  if (relPath === 'src/components/ui/StudioMediaPlayer.vue') return [];
+  const tplMatch = source.match(/<template\b[^>]*>([\s\S]*?)<\/template>/i);
+  if (!tplMatch) return [];
+  const baseOffset = source.indexOf(tplMatch[1]);
+  const template = stripHtmlComments(tplMatch[1]);
+  const violations: UiContractViolation[] = [];
+  for (const match of template.matchAll(/<select\b/gi)) {
+    violations.push({
+      rule: 'no-native-select',
+      file: relPath,
+      line: lineNumber(source, baseOffset + match.index),
+      detail: 'Use StudioSelect instead of raw <select>.',
+    });
+  }
+  for (const match of template.matchAll(/<(audio|video)\b[^>]*\bcontrols\b/gi)) {
+    violations.push({
+      rule: 'no-native-media-controls',
+      file: relPath,
+      line: lineNumber(source, baseOffset + match.index),
+      detail: `Use StudioMediaPlayer instead of raw <${match[1]} controls>.`,
+    });
+  }
+  return violations;
+}
+
+export function checkCssContracts(relPath: string, css: string, lineOffset = 0): UiContractViolation[] {
+  const clean = stripCssComments(css);
+  const violations: UiContractViolation[] = [];
+
+  for (const rule of clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = rule[1].trim();
+    const body = rule[2];
+    const ruleLine = lineOffset + lineNumber(clean, rule.index);
+
+    const strippedNot = selector.replace(/:not\([^)]*\)/g, '');
+    if (/(?::disabled|\[disabled\]|\[aria-disabled=['"]?true['"]?\])/.test(strippedNot) && !/::(?:before|after)\b/.test(strippedNot)) {
+      for (const op of body.matchAll(/(?<![-\w])opacity\s*:\s*([0-9.]+)/g)) {
+        const val = Number(op[1]);
+        if (Number.isFinite(val) && val < 1) {
+          violations.push({
+            rule: 'no-disabled-opacity',
+            file: relPath,
+            line: ruleLine,
+            detail: `Disabled rule dims text with opacity: ${op[1]}; use color: var(--text-disabled) with opacity: 1.`,
+          });
+        }
+      }
+    }
+
+    if (/background-clip\s*:\s*text\b/i.test(body)) {
+      const selectors = selector.split(',').map(s => s.trim()).filter(Boolean);
+      const invalid = selectors.filter(s => !BG_CLIP_TEXT_ALLOWLIST.test(s));
+      if (invalid.length) {
+        violations.push({
+          rule: 'background-clip-text-allowlist',
+          file: relPath,
+          line: ruleLine,
+          detail: `background-clip: text is only allowed on .hero-title, .page-header headings, or .title-gradient (got: ${invalid.join(', ')}).`,
+        });
+      }
+    }
+  }
+
+  if (relPath !== 'src/assets/css/tailwind.css') {
+    for (const imp of clean.matchAll(/@import\s+['"][^'"]*tailwind\.css['"]/g)) {
+      violations.push({
+        rule: 'no-duplicate-tailwind-import',
+        file: relPath,
+        line: lineOffset + lineNumber(clean, imp.index),
+        detail: 'Use @reference "./tailwind.css" instead of @import in component/partial CSS.',
+      });
+    }
+  }
+
+  return violations;
+}
+
+export function checkTailwindTemplateHygiene(relPath: string, source: string): UiContractViolation[] {
+  const violations: UiContractViolation[] = [];
+  for (const match of source.matchAll(/tw:[a-z-]+-\$\{/g)) {
+    violations.push({
+      rule: 'no-dynamic-tailwind-class',
+      file: relPath,
+      line: lineNumber(source, match.index),
+      detail: `Dynamic Tailwind class concatenation (${match[0]}...) breaks static scanning; use CSS custom properties or explicit class maps.`,
+    });
+  }
+  return violations;
+}
+
+export function checkLazyRoutes(rootDir = ROOT): UiContractViolation[] {
+  const relPath = 'src/router/index.ts';
+  const abs = path.join(rootDir, relPath);
+  if (!fs.existsSync(abs)) return [];
+  const source = fs.readFileSync(abs, 'utf8');
+  const violations: UiContractViolation[] = [];
+  for (const match of source.matchAll(/^import\s+(?!type\b)[^\n]*?from\s+['"](?:@\/|\.\.?\/)views\/[^'"]+['"]/gm)) {
+    violations.push({
+      rule: 'lazy-route-views',
+      file: relPath,
+      line: lineNumber(source, match.index),
+      detail: 'Route views must be lazy-loaded via () => import(...), not eagerly imported.',
+    });
+  }
+  return violations;
+}
+
+export function checkArchiveIconHygiene(rootDir = ROOT): UiContractViolation[] {
+  const targets: string[] = [];
+  const mainIcon = 'src/components/visual/ArchiveIcon.vue';
+  if (fs.existsSync(path.join(rootDir, mainIcon))) targets.push(mainIcon);
+  const iconDir = path.join(rootDir, 'src/components/visual/icons');
+  if (fs.existsSync(iconDir)) {
+    for (const ent of fs.readdirSync(iconDir, { withFileTypes: true })) {
+      if (ent.isFile() && ent.name.endsWith('.ts')) {
+        targets.push(`src/components/visual/icons/${ent.name}`);
+      }
+    }
+  }
+  const violations: UiContractViolation[] = [];
+  for (const relPath of targets) {
+    const source = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
+    const clean = source.replace(/\/\*[\s\S]*?\*\//g, block => block.replace(/[^\n]/g, ' '))
+      .replace(/\/\/[^\n]*/g, m => ' '.repeat(m.length));
+    for (const match of clean.matchAll(/(?:#[0-9a-fA-F]{3,8}\b|rgba?\s*\()/g)) {
+      violations.push({
+        rule: 'archive-icon-no-hardcoded-color',
+        file: relPath,
+        line: lineNumber(source, match.index),
+        detail: `ArchiveIcon definitions must inherit currentColor, not hardcode ${match[0]}.`,
+      });
+    }
+  }
+  return violations;
+}
+
+export function checkDesignTokenParity(rootDir = ROOT): UiContractViolation[] {
+  const designPath = path.join(rootDir, 'DESIGN.md');
+  const tokensPath = path.join(rootDir, 'src/assets/css/design/tokens.css');
+  if (!fs.existsSync(designPath) || !fs.existsSync(tokensPath)) return [];
+
+  const designRaw = fs.readFileSync(designPath, 'utf8');
+  const fmMatch = designRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) return [];
+
+  const fmColors: Record<string, string> = {};
+  const colorsBlock = fmMatch[1].match(/^colors:\r?\n((?:[ \t]+.*\r?\n)*)/m);
+  if (colorsBlock) {
+    for (const line of colorsBlock[1].split(/\r?\n/)) {
+      const m = line.match(/^\s+([a-z0-9-]+):\s*"(#[0-9a-fA-F]{3,8})"/);
+      if (m) fmColors[m[1]] = m[2].toLowerCase();
+    }
+  }
+
+  const tokensCss = stripCssComments(fs.readFileSync(tokensPath, 'utf8'));
+  const rootBlock = tokensCss.match(/:root\s*\{([\s\S]*?)\}/);
+  const cssTokens: Record<string, string> = {};
+  if (rootBlock) {
+    for (const m of rootBlock[1].matchAll(/(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
+      cssTokens[m[1]] = m[2].toLowerCase();
+    }
+  }
+
+  const violations: UiContractViolation[] = [];
+  for (const [fmKey, cssKey] of DESIGN_TOKEN_MAP) {
+    const expected = fmColors[fmKey];
+    const actual = cssTokens[cssKey];
+    if (!expected) continue;
+    if (!actual || actual !== expected) {
+      violations.push({
+        rule: 'design-token-parity',
+        file: 'DESIGN.md',
+        line: 1,
+        detail: `DESIGN.md colors.${fmKey} (${expected}) != tokens.css ${cssKey} (${actual ?? 'missing'}).`,
+      });
+    }
+  }
+  return violations;
+}
+
+export function collectUiContractViolations(rootDir = ROOT): UiContractViolation[] {
+  const violations: UiContractViolation[] = [];
+  for (const relPath of sources.appCssFiles()) {
+    const abs = path.join(rootDir, relPath);
+    if (!fs.existsSync(abs)) continue;
+    violations.push(...checkCssContracts(relPath, fs.readFileSync(abs, 'utf8')));
+  }
+  for (const relPath of sources.sfcFiles()) {
+    const abs = path.join(rootDir, relPath);
+    if (!fs.existsSync(abs)) continue;
+    const raw = fs.readFileSync(abs, 'utf8');
+    violations.push(...checkNativeControls(relPath, raw));
+    violations.push(...checkTailwindTemplateHygiene(relPath, raw));
+    for (const styleMatch of raw.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+      const lineOffset = lineNumber(raw, styleMatch.index) - 1;
+      violations.push(...checkCssContracts(relPath, styleMatch[1], lineOffset));
+    }
+  }
+  for (const relPath of sources.utilityScriptFiles()) {
+    const abs = path.join(rootDir, relPath);
+    if (!fs.existsSync(abs)) continue;
+    violations.push(...checkTailwindTemplateHygiene(relPath, fs.readFileSync(abs, 'utf8')));
+  }
+  violations.push(...checkLazyRoutes(rootDir));
+  violations.push(...checkArchiveIconHygiene(rootDir));
+  violations.push(...checkDesignTokenParity(rootDir));
+  return violations;
+}
+
+function main() {
+  const violations = collectUiContractViolations();
+  if (!violations.length) {
+    console.log('UI & architecture contracts passed (0 violations).');
+    return;
+  }
+  console.error(`UI & architecture contracts failed (${violations.length} violations):`);
+  for (const v of violations) {
+    console.error(`  [${v.rule}] ${v.file}:${v.line} — ${v.detail}`);
+  }
+  process.exitCode = 1;
+}
+
+if (import.meta.main) main();

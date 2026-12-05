@@ -1,6 +1,7 @@
 import type { MossLayoutSide } from '../types/prompt.ts'
 export type { MossLayoutSide } from '../types/prompt.ts'
 import { isRecord as record } from './dataRecords.ts'
+import { withMossQuality } from './mossQuality.mts'
 export interface MossCanvasSize { width: number; height: number }
 export type MossLayoutCanvas = 'single' | 'multi_panel' | 'collage'
 type Box = [number, number, number, number]
@@ -37,7 +38,7 @@ function inBounds([top, left, bottom, right]: Box, size: MossCanvasSize) {
     && left >= -size.width / 2 && right <= size.width / 2
 }
 
-export function compileMossLayout(source: string, size?: MossCanvasSize) {
+export function compileMossLayout(source: string, size?: MossCanvasSize, addQuality = false) {
   const json = source.trim().replace(/^```(?:json)?\s*([\s\S]+?)\s*```$/i, '$1')
   let layout: unknown
   try { layout = JSON.parse(json) }
@@ -89,11 +90,14 @@ export function compileMossLayout(source: string, size?: MossCanvasSize) {
     }
     return { ...item, bbox }
   })
-  // Native input keeps its exact wording and pixel coordinates.
+  const caption = layout.summary.caption
+  const effective = addQuality ? withMossQuality(caption, ', ') : caption
+  const summary = effective === caption ? layout.summary : { ...layout.summary, caption: effective }
+  const editable = effective === caption ? json : JSON.stringify({ ...layout, summary }, null, json.includes('\n') ? 2 : undefined)
   const prompt = draft
-    ? JSON.stringify({ summary: layout.summary, items, bbox_coord_space: centered, bbox_format: modelOrder }, null, 2)
-    : json
-  return { prompt, hasText, caption: layout.summary.caption }
+    ? JSON.stringify({ summary, items, bbox_coord_space: centered, bbox_format: modelOrder }, null, 2)
+    : editable
+  return { prompt, editable, hasText, caption }
 }
 
 export function mossSubjectBox({ width, height }: MossCanvasSize, placement?: MossLayoutSide | 'center'): Box {

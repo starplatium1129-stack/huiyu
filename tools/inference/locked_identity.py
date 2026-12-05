@@ -135,6 +135,19 @@ def _absolute(path):
     return Path(os.path.abspath(Path(path).expanduser()))
 
 
+def open_weight_file(path):
+    """Keep a read-sharing handle alive with a CPU tensor reused across model leases."""
+    import msvcrt
+    windows = _Windows()
+    handle, _ = windows.open(_absolute(path))
+    try:
+        descriptor = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except BaseException:
+        windows.close([handle])
+        raise
+    return os.fdopen(descriptor, "rb", buffering=0)
+
+
 def _unique_paths(paths):
     # WindowsPath equality folds case even on case-sensitive NTFS directories.
     # Reject ambiguous spelling before a set/dict can lose a protected file.

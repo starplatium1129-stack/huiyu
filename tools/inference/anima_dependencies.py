@@ -17,10 +17,13 @@ def check(tools, error, *, full):
                  "anima_local_cache", "teacache_profile", "resident_anima", "anima_text_cache",
                  "inference_metrics", "anima_execution", "anima_lora", "anima_lora_fusion", "anima_sampling",
                  "anima_refinement", "anima_vae", "anima_tiling", "anima_postprocess", "anima_prompt_weights",
-                 "anima_upscale", "native_hash", "mapped_weights", "native_upload", "anima_loader", "anima_device", "locked_identity"):
+                 "anima_upscale", "native_hash", "mapped_weights", "native_upload", "anima_loader", "qwen_tokenizer",
+                 "anima_device", "locked_identity"):
         tools(name)
     tools("anima_memory").validate()
-    if tools("anima_acceleration").validate() != "native":
+    # Auto picks its backend on the selected device in configure(). A layout
+    # validation can run without a GPU or an optional compiler installed.
+    if tools("anima_acceleration").validate() not in ("auto", "native"):
         tools("worker_lifecycle").load_sibling("anima_fused")
     versions = {}
     for name in ("torch", "torchvision", *PINS):

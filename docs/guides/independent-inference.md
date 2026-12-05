@@ -209,8 +209,9 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 ## 7. 显存策略与进程生命周期
 
-- Anima 的 `inference.memoryPolicy` 默认让模型常驻显存。任务之间空闲 10 秒时归还采样和解码留下的空闲显存，下一张仍可复用模型。
+- Anima 默认使用「自动」。NVIDIA 显卡装得下当前模型、LoRA 和画幅所需的工作空间时，权重直接常驻显卡，连续出图可以复用。空间紧张时按层送入显卡计算，Windows 本地 NTFS 上可从模型文件读取未修改的权重。每张图开始前重新计算预算。空闲 10 秒后，常驻模式释放闲置显存，分层模式也会卸下权重。任务记录的 `nativeRuntime.memoryPolicy` 显示实际使用的模式。也可以手选「常驻」或「分阶段」。
 - Krea、Qwen、MOSS、漫画重绘和视频使用 `inference.adapterMemoryPolicy`，默认按层或阶段卸载。Krea、Qwen 和 MOSS 在此模式下可连续出图，空闲 10 秒后将权重卸下显卡。Krea 在系统可提交余量低于 6 GiB 时立即卸载，空闲约 45 秒退出工作进程。进程存活时可以复用受保护的文件映射和最多 64 MiB 的条件编码。
+- Qwen、QWEN-Manga、MOSS 和 Wan 2.2 TI2V 5B 选择「分阶段」时，在主 CUDA 显卡上同样会按需保留或释放模型层。在任务记录 `nativeRuntime.memoryScheduling.dynamicBlocks` 中，`blockHits` 是直接复用显存权重的次数，`uploadedBytes` 是成功上传的受管权重总量，`pressureEvictedBytes` 是为应对内存压力而回收的累计字节数。一次计算仍需要装得下当前层及其中间结果。
 - Qwen 2.1 首步分别计算各个提示词分支的文字与参考图上下文。后续步骤沿用该分支的位置和注意力掩码，直接处理目标图。BF16 参考图编辑可在首步结束后，将释放的显存留给多步反复读取的权重。VAE 按参考图复用编码，换序时仍按新顺序组合，与提示词共用上述 64 MiB 内存预算。任务记录中的 `qwenPrefixCache.targetOnlyPasses`、`promotedWeightBytes` 和 `referenceLatentHits` 可用于核对这三项调度。
 - 多参考图和正负提示词会增大采样所用的键值缓存。Windows 提交余量紧张时，worker 按缺口把部分键值存入输出目录所在磁盘的临时映射文件，读取时沿用原有分层预取。文件随任务释放，进程退出时操作系统也会回收。`qwenPrefixCache.fileBackedBytes` 表示本次采用文件映射的键值字节数。
 - Krea 的 worker 空闲 45 秒后退出，MOSS 普通出图为 5 分钟，独立放大为 90 秒，其他图像模型为 10 分钟。本地对话和语音需要显卡时可提前交接。
@@ -238,7 +239,7 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
   - 高级参数「主模型权重」支持 `auto | fp16 | int8`，「文本编码精度」支持 `auto | bf16 | fp8 | int8`（优先复用已安装的 `fla-core==0.6.0` / `flash-linear-attention==0.6.0` Triton 内核）。
   - **Spectrum 预测加速**：默认启用「Spectrum · 快速预测」（窗口增长 `0.5`，前 6 步与末 3 步全算）；可选「ER-SDE · 预览」（25 步、CFG 2.5、完整计算）或「Spectrum · 自适应预测」；可单独对已成图执行 Remacri `1.5× / 2×` 纯像素超分（原图每边 512–1536 px）。
   - **编译加速（`mossCompile`）**：默认关闭，仅编译 DiT 块（配合 `fail_on_recompile` 守卫，offload 模式下不启用）。
-  - **布局提示词**：三联画或指定构图使用中心原点 `abs_centralized / yxyx` 或左上原点 `abs / xyxy` 坐标框，出现文字时编译器自动剔除负面默认 `text`/`english text`。
+  - **布局提示词**：三联画或指定构图使用中心原点 `abs_centralized / yxyx` 或左上原点 `abs / xyxy` 坐标框。编辑布局时，模型专属正向前缀会补在 `summary.caption` 开头。画面上要写的字放在 `items[].text`，编译器会从默认负面词中去掉 `text` 和 `english text`。
 
 ---
 

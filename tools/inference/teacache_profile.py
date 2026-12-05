@@ -20,7 +20,7 @@ LOCAL_ALGORITHM = "huiyu-anima-local-guard-v1"
 PROFILE_ALGORITHMS = ((1, ALGORITHM), (2, PHASE_ALGORITHM), (3, LOCAL_ALGORITHM))
 EXECUTION = os.environ.get("HUIYU_INFERENCE_ACCELERATION", "native")
 RUNTIME = {"diffusers": "0.41.0", "torch": "2.8.0", "huiyuInference": "anima-workflow-effects-v3",
-           "memoryPolicy": os.environ.get("HUIYU_INFERENCE_MEMORY", "resident"),
+           "memoryPolicy": os.environ.get("HUIYU_INFERENCE_MEMORY", "auto"),
            "execution": EXECUTION,
            "executionRevision": "cosmos-v3-native-no-kv-repeat-v1" if EXECUTION == "native" else
                "cosmos-v3-sage220-cu128torch280-post3-triton340post21-norm-rope-v1" +

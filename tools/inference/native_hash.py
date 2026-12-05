@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ctypes
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 from pathlib import Path
@@ -30,7 +31,31 @@ def _check(status, operation):
         raise OSError(f"{operation} failed with NTSTATUS 0x{status & 0xffffffff:08x}")
 
 
-def file_sha256(path, *, check=None):
+def _hash_windows_file(handle, source, check, prefetch):
+    size = os.fstat(source.fileno()).st_size
+    if not prefetch or size < 8 * _CHUNK_BYTES:
+        page = (ctypes.c_ubyte * min(_CHUNK_BYTES, max(4096, size)))()
+        while count := source.readinto(page):
+            if check is not None:
+                check()
+            _check(_bcrypt.BCryptHashData(handle, page, count, 0), "BCryptHashData")
+        return
+    # Read N+1 while CNG consumes N. Keep the same total buffer size and one
+    # ordered hash state. The reader joins on cancellation and I/O errors too.
+    Page = ctypes.c_ubyte * (_CHUNK_BYTES // 2)
+    current, following = Page(), Page()
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="weight-read") as reader:
+        count = source.readinto(current)
+        while count:
+            if check is not None:
+                check()
+            pending = reader.submit(source.readinto, following)
+            _check(_bcrypt.BCryptHashData(handle, current, count, 0), "BCryptHashData")
+            count = pending.result()
+            current, following = following, current
+
+
+def file_sha256(path, *, check=None, prefetch=False):
     """Read every byte on every call; Windows CNG failures propagate explicitly."""
     with Path(path).open("rb", buffering=0) as source:
         if _bcrypt is None:
@@ -50,12 +75,7 @@ def file_sha256(path, *, check=None):
             # Windows 7+ allocates the object when NULL/0 is passed; DestroyHash frees it.
             _check(_bcrypt.BCryptCreateHash(algorithm, ctypes.byref(digest_handle), None, 0, None, 0, 0),
                    "BCryptCreateHash")
-            buffer = bytearray(_CHUNK_BYTES)
-            native_buffer = (ctypes.c_ubyte * len(buffer)).from_buffer(buffer)
-            while count := source.readinto(buffer):
-                if check is not None:
-                    check()
-                _check(_bcrypt.BCryptHashData(digest_handle, native_buffer, count, 0), "BCryptHashData")
+            _hash_windows_file(digest_handle, source, check, prefetch)
             digest = (ctypes.c_ubyte * 32)()
             _check(_bcrypt.BCryptFinishHash(digest_handle, digest, len(digest), 0), "BCryptFinishHash")
             return bytes(digest).hex()

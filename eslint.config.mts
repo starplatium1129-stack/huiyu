@@ -55,9 +55,6 @@ const BROWSER_ONLY_GLOBALS = {
   HTMLInputElement: 'readonly',
   HTMLElement: 'readonly',
   HTMLDialogElement: 'readonly',
-  confirm: 'readonly',
-  prompt: 'readonly',
-  alert: 'readonly',
   requestAnimationFrame: 'readonly',
   cancelAnimationFrame: 'readonly',
   SpeechSynthesis: 'readonly',
@@ -221,7 +218,11 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/**/*.{ts,vue}', 'tools/**/*.ts'],
+    files: ['src/**/*.{ts,vue}'],
+    rules: { 'no-restricted-globals': ['error', 'process', 'require', '__dirname', 'Buffer', 'alert', 'confirm', 'prompt'] },
+  },
+  {
+    files: ['tools/**/*.ts'],
     rules: { 'no-restricted-globals': ['error', 'process', 'require', '__dirname', 'Buffer'] },
   },
   {
@@ -229,7 +230,7 @@ export default tseslint.config(
     rules: { 'no-restricted-globals': ['error', 'process', 'require', '__dirname', 'Buffer', 'window', 'document', 'localStorage', 'sessionStorage', 'indexedDB', 'navigator'] },
   },
   {
-    files: ['src/**/*.{ts,vue}'],
+    files: ['src/**/*.{ts,vue}', 'tools/**/*.{ts,mts,mjs,js}'],
     plugins: { huiyu: { rules: { 'module-boundaries': moduleBoundaries } } },
     rules: { 'huiyu/module-boundaries': 'error' },
   },

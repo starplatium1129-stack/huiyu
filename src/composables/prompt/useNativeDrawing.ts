@@ -94,16 +94,19 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   const locked = computed(() => !session.value || session.value.locked.value)
   function mossLayoutDraft(automatic = false) {
     const description = usingMossTaskPrompt.value ? session.value?.form.prompt ?? '' : mossDescription.value
-    if (!automatic && (mossLayout.value || isMossLayoutInput(description))) return mossLayout.value || description
     const plan = usingMossTaskPrompt.value ? null : workspace.mossPlan.value
-    return renderMossDrawingPrompt(plan, description, '', mossCanvas(), { forceLayout: true }).raw
+    const source = !automatic && (mossLayout.value || isMossLayoutInput(description))
+      ? mossLayout.value || description
+      : renderMossDrawingPrompt(plan, description, '', mossCanvas(), { forceLayout: true }).raw
+    try { return compileMossLayout(source, undefined, true).editable }
+    catch { return source } // A saved draft with invalid coordinates must still open for editing.
   }
   function applyMossLayout(value: string) {
     const state = session.value
     if (mode.value !== 'moss' || !state || locked.value) throw new Error('当前无法修改布局')
     const source = value.trim()
     if (source) {
-      const { prompt } = compileMossLayout(source, mossCanvas())
+      const { prompt } = compileMossLayout(source, mossCanvas(), true)
       if (source.length > 12000 || prompt.length > 12000) throw new Error('布局提示词超过 12000 字符，请精简描述')
     }
     state.form.mossLayout = source
@@ -237,6 +240,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
           const { fuseMossCastPrompt } = await import('@/api/interrogateImage.ts')
           const fused = await fuseMossCastPrompt({
             draftPrompt: finalMossPrompt,
+            size: mossCanvas(),
             plan: workspace.mossPlan.value,
             cast: pb.cast,
             interaction: pb.castInteraction,

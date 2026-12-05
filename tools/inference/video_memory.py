@@ -1,37 +1,10 @@
 """Stage CUDA video weights from their original file views, with WDDM commit headroom."""
-import ctypes
-import os
-from functools import cache
-
 from huiyu_worker_lifecycle import load_sibling
 
 mapped = load_sibling("mapped_residency")
 memory = load_sibling("native_memory")
 GIB = 1024**3
-
-
-class _MemoryStatus(ctypes.Structure):
-    _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32),
-                ("total_phys", ctypes.c_uint64), ("avail_phys", ctypes.c_uint64),
-                ("total_page", ctypes.c_uint64), ("avail_page", ctypes.c_uint64),
-                ("total_virtual", ctypes.c_uint64), ("avail_virtual", ctypes.c_uint64),
-                ("extended", ctypes.c_uint64)]
-
-
-@cache
-def _memory_status_api():
-    api = ctypes.WinDLL("kernel32", winmode=0x800).GlobalMemoryStatusEx
-    api.argtypes = [ctypes.POINTER(_MemoryStatus)]
-    api.restype = ctypes.c_int
-    return api
-
-
-def available_commit():
-    if os.name != "nt":
-        return None
-    status = _MemoryStatus()
-    status.length = ctypes.sizeof(status)
-    return status.avail_page if _memory_status_api()(ctypes.byref(status)) else None
+available_commit = memory.available_commit
 
 
 def block_transfer_layout(record, *, fp8=False):
@@ -65,6 +38,9 @@ class _BlockTransfer:
 
     def __init__(self, device):
         import torch
+        self.page = memory.pinned_page_bytes(self.page)
+        if not self.page:
+            raise MemoryError("Insufficient host memory for pinned prefetch pages")
         self.stream = torch.cuda.Stream(device=device)
         self.pages = torch.empty((2, self.page), dtype=torch.uint8, pin_memory=True)
         self.views = [memoryview(page.numpy()) for page in self.pages]
@@ -171,6 +147,7 @@ class Residency(mapped.Residency):
         self.codecs = {}
         self.loaded_codec = None
         self.h3_blocks = set(components["transformer"].transformer_blocks) if data.get("_h3Packed") else set()
+        self.desktop = memory.desktop_memory(0) if self.h3_blocks else None
         self.held_blocks = {}
         self.h3_stats = {}
         self.can_retain = False
@@ -180,8 +157,9 @@ class Residency(mapped.Residency):
         self.temporal_stride = max(1, int(getattr(vae_config, "scale_factor_temporal", 4)))
         pixels = data["width"] * data["height"]
         super().__init__(components, "offload", self.sampling_pixels(data),
-                         image_conditioned=False, decode_pixels=pixels)
-        self.report["strategy"] = "h3-file-backed-blocks-v2" if self.h3_blocks else "video-file-backed-offload-v1"
+                         image_conditioned=False, decode_pixels=pixels, dynamic_blocks=not self.h3_blocks)
+        if self.h3_blocks:
+            self.report["strategy"] = "h3-file-backed-blocks-v2"
 
     def sampling_pixels(self, data):
         return (data["width"] * data["height"] * (1 + (data["frames"] - 1) // self.temporal_stride)
@@ -211,6 +189,9 @@ class Residency(mapped.Residency):
                 # limits. Compare dedicated capacity to a separate host ceiling,
                 # leaving half the remaining system commit for transient demand.
                 available = mapped.activation_reserve(pixels, False) + available // 2
+        desktop_room = self.desktop.room() if self.desktop else None
+        if desktop_room is not None:
+            available = desktop_room if available is None else min(available, desktop_room)
         self.plan(pixels, control=control, decode_pixels=data["width"] * data["height"], available_bytes=available)
         if self.h3_blocks:
             self.held_blocks.clear()
@@ -328,7 +309,11 @@ class Residency(mapped.Residency):
         stats = torch.cuda.memory_stats(self.device)
         reusable = max(0, stats.get("reserved_bytes.all.current", 0) - stats.get("active_bytes.all.current", 0)
                        - stats.get("inactive_split_bytes.all.current", 0))
-        return torch.cuda.mem_get_info(self.device)[0], reusable, available_commit()
+        free = torch.cuda.mem_get_info(self.device)[0]
+        desktop_room = self.desktop.room()
+        if desktop_room is not None:
+            free = min(free, desktop_room)
+        return free, reusable, available_commit()
 
     def finish_block(self, record, headroom):
         target = self.h3_stats["plannedBlockBytes"]
@@ -443,9 +428,7 @@ class Residency(mapped.Residency):
     def observation(self):
         report = super().observation()
         if self.h3_stats:
-            # The worker takes its metadata object before running the pipeline.
-            # This per-request dict is replaced at the next plan, never reused.
-            report["h3BlockTransfers"] = self.h3_stats
+            report["h3BlockTransfers"] = dict(self.h3_stats)
         return report
 
     def enter(self, name):

@@ -35,8 +35,10 @@
     "lint:literals": "node scripts/maintenance/scan-style-literals.ts",
     "lint:js": "eslint -c eslint.config.mts src scripts tools",
     "lint:js:fix": "eslint -c eslint.config.mts src scripts tools --fix",
-    "lint:contrast": "node scripts/maintenance/check-contrast.ts",
-    "lint:animations": "node scripts/maintenance/lint-animations.ts",
+    "lint:contrast": "node scripts/maintenance/check-contrast.ts --check",
+    "lint:animations": "node scripts/maintenance/lint-animations.ts --check",
+    "lint:ui-contracts": "node scripts/maintenance/lint-ui-contracts.ts",
+    "test": "node --test scripts/contracts/*.test.ts",
     "prepare:tauri": "node scripts/maintenance/prepare-tauri.ts",
     "dev:tauri": "node scripts/maintenance/run-tauri.ts dev",
     "prebuild:tauri": "npm run build:runtime",
@@ -56,7 +58,7 @@
     "blueprints:build": "node scripts/maintenance/build-blueprints.ts",
     "tags:build": "node scripts/maintenance/build-tags.ts",
     "tags:check": "node scripts/maintenance/build-tags.ts --check",
-    "lint:colors": "node scripts/maintenance/lint-colors.ts",
+    "lint:colors": "node scripts/maintenance/lint-colors.ts --check",
     "precompress": "node scripts/maintenance/precompress.ts"
   },
   "dependencies": {

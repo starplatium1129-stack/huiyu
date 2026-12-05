@@ -69,7 +69,6 @@ class RuntimeMetrics:
 
     def model_acquired(self, started, report, reused, fingerprint, post_load_fingerprint, pipeline):
         self.loading = getattr(pipeline, "_huiyu_loading", None)
-        self.memory_scheduling = pipeline._huiyu_memory.observation()
         self.lora_loading = getattr(pipeline, "_huiyu_lora_loading", None)
         self.fusion_restore = getattr(pipeline, "_huiyu_fusion_restore", None)
         if report is not None:

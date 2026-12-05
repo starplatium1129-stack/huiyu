@@ -156,9 +156,16 @@ class TeaCacheController:
             for index, block in enumerate(blocks):
                 registry = getattr(block, "_diffusers_hook", None)
                 hook = registry.get_hook("group_offloading") if registry is not None else None
-                # Keep Diffusers' onload outside this wrapper; the first norm
-                # needs the active group's weights. These hooks live for a job.
                 owner = hook.fn_ref if hook is not None else block
+                if index and hook is not None:
+                    group = hook.group
+                    # A skipped block is the identity. Only bypass a self-contained,
+                    # synchronous group; block zero needs its norm to decide the skip.
+                    if (len(registry.hooks) == 1 and len(group.modules) == 1 and group.modules[0] is block
+                            and group.offload_leader is block and group.onload_self
+                            and (group.onload_leader is None or group.onload_leader is block)
+                            and group.stream is None and hook.next_group is None):
+                        owner = block
                 original = owner.forward
                 self._originals.append((owner, original, "forward" in owner.__dict__))
                 owner.forward = self._wrap_block(index, original)

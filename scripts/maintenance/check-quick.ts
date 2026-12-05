@@ -96,9 +96,13 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
         { name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] },
         { name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] },
         { name: 'lint:js', cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', 'src', 'scripts', 'tools'] },
-        { name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts')] },
-        { name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts')] },
-        { name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts')] },
+        { name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] },
+        { name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] },
+        { name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts'), '--check'] },
+        { name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] },
+        { name: 'scenes:pin', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/pin-scene-prompts.ts'), '--check'] },
+        { name: 'tags:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-tags.ts'), '--check'] },
+        { name: 'test:contracts', cmd: node, args: ['--test', path.join(ROOT, 'scripts/contracts/repo-contracts.test.ts')] },
         { name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] },
         { name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] },
         { name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env },
@@ -130,13 +134,15 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
   if (srcTyped) tasks.push({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] });
   if (lintFiles.length) tasks.push({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...lintFiles] });
   if (srcStyled) {
-    tasks.push({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts')] });
-    tasks.push({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts')] });
-    tasks.push({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts')] });
+    tasks.push({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] });
+    tasks.push({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] });
+    tasks.push({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts'), '--check'] });
+    tasks.push({ name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] });
   }
   if (scriptsChanged) {
     tasks.push({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] });
     tasks.push({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] });
+    tasks.push({ name: 'test:contracts', cmd: node, args: ['--test', path.join(ROOT, 'scripts/contracts/repo-contracts.test.ts')] });
   }
   if (browserToolsChanged) {
     tasks.push({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] });

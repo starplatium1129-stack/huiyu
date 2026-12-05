@@ -25,6 +25,19 @@ if sys.platform == "win32" and os.environ.get("HUIYU_INFERENCE_MEMORY") in ("aut
 JSONL_LIMIT_BYTES = 2 * 1024 * 1024
 
 
+@contextlib.contextmanager
+def model_imports():
+    # Most objects constructed by Torch/Transformers imports live for this
+    # worker's lifetime. Avoid repeatedly scanning them before loading weights.
+    thresholds = gc.get_threshold()
+    try:
+        if thresholds[0]:
+            gc.set_threshold(max(8192, thresholds[0]), *thresholds[1:])
+        yield
+    finally:
+        gc.set_threshold(*thresholds)
+
+
 def emit(stream, job_id, event, **values):
     stream.write(json.dumps({"id": job_id, "event": event, **values}, ensure_ascii=False) + "\n")
     stream.flush()
@@ -141,13 +154,22 @@ def publish_file(source, target):
     (os.rename if os.name == "nt" else os.link)(source, target)
 
 
+def _failure_code(exc, known, fallback):
+    if isinstance(exc, known):
+        return exc.code
+    torch = sys.modules.get("torch")
+    if isinstance(exc, getattr(torch, "OutOfMemoryError", ())):
+        return "NATIVE_OUT_OF_MEMORY"
+    return fallback
+
+
 def run_worker_cli(action, stream, *, fallback_code, error_types=(WorkerError,), job_id_fn=None):
     try:
         with contextlib.redirect_stdout(sys.stderr):
             result = action()
         return 0 if result is None else result
     except Exception as exc:
-        code = exc.code if isinstance(exc, error_types) else fallback_code
+        code = _failure_code(exc, error_types, fallback_code)
         emit(stream, job_id_fn() if job_id_fn is not None else None, "error", code=code, message=str(exc))
         return 1
 
@@ -162,6 +184,8 @@ class JobControl:
         self.id, self.stream, self.emit = job_id, stream, emit_fn
         self.cancelled = threading.Event()
         self.started = time.perf_counter()
+        self.trace_stages = os.environ.get("HUIYU_INFERENCE_NVTX") == "1"
+        self.nvtx = None
 
     def check(self):
         if self.cancelled.is_set():
@@ -169,7 +193,23 @@ class JobControl:
 
     def stage(self, name, component=None):
         self.check()
+        if self.trace_stages:
+            self.end_trace()
+            torch = sys.modules.get("torch")
+            if torch is not None and getattr(getattr(torch, "version", None), "cuda", None):
+                try:
+                    nvtx = torch.cuda.nvtx
+                    nvtx.range_push("huiyu/" + name + ("/" + component if component else ""))
+                    self.nvtx = nvtx
+                except (AttributeError, RuntimeError):
+                    self.trace_stages = False
         self.emit(self.stream, self.id, "stage", stage=name, **({"component": component} if component is not None else {}))
+
+    def end_trace(self):
+        if self.nvtx is not None:
+            with contextlib.suppress(RuntimeError):
+                self.nvtx.range_pop()
+            self.nvtx = None
 
     def progress(self, step, total, **details):
         self.check()
@@ -298,6 +338,8 @@ def serve(generate, *, input_stream, stream, emit=emit, error=WorkerError, initi
                 was_cancelled = True
                 if cancel_cleanup is not None:
                     cancel_cleanup()
+            finally:
+                control.end_trace()
             if was_cancelled or keep_allocator is None or not keep_allocator():
                 settle_resources(was_cancelled)
             requests.finish(control)
@@ -305,7 +347,7 @@ def serve(generate, *, input_stream, stream, emit=emit, error=WorkerError, initi
                 emit(stream, job_id, "cancelled")
             emit(stream, job_id, "ready")
     except Exception as exc:
-        code = exc.code if isinstance(exc, (error, WorkerError)) else "GENERATION_FAILED"
+        code = _failure_code(exc, (error, WorkerError), "GENERATION_FAILED")
         message = str(exc) if isinstance(exc, (error, WorkerError)) else f"{type(exc).__name__}: {exc}"
         emit(stream, job_id, "error", code=code, message=message)
         return 1

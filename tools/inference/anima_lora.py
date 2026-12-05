@@ -219,7 +219,16 @@ def load_loras(pipeline, adapters):
     started = time.perf_counter()
     for index, adapter in enumerate(adapters):
         path, name = Path(adapter["path"]), f"huiyu_{index}"
-        converted_weights, targets, _ = _inspect(pipeline, path)
+        converted_weights, targets, has_metadata = _inspect(pipeline, path)
+        if has_metadata:
+            # PEFT initializers such as PiSSA can rewrite the base during attachment.
+            for component, keys in targets.items():
+                for target in {key.rsplit(".lora_", 1)[0] for key in keys}:
+                    layer = getattr(pipeline, component).get_submodule(target)
+                    base = layer.get_base_layer() if hasattr(layer, "get_base_layer") else layer
+                    weight = getattr(base, "weight", None)
+                    if weight is not None and getattr(weight.untyped_storage(), "_huiyu_file_slice", None):
+                        weight.data = weight.detach().clone()
         pipeline.load_lora_weights(converted_weights if converted_weights is not None else str(path.parent),
                                    **({} if converted_weights is not None else {"weight_name": path.name}),
                                    adapter_name=name, local_files_only=True, use_safetensors=True)

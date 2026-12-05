@@ -219,9 +219,9 @@ class LoraFusionState:
                 for path in sorted({record["path"] for record in records}):
                     self._require_source()
                     with path.open("rb", buffering=0) as raw:
-                        for record in records:
-                            if record["path"] != path:
-                                continue
+                        cursor = 0
+                        selected = (record for record in records if record["path"] == path)
+                        for record in sorted(selected, key=lambda r: r["offset"]):
                             rows = capacity // record["row_bytes"]
                             for start in range(0, record["shape"][0], rows):
                                 self._require_source()
@@ -231,7 +231,9 @@ class LoraFusionState:
                                 buffer, writable = buffers[slot], views[slot]
                                 stop = min(start + rows, record["shape"][0])
                                 byte_count = (stop - start) * record["row_bytes"]
-                                raw.seek(record["offset"] + start * record["row_bytes"])
+                                offset = record["offset"] + start * record["row_bytes"]
+                                if offset != cursor:
+                                    raw.seek(offset)
                                 received = 0
                                 while received < byte_count:
                                     self._require_source()
@@ -239,6 +241,7 @@ class LoraFusionState:
                                     if not count:
                                         raise ValueError("Truncated protected fusion source tensor")
                                     received += count
+                                cursor = offset + byte_count
                                 self._require_source()
                                 block = buffer[:byte_count].view(source_dtype).reshape(stop - start, record["shape"][1])
                                 converted = block.to(dtype=record["target_dtype"])
@@ -274,7 +277,7 @@ class LoraFusionState:
     def active(self):
         return bool(self._merged)
 
-    def fuse(self, components, *, stage_device=None):
+    def fuse(self, components, *, stage_device=None, check=None):
         import torch
         from peft.tuners.lora.layer import Linear
         from peft.tuners.tuners_utils import BaseTunerLayer
@@ -311,31 +314,49 @@ class LoraFusionState:
             self._originals, self._sources = originals, sources
             self.bytes = sum(value.numel() * value.element_size() for _, value in originals.values())
             self.source_bytes = sum(record["bytes"] for record in sources.values())
-            self._merged = [target[0] for target in targets]
+            magnitudes = {}
             try:
-                for name in ("transformer", "text_conditioner"):
-                    selected = [row for row in targets if row[2] == name]
-                    if not selected:
-                        continue
-                    # Keep CUDA BF16/F16 merge arithmetic in staged mode. CPU
-                    # PEFT matmul has a different FP32-upcast path.
-                    if stage_device is not None:
-                        components[name].to(stage_device)
+                for layer, active, *_ in targets:
+                    if check is not None:
+                        check()
+                    # Keep the same accelerator merge arithmetic. Stage just
+                    # this projection and its adapters before demand hooks exist.
                     try:
-                        for layer, active, *_ in selected:
-                            weight = layer.get_base_layer().weight
-                            packed = weight.data if getattr(weight, "_huiyu_packed_storage", False) else None
+                        if stage_device is not None:
+                            layer.to(stage_device)
+                        weight = layer.get_base_layer().weight
+                        packed = weight.data if getattr(weight, "_huiyu_packed_storage", False) else None
+                        self._merged.append(layer)
+                        if (stage_device is None and packed is not None and type(layer) is Linear
+                                and weight.is_cuda and weight.dtype == torch.bfloat16 and weight.numel()):
+                            # The owner already holds exact restoration bytes. Preserve PEFT's
+                            # cast-before-add and check every intermediate merge on its stream.
+                            for adapter in active:
+                                weight.add_(layer.get_delta_weight(adapter).to(weight.dtype))
+                                magnitudes.setdefault(weight.device, []).append(
+                                    torch.linalg.vector_norm(weight, ord=float("inf")))
+                                layer.merged_adapters.append(adapter)
+                        else:
                             layer.merge(safe_merge=True, adapter_names=active)
                             if packed is not None:
                                 packed.copy_(weight.data)
                                 weight.data = packed
                     finally:
                         if stage_device is not None:
-                            components[name].to("cpu")
-                            torch.cuda.empty_cache()
+                            layer.to("cpu")
+                # No task can sample these weights until all devices pass. A failure
+                # or cancellation restores the same leased bytes as a LoRA switch.
+                for values in magnitudes.values():
+                    if not torch.isfinite(torch.stack(values)).all().item():
+                        raise ValueError("Nonfinite weights after resident LoRA merge")
+                if check is not None:
+                    check()
             except BaseException:
                 self.restore()
                 raise
+            finally:
+                if stage_device is not None:
+                    torch.cuda.empty_cache()
 
     def restore(self):
         import torch

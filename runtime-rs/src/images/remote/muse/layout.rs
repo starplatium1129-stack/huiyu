@@ -7,6 +7,19 @@ const MAX_ITEM_CAPTION_CHARS: usize = 2000;
 const MAX_ITEM_TEXT_CHARS: usize = 600;
 const MAX_PROMPT_UTF16: usize = 12_000;
 
+fn quality_caption(caption: &str) -> String {
+    static TAGS: std::sync::LazyLock<Vec<&str>> = std::sync::LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../moss-quality.json"))
+            .expect("bundled MOSS quality tags")
+    });
+    let authored: Vec<_> = caption.split([',', '\n']).map(str::trim).collect();
+    let mut parts: Vec<_> = TAGS.iter().copied()
+        .filter(|tag| !authored.iter().any(|token| token.eq_ignore_ascii_case(tag)))
+        .collect();
+    parts.push(caption);
+    parts.join(", ")
+}
+
 fn invalid_layout() -> ApiError {
     ApiError::new(503, "SCENE_LAYOUT_INVALID", "目录配方的 MOSS 布局或原始画幅无效，请重新打包远程资料")
 }
@@ -40,8 +53,16 @@ pub(super) fn resize_catalog_prompt(payload: &mut Value, width: u64, height: u64
             item["bbox"][2] = json!(y1);
         }
     }
-    if changed {
-        payload["prompt"] = json!(serde_json::to_string_pretty(&layout)?);
+    let caption =
+        layout["summary"]["caption"].as_str().and_then(nonempty).ok_or_else(invalid_layout)?;
+    let effective = quality_caption(caption);
+    if changed || effective != caption {
+        layout["summary"]["caption"] = json!(effective);
+        let prompt = serde_json::to_string_pretty(&layout)?;
+        if prompt.encode_utf16().count() > MAX_PROMPT_UTF16 {
+            return Err(ApiError::invalid("目录布局提示词超过 12000 字符"));
+        }
+        payload["prompt"] = json!(prompt);
     }
     Ok(())
 }
@@ -293,7 +314,7 @@ pub(super) fn render_layout(
     let rendered = serde_json::to_string_pretty(&json!({
         "summary": {
             "canvas": canvas,
-            "caption": caption,
+            "caption": quality_caption(caption),
         },
         "items": items,
         "bbox_coord_space": "abs_centralized",

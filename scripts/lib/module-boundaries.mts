@@ -3,11 +3,27 @@ import { isBuiltin } from 'node:module'
 import type { Rule } from 'eslint'
 
 /** Normalize direct edges; pure domain modules also constrain type-only imports. */
-function boundaryViolation(filename: string, specifier: string, typeOnly = false): string | null {
+export function boundaryViolation(filename: string, specifier: string, typeOnly = false): string | null {
   const normalized = filename.replaceAll('\\', '/')
-  const marker = normalized.lastIndexOf('/src/')
-  if (marker < 0) return null
-  const source = normalized.slice(marker + 1)
+  const toolsMarker = normalized.lastIndexOf('/tools/')
+  const srcMarker = normalized.lastIndexOf('/src/')
+  if (srcMarker < 0) {
+    if (toolsMarker >= 0) {
+      const toolSource = normalized.slice(toolsMarker + 1)
+      // Static promotional video renderers reuse vector icon paths directly; runtime/CLI tools must not depend on src/.
+      if (!toolSource.startsWith('tools/promotional-film/')) {
+        const resolved = specifier.startsWith('@/') ? path.posix.normalize('src/' + specifier.slice(2))
+          : specifier.startsWith('/src/') ? path.posix.normalize(specifier.slice(1))
+          : specifier.startsWith('.') ? path.posix.normalize(path.posix.join(path.posix.dirname(toolSource), specifier))
+          : specifier
+        if (resolved.startsWith('src/')) {
+          return 'tools/ must not import from src/ (even type-only).'
+        }
+      }
+    }
+    return null
+  }
+  const source = normalized.slice(srcMarker + 1)
   const target = specifier.startsWith('@/') ? path.posix.normalize('src/' + specifier.slice(2))
     : specifier.startsWith('/src/') ? path.posix.normalize(specifier.slice(1))
     : specifier.startsWith('.') ? path.posix.normalize(path.posix.join(path.posix.dirname(source), specifier))

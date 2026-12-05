@@ -43,7 +43,7 @@ def capabilities(device=None):
             cap = None
     has_triton = _has_triton()
     compiled_fused = bool(is_cuda and cap is not None and cap >= (8, 0) and has_triton)
-    sage = bool(is_cuda and cap == (8, 9) and _has_pinned_sage())
+    sage = bool(compiled_fused and cap == (8, 9) and _has_pinned_sage())
     available = ["auto", "native"]
     if compiled_fused:
         available.append("compiled-fused")
@@ -61,7 +61,8 @@ def capabilities(device=None):
 
 
 def may_fuse_loras():
-    return MODE in ("auto", "compiled-fused", "compiled-fused-sage")
+    # Cold identity checks run before Torch import. Every fused backend needs Triton.
+    return MODE in ("compiled-fused", "compiled-fused-sage") or (MODE == "auto" and _has_triton())
 
 
 def resolve(device=None):
@@ -71,14 +72,17 @@ def resolve(device=None):
     return mode
 
 
-def rocm_qk_scope(transformer, device, tools, *, calibrated):
-    if (os.name != "nt" or resolve(device) != "native" or device.backend != "rocm" or calibrated
-            or device.arch != "gfx1150" or "880M" not in device.name.upper()):
+def native_qk_scope(transformer, device, tools, *, reference):
+    if os.name != "nt" or reference or resolve(device) != "native":
         return nullcontext()
     import torch
-    if device.dtype != torch.bfloat16 or not str(torch.version.hip).startswith("7."):
-        return nullcontext()
-    return tools("anima_rocm_fused").use_kernel(transformer, device.device, _CosmosProcessor)
+    if device.dtype == torch.bfloat16:
+        if device.backend == "cuda" and torch.cuda.get_device_capability(device.device) == (8, 9):
+            return tools("anima_cuda_rope").use_kernel(transformer, device.device, _CosmosProcessor, _rotate_pair)
+        if (device.backend == "rocm" and device.arch == "gfx1150" and "880M" in device.name.upper()
+                and str(torch.version.hip).startswith("7.")):
+            return tools("anima_rocm_fused").use_kernel(transformer, device.device, _CosmosProcessor)
+    return nullcontext()
 
 
 def validate():
@@ -210,6 +214,12 @@ def _project_kv(attn, encoder):
     return key, value
 
 
+def _rotate_pair(query, key, rope):
+    from diffusers.models.embeddings import apply_rotary_emb
+    return (apply_rotary_emb(query, rope, use_real=True, use_real_unbind_dim=-2),
+            apply_rotary_emb(key, rope, use_real=True, use_real_unbind_dim=-2))
+
+
 class _CosmosProcessor:
     """Pinned Cosmos math without copying K/V when their repeat factor is one.
 
@@ -220,6 +230,7 @@ class _CosmosProcessor:
     """
     def __init__(self, fused, attention=None, cache=None):
         self.fused, self.attention, self.cache = fused, attention, cache
+        self.rotate_pair = _rotate_pair
         self.qkv_weight = None
         self.compiled_lora_attention = False
 
@@ -247,7 +258,6 @@ class _CosmosProcessor:
                  attention_mask=None, image_rotary_emb=None):
         import torch
         from diffusers.models.attention_dispatch import dispatch_attention_fn
-        from diffusers.models.embeddings import apply_rotary_emb
         encoder = hidden_states if encoder_hidden_states is None else encoder_hidden_states
         if self.qkv_weight is not None and encoder_hidden_states is None:
             from torch.nn.functional import linear
@@ -268,8 +278,7 @@ class _CosmosProcessor:
         else:
             query, key = attn.norm_q(query), attn.norm_k(key)
             if image_rotary_emb is not None:
-                query = apply_rotary_emb(query, image_rotary_emb, use_real=True, use_real_unbind_dim=-2)
-                key = apply_rotary_emb(key, image_rotary_emb, use_real=True, use_real_unbind_dim=-2)
+                query, key = self.rotate_pair(query, key, image_rotary_emb)
         key_repeats, value_repeats = query.size(3) // key.size(3), query.size(3) // value.size(3)
         if key_repeats != 1:
             key = key.repeat_interleave(key_repeats, dim=3)

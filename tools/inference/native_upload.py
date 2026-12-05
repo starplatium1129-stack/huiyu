@@ -14,8 +14,11 @@ STAGING_BYTES = 32 * 1024 * 1024
 def _pinned_slabs(torch, largest):
     if largest < 1024 * 1024:
         return []
+    from huiyu_worker_lifecycle import load_sibling
+    size = load_sibling("native_memory").pinned_page_bytes(min(STAGING_BYTES, largest))
+    if not size:
+        return []
     try:
-        size = min(STAGING_BYTES, largest)
         return [torch.empty(size, dtype=torch.uint8, device="cpu", pin_memory=True) for _ in range(2)]
     except (MemoryError, RuntimeError):
         # Only staging allocation may fall back. DMA/Event failures propagate.

@@ -19,7 +19,7 @@ function generatedSourceExists(target: string): boolean {
 }
 function check() {
   const files = [...documents(path.join(root, 'docs')),
-    ...['README.md', 'README_zh.md', 'DESIGN.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(root, file))];
+    ...['README.md', 'README_zh.md', 'DESIGN.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(root, file)).filter(file => fs.existsSync(file))];
   const errors: string[] = [];
   const repositoryLinks = new Map<string, string[]>();
   const appPaths = new Set([...fs.readFileSync(path.join(root, 'src/router/index.ts'), 'utf8').matchAll(/path:\s*['"]([^'"]*)['"]/g)].map(match => '/' + match[1].replace(/^\//, '')));

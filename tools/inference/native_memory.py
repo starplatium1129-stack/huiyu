@@ -4,6 +4,220 @@ No prefetch streams: conditional Anima/TeaCache and dual video denoisers must
 not leave an unvisited prefetched group on CUDA. Placement never changes dtype.
 """
 import copy
+import ctypes
+import os
+import time
+from collections import Counter
+from functools import cache
+
+
+class _MemoryStatus(ctypes.Structure):
+    _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32),
+                ("total_phys", ctypes.c_uint64), ("avail_phys", ctypes.c_uint64),
+                ("total_page", ctypes.c_uint64), ("avail_page", ctypes.c_uint64),
+                ("total_virtual", ctypes.c_uint64), ("avail_virtual", ctypes.c_uint64),
+                ("extended", ctypes.c_uint64)]
+
+
+@cache
+def _memory_status_api():
+    api = ctypes.WinDLL("kernel32", winmode=0x800).GlobalMemoryStatusEx
+    api.argtypes = [ctypes.POINTER(_MemoryStatus)]
+    api.restype = ctypes.c_int
+    return api
+
+
+def _host_memory():
+    if os.name != "nt":
+        return None
+    status = _MemoryStatus()
+    status.length = ctypes.sizeof(status)
+    return status if _memory_status_api()(ctypes.byref(status)) else None
+
+
+def available_commit():
+    status = _host_memory()
+    return status.avail_page if status else None
+
+
+def pinned_page_bytes(maximum):
+    """Size each of two DMA pages before allocating either one on Windows."""
+    if os.name != "nt":
+        return maximum
+    status = _host_memory()
+    if status is None:
+        return 0
+    room = min(status.avail_phys, status.avail_page) - 2 * 1024**3
+    # Packed transfers also reinterpret aligned slices of each page as weights.
+    size = (min(maximum, max(0, room) // 2) // 256) * 256
+    return size if size >= 1024**2 else 0
+
+
+class DesktopMemory:
+    """Intersect the worker's WDDM budget with physical board space shared with other clients."""
+    def __init__(self, props, wddm=None):
+        self.wddm = wddm
+        self.api = None
+        if os.name != "nt":
+            return
+        class Memory(ctypes.Structure):
+            _fields_ = [(key, ctypes.c_uint64) for key in ("total", "free", "used")]
+        self.info, self.handle = Memory(), ctypes.c_void_p()
+        try:
+            api = ctypes.WinDLL("nvml.dll", winmode=0x800)
+            uuid = str(props.uuid).removeprefix("GPU-")
+            if api.nvmlInit_v2() == 0:
+                if api.nvmlDeviceGetHandleByUUID(("GPU-" + uuid).encode(), ctypes.byref(self.handle)) == 0:
+                    self.api = api
+                else:
+                    api.nvmlShutdown()
+        except (OSError, AttributeError):
+            pass
+
+    def room(self):
+        local = self.wddm.read(0) if self.wddm else None
+        remaining = local.budget - local.usage if local is not None else None
+        if self.api is not None and self.api.nvmlDeviceGetMemoryInfo(self.handle, ctypes.byref(self.info)) == 0:
+            if remaining is None:
+                return self.info.free - min(self.info.total // 8, 2 * 1024**3)
+            return min(remaining, self.info.free)
+        return remaining
+
+    def observation(self):
+        if self.wddm:
+            local, shared = self.wddm.read(0), self.wddm.read(1)
+            if local is not None:
+                values = dict(wddmLocalBudgetBytes=local.budget, wddmLocalUsageBytes=local.usage)
+                if shared is not None:
+                    values["wddmNonLocalUsageBytes"] = shared.usage
+                return values
+        return {}
+
+    def close(self):
+        if self.wddm:
+            self.wddm.close()
+        if self.api is not None:
+            self.api.nvmlShutdown()
+            self.api = None
+
+
+def desktop_memory(device):
+    import torch
+    index = device if isinstance(device, int) else torch.device(device).index
+    return _desktop_memory(torch.cuda.current_device() if index is None else index)
+
+
+@cache
+def _desktop_memory(index):
+    import atexit
+    import torch
+    wddm = None
+    if os.name == "nt" and torch.version.cuda:
+        from huiyu_worker_lifecycle import load_sibling
+        wddm = load_sibling("wddm_budget").Budget.open(index)
+    desktop = DesktopMemory(torch.cuda.get_device_properties(index), wddm)
+    atexit.register(desktop.close)
+    return desktop
+
+
+def cuda_room(device, *, reuse_limit, capacity=None):
+    """Additional allocatable bytes after desktop, host commit and allocator constraints."""
+    import torch
+    free, total = torch.cuda.mem_get_info(device)
+    board = desktop_memory(device).room()
+    commit = available_commit()
+    stats = torch.cuda.memory.memory_stats_as_nested_dict(device)
+    reserved = stats["reserved_bytes"]["all"]["current"]
+    reusable = max(0, reserved - stats["active_bytes"]["all"]["current"] - stats["inactive_split_bytes"]["all"]["current"])
+    quota = int(total * torch.cuda.get_per_process_memory_fraction(device)) - reserved
+    if board is not None:
+        free = min(free, board)
+    if commit is not None:
+        free = min(free, commit - 2 * 1024**3)
+    room = min(quota, free) + min(reusable, reuse_limit)
+    if capacity is not None:
+        room = min(room, capacity - stats["allocated_bytes"]["all"]["current"])
+    return max(0, room)
+
+
+def require_local_block(device, size):
+    """After eviction, reject a block that cannot fit even with ideal allocator reuse."""
+    import torch
+    budget = desktop_memory(device).wddm
+    segment = budget.read(0) if budget else None
+    if segment is None:
+        return
+    pooled = max(0, torch.cuda.memory_reserved(device) - torch.cuda.memory_allocated(device))
+    growth = max(0, size - pooled)
+    if growth > max(0, segment.budget - segment.usage):
+        raise torch.OutOfMemoryError(
+            f"CUDA out of memory: block needs at least {growth} new bytes, "
+            f"WDDM local budget {segment.budget}, current usage {segment.usage}")
+
+
+class DynamicBlocks:
+    """Use the stage planner's eviction order, polling resident hits at most four times per second."""
+    def __init__(self):
+        self.blocks, self.executing = [], {}
+        self.begin(0, None)
+
+    def register(self, denoiser, mode, records):
+        import torch
+        stack = next((getattr(denoiser, name) for name in ("transformer_blocks", "layers", "blocks")
+                      if isinstance(getattr(denoiser, name, None), torch.nn.ModuleList)), ())
+        # A leaf-level plan can still cache independent Linear projections.
+        # Parent and tied weights must keep their enclosing forward's lifetime.
+        targets = set(stack) if mode == "block_level" else {
+            child for block in stack for child in block.modules() if type(child) is torch.nn.Linear}
+        owners = Counter(id(tensor) for record in records for tensor in record["sources"])
+        for record in records:
+            children = record["group"].modules
+            if (record["bytes"] and len(children) == 1 and children[0] in targets
+                    and all(owners[id(tensor)] == 1 for tensor in record["sources"])):
+                record["device_probe"] = next(iter(record["sources"]))
+                self.blocks.append(record)
+        self.largest = max((record["bytes"] for record in self.blocks), default=0)
+
+    def begin(self, reserve, capacity):
+        self.reserve, self.capacity, self.next_check = reserve, capacity, 0
+        self.stats = dict(blockHits=0, uploadedBytes=0, streamedBlocks=0, pressureEvictedBytes=0, uploadRetries=0)
+
+    def load(self, record, owner):
+        import torch
+        released = 0
+        if time.monotonic() >= self.next_check:
+            _, released = owner.make_room(self.reserve, blocks_only=True)
+            self.next_check = time.monotonic() + .25
+        if record["device_probe"].device == owner.device:
+            self.stats["blockHits"] += 1
+        else:
+            needed = self.reserve + record["bytes"]
+            room, displaced = owner.make_room(needed, blocks_only=True)
+            if os.name == "nt" and room < record["bytes"]:
+                require_local_block(owner.device, record["bytes"])
+            # Queued uploads can briefly expose a whole freed slab. Promoting
+            # on that transient headroom churns the hot set on the next miss.
+            queued_reclaim = owner.async_block_upload and (released or displaced)
+            record["keep"] = room >= needed + self.largest and not queued_reclaim
+            for attempt in range(2):
+                try:
+                    owner.load_record(record)
+                    break
+                except BaseException as exc:
+                    owner.restore(record)
+                    if attempt or not isinstance(exc, torch.OutOfMemoryError):
+                        raise
+                    if not owner.make_room(float("inf"), blocks_only=True)[1]:
+                        raise
+                    self.stats["uploadRetries"] += 1
+            self.stats["uploadedBytes"] += record["bytes"]
+        self.executing[id(record)] = record["keep"]
+
+    def finish(self, record, restore):
+        keep = self.executing.pop(id(record), None)
+        if not keep:
+            self.stats["streamedBlocks"] += keep is False
+            restore(record)
 
 
 def memory_info(device):
@@ -143,8 +357,11 @@ class Residency:
 
     def _activate(self):
         self.manager.enable_auto_cpu_offload(device=self.device,
-            offload_strategy=lambda hooks, model_id, model, execution_device: hooks)
+            offload_strategy=self.stage_offloads)
         self._invalidate_registries()
+
+    def stage_offloads(self, hooks, model_id, model, execution_device):
+        return hooks
 
     def bind(self, pipeline):
         if self.bound and self.policy == "offload":
@@ -163,7 +380,10 @@ class Residency:
         pipeline._huiyu_memory = self
 
     def observation(self):
-        return copy.deepcopy(self.report)
+        report = copy.deepcopy(self.report)
+        if os.name == "nt" and self.device.type == "cuda":
+            report.update(desktop_memory(self.device).observation())
+        return report
 
     def finish(self):
         self.offload_all()

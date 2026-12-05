@@ -1,6 +1,5 @@
 """Image-only Krea 2 execution on the pinned RAW/Turbo Diffusers pipelines."""
 from contextlib import ExitStack
-import os
 from time import perf_counter
 
 from huiyu_worker_lifecycle import load_sibling
@@ -9,46 +8,13 @@ GIB = 1024**3
 mapped = load_sibling("mapped_residency")
 
 
-class DesktopMemory:
-    """Global dedicated memory includes display clients missing from CUDA's WDDM free counter."""
-    def __init__(self, props):
-        import ctypes
-        self.api = None
-        if os.name != "nt":
-            return
-        class Memory(ctypes.Structure):
-            _fields_ = [(key, ctypes.c_uint64) for key in ("total", "free", "used")]
-        self.info, self.handle = Memory(), ctypes.c_void_p()
-        try:
-            api = ctypes.WinDLL("nvml.dll", winmode=0x800)
-            uuid = str(props.uuid).removeprefix("GPU-")
-            if api.nvmlInit_v2() == 0:
-                if api.nvmlDeviceGetHandleByUUID(("GPU-" + uuid).encode(), ctypes.byref(self.handle)) == 0:
-                    self.api = api
-                else:
-                    api.nvmlShutdown()
-        except (OSError, AttributeError):
-            pass
-
-    def room(self):
-        import ctypes
-        if self.api is not None and self.api.nvmlDeviceGetMemoryInfo(self.handle, ctypes.byref(self.info)) == 0:
-            return self.info.free - min(self.info.total // 8, 2 * GIB)
-        return None
-
-    def close(self):
-        if self.api is not None:
-            self.api.nvmlShutdown()
-            self.api = None
-
-
 class Residency(mapped.Residency):
     """Respect both CUDA free memory and WDDM's system-wide allocation limit."""
     def __init__(self, components, pixels):
         import torch
         self.pixels = pixels
         props = torch.cuda.get_device_properties(0)
-        self.desktop = DesktopMemory(props)
+        self.desktop = mapped.memory.desktop_memory(0)
         total = props.total_memory
         self.capacity = (total - min(total // 4, 4 * GIB) if self.desktop.room() is not None
                          else total - min(total // 3, 5 * GIB + GIB // 2))
@@ -96,7 +62,6 @@ class Residency(mapped.Residency):
             super().__init__(components, "offload", pixels, image_conditioned=False, decode_pixels=pixels,
                              retain_components=True, stream_text=True)
         except BaseException:
-            self.desktop.close()
             if self.transport is not None:
                 self.transport.close()
             raise
@@ -371,18 +336,11 @@ class Residency(mapped.Residency):
             return measure()
         return available
 
-    def make_room(self, required):
-        import torch
-        if self.active == "vae":
-            required = max(required, self.pixels * self.decode_bytes_per_pixel + self.modules["vae"].num_parameters() * 2)
-        available = self._headroom()
-        board = self.desktop.room()
-        if board is not None:
-            available = board if available is None else min(board, available)
-        if available is not None:
-            free, _ = torch.cuda.mem_get_info()
-            required += max(0, free - available)
-        super().make_room(required)
+    def available(self):
+        # Keep the conservative fallback on systems without WDDM telemetry.
+        # A warm weight cache must yield to this request's full-frame decoder.
+        capacity = None if self.desktop.wddm else self.capacity
+        return mapped.memory.cuda_room(self.device, reuse_limit=self.decode_reserve, capacity=capacity)
 
     def enter(self, name):
         if self.active == name:
@@ -467,7 +425,6 @@ class Residency(mapped.Residency):
             self.release_transfer()
             super().close()
         finally:
-            self.desktop.close()
             self.fusion_cold.clear()
             self.block_records.clear()
             self.style_projections.clear()
@@ -499,18 +456,11 @@ class Residency(mapped.Residency):
             self.copy_events, self.copy_active = [], [False, False]
 
     def decode_tile(self, latents):
-        import torch
         height, width = latents.shape[-2:]
-        free, _ = torch.cuda.mem_get_info()
-        free = min(free, max(0, self.capacity - torch.cuda.memory_reserved()))
-        available = self._headroom()
-        if available is not None:
-            free = min(free, available)
-        board = self.desktop.room()
-        if board is not None:
-            free = min(free, board)
         per_pixel = self.decode_bytes_per_pixel * 64
-        if height * width * per_pixel <= free:
+        required = height * width * per_pixel
+        free, _ = self.make_room(required)
+        if required <= free:
             return None
         tile = 32
         while tile * 2 <= max(height, width) and min(height, tile * 2) * min(width, tile * 2) * per_pixel <= free:
@@ -746,8 +696,8 @@ def generate(pipeline, args, control, observation):
             handle = block.register_forward_pre_hook(lambda *_: control.check())
             stack.callback(handle.remove)
         # Krea and Anima use the same Qwen single-frame VAE. The public
-        # decode method retains its placement hooks; tiled decode is retried
-        # only on accelerator OOM and each tile remains cancellable.
+        # decode method retains its placement hooks. Try the full frame after
+        # reclaiming idle weights. Each tile in the fallback remains cancellable.
         _replace(stack, pipeline.vae, "_huiyu_vae_events", vae_events)
         stack.enter_context(load_sibling("anima_vae")._single_frame(
             pipeline.vae, "decode", load_sibling("anima_tiling"), check=control.check,
@@ -774,9 +724,6 @@ def generate(pipeline, args, control, observation):
                   "preloadedPackedBytes", "preloadMs"):
         if field in memory:
             report[field] = memory[field]
-    for field in ("minimumAvailableCommitBytes", "reclaimedWeightBytes", "lowCommitStreamGroups"):
-        if field in memory:
-            observation["memoryScheduling"][field] = memory[field]
     if vae_events:
         report.update(vaeDecode=vae_events[-1]["mode"], vaeTiles=vae_events[-1]["tileCount"])
     observation["kreaExecution"] = report

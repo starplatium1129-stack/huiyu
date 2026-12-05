@@ -63,7 +63,7 @@ class PipelineCache:
         # The Rust host scopes the opaque worker ID to its authenticated owner.
         # Standalone workers and older hosts keep their original behavior.
         scoped = re.fullmatch(r"anima1\.([0-9a-f]{64})\.[0-9a-f]{32}", job["id"])
-        if (scoped is None or not self.file_identity.cached or self.memory.policy != "resident"
+        if (scoped is None or not self.file_identity.cached or not self.keep_allocator()
                 or data.get("hiresFix") or data.get("sketchControl") or data.get("regions")
                 or any(job.get(field) for field in ("inputImagePath", "maskImagePath", "maskModelDir",
                        "sketchImagePath", "sketchModelPath", "upscaleModelPath", "teaCacheProfilePath"))):
@@ -189,10 +189,12 @@ class PipelineCache:
             self.upscale_cache = None
 
     def keep_allocator(self):
-        return self.memory is not None and self.memory.policy == "resident"
+        return self.memory is not None and (self.memory.policy == "resident" or self.device.dynamic_vram)
 
     def release_idle_allocator(self):
-        if self.keep_allocator():
+        if self.memory is not None and self.device.dynamic_vram:
+            self.memory.offload_all()
+        elif self.keep_allocator():
             # Keep the resident model, adapters and conditioning. Only return
             # free allocator blocks left by sampling/decoding to the desktop.
             gc.collect()
@@ -204,7 +206,7 @@ class PipelineCache:
         if self.memory is not None:
             self.memory.offload_all()
 
-    def acquire(self, identity, root, cfg, blocks, loras, load, load_loras, try_hotswap=None, *, memory_tools, device):
+    def acquire(self, identity, root, cfg, blocks, loras, load, load_loras, try_hotswap=None, *, memory_tools, device, check=None):
         from diffusers import AnimaModularPipeline, FlowMatchEulerDiscreteScheduler, ClassifierFreeGuidance
         if self.identity != identity:
             self.pngs.clear()
@@ -278,7 +280,7 @@ class PipelineCache:
                     self.fusion.bind_source(root, model_sha256,
                         lambda: lease.base_is_valid(root, model_sha256))
                 self.fusion.fuse(self.components,
-                    stage_device=device.device if device.memory_policy == "offload" else None)
+                    stage_device=device.device if device.memory_policy == "offload" else None, check=check)
             if self.memory is None:
                 self.memory = memory_tools.Residency(self.components, device)
             self.memory.bind(pipeline)

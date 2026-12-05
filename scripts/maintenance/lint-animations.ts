@@ -33,7 +33,7 @@ type FileFinding = Finding & { file: string };
 //    grid 0fr→1fr 是唯一免 JS 测高的纯 CSS 方案（scaleY 压扁文字、max-height 要魔法值）；
 //    一次性展开非高频。2026-08-28 补检发现：此前该属性不在检测名单内，属漏检。
 // Inspector image tools: native details intrinsic-height toggle (short, user-triggered; no text scaling).
-const ALLOWED_EXEMPT = 4;
+const ALLOWED_EXEMPT = 1;
 
 const MARKER = 'compositor-exempt';
 
@@ -42,6 +42,7 @@ const MARKER = 'compositor-exempt';
 const KEYFRAME_LAYOUT_DECL = /(?:^|[\s;{(])((?:max|min)-(?:width|height)|(?:margin|padding|inset)(?:-(?:top|bottom|left|right|inline|block)(?:-(?:start|end))?)?|grid-template-(?:rows|columns)|(?:width|height|top|bottom|left|right|gap|row-gap|column-gap|flex-basis))\s*:/g;
 const TRANSITION_DECL = /transition(?:-property)?\s*:\s*([^;{}]+)/g;
 const KEYFRAMES_BLOCK = /@(?:-\w+-)?keyframes\s+[\w-]+\s*\{/g;
+const SCALE_ZERO_DECL = /\bscale(?:3d)?\(\s*0(?:\.0+)?\s*(?:[),])/g;
 const SHORTHAND_PARTS = /^(max|min)-(width|height)$/;
 
 // 重绘型属性：不触发逐帧重排（Reflow），但会触发逐帧重绘（Repaint），
@@ -136,6 +137,13 @@ function scanCss(relPath: string, css: string): FileFinding[] {
     for (const match of body.matchAll(KEYFRAME_LAYOUT_DECL)) {
       findings.push({
         kind: `@keyframes ${name}(${match[1]})`,
+        snippet: snippetOf(body, match.index),
+        exempt: findExemption(body, match.index),
+      });
+    }
+    for (const match of body.matchAll(SCALE_ZERO_DECL)) {
+      findings.push({
+        kind: `@keyframes ${name}(scale(0))`,
         snippet: snippetOf(body, match.index),
         exempt: findExemption(body, match.index),
       });
