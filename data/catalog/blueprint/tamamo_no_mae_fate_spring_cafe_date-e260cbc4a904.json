@@ -1,0 +1,65 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_spring_cafe_date",
+  "revision": 1,
+  "sortOrder": 19122,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_spring_cafe_date",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 樱花季河畔咖啡馆的春日约会",
+    "category": "现代日常",
+    "action": "坐在盛樱河岸的复古咖啡馆窗边，双手捧起樱花抹茶拿铁略微前倾含笑凝望你",
+    "location": "窗外樱花拂水、温暖惬意的河畔露天咖啡馆",
+    "timeOfDay": "午后",
+    "lighting": "柔和暖白午后日光与窗外淡粉樱花散景温柔映亮发丝与针织衫质感",
+    "camera": "close-up, by window, shallow depth of field, warm afternoon bokeh",
+    "mood": "甜美放松、洋溢心动微甜气息的现代恋人午后约会",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "soft_daily_illustration",
+    "animaStyleHint": "soft_daily_illustration",
+    "description": "春风吹过河畔盛开的樱花大道，花瓣隔着明亮玻璃窗缓缓飘落。难得换上一身粉白现代针织开衫与百褶连衣裙的玉藻前坐在咖啡馆靠窗木桌对面，桌面上摆着精致的樱花马卡龙与拉花拿铁。她双手捧着温热瓷杯轻轻抵在下巴旁，一双琥珀金瞳在柔和日光下亮晶晶地看着你——「像这样只属于我们两人的现代约会，比平安京的宫廷赏樱还要让人心动百倍呢♡」",
+    "outfitId": "chaldea_spring_casual",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "cafe_date",
+      "spring",
+      "cherry_blossoms",
+      "by_window",
+      "latte",
+      "casual",
+      "romantic"
+    ],
+    "promptTokens": [
+      "close-up",
+      "upper body",
+      "by window",
+      "sitting at wooden cafe table",
+      "holding warm ceramic latte cup with both hands",
+      "leaning slightly forward",
+      "sweet adoring smile",
+      "soft blush",
+      "looking at viewer",
+      "sakura macarons and dessert on table",
+      "blooming cherry blossoms along sunlit river outside window",
+      "soft warm afternoon sunlight",
+      "creamy shallow depth of field bokeh"
+    ],
+    "negativeTokens": [
+      "kimono",
+      "hakama",
+      "armor",
+      "mirror"
+    ],
+    "promptProse": "In an intimate sunlit close-up inside a riverside café during cherry blossom season, Tamamo-no-Mae sits by the bright window wearing her pastel-blush knit cardigan and ivory sundress. Cupping a warm ceramic latte mug in both hands, she leans slightly across the table toward the viewer with sparkling amber eyes and a sweet, adoring smile.",
+    "animaCaption": "Seated by a sunlit café window overlooking blooming cherry trees, she cups a warm latte in both hands and leans slightly forward with a sweet, affectionate smile in soft spring afternoon light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

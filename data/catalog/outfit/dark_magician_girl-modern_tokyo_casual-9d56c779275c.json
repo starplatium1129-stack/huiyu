@@ -1,0 +1,30 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/modern_tokyo_casual",
+  "revision": 1,
+  "sortOrder": 4233,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "modern_tokyo_casual",
+      "name": "童实野町假日针织私服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "现代日常",
+      "prose": "A relaxed contemporary outfit pairing a soft cream off-shoulder ribbed knit sweater accented with delicate rose-pink lacing and a tiny gold star pendant necklace, tucked into a high-waisted cobalt-blue pleated skirt with a slim white leather crossbody bag, sheer ankle socks, and clean white sneakers.",
+      "tokens": [
+        "casual clothes",
+        "off-shoulder sweater",
+        "white knit sweater",
+        "star pendant",
+        "blue pleated skirt",
+        "crossbody bag",
+        "ankle socks",
+        "white sneakers"
+      ]
+    }
+  }
+}

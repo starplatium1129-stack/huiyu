@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/ascension_junihitoe",
+  "revision": 1,
+  "sortOrder": 4238,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "ascension_junihitoe",
+      "name": "三破神格·平安十二单华服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "原作形态",
+      "prose": "Her resplendent Third Ascension Heian imperial junihitoe composed of cascading layers of vermilion, ivory, azure, and gold brocade silk robes patterned with gilded floral motifs, sweeping ceremonial wide sleeves, long crimson silk obi ribbons with gold bells, and ornate gilded kanzashi hair ornaments accenting her fox ears.",
+      "tokens": [
+        "junihitoe",
+        "layered kimono",
+        "ceremonial kimono",
+        "red and white kimono",
+        "gold brocade",
+        "wide sleeves",
+        "long crimson ribbons",
+        "gold kanzashi",
+        "multiple tails"
+      ]
+    }
+  }
+}

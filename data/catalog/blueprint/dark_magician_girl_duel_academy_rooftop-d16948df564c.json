@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_duel_academy_rooftop",
+  "revision": 1,
+  "sortOrder": 19106,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_duel_academy_rooftop",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 决斗学院天台的夕阳抽卡邀约",
+    "category": "校园日常",
+    "action": "倚在临海教学楼天台栏杆前，指尖夹起一张泛着微光的决斗卡片微笑发问",
+    "location": "俯瞰碧海悬崖的决斗学院红色宿舍天台",
+    "timeOfDay": "黄昏",
+    "lighting": "炽热橘粉晚霞与海面碎金逆光洒满发梢与红白制服，长空云霞层次瑰丽",
+    "camera": "cowboy shot, slight low angle, looking at viewer",
+    "mood": "明快热血、带着青春校园海风气息的灿烂邀请",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "shinkai_style",
+    "animaStyleHint": "shinkai_style",
+    "description": "放学后的海风吹过决斗学院临海天台，远方海面与巨大积云被落日染成绚丽的琥珀与绯红。换上欧西里斯红制服的她没有戴那顶显眼的尖帽，亮金长发被海风拂得飞扬轻快。她背靠铁栏杆、双指灵巧地夹起一张闪着微光的盖牌递向你，笑意比晚霞还要耀眼——「放学后的加赛，敢不敢赌上今晚的食堂炒面面包？」",
+    "outfitId": "duel_academy_uniform",
+    "recommendedSize": "1152x1536",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "school_rooftop",
+      "sunset",
+      "ocean_view",
+      "holding_card",
+      "golden_hour",
+      "windswept",
+      "youthful"
+    ],
+    "promptTokens": [
+      "cowboy shot",
+      "slight low angle",
+      "leaning against rooftop railing",
+      "holding glowing duel card between fingers",
+      "bright confident smile",
+      "looking at viewer",
+      "windswept blonde hair",
+      "towering sunset clouds",
+      "shimmering ocean horizon below",
+      "golden hour backlighting",
+      "lens flare",
+      "warm twilight breeze"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Standing by the breezy seaside rooftop railing of Duel Academy at golden hour, Dark Magician Girl holds up a faintly glowing duel card between two fingers with a radiant, teasing smile. Dramatic amber-and-magenta sunset clouds tower over the shimmering ocean far below as backlit wind sweeps her long blonde hair across her crimson blazer.",
+    "animaCaption": "Leaning against a seaside school rooftop railing at sunset, she holds a glowing card between two fingers and smiles brightly at the viewer as golden wind sweeps her blonde hair against towering twilight clouds.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

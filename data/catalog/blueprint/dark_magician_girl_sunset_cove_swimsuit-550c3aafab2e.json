@@ -1,0 +1,65 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_sunset_cove_swimsuit",
+  "revision": 1,
+  "sortOrder": 19109,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_sunset_cove_swimsuit",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 暮色海湾礁石的蓝粉泳装戏水",
+    "category": "夏日海滩",
+    "action": "赤足踏在泛金浅浪礁滩上，抬手轻拢被海风吹乱的金发侧身回望眨眼",
+    "location": "被夕阳染金的半私密礁石海湾浅滩",
+    "timeOfDay": "黄昏",
+    "lighting": "浓烈橘红与粉紫落日余晖斜照海面与水珠，勾勒出肌肤柔和的蜜金高光",
+    "camera": "cowboy shot, low angle, warm backlit rim light",
+    "mood": "明艳魅惑、带着夏日海风与少女狡黠甜意的轻度撩人",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "anime_key_visual",
+    "animaStyleHint": "anime_key_visual",
+    "description": "落日将整片隐秘海湾浸成融化的蜜糖与珊瑚粉。赤足踩在浅水浪花中的黑魔导女孩换上蓝粉荷叶边系带比基尼，腰间半透薰衣草薄纱随海风轻舞。晶莹水珠顺着锁骨与微湿发梢滑落，她抬起一手将耳畔湿发拢向脑后，微微俯身朝你狡黠一笑——「视线都粘在泳装上啦？要是不趁现在多看两眼，天黑可就没机会咯。」",
+    "outfitId": "starry_resort_bikini",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "swimsuit"
+    ],
+    "sceneTags": [
+      "beach_cove",
+      "swimsuit",
+      "sunset",
+      "water_droplets",
+      "wet_skin",
+      "barefoot",
+      "teasing",
+      "r15"
+    ],
+    "promptTokens": [
+      "cowboy shot",
+      "low angle",
+      "standing in shallow turquoise surf",
+      "hand brushing wet blonde hair behind ear",
+      "playful teasing wink",
+      "slight blush",
+      "looking at viewer",
+      "glistening water droplets on collarbones and shoulders",
+      "sheer chiffon sarong fluttering in sea breeze",
+      "dramatic coral-gold sunset sky",
+      "sparkling ocean waves and coastal rocks",
+      "warm sunset rim lighting"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff",
+      "boots"
+    ],
+    "promptProse": "Captured from a flattering low-angle cowboy shot in the shallow turquoise surf of a sunset cove, Dark Magician Girl wears her cobalt-and-pink ruffled halter bikini and sheer fluttering hip sarong. Glistening sea spray beads across her warm collarbones as she brushes damp golden locks behind her ear and flashes a teasing, sunlit wink at the viewer.",
+    "animaCaption": "Standing ankle-deep in sparkling sunset tide pools, she brushes damp blonde hair behind her ear with glistening water droplets on her shoulders and gives the viewer a playful teasing wink.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

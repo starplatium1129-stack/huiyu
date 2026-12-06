@@ -1,0 +1,62 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_bridal_shrine_vow",
+  "revision": 1,
+  "sortOrder": 19120,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_bridal_shrine_vow",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 樱雨神社的白无垢良妻誓约",
+    "category": "圣洁花嫁",
+    "action": "在漫天樱雨中轻撑朱红和伞立于古神社拜殿前，眼眶微润满怀深情地凝望向你",
+    "location": "春樱盛放、阳光清透的古朴木造神社婚礼庭院",
+    "timeOfDay": "清晨",
+    "lighting": "清透柔美的春日晨光穿过樱花枝桠洒在纯白织锦上，泛起珍珠般圣洁微光",
+    "camera": "cowboy shot, soft front-three-quarter angle, gentle backlighting",
+    "mood": "圣洁深情、千年夙愿终得圆满的动人花嫁时刻",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "shoujo_manga",
+    "animaStyleHint": "shoujo_manga",
+    "description": "春日晨风拂过古朴神社庭院，漫天淡粉樱瓣如祝福之雪缓缓飘落。终于换上梦寐以求的纯白刺绣白无垢、内衬一抹惊艳绯红的玉藻前收起了平日的打趣胡闹，毛茸茸的狐耳微微前倾，手中轻握朱白和伞柄。她迎着柔和晨光望向站在眼前的你，琥珀金瞳闪烁着近乎落泪的欢喜与坚定——「从今往后的每一个清晨与四季，都请一直留在小玉身边哦，旦那様。」",
+    "outfitId": "bridal_shiromuku",
+    "recommendedSize": "1152x1536",
+    "coverageTags": [
+      "iconic",
+      "daily"
+    ],
+    "sceneTags": [
+      "wedding",
+      "shiromuku",
+      "shinto_shrine",
+      "sakura_petals",
+      "wagasa_parasol",
+      "devotion",
+      "morning_light"
+    ],
+    "promptTokens": [
+      "cowboy shot",
+      "soft three-quarter front angle",
+      "holding traditional red-and-white Japanese paper parasol",
+      "gentle tearful joyful smile",
+      "soft blush",
+      "looking at viewer",
+      "shower of pale pink cherry blossom petals",
+      "traditional wooden shinto shrine courtyard",
+      "luminous morning sunlight backlighting",
+      "pearlescent soft highlights",
+      "romantic ceremonial atmosphere"
+    ],
+    "negativeTokens": [
+      "blue kimono",
+      "modern clothes"
+    ],
+    "promptProse": "Standing beneath sunlit blossoming sakura boughs in a quiet traditional Shinto shrine courtyard, Tamamo-no-Mae wears her luminous ivory-and-scarlet shiromuku bridal kimono and holds a crimson Japanese paper parasol. Pale petals drift past her fluffy fox ears as she gazes at the viewer with tender, tear-bright devotion bathed in pearlescent morning backlighting.",
+    "animaCaption": "Standing in a sunlit shrine courtyard under drifting cherry blossom petals, she wears her ivory-and-crimson bridal shiromuku holding a traditional red paper parasol and gazing warmly at the viewer with joyful devotion.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

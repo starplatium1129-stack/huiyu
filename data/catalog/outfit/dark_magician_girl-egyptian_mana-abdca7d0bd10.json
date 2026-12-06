@@ -1,0 +1,33 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/egyptian_mana",
+  "revision": 1,
+  "sortOrder": 4230,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "egyptian_mana",
+      "name": "古埃及学徒·玛娜祭司装",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "原作形态",
+      "prose": "Ancient Egyptian apprentice attire inspired by Mana: a slender gilded forehead circlet with a turquoise sun emblem, a layered gold-and-lapis Egyptian broad collar, a draped white-and-cobalt pleated linen crop top leaving her midriff bare, gold upper-arm bands and wrist bangles, a sheer cyan waist sash over a gilded white linen wrap skirt with cobalt geometric trim, and laced gold leather sandals.",
+      "tokens": [
+        "egyptian clothes",
+        "gold circlet",
+        "gold collar",
+        "white crop top",
+        "bare midriff",
+        "gold armlet",
+        "gold bangles",
+        "cyan sash",
+        "white wrap skirt",
+        "gold trim",
+        "gladiator sandals"
+      ]
+    }
+  }
+}

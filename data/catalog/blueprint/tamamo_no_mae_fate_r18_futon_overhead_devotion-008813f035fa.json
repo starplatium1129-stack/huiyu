@@ -1,0 +1,75 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_r18_futon_overhead_devotion",
+  "revision": 1,
+  "sortOrder": 19128,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_r18_futon_overhead_devotion",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 锦缎被褥间狐尾环绕的仰卧献身",
+    "category": "成人",
+    "action": "全裸仰卧于绯白锦缎和式被褥中央，樱粉大狐尾轻绕修长腿侧，屈膝微展并泛红仰望",
+    "location": "月色柔和、铺展绯白丝绸锦缎的和室寝具",
+    "timeOfDay": "深夜",
+    "lighting": "清柔银月与床头暖烛交融洒在丝绸被褥与潮红肌肤上，质感细腻温润",
+    "camera": "from above, cowboy shot, overhead intimate framing",
+    "mood": "完全交付、温柔融化且满怀眷恋的深夜私密献身",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "铺展在和室中央的绯白织锦被褥被夜色染上一层柔美银光。彻底卸下衣物与防备的玉藻前仰卧在柔软枕间，蜜桃樱粉长发如瀑铺开，毛茸茸的大狐尾温顺地贴着修长玉腿卷曲轻颤，只余耳侧一抹绯红发绳相伴。她微微屈起双膝、泛起淡淡桃红的娇躯呼吸急促而温热，仰眸望向俯身而来的你，眼中写满毫无保留的爱恋与沉溺。",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "1152x1536",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "futon",
+      "lying_on_back",
+      "fox_tail",
+      "moonlight",
+      "nude",
+      "blush",
+      "devotion",
+      "r18"
+    ],
+    "promptTokens": [
+      "from above",
+      "cowboy shot",
+      "Japanese bedroom",
+      "crimson and ivory silk futon bedding",
+      "lying on back",
+      "knees bent",
+      "fluffy pink fox tail curled beside bare thigh",
+      "long peach-pink hair spread across pillows",
+      "heavy warm blush",
+      "parted lips",
+      "melting devoted gaze",
+      "looking up at viewer",
+      "soft moonlight and warm bedside candlelight"
+    ],
+    "negativeTokens": [
+      "kimono",
+      "bikini",
+      "straw hat"
+    ],
+    "promptProse": "Viewed from directly above on plush crimson-and-ivory silk futon bedding bathed in soft moonlight and warm candlelight, Tamamo-no-Mae reclines on her back with her knees loosely bent, long peach-pink hair fanning across the pillow and her fluffy fox tail curled beside her thigh as she gazes up in breathless devotion.",
+    "animaCaption": "Seen from above lying completely naked on crimson-and-ivory silk futon bedding in soft moonlight, her plush pink fox tail curls beside her bare thighs and her flushed bare breasts catch the warm glow as she looks up with parted lips and melting amber eyes.",
+    "nsfwTokens": [
+      "nude",
+      "completely nude",
+      "red hair ribbon",
+      "bare breasts",
+      "nipples",
+      "bare legs",
+      "spread thighs",
+      "hand near chest",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely naked upon the rumpled silk futon wearing only a slender crimson hair ribbon beside her fox ears, her bare breasts, flushed collarbones, and slender torso are illuminated by soft lunar and candle light.",
+    "compositionIntent": "single"
+  }
+}

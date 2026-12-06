@@ -203157,5 +203157,432 @@
         }
       ]
     }
+  },
+  {
+    "id": "dark_magician_girl",
+    "name": "黑魔导女孩",
+    "alias": [
+      "Dark Magician Girl",
+      "Black Magician Girl",
+      "黑魔术少女",
+      "玛娜",
+      "Mana",
+      "DMG",
+      "ブラック・マジシャン・ガール",
+      "マナ"
+    ],
+    "type": "popular",
+    "icon": "✨",
+    "portrait": {
+      "image": "../assets/characters/popular-dark_magician_girl.png?v=76bc84716db6",
+      "alt": "黑魔导女孩样张立绘",
+      "sourceShowcaseSha256": "d25b0365e2557e13cd69eaa103b6e6f433fa75e40ad02aa17f3d4150c684b03a"
+    },
+    "visual_dna": {
+      "hair": "璀璨亮金色及腰长发，两侧留有蓬松微卷的鬓发，轻盈斜分刘海在额前微翘",
+      "hair_color": "璀璨亮金（#f5d061）",
+      "eyes": "清澈灵动的翡翠绿双眸，目光明快狡黠，满怀魔导学徒的朝气与自信",
+      "hairstyle": "亮金及腰长发 · 蓬松侧鬓发 · 轻盈刘海",
+      "uniform": "蓝粉双色宽檐尖顶魔导师帽、金色星环颈饰、露肩蓝粉短款魔导衣与金色五芒星胸饰、玫粉蝴蝶结宽袖、飘逸蓝色短披风、蓝粉褶边迷你裙与蓝粉过膝长靴",
+      "expression": "明朗灵动、略带俏皮的自信笑意，紧要关头亦藏着守护羁绊的坚定与深情",
+      "style": "经典王道奇幻魔法少女与古埃及决斗精灵美学",
+      "signature": "璀璨亮金及腰长发、澄澈翡翠绿瞳、蓝粉配色宽檐尖顶魔导师帽与胸前金色五芒星徽记"
+    },
+    "personality": [
+      "活泼明朗",
+      "俏皮机灵",
+      "重情重义",
+      "敬爱师父",
+      "勇于守护同伴",
+      "偶尔莽撞却极其可靠"
+    ],
+    "likes": [
+      "在决斗场上与师父黑魔导并肩施法",
+      "用华丽炫目的魔导戏法逗笑身边伙伴",
+      "研读古老咒文书与收集星辰护符",
+      "童实野町街角甜品店的草莓可丽饼",
+      "在星夜露台仰望与古埃及记忆重叠的星空"
+    ],
+    "identity": {
+      "role": "黑魔导的得意门生 / 武藤游戏卡组的核心魔导精灵 / 古埃及学徒玛娜的精灵化身",
+      "age": "青年少女形态（跨越三千年记忆苏醒的决斗怪兽精灵）",
+      "occupation": "六星暗属性魔法师族决斗精灵 / 魔导学徒",
+      "faction": "武藤游戏卡组 / 古埃及王宫魔导系谱"
+    },
+    "tags": [
+      "亮金长发",
+      "翡翠绿瞳",
+      "蓝粉魔导帽",
+      "金色五芒星",
+      "魔法师族",
+      "黑魔导爆裂破",
+      "古埃及玛娜",
+      "游戏王"
+    ],
+    "bg_story": "诞生于三千年前古埃及王宫记忆中的魔导精灵，其灵魂原型为法老王阿图姆的青梅竹马、大魔导神官马哈德的关门弟子——天真而坚毅的见习魔导少女“玛娜”。神官马哈德为守护法老王献身、将灵魂与魔导之力融为“黑魔导”之后，玛娜继承了师父的意志，在对抗黑暗大邪神佐克的决战中独当一面，最终化作与黑魔导羁绊相连的决斗怪兽精灵“黑魔导女孩”。在现代决斗怪兽的世界里，她是武藤游戏与暗游戏最信赖的王牌搭档之一：每当师父黑魔导或黑混沌魔导沉眠于墓地，她便能承接师父遗留的魔力大幅提升战力，以标志性的“黑魔导爆裂破”逆转绝境。无论是在霓虹闪耀的现代决斗都市，还是在黄沙星辉交织的古老神殿记忆中，她始终带着明朗俏皮的笑意，用闪耀星光的魔法守护着自己最珍视的羁绊。",
+    "speech": "「久等啦！黑魔导的头号弟子——黑魔导女孩，华丽登场！只要有师父和你的羁绊在，这发黑魔导爆裂破绝对不会落空哦！」",
+    "voice": "「久等啦！黑魔导的头号弟子——黑魔导女孩，华丽登场！只要有师父和你的羁绊在，这发黑魔导爆裂破绝对不会落空哦！」",
+    "voiceJa": "ブラック・マジシャン・ガール、参上っ！ブラック・バーニング！",
+    "accent_color": "#ec4899",
+    "bg_color": "#11152c",
+    "palette": [
+      "魔导钴蓝",
+      "星辉玫粉",
+      "圣殿鎏金"
+    ],
+    "weather": [
+      "星夜决斗都市",
+      "古埃及落日神殿",
+      "细雨童实野町"
+    ],
+    "source": "高桥和希《游戏王 / Yu-Gi-Oh!》",
+    "traits": [
+      "dark magician girl",
+      "1girl",
+      "solo",
+      "blonde hair",
+      "long hair",
+      "sidelocks",
+      "green eyes",
+      "yu-gi-oh!"
+    ],
+    "classic_cg": {
+      "title": "星光法阵降临 · 黑魔导爆裂破",
+      "description": "决斗都市夜幕之巅，立体影像光幕绽开璀璨的蓝金五芒星法阵。黑魔导女孩轻盈跃出流光，亮金长发与蓝粉披风在夜风中飒爽扬起，她举起鎏金法杖、唇角扬起自信而狡黠的弧度，汇聚来自墓地师父的魔力，将炙热星辉化作一道贯穿长空的“黑魔导爆裂破”。"
+    },
+    "relationshipGraph": {
+      "version": 1,
+      "work": "游戏王",
+      "people": [
+        {
+          "id": "dark_magician_girl",
+          "name": "黑魔导女孩",
+          "aliases": [
+            "Dark Magician Girl",
+            "玛娜",
+            "Mana",
+            "ブラック・マジシャン・ガール"
+          ],
+          "characterId": "dark_magician_girl"
+        },
+        {
+          "id": "dark_magician",
+          "name": "黑魔导（神官马哈德）",
+          "aliases": [
+            "Dark Magician",
+            "Mahad",
+            "马哈德",
+            "ブラック・マジシャン"
+          ],
+          "role": "恩师 / 古埃及神官与最强魔导师",
+          "summary": "古埃及六神官之一，也是玛娜最敬爱的魔导恩师。为守护法老王阿图姆而以生命与精灵融合化为黑魔导，即使沉眠于墓地仍持续将魔力托付给弟子黑魔导女孩。"
+        },
+        {
+          "id": "yami_yugi",
+          "name": "暗游戏（法老王阿图姆）",
+          "aliases": [
+            "Yami Yugi",
+            "Atem",
+            "阿图姆",
+            "闇遊戯"
+          ],
+          "role": "古埃及幼年玩伴 / 决斗王与契约主人",
+          "summary": "三千年前古埃及的年轻法老王，与玛娜自幼一同在王宫成长；三千年后苏醒于千年积木之中，与黑魔导师徒在无数次决斗中缔结无可替代的信任。"
+        },
+        {
+          "id": "yugi_muto",
+          "name": "武藤游戏",
+          "aliases": [
+            "Yugi Muto",
+            "武藤遊戯",
+            "表游戏"
+          ],
+          "role": "现代卡组主人 / 温柔坚定的决斗者",
+          "summary": "热爱决斗怪兽并珍视每一张卡片灵魂的少年，也是让黑魔导女孩在战斗之仪之后依然能在卡组中闪耀的核心伙伴。"
+        },
+        {
+          "id": "lemon_magician_girl",
+          "name": "柠檬魔导女孩",
+          "aliases": [
+            "Lemon Magician Girl",
+            "レモン・マジシャン・ガール"
+          ],
+          "role": "魔导女孩系列同门伙伴",
+          "summary": "与黑魔导女孩同属魔导女孩系谱的轻快魔法使伙伴，常与莓果、苹果、奇异果、巧克力等魔导女孩们协同呼唤魔法师族同伴登场。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "dark_magician_girl-dark_magician-master_apprentice",
+          "source": "dark_magician_girl",
+          "target": "dark_magician",
+          "label": "师徒羁绊 · 墓地魔力传承",
+          "description": "从古埃及王宫的师徒马哈德与玛娜，到现代决斗场上的黑魔导与黑魔导女孩，两人跨越三千年始终并肩作战；每当师父沉眠墓地，弟子便继承其魔力爆发更强光芒。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "古埃及记忆篇 · 决斗都市篇",
+          "evidence": {
+            "title": "Yu-Gi-Oh! Official Card Database · Dark Magician Girl",
+            "url": "https://www.db.yugioh-card.com/"
+          }
+        },
+        {
+          "id": "dark_magician_girl-yami_yugi-childhood_and_duelist",
+          "source": "dark_magician_girl",
+          "target": "yami_yugi",
+          "label": "三千年旧友 · 精灵与法老王",
+          "description": "三千年前玛娜曾是法老王阿图姆最活泼的青梅竹马；化作决斗精灵后，她屡次在暗游戏陷入绝境时响应呼唤登场，以轻快笑意化解重压。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "古埃及记忆篇 · 战斗之仪",
+          "evidence": {
+            "title": "Yu-Gi-Oh! Duel Monsters · Millennium World Arc",
+            "url": "https://www.yugioh.com/"
+          }
+        },
+        {
+          "id": "dark_magician_girl-yugi_muto-trusted_ace",
+          "source": "dark_magician_girl",
+          "target": "yugi_muto",
+          "label": "卡组羁绊 · 信赖的魔导搭档",
+          "description": "在武藤游戏的卡组中，黑魔导女孩象征着温柔、勇气与奇迹逆转，是表游戏同样珍视的核心精灵伙伴。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "决斗都市 · 次元之暗面",
+          "evidence": {
+            "title": "Yu-Gi-Oh! The Dark Side of Dimensions",
+            "url": "https://www.yugioh.com/"
+          }
+        },
+        {
+          "id": "dark_magician_girl-lemon_magician_girl-magician_girls",
+          "source": "dark_magician_girl",
+          "target": "lemon_magician_girl",
+          "label": "魔导女孩系谱同门协作",
+          "description": "作为魔导女孩系列的前辈核心，黑魔导女孩常与同门魔导少女们连携配合，展现灵动多变的魔法师族战术。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "剧场版 · 魔导女孩体系",
+          "evidence": {
+            "title": "Yu-Gi-Oh! Official Card Database · Magician Girls",
+            "url": "https://www.db.yugioh-card.com/"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "tamamo_no_mae_fate",
+    "name": "玉藻前",
+    "alias": [
+      "Tamamo-no-Mae",
+      "玉藻の前",
+      "C狐",
+      "Caster玉藻前",
+      "良妻狐",
+      "小玉",
+      "枪狐",
+      "Tamamo Lancer"
+    ],
+    "type": "popular",
+    "icon": "🦊",
+    "portrait": {
+      "image": "../assets/characters/popular-tamamo_no_mae_fate.png?v=ace281704893",
+      "alt": "玉藻前样张立绘",
+      "sourceShowcaseSha256": "de3d05369627fd91d1a629e278b2dc0802b5e63a9b10c687e9af034e98631867"
+    },
+    "visual_dna": {
+      "hair": "柔顺如丝的蜜桃樱粉色及腰长发，头顶立着一对毛茸茸的大狐耳，耳侧点缀绯红蝶结发饰",
+      "hair_color": "蜜桃樱粉（#f4a6b8）",
+      "eyes": "澄澈明亮的琥珀金瞳，眼尾微扬，常含狡黠而深情的良妻笑意",
+      "hairstyle": "樱粉及腰长发 · 毛茸茸大狐耳 · 蓬松樱粉大狐尾",
+      "uniform": "青蓝露肩和风魔导振袖、雪白长袖襦袢与绯红结带、深蓝绯红褶裙、缀有金铃流苏的华丽腰带与水天日光镜",
+      "expression": "元气甜美、带着小恶魔般狡黠撒娇与「Mikon♪」轻快笑意，独处时又满溢深情奉献",
+      "style": "平安朝和风幻想与现代轻灵巫女狐神美学",
+      "signature": "蜜桃樱粉长发、毛茸茸大狐耳与蓬松大狐尾、璀璨琥珀金瞳与青蓝和风振袖"
+    },
+    "personality": [
+      "贤惠良妻",
+      "热情粘人",
+      "狡黠俏皮",
+      "占有欲强",
+      "深情奉献",
+      "嘴甜会撒娇",
+      "关键时刻极具神性威仪"
+    ],
+    "likes": [
+      "为心爱的御主亲手准备精致和食与早餐",
+      "被轻柔抚摸狐耳与梳理毛茸茸的大尾巴",
+      "在樱花飘落的古神社缘侧小酌赏月",
+      "泡热气腾腾的露天红叶温泉",
+      "收集可爱的现代贤妻厨具与约会连衣裙"
+    ],
+    "identity": {
+      "role": "侍奉御主的良妻狐魔术师 / 平安末期绝世妖狐与太阳神天照大御神的御魂分灵",
+      "age": "外貌约青年少女（跨越千年的神格大妖灵）",
+      "occupation": "五星 Caster 职阶从者（另具夏日 Lancer 灵基）",
+      "faction": "迦勒底 / 平安朝魔导系谱 / 玉藻九尾体系"
+    },
+    "tags": [
+      "樱粉长发",
+      "狐耳",
+      "大狐尾",
+      "琥珀金瞳",
+      "青蓝和服",
+      "良妻狐",
+      "水天日光天照八野镇石",
+      "FGO"
+    ],
+    "bg_story": "平安时代末期侍奉鸟羽上皇的绝世美女「玉藻前」，其真身乃是日本三大妖怪之一的白面金毛九尾狐，更是太阳神天照大御神的御魂分灵。当年被识破妖狐真身、在那须野原遭大军讨伐陨落前，她仍执拗地渴求着“哪怕只有一次也好，想作为平凡而温柔的良妻侍奉心爱之人”。在《Fate/EXTRA》与《Fate/Grand Order》中以 Caster 职阶响应召唤后，她主动封印了足以倾覆神代的九尾神格，只留下一条毛茸茸的蓬松狐尾与灵动狐耳，以元气满满的一声「Mikon♪」立誓成为御主最贴心、最可靠的理想贤妻。无论是用「水天日光天照八野镇石」的咒术灵光温柔支援战局、在盛夏海岸换上比基尼化身活力四射的枪狐，还是在清晨厨房系起围裙微笑递上热腾腾的早餐，她那份略带小恶魔狡黠却又炽热纯粹的爱意，始终毫无保留地献给眼前唯一认定的你。",
+    "speech": "「Mikon♪！你的良妻狐玉藻前，今天也元气满满地前来侍奉啦——不管是讨伐强敌还是准备晚餐，全都放心交给小玉吧♡」",
+    "voice": "「Mikon♪！你的良妻狐玉藻前，今天也元气满满地前来侍奉啦——不管是讨伐强敌还是准备晚餐，全都放心交给小玉吧♡」",
+    "voiceJa": "みこーんっ♪ あなたの良妻狐、玉藻の前、ただいま参上いたしましたわ♡",
+    "accent_color": "#3b82f6",
+    "bg_color": "#13172b",
+    "palette": [
+      "水天钴蓝",
+      "樱粉狐尾",
+      "鸟居绯红"
+    ],
+    "weather": [
+      "夜樱平安神社",
+      "盛夏碧海沙滩",
+      "红叶雾气温泉"
+    ],
+    "source": "TYPE-MOON《Fate/EXTRA · Fate/Grand Order》",
+    "traits": [
+      "tamamo no mae (fate)",
+      "1girl",
+      "solo",
+      "pink hair",
+      "long hair",
+      "yellow eyes",
+      "fox ears",
+      "fox tail",
+      "fate/grand_order"
+    ],
+    "classic_cg": {
+      "title": "水天日光天照八野镇石 · 樱雨神镜降临",
+      "description": "暮色绯红的古神社鸟居前，繁樱如雪盘旋飞舞。玉藻前青蓝和风振袖在灵风中翩然舒展，身后悬起光芒流转的古老铜镜法阵，琥珀金瞳绽出兼具狡黠甜美与神性庄严的灿烂光彩，将庇护与咒力倾注于所爱之人的战阵之中。"
+    },
+    "relationshipGraph": {
+      "version": 1,
+      "work": "Fate",
+      "people": [
+        {
+          "id": "tamamo_no_mae_fate",
+          "name": "玉藻前",
+          "aliases": [
+            "Tamamo-no-Mae",
+            "玉藻の前",
+            "C狐",
+            "良妻狐"
+          ],
+          "characterId": "tamamo_no_mae_fate"
+        },
+        {
+          "id": "fujimaru_ritsuka",
+          "name": "藤丸立香",
+          "aliases": [
+            "Fujimaru Ritsuka",
+            "御主",
+            "迦勒底御主"
+          ],
+          "role": "迦勒底御主 / 契约主人",
+          "summary": "在人理修复旅途中与玉藻前缔结契约的迦勒底御主，既是玉藻前倾力支援的战友，也是她一心想以良妻姿态悉心照顾的心爱之人。"
+        },
+        {
+          "id": "kishinami_hakuno",
+          "name": "岸波白野",
+          "aliases": [
+            "Kishinami Hakuno",
+            "扎比子",
+            "扎比夫"
+          ],
+          "role": "月海原学园御主 / EXTRA 羁绊原典",
+          "summary": "在 SE.RA.PH 月球圣杯战争中与玉藻前生死相随的御主，是唤醒玉藻前跨越妖狐宿命、坚定追求良妻之路的重要记忆羁绊。"
+        },
+        {
+          "id": "tamamo_cat",
+          "name": "玉藻猫",
+          "aliases": [
+            "Tamamo Cat",
+            "タマモキャット",
+            "B狐"
+          ],
+          "role": "玉藻九尾分灵之一 / 迦勒底厨房主厨",
+          "summary": "从玉藻前切落的尾巴中诞生的九尾分灵，自称野生良妻厨娘，常在迦勒底食堂与本体斗嘴却又格外合拍。"
+        },
+        {
+          "id": "nero_claudius",
+          "name": "尼禄·克劳狄乌斯",
+          "aliases": [
+            "Nero Claudius",
+            "红Saber",
+            "蔷薇皇帝"
+          ],
+          "role": "欢喜冤家 / 良妻与皇帝之争",
+          "summary": "同出自《Fate/EXTRA》的红衣蔷薇皇帝，在御主宠爱与舞台存在感上与玉藻前针锋相对、日常斗嘴不断，关键时刻却是彼此认可的战友。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "tamamo_no_mae_fate-fujimaru_ritsuka-devoted_wife_servant",
+          "source": "tamamo_no_mae_fate",
+          "target": "fujimaru_ritsuka",
+          "label": "良妻侍奉与水天日光庇护",
+          "description": "响应迦勒底召唤的玉藻前以蓝卡体系核心辅助之力庇护御主征战特异点与异闻带，平日里更时刻盘算着如何成为御主独一无二的贤惠良妻。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "Fate/Grand Order · 迦勒底日常与人理修复",
+          "evidence": {
+            "title": "TYPE-MOON · Fate/Grand Order 官方网站",
+            "url": "https://www.fate-go.jp/"
+          }
+        },
+        {
+          "id": "tamamo_no_mae_fate-kishinami_hakuno-moon_cell_bond",
+          "source": "tamamo_no_mae_fate",
+          "target": "kishinami_hakuno",
+          "label": "月面圣杯战争的灵魂羁绊",
+          "description": "在《Fate/EXTRA》与《EXTELLA》的月之圣杯战争中，白野接纳了玉藻前妖狐真身背后的孤寂，令她真正坚定了守护所爱之人的信念。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "Fate/EXTRA · Fate/EXTELLA",
+          "evidence": {
+            "title": "TYPE-MOON · Fate/EXTRA 官方设定",
+            "url": "https://typemoon.com/"
+          }
+        },
+        {
+          "id": "tamamo_no_mae_fate-tamamo_cat-tamamo_nine",
+          "source": "tamamo_no_mae_fate",
+          "target": "tamamo_cat",
+          "label": "玉藻九尾 · 本体与野性分灵",
+          "description": "同源玉藻九尾的本体与分灵，虽然玉藻前总对玉藻猫天马行空的发言感到头疼，但在“把御主照顾得舒舒服服”这件事上立场高度一致。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "Fate/Grand Order · 玉藻九尾体系",
+          "evidence": {
+            "title": "TYPE-MOON · Fate/Grand Order 角色档案",
+            "url": "https://www.fate-go.jp/"
+          }
+        },
+        {
+          "id": "tamamo_no_mae_fate-nero_claudius-extra_rivals",
+          "source": "tamamo_no_mae_fate",
+          "target": "nero_claudius",
+          "label": "欢喜冤家 · 狐妻与蔷薇皇帝",
+          "description": "同为 EXTRA 看板从者的两人经常为争夺御主注意力而妙语连珠地互相吐槽，实则在并肩作战时默契十足。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "Fate/EXTELLA · 迦勒底活动",
+          "evidence": {
+            "title": "TYPE-MOON · Fate/EXTELLA 官方设定",
+            "url": "https://typemoon.com/"
+          }
+        }
+      ]
+    }
   }
 ]

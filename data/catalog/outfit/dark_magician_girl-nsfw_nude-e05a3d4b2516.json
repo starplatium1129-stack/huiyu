@@ -1,0 +1,29 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/nsfw_nude",
+  "revision": 1,
+  "sortOrder": 4236,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "nsfw_nude",
+      "name": "卸帽褪袍·星辉全裸态（无着装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "场景衣装状态",
+      "prose": "Completely free of magician robes, sleeves, stockings, and boots, wearing only her slender golden collar ring around her neck with smooth bare shoulders, bare breasts, bare legs, and barefoot.",
+      "tokens": [
+        "nude",
+        "completely nude",
+        "gold choker",
+        "bare shoulders",
+        "bare breasts",
+        "bare legs",
+        "barefoot"
+      ]
+    }
+  }
+}

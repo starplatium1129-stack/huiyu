@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_candlelit_tarot_tease",
+  "revision": 1,
+  "sortOrder": 19111,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_candlelit_tarot_tease",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 烛光秘阁的私密占卜邀约",
+    "category": "亲密时刻",
+    "action": "跪俯在铺满丝绒靠枕的矮榻边缘前倾靠近镜头，将一张烫金命运牌轻抵唇边",
+    "location": "帷幔低垂、点满香薰蜡烛的深夜魔导秘阁软榻",
+    "timeOfDay": "深夜",
+    "lighting": "摇曳暖金烛火自下而上轻抚锁骨与胸口蕾丝，幽暗蓝紫帷幔营造私密包裹感",
+    "camera": "pov, medium close-up, leaning forward, eye-level intimate framing",
+    "mood": "暧昧魅惑、带着小恶魔般近距离挑逗的炽热氛围",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "moody_night_scene",
+    "animaStyleHint": "moody_night_scene",
+    "description": "深夜秘阁内暗香浮动，几十支细长白蜡烛在蓝绒帷幔间洒下微醺暖光。软榻绒毯上扇形排开几张烫金魔导占卜牌，黑魔导女孩膝行俯身凑近到几乎能听见呼吸的距离。半透粉纱睡袍松散敞开，蓝粉蕾丝勾勒出饱满柔美的曲线。她将最后一张未翻开的命运牌轻抵在微扬的粉唇边，翡翠绿眸在烛火下闪烁着小恶魔般的狡黠诱惑——「猜猜看，今晚抽到的奖励是什么？」",
+    "outfitId": "velvet_silk_lingerie",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "candlelight",
+      "tarot_cards",
+      "velvet_cushions",
+      "pov",
+      "leaning_forward",
+      "lingerie",
+      "teasing",
+      "r15"
+    ],
+    "promptTokens": [
+      "pov",
+      "medium close-up",
+      "kneeling on velvet cushions",
+      "leaning forward toward viewer",
+      "holding gilded tarot card lightly against lips",
+      "alluring playful smile",
+      "soft blush",
+      "deep cleavage",
+      "spread of golden cards on velvet blanket",
+      "flickering candles around dark blue drapes",
+      "warm intimate candlelight",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Seen in a widescreen eye-level first-person POV across plush midnight-blue velvet cushions strewn with gilded tarot cards, Dark Magician Girl leans close in her sapphire-and-pink sheer lace lingerie and open chiffon negligee. Flickering candlelight warms her bare shoulders and cleavage as she holds a single ornate card against her parted lips, gazing straight at the viewer with playful, seductive emerald eyes.",
+    "animaCaption": "Leaning forward across candlelit blue velvet cushions scattered with gilded tarot cards, she presses one card teasingly against her lips and gazes intimately into the camera in warm flickering candlelight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

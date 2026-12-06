@@ -1,0 +1,73 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_r18_back_view_starlight_window",
+  "revision": 1,
+  "sortOrder": 19116,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_r18_back_view_starlight_window",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 星夜窗棂前的全裸回眸剪影",
+    "category": "私密温存",
+    "action": "赤足立于高大拱形星夜落地窗前，长发偏垂一侧裸背，月色逆光中含羞回眸浅笑",
+    "location": "高窗外繁星满天的高塔静谧卧房窗畔",
+    "timeOfDay": "深夜",
+    "lighting": "澄澈银蓝星月逆光勾勒柔美背脊、腰窝与发丝金边，室内残留微弱暖烛漫反射",
+    "camera": "from behind, looking back over shoulder, wide medium shot, cinematic silhouette rim light",
+    "mood": "唯美静谧、如艺术油画般纯粹动人的深夜余韵",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "深夜微风吹动高大拱窗旁的半透白纱，窗外是清澈无云的璀璨星河。彻底褪去衣物的黑魔导女孩赤足立在冰凉木地板上，璀璨亮金长发顺着一侧肩头滑落，将纤细优美的背脊、腰窝与臀线毫无保留地映在银蓝月华之中。察觉到你从背后轻轻唤她名字，她缓缓偏过肩头回眸，绿瞳倒映星火，唇角漾开温柔而羞赧的浅笑。",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "1536x1152",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "starry_window",
+      "back_view",
+      "looking_back",
+      "moonlight_rim",
+      "nude",
+      "artistic",
+      "serene",
+      "r18"
+    ],
+    "promptTokens": [
+      "wide medium shot",
+      "from behind",
+      "looking back over shoulder",
+      "standing barefoot by tall arched leaded window",
+      "long blonde hair swept to one shoulder",
+      "soft tender blush",
+      "gentle affectionate smile",
+      "billowing sheer white curtains",
+      "vast starry night sky outside window",
+      "luminous silver moonlight rim light",
+      "subtle warm interior candle fill",
+      "cinematic artistic framing"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Composed in a cinematic gallery widescreen frame beside a tall arched leaded-glass window opening onto a crystal-clear starry night, Dark Magician Girl stands barefoot amidst drifting sheer curtains and turns gently back over her shoulder in luminous lunar rim light with a tender, blushing smile.",
+    "animaCaption": "Standing completely naked and barefoot before a tall arched window opening to a starry night sky, she sweeps her long golden hair over one shoulder and turns back with a gentle blushing smile as silver moonlight traces her bare back and silhouette.",
+    "nsfwTokens": [
+      "nude",
+      "completely nude",
+      "bare back",
+      "nude back view",
+      "sideboob",
+      "bare buttocks",
+      "barefoot",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely naked and barefoot before the moonlit window with her long golden hair swept over one shoulder, silver starlight traces the graceful curve of her bare back, slender waist, sideboob, and bare hips.",
+    "compositionIntent": "single"
+  }
+}

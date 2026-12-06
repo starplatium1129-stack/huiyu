@@ -1,0 +1,318 @@
+{
+  "kind": "character",
+  "id": "dark_magician_girl",
+  "revision": 2,
+  "sortOrder": 315,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:11:43.113260900+00:00",
+  "data": {
+    "id": "dark_magician_girl",
+    "profile": {
+      "id": "dark_magician_girl",
+      "name": "黑魔导女孩",
+      "alias": [
+        "Dark Magician Girl",
+        "Black Magician Girl",
+        "黑魔术少女",
+        "玛娜",
+        "Mana",
+        "DMG",
+        "ブラック・マジシャン・ガール",
+        "マナ"
+      ],
+      "type": "popular",
+      "icon": "✨",
+      "portrait": {
+        "image": "../assets/characters/popular-dark_magician_girl.png?v=76bc84716db6",
+        "alt": "黑魔导女孩样张立绘",
+        "sourceShowcaseSha256": "d25b0365e2557e13cd69eaa103b6e6f433fa75e40ad02aa17f3d4150c684b03a"
+      },
+      "visual_dna": {
+        "hair": "璀璨亮金色及腰长发，两侧留有蓬松微卷的鬓发，轻盈斜分刘海在额前微翘",
+        "hair_color": "璀璨亮金（#f5d061）",
+        "eyes": "清澈灵动的翡翠绿双眸，目光明快狡黠，满怀魔导学徒的朝气与自信",
+        "hairstyle": "亮金及腰长发 · 蓬松侧鬓发 · 轻盈刘海",
+        "uniform": "蓝粉双色宽檐尖顶魔导师帽、金色星环颈饰、露肩蓝粉短款魔导衣与金色五芒星胸饰、玫粉蝴蝶结宽袖、飘逸蓝色短披风、蓝粉褶边迷你裙与蓝粉过膝长靴",
+        "expression": "明朗灵动、略带俏皮的自信笑意，紧要关头亦藏着守护羁绊的坚定与深情",
+        "style": "经典王道奇幻魔法少女与古埃及决斗精灵美学",
+        "signature": "璀璨亮金及腰长发、澄澈翡翠绿瞳、蓝粉配色宽檐尖顶魔导师帽与胸前金色五芒星徽记"
+      },
+      "personality": [
+        "活泼明朗",
+        "俏皮机灵",
+        "重情重义",
+        "敬爱师父",
+        "勇于守护同伴",
+        "偶尔莽撞却极其可靠"
+      ],
+      "likes": [
+        "在决斗场上与师父黑魔导并肩施法",
+        "用华丽炫目的魔导戏法逗笑身边伙伴",
+        "研读古老咒文书与收集星辰护符",
+        "童实野町街角甜品店的草莓可丽饼",
+        "在星夜露台仰望与古埃及记忆重叠的星空"
+      ],
+      "identity": {
+        "role": "黑魔导的得意门生 / 武藤游戏卡组的核心魔导精灵 / 古埃及学徒玛娜的精灵化身",
+        "age": "青年少女形态（跨越三千年记忆苏醒的决斗怪兽精灵）",
+        "occupation": "六星暗属性魔法师族决斗精灵 / 魔导学徒",
+        "faction": "武藤游戏卡组 / 古埃及王宫魔导系谱"
+      },
+      "tags": [
+        "亮金长发",
+        "翡翠绿瞳",
+        "蓝粉魔导帽",
+        "金色五芒星",
+        "魔法师族",
+        "黑魔导爆裂破",
+        "古埃及玛娜",
+        "游戏王"
+      ],
+      "bg_story": "诞生于三千年前古埃及王宫记忆中的魔导精灵，其灵魂原型为法老王阿图姆的青梅竹马、大魔导神官马哈德的关门弟子——天真而坚毅的见习魔导少女“玛娜”。神官马哈德为守护法老王献身、将灵魂与魔导之力融为“黑魔导”之后，玛娜继承了师父的意志，在对抗黑暗大邪神佐克的决战中独当一面，最终化作与黑魔导羁绊相连的决斗怪兽精灵“黑魔导女孩”。在现代决斗怪兽的世界里，她是武藤游戏与暗游戏最信赖的王牌搭档之一：每当师父黑魔导或黑混沌魔导沉眠于墓地，她便能承接师父遗留的魔力大幅提升战力，以标志性的“黑魔导爆裂破”逆转绝境。无论是在霓虹闪耀的现代决斗都市，还是在黄沙星辉交织的古老神殿记忆中，她始终带着明朗俏皮的笑意，用闪耀星光的魔法守护着自己最珍视的羁绊。",
+      "speech": "「久等啦！黑魔导的头号弟子——黑魔导女孩，华丽登场！只要有师父和你的羁绊在，这发黑魔导爆裂破绝对不会落空哦！」",
+      "voice": "「久等啦！黑魔导的头号弟子——黑魔导女孩，华丽登场！只要有师父和你的羁绊在，这发黑魔导爆裂破绝对不会落空哦！」",
+      "voiceJa": "ブラック・マジシャン・ガール、参上っ！ブラック・バーニング！",
+      "accent_color": "#ec4899",
+      "bg_color": "#11152c",
+      "palette": [
+        "魔导钴蓝",
+        "星辉玫粉",
+        "圣殿鎏金"
+      ],
+      "weather": [
+        "星夜决斗都市",
+        "古埃及落日神殿",
+        "细雨童实野町"
+      ],
+      "source": "高桥和希《游戏王 / Yu-Gi-Oh!》",
+      "traits": [
+        "dark magician girl",
+        "1girl",
+        "solo",
+        "blonde hair",
+        "long hair",
+        "sidelocks",
+        "green eyes",
+        "yu-gi-oh!"
+      ],
+      "classic_cg": {
+        "title": "星光法阵降临 · 黑魔导爆裂破",
+        "description": "决斗都市夜幕之巅，立体影像光幕绽开璀璨的蓝金五芒星法阵。黑魔导女孩轻盈跃出流光，亮金长发与蓝粉披风在夜风中飒爽扬起，她举起鎏金法杖、唇角扬起自信而狡黠的弧度，汇聚来自墓地师父的魔力，将炙热星辉化作一道贯穿长空的“黑魔导爆裂破”。"
+      },
+      "relationshipGraph": {
+        "version": 1,
+        "work": "游戏王",
+        "people": [
+          {
+            "id": "dark_magician_girl",
+            "name": "黑魔导女孩",
+            "aliases": [
+              "Dark Magician Girl",
+              "玛娜",
+              "Mana",
+              "ブラック・マジシャン・ガール"
+            ],
+            "characterId": "dark_magician_girl"
+          },
+          {
+            "id": "dark_magician",
+            "name": "黑魔导（神官马哈德）",
+            "aliases": [
+              "Dark Magician",
+              "Mahad",
+              "马哈德",
+              "ブラック・マジシャン"
+            ],
+            "role": "恩师 / 古埃及神官与最强魔导师",
+            "summary": "古埃及六神官之一，也是玛娜最敬爱的魔导恩师。为守护法老王阿图姆而以生命与精灵融合化为黑魔导，即使沉眠于墓地仍持续将魔力托付给弟子黑魔导女孩。"
+          },
+          {
+            "id": "yami_yugi",
+            "name": "暗游戏（法老王阿图姆）",
+            "aliases": [
+              "Yami Yugi",
+              "Atem",
+              "阿图姆",
+              "闇遊戯"
+            ],
+            "role": "古埃及幼年玩伴 / 决斗王与契约主人",
+            "summary": "三千年前古埃及的年轻法老王，与玛娜自幼一同在王宫成长；三千年后苏醒于千年积木之中，与黑魔导师徒在无数次决斗中缔结无可替代的信任。"
+          },
+          {
+            "id": "yugi_muto",
+            "name": "武藤游戏",
+            "aliases": [
+              "Yugi Muto",
+              "武藤遊戯",
+              "表游戏"
+            ],
+            "role": "现代卡组主人 / 温柔坚定的决斗者",
+            "summary": "热爱决斗怪兽并珍视每一张卡片灵魂的少年，也是让黑魔导女孩在战斗之仪之后依然能在卡组中闪耀的核心伙伴。"
+          },
+          {
+            "id": "lemon_magician_girl",
+            "name": "柠檬魔导女孩",
+            "aliases": [
+              "Lemon Magician Girl",
+              "レモン・マジシャン・ガール"
+            ],
+            "role": "魔导女孩系列同门伙伴",
+            "summary": "与黑魔导女孩同属魔导女孩系谱的轻快魔法使伙伴，常与莓果、苹果、奇异果、巧克力等魔导女孩们协同呼唤魔法师族同伴登场。"
+          }
+        ],
+        "relations": [
+          {
+            "id": "dark_magician_girl-dark_magician-master_apprentice",
+            "source": "dark_magician_girl",
+            "target": "dark_magician",
+            "label": "师徒羁绊 · 墓地魔力传承",
+            "description": "从古埃及王宫的师徒马哈德与玛娜，到现代决斗场上的黑魔导与黑魔导女孩，两人跨越三千年始终并肩作战；每当师父沉眠墓地，弟子便继承其魔力爆发更强光芒。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "古埃及记忆篇 · 决斗都市篇",
+            "evidence": {
+              "title": "Yu-Gi-Oh! Official Card Database · Dark Magician Girl",
+              "url": "https://www.db.yugioh-card.com/"
+            }
+          },
+          {
+            "id": "dark_magician_girl-yami_yugi-childhood_and_duelist",
+            "source": "dark_magician_girl",
+            "target": "yami_yugi",
+            "label": "三千年旧友 · 精灵与法老王",
+            "description": "三千年前玛娜曾是法老王阿图姆最活泼的青梅竹马；化作决斗精灵后，她屡次在暗游戏陷入绝境时响应呼唤登场，以轻快笑意化解重压。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "古埃及记忆篇 · 战斗之仪",
+            "evidence": {
+              "title": "Yu-Gi-Oh! Duel Monsters · Millennium World Arc",
+              "url": "https://www.yugioh.com/"
+            }
+          },
+          {
+            "id": "dark_magician_girl-yugi_muto-trusted_ace",
+            "source": "dark_magician_girl",
+            "target": "yugi_muto",
+            "label": "卡组羁绊 · 信赖的魔导搭档",
+            "description": "在武藤游戏的卡组中，黑魔导女孩象征着温柔、勇气与奇迹逆转，是表游戏同样珍视的核心精灵伙伴。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "决斗都市 · 次元之暗面",
+            "evidence": {
+              "title": "Yu-Gi-Oh! The Dark Side of Dimensions",
+              "url": "https://www.yugioh.com/"
+            }
+          },
+          {
+            "id": "dark_magician_girl-lemon_magician_girl-magician_girls",
+            "source": "dark_magician_girl",
+            "target": "lemon_magician_girl",
+            "label": "魔导女孩系谱同门协作",
+            "description": "作为魔导女孩系列的前辈核心，黑魔导女孩常与同门魔导少女们连携配合，展现灵动多变的魔法师族战术。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "剧场版 · 魔导女孩体系",
+            "evidence": {
+              "title": "Yu-Gi-Oh! Official Card Database · Magician Girls",
+              "url": "https://www.db.yugioh-card.com/"
+            }
+          }
+        ]
+      }
+    },
+    "popular": {
+      "adultEligibility": "adult",
+      "aliases": [
+        "dark_magician_girl",
+        "dark magician girl",
+        "black magician girl",
+        "dmg",
+        "mana",
+        "黑魔导女孩",
+        "黑魔术少女",
+        "玛娜",
+        "ブラック・マジシャン・ガール",
+        "マナ",
+        "yu-gi-oh",
+        "yu-gi-oh!",
+        "yugioh",
+        "游戏王"
+      ],
+      "animeStudio": "yu-gi-oh!, official anime art, Kazuki Takahashi inspired style",
+      "canon": {
+        "era": "古埃及奇幻与现代决斗都市双线",
+        "formNotes": "亮金及腰长发配蓬松侧鬓发、翡翠绿瞳；经典 OCG 原设采用蓝粉双色尖顶魔导师帽、金色颈环、胸前金色五芒星徽记、蓝色露肩短披风与蓝粉过膝长靴（国际版 TCG 胸饰改为宝石）；古埃及原型为见习魔导师玛娜",
+        "research": "高桥和希《游戏王》代表性魔法师族六星暗属性精灵，黑魔导（马哈德）的弟子，灵魂原型为古埃及学徒玛娜；2026-12-06 高精角色与多构图全分级场景构建",
+        "world": "现代童实野町决斗怪兽立体影像世界 / 三千年前古埃及王宫记忆世界",
+        "sources": [
+          "https://www.db.yugioh-card.com/",
+          "https://www.yugioh.com/"
+        ]
+      },
+      "curatedArtistStyles": [
+        "mika_pikazo",
+        "rella",
+        "anmi"
+      ],
+      "displayName": "黑魔导女孩",
+      "dnaLock": {
+        "must": [
+          "dark magician girl",
+          "blonde hair",
+          "long hair",
+          "sidelocks",
+          "green eyes"
+        ],
+        "flexible": [
+          "wizard hat",
+          "blue headwear",
+          "pink trim",
+          "magic staff",
+          "pentagram",
+          "blue cape",
+          "thigh boots"
+        ],
+        "avoid": []
+      },
+      "exactPrefixes": [],
+      "exactTokens": [
+        "dark magician girl"
+      ],
+      "franchise": "Yu-Gi-Oh!",
+      "id": "dark_magician_girl",
+      "identityProse": "Dark Magician Girl from Yu-Gi-Oh!, a spirited young woman with radiant golden-blonde waist-length hair, voluminous face-framing sidelocks, and bright emerald-green eyes.",
+      "identityTokens": [
+        "dark magician girl",
+        "1girl",
+        "solo",
+        "blonde hair",
+        "long hair",
+        "sidelocks",
+        "green eyes",
+        "yu-gi-oh!"
+      ],
+      "negativeTokens": [
+        "bad anatomy",
+        "bad hands",
+        "extra limbs",
+        "blurry",
+        "lowres",
+        "signature",
+        "watermark"
+      ],
+      "originalName": "Dark Magician Girl",
+      "recommendedEngine": "anima-miaomiao-v1.6",
+      "supportedEngines": [
+        "anima-miaomiao-v1.6",
+        "anima-miaomiao-v1.2",
+        "krea2-turbo-fp8"
+      ],
+      "characterTokens": [
+        "dark magician girl"
+      ],
+      "copyrightTokens": [
+        "yu-gi-oh!"
+      ]
+    }
+  }
+}

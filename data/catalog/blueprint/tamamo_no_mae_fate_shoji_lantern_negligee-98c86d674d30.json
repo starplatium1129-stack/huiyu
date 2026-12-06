@@ -1,0 +1,62 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
+  "revision": 1,
+  "sortOrder": 19124,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 纸灯和室微解绯纱的良妻侍奉",
+    "category": "私密内衣",
+    "action": "跪坐于暖黄纸灯映照的榻榻米矮几旁，绯红半透纱袍滑落双肩，手执酒壶含羞斟酒",
+    "location": "障子木门微掩、点着柔和行灯的静谧传统和室",
+    "timeOfDay": "深夜",
+    "lighting": "低矮木框和纸行灯散发暖橘柔光，将半透绯纱与蕾丝边勾勒得朦胧撩人",
+    "camera": "medium shot, eye-level tatami framing, warm paper lantern glow",
+    "mood": "微醺暧昧、温柔顺从又暗藏撩人诱惑的和室静夜",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "vn_event_cg",
+    "animaStyleHint": "vn_event_cg",
+    "description": "静谧和室内飘荡着淡淡清酒与线香气息，一盏和纸行灯在榻榻米上铺开温暖琥珀光晕。玉藻前换下繁复和服，只披着一件松松系带的半透绯红真丝纱袍，双肩衣襟自然滑落，露出内里点缀红丝带的象牙白蕾丝内衣与精致锁骨。她跪坐在矮几旁，纤手执白瓷酒壶为你斟满清酒，微醺的脸颊泛起动人绯红，轻声笑着抬眸看你。",
+    "outfitId": "fox_silk_negligee",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "tatami_room",
+      "paper_lantern",
+      "sake",
+      "lingerie",
+      "sheer_robe",
+      "blush",
+      "alluring",
+      "r15"
+    ],
+    "promptTokens": [
+      "medium shot",
+      "kneeling seiza on tatami mat",
+      "pouring sake from porcelain tokkuri flask into cup on low wooden table",
+      "sheer red silk robe slipping off bare shoulders",
+      "coy seductive smile",
+      "warm tipsy blush",
+      "looking at viewer",
+      "warm glowing Japanese andon paper floor lamp",
+      "traditional shoji sliding doors",
+      "intimate midnight amber atmosphere"
+    ],
+    "negativeTokens": [
+      "straw hat",
+      "bikini",
+      "armor"
+    ],
+    "promptProse": "Kneeling gracefully on woven tatami mats beside a low lacquered table bathed in the amber glow of a traditional paper floor lamp, Tamamo-no-Mae pours sake from a white porcelain flask. Her sheer crimson silk robe slips loosely off both bare shoulders over delicate ivory lace lingerie as she glances up with a tipsy blush and coy, enchanting smile.",
+    "animaCaption": "Kneeling on a lantern-lit tatami mat beside a low table, she pours sake as her sheer crimson silk robe slips off her shoulders over ivory lace lingerie, glancing up with a warm blush and alluring smile.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

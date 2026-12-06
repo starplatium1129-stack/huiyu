@@ -1,0 +1,33 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/standard",
+  "revision": 1,
+  "sortOrder": 4237,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "standard",
+      "name": "水天日光·青蓝和风魔导巫女装（默认）",
+      "default": true,
+      "isDefault": true,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her signature cobalt-blue open-shoulder Caster kimono trimmed in gold over flowing white wide furisode under-sleeves fastened with crimson ribbon ties, cinched by an ornate crimson-and-gold obi sash with braided cords and golden bells over a pleated navy-and-red mini hakama skirt, finished with a crimson bow hair ornament, white tabi socks with red ties, and wooden zori sandals.",
+      "tokens": [
+        "japanese clothes",
+        "blue kimono",
+        "off-shoulder kimono",
+        "white wide sleeves",
+        "red ribbon",
+        "red obi",
+        "gold tassels",
+        "pleated mini hakama",
+        "hair ornament",
+        "white tabi",
+        "zori sandals"
+      ]
+    }
+  }
+}

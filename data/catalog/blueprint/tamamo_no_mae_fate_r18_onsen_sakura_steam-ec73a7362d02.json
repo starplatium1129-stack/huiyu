@@ -1,0 +1,73 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_r18_onsen_sakura_steam",
+  "revision": 1,
+  "sortOrder": 19126,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_r18_onsen_sakura_steam",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 露天红叶温泉的氤氲玉肌",
+    "category": "水光湿身",
+    "action": "赤身倚靠月夜露天岩池温润石沿，湿润樱发贴附肩胸，尾尖轻搭池畔石块含情招手",
+    "location": "漂浮红叶与樱瓣、石灯笼微明的秘境露天温泉",
+    "timeOfDay": "深夜",
+    "lighting": "石灯笼暖黄烛火穿透氤氲白雾形成柔和逆光，冷银月光与水波反光映亮湿润肌肤",
+    "camera": "wide medium shot, low water-level angle, glowing backlit steam",
+    "mood": "慵懒妩媚、雾气与暖泉包裹下的极致亲密放松",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "深山秘汤的露天岩池腾起细腻暖雾，水面漂浮着零星红枫叶与淡粉花瓣。卸下全部织袍的玉藻前将微湿的樱粉长发拢在肩头，饱满细腻的玉肌在温泉热气里透出诱人的桃红晕色，毛茸茸的大狐尾小心地搭在池畔暖石上免得彻底浸湿。她在水汽朦胧与石灯暖光中轻倚池沿，琥珀金瞳满含柔情与撒娇意韵，朝你伸出湿润微红的手臂。",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "onsen",
+      "hot_spring",
+      "steam",
+      "wet_skin",
+      "maple_leaves",
+      "nude",
+      "lantern_light",
+      "r18"
+    ],
+    "promptTokens": [
+      "wide medium shot",
+      "low water-level angle",
+      "reclining against wet natural hot spring rocks",
+      "wet peach-pink hair clinging to bare shoulders",
+      "glistening water droplets on flushed skin",
+      "fluffy pink fox tail resting carefully on smooth poolside stone",
+      "warm inviting affectionate smile",
+      "parted lips",
+      "looking at viewer",
+      "steaming open-air Japanese onsen with floating red maple leaves",
+      "glowing stone garden lantern and moonlit mist",
+      "shimmering water light reflections"
+    ],
+    "negativeTokens": [
+      "kimono",
+      "bikini",
+      "towel"
+    ],
+    "promptProse": "Framed at low water level across a secluded moonlit open-air Japanese hot spring dotted with floating crimson maple leaves, Tamamo-no-Mae leans against smooth wet boulders as warm stone-lantern light illuminates the rising mist and ripples across her glistening skin.",
+    "animaCaption": "Reclining completely naked at the rocky edge of a steaming moonlit open-air onsen with her fluffy pink fox tail resting on the poolside stone, wet peach-pink hair clings to her flushed bare breasts and collarbones in warm lantern-lit mist.",
+    "nsfwTokens": [
+      "nude",
+      "naked",
+      "bare breasts",
+      "nipples",
+      "wet skin",
+      "submerged waist",
+      "red hair ribbon",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely naked in the steaming open-air hot spring wearing only her slender red hair cord beside her fox ears, her flushed bare breasts and glistening collarbones rise gracefully above the warm translucent water.",
+    "compositionIntent": "single"
+  }
+}

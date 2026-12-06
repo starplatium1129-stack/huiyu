@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_mirror_ear_grooming",
+  "revision": 1,
+  "sortOrder": 19125,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_mirror_ear_grooming",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 梳妆铜镜前轻理狐尾与蕾丝系带",
+    "category": "亲密时刻",
+    "action": "坐于古典漆木梳妆镜前轻梳蓬松大狐尾，从镜面撞见你的目光时红着脸回眸轻笑",
+    "location": "烛光摇曳的古典和风木造寝室梳妆台前",
+    "timeOfDay": "深夜",
+    "lighting": "梳妆台两侧暖金烛火在镜面反射柔光，映出蕾丝细节与柔滑肩背曲线",
+    "camera": "medium shot, mirror reflection composition, warm candlelight",
+    "mood": "私密娇羞、镜中对视间满溢撒娇情调的心动一刻",
+    "adult": false,
+    "sampleRating": "R15",
+    "allowRepeatedSubject": true,
+    "kreaStyleHint": "moody_night_scene",
+    "animaStyleHint": "moody_night_scene",
+    "description": "深夜寝室烛影轻晃，古典红漆梳妆台镜面泛着柔和微光。刚沐浴完毕的玉藻前穿着半敞的绯红真丝薄纱寝衣与象牙白蕾丝内衣，正端坐在镜前用木梳仔细打理怀里毛茸茸的樱粉大狐尾。冷不防从镜中看见倚在门边微笑注视着她的你，她头顶两只狐耳“唰”地竖起，耳尖与双颊瞬间染上桃红，却故意往后靠了靠——「偷看这么久，作为惩罚……今晚要帮小玉把尾巴梳到发亮才行哦♡」",
+    "outfitId": "fox_silk_negligee",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "dressing_table",
+      "mirror_reflection",
+      "brushing_tail",
+      "lingerie",
+      "candlelight",
+      "blush",
+      "teasing",
+      "r15"
+    ],
+    "promptTokens": [
+      "medium shot",
+      "sitting before traditional lacquered Japanese dressing mirror",
+      "mirror reflection showing her front and back",
+      "holding wooden comb grooming her fluffy pink fox tail in her lap",
+      "sheer red silk robe parted over ivory lace lingerie",
+      "flustered teasing smile",
+      "warm blush",
+      "eye contact through mirror",
+      "flickering warm bedside candles",
+      "intimate traditional Japanese bedroom interior"
+    ],
+    "negativeTokens": [
+      "straw hat",
+      "bikini",
+      "armor"
+    ],
+    "promptProse": "Composed in a widescreen mirror reflection shot inside a candlelit Japanese bedroom, Tamamo-no-Mae sits before an antique lacquered dressing mirror gently combing her plush pink fox tail across her lap. With her translucent crimson silk robe parted loosely over ivory floral lace lingerie, she meets the viewer's gaze in the mirror with flushed cheeks and a teasing, flustered smile.",
+    "animaCaption": "Sitting before a candlelit antique Japanese dressing mirror while combing her fluffy pink fox tail in her lap, she catches the viewer's eyes in the mirror with a flustered blush and playful smile.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

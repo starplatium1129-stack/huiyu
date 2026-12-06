@@ -1,0 +1,30 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/bridal_shiromuku",
+  "revision": 1,
+  "sortOrder": 4240,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "bridal_shiromuku",
+      "name": "良妻花嫁·圣洁白无垢和服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "礼服盛装",
+      "prose": "An immaculate traditional Japanese bridal shiromuku crafted from luminous ivory-white silk embroidered with subtle silver cranes and sakura blossoms, lined in vivid vermilion along the collar and sweeping cuffs, secured with a gilded white-and-scarlet brocade obi and ornamental kaiken, complemented by delicate white floral hairpins around her fox ears and white zori.",
+      "tokens": [
+        "shiromuku",
+        "white bridal kimono",
+        "red kimono lining",
+        "gold embroidery",
+        "white brocade obi",
+        "floral hair ornament",
+        "white tabi",
+        "white zori"
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_heian_sakura_corridor",
+  "revision": 1,
+  "sortOrder": 19118,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_heian_sakura_corridor",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 平安京夜樱回廊与三尾华仪",
+    "category": "和风奇幻",
+    "action": "身着层叠十二单漫步朱漆回廊，三尾轻曳伴随幽蓝狐火于夜樱树下回眸微笑",
+    "location": "垂樱盛放、灯笼长明的平安京寝殿朱漆木回廊",
+    "timeOfDay": "深夜",
+    "lighting": "暖金纸灯笼与飘浮青蓝狐火交织映亮华丽金锦十二单，满月银辉洒满古京飞檐",
+    "camera": "wide shot, rule of thirds, architectural corridor depth, lantern backlighting",
+    "mood": "妖娆典雅、梦回平安盛世的绝代狐神华贵氛围",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "fantasy_painting",
+    "animaStyleHint": "fantasy_painting",
+    "description": "满月高悬平安京夜空，古老寝殿外的垂枝夜樱落英缤纷。身披三破层叠十二单的玉藻前沿着朱漆木回廊缓步而行，绯白金彩丝绸拖曳出华贵光影，身后三根蓬松樱粉大狐尾轻轻摇曳。数团幽微柔和的青金狐火环绕在她指尖与纸灯笼之间，她微微侧首望来，琥珀金瞳满是跨越千年仍不曾褪色的魅惑与温柔。",
+    "outfitId": "ascension_junihitoe",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "iconic",
+      "story"
+    ],
+    "sceneTags": [
+      "heian_palace",
+      "night_sakura",
+      "foxfire",
+      "junihitoe",
+      "wooden_corridor",
+      "lanterns",
+      "full_moon",
+      "regal"
+    ],
+    "promptTokens": [
+      "wide shot",
+      "rule of thirds",
+      "walking gracefully along lacquered palace veranda",
+      "three plush pink fox tails",
+      "floating ethereal blue-gold foxfire wisps",
+      "cascading weeping cherry blossoms at night",
+      "glowing traditional paper lanterns",
+      "full moon over traditional Japanese tiled eaves",
+      "serene alluring smile",
+      "looking at viewer",
+      "rich painterly nocturnal lighting"
+    ],
+    "negativeTokens": [
+      "modern clothes",
+      "straw hat"
+    ],
+    "promptProse": "Framed off-center in a rich widescreen panorama along the lacquered wooden veranda of a Heian imperial pavilion at night, Tamamo-no-Mae glides beneath cascading moonlit weeping cherry trees in her layered vermilion-and-gold junihitoe. Three plush pink fox tails fan gracefully behind her amidst drifting blue-gold foxfire wisps and warm paper lantern light.",
+    "animaCaption": "Walking along a lantern-lit Heian palace corridor under blooming night cherry trees and a full moon, she wears her layered ceremonial junihitoe surrounded by three fluffy fox tails and glowing foxfire wisps.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

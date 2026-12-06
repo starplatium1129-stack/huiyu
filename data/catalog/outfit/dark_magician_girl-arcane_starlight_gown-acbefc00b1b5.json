@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/arcane_starlight_gown",
+  "revision": 1,
+  "sortOrder": 4232,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "arcane_starlight_gown",
+      "name": "星穹夜宴蓝金露肩礼裙",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "礼服盛装",
+      "prose": "An opulent deep-sapphire velvet and sheer starlight-tulle evening gown with an off-shoulder sweetheart neckline, delicate golden constellation embroidery across the fitted bodice, a high thigh slit revealing sheer starry thigh-high stockings, midnight-blue velvet opera gloves, dangling gold star earrings, and slender metallic strappy heels.",
+      "tokens": [
+        "evening gown",
+        "blue dress",
+        "off-shoulder dress",
+        "sweetheart neckline",
+        "gold embroidery",
+        "high slit",
+        "velvet opera gloves",
+        "star earrings",
+        "sheer thighhighs",
+        "strappy heels"
+      ]
+    }
+  }
+}

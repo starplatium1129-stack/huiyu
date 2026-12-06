@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/fox_silk_negligee",
+  "revision": 1,
+  "sortOrder": 4243,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "fox_silk_negligee",
+      "name": "九尾绯纱·和风真丝蕾丝寝衣",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密寝衣",
+      "prose": "A translucent crimson-and-ivory sheer silk kimono-inspired dressing robe loosely tied with a soft sash and slipping off both bare shoulders, revealing a delicate ivory floral lace bralette with tiny red satin bows, matching scalloped lace panties, sheer ivory thigh-high stockings held by red ribbon garters, and bare feet.",
+      "tokens": [
+        "sheer red silk robe",
+        "untied kimono robe",
+        "off shoulder",
+        "ivory lace bra",
+        "red satin bows",
+        "lace panties",
+        "garter belt",
+        "sheer white thighhighs",
+        "barefoot"
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_r18_hat_only_moonlit_bed",
+  "revision": 1,
+  "sortOrder": 19112,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_r18_hat_only_moonlit_bed",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 仅戴尖帽的月夜丝绸卧榻",
+    "category": "成人",
+    "action": "只戴蓝粉魔导师帽与金颈环全裸仰卧在深蓝丝绸被褥间，屈膝微展并泛红回望",
+    "location": "月色倾泻的深蓝丝绸大床卧房",
+    "timeOfDay": "深夜",
+    "lighting": "皎洁银白月光透过高窗纱幔洒在饱满肌肤与丝绸褶皱上，暖淡床头烛晕增添柔润质感",
+    "camera": "from above, cowboy shot, overhead intimate framing",
+    "mood": "反差魅惑、俏皮又毫不设防的深情献身",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "褪去整套繁复魔导袍、护腕与长靴，她唯独俏皮地留下了那顶标志性的蓝粉宽檐魔导师帽与颈间细金环。清冽月色穿透纱帘，洒在凌乱的深蓝缎面床单与她泛起淡淡绯红的凝脂肌肤上。黑魔导女孩屈膝仰卧于枕间，亮金长发在深蓝丝绸上铺散开来，一手轻抚帽檐、呼吸微促地凝望着俯身靠近的你，眼中满是羞怯而炽热的纵容。",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "1152x1536",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "bedroom",
+      "hat_only",
+      "moonlight",
+      "satin_sheets",
+      "lying_on_back",
+      "nude",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "from above",
+      "cowboy shot",
+      "bedroom",
+      "midnight blue satin sheets",
+      "lying on back",
+      "knees up",
+      "hand touching hat brim",
+      "blush",
+      "parted lips",
+      "affectionate longing gaze",
+      "looking up at viewer",
+      "soft silver moonlight through sheer curtains",
+      "warm subtle bedside glow"
+    ],
+    "negativeTokens": [],
+    "promptProse": "Viewed from above on a wide bed draped in rumpled midnight-blue satin sheets bathed in silver moonlight, Dark Magician Girl reclines on her back with her knees loosely bent and golden hair fanning across the pillows, gazing up at the viewer with flushed cheeks and parted lips.",
+    "animaCaption": "Seen from above reclining on rumpled midnight-blue satin sheets in soft silver moonlight, she lies completely naked except for her oversized blue-and-pink wizard hat and gold collar ring, knees bent as she touches her hat brim and looks up with flushed cheeks and parted lips.",
+    "nsfwTokens": [
+      "nude",
+      "naked",
+      "wearing only wizard hat",
+      "blue wizard hat",
+      "pink trim",
+      "gold choker",
+      "bare breasts",
+      "nipples",
+      "bare legs",
+      "spread thighs",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely naked except for her iconic oversized blue-and-pink pointed wizard hat and slender gold neck ring, her bare breasts, flushed collarbones, and slender torso catch the luminous moonlight above the loosely parted satin sheets.",
+    "compositionIntent": "single"
+  }
+}

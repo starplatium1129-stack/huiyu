@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/duel_academy_uniform",
+  "revision": 1,
+  "sortOrder": 4231,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "duel_academy_uniform",
+      "name": "决斗学院·欧西里斯红制服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "校园日常",
+      "prose": "A crisp crimson-red Duel Academy cropped blazer with white lapels, gold cuff piping, and a small gold star pin worn open over a fitted white collared shirt with a rose-pink ribbon bow, paired with a charcoal-navy pleated miniskirt, navy thigh-high socks with pink top bands, and polished dark brown loafers.",
+      "tokens": [
+        "school uniform",
+        "red blazer",
+        "white shirt",
+        "pink ribbon",
+        "pleated miniskirt",
+        "navy skirt",
+        "thighhighs",
+        "striped thighhighs",
+        "brown loafers"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/nsfw_nude",
+  "revision": 1,
+  "sortOrder": 4244,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "nsfw_nude",
+      "name": "卸衣解带·玉狐全裸态（无着装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "场景衣装状态",
+      "prose": "Completely free of kimono robes, obi sashes, stockings, and sandals, wearing only a slender crimson silk hair ribbon nestled beside her fox ears and a thin gold bell anklet, with smooth bare shoulders, bare breasts, fluffy pink fox tail, bare legs, and barefoot.",
+      "tokens": [
+        "nude",
+        "completely nude",
+        "red hair ribbon",
+        "gold bell anklet",
+        "bare shoulders",
+        "bare breasts",
+        "bare legs",
+        "barefoot"
+      ]
+    }
+  }
+}

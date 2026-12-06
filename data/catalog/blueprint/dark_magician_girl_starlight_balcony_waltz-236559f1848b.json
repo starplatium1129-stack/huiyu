@@ -1,0 +1,61 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_starlight_balcony_waltz",
+  "revision": 1,
+  "sortOrder": 19108,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_starlight_balcony_waltz",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 星穹露台蓝金礼裙回眸",
+    "category": "盛装礼宴",
+    "action": "戴丝绒长手套的指尖轻抚大理石露台栏杆，在流星划过夜空之际含笑回眸",
+    "location": "星光璀璨的古典石雕夜宴高台露台",
+    "timeOfDay": "深夜",
+    "lighting": "清冷银蓝星月光勾勒肩颈与礼裙裙摆，背后宴会大厅玻璃门透出柔和鎏金暖光",
+    "camera": "medium full shot, looking back over shoulder, graceful diagonal framing",
+    "mood": "浪漫梦幻、难得一见的典雅心动瞬间",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "moody_night_scene",
+    "animaStyleHint": "moody_night_scene",
+    "description": "舞厅内的弦乐声在微风中化作温柔背景。换上一袭深蓝丝绒与星纱露肩礼裙的黑魔导女孩独自走上露台透气，星辰刺绣随着裙摆轻晃泛起碎光。听到你推开落地玻璃门的动静，她扶着冰凉的大理石栏杆缓缓回眸，夜风撩起金色发丝与耳畔星坠，平日俏皮的眼中此刻满是澄澈温柔——「下一支曲子，可以只留给我吗？」",
+    "outfitId": "arcane_starlight_gown",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "balcony",
+      "starry_night",
+      "meteor_shower",
+      "evening_gown",
+      "looking_back",
+      "romantic",
+      "moonlight"
+    ],
+    "promptTokens": [
+      "medium full shot",
+      "looking back over shoulder",
+      "hand resting on marble balustrade",
+      "graceful standing posture",
+      "tender enchanting smile",
+      "grand stone terrace at night",
+      "meteor shower across deep indigo sky",
+      "warm ballroom light spilling from behind",
+      "silver moonlight rim light",
+      "flowing blonde hair in night breeze"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Stepping onto a moonlit marble balcony beneath a shimmering meteor shower, Dark Magician Girl rests her velvet-gloved hand on the stone balustrade and turns gracefully back over her shoulder. Wearing her sapphire-and-gold off-shoulder starlight gown, warm ballroom light behind her balances the cool celestial rim light along her flowing blonde hair and gentle smile.",
+    "animaCaption": "Standing on a stone balcony beneath a starry night sky with warm ballroom light behind her, she rests one gloved hand on the marble railing and glances gracefully back over her shoulder.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_noble_phantasm_mirror",
+  "revision": 1,
+  "sortOrder": 19117,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_noble_phantasm_mirror",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 水天日光天照八野镇石降临",
+    "category": "剧情任务",
+    "action": "凌空轻舞于泛起金波的水面之上，催动身后旋转的古铜神镜绽放樱雨与日轮咒光",
+    "location": "暮色朱红鸟居环绕的古老神社镜池结界",
+    "timeOfDay": "黄昏",
+    "lighting": "背后旋转古铜神镜迸发炽热金白日光法阵，樱瓣与绯红鸟居边缘映满耀眼流光",
+    "camera": "dynamic low angle, wide shot, dramatic foreshortening, radial magical framing",
+    "mood": "华美庄严、兼具神性辉光与灵狐轻盈舞姿的宝具解放瞬间",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "anime_promo_art",
+    "animaStyleHint": "anime_promo_art",
+    "description": "黄昏浸染的古神社镜池表面骤然荡开一圈圈金白涟漪，朱红鸟居在灵力之风中映出绚丽光晕。玉藻前轻盈凌空起舞，青蓝振袖与雪白宽袖翻飞如蝶，毛茸茸的樱粉大狐尾随魔力舒展。她身后巨大的古老铜镜缓缓旋转，迸发出万道璀璨日轮光纹与漫天飞舞的绯樱花瓣与符箓，笑意既狡黠甜美又透出天照分灵的绝世华彩。",
+    "outfitId": "standard",
+    "recommendedSize": "1344x768",
+    "coverageTags": [
+      "iconic",
+      "story"
+    ],
+    "sceneTags": [
+      "noble_phantasm",
+      "sacred_mirror",
+      "shinto_shrine",
+      "torii_gate",
+      "cherry_blossoms",
+      "magic_circle",
+      "water_ripples",
+      "dynamic"
+    ],
+    "promptTokens": [
+      "wide shot",
+      "low angle",
+      "dynamic floating dance pose",
+      "arms gracefully outstretched",
+      "large ornate floating bronze sacred mirror behind her",
+      "radiant golden sun magic circle",
+      "swirling cherry blossom petals",
+      "floating paper ofuda talismans",
+      "luminous golden water ripples below",
+      "vermilion shinto torii gates in twilight mist",
+      "confident enchanting smile",
+      "looking at viewer",
+      "windswept pink hair and fluffy fox tail",
+      "dramatic radiant backlighting"
+    ],
+    "negativeTokens": [],
+    "promptProse": "Captured in a sweeping low-angle widescreen action shot above a glowing shrine mirror pool at twilight, Tamamo-no-Mae floats gracefully in mid-dance as a huge ornate bronze sacred mirror revolves behind her in a blaze of golden sun runes. Swirling cherry blossom petals and glowing paper talismans spiral through the twilight air around vermilion torii gates while her cobalt-and-white sleeves billow dramatically.",
+    "animaCaption": "Floating in a graceful dynamic dance above golden shrine water ripples at twilight, she unleashes a radiant rotating bronze sacred mirror behind her amidst swirling cherry blossoms and glowing talismans.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

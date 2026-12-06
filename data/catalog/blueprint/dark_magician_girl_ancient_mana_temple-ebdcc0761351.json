@@ -1,0 +1,65 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_ancient_mana_temple",
+  "revision": 1,
+  "sortOrder": 19104,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_ancient_mana_temple",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 古埃及星夜神殿与玛娜的祈愿",
+    "category": "奇幻",
+    "action": "立于古埃及砂岩回廊柱间，双手轻捧悬浮金色魔导光球仰望星河",
+    "location": "俯瞰尼罗河星夜的古埃及王宫砂岩神殿回廊",
+    "timeOfDay": "星夜",
+    "lighting": "掌心暖金魔力微光与神殿铜炉火光交织，深邃靛蓝银河与月色勾勒远景轮廓",
+    "camera": "wide shot, rule of thirds, atmospheric architectural framing",
+    "mood": "神秘庄严、带着三千年思念与祈愿的温柔辉光",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "fantasy_painting",
+    "animaStyleHint": "fantasy_painting",
+    "description": "三千年前的古埃及王宫高台之上，晚风掠过刻满象形文字的宏伟砂岩列柱，远方尼罗河在银河倒影下静静流淌。化回学徒玛娜装束的她赤足轻步于石阶之上，双手捧起一枚缓缓旋转的金色魔导光球。跳动的铜炉火光映亮她额间金饰与澄澈绿瞳，仿佛正将一份跨越千年的守护祈愿悄悄托付给星夜。",
+    "outfitId": "egyptian_mana",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "iconic",
+      "story"
+    ],
+    "sceneTags": [
+      "ancient_egypt",
+      "sandstone_temple",
+      "starry_sky",
+      "magic_orb",
+      "hieroglyphs",
+      "braziers",
+      "nile_vista",
+      "mystical"
+    ],
+    "promptTokens": [
+      "wide shot",
+      "rule of thirds",
+      "standing on temple terrace",
+      "holding floating golden magic orb",
+      "gentle wistful smile",
+      "ancient egyptian sandstone columns",
+      "carved hieroglyphs",
+      "flickering fire braziers",
+      "vast starry night sky",
+      "moonlit river valley in distance",
+      "warm golden rim lighting",
+      "drifting sand and starlight particles"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "modern clothes"
+    ],
+    "promptProse": "Framed off-center in a sweeping widescreen panorama along an ancient Egyptian sandstone colonnade overlooking a starlit desert river valley, Mana stands between carved hieroglyphic pillars cradling a hovering golden orb of arcane light. Warm amber glow from temple braziers contrasts against the deep indigo Milky Way overhead, catching the gold and turquoise accents of her linen priestess attire.",
+    "animaCaption": "Standing between towering sandstone pillars of an ancient Egyptian palace under a vast starry sky, she cups a softly glowing golden magic orb between her hands as warm brazier light touches her face.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

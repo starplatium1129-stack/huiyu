@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/summer_lancer_bikini",
+  "revision": 1,
+  "sortOrder": 4239,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "summer_lancer_bikini",
+      "name": "夏日枪狐·海滩蓝白比基尼与草帽",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "泳装度假",
+      "prose": "Her vibrant Tamamo Lancer swimwear pairing a sapphire-blue and white striped halter bikini accented with coral-red ribbon ties, an unbuttoned sheer white resort shirt slipping loosely off one shoulder, a wide-brimmed woven straw sun hat with a blue ribbon perched neatly behind her fox ears, pink twintails tied with red bows, a beaded anklet, and white sandals.",
+      "tokens": [
+        "blue and white striped bikini",
+        "halter bikini",
+        "red ribbon ties",
+        "open white shirt",
+        "off shoulder",
+        "straw sun hat",
+        "twintails",
+        "beaded anklet",
+        "white sandals"
+      ]
+    }
+  }
+}

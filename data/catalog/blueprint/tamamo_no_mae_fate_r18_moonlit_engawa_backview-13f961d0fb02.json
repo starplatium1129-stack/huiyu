@@ -1,0 +1,74 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_r18_moonlit_engawa_backview",
+  "revision": 1,
+  "sortOrder": 19130,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_r18_moonlit_engawa_backview",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 月夜缘侧樱影下的全裸回眸",
+    "category": "私密温存",
+    "action": "赤足端坐于面向月夜樱庭的木造缘侧边缘，樱发偏垂一侧裸背与大狐尾轻曳，月华中含羞回眸",
+    "location": "面向月色樱花庭院的静谧和式木造缘侧廊檐",
+    "timeOfDay": "深夜",
+    "lighting": "银蓝月华逆光勾勒柔美背脊、腰窝与蓬松狐尾绒毛金边，室内温暖烛影轻轻补光",
+    "camera": "from behind, looking back over shoulder, wide medium shot, moonlight silhouette rim light",
+    "mood": "唯美静谧、如平安浮世绘般纯粹动人的深夜余韵",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "夜深人静，微风卷着几片淡粉夜樱花瓣掠过空无一人的木造缘侧。褪尽衣衫的玉藻前赤足轻坐于温润木廊边，柔顺的蜜桃樱粉长发拢向一侧香肩，令优美纤细的脊背、腰窝与饱满臀线在皎洁月色中如瓷器般泛着柔光，蓬松大狐尾随晚风微微摆动。听见身后的脚步声，她缓缓偏头回眸，微红的脸颊与琥珀眸光在月华里温柔得令人屏息。",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "1536x1152",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "engawa",
+      "moonlit_garden",
+      "night_sakura",
+      "back_view",
+      "looking_back",
+      "nude",
+      "artistic",
+      "r18"
+    ],
+    "promptTokens": [
+      "wide medium shot",
+      "from behind",
+      "looking back over shoulder",
+      "sitting barefoot along wooden engawa veranda edge",
+      "long peach-pink hair swept to one shoulder",
+      "fluffy pink fox tail swaying softly",
+      "soft tender blush",
+      "gentle loving smile",
+      "moonlit Japanese cherry blossom garden beyond veranda",
+      "drifting pale sakura petals",
+      "luminous silver moonlight rim light",
+      "subtle warm interior lantern fill",
+      "cinematic artistic framing"
+    ],
+    "negativeTokens": [
+      "kimono",
+      "bikini",
+      "straw hat"
+    ],
+    "promptProse": "Composed in a cinematic gallery widescreen frame along an open wooden engawa veranda overlooking a moonlit sakura garden, Tamamo-no-Mae sits barefoot amidst drifting cherry petals and glances gracefully back over her shoulder in luminous silver rim light with a tender, blushing smile.",
+    "animaCaption": "Sitting completely naked and barefoot on a wooden engawa veranda overlooking a moonlit cherry blossom garden, she sweeps her long pink hair over one shoulder and looks back with a gentle blushing smile as silver moonlight traces her bare back and fluffy fox tail.",
+    "nsfwTokens": [
+      "nude",
+      "completely nude",
+      "bare back",
+      "nude back view",
+      "sideboob",
+      "bare buttocks",
+      "barefoot",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely naked and barefoot on the moonlit wooden veranda with her peach-pink hair swept to one side, luminous silver moonlight traces her graceful bare back, slender waist, sideboob, bare hips, and plush pink fox tail.",
+    "compositionIntent": "single"
+  }
+}

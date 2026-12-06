@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_summer_lancer_beach",
+  "revision": 1,
+  "sortOrder": 19123,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_summer_lancer_beach",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 盛夏海岸枪狐阳伞与比基尼戏水",
+    "category": "夏日海滩",
+    "action": "肩扛彩条沙滩阳伞立于澄澈碧海浅浪中，松开白衬衫滑落一肩，俏皮眨眼散发夏日魅力",
+    "location": "碧海蓝天与巍峨积云相映的热带白沙海滩浅水区",
+    "timeOfDay": "正午",
+    "lighting": "通透炽烈的盛夏阳光洒在海面碎波与湿润锁骨水珠上，色彩鲜明饱满",
+    "camera": "cowboy shot, low angle, bright tropical sunlight rim light",
+    "mood": "热烈奔放、极具夏日枪狐诱惑与元气反差的轻度撩人",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "anime_key_visual",
+    "animaStyleHint": "anime_key_visual",
+    "description": "蔚蓝苍穹下耸立着雪白壮阔的盛夏积云，晶莹海浪轻拍细腻白沙。换上蓝白条纹比基尼与双马尾草帽灵基的「夏日枪狐」玉藻前将彩条沙滩遮阳伞飒爽地扛在肩头，未扣扣子的半透白色度假衬衫慵懒地滑落一侧香肩。细密海水珠沿着光洁锁骨与平坦小腹滑落，她单手叉腰朝你狡黠眨眼——「海边的玉藻可不会客气哦，御主准备好迎接盛夏的猛烈攻势了吗♡」",
+    "outfitId": "summer_lancer_bikini",
+    "recommendedSize": "1152x1536",
+    "coverageTags": [
+      "swimsuit"
+    ],
+    "sceneTags": [
+      "summer_beach",
+      "tamamo_lancer",
+      "bikini",
+      "beach_parasol",
+      "wet_skin",
+      "ocean_waves",
+      "playful",
+      "r15"
+    ],
+    "promptTokens": [
+      "cowboy shot",
+      "low angle",
+      "standing on sunlit tropical shoreline",
+      "resting colorful striped beach parasol over shoulder",
+      "hand on hip",
+      "playful confident wink",
+      "slight blush",
+      "looking at viewer",
+      "glistening water droplets on shoulders and collarbone",
+      "sparkling turquoise ocean waves",
+      "towering bright white summer cumulus clouds",
+      "vibrant clear tropical sunlight"
+    ],
+    "negativeTokens": [
+      "kimono",
+      "hakama",
+      "tabi"
+    ],
+    "promptProse": "Captured in a vibrant low-angle cowboy shot along a sparkling tropical shoreline under towering summer clouds, Tamamo-no-Mae in her Summer Lancer striped halter bikini, loose open white shirt, and straw sun hat rests a colorful beach parasol over one shoulder. Water droplets glisten across her sun-warmed skin as she places one hand on her hip and flashes a dazzling, teasing wink.",
+    "animaCaption": "Standing in sparkling turquoise surf under bright summer clouds with a striped beach parasol resting over her shoulder, she wears her blue-and-white striped bikini and loose white shirt with glistening droplets on her shoulders and gives a teasing wink.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

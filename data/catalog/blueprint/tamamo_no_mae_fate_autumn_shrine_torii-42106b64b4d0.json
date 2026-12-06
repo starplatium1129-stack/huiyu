@@ -1,0 +1,58 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_autumn_shrine_torii",
+  "revision": 1,
+  "sortOrder": 19119,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_autumn_shrine_torii",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 红叶千本鸟居的狡黠回眸",
+    "category": "和风奇幻",
+    "action": "拾级而上红叶映照的千本鸟居石阶，驻足回眸比出经典小狐狸手势俏皮一笑",
+    "location": "红枫如火、光影斑驳的古山神社千本鸟居长阶",
+    "timeOfDay": "午后",
+    "lighting": "秋日暖阳穿透朱红鸟居与红枫叶隙洒下斑驳金色斜光，烘托灵动温暖氛围",
+    "camera": "medium full shot, looking back over shoulder, leading-lines perspective",
+    "mood": "轻快俏皮、充满「Mikon♪」亲切活力的秋日参拜同行",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "light_novel_cover",
+    "animaStyleHint": "light_novel_cover",
+    "description": "深秋午后的山间神社铺满火红枫叶，一重重朱红鸟居沿着青苔石阶蜿蜒通向山顶。走在前头带路的玉藻前忽然轻快地转过身来，青蓝和风振袖随转身划出柔美弧线，蓬松樱粉大狐尾在身后俏皮晃动。她扬起手指比出标志性的小狐狸手势，亮晶晶的琥珀金瞳弯成月牙——「发什么呆呀御主，再走慢一点，小玉可要跑去前面偷吃团子咯♪」",
+    "outfitId": "standard",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "torii_tunnel",
+      "autumn_leaves",
+      "stone_stairs",
+      "fox_shadow_puppet",
+      "looking_back",
+      "playful",
+      "sunlight"
+    ],
+    "promptTokens": [
+      "medium full shot",
+      "looking back over shoulder",
+      "standing on mossy stone shrine steps",
+      "fox shadow puppet hand gesture",
+      "bright playful smile",
+      "small fang",
+      "fluffy fox tail swaying",
+      "endless tunnel of vermilion torii gates",
+      "drifting crimson maple leaves",
+      "dappled golden afternoon sunlight",
+      "leading lines depth perspective"
+    ],
+    "negativeTokens": [],
+    "promptProse": "Stopping partway up moss-edged stone steps inside a sunlit tunnel of vermilion torii gates framed by fiery autumn maple leaves, Tamamo-no-Mae turns cheerfully back over her shoulder. Raising one hand in a playful fox gesture with a bright smile and tiny fang, dappled golden afternoon light dances across her cobalt-blue kimono and fluffy pink tail.",
+    "animaCaption": "Pausing on sunlit stone steps inside a vermilion torii gate tunnel showered with autumn maple leaves, she turns back over her shoulder making a playful fox hand gesture with a bright cheerful smile.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

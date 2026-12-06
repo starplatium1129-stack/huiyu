@@ -1,0 +1,74 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_r18_lingerie_velvet_straddle",
+  "revision": 1,
+  "sortOrder": 19115,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_r18_lingerie_velvet_straddle",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 午夜蓝蕾丝与丝袜的贴身俯视",
+    "category": "成人",
+    "action": "在垂挂星纱的床榻上跨俯靠近，解开蓝粉蕾丝肩带，双手撑榻面羞红俯视镜头",
+    "location": "星纱帷幔低垂的私密卧房大床",
+    "timeOfDay": "深夜",
+    "lighting": "床畔柔暖琥珀壁灯勾勒微汗肌肤与半透丝袜光泽，蓝纱帷幔柔化背景景深",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
+    "mood": "大胆粘人、带着小恶魔般撒娇占有欲的近距离心跳",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "柔和的星纱帷幔隔绝了窗外夜色，床畔琥珀壁灯将卧榻映得暖意融融。黑魔导女孩轻盈地跨坐俯身凑近，双手撑在你身侧的丝绸床垫上，深蓝蕾丝内衣早已松开肩带滑落臂弯，修长双腿间仍穿着半透深蓝吊带过膝丝袜。金色长发垂落脸颊两侧轻拂你的视线，她面泛绯红、呼吸滚烫地俯视着你，嗓音软糯又带着几分得意——「这次可逃不掉了哦，要好好看着我才行。」",
+    "outfitId": "velvet_silk_lingerie",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "canopy_bed",
+      "pov",
+      "low_angle",
+      "looking_down",
+      "unclasped_lingerie",
+      "garter_stockings",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "low angle",
+      "pov",
+      "looking down at viewer",
+      "leaning over on canopy bed",
+      "hands braced on mattress",
+      "long blonde hair falling forward",
+      "flushed cheeks",
+      "parted lips",
+      "bold affectionate gaze",
+      "sheer starry bed curtains",
+      "warm amber bedside lamp lighting",
+      "intimate shallow depth of field"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Viewed from a dramatic low-angle first-person perspective beneath sheer starry canopy curtains, Dark Magician Girl leans closely over the viewer with hands braced on the rumpled mattress, her long golden hair cascading forward around her flushed face and passionate emerald eyes.",
+    "animaCaption": "Viewed from a low POV angle on a warmly lit canopy bed, she leans closely over the viewer with her blue lace bralette unclasped and slipped off her bare breasts while still wearing sheer midnight-blue garter thigh-high stockings.",
+    "nsfwTokens": [
+      "unclasped bra",
+      "blue lace bra slipping off",
+      "bare breasts",
+      "nipples",
+      "garter belt",
+      "sheer blue thighhighs",
+      "lingerie pulled aside",
+      "straddling pose",
+      "nsfw"
+    ],
+    "nsfwProse": "Her sapphire-and-pink sheer lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed as she leans close wearing only her silk garter belt and sheer midnight-blue thigh-high stockings.",
+    "compositionIntent": "single"
+  }
+}

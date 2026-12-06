@@ -1,0 +1,30 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/starry_resort_bikini",
+  "revision": 1,
+  "sortOrder": 4234,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "starry_resort_bikini",
+      "name": "星纹蓝粉荷叶边系带泳装",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "泳装度假",
+      "prose": "A playful cobalt-blue and rose-pink ruffled halter bikini accented with dainty gold star charms on the string ties, paired with a translucent lavender-blue chiffon sarong knotted low at one hip, a thin gold chain anklet, and beaded wristlets, barefoot.",
+      "tokens": [
+        "blue bikini",
+        "pink trim",
+        "frilled bikini",
+        "halterneck",
+        "side-tie bikini bottom",
+        "sheer sarong",
+        "gold anklet",
+        "barefoot"
+      ]
+    }
+  }
+}

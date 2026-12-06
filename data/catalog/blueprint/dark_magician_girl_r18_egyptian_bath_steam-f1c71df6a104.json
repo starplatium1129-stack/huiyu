@@ -1,0 +1,74 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_r18_egyptian_bath_steam",
+  "revision": 1,
+  "sortOrder": 19114,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_r18_egyptian_bath_steam",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 古埃及黄金浴池的雾气涟漪",
+    "category": "水光湿身",
+    "action": "半倚古埃及雪花石莲花浴池边缘，微湿金发贴附肩胸，雾气与水光映亮温热肌肤",
+    "location": "飘浮蓝睡莲与鎏金铜灯的古埃及王宫温泉浴殿",
+    "timeOfDay": "夜晚",
+    "lighting": "温暖火盆逆光穿透氤氲水汽，碧蓝池面折射波光映亮湿润肌肤与黄金项饰",
+    "camera": "wide medium shot, low water-level angle, luminous backlit steam",
+    "mood": "慵懒奢华、水汽氤氲中满溢柔情与亲昵的静夜沐浴",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "古埃及王宫深处的雪花石温泉浴殿蒸腾着淡淡莲香雾气，碧蓝池水上漂浮着几朵盛开的蓝睡莲。卸下全部织袍的她仅保留一枚镶嵌绿松石的黄金颈饰与臂环，赤身半倚在温润石阶边，修长双腿隐约没入清澈波纹之中。湿漉漉的亮金长发贴在泛红的肩颈与胸口，水珠沿着光滑肌肤缓缓滑落，她在摇曳火光里微笑着向你招手。",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "egyptian_bathhouse",
+      "steam",
+      "wet_skin",
+      "lotus_petals",
+      "nude",
+      "torchlight",
+      "water_reflection",
+      "r18"
+    ],
+    "promptTokens": [
+      "wide medium shot",
+      "low water-level angle",
+      "resting along alabaster bath edge",
+      "wet golden hair clinging to skin",
+      "glistening water droplets",
+      "soft warm blush",
+      "inviting tender smile",
+      "looking at viewer",
+      "steaming turquoise bathwater with floating blue lotus petals",
+      "ancient egyptian carved stone bathhouse",
+      "warm glowing oil lamps and backlit steam",
+      "shimmering water reflections on skin"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Framed at low water level across a steaming ancient Egyptian alabaster palace bathhouse dotted with floating blue lotus petals, Dark Magician Girl rests lazily against the warm stone rim as flickering oil lamps backlight the mist and ripple reflections across her glistening wet skin.",
+    "animaCaption": "Reclining naked at the alabaster edge of a steaming ancient Egyptian lotus bath wearing only a gold-and-turquoise collar and armlet, wet blonde hair clings to her flushed bare breasts and shoulders in warm backlit mist.",
+    "nsfwTokens": [
+      "nude",
+      "naked",
+      "gold collar",
+      "gold armlet",
+      "bare breasts",
+      "nipples",
+      "wet skin",
+      "submerged waist",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely naked except for a delicate ancient Egyptian gold-and-turquoise collar and thin gold armlet, her wet bare breasts and glistening collarbones rise above the steaming lotus-strewn turquoise bathwater.",
+    "compositionIntent": "single"
+  }
+}

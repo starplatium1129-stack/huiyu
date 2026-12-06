@@ -1,0 +1,71 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_r18_disheveled_kimono_tatami",
+  "revision": 1,
+  "sortOrder": 19127,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_r18_disheveled_kimono_tatami",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 褪肩青蓝和服的榻榻米侍奉",
+    "category": "成人",
+    "action": "跪坐于月影榻榻米上，青蓝和服与绯红腰带解松褪至腰间、宽袖垂落臂弯，微倾身吐息凝望",
+    "location": "月光透过格子纸窗洒入的静谧神社内殿榻榻米",
+    "timeOfDay": "深夜",
+    "lighting": "暖橘纸灯映亮微红胸口与锁骨，清冷月色勾勒滑落肩头的蓝白振袖轮廓",
+    "camera": "pov, medium shot, warm paper lantern lighting",
+    "mood": "炽热顺从、经典和服半褪带来的极致视觉张力与深情吐息",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "静谧无人的内殿榻榻米间，纸灯暖光与窗外清冽月影交织。玉藻前亲手解开绯红腰带，令标志性的青蓝和风振袖顺着光洁香肩滑落至腰际，雪白宽大袖摆慵懒地挂在臂弯两侧。平日总在人前元气嬉笑的良妻狐此刻双颊绯红、呼吸微乱，饱满雪白的胸口在柔光下毫无保留地敞露，湿润的琥珀金瞳直直凝望着眼前的你，轻颤着倾身靠近。",
+    "outfitId": "standard",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "tatami",
+      "disheveled_kimono",
+      "topless",
+      "pov",
+      "paper_lantern",
+      "blush",
+      "devotion",
+      "r18"
+    ],
+    "promptTokens": [
+      "pov",
+      "medium shot",
+      "kneeling on tatami floor",
+      "leaning slightly forward toward viewer",
+      "heavy blush",
+      "parted lips",
+      "moist adoring amber eyes",
+      "looking at viewer",
+      "secluded traditional Japanese shrine room",
+      "warm paper andon lantern glow",
+      "pale moonlight through shoji lattice",
+      "intimate soft shadows"
+    ],
+    "negativeTokens": [],
+    "promptProse": "Captured in an intimate first-person medium shot inside a secluded moonlit Japanese shrine chamber lit by a warm paper lantern, Tamamo-no-Mae kneels on tatami mats leaning tenderly toward the viewer with heavy blush, moist amber eyes, and breathless parted lips.",
+    "animaCaption": "Kneeling on moonlit tatami mats in warm paper-lantern light, her cobalt-blue Caster kimono and crimson obi are loosened and slipped down off her shoulders to her waist, exposing her flushed bare breasts while her wide white furisode sleeves hang off her elbows as she leans breathlessly toward the viewer.",
+    "nsfwTokens": [
+      "blue kimono",
+      "open kimono",
+      "kimono slipped off shoulders",
+      "white wide sleeves",
+      "untied red obi",
+      "topless",
+      "bare breasts",
+      "nipples",
+      "disheveled clothes",
+      "nsfw"
+    ],
+    "nsfwProse": "Her cobalt-blue kimono and crimson obi sash are untied and slipped down around her waist, leaving her bare breasts, flushed chest, and shoulders completely exposed while her wide white furisode sleeves drape loosely over her forearms.",
+    "compositionIntent": "single"
+  }
+}

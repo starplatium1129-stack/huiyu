@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/velvet_silk_lingerie",
+  "revision": 1,
+  "sortOrder": 4235,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "velvet_silk_lingerie",
+      "name": "午夜蓝粉蕾丝真丝寝衣",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密寝衣",
+      "prose": "An alluring sapphire-blue and rose-pink sheer floral lace bralette with tiny satin ribbon ties and matching scalloped lace panties, paired with a delicate silk garter belt, sheer midnight-blue thigh-high stockings, and an unfastened translucent pink chiffon negligee slipping off one bare shoulder.",
+      "tokens": [
+        "blue lingerie",
+        "lace bra",
+        "pink ribbon",
+        "lace panties",
+        "garter belt",
+        "sheer thighhighs",
+        "sheer pink negligee",
+        "off shoulder",
+        "barefoot"
+      ]
+    }
+  }
+}

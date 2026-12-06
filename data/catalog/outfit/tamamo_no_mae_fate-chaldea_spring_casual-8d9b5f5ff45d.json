@@ -1,0 +1,29 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/chaldea_spring_casual",
+  "revision": 1,
+  "sortOrder": 4242,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "chaldea_spring_casual",
+      "name": "现代约会·春日粉白针织连衣裙",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "现代日常",
+      "prose": "A refined contemporary city-date ensemble featuring a soft pastel-blush knit cardigan draped gently over a crisp ivory pleated sundress belted with a slim gold chain, a dainty gold fox-charm necklace, sheer ivory stockings, and classic low-heeled Mary Jane shoes.",
+      "tokens": [
+        "casual clothes",
+        "pink knit cardigan",
+        "ivory pleated dress",
+        "gold chain belt",
+        "gold pendant",
+        "sheer stockings",
+        "mary janes"
+      ]
+    }
+  }
+}

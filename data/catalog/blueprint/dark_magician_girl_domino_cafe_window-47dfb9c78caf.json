@@ -1,0 +1,65 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_domino_cafe_window",
+  "revision": 1,
+  "sortOrder": 19107,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_domino_cafe_window",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 童实野町雨窗咖啡馆的甜点时光",
+    "category": "现代日常",
+    "action": "坐在细雨微雾的靠窗卡座对面，轻举叉起草莓可丽饼的小叉子含笑望向你",
+    "location": "童实野町复古木质街角咖啡甜品店靠窗座位",
+    "timeOfDay": "雨后傍晚",
+    "lighting": "窗外冷蓝细雨街灯与室内琥珀吊灯形成冷暖交融的细腻人像光",
+    "camera": "close-up, over tabletop foreground, by window, shallow depth of field",
+    "mood": "温暖亲近、充满约会甜意的静谧日常",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "kyotoani_style",
+    "animaStyleHint": "kyotoani_style",
+    "description": "童实野町的街角下起细密微雨，玻璃窗上滑落晶莹雨痕，将远处路灯与招牌晕成柔软光斑。卸下魔导装束、换上米白露肩针织衫的她坐在木桌对面，桌面上摆着冒热气的拿铁与刚上桌的草莓奶油可丽饼。她轻轻用叉子挑起一颗鲜红草莓递近半寸，翡翠绿眸在暖灯下亮晶晶地眨着——「第一口分给你，不许客气哦。」",
+    "outfitId": "modern_tokyo_casual",
+    "recommendedSize": "896x1152",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "cafe",
+      "rainy_window",
+      "dessert",
+      "strawberry_crepe",
+      "date",
+      "warm_light",
+      "cozy"
+    ],
+    "promptTokens": [
+      "close-up",
+      "upper body",
+      "by window",
+      "blurry foreground",
+      "sitting across wooden cafe table",
+      "holding dessert fork with strawberry",
+      "strawberry crepe and latte on table",
+      "warm affectionate smile",
+      "looking at viewer",
+      "raindrops on cafe window glass",
+      "soft evening street bokeh outside",
+      "warm pendant lamp light",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff",
+      "cape"
+    ],
+    "promptProse": "In an intimate tabletop close-up inside a cozy Domino City corner café, Dark Magician Girl sits beside a rain-streaked window bathed in warm amber pendant light and cool blue street bokeh. Wearing her cream off-shoulder knit sweater, she holds a silver dessert fork poised over a fresh strawberry crepe, looking across the table with sparkling emerald eyes and a sweet, inviting smile.",
+    "animaCaption": "Seated across a cozy wooden café table beside a rain-streaked window, she lifts a fork over a strawberry crepe and looks warmly at the viewer in soft amber lamp light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

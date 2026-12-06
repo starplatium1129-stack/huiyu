@@ -1,0 +1,71 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_r18_disheveled_robe_sanctuary",
+  "revision": 1,
+  "sortOrder": 19113,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_r18_disheveled_robe_sanctuary",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 魔导圣殿半褪礼装的私密吐息",
+    "category": "成人",
+    "action": "坐于丝绒祭坛长桌边缘，蓝粉魔导衣领褪至腰际、仍留长靴与护腕，微倾身吐息凝望",
+    "location": "星光法阵尚未散尽的私密魔导圣殿内室",
+    "timeOfDay": "深夜",
+    "lighting": "摇曳烛光与淡金魔法余辉映照微红胸口与锁骨，深蓝圣殿拱壁沉入柔暗阴影",
+    "camera": "pov, medium shot, intimate eye-level framing",
+    "mood": "炽热动情、带着战后私密奖赏与羞怯放纵的强烈反差",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "决斗落幕后的私密圣殿重归寂静，空气中仍浮动着几缕微暖的金色魔力光尘。黑魔导女孩坐上铺着深红丝绒布的祭坛长桌边缘，蓝粉过膝长靴轻轻晃荡，双臂还套着标志性的宽袖护腕。她松开露肩蓝粉魔导上衣将其褪至腰间，饱满柔软的胸口在烛火与星辉下完全敞露，双颊透出动人的红晕，唇瓣微张地朝走近的你伸出手。",
+    "outfitId": "standard",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "magic_sanctuary",
+      "disheveled_clothes",
+      "topless",
+      "pov",
+      "candlelight",
+      "thigh_boots",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "pov",
+      "medium shot",
+      "sitting on velvet-draped altar table",
+      "leaning slightly forward",
+      "heavy blush",
+      "parted lips",
+      "moist emerald eyes",
+      "looking at viewer",
+      "secluded arcane sanctuary interior",
+      "flickering candles",
+      "faint drifting golden magic motes",
+      "warm intimate shadows"
+    ],
+    "negativeTokens": [],
+    "promptProse": "Captured in an intimate first-person medium shot inside a candlelit arcane sanctuary filled with fading golden magic motes, Dark Magician Girl sits perched on the edge of a velvet-draped table leaning slightly toward the viewer with heavy blush and breathless, parted lips.",
+    "animaCaption": "Sitting on the edge of a velvet-draped sanctuary table in warm candlelight, her blue-and-pink magician bodice is pulled down to her waist leaving her breasts bare while her detached sleeves, gold neck ring, wizard hat, and blue thigh boots remain on as she gazes breathlessly at the viewer.",
+    "nsfwTokens": [
+      "wizard hat",
+      "gold choker",
+      "detached sleeves",
+      "blue thigh boots",
+      "dress pulled down",
+      "topless",
+      "bare breasts",
+      "nipples",
+      "disheveled clothes",
+      "nsfw"
+    ],
+    "nsfwProse": "Her strapless blue-and-pink magician bodice is pulled down around her waist, leaving her bare breasts and flushed chest completely exposed in the candlelight while she still wears her wizard hat, gold neck ring, detached sleeves, and blue thigh-high boots.",
+    "compositionIntent": "single"
+  }
+}

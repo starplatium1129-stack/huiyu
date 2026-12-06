@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_mirror_wardrobe_ribbon",
+  "revision": 1,
+  "sortOrder": 19110,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_mirror_wardrobe_ribbon",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 魔导更衣室镜前的蓝粉系带",
+    "category": "私密内衣",
+    "action": "立于雕花暖灯梳妆镜前正系紧胸前丝带，从镜中撞见你的视线时微红着脸回眸",
+    "location": "铺着柔绒地毯的典雅法式魔导更衣间",
+    "timeOfDay": "夜晚",
+    "lighting": "镜框一圈暖金灯泡与室内淡紫微光交映，勾勒出蕾丝边缘与柔润肩背曲线",
+    "camera": "medium shot, mirror reflection composition, intimate vanity framing",
+    "mood": "羞赧撩人、意外撞破私密换装时刻的心跳张力",
+    "adult": false,
+    "sampleRating": "R15",
+    "allowRepeatedSubject": true,
+    "kreaStyleHint": "vn_event_cg",
+    "animaStyleHint": "vn_event_cg",
+    "description": "更衣间梳妆镜四周亮起柔和的暖黄灯泡，一旁衣架上整齐挂着脱下的蓝粉魔导帽与披风。正换上深蓝玫粉蕾丝寝衣的黑魔导女孩垂手调整着胸口细丝带，半透粉色薄纱外袍顺着一侧肩头滑落。镜面映出她纤细锁骨与吊袜丝带，冷不防在镜中与推门进来的你四目相对时，她双颊瞬间染上一抹羞红，却没有急着遮掩，只是抿唇轻嗔地望向镜里的你。",
+    "outfitId": "velvet_silk_lingerie",
+    "recommendedSize": "1152x1536",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "dressing_room",
+      "mirror_reflection",
+      "lingerie",
+      "vanity_lights",
+      "blush",
+      "flustered",
+      "intimate",
+      "r15"
+    ],
+    "promptTokens": [
+      "medium shot",
+      "standing before ornate vanity mirror",
+      "mirror reflection showing her front and back",
+      "fingers adjusting satin ribbon on lace bralette",
+      "sheer negligee slipping off one shoulder",
+      "flustered blush",
+      "shy teasing glance in mirror",
+      "warm glowing vanity bulbs",
+      "cozy luxurious dressing room interior",
+      "soft intimate shadows"
+    ],
+    "negativeTokens": [
+      "wizard hat",
+      "witch hat",
+      "magic staff"
+    ],
+    "promptProse": "Composed as an intimate mirror reflection shot inside a softly lit private dressing room, Dark Magician Girl stands before an ornate gilded vanity ringed with warm bulbs. Wearing her sapphire-and-pink sheer lace lingerie with an unfastened pink chiffon negligee slipping down one shoulder, she pauses mid-motion adjusting a satin ribbon and meets the viewer's eyes in the mirror with a flustered, alluring blush.",
+    "animaCaption": "Standing before a warm bulb-lit vanity mirror in a private dressing room, she pauses while adjusting her satin ribbon and glances shyly at the viewer through the mirror reflection with flushed cheeks.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

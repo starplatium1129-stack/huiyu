@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "tamamo_no_mae_fate_morning_kitchen_bento",
+  "revision": 1,
+  "sortOrder": 19121,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate_morning_kitchen_bento",
+    "characterId": "tamamo_no_mae_fate",
+    "title": "玉藻前 · 晨光厨房的爱心玉子烧早餐",
+    "category": "温馨日常",
+    "action": "系着荷叶边围裙在阳光洒满的木质厨房中，用筷子夹起热腾腾的玉子烧含笑喂你品尝",
+    "location": "晨光清亮、充满味噌汤香气的温馨日式木质厨房",
+    "timeOfDay": "清晨",
+    "lighting": "干净明亮的晨间窗光斜照灶台与微微升腾的热气，空气通透暖润",
+    "camera": "medium close-up, over kitchen counter foreground, warm window light",
+    "mood": "温馨甜蜜、令人心头融化的理想新婚良妻日常",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "kyotoani_style",
+    "animaStyleHint": "kyotoani_style",
+    "description": "清晨阳光透过百叶窗在原木料理台上铺开暖融融的光带，灶台砂锅里咕嘟冒着味噌汤的香气。把樱粉长发松松扎在侧肩、套上蜜桃色荷叶边围裙的玉藻前正满脸自豪地转过身来，毛茸茸的狐耳随着愉悦心情轻抖，蓬松大尾巴在围裙后摇来摇去。她用木筷夹起一块刚出锅、金黄软嫩的爱心玉子烧递到你唇边——「来，张嘴尝尝看，今天的小玉特制早餐能打几分呀？」",
+    "outfitId": "devoted_wife_apron",
+    "recommendedSize": "896x1152",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "kitchen",
+      "morning_sunlight",
+      "cooking",
+      "apron",
+      "feeding",
+      "tamagoyaki",
+      "cozy",
+      "wife"
+    ],
+    "promptTokens": [
+      "medium close-up",
+      "blurry foreground",
+      "standing behind wooden kitchen counter",
+      "holding wooden chopsticks with golden tamagoyaki slice toward viewer",
+      "warm radiant affectionate smile",
+      "perked fox ears",
+      "looking at viewer",
+      "steaming Japanese breakfast plates and miso soup on counter",
+      "bright morning sunlight streaming through kitchen window",
+      "cozy sunlit Japanese home kitchen",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "kimono",
+      "hakama",
+      "mirror",
+      "armor"
+    ],
+    "promptProse": "In a warm sunlit Japanese home kitchen filled with morning steam, Tamamo-no-Mae stands behind a wooden counter wearing a peach ruffled kitchen apron over her cream knit sweater. Holding a golden slice of freshly rolled tamagoyaki on wooden chopsticks toward the viewer for a taste, her amber eyes sparkle with proud, affectionate domestic joy.",
+    "animaCaption": "Standing in a bright morning-lit Japanese kitchen wearing a peach ruffled apron over a cream sweater, she extends a freshly cooked slice of tamagoyaki on chopsticks toward the viewer with a beaming affectionate smile.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

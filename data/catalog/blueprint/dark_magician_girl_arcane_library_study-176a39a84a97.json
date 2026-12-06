@@ -1,0 +1,60 @@
+{
+  "kind": "blueprint",
+  "id": "dark_magician_girl_arcane_library_study",
+  "revision": 1,
+  "sortOrder": 19105,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "id": "dark_magician_girl_arcane_library_study",
+    "characterId": "dark_magician_girl",
+    "title": "黑魔导女孩 · 魔导书阁悬浮典籍与午后偷闲",
+    "category": "奇幻",
+    "action": "坐在高叠古旧魔导书上单手托腮俏皮眨眼，周身漂浮发光咒文书页",
+    "location": "穹顶彩窗高耸的古老星象魔导书阁",
+    "timeOfDay": "午后",
+    "lighting": "高窗斜射而下的金色午后丁达尔光束，照亮空气中漂浮的尘埃与淡青符文微光",
+    "camera": "high angle, medium shot, natural framing",
+    "mood": "俏皮灵动、带着魔法学徒偷偷摸鱼的轻松惬意",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "light_novel_cover",
+    "animaStyleHint": "light_novel_cover",
+    "description": "本该老老实实背诵师父留下的高阶咒文，她却早已用漂浮术把厚重的皮面典籍摞成柔软高座。午后阳光穿过彩绘拱窗洒在书阁深处，十几张写满金纹的羊皮纸在半空悠然打转。黑魔导女孩歪着宽檐尖顶魔导师帽，托腮朝你俏皮地眨了眨左眼，一副“帮我瞒着师父哦”的狡黠神色。",
+    "outfitId": "standard",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "magic_library",
+      "floating_books",
+      "sunbeams",
+      "stained_glass",
+      "wink",
+      "playful",
+      "grimoires"
+    ],
+    "promptTokens": [
+      "high angle",
+      "medium shot",
+      "natural framing",
+      "sitting on stack of antique books",
+      "chin resting on hand",
+      "playful wink",
+      "looking up at viewer",
+      "floating open spellbooks",
+      "glowing rune pages",
+      "towering arched bookshelves",
+      "afternoon sunbeams through tall window",
+      "floating dust motes",
+      "warm scholarly fantasy atmosphere"
+    ],
+    "negativeTokens": [],
+    "promptProse": "Viewed from a playful slightly elevated angle framed by hovering open grimoires inside a sunlit vaulted arcane library, Dark Magician Girl perches atop a tall stack of leather-bound tomes, propping her chin on one palm and giving the viewer a mischievous wink beneath the wide brim of her tilted wizard hat.",
+    "animaCaption": "Seen from a gentle high angle surrounded by floating rune-lit spellbooks in a sunlit vaulted library, she perches on stacked grimoires resting her chin on her hand with a mischievous wink.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "outfit",
+  "id": "dark_magician_girl/standard",
+  "revision": 1,
+  "sortOrder": 4229,
+  "createdAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "data": {
+    "characterId": "dark_magician_girl",
+    "outfit": {
+      "id": "standard",
+      "name": "经典蓝粉魔导礼装（默认）",
+      "default": true,
+      "isDefault": true,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her signature cobalt-blue and rose-pink apprentice magician attire featuring an oversized curved-tip blue wizard hat with pink trim, a slender gold neck ring, a strapless blue bodice trimmed in pink with a golden pentagram emblem at the chest, detached pink-and-blue flared sleeves with gold bracelets, a short blue capelet lined in pink, a layered blue-and-pink pleated miniskirt, and fitted blue thigh-high boots with pink fold-over cuffs.",
+      "tokens": [
+        "wizard hat",
+        "blue headwear",
+        "pink trim",
+        "gold choker",
+        "strapless dress",
+        "blue dress",
+        "pentagram",
+        "detached sleeves",
+        "blue capelet",
+        "miniskirt",
+        "blue thigh boots",
+        "gold bracelet"
+      ]
+    }
+  }
+}

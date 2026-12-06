@@ -1,0 +1,326 @@
+{
+  "kind": "character",
+  "id": "tamamo_no_mae_fate",
+  "revision": 2,
+  "sortOrder": 316,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:19:49.902722400+00:00",
+  "data": {
+    "id": "tamamo_no_mae_fate",
+    "profile": {
+      "id": "tamamo_no_mae_fate",
+      "name": "玉藻前",
+      "alias": [
+        "Tamamo-no-Mae",
+        "玉藻の前",
+        "C狐",
+        "Caster玉藻前",
+        "良妻狐",
+        "小玉",
+        "枪狐",
+        "Tamamo Lancer"
+      ],
+      "type": "popular",
+      "icon": "🦊",
+      "portrait": {
+        "image": "../assets/characters/popular-tamamo_no_mae_fate.png?v=ace281704893",
+        "alt": "玉藻前样张立绘",
+        "sourceShowcaseSha256": "de3d05369627fd91d1a629e278b2dc0802b5e63a9b10c687e9af034e98631867"
+      },
+      "visual_dna": {
+        "hair": "柔顺如丝的蜜桃樱粉色及腰长发，头顶立着一对毛茸茸的大狐耳，耳侧点缀绯红蝶结发饰",
+        "hair_color": "蜜桃樱粉（#f4a6b8）",
+        "eyes": "澄澈明亮的琥珀金瞳，眼尾微扬，常含狡黠而深情的良妻笑意",
+        "hairstyle": "樱粉及腰长发 · 毛茸茸大狐耳 · 蓬松樱粉大狐尾",
+        "uniform": "青蓝露肩和风魔导振袖、雪白长袖襦袢与绯红结带、深蓝绯红褶裙、缀有金铃流苏的华丽腰带与水天日光镜",
+        "expression": "元气甜美、带着小恶魔般狡黠撒娇与「Mikon♪」轻快笑意，独处时又满溢深情奉献",
+        "style": "平安朝和风幻想与现代轻灵巫女狐神美学",
+        "signature": "蜜桃樱粉长发、毛茸茸大狐耳与蓬松大狐尾、璀璨琥珀金瞳与青蓝和风振袖"
+      },
+      "personality": [
+        "贤惠良妻",
+        "热情粘人",
+        "狡黠俏皮",
+        "占有欲强",
+        "深情奉献",
+        "嘴甜会撒娇",
+        "关键时刻极具神性威仪"
+      ],
+      "likes": [
+        "为心爱的御主亲手准备精致和食与早餐",
+        "被轻柔抚摸狐耳与梳理毛茸茸的大尾巴",
+        "在樱花飘落的古神社缘侧小酌赏月",
+        "泡热气腾腾的露天红叶温泉",
+        "收集可爱的现代贤妻厨具与约会连衣裙"
+      ],
+      "identity": {
+        "role": "侍奉御主的良妻狐魔术师 / 平安末期绝世妖狐与太阳神天照大御神的御魂分灵",
+        "age": "外貌约青年少女（跨越千年的神格大妖灵）",
+        "occupation": "五星 Caster 职阶从者（另具夏日 Lancer 灵基）",
+        "faction": "迦勒底 / 平安朝魔导系谱 / 玉藻九尾体系"
+      },
+      "tags": [
+        "樱粉长发",
+        "狐耳",
+        "大狐尾",
+        "琥珀金瞳",
+        "青蓝和服",
+        "良妻狐",
+        "水天日光天照八野镇石",
+        "FGO"
+      ],
+      "bg_story": "平安时代末期侍奉鸟羽上皇的绝世美女「玉藻前」，其真身乃是日本三大妖怪之一的白面金毛九尾狐，更是太阳神天照大御神的御魂分灵。当年被识破妖狐真身、在那须野原遭大军讨伐陨落前，她仍执拗地渴求着“哪怕只有一次也好，想作为平凡而温柔的良妻侍奉心爱之人”。在《Fate/EXTRA》与《Fate/Grand Order》中以 Caster 职阶响应召唤后，她主动封印了足以倾覆神代的九尾神格，只留下一条毛茸茸的蓬松狐尾与灵动狐耳，以元气满满的一声「Mikon♪」立誓成为御主最贴心、最可靠的理想贤妻。无论是用「水天日光天照八野镇石」的咒术灵光温柔支援战局、在盛夏海岸换上比基尼化身活力四射的枪狐，还是在清晨厨房系起围裙微笑递上热腾腾的早餐，她那份略带小恶魔狡黠却又炽热纯粹的爱意，始终毫无保留地献给眼前唯一认定的你。",
+      "speech": "「Mikon♪！你的良妻狐玉藻前，今天也元气满满地前来侍奉啦——不管是讨伐强敌还是准备晚餐，全都放心交给小玉吧♡」",
+      "voice": "「Mikon♪！你的良妻狐玉藻前，今天也元气满满地前来侍奉啦——不管是讨伐强敌还是准备晚餐，全都放心交给小玉吧♡」",
+      "voiceJa": "みこーんっ♪ あなたの良妻狐、玉藻の前、ただいま参上いたしましたわ♡",
+      "accent_color": "#3b82f6",
+      "bg_color": "#13172b",
+      "palette": [
+        "水天钴蓝",
+        "樱粉狐尾",
+        "鸟居绯红"
+      ],
+      "weather": [
+        "夜樱平安神社",
+        "盛夏碧海沙滩",
+        "红叶雾气温泉"
+      ],
+      "source": "TYPE-MOON《Fate/EXTRA · Fate/Grand Order》",
+      "traits": [
+        "tamamo no mae (fate)",
+        "1girl",
+        "solo",
+        "pink hair",
+        "long hair",
+        "yellow eyes",
+        "fox ears",
+        "fox tail",
+        "fate/grand_order"
+      ],
+      "classic_cg": {
+        "title": "水天日光天照八野镇石 · 樱雨神镜降临",
+        "description": "暮色绯红的古神社鸟居前，繁樱如雪盘旋飞舞。玉藻前青蓝和风振袖在灵风中翩然舒展，身后悬起光芒流转的古老铜镜法阵，琥珀金瞳绽出兼具狡黠甜美与神性庄严的灿烂光彩，将庇护与咒力倾注于所爱之人的战阵之中。"
+      },
+      "relationshipGraph": {
+        "version": 1,
+        "work": "Fate",
+        "people": [
+          {
+            "id": "tamamo_no_mae_fate",
+            "name": "玉藻前",
+            "aliases": [
+              "Tamamo-no-Mae",
+              "玉藻の前",
+              "C狐",
+              "良妻狐"
+            ],
+            "characterId": "tamamo_no_mae_fate"
+          },
+          {
+            "id": "fujimaru_ritsuka",
+            "name": "藤丸立香",
+            "aliases": [
+              "Fujimaru Ritsuka",
+              "御主",
+              "迦勒底御主"
+            ],
+            "role": "迦勒底御主 / 契约主人",
+            "summary": "在人理修复旅途中与玉藻前缔结契约的迦勒底御主，既是玉藻前倾力支援的战友，也是她一心想以良妻姿态悉心照顾的心爱之人。"
+          },
+          {
+            "id": "kishinami_hakuno",
+            "name": "岸波白野",
+            "aliases": [
+              "Kishinami Hakuno",
+              "扎比子",
+              "扎比夫"
+            ],
+            "role": "月海原学园御主 / EXTRA 羁绊原典",
+            "summary": "在 SE.RA.PH 月球圣杯战争中与玉藻前生死相随的御主，是唤醒玉藻前跨越妖狐宿命、坚定追求良妻之路的重要记忆羁绊。"
+          },
+          {
+            "id": "tamamo_cat",
+            "name": "玉藻猫",
+            "aliases": [
+              "Tamamo Cat",
+              "タマモキャット",
+              "B狐"
+            ],
+            "role": "玉藻九尾分灵之一 / 迦勒底厨房主厨",
+            "summary": "从玉藻前切落的尾巴中诞生的九尾分灵，自称野生良妻厨娘，常在迦勒底食堂与本体斗嘴却又格外合拍。"
+          },
+          {
+            "id": "nero_claudius",
+            "name": "尼禄·克劳狄乌斯",
+            "aliases": [
+              "Nero Claudius",
+              "红Saber",
+              "蔷薇皇帝"
+            ],
+            "role": "欢喜冤家 / 良妻与皇帝之争",
+            "summary": "同出自《Fate/EXTRA》的红衣蔷薇皇帝，在御主宠爱与舞台存在感上与玉藻前针锋相对、日常斗嘴不断，关键时刻却是彼此认可的战友。"
+          }
+        ],
+        "relations": [
+          {
+            "id": "tamamo_no_mae_fate-fujimaru_ritsuka-devoted_wife_servant",
+            "source": "tamamo_no_mae_fate",
+            "target": "fujimaru_ritsuka",
+            "label": "良妻侍奉与水天日光庇护",
+            "description": "响应迦勒底召唤的玉藻前以蓝卡体系核心辅助之力庇护御主征战特异点与异闻带，平日里更时刻盘算着如何成为御主独一无二的贤惠良妻。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "Fate/Grand Order · 迦勒底日常与人理修复",
+            "evidence": {
+              "title": "TYPE-MOON · Fate/Grand Order 官方网站",
+              "url": "https://www.fate-go.jp/"
+            }
+          },
+          {
+            "id": "tamamo_no_mae_fate-kishinami_hakuno-moon_cell_bond",
+            "source": "tamamo_no_mae_fate",
+            "target": "kishinami_hakuno",
+            "label": "月面圣杯战争的灵魂羁绊",
+            "description": "在《Fate/EXTRA》与《EXTELLA》的月之圣杯战争中，白野接纳了玉藻前妖狐真身背后的孤寂，令她真正坚定了守护所爱之人的信念。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "Fate/EXTRA · Fate/EXTELLA",
+            "evidence": {
+              "title": "TYPE-MOON · Fate/EXTRA 官方设定",
+              "url": "https://typemoon.com/"
+            }
+          },
+          {
+            "id": "tamamo_no_mae_fate-tamamo_cat-tamamo_nine",
+            "source": "tamamo_no_mae_fate",
+            "target": "tamamo_cat",
+            "label": "玉藻九尾 · 本体与野性分灵",
+            "description": "同源玉藻九尾的本体与分灵，虽然玉藻前总对玉藻猫天马行空的发言感到头疼，但在“把御主照顾得舒舒服服”这件事上立场高度一致。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "Fate/Grand Order · 玉藻九尾体系",
+            "evidence": {
+              "title": "TYPE-MOON · Fate/Grand Order 角色档案",
+              "url": "https://www.fate-go.jp/"
+            }
+          },
+          {
+            "id": "tamamo_no_mae_fate-nero_claudius-extra_rivals",
+            "source": "tamamo_no_mae_fate",
+            "target": "nero_claudius",
+            "label": "欢喜冤家 · 狐妻与蔷薇皇帝",
+            "description": "同为 EXTRA 看板从者的两人经常为争夺御主注意力而妙语连珠地互相吐槽，实则在并肩作战时默契十足。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "Fate/EXTELLA · 迦勒底活动",
+            "evidence": {
+              "title": "TYPE-MOON · Fate/EXTELLA 官方设定",
+              "url": "https://typemoon.com/"
+            }
+          }
+        ]
+      }
+    },
+    "popular": {
+      "adultEligibility": "adult",
+      "aliases": [
+        "tamamo_no_mae_fate",
+        "tamamo no mae",
+        "tamamo-no-mae",
+        "tamamo",
+        "caster tamamo",
+        "tamamo lancer",
+        "玉藻前",
+        "玉藻の前",
+        "c狐",
+        "小玉",
+        "良妻狐",
+        "枪狐",
+        "fgo",
+        "fate/grand order",
+        "fate/extra"
+      ],
+      "animeStudio": "fate/grand order, official game art, Wada Arco inspired style",
+      "canon": {
+        "era": "日本平安时代末期与现代迦勒底跨时空召唤",
+        "formNotes": "蜜桃樱粉及腰长发、毛茸茸粉狐耳与蓬松大狐尾、琥珀金瞳、小巧虎牙；经典一二破为青蓝露肩和风魔导振袖与绯红结饰配水天日光镜，三破为平安朝绯白金彩十二单并显现多尾神格，夏日泳装为枪狐双马尾比基尼与阳伞",
+        "research": "TYPE-MOON《Fate/EXTRA》《Fate/Grand Order》代表性五星 Caster 职阶从者，白面金毛九尾狐与天照大御神御魂分灵；2026-12-06 高精角色与多构图全分级场景构建",
+        "world": "迦勒底 / 平安京神代魔导奇幻 / 月海原记忆线",
+        "sources": [
+          "https://www.fate-go.jp/",
+          "https://typemoon.com/"
+        ]
+      },
+      "curatedArtistStyles": [
+        "rella",
+        "anmi",
+        "ask_(askzy)"
+      ],
+      "displayName": "玉藻前",
+      "dnaLock": {
+        "must": [
+          "tamamo no mae (fate)",
+          "pink hair",
+          "long hair",
+          "yellow eyes",
+          "fox ears",
+          "fox tail"
+        ],
+        "flexible": [
+          "blue kimono",
+          "japanese clothes",
+          "junihitoe",
+          "mirror",
+          "parasol",
+          "hair ornament",
+          "multiple tails",
+          "twintails"
+        ],
+        "avoid": []
+      },
+      "exactPrefixes": [],
+      "exactTokens": [
+        "tamamo no mae (fate)"
+      ],
+      "franchise": "Fate",
+      "id": "tamamo_no_mae_fate",
+      "identityProse": "Tamamo-no-Mae from Fate/Grand Order, a radiant fox-spirit young woman with long silky peach-pink hair, fluffy pink fox ears, a plush pink fox tail, bright golden-amber eyes, and a charming, devoted smile.",
+      "identityTokens": [
+        "tamamo no mae (fate)",
+        "1girl",
+        "solo",
+        "pink hair",
+        "long hair",
+        "yellow eyes",
+        "amber eyes",
+        "fox ears",
+        "fox tail",
+        "animal ears",
+        "fate/grand_order"
+      ],
+      "negativeTokens": [
+        "bad anatomy",
+        "bad hands",
+        "extra limbs",
+        "blurry",
+        "lowres",
+        "signature",
+        "watermark"
+      ],
+      "originalName": "Tamamo-no-Mae",
+      "recommendedEngine": "anima-miaomiao-v1.6",
+      "supportedEngines": [
+        "anima-miaomiao-v1.6",
+        "anima-miaomiao-v1.2",
+        "krea2-turbo-fp8"
+      ],
+      "characterTokens": [
+        "tamamo no mae (fate)"
+      ],
+      "copyrightTokens": [
+        "fate/grand_order",
+        "fate/extra"
+      ]
+    }
+  }
+}

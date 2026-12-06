@@ -1,0 +1,28 @@
+{
+  "kind": "outfit",
+  "id": "tamamo_no_mae_fate/devoted_wife_apron",
+  "revision": 1,
+  "sortOrder": 4241,
+  "createdAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "data": {
+    "characterId": "tamamo_no_mae_fate",
+    "outfit": {
+      "id": "devoted_wife_apron",
+      "name": "新婚良妻·针织家居围裙装",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "现代日常",
+      "prose": "A warm, cozy domestic outfit pairing a soft ivory ribbed long-sleeve knit sweater under a pastel-peach frilled cotton kitchen apron tied in a neat bow at the waist, worn with a flowing burgundy midi skirt, a crimson ribbon loosely gathering her hair to one side, and soft house slippers.",
+      "tokens": [
+        "peach frilled apron",
+        "cream knit sweater",
+        "burgundy pleated skirt",
+        "red hair ribbon",
+        "side ponytail",
+        "house slippers"
+      ]
+    }
+  }
+}
