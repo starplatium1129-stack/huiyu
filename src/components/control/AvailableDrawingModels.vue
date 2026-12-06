@@ -3,7 +3,7 @@
     <header class="available-models-head">
       <div class="available-models-title">
         <h3 :id="titleId">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用模型' : '已就绪模型' }}</h3>
-        <span v-if="models.length" class="available-models-count">{{ models.length }}</span>
+        <span v-if="groupedModels.length" class="available-models-count">{{ groupedModels.length }}</span>
       </div>
       <div class="available-model-actions">
         <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="refresh">
@@ -19,24 +19,52 @@
       </div>
     </header>
 
-    <fieldset v-if="models.length" class="available-model-fieldset" :disabled="loading">
+    <fieldset v-if="groupedModels.length" class="available-model-fieldset" :disabled="loading">
       <legend class="sr-only">选择绘图模型</legend>
       <div class="available-model-grid">
-        <label v-for="model in models" :key="model.value" class="available-model-card">
-          <input
-            v-model="modelId"
-            class="sr-only"
-            type="radio"
-            :name="radioGroupName"
-            :value="model.value"
-          />
-          <span class="available-model-name">{{ model.label }}</span>
+        <div
+          v-for="group in groupedModels"
+          :key="group.baseId"
+          class="available-model-card"
+          :class="{ 'is-selected': isGroupSelected(group) }"
+          role="radio"
+          :aria-checked="isGroupSelected(group)"
+          tabindex="0"
+          @click="selectGroup(group)"
+          @keydown.enter.prevent="selectGroup(group)"
+          @keydown.space.prevent="selectGroup(group)"
+        >
+          <span class="available-model-name">{{ group.label }}</span>
           <span class="available-model-meta">
-            <span class="available-model-family">{{ familyLabel(model.family) }}</span>
-            <span class="available-model-mode">{{ model.zeroPython ? '零 Python' : 'Python' }}</span>
+            <span class="available-model-family">{{ familyLabel(group.family) }}</span>
+            <span class="available-model-modes">
+              <template v-if="group.sdcpp && group.python">
+                <button
+                  type="button"
+                  class="available-model-mode available-model-mode-btn"
+                  :class="{ 'is-active': modelId === group.sdcpp.value }"
+                  :aria-pressed="modelId === group.sdcpp.value"
+                  :disabled="loading"
+                  @click.stop="selectVariant(group.sdcpp.value)"
+                >
+                  零 Python
+                </button>
+                <button
+                  type="button"
+                  class="available-model-mode available-model-mode-btn"
+                  :class="{ 'is-active': modelId === group.python.value }"
+                  :aria-pressed="modelId === group.python.value"
+                  :disabled="loading"
+                  @click.stop="selectVariant(group.python.value)"
+                >
+                  Python
+                </button>
+              </template>
+              <span v-else class="available-model-mode">{{ group.sdcpp ? '零 Python' : 'Python' }}</span>
+            </span>
             <ArchiveIcon name="success" class="available-model-check" />
           </span>
-        </label>
+        </div>
       </div>
     </fieldset>
 
@@ -52,17 +80,62 @@ import { apiClient } from '@/api/client'
 import { mossStatus, qwenStatus } from '@/api/directModelApi'
 import { mossModels, qwenModels } from '@/config/directImageModels'
 import type { AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
+import { stripSdCppLabelSuffix, syncNativeRunnerModeFromModel } from '@/storage/nativeRunnerMode'
 import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/localSetupPreparation'
 
 interface ReadyModel { value: string; label: string; family: SetupDrawingFamily; zeroPython: boolean }
+interface GroupedReadyModel {
+  baseId: string
+  label: string
+  family: SetupDrawingFamily
+  sdcpp?: ReadyModel
+  python?: ReadyModel
+}
 const props = defineProps<{ provider: 'native' | 'remote' | 'comfy'; revision?: number }>()
 const remote = computed(() => props.provider === 'remote')
-const titleId = useId(), radioGroupName = useId()
+const titleId = useId()
 const emit = defineEmits<{ local: []; manage: [] }>()
 const route = useRoute()
 const models = shallowRef<ReadyModel[]>([])
 const modelId = ref(''), loading = ref(true), statusNote = ref('')
 const selected = computed(() => models.value.find(model => model.value === modelId.value))
+const groupedModels = computed<GroupedReadyModel[]>(() => {
+  const byBase = new Map<string, GroupedReadyModel>()
+  for (const model of models.value) {
+    const baseId = model.value.replace(/-sdcpp$/, '')
+    const cleanLabel = stripSdCppLabelSuffix(model.label)
+    const existing = byBase.get(baseId)
+    if (existing) {
+      if (model.zeroPython) existing.sdcpp = model
+      else {
+        existing.python = model
+        // Prefer the canonical non-suffixed display name when both variants exist.
+        existing.label = cleanLabel
+      }
+    } else {
+      byBase.set(baseId, {
+        baseId,
+        label: cleanLabel,
+        family: model.family,
+        ...(model.zeroPython ? { sdcpp: model } : { python: model }),
+      })
+    }
+  }
+  return [...byBase.values()]
+})
+function isGroupSelected(group: GroupedReadyModel): boolean {
+  return modelId.value === group.sdcpp?.value || modelId.value === group.python?.value
+}
+function selectVariant(id: string) {
+  if (loading.value) return
+  modelId.value = id
+  syncNativeRunnerModeFromModel(id, true)
+}
+function selectGroup(group: GroupedReadyModel) {
+  if (loading.value || isGroupSelected(group)) return
+  const preferred = group.sdcpp?.value ?? group.python?.value
+  if (preferred) selectVariant(preferred)
+}
 let controller: AbortController | null = null
 
 function familyLabel(family: SetupDrawingFamily): string {
@@ -114,7 +187,7 @@ async function refresh() {
   }
   models.value = ready
   const requested = route.query.model
-  modelId.value = [modelId.value, typeof requested === 'string' ? requested : '', 'anima-miaomiao-v1.6']
+  modelId.value = [modelId.value, typeof requested === 'string' ? requested : '', 'anima-miaomiao-v1.6-sdcpp', 'anima-miaomiao-v1.6']
     .find(id => ready.some(model => model.value === id)) ?? ready[0]?.value ?? ''
   const failures = [creative, qwen, moss].filter(result => result.status === 'rejected').length
   statusNote.value = ready.length
@@ -175,13 +248,13 @@ onScopeDispose(() => controller?.abort())
   cursor: pointer;
   min-inline-size: 0;
 }
-.available-model-card:has(> input:checked) {
+.available-model-card.is-selected {
   border-color: var(--border-strong);
   background: var(--bg-elevated);
   box-shadow: var(--shadow-sm);
 }
-.available-model-card:has(> input:focus-visible) { box-shadow: var(--focus-shadow); }
-.available-model-card:has(> input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+.available-model-card:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+.available-model-fieldset:disabled .available-model-card { color: var(--text-disabled); cursor: not-allowed; }
 .available-model-name {
   font-size: var(--fs-label-sm);
   font-weight: 600;
@@ -202,12 +275,33 @@ onScopeDispose(() => controller?.abort())
   color: var(--text-secondary);
 }
 .available-model-family { font-family: var(--font-mono); }
-.available-model-mode { margin-inline-end: auto; padding-inline: var(--s-2); border: 1px solid var(--border-soft); border-radius: var(--r-pill); }
+.available-model-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-inline-end: auto;
+  flex-wrap: wrap;
+}
+.available-model-mode { padding-inline: var(--s-2); border: 1px solid var(--border-soft); border-radius: var(--r-pill); }
+.available-model-mode-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  line-height: var(--lh-label);
+  cursor: pointer;
+}
+.available-model-mode-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.available-model-mode-btn:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 .available-model-check { width: 15px; height: 15px; opacity: 0; color: var(--success-text); flex-shrink: 0; }
-.available-model-card:has(> input:checked) .available-model-check { opacity: 1; }
+.available-model-card.is-selected .available-model-check { opacity: 1; }
 .available-models-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-xs); }
 @media (hover: hover) and (pointer: fine) {
-  .available-model-card:hover:not(:has(> input:disabled)) { border-color: var(--border-strong); }
+  .available-model-card:hover { border-color: var(--border-strong); }
+  .available-model-mode-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
 }
 @container (max-width: 480px) {
   .available-model-grid { grid-template-columns: minmax(0, 1fr); }

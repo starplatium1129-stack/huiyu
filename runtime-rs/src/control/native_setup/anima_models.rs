@@ -456,6 +456,109 @@ pub(super) mod checkpoint_models {
         .map_err(|_| ApiError::new(503, "MODEL_IMPORT_FAILED", "本机作者权重读取未完成"))?
     }
 
+    pub(in super::super) fn identify_checkpoint(
+        source: &Path,
+        prefer_zero_python: Option<bool>,
+        models: &[Arc<ModelBundle>],
+    ) -> Option<(String, String, &'static str)> {
+        use std::io::Read;
+        if !source.is_absolute() {
+            return None;
+        }
+        let metadata = std::fs::metadata(source).ok()?;
+        if !metadata.is_file() {
+            return None;
+        }
+        let len = metadata.len();
+        let mut candidates: Vec<(&ModelBundle, bool, String)> = Vec::new();
+        for model in models {
+            let Some(artifact) = sd_cpp_runtime::local_checkpoint(model)
+                .or_else(|| conversion_checkpoint(model))
+                .or_else(|| {
+                    model
+                        .files
+                        .iter()
+                        .find(|file| file.url.starts_with("https://civitai.com/api/download/models/"))
+                })
+            else {
+                continue;
+            };
+            let Some(expected_sha) = artifact.expected_sha256(len) else {
+                continue;
+            };
+            let zero_python = sd_cpp_runtime::is_sd_cpp_model(&model.id);
+            candidates.push((model.as_ref(), zero_python, expected_sha.to_owned()));
+        }
+        if candidates.is_empty() {
+            return None;
+        }
+        if let Some(prefer) = prefer_zero_python {
+            let preferred: Vec<_> = candidates
+                .iter()
+                .filter(|(_, zero_python, _)| *zero_python == prefer)
+                .cloned()
+                .collect();
+            if !preferred.is_empty() {
+                candidates = preferred;
+            }
+        }
+        if candidates.len() == 1 {
+            let (model, _, _) = &candidates[0];
+            return Some((model.id.clone(), model.label.clone(), "size"));
+        }
+        // Multiple registered models share this byte size; hash once to pick the exact model.
+        let mut input = std::fs::File::open(source).ok()?;
+        let mut digest = Sha256::new();
+        let mut buffer = vec![0u8; 8 * 1024 * 1024];
+        loop {
+            let count = input.read(&mut buffer).ok()?;
+            if count == 0 {
+                break;
+            }
+            digest.update(&buffer[..count]);
+        }
+        let actual_sha = hex::encode(digest.finalize());
+        candidates
+            .into_iter()
+            .find(|(_, _, expected_sha)| expected_sha.eq_ignore_ascii_case(&actual_sha))
+            .map(|(model, _, _)| (model.id.clone(), model.label.clone(), "sha256"))
+    }
+
+    fn hint_matching_model(bytes: u64, sha256: Option<&str>) -> Option<String> {
+        let manifest = crate::generation::native::adapters::manifest();
+        let assets = manifest["keyframeAssets"].as_object()?;
+        let models = manifest["models"].as_object()?;
+        let mut matched: Vec<String> = Vec::new();
+        for (asset_id, spec) in assets {
+            let size_hit = spec["bytes"].as_u64() == Some(bytes)
+                || spec["alternates"]
+                    .as_array()
+                    .is_some_and(|alts| alts.iter().any(|alt| alt["bytes"].as_u64() == Some(bytes)));
+            if !size_hit {
+                continue;
+            }
+            if let Some(actual_sha) = sha256 {
+                let sha_hit = spec["sha256"].as_str().is_some_and(|s| s.eq_ignore_ascii_case(actual_sha))
+                    || spec["alternates"].as_array().is_some_and(|alts| {
+                        alts.iter().any(|alt| {
+                            alt["sha256"].as_str().is_some_and(|s| s.eq_ignore_ascii_case(actual_sha))
+                        })
+                    });
+                if !sha_hit {
+                    continue;
+                }
+            }
+            if let Some(label) = models.get(asset_id).and_then(|m| m["label"].as_str()) {
+                matched.push(label.to_owned());
+            }
+        }
+        if matched.len() == 1 {
+            matched.pop()
+        } else {
+            None
+        }
+    }
+
     pub(in super::super) fn copy_checkpoint(
         source: &Path,
         destination: PathBuf,
@@ -471,9 +574,18 @@ pub(super) mod checkpoint_models {
         let expected_sha256 = artifact
             .expected_sha256(expected_bytes)
             .filter(|_| metadata.is_file())
-            .ok_or_else(|| ApiError::invalid(&format!(
-                "请选择作者原始完整文件 {filename}；文件大小不符，不支持量化或未下载完成的文件"
-            )))?;
+            .ok_or_else(|| {
+                if metadata.is_file() {
+                    if let Some(other_label) = hint_matching_model(expected_bytes, None) {
+                        return ApiError::invalid(format!(
+                            "文件大小不符：该文件匹配「{other_label}」，请先在右上角切换到该模型后再导入"
+                        ));
+                    }
+                }
+                ApiError::invalid(&format!(
+                    "请选择作者原始完整文件 {filename}；文件大小不符，不支持量化或未下载完成的文件"
+                ))
+            })?;
         let parent = destination.parent().unwrap();
         plan::safe_directory(parent)?;
         std::fs::create_dir_all(parent)?;
@@ -494,7 +606,13 @@ pub(super) mod checkpoint_models {
             digest.update(&buffer[..count]);
             temporary.write_all(&buffer[..count])?;
         }
-        if bytes != expected_bytes || hex::encode(digest.finalize()) != expected_sha256 {
+        let actual_sha = hex::encode(digest.finalize());
+        if bytes != expected_bytes || actual_sha != expected_sha256 {
+            if let Some(other_label) = hint_matching_model(bytes, Some(&actual_sha)) {
+                return Err(ApiError::invalid(format!(
+                    "本机权重与当前所选模型不符：该文件实际匹配「{other_label}」，请先在右上角切换到该模型后再导入"
+                )));
+            }
             return Err(ApiError::invalid(
                 "本机权重与作者 SHA-256 不符；原文件保留，未下载其他组件",
             ));

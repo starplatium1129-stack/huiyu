@@ -215,11 +215,18 @@ const videoDestination = computed(() => {
 const zeroPythonMode = computed(() => !!selectedModel.value?.zeroPython)
 const showModelModes = computed(() => !videoRequested.value && plan.value?.models.some(model => model.zeroPython)
   && plan.value.models.some(model => !model.zeroPython))
-const modelOptions = computed(() => plan.value?.models.filter(model => videoRequested.value ? model.family === 'video'
-  : !showModelModes.value || !!model.zeroPython === zeroPythonMode.value).map(model => {
-    const state = model.installed ? '权重已就绪' : model.reusesExistingWeights ? '复用现有权重' : '待准备'
-    return { value: model.id, label: `${model.label} · ${state}` }
-  }) ?? [])
+const modelOptions = computed(() => {
+  const rank = (model: { installed: boolean; reusesExistingWeights?: boolean }) =>
+    model.installed ? 0 : model.reusesExistingWeights ? 1 : 2
+  const filtered = plan.value?.models.filter(model => videoRequested.value ? model.family === 'video'
+    : !showModelModes.value || !!model.zeroPython === zeroPythonMode.value) ?? []
+  return [...filtered]
+    .sort((a, b) => rank(a) - rank(b))
+    .map(model => {
+      const state = model.installed ? '权重已就绪' : model.reusesExistingWeights ? '复用现有权重' : '待准备'
+      return { value: model.id, label: `${model.label} · ${state}` }
+    })
+})
 const resourceOptions = computed(() => plan.value?.resources.map(value => ({ value: value.id, label: value.label })) ?? [])
 function fillResourcePaths() {
   if (plan.value && !locked.value) emit('prepared', { python: props.configured.python, worker: props.configured.worker,

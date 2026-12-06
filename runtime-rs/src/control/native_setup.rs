@@ -132,6 +132,7 @@ struct Request {
 pub(super) fn routes() -> Router<crate::AppState> {
     Router::new()
         .route("/api/inference/setup/plan", get(get_plan))
+        .route("/api/inference/setup/identify-checkpoint", post(identify_checkpoint))
         .route("/api/inference/setup/prepare", post(prepare))
         .route("/api/inference/runtime/install", post(install))
         .route("/api/inference/setup/runtime", post(install))
@@ -383,6 +384,34 @@ async fn get_plan(
     Query(query): Query<PlanQuery>,
 ) -> Result<Json<Value>> {
     Ok(Json(s.native_setup_plan(query.model_id.as_deref()).await?))
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct IdentifyCheckpointRequest {
+    checkpoint_path: PathBuf,
+    prefer_zero_python: Option<bool>,
+}
+async fn identify_checkpoint(
+    Json(body): Json<IdentifyCheckpointRequest>,
+) -> Result<Json<Value>> {
+    let (_, models) = bundles()?;
+    let source = body.checkpoint_path;
+    let prefer = body.prefer_zero_python;
+    let matched = tokio::task::spawn_blocking(move || {
+        checkpoint_models::identify_checkpoint(&source, prefer, &models)
+    })
+    .await
+    .map_err(|_| ApiError::new(503, "MODEL_IDENTIFY_FAILED", "本机权重识别未完成"))?;
+    Ok(Json(match matched {
+        Some((model_id, label, verified_by)) => json!({
+            "ok": true,
+            "matched": true,
+            "modelId": model_id,
+            "label": label,
+            "verifiedBy": verified_by,
+        }),
+        None => json!({ "ok": true, "matched": false }),
+    }))
 }
 async fn prepare(
     Extension(s): Extension<Arc<ControlService>>,

@@ -10,19 +10,27 @@ export function tagKey(token: string): string {
   return value.replace(/\\([()])/g, '$1').replace(/[_\s]+/g, ' ').trim().toLowerCase()
 }
 
+const ERA_TAG_RE = /^(?:newest|recent|oldest|early|retro artstyle|year \d{4}|\d{4}s)$/i
+
 /** Order tokens already present without adding character or copyright candidates. */
-export function orderPromptTags(plan: PromptPlan, tokens: string[], stripQuality = false): string[] {
+export function orderPromptTags(
+  plan: PromptPlan,
+  tokens: string[],
+  stripQuality = false,
+  qualityPosition: 'prefix' | 'suffix' = 'prefix',
+): string[] {
   const characters = new Set(plan.characterTokens.map(tagKey))
   const copyrights = new Set(plan.copyrightTokens.map(tagKey))
   const artists = new Set(plan.artists.flatMap(tokenize).map(tagKey))
   const quality = new Set(plan.quality.map(tagKey))
   const rating = new Set(plan.rating.map(tagKey))
-  const groups: string[][] = Array.from({ length: 7 }, () => [])
+  const groups: string[][] = Array.from({ length: 8 }, () => [])
   for (const token of tokens) {
     const key = tagKey(token)
+    const isEra = ERA_TAG_RE.test(key)
     const isQuality = quality.has(key) || QUALITY_OR_SCORE_RE.test(key.replace(/ /g, '_'))
     if (stripQuality && isQuality) continue
-    const group = isQuality ? 0
+    const group = (isQuality || isEra) ? (qualityPosition === 'suffix' ? 7 : 0)
       : rating.has(key) || /^(?:safe|general|sensitive|questionable|explicit|nsfw|r[\s_-]?(?:18|15))$/i.test(key) ? 1
       : /^(?:\d+\+?(?:girls?|boys?|others?|people)|solo|multiple girls|multiple boys|no humans)$/.test(key) ? 2
       : characters.has(key) ? 3
@@ -34,10 +42,15 @@ export function orderPromptTags(plan: PromptPlan, tokens: string[], stripQuality
 }
 
 /** Anima's six sections; BREAK keeps its existing character scope. Prose is rendered separately. */
-export function orderedAnimaTags(plan: PromptPlan, tags: string[], stripQuality = false): string {
+export function orderedAnimaTags(
+  plan: PromptPlan,
+  tags: string[],
+  stripQuality = false,
+  qualityPosition: 'prefix' | 'suffix' = 'prefix',
+): string {
   const sections = splitBreaks(tags.join(', ')).map(tokenize)
   sections[0].push(...plan.copyrightTokens)
-  return sections.map(tokens => orderPromptTags(plan, tokens, stripQuality).join(', ')).filter(Boolean).join(' BREAK ')
+  return sections.map(tokens => orderPromptTags(plan, tokens, stripQuality, qualityPosition).join(', ')).filter(Boolean).join(' BREAK ')
 }
 
 export interface PromptPreviewContext {
@@ -76,7 +89,7 @@ export function promptPreviewScopes(positive: string, context: PromptPreviewCont
     const artistTags: string[] = [], visualTags: string[] = []
     for (const token of tokenize(scope)) {
       const key = tagKey(token)
-      if (quality.has(key) || QUALITY_OR_SCORE_RE.test(key.replace(/ /g,'_'))
+      if (quality.has(key) || QUALITY_OR_SCORE_RE.test(key.replace(/ /g,'_')) || ERA_TAG_RE.test(key)
         || /^(?:safe|general|sensitive|questionable|explicit|nsfw|r[\s_-]?(?:18|15))$/i.test(key)) qualityTags.push(token)
       else if (/^(?:\d+\+?(?:girls?|boys?|others?|people)|solo|multiple girls|multiple boys|no humans)$/.test(key)
         || characters.has(key)) characterTags.push(token)

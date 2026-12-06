@@ -78,6 +78,8 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   const canCancel = computed(() => hasRunningOperation.value && operation.value?.cancelAllowed !== false && !['pending', 'accepted'].includes(cancelState.value))
   let disposed = false, observing = false, inspectionVersion = 0, planVersion = 0, workspaceOpenVersion = 0
   let inspectionController: AbortController | null = null, planController: AbortController | null = null, activationController: AbortController | null = null
+  let identifyController: AbortController | null = null, identifyTimer: ReturnType<typeof setTimeout> | undefined
+  let identifyVersion = 0, preservingCheckpoint = false, lastAutoIdentifiedPath = ''
   let recovery: SetupRecovery | null = null
   let cancelRequest: Promise<void> | null = null
   const local = () => !disposed && isLocalStudioHost()
@@ -107,7 +109,66 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   watch([importModelId, sourceDir, () => configured.value.modelsRoot, () => configured.value.python, () => configured.value.worker], invalidateInspection, { flush: 'sync' })
   watch([basePython, wheelhouse, workspacePath], () => { runtimeReviewed.value = false; preparedPaths.value = null }, { flush: 'sync' })
   watch([modelId, () => plan.value?.planId, workspacePending], () => { reviewed.value = false }, { flush: 'sync' })
-  watch(modelId, () => { checkpointPath.value = '' }, { flush: 'sync' })
+  watch(modelId, () => {
+    if (!preservingCheckpoint) { checkpointPath.value = ''; lastAutoIdentifiedPath = '' }
+  }, { flush: 'sync' })
+  watch(checkpointSource, next => {
+    clearTimeout(identifyTimer)
+    identifyController?.abort()
+    if (!next || next === lastAutoIdentifiedPath) return
+    if (!/^(?:[a-zA-Z]:[\\/]|\/).+\.(?:safetensors|gguf)$/i.test(next)) return
+    identifyTimer = setTimeout(() => { void autoIdentifyAndImport(next) }, 350)
+  })
+  async function matchCheckpointModel(source: string): Promise<{ switched: boolean; matchedModelId?: string; label?: string }> {
+    if (!local() || !source) return { switched: false }
+    const version = ++identifyVersion
+    identifyController?.abort(); identifyController = new AbortController()
+    try {
+      const result = await inferenceSetupApi.identifyCheckpoint(
+        { checkpointPath: source, preferZeroPython: selectedModel.value?.zeroPython },
+        identifyController.signal,
+      )
+      if (disposed || version !== identifyVersion || checkpointSource.value !== source) return { switched: false }
+      if (!result.matched || !result.modelId) return { switched: false }
+      if (result.modelId === modelId.value) return { switched: false, matchedModelId: result.modelId, label: result.label }
+      preservingCheckpoint = true
+      try {
+        modelId.value = result.modelId
+        hfToken.value = ''
+        reviewed.value = false
+        syncNativeRunnerModeFromModel(result.modelId, true)
+      } finally {
+        preservingCheckpoint = false
+      }
+      await refreshPlan()
+      if (disposed || checkpointSource.value !== source) return { switched: false }
+      return { switched: true, matchedModelId: result.modelId, label: result.label }
+    } catch {
+      return { switched: false }
+    }
+  }
+  async function autoIdentifyAndImport(source: string) {
+    if (!local() || locked.value || checkpointSource.value !== source) return
+    lastAutoIdentifiedPath = source
+    const match = await matchCheckpointModel(source)
+    if (disposed || checkpointSource.value !== source || !match.matchedModelId) return
+    const target = selectedModel.value
+    if (!target || target.id !== match.matchedModelId) return
+    if (target.installed) {
+      error.value = ''
+      message.value = `已自动识别并切换到「${target.label}」，该模型权重已就绪，无需重复导入。`
+      return
+    }
+    if (match.switched) {
+      error.value = ''
+      if (canSetup.value) {
+        message.value = `已自动识别为「${target.label}」，正在自动导入并启用…`
+        await prepareEngine()
+      } else {
+        message.value = `已自动识别并切换到「${target.label}」，确认下方信息后即可导入。`
+      }
+    }
+  }
   watch([resourceId, () => plan.value?.planId, () => selectedResource.value?.root, workspacePending], () => { resourceReviewed.value = false }, { flush: 'sync' })
 
   async function refreshPlan() {
@@ -322,7 +383,16 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     ...(selectedModel.value?.localVideoImport ? { localVideoImport: true } : {}),
     ...(selectedModel.value?.checkpointFilename && checkpointSource.value ? { checkpointPath: checkpointSource.value } : {}),
     ...(selectedModel.value?.requiresAccess && hfToken.value.trim() ? { hfToken: hfToken.value.trim() } : {}) } }
-  async function prepareEngine() { if (local() && canSetup.value) await start({ kind: 'prepare-native-engine', input: { ...managedInput(), modelId: modelId.value } }) }
+  async function prepareEngine() {
+    if (!local()) return
+    const source = checkpointSource.value
+    if (source && source !== lastAutoIdentifiedPath) {
+      lastAutoIdentifiedPath = source
+      await matchCheckpointModel(source)
+      if (disposed || selectedModel.value?.installed) return
+    }
+    if (canSetup.value) await start({ kind: 'prepare-native-engine', input: { ...managedInput(), modelId: modelId.value } })
+  }
   async function installRuntime() { if (local() && canInstall.value) await start({ kind: 'install-native-runtime', input: managedInput() }) }
   async function installSdCppCore() {
     if (!local() || !canInstallSdCppCore.value || !plan.value || !sdCppModelId.value) return
@@ -331,7 +401,16 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       workspacePath: plan.value.workspacePath, planId: plan.value.planId, modelId: sdCppModelId.value, reviewed: true,
     } })
   }
-  async function downloadModel() { if (local() && canDownload.value) await start({ kind: 'download-native-model', input: { ...managedInput(), modelId: modelId.value } }) }
+  async function downloadModel() {
+    if (!local()) return
+    const source = checkpointSource.value
+    if (source && source !== lastAutoIdentifiedPath) {
+      lastAutoIdentifiedPath = source
+      await matchCheckpointModel(source)
+      if (disposed || selectedModel.value?.installed) return
+    }
+    if (canDownload.value) await start({ kind: 'download-native-model', input: { ...managedInput(), modelId: modelId.value } })
+  }
   async function downloadResource() {
     if (local() && canDownloadResource.value) await start({ kind: 'download-native-resource', input: {
       workspacePath: workspacePath.value, planId: plan.value!.planId, reviewed: true, modelId: resourceId.value, resourceRoot: selectedResource.value!.root,
@@ -438,7 +517,9 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   // may still complete. The next mount must read the plan and active engine.
   onScopeDispose(() => {
     hfToken.value = ''
-    disposed = true; workspaceOpenVersion++; planVersion++; inspectionVersion++; planController?.abort(); inspectionController?.abort(); activationController?.abort()
+    clearTimeout(identifyTimer)
+    disposed = true; workspaceOpenVersion++; planVersion++; inspectionVersion++; identifyVersion++
+    planController?.abort(); inspectionController?.abort(); activationController?.abort(); identifyController?.abort()
     window.removeEventListener('huiyu:ai-workspace-changed', workspaceChanged)
   })
   return { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, selectModelMode, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,

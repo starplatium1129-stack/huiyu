@@ -105,7 +105,12 @@ watch(() => props.drawEngine, engine => {
   if (engine !== 'anima') compositionLauncher.update(false)
 })
 function onReferenceToggle(event: Event) {
-  if ((event.currentTarget as HTMLDetailsElement).open) void readiness.refresh()
+  if ((event.currentTarget as HTMLDetailsElement).open) {
+    void readiness.refresh()
+    if (!props.generationBusy && !props.interrogateBusy) {
+      void import('@/api/interrogateImage').then(mod => mod.warmupInterrogate())
+    }
+  }
 }
 const BUSY_HINT = '生成中，等这一张出完就能用'
 defineEmits<{

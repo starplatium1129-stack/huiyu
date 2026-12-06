@@ -63,7 +63,24 @@ const loraStrength = computed({ get: () => props.state.loraStrength, set: value 
 const seed = computed({ get: () => props.state.seed ?? '', set: value => patch({ seed: value === '' ? null : Number(value) }) })
 const steps = computed({ get: () => props.state.steps, set: value => patch({ steps: value }) })
 const cfg = computed({ get: () => props.state.cfg, set: value => patch({ cfg: value }) })
+const sampler = computed({ get: () => props.state.sampler || 'euler', set: value => patch({ sampler: value }) })
+const scheduler = computed({ get: () => props.state.scheduler || 'normal', set: value => patch({ scheduler: value }) })
 const isSdCppModel = computed(() => props.state.modelId.endsWith('-sdcpp'))
+const sdCppSamplerOptions = [
+  { value: 'euler', label: 'Euler' },
+  { value: 'euler_a', label: 'Euler a' },
+  { value: 'res_multistep', label: 'Res Multistep' },
+  { value: 'er_sde', label: 'ER-SDE' },
+  { value: 'dpm++2m', label: 'DPM++ 2M' },
+  { value: 'dpm++2m_sde', label: 'DPM++ 2M SDE' },
+] as const
+const sdCppSchedulerOptions = [
+  { value: 'normal', label: 'Normal' },
+  { value: 'sgm_uniform', label: 'SGM Uniform' },
+  { value: 'simple', label: 'Simple' },
+  { value: 'karras', label: 'Karras' },
+  { value: 'beta', label: 'Beta' },
+] as const
 const teaCache = computed({ get: () => props.state.teaCache !== false,
   set: value => patch({ teaCache: value }) })
 const cacheThreshold = computed(() => props.state.teaCacheThresh ?? (isSdCppModel.value ? 0.20 : 0.10))
@@ -183,6 +200,16 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
           <StudioSlider v-model="cfg" :min="state.family === 'krea2' ? 0 : 0.5" :max="10" :step="0.5" compact :show-value="false"
             class="anima-slider" aria-label="引导强度滑块" :disabled="busy || fixedSampling" />
           <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? 0 : 0.5" max="10" step="0.5" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
+        </div>
+        <div v-if="isSdCppModel && state.family === 'anima'" class="anima-pair">
+          <div class="anima-field anima-form-field">
+            <label :for="idOf('sampler')">采样器</label>
+            <StudioSelect :id="idOf('sampler')" v-model="sampler" label="采样器" :disabled="busy || fixedSampling" :options="sdCppSamplerOptions" />
+          </div>
+          <div class="anima-field anima-form-field">
+            <label :for="idOf('scheduler')">调度器</label>
+            <StudioSelect :id="idOf('scheduler')" v-model="scheduler" label="调度器" :disabled="busy || fixedSampling" :options="sdCppSchedulerOptions" />
+          </div>
         </div>
       </div>
 

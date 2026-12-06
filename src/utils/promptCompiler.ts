@@ -38,6 +38,10 @@ function conflictsWithFairSkin(value: string): boolean {
   const positive = text.replace(/\b(?:no|not|without|avoid|don't|doesn't|isn't|aren't)\s+(?:\w+\s+){0,3}skin(?:ned)?\b/g, '')
   return /\b(?:dark|tan|tanned|brown|black|olive|bronze|colored|blue|green|purple|red|gray|grey|orange|yellow|pink)\s+skin(?:ned)?\b/.test(positive)
 }
+function conflictsWithAtmosphereBackground(value: string): boolean {
+  const text = normalizeKey(value).replace(/_/g, ' ')
+  return /^(?:simple|white|black|grey|gray|plain|solid|transparent|gradient|sharp|detailed|clear|crisp)\s+background$/.test(text)
+}
 
 function buildAnimaVisualDirection(plan: PromptPlan): string {
   const authored = clean(String(plan.scene?.animaCaption || plan.sceneProse || ''))
@@ -110,10 +114,14 @@ export function createPromptPlan(input: PromptCompilerInput): PromptPlan {
       || input.profile?.exact_prefixes?.some(prefix => token.toLowerCase().startsWith(prefix.toLowerCase()))
       || lightingTokenId(token) !== light.source)
   }
-  if (['anima-miaomiao-v1.6', 'anima-miaomiao-realskin-2.9b-v1.0'].includes((input.profile?.model_id || '').replace(/-sdcpp$/, ''))) {
+  const baseModelId = (input.profile?.model_id || '').replace(/-sdcpp$/, '')
+  if (baseModelId.startsWith('anima-miaomiao-')) {
     const authored = [...plan.identity, ...plan.exactControls, ...plan.sceneVisualFragments, ...plan.manual]
     if ([...authored, buildAnimaVisualDirection(plan)].some(conflictsWithFairSkin)) {
-      plan.quality = plan.quality.filter(tag => normalizeKey(tag) !== 'fair_skin')
+      plan.quality = plan.quality.filter(tag => !['fair_skin', 'pale_skin'].includes(normalizeKey(tag)))
+    }
+    if ([...authored, ...plan.camera, ...plan.composition].some(conflictsWithAtmosphereBackground)) {
+      plan.quality = plan.quality.filter(tag => !['blurred_background', 'blurry_background', 'photo_background'].includes(normalizeKey(tag)))
     }
   }
   return plan
@@ -137,7 +145,12 @@ export function renderCorePromptPlan(plan: PromptPlan, family: PromptFamily, pro
   }
   const tags = allTags(plan)
   if (capabilities.promptFormat === 'anima-tags') {
-    const shared = orderedAnimaTags(plan, resolveCameraTags(tags, plan.manual, plan.camera), profile?.strip_quality_tokens === true)
+    const shared = orderedAnimaTags(
+      plan,
+      resolveCameraTags(tags, plan.manual, plan.camera),
+      profile?.strip_quality_tokens === true,
+      profile?.quality_position || 'prefix',
+    )
     const formatted = formatPromptForEngine(
       [shared, ...(plan.animaCast?.tags.map(group => group.join(', ')) ?? [])].filter(Boolean).join(' BREAK '),
       'anima',

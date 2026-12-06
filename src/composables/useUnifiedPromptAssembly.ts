@@ -4,6 +4,10 @@ import { sanitizeOutfitOverride, wardrobeTokens } from '@/utils/wardrobeContent'
 import { computed, type Ref } from 'vue'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { STUDIO_PROMPT_SUBJECTS, SHOT, LIGHTING, COMPOSITION, COLOR_MOODS } from '@/config/promptConstants'
+import {
+  atmosphereBoostTokens, drawingAtmosphereBoosts, drawingStyleEra,
+  stripEraConflictingNegative, styleEraTokens,
+} from '@/storage/styleEra'
 import { artistStyleProse, artistTagsForEngine } from '@/config/artistStyles'
 import {
   checkArtDirection, analyzeParts, mergeTokenText, resolveModelProfile, type PromptEngine,
@@ -294,8 +298,12 @@ export function useUnifiedPromptAssembly(
   function buildResult(subject: PromptRecipe['kind'], target: PromptRecipe['engine']) {
     const free = subject === 'free'
     const sceneId = subject === 'studio' ? pb.sceneId : subject === 'popular' && pb.subject.kind === 'popular' ? pb.subject.blueprintId : null
-    const { reference, description, manual } = free
+    const { reference, description, manual: baseManual } = free
       ? { reference: pb.referenceInput, description: pb.visualDescription, manual: [...pb.manualTags] } : bound.value
+    const extraTags = [...styleEraTokens(drawingStyleEra.value), ...atmosphereBoostTokens(drawingAtmosphereBoosts.value)]
+    const manual = extraTags.length
+      ? [...baseManual, ...extraTags.filter(tag => !baseManual.some(existing => normalizeKey(existing) === normalizeKey(tag)))]
+      : baseManual
     const caption = !sceneId && target !== 'anima' ? supplementalReferenceCaption(reference, description) : ''
     const primary = pb.castLead
     const common = {
@@ -342,7 +350,7 @@ export function useUnifiedPromptAssembly(
 
   // Batch preparation can read the studio negative independently of the selected subject.
   const studioResult = computed(() => engine.value === 'sd' ? null : buildResult('studio', engine.value))
-  const studioNegative = computed(() => engine.value === 'sd' ? studio.legacyNegative.value : studioResult.value?.negative ?? '')
+  const studioNegative = computed(() => stripEraConflictingNegative(engine.value === 'sd' ? studio.legacyNegative.value : studioResult.value?.negative ?? '', drawingStyleEra.value))
   const result = computed(() => engine.value === 'sd' ? null : kind.value === 'studio' ? studioResult.value : buildResult(kind.value, engine.value))
   function withCast(plan: PromptPlan | null, target: 'anima' | 'moss') {
     if (!plan || !pb.cast.length) return plan
@@ -365,7 +373,7 @@ export function useUnifiedPromptAssembly(
       [SHOT, pb.selections.shot], [LIGHTING, pb.selections.lighting],
       [COMPOSITION, pb.selections.composition], [COLOR_MOODS, pb.colorMood],
     ] as const
-    const tags = [...pb.manualTags, pb.emotionPrompt, ...directions.map(([options, id]) => options.find(item => item.id === id)?.prompt)]
+    const tags = [...pb.manualTags, ...styleEraTokens(drawingStyleEra.value), ...atmosphereBoostTokens(drawingAtmosphereBoosts.value), pb.emotionPrompt, ...directions.map(([options, id]) => options.find(item => item.id === id)?.prompt)]
       .filter(Boolean).join(', ')
     const styles = artistTags.value
     if (!tags && !description && !styles.length) return ''
@@ -373,16 +381,17 @@ export function useUnifiedPromptAssembly(
   })
 
   const negativePrompt = computed(() => {
+    const eraId = drawingStyleEra.value
     if (engine.value === 'sd') {
-      if (kind.value === 'studio') return studio.legacyNegative.value
+      if (kind.value === 'studio') return stripEraConflictingNegative(studio.legacyNegative.value, eraId)
       return kind.value === 'free' && resolveDrawCapabilities('sd', modelProfile.value).negative
-        ? mergeTokenText(pb.sdParams.negativeCustom, modelProfile.value?.negative_prefix || '') : ''
+        ? stripEraConflictingNegative(mergeTokenText(pb.sdParams.negativeCustom, modelProfile.value?.negative_prefix || ''), eraId) : ''
     }
-    const negative = result.value?.negative ?? ''
+    const negative = stripEraConflictingNegative(result.value?.negative ?? '', eraId)
     if (!animaCastPlan.value) return negative
     const shared = cleanCastNegative(negative)
     const keys = new Set(tokenize(shared).map(normalizeKey))
-    return [shared, ...animaCastPlan.value.negative.filter(token => !keys.has(normalizeKey(token)))].filter(Boolean).join(', ')
+    return stripEraConflictingNegative([shared, ...animaCastPlan.value.negative.filter(token => !keys.has(normalizeKey(token)))].filter(Boolean).join(', '), eraId)
   })
   const previewPrompt = computed(() => {
     const positive = positivePrompt.value

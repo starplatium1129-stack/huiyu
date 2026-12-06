@@ -190,8 +190,16 @@ export interface InferenceModelInspection {
   fileCount: number
   totalBytes: number
 }
+export interface CheckpointIdentifyResult {
+  ok: true
+  matched: boolean
+  modelId?: string
+  label?: string
+  verifiedBy?: 'size' | 'sha256'
+}
 export interface InferenceSetupApi {
   getPlan(signal?: AbortSignal, modelId?: string): Promise<NativeSetupPlan>
+  identifyCheckpoint(input: { checkpointPath: string; preferZeroPython?: boolean }, signal?: AbortSignal): Promise<CheckpointIdentifyResult>
   prepareEngine(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   installRuntime(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   downloadModel(input: ManagedInferenceInput): Promise<InferenceSetupResult>
@@ -311,6 +319,14 @@ export const inferenceSetupApi: InferenceSetupApi = {
     localOnly()
     return apiClient.request<NativeSetupPlan>(`/api/inference/setup/plan${modelId ? `?modelId=${encodeURIComponent(modelId)}` : ''}`, {
       signal, timeoutMs: 20_000, cache: 'no-store', cachePolicy: 'bypass', validate: validPlan,
+    })
+  },
+  async identifyCheckpoint(input, signal) {
+    localOnly()
+    return apiClient.request<CheckpointIdentifyResult>('/api/inference/setup/identify-checkpoint', {
+      method: 'POST', body: input, signal, timeoutMs: 30_000, cache: 'no-store', cachePolicy: 'bypass',
+      validate: value => value.ok === true && typeof value.matched === 'boolean'
+        && (!value.matched || nonempty(value.modelId) && nonempty(value.label)),
     })
   },
   prepareEngine: body => managedOperation('/api/inference/setup/prepare', body, 'prepare-native-engine'),

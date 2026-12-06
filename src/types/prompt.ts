@@ -238,6 +238,8 @@ export interface ModelProfile {
   exact_prefixes?: string[]
   match?: string[]
   quality_prefix?: string
+  /** prefix（默认）：质量词前置；suffix：质量与氛围增强词放在标签段末尾（贴合部分 MIAOKA 作者习惯）。 */
+  quality_position?: 'prefix' | 'suffix'
   negative_prefix?: string
   negative_mode?: 'merge' | 'replace'
   negative_replace_scope?: 'boilerplate' | 'all'

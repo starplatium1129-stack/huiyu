@@ -13,16 +13,53 @@
       <span class="inspector-artist-basic-title"><ArchiveIcon name="palette" /><span>画师风格</span></span>
       <span class="inspector-artist-basic-action"><span>{{ pb.artistStyleIds.length ? `已选 ${pb.artistStyleIds.length} 位` : '进入专家模式挑选' }}</span><ArchiveIcon name="chevron-down" /></span>
     </button>
+    <div class="inspector-era-field">
+      <div class="inspector-era-row">
+        <label :for="eraId" class="inspector-era-label">年代质感</label>
+        <StudioSelect :id="eraId" size="sm" label="年代质感" :model-value="drawingStyleEra"
+          :options="eraOptions" @update:model-value="onEraChange" />
+      </div>
+      <small v-if="activeEra.stripNegative?.length" class="inspector-era-hint">已自动放行复古画风（移除负向词中的 oldest / early）</small>
+      <div class="inspector-atmosphere-row" role="group" aria-label="画面氛围增强">
+        <span class="inspector-era-label">画面氛围</span>
+        <div class="inspector-atmosphere-chips">
+          <button
+            v-for="boost in ATMOSPHERE_BOOSTS"
+            :key="boost.id"
+            type="button"
+            class="inspector-atmosphere-chip"
+            :class="{ 'is-active': drawingAtmosphereBoosts.includes(boost.id) }"
+            :aria-pressed="drawingAtmosphereBoosts.includes(boost.id)"
+            :title="boost.tip"
+            @click="toggleAtmosphereBoost(boost.id)"
+          >
+            {{ boost.label }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
+import StudioSelect from '@/components/ui/StudioSelect.vue'
+import { ATMOSPHERE_BOOSTS, STYLE_ERAS } from '@/config/promptConstants'
+import {
+  drawingAtmosphereBoosts, drawingStyleEra, findStyleEra,
+  setDrawingStyleEra, toggleAtmosphereBoost,
+} from '@/storage/styleEra'
 import type { PromptStyleBindings } from '@/composables/prompt/promptPanelBindings'
 const loadArtistStyles = () => import('@/components/ArtistStylePicker.vue')
 const host = ref<HTMLElement | null>(null)
+const eraId = useId()
+const eraOptions = STYLE_ERAS.map(item => ({ value: item.id, label: item.name }))
+const activeEra = computed(() => findStyleEra(drawingStyleEra.value))
+function onEraChange(value: string | number) {
+  setDrawingStyleEra(String(value))
+}
 
 const props = defineProps<{ bindings: PromptStyleBindings; engine?: 'moss' }>()
 const { pb, drawEngine, onArtistLimitReached } = props.bindings
@@ -36,7 +73,23 @@ function selectArtists(ids: string[]) {
 </script>
 
 <style scoped>
-.inspector-artist-entry { min-width:0; }
+.inspector-artist-entry { display:grid; gap:var(--s-2); min-width:0; }
+.inspector-era-field { display:grid; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
+.inspector-era-row { display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:var(--s-2); }
+.inspector-era-label { color:var(--text-secondary); font:600 var(--fs-label)/var(--lh-label) var(--font-sans); white-space:nowrap; }
+.inspector-era-hint { color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:var(--lh-label); }
+.inspector-atmosphere-row { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); flex-wrap:wrap; }
+.inspector-atmosphere-chips { display:flex; align-items:center; gap:var(--s-1); flex-wrap:wrap; }
+.inspector-atmosphere-chip {
+  min-height:28px; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill);
+  background:var(--bg-surface); color:var(--text-secondary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-sans);
+  cursor:pointer; transition:border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.inspector-atmosphere-chip.is-active {
+  border-color:var(--accent); background:var(--accent-soft, var(--bg-elevated)); color:var(--accent); font-weight:600;
+}
+.inspector-atmosphere-chip:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
+@media (hover:hover) and (pointer:fine) { .inspector-atmosphere-chip:hover { border-color:var(--border-strong); color:var(--text-primary); } }
 .inspector-artist-entry.is-pro,.inspector-artist-entry :deep(.async-panel-feedback) { min-height:var(--control-height); }
 .inspector-artist-entry :deep(.async-panel-feedback) { padding:var(--s-2); }
 .inspector-artist-entry :deep(.studio-orbit-spinner) { width:24px; height:24px; }

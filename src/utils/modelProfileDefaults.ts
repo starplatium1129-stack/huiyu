@@ -74,6 +74,7 @@ function parseModelProfile(value: unknown): ModelProfile | null {
     exact_prefixes: stringList(value.exact_prefixes),
     match: stringList(value.match),
     quality_prefix: stringValue(value.quality_prefix),
+    quality_position: value.quality_position === 'suffix' || value.quality_position === 'prefix' ? value.quality_position : undefined,
     negative_prefix: stringValue(value.negative_prefix),
     negative_mode: negativeMode,
     negative_replace_scope: replaceScope,

@@ -83,16 +83,18 @@ const hasDualRunnerModes = computed(() => animaState.value.provider === 'native'
 const visibleAnimaModels = computed(() => !hasDualRunnerModes.value
   ? animaState.value.models
   : animaState.value.models.filter(model => isSdCppModelId(model.id) === (nativeRunnerMode.value === 'sdcpp')))
-const animaModelOptions = computed<StudioSelectOption[]>(() => visibleAnimaModels.value.map(model => {
-  const baseLabel = hasDualRunnerModes.value && nativeRunnerMode.value === 'sdcpp'
-    ? stripSdCppLabelSuffix(model.label || model.id)
-    : (model.label || model.id)
-  return {
-    value: model.id,
-    label: baseLabel + (model.available === false ? animaState.value.provider === 'native' ? ' · 原生未就绪' : ' · 暂不可用' : ''),
-    disabled: model.available === false,
-  }
-}))
+const animaModelOptions = computed<StudioSelectOption[]>(() => [...visibleAnimaModels.value]
+  .sort((a, b) => Number(a.available === false) - Number(b.available === false))
+  .map(model => {
+    const baseLabel = hasDualRunnerModes.value && nativeRunnerMode.value === 'sdcpp'
+      ? stripSdCppLabelSuffix(model.label || model.id)
+      : (model.label || model.id)
+    return {
+      value: model.id,
+      label: baseLabel + (model.available === false ? animaState.value.provider === 'native' ? ' · 原生未就绪' : ' · 暂不可用' : ''),
+      disabled: model.available === false,
+    }
+  }))
 function reconcileRunnerModel(mode: NativeRunnerMode) {
   if (!hasDualRunnerModes.value || generationBusy.value) return
   const current = animaState.value.modelId

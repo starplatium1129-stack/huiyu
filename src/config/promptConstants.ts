@@ -18,8 +18,35 @@ export const STUDIO_PROMPT_SUBJECTS: Record<string, { characterTokens: string[];
 
 export interface ChoiceDef { id: string; iconName: ArchiveIconName; name: string; en: string; prompt?: string }
 export interface ColorMoodDef { id: string; iconName: ArchiveIconName; name: string; en: string; colors: string[]; desc: string; prompt: string }
+export interface StyleEraDef {
+  id: string
+  name: string
+  prompt: string
+  /** 选复古年代时，自动从负向词中移除会抵消复古画风的标签。 */
+  stripNegative?: readonly string[]
+}
 /** 带单色矢量图标的选项（ArchiveIcon 名），替代彩色 Emoji 的 UI 展示 */
 export interface IconChoiceDef extends ChoiceDef {}
+
+export const STYLE_ERAS: StyleEraDef[] = [
+  { id: '', name: '默认（不干预）', prompt: '' },
+  { id: 'modern', name: '现代精致 · 2024–2025', prompt: 'newest, year 2025' },
+  { id: '2010s', name: '2010s 经典动画', prompt: 'year 2015' },
+  { id: '2000s', name: '2000s 复古 Gal', prompt: 'year 2005, retro artstyle', stripNegative: ['oldest', 'early', 'old'] },
+  { id: '1990s', name: '90s 胶片赛璐璐', prompt: '1990s, retro artstyle', stripNegative: ['oldest', 'early', 'old'] },
+]
+
+export interface AtmosphereBoostDef {
+  id: 'blurred_bg' | 'photo_bg'
+  label: string
+  prompt: string
+  tip: string
+}
+
+export const ATMOSPHERE_BOOSTS: AtmosphereBoostDef[] = [
+  { id: 'blurred_bg', label: '虚化景深', prompt: 'blurred background', tip: '添加 blurred background，柔化背景并增强主体景深层次（Anima / MOSS 通用）' },
+  { id: 'photo_bg', label: '实景照片', prompt: 'photo background', tip: '添加 photo background，增强真实环境光影与实拍背景质感（Anima / MOSS 通用）' },
+]
 
 export const EMOTION: IconChoiceDef[] = [
   { id:'happy',   iconName:'happy',   name:'开心',  en:'Happy',     prompt:'happy' },
