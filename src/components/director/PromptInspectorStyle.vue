@@ -23,18 +23,17 @@
       <div class="inspector-atmosphere-row" role="group" aria-label="画面氛围增强">
         <span class="inspector-era-label">画面氛围</span>
         <div class="inspector-atmosphere-chips">
-          <button
-            v-for="boost in ATMOSPHERE_BOOSTS"
-            :key="boost.id"
-            type="button"
-            class="inspector-atmosphere-chip"
-            :class="{ 'is-active': drawingAtmosphereBoosts.includes(boost.id) }"
-            :aria-pressed="drawingAtmosphereBoosts.includes(boost.id)"
-            :title="boost.tip"
-            @click="toggleAtmosphereBoost(boost.id)"
-          >
-            {{ boost.label }}
-          </button>
+          <StudioTooltip v-for="boost in ATMOSPHERE_BOOSTS" :key="boost.id" :content="boost.tip" anchor>
+            <button
+              type="button"
+              class="inspector-atmosphere-chip"
+              :class="{ 'is-active': drawingAtmosphereBoosts.includes(boost.id) }"
+              :aria-pressed="drawingAtmosphereBoosts.includes(boost.id)"
+              @click="toggleAtmosphereBoost(boost.id)"
+            >
+              {{ boost.label }}
+            </button>
+          </StudioTooltip>
         </div>
       </div>
     </div>
@@ -46,6 +45,7 @@ import { computed, ref, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { ATMOSPHERE_BOOSTS, STYLE_ERAS } from '@/config/promptConstants'
 import {
   drawingAtmosphereBoosts, drawingStyleEra, findStyleEra,

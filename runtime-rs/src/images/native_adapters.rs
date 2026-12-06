@@ -108,9 +108,7 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         None => "euler",
         Some(Value::String(value))
             if spec["family"] == "moss-image"
-                && (value == "euler"
-                    || (value == "res-multistep" && adapters::is_sd_cpp(spec))
-                    || spec["mossPreview"]["sampler"].as_str() == Some(value)) =>
+                && (value == "euler" || spec["mossPreview"]["sampler"].as_str() == Some(value)) =>
         {
             value.as_str()
         }
@@ -235,19 +233,16 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         ));
     }
     let preview = moss_sampler == "er-sde";
-    let res_multistep = moss_sampler == "res-multistep";
     let sampling_defaults = if preview { &spec["mossPreview"] } else { spec };
-    let default_steps = if res_multistep { json!(20) } else { sampling_defaults["steps"].clone() };
-    let default_cfg = if res_multistep { json!(3.5) } else { sampling_defaults["cfg"].clone() };
     let steps = validation::number(
-        raw.get("steps").unwrap_or(&default_steps),
+        raw.get("steps").unwrap_or(&sampling_defaults["steps"]),
         "steps",
         1.,
         100.,
         true,
     )?;
     let cfg = validation::number(
-        raw.get("cfg").unwrap_or(&default_cfg),
+        raw.get("cfg").unwrap_or(&sampling_defaults["cfg"]),
         "cfg",
         0.,
         20.,

@@ -124,6 +124,36 @@ function stageDesktopCli(root: string, gateway: string, io = directIO, local = f
   if (local) io.copy(cachedLauncher(root, launcher, env), executable);
   else compileLauncher(root, launcher, executable, env);
 }
+function stageSdCppAdaLibrary(root: string, gateway: string, io: StagingIO, logger: Logger) {
+  const pinFile = safe.resolveSafe(root, 'tools/inference/sdcpp-ada/stable-diffusion.sha256');
+  if (!fs.existsSync(pinFile)) return;
+  const expectedSha = fs.readFileSync(pinFile, 'utf8').trim().toLowerCase();
+  if (!/^[a-f0-9]{64}$/.test(expectedSha)) throw Error('Invalid sdcpp-ada stable-diffusion.sha256');
+  const candidates = [
+    'tools/inference/sdcpp-ada/stable-diffusion.dll',
+    'runtime/cache/sd-cpp-sm89-v1/stable-diffusion.dll',
+  ];
+  let matched: string | undefined;
+  for (const relPath of candidates) {
+    const entry = safe.fileEntry(root, relPath);
+    if (entry.status === 'file' && entry.sha256 === expectedSha) {
+      matched = safe.resolveSafe(root, relPath);
+      break;
+    }
+  }
+  if (!matched) {
+    if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') {
+      throw Error(`Missing pinned sdcpp-ada stable-diffusion.dll (${expectedSha.slice(0, 12)})`);
+    }
+    logger(`[stage] sdcpp-ada skipped (no local stable-diffusion.dll matching ${expectedSha.slice(0, 12)})`);
+    return;
+  }
+  const targetDir = path.join(gateway, 'tools/inference/sdcpp-ada');
+  io.directory(targetDir);
+  io.copy(matched, path.join(targetDir, 'stable-diffusion.dll'));
+  io.copy(safe.resolveSafe(root, 'tools/inference/sdcpp-ada/SDCPP-LICENSE.txt'), path.join(targetDir, 'SDCPP-LICENSE.txt'));
+  logger(`[stage] sdcpp-ada -> gateway/tools/inference/sdcpp-ada/stable-diffusion.dll (${expectedSha.slice(0, 12)})`);
+}
 function stageQqSdk(root: string, gateway: string, io = directIO) {
   const qq = path.join(gateway, 'qq-sdk');
   const modules = path.join(qq, 'node_modules');
@@ -221,6 +251,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     const report = copyRustPayload(root, generated, buildProfile, runtime);
     stageQqSdk(root, gateway, io);
     stageDesktopCli(root, gateway, io, local);
+    stageSdCppAdaLibrary(root, gateway, io, logger);
     io.copy(safe.resolveSafe(root, 'desktop-tauri/src-tauri/installer/generated/HuiyuResourceCleanup.exe'), path.join(gateway, 'installer-resource-cleanup.exe'));
     for (const source of ENTRIES) {
       const from = safe.resolveSafe(root, source);

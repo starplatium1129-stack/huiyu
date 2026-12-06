@@ -1160,7 +1160,7 @@ async fn spawn_server(
         let packed: Option<FileLease> = None;
         #[cfg(windows)]
         if let Some((runner, kernel_leases)) = ada::verified_runner(
-            &cache_root, &installed_variant, placement, packed.is_some(), &cancel_hash,
+            &cache_root, runner_dir, &installed_variant, placement, packed.is_some(), &cancel_hash,
         ) {
             leases.extend(kernel_leases);
             return Ok((runner, leases, components_to_verify, packed, true));
@@ -1905,27 +1905,17 @@ fn image_payload(
         sampling["scheduler"] = json!(if scheduler == "normal" { "discrete" } else { scheduler });
     }
     if spec["family"] == "moss-image" {
-        let sampler = data["mossSampler"].as_str().unwrap_or("euler");
-        let preview = sampler == "er-sde";
-        let res_multistep = sampler == "res-multistep";
+        let preview = data["mossSampler"] == "er-sde";
         let defaults = if preview { &spec["mossPreview"] } else { spec };
-        sampling["sample_method"] = json!(if preview {
-            "er_sde"
-        } else if res_multistep {
-            "res_multistep"
-        } else {
-            "euler"
-        });
+        sampling["sample_method"] = json!(if preview { "er_sde" } else { "euler" });
         sampling["scheduler"] = if preview {
             defaults["scheduler"].clone()
         } else {
             let configured = spec["scheduler"].as_str().unwrap_or("discrete");
             json!(if configured == "normal" { "discrete" } else { configured })
         };
-        let default_steps = if res_multistep { json!(20) } else { defaults["steps"].clone() };
-        let default_cfg = if res_multistep { json!(3.5) } else { defaults["cfg"].clone() };
-        sampling["sample_steps"] = data.get("steps").cloned().unwrap_or(default_steps);
-        sampling["guidance"]["txt_cfg"] = data.get("cfg").cloned().unwrap_or(default_cfg);
+        sampling["sample_steps"] = data.get("steps").unwrap_or(&defaults["steps"]).clone();
+        sampling["guidance"]["txt_cfg"] = data.get("cfg").unwrap_or(&defaults["cfg"]).clone();
         sampling["flow_shift"] = spec["shift"].clone();
         // The pinned image program skips layer 22 on the MOSS negative predictor.
         // The API's SLG fields control a separate operation.
@@ -3438,13 +3428,12 @@ mod tests {
         assert!(payload.get("cache_option").is_none());
 
         request["input"]["mossAcceleration"] = json!("spectrum");
-        request["input"]["mossSampler"] = json!("res-multistep");
-        request["input"]["mossSpectrumFlexWindow"] = json!(0.70);
+        request["input"]["steps"] = json!(30);
+        request["input"]["mossSpectrumFlexWindow"] = json!(0.50);
         let payload = image_payload(&request, spec, vec![], &[], true).unwrap();
-        assert_eq!(payload["sample_params"]["sample_method"], "res_multistep");
-        assert_eq!(payload["sample_params"]["sample_steps"], 20);
-        assert_eq!(payload["sample_params"]["guidance"]["txt_cfg"], 3.5);
-        assert_eq!(payload["cache_option"], "warmup=3,window=2,flex=0.70,stop=0.90");
+        assert_eq!(payload["sample_params"]["sample_method"], "euler");
+        assert_eq!(payload["sample_params"]["sample_steps"], 30);
+        assert_eq!(payload["cache_option"], "warmup=4,window=2,flex=0.50,stop=0.90");
         assert_eq!(moss_staged_budget_gib(Some(16 << 30), 8), 12);
         assert_eq!(moss_staged_budget_gib(Some(12 << 30), 8), 8);
     }

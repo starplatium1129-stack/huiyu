@@ -70,28 +70,10 @@ interface SegmentOption<T extends string> {
   disabled?: boolean
 }
 
-const mossSamplerOptions = computed<SegmentOption<'euler' | 'res-multistep' | 'er-sde'>[]>(() => {
-  const zeroPython = Boolean(state.value?.selected.value?.zeroPython)
-  const options: SegmentOption<'euler' | 'res-multistep' | 'er-sde'>[] = [
-    { value: 'euler', label: 'Euler', sub: '标准 50 步', tip: '标准 50 步推荐起步；切换时自动记住各配方已调参数' },
-  ]
-  if (zeroPython) {
-    options.push({
-      value: 'res-multistep',
-      label: 'RES-2M',
-      sub: '甜点 20 步',
-      tip: '二阶多步流匹配 20 步（配 Spectrum + 协同加速）：768p 约 4 秒、1536p 约 10.7 秒，画质锐利',
-    })
-  }
-  options.push({
-    value: 'er-sde',
-    label: 'ER-SDE',
-    sub: '预览 25 步',
-    tip: '预览 25 步推荐起步；切换时自动记住各配方已调参数',
-    disabled: !state.value?.selected.value?.mossErSde,
-  })
-  return options
-})
+const mossSamplerOptions = computed<SegmentOption<'euler' | 'er-sde'>[]>(() => [
+  { value: 'euler', label: 'Euler', sub: '标准 50 步', tip: '标准 50 步推荐起步（30 步同样稳定快速）；切换时自动记住各配方已调参数' },
+  { value: 'er-sde', label: 'ER-SDE', sub: '预览 25 步', tip: '预览 25 步推荐起步；切换时自动记住各配方已调参数', disabled: !state.value?.selected.value?.mossErSde },
+])
 
 const mossAccelerationOptions = computed<SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[]>(() => {
   const base: SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[] = [
@@ -203,7 +185,7 @@ function editOriginal() {
       <div v-if="isMoss && !state.turbo.value" class="native-moss-quick">
         <div class="native-segment-block">
           <span :id="idOf('sampler-label')" class="native-field-label">采样配方</span>
-          <div class="native-segments studio-segments studio-segments--compact" :class="{ 'native-segments--3': mossSamplerOptions.length === 3 }" role="radiogroup" :aria-labelledby="idOf('sampler-label')" @keydown="onRadioKeydown($event, mossSamplerOptions, state.form.mossSampler, v => state?.selectMossSampler(v))">
+          <div class="native-segments studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('sampler-label')" @keydown="onRadioKeydown($event, mossSamplerOptions, state.form.mossSampler, v => state?.selectMossSampler(v))">
             <AnimatedSelection target="button[aria-checked='true']" />
             <StudioTooltip v-for="option in mossSamplerOptions" :key="option.value" :content="option.tip" anchor>
               <button type="button" role="radio" :data-value="option.value" :aria-checked="state.form.mossSampler === option.value" :tabindex="state.form.mossSampler === option.value ? 0 : -1" :disabled="drawing.locked.value || option.disabled" @click="state.selectMossSampler(option.value)">

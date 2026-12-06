@@ -157,4 +157,7 @@ tools/promotional-film/
 runtime-rs/.cargo/config.toml
 runtime-rs/runtime/
 
+# 本地构建的 sd.cpp 多架构 CUDA 加速库（打包桌面端时自动附带，不进 Git 历史）
+tools/inference/sdcpp-ada/stable-diffusion.dll
+
 

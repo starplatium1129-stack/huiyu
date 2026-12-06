@@ -213,7 +213,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
       form.width = width
       form.height = height
     }
-    if (record.mossSampler === 'euler' || record.mossSampler === 'res-multistep' || record.mossSampler === 'er-sde') state.selectMossSampler(record.mossSampler)
+    if (record.mossSampler === 'euler' || record.mossSampler === 'er-sde') state.selectMossSampler(record.mossSampler)
     if (typeof record.steps === 'number' && Number.isInteger(record.steps) && record.steps >= 1 && record.steps <= 100) form.steps = record.steps
     if (typeof record.cfg === 'number' && Number.isFinite(record.cfg) && record.cfg >= 0 && record.cfg <= 20) form.cfg = record.cfg
     if (typeof record.seed === 'number' && Number.isInteger(record.seed) && record.seed >= 0 && record.seed <= 2147483647) {

@@ -7,20 +7,13 @@ export const qwenModels = [
 export const qwenFixedSampling = (id: string) => qwenModels.some(model => model.value === id && model.fixedSampling)
 
 export const MOSS_MODEL_ID = 'moss-miaomiao-base-v1.1'
-export type MossSampler = 'euler' | 'res-multistep' | 'er-sde'
+export type MossSampler = 'euler' | 'er-sde'
 export const isMossSampler = (value: unknown): value is MossSampler =>
-  value === 'euler' || value === 'res-multistep' || value === 'er-sde'
-export const MOSS_SAMPLING = {
-  euler: { steps: 50, cfg: 3.5 },
-  'res-multistep': { steps: 20, cfg: 3.5 },
-  'er-sde': { steps: 25, cfg: 2.5 },
-} as const
+  value === 'euler' || value === 'er-sde'
+export const MOSS_SAMPLING = { euler: { steps: 50, cfg: 3.5 }, 'er-sde': { steps: 25, cfg: 2.5 } } as const
 export function mossSamplingDefaults(modelId: string, sampler: MossSampler) {
   if (sampler === 'euler' && modelId.startsWith('moss-miaomiao-realskin-')) return { steps: 50, cfg: 3 }
   return MOSS_SAMPLING[sampler]
-}
-export function mossDefaultFlexWindow(sampler: MossSampler) {
-  return sampler === 'res-multistep' ? 0.7 : MOSS_DEFAULT_FLEX_WINDOW
 }
 export type MossAcceleration = 'off' | 'spectrum' | 'spectrum-adaptive'
 export const MOSS_DEFAULT_ACCELERATION = 'spectrum'
