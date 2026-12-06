@@ -107,7 +107,11 @@ pub(super) async fn summarize(
         user_prompt.push_str(&transcript);
 
         let api = if provider == "strata" {
-            Some(chat.strata.connection(&scope).await?)
+            let strata_profile = payload["strataProfile"]
+                .as_str()
+                .map(str::trim)
+                .filter(|s| !s.is_empty());
+            Some(chat.strata.connection(strata_profile, &scope).await?.api)
         } else if provider == "api" {
             Some(if payload["hostConfig"] == true {
                 validation::ApiSource::Host

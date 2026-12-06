@@ -236,7 +236,7 @@ export function useCompanionWorkspace() {
             cancelConversationIdle = () => clearTimeout(work);
         }
     }
-    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, handleStoryAction, screenWatchTarget } = useCharacterRoomSession(undefined, presentation);
+    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, strataVision, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, handleStoryAction, screenWatchTarget } = useCharacterRoomSession(undefined, presentation);
     const presentationSuspended = useRoomPresentation('companion');
     const { getScore, getLevelInfo } = useCompanionAffection();
     const affectionScore = computed(() => getScore(activeChar.value));
@@ -303,7 +303,7 @@ export function useCompanionWorkspace() {
         scrollChatToBottom: () => chatListRef.value?.scrollTo({ top: chatListRef.value.scrollHeight, behavior: scrollBehavior() }),
         handleSend,
         busy,
-        chatReady: computed(() => chatReady.value && !textOnlyChatProvider(chatProvider.value)),
+        chatReady: computed(() => chatReady.value && !textOnlyChatProvider(chatProvider.value, strataVision.value)),
     });
     let screenVoiceMid = '';
     function releaseScreenVoice(stop = false) {
@@ -373,14 +373,14 @@ export function useCompanionWorkspace() {
                 voiceActive: voiceActive.value,
                 activeChar: activeChar.value,
                 chatReady: chatReady.value,
-                textOnly: textOnlyChatProvider(chatProvider.value),
+                textOnly: textOnlyChatProvider(chatProvider.value, strataVision.value),
                 chatError: chatError.value,
                 ts: Date.now(),
             } satisfies CompanionChatLiveState));
         }
         catch { /* 隐私模式忽略 */ }
     }
-    watch([busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady, chatProvider, chatError], publishLiveState, { flush: 'sync' });
+    watch([busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady, chatProvider, strataVision, chatError], publishLiveState, { flush: 'sync' });
     function openChatWindow() {
         startConversation();
         desktopBridge?.openChat?.();

@@ -6,7 +6,7 @@
         <AnimatedSelection />
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'strata' }"
           :aria-pressed="chatProvider === 'strata'" :disabled="busy"
-          aria-label="选择本地千问 SC117 低拒答版 128K" @click="emit('set-provider', 'strata')">
+          aria-label="选择本地千问 Strata 引擎" @click="emit('set-provider', 'strata')">
           本地千问
         </button>
         <button
@@ -33,13 +33,27 @@
           :aria-pressed="chatProvider === 'muse'" :disabled="busy" @click="emit('set-provider', 'muse')">Muse</button>
       </div>
       <div v-if="chatProvider === 'strata'" class="provider-model-controls">
-        <p class="local-model-help" role="status">Qwen4 Compact · SC117 低拒答版 · 128K · {{ strataStatusText }}</p>
+        <AsyncPanel class="model-select" :loader="loadChatModelPicker" label="本地千问 Profile 选择" v-slot="{ component }"><component :is="component"
+          :model-value="strataPickerValue"
+          :disabled="busy || !!strataAction"
+          label="选择本地千问 Strata Profile"
+          placeholder="自动识别或选择 Strata Profile"
+          :options="strataProfileOptions"
+          @update:model-value="onSelectStrataProfile(String($event))"
+        /></AsyncPanel>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction" @click="emit('refresh-local')">重新检测</button>
+        <p class="local-model-help" role="status">{{ strataSummaryLine }}</p>
         <button v-if="strataReady === true" class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
           @click="emit('strata-action', 'stop')">停止并释放显存</button>
+        <template v-else-if="strataSwitching">
+          <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
+            @click="emit('strata-action', 'start')">切换并启动</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
+            @click="emit('strata-action', 'stop')">停止当前模型</button>
+        </template>
         <button v-else-if="strataReady === false" class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
           @click="emit('strata-action', 'start')">启动本地千问</button>
-        <button v-else-if="strataError" class="btn btn-ghost btn-sm" type="button" @click="emit('refresh-local')">重新检测</button>
-        <p class="local-model-help">与 DeepSeek Harness 共用此模型。{{ strataReady ? '停止后可把显存留给本地生图。' : '点启动后才会加载模型。' }}</p>
+        <p class="local-model-help">{{ strataFootNote }}</p>
         <p v-if="strataError" class="local-model-help" role="alert">{{ strataError }}</p>
       </div>
       <div v-else-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
@@ -124,6 +138,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import { copyText } from '@/utils/clipboard'
 import type { MuseChatStatus } from '@/types/companion'
+import type { StrataProfileInfo, StrataStatus } from '@/api/chatApi'
 import type { ChatGptAuthController } from '@/composables/chat/useChatGptAuth'
 import type { ChatProvider } from '@/composables/chat/chatStorageState'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -148,6 +163,11 @@ const props = defineProps<{
   strataAction: 'start' | 'stop' | null
   strataStatusText: string
   strataError: string
+  strataProfile: string
+  strataProfiles: StrataProfileInfo[]
+  strataStatus: StrataStatus | null
+  strataRunningLabel: string | null
+  strataSwitching: boolean
   museStatus: MuseChatStatus | null
   museStatusText: string
   checkingMuse: boolean
@@ -197,9 +217,72 @@ const reasoningHint = computed(() => {
   return undefined
 })
 
+const STRATA_AUTO_VALUE = '__auto__'
+
+function formatContextK(tokens: number | null | undefined): string {
+  if (!tokens || tokens <= 0) return ''
+  if (tokens >= 1_048_576) return `${Math.round(tokens / 1_048_576)}M`
+  return `${Math.round(tokens / 1024)}K`
+}
+
+const strataPickerValue = computed(() => props.strataProfile || STRATA_AUTO_VALUE)
+
+const strataProfileOptions = computed(() => {
+  const runningId = props.strataStatus?.runningProfile ?? null
+  const autoLabel = props.strataStatus?.running && props.strataRunningLabel
+    ? `自动识别 · 当前运行：${props.strataRunningLabel}`
+    : '自动识别（优先当前运行 / 默认 Profile）'
+  const items: Array<{ value: string; label: string }> = [{ value: STRATA_AUTO_VALUE, label: autoLabel }]
+  for (const profile of props.strataProfiles) {
+    const tags: string[] = []
+    const ctx = formatContextK(profile.context)
+    if (ctx) tags.push(ctx)
+    if (profile.vision) tags.push('识图')
+    if (profile.id === runningId) tags.push('运行中')
+    else if (!profile.available) tags.push('缺少权重')
+    items.push({
+      value: profile.id,
+      label: tags.length ? `${profile.label} · ${tags.join(' · ')}` : profile.label,
+    })
+  }
+  return items
+})
+
+const selectedStrataProfileInfo = computed(() => {
+  const activeId = props.strataProfile || props.strataStatus?.profile || ''
+  return props.strataProfiles.find(profile => profile.id === activeId) ?? null
+})
+
+const strataSummaryLine = computed(() => {
+  const parts: string[] = []
+  const info = selectedStrataProfileInfo.value
+  const ctx = formatContextK(props.strataReady ? props.strataStatus?.context : info?.context ?? props.strataStatus?.context)
+  if (ctx) parts.push(ctx)
+  if (info?.kv) parts.push(`KV ${info.kv}`)
+  if (props.strataReady ? props.strataStatus?.vision : info?.vision) parts.push('支持识图')
+  parts.push(props.strataStatusText)
+  return parts.join(' · ')
+})
+
+const strataFootNote = computed(() => {
+  const info = selectedStrataProfileInfo.value
+  const scope = info?.sharedHarness
+    ? '与 DeepSeek Harness 共用此 Profile。'
+    : info
+      ? `独立 Profile（${info.id}），不影响 DeepSeek Harness。`
+      : '自动扫描本机 Strata 已保存 Profile。'
+  if (props.strataSwitching) return `${scope}切换时会先安全停止当前运行中的模型再加载。`
+  return `${scope}${props.strataReady ? '停止后可把显存留给本地生图。' : '点启动后才会加载模型。'}`
+})
+
+function onSelectStrataProfile(value: string) {
+  emit('update:strata-profile', value === STRATA_AUTO_VALUE ? '' : value)
+}
+
 const emit = defineEmits<{
   (e: 'set-provider', provider: ChatProvider): void
   (e: 'strata-action', action: 'start' | 'stop'): void
+  (e: 'update:strata-profile', profile: string): void
   (e: 'update:currentModel', model: string): void
   (e: 'reasoning-change', level: 'off' | 'low' | 'medium' | 'high'): void
   (e: 'toggle-api-settings'): void

@@ -108,7 +108,7 @@ pub(super) fn vendor(target: &Url) -> String {
 }
 
 pub(super) fn model_vendor(target: &Url, model: &str) -> String {
-    if model == super::strata::MODEL
+    if (model == super::strata::MODEL || model.starts_with("qwen4-35b-a3b"))
         && target.scheme() == "http"
         && matches!(target.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"))
         && target.port() == Some(8080)

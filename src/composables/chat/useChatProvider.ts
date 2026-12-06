@@ -16,9 +16,9 @@ function parseChatStatus(value: unknown): ChatStatus {
   return { online: status.online === true, model: typeof status.model === 'string' ? status.model : '', models }
 }
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressError, type ApiVendor } from '../../config/chatApi.ts'
-import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
+import { CHAT_PREFERENCES_KEY, CHAT_STRATA_PROFILE_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'
-import { chatApi, type StrataAction } from '../../api/chatApi.ts'
+import { chatApi, type StrataAction, type StrataProfileInfo, type StrataStatus } from '../../api/chatApi.ts'
 import type { MuseChatStatus } from '../../types/companion.ts'
 import type { ChatProvider } from './chatStorageState'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
@@ -33,6 +33,14 @@ interface ChatProviderOptions {
   isBusy: Ref<boolean>
 }
 
+function loadSavedStrataProfile(): string {
+  try {
+    return (localStorage.getItem(CHAT_STRATA_PROFILE_KEY) || '').trim()
+  } catch {
+    return ''
+  }
+}
+
 export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const ollamaOnline = ref(false)
   const localStatusText = ref('正在检测绘遇后端电脑上的 Ollama…')
@@ -43,12 +51,27 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const strataReady = ref<boolean | null>(null)
   const strataAction = ref<StrataAction | null>(null)
   const strataError = ref('')
+  const strataProfile = ref<string>(loadSavedStrataProfile())
+  const strataProfiles = ref<StrataProfileInfo[]>([])
+  const strataStatus = ref<StrataStatus | null>(null)
+  const strataVision = computed(() => Boolean(strataStatus.value?.vision))
+  const strataRunningProfile = computed(() => strataStatus.value?.runningProfile ?? null)
+  const strataRunningLabel = computed(() => strataStatus.value?.runningLabel ?? null)
+  const strataSwitching = computed(() => Boolean(strataStatus.value?.running && strataReady.value === false))
   let strataRevision = 0
   const strataStatusText = computed(() => {
-    if (strataAction.value === 'start') return '正在启动本地千问…'
+    if (strataAction.value === 'start') return strataSwitching.value ? '正在切换本地千问模型…' : '正在启动本地千问…'
     if (strataAction.value === 'stop') return '正在停止本地千问…'
     if (strataReady.value === null) return strataError.value ? '本地千问状态未知' : '正在检查本地千问…'
-    return strataReady.value ? '本地千问已就绪' : '本地千问尚未启动'
+    if (strataReady.value) {
+      const label = strataRunningLabel.value || strataProfiles.value.find(p => p.id === strataStatus.value?.profile)?.label
+      return label ? `${label} · 已就绪` : '本地千问已就绪'
+    }
+    if (strataStatus.value?.running) {
+      const runningName = strataRunningLabel.value || strataRunningProfile.value || '其他模型'
+      return `当前运行 ${runningName}（点击切换）`
+    }
+    return '本地千问尚未启动'
   })
   const museStatus = ref<MuseChatStatus | null>(null)
   const checkingMuse = ref(false)
@@ -273,14 +296,40 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     }
   }
 
+  function applyStrataStatus(result: StrataStatus) {
+    strataStatus.value = result
+    strataProfiles.value = result.profiles
+    if (strataProfile.value && result.profiles.length > 0 && !result.profiles.some(p => p.id === strataProfile.value)) {
+      strataProfile.value = ''
+      try { localStorage.removeItem(CHAT_STRATA_PROFILE_KEY) } catch { /* 隐私模式忽略 */ }
+    }
+    strataReady.value = result.ready
+  }
+
+  function selectStrataProfile(profileId: string) {
+    if (isBusy.value || strataAction.value) return
+    const next = profileId.trim()
+    if (strataProfile.value === next) return
+    strataProfile.value = next
+    strataError.value = ''
+    try {
+      if (next) localStorage.setItem(CHAT_STRATA_PROFILE_KEY, next)
+      else localStorage.removeItem(CHAT_STRATA_PROFILE_KEY)
+    } catch { /* 隐私模式忽略 */ }
+    void refreshStrataStatus()
+  }
+
   async function refreshStrataStatus() {
     if (disposed || strataAction.value || !isLocalStudioHost()) return
     const revision = ++strataRevision
     try {
-      const result = await chatApi.getStrataStatus({ signal: readController.signal })
+      const result = await chatApi.getStrataStatus({
+        signal: readController.signal,
+        profile: strataProfile.value || undefined,
+      })
       if (disposed || revision !== strataRevision) return
       if (strataReady.value === null) strataError.value = ''
-      strataReady.value = result.ready
+      applyStrataStatus(result)
     } catch (error) {
       if (disposed || revision !== strataRevision) return
       strataReady.value = null
@@ -296,8 +345,14 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     strataError.value = ''
     showStrataStatus()
     try {
-      const status = await chatApi.setStrataRunning(action, { signal: readController.signal })
-      if (!disposed) strataReady.value = status.ready
+      const targetProfile = action === 'start'
+        ? (strataProfile.value || strataStatus.value?.profile || undefined)
+        : (strataRunningProfile.value || strataProfile.value || undefined)
+      const status = await chatApi.setStrataRunning(action, {
+        signal: readController.signal,
+        profile: targetProfile,
+      })
+      if (!disposed) applyStrataStatus(status)
     } catch (error) {
       if (!disposed) strataError.value = error instanceof Error ? error.message : '本地千问操作失败，请重试。'
     } finally {
@@ -395,6 +450,14 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   // 只读不写，不会循环。
   async function syncApiSettingsFromStorage(event: StorageEvent) {
     if (event.storageArea !== null && event.storageArea !== globalThis.localStorage) return
+    if (event.key === CHAT_STRATA_PROFILE_KEY) {
+      const next = loadSavedStrataProfile()
+      if (next !== strataProfile.value) {
+        strataProfile.value = next
+        if (chatProvider.value === 'strata') void refreshStrataStatus()
+      }
+      return
+    }
     if (event.key !== null && event.key !== STORAGE_KEY && event.key !== CHAT_PREFERENCES_KEY && event.key !== 'aics_chat_model') return
     try {
       if (!await storage.reloadConnectionSettings() || disposed) return
@@ -411,6 +474,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
 
   return {
     strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
+    strataProfile, strataProfiles, strataStatus, strataVision, strataRunningProfile, strataRunningLabel, strataSwitching, selectStrataProfile,
     museStatus, museStatusText, checkingMuse, refreshMuseStatus,
     chatGpt,
     ollamaOnline, localStatusText, checkingChatStatus, models, currentModel, chatProvider, apiBaseUrl, apiModel, apiKey,

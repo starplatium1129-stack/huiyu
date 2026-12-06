@@ -373,6 +373,89 @@ impl Client {
         receive.await.map_err(|_| unavailable("PixAI ONNX 推理未完成"))?
     }
 
+    pub async fn warmup(&self) -> Value {
+        let Some(settings) = self.settings.onnx.clone() else {
+            return json!({"ok":true,"warmed":false,"reason":"not-onnx"});
+        };
+        if self.shutdown.is_cancelled() || crate::fast_trust::strict() {
+            return json!({"ok":true,"warmed":false});
+        }
+        {
+            let status = self
+                .snapshot
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if status.cached || status.loading {
+                return json!({"ok":true,"warmed":status.cached,"loading":status.loading});
+            }
+        }
+        let Ok(admission) = self.admit() else {
+            return json!({"ok":true,"warmed":false,"busy":true});
+        };
+        let resident = self.onnx.clone();
+        let snapshot = self.snapshot.clone();
+        let shutdown = self.shutdown.clone();
+        let gate = self.gate.clone();
+        let closed_guard = self.closed.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        if *closed_guard {
+            return json!({"ok":true,"warmed":false});
+        }
+        self.jobs.spawn(async move {
+            if resident.lock().await.is_some() {
+                drop(admission);
+                return;
+            }
+            {
+                let mut state = snapshot.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                state.loading = true;
+            }
+            let cancel = shutdown.child_token();
+            let load_cancel = cancel.clone();
+            let loaded = tokio::task::spawn_blocking(move || pixai_onnx::Resident::load(&settings, &load_cancel)).await;
+            let (session, err_msg) = match loaded {
+                Ok(Ok(session)) => (Some(session), None),
+                Ok(Err(err)) => (None, Some(err.message)),
+                Err(_) => (None, Some("PixAI 预热未完成".to_owned())),
+            };
+            let idle = session.as_ref().map(|s| s.idle.clone());
+            let device = session.as_ref().map(|s| s.device);
+            if let Some(session) = session {
+                *resident.lock().await = Some(session);
+            }
+            {
+                let mut state = snapshot.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                state.loading = false;
+                state.cached = idle.is_some();
+                if let Some(device) = device {
+                    state.onnx_device = Some(device);
+                }
+                if err_msg.is_some() {
+                    state.reason = err_msg;
+                }
+            }
+            drop(admission);
+            let Some(idle) = idle else { return };
+            tokio::select! {
+                _ = idle.cancelled() => return,
+                _ = shutdown.cancelled() => return,
+                _ = tokio::time::sleep(IDLE_TIMEOUT) => {}
+            }
+            let _permit = tokio::select! {
+                _ = idle.cancelled() => return,
+                _ = shutdown.cancelled() => return,
+                permit = gate.acquire_owned() => match permit {
+                    Ok(permit) => permit,
+                    Err(_) => return,
+                }
+            };
+            if !idle.is_cancelled() {
+                resident.lock().await.take();
+                snapshot.lock().unwrap_or_else(std::sync::PoisonError::into_inner).cached = false;
+            }
+        });
+        json!({"ok":true,"warmed":false,"started":true})
+    }
+
     pub async fn probe(&self) -> Value {
         let status = self
             .snapshot

@@ -313,6 +313,7 @@ pub fn router(service: Arc<InterrogateService>) -> Router<AppState> {
             post(fuse::fuse_cast_http).layer(DefaultBodyLimit::max(128 * 1024)),
         )
         .route("/api/interrogate/status", get(status))
+        .route("/api/interrogate/warmup", post(warmup))
         .layer(Extension(service))
         .layer(axum::middleware::from_fn(local_only))
 }
@@ -343,6 +344,9 @@ async fn interrogate_raw(
         )
         .await
         .map(Json)
+}
+async fn warmup(Extension(service): Extension<Arc<InterrogateService>>) -> Json<Value> {
+    Json(service.client.read().await.warmup().await)
 }
 async fn status(
     State(app): State<AppState>,

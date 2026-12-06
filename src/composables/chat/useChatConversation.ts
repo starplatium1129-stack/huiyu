@@ -138,7 +138,7 @@ export function useChatConversation(options: ChatConversationOptions) {
       : history.map(message => message.role).lastIndexOf('user', history.length - 2)
     const user = history[userIndex]
     if (!user) { options.onError('找不到这条回复对应的问题，请重新发送消息。'); return }
-    if (textOnlyChatProvider(options.chatProvider.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
+    if (textOnlyChatProvider(options.chatProvider.value, options.strataVision?.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
       options.onError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
       return
     }

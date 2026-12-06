@@ -64,7 +64,11 @@ pub(super) fn load(config: &Config) -> Settings {
                 && receipt.model_dir == model_dir
                 && receipt.ort_runtime_root == onnx_runtime::runtime_dir(&models_root)
         });
-    let configured_python = value.is_some() || env::var_os("AICS_PIXAI_PYTHON").is_some();
+    let legacy_python_model_present = value
+        .as_ref()
+        .is_some_and(|v| v.model_dir.join("model.safetensors").is_file());
+    let configured_python = env::var_os("AICS_PIXAI_PYTHON").is_some()
+        || (value.is_some() && legacy_python_model_present);
     let auto_onnx = env::var_os("AICS_PIXAI_CONFIG").is_none()
         && onnx_runtime::is_installed(&models_root) && pixai_onnx::model_present(&model_dir);
     let selected = |name: &str, saved: Option<&PathBuf>, fallback: &str| {

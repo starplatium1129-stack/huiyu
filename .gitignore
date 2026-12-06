@@ -153,3 +153,8 @@ logs/
 # 宣传片与物料生成工具（本地媒体渲染脚本，不入库）
 tools/promotional-film/
 
+# 本机 Rust 链接器绝对路径配置与 runtime-rs 测试运行态目录（含 gateway_token，不入库）
+runtime-rs/.cargo/config.toml
+runtime-rs/runtime/
+
+

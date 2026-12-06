@@ -77,6 +77,7 @@ export function useCharacterRoomSession(
   const {
     ollamaOnline, localStatusText, checkingChatStatus,
     strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
+    strataProfile, strataProfiles, strataStatus, strataVision, strataRunningProfile, strataRunningLabel, strataSwitching, selectStrataProfile,
     museStatus, museStatusText, checkingMuse, refreshMuseStatus,
     chatGpt,
     models,
@@ -269,6 +270,8 @@ export function useCharacterRoomSession(
     currentModel,
     chatgptModel: chatGpt.selectedModel,
     chatgptClientId: chatGpt.activeClientId,
+    strataProfile,
+    strataVision,
     apiBaseUrl,
     apiModel,
     apiKey,
@@ -314,7 +317,7 @@ export function useCharacterRoomSession(
 
   const { handleSend, stopEverything, switchCharacter, clearAllMemory } = useCharacterRoomLifecycle({
     route, router, storage, voice, characterStageRef, activeChar, currentCharacter,
-    busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, currentModel,
+    busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, strataVision, currentModel,
     useHostConfig, hostApiModel, apiConfigured, apiModel, volume, inputText, voiceStatusText,
     initialStorage,
     isDisposed: () => disposed,
@@ -388,6 +391,7 @@ export function useCharacterRoomSession(
     apiConfigured,
     chatReady,
     strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
+    strataProfile, strataProfiles, strataStatus, strataVision, strataRunningProfile, strataRunningLabel, strataSwitching, selectStrataProfile,
     isLocalHost,
     currentCharacter: chatCharacter,
     affection,

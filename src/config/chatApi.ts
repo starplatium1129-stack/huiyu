@@ -66,9 +66,9 @@ export const CHAT_API_PRESETS: ChatApiPreset[] = [
   { value: 'cliproxy', label: 'CLIProxyAPI', note: '已有本机代理', baseUrl: CLIPROXY_BASE_URL,
     models: [], keyRequired: false, local: true, docsUrl: 'https://help.router-for.me/',
     help: '先启动你已配置的 CLIProxyAPI / CPA 管理器并启用 API 服务。默认端口 8317；Key 填代理自己设置的访问密钥。模型来自代理已授权的账号，并非本机离线推理。' },
-  { value: 'strata', label: 'Strata', note: '本机 Qwen4 Compact', baseUrl: 'http://127.0.0.1:8080/v1',
+  { value: 'strata', label: 'Strata', note: '本机 Qwen4', baseUrl: 'http://127.0.0.1:8080/v1',
     models: [{ value: 'qwen4-35b-a3b-compact', label: 'Qwen4 Compact · SC117 低拒答版' }], keyRequired: false, local: true,
-    help: '在聊天模型来源中选「本地千问」后，可手动启动或停止模型。这里也可以连接已经运行的 Strata 服务。' },
+    help: '在聊天模型来源中选「本地千问」后，可自动识别本机 Strata 引擎中的所有 Profile，并手动启动、切换或停止模型。' },
   { value: 'lmstudio', label: 'LM Studio', note: '已有本地模型', baseUrl: 'http://127.0.0.1:1234/v1',
     models: [], keyRequired: false, local: true, docsUrl: 'https://lmstudio.ai/docs/developer/core/server',
     help: '先在 LM Studio 下载并加载聊天模型，在 Developer 页面启动本地服务。默认端口 1234；未开启认证时 Key 可留空，然后测试连接选择模型。' },
@@ -92,8 +92,8 @@ export function chatApiPreset(vendor: ApiVendor): ChatApiPreset {
 export function supportsRoomTools(provider: string): boolean {
   return provider === 'api' || provider === 'chatgpt' || provider === 'strata'
 }
-export function textOnlyChatProvider(provider: string): boolean {
-  return provider === 'muse' || provider === 'strata'
+export function textOnlyChatProvider(provider: string, strataVision = false): boolean {
+  return provider === 'muse' || (provider === 'strata' && !strataVision)
 }
 export function isOpenRouterFreeModel(model: string): boolean {
   return model === DEFAULT_CHAT_API_MODEL || model.endsWith(':free')

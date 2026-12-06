@@ -109,6 +109,7 @@ interface TurnConnection {
   currentModel: string
   chatgptModel: string
   chatgptClientId: string
+  strataProfile?: string
   baseUrl: string
   apiModel: string
   apiKey: string
@@ -168,6 +169,7 @@ export function buildChatRequestBody(args: {
   return JSON.stringify({
     character: characterId, sessionId, provider: connection.provider,
     chatgptClientId: connection.provider === 'chatgpt' ? connection.chatgptClientId || undefined : undefined,
+    strataProfile: connection.provider === 'strata' ? connection.strataProfile || undefined : undefined,
     model: connection.provider === 'muse' || connection.provider === 'strata' ? undefined : connection.provider === 'chatgpt' ? connection.chatgptModel : hostMode ? '' : connection.currentModel,
     api: !hostMode && connection.provider === 'api'
       ? { baseUrl: connection.baseUrl, model: connection.apiModel, apiKey: connection.apiKey } : undefined,

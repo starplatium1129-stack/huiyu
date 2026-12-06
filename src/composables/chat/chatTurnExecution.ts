@@ -32,6 +32,8 @@ export interface ChatConnectionOptions {
   currentModel: Ref<string>
   chatgptModel?: Ref<string>
   chatgptClientId?: Ref<string>
+  strataProfile?: Ref<string>
+  strataVision?: Ref<boolean>
   apiBaseUrl: Ref<string>
   hostApiBaseUrl?: Ref<string>
   hostApiConfigured?: Ref<boolean>
@@ -51,6 +53,7 @@ export function createChatTurnConnection(options: ChatConnectionOptions) {
   function captureConnection() {
     return { provider: options.chatProvider.value, currentModel: options.currentModel.value,
       chatgptModel: options.chatgptModel?.value || '', chatgptClientId: options.chatgptClientId?.value || '',
+      strataProfile: options.strataProfile?.value || '',
       baseUrl: options.apiBaseUrl.value, apiModel: options.apiModel.value, apiKey: options.apiKey.value,
       hostConfig: options.useHostConfig.value, webSearch: options.webSearchEnabled.value,
       tools: options.companionTools.value, reasoning: options.reasoning.value, hostBaseUrl: options.hostApiBaseUrl?.value || '' }

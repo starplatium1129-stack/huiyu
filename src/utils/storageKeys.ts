@@ -36,6 +36,7 @@ export const INTERFACE_SOUND_KEY = 'aics_interface_sound_v1'
 const MATURE_SETTING_KEY = 'aics_show_mature'
 export const TUNNEL_OFF_KEY = 'aics_tunnel_off'
 export const CHAT_THINKING_KEY = 'aics_chat_thinking_v1'
+export const CHAT_STRATA_PROFILE_KEY = 'aics_chat_strata_profile_v1'
 /** Retain historical search preferences in existing backups. */
 const CHAT_SEARCH_KEY = 'aics_chat_search_v1'
 export const CHAT_USER_PROFILE_KEY = 'aics_user_profile_v1'
@@ -109,6 +110,10 @@ export const VIDEO_DRAFT_KEY = 'aics_video_draft_v1'
 export const VIDEO_TASK_KEY = 'aics_video_task_v1'
 /** 绘图页与控制室共享的原生运行方式（sd.cpp 零 Python / Python 扩展）。 */
 export const NATIVE_RUNNER_MODE_KEY = 'aics_native_runner_mode_v1'
+/** 绘图页可选画风年代质感（默认空值不干预；复古档位自动剥离负向词中的 oldest / early）。 */
+export const DRAWING_STYLE_ERA_KEY = 'aics_drawing_style_era_v1'
+/** 绘图页可选画面氛围增强开关（虚化景深 / 实景照片，Anima 与 MOSS 通用）。 */
+export const DRAWING_ATMOSPHERE_BOOSTS_KEY = 'aics_drawing_atmosphere_boosts_v1'
 
 /** 分镜短片编辑草稿（sessionStorage）：镜头列表 + 身份锚点 + 参考卡元信息。 */
 export const VIDEO_SHOTS_DRAFT_KEY = 'aics_video_shots_draft_v1'
@@ -158,6 +163,7 @@ const LIVE_LOCAL_KEYS = [
   'aics_chat_api_drafts',
   'aics_chat_archive_v1',
   CHAT_THINKING_KEY,
+  CHAT_STRATA_PROFILE_KEY,
   CHAT_SEARCH_KEY,
   CHAT_USER_PROFILE_KEY,
   CHAT_USER_PERSONAS_KEY,

@@ -18,7 +18,33 @@ const CHAT_API_TIMEOUTS = {
 
 export interface ChatCallOptions { signal?: AbortSignal }
 export type StrataAction = 'start' | 'stop'
-interface StrataStatus { ok: true; ready: boolean }
+export interface StrataProfileInfo {
+  id: string
+  label: string
+  model: string
+  weights: string
+  context: number
+  kv: string | null
+  port: number
+  vision: boolean
+  available: boolean
+  sharedHarness: boolean
+}
+export interface StrataStatus {
+  ok: true
+  ready: boolean
+  profile: string | null
+  model: string
+  context: number
+  vision: boolean
+  running: boolean
+  runningProfile: string | null
+  runningLabel: string | null
+  runningModel: string | null
+  runningWeights: string | null
+  runningContext: number | null
+  profiles: StrataProfileInfo[]
+}
 export interface HostConfigPayload { baseUrl: string; model: string; apiKey: string }
 
 function isChatGptAccount(value: unknown): value is ChatGptAccount {
@@ -92,8 +118,8 @@ function isProviderTest(value: ApiResponseObject): boolean {
 }
 
 export interface ChatApi {
-  getStrataStatus(options?: ChatCallOptions): Promise<StrataStatus>
-  setStrataRunning(action: StrataAction, options?: ChatCallOptions): Promise<StrataStatus>
+  getStrataStatus(options?: ChatCallOptions & { profile?: string }): Promise<StrataStatus>
+  setStrataRunning(action: StrataAction, options?: ChatCallOptions & { profile?: string }): Promise<StrataStatus>
   getMuseStatus(options?: ChatCallOptions): Promise<MuseChatStatus>
   getChatGptStatus(options?: ChatCallOptions): Promise<ChatGptStatus>
   startChatGptAuth(payload: { mode: 'new' | 'retry' | 'reauth' | 'consent'; clientId?: string }, options?: ChatCallOptions): Promise<ChatGptStatus>
@@ -125,17 +151,49 @@ function signOutAccount(path: string, body: object, options: ChatCallOptions = {
   })
 }
 
+function isStrataProfileInfo(value: unknown): value is StrataProfileInfo {
+  return isObject(value)
+    && typeof value.id === 'string'
+    && typeof value.label === 'string'
+    && typeof value.model === 'string'
+    && typeof value.weights === 'string'
+    && typeof value.context === 'number'
+    && (value.kv === null || typeof value.kv === 'string')
+    && typeof value.port === 'number'
+    && typeof value.vision === 'boolean'
+    && typeof value.available === 'boolean'
+    && typeof value.sharedHarness === 'boolean'
+}
+
+function isStrataStatus(value: unknown): value is StrataStatus {
+  return isObject(value)
+    && value.ok === true
+    && typeof value.ready === 'boolean'
+    && (value.profile === null || typeof value.profile === 'string')
+    && typeof value.model === 'string'
+    && typeof value.context === 'number'
+    && typeof value.vision === 'boolean'
+    && typeof value.running === 'boolean'
+    && (value.runningProfile === null || typeof value.runningProfile === 'string')
+    && (value.runningLabel === null || typeof value.runningLabel === 'string')
+    && Array.isArray(value.profiles) && value.profiles.every(isStrataProfileInfo)
+}
+
 export const chatApi: ChatApi = {
   getStrataStatus(options = {}) {
-    return apiClient.request<StrataStatus>('/api/chat/strata/status', {
+    const query = options.profile ? `?profile=${encodeURIComponent(options.profile)}` : ''
+    return apiClient.request<StrataStatus>(`/api/chat/strata/status${query}`, {
       cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status,
-      validate: value => value.ok === true && typeof value.ready === 'boolean',
+      validate: isStrataStatus,
     })
   },
   setStrataRunning(action, options = {}) {
     return apiClient.request<StrataStatus>(`/api/chat/strata/${action}`, {
-      method: 'POST', body: {}, signal: options.signal, timeoutMs: action === 'start' ? 160_000 : 90_000,
-      validate: value => value.ok === true && value.ready === (action === 'start') && value.context === 131072,
+      method: 'POST',
+      body: options.profile ? { profile: options.profile } : {},
+      signal: options.signal,
+      timeoutMs: action === 'start' ? 190_000 : 90_000,
+      validate: value => isStrataStatus(value) && value.ready === (action === 'start'),
     })
   },
   getMuseStatus(options = {}) {

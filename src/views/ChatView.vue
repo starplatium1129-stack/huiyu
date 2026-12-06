@@ -52,7 +52,9 @@
             </button>
             <AsyncPanel :loader="loadChatModelControls" label="聊天模型设置" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
               :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText"
-              :strata-ready="strataReady" :strata-action="strataAction" :strata-status-text="strataStatusText" :strata-error="strataError" @strata-action="setStrataRunning"
+              :strata-ready="strataReady" :strata-action="strataAction" :strata-status-text="strataStatusText" :strata-error="strataError"
+              :strata-profile="strataProfile" :strata-profiles="strataProfiles" :strata-status="strataStatus" :strata-running-label="strataRunningLabel" :strata-switching="strataSwitching"
+              @strata-action="setStrataRunning" @update:strata-profile="selectStrataProfile"
               :checking-muse="checkingMuse" @refresh-muse="refreshMuseStatus" :chat-gpt="chatGpt"
               :ollama-online="ollamaOnline" :local-status-text="localStatusText" :checking-local="checkingChatStatus"
               :models="models" :current-model="currentModel" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
@@ -306,6 +308,7 @@ const {
   branchId, storyBranches, storyBusy, handleStoryAction, canRegenerateMessage,
   ollamaOnline, localStatusText, checkingChatStatus, refreshChatStatus,
   strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
+  strataProfile, strataProfiles, strataStatus, strataRunningLabel, strataSwitching, selectStrataProfile,
   museStatus, museStatusText, checkingMuse, refreshMuseStatus, chatGpt,
   models, currentModel, chatProvider, apiBaseUrl, hostApiBaseUrl, apiModel, apiKey, apiVendor,
   apiSettingsOpen, apiConfigHint, chatStatusText, statusKind, hostApiConfigured, hostApiModel,

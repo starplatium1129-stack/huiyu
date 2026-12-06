@@ -186,7 +186,15 @@ pub(super) fn load(
         }
     }
     stopped(cancel)?;
-    builder()?.commit_from_file(model).map_err(ort_error)
+    let mut session_builder = builder()?;
+    if ep == "webgpu" {
+        // On WebGPU (Dawn D3D12), CPU Level3 layout/MLAS passes add ~0.8s cold-start latency
+        // with bit-identical output to Level1 on large ViT graphs such as PixAI FP16.
+        session_builder = session_builder
+            .with_optimization_level(GraphOptimizationLevel::Level1)
+            .map_err(ort_error)?;
+    }
+    session_builder.commit_from_file(model).map_err(ort_error)
 }
 
 #[cfg(test)]

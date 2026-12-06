@@ -194,6 +194,16 @@ function buildCastSummaryPayload(
  * Best-effort Chat-API semantic fusion for multi-character MOSS layouts.
  * Always falls back cleanly to `draftPrompt` when offline, unconfigured, or timed out.
  */
+export async function warmupInterrogate(): Promise<void> {
+  try {
+    await runtimeFetch('/api/interrogate/warmup', {
+      method: 'POST',
+      signal: AbortSignal.timeout(4_000),
+      redirect: 'error',
+    })
+  } catch { /* best-effort background warmup */ }
+}
+
 export async function fuseMossCastPrompt(params: {
   draftPrompt: string
   size: MossCanvasSize

@@ -230,6 +230,7 @@ export function useCharacterRoomLifecycle(options: {
   storyBusy: Ref<boolean>
   chatReady: ComputedRef<boolean>
   chatProvider: Ref<string>
+  strataVision?: Readonly<Ref<boolean>>
   currentModel: Ref<string>
   useHostConfig: Ref<boolean>
   hostApiModel: Ref<string>
@@ -260,7 +261,7 @@ export function useCharacterRoomLifecycle(options: {
 }) {
   const {
     route, router, storage, voice, characterStageRef, activeChar, currentCharacter,
-    busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, currentModel,
+    busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, strataVision, currentModel,
     useHostConfig, hostApiModel, apiConfigured, apiModel, volume, inputText, voiceStatusText,
     initialStorage, isDisposed, markDisposed, clearErrorTimer, setError, setChatStatus,
     sendMessage, abortCurrentRequest, stopConversation, cancelStoryAction, clearDraftInput,
@@ -300,7 +301,7 @@ export function useCharacterRoomLifecycle(options: {
     const acknowledge = (value: boolean) => { acknowledged = true; return accepted?.(value) }
     void withChatTurn(async () => {
       if (isDisposed() || chatMutationBusy.value || activeChar.value !== character || busy.value || !storage.canWrite() || (!chatReady.value && sendOptions.action !== 'generate-from-image') || !(text ?? inputText.value).trim()) { acknowledge(false); return }
-      if (textOnlyChatProvider(chatProvider.value) && (imageUrl || sendOptions.image) && sendOptions.action !== 'generate-from-image') {
+      if (textOnlyChatProvider(chatProvider.value, strataVision?.value) && (imageUrl || sendOptions.image) && sendOptions.action !== 'generate-from-image') {
         acknowledge(false)
         setError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
         return

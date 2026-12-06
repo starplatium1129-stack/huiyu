@@ -259,13 +259,34 @@ async fn chat(
         let japanese_voice = direct && muse_character.is_none()
             && body["japaneseVoice"] == true
             && app.voice.as_ref().is_some_and(|voice| voice.speech_requires_japanese());
+        let strata_profile = if strata_provider {
+            body["strataProfile"]
+                .as_str()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+        } else {
+            None
+        };
         let mut input = request_body::validate(body, persona, imported, direct, &admission, &scope).await?;
         input.japanese_voice = japanese_voice;
         if strata_provider {
-            if input.messages.iter().any(|m| m["content"].as_array().is_some_and(|parts| parts.iter().any(|p| p["type"] == "image_url"))) {
-                return Err(Error::invalid("本地千问 SC117 当前支持文字聊天。"));
+            let conn = chat
+                .strata
+                .connection(strata_profile.as_deref(), &scope)
+                .await?;
+            if !conn.vision
+                && input.messages.iter().any(|m| {
+                    m["content"]
+                        .as_array()
+                        .is_some_and(|parts| parts.iter().any(|p| p["type"] == "image_url"))
+                })
+            {
+                return Err(Error::invalid(
+                    "当前本地千问配置仅支持文字聊天（如需识图，请切换至已配置视觉 mmproj 的 Strata Profile）。",
+                ));
             }
-            input.api = Some(chat.strata.connection(&scope).await?);
+            input.api = Some(conn.api);
         }
         if let Some(character) = muse_character {
             return chat.muse.submit(character, input, muse_drawing);
