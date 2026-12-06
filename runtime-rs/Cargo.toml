@@ -3,7 +3,7 @@ name = "huiyu-runtime"
 build = "src/build.rs"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.92"
 publish = false
 license = "AGPL-3.0-or-later"
 
@@ -39,6 +39,7 @@ sha2 = "0.10"
 sha1 = "0.10"
 brotli = "8"
 flate2 = { version = "1", features = ["zlib-rs"] }
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "directml", "webgpu", "api-24"] }
 hmac = "0.12"
 hex = "0.4"
 base64 = "0.22"
@@ -70,7 +71,7 @@ libloading = "0.9"
 libc = "0.2"
 tempfile = "3"
 sevenz-rust2 = "0.25"
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [dependencies]
 huiyu-core.workspace = true
@@ -88,6 +89,7 @@ sha2.workspace = true
 sha1.workspace = true
 brotli.workspace = true
 flate2.workspace = true
+ort.workspace = true
 hmac.workspace = true
 hex.workspace = true
 base64.workspace = true
@@ -114,7 +116,14 @@ libc.workspace = true
 tempfile.workspace = true
 
 [target.'cfg(windows)'.dependencies]
+libloading.workspace = true
 windows-sys.workspace = true
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
 
 [profile.release]
 opt-level = 3

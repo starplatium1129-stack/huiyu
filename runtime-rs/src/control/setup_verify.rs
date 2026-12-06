@@ -151,6 +151,17 @@ pub(super) fn inspect(
     send: &UnboundedSender<Value>,
     cancel: &CancellationToken,
 ) -> Value {
+    inspect_with_receipt(root, spec, id, send, cancel, true)
+}
+
+pub(super) fn inspect_with_receipt(
+    root: &Path,
+    spec: &ModelFile,
+    id: &str,
+    send: &UnboundedSender<Value>,
+    cancel: &CancellationToken,
+    seed_receipt: bool,
+) -> Value {
     let path = root.join(&spec.path);
     let finish = |state, bytes, hash, message| terminal(id, &path, state, bytes, hash, message);
     if cancel.is_cancelled() || send.is_closed() {
@@ -214,6 +225,9 @@ pub(super) fn inspect(
     if send.send(progress(0)).is_err() {
         return finish("unknown", None, None, "校验已取消");
     }
+    let fingerprint = seed_receipt
+        .then(|| crate::fast_trust::Fingerprint::of(&file).ok())
+        .flatten();
     let mut digest = Sha256::new();
     let mut buffer = vec![0_u8; 1024 * 1024];
     let mut count = 0_u64;
@@ -286,6 +300,9 @@ pub(super) fn inspect(
     }
     let hash = hex::encode(digest.finalize());
     let matches = hash == spec.sha256;
+    if matches && let Some(fingerprint) = fingerprint {
+        crate::fast_trust::record_verified(&path, &hash, &fingerprint);
+    }
     finish(
         if matches {
             "sha256-match"

@@ -11,7 +11,6 @@ from huiyu_worker_lifecycle import is_reparse_or_link, load_sibling as sibling
 
 
 contract = sibling("adapter_contract")
-media = sibling("adapter_media")
 Error = contract.AdapterError
 MODEL_SUFFIXES = {".json", ".safetensors", ".model", ".txt", ".jinja"}
 
@@ -89,22 +88,20 @@ def pipeline_dependencies(name, layout):
 
 
 def dependencies(model_id=None):
-    if model_id and contract.model(model_id).get("runner") == "musetalk-native":
-        return sibling("musetalk_native").dependencies()
-    if model_id and contract.model(model_id).get("runner") == "longcat-avatar":
-        return sibling("longcat_avatar").validate_runtime(contract.model(model_id))
-    if model_id and contract.model(model_id).get("runner") in ("sd-cpp", "wan-a14b-sd"):
-        try:
-            from PIL import __version__ as pillow_version
-        except ImportError as exc:
-            raise Error("DEPENDENCY_MISSING", "关键帧工作进程需要 Pillow 读取参考图。") from exc
-        if contract.model(model_id).get("runner") == "wan-a14b-sd":
-            media.encoder(Error)
-        return {"Pillow": pillow_version, "sd.cppRelease": contract.MANIFEST["keyframeRuntime"]["release"]}
-    versions = runtime_dependencies(model_id is not None and contract.model(model_id)["media"] == "video")
-    models = contract.MANIFEST["models"].values() if model_id is None else (contract.model(model_id),)
+    if model_id is None:
+        versions = runtime_dependencies()
+        models = contract.MANIFEST["models"].values()
+    else:
+        spec = contract.model(model_id)
+        runner = contract.python_runner(spec)
+        if runner == "musetalk-native":
+            return sibling("musetalk_native").dependencies()
+        if runner == "longcat-avatar":
+            return sibling("longcat_avatar").validate_runtime(spec)
+        versions = runtime_dependencies(spec["media"] == "video")
+        models = (spec,)
     for model in models:
-        if model.get("runner") in ("longcat-avatar", "sd-cpp", "wan-a14b-sd", "musetalk-native"):
+        if model.get("runner") in (*contract.RUST_RUNNERS, "longcat-avatar", "musetalk-native"):
             continue  # These runners load their own model implementation.
         pipeline_dependencies(model["pipeline"], model.get("layout", model["pipeline"]))
     return versions

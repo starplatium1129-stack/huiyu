@@ -3,6 +3,7 @@ mod cache;
 pub(crate) mod fuse;
 pub(crate) mod muse;
 mod pixai;
+pub(crate) mod pixai_onnx;
 mod results;
 mod settings;
 mod workspace;
@@ -33,6 +34,16 @@ pub(crate) const RELAY_LOCAL_TIMEOUT: std::time::Duration = pixai::REQUEST_TIMEO
     std::time::Duration::from_secs(assist::LAYOUT_TIMEOUT_SECS + 15),
 );
 pub(super) const MAX_BYTES: usize = 20 * 1024 * 1024;
+
+pub(crate) fn pixai_setup_status(config: &Config) -> (Option<serde_json::Value>, bool) {
+    let settings = settings::load(config);
+    let legacy = settings.python_ready().then(|| json!({
+        "runtimeRoot": settings.python.parent().unwrap_or(&settings.python),
+        "modelRoot": settings.model_dir, "depsRoot":settings.deps_dir,
+        "cacheRoot":config.ai_workspace_root.join("PixAI/wheels"),
+    }));
+    (legacy, settings.onnx.is_some())
+}
 pub struct InterrogateService {
     client: tokio::sync::RwLock<pixai::Client>,
     cache: cache::InterrogateCache,
@@ -140,10 +151,11 @@ impl InterrogateService {
         let assist_identity = vision_route
             .as_ref()
             .map(crate::chat::VisionRoute::cache_identity);
+        let client = self.client.read().await;
         let cache_key = if assistance.is_none() || assist_identity.is_some() {
             Some(cache::cache_key(&cache::CacheKeyInput {
                 image_sha256: &image_sha256,
-                engine: "pixai",
+                engine: client.cache_engine(),
                 mode: &input.mode,
                 threshold: input.threshold,
                 assist_identity: assist_identity.as_deref(),
@@ -170,12 +182,8 @@ impl InterrogateService {
         } else {
             input.threshold
         };
-        let mut result = self
-            .client
-            .read()
-            .await
-            .run(input.image, threshold, cancel.clone(), upload_admission)
-            .await?;
+        let mut result = client.run(input.image, threshold, cancel.clone(), upload_admission).await?;
+        drop(client);
         let assist_options = assist::Options {
             subject_mode: input.subject_mode,
             layout: input.layout,

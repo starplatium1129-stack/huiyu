@@ -1,32 +1,214 @@
 {
   "schemaVersion": 1,
   "validation": "待主力机验证",
-  "keyframeRuntime": {
-    "repository": "leejet/stable-diffusion.cpp",
-    "release": "master-1088-32d516c",
-    "directory": "_runners/sd-cpp",
-    "executable": "sd-cli.exe",
-    "serverFiles": {
-      "sd-server.exe": "5d8d1a1ac9f757276ff750474fa323efee872238cb7461e65db6b393e2b1615e",
-      "stable-diffusion.dll": "be55585bd78157a6d3fc9818c969aff93058dedddb73d7badadade6e786e5ca4",
-      "ggml.dll": "6151a2db67aa384db06193eb986f36928b295e699b312c6390dfb833830b5c3b",
-      "ggml-base.dll": "6b056767c90a5ceb375286889eba6dce579e2f055418f090fd41c92969125168",
-      "ggml-cuda.dll": "26254d282942dc0c59546a6a083db430405a8b2ca8b9905624333df8eb2de843"
-    },
-    "archives": [
-      {
-        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1088-32d516c/sd-master-32d516c-bin-win-cuda12-x64.zip",
-        "bytes": 367188642,
-        "sha256": "e76d90e0ad0aedb3bcd9e24e7ecb20e7c3e0be9700a7e9e94fbd26226e67f597"
+    "keyframeRuntime": {
+      "repository": "leejet/stable-diffusion.cpp",
+      "release": "master-1199-6f3aac6",
+      "directory": "_runners/sd-cpp",
+      "executable": "sd-cli.exe",
+      "serverFiles": {
+        "cublas64_12.dll": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99",
+        "cublasLt64_12.dll": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7",
+        "cudart64_12.dll": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344",
+        "ggml-base.dll": "b9b5cfe0d5d559a64a54ddec9b516a43981f671658825f4416c906e8ad967263",
+        "ggml-cpu-alderlake.dll": "3c1cd9e6032b6d3416189610413c3fb82ec89e6769160924aba9d08b487fa89e",
+        "ggml-cpu-cannonlake.dll": "7979c3cccc7dfe10480d1578251cc31d59b6d8e06e211936e8b974e7a47555b9",
+        "ggml-cpu-cascadelake.dll": "219b19f7688fece4438bccf4453604bcad06984942d688fd0fd4f08a4677674b",
+        "ggml-cpu-haswell.dll": "5c66de832a2e024257c372f5836847fc6d3218ef2a509855433357c1c5c6f799",
+        "ggml-cpu-icelake.dll": "bae58612d5ea9118f3092ea1ef60def61f9df64c0d13970b843e8991356b2321",
+        "ggml-cpu-sandybridge.dll": "8a5c84a66d59955e156f92146cc24bbfe55e253e7d5fa8cf9cff04cfcabf1346",
+        "ggml-cpu-skylakex.dll": "2beea952633452c5806aba85106495f69267a82f5a0ba394a97c4f758fabab86",
+        "ggml-cpu-sse42.dll": "121d85bb448a9ef6a5d3f44c93215ba24c9bed1950730a329980c8c7ddf8b544",
+        "ggml-cpu-x64.dll": "8967774f6bc5ff008ed9223d5c78c32ea223927142473c5c0dce2fc559075fc9",
+        "ggml-cuda.dll": "cac622668b86bab73dd229efe0cbf9cd6b54710e1d15d424e9daa52f1e6275f3",
+        "ggml.dll": "7d09e8cf8a829ad6f34567d9ebc2d6c3441303713a8abfffe9c82f07b52f95d4",
+        "libsharpyuv.dll": "8dd431d9db0d3b24f3238f5c24e9cf11979da887f6c84f735fb1b1d673d97066",
+        "libwebp.dll": "2797bcff288103f810b0e0b7daaa08ec00fcb8c57a76e31abacf3ba48e60bc27",
+        "libwebpdemux.dll": "78a0a5c8c32018d1b790351726b3efaa5aafc8282d61fcb4cff1377c7eea21fd",
+        "libwebpmux.dll": "59e1c70c8c55cc242df137c5b6d02c6f290989c822a08962302597b86867bf80",
+        "sd-cli.exe": "c7cb1f8faacc210fdca7a4fd3dc6c0fe6703f4c59daafa61979cd4030405226c",
+        "sd-server.exe": "0e51ec82eef1d8fbff6c7b6895e185f7edc6a37be755fc1bfbfe0e7aa150c1d4",
+        "stable-diffusion.dll": "5ea0a5c01f64d4e64e32df94a9d49d0af151121a025b456efb173019c681e944",
+        "webm.dll": "7d1764be78a760ac119b1516821fb2024ebdd49925cf792e6b20354061d7142a"
       },
-      {
-        "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1088-32d516c/cudart-sd-bin-win-cu12-x64.zip",
-        "bytes": 563452046,
-        "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
-      }
-    ]
-  },
+      "archives": [
+        {
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1199-6f3aac6/sd-master-6f3aac6-bin-win-cuda12-x64.zip",
+          "bytes": 429637785,
+          "sha256": "a90bcee62d686bc1c00863085ad007b638fe9ec2d2dd666e1ef2dcedfbac22fb"
+        },
+        {
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1199-6f3aac6/cudart-sd-bin-win-cu12-x64.zip",
+          "bytes": 563452046,
+          "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
+        }
+      ]
+    },
   "keyframeAssets": {
+    "anima-miaomiao-v1.6-sdcpp": {
+      "path": "anima-miaomiao-v1.6-sdcpp/miaomiaoHarem_anima16.safetensors",
+      "bytes": 4182218328,
+      "sha256": "6bbb6b6785b4eb0df467658ce47f5f52f1d11fe992b1375b3c67ff02becf193b",
+      "url": "https://civitai.com/api/download/models/3248362?fileId=3131298"
+    },
+    "anima-miaomiao-v1.2-sdcpp": {
+      "path": "anima-miaomiao-v1.2-sdcpp/miaomiaoHarem_anima12.safetensors",
+      "bytes": 4182218328,
+      "sha256": "127f4ad350dfe011a7cce2f5042d194e4228a4f855cdb774eba1f0cc86ac893e",
+      "url": "https://civitai.com/api/download/models/3020110?fileId=2925299"
+    },
+    "anima-yume-v1.0-sdcpp": {
+      "path": "anima-yume-v1.0-sdcpp/AnimaYume_v10_final_base.safetensors",
+      "bytes": 4182219230,
+      "sha256": "5d2a1a1f8488cb2ce6f3647859ac4c6ff1f4a81c84d147100898fc3c2847fb88",
+      "url": "https://civitai.com/api/download/models/3065644?fileId=2944325"
+    },
+    "anima-miaomiao-2.9b-beta1.1-sdcpp": {
+      "path": "anima-miaomiao-2.9b-beta1.1-sdcpp/miaomiaoHarem_29BBETA11.safetensors",
+      "bytes": 5843203272,
+      "sha256": "0fb5286099cb6059c5be09c1eb50d222ac6eae9626d761166b7514f8e38ded12",
+      "url": "https://civitai.com/api/download/models/3360028?fileId=3247723",
+      "alternates": [
+        {
+          "bytes": 5843202344,
+          "sha256": "1ebb6820fa4095b2ea391850b06f7e2091eb603212229b36285a6e09d3a609d3",
+          "label": "FP16"
+        }
+      ]
+    },
+    "anima-miaomiao-realskin-2.9b-v1.0-sdcpp": {
+      "path": "anima-miaomiao-realskin-2.9b-v1.0-sdcpp/miaomiaoRealskin_anima29B10.safetensors",
+      "bytes": 5843203272,
+      "sha256": "1e0ad19711045540570dffd5ecc4a39aeeb5810ac2e4641c1d060d47167f4c46",
+      "url": "https://civitai.com/api/download/models/3415563?fileId=3308442"
+    },
+    "anima-miaomiao-coloring-v1.0-sdcpp": {
+      "path": "anima-miaomiao-coloring-v1.0-sdcpp/miaomiaoHarem_animaColoring10.safetensors",
+      "bytes": 4182218328,
+      "sha256": "3123b3b98afe3e0760d5651631202b9999b6cd0c4b229d0f3085d52577c64873",
+      "url": "https://civitai.com/api/download/models/3203207?fileId=3084585"
+    },
+    "anima-miaomiao-8step-v1.0-sdcpp": {
+      "path": "anima-miaomiao-8step-v1.0-sdcpp/miaomiaoHarem_anima8Step10.safetensors",
+      "bytes": 4182218328,
+      "sha256": "10760718321f82577f648893416655fb979a8026cdd8977fd74a9ac998e1314a",
+      "url": "https://civitai.com/api/download/models/3125933?fileId=3006397"
+    },
+    "anima-miaomiao-3d-2.9b-v1.0-sdcpp": {
+      "path": "anima-miaomiao-3d-2.9b-v1.0-sdcpp/miaomiao3DHarem_anima29B10.safetensors",
+      "bytes": 5843203246,
+      "sha256": "ace7e45e31085ef664f72400677512d1c49f2b60447d0632158821d5955cdf0d",
+      "url": "https://civitai.com/api/download/models/3479563?fileId=3385741"
+    },
+    "anima-miaomiao-reality-v1.1-sdcpp": {
+      "path": "anima-miaomiao-reality-v1.1-sdcpp/miaomiaoAnimeReality_ani11.safetensors",
+      "bytes": 4182218328,
+      "sha256": "0b865cbd0fbebea6bf958c3f56b498ae78f77e011c1ae5c2b13b3a11cc8acb9a",
+      "url": "https://civitai.com/api/download/models/3206313?fileId=3087842"
+    },
+    "anima-miaomiao-mature-2.9b-v1.0-sdcpp": {
+      "path": "anima-miaomiao-mature-2.9b-v1.0-sdcpp/miaomiaoMature_anima29BGF10.safetensors",
+      "bytes": 5843203272,
+      "sha256": "0c7c68c719870ed66ca1b7991eb688829f9b8442b8e13a8216dae6cabd2298e8",
+      "url": "https://civitai.com/api/download/models/3404825?fileId=3296068"
+    },
+    "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp": {
+      "path": "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp/nyanyaHarem_anima29B10.safetensors",
+      "bytes": 5843203272,
+      "sha256": "8e526305a3f3dab63bd052c476d63060a69fe955b4c6bf2538d2617cd83b6206",
+      "url": "https://civitai.com/api/download/models/3406835?fileId=3298337"
+    },
+    "anima-miaomiao-pvc-2.9b-v1.0-sdcpp": {
+      "path": "anima-miaomiao-pvc-2.9b-v1.0-sdcpp/miaomiaoPVC_anima29B10.safetensors",
+      "bytes": 5843204174,
+      "sha256": "e4220c54ae47bb5f040c2eb2544b76b3271880e3486d36105dc4dd9097fe9728",
+      "url": "https://civitai.com/api/download/models/3402701?fileId=3293578"
+    },
+    "anima-miaomiao-blocks-v1.0-sdcpp": {
+      "path": "anima-miaomiao-blocks-v1.0-sdcpp/miaomiaoBlocks_anima10.safetensors",
+      "bytes": 4182218328,
+      "sha256": "6208639c130785b2e2b7511e3028b697176921f4d7a38c3bcb6eb88dc7e7000c",
+      "url": "https://civitai.com/api/download/models/3181173?fileId=3061742"
+    },
+    "anima-miaomiao-25d-v1.0-sdcpp": {
+      "path": "anima-miaomiao-25d-v1.0-sdcpp/miaomiaoHarem_ani25D10.safetensors",
+      "bytes": 4182218328,
+      "sha256": "4e36ff627c724e075d4b672156048afa1c503f2a4272ed453b2d8acdfecfee5a",
+      "url": "https://civitai.com/api/download/models/3014646?fileId=2925336"
+    },
+    "moss-qwen35-9b-q4km": {
+      "path": "_shared/Qwen3.5-9B-Q4_K_M.gguf",
+      "bytes": 5680522464,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf"
+    },
+    "moss-flux2-vae": {
+      "path": "_shared/flux2-vae.safetensors",
+      "bytes": 336211292,
+      "sha256": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/2929efe3cdd506c0a430bcfca70a9a8d805cc095/vae/flux2-vae.safetensors"
+    },
+    "moss-qwen35-tokenizer": {
+      "path": "_shared/moss-qwen35-tokenizer.json",
+      "bytes": 19989325,
+      "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/resolve/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/tokenizer/tokenizer.json"
+    },
+    "moss-image-base-sdcpp": {
+      "path": "moss-image-base-sdcpp/moss_image_base_int8_convrot.safetensors",
+      "bytes": 5413698958,
+      "sha256": "f601c1e1161915fb3fea003da0c1782e374dd960fbb3978bc0e4e3fa1f2d8e6f",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/2929efe3cdd506c0a430bcfca70a9a8d805cc095/diffusion_models/moss_image_base_int8_convrot.safetensors"
+    },
+    "moss-miaomiao-base-v1.1-sdcpp": {
+      "path": "moss-miaomiao-base-v1.1-sdcpp/miaomiaoHaremMOSS_baseV11_int8.safetensors",
+      "bytes": 5413697704,
+      "sha256": "234e8fa8106bf2ac7f83586feb97054cf6e11a23e7cb2c5adfc808031d27b50b",
+      "url": "https://civitai.com/api/download/models/3434952?fileId=3332286"
+    },
+    "moss-miaomiao-realskin-v1.0-sdcpp": {
+      "path": "moss-miaomiao-realskin-v1.0-sdcpp/miaomiaoRealSkinMOSS_sft10_int8.safetensors",
+      "bytes": 5413701910,
+      "sha256": "b0f5087a928bfd0a6a374b0febee96eb41fe1ec8dea460bd6ae72caaee7e8375",
+      "url": "https://civitai.com/api/download/models/3433017?fileId=3329348",
+      "alternates": [
+        {
+          "bytes": 10164656760,
+          "sha256": "0a2236d5f4ea7629ef8c557f0f0db62fab9a19d35fe8b94f20062814df74cf45",
+          "label": "FP16"
+        }
+      ]
+    },
+    "moss-miaomiao-base-v1.0-sdcpp": {
+      "path": "moss-miaomiao-base-v1.0-sdcpp/miaomiaoHaremMOSS_baseV10_int8.safetensors",
+      "bytes": 5413700574,
+      "sha256": "8aa2d469b28ea72beb35730b3a00bf0bffbaca03f0419d6f05d390614fe689d9",
+      "url": "https://civitai.com/api/download/models/3422319?fileId=3316568"
+    },
+    "anima-qwen3-06b": {
+      "path": "_shared/qwen_3_06b_base.safetensors",
+      "bytes": 1192135096,
+      "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/f973fc41ec7545364ac9776c2440285f43ff2a30/split_files/text_encoders/qwen_3_06b_base.safetensors"
+    },
+    "anima-qwen-vae": {
+      "path": "_shared/qwen_image_vae.safetensors",
+      "bytes": 253806246,
+      "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/f973fc41ec7545364ac9776c2440285f43ff2a30/split_files/vae/qwen_image_vae.safetensors"
+    },
+    "anima-base-v1.0-sdcpp": {
+      "path": "anima-base-v1.0-sdcpp/anima-base-v1.0.safetensors",
+      "bytes": 4182218328,
+      "sha256": "bd43b7cffe1ed1153d9c41e7beb2f18cb1273eafbaa3af3edd6a173dc90a006e",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/f973fc41ec7545364ac9776c2440285f43ff2a30/split_files/diffusion_models/anima-base-v1.0.safetensors"
+    },
+    "anima-aesthetic-v1.1-sdcpp": {
+      "path": "anima-aesthetic-v1.1-sdcpp/anima-aesthetic-v1.1.safetensors",
+      "bytes": 4182230656,
+      "sha256": "3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/f973fc41ec7545364ac9776c2440285f43ff2a30/split_files/diffusion_models/anima-aesthetic-v1.1.safetensors"
+    },
     "muse-unet": {
       "path": "musetalk-1.5/unet.pth", "bytes": 3400074924,
       "sha256": "7ebf6c98c181e20838e4c0054e96e944ac60d5d692cc01db42839fe11b787007",
@@ -233,6 +415,736 @@
     }
   },
   "models": {
+    "anima-base-v1.0-sdcpp": {
+      "label": "Anima Base v1.0 · sd.cpp",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "f973fc41ec7545364ac9776c2440285f43ff2a30",
+      "source": "https://huggingface.co/circlestone-labs/Anima",
+      "license": "Anima Model License",
+      "licenseUrl": "https://huggingface.co/circlestone-labs/Anima/blob/f973fc41ec7545364ac9776c2440285f43ff2a30/LICENSE.md",
+      "profileId": "anima_base_v10",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "sizes": [
+        "832x1216",
+        "960x1536",
+        "1024x1024",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-base-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      }
+    },
+    "anima-aesthetic-v1.1-sdcpp": {
+      "label": "Anima Aesthetic v1.1 · sd.cpp",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "f973fc41ec7545364ac9776c2440285f43ff2a30",
+      "source": "https://huggingface.co/circlestone-labs/Anima",
+      "license": "Anima Model License",
+      "licenseUrl": "https://huggingface.co/circlestone-labs/Anima/blob/f973fc41ec7545364ac9776c2440285f43ff2a30/LICENSE.md",
+      "profileId": "anima_aesthetic_v11",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "sizes": [
+        "832x1216",
+        "1024x1024",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-aesthetic-v1.1-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      }
+    },
+    "anima-miaomiao-v1.6-sdcpp": {
+      "label": "MiaoMiao Harem Anima 1.6 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3248362",
+      "source": "https://civitai.com/models/934764?modelVersionId=3248362",
+      "license": "Anima Model License",
+      "licenseUrl": "https://huggingface.co/circlestone-labs/Anima/blob/f973fc41ec7545364ac9776c2440285f43ff2a30/LICENSE.md",
+      "profileId": "anima_miaomiao_v16",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": [
+        "832x1216",
+        "960x1536",
+        "1152x1536",
+        "1536x1152",
+        "1024x1024",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-v1.6-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoHarem_anima16.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-miaomiao-v1.2-sdcpp": {
+      "label": "MiaoMiao Harem Anima 1.2 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3020110",
+      "source": "https://civitai.com/models/934764?modelVersionId=3020110",
+      "license": "Anima Model License",
+      "licenseUrl": "https://huggingface.co/circlestone-labs/Anima/blob/f973fc41ec7545364ac9776c2440285f43ff2a30/LICENSE.md",
+      "profileId": "anima_miaomiao_v12",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": [
+        "832x1216",
+        "960x1536",
+        "1152x1536",
+        "1536x1152",
+        "1024x1024",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-v1.2-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoHarem_anima12.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-yume-v1.0-sdcpp": {
+      "label": "Anima Yume v1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3065644",
+      "source": "https://civitai.com/models/2385278?modelVersionId=3065644",
+      "license": "Anima Model License",
+      "licenseUrl": "https://huggingface.co/circlestone-labs/Anima/blob/f973fc41ec7545364ac9776c2440285f43ff2a30/LICENSE.md",
+      "profileId": "anima_yume_v10",
+      "steps": 30,
+      "cfg": 5.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": [
+        "832x1216",
+        "960x1536",
+        "1024x1024",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-yume-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "AnimaYume_v10_final_base.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-miaomiao-2.9b-beta1.1-sdcpp": {
+      "label": "MiaoMiao Anima 2.9B Beta 1.1 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3360028",
+      "source": "https://civitai.com/models/934764?modelVersionId=3360028",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/934764?modelVersionId=3360028",
+      "profileId": "anima_miaomiao_29b_beta11",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "sizes": [
+        "832x1216",
+        "960x1536",
+        "1152x1536",
+        "1536x1152",
+        "1024x1024",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": false,
+      "components": {
+        "diffusion-model": "anima-miaomiao-2.9b-beta1.1-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoHarem_29BBETA11.safetensors"
+    },
+    "anima-miaomiao-realskin-2.9b-v1.0-sdcpp": {
+      "label": "MiaoMiao RealSkin Anima 2.9B 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3415563",
+      "source": "https://civitai.com/models/2026594?modelVersionId=3415563",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/2026594?modelVersionId=3415563",
+      "profileId": "anima_miaomiao_realskin_29b_v10",
+      "steps": 30,
+      "cfg": 4,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "sizes": [
+        "928x1536",
+        "1536x928",
+        "1024x1024",
+        "832x1216",
+        "1216x832"
+      ],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": false,
+      "components": {
+        "diffusion-model": "anima-miaomiao-realskin-2.9b-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoRealskin_anima29B10.safetensors"
+    },
+    "anima-miaomiao-coloring-v1.0-sdcpp": {
+      "label": "MiaoMiao Anime Coloring 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3203207",
+      "source": "https://civitai.com/models/934764?modelVersionId=3203207",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/934764?modelVersionId=3203207",
+      "profileId": "anima_miaomiao_v16",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-coloring-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoHarem_animaColoring10.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-miaomiao-8step-v1.0-sdcpp": {
+      "label": "MiaoMiao Anima 8-Step 蒸馏 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3125933",
+      "source": "https://civitai.com/models/934764?modelVersionId=3125933",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/934764?modelVersionId=3125933",
+      "profileId": "anima_miaomiao_v16",
+      "steps": 8,
+      "cfg": 1.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-8step-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoHarem_anima8Step10.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-miaomiao-3d-2.9b-v1.0-sdcpp": {
+      "label": "MiaoMiao 3D Harem Anima 2.9B 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3479563",
+      "source": "https://civitai.com/models/431957?modelVersionId=3479563",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/431957?modelVersionId=3479563",
+      "profileId": "anima_miaomiao_29b_beta11",
+      "steps": 30,
+      "cfg": 4,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "sizes": ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": false,
+      "components": {
+        "diffusion-model": "anima-miaomiao-3d-2.9b-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiao3DHarem_anima29B10.safetensors"
+    },
+    "anima-miaomiao-reality-v1.1-sdcpp": {
+      "label": "MiaoMiao Anime Reality 1.1 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3206313",
+      "source": "https://civitai.com/models/480956?modelVersionId=3206313",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/480956?modelVersionId=3206313",
+      "profileId": "anima_miaomiao_v16",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-reality-v1.1-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoAnimeReality_ani11.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-miaomiao-mature-2.9b-v1.0-sdcpp": {
+      "label": "MiaoMiao Mature Edition 2.9B 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3404825",
+      "source": "https://civitai.com/models/2105211?modelVersionId=3404825",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/2105211?modelVersionId=3404825",
+      "profileId": "anima_miaomiao_29b_beta11",
+      "steps": 30,
+      "cfg": 4,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "sizes": ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": false,
+      "components": {
+        "diffusion-model": "anima-miaomiao-mature-2.9b-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoMature_anima29BGF10.safetensors"
+    },
+    "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp": {
+      "label": "NyaNya Harem Anima 2.9B 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3406835",
+      "source": "https://civitai.com/models/3003061?modelVersionId=3406835",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/3003061?modelVersionId=3406835",
+      "profileId": "anima_miaomiao_29b_beta11",
+      "steps": 30,
+      "cfg": 4,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "sizes": ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": false,
+      "components": {
+        "diffusion-model": "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "nyanyaHarem_anima29B10.safetensors"
+    },
+    "anima-miaomiao-pvc-2.9b-v1.0-sdcpp": {
+      "label": "MiaoMiao PVC 手办 Anima 2.9B 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3402701",
+      "source": "https://civitai.com/models/338712?modelVersionId=3402701",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/338712?modelVersionId=3402701",
+      "profileId": "anima_miaomiao_29b_beta11",
+      "steps": 30,
+      "cfg": 4,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "sizes": ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": false,
+      "components": {
+        "diffusion-model": "anima-miaomiao-pvc-2.9b-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoPVC_anima29B10.safetensors"
+    },
+    "anima-miaomiao-blocks-v1.0-sdcpp": {
+      "label": "MiaoMiao Blocks Anima 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3181173",
+      "source": "https://civitai.com/models/1290339?modelVersionId=3181173",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/1290339?modelVersionId=3181173",
+      "profileId": "anima_miaomiao_v16",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-blocks-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoBlocks_anima10.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "anima-miaomiao-25d-v1.0-sdcpp": {
+      "label": "MiaoMiao Harem Ani 2.5D 1.0 · 免 Python 原生",
+      "family": "anima",
+      "media": "image",
+      "runner": "sd-cpp",
+      "repository": "circlestone-labs/Anima",
+      "revision": "3014646",
+      "source": "https://civitai.com/models/2684834?modelVersionId=3014646",
+      "license": "Anima Model License",
+      "licenseUrl": "https://civitai.com/models/2684834?modelVersionId=3014646",
+      "profileId": "anima_miaomiao_v16",
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "scheduler": "normal",
+      "sizes": ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+      "minSize": 512,
+      "maxSize": 2048,
+      "alignment": 16,
+      "edit": true,
+      "negative": true,
+      "lora": true,
+      "components": {
+        "diffusion-model": "anima-miaomiao-25d-v1.0-sdcpp",
+        "llm": "anima-qwen3-06b",
+        "vae": "anima-qwen-vae"
+      },
+      "noLora": true,
+      "requiresLocalCheckpoint": true,
+      "checkpointFilename": "miaomiaoHarem_ani25D10.safetensors",
+      "defaultLoraStrength": 0.8
+    },
+    "moss-image-base-sdcpp": {
+      "family": "moss-image",
+      "media": "image",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "sizes": [
+        "768x1280",
+        "1280x768",
+        "1280x1280",
+        "960x1536",
+        "1536x960",
+        "1536x1536"
+      ],
+      "steps": 50,
+      "cfg": 3.5,
+      "maxSize": 1536,
+      "alignment": 16,
+      "shift": 5,
+      "mossPreview": {
+        "sampler": "er-sde",
+        "scheduler": "simple",
+        "steps": 25,
+        "cfg": 2.5
+      },
+      "edit": false,
+      "negative": true,
+      "distilled": false,
+      "label": "MOSS Image Base · 免 Python 原生",
+      "runner": "sd-cpp",
+      "revision": "2929efe3cdd506c0a430bcfca70a9a8d805cc095",
+      "source": "https://huggingface.co/Comfy-Org/MOSS-Image",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE",
+      "lora": false,
+      "mossAcceleration": [
+        "off",
+        "spectrum"
+      ],
+      "mossSpectrumFlexWindow": true,
+      "mossCompile": false,
+      "requiresLocalCheckpoint": false,
+      "components": {
+        "diffusion-model": "moss-image-base-sdcpp",
+        "llm": "moss-qwen35-9b-q4km",
+        "vae": "moss-flux2-vae",
+        "tokenizer": "moss-qwen35-tokenizer"
+      }
+    },
+    "moss-miaomiao-base-v1.1-sdcpp": {
+      "family": "moss-image",
+      "media": "image",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "sizes": [
+        "768x1280",
+        "1280x768",
+        "1280x1280",
+        "960x1536",
+        "1536x960",
+        "1536x1536"
+      ],
+      "steps": 50,
+      "cfg": 3.5,
+      "maxSize": 1536,
+      "alignment": 16,
+      "shift": 5,
+      "mossPreview": {
+        "sampler": "er-sde",
+        "scheduler": "simple",
+        "steps": 25,
+        "cfg": 2.5
+      },
+      "edit": false,
+      "negative": true,
+      "distilled": false,
+      "label": "MiaoMiao Harem MOSS · BASE v1.1 · 免 Python 原生",
+      "runner": "sd-cpp",
+      "revision": "3434952",
+      "source": "https://civitai.com/models/3015023?modelVersionId=3434952",
+      "license": "OpenMOSS Apache-2.0; MIAOKA checkpoint terms also apply",
+      "licenseUrl": "https://civitai.com/models/3015023?modelVersionId=3434952",
+      "lora": false,
+      "mossAcceleration": [
+        "off",
+        "spectrum"
+      ],
+      "mossSpectrumFlexWindow": true,
+      "mossCompile": false,
+      "requiresLocalCheckpoint": true,
+      "components": {
+        "diffusion-model": "moss-miaomiao-base-v1.1-sdcpp",
+        "llm": "moss-qwen35-9b-q4km",
+        "vae": "moss-flux2-vae",
+        "tokenizer": "moss-qwen35-tokenizer"
+      },
+      "checkpointFilename": "miaomiaoHaremMOSS_baseV11_int8.safetensors"
+    },
+    "moss-miaomiao-realskin-v1.0-sdcpp": {
+      "family": "moss-image",
+      "media": "image",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "sizes": [
+        "768x1280",
+        "1280x768",
+        "1280x1280",
+        "960x1536",
+        "1536x960",
+        "1536x1536"
+      ],
+      "steps": 50,
+      "cfg": 3.5,
+      "maxSize": 1536,
+      "alignment": 16,
+      "shift": 5,
+      "mossPreview": {
+        "sampler": "er-sde",
+        "scheduler": "simple",
+        "steps": 25,
+        "cfg": 2.5
+      },
+      "edit": false,
+      "negative": true,
+      "distilled": false,
+      "label": "MiaoMiao RealSkin MOSS 1.0 · 免 Python 原生",
+      "runner": "sd-cpp",
+      "revision": "3433017",
+      "source": "https://civitai.com/models/2026594?modelVersionId=3433017",
+      "license": "OpenMOSS Apache-2.0; MIAOKA checkpoint terms also apply",
+      "licenseUrl": "https://civitai.com/models/2026594?modelVersionId=3433017",
+      "lora": false,
+      "mossAcceleration": [
+        "off",
+        "spectrum"
+      ],
+      "mossSpectrumFlexWindow": true,
+      "mossCompile": false,
+      "requiresLocalCheckpoint": true,
+      "components": {
+        "diffusion-model": "moss-miaomiao-realskin-v1.0-sdcpp",
+        "llm": "moss-qwen35-9b-q4km",
+        "vae": "moss-flux2-vae",
+        "tokenizer": "moss-qwen35-tokenizer"
+      },
+      "checkpointFilename": "miaomiaoRealSkinMOSS_sft10_int8.safetensors"
+    },
+    "moss-miaomiao-base-v1.0-sdcpp": {
+      "family": "moss-image",
+      "media": "image",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "sizes": [
+        "768x1280",
+        "1280x768",
+        "1280x1280",
+        "960x1536",
+        "1536x960",
+        "1536x1536"
+      ],
+      "steps": 50,
+      "cfg": 3.5,
+      "maxSize": 1536,
+      "alignment": 16,
+      "shift": 5,
+      "mossPreview": {
+        "sampler": "er-sde",
+        "scheduler": "simple",
+        "steps": 25,
+        "cfg": 2.5
+      },
+      "edit": false,
+      "negative": true,
+      "distilled": false,
+      "label": "MiaoMiao Harem MOSS · BASE v1.0 · 免 Python 原生",
+      "runner": "sd-cpp",
+      "revision": "3422319",
+      "source": "https://civitai.com/models/3015023?modelVersionId=3422319",
+      "license": "OpenMOSS Apache-2.0; MIAOKA checkpoint terms also apply",
+      "licenseUrl": "https://civitai.com/models/3015023?modelVersionId=3422319",
+      "lora": false,
+      "mossAcceleration": [
+        "off",
+        "spectrum"
+      ],
+      "mossSpectrumFlexWindow": true,
+      "mossCompile": false,
+      "requiresLocalCheckpoint": true,
+      "components": {
+        "diffusion-model": "moss-miaomiao-base-v1.0-sdcpp",
+        "llm": "moss-qwen35-9b-q4km",
+        "vae": "moss-flux2-vae",
+        "tokenizer": "moss-qwen35-tokenizer"
+      },
+      "checkpointFilename": "miaomiaoHaremMOSS_baseV10_int8.safetensors"
+    },
     "flux-kontext-dev": {
       "label": "FLUX.1 Kontext dev · Q4_K_M",
       "family": "keyframe", "media": "image", "runner": "sd-cpp", "pipeline": "flux-kontext",
@@ -446,7 +1358,9 @@
       "licenseUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE",
       "steps": 8, "cfg": 1, "maxSize": 2816, "alignment": 32,
       "edit": true, "negative": false, "distilled": true, "packedManga": true,
-      "sampleSigmas": [1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568]
+      "sampleSigmas": [1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568],
+      "preferSdCpp": true, "modelArgs": "qwen_image_2_1_prefix_cache=on", "vramBudgetGiB": 12,
+      "components": {"diffusion-model":"transformer/packed.safetensors","llm":"text_encoder/packed.safetensors","vae":"vae/diffusion_pytorch_model.safetensors"}
     },
     "wan2.2-ti2v-5b": {
       "label": "Wan 2.2 TI2V 5B · 原生 BF16",
@@ -723,6 +1637,19 @@
     "minimax-h3": {
       "label": "MiniMax H3 · 原生音视频 BF16",
       "family": "minimax-h3", "media": "video", "pipeline": "MiniMaxH3ModularPipeline",
+      "sdCpp": {
+        "sharedTextEncoder": "h3-image-qwen",
+        "components": {
+          "diffusion-model": "transformer/comfy.safetensors",
+          "vae": "vae/comfy.safetensors",
+          "audio-vae": "audio_vae/comfy.safetensors"
+        },
+        "turboSteps": [4, 8],
+        "attentionModes": ["auto", "sage"],
+        "vramBudgetGiB": 10,
+        "fps": 25,
+        "durationFrames": {"3": 73, "5": 124, "10": 243}
+      },
       "localPack": {
         "label": "MiniMax H3 · 本地量化 Turbo",
         "attentionModes": ["auto", "sdpa", "sage", "flash2", "h3-sol", "h3-sla", "h3-fused"],

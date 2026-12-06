@@ -3,6 +3,39 @@ use crate::processes::OwnedProcess;
 use tokio::process::{ChildStdin, ChildStdout};
 use tokio::task::JoinHandle;
 
+pub(super) enum Resident {
+    Python(Worker),
+    SdCpp(super::sd_cpp::SdCppServer),
+}
+impl Resident {
+    pub(super) fn idle_token(&self) -> &CancellationToken {
+        match self {
+            Self::Python(worker) => &worker.idle,
+            Self::SdCpp(server) => &server.idle,
+        }
+    }
+    pub(super) fn reset_idle(&mut self) -> CancellationToken {
+        let token = CancellationToken::new();
+        match self {
+            Self::Python(worker) => worker.idle = token.clone(),
+            Self::SdCpp(server) => server.idle = token.clone(),
+        }
+        token
+    }
+    pub(super) fn resident_model(&self) -> Option<String> {
+        match self {
+            Self::Python(worker) => worker.model_loaded.then(|| worker.model.clone()),
+            Self::SdCpp(server) => server.model_loaded.then(|| server.model.clone()),
+        }
+    }
+    pub(super) async fn stop(&mut self) -> Result<()> {
+        match self {
+            Self::Python(worker) => worker.stop().await,
+            Self::SdCpp(server) => server.stop().await,
+        }
+    }
+}
+
 pub(super) struct Worker {
     pub process: OwnedProcess,
     #[cfg(windows)]
@@ -189,17 +222,22 @@ impl Engine {
                 ApiError::new(409, "DRAWING_BUSY", slot_busy)
             }
         })?;
-        if let Some(mut worker) = self.worker.lock().await.take()
-            && let Err(error) = worker.stop().await
-        {
+        self.release_idle().await;
+        if let Err(error) = self.retire_worker().await {
             slot.forget();
             self.block_on_unconfirmed_release();
             on_unconfirmed();
             return Err(error);
         }
-        self.queue.resident(None);
         self.gpu_owned.store(false, Ordering::SeqCst);
         Ok((admission, slot))
+    }
+    pub(super) async fn retire_worker(&self) -> Result<()> {
+        if let Some(mut worker) = self.worker.lock().await.take() {
+            worker.stop().await?;
+        }
+        self.queue.resident(None);
+        Ok(())
     }
 
     pub(crate) async fn comfy_handoff(self: &Arc<Self>) -> Result<ComfyLease> {
@@ -224,39 +262,104 @@ impl Engine {
         .map_err(|_| release_error())?
     }
     pub(super) async fn take_worker(&self, settings: &Settings, input: &Value) -> Result<Worker> {
+        self.release_idle().await;
         let model = queue::model(input);
         let family = queue::family(input);
-        if let Some(mut worker) = self.worker.lock().await.take() {
-            worker.idle.cancel();
-            let exited = match worker.process.exited() {
-                Ok(exited) => exited,
-                Err(error) => {
+        if let Some(resident) = self.worker.lock().await.take() {
+            resident.idle_token().cancel();
+            match resident {
+                Resident::Python(mut worker) => {
+                    let exited = match worker.process.exited() {
+                        Ok(exited) => exited,
+                        Err(error) => {
+                            worker.stop().await?;
+                            self.queue.resident(None);
+                            return Err(error);
+                        }
+                    };
+                    // Only the Anima protocol reuses shared components on a model change.
+                    if exited.is_none()
+                        && worker.settings == *settings
+                        && worker.family == family
+                        && (worker.model == model || family == "anima")
+                    {
+                        if worker.model != model {
+                            worker.model = model.into();
+                            worker.model_loaded = false;
+                            self.queue.resident(None);
+                        }
+                        return Ok(worker);
+                    }
                     worker.stop().await?;
                     self.queue.resident(None);
-                    return Err(error);
                 }
-            };
-            // Only the Anima protocol reuses shared components on a model change.
-            if exited.is_none() && worker.settings == *settings && worker.family == family
-                && (worker.model == model || family == "anima")
-            {
-                if worker.model != model {
-                    worker.model = model.into();
-                    worker.model_loaded = false;
+                Resident::SdCpp(mut server) => {
+                    server.stop().await?;
                     self.queue.resident(None);
                 }
-                return Ok(worker);
             }
-            worker.stop().await?;
-            self.queue.resident(None);
         }
         Worker::spawn(self, settings, model, family)
     }
-    pub(super) async fn retain_worker(inner: Arc<Inner>, mut worker: Worker, timeout: Duration) {
-        worker.idle = CancellationToken::new();
-        let idle = worker.idle.clone();
-        inner.native.queue.resident(worker.model_loaded.then(|| worker.model.clone()));
-        *inner.native.worker.lock().await = Some(worker);
+    pub(super) async fn peek_sd_cpp_wan_budget(
+        &self,
+        runner: &std::path::Path,
+        backend: &str,
+        model_id: &str,
+        weights: &[super::sd_cpp::WeightIdentity],
+    ) -> Option<u64> {
+        let guard = self.worker.lock().await;
+        match guard.as_ref() {
+            Some(Resident::SdCpp(server)) => {
+                server.wan_budget_for(runner, backend, model_id, weights)
+            }
+            _ => None,
+        }
+    }
+    pub(super) async fn take_sd_cpp(
+        &self,
+        identity: &super::sd_cpp::ServerIdentity,
+    ) -> Result<Option<super::sd_cpp::SdCppServer>> {
+        if let Some(resident) = self.worker.lock().await.take() {
+            resident.idle_token().cancel();
+            match resident {
+                Resident::SdCpp(mut server) => {
+                    let exited = match server.exited() {
+                        Ok(exited) => exited,
+                        Err(error) => {
+                            server.stop().await?;
+                            self.queue.resident(None);
+                            return Err(error);
+                        }
+                    };
+                    if !crate::fast_trust::strict() && exited.is_none() && server.matches(identity) {
+                        return Ok(Some(server));
+                    }
+                    server.stop().await?;
+                    self.queue.resident(None);
+                }
+                Resident::Python(mut worker) => {
+                    worker.stop().await?;
+                    self.queue.resident(None);
+                }
+            }
+        }
+        Ok(None)
+    }
+    pub(super) async fn retain_worker(inner: Arc<Inner>, worker: Worker, timeout: Duration) {
+        Self::retain_resident(inner, Resident::Python(worker), timeout).await;
+    }
+    pub(super) async fn retain_sd_cpp(
+        inner: Arc<Inner>,
+        server: super::sd_cpp::SdCppServer,
+        timeout: Duration,
+    ) {
+        Self::retain_resident(inner, Resident::SdCpp(server), timeout).await;
+    }
+    async fn retain_resident(inner: Arc<Inner>, mut resident: Resident, timeout: Duration) {
+        let idle = resident.reset_idle();
+        inner.native.queue.resident(resident.resident_model());
+        *inner.native.worker.lock().await = Some(resident);
         let owner = inner.clone();
         inner.tasks.spawn(async move {
             tokio::select! {
@@ -288,6 +391,7 @@ impl Engine {
                 owner.admission.close();
                 eprintln!("native idle release: {}", error.code);
             } else {
+                super::sd_cpp::release_upscaler().await;
                 owner.native.queue.resident(None);
                 owner.native.gpu_owned.store(false, Ordering::SeqCst);
             }
@@ -298,7 +402,10 @@ impl Engine {
 impl Service {
     pub(crate) async fn native_chat_handoff(&self) -> Result<Option<OwnedSemaphorePermit>> {
         // Images and videos can select different providers but share this worker.
-        if !self.native_enabled() && self.inner.native_settings.video_engine() != "native" {
+        if !self.native_enabled()
+            && self.inner.native_settings.video_engine() != "native"
+            && !self.inner.native.owns_gpu()
+        {
             return Ok(None);
         }
         let owner = self.inner.clone();

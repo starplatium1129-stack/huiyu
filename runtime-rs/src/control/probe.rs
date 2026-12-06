@@ -394,7 +394,7 @@ pub(super) mod hardware {
     }
 
     #[cfg(windows)]
-    fn windows_build() -> Option<u32> {
+    pub(in super::super) fn windows_build() -> Option<u32> {
         #[repr(C)]
         struct Version {
             size: u32,
@@ -482,7 +482,10 @@ pub(super) mod inference_discovery {
     ];
 
     impl ControlService {
-        pub(in super::super) async fn inference_discovery(self: &Arc<Self>) -> Result<Value> {
+        pub(in super::super) async fn inference_discovery(
+            self: &Arc<Self>,
+            python_path: Option<std::path::PathBuf>,
+        ) -> Result<Value> {
             let service = self.clone();
             // Configuration recovery can also discover files after a workspace move.
             tokio::task::spawn_blocking(move || {
@@ -557,9 +560,18 @@ pub(super) mod inference_discovery {
                 if selected.engine != "native" {
                     missing.push("启动环境固定了其他绘图引擎");
                 }
+                use crate::generation::native::local_python;
+                let mut candidates = local_python::discover(&config.ai_workspace_root);
+                if let Some(path) = python_path
+                    && !candidates.iter().any(|candidate| candidate.python == path)
+                    && let Some(candidate) = local_python::inspect(&path)
+                {
+                    candidates.insert(0, candidate);
+                }
                 let mut value = json!({"suggested":null,"canAdopt":missing.is_empty(),
                     "modelCount":model_count,"loraCount":lora_count,"missing":missing,
                     "runtimeReceipt":receipt,"preservesSavedSettings":explicit.is_some(),
+                    "pythonCandidates":candidates,
                     "scope":"local-files-only"});
                 value["suggested"] = target;
                 Ok(value)

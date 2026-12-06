@@ -1,6 +1,6 @@
 //! Native image parameters are distinct from Anima and Comfy sampling recipes.
 use super::*;
-use generation::native::adapters;
+use generation::native::{adapters, sd_cpp};
 pub(super) const KEYS: &[&str] = &[
     "mossSampler",
     "mossAcceleration",
@@ -24,6 +24,14 @@ pub(super) const KEYS: &[&str] = &[
     "styleLoraStrength",
     "styleLoras",
 ];
+pub(super) const ANIMA_KEYS: &[&str] = &[
+    "loraId", "loraStrength", "sampler", "scheduler", "denoisingStrength",
+    "teaCache", "teaCacheThresh",
+    "hiresFix", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
+    "maskImage", "maskPrompt", "maskThreshold", "growMaskBy",
+];
+const ANIMA_UI_KEYS: &[&str] = &["profileId"];
+const ANIMA_UNSUPPORTED: &[&str] = &["hiresOnly", "regions", "sketchControl"];
 const UNSUPPORTED: &[&str] = &[
     "loraId",
     "loraStrength",
@@ -44,9 +52,12 @@ const UNSUPPORTED: &[&str] = &[
     "faceDetailer",
 ];
 
-fn supported_options(raw: &Value) -> Result<()> {
-    for key in UNSUPPORTED {
-        if generation::truthy(&raw[*key]) {
+fn supported_options(raw: &Value, anima: bool) -> Result<()> {
+    for key in UNSUPPORTED.iter().chain(ANIMA_UNSUPPORTED.iter().filter(|_| anima)) {
+        if anima && ANIMA_KEYS.contains(key) {
+            continue;
+        }
+        if generation::truthy(&raw[*key]) && !(*key == "regions" && raw[*key].as_array().is_some_and(Vec::is_empty)) {
             return Err(ApiError::new(
                 501,
                 "NATIVE_FEATURE_UNSUPPORTED",
@@ -57,32 +68,33 @@ fn supported_options(raw: &Value) -> Result<()> {
     Ok(())
 }
 pub(super) fn validate(raw: &Value, family: &str) -> Result<Value> {
-    validate_image(raw, family, false)
+    validate_image(raw, family)
 }
 
 pub(super) fn validate_manga_rewrite(raw: &Value) -> Result<Value> {
-    validate_image(raw, "qwen-image", true)
+    validate_image(raw, "qwen-image")
 }
 
-fn validate_image(raw: &Value, family: &str, manga_rewrite: bool) -> Result<Value> {
+fn validate_image(raw: &Value, family: &str) -> Result<Value> {
     let object = raw
         .as_object()
         .ok_or_else(|| error("INVALID_BODY", "请求体必须为对象"))?;
-    for key in object.keys() {
-        if !KEYS.contains(&key.as_str()) && !UNSUPPORTED.contains(&key.as_str()) {
-            return Err(error("UNKNOWN_PARAMETER", format!("不支持的参数：{key}")));
-        }
-    }
-    supported_options(raw)?;
     let id = raw["modelId"]
         .as_str()
         .ok_or_else(|| error("UNKNOWN_MODEL", "缺少模型 ID"))?;
     let spec = adapters::model(id)
         .filter(|m| m["media"] == "image")
         .ok_or_else(|| error("UNKNOWN_MODEL", "未知原生图像模型"))?;
-    if spec["packedManga"] == true && !manga_rewrite {
-        return Err(error("WRONG_ROUTE_FAMILY", "请在漫画化工具中使用 QWEN-Manga 重绘模型"));
+    let anima = spec["family"] == "anima";
+    for key in object.keys() {
+        let key = key.as_str();
+        if !KEYS.contains(&key) && !UNSUPPORTED.contains(&key)
+            && !(anima && (ANIMA_KEYS.contains(&key) || ANIMA_UI_KEYS.contains(&key) || ANIMA_UNSUPPORTED.contains(&key)))
+        {
+            return Err(error("UNKNOWN_PARAMETER", format!("不支持的参数：{key}")));
+        }
     }
+    supported_options(raw, anima)?;
     if !family.is_empty() && spec["family"] != family {
         return Err(error("WRONG_ROUTE_FAMILY", "请求路径与模型 family 不匹配"));
     }
@@ -156,6 +168,12 @@ fn validate_image(raw: &Value, family: &str, manga_rewrite: bool) -> Result<Valu
             ));
         }
     };
+    if spec["family"] == "moss-image" && adapters::is_sd_cpp(spec) && moss_compile {
+        return Err(error(
+            "NATIVE_FEATURE_UNSUPPORTED",
+            "免 Python MOSS 不需要 torch.compile（请保持 mossCompile=false）",
+        ));
+    }
     let moss_weight_precision = match raw.get("mossWeightPrecision") {
         None => "auto",
         Some(Value::String(value))
@@ -304,17 +322,142 @@ fn validate_image(raw: &Value, family: &str, manga_rewrite: bool) -> Result<Valu
         "sampler":moss_sampler,"scheduler":if preview {sampling_defaults["scheduler"].as_str().unwrap_or("simple")} else {"model-config"},
         "teaCache":false,"hiresFix":false,"rcasStrength":0});
     krea_styles::write_selection(&mut input, &styles);
+    if anima {
+        let tea_cache = match raw.get("teaCache") {
+            None => true,
+            Some(Value::Bool(enabled)) => *enabled,
+            Some(_) => return Err(error("INVALID_PARAMETER", "独立推理 teaCache 必须为布尔值")),
+        };
+        let threshold = raw.get("teaCacheThresh")
+            .map(|value| validation::number(value, "teaCacheThresh", 0., 1., false))
+            .transpose()?;
+        input["teaCache"] = json!(tea_cache);
+        if tea_cache {
+            input["teaCacheThresh"] = threshold.unwrap_or_else(|| json!(0.20));
+        }
+        validate_mask(raw, &mut input)?;
+        validate_hires(raw, spec, &mut input)?;
+        let sampler = match raw.get("sampler").unwrap_or(&spec["sampler"]).as_str() {
+            Some(name @ ("euler" | "euler_a" | "res_multistep")) => name,
+            _ => return Err(error("INVALID_PARAMETER", "不支持所选 Anima 采样器")),
+        };
+        let scheduler = match raw.get("scheduler").unwrap_or(&spec["scheduler"]).as_str() {
+            Some(name @ ("simple" | "normal" | "sgm_uniform")) => name,
+            _ => return Err(error("INVALID_PARAMETER", "不支持所选 Anima 调度器")),
+        };
+        input["sampler"] = json!(sampler);
+        input["scheduler"] = json!(scheduler);
+        if image.is_some() {
+            input["denoisingStrength"] = validation::number(
+                raw.get("denoisingStrength").unwrap_or(&json!(0.8)),
+                "denoisingStrength", 0.01, 1., false,
+            )?;
+        }
+        let lora_id = raw.get("loraId").filter(|id| !id.is_null() && *id != "");
+        let (_, tags) = sd_cpp::parse_lora_prompt(prompt)?;
+        if spec["lora"] == false && (lora_id.is_some() || !tags.is_empty()) {
+            return Err(error("NATIVE_FEATURE_UNSUPPORTED", "此 Anima 版本不支持 LoRA"));
+        }
+        if let Some(id) = lora_id {
+            let lora = id.as_str().and_then(catalog::lora).filter(|lora| {
+                let base = input["modelId"].as_str().unwrap_or_default().trim_end_matches("-sdcpp");
+                lora["compatibleModels"].as_array().is_some_and(|models| {
+                    models.iter().any(|model| model == base)
+                        || (base.starts_with("anima-miaomiao-") && models.iter().any(|model| model == "anima-miaomiao-v1.6"))
+                })
+            }).ok_or_else(|| error("UNKNOWN_LORA", "未知或不兼容的 Anima LoRA"))?;
+            input["loraId"] = id.clone();
+            input["loraStrength"] = validation::number(
+                raw.get("loraStrength").filter(|value| !value.is_null())
+                    .unwrap_or(spec.get("defaultLoraStrength").unwrap_or(&json!(0.8))),
+                "loraStrength", lora["minStrength"].as_f64().unwrap(), lora["maxStrength"].as_f64().unwrap(), false,
+            )?;
+        }
+    }
     Ok(input)
 }
+
+fn validate_mask(raw: &Value, input: &mut Value) -> Result<()> {
+    let optional_text = |key| match raw.get(key) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(value)) if value.trim().is_empty() => Ok(None),
+        Some(Value::String(value)) => Ok(Some(value.trim())),
+        _ => Err(error("INVALID_PARAMETER", format!("{key} 必须为文本"))),
+    };
+    let manual = optional_text("maskImage")?;
+    let automatic = optional_text("maskPrompt")?;
+    if manual.is_some() && automatic.is_some() {
+        return Err(error("INVALID_PARAMETER", "手绘遮罩与自动识别不能同时提交"));
+    }
+    let grow = validation::number(raw.get("growMaskBy").filter(|value| !value.is_null()).unwrap_or(&json!(8)),
+        "growMaskBy", 0., 64., true)?;
+    let threshold = validation::number(raw.get("maskThreshold").filter(|value| !value.is_null()).unwrap_or(&json!(0.45)),
+        "maskThreshold", 0.05, 0.95, false)?;
+    if manual.is_some() || automatic.is_some() {
+        if !input["initImage"].is_string() {
+            return Err(error("INVALID_PARAMETER", "局部遮罩重绘必须同时提供原图"));
+        }
+        if let Some(name) = manual {
+            if !inputs::valid_name(name) {
+                return Err(error("INVALID_PARAMETER", "手绘遮罩必须是已上传的图像名称"));
+            }
+            input["maskImage"] = json!(name);
+        }
+        if let Some(prompt) = automatic {
+            generation::native::clipseg_onnx::phrases(prompt)?;
+            input["maskPrompt"] = json!(prompt);
+        }
+        input["growMaskBy"] = grow;
+        input["maskThreshold"] = threshold;
+    }
+    Ok(())
+}
+
+fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
+    match raw.get("hiresFix") {
+        None | Some(Value::Bool(false)) => return Ok(()),
+        Some(Value::Bool(true)) => (),
+        _ => return Err(error("INVALID_PARAMETER", "hiresFix 必须为布尔值")),
+    }
+    let scale = validation::number(raw.get("hiresScale").unwrap_or(&json!(1.5)), "hiresScale", 1.1, 2., false)?;
+    let denoise = validation::number(raw.get("hiresDenoise").unwrap_or(&json!(0.8)), "hiresDenoise", 0.1, 1., false)?;
+    let upscaler = match raw.get("hiresUpscaler").unwrap_or(&json!("Auto")).as_str() {
+        Some(name @ ("Auto" | "Latent" | "Remacri" | "4x-UltraSharp")) => name.to_owned(),
+        _ => return Err(error("INVALID_PARAMETER", "不支持所选高清放大模型")),
+    };
+    let (width, height) = adapters::anima_hires_dimensions(
+        spec, input["width"].as_u64().unwrap() as u32, input["height"].as_u64().unwrap() as u32, scale.as_f64().unwrap(),
+    );
+    let max_side = spec["maxSize"].as_u64().unwrap_or(3072);
+    if u64::from(width) * u64::from(height) > spec["maxOutputPixels"].as_u64().unwrap_or(max_side * max_side) {
+        return Err(error("INVALID_PARAMETER", "高清输出画布超过像素上限"));
+    }
+    input["hiresFix"] = json!(true);
+    input["hiresScale"] = scale;
+    input["hiresDenoise"] = denoise;
+    input["hiresUpscaler"] = json!(upscaler);
+    input["requestedHiresUpscaler"] = json!(upscaler);
+    for (key, min, max, integer) in [("hiresSteps", 1., 60., true), ("hiresCfg", 0.5, 10., false)] {
+        if let Some(value) = raw.get(key) {
+            input[key] = if value.as_f64() == Some(0.) { json!(0) } else { validation::number(value, key, min, max, integer)? };
+        }
+    }
+    Ok(())
+}
+
 pub(super) fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
-    supported_options(raw)?;
+    let anima = input["family"] == "anima";
+    supported_options(raw, anima)?;
     let mut request = serde_json::Map::new();
-    for key in KEYS {
+    for key in KEYS.iter().chain(ANIMA_KEYS.iter().filter(|_| anima)) {
         if let Some(value) = input.get_mut(*key) {
             if !value.is_null() {
                 request.insert((*key).into(), value.take());
             }
         }
+    }
+    if anima && let Some(requested) = input.get("requestedHiresUpscaler") {
+        request.insert("hiresUpscaler".into(), requested.clone());
     }
     validate(
         &Value::Object(request),
@@ -326,6 +469,27 @@ pub(super) async fn plan(
     mut input: Value,
     image: Option<generation::native::InputFile>,
 ) -> Result<generation::native::Plan> {
+    if input["family"] == "anima" {
+        let (prompt, tags) = sd_cpp::parse_lora_prompt(input["prompt"].as_str().unwrap_or_default())?;
+        if prompt.is_empty() {
+            return Err(error("INVALID_PARAMETER", "prompt 需要包含图像描述"));
+        }
+        let mut tags: Vec<_> = tags.into_iter().map(|(stem, strength)| (stem.to_owned(), strength)).collect();
+        if let Some(lora) = input["loraId"].as_str().and_then(catalog::lora) {
+            let stem = std::path::Path::new(lora["file"].as_str().unwrap())
+                .file_stem().and_then(|name| name.to_str()).unwrap();
+            if tags.len() >= 4 || tags.iter().any(|(name, _)| name.eq_ignore_ascii_case(stem)) {
+                return Err(error("INVALID_PARAMETER", "LoRA 不能重复，每次最多使用四个"));
+            }
+            tags.push((stem.to_owned(), input["loraStrength"].as_f64().unwrap()));
+        }
+        let mut plan = adapters::plan(settings, input, image).await?;
+        plan.loras = tags.into_iter().map(|(stem, strength)| {
+            let path = sd_cpp::lora_path(&settings.loras_root, &stem)?;
+            Ok(json!({"path":path,"strength":strength}))
+        }).collect::<Result<_>>()?;
+        return Ok(plan);
+    }
     let styles = krea_styles::selection(&input, input["family"] == "krea2")?;
     if styles.is_empty() { return adapters::plan(settings, input, image).await; }
     let root = settings.loras_root.clone();

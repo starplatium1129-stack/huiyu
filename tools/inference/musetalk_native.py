@@ -174,15 +174,15 @@ class MuseTalk:
             return assets, True
         self.close()
         control.stage("fingerprint")
-        digest = load_sibling("keyframe_sd").digest
+        file_sha256 = load_sibling("native_hash").file_sha256
         for path, expected in assets.values():
             lease = load_sibling("locked_identity").AssetIdentityLease(tree=False)
             self.guards.callback(lease.close)
             try:
-                measured = lease.acquire(path, lambda file: digest(file, control))
+                measured = lease.acquire(path, lambda file: file_sha256(file, check=control.check))
             except OSError:
                 lease.close()
-                measured = digest(path, control)
+                measured = file_sha256(path, check=control.check)
             if measured != expected:
                 raise Error("MODEL_INVALID", f"MuseTalk 文件校验失败：{path.name}")
             self.leases.append(lease)

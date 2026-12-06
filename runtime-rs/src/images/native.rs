@@ -141,6 +141,11 @@ pub(super) async fn plan(
     }
     if generation::native::adapters::model(input["modelId"].as_str().unwrap_or("")).is_some() {
         let input = native_adapters::normalize(&input, input.clone())?;
+        let mask = input["maskImage"].as_str().map(|name| {
+            originals.iter().find(|original| original.name == name)
+                .map(|original| original.input.clone())
+                .ok_or_else(|| ApiError::new(409, "TASK_INPUT_MISSING", "缺少受保护的手绘遮罩"))
+        }).transpose()?;
         let image = input["initImage"]
             .as_str()
             .map(|name| {
@@ -165,6 +170,7 @@ pub(super) async fn plan(
             .collect::<Result<Vec<_>>>()?;
         let plan = native_adapters::plan(settings, input, image).await?;
         *plan.reference_images.lock().unwrap() = references;
+        *plan.mask_image.lock().unwrap() = mask;
         return Ok(plan);
     }
     if input["inferenceEngine"] != "native"
@@ -369,6 +375,8 @@ fn anima_plan(
         })
         .transpose()?;
     Ok(Plan {
+        manga_rust: false,
+        sd_cpp: false,
         input: input.into(),
         model_dir,
         mask_model_dir,
@@ -480,26 +488,36 @@ fn local_status(
 ) -> Result<Value> {
     status_check(cancel)?;
     let mut adapter_models = Vec::new();
-    if family != "anima" {
+    let sd_cpp_ready;
+    {
         let adapters = generation::native::adapters::Status::new(runtime);
+        sd_cpp_ready = adapters.sd_cpp_ready;
         for (id, spec) in generation::native::adapters::manifest()["models"]
             .as_object()
             .unwrap()
         {
             status_check(cancel)?;
-            if spec["media"] == "image" && spec["packedManga"] != true
+            if spec["media"] == "image"
                 && (family.is_empty() || spec["family"] == family)
             {
-                adapter_models.push(adapters.model(id));
+                let mut model = adapters.model(id);
+                if spec["family"] == "anima" {
+                    let max = spec["maxSize"].as_u64().unwrap();
+                    model["capabilities"]["customSize"] = json!({
+                        "min": spec["minSize"], "max": max, "step": spec["alignment"], "maxPixels": max * max
+                    });
+                }
+                adapter_models.push(model);
             }
         }
-        if !family.is_empty() && !adapter_models.is_empty() {
-            let online = adapter_models.iter().any(|model| model["available"] == true);
+        if !matches!(family, "" | "anima") && !adapter_models.is_empty() {
+            let online = adapter_models.iter().any(|model| model["available"] == true
+                || (family == "moss-image" && sd_cpp_ready && model["mossRemacri"] == true));
             let edit = adapter_models
                 .iter()
                 .any(|model| model["capabilities"]["img2img"] == true);
             let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only",
-                "validation":"待主力机验证","runtimeError":adapters.runtime_error.map(|e| e.code),
+                "validation":"待主力机验证","runtimeError":if online { None } else { adapters.runtime_error.map(|e| e.code) },
                 "models":null,"loras":[],"characters":[],"styleLoras":[],"hires":null,"pending":0,"maxPending":generation::native::MAX_PENDING,
                 "capabilities":{"txt2img":true,"img2img":edit,"mask":false,"manualMask":false,"automaticMask":false,
                 "experimental":true,"lora":false,"teaCache":false,"rcas":false,"hires":false,"weightSyntax":false}});
@@ -513,17 +531,32 @@ fn local_status(
             return Ok(value);
         }
     }
-    let automatic_mask =
-        runtime_error.is_none() && resources::clipseg(&runtime.models_root).is_some();
+    let python_automatic_mask = runtime_error.is_none() && resources::clipseg(&runtime.models_root).is_some();
+    let automatic_mask = python_automatic_mask
+        || sd_cpp_ready && generation::native::clipseg_onnx::available(&runtime.models_root);
     status_check(cancel)?;
-    let remacri = runtime_error.is_none() && resources::remacri(&runtime.models_root).is_some();
-    let ultrasharp = runtime_error.is_none() && resources::ultrasharp(&runtime.models_root).is_some();
-    let mut hires_upscalers = if remacri {
-        vec!["Auto", "Latent", "Remacri"]
+    let python_ready = runtime_error.is_none();
+    let tea_cache_ready = python_ready || sd_cpp_ready;
+    let python_upscalers = if python_ready {
+        generation::native::adapters::hires_upscalers(&runtime.models_root, false)
     } else {
         vec!["Auto", "Latent"]
     };
-    if ultrasharp { hires_upscalers.push("4x-UltraSharp"); }
+    let mut hires_upscalers = python_upscalers.clone();
+    if sd_cpp_ready {
+        for name in generation::native::adapters::hires_upscalers(&runtime.models_root, true) {
+            if !hires_upscalers.contains(&name) {
+                hires_upscalers.push(name);
+            }
+        }
+    }
+    let super_res = if hires_upscalers.contains(&"Remacri") {
+        Some(REMACRI_FILE)
+    } else if hires_upscalers.contains(&"4x-UltraSharp") {
+        Some(ULTRASHARP_FILE)
+    } else {
+        None
+    };
     let mut models = Vec::new();
     for (id, model) in catalog::CATALOG["MODELS"].as_object().unwrap() {
         status_check(cancel)?;
@@ -545,10 +578,11 @@ fn local_status(
         if id == "anima-miaomiao-v1.6" {
             defaults["loraStrength"] = json!(0.8);
         }
-        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":available,"readiness":if available {"files-ready"} else {"unavailable"},"unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":model["family"]=="anima","lora":model["family"]=="anima","noLora":model["noLora"]==true,"characterIdentity":model["family"]=="anima","experimental":true,"teaCache":available,"hires":model["family"]=="anima","rcas":model["family"]=="anima","weightSyntax":model["family"]=="anima","hiresUpscalers":if model["family"]=="anima" {hires_upscalers.clone()} else {vec![]}}});
+        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":available,"readiness":if available {"files-ready"} else {"unavailable"},"unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":model["family"]=="anima","lora":model["family"]=="anima","noLora":model["noLora"]==true,"characterIdentity":model["family"]=="anima","experimental":true,"teaCache":available,"hires":model["family"]=="anima","rcas":model["family"]=="anima","weightSyntax":model["family"]=="anima","hiresUpscalers":if model["family"]=="anima" {python_upscalers.clone()} else {vec![]}}});
         entry["capabilities"]["lora"] = json!(model["lora"] != false);
         if model["family"] == "anima" {
             entry["capabilities"]["customSize"] = validation::anima_size_limits();
+            entry["capabilities"]["automaticMask"] = json!(python_automatic_mask);
         }
         let sketch = composition::status(
             runtime,
@@ -561,22 +595,289 @@ fn local_status(
             json!(available && model["family"] == "anima" && runtime.acceleration == "native");
         models.push(entry);
     }
-    models.extend(adapter_models);
+    let native_moss_upscale = sd_cpp_ready && adapter_models.iter().any(|model| model["mossRemacri"] == true);
+    let native_ready = native_moss_upscale
+        || adapter_models.iter().any(|model| model["available"] == true && model["zeroPython"] == true);
+    let anima_native = adapter_models.iter().filter(|model| model["family"] == "anima").collect::<Vec<_>>();
     let mut loras = Vec::new();
     for (id, lora) in catalog::CATALOG["LORAS"].as_object().unwrap() {
         status_check(cancel)?;
         let available = lora["file"]
             .as_str()
             .is_some_and(|name| resources::file(&runtime.loras_root, name, false).is_some());
-        loras.push(json!({"id":id,"name":lora["name"],"character":lora["character"],"characters":lora["characters"],"compatibleModels":lora["compatibleModels"],"preview":lora["preview"]==true,"validation":lora["validation"].as_str().unwrap_or("production"),"available":available,"formatValidation":"on-load"}));
+        let mut compatible_models = lora["compatibleModels"].as_array().unwrap().clone();
+        compatible_models.extend(anima_native.iter().filter_map(|model| {
+            if model["capabilities"]["lora"] != true {
+                return None;
+            }
+            let base = model["id"].as_str()?.strip_suffix("-sdcpp")?;
+            let compat = lora["compatibleModels"].as_array()?;
+            let matched = compat.iter().any(|id| id == base)
+                || (base.starts_with("anima-miaomiao-") && compat.iter().any(|id| id == "anima-miaomiao-v1.6"));
+            matched.then(|| model["id"].clone())
+        }));
+        loras.push(json!({"id":id,"name":lora["name"],"character":lora["character"],"characters":lora["characters"],"compatibleModels":compatible_models,"preview":lora["preview"]==true,"validation":lora["validation"].as_str().unwrap_or("production"),"available":available,"formatValidation":"on-load"}));
     }
-    let online = models.iter().any(|model| model["available"] == true);
+    models.extend(adapter_models);
+    let runtime_error = if native_ready { None } else { runtime_error };
+    let online = native_moss_upscale || models.iter().any(|model| model["available"] == true);
     let styles = if family.is_empty() || family == "krea2" {
         native_adapters::styles(runtime)
     } else {
         vec![]
     };
-    let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only","runtimeError":runtime_error,"models":models,"loras":loras,"styleLoras":[],"characters":catalog::CATALOG["CHARACTERS"].as_object().unwrap().values().cloned().collect::<Vec<_>>(),"hires":{"superResModel":if remacri {Some(REMACRI_FILE)} else {None}},"capabilities":{"txt2img":true,"img2img":true,"mask":true,"manualMask":true,"automaticMask":automatic_mask,"experimental":true,"lora":true,"teaCache":true,"teaCacheReadiness":"builtin","rcas":true,"hires":true,"hiresTeaCache":true,"upscalers":remacri,"hiresUpscalers":hires_upscalers,"weightSyntax":true},"pending":0,"maxPending":generation::native::MAX_PENDING});
+    let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only","runtimeError":runtime_error,"models":models,"loras":loras,"styleLoras":[],"characters":catalog::CATALOG["CHARACTERS"].as_object().unwrap().values().cloned().collect::<Vec<_>>(),"hires":{"superResModel":super_res},"capabilities":{"txt2img":true,"img2img":true,"mask":python_ready || sd_cpp_ready,"manualMask":python_ready || sd_cpp_ready,"automaticMask":automatic_mask,"experimental":true,"lora":true,"teaCache":tea_cache_ready,"teaCacheReadiness":tea_cache_ready.then_some("builtin"),"rcas":python_ready,"hires":python_ready || sd_cpp_ready,"hiresTeaCache":tea_cache_ready,"upscalers":super_res.is_some(),"hiresUpscalers":hires_upscalers,"weightSyntax":python_ready},"pending":0,"maxPending":generation::native::MAX_PENDING});
     value["styleLoras"] = json!(styles);
     Ok(value)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use generation::native::adapters::sd_cpp_test_files;
+
+    #[tokio::test]
+    async fn creative_moss_status_and_plan_work_without_python() {
+        let temp = tempfile::tempdir().unwrap();
+        let mut settings = Settings::discovered(temp.path()).0;
+        settings.adapter_python = None;
+        sd_cpp_test_files::runtime(&settings.models_root);
+        let id = "moss-image-base-sdcpp";
+        sd_cpp_test_files::model_assets(&settings.models_root, id);
+        for family in ["moss-image", ""] {
+            let result = scan(settings.clone(), family, CancellationToken::new()).await.unwrap();
+            assert_eq!(result["online"], true);
+            assert!(result["runtimeError"].is_null());
+            let models = result["models"].as_array().unwrap();
+            let native = models.iter().find(|model| model["id"] == id).unwrap();
+            assert_eq!(native["available"], true);
+            assert_eq!(native["zeroPython"], true);
+            assert_eq!(native["mossAcceleration"], json!(["off", "spectrum"]));
+            assert_eq!(native["mossSpectrumFlexWindow"], true);
+            let python = models.iter().find(|model| model["id"] == "moss-miaomiao-base-v1.1").unwrap();
+            assert_eq!(python["available"], false);
+        }
+        let mut raw = json!({"modelId":id,"prompt":"art","negative":"blur","width":768,"height":1280,
+            "mossCompile":false,"mossAcceleration":"off","mossTextPrecision":"bf16"});
+        let input = native_adapters::validate(&raw, "moss-image").unwrap();
+        let baseline = plan(&settings, input, &[]).await.unwrap();
+        assert!(baseline.sd_cpp);
+        assert!(baseline.settings.adapter_python.is_none());
+        assert_eq!(baseline.input["steps"], 50);
+        assert_eq!(baseline.input["cfg"], 3.5);
+        raw["mossAcceleration"] = json!("spectrum");
+        raw["mossSpectrumFlexWindow"] = json!(0.75);
+        let input = native_adapters::validate(&raw, "moss-image").unwrap();
+        let spectrum = plan(&settings, input.clone(), &[]).await.unwrap();
+        assert_eq!(spectrum.input["mossAcceleration"], "spectrum");
+        assert_eq!(spectrum.input["mossSpectrumFlexWindow"], 0.75);
+
+        raw["mossSampler"] = json!("er-sde");
+        let preview = native_adapters::validate(&raw, "moss-image").unwrap();
+        assert_eq!(preview["steps"], 25);
+        raw["mossCompile"] = json!(true);
+        assert!(matches!(native_adapters::validate(&raw, "moss-image"),
+            Err(error) if error.code == "NATIVE_FEATURE_UNSUPPORTED"));
+        raw["mossCompile"] = json!(false);
+        raw["mossAcceleration"] = json!("spectrum-adaptive");
+        assert!(matches!(native_adapters::validate(&raw, "moss-image"),
+            Err(error) if error.code == "INVALID_PARAMETER"));
+        for (key, value) in [("mossCompile", json!(true)), ("mossAcceleration", json!("spectrum-adaptive"))] {
+            let mut frozen = input.clone();
+            frozen[key] = value;
+            assert!(generation::native::adapters::plan(&settings, frozen, None).await.is_err(), "{key}");
+        }
+    }
+
+    #[tokio::test]
+    async fn creative_anima_lora_support_matches_the_checkpoint() {
+        let temp = tempfile::tempdir().unwrap();
+        let settings = Settings::discovered(temp.path()).0;
+        let result = scan(settings, "anima", CancellationToken::new()).await.unwrap();
+        let models = result["models"].as_array().unwrap();
+        let lora = result["loras"].as_array().unwrap().iter()
+            .find(|lora| lora["id"] == "L_ARCANE_ANIMA_V2").unwrap();
+        let compatible = lora["compatibleModels"].as_array().unwrap();
+        let mut raw = json!({"prompt":"art","width":512,"height":512, "loraId":lora["id"]});
+        for (id, enabled) in [
+            ("anima-miaomiao-v1.6-sdcpp", true),
+            ("anima-miaomiao-v1.2-sdcpp", true),
+            ("anima-yume-v1.0-sdcpp", true),
+            ("anima-miaomiao-2.9b-beta1.1-sdcpp", false),
+            ("anima-miaomiao-realskin-2.9b-v1.0-sdcpp", false),
+        ] {
+            let model = models.iter().find(|model| model["id"] == id).unwrap();
+            assert_eq!(model["capabilities"]["lora"], enabled);
+            assert_eq!(compatible.contains(&json!(id)), enabled);
+            raw["modelId"] = json!(id);
+            assert_eq!(native_adapters::validate(&raw, "anima").is_ok(), enabled);
+        }
+        raw["loraId"] = Value::Null;
+        raw["prompt"] = json!("art <lora:arcane_anima_v2:0.8>");
+        assert!(native_adapters::validate(&raw, "anima").is_err());
+    }
+
+    #[tokio::test]
+    async fn creative_status_and_plan_offer_native_anima_without_python() {
+        let temp = tempfile::tempdir().unwrap();
+        let mut settings = Settings::discovered(temp.path()).0;
+        settings.adapter_python = None;
+        sd_cpp_test_files::runtime(&settings.models_root);
+        let ids = ["anima-base-v1.0-sdcpp", "anima-aesthetic-v1.1-sdcpp"];
+        for id in ids {
+            sd_cpp_test_files::model_assets(&settings.models_root, id);
+        }
+        let upscalers = settings.models_root.join("upscale_models");
+        std::fs::create_dir_all(&upscalers).unwrap();
+        std::fs::write(upscalers.join(REMACRI_FILE), b"Remacri fixture").unwrap();
+        std::fs::write(upscalers.join(ULTRASHARP_FILE), b"UltraSharp fixture").unwrap();
+        let cancel = CancellationToken::new();
+        let status = scan(settings.clone(), "", cancel.clone()).await.unwrap();
+        assert_eq!(status["online"], true);
+        assert!(status["runtimeError"].is_null());
+        let available_upscalers = json!(["Auto", "Latent", "Remacri", "4x-UltraSharp"]);
+        assert_eq!(status["capabilities"]["teaCache"], true);
+        assert_eq!(status["capabilities"]["teaCacheReadiness"], "builtin");
+        assert_eq!(status["capabilities"]["hiresTeaCache"], true);
+        assert_eq!(status["capabilities"]["hires"], true);
+        assert_eq!(status["capabilities"]["upscalers"], true);
+        assert_eq!(status["capabilities"]["hiresUpscalers"], available_upscalers);
+        assert_eq!(status["hires"]["superResModel"], REMACRI_FILE);
+        for id in ids {
+            let entry = status["models"].as_array().unwrap().iter().find(|model| model["id"] == id).unwrap();
+            assert_eq!(entry["zeroPython"], true);
+            assert_eq!(entry["available"], true);
+            assert_eq!(entry["family"], "anima");
+            assert_eq!(entry["capabilities"]["txt2img"], true);
+            assert_eq!(entry["capabilities"]["img2img"], true);
+            assert_eq!(entry["capabilities"]["lora"], true);
+            assert_eq!(entry["capabilities"]["teaCache"], true);
+            assert_eq!(entry["teaCacheProfile"]["readiness"], "builtin");
+            assert_eq!(entry["teaCacheProfile"]["policy"], "sd-cpp-easycache");
+            assert_eq!(entry["defaults"]["teaCache"], true);
+            assert_eq!(entry["defaults"]["teaCacheThresh"], 0.2);
+            assert_eq!(entry["capabilities"]["hires"], true);
+            assert_eq!(entry["capabilities"]["hiresUpscalers"], available_upscalers);
+
+            let request = json!({"modelId":id,"prompt":"art","negative":"blur","width":512,"height":512,
+                "sampler":"res_multistep","scheduler":"simple","hiresFix":true,"hiresScale":1.5,
+                "hiresDenoise":0.4,"hiresSteps":12,"hiresCfg":5.5,"hiresUpscaler":"Auto","loraId":null,
+                "teaCache":true,"teaCacheThresh":0.12});
+            let input = native_adapters::validate(&request, "anima").unwrap();
+            let plan = plan(&settings, input, &[]).await.unwrap();
+            assert!(plan.sd_cpp);
+            assert!(plan.settings.adapter_python.is_none());
+            assert_eq!(plan.input["teaCache"], true);
+            assert_eq!(plan.input["teaCacheThresh"], 0.12);
+            assert_eq!(plan.input["sampler"], "res_multistep");
+            assert_eq!(plan.input["hiresFix"], true);
+            assert_eq!(plan.input["hiresScale"], 1.5);
+            assert_eq!(plan.input["hiresDenoise"], 0.4);
+            assert_eq!(plan.input["hiresSteps"], 12);
+            assert_eq!(plan.input["hiresCfg"], 5.5);
+            assert_eq!(plan.input["hiresUpscaler"], "Remacri");
+            assert_eq!(plan.input["requestedHiresUpscaler"], "Auto");
+            assert_eq!(plan.upscale_model_path, Some(upscalers.join(REMACRI_FILE).canonicalize().unwrap()));
+        }
+        let old = status["models"].as_array().unwrap().iter().find(|model| model["id"] == "anima-base-v1.0").unwrap();
+        assert_eq!(old["available"], false);
+        assert_eq!(old["capabilities"]["hires"], true);
+        std::fs::remove_file(upscalers.join(REMACRI_FILE)).unwrap();
+        let anima = scan(settings.clone(), "anima", cancel).await.unwrap();
+        assert_eq!(anima["online"], true);
+        assert_eq!(anima["capabilities"]["mask"], true);
+        assert_eq!(anima["capabilities"]["manualMask"], true);
+        assert_eq!(anima["capabilities"]["automaticMask"], false);
+        assert_eq!(anima["hires"]["superResModel"], ULTRASHARP_FILE);
+        let mut raw = json!({"modelId":ids[0],"prompt":"art","width":512,"height":512,"hiresFix":true,"hiresUpscaler":"Remacri"});
+        let validated = native_adapters::validate(&raw, "anima").unwrap();
+        assert!(matches!(plan(&settings, validated, &[]).await, Err(error) if error.code == "NATIVE_UPSCALER_UNAVAILABLE"));
+        raw["hiresUpscaler"] = json!("Auto");
+        let validated = native_adapters::validate(&raw, "anima").unwrap();
+        let latent = plan(&settings, validated, &[]).await.unwrap();
+        assert_eq!(latent.input["hiresUpscaler"], "Latent");
+        assert!(latent.upscale_model_path.is_none());
+        raw["hiresUpscaler"] = json!("4x-UltraSharp");
+        let validated = native_adapters::validate(&raw, "anima").unwrap();
+        let ultra = plan(&settings, validated, &[]).await.unwrap();
+        assert_eq!(ultra.upscale_model_path, Some(upscalers.join(ULTRASHARP_FILE).canonicalize().unwrap()));
+        for (key, value) in [("hiresScale", json!(2.1)), ("hiresDenoise", json!(0.05)), ("hiresSteps", json!(61)),
+            ("hiresCfg", json!(0.25)), ("hiresUpscaler", json!("unknown"))] {
+            let mut invalid = raw.clone();
+            invalid[key] = value;
+            assert!(native_adapters::validate(&invalid, "anima").is_err(), "{key}");
+        }
+    }
+
+    #[test]
+    fn native_anima_validates_cache_settings() {
+        let mut raw = json!({"modelId":"anima-base-v1.0-sdcpp","prompt":"art","width":512,"height":512});
+        let defaults = native_adapters::validate(&raw, "anima").unwrap();
+        assert_eq!(defaults["teaCache"], true);
+        assert_eq!(defaults["teaCacheThresh"], 0.2);
+
+        raw["teaCache"] = json!(true);
+        assert_eq!(native_adapters::validate(&raw, "anima").unwrap()["teaCacheThresh"], 0.2);
+        for threshold in [0.0, 0.10, 0.12, 1.0] {
+            raw["teaCacheThresh"] = json!(threshold);
+            let input = native_adapters::validate(&raw, "anima").unwrap();
+            assert_eq!(input["teaCacheThresh"].as_f64(), Some(threshold));
+        }
+
+        raw["teaCache"] = json!(false);
+        raw["teaCacheThresh"] = json!(0.12);
+        let disabled = native_adapters::validate(&raw, "anima").unwrap();
+        assert_eq!(disabled["teaCache"], false);
+        assert!(disabled.get("teaCacheThresh").is_none());
+
+        for (key, value) in [("teaCache", json!("false")), ("teaCacheThresh", json!(1.01)),
+            ("teaCacheThresh", json!(-0.01)), ("teaCacheThresh", json!("0.12"))] {
+            let mut invalid = raw.clone();
+            invalid[key] = value;
+            assert!(matches!(native_adapters::validate(&invalid, "anima"),
+                Err(error) if error.code == "INVALID_PARAMETER"), "{key}");
+        }
+    }
+
+    #[tokio::test]
+    async fn automatic_mask_requires_the_pinned_onnx_bundle() {
+        let temp = tempfile::tempdir().unwrap();
+        let mut settings = Settings::discovered(temp.path()).0;
+        settings.adapter_python = None;
+        let id = "anima-base-v1.0-sdcpp";
+        sd_cpp_test_files::runtime(&settings.models_root);
+        sd_cpp_test_files::model_assets(&settings.models_root, id);
+        let raw = json!({"modelId":id,"prompt":"art","width":512,"height":512,
+            "initImage":"aics_anima_input_0123456789abcdef.png","maskPrompt":"red dress|shoes"});
+        let input = native_adapters::validate(&raw, "anima").unwrap();
+        assert_eq!(input["maskThreshold"], 0.45);
+        assert_eq!(input["growMaskBy"], 8);
+        assert!(matches!(
+            generation::native::adapters::plan(&settings, input.clone(), None).await,
+            Err(error) if error.code == "NATIVE_MASK_MODEL_UNAVAILABLE"
+        ));
+        crate::onnx_runtime::test_installation(&settings.models_root);
+        let model = crate::onnx_runtime::auxiliary_model("clipseg-rd64-refined-onnx");
+        for file in &model.files {
+            let path = settings.models_root.join(&file.path);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::File::create(path).unwrap().set_len(file.bytes).unwrap();
+        }
+        let plan = generation::native::adapters::plan(&settings, input, None).await.unwrap();
+        assert_eq!(plan.mask_model_dir, Some(settings.models_root.join(&model.path)));
+        let status = scan(settings, "anima", CancellationToken::new()).await.unwrap();
+        assert_eq!(status["capabilities"]["automaticMask"], true);
+        let entry = status["models"].as_array().unwrap().iter().find(|model| model["id"] == id).unwrap();
+        assert_eq!(entry["capabilities"]["automaticMask"], true);
+
+        let mut invalid = raw.clone();
+        invalid["maskImage"] = json!("aics_anima_input_0123456789abcdee.png");
+        assert!(native_adapters::validate(&invalid, "anima").is_err());
+        invalid = raw.clone();
+        invalid["initImage"] = Value::Null;
+        assert!(native_adapters::validate(&invalid, "anima").is_err());
+        invalid = raw;
+        invalid["growMaskBy"] = json!(65);
+        assert!(native_adapters::validate(&invalid, "anima").is_err());
+    }
 }

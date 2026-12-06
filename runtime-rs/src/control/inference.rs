@@ -2,7 +2,7 @@
 use super::*;
 use crate::generation::native::Settings;
 use axum::{
-    Extension, Json, Router,
+    Extension, Json, Router, extract::Query,
     routing::{get, post},
 };
 use serde::Deserialize;
@@ -108,6 +108,7 @@ impl ControlService {
         let mut configured =
             Settings::deserialize(value).map_err(|_| ApiError::invalid("已保存的推理配置无效"))?;
         drop(saved);
+        configured.fill_managed_python(&self.config.ai_workspace_root);
         if !active.environment_overrides.is_empty() {
             let active_json = serde_json::to_value(active)?;
             let mut target = serde_json::to_value(&configured)?;
@@ -197,7 +198,16 @@ async fn save(
     Ok(Json(s.save_inference(settings).await?))
 }
 
-async fn status(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct StatusQuery {
+    python_path: Option<std::path::PathBuf>,
+}
+
+async fn status(
+    Extension(s): Extension<Arc<ControlService>>,
+    Query(query): Query<StatusQuery>,
+) -> Result<Json<Value>> {
     let service = s.clone();
     let mut value = tokio::task::spawn_blocking(move || -> Result<Value> {
         let (mut value, configured) = service.inference_snapshot()?;
@@ -227,7 +237,7 @@ async fn status(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Val
         .ok()
         .filter(|settings| settings.remote_serve && value["remoteListening"] == true)
         .map(|settings| settings.remote_port);
-    let (discovery, address) = tokio::join!(s.inference_discovery(), async {
+    let (discovery, address) = tokio::join!(s.inference_discovery(query.python_path), async {
         match listening_port {
             Some(port) => tailscale::tailscale_drawing_address(port).await,
             None => None,

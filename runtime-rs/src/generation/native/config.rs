@@ -4,6 +4,7 @@ use super::*;
 pub(crate) use installation::installed_runtime_for;
 use installation::{installed_adapter_runtime, installed_runtime};
 pub(super) use installation::{sd_cpp_python, usable_python};
+pub(crate) use installation::{managed_adapter_receipt, managed_adapter_runtime_id};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -53,6 +54,23 @@ impl Settings {
     pub(crate) fn standalone_python(&self) -> Option<PathBuf> {
         sd_cpp_python(self)
     }
+
+    pub(crate) fn fill_managed_python(&mut self, workspace: &Path) {
+        let root = workspace.join("inference");
+        let worker = bundled_worker();
+        if [root.join(python_relative()), root.join(managed_anima_runtime_id()).join(python_relative()),
+            root.join(managed_adapter_runtime_id()).join(python_relative())].contains(&self.python)
+            && !usable_python(&self.python)
+            && let Some((_, receipt)) = installed_runtime(&root, &worker)
+            && let Some(python) = receipt["python"].as_str()
+        {
+            self.python = PathBuf::from(python);
+        }
+        if self.adapter_python.is_none() {
+            self.adapter_python = installed_adapter_runtime(&root, &worker)
+                .and_then(|(_, receipt)| receipt["python"].as_str().map(PathBuf::from));
+        }
+    }
     /// Installation receipts are hints only. Discover bounded local resources,
     /// without executing Python or changing a user's selected engine/settings.
     pub(crate) fn discovered(workspace: &Path) -> (Self, Option<PathBuf>) {
@@ -76,8 +94,7 @@ impl Settings {
             if usable_python(&legacy) {
                 legacy
             } else {
-                root.join(managed_anima_runtime_id())
-                    .join(python_relative())
+                root.join(managed_anima_runtime_id()).join(python_relative())
             }
         };
         let python = receipt
@@ -225,6 +242,9 @@ impl Settings {
         }
         let settings = self.clone();
         tokio::task::spawn_blocking(move || {
+            if super::adapters::sd_cpp_runtime_ready(&settings.models_root) {
+                return Ok(());
+            }
             super::adapters::settings(&settings)
                 .and_then(|adapter| super::adapters::validate_runtime(&adapter))
         })
@@ -293,6 +313,8 @@ pub(crate) fn load(config: &Config) -> Result<Settings> {
             value["remotePort"] = json!(settings.remote_port);
             value
         } else {
+            let mut settings = settings;
+            settings.fill_managed_python(&config.ai_workspace_root);
             serde_json::to_value(settings)?
         }
     } else {
@@ -447,6 +469,20 @@ mod installation {
 
     pub(super) fn installed_runtime(root: &Path, worker: &Path) -> Option<(PathBuf, Value)> {
         installed_runtime_for(root, worker, "requirements.txt")
+            .or_else(|| managed_adapter_receipt(root, worker))
+    }
+
+    pub(crate) const fn managed_adapter_runtime_id() -> &'static str {
+        "cpython3119-torch290-cu128-images-v2"
+    }
+
+    pub(crate) fn managed_adapter_receipt(root: &Path, worker: &Path) -> Option<(PathBuf, Value)> {
+        let id = managed_adapter_runtime_id();
+        let receipt = installed_adapter_runtime(&root.join(id), worker)?;
+        static HASH: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| format!("{:x}",
+            Sha256::digest(include_bytes!("../../../../tools/inference/managed-adapter-runtime.windows-x64.json"))));
+        (receipt.1["managedRuntimeId"] == id && receipt.1["manifestSha256"] == HASH.as_str())
+            .then_some(receipt)
     }
     pub(crate) fn installed_adapter_runtime(root: &Path, worker: &Path) -> Option<(PathBuf, Value)> {
         installed_runtime_for(root, worker, "requirements-adapters.txt")

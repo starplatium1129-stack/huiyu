@@ -14,6 +14,8 @@ const SOURCES = [{ kind: 'tree', path: 'runtime-rs/src' }, { kind: 'tree', path:
   { kind: 'file', path: 'tools/inference/manga-screen.json' },
   { kind: 'file', path: 'tools/inference/managed-runtime.windows-x64.json' }, { kind: 'file', path: 'tools/inference/managed-models.json' },
   { kind: 'file', path: 'tools/inference/managed-adapter-runtime.windows-x64.json' }, { kind: 'file', path: 'tools/inference/managed-adapter-models.json' },
+  { kind: 'file', path: 'tools/inference/managed-sdcpp-runtime.windows-x64.json' },
+  { kind: 'file', path: 'tools/inference/managed-ort-runtime.windows-x64.json' },
   { kind: 'file', path: 'tools/inference/managed-image-resources.json' },
   { kind: 'file', path: 'tools/inference/managed-auxiliary-models.json' },
   { kind: 'file', path: 'tools/interrogate/pixai-manifest.json' }];

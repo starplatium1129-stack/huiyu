@@ -5,6 +5,7 @@ use std::path::Path;
 #[derive(Default)]
 pub(super) struct PackedH3 {
     steps: Vec<u64>,
+    sd_steps: Vec<u64>,
     dwd: bool,
     lightvae: bool,
     sla: bool,
@@ -19,7 +20,7 @@ fn local_pack(root: &Path, id: &str) -> Option<PackedH3> {
         if installed("turbo-8") { steps.push(8); }
     }
     Some(PackedH3 { steps, dwd: installed("dwd"), lightvae: installed("lightvae"),
-        sla: installed("sla"), fused: installed("fused") })
+        sla: installed("sla"), fused: installed("fused"), ..Default::default() })
 }
 
 pub(super) async fn packed_h3(
@@ -27,9 +28,19 @@ pub(super) async fn packed_h3(
     id: &Value,
 ) -> Result<Option<PackedH3>> {
     let Some(id @ ("minimax-h3" | catalog::REF2VA)) = id.as_str() else { return Ok(None) };
-    let root = settings.models_root.join(id);
+    let settings = settings.clone();
     let id = id.to_owned();
-    tokio::task::spawn_blocking(move || local_pack(&root, &id)).await
+    tokio::task::spawn_blocking(move || {
+        let root = &settings.models_root;
+        let python = || local_pack(&root.join(&id), &id);
+        if id != adapters::H3_VIDEO {
+            return python();
+        }
+        let sd_steps = adapters::h3_sd_steps(root);
+        let pack = adapters::Status::new(&settings).h3_python_ready(&id).then(python).flatten();
+        if sd_steps.is_empty() { return pack; }
+        Some(PackedH3 { sd_steps, ..pack.unwrap_or_default() })
+    }).await
         .map_err(|_| error(503, "NATIVE_STATUS_UNAVAILABLE", "读取本机 H3 配方失败，请重新检查"))
 }
 
@@ -41,9 +52,37 @@ pub(super) fn validate(
     let id = raw["modelId"].as_str().unwrap_or("");
     let spec = video_model(id)?;
     supported(raw, spec)?;
-    let mut input = validation::validate_for(raw, size, Some(spec))?;
+    let explicit = raw.get("steps").or_else(|| raw.get("turboSteps"));
+    let mut raw = raw.clone();
+    if let Some(alias) = raw.as_object_mut().and_then(|body| body.remove("turboSteps")) {
+        if id != adapters::H3_VIDEO || explicit.is_some_and(|steps| steps != &alias) {
+            return Err(error(400, "INVALID_PARAMETER", "turboSteps 仅用于 MiniMax H3，须与 steps 一致"));
+        }
+        raw["steps"] = alias;
+    }
+    let sd_steps = pack.filter(|_| adapters::h3_sd_compatible(&raw)).and_then(|pack| {
+        match raw.get("steps") {
+            Some(steps) => validation::integer(steps).filter(|n| pack.sd_steps.contains(n)),
+            None if !pack.dwd || raw.get("h3Decoder").is_some()
+                || raw["duration"] == 3 || raw["duration"] == "3" => pack.sd_steps.first().copied(),
+            None => None,
+        }
+    });
+    let mut sd_spec;
+    let mut input = if let Some(steps) = sd_steps {
+        sd_spec = spec.clone();
+        sd_spec["durationFrames"] = spec["sdCpp"]["durationFrames"].clone();
+        sd_spec["fps"] = spec["sdCpp"]["fps"].clone();
+        raw["steps"] = json!(steps);
+        validation::validate_for(&raw, size, Some(&sd_spec))?
+    } else {
+        validation::validate_for(&raw, size, Some(spec))?
+    };
     input["inferenceEngine"] = json!("native");
-    if let Some(pack) = pack {
+    if sd_steps.is_some() {
+        input["nativeModelFormat"] = json!(adapters::H3_SD_FORMAT);
+        input["h3Decoder"] = json!("original");
+    } else if let Some(pack) = pack.filter(|p| !p.steps.is_empty()) {
         if raw.get("steps").is_none() {
             let auto_dwd = pack.dwd && raw.get("h3Decoder").is_none()
                 && !matches!(raw["videoAttention"].as_str(), Some("h3-sla" | "h3-fused"));
@@ -142,14 +181,24 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
             "旧视频配方没有原生引擎身份，请重新创建任务",
         ));
     }
-    let spec = video_model(input["modelId"].as_str().unwrap_or(""))?;
+    let id = input["modelId"].as_str().unwrap_or("");
+    let spec = video_model(id)?;
     supported(&input, spec)?;
+    let sd_cpp = id == adapters::H3_VIDEO && input["nativeModelFormat"] == adapters::H3_SD_FORMAT;
+    let sd = &spec["sdCpp"];
+    let pack = pack.filter(|p| !p.steps.is_empty() || sd_cpp);
     let reference = spec["workflow"] == "ref2va";
     if reference && pack.is_none() {
         return Err(error(503, "VIDEO_REFERENCE_UNAVAILABLE", "请在控制室准备 MiniMax H3 参考图原生权重和运行环境。"));
     }
     let format = pack.map(|_| &spec["localPack"]["format"]);
-    if input.get("nativeModelFormat") != format {
+    if sd_cpp {
+        if !adapters::h3_sd_compatible(&input)
+            || !pack.is_some_and(|p| input["steps"].as_u64().is_some_and(|n| p.sd_steps.contains(&n)))
+        {
+            return Err(error(409, "TASK_RESUME_UNSAFE", "所选 MiniMax H3 原生 Turbo 配方未就绪"));
+        }
+    } else if input.get("nativeModelFormat") != format {
         return Err(error(409, "TASK_RESUME_UNSAFE", "此任务保存的模型配方与本机视频权重不匹配，请核对所选模型"));
     }
     let wants_dwd = spec["family"] == "minimax-h3" && (input["steps"] == 2 || input["h3Decoder"] == "dwd");
@@ -161,7 +210,7 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
             || matches!(input["videoAttention"].as_str(), Some("h3-sla" | "h3-fused")) {
             return Err(error(400, "UNSUPPORTED_ACCELERATION", "pi-H3 DWD 需要 2 步，不能搭配 Turbo 解码器、SLA 或融合权重。"));
         }
-    } else if let Some(options) = pack.map(|p| &p.steps)
+    } else if let Some(options) = pack.filter(|_| !sd_cpp).map(|p| &p.steps)
         && !input["steps"].as_u64().is_some_and(|n| options.contains(&n))
     {
         let supported = options.iter().map(u64::to_string).collect::<Vec<_>>().join(" 或 ");
@@ -184,7 +233,7 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
         Some(Some("dwd")) if wants_dwd => {}
         _ => return Err(error(400, "UNSUPPORTED_ACCELERATION", "所选 H3 视频解码器在本机未就绪")),
     }
-    if pack.is_some() {
+    if pack.is_some() && !sd_cpp {
         // Jobs saved by the original importer used 12 for both adapter releases.
         if input.get("h3VideoShift").is_none() { input["h3VideoShift"] = json!(12); }
         if !matches!(input["h3VideoShift"].as_u64(), Some(12))
@@ -211,11 +260,11 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
     if !input["steps"]
         .as_u64()
         .is_some_and(|n| (spec["minSteps"].as_u64().unwrap_or(1)..=100).contains(&n))
-        || input["fps"] != spec["fps"]
+        || &input["fps"] != if sd_cpp { &sd["fps"] } else { &spec["fps"] }
         || input["cfg"] != spec["cfg"]
         || (spec["distilled"] == true && !spec["stepOptions"].as_array()
             .map_or(input["steps"] == spec["steps"], |options| options.contains(&input["steps"])))
-        || !input["frames"].as_u64().is_some_and(|n| {
+        || !sd_cpp && !input["frames"].as_u64().is_some_and(|n| {
             (spec["minFrames"].as_u64().unwrap()..=spec["maxFrames"].as_u64().unwrap()).contains(&n)
                 && (n - spec["frameOffset"].as_u64().unwrap())
                     % spec["frameMultiple"].as_u64().unwrap()
@@ -223,7 +272,7 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
         })
         || input["duration"]
             .as_u64()
-            .and_then(|n| spec["durationFrames"][n.to_string()].as_u64())
+            .and_then(|n| (if sd_cpp { sd } else { spec })["durationFrames"][n.to_string()].as_u64())
             .is_none_or(|capacity| match input.get("audioFrames") {
                 Some(frames) => spec["runner"] != "musetalk-native" || frames != &input["frames"]
                     || frames.as_u64().is_none_or(|n| n > capacity),
@@ -288,7 +337,7 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
             let Some(spec) = specs.get(id).filter(|s| s["media"] == "video") else { continue };
             let mut status = runtime.model(id);
             status["executable"] = json!(true);
-            status["durations"] = json!([2, 3, 5, 10, 15].into_iter().filter(|s| spec["durationFrames"].get(s.to_string()).is_some()).collect::<Vec<_>>());
+            status["durations"] = json!([2, 3, 5, 10, 15].into_iter().filter(|s| status["durationFrames"].get(s.to_string()).is_some()).collect::<Vec<_>>());
             status["qualities"] = if let Some(qualities) = spec.get("qualities") { qualities.clone() }
                 else if spec["canvases"].is_object() { json!(["standard"]) } else { json!(["fast", "standard", "fine"]) };
             status["supportsNegative"] = spec["negative"].clone();
@@ -311,7 +360,8 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 _ => "原生生成无声视频",
             });
             status["remaining"] = adapters::manifest()["pendingVideo"][id].clone();
-            if matches!(id, "minimax-h3" | catalog::REF2VA)
+            if matches!(id, adapters::H3_VIDEO | catalog::REF2VA)
+                && (id == catalog::REF2VA || runtime.h3_python_ready(id))
                 && let Some(pack) = local_pack(&settings.models_root.join(id), id)
             {
                 let steps = &pack.steps;
@@ -330,8 +380,10 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 status["summary"] = json!(if id == catalog::REF2VA { "用 1–9 张参考图生成画面与音轨" }
                     else if pack.dwd { "原生音视频，默认使用 pi-H3 DWD 两步生成" }
                     else if steps.contains(&8) { "原生音视频，可选 4 步或 8 步" } else { "原生音视频，4 步生成" });
-                status["turboSteps"] = json!(steps.iter().filter(|&&n| n == 4 || n == 8).collect::<Vec<_>>());
-                if id == catalog::REF2VA { status["h3StandardSteps"] = spec["steps"].clone(); }
+                if id == catalog::REF2VA {
+                    status["turboSteps"] = json!(steps.iter().filter(|&&n| n == 4 || n == 8).collect::<Vec<_>>());
+                    status["h3StandardSteps"] = spec["steps"].clone();
+                }
             }
             if spec["runner"] == "wan-a14b-sd" {
                 status["summary"] = json!("单张首帧或首尾帧，双专家 LightX2V，分块视频解码");
@@ -339,6 +391,7 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 status["resolutions"] = json!([480,720]);
             }
             let environment = match spec["runner"].as_str() {
+                _ if status["engine"] == "sd-cpp" => "sd.cpp 原生视频执行器",
                 Some("longcat-avatar") => "LongCat-Avatar 独立环境与官方源码",
                 Some("wan-a14b-sd") => "sd.cpp CUDA 原生视频执行器",
                 _ => "独立 adapters Python 环境",

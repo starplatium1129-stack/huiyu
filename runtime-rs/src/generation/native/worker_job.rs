@@ -7,8 +7,8 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
     let control = inner.control.read().unwrap().upgrade();
     if let Some(control) = control.filter(|_| {
         plan.input["family"] != "manga-screen"
-            || plan.input["rewrite"].is_object()
-            || plan.input["autoLines"] == true
+            || (plan.input["rewrite"].is_object() || plan.input["autoLines"] == true)
+                && (!plan.manga_rust || plan.sd_cpp)
     }) {
         let native_only = plan.input["family"] == "keyframe" || plan.input["modelId"] == crate::studio_workflows::MODEL
             || plan.input["modelId"] == crate::studio_workflows::DIALOGUE;
@@ -60,7 +60,7 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
     let mut request = if plan.input["family"] == "manga-screen" {
         output::manga_request(job, plan, &output, input_image_path, pen_lines_path)
     } else if adapters::model(plan.input["modelId"].as_str().unwrap_or("")).is_some() {
-        output::adapter_request(job, plan, &output, input_image_path)
+        output::adapter_request(job, plan, &output, input_image_path, mask_image_path)
     } else {
         output::anima_request(
             job,
@@ -123,6 +123,13 @@ async fn attempt(
     let Execution::Native(plan) = &job.execution else { unreachable!() };
     if token.is_cancelled() {
         return Err(closed());
+    }
+    if plan.manga_rust {
+        return run_rust_manga(inner, job, token, plan, request, files, output).await;
+    }
+    if plan.sd_cpp {
+        return super::sd_cpp::run_attempt(inner, job, token, request, files, output, first_attempt)
+            .await;
     }
     let video = plan.input["mediaKind"] == "video";
     let worker_id = request["id"].as_str().ok_or_else(protocol_error)?;
@@ -346,6 +353,81 @@ async fn attempt(
     worker.stop().await?;
     inner.native.queue.resident(None);
     value
+}
+
+async fn run_rust_manga(
+    inner: &Arc<Inner>,
+    job: &Arc<Job>,
+    token: &CancellationToken,
+    plan: &Plan,
+    request: &Value,
+    files: &Arc<RunFiles>,
+    output: &std::path::Path,
+) -> Result<Output> {
+    super::sd_cpp::begin_job(job, true).await?;
+    let auto_lines = plan.input["autoLines"] == true;
+    let models_root = plan.settings.models_root.clone();
+    let worker_cancel = token.child_token();
+    let _cancel_on_drop = worker_cancel.clone().drop_guard();
+    let execution_cancel = worker_cancel.clone();
+    let keep = files.clone();
+    let line_cache = inner.native.manga_line.clone();
+    let rewritten = if plan.sd_cpp {
+        let path = output.with_file_name("manga-rewrite.png");
+        let work = super::sd_cpp::manga_rewrite(inner, job, plan, request, files, &path, &execution_cancel);
+        tokio::pin!(work);
+        let observation = match tokio::time::timeout(Duration::from_secs(1800), &mut work).await {
+            Ok(result) => result?,
+            Err(_) => {
+                worker_cancel.cancel();
+                if let Err(error) = work.await && error.code == "TERMINATION_UNCONFIRMED" {
+                    return Err(error);
+                }
+                return Err(ApiError::new(504, "NATIVE_TIMEOUT", "漫画重绘超时"));
+            }
+        };
+        Some((path.clone(), observation))
+    } else {
+        None
+    };
+    if auto_lines {
+        super::sd_cpp::release_upscaler().await;
+        let mask_cache = inner.native.clipseg.clone();
+        tokio::task::spawn_blocking(move || mask_cache.release()).await.map_err(|_| protocol_error())?;
+        inner.native.retire_worker().await?;
+    }
+    job.state.lock().await.progress_text = if auto_lines { "正在提取漫画线稿" } else { "正在处理漫画" }.into();
+    let request = request.clone();
+    let mut work = tokio::task::spawn_blocking(move || {
+        let _keep = keep;
+        let rewritten = rewritten.as_ref().map(|(path, metadata)| (path.as_path(), metadata.clone()));
+        super::manga_screen_rs::run_manga_job(&request, rewritten, &line_cache, &models_root, &execution_cancel)
+    });
+    let observation = match tokio::time::timeout(Duration::from_secs(600), &mut work).await {
+        Ok(result) => result.map_err(|_| protocol_error())??,
+        Err(_) => {
+            worker_cancel.cancel();
+            let _ = work.await;
+            return Err(ApiError::new(504, "NATIVE_TIMEOUT", "漫画处理超时"));
+        }
+    };
+    crate::onnx_runtime::stopped(token)?;
+    output::validate(output, false, token).await?;
+    manga::validate(job, output, token).await?;
+    let (width, height) = output::png_dimensions(output).await?;
+    {
+        let mut state = job.state.lock().await;
+        if state.status == "cancelling" {
+            return Err(closed());
+        }
+        let metadata = Arc::make_mut(&mut state.metadata);
+        metadata["device"] = observation["device"].clone();
+        metadata["nativeRuntime"] = observation;
+        metadata["width"] = json!(width);
+        metadata["height"] = json!(height);
+    }
+    let length = tokio::fs::metadata(output).await?.len();
+    results::publish(inner, job, output, length, token).await
 }
 
 mod wan_attempt {

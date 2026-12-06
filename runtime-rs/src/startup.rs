@@ -46,6 +46,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     let mut config = Config::from_env()?;
     let _offline_session = crate::resources::offline::gateway_guard(&config)?;
+    crate::fast_trust::init(&config.runtime_root);
     config.prepare_content()?;
     let shutdown = CancellationToken::new();
     let signal = shutdown.clone();

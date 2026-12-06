@@ -3,16 +3,17 @@ use super::*;
 
 pub(super) fn upscale(value: &Value) -> Option<Value> {
     let scale = value["scale"].as_f64().filter(|n| *n == 1.5 || *n == 2.)?;
-    if value["device"] != "cuda"
-        || value["upscaler"] != "Remacri"
-        || value["executionRevision"] != "remacri-no-single-cat-packed-v1"
+    if value["upscaler"] != "Remacri"
+        || !matches!((value["executionRevision"].as_str(), value["device"].as_str()),
+            (Some("remacri-no-single-cat-packed-v1"), Some("cuda"))
+            | (Some("sd-cpp-esrgan-v1"), Some("cuda" | "vulkan")))
     {
         return None;
     }
     let hash = value["upscaleModelSha256"]
         .as_str()
         .filter(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))?;
-    let mut result = json!({"operation":"moss-upscale","upscaler":"Remacri","device":"cuda",
+    let mut result = json!({"operation":"moss-upscale","upscaler":"Remacri","device":value["device"],
         "scale":scale,"upscaleModelSha256":hash,"executionRevision":value["executionRevision"],
         "weightsCacheHit":value["weightsCacheHit"].as_bool()?,"performanceVerified":false});
     for (source, target) in [("sourceWidth", "width"), ("sourceHeight", "height")] {
@@ -43,26 +44,84 @@ pub(super) fn upscale(value: &Value) -> Option<Value> {
     Some(result)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn validates_sd_cpp_spectrum_evidence() {
+        let evidence = json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
+            "warmupSteps":6,"windowSize":2,"flexWindow":0.75,"stopPercent":0.90,
+            "performanceVerified":false,"qualityVerified":false});
+        assert_eq!(acceleration(&evidence), Some(evidence.clone()));
+        for (key, value) in [
+            ("flexWindow", json!(-0.01)),
+            ("flexWindow", json!(2.01)),
+            ("flexWindow", json!("0.75")),
+            ("warmupSteps", json!(5)),
+            ("windowSize", json!(3)),
+            ("stopPercent", json!(0.95)),
+            ("requested", json!(false)),
+            ("effective", json!("full-compute")),
+            ("performanceVerified", json!(true)),
+            ("qualityVerified", json!(true)),
+        ] {
+            let mut invalid = evidence.clone();
+            invalid[key] = value;
+            assert!(acceleration(&invalid).is_none(), "{key}");
+        }
+    }
+
+    #[test]
+    fn validates_native_and_python_upscale_evidence() {
+        let mut evidence = json!({"operation":"moss-upscale","scale":1.5,"upscaler":"Remacri",
+            "executionRevision":"sd-cpp-esrgan-v1","upscaleModelSha256":"a".repeat(64),
+            "sourceWidth":512,"sourceHeight":640,"width":768,"height":960,
+            "elapsedSeconds":5.5,"tileSize":256,"tileCount":9,"weightsCacheHit":false});
+        for device in ["cuda", "vulkan"] {
+            evidence["device"] = json!(device);
+            assert_eq!(upscale(&evidence).unwrap()["device"], device);
+        }
+        for (key, value) in [("width", json!(769)), ("sourceHeight", json!(641)), ("upscaleModelSha256", json!("z".repeat(64))),
+            ("executionRevision", json!("unknown")), ("device", json!("cpu")), ("tileCount", json!(401))] {
+            let mut invalid = evidence.clone();
+            invalid[key] = value;
+            assert!(upscale(&invalid).is_none(), "{key}");
+        }
+        evidence["executionRevision"] = json!("remacri-no-single-cat-packed-v1");
+        evidence["device"] = json!("cuda");
+        assert!(upscale(&evidence).is_some());
+    }
+}
+
 pub(super) fn acceleration(value: &Value) -> Option<Value> {
     if value["algorithm"] == "off" && value["requested"] == false {
         return Some(json!({"algorithm":"off","requested":false}));
     }
+    let flex = value["flexWindow"]
+        .as_f64()
+        .filter(|n| n.is_finite() && (0.0..=2.0).contains(n))?;
+    if value["requested"] != true || value["warmupSteps"] != 6 || value["windowSize"] != 2 {
+        return None;
+    }
     let adaptive = match value["algorithm"].as_str()? {
+        "sd-cpp-spectrum" => {
+            if value["effective"] != "spectrum" || value["stopPercent"].as_f64()? != 0.90
+                || value["performanceVerified"] != false || value["qualityVerified"] != false
+            {
+                return None;
+            }
+            return Some(json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
+                "warmupSteps":6,"windowSize":2,"flexWindow":flex,"stopPercent":0.90,
+                "performanceVerified":false,"qualityVerified":false}));
+        }
         "moss-spectrum-v3" => false,
         "moss-spectrum-adaptive-v1" => true,
         _ => return None,
     };
-    if value["requested"] != true
-        || value["historySize"] != 6
-        || value["warmupSteps"] != 6
-        || value["tailSteps"] != 3
-        || value["windowSize"] != 2
-    {
+    if value["historySize"] != 6 || value["tailSteps"] != 3 {
         return None;
     }
-    let flex = value["flexWindow"]
-        .as_f64()
-        .filter(|n| n.is_finite() && (0.0..=2.0).contains(n))?;
     let cap = value["maxConsecutiveForecasts"]
         .as_u64()
         .filter(|n| *n <= 100)?;

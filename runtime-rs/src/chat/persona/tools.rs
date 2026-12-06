@@ -16,6 +16,9 @@ static TOOLS: LazyLock<Vec<Value>> = LazyLock::new(|| {
     ))
     .unwrap();
     for entry in mcp_tools {
+        if entry["name"] == "huiyu_setup" {
+            continue;
+        }
         tools.push(json!({
             "type": "function",
             "function": {

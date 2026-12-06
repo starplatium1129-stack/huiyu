@@ -2,6 +2,92 @@
   "schemaVersion": 1,
   "resources": [
     {
+      "id": "manga-line-extraction-onnx",
+      "label": "MangaLine · 漫画线稿（免 Python ONNX）",
+      "family": "manga",
+      "directory": "models",
+      "path": "manga-line-extraction",
+      "description": "官方 erika.pth 同等精度 FP32 ONNX 导出（hironow/MangaLineExtraction-ONNX，MIT），配合轻量 ONNX Runtime 免 Python 提取漫画线稿。",
+      "licenseUrl": "https://github.com/ljsabc/MangaLineExtraction_PyTorch/blob/6ec136d5332180b65476e62c2558f2873d5d936a/LICENSE",
+      "sourceUrl": "https://huggingface.co/hironow/MangaLineExtraction-ONNX/tree/2cf818fd73462c67c9e5d2c2b338723e98aa29b1",
+      "revision": "2cf818fd73462c67c9e5d2c2b338723e98aa29b1",
+      "files": [
+        {
+          "path": "manga-line-extraction/line-fp32.onnx",
+          "url": "https://huggingface.co/hironow/MangaLineExtraction-ONNX/resolve/2cf818fd73462c67c9e5d2c2b338723e98aa29b1/line-fp32.onnx",
+          "bytes": 172524987,
+          "sha256": "5be87ce8e6e8c786ab0a699ea4b8720dc588566c62958ab15a81af9979266c78"
+        },
+        {
+          "path": "manga-line-extraction/ONNX-LICENSE",
+          "url": "https://huggingface.co/hironow/MangaLineExtraction-ONNX/resolve/2cf818fd73462c67c9e5d2c2b338723e98aa29b1/LICENSE",
+          "bytes": 1068,
+          "sha256": "6a038977670f3010892f223fa5eaad0f1d3f071e9e3c66d116f0f8e90fe68635"
+        },
+        {
+          "path": "manga-line-extraction/ONNX-NOTICE",
+          "url": "https://huggingface.co/hironow/MangaLineExtraction-ONNX/resolve/2cf818fd73462c67c9e5d2c2b338723e98aa29b1/NOTICE",
+          "bytes": 1210,
+          "sha256": "57adc6c0f90b4397c392a40ced667e8c868049dc602463b5e3ce3f907c79b6dc"
+        }
+      ]
+    },
+    {
+      "id": "clipseg-rd64-refined-onnx",
+      "label": "CLIPSeg · 文字自动蒙版（免 Python ONNX）",
+      "family": "anima",
+      "directory": "models",
+      "path": "clipseg-rd64-refined-onnx",
+      "description": "Anima 原生局部重绘的免 Python 文字自动蒙版（Xenova/clipseg-rd64-refined FP32 ONNX），配合轻量 ONNX Runtime 在 CPU 本地运行。",
+      "licenseUrl": "https://huggingface.co/CIDAS/clipseg-rd64-refined/blob/999e0328d9e10b484360c477313983f9afdd7050/README.md",
+      "sourceUrl": "https://huggingface.co/Xenova/clipseg-rd64-refined/tree/924dc94f85f58739f353f94258b33bc47eae4862",
+      "revision": "924dc94f85f58739f353f94258b33bc47eae4862",
+      "files": [
+        {
+          "path": "clipseg-rd64-refined-onnx/onnx/model.onnx",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/onnx/model.onnx",
+          "bytes": 545422359,
+          "sha256": "25c50e9a236fa16f309aafd54d363adb7cee9cc7ead8d93cf31a2610f8af4b37"
+        },
+        {
+          "path": "clipseg-rd64-refined-onnx/config.json",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/config.json",
+          "bytes": 794,
+          "sha256": "17e418f04a7728ce054371b7536c11965a71f2af147ed9beed6b8e11eaefa7b9"
+        },
+        {
+          "path": "clipseg-rd64-refined-onnx/preprocessor_config.json",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/preprocessor_config.json",
+          "bytes": 378,
+          "sha256": "f0ae4c1dd6bffbbfbb9aa2f461489dd72b41f6906743a8bfd258532f09c0332c"
+        },
+        {
+          "path": "clipseg-rd64-refined-onnx/vocab.json",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/vocab.json",
+          "bytes": 862328,
+          "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+        },
+        {
+          "path": "clipseg-rd64-refined-onnx/merges.txt",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/merges.txt",
+          "bytes": 524619,
+          "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+        },
+        {
+          "path": "clipseg-rd64-refined-onnx/tokenizer_config.json",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/tokenizer_config.json",
+          "bytes": 775,
+          "sha256": "d64e766f161ee704a0f5c90419b4d4181239d675e8176d94efdb1c64bbcb0055"
+        },
+        {
+          "path": "clipseg-rd64-refined-onnx/special_tokens_map.json",
+          "url": "https://huggingface.co/Xenova/clipseg-rd64-refined/resolve/924dc94f85f58739f353f94258b33bc47eae4862/special_tokens_map.json",
+          "bytes": 472,
+          "sha256": "c4864a9376a8401918425bed71fc14fc0e81f9b59ec45c1cf96cccb2df508eac"
+        }
+      ]
+    },
+    {
       "id": "clipseg-rd64-refined",
       "label": "CLIPSeg · 文字自动蒙版",
       "family": "anima",

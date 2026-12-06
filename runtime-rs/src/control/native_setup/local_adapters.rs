@@ -248,8 +248,8 @@ impl ControlService {
             Some(plan::safe_workspace(workspace, &self.config.app_root)?),
             match source { LocalSource::Video(import) => import.required_bytes, LocalSource::Krea(_) => 64 * 1024 * 1024 },
         )?;
-        let runtime = image_models::runtime_for(Some(&model.id))?;
-        let settings = image_models::settings(self, &runtime)?;
+        let runtime = image_models::runtime_for(self, Some(&model.id))?;
+        let settings = image_models::settings(self, &runtime, &model.id)?;
         fs::create_dir_all(&staging)?;
         let temporary = Arc::new(
             tempfile::Builder::new()

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "platform": "win32-x64",
+  "repository": "leejet/stable-diffusion.cpp",
+  "release": "master-1199-6f3aac6",
+  "directory": "_runners/sd-cpp",
+  "executable": "sd-server.exe",
+  "variants": [
+    {
+      "variant": "cuda12",
+      "runtimeId": "sdcpp-master-1199-6f3aac6-cuda12",
+      "backend": "cuda0",
+      "label": "零 Python 原生核心 · sd.cpp CUDA 12（免装 Python）",
+      "minimumNvidiaDriver": "528.33",
+      "minimumComputeCapability": 7.5,
+      "minimumWindowsBuild": 19045,
+      "downloadBytes": 993089831,
+      "requiredFreeBytes": 2600000000,
+      "sources": [
+        {
+          "label": "stable-diffusion.cpp (CUDA 12)",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1199-6f3aac6",
+          "licenseUrl": "https://github.com/leejet/stable-diffusion.cpp/blob/master/LICENSE"
+        },
+        {
+          "label": "NVIDIA CUDA 12 Runtime",
+          "url": "https://developer.nvidia.com/cuda-downloads",
+          "licenseUrl": "https://docs.nvidia.com/cuda/eula/index.html"
+        }
+      ],
+      "files": [
+        {
+          "kind": "sd-cpp-archive",
+          "filename": "sd-master-6f3aac6-bin-win-cuda12-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1199-6f3aac6/sd-master-6f3aac6-bin-win-cuda12-x64.zip",
+          "bytes": 429637785,
+          "sha256": "a90bcee62d686bc1c00863085ad007b638fe9ec2d2dd666e1ef2dcedfbac22fb"
+        },
+        {
+          "kind": "sd-cpp-archive",
+          "filename": "cudart-sd-bin-win-cu12-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1199-6f3aac6/cudart-sd-bin-win-cu12-x64.zip",
+          "bytes": 563452046,
+          "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
+        }
+      ],
+      "serverFiles": {
+        "cublas64_12.dll": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99",
+        "cublasLt64_12.dll": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7",
+        "cudart64_12.dll": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344",
+        "ggml-base.dll": "b9b5cfe0d5d559a64a54ddec9b516a43981f671658825f4416c906e8ad967263",
+        "ggml-cpu-alderlake.dll": "3c1cd9e6032b6d3416189610413c3fb82ec89e6769160924aba9d08b487fa89e",
+        "ggml-cpu-cannonlake.dll": "7979c3cccc7dfe10480d1578251cc31d59b6d8e06e211936e8b974e7a47555b9",
+        "ggml-cpu-cascadelake.dll": "219b19f7688fece4438bccf4453604bcad06984942d688fd0fd4f08a4677674b",
+        "ggml-cpu-haswell.dll": "5c66de832a2e024257c372f5836847fc6d3218ef2a509855433357c1c5c6f799",
+        "ggml-cpu-icelake.dll": "bae58612d5ea9118f3092ea1ef60def61f9df64c0d13970b843e8991356b2321",
+        "ggml-cpu-sandybridge.dll": "8a5c84a66d59955e156f92146cc24bbfe55e253e7d5fa8cf9cff04cfcabf1346",
+        "ggml-cpu-skylakex.dll": "2beea952633452c5806aba85106495f69267a82f5a0ba394a97c4f758fabab86",
+        "ggml-cpu-sse42.dll": "121d85bb448a9ef6a5d3f44c93215ba24c9bed1950730a329980c8c7ddf8b544",
+        "ggml-cpu-x64.dll": "8967774f6bc5ff008ed9223d5c78c32ea223927142473c5c0dce2fc559075fc9",
+        "ggml-cuda.dll": "cac622668b86bab73dd229efe0cbf9cd6b54710e1d15d424e9daa52f1e6275f3",
+        "ggml.dll": "7d09e8cf8a829ad6f34567d9ebc2d6c3441303713a8abfffe9c82f07b52f95d4",
+        "libsharpyuv.dll": "8dd431d9db0d3b24f3238f5c24e9cf11979da887f6c84f735fb1b1d673d97066",
+        "libwebp.dll": "2797bcff288103f810b0e0b7daaa08ec00fcb8c57a76e31abacf3ba48e60bc27",
+        "libwebpdemux.dll": "78a0a5c8c32018d1b790351726b3efaa5aafc8282d61fcb4cff1377c7eea21fd",
+        "libwebpmux.dll": "59e1c70c8c55cc242df137c5b6d02c6f290989c822a08962302597b86867bf80",
+        "sd-cli.exe": "c7cb1f8faacc210fdca7a4fd3dc6c0fe6703f4c59daafa61979cd4030405226c",
+        "sd-server.exe": "0e51ec82eef1d8fbff6c7b6895e185f7edc6a37be755fc1bfbfe0e7aa150c1d4",
+        "stable-diffusion.dll": "5ea0a5c01f64d4e64e32df94a9d49d0af151121a025b456efb173019c681e944",
+        "webm.dll": "7d1764be78a760ac119b1516821fb2024ebdd49925cf792e6b20354061d7142a"
+      }
+    },
+    {
+      "variant": "vulkan",
+      "runtimeId": "sdcpp-master-1199-6f3aac6-vulkan",
+      "backend": "vulkan0",
+      "label": "零 Python 原生核心 · sd.cpp Vulkan（跨显卡轻量化）",
+      "minimumNvidiaDriver": "",
+      "minimumComputeCapability": 0.0,
+      "minimumWindowsBuild": 19045,
+      "downloadBytes": 32507865,
+      "requiredFreeBytes": 268435456,
+      "sources": [
+        {
+          "label": "stable-diffusion.cpp (Vulkan)",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1199-6f3aac6",
+          "licenseUrl": "https://github.com/leejet/stable-diffusion.cpp/blob/master/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "kind": "sd-cpp-archive",
+          "filename": "sd-master-6f3aac6-bin-win-vulkan-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1199-6f3aac6/sd-master-6f3aac6-bin-win-vulkan-x64.zip",
+          "bytes": 32507865,
+          "sha256": "eede8c37f9d9131bb84af81b16b6dbc8444668e593db9b53701249712b2a9869"
+        }
+      ],
+      "serverFiles": {
+        "ggml-base.dll": "6c971e08ebf42d5de6c3852e217c899f5fbecf285a64557b5b335591bd60c61c",
+        "ggml-cpu-alderlake.dll": "384384144a0acd33cf4176e34126aa62457cb6ba4c5cfac09172367f71e2039e",
+        "ggml-cpu-cannonlake.dll": "00cf3e39324e953fbc0582c0fbfbf8a49c57e393392c6bf047204cb783250f3b",
+        "ggml-cpu-cascadelake.dll": "b76ba5a6304fdd6b8cf207072b33e8d035a99028fc55559fdda346cb8c9fec20",
+        "ggml-cpu-haswell.dll": "25a20a6c2e68f250efaa8c305ac267b883a6a9a777b3c9229f7a8b8004109448",
+        "ggml-cpu-icelake.dll": "4906160288100d6ec9dda3a64e95b591ea7b2afae33f874ddf5bbeb2198ef03a",
+        "ggml-cpu-sandybridge.dll": "850cf096c7744c492ae51914eb0b6cf7ee6657e0eb9fca8adaadd67fb1d26388",
+        "ggml-cpu-skylakex.dll": "27dc4b87321c51892c7b7e31c423f5d808cb19b63225b4cf49164fdac5d91ed4",
+        "ggml-cpu-sse42.dll": "0fc6e12cc5c10e441d144ccbbbf741a8805f0449f63dd793a63140006ee56caa",
+        "ggml-cpu-x64.dll": "9ffd8c27085a21ab8eb8e7d87c4773f59ac383764698c1e7e7e34da775749fd0",
+        "ggml-vulkan.dll": "44dcce099b5be156592921dd15ee7acc31d91495fdf821466aa31439bcdc25bc",
+        "ggml.dll": "73afe5967fc7ecaf5393ee805c0518e8ea6e886becdc42895e28d6dd37e13741",
+        "libsharpyuv.dll": "29f8ef21404f3df4e068048442fabb4c05fe6f34efed04a154625c435165e476",
+        "libwebp.dll": "fe2bc3e6c4c4e096b83cf1154dfe9966238616b1e5f8c3688368cd83db6ba477",
+        "libwebpdemux.dll": "6e154091cb5ad6feb16acebac03a774e8cd575512fc635ddeb417b70dcc62b31",
+        "libwebpmux.dll": "9a9cc4daaca1b98cb87bbf93135e9655bf9f93ec8d0b31edae9fc26d4cc06a0f",
+        "sd-cli.exe": "bb62c85ac5db7d0d14db003f718cc65565d6db26993b4f7935aa820373dacc8e",
+        "sd-server.exe": "92893ab358f8d27ea04b74ba3c7f11fe911581aa89ea8daa6e37828c8ba965b5",
+        "stable-diffusion.dll": "fe8d3d1c3d11283dcacc09502503942a1a9bbc05c7ecf83c51017e19166ebd1f",
+        "webm.dll": "4a37f1cf9cc114ae0c287cface14134927dd8dd21fbb50e7bb8e8ee9d3e4a835"
+      }
+    }
+  ]
+}

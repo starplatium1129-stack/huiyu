@@ -35,14 +35,17 @@ fn inspect(root: &Path) -> Result<(), String> {
 pub(super) fn inspect_adapter(root: &Path, model: &Value) -> Result<(), String> {
     inspect_model(root, Some(model))
 }
-pub(super) fn inspect_managed_bundle(root: &Path, id: &str, require_receipt: bool) -> Result<(), String> {
+pub(super) fn managed_bundle(id: &str) -> Option<&'static Value> {
     static CATALOG: std::sync::LazyLock<Value> = std::sync::LazyLock::new(|| {
         serde_json::from_str(include_str!("../../../../tools/inference/managed-adapter-models.json"))
             .expect("bundled model assets")
     });
+    CATALOG["models"].as_array()?.iter().find(|item| item["id"] == id)
+}
+
+pub(super) fn inspect_managed_bundle(root: &Path, id: &str, require_receipt: bool) -> Result<(), String> {
     let root = root.canonicalize().map_err(|_| "模型目录不可读")?;
-    let bundle = CATALOG["models"].as_array().and_then(|items| items.iter().find(|item| item["id"] == id))
-        .ok_or("模型文件清单缺失")?;
+    let bundle = managed_bundle(id).ok_or("模型文件清单缺失")?;
     let files = bundle["files"].as_array().filter(|files| !files.is_empty()).ok_or("模型文件清单缺失")?;
     let receipt_name = "huiyu-model.json";
     let prepared_at = if require_receipt {

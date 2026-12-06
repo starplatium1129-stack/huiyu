@@ -10,6 +10,8 @@ const adapterFile = 'tools/inference/adapter-models.json';
 const managedFile = 'tools/inference/managed-models.json';
 const managedAdapterFile = 'tools/inference/managed-adapter-models.json';
 const auxiliaryFile = 'tools/inference/managed-auxiliary-models.json';
+const ortFile = 'tools/inference/managed-ort-runtime.windows-x64.json';
+const pixaiFile = 'tools/interrogate/pixai-manifest.json';
 const mirrorsFile = 'tools/inference/managed-model-mirrors.json';
 const sha256 = /^[0-9a-f]{64}$/;
 const gitSha = /^[0-9a-f]{40}$/;
@@ -182,6 +184,8 @@ function check(): void {
   const managed = readManifest(managedFile);
   const managedAdapter = readManifest(managedAdapterFile);
   const auxiliary = readManifest(auxiliaryFile);
+  const ort = readManifest(ortFile);
+  const pixai = readManifest(pixaiFile);
   const mirrors = readManifest(mirrorsFile);
   if (errors.length) {
     console.error(errors.join('\n'));
@@ -314,6 +318,25 @@ function check(): void {
     }
   }
   for (const [id, bundle] of auxiliaryBundles) checkArtifacts(bundle, auxiliaryFile + '.resources.' + id);
+  const ortDlls = checkArtifacts(ort, ortFile);
+  if (ort.runtimeId !== 'ort-1.31.1-win-x64-webgpu' ||
+      ort.directory !== '_runners/onnxruntime' || ort.library !== 'onnxruntime.dll' ||
+      ortDlls.size !== 3 || !['onnxruntime.dll', 'dxcompiler.dll', 'DirectML.dll'].every(path => ortDlls.has(path))) {
+    fail(ortFile, 'ONNX Runtime 目录或 DLL 列表无效');
+  }
+  const ortArchive = map(ort.archive, ortFile + '.archive');
+  if (ortArchive.path !== 'onnxruntime-node-1.31.1.tgz' ||
+      ortArchive.url !== 'https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.31.1.tgz' ||
+      !hasDigest(ortArchive.sha256, sha256) || !isByteCount(ortArchive.bytes) || ort.downloadBytes !== ortArchive.bytes ||
+      !isByteCount(ort.requiredFreeBytes) || Number(ort.requiredFreeBytes) < 268435456 || ort.minimumWindowsBuild !== 19045) {
+    fail(ortFile + '.archive', 'ONNX Runtime 压缩包来源或字节数无效');
+  }
+  const pixaiOnnx = map(pixai.onnx, pixaiFile + '.onnx');
+  const pixaiFiles = checkArtifacts(pixaiOnnx, pixaiFile + '.onnx');
+  if (!isId(pixaiOnnx.repo) || !hasDigest(pixaiOnnx.revision, gitSha) || pixaiFiles.size !== 3 ||
+      !['model.onnx', 'tags.json', 'LICENSE'].every(path => pixaiFiles.has(path))) {
+    fail(pixaiFile + '.onnx', 'PixAI ONNX 固定版本或文件列表无效');
+  }
 
   const serverFiles = map(map(adapter.keyframeRuntime, adapterFile + '.keyframeRuntime').serverFiles,
     adapterFile + '.keyframeRuntime.serverFiles');
@@ -336,7 +359,6 @@ function check(): void {
   for (const rust of [
     'runtime-rs/src/generation/native/adapters.rs',
     'runtime-rs/src/control/native_setup.rs',
-    'runtime-rs/src/control/native_setup/activation.rs',
     'runtime-rs/src/control/native_setup/anima_models.rs',
     'runtime-rs/src/control/native_setup/image_models.rs',
     'runtime-rs/src/control/native_setup/local_adapters.rs',

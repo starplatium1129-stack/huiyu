@@ -21,11 +21,20 @@ impl ControlService {
             ));
         }
         let (_, models) = bundles()?;
-        let runtime = image_models::runtime_for(body.model_id.as_deref())?;
         let model = models
             .into_iter()
             .find(|model| Some(&model.id) == body.model_id.as_ref())
             .ok_or_else(|| ApiError::invalid("请选择已登记的完整原生模型包"))?;
+        let sd_cpp_variant = if sd_cpp_runtime::is_sd_cpp_model(&model.id) {
+            Some(sd_cpp_runtime::select_variant(&plan["hardware"])?)
+        } else {
+            None
+        };
+        let runtime = if let Some(variant) = sd_cpp_variant.as_ref() {
+            sd_cpp_runtime::runtime_bundle(variant)
+        } else {
+            image_models::runtime_for(self, body.model_id.as_deref())?
+        };
         let model_view = plan["models"]
             .as_array()
             .unwrap()
@@ -87,6 +96,7 @@ impl ControlService {
                 service.prepare_native_chain(
                     body,
                     runtime,
+                    sd_cpp_variant,
                     model,
                     plan,
                     local_import,
@@ -123,6 +133,7 @@ impl ControlService {
         self: &Arc<Self>,
         body: Request,
         runtime: Arc<RuntimeBundle>,
+        sd_cpp_variant: Option<sd_cpp_runtime::SdCppVariant>,
         model: Arc<ModelBundle>,
         current: Value,
         local_import: Option<&local_adapters::VideoImport>,
@@ -172,8 +183,13 @@ impl ControlService {
                 current["freeBytes"].as_u64(),
                 current["runtime"]["requiredBytes"].as_u64().unwrap(),
             )?;
-            self.install_native_runtime(&runtime, &runtime_operation, cancel, permit, None)
-                .await?;
+            if let Some(variant) = sd_cpp_variant.as_ref() {
+                self.install_sd_cpp_runtime(variant, &runtime_operation, cancel)
+                    .await?;
+            } else {
+                self.install_native_runtime(&runtime, &runtime_operation, cancel, permit, None)
+                    .await?;
+            }
         }
         self.stage(operation, 3);
         self.native_progress(
@@ -232,7 +248,7 @@ impl ControlService {
                 "active":{"engine":saved["active"]["engine"],"videoEngine":saved["active"]["videoEngine"]},
                 "configured":{"engine":saved["configured"]["engine"],"videoEngine":saved["configured"]["videoEngine"]},
                 "generationVerified":false}});
-        if !image_models::is_adapter_runtime(&runtime) {
+        if sd_cpp_variant.is_none() && crate::generation::native::adapters::model(&model.id).is_none() {
             progress["preparedPaths"] = paths;
         }
         self.native_progress(&activation, progress);
@@ -294,13 +310,17 @@ pub(super) mod downloads {
                         .map(|file| {
                             stopped(&cancel)?;
                             let path = root.join(&file.path);
-                            let (handle, checked) = checks
+                            let (mut handle, checked) = checks
                                 .hold(&path, &root, &file.sha256)
                                 .map_err(|_| native_file_changed())?;
                             if handle.metadata()?.len() != file.bytes {
                                 return Err(native_file_changed());
                             }
-                            if !checked {
+                            if !file.alternates.is_empty() {
+                                let verified = crate::fast_trust::verify_or_trust(&path, &mut handle, Some(&file.sha256), &cancel);
+                                stopped(&cancel)?;
+                                verified.map_err(|_| native_file_changed())?;
+                            } else if !checked {
                                 let spec = ModelFile {
                                     path: file.path.clone(),
                                     bytes: file.bytes,

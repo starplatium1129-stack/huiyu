@@ -206,6 +206,34 @@ pub(super) fn runtime_support(
     }
     reasons
 }
+fn sd_cpp_core_status(
+    workspace: &Path,
+    hardware: &Value,
+    variant: &sd_cpp_runtime::SdCppVariant,
+) -> Result<Value> {
+    let installed = sd_cpp_runtime::installed_for_variant(workspace, variant);
+    let outdated = !installed && sd_cpp_runtime::runtime_dir(workspace).ok().is_some_and(|dir|
+        dir.join("sd-server.exe").is_file() || dir.join("sd-cli.exe").is_file());
+    let reasons = sd_cpp_runtime::support_reasons(hardware, variant);
+    let required = if installed {
+        0
+    } else {
+        let cache = workspace.join("inference/.downloads").join(&variant.runtime_id);
+        variant.required_free_bytes.saturating_sub(retained(&cache, &variant.files))
+    };
+    let mut status = json!({
+        "installed":installed,"outdated":outdated,"supported":reasons.is_empty(),
+        "release":sd_cpp_runtime::release()?,"label":variant.label,
+        "backend":if variant.backend.starts_with("cuda") { "cuda" } else { "vulkan" },
+        "downloadBytes":if installed { 0 } else { variant.download_bytes },
+        "requiredBytes":required,"sources":variant.sources,
+    });
+    if !reasons.is_empty() {
+        status["reason"] = json!(reasons.join("；"));
+    }
+    Ok(status)
+}
+
 impl ControlService {
     pub(super) async fn native_setup_plan(
         self: &Arc<Self>,
@@ -216,15 +244,29 @@ impl ControlService {
         if !models.iter().any(|model| model.id == selected) {
             return Err(ApiError::invalid("请选择已登记的原生模型"));
         }
-        let runtime = image_models::runtime_for(Some(&selected))?;
+        let sd_cpp_selected = sd_cpp_runtime::is_sd_cpp_model(&selected);
+        let runtime = if sd_cpp_selected {
+            None
+        } else {
+            Some(image_models::runtime_for(self, Some(&selected))?)
+        };
         let hardware = hardware::local_hardware().await;
+        let recommended_variant = sd_cpp_runtime::select_variant(&hardware)?;
         let service = self.clone();
         // Keep local metadata reads off the async request worker.
         // Tracking also keeps shutdown waiting if the requesting page disconnects.
         self.tasks.spawn_blocking(move || {
             use crate::generation::native::adapters;
+            let sd_cpp_core = sd_cpp_core_status(&service.config.ai_workspace_root, &hardware, &recommended_variant)?;
+            let sd_cpp_variant = sd_cpp_selected.then_some(&recommended_variant);
             let dedicated = adapters::dedicated_runtime(&selected);
-            let mut reasons = if dedicated { Vec::new() } else { support(&hardware, &runtime) };
+            let mut reasons = if let Some(variant) = sd_cpp_variant {
+                sd_cpp_runtime::support_reasons(&hardware, variant)
+            } else if dedicated {
+                Vec::new()
+            } else {
+                support(&hardware, runtime.as_ref().expect("python runtime"))
+            };
             let space = safe_workspace(&service.config.ai_workspace_root, &service.config.app_root);
             let free = match space {
                 Ok(bytes) => Some(bytes),
@@ -234,66 +276,99 @@ impl ControlService {
                 }
             };
             let root = service.config.ai_workspace_root.join("inference");
+            let configured = service.configured_inference()?;
+            let local_python = if sd_cpp_selected || dedicated { None } else {
+                image_models::configured_python(&configured, &selected)
+            };
             let (discovered, _) = crate::generation::native::Settings::discovered(&service.config.ai_workspace_root);
-            let receipt = image_models::runtime_receipt(&service, &runtime);
-            let runtime_python = if dedicated {
+            let receipt = runtime
+                .as_ref()
+                .and_then(|rt| image_models::runtime_receipt(&service, rt));
+            let using_local_python = local_python.as_deref().is_some_and(|path|
+                receipt.as_ref().and_then(|(_, value)| value["python"].as_str()).map(Path::new) != Some(path));
+            let runtime_python = if sd_cpp_selected {
+                PathBuf::new()
+            } else if dedicated {
                 adapters::longcat_python(&root.join("models"))
             } else {
-                receipt.as_ref().and_then(|(_, value)| value["python"].as_str()).map(PathBuf::from)
-                    .unwrap_or_else(|| root.join(&runtime.runtime_id).join(crate::generation::native::python_relative()))
+                let rt = runtime.as_ref().expect("python runtime");
+                local_python.clone().or_else(|| receipt.as_ref().and_then(|(_, value)| value["python"].as_str()).map(PathBuf::from))
+                    .unwrap_or_else(|| root.join(&rt.runtime_id).join(crate::generation::native::python_relative()))
             };
-            let runtime_root = if dedicated {
+            let runtime_root = if sd_cpp_selected {
+                sd_cpp_runtime::runtime_dir(&service.config.ai_workspace_root)?
+            } else if dedicated {
                 adapters::longcat_environment_root(&runtime_python).to_path_buf()
             } else {
-                receipt.as_ref().and_then(|(path, _)| path.parent()).map(Path::to_path_buf)
-                    .unwrap_or_else(|| root.join(&runtime.runtime_id))
+                let rt = runtime.as_ref().expect("python runtime");
+                local_python.as_deref().and_then(Path::parent).map(Path::to_path_buf)
+                    .or_else(|| receipt.as_ref().and_then(|(path, _)| path.parent()).map(Path::to_path_buf))
+                    .unwrap_or_else(|| root.join(&rt.runtime_id))
             };
-            let configured = service.configured_inference()?;
             let active = service.active_inference()?;
             let video = image_models::is_video(&selected);
             let active_engine = if video { active.video_engine() } else { &active.engine };
             let configured_engine = if video { configured.video_engine() } else { &configured.engine };
-            let selected_python = if image_models::is_adapter_runtime(&runtime) { configured.adapter_python.clone() } else { Some(configured.python.clone()) };
-            let workspace_matches = (dedicated || selected_python.as_ref() == Some(&runtime_python)) && configured.models_root == root.join("models")
+            let selected_python = if adapters::model(&selected).is_some() {
+                configured.adapter_python.clone()
+            } else {
+                Some(configured.python.clone())
+            };
+            let workspace_matches = (sd_cpp_selected || dedicated || selected_python.as_ref() == Some(&runtime_python)) && configured.models_root == root.join("models")
                 && service.saved.read().unwrap()["inferenceWorkspacePath"]
                     .as_str()
                     .is_none_or(|path| Path::new(path) == service.config.ai_workspace_root);
-            let runtime_ready = if dedicated {
+            let runtime_ready = if sd_cpp_selected {
+                sd_cpp_core["installed"] == true
+            } else if dedicated {
                 match adapters::longcat_environment(&runtime_python) {
                     Ok(()) => true,
                     Err(e) => { reasons.push(e.message); false }
                 }
-            } else { receipt.is_some() };
-            let recovery_ready = !dedicated && !runtime_ready && candidate_ready(&root, &runtime);
-            let required = if runtime_ready || dedicated { 0 } else if recovery_ready {
+            } else { receipt.is_some() || local_python.is_some() };
+            let recovery_ready = !sd_cpp_selected && !dedicated && !runtime_ready
+                && runtime.as_ref().is_some_and(|rt| candidate_ready(&root, rt));
+            let required = if runtime_ready || dedicated { 0 } else if sd_cpp_selected {
+                sd_cpp_core["requiredBytes"].as_u64().unwrap_or(0)
+            } else if recovery_ready {
                 64 * 1024 * 1024
             } else {
-                runtime
-                    .required_free_bytes
+                let rt = runtime.as_ref().expect("python runtime");
+                rt.required_free_bytes
                     .saturating_sub(retained(
-                        &root.join(".downloads").join(&runtime.runtime_id),
-                        &runtime.files,
+                        &root.join(".downloads").join(&rt.runtime_id),
+                        &rt.files,
                     ))
             };
             let model_views: Vec<_> = models.iter().map(|model| {
                 let model_root = root.join("models").join(&model.id);
+                let is_sd_cpp = sd_cpp_runtime::is_sd_cpp_model(&model.id);
                 let source = installation_source(&model_root, model);
                 let installed = source.is_some();
-                let local_import = if !installed && (reasons.is_empty() || runtime_ready) {
+                let local_import = if !installed && !is_sd_cpp && (reasons.is_empty() || runtime_ready) {
                     local_adapters::available(&service.config.ai_workspace_root, &model.id)
                 } else { None };
                 let local_checkpoint = !installed && checkpoint_models::workspace_checkpoint(&service.config.ai_workspace_root, model).is_some();
                 let (required, required_with_checkpoint) = if installed { (0, 0) } else if let Some(import) = local_import {
                     (import.required_bytes, import.required_bytes)
                 } else { model_space(&root, model) };
-                let download_bytes = if installed || krea_int8(model) { 0 } else {
+                let download_bytes = if installed || krea_int8(model) { 0 } else if is_sd_cpp {
+                    let models_dir = root.join("models");
+                    let local = sd_cpp_runtime::local_checkpoint(model).filter(|_| model.requires_local_checkpoint);
+                    model.files.iter()
+                        .filter(|file| local.is_none_or(|checkpoint| checkpoint.path != file.path))
+                        .filter(|file| sd_cpp_runtime::installed_asset(&models_dir, model, file).is_none())
+                        .map(|file| file.bytes)
+                        .sum::<u64>()
+                } else {
                     local_import.map_or_else(|| model.files.iter().map(|file| file.bytes).sum::<u64>(), |import| import.download_bytes(model))
                 };
                 let label = if source == Some("local") || local_import.is_some() {
                     adapters::model(&model.id).and_then(|spec| spec["localPack"]["label"].as_str()).unwrap_or(&model.label)
                 } else { &model.label };
                 json!({"id":model.id,"label":label,"revision":model.revision,"license":model.license,
-                    "preparation":if model.conversion_profile.is_some(){"checkpoint-conversion"}else if moss_models::is_moss(model){"moss-checkpoint"}else{"complete-model"},
+                    "preparation":if is_sd_cpp{"sd-cpp-native"}else if model.conversion_profile.is_some(){"checkpoint-conversion"}else if moss_models::is_moss(model){"moss-checkpoint"}else{"complete-model"},
+                    "zeroPython":is_sd_cpp,
                     "licenseUrl":model.license_url,"sourceUrl":model.source_url,
                     "checkpointFilename":model.checkpoint_filename,"checkpointOptional":
                         (model.checkpoint_filename.is_some() && !model.requires_local_checkpoint)
@@ -302,17 +377,44 @@ impl ControlService {
                     "requiresAccess":model.requires_access,"family":if image_models::is_video(&model.id) { "video" } else { crate::generation::native::adapters::model(&model.id).and_then(|spec| spec["family"].as_str()).unwrap_or("anima") },
                     "localVideoImport":local_import.is_some(),"downloadBytes":download_bytes,"requiredBytes":if local_checkpoint { required_with_checkpoint } else { required },
                     "requiredBytesWithCheckpoint":required_with_checkpoint,
-                    "installed":installed,"localWeights":source == Some("local"),"path":model_root})
+                    "installed":installed,"localWeights":source == Some("local"),"reusesExistingWeights":local_checkpoint,"path":model_root})
             }).collect();
             let model_ready = model_views.iter().any(|value| value["id"] == selected && value["installed"] == true);
+            let runtime_view = if let Some(variant) = sd_cpp_variant {
+                json!({
+                    "id": variant.runtime_id,
+                    "label": variant.label,
+                    "variant": variant.variant,
+                    "backend": if variant.backend.starts_with("cuda") { "cuda" } else { "vulkan" },
+                    "zeroPython": true,
+                    "downloadBytes": variant.download_bytes,
+                    "requiredBytes": required,
+                    "recoveryReady": false,
+                    "sources": variant.sources,
+                    "installed": runtime_ready,
+                    "python": null
+                })
+            } else {
+                let rt = runtime.as_ref().expect("python runtime");
+                json!({
+                    "id": if dedicated {"longcat-avatar"} else if using_local_python {"local-cuda-python"} else {&rt.runtime_id},
+                    "label": if dedicated {"LongCat · PyTorch 2.6 · CUDA 12.4 · FlashAttention 2"} else if using_local_python {"复用本机 CUDA Python（可选 Python 扩展）"} else if image_models::is_adapter_runtime(rt){"图像与视频 · Python 3.11 · PyTorch 2.9 · CUDA 12.8（可选 Python 扩展）"}else{"Anima · Python 3.11 · CUDA 12.8（可选 Python 扩展）"},
+                    "backend": "python",
+                    "zeroPython": false,
+                    "downloadBytes": if runtime_ready || dedicated {0} else {rt.download_bytes},
+                    "requiredBytes": required,
+                    "recoveryReady": recovery_ready,
+                    "sources": if dedicated || using_local_python {json!([])} else {json!(rt.sources)},
+                    "installed": runtime_ready,
+                    "python": runtime_python
+                })
+            };
             Ok(
                 json!({"ok":true,"selectedModelId":selected,"planId":plan_id(&service.config.ai_workspace_root),"workspacePath":service.config.ai_workspace_root,
                 "paths":{"runtimeRoot":runtime_root,"modelsRoot":root.join("models"),
                     "lorasRoot":discovered.loras_root,"cacheRoot":root.join(".downloads"),"tempRoot":root.join(".staging")},
                 "warnings":capacity_warnings(&hardware),"hardware":hardware,"supported":reasons.is_empty(),"reasons":reasons,"freeBytes":free,
-                "runtime":{"id":if dedicated {"longcat-avatar"} else {&runtime.runtime_id},"label":if dedicated {"LongCat · PyTorch 2.6 · CUDA 12.4 · FlashAttention 2"} else if image_models::is_adapter_runtime(&runtime){"图像与视频 · Python 3.11 · PyTorch 2.9 · CUDA 12.8"}else{"Anima · Python 3.11 · CUDA 12.8"},
-                    "downloadBytes":if dedicated {0} else {runtime.download_bytes},"requiredBytes":required,"recoveryReady":recovery_ready,"sources":if dedicated {json!([])} else {json!(runtime.sources)},
-                    "installed":runtime_ready,"python":runtime_python},"models":model_views,
+                "runtime":runtime_view,"sdCppCore":sd_cpp_core,"models":model_views,
                 "resources":image_resources::views(&root, &configured, &service.config.app_root)?,
                 "activeEngine":active_engine,"configuredEngine":configured_engine,"restartRequired":!active.equivalent(&configured),
                 "workspaceMatches":workspace_matches,
@@ -389,21 +491,38 @@ pub(super) fn retained(root: &Path, files: &[Artifact]) -> u64 {
                 .ok()
                 .filter(|meta| meta.is_file() && meta.len() == file.bytes)
                 .map(|meta| meta.len());
-            complete.unwrap_or_else(|| {
-                std::fs::symlink_metadata(
-                    path.parent()
-                        .unwrap()
-                        .join(format!(".huiyu-{}.part", file.sha256)),
-                )
-                .ok()
-                .filter(|meta| meta.is_file())
-                .map(|meta| meta.len().min(file.bytes))
-                .unwrap_or(0)
-            })
+            complete.unwrap_or_else(|| retained_partial(&path, file))
         })
         .sum()
 }
+
+fn retained_partial(path: &Path, file: &Artifact) -> u64 {
+    std::fs::symlink_metadata(path.with_file_name(format!(".huiyu-{}.part", file.sha256)))
+        .ok()
+        .filter(|meta| meta.is_file())
+        .map(|meta| meta.len().min(file.bytes))
+        .unwrap_or(0)
+}
+
 pub(super) fn model_space(root: &Path, model: &ModelBundle) -> (u64, u64) {
+    if sd_cpp_runtime::uses_shared_layout(&model.id) {
+        let models_dir = root.join("models");
+        let mut missing = model.files.iter().filter(|file| {
+            sd_cpp_runtime::installed_asset(&models_dir, model, file).is_none()
+        }).peekable();
+        if missing.peek().is_none() {
+            return (0, 0);
+        }
+        let required = missing.map(|file| {
+            let kept = if file.alternates.is_empty() {
+                retained(&models_dir, std::slice::from_ref(file))
+            } else {
+                retained_partial(&models_dir.join(&file.path), file)
+            };
+            file.bytes.saturating_sub(kept)
+        }).sum::<u64>().saturating_add(64 * 1024 * 1024);
+        return (required, required);
+    }
     if krea_int8(model) {
         let staging = 64 * 1024 * 1024;
         return (model.required_bytes + staging, staging);
@@ -434,4 +553,38 @@ pub(super) fn model_space(root: &Path, model: &ModelBundle) -> (u64, u64) {
         ))
         .saturating_add(64 * 1024 * 1024);
     (required, required)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sd_cpp_core_moves_from_outdated_to_pinned_files() {
+        let workspace = tempfile::tempdir().unwrap();
+        let hardware = json!({"windowsBuild":19045,"devices":[],"otherDevices":[]});
+        let mut variant = sd_cpp_runtime::select_variant(&hardware).unwrap();
+        let runner = sd_cpp_runtime::runtime_dir(workspace.path()).unwrap();
+        std::fs::create_dir_all(&runner).unwrap();
+        std::fs::write(runner.join("sd-server.exe"), b"older sd.cpp").unwrap();
+
+        let status = || sd_cpp_core_status(workspace.path(), &hardware, &variant).unwrap();
+        assert_eq!(status()["outdated"], true);
+        assert_eq!(status()["installed"], false);
+        assert_eq!(status()["release"], "master-1199-6f3aac6");
+
+        // Keep the manifest's variant and file layout, with small pinned fixtures.
+        for name in variant.server_files.keys() {
+            std::fs::write(runner.join(name), name.as_bytes()).unwrap();
+        }
+        assert_eq!(status()["outdated"], true);
+        for (name, digest) in &mut variant.server_files {
+            *digest = hex::encode(Sha256::digest(name.as_bytes()));
+        }
+        let installed = sd_cpp_core_status(workspace.path(), &hardware, &variant).unwrap();
+        assert_eq!(installed["installed"], true);
+        assert_eq!(installed["outdated"], false);
+        assert_eq!(installed["downloadBytes"], 0);
+        assert_eq!(installed["requiredBytes"], 0);
+    }
 }

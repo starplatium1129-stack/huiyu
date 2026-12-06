@@ -1,5 +1,6 @@
 mod protocol;
 
+use super::pixai_onnx;
 use crate::{
     error::{ApiError, Result},
     processes::{OwnedProcess, Processes},
@@ -26,6 +27,7 @@ const STDERR_LIMIT: usize = 64 * 1024;
 
 #[derive(Clone)]
 pub(super) struct Settings {
+    pub onnx: Option<pixai_onnx::Settings>,
     pub python: PathBuf,
     pub model_dir: PathBuf,
     pub deps_dir: PathBuf,
@@ -34,10 +36,27 @@ pub(super) struct Settings {
     pub temp_root: PathBuf,
 }
 
+impl Settings {
+    fn python_model_present(&self) -> bool {
+        protocol::MODEL_FILES.iter().all(|name| self.model_dir.join(name).is_file())
+    }
+
+    fn python_dependencies_present(&self) -> bool {
+        self.deps_dir.join("timm/__init__.py").is_file()
+            && self.torch_site_packages.join("torch/__init__.py").is_file()
+    }
+
+    pub(super) fn python_ready(&self) -> bool {
+        self.onnx.is_none() && self.python_model_present() && self.python_dependencies_present()
+            && self.python.is_file() && self.script.is_file()
+    }
+}
+
 #[derive(Default)]
 struct Snapshot {
     cached: bool,
     loading: bool,
+    onnx_device: Option<&'static str>,
     meta: Option<Value>,
     reason: Option<String>,
 }
@@ -54,6 +73,7 @@ struct Worker {
 pub(super) struct Client {
     settings: Arc<Settings>,
     worker: Arc<Mutex<Option<Worker>>>,
+    onnx: Arc<Mutex<Option<pixai_onnx::Resident>>>,
     snapshot: Arc<SyncMutex<Snapshot>>,
     processes: Arc<Processes>,
     gate: Arc<Semaphore>,
@@ -68,6 +88,7 @@ impl Client {
         Self {
             settings: Arc::new(settings),
             worker: Arc::new(Mutex::new(None)),
+            onnx: Arc::new(Mutex::new(None)),
             snapshot: Arc::new(SyncMutex::new(Snapshot::default())),
             processes: Arc::new(Processes::default()),
             gate: Arc::new(Semaphore::new(1)),
@@ -97,6 +118,9 @@ impl Client {
     ) -> Result<Value> {
         if !threshold.is_finite() || !(0.0..=1.0).contains(&threshold) {
             return Err(ApiError::new(400, "INVALID_PARAMETER", "反推阈值无效"));
+        }
+        if let Some(settings) = &self.settings.onnx {
+            return self.run_onnx(settings.clone(), image, threshold, cancel, upload_admission).await;
         }
         let admission = Arc::new(self.admit()?);
         let cancel = cancel.child_token();
@@ -224,26 +248,160 @@ impl Client {
             .map_err(|_| unavailable("PixAI 工作进程通信已中断"))?
     }
 
+    pub(super) fn cache_engine(&self) -> &'static str {
+        if self.settings.onnx.is_some() { "pixai-onnx" } else { "pixai" }
+    }
+
+    async fn run_onnx(
+        &self,
+        settings: pixai_onnx::Settings,
+        image: Bytes,
+        threshold: f64,
+        cancel: CancellationToken,
+        upload_admission: Arc<OwnedSemaphorePermit>,
+    ) -> Result<Value> {
+        let admission = self.admit()?;
+        let cancel = cancel.child_token();
+        let _cancel_on_drop = cancel.clone().drop_guard();
+        let (send, receive) = oneshot::channel();
+        let resident = self.onnx.clone();
+        let snapshot = self.snapshot.clone();
+        let shutdown = self.shutdown.clone();
+        let gate = self.gate.clone();
+        let timeout = self.timeout;
+        {
+            let closed_guard = self.closed.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            if *closed_guard {
+                return Err(closed());
+            }
+            self.jobs.spawn(async move {
+                let mut previous = resident.lock().await.take();
+                if let Some(previous) = &previous {
+                    previous.idle.cancel();
+                }
+                if crate::fast_trust::strict() {
+                    previous.take();
+                }
+                {
+                    let mut state = snapshot.lock().unwrap();
+                    state.loading = previous.is_none();
+                    state.cached = previous.is_some();
+                }
+                let worker_cancel = cancel.clone();
+                let loading = snapshot.clone();
+                let mut work = tokio::task::spawn_blocking(move || {
+                    let _upload = upload_admission;
+                    let result = (|| {
+                        crate::onnx_runtime::stopped(&worker_cancel)?;
+                        let session = match previous.as_mut() {
+                            Some(session) => session,
+                            None => previous.insert(pixai_onnx::Resident::load(&settings, &worker_cancel)?),
+                        };
+                        {
+                            let mut state = loading.lock().unwrap();
+                            state.loading = false;
+                            state.cached = true;
+                            state.onnx_device = Some(session.device);
+                        }
+                        session.infer(&image, threshold, &worker_cancel)
+                    })();
+                    (previous, result)
+                });
+                let finished = tokio::select! {
+                    biased;
+                    _ = shutdown.cancelled() => Err(closed()),
+                    _ = cancel.cancelled() => Err(cancelled()),
+                    result = tokio::time::timeout(timeout, &mut work) => result.map_err(|_| {
+                        ApiError::new(504, "INTERROGATE_TIMEOUT", "PixAI 加载或反推超过时限")
+                    }),
+                };
+                let (mut previous, result) = match finished {
+                    Ok(Ok(finished)) => finished,
+                    Ok(Err(_)) => (None, Err(unavailable("PixAI ONNX 推理未完成"))),
+                    Err(error) => {
+                        cancel.cancel();
+                        let reason = error.message.clone();
+                        let _ = send.send(Err(error));
+                        let _ = work.await;
+                        let mut state = snapshot.lock().unwrap();
+                        state.cached = false;
+                        state.loading = false;
+                        state.reason = Some(reason);
+                        return;
+                    }
+                };
+                let keep = result.is_ok() || result.as_ref().is_err_and(|error| error.code == "INVALID_IMAGE");
+                let idle = keep.then(|| previous.as_mut().map(|session| {
+                    session.idle = CancellationToken::new();
+                    session.idle.clone()
+                })).flatten();
+                if idle.is_some() {
+                    *resident.lock().await = previous.take();
+                }
+                drop(previous);
+                {
+                    let mut state = snapshot.lock().unwrap();
+                    state.loading = false;
+                    state.cached = idle.is_some();
+                    state.reason = result.as_ref().err().map(|error| error.message.clone());
+                    if let Ok(value) = &result {
+                        state.meta = Some(value["meta"].clone());
+                    }
+                }
+                let _ = send.send(result);
+                drop(admission);
+                let Some(idle) = idle else { return };
+                tokio::select! {
+                    _ = idle.cancelled() => return,
+                    _ = shutdown.cancelled() => return,
+                    _ = tokio::time::sleep(IDLE_TIMEOUT) => {}
+                }
+                let _permit = tokio::select! {
+                    _ = idle.cancelled() => return,
+                    _ = shutdown.cancelled() => return,
+                    permit = gate.acquire_owned() => match permit {
+                        Ok(permit) => permit,
+                        Err(_) => return,
+                    }
+                };
+                if !idle.is_cancelled() {
+                    resident.lock().await.take();
+                    snapshot.lock().unwrap().cached = false;
+                }
+            });
+        }
+        receive.await.map_err(|_| unavailable("PixAI ONNX 推理未完成"))?
+    }
+
     pub async fn probe(&self) -> Value {
         let status = self
             .snapshot
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some(settings) = &self.settings.onnx {
+            let model = settings.model_present();
+            let dependencies = crate::onnx_runtime::is_installed(&settings.models_root);
+            let closed = self.shutdown.is_cancelled();
+            let device = status.onnx_device.unwrap_or("cpu");
+            let reason = if closed { Some("PixAI 服务已关闭") }
+                else if !model { Some("未找到完整 PixAI ONNX 模型") }
+                else if !dependencies { Some("ONNX Runtime 未安装或无效") }
+                else { status.reason.as_deref() };
+            return json!({
+                "engine":"pixai", "model":protocol::MODEL, "available":!closed && model && dependencies,
+                "modelPresent":model, "dependencyPresent":dependencies, "cached":status.cached,
+                "loading":status.loading, "busy":self.gate.available_permits() == 0 && !closed,
+                "gpuResident":status.cached && device == "webgpu", "device":device, "meta":status.meta, "reason":reason,
+            });
+        }
         let cached = status.cached
             && self.worker.try_lock().map_or(true, |worker| {
                 worker
                     .as_ref()
                     .is_some_and(|worker| matches!(worker.process.exited(), Ok(None)))
             });
-        let model = protocol::MODEL_FILES
-            .iter()
-            .all(|name| self.settings.model_dir.join(name).is_file());
-        let dependencies = self.settings.deps_dir.join("timm/__init__.py").is_file()
-            && self
-                .settings
-                .torch_site_packages
-                .join("torch/__init__.py")
-                .is_file();
+        let model = self.settings.python_model_present();
+        let dependencies = self.settings.python_dependencies_present();
         let runtime = self.settings.python.is_file() && self.settings.script.is_file();
         let closed = self.shutdown.is_cancelled() || self.gate.is_closed();
         let available = !closed && model && dependencies && runtime;
@@ -276,6 +434,7 @@ impl Client {
             self.jobs.close();
         }
         self.jobs.wait().await;
+        self.onnx.lock().await.take();
         let retired = match self.worker.lock().await.take() {
             Some(worker) => worker.stop().await,
             None => Ok(()),

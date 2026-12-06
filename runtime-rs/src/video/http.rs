@@ -103,7 +103,12 @@ async fn preview_prompt(
             catalog::model(id).ok_or_else(|| error(400, "UNKNOWN_MODEL", "未知视频模型"))?
         };
         let mode = body["mode"].as_str().unwrap_or("");
-        let duration = validation::duration_for(&body, native.then_some(model), model["family"] == "minimax-h3")?;
+        let duration_spec = if native && id == generation::native::adapters::H3_VIDEO
+            && generation::native::adapters::h3_sd_compatible(&body)
+            && (body["duration"] == 3 || body["duration"] == "3") {
+            &model["sdCpp"]
+        } else { model };
+        let duration = validation::duration_for(&body, native.then_some(duration_spec), model["family"] == "minimax-h3")?;
         validation::validate_motion(&body)?;
         let compiled = prompt_compiler::compile(&body, model, mode, duration)?;
         let mut value = json!({"prompt":compiled.prompt});

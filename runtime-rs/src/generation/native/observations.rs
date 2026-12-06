@@ -163,6 +163,54 @@ fn krea_execution(source: &Value) -> Option<Value> {
     Some(result)
 }
 
+fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) -> Option<Value> {
+    use super::sd_cpp::upscale::{REVISION, ULTRASHARP_SHA256};
+    let device = value["device"].as_str().filter(|name| matches!(*name, "cuda" | "vulkan"))?;
+    let sha = value["upscaleModelSha256"].as_str().filter(|sha| {
+        if upscaler == "4x-UltraSharp" {
+            *sha == ULTRASHARP_SHA256
+        } else {
+            sha.len() == 64 && sha.bytes().all(|byte| byte.is_ascii_hexdigit())
+        }
+    })?;
+    if value["executionRevision"] != REVISION || value["upscaler"] != upscaler
+        || value["width"] != width || value["height"] != height || value["weightsCacheHit"] != false
+    {
+        return None;
+    }
+    let source_side = |key: &str| value[key].as_u64().filter(|n| (512..=2048).contains(n) && n % 16 == 0);
+    let elapsed = value["elapsedSeconds"].as_f64().filter(|n| (0.0..=3600.0).contains(n))?;
+    let tile_size = value["tileSize"].as_u64().filter(|tile| matches!(tile, 128 | 256))?;
+    let tile_count = value["tileCount"].as_u64().filter(|tiles| (1..=4096).contains(tiles));
+    Some(json!({"upscaler":upscaler,"device":device,"sourceWidth":source_side("sourceWidth")?,
+        "sourceHeight":source_side("sourceHeight")?,"width":width,"height":height,"upscaleModelSha256":sha,
+        "elapsedSeconds":elapsed,"tileSize":tile_size,"tileCount":tile_count,"weightsCacheHit":false,
+        "executionRevision":REVISION,"performanceVerified":false}))
+}
+
+fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
+    if value["runner"] != "sd-cpp" || value["hiresFix"] != true || spec["family"] != "anima" {
+        return;
+    }
+    let max = spec["maxSize"].as_u64().unwrap_or(3072);
+    let side = |key: &str| value[key].as_u64().filter(|n| (512..=max).contains(n) && n % 16 == 0);
+    if let (Some(width), Some(height), Some(scale), Some(upscaler @ ("Latent" | "Remacri" | "4x-UltraSharp"))) = (
+        side("hiresWidth"), side("hiresHeight"),
+        value["hiresScale"].as_f64().filter(|n| (1.1..=2.0).contains(n)),
+        value["hiresUpscaler"].as_str(),
+    ) {
+        result["runner"] = json!("sd-cpp");
+        result["hiresFix"] = json!(true);
+        result["hiresUpscaler"] = json!(upscaler);
+        result["hiresScale"] = json!(scale);
+        result["hiresWidth"] = json!(width);
+        result["hiresHeight"] = json!(height);
+        if upscaler != "Latent" && let Some(upscale) = esrgan_observation(&value["upscale"], upscaler, width, height) {
+            result["upscale"] = upscale;
+        }
+    }
+}
+
 // Optional evidence must neither break legacy workers nor forward arbitrary worker data.
 // Missing/malformed evidence stays visibly unverified; image/protocol checks are unchanged.
 pub(super) fn capture(value: &Value) -> Value {
@@ -196,9 +244,9 @@ pub(super) fn capture(value: &Value) -> Value {
         }
         return result;
     }
-    if let Some(id) = value["adapter"]
+    if let Some((id, spec)) = value["adapter"]
         .as_str()
-        .filter(|id| super::adapters::model(id).is_some())
+        .and_then(|id| super::adapters::model(id).map(|spec| (id, spec)))
     {
         if value["modelSha256"]
             .as_str()
@@ -208,6 +256,14 @@ pub(super) fn capture(value: &Value) -> Value {
         {
             let mut result = json!({"adapter":id,"modelSha256":value["modelSha256"],"memoryPolicy":value["memoryPolicy"],
                 "weightReuse":value["weightReuse"],"validation":"待主力机验证","performanceVerified":false});
+            capture_sd_cpp_hires(spec, value, &mut result);
+            if spec["family"] == "anima" && super::adapters::is_sd_cpp(spec)
+                && value["runner"] == "sd-cpp" && value["cacheMode"] == "easycache"
+                && let Some(threshold) = value["teaCacheThresh"].as_f64().filter(|n| (0.0..=1.0).contains(n))
+            {
+                result["cacheMode"] = json!("easycache");
+                result["teaCacheThresh"] = json!(threshold);
+            }
             if id == "musetalk-1.5" && value["modelReused"] == value["weightReuse"]
                 && value["contextId"].as_str().is_some_and(|s| s.len() == 32 && s.bytes().all(|b| b.is_ascii_hexdigit()))
                 && matches!(value["portraitDetector"].as_str(), Some("anime" | "frontal"))
@@ -223,6 +279,15 @@ pub(super) fn capture(value: &Value) -> Value {
                     rect.iter().all(|n| n.as_u64().is_some_and(|n| n <= 4096))) {
                     result["faceBox"] = json!(rect);
                 }
+            }
+            if id == super::adapters::H3_VIDEO && value["runner"] == "sd-cpp"
+                && let Some(steps @ (4 | 8)) = value["turboSteps"].as_u64()
+                && let Some(assets) = super::adapters::h3_sd_assets(steps)
+                && assets.iter().all(|asset| value["componentSha256"][asset.flag] == asset.sha256)
+            {
+                result["runner"] = json!("sd-cpp");
+                result["turboSteps"] = json!(steps);
+                result["firstLastFrame"] = json!(value["firstLastFrame"] == true);
             }
             if matches!(id, "flux-kontext-dev" | "minimax-h3-image-q4")
                 && value["contextId"].as_str().is_some_and(|s| s.len() == 32 && s.bytes().all(|b| b.is_ascii_hexdigit()))

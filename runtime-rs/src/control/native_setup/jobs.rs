@@ -8,6 +8,7 @@ impl ControlService {
         model_download: bool,
     ) -> Result<Value> {
         check_request(self, &body)?;
+        let permit = self.setup_permit()?;
         let plan = self.native_setup_plan(body.model_id.as_deref()).await?;
         if !model_download && body.model_id.as_deref().is_some_and(crate::generation::native::adapters::dedicated_runtime) {
             return Err(ApiError::invalid("LongCat 的专用运行环境需单独准备"));
@@ -30,7 +31,18 @@ impl ControlService {
             ));
         }
         let (_, models) = bundles()?;
-        let runtime = image_models::runtime_for(body.model_id.as_deref())?;
+        let selected = plan["selectedModelId"].as_str().expect("setup plan model ID");
+        let sd_cpp_selected = sd_cpp_runtime::is_sd_cpp_model(selected);
+        let sd_cpp_variant = if sd_cpp_selected {
+            Some(sd_cpp_runtime::select_variant(&plan["hardware"])?)
+        } else {
+            None
+        };
+        let runtime = if let Some(variant) = sd_cpp_variant.as_ref() {
+            sd_cpp_runtime::runtime_bundle(variant)
+        } else {
+            image_models::runtime_for(self, Some(selected))?
+        };
         let model = if model_download {
             Some(
                 models
@@ -73,14 +85,20 @@ impl ControlService {
                 ),
             ));
         }
-        if model_download && (!video_files || local_import.is_some()) && plan["runtime"]["installed"] != true {
+        if model_download
+            && !sd_cpp_selected
+            && (!video_files || local_import.is_some())
+            && plan["runtime"]["installed"] != true
+        {
             return Err(ApiError::new(
                 409,
                 "NATIVE_RUNTIME_UNAVAILABLE",
                 "请先完成运行库准备，再下载并校验模型",
             ));
         }
-        let permit = self.setup_permit()?;
+        if !model_download && plan["runtime"]["installed"] == true && plan["runtime"]["id"] == "local-cuda-python" {
+            return Err(ApiError::new(409, "NATIVE_RUNTIME_ALREADY_INSTALLED", "已采用本机 CUDA Python，无需下载运行库"));
+        }
         let kind = if model_download {
             "download-native-model"
         } else {
@@ -103,9 +121,13 @@ impl ControlService {
         operation["totalBytes"] = json!(
             model_view
                 .and_then(|view| view["downloadBytes"].as_u64())
-                .unwrap_or(runtime.download_bytes)
+                .unwrap_or_else(|| if sd_cpp_selected {
+                    plan["sdCppCore"]["downloadBytes"].as_u64().unwrap_or(runtime.download_bytes)
+                } else {
+                    runtime.download_bytes
+                })
         );
-        if !model_download && !image_models::is_adapter_runtime(&runtime) {
+        if !model_download && !sd_cpp_selected && !image_models::is_adapter_runtime(&runtime) {
             operation["preparedPaths"] = runtime_paths(self, &runtime);
         }
         self.publish_operation(operation.clone())?;
@@ -146,6 +168,12 @@ impl ControlService {
                                 local_import,
                             )
                             .await
+                    } else if let Some(variant) = sd_cpp_variant.as_ref() {
+                        if plan["sdCppCore"]["installed"] == true {
+                            Ok(())
+                        } else {
+                            service.install_sd_cpp_runtime(variant, &operation, &cancel).await
+                        }
                     } else {
                         service
                             .install_native_runtime(&runtime, &operation, &cancel, &permit, None)
@@ -324,6 +352,53 @@ impl ControlService {
                 .install_anima_checkpoint(model, &target, imported, operation, cancel, permit)
                 .await;
         }
+        if sd_cpp_runtime::uses_shared_layout(&model.id) {
+            let models_root = workspace.join("inference/models");
+            plan::safe_directory(&models_root)?;
+            self.native_stage(operation, 1);
+            let _held = self.download_sd_cpp_model(&models_root, model, operation, cancel).await?;
+            self.native_stage(operation, 2);
+            stopped(cancel)?;
+            self.native_stage(operation, 3);
+            let document = json!({
+                "schemaVersion": 1,
+                "modelId": model.id,
+                "revision": model.revision,
+                "scope": "downloaded-files-sha256",
+                "zeroPython": true,
+                "readyForGeneration": true
+            });
+            let models_root_copy = models_root.clone();
+            let target_copy = target.clone();
+            let model_copy = model.clone();
+            let token = cancel.clone();
+            tokio::task::spawn_blocking(move || -> Result<()> {
+                use std::io::Write;
+                stopped(&token)?;
+                if !sd_cpp_runtime::sd_cpp_model_files_present(&models_root_copy, &model_copy) {
+                    return Err(ApiError::new(
+                        409,
+                        "MODEL_INCOMPLETE",
+                        "原生权重未通过完整长度核对，请重试下载",
+                    ));
+                }
+                plan::safe_directory(&target_copy)?;
+                std::fs::create_dir_all(&target_copy)?;
+                let mut temp = tempfile::NamedTempFile::new_in(&target_copy)?;
+                temp.write_all(&serde_json::to_vec_pretty(&document)?)?;
+                temp.as_file().sync_all()?;
+                temp.persist(target_copy.join("huiyu-model.json"))
+                    .map_err(|e| ApiError::from(e.error))?;
+                Ok(())
+            })
+            .await
+            .map_err(|_| ApiError::new(503, "MODEL_PUBLISH_FAILED", "模型发布未完成，请重试"))??;
+            self.native_progress(
+                operation,
+                json!({"result":{"modelId":model.id,"path":target,"verified":true}}),
+            );
+            return Ok(());
+        }
         let staged = workspace
             .join("inference/.staging")
             .join(format!("{}-{}", model.id, model.revision));
@@ -388,6 +463,10 @@ impl ControlService {
         self.native_stage(operation, 3);
         let mut document = json!({"schemaVersion":1,"modelId":model.id,"revision":model.revision,
             "scope":"downloaded-files-sha256","readyForGeneration":false});
+        if sd_cpp_runtime::is_sd_cpp_model(&model.id) {
+            document["zeroPython"] = json!(true);
+            document["readyForGeneration"] = json!(true);
+        }
         if moss_models::text_is_int8(model) {
             document["mossTextPrecision"] = json!("int8");
         }

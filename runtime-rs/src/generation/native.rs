@@ -1,10 +1,13 @@
 pub(crate) mod adapters;
+pub(crate) mod clipseg_onnx;
 mod config;
 pub(crate) use queue::manga;
 mod output;
 use output::stage_text;
 use output::input;
 mod model_layout;
+pub(crate) mod manga_line_onnx;
+mod manga_screen_rs;
 pub(crate) use input::InputFile;
 use input::RunFiles;
 pub(crate) use model_layout::model_issue;
@@ -13,16 +16,21 @@ pub(crate) use queue::MAX_PENDING;
 mod moss;
 mod observations;
 pub(in crate::generation) use queue::recovery;
+pub(crate) mod sd_cpp;
 mod worker;
 mod worker_job;
 use super::*;
-pub(crate) use config::{Settings, installed_runtime_for, load, python_relative};
+pub(crate) use config::{Settings, installed_runtime_for, load, managed_adapter_receipt,
+    managed_adapter_runtime_id, python_relative};
+pub(crate) mod local_python;
 pub(super) use results::prune;
 use std::{path::PathBuf, process::Stdio};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 pub(crate) use worker::ComfyLease;
 
 pub(crate) struct Plan {
+    pub(crate) manga_rust: bool,
+    pub(crate) sd_cpp: bool,
     pub input: Arc<Value>,
     pub settings: Settings,
     pub model_dir: PathBuf,
@@ -43,10 +51,13 @@ pub(crate) struct Engine {
     tokens: Mutex<HashMap<String, CancellationToken>>,
     queue: Arc<queue::Queue>,
     slot: Arc<Semaphore>,
-    pub(crate) gpu_owned: AtomicBool,
+    gpu_owned: AtomicBool,
     comfy_leased: AtomicBool,
     admission: Arc<Semaphore>,
-    worker: Mutex<Option<worker::Worker>>,
+    worker: Mutex<Option<worker::Resident>>,
+    manga_line: Arc<manga_line_onnx::Cache>,
+    clipseg: Arc<clipseg_onnx::Cache>,
+    sd_cpp_loads: std::sync::atomic::AtomicU64,
 }
 impl Engine {
     pub(super) fn open(runtime: &std::path::Path) -> Result<Arc<Self>> {
@@ -59,6 +70,9 @@ impl Engine {
             comfy_leased: AtomicBool::new(false),
             admission: Arc::new(Semaphore::new(MAX_PENDING)),
             worker: Mutex::new(None),
+            manga_line: Arc::default(),
+            clipseg: Arc::default(),
+            sd_cpp_loads: std::sync::atomic::AtomicU64::new(0),
         }))
     }
 }
@@ -90,6 +104,23 @@ impl Engine {
         if let Some(mut worker) = self.worker.lock().await.take() {
             let _ = worker.stop().await;
         }
+        self.release_idle().await;
+    }
+
+    pub(crate) fn owns_gpu(&self) -> bool {
+        self.gpu_owned.load(Ordering::SeqCst)
+            || self.manga_line.active_or_resident(|(_, device)| *device == "directml")
+            || sd_cpp::upscaler_resident()
+    }
+
+    async fn release_idle(&self) {
+        let manga_line = self.manga_line.clone();
+        let clipseg = self.clipseg.clone();
+        let _ = tokio::task::spawn_blocking(move || {
+            manga_line.release();
+            clipseg.release();
+        }).await;
+        sd_cpp::release_upscaler().await;
     }
 }
 impl Service {

@@ -1,10 +1,9 @@
-"""Download and install the pinned native keyframe models and CUDA runner."""
+"""Download and verify the pinned MuseTalk model and shared speech assets."""
 from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import re
-import stat
 import sys
 import time
 
@@ -176,99 +175,24 @@ def obtain(row, target):
     print(f"已准备  {target.name}", flush=True)
 
 
-def install_runner(packages, directory, executable):
-    import shutil
-    import tempfile
-    from zipfile import ZipFile
-    directory.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".sd-cpp-", dir=directory.parent) as work:
-        staging = Path(work)
-        old = staging / "previous"
-        old.mkdir()
-        names = set()
-        changed = []
-        for package in packages:
-            with ZipFile(package) as archive:
-                for entry in archive.infolist():
-                    if entry.is_dir():
-                        continue
-                    name = entry.filename
-                    # Both pinned Windows archives ship flat DLLs, binaries and licenses.
-                    if not re.fullmatch(r"[A-Za-z0-9_.-]+", name) or name in (".", "..") or name.casefold() in names:
-                        raise ValueError(f"CUDA 压缩包包含不兼容的文件名：{name}")
-                    if stat.S_ISLNK(entry.external_attr >> 16):
-                        raise ValueError(f"CUDA 压缩包包含链接：{name}")
-                    names.add(name.casefold())
-                    target = child(directory, name)
-                    if target.is_file() and target.stat().st_size == entry.file_size:
-                        with target.open("rb") as current, archive.open(entry) as source:
-                            if sha256(current) == sha256(source):
-                                continue
-                    with archive.open(entry) as source, (staging / name).open("xb") as output:
-                        shutil.copyfileobj(source, output, length=CHUNK)
-                    changed.append(name)
-        if executable.casefold() not in names:
-            raise ValueError(f"CUDA 压缩包中没有 {executable}。")
-        if not changed:
-            return
-        # Expose the executable only after every dependency is published. Older
-        # files stay available for rollback if a running Windows DLL is locked.
-        launcher = child(directory, executable)
-        binaries_changed = any(Path(name).suffix.lower() in (".dll", ".exe") for name in changed)
-        backed_up, published = [], []
-        try:
-            if binaries_changed and launcher.is_file():
-                launcher.rename(old / executable)
-                backed_up.append(executable)
-            for name in changed:
-                if name == executable:
-                    continue
-                target = child(directory, name)
-                if target.exists():
-                    if not target.is_file():
-                        raise ValueError(f"CUDA 文件位置已有同名目录：{target}")
-                    target.rename(old / name)
-                    backed_up.append(name)
-                (staging / name).replace(target)
-                published.append(name)
-            if binaries_changed:
-                (staging / executable if executable in changed else old / executable).replace(launcher)
-        except BaseException:
-            for name in reversed(published):
-                child(directory, name).unlink(missing_ok=True)
-            for name in reversed(backed_up):
-                if (old / name).exists():
-                    (old / name).replace(child(directory, name))
-            raise
-
-
 def main():
     import argparse
-    from urllib.parse import urlsplit
-    manifest = json.loads(Path(__file__).with_name("adapter-models.json").read_text(encoding="utf-8"))
-    models = {key: value for key, value in manifest["models"].items() if value.get("runner") in ("sd-cpp", "wan-a14b-sd", "musetalk-native")}
-    parser = argparse.ArgumentParser(description="按固定 SHA-256 准备本机关键帧、Wan 视频或 MuseTalk 配音对口型模型。")
-    parser.add_argument("--models-root", type=Path, required=True, help="绘遇原生模型目录，例如 D:/HuiyuAI/inference/models")
-    parser.add_argument("--model", choices=models, action="append", help="只准备指定模型。可重复选择，省略则准备两套关键帧模型。")
+
+    parser = argparse.ArgumentParser(description="??? SHA-256 ?? MuseTalk ????????")
+    parser.add_argument("--models-root", type=Path, required=True, help="??????????? D:/HuiyuAI/inference/models")
     args = parser.parse_args()
+    manifest = json.loads(Path(__file__).with_name("adapter-models.json").read_text(encoding="utf-8"))
+    model = "musetalk-1.5"
     root = args.models_root.expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
+    # Keep the same lock and partial-file locations for existing downloads.
     cache = child(root.parent, ".downloads/keyframes").resolve()
-    runtime = manifest["keyframeRuntime"]
     with installation_lock(cache):
-        selected = list(dict.fromkeys(args.model or [key for key, spec in models.items() if spec["runner"] == "sd-cpp"]))
-        if any(models[key]["runner"] != "musetalk-native" for key in selected):
-            packages = []
-            for row in runtime["archives"]:
-                package = child(cache, Path(urlsplit(row["url"]).path).name)
-                obtain(row, package)
-                packages.append(package)
-            install_runner(packages, child(root, runtime["directory"]), runtime["executable"])
-        components = dict.fromkeys(asset for model in selected for asset in models[model]["components"].values())
+        components = dict.fromkeys(manifest["models"][model]["components"].values())
         for asset in components:
             row = manifest["keyframeAssets"][asset]
             obtain(row, child(root, row["path"]))
-        print(f"已准备 {', '.join(selected)}，模型目录为 {root}", flush=True)
+    print(f"??? {model}?????? {root}", flush=True)
 
 
 if __name__ == "__main__":
@@ -279,6 +203,6 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         sys.exit("已暂停。重新运行相同命令可继续下载。")
     except Exception as error:
-        if isinstance(error, (OSError, ValueError)) or type(error).__name__ == "BadZipFile":
+        if isinstance(error, (OSError, ValueError)):
             sys.exit(str(error))
         raise

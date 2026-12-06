@@ -333,7 +333,7 @@ def apply(runtime_info, models, loaded_tokenizers, paths, sources, headers, mapp
             if path.is_file():
                 record = hashes.get(path)
                 if record is None:
-                    record = {"bytes": path.stat().st_size, "sha256": hashing.file_sha256(path)}
+                    record = {"bytes": path.stat().st_size, "sha256": hashing.file_sha256(path, strict=True)}
                 completed["outputs"].append({"path": path.relative_to(staged).as_posix(), **record})
         write_json(staged / "conversion.json", completed)
         progress("保存已校验的转换结果")

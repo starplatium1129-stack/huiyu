@@ -1,4 +1,4 @@
-use super::setup_verify::{ModelFile, inspect, same_file_at};
+use super::setup_verify::{ModelFile, inspect_with_receipt, same_file_at};
 use super::*;
 use crate::file_identity::{self, Version};
 #[path = "setup_transfer.rs"]
@@ -103,8 +103,10 @@ async fn inspect_file(
     let (events, mut receive) = tokio::sync::mpsc::unbounded_channel();
     let id = plan.id.clone();
     let token = cancel.clone();
-    let mut worker =
-        tokio::task::spawn_blocking(move || inspect(&root, &spec, &id, &events, &token));
+    let seed_receipt = phase == "checking";
+    let mut worker = tokio::task::spawn_blocking(move || {
+        inspect_with_receipt(&root, &spec, &id, &events, &token, seed_receipt)
+    });
     let inspected = loop {
         tokio::select! {
             value = &mut worker => break value.map_err(|_| changed())?,
@@ -325,8 +327,7 @@ async fn download(
     let token = cancel.clone();
     #[cfg(windows)]
     let archive_checks = plan.archive_checks.clone();
-    #[cfg(windows)]
-    let archive_hash = plan.spec.sha256.clone();
+    let verified_hash = plan.spec.sha256.clone();
     tokio::task::spawn_blocking(move || -> Result<()> {
         if current_workspace.canonicalize().ok().as_ref() != Some(&real_workspace)
             || root.canonicalize().ok().as_ref() != Some(&real_root)
@@ -361,7 +362,7 @@ async fn download(
             }
         }
         // Same-directory, atomic no-clobber publication preserves an existing file.
-        let _published = temporary.persist_noclobber(&path).map_err(|error| {
+        let published = temporary.persist_noclobber(&path).map_err(|error| {
             if error.error.kind() == std::io::ErrorKind::AlreadyExists {
                 ApiError::new(
                     409,
@@ -374,7 +375,12 @@ async fn download(
         })?;
         #[cfg(windows)]
         if let Some(checks) = archive_checks {
-            checks.record(path, archive_hash, identity, &_published);
+            checks.record(path.clone(), verified_hash.clone(), identity, &published);
+        }
+        let fingerprint = crate::fast_trust::Fingerprint::of(&published);
+        drop(published);
+        if let Ok(fingerprint) = fingerprint {
+            crate::fast_trust::record_verified(&path, &verified_hash, &fingerprint);
         }
         Ok(())
     })

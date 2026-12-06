@@ -196,8 +196,8 @@ impl ControlService {
         } else {
             inputs.join("transformer/config.json")
         };
-        let runtime = image_models::runtime_for(Some(&model.id))?;
-        let settings = image_models::settings(self, &runtime)?;
+        let runtime = image_models::runtime_for(self, Some(&model.id))?;
+        let settings = image_models::settings(self, &runtime, &model.id)?;
         let script = self
             .config
             .app_root
@@ -337,6 +337,9 @@ pub(super) mod checkpoint_models {
     }
 
     pub(in super::super) fn workspace_checkpoint(workspace: &Path, model: &ModelBundle) -> Option<PathBuf> {
+        if let Some(artifact) = sd_cpp_runtime::local_checkpoint(model) {
+            return sd_cpp_runtime::installed_asset(&workspace.join("inference/models"), model, artifact);
+        }
         if krea_int8(model) {
             let name = model.checkpoint_filename.as_deref()?;
             let artifact = model.files.first()?;
@@ -382,7 +385,13 @@ pub(super) mod checkpoint_models {
         }
         let workspace = service.config.ai_workspace_root.join("inference");
         let target = workspace.join("models").join(&model.id);
-        let root = if model.conversion_profile.is_some() {
+        let native_checkpoint = sd_cpp_runtime::local_checkpoint(model);
+        let root = if native_checkpoint.is_some() {
+            if workspace_checkpoint(&service.config.ai_workspace_root, model).is_some() {
+                return Ok(None);
+            }
+            workspace.join("models")
+        } else if model.conversion_profile.is_some() {
             anima_models::input_root(&target, model)
         } else if target.exists() {
             target
@@ -391,7 +400,7 @@ pub(super) mod checkpoint_models {
                 .join(".staging")
                 .join(format!("{}-{}", model.id, model.revision))
         };
-        let artifact = conversion_checkpoint(model)
+        let artifact = native_checkpoint.or_else(|| conversion_checkpoint(model))
             .or_else(|| {
                 model.files.iter().find(|file| {
                     file.url
@@ -440,53 +449,66 @@ pub(super) mod checkpoint_models {
             .to_owned();
         let filename = filename.clone();
         let cancel = cancel.clone();
-        tokio::task::spawn_blocking(move || -> Result<Option<LocalCheckpoint>> {
-            use std::io::{Read, Write};
-            stopped(&cancel)?;
-            let mut input = std::fs::File::open(&source)?;
-            if !input.metadata()?.is_file() || input.metadata()?.len() != artifact.bytes {
-                return Err(ApiError::invalid(&format!(
-                    "请选择作者原始完整文件 {filename}；文件大小不符，不支持量化或未下载完成的文件"
-                )));
-            }
-            let parent = destination.parent().unwrap();
-            plan::safe_directory(parent)?;
-            std::fs::create_dir_all(parent)?;
-            let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
-            let mut digest = Sha256::new();
-            let mut buffer = vec![0u8; 8 * 1024 * 1024];
-            let mut bytes = 0u64;
-            loop {
-                stopped(&cancel)?;
-                let count = input.read(&mut buffer)?;
-                if count == 0 {
-                    break;
-                }
-                bytes += count as u64;
-                if bytes > artifact.bytes {
-                    return Err(ApiError::invalid("本机作者权重在读取时发生变化"));
-                }
-                digest.update(&buffer[..count]);
-                temporary.write_all(&buffer[..count])?;
-            }
-            if bytes != artifact.bytes || hex::encode(digest.finalize()) != artifact.sha256 {
-                return Err(ApiError::invalid(
-                    "本机权重与作者 SHA-256 不符；原文件保留，未下载其他组件",
-                ));
-            }
-            temporary.as_file().sync_all()?;
-            stopped(&cancel)?;
-            temporary
-                .persist_noclobber(&destination)
-                .map_err(|error| ApiError::from(error.error))?;
-            Ok(Some(LocalCheckpoint {
-                artifact: artifact.path,
-                path: destination,
-                guard: None,
-            }))
+        tokio::task::spawn_blocking(move || {
+            copy_checkpoint(&source, destination, &artifact, &filename, &cancel).map(Some)
         })
         .await
         .map_err(|_| ApiError::new(503, "MODEL_IMPORT_FAILED", "本机作者权重读取未完成"))?
+    }
+
+    pub(in super::super) fn copy_checkpoint(
+        source: &Path,
+        destination: PathBuf,
+        artifact: &Artifact,
+        filename: &str,
+        cancel: &CancellationToken,
+    ) -> Result<LocalCheckpoint> {
+        use std::io::{Read, Write};
+        stopped(cancel)?;
+        let mut input = std::fs::File::open(source)?;
+        let metadata = input.metadata()?;
+        let expected_bytes = metadata.len();
+        let expected_sha256 = artifact
+            .expected_sha256(expected_bytes)
+            .filter(|_| metadata.is_file())
+            .ok_or_else(|| ApiError::invalid(&format!(
+                "请选择作者原始完整文件 {filename}；文件大小不符，不支持量化或未下载完成的文件"
+            )))?;
+        let parent = destination.parent().unwrap();
+        plan::safe_directory(parent)?;
+        std::fs::create_dir_all(parent)?;
+        let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
+        let mut digest = Sha256::new();
+        let mut buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut bytes = 0u64;
+        loop {
+            stopped(cancel)?;
+            let count = input.read(&mut buffer)?;
+            if count == 0 {
+                break;
+            }
+            bytes += count as u64;
+            if bytes > expected_bytes {
+                return Err(ApiError::invalid("本机作者权重在读取时发生变化"));
+            }
+            digest.update(&buffer[..count]);
+            temporary.write_all(&buffer[..count])?;
+        }
+        if bytes != expected_bytes || hex::encode(digest.finalize()) != expected_sha256 {
+            return Err(ApiError::invalid(
+                "本机权重与作者 SHA-256 不符；原文件保留，未下载其他组件",
+            ));
+        }
+        temporary.as_file().sync_all()?;
+        stopped(cancel)?;
+        temporary
+            .persist_noclobber(&destination)
+            .map_err(|error| ApiError::from(error.error))?;
+        Ok(LocalCheckpoint {
+            artifact: artifact.path.clone(),
+            path: destination,
+            guard: None,
+        })
     }
 
     async fn verify_conversion_input(

@@ -1,17 +1,30 @@
 //! Managed adapter bundles; gated credentials never enter persisted state.
 use super::*;
-use crate::generation::native::{Settings, adapters, resources};
+use crate::generation::native::{Settings, adapters, local_python, managed_adapter_receipt,
+    managed_adapter_runtime_id, resources};
 use reqwest::header::{AUTHORIZATION, HeaderMap, HeaderValue};
 
 pub(super) fn is_adapter_runtime(runtime: &RuntimeBundle) -> bool {
-    runtime.runtime_id == "cpython3119-torch290-cu128-images-v2"
+    runtime.runtime_id == managed_adapter_runtime_id()
 }
 pub(super) fn is_video(id: &str) -> bool {
     adapters::model(id).is_some_and(|spec| spec["media"] == "video")
 }
-pub(super) fn runtime_for(model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
+pub(super) fn runtime_for(service: &ControlService, model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
+    runtime_for_workspace(&service.config.ai_workspace_root,
+        &service.config.app_root.join("tools/inference/worker.py"), model)
+}
+
+fn runtime_for_workspace(workspace: &Path, worker: &Path, model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
     if model.and_then(adapters::model).is_none() {
-        return runtime_bundle();
+        let legacy = runtime_bundle()?;
+        let root = workspace.join("inference");
+        if runtime_receipt_at(&root, worker, &legacy).is_some() {
+            return Ok(legacy);
+        }
+        if managed_adapter_receipt(&root, worker).is_none() && plan::candidate_ready(&root, &legacy) {
+            return Ok(legacy);
+        }
     }
     static RUNTIME: LazyLock<Result<Arc<RuntimeBundle>>> = LazyLock::new(|| {
         let value: RuntimeBundle = serde_json::from_str(include_str!(
@@ -38,29 +51,86 @@ pub(super) fn runtime_receipt(
     service: &ControlService,
     runtime: &RuntimeBundle,
 ) -> Option<(PathBuf, Value)> {
-    let root = service
-        .config
-        .ai_workspace_root
-        .join("inference")
-        .join(&runtime.runtime_id);
+    let root = service.config.ai_workspace_root.join("inference");
     let worker = service
         .config
         .app_root
         .join("tools")
         .join("inference")
         .join("worker.py");
-    let requirements = if is_adapter_runtime(runtime) {
-        "requirements-adapters.txt"
-    } else {
-        "requirements.txt"
-    };
-    let receipt = crate::generation::native::installed_runtime_for(&root, &worker, requirements)?;
+    runtime_receipt_at(&root, &worker, runtime)
+}
+
+fn runtime_receipt_at(root: &Path, worker: &Path, runtime: &RuntimeBundle) -> Option<(PathBuf, Value)> {
+    if is_adapter_runtime(runtime) { return managed_adapter_receipt(root, worker); }
+    let receipt = crate::generation::native::installed_runtime_for(
+        &root.join(&runtime.runtime_id), worker, "requirements.txt")?;
     (receipt.1["managedRuntimeId"] == runtime.runtime_id
         && receipt.1["manifestSha256"] == manifest_hash(runtime))
     .then_some(receipt)
 }
-pub(super) fn settings(service: &ControlService, runtime: &RuntimeBundle) -> Result<Settings> {
-    let (_, receipt) = runtime_receipt(service, runtime).ok_or_else(|| {
+
+#[cfg(test)]
+mod runtime_tests {
+    use super::*;
+
+    #[test]
+    fn anima_defaults_to_unified_and_reuses_both_receipt_versions() {
+        let temp = tempfile::tempdir().unwrap();
+        let workspace = temp.path();
+        let (settings, _) = Settings::discovered(workspace);
+        let worker = &settings.worker;
+        let model = Some("anima-base-v1.0");
+        let unified = runtime_for_workspace(workspace, worker, model).unwrap();
+        assert!(is_adapter_runtime(&unified));
+        let root = workspace.join("inference");
+        let install = |runtime: &RuntimeBundle, requirements: &str| {
+            let runtime_root = root.join(&runtime.runtime_id);
+            let python = runtime_root.join(crate::generation::native::python_relative());
+            std::fs::create_dir_all(python.parent().unwrap()).unwrap();
+            std::fs::write(&python, b"test fixture").unwrap();
+            std::fs::write(runtime_root.join("venv/pyvenv.cfg"), b"test fixture").unwrap();
+            let bytes = std::fs::read(worker.with_file_name(requirements)).unwrap();
+            let receipt = runtime_root.join("runtime-config.json");
+            std::fs::write(&receipt, json!({"schemaVersion":1,"engine":"native","root":runtime_root,
+                "managedRuntimeId": runtime.runtime_id,"manifestSha256":manifest_hash(runtime),
+                "python":python,"requirementsSha256":hex::encode(Sha256::digest(bytes)),
+                "environment":{"cudaAvailable":true}}).to_string()).unwrap();
+            (python, receipt)
+        };
+
+        let (python, receipt) = install(&unified, "requirements-adapters.txt");
+        let (discovered, receipt_path) = Settings::discovered(workspace);
+        assert_eq!(discovered.python, python);
+        assert_eq!(discovered.adapter_python.as_ref(), Some(&python));
+        assert_eq!(receipt_path.as_ref(), Some(&receipt));
+        let selected = runtime_for_workspace(workspace, worker, model).unwrap();
+        assert_eq!(selected.runtime_id, unified.runtime_id);
+        assert_eq!(runtime_receipt_at(&root, worker, &selected).unwrap().0, receipt);
+
+        let legacy = runtime_bundle().unwrap();
+        let (legacy_python, legacy_receipt) = install(&legacy, "requirements.txt");
+        let (discovered, receipt_path) = Settings::discovered(workspace);
+        assert_eq!(discovered.python, legacy_python);
+        assert_eq!(discovered.adapter_python, Some(python));
+        assert_eq!(receipt_path, Some(legacy_receipt.clone()));
+        let selected = runtime_for_workspace(workspace, worker, model).unwrap();
+        assert_eq!(selected.runtime_id, legacy.runtime_id);
+        assert_eq!(runtime_receipt_at(&root, worker, &selected).unwrap().0, legacy_receipt);
+    }
+}
+pub(super) fn configured_python(configured: &Settings, id: &str) -> Option<PathBuf> {
+    let adapter = adapters::model(id).is_some();
+    let python = if adapter { configured.adapter_python.as_ref()? } else { &configured.python };
+    let candidate = local_python::inspect(python)?;
+    (if adapter { candidate.adapters } else { candidate.anima }).then_some(candidate.python)
+}
+
+pub(super) fn settings(service: &ControlService, runtime: &RuntimeBundle, id: &str) -> Result<Settings> {
+    let configured = service.configured_inference()?;
+    let python = configured_python(&configured, id).or_else(||
+        runtime_receipt(service, runtime).and_then(|(_, receipt)| receipt["python"].as_str().map(PathBuf::from)))
+        .ok_or_else(|| {
         ApiError::new(
             409,
             "NATIVE_RUNTIME_UNAVAILABLE",
@@ -68,8 +138,8 @@ pub(super) fn settings(service: &ControlService, runtime: &RuntimeBundle) -> Res
         )
     })?;
     let (mut settings, _) = Settings::discovered(&service.config.ai_workspace_root);
-    settings.python = PathBuf::from(receipt["python"].as_str().unwrap());
-    if is_adapter_runtime(runtime) {
+    settings.python = python;
+    if adapters::model(id).is_some() {
         settings.worker = settings.worker.with_file_name("adapter_worker.py");
         settings.memory_policy = settings.adapter_memory_policy.clone();
     }
@@ -321,6 +391,11 @@ pub(super) async fn resolve_files(
 pub(super) mod image_resources {
     //! Fixed auxiliary bundles and LoRAs share the owned, resumable preparation job.
     use super::super::*;
+    use crate::onnx_runtime;
+
+    fn needs_ort(id: &str) -> bool {
+        matches!(id, "manga-line-extraction-onnx" | "clipseg-rd64-refined-onnx")
+    }
 
     #[derive(Clone, Deserialize)]
     #[serde(rename_all = "camelCase")]
@@ -379,6 +454,7 @@ pub(super) mod image_resources {
                     url: entry["sourceUrl"].as_str().unwrap().into(),
                     bytes: entry["bytes"].as_u64().unwrap(),
                     sha256: entry["sha256"].as_str().unwrap().into(),
+                    alternates: vec![],
                     kind: String::new(),
                     git_blob_id: String::new(),
                     lfs: false,
@@ -447,11 +523,18 @@ pub(super) mod image_resources {
                 Ok(bytes) => (Some(bytes), String::new()), Err(error) => (None, error.message),
             });
             let missing = missing_bytes(&root, &entry.files);
+            let ort = needs_ort(&entry.id) && !onnx_runtime::is_installed(&root);
+            let runtime = onnx_runtime::manifest().ok().filter(|_| ort);
+            let support = runtime.and_then(|runtime| ort_runtime::support_reason(
+                cfg!(all(windows, target_arch = "x86_64")), ort_runtime::windows_build(), runtime.minimum_windows_build,
+            ));
             json!({"id":entry.id,"label":entry.label,"family":entry.family,"description":entry.description,
                 "directory":entry.directory,"root":root,"licenseUrl":entry.license_url,"sourceUrl":entry.source_url,
-                "downloadBytes":entry.files.iter().map(|file| file.bytes).sum::<u64>(),"present":missing == 0,
-                "fileCount":entry.files.len(),"requiredBytes":missing.saturating_mul(2).saturating_add(32 * 1024 * 1024),
-                "freeBytes":free,"prepareError":error,"path":root.join(&entry.path)})
+                "downloadBytes":entry.files.iter().map(|file| file.bytes).sum::<u64>() + runtime.map_or(0, |r| r.download_bytes),
+                "present":missing == 0 && !ort,
+                "fileCount":entry.files.len(),"requiredBytes":missing.saturating_mul(2).saturating_add(32 * 1024 * 1024)
+                    .saturating_add(runtime.map_or(0, |r| r.required_free_bytes)),
+                "freeBytes":free,"prepareError":support.as_ref().unwrap_or(error),"path":root.join(&entry.path)})
         }).collect())
     }
     pub(in super::super) async fn download(
@@ -485,13 +568,25 @@ pub(super) mod image_resources {
         let app = service.config.app_root.clone();
         let files = entry.files.clone();
         let target = root.clone();
+        let uses_ort = needs_ort(&entry.id);
+        let runtime = if uses_ort && !onnx_runtime::is_installed(&root) {
+            let runtime = onnx_runtime::manifest()?;
+            if let Some(reason) = ort_runtime::support_reason(cfg!(all(windows, target_arch = "x86_64")),
+                ort_runtime::windows_build(), runtime.minimum_windows_build) {
+                return Err(ApiError::new(409, "ORT_UNAVAILABLE", reason));
+            }
+            Some(runtime)
+        } else {
+            None
+        };
         service
             .tasks
             .spawn_blocking(move || {
                 let free = available_space(&target, &app)?;
                 let required = missing_bytes(&target, &files)
                     .saturating_mul(2)
-                    .saturating_add(32 * 1024 * 1024);
+                    .saturating_add(32 * 1024 * 1024)
+                    .saturating_add(runtime.map_or(0, |r| r.required_free_bytes));
                 if free < required {
                     return Err(ApiError::new(
                         409,
@@ -513,7 +608,8 @@ pub(super) mod image_resources {
         operation["modelId"] = json!(entry.id);
         operation["resourceRoot"] = json!(root);
         operation["downloadedBytes"] = json!(0);
-        operation["totalBytes"] = json!(entry.files.iter().map(|file| file.bytes).sum::<u64>());
+        let model_bytes = entry.files.iter().map(|file| file.bytes).sum::<u64>();
+        operation["totalBytes"] = json!(model_bytes + runtime.map_or(0, |r| r.download_bytes));
         operation["cancelAllowed"] = json!(true);
         service.publish_operation(operation.clone())?;
         let cancel = service.shutdown.child_token();
@@ -522,7 +618,29 @@ pub(super) mod image_resources {
         let owned = service.clone();
         service.tasks.spawn(async move {
             let _permit = permit;
-            let work = owned.download_native_files(&root, &entry.files, &operation, &cancel);
+            let work = async {
+                owned.download_native_files(&root, &entry.files, &operation, &cancel).await?;
+                if uses_ort && !onnx_runtime::is_installed(&root) {
+                    if runtime.is_none() {
+                        let ort = onnx_runtime::manifest()?;
+                        if let Some(reason) = ort_runtime::support_reason(
+                            cfg!(all(windows, target_arch = "x86_64")), ort_runtime::windows_build(),
+                            ort.minimum_windows_build,
+                        ) {
+                            return Err(ApiError::new(409, "ORT_UNAVAILABLE", reason));
+                        }
+                        if available_space(&root, &owned.config.app_root)? < ort.required_free_bytes {
+                            return Err(ApiError::new(409, "INSUFFICIENT_SPACE", "ONNX Runtime 安装空间不足"));
+                        }
+                        owned.native_progress(&operation, json!({"totalBytes":model_bytes + ort.download_bytes}));
+                    }
+                    let mut ort_operation = operation.clone();
+                    ort_operation["reusedBytes"] = json!(model_bytes);
+                    owned.install_ort_runtime(&root, &ort_operation, &cancel, false).await?;
+                }
+                owned.stage(&operation, 1);
+                Ok(())
+            };
             tokio::pin!(work);
             let result = match tokio::time::timeout(Duration::from_secs(4 * 3600), &mut work).await {
                 Ok(value) => value,

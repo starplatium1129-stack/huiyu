@@ -115,6 +115,15 @@ impl Processes {
     }
 }
 impl OwnedProcess {
+    pub fn pid(&self) -> Option<u32> {
+        self.pool
+            .children
+            .lock()
+            .unwrap()
+            .get(&self.id)
+            .filter(|entry| !entry.quarantined)
+            .and_then(|entry| entry.child.id())
+    }
     pub fn exited(&self) -> Result<Option<bool>> {
         Ok(self.exit_status()?.map(|status| status.success()))
     }

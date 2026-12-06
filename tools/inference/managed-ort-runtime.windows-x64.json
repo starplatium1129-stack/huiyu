@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runtimeId": "ort-1.31.1-win-x64-webgpu",
+  "directory": "_runners/onnxruntime",
+  "library": "onnxruntime.dll",
+  "downloadBytes": 115391311,
+  "requiredFreeBytes": 268435456,
+  "minimumWindowsBuild": 19045,
+  "archive": {
+    "path": "onnxruntime-node-1.31.1.tgz",
+    "bytes": 115391311,
+    "sha256": "d7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22",
+    "url": "https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.31.1.tgz"
+  },
+  "files": [
+    {
+      "path": "onnxruntime.dll",
+      "bytes": 31736672,
+      "sha256": "beb6e1edba0e74c132453fe4df113da2ea2b99ef8ea7dfc25696a872efd11c45"
+    },
+    {
+      "path": "dxcompiler.dll",
+      "bytes": 17986400,
+      "sha256": "430eed027979399769a325b60319aca4e4afa4daebe475d3c763dcf2a0190a72"
+    },
+    {
+      "path": "DirectML.dll",
+      "bytes": 18527544,
+      "sha256": "d16be72fa002dd610cca93e376f0ef44865dfce43de4b7bf9738af22534f7a9d"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Microsoft ONNX Runtime 1.31.1 (WebGPU + DirectML + CPU)",
+      "url": "https://www.npmjs.com/package/onnxruntime-node/v/1.31.1",
+      "licenseUrl": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE"
+    }
+  ]
+}

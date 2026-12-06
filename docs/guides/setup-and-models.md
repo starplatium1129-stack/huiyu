@@ -142,15 +142,9 @@ npm run wf -- models:download-h3 --models-root "D:\HuiyuAI\ComfyUI\models" --dwd
 
 ### 原生关键帧工坊
 
-从「更多 → 创作工具 → 创作项目」进入。在控制室选择本机原生绘图，在已有推理 Python 环境中准备好 Pillow。工坊默认选用 FLUX.1 Kontext dev Q4_K_M，也可选择 MiniMax H3-Image Q4_K_M。
+从「更多 → 创作工具 → 创作项目」进入。在控制室选择本机原生绘图。工坊支持 FLUX.1 Kontext dev Q4_K_M 和 MiniMax H3-Image Q4_K_M。
 
-在 Windows 源码目录运行下面的命令，将示例路径替换为控制室显示的模型目录。已安装的桌面版可在资源目录 `gateway` 下使用同一相对路径。
-
-```powershell
-python -I -B tools/inference/prepare_keyframes.py --models-root "D:\HuiyuAI\inference\models"
-```
-
-默认准备两种模型，共约 39.6 GiB 权重，另含 CUDA 执行器。只准备 Kontext 时追加 `--model flux-kontext-dev`，只准备 H3-Image 时追加 `--model minimax-h3-image-q4`。下载中断后可重跑同一命令。编码器与 VAE 位于 `_shared`，执行器位于 `_runners/sd-cpp`。准备完成后点击工坊的「重新检测」。
+在控制室的本机原生模型准备面板选择所需模型并准备原生核心。两种模型共约 39.6 GiB 权重，另需 sd.cpp 执行器。编码器与 VAE 位于 `_shared`，执行器位于 `_runners/sd-cpp`。准备完成后点击工坊的「重新检测」。
 
 导入角色、场景原图并依次点击「用作参考」。填写共同的编辑指令，可在变化栏按行追加不同的表情或镜头描述。选择目标镜头后点击候选下的「用作首帧」或「用作尾帧」。镜头绑定的是选中素材的具体版本，追加新版后可单独替换其中一帧。
 
@@ -158,11 +152,7 @@ python -I -B tools/inference/prepare_keyframes.py --models-root "D:\HuiyuAI\infe
 
 在首页「故事短片」下点击「开始创作」，或在「创作项目」打开「分镜视频」。默认模板使用首尾两张图，也可以只用首帧。选好镜头、运镜、动态幅度、分辨率和时长即可提交。锁定种子会将该数值和本次使用的素材版本一起保存。旧版工作区也会将这个模板直接送入原生推理。
 
-要准备 Wan 2.2 A14B 的两个 LightX2V 蒸馏专家（Q4_K_M）、UMT5 和 VAE，在源码或桌面资源的 `gateway` 目录运行下面的命令。高噪、低噪专家都已包含对应的蒸馏权重。
-
-```powershell
-python -I -B tools/inference/prepare_keyframes.py --models-root "D:\HuiyuAI\inference\models" --model wan2.2-i2v-a14b-gguf
-```
+在控制室的本机原生视频模型准备面板选择 Wan 2.2 A14B GGUF（`wan2.2-i2v-a14b-gguf`）并准备原生核心。模型包含两个 LightX2V 蒸馏专家（Q4_K_M）、UMT5 和 VAE。高噪、低噪专家都已包含对应的蒸馏权重。
 
 16 GB 显卡可先选 480p、2 秒和快速档。两个专家合计采样 4 步，画质档用 8 步。每段视频都分块解码。两个尺寸档按画幅输出，横屏 16:9 的 480p 为 832×480。分镜首尾帧会按视频画幅居中裁切。
 
@@ -190,7 +180,7 @@ python -I -B tools/inference/prepare_keyframes.py --models-root "D:\HuiyuAI\infe
 在源码或桌面资源的 `gateway` 目录按需准备模型。把路径换成控制室显示的原生模型目录。
 
 ```powershell
-python -I -B tools/inference/prepare_keyframes.py --models-root "D:\HuiyuAI\inference\models" --model musetalk-1.5
+python -I -B tools/inference/prepare_musetalk.py --models-root "D:\HuiyuAI\inference\models"
 python -I -B tools/inference/studio_export_assets.py --models-root "D:\HuiyuAI\inference\models"
 ```
 

@@ -10,6 +10,16 @@ class AdapterError(WorkerError):
     pass
 
 
+RUST_RUNNERS = ("sd-cpp", "wan-a14b-sd")
+
+
+def python_runner(spec):
+    runner = spec.get("runner")
+    if runner in RUST_RUNNERS:
+        raise AdapterError("UNSUPPORTED_RUNNER", f"{runner} requires the Rust inference runtime.")
+    return runner
+
+
 def document(path):
     # LTX-2.3's Gemma tokenizer configuration includes its added-token table.
     limit = (2 if path.name == "tokenizer_config.json" else 1) * 1024 * 1024
@@ -129,16 +139,14 @@ def config(root, path):
 
 
 def layout(value, spec):
+    runner = python_runner(spec)
     if not isinstance(value, str) or not Path(value).is_absolute():
         raise AdapterError("MODEL_INVALID", "modelDir must be an absolute local model directory")
     root = Path(value).resolve()
-    if spec.get("runner") == "musetalk-native":
+    if runner == "musetalk-native":
         load_sibling("musetalk_native").resource_files(root, spec)
         return root
-    if spec.get("runner") in ("sd-cpp", "wan-a14b-sd"):
-        load_sibling("keyframe_sd").resources(root, spec)
-        return root
-    if spec.get("runner") == "longcat-avatar":
+    if runner == "longcat-avatar":
         bundle = next(item for item in document(Path(__file__).with_name("managed-adapter-models.json"))["models"]
                       if item["id"] == "longcat-avatar-1.6")
         for item in bundle["files"]:
@@ -246,10 +254,11 @@ def validate(job):
     if not isinstance(data, dict) or set(data) - {"modelId", "prompt", "negativePrompt", "width", "height", "steps", "cfg", "seed", "frames", "fps", "audioFrames", "videoAttention", "wanMemoryTier", "h3Decoder", "h3VideoShift", "nativeModelFormat", "mossSampler", "mossAcceleration", "mossSpectrumFlexWindow", "mossTextPrecision", "mossCompile", "mossWeightPrecision", "mossUpscaleScale"}:
         raise AdapterError("UNSUPPORTED_OPTION", "Unsupported adapter input; no silent option fallback")
     spec = model(data.get("modelId"))
-    if "audioFrames" in data and (spec.get("runner") != "musetalk-native"
+    runner = python_runner(spec)
+    if "audioFrames" in data and (runner != "musetalk-native"
             or type(data["audioFrames"]) is not int or data["audioFrames"] != data.get("frames")):
         raise AdapterError("INVALID_PARAMETER", "MuseTalk 精确帧数与请求不一致。")
-    if "wanMemoryTier" in data and (spec.get("runner") != "wan-a14b-sd" or data["wanMemoryTier"] not in ("balanced", "conservative")):
+    if "wanMemoryTier" in data:
         raise AdapterError("INVALID_PARAMETER", "未知的 Wan 显存档位。")
     if "nativeModelFormat" in data and (spec.get("localPack") is None
             or data["nativeModelFormat"] not in ("diffusers", spec["localPack"]["format"])):
@@ -340,7 +349,7 @@ def validate(job):
     reference_video = is_video and "reference" in spec["modes"]
     if reference_video and not 1 <= len(references) <= spec["maxReferenceImages"]:
         raise AdapterError("INVALID_PARAMETER", f"Ref2VA 需要 1–{spec['maxReferenceImages']} 张参考图。")
-    if not reference_video and references and (len(references) > 3 or spec["family"] not in ("qwen-image", "keyframe")
+    if not reference_video and references and (len(references) > 3 or spec["family"] != "qwen-image"
                        or not job.get("inputImagePath")):
         raise AdapterError("UNSUPPORTED_OPTION", "此模型无法使用所选参考图。多图编辑支持一张底图和最多三张附图。")
     seen = set()
@@ -356,12 +365,6 @@ def validate(job):
                 or not isinstance(last, str) or not Path(last).is_absolute()):
             raise AdapterError("UNSUPPORTED_OPTION", "A last frame requires a supported first/last-frame model and first frame")
         safe_file(Path(last).parent.resolve(), Path(last))
-    if spec.get("runner") == "wan-a14b-sd" and not job.get("inputImagePath"):
-        raise AdapterError("INVALID_PARAMETER", "Wan A14B 图生视频需要首帧。")
-    if spec.get("runner") == "wan-a14b-sd" and result["width"] * result["height"] > 1280 * 720:
-        raise AdapterError("INVALID_PARAMETER", "Wan A14B 的 16GB 配方最大支持 720p。")
-    if spec.get("runner") == "sd-cpp" and not job.get("inputImagePath"):
-        raise AdapterError("INVALID_PARAMETER", "关键帧编辑需要一张底图。")
     for path in references:
         if not isinstance(path, str) or not Path(path).is_absolute() or not Path(path).is_file():
             raise AdapterError("INVALID_PARAMETER", "参考图需为宿主提供的本机图片文件。")
@@ -380,11 +383,6 @@ def validate(job):
         result["videoAttention"] = attention
         result["_videoImage"] = job.get("inputImagePath") is not None
         result["frames"] = number(data, "frames", None, spec["minFrames"], spec["maxFrames"], True)
-        if spec.get("runner") == "wan-a14b-sd":
-            pixels = result["width"] * result["height"]
-            tokens = (result["width"] // 16) * (result["height"] // 16) * ((result["frames"] + 3) // 4)
-            if tokens > 52_000 or (pixels >= 960 * 960 and result["frames"] > 49):
-                raise AdapterError("INVALID_PARAMETER", "Wan A14B 720p 在 16GB 显存配方下支持 2 秒或 3 秒；5 秒请切换 480p。")
         if (result["frames"] - spec["frameOffset"]) % spec["frameMultiple"] or data.get("fps") != spec["fps"]:
             raise AdapterError("INVALID_PARAMETER", "Video frame count/rate does not match this model")
         if result["cfg"] != spec["cfg"] or ("audioFrames" not in data and result["frames"] not in spec["durationFrames"].values()):

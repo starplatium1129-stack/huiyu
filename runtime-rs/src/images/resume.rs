@@ -39,7 +39,11 @@ impl Service {
                 if generation::native::adapters::model(input["modelId"].as_str().unwrap_or(""))
                     .is_some()
                 {
-                    native_adapters::KEYS.to_vec()
+                    let mut keys = native_adapters::KEYS.to_vec();
+                    if family == "anima" {
+                        keys.extend(native_adapters::ANIMA_KEYS);
+                    }
+                    keys
                 } else {
                     catalog::contract()["ALLOWED_INPUT_KEYS"]
                         .as_array()

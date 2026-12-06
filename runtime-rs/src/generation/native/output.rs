@@ -138,6 +138,7 @@ pub(super) fn adapter_request(
     plan: &Plan,
     output: &Path,
     image: Option<PathBuf>,
+    mask: Option<PathBuf>,
 ) -> Value {
     let mut input = json!({});
     if plan.input["mediaKind"] != "video" {
@@ -162,6 +163,14 @@ pub(super) fn adapter_request(
         "modelId", "prompt", "width", "height", "steps", "cfg", "seed",
     ] {
         input[key] = plan.input[key].clone();
+    }
+    if plan.sd_cpp && plan.input["family"] == "anima" {
+        for key in ["sampler", "scheduler", "denoisingStrength", "hiresFix", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
+            "maskPrompt", "maskThreshold", "growMaskBy", "teaCache", "teaCacheThresh"] {
+            if let Some(value) = plan.input.get(key) {
+                input[key] = value.clone();
+            }
+        }
     }
     if plan.input["mediaKind"] == "video" {
         if matches!(plan.input["modelId"].as_str(), Some("minimax-h3" | "minimax-h3-ref2va")) {
@@ -188,6 +197,12 @@ pub(super) fn adapter_request(
         ));
     }
     let mut request = json!({"id":job.id,"op":"generate","modelDir":plan.model_dir,"outputPath":output,"input":null,"inputImagePath":image});
+    if let Some(mask) = mask {
+        request["maskImagePath"] = json!(mask);
+    }
+    if let Some(root) = &plan.mask_model_dir {
+        request["maskModelDir"] = json!(root);
+    }
     if let Some(path) = &plan.upscale_model_path {
         request["upscaleModelPath"] = json!(path);
     }

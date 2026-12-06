@@ -4,7 +4,7 @@ pub(super) fn validate_batch(body: &Value, pack: Option<&native::PackedH3>) -> R
         .as_object()
         .ok_or_else(|| error(400, "INVALID_BODY", "请求体必须是 JSON 对象"))?;
     for key in object.keys() {
-        if !(pack.is_some() && matches!(key.as_str(), "h3Decoder" | "videoAttention")) && ![
+        if !(pack.is_some() && matches!(key.as_str(), "h3Decoder" | "videoAttention" | "turboSteps")) && ![
             "modelId",
             "aspectRatio",
             "quality",
@@ -120,7 +120,7 @@ pub(super) fn validate_batch(body: &Value, pack: Option<&native::PackedH3>) -> R
         raw["aspectRatio"] = json!(aspect);
         raw["quality"] = json!(quality);
         if pack.is_some() {
-            for key in ["steps", "h3Decoder", "videoAttention"] {
+            for key in ["steps", "turboSteps", "h3Decoder", "videoAttention"] {
                 if let Some(value) = body.get(key) {
                     raw[key] = value.clone();
                 }

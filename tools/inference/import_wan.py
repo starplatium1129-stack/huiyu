@@ -202,7 +202,7 @@ def convert(args):
         for component, path in paths.items():
             progress(f"核对 Wan {component} 源文件")
             stamp = source_stamp(path)
-            if file_sha256(path) != recipe["sources"][component]["sha256"]:
+            if file_sha256(path, strict=True) != recipe["sources"][component]["sha256"]:
                 raise ValueError(f"源文件 SHA-256 与已注册的 Wan 2.2 TI2V 5B 版本不符：{path}")
             progress(f"转换 Wan {component}")
             with ReadOnlyWeights(path) as reader:

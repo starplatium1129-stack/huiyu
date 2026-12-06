@@ -1,5 +1,24 @@
 use std::{fs::File, io::Result, time::SystemTime};
 
+pub fn change_time_ns(file: &File) -> Result<i128> {
+    #[cfg(windows)]
+    return Ok(i128::from(windows_change_time(file)?) * 100);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let metadata = file.metadata()?;
+        Ok(i128::from(metadata.ctime()) * 1_000_000_000 + i128::from(metadata.ctime_nsec()))
+    }
+    #[cfg(not(any(windows, unix)))]
+    {
+        let _ = file;
+        Err(std::io::Error::new(
+            std::io::ErrorKind::Unsupported,
+            "File change time is unavailable",
+        ))
+    }
+}
+
 #[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Version {
     len: u64,

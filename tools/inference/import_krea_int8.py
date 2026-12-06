@@ -173,7 +173,7 @@ def prepare(model_id, source, base, destination, apply):
     with load_sibling("mapped_weights").ReadOnlyWeights(source, framework="metadata") as reader:
         info = packed.inspect_weights(reader)
     if not apply:
-        sha = load_sibling("native_hash").file_sha256(source)
+        sha = load_sibling("native_hash").file_sha256(source, strict=True)
         if sha != asset["sha256"]:
             raise ValueError("Krea ConvRot full SHA-256 mismatch")
         return dict(modelId=model_id, bytes=asset["bytes"], sha256=sha, structure=info, applied=False)
@@ -183,7 +183,7 @@ def prepare(model_id, source, base, destination, apply):
     if destination.exists():
         # Repeated imports verify both the supplied bytes and the installed bundle.
         installed = ordinary(contract.safe_file(destination, destination / packed.PACKED))
-        if not source.samefile(installed) and load_sibling("native_hash").file_sha256(source) != asset["sha256"]:
+        if not source.samefile(installed) and load_sibling("native_hash").file_sha256(source, strict=True) != asset["sha256"]:
             raise ValueError("Input checkpoint SHA-256 mismatch")
         verified = document(destination, model_id)
         if contract.config(destination, destination / MARKER) != verified:

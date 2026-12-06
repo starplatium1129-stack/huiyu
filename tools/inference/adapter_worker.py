@@ -75,17 +75,12 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
     _loading = sibling("adapter_loading")
     Error = contract.AdapterError
     data, spec = prepared if prepared is not None else _loading.prepare_job(job)
-    runner = spec.get("runner")
+    runner = contract.python_runner(spec)
     packed_manga = spec.get("packedManga", False)
-    if runner in ("wan-a14b-sd", "musetalk-native") or (runner == "sd-cpp" and resident is not None):
+    if runner == "musetalk-native":
         owned = resident is None
         cache = sibling("resident_adapters").PipelineCache() if owned else resident
-        if runner == "musetalk-native":
-            server_type = sibling("musetalk_native").MuseTalk
-        elif runner == "wan-a14b-sd":
-            server_type = sibling("wan_a14b_sd").WanServer
-        else:
-            server_type = sibling("keyframe_server").KeyframeServer
+        server_type = sibling("musetalk_native").MuseTalk
         if type(cache.sd_server) is not server_type:
             cache.clear()
             cache.sd_server = server_type()
@@ -102,11 +97,10 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
         return
     if resident is not None and resident.sd_server is not None:
         resident.clear()
-    if runner in ("longcat-avatar", "sd-cpp"):
+    if runner == "longcat-avatar":
         if resident is not None:
             resident.clear()
-        module = sibling("keyframe_sd" if runner == "sd-cpp" else "longcat_avatar")
-        observation = module.generate(job, data, spec, control)
+        observation = sibling("longcat_avatar").generate(job, data, spec, control)
         control.check()
         emit(control.stream, job["id"], "result", outputPath=job["outputPath"], nativeRuntime=observation)
         return
@@ -380,10 +374,6 @@ def main():
                 lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions, deviceName=torch.cuda.get_device_name(),
                         scope="imports, CUDA visibility and FFmpeg")
                 return 0
-            if args.model_id and contract.model(args.model_id).get("runner") in ("sd-cpp", "wan-a14b-sd"):
-                lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions,
-                        scope="Python image decoding; use --validate for runner and model files")
-                return 0
             if args.model_id and contract.model(args.model_id)["media"] == "video":
                 acceleration = sibling("video_acceleration")
                 target, backend = acceleration.device()
@@ -410,6 +400,7 @@ def main():
         elif args.prepare_moss:
             from types import SimpleNamespace
             spec = contract.model(args.model_id)
+            contract.python_runner(spec)
             if spec["family"] != "moss-image":
                 raise Error("NATIVE_MODEL_UNSUPPORTED", "请选择已登记的 MOSS 模型")
             root = contract.layout(args.prepare_moss, spec)

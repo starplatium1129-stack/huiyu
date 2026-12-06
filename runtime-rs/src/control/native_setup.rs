@@ -5,10 +5,13 @@ mod image_models;
 use image_models::image_resources;
 mod jobs;
 mod local_adapters;
+mod ort_runtime;
 mod pixai;
 mod plan;
+mod sd_cpp_runtime;
 
 use super::*;
+use crate::generation::native::adapters::PinnedDigest;
 use axum::{
     Extension, Json, Router,
     extract::Query,
@@ -31,6 +34,8 @@ struct Artifact {
     url: String,
     bytes: u64,
     sha256: String,
+    #[serde(default)]
+    alternates: Vec<PinnedDigest<String>>,
     #[serde(default, rename = "gitBlobId")]
     git_blob_id: String,
     #[serde(default)]
@@ -44,9 +49,14 @@ impl Artifact {
             url,
             bytes,
             sha256,
+            alternates: vec![],
             git_blob_id: String::new(),
             lfs: false,
         }
+    }
+
+    fn expected_sha256(&self, len: u64) -> Option<&str> {
+        PinnedDigest::expected_sha256(self.bytes, &self.sha256, &self.alternates, len)
     }
 }
 
@@ -124,6 +134,7 @@ pub(super) fn routes() -> Router<crate::AppState> {
         .route("/api/inference/setup/plan", get(get_plan))
         .route("/api/inference/setup/prepare", post(prepare))
         .route("/api/inference/runtime/install", post(install))
+        .route("/api/inference/setup/runtime", post(install))
         .route("/api/inference/models/download", post(download))
         .route(
             "/api/inference/resources/download",
@@ -160,7 +171,12 @@ fn bundles() -> Result<(Arc<RuntimeBundle>, Vec<Arc<ModelBundle>>)> {
         let adapters: Value = serde_json::from_str(include_str!(
             "../../../tools/inference/managed-adapter-models.json"
         ))?;
+        let mut sd_cpp_models = sd_cpp_runtime::sd_cpp_model_bundles()?;
+        // Place zero-Python Wan 2.2 GGUF ahead of Python video models for instant onboarding.
+        sd_cpp_models.sort_by_key(|model| model.id != "wan2.2-i2v-a14b-gguf");
+        models.extend(sd_cpp_models);
         models.extend(Vec::<ModelBundle>::deserialize(&adapters["models"])?);
+        models.sort_by_key(|model| model.id != "anima-base-v1.0-sdcpp");
         let mut ids = std::collections::HashSet::new();
         for model in &mut models {
             if !ids.insert(model.id.clone()) {
@@ -199,6 +215,7 @@ fn runtime_manifest_sha256() -> &'static str {
     HASH.as_str()
 }
 fn validate_artifacts(files: &[Artifact]) -> Result<()> {
+    let valid_sha256 = |sha: &str| sha.len() == 64 && sha.bytes().all(|byte| byte.is_ascii_hexdigit());
     for file in files {
         let path = Path::new(&file.path);
         if path.is_absolute()
@@ -207,8 +224,7 @@ fn validate_artifacts(files: &[Artifact]) -> Result<()> {
                 .any(|part| !matches!(part, std::path::Component::Normal(_)))
             || file.path.contains(['\\', ':'])
             || file.bytes == 0
-            || !(file.sha256.len() == 64
-                && file.sha256.bytes().all(|byte| byte.is_ascii_hexdigit())
+            || !(valid_sha256(&file.sha256)
                 || file.sha256.is_empty()
                     && file.git_blob_id.len() == 40
                     && file
@@ -218,6 +234,14 @@ fn validate_artifacts(files: &[Artifact]) -> Result<()> {
             || !file.url.starts_with("https://")
         {
             return Err(ApiError::invalid("随包下载清单无效，请修复绘遇安装"));
+        }
+        let mut lengths = std::collections::HashSet::new();
+        for pin in &file.alternates {
+            if !valid_sha256(&file.sha256) || !valid_sha256(&pin.sha256)
+                || pin.bytes == 0 || pin.bytes == file.bytes || !lengths.insert(pin.bytes)
+            {
+                return Err(ApiError::invalid("随包下载清单无效，请修复绘遇安装"));
+            }
         }
     }
     Ok(())
@@ -234,6 +258,10 @@ fn plan_id(workspace: &Path) -> String {
     hash.update(include_bytes!(
         "../../../tools/inference/managed-adapter-runtime.windows-x64.json"
     ));
+    hash.update(include_bytes!(
+        "../../../tools/inference/managed-sdcpp-runtime.windows-x64.json"
+    ));
+    hash.update(crate::onnx_runtime::MANIFEST_JSON);
     hash.update(include_bytes!(
         "../../../tools/inference/managed-adapter-models.json"
     ));
@@ -284,6 +312,26 @@ fn krea_int8(model: &ModelBundle) -> bool {
 }
 
 fn installation_source(root: &Path, model: &ModelBundle) -> Option<&'static str> {
+    if sd_cpp_runtime::is_sd_cpp_model(&model.id) {
+        let models_root = root.parent()?;
+        if !sd_cpp_runtime::sd_cpp_model_files_present(models_root, model) {
+            return None;
+        }
+        let path = root.join("huiyu-model.json");
+        let receipt: Value = std::fs::symlink_metadata(&path)
+            .ok()
+            .filter(|meta| meta.is_file() && meta.len() < 65536)
+            .and_then(|_| std::fs::read(&path).ok())
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())?;
+        if receipt["schemaVersion"] != 1
+            || receipt["modelId"] != model.id
+            || receipt["revision"] != model.revision
+            || receipt["scope"] != "downloaded-files-sha256"
+        {
+            return None;
+        }
+        return Some("managed");
+    }
     let path = root.join("huiyu-model.json");
     let mut receipt = std::fs::symlink_metadata(&path).ok()
         .filter(|meta| meta.is_file() && meta.len() < 65536)
@@ -418,17 +466,28 @@ mod activation {
             _permit: &Arc<OwnedSemaphorePermit>,
         ) -> Result<Value> {
             let (_, models) = bundles()?;
-            let runtime = image_models::runtime_for(body.model_id.as_deref())?;
             let model = models
                 .into_iter()
                 .find(|m| Some(&m.id) == body.model_id.as_ref())
                 .ok_or_else(|| ApiError::invalid("请选择已登记的完整原生模型包"))?;
-            let root = self
-                .config
-                .ai_workspace_root
-                .join("inference/models")
-                .join(&model.id);
-            if !receipt_matches(&root, &model) {
+            let sd_cpp = sd_cpp_runtime::is_sd_cpp_model(&model.id);
+            let sd_cpp_variant = if sd_cpp {
+                let hardware = hardware::local_hardware().await;
+                Some(sd_cpp_runtime::select_variant(&hardware)?)
+            } else {
+                None
+            };
+            let runtime = if sd_cpp {
+                None
+            } else {
+                Some(image_models::runtime_for(self, body.model_id.as_deref())?)
+            };
+            let models_root = self.config.ai_workspace_root.join("inference/models");
+            let root = models_root.join(&model.id);
+            let sd_cpp_ready = sd_cpp_variant.as_ref().is_none_or(|variant| {
+                sd_cpp_runtime::installed_for_variant(&self.config.ai_workspace_root, variant)
+            });
+            if !receipt_matches(&root, &model) || !sd_cpp_ready {
                 return Err(ApiError::new(
                     409,
                     "NATIVE_SETUP_INCOMPLETE",
@@ -441,22 +500,27 @@ mod activation {
             let configured = self.configured_inference()?;
             let video_engine = configured.video_engine().to_owned();
             let remote = (configured.remote_url.clone(), configured.remote_key.clone(), configured.remote_serve, configured.remote_port);
-            let mut target_settings = if crate::generation::native::adapters::dedicated_runtime(&model.id) {
+            let mut target_settings = if sd_cpp {
                 let mut value = configured;
-                value.models_root = self.config.ai_workspace_root.join("inference/models");
+                value.models_root = models_root;
+                value
+            } else if crate::generation::native::adapters::dedicated_runtime(&model.id) {
+                let mut value = configured;
+                value.models_root = models_root;
                 let python = crate::generation::native::adapters::longcat_python(&value.models_root);
                 crate::generation::native::adapters::longcat_environment(&python)?;
                 value
-            } else if image_models::is_adapter_runtime(&runtime) {
+            } else if crate::generation::native::adapters::model(&model.id).is_some() {
                 // Keep Anima's interpreter; adapters must resolve beside the bundled worker.
-                let settings = image_models::settings(self, &runtime)?;
+                let settings = image_models::settings(self, runtime.as_ref().expect("adapter runtime"), &model.id)?;
                 let mut value = configured;
                 value.adapter_python = Some(settings.python.clone());
                 value.worker = settings.worker.with_file_name("worker.py");
-                value.models_root = self.config.ai_workspace_root.join("inference/models");
+                value.models_root = models_root;
                 value
             } else {
-                let mut value = image_models::settings(self, &runtime)?;
+                let runtime = runtime.as_ref().expect("non-sd-cpp runtime");
+                let mut value = image_models::settings(self, runtime, &model.id)?;
                 value.acceleration = configured.acceleration;
                 value.memory_policy = configured.memory_policy;
                 value.adapter_memory_policy = configured.adapter_memory_policy;
@@ -750,8 +814,8 @@ mod moss_models {
                 "message":"正在将作者权重适配为原生 MOSS 组件"}),
             );
             let held = self.hold_native_files(root, &model.files, cancel).await?;
-            let runtime = image_models::runtime_for(Some(&model.id))?;
-            let settings = image_models::settings(self, &runtime)?;
+            let runtime = image_models::runtime_for(self, Some(&model.id))?;
+            let settings = image_models::settings(self, &runtime, &model.id)?;
             let mut command = crate::native_python::command(&settings.python, &settings.worker);
             command
                 .arg("--prepare-moss")
