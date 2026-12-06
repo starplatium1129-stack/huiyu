@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)][string]$Library
 )
 $ErrorActionPreference = 'Stop'
-$manifest = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '../managed-sdcpp-runtime.windows-x64.json') | ConvertFrom-Json
+$manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '../managed-sdcpp-runtime.windows-x64.json') | ConvertFrom-Json
 $cuda = $manifest.variants | Where-Object runtimeId -eq 'sdcpp-master-1199-6f3aac6-cuda12'
 if (!$cuda -or $cuda.variant -ne 'cuda12') { throw 'Unexpected sd.cpp release' }
 $pin = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'stable-diffusion.sha256')).Trim()
