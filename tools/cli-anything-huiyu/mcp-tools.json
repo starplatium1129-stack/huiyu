@@ -1,5 +1,25 @@
 [
   {
+    "name": "huiyu_setup",
+    "description": "仅限本机终端。setup_resource 预览或下载受管辅助模型和 LoRA，setup_local_python 检查或保存本机 CUDA Python。只有 yes=true 才会执行下载或保存。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "enum": ["setup_resource", "setup_local_python"] },
+        "id": { "type": "string", "description": "setup_resource 的受管资源 ID。" },
+        "path": { "type": "string", "description": "setup_local_python 的 python.exe 绝对路径。yes=true 时省略则采用首个可用候选。" },
+        "yes": { "type": "boolean", "default": false },
+        "wait": { "type": "boolean", "default": false, "description": "等待 setup_resource 下载完成。" },
+        "timeout": { "type": "number", "default": 1800 },
+        "interval": { "type": "number", "default": 2 },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
+      },
+      "required": ["action"],
+      "allOf": [{ "if": { "properties": { "action": { "const": "setup_resource" } } }, "then": { "required": ["id"] } }],
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "huiyu_query",
     "description": "查询主机、模型、队列与批次，生成共享编号。支持目录与作品册语义检索、成图缩略图自检、记忆搜索，以及工作室项目和角色卡查询。",
     "inputSchema": {

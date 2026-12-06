@@ -185,8 +185,8 @@ mod guide {
             "teaCache": {
                 "family": "anima",
                 "teaCache": {"type": "boolean", "default": true},
-                "teaCacheThresh": {"min": 0, "max": 1, "default": 0.1},
-                "usage": "目录或自定义出图均可用。省略时沿用模型或配方默认值；false 或阈值 0 停用加速。整批可传顶层默认值，每项可覆盖；混合模型时只在 Anima 项内传。"
+                "teaCacheThresh": {"min": 0, "max": 1, "default": 0.2, "pythonDefault": 0.1},
+                "usage": "目录或自定义出图均可用。sd.cpp 零 Python 版走 EasyCache（默认 0.20，0.15 更保真），Python 版走 TeaCache（默认 0.10）；false 或阈值 0 停用加速。整批可传顶层默认值，每项可覆盖；混合模型时只在 Anima 项内传。"
             },
             "moss": {
                 "mossSampler": ["euler", "er-sde"],

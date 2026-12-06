@@ -67,7 +67,7 @@ async function legacyModels(modelId, character) {
   const sources = sts.filter(v => Array.isArray(v?.models)), sceneModels = Array.isArray(desc?.sceneModels) ? desc.sceneModels : []
   const rows = uniqueRows(sources, 'models').filter(m => DRAWING_FAMILIES.includes(m.family))
   const selected = rows.filter(m => modelId ? m.id === modelId : m.available === true)
-  const list = selected.map(m => ({ id: m.id, label: m.label, family: m.family, available: m.available ?? null, catalogRecipes: desc ? sceneModels.includes(m.id) : null, sizes: m.sizes, sizeLimits: m.capabilities?.customSize ?? null, defaultSize: m.family === 'qwen-image' ? '1024x1024' : m.sizes?.[0] ?? null, defaults: m.defaults, negative: m.capabilities?.negative, teaCache: m.capabilities?.teaCache, hiresUpscalers: m.capabilities?.hiresUpscalers, mossErSde: m.mossErSde, mossAcceleration: m.mossAcceleration, mossAdaptiveSpectrum: m.mossAdaptiveSpectrum, mossSpectrumFlexWindow: m.mossSpectrumFlexWindow }))
+  const list = selected.map(m => ({ id: m.id, label: m.label, family: m.family, available: m.available ?? null, zeroPython: m.engine === 'sd-cpp' || m.zeroPython === true, catalogRecipes: desc ? sceneModels.includes(m.id) : null, sizes: m.sizes, sizeLimits: m.capabilities?.customSize ?? null, defaultSize: m.family === 'qwen-image' ? '1024x1024' : m.sizes?.[0] ?? null, defaults: m.defaults, negative: m.capabilities?.negative, teaCache: m.capabilities?.teaCache, hiresUpscalers: m.capabilities?.hiresUpscalers, mossErSde: m.mossErSde, mossAcceleration: m.mossAcceleration, mossAdaptiveSpectrum: m.mossAdaptiveSpectrum, mossSpectrumFlexWindow: m.mossSpectrumFlexWindow }))
   for (const id of sceneModels) if (typeof id === 'string' && (!modelId || modelId === id) && !rows.some(m => m.id === id)) list.push({ id, available: null, catalogRecipes: true })
   const alias = { 宁宁: 'nene', 夏目: 'natsume' }[character] ?? character
   const binding = alias && uniqueRows(sources, 'characters').find(e => e.id === alias || e.label === alias), charId = binding?.id ?? alias
@@ -119,7 +119,7 @@ export async function doctor() {
     }
     const [gRes, oRes, hRes] = await Promise.allSettled([
       guide(),
-      api('GET', `${OPTIONS_PATH}?modelId=anima-miaomiao-v1.6`, undefined, { signal: AbortSignal.timeout(10_000) }),
+      api('GET', OPTIONS_PATH, undefined, { signal: AbortSignal.timeout(10_000) }),
       api('GET', '/api/muse/health', undefined, { signal: AbortSignal.timeout(10_000) }),
     ])
     if (gRes.status === 'rejected') throw gRes.reason

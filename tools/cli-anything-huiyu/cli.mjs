@@ -27,7 +27,7 @@ const sp = s => s.split(' ')
 const DRAW_OPTS = sp('model upscale moss-sampler moss-acceleration style-lora seed variants width height grow-mask-by tea-cache style-lora-strength tea-cache-thresh moss-spectrum-flex-window denoise mask-threshold init-image ref mask mask-prompt sketch-file regions-file layout-file cast cast-file formation interaction style-loras')
 const commands = {
   invoke: { usage: '[--stream]', options: ['stream'], booleans: ['stream'], about: '读取 stdin 的 huiyu_drawing JSON（--stream 逐行 NDJSON 常驻批处理）；--json help invoke 看工具定义。' },
-  mcp: { about: '启动标准 stdio MCP Server（零依赖 JSON-RPC 2.0，提供 huiyu_query/huiyu_draw/huiyu_vision/huiyu_media 四个强类型工具）。' },
+  mcp: { about: '启动标准 stdio MCP Server（零依赖 JSON-RPC 2.0，包含仅限本机的 huiyu_setup 工具）。' },
   version: { about: '输出当前 CLI 版本号（同 --version / -v）。' },
   status: { about: '检查出图机连接与中转在线状态。' },
   guide: { about: '读取出图机的 Muse 接口说明。' },
@@ -72,12 +72,14 @@ const commands = {
     list: { usage: '[--search 关键词]', options: ['search'], about: '列出或搜索角色卡。' },
     show: { usage: '<卡片ID>', args: 1, about: '查看角色卡详情。' },
   } },
-  setup: { usage: '<status|plan|prepare|runtime|download|pixai|activate|operation|cancel|remote>', about: '仅限本机 127.0.0.1 的首次安装向导：硬件体检、装推理环境、下模型、激活并开启本机连接。', subcommands: {
+  setup: { usage: '<status|plan|prepare|runtime|download|resource|local-python|pixai|activate|operation|cancel|remote>', about: '仅限本机 127.0.0.1 的首次安装向导：硬件体检、装推理环境、下模型、激活并开启本机连接。', subcommands: {
     status: { usage: '[--port 3000]', options: ['port'], about: '探测本机桌面网关状态、推理引擎与当前安装任务。' },
     plan: { usage: '[--model ID] [--port 3000]', options: sp('model port'), about: '查看硬件/磁盘检查、运行库状态与可下载受管模型清单。' },
     prepare: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '预览或一键准备原生推理环境与模型（默认仅预览，加 --yes 执行）。' },
     runtime: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '仅安装原生 Python/CUDA 推理运行库（加 --yes 执行）。' },
     download: { usage: '--model <ID> [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '下载并校验指定受管模型（加 --yes 执行）。' },
+    resource: { usage: '--id <资源ID> [--yes] [--wait] [--timeout 1800] [--interval 2] [--port 3000]', options: sp('id yes wait timeout interval port'), booleans: sp('yes wait'), about: '预览或下载受管辅助模型和 LoRA（加 --yes 执行）。' },
+    'local-python': { usage: '[--path <python.exe>] [--yes] [--port 3000]', options: sp('path yes port'), booleans: ['yes'], about: '查看本机 CUDA Python 候选；加 --yes 保存指定候选或首个可用候选。' },
     pixai: { usage: '[--yes] [--wait] [--timeout 1800] [--interval 2] [--port 3000]', options: sp('yes wait timeout interval port'), booleans: sp('yes wait'), about: '安装 PixAI 本地图片反推组件（加 --yes 执行）。' },
     activate: { usage: '[--model ID] [--yes] [--port 3000]', options: sp('model yes port'), booleans: ['yes'], about: '校验模型并激活本机原生推理引擎（加 --yes 执行）。' },
     operation: { usage: '[--id 任务ID] [--port 3000]', options: sp('id port'), about: '查看当前或最近一次本机安装/下载任务进度。' },
@@ -217,6 +219,16 @@ async function invokePayload(input, { hostMeta, mcp = false } = {}) {
     if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => !['action', 'batchKey', 'item', 'params'].includes(k))) throw new Error('工具请求格式无效。')
     const { action, batchKey, item, params = {} } = input
     if (!params || typeof params !== 'object' || Array.isArray(params)) throw new Error('params 须为 JSON 对象。')
+    if (mcp && ['setup_resource', 'setup_local_python'].includes(action)) {
+      const sub = action === 'setup_resource' ? 'resource' : 'local-python'
+      const spec = commands.setup.subcommands[sub]
+      if (batchKey !== undefined || item !== undefined || Object.entries(params).some(([key, value]) =>
+        !spec.options.includes(key) || (spec.booleans.includes(key) ? typeof value !== 'boolean'
+          : ['port', 'timeout', 'interval'].includes(key) ? typeof value !== 'number' : typeof value !== 'string'))) {
+        throw new Error('本机安装参数无效。')
+      }
+      return (await load('setup.mjs')).runSetup(sub, params)
+    }
     if (!toolActions.has(action)) throw new Error('请选择有效的绘图操作。')
     try {
       const scoped = process.env.HUIYU_CLI_SCOPE

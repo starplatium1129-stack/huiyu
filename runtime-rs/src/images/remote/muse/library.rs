@@ -286,23 +286,30 @@ impl RecipeLibrary {
             return Err(ApiError::invalid("请选择目录返回的场景、蓝图或服装 ID"));
         }
         let model = scene.model_id.as_deref().or(default_model).unwrap_or(ANIMA);
+        let adapter_spec = generation::native::adapters::model(model);
         let family = match model {
             ANIMA => "anima",
             "moss-miaomiao-base-v1.0" | "moss-miaomiao-base-v1.1" => "moss-image",
-            id if generation::native::adapters::model(id).is_some_and(|m| m["family"] == "krea2") => "krea2",
-            _ => {
-                return Err(ApiError::invalid(
-                    "按目录 ID 出图支持 MiaoMiao Anima 1.6、MOSS BASE v1.0/v1.1 与已登记的原生 Krea 2",
-                ));
-            }
+            _ => match adapter_spec.and_then(|m| m["family"].as_str()) {
+                Some("anima") => "anima",
+                Some("moss-image") => "moss-image",
+                Some("krea2") => "krea2",
+                _ => {
+                    return Err(ApiError::invalid(
+                        "按目录 ID 出图支持 MiaoMiao Anima（含免 Python sd.cpp 版）、MOSS（含免 Python sd.cpp 版）与已登记的原生 Krea 2",
+                    ));
+                }
+            },
         };
         if scene.has_edit_fields() && family != "anima" {
             return Err(ApiError::invalid("目录出图的参考底图、蒙版和构图控制仅适用于 Anima"));
         }
         let (max_seed, variants) = submission::limits(&scene, family)?;
         let mut recipe = self.read(&kind, id, outfit)?;
+        let lora_supported = adapter_spec.is_none_or(|m| m["lora"] != false);
         let candidate = recipe.anima_with_lora.take().filter(|binding| {
             family == "anima"
+                && lora_supported
                 && binding["loraId"]
                     .as_str()
                     .and_then(catalog::lora)
@@ -332,11 +339,17 @@ impl RecipeLibrary {
         };
         let fields = payload.as_object_mut().ok_or_else(unavailable)?;
         fields.insert("modelId".into(), json!(model));
-        if family == "krea2"
-            && let Some(spec) = generation::native::adapters::model(model)
-        {
-            fields.insert("steps".into(), spec["steps"].clone());
-            fields.insert("cfg".into(), spec["cfg"].clone());
+        if let Some(spec) = adapter_spec {
+            if family == "krea2" {
+                fields.insert("steps".into(), spec["steps"].clone());
+                fields.insert("cfg".into(), spec["cfg"].clone());
+            } else if family == "anima" {
+                for key in ["steps", "cfg", "sampler", "scheduler"] {
+                    if let Some(val) = spec.get(key) {
+                        fields.insert(key.into(), val.clone());
+                    }
+                }
+            }
         }
         scene.apply_options(&mut payload, family)?;
         let size = submission::dimensions(scene.width, scene.height)?;
@@ -349,6 +362,7 @@ impl RecipeLibrary {
         }
         if family == "moss-image"
             || family == "krea2"
+            || adapter_spec.is_some()
             || size.is_some()
             || scene.upscale.is_some()
             || scene.has_tea_cache()

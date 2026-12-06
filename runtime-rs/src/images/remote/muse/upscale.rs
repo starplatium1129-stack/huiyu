@@ -12,7 +12,6 @@ const MAX_BASE64_LEN: usize = MAX_BASE64_IMAGE_BYTES.div_ceil(3) * 4;
 pub(super) const MAX_BODY_BYTES: usize = MAX_BASE64_LEN + 64 * 1024;
 const MIN_IMAGE_BYTES: usize = 1024;
 const MAX_STORED_IMAGE_BYTES: usize = 16 * 1024 * 1024;
-const DEFAULT_MOSS_UPSCALE_MODEL: &str = "moss-miaomiao-base-v1.1";
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -319,6 +318,7 @@ async fn create_inner(
     .await?;
 
     let requested_model = input.model_id.as_deref().map(str::trim);
+    let models_root = muse.images.backend.native_settings()?.models_root;
     let use_moss_pixel = upscaler == UpscalerKind::Remacri
         && (scale == 1.5 || scale == 2.0)
         && requested_model.is_none_or(|id| {
@@ -336,7 +336,7 @@ async fn create_inner(
                 "Remacri 纯像素放大不接受 negative、hiresDenoise、hiresSteps 或 hiresCfg",
             ));
         }
-        let model = requested_model.unwrap_or(DEFAULT_MOSS_UPSCALE_MODEL);
+        let model = requested_model.unwrap_or_else(|| preferred_default_moss(&models_root));
         let target_w = ((src_w as f64) * scale).round() as u64;
         let target_h = ((src_h as f64) * scale).round() as u64;
         let source_task_id = match input.source_task_id.as_deref() {
@@ -389,11 +389,11 @@ async fn create_inner(
         if !(1.1..=3.0).contains(&scale) {
             return Err(ApiError::invalid("Anima 独立放大倍率 scale 须在 1.1–3.0 之间"));
         }
-        let model = requested_model.unwrap_or(ANIMA);
-        let spec = catalog::model(model)?;
-        if spec["family"] != "anima" {
+        let model = requested_model.unwrap_or_else(|| preferred_default_anima(&models_root));
+        let (spec, family) = submission::resolve_image_model(model)?;
+        if family != "anima" {
             return Err(ApiError::invalid(
-                "UltraSharp 或自定义倍率放大需要 Anima 模型 ID（默认 anima-miaomiao-v1.6）",
+                "UltraSharp 或自定义倍率放大需要 Anima 模型 ID（默认优先 anima-miaomiao-v1.6-sdcpp）",
             ));
         }
         if input.seed.is_some_and(|seed| seed > MAX_SEED) {

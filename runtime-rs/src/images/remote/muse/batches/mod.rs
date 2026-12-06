@@ -282,8 +282,10 @@ mod enqueue {
 
         let config = config.clone();
         let loras_root = settings.loras_root.clone();
+        let models_root = settings.models_root.clone();
         let mut prepared = tokio::task::spawn_blocking(move || {
-            submission::prepare_batch(&config, loras_root, scenes, model.as_deref())
+            let fallback = model.as_deref().unwrap_or_else(|| preferred_default_anima(&models_root));
+            submission::prepare_batch(&config, loras_root, scenes, Some(fallback))
         })
         .await
         .map_err(|_| unavailable())??;

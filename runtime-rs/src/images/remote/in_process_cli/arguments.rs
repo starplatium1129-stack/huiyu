@@ -46,6 +46,7 @@ static ACTIONS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
     };
     let mut map: HashMap<String, Vec<String>> = tools
         .iter()
+        .filter(|tool| tool["name"] != "huiyu_setup")
         .map(|t| {
             (
                 t["name"].as_str().expect("tool name").to_owned(),

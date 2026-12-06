@@ -97,6 +97,7 @@ pub(crate) async fn drawing_options(
                 model["capabilities"]["mask"].clone()
             };
             json!({"id":id,"label":model["label"],"family":family,"available":model["available"],
+                "zeroPython":model["engine"] == "sd-cpp",
                 "catalogRecipes":recipe_models.contains(&id),"sizes":model["sizes"],"sizeLimits":size_limits,
                 "defaultSize":default_size,"defaults":model["defaults"],"negative":model["capabilities"]["negative"],
                 "img2img":img2img,"mask":mask,"maxReferenceImages":model["capabilities"]["maxReferenceImages"],
@@ -161,13 +162,14 @@ pub(crate) async fn drawing_options(
         .filter(|lora| includes_styles && lora["available"] == true)
         .collect();
     let models_root = settings.models_root;
+    let default_model_id = preferred_default_anima(&models_root);
     let installed_upscalers = tokio::task::spawn_blocking(move || {
         use generation::native::resources;
         json!({"ultrasharp":resources::ultrasharp(&models_root).is_some(),
             "remacri":resources::remacri(&models_root).is_some()})
     }).await.map_err(|_| unavailable())?;
     let guide = super::super::guide::Guide::document();
-    Ok(json!({"available":status["online"],"defaultModelId":ANIMA,"models":models,
+    Ok(json!({"available":status["online"],"defaultModelId":default_model_id,"models":models,
         "characterDefaultLora":default_lora,"loras":loras,"styleLoras":style_loras,
         "upscale":guide["upscale"],"installedUpscalers":installed_upscalers,
         "standaloneUpscale":{
@@ -411,8 +413,9 @@ async fn prepare(
     }
     let config = state.config.clone();
     let prepared = tokio::task::spawn_blocking(move || {
+        let fallback = model.as_deref().unwrap_or_else(|| preferred_default_anima(&settings.models_root));
         let prepared =
-            submission::prepare_batch(&config, settings.loras_root, scenes, model.as_deref())?;
+            submission::prepare_batch(&config, settings.loras_root, scenes, Some(fallback))?;
         let catalog =
             crate::catalog::Catalog::open_readonly(crate::catalog::Options::from_config(&config))
                 .ok();

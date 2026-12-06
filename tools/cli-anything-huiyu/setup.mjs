@@ -119,6 +119,7 @@ function summarizePlan(gw, plan, pixai) {
       id: m.id,
       label: m.label,
       installed: Boolean(m.installed),
+      zeroPython: Boolean(m.zeroPython),
       recommended: Boolean(m.recommended),
       requiredBytes: m.requiredBytes ?? null,
       downloadBytes: m.downloadBytes ?? null,
@@ -128,12 +129,7 @@ function summarizePlan(gw, plan, pixai) {
     }))
     : []
   const resources = Array.isArray(plan?.resources)
-    ? plan.resources.map(r => ({
-      id: r.id,
-      label: r.label,
-      installed: Boolean(r.installed),
-      requiredBytes: r.requiredBytes ?? null,
-    }))
+    ? plan.resources.map(summarizeResource)
     : []
   return {
     ok: true,
@@ -149,6 +145,7 @@ function summarizePlan(gw, plan, pixai) {
       id: plan.runtime.id,
       label: plan.runtime.label,
       installed: Boolean(plan.runtime.installed),
+      zeroPython: Boolean(plan.runtime.zeroPython),
       downloadBytes: plan.runtime.downloadBytes ?? null,
       requiredBytes: plan.runtime.requiredBytes ?? null,
       recoveryReady: Boolean(plan.runtime.recoveryReady),
@@ -166,6 +163,19 @@ function summarizePlan(gw, plan, pixai) {
       supported: pixai.supported ?? null,
       downloadBytes: pixai.downloadBytes ?? pixai.requiredBytes ?? null,
     } : null,
+  }
+}
+
+function summarizeResource(resource) {
+  return {
+    id: resource.id,
+    label: resource.label,
+    family: resource.family ?? null,
+    installed: Boolean(resource.present ?? resource.installed),
+    downloadBytes: resource.downloadBytes ?? null,
+    requiredBytes: resource.requiredBytes ?? null,
+    root: resource.root ?? null,
+    freeBytes: resource.freeBytes ?? null,
   }
 }
 
@@ -280,6 +290,81 @@ async function runPixaiSetup(gw, opts) {
   return { ...settled, started }
 }
 
+async function runResourceSetup(gw, opts) {
+  const id = checkSafeText(opts.id, 160, '--id')
+  const plan = await fetchPlan(gw)
+  const resource = plan.resources?.find(resource => resource.id === id)
+  if (!resource) throw problem('RESOURCE_NOT_FOUND', `受管资源清单中没有 ${id}。可用 setup plan 查看资源。`)
+  const preview = {
+    ok: true,
+    endpoint: gw.endpoint,
+    workspacePath: plan.workspacePath,
+    planId: plan.planId,
+    resource: summarizeResource(resource),
+  }
+  if (opts.yes !== true) return { ...preview, dryRun: true }
+  const wait = opts.wait === true && {
+    timeout: waitTimeout(opts.timeout, 1800),
+    interval: waitInterval(opts.interval, 2),
+  }
+  const started = await localRequest(gw.port, 'POST', '/api/inference/resources/download', {
+    workspacePath: plan.workspacePath,
+    planId: plan.planId,
+    modelId: id,
+    resourceRoot: resource.root,
+    reviewed: true,
+  }, 45_000)
+  const operationId = started.operation?.id ?? started.operationId
+  if (!wait) return { ...preview, ...started }
+  if (!operationId) throw problem('SETUP_OPERATION_MISSING', '资源下载未返回任务 ID。')
+  return { ...preview, ...await waitSetupOperation(gw, { operationId, ...wait }), started }
+}
+
+async function runLocalPythonSetup(gw, opts) {
+  const path = opts.path === undefined ? null : checkSafeText(opts.path, 4096, '--path')
+  const query = path ? `?pythonPath=${encodeURIComponent(path)}` : ''
+  const [current, status] = await Promise.all([
+    localRequest(gw.port, 'GET', '/api/inference/settings', undefined, 15_000),
+    localRequest(gw.port, 'GET', `/api/inference/status${query}`),
+  ])
+  const configured = current.configured ?? current.active ?? {}
+  const overrides = new Set(current.environmentOverrides ?? [])
+  const candidates = (status.discovery?.pythonCandidates ?? []).map(candidate => ({
+    path: candidate.python,
+    version: candidate.version ?? null,
+    cuda: Boolean(candidate.cuda ?? true),
+    anima: Boolean(candidate.anima),
+    adapters: Boolean(candidate.adapters),
+  }))
+  const pathKey = value => value.replaceAll('/', '\\').toLowerCase()
+  const fields = candidate => [
+    ...(candidate.anima && !overrides.has('python') ? ['python'] : []),
+    ...(candidate.adapters && !overrides.has('adapterPython') ? ['adapterPython'] : []),
+  ]
+  const selected = path
+    ? candidates.find(candidate => pathKey(candidate.path) === pathKey(path))
+    : candidates.find(candidate => candidate.cuda && fields(candidate).length)
+  const preview = {
+    ok: true,
+    endpoint: gw.endpoint,
+    candidates,
+    selected: selected ?? null,
+    configured: { python: configured.python ?? null, adapterPython: configured.adapterPython ?? null },
+    restartRequired: Boolean(current.restartRequired),
+  }
+  if (opts.yes !== true) return { ...preview, dryRun: true }
+  if (!selected?.cuda || !fields(selected).length) {
+    throw problem('LOCAL_PYTHON_UNAVAILABLE', '没有可采用的 CUDA Python。请检查依赖和启动环境覆盖项。')
+  }
+  const updates = Object.fromEntries(fields(selected).map(field => [field, selected.path]))
+  const saved = await localRequest(gw.port, 'POST', '/api/inference/settings', { ...configured, ...updates }, 15_000)
+  return {
+    ...preview,
+    configured: { python: saved.configured?.python ?? null, adapterPython: saved.configured?.adapterPython ?? null },
+    restartRequired: Boolean(saved.restartRequired),
+  }
+}
+
 async function runRemoteSetup(gw, opts) {
   if (opts.enable && opts.disable) throw new Error('--enable 和 --disable 不能同时传入。')
   const revealKey = Boolean(opts['reveal-key'])
@@ -351,6 +436,8 @@ export async function runSetup(sub, opts = {}) {
   }
   if (['prepare', 'runtime', 'download', 'activate'].includes(sub)) return runSetupAction(gw, sub, opts)
   if (sub === 'pixai') return runPixaiSetup(gw, opts)
+  if (sub === 'resource') return runResourceSetup(gw, opts)
+  if (sub === 'local-python') return runLocalPythonSetup(gw, opts)
   if (sub === 'operation') {
     const q = opts.id ? `?id=${encodeURIComponent(checkSafeText(opts.id, 160, '--id'))}` : ''
     return { endpoint: gw.endpoint, ...await localRequest(gw.port, 'GET', `/api/local-setup/operation${q}`, undefined, 15_000) }

@@ -28,6 +28,8 @@ pub(super) const PREVIEW_PATH: &str = "/api/muse/jobs/preview";
 const DRAW_BODY_BYTES: usize = 64 * 1024;
 
 pub(crate) const ANIMA: &str = "anima-miaomiao-v1.6";
+pub(crate) const ANIMA_SDCPP: &str = "anima-miaomiao-v1.6-sdcpp";
+pub(crate) const MOSS_SDCPP: &str = "moss-miaomiao-base-v1.1-sdcpp";
 const MAX_SEED: u64 = 9_007_199_254_740_991;
 const MAX_VARIANTS: u8 = 8;
 pub(super) fn krea_models() -> Vec<&'static str> {
@@ -35,9 +37,41 @@ pub(super) fn krea_models() -> Vec<&'static str> {
         .filter(|(_, model)| model["family"] == "krea2" && model["media"] == "image")
         .map(|(id, _)| id.as_str()).collect()
 }
+pub(super) fn preferred_default_anima(models_root: &std::path::Path) -> &'static str {
+    if generation::native::adapters::sd_cpp_model_ready(models_root, ANIMA_SDCPP) {
+        return ANIMA_SDCPP;
+    }
+    if let Some((id, _)) = generation::native::adapters::manifest()["models"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .find(|(id, model)| {
+            model["family"] == "anima"
+                && model["runner"] == "sd-cpp"
+                && generation::native::adapters::sd_cpp_model_ready(models_root, id)
+        })
+    {
+        return id.as_str();
+    }
+    ANIMA
+}
+pub(super) fn preferred_default_moss(models_root: &std::path::Path) -> &'static str {
+    if generation::native::adapters::sd_cpp_model_ready(models_root, MOSS_SDCPP) {
+        MOSS_SDCPP
+    } else {
+        "moss-miaomiao-base-v1.1"
+    }
+}
 pub(super) fn recipe_models() -> Vec<&'static str> {
-    let mut models = vec![ANIMA, "moss-miaomiao-base-v1.0", "moss-miaomiao-base-v1.1"];
-    models.extend(krea_models());
+    let mut models = vec![ANIMA_SDCPP, ANIMA, MOSS_SDCPP, "moss-miaomiao-base-v1.0-sdcpp", "moss-image-base-sdcpp", "moss-miaomiao-base-v1.0", "moss-miaomiao-base-v1.1"];
+    for (id, model) in generation::native::adapters::manifest()["models"].as_object().into_iter().flatten() {
+        if model["media"] == "image"
+            && matches!(model["family"].as_str(), Some("anima" | "moss-image" | "krea2"))
+            && !models.contains(&id.as_str())
+        {
+            models.push(id.as_str());
+        }
+    }
     models
 }
 
@@ -61,10 +95,11 @@ pub(in crate::images) async fn guest_recipe(
     character: Option<String>,
 ) -> Result<Value> {
     let config = state.config.clone();
-    let loras = if images.native {
-        images.backend.native_settings()?.loras_root
+    let (models_root, loras) = if images.native {
+        let settings = images.backend.native_settings()?;
+        (Some(settings.models_root), settings.loras_root)
     } else {
-        config.ai_workspace_root.join("ComfyUI/models/loras")
+        (None, config.ai_workspace_root.join("ComfyUI/models/loras"))
     };
     tokio::task::spawn_blocking(move || {
         let library = RecipeLibrary::new(&config, loras)?;
@@ -79,7 +114,8 @@ pub(in crate::images) async fn guest_recipe(
             id: Some(id),
             ..Default::default()
         };
-        Ok(library.prepare(selection, Some(ANIMA))?.payload)
+        let default_model = models_root.as_deref().map(preferred_default_anima).unwrap_or(ANIMA);
+        Ok(library.prepare(selection, Some(default_model))?.payload)
     })
     .await
     .map_err(|_| unavailable())?
@@ -378,8 +414,9 @@ mod preview {
             let scene: SceneSelection = serde_json::from_value(input)
                 .map_err(|error| ApiError::invalid(format!("出图参数无效：{error}")))?;
             let config = state.config.clone();
-            let loras = muse.images.backend.native_settings()?.loras_root;
-            tokio::task::spawn_blocking(move || compile(&config, loras, scene))
+            let settings = muse.images.backend.native_settings()?;
+            let default_model = preferred_default_anima(&settings.models_root);
+            tokio::task::spawn_blocking(move || compile(&config, settings.loras_root, scene, default_model))
                 .await
                 .map_err(|_| unavailable())?
         }
@@ -387,9 +424,9 @@ mod preview {
         http::response(result, StatusCode::OK)
     }
 
-    fn compile(config: &crate::config::Config, loras: PathBuf, scene: SceneSelection) -> Result<Value> {
+    fn compile(config: &crate::config::Config, loras: PathBuf, scene: SceneSelection, default_model: &str) -> Result<Value> {
         // Compile and normalize the same recipe as submission without creating a request receipt.
-        let prepared = submission::prepare_batch(config, loras, vec![scene], None)?
+        let prepared = submission::prepare_batch(config, loras, vec![scene], Some(default_model))?
             .pop()
             .ok_or_else(unavailable)?;
         let payload = submission::validate_payload(&prepared.payload, prepared.family)?;
