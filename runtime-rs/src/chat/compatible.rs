@@ -162,6 +162,13 @@ pub(super) fn payload(input: Input, api: &Api) -> Value {
         } else if api.model.starts_with("gemini-2.5-") {
             value["reasoning_effort"] = json!("none");
         }
+    } else if api.vendor == "strata" {
+        value["reasoning_effort"] = json!(match input.reasoning.as_str() {
+            "low" => "low",
+            "medium" => "high",
+            "high" => "xhigh",
+            _ => "none",
+        });
     } else if api.vendor == "qwen" && api.model.starts_with("qwen") {
         value["enable_thinking"] = json!(thinking);
     } else if api.vendor == "kimi" && api.model.starts_with("kimi-k2.6") {

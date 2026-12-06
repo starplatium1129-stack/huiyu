@@ -134,7 +134,8 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     )?);
     let mut state = AppState::new(Arc::new(config), host, shutdown.clone());
     if let Some(storage)=state.host.storage(){tasks.restore_studio(storage);}
-    state.chat = Some(Arc::new(crate::chat::ChatService::new()));
+    let chat = Arc::new(crate::chat::ChatService::new());
+    state.chat = Some(chat.clone());
     state.voice = Some(voice.clone());
     state.generation = Some(generation);
     state.tasks = Some(tasks.clone());
@@ -171,6 +172,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         state.config.clone(),
         shutdown.clone(),
         voice.clone(),
+        chat,
     ));
     let app = crate::router(state.clone());
     if let Some(control) = &state.control {

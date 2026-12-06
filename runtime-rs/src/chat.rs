@@ -14,6 +14,7 @@ mod request_body;
 mod responses;
 mod search;
 mod settings;
+mod strata;
 mod stream;
 mod summarize;
 mod transport;
@@ -70,6 +71,11 @@ impl Error {
         Self::new(503, code, message)
     }
 }
+impl From<crate::error::ApiError> for Error {
+    fn from(error: crate::error::ApiError) -> Self {
+        Self::new(error.status.as_u16(), &error.code, error.message)
+    }
+}
 impl IntoResponse for Error {
     fn into_response(self) -> Response {
         let mut value = json!({"ok":false,"error":null,"msg":null,"code":null,"detail":""});
@@ -93,6 +99,7 @@ pub struct ChatService {
     chatgpt: chatgpt::ChatGptService,
     transport: transport::Transport,
     ollama: ollama::Ollama,
+    strata: strata::Strata,
     settings: OnceCell<settings::Settings>,
     search: search::WebSearch,
 }
@@ -108,6 +115,7 @@ impl ChatService {
             chatgpt: chatgpt::ChatGptService::default(),
             transport: transport::Transport::new(),
             ollama: ollama::Ollama::new(),
+            strata: strata::Strata::default(),
             settings: OnceCell::new(),
             search: search::WebSearch::default(),
         }
@@ -141,6 +149,9 @@ pub fn router(service: Arc<ChatService>) -> Router<AppState> {
         .merge(card_library::router())
         .merge(chatgpt::router())
         .route("/api/chat-status", get(status))
+        .route("/api/chat/strata/status", get(strata::status))
+        .route("/api/chat/strata/start", post(strata::start).layer(DefaultBodyLimit::max(1024)))
+        .route("/api/chat/strata/stop", post(strata::stop).layer(DefaultBodyLimit::max(1024)))
         .route("/api/chat/muse/status", get(muse::status))
         .route(
             "/api/chat",
@@ -204,6 +215,10 @@ async fn chat(
             .map_err(body_error)?;
         let body = request_body::parse(body, &admission, &scope).await?;
         let direct = security::is_direct_local(&headers, peer.ip());
+        let strata_provider = body["provider"] == "strata";
+        if strata_provider {
+            local(&headers, peer)?;
+        }
         let character = body["character"].as_str().filter(|id| !id.is_empty()).unwrap_or("nene");
         let muse_character = if body["provider"] == "muse" {
             local(&headers, peer)?;
@@ -246,6 +261,12 @@ async fn chat(
             && app.voice.as_ref().is_some_and(|voice| voice.speech_requires_japanese());
         let mut input = request_body::validate(body, persona, imported, direct, &admission, &scope).await?;
         input.japanese_voice = japanese_voice;
+        if strata_provider {
+            if input.messages.iter().any(|m| m["content"].as_array().is_some_and(|parts| parts.iter().any(|p| p["type"] == "image_url"))) {
+                return Err(Error::invalid("本地千问 SC117 当前支持文字聊天。"));
+            }
+            input.api = Some(chat.strata.connection(&scope).await?);
+        }
         if let Some(character) = muse_character {
             return chat.muse.submit(character, input, muse_drawing);
         }

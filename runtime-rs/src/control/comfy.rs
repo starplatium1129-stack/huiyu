@@ -336,7 +336,7 @@ impl ControlService {
         Ok(json!({"managed":true}))
     }
 
-    pub(super) async fn release_comfy_models(&self) -> Result<()> {
+    pub(crate) async fn release_comfy_models(&self) -> Result<()> {
         if !self.comfy_owned().await {
             return Ok(());
         }

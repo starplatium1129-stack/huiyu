@@ -18,7 +18,7 @@ function parseChatStatus(value: unknown): ChatStatus {
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressError, type ApiVendor } from '../../config/chatApi.ts'
 import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'
-import { chatApi } from '../../api/chatApi.ts'
+import { chatApi, type StrataAction } from '../../api/chatApi.ts'
 import type { MuseChatStatus } from '../../types/companion.ts'
 import type { ChatProvider } from './chatStorageState'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
@@ -40,6 +40,16 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const models = ref<ChatModel[]>([])
   const currentModel = ref('')
   const chatProvider = ref<ChatProvider>('local')
+  const strataReady = ref<boolean | null>(null)
+  const strataAction = ref<StrataAction | null>(null)
+  const strataError = ref('')
+  let strataRevision = 0
+  const strataStatusText = computed(() => {
+    if (strataAction.value === 'start') return '正在启动本地千问…'
+    if (strataAction.value === 'stop') return '正在停止本地千问…'
+    if (strataReady.value === null) return strataError.value ? '本地千问状态未知' : '正在检查本地千问…'
+    return strataReady.value ? '本地千问已就绪' : '本地千问尚未启动'
+  })
   const museStatus = ref<MuseChatStatus | null>(null)
   const checkingMuse = ref(false)
   const museStatusText = computed(() => {
@@ -67,7 +77,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     apiBaseUrl.value = state.settings.apiBaseUrl
     apiModel.value = state.settings.apiModel
     apiKey.value = state.settings.apiKey
-    apiVendor.value = chatApiVendorFor(apiBaseUrl.value)
+    apiVendor.value = chatApiVendorFor(apiBaseUrl.value, apiModel.value)
     if (resetEditor) apiSettingsOpen.value = chatProvider.value === 'api' && !apiModel.value
   }
 
@@ -85,7 +95,8 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   watch(storedConnection, next => {
     if (settingsWrites) return
     const clean = cleanConnection()
-    const vendor = next[2] === savedConnection[2] ? savedConnection[5] as ApiVendor : chatApiVendorFor(next[2])
+    const sameModel = next[2] === savedConnection[2] && next[3] === savedConnection[3]
+    const vendor = sameModel ? savedConnection[5] as ApiVendor : chatApiVendorFor(next[2], next[3])
     if (clean) { restoreSettings(storage.state, false); apiVendor.value = vendor }
     else if (next[1] !== savedConnection[1]) chatProvider.value = storage.state.settings.provider
     savedConnection = [...next, vendor]
@@ -171,6 +182,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     }
   })
   const chatReady = computed(() => {
+    if (chatProvider.value === 'strata') return isLocalStudioHost() && strataReady.value === true && !strataAction.value
     if (chatProvider.value === 'muse') return isLocalStudioHost() && museStatus.value?.available === true
     if (chatProvider.value === 'chatgpt') {
       return chatGpt.ready.value || (isLocalStudioHost() && (apiConfigured.value || hostApiConfigured.value))
@@ -201,7 +213,9 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
 
   watch(chatProvider, provider => {
-    if (provider === 'muse') {
+    if (provider === 'strata') {
+      void refreshStrataStatus()
+    } else if (provider === 'muse') {
       if (!isBusy.value) setChatStatus(museStatusText.value)
       void refreshMuseStatus()
     } else if (provider === 'chatgpt') {
@@ -211,6 +225,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }, { immediate: true })
 
   async function refreshChatStatus() {
+    if (chatProvider.value === 'strata') return refreshStrataStatus()
     if (chatProvider.value === 'muse') return refreshMuseStatus()
     if (chatProvider.value === 'chatgpt') return chatGpt.refreshStatus(true)
     if (chatProvider.value === 'api') return
@@ -252,9 +267,52 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     return apiConfigured.value ? `自定义 API · ${apiModel.value}` : '等待配置自定义 API'
   }
 
+  function showStrataStatus() {
+    if (!isBusy.value && chatProvider.value === 'strata') {
+      setChatStatus(strataStatusText.value, strataReady.value && !strataAction.value ? 'online' : '')
+    }
+  }
+
+  async function refreshStrataStatus() {
+    if (disposed || strataAction.value || !isLocalStudioHost()) return
+    const revision = ++strataRevision
+    try {
+      const result = await chatApi.getStrataStatus({ signal: readController.signal })
+      if (disposed || revision !== strataRevision) return
+      if (strataReady.value === null) strataError.value = ''
+      strataReady.value = result.ready
+    } catch (error) {
+      if (disposed || revision !== strataRevision) return
+      strataReady.value = null
+      strataError.value = error instanceof Error ? error.message : '无法读取本地千问状态。'
+    }
+    showStrataStatus()
+  }
+
+  async function setStrataRunning(action: StrataAction) {
+    if (disposed || strataAction.value || isBusy.value || chatProvider.value !== 'strata' || !isLocalStudioHost()) return
+    ++strataRevision
+    strataAction.value = action
+    strataError.value = ''
+    showStrataStatus()
+    try {
+      const status = await chatApi.setStrataRunning(action, { signal: readController.signal })
+      if (!disposed) strataReady.value = status.ready
+    } catch (error) {
+      if (!disposed) strataError.value = error instanceof Error ? error.message : '本地千问操作失败，请重试。'
+    } finally {
+      if (!disposed) {
+        strataAction.value = null
+        showStrataStatus()
+        if (strataError.value) void refreshStrataStatus()
+      }
+    }
+  }
+
   function setChatProvider(provider: ChatProvider) {
-    if (isBusy.value || chatProvider.value === provider) return
-    if ((provider === 'muse' || provider === 'chatgpt') && !isLocalStudioHost()) return
+    if (isBusy.value) return
+    if (chatProvider.value === provider) return
+    if ((provider === 'muse' || provider === 'chatgpt' || provider === 'strata') && !isLocalStudioHost()) return
     chatProvider.value = provider
     storage.setProvider(provider)
     apiConfigHint.value = ''
@@ -319,6 +377,10 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   function setBusyStatus(value: boolean) {
     isBusy.value = value
     if (value) setChatStatus(chatProvider.value === 'muse' ? '正在等 Muse 回复…' : '正在生成回复…', 'busy')
+    else if (chatProvider.value === 'strata') {
+      showStrataStatus()
+      void refreshStrataStatus()
+    }
     else if (chatProvider.value === 'muse') setChatStatus(museStatusText.value, museStatus.value?.receiving ? 'online' : '')
     else if (chatProvider.value === 'chatgpt') setChatStatus(chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
     else if (chatProvider.value === 'api') {
@@ -348,6 +410,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
 
   return {
+    strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
     museStatus, museStatusText, checkingMuse, refreshMuseStatus,
     chatGpt,
     ollamaOnline, localStatusText, checkingChatStatus, models, currentModel, chatProvider, apiBaseUrl, apiModel, apiKey,

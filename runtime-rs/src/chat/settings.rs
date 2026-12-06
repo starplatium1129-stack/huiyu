@@ -63,7 +63,7 @@ impl Settings {
             vendor: url::Url::parse(&base_url)
                 .ok()
                 .and_then(|base| base.join(&pathname).ok())
-                .map(|target| super::validation::vendor(&target))
+                .map(|target| super::validation::model_vendor(&target, &model))
                 .unwrap_or_else(|| "custom".into()),
             base_url,
             pathname,

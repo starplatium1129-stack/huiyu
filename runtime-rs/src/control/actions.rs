@@ -393,6 +393,7 @@ impl ControlService {
                         if native_drawing {
                             service.active_inference()?.validate_image_files().await?;
                         }
+                        service.chat.release_strata_for_drawing(&service.shutdown).await?;
                         service.service_action(ServiceKind::Voice, false, &op).await?;
                         service.stage(&op, 1);
                         service.stop_llama().await?;

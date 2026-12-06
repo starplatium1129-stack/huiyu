@@ -1,5 +1,6 @@
 import { computed, onScopeDispose, reactive, ref, shallowReactive, watch, type Ref } from 'vue'
 import { createMessageId } from '../../config/characters.ts'
+import { chatApiPreset, supportsRoomTools, textOnlyChatProvider } from '@/config/chatApi'
 import { isAbortError } from '../../utils/stream.ts'
 import { isLocalStudioHost } from '../../platform/desktop/hostApi.ts'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
@@ -137,8 +138,8 @@ export function useChatConversation(options: ChatConversationOptions) {
       : history.map(message => message.role).lastIndexOf('user', history.length - 2)
     const user = history[userIndex]
     if (!user) { options.onError('找不到这条回复对应的问题，请重新发送消息。'); return }
-    if (options.chatProvider.value === 'muse' && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
-      options.onError('Muse 目前只接收文字，请用文字描述图片。', 'info')
+    if (textOnlyChatProvider(options.chatProvider.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
+      options.onError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
       return
     }
     const regeneration = target.role === 'assistant' ? { replyId: target.replyId || target.mid, previousMid: target.mid } : undefined
@@ -241,6 +242,8 @@ export function useChatConversation(options: ChatConversationOptions) {
       toolContext.screenDestination = undefined
       if (target.provider === 'chatgpt') {
         toolOrigin = toolContext.screenDestination = 'https://api.openai.com'
+      } else if (target.provider === 'strata') {
+        toolOrigin = new URL(chatApiPreset('strata').baseUrl).origin
       } else {
         try { toolOrigin = toolContext.screenDestination = new URL(target.hostConfig ? target.hostBaseUrl : target.baseUrl).origin } catch { /* Unknown recipients cannot receive screenshots. */ }
       }
@@ -298,8 +301,9 @@ export function useChatConversation(options: ChatConversationOptions) {
           await waitLocalSetupOperation(result, { signal: controller.signal, onMessage: report })
         }
       }
-      const toolsEnabled = !turn.restricted && connection.tools && (connection.provider === 'api' || connection.provider === 'chatgpt') && isLocalStudioHost()
-      const searchEnabled = !turn.restricted && connection.webSearch && (connection.provider === 'api' || connection.provider === 'chatgpt') && isLocalStudioHost()
+      const toolsAvailable = !turn.restricted && supportsRoomTools(connection.provider) && isLocalStudioHost()
+      const toolsEnabled = toolsAvailable && connection.tools
+      const searchEnabled = toolsAvailable && connection.webSearch
       const museDrawing = !turn.restricted && connection.provider === 'muse' && connection.tools
         && isLocalStudioHost() && hasRuntimeTaskSession()
       // 工具循环的临时消息（assistant tool_calls / role:tool）只存内存，

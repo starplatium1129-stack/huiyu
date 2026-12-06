@@ -245,6 +245,7 @@ npm run wf -- models:check-environment --json --verify-hashes
 - **绘遇受管 llama.cpp**：在控制室直接一键准备，免手动配置端口或密钥。
 - **已有 Ollama**：服务默认运行在 `http://127.0.0.1:11434/v1`，无需填 Key。
 - **已有 LM Studio**：在 Developer 页面启动服务，默认 `http://127.0.0.1:1234/v1`。
+- **本地千问（SC117 低拒答版，128K）**。在「角色房间 → 聊天设置 → 聊天模型」选择「本地千问」，再点「启动本地千问」。绘遇会记住模型选择，只有手动启动才会加载它。做本地生图前可在同一处点「停止并释放显存」，或到控制室点「绘图优先」释放空闲的千问。这两个操作都作用于与 DeepSeek Harness 共用的 `harness-sc117-compact-128k` 模型进程，正在回复时请等它完成。每轮带入的聊天记录可在酒馆的「上下文预算」里调整。
 
 > [!NOTE]
 > - 协议统一采用标准 OpenAI-compatible **Chat Completions + SSE** 流式传输。

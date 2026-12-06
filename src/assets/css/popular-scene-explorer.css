@@ -98,7 +98,7 @@
 .pop-decision > div { @apply tw:grid tw:gap-s-1; }
 .pop-decision dt { @apply tw:text-muted; }
 .pop-decision dd { @apply tw:m-0 tw:text-primary; overflow-wrap: anywhere; }
-/* 主行动按钮「绘制这一幕」继承角色专属色（DESIGN.md:267-269），焦点环保持中性。 */
+/* 主行动按钮「绘制这一幕」继承角色专属色，焦点环保持中性。 */
 .pop-draw-action {
   @apply tw:w-full tw:justify-center tw:rounded-md;
   min-height:var(--control-height-sm);

@@ -4,6 +4,11 @@
     <div data-disclosure-content class="model-controls">
       <div class="provider-switch studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="对话模型来源">
         <AnimatedSelection />
+        <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'strata' }"
+          :aria-pressed="chatProvider === 'strata'" :disabled="busy"
+          aria-label="选择本地千问 SC117 低拒答版 128K" @click="emit('set-provider', 'strata')">
+          本地千问
+        </button>
         <button
           type="button"
           :class="{ active: chatProvider === 'local' }"
@@ -27,7 +32,17 @@
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'muse' }"
           :aria-pressed="chatProvider === 'muse'" :disabled="busy" @click="emit('set-provider', 'muse')">Muse</button>
       </div>
-      <div v-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
+      <div v-if="chatProvider === 'strata'" class="provider-model-controls">
+        <p class="local-model-help" role="status">Qwen4 Compact · SC117 低拒答版 · 128K · {{ strataStatusText }}</p>
+        <button v-if="strataReady === true" class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
+          @click="emit('strata-action', 'stop')">停止并释放显存</button>
+        <button v-else-if="strataReady === false" class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
+          @click="emit('strata-action', 'start')">启动本地千问</button>
+        <button v-else-if="strataError" class="btn btn-ghost btn-sm" type="button" @click="emit('refresh-local')">重新检测</button>
+        <p class="local-model-help">与 DeepSeek Harness 共用此模型。{{ strataReady ? '停止后可把显存留给本地生图。' : '点启动后才会加载模型。' }}</p>
+        <p v-if="strataError" class="local-model-help" role="alert">{{ strataError }}</p>
+      </div>
+      <div v-else-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
         <AsyncPanel class="model-select" :loader="loadChatModelPicker" label="本地聊天模型选择" v-slot="{ component }"><component :is="component"
           :model-value="currentModel"
           :disabled="busy || !ollamaOnline || !models.length"
@@ -70,12 +85,12 @@
       <details class="model-more-settings" @toggle="onMoreToggle">
         <StudioDisclosureSummary>更多选项</StudioDisclosureSummary>
         <div v-if="moreRevealed" class="model-more-body" data-disclosure-content>
-          <template v-if="chatProvider === 'api' || chatProvider === 'chatgpt' || chatProvider === 'muse'">
+          <template v-if="supportsRoomTools(chatProvider) || chatProvider === 'muse'">
             <StudioTooltip anchor :content="chatProvider === 'muse' ? '允许 Muse 把出图任务交给当前对话。设置在所有聊天窗口共享。' : '全窗口共享，可随时关闭'">
               <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="companionTools" :disabled="toolsSaving" :aria-busy="toolsSaving" :data-loading="toolsSaving || undefined" @click="emit('update:companion-tools', !companionTools)">房间工具：{{ companionTools ? '开' : '关' }}</button>
             </StudioTooltip>
           </template>
-          <template v-if="chatProvider === 'api' || chatProvider === 'chatgpt'">
+          <template v-if="supportsRoomTools(chatProvider)">
             <ChatToolPermissions />
             <StudioTooltip :content="reasoningHint">
               <div class="thinking-group" :tabindex="reasoningHint ? 0 : undefined" :aria-label="reasoningHint ? '思考档位说明' : undefined">
@@ -103,7 +118,7 @@ import ChatToolPermissions from '@/components/ChatToolPermissions.vue'
 import { useCompanionToolPermissions } from '@/composables/chat/executeCompanionTool'
 const { saving: toolsSaving } = useCompanionToolPermissions()
 import { computed, ref } from 'vue'
-import { chatApiVendorFor } from '@/config/chatApi'
+import { chatApiVendorFor, supportsRoomTools } from '@/config/chatApi'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
@@ -129,6 +144,10 @@ const reasoningOptions = [
 const props = defineProps<{
   chatProvider: ChatProvider
   isLocalHost: boolean
+  strataReady: boolean | null
+  strataAction: 'start' | 'stop' | null
+  strataStatusText: string
+  strataError: string
   museStatus: MuseChatStatus | null
   museStatusText: string
   checkingMuse: boolean
@@ -165,9 +184,10 @@ const museInstructions = computed(() => {
 })
 
 const reasoningHint = computed(() => {
+  if (props.chatProvider === 'strata') return undefined
   if (props.chatProvider === 'chatgpt') return '默认关闭以沿用模型默认设置；选择轻量、适中或深入将向 Responses API 传递推理强度。'
-  const vendor = chatApiVendorFor((props.useHostConfig ? props.hostApiBaseUrl : props.apiBaseUrl) || '')
   const model = props.useHostConfig ? props.hostApiModel : props.apiModel
+  const vendor = chatApiVendorFor((props.useHostConfig ? props.hostApiBaseUrl : props.apiBaseUrl) || '', model)
   const tools = props.companionTools || props.webSearchEnabled
   if (vendor === 'groq') return 'Groq 当前使用模型默认推理设置。'
   if (vendor === 'deepseek' && tools) return '使用房间工具或联网检索时请关闭推理。'
@@ -179,6 +199,7 @@ const reasoningHint = computed(() => {
 
 const emit = defineEmits<{
   (e: 'set-provider', provider: ChatProvider): void
+  (e: 'strata-action', action: 'start' | 'stop'): void
   (e: 'update:currentModel', model: string): void
   (e: 'reasoning-change', level: 'off' | 'low' | 'medium' | 'high'): void
   (e: 'toggle-api-settings'): void

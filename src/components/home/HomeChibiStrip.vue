@@ -113,7 +113,7 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
   min-width: 0;
 }
 
-/* Polaroid frame: strictly for unpacked chibi material (DESIGN.md:658-663).
+/* Polaroid frame: strictly for unpacked chibi material.
    Static at rest with zero looping wobble; subtle straighten on fine-pointer hover. */
 .chibi-polaroid {
   --stamp-color: var(--accent);

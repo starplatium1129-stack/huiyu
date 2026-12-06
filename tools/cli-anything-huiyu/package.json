@@ -6,5 +6,5 @@
   "license": "MIT",
   "engines": { "node": ">=22.18" },
   "bin": { "cli-anything-huiyu": "cli.mjs" },
-  "files": ["cli.mjs", "muse.mjs", "download.mjs", "drawing.mjs", "media.mjs", "channels.mjs", "diagnostics.mjs", "setup.mjs", "mcp.mjs", "mcp-tools.json", "tool.json", "SKILL.md"]
+  "files": ["cli.mjs", "muse.mjs", "download.mjs", "drawing.mjs", "media.mjs", "channels.mjs", "diagnostics.mjs", "setup.mjs", "mcp.mjs", "mcp-tools.json", "tool.json"]
 }

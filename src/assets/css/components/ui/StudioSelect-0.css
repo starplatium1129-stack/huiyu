@@ -127,7 +127,7 @@
 .studio-select-content[data-pointer-open='true'] .studio-select-item:not([data-disabled]):active .studio-select-item-text { transform:scale(var(--control-feedback-press,.98)); transition-duration:var(--control-feedback-duration,var(--motion-press)); }
 .studio-select-content[data-pointer-open='false'] .studio-select-item[data-highlighted] { box-shadow:var(--focus-shadow, 0 0 0 2px var(--focus-color, var(--text-secondary))); }
 .chat-model-picker-content .studio-select-item[data-highlighted] { box-shadow:var(--focus-shadow, 0 0 0 2px var(--focus-color, var(--text-secondary))); }
-/* DESIGN.md:738-740: selected option retains neutral surface, primary ink & checkmark only. */
+/* Selected option retains neutral surface, primary ink & checkmark only. */
 .studio-select-item[data-state='checked'] {
   color:var(--text-primary);
   font-weight: 600;

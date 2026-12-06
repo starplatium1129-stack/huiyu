@@ -12,7 +12,7 @@ const OPENCODE_DEFAULT_MODEL = 'deepseek-v4.1-flash'
 const OPENCODE_GO_BASE_URL = 'https://opencode.ai/zen/go/v1'
 
 export type ApiVendor = 'deepseek' | 'openai' | 'gemini' | 'openrouter' | 'groq' | 'siliconflow'
-  | 'qwen' | 'kimi' | 'cliproxy' | 'lmstudio' | 'ollama' | 'opencode' | 'opencode-go' | 'custom'
+  | 'qwen' | 'kimi' | 'cliproxy' | 'strata' | 'lmstudio' | 'ollama' | 'opencode' | 'opencode-go' | 'custom'
 export interface ChatApiPreset {
   value: ApiVendor
   label: string
@@ -66,6 +66,9 @@ export const CHAT_API_PRESETS: ChatApiPreset[] = [
   { value: 'cliproxy', label: 'CLIProxyAPI', note: '已有本机代理', baseUrl: CLIPROXY_BASE_URL,
     models: [], keyRequired: false, local: true, docsUrl: 'https://help.router-for.me/',
     help: '先启动你已配置的 CLIProxyAPI / CPA 管理器并启用 API 服务。默认端口 8317；Key 填代理自己设置的访问密钥。模型来自代理已授权的账号，并非本机离线推理。' },
+  { value: 'strata', label: 'Strata', note: '本机 Qwen4 Compact', baseUrl: 'http://127.0.0.1:8080/v1',
+    models: [{ value: 'qwen4-35b-a3b-compact', label: 'Qwen4 Compact · SC117 低拒答版' }], keyRequired: false, local: true,
+    help: '在聊天模型来源中选「本地千问」后，可手动启动或停止模型。这里也可以连接已经运行的 Strata 服务。' },
   { value: 'lmstudio', label: 'LM Studio', note: '已有本地模型', baseUrl: 'http://127.0.0.1:1234/v1',
     models: [], keyRequired: false, local: true, docsUrl: 'https://lmstudio.ai/docs/developer/core/server',
     help: '先在 LM Studio 下载并加载聊天模型，在 Developer 页面启动本地服务。默认端口 1234；未开启认证时 Key 可留空，然后测试连接选择模型。' },
@@ -86,6 +89,12 @@ export const CHAT_API_PRESETS: ChatApiPreset[] = [
 export function chatApiPreset(vendor: ApiVendor): ChatApiPreset {
   return CHAT_API_PRESETS.find(preset => preset.value === vendor) ?? CHAT_API_PRESETS[CHAT_API_PRESETS.length - 1]!
 }
+export function supportsRoomTools(provider: string): boolean {
+  return provider === 'api' || provider === 'chatgpt' || provider === 'strata'
+}
+export function textOnlyChatProvider(provider: string): boolean {
+  return provider === 'muse' || provider === 'strata'
+}
 export function isOpenRouterFreeModel(model: string): boolean {
   return model === DEFAULT_CHAT_API_MODEL || model.endsWith(':free')
 }
@@ -97,9 +106,13 @@ export function chatApiEndpoint(baseUrl: string): string {
     return `${url.origin}${path}`
   } catch { return '' }
 }
-export function chatApiVendorFor(baseUrl: string): ApiVendor {
+export function chatApiVendorFor(baseUrl: string, model: string): ApiVendor {
   const endpoint = chatApiEndpoint(baseUrl)
-  const preset = CHAT_API_PRESETS.find(preset => preset.baseUrl && preset.baseUrl === endpoint)
+  // Port 8080 is also used by other local OpenAI-compatible servers.
+  const loopbackEndpoint = endpoint.replace(/\/\/(localhost|\[::1\]):/, '//127.0.0.1:')
+  const preset = CHAT_API_PRESETS.find(preset => preset.value === 'strata'
+    ? preset.baseUrl === loopbackEndpoint && preset.models.some(item => item.value === model.trim())
+    : preset.baseUrl && preset.baseUrl === endpoint)
   if (preset) return preset.value
   if (endpoint === `${DEEPSEEK_BASE_URL}/v1`) return 'deepseek'
   if (endpoint === 'https://api.moonshot.ai/v1') return 'kimi'

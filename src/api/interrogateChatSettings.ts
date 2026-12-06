@@ -13,12 +13,14 @@ export async function interrogateChatHeaders(signal: AbortSignal, includeSecret:
     if (!preferences?.apiConfiguredByUser || !preferences.apiModel.trim()
       || chatApiAddressError(preferences.apiBaseUrl)) return {}
     const { apiBaseUrl: baseUrl, apiModel: model, apiSettingsRevision } = preferences
+    const vendor = chatApiVendorFor(baseUrl, model)
+    if (vendor === 'strata') return {}
     const lookup = AbortSignal.any([signal, AbortSignal.timeout(3000)])
     const apiKey = await abortableTask(() => createChatCredentials().load(baseUrl, ''), lookup)
     const current = readChatPreferences()
     if (!current?.apiConfiguredByUser || current.apiBaseUrl !== baseUrl || current.apiModel !== model
       || current.apiSettingsRevision !== apiSettingsRevision
-      || (chatApiPreset(chatApiVendorFor(baseUrl)).keyRequired && !apiKey)) return {}
+      || (chatApiPreset(vendor).keyRequired && !apiKey)) return {}
     const bytes = new TextEncoder().encode(JSON.stringify({ baseUrl, model, ...(includeSecret ? { apiKey } : {}) }))
     return { 'x-aics-interrogate-api': btoa(String.fromCharCode(...bytes)) }
   } catch {

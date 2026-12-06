@@ -1,4 +1,5 @@
 import { inferEmotion, createMoodTagStream } from '@/utils/stream'
+import { supportsRoomTools } from '@/config/chatApi'
 import { hasChatUserProfile, type ChatUserProfile } from '@/storage/chatPreferences'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveActiveRpPreset, resolveEffectiveSampling, type ChatRpState } from '@/utils/chatRpSettings'
@@ -167,11 +168,11 @@ export function buildChatRequestBody(args: {
   return JSON.stringify({
     character: characterId, sessionId, provider: connection.provider,
     chatgptClientId: connection.provider === 'chatgpt' ? connection.chatgptClientId || undefined : undefined,
-    model: connection.provider === 'muse' ? undefined : connection.provider === 'chatgpt' ? connection.chatgptModel : hostMode ? '' : connection.currentModel,
+    model: connection.provider === 'muse' || connection.provider === 'strata' ? undefined : connection.provider === 'chatgpt' ? connection.chatgptModel : hostMode ? '' : connection.currentModel,
     api: !hostMode && connection.provider === 'api'
       ? { baseUrl: connection.baseUrl, model: connection.apiModel, apiKey: connection.apiKey } : undefined,
     hostConfig: hostMode || undefined,
-    webSearch: !restricted && (connection.provider === 'api' || connection.provider === 'chatgpt') && connection.webSearch && isLocalStudioHost(),
+    webSearch: !restricted && supportsRoomTools(connection.provider) && connection.webSearch && isLocalStudioHost(),
     companionTools: toolsEnabled || undefined,
     museDrawing: args.museDrawing || undefined,
     japaneseVoice: args.japaneseVoice || undefined,

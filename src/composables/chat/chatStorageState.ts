@@ -8,7 +8,7 @@ import {
 } from '@/utils/companionRegistry'
 import { emptyChatConversation } from '@/utils/chatArchive'
 
-export type ChatProvider = 'local' | 'api' | 'chatgpt' | 'muse'
+export type ChatProvider = 'local' | 'api' | 'chatgpt' | 'muse' | 'strata'
 
 export interface ChatReplyVariant {
   content: string

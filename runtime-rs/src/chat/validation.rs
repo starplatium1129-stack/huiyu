@@ -107,6 +107,18 @@ pub(super) fn vendor(target: &Url) -> String {
     .into()
 }
 
+pub(super) fn model_vendor(target: &Url, model: &str) -> String {
+    if model == super::strata::MODEL
+        && target.scheme() == "http"
+        && matches!(target.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"))
+        && target.port() == Some(8080)
+        && target.path() == "/v1/chat/completions"
+    {
+        return "strata".into();
+    }
+    vendor(target)
+}
+
 fn parse_api(input: &Value, require_model: bool) -> Result<Api> {
     let base = trimmed_string(&input["baseUrl"]);
     let model = trimmed_string(&input["model"]);
@@ -148,9 +160,9 @@ fn parse_api(input: &Value, require_model: bool) -> Result<Api> {
     Ok(Api {
         base_url: target.origin().ascii_serialization(),
         pathname: target.path().into(),
+        vendor: model_vendor(&target, &model),
         model,
         key,
-        vendor: vendor(&target),
     })
 }
 

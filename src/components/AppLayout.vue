@@ -18,7 +18,7 @@
       </RouterView>
     </main>
     <footer class="site-footer tw:relative tw:z-(--z-raised) tw:text-center tw:text-body-sm tw:text-muted">
-      <!-- 全站唯一一枚画册奥付朱印（DESIGN.md:664-665） -->
+      <!-- 全站唯一一枚画册奥付朱印 -->
       <span class="site-footer-seal" aria-hidden="true">
         <svg class="site-footer-seal-svg" viewBox="0 0 28 28" width="24" height="24" fill="none" focusable="false">
           <path

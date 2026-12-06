@@ -143,7 +143,7 @@
 :root .nav { --accent:color-mix(in srgb,var(--active-character-accent,var(--character-accent)) 60%,var(--text-primary)); }
 :root[data-theme='light'] .nav { --accent:color-mix(in srgb,var(--active-character-accent,var(--character-accent)) 40%,var(--ink-base)); }
 /* Diagonal manga screentone ribbon: strictly limited to navigation and chapter
-   heading furniture (DESIGN.md:213), never behind cards, labels or artwork. */
+   heading furniture, never behind cards, labels or artwork. */
 :root:not([data-theme-style='terraria']) :is(.pb .panel-title,.nav-more-group-label,.studio-chapter-heading,[data-screentone-furniture])::after {
   content:''; display:inline-block; flex:0 0 34px; width:34px; height:10px; margin-inline-start:var(--s-2); vertical-align:middle;
   --screentone-dot:color-mix(in srgb,var(--character-accent,var(--accent)) 48%,var(--text-secondary));

@@ -196,7 +196,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
 
   const memorySummaryContext = computed(() => ({
     provider: chatProvider.value,
-    model: chatProvider.value === 'chatgpt' ? chatGptSelectedModel.value : useHostConfig.value ? '' : currentModel.value,
+    model: chatProvider.value === 'chatgpt' ? chatGptSelectedModel.value : useHostConfig.value || chatProvider.value === 'strata' ? '' : currentModel.value,
     hostConfig: chatProvider.value === 'api' && useHostConfig.value,
     api: chatProvider.value === 'api' && !useHostConfig.value
       ? { baseUrl: apiBaseUrl.value, model: apiModel.value, apiKey: apiKey.value }

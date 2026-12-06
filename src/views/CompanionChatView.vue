@@ -120,7 +120,7 @@
         :placeholder="`对${currentCharacter.name}说…`"
         @input="onInput" @keydown.enter.exact="submitChatOnEnter($event, sendChat)"></textarea>
       <template #commit>
-        <StudioTooltip anchor :content="interruptible ? '停止回复或语音' : !bridge ? '请在桌面客户端中发送消息' : !liveState.chatReady ? '请先连接聊天模型' : selectedImage && liveState.textOnly ? 'Muse 支持文字聊天，移除图片即可发文字' : selectedImage ? '发送图片' : !inputText.trim() ? '先写一条消息' : '发送 · Enter（Shift+Enter 换行）'">
+        <StudioTooltip anchor :content="interruptible ? '停止回复或语音' : !bridge ? '请在桌面客户端中发送消息' : !liveState.chatReady ? '请先连接聊天模型' : selectedImage && liveState.textOnly ? '当前模型支持文字聊天，移除图片即可发文字' : selectedImage ? '发送图片' : !inputText.trim() ? '先写一条消息' : '发送 · Enter（Shift+Enter 换行）'">
           <button id="dialogue-chat-submit" class="companion-dialogue-send" type="button" :aria-label="interruptible ? '停止回复或语音' : selectedImage ? '发送图片' : '发送消息'"
             :data-interrupt="interruptible || undefined" :disabled="!interruptible && (selectedImage ? !attachments.canSendImage.value : !canSend)"
             @click="interruptible ? onStop() : sendChat()">

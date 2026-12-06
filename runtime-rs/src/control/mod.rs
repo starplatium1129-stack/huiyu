@@ -35,6 +35,7 @@ use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 pub struct ControlService {
     voice: Arc<crate::voice::VoiceService>,
+    chat: Arc<crate::chat::ChatService>,
     config: Arc<Config>,
     shutdown: CancellationToken,
     transport: LocalUpstream,
@@ -151,6 +152,7 @@ impl ControlService {
         config: Arc<Config>,
         shutdown: CancellationToken,
         voice: Arc<crate::voice::VoiceService>,
+        chat: Arc<crate::chat::ChatService>,
     ) -> Arc<Self> {
         let saved: Value = std::fs::read(config.runtime_root.join("config.json"))
             .ok()
@@ -183,6 +185,7 @@ impl ControlService {
             inference,
             inference_probe: tokio::sync::Mutex::new(()),
             images: RwLock::default(),
+            chat,
             config,
             shutdown: shutdown.child_token(),
             transport: LocalUpstream::new(),

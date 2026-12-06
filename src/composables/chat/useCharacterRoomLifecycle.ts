@@ -1,4 +1,5 @@
 import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { textOnlyChatProvider } from '@/config/chatApi'
 import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
 import { computed, onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref, nextTick, onScopeDispose } from 'vue'
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
@@ -299,9 +300,9 @@ export function useCharacterRoomLifecycle(options: {
     const acknowledge = (value: boolean) => { acknowledged = true; return accepted?.(value) }
     void withChatTurn(async () => {
       if (isDisposed() || chatMutationBusy.value || activeChar.value !== character || busy.value || !storage.canWrite() || (!chatReady.value && sendOptions.action !== 'generate-from-image') || !(text ?? inputText.value).trim()) { acknowledge(false); return }
-      if (chatProvider.value === 'muse' && (imageUrl || sendOptions.image) && sendOptions.action !== 'generate-from-image') {
+      if (textOnlyChatProvider(chatProvider.value) && (imageUrl || sendOptions.image) && sendOptions.action !== 'generate-from-image') {
         acknowledge(false)
-        setError('Muse 目前只接收文字，请用文字描述图片。', 'info')
+        setError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
         return
       }
       if (acknowledge(true) === false) { setError('未能接收，请检查连接。'); return }

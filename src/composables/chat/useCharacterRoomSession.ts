@@ -76,6 +76,7 @@ export function useCharacterRoomSession(
 
   const {
     ollamaOnline, localStatusText, checkingChatStatus,
+    strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
     museStatus, museStatusText, checkingMuse, refreshMuseStatus,
     chatGpt,
     models,
@@ -386,6 +387,7 @@ export function useCharacterRoomSession(
     useHostConfig,
     apiConfigured,
     chatReady,
+    strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
     isLocalHost,
     currentCharacter: chatCharacter,
     affection,

@@ -63,7 +63,7 @@ export function createChatTurnConnection(options: ChatConnectionOptions) {
 
   // A stream may canonicalize its own model, but never a newer connection draft.
   function applyModelWriteback(rawModel: unknown, hostMode: boolean, useVision: boolean, connection: TurnConnection) {
-    if (connection.provider === 'muse' || connection.provider === 'chatgpt') return
+    if (connection.provider === 'muse' || connection.provider === 'chatgpt' || connection.provider === 'strata') return
     if (connection.provider === 'api' && !hostMode && !useVision && String(rawModel) === connection.apiModel) return
     const ownsDraft = connectionMatches(connection)
     if (connection.provider === 'api' && !hostMode && !useVision) {
@@ -172,7 +172,7 @@ function candidateKey(baseUrl: string, model: string): string {
 }
 
 function formatApiLabel(baseUrl: string, model: string): string {
-  const vendor = chatApiPreset(chatApiVendorFor(baseUrl)).label
+  const vendor = chatApiPreset(chatApiVendorFor(baseUrl, model)).label
   return model ? `${vendor} · ${model}` : vendor
 }
 
@@ -196,7 +196,7 @@ async function buildChatFallbackCandidates(
     const cleanUrl = baseUrl.trim()
     const cleanKey = apiKey.trim()
     if (!cleanUrl || !cleanKey || chatApiAddressError(cleanUrl)) return
-    const preset = chatApiPreset(chatApiVendorFor(cleanUrl))
+    const preset = chatApiPreset(chatApiVendorFor(cleanUrl, model))
     const cleanModel = model.trim() || preset.models[0]?.value || ''
     if (!cleanModel) return
     const key = candidateKey(cleanUrl, cleanModel)
@@ -733,6 +733,7 @@ export function handleChatTurnError(params: {
   const detail = streamErrorMessage(
     error,
     fallbackState.activeConnection.provider === 'muse' ? 'Muse 暂时无法回复，请在聊天设置中检查收信状态。'
+      : fallbackState.activeConnection.provider === 'strata' ? '本地千问暂不可用，请在聊天设置中重新启动。'
       : fallbackState.activeConnection.provider === 'chatgpt' ? 'ChatGPT 订阅对话暂不可用，请检查账号状态与用量限额。'
         : fallbackState.activeConnection.provider === 'api'
           ? 'API 对话暂不可用，请检查地址、模型名和密钥。'

@@ -106,7 +106,9 @@ pub(super) async fn summarize(
         user_prompt.push_str("【需要并入的最新对话片段】\n");
         user_prompt.push_str(&transcript);
 
-        let api = if provider == "api" {
+        let api = if provider == "strata" {
+            Some(chat.strata.connection(&scope).await?)
+        } else if provider == "api" {
             Some(if payload["hostConfig"] == true {
                 validation::ApiSource::Host
             } else {

@@ -76,6 +76,7 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
 
   const setupTitle = computed(() => {
     if (preparingRoom.value) return '正在准备角色房间'
+    if (chatProvider.value === 'strata' && !options.chatReady.value) return '本地千问尚未就绪'
     if (chatProvider.value === 'muse' && !options.chatReady.value) return '等待连接 Muse 收件箱'
     if (chatProvider.value === 'chatgpt' && !options.chatReady.value) return '先连接 ChatGPT 订阅'
     if (chatProvider.value === 'api' && !apiConfigured.value) return '先选一个聊天模型'
@@ -85,6 +86,7 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
 
   const setupDescription = computed(() => {
     if (preparingRoom.value) return roomSetupText.value
+    if (chatProvider.value === 'strata') return '在角色房间的聊天设置中手动启停本地千问。'
     if (chatProvider.value === 'muse') return '在聊天设置中查看 Muse 的收信状态。'
     if (chatProvider.value === 'chatgpt') return options.chatReady.value
       ? 'ChatGPT 订阅对话已经可用；准备本地语音后可以继续使用逐句配音。'

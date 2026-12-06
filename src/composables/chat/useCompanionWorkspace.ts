@@ -1,4 +1,5 @@
 import { companionWindow, getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
+import { textOnlyChatProvider } from '@/config/chatApi'
 import type { CompanionDesktopBridge, CompanionWindowMove } from '../../types/desktop'
 import { useCompanionInput } from './useCompanionInput'
 import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
@@ -302,7 +303,7 @@ export function useCompanionWorkspace() {
         scrollChatToBottom: () => chatListRef.value?.scrollTo({ top: chatListRef.value.scrollHeight, behavior: scrollBehavior() }),
         handleSend,
         busy,
-        chatReady: computed(() => chatReady.value && chatProvider.value !== 'muse'),
+        chatReady: computed(() => chatReady.value && !textOnlyChatProvider(chatProvider.value)),
     });
     let screenVoiceMid = '';
     function releaseScreenVoice(stop = false) {
@@ -372,7 +373,7 @@ export function useCompanionWorkspace() {
                 voiceActive: voiceActive.value,
                 activeChar: activeChar.value,
                 chatReady: chatReady.value,
-                textOnly: chatProvider.value === 'muse',
+                textOnly: textOnlyChatProvider(chatProvider.value),
                 chatError: chatError.value,
                 ts: Date.now(),
             } satisfies CompanionChatLiveState));

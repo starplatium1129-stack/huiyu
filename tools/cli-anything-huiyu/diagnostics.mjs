@@ -1,4 +1,5 @@
 import { log, table } from 'node:console'
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { inspect } from 'node:util'
 import { CLI_VERSION, DRAWING_FAMILIES, FAMILY_ROUTES, api, checkSafeText, connection, credentialStatus, problem } from './muse.mjs'
@@ -179,7 +180,8 @@ export function failure(error, command) {
 export async function help(commands, topics, json) {
   const [name, sub] = Array.isArray(topics) ? topics : topics ? [topics] : []
   if (name && !Object.hasOwn(commands, name)) throw new Error(`未知命令：${name}`)
-  const skill = fileURLToPath(new URL('./SKILL.md', import.meta.url))
+  const skillPath = fileURLToPath(new URL('./SKILL.md', import.meta.url))
+  const skill = existsSync(skillPath) ? skillPath : null
   const selected = sub !== undefined
     ? (commands[name]?.subcommands && Object.hasOwn(commands[name].subcommands, sub) ? [[`${name} ${sub}`, commands[name].subcommands[sub]]] : (() => { throw new Error(`未知子命令：${name} ${sub}`) })())
     : (name ? [[name, commands[name]]] : Object.entries(commands))
@@ -192,7 +194,8 @@ export async function help(commands, topics, json) {
     `${cmd} ${s.usage ?? ''}`.trimEnd() + `\n    ${s.about}`,
     ...Object.entries(s.subcommands ?? {}).map(([k, ss]) => `  ${cmd} ${k} ${ss.usage ?? ''}`.trimEnd() + `\n      ${ss.about}`),
   ])
-  return [`cli-anything-huiyu v${CLI_VERSION} [--json] [--compact] <命令> [参数]`, ...lines, '本机默认端口 3211；HUIYU_CLI_URL 可指定 Tailscale HTTP 或 Muse 中转 HTTPS 地址。直连用 HUIYU_CLI_TOKEN，中转用 MUSE_TOKEN。', `助手说明：${skill}`].join('\n')
+  if (skill) lines.push(`助手说明：${skill}`)
+  return [`cli-anything-huiyu v${CLI_VERSION} [--json] [--compact] <命令> [参数]`, ...lines, '本机默认端口 3211；HUIYU_CLI_URL 可指定 Tailscale HTTP 或 Muse 中转 HTTPS 地址。直连用 HUIYU_CLI_TOKEN，中转用 MUSE_TOKEN。'].join('\n')
 }
 
 export function chatReceipt(receipt) {

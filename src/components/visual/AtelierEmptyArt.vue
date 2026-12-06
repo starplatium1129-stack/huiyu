@@ -96,7 +96,7 @@ const dimensions = computed(() => {
 </script>
 
 <style scoped>
-/* Static artwork only — zero perpetual floating or wobble (DESIGN.md:231,655). */
+/* Static artwork only — zero perpetual floating or wobble. */
 .atelier-empty-art {
   display: block;
   width: min(336px, 100%);

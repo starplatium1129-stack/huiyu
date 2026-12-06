@@ -52,6 +52,7 @@
             </button>
             <AsyncPanel :loader="loadChatModelControls" label="聊天模型设置" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
               :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText"
+              :strata-ready="strataReady" :strata-action="strataAction" :strata-status-text="strataStatusText" :strata-error="strataError" @strata-action="setStrataRunning"
               :checking-muse="checkingMuse" @refresh-muse="refreshMuseStatus" :chat-gpt="chatGpt"
               :ollama-online="ollamaOnline" :local-status-text="localStatusText" :checking-local="checkingChatStatus"
               :models="models" :current-model="currentModel" :reasoning="reasoning" :companion-tools="companionTools" :web-search-enabled="webSearchEnabled"
@@ -66,11 +67,11 @@
               @update:vendor="apiVendor = $event" @update:base-url="apiBaseUrl = $event" @update:model="apiModel = $event" @update:api-key="apiKey = $event"
               @save="saveApiSettings" @clear-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh" /></AsyncPanel>
             <div class="room-settings-options">
-              <ToggleSwitch v-if="(chatProvider === 'api' || chatProvider === 'chatgpt') && isLocalHost" v-model="webSearchEnabled" label="联网检索">联网检索</ToggleSwitch>
+              <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" label="联网检索">联网检索</ToggleSwitch>
               <ToggleSwitch v-if="currentCharacter.voice" :model-value="autoVoice" label="自动播放语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">自动播放语音</ToggleSwitch>
               <div v-if="currentCharacter.voice" class="room-volume"><span>音量 <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="播放音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
             </div>
-            <p v-if="(chatProvider === 'api' || chatProvider === 'chatgpt') && isLocalHost">联网检索由 RustXNG 提供，搜索词会发送给第三方搜索源。<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" aria-label="查看绘遇源码与许可，在新窗口打开">源码与许可</a></p>
+            <p v-if="supportsRoomTools(chatProvider) && isLocalHost">联网检索由 RustXNG 提供，搜索词会发送给第三方搜索源。<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" aria-label="查看绘遇源码与许可，在新窗口打开">源码与许可</a></p>
             <div class="room-settings-voice">
               <span>{{ voiceCapabilityText }}</span><RouterLink v-if="showVoiceRecovery" class="btn btn-ghost btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">语音配置<ArchiveIcon name="chevron-down" /></RouterLink>
               <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" label="语音输入设置" v-slot="{ component: popoverComponent }">
@@ -145,10 +146,11 @@
         <ChatStoryPicker v-if="storyBranches.length > 1" :branch-id="branchId" :branches="storyBranches" :disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
           @select="handleStoryAction({ kind: 'switch-branch', branchId: $event })" />
         <div v-if="(!chatReady && !chatGptUsagePaused) || preparingRoom" class="room-setup">
-          <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle }}</strong>
+          <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ chatProvider === 'strata' ? strataStatusText : chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle }}</strong>
           <button v-if="chatProvider === 'local'" class="btn btn-primary btn-sm" type="button" :disabled="preparingRoom" @click="prepareRoom">{{ preparingRoom ? '准备中…' : '连接模型' }}</button>
           <button v-else-if="chatProvider === 'chatgpt'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">ChatGPT 设置</button>
           <button v-else-if="chatProvider === 'muse'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">查看 Muse 连接</button>
+          <button v-else-if="chatProvider === 'strata'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">管理本地千问</button>
           <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">选择模型</button>
         </div>
         <div v-if="!immersive" class="chat-list" ref="chatListRef" role="log" aria-live="off" :aria-busy="busy" aria-label="对话记录">
@@ -242,6 +244,7 @@
 </template>
 
 <script setup lang="ts">
+import { supportsRoomTools } from '@/config/chatApi'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import ConversationComposer from '@/components/ConversationComposer.vue'
@@ -302,6 +305,7 @@ const {
   playingMid, isSpeaking, autoVoice, volume, preparingRoom, storage,
   branchId, storyBranches, storyBusy, handleStoryAction, canRegenerateMessage,
   ollamaOnline, localStatusText, checkingChatStatus, refreshChatStatus,
+  strataReady, strataAction, strataStatusText, strataError, setStrataRunning,
   museStatus, museStatusText, checkingMuse, refreshMuseStatus, chatGpt,
   models, currentModel, chatProvider, apiBaseUrl, hostApiBaseUrl, apiModel, apiKey, apiVendor,
   apiSettingsOpen, apiConfigHint, chatStatusText, statusKind, hostApiConfigured, hostApiModel,

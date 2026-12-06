@@ -6,6 +6,7 @@ import type { MuseChatStatus, ChatGptAccount, ChatGptAuthFlow, ChatGptStatus, Ch
 import { apiClient, type ApiResponseObject } from './client.ts'
 import type { ChatStatus, ConfiguredHostConfig, HostConfig, ProviderTestResult } from '../types/api.ts'
 import { runtimeFetch } from '@/platform/runtimeUrl'
+import { chatApiVendorFor } from '@/config/chatApi'
 
 const CHAT_API_TIMEOUTS = {
   status: 10_000,
@@ -16,6 +17,8 @@ const CHAT_API_TIMEOUTS = {
 } as const
 
 export interface ChatCallOptions { signal?: AbortSignal }
+export type StrataAction = 'start' | 'stop'
+interface StrataStatus { ok: true; ready: boolean }
 export interface HostConfigPayload { baseUrl: string; model: string; apiKey: string }
 
 function isChatGptAccount(value: unknown): value is ChatGptAccount {
@@ -89,6 +92,8 @@ function isProviderTest(value: ApiResponseObject): boolean {
 }
 
 export interface ChatApi {
+  getStrataStatus(options?: ChatCallOptions): Promise<StrataStatus>
+  setStrataRunning(action: StrataAction, options?: ChatCallOptions): Promise<StrataStatus>
   getMuseStatus(options?: ChatCallOptions): Promise<MuseChatStatus>
   getChatGptStatus(options?: ChatCallOptions): Promise<ChatGptStatus>
   startChatGptAuth(payload: { mode: 'new' | 'retry' | 'reauth' | 'consent'; clientId?: string }, options?: ChatCallOptions): Promise<ChatGptStatus>
@@ -121,6 +126,18 @@ function signOutAccount(path: string, body: object, options: ChatCallOptions = {
 }
 
 export const chatApi: ChatApi = {
+  getStrataStatus(options = {}) {
+    return apiClient.request<StrataStatus>('/api/chat/strata/status', {
+      cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status,
+      validate: value => value.ok === true && typeof value.ready === 'boolean',
+    })
+  },
+  setStrataRunning(action, options = {}) {
+    return apiClient.request<StrataStatus>(`/api/chat/strata/${action}`, {
+      method: 'POST', body: {}, signal: options.signal, timeoutMs: action === 'start' ? 160_000 : 90_000,
+      validate: value => value.ok === true && value.ready === (action === 'start') && value.context === 131072,
+    })
+  },
   getMuseStatus(options = {}) {
     return apiClient.request<MuseChatStatus>('/api/chat/muse/status', {
       cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status,
@@ -382,7 +399,8 @@ export interface ScreenWatchConnection {
 export function screenWatchConnection(baseUrl: string, model: string, apiKey: string): ScreenWatchConnection | null {
   try {
     const url = new URL(baseUrl)
-    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !model.trim() || model.trim() === 'huiyu-local') return null
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !model.trim()
+      || model.trim() === 'huiyu-local' || chatApiVendorFor(baseUrl, model) === 'strata') return null
     return { origin: url.origin, baseUrl, model, apiKey }
   } catch { return null }
 }

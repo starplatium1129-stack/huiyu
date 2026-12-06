@@ -1,6 +1,6 @@
 <template>
   <!-- 内联受控字标（母版同源 assets/brand-mark.svg）：绕开 <img> SVG 沙箱导致的
-       Windows SimSun 强制退化，直接继承 --font-serif 与主题配色，无滤镜发光（DESIGN.md:854）。 -->
+       Windows SimSun 强制退化，直接继承 --font-serif 与主题配色，无滤镜发光。 -->
   <svg
     class="brand-logo"
     xmlns="http://www.w3.org/2000/svg"
