@@ -62,7 +62,7 @@ export function useGalleryViewController() {
     selectMode, toggleSelectMode,
     trashMode, toggleTrashMode,
     visible, resetGalleryFilters,
-    sceneTitle, openViewer,
+    sceneTitle, openViewer, prefetchViewerImage,
     formatDate, stamp,
     pagedVisible,
     viewerIndex, idleMediaSuspended, infoDrawerHidden,
@@ -132,16 +132,17 @@ export function useGalleryViewController() {
   })
   watch(idleMediaSuspended, suspended => viewerSurface.setMediaSuspended(suspended), { flush: 'sync' })
 
-  function openFromCard(index: number, event: MouseEvent) {
+  async function openFromCard(index: number, event: MouseEvent, ensureReady?: () => Promise<void>) {
     const button = event.currentTarget as HTMLElement
     const item = visible.value[index]
     if (!item) return
-    viewerSurface.captureOrigin(
-      button.querySelector<HTMLImageElement>('.artwork-image-hd.is-loaded')
-        ?? button.querySelector<HTMLImageElement>('.artwork-image:not(.artwork-image-hd)'),
-      item.id,
-    )
-    openViewer(index)
+    prefetchViewerImage(item)
+    const sourceImg = button.querySelector<HTMLImageElement>('.artwork-image-hd.is-loaded')
+      ?? button.querySelector<HTMLImageElement>('.artwork-image:not(.artwork-image-hd)')
+    if (ensureReady) await ensureReady()
+    if (visible.value[index]?.id !== item.id) return
+    viewerSurface.captureOrigin(sourceImg, item.id)
+    void openViewer(index)
   }
 
   const collections = useGalleryCollections(workspace)

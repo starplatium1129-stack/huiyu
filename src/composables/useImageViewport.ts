@@ -1,19 +1,46 @@
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, type Ref } from 'vue'
+import { nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, type Ref } from 'vue'
 import { cancelFrame, frame } from 'motion'
 import { createFluidMotion } from '@/utils/fluidSpring'
 import { prefersReducedMotion } from '@/utils/motionPreference'
+
+const decodedImageUrls = new Set<string>()
+export function markImageUrlDecoded(url: string) {
+  if (!url) return
+  decodedImageUrls.delete(url)
+  decodedImageUrls.add(url)
+  if (decodedImageUrls.size > 64) {
+    const oldest = decodedImageUrls.values().next().value
+    if (oldest !== undefined) decodedImageUrls.delete(oldest)
+  }
+}
+export function forgetDecodedImageUrl(url: string) {
+  if (url) decodedImageUrls.delete(url)
+}
+export function isImageUrlDecoded(url: string | undefined) {
+  if (!url) return false
+  return decodedImageUrls.has(url) || decodedImageUrls.has(resolveRuntimeUrl(url))
+}
 
 /** Current-picture decoding and explicit recovery; no neighboring loads or retry loop. */
 export function useViewerImage(props: Readonly<{
   src: string; previewSrc?: string; imageKey?: string | number; loadFailed?: boolean; reload?: () => Promise<void>
 }>, callbacks: { loaded: () => void; error: () => void; reset: () => void; focus: () => void }) {
   const imageEl = ref<HTMLImageElement | null>(null), fullImageEl = ref<HTMLImageElement | null>(null)
-  const displayedSrc = ref(props.previewSrc || props.src)
-  const fullImageFailed = ref(false), imageReady = ref(false), imageFailed = ref(false)
+  const initialDirectFull = Boolean(props.src && (!props.previewSrc || props.src === props.previewSrc || isImageUrlDecoded(props.src)))
+  const displayedSrc = ref(initialDirectFull ? props.src : (props.previewSrc || props.src))
+  const fullImageFailed = ref(false), imageReady = ref(initialDirectFull), imageFailed = ref(false)
+  const upgradeReady = ref(false), promotingUpgrade = ref(false), holdingFrame = ref(false)
   const imageAttempt = ref(0), fullAttempt = ref(0), imageRevision = ref(0), retrying = ref(false)
   let sourceRevision = 0, retryRevision = 0
-  onBeforeUnmount(() => { sourceRevision++; retryRevision++ })
+  let promoteTimer: ReturnType<typeof setTimeout> | undefined
+  let handoffTimer: ReturnType<typeof setTimeout> | undefined
+  function clearUpgrade() {
+    clearTimeout(promoteTimer)
+    clearTimeout(handoffTimer)
+    promotingUpgrade.value = false; upgradeReady.value = false
+  }
+  onBeforeUnmount(() => { sourceRevision++; retryRevision++; clearUpgrade(); holdingFrame.value = false })
 
   function requestSrc(source: string, attempt: number) {
     const src = resolveRuntimeUrl(source)
@@ -26,24 +53,35 @@ export function useViewerImage(props: Readonly<{
       && image.dataset.imageAttempt === String(full ? fullAttempt.value : imageAttempt.value)
       && image.getAttribute('src') === requestSrc(full ? props.src : displayedSrc.value, full ? fullAttempt.value : imageAttempt.value)
   }
+  function baseReady() {
+    if (promotingUpgrade.value && imageEl.value) void getComputedStyle(imageEl.value).opacity
+    imageReady.value = true; imageFailed.value = false; holdingFrame.value = false
+    if (displayedSrc.value === props.src) {
+      markImageUrlDecoded(props.src)
+      fullImageFailed.value = false; retrying.value = false; clearUpgrade()
+    }
+    callbacks.loaded()
+  }
   async function onImageLoad(event: Event) {
     const image = event.target, revision = sourceRevision
-    if (!currentImage(image)) return
-    try { await image.decode() }
-    catch { if (revision === sourceRevision) failImage(image); return }
-    if (revision !== sourceRevision || !currentImage(image)) return
-    imageReady.value = true; imageFailed.value = false
-    if (displayedSrc.value === props.src) { fullImageFailed.value = false; retrying.value = false }
-    callbacks.loaded()
+    if (!currentImage(image) || !(props.src || props.previewSrc)) return
+    const request = image.getAttribute('src')
+    const current = () => revision === sourceRevision && image.getAttribute('src') === request && currentImage(image)
+    try { if (typeof image.decode === 'function') await image.decode() }
+    catch { if (current()) failImage(image); return }
+    if (current() && image.currentSrc === image.src && image.naturalWidth && image.naturalHeight) baseReady()
   }
   function onImageError(event: Event) { failImage(event.target) }
   function failImage(image: EventTarget | null) {
-    if (!currentImage(image)) return
-    if (displayedSrc.value !== props.src) { imageReady.value = false; displayedSrc.value = props.src; return }
+    if (!currentImage(image) || !(props.src || props.previewSrc)) return
+    holdingFrame.value = false
+    // The decoded overlay is still the visible original if the base request fails.
+    if (promotingUpgrade.value) return
+    if (displayedSrc.value !== props.src) { imageReady.value = false; imageAttempt.value = fullAttempt.value; displayedSrc.value = props.src; return }
     imageReady.value = false; imageFailed.value = true; retrying.value = false
     callbacks.error()
   }
-  function failFullImage() { fullImageFailed.value = true; retrying.value = false; callbacks.error() }
+  function failFullImage() { clearUpgrade(); fullImageFailed.value = true; retrying.value = false; callbacks.error() }
   function onFullImageError(event: Event) {
     if (currentImage(event.target, true)) failFullImage()
   }
@@ -57,8 +95,33 @@ export function useViewerImage(props: Readonly<{
     catch { if (current()) failFullImage(); return }
     // Native event targets may be cleared after dispatch; retain the decoded node.
     if (current() && image.complete && image.naturalWidth && image.naturalHeight) {
-      if (imageAttempt.value !== fullAttempt.value) imageRevision.value++
-      imageAttempt.value = fullAttempt.value; displayedSrc.value = props.src
+      markImageUrlDecoded(props.src)
+      const promote = () => {
+        if (!current()) return
+        const settle = () => {
+          const base = imageEl.value
+          if (!promotingUpgrade.value || !current()) return
+          if (currentImage(base) && base.complete && base.currentSrc === base.src && base.naturalWidth && base.naturalHeight) baseReady()
+        }
+        promotingUpgrade.value = true; upgradeReady.value = true
+        imageAttempt.value = fullAttempt.value
+        displayedSrc.value = props.src
+        holdingFrame.value = false; imageReady.value = true
+        // A cached request may already be ready after Vue patches the base.
+        // Keep the decoded overlay if the safety check still finds it pending.
+        void nextTick(settle)
+        clearTimeout(handoffTimer)
+        handoffTimer = setTimeout(settle, 150)
+      }
+      // If reduced motion or base preview isn't painted yet, swap immediately; otherwise
+      // cross-fade the decoded HD layer on top so there is never a harsh blur-to-sharp pop.
+      clearTimeout(promoteTimer)
+      if (prefersReducedMotion() || !imageReady.value) {
+        promote()
+      } else {
+        upgradeReady.value = true
+        promoteTimer = setTimeout(promote, 200)
+      }
     }
   }
   async function retryImage() {
@@ -73,6 +136,7 @@ export function useViewerImage(props: Readonly<{
     if (props.loadFailed || !props.src) { retrying.value = false; return }
     // A repository refresh can replace the source; its decode owns completion.
     if (props.src !== source || props.previewSrc !== preview) return
+    clearUpgrade()
     fullAttempt.value = Date.now(); fullImageFailed.value = false
     if (imageFailed.value) { imageRevision.value++; imageAttempt.value = fullAttempt.value; imageReady.value = false; imageFailed.value = false }
   }
@@ -88,29 +152,49 @@ export function useViewerImage(props: Readonly<{
     if (retainedPainted) displayedSrc.value = paintedRequest!
     // Entrance previews can change while the same original is decoding.
     // Actual requests and runtime owners also invalidate a decode of the same raw path.
-    if (changedSource) sourceRevision++
+    if (changedSource) { sourceRevision++; clearUpgrade() }
     if (changedOwner) { retryRevision++; retrying.value = false }
     if (changedSource) fullAttempt.value = src === previousSrc ? fullAttempt.value + 1 : 0
     fullImageFailed.value = false
+    const directFull = Boolean(src && (!preview || src === preview || isImageUrlDecoded(src)))
     // Hydrating the same picture preserves its frame and geometry through decoding.
     const preserve = !changedOwner && (retainedPainted || retrying.value || !imageFailed.value && ((preview && preview === previousPreview && resolvedPreview === previousResolvedPreview)
       || (imageReady.value && (key !== undefined || !changedSource))))
-    if (preserve && !imageFailed.value) return
-    // A new, already visible thumbnail can replace the request in the same img.
-    // Keeping the decoded node lets the browser hand off its pending request
-    // without a blank frame. A new runtime or explicit retry still gets a fresh node.
-    const reusePictureNode = key !== previousKey && identity === previousIdentity && !!preview
-      && imageReady.value && !imageFailed.value && imageEl.value?.complete
-    const alreadyDecoded = !!reusePictureNode && imageEl.value?.getAttribute('src') === resolvedPreview
+    if (preserve && !imageFailed.value && (src || preview)) {
+      // If the already-decoded HD original arrives right as we open, upgrade directly.
+      if (directFull && displayedSrc.value !== src) {
+        clearUpgrade()
+        imageAttempt.value = fullAttempt.value
+        displayedSrc.value = src; imageReady.value = true
+      }
+      return
+    }
+    const nextDisplayed = directFull ? src : (preview || src)
+    const nextResolved = directFull ? resolved : resolvedPreview
+    // Preserve the browser's current request while newer selections load, including
+    // selections that have neither a preview nor an original URL yet.
+    const base = imageEl.value
+    const hasPaintedFrame = holdingFrame.value || Boolean(imageReady.value && base?.complete && base.naturalWidth)
+    const reusePictureNode = identity === previousIdentity && (key !== previousKey || (holdingFrame.value && !!nextDisplayed))
+      && !imageFailed.value && hasPaintedFrame && (!!nextDisplayed || !props.loadFailed)
+    const keepRequest = reusePictureNode && (!nextDisplayed || base?.getAttribute('src') === nextResolved)
+    const decodedInPlace = Boolean(keepRequest && nextDisplayed && base?.complete && base.naturalWidth && base.naturalHeight)
     if (!reusePictureNode) imageRevision.value++
-    displayedSrc.value = props.previewSrc || props.src
-    imageAttempt.value = 0; imageReady.value = alreadyDecoded; imageFailed.value = false
-    if (!preserve) callbacks.reset()
+    if (!keepRequest) { displayedSrc.value = nextDisplayed; imageAttempt.value = 0 }
+    imageReady.value = decodedInPlace || Boolean(directFull && isImageUrlDecoded(src)); imageFailed.value = false
+    holdingFrame.value = Boolean(reusePictureNode && !decodedInPlace)
+    callbacks.reset()
     // Two saved records can reference the same image. No second load event
     // fires if its already decoded request stays on the same DOM node.
-    if (alreadyDecoded) callbacks.loaded()
+    if (decodedInPlace) baseReady()
   })
-  return { imageEl, fullImageEl, displayedSrc, fullImageFailed, imageAttempt, fullAttempt, imageRevision, retrying, imageReady, imageFailed,
+  watch(() => props.loadFailed, failed => {
+    if (failed && holdingFrame.value && !props.src && !props.previewSrc) {
+      holdingFrame.value = false; displayedSrc.value = ''; imageReady.value = false
+    }
+  })
+  return { imageEl, fullImageEl, displayedSrc, fullImageFailed, upgradeReady, promotingUpgrade, holdingFrame,
+    imageAttempt, fullAttempt, imageRevision, retrying, imageReady, imageFailed,
     requestSrc, onImageLoad, onImageError, upgradeImage, onFullImageError, retryImage }
 }
 

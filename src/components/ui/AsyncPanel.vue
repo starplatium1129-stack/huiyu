@@ -1,18 +1,32 @@
 <script setup lang="ts">
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, type Component, type ShallowRef } from 'vue'
+import { loadAsyncPanel, peekAsyncPanel, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
 import StudioOrbitSpinner from './StudioOrbitSpinner.vue'
+import StudioPageSkeleton from './StudioPageSkeleton.vue'
 
-const props = defineProps<{ loader: () => Promise<{ default: Component }>; label: string }>()
-const panel: ShallowRef<Component | null> = shallowRef(null)
+const props = defineProps<{
+  loader: AsyncPanelLoader
+  label: string
+  cacheKey?: string
+  skeleton?: 'director' | 'gallery' | 'home' | 'form' | 'cards' | 'list' | 'inspector'
+}>()
+const initialComponent = peekAsyncPanel(props.loader, props.cacheKey)
+const panel: ShallowRef<Component | null> = shallowRef(initialComponent)
 const host = ref<HTMLElement | null>(null)
 const loading = ref(false), failed = ref(false), retried = ref(false)
-let available: Component | null = null, active = true, disposed = false
+let available: Component | null = initialComponent, active = true, disposed = false
 
 async function load() {
   if (loading.value || panel.value || !active || disposed) return
+  const cached = peekAsyncPanel(props.loader, props.cacheKey)
+  if (cached) {
+    available = cached
+    panel.value = cached
+    return
+  }
   loading.value = true; failed.value = false
   try {
-    const result = await props.loader()
+    const result = await loadAsyncPanel(props.loader, props.cacheKey)
     if (disposed) return
     available = result.default
     if (active) panel.value = available
@@ -27,7 +41,7 @@ function retry() {
   void load()
 }
 function reload() { window.location.reload() }
-onMounted(() => { void load() })
+onMounted(() => { if (!panel.value) void load() })
 onActivated(() => {
   active = true
   if (available) panel.value = available
@@ -41,7 +55,8 @@ onBeforeUnmount(() => { disposed = true })
   <div ref="host" class="async-panel" role="region" :aria-label="label" :aria-busy="loading" tabindex="-1">
     <div v-if="panel" class="async-panel-content"><slot :component="panel" /></div>
     <slot v-else name="feedback" :failed="failed" :retried="retried" :retry="retry" :reload="reload">
-      <div class="async-panel-feedback">
+      <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="`正在打开${label}…`" />
+      <div v-else class="async-panel-feedback">
         <p v-if="failed" role="alert">{{ label }}{{ retried ? '仍未加载，请检查连接后重新载入应用。' : '暂未加载，请重新读取。' }}</p>
         <p v-else class="async-panel-loading" role="status"><StudioOrbitSpinner />正在打开{{ label }}…</p>
         <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? '重新载入应用' : '重新读取' }}</button>

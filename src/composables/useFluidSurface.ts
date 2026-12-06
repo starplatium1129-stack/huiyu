@@ -181,10 +181,28 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     return current
   }
   function enter(el: Element, done: () => void) {
-    const current = surface(el as HTMLElement, { value: 0, velocity: 0 })
+    const element = el as HTMLElement
+    // Vue `<Transition appear>` invokes `enter` on initial mount even when `v-show="false"`.
+    // Skip animating hidden elements so they never leave a stale `value: 1` surface that
+    // makes the real first open collapse into a 1ms 1→1 no-op.
+    if (element.style.display === 'none') { done(); return }
+    const existing = motions.get(element)
+    if (existing) {
+      const state = existing.motion.capture()
+      if (state.value >= 1 && state.velocity === 0 && (state.opacity ?? 1) >= 1) dispose(element)
+    }
+    const current = surface(element, { value: 0, velocity: 0 })
     current.motion.to([1], false, () => { current.restore(); done() })
   }
-  function leave(el: Element, done: () => void) { surface(el as HTMLElement, { value: 1, velocity: 0 }).motion.to([0], false, done) }
+  function leave(el: Element, done: () => void) {
+    const element = el as HTMLElement
+    const existing = motions.get(element)
+    if (existing) {
+      const state = existing.motion.capture()
+      if (state.value <= 0 && state.velocity === 0 && (state.opacity ?? 0) <= 0) dispose(element)
+    }
+    surface(element, { value: 1, velocity: 0 }).motion.to([0], false, done)
+  }
   function capture(el: Element) { return motions.get(el as HTMLElement)?.motion.capture() }
   function adopt(el: Element, state: Presentation) { dispose(el); surface(el as HTMLElement, state) }
   function dispose(el: Element) {

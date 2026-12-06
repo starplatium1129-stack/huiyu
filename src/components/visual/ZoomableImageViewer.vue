@@ -20,7 +20,7 @@
       class="zoom-transform-layer tw:relative tw:w-full tw:h-full tw:flex tw:items-center tw:justify-center tw:min-w-0 tw:min-h-0"
     >
       <!-- 骨架屏占位 -->
-      <div v-if="!imageReady && !imageFailed && !previewSrc" class="skeleton-placeholder tw:absolute tw:inset-0 tw:[border-radius:var(--r-lg,_12px)] tw:[background:var(--bg-elevated)]" aria-hidden="true"></div>
+      <div v-if="!imageReady && !imageFailed && !holdingFrame && !loadFailed && !previewSrc" class="skeleton-placeholder tw:absolute tw:inset-0 tw:[border-radius:var(--r-lg,_12px)] tw:[background:var(--bg-elevated)]" aria-hidden="true"></div>
 
       <!-- 真实图片 -->
       <img v-if="displayedSrc" :key="`image:${imageRevision}`" :crossorigin="runtimeResourceCors()"
@@ -30,16 +30,18 @@
         :src="requestSrc(displayedSrc, imageAttempt)"
         :alt="alt"
         class="zoomable-img tw:block tw:object-contain tw:[border-radius:var(--r-lg,_12px)]"
-        :class="{ 'is-ready': imageReady || !!previewSrc }"
+        :class="{ 'is-ready': imageReady || holdingFrame || !!previewSrc, 'is-promoting': promotingUpgrade }"
         draggable="false"
         @load="onImageLoad"
         @error="onImageError"
       />
 
-      <!-- Decode the original offscreen while the already-loaded thumbnail stays visible. -->
-      <img v-if="src && displayedSrc !== src && !fullImageFailed" :key="`full:${src}:${fullAttempt}`" ref="fullImageEl" :data-image-attempt="fullAttempt"
-        :crossorigin="runtimeResourceCors()" :src="requestSrc(src, fullAttempt)" class="zoomable-preload tw:hidden"
-        alt="" aria-hidden="true" @load="upgradeImage" @error="onFullImageError" />
+      <!-- Decode the original and cross-fade smoothly over the preview once ready (eliminates harsh blur-to-sharp snap). -->
+      <img v-if="src && (displayedSrc !== src || promotingUpgrade) && !fullImageFailed" :key="`full:${src}:${fullAttempt}`" ref="fullImageEl" :data-image-attempt="fullAttempt"
+        :crossorigin="runtimeResourceCors()" :src="requestSrc(src, fullAttempt)"
+        class="zoomable-upgrade-img tw:block tw:object-contain tw:[border-radius:var(--r-lg,_12px)]"
+        :class="{ 'is-ready': upgradeReady, 'is-promoting': promotingUpgrade }"
+        draggable="false" alt="" aria-hidden="true" @load="upgradeImage" @error="onFullImageError" />
     </div>
       <!-- 失败占位 -->
       <div v-if="imageFailed || (loadFailed && !displayedSrc)" class="image-fallback tw:absolute tw:inset-0 tw:flex tw:items-center tw:justify-center tw:[color:var(--on-art-secondary)] tw:text-label-sm">
@@ -102,7 +104,8 @@ const emit = defineEmits<{
 
 const viewportEl = ref<HTMLElement | null>(null)
 const transformEl = ref<HTMLElement | null>(null)
-const { imageEl, fullImageEl, displayedSrc, fullImageFailed, imageAttempt, fullAttempt, imageRevision, retrying, imageReady, imageFailed,
+const { imageEl, fullImageEl, displayedSrc, fullImageFailed, upgradeReady, promotingUpgrade, holdingFrame,
+  imageAttempt, fullAttempt, imageRevision, retrying, imageReady, imageFailed,
   requestSrc, onImageLoad, onImageError, upgradeImage, onFullImageError, retryImage } = useViewerImage(props, {
   loaded: () => { refreshBounds(); emit('load') }, error: () => emit('error'), reset: () => resetImage(),
   focus: () => viewportEl.value?.parentElement?.focus({ preventScroll:true }),
@@ -142,7 +145,8 @@ const viewerLabel = computed(() => props.alt ? `${props.alt}查看器` : '图片
 
 /* The content always fits this viewport, including low-resolution previews.
    Keep the element box stable when the decoded original replaces its preview. */
-.zoom-transform-layer > .zoomable-img {
+.zoom-transform-layer > .zoomable-img,
+.zoom-transform-layer > .zoomable-upgrade-img {
   width: 100%;
   height: 100%;
   max-width: 100%;
@@ -157,6 +161,19 @@ const viewerLabel = computed(() => props.alt ? `${props.alt}查看器` : '图片
 .zoomable-img.is-ready {
   opacity: 1;
 }
+
+.zoomable-upgrade-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-hover) var(--ease-out);
+}
+
+.zoomable-upgrade-img.is-ready {
+  opacity: 1;
+}
+:is(.zoomable-img, .zoomable-upgrade-img).is-promoting { transition: none !important; }
 
 .zoom-controls {
   transform: translateX(-50%);

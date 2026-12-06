@@ -99,7 +99,7 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
   let observer: MutationObserver | undefined
   let layout: ResizeObserver | undefined, scrollRange = 0
   let position = 0, viewportWidth = window.innerWidth
-  let headerTop = 0, headerBottom = 0, pointerHeld = false
+  let headerTop = 0, headerHeight = 0, headerBottom = 0, headerTopDirty = true, pointerHeld = false
   function reveal() { hidden.value = false }
   function update() {
     frame = 0
@@ -112,18 +112,26 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     // position; do not strand a previously hidden header a few pixels from zero.
     if (pinned || expanded() || keyboardFocus || pointerHeld || y <= 20) hidden.value = false
     else if (y > 60) hidden.value = true
-    if (progress.value) progress.value.style.transform = `scaleX(${pinned ? 0 : Math.min(1, y / Math.max(1, scrollRange))})`
+    if (progress.value) {
+      if (!pinned) scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight)
+      progress.value.style.transform = `scaleX(${pinned ? 0 : Math.min(1, y / Math.max(1, scrollRange))})`
+    }
   }
   function schedule() { if (attached && !frame) frame = requestAnimationFrame(update) }
   function scroll() { position = Math.max(0, window.scrollY); schedule() }
+  function syncHeaderTop() {
+    if (!headerTopDirty) return
+    headerTopDirty = false
+    const header = host.value
+    if (!header) return
+    // Use the sticky inset, since the transformed box is offscreen when hidden.
+    headerTop = Number.parseFloat(getComputedStyle(header).top) || 0
+    if (!headerHeight) headerHeight = header.offsetHeight
+    headerBottom = headerTop + headerHeight
+  }
   function resize() {
     viewportWidth = window.innerWidth
-    const header = host.value
-    if (header) {
-      // Use the sticky inset, since the transformed box is offscreen when hidden.
-      headerTop = Number.parseFloat(getComputedStyle(header).top) || 0
-      headerBottom = headerTop + header.offsetHeight
-    }
+    headerTopDirty = true
     schedule()
   }
   function releasePointer() {
@@ -133,6 +141,8 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
   }
   function onPointerMove(event: PointerEvent) {
     if (event.pointerType !== 'mouse') return
+    if (!pointerHeld && !(hidden.value && event.buttons === 0)) return
+    syncHeaderTop()
     if (pointerHeld) {
       if (event.clientY > headerBottom) releasePointer()
     } else if (hidden.value && event.buttons === 0 && event.clientY <= headerTop + TOP_REVEAL_MARGIN) {
@@ -144,6 +154,8 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
   function start() {
     if (attached) return
     attached = true
+    viewportWidth = window.innerWidth
+    headerTopDirty = true
     window.addEventListener('scroll', scroll, { passive: true })
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', onPointerMove, { capture: true, passive: true })
@@ -153,16 +165,22 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     observer = new MutationObserver(schedule)
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-style'] })
     // Route, image and async-panel size changes are measured after natural
-    // layout. Scrolling and route rAF callbacks only paint the cached range.
-    layout = new ResizeObserver(() => {
-      scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight)
-      position = Math.max(0, window.scrollY)
-      resize()
+    // layout. Read header height directly from ResizeObserver entries with zero forced reflow.
+    layout = new ResizeObserver((entries) => {
+      const header = host.value
+      if (header) {
+        const headerEntry = entries.find(entry => entry.target === header)
+        if (headerEntry) {
+          headerHeight = headerEntry.borderBoxSize?.[0]?.blockSize ?? headerEntry.contentRect.height
+          headerTopDirty = true
+          headerBottom = headerTop + headerHeight
+        }
+      }
+      schedule()
     })
     layout.observe(document.documentElement)
     layout.observe(document.body)
     if (host.value) layout.observe(host.value)
-    // Let the page finish mounting before reading its scrolling geometry.
     schedule()
   }
   function stop() {

@@ -3,7 +3,7 @@ import { FluidSpring } from '@/utils/fluidSpring'
 import { useMediaQuery } from '@vueuse/core'
 import { useFocusTrap } from './useFocusTrap'
 import {
-  nextTick, onDeactivated, onUnmounted, readonly, shallowRef, watch, computed, type Ref,
+  nextTick, onDeactivated, onUnmounted, shallowRef, watch, computed, type Ref,
   getCurrentInstance,
 } from 'vue'
 import { useFluidSurface, type SurfaceLayers } from './useFluidSurface'
@@ -92,8 +92,19 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
     geometry = []
     old.animation?.cancel()
     old.settle?.(); old.settle = null
+    old.host.removeAttribute('data-image-origin-flying')
     old.restore(); old.proxy.remove()
     old.proxy.width = old.proxy.height = 0
+  }
+  function hideTarget(target: HTMLImageElement) {
+    const { opacity, transition } = target.style
+    target.style.transition = 'none'; target.style.opacity = '0'
+    return () => {
+      target.style.opacity = opacity
+      // Commit the visible frame before reenabling its fade or removing the proxy.
+      void getComputedStyle(target).opacity
+      target.style.transition = transition
+    }
   }
   function cancel() {
     revision++
@@ -125,7 +136,7 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
     if (!destination.width || !destination.height || !target.naturalWidth) { clearFlight(); return }
     // A zoomed/cropped image must not reveal pixels outside its current viewport,
     // and unrelated thumbnail crops must not stretch into a different aspect ratio.
-    if (!visibleTarget(destination, target, host) || Math.abs((source.rect.width / source.rect.height) / (destination.width / destination.height) - 1) > .02) { clearFlight(); return }
+    if (!visibleTarget(destination, target, host) || Math.abs((source.rect.width / source.rect.height) / (destination.width / destination.height) - 1) > .04) { clearFlight(); return }
     const copiedProxy = host.querySelector<HTMLCanvasElement>('[data-image-origin-proxy]')
     const resumingExit = direction === 'enter' && flight?.proxy.dataset.imageOriginDirection === 'leave'
       && flight.host.closest('.fluid-dialog-exit')
@@ -133,12 +144,11 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
       && (target.currentSrc || target.src) === (flight.target.currentSrc || flight.target.src))) {
       // Preserve the live trajectory when a native dialog closes or reopens on the same artwork.
       if (copiedProxy) { copiedProxy.remove(); copiedProxy.width = copiedProxy.height = 0 }
+      flight.host.removeAttribute('data-image-origin-flying')
       flight.restore()
-      const opacity = target.style.opacity, transition = target.style.transition
-      target.style.transition = 'none'; target.style.opacity = '0'
       host.append(flight.proxy)
       flight.target = target; flight.host = host
-      flight.restore = () => { target.style.opacity = opacity; target.style.transition = transition }
+      flight.restore = hideTarget(target)
     }
     let from = direction === 'enter' ? source.rect : destination
     let velocity = [0, 0, 0, 0]
@@ -187,15 +197,9 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
         objectFit: 'fill', transformOrigin: '0 0', pointerEvents: 'none', zIndex: 'var(--z-overlay)',
         borderRadius: getComputedStyle(target).borderRadius,
       })
-      const opacity = target.style.opacity, transition = target.style.transition
-      target.style.transition = 'none'; target.style.opacity = '0'
+      const restore = hideTarget(target)
       host.append(proxy)
-      flight = { proxy, target, host, animation: null, clipped: false, settle: null, trajectory: null, restore: () => {
-        target.style.opacity = opacity
-        // Commit restoration before reenabling an image's loading fade.
-        void getComputedStyle(target).opacity
-        target.style.transition = transition
-      } }
+      flight = { proxy, target, host, animation: null, clipped: false, settle: null, trajectory: null, restore }
     }
     const active = flight!
     rememberGeometry(host, target, originImage)
@@ -203,6 +207,7 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
     const width = Number.parseFloat(active.proxy.style.width), height = Number.parseFloat(active.proxy.style.height)
     const transform = (rect: ImageRect) => `translate(${rect.left}px, ${rect.top}px) scale(${rect.width / width}, ${rect.height / height})`
     active.proxy.dataset.imageOriginDirection = direction
+    host.toggleAttribute('data-image-origin-flying', direction === 'enter')
     active.clipped = clipped
     const style = getComputedStyle(host)
     const duration = Math.max(1, cssTimeToMilliseconds(style.getPropertyValue(direction === 'enter' ? '--motion-route-cut' : '--motion-route'))
@@ -273,10 +278,27 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
     window.visualViewport?.removeEventListener('resize', resized)
   }
   if (getCurrentInstance()) { onDeactivated(cancel); onUnmounted(dispose) }
+  function upgradeProxy(sourceImg: HTMLImageElement) {
+    const active = flight
+    if (!active || active.proxy.dataset.imageOriginDirection !== 'enter') return
+    if (!sourceImg.complete || !sourceImg.naturalWidth || !sourceImg.naturalHeight) return
+    const { width, height } = active.proxy
+    if (sourceImg.naturalWidth <= width && sourceImg.naturalHeight <= height) return
+    const context = active.proxy.getContext('2d')
+    if (!context) return
+    // Resizing a running flight's backing store would erase its displayed pixels.
+    context.save()
+    try {
+      context.globalCompositeOperation = 'copy'
+      context.drawImage(sourceImg, 0, 0, width, height)
+    } catch { /* Keep the existing proxy pixels if redraw fails. */ }
+    finally { context.restore() }
+  }
   return {
     capture,
     enter: (targetImg: HTMLImageElement, host: HTMLElement) => move('enter', targetImg, host),
     leave: (targetImg: HTMLImageElement, host: HTMLElement, sourceImg?: HTMLImageElement | null) => move('leave', targetImg, host, sourceImg),
+    upgradeProxy,
     cancel,
   }
 }
@@ -338,7 +360,8 @@ export function useArtworkInfoDrawer(options: {
 }
 
 const VIEWER_IMAGE_SELECTOR = '.zoomable-img, .image-compare-slider .after-img, .pswp__item[aria-hidden="false"] .pswp__img:not(.pswp__img--placeholder)'
-const HANDOFF_WINDOW = 180
+const HANDOFF_WINDOW = 350
+const PENDING_WINDOW = 120
 type ImageKey = string | number
 
 interface ViewerOptions {
@@ -376,43 +399,59 @@ const animateLayers: SurfaceLayers = (el, opacity, timing, target, add) => {
 export function useArtworkViewerSurface(options: ViewerOptions) {
   const surface = useFluidSurface(undefined, { layers: animateLayers })
   const origin = useImageOriginTransition({ proxyPixelBudget: 1920 * 1080 })
-  const previewSrc = shallowRef('')
-  let captured: { key: ImageKey; image: HTMLImageElement | null } | null = null
+  const captured = shallowRef<{ key: ImageKey; image: HTMLImageElement | null; src: string } | null>(null)
+  const previewSrc = computed(() => captured.value?.key === options.imageKey() ? captured.value?.src ?? '' : '')
   let pending: { key: ImageKey; deadline: number } | null = null
+  let pendingHost: HTMLElement | null = null
+  let pendingTimer: ReturnType<typeof setTimeout> | undefined
   let currentKey: ImageKey | null = null
   let host: HTMLElement | null = null
   let leaving = false, disposed = false, revision = 0
   let unbind: (() => void) | undefined
 
-  function interrupt() { pending = null; origin.cancel() }
+  function clearPending() {
+    clearTimeout(pendingTimer)
+    pending = null
+    pendingHost?.removeAttribute('data-image-origin-pending')
+    pendingHost = null
+  }
+  function interrupt() { clearPending(); origin.cancel() }
   function setMediaSuspended(suspended: boolean) {
     if (suspended) {
       revision++; interrupt(); unbind?.()
-      captured = null; previewSrc.value = ''
+      captured.value = null
     } else if (host && !leaving && options.active()) bind(host)
   }
   function captureOrigin(image: HTMLImageElement | null, key: ImageKey) {
     revision++
     // A different work cannot borrow a previous work's frame or velocity.
-    if (captured?.key !== key) interrupt()
-    captured = { key, image }
-    previewSrc.value = origin.capture(image)
-    pending = previewSrc.value ? { key, deadline: performance.now() + HANDOFF_WINDOW } : null
+    if (captured.value?.key !== key) interrupt()
+    else clearPending()
+    const src = origin.capture(image)
+    captured.value = { key, image, src }
+    pending = src ? { key, deadline: performance.now() + HANDOFF_WINDOW } : null
   }
   function tryEnter() {
     if (!pending || !host || leaving || disposed || !options.active() || pending.key !== options.imageKey()) return
-    if (performance.now() >= pending.deadline) { pending = null; return }
+    if (performance.now() >= pending.deadline) { clearPending(); return }
     const image = host.querySelector<HTMLImageElement>(VIEWER_IMAGE_SELECTOR)
     // Cached images can fire load after the surface's enter hook. Retry only
     // inside the original handoff window, never hide an already painted image.
     if (!image?.complete || !image.naturalWidth) return
-    pending = null
+    clearPending()
     void origin.enter(image, host)
   }
   function mediaEvent(event: Event) {
-    if (event.target !== host?.querySelector(VIEWER_IMAGE_SELECTOR)) return
-    if (event.type === 'load') tryEnter()
-    else interrupt()
+    const target = event.target
+    if (event.type === 'load' && target instanceof HTMLImageElement && target.classList.contains('zoomable-upgrade-img')) {
+      origin.upgradeProxy(target)
+      return
+    }
+    if (target !== host?.querySelector(VIEWER_IMAGE_SELECTOR)) return
+    if (event.type === 'load') {
+      if (pending) tryEnter()
+      else if (target instanceof HTMLImageElement) origin.upgradeProxy(target)
+    } else interrupt()
   }
   function interact(event: Event) {
     // Escape/Tab belong to modal closing/focus and must preserve a reversible
@@ -435,45 +474,65 @@ export function useArtworkViewerSurface(options: ViewerOptions) {
   }
   // Detail hydration and original-image upgrades preserve the same artwork identity.
   watch([options.active, options.imageKey], ([active, key], previous) => {
-    if (!active || key == null) { if (previous?.[0]) pending = null; return }
-    if (key !== currentKey && key !== captured?.key) { interrupt(); previewSrc.value = '' }
+    if (!active || key == null) { if (previous?.[0]) clearPending(); return }
+    if (key !== currentKey && key !== captured.value?.key) { interrupt(); captured.value = null }
     currentKey = key
-  }, { immediate: true })
+  }, { immediate: true, flush: 'sync' })
   watch(options.mode, () => { if (options.active() && host && !leaving) interrupt() }, { flush: 'sync' })
-  onDeactivated(() => { interrupt(); unbind?.(); host = null; captured = null; previewSrc.value = '' })
+  onDeactivated(() => { interrupt(); unbind?.(); host = null; captured.value = null })
   onUnmounted(() => {
     // The native dialog keeps its exit image until the animation completes.
-    disposed = true; pending = null; unbind?.(); host = null; captured = null
+    disposed = true; clearPending(); unbind?.(); host = null; captured.value = null
   })
   return {
     ...surface,
-    previewSrc: readonly(previewSrc),
+    previewSrc,
     captureOrigin,
     setMediaSuspended,
     enter(el: Element, done: () => void) {
       const token = ++revision
       currentKey = options.imageKey() ?? currentKey
-      leaving = false; bind(el as HTMLElement)
+      const element = el as HTMLElement
+      leaving = false; bind(element)
+      if (pending && options.active() && pending.key === currentKey && !prefersReducedMotion() && !document.hidden) {
+        pending.deadline = Math.min(pending.deadline, performance.now() + PENDING_WINDOW)
+        const remaining = pending.deadline - performance.now()
+        if (remaining > 0) {
+          if (pendingHost !== element) pendingHost?.removeAttribute('data-image-origin-pending')
+          pendingHost = element
+          element.setAttribute('data-image-origin-pending', '')
+          clearTimeout(pendingTimer)
+          pendingTimer = setTimeout(clearPending, remaining)
+        } else clearPending()
+      } else clearPending()
       surface.enter(el, done)
       tryEnter()
       void nextTick(() => { if (token === revision) tryEnter() })
     },
     leave(el: Element, done: () => void) {
       const token = ++revision
-      pending = null; leaving = true; unbind?.()
+      clearPending(); leaving = true; unbind?.()
+      // A native exit can inherit the entrance markers from its cloned dialog.
+      el.removeAttribute('data-image-origin-pending')
+      el.removeAttribute('data-image-origin-flying')
       // Native focus closes now; only the inert exit picture flies back.
       const image = el.querySelector<HTMLImageElement>(VIEWER_IMAGE_SELECTOR)
       const key = currentKey
       // Fall back to the current artwork when its clicked thumbnail has been recycled.
-      const source = captured?.key === key && captured.image?.isConnected ? captured.image
+      const source = captured.value?.key === key && captured.value.image?.isConnected ? captured.value.image
         : key == null ? null : options.source?.(key) ?? null
       if (image) void origin.leave(image, el as HTMLElement, source)
       else origin.cancel()
       surface.leave(el, () => {
         // A stale exit must not clear the next opening's warm frame or proxy.
-        if (token === revision) { origin.cancel(); host = null; captured = null; previewSrc.value = '' }
+        if (token === revision) { origin.cancel(); host = null; captured.value = null }
         done()
       })
+    },
+    dispose(el: Element) {
+      if (pendingHost === el) clearPending()
+      if (host === el && !leaving) origin.cancel()
+      surface.dispose(el)
     },
   }
 }

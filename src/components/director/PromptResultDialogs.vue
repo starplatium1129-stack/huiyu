@@ -4,7 +4,8 @@
   <Teleport to="body">
     <FluidTransition>
       <component :is="comparePanel" v-if="comparePanel && compareOpen && prevResult && lastResult"
-        :open="compareOpen" :previous="prevResult" :current="lastResult" @close="closeCompare" />
+        :open="compareOpen" :previous="prevResult" :current="lastResult" :saving="compareSaving"
+        @close="closeCompare" @save="saveCompareSnapshot" @apply-seed="applyCompareSeed" />
     </FluidTransition>
   </Teleport>
   <Teleport to="body">
@@ -42,7 +43,7 @@ import { useFocusTrap } from '@/composables/useFocusTrap'
 import type { PromptDialogBindings } from '@/composables/prompt/promptPanelBindings'
 import DeferredDialogHost from './DeferredDialogHost.vue'
 const props = defineProps<{ bindings: PromptDialogBindings }>()
-const { inpaintManagedStartAvailable, inpaintProvider, inpaintAutomaticMaskAvailable, inpaintAutomaticMaskStatus, generationBusy, inpaintPreparing, inpaintImageSource, prevResult, inpaintOpen, compareOpen, displayResultSeed, lastResult, closeCompare, negativePrompt, inpaintCharacter, handleInpaintSubmit } = props.bindings
+const { inpaintManagedStartAvailable, inpaintProvider, inpaintAutomaticMaskAvailable, inpaintAutomaticMaskStatus, generationBusy, inpaintPreparing, inpaintImageSource, prevResult, inpaintOpen, compareOpen, displayResultSeed, lastResult, closeCompare, compareSaving, saveCompareSnapshot, applyCompareSeed, negativePrompt, inpaintCharacter, handleInpaintSubmit } = props.bindings
 const inpaintDialog = ref<HTMLElement | null>(null), closeButton = ref<HTMLButtonElement | null>(null)
 const inpaintPanel = shallowRef<typeof import('@/components/AnimaInpaintModal.vue').default | null>(null)
 const comparePanel = shallowRef<Component | null>(null)

@@ -142,12 +142,6 @@ const toolsHovered = ref(false), toolsFocused = ref(false)
 const thumbFailed = ref(false), imageFailed = ref(false)
 const thumbLoaded = ref(false), imageLoaded = ref(false)
 const imagePlane = ref<HTMLElement | null>(null)
-const tilt = useArtworkTilt(imagePlane, () => !props.selectionMode && !props.confirmingDelete && (thumbLoaded.value || hasHdFrame.value))
-function openArtwork(event: MouseEvent) {
-  if (props.selectionMode) return
-  tilt.flatten()
-  emit('open', event)
-}
 const thumbAttempt = ref(0)
 let nextAttempt = 0
 type HdFrame = { url: string; attempt: number; upgrade: boolean }
@@ -156,6 +150,12 @@ const previousFrame = shallowRef<HdFrame>()
 const hdFrames = computed(() => [previousFrame.value, imageFailed.value ? undefined : currentFrame.value]
   .filter((frame): frame is HdFrame => Boolean(frame)))
 const hasHdFrame = computed(() => imageLoaded.value || Boolean(previousFrame.value))
+const tilt = useArtworkTilt(imagePlane, () => !props.selectionMode && !props.confirmingDelete && (thumbLoaded.value || hasHdFrame.value))
+function openArtwork(event: MouseEvent) {
+  if (props.selectionMode) return
+  tilt.flatten()
+  emit('open', event)
+}
 let alive = true
 onBeforeUnmount(() => { alive = false })
 watch([thumbUrl, () => props.cors], () => {

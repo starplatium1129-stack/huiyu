@@ -7,6 +7,7 @@
     :disabled="disabled"
     :aria-label="label || undefined"
     @pointerdown="startPress"
+    @pointerenter="prewarmKnob"
     @click.capture="onClickCapture"
     @update:model-value="onChange"
   >
@@ -14,6 +15,7 @@
       <span ref="fill" class="toggle-fill" />
       <SwitchThumb class="toggle-knob">
         <span
+          ref="knobSurface"
           class="toggle-knob-surface"
           :data-fluid-glass="pressing && !disabled ? 'clear' : undefined"
           :data-glass-droplet="pressing && !disabled ? '' : undefined"
@@ -29,11 +31,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useSlots } from 'vue'
+import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, useSlots, watch } from 'vue'
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
 import ArchiveIcon from './ArchiveIcon.vue'
-import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
-import { useToggleMotion } from '@/composables/useMotionPreference'
+import { canUseLiquidGlassMotion, glassOptics as vGlassOptics, prewarmGlassSurface } from '@/utils/fluidGlass'
+import { createFluidMotion, TOGGLE_SPRING } from '@/utils/fluidSpring'
 
 const slots = useSlots()
 const hasSlotContent = computed(() => Boolean(slots.default))
@@ -49,14 +51,25 @@ const props = withDefaults(defineProps<{
 
 const slider = ref<HTMLElement | null>(null)
 const fill = ref<HTMLElement | null>(null)
+const knobSurface = ref<HTMLElement | null>(null)
 const pressing = ref(false)
-type DragState = { id: number; startX: number; baseProgress: number; progress: number; dragged: boolean; rtl: boolean }
+type DragState = {
+  id: number; startX: number; baseProgress: number; progress: number; dragged: boolean; rtl: boolean
+  lastX: number; lastTime: number; vx: number; rubber: number; liquid: boolean
+}
 let drag: DragState | undefined
 let dragFrame = 0
+let motion: ReturnType<typeof createFluidMotion> | undefined
+let presentedProgress = Number(props.modelValue)
 let suppressClick = false
 let suppressTimer: ReturnType<typeof setTimeout> | undefined
 
+function prewarmKnob() {
+  if (!props.disabled) prewarmGlassSurface(knobSurface.value)
+}
+
 function paintProgress(progress: number) {
+  presentedProgress = progress
   const knob = slider.value?.lastElementChild as HTMLElement | undefined
   const off = knob?.children[1] as SVGElement | undefined
   const on = knob?.children[2] as SVGElement | undefined
@@ -66,31 +79,62 @@ function paintProgress(progress: number) {
   if (off) { off.style.opacity = String(1 - opacity); off.style.transform = `scale(${1 - .2 * progress})` }
   if (on) { on.style.opacity = String(opacity); on.style.transform = `scale(${.6 + .4 * progress}) rotate(${-30 * (1 - progress)}deg)` }
 }
+function animateProgress(progress: number) {
+  motion ??= createFluidMotion([presentedProgress], ([value]) => paintProgress(value), TOGGLE_SPRING.frequency, TOGGLE_SPRING.damping)
+  motion.to([progress])
+}
+function stopMotion() {
+  motion?.dispose()
+  motion = undefined
+}
+function resetProgress() {
+  paintProgress(Number(props.modelValue))
+}
 function onDragMove(event: PointerEvent) {
   if (!drag || event.pointerId !== drag.id) return
   const rawDx = event.clientX - drag.startX
   const dx = drag.rtl ? -rawDx : rawDx
+  if (drag.liquid) {
+    const dt = Math.max(1, event.timeStamp - drag.lastTime)
+    drag.vx = .35 * (event.clientX - drag.lastX) / dt + .65 * drag.vx
+    drag.lastX = event.clientX
+    drag.lastTime = event.timeStamp
+  }
   if (!drag.dragged) {
     if (Math.abs(rawDx) < 6) return
+    stopMotion()
+    drag.baseProgress = Math.max(0, Math.min(1, presentedProgress))
     drag.dragged = true
   }
-  drag.progress = Math.max(0, Math.min(1, drag.baseProgress + dx / 16))
+  const rawProgress = drag.baseProgress + dx / 16
+  drag.progress = Math.max(0, Math.min(1, rawProgress))
+  const over = (rawProgress - drag.progress) * (drag.rtl ? -16 : 16)
+  drag.rubber = 2.5 * over / (2.5 + Math.abs(over))
   if (!dragFrame) dragFrame = requestAnimationFrame(() => {
     dragFrame = 0
-    if (drag) paintProgress(drag.progress)
+    if (!drag) return
+    paintProgress(drag.progress)
+    const surface = knobSurface.value
+    if (!surface || !drag.liquid) return
+    if (!canUseLiquidGlassMotion()) { surface.style.removeProperty('transform'); drag.liquid = false; return }
+    const stretch = 1 + Math.min(1, Math.abs(drag.vx) / 1.4) * .14
+    surface.style.transform = `translate3d(${drag.rubber}px,0,0) scale(${1.22 * stretch},${1.04 / Math.sqrt(stretch)})`
   })
 }
 function endPress(event?: PointerEvent) {
+  if (event && event.pointerId !== drag?.id) return
   pressing.value = false
   window.removeEventListener('pointermove', onDragMove)
   window.removeEventListener('pointerup', endPress)
   window.removeEventListener('pointercancel', endPress)
   cancelAnimationFrame(dragFrame); dragFrame = 0
+  knobSurface.value?.style.removeProperty('transform')
   const current = drag
   drag = undefined
   if (!current?.dragged) return
-  if (event?.type === 'pointercancel') {
-    paintProgress(props.modelValue ? 1 : 0)
+  if (event?.type !== 'pointerup') {
+    if (event) animateProgress(Number(props.modelValue))
+    else resetProgress()
     return
   }
   suppressClick = true
@@ -98,16 +142,20 @@ function endPress(event?: PointerEvent) {
   suppressTimer = setTimeout(() => { suppressClick = false }, 80)
   const target = current.progress >= 0.5
   if (target !== props.modelValue) onChange(target)
-  else paintProgress(props.modelValue ? 1 : 0)
+  animateProgress(Number(props.modelValue))
 }
 function startPress(event: PointerEvent) {
-  if (props.disabled || event.button !== 0) return
+  if (props.disabled || drag || event.button !== 0) return
   pressing.value = true
   const rtl = slider.value ? getComputedStyle(slider.value).direction === 'rtl' : false
-  drag = { id: event.pointerId, startX: event.clientX, baseProgress: props.modelValue ? 1 : 0, progress: props.modelValue ? 1 : 0, dragged: false, rtl }
+  const progress = Number(props.modelValue)
+  drag = {
+    id: event.pointerId, startX: event.clientX, baseProgress: progress, progress, dragged: false, rtl,
+    lastX: event.clientX, lastTime: event.timeStamp, vx: 0, rubber: 0, liquid: canUseLiquidGlassMotion(),
+  }
   window.addEventListener('pointermove', onDragMove, { passive: true })
-  window.addEventListener('pointerup', endPress, { once: true })
-  window.addEventListener('pointercancel', endPress, { once: true })
+  window.addEventListener('pointerup', endPress)
+  window.addEventListener('pointercancel', endPress)
 }
 function onClickCapture(event: MouseEvent) {
   if (!suppressClick) return
@@ -116,8 +164,20 @@ function onClickCapture(event: MouseEvent) {
   event.preventDefault()
   event.stopPropagation()
 }
-onBeforeUnmount(() => { clearTimeout(suppressTimer); endPress() })
-useToggleMotion(() => props.modelValue, paintProgress)
+function stop() {
+  clearTimeout(suppressTimer)
+  suppressClick = false
+  endPress()
+  stopMotion()
+}
+onMounted(resetProgress)
+onActivated(resetProgress)
+onBeforeUnmount(stop)
+onDeactivated(stop)
+watch(() => props.disabled, disabled => { if (disabled) endPress() })
+watch(() => props.modelValue, value => {
+  if (!drag?.dragged && slider.value?.isConnected) animateProgress(Number(value))
+}, { flush: 'post' })
 
 const emit = defineEmits<{
   (event: 'update:modelValue', value: boolean): void

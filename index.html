@@ -16,7 +16,80 @@
     <link rel="stylesheet" href="/src/styles/first-paint.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- 真实首帧应用壳骨架：Vue 挂载后自动原子替换，桌面透明伴侣窗自动隐藏 -->
+      <div class="boot-shell" data-boot-skeleton aria-hidden="true">
+        <header class="boot-nav">
+          <span class="boot-nav-brand">绘遇 · HUIYU</span>
+          <div class="boot-nav-links">
+            <span class="boot-sk boot-pill"></span>
+            <span class="boot-sk boot-pill"></span>
+            <span class="boot-sk boot-pill"></span>
+            <span class="boot-sk boot-pill"></span>
+            <span class="boot-sk boot-pill"></span>
+          </div>
+          <div class="boot-nav-utils">
+            <span class="boot-sk boot-pill-sm"></span>
+            <span class="boot-sk boot-dot"></span>
+            <span class="boot-sk boot-dot"></span>
+          </div>
+        </header>
+        <div class="boot-view boot-view-home">
+          <div class="boot-home-hero">
+            <div class="boot-home-copy">
+              <span class="boot-sk boot-title"></span>
+              <span class="boot-sk boot-title-sub"></span>
+              <span class="boot-sk boot-cta"></span>
+              <span class="boot-sk boot-seg"></span>
+            </div>
+            <div class="boot-sk boot-hero-stage"></div>
+          </div>
+          <div class="boot-cards-3">
+            <span class="boot-sk boot-card"></span>
+            <span class="boot-sk boot-card"></span>
+            <span class="boot-sk boot-card"></span>
+          </div>
+        </div>
+        <div class="boot-view boot-view-director">
+          <div class="boot-dir-top">
+            <span class="boot-sk boot-dir-title"></span>
+            <span class="boot-sk boot-dir-tools"></span>
+          </div>
+          <div class="boot-dir-grid">
+            <div class="boot-sk boot-dir-rail"></div>
+            <div class="boot-sk boot-dir-stage"></div>
+            <div class="boot-sk boot-dir-rail"></div>
+          </div>
+        </div>
+        <div class="boot-view boot-view-gallery">
+          <div class="boot-dir-top">
+            <span class="boot-sk boot-dir-title"></span>
+            <span class="boot-sk boot-pill"></span>
+          </div>
+          <span class="boot-sk boot-toolbar"></span>
+          <div class="boot-gallery-grid">
+            <span class="boot-sk boot-gal-card is-tall"></span>
+            <span class="boot-sk boot-gal-card"></span>
+            <span class="boot-sk boot-gal-card is-tall"></span>
+            <span class="boot-sk boot-gal-card"></span>
+          </div>
+        </div>
+        <div class="boot-view boot-view-control">
+          <div class="boot-ctrl-rail">
+            <span class="boot-nav-brand">绘遇 · 控制面板</span>
+            <span class="boot-sk boot-ctrl-item"></span>
+            <span class="boot-sk boot-ctrl-item"></span>
+            <span class="boot-sk boot-ctrl-item"></span>
+            <span class="boot-sk boot-ctrl-item"></span>
+          </div>
+          <div class="boot-ctrl-main">
+            <span class="boot-sk boot-dir-title"></span>
+            <span class="boot-sk boot-ctrl-card"></span>
+            <span class="boot-sk boot-ctrl-card"></span>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

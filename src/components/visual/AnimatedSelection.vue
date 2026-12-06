@@ -18,9 +18,8 @@
 <script setup lang="ts">
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { frame, cancelFrame } from 'motion'
-import { createFluidMotion } from '@/utils/fluidSpring'
-import { SELECTION_SPRING } from '@/utils/fluidSpring'
-import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
+import { createFluidMotion, SELECTION_SPRING } from '@/utils/fluidSpring'
+import { canUseLiquidGlassMotion, glassOptics as vGlassOptics, prewarmGlassSurface } from '@/utils/fluidGlass'
 
 const props = withDefaults(defineProps<{
   target?: string
@@ -40,6 +39,7 @@ const highlight = ref<HTMLElement | null>(null)
 let resize: ResizeObserver | undefined
 let mutations: MutationObserver | undefined
 let fluid: ReturnType<typeof createFluidMotion> | undefined
+let settlingScrub = false
 let suspended = false
 let globalListenersBound = false
 type Measurement = { control: HTMLElement; x: number; y: number; width: number; height: number }
@@ -54,22 +54,26 @@ let liquidMoving = false
 const dropletActive = ref(false)
 let scrubbing = false
 let scrubFrame = 0
-let scrubTransform = ''
 let suppressOrigin: HTMLElement | null = null
 let suppressTimer: ReturnType<typeof setTimeout> | undefined
-let settleGuardTimer: ReturnType<typeof setTimeout> | undefined
-type ScrubBox = { el: HTMLElement; x: number; y: number; w: number; h: number }
+type ScrubBox = { el: HTMLElement; x: number; y: number; w: number }
+type ScrubPose = [x: number, y: number, width: number, height: number, sheen: number, sheenX: number]
 let scrubState: {
+  id: number
   startX: number
+  lastX: number
+  lastTime: number
+  vx: number
   offset: number
   parentLeft: number
   minX: number
   rightEdge: number
   baseW: number
-  baseY: number
+  baseH: number
   origin: HTMLElement | null
   controls: ScrubBox[]
   hovered: HTMLElement | null
+  pose?: ScrubPose
 } | null = null
 
 function supportsDropletVariant() {
@@ -80,7 +84,11 @@ function setLiquidMoving(next: boolean) {
   if (liquidMoving === next) return
   liquidMoving = next
   indicator.value?.toggleAttribute('data-liquid-moving', next)
-  dropletActive.value = next && supportsDropletVariant() && document.documentElement.dataset.glassMaterial === 'liquid'
+  dropletActive.value = next && supportsDropletVariant() && canUseLiquidGlassMotion()
+}
+
+function prewarmIndicator() {
+  if (!suspended && supportsDropletVariant() && parent?.matches('.studio-segments,.nav-links')) prewarmGlassSurface(indicator.value)
 }
 
 function keyboard(event: KeyboardEvent) {
@@ -146,8 +154,6 @@ function stopScrub() {
   window.removeEventListener('pointermove', onScrubMove)
   window.removeEventListener('pointerup', onScrubEnd)
   window.removeEventListener('pointercancel', onScrubCancel)
-  clearTimeout(settleGuardTimer)
-  settleGuardTimer = undefined
   scrubState = null
   scrubbing = false
 }
@@ -156,13 +162,16 @@ function preventSegmentDrag(event: DragEvent) {
 }
 function onScrubMove(event: PointerEvent) {
   const state = scrubState
-  const el = indicator.value
-  if (!state || !el) return
+  if (!state || event.pointerId !== state.id || !indicator.value) return
+  if (!canUseLiquidGlassMotion()) { onScrubCancel(); return }
+  const dt = Math.max(1, event.timeStamp - state.lastTime)
+  state.vx = .35 * (event.clientX - state.lastX) / dt + .65 * state.vx
+  state.lastX = event.clientX
+  state.lastTime = event.timeStamp
   if (!scrubbing) {
     if (Math.abs(event.clientX - state.startX) < 6) return
     scrubbing = true
-    fluid?.dispose()
-    fluid = undefined
+    disposeMotion()
     setLiquidMoving(true)
   }
   const localPointerX = event.clientX - state.parentLeft
@@ -177,56 +186,84 @@ function onScrubMove(event: PointerEvent) {
   }
   state.hovered = closest.el
   const pointerX = localPointerX - state.offset
-  const clampedX = Math.max(state.minX, Math.min(state.rightEdge - closest.w, pointerX))
-  const scaleX = (closest.w / Math.max(1, state.baseW)) * 1.03
-  scrubTransform = `translate(${clampedX}px,${closest.y}px) scale(${scaleX},1.06)`
+  const maxX = state.rightEdge - closest.w
+  const clampedX = Math.max(state.minX, Math.min(maxX, pointerX))
+  const over = pointerX - clampedX
+  const rubber = 14 * over / (14 + Math.abs(over))
+  const speed = Math.min(1, Math.abs(state.vx) / 1.4)
+  const stretchX = 1 + speed * .14
+  const squishY = 1 / Math.sqrt(stretchX)
+  state.pose = [clampedX + rubber, closest.y, closest.w * 1.04 * stretchX, state.baseH * 1.04 * squishY,
+    .24 + speed * .55, Math.sign(state.vx) * speed * 22]
   if (!scrubFrame) scrubFrame = requestAnimationFrame(() => {
     scrubFrame = 0
-    if (scrubbing && indicator.value) indicator.value.style.transform = scrubTransform
+    if (state.pose) paintScrubPose(state.pose, state.baseW, state.baseH)
   })
+}
+function paintScrubPose([x, y, width, height, sheen, sheenX]: ScrubPose, baseW: number, baseH: number) {
+  if (indicator.value) indicator.value.style.transform = `translate3d(${x}px,${y}px,0) scale(${width / baseW},${height / baseH})`
+  if (highlight.value) {
+    highlight.value.style.opacity = String(sheen)
+    highlight.value.style.transform = `translateX(${sheenX}%)`
+  }
+}
+function disposeMotion() {
+  fluid?.dispose()
+  fluid = undefined
+  settlingScrub = false
+}
+function finishScrubSettle() {
+  disposeMotion()
+  setLiquidMoving(false)
+}
+function retargetScrubSettle({ x, y, width, height }: Measurement) {
+  const el = indicator.value
+  if (!el) return
+  el.style.width = width + 'px'
+  el.style.height = height + 'px'
+  fluid?.to([x, y, width, height, 0, 0], !canUseLiquidGlassMotion(), finishScrubSettle)
+}
+function settleIndicatorFromScrub(pose: ScrubPose) {
+  if (!destination || document.hidden || !canUseLiquidGlassMotion()) {
+    snapIndicatorToDestination()
+    return
+  }
+  settlingScrub = true
+  fluid = createFluidMotion(pose, values => {
+    if (destination) paintScrubPose(values as ScrubPose, destination.width, destination.height)
+  }, SELECTION_SPRING.frequency, SELECTION_SPRING.damping)
+  retargetScrubSettle(destination)
 }
 function snapIndicatorToDestination() {
   setLiquidMoving(false)
   if (destination && indicator.value) {
     indicator.value.style.width = destination.width + 'px'
     indicator.value.style.height = destination.height + 'px'
-    indicator.value.style.transform = `translate(${destination.x}px,${destination.y}px) scale(1,1)`
+    paintScrubPose([destination.x, destination.y, destination.width, destination.height, 0, 0], destination.width, destination.height)
   }
 }
-function onScrubEnd() {
-  const wasScrubbing = scrubbing
-  const hovered = scrubState?.hovered ?? null
-  const origin = scrubState?.origin ?? null
+function onScrubEnd(event: PointerEvent) {
+  if (!scrubState || event.pointerId !== scrubState.id) return
+  const { hovered, origin, pose } = scrubState
   stopScrub()
-  if (!wasScrubbing) return
+  if (!pose) return
   const current = selectedElement()
   if (hovered && hovered !== current) {
     // Dispatch the target click BEFORE arming origin click suppression so we never
     // swallow our own programmatic commit; only a stray trailing click on origin is blocked.
     hovered.focus({ preventScroll: true })
     hovered.click()
-    if (origin && origin !== hovered) {
-      suppressOrigin = origin
-      clearTimeout(suppressTimer)
-      suppressTimer = setTimeout(() => { suppressOrigin = null }, 60)
-    }
-    settleGuardTimer = setTimeout(() => {
-      if (!scrubbing) {
-        setLiquidMoving(false)
-        refreshLayout()
-      }
-    }, 450)
-  } else {
-    if (origin) {
-      suppressOrigin = origin
-      clearTimeout(suppressTimer)
-      suppressTimer = setTimeout(() => { suppressOrigin = null }, 60)
-    }
-    snapIndicatorToDestination()
-    refreshLayout()
   }
+  if (origin && (hovered === current || origin !== hovered)) {
+    suppressOrigin = origin
+    clearTimeout(suppressTimer)
+    suppressTimer = setTimeout(() => { suppressOrigin = null }, 60)
+  }
+  settleIndicatorFromScrub(pose)
+  refreshLayout()
 }
-function onScrubCancel() {
+function onScrubCancel(event?: PointerEvent) {
+  if (event && event.pointerId !== scrubState?.id) return
   const wasScrubbing = scrubbing
   stopScrub()
   if (!wasScrubbing) return
@@ -243,12 +280,12 @@ function onParentClickCapture(event: MouseEvent) {
 }
 function pointer(event: PointerEvent) {
   keyboardInput = false
-  if (event.button !== 0 || !parent || !supportsDropletVariant()) return
+  if (event.button !== 0 || scrubState || suspended || !parent || !supportsDropletVariant()) return
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const isSegments = parent.classList.contains('studio-segments')
   const isNavLinks = parent.classList.contains('nav-links') && props.variant === 'pill'
   if (!isSegments && !isNavLinks) return
-  if (document.documentElement.dataset.glassMaterial !== 'liquid') return
+  if (!canUseLiquidGlassMotion()) return
   const controlSelector = isNavLinks ? ':scope > a' : 'button, [role="tab"], [role="radio"]'
   const controls = Array.from(parent.querySelectorAll<HTMLElement>(controlSelector)).filter(control =>
     !control.matches(':disabled') && control.getAttribute('aria-disabled') !== 'true' && control.offsetWidth > 0)
@@ -257,26 +294,30 @@ function pointer(event: PointerEvent) {
   const origin = event.target instanceof Element
     ? event.target.closest<HTMLElement>(isNavLinks ? 'a' : 'button, [role="tab"], [role="radio"]')
     : null
-  const boxes: ScrubBox[] = controls.map(el => ({ el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }))
+  const boxes: ScrubBox[] = controls.map(el => ({ el, x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth }))
   const minX = Math.min(...boxes.map(b => b.x))
   const rightEdge = Math.max(...boxes.map(b => b.x + b.w))
   const rect = parent.getBoundingClientRect()
   const activeBox = boxes.find(b => b.el === current) ?? boxes[0]
   scrubState = {
+    id: event.pointerId,
     startX: event.clientX,
+    lastX: event.clientX,
+    lastTime: event.timeStamp,
+    vx: 0,
     offset: Math.max(0, Math.min(activeBox.w, event.clientX - (rect.left + activeBox.x))),
     parentLeft: rect.left,
     minX,
     rightEdge,
     baseW: destination?.width || activeBox.w,
-    baseY: activeBox.y,
+    baseH: destination?.height || activeBox.el.offsetHeight || 1,
     origin,
     controls: boxes,
     hovered: current,
   }
   window.addEventListener('pointermove', onScrubMove, { passive: true })
-  window.addEventListener('pointerup', onScrubEnd, { once: true })
-  window.addEventListener('pointercancel', onScrubCancel, { once: true })
+  window.addEventListener('pointerup', onScrubEnd)
+  window.addEventListener('pointercancel', onScrubCancel)
 }
 function cancelScheduled() {
   cancelFrame(render)
@@ -284,12 +325,12 @@ function cancelScheduled() {
 }
 function onVisibilityChange() {
   if (typeof document !== 'undefined' && document.hidden) {
-    stopScrub()
+    onScrubCancel()
+    if (settlingScrub) snapIndicatorToDestination()
     stopObserving()
     cancelScheduled()
     setLiquidMoving(false)
-    fluid?.dispose()
-    fluid = undefined
+    disposeMotion()
   } else {
     startObserving()
   }
@@ -331,12 +372,11 @@ function resized(entries: ResizeObserverEntry[]) {
     const box = `${entry.contentRect.width}:${entry.contentRect.height}`
     const reflowed = parentBox !== '' && parentBox !== box
     parentBox = box
-    if (reflowed) {
+    if (reflowed && !scrubbing) {
       // A row/size change belongs to layout, not selection travel. Snap before
       // the next indicator paint and discard stale spring width/scale.
       cancelScheduled()
-      fluid?.dispose()
-      fluid = undefined
+      disposeMotion()
     }
   }
   // Sibling resizes can move the selection. Read only the active control after
@@ -380,8 +420,7 @@ function render() {
   if (!el || suspended || document.hidden) return
   if (!measurement) {
     setLiquidMoving(false)
-    fluid?.dispose()
-    fluid = undefined
+    disposeMotion()
     destination = null
     el.style.opacity = '0'
     return
@@ -389,7 +428,9 @@ function render() {
   const { x, y, width, height, control } = measurement
   const previous = destination
   destination = measurement
+  if (scrubbing) return
   if (previous && previous.x === x && previous.y === y && previous.width === width && previous.height === height) return
+  if (settlingScrub) { retargetScrubSettle(destination); return }
   el.style.width = width + 'px'
   el.style.height = height + 'px'
   el.style.opacity = '1'
@@ -415,7 +456,7 @@ function render() {
     // Light travels with the existing geometry spring and disappears when settled.
     // No timer, layout read, restarting keyframe or extra animation loop on rapid input.
     const energy = Math.min(1, Math.hypot(dx, targetY - top, (baseWidth - width) * 0.5, (baseHeight - height) * 0.5) / Math.max(40, baseWidth))
-    setLiquidMoving(liquid && !keyboardInput && energy > 0.14)
+    setLiquidMoving(liquid && !keyboardInput && energy > 0.14 && canUseLiquidGlassMotion())
     const light = highlight.value
     if (light) {
       light.style.opacity = String(energy * (liquid ? 0.85 : 0.42))
@@ -436,6 +477,7 @@ onMounted(() => {
   startObserving()
   parent.addEventListener('keydown', keyboard, true)
   parent.addEventListener('pointerdown', pointer, true)
+  parent.addEventListener('pointerenter', prewarmIndicator)
   parent.addEventListener('click', onParentClickCapture, true)
   parent.addEventListener('dragstart', preventSegmentDrag)
 })
@@ -452,8 +494,7 @@ onDeactivated(() => {
   stopObserving()
   cancelScheduled()
   setLiquidMoving(false)
-  fluid?.dispose()
-  fluid = undefined
+  disposeMotion()
 })
 watch(() => props.target, refreshLayout, { flush: 'post' })
 onUnmounted(() => {
@@ -463,11 +504,11 @@ onUnmounted(() => {
   unbindGlobalListeners()
   stopObserving()
   setLiquidMoving(false)
-  fluid?.dispose()
-  fluid = undefined
+  disposeMotion()
   cancelScheduled()
   parent?.removeEventListener('keydown', keyboard, true)
   parent?.removeEventListener('pointerdown', pointer, true)
+  parent?.removeEventListener('pointerenter', prewarmIndicator)
   parent?.removeEventListener('click', onParentClickCapture, true)
   parent?.removeEventListener('dragstart', preventSegmentDrag)
 })

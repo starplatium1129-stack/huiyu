@@ -6,12 +6,12 @@
     <GuestGuide v-if="!startupProfilePending" />
     <!-- 必须是真的 <main>：skip-link 指向这里，之前是 div，跳转链接落在一个普通容器上 -->
     <main id="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1" :aria-busy="startupProfilePending || !!pendingPath || undefined">
-      <p v-if="startupProfilePending" class="startup-profile-status" role="status">正在连接本机资料…</p>
+      <StudioPageSkeleton v-if="startupProfilePending" class="startup-profile-skeleton" variant="home" label="正在连接本机资料…" />
       <RouterView v-else v-slot="{ Component, route }">
         <Transition appear :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @enter-cancelled="onEnterCancelled" @leave-cancelled="onLeaveCancelled">
           <!-- 缓存页面的筛选、滚动与编辑状态；作品册停用时释放有缩略图的原图，
                仅为返回范围内缺少缩略图的作品保留原图预览。 -->
-          <KeepAlive :include="['SceneExplorerView', 'PopularSceneExplorerView', 'GalleryView', 'ShowcaseView', 'PromptBuilderView', 'VideoStudioView']" :max="3">
+          <KeepAlive :include="['HomeView', 'CharacterView', 'SceneExplorerView', 'PopularSceneExplorerView', 'GalleryView', 'ShowcaseView', 'PromptBuilderView', 'VideoStudioView', 'StyleView', 'LoraView', 'GuideView', 'ColorScriptView', 'ScenarioView']" :max="10">
             <component :is="Component" :key="route.path" class="route-view tw:min-w-0" :data-route-path="route.fullPath" />
           </KeepAlive>
         </Transition>
@@ -53,6 +53,7 @@ import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
 import AppNav from './AppNav.vue'
 import RouteAtmosphere from './visual/RouteAtmosphere.vue'
 import GuestGuide from './GuestGuide.vue'
+import StudioPageSkeleton from './ui/StudioPageSkeleton.vue'
 import { useRoute } from 'vue-router'
 import { computed } from 'vue'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
@@ -72,7 +73,7 @@ const currentYear = new Date().getFullYear()
 @reference "../assets/css/tailwind.css";
 .page-root { --app-navigation-visible-height:var(--app-navigation-height,80px); }
 .page-root:has(> .nav[data-scroll-hidden='true']) { --app-navigation-visible-height:0px; }
-.startup-profile-status { align-self:start; margin:var(--s-6) var(--workspace-gutter); color:var(--text-secondary); }
+.startup-profile-skeleton { align-self:start; padding-block:var(--s-4); }
 .page-main {
   overflow-x: clip;
 }

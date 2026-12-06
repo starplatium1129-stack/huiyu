@@ -5,8 +5,8 @@ import { listenMotionChanges, prefersReducedMotion } from './motionPreference'
 const SURFACE_SPRING = { stiffness: 300, damping: 28, mass: 1 } as const
 export const SURFACE_FREQUENCY = Math.sqrt(SURFACE_SPRING.stiffness / SURFACE_SPRING.mass) / (2 * Math.PI)
 export const SURFACE_DAMPING = SURFACE_SPRING.damping / (2 * Math.sqrt(SURFACE_SPRING.stiffness * SURFACE_SPRING.mass))
-export const SELECTION_SPRING = { frequency: 3.4, damping: .9 } as const
-export const TOGGLE_SPRING = { frequency: 2.4, damping: .92 } as const
+export const SELECTION_SPRING = { frequency: 3.7, damping: .78 } as const
+export const TOGGLE_SPRING = { frequency: 2.9, damping: .78 } as const
 export const GALLERY_SPRING = { frequency: 2.5, damping: .88 } as const
 
 /** Adapt Motion's generator to the mutable presentation captured by WAAPI owners. */

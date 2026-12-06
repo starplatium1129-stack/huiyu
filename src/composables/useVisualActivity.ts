@@ -10,7 +10,7 @@ export function useVisualActivity(target: Ref<HTMLElement | null>) {
   const visibility = useDocumentVisibility()
   const systemReduce = useMediaQuery('(prefers-reduced-motion: reduce)')
 
-  // Watch only ancestors, not the animated element's per-frame style/class changes.
+  // Only appearance settings can invalidate the effects' palette and motion preferences.
   const ancestors = computed(() => {
     const elements: HTMLElement[] = []
     let element = target.value?.parentElement ?? null
@@ -22,9 +22,13 @@ export function useVisualActivity(target: Ref<HTMLElement | null>) {
     if (root && !elements.includes(root)) elements.push(root)
     return elements
   })
-  useMutationObserver(ancestors, () => { appearanceRevision.value += 1 }, {
+  useMutationObserver(ancestors, mutations => {
+    if (mutations.some(({ target, attributeName, oldValue }) =>
+      attributeName && (target as HTMLElement).getAttribute(attributeName) !== oldValue)) appearanceRevision.value += 1
+  }, {
     attributes: true,
-    attributeFilter: ['data-motion', 'data-reduced-motion', 'data-theme', 'class', 'data-character',
+    attributeOldValue: true,
+    attributeFilter: ['data-motion', 'data-reduced-motion', 'data-theme', 'data-theme-style', 'data-theme-palette', 'data-character',
       'data-power-mode', 'data-reduced-glass', 'data-fluid-effects'],
   })
   useIntersectionObserver(target, entries => {
@@ -36,7 +40,8 @@ export function useVisualActivity(target: Ref<HTMLElement | null>) {
     void systemReduce.value
     void appearanceRevision.value
     // The application's explicit full/reduce setting takes precedence over the OS.
-    return prefersReducedMotion() || Boolean(target.value?.closest('[data-power-mode="efficiency"]'))
+    return prefersReducedMotion() || Boolean(target.value?.parentElement?.closest('[data-reduced-motion="true"]'))
+      || Boolean(target.value?.closest('[data-power-mode="efficiency"]'))
   })
   const lowEffects = computed(() => {
     void appearanceRevision.value

@@ -20,6 +20,7 @@ onUnmounted(() => { if (!leaving.size) surface.clear() })
 let interrupted: ReturnType<typeof surface.capture>
 function enter(el: Element, done: () => void) {
   const element = el as HTMLElement
+  if (element.style.display === 'none') { done(); return }
   element.inert = false
   element.removeAttribute('data-fluid-leaving')
   if (interrupted) { surface.adopt(el, interrupted); interrupted = undefined }

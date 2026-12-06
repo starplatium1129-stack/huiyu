@@ -3,13 +3,13 @@
     <button :ref="element => emit('close-button', element as HTMLButtonElement | null)" class="viewer-close" data-fluid-glass="clear" v-glass-optics type="button" aria-label="关闭" @click="emit('close')"><ArchiveIcon name="close" /></button>
     <button class="viewer-nav viewer-prev" data-fluid-glass="clear" v-glass-optics="hasPrevious" type="button" aria-label="上一幅" :disabled="!hasPrevious" @click="emit('select', index - 1)"><ArchiveIcon name="chevron-down" /></button>
     <slot name="image">
-      <GalleryOrbitStage v-if="!original && items[index]" :total="total" :items="items" :index="index" :active="active"
+      <component :is="orbitStageComp" v-if="!original && items[index] && orbitStageComp" :total="total" :items="items" :index="index" :active="active"
         :current-src="src" :preview-src="currentPreview" :card-urls="cardUrls" :thumb-urls="thumbUrls" :neighbor-urls="neighborUrls" :thumbnail-for="thumbnailFor" :load-failed="loadFailed" :reload="reload"
         :title="title" @select="emit('select', $event)" @load="emit('load')" @error="emit('error')" />
-      <ZoomableImageViewer v-else-if="src || currentPreview || loadFailed" :src="src || currentPreview" :preview-src="currentPreview" :image-key="items[index]?.id" :load-failed="loadFailed" :reload="reload"
+      <component :is="zoomableViewerComp" v-else-if="(src || currentPreview || loadFailed || items[index]) && zoomableViewerComp" :src="src || currentPreview" :preview-src="currentPreview" :image-key="items[index]?.id" :load-failed="loadFailed" :reload="reload"
         :alt="items[index] ? title(items[index]) : ''" @load="emit('load', $event)" @error="emit('error')">
         <template #fallback><div class="viewer-fallback"><ArchiveIcon name="image" /><span>图片暂时无法读取</span></div></template>
-      </ZoomableImageViewer>
+      </component>
       <div v-else class="viewer-fallback"><ArchiveIcon name="image" /></div>
     </slot>
     <button class="viewer-nav viewer-next" data-fluid-glass="clear" v-glass-optics="hasNext" type="button" aria-label="下一幅" :disabled="!hasNext" @click="emit('select', index + 1)"><ArchiveIcon name="chevron-down" /></button>
@@ -20,14 +20,26 @@
 </template>
 
 <script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id' | 'width' | 'height' | 'image_width' | 'image_height' | 'actual'>">
-import { computed, defineAsyncComponent } from 'vue'
+import { computed, shallowRef, type Component } from 'vue'
 import type { ArtworkRecord } from '@/types/artwork'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { loadAsyncPanel, peekAsyncPanel } from '@/utils/asyncPanelCache'
 import '@/assets/css/viewer.css'
 import '@/assets/css/gallery-viewer.css'
 
-const GalleryOrbitStage = defineAsyncComponent(() => import('./GalleryOrbitStage.vue'))
-const ZoomableImageViewer = defineAsyncComponent(() => import('@/components/visual/ZoomableImageViewer.vue'))
+const loadGalleryOrbitStage = () => import('./GalleryOrbitStage.vue') as Promise<{ default: Component }>
+const loadZoomableImageViewer = () => import('@/components/visual/ZoomableImageViewer.vue') as Promise<{ default: Component }>
+
+const initialOrbitStage = peekAsyncPanel(loadGalleryOrbitStage, 'gallery:orbit-stage')
+const initialZoomableViewer = peekAsyncPanel(loadZoomableImageViewer, 'gallery:zoomable-viewer')
+const orbitStageComp = shallowRef<Component | null>(initialOrbitStage)
+const zoomableViewerComp = shallowRef<Component | null>(initialZoomableViewer)
+if (!initialOrbitStage) {
+  void loadAsyncPanel(loadGalleryOrbitStage, 'gallery:orbit-stage').then(m => { orbitStageComp.value = m.default }).catch(() => {})
+}
+if (!initialZoomableViewer) {
+  void loadAsyncPanel(loadZoomableImageViewer, 'gallery:zoomable-viewer').then(m => { zoomableViewerComp.value = m.default }).catch(() => {})
+}
 
 const props = withDefaults(defineProps<{
   total?: number; items: T[]; index: number; active: boolean; original: boolean; src: string; previewSrc?: string;

@@ -1,6 +1,6 @@
 @reference "./tailwind.css";
 /* Atelier Liquid Glass: luminous crystal chrome, 0ms vector Fresnel rims,
-   single-pass BMP displacement refraction, and tactile droplet pills. */
+   cached BMP displacement refraction, and tactile droplet pills. */
 :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] {
   --material-fill:color-mix(in oklab,var(--bg-surface) calc(56% + var(--glass-tint,.35) * 26%),transparent);
   --material-menu-fill:color-mix(in oklab,var(--bg-surface) calc(68% + var(--glass-tint,.35) * 20%),transparent);
@@ -12,6 +12,7 @@
   --liquid-menu-blur:16px;
   --liquid-brightness:1.05;
   --liquid-clear-fill:color-mix(in oklab,var(--bg-deep) calc(22% + var(--glass-tint,.35) * 28%),transparent);
+  --liquid-droplet-fill:color-mix(in oklab,var(--liquid-clear-fill) 22%,transparent);
   --liquid-clear-fill-hover:color-mix(in oklab,var(--bg-surface) calc(32% + var(--glass-tint,.35) * 28%),transparent);
   --liquid-clear-edge:color-mix(in oklab,var(--on-art-primary) 28%,var(--border-soft));
   --liquid-clear-sheen-a:color-mix(in oklab,var(--on-art-primary) 16%,transparent);
@@ -42,6 +43,7 @@
     --material-heavy-dialog-fill:color-mix(in oklab,var(--on-art-primary) calc(92% + var(--glass-tint,.35) * 5%),transparent);
     --liquid-brightness:1.02;
     --liquid-clear-fill:color-mix(in oklab,var(--on-art-primary) calc(28% + var(--glass-tint,.35) * 28%),transparent);
+    --liquid-droplet-fill:color-mix(in oklab,var(--liquid-clear-fill) 28%,transparent);
     --liquid-clear-fill-hover:color-mix(in oklab,var(--on-art-primary) calc(42% + var(--glass-tint,.35) * 26%),transparent);
     --liquid-clear-edge:color-mix(in oklab,var(--ink-base) 16%,color-mix(in oklab,var(--on-art-primary) 74%,transparent));
     --liquid-clear-sheen-a:color-mix(in oklab,var(--on-art-primary) 34%,transparent);
@@ -111,7 +113,8 @@
   /* Lightweight inset specular rim (zero mask/blend offscreen pass). */
   body .fluid-glass-chrome::after {
     content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-    background:linear-gradient(135deg,color-mix(in oklab,var(--on-art-primary) 26%,transparent) 0%,transparent 44%,color-mix(in oklab,var(--on-art-primary) 12%,transparent) 100%);
+    background:radial-gradient(ellipse at var(--glass-light-x,18%) var(--glass-light-y,12%),var(--glass-light-rim,transparent),transparent 72%),
+      linear-gradient(135deg,color-mix(in oklab,var(--on-art-primary) 26%,transparent) 0%,transparent 44%,color-mix(in oklab,var(--on-art-primary) 12%,transparent) 100%);
     box-shadow:inset 1px 1px 0 color-mix(in oklab,var(--on-art-primary) 72%,transparent),inset -0.75px -0.75px 0 color-mix(in oklab,var(--on-art-primary) 34%,transparent),inset 0 0 0 1px color-mix(in oklab,var(--on-art-primary) 16%,transparent);
     opacity:var(--liquid-rim-opacity);
   }
@@ -139,8 +142,8 @@
 
   /* Tactile press physics & inner nested-glass suppression. */
   body :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass] { transition:transform var(--spring-press-duration) var(--spring-press-ease); }
-  body :is(.viewer-close,.viewer-nav)[data-fluid-glass]:active:not(:disabled) { transform:scale(1.06); transition-duration:var(--motion-press); transition-timing-function:var(--ease-out); }
-  body :is(.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled) { transform:scale(1.04,0.96); transition-duration:var(--motion-press); transition-timing-function:var(--ease-out); }
+  body :is(.viewer-close,.viewer-nav)[data-fluid-glass]:active:not(:disabled,[aria-disabled='true'],[data-disabled]) { transform:scale(1.045); transition-duration:var(--motion-press); transition-timing-function:var(--ease-out); }
+  body :is(.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled,[aria-disabled='true'],[data-disabled]) { transform:scale(1.035,0.975); transition-duration:var(--motion-press); transition-timing-function:var(--ease-out); }
   body .studio-select-content[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)) .studio-select-item[data-state='checked']:not([data-disabled]) { color:var(--text-primary); }
   body :is(.companion-toolbar,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments))) [data-fluid-glass]:where(:not([data-glass-droplet], [data-glass-lens], .gallery-toolbar *, .browse-toolbar *, .studio-segments)) {
     background:color-mix(in oklab,var(--bg-surface) 22%,transparent); box-shadow:inset 0 1px 0 var(--liquid-rim-ring); -webkit-backdrop-filter:none; backdrop-filter:none;
@@ -210,16 +213,21 @@
     body :is(.nav-links,.studio-segments[role]) .animated-selection[data-liquid-moving]:not(.animated-selection--underline):not(.animated-selection--bookmark),
     body [data-glass-droplet] {
       border-color:var(--liquid-rim-top);
-      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 52%,var(--liquid-clear-sheen-b) 100%),color-mix(in oklab,var(--liquid-clear-fill) 42%,transparent);
-      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 52%,var(--liquid-clear-sheen-b) 100%),var(--liquid-droplet-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-ring),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
     }
     body .studio-slider-root:not([data-disabled]) .studio-slider-thumb {
-      inline-size:26px; block-size:16px; border:1.5px solid var(--liquid-clear-edge); border-radius:var(--r-pill);
+      inline-size:26px; block-size:16px; border-width:1.5px; border-style:solid; border-radius:var(--r-pill);
+      /* Reka sets its centering transform inline. Keep that offset in the composed pose. */
+      transform:var(--reka-slider-thumb-transform) var(--studio-slider-thumb-pose,scale(1)) !important;
+    }
+    body .studio-slider-root:not([data-disabled]) .studio-slider-thumb:not([data-glass-droplet]) {
+      border-color:var(--liquid-clear-edge);
       background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 56%),var(--liquid-pill-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),var(--liquid-pill-shadow);
     }
     body .studio-slider-root.studio-slider-compact:not([data-disabled]) .studio-slider-thumb { inline-size:22px; block-size:14px; }
-    body .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:scale(1.36,1.24); z-index:var(--z-raised); }
+    body .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { --studio-slider-thumb-pose:scale(1.32,1.20); z-index:var(--z-raised); }
 
     body .studio-slider-input:not(:disabled)::-webkit-slider-thumb {
       inline-size:24px; block-size:16px; margin-block-start:calc((var(--slider-track-size) - 16px) / 2);
@@ -250,9 +258,9 @@
     }
     body .toggle-switch { --toggle-press-scale:1.32; }
     body .toggle-switch:not([data-disabled]) .toggle-slider { box-shadow:inset 0 1px 2px var(--liquid-track-inset),inset 0 0 0 1px var(--border-strong); }
-    body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob-surface {
-      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 60%),var(--liquid-clear-fill);
-      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 1px var(--liquid-clear-edge),var(--liquid-pill-shadow);
+    body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob-surface:not([data-glass-droplet]) {
+      background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 60%),var(--liquid-droplet-fill);
+      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-ring),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
     }
     body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob-surface:not(.fluid-glass-refractive) {
       -webkit-backdrop-filter:blur(2px) saturate(170%) brightness(var(--liquid-clear-brightness));
@@ -316,8 +324,8 @@
   .fluid-glass-optics { display:none; }
   :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled),
   .studio-slider-input:not(:disabled):active::-webkit-slider-thumb,
-  .studio-slider-input:not(:disabled):active::-moz-range-thumb,
-  .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:none; }
+  .studio-slider-input:not(:disabled):active::-moz-range-thumb { transform:none; }
+  .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:var(--reka-slider-thumb-transform) !important; }
   .image-compare-slider .compare-surface.is-dragging .compare-handle[data-fluid-glass='clear'] { transform:translate(-50%,-50%); }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -325,8 +333,8 @@
     .fluid-glass-optics { display:none; }
     :is(.viewer-close,.viewer-nav,.viewer-mode-switch,.directory-pocket,.studio-glass--interactive)[data-fluid-glass]:active:not(:disabled),
     .studio-slider-input:not(:disabled):active::-webkit-slider-thumb,
-    .studio-slider-input:not(:disabled):active::-moz-range-thumb,
-    .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:none; }
+    .studio-slider-input:not(:disabled):active::-moz-range-thumb { transform:none; }
+    .studio-slider-root:not([data-disabled]) .studio-slider-thumb.is-dragging { transform:var(--reka-slider-thumb-transform) !important; }
     .image-compare-slider .compare-surface.is-dragging .compare-handle[data-fluid-glass='clear'] { transform:translate(-50%,-50%); }
   }
 }

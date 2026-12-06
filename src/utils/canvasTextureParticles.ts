@@ -14,8 +14,10 @@ interface Options {
   onComplete?: () => void
   onHandoff?: () => void
 }
-const VERTEX = `#version 300 es
+const vertexSource = (columns: number, rows: number, overlap: number) => `#version 300 es
 precision highp float;
+const vec2 grid=vec2(${columns}.0,${rows}.0);
+const float tileOverlap=${overlap};
 uniform vec2 viewport;
 uniform vec4 imageRect;
 uniform vec2 orbitCenter;
@@ -36,7 +38,6 @@ out float rounding;
 flat out int band;
 float hash(float n){return fract(sin(n*127.13+19.7)*43758.5453);}
 void waitingPose(vec4 rect,float dust,out vec2 position,out vec2 dimensions,out float opacity,out float pigment,out float rounded,out float orientation){
- vec2 grid=vec2(132,192);
  float id=float(gl_InstanceID),seed=hash(id),lane=mod(id,3.0);
  vec2 cell=vec2(mod(id,grid.x),floor(id/grid.x));
  vec2 source=rect.xy+(cell+.5)/grid*rect.zw;
@@ -65,7 +66,7 @@ void waitingPose(vec4 rect,float dust,out vec2 position,out vec2 dimensions,out 
   vec2 wind=vec2(34.0+seed*49.0,-8.0-hash(id+7.0)*17.0);
   vec2 flutterDrift=vec2(sin(seed*21.0+flight*3.0),cos(seed*17.0+flight*2.2)*.5)*flight*flight*8.0;
   vec2 blown=source+wind*drift+flutterDrift;
-  vec2 dustSize=mix(rect.zw/grid*1.003,vec2(.65+seed*.7),grain);
+  vec2 dustSize=mix(rect.zw/grid*tileOverlap,vec2(.65+seed*.7),grain);
   float dustAlpha=1.0-smoothstep(.60+seed*.16,1.75+seed*.16,age);
   float join=clearing>.5?0.0:smoothstep(.55,2.0,dust);
   vec2 offset=blown-orbitCenter.xy;
@@ -76,7 +77,7 @@ void waitingPose(vec4 rect,float dust,out vec2 position,out vec2 dimensions,out 
 }
 void main(){
  vec2 corners[6]=vec2[6](vec2(0,0),vec2(1,0),vec2(0,1),vec2(0,1),vec2(1,0),vec2(1,1));
- vec2 corner=corners[gl_VertexID],grid=vec2(132,192);
+ vec2 corner=corners[gl_VertexID];
  float id=float(gl_InstanceID),seed=hash(id);band=int(mod(id,3.0));
  vec2 cell=vec2(mod(id,grid.x),floor(id/grid.x));uv=(cell+corner)/grid;local=corner*2.0-1.0;
  vec2 position,dimensions;float orientation;
@@ -90,7 +91,7 @@ void main(){
   vec2 target=imageRect.xy+(cell+.5)/grid*imageRect.zw;
   vec2 offset=position-target;
   position=mix(position,target,arrival)+vec2(-offset.y,offset.x)*sin(arrival*3.14159)*(.10+.04*float(band));
-  dimensions=mix(dimensions,imageRect.zw/grid*1.003,arrival);
+  dimensions=mix(dimensions,imageRect.zw/grid*tileOverlap,arrival);
   alpha=mix(alpha,1.0,arrival);
   mixColor*=1.0-smoothstep(.08,.82,arrival);
   rounding=max(rounding*(1.0-smoothstep(.3,1.0,arrival)),sin(arrival*3.14159)*.9);
@@ -145,9 +146,12 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
   if (!(bounds.width > 0 && bounds.height > 0)) return null
   if (image && (!image.complete || !image.naturalWidth || !image.naturalHeight)) return null
   if (!image && !options.generation) return null
+  const generation = Boolean(options.generation)
+  const columns = generation ? 96 : 132, rows = generation ? 144 : 192
+  const backingLimit = generation ? 640_000 : 900_000, scaleLimit = generation ? 1.35 : 1.6
   const canvas = document.createElement('canvas')
   function sizeBacking() {
-    const scale = Math.min(window.devicePixelRatio || 1, 1.6, 1440 / Math.max(bounds.width, bounds.height), Math.sqrt(900_000 / (bounds.width * bounds.height)))
+    const scale = Math.min(window.devicePixelRatio || 1, scaleLimit, 1440 / Math.max(bounds.width, bounds.height), Math.sqrt(backingLimit / (bounds.width * bounds.height)))
     canvas.width = Math.max(1, Math.floor(bounds.width * scale)); canvas.height = Math.max(1, Math.floor(bounds.height * scale))
   }
   sizeBacking()
@@ -166,7 +170,6 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
   let revealEffect: CanvasParticleReveal | null = null
   let departureRect: number[] | null = null, departureOpacity = 1
   let resultImage: HTMLImageElement | null = null
-  let waitingCleared = false
   const finish = () => {
     if (disposed) return
     disposed = true
@@ -192,7 +195,8 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
     }
     program = gl.createProgram()
     if (!program) throw new Error('Program unavailable')
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX)); gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT))
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource(columns, rows, generation ? 1.005 : 1.003)))
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT))
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Program linking failed')
     gl.useProgram(program)
@@ -277,12 +281,8 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
       }
       const orbitOpacity = reveal < 0 ? waitingOpacity() : departureOpacity * (1 - smoothGenerationPhase(0, .4, reveal))
       options.generation?.orbit()?.setOpacity(orbitOpacity)
-      // No invisible particle field is painted during the wait: the original
-      // Canvas lines, pinpoints and local bloom remain the only waiting visual.
-      if (options.generation && reveal < 0 && dustTime() < 0) {
-        if (!waitingCleared) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); waitingCleared = true }
-        return
-      }
+      // A fresh reveal surface starts empty until the decoded result is supplied.
+      if (options.generation && reveal < 0 && !image) return
       appearance(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
       // Both surfaces follow the live pose through departure and arrival;
       // freezing only the texture field makes their overlapping curves diverge.
@@ -292,7 +292,7 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
       gl.uniform1f(orbitOpacityUniform, 1 - orbitOpacity)
       gl.uniform1f(revealUniform, reveal)
       gl.uniform1f(dustUniform, dustTime())
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 132 * 192)
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, columns * rows)
     }
     function resize() {
       if (disposed) return
@@ -331,11 +331,11 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
           if (elapsed >= 2.4) { finish(); return }
           if (!handedOff && elapsed >= 1.65) { handedOff = true; options.onHandoff?.() }
         }
-        draw()
         if (options.generation && revealElapsed === null && dustTime() < 0) {
-          stopFrames?.()
-          stopFrames = null
+          finish()
+          return
         }
+        draw()
       } catch { finish() }
     }
     if (image) stopFrames = registerParticleFrame(advance)

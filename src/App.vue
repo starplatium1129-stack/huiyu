@@ -5,10 +5,10 @@
     <RouteRecoveryBanner />
     <DesktopUpdateBanner v-if="atelierWindow" />
     <div class="route-stage tw:relative tw:grid tw:[align-items:start] tw:min-w-0">
-      <p v-if="atelierWindow && !route.matched.length && !routeRecovery" class="startup-route-status" role="status">正在打开画室…</p>
+      <StudioPageSkeleton v-if="atelierWindow && !route.matched.length && !routeRecovery" class="startup-route-skeleton" variant="home" label="正在打开画室…" />
       <RouterView v-slot="{ Component }">
         <Transition appear :css="false" @before-enter="layoutMotion.onBeforeEnter" @enter="layoutMotion.onEnter" @leave="layoutMotion.onLeave" @enter-cancelled="layoutMotion.onEnterCancelled" @leave-cancelled="layoutMotion.onLeaveCancelled">
-          <KeepAlive include="AppLayout"><component :is="Component" v-if="!startupProfilePending || route.matched[0]?.path === '/'" :key="route.matched[0]?.path" :data-route-path="route.fullPath" /></KeepAlive>
+          <KeepAlive :include="['AppLayout', 'ControlView']"><component :is="Component" v-if="!startupProfilePending || route.matched[0]?.path === '/'" :key="route.matched[0]?.path" :data-route-path="route.fullPath" /></KeepAlive>
         </Transition>
       </RouterView>
     </div>
@@ -46,6 +46,7 @@ import GlobalSearch from '@/components/GlobalSearchHost.vue'
 import DesktopTitleBar from '@/components/DesktopTitleBar.vue'
 import RuntimeConnectionNotice from '@/components/RuntimeConnectionNotice.vue'
 import RouteRecoveryBanner from '@/components/RouteRecoveryBanner.vue'
+import StudioPageSkeleton from '@/components/ui/StudioPageSkeleton.vue'
 import { useRouteTransition } from '@/composables/useRouteTransition'
 import { routeRecovery } from '@/router/navigationRequests'
 import { isLocalStudioHost, offHostEvent, onHostEvent } from '@/platform/desktop/hostApi'

@@ -25,6 +25,17 @@ export function useOriginalImage() {
     objectUrl = ''; url.value = ''
   }
   function release() { stop(); clearImage(); error.value = '' }
+  function adopt(nextUrl: string, owned = true) {
+    stop()
+    if (disposed || !attached || !nextUrl) {
+      if (owned && nextUrl.startsWith('blob:')) URL.revokeObjectURL(nextUrl)
+      return
+    }
+    clearImage()
+    error.value = ''
+    objectUrl = owned && nextUrl.startsWith('blob:') ? nextUrl : ''
+    url.value = nextUrl
+  }
   async function load(input: OriginalRead): Promise<void> {
     stop()
     if (disposed || !attached || !input.current()) return
@@ -69,5 +80,5 @@ export function useOriginalImage() {
   onDeactivated(() => { attached = false; release() })
   onActivated(() => { attached = true })
   onScopeDispose(() => { disposed = true; stopRuntime(); release() })
-  return { url, error, loading, session, load, stop, release }
+  return { url, error, loading, session, load, adopt, stop, release }
 }

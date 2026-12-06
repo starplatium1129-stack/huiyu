@@ -1,8 +1,31 @@
 import type { ObjectDirective } from 'vue'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
+import { prefersReducedMotion } from './motionPreference'
 
 const surfaces = new Set<HTMLElement>()
 const observers = new Set<(element: HTMLElement, mounted: boolean) => void>()
+let renderer: ReturnType<typeof import('./fluidGlassRenderer').mountFluidGlass> | undefined
+let glassFallbacks: MediaQueryList[] | undefined
+
+function fallbackQueries() {
+  return glassFallbacks ??= ['(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)']
+    .map(query => window.matchMedia(query))
+}
+
+function allowsLiquidGlass() {
+  const { glassMaterial, fluidEffects, reducedGlass, themeStyle } = document.documentElement.dataset
+  return glassMaterial === 'liquid' && fluidEffects !== 'low' && reducedGlass !== 'true' && themeStyle !== 'terraria'
+    && !fallbackQueries().some(query => query.matches)
+}
+
+export function canUseLiquidGlassMotion() {
+  return typeof document !== 'undefined' && allowsLiquidGlass()
+    && document.documentElement.dataset.reducedMotion !== 'true' && !prefersReducedMotion()
+}
+
+export function prewarmGlassSurface(element: HTMLElement | null) {
+  if (element && renderer && canUseLiquidGlassMotion()) renderer.prewarmGlassElement(element)
+}
 
 function update(element: HTMLElement, enabled: boolean) {
   if (enabled === surfaces.has(element)) return
@@ -31,18 +54,14 @@ export function installFluidGlass(): () => void {
   if (installed) return installed
   if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return () => {}
   const root = document.documentElement
-  const queries = ['(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)']
-    .map(query => window.matchMedia(query))
-  let renderer: ReturnType<typeof import('./fluidGlassRenderer').mountFluidGlass> | undefined
+  const queries = fallbackQueries()
   let disposed = false
   let visible = !document.hidden
   let mount: typeof import('./fluidGlassRenderer').mountFluidGlass | undefined
   let loading = false
   function reconcile() {
     if (disposed) return
-    const enabled = root.dataset.glassMaterial === 'liquid' && root.dataset.fluidEffects !== 'low'
-      && root.dataset.reducedGlass !== 'true' && !queries.some(query => query.matches)
-    if (!enabled) { renderer?.stop(); renderer = undefined; return }
+    if (!allowsLiquidGlass()) { renderer?.stop(); renderer = undefined; return }
     if (mount) {
       if (visible) renderer ??= mount()
       renderer?.setPaused(!visible)
@@ -54,7 +73,7 @@ export function installFluidGlass(): () => void {
     }
   }
   const preferences = new MutationObserver(reconcile)
-  preferences.observe(root, { attributes: true, attributeFilter: ['data-glass-material', 'data-fluid-effects', 'data-reduced-glass'] })
+  preferences.observe(root, { attributes: true, attributeFilter: ['data-glass-material', 'data-fluid-effects', 'data-reduced-glass', 'data-theme-style'] })
   queries.forEach(query => query.addEventListener('change', reconcile))
   const stopVisibility = observeWindowVisibility(value => { visible = value; reconcile() })
   installed = () => {

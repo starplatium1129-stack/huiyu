@@ -1,13 +1,31 @@
 // Runs before the application bundle so the saved theme also applies to the loading frame.
 // Both the gateway path and the bundled hash route need the first-paint theme.
 const startupRoute = (location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname)
-  .split('?')[0]?.replace(/\/+$/, '')
+  .split('?')[0]?.replace(/\/+$/, '') || '/'
 const startupDesktop = '__TAURI_INTERNALS__' in window || 'companionDesktop' in window
 if (startupDesktop && (startupRoute === '/companion' || startupRoute === '/companion.html' || startupRoute === '/companion-chat')) {
   document.documentElement.classList.add('companion-mode', 'companion-desktop');
 } else if (startupDesktop) {
   document.documentElement.classList.add('aics-desktop-shell');
 }
+// Match the static first-paint skeleton layout to the active route before JS arrives.
+let effectiveBootRoute = startupRoute
+if (startupDesktop && startupRoute === '/') {
+  try {
+    const startPref = localStorage.getItem('huiyu.desktop.startPage') || ''
+    const lastPref = localStorage.getItem('huiyu.desktop.lastPage') || ''
+    const predicted = startPref === 'last' ? lastPref : startPref
+    if (predicted && predicted.startsWith('/')) effectiveBootRoute = predicted.split('?')[0]?.replace(/\/+$/, '') || '/'
+  } catch { /* Ignore storage restrictions before hydration. */ }
+}
+document.documentElement.dataset.bootRoute =
+  effectiveBootRoute === '/prompt-builder' || effectiveBootRoute === '/qwen-studio' || effectiveBootRoute === '/moss-studio'
+    ? 'director'
+    : effectiveBootRoute === '/gallery'
+      ? 'gallery'
+      : effectiveBootRoute === '/control'
+        ? 'control'
+        : 'home'
 // Default to inexpensive material before any app CSS or effect installation.
 document.documentElement.dataset.glassMaterial = 'light';
 document.documentElement.dataset.themeStyle = 'atelier';

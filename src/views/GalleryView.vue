@@ -22,8 +22,8 @@
       <AnimatedSelection />
       <button class="gallery-filter" :class="{ active: !albumsOpen && !favoriteOnly && !trashMode && !projectFilter && !characterFilter }" type="button"
         :aria-pressed="!albumsOpen && !favoriteOnly && !trashMode && !projectFilter && !characterFilter" @click="trashMode && toggleTrashMode(); showAllWorks()">全部作品</button>
-      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter)" @click="showAlbumOverview('characters')"><ArchiveIcon name="character" />按角色 <span>{{ characterAlbums.length }}</span></button>
-      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter)" @click="showAlbumOverview('albums')"><ArchiveIcon name="book" />按画册 <span>{{ albums.length }}</span></button>
+      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('characters')"><ArchiveIcon name="character" />按角色 <span>{{ characterAlbums.length }}</span></button>
+      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('albums')"><ArchiveIcon name="book" />按画册 <span>{{ albums.length }}</span></button>
       <button v-show="!albumsOpen" class="gallery-filter" :class="{ active: favoriteOnly && !trashMode }" type="button" :aria-pressed="favoriteOnly && !trashMode" @click="favoriteOnly = trashMode || !favoriteOnly; trashMode && toggleTrashMode()">
         <ArchiveIcon name="love" /> 收藏 {{ favoriteCount }}{{ galleryIndexLoading ? '+' : '' }}
       </button>
@@ -36,7 +36,7 @@
         @apply="applyFilterSnapshot" @reset="resetGalleryFilters" @save="newSmartAlbum" @edit="editSmartAlbum(projectFilter)" />
     </div>
     <div v-show="albumsOpen" v-content-motion:up.defer="albumsOpen && albumSection" ref="albumRoot" class="gallery-album-overview" tabindex="-1">
-      <AsyncPanel v-if="visitedPanels.albums" :loader="loadAlbumOverview" label="画册概览" v-slot="{ component }"><component :is="component" :albums="albumSection === 'characters' ? characterAlbums : albums" :selected-id="selection" :characters="albumSection === 'characters'" :loading="galleryLoading" :index-loading="galleryIndexLoading" :error="galleryError" :busy="saving" :has-history="!!libraryTotal" @select="openCollection" @edit="editSmartAlbum" @remove="removeSmartAlbum" @smart="newSmartAlbum" @manual="startAlbumSelection" @retry="loadGalleryStorage" @images="showAllWorks" @visible="visibleAlbumIds = $event" /></AsyncPanel>
+      <AsyncPanel v-if="visitedPanels.albums" :loader="loadAlbumOverview" cache-key="gallery:albums" skeleton="cards" label="画册概览" v-slot="{ component }"><component :is="component" :albums="albumSection === 'characters' ? characterAlbums : albums" :selected-id="selection" :characters="albumSection === 'characters'" :loading="galleryLoading" :index-loading="galleryIndexLoading" :error="galleryError" :busy="saving" :has-history="!!libraryTotal" @select="openCollection" @edit="editSmartAlbum" @remove="removeSmartAlbum" @smart="newSmartAlbum" @manual="startAlbumSelection" @retry="loadGalleryStorage" @images="showAllWorks" @visible="visibleAlbumIds = $event" /></AsyncPanel>
     </div>
     <div v-show="!albumsOpen" v-content-motion:fade.defer="!albumsOpen && (trashMode ? 'trash' : 'works')" class="gallery-image-browse">
     <div ref="imageHeading" class="gallery-summary" aria-live="polite" tabindex="-1">
@@ -51,7 +51,7 @@
     <div v-if="selectMode" class="gallery-bulkbar" role="region" aria-label="批量操作">
       <span class="gallery-bulk-count" aria-live="polite"><ArchiveIcon name="success" />已选 <strong>{{ selectedIds.size }}</strong><span>/ {{ visible.length }}</span></span>
       <span class="gallery-bulk-actions">
-        <button class="btn btn-primary btn-sm" type="button" :disabled="selectedIds.size < 2 || selectedIds.size > 4" @click="compareSelected">对比挑选 (2–4)</button>
+        <button class="btn btn-primary btn-sm" type="button" :disabled="selectedIds.size < 2 || selectedIds.size > 4" @pointerenter="prewarmCompare" @focus="prewarmCompare" @click="compareSelected">对比挑选 (2–4)</button>
         <StudioCheckbox :checked="allVisibleSelected" :indeterminate="!allVisibleSelected && visible.some(item => selectedIds.has(item.id))"
           :disabled="!visible.length || galleryIndexLoading || !!galleryError" label="全选当前作品" @update:checked="selectAllVisible">{{ galleryIndexLoading ? '正在加载…' : '全选当前' }}</StudioCheckbox>
         <!-- Keep the confirmation opener focusable while busy; bulkDelete guards re-entry. -->
@@ -78,13 +78,11 @@
         @back-to-gallery="toggleTrashMode()"
       /></KeepAlive>
       <template v-if="!trashMode">
-      <ArchiveStatePanel
+      <StudioPageSkeleton
         v-if="galleryLoading"
         class="gallery-loading-wall"
-        kind="loading"
-        heading-level="h2"
-        :character="activeStudioCharacter"
-        title="正在读取本地作品档案"
+        variant="gallery"
+        label="正在读取本地作品档案"
       />
       <ArchiveStatePanel
         v-if="galleryError"
@@ -134,7 +132,8 @@
                 :cors="runtimeResourceCors()" :missing="missingImageIds.has(item.id)"
                 :selection-mode="selectMode" :selected="selectedIds.has(item.id)"
                 :confirming-delete="pendingDeleteId === item.id" :deleting="pendingDeleteId === item.id && deleting"
-                @select="toggleSelect(item.id, $event)" @open="openFromCard(indexOf(item), $event)"
+                @select="toggleSelect(item.id, $event)" @open="openCardWithTransition(indexOf(item), $event)"
+                @pointerenter.passive="onCardHover(item, $event)" @pointerleave.passive="onCardLeave" @pointerdown.passive="onCardPress(item)"
                 @favorite="toggleFavorite(item)" @request-delete="pendingDeleteId = item.id" @cancel-delete="pendingDeleteId = null"
                 @delete="confirmDelete(item)" @measure="measure(item, $event)" @load="onHdLoad(item, $event)" @retry="retryCardImage(item)"
                 @thumbnail-error="discardBrokenThumbnail(item)" @image-error="discardBrokenDerivative(item)"
@@ -167,9 +166,9 @@
           aria-label="作品观赏模式"
           ref="viewerEl"
         >
-      <ArtworkViewerStage v-if="displayedCurrent" :total="visibleTotal" :items="visible" :index="displayedIndex" :active="viewerIndex >= 0 && !idleMediaSuspended" :original="originalViewer"
+      <component :is="viewerStageComp" v-if="displayedCurrent && viewerStageComp" :total="visibleTotal" :items="visible" :index="displayedIndex" :active="viewerIndex >= 0 && !idleMediaSuspended" :original="originalViewer"
         :src="viewerUrl" :preview-src="viewerSurface.previewSrc.value" :card-urls="cardUrls" :thumb-urls="thumbUrls" :neighbor-urls="neighborPreviews" :load-failed="viewerLoadFailed" :reload="retryViewerImage"
-        :title="item => sceneTitle(item.scene, item)" @select="openViewer" @close="closeViewer" @close-button="closeBtn = $event"
+        :title="(item: ArtworkRecord) => sceneTitle(item.scene, item)" @select="openViewer" @close="closeViewer" @close-button="closeBtn = $event"
         @toggle-original="toggleOriginalViewer" @dismiss-info="closeInfoDrawer">
         <template v-if="(compareMode && hasComparableImage && viewerUrl) || (gestureViewer && current)" #image>
           <div v-if="compareMode && hasComparableImage && viewerUrl" class="viewer-compare-host">
@@ -191,7 +190,7 @@
         </StudioTooltip>
         <button ref="infoToggleBtn" class="viewer-info-toggle" data-fluid-glass="clear" v-glass-optics type="button" aria-label="作品信息" aria-controls="viewer-info" :aria-expanded="infoOpen" @click="toggleInfoDrawer"><ArchiveIcon name="info" /></button>
         </template>
-      </ArtworkViewerStage>
+      </component>
 
       <aside
         id="viewer-info"
@@ -279,7 +278,8 @@
 
 <script setup lang="ts">
 import '@/assets/css/viewer.css'
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, onMounted, onUnmounted, shallowRef, watch, type Component } from 'vue'
+import type { ArtworkRecord } from '@/types/artwork'
 import { runtimeResourceCors } from '@/platform/runtimeUrl'
 import { contentMotion as vContentMotion } from '@/directives/contentMotion'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
@@ -296,13 +296,18 @@ import GalleryArtworkCard from '@/components/gallery/GalleryArtworkCard.vue'
 import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
 import GalleryArtworkTags from '@/components/gallery/GalleryArtworkTags.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
+import StudioPageSkeleton from '@/components/ui/StudioPageSkeleton.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import galleryEmptyOriginal from '@/assets/illustrations/atelier-gallery-1408.webp'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 import { useGalleryViewController } from '@/composables/gallery/useGalleryViewController'
+import { loadAsyncPanel, peekAsyncPanel, prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 
-const ArtworkViewerStage = defineAsyncComponent(() => import('@/components/gallery/ArtworkViewerStage.vue'))
+const loadViewerStage = () => import('@/components/gallery/ArtworkViewerStage.vue')
+const loadOrbitStage = () => import('@/components/gallery/GalleryOrbitStage.vue')
+const loadZoomableViewer = () => import('@/components/visual/ZoomableImageViewer.vue')
+const viewerStageComp = shallowRef<Component | null>(peekAsyncPanel(loadViewerStage, 'gallery:viewer-stage'))
 const GalleryBackupTools = defineAsyncComponent(() => import('@/components/gallery/GalleryBackupTools.vue'))
 const GalleryOrganization = defineAsyncComponent(() => import('@/components/gallery/GalleryOrganization.vue'))
 const GalleryTrashWall = defineAsyncComponent(() => import('@/components/gallery/GalleryTrashWall.vue'))
@@ -311,6 +316,54 @@ const ImageCompareSlider = defineAsyncComponent(() => import('@/components/visua
 const loadCandidateCompare = () => import('@/components/gallery/CandidateCompare.vue')
 const loadAlbumOverview = () => import('@/components/gallery/GalleryAlbumOverview.vue')
 const loadAlbumEditor = () => import('@/components/gallery/GallerySmartAlbumEditor.vue')
+function prewarmAlbumOverview() { prefetchAsyncPanel(loadAlbumOverview, 'gallery:albums') }
+function prewarmCompare() { prefetchAsyncPanel(loadCandidateCompare) }
+function prewarmViewerBundle() {
+  void loadAsyncPanel(loadViewerStage, 'gallery:viewer-stage').then(m => { viewerStageComp.value = m.default }).catch(() => {})
+  prefetchAsyncPanel(loadOrbitStage, 'gallery:orbit-stage')
+  prefetchAsyncPanel(loadZoomableViewer, 'gallery:zoomable-viewer')
+}
+async function ensureViewerBundleReady() {
+  if (viewerStageComp.value && peekAsyncPanel(loadOrbitStage, 'gallery:orbit-stage') && peekAsyncPanel(loadZoomableViewer, 'gallery:zoomable-viewer')) return
+  const [stageMod] = await Promise.all([
+    loadAsyncPanel(loadViewerStage, 'gallery:viewer-stage'),
+    loadAsyncPanel(loadOrbitStage, 'gallery:orbit-stage'),
+    loadAsyncPanel(loadZoomableViewer, 'gallery:zoomable-viewer'),
+  ])
+  viewerStageComp.value = stageMod.default
+}
+let hoverPrefetchTimer: ReturnType<typeof setTimeout> | undefined
+function onCardHover(item: ArtworkRecord, event: PointerEvent) {
+  if (event.pointerType === 'touch' || selectMode.value) return
+  prewarmViewerBundle()
+  clearTimeout(hoverPrefetchTimer)
+  hoverPrefetchTimer = setTimeout(() => {
+    hoverPrefetchTimer = undefined
+    prefetchViewerImage(item)
+  }, 65)
+}
+function onCardLeave() {
+  clearTimeout(hoverPrefetchTimer)
+  hoverPrefetchTimer = undefined
+}
+function onCardPress(item: ArtworkRecord) {
+  if (selectMode.value) return
+  clearTimeout(hoverPrefetchTimer)
+  hoverPrefetchTimer = undefined
+  prewarmViewerBundle()
+  prefetchViewerImage(item)
+}
+function openCardWithTransition(index: number, event: MouseEvent) {
+  void openFromCard(index, event, ensureViewerBundleReady)
+}
+let stopGalleryPrewarm = () => {}
+onMounted(() => {
+  stopGalleryPrewarm = scheduleIdlePrewarm([prewarmViewerBundle, prewarmAlbumOverview], 120, 60)
+})
+onUnmounted(() => {
+  clearTimeout(hoverPrefetchTimer)
+  stopGalleryPrewarm()
+})
 const galleryEmptyArt = useThemeIllustration(galleryEmptyOriginal, 'collection')
 
 const {
@@ -320,6 +373,7 @@ const {
   startAlbumSelection, refinement, selectionToggle, finishSelection, filterByTag,
   displayedCurrent, displayedIndex, finishViewerClose,
 } = useGalleryViewController()
+watch(displayedCurrent, value => { if (value && !viewerStageComp.value) prewarmViewerBundle() }, { immediate: true, flush: 'sync' })
 
 const { PhotoSwipeStage, gestureViewer, gestureLoading, gestureError, failGesture, toggleGesture } = gesture
 
@@ -334,7 +388,7 @@ const {
   galleryError, canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage,
   comparisonMarksReading, history, resetGalleryFilters, masonryGroups, scheduleWallScan, retryCardImage,
   columnCount, pendingDeleteId, ratioOf, deleting, confirmDelete, sceneTitle, toggleFavorite,
-  toggleSelect, openViewer, indexOf, thumbUrls, measure, cardUrls, onHdLoad, missingImageIds, discardBrokenThumbnail, discardBrokenDerivative,
+  toggleSelect, openViewer, prefetchViewerImage, indexOf, thumbUrls, measure, cardUrls, onHdLoad, missingImageIds, discardBrokenThumbnail, discardBrokenDerivative,
   formatDate, stamp, hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden,
   toggleInfoDrawer, closeInfoDrawer, closeViewer, compareMode, hasComparableImage, viewerUrl,
   viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel,

@@ -48,8 +48,11 @@
         <RouterLink to="/gallery" class="link">查看全部 →</RouterLink>
       </div>
       <div ref="recentGrid" class="recent-grid stagger-container">
-        <ArchiveStatePanel v-if="(recentWorksLoading && !recentWorks.length) || recentWorksError" class="recent-empty-state" compact :kind="recentWorksLoading ? 'loading' : 'error'" :title="recentWorksLoading ? '正在更新最近创作…' : '最近创作暂未更新'" :message="recentWorksError">
-          <button v-if="recentWorksError" type="button" class="btn btn-ghost" @click="retryRecentWorks"><ArchiveIcon name="refresh" />重新加载</button>
+        <template v-if="recentWorksLoading && !recentWorks.length">
+          <StudioSkeleton v-for="n in 3" :key="n" variant="card" :label="n === 1 ? '正在更新最近创作…' : undefined" />
+        </template>
+        <ArchiveStatePanel v-else-if="recentWorksError" class="recent-empty-state" compact kind="error" title="最近创作暂未更新" :message="recentWorksError">
+          <button type="button" class="btn btn-ghost" @click="retryRecentWorks"><ArchiveIcon name="refresh" />重新加载</button>
         </ArchiveStatePanel>
         <button
           v-for="h in recentWorks"
@@ -187,6 +190,7 @@ import HomeArtJournal from '@/components/home/HomeArtJournal.vue'
 import HomeArtworkCover from '@/components/home/HomeArtworkCover.vue'
 import HomeChibiStrip from '@/components/home/HomeChibiStrip.vue'
 import StudioActionLink from '@/components/ui/StudioActionLink.vue'
+import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'

@@ -51,10 +51,15 @@ export function smoothGenerationPhase(start: number, end: number, value: number)
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)))
   return t * t * (3 - 2 * t)
 }
-export function generationOrbitPose(width: number, height: number, progress: number, time: number, rotation: number): GenerationOrbitPose {
-  const formed = smoothGenerationPhase(.06, .72, progress), finishing = smoothGenerationPhase(.68, .99, progress)
-  const radius = Math.min(width * .34, height * .38, 136) * (1 - formed * .14 - finishing * .28)
-  return { radius, formed, finishing, time, rotation }
+export function generationOrbitPose(width: number, height: number, progress: number, time: number, rotation: number,
+  pose: GenerationOrbitPose = { radius: 0, formed: 0, finishing: 0, time: 0, rotation: 0 },
+): GenerationOrbitPose {
+  pose.formed = smoothGenerationPhase(.06, .72, progress)
+  pose.finishing = smoothGenerationPhase(.68, .99, progress)
+  pose.radius = Math.min(width * .34, height * .38, 136) * (1 - pose.formed * .14 - pose.finishing * .28)
+  pose.time = time
+  pose.rotation = rotation
+  return pose
 }
 export function generationOrbitPoint(angle: number, _band: number, pose: GenerationOrbitPose, radial = .65, phase = 0) {
   const { radius, finishing, time } = pose

@@ -10,7 +10,7 @@ import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks
 import type { useDirectorDerived } from '@/composables/scene/directorScenes'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
-import type { useCompareSnapshots, ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
+import type { useCompareSnapshots, CompareSide, ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
 import { useTaskCenter } from '@/composables/useTaskCenter'
 import type { useUnifiedPromptAssembly } from '@/composables/useUnifiedPromptAssembly'
 import type { DrawEngine } from '@/storage/settingsRepository'
@@ -227,6 +227,9 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
   inpaintImageSource: Readonly<Ref<InpaintSource>>
   negativePrompt: Assembly['negativePrompt']
   closeCompare: Compare['close']
+  compareSaving: Readonly<Ref<Record<CompareSide, boolean>>>
+  saveCompareSnapshot: (side: CompareSide) => Promise<void>
+  applyCompareSeed: (seed: number, side: CompareSide) => void
 }
 
 export interface PromptWorkspaceBindingsDeps {
@@ -245,6 +248,9 @@ export interface PromptWorkspaceBindingsDeps {
   runJob: Queue['runJob']
   inpaint: Pick<Inpaint, 'inpaintOpen' | 'inpaintCharacter' | 'handleInpaintSubmit'>
   compare: Pick<Compare, 'prevResult' | 'lastResult' | 'compareOpen' | 'close'>
+  compareSaving: Readonly<Ref<Record<CompareSide, boolean>>>
+  saveCompareSnapshot: (side: CompareSide) => Promise<void>
+  applyCompareSeed: (seed: number, side: CompareSide) => void
   displayedResultHistoryId: Readonly<Ref<string | number | null>>
   inpaintPreparing: Ref<boolean>
   compositionPreparing: Ref<boolean>
@@ -269,7 +275,7 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
   const {
     pb, sceneStore, sd, drawEngine, currentCharacterId, animaSession, engine,
     generationBusy, generationPresentation, unified, materials, sdQueue, runJob,
-    inpaint, compare, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
+    inpaint, compare, compareSaving, saveCompareSnapshot, applyCompareSeed, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
     cancelCompositionPreparation, voiceStudioRef, autoSaveToGallery, batchRunning, batchOpen,
     engineTitle, resetSdParams, reuseSuccessfulRecipe, reuseLastSeed, retryAnima,
     onArtistLimitReached, copyPrompt, queuePausedReason, retryInitialization,
@@ -445,6 +451,9 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
     displayResultSeed: engine.displayResultSeed,
     lastResult: compare.lastResult,
     closeCompare: compare.close,
+    compareSaving,
+    saveCompareSnapshot,
+    applyCompareSeed,
     negativePrompt: unified.studioNegative,
     inpaintCharacter: inpaint.inpaintCharacter,
     handleInpaintSubmit: inpaint.handleInpaintSubmit,

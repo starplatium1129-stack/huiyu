@@ -39,6 +39,9 @@
 /* The image flies at full opacity; its reading backdrop has a separate timeline. */
 .art-viewer[data-image-transition] { isolation:isolate; background:transparent; }
 .art-viewer[data-image-transition]::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--bg-deep); opacity:var(--viewer-backdrop-opacity,1); pointer-events:none; }
+:is([data-image-origin-flying],[data-image-origin-pending]) .gallery-orbit-card.is-current > .gallery-orbit-neighbor,
+:is([data-image-origin-flying],[data-image-origin-pending]) .gallery-orbit-card.is-current :is(.zoomable-img,.zoomable-upgrade-img),
+:is([data-image-origin-flying],[data-image-origin-pending]) .viewer-stage > .zoomable-image-viewer :is(.zoomable-img,.zoomable-upgrade-img) { opacity:0 !important; transition:none !important; }
 dialog.art-viewer:not([open]) { display:none; }
 dialog.art-viewer::backdrop { background:var(--bg-deep); opacity:var(--fluid-backdrop-opacity,1); }
 .art-viewer .viewer-compare-host { @apply tw:w-full; height:100%; min-height:0; max-width:min(90vw, 1200px); display:grid; grid-template-rows:minmax(0,1fr) auto; }

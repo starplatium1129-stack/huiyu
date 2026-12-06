@@ -3,13 +3,13 @@ import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPrefere
 import { createContentSpring, type ContentSpring } from '@/utils/fluidSpring'
 
 // One owner per reading surface; state changes never wait for motion.
-const active = new Map<HTMLElement, { motion: ContentSpring; base: string }>()
+const active = new Map<HTMLElement, ContentSpring>()
 const pending = new Map<HTMLElement, number>()
 function cancel(el: HTMLElement) {
   const frame = pending.get(el)
   if (frame !== undefined) cancelAnimationFrame(frame)
   pending.delete(el)
-  active.get(el)?.motion.cancel(); active.delete(el)
+  active.get(el)?.cancel(); active.delete(el)
 }
 function settle(root?: HTMLElement) {
   for (const el of new Set([...active.keys(), ...pending.keys()])) if (!root || root.contains(el)) cancel(el)
@@ -35,19 +35,17 @@ function reveal(el: HTMLElement, direction = 'up') {
     if (surface !== el && el.contains(surface)) cancel(surface)
   }
   const previous = active.get(el)
-  const state = previous?.motion.capture()
+  const state = previous?.capture()
   const offsets: Record<string, number[]> = { left: [-12, 0], right: [12, 0], up: [0, 12], down: [0, -12] }
   const offset = offsets[direction]
-  // Opacity-only reveals do not need the current transform. Reading it here
-  // can pull the entire just-mounted workspace into a synchronous layout.
-  const transform = offset ? previous?.base ?? getComputedStyle(el).transform : ''
-  const base = transform === 'none' ? '' : transform
+  // Use individual CSS `translate` so existing `transform` composes naturally without
+  // forcing a synchronous getComputedStyle(el) layout recalc on every tab/sub-page switch.
   cancel(el)
   const motion = createContentSpring(el, state?.values ?? [...(offset ?? [0, 0]), .8], ([x, y, opacity]) => ({
-    opacity, ...(offset ? { transform: `translate(${x}px, ${y}px) ${base}` } : {}),
+    opacity, ...(offset ? { translate: `${x}px ${y}px` } : {}),
   }), { velocities: state?.velocities, opacity: 2 })
-  active.set(el, { motion, base })
-  motion.to([0, 0, 1], () => { if (active.get(el)?.motion === motion) cancel(el) })
+  active.set(el, motion)
+  motion.to([0, 0, 1], () => { if (active.get(el) === motion) cancel(el) })
 }
 export const contentMotion: ObjectDirective<HTMLElement, unknown> = {
   mounted(el, { value, arg, modifiers }) {

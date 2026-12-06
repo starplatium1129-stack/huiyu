@@ -1,7 +1,9 @@
 import {
   useGeneratedSceneCapture, usePromptVideoBridge, snapshotResult, useCompareSnapshots,
-  type ResultSnapshot,
+  type CompareSide, type ResultSnapshot,
 } from './usePromptResultActions';
+import { captureAnimaArtworkInput } from '@/application/artwork/animaArtworkInput';
+import { runtimeFetch } from '@/platform/runtimeUrl';
 import {
     BUSY_HINT,
     createPromptWorkspaceBindings,
@@ -273,8 +275,26 @@ export function usePromptWorkspace() {
         build: (url) => buildResultSnapshot(url),
     });
     const { prevResult, compareOpen } = compare;
+    const compareSaving = ref<Record<CompareSide, boolean>>({ previous: false, current: false });
     /** 克隆 URL 前冻结当前成片元数据，异步期间的表单变化不影响快照。 */
-    function buildResultSnapshot(persistentUrl: string): ResultSnapshot { return snapshotResult({ animaState, drawEngine, displayResultSeed, pb, sdSize, sd }, persistentUrl); }
+    function buildResultSnapshot(sourceUrl: string): ResultSnapshot {
+        return snapshotResult({
+            animaState,
+            drawEngine,
+            displayResultSeed,
+            pb,
+            sdSize,
+            sd,
+            resultContext,
+            livePrompt,
+            negativePrompt: effectiveNegative,
+            legacyResultFields: () => legacySdHistoryFields({
+                params: pb.sdParams, model: pb.sdModelName || sd.checkpoint.value || '', profile: modelProfile.value?.id || '',
+                size: sdSize.value, provider: sd.provider.value || 'webui', loras: sd.lastLoras.value,
+            }),
+            archivedHistoryId: displayedResultHistoryId.value,
+        }, sourceUrl);
+    }
     watch(displayResultUrl, (url, oldUrl) => {
         if (!url || url === oldUrl) return;
         compare.rotate(url);
@@ -309,6 +329,91 @@ export function usePromptWorkspace() {
         setDrawEngine,
     });
     const { displayedResultHistoryId, resultArchived, savingResult, resultTemporary, saveCurrentResult, restoreTempResult, discardTemp } = tempResultTools;
+    watch(displayedResultHistoryId, (historyId) => {
+        if (historyId !== null && displayResultUrl.value) {
+            compare.markArchived(displayResultUrl.value, historyId);
+        }
+    }, { flush: 'sync' });
+    async function saveCompareSnapshot(side: CompareSide) {
+        const snap = side === 'previous' ? compare.prevResult.value : compare.lastResult.value;
+        if (!snap || snap.archived || compareSaving.value[side]) return;
+        if (side === 'current' && snap.sourceKey === displayResultUrl.value && !resultArchived.value) {
+            compareSaving.value = { ...compareSaving.value, current: true };
+            try {
+                await saveCurrentResult();
+            } finally {
+                compareSaving.value = { ...compareSaving.value, current: false };
+            }
+            return;
+        }
+        const archive = snap.archive;
+        if (!archive || archive.kind === 'moss') {
+            pb.flash('该画面缺少完整生成记录，可先下载原图');
+            return;
+        }
+        compareSaving.value = { ...compareSaving.value, [side]: true };
+        try {
+            const response = await runtimeFetch(snap.url, { cache: 'no-store' });
+            if (!response.ok) throw new Error('无法读取对比画面');
+            const blob = await response.blob();
+            if (!blob.size) throw new Error('对比画面数据已失效');
+            let saved = null;
+            if (archive.kind === 'anima') {
+                const input = captureAnimaArtworkInput(
+                    { blob, metadata: archive.metadata },
+                    archive.context,
+                    { story: archive.story, scene: archive.scene },
+                    archive.taskId,
+                );
+                try {
+                    saved = await pb.commitHistoryEntry(input);
+                } catch {
+                    if (!archive.taskId) throw new Error('入册未成功');
+                }
+                if (!saved && archive.taskId) {
+                    const fallbackInput = captureAnimaArtworkInput(
+                        { blob, metadata: archive.metadata },
+                        archive.context,
+                        { story: archive.story, scene: archive.scene },
+                        undefined,
+                    );
+                    saved = await pb.commitHistoryEntry(fallbackInput);
+                }
+            } else {
+                try {
+                    saved = await pb.commitHistoryEntry({ ...archive.input, blob });
+                } catch {
+                    if (!archive.input.taskId) throw new Error('入册未成功');
+                }
+                if (!saved && archive.input.taskId) {
+                    saved = await pb.commitHistoryEntry({ ...archive.input, taskId: undefined, blob });
+                }
+            }
+            if (!saved) {
+                pb.flash('入册未成功，请重试或下载原图');
+                return;
+            }
+            compare.markSideArchived(side, saved.id);
+            pb.flash(side === 'previous' ? '「上一张」已存入本地作品册' : '「当前画面」已存入本地作品册');
+        } catch (error) {
+            console.warn('[compare-save]', error);
+            pb.flash('入册未成功，请重试或下载原图');
+        } finally {
+            compareSaving.value = { ...compareSaving.value, [side]: false };
+        }
+    }
+    function applyCompareSeed(seed: number, side: CompareSide) {
+        if (!Number.isFinite(seed) || seed < 0) return;
+        const normalized = Math.round(seed);
+        if (drawEngine.value !== 'sd') {
+            patchAnimaState({ seed: normalized });
+        } else {
+            pb.sdParams.seed = normalized;
+            pb.sdParams.seedLock = true;
+            pb.markParamTouched('seed');
+        }
+        pb.flash(`已锁定${side === 'previous' ? '上一张' : '当前'}种子 ${normalized}`);
+    }
     const { capturedScene, capturingScene, captureScene, closeSceneCapture } = useGeneratedSceneCapture({
         engine: drawEngine, url: displayResultUrl, busy: generationBusy, anima: animaState,
         sdContext: resultContext, sdPrompt: sd.resultPrompt, flash: message => pb.flash(message),
@@ -407,7 +512,7 @@ export function usePromptWorkspace() {
     } = createPromptWorkspaceBindings({
         pb, sceneStore, sd, drawEngine, currentCharacterId, animaSession, engine,
         generationBusy, generationPresentation, unified, materials, sdQueue, runJob,
-        inpaint, compare, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
+        inpaint, compare, compareSaving, saveCompareSnapshot, applyCompareSeed, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
         cancelCompositionPreparation, voiceStudioRef, autoSaveToGallery, batchRunning, batchOpen,
         engineTitle, resetSdParams, reuseSuccessfulRecipe, reuseLastSeed, retryAnima,
         onArtistLimitReached, copyPrompt, queuePausedReason,

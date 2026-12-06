@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useAttrs, useId } from 'vue'
+import { computed, onBeforeUnmount, onDeactivated, ref, useAttrs, useId, watch } from 'vue'
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
-import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
+import { canUseLiquidGlassMotion, glassOptics as vGlassOptics, prewarmGlassSurface } from '@/utils/fluidGlass'
+import { prefersReducedMotion } from '@/utils/motionPreference'
 import '@/assets/css/components/studio-slider.css'
 
 defineOptions({ inheritAttrs: false })
@@ -49,6 +50,9 @@ const inputId = computed(() => props.id || generatedId)
 const labelId = computed(() => `${inputId.value}-label`)
 const thumbRef = ref<{ $el?: HTMLElement } | HTMLElement | null>(null)
 const dragging = ref(false)
+let pointerId: number | undefined
+let dragFrame = 0
+let droplet: { thumb: HTMLElement; bounds: DOMRect; x: number; time: number; vx: number } | undefined
 
 const wrapperClass = computed(() => attrs.class)
 const wrapperStyle = computed(() => attrs.style as Record<string, string> | string | undefined)
@@ -77,27 +81,73 @@ function onSliderCommit(values: number[]) {
   if (typeof next === 'number' && Number.isFinite(next)) emit('change', next)
 }
 
-function endDrag() {
+function thumbElement() {
+  const raw = thumbRef.value
+  return raw instanceof HTMLElement ? raw : raw?.$el ?? null
+}
+
+function prewarmThumb() {
+  if (!props.disabled) prewarmGlassSurface(thumbElement())
+}
+
+function onDragMove(event: PointerEvent) {
+  const state = droplet
+  if (!state || event.pointerId !== pointerId) return
+  const dt = Math.max(1, event.timeStamp - state.time)
+  state.vx = .35 * (event.clientX - state.x) / dt + .65 * state.vx
+  state.x = event.clientX
+  state.time = event.timeStamp
+  if (dragFrame) return
+  dragFrame = requestAnimationFrame(() => {
+    dragFrame = 0
+    if (!canUseLiquidGlassMotion()) { endDrag(); return }
+    const { x, bounds, vx } = state
+    const over = x - Math.max(bounds.left, Math.min(bounds.right, x))
+    const rubber = 4 * over / (4 + Math.abs(over))
+    const sx = 1.32 + Math.min(1, Math.abs(vx) / 1.4) * .14
+    const sy = 1.20 / Math.sqrt(sx / 1.32)
+    state.thumb.style.setProperty('--studio-slider-thumb-pose', `translate3d(${rubber}px,0,0) scale(${sx},${sy})`)
+  })
+}
+
+function endDrag(event?: PointerEvent) {
+  if (event && event.pointerId !== pointerId) return
+  pointerId = undefined
   dragging.value = false
+  cancelAnimationFrame(dragFrame)
+  dragFrame = 0
+  droplet?.thumb.style.removeProperty('--studio-slider-thumb-pose')
+  droplet = undefined
+  window.removeEventListener('pointermove', onDragMove)
   window.removeEventListener('pointerup', endDrag)
   window.removeEventListener('pointercancel', endDrag)
 }
 
 function startDrag(event: PointerEvent) {
-  if (props.disabled || event.button !== 0) return
+  if (props.disabled || prefersReducedMotion() || document.documentElement.dataset.reducedMotion === 'true'
+    || pointerId !== undefined || event.button !== 0) return
+  pointerId = event.pointerId
   dragging.value = true
-  window.addEventListener('pointerup', endDrag, { once: true })
-  window.addEventListener('pointercancel', endDrag, { once: true })
+  if (canUseLiquidGlassMotion()) {
+    const thumb = thumbElement()
+    const track = event.currentTarget instanceof HTMLElement && event.currentTarget.querySelector('.studio-slider-track')
+    if (thumb && track) {
+      droplet = { thumb, bounds: track.getBoundingClientRect(), x: event.clientX, time: event.timeStamp, vx: 0 }
+      window.addEventListener('pointermove', onDragMove, { passive: true })
+    }
+  }
+  window.addEventListener('pointerup', endDrag)
+  window.addEventListener('pointercancel', endDrag)
 }
 
 function focusThumb() {
   if (props.disabled) return
-  const raw = thumbRef.value
-  const el = raw instanceof HTMLElement ? raw : raw?.$el
-  el?.focus()
+  thumbElement()?.focus()
 }
 
 onBeforeUnmount(endDrag)
+onDeactivated(endDrag)
+watch(() => props.disabled, disabled => { if (disabled) endDrag() })
 </script>
 
 <template>
@@ -128,6 +178,7 @@ onBeforeUnmount(endDrag)
         @update:model-value="onSliderUpdate"
         @value-commit="onSliderCommit"
         @pointerdown="startDrag"
+        @pointerenter="prewarmThumb"
       >
         <SliderTrack class="studio-slider-track">
           <SliderRange class="studio-slider-range" />

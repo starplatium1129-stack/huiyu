@@ -85,7 +85,7 @@ const { editorPanel, editorOpen, editorEntry, sourceImage, opener, closeEditor }
 
 <template>
   <div class="drawing-workspace">
-    <AsyncPanel class="drawing-workspace-panel" :loader="loadPromptDrawingWorkspace" label="绘图画室" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+    <AsyncPanel class="drawing-workspace-panel" :loader="loadPromptDrawingWorkspace" cache-key="director:workspace" skeleton="director" label="绘图画室" v-slot="{ component }"><component :is="component" /></AsyncPanel>
     <component v-if="editorOpen && editorPanel" :is="editorPanel" :key="editorEntry" :source-image="sourceImage" :opener="opener" @closed="closeEditor" @source-consumed="sourceImage = null" />
   </div>
 </template>

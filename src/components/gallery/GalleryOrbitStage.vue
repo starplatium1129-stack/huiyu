@@ -6,10 +6,10 @@
       <ZoomableImageViewer v-if="entry.index === index && (currentSrc || previewSrc || preview(entry.item) || loadFailed)"
         wheel-on-image-only
         :src="resolveRuntimeUrl(currentSrc || previewSrc || preview(entry.item))"
-        :preview-src="resolveRuntimeUrl(previewSrc || preview(entry.item))" :image-key="entry.item.id" :load-failed="loadFailed" :reload="reload" :alt="title(entry.item)" @load="currentReady = true; emit('load')" @error="emit('error')">
+        :preview-src="resolveRuntimeUrl(previewSrc || preview(entry.item))" :image-key="entry.item.id" :load-failed="loadFailed" :reload="reload" :alt="title(entry.item)" @load="onCurrentLoad(entry.item)" @error="emit('error')">
         <template #fallback><div class="viewer-fallback"><ArchiveIcon name="image" /></div></template>
       </ZoomableImageViewer>
-      <button v-if="entry.index !== index || preview(entry.item)" v-show="entry.index !== index || !currentReady"
+      <button v-if="entry.index !== index || preview(entry.item)" :class="{ 'is-covered': entry.index === index && currentReady }"
         class="gallery-orbit-neighbor" type="button" tabindex="-1" :inert="entry.index === index" :aria-hidden="entry.index === index"
         :aria-label="`查看${title(entry.item)}`" @pointerdown.prevent @click="select(entry.index)">
         <span v-if="preview(entry.item) && !failed.has(preview(entry.item))" class="gallery-orbit-picture" :style="{ '--orbit-image-ratio': imageRatio(entry.item) }">
@@ -83,10 +83,12 @@ function useGalleryCoverFlow(host: Ref<HTMLElement | null>, options: {
   index: () => number; count: () => number; active: () => boolean; select: (index: number) => void
   present: (position: number) => void
 }) {
-  let position = options.index(), travelStartedAt = 0
+  let position = options.index()
   const windowCenter = ref(Math.floor(position)), width = ref(800), reduced = ref(prefersReducedMotion()), dragging = ref(false)
   const spring = coverSpring(position)
   const travel = shallowRef<CoverFlowTravel | null>(null)
+  let activeMotion: CoverFlowTravel | null = null
+  let travelAnimation: Animation | null = null
   const stepWidth = computed(() => Math.max(96, Math.min(220, width.value * .18)))
   let frame = 0, lastFrame = 0, coasting = 0
   let dragFrame = 0, pendingDrag: number | undefined
@@ -113,19 +115,32 @@ function useGalleryCoverFlow(host: Ref<HTMLElement | null>, options: {
     present(value)
     return true
   }
+  function travelTime(motion: CoverFlowTravel) {
+    if (activeMotion !== motion) return null
+    const time = travelAnimation?.currentTime
+    return typeof time === 'number' ? Math.max(0, Math.min(time, motion.duration)) : 0
+  }
+  function travelSpring(current: CoverFlowTravel, elapsed: number) {
+    const live = coverSpring(current.from)
+    live.velocity = current.velocity; live.to(current.to); advance(live, elapsed, current.coast)
+    return live
+  }
+  function liveAt() {
+    const current = travel.value
+    if (!current) return position
+    const time = travelTime(current)
+    return time === null ? current.from : travelSpring(current, time / 1000).value
+  }
   function captureTravel() {
     const current = travel.value
     if (!current) return
-    const animation = host.value?.getAnimations?.({ subtree:true }).find(item => item.id === 'gallery-cover-flow')
-    const elapsed = typeof animation?.currentTime === 'number' ? animation.currentTime / 1000
-      : travelStartedAt ? Math.max(0, (performance.now() - travelStartedAt) / 1000) : 0
-    const live = coverSpring(current.from)
-    live.velocity = current.velocity; live.to(current.to); advance(live, elapsed, current.coast)
+    const elapsed = (travelTime(current) ?? 0) / 1000
+    const live = travelSpring(current, elapsed)
     spring.value = live.value; spring.velocity = live.velocity
     // Paint the captured value before cancelling native effects so a reversal
     // cannot expose their underlying destination frame.
     present(live.value)
-    travel.value = null; travelStartedAt = 0; coasting = Math.max(0, current.coast - elapsed)
+    clearTravel(); coasting = Math.max(0, current.coast - elapsed)
   }
   function tick(time: number) {
     frame = 0
@@ -162,11 +177,16 @@ function useGalleryCoverFlow(host: Ref<HTMLElement | null>, options: {
     // Long jumps cross the virtualized cover window and keep its live path.
     else if (!frame) frame = requestAnimationFrame(tick)
   }
-  function startTravel(motion: CoverFlowTravel) { if (travel.value === motion) travelStartedAt = performance.now() }
+  function startTravel(motion: CoverFlowTravel, animation: Animation) {
+    activeMotion = motion; travelAnimation = animation
+  }
+  function clearTravel() {
+    activeMotion = null; travelAnimation = null; travel.value = null
+  }
   function finishTravel(motion: CoverFlowTravel) {
     if (travel.value !== motion) return
     spring.snap(motion.to); present(spring.value)
-    travel.value = null; travelStartedAt = 0; coasting = 0
+    clearTravel(); coasting = 0
   }
   function resumeTravel(motion: CoverFlowTravel) {
     if (travel.value !== motion) return
@@ -297,7 +317,7 @@ function useGalleryCoverFlow(host: Ref<HTMLElement | null>, options: {
   function activate() { reduced.value = prefersReducedMotion(); stopPreference ??= listenMotionChanges(preference); reset() }
   function deactivate() { stop(); stopPreference?.(); stopPreference = undefined }
   onMounted(activate); onActivated(activate); onDeactivated(deactivate); onBeforeUnmount(deactivate)
-  return { getPosition: () => position, windowCenter, width, reduced, dragging, travel, select, reset, startTravel, finishTravel, resumeTravel }
+  return { getPosition: () => position, liveAt, travelTime, windowCenter, width, reduced, dragging, travel, select, reset, startTravel, finishTravel, resumeTravel }
 }
 </script>
 
@@ -327,7 +347,7 @@ function refreshCards() {
   }))
 }
 onMounted(refreshCards)
-const { getPosition, windowCenter, width, reduced, dragging, travel, select, reset, startTravel, finishTravel, resumeTravel } = useGalleryCoverFlow(host, {
+const { getPosition, liveAt, travelTime, windowCenter, width, reduced, dragging, travel, select, reset, startTravel, finishTravel, resumeTravel } = useGalleryCoverFlow(host, {
   index: () => props.index, count: () => props.items.length, active: () => props.active, select: index => emit('select', index),
   present: paint,
 })
@@ -356,7 +376,15 @@ function imageRatio(item: T) {
 }
 function measurePreview(item: T, event: Event) {
   const image = event.target as HTMLImageElement
-  if (image.complete && image.naturalWidth && image.naturalHeight) imageRatios.set(String(item.id), image.naturalWidth / image.naturalHeight)
+  const id = String(item.id)
+  if (!imageRatios.has(id) && image.complete && image.naturalWidth && image.naturalHeight) imageRatios.set(id, image.naturalWidth / image.naturalHeight)
+}
+function onCurrentLoad(item: T) {
+  if (item.id !== props.items[props.index]?.id) return
+  const image = host.value?.querySelector<HTMLImageElement>('.gallery-orbit-card.is-current .zoomable-img')
+  if (image?.naturalWidth && image.naturalHeight) imageRatios.set(String(item.id), image.naturalWidth / image.naturalHeight)
+  currentReady.value = true
+  emit('load')
 }
 function cardStyle(index: number, at: number) {
   if (reduced.value) return { transform: 'none', shade: 0, visibility: 'visible' }
@@ -366,17 +394,20 @@ function cardStyle(index: number, at: number) {
     shade: Math.min(.45, depth * .18), visibility: depth > 3 ? 'hidden' : 'visible',
   }
 }
+function paintCard({ card, index, shade }: typeof cardNodes[number], at: number) {
+  const style = cardStyle(index, at)
+  card.style.transform = style.transform
+  card.style.opacity = style.visibility === 'hidden' ? '0' : '1'
+  card.style.visibility = style.visibility
+  if (shade) shade.style.opacity = String(style.shade)
+}
 function paint(at: number) {
   if (!host.value?.isConnected) return
-  for (const { card, index, shade } of cardNodes) {
-    const style = cardStyle(index, at)
-    card.style.transform = style.transform
-    card.style.opacity = style.visibility === 'hidden' ? '0' : '1'
-    card.style.visibility = style.visibility
-    if (shade) shade.style.opacity = String(style.shade)
-  }
+  for (const node of cardNodes) paintCard(node, at)
 }
 let animations: Animation[] = []
+const cardAnimations = new Map<HTMLElement, Animation>()
+const shadeAnimations = new Set<HTMLElement>()
 let focusRevision = 0
 watch(() => props.index, async () => {
   const revision = ++focusRevision, root = host.value
@@ -390,35 +421,63 @@ watch(() => props.index, async () => {
   // retain their own focus through selection and native timeline updates.
   ;(root.querySelector<HTMLElement>('.gallery-orbit-card.is-current .zoomable-image-viewer') ?? root).focus({ preventScroll:true })
 })
-function cancelTravel() { animations.forEach(animation => animation.cancel()); animations = [] }
+function cancelTravel() {
+  animations.forEach(animation => animation.cancel())
+  animations = []; cardAnimations.clear(); shadeAnimations.clear()
+}
+function animateCard({ card, index, shade }: typeof cardNodes[number], motion: CoverFlowTravel, time?: number) {
+  const styles = motion.samples.map(at => cardStyle(index, at))
+  const timing: KeyframeAnimationOptions = { duration: motion.duration, fill: 'both', easing: 'linear' }
+  function attach(element: HTMLElement, frames: Keyframe[]) {
+    const animation = element.animate(frames, timing)
+    animations.push(animation)
+    void animation.finished.catch(() => {})
+    if (time !== undefined) animation.currentTime = time
+    return animation
+  }
+  if (!cardAnimations.has(card)) {
+    // Discrete visibility keeps fully transparent edge covers out of hit testing.
+    const animation = attach(card, styles.map(({ transform, visibility }) => ({ transform, opacity: visibility === 'hidden' ? 0 : 1, visibility })))
+    animation.id = 'gallery-cover-flow'
+    cardAnimations.set(card, animation)
+  }
+  if (shade && !shadeAnimations.has(shade)) {
+    attach(shade, styles.map(style => ({ opacity: style.shade })))
+    shadeAnimations.add(shade)
+  }
+}
 watch(travel, async motion => {
   cancelTravel()
   if (!motion) return
   await nextTick()
   if (travel.value !== motion || !host.value) return
-  paint(motion.to)
+  refreshCards()
   try {
-    for (const { card, index, shade } of cardNodes) {
-      const styles = motion.samples.map(at => cardStyle(index, at))
-      // Discrete visibility follows the same samples as opacity, so transparent
-      // edge covers cannot remain pointer targets during a native flight.
-      const animation = card.animate(styles.map(style => ({ transform:style.transform, opacity:style.visibility === 'hidden' ? 0 : 1, visibility:style.visibility })), { duration:motion.duration, fill:'both', easing:'linear' })
-      animation.id = 'gallery-cover-flow'; animations.push(animation)
-      void animation.finished.catch(() => {})
-      if (shade) {
-        const effect = shade.animate(styles.map(style => ({ opacity:style.shade })), { duration:motion.duration, fill:'both', easing:'linear' })
-        animations.push(effect); void effect.finished.catch(() => {})
-      }
-    }
-    if (!animations.length) { finishTravel(motion); return }
-    startTravel(motion)
-    void animations[0].finished.then(() => finishTravel(motion), () => resumeTravel(motion))
+    for (const node of cardNodes) animateCard(node, motion)
+    const target = cardNodes.find(node => node.index === props.index) ?? cardNodes[0]
+    const sentinel = target && cardAnimations.get(target.card)
+    if (!sentinel) { finishTravel(motion); return }
+    startTravel(motion, sentinel)
+    paint(motion.to)
+    void sentinel.finished.then(() => finishTravel(motion), () => resumeTravel(motion))
   } catch {
     // The same private spring continues if an optional native timeline fails.
     resumeTravel(motion)
   }
 }, { flush:'sync' })
-onUpdated(() => { refreshCards(); paint(travel.value?.to ?? getPosition()) })
+onUpdated(() => {
+  refreshCards()
+  const motion = travel.value
+  if (!motion) { paint(getPosition()); return }
+  const time = travelTime(motion)
+  if (time === null) { paint(motion.from); return }
+  for (const node of cardNodes) {
+    if (!cardAnimations.has(node.card)) paintCard(node, liveAt())
+    else if (!node.shade || shadeAnimations.has(node.shade)) continue
+    try { animateCard(node, motion, time) }
+    catch { resumeTravel(motion); break }
+  }
+})
 onBeforeUnmount(() => { focusRevision++; cancelTravel(); cardNodes = [] })
 watch(() => props.items.map(item => item.id), (items, previous) => { if (items.length >= previous.length && previous.every((id, index) => id === items[index])) return; failed.value.clear(); imageRatios.clear(); reset() })
 </script>
@@ -438,7 +497,10 @@ watch(() => props.items.map(item => item.id), (items, previous) => { if (items.l
 :is(.art-viewer,.showcase-viewer) .gallery-orbit .zoomable-img { pointer-events:auto; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit :is(.zoom-toolbar,.zoom-recovery,.viewer-fallback) { pointer-events:auto; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-neighbor { display:flex; align-items:center; justify-content:center; padding:0 0 56px; border:0; background:transparent; cursor:pointer; pointer-events:none; }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit:not(.is-reduced) .gallery-orbit-card.is-current > .gallery-orbit-neighbor { transition:opacity var(--motion-hover) var(--ease-out); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-neighbor.is-covered { opacity:0; pointer-events:none; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-picture { position:relative; display:block; width:min(100%,calc((100cqh - 56px) * var(--orbit-image-ratio))); aspect-ratio:var(--orbit-image-ratio); max-height:100%; min-width:0; overflow:hidden; border:1px solid var(--art-frame-line); border-radius:var(--r-md); box-shadow:var(--art-frame-shadow); background:var(--art-stage); }
+:is(.art-viewer,.showcase-viewer) .gallery-orbit-card.is-current .gallery-orbit-picture { border-color:transparent; box-shadow:none; background:transparent; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-shade { position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:var(--art-stage); opacity:0; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-preview { display:block; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; pointer-events:auto; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-card.is-current { z-index:var(--z-raised); }

@@ -7,7 +7,10 @@ import { historyFromResultContext } from '@/utils/resultContext'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { ref, type ComputedRef, type Ref, onBeforeUnmount, onDeactivated, shallowRef } from 'vue'
 import type { DrawEngine } from '@/storage/settingsRepository'
-import type { AnimaResultContext, AnimaGenerationState, AnimaResult } from '@/types/anima'
+import type { AnimaJobMetadata, AnimaResultContext, AnimaGenerationState, AnimaResult } from '@/types/anima'
+import type { ImageTask } from '@/api/runtimeTasks'
+import type { GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
+import { hasRuntimeTasks, isRuntimeTaskId } from '@/platform/desktop/runtime'
 import type { ArtworkRecord } from '@/types/artwork'
 import type { ResultRestoreOwner } from '@/composables/generation/animaSessionContract'
 import type { VideoTransferImage, VideoTransferOwner } from '@/composables/useVideoBridge'
@@ -17,8 +20,28 @@ import { VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
 import { tempResultOwner } from '@/utils/tempResult'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 
+export type CompareSide = 'previous' | 'current'
+
+export type ResultSnapshotArchive =
+  | {
+      kind: 'anima'
+      metadata: AnimaJobMetadata
+      context: AnimaResultContext | null
+      story: string
+      scene: string | null
+      taskId?: string
+    }
+  | {
+      kind: 'sd'
+      input: Omit<GeneratedArtworkInput, 'blob'>
+    }
+  | {
+      kind: 'moss'
+      task: ImageTask
+    }
+
 /** 模型会释放上一张结果的 URL。对比窗口独立持有两张快照，关闭或离页时回收。 */
-export function useCompareSnapshots<T extends { url: string }>(options: {
+export function useCompareSnapshots<T extends { url: string; sourceKey?: string; archived?: boolean; historyId?: string | number | null }>(options: {
   /** 同步冻结当前结果的业务元数据；轮转时再替换为保活 URL。 */
   build: (sourceUrl: string) => T
 }) {
@@ -28,8 +51,37 @@ export function useCompareSnapshots<T extends { url: string }>(options: {
 
   const cloneUrls = new Set<string>()
   const pendingRelease = new Set<string>()
+  const archivedBySource = new Map<string, string | number | true>()
   let rotateToken = 0
   let disposed = false
+
+  function withArchived(snap: T, historyId: string | number | null): T {
+    return { ...snap, archived: true, historyId: historyId ?? snap.historyId ?? null }
+  }
+
+  function markArchived(sourceKey: string, historyId: string | number | null = null) {
+    if (!sourceKey) return
+    archivedBySource.set(sourceKey, historyId ?? true)
+    if (archivedBySource.size > 24) {
+      const oldest = archivedBySource.keys().next().value
+      if (oldest !== undefined) archivedBySource.delete(oldest)
+    }
+    if (lastResult.value?.sourceKey === sourceKey) {
+      lastResult.value = withArchived(lastResult.value, historyId)
+    }
+    if (prevResult.value?.sourceKey === sourceKey) {
+      prevResult.value = withArchived(prevResult.value, historyId)
+    }
+  }
+
+  function markSideArchived(side: CompareSide, historyId: string | number | null = null) {
+    const target = side === 'previous' ? prevResult.value : lastResult.value
+    if (!target) return
+    if (target.sourceKey) archivedBySource.set(target.sourceKey, historyId ?? true)
+    const updated = withArchived(target, historyId)
+    if (side === 'previous') prevResult.value = updated
+    else lastResult.value = updated
+  }
 
   async function persistUrl(url: string): Promise<string | null> {
     if (!url.startsWith('blob:')) return url
@@ -93,7 +145,12 @@ export function useCompareSnapshots<T extends { url: string }>(options: {
       try {
         release(prevResult.value)
         prevResult.value = lastResult.value
-        lastResult.value = { ...snapshot, url: persistentUrl }
+        const sourceKey = snapshot.sourceKey ?? sourceUrl
+        const remembered = archivedBySource.get(sourceKey)
+        const nextSnap: T = remembered !== undefined
+          ? withArchived({ ...snapshot, url: persistentUrl }, remembered === true ? null : remembered)
+          : { ...snapshot, url: persistentUrl }
+        lastResult.value = nextSnap
       } catch {
         // 元数据构建失败时保留现有快照，并释放尚未展示的克隆。
         discardUrl(persistentUrl)
@@ -114,6 +171,7 @@ export function useCompareSnapshots<T extends { url: string }>(options: {
     cloneUrls.forEach(url => URL.revokeObjectURL(url))
     cloneUrls.clear()
     pendingRelease.clear()
+    archivedBySource.clear()
     prevResult.value = null
     lastResult.value = null
   }
@@ -125,6 +183,8 @@ export function useCompareSnapshots<T extends { url: string }>(options: {
     lastResult: lastResult as Ref<T | null>,
     compareOpen,
     rotate,
+    markArchived,
+    markSideArchived,
     release,
     close,
     clear,
@@ -133,6 +193,8 @@ export function useCompareSnapshots<T extends { url: string }>(options: {
 
 export interface ResultSnapshot {
   url: string
+  sourceKey: string
+  engineLabel?: string
   seed: number | null
   styleLoraId: string | null
   styleLoraStrength?: number
@@ -143,24 +205,70 @@ export interface ResultSnapshot {
   steps: number
   hires: string
   at: string
+  archived?: boolean
+  historyId?: string | number | null
+  archive?: ResultSnapshotArchive | null
+}
+
+function cloneJson<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T
 }
 
 export function snapshotResult(ctx: {
   animaState: Readonly<Ref<AnimaGenerationState>>
   drawEngine: Readonly<Ref<DrawEngine>>
-  pb: { sdParams: SDParams }
+  pb: { sdParams: SDParams; story?: string; sceneId?: string | null }
   sdSize: Readonly<Ref<string>>
-  sd: { samplers: Readonly<Ref<readonly string[]>> }
+  sd: { samplers: Readonly<Ref<readonly string[]>>; resultPrompt?: Readonly<Ref<string | undefined>>; resultTaskId?: Readonly<Ref<string | null | undefined>> }
   displayResultSeed: Readonly<Ref<number | null>>
-}, persistentUrl: string): ResultSnapshot {
+  resultContext?: Readonly<Ref<AnimaResultContext | null>>
+  livePrompt?: Readonly<Ref<string>>
+  negativePrompt?: Readonly<Ref<string>>
+  legacyResultFields?: () => Partial<GeneratedArtworkInput>
+  archivedHistoryId?: string | number | null
+}, sourceUrl: string): ResultSnapshot {
   const { animaState, drawEngine, displayResultSeed, pb, sdSize, sd } = ctx
   const metadata = animaState.value.result?.metadata
   const isComfy = drawEngine.value !== 'sd'
   const upscaleOnly = isComfy && metadata?.hiresOnly === true
   const ultraSharp = upscaleOnly && metadata?.hiresUpscaler === '4x-UltraSharp'
   const upscaleSize = (side: number) => Math.round(side * (metadata?.hiresScale ?? ANIMA_HIRES_PRESET.hiresScale) / 8) * 8
+
+  let archive: ResultSnapshotArchive | null = null
+  if (isComfy && metadata) {
+    const taskId = hasRuntimeTasks() && isRuntimeTaskId(metadata.id) ? metadata.id : undefined
+    archive = {
+      kind: 'anima',
+      metadata: cloneJson(metadata),
+      context: animaState.value.resultContext ? cloneJson(animaState.value.resultContext) : null,
+      story: String(pb.story || '').trim(),
+      scene: pb.sceneId ?? null,
+      taskId,
+    }
+  } else if (!isComfy) {
+    const frozenContext = ctx.resultContext?.value ? cloneJson(ctx.resultContext.value) : null
+    const legacy = ctx.legacyResultFields ? cloneJson(ctx.legacyResultFields()) : {}
+    const taskId = hasRuntimeTasks() && sd.resultTaskId?.value ? sd.resultTaskId.value : undefined
+    archive = {
+      kind: 'sd',
+      input: {
+        ...legacy,
+        taskId,
+        context: frozenContext,
+        seed: displayResultSeed.value ?? undefined,
+        story: frozenContext?.story,
+        scene: frozenContext ? (frozenContext.sceneId ?? null) : undefined,
+        parentId: frozenContext?.parentId,
+        prompt: sd.resultPrompt?.value || frozenContext?.history?.prompt || ctx.livePrompt?.value || '',
+        negative: frozenContext?.history?.negative ?? ctx.negativePrompt?.value ?? '',
+      },
+    }
+  }
+
   return {
-    url: persistentUrl,
+    url: sourceUrl,
+    sourceKey: sourceUrl,
+    engineLabel: drawEngine.value === 'krea2' ? 'Krea 2' : drawEngine.value === 'anima' ? 'Anima' : 'SD',
     seed: displayResultSeed.value ?? (isComfy ? metadata?.seed ?? null : (pb.sdParams.seedLock && pb.sdParams.seed >= 0 ? pb.sdParams.seed : null)),
     ...kreaStyleSnapshot(isComfy ? metadata ?? { styleLoras: kreaStylesFromState(animaState.value) } : null),
     size: upscaleOnly && metadata ? `${upscaleSize(metadata.width)}x${upscaleSize(metadata.height)}`
@@ -172,6 +280,9 @@ export function snapshotResult(ctx: {
       ? (typeof metadata.hiresScale === 'number' ? `×${metadata.hiresScale}` : '开')
       : metadata?.hiresFix === false ? '关' : '—') : (pb.sdParams.hiresFix ? `×${pb.sdParams.hiresScale ?? 1.5}` : '关'),
     at: new Date().toLocaleTimeString(),
+    archived: ctx.archivedHistoryId != null,
+    historyId: ctx.archivedHistoryId ?? null,
+    archive,
   }
 }
 

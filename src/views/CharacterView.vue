@@ -27,7 +27,7 @@
         <div ref="profileAnchor" tabindex="-1" class="library-detail" data-route-arrive>
           <div class="archive-view-switch studio-segments" role="group" aria-label="角色档案内容"><AnimatedSelection />
             <button type="button" :aria-pressed="archiveSection === 'profile'" @click="archiveSection = 'profile'">人物档案</button>
-            <button type="button" :aria-pressed="archiveSection === 'relations'" @click="archiveSection = 'relations'">人物关系</button>
+            <button type="button" :aria-pressed="archiveSection === 'relations'" @pointerenter="prewarmRelations" @focus="prewarmRelations" @click="archiveSection = 'relations'">人物关系</button>
           </div>
           <AsyncPanel v-if="archiveSection === 'relations' && current" :key="sceneStore.version" :loader="loadRelationsPanel" label="人物关系图" v-slot="{ component }">
             <component :is="component" :profiles="relationProfiles" :character-id="current.id" @open-profile="openRelatedProfile" />
@@ -224,6 +224,7 @@ import { franchiseLabel, franchiseKey } from '@/utils/franchiseLabel'
 import {
   parseCharacterProfiles, popularPortraitSrc, isPopularPortraitPending,
 } from '@/utils/characterProfiles'
+import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 
 const sceneStore = useSceneStore()
 const characters = computed(() => parseCharacterProfiles(sceneStore.archiveProfiles))
@@ -233,6 +234,7 @@ async function loadRelationsPanel() {
   const [panel] = await Promise.all([import('@/components/library/CharacterRelationsPanel.vue'), sceneStore.loadCharacterProfiles()])
   return panel
 }
+function prewarmRelations() { prefetchAsyncPanel(loadRelationsPanel) }
 async function openRelatedProfile(id: string) {
   archiveSection.value = 'profile'; selectCharacter(id)
   await nextTick()

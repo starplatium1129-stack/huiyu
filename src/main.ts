@@ -39,16 +39,49 @@ void (async () => {
   const windowsDesktop = desktopHost && /^Win/.test(navigator.platform)
   if (windowsDesktop) document.documentElement.dataset.windowsDesktop = ''
   const appPromise = import('./App.vue')
-  // Start downloading the known first route alongside the shell. Native start-page
-  // preferences choose the child later, but all atelier start pages use AppLayout.
-  const webHome = !desktopHost && location.pathname === '/'
-  if (role === 'atelier' || webHome) void import('./components/AppLayout.vue').catch(() => {})
-  if (webHome) void import('./views/HomeView.vue').catch(() => {})
+  const routerModulePromise = import('./router')
+  const workspaceNavPromise = import('./router/workspaceNavigation')
+  // Start downloading the known initial route and its nested primary chunks in parallel
+  // with the shell and router so cold boot collapses multi-hop waterfalls into one wave.
+  const initialPath = (import.meta.env.MODE === 'desktop' ? location.hash.slice(1) || '/' : location.pathname).split(/[?#]/, 1)[0] || '/'
+  const preloadInitialRoute = (path: string) => {
+    if (path !== '/control' && path !== '/companion' && path !== '/companion-chat') {
+      void import('./components/AppLayout.vue').catch(() => {})
+    }
+    if (path === '/') {
+      void import('./views/HomeView.vue').catch(() => {})
+    } else if (path === '/prompt-builder' || path === '/qwen-studio' || path === '/moss-studio') {
+      void import('./views/PromptBuilderView.vue').catch(() => {})
+      void import('./components/director/PromptDrawingWorkspace.vue').catch(() => {})
+      void import('./router/routeFeatures').then(m => m.prefetchDrawingChunks()).catch(() => {})
+    } else if (path === '/gallery') {
+      void import('./views/GalleryView.vue').catch(() => {})
+    } else if (path === '/character') {
+      void import('./views/CharacterView.vue').catch(() => {})
+    } else if (path === '/scene-explorer') {
+      void import('./views/SceneExplorerView.vue').catch(() => {})
+    } else if (path === '/showcase') {
+      void import('./views/ShowcaseView.vue').catch(() => {})
+    } else if (path === '/control') {
+      void import('./views/ControlView.vue').catch(() => {})
+    } else if (path === '/video-studio') {
+      void import('./views/VideoStudioView.vue').catch(() => {})
+    }
+  }
+  preloadInitialRoute(initialPath)
+  if (role === 'atelier' && initialPath === '/') {
+    try {
+      const startPref = localStorage.getItem('huiyu.desktop.startPage') || ''
+      const lastPref = localStorage.getItem('huiyu.desktop.lastPage') || ''
+      const predicted = startPref === 'last' ? lastPref : startPref
+      if (predicted && predicted !== '/') preloadInitialRoute(predicted)
+    } catch { /* Ignore storage restrictions before profile hydration. */ }
+  }
   let root: Component
   const app = createApp(() => h(root)).directive('content-motion', contentMotion).directive('glass-optics', glassOptics).use(createPinia())
   const routerReady = Promise.all([
-    import('./router'),
-    import('./router/workspaceNavigation'),
+    routerModulePromise,
+    workspaceNavPromise,
   ]).then(async ([{ default: router }, { attachNavigation }]) => {
     if (disposed) return
     const atelier = role === 'atelier'
@@ -110,8 +143,9 @@ void (async () => {
 })().catch(error => {
   console.error('绘遇启动失败', error)
   const root = document.getElementById('app')
-  // A late HMR rejection or a post-mount installer error must not replace the app.
-  if (disposed || !root || root.childElementCount) return
+  // A late HMR rejection or a post-mount installer error must not replace a mounted app.
+  // Static boot skeleton markup inside #app does not carry data-v-app.
+  if (disposed || !root || root.hasAttribute('data-v-app')) return
   const recovery = document.createElement('section')
   recovery.className = 'startup-recovery'
   recovery.setAttribute('role', 'alert')

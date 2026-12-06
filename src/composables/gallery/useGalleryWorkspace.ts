@@ -88,8 +88,8 @@ function useArtworkRatios(deps: {
         finally { deps.pending.delete(imageId); }
     }
     function measure(item: ArtworkRecord, e: Event) {
-        const img = e.target as HTMLImageElement;
-        if (!img.naturalWidth || !img.naturalHeight) return;
+        const img = e.target as HTMLImageElement | null;
+        if (!img?.naturalWidth || !img.naturalHeight) return;
         const r = img.naturalWidth / img.naturalHeight;
         if (Math.abs(ratioOf(item) - r) > RATIO_UPDATE_EPSILON) {
             pendingRatios.set(String(item.id), r);
@@ -251,7 +251,7 @@ export function useGalleryWorkspace() {
     const allVisibleSelected = computed(() => allLoadedSelected.value && visible.value.length === visibleTotal.value);
     let selectingAll = false;
     async function selectAllVisible() { if (selectingAll) return; selectingAll = true; try { if (!galleryQuery.enabled.value || await galleryQuery.all()) selectLoaded(); } finally { selectingAll = false; } }
-    const { viewerIndex, viewerUrl, viewerLoadFailed, retryViewerImage, neighborPreviews, current, openViewer, closeViewer, onViewerClosed: finishViewerClose, step, setViewerMediaSuspended, getViewerRevision } = useGalleryViewer({
+    const { viewerIndex, viewerUrl, viewerLoadFailed, retryViewerImage, neighborPreviews, current, openViewer, prefetchViewerImage, closeViewer, onViewerClosed: finishViewerClose, step, setViewerMediaSuspended, getViewerRevision } = useGalleryViewer({
         history, visible, hasMore: galleryQuery.hasMore, loadMore: galleryQuery.more, resetControls: () => { infoOpen.value = false; compareMode.value = false; },
     });
     function onViewerClosed() { finishViewerClose(); restoreDeferredFiltersFromQuery(); }
@@ -561,7 +561,7 @@ closeBtn, viewerEl, infoEl, infoToggleBtn, infoCloseBtn, sentinelEl, shellEl,
         canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage, comparisonMarksReading,
         restoreTrashItem, clearTrash, trashClearing, trashLoading, trashError, loadTrash, galleryLoading, galleryIndexLoading, galleryError, history, resetGalleryFilters,
         masonryGroups, scheduleWallScan, retryCardImage, discardBrokenThumbnail, discardBrokenDerivative, columnCount, pendingDeleteId, ratioOf, deleting, confirmDelete,
-        sceneTitle, toggleFavorite, toggleSelect, openViewer, indexOf, thumbUrls,
+        sceneTitle, toggleFavorite, toggleSelect, openViewer, prefetchViewerImage, indexOf, thumbUrls,
         measure, cardUrls, onHdLoad, missingImageIds, formatDate, stamp,
         hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden, toggleInfoDrawer, closeInfoDrawer, closeViewer, onViewerClosed,
         compareMode, hasComparableImage, viewerUrl, viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel, parentImageStatus, retryParentImage, current, characterName,

@@ -77,7 +77,7 @@
         <div class="studio-segments studio-segments--compact" role="group" aria-label="镜头工作台">
           <AnimatedSelection />
           <button type="button" :aria-pressed="!videoOpen" @click="setVideoOpen(false)"><ArchiveIcon name="image" />关键帧工坊</button>
-          <button type="button" :aria-pressed="videoOpen" @click="setVideoOpen(true)"><ArchiveIcon name="clap" />分镜视频</button>
+          <button type="button" :aria-pressed="videoOpen" @pointerenter="prewarmVideoPanel" @focus="prewarmVideoPanel" @click="setVideoOpen(true)"><ArchiveIcon name="clap" />分镜视频</button>
         </div>
         <KeyframeWorkbench
           :active="!videoOpen"
@@ -122,8 +122,11 @@ import StudioShotList from '@/components/studio/StudioShotList.vue'
 import KeyframeWorkbench from '@/components/studio/KeyframeWorkbench.vue'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 import projectsSpotOriginal from '@/assets/illustrations/atelier-projects-spot.webp'
+import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 const projectsSpot = useThemeIllustration(projectsSpotOriginal, 'motion')
-const StudioShotVideoPanel = defineAsyncComponent(() => import('@/components/studio/StudioShotVideoPanel.vue'))
+const loadShotVideoPanel = () => import('@/components/studio/StudioShotVideoPanel.vue')
+const StudioShotVideoPanel = defineAsyncComponent(loadShotVideoPanel)
+function prewarmVideoPanel() { prefetchAsyncPanel(loadShotVideoPanel) }
 const route = useRoute(),
   router = useRouter(),
   repo = shallowRef<ReturnType<typeof captureStudioProjectRepository>>()

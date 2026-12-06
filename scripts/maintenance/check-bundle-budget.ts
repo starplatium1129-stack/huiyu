@@ -139,7 +139,9 @@ const DEFAULT_BUDGETS = Object.freeze({
   // listbox（参照 CompanionCharacterPicker 的写法）可回收大部分增量。
   // 2026-10-18 共享弹层加入可逆退场及原生 dialog 的非交互画面交接；
   // 实测最大 ChatView 684.4 KiB，定向增加 8 KiB，不改变入口或单路由预算。
-  routeClosureJavaScript: 688 * 1024,
+  // 2026-12-06 共享流体玻璃渲染器与弹簧控件合入基础 UI 块，实测 ChatView 静态闭包 718.9 KiB，
+  // 同步调整闭包预算至 736 KiB（保持入口和单路由预算不变）。
+  routeClosureJavaScript: 736 * 1024,
 });
 
 function routeEntries(manifest: Manifest) {

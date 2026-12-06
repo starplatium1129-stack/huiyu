@@ -17,7 +17,7 @@
       <div class="catalog-nav-group catalog-nav-secondary">
         <span class="catalog-nav-caption">整理与备份</span>
         <button v-for="tool in supportSections" :key="tool.value" type="button" :aria-current="section === tool.value ? 'page' : undefined"
-          :disabled="busy || switchingSection" @click="switchSection(tool.value)"><ArchiveIcon :name="tool.icon" /><span>{{ tool.label }}</span></button>
+          :disabled="busy || switchingSection" @pointerenter="prewarmSupportSection(tool.value)" @focus="prewarmSupportSection(tool.value)" @click="switchSection(tool.value)"><ArchiveIcon :name="tool.icon" /><span>{{ tool.label }}</span></button>
       </div>
       </template>
     </nav>
@@ -158,6 +158,7 @@ import type { CatalogChange, CatalogKind, CatalogSummary } from '@/api/catalogAp
 import { catalogApi } from '@/api/catalogApi'
 import type { BackupEntry } from '@/api/maintenanceApi'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
+import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { scrollBehavior } from '@/utils/motionPreference'
@@ -174,6 +175,10 @@ const loadCharacterArt = () => import('@/components/maintenance/CharacterArtMana
 const artManager = ref<InstanceType<typeof import('@/components/maintenance/CharacterArtManager.vue')['default']> | null>(null)
 const switchingSection = ref(false)
 const loadCatalogMedia = () => import('@/components/maintenance/CatalogMediaManager.vue')
+function prewarmSupportSection(value: string) {
+  if (value === 'portraits') prefetchAsyncPanel(loadCharacterArt)
+  else if (value === 'media') prefetchAsyncPanel(loadCatalogMedia)
+}
 const checking = ref(false), toolHint = ref(''), backups = ref<BackupEntry[]>([])
 const kinds: Array<{ value: CatalogKind; label: string; icon: ArchiveIconName }> = [
   { value: 'character', label: '角色档案', icon: 'character' }, { value: 'outfit', label: '服装方案', icon: 'wardrobe' },
