@@ -80,6 +80,27 @@ const TIME_GROUPS: Array<{ name: string; tokens: string[] }> = [
   { name: '夜间', tokens: ['night', 'midnight', 'nighttime', 'moonlight', 'night_sky', 'city_lights'] },
 ]
 
+const DAYLIGHT_LIGHTING_RE = /(?:^|_)(?:sunlight|sunshine|daylight|sunlit)(?:_|$)/
+
+export function nightSceneDaylightHits(input: {
+  tokens?: readonly string[]
+  prose?: string
+  timeOfDay?: string
+}): string[] {
+  const keys = (input.tokens ?? []).map(token => normalizeKey(token)).filter(Boolean)
+  const nightKeys = new Set((TIME_GROUPS.find(group => group.name === '夜间')?.tokens ?? []).map(token => normalizeKey(token)))
+  const dayKeys = new Set((TIME_GROUPS.find(group => group.name === '日间')?.tokens ?? []).map(token => normalizeKey(token)))
+  const night = keys.some(key => nightKeys.has(key)) || /夜/.test(input.timeOfDay ?? '')
+  if (!night) return []
+  const hits = keys.filter(key => dayKeys.has(key) || DAYLIGHT_LIGHTING_RE.test(key))
+  for (const match of (input.prose ?? '').matchAll(/\b(?:sunlight|sunshine|daylight|sunlit)\b/gi)) hits.push(match[0].toLowerCase())
+  return [...new Set(hits)]
+}
+
+export function formatNightSceneDaylight(hits: readonly string[]): string {
+  return `夜间场景含日光词（${hits.join('、')}）。删掉 sunlight、sunshine、daylight、sunlit 和日间词；午后阳光留在傍晚场景。`
+}
+
 /** 天气互斥：下雨 vs 晴天 vs 下雪 */
 const WEATHER_GROUPS: Array<{ name: string; tokens: string[] }> = [
   { name: '雨天', tokens: ['rain', 'rainy', 'raining', 'rainy_day', 'rainy_night', 'rain_storm'] },
@@ -307,6 +328,9 @@ export function analyzeParts(parts: PromptPart[], engine?: PromptEngine, profile
   // 输入必须是真实下发文本：usePromptAssembly / usePopularPromptAssembly 的
   // 非 SD 家族已把渲染结果作为单个 part 传入，SD 家族仍传分块 parts。
   const rawPositiveText = parts.filter(part => part.cls !== 'n').map(part => part.text).join('\n')
+  const daylight = nightSceneDaylightHits({ tokens: positive, prose: rawPositiveText })
+    .filter(hit => DAYLIGHT_LIGHTING_RE.test(normalizeKey(hit)))
+  if (daylight.length) warnings.push(formatNightSceneDaylight(daylight))
   if (isNaturalLanguage) {
     const weights = rawPositiveText.match(KREA_WEIGHT_RE) || []
     if (weights.length) warnings.push(`Krea 自然描述中残留权重语法（模型不识别）：${[...new Set(weights)].slice(0, 3).join('、')}`)

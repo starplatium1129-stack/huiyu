@@ -13,6 +13,7 @@ import {
   collectUiContractViolations,
 } from '../maintenance/lint-ui-contracts.ts';
 import { compilePromptRecipe } from '../../src/utils/promptRecipe.ts';
+import { analyzeParts, formatNightSceneDaylight, nightSceneDaylightHits } from '../../src/utils/promptDiagnostics.ts';
 import { MOSS_NEGATIVE } from '../../src/utils/mossPrompt.ts';
 import type { ModelProfile } from '../../src/utils/promptPolicy.ts';
 import type { PopularCharacter, PopularOutfit } from '../../src/types/character.ts';
@@ -237,4 +238,60 @@ test('catalog snapshots satisfy outfit, blueprint, and scene source contracts', 
     windowsHide: true,
   });
   assert.equal(pinCheck.status, 0, `pinned scene prompts drifted:\n${pinCheck.stdout}\n${pinCheck.stderr}`);
+});
+
+test('night blueprints reject daylight lighting that earlier cleanups deleted by hand', () => {
+  const lala = nightSceneDaylightHits({
+    timeOfDay: '深夜',
+    tokens: ['1girl', 'solo', 'adult', 'wet camisole', 'bare breasts', 'knee up', 'fingering', 'bath', 'steam', 'pink camisole', 'yellow piping', 'reclining', 'wet hair', 'water reflection', 'medium shot', 'sunlight', 'water_reflection'],
+  });
+  assert.deepEqual(lala, ['sunlight'], 'a53bb488b^ lala_r18_bathroom_tub_solo_fingering kept sunlight on timeOfDay 深夜 with no night token');
+  assert.match(formatNightSceneDaylight(lala), /删掉 sunlight、sunshine、daylight、sunlit/);
+
+  const kaoruko = nightSceneDaylightHits({
+    timeOfDay: '深夜',
+    tokens: ['wide shot', 'indoors', 'bedroom', 'night', 'warm lighting', 'blush', 'white apron', 'navy skirt', 'untied apron straps', 'breast slip', 'bent over', 'looking back', 'bakery kitchen', 'adult', 'hand on table', 'holding apron', 'flustered', 'sunlight', 'warm_lighting', 'soft_lighting'],
+  });
+  assert.ok(kaoruko.includes('sunlight'), 'a53bb488b^ kaoruko_nsfw_apron_tie_malfunction paired night with sunlight');
+
+  const afternoon = nightSceneDaylightHits({
+    timeOfDay: '午后',
+    tokens: ['afternoon', 'sunlight'],
+    prose: 'Warm afternoon sunlight crosses the desk.',
+  });
+  assert.deepEqual(afternoon, []);
+
+  const colorAndMood = nightSceneDaylightHits({
+    timeOfDay: '午夜',
+    tokens: ['night', 'sunny-yellow tank top'],
+    prose: 'She wears a sunny-yellow tank top and offers a sunny grin.',
+  });
+  assert.deepEqual(colorAndMood, []);
+
+  const nightPrompt = analyzeParts([{ cls: 'p', text: 'night, sunlight, warm lighting' }]);
+  assert.ok(nightPrompt.warnings.some(warning => warning.includes('sunlight')));
+  const afternoonPrompt = analyzeParts([{ cls: 'p', text: 'afternoon, sunlight, warm lighting' }]);
+  assert.equal(afternoonPrompt.warnings.some(warning => warning.includes('日光词')), false);
+
+  const records = catalogSnapshot.read(ROOT);
+  assert.ok(records);
+  const blueprints = (catalogSnapshot.views(records).blueprints ?? []) as Array<Record<string, unknown>>;
+  const issues: string[] = [];
+  for (const bp of blueprints) {
+    const tokens = ['promptTokens', 'nsfwTokens', 'sceneTags'].flatMap(field => {
+      const value = bp[field];
+      return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+    });
+    const prose = ['promptProse', 'animaCaption', 'nsfwProse']
+      .map(field => bp[field])
+      .filter((value): value is string => typeof value === 'string')
+      .join('\n');
+    const hits = nightSceneDaylightHits({
+      tokens,
+      prose,
+      timeOfDay: typeof bp.timeOfDay === 'string' ? bp.timeOfDay : '',
+    });
+    if (hits.length) issues.push(`${String(bp.id)}: ${formatNightSceneDaylight(hits)}`);
+  }
+  assert.deepEqual(issues, []);
 });
