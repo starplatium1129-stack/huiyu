@@ -108,7 +108,9 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         None => "euler",
         Some(Value::String(value))
             if spec["family"] == "moss-image"
-                && (value == "euler" || spec["mossPreview"]["sampler"].as_str() == Some(value)) =>
+                && (value == "euler"
+                    || (value == "res-multistep" && adapters::is_sd_cpp(spec))
+                    || spec["mossPreview"]["sampler"].as_str() == Some(value)) =>
         {
             value.as_str()
         }
@@ -233,16 +235,19 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         ));
     }
     let preview = moss_sampler == "er-sde";
+    let res_multistep = moss_sampler == "res-multistep";
     let sampling_defaults = if preview { &spec["mossPreview"] } else { spec };
+    let default_steps = if res_multistep { json!(20) } else { sampling_defaults["steps"].clone() };
+    let default_cfg = if res_multistep { json!(3.5) } else { sampling_defaults["cfg"].clone() };
     let steps = validation::number(
-        raw.get("steps").unwrap_or(&sampling_defaults["steps"]),
+        raw.get("steps").unwrap_or(&default_steps),
         "steps",
         1.,
         100.,
         true,
     )?;
     let cfg = validation::number(
-        raw.get("cfg").unwrap_or(&sampling_defaults["cfg"]),
+        raw.get("cfg").unwrap_or(&default_cfg),
         "cfg",
         0.,
         20.,
@@ -337,12 +342,15 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         }
         validate_mask(raw, &mut input)?;
         validate_hires(raw, spec, &mut input)?;
+        let sd_cpp_runner = spec["runner"].as_str() == Some("sd-cpp");
         let sampler = match raw.get("sampler").unwrap_or(&spec["sampler"]).as_str() {
             Some(name @ ("euler" | "euler_a" | "res_multistep")) => name,
+            Some(name @ ("er_sde" | "dpm++2m" | "dpm++2m_sde")) if sd_cpp_runner => name,
             _ => return Err(error("INVALID_PARAMETER", "不支持所选 Anima 采样器")),
         };
         let scheduler = match raw.get("scheduler").unwrap_or(&spec["scheduler"]).as_str() {
             Some(name @ ("simple" | "normal" | "sgm_uniform")) => name,
+            Some(name @ ("karras" | "beta")) if sd_cpp_runner => name,
             _ => return Err(error("INVALID_PARAMETER", "不支持所选 Anima 调度器")),
         };
         input["sampler"] = json!(sampler);

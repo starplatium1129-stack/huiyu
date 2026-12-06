@@ -25,6 +25,10 @@ use std::{
 
 pub(super) mod upscale;
 mod ffi_upscale;
+#[cfg(windows)]
+mod ada;
+#[cfg(windows)]
+mod anima_convrot;
 
 pub(super) async fn release_upscaler() {
     #[cfg(windows)]
@@ -84,7 +88,7 @@ pub(super) struct ServerIdentity {
     model_id: String,
     weights: Vec<WeightIdentity>,
     budget_gib: u64,
-    resident_vram: bool,
+    placement: WeightPlacement,
     int8_fused: bool,
     has_loras: bool,
 }
@@ -140,6 +144,8 @@ pub(super) struct SdCppServer {
     pub(super) idle: CancellationToken,
     pub(super) model: String,
     pub(super) model_loaded: bool,
+    anima_prepacked: bool,
+    ada_kernels: bool,
     pid: u32,
 }
 
@@ -835,7 +841,13 @@ async fn verify_unlocked_leases(leases: &[FileLease], cancel: &CancellationToken
 }
 
 #[cfg(windows)]
-fn cuda_vram_bytes(backend: &str) -> Option<u64> {
+struct CudaDevice {
+    vram_bytes: u64,
+    capability: Option<(i32, i32)>,
+}
+
+#[cfg(windows)]
+fn cuda_device(backend: &str) -> Option<CudaDevice> {
     use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
 
     // Keep the initialized driver loaded for warm jobs. CUDA's device ordinals
@@ -860,8 +872,20 @@ fn cuda_vram_bytes(backend: &str) -> Option<u64> {
         if get_device(&mut device, ordinal) != 0 || total_mem(&mut bytes, device) != 0 {
             return None;
         }
+        let capability = driver
+            .get::<unsafe extern "system" fn(*mut i32, *mut i32, i32) -> i32>(b"cuDeviceComputeCapability\0")
+            .ok()
+            .and_then(|get| {
+                let (mut major, mut minor) = (0, 0);
+                (get(&mut major, &mut minor, device) == 0).then_some((major, minor))
+            });
+        Some(CudaDevice { vram_bytes: bytes as u64, capability })
     }
-    Some(bytes as u64)
+}
+
+#[cfg(windows)]
+fn cuda_vram_bytes(backend: &str) -> Option<u64> {
+    cuda_device(backend).map(|device| device.vram_bytes)
 }
 
 #[cfg(not(windows))]
@@ -872,9 +896,36 @@ fn cuda_vram_bytes(_backend: &str) -> Option<u64> {
 fn should_use_anima_int8(spec: &Value, backend: &str, has_loras: bool) -> bool {
     // sd.cpp's W8A8 INT8 linear path (`--type q8_0 --linear-type i8`) crashes CUDA when
     // LoRA adapters are applied (both `at_runtime` and `immediately` on master-1199-6f3aac6).
-    // Without LoRAs it runs 32% faster at half VRAM; with LoRAs BF16 merges LoRAs immediately
-    // into resident VRAM with zero per-step overhead.
+    // Preserve the original floating-point weights when applying adapters.
     !has_loras && spec["family"] == "anima" && backend.starts_with("cuda")
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum WeightPlacement {
+    Disk,
+    AnimaResident,
+    MossStaged,
+    MossResident,
+}
+
+impl WeightPlacement {
+    fn resident(self) -> bool {
+        matches!(self, Self::AnimaResident | Self::MossResident)
+    }
+
+    fn moss(backend: &str, policy: &str, diffusion_bytes: Option<u64>, vram: Option<u64>) -> Self {
+        // Only the registered ~5 GiB native ConvRot models fit these budgets. The
+        // CUDA driver reports slightly less than the card's nominal capacity.
+        const GIB: u64 = 1 << 30;
+        if !backend.starts_with("cuda") || !matches!(diffusion_bytes, Some(1..=5_500_000_000)) {
+            return Self::Disk;
+        }
+        match (policy, vram.unwrap_or(0)) {
+            ("resident", bytes) if bytes >= 15 * GIB => Self::MossResident,
+            ("resident" | "offload", bytes) if bytes >= 11 * GIB => Self::MossStaged,
+            _ => Self::Disk,
+        }
+    }
 }
 
 fn should_use_resident_vram(
@@ -909,7 +960,7 @@ fn server_args(
     is_wan: bool,
     components: &BTreeMap<String, (PathBuf, String)>,
     budget_gib: u64,
-    resident_vram: bool,
+    placement: WeightPlacement,
     int8_fused: bool,
     model_args: Option<&str>,
     lora_dir: Option<&Path>,
@@ -921,8 +972,15 @@ fn server_args(
         Ok(crate::file_paths::absolute(path)?.to_string_lossy().into_owned())
     };
     let mut args = vec!["--backend".into(), backend.into()];
-    if resident_vram {
+    if placement.resident() {
         args.extend(["--eager-load".into(), "--mmap".into()]);
+    } else if placement == WeightPlacement::MossStaged {
+        // Let sd.cpp reclaim the text encoder to fit the DiT, then keep the
+        // DiT between consecutive requests within the original 8 GiB cap.
+        args.extend([
+            "--max-vram".into(), format!("{backend}={budget_gib}"),
+            "--mmap".into(), "--weight-residency-ttl".into(), "10".into(),
+        ]);
     } else {
         args.extend([
             "--max-vram".into(),
@@ -941,7 +999,7 @@ fn server_args(
             "i8".into(),
         ]);
     }
-    if resident_vram || int8_fused {
+    if placement != WeightPlacement::Disk || int8_fused {
         args.extend(["--conditioning-cache-size".into(), "4".into()]);
     }
     args.extend([
@@ -1074,6 +1132,12 @@ async fn spawn_server(
     set_stage(job, "fingerprint").await;
     let installed_variant = installed_variant.clone();
     let components_to_verify = components.clone();
+    #[cfg(windows)]
+    let pack_anima = identity.int8_fused && !identity.has_loras;
+    #[cfg(windows)]
+    let cache_root = runtime_root.join("cache");
+    #[cfg(windows)]
+    let placement = identity.placement;
     let cancel_hash = cancel.clone();
     let hash_task = tokio::task::spawn_blocking(move || -> Result<_> {
         let runner_dir = runner.parent().ok_or_else(|| ApiError::new(503, "MODEL_INCOMPLETE", "原生执行器目录无效。"))?;
@@ -1084,9 +1148,26 @@ async fn spawn_server(
         for (path, expected) in components_to_verify.values() {
             leases.push(acquire_file_lease(path, expected, &cancel_hash)?);
         }
-        Ok((verified_runner, leases))
+        // Verify every input before spending time or disk space on a derived file.
+        #[cfg(windows)]
+        let packed = if pack_anima {
+            components_to_verify.get("diffusion-model").and_then(|(path, sha)| {
+                let source = leases.iter().find(|lease| lease.path == *path)?;
+                anima_convrot::prepare(source, sha, &cache_root, &cancel_hash)
+            })
+        } else { None };
+        #[cfg(not(windows))]
+        let packed: Option<FileLease> = None;
+        #[cfg(windows)]
+        if let Some((runner, kernel_leases)) = ada::verified_runner(
+            &cache_root, &installed_variant, placement, packed.is_some(), &cancel_hash,
+        ) {
+            leases.extend(kernel_leases);
+            return Ok((runner, leases, components_to_verify, packed, true));
+        }
+        Ok((verified_runner, leases, components_to_verify, packed, false))
     });
-    let (verified_runner, leases) = tokio::select! {
+    let (verified_runner, leases, mut launch_components, packed, ada_kernels) = tokio::select! {
         biased;
         _ = cancel.cancelled() => return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
         res = hash_task => res.map_err(|_| ApiError::new(503, "MODEL_INVALID", "原生文件校验未完成"))??,
@@ -1102,6 +1183,11 @@ async fn spawn_server(
     let directory = tempfile::Builder::new().prefix("server-").tempdir_in(scratch)?;
     // Drop leased snapshots before attempting to remove their server directory.
     let mut leases = leases;
+    let anima_prepacked = packed.is_some();
+    if let Some(packed) = packed {
+        launch_components.get_mut("diffusion-model").ok_or_else(protocol_error)?.0 = packed.path.clone();
+        leases.push(packed);
+    }
     let lora_dir = if let Some((turbo, _)) = components.get("turbo-lora") {
         // The selected file and its ancestor chain are already leased.
         Some(turbo.parent().ok_or_else(invalid_lora)?.to_owned())
@@ -1152,9 +1238,9 @@ async fn spawn_server(
         .args(server_args(
             &identity.backend,
             is_wan,
-            components,
+            &launch_components,
             identity.budget_gib,
-            identity.resident_vram,
+            identity.placement,
             identity.int8_fused,
             model_args,
             lora_dir.as_deref(),
@@ -1167,8 +1253,17 @@ async fn spawn_server(
     {
         command.env("GGML_CUDA_DISABLE_GRAPHS", "1");
     }
-    if identity.backend.starts_with("cuda") && identity.resident_vram && !identity.int8_fused {
+    if identity.placement == WeightPlacement::AnimaResident && !identity.int8_fused {
         command.env("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
+    }
+    if ada_kernels
+        && matches!(identity.placement, WeightPlacement::MossStaged | WeightPlacement::MossResident)
+        && std::env::var_os("AICS_MOSS_FAST_ACCEL").as_deref() != Some(std::ffi::OsStr::new("0"))
+    {
+        // Per-request gated (on_spectrum=1) and phase-locked (sync=1): full-compute
+        // ("off") requests stay bit-exact while Spectrum runs phase-aligned FastCFG + MidCache.
+        command.env("SD_FAST_CFG", "warmup=2,interval=2,cutoff=0.70,decay=0.40,on_spectrum=1");
+        command.env("SD_MOSS_MIDCACHE", "fn=5,bn=5,sync=1");
     }
 
     let current_temp = Arc::new(std::sync::Mutex::new(Some(files)));
@@ -1203,6 +1298,8 @@ async fn spawn_server(
         idle: CancellationToken::new(),
         model: identity.model_id,
         model_loaded: false,
+        anima_prepacked,
+        ada_kernels,
         pid,
     };
 
@@ -1741,6 +1838,25 @@ fn available_commit() -> Option<u64> {
     None
 }
 
+fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) -> u64 {
+    const GIB: u64 = 1 << 30;
+    if vram_bytes.is_some_and(|bytes| bytes >= 15 * GIB) {
+        default_gib.max(12)
+    } else {
+        default_gib
+    }
+}
+
+fn moss_spectrum_warmup(steps: u64) -> u64 {
+    if steps >= 40 {
+        6
+    } else if steps >= 26 {
+        4
+    } else {
+        3
+    }
+}
+
 fn spectrum_flex(data: &Value) -> f64 {
     data["mossSpectrumFlexWindow"]
         .as_f64()
@@ -1789,12 +1905,27 @@ fn image_payload(
         sampling["scheduler"] = json!(if scheduler == "normal" { "discrete" } else { scheduler });
     }
     if spec["family"] == "moss-image" {
-        let preview = data["mossSampler"] == "er-sde";
+        let sampler = data["mossSampler"].as_str().unwrap_or("euler");
+        let preview = sampler == "er-sde";
+        let res_multistep = sampler == "res-multistep";
         let defaults = if preview { &spec["mossPreview"] } else { spec };
-        sampling["sample_method"] = json!(if preview { "er_sde" } else { "euler" });
-        sampling["scheduler"] = if preview { defaults["scheduler"].clone() } else { json!("discrete") };
-        sampling["sample_steps"] = data.get("steps").unwrap_or(&defaults["steps"]).clone();
-        sampling["guidance"]["txt_cfg"] = data.get("cfg").unwrap_or(&defaults["cfg"]).clone();
+        sampling["sample_method"] = json!(if preview {
+            "er_sde"
+        } else if res_multistep {
+            "res_multistep"
+        } else {
+            "euler"
+        });
+        sampling["scheduler"] = if preview {
+            defaults["scheduler"].clone()
+        } else {
+            let configured = spec["scheduler"].as_str().unwrap_or("discrete");
+            json!(if configured == "normal" { "discrete" } else { configured })
+        };
+        let default_steps = if res_multistep { json!(20) } else { defaults["steps"].clone() };
+        let default_cfg = if res_multistep { json!(3.5) } else { defaults["cfg"].clone() };
+        sampling["sample_steps"] = data.get("steps").cloned().unwrap_or(default_steps);
+        sampling["guidance"]["txt_cfg"] = data.get("cfg").cloned().unwrap_or(default_cfg);
         sampling["flow_shift"] = spec["shift"].clone();
         // The pinned image program skips layer 22 on the MOSS negative predictor.
         // The API's SLG fields control a separate operation.
@@ -1822,8 +1953,10 @@ fn image_payload(
     set_image_vae_tiling(&mut payload, resident_vram);
     if spec["family"] == "moss-image" && data["mossAcceleration"] == "spectrum" {
         let flex = spectrum_flex(data);
+        let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
+        let warmup = moss_spectrum_warmup(steps);
         payload["cache_mode"] = json!("spectrum");
-        payload["cache_option"] = json!(format!("warmup=6,window=2,flex={flex:.2},stop=0.90"));
+        payload["cache_option"] = json!(format!("warmup={warmup},window=2,flex={flex:.2},stop=0.90"));
     }
     if spec["family"] == "anima" {
         if data["teaCache"] == true {
@@ -1923,8 +2056,14 @@ async fn execute_image(
     .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "关键帧参考图预处理失败"))??;
 
     let loras = request["loras"].as_array().map_or(&[][..], Vec::as_slice);
-    let resident_vram = server.identity.resident_vram;
-    let mut payload = image_payload(request, spec, refs, loras, resident_vram)?;
+    // Keep MOSS full-compute ("off") tiled for exact pixel parity. Accelerated
+    // Spectrum runs untile FLUX.2 VAE up to 1536px when >=11 GiB VRAM is staged.
+    let untile_vae = server.identity.placement == WeightPlacement::AnimaResident
+        || (spec["family"] == "moss-image"
+            && data["mossAcceleration"] == "spectrum"
+            && (server.identity.placement == WeightPlacement::MossResident
+                || (server.identity.placement == WeightPlacement::MossStaged && server.identity.budget_gib >= 11)));
+    let mut payload = image_payload(request, spec, refs, loras, untile_vae)?;
     if let Some(mask) = &mask {
         payload["mask_image"] = json!(encode_fast_png(&DynamicImage::ImageLuma8(mask.clone()))?);
     }
@@ -1954,7 +2093,7 @@ async fn execute_image(
         }
         payload["width"] = json!(target.0);
         payload["height"] = json!(target.1);
-        set_image_vae_tiling(&mut payload, resident_vram);
+        set_image_vae_tiling(&mut payload, untile_vae);
         payload["strength"] = data["hiresDenoise"].clone();
         if let Some(steps) = data["hiresSteps"].as_u64().filter(|steps| *steps > 0) {
             payload["sample_params"]["sample_steps"] = json!(steps);
@@ -1973,7 +2112,7 @@ async fn execute_image(
     let mut observation = json!({
         "adapter": model_id,
         "modelSha256": diff_sha,
-        "memoryPolicy": if resident_vram { "resident" } else { "offload" },
+        "memoryPolicy": if server.identity.placement.resident() { "resident" } else { "offload" },
         "modelIdentityScope": "full-byte-chunk-sha256",
         "weightReuse": reused,
         "modelReused": reused,
@@ -1986,8 +2125,14 @@ async fn execute_image(
     });
     if spec["family"] == "moss-image" {
         observation["mossAcceleration"] = if payload["cache_mode"] == "spectrum" {
+            let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
+            let warmup = moss_spectrum_warmup(steps);
+            let fast_accel = server.ada_kernels
+                && matches!(server.identity.placement, WeightPlacement::MossStaged | WeightPlacement::MossResident)
+                && std::env::var_os("AICS_MOSS_FAST_ACCEL").as_deref() != Some(std::ffi::OsStr::new("0"));
             json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-                "warmupSteps":6,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.90,
+                "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.90,
+                "fastCfg":fast_accel,"midCache":if fast_accel { json!("fn5-bn5-sync") } else { Value::Null },
                 "performanceVerified":false,"qualityVerified":false})
         } else {
             json!({"algorithm":"off","requested":false})
@@ -1998,6 +2143,10 @@ async fn execute_image(
     }
     if server.identity.int8_fused {
         observation["quantization"] = json!("w8a8-int8");
+        observation["animaPrepacked"] = json!(server.anima_prepacked);
+    }
+    if server.ada_kernels {
+        observation["cudaKernels"] = json!("ada-h256-v1");
     }
     if let Some(Value::Object(hires)) = hires_observation {
         observation.as_object_mut().unwrap().extend(hires);
@@ -2681,7 +2830,7 @@ pub(super) async fn manga_rewrite(
     let identity = ServerIdentity {
         runner: runner.clone(), backend: variant.backend.clone(), model_id: id.into(),
         weights, budget_gib: spec["vramBudgetGiB"].as_u64().ok_or_else(protocol_error)?,
-        resident_vram: false,
+        placement: WeightPlacement::Disk,
         int8_fused: false,
         has_loras: false,
     };
@@ -2826,6 +2975,7 @@ pub(super) async fn run_attempt(
     let models_root = plan.settings.models_root.clone();
     let resolved_id = model_id.to_owned();
     let memory_policy = plan.settings.memory_policy.clone();
+    let adapter_policy = plan.settings.adapter_memory_policy.clone();
     let has_loras = !loras.is_empty();
     let resolve_task = tokio::task::spawn_blocking(move || -> Result<_> {
         let (runner, installed_variant, components) = resolve_resources(&models_root, &model_dir, &resolved_id, h3_steps)?;
@@ -2842,13 +2992,21 @@ pub(super) async fn run_attempt(
             .map(|metadata| metadata.len());
         let backend = &installed_variant.backend;
         let int8_fused = !video && should_use_anima_int8(spec, backend, has_loras);
-        let resident_vram = !video && should_use_resident_vram(
+        let mut vram_bytes = None;
+        let placement = if !video && spec["family"] == "moss-image" {
+            vram_bytes = cuda_vram_bytes(backend);
+            WeightPlacement::moss(backend, &adapter_policy, diffusion_bytes, vram_bytes)
+        } else if !video && should_use_resident_vram(
             spec, &resolved_id, diffusion_bytes, backend, &memory_policy, int8_fused,
             || cuda_vram_bytes(backend),
-        );
-        Ok((runner, installed_variant, components, weights, resident_vram, int8_fused))
+        ) {
+            WeightPlacement::AnimaResident
+        } else {
+            WeightPlacement::Disk
+        };
+        Ok((runner, installed_variant, components, weights, placement, int8_fused, vram_bytes))
     });
-    let (runner, installed_variant, components, weights, resident_vram, int8_fused) = tokio::select! {
+    let (runner, installed_variant, components, weights, placement, int8_fused, vram_bytes) = tokio::select! {
         biased;
         _ = attempt_cancel.cancelled() => {
             timeout_task.abort();
@@ -2878,6 +3036,8 @@ pub(super) async fn run_attempt(
         spec["sdCpp"]["vramBudgetGiB"].as_u64().ok_or_else(protocol_error)?
     } else if model_id == "minimax-h3-image-q4" {
         5
+    } else if spec["family"] == "moss-image" && placement == WeightPlacement::MossStaged {
+        moss_staged_budget_gib(vram_bytes, spec["vramBudgetGiB"].as_u64().unwrap_or(8))
     } else {
         spec["vramBudgetGiB"].as_u64().unwrap_or(8)
     };
@@ -2903,7 +3063,7 @@ pub(super) async fn run_attempt(
         model_id: model_id.to_owned(),
         weights,
         budget_gib: context_budget,
-        resident_vram,
+        placement,
         int8_fused,
         has_loras,
     };
@@ -3074,7 +3234,7 @@ mod tests {
             .map(|asset| (asset.flag.to_owned(), (root.join(asset.path), asset.sha256.into())))
             .collect();
         let loras = root.join("minimax-h3/loras");
-        let args = server_args("cuda0", false, &components, 10, false, false, None, Some(&loras)).unwrap();
+        let args = server_args("cuda0", false, &components, 10, WeightPlacement::Disk, false, None, Some(&loras)).unwrap();
         for flag in ["--audio-vae", "--vae", "--diffusion-model", "--llm", "--sage-attn", "--mmap"] {
             assert!(args.iter().any(|argument| argument == flag), "{flag}");
         }
@@ -3121,17 +3281,17 @@ mod tests {
 
         let qwen = adapters::model("qwen-image-2.1-manga-int8").unwrap();
         let dir = std::env::current_dir().unwrap().join("validated-loras");
-        let args = server_args("cuda0", false, &BTreeMap::new(), 12, false, false, qwen["modelArgs"].as_str(), Some(&dir)).unwrap();
+        let args = server_args("cuda0", false, &BTreeMap::new(), 12, WeightPlacement::Disk, false, qwen["modelArgs"].as_str(), Some(&dir)).unwrap();
         assert!(args.iter().any(|arg| arg == "--sage-attn"));
         assert!(args.windows(2).any(|pair| pair == ["--model-args", "qwen_image_2_1_prefix_cache=on"]));
         assert!(args.windows(2).any(|pair| pair[0] == "--lora-model-dir" && Path::new(&pair[1]) == dir));
         assert!(args.windows(2).any(|pair| pair == ["--max-vram", "cuda0=12"]));
-        let args = server_args("vulkan0", false, &BTreeMap::new(), 8, false, false, None, None).unwrap();
+        let args = server_args("vulkan0", false, &BTreeMap::new(), 8, WeightPlacement::Disk, false, None, None).unwrap();
         assert!(!args.iter().any(|arg| ["--sage-attn", "--model-args", "--lora-model-dir"].contains(&arg.as_str())));
         #[cfg(windows)]
         {
             let weights = BTreeMap::from([("diffusion-model".to_owned(), (PathBuf::from(r"\\?\C:\models\weights.safetensors"), String::new()))]);
-            let args = server_args("cuda0", false, &weights, 8, false, false, None, None).unwrap();
+            let args = server_args("cuda0", false, &weights, 8, WeightPlacement::Disk, false, None, None).unwrap();
             assert!(args.windows(2).any(|pair| pair == ["--diffusion-model", r"C:\models\weights.safetensors"]));
         }
     }
@@ -3139,18 +3299,18 @@ mod tests {
     #[test]
     fn anima_server_args_switch_between_resident_and_disk_parameters() {
         let components = BTreeMap::new();
-        let resident = server_args("cuda0", false, &components, 8, true, true, None, None).unwrap();
+        let resident = server_args("cuda0", false, &components, 8, WeightPlacement::AnimaResident, true, None, None).unwrap();
         assert_eq!(resident, [
             "--backend", "cuda0", "--eager-load", "--mmap",
             "--type", "q8_0", "--linear-type", "i8", "--conditioning-cache-size", "4",
             "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
         ]);
-        let resident_bf16 = server_args("cuda0", false, &components, 8, true, false, None, None).unwrap();
+        let resident_bf16 = server_args("cuda0", false, &components, 8, WeightPlacement::AnimaResident, false, None, None).unwrap();
         assert_eq!(resident_bf16, [
             "--backend", "cuda0", "--eager-load", "--mmap", "--conditioning-cache-size", "4",
             "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
         ]);
-        let offload = server_args("cuda0", false, &components, 8, false, false, None, None).unwrap();
+        let offload = server_args("cuda0", false, &components, 8, WeightPlacement::Disk, false, None, None).unwrap();
         assert_eq!(offload, [
             "--backend", "cuda0", "--max-vram", "cuda0=8", "--params-backend", "disk",
             "--mmap", "--disable-prefetch", "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
@@ -3193,6 +3353,50 @@ mod tests {
     }
 
     #[test]
+    fn moss_placement_respects_adapter_policy_and_preserves_int8_weights() {
+        use WeightPlacement::*;
+        let choose = |device, policy, gib| WeightPlacement::moss(
+            device, policy, Some(5_413_701_910), Some(gib * (1u64 << 30) - (10 << 20)),
+        );
+        assert_eq!(choose("cuda0", "offload", 16), MossStaged);
+        assert_eq!(choose("cuda0", "resident", 16), MossResident);
+        assert_eq!(choose("cuda0", "resident", 12), MossStaged);
+        assert_eq!(choose("cuda0", "resident", 8), Disk);
+        assert_eq!(choose("vulkan0", "resident", 16), Disk);
+        assert_eq!(WeightPlacement::moss("cuda0", "resident", None, Some(24 << 30)), Disk);
+        assert_eq!(WeightPlacement::moss("cuda0", "resident", Some(6_000_000_000), Some(24 << 30)), Disk);
+        assert_eq!(WeightPlacement::moss("cuda0", "offload", Some(5_413_701_910), None), Disk);
+        for mode in [MossStaged, MossResident] {
+            let args = server_args("cuda0", false, &BTreeMap::new(), 8, mode, false, None, None).unwrap();
+            assert!(!args.iter().any(|arg| matches!(arg.as_str(), "--type" | "--linear-type" | "--params-backend")));
+            assert!(args.windows(2).any(|p| p == ["--conditioning-cache-size", "4"]));
+            assert_eq!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=8"]), mode == MossStaged);
+            assert_eq!(args.windows(2).any(|p| p == ["--weight-residency-ttl", "10"]), mode == MossStaged);
+            assert_eq!(args.iter().any(|arg| arg == "--eager-load"), mode == MossResident);
+        }
+    }
+
+    #[test]
+    fn anima_observation_keeps_only_typed_packing_evidence() {
+        let mut raw = json!({"adapter":"anima-miaomiao-v1.6-sdcpp", "modelSha256":"b".repeat(64),
+            "runner":"sd-cpp","memoryPolicy":"resident","weightReuse":true,
+            "quantization":"w8a8-int8","animaPrepacked":true,"cudaKernels":"ada-h256-v1"});
+        let result = observations::capture(&raw);
+        assert_eq!(result["animaPrepacked"], true);
+        assert_eq!(result["cudaKernels"], "ada-h256-v1");
+        assert_eq!(result["performanceVerified"], false);
+        raw["animaPrepacked"] = json!("yes");
+        assert!(observations::capture(&raw).get("animaPrepacked").is_none());
+        assert!(observations::capture(&raw).get("cudaKernels").is_none());
+        raw["animaPrepacked"] = json!(true);
+        raw["adapter"] = json!("moss-image-base-sdcpp");
+        assert!(observations::capture(&raw).get("animaPrepacked").is_none());
+        assert_eq!(observations::capture(&raw)["cudaKernels"], "ada-h256-v1");
+        raw["cudaKernels"] = json!("unknown");
+        assert!(observations::capture(&raw).get("cudaKernels").is_none());
+    }
+
+    #[test]
     fn sd_cpp_image_payload_maps_editing_sampling_and_loras() {
         let qwen = adapters::model("qwen-image-2.1-manga-int8").unwrap();
         let mut request = json!({"input":{"prompt":"story", "steps":8, "cfg":1, "width":512,"height":512,"seed":1}});
@@ -3232,6 +3436,17 @@ mod tests {
         let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
         assert!(payload.get("cache_mode").is_none());
         assert!(payload.get("cache_option").is_none());
+
+        request["input"]["mossAcceleration"] = json!("spectrum");
+        request["input"]["mossSampler"] = json!("res-multistep");
+        request["input"]["mossSpectrumFlexWindow"] = json!(0.70);
+        let payload = image_payload(&request, spec, vec![], &[], true).unwrap();
+        assert_eq!(payload["sample_params"]["sample_method"], "res_multistep");
+        assert_eq!(payload["sample_params"]["sample_steps"], 20);
+        assert_eq!(payload["sample_params"]["guidance"]["txt_cfg"], 3.5);
+        assert_eq!(payload["cache_option"], "warmup=3,window=2,flex=0.70,stop=0.90");
+        assert_eq!(moss_staged_budget_gib(Some(16 << 30), 8), 12);
+        assert_eq!(moss_staged_budget_gib(Some(12 << 30), 8), 8);
     }
 
     #[test]
@@ -3336,7 +3551,7 @@ mod tests {
         assert_eq!(components["tokenizer"].0, tokenizer.canonicalize().unwrap());
         assert!(!root.join(id).exists());
         assert!(!root.join("_shared/moss-qwen35-tokenizer.json").exists());
-        let args = server_args("cuda0", false, &components, 8, false, false, None, None).unwrap();
+        let args = server_args("cuda0", false, &components, 8, WeightPlacement::Disk, false, None, None).unwrap();
         for flag in ["--diffusion-model", "--llm", "--vae", "--tokenizer"] {
             assert!(args.windows(2).any(|pair| pair[0] == flag && Path::new(&pair[1]).is_file()), "{flag}");
         }

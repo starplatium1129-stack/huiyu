@@ -1,9 +1,9 @@
 import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatus } from '@/api/directModelApi'
-import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossModels, qwenModels, qwenFixedSampling,
-  isMossAcceleration, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
+import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossDefaultFlexWindow, mossSamplingDefaults, mossModels, qwenModels, qwenFixedSampling,
+  isMossAcceleration, isMossSampler, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
 import { effectiveMossTextPrecision, effectiveMossWeightPrecision } from '@/application/artwork/mossArtworkMetadata'
-import { compileMossPrompt, MOSS_NEGATIVE } from '@/utils/mossPrompt'
+import { compileMossPrompt, MOSS_NEGATIVE, MOSS_REALSKIN_NEGATIVE, mossDefaultNegative } from '@/utils/mossPrompt'
 import { createImageTaskArchiver, imageTaskArtworkId, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
 import { imageTaskSettled as terminal, imageTaskMessage, fetchImageTaskResult, type ImageTask } from '@/api/runtimeTasks'
 import { MOSS_REQUEST_DRAFT_KEY, QWEN_REQUEST_DRAFT_KEY, QWEN_EDITOR_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
@@ -81,13 +81,14 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         form.steps = remembered.steps
         form.cfg = remembered.cfg
         if (moss) {
-          const desiredAcc = remembered.mossAcceleration ?? (sampler === 'euler' && targetModel?.mossSpectrum ? MOSS_DEFAULT_ACCELERATION : 'off')
+          const preferSpectrum = sampler !== 'er-sde'
+          const desiredAcc = remembered.mossAcceleration ?? (preferSpectrum && targetModel?.mossSpectrum ? MOSS_DEFAULT_ACCELERATION : 'off')
           form.mossAcceleration = desiredAcc === 'spectrum' && targetModel && !targetModel.mossSpectrum
             ? 'off'
             : desiredAcc === 'spectrum-adaptive' && targetModel && !targetModel.mossAdaptiveSpectrum
               ? (targetModel.mossSpectrum ? 'spectrum' : 'off')
               : desiredAcc
-          form.mossSpectrumFlexWindow = remembered.mossSpectrumFlexWindow ?? MOSS_DEFAULT_FLEX_WINDOW
+          form.mossSpectrumFlexWindow = remembered.mossSpectrumFlexWindow ?? mossDefaultFlexWindow(sampler)
           const desiredWeight = remembered.mossWeightPrecision ?? 'auto'
           form.mossWeightPrecision = desiredWeight === 'fp16' && targetModel && !targetModel.mossFp16Ready
             || desiredWeight === 'int8' && targetModel && !targetModel.mossInt8Ready
@@ -104,9 +105,13 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         return
       }
       if (moss) {
-        Object.assign(form, MOSS_SAMPLING[sampler], {
-          mossAcceleration: sampler === 'euler' && (targetModel ? targetModel.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
-          mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
+        const prevDefaultNeg = form.negative.trim()
+        if (!prevDefaultNeg || prevDefaultNeg === MOSS_NEGATIVE || prevDefaultNeg === MOSS_REALSKIN_NEGATIVE) {
+          form.negative = mossDefaultNegative(modelId)
+        }
+        Object.assign(form, mossSamplingDefaults(modelId, sampler), {
+          mossAcceleration: sampler !== 'er-sde' && (targetModel ? targetModel.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
+          mossSpectrumFlexWindow: mossDefaultFlexWindow(sampler),
         })
       } else if (!qwenFixedSampling(modelId)) {
         form.steps = 40
@@ -122,11 +127,12 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     try {
       if (moss) {
         const sampler = form.mossSampler
-        Object.assign(form, MOSS_SAMPLING[sampler], {
+        Object.assign(form, mossSamplingDefaults(form.modelId, sampler), {
           width: 768,
           height: 1280,
-          mossAcceleration: sampler === 'euler' && (selected.value ? selected.value.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
-          mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
+          negative: mossDefaultNegative(form.modelId),
+          mossAcceleration: sampler !== 'er-sde' && (selected.value ? selected.value.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
+          mossSpectrumFlexWindow: mossDefaultFlexWindow(sampler),
           mossWeightPrecision: 'auto',
           mossTextPrecision: 'auto',
           mossCompile: false,
@@ -144,7 +150,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     }
     rememberDirectSlot(form.modelId, form.mossSampler, true)
     notice.value = moss
-      ? `已恢复 ${form.mossSampler === 'er-sde' ? 'ER-SDE' : 'Euler'} 的推荐参数`
+      ? `已恢复 ${form.mossSampler === 'er-sde' ? 'ER-SDE' : form.mossSampler === 'res-multistep' ? 'RES-2M' : 'Euler'} 的推荐参数`
       : '已恢复当前模型的推荐参数'
     return true
   }
@@ -198,13 +204,21 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   }, { deep: true, flush: 'sync' })
   const selected = computed(() => models.value.find(model => model.id === form.modelId))
   function selectMossSampler(value: unknown) {
-    if (!moss || locked.value || value === form.mossSampler || (value !== 'euler' && value !== 'er-sde')) return
+    if (!moss || locked.value || value === form.mossSampler || !isMossSampler(value)) return
     if (value === 'er-sde' && !selected.value?.mossErSde) return
+    if (value === 'res-multistep' && !selected.value?.zeroPython) return
     rememberDirectSlot(form.modelId, form.mossSampler, true)
     reconcilingMemory = true
     try { form.mossSampler = value } finally { reconcilingMemory = false }
     applyDirectSlot(form.modelId, value)
   }
+  if (moss) watch([selected, () => form.mossSampler], ([model, sampler]) => {
+    if (sampler === 'res-multistep' && model && !model.zeroPython) {
+      reconcilingMemory = true
+      try { form.mossSampler = 'euler' } finally { reconcilingMemory = false }
+      applyDirectSlot(form.modelId, 'euler')
+    }
+  })
   if (moss) watch([selected, () => form.mossTextPrecision], ([model, precision]) => {
     if (!model?.available || form.mossUseTaskPrompt) return
     if (precision === 'bf16' && model.mossTextBf16Ready === false || precision === 'fp8' && !model.mossFp8 || precision === 'int8' && !model.mossTextInt8Ready) {
@@ -363,6 +377,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         || !moss && negative && (!Number.isFinite(form.cfg) || form.cfg <= 1 || form.cfg > 20))) throw new Error('步数需为 1—100；有负向描述时 CFG 需大于 1 且不超过 20')
       if (moss && (!Number.isFinite(form.cfg) || form.cfg < 0 || form.cfg > 20)) throw new Error('CFG 需为 0—20 内的数值')
       if (moss && form.mossSampler === 'er-sde' && !selected.value?.mossErSde) throw new Error('当前后端尚未提供 ER-SDE 预览，请选择 Euler 或更新后端')
+      if (moss && form.mossSampler === 'res-multistep' && !selected.value?.zeroPython) throw new Error('RES-2M 20 步配方仅支持免 Python 原生 MOSS，请切换 Euler 或原生模型')
       if (moss && (!isMossAcceleration(form.mossAcceleration)
         || form.mossAcceleration === 'spectrum' && !selected.value?.mossSpectrum
         || form.mossAcceleration === 'spectrum-adaptive' && !selected.value?.mossAdaptiveSpectrum)) throw new Error('当前后端不支持所选预测模式，请更换缓存加速模式')
@@ -381,7 +396,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       if (moss && (source.value || references.value.length)) throw new Error('MOSS 当前仅支持文生图，请移除编辑输入')
       const input: Record<string, unknown> = { modelId: form.modelId, ...compiled,
         ...(moss ? { mossAcceleration: form.mossAcceleration,
-          ...(selected.value?.mossErSde ? { mossSampler: form.mossSampler } : {}),
+          ...(selected.value?.mossErSde || form.mossSampler === 'res-multistep' ? { mossSampler: form.mossSampler } : {}),
           ...(selected.value?.mossFlexWindow ? { mossSpectrumFlexWindow: form.mossSpectrumFlexWindow } : {}),
           mossTextPrecision: form.mossTextPrecision === 'auto' && !selected.value?.zeroPython
             ? (selected.value?.mossTextInt8Ready ? 'int8' : 'bf16') : form.mossTextPrecision,
@@ -537,7 +552,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
           }
           randomSeed.value = typeof input.seed !== 'number'
           if (moss) {
-            form.mossSampler = input.mossSampler === 'er-sde' || input.sampler === 'er-sde' ? 'er-sde' : 'euler'
+            const rawSampler = isMossSampler(input.mossSampler) ? input.mossSampler : isMossSampler(input.sampler) ? input.sampler : 'euler'
+            form.mossSampler = rawSampler
             form.mossAcceleration = isMossAcceleration(input.mossAcceleration) ? input.mossAcceleration : 'off'
             form.mossSpectrumFlexWindow = validMossSpectrumFlexWindow(input.mossSpectrumFlexWindow) ? input.mossSpectrumFlexWindow : MOSS_DEFAULT_FLEX_WINDOW
             form.mossCompile = input.mossCompile === true

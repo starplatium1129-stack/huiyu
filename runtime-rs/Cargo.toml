@@ -116,6 +116,8 @@ libc.workspace = true
 tempfile.workspace = true
 
 [target.'cfg(windows)'.dependencies]
+half = "2.7"
+rayon.workspace = true
 libloading.workspace = true
 windows-sys.workspace = true
 

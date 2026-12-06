@@ -1197,6 +1197,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "half"
+version = "2.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
+dependencies = [
+ "cfg-if",
+ "crunchy",
+ "zerocopy",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1406,6 +1417,7 @@ dependencies = [
  "chrono",
  "flate2",
  "futures-util",
+ "half",
  "hex",
  "hmac",
  "http-body",
@@ -1421,6 +1433,7 @@ dependencies = [
  "ort",
  "percent-encoding",
  "png",
+ "rayon",
  "regex",
  "reqwest 0.13.5",
  "rusqlite",

@@ -101,22 +101,34 @@ pub(super) fn acceleration(value: &Value) -> Option<Value> {
     let flex = value["flexWindow"]
         .as_f64()
         .filter(|n| n.is_finite() && (0.0..=2.0).contains(n))?;
-    if value["requested"] != true || value["warmupSteps"] != 6 || value["windowSize"] != 2 {
+    if value["requested"] != true || value["windowSize"] != 2 {
         return None;
     }
     let adaptive = match value["algorithm"].as_str()? {
         "sd-cpp-spectrum" => {
+            let warmup = value["warmupSteps"]
+                .as_u64()
+                .filter(|w| matches!(*w, 3 | 4 | 6))?;
             if value["effective"] != "spectrum" || value["stopPercent"].as_f64()? != 0.90
                 || value["performanceVerified"] != false || value["qualityVerified"] != false
             {
                 return None;
             }
-            return Some(json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-                "warmupSteps":6,"windowSize":2,"flexWindow":flex,"stopPercent":0.90,
-                "performanceVerified":false,"qualityVerified":false}));
+            let mut out = json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
+                "warmupSteps":warmup,"windowSize":2,"flexWindow":flex,"stopPercent":0.90,
+                "performanceVerified":false,"qualityVerified":false});
+            if let Some(fast_cfg) = value.get("fastCfg").and_then(Value::as_bool) {
+                out["fastCfg"] = json!(fast_cfg);
+            }
+            if let Some(mid_cache) = value.get("midCache").and_then(Value::as_str)
+                .filter(|s| *s == "fn5-bn5-sync")
+            {
+                out["midCache"] = json!(mid_cache);
+            }
+            return Some(out);
         }
-        "moss-spectrum-v3" => false,
-        "moss-spectrum-adaptive-v1" => true,
+        "moss-spectrum-v3" if value["warmupSteps"] == 6 => false,
+        "moss-spectrum-adaptive-v1" if value["warmupSteps"] == 6 => true,
         _ => return None,
     };
     if value["historySize"] != 6 || value["tailSteps"] != 3 {

@@ -1,0 +1,2123 @@
+diff --git a/src/core/cuda/convrot.cu b/src/core/cuda/convrot.cu
+index d77ab3b..e2d662b 100644
+--- a/src/core/cuda/convrot.cu
++++ b/src/core/cuda/convrot.cu
+@@ -4,6 +4,7 @@
+ #include <cstring>
+ #include <string>
+ #include "convrot_kernel.h"
++#include "ada_h256.cuh"
+ #include "core/ggml_extensions.h"
+ #include "runtime.h"
+ 
+@@ -189,7 +190,12 @@ namespace SD_CUDA_NAMESPACE {
+                 ggml_tensor* chain[6] = {};
+                 int count             = 0;
+                 auto* value           = quant->src[0];
+-                if (sd_ggml_modulate_describe(value)) {
++                if (value->op == GGML_OP_UNARY && ggml_get_unary_op(value) == GGML_UNARY_OP_GELU &&
++                    value->ne[0] == 8192 && group == 256) {
++                    chain[0] = value;
++                    chain[1] = quant;
++                    count    = 2;
++                } else if (sd_ggml_modulate_describe(value)) {
+                     auto* weight = value->src[0];
+                     if (weight->op == GGML_OP_MUL && weight->src[0]->op == GGML_OP_RMS_NORM) {
+                         chain[0] = weight->src[0];
+@@ -315,6 +321,13 @@ namespace SD_CUDA_NAMESPACE {
+             if (padded > op.rows && cuda_memset_async(output + op.k * op.rows, 0, size_t(op.k) * (padded - op.rows), stream) != cuda_success)
+                 return GGML_STATUS_FAILED;
+             CUDAError error;
++#if defined(SD_CUDA_VENDOR_CUDA)
++            const bool use_h256 = op.group == 256 && op.stride == op.k &&
++                                  h256_aligned(op.input->data, output, op.rows);
++            const auto* src     = static_cast<const float*>(op.input->data);
++            auto* scales        = reinterpret_cast<float*>(output + op.k * padded);
++            auto data           = [](const ggml_tensor* t) { return t ? static_cast<const float*>(t->data) : nullptr; };
++#endif
+             switch (op.kind) {
+                 case SCALE:
+                     error = launch<false, false, true>(plan, op, output, stream);
+@@ -323,9 +336,25 @@ namespace SD_CUDA_NAMESPACE {
+                     error = launch<false, true>(plan, op, output, stream);
+                     break;
+                 case NORM_MOD:
++#if defined(SD_CUDA_VENDOR_CUDA)
++                    if (use_h256 && op.k == 2048) {
++                        h256_register<2048, Input::LayerNorm><<<unsigned(op.rows), 128, 0, stream>>>(
++                            src, output, scales, data(op.modulation), data(op.shift), op.eps);
++                        error = cuda_last_error();
++                        break;
++                    }
++#endif
+                     error = launch<false, true, false, false, false, true>(plan, op, output, stream);
+                     break;
+                 case RMS_MOD:
++#if defined(SD_CUDA_VENDOR_CUDA)
++                    if (use_h256 && op.k == 3072) {
++                        h256_register<3072, Input::RmsNorm><<<unsigned(op.rows), 192, 0, stream>>>(
++                            src, output, scales, data(op.modulation), data(op.shift), op.eps, data(op.weight));
++                        error = cuda_last_error();
++                        break;
++                    }
++#endif
+                     error = launch<false, false, false, false, true>(plan, op, output, stream);
+                     break;
+                 case RMS_MOD_VEC:
+@@ -342,6 +371,14 @@ namespace SD_CUDA_NAMESPACE {
+                     error = launch<true, false, false, false, false, false, true>(plan, op, output, stream);
+                     break;
+                 case GELU:
++#if defined(SD_CUDA_VENDOR_CUDA)
++                    if (use_h256 && op.k == 8192) {
++                        h256_register<8192, Input::Gelu><<<unsigned(op.rows), 512, 0, stream>>>(
++                            src, output, scales);
++                        error = cuda_last_error();
++                        break;
++                    }
++#endif
+                     error = launch<false, false, false, false, false, false, false, true>(plan, op, output, stream);
+                     break;
+                 case SIGMOID:
+diff --git a/src/core/cuda/i8_gated_residual.cu b/src/core/cuda/i8_gated_residual.cu
+index fd71f3b..97f0da6 100644
+--- a/src/core/cuda/i8_gated_residual.cu
++++ b/src/core/cuda/i8_gated_residual.cu
+@@ -150,6 +150,7 @@ namespace sd_i8_gated {
+     struct DeviceInfo {
+         int ordinal        = -1;
+         int major          = 0;
++        int minor          = 0;
+         int sms            = 0;
+         int threads_per_sm = 0;
+         size_t shared      = 0;
+@@ -167,7 +168,7 @@ namespace sd_i8_gated {
+         int ordinal          = query ? query(device) : -1;
+         cudaDeviceProp props = {};
+         if (ordinal >= 0 && cudaGetDeviceProperties(&props, ordinal) == cudaSuccess)
+-            info = {ordinal, props.major, props.multiProcessorCount, props.maxThreadsPerMultiProcessor, size_t(props.sharedMemPerBlockOptin)};
++            info = {ordinal, props.major, props.minor, props.multiProcessorCount, props.maxThreadsPerMultiProcessor, size_t(props.sharedMemPerBlockOptin)};
+         cache.emplace(device, info);
+         return info;
+     }
+@@ -301,7 +302,8 @@ namespace sd_i8_gated {
+             }
+         }
+         if (op.scale == 1.f &&
+-            op.rows >= 4096 && op.rows < 8192 && op.n == 3072 && (op.k == 3072 || op.k == 8192) &&
++            ((plan.device.major == 8 && plan.device.minor == 9 && op.rows >= 1024 && op.rows < 8192 && op.n >= 2048) ||
++             (op.rows >= 4096 && op.rows < 8192 && op.n == 3072 && (op.k == 3072 || op.k == 8192))) &&
+             configure<TileConfig<128, 128, 64, 3, 4>, false, false>(op, plan))
+             return true;
+         auto try_tile = [&](Tile tile) {
+diff --git a/src/core/cuda/i8_gemm.cu b/src/core/cuda/i8_gemm.cu
+index b014f24..0212cae 100644
+--- a/src/core/cuda/i8_gemm.cu
++++ b/src/core/cuda/i8_gemm.cu
+@@ -218,7 +218,7 @@ namespace sd_i8_cutlass {
+         using Weight                 = std::conditional_t<PackedW4, cutlass::int4b_t, int8_t>;
+         using Tile                   = typename Config::Tile;
+         using Warp                   = typename Config::Warp;
+-        using Swizzle                = std::conditional_t<StreamK, BandedStreamK, cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<>>;
++        using Swizzle                = std::conditional_t<StreamK, BandedStreamK, cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<Config::kBand>>;
+         using Map                    = cutlass::epilogue::threadblock::OutputTileThreadLayout<Tile, Warp, float, 4, 1>;
+         using Col                    = cutlass::epilogue::threadblock::VisitorColBroadcast<Map, float, cute::Stride<cute::_1, cute::_0, int>>;
+         using Row                    = cutlass::epilogue::threadblock::VisitorRowBroadcast<Map, float, cute::Stride<cute::_0, cute::_1, int>>;
+@@ -250,7 +250,7 @@ namespace sd_i8_cutlass {
+             cutlass::gemm::GemmShape<16, 8, 32>,
+             Epilogue,
+             Swizzle,
+-            4,
++            PackedW4 ? 4 : Config::kStages,
+             std::conditional_t<PackedW4, cutlass::arch::OpMultiplyAddMixedInputUpcast, cutlass::arch::OpMultiplyAddSaturate>>::GemmKernel;
+         using Gemm = cutlass::gemm::device::GemmUniversalAdapter<Kernel>;
+     };
+@@ -387,11 +387,16 @@ namespace sd_i8_cutlass {
+         return p.rows >= 8192 ? configure_kernel<DenseTypes<Config, true>>(p) : configure_kernel<DenseTypes<Config, false>>(p);
+     }
+     static bool configure(Plan& p) {
+-        // This SiTU shape fits two resident CTAs per SM with the narrower, three-stage tile on Ada.
+-        if (p.device.major == 8 && p.device.minor == 9 && p.activation == SDI8GemmActivation::Situ && !p.split &&
+-            p.rows >= 4096 && p.rows < 8192 && p.n == 16384 && p.k == 3072 &&
+-            configure_kernel<GatedTypes<TileConfig<128, 128, 64, 3, 4>, false>>(p))
+-            return true;
++        // On Ada SM89, 128x128x64 with 3 stages fits 2 CTAs/SM (48 KB smem) and beats 1-CTA/SM 128x256x64.
++        if (p.device.major == 8 && p.device.minor == 9 && !p.packed_w4 && !p.split &&
++            p.rows >= 1024 && p.rows < 8192 && p.n >= 2048) {
++            if (p.activation != SDI8GemmActivation::None) {
++                if (configure_kernel<GatedTypes<TileConfig<128, 128, 64, 3, 4>, false>>(p))
++                    return true;
++            } else if (configure_kernel<DenseTypes<TileConfig<128, 128, 64, 3, 4>, false>>(p)) {
++                return true;
++            }
++        }
+         auto try_tile = [&](Tile tile) {
+             switch (tile) {
+                 case TILE_128_256:
+diff --git a/src/core/cuda/int8.cu b/src/core/cuda/int8.cu
+index 6abc07e..9a43c8b 100644
+--- a/src/core/cuda/int8.cu
++++ b/src/core/cuda/int8.cu
+@@ -1,5 +1,6 @@
+ #include <cstdlib>
+ #include "convrot_kernel.h"
++#include "ada_h256.cuh"
+ #include "core/ggml_extensions.h"
+ #ifdef SD_CUDA_I8_CUTLASS
+ #include "core/cuda/i8_gemm.h"
+@@ -1030,6 +1031,22 @@ namespace SD_CUDA_NAMESPACE {
+                 convrot_h64<true><<<unsigned(p.rows * groups), 16, 0, stream>>>(src, dst, partial, scales, p.k);
+                 return cuda_last_error();
+             }
++#if defined(SD_CUDA_VENDOR_CUDA)
++            if (p.group == 256 && scales && sd_convrot::h256_aligned(src, dst, p.rows)) {
++                if (p.k == 2048) {
++                    sd_convrot::h256_register<2048, sd_convrot::Input::Plain><<<unsigned(p.rows), 128, 0, stream>>>(src, dst, scales);
++                    return cuda_last_error();
++                }
++                if (p.k == 3072) {
++                    sd_convrot::h256_register<3072, sd_convrot::Input::Plain><<<unsigned(p.rows), 192, 0, stream>>>(src, dst, scales);
++                    return cuda_last_error();
++                }
++                if (p.k == 8192) {
++                    sd_convrot::h256_register<8192, sd_convrot::Input::Plain><<<unsigned(p.rows), 512, 0, stream>>>(src, dst, scales);
++                    return cuda_last_error();
++                }
++            }
++#endif
+             if (shared + 128 <= p.device.shared_memory) {
+                 static std::mutex mutex;
+                 static std::unordered_map<int, bool> configured;
+diff --git a/src/core/cuda/rope.cu b/src/core/cuda/rope.cu
+index c7a3ecb..b60dd6d 100644
+--- a/src/core/cuda/rope.cu
++++ b/src/core/cuda/rope.cu
+@@ -98,28 +98,72 @@ namespace SD_CUDA_NAMESPACE {
+                     __fadd_rn(__fadd_rn(sums[1], sums[5]), __fadd_rn(sums[3], sums[7])));
+                 scale = rsqrtf(sum / float(D) + eps);
+             }
++            if constexpr (!interleaved) {
++                float norm_v[D / 32];
++#pragma unroll
++                for (int j = 0; j < D / 32; ++j) {
++                    const int col = j * 32 + lane;
++                    norm_v[j]     = affine ? __fmul_rn(__fmul_rn(scale, v[j]), weight_row[col]) : __fmul_rn(scale, v[j]);
++                }
++                if constexpr (D % 64 == 0) {
++                    if (rot_half == D / 2) {
++                        constexpr int half_j = D / 64;
++#pragma unroll
++                        for (int j = 0; j < half_j; ++j) {
++                            const int col0   = j * 32 + lane;
++                            const int col1   = col0 + half_j * 32;
++                            const float v0   = norm_v[j];
++                            const float v1   = norm_v[j + half_j];
++                            const float* m   = pe + 4 * (position * rot_half + col0);
++                            const float c    = m[0];
++                            const float s    = m[2];
++                            const float rot0 = __fsub_rn(__fmul_rn(v0, c), __fmul_rn(v1, s));
++                            const float rot1 = __fadd_rn(__fmul_rn(v0, s), __fmul_rn(v1, c));
++                            if constexpr (std::is_same<T, half>::value) {
++                                out[col0] = __float2half_rn(__fmul_rn(rot0, output_scale));
++                                out[col1] = __float2half_rn(__fmul_rn(rot1, output_scale));
++                            } else {
++                                out[col0] = rot0;
++                                out[col1] = rot1;
++                            }
++                        }
++                        continue;
++                    }
++                }
++#pragma unroll
++                for (int j = 0; j < D / 32; ++j) {
++                    const int col = j * 32 + lane;
++                    float rotated = norm_v[j];
++                    if (col < 2 * rot_half) {
++                        const int partner = col < rot_half ? col + rot_half : col - rot_half;
++                        const float other = affine ? __fmul_rn(__fmul_rn(scale, x_row[partner]), weight_row[partner]) : __fmul_rn(scale, x_row[partner]);
++                        const float* m    = pe + 4 * (position * rot_half + col % rot_half);
++                        const float c     = m[0];
++                        const float s     = m[2];
++                        rotated           = col < rot_half
++                                                ? __fsub_rn(__fmul_rn(norm_v[j], c), __fmul_rn(other, s))
++                                                : __fadd_rn(__fmul_rn(other, s), __fmul_rn(norm_v[j], c));
++                    }
++                    if constexpr (std::is_same<T, half>::value) {
++                        out[col] = __float2half_rn(__fmul_rn(rotated, output_scale));
++                    } else {
++                        out[col] = rotated;
++                    }
++                }
++                continue;
++            }
+ #pragma unroll
+             for (int j = 0; j < D / 32; ++j) {
+                 const int col     = j * 32 + lane;
+                 const float value = affine ? __fmul_rn(__fmul_rn(scale, v[j]), weight_row[col]) : __fmul_rn(scale, v[j]);
+                 float rotated     = value;
+-                if constexpr (interleaved) {
+-                    const float other = cuda_shuffle_xor(value, 1, 32);
+-                    if (col < 2 * rot_half) {
+-                        const float* m      = pe + 4 * (position * rot_half + col / 2);
+-                        const float4 matrix = make_float4(m[0], m[1], m[2], m[3]);
+-                        rotated             = lane % 2 == 0
+-                                                  ? __fadd_rn(__fmul_rn(value, matrix.x), __fmul_rn(other, matrix.y))
+-                                                  : __fadd_rn(__fmul_rn(other, matrix.z), __fmul_rn(value, matrix.w));
+-                    }
+-                } else if (col < 2 * rot_half) {
+-                    const int partner   = col < rot_half ? col + rot_half : col - rot_half;
+-                    const float other   = affine ? __fmul_rn(__fmul_rn(scale, x_row[partner]), weight_row[partner]) : __fmul_rn(scale, x_row[partner]);
+-                    const float* m      = pe + 4 * (position * rot_half + col % rot_half);
++                const float other = cuda_shuffle_xor(value, 1, 32);
++                if (col < 2 * rot_half) {
++                    const float* m      = pe + 4 * (position * rot_half + col / 2);
+                     const float4 matrix = make_float4(m[0], m[1], m[2], m[3]);
+-                    rotated             = col < rot_half
+-                                              ? __fsub_rn(__fmul_rn(value, matrix.x), __fmul_rn(other, matrix.z))
+-                                              : __fadd_rn(__fmul_rn(other, matrix.z), __fmul_rn(value, matrix.x));
++                    rotated             = lane % 2 == 0
++                                              ? __fadd_rn(__fmul_rn(value, matrix.x), __fmul_rn(other, matrix.y))
++                                              : __fadd_rn(__fmul_rn(other, matrix.z), __fmul_rn(value, matrix.w));
+                 }
+                 if constexpr (std::is_same<T, half>::value) {
+                     out[col] = __float2half_rn(__fmul_rn(rotated, output_scale));
+diff --git a/src/core/cuda/sage_attention.cu b/src/core/cuda/sage_attention.cu
+index bb42d5b..89d678a 100644
+--- a/src/core/cuda/sage_attention.cu
++++ b/src/core/cuda/sage_attention.cu
+@@ -19,6 +19,16 @@ namespace sd_cuda {
+         int compiled_cc;
+     };
+ 
++    struct TensorStrides {
++        size_t token;
++        size_t head;
++        size_t batch;
++    };
++
++    static TensorStrides tensor_strides(const ggml_tensor* t, size_t elem_size) {
++        return {t->nb[1] / elem_size, t->nb[2] / elem_size, t->nb[3] / elem_size};
++    }
++
+     static ggml_sage_attn_mode sage_mode(const SageDevice& device, ggml_sage_attn_mode requested) {
+         if (requested != GGML_SAGE_ATTN_AUTO)
+             return requested;
+@@ -37,12 +47,25 @@ namespace sd_cuda {
+         return x;
+     }
+ 
++    static __device__ __forceinline__ float warp_reduce_sum(float x) {
++#pragma unroll
++        for (int offset = 16; offset > 0; offset >>= 1)
++            x += __shfl_xor_sync(0xffffffff, x, offset);
++        return x;
++    }
++
+     static __global__ void sage_output(const half* input, float* output, int count) {
+         const int i = blockIdx.x * blockDim.x + threadIdx.x;
+         if (i < count)
+             output[i] = __half2float(input[i]);
+     }
+ 
++    static constexpr int SAGE_MAX_STATS_SPLITS = 16;
++
++    static int sage_stats_splits(int length) {
++        return std::min(std::max(1, length / 256), SAGE_MAX_STATS_SPLITS);
++    }
++
+     struct SageWorkspace {
+         size_t q;
+         size_t k;
+@@ -51,12 +74,15 @@ namespace sd_cuda {
+         size_t k_mean;
+         size_t v;
+         size_t v_scale;
++        size_t k_partial;
++        size_t v_partial;
+         size_t output;
+         size_t size;
+ 
+-        explicit SageWorkspace(const ggml_tensor* dst) {
++        explicit SageWorkspace(const ggml_tensor* dst, bool need_half_output = true) {
+             const ggml_tensor* qt = dst->src[0];
+             const ggml_tensor* kt = dst->src[1];
++            const int splits      = sage_stats_splits(int(kt->ne[1]));
+             size                  = 0;
+             q                     = reserve(ggml_nelements(qt));
+             k                     = reserve(ggml_nelements(kt));
+@@ -65,7 +91,10 @@ namespace sd_cuda {
+             k_mean                = reserve(kt->ne[0] * kt->ne[2] * kt->ne[3] * sizeof(float));
+             v                     = reserve(kt->ne[0] * GGML_PAD(kt->ne[1], 64) * kt->ne[2] * kt->ne[3]);
+             v_scale               = reserve(kt->ne[0] * kt->ne[2] * kt->ne[3] * sizeof(float));
+-            output                = reserve(ggml_nelements(dst) * sizeof(half));
++            const size_t partial  = splits > 1 ? size_t(splits) * kt->ne[0] * kt->ne[2] * kt->ne[3] * sizeof(float) : 0;
++            k_partial             = partial ? reserve(partial) : 0;
++            v_partial             = partial ? reserve(partial) : 0;
++            output                = need_half_output ? reserve(ggml_nelements(dst) * sizeof(half)) : 0;
+         }
+ 
+         size_t reserve(size_t bytes) {
+@@ -141,84 +170,320 @@ namespace sd_cuda {
+         }
+     }
+ 
+-    template <int D, bool KEY>
+-    static __global__ void sage_quantize_per_thread(const float* input, const float* mean, int8_t* output, float* scales, int length) {
+-        constexpr int GROUPS = KEY ? 4 : 8;
+-        constexpr int TOKENS = KEY ? 64 : 32;
+-        constexpr int VALUES = D * TOKENS / GROUPS / 32;
+-        const int group      = threadIdx.x / 32;
+-        const int lane       = threadIdx.x % 32;
+-        const size_t base    = size_t(blockIdx.y) * length * D;
+-        float values[VALUES];
+-        float amax = 0.0f;
++    template <typename VType>
++    static __device__ __forceinline__ float4 load_v4(const VType* ptr) {
++        if constexpr (std::is_same<VType, float>::value) {
++            return *reinterpret_cast<const float4*>(ptr);
++        } else {
++            const uint2 raw = *reinterpret_cast<const uint2*>(ptr);
++            const float2 lo = __half22float2(*reinterpret_cast<const half2*>(&raw.x));
++            const float2 hi = __half22float2(*reinterpret_cast<const half2*>(&raw.y));
++            return make_float4(lo.x, lo.y, hi.x, hi.y);
++        }
++    }
++
++    template <typename VType>
++    static __device__ __forceinline__ float2 load_v2(const VType* ptr) {
++        if constexpr (std::is_same<VType, float>::value) {
++            return *reinterpret_cast<const float2*>(ptr);
++        } else {
++            return __half22float2(*reinterpret_cast<const half2*>(ptr));
++        }
++    }
++
++    template <int D, typename VType>
++    static __global__ __launch_bounds__(256) void sage_kv_stats_partial(
++        const float* __restrict__ k,
++        const VType* __restrict__ v,
++        float* __restrict__ k_out,
++        float* __restrict__ v_out,
++        TensorStrides ks,
++        TensorStrides vs,
++        int num_heads,
++        int length,
++        int splits,
++        float scale_max) {
++        const int lane       = threadIdx.x & 31;
++        const int warp       = threadIdx.x >> 5;
++        const int split      = blockIdx.x;
++        const int hb         = blockIdx.y;
++        const size_t head    = size_t(hb) % size_t(num_heads);
++        const size_t batch   = size_t(hb) / size_t(num_heads);
++        const size_t k_base  = batch * ks.batch + head * ks.head;
++        const size_t v_base  = batch * vs.batch + head * vs.head;
++        const int t_start    = (length * split) / splits;
++        const int t_end      = (length * (split + 1)) / splits;
++
++        if constexpr (D == 128) {
++            const int col = lane * 4;
++            float4 ksum   = make_float4(0.f, 0.f, 0.f, 0.f);
++            float4 vmax   = make_float4(1e-7f, 1e-7f, 1e-7f, 1e-7f);
++            for (int t = t_start + warp; t < t_end; t += 8) {
++                const float4 kv = *reinterpret_cast<const float4*>(k + k_base + size_t(t) * ks.token + col);
++                const float4 vv = load_v4(v + v_base + size_t(t) * vs.token + col);
++                ksum.x += kv.x;
++                ksum.y += kv.y;
++                ksum.z += kv.z;
++                ksum.w += kv.w;
++                vmax.x = fmaxf(vmax.x, fabsf(vv.x));
++                vmax.y = fmaxf(vmax.y, fabsf(vv.y));
++                vmax.z = fmaxf(vmax.z, fabsf(vv.z));
++                vmax.w = fmaxf(vmax.w, fabsf(vv.w));
++            }
++            __shared__ float4 sk[8][32];
++            __shared__ float4 sv[8][32];
++            sk[warp][lane] = ksum;
++            sv[warp][lane] = vmax;
++            __syncthreads();
++            if (warp == 0) {
+ #pragma unroll
+-        for (int i = 0; i < VALUES; ++i) {
+-            const int index = lane + i * 32;
+-            const int row   = index / D;
+-            const int token = blockIdx.x * TOKENS + (KEY ? row / 2 * 8 + group * 2 + row % 2 : row * 8 + group);
+-            float value     = token < length ? input[base + size_t(token) * D + index % D] : 0.0f;
+-            if constexpr (KEY) {
+-                if (token < length) {
+-                    value -= mean[size_t(blockIdx.y) * D + index % D];
++                for (int w = 1; w < 8; ++w) {
++                    const float4 a = sk[w][lane];
++                    const float4 b = sv[w][lane];
++                    ksum.x += a.x;
++                    ksum.y += a.y;
++                    ksum.z += a.z;
++                    ksum.w += a.w;
++                    vmax.x = fmaxf(vmax.x, b.x);
++                    vmax.y = fmaxf(vmax.y, b.y);
++                    vmax.z = fmaxf(vmax.z, b.z);
++                    vmax.w = fmaxf(vmax.w, b.w);
++                }
++                if (splits == 1) {
++                    const float inv_len = 1.0f / float(length);
++                    const float inv_sm  = 1.0f / scale_max;
++                    *reinterpret_cast<float4*>(k_out + size_t(hb) * 128 + col) =
++                        make_float4(ksum.x * inv_len, ksum.y * inv_len, ksum.z * inv_len, ksum.w * inv_len);
++                    *reinterpret_cast<float4*>(v_out + size_t(hb) * 128 + col) =
++                        make_float4(vmax.x * inv_sm, vmax.y * inv_sm, vmax.z * inv_sm, vmax.w * inv_sm);
++                } else {
++                    const size_t off                               = (size_t(hb) * splits + split) * 128 + col;
++                    *reinterpret_cast<float4*>(k_out + off)        = ksum;
++                    *reinterpret_cast<float4*>(v_out + off)        = vmax;
+                 }
+             }
+-            values[i] = value;
+-            amax      = fmaxf(amax, fabsf(value));
+-        }
+-        const float scale = warp_reduce_max(amax) / 127.0f + 1e-7f;
+-        if (lane == 0) {
+-            scales[(size_t(blockIdx.y) * gridDim.x + blockIdx.x) * GROUPS + group] = scale;
+-        }
++        } else {
++            static_assert(D == 64);
++            const int col = lane * 2;
++            float2 ksum   = make_float2(0.f, 0.f);
++            float2 vmax   = make_float2(1e-7f, 1e-7f);
++            for (int t = t_start + warp; t < t_end; t += 8) {
++                const float2 kv = *reinterpret_cast<const float2*>(k + k_base + size_t(t) * ks.token + col);
++                const float2 vv = load_v2(v + v_base + size_t(t) * vs.token + col);
++                ksum.x += kv.x;
++                ksum.y += kv.y;
++                vmax.x = fmaxf(vmax.x, fabsf(vv.x));
++                vmax.y = fmaxf(vmax.y, fabsf(vv.y));
++            }
++            __shared__ float2 sk[8][32];
++            __shared__ float2 sv[8][32];
++            sk[warp][lane] = ksum;
++            sv[warp][lane] = vmax;
++            __syncthreads();
++            if (warp == 0) {
+ #pragma unroll
+-        for (int i = 0; i < VALUES; ++i) {
+-            const int index = lane + i * 32;
+-            const int row   = index / D;
+-            const int token = blockIdx.x * TOKENS + (KEY ? row / 2 * 8 + group * 2 + row % 2 : row * 8 + group);
+-            if (token < length) {
+-                const float value                            = values[i] / scale;
+-                output[base + size_t(token) * D + index % D] = int8_t(__float2int_rz(value + copysignf(0.5f, value)));
++                for (int w = 1; w < 8; ++w) {
++                    const float2 a = sk[w][lane];
++                    const float2 b = sv[w][lane];
++                    ksum.x += a.x;
++                    ksum.y += a.y;
++                    vmax.x = fmaxf(vmax.x, b.x);
++                    vmax.y = fmaxf(vmax.y, b.y);
++                }
++                if (splits == 1) {
++                    const float inv_len = 1.0f / float(length);
++                    const float inv_sm  = 1.0f / scale_max;
++                    *reinterpret_cast<float2*>(k_out + size_t(hb) * 64 + col) =
++                        make_float2(ksum.x * inv_len, ksum.y * inv_len);
++                    *reinterpret_cast<float2*>(v_out + size_t(hb) * 64 + col) =
++                        make_float2(vmax.x * inv_sm, vmax.y * inv_sm);
++                } else {
++                    const size_t off                        = (size_t(hb) * splits + split) * 64 + col;
++                    *reinterpret_cast<float2*>(k_out + off) = ksum;
++                    *reinterpret_cast<float2*>(v_out + off) = vmax;
++                }
+             }
+         }
+     }
+ 
+     template <int D>
+-    static __global__ void sage_value_scale(const half* v, float* scales, int length, float scale_max) {
+-        const int channel = blockIdx.x * 32 + threadIdx.x % 32;
+-        const int row     = threadIdx.x / 32;
+-        const size_t base = size_t(blockIdx.y) * length * D;
+-        float amax        = 1e-7f;
+-        for (int token = row; token < length; token += 8) {
+-            amax = fmaxf(amax, fabsf(__half2float(v[base + size_t(token) * D + channel])));
++    static __global__ void sage_kv_stats_finalize(
++        const float* __restrict__ k_partial,
++        const float* __restrict__ v_partial,
++        float* __restrict__ k_mean,
++        float* __restrict__ v_scale,
++        int length,
++        int splits,
++        float scale_max) {
++        const int hb   = blockIdx.x;
++        const int ch   = threadIdx.x;
++        const size_t b = size_t(hb) * splits * D + ch;
++        float sum      = 0.f;
++        float amax     = 1e-7f;
++        for (int s = 0; s < splits; ++s) {
++            sum += k_partial[b + size_t(s) * D];
++            amax = fmaxf(amax, v_partial[b + size_t(s) * D]);
+         }
+-        __shared__ float maxima[256];
+-        maxima[threadIdx.x] = amax;
+-        __syncthreads();
+-        if (row == 0) {
+-            for (int i = 1; i < 8; ++i) {
+-                amax = fmaxf(amax, maxima[threadIdx.x + i * 32]);
++        k_mean[size_t(hb) * D + ch]  = sum / float(length);
++        v_scale[size_t(hb) * D + ch] = amax / scale_max;
++    }
++
++    template <int D, bool KEY>
++    static __global__ __launch_bounds__(KEY ? 128 : 256, KEY ? 4 : 2) void sage_quantize_per_thread(
++        const float* __restrict__ input,
++        const float* __restrict__ mean,
++        int8_t* __restrict__ output,
++        float* __restrict__ scales,
++        TensorStrides strides,
++        int num_heads,
++        int length) {
++        constexpr int GROUPS        = KEY ? 4 : 8;
++        constexpr int TOKENS        = KEY ? 64 : 32;
++        constexpr int ROWS_PER_WARP = TOKENS / GROUPS;
++        const int group             = threadIdx.x >> 5;
++        const int lane              = threadIdx.x & 31;
++        const int hb                = blockIdx.y;
++        const size_t head           = size_t(hb) % size_t(num_heads);
++        const size_t batch          = size_t(hb) / size_t(num_heads);
++        const size_t in_base        = batch * strides.batch + head * strides.head;
++        const size_t out_base       = size_t(hb) * length * D;
++
++        if constexpr (D == 128) {
++            const int col = lane * 4;
++            float4 m      = make_float4(0.f, 0.f, 0.f, 0.f);
++            if constexpr (KEY) {
++                m = *reinterpret_cast<const float4*>(mean + size_t(hb) * 128 + col);
++            }
++            float4 vals[ROWS_PER_WARP];
++            float amax = 0.0f;
++#pragma unroll
++            for (int r = 0; r < ROWS_PER_WARP; ++r) {
++                const int token = blockIdx.x * TOKENS + (KEY ? (r >> 1) * 8 + group * 2 + (r & 1) : r * 8 + group);
++                float4 a        = make_float4(0.f, 0.f, 0.f, 0.f);
++                if (token < length) {
++                    a = *reinterpret_cast<const float4*>(input + in_base + size_t(token) * strides.token + col);
++                    if constexpr (KEY) {
++                        a.x -= m.x;
++                        a.y -= m.y;
++                        a.z -= m.z;
++                        a.w -= m.w;
++                    }
++                    amax = fmaxf(amax, fmaxf(fmaxf(fabsf(a.x), fabsf(a.y)), fmaxf(fabsf(a.z), fabsf(a.w))));
++                }
++                vals[r] = a;
++            }
++            const float scale = warp_reduce_max(amax) / 127.0f + 1e-7f;
++            if (lane == 0) {
++                scales[(size_t(hb) * gridDim.x + blockIdx.x) * GROUPS + group] = scale;
++            }
++            const float inv_scale = 1.0f / scale;
++#pragma unroll
++            for (int r = 0; r < ROWS_PER_WARP; ++r) {
++                const int token = blockIdx.x * TOKENS + (KEY ? (r >> 1) * 8 + group * 2 + (r & 1) : r * 8 + group);
++                if (token < length) {
++                    const float4 a = vals[r];
++                    *reinterpret_cast<char4*>(output + out_base + size_t(token) * 128 + col) = make_char4(
++                        int8_t(__float2int_rn(a.x * inv_scale)),
++                        int8_t(__float2int_rn(a.y * inv_scale)),
++                        int8_t(__float2int_rn(a.z * inv_scale)),
++                        int8_t(__float2int_rn(a.w * inv_scale)));
++                }
++            }
++        } else {
++            static_assert(D == 64);
++            const int col = lane * 2;
++            float2 m      = make_float2(0.f, 0.f);
++            if constexpr (KEY) {
++                m = *reinterpret_cast<const float2*>(mean + size_t(hb) * 64 + col);
++            }
++            float2 vals[ROWS_PER_WARP];
++            float amax = 0.0f;
++#pragma unroll
++            for (int r = 0; r < ROWS_PER_WARP; ++r) {
++                const int token = blockIdx.x * TOKENS + (KEY ? (r >> 1) * 8 + group * 2 + (r & 1) : r * 8 + group);
++                float2 a        = make_float2(0.f, 0.f);
++                if (token < length) {
++                    a = *reinterpret_cast<const float2*>(input + in_base + size_t(token) * strides.token + col);
++                    if constexpr (KEY) {
++                        a.x -= m.x;
++                        a.y -= m.y;
++                    }
++                    amax = fmaxf(amax, fmaxf(fabsf(a.x), fabsf(a.y)));
++                }
++                vals[r] = a;
++            }
++            const float scale = warp_reduce_max(amax) / 127.0f + 1e-7f;
++            if (lane == 0) {
++                scales[(size_t(hb) * gridDim.x + blockIdx.x) * GROUPS + group] = scale;
++            }
++            const float inv_scale = 1.0f / scale;
++#pragma unroll
++            for (int r = 0; r < ROWS_PER_WARP; ++r) {
++                const int token = blockIdx.x * TOKENS + (KEY ? (r >> 1) * 8 + group * 2 + (r & 1) : r * 8 + group);
++                if (token < length) {
++                    const float2 a = vals[r];
++                    *reinterpret_cast<char2*>(output + out_base + size_t(token) * 64 + col) = make_char2(
++                        int8_t(__float2int_rn(a.x * inv_scale)),
++                        int8_t(__float2int_rn(a.y * inv_scale)));
++                }
+             }
+-            scales[size_t(blockIdx.y) * D + channel] = amax / scale_max;
+         }
+     }
+ 
+-    template <int D>
+-    static __global__ void sage_quantize_value(const half* v, const float* scales, int8_t* output, int length, int padded) {
++    template <int D, typename VType>
++    static __global__ __launch_bounds__(256) void sage_quantize_value(
++        const VType* __restrict__ v,
++        const float* __restrict__ scales,
++        int8_t* __restrict__ output,
++        TensorStrides vs,
++        int num_heads,
++        int length,
++        int padded) {
+         __shared__ uint8_t tile[32][D + 4];
+-        const int head    = blockIdx.y;
+-        const int first   = blockIdx.x * 32;
+-        const size_t base = size_t(head) * length * D;
+-        for (int i = threadIdx.x; i < 32 * D; i += 256) {
+-            const int token   = first + i / D;
+-            const int channel = i % D;
+-            const float value = token < length ? __half2float(v[base + size_t(token) * D + channel]) / scales[size_t(head) * D + channel] : 0.0f;
+-            // FP8 MMA consumes pairs of tokens in a permuted, transposed V tile.
+-            const int row           = i / D;
+-            const int permuted      = row / 16 * 16 + row % 16 / 8 * 2 + row % 8 / 2 * 4 + row % 2;
+-            tile[permuted][channel] = __nv_cvt_float_to_fp8(value, __NV_SATFINITE, __NV_E4M3);
++        __shared__ float inv_scales[D];
++        const int hb        = blockIdx.y;
++        const int first     = blockIdx.x * 32;
++        const size_t head   = size_t(hb) % size_t(num_heads);
++        const size_t batch  = size_t(hb) / size_t(num_heads);
++        const size_t v_base = batch * vs.batch + head * vs.head;
++
++        if (threadIdx.x < D) {
++            inv_scales[threadIdx.x] = 1.0f / scales[size_t(hb) * D + threadIdx.x];
+         }
+         __syncthreads();
+-        for (int i = threadIdx.x; i < 32 * D; i += 256) {
+-            output[(size_t(head) * D + i / 32) * padded + first + i % 32] = tile[i % 32][i / 32];
++
++        constexpr int VEC_PER_ROW = D / 4;
++        constexpr int TOTAL_VECS  = 32 * VEC_PER_ROW;
++#pragma unroll
++        for (int idx = threadIdx.x; idx < TOTAL_VECS; idx += 256) {
++            const int row      = idx / VEC_PER_ROW;
++            const int col      = (idx % VEC_PER_ROW) * 4;
++            const int token    = first + row;
++            const int permuted = (row & 16) + ((row & 8) >> 2) + ((row & 6) << 1) + (row & 1);
++            uint32_t packed    = 0u;
++            if (token < length) {
++                const float4 a  = load_v4(v + v_base + size_t(token) * vs.token + col);
++                const float4 is = *reinterpret_cast<const float4*>(inv_scales + col);
++                const uint32_t b0 = __nv_cvt_float_to_fp8(a.x * is.x, __NV_SATFINITE, __NV_E4M3);
++                const uint32_t b1 = __nv_cvt_float_to_fp8(a.y * is.y, __NV_SATFINITE, __NV_E4M3);
++                const uint32_t b2 = __nv_cvt_float_to_fp8(a.z * is.z, __NV_SATFINITE, __NV_E4M3);
++                const uint32_t b3 = __nv_cvt_float_to_fp8(a.w * is.w, __NV_SATFINITE, __NV_E4M3);
++                packed            = (b0 & 0xffu) | ((b1 & 0xffu) << 8) | ((b2 & 0xffu) << 16) | ((b3 & 0xffu) << 24);
++            }
++            *reinterpret_cast<uint32_t*>(&tile[permuted][col]) = packed;
++        }
++        __syncthreads();
++
++        constexpr int TOTAL_OUT_WORDS = 8 * D;
++#pragma unroll
++        for (int idx = threadIdx.x; idx < TOTAL_OUT_WORDS; idx += 256) {
++            const int ch   = idx >> 3;
++            const int t4   = (idx & 7) << 2;
++            const uint32_t packed = uint32_t(tile[t4][ch]) |
++                                    (uint32_t(tile[t4 + 1][ch]) << 8) |
++                                    (uint32_t(tile[t4 + 2][ch]) << 16) |
++                                    (uint32_t(tile[t4 + 3][ch]) << 24);
++            *reinterpret_cast<uint32_t*>(output + (size_t(hb) * D + ch) * padded + first + t4) = packed;
+         }
+     }
+ 
+@@ -229,31 +494,51 @@ namespace sd_cuda {
+         const ggml_tensor* v = dst->src[2];
+         const int lq = q->ne[1], lk = k->ne[1], padded = GGML_PAD(lk, 64);
+         const int hq = q->ne[2], hk = k->ne[2], batch = q->ne[3];
+-        auto* qi  = reinterpret_cast<int8_t*>(data + work.q);
+-        auto* ki  = reinterpret_cast<int8_t*>(data + work.k);
+-        auto* vi  = reinterpret_cast<int8_t*>(data + work.v);
+-        auto* qs  = reinterpret_cast<float*>(data + work.q_scale);
+-        auto* ks  = reinterpret_cast<float*>(data + work.k_scale);
+-        auto* vs  = reinterpret_cast<float*>(data + work.v_scale);
+-        auto* km  = reinterpret_cast<float*>(data + work.k_mean);
+-        auto* out = reinterpret_cast<half*>(data + work.output);
+-        sage_key_mean<D><<<dim3(D / 32, hk * batch), 256, 0, stream>>>(static_cast<const float*>(k->data), km, lk);
++        const int splits  = sage_stats_splits(lk);
++        const float smax  = PLUS_PLUS ? 2.25f : 448.0f;
++        const auto q_str  = tensor_strides(q, sizeof(float));
++        const auto k_str  = tensor_strides(k, sizeof(float));
++        const bool v_f32  = v->type == GGML_TYPE_F32;
++        const auto v_str  = tensor_strides(v, v_f32 ? sizeof(float) : sizeof(half));
++        auto* qi          = reinterpret_cast<int8_t*>(data + work.q);
++        auto* ki          = reinterpret_cast<int8_t*>(data + work.k);
++        auto* vi          = reinterpret_cast<int8_t*>(data + work.v);
++        auto* qs          = reinterpret_cast<float*>(data + work.q_scale);
++        auto* ks          = reinterpret_cast<float*>(data + work.k_scale);
++        auto* vs          = reinterpret_cast<float*>(data + work.v_scale);
++        auto* km          = reinterpret_cast<float*>(data + work.k_mean);
++        auto* k_out       = splits > 1 ? reinterpret_cast<float*>(data + work.k_partial) : km;
++        auto* v_out       = splits > 1 ? reinterpret_cast<float*>(data + work.v_partial) : vs;
++
++        if (v_f32) {
++            sage_kv_stats_partial<D, float><<<dim3(splits, hk * batch), 256, 0, stream>>>(
++                static_cast<const float*>(k->data), static_cast<const float*>(v->data), k_out, v_out, k_str, v_str, hk, lk, splits, smax);
++        } else {
++            sage_kv_stats_partial<D, half><<<dim3(splits, hk * batch), 256, 0, stream>>>(
++                static_cast<const float*>(k->data), static_cast<const half*>(v->data), k_out, v_out, k_str, v_str, hk, lk, splits, smax);
++        }
++        if (splits > 1) {
++            sage_kv_stats_finalize<D><<<hk * batch, D, 0, stream>>>(k_out, v_out, km, vs, lk, splits, smax);
++        }
+         sage_quantize_per_thread<D, false><<<dim3(GGML_PAD(lq, 128) / 32, hq * batch), 256, 0, stream>>>(
+-            static_cast<const float*>(q->data), nullptr, qi, qs, lq);
++            static_cast<const float*>(q->data), nullptr, qi, qs, q_str, hq, lq);
+         sage_quantize_per_thread<D, true><<<dim3(padded / 64, hk * batch), 128, 0, stream>>>(
+-            static_cast<const float*>(k->data), km, ki, ks, lk);
+-        // The smaller V range keeps the FP16 instruction accumulator finite in SageAttention2++.
+-        sage_value_scale<D><<<dim3(D / 32, hk * batch), 256, 0, stream>>>(static_cast<const half*>(v->data), vs, lk, PLUS_PLUS ? 2.25f : 448.0f);
+-        sage_quantize_value<D><<<dim3(padded / 32, hk * batch), 256, 0, stream>>>(static_cast<const half*>(v->data), vs, vi, lk, padded);
++            static_cast<const float*>(k->data), km, ki, ks, k_str, hk, lk);
++        if (v_f32) {
++            sage_quantize_value<D, float><<<dim3(padded / 32, hk * batch), 256, 0, stream>>>(
++                static_cast<const float*>(v->data), vs, vi, v_str, hk, lk, padded);
++        } else {
++            sage_quantize_value<D, half><<<dim3(padded / 32, hk * batch), 256, 0, stream>>>(
++                static_cast<const half*>(v->data), vs, vi, v_str, hk, lk, padded);
++        }
+         auto kernel = sageattention::qk_int_sv_f8_attn_kernel<128, 64, 32, 64, D,
+                                                               sageattention::DataType::kInt8, sageattention::QuantGranularity::kPerThread,
+-                                                              sageattention::QuantGranularity::kPerThread, float, true, half,
++                                                              sageattention::QuantGranularity::kPerThread, float, true, float,
+                                                               sageattention::ComputeUnit::kCudaCore, sageattention::MaskMode::kNone, false, true, false, PLUS_PLUS>;
+         kernel<<<dim3(GGML_PAD(lq, 128) / 128, hq, batch), dim3(32, 4), 256 * D, stream>>>(
+-            qi, ki, vi, out, nullptr, qs, ks, vs, nullptr, lq, lk, hq / hk,
++            qi, ki, vi, static_cast<float*>(dst->data), nullptr, qs, ks, vs, nullptr, lq, lk, hq / hk,
+             D * lq * hq, D, D * lq, D * lk * hk, D, D * lk,
+             D * padded * hk, D * padded, padded, D * lq * hq, D * hq, D, scale);
+-        sage_output<<<(ggml_nelements(dst) + 255) / 256, 256, 0, stream>>>(out, static_cast<float*>(dst->data), ggml_nelements(dst));
+     }
+ 
+     template <int D>
+@@ -263,7 +548,7 @@ namespace sd_cuda {
+         const ggml_tensor* v = dst->src[2];
+         const int lq = q->ne[1], lk = k->ne[1];
+         const int hq = q->ne[2], hk = k->ne[2], batch = q->ne[3];
+-        const SageWorkspace work(dst);
++        const SageWorkspace work(dst, mode == GGML_SAGE_ATTN_AUTO);
+         if (mode == GGML_SAGE_ATTN_2_PLUS_PLUS) {
+             sage_attn_fp8<D, true>(stream, dst, data, work, scale);
+             return;
+@@ -301,6 +586,28 @@ namespace sd_cuda {
+         sage_output<<<(ggml_nelements(dst) + 255) / 256, 256, 0, stream>>>(out, static_cast<float*>(dst->data), ggml_nelements(dst));
+     }
+ 
++    static bool sage_base_aligned(const ggml_tensor* t, size_t align) {
++        size_t offset = 0;
++        const auto* cur = t;
++        while (!cur->data && cur->view_src) {
++            offset += cur->view_offs;
++            cur = cur->view_src;
++        }
++        return ((reinterpret_cast<uintptr_t>(cur->data) + offset) & (align - 1)) == 0;
++    }
++
++    static bool sage_tensor_aligned(const ggml_tensor* t, size_t align) {
++        if (!sage_base_aligned(t, align))
++            return false;
++        if (t->ne[1] > 1 && (t->nb[1] & (align - 1)))
++            return false;
++        if (t->ne[2] > 1 && (t->nb[2] & (align - 1)))
++            return false;
++        if (t->ne[3] > 1 && (t->nb[3] & (align - 1)))
++            return false;
++        return true;
++    }
++
+     static bool sage_supports(ggml_backend_dev_t, const ggml_tensor* op, void* user_data) {
+         const auto& device = *static_cast<const SageDevice*>(user_data);
+         SDSageAttentionParams params;
+@@ -316,16 +623,28 @@ namespace sd_cuda {
+         const auto* v = op->src[2];
+         if (q->ne[0] != 64 && q->ne[0] != 128)
+             return false;
++        if (mode == GGML_SAGE_ATTN_AUTO) {
++            if (!ggml_is_contiguous(q) || !ggml_is_contiguous(k) || !ggml_is_contiguous(v) || v->type != GGML_TYPE_F16)
++                return false;
++        }
++        const size_t qk_align = q->ne[0] == 128 ? 16 : 8;
++        const size_t v_align  = v->type == GGML_TYPE_F32 ? 16 : 8;
++        if (!sage_tensor_aligned(q, qk_align) || !sage_tensor_aligned(k, qk_align) || !sage_tensor_aligned(v, v_align))
++            return false;
+         for (const auto* t : {q, k, v, op}) {
+-            if (ggml_nelements(t) > INT_MAX || t->ne[2] * t->ne[3] > 65535 ||
+-                (reinterpret_cast<uintptr_t>(t->data) & 15))
++            if (ggml_nelements(t) > INT_MAX || t->ne[2] * t->ne[3] > 65535)
+                 return false;
+         }
++        if (reinterpret_cast<uintptr_t>(op->data) & 15)
++            return false;
+         return k->ne[0] * GGML_PAD(k->ne[1], 64) * k->ne[2] * k->ne[3] <= INT_MAX;
+     }
+ 
+-    static ggml_status sage_prepare(ggml_backend_t, ggml_tensor* const* nodes, int, void**, size_t* workspace, void*) {
+-        *workspace = SageWorkspace(nodes[0]).size;
++    static ggml_status sage_prepare(ggml_backend_t, ggml_tensor* const* nodes, int, void**, size_t* workspace, void* user_data) {
++        SDSageAttentionParams params;
++        const bool need_half = !sd_ggml_sage_attn_describe(nodes[0], &params) ||
++                               sage_mode(*static_cast<const SageDevice*>(user_data), params.mode) == GGML_SAGE_ATTN_AUTO;
++        *workspace = SageWorkspace(nodes[0], need_half).size;
+         return GGML_STATUS_SUCCESS;
+     }
+ 
+@@ -348,6 +667,401 @@ namespace sd_cuda {
+         return cudaGetLastError() == cudaSuccess ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
+     }
+ 
++    struct SageRopeWorkspace {
++        size_t q;
++        size_t k;
++        size_t k_fp16;
++        size_t q_scale;
++        size_t k_scale;
++        size_t k_mean;
++        size_t v;
++        size_t v_scale;
++        size_t k_partial;
++        size_t v_partial;
++        size_t size;
++
++        explicit SageRopeWorkspace(const ggml_tensor* dst) {
++            const ggml_tensor* qt = dst->src[0];
++            const ggml_tensor* kt = dst->src[1];
++            const int64_t lq = qt->ne[2], hq = qt->ne[1], batch = qt->ne[3];
++            const int64_t lk = kt->ne[2], hk = kt->ne[1];
++            const int splits     = sage_stats_splits(int(lk));
++            size                 = 0;
++            q                    = reserve(ggml_nelements(qt));
++            k                    = reserve(ggml_nelements(kt));
++            k_fp16               = reserve(ggml_nelements(kt) * sizeof(half));
++            q_scale              = reserve(GGML_PAD(lq, 128) / 32 * 8 * hq * batch * sizeof(float));
++            k_scale              = reserve(GGML_PAD(lk, 64) / 64 * 4 * hk * batch * sizeof(float));
++            k_mean               = reserve(128 * hk * batch * sizeof(float));
++            v                    = reserve(128 * GGML_PAD(lk, 64) * hk * batch);
++            v_scale              = reserve(128 * hk * batch * sizeof(float));
++            const size_t partial = splits > 1 ? size_t(splits) * 128 * hk * batch * sizeof(float) : 0;
++            k_partial            = partial ? reserve(partial) : 0;
++            v_partial            = partial ? reserve(partial) : 0;
++        }
++
++        size_t reserve(size_t bytes) {
++            const size_t offset = size;
++            size += GGML_PAD(bytes, 256);
++            return offset;
++        }
++    };
++
++    template <bool HAS_ROPE>
++    static __global__ __launch_bounds__(256, 2) void sage_rope_quantize_q(
++        const float* __restrict__ q_raw,
++        const float* __restrict__ q_w,
++        const float* __restrict__ pe,
++        int8_t* __restrict__ output,
++        float* __restrict__ scales,
++        TensorStrides qs,
++        int num_heads,
++        int length,
++        float eps) {
++        constexpr int GROUPS        = 8;
++        constexpr int TOKENS        = 32;
++        constexpr int ROWS_PER_WARP = 4;
++        const int group             = threadIdx.x >> 5;
++        const int lane              = threadIdx.x & 31;
++        const int hb                = blockIdx.y;
++        const size_t head           = size_t(hb) % size_t(num_heads);
++        const size_t batch          = size_t(hb) / size_t(num_heads);
++        const size_t in_base        = batch * qs.batch + head * qs.head;
++        const size_t out_base       = size_t(hb) * length * 128;
++
++        const float w0 = q_w[lane];
++        const float w1 = q_w[lane + 32];
++        const float w2 = q_w[lane + 64];
++        const float w3 = q_w[lane + 96];
++
++        float rot[ROWS_PER_WARP][4];
++        float amax = 0.0f;
++#pragma unroll
++        for (int r = 0; r < ROWS_PER_WARP; ++r) {
++            const int token = blockIdx.x * TOKENS + r * 8 + group;
++            float r0 = 0.f, r1 = 0.f, r2 = 0.f, r3 = 0.f;
++            if (token < length) {
++                const float* row = q_raw + in_base + size_t(token) * qs.token;
++                const float x0   = row[lane];
++                const float x1   = row[lane + 32];
++                const float x2   = row[lane + 64];
++                const float x3   = row[lane + 96];
++                const float ss   = warp_reduce_sum(x0 * x0 + x1 * x1 + x2 * x2 + x3 * x3);
++                const float rms  = rsqrtf(ss * (1.0f / 128.0f) + eps);
++                const float n0   = rms * x0 * w0;
++                const float n1   = rms * x1 * w1;
++                const float n2   = rms * x2 * w2;
++                const float n3   = rms * x3 * w3;
++                if constexpr (HAS_ROPE) {
++                    const float4 m0 = *reinterpret_cast<const float4*>(pe + 4 * (size_t(token) * 64 + lane));
++                    const float4 m1 = *reinterpret_cast<const float4*>(pe + 4 * (size_t(token) * 64 + lane + 32));
++                    r0              = n0 * m0.x - n2 * m0.z;
++                    r2              = n0 * m0.z + n2 * m0.x;
++                    r1              = n1 * m1.x - n3 * m1.z;
++                    r3              = n1 * m1.z + n3 * m1.x;
++                } else {
++                    r0 = n0;
++                    r1 = n1;
++                    r2 = n2;
++                    r3 = n3;
++                }
++                amax = fmaxf(amax, fmaxf(fmaxf(fabsf(r0), fabsf(r1)), fmaxf(fabsf(r2), fabsf(r3))));
++            }
++            rot[r][0] = r0;
++            rot[r][1] = r1;
++            rot[r][2] = r2;
++            rot[r][3] = r3;
++        }
++        const float scale = warp_reduce_max(amax) / 127.0f + 1e-7f;
++        if (lane == 0) {
++            scales[(size_t(hb) * gridDim.x + blockIdx.x) * GROUPS + group] = scale;
++        }
++        const float inv_scale = 1.0f / scale;
++#pragma unroll
++        for (int r = 0; r < ROWS_PER_WARP; ++r) {
++            const int token = blockIdx.x * TOKENS + r * 8 + group;
++            if (token < length) {
++                int8_t* dst_row = output + out_base + size_t(token) * 128;
++                dst_row[lane]      = int8_t(__float2int_rn(rot[r][0] * inv_scale));
++                dst_row[lane + 32] = int8_t(__float2int_rn(rot[r][1] * inv_scale));
++                dst_row[lane + 64] = int8_t(__float2int_rn(rot[r][2] * inv_scale));
++                dst_row[lane + 96] = int8_t(__float2int_rn(rot[r][3] * inv_scale));
++            }
++        }
++    }
++
++    template <bool HAS_ROPE>
++    static __global__ __launch_bounds__(256) void sage_rope_k_and_stats(
++        const float* __restrict__ k_raw,
++        const float* __restrict__ v_raw,
++        const float* __restrict__ k_w,
++        const float* __restrict__ pe,
++        half* __restrict__ k_fp16,
++        float* __restrict__ k_out,
++        float* __restrict__ v_out,
++        TensorStrides ks,
++        TensorStrides vs,
++        int num_heads,
++        int length,
++        int splits,
++        float eps,
++        float scale_max) {
++        const int lane       = threadIdx.x & 31;
++        const int warp       = threadIdx.x >> 5;
++        const int split      = blockIdx.x;
++        const int hb         = blockIdx.y;
++        const size_t head    = size_t(hb) % size_t(num_heads);
++        const size_t batch   = size_t(hb) / size_t(num_heads);
++        const size_t k_base  = batch * ks.batch + head * ks.head;
++        const size_t v_base  = batch * vs.batch + head * vs.head;
++        const size_t kf_base = size_t(hb) * length * 128;
++        const int t_start    = (length * split) / splits;
++        const int t_end      = (length * (split + 1)) / splits;
++
++        const float w0 = k_w[lane];
++        const float w1 = k_w[lane + 32];
++        const float w2 = k_w[lane + 64];
++        const float w3 = k_w[lane + 96];
++
++        float ks0 = 0.f, ks1 = 0.f, ks2 = 0.f, ks3 = 0.f;
++        float vm0 = 1e-7f, vm1 = 1e-7f, vm2 = 1e-7f, vm3 = 1e-7f;
++
++        for (int t = t_start + warp; t < t_end; t += 8) {
++            const float* kr = k_raw + k_base + size_t(t) * ks.token;
++            const float x0  = kr[lane];
++            const float x1  = kr[lane + 32];
++            const float x2  = kr[lane + 64];
++            const float x3  = kr[lane + 96];
++            const float ss  = warp_reduce_sum(x0 * x0 + x1 * x1 + x2 * x2 + x3 * x3);
++            const float rms = rsqrtf(ss * (1.0f / 128.0f) + eps);
++            const float n0  = rms * x0 * w0;
++            const float n1  = rms * x1 * w1;
++            const float n2  = rms * x2 * w2;
++            const float n3  = rms * x3 * w3;
++            float r0, r1, r2, r3;
++            if constexpr (HAS_ROPE) {
++                const float4 m0 = *reinterpret_cast<const float4*>(pe + 4 * (size_t(t) * 64 + lane));
++                const float4 m1 = *reinterpret_cast<const float4*>(pe + 4 * (size_t(t) * 64 + lane + 32));
++                r0              = n0 * m0.x - n2 * m0.z;
++                r2              = n0 * m0.z + n2 * m0.x;
++                r1              = n1 * m1.x - n3 * m1.z;
++                r3              = n1 * m1.z + n3 * m1.x;
++            } else {
++                r0 = n0;
++                r1 = n1;
++                r2 = n2;
++                r3 = n3;
++            }
++            ks0 += r0;
++            ks1 += r1;
++            ks2 += r2;
++            ks3 += r3;
++            half* kf        = k_fp16 + kf_base + size_t(t) * 128;
++            kf[lane]        = __float2half_rn(r0);
++            kf[lane + 32]   = __float2half_rn(r1);
++            kf[lane + 64]   = __float2half_rn(r2);
++            kf[lane + 96]   = __float2half_rn(r3);
++
++            const float* vr = v_raw + v_base + size_t(t) * vs.token;
++            vm0             = fmaxf(vm0, fabsf(vr[lane]));
++            vm1             = fmaxf(vm1, fabsf(vr[lane + 32]));
++            vm2             = fmaxf(vm2, fabsf(vr[lane + 64]));
++            vm3             = fmaxf(vm3, fabsf(vr[lane + 96]));
++        }
++        __shared__ float sk[8][128];
++        __shared__ float sv[8][128];
++        sk[warp][lane]      = ks0;
++        sk[warp][lane + 32] = ks1;
++        sk[warp][lane + 64] = ks2;
++        sk[warp][lane + 96] = ks3;
++        sv[warp][lane]      = vm0;
++        sv[warp][lane + 32] = vm1;
++        sv[warp][lane + 64] = vm2;
++        sv[warp][lane + 96] = vm3;
++        __syncthreads();
++        if (warp < 4) {
++            const int ch = warp * 32 + lane;
++            float sum    = sk[0][ch];
++            float amax   = sv[0][ch];
++#pragma unroll
++            for (int w = 1; w < 8; ++w) {
++                sum += sk[w][ch];
++                amax = fmaxf(amax, sv[w][ch]);
++            }
++            if (splits == 1) {
++                k_out[size_t(hb) * 128 + ch] = sum / float(length);
++                v_out[size_t(hb) * 128 + ch] = amax / scale_max;
++            } else {
++                const size_t off = (size_t(hb) * splits + split) * 128 + ch;
++                k_out[off]       = sum;
++                v_out[off]       = amax;
++            }
++        }
++    }
++
++    static __global__ __launch_bounds__(128, 4) void sage_quantize_per_thread_k_f16(
++        const half* __restrict__ k_fp16,
++        const float* __restrict__ mean,
++        int8_t* __restrict__ output,
++        float* __restrict__ scales,
++        int length) {
++        constexpr int GROUPS        = 4;
++        constexpr int TOKENS        = 64;
++        constexpr int ROWS_PER_WARP = 16;
++        const int group             = threadIdx.x >> 5;
++        const int lane              = threadIdx.x & 31;
++        const int hb                = blockIdx.y;
++        const int col               = lane * 4;
++        const size_t base           = size_t(hb) * length * 128;
++
++        const float4 m = *reinterpret_cast<const float4*>(mean + size_t(hb) * 128 + col);
++        float4 vals[ROWS_PER_WARP];
++        float amax = 0.0f;
++#pragma unroll
++        for (int r = 0; r < ROWS_PER_WARP; ++r) {
++            const int token = blockIdx.x * TOKENS + (r >> 1) * 8 + group * 2 + (r & 1);
++            float4 a        = make_float4(0.f, 0.f, 0.f, 0.f);
++            if (token < length) {
++                a = load_v4(k_fp16 + base + size_t(token) * 128 + col);
++                a.x -= m.x;
++                a.y -= m.y;
++                a.z -= m.z;
++                a.w -= m.w;
++                amax = fmaxf(amax, fmaxf(fmaxf(fabsf(a.x), fabsf(a.y)), fmaxf(fabsf(a.z), fabsf(a.w))));
++            }
++            vals[r] = a;
++        }
++        const float scale = warp_reduce_max(amax) / 127.0f + 1e-7f;
++        if (lane == 0) {
++            scales[(size_t(hb) * gridDim.x + blockIdx.x) * GROUPS + group] = scale;
++        }
++        const float inv_scale = 1.0f / scale;
++#pragma unroll
++        for (int r = 0; r < ROWS_PER_WARP; ++r) {
++            const int token = blockIdx.x * TOKENS + (r >> 1) * 8 + group * 2 + (r & 1);
++            if (token < length) {
++                const float4 a = vals[r];
++                *reinterpret_cast<char4*>(output + base + size_t(token) * 128 + col) = make_char4(
++                    int8_t(__float2int_rn(a.x * inv_scale)),
++                    int8_t(__float2int_rn(a.y * inv_scale)),
++                    int8_t(__float2int_rn(a.z * inv_scale)),
++                    int8_t(__float2int_rn(a.w * inv_scale)));
++            }
++        }
++    }
++
++    template <bool PLUS_PLUS>
++    static void sage_attn_rope_fp8(cudaStream_t stream, ggml_tensor* dst, char* data, const SageRopeWorkspace& work, const SDSageAttentionRopeParams& params) {
++        const ggml_tensor* q   = dst->src[0];
++        const ggml_tensor* k   = dst->src[1];
++        const ggml_tensor* v   = dst->src[2];
++        const ggml_tensor* qw  = dst->src[3];
++        const ggml_tensor* kw  = dst->src[4];
++        const ggml_tensor* peq = params.has_rope ? dst->src[5] : nullptr;
++        const ggml_tensor* pek = params.has_rope ? dst->src[6] : nullptr;
++        const int lq = int(q->ne[2]), lk = int(k->ne[2]), padded = GGML_PAD(lk, 64);
++        const int hq = int(q->ne[1]), hk = int(k->ne[1]), batch = int(q->ne[3]);
++        const int splits         = sage_stats_splits(lk);
++        const float smax         = PLUS_PLUS ? 2.25f : 448.0f;
++        const TensorStrides q_st = {q->nb[2] / sizeof(float), q->nb[1] / sizeof(float), q->nb[3] / sizeof(float)};
++        const TensorStrides k_st = {k->nb[2] / sizeof(float), k->nb[1] / sizeof(float), k->nb[3] / sizeof(float)};
++        const TensorStrides v_st = {v->nb[2] / sizeof(float), v->nb[1] / sizeof(float), v->nb[3] / sizeof(float)};
++        auto* qi                 = reinterpret_cast<int8_t*>(data + work.q);
++        auto* ki                 = reinterpret_cast<int8_t*>(data + work.k);
++        auto* kf                 = reinterpret_cast<half*>(data + work.k_fp16);
++        auto* vi                 = reinterpret_cast<int8_t*>(data + work.v);
++        auto* qs                 = reinterpret_cast<float*>(data + work.q_scale);
++        auto* ks                 = reinterpret_cast<float*>(data + work.k_scale);
++        auto* vs                 = reinterpret_cast<float*>(data + work.v_scale);
++        auto* km                 = reinterpret_cast<float*>(data + work.k_mean);
++        auto* k_out              = splits > 1 ? reinterpret_cast<float*>(data + work.k_partial) : km;
++        auto* v_out              = splits > 1 ? reinterpret_cast<float*>(data + work.v_partial) : vs;
++
++        if (params.has_rope) {
++            sage_rope_k_and_stats<true><<<dim3(splits, hk * batch), 256, 0, stream>>>(
++                static_cast<const float*>(k->data), static_cast<const float*>(v->data),
++                static_cast<const float*>(kw->data), static_cast<const float*>(pek->data),
++                kf, k_out, v_out, k_st, v_st, hk, lk, splits, params.eps_k, smax);
++            if (splits > 1) {
++                sage_kv_stats_finalize<128><<<hk * batch, 128, 0, stream>>>(k_out, v_out, km, vs, lk, splits, smax);
++            }
++            sage_rope_quantize_q<true><<<dim3(GGML_PAD(lq, 128) / 32, hq * batch), 256, 0, stream>>>(
++                static_cast<const float*>(q->data), static_cast<const float*>(qw->data),
++                static_cast<const float*>(peq->data), qi, qs, q_st, hq, lq, params.eps_q);
++        } else {
++            sage_rope_k_and_stats<false><<<dim3(splits, hk * batch), 256, 0, stream>>>(
++                static_cast<const float*>(k->data), static_cast<const float*>(v->data),
++                static_cast<const float*>(kw->data), nullptr,
++                kf, k_out, v_out, k_st, v_st, hk, lk, splits, params.eps_k, smax);
++            if (splits > 1) {
++                sage_kv_stats_finalize<128><<<hk * batch, 128, 0, stream>>>(k_out, v_out, km, vs, lk, splits, smax);
++            }
++            sage_rope_quantize_q<false><<<dim3(GGML_PAD(lq, 128) / 32, hq * batch), 256, 0, stream>>>(
++                static_cast<const float*>(q->data), static_cast<const float*>(qw->data),
++                nullptr, qi, qs, q_st, hq, lq, params.eps_q);
++        }
++        sage_quantize_per_thread_k_f16<<<dim3(padded / 64, hk * batch), 128, 0, stream>>>(kf, km, ki, ks, lk);
++        sage_quantize_value<128, float><<<dim3(padded / 32, hk * batch), 256, 0, stream>>>(
++            static_cast<const float*>(v->data), vs, vi, v_st, hk, lk, padded);
++        auto kernel = sageattention::qk_int_sv_f8_attn_kernel<128, 64, 32, 64, 128,
++                                                              sageattention::DataType::kInt8, sageattention::QuantGranularity::kPerThread,
++                                                              sageattention::QuantGranularity::kPerThread, float, true, float,
++                                                              sageattention::ComputeUnit::kCudaCore, sageattention::MaskMode::kNone, false, true, false, PLUS_PLUS>;
++        kernel<<<dim3(GGML_PAD(lq, 128) / 128, hq, batch), dim3(32, 4), 256 * 128, stream>>>(
++            qi, ki, vi, static_cast<float*>(dst->data), nullptr, qs, ks, vs, nullptr, lq, lk, hq / hk,
++            128 * lq * hq, 128, 128 * lq, 128 * lk * hk, 128, 128 * lk,
++            128 * padded * hk, 128 * padded, padded, 128 * lq * hq, 128 * hq, 128, params.scale);
++    }
++
++    static bool sage_rope_supports(ggml_backend_dev_t, const ggml_tensor* op, void* user_data) {
++        const auto& device = *static_cast<const SageDevice*>(user_data);
++        SDSageAttentionRopeParams params;
++        if (!sd_ggml_sage_attn_rope_describe(op, &params))
++            return false;
++        const auto mode = sage_mode(device, params.mode);
++        if (mode == GGML_SAGE_ATTN_AUTO || sage_cuda_version < 12040 || device.cc < 89 || device.compiled_cc < 89)
++            return false;
++        if (mode == GGML_SAGE_ATTN_2_PLUS_PLUS && sage_cuda_version < 12080)
++            return false;
++        const auto* q = op->src[0];
++        const auto* k = op->src[1];
++        const auto* v = op->src[2];
++        if (!sage_tensor_aligned(q, 16) || !sage_tensor_aligned(k, 16) || !sage_tensor_aligned(v, 16))
++            return false;
++        if (params.has_rope && (!sage_base_aligned(op->src[5], 16) || !sage_base_aligned(op->src[6], 16)))
++            return false;
++        for (const auto* t : {q, k, v, op}) {
++            if (ggml_nelements(t) > INT_MAX || t->ne[1] * t->ne[3] > 65535)
++                return false;
++        }
++        if (reinterpret_cast<uintptr_t>(op->data) & 15)
++            return false;
++        return 128 * GGML_PAD(k->ne[2], 64) * k->ne[1] * k->ne[3] <= INT_MAX;
++    }
++
++    static ggml_status sage_rope_prepare(ggml_backend_t, ggml_tensor* const* nodes, int, void**, size_t* workspace, void*) {
++        *workspace = SageRopeWorkspace(nodes[0]).size;
++        return GGML_STATUS_SUCCESS;
++    }
++
++    static ggml_status sage_rope_execute(const ggml_ext_execution_context* execution, ggml_tensor* const* nodes, int, void*, void* user_data) {
++        ggml_ext_gpu_context context;
++        if (!cuda_context(execution->backend, &context))
++            return GGML_STATUS_FAILED;
++        SDSageAttentionRopeParams params;
++        if (!sd_ggml_sage_attn_rope_describe(nodes[0], &params))
++            return GGML_STATUS_FAILED;
++        const auto mode = sage_mode(*static_cast<const SageDevice*>(user_data), params.mode);
++        auto* data      = static_cast<char*>(ggml_backend_buffer_get_base(execution->workspace));
++        auto stream     = static_cast<cudaStream_t>(context.stream);
++        const SageRopeWorkspace work(nodes[0]);
++        if (mode == GGML_SAGE_ATTN_2_PLUS_PLUS)
++            sage_attn_rope_fp8<true>(stream, nodes[0], data, work, params);
++        else
++            sage_attn_rope_fp8<false>(stream, nodes[0], data, work, params);
++        return cudaGetLastError() == cudaSuccess ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
++    }
++
+     void register_sage_attention(ggml_backend_dev_t device) {
+         const auto info = cuda_device_info(device);
+         if (info.device < 0)
+@@ -377,6 +1091,12 @@ namespace sd_cuda {
+         desc.execute              = sage_execute;
+         desc.user_data            = &data;
+         GGML_ASSERT(ggml_ext_register_kernel_ex(device, &desc, GGML_EXT_KERNEL_CAPTURE_SAFE | GGML_EXT_KERNEL_REPLAY_REUSABLE));
++        desc.name      = "sd.sage_attn_rope.cuda.v1";
++        desc.custom_op = sd_ggml_sage_attn_rope_op();
++        desc.supports  = sage_rope_supports;
++        desc.prepare   = sage_rope_prepare;
++        desc.execute   = sage_rope_execute;
++        GGML_ASSERT(ggml_ext_register_kernel_ex(device, &desc, GGML_EXT_KERNEL_CAPTURE_SAFE | GGML_EXT_KERNEL_REPLAY_REUSABLE));
+     }
+ 
+ }
+diff --git a/src/core/cuda/sageattention/attn_fp8.cuh b/src/core/cuda/sageattention/attn_fp8.cuh
+index 838e4c6..5e21cb2 100644
+--- a/src/core/cuda/sageattention/attn_fp8.cuh
++++ b/src/core/cuda/sageattention/attn_fp8.cuh
+@@ -46,7 +46,7 @@ namespace sageattention {
+         static_assert(K_GRAN == QuantGranularity::kPerBlock || K_GRAN == QuantGranularity::kPerWarp || K_GRAN == QuantGranularity::kPerThread, "K_GRAN must be kPerBlock, kPerWarp or kPerThread");
+         static_assert(head_dim % 64 == 0, "head_dim must be a multiple of 64");
+         static_assert(std::is_same<DTypeSVAccum, float>::value, "DTypeSVAccum must be float, half is WIP");
+-        static_assert(std::is_same<DTypeOut, half>::value || std::is_same<DTypeOut, nv_bfloat16>::value, "DTypeOut must be half or nv_bfloat16");
++        static_assert(std::is_same<DTypeOut, half>::value || std::is_same<DTypeOut, nv_bfloat16>::value || std::is_same<DTypeOut, float>::value, "DTypeOut must be half, nv_bfloat16, or float");
+         static_assert(CTA_K % 64 == 0);
+         static_assert(CTA_Q / CTA_K <= 2);  // for efficient causal implementation
+ 
+@@ -535,60 +535,124 @@ namespace sageattention {
+             }
+         }
+ 
+-        // save the result to shared memory
+-        uint32_t smem_O_row_base = get_warp_idx_q<num_warps_q, num_warps_k>() * WARP_Q + lane_id / 4;
++        if constexpr (std::is_same<DTypeOut, float>::value) {
++            static_assert(num_warps_k == 1 && num_warps_q == 4 && (head_dim == 64 || head_dim == 128), "FP32 output assumes 4 Q warps and head_dim 64 or 128");
++            constexpr uint32_t stride_f4 = head_dim / 4;
++            b128_t* smem_f4              = reinterpret_cast<b128_t*>(smem);
++            const uint32_t warp_q        = get_warp_idx_q<num_warps_q, num_warps_k>();
++            const uint32_t smem_row_base = (warp_q & 1u) * WARP_Q;
++            const uint32_t lane_row      = lane_id >> 2;
++            const uint32_t c_sub         = lane_id & 3u;
++            const uint32_t half_slot     = c_sub & 1u;
++            const uint32_t q_row_base    = bx * CTA_Q + warp_q * WARP_Q;
++            float* O_head_base           = O + batch_id * stride_bz_o + head_id * stride_h_o;
++
+ #pragma unroll
+-        for (uint32_t fq = 0; fq < num_tiles_q; fq++) {
++            for (uint32_t pass = 0; pass < 2; ++pass) {
++                if ((warp_q >> 1) == pass) {
+ #pragma unroll
+-            for (uint32_t fv = 0; fv < num_tiles_v; fv++) {
+-                uint32_t offset_O = smem_O.get_permuted_offset(smem_O_row_base + fq * MMA_QK_M, fv * (MMA_SV_N / PACK_SIZE_O));
+-
+-                if constexpr (std::is_same<DTypeSVAccum, float>::value) {
+-                    // convert RO to half
+-                    uint32_t RO_f16[4];
++                    for (uint32_t fq = 0; fq < num_tiles_q; ++fq) {
++                        const uint32_t r0 = smem_row_base + fq * MMA_QK_M + lane_row;
++                        const uint32_t r1 = r0 + 8;
+ #pragma unroll
+-                    for (uint32_t k = 0; k < 4; k++) {
+-                        if constexpr (std::is_same<DTypeOut, half>::value) {
+-                            ((half2*)RO_f16)[k] = __float22half2_rn(((float2*)RO[fq][fv])[k]);
+-                        } else {
+-                            ((nv_bfloat162*)RO_f16)[k] = __float22bfloat162_rn(((float2*)RO[fq][fv])[k]);
++                        for (uint32_t fv = 0; fv < num_tiles_v; ++fv) {
++                            const uint32_t c4_lo = fv * 4 + (c_sub >> 1);
++                            const uint32_t c4_hi = c4_lo + 2;
++                            reinterpret_cast<float2*>(smem_f4 + r0 * stride_f4 + (c4_lo ^ (r0 & 7u)))[half_slot] =
++                                make_float2(RO[fq][fv][0], RO[fq][fv][1]);
++                            reinterpret_cast<float2*>(smem_f4 + r1 * stride_f4 + (c4_lo ^ (r1 & 7u)))[half_slot] =
++                                make_float2(RO[fq][fv][2], RO[fq][fv][3]);
++                            reinterpret_cast<float2*>(smem_f4 + r0 * stride_f4 + (c4_hi ^ (r0 & 7u)))[half_slot] =
++                                make_float2(RO[fq][fv][4], RO[fq][fv][5]);
++                            reinterpret_cast<float2*>(smem_f4 + r1 * stride_f4 + (c4_hi ^ (r1 & 7u)))[half_slot] =
++                                make_float2(RO[fq][fv][6], RO[fq][fv][7]);
+                         }
+                     }
++                    __syncwarp();
++                    if constexpr (head_dim == 128) {
++#pragma unroll
++                        for (uint32_t r = 0; r < WARP_Q; ++r) {
++                            const uint32_t q_row = q_row_base + r;
++                            if (q_row < qo_len) {
++                                const uint32_t sr = smem_row_base + r;
++                                reinterpret_cast<b128_t*>(O_head_base + q_row * stride_seq_o)[lane_id] =
++                                    smem_f4[sr * stride_f4 + (lane_id ^ (sr & 7u))];
++                            }
++                        }
++                    } else {
++                        const uint32_t r_off = lane_id >> 4;
++                        const uint32_t c4    = lane_id & 15u;
++#pragma unroll
++                        for (uint32_t r = 0; r < WARP_Q; r += 2) {
++                            const uint32_t q_row = q_row_base + r + r_off;
++                            if (q_row < qo_len) {
++                                const uint32_t sr = smem_row_base + r + r_off;
++                                reinterpret_cast<b128_t*>(O_head_base + q_row * stride_seq_o)[c4] =
++                                    smem_f4[sr * stride_f4 + (c4 ^ (sr & 7u))];
++                            }
++                        }
++                    }
++                }
++                if (pass == 0) {
++                    __syncthreads();
++                }
++            }
++        } else {
++            // save the result to shared memory
++            uint32_t smem_O_row_base = get_warp_idx_q<num_warps_q, num_warps_k>() * WARP_Q + lane_id / 4;
++#pragma unroll
++            for (uint32_t fq = 0; fq < num_tiles_q; fq++) {
++#pragma unroll
++                for (uint32_t fv = 0; fv < num_tiles_v; fv++) {
++                    uint32_t offset_O = smem_O.get_permuted_offset(smem_O_row_base + fq * MMA_QK_M, fv * (MMA_SV_N / PACK_SIZE_O));
+ 
+-                    ((uint32_t*)(smem_O.base + offset_O))[lane_id % 4]                                     = RO_f16[0];
+-                    ((uint32_t*)(smem_O.base + offset_O + 8 * (O_SMEM_STRIDE / PACK_SIZE_O)))[lane_id % 4] = RO_f16[1];
++                    if constexpr (std::is_same<DTypeSVAccum, float>::value) {
++                        // convert RO to half
++                        uint32_t RO_f16[4];
++#pragma unroll
++                        for (uint32_t k = 0; k < 4; k++) {
++                            if constexpr (std::is_same<DTypeOut, half>::value) {
++                                ((half2*)RO_f16)[k] = __float22half2_rn(((float2*)RO[fq][fv])[k]);
++                            } else {
++                                ((nv_bfloat162*)RO_f16)[k] = __float22bfloat162_rn(((float2*)RO[fq][fv])[k]);
++                            }
++                        }
+ 
+-                    offset_O                                                                               = smem_O.get_permuted_offset(smem_O_row_base + fq * MMA_QK_M, fv * (MMA_SV_N / PACK_SIZE_O) + 1);
+-                    ((uint32_t*)(smem_O.base + offset_O))[lane_id % 4]                                     = RO_f16[2];
+-                    ((uint32_t*)(smem_O.base + offset_O + 8 * (O_SMEM_STRIDE / PACK_SIZE_O)))[lane_id % 4] = RO_f16[3];
+-                } else if constexpr (std::is_same<DTypeSVAccum, half>::value) {
+-                    // TODO: not implement
++                        ((uint32_t*)(smem_O.base + offset_O))[lane_id % 4]                                     = RO_f16[0];
++                        ((uint32_t*)(smem_O.base + offset_O + 8 * (O_SMEM_STRIDE / PACK_SIZE_O)))[lane_id % 4] = RO_f16[1];
++
++                        offset_O                                                                               = smem_O.get_permuted_offset(smem_O_row_base + fq * MMA_QK_M, fv * (MMA_SV_N / PACK_SIZE_O) + 1);
++                        ((uint32_t*)(smem_O.base + offset_O))[lane_id % 4]                                     = RO_f16[2];
++                        ((uint32_t*)(smem_O.base + offset_O + 8 * (O_SMEM_STRIDE / PACK_SIZE_O)))[lane_id % 4] = RO_f16[3];
++                    } else if constexpr (std::is_same<DTypeSVAccum, half>::value) {
++                        // TODO: not implement
++                    }
+                 }
+             }
+-        }
+ 
+-        // ! do we need to sync here?
+-        __syncwarp();
++            // ! do we need to sync here?
++            __syncwarp();
+ 
+-        // shared memory to global memory
+-        DTypeOut* O_lane_ptr          = O + batch_id * stride_bz_o + head_id * stride_h_o + (bx * CTA_Q + WARP_Q * get_warp_idx_q<num_warps_q, num_warps_k>() + lane_id / global_to_shared_line_lanes_O) * stride_seq_o + lane_id % global_to_shared_line_lanes_O * PACK_SIZE_O;
+-        uint32_t offset_O             = smem_O.get_permuted_offset(get_warp_idx_q<num_warps_q, num_warps_k>() * WARP_Q + lane_id / global_to_shared_line_lanes_O, lane_id % global_to_shared_line_lanes_O);
+-        uint32_t O_load_idx_lane_base = bx * CTA_Q + CTA_Q / num_warps * warp_id + lane_id / global_to_shared_line_lanes_O;
++            // shared memory to global memory
++            DTypeOut* O_lane_ptr          = O + batch_id * stride_bz_o + head_id * stride_h_o + (bx * CTA_Q + WARP_Q * get_warp_idx_q<num_warps_q, num_warps_k>() + lane_id / global_to_shared_line_lanes_O) * stride_seq_o + lane_id % global_to_shared_line_lanes_O * PACK_SIZE_O;
++            uint32_t offset_O             = smem_O.get_permuted_offset(get_warp_idx_q<num_warps_q, num_warps_k>() * WARP_Q + lane_id / global_to_shared_line_lanes_O, lane_id % global_to_shared_line_lanes_O);
++            uint32_t O_load_idx_lane_base = bx * CTA_Q + CTA_Q / num_warps * warp_id + lane_id / global_to_shared_line_lanes_O;
+ 
+ #pragma unroll
+-        for (uint32_t i = 0; i < O_smem_iters_col; i++) {
++            for (uint32_t i = 0; i < O_smem_iters_col; i++) {
+ #pragma unroll
+-            for (uint32_t j = 0; j < O_smem_iters_row; j++) {
+-                if (O_load_idx_lane_base < qo_len) {
+-                    smem_O.store_128b(offset_O, O_lane_ptr);
++                for (uint32_t j = 0; j < O_smem_iters_row; j++) {
++                    if (O_load_idx_lane_base < qo_len) {
++                        smem_O.store_128b(offset_O, O_lane_ptr);
++                    }
++                    O_lane_ptr += (global_to_shared_line_lanes_O * PACK_SIZE_O);
++                    offset_O = smem_O.advance_offset_by_column<global_to_shared_line_lanes_O>(offset_O);
+                 }
+-                O_lane_ptr += (global_to_shared_line_lanes_O * PACK_SIZE_O);
+-                offset_O = smem_O.advance_offset_by_column<global_to_shared_line_lanes_O>(offset_O);
+-            }
+ 
+-            offset_O = smem_O.advance_offset_by_row<global_to_shared_copy_lines_per_warp_O>(offset_O - (O_smem_iters_row * global_to_shared_line_lanes_O));
+-            O_lane_ptr += ((global_to_shared_copy_lines_per_warp_O * stride_seq_o) - (O_smem_iters_row * global_to_shared_line_lanes_O * PACK_SIZE_O));
+-            O_load_idx_lane_base += global_to_shared_copy_lines_per_warp_O;
++                offset_O = smem_O.advance_offset_by_row<global_to_shared_copy_lines_per_warp_O>(offset_O - (O_smem_iters_row * global_to_shared_line_lanes_O));
++                O_lane_ptr += ((global_to_shared_copy_lines_per_warp_O * stride_seq_o) - (O_smem_iters_row * global_to_shared_line_lanes_O * PACK_SIZE_O));
++                O_load_idx_lane_base += global_to_shared_copy_lines_per_warp_O;
++            }
+         }
+ 
+         if constexpr (return_lse) {
+diff --git a/src/core/ggml_extend.cpp b/src/core/ggml_extend.cpp
+index 99d5f64..2f78dfb 100644
+--- a/src/core/ggml_extend.cpp
++++ b/src/core/ggml_extend.cpp
+@@ -182,6 +182,16 @@ ggml_tensor* ggml_ext_gelu(GGMLRunnerContext* runner_ctx, ggml_tensor* x, bool i
+     if (!ggml_is_contiguous(x)) {
+         x = ggml_cont(ctx, x);
+     }
++#ifndef SD_USE_UPSTREAM_GGML
++    // In-place GELU aliases the Anima projection. Give GGML a pure unary
++    // node so it can fuse GELU with its sole consumer, the H256 quantizer.
++    if (inplace && x->type == GGML_TYPE_F32 && x->ne[0] == 8192 && ggml_nrows(x) >= 512 &&
++        sd_backend_is(runner_ctx->backend, "CUDA")) {
++        SDI8Operation op;
++        if (sd_ggml_i8_describe(x, &op) && op.k() == 2048)
++            inplace = false;
++    }
++#endif
+     if (inplace) {
+         x = ggml_gelu_inplace(ctx, x);
+     } else {
+@@ -646,6 +656,7 @@ ggml_tensor* ggml_ext_attention_ext(GGMLRunnerContext* runner_ctx,
+     int64_t N;
+     int64_t d_head;
+     int64_t n_kv_head;
++    ggml_tensor* kqv = nullptr;
+     if (!skip_reshape) {
+         L_q       = q->ne[1];
+         L_k       = k->ne[1];
+@@ -654,6 +665,46 @@ ggml_tensor* ggml_ext_attention_ext(GGMLRunnerContext* runner_ctx,
+         d_head    = C / n_head;
+         n_kv_head = k->ne[0] / d_head;
+ 
++#ifndef SD_USE_UPSTREAM_GGML
++        if (sage_attn && mask == nullptr && (d_head == 64 || d_head == 128) && kv_scale == 1.0f &&
++            q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F32 && v->type == GGML_TYPE_F32 &&
++            ggml_is_contiguous(q) && ggml_is_contiguous(k) && ggml_is_contiguous(v) &&
++            sd_backend_is(backend, "CUDA")) {
++            if (d_head == 128 && q->op == GGML_OP_RESHAPE && k->op == GGML_OP_RESHAPE &&
++                q->src[0] && k->src[0] && q->src[0]->op == GGML_OP_MUL && k->src[0]->op == GGML_OP_MUL &&
++                q->src[0]->src[0] && k->src[0]->src[0] &&
++                q->src[0]->src[0]->op == GGML_OP_RMS_NORM && k->src[0]->src[0]->op == GGML_OP_RMS_NORM &&
++                q->src[0]->src[1] && k->src[0]->src[1]) {
++                auto* q_norm = q->src[0]->src[0];
++                auto* k_norm = k->src[0]->src[0];
++                auto* q_raw  = q_norm->src[0];
++                auto* k_raw  = k_norm->src[0];
++                if (q_raw && k_raw &&
++                    q_raw->ne[0] == 128 && q_raw->ne[1] == n_head && q_raw->ne[2] == L_q && q_raw->ne[3] == N &&
++                    k_raw->ne[0] == 128 && k_raw->ne[1] == n_kv_head && k_raw->ne[2] == L_k && k_raw->ne[3] == N) {
++                    float eps_q = 0.f, eps_k = 0.f;
++                    std::memcpy(&eps_q, q_norm->op_params, sizeof(eps_q));
++                    std::memcpy(&eps_k, k_norm->op_params, sizeof(eps_k));
++                    auto* v_raw                         = ggml_reshape_4d(ctx, v, d_head, n_kv_head, L_k, N);
++                    ggml_tensor* inputs[5]              = {q_raw, k_raw, v_raw, q->src[0]->src[1], k->src[0]->src[1]};
++                    SDSageAttentionRopeParams rp        = {1.0f / sqrtf((float)d_head), eps_q, eps_k, GGML_SAGE_ATTN_AUTO, 0};
++                    auto* fused_out                     = ggml_ext_op_create(ctx, sd_ggml_sage_attn_rope_op(), inputs, 5, &rp);
++                    if (fused_out && ggml_backend_supports_op(backend, fused_out)) {
++                        return ggml_reshape_3d(ctx, fused_out, d_head * n_head, L_q, N);
++                    }
++                }
++            }
++            auto q_in = ggml_permute(ctx, ggml_reshape_4d(ctx, q, d_head, n_head, L_q, N), 0, 2, 1, 3);
++            auto k_in = ggml_permute(ctx, ggml_reshape_4d(ctx, k, d_head, n_kv_head, L_k, N), 0, 2, 1, 3);
++            auto v_in = ggml_permute(ctx, ggml_reshape_4d(ctx, v, d_head, n_kv_head, L_k, N), 0, 2, 1, 3);
++            auto out  = ggml_ext_sage_attn(runner_ctx, q_in, k_in, v_in, 1.0f / sqrtf((float)d_head), GGML_SAGE_ATTN_AUTO);
++            if (ggml_backend_supports_op(backend, out)) {
++                kqv = ggml_reshape_3d(ctx, out, d_head * n_head, L_q, N);
++                return kqv;
++            }
++        }
++#endif
++
+         q = ggml_reshape_4d(ctx, q, d_head, n_head, L_q, N);              // [N, L_q, n_head, d_head]
+         q = ggml_ext_cont(runner_ctx, ggml_permute(ctx, q, 0, 2, 1, 3));  // [N, n_head, L_q, d_head]
+         q = ggml_reshape_3d(ctx, q, d_head, L_q, n_head * N);             // [N * n_head, L_q, d_head]
+@@ -674,8 +725,6 @@ ggml_tensor* ggml_ext_attention_ext(GGMLRunnerContext* runner_ctx,
+ 
+     float scale = (1.0f / sqrt((float)d_head));
+ 
+-    ggml_tensor* kqv = nullptr;
+-
+     auto build_kqv = [&](ggml_tensor* q_in, ggml_tensor* k_in, ggml_tensor* v_in, ggml_tensor* mask_in) -> ggml_tensor* {
+         const bool pad_head = d_head > 0 && d_head < 64 && q_in->ne[0] == d_head && k_in->ne[0] == d_head &&
+                               q_in->type == GGML_TYPE_F32 && k_in->type == GGML_TYPE_F32 &&
+@@ -734,29 +783,86 @@ ggml_tensor* ggml_ext_attention_ext(GGMLRunnerContext* runner_ctx,
+ 
+ #ifndef SD_USE_UPSTREAM_GGML
+     if (sage_attn && mask == nullptr && d_head > 0 && d_head <= 128) {
+-        auto q_in                 = ggml_reshape_4d(ctx, ggml_ext_cont(runner_ctx, q->type == GGML_TYPE_F32 ? q : ggml_cast(ctx, q, GGML_TYPE_F32)), d_head, L_q, n_head, N);
+-        auto k_in                 = ggml_reshape_4d(ctx, ggml_ext_cont(runner_ctx, k->type == GGML_TYPE_F32 ? k : ggml_cast(ctx, k, GGML_TYPE_F32)), d_head, L_k, n_kv_head, N);
+-        auto v_in                 = ggml_ext_cont(runner_ctx, ggml_permute(ctx, v, 0, 2, 1, 3));
+-        const int64_t padded_head = d_head <= 64 ? 64 : 128;
+-        if ((padded_head != d_head || kv_scale != 1.0f) && v_in->type != GGML_TYPE_F32) {
+-            v_in = ggml_cast(ctx, v_in, GGML_TYPE_F32);
+-        }
+-        if (padded_head != d_head) {
+-            // Keep the original head's softmax scale when padding for the CUDA kernel.
+-            q_in = ggml_pad(ctx, q_in, static_cast<int>(padded_head - d_head), 0, 0, 0);
+-            k_in = ggml_pad(ctx, k_in, static_cast<int>(padded_head - d_head), 0, 0, 0);
+-            v_in = ggml_pad(ctx, v_in, static_cast<int>(padded_head - d_head), 0, 0, 0);
++        if (d_head == 128 && kv_scale == 1.0f && sd_backend_is(backend, "CUDA") &&
++            ggml_ext_op_get(q) == sd_ggml_rope_op() && ggml_ext_op_get(k) == sd_ggml_rope_op() &&
++            q->src[0] && k->src[0] && q->src[1] && k->src[1] &&
++            q->src[0]->op == GGML_OP_MUL && k->src[0]->op == GGML_OP_MUL &&
++            q->src[0]->src[0] && k->src[0]->src[0] &&
++            q->src[0]->src[0]->op == GGML_OP_RMS_NORM && k->src[0]->src[0]->op == GGML_OP_RMS_NORM &&
++            q->src[0]->src[1] && k->src[0]->src[1] && v->type == GGML_TYPE_F32) {
++            int32_t q_interleaved = 1, k_interleaved = 1;
++            std::memcpy(&q_interleaved, ggml_ext_op_attributes(q), sizeof(q_interleaved));
++            std::memcpy(&k_interleaved, ggml_ext_op_attributes(k), sizeof(k_interleaved));
++            auto* q_norm = q->src[0]->src[0];
++            auto* k_norm = k->src[0]->src[0];
++            auto* q_raw  = q_norm->src[0];
++            auto* k_raw  = k_norm->src[0];
++            if (q_interleaved == 0 && k_interleaved == 0 && q_raw && k_raw &&
++                q_raw->ne[0] == 128 && q_raw->ne[1] == n_head && q_raw->ne[2] == L_q && q_raw->ne[3] == N &&
++                k_raw->ne[0] == 128 && k_raw->ne[1] == n_kv_head && k_raw->ne[2] == L_k && k_raw->ne[3] == N) {
++                float eps_q = 0.f, eps_k = 0.f;
++                std::memcpy(&eps_q, q_norm->op_params, sizeof(eps_q));
++                std::memcpy(&eps_k, k_norm->op_params, sizeof(eps_k));
++                ggml_tensor* inputs[7]       = {q_raw, k_raw, v, q->src[0]->src[1], k->src[0]->src[1], q->src[1], k->src[1]};
++                SDSageAttentionRopeParams rp = {scale, eps_q, eps_k, GGML_SAGE_ATTN_AUTO, 1};
++                auto* fused_out              = ggml_ext_op_create(ctx, sd_ggml_sage_attn_rope_op(), inputs, 7, &rp);
++                if (fused_out && ggml_backend_supports_op(backend, fused_out)) {
++                    kqv = fused_out;
++                }
++            }
+         }
+-        if (kv_scale != 1.0f) {
+-            k_in = ggml_ext_scale(runner_ctx, k_in, kv_scale);
+-            v_in = ggml_ext_scale(runner_ctx, v_in, kv_scale);
++        if (kqv == nullptr && (d_head == 64 || d_head == 128) && kv_scale == 1.0f &&
++            q->type == GGML_TYPE_F32 && k->type == GGML_TYPE_F32 && v->type == GGML_TYPE_F32 &&
++            sd_backend_is(backend, "CUDA")) {
++            auto q_in = ggml_is_contiguous(q) ? ggml_reshape_4d(ctx, q, d_head, L_q, n_head, N)
++                                              : (N == 1 ? ggml_view_4d(ctx, q, d_head, L_q, n_head, 1, q->nb[1], q->nb[2], q->nb[3], 0)
++                                                        : ggml_reshape_4d(ctx, ggml_ext_cont(runner_ctx, q), d_head, L_q, n_head, N));
++            auto k_in = ggml_is_contiguous(k) ? ggml_reshape_4d(ctx, k, d_head, L_k, n_kv_head, N)
++                                              : (N == 1 ? ggml_view_4d(ctx, k, d_head, L_k, n_kv_head, 1, k->nb[1], k->nb[2], k->nb[3], 0)
++                                                        : ggml_reshape_4d(ctx, ggml_ext_cont(runner_ctx, k), d_head, L_k, n_kv_head, N));
++            auto v_in = ggml_permute(ctx, v, 0, 2, 1, 3);
++            auto out  = ggml_ext_sage_attn(runner_ctx, q_in, k_in, v_in, scale, GGML_SAGE_ATTN_AUTO);
++            if (ggml_backend_supports_op(backend, out)) {
++                kqv = out;
++            }
+         }
+-        v_in     = ggml_cast(ctx, v_in, GGML_TYPE_F16);
+-        auto out = ggml_ext_sage_attn(runner_ctx, q_in, k_in, v_in, scale / kv_scale, GGML_SAGE_ATTN_AUTO);
+-        if (ggml_backend_supports_op(backend, out)) {
+-            kqv = kv_scale != 1.0f ? ggml_ext_scale(runner_ctx, out, 1.0f / kv_scale) : out;
++        if (kqv == nullptr) {
++            auto q_in                 = ggml_reshape_4d(ctx, ggml_ext_cont(runner_ctx, q->type == GGML_TYPE_F32 ? q : ggml_cast(ctx, q, GGML_TYPE_F32)), d_head, L_q, n_head, N);
++            auto k_in                 = ggml_reshape_4d(ctx, ggml_ext_cont(runner_ctx, k->type == GGML_TYPE_F32 ? k : ggml_cast(ctx, k, GGML_TYPE_F32)), d_head, L_k, n_kv_head, N);
++            // Copy the permuted values straight to F16 when the CUDA backend
++            // accepts this view. Keep padding and scaled values in FP32.
++            auto* permuted = ggml_permute(ctx, v, 0, 2, 1, 3);
++            ggml_tensor* v_in = nullptr;
++            if (d_head == 128 && kv_scale == 1.0f && v->type == GGML_TYPE_F32 && sd_backend_is(backend, "CUDA")) {
++                auto* half = ggml_cast(ctx, permuted, GGML_TYPE_F16);
++                if (ggml_backend_supports_op(backend, half))
++                    v_in = half;
++            }
++            const bool converted = v_in != nullptr;
++            if (!converted)
++                v_in = ggml_ext_cont(runner_ctx, permuted);
++            const int64_t padded_head = d_head <= 64 ? 64 : 128;
++            if ((padded_head != d_head || kv_scale != 1.0f) && v_in->type != GGML_TYPE_F32) {
++                v_in = ggml_cast(ctx, v_in, GGML_TYPE_F32);
++            }
+             if (padded_head != d_head) {
+-                kqv = ggml_ext_slice(runner_ctx, kqv, 0, 0, d_head);
++                // Keep the original head's softmax scale when padding for the CUDA kernel.
++                q_in = ggml_pad(ctx, q_in, static_cast<int>(padded_head - d_head), 0, 0, 0);
++                k_in = ggml_pad(ctx, k_in, static_cast<int>(padded_head - d_head), 0, 0, 0);
++                v_in = ggml_pad(ctx, v_in, static_cast<int>(padded_head - d_head), 0, 0, 0);
++            }
++            if (kv_scale != 1.0f) {
++                k_in = ggml_ext_scale(runner_ctx, k_in, kv_scale);
++                v_in = ggml_ext_scale(runner_ctx, v_in, kv_scale);
++            }
++            if (!converted)
++                v_in = ggml_cast(ctx, v_in, GGML_TYPE_F16);
++            auto out = ggml_ext_sage_attn(runner_ctx, q_in, k_in, v_in, scale / kv_scale, GGML_SAGE_ATTN_AUTO);
++            if (ggml_backend_supports_op(backend, out)) {
++                kqv = kv_scale != 1.0f ? ggml_ext_scale(runner_ctx, out, 1.0f / kv_scale) : out;
++                if (padded_head != d_head) {
++                    kqv = ggml_ext_slice(runner_ctx, kqv, 0, 0, d_head);
++                }
+             }
+         }
+     }
+diff --git a/src/core/ggml_extensions.cpp b/src/core/ggml_extensions.cpp
+index 05d50ba..1c73f28 100644
+--- a/src/core/ggml_extensions.cpp
++++ b/src/core/ggml_extensions.cpp
+@@ -553,7 +553,12 @@ static bool sage_attn_infer(ggml_tensor* const* inputs, int count, const void* a
+         return false;
+     for (int i = 0; i < count; ++i) {
+         const auto* t = inputs[i];
+-        if (!t || !ggml_is_contiguous(t) || t->type != (i == 2 ? GGML_TYPE_F16 : GGML_TYPE_F32))
++        if (!t)
++            return false;
++        const bool type_ok = i == 2 ? (t->type == GGML_TYPE_F16 || t->type == GGML_TYPE_F32) : (t->type == GGML_TYPE_F32);
++        const size_t elem_bytes = ggml_type_size(t->type);
++        if (!type_ok || t->nb[0] != elem_bytes ||
++            (t->nb[1] % elem_bytes) != 0 || (t->nb[2] % elem_bytes) != 0 || (t->nb[3] % elem_bytes) != 0)
+             return false;
+         int64_t elements = 1;
+         for (int d = 0; d < GGML_MAX_DIMS; ++d) {
+@@ -591,6 +596,75 @@ bool sd_ggml_sage_attn_describe(const ggml_tensor* node, SDSageAttentionParams*
+     return true;
+ }
+ 
++static bool sage_attn_rope_infer(ggml_tensor* const* inputs, int count, const void* attributes, ggml_ext_tensor_desc* out) {
++    if (!attributes)
++        return false;
++    SDSageAttentionRopeParams params;
++    std::memcpy(&params, attributes, sizeof(params));
++    const int expected = params.has_rope ? 7 : 5;
++    if (count != expected || !std::isfinite(params.scale) || params.scale <= 0.f ||
++        !std::isfinite(params.eps_q) || params.eps_q < 0.f || !std::isfinite(params.eps_k) || params.eps_k < 0.f ||
++        params.mode < GGML_SAGE_ATTN_AUTO || params.mode > GGML_SAGE_ATTN_2_PLUS_PLUS)
++        return false;
++    for (int i = 0; i < 3; ++i) {
++        const auto* t = inputs[i];
++        if (!t || t->type != GGML_TYPE_F32 || t->ne[0] != 128 || t->nb[0] != sizeof(float) ||
++            (t->nb[1] % sizeof(float)) != 0 || (t->nb[2] % sizeof(float)) != 0 || (t->nb[3] % sizeof(float)) != 0)
++            return false;
++        int64_t elements = 1;
++        for (int d = 0; d < GGML_MAX_DIMS; ++d) {
++            if (t->ne[d] <= 0 || t->ne[d] > INT64_MAX / int64_t(sizeof(float)) / elements)
++                return false;
++            elements *= t->ne[d];
++        }
++    }
++    const auto* q = inputs[0];
++    const auto* k = inputs[1];
++    const auto* v = inputs[2];
++    if (!ggml_are_same_shape(k, v) || q->ne[1] % k->ne[1] != 0 || q->ne[3] != k->ne[3])
++        return false;
++    for (int i = 3; i < 5; ++i) {
++        const auto* w = inputs[i];
++        if (!w || w->type != GGML_TYPE_F32 || !ggml_is_contiguous(w) || w->ne[0] != 128 || ggml_nelements(w) != 128)
++            return false;
++    }
++    if (params.has_rope) {
++        const auto* pe_q = inputs[5];
++        const auto* pe_k = inputs[6];
++        if (!pe_q || !pe_k || pe_q->type != GGML_TYPE_F32 || pe_k->type != GGML_TYPE_F32 ||
++            !ggml_is_contiguous(pe_q) || !ggml_is_contiguous(pe_k) ||
++            pe_q->ne[0] != 2 || pe_q->ne[1] != 2 || pe_q->ne[2] != 64 || pe_q->ne[3] != q->ne[2] ||
++            pe_k->ne[0] != 2 || pe_k->ne[1] != 2 || pe_k->ne[2] != 64 || pe_k->ne[3] != k->ne[2])
++            return false;
++    }
++    *out = {GGML_TYPE_F32, {q->ne[0], q->ne[1], q->ne[2], q->ne[3]}};
++    return true;
++}
++
++ggml_ext_op_t sd_ggml_sage_attn_rope_op() {
++    static const auto op = [] {
++        const ggml_ext_op_desc desc = {GGML_EXT_ABI_VERSION, "sd.sage_attn_rope.v1", sizeof(SDSageAttentionRopeParams), sage_attn_rope_infer};
++        auto result                 = ggml_ext_register_op(&desc);
++        GGML_ASSERT(result);
++        return result;
++    }();
++    return op;
++}
++
++bool sd_ggml_sage_attn_rope_describe(const ggml_tensor* node, SDSageAttentionRopeParams* params) {
++    if (!node || ggml_ext_op_get(node) != sd_ggml_sage_attn_rope_op() || !ggml_is_contiguous(node))
++        return false;
++    const auto* attributes = ggml_ext_op_attributes(node);
++    std::memcpy(params, attributes, sizeof(*params));
++    const int count = params->has_rope ? 7 : 5;
++    if (node->src[count] != nullptr)
++        return false;
++    ggml_ext_tensor_desc output;
++    if (!sage_attn_rope_infer(node->src, count, attributes, &output) || node->type != output.type || std::memcmp(node->ne, output.ne, sizeof(output.ne)))
++        return false;
++    return true;
++}
++
+ static bool sol_attn_infer(ggml_tensor* const* inputs, int count, const void* attributes, ggml_ext_tensor_desc* out) {
+     if (count != 3 || !attributes)
+         return false;
+diff --git a/src/core/ggml_extensions.h b/src/core/ggml_extensions.h
+index c9cba7e..734f786 100644
+--- a/src/core/ggml_extensions.h
++++ b/src/core/ggml_extensions.h
+@@ -169,6 +169,18 @@ ggml_ext_op_t sd_ggml_sage_attn_op();
+ 
+ bool sd_ggml_sage_attn_describe(const ggml_tensor* node, SDSageAttentionParams* params);
+ 
++struct SDSageAttentionRopeParams {
++    float scale;
++    float eps_q;
++    float eps_k;
++    ggml_sage_attn_mode mode;
++    int32_t has_rope;
++};
++
++ggml_ext_op_t sd_ggml_sage_attn_rope_op();
++
++bool sd_ggml_sage_attn_rope_describe(const ggml_tensor* node, SDSageAttentionRopeParams* params);
++
+ struct SDSolAttentionParams {
+     float scale;
+     float tau;
+diff --git a/src/dgl/ops/predictor.cpp b/src/dgl/ops/predictor.cpp
+index 6d8bcc0..5681b4c 100644
+--- a/src/dgl/ops/predictor.cpp
++++ b/src/dgl/ops/predictor.cpp
+@@ -12,6 +12,21 @@
+ #include "dgl/ops/spectrum_cache.h"
+ #include "runtime/sample-cache.h"
+ 
++thread_local int g_sd_moss_midcache_gate = 0;
++
++namespace {
++    struct ScopedMidCacheGate {
++        int prev;
++        explicit ScopedMidCacheGate(int value)
++            : prev(g_sd_moss_midcache_gate) {
++            g_sd_moss_midcache_gate = value;
++        }
++        ~ScopedMidCacheGate() {
++            g_sd_moss_midcache_gate = prev;
++        }
++    };
++}  // namespace
++
+ namespace sd::dgl::ops {
+     float GuidanceBranches::scale_at(int step) const {
+         const auto index = static_cast<size_t>(step - 1);
+@@ -173,6 +188,44 @@ namespace sd::dgl::ops {
+         IPAdapterCache ip_adapter_cache;
+         PuLIDCache pulid_cache;
+         SpectrumCache spectrum;
++        struct FastCfgConfig {
++            bool enabled     = false;
++            bool on_spectrum = false;
++            int warmup       = 3;
++            int interval     = 2;
++            float cutoff     = 0.75f;
++            float decay      = 0.5f;
++            static FastCfgConfig from_env() {
++                FastCfgConfig cfg;
++                const char* raw = std::getenv("SD_FAST_CFG");
++                if (!raw || !*raw || std::string(raw) == "0")
++                    return cfg;
++                cfg.enabled = true;
++                std::string s(raw);
++                size_t pos = 0;
++                while (pos < s.size()) {
++                    size_t comma = s.find(',', pos);
++                    std::string tok = s.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
++                    size_t eq = tok.find('=');
++                    if (eq != std::string::npos) {
++                        std::string k = tok.substr(0, eq);
++                        std::string v = tok.substr(eq + 1);
++                        if (k == "warmup") cfg.warmup = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "interval") cfg.interval = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "cutoff") cfg.cutoff = std::max(0.f, std::min(1.1f, float(std::atof(v.c_str()))));
++                        else if (k == "decay") cfg.decay = std::max(0.f, std::min(1.f, float(std::atof(v.c_str()))));
++                        else if (k == "on_spectrum") cfg.on_spectrum = (std::atoi(v.c_str()) != 0);
++                    }
++                    if (comma == std::string::npos) break;
++                    pos = comma + 1;
++                }
++                return cfg;
++            }
++        } fast_cfg = FastCfgConfig::from_env();
++        int fast_cfg_computed_steps = 0;
++        int fast_cfg_neg_evals      = 0;
++        int fast_cfg_neg_skips      = 0;
++        Tensor<float> fast_cfg_last_delta;
+         std::map<std::pair<const ModelPredictor*, const ModelPredictor*>, SDCondition> batched_conditions;
+ 
+         Resources(const ModelPredictor& primary, const std::vector<float>& sigmas, const PredictionExecutionOptions& options)
+@@ -576,6 +629,46 @@ namespace sd::dgl::ops {
+ 
+         Result cfg(const GuidanceBranches& branches) {
+             const auto scale = branches.scale_at(step_.index);
++            auto& res        = *execution_.resources_;
++            const bool cache_spectrum = res.options.cache && res.options.cache->mode == SD_CACHE_SPECTRUM;
++            const bool fast_cfg_active = res.fast_cfg.enabled && (!res.fast_cfg.on_spectrum || cache_spectrum);
++            if (fast_cfg_active && scale != 1.f && !branches.image_only && branches.negative.get() != unconditional_) {
++                const float progress = float(std::max<int>(0, step_.index - 1)) / float(std::max<int>(1, int(step_.schedule_size) - 1));
++                const int cs         = res.fast_cfg_computed_steps++;
++                const bool has_delta = !res.fast_cfg_last_delta.empty() && res.fast_cfg_last_delta.shape() == x_.shape();
++                const bool in_cutoff = progress >= res.fast_cfg.cutoff && has_delta;
++                const bool skip_mid  = !in_cutoff && cs >= res.fast_cfg.warmup && has_delta &&
++                                       ((cs - res.fast_cfg.warmup) % res.fast_cfg.interval != 0);
++                const bool will_skip = in_cutoff || skip_mid;
++                const int pos_gate   = will_skip ? (progress < 0.92f ? 1 : -2) : -1;
++                const Tensor<float>* pos_ptr = nullptr;
++                {
++                    ScopedMidCacheGate gate(pos_gate);
++                    pos_ptr = &denoised(*branches.positive);
++                }
++                const auto& pos = *pos_ptr;
++                if (in_cutoff && res.fast_cfg_last_delta.shape() == pos.shape()) {
++                    res.fast_cfg_neg_skips++;
++                    if (res.fast_cfg.decay <= 0.f)
++                        return {{}, pos};
++                    const float rem   = std::max(0.f, 1.f - (progress - res.fast_cfg.cutoff) / std::max(1e-4f, 1.f - res.fast_cfg.cutoff));
++                    const float eff_s = 1.f + (scale - 1.f) * res.fast_cfg.decay * rem;
++                    return {{}, pos + res.fast_cfg_last_delta * (eff_s - 1.f)};
++                }
++                if (skip_mid && res.fast_cfg_last_delta.shape() == pos.shape()) {
++                    res.fast_cfg_neg_skips++;
++                    return {{}, pos + res.fast_cfg_last_delta * (scale - 1.f)};
++                }
++                const Tensor<float>* neg_ptr = nullptr;
++                {
++                    ScopedMidCacheGate gate(-2);
++                    neg_ptr = &denoised(*branches.negative);
++                }
++                const auto& neg = *neg_ptr;
++                res.fast_cfg_last_delta = pos - neg;
++                res.fast_cfg_neg_evals++;
++                return {{}, neg + res.fast_cfg_last_delta * scale};
++            }
+             if (scale != 1.f || branches.negative.get() == unconditional_)
+                 batch_cfg(branches);
+             const auto& pos = denoised(*branches.positive);
+@@ -666,8 +759,10 @@ namespace sd::dgl::ops {
+     sd::guidance::GuiderOutput PredictionExecution::evaluate(const Tensor<float>& x, float sigma, const models::DiffusionPredictionStep& step) {
+         auto& resources = *resources_;
+         EvaluationState state;
+-        if (!resources.options.cache || resources.options.cache->mode == SD_CACHE_DISABLED)
++        if (!resources.options.cache || resources.options.cache->mode == SD_CACHE_DISABLED) {
++            ScopedMidCacheGate gate(-2);
+             return Evaluation(*this, x, sigma, step, state).run(resources.options.need_unconditional);
++        }
+         auto active = active_prediction(root_, sigma, step, resources.options.need_unconditional);
+         for (const auto* leaf : active.models) {
+             const auto windows = resources.windows.find(leaf);
+@@ -704,5 +799,11 @@ namespace sd::dgl::ops {
+         for (const auto& [parameterization, cache] : resources_->caches)
+             sd_sample::log_condition_cache_summary(cache, resources_->sigmas.size() - 1);
+         resources_->spectrum.log_summary();
++        if (resources_->fast_cfg.enabled) {
++            LOG_INFO("FastCFG evaluated %d neg, skipped %d neg (warmup=%d, interval=%d, cutoff=%.2f, decay=%.2f)",
++                     resources_->fast_cfg_neg_evals, resources_->fast_cfg_neg_skips,
++                     resources_->fast_cfg.warmup, resources_->fast_cfg.interval,
++                     resources_->fast_cfg.cutoff, resources_->fast_cfg.decay);
++        }
+     }
+ }  // namespace sd::dgl::ops
+diff --git a/src/model/diffusion/moss_image.hpp b/src/model/diffusion/moss_image.hpp
+index c039f10..eb595e1 100644
+--- a/src/model/diffusion/moss_image.hpp
++++ b/src/model/diffusion/moss_image.hpp
+@@ -12,6 +12,8 @@
+ #include "model/diffusion/model.hpp"
+ #include "model_loader.h"
+ 
++extern thread_local int g_sd_moss_midcache_gate;
++
+ namespace MOSSImage {
+     struct MOSSImageConfig {
+         int64_t dim      = 3072;
+@@ -178,7 +180,8 @@ namespace MOSSImage {
+             blocks["final_linear_video"] = std::make_shared<Linear>(config.dim, config.channels, false);
+         }
+ 
+-        ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* image, ggml_tensor* time, ggml_tensor* text, ggml_tensor* pe, const std::vector<int>& skip, const std::vector<ggml_tensor*>& refs, ggml_tensor* modulation_rows) {
++        ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* image, ggml_tensor* time, ggml_tensor* text, ggml_tensor* pe, const std::vector<int>& skip, const std::vector<ggml_tensor*>& refs, ggml_tensor* modulation_rows,
++                             int mid_fn = 0, int mid_bn = 0, ggml_tensor* cached_mid_delta = nullptr, ggml_tensor** out_mid_delta = nullptr) {
+             auto c           = ctx->ggml_ctx;
+             auto linear      = [&](const char* name, ggml_tensor* h) { return std::dynamic_pointer_cast<Linear>(blocks[name])->forward(ctx, h); };
+             auto embed_image = [&](ggml_tensor* latent) {
+@@ -210,11 +213,26 @@ namespace MOSSImage {
+                 }
+             }
+ 
++            const bool do_mid_use     = cached_mid_delta != nullptr && mid_fn > 0 && mid_bn > 0 && mid_fn + mid_bn < config.depth;
++            const bool do_mid_capture = !do_mid_use && out_mid_delta != nullptr && mid_fn > 0 && mid_bn > 0 && mid_fn + mid_bn < config.depth;
++            ggml_tensor* x_before_mid = nullptr;
+             for (int64_t i = 0; i < config.depth; ++i) {
++                if (do_mid_use && i == mid_fn) {
++                    x = ggml_add(c, x, cached_mid_delta);
++                }
++                if (do_mid_use && i >= mid_fn && i < config.depth - mid_bn) {
++                    continue;
++                }
++                if (do_mid_capture && i == mid_fn) {
++                    x_before_mid = x;
++                }
+                 if (std::find(skip.begin(), skip.end(), i) == skip.end()) {
+                     x = std::dynamic_pointer_cast<Block>(blocks["layers." + std::to_string(i)])->forward(ctx, x, pe, parts, ref_start);
+                     sd::ggml_graph_cut::mark_graph_cut(x, "moss_image.layers." + std::to_string(i), "x");
+                 }
++                if (do_mid_capture && i == config.depth - mid_bn - 1 && x_before_mid != nullptr) {
++                    *out_mid_delta = ggml_sub(c, x, x_before_mid);
++                }
+             }
+             x          = ggml_ext_slice(ctx, x, 1, 0, image_len, false);
+             x          = std::dynamic_pointer_cast<RMSNorm>(blocks["final_norm_video"])->forward(ctx, x);
+@@ -242,6 +260,51 @@ namespace MOSSImage {
+             model.get_param_tensors(tensors, prefix);
+         }
+ 
++        struct MidCacheConfig {
++            bool enabled = false;
++            bool sync    = false;
++            int fn       = 7;
++            int bn       = 7;
++            int warmup   = 2;
++            int interval = 2;
++            int stop_at  = 999;
++            static MidCacheConfig from_env() {
++                MidCacheConfig cfg;
++                const char* raw = std::getenv("SD_MOSS_MIDCACHE");
++                if (!raw || !*raw || std::string(raw) == "0")
++                    return cfg;
++                cfg.enabled = true;
++                std::string s(raw);
++                size_t pos = 0;
++                while (pos < s.size()) {
++                    size_t comma    = s.find(',', pos);
++                    std::string tok = s.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
++                    size_t eq       = tok.find('=');
++                    if (eq != std::string::npos) {
++                        std::string k = tok.substr(0, eq);
++                        std::string v = tok.substr(eq + 1);
++                        if (k == "fn") cfg.fn = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "bn") cfg.bn = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "warmup") cfg.warmup = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "interval") cfg.interval = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "stop_at") cfg.stop_at = std::max(1, std::atoi(v.c_str()));
++                        else if (k == "sync") cfg.sync = (std::atoi(v.c_str()) != 0);
++                    }
++                    if (comma == std::string::npos) break;
++                    pos = comma + 1;
++                }
++                return cfg;
++            }
++        };
++        struct MidCacheEntry {
++            sd::Tensor<float> delta;
++            int count    = 0;
++            int hits     = 0;
++            float last_t = -1.f;
++            int dir      = 0; // -1 decreasing, +1 increasing
++        };
++        std::map<uint64_t, MidCacheEntry> mid_cache_;
++
+         sd::Tensor<float> compute(int n_threads, const DiffusionParams& inputs) override {
+             if (!inputs.x || !inputs.context || !inputs.timesteps || inputs.context->empty()) {
+                 LOG_ERROR("MOSS-Image requires latents, timesteps and text features");
+@@ -258,6 +321,57 @@ namespace MOSSImage {
+                     }
+                 }
+             }
++            const auto mid_cfg     = MidCacheConfig::from_env();
++            const int gate         = g_sd_moss_midcache_gate;
++            const bool gate_off    = (gate == -2) || (mid_cfg.sync && gate == 0);
++            const float cur_t      = inputs.timesteps->values()[0];
++            uint64_t ctx_key       = 14695981039346656037ull;
++            const auto& cvals      = inputs.context->values();
++            const size_t n_head    = std::min<size_t>(cvals.size(), 8);
++            for (size_t i = 0; i < n_head; ++i) {
++                uint32_t bits = 0;
++                std::memcpy(&bits, &cvals[i], sizeof(bits));
++                ctx_key = (ctx_key ^ bits) * 1099511628211ull;
++            }
++            const size_t n_tail    = std::min<size_t>(cvals.size(), 8);
++            for (size_t i = cvals.size() - n_tail; i < cvals.size(); ++i) {
++                uint32_t bits = 0;
++                std::memcpy(&bits, &cvals[i], sizeof(bits));
++                ctx_key = (ctx_key ^ bits) * 1099511628211ull;
++            }
++            ctx_key = (ctx_key ^ uint64_t(inputs.x->shape()[0])) * 1099511628211ull;
++            ctx_key = (ctx_key ^ uint64_t(inputs.x->shape()[1])) * 1099511628211ull;
++            ctx_key = (ctx_key ^ uint64_t(inputs.context->shape()[1])) * 1099511628211ull;
++            auto& mid_entry        = mid_cache_[ctx_key];
++            const bool can_mid     = mid_cfg.enabled && !gate_off && (!references || references->empty()) && skip.empty() &&
++                                     mid_cfg.fn + mid_cfg.bn < config.depth;
++            if (can_mid && mid_entry.last_t >= 0.f) {
++                const float dt = cur_t - mid_entry.last_t;
++                if (mid_entry.dir == 0 && std::fabs(dt) > 1e-5f) {
++                    mid_entry.dir = dt > 0.f ? 1 : -1;
++                } else if ((mid_entry.dir < 0 && dt > 1e-5f) || (mid_entry.dir > 0 && dt < -1e-5f)) {
++                    if (mid_entry.hits > 0) {
++                        LOG_INFO("MidCache branch summary: hits=%d/%d (fn=%d, bn=%d)", mid_entry.hits, mid_entry.count, mid_cfg.fn, mid_cfg.bn);
++                    }
++                    mid_entry.count = 0;
++                    mid_entry.hits  = 0;
++                    mid_entry.dir   = 0;
++                    mid_entry.delta = {};
++                }
++            }
++            bool use_mid     = false;
++            bool capture_mid = false;
++            if (can_mid) {
++                if (mid_cfg.sync) {
++                    use_mid     = (gate == 1) && !mid_entry.delta.empty() && mid_entry.count < mid_cfg.stop_at;
++                    capture_mid = (gate == -1);
++                } else {
++                    use_mid     = (gate != -1) && mid_entry.count >= mid_cfg.warmup && mid_entry.count < mid_cfg.stop_at &&
++                                  !mid_entry.delta.empty() && ((mid_entry.count - mid_cfg.warmup) % mid_cfg.interval != 0);
++                    capture_mid = !use_mid;
++                }
++            }
++            ggml_tensor* mid_delta_tensor = nullptr;
+             sd::Tensor<int32_t> modulation_rows;
+             auto graph = [&]() {
+                 auto gf   = new_graph_custom(65536);
+@@ -323,10 +437,37 @@ namespace MOSSImage {
+                 auto time = ggml_new_tensor_2d(compute_ctx, GGML_TYPE_F32, config.freq_dim, time_count);
+                 set_backend_tensor_data(time, time_data.data());
+                 auto ctx = get_context(gf);
+-                ggml_build_forward_expand(gf, model.forward(&ctx, x, time, text, pe, skip, refs, rows));
++                ggml_tensor* cached_delta_in = use_mid ? make_input(mid_entry.delta) : nullptr;
++                mid_delta_tensor             = nullptr;
++                auto* out                    = model.forward(&ctx, x, time, text, pe, skip, refs, rows,
++                                                             can_mid ? mid_cfg.fn : 0, can_mid ? mid_cfg.bn : 0,
++                                                             cached_delta_in, capture_mid ? &mid_delta_tensor : nullptr);
++                if (mid_delta_tensor != nullptr) {
++                    ggml_set_output(mid_delta_tensor);
++                    ggml_build_forward_expand(gf, mid_delta_tensor);
++                }
++                ggml_build_forward_expand(gf, out);
+                 return gf;
+             };
+-            return restore_trailing_singleton_dims(GGMLRunner::compute(graph, n_threads, false), inputs.x->dim());
++            std::function<bool()> read_outputs;
++            if (capture_mid) {
++                read_outputs = [&]() {
++                    if (mid_delta_tensor != nullptr) {
++                        auto captured = sd::make_sd_tensor_from_ggml<float>(mid_delta_tensor);
++                        if (!captured.empty()) {
++                            mid_entry.delta = std::move(captured);
++                        }
++                    }
++                    return true;
++                };
++            }
++            auto result = restore_trailing_singleton_dims(GGMLRunner::compute(graph, n_threads, false, false, read_outputs), inputs.x->dim());
++            if (can_mid) {
++                if (use_mid) mid_entry.hits++;
++                mid_entry.count++;
++                mid_entry.last_t = cur_t;
++            }
++            return result;
+         }
+     };
+ }  // namespace MOSSImage

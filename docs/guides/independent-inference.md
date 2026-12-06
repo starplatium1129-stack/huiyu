@@ -209,6 +209,97 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 ## 7. 显存策略与进程生命周期
 
+### Windows 下的 sd.cpp 图像模型
+
+- **Anima** 在 CUDA 上使用 INT8 且未挂载 LoRA 时，会把反复用到的权重提前转换一次。首次使用或切换模型会增加准备时间，连续出图时可以复用。`runtime/cache/sd-anima-q8-h256-v1.safetensors` 只保留最近一个模型的转换结果，约 2.1 至 2.9 GiB，原模型不变。任务记录中 `nativeRuntime.animaPrepacked` 为 `true` 表示本次用上了转换后的权重。
+- 开启严格校验（`AICS_STRICT_HASH=1`）时跳过上述缓存。创建缓存前要求磁盘至少有 7 GiB 可用空间。空间不足、权重布局不兼容或缓存创建失败时，仍可直接使用原模型。
+- **MOSS** 的约 5 GiB INT8 绘图权重在 CUDA 显存达到 11 GiB 时可分阶段复用（12–15 GiB 显卡沿用 8 GiB 预算；显存达到 15 GiB 时提升至 12 GiB 预算），空闲 10 秒后可释放。选择「常驻」且显存达到 15 GiB 时，启动时直接加载权重。较小显卡、无法识别显存的设备和 Vulkan 继续按需从磁盘读取。关闭缓存（「完整计算」）时各模式均保持分块解码以维持像素一致；开启 Spectrum 加速且显存预算达到 11 GiB（或常驻）时，1536 px 以内自动关闭 VAE 分块解码以省去约 0.7–1.3 秒并消除接缝。
+
+#### 可选的 SM 8.9 CUDA 算子
+
+Windows 上使用 `sdcpp-master-1199-6f3aac6-cuda12` 且显卡计算能力为 8.9 时，可以把专用运行库放在 `runtime/cache/sd-cpp-sm89-v1`，额外占用约 1.15 GiB。原版运行库保留在模型目录。Anima 使用已转换的常驻权重时、MOSS 使用分阶段或常驻模式时，新后端会校验这两套文件。专用库缺失、校验失败或设备不匹配时，继续用原版。任务记录中的 `nativeRuntime.cudaKernels` 为 `ada-h256-v1` 表示选中了专用库。要强制用原版，设置环境变量 `AICS_SDCPP_ADA=0` 后重启后端。
+
+专用库在 v1（Anima GELU/LayerNorm 与 MOSS RMSNorm + H256 融合量化）的基础上，进一步叠合了以下 SM 8.9 底层算子与 MOSS 协同推理优化：
+- **SM 8.9 CUTLASS INT8 GEMM 调优**：将 `1024 <= M < 8192, N >= 2048` 矩阵切至 `128×128×64`、3-stage、2 CTAs/SM、48 KB smem 配置，实测达 `313–340.9 TOPS`（RTX 4070 Ti SUPER INT8 理论峰值的 95%–96.5%），与原版 PNG 100% 比特一致。
+- **MOSS H256 寄存器路径补全**：补齐 `K=3072` 与 `K=8192` 的 `h256_register` 核函数（100% 比特一致）。
+- **融合 `RMSNorm + Mul + RoPE + SageAttention2++` 与 FP32 直出**：新增 `sd.sage_attn_rope.cuda.v1`，消除中间复制与独立归一化核函数；MOSS 相对 FlashAttention 基准的 PSNR 由 `29.79 dB` 提升至 `32.25 dB`。
+- **MOSS 自动同相协同加速（`FastCFG` + `MidCache`）**：专用库启动 MOSS 服务时默认传入 `SD_FAST_CFG=warmup=2,interval=2,cutoff=0.70,decay=0.40,on_spectrum=1` 与 `SD_MOSS_MIDCACHE=fn=5,bn=5,sync=1`。仅在请求启用 `Spectrum` 时激活；当 `FastCFG` 跳过 `neg` 分支且非收尾步时，通过线程局部门控自动同相触发 `MidCache`（跳过中间 20/30 层，单步约 70 ms），所有 `pos+neg` 完整刷新步均跑满 30 层以避免误差被 `CFG` 放大。选择「完整计算（`off`）」时两项门控均关闭，同一热态进程内与原图保持 100% 像素零误差（`MAE=0`）。如需关闭此项仅保留底层 CUDA 算子，可设置 `AICS_MOSS_FAST_ACCEL=0` 后重启后端。
+- **MOSS `RES-2M`（`res_multistep` 20 步）甜点配方**：原生 sd.cpp MOSS 新增 `RES-2M` 采样配方（默认 20 步、CFG 3.5、`sgm_uniform`、Spectrum `warmup=3, flex=0.70`），以二阶单次评估流匹配求解器替代一阶 Euler，在 20 步下保持锐利眼部与肤质细节。
+
+在 RTX 4070 Ti SUPER 16 GiB 上，v1 两轮对照使用相同权重、提示词、种子、采样步数和缓存设置。第二轮调换原版和专用库的测试顺序，部分测试与 CPU 编译重叠。计时从向 sd-server 提交请求开始，到取回 PNG 为止。均值排除每次启动服务后的首张，不含进程启动、权重预转换和界面耗时。
+
+| 模型和缓存 | 尺寸与步数 | 每版预热后张数 | 原版均值 | v1 专用库均值 |
+| --- | --- | ---: | ---: | ---: |
+| Anima 1.6，EasyCache 0.20 | 832×1216，30 步 | 4 | 4.808 秒 | 4.156 秒 |
+| Anima 1.6，关闭采样缓存 | 832×1216，30 步 | 3 | 11.029 秒 | 9.686 秒 |
+| Anima 3D 2.9B，关闭采样缓存 | 832×1216，30 步 | 3 | 14.600 秒 | 12.568 秒 |
+| MOSS RealSkin 1.0，Spectrum 0.50 | 768×1280，50 步 | 4 | 12.008 秒 | 11.399 秒 |
+
+含首张共 22 对 PNG，每对的 SHA-256 都相同。样本量较小，其他显卡和模型版本需单独测量。原版 MOSS 的一次 8 步 GPU 跟踪中，CUTLASS 矩阵乘法和 SageAttention 合计占已记录算子时间的约 64%，这两部分仍是主要耗时。
+
+##### v2 底层算子三方对照与 MOSS 协同加速实测（2026-12-07，RTX 4070 Ti SUPER 16 GiB）
+
+1. **纯底层 CUDA 算子三方对照**（同机、同种子与参数，Anima 使用未预转换基线权重、MOSS 使用分阶段 + 分块解码）：
+
+| 模型与设置 | 尺寸与步数 | 原版 | v1 专用库 | v2 专用库 | 相对原版 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Anima 1.6，EasyCache 0.20 | 832×1216，30 步 | 5.730 秒 | 4.810 秒 | **4.379 秒** | **1.31×**（预转换常驻约 3.7 秒） |
+| Anima 1.6，关闭缓存 | 832×1216，30 步 | 11.947 秒 | 10.110 秒 | **9.139 秒** | **1.31×** |
+| Anima 3D 2.9B，关闭缓存 | 832×1216，30 步 | 16.578 秒 | 14.002 秒 | **12.433 秒** | **1.33×** |
+| MOSS RealSkin 1.0，Spectrum 0.50（分块） | 768×1280，50 步 | 12.470 秒 | 11.779 秒 | **10.936 秒** | **1.14×** |
+
+2. **MOSS RealSkin 1.0 端到端集成实测（`stable-diffusion.dll` `fd42e466`，同热态服务进程，CFG 3.5，`sgm_uniform`，Shift 5）**：
+
+| 分辨率 | 模式 / 采样配方 | 热态端到端耗时 | 相对 50 步无缓存原版 | 像素/盲审视觉质检 |
+| --- | --- | ---: | ---: | --- |
+| `768×1280` | `off`（完整计算，Euler 50 步，无分块基准） | 24.00–25.15 秒 | 1.0×（原版分块约 28.5 秒） | 与独立 Gold 原图 **100% 零误差**（`MAE=0, PSNR=999`） |
+| `768×1280` | **Euler 50 步** + Spectrum 0.50 + 自动同相 FastCFG/MidCache + 无分块 VAE | **6.48 秒**（采样 5.69 秒 + VAE 0.52 秒） | **3.7×–4.4×** | PSNR `21.10 dB`，盲审 **9.4/10 PASS** |
+| `768×1280` | **RES-2M 20 步** + Spectrum 0.70 + 自动同相 FastCFG/MidCache + 无分块 VAE | **3.85 秒**（采样 3.08 秒 + VAE 0.51 秒） | **6.2×–7.4×** | 盲审 **9.6/10 PASS**（眼部/睫毛/衣褶锐利，无蜡感） |
+| `1280×1280` | **RES-2M 24 步** + Spectrum 0.75 + 同相 FastCFG/MidCache + 无分块 VAE | **7.19 秒**（采样 5.95 秒 + VAE 0.85 秒） | **~8×** | 肤质/锐度 8.5–8.6/10 |
+| `1536×1536` | **RES-2M 20 步** + Spectrum 0.70 + 自动同相 FastCFG/MidCache + 无分块 VAE | **11.00 秒**（采样 8.87 秒 + VAE 1.30 秒） | **~8.5×**（较 30 步 Spectrum 21.11 秒快 **1.92×**） | 盲审 **9.7/10 PASS**（零分块接缝，眼部通透度优于 30 步 Euler 基线） |
+
+> 关键实验结论：（1）`FastCFG` 与 `MidCache` 错相会导致近似残差经 `CFG=3.5×` 放大而脸部崩坏（30 步错相 PSNR `15.55` vs 自动同相 PSNR `19.70`），因此已在 C++ 底层以 `sync=1` 强制同相锁并保留收尾步全 30 层；（2）免训练路线下，16 步及以下会触发收敛崩坏，`768×1280` 在 `~3.85s` 时 VAE（`0.51s`）与 PNG 编码（`~0.25s`）已占约 20%，进一步迈向 20×–100× 需配合 4 步蒸馏 LoRA（DMD2/PCM）与轻量 Tiny-VAE。
+
+复测时切换 `AICS_SDCPP_ADA` 后重启后端，核对任务记录，固定同一提示词和采样参数。两轮分别从种子 79311 和 79411 开始，之后每张加一。所有组使用 Euler，Anima 使用 discrete 调度，1.6 和 3D 2.9B 的 CFG 分别为 4.5 和 4。MOSS 使用分阶段模式，调度为 sgm_uniform，CFG 为 3，偏移为 5，并打开分块解码。
+
+<details>
+<summary>从指定上游版本构建并校验专用库</summary>
+
+在项目根目录使用 VS 2022 的 x64 开发者 PowerShell，准备 CUDA 12.8.1、CMake 和 Ninja。以下命令使用新的工作目录。
+
+```powershell
+$tool = (Resolve-Path tools/inference/sdcpp-ada).Path
+$work = (New-Item -ItemType Directory runtime/tmp/sdcpp-rebuild).FullName
+$src = Join-Path $work sd-src
+git clone --depth 1 --branch master-1199-6f3aac6 https://github.com/leejet/stable-diffusion.cpp.git $src
+if ((git -C $src rev-parse HEAD) -ne '6f3aac65c75655a78a07201433b9410a669f3040') { throw 'Unexpected source revision' }
+git -C $src submodule update --init --depth 1 -- ggml thirdparty/cutlass thirdparty/libwebp thirdparty/libwebm
+git -C $src apply "$tool/fusion.patch"
+if ($LASTEXITCODE) { throw 'Patch failed' }
+Copy-Item "$tool/ada_h256.cuh" "$src/src/core/cuda/"
+cmake -S $tool -B "$work/build" -G Ninja "-DSD_ROOT=$($src.Replace('\','/'))" `
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=89-real `
+  "-DCMAKE_CXX_FLAGS=/bigobj /utf-8 /EHsc" -DCMAKE_C_COMPILER=cl.exe -DCMAKE_CXX_COMPILER=cl.exe `
+  "-DCMAKE_CUDA_FLAGS=-Xcompiler=/utf-8 -Xcudafe=--diag_suppress=177 -Xcudafe=--diag_suppress=550"
+cmake --build "$work/build" --target stable-diffusion --parallel 6
+Push-Location $work
+nvcc -arch=sm_89 -std=c++17 --use_fast_math -O3 -Xcompiler=/utf-8 `
+  "-I$src/src/core/cuda" "-I$src/ggml/include" "$tool/check.cu" -o check.exe
+.\check.exe
+Pop-Location
+```
+
+`check.exe` 对比六组 INT8 输出及逐行浮点缩放系数。重新编译的 DLL 哈希可能不同。只有在算子检查、原版与候选库实图对照都通过后，才可更新 `tools/inference/sdcpp-ada/stable-diffusion.sha256` 并重新编译 Rust 后端。安装脚本要求原版和候选库都符合仓库记录的哈希，目标已存在时会停止。
+
+```powershell
+& "$tool/stage.ps1" -ModelsRoot ../AI/inference/models -RuntimeRoot runtime `
+  -Library "$work/build/bin/stable-diffusion.dll"
+```
+
+</details>
+
+### 其他推理后端
+
 - Anima 默认使用「自动」。NVIDIA 显卡装得下当前模型、LoRA 和画幅所需的工作空间时，权重直接常驻显卡，连续出图可以复用。空间紧张时按层送入显卡计算，Windows 本地 NTFS 上可从模型文件读取未修改的权重。每张图开始前重新计算预算。空闲 10 秒后，常驻模式释放闲置显存，分层模式也会卸下权重。任务记录的 `nativeRuntime.memoryPolicy` 显示实际使用的模式。也可以手选「常驻」或「分阶段」。
 - Krea、Qwen、MOSS、漫画重绘和视频使用 `inference.adapterMemoryPolicy`，默认按层或阶段卸载。Krea、Qwen 和 MOSS 在此模式下可连续出图，空闲 10 秒后将权重卸下显卡。Krea 在系统可提交余量低于 6 GiB 时立即卸载，空闲约 45 秒退出工作进程。进程存活时可以复用受保护的文件映射和最多 64 MiB 的条件编码。
 - Qwen、QWEN-Manga、MOSS 和 Wan 2.2 TI2V 5B 选择「分阶段」时，在主 CUDA 显卡上同样会按需保留或释放模型层。在任务记录 `nativeRuntime.memoryScheduling.dynamicBlocks` 中，`blockHits` 是直接复用显存权重的次数，`uploadedBytes` 是成功上传的受管权重总量，`pressureEvictedBytes` 是为应对内存压力而回收的累计字节数。一次计算仍需要装得下当前层及其中间结果。

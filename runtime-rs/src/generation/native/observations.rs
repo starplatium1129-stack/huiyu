@@ -257,6 +257,22 @@ pub(super) fn capture(value: &Value) -> Value {
             let mut result = json!({"adapter":id,"modelSha256":value["modelSha256"],"memoryPolicy":value["memoryPolicy"],
                 "weightReuse":value["weightReuse"],"validation":"待主力机验证","performanceVerified":false});
             capture_sd_cpp_hires(spec, value, &mut result);
+            if super::adapters::is_sd_cpp(spec) && value["runner"] == "sd-cpp"
+                && matches!(spec["family"].as_str(), Some("anima" | "moss-image"))
+            {
+                result["runner"] = json!("sd-cpp");
+                if value["cudaKernels"] == "ada-h256-v1"
+                    && (spec["family"] == "moss-image" || (value["animaPrepacked"] == true && value["quantization"] == "w8a8-int8"))
+                {
+                    result["cudaKernels"] = json!("ada-h256-v1");
+                }
+                if spec["family"] == "anima" && value["quantization"] == "w8a8-int8"
+                    && let Some(packed) = value["animaPrepacked"].as_bool()
+                {
+                    result["quantization"] = json!("w8a8-int8");
+                    result["animaPrepacked"] = json!(packed);
+                }
+            }
             if spec["family"] == "anima" && super::adapters::is_sd_cpp(spec)
                 && value["runner"] == "sd-cpp" && value["cacheMode"] == "easycache"
                 && let Some(threshold) = value["teaCacheThresh"].as_f64().filter(|n| (0.0..=1.0).contains(n))

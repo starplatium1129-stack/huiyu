@@ -2,7 +2,7 @@ import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileSt
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { artworkRepository } from './artworkRepository'
 import { inspectDrawingImage, type DrawingImage } from '@/utils/drawingImage'
-import { qwenModels, mossModels, isMossAcceleration, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
+import { qwenModels, mossModels, isMossAcceleration, isMossSampler, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
 
 // Registered model-draft namespace: profile media_refs recursively retains imageId.
 // All mounted instances hand off through one queue. A fullPath remount must
@@ -53,7 +53,7 @@ const validForm = (form: unknown, models: readonly { value: string }[]): form is
     && typeof form.mossLayout === 'string' && form.mossLayout.length <= 12000)
   && (form.mossLayoutContext === undefined || mossModels.some(model => model.value === form.modelId)
     && typeof form.mossLayoutContext === 'string' && /^(?:[\da-f]{0,8}|v2-[\da-f]{1,8})$/.test(form.mossLayoutContext))
-  && (form.mossSampler === undefined || mossModels.some(model => model.value === form.modelId) && (form.mossSampler === 'euler' || form.mossSampler === 'er-sde'))
+  && (form.mossSampler === undefined || mossModels.some(model => model.value === form.modelId) && isMossSampler(form.mossSampler))
   && (form.mossUseTaskPrompt === undefined || mossModels.some(model => model.value === form.modelId) && typeof form.mossUseTaskPrompt === 'boolean')
   && ['width', 'height', 'steps', 'cfg', 'seed'].every(key => typeof form[key] === 'number' && Number.isFinite(form[key]))
 const copyForm = (form: QwenForm): QwenForm => ({ modelId: form.modelId, prompt: form.prompt, negative: form.negative,

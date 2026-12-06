@@ -16,6 +16,10 @@ import {
 } from './mossLayout.ts'
 
 export const MOSS_NEGATIVE = 'extra toes, lowres, (bad), text, error, fewer, extra, missing, worst quality, jpeg artifacts, low quality, watermark, unfinished, displeasing, oldest, early, signature, artistic error, username, bad feet, scan, [abstract], english text, shiny hair'
+export const MOSS_REALSKIN_NEGATIVE = 'worst quality, low quality, artist name, shiny skin, simple background, extra toes, lowres, (bad), text, error, fewer, extra, missing, jpeg artifacts, watermark, unfinished, displeasing, oldest, early, signature, artistic error, username, bad feet, scan, [abstract], english text, shiny hair'
+export function mossDefaultNegative(modelId: string): string {
+  return modelId.startsWith('moss-miaomiao-realskin-') ? MOSS_REALSKIN_NEGATIVE : MOSS_NEGATIVE
+}
 
 /** MOSS consumes names/styles as tags; it does not parse artist weights. */
 export function mossArtistTags(ids: readonly string[]): string[] {

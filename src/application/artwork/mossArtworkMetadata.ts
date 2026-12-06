@@ -1,4 +1,4 @@
-import { isMossAcceleration, validMossSpectrumFlexWindow } from '@/config/directImageModels'
+import { isMossAcceleration, isMossSampler, validMossSpectrumFlexWindow } from '@/config/directImageModels'
 import type { ArtworkRecord } from '@/types/artwork'
 import { normalizeDirectorSources } from '@/utils/promptPrimitives'
 import { parseOutfitOverride } from '@/utils/wardrobeContent'
@@ -61,7 +61,7 @@ export function mossArtworkMetadata(input: Record<string, unknown>, sceneTitle: 
   const effectiveWeight = effectiveMossWeightPrecision(input.nativeRuntime)
   const effectiveText = effectiveMossTextPrecision(input.nativeRuntime)
   return {
-    mossSampler: input.mossSampler === 'er-sde' || input.sampler === 'er-sde' ? 'er-sde' : 'euler',
+    mossSampler: isMossSampler(input.mossSampler) ? input.mossSampler : isMossSampler(input.sampler) ? input.sampler : 'euler',
     mossAcceleration: isMossAcceleration(input.mossAcceleration) ? input.mossAcceleration : 'off',
     ...(validMossSpectrumFlexWindow(input.mossSpectrumFlexWindow) ? { mossSpectrumFlexWindow: input.mossSpectrumFlexWindow } : {}),
     mossTextPrecision: input.mossTextPrecision === 'auto' || input.mossTextPrecision === 'int8' || input.mossTextPrecision === 'fp8' ? input.mossTextPrecision : 'bf16',
