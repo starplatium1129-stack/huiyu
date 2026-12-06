@@ -14,7 +14,8 @@
           <div v-for="group in groups" :key="group.label" class="control-nav-group">
             <p class="control-nav-label">{{ group.label }}</p>
             <RouterLink v-for="item in group.sections" :key="item.id" class="control-rail-link"
-              :to="{ path: '/control', hash: '#' + item.id }" :aria-current="activeSection === item.id ? 'page' : undefined">
+              :to="{ path: '/control', hash: '#' + item.id }" :aria-current="activeSection === item.id ? 'page' : undefined"
+              @pointerenter="prewarmSection(item.id)" @focus="prewarmSection(item.id)">
               <ArchiveIcon :name="item.icon" /><span>{{ item.label }}</span><span v-if="activeSection === item.id" class="control-nav-dot" aria-hidden="true" />
             </RouterLink>
           </div>
@@ -39,17 +40,17 @@
             class="control-section" :data-control-section="item.id" v-content-motion:[sectionMotionDir]="activeSection === item.id" :data-route-arrive="activeSection === item.id ? '' : undefined">
             <template v-if="visited.has(item.id) || item.id === 'control-setup' && localSetupRequested">
               <ControlWelcome v-if="item.id === 'control-overview'" />
-              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" label="绘图与模型" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" label="语音与朗读" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" label="图片反推" v-slot="{ component }"><component :is="component" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" label="资源与素材" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" label="绘图与模型" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" skeleton="form" label="语音与朗读" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" skeleton="form" label="图片反推" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" skeleton="cards" label="资源与素材" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <div v-else-if="item.id === 'control-personalization'" class="control-panel-stack">
                 <section class="panel-card"><h2 class="panel-heading">外观与交互</h2><AppearanceLaunchers /></section>
                 <DesktopPreferences />
               </div>
-              <AsyncPanel v-else-if="item.id === 'control-services'" :loader="loadServices" label="服务与连接" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-share'" :loader="loadShare" label="分享与访问" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-logs'" :loader="loadLogs" label="日志与排查" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-services'" :loader="loadServices" skeleton="form" label="服务与连接" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-share'" :loader="loadShare" skeleton="form" label="分享与访问" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-logs'" :loader="loadLogs" skeleton="list" label="日志与排查" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
             </template>
           </div>
         </main>
@@ -63,7 +64,8 @@ import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { settingsRepository } from '@/storage/settingsRepository'
 import { LOCAL_SETUP_DRAFT_SETTING } from '@/storage/inferenceSetupRecovery'
 import '@/assets/css/fluid-workspaces.css'
-import { onMounted, onUnmounted, ref, watch, computed, nextTick, reactive, type Ref } from 'vue'
+import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch, computed, nextTick, reactive, type Ref } from 'vue'
+import { prefetchAsyncPanel, scheduleIdlePrewarm, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
 import { useRouter, useRoute } from 'vue-router'
 import AppearanceLaunchers from '@/components/AppearanceLaunchers.vue'
 import BrandLogo from '@/components/BrandLogo.vue'
@@ -148,10 +150,15 @@ function useControlNavigation(imageProvider: Ref<'native' | 'remote' | 'comfy' |
     if (ticket !== navigation) return
     // Nested setup panels resolve their own async resource links when ready.
     const hash = route.hash.slice(1)
-    const target = controlSections.some(section => section.id === hash) ? null : document.getElementById(hash)
+    const isSectionRoot = !hash || controlSections.some(section => section.id === hash)
+    const target = isSectionRoot ? null : document.getElementById(hash)
     if (target instanceof HTMLDetailsElement) target.open = true
-    const visibleTarget = target?.getClientRects().length ? target : document.getElementById('control-section-intro')
-    visibleTarget?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    if (target) {
+      const visibleTarget = target.getClientRects().length ? target : document.getElementById('control-section-intro')
+      visibleTarget?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    } else if (window.scrollY > 2) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
     if (focus) document.getElementById('control-section-heading')?.focus({ preventScroll: true })
   }
   watch([() => route.fullPath, activeSection], () => { if (route.path === '/control') void reveal(true) })
@@ -197,9 +204,36 @@ const loadLibrary = () => import('@/components/ResourceLibraryPanel.vue')
 const loadServices = () => import('@/components/control/ControlServicesPanel.vue')
 const loadShare = () => import('@/components/control/ControlSharePanel.vue')
 const loadLogs = () => import('@/components/control/ControlLogsPanel.vue')
+const sectionLoaders: Record<string, AsyncPanelLoader> = {
+  'control-setup': loadSetup,
+  'control-voice': loadVoice,
+  'control-interrogate': loadInterrogateSetup,
+  'control-library': loadLibrary,
+  'control-services': loadServices,
+  'control-share': loadShare,
+  'control-logs': loadLogs,
+}
+function prewarmSection(id: string) {
+  const loader = sectionLoaders[id]
+  if (loader) prefetchAsyncPanel(loader, id === 'control-setup' ? 'control:setup' : undefined)
+}
 function selectSection(id: string | number) { void router.push({ path: '/control', hash: '#' + id }) }
 function focusMain() { document.getElementById('control-main')?.focus({ preventScroll: true }) }
-onMounted(status.startPolling)
-onUnmounted(status.stopPolling)
+let stopSectionPrewarm = () => {}
+onMounted(() => {
+  status.startPolling()
+  stopSectionPrewarm = scheduleIdlePrewarm(
+    ['control-setup', 'control-voice', 'control-services', 'control-logs', 'control-library', 'control-share', 'control-interrogate']
+      .map(id => () => prewarmSection(id)),
+    120,
+    60,
+  )
+})
+onActivated(status.startPolling)
+onDeactivated(status.stopPolling)
+onUnmounted(() => {
+  stopSectionPrewarm()
+  status.stopPolling()
+})
 </script>
 <style src="@/assets/css/control-view.css"></style>

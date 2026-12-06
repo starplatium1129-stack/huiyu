@@ -13,13 +13,16 @@ export async function mossStatus(signal: AbortSignal): Promise<DirectImageModelS
   return mossModels.map(selected => {
     const model = models.find((item: unknown) => item && typeof item === 'object' && 'id' in item && item.id === selected.value)
     if (!model) return { id: selected.value, available: false, unavailableReason: '后端未登记此版本，请更新并重启绘遇',
-      licenseUrl: `https://civitai.com/models/3015023?modelVersionId=${selected.versionId}` }
+      licenseUrl: selected.licenseUrl }
     if (model.family !== 'moss-image' || typeof model.available !== 'boolean'
       || !(model.unavailableReason === null || typeof model.unavailableReason === 'string')
-      || model.licenseUrl !== `https://civitai.com/models/3015023?modelVersionId=${selected.versionId}`) throw new Error('MOSS 模型信息无效，请更新并重启后端')
+      || model.licenseUrl !== selected.licenseUrl) throw new Error('MOSS 模型信息无效，请更新并重启后端')
+    const zeroPython = model.zeroPython === true
+    if (selected.value.endsWith('-sdcpp') && !zeroPython) throw new Error('MOSS 原生运行库状态无效，请更新并重启后端')
     const acceleration = model.mossAcceleration
     if (acceleration !== undefined && acceleration !== null && (!Array.isArray(acceleration)
-      || acceleration.length !== 2 || acceleration[0] !== 'off' || acceleration[1] !== 'spectrum')) throw new Error('MOSS 加速选项无效，请更新并重启后端')
+      || acceleration[0] !== 'off' || (!(zeroPython && acceleration.length === 1)
+        && (acceleration.length !== 2 || acceleration[1] !== 'spectrum')))) throw new Error('MOSS 加速选项无效，请更新并重启后端')
     const precision = model.mossTextPrecision
     if (model.mossAdaptiveSpectrum != null && typeof model.mossAdaptiveSpectrum !== 'boolean') throw new Error('MOSS 自适应预测能力无效，请更新并重启后端')
     if (model.mossErSde != null && typeof model.mossErSde !== 'boolean') throw new Error('MOSS 预览采样能力无效，请更新并重启后端')
@@ -34,7 +37,7 @@ export async function mossStatus(signal: AbortSignal): Promise<DirectImageModelS
     if (model.mossTextInt8Ready !== undefined && typeof model.mossTextInt8Ready !== 'boolean') throw new Error('MOSS 文本权重状态无效，请更新并重启后端')
     if (model.mossTextBf16Ready !== undefined && typeof model.mossTextBf16Ready !== 'boolean') throw new Error('MOSS 文本权重状态无效，请更新并重启后端')
     const mossTextBf16Ready = model.mossTextBf16Ready !== false
-    return { id: selected.value, available: model.available, unavailableReason: model.unavailableReason,
+    return { id: selected.value, available: model.available, unavailableReason: model.unavailableReason, zeroPython,
       licenseUrl: model.licenseUrl, mossSpectrum: Array.isArray(acceleration) && acceleration.includes('spectrum'),
       mossAdaptiveSpectrum: model.mossAdaptiveSpectrum === true, mossErSde: model.mossErSde === true,
       mossFlexWindow: model.mossSpectrumFlexWindow === true, mossRemacri: model.mossRemacri === true,
@@ -52,7 +55,8 @@ export async function qwenStatus(signal: AbortSignal): Promise<DirectImageModelS
     if (!object(model) || !qwenModels.some(item => item.value === model.id) || model.family !== 'qwen-image'
       || typeof model.available !== 'boolean' || !(model.unavailableReason === null || typeof model.unavailableReason === 'string')
       || typeof model.licenseUrl !== 'string' || !model.licenseUrl.startsWith('https://huggingface.co/Qwen/')) throw new Error('Qwen 模型信息无效，请更新并重启后端')
-    return { id: String(model.id), available: model.available, unavailableReason: model.unavailableReason, licenseUrl: model.licenseUrl }
+    return { id: String(model.id), available: model.available, unavailableReason: model.unavailableReason, licenseUrl: model.licenseUrl,
+      zeroPython: model.zeroPython === true }
   })
   if (models.length !== qwenModels.length || new Set(models.map(model => model.id)).size !== models.length) throw new Error('Qwen 模型清单不完整')
   return models

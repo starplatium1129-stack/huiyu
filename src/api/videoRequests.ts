@@ -69,6 +69,7 @@ function isVideoJob(value: unknown): value is VideoJob & { metadata?: unknown } 
 function isVideoModelStatus(value: unknown): value is VideoModelStatus {
   if (!isRecord(value)) return false
   return isNonEmptyText(value.id) && isText(value.label) && isText(value.family) && isText(value.tier)
+    && (value.engine === undefined || value.engine === 'sd-cpp')
     && isText(value.summary) && typeof value.executable === 'boolean' && typeof value.available === 'boolean'
     && isText(value.reason) && Array.isArray(value.modes)
     && value.modes.every((mode: unknown) => ['text', 'image', 'first-last-frame', 'reference'].includes(String(mode)))
@@ -77,7 +78,8 @@ function isVideoModelStatus(value: unknown): value is VideoModelStatus {
     && (value.supportsNegative === undefined || typeof value.supportsNegative === 'boolean')
     && (value.supportsGeneratedAudio === undefined || typeof value.supportsGeneratedAudio === 'boolean')
     && (value.turboSteps === undefined || ['minimax-h3', 'minimax-h3-ref2va', 'wan2.2-i2v-a14b-gguf'].includes(String(value.id))
-      && Array.isArray(value.turboSteps) && value.turboSteps.every(step => step === 4 || step === 8)
+      && Array.isArray(value.turboSteps) && value.turboSteps.every(step => step === 4 || step === 8
+        || step === 2 && value.id === 'minimax-h3' && value.h3Dwd === true)
       && new Set(value.turboSteps).size === value.turboSteps.length)
     && (value.drivingInput === undefined || value.drivingInput === 'audio' || value.drivingInput === 'video')
     && (value.attentionModes === undefined || Array.isArray(value.attentionModes) && value.attentionModes.length > 0

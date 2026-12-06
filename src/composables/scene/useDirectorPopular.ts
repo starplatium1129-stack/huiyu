@@ -2,6 +2,7 @@ import { computed, ref, watch, type Ref } from 'vue'
 import { apiClient } from '@/api/client'
 import { supportsDrawingSize, type AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
 import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
+import { nativeRunnerMode } from '@/storage/nativeRunnerMode'
 import {
   blueprintCategories as collectBlueprintCategories,
   eligibleBlueprints,
@@ -72,6 +73,7 @@ import type { DrawingRouteRecommendation } from '@/utils/drawingRoute'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import { applyGeneratedSceneSettings } from './directorScenes'
 import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
+import { resolveModelProfile } from '@/utils/promptPolicy'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SDGenerate = ReturnType<typeof useLegacySdTasks>
@@ -132,11 +134,12 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       characterLoraEnabled: animaState.value.characterLoraEnabled,
       popularCharacterId: pb.subject.kind === 'popular' ? pb.subject.characterId : null,
       recommendedModelId: popularCharacter.value?.recommendedEngine,
+      preferSdCpp: animaState.value.provider === 'native' && nativeRunnerMode.value === 'sdcpp',
     })
     managedRoute.value = route
     return route
   }
-  watch(() => animaState.value.characterLoraEnabled, () => { void refreshManagedRoute() })
+  watch([() => animaState.value.characterLoraEnabled, () => animaState.value.provider, nativeRunnerMode], () => { void refreshManagedRoute() })
   const popularBlueprintPool = computed(() =>
     eligibleBlueprints(pb.sceneBlueprints, popularCharacter.value),
   )
@@ -293,6 +296,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
   async function applyPreparedModel(modelId: string, isCurrent: () => boolean, firstDraw = false) {
     if (generationBusy.value || !isCurrent()) return false
     const family = pb.modelProfiles.find(profile => profile.model_id === modelId)?.engine
+      ?? (resolveModelProfile(pb.modelProfiles, modelId, 'anima')?.model_id === modelId ? 'anima' : undefined)
     if (family !== 'anima' && family !== 'krea2') {
       flash('准备的底模尚未登记，请回到控制室重新检查')
       return false
@@ -346,7 +350,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
         || pb.subject.kind === 'popular' && pb.subject.blueprintId && !pb.popularBlueprintReady))) return
     if (route.engine === 'sd') return // The dual-character card only lists historical recipes.
     const preservePreparedModel = options.silent && preparedSelection === modelSelection()
-      && pb.modelProfiles.some(profile => profile.engine === drawEngine.value && profile.model_id === animaState.value.modelId)
+      && resolveModelProfile(pb.modelProfiles, animaState.value.modelId, drawEngine.value)?.model_id === animaState.value.modelId
       && animaState.value.models.some(model => model.id === animaState.value.modelId && model.family === drawEngine.value && model.available === true)
     if (preservePreparedModel && route.engine !== drawEngine.value) return
     const targetModelId = preservePreparedModel ? animaState.value.modelId : route.modelId

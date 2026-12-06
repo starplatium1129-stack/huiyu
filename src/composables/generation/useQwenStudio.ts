@@ -1,6 +1,6 @@
 import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatus } from '@/api/directModelApi'
-import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossModels, qwenModels,
+import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossModels, qwenModels, qwenFixedSampling,
   isMossAcceleration, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
 import { effectiveMossTextPrecision, effectiveMossWeightPrecision } from '@/application/artwork/mossArtworkMetadata'
 import { compileMossPrompt, MOSS_NEGATIVE } from '@/utils/mossPrompt'
@@ -108,7 +108,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
           mossAcceleration: sampler === 'euler' && (targetModel ? targetModel.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
           mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
         })
-      } else if (modelId !== 'qwen-image-2.1-turbo') {
+      } else if (!qwenFixedSampling(modelId)) {
         form.steps = 40
         form.cfg = 4
       }
@@ -211,7 +211,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       form.mossTextPrecision = 'auto'
     }
   })
-  const turbo = computed(() => form.modelId === 'qwen-image-2.1-turbo')
+  const turbo = computed(() => qwenFixedSampling(form.modelId))
   const locked = computed(() => !ready.value || busy.value || importing.value || observing.value || saving.value || cancelling.value || unresolved.value)
   const inputSize = computed(() => source.value ? drawingInputSize(source.value) : null)
   const needsResize = computed(() => inputSize.value?.resized || references.value.some(value => drawingInputSize(value.image).resized))
@@ -383,7 +383,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         ...(moss ? { mossAcceleration: form.mossAcceleration,
           ...(selected.value?.mossErSde ? { mossSampler: form.mossSampler } : {}),
           ...(selected.value?.mossFlexWindow ? { mossSpectrumFlexWindow: form.mossSpectrumFlexWindow } : {}),
-          mossTextPrecision: form.mossTextPrecision === 'auto' ? (selected.value?.mossTextInt8Ready ? 'int8' : 'bf16') : form.mossTextPrecision,
+          mossTextPrecision: form.mossTextPrecision === 'auto' && !selected.value?.zeroPython
+            ? (selected.value?.mossTextInt8Ready ? 'int8' : 'bf16') : form.mossTextPrecision,
           mossCompile: form.mossCompile, mossWeightPrecision: form.mossWeightPrecision } : {}),
         width: form.width, height: form.height, steps: turbo.value ? 8 : form.steps, cfg: moss || negative ? form.cfg : 1,
         ...(randomSeed.value ? {} : { seed: form.seed }) }
@@ -407,6 +408,17 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       void observe()
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { busy.value = false }
+  }
+  async function archiveSnapshot(snapshotTask: ImageTask, blob: Blob) {
+    check()
+    try {
+      return await archiveImage(snapshotTask, blob)
+    } catch (cause) {
+      if (!snapshotTask.runtimeTask) throw cause
+      check()
+      const detached: ImageTask = { ...snapshotTask, runtimeTask: undefined }
+      return await archiveImage(detached, blob)
+    }
   }
   async function exportResult(kind: 'save' | 'download') {
     const output = result.value, blob = resultBlob.value
@@ -580,5 +592,5 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, statusError, task, request, result, resultUrl, resultBlob,
     busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText,
     ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
-    continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, clearResult, initialize }
+    continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, archiveSnapshot, clearResult, initialize }
 }

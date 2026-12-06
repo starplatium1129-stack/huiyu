@@ -10,6 +10,7 @@ export interface DrawingRouteInput {
   characterLoraEnabled?: boolean
   popularCharacterId?: string | null
   recommendedModelId?: string | null
+  preferSdCpp?: boolean
 }
 
 export interface DrawingRouteRecommendation {
@@ -43,6 +44,7 @@ const STUDIO_LORA = Object.freeze({
  * 新增 ComfyUI 工作流时应注册成新的受控路线，不把节点或 Prompt 语法暴露给用户。
  */
 export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRecommendation {
+  const animaModelId = input.preferSdCpp ? 'anima-miaomiao-v1.6-sdcpp' : 'anima-miaomiao-v1.6'
   if (input.subjectKind === 'popular') {
     if (input.recommendedModelId === 'krea2-turbo-fp8') {
       // 2026-08-23 链路替换：实测社区增强链路与原标准链路出图时间一致，
@@ -64,11 +66,11 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
         experimental: true,
       }
     }
-    const binding = endfieldAnimaBinding(input.popularCharacterId, 'anima', 'anima-miaomiao-v1.6')
+    const binding = endfieldAnimaBinding(input.popularCharacterId, 'anima', animaModelId)
     return {
       id: 'popular-anima',
       engine: 'anima',
-      modelId: 'anima-miaomiao-v1.6',
+      modelId: animaModelId,
       loraId: binding?.loraId ?? '',
       generationCharacter: null,
       promptFormat: 'anima-tags',
@@ -84,7 +86,7 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
 
   if (input.character === 'none') {
     return {
-      id: 'unbound-anima', engine: 'anima', modelId: 'anima-miaomiao-v1.6', loraId: '',
+      id: 'unbound-anima', engine: 'anima', modelId: animaModelId, loraId: '',
       generationCharacter: null, promptFormat: 'anima-tags', title: '自由画面',
       summary: '不绑定角色 · 保留参考图内容',
       reasons: ['不加载角色 LoRA，不添加角色与服装设定', '反推词条保留人物、人数、服装和背景'],
@@ -114,7 +116,7 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
   return {
     id: 'studio-single',
     engine: 'anima',
-    modelId: 'anima-miaomiao-v1.6',
+    modelId: animaModelId,
     loraId: useLora ? studio.loraId : '',
     generationCharacter: studio.generationCharacter,
     promptFormat: 'anima-tags',

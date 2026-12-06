@@ -63,9 +63,10 @@ const loraStrength = computed({ get: () => props.state.loraStrength, set: value 
 const seed = computed({ get: () => props.state.seed ?? '', set: value => patch({ seed: value === '' ? null : Number(value) }) })
 const steps = computed({ get: () => props.state.steps, set: value => patch({ steps: value }) })
 const cfg = computed({ get: () => props.state.cfg, set: value => patch({ cfg: value }) })
+const isSdCppModel = computed(() => props.state.modelId.endsWith('-sdcpp'))
 const teaCache = computed({ get: () => props.state.teaCache !== false,
   set: value => patch({ teaCache: value }) })
-const cacheThreshold = computed(() => props.state.teaCacheThresh ?? 0.10)
+const cacheThreshold = computed(() => props.state.teaCacheThresh ?? (isSdCppModel.value ? 0.20 : 0.10))
 function updateCacheThreshold(event: Event) {
   const input = event.target as HTMLInputElement
   if (input.validity.valid && Number.isFinite(input.valueAsNumber)) patch({ teaCacheThresh: input.valueAsNumber })
@@ -187,15 +188,15 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 
       <!-- 加速与高清修复控制（由能力表驱动，当前仅 Anima 开启） -->
       <div v-if="nativeAnima || capabilities.hires || capabilities.teaCache || hiresFix || teaCache" class="anima-hires-options">
-        <ToggleSwitch v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" label="TeaCache 特征缓存加速" class="anima-hires-toggle">
+        <ToggleSwitch v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="isSdCppModel ? 'EasyCache 特征缓存加速' : 'TeaCache 特征缓存加速'" class="anima-hires-toggle">
           <ArchiveIcon name="lightning" class="anima-hires-icon" />
-          <span>特征缓存 <small>TeaCache</small></span>
+          <span>特征缓存 <small>{{ isSdCppModel ? 'EasyCache' : 'TeaCache' }}</small></span>
         </ToggleSwitch>
         <div v-if="(nativeAnima || capabilities.teaCache) && teaCache" class="anima-field anima-field--slider">
           <label :for="idOf('cache-threshold')">缓存阈值</label>
-          <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" aria-label="TeaCache 缓存阈值滑块" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
+          <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" aria-label="特征缓存阈值滑块" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
           <input :id="idOf('cache-threshold')" type="number" min="0" max="0.25" step="0.01" :value="cacheThreshold" class="input input-sm anima-num" :disabled="busy" :aria-describedby="idOf('cache-threshold-hint')" @change="updateCacheThreshold" />
-          <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">0–0.25 · 默认 0.10</span>
+          <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? '0–0.25 · 默认 0.20（0.15 更保真）' : '0–0.25 · 默认 0.10' }}</span>
         </div>
         <div v-if="nativeAnima || capabilities.hires || hiresFix" class="anima-parameter-grid">
           <div class="anima-field anima-form-field">

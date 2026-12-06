@@ -72,9 +72,10 @@ export const setupOperationLabels: Record<SetupOperation['kind'], string> = {
   'prepare-pixai': '准备图片反推',
 }
 
-export type SetupDrawingFamily = 'anima' | 'krea2' | 'moss-image' | 'qwen-image'
+export type SetupDrawingFamily = 'anima' | 'krea2' | 'moss-image' | 'qwen-image' | 'keyframe'
 
 export function firstDrawingRoute(modelId: string, family: SetupDrawingFamily) {
+  if (family === 'keyframe') return { path: '/video-studio', query: { preparedModel: modelId } }
   const engine = family === 'moss-image' ? 'moss' : family === 'qwen-image' ? 'qwen' : undefined
   return { path: '/prompt-builder', query: { preparedModel: modelId, firstDraw: '1', engine } }
 }

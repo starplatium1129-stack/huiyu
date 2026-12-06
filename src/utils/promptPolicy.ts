@@ -247,6 +247,18 @@ export function resolveModelProfile(
   if (target) {
     const exact = list.find(profile => normalizeModelName(profile.model_id || '') === target)
     if (exact) return exact
+    if (engine === 'anima' && modelName?.endsWith('-sdcpp')) {
+      const baseId = modelName.slice(0, -'-sdcpp'.length)
+      const findProfile = (id: string) => list.find(profile => normalizeModelName(profile.model_id || '') === normalizeModelName(id))
+      const base = findProfile(baseId)
+        ?? (baseId.startsWith('anima-miaomiao-')
+          ? (baseId.includes('realskin') ? findProfile('anima-miaomiao-realskin-2.9b-v1.0')
+            : baseId.includes('2.9b') ? findProfile('anima-miaomiao-2.9b-beta1.1')
+            : findProfile('anima-miaomiao-v1.6'))
+          : null)
+        ?? findProfile('anima-base-v1.0')
+      return base ? { ...base, model_id: modelName } : null
+    }
     const hit = list.find(p =>
       [p.model_id, ...(p.match || [])].some(m => {
         const key = normalizeModelName(String(m))

@@ -23,9 +23,24 @@
     <div v-if="workspacePending" class="setup-status" role="status"><ArchiveIcon name="info" /><div><strong>存放位置已更改</strong><p>重启绘遇后，在新目录继续准备。已有文件会保留。</p></div></div>
     <template v-else-if="plan">
       <div class="setup-field setup-model-choice">
+        <div v-if="showModelModes" class="studio-segments setup-model-modes" role="group" aria-label="模型运行方式">
+          <AnimatedSelection />
+          <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">零 Python 原生（推荐）</button>
+          <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">Python 扩展（高阶）</button>
+        </div>
+        <small v-if="showModelModes && !zeroPythonMode">用于 Anima LLLite / 区域控制 / pi-H3 2 步 DWD / Krea 2</small>
         <label for="native-model-download">{{ modelLabel }}</label>
         <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
-        <small v-if="plan.supported && modelId === 'anima-miaomiao-v1.6'">入门推荐 · 可自动下载权重</small>
+        <small v-if="plan.supported && selectedModel?.zeroPython">{{ modelId === 'anima-base-v1.0-sdcpp' ? '入门推荐 · ' : '' }}零 Python 原生核心 · {{ plan.runtime.installed ? '运行库已就绪' : `运行库下载 ${formatSetupBytes(plan.runtime.downloadBytes)}` }}</small>
+        <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
+          ? '已检测到本机旧版主权重，准备时将原地零拷贝复用，仅补齐共享组件。'
+          : '已检测到本机旧版主权重，准备时将直接复用，并按模型要求补齐组件或转换格式。' }}</small>
+        <div v-if="selectedModel?.zeroPython && !plan.runtime.installed" class="setup-actions">
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstallSdCppCore" :aria-describedby="coreConsentId" @click="installSdCppCore">
+            {{ sdCppCore?.outdated ? '更新 sd.cpp 核心' : '准备 sd.cpp 核心' }}
+          </button>
+          <small :id="coreConsentId">点击即同意下载并接受 <a v-if="runtimeLicense" :href="runtimeLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a><span v-else>sd.cpp 许可</span>。</small>
+        </div>
       </div>
       <div class="setup-status" :data-state="nativeEnabled ? 'ready' : plan.supported ? 'available' : 'unavailable'" role="status">
         <ArchiveIcon :name="plan.supported ? 'success' : 'info'" />
@@ -61,17 +76,20 @@
           <input id="native-hf-token" v-model="hfToken" class="input" type="password" :disabled="locked" autocomplete="off" spellcheck="false" maxlength="512" aria-describedby="native-hf-token-hint" />
           <small id="native-hf-token-hint">先在 <a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer">模型页面</a>接受许可 · 仅用于本次下载，不保存</small>
         </div>
-        <label v-if="!running" class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !currentPlan" /><span>{{ selectedModel.localVideoImport ? '同意导入本机权重并接受' : videoDownloadOnly ? '同意下载模型并接受' : '同意安装并接受' }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="所选模型许可，在新窗口打开">模型许可</a></span></label>
+        <p v-if="!running && selectedModel.zeroPython && !videoDownloadOnly" :id="modelConsentId" class="setup-hint">
+          点击「准备并启用」或「启用」即同意接受<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer">模型许可</a><template v-if="!plan.runtime.installed && runtimeLicense">与 <a :href="runtimeLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a></template>。
+        </p>
+        <label v-else-if="!running" class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !currentPlan" /><span>{{ selectedModel.localVideoImport ? '同意导入本机权重并接受' : videoDownloadOnly ? '同意下载模型并接受' : '同意安装并接受' }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="所选模型许可，在新窗口打开">模型许可</a></span></label>
         <small v-if="!running" class="setup-hint">{{ selectedModel.license }} · 已有文件保留</small>
       </template>
       <p v-if="selectedModel?.localWeights" role="status">已识别由本机权重准备的原生模型。</p>
       <p v-if="videoDownloadOnly && selectedModel?.installed" role="status">模型已就绪 · 在高级路径填写适配器 Python 与模型目录 <code>{{ plan.paths.modelsRoot }}</code></p>
       <p v-if="isVideo" class="setup-hint">MP4 导出需 ffmpeg（libx264，音轨需 AAC）· 加入 PATH 或设置 <code>HUIYU_NATIVE_FFMPEG</code></p>
-      <p v-if="isVideo && plan.supported && !plan.workspaceMatches" class="setup-hint">启用后与图像适配器共用此工作区模型目录和 Python。</p>
+      <p v-if="isVideo && plan.supported && !plan.workspaceMatches" class="setup-hint">{{ plan.runtime.zeroPython ? '启用后仅使用此工作区的零 Python 原生核心与模型目录，无需安装 Python。' : '启用后与图像适配器共用此工作区模型目录和 Python。' }}</p>
       <p v-if="pendingRestart" role="status">模型与运行库已准备好，重启绘遇后生效。</p>
     </template>
     <p v-else role="status">{{ checking ? '正在检查设备与配置…' : '暂时无法读取配置，请重新检查。' }}</p>
-    <SetupTransferProgress v-if="running" :title="operationTitle" :phase="operationPhase"
+    <SetupTransferProgress v-if="running && !coreProgressShown" :title="operationTitle" :phase="operationPhase"
       :scope="operationPhase === 'converting' ? 'conversion' : 'manifest'"
       :received="operationPhase === 'converting' ? operation?.workDone : operation?.downloadedBytes"
       :total="operationPhase === 'converting' ? operation?.workTotal : operation?.totalBytes" :current-file="operation?.currentFile"
@@ -82,13 +100,13 @@
     <p v-else-if="message && !running && !pendingRestart && !nativeEnabled" role="status">{{ message }}</p>
     <div ref="actions" class="setup-primary" tabindex="-1" role="group" aria-label="原生引擎操作">
       <RouterLink v-if="nativeEnabled && selectedModel?.family === 'video' && !locked" class="btn btn-primary" :to="videoDestination"><ArchiveIcon name="spark" />进入故事短片</RouterLink>
-      <RouterLink v-else-if="nativeEnabled && selectedModel && selectedModel.family !== 'video' && !locked" class="btn btn-primary" :to="firstDrawingRoute(modelId, selectedModel.family)"><ArchiveIcon name="spark" />去画室生成第一张图</RouterLink>
+      <RouterLink v-else-if="nativeEnabled && selectedModel && selectedModel.family !== 'video' && !locked" class="btn btn-primary" :to="firstDrawingRoute(modelId, selectedModel.family)"><ArchiveIcon name="spark" />{{ selectedModel.family === 'keyframe' ? '进入故事短片' : '去画室生成第一张图' }}</RouterLink>
       <button v-else-if="desktop?.restartForSetup && !operationUncertain && (workspacePending || pendingRestart)" class="btn btn-primary" type="button" :disabled="locked" :aria-busy="restarting" @click="restart">{{ restarting ? '正在重启…' : '重启并继续' }}</button>
       <button v-else-if="operationUncertain" class="btn btn-primary" type="button" :disabled="checking" @click="reconcile">{{ checking ? '核对中…' : '继续核对进度' }}</button>
-      <button v-else-if="plan?.supported && !workspacePending && !pendingRestart" class="btn btn-primary" type="button" :disabled="!canSetup" :aria-describedby="setupBlockerReason ? setupBlockerId : undefined" @click="prepareEngine"><ArchiveIcon name="download" />{{ prepareLabel }}</button>
+      <button v-else-if="plan?.supported && !workspacePending && !pendingRestart" class="btn btn-primary" type="button" :disabled="!canSetup" :aria-describedby="setupBlockerReason ? setupBlockerId : selectedModel?.zeroPython && !running ? modelConsentId : undefined" @click="prepareEngine"><ArchiveIcon name="download" />{{ prepareLabel }}</button>
       <button v-else-if="videoDownloadOnly && !workspacePending && !selectedModel?.installed" class="btn btn-primary" type="button" :disabled="!canDownload" @click="downloadModel"><ArchiveIcon name="download" />{{ selectedModel?.localVideoImport ? '导入本机视频权重' : '仅下载视频模型' }}</button>
       <button v-else class="btn btn-primary" type="button" :disabled="locked" @click="recheck">{{ checking ? '检查中…' : '重新检查' }}</button>
-      <button v-if="running" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? '正在取消…' : '取消准备' }}</button>
+      <button v-if="running && !coreProgressShown" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? '正在取消…' : '取消准备' }}</button>
       <template v-if="!running && !workspacePending && !nativeEnabled">
         <RouterLink v-if="!isVideo" class="btn btn-quiet" to="/control#control-remote">连接另一台绘遇</RouterLink>
         <RouterLink v-if="plan && !plan.supported" class="btn btn-quiet" to="/control#control-comfy">使用 ComfyUI</RouterLink>
@@ -127,12 +145,12 @@
         <section>
           <h4>设备要求</h4>
           <dl class="setup-paths">
-            <dt>系统与显卡</dt><dd>Windows x64 · NVIDIA Ampere–Blackwell · 驱动 ≥ 572.61</dd>
+            <dt>系统与显卡</dt><dd>{{ runtimeHardwareRequirement }}</dd>
             <dt>本机内存</dt><dd>{{ plan.hardware.ramBytes === null ? '未知' : formatSetupBytes(plan.hardware.ramBytes) }}</dd>
           </dl>
           <ul v-if="plan.reasons.length"><li v-for="reason in plan.reasons" :key="reason">{{ reason }}</li></ul>
         </section>
-        <section><h4>下载内容</h4><div class="setup-package"><strong>原生运行库</strong><span>{{ plan.runtime.installed ? '已就绪' : formatSetupBytes(plan.runtime.downloadBytes) }}</span><small>{{ plan.runtime.label }}</small></div><div v-if="selectedModel" class="setup-package"><strong>{{ modelName }}</strong><span>{{ selectedModel.installed ? '已就绪' : formatSetupBytes(selectedModel.downloadBytes) }}</span><small>transformer · 编码器 · VAE · tokenizer</small></div><p v-if="!plan.supported && !videoDownloadOnly">首次下载 ≤ {{ formatSetupBytes(downloadBytes) }} · 需空间 {{ formatSetupBytes(setupRequiredBytes) }}</p></section>
+        <section><h4>下载内容</h4><div class="setup-package"><strong>{{ plan.runtime.zeroPython ? '零 Python 原生核心' : 'Python 扩展运行库' }}</strong><span>{{ plan.runtime.installed ? '已就绪' : formatSetupBytes(plan.runtime.downloadBytes) }}</span><small>{{ plan.runtime.label }}</small></div><div v-if="selectedModel" class="setup-package"><strong>{{ modelName }}</strong><span>{{ selectedModel.installed ? '已就绪' : formatSetupBytes(selectedModel.downloadBytes) }}</span><small>{{ selectedModel.zeroPython ? 'GGUF 权重 · 共享编码器 · VAE' : 'transformer · 编码器 · VAE · tokenizer' }}</small></div><p v-if="!plan.supported && !videoDownloadOnly">首次下载 ≤ {{ formatSetupBytes(downloadBytes) }} · 需空间 {{ formatSetupBytes(setupRequiredBytes) }}</p></section>
         <section><h4>来源与许可</h4><ul class="setup-sources"><li v-for="source in plan.runtime.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}来源，在新窗口打开`">{{ sourceName(source.label) }}</a><a :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="运行库许可，在新窗口打开">许可</a></li></ul><p v-if="selectedModel"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer" aria-label="模型来源，在新窗口打开">模型来源</a> · <a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="模型许可，在新窗口打开">模型许可</a> · <code>{{ selectedModel.revision }}</code></p><small>逐项核对 SHA-256 · 中断可续传</small></section>
         <section><h4>存放位置</h4><dl class="setup-paths"><template v-for="item in resourcePaths" :key="item.label"><dt>{{ item.label }}</dt><dd><code>{{ item.value }}</code></dd></template></dl></section>
         <p v-if="plan.runtime.recoveryReady">已发现完整候选，继续准备将直接采用。</p>
@@ -151,7 +169,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUpdate, onMounted, onUpdated, ref, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUpdate, onUpdated, ref, useId, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -160,30 +178,32 @@ import {
   setupTransferPhase, formatSetupBytes, videoReturnLocation, firstDrawingRoute,
 } from '@/utils/localSetupPreparation'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import CompanionWorkspaceSettings from './CompanionWorkspaceSettings.vue'
-import { useInferenceSetup } from '@/composables/useInferenceSetup'
+import type { useInferenceSetup } from '@/composables/useInferenceSetup'
 import { inferenceImportModels, type PreparedInferencePaths } from '@/api/inferenceSetupApi'
 import type { InferenceSettings } from '@/types/generation'
-const props = defineProps<{ configured: InferenceSettings; blocked: boolean }>()
-const emit = defineEmits<{ prepared: [paths: PreparedInferencePaths]; busy: [value: boolean]; working: [value: boolean]; activated: [] }>()
+const props = defineProps<{ configured: InferenceSettings; setup: ReturnType<typeof useInferenceSetup>; coreProgressAtTop: boolean }>()
+const emit = defineEmits<{ prepared: [paths: PreparedInferencePaths] }>()
 const route = useRoute()
 const videoRequested = computed(() => route.query.videoSetup === '1')
 const modelLabel = computed(() => videoRequested.value ? '视频模型' : '本机模型')
-const requestedModel = computed(() => typeof route.query.model === 'string' ? route.query.model : '')
-const { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
+const { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, selectModelMode, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
   basePython, wheelhouse, runtimeReviewed, modelId, importModelId, sourceDir, importReviewed, inspection, inspecting, preparedPaths,
-  operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelState, operationUncertain,
+  operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelState, operationUncertain, sdCppCore, coreOperation, canInstallSdCppCore, installSdCppCore,
   workspaceOpen, workspaceDraft, workspaceSaving, workspacePending, workspaceButton, workspaceError,
   recheck, prepareEngine, installRuntime, downloadModel, activate, prepare, inspect, importModel, cancel, reconcile,
-  openWorkspace, closeWorkspace, saveWorkspace, openFolder, restart } = useInferenceSetup(computed(() => props.configured), computed(() => props.blocked), () => emit('activated'), requestedModel, videoRequested)
+  openWorkspace, closeWorkspace, saveWorkspace, openFolder, restart } = props.setup
 const workspaceOnCDrive = computed(() => /^c:[\\/]/i.test((workspaceDraft.value || plan.value?.workspacePath || '').trim()))
-const setupBlockerId = useId()
+const setupBlockerId = useId(), coreConsentId = useId(), modelConsentId = useId()
+const runtimeLicense = computed(() => plan.value?.runtime.sources.find(source => source.licenseUrl)?.licenseUrl)
+const coreProgressShown = computed(() => props.coreProgressAtTop && !!coreOperation.value)
 const setupBlockerReason = computed(() => {
   if (!plan.value?.supported || workspacePending.value || pendingRestart.value || canSetup.value || running.value) return ''
-  if (locked.value || props.blocked) return '正在处理配置或等待其他操作完成。'
+  if (locked.value) return '正在处理配置或等待其他操作完成。'
   if (selectedModel.value?.requiresAccess && !selectedModel.value?.installed && !hfToken.value.trim()) return '请先在上方填写 Hugging Face 只读访问令牌。'
   if (!(videoDownloadOnly.value ? modelSpaceEnough.value : setupSpaceEnough.value)) return '当前磁盘可用空间不足，请更换存放位置或清理磁盘空间。'
-  if (!reviewed.value) return '请先勾选上方「同意安装并接受模型许可」复选框后再开始。'
+  if (!reviewed.value && !selectedModel.value?.zeroPython) return '请先勾选上方「同意安装并接受模型许可」复选框后再开始。'
   return '当前条件尚未满足，请检查上方配置后点击「重新检查」。'
 })
 const isVideo = computed(() => selectedModel.value?.family === 'video')
@@ -192,14 +212,28 @@ const videoDestination = computed(() => {
   const target = videoReturnLocation(route.query)
   return { ...target, query: { ...target.query, preparedModel: modelId.value } }
 })
-const modelOptions = computed(() => plan.value?.models.filter(model => !videoRequested.value || model.family === 'video').map(model => ({ value: model.id, label: model.label })) ?? [])
+const zeroPythonMode = computed(() => !!selectedModel.value?.zeroPython)
+const showModelModes = computed(() => !videoRequested.value && plan.value?.models.some(model => model.zeroPython)
+  && plan.value.models.some(model => !model.zeroPython))
+const modelOptions = computed(() => plan.value?.models.filter(model => videoRequested.value ? model.family === 'video'
+  : !showModelModes.value || !!model.zeroPython === zeroPythonMode.value).map(model => {
+    const state = model.installed ? '权重已就绪' : model.reusesExistingWeights ? '复用现有权重' : '待准备'
+    return { value: model.id, label: `${model.label} · ${state}` }
+  }) ?? [])
 const resourceOptions = computed(() => plan.value?.resources.map(value => ({ value: value.id, label: value.label })) ?? [])
 function fillResourcePaths() {
   if (plan.value && !locked.value) emit('prepared', { python: props.configured.python, worker: props.configured.worker,
     modelsRoot: props.configured.modelsRoot, lorasRoot: plan.value.paths.lorasRoot })
 }
 const modelName = computed(() => selectedModel.value?.label.split(' · ')[0] ?? 'Anima')
+const runtimeHardwareRequirement = computed(() => {
+  if (plan.value?.runtime.backend === 'vulkan') return 'Windows x64 · 支持 Vulkan 的显卡（AMD / Intel / NVIDIA，免装 Python）'
+  if (plan.value?.runtime.backend === 'cuda') return 'Windows x64 · NVIDIA 驱动 ≥ 528.33（免装 Python）'
+  return 'Windows x64 · NVIDIA Ampere–Blackwell · 驱动 ≥ 572.61（可选高阶 Python 扩展）'
+})
 const modelPreparationLabel = computed(() => {
+  if (selectedModel.value?.preparation === 'sd-cpp-native') return selectedModel.value.family === 'qwen-image'
+    ? '零 Python 原生执行 · 复用已准备的 Qwen 权重' : '零 Python 原生执行 · 共享编码器与 VAE 自动复用'
   if (selectedModel.value?.localVideoImport) return selectedModel.value.downloadBytes
     ? '复用本机 ComfyUI 权重，补齐分词器与配置' : '从本机 ComfyUI 权重转换，支持离线准备'
   if (selectedModel.value?.preparation === 'moss-checkpoint') return selectedModel.value.id === 'moss-miaomiao-base-v1.1'
@@ -214,7 +248,7 @@ const unavailableHint = computed(() => {
   if (plan.value?.freeBytes === null) return '请选择可写且空间充足的文件夹。'
   if (selectedModel.value?.id === 'longcat-avatar-1.6') return plan.value?.reasons[0]
   if (videoDownloadOnly.value) return selectedModel.value?.localVideoImport ? '可先从本机权重导入模型，再在高级设置中选择兼容的运行环境。' : '可单独下载视频模型，再在高级路径设置中选择兼容的适配器 Python。'
-  if (/AMD|Intel|Radeon/i.test(deviceName.value) && !plan.value?.hardware.devices.length) return '自动安装使用受支持的 NVIDIA 显卡。可连接另一台绘遇，或在高级设置复用配好的 Anima 环境。'
+  if (!zeroPythonMode.value && /AMD|Intel|Radeon/i.test(deviceName.value) && !plan.value?.hardware.devices.length) return '自动安装使用受支持的 NVIDIA 显卡。可连接另一台绘遇，或在高级设置复用配好的 Anima 环境。'
   return plan.value?.reasons[0] ?? '请查看设备要求，再重新检查。'
 })
 const downloadBytes = computed(() => (plan.value?.runtime.installed ? 0 : plan.value?.runtime.downloadBytes ?? 0) + (selectedModel.value?.installed ? 0 : selectedModel.value?.downloadBytes ?? 0))
@@ -229,23 +263,13 @@ const resourcePaths = computed(() => plan.value ? [
   { label: '运行库', value: plan.value.paths.runtimeRoot }, { label: '底模', value: plan.value.paths.modelsRoot },
   { label: 'LoRA', value: plan.value.paths.lorasRoot }, { label: '下载缓存', value: plan.value.paths.cacheRoot }, { label: '临时文件', value: plan.value.paths.tempRoot },
 ] : [])
-function sourceName(label: string) { return label.startsWith('Python') ? 'Python.org' : label.startsWith('PyTorch') ? 'PyTorch' : label.startsWith('PyPI') ? 'PyPI' : label.startsWith('Microsoft') ? 'Microsoft VC++' : label.startsWith('NVIDIA') ? 'NVIDIA CUDA' : label }
+function sourceName(label: string) { return label.startsWith('stable-diffusion.cpp') ? 'stable-diffusion.cpp' : label.startsWith('Python') ? 'Python.org' : label.startsWith('PyTorch') ? 'PyTorch' : label.startsWith('PyPI') ? 'PyPI' : label.startsWith('Microsoft') ? 'Microsoft VC++' : label.startsWith('NVIDIA') ? 'NVIDIA CUDA' : label }
 function fillSettings() { if (preparedPaths.value && !locked.value) emit('prepared', { ...preparedPaths.value }) }
 let appliedResourceQuery: string | null = null
 watch([() => route.query.resource, locked], ([value, isLocked]) => {
   if (typeof value !== 'string') { appliedResourceQuery = null; return }
   if (!isLocked && value !== appliedResourceQuery) { resourceId.value = value; appliedResourceQuery = value }
 }, { immediate: true })
-let appliedModelQuery: string | null = null
-watch([requestedModel, videoRequested, locked], ([requested, video, isLocked]) => {
-  const value = video && !plan.value?.models.some(model => model.family === 'video' && model.id === requested)
-    ? (isVideo.value ? '' : plan.value?.models.find(model => model.family === 'video')?.id) : requested
-  if (!value) { appliedModelQuery = null; return }
-  if (!isLocked && plan.value?.models.some(model => model.id === value) && value !== appliedModelQuery) {
-    appliedModelQuery = value
-    if (modelId.value !== value) void selectModel(value)
-  }
-})
 let revealedResourceLink = ''
 watch([() => route.fullPath, () => !!plan.value], async () => {
   const resourceLink = route.path === '/control' && (route.hash === '#control-image-resources'
@@ -290,10 +314,6 @@ onUpdated(() => {
     element.getClientRects().length && !element.closest('[hidden], [aria-hidden="true"]') && getComputedStyle(element).visibility !== 'hidden')) return
   ;[host, actions.value, title.value].find(visible)?.focus({ preventScroll: true })
 })
-watch([busy, checking, inspecting, activating, restarting, workspaceSaving, operationUncertain], () => emit('busy', busy.value || checking.value || inspecting.value || activating.value || restarting.value || workspaceSaving.value || operationUncertain.value), { immediate: true })
-// Background device checks do not own the backend lock; explicit import inspection does.
-watch([busy, inspecting, activating, restarting, workspaceSaving], values => emit('working', values.some(Boolean)), { immediate: true })
-onMounted(recheck)
 </script>
 
 <style scoped>
@@ -314,6 +334,7 @@ onMounted(recheck)
 .setup-location { grid-column:1; display:flex; align-items:flex-start; flex-wrap:wrap; align-content:start; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
 .setup-location .setup-actions { width:100%; }
 .setup-model-choice { grid-column:2; align-content:start; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
+.setup-model-modes.studio-segments[role] { flex-wrap:wrap; }
 .setup-disclosure-hint { margin-inline-start:auto; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; }
 .setup-disclosure-hint + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .setup-location > .archive-icon { flex-shrink:0; color:var(--text-secondary); }

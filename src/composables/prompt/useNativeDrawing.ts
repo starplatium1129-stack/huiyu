@@ -1,5 +1,6 @@
-import { useCompareSnapshots, type ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
-import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { useCompareSnapshots, type CompareSide, type ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
+import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
 import { computed, effectScope, nextTick, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch, type EffectScope } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useDrawingNavigation, type GenerationPresentation } from './promptPanelBindings'
@@ -303,21 +304,31 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
       if (!task || task.kind !== 'moss') throw new Error('MOSS 结果尚未就绪')
       const input = { ...task.input, ...task.metadata }
       return {
-        url, seed: typeof input.seed === 'number' && input.seed >= 0 ? input.seed : null,
+        url,
+        sourceKey: task.taskId,
+        engineLabel: 'MiaoMiao MOSS',
+        seed: typeof input.seed === 'number' && input.seed >= 0 ? input.seed : null,
         styleLoraId: null, size: `${input.width}x${input.height}`,
         sampler: typeof input.sampler === 'string' ? input.sampler : '—',
         cfg: Number(input.cfg), steps: Number(input.steps),
         hires: input.mossUpscaleScale === 1.5 || input.mossUpscaleScale === 2 ? `Remacri ×${input.mossUpscaleScale}` : '关',
         at: new Date(task.createdAt).toLocaleTimeString(),
+        archived: Boolean(state.value?.saved.value),
+        archive: { kind: 'moss', task: structuredClone(task) },
       }
     },
   })
+  const mossCompareSaving = ref<Record<CompareSide, boolean>>({ previous: false, current: false })
   let comparedTask = ''
   watch(() => state.value?.resultUrl.value, url => {
     const task = state.value?.result.value
     if (native.mode.value !== 'moss' || !url || !task || task.taskId === comparedTask) return
     comparedTask = task.taskId
     mossCompare.rotate(url)
+  }, { flush: 'sync' })
+  watch(() => state.value?.saved.value, saved => {
+    const taskId = state.value?.result.value?.taskId
+    if (native.mode.value === 'moss' && saved && taskId) mossCompare.markArchived(taskId)
   }, { flush: 'sync' })
   watch(runtimeResourceIdentity, () => { comparedTask = ''; mossCompare.clear() }, { flush: 'sync' })
   watch(native.mode, () => mossCompare.close(), { flush: 'sync' })
@@ -328,10 +339,67 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     set: value => { if (native.mode.value === 'moss') mossCompare.compareOpen.value = value; else if (!enabled.value) workspace.compareOpen.value = value },
   })
   const closeCompare = () => { mossCompare.close(); workspace.dialogBindings.closeCompare() }
+  const compareSaving = computed<Record<CompareSide, boolean>>(() =>
+    enabled.value && native.mode.value === 'moss' ? mossCompareSaving.value : workspace.dialogBindings.compareSaving.value,
+  )
+  async function saveCompareSnapshot(side: CompareSide) {
+    if (!enabled.value) {
+      await workspace.dialogBindings.saveCompareSnapshot(side)
+      return
+    }
+    if (native.mode.value !== 'moss' || !state.value) return
+    const snap = side === 'previous' ? mossCompare.prevResult.value : mossCompare.lastResult.value
+    if (!snap || snap.archived || mossCompareSaving.value[side]) return
+    if (side === 'current' && state.value.result.value?.taskId === snap.sourceKey && !state.value.saved.value) {
+      mossCompareSaving.value = { ...mossCompareSaving.value, current: true }
+      try {
+        await state.value.exportResult('save')
+        if (state.value.saved.value) {
+          mossCompare.markSideArchived('current')
+          workspace.pb.flash('「当前画面」已存入我的作品')
+        }
+      } finally {
+        mossCompareSaving.value = { ...mossCompareSaving.value, current: false }
+      }
+      return
+    }
+    const archive = snap.archive
+    if (!archive || archive.kind !== 'moss') {
+      workspace.pb.flash('该画面缺少完整生成记录，可先下载原图')
+      return
+    }
+    mossCompareSaving.value = { ...mossCompareSaving.value, [side]: true }
+    try {
+      const response = await runtimeFetch(snap.url, { cache: 'no-store' })
+      if (!response.ok) throw new Error('无法读取对比画面')
+      const blob = await response.blob()
+      if (!blob.size) throw new Error('对比画面数据已失效')
+      const saved = await state.value.archiveSnapshot(archive.task, blob)
+      usePromptHistoryStore().rememberArtwork(saved)
+      mossCompare.markSideArchived(side, saved.id)
+      workspace.pb.flash(side === 'previous' ? '「上一张」已存入我的作品' : '「当前画面」已存入我的作品')
+    } catch (cause) {
+      console.warn('[moss-compare-save]', cause)
+      workspace.pb.flash('入册未成功，请重试或下载原图')
+    } finally {
+      mossCompareSaving.value = { ...mossCompareSaving.value, [side]: false }
+    }
+  }
+  function applyCompareSeed(seed: number, side: CompareSide) {
+    if (!enabled.value) {
+      workspace.dialogBindings.applyCompareSeed(seed, side)
+      return
+    }
+    if (native.mode.value !== 'moss' || !state.value || !Number.isFinite(seed) || seed < 0) return
+    const normalized = Math.round(seed)
+    state.value.form.seed = normalized
+    state.value.randomSeed.value = false
+    workspace.pb.flash(`已锁定${side === 'previous' ? '上一张' : '当前'}种子 ${normalized}`)
+  }
   return {
     ...workspace, native,
     prevResult, lastResult, compareOpen, closeCompare,
-    dialogBindings: { ...workspace.dialogBindings, prevResult, lastResult, compareOpen, closeCompare },
+    dialogBindings: { ...workspace.dialogBindings, prevResult, lastResult, compareOpen, closeCompare, compareSaving, saveCompareSnapshot, applyCompareSeed },
     displayResultUrl: computed(() => enabled.value ? state.value?.resultUrl.value || '' : workspace.displayResultUrl.value),
     resultRevealUrl: computed(() => enabled.value ? state.value?.resultUrl.value || '' : workspace.resultRevealUrl.value),
     drawEngine: computed(() => native.mode.value || workspace.drawEngine.value),

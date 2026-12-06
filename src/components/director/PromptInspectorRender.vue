@@ -9,7 +9,14 @@
     </section>
     <div class="inspector-engine-settings" role="group" aria-label="模型与引擎">
     <div v-content-motion:fade="drawEngine" class="base-model-picker">
-      <label for="baseModel">基础模型</label>
+      <div class="base-model-header">
+        <label for="baseModel">基础模型</label>
+        <div v-if="hasDualRunnerModes" class="studio-segments studio-segments--compact runner-mode-toggle" role="group" aria-label="模型运行核心">
+          <AnimatedSelection />
+          <button type="button" :aria-pressed="nativeRunnerMode === 'sdcpp'" :disabled="generationBusy" @click="chooseRunnerMode('sdcpp')">sd.cpp</button>
+          <button type="button" :aria-pressed="nativeRunnerMode === 'python'" :disabled="generationBusy" @click="chooseRunnerMode('python')">Python</button>
+        </div>
+      </div>
       <StudioSelect id="baseModel" size="sm" label="基础模型" :model-value="animaState.modelId"
         :disabled="generationBusy" :hint="generationBusy ? BUSY_HINT : undefined"
         :options="animaModelOptions" @update:model-value="onAnimaModelSelected" />
@@ -45,13 +52,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import { ANIMA_LORA_BY_CHARACTER } from '@/composables/generation/animaSessionContract'
+import {
+  counterpartModelId, isSdCppModelId, nativeRunnerMode, setNativeRunnerMode,
+  stripSdCppLabelSuffix, syncNativeRunnerModeFromModel, type NativeRunnerMode,
+} from '@/storage/nativeRunnerMode'
 const loadCreativeSliders = () => import('@/components/director/CasualCreativeSliders.vue')
 const loadAnimaQuickPanel = () => import('@/components/AnimaQuickPanel.vue')
 import type { StudioSelectOption } from '@/components/ui/StudioSelect.vue'
@@ -65,10 +77,38 @@ function onAdvancedToggle(event: Event) {
 const { pb, generationBusy, generationPresentation, animaState, drawEngine, generationPresetSummary, managedRoute, applyManagedRoute,
   reuseSuccessfulRecipe, BUSY_HINT, selectAnimaModel,
   animaNoLoraMode, currentCapabilities, patchAnimaState, resetAnimaDefaults, refreshAnimaBackend, retryAnima } = props.bindings
-const animaModelOptions = computed<StudioSelectOption[]>(() => animaState.value.models.map(model => ({
-  value: model.id, label: (model.label || model.id) + (model.available === false ? animaState.value.provider === 'native' ? ' · 原生未就绪' : ' · 暂不可用' : ''),
-  disabled: model.available === false,
-})))
+const hasDualRunnerModes = computed(() => animaState.value.provider === 'native'
+  && animaState.value.models.some(model => isSdCppModelId(model.id))
+  && animaState.value.models.some(model => !isSdCppModelId(model.id)))
+const visibleAnimaModels = computed(() => !hasDualRunnerModes.value
+  ? animaState.value.models
+  : animaState.value.models.filter(model => isSdCppModelId(model.id) === (nativeRunnerMode.value === 'sdcpp')))
+const animaModelOptions = computed<StudioSelectOption[]>(() => visibleAnimaModels.value.map(model => {
+  const baseLabel = hasDualRunnerModes.value && nativeRunnerMode.value === 'sdcpp'
+    ? stripSdCppLabelSuffix(model.label || model.id)
+    : (model.label || model.id)
+  return {
+    value: model.id,
+    label: baseLabel + (model.available === false ? animaState.value.provider === 'native' ? ' · 原生未就绪' : ' · 暂不可用' : ''),
+    disabled: model.available === false,
+  }
+}))
+function reconcileRunnerModel(mode: NativeRunnerMode) {
+  if (!hasDualRunnerModes.value || generationBusy.value) return
+  const current = animaState.value.modelId
+  const next = counterpartModelId(current, animaState.value.models, mode)
+  if (next && next !== current) selectAnimaModel(next)
+}
+function chooseRunnerMode(mode: NativeRunnerMode) {
+  if (generationBusy.value || nativeRunnerMode.value === mode) return
+  setNativeRunnerMode(mode)
+  reconcileRunnerModel(mode)
+}
+watch([hasDualRunnerModes, nativeRunnerMode, () => animaState.value.models], ([dual]) => {
+  if (!dual) return
+  syncNativeRunnerModeFromModel(animaState.value.modelId, false)
+  reconcileRunnerModel(nativeRunnerMode.value)
+}, { immediate: true })
 const supportsNoLora = computed(() => currentCapabilities.value.noLora)
 function setCharacterLoraEnabled(enabled: boolean) {
   const character = pb.char
@@ -85,7 +125,10 @@ function onAnimaModelSelected(value: string | number) { selectAnimaModel(String(
 /* Engines remain visible as segments; models use the shared selector. */
 .pb .inspector-engine-settings { @apply tw:grid tw:gap-s-2; padding-bottom:var(--s-3); }
 .pb .base-model-picker { @apply tw:grid tw:min-w-0 tw:gap-s-2; }
+.pb .base-model-header { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); min-width:0; }
 .pb .base-model-picker label { @apply tw:text-secondary tw:text-label tw:font-semibold; }
+.pb .runner-mode-toggle { flex:none; }
+.pb .runner-mode-toggle button { padding:2px var(--s-2); font-size:var(--fs-label-xs); line-height:var(--lh-tight); }
 .pb .base-model-picker .studio-select-wrapper { @apply tw:w-full tw:min-w-0; }
 .pb .character-lora-setting { display:grid; gap:var(--s-2); padding-top:var(--s-2); color:var(--text-secondary); }
 .pb .character-lora-setting .toggle-switch { width:100%; font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }

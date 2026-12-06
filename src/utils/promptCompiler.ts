@@ -110,7 +110,7 @@ export function createPromptPlan(input: PromptCompilerInput): PromptPlan {
       || input.profile?.exact_prefixes?.some(prefix => token.toLowerCase().startsWith(prefix.toLowerCase()))
       || lightingTokenId(token) !== light.source)
   }
-  if (['anima-miaomiao-v1.6', 'anima-miaomiao-realskin-2.9b-v1.0'].includes(input.profile?.model_id || '')) {
+  if (['anima-miaomiao-v1.6', 'anima-miaomiao-realskin-2.9b-v1.0'].includes((input.profile?.model_id || '').replace(/-sdcpp$/, ''))) {
     const authored = [...plan.identity, ...plan.exactControls, ...plan.sceneVisualFragments, ...plan.manual]
     if ([...authored, buildAnimaVisualDirection(plan)].some(conflictsWithFairSkin)) {
       plan.quality = plan.quality.filter(tag => normalizeKey(tag) !== 'fair_skin')

@@ -11,6 +11,7 @@
           {{ loading ? '检查中…' : '刷新' }}
         </button>
         <button v-if="remote" class="btn btn-quiet btn-sm" type="button" @click="emit('local')">准备本机</button>
+        <button v-if="provider !== 'comfy'" class="btn btn-quiet btn-sm" type="button" @click="emit('manage')">管理模型</button>
         <RouterLink v-if="selected && !loading" class="btn btn-primary btn-sm" :to="firstDrawingRoute(selected.value, selected.family)">
           <ArchiveIcon name="spark" />
           去画室
@@ -32,6 +33,7 @@
           <span class="available-model-name">{{ model.label }}</span>
           <span class="available-model-meta">
             <span class="available-model-family">{{ familyLabel(model.family) }}</span>
+            <span class="available-model-mode">{{ model.zeroPython ? '零 Python' : 'Python' }}</span>
             <ArchiveIcon name="success" class="available-model-check" />
           </span>
         </label>
@@ -43,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onScopeDispose, ref, shallowRef, useId } from 'vue'
+import { computed, onMounted, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { apiClient } from '@/api/client'
@@ -52,11 +54,11 @@ import { mossModels, qwenModels } from '@/config/directImageModels'
 import type { AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
 import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/localSetupPreparation'
 
-interface ReadyModel { value: string; label: string; family: SetupDrawingFamily }
-const props = defineProps<{ provider: 'native' | 'remote' | 'comfy' }>()
+interface ReadyModel { value: string; label: string; family: SetupDrawingFamily; zeroPython: boolean }
+const props = defineProps<{ provider: 'native' | 'remote' | 'comfy'; revision?: number }>()
 const remote = computed(() => props.provider === 'remote')
 const titleId = useId(), radioGroupName = useId()
-const emit = defineEmits<{ local: [] }>()
+const emit = defineEmits<{ local: []; manage: [] }>()
 const route = useRoute()
 const models = shallowRef<ReadyModel[]>([])
 const modelId = ref(''), loading = ref(true), statusNote = ref('')
@@ -69,6 +71,7 @@ function familyLabel(family: SetupDrawingFamily): string {
     case 'moss-image': return 'MOSS'
     case 'qwen-image': return 'Qwen'
     case 'krea2': return 'Krea 2'
+    case 'keyframe': return '关键帧'
     default: return family
   }
 }
@@ -93,15 +96,21 @@ async function refresh() {
     for (const model of creative.value.models ?? []) {
       if (model?.available === true && typeof model.id === 'string' && model.id
         && (model.family === 'anima' || model.family === 'krea2')) {
-        ready.push({ value: model.id, label: model.label || model.id, family: model.family })
+        ready.push({ value: model.id, label: model.label || model.id, family: model.family, zeroPython: model.zeroPython === true })
       }
     }
   }
   if (qwen.status === 'fulfilled') {
-    for (const model of qwenModels) if (qwen.value.some(status => status.id === model.value && status.available)) ready.push({ ...model, family: 'qwen-image' })
+    for (const model of qwenModels) {
+      const status = qwen.value.find(status => status.id === model.value && status.available)
+      if (status) ready.push({ ...model, family: 'qwen-image', zeroPython: status.zeroPython === true })
+    }
   }
   if (moss.status === 'fulfilled') {
-    for (const model of mossModels) if (moss.value.some(status => status.id === model.value && status.available)) ready.push({ value: model.value, label: model.label, family: 'moss-image' })
+    for (const model of mossModels) {
+      const status = moss.value.find(status => status.id === model.value && status.available)
+      if (status) ready.push({ value: model.value, label: model.label, family: 'moss-image', zeroPython: status.zeroPython === true })
+    }
   }
   models.value = ready
   const requested = route.query.model
@@ -115,6 +124,7 @@ async function refresh() {
   loading.value = false
 }
 onMounted(refresh)
+watch(() => props.revision, () => { controller?.abort(); controller = null; void refresh() })
 onScopeDispose(() => controller?.abort())
 </script>
 
@@ -192,6 +202,7 @@ onScopeDispose(() => controller?.abort())
   color: var(--text-secondary);
 }
 .available-model-family { font-family: var(--font-mono); }
+.available-model-mode { margin-inline-end: auto; padding-inline: var(--s-2); border: 1px solid var(--border-soft); border-radius: var(--r-pill); }
 .available-model-check { width: 15px; height: 15px; opacity: 0; color: var(--success-text); flex-shrink: 0; }
 .available-model-card:has(> input:checked) .available-model-check { opacity: 1; }
 .available-models-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-xs); }

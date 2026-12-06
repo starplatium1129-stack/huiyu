@@ -4,6 +4,28 @@
   --control-hover-edge:color-mix(in srgb,var(--text-secondary) 20%,transparent);
   --control-hover-surface:linear-gradient(135deg,var(--glass-highlight),transparent 65%),var(--control-hover-fill);
 }
+/* Inherited motion/forced-colors overrides stay on :root instead of multiplying across 100+ nested selectors. */
+@media (prefers-reduced-motion:reduce) {
+  :root:not([data-motion='full']) {
+    --control-feedback-duration:0s;
+    --control-feedback-enter:1;
+    --control-feedback-shift:0px;
+    --control-feedback-zoom:1;
+    --control-feedback-press:1;
+    --control-hover-lift:0px;
+  }
+}
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) {
+  --control-feedback-duration:0s;
+  --control-feedback-enter:1;
+  --control-feedback-shift:0px;
+  --control-feedback-zoom:1;
+  --control-feedback-press:1;
+  --control-hover-lift:0px;
+}
+@media (forced-colors:active) {
+  :root { --control-hover-ink:Highlight; }
+}
 :where(
   [data-control-surface='button'],[data-control-surface='chip'],[data-control-surface='tab'],[data-control-surface='card'],[data-spring-button],
   .btn,.u008,.u022,.task-center-button,button.chip,.studio-segments[role] :is(button,a),[role='tab'],[data-control-motion],
@@ -27,13 +49,11 @@
   .companion-picker-trigger,.orbit-option,.orbit-option-list button,.orbit-selection > header button
 ) {
   position:relative; isolation:isolate; border-radius:var(--r-md); --control-press-transform:none; --control-feedback-press:.98; --control-feedback-enter:.985;
+  --control-content-scale:none; --control-content-duration:var(--control-feedback-duration,var(--spring-press-duration)); --control-content-ease:var(--spring-press-ease);
   &::before {
     content:''; display:block; position:absolute; z-index:-1; inset:0; border:1px solid var(--control-feedback-edge,var(--control-hover-edge)); border-radius:inherit;
     background:var(--control-feedback-fill,var(--control-hover-surface)); box-shadow:inset 0 1px 0 var(--glass-highlight); pointer-events:none; opacity:0; transform:scale(var(--control-feedback-enter));
     transition:opacity var(--control-feedback-duration,var(--motion-hover)) var(--ease-out),transform var(--control-feedback-duration,var(--spring-press-duration)) var(--spring-press-ease);
-  }
-  & > :where([data-press-content],.studio-control-label,.studio-control-icon,.archive-icon:not([data-icon='chevron-down']):not(.spin),.u008-icons,.u008-label,.directory-label,.mode-title) {
-    transition:transform var(--control-feedback-duration,var(--spring-press-duration)) var(--spring-press-ease);
   }
   @media (hover:hover) and (pointer:fine) {
     &:where(:hover:not(:focus-visible):not(:has(:focus-visible,button:hover,a:hover)):not(:disabled):not([aria-disabled='true']):not([data-disabled])) {
@@ -41,24 +61,27 @@
     }
   }
   &:where(:active:not(:focus-visible):not(:has(:focus-visible,button:active,a:active)):not(:disabled):not([aria-disabled='true']):not([data-disabled])) {
+    --control-content-scale:var(--control-feedback-press);
+    --control-content-duration:var(--control-feedback-duration,var(--motion-press));
+    --control-content-ease:var(--spring-soft);
     &::before { opacity:1; transform:scale(var(--control-feedback-press)); transition-duration:var(--control-feedback-duration,var(--motion-press)); transition-timing-function:var(--spring-soft); }
-    & > :where([data-press-content],.studio-control-label,.studio-control-icon,.archive-icon:not([data-icon='chevron-down']):not(.spin),.u008-icons,.u008-label,.directory-label,.mode-title) { transform:scale(var(--control-feedback-press)); transition-duration:var(--control-feedback-duration,var(--motion-press)); transition-timing-function:var(--spring-soft); }
   }
   &:focus-visible {
     outline:none; box-shadow:var(--focus-shadow, 0 0 0 2px var(--focus-color, var(--text-secondary)));
+    --control-content-scale:none; --control-content-duration:0s;
     &::before { opacity:0; transition:none; }
-    & > :where([data-press-content],.studio-control-label,.studio-control-icon,.archive-icon:not([data-icon='chevron-down']):not(.spin),.u008-icons,.u008-label,.directory-label,.mode-title) { transform:none; transition:none; }
   }
   &:where(:disabled,[aria-disabled='true'],[data-disabled])::before { display:none; }
-  @media (prefers-reduced-motion:reduce) {
-    :root:not([data-motion='full']) & { --control-feedback-duration:0s; --control-feedback-enter:1; --control-feedback-shift:0px; --control-feedback-zoom:1; --control-feedback-press:1; }
-  }
-  :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) & { --control-feedback-duration:0s; --control-feedback-enter:1; --control-feedback-shift:0px; --control-feedback-zoom:1; --control-feedback-press:1; }
   @media (forced-colors:active) {
     &::before { display:none; }
     &:where(:hover:not(:disabled):not([aria-disabled='true']):not([data-disabled])) { outline:1px solid Highlight; outline-offset:-2px; }
     &:focus-visible { outline:2px solid Highlight; outline-offset:2px; }
   }
+}
+/* Drive inner label/icon press scale via inherited CSS variables instead of duplicating 110+ parent selectors three times. */
+:where([data-press-content],.studio-control-label,.studio-control-icon,.archive-icon:not([data-icon='chevron-down']):not(.spin),.u008-icons,.u008-label,.directory-label,.mode-title) {
+  scale:var(--control-content-scale,none);
+  transition:scale var(--control-content-duration,var(--control-feedback-duration,var(--spring-press-duration))) var(--control-content-ease,var(--spring-press-ease));
 }
 :where([data-control-surface='chip']) { border-radius:var(--r-pill); }
 :where([data-control-surface='card']) { border-radius:var(--r-lg); --control-feedback-press:.99; }
@@ -111,14 +134,9 @@
   }
   &:focus-visible { transition:none; }
   &:where(:disabled,[aria-disabled='true'],[data-disabled])::before { display:none; }
-  &:is(.btn-primary) { --control-hover-ink:var(--text-inverse); }
-  &:is(.btn-danger) { --control-hover-ink:var(--danger-text); }
-  @media (prefers-reduced-motion:reduce) {
-    :root:not([data-motion='full']) & { --control-hover-lift:0px; --control-feedback-duration:0s; }
-  }
-  :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) & { --control-hover-lift:0px; --control-feedback-duration:0s; }
-  @media (forced-colors:active) { --control-hover-ink:Highlight; }
 }
+:root body .btn.btn-primary { --control-hover-ink:var(--text-inverse); }
+:root body .btn.btn-danger { --control-hover-ink:var(--danger-text); }
 /* Childless plain-text buttons have no inner span/icon to scale; keep tactile feedback on press. */
 :root body .btn:not(.generation-action,.studio-action-link):not(:has(> *)) {
   --control-press-transform:scale(var(--control-feedback-press));

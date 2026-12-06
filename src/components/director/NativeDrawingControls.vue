@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, useId, watch } from 'vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
@@ -11,6 +11,10 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
 import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
+import {
+  counterpartModelId, isSdCppModelId, nativeRunnerMode, setNativeRunnerMode,
+  stripSdCppLabelSuffix, syncNativeRunnerModeFromModel, type NativeRunnerMode,
+} from '@/storage/nativeRunnerMode'
 
 const props = defineProps<{ drawing: NativeDrawing; busy: boolean }>()
 const emit = defineEmits<{ sizeTouched: [] }>()
@@ -20,6 +24,40 @@ const uid = useId()
 const idOf = (field: string) => `${uid}-${field}`
 
 const isMoss = computed(() => props.drawing.mode.value === 'moss')
+const hasDualRunnerModes = computed(() => isMoss.value
+  && Boolean(state.value?.modelOptions.some(option => isSdCppModelId(option.value)))
+  && Boolean(state.value?.modelOptions.some(option => !isSdCppModelId(option.value))))
+const visibleModelOptions = computed(() => {
+  const options = state.value?.modelOptions ?? []
+  if (!hasDualRunnerModes.value) return options
+  const wantSdCpp = nativeRunnerMode.value === 'sdcpp'
+  return options
+    .filter(option => isSdCppModelId(option.value) === wantSdCpp)
+    .map(option => ({
+      ...option,
+      label: wantSdCpp ? stripSdCppLabelSuffix(option.label) : option.label,
+    }))
+})
+function reconcileMossRunnerModel(mode: NativeRunnerMode) {
+  const currentState = state.value
+  if (!hasDualRunnerModes.value || !currentState || props.drawing.locked.value) return
+  const candidates = currentState.modelOptions.map(option => ({
+    id: option.value,
+    available: currentState.models.value.find(item => item.id === option.value)?.available,
+  }))
+  const next = counterpartModelId(currentState.form.modelId, candidates, mode)
+  if (next && next !== currentState.form.modelId) currentState.form.modelId = next
+}
+function chooseRunnerMode(mode: NativeRunnerMode) {
+  if (props.drawing.locked.value || nativeRunnerMode.value === mode) return
+  setNativeRunnerMode(mode)
+  reconcileMossRunnerModel(mode)
+}
+watch([hasDualRunnerModes, nativeRunnerMode, () => state.value?.ready.value], ([dual]) => {
+  if (!dual || !state.value) return
+  syncNativeRunnerModeFromModel(state.value.form.modelId, false)
+  reconcileMossRunnerModel(nativeRunnerMode.value)
+}, { immediate: true })
 
 interface SegmentOption<T extends string> {
   value: T
@@ -34,11 +72,16 @@ const mossSamplerOptions = computed<SegmentOption<'euler' | 'er-sde'>[]>(() => [
   { value: 'er-sde', label: 'ER-SDE', sub: '预览 25 步', tip: '预览 25 步推荐起步；切换时自动记住各配方已调参数', disabled: !state.value?.selected.value?.mossErSde },
 ])
 
-const mossAccelerationOptions = computed<SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[]>(() => [
-  { value: 'off', label: '完整', sub: '无预测', tip: '每一步都完整计算，画质完全忠实原始轨迹' },
-  { value: 'spectrum', label: 'Spectrum', sub: '提速', tip: '用前几步结果预测后续步骤，显著提速，局部细节可能微调', disabled: !state.value?.selected.value?.mossSpectrum },
-  { value: 'spectrum-adaptive', label: '自适应', sub: '实验', tip: '绘制中抽查局部偏差，偏差较大时自动增加完整计算', disabled: !state.value?.selected.value?.mossAdaptiveSpectrum },
-])
+const mossAccelerationOptions = computed<SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[]>(() => {
+  const base: SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[] = [
+    { value: 'off', label: '完整', sub: '无预测', tip: '每一步都完整计算，画质完全忠实原始轨迹' },
+    { value: 'spectrum', label: 'Spectrum', sub: '提速', tip: '用前几步结果预测后续步骤，显著提速，局部细节可能微调', disabled: !state.value?.selected.value?.mossSpectrum },
+  ]
+  if (!state.value?.selected.value?.zeroPython) {
+    base.push({ value: 'spectrum-adaptive', label: '自适应', sub: '实验', tip: '绘制中抽查局部偏差，偏差较大时自动增加完整计算', disabled: !state.value?.selected.value?.mossAdaptiveSpectrum })
+  }
+  return base
+})
 
 const mossWeightOptions = computed<SegmentOption<'auto' | 'fp16' | 'int8'>[]>(() => {
   const int8Ready = Boolean(state.value?.selected.value?.mossInt8Ready)
@@ -106,8 +149,15 @@ function editOriginal() {
   <div class="native-drawing-controls">
     <template v-if="state">
       <div class="native-field">
-        <label :for="idOf('model')">基础模型</label>
-        <StudioSelect :id="idOf('model')" v-model="state.form.modelId" label="基础模型" size="sm" :options="state.modelOptions" :disabled="drawing.locked.value" />
+        <div class="native-model-header">
+          <label :for="idOf('model')">基础模型</label>
+          <div v-if="hasDualRunnerModes" class="studio-segments studio-segments--compact native-runner-toggle" role="group" aria-label="模型运行核心">
+            <AnimatedSelection />
+            <button type="button" :aria-pressed="nativeRunnerMode === 'sdcpp'" :disabled="drawing.locked.value" @click="chooseRunnerMode('sdcpp')">sd.cpp</button>
+            <button type="button" :aria-pressed="nativeRunnerMode === 'python'" :disabled="drawing.locked.value" @click="chooseRunnerMode('python')">Python</button>
+          </div>
+        </div>
+        <StudioSelect :id="idOf('model')" v-model="state.form.modelId" label="基础模型" size="sm" :options="visibleModelOptions" :disabled="drawing.locked.value" />
       </div>
 
       <section class="native-readiness" :data-state="readinessState" aria-label="模型准备状态">
@@ -145,7 +195,7 @@ function editOriginal() {
 
         <div class="native-segment-block">
           <span :id="idOf('cache-label')" class="native-field-label">缓存加速</span>
-          <div class="native-segments native-segments--3 studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('cache-label')" @keydown="onRadioKeydown($event, mossAccelerationOptions, state.form.mossAcceleration, v => { if (state) state.form.mossAcceleration = v })">
+          <div class="native-segments studio-segments studio-segments--compact" :class="{ 'native-segments--3': mossAccelerationOptions.length === 3 }" role="radiogroup" :aria-labelledby="idOf('cache-label')" @keydown="onRadioKeydown($event, mossAccelerationOptions, state.form.mossAcceleration, v => { if (state) state.form.mossAcceleration = v })">
             <AnimatedSelection target="button[aria-checked='true']" />
             <StudioTooltip v-for="option in mossAccelerationOptions" :key="option.value" :content="option.tip" anchor>
               <button type="button" role="radio" :data-value="option.value" :aria-checked="state.form.mossAcceleration === option.value" :tabindex="state.form.mossAcceleration === option.value ? 0 : -1" :disabled="drawing.locked.value || option.disabled" @click="state.form.mossAcceleration = option.value">
@@ -209,7 +259,7 @@ function editOriginal() {
               <input :id="idOf('spectrum-flex')" v-model.number="state.form.mossSpectrumFlexWindow" class="input input-sm native-num" type="number" min="0" max="2" step="0.05" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
             </div>
 
-            <template v-if="isMoss">
+            <template v-if="isMoss && !state.selected.value?.zeroPython">
               <div class="native-segment-block">
                 <span :id="idOf('weight-label')" class="native-field-label">主模型权重</span>
                 <div class="native-segments native-segments--3 studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('weight-label')" @keydown="onRadioKeydown($event, mossWeightOptions, state.form.mossWeightPrecision, v => { if (state) state.form.mossWeightPrecision = v })">
@@ -291,6 +341,9 @@ function editOriginal() {
 .native-field,.native-segment-block { gap:var(--s-2); }
 .native-moss-quick { gap:var(--s-2); }
 .native-field label,.native-field-label { font-size:var(--fs-label); color:var(--text-secondary); line-height:var(--lh-label); }
+.native-model-header { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); min-width:0; }
+.native-runner-toggle { flex:none; }
+.native-runner-toggle button { padding:2px var(--s-2); font-size:var(--fs-label-xs); line-height:var(--lh-tight); }
 .native-readiness { display:grid; gap:var(--s-2); padding-block:var(--s-2); border-block:1px solid var(--border-soft); }
 .native-readiness-head { display:flex; align-items:center; gap:var(--s-2); flex-wrap:wrap; min-width:0; }
 .native-status-pill { display:inline-flex; align-items:center; gap:var(--s-1); font-size:var(--fs-label-xs); font-weight:500; color:var(--text-secondary); }

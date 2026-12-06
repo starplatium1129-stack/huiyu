@@ -2,7 +2,7 @@ import { computed, onScopeDispose, reactive, ref } from 'vue'
 import { inferenceSettingsApi, inferenceSettingKeys } from '@/api/inferenceSetupApi'
 import type {
   InferenceSettings, InferenceSettingsResponse, InferenceDiagnostics,
-  InferenceProbeResponse, InferenceDiscovery,
+  InferenceProbeResponse, InferenceDiscovery, LocalPythonCandidate,
 } from '@/types/generation'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
@@ -109,6 +109,18 @@ export function useInferenceSettings() {
     Object.assign(draft, discovery.value.suggested)
     await save()
   }
+  function canAdoptPython(candidate: LocalPythonCandidate) {
+    const overrides = snapshot.value?.environmentOverrides ?? []
+    return candidate.anima && !overrides.includes('python') && candidate.python !== draft.python
+      || candidate.adapters && !overrides.includes('adapterPython') && candidate.python !== draft.adapterPython
+  }
+  async function adoptPython(candidate: LocalPythonCandidate) {
+    if (dirty.value || loading.value || saving.value || disposed || !canAdoptPython(candidate)) return
+    const overrides = snapshot.value?.environmentOverrides ?? []
+    if (candidate.anima && !overrides.includes('python')) draft.python = candidate.python
+    if (candidate.adapters && !overrides.includes('adapterPython')) draft.adapterPython = candidate.python
+    await save()
+  }
   function resetDraft() {
     if (!snapshot.value) return
     const configured = snapshot.value.configured
@@ -127,5 +139,5 @@ export function useInferenceSettings() {
     notice.value = ''
   }
   onScopeDispose(() => { disposed = true; controller?.abort(); probeController?.abort() })
-  return { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose }
+  return { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, adoptPython, canAdoptPython, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose }
 }

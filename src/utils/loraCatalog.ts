@@ -3,17 +3,18 @@ import endfieldLora from '../../runtime-rs/src/images/endfield-lora.json' with {
 /** Endfield character bindings, including Si's dedicated Anima Base LoRA. */
 export function endfieldAnimaBinding(characterId: string | null | undefined, family = 'anima', modelId = 'anima-miaomiao-v1.6') {
   if (family !== 'anima' || !characterId) return null
+  const baseModelId = modelId.replace(/-sdcpp$/, '')
   if (characterId === 'si_arknights') {
-    if (!['anima-base-v1.0', 'anima-miaomiao-v1.6'].includes(modelId)) return null
+    if (!['anima-base-v1.0', 'anima-miaomiao-v1.6'].includes(baseModelId)) return null
     return { character: characterId, loraId: 'L_SI_ANIMA_BASE_V1', loraStrength: 0.8 }
   }
   if (characterId === 'arcane_arknights') {
-    if (!['anima-base-v1.0', 'anima-aesthetic-v1.1', 'anima-yume-v1.0', 'anima-miaomiao-v1.2', 'anima-miaomiao-v1.6'].includes(modelId)) return null
+    if (!['anima-base-v1.0', 'anima-aesthetic-v1.1', 'anima-yume-v1.0', 'anima-miaomiao-v1.2', 'anima-miaomiao-v1.6'].includes(baseModelId)) return null
     return { character: characterId, loraId: 'L_ARCANE_ANIMA_V2', loraStrength: 0.95 }
   }
   const nativeCharacters = endfieldLora.nativeCharactersByModel as Record<string, string[]>
   if (!Object.hasOwn(endfieldLora.characters, characterId)
-    || !endfieldLora.compatibleModels.includes(modelId) || nativeCharacters[modelId]?.includes(characterId)) return null
+    || !endfieldLora.compatibleModels.includes(baseModelId) || nativeCharacters[baseModelId]?.includes(characterId)) return null
   return { character: characterId, loraId: endfieldLora.id, loraStrength: endfieldLora.strength }
 }
 

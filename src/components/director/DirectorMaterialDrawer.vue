@@ -7,21 +7,24 @@
     <TabsList class="workbench-tabs material-switch" aria-label="素材分类">
       <AnimatedSelection variant="underline" />
       <TabsTrigger v-for="item in sections" :key="item.id" :value="item.id" as-child><button type="button" data-spring-button
-        :id="`material-tab-${item.id}`" :aria-controls="`material-${item.id}`">
+        :id="`material-tab-${item.id}`" :aria-controls="`material-${item.id}`"
+        @pointerenter="warmSection(item.id)" @focus="warmSection(item.id)">
         <ArchiveIcon :name="item.icon" /><span class="studio-control-label">{{ item.label }}</span>
       </button></TabsTrigger>
     </TabsList>
-    <!-- 首次选中才加载，之后保留输入、搜索与选中状态。 -->
-    <TabsContent v-for="item in sections" :key="item.id" :value="item.id" force-mount as-child><div v-show="active === item.id" :id="`material-${item.id}`"
-      v-content-motion:up="active === item.id" class="material-content" :aria-labelledby="`material-tab-${item.id}`">
-      <DeferredPanel :active="visible && active === item.id"><slot :name="item.id" :active="visible && active === item.id" /></DeferredPanel>
-    </div></TabsContent>
+    <!-- 首次选中才挂载 TabsContent（避免首屏同步创建所有隐藏面板的 Presence），之后保留输入、搜索与选中状态。 -->
+    <template v-for="item in sections" :key="item.id">
+      <TabsContent v-if="visited.has(item.id) || warmed.has(item.id)" :value="item.id" force-mount as-child><div v-show="active === item.id" :id="`material-${item.id}`"
+        v-content-motion:up="active === item.id" class="material-content" :aria-labelledby="`material-tab-${item.id}`">
+        <DeferredPanel :active="visible && active === item.id" :warm="visible && warmed.has(item.id)"><slot :name="item.id" :active="visible && active === item.id" /></DeferredPanel>
+      </div></TabsContent>
+    </template>
     <div class="material-footer"><slot name="footer" /></div>
   </section></TabsRoot>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, nextTick } from 'vue'
+import { computed, reactive, ref, watch, nextTick } from 'vue'
 import DeferredPanel from './DeferredPanel.vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import ArchiveIcon, { type ArchiveIconName } from '../visual/ArchiveIcon.vue'
@@ -29,8 +32,15 @@ import AnimatedSelection from '../visual/AnimatedSelection.vue'
 import { scrollBehavior } from '@/utils/motionPreference'
 
 const props = defineProps<{ expert: boolean; visible: boolean; compact?: boolean; sceneContext?: string }>()
-defineEmits<{ back: [event: MouseEvent] }>()
+const emit = defineEmits<{ back: [event: MouseEvent]; prefetch: [section: string] }>()
 const active = ref(props.sceneContext ? 'scenes' : 'character')
+const visited = reactive(new Set<string>([active.value]))
+const warmed = reactive(new Set<string>())
+watch(active, value => { visited.add(value) }, { flush: 'sync' })
+function warmSection(section: string) {
+  emit('prefetch', section)
+  if (props.visible && section !== active.value) warmed.add(section)
+}
 async function selectSection(section: string) {
   if (!sections.value.some(item => item.id === section)) return
   active.value = section

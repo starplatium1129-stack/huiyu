@@ -41,7 +41,7 @@ function useAcceptedTaskSession(options: {
       || value.requestKey !== owned.key || owned.taskId && value.taskId !== owned.taskId))
       throw new Error('任务回执与原请求不符，请在任务中心核对')
     options.validate(value)
-    if (task.value?.taskId === value.taskId && value.revision < task.value.revision) return false
+    if (task.value?.taskId === value.taskId && value.revision <= task.value.revision) return false
     task.value = structuredClone(value); options.onAccepted?.()
     return true
   }
@@ -181,7 +181,14 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
   function accept(value: ImageTask | TaskRecord) {
     check()
     if (!('outputs' in value) || value.runtimeTask || !options.kinds.includes(value.kind)) throw new Error('任务不属于当前生图连接')
-    options.validate(value); task.value = value; options.onAccepted?.(); return true
+    options.validate(value)
+    const previous = task.value
+    if (previous?.taskId === value.taskId && previous.status === value.status
+      && previous.upstreamSettled === value.upstreamSettled && previous.recoveryState === value.recoveryState
+      && previous.resultAvailable === value.resultAvailable && Object.is(previous.metadata.progress, value.metadata.progress)
+      && previous.metadata.progressText === value.metadata.progressText && previous.metadata.error === value.metadata.error
+      && previous.outputs.length === value.outputs.length) return false
+    task.value = value; options.onAccepted?.(); return true
   }
   async function remember(job: AnimaPublicJob) {
     check(); accept(decode(job))

@@ -59,6 +59,9 @@ function status(value: ApiResponseObject): boolean {
     && Number.isSafeInteger(discovery.loraCount) && Number(discovery.loraCount) >= 0
     && Array.isArray(discovery.missing) && discovery.missing.every(item => typeof item === 'string')
     && (discovery.runtimeReceipt === null || typeof discovery.runtimeReceipt === 'string')
+    && (discovery.pythonCandidates === undefined || Array.isArray(discovery.pythonCandidates)
+      && discovery.pythonCandidates.every(candidate => object(candidate) && typeof candidate.python === 'string'
+        && typeof candidate.anima === 'boolean' && typeof candidate.adapters === 'boolean'))
     && typeof discovery.preservesSavedSettings === 'boolean' && discovery.scope === 'local-files-only'
 }
 function requireLocalSettings() { if (!isLocalStudioHost()) throw new Error('推理引擎设置仅限本机访问') }
@@ -128,6 +131,11 @@ export interface NativeImageResource {
   licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; present: boolean; path: string
   fileCount: number; freeBytes: number | null; prepareError: string
 }
+interface SetupSource { label: string; url: string; licenseUrl?: string }
+interface SdCppCoreStatus {
+  installed: boolean; outdated: boolean; supported: boolean; release: string; backend: 'cuda' | 'vulkan'; label: string
+  downloadBytes: number; requiredBytes: number; reason?: string; sources?: SetupSource[]
+}
 export interface NativeSetupPlan {
   ok: true
   planId: string
@@ -139,8 +147,9 @@ export interface NativeSetupPlan {
   reasons: string[]
   warnings?: string[]
   freeBytes: number | null
-  runtime: { id: string; label: string; downloadBytes: number; requiredBytes: number; recoveryReady?: boolean; sources: { label: string; url: string; licenseUrl: string }[]; installed: boolean }
-  models: { preparation?: 'checkpoint-conversion' | 'moss-checkpoint' | 'complete-model'; checkpointFilename?: string | null; checkpointOptional?: boolean; localVideoImport?: boolean; localWeights?: boolean; requiresAccess: boolean; family: SetupDrawingFamily | 'video'; id: string; label: string; revision: string; license: string; licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; requiredBytesWithCheckpoint?: number; installed: boolean }[]
+  sdCppCore?: SdCppCoreStatus
+  runtime: { id: string; label: string; variant?: string; backend?: 'cuda' | 'vulkan' | 'python'; zeroPython?: boolean; downloadBytes: number; requiredBytes: number; recoveryReady?: boolean; sources: { label: string; url: string; licenseUrl: string }[]; installed: boolean }
+  models: { preparation?: 'checkpoint-conversion' | 'moss-checkpoint' | 'complete-model' | 'sd-cpp-native'; zeroPython?: boolean; checkpointFilename?: string | null; checkpointOptional?: boolean; localVideoImport?: boolean; localWeights?: boolean; reusesExistingWeights?: boolean; requiresAccess: boolean; family: SetupDrawingFamily | 'video'; id: string; label: string; revision: string; license: string; licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; requiredBytesWithCheckpoint?: number; installed: boolean }[]
   resources: NativeImageResource[]
   activeEngine: string
   configuredEngine: string
@@ -203,6 +212,17 @@ const secureUrl = (value: unknown) => {
   try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password }
   catch { return false }
 }
+const optionalBoolean = (value: unknown) => value === undefined || typeof value === 'boolean'
+function setupSources(value: unknown): boolean {
+  return Array.isArray(value) && value.every(source => object(source) && nonempty(source.label)
+    && secureUrl(source.url) && (source.licenseUrl === undefined || secureUrl(source.licenseUrl)))
+}
+function validSdCppCore(value: unknown): boolean {
+  return object(value) && typeof value.installed === 'boolean' && typeof value.outdated === 'boolean'
+    && typeof value.supported === 'boolean' && nonempty(value.release) && nonempty(value.label)
+    && (value.backend === 'cuda' || value.backend === 'vulkan') && bytes(value.downloadBytes) && bytes(value.requiredBytes)
+    && (value.reason === undefined || nonempty(value.reason)) && (value.sources === undefined || setupSources(value.sources))
+}
 function validPlan(value: ApiResponseObject): boolean {
   const { paths, hardware, runtime, models, steps } = value
   return value.ok === true && nonempty(value.planId) && nonempty(value.selectedModelId) && nonempty(value.workspacePath)
@@ -221,7 +241,11 @@ function validPlan(value: ApiResponseObject): boolean {
     && typeof value.supported === 'boolean' && Array.isArray(value.reasons) && value.reasons.every(reason => typeof reason === 'string')
     && (value.warnings === undefined || Array.isArray(value.warnings) && value.warnings.every(warning => typeof warning === 'string'))
     && (value.freeBytes === null || bytes(value.freeBytes))
+    && (value.sdCppCore === undefined || validSdCppCore(value.sdCppCore))
     && object(runtime) && nonempty(runtime.id) && nonempty(runtime.label) && bytes(runtime.downloadBytes) && bytes(runtime.requiredBytes)
+    && (runtime.variant === undefined || nonempty(runtime.variant))
+    && (runtime.backend === undefined || ['cuda', 'vulkan', 'python'].includes(String(runtime.backend)))
+    && (runtime.zeroPython === undefined || typeof runtime.zeroPython === 'boolean')
     && (runtime.recoveryReady === undefined || typeof runtime.recoveryReady === 'boolean')
     && typeof runtime.installed === 'boolean' && Array.isArray(runtime.sources) && runtime.sources.every(source => object(source)
       && nonempty(source.label) && secureUrl(source.url) && secureUrl(source.licenseUrl))
@@ -229,9 +253,11 @@ function validPlan(value: ApiResponseObject): boolean {
       && (model.checkpointOptional === undefined || typeof model.checkpointOptional === 'boolean')
       && (model.localVideoImport === undefined || typeof model.localVideoImport === 'boolean')
       && (model.localWeights === undefined || typeof model.localWeights === 'boolean')
-      && (model.preparation === undefined || ['checkpoint-conversion', 'moss-checkpoint', 'complete-model'].includes(String(model.preparation)))
+      && optionalBoolean(model.reusesExistingWeights)
+      && (model.zeroPython === undefined || typeof model.zeroPython === 'boolean')
+      && (model.preparation === undefined || ['checkpoint-conversion', 'moss-checkpoint', 'complete-model', 'sd-cpp-native'].includes(String(model.preparation)))
       && (model.checkpointFilename === undefined || model.checkpointFilename === null || nonempty(model.checkpointFilename))
-      && typeof model.requiresAccess === 'boolean' && ['anima', 'krea2', 'qwen-image', 'moss-image', 'video'].includes(String(model.family))
+      && typeof model.requiresAccess === 'boolean' && ['anima', 'krea2', 'qwen-image', 'moss-image', 'keyframe', 'video'].includes(String(model.family))
       && nonempty(model.revision) && nonempty(model.license) && secureUrl(model.licenseUrl) && secureUrl(model.sourceUrl)
       && (model.requiredBytesWithCheckpoint === undefined || bytes(model.requiredBytesWithCheckpoint))
       && bytes(model.downloadBytes) && bytes(model.requiredBytes) && typeof model.installed === 'boolean')
@@ -331,22 +357,27 @@ export const inferenceSetupApi: InferenceSetupApi = {
   },
 }
 
-export interface InterrogateSetupPlan {
-  ok: true
-  planId: string
-  workspacePath: string
-  paths: { runtimeRoot: string; modelRoot: string; depsRoot: string; cacheRoot: string }
+interface InterrogateSetupPackage {
   supported: boolean
   reasons: string[]
   freeBytes: number | null
   requiredBytes: number
   downloadBytes: number
-  ready: boolean
   runtime: { id: string; label: string; installed: boolean; downloadBytes: number; requiredBytes: number }
   model: { id: 'pixai-tagger-v1.0'; label: string; revision: string; installed: boolean; downloadBytes: number }
-  sources: { label: string; url: string; licenseUrl?: string }[]
+  sources: SetupSource[]
 }
-export interface InterrogateSetupInput { workspacePath: string; planId: string; reviewed: true }
+export interface InterrogateSetupPlan extends InterrogateSetupPackage {
+  ok: true
+  planId: string
+  workspacePath: string
+  paths: { runtimeRoot: string; modelRoot: string; depsRoot: string; cacheRoot: string }
+  ready: boolean
+  legacyPythonActive?: boolean
+  onnxUpgradeAvailable?: boolean
+  onnxUpgrade?: InterrogateSetupPackage & { paths: { runtimeRoot: string; modelDir: string; cacheRoot: string } }
+}
+export interface InterrogateSetupInput { workspacePath: string; planId: string; reviewed: true; upgradeToOnnx?: boolean }
 export interface InterrogateSetupOperation extends ControlOperationView {
   kind: 'prepare-pixai'
   workspacePath: string
@@ -359,18 +390,25 @@ export interface InterrogateSetupOperation extends ControlOperationView {
 }
 interface OperationEnvelope { ok: true; operation: ControlOperationView | null }
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(item => typeof item === 'string')
-function validInterrogatePlan(value: ApiResponseObject): boolean {
-  const { paths, runtime, model, sources } = value
-  return value.ok === true && nonempty(value.planId) && nonempty(value.workspacePath)
-    && object(paths) && ['runtimeRoot', 'modelRoot', 'depsRoot', 'cacheRoot'].every(key => nonempty(paths[key]))
-    && typeof value.supported === 'boolean' && strings(value.reasons)
+function validInterrogatePackage(value: ApiResponseObject): boolean {
+  const { runtime, model, sources } = value
+  return typeof value.supported === 'boolean' && strings(value.reasons)
     && (value.freeBytes === null || bytes(value.freeBytes)) && bytes(value.requiredBytes) && bytes(value.downloadBytes)
-    && typeof value.ready === 'boolean' && object(runtime) && nonempty(runtime.id) && nonempty(runtime.label)
+    && object(runtime) && nonempty(runtime.id) && nonempty(runtime.label)
     && typeof runtime.installed === 'boolean' && bytes(runtime.downloadBytes) && bytes(runtime.requiredBytes)
     && object(model) && model.id === 'pixai-tagger-v1.0' && nonempty(model.label) && nonempty(model.revision)
     && typeof model.installed === 'boolean' && bytes(model.downloadBytes)
-    && Array.isArray(sources) && sources.every(source => object(source) && nonempty(source.label)
-      && secureUrl(source.url) && (source.licenseUrl === undefined || secureUrl(source.licenseUrl)))
+    && setupSources(sources)
+}
+function validInterrogatePlan(value: ApiResponseObject): boolean {
+  const { paths, onnxUpgrade } = value
+  return value.ok === true && nonempty(value.planId) && nonempty(value.workspacePath)
+    && typeof value.ready === 'boolean' && validInterrogatePackage(value)
+    && object(paths) && ['runtimeRoot', 'modelRoot', 'depsRoot', 'cacheRoot'].every(key => nonempty(paths[key]))
+    && optionalBoolean(value.legacyPythonActive) && optionalBoolean(value.onnxUpgradeAvailable)
+    && (onnxUpgrade === undefined || object(onnxUpgrade) && validInterrogatePackage(onnxUpgrade)
+      && object(onnxUpgrade.paths) && nonempty(onnxUpgrade.paths.runtimeRoot)
+      && nonempty(onnxUpgrade.paths.modelDir) && nonempty(onnxUpgrade.paths.cacheRoot))
 }
 function validOperation(value: unknown): value is ControlOperationView {
   return object(value) && nonempty(value.id) && nonempty(value.kind) && nonempty(value.label)
@@ -395,7 +433,7 @@ export const interrogateSetupApi = {
   },
   prepare(input: InterrogateSetupInput, signal?: AbortSignal): Promise<{ ok: true; operation: InterrogateSetupOperation }> {
     requireLocalInterrogate()
-    if (!nonempty(input.workspacePath) || !nonempty(input.planId) || input.reviewed !== true) throw new Error('请先读取当前准备计划')
+    if (!nonempty(input.workspacePath) || !nonempty(input.planId) || input.reviewed !== true || !optionalBoolean(input.upgradeToOnnx)) throw new Error('请先读取当前准备计划')
     return apiClient.request<{ ok: true; operation: InterrogateSetupOperation }>('/api/interrogate/setup/prepare', {
       method: 'POST', body: input, signal, timeoutMs: 15_000,
       validate: value => value.ok === true && isInterrogateSetupOperation(value.operation)

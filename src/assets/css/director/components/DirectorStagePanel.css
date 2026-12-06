@@ -9,8 +9,7 @@
      （两层 min-height 同源 clamp，正常无跳变，此处为 error/paused 变体兜底）；
      只补间 opacity/transform。结果容器保持静止，图片由 CgImageReveal 接管。 */
   .pb .stage-slot > .canvas-generation-beam.border-beam-wrap { z-index:calc(var(--z-raised) + 1); }
-  .pb .canvas-generation-beam .border-beam-track { opacity:.64; }
-  .pb .canvas-generation-beam .border-beam-bloom { opacity:.14; }
+  .pb .canvas-generation-beam { --beam-primary-opacity:.64; --beam-echo-opacity:.27; --beam-bloom-opacity:.14; }
   .pb .stage-beam-enter-active,.pb .stage-beam-leave-active { transition:opacity var(--motion-surface) var(--ease-out); }
   .pb .stage-beam-enter-from,.pb .stage-beam-leave-to { opacity:0; }
   .pb .stage-content { transition:opacity var(--motion-route) var(--ease-out); }
@@ -94,6 +93,8 @@
 /* A single fixed canvas viewport owns all visual states; status and references
    are overlays/contained content, never stacked documents with an inner scroll. */
 .pb.journal-workspace.atelier-workspace[data-director-mode] .stage-viewport > :is(.stage-placeholder,.result-image-wrap) { position:absolute; inset:0; width:100%; height:100%; min-height:0; max-height:none; margin:0; }
+.pb.atelier-workspace .stage-viewport,
+.pb.atelier-workspace .stage-generation-orbit { contain:layout paint; }
 .pb.journal-workspace.atelier-workspace[data-director-mode] .stage-message { width:100%; height:100%; min-height:0; overflow:hidden; align-items:center; }
 .pb.atelier-workspace .stage-content { position:relative; height:100%; min-height:0; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
 .pb.atelier-workspace .stage-generation-orbit { position:absolute; left:50%; top:43%; z-index:var(--z-raised); width:min(100%,480px); max-height:86%; aspect-ratio:1.38; transform:translate(-50%,-50%); pointer-events:none; }

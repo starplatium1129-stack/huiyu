@@ -31,6 +31,7 @@ export interface VideoQualityOption {
 
 export interface VideoModelStatus {
   id: string
+  engine?: 'sd-cpp'
   label: string
   family: string
   tier: string
@@ -45,7 +46,7 @@ export interface VideoModelStatus {
   supportsGeneratedAudio?: boolean
   drivingInput?: DrivingInput
   attentionModes?: VideoAttention[]
-  turboSteps?: (4 | 8)[]
+  turboSteps?: (2 | 4 | 8)[]
   h3LightVae?: boolean
   h3Dwd?: boolean
   h3StandardSteps?: 20

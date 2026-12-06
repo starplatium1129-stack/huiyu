@@ -37,7 +37,7 @@ const localLink = computed(() => route.hash === '#setup-chat-options' || route.h
 const nativeLink = computed(() => ['#control-inference', '#control-image-resources', '#control-remote'].includes(route.hash)
   || ['', '#control-setup'].includes(route.hash) && (route.query.resource || route.query.engine === 'native'
     || ['anima', 'krea2'].includes(String(route.query.engine)) && (status.imageProvider.value === 'native' || status.imageProvider.value === 'remote')
-    || /^(anima-miaomiao-v1\.6|anima-miaomiao-realskin-2\.9b-v1\.0|anima-base-v1\.0|krea2|qwen-image|moss-miaomiao)/.test(String(route.query.model ?? ''))))
+    || /^(anima-.*-sdcpp|moss-image-base-sdcpp|moss-miaomiao-.*|anima-miaomiao-.*|anima-yume-.*|anima-base-.*|anima-aesthetic-.*|krea2|qwen-image|wan2\.2-i2v-a14b-gguf|flux-kontext-dev|minimax-h3-image-q4)/.test(String(route.query.model ?? ''))))
 function choose(value: 'native' | 'comfy') { chosen.value = true; mode.value = value }
 watch(mode, value => { if (value === 'native') nativeVisited.value = true; else localVisited.value = true }, { immediate: true })
 watch([() => route.fullPath, status.imageProvider, status.statusLoaded], () => {

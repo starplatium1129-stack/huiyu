@@ -107,6 +107,9 @@ export const VIDEO_SCENARIO_CONTEXT_KEY = 'aics_video_scenario_ctx'
 export const VIDEO_DRAFT_KEY = 'aics_video_draft_v1'
 /** 视频在途/最近任务记录（sessionStorage）：离页后按 jobId 重连真实状态。 */
 export const VIDEO_TASK_KEY = 'aics_video_task_v1'
+/** 绘图页与控制室共享的原生运行方式（sd.cpp 零 Python / Python 扩展）。 */
+export const NATIVE_RUNNER_MODE_KEY = 'aics_native_runner_mode_v1'
+
 /** 分镜短片编辑草稿（sessionStorage）：镜头列表 + 身份锚点 + 参考卡元信息。 */
 export const VIDEO_SHOTS_DRAFT_KEY = 'aics_video_shots_draft_v1'
 /** 分镜整批任务记录（sessionStorage）：离页后按 batchId 重连真实进度。 */
@@ -175,6 +178,7 @@ const LIVE_LOCAL_KEYS = [
   COMPANION_AFFECTION_KEY,
   SPEECH_INPUT_KEY,
   DRAW_ENGINE_KEY,
+  NATIVE_RUNNER_MODE_KEY,
   DIRECTOR_LAYOUT_KEY,
   GUEST_GUIDE_DISMISSED_KEY,
   AUTO_SAVE_TO_GALLERY_KEY,

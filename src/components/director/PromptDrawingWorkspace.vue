@@ -211,14 +211,14 @@
       </div>
       <!-- ─── 左栏：剧本 ──────────────────────────────────── -->
       <div class="director-col col-left" id="drawing-materials" @keydown.esc="closeCompactMaterials">
-        <DirectorMaterialDrawer ref="materialDrawer" :expert="pb.directorMode === 'pro'" :visible="materialsVisible" :compact="directorLayout.compact.value" :scene-context="String(route.query.scene || route.query.blueprint || '')" @back="closeCompactMaterials">
+        <DirectorMaterialDrawer ref="materialDrawer" :expert="pb.directorMode === 'pro'" :visible="materialsVisible" :compact="directorLayout.compact.value" :scene-context="String(route.query.scene || route.query.blueprint || '')" @back="closeCompactMaterials" @prefetch="prewarmMaterialTab">
         <template #story>
 
-        <AsyncPanel :loader="loadStoryPanel" label="故事与画面描述" v-slot="{ component }"><component :is="component" @ready="focusDescription" /></AsyncPanel>
+        <AsyncPanel :loader="loadStoryPanel" skeleton="form" label="故事与画面描述" v-slot="{ component }"><component :is="component" @ready="focusDescription" /></AsyncPanel>
 
         </template>
         <template #character>
-        <AsyncPanel :loader="loadCharacterPanel" label="角色素材" v-slot="{ component }">
+        <AsyncPanel :loader="loadCharacterPanel" cache-key="director:character" skeleton="cards" label="角色素材" v-slot="{ component }">
           <component :is="component" :current-traits="currentTraits" :engine="drawEngine" :canvas-size="genBarSize"
             :size-manually-set="canvasSizeManuallySet" :custom-moss-layout="customMossLayout"
             :popular-source-loading="popularSourceLoading"
@@ -233,10 +233,10 @@
 
         </template>
         <template #scenes>
-          <AsyncPanel :loader="loadMaterialScenes" label="场景素材" v-slot="{ component }"><component :is="component" :bindings="materialBindings" /></AsyncPanel>
+          <AsyncPanel :loader="loadMaterialScenes" skeleton="cards" label="场景素材" v-slot="{ component }"><component :is="component" :bindings="materialBindings" /></AsyncPanel>
         </template>
         <template #history="{ active }">
-        <AsyncPanel :loader="loadHistoryPanel" label="作品历史" v-slot="{ component }"><component :is="component" class="advanced-decision"
+        <AsyncPanel :loader="loadHistoryPanel" skeleton="list" label="作品历史" v-slot="{ component }"><component :is="component" class="advanced-decision"
           :history="pb.history" :active="active" :transfer-busy="transferBusy" :loading="pb.historyLoading" :error="pb.historyError" @retry="pb.loadHistory()"
           @resume="resumeHistory"
           @duplicate="duplicateHistory"
@@ -249,17 +249,17 @@
         </DirectorMaterialDrawer>
       </div>
 
-      <DirectorInspector ref="inspector" v-content-motion:fade="pb.directorMode" :visible="inspectorVisible" :queue-count="sdQueue.total.value" :busy="generationBusy">
+      <DirectorInspector ref="inspector" v-content-motion:fade="pb.directorMode" :visible="inspectorVisible" :queue-count="sdQueue.total.value" :busy="generationBusy" @prefetch="prewarmInspectorTab">
         <template #render>
           <div id="stepResult">
           <DrawingEngineSelect :model-value="drawEngine" :disabled="generationBusy || !!native.session.value?.saving.value"
             :anima-disabled="!pb.isPopular && pb.char === 'triad' && !renderBindings.supportsDualCharacter('anima')"
             :krea-disabled="!pb.isPopular && pb.char === 'triad' && !renderBindings.supportsDualCharacter('krea2')"
             :before-switch="native.mode.value ? native.saveBeforeSwitch : undefined" @select-native="renderBindings.setDrawEngine" />
-          <AsyncPanel v-if="native.mode.value" :loader="loadNativeControls" label="绘制参数" v-slot="{ component }"><component :is="component" :drawing="native" :busy="generationBusy" @size-touched="canvasSizeManuallySet = true">
+          <AsyncPanel v-if="native.mode.value" :loader="loadNativeControls" skeleton="inspector" label="绘制参数" v-slot="{ component }"><component :is="component" :drawing="native" :busy="generationBusy" @size-touched="canvasSizeManuallySet = true">
             <template #style><PromptInspectorStyle :bindings="styleBindings" engine="moss" /></template>
           </component></AsyncPanel>
-          <AsyncPanel v-else :loader="loadInspectorRender" label="绘制参数" v-slot="{ component }"><component :is="component" :bindings="renderBindings">
+          <AsyncPanel v-else :loader="loadInspectorRender" cache-key="director:render" skeleton="inspector" label="绘制参数" v-slot="{ component }"><component :is="component" :bindings="renderBindings">
             <template #size><GenerationSizePicker :engine="drawEngine" :size="genBarSize" :anima-sizes="animaBarSizes" :custom-size="animaSizeLimits" :busy="generationBusy" @update:size="setCanvasSize" /></template>
             <template #style><PromptInspectorStyle :bindings="styleBindings" /></template>
           </component></AsyncPanel>
@@ -267,7 +267,7 @@
           </div>
         </template>
         <template #image>
-              <AsyncPanel v-if="stagePanel" :loader="loadImageTools" label="图像工具" v-slot="{ component }"><component :is="component"
+              <AsyncPanel v-if="stagePanel" :loader="loadImageTools" skeleton="form" label="图像工具" v-slot="{ component }"><component :is="component"
                 :composition="workspace.compositionBindings"
                 :generation-busy="generationBusy"
                 :interrogate-busy="stagePanel.interrogateBusy"
@@ -296,11 +296,11 @@
               <p v-else role="status">画布准备完成后，可继续使用图像工具。</p>
         </template>
         <template #prompt>
-          <AsyncPanel v-if="native.mode.value" :loader="loadNativePrompt" label="提示词预览" v-slot="{ component }"><component :is="component" :drawing="native" /></AsyncPanel>
-          <AsyncPanel v-else :loader="loadInspectorPrompt" label="提示词工具" v-slot="{ component }"><component :is="component" :bindings="healthBindings" /></AsyncPanel>
+          <AsyncPanel v-if="native.mode.value" :loader="loadNativePrompt" skeleton="form" label="提示词预览" v-slot="{ component }"><component :is="component" :drawing="native" /></AsyncPanel>
+          <AsyncPanel v-else :loader="loadInspectorPrompt" skeleton="form" label="提示词工具" v-slot="{ component }"><component :is="component" :bindings="healthBindings" /></AsyncPanel>
         </template>
         <template #delivery>
-          <AsyncPanel :loader="loadInspectorDelivery" label="任务与配音工具" v-slot="{ component }"><component :is="component" :bindings="deliveryBindings" /></AsyncPanel>
+          <AsyncPanel :loader="loadInspectorDelivery" skeleton="list" label="任务与配音工具" v-slot="{ component }"><component :is="component" :bindings="deliveryBindings" /></AsyncPanel>
         </template>
         <template #actions><div id="drawing-inspector-actions" class="inspector-actions" /></template>
       </DirectorInspector>
@@ -323,9 +323,17 @@
 <script setup lang="ts">
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'
-import { defineAsyncComponent, ref } from 'vue'
+import { defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { DropdownMenuItem, ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
+import {
+  loadDirectorCharacterPanel,
+  loadDirectorInspectorRender,
+  loadDirectorStagePanel,
+  loadPromptDraftNotice,
+  loadPromptInspectorStyle,
+} from '@/router/routeFeatures'
+import { peekAsyncPanel, prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 import { useDirectorLayout, useDrawingWorkspaceControls } from '@/composables/prompt/useDirectorLayout'
 import DirectorResizeHandle from '@/components/director/DirectorResizeHandle.vue'
@@ -346,24 +354,50 @@ import { usePromptWorkspace } from '@/composables/prompt/usePromptWorkspace'
 import { useDrawingCanvas } from '@/composables/prompt/useNativeDrawing'
 
 const loadGeneratedSceneDialog = () => import('@/components/maintenance/GeneratedSceneDialog.vue')
-const loadInspectorRender = () => import('@/components/director/PromptInspectorRender.vue')
+const loadInspectorRender = loadDirectorInspectorRender
 const loadInspectorPrompt = () => import('@/components/director/PromptInspectorPrompt.vue')
 const loadInspectorDelivery = () => import('@/components/director/PromptInspectorDelivery.vue')
 const loadHistoryReuseDialog = () => import('@/components/director/HistoryReuseDialog.vue')
 const loadHistoryPanel = () => import('@/components/HistoryPanel.vue')
 const loadStoryPanel = () => import('@/components/director/DirectorStoryPanel.vue')
-const loadCharacterPanel = () => import('@/components/director/DirectorCharacterPanel.vue')
+const loadCharacterPanel = loadDirectorCharacterPanel
 const loadMaterialScenes = () => import('@/components/director/PromptMaterialScenes.vue')
 const loadImageTools = () => import('@/components/director/DirectorImageTools.vue')
 const loadNativeControls = () => import('@/components/director/NativeDrawingControls.vue')
 const loadNativePrompt = () => import('@/components/director/NativeDrawingPrompt.vue')
 
+function prewarmMaterialTab(section: string) {
+  if (section === 'scenes') prefetchAsyncPanel(loadMaterialScenes)
+  else if (section === 'story') prefetchAsyncPanel(loadStoryPanel)
+  else if (section === 'character') prefetchAsyncPanel(loadCharacterPanel)
+  else if (section === 'history') prefetchAsyncPanel(loadHistoryPanel)
+}
+function prewarmInspectorTab(section: string) {
+  if (section === 'image') prefetchAsyncPanel(loadImageTools)
+  else if (section === 'prompt') prefetchAsyncPanel(native.mode.value ? loadNativePrompt : loadInspectorPrompt)
+  else if (section === 'delivery') prefetchAsyncPanel(loadInspectorDelivery)
+  else if (section === 'render') prefetchAsyncPanel(native.mode.value ? loadNativeControls : loadInspectorRender)
+}
+
 const OutfitOverrideNotice = defineAsyncComponent(() => import('@/components/director/OutfitOverrideNotice.vue'))
 const PromptResultDialogs = defineAsyncComponent(() => import('@/components/director/PromptResultDialogs.vue'))
-const PromptInspectorStyle = defineAsyncComponent(() => import('@/components/director/PromptInspectorStyle.vue'))
-const PromptDraftNotice = defineAsyncComponent(() => import('@/components/director/PromptDraftNotice.vue'))
+const PromptInspectorStyle = peekAsyncPanel(loadPromptInspectorStyle, 'director:style') ?? defineAsyncComponent(loadPromptInspectorStyle)
+const PromptDraftNotice = peekAsyncPanel(loadPromptDraftNotice, 'director:draft-notice') ?? defineAsyncComponent(loadPromptDraftNotice)
 const HistoryRestoreNotice = defineAsyncComponent(() => import('@/components/director/HistoryRestoreNotice.vue'))
-const DirectorStagePanel = defineAsyncComponent(() => import('@/components/director/DirectorStagePanel.vue'))
+const DirectorStagePanel = peekAsyncPanel(loadDirectorStagePanel, 'director:stage') ?? defineAsyncComponent(loadDirectorStagePanel)
+
+let stopDirectorIdlePrewarm = () => {}
+onMounted(() => {
+  stopDirectorIdlePrewarm = scheduleIdlePrewarm([
+    () => prefetchAsyncPanel(loadMaterialScenes),
+    () => prefetchAsyncPanel(loadStoryPanel),
+    () => prefetchAsyncPanel(loadImageTools),
+    () => prefetchAsyncPanel(loadInspectorPrompt),
+    () => prefetchAsyncPanel(loadInspectorDelivery),
+    () => prefetchAsyncPanel(loadHistoryPanel),
+  ], 650, 120)
+})
+onUnmounted(() => stopDirectorIdlePrewarm())
 
 const workspace = useDrawingCanvas(usePromptWorkspace())
 const { native, engineConnected } = workspace

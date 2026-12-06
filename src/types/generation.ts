@@ -217,7 +217,14 @@ export interface InferenceDiscovery {
   missing: string[]
   runtimeReceipt: string | null
   preservesSavedSettings: boolean
+  pythonCandidates?: LocalPythonCandidate[]
   scope: 'local-files-only'
+}
+
+export interface LocalPythonCandidate {
+  python: string
+  anima: boolean
+  adapters: boolean
 }
 
 export interface InferenceProbeResponse {

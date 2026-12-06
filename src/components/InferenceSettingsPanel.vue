@@ -28,6 +28,36 @@
       </p>
 
       <template v-if="snapshot">
+        <section v-if="!videoSetupRequested" class="inference-perf-card inference-core" aria-labelledby="inference-core-title">
+          <div class="inference-card-head">
+            <h3 id="inference-core-title">零 Python 原生核心（sd.cpp）</h3>
+            <span v-if="sdCppCore" class="inference-chip" role="status">{{ sdCppCoreBadge }}</span>
+          </div>
+          <p v-if="sdCppCore" class="inference-core-note">
+            {{ sdCppCore.installed ? '零 Python 原生核心就绪 · 支持 Anima / MOSS / 视频 / 4x 放大'
+              : `${sdCppCore.outdated ? '更新至' : '安装'} ${sdCppCore.release}（约 ${formatSetupBytes(sdCppCore.downloadBytes)}${sdCppCore.outdated ? '，替换旧版核心' : ''}）· 解锁 MOSS Spectrum、Anima EasyCache 与内置 4x 放大` }}
+          </p>
+          <p v-else class="inference-core-note" role="status">{{ setup.checking.value ? '正在检查原生核心…' : '暂未读取到原生核心状态。' }}</p>
+          <p v-if="coreBlocker" class="inference-core-note" role="status">{{ coreBlocker }}</p>
+          <div class="inference-inline-actions">
+            <button v-if="coreAttempted && setup.operationUncertain.value && !setup.operation.value" class="btn btn-primary btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">继续核对进度</button>
+            <button v-else-if="sdCppCore && !sdCppCore.installed" class="btn btn-primary btn-sm" type="button"
+              :disabled="!canInstallSdCppCore" aria-describedby="inference-core-consent" @click="installCore">
+              {{ sdCppCore.outdated ? '一键更新核心' : '一键安装核心' }}
+            </button>
+            <button v-else-if="!sdCppCore" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.recheck">重新检查核心</button>
+            <button class="btn btn-ghost btn-sm" type="button" @click="openSetupDrawer(true)">管理免 Python 模型</button>
+          </div>
+          <p v-if="sdCppCore && !sdCppCore.installed" id="inference-core-consent" class="inference-core-note">
+            点击安装或更新即同意下载并接受 <a v-if="sdCppLicense" :href="sdCppLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a><span v-else>sd.cpp 许可</span>。
+          </p>
+          <SetupTransferProgress v-if="coreProgressAtTop && coreOperation?.status === 'running'" title="准备 sd.cpp 核心" :phase="setupTransferPhase(coreOperation)"
+            :received="coreOperation.downloadedBytes" :total="coreOperation.totalBytes" :current-file="coreOperation.currentFile" :message="setup.message.value || coreOperation.message">
+            <button v-if="setup.operationUncertain.value" class="btn btn-quiet btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">继续核对进度</button>
+            <button v-else class="btn btn-quiet btn-sm" type="button" :disabled="!setup.canCancel.value" @click="setup.cancel">{{ ['pending', 'accepted'].includes(setup.cancelState.value) ? '正在取消…' : '取消准备' }}</button>
+          </SetupTransferProgress>
+          <p v-if="setup.error.value && (coreOperation || coreAttempted && !setup.operation.value || !setup.plan.value)" class="inference-inline-error" role="alert">{{ setup.error.value }}</p>
+        </section>
         <MuseRelayConnection v-if="snapshot.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
 
         <section v-if="snapshot.active.remoteServe" class="inference-connection" aria-label="本机远程绘图">
@@ -58,13 +88,14 @@
           </template>
         </section>
 
-        <AvailableDrawingModels v-if="showAvailableModels" :key="snapshot.active.engine" :provider="snapshot.active.engine" @local="openSetupDrawer" />
+        <AvailableDrawingModels v-if="showAvailableModels" :key="snapshot.active.engine" :provider="snapshot.active.engine" :revision="modelsRevision" @local="openSetupDrawer()" @manage="openSetupDrawer()" />
 
         <!-- First-time / video / remote-override setup stays prominent at the top -->
-        <AsyncPanel v-if="localPreparationVisited && setupProminent" v-show="showLocalSetup" :loader="loadInferenceSetup" label="原生引擎准备" v-slot="{ component }">
-          <component :is="component" :configured="snapshot.configured" :blocked="blocked || loading || saving || dirty || restarting"
-            @prepared="fillPreparedPaths" @busy="setupBusy = $event" @working="setupWorking = $event" @activated="activated" />
-        </AsyncPanel>
+        <div v-if="localPreparationVisited && setupProminent" v-show="showLocalSetup" ref="setupLanding" tabindex="-1">
+          <AsyncPanel :loader="loadInferenceSetup" label="原生引擎准备" v-slot="{ component }">
+            <component :is="component" :configured="snapshot.configured" :setup="setup" :core-progress-at-top="coreProgressAtTop" @prepared="fillPreparedPaths" />
+          </AsyncPanel>
+        </div>
 
         <!-- Primary visible control surface: Speed & Memory (layout-first, minimal copy) -->
         <form v-if="!videoSetupRequested && draft.engine === 'native'" class="inference-perf-card" aria-labelledby="inference-perf-title" @submit.prevent="saveSettings">
@@ -95,6 +126,7 @@
                 </button>
               </StudioTooltip>
             </div>
+            <p class="inference-core-note">这些 PyTorch 档位用于 Python 版 Anima。零 Python 模型用 sd.cpp 原生运行，支持 CUDA SageAttention、MOSS Spectrum 与 Anima EasyCache。</p>
             <div v-if="isLegacyAcceleration" class="inference-legacy-row">
               <span>当前沿用旧档位：<code>{{ accelerationShortLabel(draft.acceleration) }}</code></span>
               <button class="btn btn-ghost btn-sm" type="button" :disabled="controlsLocked || isOverridden('acceleration')" @click="draft.acceleration = 'auto'">
@@ -175,15 +207,14 @@
         </div>
 
         <!-- Secondary disclosures -->
-        <details v-if="showLocalSetup && !setupProminent" class="inference-drawer" :open="setupDrawerOpen" @toggle="onSetupDrawerToggle">
+        <details v-if="showLocalSetup && !setupProminent" ref="setupDrawer" class="inference-drawer" :open="setupDrawerOpen" @toggle="onSetupDrawerToggle">
           <StudioDisclosureSummary>
             <span>安装与管理模型</span>
             <span class="inference-summary-meta">底模 · 蒙版 · 放大 · LoRA</span>
           </StudioDisclosureSummary>
           <div class="inference-drawer-body" data-disclosure-content>
             <AsyncPanel v-if="localPreparationVisited" :loader="loadInferenceSetup" label="原生引擎准备" v-slot="{ component }">
-              <component :is="component" :configured="snapshot.configured" :blocked="blocked || loading || saving || dirty || restarting"
-                @prepared="fillPreparedPaths" @busy="setupBusy = $event" @working="setupWorking = $event" @activated="activated" />
+              <component :is="component" :configured="snapshot.configured" :setup="setup" :core-progress-at-top="coreProgressAtTop" @prepared="fillPreparedPaths" />
             </AsyncPanel>
           </div>
         </details>
@@ -286,6 +317,23 @@
               <p v-if="discovery.missing.length" class="inference-missing">尚缺：{{ discovery.missing.join(' · ') }}</p>
             </div>
 
+            <section v-if="discovery?.pythonCandidates?.length" class="inference-reuse" aria-labelledby="inference-python-title">
+              <h4 id="inference-python-title">复用可选高阶 Python 扩展</h4>
+              <p class="inference-missing">采用后重启运行时。仅采用您信任的环境。</p>
+              <div v-for="candidate in discovery.pythonCandidates" :key="candidate.python" class="inference-reuse-head">
+                <div class="inference-address">
+                  <code>{{ candidate.python }}</code>
+                  <span class="inference-missing">
+                    {{ candidate.anima && candidate.adapters ? 'Anima · 图像与视频适配器' : candidate.anima ? 'Anima' : candidate.adapters ? '图像与视频适配器' : '已找到 CUDA PyTorch，尚缺匹配的扩展依赖' }}
+                  </span>
+                </div>
+                <button v-if="candidate.anima || candidate.adapters" class="btn btn-quiet btn-sm" type="button"
+                  :disabled="blocked || loading || saving || setupBusy || dirty || !canAdoptPython(candidate)" @click="adoptPython(candidate)">
+                  采用此 Python
+                </button>
+              </div>
+            </section>
+
             <form class="inference-path-grid" aria-label="本机绝对路径" @submit.prevent="saveSettings">
               <div v-for="field in pathFields" :key="field.key" class="inference-field">
                 <label :for="`inference-${field.key}`">
@@ -338,7 +386,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { videoReturnLocation } from '@/utils/localSetupPreparation'
+import { formatSetupBytes, setupTransferPhase, videoReturnLocation } from '@/utils/localSetupPreparation'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -346,6 +394,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AvailableDrawingModels from '@/components/control/AvailableDrawingModels.vue'
+import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
 import MuseRelayConnection from '@/components/control/MuseRelayConnection.vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
@@ -354,18 +403,46 @@ const loadInferenceSetup = () => import('./InferenceSetupPanel.vue')
 import type { PreparedInferencePaths } from '@/api/inferenceSetupApi'
 import type { AnimaAcceleration } from '@/types/anima'
 import { useInferenceSettings } from '@/composables/useInferenceSettings'
+import { useInferenceSetup } from '@/composables/useInferenceSetup'
 
-const { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose } = useInferenceSettings()
+const { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, adoptPython, canAdoptPython, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose } = useInferenceSettings()
 const props = defineProps<{ blocked: boolean; settingsRevision: number }>()
 const route = useRoute()
 const videoSetupRequested = computed(() => route.query.videoSetup === '1')
+const requestedModel = computed(() => typeof route.query.model === 'string' ? route.query.model : '')
 const videoReturnTarget = computed(() => videoReturnLocation(route.query))
 const emit = defineEmits<{ busy: [value: boolean]; configured: []; ready: [] }>()
-const setupBusy = ref(false), setupWorking = ref(false)
 const remoteDetails = ref<HTMLDetailsElement | null>(null)
 const desktop = getDesktopCapabilities()
 const showLocalPreparation = ref(false), restarting = ref(false)
 const setupDrawerOpen = ref(false)
+const setupDrawer = ref<HTMLDetailsElement | null>(null), setupLanding = ref<HTMLElement | null>(null)
+const setup = useInferenceSetup(computed(() => snapshot.value?.configured ?? draft),
+  computed(() => props.blocked || loading.value || saving.value || dirty.value || restarting.value),
+  activated, requestedModel, videoSetupRequested)
+const { sdCppCore, coreOperation, canInstallSdCppCore } = setup
+const setupWorking = computed(() => setup.busy.value || setup.inspecting.value || setup.activating.value || setup.restarting.value || setup.workspaceSaving.value)
+const setupBusy = computed(() => setupWorking.value || setup.checking.value || setup.operationUncertain.value)
+const modelsRevision = ref(0), coreAttempted = ref(false)
+const sdCppLicense = computed(() => sdCppCore.value?.sources?.find(source => source.licenseUrl)?.licenseUrl)
+const sdCppCoreBadge = computed(() => {
+  const core = sdCppCore.value
+  if (core?.installed) return `已就绪 · ${core.backend === 'cuda' ? 'CUDA 12' : 'Vulkan'}`
+  return core?.outdated ? '发现旧版 · 建议更新' : '未安装 · 免装 Python'
+})
+const coreBlocker = computed(() => {
+  const core = sdCppCore.value, plan = setup.plan.value
+  if (!core || core.installed) return ''
+  if (setup.workspacePending.value) return 'AI 工作区已更改，重启绘遇后可在新目录安装。'
+  if (!core.supported) return core.reason || '此设备暂不支持自动安装原生核心。'
+  if (plan?.freeBytes == null) return '请先在模型管理中选择可写的 AI 工作区。'
+  if (plan.freeBytes < core.requiredBytes) return `工作区空间不足 · 需要 ${formatSetupBytes(core.requiredBytes)} · 当前可用 ${formatSetupBytes(plan.freeBytes)}`
+  return ''
+})
+function installCore() {
+  coreAttempted.value = true
+  void setup.installSdCppCore()
+}
 const controlsLocked = computed(() => props.blocked || loading.value || saving.value || setupBusy.value || restarting.value)
 const isOverridden = (key: string) => snapshot.value?.environmentOverrides.includes(key) ?? false
 const remoteRestart = computed(() => snapshot.value?.restartRequired && snapshot.value.configured.engine === 'remote')
@@ -376,14 +453,14 @@ const setupNeedsAttention = computed(() =>
   || typeof route.query.resource === 'string'
   || typeof route.query.model === 'string'
   || diagnostics.value?.configuration === 'invalid'
-  || (diagnostics.value ? (!diagnostics.value.files.modelsRoot || !diagnostics.value.files.python) : false),
+  || (diagnostics.value ? (!diagnostics.value.files.modelsRoot || !diagnostics.value.files.python && !sdCppCore.value?.installed) : false),
 )
 const setupProminent = computed(() =>
   setupNeedsAttention.value
-  || showLocalPreparation.value
-  || setupWorking.value
   || draft.engine !== 'native',
 )
+const coreProgressAtTop = computed(() => !videoSetupRequested.value
+  && (coreAttempted.value || !showLocalSetup.value || !setupProminent.value && !setupDrawerOpen.value))
 const showAvailableModels = computed(() => {
   const current = snapshot.value
   if (!current || current.restartRequired || dirty.value || videoSetupRequested.value) return false
@@ -393,10 +470,39 @@ const localPreparationVisited = ref(false)
 watch([showLocalSetup, setupProminent, setupDrawerOpen], ([visible, prominent, open]) => {
   if (visible && (prominent || open)) localPreparationVisited.value = true
 }, { immediate: true })
-function openSetupDrawer() {
+const zeroPythonFilterRequested = ref(false)
+async function openSetupDrawer(zeroPython = false) {
   showLocalPreparation.value = true
   setupDrawerOpen.value = true
+  if (zeroPython) zeroPythonFilterRequested.value = true
+  await nextTick()
+  const target = setupDrawer.value?.querySelector('summary') ?? setupLanding.value
+  target?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  target?.focus({ preventScroll: true })
 }
+watch([zeroPythonFilterRequested, setup.locked, setup.plan], ([requested, locked, plan]) => {
+  if (!requested || locked || !plan) return
+  zeroPythonFilterRequested.value = false
+  void setup.selectModelMode(true)
+})
+watch(() => !!snapshot.value, ready => { if (ready && isLocal) void setup.recheck() })
+let appliedModelQuery: string | null = null
+watch([requestedModel, videoSetupRequested, setup.locked, setup.plan], ([requested, video, locked, plan]) => {
+  const value = video && !plan?.models.some(model => model.family === 'video' && model.id === requested)
+    ? (setup.selectedModel.value?.family === 'video' ? '' : plan?.models.find(model => model.family === 'video')?.id) : requested
+  if (!value) { appliedModelQuery = null; return }
+  if (!locked && plan?.models.some(model => model.id === value) && value !== appliedModelQuery) {
+    appliedModelQuery = value
+    if (setup.modelId.value !== value) void setup.selectModel(value)
+  }
+})
+watch(setup.operation, operation => {
+  if (operation?.status === 'running' && !coreOperation.value) {
+    showLocalPreparation.value = true
+    setupDrawerOpen.value = true
+    coreAttempted.value = false
+  }
+})
 function onSetupDrawerToggle(event: Event) {
   setupDrawerOpen.value = (event.target as HTMLDetailsElement).open
 }
@@ -453,7 +559,7 @@ async function adoptSettings() {
   await adopt()
   if (!error.value) emit('configured')
 }
-function activated() { void refresh(); emit('configured') }
+function activated() { modelsRevision.value++; void refresh(); emit('configured') }
 async function runDiagnose() {
   await diagnose()
 }
@@ -650,6 +756,9 @@ onMounted(async () => { await refresh(); emit('ready') })
 }
 .inference-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
 .inference-card-head h3 { margin: 0; font-size: var(--fs-label); font-weight: 600; color: var(--text-primary); }
+.inference-core .inference-card-head { flex-wrap: wrap; }
+.inference-core-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-sm); }
+.inference-group > .inference-core-note { margin-block-start: var(--s-2); }
 
 .inference-group { margin: 0; padding: 0; border: 0; display: grid; gap: var(--s-2); min-inline-size: 0; }
 .inference-legend { padding: 0; font-size: var(--fs-label-xs); font-weight: 600; color: var(--text-secondary); }

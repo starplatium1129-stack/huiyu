@@ -116,13 +116,14 @@ export function backendReadiness(data: AnimaStatusResponse, model: AnimaOption |
   const managedStartAvailable = provider === 'comfy' && data.managedStartAvailable === true && model?.available === true && nodes?.state !== 'missing' && (data.online !== true || !nodes || nodes.state === 'ready')
   const familyLabel = family === 'krea2' ? 'Krea 2' : 'Anima'
   const automaticMaskStatus = provider === 'comfy' ? data.capabilities?.automaticMaskStatus : undefined
+  const automaticMaskAvailable = family === 'anima' && (model?.capabilities?.automaticMask ?? data.capabilities?.automaticMask) === true
   const superRes = data.hires?.superResModel
   const autoHiresModel = superRes === null ? null : typeof superRes === 'string' && superRes.trim() ? superRes : undefined
   const nativeDetails = provider !== 'native' ? '' : family === 'anima'
-    ? ` · 原生局部重绘（实验性）${data.capabilities?.automaticMask === true ? ' · 本地自动识别文件就绪' : ' · 自动识别缺少本地 CLIPSeg 文件'} · TeaCache ${nativeTeaCacheReady(model) ? '内置策略就绪' : '当前运行时未提供内置策略'} · ${model?.capabilities?.hires ? '支持高清放大' : '不支持高清修复'}`
+    ? ` · 原生局部重绘（实验性）${automaticMaskAvailable ? ' · 本地自动识别文件就绪' : ' · 自动识别缺少本地 CLIPSeg 文件'} · TeaCache ${nativeTeaCacheReady(model) ? '内置策略就绪' : '当前运行时未提供内置策略'} · ${model?.capabilities?.hires ? '支持高清放大' : '不支持高清修复'}`
     : ' · 原生文生图 · 支持官方风格 LoRA · 不支持角色 LoRA、局部重绘或高清修复 · 成图效果待设备验证'
   const checkMsg = kreaNodeMessage(nodes, managedStartAvailable) ?? (online
     ? `${familyLabel} ${provider === 'native' ? '文件就绪' : '在线'} · ${modelCount} 个底模 · ${loraCount} 个 LoRA${nativeDetails}`
     : managedStartAvailable ? `${familyLabel} 已准备 · 生成时自动启动受管 ComfyUI` : model?.unavailableReason || `${familyLabel} 不可用（请检查${provider === 'native' ? '原生推理服务' : 'ComfyUI'}与当前模型文件）`)
-  return { online, managedStartAvailable, provider, automaticMaskAvailable: family === 'anima' && data.capabilities?.automaticMask === true, automaticMaskStatus, autoHiresModel: family === 'anima' ? autoHiresModel : null, checkMsg }
+  return { online, managedStartAvailable, provider, automaticMaskAvailable, automaticMaskStatus, autoHiresModel: family === 'anima' ? autoHiresModel : null, checkMsg }
 }

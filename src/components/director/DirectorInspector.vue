@@ -5,35 +5,46 @@
     <TabsList class="workbench-tabs inspector-tabs" aria-label="参数分类">
       <AnimatedSelection variant="underline" />
       <TabsTrigger v-for="tab in tabs" :key="tab.id" :value="tab.id" as-child>
-        <button :id="`inspector-tab-${tab.id}`" type="button" data-spring-button :aria-controls="`inspector-${tab.id}`">
+        <button :id="`inspector-tab-${tab.id}`" type="button" data-spring-button :aria-controls="`inspector-${tab.id}`"
+          @pointerenter="warmTab(tab.id)" @focus="warmTab(tab.id)">
           <span class="studio-control-label">{{ tab.label }}</span><span v-if="tab.id === 'delivery' && queueCount" class="inspector-count">{{ queueCount }}</span>
         </button>
       </TabsTrigger>
     </TabsList>
-    <!-- Each panel owns its scroll position. Once visited, retain drafts and running tools. -->
-    <TabsContent v-for="tab in tabs" :key="tab.id" :value="tab.id" force-mount as-child>
-      <section v-show="active === tab.id" v-content-motion:up="active === tab.id" :id="`inspector-${tab.id}`" :data-panel="tab.id"
-        class="inspector-scroll inspector-section" :aria-labelledby="`inspector-tab-${tab.id}`" tabindex="0">
-        <DeferredPanel :active="visible && active === tab.id"><slot :name="tab.id" /></DeferredPanel>
-      </section>
-    </TabsContent>
+    <!-- Each panel owns its scroll position. Mount on first visit/hover, then retain drafts and running tools. -->
+    <template v-for="tab in tabs" :key="tab.id">
+      <TabsContent v-if="visited.has(tab.id) || warmed.has(tab.id)" :value="tab.id" force-mount as-child>
+        <section v-show="active === tab.id" v-content-motion:up="active === tab.id" :id="`inspector-${tab.id}`" :data-panel="tab.id"
+          class="inspector-scroll inspector-section" :aria-labelledby="`inspector-tab-${tab.id}`" tabindex="0">
+          <DeferredPanel :active="visible && active === tab.id" :warm="visible && warmed.has(tab.id)"><slot :name="tab.id" /></DeferredPanel>
+        </section>
+      </TabsContent>
+    </template>
     <slot name="actions" />
   </TabsRoot>
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
+import { nextTick, reactive, ref, watch } from 'vue'
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import DeferredPanel from './DeferredPanel.vue'
 import AnimatedSelection from '../visual/AnimatedSelection.vue'
 import ArchiveIcon from '../visual/ArchiveIcon.vue'
 
-defineProps<{ queueCount: number; busy: boolean; visible: boolean }>()
+const props = defineProps<{ queueCount: number; busy: boolean; visible: boolean }>()
+const emit = defineEmits<{ prefetch: [section: string] }>()
 const tabs = [
   { id: 'render', label: '绘制' }, { id: 'image', label: '图像' },
   { id: 'prompt', label: '提示词' }, { id: 'delivery', label: '任务' },
 ]
 const active = ref('render')
+const visited = reactive(new Set<string>([active.value]))
+const warmed = reactive(new Set<string>())
+watch(active, value => { visited.add(value) }, { flush: 'sync' })
+function warmTab(section: string) {
+  emit('prefetch', section)
+  if (props.visible && section !== active.value) warmed.add(section)
+}
 
 async function selectSection(section: string, scrollToStart = false) {
   if (!tabs.some(tab => tab.id === section)) return

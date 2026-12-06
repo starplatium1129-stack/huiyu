@@ -6,12 +6,15 @@ import { localSetupApi } from '@/api/localSetupApi'
 import { waitLocalSetupOperation } from '@/api/localSetupOperation'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
+import { setNativeRunnerMode, syncNativeRunnerModeFromModel } from '@/storage/nativeRunnerMode'
 import { readSetupRecovery, saveSetupRecovery, savedSetupModel, saveSetupModel, type SetupRecovery } from '@/storage/inferenceSetupRecovery'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
 
 type Submission = { kind: 'prepare-inference-runtime'; input: RuntimePreparationInput }
   | { kind: 'import-inference-model'; input: ModelImportInput }
   | { kind: 'install-native-runtime' | 'download-native-model' | 'download-native-resource' | 'prepare-native-engine'; input: ManagedInferenceInput }
+
+const recommendedNativeModel = 'anima-base-v1.0-sdcpp'
 
 export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: Ref<boolean>, onActivated: () => void,
     requestedModel: Readonly<Ref<string>>, videoRequested: Readonly<Ref<boolean>>) {
@@ -45,17 +48,30 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   })
   const modelSpaceEnough = computed(() => !!plan.value && !!selectedModel.value && plan.value.freeBytes !== null && plan.value.freeBytes >= modelRequiredBytes.value)
   const canInstall = computed(() => !locked.value && currentPlan.value && plan.value?.supported && reviewed.value && !plan.value.runtime.installed && runtimeSpaceEnough.value)
+  const sdCppCore = computed(() => plan.value?.sdCppCore)
+  const sdCppModelId = computed(() => selectedModel.value?.zeroPython ? modelId.value
+    : plan.value?.models.find(model => model.zeroPython && model.id === recommendedNativeModel)?.id
+      ?? plan.value?.models.find(model => model.zeroPython)?.id)
+  const canInstallSdCppCore = computed(() => {
+    const current = plan.value, core = sdCppCore.value
+    if (locked.value || !currentPlan.value || !current || current.freeBytes === null || !sdCppModelId.value) return false
+    if (!core) return !!selectedModel.value?.zeroPython && current.supported && !current.runtime.installed && runtimeSpaceEnough.value
+    return core.supported && !core.installed && current.freeBytes >= core.requiredBytes
+  })
+  const coreOperation = computed(() => operation.value?.kind === 'install-native-runtime'
+    && plan.value?.models.some(model => model.zeroPython && model.id === operation.value?.modelId) ? operation.value : null)
   const checkpointReady = computed(() => !selectedModel.value?.checkpointFilename || selectedModel.value.checkpointOptional || selectedModel.value.installed || !!checkpointSource.value)
   const canDownload = computed(() => !locked.value && currentPlan.value && reviewed.value
     && (selectedModel.value?.family === 'video'
       ? !selectedModel.value.localVideoImport || plan.value?.runtime.installed
-      : plan.value?.supported && plan.value.runtime.installed)
+      : plan.value?.supported && (selectedModel.value?.zeroPython || plan.value.runtime.installed))
     && selectedModel.value && !selectedModel.value.installed && modelSpaceEnough.value && checkpointReady.value)
   const canActivate = computed(() => !locked.value && currentPlan.value && plan.value?.supported && plan.value.runtime.installed && selectedModel.value?.installed)
   const nativeEnabled = computed(() => currentPlan.value && plan.value?.supported && plan.value.workspaceMatches && plan.value.activeEngine === 'native' && !plan.value.restartRequired && plan.value.runtime.installed && selectedModel.value?.installed)
   const setupRequiredBytes = computed(() => (plan.value?.runtime.installed ? 0 : plan.value?.runtime.requiredBytes ?? 0) + modelRequiredBytes.value)
   const setupSpaceEnough = computed(() => plan.value?.freeBytes !== null && plan.value?.freeBytes !== undefined && plan.value.freeBytes >= setupRequiredBytes.value)
-  const canSetup = computed(() => !locked.value && currentPlan.value && plan.value?.supported && selectedModel.value && reviewed.value && setupSpaceEnough.value && !nativeEnabled.value && checkpointReady.value)
+  const canSetup = computed(() => !locked.value && currentPlan.value && plan.value?.supported && selectedModel.value
+    && (selectedModel.value.zeroPython || reviewed.value) && setupSpaceEnough.value && !nativeEnabled.value && checkpointReady.value)
   const canPrepare = computed(() => !locked.value && currentPlan.value && !preparedPaths.value && runtimeReviewed.value && !!basePython.value.trim() && !!wheelhouse.value.trim())
   const canInspect = computed(() => !locked.value && currentPlan.value && !!sourceDir.value.trim() && !!configured.value.modelsRoot)
   const canImport = computed(() => !locked.value && currentPlan.value && !!inspection.value && importReviewed.value)
@@ -66,11 +82,14 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   let cancelRequest: Promise<void> | null = null
   const local = () => !disposed && isLocalStudioHost()
   const causeText = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请查看控制室日志'
-  async function ensureCurrentWorkspace() {
+  async function ensureCurrentWorkspace(input?: ManagedInferenceInput) {
     const binding = await desktop?.getWorkspace()
     if (binding && (binding.restartRequired || binding.activeRoot !== plan.value?.workspacePath)) {
       workspacePending.value = true; workspaceDraft.value = binding.root; reviewed.value = false; preparedPaths.value = null
       throw new Error('AI 工作区已改变，请重启绘遇后重新检查；当前操作尚未提交')
+    }
+    if (input && (!currentPlan.value || input.workspacePath !== plan.value?.workspacePath || input.planId !== plan.value.planId)) {
+      throw new Error('工作区或下载清单已改变，请重新检查后再准备')
     }
   }
   function workspaceChanged() {
@@ -104,7 +123,9 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       if (!modelId.value) {
         const choices = videoRequested.value ? result.models.filter(model => model.family === 'video') : result.models
         const available = videoRequested.value ? choices.find(model => model.installed) ?? choices.find(model => model.localVideoImport) : undefined
-        const preferred = [requestedModel.value, savedSetupModel(result.workspacePath), available?.id, choices[0]?.id]
+        const defaultModel = videoRequested.value ? choices[0]?.id
+          : choices.find(model => model.id === recommendedNativeModel)?.id ?? choices.find(model => model.zeroPython)?.id ?? choices[0]?.id
+        const preferred = [requestedModel.value, savedSetupModel(result.workspacePath), available?.id, defaultModel]
           .find(id => choices.some(model => model.id === id))
         if (preferred && preferred !== result.selectedModelId) {
           result = await inferenceSetupApi.getPlan(signal, preferred)
@@ -147,7 +168,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       : value.kind === 'download-native-resource' ? `所选资源已完成完整文件校验${value.resourceRoot ? `，保存于 ${value.resourceRoot}` : ''}。回到创作页重新检测资源；若刚修改了模型目录，请先重启绘遇。实际生成效果仍待设备验收。`
       : '原生模型已下载并完成组件校验，接下来启用原生引擎。'
     if (cancelState.value === 'accepted') message.value += ' 取消请求前操作已完成，以此终态为准。'
-    if (value.kind === 'prepare-native-engine') onActivated()
+    if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated()
   }
   async function observe(result: InferenceSetupResult) {
     if (disposed || observing) return
@@ -237,7 +258,18 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   async function selectModel(value: string) {
     if (locked.value) return
     modelId.value = value; hfToken.value = ''; reviewed.value = false
+    syncNativeRunnerModeFromModel(value, true)
     await refreshPlan()
+  }
+  async function selectModelMode(zeroPython: boolean) {
+    if (locked.value || !plan.value || videoRequested.value || !!selectedModel.value?.zeroPython === zeroPython) return
+    setNativeRunnerMode(zeroPython ? 'sdcpp' : 'python')
+    const choices = plan.value.models.filter(model => !!model.zeroPython === zeroPython)
+    const current = modelId.value
+    const match = zeroPython ? `${current}-sdcpp` : current.replace(/-sdcpp$/, '')
+    const next = choices.find(model => model.id === match)
+      ?? choices.find(model => model.id === recommendedNativeModel) ?? choices[0]
+    if (next) await selectModel(next.id)
   }
   async function recheck() {
     if (!local() || checking.value || (busy.value && !operationUncertain.value) || observing) return
@@ -252,7 +284,8 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     busy.value = true; error.value = ''; message.value = ''; cancelState.value = 'idle'; operation.value = null; preparedPaths.value = null
     let posted = false
     try {
-      await ensureCurrentWorkspace()
+      const managed = 'planId' in next.input ? next.input : undefined
+      await ensureCurrentWorkspace(managed)
       const before = await localSetupApi.getOperation()
       if (disposed) return
       if (before.operation?.status === 'running') throw new Error('控制室另有操作正在运行，请等待结束后重试')
@@ -261,7 +294,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       recovery = { id, workspace: workspacePath.value, runtimeId: before.runtimeId }
       await saveSetupRecovery(recovery.workspace, recovery)
       if (disposed) return
-      await ensureCurrentWorkspace()
+      await ensureCurrentWorkspace(managed)
       next.input.operationId = id; posted = true
       hfToken.value = ''
       const result = next.kind === 'prepare-inference-runtime' ? await inferenceSetupApi.prepareRuntime(next.input)
@@ -291,6 +324,13 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     ...(selectedModel.value?.requiresAccess && hfToken.value.trim() ? { hfToken: hfToken.value.trim() } : {}) } }
   async function prepareEngine() { if (local() && canSetup.value) await start({ kind: 'prepare-native-engine', input: { ...managedInput(), modelId: modelId.value } }) }
   async function installRuntime() { if (local() && canInstall.value) await start({ kind: 'install-native-runtime', input: managedInput() }) }
+  async function installSdCppCore() {
+    if (!local() || !canInstallSdCppCore.value || !plan.value || !sdCppModelId.value) return
+    // Both visible core buttons show the runtime license and describe the click as consent.
+    await start({ kind: 'install-native-runtime', input: {
+      workspacePath: plan.value.workspacePath, planId: plan.value.planId, modelId: sdCppModelId.value, reviewed: true,
+    } })
+  }
   async function downloadModel() { if (local() && canDownload.value) await start({ kind: 'download-native-model', input: { ...managedInput(), modelId: modelId.value } }) }
   async function downloadResource() {
     if (local() && canDownloadResource.value) await start({ kind: 'download-native-resource', input: {
@@ -401,7 +441,8 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     disposed = true; workspaceOpenVersion++; planVersion++; inspectionVersion++; planController?.abort(); inspectionController?.abort(); activationController?.abort()
     window.removeEventListener('huiyu:ai-workspace-changed', workspaceChanged)
   })
-  return { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
+  return { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, selectModelMode, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
+    sdCppCore, coreOperation, canInstallSdCppCore, installSdCppCore,
     basePython, wheelhouse, workspacePath, runtimeReviewed, modelId, importModelId, sourceDir, importReviewed, inspection, inspecting, preparedPaths,
     operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelState, operationUncertain,
     workspaceOpen, workspaceDraft, workspaceSaving, workspacePending, workspaceButton, workspaceError,

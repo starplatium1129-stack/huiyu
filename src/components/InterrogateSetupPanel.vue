@@ -6,23 +6,39 @@
     </div>
     <div class="interrogate-status" :data-ready="ready" role="status" aria-live="polite">
       <ArchiveIcon :name="ready ? 'success' : 'info'" />
-      <span>{{ ready ? '已就绪 · 首次使用时加载' : checking ? '正在检查环境…' : running ? '正在准备图片反推…' : readiness.status.value.message }}</span>
+      <span>{{ ready ? runtimeStatus : checking ? '正在检查环境…' : running ? '正在准备图片反推…' : readiness.status.value.message }}</span>
     </div>
     <template v-if="plan">
       <div class="interrogate-location"><span>AI 工作区</span><code>{{ plan.workspacePath }}</code></div>
       <p v-if="workspacePending" class="interrogate-warning" role="status">AI 工作区已更改，请先在<RouterLink :to="{ query: $route.query, hash: '#control-setup' }">首次配置</RouterLink>完成目录切换后再检查。</p>
       <ul v-if="!plan.supported && plan.reasons.length" class="interrogate-reasons"><li v-for="reason in plan.reasons" :key="reason">{{ reason }}</li></ul>
       <p v-else-if="!plan.supported" class="interrogate-warning">当前环境暂不支持自动准备，请检查工作区与设备。</p>
-      <template v-if="!ready">
+      <template v-if="!ready && !onnxUpgrade">
         <dl class="interrogate-budget">
           <div><dt>最多下载</dt><dd>{{ formatSetupBytes(plan.downloadBytes) }}</dd></div>
           <div><dt>所需空间</dt><dd>{{ formatSetupBytes(plan.requiredBytes) }}</dd></div>
           <div><dt>可用空间</dt><dd>{{ plan.freeBytes === null ? '未知' : formatSetupBytes(plan.freeBytes) }}</dd></div>
-          <div><dt>运行显存</dt><dd>≈ 4 GiB</dd></div>
+          <div><dt>运行设备</dt><dd>GPU (WebGPU) / CPU 自动切换</dd></div>
         </dl>
         <p v-if="plan.supported && !enoughSpace" class="interrogate-warning" role="status">空间不足，请释放空间或更换可写目录。</p>
-        <p class="interrogate-hint">独立 Python 与 CUDA 运行库 · 无需 ComfyUI 与重启</p>
+        <p class="interrogate-hint">ONNX Runtime WebGPU（DX12）· 无需 Python、CUDA 或重启</p>
       </template>
+      <section v-if="onnxUpgrade" class="interrogate-upgrade" aria-labelledby="interrogate-upgrade-title">
+        <h3 id="interrogate-upgrade-title">可升级到免 Python GPU 反推（ONNX Runtime WebGPU DX12）</h3>
+        <dl class="interrogate-budget">
+          <div><dt>最多下载</dt><dd>{{ formatSetupBytes(onnxUpgrade.downloadBytes) }}</dd></div>
+          <div><dt>所需空间</dt><dd>{{ formatSetupBytes(onnxUpgrade.requiredBytes) }}</dd></div>
+          <div><dt>可用空间</dt><dd>{{ onnxUpgrade.freeBytes === null ? '未知' : formatSetupBytes(onnxUpgrade.freeBytes) }}</dd></div>
+        </dl>
+        <p id="interrogate-upgrade-hint" class="interrogate-hint">{{ onnxUpgrade.supported ? '无需 Python 或重启 · ' : '' }}保留原有 Python 目录不删除</p>
+        <ul v-if="onnxUpgrade.reasons.length" class="interrogate-reasons"><li v-for="reason in onnxUpgrade.reasons" :key="reason">{{ reason }}</li></ul>
+        <ul class="interrogate-sources"><li v-for="source in onnxUpgrade.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.label }}</a><a v-if="source.licenseUrl" :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}许可，在新窗口打开`">许可</a></li></ul>
+        <div class="interrogate-actions">
+          <button class="btn btn-primary" type="button" :disabled="!canUpgrade" aria-describedby="interrogate-upgrade-hint" @click="prepare(true)">
+            <ArchiveIcon name="download" />{{ busy ? '正在准备…' : '一键升级到免 Python GPU' }}
+          </button>
+        </div>
+      </section>
       <details class="interrogate-details">
         <StudioDisclosureSummary>下载位置与来源</StudioDisclosureSummary>
         <div class="interrogate-detail-content">
@@ -48,7 +64,7 @@
     <div ref="actions" class="interrogate-actions" tabindex="-1" role="group" aria-label="图片反推操作">
       <button v-if="operationUncertain" class="btn btn-primary" type="button" :disabled="submitting || checking" @click="reconcile">继续核对进度</button>
       <button v-else-if="retryAvailable" class="btn btn-primary" type="button" :disabled="busy || checking || otherBusy || workspacePending" @click="retry"><ArchiveIcon name="download" />{{ checking || submitting ? '正在核对…' : '重试并继续下载' }}</button>
-      <button v-else-if="!ready && plan" class="btn btn-primary" type="button" :disabled="!canPrepare" @click="prepare"><ArchiveIcon name="download" />{{ busy ? '正在准备…' : '一键准备' }}</button>
+      <button v-else-if="!ready && plan && !onnxUpgrade" class="btn btn-primary" type="button" :disabled="!canPrepare" @click="prepare()"><ArchiveIcon name="download" />{{ busy ? '正在准备…' : '一键准备' }}</button>
       <button v-if="running" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? '正在取消…' : '取消准备' }}</button>
       <small v-if="running">可以离开此页，后台会继续准备。</small>
     </div>
@@ -80,11 +96,17 @@ function useInterrogateSetup() {
   const running = computed(() => operation.value?.status === 'running')
   const ready = computed(() => !!plan.value?.ready && readiness.available.value)
   const busy = computed(() => submitting.value || running.value)
-  const retryAvailable = computed(() => !ready.value && !running.value && !operationUncertain.value
+  const onnxUpgrade = computed(() => plan.value?.onnxUpgradeAvailable ? plan.value.onnxUpgrade : undefined)
+  const retryAvailable = computed(() => !onnxUpgrade.value && !ready.value && !running.value && !operationUncertain.value
     && (!!error.value || operation.value?.status === 'failed'))
   const enoughSpace = computed(() => plan.value?.freeBytes !== null && plan.value?.freeBytes !== undefined && plan.value.freeBytes >= plan.value.requiredBytes)
-  const canPrepare = computed(() => !!plan.value?.supported && enoughSpace.value && operationChecked.value
-    && !workspacePending.value && !ready.value && !busy.value && !checking.value && !otherBusy.value && !operationUncertain.value)
+  const canSubmit = computed(() => operationChecked.value && !workspacePending.value
+    && !busy.value && !checking.value && !otherBusy.value && !operationUncertain.value)
+  const canPrepare = computed(() => !!plan.value?.supported && enoughSpace.value && !ready.value && canSubmit.value)
+  const canUpgrade = computed(() => {
+    const target = onnxUpgrade.value
+    return !!target?.supported && target.freeBytes !== null && target.freeBytes >= target.requiredBytes && canSubmit.value
+  })
   const canCancel = computed(() => running.value && operation.value?.cancelAllowed === true
     && cancelState.value !== 'pending' && cancelState.value !== 'accepted')
   const desktop = getDesktopCapabilities(), life = new AbortController()
@@ -129,7 +151,8 @@ function useInterrogateSetup() {
           error.value = ''; message.value = '原准备操作已结束，结果未保留；正在重新检查组件。'
           return true
         }
-        if (ready.value && plan.value?.ready) {
+        const upgradeConfirmed = !pending?.input.upgradeToOnnx || plan.value?.runtime.id.includes('webgpu')
+        if (ready.value && upgradeConfirmed) {
           pending = null; operation.value = null; operationUncertain.value = false
           otherBusy.value = value?.status === 'running'; operationChecked.value = true
           error.value = ''; message.value = '反推已就绪，可以直接使用。'
@@ -211,11 +234,14 @@ function useInterrogateSetup() {
     await refresh()
     if (!disposed && canPrepare.value) await prepare()
   }
-  async function prepare() {
-    if (!canPrepare.value || !plan.value || disposed) return
+  async function prepare(upgradeToOnnx = false) {
+    if (!(upgradeToOnnx ? canUpgrade.value : canPrepare.value) || !plan.value || disposed) return
     submitting.value = true; operationVersion++; error.value = ''; message.value = ''; cancelState.value = 'idle'
     let posted = false
-    const input: InterrogateSetupInput = { workspacePath: plan.value.workspacePath, planId: plan.value.planId, reviewed: true }
+    const input: InterrogateSetupInput = {
+      workspacePath: plan.value.workspacePath, planId: plan.value.planId, reviewed: true,
+      ...(upgradeToOnnx ? { upgradeToOnnx: true } : {}),
+    }
     try {
       const binding = await desktop?.getWorkspace()
       if (disposed) return
@@ -267,12 +293,19 @@ function useInterrogateSetup() {
     window.removeEventListener('huiyu:ai-workspace-changed', workspaceChanged)
     // Detach HTTP/polling only. The accepted installation belongs to the runtime.
   })
-  return { plan, operation, readiness, checking, submitting, running, busy, ready, enoughSpace, canPrepare, canCancel, retryAvailable, retry,
+  return { plan, operation, readiness, checking, submitting, running, busy, ready, enoughSpace, canPrepare, canCancel, onnxUpgrade, canUpgrade, retryAvailable, retry,
     otherBusy, workspacePending, operationUncertain, cancelState, error, message, initialize, refresh, reconcile, prepare, cancel }
 }
 
 const { plan, operation, readiness, checking, submitting, running, busy, ready, enoughSpace, canPrepare, canCancel,
-  otherBusy, workspacePending, operationUncertain, cancelState, error, message, initialize, refresh, reconcile, prepare, cancel, retryAvailable, retry } = useInterrogateSetup()
+  onnxUpgrade, canUpgrade, otherBusy, workspacePending, operationUncertain, cancelState, error, message, initialize, refresh, reconcile, prepare, cancel, retryAvailable, retry } = useInterrogateSetup()
+const runtimeStatus = computed(() => {
+  const id = plan.value?.runtime.id
+  if (plan.value?.legacyPythonActive || id === 'pixai-python') return '已就绪 · 旧版 Python 环境'
+  if (id?.includes('webgpu')) return '已就绪 · 免 Python GPU（WebGPU ONNX）· 首次使用时加载'
+  if (id?.includes('1.24.4')) return '已就绪 · 免 Python CPU（旧版 ONNX 1.24.4）'
+  return '已就绪 · 首次使用时加载'
+})
 const paths = computed(() => plan.value ? [
   { label: '运行库', path: plan.value.paths.runtimeRoot }, { label: '反推模型', path: plan.value.paths.modelRoot },
   { label: '模型依赖', path: plan.value.paths.depsRoot }, { label: '下载缓存', path: plan.value.paths.cacheRoot },
@@ -305,6 +338,8 @@ onMounted(() => { void initialize() })
 
 <style scoped>
 .interrogate-setup { display:grid; gap:var(--s-4); margin-bottom:var(--s-5); color:var(--text-primary); min-width:0; }
+.interrogate-upgrade { display:grid; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-elevated); }
+.interrogate-upgrade h3 { margin:0; font-size:var(--fs-label); color:var(--text-primary); }
 .interrogate-heading, .interrogate-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-3); }
 .interrogate-heading { justify-content:space-between; }
 .interrogate-heading .panel-heading { margin:0 0 var(--s-2); }

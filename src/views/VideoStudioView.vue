@@ -18,6 +18,8 @@
         :class="{ active: selectedMode === mode.id }"
         :aria-pressed="selectedMode === mode.id"
         :disabled="submitting"
+        @pointerenter="mode.id === 'shots' && prewarmShots()"
+        @focus="mode.id === 'shots' && prewarmShots()"
         @click="changeMode(mode.id)"
       >
         <span class="video-mode-icon studio-control-icon"><ArchiveIcon :name="mode.icon" /></span>
@@ -60,7 +62,7 @@
     />
     <div class="video-workspace" data-route-arrive :class="{ 'video-workspace--shots': selectedMode === 'shots' }" v-content-motion:up="selectedMode">
       <div class="video-creation-column">
-        <KeepAlive><AsyncPanel v-if="selectedMode === 'shots'" :loader="loadShotListEditor" label="分镜工作台" v-slot="{ component }"><component :is="component" :status="status" /></AsyncPanel></KeepAlive>
+        <KeepAlive><AsyncPanel v-if="selectedMode === 'shots'" :loader="loadShotListEditor" cache-key="video:shots" label="分镜工作台" v-slot="{ component }"><component :is="component" :status="status" /></AsyncPanel></KeepAlive>
         <template v-if="selectedMode !== 'shots'">
         <section v-if="selectedMode === 'image' || selectedMode === 'first-last-frame'" id="video-frames" class="video-panel video-first-frame-panel">
           <div class="video-panel-heading video-panel-heading--compact">
@@ -344,14 +346,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, onDeactivated } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, onDeactivated } from 'vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
+import { prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 const loadShotListEditor = () => import('@/components/video/ShotListEditor.vue')
+function prewarmShots() { prefetchAsyncPanel(loadShotListEditor, 'video:shots') }
+let stopShotsPrewarm = () => {}
+onMounted(() => { stopShotsPrewarm = scheduleIdlePrewarm([prewarmShots], 180, 80) })
+onUnmounted(() => stopShotsPrewarm())
 import VideoDraftNotice from '@/components/video/VideoDraftNotice.vue'
 import VideoEnvironmentDrawer from '@/components/video/VideoEnvironmentDrawer.vue'
 import VideoGenerationBar from '@/components/video/VideoGenerationBar.vue'
