@@ -5,8 +5,11 @@ use std::sync::Mutex;
 
 #[path = "window_geometry.rs"]
 mod geometry;
-pub use geometry::{clamp_bounds_to_work_areas, normalize_companion_bounds, physical_to_logical_bounds,
-    restore_window_placement, DisplayWorkArea, WindowPlacement};
+pub use geometry::{
+    clamp_bounds_to_work_areas, physical_to_logical_bounds,
+    restore_companion_placement, restore_window_placement, DisplayWorkArea, WindowPlacement,
+    COMPANION_DEFAULT_SIZE, COMPANION_MAX_SIZE, COMPANION_MIN_SIZE,
+};
 
 /// 与 Electron 版 windowState.ts 完全一致的 JSON 文件格式与语义，
 /// 保证升级迁移后数据无缝可用。
@@ -56,7 +59,7 @@ impl Default for CompanionPreferences {
     }
 }
 
-const DEFAULT_BOUNDS: WindowBounds = WindowBounds { x: 24, y: 80, width: 480, height: 680 };
+pub const DEFAULT_BOUNDS: WindowBounds = WindowBounds { x: 24, y: 80, width: COMPANION_DEFAULT_SIZE.0, height: COMPANION_DEFAULT_SIZE.1 };
 
 // Geometry and zoom can be saved from different IPC/window callbacks. Serialize
 // read-modify-write so neither callback discards the other's JSON fields.

@@ -8,7 +8,7 @@ use std::{
     time::{Duration, Instant},
 };
 use tauri::{AppHandle, Emitter, Manager};
-use crate::window_state::{save_window_bounds, save_window_presentation, WindowBounds};
+use crate::window_state::{save_window_bounds, save_window_presentation, WindowBounds, COMPANION_MAX_SIZE};
 
 struct Snapshot {
     bounds: Option<(WindowBounds, WindowBounds)>,
@@ -106,8 +106,11 @@ pub fn changed(app: &AppHandle, label: &str) {
         _ => return,
     };
     let Some(window) = app.get_webview_window(label) else { return };
-    let maximized = if label == "companion" { None } else {
-        if window.is_minimized().unwrap_or(true) || window.is_fullscreen().unwrap_or(true) { return; }
+    if window.is_minimized().unwrap_or(true) || window.is_fullscreen().unwrap_or(true) { return; }
+    let maximized = if label == "companion" {
+        if window.is_maximized().unwrap_or(false) { return; }
+        None
+    } else {
         let Ok(value) = window.is_maximized() else { return };
         Some(value)
     };
@@ -115,6 +118,12 @@ pub fn changed(app: &AppHandle, label: &str) {
         crate::main_shared::persisted_webview_bounds(&window)
     };
     if label == "companion" {
+        // Never persist an Aero-Snapped or abnormally stretched pet size.
+        if let Some((logical, _)) = &bounds {
+            if logical.width > COMPANION_MAX_SIZE.0 || logical.height > COMPANION_MAX_SIZE.1 {
+                return;
+            }
+        }
         if let Some((_, physical)) = &bounds { let _ = window.emit("aics:window-bounds", physical); }
     }
     app.state::<WindowStateWriter>().schedule(file.clone(), Snapshot { bounds, maximized });

@@ -11,6 +11,7 @@ const MENU_SHOW_COMPANION: &str = "show_companion";
 const MENU_OPEN_CHAT: &str = "open_chat";
 const MENU_OPEN_ATELIER: &str = "open_atelier";
 const MENU_COMPANION_SETTINGS: &str = "companion_settings";
+const MENU_RESET_COMPANION_BOUNDS: &str = "reset_companion_bounds";
 const MENU_TOGGLE_ALWAYS_ON_TOP: &str = "toggle_always_on_top";
 const MENU_TOGGLE_PASSTHROUGH: &str = "toggle_passthrough";
 const MENU_TOGGLE_AUTOSTART: &str = "toggle_autostart";
@@ -55,6 +56,9 @@ pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
                 MENU_COMPANION_SETTINGS => {
                     crate::companion_window::show(app, true, true);
                     crate::desktop_shell::publish_companion(app);
+                }
+                MENU_RESET_COMPANION_BOUNDS => {
+                    crate::main_shared::reset_companion_bounds(app);
                 }
                 MENU_TOGGLE_ALWAYS_ON_TOP => {
                     crate::bridge::toggle_always_on_top(app.clone(), state);
@@ -115,6 +119,7 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     let open_chat = MenuItem::with_id(app, MENU_OPEN_CHAT, "打开聊天", true, None::<&str>)?;
     let open_atelier = MenuItem::with_id(app, MENU_OPEN_ATELIER, "打开绘图画室", true, None::<&str>)?;
     let companion_settings = MenuItem::with_id(app, MENU_COMPANION_SETTINGS, "切换桌面角色与设置", true, None::<&str>)?;
+    let reset_companion_bounds = MenuItem::with_id(app, MENU_RESET_COMPANION_BOUNDS, "重置桌面角色位置与大小", true, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
     let toggle_top = MenuItem::with_id(
         app,
@@ -144,6 +149,7 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         .item(&open_chat)
         .item(&open_atelier)
         .item(&companion_settings)
+        .item(&reset_companion_bounds)
         .item(&separator)
         .item(&toggle_top)
         .item(&toggle_passthrough)

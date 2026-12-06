@@ -5,9 +5,9 @@ use tauri::{AppHandle, Emitter, Manager, WebviewWindowBuilder};
 use crate::paths::DesktopPaths;
 use crate::state::AppState;
 use crate::window_state::{
-    load_window_bounds, load_window_presentation, normalize_companion_bounds, physical_to_logical_bounds,
-    restore_window_placement, save_window_bounds, DisplayWorkArea,
-    WindowBounds, WindowPlacement,
+    load_window_bounds, load_window_presentation, physical_to_logical_bounds,
+    restore_companion_placement, restore_window_placement, save_window_bounds, DisplayWorkArea,
+    WindowBounds, WindowPlacement, COMPANION_MAX_SIZE, COMPANION_MIN_SIZE, DEFAULT_BOUNDS,
 };
 
 pub const ATELIER_MIN_SIZE: (i64, i64) = (480, 360);
@@ -33,8 +33,24 @@ pub fn normalize_atelier_path(value: Option<&str>) -> String {
 
 pub fn companion_bounds(app: &AppHandle, state: &AppState) -> WindowPlacement {
     let (saved, physical) = load_window_bounds(&state.paths.companion_window_file, None);
-    let logical = if physical.is_none() { normalize_companion_bounds(&saved) } else { saved };
-    restore_window_placement(&logical, physical.as_ref(), &display_work_areas(app), None)
+    restore_companion_placement(&saved, physical.as_ref(), &display_work_areas(app))
+}
+
+pub fn reset_companion_bounds(app: &AppHandle) {
+    let state = app.state::<AppState>();
+    let placement = restore_companion_placement(&DEFAULT_BOUNDS, None, &display_work_areas(app));
+    save_window_bounds(&state.paths.companion_window_file, &placement.logical, Some(&placement.physical));
+    if let Some(window) = app.get_webview_window("companion") {
+        let _ = window.unmaximize();
+        if let Err(error) = apply_window_placement(&window, &placement) {
+            state.warn(&format!("reset companion bounds failed: {error}"));
+        }
+        if let Some(bounds) = webview_bounds(&window) {
+            let _ = window.emit("aics:window-bounds", bounds);
+        }
+        crate::chat_dock::follow(app);
+        crate::webview_memory::refresh(&window);
+    }
 }
 
 pub fn atelier_bounds(app: &AppHandle, state: &AppState) -> WindowPlacement {
@@ -246,7 +262,12 @@ pub fn create_companion_window(app: &AppHandle, gateway_url: &str) -> tauri::Res
         .title("绘遇 Companion")
         .inner_size(bounds.width as f64, bounds.height as f64)
         .position(bounds.x as f64, bounds.y as f64)
-        .min_inner_size(360.0_f64.min(bounds.width as f64), 480.0_f64.min(bounds.height as f64))
+        .min_inner_size(
+            (COMPANION_MIN_SIZE.0 as f64).min(bounds.width as f64),
+            (COMPANION_MIN_SIZE.1 as f64).min(bounds.height as f64),
+        )
+        .max_inner_size(COMPANION_MAX_SIZE.0 as f64, COMPANION_MAX_SIZE.1 as f64)
+        .maximizable(false)
         .transparent(true)
         .background_color(tauri::window::Color(0, 0, 0, 0))
         .focused(false)
@@ -256,6 +277,9 @@ pub fn create_companion_window(app: &AppHandle, gateway_url: &str) -> tauri::Res
         .build()?;
     crate::webview_memory::install(&win);
     if let Err(error) = apply_window_placement(&win, &placement) { state.warn(&format!("restore companion bounds failed: {error}")); }
+    // Rewrite any normalized/corrupted companion-window.json immediately so a healed
+    // placement persists even if the app exits before the next move.
+    save_window_bounds(&state.paths.companion_window_file, bounds, Some(&placement.physical));
     #[cfg(windows)]
     if let Err(error) = crate::window_icon::set_window_icons(&win) { state.warn(&format!("set companion icons failed: {error}")); }
     if let Some(bounds) = webview_bounds(&win) {

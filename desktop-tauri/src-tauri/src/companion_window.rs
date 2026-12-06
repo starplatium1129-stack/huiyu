@@ -326,11 +326,35 @@ fn align_grab(hwnd: HWND, grab: ViewportPoint, target: POINT) -> Result<(), Stri
     Ok(())
 }
 
+fn logical_window_size(window: &WebviewWindow) -> Option<(f64, f64)> {
+    let size = window.inner_size().ok()?;
+    let scale = window.scale_factor().ok().filter(|s| s.is_finite() && *s > 0.0).unwrap_or(1.0);
+    Some((f64::from(size.width) / scale, f64::from(size.height) / scale))
+}
+
+fn restore_pet_size_if_snapped(window: &WebviewWindow, original_logical: Option<(f64, f64)>) {
+    if window.is_maximized().unwrap_or(false) {
+        let _ = window.unmaximize();
+    }
+    let Some((orig_w, orig_h)) = original_logical else { return; };
+    let Some((curr_w, curr_h)) = logical_window_size(window) else { return; };
+    // Dragging moves the pet; it must never let Windows Aero Snap stretch the pet
+    // to full height or half-screen width. Restore the pre-drag logical size on
+    // the destination monitor's DPI scale while keeping the dragged position.
+    if (curr_w - orig_w).abs() > 2.0 || (curr_h - orig_h).abs() > 2.0 {
+        let scale = window.scale_factor().ok().filter(|s| s.is_finite() && *s > 0.0).unwrap_or(1.0);
+        let target_w = (orig_w * scale).round().max(1.0) as u32;
+        let target_h = (orig_h * scale).round().max(1.0) as u32;
+        let _ = window.set_size(tauri::PhysicalSize::new(target_w, target_h));
+    }
+}
+
 fn move_window(window: &WebviewWindow, request: WindowMove) -> Result<bool, String> {
     let hwnd = window.hwnd().map_err(|error| error.to_string())?.0;
     if unsafe { IsWindowVisible(hwnd) } == 0 { return Ok(true); }
     let pet = window.label() == "companion";
     let state = window.state::<AppState>();
+    let original_logical = if pet { logical_window_size(window) } else { None };
     if pet {
         {
             let mut input = state.companion_input.recover_lock();
@@ -340,6 +364,7 @@ fn move_window(window: &WebviewWindow, request: WindowMove) -> Result<bool, Stri
     }
     let result = perform_move(hwnd, request, pet);
     if pet {
+        restore_pet_size_if_snapped(window, original_logical);
         state.companion_input.recover_lock().moving = false;
         if matches!(result, Ok(true)) { crate::window_persistence::changed(window.app_handle(), "companion"); }
     }
