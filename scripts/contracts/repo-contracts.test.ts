@@ -16,7 +16,16 @@ import {
   collectUiContractViolations,
 } from '../maintenance/lint-ui-contracts.ts';
 import { compilePromptRecipe } from '../../src/utils/promptRecipe.ts';
-import { analyzeParts, formatNightSceneDaylight, nightSceneDaylightHits } from '../../src/utils/promptDiagnostics.ts';
+import { analyzeParts, formatNightSceneDaylight, mutualGroupWithCategory, nightSceneDaylightHits } from '../../src/utils/promptDiagnostics.ts';
+import {
+  POSE_FAMILIES,
+  THIN_ANIMA_CAPTION_CHARS,
+  THIN_CAPTION_EXEMPT_IDS,
+  catalogBlueprintPoseIssues,
+  openLegSynonymGroups,
+  sceneTagPoseIssues,
+  thinAnimaCaptionIssues,
+} from '../lib/blueprint-pose-contracts.ts';
 import { MOSS_NEGATIVE } from '../../src/utils/mossPrompt.ts';
 import type { ModelProfile } from '../../src/utils/promptPolicy.ts';
 import type { PopularCharacter, PopularOutfit } from '../../src/types/character.ts';
@@ -400,4 +409,112 @@ test('night blueprints reject daylight lighting that earlier cleanups deleted by
     if (hits.length) issues.push(`${String(bp.id)}: ${formatNightSceneDaylight(hits)}`);
   }
   assert.deepEqual(issues, []);
+});
+
+test('sceneTags pose families stay inside prompt tokens, and thin Anima captions cover strong poses', () => {
+  for (const family of POSE_FAMILIES) {
+    for (const token of family.tokens) {
+      const hit = mutualGroupWithCategory(token);
+      assert.equal(hit?.category, 'pose', token);
+      assert.equal(hit?.group, family.name, token);
+    }
+  }
+
+  const makimaBefore = sceneTagPoseIssues({
+    id: 'makima_lingerie_whisper',
+    sceneTags: ['standing', 'window', 'rain_on_glass'],
+    promptTokens: ['sitting', 'crossed legs', 'hands clasped'],
+  });
+  assert.equal(makimaBefore.length, 1);
+  assert.match(makimaBefore[0], /站姿/);
+  assert.deepEqual(sceneTagPoseIssues({
+    id: 'makima_lingerie_whisper',
+    sceneTags: ['sitting', 'window'],
+    promptTokens: ['sitting', 'crossed legs'],
+  }), []);
+
+  const platinumBefore = sceneTagPoseIssues({
+    id: 'platinum_sniper_dawn_vantage',
+    sceneTags: ['standing', 'kneeling', 'holding bow'],
+    promptTokens: ['kneeling', 'holding bow', 'aiming'],
+  });
+  assert.equal(platinumBefore.length, 1);
+  assert.match(platinumBefore[0], /站姿/);
+  assert.deepEqual(sceneTagPoseIssues({
+    id: 'platinum_sniper_dawn_vantage',
+    sceneTags: ['kneeling', 'holding bow'],
+    promptTokens: ['kneeling', 'holding bow'],
+  }), []);
+
+  assert.deepEqual(sceneTagPoseIssues({
+    id: 'wuwa_chisa_sc05',
+    sceneTags: ['seiza', 'kneeling', 'holding teacup'],
+    promptTokens: ['kneeling', 'seiza', 'holding ceramic tea bowl'],
+  }), [], 'seiza together with kneeling is one tea-ceremony pose when both are in the tokens');
+  assert.deepEqual(sceneTagPoseIssues({
+    id: 'shinobu_mansion_breakfast_morning',
+    sceneTags: ['kneeling', 'seiza'],
+    promptTokens: ['seiza', 'hands together'],
+  }), []);
+  assert.deepEqual(sceneTagPoseIssues({
+    id: 'suzuran_arknights_tea_pouring',
+    sceneTags: ['kneeling'],
+    promptTokens: ['seiza'],
+  }), []);
+  assert.equal(sceneTagPoseIssues({
+    id: 'mash_kyrielight_lingerie_whisper',
+    sceneTags: ['sitting'],
+    promptTokens: ['kneeling'],
+  }).length, 1, 'generic sitting is not seiza and still disagrees with kneeling');
+  assert.deepEqual(sceneTagPoseIssues({
+    id: 'angelina_arknights_flower_delivery',
+    sceneTags: ['standing'],
+    promptTokens: ['holding bouquet'],
+  }), [], 'tags may name a pose when the tokens name none');
+
+  const rossy = {
+    id: 'rossy_arknights_r18_bunk_spread_grease_stain',
+    sceneTags: ['bed', 'on_back', 'spread_legs', 'full_nude'],
+    promptTokens: ['nude', 'on back', 'spread legs', 'knees up', 'grease stain', 'cot', 'stretching', 'knees apart', 'looking up'],
+    animaCaption: 'She looks upward from the workshop cot beneath the small bedside lamp.',
+  };
+  const rossyGaps = thinAnimaCaptionIssues(rossy);
+  assert.equal(rossyGaps.length, 1);
+  assert.match(rossyGaps[0], /on_back:on back/);
+  assert.match(rossyGaps[0], /open_leg:spread legs\/knees up\/knees apart/);
+  assert.match(rossyGaps[0], /stretching:stretching/);
+  assert.deepEqual(sceneTagPoseIssues(rossy), []);
+
+  const stacked = 'Knees up, knees apart, and spread legs fill the cot under the lamp.';
+  assert.ok(stacked.length <= THIN_ANIMA_CAPTION_CHARS);
+  assert.equal(openLegSynonymGroups(stacked), 3);
+  const stackedIssues = thinAnimaCaptionIssues({
+    id: 'stacked_open_leg_caption',
+    promptTokens: ['smile'],
+    animaCaption: stacked,
+  });
+  assert.equal(stackedIssues.length, 1);
+  assert.match(stackedIssues[0], /开腿近义词/);
+  assert.deepEqual(thinAnimaCaptionIssues({
+    id: 'stacked_open_leg_caption',
+    promptTokens: ['on back', 'spread legs', 'knees up'],
+    animaCaption: 'Lying on her back with her knees raised, she looks up from the cot.',
+  }), []);
+
+  const longOmission = `${'She watches the lamp. '.repeat(8)}She looks upward from the cot.`;
+  assert.ok(longOmission.length > THIN_ANIMA_CAPTION_CHARS);
+  assert.deepEqual(thinAnimaCaptionIssues({
+    id: 'long_caption',
+    promptTokens: ['on back', 'spread legs', 'from above'],
+    animaCaption: longOmission,
+  }), []);
+
+  const records = catalogSnapshot.read(ROOT);
+  assert.ok(records && records.length > 0);
+  const blueprints = (catalogSnapshot.views(records).blueprints ?? []) as Array<Record<string, unknown>>;
+  assert.ok(blueprints.length > 0, 'scene blueprints present');
+  const liveRossy = blueprints.find(bp => bp.id === THIN_CAPTION_EXEMPT_IDS[0]);
+  assert.ok(liveRossy, 'rossy fixture blueprint is present and untouched by this contract gate');
+  assert.ok(thinAnimaCaptionIssues(liveRossy).length > 0, 'the exempt rossy caption is still the known thin-pose failure');
+  assert.deepEqual(catalogBlueprintPoseIssues(blueprints), []);
 });
