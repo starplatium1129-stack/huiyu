@@ -152,7 +152,7 @@ pub(super) fn adapter_request(
         input["mossSampler"] = json!(plan.input["mossSampler"].as_str().unwrap_or("euler"));
         input["mossAcceleration"] = plan.input["mossAcceleration"].clone();
         input["mossSpectrumFlexWindow"] =
-            json!(plan.input["mossSpectrumFlexWindow"].as_f64().unwrap_or(0.5));
+            json!(plan.input["mossSpectrumFlexWindow"].as_f64().unwrap_or(0.0));
         input["mossTextPrecision"] =
             json!(plan.input["mossTextPrecision"].as_str().unwrap_or("bf16"));
         input["mossCompile"] = json!(plan.input["mossCompile"] == true);

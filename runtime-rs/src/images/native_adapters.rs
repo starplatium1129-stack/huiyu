@@ -136,7 +136,7 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         }
     };
     let moss_flex_window = match raw.get("mossSpectrumFlexWindow") {
-        None => 0.5,
+        None => 0.0,
         Some(value) if spec["family"] == "moss-image" => value
             .as_f64()
             .filter(|value| value.is_finite() && (0.0..=2.0).contains(value))
@@ -333,7 +333,7 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
             .transpose()?;
         input["teaCache"] = json!(tea_cache);
         if tea_cache {
-            input["teaCacheThresh"] = threshold.unwrap_or_else(|| json!(0.20));
+            input["teaCacheThresh"] = threshold.unwrap_or_else(|| json!(0.10));
         }
         validate_mask(raw, &mut input)?;
         validate_hires(raw, spec, &mut input)?;

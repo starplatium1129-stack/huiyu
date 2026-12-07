@@ -17,7 +17,7 @@ export function mossSamplingDefaults(modelId: string, sampler: MossSampler) {
 }
 export type MossAcceleration = 'off' | 'spectrum' | 'spectrum-adaptive'
 export const MOSS_DEFAULT_ACCELERATION = 'spectrum'
-export const MOSS_DEFAULT_FLEX_WINDOW = 0.5
+export const MOSS_DEFAULT_FLEX_WINDOW = 0
 export const isMossAcceleration = (value: unknown): value is MossAcceleration =>
   value === 'off' || value === 'spectrum' || value === 'spectrum-adaptive'
 const mossV11License = 'https://civitai.com/models/3015023?modelVersionId=3434952'

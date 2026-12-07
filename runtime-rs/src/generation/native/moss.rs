@@ -51,9 +51,13 @@ mod tests {
     #[test]
     fn validates_sd_cpp_spectrum_evidence() {
         let evidence = json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-            "warmupSteps":6,"windowSize":2,"flexWindow":0.75,"stopPercent":0.90,
+            "warmupSteps":8,"windowSize":2,"flexWindow":0.00,"stopPercent":0.80,
             "performanceVerified":false,"qualityVerified":false});
         assert_eq!(acceleration(&evidence), Some(evidence.clone()));
+        let legacy = json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
+            "warmupSteps":6,"windowSize":2,"flexWindow":0.75,"stopPercent":0.90,
+            "performanceVerified":false,"qualityVerified":false});
+        assert_eq!(acceleration(&legacy), Some(legacy));
         for (key, value) in [
             ("flexWindow", json!(-0.01)),
             ("flexWindow", json!(2.01)),
@@ -108,14 +112,17 @@ pub(super) fn acceleration(value: &Value) -> Option<Value> {
         "sd-cpp-spectrum" => {
             let warmup = value["warmupSteps"]
                 .as_u64()
-                .filter(|w| matches!(*w, 3 | 4 | 6))?;
-            if value["effective"] != "spectrum" || value["stopPercent"].as_f64()? != 0.90
+                .filter(|w| matches!(*w, 3 | 4 | 6 | 8))?;
+            let stop = value["stopPercent"]
+                .as_f64()
+                .filter(|s| (*s - 0.80).abs() < 1e-6 || (*s - 0.90).abs() < 1e-6)?;
+            if value["effective"] != "spectrum"
                 || value["performanceVerified"] != false || value["qualityVerified"] != false
             {
                 return None;
             }
             let mut out = json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-                "warmupSteps":warmup,"windowSize":2,"flexWindow":flex,"stopPercent":0.90,
+                "warmupSteps":warmup,"windowSize":2,"flexWindow":flex,"stopPercent":stop,
                 "performanceVerified":false,"qualityVerified":false});
             if let Some(fast_cfg) = value.get("fastCfg").and_then(Value::as_bool) {
                 out["fastCfg"] = json!(fast_cfg);

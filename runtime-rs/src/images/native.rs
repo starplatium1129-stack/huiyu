@@ -755,7 +755,7 @@ mod tests {
             assert_eq!(entry["teaCacheProfile"]["readiness"], "builtin");
             assert_eq!(entry["teaCacheProfile"]["policy"], "sd-cpp-easycache");
             assert_eq!(entry["defaults"]["teaCache"], true);
-            assert_eq!(entry["defaults"]["teaCacheThresh"], 0.2);
+            assert_eq!(entry["defaults"]["teaCacheThresh"], 0.1);
             assert_eq!(entry["capabilities"]["hires"], true);
             assert_eq!(entry["capabilities"]["hiresUpscalers"], available_upscalers);
 
@@ -814,10 +814,10 @@ mod tests {
         let mut raw = json!({"modelId":"anima-base-v1.0-sdcpp","prompt":"art","width":512,"height":512});
         let defaults = native_adapters::validate(&raw, "anima").unwrap();
         assert_eq!(defaults["teaCache"], true);
-        assert_eq!(defaults["teaCacheThresh"], 0.2);
+        assert_eq!(defaults["teaCacheThresh"], 0.1);
 
         raw["teaCache"] = json!(true);
-        assert_eq!(native_adapters::validate(&raw, "anima").unwrap()["teaCacheThresh"], 0.2);
+        assert_eq!(native_adapters::validate(&raw, "anima").unwrap()["teaCacheThresh"], 0.1);
         for threshold in [0.0, 0.10, 0.12, 1.0] {
             raw["teaCacheThresh"] = json!(threshold);
             let input = native_adapters::validate(&raw, "anima").unwrap();

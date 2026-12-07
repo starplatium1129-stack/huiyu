@@ -1840,7 +1840,7 @@ fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) -> u64 {
 
 fn moss_spectrum_warmup(steps: u64) -> u64 {
     if steps >= 26 {
-        6
+        8
     } else {
         4
     }
@@ -1850,7 +1850,7 @@ fn spectrum_flex(data: &Value) -> f64 {
     data["mossSpectrumFlexWindow"]
         .as_f64()
         .filter(|v| v.is_finite())
-        .unwrap_or(0.50)
+        .unwrap_or(0.00)
         .clamp(0.0, 2.0)
 }
 
@@ -1858,7 +1858,7 @@ fn easycache_threshold(data: &Value) -> f64 {
     data["teaCacheThresh"]
         .as_f64()
         .filter(|v| v.is_finite())
-        .unwrap_or(0.20)
+        .unwrap_or(0.10)
         .clamp(0.0, 1.0)
 }
 
@@ -1935,17 +1935,17 @@ fn image_payload(
         let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
         let warmup = moss_spectrum_warmup(steps);
         payload["cache_mode"] = json!("spectrum");
-        payload["cache_option"] = json!(format!("warmup={warmup},window=2,flex={flex:.2},stop=0.90"));
+        payload["cache_option"] = json!(format!("warmup={warmup},window=2,flex={flex:.2},stop=0.80"));
     }
     if spec["family"] == "anima" {
         if data["teaCache"] == true {
             let threshold = easycache_threshold(data);
             let (start, end) = if threshold >= 0.18 {
-                (0.07, 0.98)
+                (0.10, 0.85)
             } else if threshold >= 0.14 {
-                (0.12, 0.95)
+                (0.12, 0.80)
             } else {
-                (0.15, 0.95)
+                (0.15, 0.80)
             };
             payload["cache_mode"] = json!("easycache");
             payload["cache_option"] = json!(format!("threshold={threshold:.3},start={start:.2},end={end:.2}"));
@@ -2103,7 +2103,7 @@ async fn execute_image(
             let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
             let warmup = moss_spectrum_warmup(steps);
             json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-                "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.90,
+                "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.80,
                 "performanceVerified":false,"qualityVerified":false})
         } else {
             json!({"algorithm":"off","requested":false})
@@ -3400,7 +3400,7 @@ mod tests {
         let mut request = json!({"input":{"prompt":"art","mossAcceleration":"spectrum","mossSpectrumFlexWindow":0.75}});
         let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
         assert_eq!(payload["cache_mode"], "spectrum");
-        assert_eq!(payload["cache_option"], "warmup=6,window=2,flex=0.75,stop=0.90");
+        assert_eq!(payload["cache_option"], "warmup=8,window=2,flex=0.75,stop=0.80");
         assert!(payload["sample_params"].get("cache_mode").is_none());
 
         request["input"]["mossAcceleration"] = json!("off");
@@ -3410,11 +3410,11 @@ mod tests {
 
         request["input"]["mossAcceleration"] = json!("spectrum");
         request["input"]["steps"] = json!(30);
-        request["input"]["mossSpectrumFlexWindow"] = json!(0.50);
+        request["input"]["mossSpectrumFlexWindow"] = json!(0.00);
         let payload = image_payload(&request, spec, vec![], &[], true).unwrap();
         assert_eq!(payload["sample_params"]["sample_method"], "euler");
         assert_eq!(payload["sample_params"]["sample_steps"], 30);
-        assert_eq!(payload["cache_option"], "warmup=6,window=2,flex=0.50,stop=0.90");
+        assert_eq!(payload["cache_option"], "warmup=8,window=2,flex=0.00,stop=0.80");
         assert_eq!(moss_staged_budget_gib(Some(16 << 30), 8), 12);
         assert_eq!(moss_staged_budget_gib(Some(12 << 30), 8), 8);
     }
@@ -3446,15 +3446,15 @@ mod tests {
         let mut request = json!({"input":{"prompt":"art","teaCache":true}});
         let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
         assert_eq!(payload["cache_mode"], "easycache");
-        assert_eq!(payload["cache_option"], "threshold=0.200,start=0.07,end=0.98");
+        assert_eq!(payload["cache_option"], "threshold=0.100,start=0.15,end=0.80");
         assert!(payload["sample_params"].get("cache_mode").is_none());
 
         for (threshold, expected) in [
-            (0.10, "threshold=0.100,start=0.15,end=0.95"),
-            (0.12, "threshold=0.120,start=0.15,end=0.95"),
-            (0.15, "threshold=0.150,start=0.12,end=0.95"),
-            (0.18, "threshold=0.180,start=0.07,end=0.98"),
-            (0.20, "threshold=0.200,start=0.07,end=0.98"),
+            (0.10, "threshold=0.100,start=0.15,end=0.80"),
+            (0.12, "threshold=0.120,start=0.15,end=0.80"),
+            (0.15, "threshold=0.150,start=0.12,end=0.80"),
+            (0.18, "threshold=0.180,start=0.10,end=0.85"),
+            (0.20, "threshold=0.200,start=0.10,end=0.85"),
         ] {
             request["input"]["teaCacheThresh"] = json!(threshold);
             let payload = image_payload(&request, spec, vec![], &[], false).unwrap();

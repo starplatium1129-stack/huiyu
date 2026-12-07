@@ -185,14 +185,14 @@ mod guide {
             "teaCache": {
                 "family": "anima",
                 "teaCache": {"type": "boolean", "default": true},
-                "teaCacheThresh": {"min": 0, "max": 1, "default": 0.2, "pythonDefault": 0.1},
-                "usage": "目录或自定义出图均可用。sd.cpp 零 Python 版走 EasyCache（默认 0.20，0.15 更保真），Python 版走 TeaCache（默认 0.10）；false 或阈值 0 停用加速。整批可传顶层默认值，每项可覆盖；混合模型时只在 Anima 项内传。"
+                "teaCacheThresh": {"min": 0, "max": 1, "default": 0.1, "pythonDefault": 0.1},
+                "usage": "目录或自定义出图均可用。sd.cpp 零 Python 版走 EasyCache（默认 0.10，尾步自动保留 20% 完整收口；0.15 略提速），Python 版走 TeaCache（默认 0.10）；false 或阈值 0 停用加速。整批可传顶层默认值，每项可覆盖；混合模型时只在 Anima 项内传。"
             },
             "moss": {
                 "mossSampler": ["euler", "er-sde"],
                 "mossAcceleration": ["off", "spectrum", "spectrum-adaptive"],
                 "mossSpectrumFlexWindow": {"min": 0, "max": 2},
-                "usage": "默认 Euler、50 步、CFG 3.5、Spectrum 0.5；er-sde 预览默认 25 步、CFG 2.5、完整计算。支持整批顶层设置与 items 单项覆盖（混合批次放对应项内）。",
+                "usage": "默认 Euler、50 步、CFG 3.5、Spectrum 跳步增量 0（隔步高保真提速）；er-sde 预览默认 25 步、CFG 2.5、完整计算。支持整批顶层设置与 items 单项覆盖（混合批次放对应项内）。",
                 "canvas": "同时传 width/height 调整画幅，目录元素框按宽高比例缩放。",
                 "mossLayout": "自定义布局支持在 prompt 传 JSON/```json``` 或显式传 layout 对象（自动支持 normalized/rel_0_1、rel_1000、abs/xyxy 与 abs_centralized/yxyx 四种坐标并换算校验为规范像素框，1–16 项，支持 assistLayout 直通）。"
             },

@@ -967,7 +967,7 @@ impl<'a> Status<'a> {
         if native_anima {
             let enable_cache = model["steps"].as_u64().unwrap_or(30) > 12;
             status["defaults"]["teaCache"] = json!(enable_cache);
-            status["defaults"]["teaCacheThresh"] = json!(0.20);
+            status["defaults"]["teaCacheThresh"] = json!(0.10);
             status["teaCacheProfile"] = json!({"support":"sd-cpp-easycache","readiness":"builtin",
                 "policy":"sd-cpp-easycache","validation":"on-load","performanceVerified":false,"qualityVerified":false});
         }

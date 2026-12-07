@@ -255,10 +255,10 @@ function editOriginal() {
             </div>
 
             <div v-if="isMoss && state.form.mossAcceleration !== 'off'" class="native-slider-field">
-              <StudioTooltip content="默认 0.5；0.25 更保守，1.0 更激进，预测越多细节变化越明显" anchor>
-                <label :for="idOf('spectrum-flex')">预测强度</label>
+              <StudioTooltip content="默认 0（隔步预测，高保真提速）；调大到 0.25–0.5 会逐步增加连续跳步以进一步提速，但细节会略柔和" anchor>
+                <label :for="idOf('spectrum-flex')">跳步增量</label>
               </StudioTooltip>
-              <StudioSlider v-model="state.form.mossSpectrumFlexWindow" :min="0" :max="2" :step="0.05" compact :show-value="false" aria-label="Spectrum 加速强度滑块" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
+              <StudioSlider v-model="state.form.mossSpectrumFlexWindow" :min="0" :max="2" :step="0.05" compact :show-value="false" aria-label="Spectrum 跳步增量滑块" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
               <input :id="idOf('spectrum-flex')" v-model.number="state.form.mossSpectrumFlexWindow" class="input input-sm native-num" type="number" min="0" max="2" step="0.05" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
             </div>
 

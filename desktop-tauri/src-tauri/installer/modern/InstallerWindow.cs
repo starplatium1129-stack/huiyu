@@ -43,14 +43,22 @@ namespace Ayaki.Installer {
       sweepBar = Get<System.Windows.Shapes.Rectangle>("ProgressSweep");
       using (Stream art = Assembly.GetExecutingAssembly().GetManifestResourceStream("Keyart.jpg")) {
         var image = new BitmapImage(); image.BeginInit(); image.CacheOption = BitmapCacheOption.OnLoad; image.StreamSource = art; image.EndInit(); image.Freeze();
-        var background = new ImageBrush(image) { Stretch = Stretch.UniformToFill, AlignmentX = AlignmentX.Center, AlignmentY = AlignmentY.Top };
+        // Frame Nene (located at x=56%..87% in the 16:9 home CG) cleanly to the left of the action panel.
+        var background = new ImageBrush(image) {
+          Viewbox = new Rect(0.41, 0.0, 0.57, 1.0),
+          ViewboxUnits = BrushMappingMode.RelativeToBoundingBox,
+          Stretch = Stretch.UniformToFill,
+          AlignmentX = AlignmentX.Center,
+          AlignmentY = AlignmentY.Top
+        };
+        RenderOptions.SetBitmapScalingMode(background, BitmapScalingMode.HighQuality);
         background.Freeze(); Get<Border>("PortraitFrame").Background = background;
-        int cropY = image.PixelHeight / 8;
-        int side = Math.Max(1, Math.Min(image.PixelWidth / 2, image.PixelHeight - cropY));
-        int cropX = Math.Max(0, (image.PixelWidth - side) / 2);
-        cropY = Math.Max(0, Math.Min(cropY, image.PixelHeight - side));
-        var avatar = new CroppedBitmap(image, new Int32Rect(cropX, cropY, side, side));
-        avatar.Freeze(); Get<Image>("HeroImage").Source = avatar;
+      }
+      using (Stream iconStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("RailIcon.png")) {
+        var icon = new BitmapImage(); icon.BeginInit(); icon.CacheOption = BitmapCacheOption.OnLoad; icon.StreamSource = iconStream; icon.EndInit(); icon.Freeze();
+        var iconBrush = new ImageBrush(icon) { Stretch = Stretch.UniformToFill, AlignmentX = AlignmentX.Center, AlignmentY = AlignmentY.Center };
+        RenderOptions.SetBitmapScalingMode(iconBrush, BitmapScalingMode.HighQuality);
+        iconBrush.Freeze(); Get<Border>("HeroImage").Background = iconBrush;
       }
       directory.Text = String.IsNullOrEmpty(options.Directory) ? installed.Directory : options.Directory;
       shortcut.IsChecked = options.Shortcut;
