@@ -109,7 +109,7 @@ function cachedLauncher(root: string, launcher: string, env: NodeJS.ProcessEnv) 
   }
 }
 
-function stageDesktopCli(root: string, gateway: string, io = directIO, local = false) {
+function stageDesktopCli(root: string, gateway: string, io = directIO, _local = false) {
   const source = safe.resolveSafe(root, 'tools/cli-anything-huiyu');
   const target = path.join(gateway, 'tools/cli-anything-huiyu');
   io.directory(target);
@@ -121,8 +121,7 @@ function stageDesktopCli(root: string, gateway: string, io = directIO, local = f
   const launcher = safe.resolveSafe(source, 'launcher.rs');
   const env = desktopBuildEnvironment(root);
   const executable = path.join(target, 'cli-anything-huiyu.exe');
-  if (local) io.copy(cachedLauncher(root, launcher, env), executable);
-  else compileLauncher(root, launcher, executable, env);
+  io.copy(cachedLauncher(root, launcher, env), executable);
 }
 function stageSdCppAdaLibrary(root: string, gateway: string, io: StagingIO, logger: Logger) {
   const pinFile = safe.resolveSafe(root, 'tools/inference/sdcpp-ada/stable-diffusion.sha256');
@@ -192,23 +191,23 @@ function publishStage(tempStage: string, stage: string, logger: Logger) {
 }
 // This inventory describes the actual packaged bytes, not the source tree.
 // It lets a later installer distinguish retired application files from extras.
-function writeResourceInventory(stage: string) {
-  const files: { path: string; bytes: number; sha256: string }[] = [];
-  const scan = safe.pathScan(stage);
+async function writeResourceInventory(stage: string) {
+  const names: string[] = [];
   function visit(directory: string) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       const file = path.join(directory, entry.name);
       if (entry.isDirectory()) visit(file);
-      else if (entry.isFile()) {
-        const relative = path.relative(stage, file).replaceAll('\\', '/');
-        const identity = safe.fileEntry(stage, relative, scan);
-        if (identity.status !== 'file') throw Error(`Cannot inventory bundled resource: ${relative}`);
-        files.push({ path: relative, bytes: identity.bytes, sha256: identity.sha256 });
-      } else throw Error(`Bundled resource is not a regular file: ${file}`);
+      else if (entry.isFile()) names.push(path.relative(stage, file).replaceAll('\\', '/'));
+      else throw Error(`Bundled resource is not a regular file: ${file}`);
     }
   }
   visit(path.join(stage, 'gateway'));
-  files.sort((a, b) => a.path.localeCompare(b.path, 'en'));
+  names.sort((a, b) => a.localeCompare(b, 'en'));
+  const entries = await safe.fileEntriesParallel(stage, names);
+  const files = entries.map(identity => {
+    if (identity.status !== 'file') throw Error(`Cannot inventory bundled resource: ${identity.path}`);
+    return { path: identity.path, bytes: identity.bytes, sha256: identity.sha256 };
+  });
   fs.writeFileSync(path.join(stage, 'gateway/bundled-resource-inventory.json'), resourceInventory(files));
 }
 function resourceInventory(files: { path: string; bytes: number; sha256: string }[]) {
@@ -304,7 +303,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     if (incremental) {
       copyDir(generated, gateway, undefined, io);
       incremental.write(path.join(gateway, 'bundled-resource-inventory.json'), resourceInventory(incremental.inventory()));
-    } else writeResourceInventory(temporary);
+    } else await writeResourceInventory(temporary);
     const after = runtimeBuild(root, buildProfile);
     if (after.receipt.source.sha256 !== report.source || after.receipt.binary.sha256 !== report.runtime.sha256) throw Error('Rust build changed during staging');
     if (incremental) {

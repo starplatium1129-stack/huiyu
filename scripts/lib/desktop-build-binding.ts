@@ -100,7 +100,9 @@ function hostInput(root: string, source: Snapshot, sdk: string, ui: Snapshot, ar
     const toolchain = hostToolchain(root, env);
     if (!toolchain) return;
     // Gateway resources are copied beside the EXE. Tauri only embeds frontendDist.
-    const sources = source.entries.filter(({ path }) => path.startsWith('desktop-tauri/src-tauri/')
+    const noBundle = args.includes('--no-bundle');
+    const sources = source.entries.filter(({ path }) =>
+      (path.startsWith('desktop-tauri/src-tauri/') && !(noBundle && path.startsWith('desktop-tauri/src-tauri/installer/')))
       || path.startsWith('desktop-tauri/native-live2d/') || path === 'package-lock.json');
     return digest({
       sources, sdk, toolchain, args, env: relevantEnv(env, nativeEnvPattern),
@@ -293,7 +295,6 @@ function recordBuild(root: string, before: Snapshot, includeBundle = true, sdkBe
 }
 async function recordBuildParallel(root: string, before: Snapshot, includeBundle: boolean, sdkBefore: ReturnType<typeof sdkIdentity>,
   profile: DesktopBuildProfile, localInputs?: LocalBuildInputs, verifyOutputs?: (build: Snapshot) => void) {
-  if (profile !== 'desktop-local') return recordBuild(root, before, includeBundle, sdkBefore, profile);
   if ((await sourceIdentityParallel(root)).sha256 !== before.sha256) throw Error('构建期间源码发生变化，请重新完整构建');
   const sdk = verifyRecordedInputs(root, sdkBefore, profile);
   const build = await completeSnapshotParallel(root, buildSelection(root, includeBundle, profile), '桌面产物不完整，不能生成发行绑定回执');
@@ -332,7 +333,6 @@ function verifySynchronousBuild(root: string, receipt: BuildReceipt, profile: De
 }
 async function verifyBuildParallel(root: string, payload?: string | readonly string[], expectedProfile?: DesktopBuildProfile) {
   const { receipt, profile } = readBuildReceipt(root, expectedProfile);
-  if (profile !== 'desktop-local') return verifySynchronousBuild(root, receipt, profile, payload);
   verifyBoundInputs(root, receipt, await sourceIdentityParallel(root));
   const build = await completeSnapshotParallel(root, buildSelection(root, receipt.includeBundle, profile), '桌面产物缺失或已改写，请从匹配源码完整重建');
   if (build.sha256 !== receipt.build.sha256) throw Error('桌面产物缺失或已改写，请从匹配源码完整重建');
@@ -412,6 +412,12 @@ function verifyDistribution(root: string, output: string, expectedProfile?: Desk
   if (expectedProfile && desktopBuildProfile(receipt.buildProfile) !== expectedProfile) throw Error('构建回执档位与封装不一致');
   verifyBoundDistribution(root, receipt, output);
 }
+async function verifyDistributionParallel(root: string, output: string, expectedProfile?: DesktopBuildProfile, checkpoint?: BuildReceipt) {
+  const receipt = checkpoint ? verifiedLocalReceipt(root, checkpoint) : await verifyBuildParallel(root, undefined, expectedProfile);
+  if (expectedProfile && desktopBuildProfile(receipt.buildProfile) !== expectedProfile) throw Error('构建回执档位与封装不一致');
+  verifyBoundDistribution(root, receipt, output);
+  return receipt;
+}
 async function verifyDeployment(root:string,payload?:string){
   const receipt=await verifyBuildParallel(root);
   if(payload){const relative=path.relative(root,payload).replaceAll('\\','/');
@@ -475,5 +481,5 @@ export {
   assertBoundOutputs, dataCompressionState, frontendInput, hostInput, hostOutputs, matchOutputs, readLocalReuse,
   uiOutputs, receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel,
   verifyBuild, verifyBuildParallel, verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution,
-  verifyDistribution,
+  verifyDistribution, verifyDistributionParallel,
 };

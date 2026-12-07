@@ -64,7 +64,7 @@ windows-core = "0.62"
 [profile.release]
 opt-level = 3
 lto = "thin"
-codegen-units = 1
+codegen-units = 16
 strip = "debuginfo"
 
 [profile.desktop-local]
@@ -74,3 +74,7 @@ lto = "off"
 codegen-units = 16
 incremental = true
 strip = "none"
+
+[profile.desktop-local.package.ai-cg-studio-desktop]
+opt-level = 1
+codegen-units = 256

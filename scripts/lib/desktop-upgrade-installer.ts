@@ -130,7 +130,7 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
   return lock.withWorkspaceLock({ workspaceRoot: root }, async () => {
     if (options.local && !options.installDir) throw Error('Local upgrades require an existing installation directory');
     const receipt = await timeDesktopBuild('upgrade source verification', () => options.local
-      ? binding.verifyBuildParallel(root) : binding.verifyBuild(root, undefined, 'release'));
+      ? binding.verifyBuildParallel(root) : binding.verifyBuildParallel(root, undefined, 'release'));
     const profile = desktopBuildProfile(receipt.buildProfile);
     const hostExecutable = path.join(root, desktopHostExecutable(profile));
     const renderedPath = 'desktop-tauri/src-tauri/target/release/nsis/x64/installer.nsi';
@@ -197,8 +197,10 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
     }
     const checkpoint = await timeDesktopBuild('upgrade payload binding', async () => {
       if (!options.local || profile !== 'desktop-local') {
-        binding.bindDerivedPayloads(root, [output, verifier]);
-        return undefined;
+        const current = await binding.verifyBuildParallel(root, undefined, profile);
+        if (current.source.sha256 !== receipt.source.sha256 || current.build.sha256 !== receipt.build.sha256
+          || current.sdk.inputs.sha256 !== receipt.sdk.inputs.sha256) throw Error('封装期间桌面构建发生变化');
+        return binding.bindDerivedPayloads(root, [output, verifier], current);
       }
       // The NSIS subprocess consumes the staged tree. Recheck after it exits,
       // then pass the same checkpoint to the WPF wrapper and output verifier.

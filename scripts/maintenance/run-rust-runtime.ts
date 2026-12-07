@@ -38,27 +38,45 @@ async function main(): Promise<void> {
     if (args.length && (args.length !== 2 || args[0] !== '--profile')) throw Error('Expected build [--profile release|desktop-local]');
     const profile = desktopBuildProfile(args[1]);
     const selected = nativeInputs.SOURCES;
-    const before = identity.snapshot(root, selected);
+    const before = await identity.snapshotParallel(root, selected);
     if (before.status !== 'complete') throw new Error('Rust source identity is incomplete');
+    const executable = path.join(root, desktopRuntimeExecutable(profile));
+    const receiptPath = path.join(root, desktopRuntimeReceipt(profile));
+    if (process.env.AICS_DESKTOP_FORCE_BUILD !== '1' && fs.existsSync(executable) && fs.existsSync(receiptPath)) {
+      try {
+        const previous = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+        if (previous?.formatVersion === 1 && previous?.buildProfile === profile && previous?.source?.sha256 === before.sha256) {
+          const stat = fs.statSync(executable);
+          if (stat.isFile() && stat.size === previous.binary?.bytes) {
+            const bytes = fs.readFileSync(executable);
+            if (createHash('sha256').update(bytes).digest('hex') === previous.binary?.sha256) {
+              console.log(`[rust ${profile}] Reusing verified huiyu-runtime.exe (sources unchanged)`);
+              return;
+            }
+          }
+        }
+      } catch {
+        // Stale or corrupt receipt: fall through to a fresh Cargo build.
+      }
+    }
     const flags = ['--manifest-path', manifest, '--locked', '--profile', profile];
     const linkerFlags = [env.RUSTFLAGS, env.CARGO_ENCODED_RUSTFLAGS, env.CARGO_BUILD_RUSTFLAGS, env.CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS].join(' ');
-    const linker = profile === 'desktop-local' && !env.CARGO_BUILD_TARGET && !env.CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER
+    const linker = !env.CARGO_BUILD_TARGET && !env.CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER
       && !/\blinker(?:=|\s)/.test(linkerFlags)
       ? development.bundledMsvcLinker(root, env, path.join(cargoHome, 'bin')) : undefined;
     if (linker) {
-      console.log('[rust desktop-local] Linking huiyu-runtime with rust-lld');
+      console.log(`[rust ${profile}] Linking huiyu-runtime with rust-lld`);
       // Applying the linker only to this binary preserves Cargo's dependency cache.
       run(['rustc', ...flags, '--bin', 'huiyu-runtime', '--', '-C', `linker=${linker}`]);
     } else {
       run(['build', ...flags]);
     }
-    const source = identity.snapshot(root, selected);
+    const source = await identity.snapshotParallel(root, selected);
     if (source.sha256 !== before.sha256) throw new Error('Rust sources changed during the build; rebuild the stable candidate');
-    const executable = path.join(root, desktopRuntimeExecutable(profile));
     const bytes = fs.readFileSync(executable);
     const directory = path.join(root, 'runtime', 'rust-evidence');
     fs.mkdirSync(directory, { recursive: true });
-    fs.writeFileSync(path.join(root, desktopRuntimeReceipt(profile)), JSON.stringify({ formatVersion: 1, buildProfile: profile, builtAt: new Date().toISOString(), source,
+    fs.writeFileSync(receiptPath, JSON.stringify({ formatVersion: 1, buildProfile: profile, builtAt: new Date().toISOString(), source,
       binary: { path: path.relative(root, executable).replaceAll('\\', '/'), bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') } }, null, 2) + '\n');
   } else if(action==='start') {
     Object.assign(env,nativeInputs.developmentNativeEnvironment(root,env));

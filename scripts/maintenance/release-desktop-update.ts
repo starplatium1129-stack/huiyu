@@ -158,7 +158,51 @@ function assertPublishReady(version: any) {
   return head;
 }
 
-function publishRelease(version: any, head: any, files: any) {
+async function tryReuseSignedDistribution(version: string, pubkey: string, checkpoint: ReturnType<typeof binding.verifyBuild>) {
+  const names = installerNames(version);
+  const expectedNames = FULL_ONLY ? [names.full] : [names.full, names.upgrade];
+  const files: string[] = [];
+  let upgradeSig = '';
+  let upgradeExe = '';
+  for (const exeName of expectedNames) {
+    const executable = path.join(OUT_DIR, exeName);
+    const shaPath = `${executable}.sha256`;
+    const deploymentPath = `${executable}.deployment.json`;
+    const sigPath = `${executable}.sig`;
+    if (!fs.existsSync(executable) || !fs.existsSync(shaPath) || !fs.existsSync(deploymentPath)) return null;
+    if (!MANUAL && !fs.existsSync(sigPath)) return null;
+    try {
+      await binding.verifyDistributionParallel(ROOT, executable, 'release', checkpoint);
+    } catch {
+      return null;
+    }
+    const expectedSha = `${hashInstallerFile(executable, 'sha256').toString('hex').toUpperCase()}  ${exeName}`;
+    if (fs.readFileSync(shaPath, 'utf8').trim() !== expectedSha) return null;
+    files.push(executable, shaPath, deploymentPath);
+    if (!MANUAL) {
+      const signature = fs.readFileSync(sigPath, 'utf8').trim();
+      try { verifyUpdaterSignature(executable, signature, pubkey); } catch { return null; }
+      files.push(sigPath);
+      if (exeName === names.upgrade || FULL_ONLY) { upgradeSig = signature; upgradeExe = exeName; }
+    }
+  }
+  if (!MANUAL) {
+    const manifestPath = path.join(OUT_DIR, 'latest.json');
+    if (!fs.existsSync(manifestPath)) return null;
+    try {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const platform = manifest?.platforms?.['windows-x86_64'];
+      const expectedUrl = `https://github.com/${RELEASE_REPOSITORY}/releases/download/${releaseTag(version)}/${encodeURIComponent(upgradeExe)}`;
+      if (manifest?.version !== version || platform?.signature !== upgradeSig || platform?.url !== expectedUrl) return null;
+    } catch {
+      return null;
+    }
+    files.push(manifestPath);
+  }
+  return files;
+}
+
+async function publishRelease(version: any, head: any, files: any) {
   const manual = MANUAL;
   const completeManual = COMPLETE_MANUAL;
   if (manual && files.some((file: any) => path.basename(file) === 'latest.json' || file.endsWith('.sig'))) throw new Error('手动安装版不能发布自动更新清单或签名');
@@ -166,7 +210,10 @@ function publishRelease(version: any, head: any, files: any) {
   const installers = files.filter((file: string) => file.endsWith('.exe'));
   const expectedCount = FULL_ONLY ? 1 : 2;
   if (installers.length !== expectedCount || new Set(installers.map((file: string) => path.basename(file))).size !== expectedCount) throw Error('安装包数量与发行模式不匹配');
-  for (const installer of installers) binding.verifyDistribution(workspaceRoot, installer, 'release');
+  let publishCheckpoint: ReturnType<typeof binding.verifyBuild> | undefined;
+  for (const installer of installers) {
+    publishCheckpoint = await binding.verifyDistributionParallel(workspaceRoot, installer, 'release', publishCheckpoint);
+  }
   assertNativeReleaseIntegrity(path.join(workspaceRoot, 'desktop-tauri/src-tauri/resources/gateway'));
   const expectedNames = FULL_ONLY ? [installerNames(version).full] : Object.values(installerNames(version));
   if (installers.some((file: string) => !expectedNames.includes(path.basename(file)))) throw Error('安装包名称或版本不匹配');
@@ -247,7 +294,7 @@ async function main() {
   }
   if (BUMP_KIND) bumpVersion(BUMP_KIND);
   const version = readPackage().version;
-  const previousBuild = SKIP_BUILD || BUNDLE_ONLY ? binding.verifyBuild(ROOT, undefined, 'release') : null;
+  const previousBuild = SKIP_BUILD || BUNDLE_ONLY ? await binding.verifyBuildParallel(ROOT, undefined, 'release') : null;
 
   if (!SKIP_BUILD) {
     if (BUNDLE_ONLY) {
@@ -290,14 +337,29 @@ async function main() {
     .filter((a: any) => MANUAL || fs.existsSync(path.join(BUNDLE_DIR, a.sig)));
   if (!artifacts.length) fail(`${BUNDLE_DIR} 下没有 updater 安装包（*-setup.exe + .sig）`);
   const artifact = artifacts[artifacts.length - 1];
-  binding.verifyBuild(ROOT, path.join(BUNDLE_DIR, artifact.exe), 'release');
+  const verifiedBuild = await binding.verifyBuildParallel(ROOT, path.join(BUNDLE_DIR, artifact.exe), 'release');
   const installerScript = fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/target/release/nsis/x64/installer.nsi'), 'utf8');
-  if (!installerScript.includes('SetCompressor /SOLID "lzma"') || !installerScript.includes('!define INSTALLWEBVIEW2MODE "embedBootstrapper"') || installerScript.includes('Function GameCheckUpgradeResources')) {
-    fail('发行需要带 WebView2 联网安装引导的 LZMA 完整包；本机升级包或旧安装包不可复用，请重新运行 release:desktop');
+  if (!/SetCompressor \/SOLID "(?:zlib|lzma)"/.test(installerScript) || !installerScript.includes('!define INSTALLWEBVIEW2MODE "embedBootstrapper"') || installerScript.includes('Function GameCheckUpgradeResources')) {
+    fail('发行需要带 WebView2 联网安装引导的压缩完整包（zlib 或 lzma）；本机升级包或旧安装包不可复用，请重新运行 release:desktop');
   }
   if (PUBLISH) assertNativeReleaseIntegrity(path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway'));
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  const updater = JSON.parse(fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')).plugins.updater;
+  if (SKIP_BUILD && !BUNDLE_ONLY) {
+    const reusedFiles = await tryReuseSignedDistribution(version, updater.pubkey, verifiedBuild);
+    if (reusedFiles) {
+      console.log(`[release-desktop-update] 复用已校验签名的 ${version} 发行安装包（跳过重复压缩、封装与签名）`);
+      if (PUBLISH) {
+        const head = assertPublishReady(version);
+        await publishRelease(version, head, reusedFiles);
+        console.log(`[release-desktop-update] ${releaseTag(version)} 已发布到 ${RELEASE_REPOSITORY}`);
+      } else {
+        console.log('[release-desktop-update] 提交并推送 main 后，用 --skip-build --publish 发布 GitHub Release');
+      }
+      return;
+    }
+  }
   const upgrade = FULL_ONLY ? null : await (require('../lib/desktop-upgrade-installer.ts') as typeof import('../lib/desktop-upgrade-installer.ts')).buildUpgradeInstaller(ROOT);
   const variants = [
     { kind:'full', payload:path.join(BUNDLE_DIR, artifact.exe), verifier:undefined },
@@ -308,17 +370,20 @@ async function main() {
   const signerEnv: NodeJS.ProcessEnv = { ...process.env, TAURI_SIGNING_PRIVATE_KEY_PATH: KEY_FILE };
   signerEnv.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ??= '';
   delete signerEnv.TAURI_SIGNING_PRIVATE_KEY;
-  const updater = JSON.parse(fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')).plugins.updater;
   const modern = require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts');
   const names = installerNames(version);
+  let distCheckpoint = upgrade?.checkpoint ?? await binding.verifyBuildParallel(ROOT, undefined, 'release');
   for (const variant of variants) {
     const exeName = variant.kind === 'full' ? names.full : names.upgrade;
     const executable = path.join(OUT_DIR, exeName);
-    await timeDesktopBuild(`${variant.kind} installer wrapper`, () => modern.buildModernInstaller({ payload:variant.payload, output:executable, upgradeVerifier:variant.verifier }));
+    const wrapped = await timeDesktopBuild(`${variant.kind} installer wrapper`, () => modern.buildModernInstaller({
+      payload: variant.payload, output: executable, upgradeVerifier: variant.verifier, checkpoint: distCheckpoint,
+    }));
+    if (wrapped.checkpoint) distCheckpoint = wrapped.checkpoint;
     const shaPath = `${executable}.sha256`;
     const deploymentPath = `${executable}.deployment.json`;
     fs.writeFileSync(shaPath, `${hashInstallerFile(executable, 'sha256').toString('hex').toUpperCase()}  ${exeName}\n`);
-    await timeDesktopBuild(`${variant.kind} distribution verification`, () => binding.verifyDistribution(ROOT, executable));
+    await timeDesktopBuild(`${variant.kind} distribution verification`, () => binding.verifyDistributionParallel(ROOT, executable, 'release', distCheckpoint));
     if (!fs.existsSync(deploymentPath)) fail(`安装包缺少部署清单：${path.basename(deploymentPath)}`);
     // Keep the manifest beside the downloaded EXE so fresh machines can use
     // -UseInstaller without the original build receipt.
@@ -335,7 +400,7 @@ async function main() {
   }
   console.log(upgrade ? `[release-desktop-update] 升级包复用 ${upgrade.retainedFiles} 个基础素材文件（${(upgrade.retainedBytes / 1024 / 1024).toFixed(1)} MiB），完整包保留素材与 WebView2 联网安装引导` : '[release-desktop-update] 仅生成完整安装包，保留素材、WebView2 联网安装引导与签名更新能力');
   if (MANUAL) {
-    if (PUBLISH) publishRelease(version, assertPublishReady(version), files);
+    if (PUBLISH) await publishRelease(version, assertPublishReady(version), files);
     console.log(`[release-desktop-update] ${version} 手动安装包已生成，自动更新清单未修改`);
     return;
   }
@@ -348,7 +413,7 @@ async function main() {
   console.log(`[release-desktop-update] ${version} 已生成到 runtime/desktop-updates/`);
   if (PUBLISH) {
     const head = assertPublishReady(version);
-    publishRelease(version, head, files);
+    await publishRelease(version, head, files);
     console.log(`[release-desktop-update] ${releaseTag(version)} 已发布到 ${RELEASE_REPOSITORY}`);
   } else {
     console.log('[release-desktop-update] 提交并推送 main 后，用 --skip-build --publish 发布 GitHub Release');

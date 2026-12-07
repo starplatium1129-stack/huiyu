@@ -33,7 +33,7 @@
         "type": "embedBootstrapper"
       },
       "nsis": {
-        "compression": "lzma",
+        "compression": "zlib",
         "template": "installer/generated/installer.nsi",
         "installMode": "perMachine",
         "headerImage": "installer/header.bmp",

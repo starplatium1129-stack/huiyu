@@ -12,7 +12,7 @@ import * as development from '../lib/rust-development.ts';
 import * as nativeInputs from './desktop-rust-inputs.ts';
 import * as safe from '../lib/delivery-paths.ts';
 
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { withWorkspaceLock } from '../lib/workspace-lock.ts';
 import { prepareTauri } from './prepare-tauri.ts';
@@ -38,7 +38,20 @@ function runCommand(command: string, args: string[], options: RunCommandOptions 
   return result.status == null ? 1 : result.status;
 }
 
-function localMsvcLinker(root: string, env: NodeJS.ProcessEnv) {
+function runCommandAsync(command: string, args: string[], options: RunCommandOptions = {}): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, {
+      cwd: options.cwd || ROOT,
+      stdio: options.stdio || 'inherit',
+      env: options.env || process.env,
+      windowsHide: options.windowsHide ?? true,
+    });
+    child.once('error', reject);
+    child.once('close', code => resolve(code == null ? 1 : code));
+  });
+}
+
+function msvcLinker(root: string, env: NodeJS.ProcessEnv, profile: DesktopBuildProfile) {
   const linker = 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER';
   const flags = [env.RUSTFLAGS, env.CARGO_ENCODED_RUSTFLAGS, env.CARGO_BUILD_RUSTFLAGS,
     env.CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS].join(' ');
@@ -47,12 +60,12 @@ function localMsvcLinker(root: string, env: NodeJS.ProcessEnv) {
   const bundled = development.bundledMsvcLinker(path.join(root, 'desktop-tauri'), env, bin);
   if (bundled) {
     env[linker] = bundled;
-    console.log('[tauri] desktop-local linker: rust-lld');
+    console.log(`[tauri] ${profile} linker: rust-lld`);
   }
 }
 
 async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, args: string[], env: NodeJS.ProcessEnv,
-    useCachedOutputs: boolean, direct: boolean) {
+    useCachedOutputs: boolean, direct: boolean, cli: string, mode: string) {
   const frontend = binding.frontendInput(root, source, env);
   const previous = useCachedOutputs ? binding.readLocalReuse(root) : undefined;
   let reusedUi: Snapshot | undefined;
@@ -60,23 +73,49 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
     const existing = await timeDesktopBuild('cached frontend verification', () => identity.snapshotParallel(root, binding.uiOutputs));
     if (binding.matchOutputs(existing, previous.build, binding.uiOutputs)) reusedUi = existing;
   }
-  await prepareTauri({ root, buildProfile: 'desktop-local', source, buildWeb: true, direct,
-    reuseUi: Boolean(reusedUi), refreshDataSidecars: Boolean(reusedUi) && previous?.inputs.data !== binding.dataCompressionState(root) });
-  if (binding.frontendInput(root, source, env) !== frontend) {
-    throw Error('前端输入在构建期间发生变化，请重新构建');
-  }
-  const ui = reusedUi ?? await timeDesktopBuild('frontend artifact identity', () => identity.snapshotParallel(root, binding.uiOutputs));
-  if (ui.status !== 'complete') throw Error('桌面前端产物不完整，请重新构建');
-  const host = binding.hostInput(root, source, sdk, ui, args, env);
+  let ui: Snapshot | undefined;
+  let host: string | undefined;
   let reusedHost: Snapshot | undefined;
-  if (host && previous?.inputs.host === host) {
-    const existing = await identity.snapshotParallel(root, binding.hostOutputs);
-    if (binding.matchOutputs(existing, previous.build, binding.hostOutputs)) reusedHost = existing;
-  }
+  let hostBuilt = false;
+  let hostExitCode = 0;
+  // When gateway resources already exist on disk, Tauri's --no-bundle host build
+  // only reads desktop-tauri/web and src-tauri, so it can overlap with huiyu-runtime
+  // compilation before stageResources() mutates resources/gateway.
+  const canOverlapHost = fs.existsSync(path.join(root, 'desktop-tauri/src-tauri/resources/gateway'));
+  await prepareTauri({
+    root, buildProfile: 'desktop-local', source, buildWeb: true, direct,
+    reuseUi: Boolean(reusedUi),
+    refreshDataSidecars: Boolean(reusedUi) && previous?.inputs.data !== binding.dataCompressionState(root),
+    onUiReady: async () => {
+      if (binding.frontendInput(root, source, env) !== frontend) {
+        throw Error('前端输入在构建期间发生变化，请重新构建');
+      }
+      ui = reusedUi ?? await timeDesktopBuild('frontend artifact identity', () => identity.snapshotParallel(root, binding.uiOutputs));
+      if (ui.status !== 'complete') throw Error('桌面前端产物不完整，请重新构建');
+      host = binding.hostInput(root, source, sdk, ui, args, env);
+      if (host && previous?.inputs.host === host) {
+        const existing = await identity.snapshotParallel(root, binding.hostOutputs);
+        if (binding.matchOutputs(existing, previous.build, binding.hostOutputs)) reusedHost = existing;
+      }
+      if (canOverlapHost && !reusedHost) {
+        hostBuilt = true;
+        hostExitCode = await timeDesktopBuild('Tauri native build and bundle', () => runCommandAsync(process.execPath, [cli, mode, ...args], {
+          cwd: path.join(root, 'desktop-tauri'),
+          stdio: 'inherit',
+          env,
+          windowsHide: false,
+        }));
+        if (hostExitCode !== 0) throw Error(`Tauri host build exited with code ${hostExitCode}`);
+      }
+    },
+  });
+  if (!ui) throw Error('桌面前端产物未完成校验');
   return {
     reusedHost,
+    hostBuilt,
+    hostExitCode,
     inputs: host ? { frontend, host, data: binding.dataCompressionState(root) } : undefined,
-    verifyOutputs: (build: Snapshot) => binding.assertBoundOutputs(build, ui, reusedHost),
+    verifyOutputs: (build: Snapshot) => binding.assertBoundOutputs(build, ui!, reusedHost),
   };
 }
 
@@ -130,8 +169,7 @@ async function runTauri(argv: string[]): Promise<number> {
       }));
       if (dataStatus !== 0) return dataStatus;
     }
-    const identify = localBuild ? binding.sourceIdentityParallel : binding.sourceIdentity;
-    const source = mode === 'build' ? await timeDesktopBuild('source identity', () => identify(workspaceRoot)) : null;
+    const source = mode === 'build' ? await timeDesktopBuild('source identity', () => binding.sourceIdentityParallel(workspaceRoot)) : null;
     let env = { ...desktopBuildEnvironment(workspaceRoot) };
     if (mode === 'build') {
       env.CARGO_TARGET_DIR = path.join(workspaceRoot, 'desktop-tauri/src-tauri/target');
@@ -139,7 +177,8 @@ async function runTauri(argv: string[]): Promise<number> {
     }
     const sdk = mode === 'build' ? binding.sdkIdentity(workspaceRoot, env) : null;
     if (sdk) { env.LIVE2D_CUBISM_SDK_DIR = sdk.root; env.LIVE2D_CUBISM_SDK_SHA256 = sdk.inputs.sha256; }
-    if (localBuild) localMsvcLinker(workspaceRoot, env);
+    if (mode === 'build') msvcLinker(workspaceRoot, env, buildProfile);
+    const cli = require.resolve('@tauri-apps/cli/tauri.js');
     let local: Awaited<ReturnType<typeof prepareLocalBuild>> | undefined;
     if (fastDevelopment) {
       const flags = [env.RUSTFLAGS, env.CARGO_ENCODED_RUSTFLAGS, env.CARGO_BUILD_RUSTFLAGS,
@@ -174,14 +213,14 @@ async function runTauri(argv: string[]): Promise<number> {
       args.splice(split < 0 ? args.length : split, 0, '--no-dev-server', '--config', JSON.stringify({ build: { devUrl: null }, bundle: { resources: [] } }));
     } else if (localBuild && source && sdk) {
       local = await prepareLocalBuild(workspaceRoot, source, sdk.inputs.sha256, args, env,
-        canonicalLocalBuild && process.env.AICS_DESKTOP_FORCE_BUILD !== '1', direct);
+        canonicalLocalBuild && process.env.AICS_DESKTOP_FORCE_BUILD !== '1', direct, cli, mode);
     } else {
       await prepareTauri({ root: workspaceRoot, buildProfile, buildWeb: true });
     }
 
-    const cli = require.resolve('@tauri-apps/cli/tauri.js');
     let result = 0;
     if (local?.reusedHost) console.log('[tauri] Reusing verified desktop-local host EXE');
+    else if (local?.hostBuilt) result = local.hostExitCode;
     else result = await timeDesktopBuild(fastDevelopment ? 'Tauri development session' : 'Tauri native build and bundle', () => runCommand(process.execPath, [cli, mode, ...args], {
       cwd: path.join(workspaceRoot, 'desktop-tauri'),
       stdio: 'inherit',
@@ -190,10 +229,9 @@ async function runTauri(argv: string[]): Promise<number> {
     }));
     if (result === 0 && source) {
       try {
-        await timeDesktopBuild('build binding', () => local
-          ? binding.recordBuildParallel(workspaceRoot, source, false, sdk!, buildProfile,
-            canonicalLocalBuild ? local.inputs : undefined, local.verifyOutputs)
-          : binding.recordBuild(workspaceRoot, source, !args.includes('--no-bundle'), sdk!, buildProfile));
+        await timeDesktopBuild('build binding', () => binding.recordBuildParallel(
+          workspaceRoot, source, local ? false : !args.includes('--no-bundle'), sdk!, buildProfile,
+          local && canonicalLocalBuild ? local.inputs : undefined, local?.verifyOutputs));
       } catch (error) {
         throw Error(`Tauri CLI 已成功，但构建产物/回执校验失败；本次构建不可发行: ${error instanceof Error ? error.message : String(error)}`, { cause:error });
       }

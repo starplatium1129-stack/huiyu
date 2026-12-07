@@ -353,12 +353,8 @@ function saveRecipeCache(root: string, file: string, inputs: string, count: numb
   }
 }
 
-export async function stageRemoteSceneRecipes(root: string, gateway: string, rows: Row[], local: boolean, logger: (message: string) => void) {
+export async function stageRemoteSceneRecipes(root: string, gateway: string, rows: Row[], _local: boolean, logger: (message: string) => void) {
   const destination = path.join(gateway, RECIPE_DATABASE);
-  if (!local) {
-    const compiler: typeof import('./remote-scene-recipes.ts') = require(COMPILER);
-    return compiler.writeRecipes(destination, compiler.compileRecipes(rows));
-  }
   const { compiler, files, digest } = loadCompiler();
   if (compilerDigest(files) !== digest) throw Error('场景配方编译器已变化，请重新运行桌面构建');
   const encoded = Buffer.from(JSON.stringify(rows));
