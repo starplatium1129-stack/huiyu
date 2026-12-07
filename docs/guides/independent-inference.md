@@ -223,8 +223,8 @@ Windows 上使用 `sdcpp-master-1199-6f3aac6-cuda12` 且显卡计算能力达到
 - **SM 8.9 CUTLASS INT8 GEMM 调优**：将 `1024 <= M < 8192, N >= 2048` 矩阵切至 `128×128×64`、3-stage、2 CTAs/SM、48 KB smem 配置，实测达 `313–340.9 TOPS`（RTX 4070 Ti SUPER INT8 理论峰值的 95%–96.5%），与原版 PNG 100% 比特一致。
 - **MOSS H256 寄存器路径补全**：补齐 `K=3072` 与 `K=8192` 的 `h256_register` 核函数（100% 比特一致）。
 - **融合 `RMSNorm + Mul + RoPE + SageAttention2++` 与 FP32 直出**：新增 `sd.sage_attn_rope.cuda.v1`，消除中间复制与独立归一化核函数；MOSS 相对 FlashAttention 基准的 PSNR 由 `29.79 dB` 提升至 `32.25 dB`。
-- **MOSS 自动同相协同加速（`FastCFG` + `MidCache`）**：专用库启动 MOSS 服务时默认传入 `SD_FAST_CFG=warmup=2,interval=2,cutoff=0.70,decay=0.40,on_spectrum=1` 与 `SD_MOSS_MIDCACHE=fn=5,bn=5,sync=1`。仅在请求启用 `Spectrum` 时激活；当 `FastCFG` 跳过 `neg` 分支且非收尾步时，通过线程局部门控自动同相触发 `MidCache`（跳过中间 20/30 层，单步约 70 ms），所有 `pos+neg` 完整刷新步均跑满 30 层以避免误差被 `CFG` 放大。选择「完整计算（`off`）」时两项门控均关闭，同一热态进程内与原图保持 100% 像素零误差（`MAE=0`）。如需关闭此项仅保留底层 CUDA 算子，可设置 `AICS_MOSS_FAST_ACCEL=0` 后重启后端。
-- **MOSS 按步数自适应 Spectrum warmup**：沿用模型作者推荐的 `Euler` 采样器（实测在二次元全身与复杂道具场景中比 `res_multistep` 二阶外推叠加 Spectrum 更柔和稳定，故不暴露 `res_multistep` 入口），按步数自动匹配 Spectrum warmup（`>=40` 步用 `6`，`26–39` 步用 `4`，`<=25` 步用 `3`），30 步 `Euler` 热态约 `4.3–4.5 秒`。
+- **MOSS 零朦胧满 CFG 加速（`Clean FastCFG` + `Spectrum warmup=6`）**：专用库启动 MOSS 服务时默认传入 `SD_FAST_CFG=warmup=3,interval=2,cutoff=1.05,decay=1.0,on_spectrum=1`（默认关闭 `SD_MOSS_MIDCACHE` 跳层）。仅在请求启用 `Spectrum` 时激活：全部计算步均跑满 30 层 Transformer 并保持满额 CFG 至最后一步，避免跳层与后期 CFG 衰减带来的脸部朦胧感与肢体抽卡不稳定；同时复用相邻步 `pos - neg` 引导方向省去约半数负向计算。选择「完整计算（`off`）」时门控关闭，同一热态进程内与原图保持 100% 像素零误差（`MAE=0`）。如需关闭此项仅保留底层 CUDA 算子，可设置 `AICS_MOSS_FAST_ACCEL=0` 后重启后端。
+- **MOSS 采样与预热策略**：沿用模型作者推荐的 `Euler` 采样器（在二次元全身与复杂道具场景中比二阶外推叠加 Spectrum 更稳），`>=26` 步统一使用 `Spectrum warmup=6`（`<26` 步用 `4`）保证构图与黑位高保真。
 
 在 RTX 4070 Ti SUPER 16 GiB 上，v1 两轮对照使用相同权重、提示词、种子、采样步数和缓存设置。第二轮调换原版和专用库的测试顺序，部分测试与 CPU 编译重叠。计时从向 sd-server 提交请求开始，到取回 PNG 为止。均值排除每次启动服务后的首张，不含进程启动、权重预转换和界面耗时。
 
@@ -248,16 +248,16 @@ Windows 上使用 `sdcpp-master-1199-6f3aac6-cuda12` 且显卡计算能力达到
 | Anima 3D 2.9B，关闭缓存 | 832×1216，30 步 | 16.578 秒 | 14.002 秒 | **12.433 秒** | **1.33×** |
 | MOSS RealSkin 1.0，Spectrum 0.50（分块） | 768×1280，50 步 | 12.470 秒 | 11.779 秒 | **10.936 秒** | **1.14×** |
 
-2. **MOSS RealSkin 1.0 端到端集成实测（`stable-diffusion.dll` `fd42e466`，同热态服务进程，CFG 3.5，`sgm_uniform`，Shift 5）**：
+2. **MOSS 同 Seed 消融与最终默认配置实测（`stable-diffusion.dll` `51c39396`，`miaomiaoHaremMOSS_baseV11_int8`，`1280×768`，Euler 30 步，CFG 3.5，固定 Seed `1205591384`）**：
 
-| 分辨率 | 模式 / 采样配方 | 热态端到端耗时 | 相对 50 步无缓存原版 | 像素/盲审视觉质检 |
-| --- | --- | ---: | ---: | --- |
-| `768×1280` | `off`（完整计算，Euler 50 步，无分块基准） | 24.00–25.15 秒 | 1.0×（原版分块约 28.5 秒） | 与独立 Gold 原图 **100% 零误差**（`MAE=0, PSNR=999`） |
-| `768×1280` | **Euler 50 步** + Spectrum 0.50 + 自动同相 FastCFG/MidCache + 无分块 VAE | **6.48 秒**（采样 5.69 秒 + VAE 0.52 秒） | **3.7×–4.4×** | PSNR `21.10 dB`，盲审 **9.4/10 PASS** |
-| `768×1280` | **Euler 30 步** + Spectrum 0.50–0.75 + 自动同相 FastCFG/MidCache + 无分块 VAE | **4.27–4.49 秒**（桌面端含存盘实测 4.49 秒） | **6.3×–6.7×** | 盲审 **8.5–9.5/10 PASS**（写实与二次元全身均最稳） |
-| `1536×1536` | **Euler 24 步** + Spectrum 0.75 + 同相 FastCFG/MidCache + 无分块 VAE | **11.12 秒**（采样 9.36 秒 + VAE 1.27 秒） | **~8.5×**（较 30 步 Spectrum 21.11 秒快 **1.90×**） | 盲审 **8.0–9.5/10 PASS**（零分块接缝） |
+| 模式 / 配置 | 热态端到端耗时 | 相对无缓存提速 | PSNR（vs 无缓存） | 脸部对比度 (`std`) / 边缘锐度 | 结论 |
+| :--- | ---: | ---: | ---: | :---: | :--- |
+| `off`（无缓存金标） | 15.03 秒 | 1.0× | 基准 | `40.3 / 34.60` | 通透锐利基准 |
+| 纯原版 Spectrum (`warmup=4`) | 7.36 秒 | 2.04× | 22.99 dB | `35.3 / 26.88` | 暗部略发灰、锐度偏软 |
+| 激进版（FastCFG 0.70/0.40 + MidCache 5/5） | 4.65 秒 | 3.23× | 18.07 dB | `25.1 / 28.90` | 脸部明显朦胧发灰、小饰品与肢体易抽崩（已停用默认） |
+| **正式默认（F 方案：`warmup=6` + 满 CFG `Clean FastCFG`，关 MidCache）** | **6.46 秒** | **2.33×** | **21.92 dB** | **`37.7 / 31.32`** | **零朦胧感、1:1 高保真，速度与锐度双双反超纯 Spectrum** |
 
-> 关键实验结论：（1）`FastCFG` 与 `MidCache` 错相会导致近似残差经 `CFG=3.5×` 放大而脸部崩坏（30 步错相 PSNR `15.55` vs 自动同相 PSNR `19.70`），因此已在 C++ 底层以 `sync=1` 强制同相锁并保留收尾步全 30 层；（2）免训练路线下，16 步及以下会触发收敛崩坏，`768×1280` 在 `~3.85s` 时 VAE（`0.51s`）与 PNG 编码（`~0.25s`）已占约 20%，进一步迈向 20×–100× 需配合 4 步蒸馏 LoRA（DMD2/PCM）与轻量 Tiny-VAE。
+> 关键实验结论：（1）跳过 MOSS 中间层（`MidCache`）与后期衰减 CFG（`cutoff=0.70, decay=0.40`）会直接拉低人脸/眼部微对比度并降低肢体抽卡稳定性，因此正式版默认关闭 `MidCache` 并将 `FastCFG` 保持满 CFG 至末步（`cutoff=1.05, decay=1.0`）；（2）在 `off` 完整计算模式下，同一热态进程输出与原图保持 **100% 比特零误差（`MAE=0, PSNR=999`）**。
 
 复测时切换 `AICS_SDCPP_ADA` 后重启后端，核对任务记录，固定同一提示词和采样参数。两轮分别从种子 79311 和 79411 开始，之后每张加一。所有组使用 Euler，Anima 使用 discrete 调度，1.6 和 3D 2.9B 的 CFG 分别为 4.5 和 4。MOSS 使用分阶段模式，调度为 sgm_uniform，CFG 为 3，偏移为 5，并打开分块解码。
 

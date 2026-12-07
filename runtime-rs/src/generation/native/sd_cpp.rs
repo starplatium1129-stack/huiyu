@@ -1260,10 +1260,10 @@ async fn spawn_server(
         && matches!(identity.placement, WeightPlacement::MossStaged | WeightPlacement::MossResident)
         && std::env::var_os("AICS_MOSS_FAST_ACCEL").as_deref() != Some(std::ffi::OsStr::new("0"))
     {
-        // Per-request gated (on_spectrum=1) and phase-locked (sync=1): full-compute
-        // ("off") requests stay bit-exact while Spectrum runs phase-aligned FastCFG + MidCache.
-        command.env("SD_FAST_CFG", "warmup=2,interval=2,cutoff=0.70,decay=0.40,on_spectrum=1");
-        command.env("SD_MOSS_MIDCACHE", "fn=5,bn=5,sync=1");
+        // Per-request gated (on_spectrum=1): full-compute ("off") stays bit-exact.
+        // Keep full CFG scale to the final step (cutoff=1.05, decay=1.0) and disable
+        // MidCache by default so facial contrast, black levels, and limb anatomy stay crisp.
+        command.env("SD_FAST_CFG", "warmup=3,interval=2,cutoff=1.05,decay=1.0,on_spectrum=1");
     }
 
     let current_temp = Arc::new(std::sync::Mutex::new(Some(files)));
@@ -1848,12 +1848,10 @@ fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) -> u64 {
 }
 
 fn moss_spectrum_warmup(steps: u64) -> u64 {
-    if steps >= 40 {
+    if steps >= 26 {
         6
-    } else if steps >= 26 {
-        4
     } else {
-        3
+        4
     }
 }
 
@@ -2122,7 +2120,7 @@ async fn execute_image(
                 && std::env::var_os("AICS_MOSS_FAST_ACCEL").as_deref() != Some(std::ffi::OsStr::new("0"));
             json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
                 "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.90,
-                "fastCfg":fast_accel,"midCache":if fast_accel { json!("fn5-bn5-sync") } else { Value::Null },
+                "fastCfg":fast_accel,"midCache":Value::Null,
                 "performanceVerified":false,"qualityVerified":false})
         } else {
             json!({"algorithm":"off","requested":false})
@@ -3433,7 +3431,7 @@ mod tests {
         let payload = image_payload(&request, spec, vec![], &[], true).unwrap();
         assert_eq!(payload["sample_params"]["sample_method"], "euler");
         assert_eq!(payload["sample_params"]["sample_steps"], 30);
-        assert_eq!(payload["cache_option"], "warmup=4,window=2,flex=0.50,stop=0.90");
+        assert_eq!(payload["cache_option"], "warmup=6,window=2,flex=0.50,stop=0.90");
         assert_eq!(moss_staged_budget_gib(Some(16 << 30), 8), 12);
         assert_eq!(moss_staged_budget_gib(Some(12 << 30), 8), 8);
     }
