@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_r18_pure_bedroom",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1828,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
   "data": {
     "id": "kita_ikuyo_r18_pure_bedroom",
     "characterId": "kita_ikuyo",

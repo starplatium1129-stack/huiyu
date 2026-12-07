@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3520,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
   "data": {
     "id": "mash_kyrielight_lingerie_whisper",
     "characterId": "mash_kyrielight",
