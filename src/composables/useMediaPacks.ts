@@ -10,6 +10,7 @@ const error = ref('')
 const onboardingVisible = ref(false)
 let pollTimer: ReturnType<typeof setTimeout> | undefined
 let activeRequest: AbortController | null = null
+let statusRevision = 0
 let consumers = 0
 let initialChecked = false
 
@@ -26,23 +27,60 @@ export function formatPackSpeed(bps: number): string {
   return `${formatPackBytes(bps)}/s`
 }
 
-function schedulePoll() {
+function stopPolling() {
   clearTimeout(pollTimer)
-  if (!isLocalStudioHost()) return
-  const busy = status.value?.busy === true
-  if (!busy) return
-  pollTimer = setTimeout(() => void refreshMediaPacks(false), 700)
+  pollTimer = undefined
+}
+
+function canPoll() {
+  return consumers > 0 && typeof document !== 'undefined' && !document.hidden && isLocalStudioHost()
+    && !submitting.value && !activeRequest && status.value?.busy === true
+}
+
+function schedulePoll() {
+  stopPolling()
+  if (!canPoll()) return
+  pollTimer = setTimeout(() => {
+    pollTimer = undefined
+    if (canPoll()) void refreshMediaPacks(false)
+  }, 700)
+}
+
+function onVisibilityChange() {
+  if (document.hidden) stopPolling()
+  else if (consumers > 0) void refreshMediaPacks(false)
+}
+
+function beginMutation() {
+  submitting.value = true
+  statusRevision++
+  activeRequest?.abort()
+  activeRequest = null
+  loading.value = false
+  stopPolling()
+}
+
+function endMutation() {
+  submitting.value = false
+  schedulePoll()
 }
 
 export async function refreshMediaPacks(refreshRemote = false): Promise<MediaPacksStatus | null> {
-  if (!isLocalStudioHost()) return null
+  if (!isLocalStudioHost() || submitting.value) return null
+  return readMediaPacksStatus(refreshRemote)
+}
+
+async function readMediaPacksStatus(refreshRemote: boolean): Promise<MediaPacksStatus | null> {
+  const revision = ++statusRevision
+  stopPolling()
   activeRequest?.abort()
   const controller = new AbortController()
   activeRequest = controller
+  const isCurrent = () => revision === statusRevision && !controller.signal.aborted
   loading.value = true
   try {
     const next = await mediaPacksApi.status(refreshRemote, controller.signal)
-    if (activeRequest !== controller) return status.value
+    if (!isCurrent()) return null
     const portraits = next.packs.find(pack => pack.id === 'portraits' && pack.canUninstall)
     const completed = next.task?.state === 'completed' && next.task.completedPacks.includes('portraits')
     setDownloadedPortraitIdentity(portraits ? `${portraits.installedVersion}:${completed ? next.task?.id : ''}` : '')
@@ -50,12 +88,12 @@ export async function refreshMediaPacks(refreshRemote = false): Promise<MediaPac
     error.value = ''
     return next
   } catch (err) {
-    if (activeRequest === controller && !(err instanceof DOMException && err.name === 'AbortError')) {
+    if (isCurrent() && !(err instanceof DOMException && err.name === 'AbortError')) {
       error.value = err instanceof Error ? err.message : '无法读取在线资源包状态'
     }
     return null
   } finally {
-    if (activeRequest === controller) {
+    if (isCurrent()) {
       activeRequest = null
       loading.value = false
       schedulePoll()
@@ -92,33 +130,39 @@ export function useMediaPacks() {
   const task = computed(() => status.value?.task ?? null)
 
   function retain() {
+    if (!isLocal) return
     consumers++
-    if (isLocal && consumers === 1) void refreshMediaPacks(false)
-    else schedulePoll()
+    if (consumers === 1 && typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisibilityChange)
+      if (!document.hidden) void refreshMediaPacks(false)
+    }
   }
 
   function release() {
+    if (!isLocal) return
     consumers = Math.max(0, consumers - 1)
-    if (consumers === 0 && !status.value?.busy) clearTimeout(pollTimer)
+    if (consumers === 0) {
+      stopPolling()
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
   }
 
   async function startInstall(packs: MediaPackId[]) {
     if (!isLocal || submitting.value || !packs.length) return false
-    submitting.value = true
+    beginMutation()
     error.value = ''
     try {
       const result = await mediaPacksApi.install(packs)
       if (status.value) {
         status.value = { ...status.value, busy: true, task: result.task }
       }
-      schedulePoll()
-      void refreshMediaPacks(false)
+      void readMediaPacksStatus(false)
       return true
     } catch (err) {
       error.value = err instanceof Error ? err.message : '启动资源包下载失败'
       return false
     } finally {
-      submitting.value = false
+      endMutation()
     }
   }
 
@@ -136,31 +180,31 @@ export function useMediaPacks() {
 
   async function cancel() {
     if (!isLocal || submitting.value) return
-    submitting.value = true
+    beginMutation()
     try {
       const result = await mediaPacksApi.cancel()
       if (status.value) status.value = { ...status.value, task: result.task }
-      void refreshMediaPacks(false)
+      void readMediaPacksStatus(false)
     } catch (err) {
       error.value = err instanceof Error ? err.message : '暂停下载失败'
     } finally {
-      submitting.value = false
+      endMutation()
     }
   }
 
   async function uninstall(packId: MediaPackId) {
     if (!isLocal || submitting.value) return false
-    submitting.value = true
+    beginMutation()
     error.value = ''
     try {
       await mediaPacksApi.uninstall(packId)
-      await refreshMediaPacks(false)
+      await readMediaPacksStatus(false)
       return true
     } catch (err) {
       error.value = err instanceof Error ? err.message : '卸载资源包失败'
       return false
     } finally {
-      submitting.value = false
+      endMutation()
     }
   }
 
@@ -175,17 +219,17 @@ export function useMediaPacks() {
 
   async function saveSettings(patch: { mirrorOrigin?: string; manifestUrl?: string }) {
     if (!isLocal || submitting.value) return false
-    submitting.value = true
+    beginMutation()
     error.value = ''
     try {
       await mediaPacksApi.updateSettings(patch)
-      await refreshMediaPacks(true)
+      await readMediaPacksStatus(true)
       return true
     } catch (err) {
       error.value = err instanceof Error ? err.message : '保存下载源设置失败'
       return false
     } finally {
-      submitting.value = false
+      endMutation()
     }
   }
 

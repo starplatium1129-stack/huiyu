@@ -7,7 +7,7 @@
  * （含 chat.css eqPulse 用 height 做「无限循环」语音 EQ 动画）。
  *
  * 扫描真实样式树（style-sources.js 唯一取样口，SPA 加载的部分）：
- *   1. transition / transition-property 值中出现的布局属性（按逗号分项取首 token）；
+ *   1. transition / transition-property 值中出现的布局属性；
  *   2. @keyframes 步进块内部的布局属性声明。
  *
  * 豁免机制：确有必要保留的存量场景，必须在违规声明的紧邻上方注释写明：
@@ -39,9 +39,9 @@ const MARKER = 'compositor-exempt';
 
 // transition 值里属性名不带冒号（"width 0.08s ease-out"），须按名比对；
 // 不含 line-height（文字排版微调几乎不构成逐帧动画热路径）、border-*width（罕见且易误报）。
-const KEYFRAME_LAYOUT_DECL = /(?:^|[\s;{(])((?:max|min)-(?:width|height)|(?:margin|padding|inset)(?:-(?:top|bottom|left|right|inline|block)(?:-(?:start|end))?)?|grid-template-(?:rows|columns)|(?:width|height|top|bottom|left|right|gap|row-gap|column-gap|flex-basis))\s*:/g;
-const TRANSITION_DECL = /transition(?:-property)?\s*:\s*([^;{}]+)/g;
-const KEYFRAMES_BLOCK = /@(?:-\w+-)?keyframes\s+[\w-]+\s*\{/g;
+const KEYFRAME_LAYOUT_DECL = /(?:^|[\s;{(])((?:max|min)-(?:width|height)|(?:margin|padding|inset)(?:-(?:top|bottom|left|right|inline|block)(?:-(?:start|end))?)?|grid-template-(?:rows|columns)|(?:width|height|top|bottom|left|right|gap|row-gap|column-gap|flex-basis))\s*:/gi;
+const TRANSITION_DECL = /(?<![-\w])(?:-\w+-)?transition(?:-property)?\s*:\s*([^;{}]+)/gi;
+const KEYFRAMES_BLOCK = /@(?:-\w+-)?keyframes\s+[\w-]+\s*\{/gi;
 const SCALE_ZERO_DECL = /\bscale(?:3d)?\(\s*0(?:\.0+)?\s*(?:[),])/g;
 const SHORTHAND_PARTS = /^(max|min)-(width|height)$/;
 
@@ -55,7 +55,7 @@ const REPAINT_NAMES = ['box-shadow', 'filter', 'backdrop-filter', 'background-po
 // keyframes 里的重绘型声明：此前门禁只扫 keyframes 的布局属性，于是
 // 「无限循环 + box-shadow 涟漪」这类每帧重绘的常驻动画一直躺在盲区
 // （2026-08-29 实测抓出 atelierPulse / pulse-dot 两处）。
-const KEYFRAME_REPAINT_DECL = new RegExp('(?:^|[\\s;{])(' + REPAINT_NAMES.join('|') + ')\\s*:', 'g');
+const KEYFRAME_REPAINT_DECL = new RegExp('(?:^|[\\s;{])(' + REPAINT_NAMES.join('|') + ')\\s*:', 'gi');
 
 function isLayoutName(token: string) {
   const name = token.replace(/!important$/i, '').trim().toLowerCase();
@@ -88,15 +88,16 @@ function snippetOf(text: string, index: number) {
   return raw.length > 90 ? `${raw.slice(0, 90)}…` : raw;
 }
 
-function scanTransitionValue(css: string, match: RegExpExecArray): Finding | null {
-  // "width 0.08s ease, height 0.1s" → 每个逗号项的首 token 即补间属性名
-  for (const item of match[1].split(',')) {
-    const lead = item.trim().split(/[\s]+/)[0];
-    if (isLayoutName(lead || '')) {
-      return { kind: 'transition', snippet: snippetOf(css, match.index), exempt: findExemption(css, match.index) };
-    }
+function transitionTokens(value: string): string[] {
+  const tokens: string[] = [];
+  let depth = 0;
+  for (const match of value.matchAll(/[^\s(),]+|[()]/g)) {
+    const token = match[0];
+    if (token === '(') depth++;
+    else if (token === ')') depth--;
+    else if (depth === 0 && value[match.index + token.length] !== '(') tokens.push(token.toLowerCase());
   }
-  return null;
+  return tokens;
 }
 
 function scanCss(relPath: string, css: string): FileFinding[] {
@@ -105,21 +106,20 @@ function scanCss(relPath: string, css: string): FileFinding[] {
   const findings: Finding[] = [];
 
   for (const match of css.matchAll(TRANSITION_DECL)) {
-    const hit = scanTransitionValue(css, match);
-    if (hit) findings.push(hit);
+    const tokens = transitionTokens(match[1]);
+    if (tokens.some(isLayoutName)) {
+      findings.push({ kind: 'transition', snippet: snippetOf(css, match.index), exempt: findExemption(css, match.index) });
+    }
     // 重绘型逐项统计：一个 transition 里可能同时有 box-shadow 和 filter
-    for (const item of match[1].split(',')) {
-      const lead = item.trim().split(/\s+/)[0];
-      if (isRepaintName(lead || '')) {
-        findings.push({
-          kind: `transition(${lead})`,
-          snippet: snippetOf(css, match.index),
-          exempt: true,
-          warnOnly: true,
-          // 直接记属性名：snippet 是截断的，反推会大量落进"其他"
-          repaintProp: lead,
-        });
-      }
+    for (const token of tokens.filter(isRepaintName)) {
+      findings.push({
+        kind: `transition(${token})`,
+        snippet: snippetOf(css, match.index),
+        exempt: true,
+        warnOnly: true,
+        // 直接记属性名：snippet 是截断的，反推会大量落进"其他"
+        repaintProp: token,
+      });
     }
   }
 
@@ -175,10 +175,12 @@ function scanUtilityAnimations(relPath: string, source: string) {
 function collect() {
   const targets = [...sources.appCssFiles(), ...sources.sfcFiles(), ...sources.utilityScriptFiles()];
   const all: FileFinding[] = [];
+  let scannedFiles = 0;
   for (const relPath of targets) {
     const abs = path.join(root, relPath);
-    if (!fs.existsSync(abs)) continue; // 与 scan-style-literals 同口径：缺失仅提示不阻断
+    if (!fs.existsSync(abs)) continue;
     const raw = fs.readFileSync(abs, 'utf8');
+    scannedFiles++;
     const css = relPath.endsWith('.css') ? raw : sources.sfcStyleBlocks(raw);
     all.push(...scanCss(relPath, css));
     if (!relPath.endsWith('.css')) {
@@ -186,6 +188,7 @@ function collect() {
       all.push(...scanUtilityAnimations(relPath, classes));
     }
   }
+  if (!scannedFiles) throw new Error('Animation lint found no source files to scan.');
   return all;
 }
 

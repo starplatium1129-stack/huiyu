@@ -1,5 +1,5 @@
 <template>
-  <section v-if="remote || models.length" class="available-models" :aria-labelledby="titleId" :aria-busy="loading">
+  <section v-if="remote || models.length || loading || Boolean(statusNote)" class="available-models" :aria-labelledby="titleId" :aria-busy="loading">
     <header class="available-models-head">
       <div class="available-models-title">
         <h3 :id="titleId">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用模型' : '已就绪模型' }}</h3>
@@ -93,6 +93,7 @@ interface GroupedReadyModel {
 }
 const props = defineProps<{ provider: 'native' | 'remote' | 'comfy'; revision?: number }>()
 const remote = computed(() => props.provider === 'remote')
+const providerLabel = { native: '本机绘图引擎', remote: '远端绘遇', comfy: '本机 ComfyUI' } as const
 const titleId = useId()
 const emit = defineEmits<{ local: []; manage: [] }>()
 const route = useRoute()
@@ -153,15 +154,18 @@ async function refresh() {
   if (controller) return
   controller = new AbortController()
   const { signal } = controller
+  const provider = props.provider
+  const label = providerLabel[provider]
+  const expectedRequests = provider === 'comfy' ? 1 : 3
   loading.value = true
-  statusNote.value = models.value.length ? '' : (remote.value ? '正在检查远端模型…' : '正在检查本机模型…')
-  const [creative, qwen, moss] = await Promise.allSettled([
+  statusNote.value = models.value.length ? '' : `正在检查${label}的模型…`
+  const results = await Promise.allSettled([
     apiClient.request<AnimaStatusResponse>('/api/creative/status', { signal, timeoutMs: 10_000, cachePolicy: 'bypass',
-      validate: value => value.ok === true && value.provider === (props.provider === 'comfy' ? 'comfy' : 'native')
+      validate: value => value.ok === true && value.provider === (provider === 'comfy' ? 'comfy' : 'native')
         && value.online === true && Array.isArray(value.models) }),
-    props.provider === 'comfy' ? [] : qwenStatus(signal),
-    props.provider === 'comfy' ? [] : mossStatus(signal),
-  ])
+    ...(provider === 'comfy' ? [] : [qwenStatus(signal), mossStatus(signal)] as const),
+  ] as const)
+  const [creative, qwen, moss] = results
   if (signal.aborted) return
   controller = null
   const ready: ReadyModel[] = []
@@ -173,13 +177,13 @@ async function refresh() {
       }
     }
   }
-  if (qwen.status === 'fulfilled') {
+  if (qwen?.status === 'fulfilled') {
     for (const model of qwenModels) {
       const status = qwen.value.find(status => status.id === model.value && status.available)
       if (status) ready.push({ ...model, family: 'qwen-image', zeroPython: status.zeroPython === true })
     }
   }
-  if (moss.status === 'fulfilled') {
+  if (moss?.status === 'fulfilled') {
     for (const model of mossModels) {
       const status = moss.value.find(status => status.id === model.value && status.available)
       if (status) ready.push({ value: model.value, label: model.label, family: 'moss-image', zeroPython: status.zeroPython === true })
@@ -189,15 +193,25 @@ async function refresh() {
   const requested = route.query.model
   modelId.value = [modelId.value, typeof requested === 'string' ? requested : '', 'anima-miaomiao-v1.6-sdcpp', 'anima-miaomiao-v1.6']
     .find(id => ready.some(model => model.value === id)) ?? ready[0]?.value ?? ''
-  const failures = [creative, qwen, moss].filter(result => result.status === 'rejected').length
-  statusNote.value = ready.length
-    ? (failures ? '部分模型清单暂未读取，可点刷新重试。' : '')
-    : failures === 3 ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
-      : '远端尚未准备好绘图模型。'
+  const failures = results.filter(result => result.status === 'rejected').length
+  if (failures === expectedRequests) {
+    statusNote.value = provider === 'remote'
+      ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
+      : `暂未读取到${label}的状态，请确认服务已启动后刷新。`
+  } else if (failures) {
+    statusNote.value = `${label}的部分模型清单暂未读取，可点刷新重试。`
+  } else {
+    statusNote.value = ready.length ? '' : `${label}尚无可用的绘图模型。`
+  }
   loading.value = false
 }
 onMounted(refresh)
-watch(() => props.revision, () => { controller?.abort(); controller = null; void refresh() })
+watch([() => props.provider, () => props.revision], ([provider], [previousProvider]) => {
+  controller?.abort()
+  controller = null
+  if (provider !== previousProvider) models.value = []
+  void refresh()
+})
 onScopeDispose(() => controller?.abort())
 </script>
 

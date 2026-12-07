@@ -106,15 +106,52 @@ function blend(rgb: RGB, parentRgb: RGB | null | undefined, alpha: number): RGB 
   const channel = (i: 0 | 1 | 2) => rgb[i] * alpha + (parentRgb?.[i] || 0) * (1 - alpha);
   return [channel(0), channel(1), channel(2)];
 }
+
+const CSS_NUMBER = '[+-]?(?:\\d*\\.\\d+|\\d+)(?:e[+-]?\\d+)?';
+const HSL_HUE = new RegExp(`^(${CSS_NUMBER})(deg|grad|rad|turn)?$`, 'i');
+const HSL_PERCENTAGE = new RegExp(`^(${CSS_NUMBER})%$`, 'i');
+const HSL_ALPHA = new RegExp(`^(${CSS_NUMBER})(%)?$`, 'i');
+const DEGREES_PER_UNIT = { deg: 1, grad: 0.9, rad: 180 / Math.PI, turn: 360 };
+
+function resolveHsl(args: string, parentRgb?: RGB | null): RGB | null {
+  const [channels, alphaValue, extra] = args.split('/').map(part => part.trim());
+  if (extra !== undefined || (alphaValue !== undefined && channels.includes(','))) return null;
+  const parts = channels.includes(',') ? splitArgs(channels) : channels.split(/\s+/);
+  const [hueValue, saturationValue, lightnessValue, legacyAlpha] = parts;
+  if (parts.length !== 3 && !(parts.length === 4 && channels.includes(','))) return null;
+  const hueMatch = HSL_HUE.exec(hueValue);
+  const saturationMatch = HSL_PERCENTAGE.exec(saturationValue);
+  const lightnessMatch = HSL_PERCENTAGE.exec(lightnessValue);
+  const alphaMatch = HSL_ALPHA.exec(alphaValue ?? legacyAlpha ?? '1');
+  if (!hueMatch || !saturationMatch || !lightnessMatch || !alphaMatch) return null;
+
+  const unit = (hueMatch[2]?.toLowerCase() ?? 'deg') as keyof typeof DEGREES_PER_UNIT;
+  const degrees = Number(hueMatch[1]) * DEGREES_PER_UNIT[unit];
+  const clamp = (value: number) => Math.min(1, Math.max(0, value));
+  const saturation = clamp(Number(saturationMatch[1]) / 100);
+  const lightness = clamp(Number(lightnessMatch[1]) / 100);
+  const alpha = clamp(Number(alphaMatch[1]) / (alphaMatch[2] ? 100 : 1));
+  if (!Number.isFinite(degrees) || (alpha < 1 && !parentRgb)) return null;
+
+  const hue = ((degrees % 360) + 360) % 360;
+  const amplitude = saturation * Math.min(lightness, 1 - lightness);
+  const channel = (offset: number) => {
+    const k = (offset + hue / 30) % 12;
+    return 255 * (lightness - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
+  };
+  return blend([channel(0), channel(8), channel(4)], parentRgb, alpha);
+}
+
 function resolveColor(tokens: Tokens, expr: string | undefined, parentRgb?: RGB | null, depth = 0): RGB | null {
   if (!expr || depth > 16) return null;
-  const value = expr.replace(/!important/g, '').trim();
+  const value = expr.replace(/!important$/i, '').trim();
   const alias = value.match(/^var\((.*)\)$/);
   if (alias) {
     const [name, fallback] = splitArgs(alias[1]);
     return resolveColor(tokens, tokens[name] === undefined ? fallback : tokens[name], parentRgb, depth + 1);
   }
   if (value === 'transparent') return parentRgb || null;
+  if (value.toLowerCase() === 'white') return [255, 255, 255];
   const hex = value.match(/^#([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i);
   if (hex) {
     const full = hex[1].length <= 4 ? [...hex[1]].map(c => c + c).join('') : hex[1];
@@ -130,6 +167,8 @@ function resolveColor(tokens: Tokens, expr: string | undefined, parentRgb?: RGB 
     if (rgb.some(c => !Number.isFinite(c) || c > 255) || !Number.isFinite(alpha) || alpha > 1 || (alpha < 1 && !parentRgb)) return null;
     return blend(rgb, parentRgb, alpha);
   }
+  const hsl = value.match(/^hsla?\(([\s\S]*)\)$/i);
+  if (hsl) return resolveHsl(hsl[1], parentRgb);
   const mix = value.match(/^color-mix\((.*)\)$/);
   if (mix) {
     const [space, first, second, extra] = splitArgs(mix[1]);
@@ -150,7 +189,7 @@ function characterThemes(): Theme[] {
   const { characterThemeStyle }: typeof import('../../src/utils/characterTheme.ts') = require('../../src/utils/characterTheme.ts');
   const { POPULAR_CHARACTER_THEMES }: typeof import('../../src/utils/characterThemeCatalog.ts') = require('../../src/utils/characterThemeCatalog.ts');
   const records: unknown = JSON.parse((require('node:fs') as typeof import('node:fs')).readFileSync('data/characters.json', 'utf8'));
-  if (!Array.isArray(records) || !records.every(object)) throw new Error('Invalid character theme records');
+  if (!Array.isArray(records) || !records.length || !records.every(object)) throw new Error('Invalid character theme records');
   const base = block('.pb', director);
   return themes.flatMap(([theme, tokens]) => records.map((record): Theme => {
     const id = String(record?.id || '');
@@ -167,6 +206,20 @@ function characterThemes(): Theme[] {
     }];
   }));
 }
+
+// These colors depend on artwork, inline styles, or scoped ancestor selectors.
+// The SFC check only has theme tokens and the declarations of a single rule.
+const CONTEXTUAL_SFC_TOKENS: Readonly<Record<string, readonly string[]>> = {
+  'src/components/director/PromptPreviewContent.vue': ['--prompt-layer-color'],
+  'src/components/home/HomeChibiLightbox.vue': ['--stamp-color'],
+  'src/components/home/HomeChibiStrip.vue': ['--stamp-color'],
+  'src/components/library/CharacterRelationTerritory.vue': ['--territory-color'],
+  'src/components/popular/PopularCharacterPicker.vue': ['--pb-active'],
+  'src/components/ui/StudioProgressDownload.vue': ['--ux-page', '--ux-accent-ink'],
+  'src/components/visual/ArchiveStatePanel.vue': ['--state-accent'],
+  'src/components/visual/ToggleSwitch.vue': ['--toggle-active-track'],
+  'src/views/LoraView.vue': ['--model-color'],
+};
 
 function run() {
   let failures = 0;
@@ -215,7 +268,12 @@ function run() {
   let nonTextFailures = 0;
   for (const [themeName, tokens] of themes) {
     const deep = hexToRgb(tokens['--bg-deep']);
-    const bg = compositeSurface(tokens, '--bg-elevated', deep) || deep;
+    const bg = compositeSurface(tokens, '--bg-elevated', deep);
+    if (!bg) {
+      nonTextFailures++;
+      console.error('FAIL ' + themeName + ': 无法解析 --bg-elevated');
+      continue;
+    }
     console.log('\n=== ' + themeName + ' theme / 非文字图形 3:1 (--bg-elevated) ===');
     for (const name of NON_TEXT_TOKENS) {
       const raw = resolve(tokens, name) ?? tokens[name] ?? '';
@@ -241,6 +299,7 @@ function run() {
   let sfcChecks = 0;
   let sfcFailures = 0;
   let sfcExempt = 0;
+  const contextualColors = new Set<string>();
   const sfcThemes: Array<{ name: 'dark' | 'light'; tokens: Tokens; deep: RGB; surfaces: RGB[] }> = ([
     ['dark', dark],
     ['light', light],
@@ -256,7 +315,7 @@ function run() {
   // 漏网写法，不合成到落点上根本看不出它压线不过。
   const SKIP_VALUES = new Set(['transparent', 'inherit', 'initial', 'unset', 'currentColor', 'none']);
   function declColor(themeTokens: Tokens, raw: string, parentRgb: RGB) {
-    const value = raw.replace(/!important/g, '').trim();
+    const value = raw.replace(/!important\s*$/i, '').trim();
     if (!value || SKIP_VALUES.has(value)) return null;
     return resolveColor(themeTokens, value, parentRgb);
   }
@@ -272,10 +331,11 @@ function run() {
   for (const file of sources.sfcFiles()) {
     const source = sources.read(file);
     for (const styleMatch of source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) {
-      const baseLine = source.slice(0, styleMatch.index).split('\n').length - 1;
+      const bodyOffset = styleMatch.index + styleMatch[0].indexOf('>') + 1;
+      const baseLine = source.slice(0, bodyOffset).split('\n').length - 1;
       const styleBody = styleMatch[1];
       for (const rule of styleBody.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
-        const ruleBody = rule[2];
+        const ruleBody = rule[2].replace(/\/\*[\s\S]*?\*\//g, comment => comment.replace(/[^\n]/g, ' '));
         const targetThemes = selectorThemes(rule[1]);
         if (!targetThemes.length) continue;
         // 装饰性渐变/水印：按项目约定显式写 contrast-exempt 并给理由，与动效门禁的
@@ -284,27 +344,42 @@ function run() {
         // 不会顺带豁免邻居。
         const exempt = /contrast-exempt\s*:/.test(rule[1]);
         if (exempt) sfcExempt += 1;
+        const localTokens = Array.from(ruleBody.matchAll(/(?:^|(?<=;))\s*(--[\w-]+)\s*:\s*([^;]+)/g), token => [token[1], token[2]]);
         for (const theme of targetThemes) {
+          const ruleTokens = localTokens.length ? { ...theme.tokens, ...Object.fromEntries(localTokens) } : theme.tokens;
           const ownBackgrounds: RGB[] = [];
           let ownBgUnknown = false; // 规则自身声明了底色但解析不动（动态 var/渐变/图像）
           for (const bg of ruleBody.matchAll(/(?:^|;)\s*(?:background(?:-color)?|backdrop)\s*:\s*([^;}]+)/g)) {
-            const rgb = declColor(theme.tokens, bg[1], theme.deep);
+            const rgb = declColor(ruleTokens, bg[1], theme.deep);
             if (rgb) ownBackgrounds.push(rgb);
-            else if (!SKIP_VALUES.has(bg[1].replace(/!important/g, '').trim())) ownBgUnknown = true;
+            else if (!SKIP_VALUES.has(bg[1].replace(/!important\s*$/i, '').trim())) ownBgUnknown = true;
           }
-          for (const decl of ruleBody.matchAll(/(?<![-\w])color\s*:\s*([^;}]+)/g)) {
-            const rawValue = decl[1].replace(/!important/g, '').trim();
-            if (!/^(#|rgb|hsl|color-mix|var\()/i.test(rawValue)) continue;
-            if (exempt || ownBgUnknown) continue; // 落点未知或已声明豁免 —— 不猜、不错杀
-            const line = baseLine + styleBody.slice(0, rule.index + rule[1].length + 2 + decl.index).split('\n').length;
-            const candidates = theme.surfaces.concat(ownBackgrounds);
-            // 前景色随落点合成（alpha 值要在具体背景上才算得准），解析不动的跳过
-            const results: number[] = [];
-            for (const bg of candidates) {
-              const fg = declColor(theme.tokens, rawValue, bg);
-              if (fg) results.push(ratio(fg, bg));
+          for (const decl of ruleBody.matchAll(/(?:^|(?<=;))\s*(color)\s*:\s*([^;}]+)/gi)) {
+            const rawValue = decl[2].replace(/!important\s*$/i, '').trim();
+            if (exempt || !/^(?:#|(?:rgba?|hsla?|color-mix|var)\()/i.test(rawValue)) continue;
+            const index = rule.index + rule[1].length + 1 + decl.index + decl[0].indexOf(decl[1]);
+            const line = baseLine + styleBody.slice(0, index).split('\n').length;
+            const token = rawValue.match(/^var\(\s*(--[\w-]+)\s*\)$/)?.[1];
+            if (token && ruleTokens[token] === undefined && CONTEXTUAL_SFC_TOKENS[file]?.includes(token)) {
+              contextualColors.add(`${file}:${line} ${rawValue}`);
+              continue;
             }
-            if (!results.length) continue;
+            const candidates = theme.surfaces.concat(ownBackgrounds);
+            // 前景色随落点合成（alpha 值要在具体背景上才算得准）。
+            const results = candidates.map(bg => {
+              const fg = declColor(ruleTokens, rawValue, bg);
+              return fg ? ratio(fg, bg) : NaN;
+            });
+            if (!results.length || results.some(result => !Number.isFinite(result))) {
+              sfcFailures++;
+              console.error('  FAIL [' + theme.name + '] ' + file + ':' + line + '  unresolved color: ' + rawValue);
+              continue;
+            }
+            if (token === '--on-art-primary' || token === '--on-art-secondary') {
+              contextualColors.add(`${file}:${line} ${rawValue}`);
+              continue;
+            }
+            if (ownBgUnknown) continue;
             sfcChecks += 1;
             // 判定语义：规则自身声明了可解析背景 → 文字必然落在它上面，硬判该落点；
             // 没有自身背景 → 落在父级表面但具体是哪个未知，要求 4 个表面全部达标。
@@ -325,6 +400,14 @@ function run() {
         }
       }
     }
+  }
+  if (!sfcChecks) {
+    sfcFailures++;
+    console.error('FAIL: no SFC text colors were checked.');
+  }
+  if (contextualColors.size) {
+    console.log(`  SFC colors requiring artwork or component context (${contextualColors.size}):`);
+    for (const color of contextualColors) console.log(`    ${color}`);
   }
   console.log('  SFC 局部文字色检查 ' + sfcChecks + ' 处，FAIL ' + sfcFailures + ' 处，已豁免 ' + sfcExempt + ' 处');
 

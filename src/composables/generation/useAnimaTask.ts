@@ -99,8 +99,13 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? '查询原请求…' : '准备绘图…', errorMsg: '', errorReport: null })
       // All lazy code and local preparation precede durable admission.
       const transport = await import('./animaImageTransport')
-      if (!resuming && isLocalStudioHost()) await client.request('/api/local-setup/llama', { method: 'DELETE', signal: abort.signal, timeoutMs: 15_000, validate: value => value.ok === true })
       if (!current()) return
+      if (!resuming && isLocalStudioHost()) {
+        view.patch({ statusText: '正在释放本地对话显存…', progressText: '正在释放本地对话显存…', progress: null })
+        await client.request('/api/local-setup/llama', { method: 'DELETE', signal: abort.signal, timeoutMs: 15_000, validate: value => value.ok === true })
+        if (!current()) return
+        view.patch({ statusText: '准备绘图…', progressText: '准备绘图…' })
+      }
       assertDirectImageRuntime(activeRuntime)
       if (!draft) {
         draft = newImageRequestDraft(submission, runtime)
@@ -166,7 +171,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       controller?.abort()
       retiringPreparation.value = draft
       const current = () => !disposed && serial === cancelledSerial
-      view.patch({ phase: 'cancelling', statusText: '正在停止准备…', errorMsg: '' })
+      view.patch({ phase: 'cancelling', statusText: '正在停止准备…', progressText: '', errorMsg: '' })
       try {
         if (draft) {
           // Settle the original writer before retiring only its unsent identity.

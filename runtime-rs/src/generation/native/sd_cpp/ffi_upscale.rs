@@ -262,7 +262,7 @@ mod windows {
     static LIBRARIES: LazyLock<Mutex<HashMap<PathBuf, Arc<Dll>>>> = LazyLock::new(Mutex::default);
 
     pub(in super::super::super) fn evict_resident() {
-        *RESIDENT.lock().unwrap() = None;
+        *RESIDENT.lock().unwrap_or_else(|error| error.into_inner()) = None;
     }
 
     pub(in super::super::super) fn active_or_resident() -> bool {
@@ -281,7 +281,7 @@ mod windows {
                 _ = tokio::time::sleep_until(deadline) => {}
             }
             let _ = tokio::task::spawn_blocking(move || {
-                let mut slot = RESIDENT.lock().unwrap();
+                let mut slot = RESIDENT.lock().unwrap_or_else(|error| error.into_inner());
                 if !idle.is_cancelled() {
                     evict_if_stale(&mut slot, None, Instant::now());
                 }
@@ -451,7 +451,7 @@ mod windows {
         model_lease: &Arc<FileLease>,
         cancel: &CancellationToken,
     ) -> Result<Run> {
-        let mut slot = RESIDENT.lock().unwrap();
+        let mut slot = RESIDENT.lock().unwrap_or_else(|error| error.into_inner());
         crate::onnx_runtime::stopped(cancel)?;
         let path = key.runtime_dir.join("stable-diffusion.dll");
         if !runtime_leases.iter().all(FileLease::valid) || !model_lease.valid() {
@@ -462,7 +462,7 @@ mod windows {
                 "ESRGAN files changed during verification",
             ));
         }
-        let mut libraries = LIBRARIES.lock().unwrap();
+        let mut libraries = LIBRARIES.lock().unwrap_or_else(|error| error.into_inner());
         let dll = if let Some(dll) = libraries.get(&path) {
             Some(dll.clone())
         } else if dll_names_unambiguous(runtime_leases)

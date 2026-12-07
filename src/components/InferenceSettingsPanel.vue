@@ -7,7 +7,7 @@
           <ArchiveIcon name="gear" />
           {{ engineLabel(videoSetupRequested ? snapshot.active.videoEngine : snapshot.active.engine) }}
         </span>
-        <span v-if="!videoSetupRequested && snapshot.active.engine === 'native'" class="inference-chip inference-chip--accent">
+        <span v-if="!videoSetupRequested && snapshot.active.engine === 'native' && (!sdCppCore?.installed || pythonAccelerationConfigured)" class="inference-chip inference-chip--accent">
           <ArchiveIcon name="lightning" />
           {{ activeAccelerationBadge }}
         </span>
@@ -107,34 +107,6 @@
             </button>
           </div>
 
-          <fieldset class="inference-group" :disabled="controlsLocked || isOverridden('acceleration')">
-            <legend class="inference-legend">Anima 加速</legend>
-            <div class="studio-segments inference-accel-grid" role="radiogroup" aria-label="Anima 加速档位">
-              <AnimatedSelection target="[aria-checked='true']" />
-              <StudioTooltip v-for="tier in accelerationTiers" :key="tier.value" :content="tierDisabledReason(tier.value) || tier.tooltip" anchor>
-                <button
-                  type="button"
-                  role="radio"
-                  class="inference-tier-btn"
-                  :tabindex="accelerationTabindex(tier.value)"
-                  :aria-checked="draft.acceleration === tier.value"
-                  :disabled="controlsLocked || isOverridden('acceleration') || !!tierDisabledReason(tier.value)"
-                  @click="draft.acceleration = tier.value"
-                >
-                  <span class="inference-tier-name">{{ tier.label }}</span>
-                  <span class="inference-tier-tag">{{ tierTag(tier) }}</span>
-                </button>
-              </StudioTooltip>
-            </div>
-            <p class="inference-core-note">这些 PyTorch 档位用于 Python 版 Anima。零 Python 模型用 sd.cpp 原生运行，支持 CUDA SageAttention、MOSS Spectrum 与 Anima EasyCache。</p>
-            <div v-if="isLegacyAcceleration" class="inference-legacy-row">
-              <span>当前沿用旧档位：<code>{{ accelerationShortLabel(draft.acceleration) }}</code></span>
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="controlsLocked || isOverridden('acceleration')" @click="draft.acceleration = 'auto'">
-                切到自动优选
-              </button>
-            </div>
-          </fieldset>
-
           <div class="inference-memory-grid">
             <fieldset class="inference-group" :disabled="controlsLocked || isOverridden('memoryPolicy')">
               <legend class="inference-legend">Anima 显存</legend>
@@ -177,10 +149,44 @@
               {{ deviceLabel }}
             </span>
             <span v-if="probe.probe.accelerationCapabilities" class="inference-chip">
-              推荐：{{ accelerationShortLabel(probe.probe.accelerationCapabilities.recommended) }}
+              Python Anima 推荐：{{ accelerationShortLabel(probe.probe.accelerationCapabilities.recommended) }}
             </span>
           </div>
           <p v-if="probeError" role="alert" class="inference-inline-error">{{ probeError }}</p>
+
+          <details class="inference-acceleration" :open="!sdCppCore?.installed || pythonAccelerationConfigured">
+            <StudioDisclosureSummary>
+              <span>Python 版 Anima 加速档位</span>
+              <span class="inference-chip inference-summary-meta">{{ accelerationShortLabel(draft.acceleration) }}</span>
+            </StudioDisclosureSummary>
+            <fieldset class="inference-group" :disabled="controlsLocked || isOverridden('acceleration')">
+              <legend class="inference-legend">Anima 加速</legend>
+              <div class="studio-segments inference-accel-grid" role="radiogroup" aria-label="Anima 加速档位">
+                <AnimatedSelection target="[aria-checked='true']" />
+                <StudioTooltip v-for="tier in accelerationTiers" :key="tier.value" :content="tierDisabledReason(tier.value) || tier.tooltip" anchor>
+                  <button
+                    type="button"
+                    role="radio"
+                    class="inference-tier-btn"
+                    :tabindex="accelerationTabindex(tier.value)"
+                    :aria-checked="draft.acceleration === tier.value"
+                    :disabled="controlsLocked || isOverridden('acceleration') || !!tierDisabledReason(tier.value)"
+                    @click="draft.acceleration = tier.value"
+                  >
+                    <span class="inference-tier-name">{{ tier.label }}</span>
+                    <span class="inference-tier-tag">{{ tierTag(tier) }}</span>
+                  </button>
+                </StudioTooltip>
+              </div>
+              <p class="inference-core-note">这些 PyTorch 档位用于 Python 版 Anima。零 Python 模型用 sd.cpp 原生运行，支持 CUDA SageAttention、MOSS Spectrum 与 Anima EasyCache。</p>
+              <div v-if="isLegacyAcceleration" class="inference-legacy-row">
+                <span>当前沿用旧档位：<code>{{ accelerationShortLabel(draft.acceleration) }}</code></span>
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="controlsLocked || isOverridden('acceleration')" @click="draft.acceleration = 'auto'">
+                  切到自动优选
+                </button>
+              </div>
+            </fieldset>
+          </details>
         </form>
 
         <!-- Contextual commit / restart bar: only surfaces when action is needed -->
@@ -445,6 +451,9 @@ function installCore() {
 }
 const controlsLocked = computed(() => props.blocked || loading.value || saving.value || setupBusy.value || restarting.value)
 const isOverridden = (key: string) => snapshot.value?.environmentOverrides.includes(key) ?? false
+const pythonAccelerationConfigured = computed(() => Boolean(snapshot.value && (
+  snapshot.value.configured.acceleration !== 'auto' || snapshot.value.active.acceleration !== 'auto' || isOverridden('acceleration')
+)))
 const remoteRestart = computed(() => snapshot.value?.restartRequired && snapshot.value.configured.engine === 'remote')
 const showLocalSetup = computed(() => !!snapshot.value && (videoSetupRequested.value || draft.engine !== 'remote' || showLocalPreparation.value))
 const setupNeedsAttention = computed(() =>
@@ -759,6 +768,10 @@ onMounted(async () => { await refresh(); emit('ready') })
 .inference-core .inference-card-head { flex-wrap: wrap; }
 .inference-core-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-sm); }
 .inference-group > .inference-core-note { margin-block-start: var(--s-2); }
+.inference-acceleration { border-top: 1px solid var(--border-soft); padding-block-start: var(--s-1); }
+.inference-acceleration > summary { cursor: pointer; color: var(--text-secondary); }
+.inference-acceleration > fieldset { margin-block-start: var(--s-2); }
+.inference-settings .inference-acceleration::details-content { transition: none; }
 
 .inference-group { margin: 0; padding: 0; border: 0; display: grid; gap: var(--s-2); min-inline-size: 0; }
 .inference-legend { padding: 0; font-size: var(--fs-label-xs); font-weight: 600; color: var(--text-secondary); }

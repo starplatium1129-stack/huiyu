@@ -23,16 +23,15 @@
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
-import type { GalleryProject } from '@/composables/gallery/galleryStorage'
-import { artworkRepository } from '@/storage/artworkRepository'
+import { captureGallerySource, type GalleryProject } from '@/composables/gallery/galleryStorage'
 import type { ArtworkProjectRecord } from '@/application/artwork/artworkRepository'
 import {
   ARTWORK_ORGANIZATION_BATCH_SIZE, ARTWORK_ORGANIZATION_SELECTION_LIMIT, collectionTags,
-  type ArtworkOrganizationId, type ArtworkOrganizationReceipt, type ArtworkOrganizationRequest,
+  type ArtworkOrganizationChange, type ArtworkOrganizationId, type ArtworkOrganizationReceipt, type ArtworkOrganizationRequest,
 } from '@/application/artwork/organization'
 import { ARTWORK_PROJECT_TITLE_LIMIT, normalizeNewArtworkProject, type ArtworkProjectDraft } from '@/application/artwork/projects'
 const props = defineProps<{ active: boolean; ids: ArtworkOrganizationId[]; projects: GalleryProject[] }>()
-const emit = defineEmits<{ changed: [] }>()
+const emit = defineEmits<{ changed: [changes: ArtworkOrganizationChange[]]; reconcile: [] }>()
 const region = ref<HTMLElement | null>(null)
 function fromRegion(action: () => unknown) { region.value?.focus({ preventScroll: true }); return action() }
 const opened = ref(false), albumChoice = ref('keep'), albumTitle = ref(''), addText = ref(''), removeText = ref('')
@@ -50,6 +49,8 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
   if (!ids.length) return
   if (ids.length > ARTWORK_ORGANIZATION_SELECTION_LIMIT) { error.value = `一次最多整理 ${ARTWORK_ORGANIZATION_SELECTION_LIMIT.toLocaleString('zh-CN')} 幅作品，请分批选择以保留完整撤销记录`; return }
   busy.value = true; stopping.value = false; error.value = ''; message.value = ''
+  const source = captureGallerySource()
+  let reconcile = newProjectTitle !== undefined
   let handled = 0
   try {
     const organizationInput = structuredClone(input)
@@ -57,42 +58,68 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
       const draft = pendingProject.value ?? normalizeNewArtworkProject({ id: `album-${crypto.randomUUID()}`, title: newProjectTitle })
       pendingProject.value = { id: draft.id, title: draft.title }
       message.value = '正在新建画册…'
-      const project = await artworkRepository.createProject(pendingProject.value)
+      const project = await source.repository.createProject(pendingProject.value)
+      if (!source.isCurrent()) return
       createdProject.value = project
       pendingProject.value = null
       organizationInput.projectId = project.id
     }
     for (let start = 0; start < ids.length && !stopping.value; start += ARTWORK_ORGANIZATION_BATCH_SIZE) {
-      const receipt = await artworkRepository.organizeArtworks({ ...organizationInput, ids: ids.slice(start, start + ARTWORK_ORGANIZATION_BATCH_SIZE) })
+      if (!source.isCurrent()) return
+      const receipt = await source.repository.organizeArtworks({ ...organizationInput, ids: ids.slice(start, start + ARTWORK_ORGANIZATION_BATCH_SIZE) })
+      if (!source.isCurrent()) return
       if (receipt.changes.length) {
         // Only confirmed changes replace the previous action's undo authority.
         receipts.value = [...(handled ? receipts.value : []), receipt]
         handled += receipt.changes.length
         canUndo.value = true
+        emit('changed', receipt.changes)
+        reconcile ||= Boolean(source.repository.readGalleryPage)
       }
       message.value = `已整理 ${handled} 幅作品`
     }
     message.value = stopping.value ? `已停止后续整理；已完成 ${handled} 幅，可撤销` : handled ? `已整理 ${handled} 幅作品，可撤销本次整理` : '所选作品已使用这些画册与标签'
   } catch (failure) {
+    reconcile = true
     if (!handled) message.value = ''
     error.value = `${failure instanceof Error ? failure.message : '作品整理未确认'}${pendingProject.value ? '；请重试本次创建' : handled ? `；已完成 ${handled} 幅，可先撤销` : ''}`
-  } finally { busy.value = false; emit('changed') }
+  } finally {
+    if (reconcile && source.isCurrent()) emit('reconcile')
+    source.release()
+    busy.value = false
+  }
 }
 async function undo() {
   if (busy.value || !canUndo.value) return
   busy.value = true; error.value = ''; message.value = ''
+  const source = captureGallerySource()
+  let reconcile = false
   let restored = 0, skipped = 0
   const remaining = [...receipts.value]
   try {
     while (remaining.length) {
-      const result = await artworkRepository.undoArtworkOrganization(remaining.at(-1)!)
+      if (!source.isCurrent()) return
+      const receipt = remaining.at(-1)!
+      const result = await source.repository.undoArtworkOrganization(receipt)
+      if (!source.isCurrent()) return
       restored += result.restored; skipped += result.skipped
       remaining.pop(); receipts.value = [...remaining]
+      if (result.restored === receipt.changes.length) {
+        emit('changed', receipt.changes.toReversed().map(({ id, before, after }) => ({ id, before: after, after: before })))
+      }
+      // A partial undo only returns counts; it cannot identify the restored artworks.
+      reconcile ||= result.restored !== receipt.changes.length || Boolean(source.repository.readGalleryPage)
     }
     canUndo.value = false
     message.value = `已撤销 ${restored} 幅作品的整理${skipped ? `；${skipped} 幅已有新修改或已移出作品册，保持现状` : ''}`
-  } catch (failure) { error.value = failure instanceof Error ? failure.message : '撤销尚未确认，可重试本次撤销' }
-  finally { busy.value = false; emit('changed') }
+  } catch (failure) {
+    reconcile = true
+    error.value = failure instanceof Error ? failure.message : '撤销尚未确认，可重试本次撤销'
+  } finally {
+    if (reconcile && source.isCurrent()) emit('reconcile')
+    source.release()
+    busy.value = false
+  }
 }
 const availableProjects = computed(() => {
   const project = createdProject.value

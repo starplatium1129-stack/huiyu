@@ -3,7 +3,7 @@ import { loadChatCharacterProfiles } from '../../utils/chatCardApi'
 import { catalogApi } from '@/api/catalogApi'
 import { isLocalStudioHost } from '../../platform/desktop/hostApi'
 import { computed, ref, watch, type Ref } from 'vue'
-import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { confirmProfileKeys, flushProfileWrites } from '@/platform/web/profileStorage'
 import {
   DEFAULT_COMPANION_CHARACTER_ID,
   getCompanionCharacter,
@@ -219,6 +219,15 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
 
   const userProfile = ref(loadChatUserProfile())
   const chatMemory = ref(loadChatMemoryState())
+  let confirmedMemory = chatMemory.value
+  let memoryRevision = 0, confirmedMemoryRevision = 0
+  let memoryWriteUnconfirmed = false
+
+  function reloadMemory() {
+    confirmedMemoryRevision = ++memoryRevision
+    confirmedMemory = chatMemory.value = loadChatMemoryState()
+    memoryWriteUnconfirmed = false
+  }
 
   function memoryCharacter(value = activeChar.value): ChatMemoryCharacter {
     return getCompanionCharacterConfig(value) ? value : DEFAULT_COMPANION_CHARACTER_ID
@@ -238,11 +247,11 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
       clearDraftInput()
       storage.canWrite()
       // The reset marker precedes deletion; loading here can republish pre-reset drafts.
-      chatMemory.value = loadChatMemoryState()
+      reloadMemory()
       userProfile.value = loadChatUserProfile()
     }
     if (event.key === CHAT_TURN_KEY) voice.stop({ preserveMessageAudio: true, silent: true })
-    if (event.key === null || event.key === CHAT_MEMORY_KEY) chatMemory.value = loadChatMemoryState()
+    if (event.key === null || event.key === CHAT_MEMORY_KEY) reloadMemory()
     if (event.key === CHAT_USER_PROFILE_KEY) userProfile.value = loadChatUserProfile()
   }
 
@@ -268,17 +277,36 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
   async function changeMemory(change: (state: ChatMemoryState) => boolean, message: string): Promise<boolean> {
     if (!storage.canWrite()) return false
     const reset = chatResetRevision()
+    let revision = 0
     try {
-      const next = changeStoredChatMemory(change)
-      if (!next) return false
-      await flushProfileWrites()
+      const edited = changeStoredChatMemory(change)
+      if (!edited && !memoryWriteUnconfirmed) return false
+      // A retained outbox write can already look applied to the next edit. Confirm it on retry.
+      const next = edited ?? loadChatMemoryState()
+      revision = ++memoryRevision
+      chatMemory.value = next
+      // Keep the rollback point for each acknowledged edit, even if a later write fails in the same flush.
+      const confirmation = confirmProfileKeys([CHAT_MEMORY_KEY]).then(() => {
+        if (reset !== chatResetRevision() || revision <= confirmedMemoryRevision) return
+        confirmedMemoryRevision = revision
+        confirmedMemory = next
+      })
+      const [receipt] = await Promise.allSettled([confirmation, flushProfileWrites()])
       if (reset !== chatResetRevision()) { resetMemoryState(); return false }
+      if (receipt.status === 'rejected') throw receipt.reason
       if (!storage.canWrite()) return false
-      chatMemory.value = loadChatMemoryState()
-      setError(message, 'info', 2500)
+      if (revision === memoryRevision) {
+        confirmedMemory = chatMemory.value = loadChatMemoryState()
+        memoryWriteUnconfirmed = false
+        setError(message, 'info', 2500)
+      }
       return true
     } catch (error) {
       if (reset !== chatResetRevision()) { resetMemoryState(); return false }
+      if (revision === memoryRevision) {
+        memoryWriteUnconfirmed = true
+        chatMemory.value = confirmedMemory
+      }
       setError(error instanceof Error ? error.message : '长期记忆保存尚未确认，请保留修改并重试。', 'warning')
       return false
     }
@@ -313,7 +341,7 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
   }
 
   function resetMemoryState() {
-    chatMemory.value = loadChatMemoryState()
+    reloadMemory()
     userProfile.value = loadChatUserProfile()
   }
 

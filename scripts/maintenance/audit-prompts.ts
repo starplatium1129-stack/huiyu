@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
 
+// Report only by default. Pass --check to fail on any finding, including pinned scenes.
 interface AuditScene { id: string; title: string; char?: string; prompt?: string }
 
 const root = path.resolve(import.meta.dirname, '..', '..');
@@ -14,10 +15,10 @@ const findings: { id: string; title: string; issues: string[]; protected: boolea
 
 for (const scene of scenes) {
   const prompt = String(scene.prompt || '');
-  const lower = prompt.toLowerCase();
   const issues: string[] = [];
-  if (/\bclose_up\b/.test(lower) && /\b(full_body|wide_shot)\b/.test(lower)) issues.push('镜头同时包含 close_up 与 full_body/wide_shot');
-  if (/\bupper_body\b/.test(lower) && /\bfull_body\b/.test(lower)) issues.push('镜头同时包含 upper_body 与 full_body');
+  const fullBody = /\bfull[\s_-]?body\b/i.test(prompt);
+  if (/\bclose[\s_-]?up\b/i.test(prompt) && (fullBody || /\bwide[\s_-]?shot\b/i.test(prompt))) issues.push('镜头同时包含 close_up 与 full_body/wide_shot');
+  if (/\bupper[\s_-]?body\b/i.test(prompt) && fullBody) issues.push('镜头同时包含 upper_body 与 full_body');
   if (scene.char === 'triad' && !/\bBREAK\b/i.test(prompt)) issues.push('双人场景缺少 BREAK 分区');
   if (issues.length) findings.push({ id: scene.id, title: scene.title, issues, protected: Boolean(pinned && Object.hasOwn(pinned, scene.id)) });
 }
@@ -28,3 +29,4 @@ for (const finding of findings) {
   const status = finding.protected ? '（定稿，需实图复核后走 scenes:pin-capture）' : '';
   console.log(`${finding.id} ${finding.title}${status} - ${finding.issues.join('；')}`);
 }
+if (process.argv.includes('--check') && findings.length) process.exitCode = 1;

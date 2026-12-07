@@ -230,20 +230,13 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
     removeAvatarFlag.value = true
   }
 
-  async function refreshAll() {
+  async function refreshCards() {
     const version = ++refreshVersion
-    loading.value = true
     loadError.value = ''
     try {
-      const [cardList, catalogs, voices] = await Promise.all([
-        listChatCardSummaries(controller.signal),
-        fetchCatalogCharacterOptions(controller.signal),
-        fetchVoiceOptions(controller.signal),
-      ])
+      const cardList = await listChatCardSummaries(controller.signal)
       if (controller.signal.aborted || version !== refreshVersion) return
       cards.value = cardList
-      catalogOptions.value = catalogs
-      voiceOptions.value = voices
     } catch (error) {
       if (!controller.signal.aborted && version === refreshVersion) {
         loadError.value = error instanceof Error ? error.message : '读取角色卡列表失败'
@@ -254,8 +247,16 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
   }
 
   onMounted(() => {
-    onChatCardsChanged(() => { void refreshAll() }, controller.signal)
-    void refreshAll()
+    onChatCardsChanged(() => { void refreshCards() }, controller.signal)
+    void refreshCards()
+    void fetchCatalogCharacterOptions(controller.signal).then(options => {
+      if (!controller.signal.aborted) catalogOptions.value = options
+    }).catch(error => {
+      if (!controller.signal.aborted) emit('notice', error instanceof Error ? error.message : '读取角色目录失败', 'warning')
+    })
+    void fetchVoiceOptions(controller.signal).then(options => {
+      if (!controller.signal.aborted) voiceOptions.value = options
+    })
   })
 
   function startCreate() {
@@ -348,11 +349,17 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
             signal: controller.signal,
           })
         : await createChatCard(payload, pendingAvatarFile.value, controller.signal)
+      if (!controller.signal.aborted) {
+        const index = cards.value.findIndex(card => card.id === saved.id)
+        refreshVersion++
+        loading.value = false
+        cards.value = index < 0 ? [...cards.value, saved] : cards.value.toSpliced(index, 1, saved)
+        emit('notice', editingId.value ? `已更新角色卡「${saved.name}」` : `已创建角色卡「${saved.name}」`, 'info')
+        showList()
+      }
       await loadChatCards().catch(() => {})
       announceChatCardsChanged()
       emit('cards-changed')
-      emit('notice', editingId.value ? `已更新角色卡「${saved.name}」` : `已创建角色卡「${saved.name}」`, 'info')
-      showList()
     } catch (error) {
       if (!controller.signal.aborted) {
         saveError.value = error instanceof Error ? error.message : '保存角色卡失败'
@@ -377,6 +384,11 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
     deletingId.value = card.id
     try {
       const res = await deleteChatCard(card.id, controller.signal)
+      if (!controller.signal.aborted && !res.restoredCatalog) {
+        refreshVersion++
+        loading.value = false
+        cards.value = cards.value.filter(entry => entry.id !== card.id)
+      }
       await loadChatCards().catch(() => {})
       announceChatCardsChanged()
       emit('cards-changed')

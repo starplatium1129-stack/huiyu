@@ -7,18 +7,40 @@ import { spawnSync } from 'node:child_process';
 import { boundaryViolation } from '../lib/module-boundaries.mts';
 import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
 import {
+  checkArchiveIconHygiene,
   checkCssContracts,
+  checkDesignTokenParity,
+  checkLazyRoutes,
   checkNativeControls,
   checkTailwindTemplateHygiene,
   collectUiContractViolations,
 } from '../maintenance/lint-ui-contracts.ts';
 import { compilePromptRecipe } from '../../src/utils/promptRecipe.ts';
+import { analyzeParts, formatNightSceneDaylight, nightSceneDaylightHits } from '../../src/utils/promptDiagnostics.ts';
 import { MOSS_NEGATIVE } from '../../src/utils/mossPrompt.ts';
 import type { ModelProfile } from '../../src/utils/promptPolicy.ts';
 import type { PopularCharacter, PopularOutfit } from '../../src/types/character.ts';
 import type { SceneBlueprint } from '../../src/types/scene.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
+
+function uiFixture(t: test.TestContext) {
+  const parent = path.join(ROOT, 'runtime/tmp/ui-contracts');
+  fs.mkdirSync(parent, { recursive: true });
+  const root = fs.mkdtempSync(path.join(parent, 'fixture-'));
+  t.after(() => {
+    assert.equal(path.dirname(path.resolve(root)), parent);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+  return {
+    root,
+    write(file: string, text: string) {
+      const target = path.join(root, file);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, text);
+    },
+  };
+}
 
 function loadPresetProfile(modelId: string): ModelProfile {
   const presets = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/presets.json'), 'utf8')) as {
@@ -87,6 +109,89 @@ test('lint-ui-contracts rejects raw native controls, disabled opacity, bg-clip m
 
   assert.equal(checkCssContracts('src/views/Demo.vue', '@import "../assets/css/tailwind.css";').length, 1);
   assert.equal(checkTailwindTemplateHygiene('src/views/Demo.vue', 'const c = `tw:bg-${color}`').length, 1);
+});
+
+test('native controls are checked after nested Vue templates', () => {
+  const source = [
+    '<script setup>const sample = "<template><select/></template>";</script>',
+    '<template>',
+    '  <Card>',
+    '    <template #header><template v-if="show"><span>Title</span></template></template>',
+    '    <select />',
+    '  </Card>',
+    '  <video controls />',
+    '  <!-- <select /> -->',
+    '</template>',
+  ].join('\n');
+  assert.deepEqual(checkNativeControls('Demo.vue', source).map(({ rule, line }) => [rule, line]), [
+    ['no-native-select', 5],
+    ['no-native-media-controls', 7],
+  ]);
+});
+
+test('design parity requires the stylesheet and every mapped color', t => {
+  const { root, write } = uiFixture(t);
+  const stylesheet = 'src/assets/css/design/tokens.css';
+  assert.deepEqual(checkDesignTokenParity(root).map(v => v.file), [stylesheet]);
+
+  const pairs = [
+    ['primary', 'accent'], ['on-primary', 'text-inverse'], ['primary-hover', 'accent-hover'],
+    ['secondary', 'accent-violet'], ['neutral', 'bg-base'], ['neutral-deep', 'bg-deep'],
+    ['surface', 'bg-surface'], ['surface-elevated', 'bg-elevated'], ['text-primary', 'text-primary'],
+    ['text-secondary', 'text-secondary'], ['disabled-text', 'text-disabled'], ['success', 'success'],
+    ['warning', 'warning'], ['danger', 'danger'], ['info', 'info'], ['nene', 'nene-violet'],
+    ['natsume', 'natsume-amber'],
+  ];
+  write(stylesheet, `:root { ${pairs.map(([, token]) => `--${token}: #abc123;`).join(' ')} }`);
+  assert.deepEqual(checkDesignTokenParity(root).map(v => v.file), ['DESIGN.md']);
+
+  const entries = pairs.map(([name], index) => `  ${name}: ${index % 2 ? '"#abc123"' : "'#ABC123'"}`);
+  const design = (colors: string[]) => ['---', 'colors: # baseline', ...colors, '---'].join('\r\n');
+  write('DESIGN.md', design([...entries.slice(0, 2), '', '  # remaining colors', ...entries.slice(2)]));
+  assert.deepEqual(checkDesignTokenParity(root), []);
+
+  write('DESIGN.md', design(entries.slice(0, -1)));
+  const violations = checkDesignTokenParity(root);
+  assert.equal(violations.length, 1);
+  assert.match(violations[0].detail, /colors\.natsume.*missing/);
+
+  write('DESIGN.md', design([...entries.slice(0, -1), '  natsume: "#def456"']));
+  assert.match(checkDesignTokenParity(root)[0].detail, /colors\.natsume.*--natsume-amber/);
+});
+
+test('lazy route check requires a router and rejects eager view imports', t => {
+  const { root, write } = uiFixture(t);
+  const router = 'src/router/index.ts';
+  assert.deepEqual(checkLazyRoutes(root).map(v => v.file), [router]);
+  write(router, "const view = () => import('@/views/Fixture.vue');");
+  assert.deepEqual(checkLazyRoutes(root), []);
+  write(router, "import View from '@/views/Fixture.vue';");
+  assert.deepEqual(checkLazyRoutes(root).map(v => v.rule), ['lazy-route-views']);
+});
+
+test('archive icon check rejects missing sources and hardcoded colors', t => {
+  const { root, write } = uiFixture(t);
+  assert.match(checkArchiveIconHygiene(root)[0].detail, /No ArchiveIcon source files/);
+  write('src/components/visual/ArchiveIcon.vue', '<template><svg fill="currentColor" /></template>');
+  assert.deepEqual(checkArchiveIconHygiene(root), []);
+  const icon = 'src/components/visual/icons/fixture.ts';
+  write(icon, '// ignored #abc\nexport const fill = "#abcdef";');
+  assert.deepEqual(checkArchiveIconHygiene(root).map(({ file, line }) => [file, line]), [[icon, 2]]);
+});
+
+test('UI contract collection requires each source group inside the supplied root', t => {
+  const { root, write } = uiFixture(t);
+  const sourceErrors = collectUiContractViolations(root).filter(v => v.rule === 'ui-contract-sources');
+  assert.equal(sourceErrors.length, 3);
+
+  write('src/assets/css/fixture.css', 'button:disabled { opacity: 0.5; }');
+  write('src/Fixture.vue', '<template><select /></template>');
+  write('src/fixture.ts', 'const c = `tw:bg-${color}`;');
+  const violations = collectUiContractViolations(root);
+  assert.equal(violations.filter(v => v.rule === 'ui-contract-sources').length, 0);
+  assert.deepEqual(violations.slice(0, 3).map(v => v.rule), [
+    'no-disabled-opacity', 'no-native-select', 'no-dynamic-tailwind-class',
+  ]);
 });
 
 test('repository passes all UI & architecture contracts with zero violations', () => {
@@ -209,6 +314,7 @@ test('catalog snapshots satisfy outfit, blueprint, and scene source contracts', 
   ]);
 
   const blueprints = (views.blueprints ?? []) as Array<Record<string, unknown>>;
+  assert.ok(blueprints.length > 0, 'scene blueprints present');
   const bpIssues: string[] = [];
   for (const bp of blueprints) {
     const id = String(bp.id ?? '');
@@ -237,4 +343,61 @@ test('catalog snapshots satisfy outfit, blueprint, and scene source contracts', 
     windowsHide: true,
   });
   assert.equal(pinCheck.status, 0, `pinned scene prompts drifted:\n${pinCheck.stdout}\n${pinCheck.stderr}`);
+});
+
+test('night blueprints reject daylight lighting that earlier cleanups deleted by hand', () => {
+  const lala = nightSceneDaylightHits({
+    timeOfDay: '深夜',
+    tokens: ['1girl', 'solo', 'adult', 'wet camisole', 'bare breasts', 'knee up', 'fingering', 'bath', 'steam', 'pink camisole', 'yellow piping', 'reclining', 'wet hair', 'water reflection', 'medium shot', 'sunlight', 'water_reflection'],
+  });
+  assert.deepEqual(lala, ['sunlight'], 'a53bb488b^ lala_r18_bathroom_tub_solo_fingering kept sunlight on timeOfDay 深夜 with no night token');
+  assert.match(formatNightSceneDaylight(lala), /删掉 sunlight、sunshine、daylight、sunlit/);
+
+  const kaoruko = nightSceneDaylightHits({
+    timeOfDay: '深夜',
+    tokens: ['wide shot', 'indoors', 'bedroom', 'night', 'warm lighting', 'blush', 'white apron', 'navy skirt', 'untied apron straps', 'breast slip', 'bent over', 'looking back', 'bakery kitchen', 'adult', 'hand on table', 'holding apron', 'flustered', 'sunlight', 'warm_lighting', 'soft_lighting'],
+  });
+  assert.ok(kaoruko.includes('sunlight'), 'a53bb488b^ kaoruko_nsfw_apron_tie_malfunction paired night with sunlight');
+
+  const afternoon = nightSceneDaylightHits({
+    timeOfDay: '午后',
+    tokens: ['afternoon', 'sunlight'],
+    prose: 'Warm afternoon sunlight crosses the desk.',
+  });
+  assert.deepEqual(afternoon, []);
+
+  const colorAndMood = nightSceneDaylightHits({
+    timeOfDay: '午夜',
+    tokens: ['night', 'sunny-yellow tank top'],
+    prose: 'She wears a sunny-yellow tank top and offers a sunny grin.',
+  });
+  assert.deepEqual(colorAndMood, []);
+
+  const nightPrompt = analyzeParts([{ cls: 'p', text: 'night, sunlight, warm lighting' }]);
+  assert.ok(nightPrompt.warnings.some(warning => warning.includes('sunlight')));
+  const afternoonPrompt = analyzeParts([{ cls: 'p', text: 'afternoon, sunlight, warm lighting' }]);
+  assert.equal(afternoonPrompt.warnings.some(warning => warning.includes('日光词')), false);
+
+  const records = catalogSnapshot.read(ROOT);
+  assert.ok(records && records.length > 0);
+  const blueprints = (catalogSnapshot.views(records).blueprints ?? []) as Array<Record<string, unknown>>;
+  assert.ok(blueprints.length > 0, 'scene blueprints present');
+  const issues: string[] = [];
+  for (const bp of blueprints) {
+    const tokens = ['promptTokens', 'nsfwTokens', 'sceneTags'].flatMap(field => {
+      const value = bp[field];
+      return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+    });
+    const prose = ['promptProse', 'animaCaption', 'nsfwProse']
+      .map(field => bp[field])
+      .filter((value): value is string => typeof value === 'string')
+      .join('\n');
+    const hits = nightSceneDaylightHits({
+      tokens,
+      prose,
+      timeOfDay: typeof bp.timeOfDay === 'string' ? bp.timeOfDay : '',
+    });
+    if (hits.length) issues.push(`${String(bp.id)}: ${formatNightSceneDaylight(hits)}`);
+  }
+  assert.deepEqual(issues, []);
 });

@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
 
 /**
  * 秒级手动快检入口（默认只检查 git 改动命中的域；--all 运行全量静态检查）。
@@ -9,7 +7,7 @@ const require = createRequire(import.meta.url);
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { desktopBuildEnvironment } from '../lib/desktop-build-environment.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -29,13 +27,15 @@ interface CheckResult {
 }
 
 function parseGitChanges(): string[] {
-  const { spawnSync }: typeof import('node:child_process') = require('node:child_process');
   const res = spawnSync('git', ['status', '--porcelain=v1', '-z', '-uall'], {
     cwd: ROOT,
     encoding: 'utf8',
     windowsHide: true,
   });
-  if (res.status !== 0 || !res.stdout) return [];
+  if (res.error || res.status !== 0) {
+    const reason = res.error?.message || res.stderr?.trim() || `git exited with ${res.signal ?? res.status}`;
+    throw new Error(`Unable to read git status: ${reason}`);
+  }
   const entries = res.stdout.split('\0').filter(Boolean);
   const paths = new Set<string>();
   for (let i = 0; i < entries.length; i++) {
@@ -87,6 +87,7 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
   const eslintBin = path.join(ROOT, 'node_modules/eslint/bin/eslint.js');
   const vueTscBin = path.join(ROOT, 'node_modules/vue-tsc/bin/vue-tsc.js');
   const tscBin = path.join(ROOT, 'node_modules/typescript/bin/tsc');
+  const contractTests = { name: 'test:contracts', cmd: node, args: ['--test', 'scripts/contracts/*.test.ts'] };
 
   if (all) {
     return {
@@ -102,7 +103,7 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
         { name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] },
         { name: 'scenes:pin', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/pin-scene-prompts.ts'), '--check'] },
         { name: 'tags:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-tags.ts'), '--check'] },
-        { name: 'test:contracts', cmd: node, args: ['--test', path.join(ROOT, 'scripts/contracts/repo-contracts.test.ts')] },
+        contractTests,
         { name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] },
         { name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] },
         { name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env },
@@ -142,7 +143,7 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
   if (scriptsChanged) {
     tasks.push({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] });
     tasks.push({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] });
-    tasks.push({ name: 'test:contracts', cmd: node, args: ['--test', path.join(ROOT, 'scripts/contracts/repo-contracts.test.ts')] });
+    tasks.push(contractTests);
   }
   if (browserToolsChanged) {
     tasks.push({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] });

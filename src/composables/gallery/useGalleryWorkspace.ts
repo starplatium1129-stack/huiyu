@@ -185,6 +185,7 @@ export function useGalleryWorkspace() {
     /** 待确认删除的条目 id：删除有回收站兜底，但二次确认仍是防手滑的第一道闸 */
     const pendingDeleteId = ref<string | number | null>(null);
     const deleting = ref(false);
+    const deletingIds = shallowReactive(new Set<string | number>());
     const bulkDeleting = ref(false);
     // ── 回收站视图（2026-08-31）：软删条目列表 + 逐条恢复 ────────────────────
     const trashMode = ref(false);
@@ -547,10 +548,9 @@ export function useGalleryWorkspace() {
         () => !trashMode.value && collectionPreviewItems.value === null);
     function confirmDelete(item: ArtworkRecord): Promise<void> {
         const epoch = imageEpoch, viewerRevision = getViewerRevision();
-        const action = confirmDeleteAction({ isCurrentView: () => !unmounted && viewActive && epoch === imageEpoch && viewerRevision === getViewerRevision(), showToast, deleting, viewerIndex, visible, indexOf, history, releaseCardResources, pendingDeleteId, closeViewer, openViewer, bulkDeleting, selectedIds, loadGalleryStorage, onDeleted: deleteMotion.forAction() }, item);
-        return action.then(async () => { if (galleryQuery.enabled.value) await loadGalleryStorage(); });
+        return confirmDeleteAction({ isCurrentView: () => !unmounted && viewActive && epoch === imageEpoch && viewerRevision === getViewerRevision(), showToast, deleting, deletingIds, viewerIndex, visible, indexOf, history, projects, releaseCardResources, pendingDeleteId, closeViewer, openViewer, bulkDeleting, selectedIds, loadGalleryStorage, onDeleted: deleteMotion.forAction() }, item);
     }
-    function bulkDelete(): Promise<void> { const epoch = imageEpoch; return bulkDeleteAction({ isCurrentView: () => !unmounted && viewActive && epoch === imageEpoch, showToast, deleting, viewerIndex, visible, indexOf, history, releaseCardResources, pendingDeleteId, closeViewer, openViewer, bulkDeleting, selectedIds, loadGalleryStorage, onDeleted: deleteMotion.forAction() }); }
+    function bulkDelete(): Promise<void> { const epoch = imageEpoch; return bulkDeleteAction({ isCurrentView: () => !unmounted && viewActive && epoch === imageEpoch, showToast, deleting, deletingIds, viewerIndex, visible, indexOf, history, projects, releaseCardResources, pendingDeleteId, closeViewer, openViewer, bulkDeleting, selectedIds, loadGalleryStorage, onDeleted: deleteMotion.forAction() }); }
     return {
 closeBtn, viewerEl, infoEl, infoToggleBtn, infoCloseBtn, sentinelEl, shellEl,
         countLabel, searchQuery, favoriteOnly, favoriteCount, projectFilter, projects, tagFilter, tagOptions, characterFilter, collectionPreviewItems,
@@ -560,7 +560,7 @@ closeBtn, viewerEl, infoEl, infoToggleBtn, infoCloseBtn, sentinelEl, shellEl,
         compareOpen, compareItems, closeComparison, loadGalleryStorage, trashBusy,
         canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage, comparisonMarksReading,
         restoreTrashItem, clearTrash, trashClearing, trashLoading, trashError, loadTrash, galleryLoading, galleryIndexLoading, galleryError, history, resetGalleryFilters,
-        masonryGroups, scheduleWallScan, retryCardImage, discardBrokenThumbnail, discardBrokenDerivative, columnCount, pendingDeleteId, ratioOf, deleting, confirmDelete,
+        masonryGroups, scheduleWallScan, retryCardImage, discardBrokenThumbnail, discardBrokenDerivative, columnCount, pendingDeleteId, ratioOf, deleting, deletingIds, confirmDelete,
         sceneTitle, toggleFavorite, toggleSelect, openViewer, prefetchViewerImage, indexOf, thumbUrls,
         measure, cardUrls, onHdLoad, missingImageIds, formatDate, stamp,
         hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden, toggleInfoDrawer, closeInfoDrawer, closeViewer, onViewerClosed,

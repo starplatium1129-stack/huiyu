@@ -78,18 +78,27 @@
             @input="onAffectionRange($event)"
           />
         </div>
-        <div v-if="sceneState" class="rp-number-grid">
-          <label>
-            <span>当前地点</span>
-            <input class="input" maxlength="80" placeholder="例如：打烊后的咖啡馆"
-              :value="currentScene.location" @change="onSceneField('location', $event)" />
-          </label>
-          <label>
-            <span>当前穿着</span>
-            <input class="input" maxlength="160" placeholder="例如：黑色宽松居家卫衣"
-              :value="currentScene.outfit" @change="onSceneField('outfit', $event)" />
-          </label>
-        </div>
+        <details v-if="sceneState" :key="characterId" ref="sceneDetails" class="rp-disclosure">
+          <summary class="rp-disclosure-summary">
+            <ArchiveIcon class="rp-disclosure-chevron" name="chevron-down" />
+            <span>场景设定</span>
+            <span class="rp-summary-pill">{{ sceneConfigured ? '已设置' : '未设置' }}</span>
+          </summary>
+          <div class="rp-disclosure-body">
+            <div class="rp-number-grid">
+              <label>
+                <span>当前地点</span>
+                <input class="input" maxlength="80" placeholder="例如：打烊后的咖啡馆"
+                  :value="currentScene.location" @change="onSceneField('location', $event)" />
+              </label>
+              <label>
+                <span>当前穿着</span>
+                <input class="input" maxlength="160" placeholder="例如：黑色宽松居家卫衣"
+                  :value="currentScene.outfit" @change="onSceneField('outfit', $event)" />
+              </label>
+            </div>
+          </div>
+        </details>
         <div v-if="roomBackground" class="rp-bg-controls">
           <template v-if="roomBackground.entry.value">
             <div class="rp-inline-row">
@@ -114,35 +123,39 @@
         </div>
       </section>
 
-      <section class="rp-card" aria-labelledby="rpNoteHeading">
-        <div class="rp-card-head">
-          <h3 id="rpNoteHeading">导演指令（Author's Note）</h3>
+      <details :key="characterId" ref="noteDetails" class="rp-disclosure">
+        <summary class="rp-disclosure-summary">
+          <ArchiveIcon class="rp-disclosure-chevron" name="chevron-down" />
+          <span>导演指令（Author's Note）</span>
+          <span class="rp-summary-pill">{{ noteStatus }}</span>
+        </summary>
+        <div class="rp-disclosure-body">
           <ToggleSwitch :model-value="noteDraft.enabled" label="启用导演指令" @update:model-value="updateNote({ enabled: $event })">启用</ToggleSwitch>
+          <p class="rp-help">仅作用于 {{ characterName }}。按指定深度插进最近对话，随时扭转文风、场景氛围或剧情阶段。</p>
+          <div class="rp-inline-row">
+            <label class="studio-field-label" for="rp-note-depth">注入深度（0 = 紧贴最新回复）</label>
+            <input
+              id="rp-note-depth"
+              type="number"
+              class="input rp-depth-input"
+              min="0"
+              max="24"
+              :value="noteDraft.depth"
+              @change="onDepthChange($event)"
+            />
+          </div>
+          <label class="sr-only" for="rp-note-text">导演指令内容</label>
+          <textarea
+            id="rp-note-text"
+            :value="noteDraft.text"
+            class="textarea rp-autosize"
+            maxlength="2000"
+            rows="3"
+            placeholder="例如：现在是暴雨夜的咖啡店打烊后，灯光昏暗，用细腻心理描写推进。"
+            @input="onNoteInput($event)"
+          ></textarea>
         </div>
-        <p class="rp-help">仅作用于 {{ characterName }}。按指定深度插进最近对话，随时扭转文风、场景氛围或剧情阶段。</p>
-        <div class="rp-inline-row">
-          <label class="studio-field-label" for="rp-note-depth">注入深度（0 = 紧贴最新回复）</label>
-          <input
-            id="rp-note-depth"
-            type="number"
-            class="input rp-depth-input"
-            min="0"
-            max="24"
-            :value="noteDraft.depth"
-            @change="onDepthChange($event)"
-          />
-        </div>
-        <label class="sr-only" for="rp-note-text">导演指令内容</label>
-        <textarea
-          id="rp-note-text"
-          :value="noteDraft.text"
-          class="textarea rp-autosize"
-          maxlength="2000"
-          rows="3"
-          placeholder="例如：现在是暴雨夜的咖啡店打烊后，灯光昏暗，用细腻心理描写推进。"
-          @input="onNoteInput($event)"
-        ></textarea>
-      </section>
+      </details>
 
       <section class="rp-card" aria-labelledby="rpBudgetHeading">
         <div class="rp-card-head">
@@ -163,31 +176,40 @@
             {{ tier.label }}
           </button>
         </div>
-        <div class="rp-number-grid">
-          <label>
-            <span>最大消息条数（8–120）</span>
-            <input
-              type="number"
-              class="input"
-              min="8"
-              max="120"
-              :value="rpState.contextBudget.maxMessages"
-              @change="onBudgetChange('maxMessages', $event)"
-            />
-          </label>
-          <label>
-            <span>最大字符预算（4K–120K）</span>
-            <input
-              type="number"
-              class="input"
-              min="4000"
-              max="120000"
-              step="2000"
-              :value="rpState.contextBudget.maxChars"
-              @change="onBudgetChange('maxChars', $event)"
-            />
-          </label>
-        </div>
+        <details class="rp-disclosure" :open="customBudget">
+          <summary class="rp-disclosure-summary">
+            <ArchiveIcon class="rp-disclosure-chevron" name="chevron-down" />
+            <span>自定义预算</span>
+            <span class="rp-summary-pill">{{ rpState.contextBudget.maxMessages }} 条 / {{ rpState.contextBudget.maxChars }} 字</span>
+          </summary>
+          <div class="rp-disclosure-body">
+            <div class="rp-number-grid">
+              <label>
+                <span>最大消息条数（8–120）</span>
+                <input
+                  type="number"
+                  class="input"
+                  min="8"
+                  max="120"
+                  :value="rpState.contextBudget.maxMessages"
+                  @change="onBudgetChange('maxMessages', $event)"
+                />
+              </label>
+              <label>
+                <span>最大字符预算（4K–120K）</span>
+                <input
+                  type="number"
+                  class="input"
+                  min="4000"
+                  max="120000"
+                  step="2000"
+                  :value="rpState.contextBudget.maxChars"
+                  @change="onBudgetChange('maxChars', $event)"
+                />
+              </label>
+            </div>
+          </div>
+        </details>
       </section>
 
       <details class="rp-disclosure">
@@ -278,6 +300,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed, shallowRef, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -310,6 +333,16 @@ const {
   updateNote, onNoteInput, onDepthChange, isTierActive, onBudgetChange,
   onSamplingChange, regexDraft, regexError, addRegexRule,
 } = useChatRpPanel(props, emit)
+
+const customBudget = computed(() => !CONTEXT_BUDGET_TIERS.some(tier => isTierActive(tier.maxMessages, tier.maxChars)))
+const noteHasText = computed(() => Boolean(noteDraft.value.text.trim()))
+const noteActive = computed(() => noteHasText.value && noteDraft.value.enabled)
+const noteStatus = computed(() => !noteHasText.value ? '未设置' : noteActive.value ? '已启用' : '已停用')
+const sceneConfigured = computed(() => Boolean(currentScene.value.location || currentScene.value.outfit))
+const noteDetails = shallowRef<HTMLDetailsElement | null>(null)
+const sceneDetails = shallowRef<HTMLDetailsElement | null>(null)
+watch([noteDetails, noteActive], ([details, active]) => { if (details && active) details.open = true })
+watch([sceneDetails, sceneConfigured], ([details, configured]) => { if (details && configured) details.open = true })
 </script>
 
 <style scoped>
@@ -344,8 +377,7 @@ const {
 .rp-disclosure-summary:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 .rp-disclosure-chevron { width:16px; height:16px; flex:none; transform:rotate(-90deg); transition:transform var(--motion-control) var(--ease-out); }
 .rp-disclosure[open] > .rp-disclosure-summary .rp-disclosure-chevron { transform:rotate(0deg); }
-.rp-disclosure::details-content { interpolate-size:allow-keywords; overflow:clip; contain:layout; }
-.rp-disclosure:not([open])::details-content { block-size:0; }
+.rp-summary-pill { margin-inline-start:auto; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
 .rp-disclosure-body { padding:0 var(--s-3) var(--s-3); display:grid; gap:var(--s-3); }
 .rp-regex-list { display:grid; gap:var(--s-2); }
 .rp-regex-item { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); padding:var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
@@ -354,12 +386,8 @@ const {
 .rp-regex-meta code { color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-mono); overflow-wrap:anywhere; }
 .rp-regex-controls { display:flex; align-items:center; gap:var(--s-2); flex:none; }
 .rp-error { margin:0; color:var(--danger-text); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
-@media (prefers-reduced-motion:no-preference) {
-  .rp-disclosure::details-content { transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete; }
-}
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) .rp-disclosure-chevron { transition:none; }
 }
-:root:is([data-motion='reduce'],[data-motion='reduced']) .rp-disclosure-chevron,
-:root:is([data-motion='reduce'],[data-motion='reduced']) .rp-disclosure::details-content { transition:none; }
+:root:is([data-motion='reduce'],[data-motion='reduced']) .rp-disclosure-chevron { transition:none; }
 </style>

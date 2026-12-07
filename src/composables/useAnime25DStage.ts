@@ -2,10 +2,12 @@ import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMoun
 import { normalizeCalibration, sameCalibration, type AnimeCalibration, type CalibrationKey } from '@/anime25d/calibration'
 import { loadAnimeRenderer, parseAnimePsd } from '@/anime25d/loader'
 import { readAnimeCalibration, readAnimeModel, writeAnimeCalibration, writeAnimeModel, type AnimeModel } from '@/anime25d/modelStore'
-import type { AnimeRenderer } from '@/anime25d/types'
+import type { AnimeRenderer, AnimeRig } from '@/anime25d/types'
 import type { AnimePerformance } from '@/anime25d/performance'
 import { ANIME_EXPRESSIONS, ANIME_MOTIONS } from '@/anime25d/capabilities'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
+
+const CONTEXT_RESTORE_MS = 5_000
 
 function useAnimeCalibration(apply: (value: AnimeCalibration) => void) {
   const value = ref(normalizeCalibration()), saved = ref(normalizeCalibration())
@@ -58,6 +60,7 @@ function useAnimeCalibration(apply: (value: AnimeCalibration) => void) {
 
 export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElement | undefined>, captureFrame?: (canvas: HTMLCanvasElement) => void) {
   const selected = ref(false), ready = ref(false), busy = ref(false), restoring = ref(false)
+  const recovering = ref(false)
   const modelName = ref(''), status = ref(''), error = ref('')
   const warnings = ref<string[]>([])
   let renderer: AnimeRenderer | undefined, controller: AbortController | undefined
@@ -66,6 +69,9 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
   let focus: { width: number; height: number; x: number; y: number } | undefined
   let faceBounds: { x0: number; x1: number; y0: number; y1: number } | undefined
   let saved: AnimeModel | null = null, rendererCanvas: HTMLCanvasElement | undefined
+  let retryModel: AnimeModel | null = null, rendererRig: AnimeRig | undefined
+  let contextRestoreTimer: ReturnType<typeof setTimeout> | undefined
+  let contextRecoveryAttempted = false
   let generation = 0, restoreRequest = 0, alive = true, activeLifecycle = false, frame = 0, lastFrame = 0, elapsed = 0
   let mouth = 0, gazeX = 0, gazeY = 0, visible = true, battery = false
   let gazeChangedAt = -Infinity, emotion = 'neutral', presence = 'available', speaking = false
@@ -101,8 +107,14 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
   function stop() { cancelAnimationFrame(frame); frame = 0; lastFrame = 0 }
   function dispose() {
     stop(); ready.value = false
+    clearTimeout(contextRestoreTimer)
+    contextRestoreTimer = undefined
+    recovering.value = false
+    contextRecoveryAttempted = false
     rendererCanvas?.removeEventListener('webglcontextlost', contextLost)
+    rendererCanvas?.removeEventListener('webglcontextrestored', contextRestored)
     renderer?.destroy(); renderer = undefined; rendererCanvas?.remove(); rendererCanvas = undefined
+    rendererRig = undefined
     performance = undefined
     mouthPreviewUntil = 0
     calibration.clear()
@@ -112,31 +124,36 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
   function fail(reason: unknown) {
     dispose(); selected.value = false
     error.value = reason instanceof Error ? reason.message : String(reason)
+    status.value = ''
+  }
+  function drawFrame(dt: number, reduced: boolean) {
+    if (!renderer || !performance || !rendererCanvas) return
+    const previewMouth = !speaking && elapsed < mouthPreviewUntil ? .5 + .5 * Math.sin(elapsed * 12) : mouth
+    const pose = performance.sample({ time: elapsed, dt, mouth: previewMouth, gazeX, gazeY, reduced, presence,
+      attention: clamp((6 - (elapsed - gazeChangedAt)) / 2) })
+    renderer.render({ time: elapsed, pose, reduced })
+    captureFrame?.(rendererCanvas)
+    if (faceBounds) calibration.drawPreview(rendererCanvas, faceBounds, elapsed)
   }
   function tick(now: number) {
     frame = 0
-    if (!activeLifecycle || !renderer || !performance || !visible || document.hidden) return
+    if (!activeLifecycle || !ready.value || !visible || document.hidden) return
     const interval = battery || prefersReducedMotion() ? 1000 / 30 : 1000 / 60
     if (!lastFrame || now - lastFrame >= interval - 1) {
       const dt = lastFrame ? Math.min(.05, (now - lastFrame) / 1000) : 1 / 60
       elapsed += dt
       lastFrame = now
-      const reduced = prefersReducedMotion()
-      try {
-        const previewMouth = !speaking && elapsed < mouthPreviewUntil ? .5 + .5 * Math.sin(elapsed * 12) : mouth
-        const pose = performance.sample({ time: elapsed, dt, mouth: previewMouth, gazeX, gazeY, reduced, presence,
-          attention: clamp((6 - (elapsed - gazeChangedAt)) / 2) })
-        renderer.render({ time: elapsed, pose, reduced })
-        if (rendererCanvas) captureFrame?.(rendererCanvas)
-        if (rendererCanvas && faceBounds) calibration.drawPreview(rendererCanvas, faceBounds, elapsed)
+      try { drawFrame(dt, prefersReducedMotion()) }
+      catch (reason) {
+        if (!rendererCanvas?.getContext('webgl')?.isContextLost()) fail(reason)
+        return
       }
-      catch (reason) { fail(reason); return }
     }
     frame = requestAnimationFrame(tick)
   }
   function resume() {
     stop()
-    if (activeLifecycle && renderer && visible && !document.hidden) frame = requestAnimationFrame(tick)
+    if (activeLifecycle && ready.value && visible && !document.hidden) frame = requestAnimationFrame(tick)
   }
   function cancel() {
     generation++; controller?.abort(); controller = undefined; busy.value = false
@@ -146,16 +163,21 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
     cancel()
     const ticket = generation, id = characterId()
     const abort = new AbortController(); controller = abort
+    retryModel = model
     busy.value = true; error.value = ''; status.value = '正在读取 PSD…'
     let next: AnimeRenderer | undefined
+    const nextCanvas = document.createElement('canvas')
+    let nextContext: WebGLRenderingContext | null = null
     const current = () => alive && generation === ticket && characterId() === id
     try {
+      // Use the renderer's WebGL profile before reading or transferring the PSD.
+      nextContext = nextCanvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true })
+      if (!nextContext || nextContext.isContextLost()) throw new Error('此设备无法初始化 WebGL，2.5D 暂不可用')
       const parsed = await parseAnimePsd(model.file, abort.signal, text => { if (current()) status.value = text })
       const [performanceModule, , corrections] = await Promise.all([
         import('@/anime25d/performance'), loadAnimeRenderer(), readAnimeCalibration(parsed.fingerprint),
       ])
       if (!current() || !host.value) return
-      const nextCanvas = document.createElement('canvas')
       next = window.HuiyuAnime25D!.create(nextCanvas, parsed)
       next.calibrate(corrections)
       const nextPerformance = performanceModule.createAnimePerformance(model.name)
@@ -163,9 +185,12 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
       // Draw before accepting the import, so unsupported GPU/masks keep the old model.
       const firstPose = nextPerformance.sample({ time: 0, dt: 0, mouth: 0, gazeX: 0, gazeY: 0, attention: 0, reduced: true, presence })
       next.render({ time: 0, pose: firstPose, reduced: true })
+      if (nextContext.isContextLost()) throw new Error('2.5D 加载时 WebGL 连接丢失，请重试')
       if (persist) await writeAnimeModel(id, model)
-      if (!current()) { next.destroy(); next = undefined; return }
+      if (!current() || !host.value) return
+      if (nextContext.isContextLost()) throw new Error('2.5D 加载时 WebGL 连接丢失，请重试')
       dispose(); renderer = next; next = undefined; elapsed = 0
+      rendererRig = parsed
       performance = nextPerformance; gazeChangedAt = -Infinity
       calibration.attach(parsed.fingerprint, corrections)
       focus = { width: parsed.canvas.w, height: parsed.canvas.h, x: parsed.anchors.face.cx, y: parsed.anchors.face.cy }
@@ -173,29 +198,35 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
       rendererCanvas = nextCanvas; host.value.append(nextCanvas)
       invalidateBounds()
       nextCanvas.addEventListener('webglcontextlost', contextLost)
+      nextCanvas.addEventListener('webglcontextrestored', contextRestored)
       saved = model; selected.value = true; ready.value = true
       modelName.value = model.name; warnings.value = [...parsed.warnings]
       status.value = `${parsed.layers.length} 个图层 · 2.5D 已加载`
       if (captureFrame) {
         await nextTick()
-        if (rendererCanvas !== nextCanvas || !renderer) return
+        if (!current() || rendererCanvas !== nextCanvas || !ready.value || !renderer) return
         renderer.render({ time: 0, pose: firstPose, reduced: true })
         captureFrame(nextCanvas)
       }
       resume()
     } catch (reason) {
-      next?.destroy()
       if (current() && !abort.signal.aborted) {
         error.value = reason instanceof Error ? reason.message : String(reason)
         status.value = ''
-        if (!ready.value) selected.value = false
+        if (!ready.value && !recovering.value) selected.value = false
       }
-    } finally { if (current()) { busy.value = false; controller = undefined } }
+    } finally {
+      if (next) next.destroy()
+      else if (nextCanvas !== rendererCanvas && nextContext && !nextContext.isContextLost()) {
+        nextContext.getExtension('WEBGL_lose_context')?.loseContext()
+      }
+      if (current()) { busy.value = false; controller = undefined }
+    }
   }
   async function restore() {
     const request = ++restoreRequest
     restoring.value = true
-    cancel(); dispose(); selected.value = false; saved = null; mouth = 0; gazeX = 0; gazeY = 0
+    cancel(); dispose(); selected.value = false; saved = null; retryModel = null; mouth = 0; gazeX = 0; gazeY = 0
     emotion = 'neutral'; speaking = false
     modelName.value = ''; warnings.value = []; error.value = ''
     const ticket = generation, id = characterId()
@@ -218,17 +249,23 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
       if (model) await writeAnimeModel(id, { ...model, enabled: false })
       if (!alive || ticket !== generation) return
       saved = model ? { ...model, enabled: false } : null
+      retryModel = null
       dispose(); selected.value = false; status.value = ''; error.value = ''
     } catch (reason) { if (alive && ticket === generation) error.value = String(reason) }
   }
-  async function retry() { if (saved && !busy.value) await load({ ...saved, enabled: true }, true) }
+  async function retry() {
+    if (busy.value || recovering.value || restoring.value) return
+    const model = retryModel ?? saved
+    if (model?.characterId === characterId()) await load({ ...model, enabled: true }, true)
+    else await restore()
+  }
   async function remove() {
     cancel()
     const id = characterId(), ticket = generation
     try {
       await writeAnimeModel(id, null)
       if (!alive || ticket !== generation) return
-      dispose(); selected.value = false; saved = null; modelName.value = ''; status.value = ''; error.value = ''; warnings.value = []
+      dispose(); selected.value = false; saved = null; retryModel = null; modelName.value = ''; status.value = ''; error.value = ''; warnings.value = []
     } catch (reason) { if (alive && ticket === generation) error.value = String(reason) }
   }
   const clamp = (value: number) => Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0
@@ -272,7 +309,33 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
   }
   function contextLost(event: Event) {
     event.preventDefault()
-    if (ready.value) fail(new Error('2.5D 图形上下文已丢失，可在角色外观中重新加载'))
+    if (event.currentTarget !== rendererCanvas || !selected.value) return
+    if (contextRecoveryAttempted) {
+      fail(new Error('2.5D 图形连接反复中断，请重试'))
+      return
+    }
+    contextRecoveryAttempted = true
+    recovering.value = true
+    ready.value = false
+    stop()
+    contextRestoreTimer = setTimeout(() => fail(new Error('2.5D 图形连接恢复超时，请重试')), CONTEXT_RESTORE_MS)
+  }
+  function contextRestored(event: Event) {
+    if (!recovering.value || !rendererCanvas || event.currentTarget !== rendererCanvas || !rendererRig) return
+    clearTimeout(contextRestoreTimer)
+    contextRestoreTimer = undefined
+    // A restored WebGL context needs fresh GPU resources. The old renderer's
+    // destroy method forces context loss, so let its invalid resources go.
+    renderer = undefined
+    try {
+      renderer = window.HuiyuAnime25D!.create(rendererCanvas, rendererRig)
+      renderer.calibrate(calibration.value.value)
+      drawFrame(0, true)
+      if (rendererCanvas.getContext('webgl')?.isContextLost()) throw new Error('2.5D 图形连接恢复失败，请重试')
+      recovering.value = false
+      ready.value = true
+      resume()
+    } catch (reason) { fail(reason) }
   }
   let removeMotionListener: (() => void) | undefined
   function activateLifecycle() {
@@ -283,6 +346,7 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
     window.addEventListener('click', touchHead)
     window.addEventListener('scroll', invalidateBounds, { passive: true, capture: true })
     window.addEventListener('resize', invalidateBounds, { passive: true })
+    document.addEventListener('visibilitychange', resume)
     observeHost()
     resume()
   }
@@ -300,6 +364,7 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
     window.removeEventListener('click', touchHead)
     window.removeEventListener('scroll', invalidateBounds, true)
     window.removeEventListener('resize', invalidateBounds)
+    document.removeEventListener('visibilitychange', resume)
   }
   watch(host, observeHost, { flush: 'post' })
   onMounted(activateLifecycle)
@@ -312,7 +377,7 @@ export function useAnime25DStage(characterId: () => string, host: Ref<HTMLElemen
     dispose()
   })
   return {
-    selected, active, ready, busy, restoring, modelName, status, error, warnings, calibration, restore, importFile, cancel, useOriginal, retry, remove,
+    selected, active, ready, busy, restoring, recovering, modelName, status, error, warnings, calibration, restore, importFile, cancel, useOriginal, retry, remove,
     expressions: ANIME_EXPRESSIONS, motions: ANIME_MOTIONS,
     previewMouth() { if (active.value && !speaking) mouthPreviewUntil = elapsed + 2.4 },
     setExpression: async (id: string) => performance?.setExpression(id) ?? false,

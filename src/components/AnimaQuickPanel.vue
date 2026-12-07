@@ -81,9 +81,12 @@ const sdCppSchedulerOptions = [
   { value: 'karras', label: 'Karras' },
   { value: 'beta', label: 'Beta' },
 ] as const
+const samplerLabel = computed(() => sdCppSamplerOptions.find(option => option.value === sampler.value)?.label ?? sampler.value)
+const schedulerLabel = computed(() => sdCppSchedulerOptions.find(option => option.value === scheduler.value)?.label ?? scheduler.value)
+const cacheName = computed(() => isSdCppModel.value ? 'EasyCache' : 'TeaCache')
 const teaCache = computed({ get: () => props.state.teaCache !== false,
   set: value => patch({ teaCache: value }) })
-const cacheThreshold = computed(() => props.state.teaCacheThresh ?? (isSdCppModel.value ? 0.20 : 0.10))
+const cacheThreshold = computed(() => props.state.teaCacheThresh ?? 0.10)
 function updateCacheThreshold(event: Event) {
   const input = event.target as HTMLInputElement
   if (input.validity.valid && Number.isFinite(input.valueAsNumber)) patch({ teaCacheThresh: input.valueAsNumber })
@@ -201,7 +204,19 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
             class="anima-slider" aria-label="引导强度滑块" :disabled="busy || fixedSampling" />
           <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? 0 : 0.5" max="10" step="0.5" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
         </div>
-        <div v-if="isSdCppModel && state.family === 'anima'" class="anima-pair">
+      </div>
+
+      <ToggleSwitch v-if="nativeAnima || capabilities.hires || capabilities.teaCache || hiresFix || teaCache" v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="`${cacheName} 特征缓存加速`" class="anima-hires-toggle">
+        <ArchiveIcon name="lightning" class="anima-hires-icon" />
+        <span>特征缓存 <small>{{ cacheName }}</small></span>
+      </ToggleSwitch>
+
+      <details v-if="isSdCppModel && state.family === 'anima'" class="inspector-route">
+        <StudioDisclosureSummary>
+          <span>采样器与调度器</span>
+          <span class="anima-summary-pill">{{ samplerLabel + ' · ' + schedulerLabel }}</span>
+        </StudioDisclosureSummary>
+        <div class="anima-pair anima-route-controls" data-disclosure-content>
           <div class="anima-field anima-form-field">
             <label :for="idOf('sampler')">采样器</label>
             <StudioSelect :id="idOf('sampler')" v-model="sampler" label="采样器" :disabled="busy || fixedSampling" :options="sdCppSamplerOptions" />
@@ -211,21 +226,27 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
             <StudioSelect :id="idOf('scheduler')" v-model="scheduler" label="调度器" :disabled="busy || fixedSampling" :options="sdCppSchedulerOptions" />
           </div>
         </div>
-      </div>
+      </details>
 
-      <!-- 加速与高清修复控制（由能力表驱动，当前仅 Anima 开启） -->
-      <div v-if="nativeAnima || capabilities.hires || capabilities.teaCache || hiresFix || teaCache" class="anima-hires-options">
-        <ToggleSwitch v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="isSdCppModel ? 'EasyCache 特征缓存加速' : 'TeaCache 特征缓存加速'" class="anima-hires-toggle">
-          <ArchiveIcon name="lightning" class="anima-hires-icon" />
-          <span>特征缓存 <small>{{ isSdCppModel ? 'EasyCache' : 'TeaCache' }}</small></span>
-        </ToggleSwitch>
-        <div v-if="(nativeAnima || capabilities.teaCache) && teaCache" class="anima-field anima-field--slider">
+      <details v-if="(nativeAnima || capabilities.teaCache) && teaCache" class="inspector-route">
+        <StudioDisclosureSummary>
+          <span>缓存阈值</span>
+          <span class="anima-summary-pill">{{ cacheName }} {{ cacheThreshold }}</span>
+        </StudioDisclosureSummary>
+        <div data-disclosure-content class="anima-route-controls anima-field anima-field--slider">
           <label :for="idOf('cache-threshold')">缓存阈值</label>
           <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" aria-label="特征缓存阈值滑块" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
           <input :id="idOf('cache-threshold')" type="number" min="0" max="0.25" step="0.01" :value="cacheThreshold" class="input input-sm anima-num" :disabled="busy" :aria-describedby="idOf('cache-threshold-hint')" @change="updateCacheThreshold" />
-          <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? '0–0.25 · 默认 0.20（0.15 更保真）' : '0–0.25 · 默认 0.10' }}</span>
+          <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? '0–0.25 · 默认 0.10（0.15 略提速，尾步完整收口）' : '0–0.25 · 默认 0.10' }}</span>
         </div>
-        <div v-if="nativeAnima || capabilities.hires || hiresFix" class="anima-parameter-grid">
+      </details>
+
+      <details v-if="nativeAnima || capabilities.hires || hiresFix" class="inspector-route">
+        <StudioDisclosureSummary>
+          <span>出图时高清放大</span>
+          <span class="anima-summary-pill">{{ hiresFix ? `${hiresUpscaler} · ${hiresScale}×` : '关闭' }}</span>
+        </StudioDisclosureSummary>
+        <div class="anima-parameter-grid anima-route-controls" data-disclosure-content>
           <div class="anima-field anima-form-field">
             <label :for="idOf('upscaler')">出图时高清放大</label>
             <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" label="出图时高清放大" :disabled="busy || (!(native ? selectedModel?.capabilities?.hires === true : capabilities.hires) && !hiresFix)" :options="hiresModes" />
@@ -256,18 +277,18 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
               </div>
             </div>
           </template>
+          <p v-if="!native && hiresFix" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">
+            <template v-if="comfyHiresPath === 'refine'">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</template>
+            <template v-else-if="comfyHiresPath === 'unknown'">路径待确认，请刷新状态。</template>
+            <template v-else-if="comfyHiresPath === 'pixel'">像素放大{{ hiresUpscaler === 'Auto' && state.autoHiresModel ? `（${state.autoHiresModel}）` : '' }}，重绘幅度不生效。</template>
+            <template v-else>Latent 二次重绘生效中。</template>
+          </p>
+          <p v-if="native && hiresFix && hiresUpscaler === '4x-UltraSharp'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</p>
+          <p v-if="native && hiresFix && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">优先使用 Remacri 纯放大，缺少权重时使用 Latent 重绘。</p>
+          <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'ultrasharp-4x' }, hash: '#control-setup' }">准备 UltraSharp 高清放大</RouterLink>
+          <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'remacri-4x' }, hash: '#control-setup' }">准备 Remacri 高清放大</RouterLink>
         </div>
-      </div>
-      <p v-if="!native && hiresFix" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">
-        <template v-if="comfyHiresPath === 'refine'">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</template>
-        <template v-else-if="comfyHiresPath === 'unknown'">路径待确认，请刷新状态。</template>
-        <template v-else-if="comfyHiresPath === 'pixel'">像素放大{{ hiresUpscaler === 'Auto' && state.autoHiresModel ? `（${state.autoHiresModel}）` : '' }}，重绘幅度不生效。</template>
-        <template v-else>Latent 二次重绘生效中。</template>
-      </p>
-      <p v-if="native && hiresFix && hiresUpscaler === '4x-UltraSharp'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</p>
-      <p v-if="native && hiresFix && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">优先使用 Remacri 纯放大，缺少权重时使用 Latent 重绘。</p>
-      <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'ultrasharp-4x' }, hash: '#control-setup' }">准备 UltraSharp 高清放大</RouterLink>
-      <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'remacri-4x' }, hash: '#control-setup' }">准备 Remacri 高清放大</RouterLink>
+      </details>
 
       <div class="anima-memory-bar">
         <span class="anima-memory-note">已按当前底模自动记忆参数与画幅</span>
@@ -318,7 +339,12 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 .anima-seed-control .anima-num { flex:1; width:0; font-family:var(--font-mono); }
 .anima-seed-control .btn { flex:none; }
 .anima-hires-icon { flex:none; width:16px; height:16px; color:var(--accent); }
-.anima-hires-options { display:grid; gap:var(--s-2); min-width:0; padding-top:var(--s-3); border-top:1px solid var(--border-soft); }
+.anima-body > .inspector-route { min-width:0; border-top:1px solid var(--border-soft); padding-block:var(--s-1) 0; }
+.anima-body > .inspector-route > summary { color:var(--text-secondary); cursor:pointer; font-size:var(--fs-label); }
+.anima-body > .inspector-route::details-content { transition:none; }
+.anima-route-controls { padding-block:var(--s-2); }
+.anima-summary-pill { min-width:0; margin-inline-start:auto; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.anima-summary-pill + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .anima-hires-toggle { width:100%; min-width:0; color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }
 .anima-hires-toggle > span:last-child { flex:1; min-width:0; overflow-wrap:anywhere; }
 .anima-memory-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }

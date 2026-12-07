@@ -2807,7 +2807,7 @@ pub(super) async fn manga_rewrite(
     };
     let (reused, mut server) = match inner.native.take_sd_cpp(&identity).await? {
         Some(server) => {
-            *server.current_temp.lock().unwrap() = Some(files.clone());
+            *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
         }
         None => (false, spawn_server(&inner.native, job, runner, &variant, &components, identity,
@@ -2822,7 +2822,7 @@ pub(super) async fn manga_rewrite(
     });
     if result.is_ok() && !cancel.is_cancelled() && plan.input["autoLines"] != true {
         server.model_loaded = true;
-        server.current_temp.lock().unwrap().take();
+        server.current_temp.lock().unwrap_or_else(|error| error.into_inner()).take();
         Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(600)).await;
     } else {
         server.stop().await?;
@@ -3046,7 +3046,7 @@ pub(super) async fn run_attempt(
 
     let (reused, mut server) = match inner.native.take_sd_cpp(&identity).await {
         Ok(Some(server)) => {
-            *server.current_temp.lock().unwrap() = Some(files.clone());
+            *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
         }
         Ok(None) => {
@@ -3183,7 +3183,7 @@ pub(super) async fn run_attempt(
 
     let retain = loras.is_empty() && (value.is_ok() || (completed_inference && host_failure));
     if retain {
-        server.current_temp.lock().unwrap().take();
+        server.current_temp.lock().unwrap_or_else(|error| error.into_inner()).take();
         Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(600)).await;
         return value;
     }

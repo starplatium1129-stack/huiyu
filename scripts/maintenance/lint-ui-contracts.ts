@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { parse } from 'vue/compiler-sfc';
 import * as sources from './style-sources.ts';
 
 export interface UiContractViolation {
@@ -52,10 +53,10 @@ function stripHtmlComments(html: string): string {
 
 export function checkNativeControls(relPath: string, source: string): UiContractViolation[] {
   if (relPath === 'src/components/ui/StudioMediaPlayer.vue') return [];
-  const tplMatch = source.match(/<template\b[^>]*>([\s\S]*?)<\/template>/i);
-  if (!tplMatch) return [];
-  const baseOffset = source.indexOf(tplMatch[1]);
-  const template = stripHtmlComments(tplMatch[1]);
+  const block = parse(source, { filename: relPath }).descriptor.template;
+  if (!block) return [];
+  const baseOffset = block.loc.start.offset;
+  const template = stripHtmlComments(block.content);
   const violations: UiContractViolation[] = [];
   for (const match of template.matchAll(/<select\b/gi)) {
     violations.push({
@@ -144,7 +145,9 @@ export function checkTailwindTemplateHygiene(relPath: string, source: string): U
 export function checkLazyRoutes(rootDir = ROOT): UiContractViolation[] {
   const relPath = 'src/router/index.ts';
   const abs = path.join(rootDir, relPath);
-  if (!fs.existsSync(abs)) return [];
+  if (!fs.existsSync(abs)) {
+    return [{ rule: 'lazy-route-views', file: relPath, line: 1, detail: 'Router source is missing.' }];
+  }
   const source = fs.readFileSync(abs, 'utf8');
   const violations: UiContractViolation[] = [];
   for (const match of source.matchAll(/^import\s+(?!type\b)[^\n]*?from\s+['"](?:@\/|\.\.?\/)views\/[^'"]+['"]/gm)) {
@@ -170,6 +173,9 @@ export function checkArchiveIconHygiene(rootDir = ROOT): UiContractViolation[] {
       }
     }
   }
+  if (!targets.length) {
+    return [{ rule: 'archive-icon-no-hardcoded-color', file: mainIcon, line: 1, detail: 'No ArchiveIcon source files found.' }];
+  }
   const violations: UiContractViolation[] = [];
   for (const relPath of targets) {
     const source = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
@@ -189,24 +195,29 @@ export function checkArchiveIconHygiene(rootDir = ROOT): UiContractViolation[] {
 
 export function checkDesignTokenParity(rootDir = ROOT): UiContractViolation[] {
   const designPath = path.join(rootDir, 'DESIGN.md');
-  const tokensPath = path.join(rootDir, 'src/assets/css/design/tokens.css');
-  if (!fs.existsSync(tokensPath)) return [];
+  const tokensPath = path.join(rootDir, sources.DESIGN_SYSTEM);
+  if (!fs.existsSync(tokensPath)) {
+    return [{ rule: 'design-token-parity', file: sources.DESIGN_SYSTEM, line: 1, detail: 'Design token stylesheet is missing.' }];
+  }
   if (!fs.existsSync(designPath)) {
     return [{ rule: 'design-token-parity', file: 'DESIGN.md', line: 1, detail: 'DESIGN.md color frontmatter is missing.' }];
   }
 
   const designRaw = fs.readFileSync(designPath, 'utf8');
-  const fmMatch = designRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const fmMatch = designRaw.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
   if (!fmMatch) {
     return [{ rule: 'design-token-parity', file: 'DESIGN.md', line: 1, detail: 'DESIGN.md has no YAML color frontmatter.' }];
   }
 
   const fmColors: Record<string, string> = {};
-  const colorsBlock = fmMatch[1].match(/^colors:\r?\n((?:[ \t]+.*\r?\n)*)/m);
-  if (colorsBlock) {
-    for (const line of colorsBlock[1].split(/\r?\n/)) {
-      const m = line.match(/^\s+([a-z0-9-]+):\s*"(#[0-9a-fA-F]{3,8})"/);
-      if (m) fmColors[m[1]] = m[2].toLowerCase();
+  const frontmatter = fmMatch[1].split(/\r?\n/);
+  const colorsStart = frontmatter.findIndex(line => /^colors:[ \t]*(?:#.*)?$/.test(line));
+  if (colorsStart !== -1) {
+    for (const line of frontmatter.slice(colorsStart + 1)) {
+      if (!line.trim() || /^\s*#/.test(line)) continue;
+      if (!/^[ \t]/.test(line)) break;
+      const m = line.match(/^[ \t]+([a-z0-9-]+):[ \t]*(['"])(#[\da-fA-F]{3,8})\2[ \t]*(?:#.*)?$/);
+      if (m) fmColors[m[1]] = m[3].toLowerCase();
     }
   }
 
@@ -223,13 +234,14 @@ export function checkDesignTokenParity(rootDir = ROOT): UiContractViolation[] {
   for (const [fmKey, cssKey] of DESIGN_TOKEN_MAP) {
     const expected = fmColors[fmKey];
     const actual = cssTokens[cssKey];
-    if (!expected) continue;
-    if (!actual || actual !== expected) {
+    if (!expected || actual !== expected) {
       violations.push({
         rule: 'design-token-parity',
         file: 'DESIGN.md',
         line: 1,
-        detail: `DESIGN.md colors.${fmKey} (${expected}) != tokens.css ${cssKey} (${actual ?? 'missing'}).`,
+        detail: expected
+          ? `DESIGN.md colors.${fmKey} (${expected}) != tokens.css ${cssKey} (${actual ?? 'missing'}).`
+          : `DESIGN.md colors.${fmKey} is missing or is not a quoted hex color.`,
       });
     }
   }
@@ -238,15 +250,18 @@ export function checkDesignTokenParity(rootDir = ROOT): UiContractViolation[] {
 
 export function collectUiContractViolations(rootDir = ROOT): UiContractViolation[] {
   const violations: UiContractViolation[] = [];
-  for (const relPath of sources.appCssFiles()) {
-    const abs = path.join(rootDir, relPath);
-    if (!fs.existsSync(abs)) continue;
-    violations.push(...checkCssContracts(relPath, fs.readFileSync(abs, 'utf8')));
+  function existingFiles(files: string[], directory: string, label: string) {
+    const existing = files.filter(file => fs.existsSync(path.join(rootDir, file)));
+    if (!existing.length) {
+      violations.push({ rule: 'ui-contract-sources', file: directory, line: 1, detail: `No ${label} found to check.` });
+    }
+    return existing;
   }
-  for (const relPath of sources.sfcFiles()) {
-    const abs = path.join(rootDir, relPath);
-    if (!fs.existsSync(abs)) continue;
-    const raw = fs.readFileSync(abs, 'utf8');
+  for (const relPath of existingFiles(sources.appCssFiles(rootDir), 'src/assets/css', 'application CSS files')) {
+    violations.push(...checkCssContracts(relPath, fs.readFileSync(path.join(rootDir, relPath), 'utf8')));
+  }
+  for (const relPath of existingFiles(sources.sfcFiles(rootDir), 'src', 'Vue single-file components')) {
+    const raw = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
     violations.push(...checkNativeControls(relPath, raw));
     violations.push(...checkTailwindTemplateHygiene(relPath, raw));
     for (const styleMatch of raw.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
@@ -254,10 +269,8 @@ export function collectUiContractViolations(rootDir = ROOT): UiContractViolation
       violations.push(...checkCssContracts(relPath, styleMatch[1], lineOffset));
     }
   }
-  for (const relPath of sources.utilityScriptFiles()) {
-    const abs = path.join(rootDir, relPath);
-    if (!fs.existsSync(abs)) continue;
-    violations.push(...checkTailwindTemplateHygiene(relPath, fs.readFileSync(abs, 'utf8')));
+  for (const relPath of existingFiles(sources.utilityScriptFiles(rootDir), 'src', 'utility script files')) {
+    violations.push(...checkTailwindTemplateHygiene(relPath, fs.readFileSync(path.join(rootDir, relPath), 'utf8')));
   }
   violations.push(...checkLazyRoutes(rootDir));
   violations.push(...checkArchiveIconHygiene(rootDir));

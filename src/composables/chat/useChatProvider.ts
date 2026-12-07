@@ -114,6 +114,10 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   let settingsWrites = 0
   let disposed = false
   const readController = new AbortController()
+  let chatStatusRevision = 0, museStatusRevision = 0, modelSelectionRevision = 0
+  let chatStatusRequest: AbortController | null = null, museStatusRequest: AbortController | null = null
+  watch([chatProvider, currentModel, () => storage.state.settings.provider, () => storage.state.settings.model],
+    () => { modelSelectionRevision++ }, { flush: 'sync' })
   watch(() => [chatProvider.value, apiVendor.value, apiBaseUrl.value, apiModel.value, apiKey.value, apiSettingsOpen.value], () => { settingsRevision++ }, { flush: 'sync' })
   watch(storedConnection, next => {
     if (settingsWrites) return
@@ -220,17 +224,25 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
 
   async function refreshMuseStatus() {
-    if (disposed || checkingMuse.value || !isLocalStudioHost()) return
+    if (disposed || !isLocalStudioHost()) return
+    const revision = ++museStatusRevision
+    museStatusRequest?.abort()
+    const controller = new AbortController()
+    museStatusRequest = controller
+    const isCurrent = () => !disposed && revision === museStatusRevision && !controller.signal.aborted
     checkingMuse.value = true
     try {
-      const status = await chatApi.getMuseStatus({ signal: readController.signal })
-      if (!disposed) museStatus.value = status
+      const status = await chatApi.getMuseStatus({ signal: controller.signal })
+      if (isCurrent()) museStatus.value = status
     } catch {
-      if (!disposed) museStatus.value = null
+      if (isCurrent()) museStatus.value = null
     } finally {
-      checkingMuse.value = false
-      if (!disposed && !isBusy.value && chatProvider.value === 'muse') {
-        setChatStatus(museStatusText.value, museStatus.value?.receiving ? 'online' : '')
+      if (isCurrent()) {
+        museStatusRequest = null
+        checkingMuse.value = false
+        if (!isBusy.value && chatProvider.value === 'muse') {
+          setChatStatus(museStatusText.value, museStatus.value?.receiving ? 'online' : '')
+        }
       }
     }
   }
@@ -248,15 +260,21 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }, { immediate: true })
 
   async function refreshChatStatus() {
+    if (disposed) return
     if (chatProvider.value === 'strata') return refreshStrataStatus()
     if (chatProvider.value === 'muse') return refreshMuseStatus()
     if (chatProvider.value === 'chatgpt') return chatGpt.refreshStatus(true)
     if (chatProvider.value === 'api') return
-    if (disposed || checkingChatStatus.value) return
+    const revision = ++chatStatusRevision
+    const selection = modelSelectionRevision
+    chatStatusRequest?.abort()
+    const controller = new AbortController()
+    chatStatusRequest = controller
+    const isCurrent = () => !disposed && revision === chatStatusRevision && !controller.signal.aborted
     checkingChatStatus.value = true
     try {
-      const data = parseChatStatus(await chatApi.getStatus({ signal: readController.signal }))
-      if (disposed) return
+      const data = parseChatStatus(await chatApi.getStatus({ signal: controller.signal }))
+      if (!isCurrent()) return
       ollamaOnline.value = data.online && Boolean(data.models.length)
       localStatusText.value = data.online
         ? (data.models.length ? `Ollama 已连接，发现 ${data.models.length} 个聊天模型。` : 'Ollama 已启动，但没有可用聊天模型；请先下载模型，再重新检测。')
@@ -265,24 +283,28 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       if (!isBusy.value && chatProvider.value === 'local') {
         setChatStatus(localStatusText.value, ollamaOnline.value ? 'online' : '')
       }
+      if (chatProvider.value !== 'local' || selection !== modelSelectionRevision) return
       const saved = storage.state.settings.model
-      if (data.models.some(model => model.name === saved)) {
-        currentModel.value = saved
-      } else if (data.model || data.models[0]) {
-        currentModel.value = data.model || data.models[0]?.name || ''
-        storage.setModel(currentModel.value)
-      }
       if (!data.models.length) {
         currentModel.value = ''
-        if (chatProvider.value === 'local') setChatStatus(localStatusText.value)
+      } else if (data.models.some(model => model.name === saved)) {
+        currentModel.value = saved
+      } else {
+        currentModel.value = data.model || data.models[0]!.name
+        storage.setModel(currentModel.value)
       }
     } catch {
-      if (disposed) return
+      if (!isCurrent()) return
       ollamaOnline.value = false
       models.value = []
       localStatusText.value = 'Ollama 检测未完成，请确认绘遇后端和 Ollama 已启动后重试。'
       if (!isBusy.value && chatProvider.value === 'local') setChatStatus(localStatusText.value)
-    } finally { checkingChatStatus.value = false }
+    } finally {
+      if (isCurrent()) {
+        chatStatusRequest = null
+        checkingChatStatus.value = false
+      }
+    }
   }
 
   function apiStatusText(): string {
@@ -469,7 +491,14 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
   window.addEventListener('storage', syncApiSettingsFromStorage)
   if (getCurrentScope()) {
-    onScopeDispose(() => { disposed = true; readController.abort(); window.removeEventListener('storage', syncApiSettingsFromStorage) })
+    onScopeDispose(() => {
+      disposed = true
+      readController.abort()
+      chatStatusRequest?.abort()
+      museStatusRequest?.abort()
+      chatStatusRequest = museStatusRequest = null
+      window.removeEventListener('storage', syncApiSettingsFromStorage)
+    })
   }
 
   return {

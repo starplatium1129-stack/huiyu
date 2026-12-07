@@ -20,15 +20,13 @@ const { tags, sources } = loadTagShards();
 const counts = sources.map(({ entry, tags: items }) => `${entry.file}=${items.length}`).join(', ');
 
 if (check) {
-  if (!aggregateIsCurrent()) {
-    if (!fs.existsSync(aggregatePath)) {
-      writeTagAggregate();
-      refreshPrecompressed([aggregatePath, dictionaryPath, manifestPath]);
-      console.log(`Tags products missing: rebuilt ${tags.length} tags (${counts})`);
-    } else {
-      console.error('Tags build is stale: run npm run tags:build');
-      process.exit(1);
-    }
+  const missing = [aggregatePath, dictionaryPath].filter(file => !fs.existsSync(file));
+  if (missing.length) {
+    console.error(`Tags products missing: ${missing.map(file => path.relative(ROOT, file)).join(', ')}. Run npm run tags:build.`);
+    process.exitCode = 1;
+  } else if (!aggregateIsCurrent()) {
+    console.error('Tags build is stale: run npm run tags:build');
+    process.exitCode = 1;
   } else {
     console.log(`Tags build current: ${tags.length} tags (${counts})`);
   }

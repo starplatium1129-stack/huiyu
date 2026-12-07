@@ -325,6 +325,8 @@ export function createLifecycleController(
   const entrance = createEntranceController(ctx, () => runtimeGeneration)
   let finishPendingLoad: ((value: boolean) => void) | null = null
   let pendingConnection: AbortController | null = null
+  let pendingNativeConnection: Promise<void> | null = null
+  let loadingCharacter: string | null = null
   let requestedBackendKind: Live2DBackendKind = 'browser'
   const catalog = createLifecycleCatalog(ctx, recover, detail => fallback('Live2D 未就绪', detail), destroyRuntime)
   function useBackend(kind: Live2DBackendKind, fallback?: string) {
@@ -412,6 +414,7 @@ export function createLifecycleController(
 
   async function setCharacter(char: string): Promise<void> {
     if (ctx.destroyed.value) return
+    ctx.character.value = char
     if (!resolveCompanionAvatar(char)) {
       destroyRuntime()
       ctx.adapter = null
@@ -421,7 +424,11 @@ export function createLifecycleController(
       setState('static', '静态立绘', '角色或外观未在陪伴注册表登记')
       return
     }
-    ctx.character.value = char
+    // Cancel both the connection and the first-frame wait for a superseded model.
+    if (ctx.loading) {
+      if (loadingCharacter === char) { await ctx.loading; return }
+      destroyRuntime()
+    }
     if (!ctx.catalog) {
       setState('checking', '检查 Live2D 资源…')
       if (!await catalog.load()) return
@@ -458,14 +465,6 @@ export function createLifecycleController(
     if (ctx.ready.value && ctx.loadedCharacter.value === char) {
       setVisible(true); setState('ready', 'Live2D 已连接')
       syncPause(); controllers.layoutFit.layout(); return
-    }
-    // A character switch can happen while the previous model is still loading.
-    // Retry selection after it settles: a runtime change may also have replaced
-    // or invalidated the catalog, so info captured before this wait is obsolete.
-    if (ctx.loading) {
-      await ctx.loading
-      if (ctx.destroyed.value || !ctx.enabled.value || desktopHidden() || char !== ctx.character.value) return
-      return setCharacter(char)
     }
     await load(char, info)
   }
@@ -531,6 +530,7 @@ export function createLifecycleController(
     if (!ctx.backend) return Promise.resolve(false)
     // connect 会创建 canvas，必须先释放旧会话，再启动新连接。
     destroyRuntime()
+    loadingCharacter = char
     ctx.loading = new Promise((resolve) => {
       void (async () => {
         const generation = runtimeGeneration
@@ -542,6 +542,8 @@ export function createLifecycleController(
           settled = true
           if (finishPendingLoad === finish) {
             finishPendingLoad = null
+            loadingCharacter = null
+            if (pendingConnection === connection) pendingConnection = null
             clearTimeout(ctx.timers.load)
             ctx.timers.load = 0
             ctx.loading = null
@@ -551,7 +553,7 @@ export function createLifecycleController(
         finishPendingLoad = finish
         // 连接（含原生模型加载）与首帧共用截止时间，不能等 connect 返回后才计时。
         ctx.timers.load = window.setTimeout(() => { destroyRuntime(); fallback('Live2D 加载超时', '模型在 20 秒内没有完成初始化') }, 20000)
-        const isCurrent = () => generation === runtimeGeneration && !ctx.destroyed.value
+        const isCurrent = () => !connection.signal.aborted && generation === runtimeGeneration && !ctx.destroyed.value
           && ctx.enabled.value && char === ctx.character.value
         ctx.hostEl?.replaceChildren()
         // 加载状态必须在 connect 之前显示：原生后端 setCharacter 在渲染线程
@@ -559,13 +561,30 @@ export function createLifecycleController(
         setState('loading', 'Live2D 加载中…')
         let nextSession: Live2DStageSession | null
         try {
-          nextSession = await connectSession({
+          // Native sessions share an overlay. Release a stale native connection
+          // before starting the next one so its cleanup cannot close the new model.
+          if (ctx.backendKind.value === 'native' && pendingNativeConnection) await pendingNativeConnection
+          if (!isCurrent()) { finish(false); return }
+          const connecting = connectSession({
             ctx,
             char,
             info,
             signal: connection.signal,
             preferOptimizedBrowserModel: ctx.backendKind.value === 'browser',
           })
+          if (ctx.backendKind.value === 'native') {
+            const nativeSession = connecting.then(session => {
+              if (isCurrent()) return session
+              session.destroy()
+              return null
+            })
+            const settledConnection = nativeSession.then(() => {}, () => {})
+            pendingNativeConnection = settledConnection
+            try { nextSession = await nativeSession }
+            finally { if (pendingNativeConnection === settledConnection) pendingNativeConnection = null }
+          } else {
+            nextSession = await connecting
+          }
         } catch (error) {
           nextSession = await recoverBrowserAfterNativeFailure({
             ctx, char, info, error, signal: connection.signal, isCurrent, selectAdapter, fallback,

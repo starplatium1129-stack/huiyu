@@ -1,5 +1,5 @@
 import { getCurrentInstance, getCurrentScope, onActivated, onDeactivated, onScopeDispose, onUnmounted, readonly, ref, watch, type Ref } from 'vue';
-import { captureGallerySource, recordGalleryMutation } from './galleryStorage';
+import { captureGallerySource, publishGalleryProjectChange, recordGalleryMutation, type GalleryProject } from './galleryStorage';
 import { artworkIdKey, safeImageUrl } from './galleryHelpers';
 import { confirmAction } from '@/composables/useConfirm';
 import { copyText } from '@/utils/clipboard'
@@ -17,10 +17,34 @@ import { buildArtworkFileName } from '@/utils/artworkDownload';
 import { formatA1111Parameters, injectPngMetadata } from '@/utils/pngMetadata';
 import { imageFormat } from '@/utils/imageMedia';
 import type { useGalleryWorkspace } from './useGalleryWorkspace';
-type Context = Pick<ReturnType<typeof useGalleryWorkspace>, "showToast" | "deleting" | "viewerIndex" | "visible" | "indexOf" | "history" | "releaseCardResources" | "pendingDeleteId" | "closeViewer" | "openViewer" | "bulkDeleting" | "selectedIds" | "loadGalleryStorage"> & {
+type Context = Pick<ReturnType<typeof useGalleryWorkspace>, "showToast" | "deleting" | "deletingIds" | "viewerIndex" | "visible" | "indexOf" | "history" | "projects" | "releaseCardResources" | "pendingDeleteId" | "closeViewer" | "openViewer" | "bulkDeleting" | "selectedIds" | "loadGalleryStorage"> & {
     onDeleted?: (ids: Array<string | number>) => void;
     isCurrentView?: () => boolean;
 };
+export function publishGalleryProjectUpdates(projects: Ref<GalleryProject[]>, source: ReturnType<typeof captureGallerySource>, updated: ReadonlyMap<string, GalleryProject>) {
+    if (!updated.size || !source.isCurrent()) return;
+    const next = projects.value.map(project => updated.get(artworkIdKey(project.id)) ?? project);
+    for (const project of updated.values()) publishGalleryProjectChange(projects, source, project.id, project);
+    projects.value = next;
+}
+function removeConfirmedArtworks(ctx: Context, ids: Array<string | number>, source: ReturnType<typeof captureGallerySource>) {
+    const keys = new Set(ids.map(artworkIdKey));
+    for (const id of ids) recordGalleryMutation(ctx.history, id, null);
+    presentDeleted(ctx, ids);
+    ctx.history.value = ctx.history.value.filter(item => !keys.has(artworkIdKey(item.id)));
+    if (!source.repository.readGalleryPage) {
+        const updated = new Map<string, GalleryProject>();
+        for (const project of ctx.projects.value) {
+            const history_ids = project.history_ids.filter(id => !keys.has(artworkIdKey(id)));
+            if (history_ids.length !== project.history_ids.length) updated.set(artworkIdKey(project.id), { ...project, history_ids });
+        }
+        publishGalleryProjectUpdates(ctx.projects, source, updated);
+    }
+    ctx.selectedIds.value = new Set([...ctx.selectedIds.value].filter(id => !keys.has(artworkIdKey(id))));
+    const pendingId = ctx.pendingDeleteId.value;
+    if (pendingId !== null && keys.has(artworkIdKey(pendingId))) ctx.pendingDeleteId.value = null;
+    for (const id of ids) ctx.releaseCardResources(id);
+}
 interface FavoriteWrite {
     source: ReturnType<typeof captureGallerySource>;
     tail: Promise<void>;
@@ -99,11 +123,13 @@ export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showT
     await state.tail;
 }
 export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Promise<void> {
-    const { showToast, deleting, viewerIndex, visible, history, releaseCardResources, pendingDeleteId, closeViewer, openViewer } = ctx;
-    if (deleting.value)
+    const { showToast, deleting, deletingIds, viewerIndex, visible, closeViewer, openViewer } = ctx;
+    if (deleting.value || ctx.bulkDeleting.value)
         return;
     const source = captureGallerySource();
+    const paged = Boolean(source.repository.readGalleryPage);
     deleting.value = true;
+    deletingIds.add(item.id);
     try {
         const wasOpen = viewerIndex.value >= 0;
         const removedIndex = ctx.indexOf(item);
@@ -114,11 +140,7 @@ export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Pr
             showToast('这幅作品已不在作品册，请刷新后重试', 'warning');
             return;
         }
-        recordGalleryMutation(history, item.id, null);
-        presentDeleted(ctx, [item.id]);
-        history.value = history.value.filter(h => h.id !== item.id);
-        releaseCardResources(item.id);
-        if (pendingDeleteId.value === item.id) pendingDeleteId.value = null;
+        removeConfirmedArtworks(ctx, [item.id], source);
         // 查看器开着就顺移到下一幅，删到空则关闭
         if (wasOpen && ctx.isCurrentView?.() !== false) {
             if (!visible.value.length)
@@ -130,6 +152,7 @@ export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Pr
             label: '撤销',
             onClick: () => { void undoDeleteAction(ctx, item, source); },
         });
+        if (paged) await ctx.loadGalleryStorage();
     }
     catch (e) {
         if (!source.isCurrent()) return;
@@ -142,16 +165,18 @@ export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Pr
     }
     finally {
         source.release();
+        deletingIds.delete(item.id);
         deleting.value = false;
     }
 }
 export async function bulkDeleteAction(ctx: Context): Promise<void> {
-    const { showToast, viewerIndex, releaseCardResources, closeViewer, bulkDeleting, selectedIds, loadGalleryStorage } = ctx;
-    if (bulkDeleting.value || !selectedIds.value.size)
+    const { showToast, viewerIndex, closeViewer, bulkDeleting, deletingIds, selectedIds, loadGalleryStorage } = ctx;
+    if (bulkDeleting.value || ctx.deleting.value || !selectedIds.value.size)
         return;
     // Approval belongs to this exact selection and visit, not later UI state.
     const ids = [...selectedIds.value];
     const source = captureGallerySource();
+    const paged = Boolean(source.repository.readGalleryPage);
     bulkDeleting.value = true;
     const failed: (string | number)[] = [];
     const confirmed: (string | number)[] = [];
@@ -159,21 +184,22 @@ export async function bulkDeleteAction(ctx: Context): Promise<void> {
     try {
         const ok = await confirmAction({
             title: `把 ${ids.length} 幅作品移入回收站？`,
-            message: '它们会立即从展墙消失，但原图保留 30 天，可在提示里一键撤销。',
+            message: '保存完成后，作品会从展墙移入回收站。原图保留 30 天，可在提示里一键撤销。',
             confirmLabel: '移入回收站',
             danger: true,
         });
         if (!ok || !source.isCurrent() || ctx.isCurrentView?.() === false)
             return;
+        for (const id of ids) deletingIds.add(id);
         let unconfirmed = false;
         for (let offset = 0; offset < ids.length; offset += ARTWORK_DELETE_BATCH_SIZE) {
             if (!source.isCurrent()) return;
             const batch = ids.slice(offset, offset + ARTWORK_DELETE_BATCH_SIZE);
             try {
                 const results = await source.repository.softDeleteArtworks(batch);
-                const deleted = new Set(results.filter(result => result.deleted).map(result => result.id));
-                confirmed.push(...batch.filter(id => deleted.has(id)));
-                failed.push(...batch.filter(id => !deleted.has(id)));
+                const deleted = new Set(results.filter(result => result.deleted).map(result => artworkIdKey(result.id)));
+                confirmed.push(...batch.filter(id => deleted.has(artworkIdKey(id))));
+                failed.push(...batch.filter(id => !deleted.has(artworkIdKey(id))));
             }
             catch (error) {
                 if (error instanceof ArtworkTrashConflictError) conflicts += batch.length;
@@ -186,20 +212,13 @@ export async function bulkDeleteAction(ctx: Context): Promise<void> {
         if (!source.isCurrent()) return;
         const done = confirmed.length;
         if (done) {
-            presentDeleted(ctx, confirmed);
-            const deletedIds = new Set(confirmed);
-            // Remove originals before releasing resources or awaiting reload so snapshots stand alone.
-            ctx.history.value = ctx.history.value.filter(item => !deletedIds.has(item.id));
+            removeConfirmedArtworks(ctx, confirmed, source);
             // 查看器可能正指着被删掉的某一幅，先收起来，避免停在一张空图上
             if (viewerIndex.value >= 0 && ctx.isCurrentView?.() !== false)
                 closeViewer();
-            // 软删已在仓储层摘掉项目引用，整体重载一次即可同步展墙与项目下拉
-            for (const id of confirmed)
-                releaseCardResources(id);
-            selectedIds.value = new Set([...selectedIds.value].filter(id => !deletedIds.has(id)));
         }
-        // Also reconcile an unknown commit; never leave a successfully deleted batch visible after a lost response.
-        if (done || unconfirmed) await loadGalleryStorage();
+        // The paged catalog owns counts, covers and cursors for artworks outside the loaded wall.
+        if (unconfirmed || (done && paged)) await loadGalleryStorage();
         if (!source.isCurrent()) return;
         if (conflicts) {
             const outcomes: string[] = [];
@@ -226,6 +245,7 @@ export async function bulkDeleteAction(ctx: Context): Promise<void> {
     }
     finally {
         source.release();
+        for (const id of ids) deletingIds.delete(id);
         bulkDeleting.value = false;
     }
 }

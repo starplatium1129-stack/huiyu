@@ -31,7 +31,18 @@
       <div v-if="live2d.interactionHint.value" class="live2d-interaction-hint" aria-live="polite">
         {{ live2d.interactionHint.value }}
       </div>
-      <StudioTooltip v-if="!anime.selected.value && avatarState !== 'idle'" anchor :content="avatarActionTitle">
+      <StudioTooltip v-if="anime.error.value || anime.recovering.value" anchor :content="anime.error.value || '正在恢复 2.5D 图形连接…'">
+        <button
+          class="avatar-status"
+          type="button"
+          data-companion-interactive
+          :data-state="anime.recovering.value || anime.active.value ? 'degraded' : 'fallback'"
+          :aria-label="anime.recovering.value ? '正在恢复 2.5D 图形连接' : `重试 2.5D。${anime.error.value}`"
+          :disabled="anime.busy.value || anime.recovering.value || anime.restoring.value"
+          @click="retryAnime"
+        >{{ animeBadgeText }}</button>
+      </StudioTooltip>
+      <StudioTooltip v-else-if="!anime.selected.value && avatarState !== 'idle'" anchor :content="avatarActionTitle">
         <button
           class="avatar-status"
           type="button"
@@ -42,7 +53,7 @@
         >{{ avatarText }}</button>
       </StudioTooltip>
       <button
-        v-if="!anime.selected.value && avatarState === 'idle'"
+        v-else-if="!anime.selected.value && avatarState === 'idle'"
         class="live2d-enable-cta"
         type="button"
         @click.stop="handleAvatarAction"
@@ -269,6 +280,15 @@ const {
   emitLive2dEnabled: enabled => emit('live2dEnabled', enabled),
   emitOutfitChanged: outfit => emit('outfitChanged', outfit),
 })
+
+const animeBadgeText = computed(() => {
+  if (anime.recovering.value) return '2.5D 恢复中…'
+  return anime.active.value ? '2.5D · 重新加载' : '2.5D 暂不可用 · 重试'
+})
+function retryAnime() {
+  stageRef.value?.focus({ preventScroll: true })
+  void anime.retry()
+}
 
 defineExpose({
   ...pet,

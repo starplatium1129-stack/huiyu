@@ -60,7 +60,7 @@
         <button class="btn btn-ghost btn-sm" type="button" @click="finishSelection">完成</button>
       </span>
     </div>
-    <GalleryOrganization v-if="visitedPanels.organization" :active="selectMode" :ids="[...selectedIds]" :projects="projects" @changed="loadGalleryStorage" />
+    <GalleryOrganization v-if="visitedPanels.organization" :active="selectMode" :ids="[...selectedIds]" :projects="projects" @changed="applyOrganizationChanges" @reconcile="loadGalleryStorage" />
     </div>
 
     <AsyncPanel v-if="visitedPanels.comparison" v-show="compareOpen" :loader="loadCandidateCompare" label="作品对比" v-slot="{ component }"><component :is="component" :open="compareOpen" :items="compareItems" :can-mark="canMarkComparison" :mark="saveComparisonMarks" :retry-marks="retryComparisonMarks" :marks-message="comparisonMarksMessage" :marks-reading="comparisonMarksReading" @close="closeComparison" /></AsyncPanel>
@@ -131,7 +131,7 @@
                 :thumb-urls="thumbUrls" :card-urls="cardUrls"
                 :cors="runtimeResourceCors()" :missing="missingImageIds.has(item.id)"
                 :selection-mode="selectMode" :selected="selectedIds.has(item.id)"
-                :confirming-delete="pendingDeleteId === item.id" :deleting="pendingDeleteId === item.id && deleting"
+                :confirming-delete="pendingDeleteId === item.id" :deleting="deletingIds.has(item.id)"
                 @select="toggleSelect(item.id, $event)" @open="openCardWithTransition(indexOf(item), $event)"
                 @pointerenter.passive="onCardHover(item, $event)" @pointerleave.passive="onCardLeave" @pointerdown.passive="onCardPress(item)"
                 @favorite="toggleFavorite(item)" @request-delete="pendingDeleteId = item.id" @cancel-delete="pendingDeleteId = null"
@@ -261,7 +261,7 @@
             @click="pendingDeleteId = displayedCurrent.id">删除这幅</button>
           <template v-else>
             <button class="btn btn-danger" type="button" :disabled="deleting"
-              @click="confirmDelete(displayedCurrent)">{{ deleting ? '删除中…' : '移入回收站' }}</button>
+              @click="confirmDelete(displayedCurrent)">{{ deletingIds.has(displayedCurrent.id) ? '移入回收站中…' : '移入回收站' }}</button>
             <button class="btn btn-ghost" type="button" :disabled="deleting"
               @click="pendingDeleteId = null">取消</button>
           </template>
@@ -302,6 +302,10 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import galleryEmptyOriginal from '@/assets/illustrations/atelier-gallery-1408.webp'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 import { useGalleryViewController } from '@/composables/gallery/useGalleryViewController'
+import { artworkIdKey } from '@/composables/gallery/galleryHelpers'
+import { captureGallerySource, recordGalleryMutation, type GalleryProject } from '@/composables/gallery/galleryStorage'
+import { publishGalleryProjectUpdates } from '@/composables/gallery/galleryMutations'
+import type { ArtworkOrganizationChange } from '@/application/artwork/organization'
 import { loadAsyncPanel, peekAsyncPanel, prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 
 const loadViewerStage = () => import('@/components/gallery/ArtworkViewerStage.vue')
@@ -387,13 +391,57 @@ const {
   clearTrash, trashClearing, trashLoading, trashError, loadTrash, galleryLoading, galleryIndexLoading,
   galleryError, canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage,
   comparisonMarksReading, history, resetGalleryFilters, masonryGroups, scheduleWallScan, retryCardImage,
-  columnCount, pendingDeleteId, ratioOf, deleting, confirmDelete, sceneTitle, toggleFavorite,
+  columnCount, pendingDeleteId, ratioOf, deleting, deletingIds, confirmDelete, sceneTitle, toggleFavorite,
   toggleSelect, openViewer, prefetchViewerImage, indexOf, thumbUrls, measure, cardUrls, onHdLoad, missingImageIds, discardBrokenThumbnail, discardBrokenDerivative,
   formatDate, stamp, hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden,
   toggleInfoDrawer, closeInfoDrawer, closeViewer, compareMode, hasComparableImage, viewerUrl,
   viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel,
   parentImageStatus, current, characterName, facts, downloadCurrent, downloading, copyPrompt,
 } = workspace
+
+function applyOrganizationChanges(changes: ArtworkOrganizationChange[]) {
+  const source = captureGallerySource()
+  try {
+    const paged = Boolean(source.repository.readGalleryPage)
+    const patches = new Map<string, Partial<ArtworkRecord>>()
+    for (const { id, after } of changes) {
+      const patch: Partial<ArtworkRecord> = {}
+      if (after.project) patch.project = after.project.present && after.project.value != null ? String(after.project.value) : undefined
+      if (after.collectionTags) patch.collectionTags = after.collectionTags.present ? after.collectionTags.value : undefined
+      patches.set(artworkIdKey(id), patch)
+      recordGalleryMutation(history, id, patch)
+    }
+    const loadedIds = new Set<string>()
+    history.value = history.value.map(item => {
+      const key = artworkIdKey(item.id)
+      const patch = patches.get(key)
+      if (!patch) return item
+      loadedIds.add(key)
+      return { ...item, ...patch }
+    })
+    if (paged) return
+
+    const projectsById = new Map(projects.value.map(project => [artworkIdKey(project.id), project]))
+    const updated = new Map<string, GalleryProject>()
+    for (const { id, before, after } of changes) {
+      const key = artworkIdKey(id)
+      if (!after.memberships || !loadedIds.has(key)) continue
+      const positions = new Map<string, number | undefined>()
+      for (const entry of before.memberships ?? []) positions.set(artworkIdKey(entry.projectId), undefined)
+      for (const entry of after.memberships) positions.set(artworkIdKey(entry.projectId), entry.position)
+      for (const [projectKey, position] of positions) {
+        const project = updated.get(projectKey) ?? projectsById.get(projectKey)
+        if (!project) continue
+        const historyIds = project.history_ids.filter(value => artworkIdKey(value) !== key)
+        if (position !== undefined) historyIds.splice(position, 0, id)
+        updated.set(projectKey, { ...project, history_ids: historyIds })
+      }
+    }
+    publishGalleryProjectUpdates(projects, source, updated)
+  } finally {
+    source.release()
+  }
+}
 
 const {
   albums, characterAlbums, albumSection, visibleAlbumIds, selection, characterOptions, manualProjects,

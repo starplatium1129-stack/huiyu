@@ -44,8 +44,8 @@ impl Schedule {
         )
     }
 
-    fn select(&mut self, index: usize) -> Entry {
-        let entry = self.waiting.remove(index).expect("selected waiting entry");
+    fn select(&mut self, index: usize) -> Option<Entry> {
+        let entry = self.waiting.remove(index)?;
         if self.previous.as_ref() != Some(&entry.model) {
             self.previous = Some(entry.model.clone());
             self.group_through = None;
@@ -56,7 +56,7 @@ impl Schedule {
         } else {
             self.group_through = None;
         }
-        entry
+        Some(entry)
     }
 }
 
@@ -90,7 +90,7 @@ impl Queue {
     }
 
     pub fn enqueue(self: &Arc<Self>, id: &str, input: &Value) -> Ticket {
-        let mut state = self.state.lock().unwrap();
+        let mut state = self.state.lock().unwrap_or_else(|error| error.into_inner());
         state.sequence = state.sequence.saturating_add(1);
         let sequence = state.sequence;
         state.waiting.push_back(Entry {
@@ -108,7 +108,7 @@ impl Queue {
     }
 
     pub fn order(&self) -> Vec<String> {
-        let state = self.state.lock().unwrap();
+        let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
         let mut ids: Vec<_> = state.active.iter().map(|e| e.id.clone()).collect();
         let mut pending = Schedule {
             waiting: state.waiting.clone(),
@@ -117,14 +117,14 @@ impl Queue {
             group_through: state.group_through,
             ..Schedule::default()
         };
-        while let Some(i) = pending.next() {
-            ids.push(pending.select(i).id);
+        while let Some(entry) = pending.next().and_then(|index| pending.select(index)) {
+            ids.push(entry.id);
         }
         ids
     }
 
     pub fn resident(&self, model: Option<String>) {
-        let mut state = self.state.lock().unwrap();
+        let mut state = self.state.lock().unwrap_or_else(|error| error.into_inner());
         if model.is_none() && state.active.is_none() && state.waiting.is_empty() {
             state.previous = None;
             state.group_through = None;
@@ -136,7 +136,7 @@ impl Queue {
     }
 
     pub fn snapshot(&self, blocked: bool) -> Value {
-        let state = self.state.lock().unwrap();
+        let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
         json!({"concurrency":1,"paused":state.paused,"blocked":blocked,"waiting":state.waiting.len(),
             "residentModel":state.resident,"activeModel":state.active.as_ref().map(|entry| &entry.model)})
     }
@@ -146,13 +146,14 @@ impl Queue {
         // A disconnected requester cannot split the on-disk and live decision.
         tokio::spawn(async move {
             let _writing = queue.controls.lock().await;
-            if queue.state.lock().unwrap().paused == paused {
+            let was_paused = queue.state.lock().unwrap_or_else(|error| error.into_inner()).paused;
+            if was_paused == paused {
                 return Ok(());
             }
             let path = &queue.pause_file;
             tokio::fs::create_dir_all(path.parent().expect("native queue state directory")).await?;
             snapshots::write(path, &paused).await?;
-            queue.state.lock().unwrap().paused = paused;
+            queue.state.lock().unwrap_or_else(|error| error.into_inner()).paused = paused;
             queue.changed.notify_waiters();
             Ok(())
         })
@@ -183,13 +184,14 @@ impl Ticket {
                 return Err(worker::release_error());
             }
             {
-                let mut state = self.queue.state.lock().unwrap();
+                let mut state = self.queue.state.lock().unwrap_or_else(|error| error.into_inner());
                 if !state.paused
                     && state.active.is_none()
                     && let Some(index) = state.next()
-                    && state.waiting[index].id == self.id
+                    && state.waiting.get(index).is_some_and(|entry| entry.id == self.id)
+                    && let Some(entry) = state.select(index)
                 {
-                    state.active = Some(state.select(index));
+                    state.active = Some(entry);
                     break;
                 }
             }
@@ -208,7 +210,7 @@ impl Ticket {
 
 impl Drop for Ticket {
     fn drop(&mut self) {
-        let mut state = self.queue.state.lock().unwrap();
+        let mut state = self.queue.state.lock().unwrap_or_else(|error| error.into_inner());
         if state
             .active
             .as_ref()
@@ -224,6 +226,44 @@ impl Drop for Ticket {
         }
         drop(state);
         self.queue.changed.notify_waiters();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+
+    #[test]
+    fn dropping_tickets_during_unwind_recovers_poisoned_queue() {
+        let queue = Arc::new(Queue {
+            state: SyncMutex::new(Schedule::default()),
+            changed: Notify::new(),
+            controls: Mutex::new(()),
+            pause_file: PathBuf::new(),
+        });
+        let result = catch_unwind(AssertUnwindSafe(|| {
+            let _waiting = queue.enqueue("waiting", &Value::Null);
+            let _active = queue.enqueue("active", &json!({"family": "keyframe"}));
+            let mut state = queue.state.lock().unwrap_or_else(|error| error.into_inner());
+            state.active = state.next().and_then(|index| state.select(index));
+            assert_eq!(
+                state.active.as_ref().map(|entry| entry.id.as_str()),
+                Some("active"),
+            );
+            panic!("poison the queue before ticket drop");
+        }));
+
+        assert_eq!(
+            result.unwrap_err().downcast_ref::<&str>(),
+            Some(&"poison the queue before ticket drop"),
+        );
+        assert!(queue.state.is_poisoned());
+        assert!(queue.order().is_empty());
+        let retry = queue.enqueue("retry", &Value::Null);
+        assert_eq!(queue.order(), ["retry"]);
+        drop(retry);
+        assert!(queue.order().is_empty());
     }
 }
 

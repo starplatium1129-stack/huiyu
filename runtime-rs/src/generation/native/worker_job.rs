@@ -43,13 +43,22 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
             })
             .transpose()
     };
-    let input_image_path = accepted(plan.init_image.lock().unwrap().take())?;
-    let last_frame_path = accepted(plan.last_frame.lock().unwrap().take())?;
-    let driver_path = accepted(plan.driving_media.lock().unwrap().take())?;
-    let mask_image_path = accepted(plan.mask_image.lock().unwrap().take())?;
-    let pen_lines_path = accepted(plan.pen_lines.lock().unwrap().take())?;
-    let sketch_image_path = accepted(plan.sketch_image.lock().unwrap().take())?;
-    let references = std::mem::take(&mut *plan.reference_images.lock().unwrap());
+    let mut accepted_file = |file: &std::sync::Mutex<Option<InputFile>>| {
+        let input = file.lock().unwrap_or_else(|error| error.into_inner()).take();
+        accepted(input)
+    };
+    let input_image_path = accepted_file(&plan.init_image)?;
+    let last_frame_path = accepted_file(&plan.last_frame)?;
+    let driver_path = accepted_file(&plan.driving_media)?;
+    let mask_image_path = accepted_file(&plan.mask_image)?;
+    let pen_lines_path = accepted_file(&plan.pen_lines)?;
+    let sketch_image_path = accepted_file(&plan.sketch_image)?;
+    let references = std::mem::take(
+        &mut *plan
+            .reference_images
+            .lock()
+            .unwrap_or_else(|error| error.into_inner()),
+    );
     let mut reference_paths = Vec::new();
     for input in references {
         if token.is_cancelled() {
@@ -134,7 +143,7 @@ async fn attempt(
     let video = plan.input["mediaKind"] == "video";
     let worker_id = request["id"].as_str().ok_or_else(protocol_error)?;
     let mut worker = inner.native.take_worker(&plan.settings, &plan.input).await?;
-    *worker.current_temp.lock().unwrap() = Some(files.clone());
+    *worker.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
     // Do not interrupt a partially written JSONL request with another command.
     // The stdin reader operates independently of loading and CUDA execution.
     let mut wire = serde_json::to_vec(request)?;
@@ -336,7 +345,11 @@ async fn attempt(
             worker.model_loaded = false;
         }
         // Ready confirms worker-side cleanup; the request keeps its directory Arc.
-        worker.current_temp.lock().unwrap().take();
+        worker
+            .current_temp
+            .lock()
+            .unwrap_or_else(|error| error.into_inner())
+            .take();
         // Give a successful MOSS drawing session time for a prompt edit. A
         // chat/model handoff can still retire the worker immediately.
         let idle = Duration::from_secs(match plan.input["family"].as_str() {

@@ -182,7 +182,7 @@ function staticClosureSize(manifest: Manifest, startKey: string, sizeOf: (file: 
   }, 0);
 }
 
-function evaluateManifest(manifest: Manifest, sizeOf: (file: string) => number) {
+function evaluateManifest(manifest: Manifest, entryKey: string, sizeOf: (file: string) => number) {
   const routes = routeEntries(manifest).map(entry => {
     const cssFiles = [...new Set(entry.css || [])];
     return {
@@ -215,11 +215,10 @@ function evaluateManifest(manifest: Manifest, sizeOf: (file: string) => number) 
       warnings.push(`${route.route} static closure JavaScript ${kib(route.closureJavaScript)} > 90% of ${kib(DEFAULT_BUDGETS.routeClosureJavaScript)}`);
     }
   }
-  const entry = entryEntry(manifest);
   // Initial styles can belong to a shared bootstrap chunk. Count their actual
   // static closure once, without including asynchronously loaded font styles.
-  const entryCssFiles: string[] = entry ? [...new Set<string>(staticClosureKeys(manifest, [entry.key])
-    .flatMap(key => manifest[key]?.css || []))] : [];
+  const entryCssFiles = [...new Set(staticClosureKeys(manifest, [entryKey])
+    .flatMap(key => manifest[key]?.css || []))];
   const entryCss = entryCssFiles.reduce((total, file) => total + sizeOf(file), 0);
   if (entryCss > DEFAULT_BUDGETS.entryCss) {
     violations.push(`Entry CSS ${entryCssFiles.join(', ')} = ${entryCss} > ${DEFAULT_BUDGETS.entryCss}`);
@@ -241,12 +240,14 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
     throw new Error(`Vite manifest missing: ${manifestPath}`);
   }
   const manifest: Manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const entry = entryEntry(manifest);
+  if (!entry) throw new Error(`Application entry (index.html) missing from Vite manifest: ${manifestPath}`);
   const sizeOf = (file: string) => fs.statSync(path.join(distDir, file)).size;
   const result: ReturnType<typeof evaluateManifest> & {
     pages?: ReturnType<typeof pageBundleReport>;
     pageMeasurement?: { mode: string; unit: string; scope: string; manifestSha256: string; routerSha256: string };
     entryClosureJavaScript?: number;
-  } = evaluateManifest(manifest, sizeOf);
+  } = evaluateManifest(manifest, entry.key, sizeOf);
   const routerSource = fs.readFileSync(path.resolve(import.meta.dirname, '../../src/router/index.ts'), 'utf8');
   result.pages = pageBundleReport(manifest, readPageMappings(routerSource), sizeOf);
   result.pageMeasurement = {
@@ -280,18 +281,15 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
     throw new Error(`Lazy chunk budget exceeded:\n${lazyViolations.join('\n')}`);
   }
 
-  const entry = entryEntry(manifest);
   const entryCssBytes = result.entryCss;
 
   // 2026-09-06 审计 P2-03：入口静态闭包 = 每个页面的真实首屏 JS 负担。
-  if (entry) {
-    const entryClosure = staticClosureSize(manifest, entry.key, sizeOf);
-    if (entryClosure > DEFAULT_BUDGETS.entryClosureJavaScript) {
-      throw new Error(`Entry static closure budget exceeded: ${entryClosure} > ${DEFAULT_BUDGETS.entryClosureJavaScript}`
-        + '\nmain.ts 链上新挂的同步 import 会进入每个页面：重模块改为首次调用动态 import（参照 tagMeaning / videoPromptProse）。');
-    }
-    result.entryClosureJavaScript = entryClosure;
+  const entryClosure = staticClosureSize(manifest, entry.key, sizeOf);
+  if (entryClosure > DEFAULT_BUDGETS.entryClosureJavaScript) {
+    throw new Error(`Entry static closure budget exceeded: ${entryClosure} > ${DEFAULT_BUDGETS.entryClosureJavaScript}`
+      + '\nmain.ts 链上新挂的同步 import 会进入每个页面：重模块改为首次调用动态 import（参照 tagMeaning / videoPromptProse）。');
   }
+  result.entryClosureJavaScript = entryClosure;
 
   if (options.json) console.log(JSON.stringify(result, null, 2));
   else {
@@ -304,7 +302,7 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
       + `largest JS ${largestJs.route} ${kib(largestJs.javascript)} / ${kib(DEFAULT_BUDGETS.routeJavaScript)}; `
       + `largest CSS ${largestCss.route} ${kib(largestCss.css)} / ${kib(DEFAULT_BUDGETS.routeCss)}; `
       + (largestLazy ? `largest lazy ${path.basename(largestLazy.key)} ${kib(largestLazy.javascript)} / ${kib(DEFAULT_BUDGETS.lazyChunk)}; ` : '')
-      + `entry closure JS ${kib(result.entryClosureJavaScript ?? 0)} / ${kib(DEFAULT_BUDGETS.entryClosureJavaScript)}; `
+      + `entry closure JS ${kib(entryClosure)} / ${kib(DEFAULT_BUDGETS.entryClosureJavaScript)}; `
       + `largest route closure ${largestClosure.route} ${kib(largestClosure.closureJavaScript)} / ${kib(DEFAULT_BUDGETS.routeClosureJavaScript)}; `
       + `entry CSS ${kib(entryCssBytes)} / ${kib(DEFAULT_BUDGETS.entryCss)}`,
     );

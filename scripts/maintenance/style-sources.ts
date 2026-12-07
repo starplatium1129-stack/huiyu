@@ -19,10 +19,10 @@ function rel(abs: string) {
   return path.relative(ROOT, abs).split(path.sep).join('/');
 }
 
-function walk(dir: string, test: any, includeArchive: any = false) {
+function walk(dir: string, test: (name: string) => boolean, includeArchive = false): string[] {
   const abs = path.isAbsolute(dir) ? dir : path.join(ROOT, dir);
   if (!fs.existsSync(abs)) return [];
-  const out: any[] = [];
+  const out: string[] = [];
   for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
     const full = path.join(abs, entry.name);
@@ -36,19 +36,23 @@ function walk(dir: string, test: any, includeArchive: any = false) {
   return out;
 }
 
+function sourceFiles(rootDir: string, dir: string, test: (name: string) => boolean) {
+  return walk(path.resolve(rootDir, dir), test).map(file => path.relative(rootDir, file).split(path.sep).join('/')).sort();
+}
+
 /** 应用真正加载的样式表（src/main.ts + 各视图 import） */
-function appCssFiles() {
-  return walk('src/assets/css', (n: string) => n.endsWith('.css')).map(rel).sort();
+function appCssFiles(rootDir = ROOT) {
+  return sourceFiles(rootDir, 'src/assets/css', name => name.endsWith('.css'));
 }
 
 /** 单文件组件 */
-function sfcFiles() {
-  return walk('src', (n: string) => n.endsWith('.vue')).map(rel).sort();
+function sfcFiles(rootDir = ROOT) {
+  return sourceFiles(rootDir, 'src', name => name.endsWith('.vue'));
 }
 
 /** Tailwind also scans TS class maps; tests/declarations are not application UI. */
-function utilityScriptFiles() {
-  return walk('src', (n: string) => n.endsWith('.ts') && !/\.(?:spec|d)\.ts$/.test(n)).map(rel).sort();
+function utilityScriptFiles(rootDir = ROOT) {
+  return sourceFiles(rootDir, 'src', name => name.endsWith('.ts') && !/\.(?:spec|d)\.ts$/.test(name));
 }
 
 /** 仍在服务端直出的静态页（docs/），以及 SPA 入口 */

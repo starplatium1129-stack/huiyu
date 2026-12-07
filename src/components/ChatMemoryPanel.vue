@@ -113,6 +113,7 @@ const summaryDraft = ref(summaryState.value.text)
 const summaryGenerating = ref(false)
 const summaryMessage = ref('')
 let summaryAbort: AbortController | null = null
+let summaryDraftRevision = 0
 
 const canGenerateSummary = computed(() => Boolean(
   props.summaryContext
@@ -120,13 +121,19 @@ const canGenerateSummary = computed(() => Boolean(
   && props.summaryContext.messages.some(m => m.content.trim()),
 ))
 
-watch(() => [props.characterId, branch.value] as const, ([charId, activeBranch]) => {
-  if (!charId) return
-  const next = getStorySummary(charId, activeBranch)
+watch(summaryDraft, () => { summaryDraftRevision++ }, { flush: 'sync' })
+watch([() => props.characterId, branch], ([charId, activeBranch]) => {
+  summaryDraftRevision++
+  summaryAbort?.abort()
+  summaryAbort = null
+  summaryGenerating.value = false
+  const next = charId ? getStorySummary(charId, activeBranch) : {
+    text: '', summarizedThroughMid: '', autoEnabled: false, updatedAt: 0,
+  }
   summaryState.value = next
   summaryDraft.value = next.text
   summaryMessage.value = ''
-})
+}, { flush: 'sync' })
 
 function toggleAutoSummary(enabled: boolean) {
   if (!props.characterId) return
@@ -136,6 +143,7 @@ function toggleAutoSummary(enabled: boolean) {
 
 function saveManualSummary() {
   if (!props.characterId) return
+  summaryDraftRevision++
   const next = saveStorySummary(props.characterId, branch.value, {
     text: summaryDraft.value,
     summarizedThroughMid: props.summaryContext?.messages.at(-1)?.mid || summaryState.value.summarizedThroughMid,
@@ -147,6 +155,7 @@ function saveManualSummary() {
 
 function clearBranchSummary() {
   if (!props.characterId) return
+  summaryDraftRevision++
   clearStorySummary(props.characterId, branch.value)
   summaryState.value = getStorySummary(props.characterId, branch.value)
   summaryDraft.value = ''
@@ -154,34 +163,41 @@ function clearBranchSummary() {
 }
 
 async function generateSummaryNow() {
-  if (!props.characterId || !props.summaryContext || summaryGenerating.value) return
+  const targetCharId = props.characterId, targetBranch = branch.value, context = props.summaryContext
+  if (!targetCharId || !context || disposed || summaryGenerating.value) return
+  const lastMid = context.messages.at(-1)?.mid || ''
+  const requestRevision = summaryDraftRevision
   summaryAbort?.abort()
   const controller = new AbortController()
+  const isCurrent = () => !controller.signal.aborted && !disposed && props.characterId === targetCharId
+    && branch.value === targetBranch && summaryDraftRevision === requestRevision
   summaryAbort = controller
   summaryGenerating.value = true
   summaryMessage.value = ''
   try {
     const generated = await requestStorySummary({
-      ...props.summaryContext,
+      ...context,
       characterName: props.characterName,
       existingSummary: summaryDraft.value.trim(),
       signal: controller.signal,
     })
-    if (controller.signal.aborted || disposed) return
-    const next = saveStorySummary(props.characterId, branch.value, {
+    if (!isCurrent()) return
+    const next = saveStorySummary(targetCharId, targetBranch, {
       text: generated,
-      summarizedThroughMid: props.summaryContext.messages.at(-1)?.mid || '',
+      summarizedThroughMid: lastMid,
     })
     summaryState.value = next
     summaryDraft.value = next.text
     summaryMessage.value = '前情提要已更新并保存。'
   } catch (error) {
-    if (!controller.signal.aborted && !disposed) {
+    if (isCurrent()) {
       summaryMessage.value = error instanceof Error ? error.message : '生成摘要失败，请重试。'
     }
   } finally {
-    if (summaryAbort === controller) summaryAbort = null
-    summaryGenerating.value = false
+    if (summaryAbort === controller) {
+      summaryAbort = null
+      summaryGenerating.value = false
+    }
   }
 }
 

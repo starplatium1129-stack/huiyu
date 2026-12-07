@@ -1,7 +1,7 @@
 <template>
 <article
   class="artwork"
-  :class="{ 'artwork-pending': confirmingDelete, 'artwork-selectable': selectionMode, 'artwork-selected': selectionMode && selected }"
+  :class="{ 'artwork-pending': confirmingDelete, 'artwork-deleting': deleting, 'artwork-selectable': selectionMode, 'artwork-selected': selectionMode && selected }"
   :data-card-id="String(item.id)"
   data-reveal :data-reveal-key="`artwork:${item.id}`"
   :data-thumb-ready="thumbLoaded"
@@ -20,7 +20,7 @@
     v-glass-optics="toolsHovered || toolsFocused || confirmingDelete">
     <template v-if="confirmingDelete">
       <button class="artwork-tool danger" type="button" :disabled="deleting"
-        @click="emit('delete')">{{ deleting ? '删除中…' : '确认删除' }}</button>
+        @click="emit('delete')">{{ deleting ? '移入中…' : '确认删除' }}</button>
       <button class="artwork-tool" type="button" :disabled="deleting"
         @click="emit('cancelDelete')">取消</button>
     </template>
@@ -108,7 +108,8 @@
     <span>作品图片暂时无法读取</span>
     <button class="artwork-retry" type="button" :aria-label="`重新读取图片：${title}`" @click="retryPreview">重新读取</button>
   </div>
-  <CardEdgeLight v-if="!selectionMode && !confirmingDelete" />
+  <p v-if="deleting" class="artwork-delete-status" role="status">移入回收站中…</p>
+  <CardEdgeLight v-if="!selectionMode && !confirmingDelete && !deleting" />
 </article>
 </template>
 
@@ -218,3 +219,11 @@ const emit = defineEmits<{
 </script>
 
 <style scoped src="@/assets/css/gallery-artwork-card.css"></style>
+<style scoped>
+.artwork-deleting .artwork-plane { opacity:0.65; }
+.artwork-delete-status {
+  position:absolute; inset-block-start:var(--s-2); inset-inline-start:var(--s-2); z-index:var(--z-raised);
+  margin:0; padding:var(--s-1) var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill);
+  background:var(--bg-surface); color:var(--text-secondary); font-size:var(--fs-label-xs); pointer-events:none;
+}
+</style>

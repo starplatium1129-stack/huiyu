@@ -63,28 +63,103 @@ pub fn epoch(secret: &str) -> String {
     hash.as_ref().iter().map(|b| format!("{b:02x}")).collect()
 }
 
-pub fn request(base: &str, secret: &str, mut payload: serde_json::Value) -> Result<serde_json::Value, String> {
-    if !matches!(payload["action"].as_str(),Some("activate"|"enable-bundled")) { return request_once(base,secret,payload); }
-    let mut response = request_once(base,secret,payload.clone())?;
-    let Some(id) = response["job"]["operationId"].as_str().map(str::to_owned) else { return Ok(response); };
-    // Each authenticated exchange is bounded; large copy/verification work is
-    // owned by the server and survives a disconnected desktop request.
-    loop {
-        match response["job"]["state"].as_str() {
-            Some("succeeded") => { payload["action"] = serde_json::json!("session"); return request_once(base,secret,payload); }
-            Some("failed"|"cancelled") => return Err(format!("{}: {}",response["job"]["code"].as_str().unwrap_or("HOST_OPERATION"),response["job"]["error"].as_str().unwrap_or("工作区操作未完成，可继续原操作"))),
-            Some("running"|"cancelling") => {}
-            _ => return Err("HOST_OPERATION_RESPONSE".into()),
+const HOST_OPERATION_LIMIT: Duration = Duration::from_secs(30 * 60);
+const HOST_OPERATION_STALL: Duration = Duration::from_secs(5 * 60);
+const HOST_OPERATION_TIMEOUT: &str = "HOST_OPERATION_TIMEOUT: 工作区操作长时间无进展，请重试核对状态";
+
+struct OperationDeadlines {
+    overall: Instant,
+    stall: Instant,
+}
+
+impl OperationDeadlines {
+    fn new(now: Instant) -> Self {
+        Self {
+            overall: now + HOST_OPERATION_LIMIT,
+            stall: now + HOST_OPERATION_STALL,
         }
-        std::thread::sleep(Duration::from_millis(250));
-        payload["action"] = serde_json::json!("operation-status");
-        payload["operationId"] = serde_json::json!(id);
-        response = request_once(base,secret,payload.clone())?;
-        if response["job"]["operationId"] != id { return Err("HOST_OPERATION_IDENTITY".into()); }
+    }
+
+    fn next(&self) -> Instant {
+        self.overall.min(self.stall)
+    }
+
+    fn observe(
+        &mut self,
+        previous: &serde_json::Value,
+        current: &serde_json::Value,
+        now: Instant,
+    ) {
+        if previous["progress"] != current["progress"] || previous["state"] != current["state"] {
+            self.stall = now + HOST_OPERATION_STALL;
+        }
     }
 }
 
-fn request_once(base: &str, secret: &str, mut payload: serde_json::Value) -> Result<serde_json::Value, String> {
+pub fn request(base: &str, secret: &str, mut payload: serde_json::Value) -> Result<serde_json::Value, String> {
+    if !matches!(payload["action"].as_str(), Some("activate" | "enable-bundled")) {
+        return request_once(base, secret, payload, None);
+    }
+    let mut deadlines = OperationDeadlines::new(Instant::now());
+    let mut response = request_before(base, secret, payload.clone(), deadlines.next())?;
+    let Some(id) = response["job"]["operationId"].as_str().map(str::to_owned) else { return Ok(response); };
+    // The server owns the copy and verification job even if polling times out.
+    loop {
+        let job = &response["job"];
+        match job["state"].as_str() {
+            Some("succeeded") => {
+                payload["action"] = serde_json::json!("session");
+                return request_before(base, secret, payload, deadlines.overall);
+            }
+            Some("failed" | "cancelled") => {
+                return Err(format!(
+                    "{}: {}",
+                    job["code"].as_str().unwrap_or("HOST_OPERATION"),
+                    job["error"].as_str().unwrap_or("工作区操作未完成，可继续原操作"),
+                ));
+            }
+            Some("running"|"cancelling") => {}
+            _ => return Err("HOST_OPERATION_RESPONSE".into()),
+        }
+        let deadline = deadlines.next();
+        std::thread::sleep(Duration::from_millis(250).min(operation_time_left(deadline)?));
+        payload["action"] = serde_json::json!("operation-status");
+        payload["operationId"] = serde_json::json!(id);
+        let next = request_before(base, secret, payload.clone(), deadline)?;
+        if next["job"]["operationId"] != id {
+            return Err("HOST_OPERATION_IDENTITY".into());
+        }
+        deadlines.observe(job, &next["job"], Instant::now());
+        response = next;
+    }
+}
+
+fn operation_time_left(deadline: Instant) -> Result<Duration, &'static str> {
+    let remaining = deadline.saturating_duration_since(Instant::now());
+    if remaining.is_zero() {
+        return Err(HOST_OPERATION_TIMEOUT);
+    }
+    Ok(remaining)
+}
+
+fn request_before(
+    base: &str,
+    secret: &str,
+    payload: serde_json::Value,
+    deadline: Instant,
+) -> Result<serde_json::Value, String> {
+    operation_time_left(deadline)?;
+    let response = request_once(base, secret, payload, Some(deadline));
+    operation_time_left(deadline)?;
+    response
+}
+
+fn request_once(
+    base: &str,
+    secret: &str,
+    mut payload: serde_json::Value,
+    operation_deadline: Option<Instant>,
+) -> Result<serde_json::Value, String> {
     payload["timestamp"] = serde_json::json!(SystemTime::now().duration_since(UNIX_EPOCH).map_err(|_| "HOST_CLOCK")?.as_millis() as u64);
     payload["nonce"] = serde_json::json!(super::identity::random_secret()?);
     let body = serde_json::to_string(&payload).map_err(|_| "HOST_REQUEST")?;
@@ -98,13 +173,26 @@ fn request_once(base: &str, secret: &str, mut payload: serde_json::Value) -> Res
         Some("shutdown") => Duration::from_secs(30),
         _ => Duration::from_secs(3),
     };
-    let mut stream = TcpStream::connect_timeout(&address, Duration::from_secs(2)).map_err(|_| "HOST_UNAVAILABLE")?;
-    stream.set_read_timeout(Some(timeout)).map_err(|_| "HOST_TIMEOUT")?;
-    stream.set_write_timeout(Some(Duration::from_secs(3))).map_err(|_| "HOST_TIMEOUT")?;
+    let cap_timeout = |timeout| match operation_deadline {
+        Some(deadline) => operation_time_left(deadline).map(|remaining| remaining.min(timeout)),
+        None => Ok(timeout),
+    };
+    let mut stream = TcpStream::connect_timeout(&address, cap_timeout(Duration::from_secs(2))?)
+        .map_err(|_| "HOST_UNAVAILABLE")?;
     let request = format!("POST /api/desktop-host HTTP/1.1\r\nHost: 127.0.0.1:{host}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nX-AICS-Host-Proof: {proof}\r\nConnection: close\r\n\r\n{body}", body.len());
-    stream.write_all(request.as_bytes()).map_err(|_| "HOST_WRITE")?;
+    let mut pending = request.as_bytes();
+    while !pending.is_empty() {
+        stream.set_write_timeout(Some(cap_timeout(Duration::from_secs(3))?))
+            .map_err(|_| "HOST_TIMEOUT")?;
+        match stream.write(pending) {
+            Ok(0) => return Err("HOST_WRITE".into()),
+            Ok(written) => pending = &pending[written..],
+            Err(error) if error.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(_) => return Err("HOST_WRITE".into()),
+        }
+    }
     let mut bytes = Vec::new();
-    let deadline = Instant::now() + timeout;
+    let deadline = Instant::now() + cap_timeout(timeout)?;
     let mut buffer = [0; 4096];
     while bytes.len() < 32 * 1024 {
         let remaining = deadline.checked_duration_since(Instant::now()).filter(|time| !time.is_zero()).ok_or("HOST_READ")?;
@@ -209,5 +297,48 @@ pub fn release_exited_owner(snapshot: Option<OwnerSnapshot>, child: &mut std::pr
     let Some(snapshot) = snapshot else { return; };
     if std::fs::read(&snapshot.file).ok().as_ref() == Some(&snapshot.bytes) {
         let _ = std::fs::remove_file(snapshot.file);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn stall_deadline_moves_only_when_progress_or_state_changes() {
+        let start = Instant::now();
+        let mut deadlines = OperationDeadlines::new(start);
+        let original = json!({"state":"running","progress":{"completed":0}});
+        let advancing = json!({"state":"running","progress":{"completed":1}});
+        let cancelling = json!({"state":"cancelling","progress":{"completed":1}});
+
+        let after_one_minute = start + Duration::from_secs(60);
+        deadlines.observe(&original, &original, after_one_minute);
+        assert_eq!(deadlines.next(), start + HOST_OPERATION_STALL);
+
+        deadlines.observe(&original, &advancing, after_one_minute);
+        assert_eq!(deadlines.next(), after_one_minute + HOST_OPERATION_STALL);
+
+        let after_two_minutes = start + Duration::from_secs(120);
+        deadlines.observe(&advancing, &cancelling, after_two_minutes);
+        assert_eq!(deadlines.next(), after_two_minutes + HOST_OPERATION_STALL);
+    }
+
+    #[test]
+    fn continuous_progress_does_not_extend_the_overall_deadline() {
+        let start = Instant::now();
+        let mut deadlines = OperationDeadlines::new(start);
+        let overall = start + HOST_OPERATION_LIMIT;
+        let mut previous = json!({"state":"running","progress":0});
+        for minute in (4..30).step_by(4) {
+            let now = start + Duration::from_secs(minute * 60);
+            assert!(now < deadlines.next());
+            let current = json!({"state":"running","progress":minute});
+            deadlines.observe(&previous, &current, now);
+            previous = current;
+        }
+        assert_eq!(deadlines.next(), overall);
+        assert_eq!(operation_time_left(start), Err(HOST_OPERATION_TIMEOUT));
     }
 }

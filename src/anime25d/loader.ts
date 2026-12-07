@@ -8,14 +8,29 @@ const psdErrors: Record<string, string> = {
   'PSDをRGB・8bit/チャンネルで保存し直してください': '请将 PSD 重新保存为 RGB、每通道 8 位',
 }
 let scripts: Promise<void> | undefined
+const loadedScripts = new Set<string>()
 export function loadAnimeRenderer(): Promise<void> {
   return scripts ??= (async () => {
     for (const file of ['runtime.js', 'rigger.js', 'renderer.js', 'stage.js']) {
+      const url = root + file
+      if (loadedScripts.has(url)) continue
       await new Promise<void>((resolve, reject) => {
         const script = document.createElement('script')
-        script.src = root + file
-        script.onload = () => resolve()
-        script.onerror = () => { script.remove(); reject(new Error('2.5D 渲染器加载失败，请重试')) }
+        script.src = url
+        const finish = (error?: string) => {
+          clearTimeout(timeout)
+          script.onload = script.onerror = null
+          if (error) {
+            script.remove()
+            reject(new Error(error))
+          } else {
+            loadedScripts.add(url)
+            resolve()
+          }
+        }
+        const timeout = window.setTimeout(() => finish('2.5D 渲染器加载超时，请重试'), 15_000)
+        script.onload = () => finish()
+        script.onerror = () => finish('2.5D 渲染器加载失败，请重试')
         document.head.append(script)
       })
     }
