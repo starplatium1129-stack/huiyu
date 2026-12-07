@@ -7,6 +7,11 @@ import { spawnSync } from 'node:child_process';
 import { boundaryViolation } from '../lib/module-boundaries.mts';
 import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
 import {
+  checkDocCommandContracts,
+  checkHtmlPlaceholderLinks,
+  checkReleaseIndexParity,
+} from '../maintenance/check-doc-links.ts';
+import {
   checkArchiveIconHygiene,
   checkCssContracts,
   checkDesignTokenParity,
@@ -518,4 +523,36 @@ test('sceneTags pose families stay inside prompt tokens, and thin Anima captions
   assert.ok(liveRossy, 'rossy bunk blueprint is present');
   assert.deepEqual(thinAnimaCaptionIssues(liveRossy), [], 'upgraded rossy bunk caption satisfies thin-pose gate');
   assert.deepEqual(catalogBlueprintPoseIssues(blueprints), []);
+});
+
+test('doc contracts reject stale npm scripts, unknown workflows, dead href="#", and missing release index links', t => {
+  const { root, write } = uiFixture(t);
+  write('package.json', JSON.stringify({ version: '1.3.1', scripts: { wf: 'node scripts/workflow.ts', build: 'vite build' } }));
+  write('scripts/workflow.ts', "const WORKFLOWS = { 'check': { desc: 'ok' } };");
+  write('AGENTS.md', 'Run `npm run build` and `npm run wf -- check`.');
+  write('docs/INDEX.md', '- [1.3.1](releases/v1.3.1.md)');
+  write('docs/releases/v1.3.1.md', '# 1.3.1');
+  write('docs/index.html', '<a href="INDEX.md">Index</a>');
+  assert.deepEqual(checkDocCommandContracts(root), []);
+  assert.deepEqual(checkHtmlPlaceholderLinks(root), []);
+  assert.deepEqual(checkReleaseIndexParity(root), []);
+
+  write('AGENTS.md', 'Run `npm run nonexistent` and `npm run wf -- missing:cmd`.');
+  write('docs/index.html', '<a href="#">Dead</a>');
+  write('docs/INDEX.md', '- [1.3.0](releases/v1.3.0.md)');
+  assert.equal(checkDocCommandContracts(root).length, 2);
+  assert.equal(checkHtmlPlaceholderLinks(root).length, 1);
+  assert.equal(checkReleaseIndexParity(root).length, 1);
+});
+
+test('repository satisfies doc command contracts and runtime/tmp gitignore hygiene', () => {
+  assert.deepEqual(checkDocCommandContracts(ROOT), []);
+  assert.deepEqual(checkHtmlPlaceholderLinks(ROOT), []);
+  assert.deepEqual(checkReleaseIndexParity(ROOT), []);
+  const ignored = spawnSync('git', ['check-ignore', 'runtime/tmp/probe.txt'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    windowsHide: true,
+  });
+  assert.equal(ignored.status, 0, 'runtime/tmp/ must remain gitignored');
 });

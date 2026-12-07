@@ -1,41 +1,39 @@
 import type { RegisteredWorkflows } from './workflow-types.ts';
 
-const refDocs = 'docs/workflow.md#参考库候选审核与版本发布';
 const refCommand = (action: string) => ['node', 'scripts/maintenance/reference-candidate-workflow.ts', action];
 const refEvidence = 'scripts/maintenance/reference-candidate-workflow.ts:1';
 
 export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
-  'desktop:doctor': { desc: '检查 Windows 桌面打包工具链与 Cubism SDK', cmd: ['node', 'scripts/maintenance/desktop-build-environment.ts'], docs: 'docs/desktop-deployment.md',
+  'desktop:doctor': { desc: '检查 Windows 桌面打包工具链与 Cubism SDK', cmd: ['node', 'scripts/maintenance/desktop-build-environment.ts'],
     run: { nature: ['read-only'], machine: ['windows', 'node'], switches: {}, resume: 'na', evidence: 'scripts/lib/desktop-build-environment.ts:52-73', unknown: [] } },
-  'rust:build': { desc: '构建锁定依赖的 Rust runtime，默认 release，不安装', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'build'], opts: '[--profile release|desktop-local]', docs: 'docs/workflow.md#rust-运行时迁移',
+  'rust:build': { desc: '构建锁定依赖的 Rust runtime，默认 release，不安装', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'build'], opts: '[--profile release|desktop-local]',
     run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'scripts/maintenance/run-rust-runtime.ts', unknown: ['需要 Rust 工具链；首次可能下载锁定 crate'] } },
-  'rust:build:dev': { desc: '独立缓存构建快速 dev 后端，不生成 release 回执', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'build-dev'], docs: 'docs/workflow.md#rust-快速开发',
+  'rust:build:dev': { desc: '独立缓存构建快速 dev 后端，不生成 release 回执', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'build-dev'],
     run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'scripts/lib/rust-development.ts', unknown: ['需要 Rust 工具链；首次预热依赖'] } },
-  'rust:start:dev': { desc: '构建并运行快速 dev 后端，服务参数继续转发', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'start-dev'], docs: 'docs/workflow.md#rust-快速开发',
+  'rust:start:dev': { desc: '构建并运行快速 dev 后端，服务参数继续转发', cmd: ['node', 'scripts/maintenance/run-rust-runtime.ts', 'start-dev'],
     run: { nature: ['service', 'writes-product'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/run-rust-runtime.ts', unknown: ['工作区须显式私有路径/身份或受控桌面激活'] } },
-  'rust:licenses:collect': { desc: '按固定配方摘要采集原生依赖的公开源码许可材料', cmd: ['pwsh', '-NoProfile', '-File', 'runtime-rs/native-licenses/collect-sources.ps1'], docs: 'docs/workflow.md#rust-运行时迁移',
+  'rust:licenses:collect': { desc: '按固定配方摘要采集原生依赖的公开源码许可材料', cmd: ['pwsh', '-NoProfile', '-File', 'runtime-rs/native-licenses/collect-sources.ps1'],
     run: { nature: ['network-download', 'writes-product'], machine: ['windows', 'network'], switches: {}, resume: 'idempotent', evidence: 'runtime-rs/native-licenses/collect-sources.ps1', unknown: ['需要 PowerShell 7 和 tar；采集不等于完成发行许可核验'], notes: ['只处理 components.json 列出的公共源码，跳过已核验条目；归档缓存不入 Git；修改材料后必须更新材料清单及根 manifest 摘要'] } },
   'desktop:release': { desc: '正式 release/LZMA 构建与签名发行，--full-only 仅提供完整安装包',
     cmd: ['npm', 'run', 'release:desktop', '--'],
-    opts: '[--full-only] [--bump patch|minor|major] [--skip-build --publish]', docs: 'docs/desktop-deployment.md',
+    opts: '[--full-only] [--bump patch|minor|major] [--skip-build --publish]',
     run: { nature: ['writes-product', 'writes-release'], machine: ['windows', 'windows-toolchain'], switches: { '--publish': ['publish-remote', 'writes-release'] }, resume: 'idempotent',
       evidence: 'scripts/maintenance/release-desktop-update.ts', unknown: ['需要原签名密钥和 GitHub 发布授权；发布前源码须提交并推送'] } },
   'desktop:package-local': { desc: '以 desktop-local 快速档位构建本机无压缩升级包，不安装',
     cmd: ['npm', 'run', 'release:desktop', '--', '--manual', '--upgrade-only'],
-    required: ['--install-dir'], opts: '--install-dir <已有安装目录> [--skip-build]', docs: 'docs/desktop-deployment.md',
+    required: ['--install-dir'], opts: '--install-dir <已有安装目录> [--skip-build]',
     run: { nature: ['writes-product', 'writes-release'], machine: ['windows', 'windows-toolchain'], switches: { '--skip-build': ['writes-release'] }, resume: 'idempotent',
       evidence: 'scripts/maintenance/release-desktop-update.ts; scripts/lib/desktop-upgrade-installer.ts', unknown: [],
       notes: ['默认以独立 desktop-local 增量缓存构建原生程序和资源，再直接打升级包；正式发行保持 release；缺少已有安装、WebView2 或匹配素材时停止，不回退完整包'] } },
   'desktop:upgrade-local': { desc: '复用匹配构建，先检查已有安装再仅封装本机轻量升级包',
     cmd: ['npm', 'run', 'release:desktop', '--', '--manual', '--skip-build', '--upgrade-only'],
-    required: ['--install-dir'], opts: '--install-dir <已有安装目录>', docs: 'docs/desktop-deployment.md',
+    required: ['--install-dir'], opts: '--install-dir <已有安装目录>',
     run: { nature: ['writes-release'], machine: ['windows', 'windows-toolchain', 'build-present'], switches: {}, resume: 'idempotent',
       evidence: 'scripts/maintenance/release-desktop-update.ts; scripts/lib/desktop-upgrade-installer.ts', unknown: [],
       notes: ['需要匹配当前源码的原生构建，无需已有 NSIS 完整包；不重编应用、不压缩、不安装或发布；素材不匹配在封装前拒绝'] } },
   'desktop:content-sync': {
     desc: '同步仍按文件维护的 data 并可选清 WebView2 缓存；不更新记录式内容库（默认只读预览）',
     cmd: ['node', 'scripts/maintenance/sync-desktop-content.ts'],
-    docs: 'docs/desktop-deployment.md#数据改动如何到达桌面端',
     opts: '[--apply] [--clear-webview-cache] [--content-root=目录] [--source=目录] [--webview-root=目录]',
     run: {
       nature: ['read-only'], machine: ['node', 'windows'],
@@ -47,7 +45,7 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
   },
   'check:impact': {
     desc: '基于本地历史实际执行增量/完整结构核验；未覆盖域保留full要求',
-    cmd: ['node', 'scripts/maintenance/check-content-impact.ts'], docs: 'docs/workflow.md',
+    cmd: ['node', 'scripts/maintenance/check-content-impact.ts'],
     opts: '--base <本地commit/ref> 或 --full；--execute；--root <目录>；--json；基线可组合character/outfit/scene/path',
     run: { nature: ['preview', 'read-only'], machine: ['node'],
       switches: { '--execute': ['read-only', 'guard'], '--full': ['read-only'], '--json': ['read-only'] },
@@ -57,7 +55,7 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
   },
   'audit:content-evidence': {
     desc: '只读核对候选记录、输入、人工决定、资产及显式发布字节证据',
-    cmd: ['node', 'scripts/maintenance/audit-content-evidence.ts'], docs: 'docs/workflow.md', required: ['--manifest'],
+    cmd: ['node', 'scripts/maintenance/audit-content-evidence.ts'], required: ['--manifest'],
     opts: '--manifest <候选根相对JSON>；--root <源根>；--candidate-root <候选根>；--source <源根相对路径>（可重复）；--recipe <源根相对路径>；--decisions <候选根相对JSON>；--publication <候选根相对JSON>；--published-root <目录>；--expect-manifest-sha256 <SHA256>；--json',
     run: { nature: ['read-only', 'guard'], machine: ['node'],
       switches: { '--json': ['read-only'], '--source': ['read-only'], '--decisions': ['read-only'], '--publication': ['read-only'] },
@@ -67,8 +65,7 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
   'diagnostics:window-capture': {
     desc: '显式人工 PrintWindow 窗口截图；写 PNG，不是自动设备验收',
     cmd: ['powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', 'scripts/maintenance/capture-window.ps1'],
-    required: ['-Out'], opts: '-Out <runtime内PNG路径> [-Title <准确窗口标题>] [-ProcessId <PID>] [-Scale <倍率，默认2>]',
-    docs: 'docs/workflow.md#桌面人工诊断', needs: 'Windows；目标窗口已运行；输出父目录已存在',
+    required: ['-Out'], opts: '-Out <runtime内PNG路径> [-Title <准确窗口标题>] [-ProcessId <PID>] [-Scale <倍率，默认2>]', needs: 'Windows；目标窗口已运行；输出父目录已存在',
     run: { nature: ['writes-product'], machine: ['windows'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/capture-window.ps1',
       unknown: ['PrintWindow 与原生 Overlay/WebView2 的实际像素完整性'],
       notes: ['仅显式调用；按PID主窗口或完整标题定位；现有PNG可被覆盖；工作流要求明确-Out，不执行默认当前目录截图'] },
@@ -80,20 +77,20 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
     run: { nature: ['read-only'], machine: ['node'], switches: { '--check': ['guard'], '--json': ['read-only'] }, resume: 'na', evidence: 'scripts/maintenance/detect-orphan-scripts.ts:90-144', unknown: [] },
   },
   'reference:inspect': {
-    desc: '只读核对候选字节、源版本及记录；不代表图像审核', cmd: refCommand('inspect'), docs: refDocs,
+    desc: '只读核对候选字节、源版本及记录；不代表图像审核', cmd: refCommand('inspect'),
     required: ['--from'], opts: '--from <reference-generation-manifest.json> [--root <项目根>]',
     run: { nature: ['read-only', 'guard'], machine: ['node'], switches: {}, resume: 'na', evidence: refEvidence,
       unknown: ['结构与字节通过不能替代人工画面审核'] },
   },
   'reference:review': {
-    desc: '记录明确人工决定，绑定候选记录、图片哈希及源版本', cmd: refCommand('review'), docs: refDocs,
+    desc: '记录明确人工决定，绑定候选记录、图片哈希及源版本', cmd: refCommand('review'),
     required: ['--from', '--decisions', '--out'],
     opts: '--from <候选清单> --decisions <候选目录/decisions.json> --out <候选目录/manual-review.json> [--root <项目根>]',
     run: { nature: ['writes-product', 'guard'], machine: ['node'], switches: {}, resume: 'na', evidence: refEvidence,
       unknown: ['记录人工输入，不认证审核者实际看过图片'], notes: ['仅新建审核文件，缺少决定保持pending；重试或源变化使旧决定失效'] },
   },
   'reference:publish': {
-    desc: '预览参考候选版本发布；显式apply创建完整不可变新版本', cmd: refCommand('publish'), docs: refDocs,
+    desc: '预览参考候选版本发布；显式apply创建完整不可变新版本', cmd: refCommand('publish'),
     required: ['--from', '--review', '--source', '--target'],
     opts: '--from <候选清单> --review <人工审核JSON> --source <现有参考库目录> --target <新版本目录> [--root <项目根>] [--apply]',
     run: { nature: ['read-only', 'preview', 'guard'], machine: ['node'], switches: { '--apply': ['writes-release', 'writes-product', 'delete'] },
@@ -102,14 +99,14 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
   },
   'reference:retry': {
     desc: '对指定参考候选重新生成，使用原配方并保持待人工审核',
-    cmd: ['node', 'scripts/maintenance/render-all-outfits-references.ts', '--force'], docs: refDocs,
+    cmd: ['node', 'scripts/maintenance/render-all-outfits-references.ts', '--force'],
     required: ['--output', '--keys'], opts: '--output <候选目录> --keys <reference:角色:服装:机位,...> [--root <项目根>] [--gateway <url>] [--dry-run]',
     run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'] },
       resume: 'checkpoint', evidence: 'scripts/maintenance/render-all-outfits-references.ts:1',
       unknown: ['真实生成与人工画面审核待主力机执行'], notes: ['不继承旧记录审核，不改配方或活跃库'] },
   },
   'reference:full': {
-    desc: '参考候选生成/续跑→完整性核对→明确人工决定→发布预览', cmd: refCommand('full'), docs: refDocs,
+    desc: '参考候选生成/续跑→完整性核对→明确人工决定→发布预览', cmd: refCommand('full'),
     required: ['--output', '--source', '--target'],
     opts: '--output <候选目录> --source <现有参考库目录> --target <新版本目录> [--root <项目根>] [--ids <角色>] [--keys <候选key>] [--gateway <url>] [--review <审核JSON> | --decisions <决定JSON> --out <新审核JSON>] [--dry-run]',
     run: { nature: ['external-model', 'writes-product'], machine: ['gateway', 'node'], switches: { '--dry-run': ['preview'], '--retry-unknown': ['external-model', 'writes-product'] },

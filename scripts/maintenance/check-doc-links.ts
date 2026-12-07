@@ -17,6 +17,81 @@ function generatedSourceExists(target: string): boolean {
   const source = target.replace(/\.mjs$/, '.mts').replace(/\.js$/, '.ts');
   return fs.statSync(source, { throwIfNoEntry: false })?.isFile() === true;
 }
+export function checkDocCommandContracts(rootDir = root): string[] {
+  const errors: string[] = [];
+  const pkgPath = path.join(rootDir, 'package.json');
+  if (!fs.existsSync(pkgPath)) return ['package.json is missing'];
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { scripts?: Record<string, string> };
+  const npmScripts = new Set(Object.keys(pkg.scripts ?? {}));
+
+  const wfFiles = [
+    path.join(rootDir, 'scripts/workflow.ts'),
+    path.join(rootDir, 'scripts/lib/workflow-registry-extra.ts'),
+  ];
+  const workflows = new Set<string>();
+  for (const wfFile of wfFiles) {
+    if (!fs.existsSync(wfFile)) continue;
+    const src = fs.readFileSync(wfFile, 'utf8');
+    for (const m of src.matchAll(/(?:^|[{,\s])'([a-z0-9]+(?::[a-z0-9-]+)*)'\s*:\s*\{/gm)) {
+      workflows.add(m[1]);
+    }
+  }
+
+  const mdFiles = [
+    ...(fs.existsSync(path.join(rootDir, 'docs')) ? documents(path.join(rootDir, 'docs')) : []),
+    ...['README.md', 'README_zh.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
+  ].filter(file => file.endsWith('.md') && !file.replaceAll('\\', '/').includes('/docs/releases/'));
+
+  for (const file of mdFiles) {
+    const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+    const text = fs.readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/\bnpm\s+run\s+([a-zA-Z0-9:_-]+)/g)) {
+      const script = m[1];
+      if (!npmScripts.has(script)) {
+        errors.push(`${rel}: unknown npm script "npm run ${script}"`);
+      }
+    }
+    for (const m of text.matchAll(/\bnpm\s+run\s+(?:wf|workflow)\s+--\s+([a-z0-9]+(?::[a-z0-9-]+)*)/g)) {
+      const wfName = m[1];
+      if (!workflows.has(wfName)) {
+        errors.push(`${rel}: unknown workflow "npm run wf -- ${wfName}"`);
+      }
+    }
+  }
+  return errors;
+}
+
+export function checkHtmlPlaceholderLinks(rootDir = root): string[] {
+  const files = [
+    ...(fs.existsSync(path.join(rootDir, 'docs')) ? documents(path.join(rootDir, 'docs')) : []),
+    ...['README.md', 'README_zh.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
+  ];
+  const errors: string[] = [];
+  for (const file of files) {
+    const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
+    if (/\bhref=["']#["']/.test(text)) {
+      errors.push(`${rel}: contains dead placeholder link href="#"`);
+    }
+  }
+  return errors;
+}
+
+export function checkReleaseIndexParity(rootDir = root): string[] {
+  const pkgPath = path.join(rootDir, 'package.json');
+  const indexPath = path.join(rootDir, 'docs/INDEX.md');
+  if (!fs.existsSync(pkgPath) || !fs.existsSync(indexPath)) return [];
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
+  const version = pkg.version?.trim();
+  if (!version) return [];
+  const releaseFile = `releases/v${version}.md`;
+  if (!fs.existsSync(path.join(rootDir, 'docs', releaseFile))) return [];
+  const indexText = fs.readFileSync(indexPath, 'utf8');
+  return indexText.includes(releaseFile)
+    ? []
+    : [`docs/INDEX.md: missing link to current release note ${releaseFile}`];
+}
+
 function check() {
   const files = [...documents(path.join(root, 'docs')),
     ...['README.md', 'README_zh.md', 'DESIGN.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(root, file)).filter(file => fs.existsSync(file))];
@@ -66,6 +141,9 @@ function check() {
       }
     }
   }
+  errors.push(...checkDocCommandContracts(root));
+  errors.push(...checkHtmlPlaceholderLinks(root));
+  errors.push(...checkReleaseIndexParity(root));
   console.log(`Documentation: ${files.length} files, ${links} local links, ${Object.keys(redirects).length} redirects, ${errors.length} broken links.`);
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 }

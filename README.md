@@ -4,7 +4,7 @@
 
 <p align="center">A local AI character studio for drawing, short videos, inspiration albums, artwork collections and desktop companionship.</p>
 
-<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a> · <a href="#">AI-Guided Install</a> · <a href="docs/INDEX.md#发行说明">Documentation and release notes</a> · <a href="README_zh.md">中文说明</a></p>
+<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a> · <a href="docs/INDEX.md#发行说明">Documentation and release notes</a> · <a href="README_zh.md">中文说明</a></p>
 
 Start with a character and a scene. Choose an outfit, camera and lighting, turn the moment into a CG or short video, and keep finished pieces alongside their generation recipes in your own collection.
 
@@ -97,12 +97,12 @@ npm run start:run
 | `runtime-rs/` | Rust gateway, durable task runtime, SQLite workspace and model/channel bridges |
 | `types/`, `tools/`, `scripts/` | Shared contracts, Python inference workers, build and maintenance tools |
 
-The runtime's `content/catalog.sqlite` serves as the working authority for characters, outfits, scenes and blueprints, while `data/catalog/` stores explicitly exported snapshots. See [startup & troubleshooting](STARTUP.md), [desktop deployment](docs/desktop-deployment.md), engineering contracts and [workflow guide](docs/workflow.md).
+The runtime's `content/catalog.sqlite` serves as the working authority for characters, outfits, scenes and blueprints, while `data/catalog/` stores explicitly exported snapshots. See [startup & troubleshooting](STARTUP.md) and run `npm run wf -- --help` for maintenance workflows.
 
-Muse and local agents can use the same CLI to search the catalog, submit drawings, render videos, synthesize voice and save original outputs, handing off work by batch key. Desktop CLI setup
+Muse and local agents can use the same CLI to search the catalog, submit drawings, render videos, synthesize voice and save original outputs, handing off work by batch key.
 
 ## Project & Licensing
 
 HUIYU is a personal, non-commercial hobby project occasionally shared with friends. Original HUIYU code remains under the [MIT license](LICENSE). The Rust runtime links [RustXNG](https://github.com/sahenjp/RustXNG/tree/08338038491d57adcfa4990ddf3d8925af292f4e), making the combined runtime subject to [AGPL-3.0-or-later](assets/licenses/rustxng-AGPL-3.0.txt) (releases must provide corresponding source and retain its [notice](assets/licenses/rustxng-NOTICE.txt)). Models, characters, Live2D assets and images retain their respective licenses; this project is not affiliated with any original anime or game rights holders.
 
-Project status · Roadmap · [Documentation](docs/INDEX.md) · [Report an issue](https://github.com/starplatium1129-stack/huiyu/issues)
+[Documentation](docs/INDEX.md) · [Report an issue](https://github.com/starplatium1129-stack/huiyu/issues)

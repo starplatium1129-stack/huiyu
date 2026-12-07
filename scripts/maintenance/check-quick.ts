@@ -107,7 +107,9 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
         { name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] },
         { name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] },
         { name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env },
-        { name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env },
+        ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway'))
+          ? [{ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env }]
+          : []),
       ],
     };
   }

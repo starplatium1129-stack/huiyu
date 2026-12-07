@@ -144,7 +144,7 @@ function main() {
   });
 
   console.log('  💡 Run "npm run lint:colors" after making CSS changes.');
-  console.log('     See docs/maintenance.md for token reference.');
+  console.log('     See src/assets/css/design/tokens.css for token reference.');
 
   // 之前无论发现多少漂移都以 0 退出 —— 等于只是打印,进不了门槛。
   if (process.argv.includes('--check')) process.exitCode = 1;

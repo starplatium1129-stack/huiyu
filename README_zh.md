@@ -4,7 +4,7 @@
 
 <p align="center">本地运行的 AI 角色创作工作室 · 绘图、短片、灵感画册、作品收藏与桌面陪伴</p>
 
-<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">下载 Windows 桌面版</a> · <a href="#">让 AI 帮你安装</a> · <a href="docs/INDEX.md#发行说明">文档与更新说明</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">下载 Windows 桌面版</a> · <a href="docs/INDEX.md#发行说明">文档与更新说明</a> · <a href="README.md">English</a></p>
 
 从角色与场景出发，挑选衣装、镜头和光影，把脑海中的那一幕整理成 CG 或连续短片，并将成片与生成配方留在私人作品册里。
 
@@ -97,12 +97,12 @@ npm run start:run
 | `runtime-rs/` | Rust 产品网关、持久任务运行时、SQLite 工作区与模型/渠道连接 |
 | `types/`、`tools/`、`scripts/` | 跨端契约、Python 推理工作进程、构建与维护工具 |
 
-角色、服装、场景与蓝图以运行目录的 `content/catalog.sqlite` 为工作权威，`data/catalog/` 为显式导出的项目快照。详情参阅 [STARTUP](STARTUP.md)、[部署指南](docs/desktop-deployment.md)、工程契约 与 [工作流](docs/workflow.md)。
+角色、服装、场景与蓝图以运行目录的 `content/catalog.sqlite` 为工作权威，`data/catalog/` 为显式导出的项目快照。详情参阅 [STARTUP](STARTUP.md)，维护工作流可通过 `npm run wf -- --help` 查看。
 
-Muse 和本机智能体可以通过同一套绘遇命令搜索素材、提交绘图、生成短视频与语音，也可以凭批次编号交接任务、查询报错。智能体命令行用法
+Muse 和本机智能体可以通过同一套绘遇命令搜索素材、提交绘图、生成短视频与语音，也可以凭批次编号交接任务、查询报错。
 
 ## 项目与许可
 
 绘遇是面向个人创作、偶尔与朋友分享的非商业爱好项目。原创代码采用 [MIT 许可](LICENSE)；Rust 运行时链接了 [RustXNG](https://github.com/sahenjp/RustXNG/tree/08338038491d57adcfa4990ddf3d8925af292f4e)，组合后的运行时适用 [AGPL-3.0-or-later](assets/licenses/rustxng-AGPL-3.0.txt)（发行需附对应源码与 [许可声明](assets/licenses/rustxng-NOTICE.txt)）。模型、角色、Live2D 与图片等第三方资产保留各自原许可，项目与动漫/游戏原作及权利方无隶属关系。
 
-项目状态 · 未来规划 · [文档索引](docs/INDEX.md) · [问题反馈](https://github.com/starplatium1129-stack/huiyu/issues)
+[文档索引](docs/INDEX.md) · [问题反馈](https://github.com/starplatium1129-stack/huiyu/issues)

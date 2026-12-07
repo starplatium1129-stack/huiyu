@@ -17,15 +17,6 @@ colors:
   warning: "#FBBF24"
   danger: "#F87171"
   info: "#60A5FA"
-  # 此元数据表描述画室深色基线；浅色覆盖见 src/assets/css/light-theme.css。
-  # 暖墨画廊与中性绘制舞台共用暗底，樱粉与角色专属色承载强调。
-  # 应用支持深浅主题与可选配色（暖墨和纸 / 夜樱晴空）；均需视觉验收。
-  # frontmatter 是语义色板，CSS 实现用另一套名字，映射如下——
-  #   primary→--accent, primary-hover→--accent-hover, secondary→--accent-violet,
-  #   on-primary→--text-inverse, neutral→--bg-base, surface→--bg-surface,
-  #   surface-elevated→--bg-elevated, disabled-text→--text-disabled,
-  #   nene→--nene-violet, natsume→--natsume-amber。
-  # disabled-text 为禁用态专用：不得用 opacity 压字（压后低于 AA 4.5:1）。
   disabled-text: "#9A948E"
   nene: "#C59DF8"
   natsume: "#E8B460"
@@ -66,7 +57,6 @@ spacing:
   3xl: "48px"
   4xl: "64px"
 rounded:
-  # 与 design-system.css --r-* 对齐：紧凑控件与较柔和的面板边界。
   sm: "8px"
   md: "8px"
   lg: "16px"
