@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3392,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-07T07:35:00.000000000+00:00",
   "data": {
     "id": "nakano_itsuki_lingerie_whisper",
     "characterId": "nakano_itsuki",
