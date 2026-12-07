@@ -109,6 +109,8 @@ pub(crate) async fn drawing_options(
                 "mossAdaptiveSpectrum":model["mossAdaptiveSpectrum"],"mossSpectrumFlexWindow":model["mossSpectrumFlexWindow"]})
         })
         .collect();
+    // Prefer zero-Python sd-cpp models ahead of Python counterparts while preserving relative order.
+    models.sort_by_key(|model| model["zeroPython"] != true);
     if model_id.is_none() || model_id == Some("manga-screen") {
         if let Ok(manga_status) = crate::images::manga::status(&images.backend).await {
             let available = manga_status["available"] == true;
@@ -163,13 +165,14 @@ pub(crate) async fn drawing_options(
         .collect();
     let models_root = settings.models_root;
     let default_model_id = preferred_default_anima(&models_root);
+    let default_moss_model_id = preferred_default_moss(&models_root);
     let installed_upscalers = tokio::task::spawn_blocking(move || {
         use generation::native::resources;
         json!({"ultrasharp":resources::ultrasharp(&models_root).is_some(),
             "remacri":resources::remacri(&models_root).is_some()})
     }).await.map_err(|_| unavailable())?;
     let guide = super::super::guide::Guide::document();
-    Ok(json!({"available":status["online"],"defaultModelId":default_model_id,"models":models,
+    Ok(json!({"available":status["online"],"defaultModelId":default_model_id,"defaultMossModelId":default_moss_model_id,"models":models,
         "characterDefaultLora":default_lora,"loras":loras,"styleLoras":style_loras,
         "upscale":guide["upscale"],"installedUpscalers":installed_upscalers,
         "standaloneUpscale":{

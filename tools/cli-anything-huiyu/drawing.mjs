@@ -10,7 +10,7 @@ const UPLOADED_HANDLE = /^aics_anima_input_[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp)$/
 const STOPPED = new Set(['failed', 'cancelled', 'interrupted'])
 const DELIVERY_STOPPED = new Set(['expired', 'storageFull', 'integrityError', 'invalidReceipt'])
 const DELIVERY_PENDING = new Set(['onDemand', 'transferring'])
-const DRAWING_TEXT = { model: 'modelId', upscale: 'upscale', 'moss-sampler': 'mossSampler', 'moss-acceleration': 'mossAcceleration', 'style-lora': 'styleLoraId' }
+const DRAWING_TEXT = { model: 'modelId', upscale: 'upscale', sampler: 'sampler', scheduler: 'scheduler', 'moss-sampler': 'mossSampler', 'moss-acceleration': 'mossAcceleration', 'style-lora': 'styleLoraId' }
 const DRAWING_NUMS = {
   'style-lora-strength': ['styleLoraStrength', -2, 2], 'tea-cache-thresh': ['teaCacheThresh', 0, 1],
   'moss-spectrum-flex-window': ['mossSpectrumFlexWindow', 0, 2], denoise: ['denoisingStrength', 0.1, 1],
@@ -190,12 +190,12 @@ function buildOverrides(opts, batch) {
   if (opts['style-loras'] !== undefined) { const s = JSON.parse(opts['style-loras']); if (!Array.isArray(s) || s.length > 2) throw new Error('--style-loras 需要最多两个风格的 JSON 数组。'); p.styleLoras = s }
   if (opts['mask-prompt'] !== undefined) p.maskPrompt = opts['mask-prompt']
   if (opts['tea-cache'] !== undefined) { p.teaCache = oneOf(opts['tea-cache'], ['on', 'off'], '--tea-cache') === 'on'; if (!p.teaCache && opts['tea-cache-thresh'] === undefined) p.teaCacheThresh = undefined }
+  if (opts.steps !== undefined) p.steps = positiveInt(opts.steps, '--steps')
+  if (opts.cfg !== undefined) p.cfg = finiteNumber(opts.cfg, '--cfg')
   if (!batch) {
     if (opts.kind !== undefined) p.kind = oneOf(opts.kind, ['scene', 'blueprint', 'outfit', 'prompt', 'manga'], '--kind')
     if (opts.outfit !== undefined) p.outfitId = opts.outfit
     for (const [f, k] of Object.entries(PROMPT_TEXT)) if (opts[f] !== undefined) p[k] = opts[f]
-    if (opts.steps !== undefined) p.steps = positiveInt(opts.steps, '--steps')
-    if (opts.cfg !== undefined) p.cfg = finiteNumber(opts.cfg, '--cfg')
     if (opts['lora-strength'] !== undefined) p.loraStrength = finiteNumber(opts['lora-strength'], '--lora-strength', 0, 2)
   }
   return p

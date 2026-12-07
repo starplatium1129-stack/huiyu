@@ -217,7 +217,24 @@ export function chatReceipt(receipt) {
 export function compactReceipt(r, cmd) {
   if (!r || typeof r !== 'object') return r
   if (cmd === 'models' && Array.isArray(r.models)) {
-    return { defaultModelId: r.defaultModelId, standaloneUpscale: r.standaloneUpscale, models: r.models.map(m => ({ id: m.id, family: m.family, available: m.available, defaultSize: m.defaultSize, multiCast: m.multiCast, mossLayout: m.mossLayout })), loraCount: r.loras?.length ?? 0, styleLoraCount: r.styleLoras?.length ?? 0 }
+    return {
+      defaultModelId: r.defaultModelId,
+      defaultMossModelId: r.defaultMossModelId ?? null,
+      standaloneUpscale: r.standaloneUpscale,
+      models: r.models.map(m => ({
+        id: m.id,
+        family: m.family,
+        available: m.available,
+        zeroPython: m.zeroPython ?? false,
+        defaultSize: m.defaultSize,
+        multiCast: m.multiCast,
+        mossLayout: m.mossLayout,
+        ...(m.teaCache !== undefined && { teaCache: m.teaCache }),
+        ...(m.mossAcceleration !== undefined && { mossAcceleration: m.mossAcceleration }),
+      })),
+      loraCount: r.loras?.length ?? 0,
+      styleLoraCount: r.styleLoras?.length ?? 0,
+    }
   }
   if (!Array.isArray(r.items)) return r
   const out = { ...r }

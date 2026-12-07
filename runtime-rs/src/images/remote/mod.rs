@@ -133,7 +133,7 @@ mod guide {
             },
             "multiCast": {
                 "method": "POST", "path": "/api/muse/jobs",
-                "json": {"modelId": "moss-miaomiao-base-v1.1", "cast": [{"characterId": "nene", "outfitPrompt": "cream knit pajamas, fluffy socks", "action": "leaning right and smiling"}, {"characterId": "natsume", "outfitPrompt": "oversized navy hoodie", "action": "sharing a warm mug"}], "interaction": "Nene and Natsume sit close on the sofa sharing one mug and looking warmly at each other", "formation": "close", "prompt": "cozy living room at night, warm lamp light", "requestKey": "replace-with-new-uuid"},
+                "json": {"modelId": "moss-miaomiao-base-v1.1-sdcpp", "cast": [{"characterId": "nene", "outfitPrompt": "cream knit pajamas, fluffy socks", "action": "leaning right and smiling"}, {"characterId": "natsume", "outfitPrompt": "oversized navy hoodie", "action": "sharing a warm mug"}], "interaction": "Nene and Natsume sit close on the sofa sharing one mug and looking warmly at each other", "formation": "close", "prompt": "cozy living room at night, warm lamp light", "requestKey": "replace-with-new-uuid"},
                 "usage": "1–5 人多角色混搭同框构图（支持画室角色 nene/natsume 与目录任意热门角色自由混搭）。每个成员可传对象 {characterId?, name?, appearance?, gender?, outfitId?, outfitPrompt?, outfitExplicit?, action?, bbox?} 或字符串简写 角色ID[:服装ID|=自定义服装|none][:动作]：传 outfitPrompt 可自由写睡衣/换装/剧情装（完全替换官方默认服），传 outfitId=none 可清空默认服；action 最多 600 字；MOSS 下可选传归一化 0..1 的 bbox [y1,x1,y2,x2] 精细控制重叠站位。原创角色可省略 characterId 或指定 custom（别名 original/oc），填写 name 或 appearance。目录角色也支持原名、显示名与目录别名。顶层 interaction（字符串或数组，≤1000 字）专门描述角色间对视、牵手、共用物品等互动关系，2–3 人带 interaction 时默认启用 close 亲密重叠构图（也支持 row/close/staggered）。prompt 只写共同场景/背景/光影/镜头，勿在 prompt 重复罗列每个人的站位与服装，避免重复画人。非 MOSS 参考图反推时可用 referenceCaption、referenceTags、referenceIdentityTerms 单独传参考资料，由编译器清理原人物特征。"
             },
             "batch": {
@@ -192,7 +192,7 @@ mod guide {
                 "mossSampler": ["euler", "er-sde"],
                 "mossAcceleration": ["off", "spectrum", "spectrum-adaptive"],
                 "mossSpectrumFlexWindow": {"min": 0, "max": 2},
-                "usage": "默认 Euler、50 步、CFG 3.5、Spectrum 跳步增量 0（隔步高保真提速）；er-sde 预览默认 25 步、CFG 2.5、完整计算。支持整批顶层设置与 items 单项覆盖（混合批次放对应项内）。",
+                "usage": "优先选 zeroPython=true 的免 Python 模型（如 moss-miaomiao-base-v1.1-sdcpp，参考 defaultMossModelId）。默认 Euler（OpenMOSS 官方调度器 + 512x512 FLUX.2 VAE + 纯 BF16 FlashAttention）、50 步、CFG 3.5，并默认启用 Spectrum P2（mossAcceleration=spectrum，跳步增量 flex=0，高保真提速；传 off 可完整计算）；er-sde 预览默认 25 步、CFG 2.5、完整计算。支持整批顶层设置与 items 单项覆盖（混合批次放对应项内）。",
                 "canvas": "同时传 width/height 调整画幅，目录元素框按宽高比例缩放。",
                 "mossLayout": "自定义布局支持在 prompt 传 JSON/```json``` 或显式传 layout 对象（自动支持 normalized/rel_0_1、rel_1000、abs/xyxy 与 abs_centralized/yxyx 四种坐标并换算校验为规范像素框，1–16 项，支持 assistLayout 直通）。"
             },

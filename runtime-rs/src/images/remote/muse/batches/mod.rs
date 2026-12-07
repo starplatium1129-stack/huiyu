@@ -23,6 +23,10 @@ pub(super) struct Batch {
     moss_sampler: Option<String>,
     moss_acceleration: Option<String>,
     moss_spectrum_flex_window: Option<f64>,
+    steps: Option<u64>,
+    cfg: Option<f64>,
+    sampler: Option<String>,
+    scheduler: Option<String>,
     #[serde(alias = "imageId")]
     init_image: Option<String>,
     reference_images: Option<Vec<String>>,
@@ -87,6 +91,10 @@ impl Batch {
             scene.moss_spectrum_flex_window = scene
                 .moss_spectrum_flex_window
                 .or(self.moss_spectrum_flex_window);
+            scene.steps = scene.steps.or(self.steps);
+            scene.cfg = scene.cfg.or(self.cfg);
+            fill(&mut scene.sampler, &self.sampler);
+            fill(&mut scene.scheduler, &self.scheduler);
             fill(&mut scene.init_image, &self.init_image);
             fill(&mut scene.reference_images, &self.reference_images);
             scene.denoising_strength = scene.denoising_strength.or(self.denoising_strength);

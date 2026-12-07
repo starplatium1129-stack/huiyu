@@ -206,7 +206,7 @@
         "type": "object",
         "properties": {
           "action": { "type": "string", "enum": ["generate", "preview", "resume", "cancel"], "description": "缺省 generate。用户想先看出图方案或确认后再画时用 preview，照常填写 items，等待用户自己点击开始绘图。用户明确要取回上一批时用 resume，要停止上一批时用 cancel。" },
-          "modelId": { "type": "string", "description": "整批模型 ID。目录配方默认 anima-miaomiao-v1.6，也可选已安装的 moss-miaomiao-base-v1.0 或 moss-miaomiao-base-v1.1。" },
+          "modelId": { "type": "string", "description": "整批模型 ID。优先选已安装的免 Python 原生模型（目录配方默认 anima-miaomiao-v1.6-sdcpp，MOSS 推荐 moss-miaomiao-base-v1.1-sdcpp，也兼容 Python 版模型 ID）。" },
           "ids": { "type": "array", "items": { "type": "string" }, "maxItems": 16, "description": "只画已查到的多个目录 ID 时可以用 ids；不能同时传 items。需要分别调参数时用 items。" },
           "variants": { "type": "integer", "minimum": 1, "maximum": 8, "description": "每项默认张数。" },
           "seed": { "type": "integer", "minimum": 0, "description": "每项默认起始种子，后续变体递增。" },

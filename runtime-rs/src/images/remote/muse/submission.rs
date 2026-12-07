@@ -41,6 +41,10 @@ pub(super) struct SceneSelection {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) cfg: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) sampler: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) scheduler: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) character: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub(super) lora_id: Option<String>,
@@ -207,6 +211,18 @@ pub(super) fn limits(input: &SceneSelection, family: &str) -> Result<(u64, u8)> 
 }
 
 pub(super) fn prepare_payload(payload: &mut Value, family: &str) -> Result<()> {
+    if family == "moss-image"
+        && payload["mossSampler"] != "er-sde"
+        && payload.get("mossAcceleration").is_none_or(Value::is_null)
+        && generation::native::adapters::model(payload["modelId"].as_str().unwrap_or(""))
+            .is_some_and(|spec| {
+                spec["mossAcceleration"]
+                    .as_array()
+                    .is_some_and(|modes| modes.iter().any(|mode| mode == "spectrum"))
+            })
+    {
+        payload["mossAcceleration"] = json!("spectrum");
+    }
     let validated = validate_payload(payload, family)?;
     if family == "moss-image" && payload["mossSampler"] == "er-sde" {
         // Freeze the resolved preview settings with the queued job.

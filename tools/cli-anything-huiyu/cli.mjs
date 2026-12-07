@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 
-const VERSION = '1.1.0'
+const VERSION = '1.2.0'
 const rawArgv = process.argv.slice(2)
 {
   const rest = []; let isJson = false
@@ -24,7 +24,7 @@ const rawArgv = process.argv.slice(2)
 }
 
 const sp = s => s.split(' ')
-const DRAW_OPTS = sp('model upscale moss-sampler moss-acceleration style-lora seed variants width height grow-mask-by tea-cache style-lora-strength tea-cache-thresh moss-spectrum-flex-window denoise mask-threshold init-image ref mask mask-prompt sketch-file regions-file layout-file cast cast-file formation interaction style-loras')
+const DRAW_OPTS = sp('model upscale steps cfg sampler scheduler moss-sampler moss-acceleration style-lora seed variants width height grow-mask-by tea-cache style-lora-strength tea-cache-thresh moss-spectrum-flex-window denoise mask-threshold init-image ref mask mask-prompt sketch-file regions-file layout-file cast cast-file formation interaction style-loras')
 const commands = {
   invoke: { usage: '[--stream]', options: ['stream'], booleans: ['stream'], about: '读取 stdin 的 huiyu_drawing JSON（--stream 逐行 NDJSON 常驻批处理）；--json help invoke 看工具定义。' },
   mcp: { about: '启动标准 stdio MCP Server（零依赖 JSON-RPC 2.0，包含仅限本机的 huiyu_setup 工具）。' },
@@ -36,7 +36,7 @@ const commands = {
   key: { about: '生成跨助手共享请求编号。' },
   catalog: { usage: '[--kind --search --character --category --rating --page --page-size] [--semantic|--no-semantic] [--sort relevance|order|title|newest|updated]', options: sp('kind search character category rating page page-size semantic no-semantic sort'), booleans: sp('semantic no-semantic'), about: '搜索角色、服装、场景和蓝图。' },
   detail: { usage: '类型 ID', args: 2, about: '读取角色、服装、场景或蓝图详情。' },
-  draw: { usage: '(--id|--outfit|--cast|--prompt|--file|--from-interrogate|--layout-file|--init-image) [选项]', about: '提交单图/变体或 --dry-run 预览；--out 等待并校验保存原图。', options: [...sp('id outfit kind prompt file from-interrogate dry-run key wait timeout out single-connection negative character lora operation pen-lines-polarity pen-lines-fit steps cfg lora-strength pen-lines'), ...DRAW_OPTS], booleans: sp('dry-run wait single-connection'), multiple: sp('ref cast interaction') },
+  draw: { usage: '(--id|--outfit|--cast|--prompt|--file|--from-interrogate|--layout-file|--init-image) [选项]', about: '提交单图/变体或 --dry-run 预览；--out 等待并校验保存原图。', options: [...sp('id outfit kind prompt file from-interrogate dry-run key wait timeout out single-connection negative character lora operation pen-lines-polarity pen-lines-fit lora-strength pen-lines'), ...DRAW_OPTS], booleans: sp('dry-run wait single-connection'), multiple: sp('ref cast interaction') },
   batch: { usage: '(批量.json|-|--ids ID1,ID2) [选项]', args: 1, minArgs: 0, about: '提交批次（≤16 张），--out-dir 并发校验保存。', options: [...sp('ids key wait timeout out-dir single-connection'), ...DRAW_OPTS], booleans: sp('wait single-connection'), multiple: sp('ids ref cast interaction') },
   upload: { usage: '<图片> [--family 族]', args: 1, options: ['family'], about: '按 SHA-256 查重复用或上传参考图（≤16 MiB）。' },
   interrogate: { usage: '(status | <图片> [选项])', args: 1, options: sp('mode threshold assist subject-mode layout no-cache transport key out-json'), booleans: sp('assist layout no-cache'), about: '查反推状态或反推图片标签、描述与 MOSS 布局。' },
@@ -76,7 +76,7 @@ const commands = {
     status: { usage: '[--port 3000]', options: ['port'], about: '探测本机桌面网关状态、推理引擎与当前安装任务。' },
     plan: { usage: '[--model ID] [--port 3000]', options: sp('model port'), about: '查看硬件/磁盘检查、运行库状态与可下载受管模型清单。' },
     prepare: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '预览或一键准备原生推理环境与模型（默认仅预览，加 --yes 执行）。' },
-    runtime: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '仅安装原生 Python/CUDA 推理运行库（加 --yes 执行）。' },
+    runtime: { usage: '[--model ID] [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '仅安装原生推理运行库（含免 Python sd-cpp 或 CUDA Python；加 --yes 执行）。' },
     download: { usage: '--model <ID> [--yes] [--wait] [--timeout 3600] [--interval 2] [--port 3000]', options: sp('model yes wait timeout interval port'), booleans: sp('yes wait'), about: '下载并校验指定受管模型（加 --yes 执行）。' },
     resource: { usage: '--id <资源ID> [--yes] [--wait] [--timeout 1800] [--interval 2] [--port 3000]', options: sp('id yes wait timeout interval port'), booleans: sp('yes wait'), about: '预览或下载受管辅助模型和 LoRA（加 --yes 执行）。' },
     'local-python': { usage: '[--path <python.exe>] [--yes] [--port 3000]', options: sp('path yes port'), booleans: ['yes'], about: '查看本机 CUDA Python 候选；加 --yes 保存指定候选或首个可用候选。' },

@@ -56,6 +56,8 @@ impl SceneSelection {
         set_option(payload, "negative", negative);
         set_option(payload, "steps", self.steps);
         set_option(payload, "cfg", self.cfg);
+        set_option(payload, "sampler", self.sampler.as_deref());
+        set_option(payload, "scheduler", self.scheduler.as_deref());
     }
 
     pub(in super::super) fn prompt_size(
@@ -248,6 +250,8 @@ impl SceneSelection {
         self.negative.is_some()
             || self.steps.is_some()
             || self.cfg.is_some()
+            || self.sampler.is_some()
+            || self.scheduler.is_some()
             || self.has_character_lora()
             || self.layout.is_some()
             || self.reference_images.is_some()

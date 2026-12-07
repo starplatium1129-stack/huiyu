@@ -1,6 +1,6 @@
 {
   "name": "cli-anything-huiyu",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Zero-dependency CLI and stdio MCP server for HUIYU Desktop drawing, local setup, visual previews, media, channels, semantic search and studio storyboards",
   "license": "MIT",
