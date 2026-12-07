@@ -4,6 +4,7 @@ import {
 } from './usePromptResultActions';
 import { captureAnimaArtworkInput } from '@/application/artwork/animaArtworkInput';
 import { runtimeFetch } from '@/platform/runtimeUrl';
+import { useSdCppPrewarm } from './useSdCppPrewarm';
 import {
     BUSY_HINT,
     createPromptWorkspaceBindings,
@@ -246,6 +247,14 @@ export function usePromptWorkspace() {
     });
     const { setDrawEngine, applyRecommendedSize, displayResultUrl, displayResultSeed, drawEngineLabel, generationStatusText, engineOnline, generationBusy: engineGenerationBusy, generationProgress, generationError, generationStopped, engineStatusText, recheckEngineConnection, generationPresetSummary, updateAnimaPromptState } = engine;
     const generationBusy = computed(() => engineGenerationBusy.value || inpaintPreparing.value || hiresPreparing.value || compositionPreparing.value);
+    useSdCppPrewarm('anima', () => {
+        if (route.path !== '/prompt-builder' || drawEngine.value !== 'anima' || route.query.engine === 'qwen' || route.query.engine === 'moss'
+            || !animaState.value.online || animaState.value.provider !== 'native') return null;
+        const recipe = engine.buildAnimaRequest(true);
+        if (!recipe || /<lora:/i.test(recipe.prompt) || !animaState.value.models.some(model => model.id === recipe.modelId && model.available !== false)) return null;
+        const { modelId, loraId, loraStrength, width, height } = recipe;
+        return { modelId, width, height, ...(loraId ? { loraId, loraStrength: loraStrength ?? undefined } : {}) };
+    }, () => !generationBusy.value && !animaSession.hasPending.value);
     const generationPresentation = useGenerationPresentation(engine, () => inpaintPreparing.value ? '正在准备换装…' : hiresPreparing.value ? '正在准备放大原图…' : compositionPreparing.value ? '正在准备构图…' : '',
         () => Boolean(displayResultUrl.value && resultRevealUrl.value === displayResultUrl.value),
         () => { void animaSession.recover(); });

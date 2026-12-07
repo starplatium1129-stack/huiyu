@@ -10,11 +10,13 @@ import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { readTempResult, resolveTempResultOwner, sameTempResultOwner } from '@/utils/tempResult'
 import { IMAGE_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
-import type { AnimaGenerationState, AnimaResult } from '@/types/anima'
+import type { AnimaGenerationState, AnimaPublicJob, AnimaResult } from '@/types/anima'
+import type { TaskRecord } from '../../../types/tasks'
 import { nativeAnimaRequestBlocker, automaticMaskBlocker } from './animaRequest'
 import { animaRequestPayload, type AnimaRequest, type AnimaSessionOptions, type AnimaSubmission } from './animaSessionContract'
 
 const busy = (state: AnimaGenerationState) => ['submitting', 'running', 'cancelling'].includes(state.phase)
+const STOP_CONFIRMATION_TIMEOUT = 30_000
 /** Owns a single frozen request across page lifetimes; transports own acceptance/observation. */
 export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, state: Ref<AnimaGenerationState>, view: {
   capture(overrides?: Partial<AnimaRequest>): AnimaSubmission | null
@@ -22,7 +24,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
   stash(): void; discardStashed(): void
 }) {
   const pending = ref<ImageRequestDraft | null>(null), retiringPreparation = ref<ImageRequestDraft | null>(null), storageError = ref('')
-  let serial = 0, disposed = false, flight = false, controller: AbortController | null = null
+  let serial = 0, disposed = false, controller: AbortController | null = null
   let activeRuntime = '', cancellation: Promise<void> | null = null
   let preparationWrite: Promise<void> | null = null
   let resultIdentityWrite: Promise<void> | null = null
@@ -52,12 +54,13 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     return result && submission && Number.isSafeInteger(result.metadata.seed) && result.metadata.seed >= 0
       ? JSON.parse(JSON.stringify({ ...submission, request: { ...submission.request, seed: result.metadata.seed } })) as AnimaSubmission : null
   }
-  async function generate(overrides: Partial<AnimaRequest> = {}, frozen?: AnimaSubmission, recoverOnly = false): Promise<void> {
-    if (disposed || flight || busy(state.value)) return
-    restorePending()
+  async function generate(overrides: Partial<AnimaRequest> = {}, frozen?: AnimaSubmission, recoverOnly = false,
+    confirmingStop?: { draft: ImageRequestDraft; receipt: TaskRecord | AnimaPublicJob }): Promise<void> {
+    if (disposed || controller || !confirmingStop && busy(state.value)) return
+    if (!confirmingStop) restorePending()
     if (storageError.value) { options.flash(storageError.value); return }
     if (retiringPreparation.value) { await cancel(); return }
-    let draft = pending.value
+    let draft = confirmingStop?.draft ?? pending.value
     if (recoverOnly && !draft) { options.flash('当前没有待查询的图片请求'); return }
     // A read-only recovery must not submit preparation whose cleanup failed.
     if (recoverOnly && draft && !draft.submitted) { await cancel(); return }
@@ -65,6 +68,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     if (!submission) return
     if (!draft && submission.context) submission.context.noLora = !submission.request.loraId
     const { request, family } = submission, runtime = hasRuntimeTasks()
+    const receipt = confirmingStop?.receipt
     const provider = state.value.provider === 'native' ? 'native' : 'comfy'
     if (!draft) {
       if (frozen && family !== options.getFamily()) { options.flash('创作引擎已更换，请重新确认后提交'); return }
@@ -74,9 +78,11 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       if (blocker) { options.flash(blocker); return }
     }
     const requestSerial = ++serial, abort = new AbortController()
-    flight = true
     controller = abort; activeRuntime = runtimeResourceIdentity()
     const current = () => !disposed && !abort.signal.aborted && requestSerial === serial
+    const signal = confirmingStop ? AbortSignal.any([abort.signal, AbortSignal.timeout(STOP_CONFIRMATION_TIMEOUT)]) : abort.signal
+    const canUpdateProgress = () => current() && !confirmingStop
+      && !(state.value.phase === 'cancelling' && (cancellation || state.value.errorMsg))
     const resuming = Boolean(draft?.submitted)
     let restoreCurrent: (() => boolean) | undefined
     try {
@@ -96,7 +102,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
           return
         }
       }
-      view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? '查询原请求…' : '准备绘图…', errorMsg: '', errorReport: null })
+      if (!confirmingStop) view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? '查询原请求…' : '准备绘图…', errorMsg: '', errorReport: null })
       // All lazy code and local preparation precede durable admission.
       const transport = await import('./animaImageTransport')
       if (!current()) return
@@ -124,7 +130,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       if (!current()) return
       assertDirectImageRuntime(activeRuntime)
       view.stash()
-      view.patch({ phase: 'submitting', backendStatus: undefined, job: null, currentNode: null, resultContext: null, progress: null, elapsedSeconds: 0,
+      if (!confirmingStop) view.patch({ phase: 'submitting', backendStatus: undefined, job: null, currentNode: null, resultContext: null, progress: null, elapsedSeconds: 0,
         progressText: resuming ? '正在查询原请求…' : '正在提交绘图…', statusText: resuming ? '恢复原图片任务…' : '提交任务…', errorMsg: '', errorReport: null })
       const owned = draft
       const onResult = async (result: AnimaResult) => {
@@ -146,14 +152,17 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       }
       assertRequestOwner(draft, hasRuntimeTasks())
       if (runtime) await transport.runRuntimeAnima({ input: animaRequestPayload(request), key: draft.key, resume: resuming,
-        signal: abort.signal, family, context: submission.context, state, isCurrent: () => current() && sameTempResultOwner(owned.owner),
+        accepted: receipt && 'taskId' in receipt ? receipt : undefined,
+        signal, family, context: submission.context, state, canUpdateProgress, isCurrent: () => current() && !signal.aborted && sameTempResultOwner(owned.owner),
         onSubmitting: () => { assertRequestOwner(owned, hasRuntimeTasks()) }, discardStashed: view.discardStashed, onResult })
-      else await transport.runDirectAnima({ client, request, family, signal: abort.signal, current, requestKey: draft.key, resume: resuming,
+      else await transport.runDirectAnima({ client, request, family, signal, current: () => current() && !signal.aborted, canUpdateProgress, requestKey: draft.key, resume: resuming,
+        accepted: receipt && 'id' in receipt ? receipt : undefined,
         state, context: submission.context, patch: view.patch, discardStashed: view.discardStashed, onResult })
     } catch (error) {
       if (!current() || restoreCurrent && !restoreCurrent()) return
       const definitive = error instanceof DirectRequestRejected || error instanceof AcceptedTaskTerminalError
         || !resuming && error instanceof TaskSubmissionRejected && error.requestKey === draft?.key
+      if (!definitive && !confirmingStop && cancellation && state.value.phase === 'cancelling') return
       if (definitive && draft) {
         try { await acknowledge(draft) } catch (failure) { if (current() && (!restoreCurrent || restoreCurrent())) options.flash(failure instanceof Error ? failure.message : String(failure)) }
       }
@@ -161,11 +170,12 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       if (!current() || restoreCurrent && !restoreCurrent()) return
       view.patch(error instanceof AcceptedTaskTerminalError && error.status === 'cancelled'
         ? { phase: 'cancelled', statusText: '任务已取消', errorMsg: '', errorReport: null }
-        : { ...imageFailurePatch(error, hasPending.value ? '原请求已保留，请重新查询' : '生成失败', provider), ...(hasPending.value ? { backendStatus: 'unknown' } : {}) })
-    } finally { if (controller === abort) controller = null; flight = false }
+        : { ...imageFailurePatch(error, hasPending.value ? confirmingStop ? '停止尚未确认，可查询原任务' : '原请求已保留，请重新查询' : '生成失败', provider), ...(hasPending.value ? { backendStatus: 'unknown' } : {}) })
+    } finally { if (controller === abort) controller = null }
   }
   async function cancelOnce() {
     const draft = retiringPreparation.value ?? pending.value
+    if (!draft && !busy(state.value)) return
     if (!draft?.submitted) {
       const cancelledSerial = ++serial, stable = preparationWrite
       controller?.abort()
@@ -206,25 +216,34 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       return
     }
     const currentSerial = serial
-    view.patch({ phase: 'cancelling', statusText: '正在记录取消请求…', errorMsg: '' })
+    const current = () => !disposed && serial === currentSerial && pending.value?.key === draft.key && !pending.value.resultId
+    if (!current()) return
+    view.patch({ phase: 'cancelling', statusText: '正在发送停止请求…', progress: null, errorMsg: '' })
+    let stoppedSerial: number | undefined
     try {
+      const cancelRuntime = draft.transport === 'runtime' ? (await import('@/api/runtimeTasks')).cancelRuntimeTaskKey : undefined
+      if (!current()) return
       assertRequestOwner(draft, hasRuntimeTasks())
-      if (draft.transport === 'runtime') {
-        const { cancelRuntimeTaskKey } = await import('@/api/runtimeTasks')
-        assertRequestOwner(draft, hasRuntimeTasks())
-        const task = await cancelRuntimeTaskKey(draft.key)
-        if (serial !== currentSerial) return
-        if (!task || task.status === 'cancelled' && task.upstreamSettled && task.recoveryState === 'normal') {
-          await acknowledge(draft)
-          serial++; controller?.abort()
-          view.patch({ phase: 'cancelled', backendStatus: undefined, statusText: '任务已取消', errorMsg: '', errorReport: null })
-          return
-        }
-      } else await cancelDirectImageRequest(draft.submission.family, draft.key, activeRuntime, client)
-      if (serial !== currentSerial || pending.value?.key !== draft.key) return
-      serial++; controller?.abort()
-      view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: '取消意图已记录，请查询原请求确认结果', errorMsg: '', errorReport: null })
-    } catch (error) { if (serial === currentSerial) view.patch({ statusText: '取消尚未确认，可重试停止或查询原请求', errorMsg: error instanceof Error ? error.message : String(error) }) }
+      const receipt = cancelRuntime ? await cancelRuntime(draft.key) : await cancelDirectImageRequest(draft.submission.family, draft.key, runtimeResourceIdentity(), client)
+      if (!current()) return
+      // The receipt fences an unaccepted request. An accepted job remains owned
+      // by its original key while we check the outcome, even if completion won.
+      const confirmed = !receipt || receipt.status === 'cancelled' && receipt.upstreamSettled === true
+        && ('recoveryState' in receipt ? receipt.recoveryState === 'normal' : receipt.unknown === false)
+      stoppedSerial = ++serial
+      controller?.abort(); controller = null
+      if (confirmed) {
+        await acknowledge(draft)
+        if (!disposed && serial === stoppedSerial) view.patch({ phase: 'cancelled', backendStatus: undefined, statusText: '已停止生成', errorMsg: '', errorReport: null })
+      } else {
+        view.patch({ statusText: '停止请求已记录，正在确认…' })
+        void generate({}, undefined, true, { draft, receipt })
+      }
+    } catch (error) {
+      if (current()) view.patch({ statusText: '停止尚未确认，可以重试', errorMsg: error instanceof Error ? error.message : String(error) })
+      else if (!disposed && serial === stoppedSerial && state.value.phase === 'cancelling')
+        view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: '停止已确认，请重新核对原任务记录', errorMsg: error instanceof Error ? error.message : String(error) })
+    }
   }
   function cancel() { return cancellation ??= cancelOnce().finally(() => { cancellation = null }) }
   function dispose() { disposed = true; serial++; controller?.abort(); controller = null }

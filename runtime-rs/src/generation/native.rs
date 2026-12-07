@@ -15,6 +15,7 @@ mod queue;
 pub(crate) use queue::MAX_PENDING;
 mod moss;
 mod observations;
+mod prewarm;
 pub(in crate::generation) use queue::recovery;
 pub(crate) mod sd_cpp;
 mod worker;
@@ -23,13 +24,12 @@ use super::*;
 pub(crate) use config::{Settings, installed_runtime_for, load, managed_adapter_receipt,
     managed_adapter_runtime_id, python_relative};
 pub(crate) mod local_python;
-pub(super) use results::prune;
+pub(super) use results::{prune, publish_buffered, stage_buffered_recovery};
 use std::{path::PathBuf, process::Stdio};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 pub(crate) use worker::ComfyLease;
 
 pub(crate) struct Plan {
-    pub(crate) manga_rust: bool,
     pub(crate) sd_cpp: bool,
     pub input: Arc<Value>,
     pub settings: Settings,
@@ -58,6 +58,7 @@ pub(crate) struct Engine {
     manga_line: Arc<manga_line_onnx::Cache>,
     clipseg: Arc<clipseg_onnx::Cache>,
     sd_cpp_loads: std::sync::atomic::AtomicU64,
+    prewarm: std::sync::Mutex<Option<prewarm::Flight>>,
 }
 impl Engine {
     pub(super) fn open(runtime: &std::path::Path) -> Result<Arc<Self>> {
@@ -73,6 +74,7 @@ impl Engine {
             manga_line: Arc::default(),
             clipseg: Arc::default(),
             sd_cpp_loads: std::sync::atomic::AtomicU64::new(0),
+            prewarm: Default::default(),
         }))
     }
 }
@@ -177,6 +179,7 @@ impl Service {
         if self.inner.native.admission.is_closed() {
             return Err(worker::release_error());
         }
+        self.inner.native.cancel_different_prewarm(&plan);
         Ok(Prepared {
             input: plan.input.as_ref().clone(),
             execution: Execution::Native(Box::new(plan)),
@@ -347,7 +350,7 @@ fn protocol_error() -> ApiError {
 }
 
 mod execution {
-    //! Bounded execution observations from Anima and the manga processor.
+    //! Bounded execution observations from the Python Anima worker.
     use super::*;
 
     fn timings(source: &Value, names: &[&str]) -> Option<Value> {
@@ -363,17 +366,6 @@ mod execution {
             }
         }
         Some(result)
-    }
-
-    pub(super) fn manga(source: &Value) -> Option<Value> {
-        timings(
-            source,
-            &[
-                "rewriteWallSeconds",
-                "postprocessWallSeconds",
-                "workerWallSeconds",
-            ],
-        )
     }
 
     pub(super) fn anima(source: &Value) -> Option<Value> {
@@ -481,6 +473,38 @@ mod results {
     //! Retain validated native PNGs on disk using the existing job result lifecycle.
     use super::*;
     use std::{collections::HashSet, path::Path};
+
+    pub(in crate::generation) async fn stage_buffered_recovery(
+        inner: &Inner, job: &Job, bytes: u64,
+    ) -> Result<PathBuf> {
+        let directory = inner.config.runtime_root.join("outputs/anima");
+        tokio::fs::create_dir_all(&directory).await?;
+        let root = tokio::fs::canonicalize(directory).await?;
+        let path = root.join(format!("native-{}.png", job.id));
+        recovery::stage_buffered(job, &path, bytes).await?;
+        Ok(path)
+    }
+
+    pub(in crate::generation) async fn publish_buffered(
+        inner: &Inner, job: &Job, bytes: Arc<Vec<u8>>, mime: String,
+    ) -> Result<Output> {
+        let length = bytes.len() as u64;
+        let path = stage_buffered_recovery(inner, job, length).await?;
+        let destination = path.clone();
+        let published = tokio::task::spawn_blocking(move || -> Result<()> {
+            use std::io::Write;
+            let mut image = tempfile::NamedTempFile::new_in(destination.parent().unwrap())?;
+            image.write_all(&bytes)?;
+            image.as_file().sync_all()?;
+            image.persist_noclobber(destination).map_err(|error| ApiError::from(error.error))?;
+            Ok(())
+        }).await.map_err(|_| protocol_error())?;
+        if published.is_err() {
+            recovery::forget(&path).await;
+        }
+        published?;
+        Ok(Output::File { path, mime, bytes: length })
+    }
 
     pub(super) async fn publish(
         inner: &Inner,

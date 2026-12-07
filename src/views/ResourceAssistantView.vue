@@ -11,12 +11,14 @@ import { formatSetupBytes } from '@/utils/localSetupPreparation'
 function useOfflineResourceAssistant() {
   const state = shallowRef<OfflineInstallState | null>(null)
   const error = ref(''), actionError = ref(''), submitting = ref(false), now = ref(Date.now())
+  const stopRequested = ref(false)
   const available = hasResourceAssistant()
   let disposed = false, polling = false, refreshAgain = false, poll: ReturnType<typeof setTimeout> | undefined
   const busy = computed(() => submitting.value || !!state.value?.busy)
   const complete = computed(() => state.value?.stage === 'completed')
   const canInstall = computed(() => !!state.value?.preview && !busy.value && !complete.value && !state.value?.drainFailed)
-  const percent = computed(() => state.value?.phase === 'extracting' && state.value.total > 0
+  const stopping = computed(() => stopRequested.value || !!state.value?.busy && !!state.value.cancelRequested)
+  const percent = computed(() => !stopping.value && state.value?.phase === 'extracting' && state.value.total > 0
     ? Math.min(100, Math.floor(state.value.done / state.value.total * 100)) : null)
   const elapsed = computed(() => {
     const seconds = Math.max(0, Math.floor((now.value - (state.value?.startedAt ?? now.value)) / 1000))
@@ -24,13 +26,13 @@ function useOfflineResourceAssistant() {
   })
   const heading = computed(() => {
     const value = state.value
-    if (value?.cancelRequested && value.busy) return '正在安全取消…'
+    if (stopping.value) return '正在停止安装…'
     return ({ idle: '把喜欢的故事，收进画室', checking: '正在识别资源包', ready: '资源包已就绪', preparing: '正在保存并暂停画室',
       installing: '正在接入素材', completed: '素材已接入画室', cancelled: '安装已取消', failed: '这次安装未能完成' })[value?.stage ?? 'idle']
   })
   const detail = computed(() => {
     const value = state.value
-    if (value?.cancelRequested && value.busy) return '正在收尾并保留恢复内容，请稍候。'
+    if (stopping.value) return '正在收尾并保留可恢复的内容。'
     if (value?.stage === 'installing' && value.phase === 'connecting') return '登记素材位置并同步人物内容，图片保留在原目录，按需加载。'
     if (value?.stage === 'installing') return value.phase === 'extracting'
       ? '正在解压文件，此处显示整包解压进度。' : '正在合并资源与人物内容，请稍候。'
@@ -64,6 +66,7 @@ function useOfflineResourceAssistant() {
       const next = await readResourceAssistant()
       if (!disposed && !document.hidden) {
         state.value = next
+        if (!next.busy || next.cancelRequested) stopRequested.value = false
         now.value = Date.now()
         error.value = ''
       }
@@ -88,6 +91,14 @@ function useOfflineResourceAssistant() {
     } catch (cause) { if (!disposed) actionError.value = String(cause) }
     finally { submitting.value = false; await refresh() }
   }
+  async function stopInstall() {
+    if (!state.value?.busy || state.value.phase === 'choosing' || stopping.value) return
+    stopRequested.value = true
+    actionError.value = ''
+    try { await cancelResourceInstall() }
+    catch { if (!disposed) { stopRequested.value = false; actionError.value = '停止尚未确认，可再次请求停止。' } }
+    finally { await refresh() }
+  }
   function syncVisibility() { if (document.hidden) clearTimeout(poll); else void refresh() }
   onMounted(() => {
     if (available) document.addEventListener('visibilitychange', syncVisibility)
@@ -98,12 +109,12 @@ function useOfflineResourceAssistant() {
     clearTimeout(poll)
     document.removeEventListener('visibilitychange', syncVisibility)
   })
-  return { state, error, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh,
+  return { state, error, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, stopping,
     pick: () => act(() => pickResourceArchive()), pickDirectory: () => act(() => pickResourceArchive(true)), install: () => act(installResourceArchive),
-    cancel: () => act(cancelResourceInstall), finish: () => act(finishResourceInstall) }
+    cancel: stopInstall, finish: () => act(finishResourceInstall) }
 }
 
-const { state, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, pick, pickDirectory, install, cancel, finish } = useOfflineResourceAssistant()
+const { state, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, pick, pickDirectory, install, cancel, finish, stopping } = useOfflineResourceAssistant()
 const light = ref(window.matchMedia('(prefers-color-scheme: light)').matches)
 watch(light, value => { document.documentElement.dataset.theme = value ? 'light' : 'dark'; document.documentElement.style.colorScheme = value ? 'light' : 'dark' }, { immediate: true })
 const step = computed(() => complete.value ? 3 : state.value?.paused || ['preparing', 'installing'].includes(state.value?.stage ?? '') ? 2 : 1)
@@ -137,7 +148,7 @@ const rawError = computed(() => state.value?.error || '')
             <p v-if="state.preview.packageMode === 'delta'" class="installer-baseline">需要基础版本 {{ state.preview.baseReleaseId }}</p>
           </div>
         </Transition>
-        <div v-if="state?.busy && state.phase !== 'choosing'" class="installer-progress" :aria-busy="true">
+        <div v-if="state?.busy && state.phase !== 'choosing' && !stopping" class="installer-progress" :aria-busy="true">
           <div class="installer-progress-heading"><StudioOrbitSpinner /><strong>{{ state.phase === 'extracting' ? '解压素材' : state.phase === 'connecting' ? '连接素材目录' : state.stage === 'preparing' ? '保存当前工作' : state.stage === 'checking' ? '识别发行清单' : '接入素材' }}</strong><span>{{ percent === null ? elapsed : `${percent}%` }}</span></div>
           <div class="installer-track" role="progressbar" aria-label="整包解压进度" :aria-valuenow="percent ?? undefined" :aria-valuemin="0" :aria-valuemax="100" :aria-valuetext="percent === null ? '正在处理，请稍候' : `${percent}%`"><span v-if="percent !== null" :style="{ transform: `scaleX(${percent / 100})` }" /></div>
           <div v-if="percent !== null" class="installer-volume"><span>{{ formatSetupBytes(state.done) }} / {{ formatSetupBytes(state.total) }}</span><span>已用 {{ elapsed }}</span></div>
@@ -149,7 +160,7 @@ const rawError = computed(() => state.value?.error || '')
         <footer class="installer-footer">
           <p><ArchiveIcon name="lock" />保留自定义作品与内容</p>
           <div class="installer-actions">
-            <button v-if="state?.busy" class="btn btn-ghost" type="button" :disabled="state.cancelRequested || busy && !state.busy" @click="cancel">{{ state.cancelRequested ? '正在取消…' : '取消安装' }}</button>
+            <button v-if="state?.busy" v-show="state.phase !== 'choosing'" class="btn" :class="stopping ? 'btn-ghost' : 'btn-danger'" type="button" :aria-disabled="stopping || undefined" :aria-busy="stopping || undefined" @click="cancel">{{ stopping ? '正在停止…' : '停止安装' }}</button>
             <template v-else><button v-if="state?.paused || complete" class="btn" :class="complete ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="busy" @click="finish"><ArchiveIcon name="send" />返回画室</button><button v-if="state?.preview && !complete" class="btn btn-primary" type="button" :disabled="!canInstall" @click="install"><ArchiveIcon name="download" />{{ state.preview.sourceType === 'directory' ? '直接使用此文件夹' : state.canResume || state.paused ? '继续安装' : '一键安装' }}</button></template>
           </div>
           <span v-if="state?.paused" class="installer-restart-note">返回画室将重启以生效。</span>

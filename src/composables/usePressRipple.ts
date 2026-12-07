@@ -28,7 +28,7 @@ import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPrefere
 import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 
 /** Visual feedback only. Native click, disabled state and keyboard activation stay with the button. */
-export function usePressRipple(enabled: () => boolean = () => true) {
+export function createPressRipple() {
   const active = new Map<HTMLElement, { layer: HTMLElement; animation: Animation }>()
   let release: (() => void) | undefined
 
@@ -44,15 +44,8 @@ export function usePressRipple(enabled: () => boolean = () => true) {
   function preference() { if (document.hidden || prefersReducedMotion()) clear() }
   function start() { release ??= listenMotionChanges(preference) }
   function stop() { clear(); release?.(); release = undefined }
-  onMounted(start)
-  onActivated(start)
-  onDeactivated(stop)
-  onScopeDispose(stop)
-
-  return (event: MouseEvent) => {
-    const button = event.currentTarget
-    if (!(button instanceof HTMLButtonElement) || !enabled() || button.disabled
-      || button.getAttribute('aria-disabled') === 'true' || event.detail === 0 || event.button !== 0
+  function play(event: MouseEvent, button: HTMLButtonElement) {
+    if (button.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]') || event.detail === 0 || event.button !== 0
       || document.hidden || prefersReducedMotion() || typeof button.animate !== 'function') return
     remove(button)
     const rect = button.getBoundingClientRect()
@@ -81,4 +74,30 @@ export function usePressRipple(enabled: () => boolean = () => true) {
     active.set(button, { layer, animation })
     animation.onfinish = animation.oncancel = () => remove(button)
   }
+  return { start, stop, play }
+}
+
+export function usePressRipple(enabled: () => boolean = () => true) {
+  const ripple = createPressRipple()
+  onMounted(ripple.start)
+  onActivated(ripple.start)
+  onDeactivated(ripple.stop)
+  onScopeDispose(ripple.stop)
+
+  return (event: MouseEvent) => {
+    if (event.currentTarget instanceof HTMLButtonElement && enabled()) ripple.play(event, event.currentTarget)
+  }
+}
+
+/** One delegated listener per desktop window; locally styled actions keep their own effect. */
+export function installActionPressFeedback() {
+  const ripple = createPressRipple()
+  function click(event: MouseEvent) {
+    if (event.defaultPrevented || !(event.target instanceof Element)) return
+    const button = event.target.closest<HTMLButtonElement>('button:is(.btn-primary,.btn-danger):not(.studio-press-ripple)')
+    if (button) ripple.play(event, button)
+  }
+  ripple.start()
+  document.addEventListener('click', click, true)
+  return () => { document.removeEventListener('click', click, true); ripple.stop() }
 }

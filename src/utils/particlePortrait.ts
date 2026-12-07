@@ -3,50 +3,23 @@ import { characterArtEntry, characterArtRevision } from '../platform/characterAr
 import type { ParticlePoint } from './particleField.ts'
 import { isPopularPortraitPending } from './popularPortraitSource.ts'
 
-/** Prepare once per portrait: deepen pale highlights and boost chroma so light paper silhouettes stay crisp. */
-export function lightPortraitColor(hex: string): string {
+/** Fit the source tones to the stage while keeping their order and hue. */
+export function portraitParticleColor(hex: string, theme: 'dark' | 'light'): string {
   const match = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
   if (!match) return hex
-  let channels = [0, 2, 4].map(offset => parseInt(match[1].slice(offset, offset + 2), 16))
-  let luminance = channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722
-  // Compress overly pale pastel tones (> 156/255) so dot silhouettes stay legible on warm paper.
-  const MAX_LUM = 158
-  if (luminance > MAX_LUM) {
-    const target = MAX_LUM - (luminance - MAX_LUM) * 0.12
-    const scale = target / Math.max(1, luminance)
-    channels = channels.map(value => value * scale)
-    luminance = channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722
+  const [r, g, b] = [0, 2, 4].map(offset => parseInt(match[1].slice(offset, offset + 2), 16) / 255)
+  const tone = r * .2126 + g * .7152 + b * .0722
+  // Lift shadows on the dark stage and turn pale tones into readable ink on paper.
+  // A continuous ramp keeps adjacent shades distinct at both ends of the palette.
+  const target = theme === 'dark' ? .46 + .52 * tone : .08 + .44 * tone
+  const chroma = [r - tone, g - tone, b - tone]
+  let saturation = 1
+  for (const delta of chroma) {
+    if (delta > 0) saturation = Math.min(saturation, (1 - target) / delta)
+    else if (delta < 0) saturation = Math.min(saturation, -target / delta)
   }
-  let saturation = 1.24
-  // Stop at the gamut boundary rather than clipping channels and shifting hue.
-  for (const value of channels) {
-    const delta = value - luminance
-    if (delta > 0) saturation = Math.min(saturation, (255 - luminance) / delta)
-    else if (delta < 0) saturation = Math.min(saturation, -luminance / delta)
-  }
-  return `#${channels.map(value => Math.round(Math.max(0, Math.min(255,
-    luminance + (value - luminance) * saturation))).toString(16).padStart(2, '0')).join('')}`
-}
-
-/** Original dark-theme luminance floor, shared without changing the palette. */
-export function legibleParticleColor(hex: string): string {
-  const value = hex.trim()
-  const match = /^#?([0-9a-f]{6})$/i.exec(value)
-  if (!match) return value
-  const full = match[1]
-  let r = parseInt(full.slice(0, 2), 16) / 255
-  let g = parseInt(full.slice(2, 4), 16) / 255
-  let b = parseInt(full.slice(4, 6), 16) / 255
-  const MIN = 0.34
-  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
-  if (lum < MIN) {
-    const lift = (MIN - lum) / Math.max(1e-6, 1 - lum)
-    r += (1 - r) * lift
-    g += (1 - g) * lift
-    b += (1 - b) * lift
-  }
-  const to255 = (c: number) => Math.round(Math.min(1, Math.max(0, c)) * 255)
-  return `#${[to255(r), to255(g), to255(b)].map(v => v.toString(16).padStart(2, '0')).join('')}`
+  return `#${chroma.map(delta => Math.round(255 * (target + delta * saturation))
+    .toString(16).padStart(2, '0')).join('')}`
 }
 
 /**

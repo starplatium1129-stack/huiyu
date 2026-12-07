@@ -1,6 +1,7 @@
 //! Native MangaScreen; optional model steps never route through ComfyUI.
 use super::*;
-use generation::native::{Plan, Settings, manga_line_onnx};
+use generation::native::{Plan, Settings, adapters, manga_line_onnx};
+use std::path::Path;
 use std::sync::{LazyLock, Mutex};
 
 static MANIFEST: LazyLock<Value> = LazyLock::new(|| {
@@ -19,33 +20,7 @@ const KEYS: &[&str] = &[
     "penLinesPolarity",
     "penLinesFit",
 ];
-const FILES: &[&str] = &[
-    "manga_worker.py",
-    "manga_contract.py",
-    "manga_screen.py",
-    "manga-screen.json",
-    "MANGASCREEN_LICENSE.txt",
-    "worker_lifecycle.py",
-    "manga_models.py",
-    "manga_cache.py",
-    "locked_identity.py",
-    "manga_line_model.py",
-    "MANGALINE_LICENSE.txt",
-];
-
-async fn validate_runtime(settings: &Settings) -> Result<()> {
-    settings.validate_files().await?;
-    let worker = settings.worker.clone();
-    let issue = tokio::task::spawn_blocking(move || {
-        generation::native::resources::worker_bundle_issue(&worker, FILES)
-    })
-    .await
-    .map_err(|_| ApiError::new(503, "MANGA_RUNTIME_MISSING", "漫画运行文件读取未完成"))?;
-    if let Some(issue) = issue {
-        return Err(ApiError::new(503, "MANGA_RUNTIME_MISSING", issue));
-    }
-    Ok(())
-}
+const LINE_SETUP: &str = "请在控制室的「辅助模型与 LoRA」准备 MangaLine 漫画线稿（manga-line-extraction-onnx），同时安装 ONNX Runtime。";
 
 pub(super) fn validate(raw: &Value) -> Result<Value> {
     let object = raw
@@ -199,31 +174,37 @@ pub(super) fn normalize(input: &Value) -> Result<Value> {
     }
     Ok(result)
 }
-fn settings(runtime: &Settings) -> Result<Settings> {
-    let mut settings = runtime.clone();
-    settings.python = runtime.adapter_python.clone().ok_or_else(|| ApiError::new(503,
-        "MANGA_RUNTIME_MISSING", "设置 HUIYU_NATIVE_ADAPTER_PYTHON，并在其独立环境准备 requirements-manga.txt；不修改 Anima 环境"))?;
-    settings.worker = runtime.worker.with_file_name("manga_worker.py");
-    settings.acceleration = "native".into();
-    settings.memory_policy = runtime.adapter_memory_policy.clone();
-    Ok(settings)
+fn rewrite_resources(models_root: &Path, id: &str) -> Result<PathBuf> {
+    if id != MANIFEST["rewrite"]["defaultModel"].as_str().unwrap() {
+        return Err(ApiError::new(409, "MANGA_REWRITE_MODEL_UNSUPPORTED",
+            "此漫画配方使用旧版 BF16 模型，请在漫画编辑器选择 QWEN-Manga Turbo INT8 后重新提交。"));
+    }
+    adapters::checked_sd_cpp_model_dir(models_root, id).map_err(|reason| ApiError::new(
+        503, "MANGA_REWRITE_MODEL_MISSING",
+        format!("{}（控制室 → 绘图与模型 → QWEN-Manga Turbo INT8）。", reason.trim_end_matches('。')),
+    ))
 }
+
+fn prepared_model_dir(settings: &Settings, input: &Value) -> Result<PathBuf> {
+    if input["autoLines"] == true && !manga_line_onnx::available(&settings.models_root) {
+        return Err(ApiError::new(503, "MANGA_LINE_MODEL_MISSING", LINE_SETUP));
+    }
+    input["rewrite"]["modelId"].as_str().map(|id| rewrite_resources(&settings.models_root, id))
+        .unwrap_or_else(|| Ok(PathBuf::new()))
+}
+
 pub(super) async fn plan(
     runtime: &Settings,
     input: Value,
     originals: &[inputs::Original],
 ) -> Result<Plan> {
     let input = normalize(&input)?;
-    let rewrite = input["rewrite"]["modelId"].as_str();
-    let sd_cpp = rewrite.is_some_and(|id| generation::native::adapters::manga_sd_cpp_ready(runtime, id));
-    let manga_rust = (input["autoLines"] != true || manga_line_onnx::available(&runtime.models_root))
-        && (rewrite.is_none() || sd_cpp);
-    let settings = if manga_rust {
-        runtime.clone()
-    } else {
-        let settings = settings(runtime)?;
-        validate_runtime(&settings).await?;
-        settings
+    let settings = runtime.clone();
+    let model_dir = {
+        let settings = settings.clone();
+        let input = input.clone();
+        tokio::task::spawn_blocking(move || prepared_model_dir(&settings, &input)).await
+            .map_err(|_| ApiError::new(503, "MANGA_RESOURCE_CHECK_FAILED", "漫画资源读取未完成，请重试"))??
     };
     let source = |key: &str| -> Result<Option<generation::native::InputFile>> {
         input[key]
@@ -239,14 +220,8 @@ pub(super) async fn plan(
     };
     let init_image = Mutex::new(source("initImage")?);
     let pen_lines = Mutex::new(source("penLines")?);
-    let model_dir = if manga_rust {
-        rewrite.map_or_else(PathBuf::new, |id| runtime.models_root.join(id))
-    } else {
-        models::model_dir(&settings, &input).await?
-    };
     Ok(Plan {
-        manga_rust,
-        sd_cpp: manga_rust && sd_cpp,
+        sd_cpp: input["rewrite"].is_object(),
         input: input.into(),
         settings,
         model_dir,
@@ -265,14 +240,9 @@ pub(super) async fn plan(
 }
 pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
     let runtime = backend.native_settings()?;
-    let settings = settings(&runtime);
-    let issue = match &settings {
-        Err(error) => Some(error.message.clone()),
-        Ok(settings) => validate_runtime(settings).await.err().map(|e| e.message),
-    };
-    let capabilities = tokio::task::spawn_blocking(move || models::status(&runtime, issue))
+    let capabilities = tokio::task::spawn_blocking(move || models::status(&runtime))
         .await
-        .map_err(|_| ApiError::new(503, "MANGA_RUNTIME_MISSING", "漫画模型状态读取未完成"))?;
+        .map_err(|_| ApiError::new(503, "MANGA_RESOURCE_CHECK_FAILED", "漫画模型状态读取未完成"))?;
     Ok(status_view(capabilities, backend.pending()))
 }
 
@@ -293,8 +263,7 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let mut settings = Settings::discovered(temp.path()).0;
         settings.adapter_python = None;
-        let issue = super::settings(&settings).err().unwrap().message;
-        let status = status_view(models::status(&settings, Some(issue.clone())), 0);
+        let status = status_view(models::status(&settings), 0);
         assert_eq!(status["online"], true);
         assert_eq!(status["available"], true);
         assert_eq!(status["defaults"]["operation"], "lite");
@@ -305,18 +274,51 @@ mod tests {
         let path = settings.models_root.join(&graph.path);
         std::fs::create_dir_all(path.parent().unwrap()).unwrap();
         std::fs::File::create(path).unwrap().set_len(graph.bytes).unwrap();
-        let status = status_view(models::status(&settings, Some(issue)), 0);
+        let status = status_view(models::status(&settings), 0);
         assert_eq!(status["online"], true);
         assert_eq!(status["capabilities"]["lineart"]["available"], true);
         assert_eq!(status["capabilities"]["lineart"]["runtime"], "onnx");
         assert_eq!(status["defaults"]["operation"], "lite");
+    }
+
+    #[test]
+    fn missing_native_manga_resources_match_status_and_admission() {
+        let temp = tempfile::tempdir().unwrap();
+        let settings = Settings::discovered(temp.path()).0;
+        let status = models::status(&settings);
+        let lite = json!({"operation":"lite"});
+        assert!(prepared_model_dir(&settings, &lite).unwrap().as_os_str().is_empty());
+        let error = prepared_model_dir(&settings, &json!({"autoLines":true})).unwrap_err();
+        assert_eq!(error.code, "MANGA_LINE_MODEL_MISSING");
+        assert_eq!(status["lineart"]["unavailableReason"], error.message);
+        for (id, code) in [("qwen-image-2.1-manga-int8", "MANGA_REWRITE_MODEL_MISSING"),
+            ("qwen-image-2.1-turbo", "MANGA_REWRITE_MODEL_UNSUPPORTED")] {
+            let error = prepared_model_dir(&settings, &json!({"rewrite":{"modelId":id}})).unwrap_err();
+            assert_eq!(error.code, code);
+            let model = status["rewrite"].as_array().unwrap().iter().find(|model| model["id"] == id).unwrap();
+            assert_eq!(model["unavailableReason"], error.message);
+            assert_eq!(model["available"], false);
+        }
+    }
+
+    #[test]
+    fn manga_rewrite_uses_sd_cpp_files_without_any_python_receipt() {
+        use adapters::sd_cpp_test_files;
+        let temp = tempfile::tempdir().unwrap();
+        let settings = Settings::discovered(temp.path()).0;
+        let id = MANIFEST["rewrite"]["defaultModel"].as_str().unwrap();
+        let runner = sd_cpp_test_files::runtime(&settings.models_root);
+        sd_cpp_test_files::model_assets(&settings.models_root, id);
+        let input = json!({"rewrite":{"modelId":id}});
+        assert_eq!(prepared_model_dir(&settings, &input).unwrap(), settings.models_root.join(id).canonicalize().unwrap());
+        std::fs::write(runner.join("unexpected.dll"), b"extra").unwrap();
+        assert_eq!(prepared_model_dir(&settings, &input).unwrap_err().code, "MANGA_REWRITE_MODEL_MISSING");
     }
 }
 
 /// Optional model steps share the native adapter boundary and GPU admission.
 mod models {
     use super::*;
-    use crate::generation::native::{adapters, resources};
 
     pub(super) fn parameters(raw: &Value, result: &mut Value) -> Result<()> {
         let line_only = result["operation"] == "lineart";
@@ -391,68 +393,20 @@ mod models {
         Ok(())
     }
 
-    fn line_issue(settings: &Settings) -> Option<String> {
-        let directory = settings.models_root.join("manga-line-extraction");
-        let path = directory.join("erika.pth");
-        if resources::file(
-            &settings.models_root,
-            "manga-line-extraction/erika.pth",
-            true,
-        )
-        .is_none()
-            || directory.is_symlink()
-            || path.is_symlink()
-            || !std::fs::metadata(&path).is_ok_and(|m| m.len() <= 256 * 1024 * 1024)
-        {
-            Some("模型根目录缺少 manga-line-extraction/erika.pth（官方 v1 权重）；不会自动下载".into())
-        } else {
-            None
-        }
-    }
-
-    pub(super) async fn model_dir(settings: &Settings, input: &Value) -> Result<PathBuf> {
-        if input["autoLines"] == true {
-            let runtime = settings.clone();
-            let issue = tokio::task::spawn_blocking(move || line_issue(&runtime))
-                .await
-                .map_err(|_| {
-                    ApiError::new(
-                        503,
-                        "MANGA_LINE_MODEL_MISSING",
-                        "线稿模型文件读取未完成，请重试",
-                    )
-                })?;
-            if let Some(reason) = issue {
-                return Err(ApiError::new(503, "MANGA_LINE_MODEL_MISSING", reason));
-            }
-        }
-        if input["rewrite"].is_object() {
-            // Reuse the same local layout validation, adapter execution settings and
-            // model root containment as the existing Qwen image API.
-            let plan = adapters::manga_plan(settings, input["rewrite"].clone()).await?;
-            Ok(plan.model_dir)
-        } else {
-            Ok(PathBuf::new())
-        }
-    }
-
-    pub(super) fn status(settings: &Settings, python_issue: Option<String>) -> Value {
+    pub(super) fn status(settings: &Settings) -> Value {
         let onnx = manga_line_onnx::available(&settings.models_root);
-        let issue = if onnx { None } else { line_issue(settings).or_else(|| python_issue.clone()) };
-        let adapters = adapters::Status::new(settings);
         json!({"rewrite":MANIFEST["rewrite"]["models"].as_array().unwrap().iter()
             .map(|id| {
-                let mut model = adapters.manga_model(id.as_str().unwrap());
-                if model["zeroPython"] != true && let Some(reason) = &python_issue {
-                    model["available"] = json!(false);
-                    model["readiness"] = json!("unavailable");
-                    model["unavailableReason"] = json!(reason);
-                }
-                model
+                let model = adapters::model(id.as_str().unwrap()).unwrap();
+                let issue = rewrite_resources(&settings.models_root, id.as_str().unwrap()).err();
+                json!({"id":id,"available":issue.is_none(),"unavailableReason":issue.map(|error| error.message),
+                    "licenseUrl":model["licenseUrl"],"defaults":{"steps":model["steps"]},
+                    "zeroPython":id == &MANIFEST["rewrite"]["defaultModel"],
+                    "setupModelId":MANIFEST["rewrite"]["defaultModel"]})
             }).collect::<Vec<_>>(),
-            "lineart":{"available":issue.is_none(),"unavailableReason":issue,"readiness":"files-only",
+            "lineart":{"available":onnx,"unavailableReason":(!onnx).then_some(LINE_SETUP),"readiness":"files-only",
                 "device":if onnx { manga_line_onnx::device(&settings.models_root) } else { "cpu" },
-                "runtime":if onnx { "onnx" } else { "python" },
+                "runtime":"onnx",
                 "validation":"主力机已验证"},"memoryPolicy":settings.adapter_memory_policy})
     }
 }

@@ -44,6 +44,8 @@ pub(super) struct Worker {
     pub output: BufReader<ChildStdout>,
     pub(super) current_temp: Arc<std::sync::Mutex<Option<Arc<RunFiles>>>>,
     event_line: Vec<u8>,
+    png_frame: Option<PngFrame>,
+    allow_png: bool,
     stderr: JoinHandle<()>,
     pub idle: CancellationToken,
     model: String,
@@ -51,9 +53,36 @@ pub(super) struct Worker {
     pub model_loaded: bool,
     settings: Settings,
 }
+struct PngFrame {
+    bytes: Vec<u8>,
+    received: usize,
+}
+
+impl PngFrame {
+    fn new(length: &Value) -> Result<Self> {
+        let size = length.as_u64()
+            .filter(|size| (1..=output::MAX_PNG_BYTES as u64).contains(size))
+            .ok_or_else(protocol_error)? as usize;
+        Ok(Self { bytes: vec![0; size], received: 0 })
+    }
+
+    async fn read(&mut self, input: &mut (impl tokio::io::AsyncRead + Unpin)) -> Result<()> {
+        while self.received < self.bytes.len() {
+            let count = input.read(&mut self.bytes[self.received..]).await?;
+            if count == 0 {
+                return Err(protocol_error());
+            }
+            self.received += count;
+        }
+        Ok(())
+    }
+}
+
 impl Worker {
     fn spawn(engine: &Engine, settings: &Settings, model: &str, family: &str) -> Result<Self> {
         let mut command = settings.worker_command();
+        let allow_png = matches!(family, "anima" | "moss-image");
+        command.env("HUIYU_RESULT_PNG_PIPE", if allow_png { "1" } else { "0" });
         command
             .arg("--serve")
             .stdin(Stdio::piped())
@@ -82,6 +111,8 @@ impl Worker {
             output,
             current_temp,
             event_line: Vec::with_capacity(4096),
+            png_frame: None,
+            allow_png,
             stderr,
             idle: CancellationToken::new(),
             model: model.into(),
@@ -122,6 +153,26 @@ impl Worker {
         }
         Ok(event)
     }
+    pub(super) fn begin_result(&mut self, event: &Value, output: &std::path::Path) -> Result<()> {
+        if let Some(length) = event.get("pngBytes") {
+            if !self.allow_png || event.get("outputPath").is_some() {
+                return Err(protocol_error());
+            }
+            self.png_frame = Some(PngFrame::new(length)?);
+        } else if event["outputPath"].as_str() != output.to_str() {
+            return Err(protocol_error());
+        }
+        Ok(())
+    }
+
+    pub(super) async fn read_png(&mut self) -> Result<Option<Arc<Vec<u8>>>> {
+        if let Some(frame) = &mut self.png_frame {
+            // The frame and its cursor survive cancellation of the caller.
+            frame.read(&mut self.output).await?;
+        }
+        Ok(self.png_frame.take().map(|frame| Arc::new(frame.bytes)))
+    }
+
     pub async fn cancel_and_wait(
         &mut self,
         id: &str,
@@ -135,6 +186,8 @@ impl Worker {
             cancel_wire.extend_from_slice(b",\"op\":\"cancel\"}\n");
             self.input.write_all(&cancel_wire).await?;
             self.input.flush().await?;
+            // A result can be in flight as cancellation interrupts the event reader.
+            self.read_png().await?;
             let mut cancelled = false;
             loop {
                 let event = self.event(id).await?;
@@ -146,9 +199,8 @@ impl Worker {
                         super::output::progress(&event)?;
                     }
                     Some("result") if !produced && !cancelled => {
-                        if event["outputPath"].as_str() != output.to_str() {
-                            return Err(protocol_error());
-                        }
+                        self.begin_result(&event, output)?;
+                        self.read_png().await?;
                         produced = true;
                     }
                     Some("cancelled") if !produced && !cancelled => cancelled = true,
@@ -181,6 +233,38 @@ impl Worker {
         result
     }
 }
+#[cfg(test)]
+mod png_pipe_tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn png_pipe_cancellation_preserves_partial_frame_and_next_event() {
+        let (mut source, mut sink) = tokio::io::duplex(64);
+        let mut image = PngFrame::new(&json!(8)).unwrap();
+        sink.write_all(b"first").await.unwrap();
+        assert!(tokio::time::timeout(Duration::from_millis(10), image.read(&mut source)).await.is_err());
+        assert_eq!(image.received, 5);
+        sink.write_all(br#"PNG{"event":"ready"}"#).await.unwrap();
+        sink.write_all(b"\n").await.unwrap();
+        image.read(&mut source).await.unwrap();
+        assert_eq!(image.bytes, b"firstPNG");
+        let mut ready = String::new();
+        BufReader::new(source).read_line(&mut ready).await.unwrap();
+        assert_eq!(ready.trim_end(), r#"{"event":"ready"}"#);
+    }
+
+    #[tokio::test]
+    async fn png_pipe_rejects_invalid_lengths_and_truncated_frames() {
+        for invalid in [json!(0), json!(output::MAX_PNG_BYTES + 1), json!("4")] {
+            assert!(PngFrame::new(&invalid).is_err());
+        }
+        let (mut source, mut sink) = tokio::io::duplex(8);
+        sink.write_all(b"half").await.unwrap();
+        drop(sink);
+        assert!(PngFrame::new(&json!(8)).unwrap().read(&mut source).await.is_err());
+    }
+}
+
 impl Drop for Worker {
     fn drop(&mut self) {
         self.idle.cancel();
@@ -215,13 +299,19 @@ impl Engine {
                     ApiError::new(409, "DRAWING_BUSY", admission_busy)
                 }
             })?;
-        let slot = self.slot.clone().try_acquire_owned().map_err(|_| {
+        let busy_error = || {
             if self.slot.is_closed() {
                 release_error()
             } else {
                 ApiError::new(409, "DRAWING_BUSY", slot_busy)
             }
-        })?;
+        };
+        let slot = if self.cancel_prewarm() {
+            tokio::time::timeout(Duration::from_secs(5), self.slot.clone().acquire_owned())
+                .await.map_err(|_| busy_error())?.map_err(|_| busy_error())?
+        } else {
+            self.slot.clone().try_acquire_owned().map_err(|_| busy_error())?
+        };
         self.release_idle().await;
         if let Err(error) = self.retire_worker().await {
             slot.forget();
@@ -319,6 +409,7 @@ impl Engine {
     pub(super) async fn take_sd_cpp(
         &self,
         identity: &super::sd_cpp::ServerIdentity,
+        reuse: super::sd_cpp::ReusePolicy,
     ) -> Result<Option<super::sd_cpp::SdCppServer>> {
         if let Some(resident) = self.worker.lock().await.take() {
             resident.idle_token().cancel();
@@ -332,7 +423,7 @@ impl Engine {
                             return Err(error);
                         }
                     };
-                    if !crate::fast_trust::strict() && exited.is_none() && server.matches(identity) {
+                    if !crate::fast_trust::strict() && exited.is_none() && server.can_reuse(identity, reuse) {
                         return Ok(Some(server));
                     }
                     server.stop().await?;

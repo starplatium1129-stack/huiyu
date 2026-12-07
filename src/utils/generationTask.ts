@@ -7,7 +7,7 @@ const stages: Record<string, GenerationStage> = {
 }
 export const GENERATION_STAGE_LABELS: Record<GenerationStage, string> = {
   idle: '待开始', submitting: '提交中', queued: '排队中', loading: '模型加载中', generating: '生成中',
-  cancelling: '取消中', completed: '已完成', failed: '失败', cancelled: '已停止', unknown: '待检查',
+  cancelling: '正在停止', completed: '已完成', failed: '失败', cancelled: '已停止', unknown: '待检查',
 }
 
 /** Backend phase is authoritative; never infer model loading from elapsed time. */
@@ -21,7 +21,7 @@ export function generationTask(state: string, progress?: number | null, unit: 'f
     stage, status, active,
     // Task center's legacy summaries keep their persisted status vocabulary.
     taskStatus: active ? 'running' as const : status === 'completed' ? 'succeeded' as const : status === 'unknown' ? 'interrupted' as const : status,
-    progress: typeof progress === 'number' && Number.isFinite(progress)
+    progress: stage !== 'cancelling' && typeof progress === 'number' && Number.isFinite(progress)
       ? Math.max(0, Math.min(100, progress * (unit === 'fraction' ? 100 : 1))) : null,
     label: GENERATION_STAGE_LABELS[stage],
   }

@@ -135,7 +135,7 @@ void (async () => {
     })
   })
   stopFontLoad = () => cancelAnimationFrame(fontFrame)
-  const stopDesktopInteraction = installDesktopInteraction(router)
+  const stopDesktopInteraction = installDesktopInteraction(router, desktopHost)
   const stopFluidGlass = installFluidGlass()
   const stopDesktopZoom = installDesktopZoom()
   const stopContentMotion = installContentMotion()

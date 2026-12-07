@@ -375,7 +375,6 @@ fn anima_plan(
         })
         .transpose()?;
     Ok(Plan {
-        manga_rust: false,
         sd_cpp: false,
         input: input.into(),
         model_dir,
@@ -626,7 +625,8 @@ fn local_status(
     } else {
         vec![]
     };
-    let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only","runtimeError":runtime_error,"models":models,"loras":loras,"styleLoras":[],"characters":catalog::CATALOG["CHARACTERS"].as_object().unwrap().values().cloned().collect::<Vec<_>>(),"hires":{"superResModel":super_res},"capabilities":{"txt2img":true,"img2img":true,"mask":python_ready || sd_cpp_ready,"manualMask":python_ready || sd_cpp_ready,"automaticMask":automatic_mask,"experimental":true,"lora":true,"teaCache":tea_cache_ready,"teaCacheReadiness":tea_cache_ready.then_some("builtin"),"rcas":python_ready,"hires":python_ready || sd_cpp_ready,"hiresTeaCache":tea_cache_ready,"upscalers":super_res.is_some(),"hiresUpscalers":hires_upscalers,"weightSyntax":python_ready},"pending":0,"maxPending":generation::native::MAX_PENDING});
+    let anima_ready = python_ready || sd_cpp_ready;
+    let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only","runtimeError":runtime_error,"models":models,"loras":loras,"styleLoras":[],"characters":catalog::CATALOG["CHARACTERS"].as_object().unwrap().values().cloned().collect::<Vec<_>>(),"hires":{"superResModel":super_res},"capabilities":{"txt2img":true,"img2img":true,"mask":anima_ready,"manualMask":anima_ready,"automaticMask":automatic_mask,"experimental":true,"lora":true,"teaCache":tea_cache_ready,"teaCacheReadiness":tea_cache_ready.then_some("builtin"),"rcas":anima_ready,"hires":anima_ready,"hiresOnly":anima_ready,"hiresTeaCache":tea_cache_ready,"upscalers":super_res.is_some(),"hiresUpscalers":hires_upscalers,"weightSyntax":anima_ready},"pending":0,"maxPending":generation::native::MAX_PENDING});
     value["styleLoras"] = json!(styles);
     Ok(value)
 }
@@ -779,7 +779,7 @@ mod tests {
         let status = scan(settings.clone(), "", cancel.clone()).await.unwrap();
         assert_eq!(status["online"], true);
         assert!(status["runtimeError"].is_null());
-        let available_upscalers = json!(["Auto", "Latent", "Remacri", "4x-UltraSharp"]);
+        let available_upscalers = json!(["Auto", "Latent", "Remacri"]);
         assert_eq!(status["capabilities"]["teaCache"], true);
         assert_eq!(status["capabilities"]["teaCacheReadiness"], "builtin");
         assert_eq!(status["capabilities"]["hiresTeaCache"], true);
@@ -801,6 +801,9 @@ mod tests {
             assert_eq!(entry["defaults"]["teaCache"], true);
             assert_eq!(entry["defaults"]["teaCacheThresh"], 0.1);
             assert_eq!(entry["capabilities"]["hires"], true);
+            assert_eq!(entry["capabilities"]["hiresOnly"], true);
+            assert_eq!(entry["capabilities"]["weightSyntax"], true);
+            assert_eq!(entry["capabilities"]["rcas"], true);
             assert_eq!(entry["capabilities"]["hiresUpscalers"], available_upscalers);
 
             let request = json!({"modelId":id,"prompt":"art","negative":"blur","width":512,"height":512,
@@ -832,7 +835,7 @@ mod tests {
         assert_eq!(anima["capabilities"]["mask"], true);
         assert_eq!(anima["capabilities"]["manualMask"], true);
         assert_eq!(anima["capabilities"]["automaticMask"], false);
-        assert_eq!(anima["hires"]["superResModel"], ULTRASHARP_FILE);
+        assert!(anima["hires"]["superResModel"].is_null());
         let mut raw = json!({"modelId":ids[0],"prompt":"art","width":512,"height":512,"hiresFix":true,"hiresUpscaler":"Remacri"});
         let validated = native_adapters::validate(&raw, "anima").unwrap();
         assert!(matches!(plan(&settings, validated, &[]).await, Err(error) if error.code == "NATIVE_UPSCALER_UNAVAILABLE"));
@@ -843,8 +846,7 @@ mod tests {
         assert!(latent.upscale_model_path.is_none());
         raw["hiresUpscaler"] = json!("4x-UltraSharp");
         let validated = native_adapters::validate(&raw, "anima").unwrap();
-        let ultra = plan(&settings, validated, &[]).await.unwrap();
-        assert_eq!(ultra.upscale_model_path, Some(upscalers.join(ULTRASHARP_FILE).canonicalize().unwrap()));
+        assert!(matches!(plan(&settings, validated, &[]).await, Err(error) if error.code == "NATIVE_UPSCALER_UNAVAILABLE"));
         for (key, value) in [("hiresScale", json!(2.1)), ("hiresDenoise", json!(0.05)), ("hiresSteps", json!(61)),
             ("hiresCfg", json!(0.25)), ("hiresUpscaler", json!("unknown"))] {
             let mut invalid = raw.clone();

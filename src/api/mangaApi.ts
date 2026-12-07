@@ -1,7 +1,7 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
 import manifest from '../../tools/inference/manga-screen.json'
 import { apiClient, ApiClientError } from './client'
-import { type ImageTask, fetchImageTaskResult } from './runtimeTasks'
+import { type ImageTask, fetchImageTaskResult, imageTaskMessage, imageTaskProgress } from './runtimeTasks'
 
 export const mangaManifest = manifest
 export type MangaOperation = Exclude<keyof typeof manifest.operations, 'lineart'>
@@ -10,9 +10,9 @@ export interface MangaRewrite { modelId: string; prompt: string; width: number; 
 export type MangaLinePolarity = 'white-on-black' | 'black-on-white'
 export interface MangaRequest { operation: MangaOperation | 'lineart'; initImage: string; levels?: MangaParameters['levels']; finish?: MangaParameters['finish']; panel?: MangaParameters['panel']; rewrite?: MangaRewrite; autoLines?: boolean
   penLines?: string; penLinesPolarity?: MangaLinePolarity; penLinesFit?: 'stretch' | 'exact' }
-export interface MangaModelStatus { id: string; available: boolean; unavailableReason: string | null; licenseUrl: string; steps: number }
+export interface MangaModelStatus { id: string; available: boolean; unavailableReason: string | null; licenseUrl: string; steps: number; setupModelId?: string }
 export interface MangaStatus { available: boolean; unavailableReason: string | null; pending: number
-  rewrite: MangaModelStatus[]; lineart: { available: boolean; unavailableReason: string | null }; memoryPolicy: string }
+  rewrite: MangaModelStatus[]; lineart: { available: boolean; unavailableReason: string | null; resourceId: string }; memoryPolicy: string }
 export interface MangaJob {
   task: ImageTask
   id: string; operation: MangaRequest['operation']; status: string; progress: number | null; progressText: string | null
@@ -39,11 +39,13 @@ export async function mangaStatus(signal?: AbortSignal): Promise<MangaStatus> {
       || typeof model.available !== 'boolean' || !(model.unavailableReason === null || typeof model.unavailableReason === 'string')
       || typeof model.licenseUrl !== 'string' || !model.licenseUrl.startsWith('https://huggingface.co/Qwen/')
       || !object(model.defaults) || typeof model.defaults.steps !== 'number') throw invalid()
-    return { id: model.id, available: model.available, unavailableReason: model.unavailableReason, licenseUrl: model.licenseUrl, steps: model.defaults.steps }
+    const setupModelId = model.setupModelId === manifest.rewrite.defaultModel ? model.setupModelId : undefined
+    return { id: model.id, available: model.available, unavailableReason: model.unavailableReason, licenseUrl: model.licenseUrl, steps: model.defaults.steps, setupModelId }
   })
   if (rewrite.length !== manifest.rewrite.models.length || new Set(rewrite.map(m => m.id)).size !== rewrite.length) throw invalid()
   return { available: value.available, unavailableReason: value.unavailableReason, pending: value.pending, rewrite,
-    lineart: {available: capabilities.lineart.available, unavailableReason: capabilities.lineart.unavailableReason}, memoryPolicy: String(capabilities.memoryPolicy) }
+    lineart: {available: capabilities.lineart.available, unavailableReason: capabilities.lineart.unavailableReason,
+      resourceId: manifest.lineart.id}, memoryPolicy: String(capabilities.memoryPolicy) }
 }
 export async function uploadMangaImage(blob: Blob, signal: AbortSignal): Promise<string> {
   const value = await apiClient.request<{ ok: boolean; name: string }>('/api/manga/images/raw', {
@@ -70,9 +72,9 @@ export function mangaTaskView(task: ImageTask): MangaJob {
   }
   return {task:structuredClone(task), id:task.taskId, operation:operation as MangaRequest['operation'], status:task.status,
     metadata:structuredClone(source), lineart, resultAvailable:task.resultAvailable,
-    progress:typeof source.progress === 'number' && Number.isFinite(source.progress) ? Math.max(0, Math.min(1, source.progress)) : null,
-    progressText:typeof source.progressText === 'string' ? source.progressText : null,
-    error:task.status === 'failed' || task.recoveryState !== 'normal' ? String(source.error || '任务状态待核对') : null}
+    progress:imageTaskProgress(task),
+    progressText:imageTaskMessage(task),
+    error:task.status === 'failed' || task.recoveryState !== 'normal' ? String(source.errorMessage || source.error || imageTaskMessage(task)) : null}
 }
 export const mangaLineIndex = (job: MangaJob) => job.operation === 'lineart' ? 0 : 1
 export async function fetchMangaTaskResult(job: MangaJob, signal: AbortSignal, kind: 'result' | 'lineart' = 'result'): Promise<Blob> {

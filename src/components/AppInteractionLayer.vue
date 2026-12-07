@@ -1,6 +1,6 @@
 <template>
   <div class="route-loader" :class="{ active: loading }" aria-hidden="true"><i></i></div>
-  <span class="sr-only" role="status" aria-label="页面加载状态" aria-live="polite" aria-atomic="true">{{ loading ? '正在打开页面…' : '' }}</span>
+  <span class="sr-only" role="status" aria-label="页面加载状态" aria-live="polite" aria-atomic="true">{{ loading ? `正在打开${pendingTitle}…` : '' }}</span>
 </template>
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
@@ -23,7 +23,7 @@ const IDLE_WARM_ROUTES = [
 ] as const
 
 const router = useRouter()
-const { loading } = useNavigationFeedback()
+const { loading, pendingTitle } = useNavigationFeedback()
 
 /** Warm only the route's JS/CSS module chunks and nested AsyncPanel chunks (zero catalog/API fetches). */
 function prefetchRouteChunk(path: string) {

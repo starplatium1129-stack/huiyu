@@ -1,11 +1,12 @@
 import { useCompareSnapshots, type CompareSide, type ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
-import { computed, effectScope, nextTick, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch, type EffectScope } from 'vue'
+import { computed, effectScope, nextTick, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, triggerRef, watch, type EffectScope } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useDrawingNavigation, type GenerationPresentation } from './promptPanelBindings'
 import type { usePromptWorkspace } from './usePromptWorkspace'
 import { useQwenStudio } from '@/composables/generation/useQwenStudio'
+import { useSdCppPrewarm } from './useSdCppPrewarm'
 import type { PromptPlan } from '@/types/prompt'
 
 function nativeDrawingPrompt(plan: PromptPlan | null, description: string, negative: string) {
@@ -104,6 +105,14 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   })
   const busy = computed(() => !!preparingSubmission.value || !!session.value && (session.value.busy.value || session.value.unresolved.value || session.value.importing.value || session.value.cancelling.value))
   const locked = computed(() => !session.value || session.value.locked.value)
+  useSdCppPrewarm('moss', () => {
+    const state = session.value, model = state?.selected.value
+    if (mode.value !== 'moss' || !active.value || !state?.ready.value || state.source.value
+      || !model?.available || !model.zeroPython) return null
+    try {
+      return { modelId: model.id, ...mossCanvas() }
+    } catch { return null }
+  }, () => !busy.value && !locked.value)
   function mossLayoutDraft(automatic = false) {
     const description = usingMossTaskPrompt.value ? session.value?.form.prompt ?? '' : mossDescription.value
     const plan = usingMossTaskPrompt.value ? null : workspace.mossPlan.value
@@ -149,16 +158,26 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   })
   const presentation = computed<GenerationPresentation>(() => {
     const state = session.value, task = state?.task.value
-    const phase = state?.cancelling.value || task?.status === 'cancelling' ? 'cancelling'
-      : preparingSubmission.value || state?.busy.value ? 'submitting' : state?.unresolved.value ? 'running' : task?.status === 'succeeded' ? 'succeeded'
+    const preparation = preparingSubmission.value
+    const phase = preparation ? preparation.signal.aborted ? 'cancelling' : 'preparing'
+      : state?.cancelling.value || task?.status === 'cancelling' ? 'cancelling'
+      : state?.busy.value ? 'submitting' : state?.unresolved.value ? 'running' : task?.status === 'succeeded' ? 'succeeded'
         : task?.status === 'cancelled' ? 'cancelled' : state?.error.value ? 'failed' : 'idle'
-    return { phase, message: coordinatingCast.value ? '正在协调角色动作与构图…' : state?.taskText.value || state?.notice.value || '', progress: state?.progress.value === null || state?.progress.value === undefined ? null : state.progress.value / 100,
-      needsReview: !!state?.unresolved.value && !state.observing.value && !state.busy.value,
-      completed: phase === 'succeeded' && !!state?.resultUrl.value, canRetryCancellation: !!state?.error.value, review: () => { void state?.observe() } }
+    const stopError = !state?.cancelling.value && phase === 'cancelling' && !preparation ? state?.error.value : ''
+    let message = state?.taskText.value || state?.notice.value || ''
+    if (preparation) {
+      if (preparation.signal.aborted) message = '正在停止准备…'
+      else message = coordinatingCast.value ? '正在协调角色动作与构图…' : '正在保存绘图草稿…'
+    } else if (phase === 'cancelling') message = stopError || '正在等待停止确认…'
+    return { phase, message, progress: phase === 'running' && state?.progress.value != null ? state.progress.value / 100 : null,
+      needsReview: !preparation && phase !== 'cancelling' && !!state?.unresolved.value && !state.observing.value && !state.busy.value,
+      completed: phase === 'succeeded' && !!state?.resultUrl.value, canRetryCancellation: !!stopError, review: () => { void state?.observe() } }
   })
   function cancel() {
-    if (preparingSubmission.value) preparingSubmission.value.abort()
-    else return session.value?.cancel()
+    if (!preparingSubmission.value) return session.value?.cancel()
+    preparingSubmission.value.abort()
+    // AbortSignal is not reactive; republish the aborted preparation for the action bar.
+    triggerRef(preparingSubmission)
   }
   function dispose() {
     preparingSubmission.value?.abort()
@@ -272,6 +291,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
         if (preparingSubmission.value === preparation) {
           preparingSubmission.value = null
           coordinatingCast.value = false
+          if (preparation.signal.aborted) pb.flash('已取消准备')
         }
       }
       if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value || draftKey() !== before) return

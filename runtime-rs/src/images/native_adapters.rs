@@ -27,11 +27,11 @@ pub(super) const KEYS: &[&str] = &[
 pub(super) const ANIMA_KEYS: &[&str] = &[
     "loraId", "loraStrength", "character", "sampler", "scheduler", "denoisingStrength",
     "teaCache", "teaCacheThresh",
-    "hiresFix", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
+    "hiresFix", "hiresOnly", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
     "maskImage", "maskPrompt", "maskThreshold", "growMaskBy",
 ];
 const ANIMA_UI_KEYS: &[&str] = &["profileId"];
-const ANIMA_UNSUPPORTED: &[&str] = &["hiresOnly", "regions", "sketchControl"];
+const ANIMA_UNSUPPORTED: &[&str] = &["regions", "sketchControl"];
 const UNSUPPORTED: &[&str] = &[
     "loraId",
     "loraStrength",
@@ -42,6 +42,7 @@ const UNSUPPORTED: &[&str] = &[
     "growMaskBy",
     "denoisingStrength",
     "hiresFix",
+    "hiresOnly",
     "hiresScale",
     "hiresDenoise",
     "hiresUpscaler",
@@ -435,7 +436,15 @@ fn validate_mask(raw: &Value, input: &mut Value) -> Result<()> {
 }
 
 fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
+    let only = match raw.get("hiresOnly") {
+        None | Some(Value::Bool(false)) => false,
+        Some(Value::Bool(true)) => true,
+        _ => return Err(error("INVALID_PARAMETER", "hiresOnly 必须为布尔值")),
+    };
     match raw.get("hiresFix") {
+        None | Some(Value::Bool(false)) if only => {
+            return Err(error("INVALID_PARAMETER", "成片放大需要启用高清放大"));
+        }
         None | Some(Value::Bool(false)) => return Ok(()),
         Some(Value::Bool(true)) => (),
         _ => return Err(error("INVALID_PARAMETER", "hiresFix 必须为布尔值")),
@@ -446,6 +455,16 @@ fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
         Some(name @ ("Auto" | "Latent" | "Remacri" | "4x-UltraSharp")) => name.to_owned(),
         _ => return Err(error("INVALID_PARAMETER", "不支持所选高清放大模型")),
     };
+    if only {
+        if !matches!(upscaler.as_str(), "4x-UltraSharp" | "Remacri")
+            || !input["initImage"].as_str().is_some_and(inputs::valid_name)
+            || input["maskImage"].is_string()
+            || input["maskPrompt"].is_string()
+        {
+            return Err(error("INVALID_PARAMETER", "成片放大需要一张原图和 UltraSharp 或 Remacri，且不接受遮罩"));
+        }
+        input["hiresOnly"] = json!(true);
+    }
     let (width, height) = adapters::anima_hires_dimensions(
         spec, input["width"].as_u64().unwrap() as u32, input["height"].as_u64().unwrap() as u32, scale.as_f64().unwrap(),
     );
@@ -491,6 +510,9 @@ pub(super) async fn plan(
     image: Option<generation::native::InputFile>,
 ) -> Result<generation::native::Plan> {
     if input["family"] == "anima" {
+        if input["hiresOnly"] == true && input["hiresUpscaler"] == "Remacri" {
+            return adapters::plan(settings, input, image).await;
+        }
         let (prompt, tags) = sd_cpp::parse_lora_prompt(input["prompt"].as_str().unwrap_or_default())?;
         if prompt.is_empty() {
             return Err(error("INVALID_PARAMETER", "prompt 需要包含图像描述"));
@@ -527,6 +549,34 @@ pub(super) async fn plan(
     let mut plan = adapters::plan(settings, input, image).await?;
     plan.loras = loras;
     Ok(plan)
+}
+
+#[cfg(test)]
+mod hires_tests {
+    use super::*;
+
+    #[test]
+    fn standalone_anima_hires_survives_saved_request_normalization() {
+        let mut request = json!({"modelId":"anima-miaomiao-v1.6-sdcpp","prompt":"portrait","width":832,"height":1216,
+            "initImage":"aics_anima_input_0000000000000001.png","hiresFix":true,"hiresOnly":true,"hiresScale":1.5,
+            "hiresUpscaler":"4x-UltraSharp","hiresSteps":10,"hiresCfg":5.5,"hiresDenoise":0.8});
+        for method in ["4x-UltraSharp", "Remacri"] {
+            request["hiresUpscaler"] = json!(method);
+            let validated = validate(&request, "anima").unwrap();
+            let restored = normalize(&validated, validated.clone()).unwrap();
+            assert_eq!(restored["hiresOnly"], true);
+            assert_eq!(restored["hiresUpscaler"], method);
+            assert_eq!(restored["initImage"], request["initImage"]);
+        }
+        for (key, value) in [
+            ("hiresOnly", json!("true")), ("hiresFix", json!(false)),
+            ("initImage", Value::Null), ("hiresUpscaler", json!("Latent")), ("maskPrompt", json!("hair")),
+        ] {
+            let mut invalid = request.clone();
+            invalid[key] = value;
+            assert!(validate(&invalid, "anima").is_err(), "{key}");
+        }
+    }
 }
 pub(super) fn styles(settings: &generation::native::Settings) -> Vec<Value> {
     krea_styles::list(&settings.loras_root)

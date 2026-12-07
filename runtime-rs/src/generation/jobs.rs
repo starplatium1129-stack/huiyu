@@ -320,11 +320,12 @@ pub(super) fn notify_settled(job: &Job) {
 /// Upstream completion and durable result collection are distinct facts. Keep
 /// the successful result even if the workspace write fails, and retry only the
 /// idempotent collection hook, never a generation request.
-pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, output: Output) {
+pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, mut output: Output) {
     // A cancellation can win before publication; hold the same claim as native
     // cancel only while committing the durable copy and terminal transition.
     let archive = inner.archive_for(job);
-    let _publication = if archive.is_some() {
+    let buffered = job.provider == "native" && matches!(output, Output::Bytes { .. });
+    let _publication = if buffered || archive.is_some() {
         Some(job.collection.lock().await)
     } else {
         None
@@ -349,6 +350,30 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, output: Output) 
     } else {
         None
     };
+    let mut collected = false;
+    if buffered && job.state.lock().await.status == "running" {
+        let workspace = job.hooks.as_ref().filter(|hooks| hooks.stores_result_media());
+        if let Some(hooks) = workspace {
+            // This small record lets a restart recover metadata if the workspace
+            // has committed the image before the live provider settles.
+            Arc::make_mut(&mut job.state.lock().await.metadata)["imageDelivery"] = json!("workspace-bytes");
+            if native::stage_buffered_recovery(inner, job, output.len()).await.is_ok() {
+                collected = tokio::time::timeout(
+                    Duration::from_secs(3), hooks.collect(vec![output.clone()]),
+                ).await.is_ok_and(|result| result.is_ok());
+            }
+        }
+        if !collected && let Output::Bytes { bytes, mime } = output {
+            Arc::make_mut(&mut job.state.lock().await.metadata)["imageDelivery"] = json!("recovery-file");
+            output = match native::publish_buffered(inner, job, bytes, mime).await {
+                Ok(file) => file,
+                Err(error) => {
+                    fail(job, error, false).await;
+                    return;
+                }
+            };
+        }
+    }
     {
         let mut state = job.state.lock().await;
         if state.status != "running" {
@@ -365,7 +390,9 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, output: Output) 
             }
             return;
         }
-        state.result = Some(output);
+        // Durable workspace clients serve the verified media object. Release the
+        // image buffer after commit instead of retaining every PNG in job history.
+        state.result = (!collected).then_some(output);
         state.result_sha256 = digest;
         state.status = "succeeded".into();
         state.settled = true;
@@ -375,12 +402,17 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, output: Output) 
         state.code = None;
         state.progress = Some(1.);
         state.progress_text = "生成完成".into();
-        state.collection_pending = job.hooks.is_some();
+        state.collection_pending = job.hooks.is_some() && !collected;
         // The GPU has completed; storage retries must not retain GPU capacity.
         state.release_capacity();
     }
     drop(_publication);
     job.notify.notify_waiters();
+    if collected {
+        snapshots::remove(inner, &job.id).await;
+        notify_settled(job);
+        return;
+    }
     if job.hooks.is_none() {
         return;
     }

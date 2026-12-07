@@ -129,6 +129,7 @@ export interface ManagedInferenceInput { operationId?: string; workspacePath: st
 export interface NativeImageResource {
   id: string; label: string; family: string; description: string; directory: 'models' | 'loras'; root: string
   licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; present: boolean; path: string
+  ortPending?: boolean
   fileCount: number; freeBytes: number | null; prepareError: string
 }
 interface SetupSource { label: string; url: string; licenseUrl?: string }
@@ -238,7 +239,7 @@ function validPlan(value: ApiResponseObject): boolean {
       && ['anima', 'krea2', 'manga'].includes(String(entry.family)) && secureUrl(entry.licenseUrl) && secureUrl(entry.sourceUrl)
       && ['models', 'loras'].includes(String(entry.directory)) && nonempty(entry.root) && nonempty(entry.description)
       && bytes(entry.fileCount) && entry.fileCount > 0 && (entry.freeBytes === null || bytes(entry.freeBytes)) && typeof entry.prepareError === 'string' && bytes(entry.downloadBytes)
-      && bytes(entry.requiredBytes) && typeof entry.present === 'boolean' && nonempty(entry.path))
+      && bytes(entry.requiredBytes) && typeof entry.present === 'boolean' && optionalBoolean(entry.ortPending) && nonempty(entry.path))
     && object(paths) && ['runtimeRoot', 'modelsRoot', 'lorasRoot', 'cacheRoot', 'tempRoot'].every(key => nonempty(paths[key]))
     && object(hardware) && (hardware.ramBytes === null || bytes(hardware.ramBytes))
     && Array.isArray(hardware.devices) && hardware.devices.every(device => object(device) && nonempty(device.name)

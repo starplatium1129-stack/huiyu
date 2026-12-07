@@ -182,14 +182,20 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 ## 5. MangaScreen 漫画后处理
 
-漫画化默认使用原生 `qwen-image-2.1-manga-int8`。在控制室可准备该模型及 Manga Line Extraction 线稿权重。重绘沿用 QWEN-Manga 的 Turbo INT8 权重、Heretic 8B INT8 编码器、BF16 VAE、初始噪声和 8 步 Euler 配方，再叠加自动线稿与 250 线网点。重绘与后处理由原生 `/api/manga` 任务完成，不需要启动 ComfyUI。已有 BF16 配方可继续按原模型运行。
+原生 `/api/manga` 使用 Rust 处理色阶、网点和画框。普通漫画化和导入线稿可直接在 CPU 上运行。
 
-控制室自带的 CUDA 12.8 运行时使用 PyTorch 做 INT8 矩阵乘法和缩放点积注意力（SDPA）。要复用上游环境，在推理设置的“图像与视频适配器 Python”中选择对应的解释器。CUDA 13 配合 `comfy-kitchen==0.2.37` 会使用 ConvRot 内核，显卡支持时还会为权重标记的注意力层使用上游 INT8 内核。两种运行时使用相同权重和种子，内核的数值差异可能改变重绘细节。
+- **Qwen 重绘**在控制室「绘图与模型」准备 QWEN-Manga Turbo INT8（`qwen-image-2.1-manga-int8`）和原生 sd.cpp 核心。旧版 BF16 配方保留原模型记录，继续编辑时可选 Turbo INT8 后重新提交。
+- **自动线稿**在控制室「辅助模型与 LoRA」一键准备 `manga-line-extraction-onnx`，同时校验 ONNX Runtime，可单独输出黑线白底线稿。
+- **连续微调**会沿用最近的重绘种子。点击「换一版重绘」刷新种子。
 
-- `lite`：色阶调整 + 网点平涂 + 原画框合成
-- `comic`：线稿强化 + 网点平涂 + 画框裁切
-- `lineart`：独立 `MangaLineExtraction` 黑线白底线稿提取（显存充足走 CUDA，否则回退 CPU）
-- **连续微调复用**：调整明暗、网点或纸张时沿用最近重绘种子与缓存（重绘 RGB ≤ 6 MiB、线稿 ≤ 8 MiB），点击「换一版重绘」刷新种子。
+### 仍使用 `tools/inference/*.py` 的功能
+
+| 入口 | 仍依赖 Python 的功能 |
+| --- | --- |
+| `worker.py` | 选择 Diffusers 版 Anima 底模时的绘图与局部重绘，包括区域提示词 `regions`、LLLite 草图 `sketchControl`、该路径的 LoRA、高清精修和 TeaCache。选择 sd.cpp 底模时可用原生文生图、图生图、蒙版和超分。 |
+| `adapter_worker.py` 图像 | Krea 2（含 Turbo、INT8 ConvRot 和风格 LoRA），Qwen-Image 2.1 / Turbo BF16，通用 Qwen 接口在 sd.cpp 核心不可用时的 QWEN-Manga 权重回退。MOSS 的 Diffusers 模型及其编译、精度等选项仍走 Python，`-sdcpp` 型号走原生。 |
+| `adapter_worker.py` 视频 | Wan 2.2 TI2V 5B、MuseTalk、LongCat Avatar、MiniMax H3 模块版及 Ref2VA。H3 Turbo 4/8 步可走 sd.cpp，DWD 2 步、LightVAE 和 Python 专用注意力模式仍走 Python。Wan A14B GGUF 和 H3 图像关键帧走原生。 |
+| 独立工具 | `studio_export.py` 负责工作室导出。权重导入与转换、TeaCache 校准、兼容性诊断和基准脚本在对应准备或维护入口运行。 |
 
 ---
 

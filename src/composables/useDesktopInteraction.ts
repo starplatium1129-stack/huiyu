@@ -2,6 +2,7 @@ import { profileLocalStorage as localStorage } from '../platform/web/profileStor
 import { nextTick, readonly, ref, watch } from 'vue'
 import type { Router } from 'vue-router'
 import { applyTheme, useTheme } from './useTheme'
+import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
 
 type ThemeMode = 'system' | 'dark' | 'light'
@@ -161,8 +162,9 @@ export function desktopShortcutAllowed(event: KeyboardEvent) {
 }
 
 /** Installs local document shortcuts; never registers operating-system hotkeys. */
-export function installDesktopInteraction(router: Router) {
+export function installDesktopInteraction(router: Router, actionFeedback = false) {
   const remembered = new Map<string, { element: WeakRef<HTMLElement>; id: string }>()
+  const stopFeedback = actionFeedback ? installActionPressFeedback() : undefined
   let keyboardNavigation = false, disposed = false, focusRevision = 0
   let focusFrame: number | undefined
   function cancelPendingFocus() {
@@ -239,5 +241,6 @@ export function installDesktopInteraction(router: Router) {
     document.removeEventListener('focusin', remember)
     document.removeEventListener('keydown', keydown)
     document.removeEventListener('pointerdown', pointerdown)
+    stopFeedback?.()
   }
 }

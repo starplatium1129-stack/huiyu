@@ -141,6 +141,9 @@ impl ExecutionHooks for Hooks {
             Ok(())
         })
     }
+    fn stores_result_media(&self) -> bool {
+        true
+    }
     fn collect_indexed(&self, outputs: Vec<(usize, Output)>) -> BoxFuture<'_, Result<()>> {
         Box::pin(async move {
             for (index, output) in outputs {

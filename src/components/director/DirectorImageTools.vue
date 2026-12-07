@@ -46,9 +46,15 @@
           <button class="btn btn-quiet image-tool-action" type="button" :aria-pressed="inpaintCompareActive" @click="$emit('update:inpaintCompareActive', !inpaintCompareActive)"><ArchiveIcon name="compare" /><span>换装前后对比</span><small v-if="inpaintCompareActive">对比中</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
         </StudioTooltip>
         <MangaScreenLauncher class="image-tool-entry" variant="row" :source-url="displayResultUrl" :disabled="generationBusy || drawing.importing.value" />
-        <template v-if="displayResultUrl && drawEngine === 'anima'">
-          <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy" @click="$emit('upscale', '4x-UltraSharp')"><ArchiveIcon name="spark" /><span>UltraSharp 放大并重绘</span><small>1.5×</small></button>
-          <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy" @click="$emit('upscale', 'Remacri')"><ArchiveIcon name="spark" /><span>Remacri 纯放大</span><small>1.5×</small></button>
+        <template v-if="resultUpscalers">
+          <template v-for="(method, id) in ANIMA_PIXEL_UPSCALERS" :key="id">
+            <button v-if="resultUpscalers.includes(id)" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy" @click="$emit('upscale', id)">
+              <ArchiveIcon name="spark" /><span>{{ method.label }}</span><small>1.5×</small>
+            </button>
+            <RouterLink v-else class="btn btn-quiet image-tool-action" :to="{ path: '/control', query: { resource: method.resource }, hash: '#control-image-resources' }">
+              <ArchiveIcon name="download" /><span>{{ method.label }}</span><small>准备权重</small>
+            </RouterLink>
+          </template>
         </template>
       </div>
       <p v-if="drawing.error.value" class="image-tools-error" role="alert">{{ drawing.error.value }}</p>
@@ -67,6 +73,7 @@
 
 <script setup lang="ts">
 import { computed, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useInterrogateReadiness } from '@/composables/useInterrogateReadiness'
 import { useDrawingNavigation, useDeferredToolLauncher } from '@/composables/prompt/promptPanelBindings'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -76,11 +83,12 @@ import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import MangaScreenLauncher from '@/components/manga/MangaScreenLauncher.vue'
 import type { AnimaCompositionBindings } from '@/composables/generation/useAnimaComposition'
-import type { AnimaPixelUpscaler } from '@/config/animaHires'
+import { ANIMA_PIXEL_UPSCALERS, type AnimaPixelUpscaler } from '@/config/animaHires'
 
 const props = defineProps<{
   composition: AnimaCompositionBindings
   generationBusy: boolean
+  resultUpscalers: readonly string[] | null
   interrogateBusy: boolean
   interrogateMode: 'caption' | 'tag'
   interrogateAssist: boolean

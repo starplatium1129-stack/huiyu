@@ -94,7 +94,10 @@ impl TaskRuntime {
             "video" => self.video.get_job(&binding, principal).await.ok()?,
             "keyframe" => self.images.get_job(&binding, principal, "keyframe").await.ok()?,
             "anima" => self.images.get_job(&binding, principal, "anima").await.ok()?,
+            "qwen" => self.images.get_job(&binding, principal, "qwen-image").await.ok()?,
+            "moss" => self.images.get_job(&binding, principal, "moss-image").await.ok()?,
             "creative" => self.images.get_job(&binding, principal, "krea2").await.ok()?,
+            "manga" | "lineart" => self.images.get_job(&binding, principal, "manga-screen").await.ok()?,
             _ => return None,
         };
         if snapshot["status"] != "running" || snapshot["unknown"] == true {

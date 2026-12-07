@@ -114,46 +114,98 @@
     </div>
     <p v-if="setupBlockerReason" :id="setupBlockerId" class="setup-hint" role="status">{{ setupBlockerReason }}</p>
     <details v-if="plan && !workspacePending && !isVideo" id="control-image-resources" class="setup-details" :open="typeof route.query.resource === 'string' || route.hash === '#control-image-resources'">
-      <StudioDisclosureSummary><span>更多绘图能力</span><small class="setup-disclosure-hint">自动蒙版 · 高清放大 · 草图 · LoRA</small></StudioDisclosureSummary>
-      <div class="setup-detail-content">
-        <section>
-          <div class="setup-field"><label for="native-resource">选择资源</label><StudioSelect id="native-resource" v-model="resourceId" label="辅助模型与 LoRA" :options="resourceOptions" :disabled="locked" /></div>
-          <template v-if="selectedResource">
-            <p>{{ selectedResource.description }}</p>
-            <dl class="setup-paths">
-              <dt>{{ selectedResource.present ? '文件状态' : '下载规模' }}</dt>
-              <dd>{{ selectedResource.present ? '已存在 · 再次准备将核对摘要' : `${formatSetupBytes(selectedResource.downloadBytes)} · ${selectedResource.fileCount} 个文件` }}</dd>
-              <template v-if="selectedResource.freeBytes !== null"><dt>磁盘空间</dt><dd>需 {{ formatSetupBytes(selectedResource.requiredBytes) }} · 可用 {{ formatSetupBytes(selectedResource.freeBytes) }}</dd></template>
-              <dt>保存路径</dt>
-              <dd><code>{{ selectedResource.path }}</code></dd>
-            </dl>
-            <label class="setup-consent"><input v-model="resourceReviewed" type="checkbox" :disabled="locked" /><span>同意<a :href="selectedResource.sourceUrl" target="_blank" rel="noopener noreferrer">来源</a>与<a :href="selectedResource.licenseUrl" target="_blank" rel="noopener noreferrer">许可</a>并下载</span></label>
-            <p v-if="selectedResource.prepareError" class="setup-error" role="status">{{ selectedResource.prepareError }}</p>
-            <p v-else-if="selectedResource.freeBytes !== null && selectedResource.freeBytes < selectedResource.requiredBytes" role="status">下载和校验所需空间不足。</p>
-            <div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canDownloadResource" @click="downloadResource">{{ selectedResource.present ? '校验并补齐资源' : '准备所选资源' }}</button><button v-if="selectedResource.directory === 'loras' && configured.lorasRoot !== plan.paths.lorasRoot" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillResourcePaths">采用原生 LoRA 目录</button></div>
-            <p v-if="selectedResource.directory === 'loras' && configured.lorasRoot !== plan.paths.lorasRoot">当前使用其他 LoRA 目录，采用后需保存并重启（原文件保留）。</p>
-            <p v-if="operation?.kind === 'download-native-resource' && !running && message" role="status">{{ message }}</p>
-            <small>已有文件不覆盖 · 取消保留续传进度</small>
-          </template>
-        </section>
+      <StudioDisclosureSummary><span>辅助模型与 LoRA</span><small class="setup-disclosure-hint">线稿 · 蒙版 · 放大 · 草图</small></StudioDisclosureSummary>
+      <div class="setup-detail-content setup-resource-grid" data-disclosure-content>
+        <div class="setup-card setup-resource-picker">
+          <div class="setup-field">
+            <div class="setup-card-heading">
+              <label for="native-resource">选择资源</label>
+              <span v-if="selectedResource" class="setup-chip" :data-ready="selectedResource.present">{{ selectedResource.present ? '文件已就绪' : '待准备' }}</span>
+            </div>
+            <StudioSelect id="native-resource" v-model="resourceId" label="辅助模型与 LoRA" :options="resourceOptions" :disabled="locked" />
+          </div>
+          <details v-if="selectedResource" class="setup-extra">
+            <StudioDisclosureSummary>资源说明与保存路径</StudioDisclosureSummary>
+            <div class="setup-resource-info" data-disclosure-content>
+              <p>{{ selectedResource.description }}</p>
+              <code class="setup-resource-path">{{ selectedResource.path }}</code>
+            </div>
+          </details>
+        </div>
+        <div v-if="selectedResource" class="setup-card setup-resource-prep">
+          <dl class="setup-resource-stats">
+            <div v-if="!selectedResource.present"><dt>待下载</dt><dd>{{ formatSetupBytes(selectedResource.downloadBytes) }} <small v-if="selectedResource.ortPending">· 含 ONNX Runtime</small></dd></div>
+            <div><dt>所需空间</dt><dd>{{ formatSetupBytes(selectedResource.requiredBytes) }}</dd></div>
+            <div v-if="selectedResource.freeBytes !== null"><dt>本机可用</dt><dd>{{ formatSetupBytes(selectedResource.freeBytes) }}</dd></div>
+          </dl>
+          <div class="setup-resource-controls">
+            <label class="setup-consent"><input v-model="resourceReviewed" type="checkbox" :disabled="locked" /><span>同意<a :href="selectedResource.sourceUrl" target="_blank" rel="noopener noreferrer">来源</a>与<a :href="selectedResource.licenseUrl" target="_blank" rel="noopener noreferrer">许可</a></span></label>
+            <button class="btn btn-primary btn-sm" type="button" :disabled="!canDownloadResource" @click="downloadResource">{{ selectedResource.present ? '校验并补齐' : '一键准备' }}</button>
+          </div>
+          <p v-if="selectedResource.prepareError" class="setup-error" role="status">{{ selectedResource.prepareError }}</p>
+          <p v-else-if="selectedResource.freeBytes !== null && selectedResource.freeBytes < selectedResource.requiredBytes" class="setup-error" role="status">下载和校验所需空间不足。</p>
+          <small v-else>保留已有文件，下载可续传</small>
+        </div>
+        <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', hash: '#control-interrogate' }">图片反推 · PixAI</RouterLink>
+        <div v-if="selectedResource?.directory === 'loras' && configured.lorasRoot !== plan.paths.lorasRoot" class="setup-resource-notice">
+          <p>当前使用其他 LoRA 目录。采用后需保存并重启。</p>
+          <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillResourcePaths">采用原生 LoRA 目录</button>
+        </div>
+        <p v-if="operation?.kind === 'download-native-resource' && !running && message" class="setup-resource-notice" role="status">{{ message }}</p>
       </div>
     </details>
     <details v-if="plan && !workspacePending" class="setup-details">
       <StudioDisclosureSummary>设备与下载详情</StudioDisclosureSummary>
-      <div class="setup-detail-content">
-        <p v-for="warning in plan.warnings" :key="warning" class="setup-hint">{{ warning }}</p>
-        <section>
-          <h4>设备要求</h4>
-          <dl class="setup-paths">
-            <dt>系统与显卡</dt><dd>{{ runtimeHardwareRequirement }}</dd>
-            <dt>本机内存</dt><dd>{{ plan.hardware.ramBytes === null ? '未知' : formatSetupBytes(plan.hardware.ramBytes) }}</dd>
-          </dl>
-          <ul v-if="plan.reasons.length"><li v-for="reason in plan.reasons" :key="reason">{{ reason }}</li></ul>
-        </section>
-        <section><h4>下载内容</h4><div class="setup-package"><strong>{{ plan.runtime.zeroPython ? '零 Python 原生核心' : 'Python 扩展运行库' }}</strong><span>{{ plan.runtime.installed ? '已就绪' : formatSetupBytes(plan.runtime.downloadBytes) }}</span><small>{{ plan.runtime.label }}</small></div><div v-if="selectedModel" class="setup-package"><strong>{{ modelName }}</strong><span>{{ selectedModel.installed ? '已就绪' : formatSetupBytes(selectedModel.downloadBytes) }}</span><small>{{ selectedModel.zeroPython ? 'GGUF 权重 · 共享编码器 · VAE' : 'transformer · 编码器 · VAE · tokenizer' }}</small></div><p v-if="!plan.supported && !videoDownloadOnly">首次下载 ≤ {{ formatSetupBytes(downloadBytes) }} · 需空间 {{ formatSetupBytes(setupRequiredBytes) }}</p></section>
-        <section><h4>来源与许可</h4><ul class="setup-sources"><li v-for="source in plan.runtime.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}来源，在新窗口打开`">{{ sourceName(source.label) }}</a><a :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="运行库许可，在新窗口打开">许可</a></li></ul><p v-if="selectedModel"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer" aria-label="模型来源，在新窗口打开">模型来源</a> · <a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="模型许可，在新窗口打开">模型许可</a> · <code>{{ selectedModel.revision }}</code></p><small>逐项核对 SHA-256 · 中断可续传</small></section>
-        <section><h4>存放位置</h4><dl class="setup-paths"><template v-for="item in resourcePaths" :key="item.label"><dt>{{ item.label }}</dt><dd><code>{{ item.value }}</code></dd></template></dl></section>
-        <p v-if="plan.runtime.recoveryReady">已发现完整候选，继续准备将直接采用。</p>
+      <div class="setup-detail-content" data-disclosure-content>
+        <div class="setup-detail-grid">
+          <section class="setup-card">
+            <h4>设备要求</h4>
+            <dl class="setup-device-facts">
+              <div><dt>系统与显卡</dt><dd>{{ runtimeHardwareRequirement }}</dd></div>
+              <div><dt>本机内存</dt><dd>{{ plan.hardware.ramBytes === null ? '未知' : formatSetupBytes(plan.hardware.ramBytes) }}</dd></div>
+            </dl>
+            <ul v-if="plan.reasons.length || plan.warnings?.length" class="setup-device-notes">
+              <li v-for="reason in plan.reasons" :key="reason">{{ reason }}</li>
+              <li v-for="warning in plan.warnings" :key="warning">{{ warning }}</li>
+            </ul>
+          </section>
+          <section class="setup-card">
+            <h4>下载内容</h4>
+            <div class="setup-package">
+              <strong>{{ plan.runtime.zeroPython ? '零 Python 原生核心' : 'Python 扩展运行库' }}</strong>
+              <span class="setup-chip" :data-ready="plan.runtime.installed">{{ plan.runtime.installed ? '已就绪' : formatSetupBytes(plan.runtime.downloadBytes) }}</span>
+              <small>{{ plan.runtime.label.replace(/^零 Python 原生核心 · /, '') }}</small>
+            </div>
+            <div v-if="selectedModel" class="setup-package">
+              <strong>{{ modelName }}</strong>
+              <span class="setup-chip" :data-ready="selectedModel.installed">{{ selectedModel.installed ? '已就绪' : formatSetupBytes(selectedModel.downloadBytes) }}</span>
+              <small>{{ selectedModel.zeroPython ? 'GGUF 权重 · 共享编码器 · VAE' : 'transformer · 编码器 · VAE · tokenizer' }}</small>
+            </div>
+            <small v-if="!plan.supported && !videoDownloadOnly">首次下载 ≤ {{ formatSetupBytes(downloadBytes) }} · 需空间 {{ formatSetupBytes(setupRequiredBytes) }}</small>
+            <small v-if="plan.runtime.recoveryReady">已发现完整候选，继续准备将直接采用。</small>
+          </section>
+        </div>
+        <details class="setup-extra setup-technical-details">
+          <StudioDisclosureSummary>来源、许可与文件位置</StudioDisclosureSummary>
+          <div class="setup-detail-grid" data-disclosure-content>
+            <section class="setup-card">
+              <h4>来源与许可</h4>
+              <ul class="setup-sources">
+                <li v-for="source in plan.runtime.sources" :key="source.url">
+                  <a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}来源，在新窗口打开`">{{ sourceName(source.label) }}</a>
+                  <a :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}许可，在新窗口打开`">许可</a>
+                </li>
+                <li v-if="selectedModel"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer" aria-label="模型来源，在新窗口打开">模型来源</a><a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="模型许可，在新窗口打开">许可</a></li>
+              </ul>
+              <small v-if="selectedModel">模型版本 <code>{{ selectedModel.revision }}</code></small>
+              <small>SHA-256 校验 · 支持续传</small>
+            </section>
+            <section class="setup-card">
+              <h4>存放位置</h4>
+              <dl class="setup-paths"><template v-for="item in resourcePaths" :key="item.label"><dt>{{ item.label }}</dt><dd><code>{{ item.value }}</code></dd></template></dl>
+            </section>
+          </div>
+        </details>
       </div>
     </details>
     <details v-if="!videoDownloadOnly" class="setup-details">
@@ -171,6 +223,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUpdate, onUpdated, ref, useId, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { animaUpscaleResourceId } from '@/config/animaHires'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
@@ -275,7 +328,10 @@ function fillSettings() { if (preparedPaths.value && !locked.value) emit('prepar
 let appliedResourceQuery: string | null = null
 watch([() => route.query.resource, locked], ([value, isLocked]) => {
   if (typeof value !== 'string') { appliedResourceQuery = null; return }
-  if (!isLocked && value !== appliedResourceQuery) { resourceId.value = value; appliedResourceQuery = value }
+  if (!isLocked && value !== appliedResourceQuery) {
+    resourceId.value = value === 'manga-line-extraction' ? 'manga-line-extraction-onnx' : animaUpscaleResourceId(value)
+    appliedResourceQuery = value
+  }
 }, { immediate: true })
 let revealedResourceLink = ''
 watch([() => route.fullPath, () => !!plan.value], async () => {
@@ -374,8 +430,33 @@ code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:an
 .setup-details { border-top:1px solid var(--border-soft); padding-top:var(--s-2); }
 .setup-detail-content, .setup-detail-content section, .setup-import { display:grid; gap:var(--s-3); }
 .setup-detail-content { padding-block:var(--s-4); }
-.setup-detail-content section + section { border-top:1px solid var(--border-soft); padding-top:var(--s-4); }
-.setup-package { display:grid; grid-template-columns:1fr auto; gap:var(--s-1) var(--s-3); }
+.setup-detail-content > section + section { border-top:1px solid var(--border-soft); padding-top:var(--s-4); }
+.setup-detail-grid, .setup-resource-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-3); }
+.setup-card { display:grid; align-content:start; gap:var(--s-3); min-inline-size:0; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
+.setup-card h4 { font-size:var(--fs-label-sm); }
+.setup-resource-grid { grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+.setup-resource-picker:only-child, .setup-resource-notice { grid-column:1 / -1; }
+.setup-card-heading, .setup-resource-controls, .setup-resource-notice { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
+.setup-chip { width:max-content; padding:var(--s-1) var(--s-2); border-radius:var(--r-pill); background:var(--bg-elevated); color:var(--text-secondary); font-size:var(--fs-label-xs); font-variant-numeric:tabular-nums; align-self:start; }
+.setup-chip[data-ready='true'] { color:var(--success-text); }
+.setup-resource-info, .setup-device-notes, .setup-resource-notice { font-size:var(--fs-label-sm); }
+.setup-resource-stats { display:flex; flex-wrap:wrap; gap:var(--s-2) var(--s-5); margin:0; }
+.setup-resource-stats dt, .setup-device-facts dt { color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.setup-resource-stats dd, .setup-device-facts dd { margin:0; min-inline-size:0; overflow-wrap:anywhere; }
+.setup-resource-stats dd { margin-block-start:var(--s-1); font-size:var(--fs-body); font-weight:600; font-variant-numeric:tabular-nums; }
+.setup-resource-controls { border-block-start:1px solid var(--border-soft); padding-block-start:var(--s-3); }
+.setup-resource-controls .setup-consent { font-size:var(--fs-label-sm); }
+.setup-extra { border-block-start:1px solid var(--border-soft); padding-block-start:var(--s-1); }
+.setup-extra > :deep(summary) { color:var(--text-secondary); font-size:var(--fs-label-sm); }
+.setup-resource-info { display:grid; gap:var(--s-2); padding-block-start:var(--s-2); }
+.setup-technical-details > .setup-detail-grid { padding-block-start:var(--s-2); }
+.setup-device-facts { display:grid; gap:var(--s-2); margin:0; }
+.setup-device-facts > div { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:var(--s-2) var(--s-3); align-items:baseline; }
+.setup-device-notes { margin:0; padding-inline-start:var(--s-4); }
+.setup-device-notes li + li { margin-block-start:var(--s-1); }
+.setup-package { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--s-1) var(--s-3); }
+.setup-package + .setup-package { border-block-start:1px solid var(--border-soft); padding-block-start:var(--s-2); }
+.setup-package strong { overflow-wrap:anywhere; }
 .setup-package small { grid-column:1 / -1; }
 .setup-sources { list-style:none; display:grid; gap:var(--s-2); padding:0; margin:0; }
 .setup-sources li { display:flex; justify-content:space-between; gap:var(--s-3); }
@@ -391,5 +472,10 @@ code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:an
 .inference-setup a:not(.btn) { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 @media(forced-colors:active) { .inference-setup :is(#native-setup-title,.setup-primary):focus-visible { outline:2px solid Highlight; outline-offset:2px; } }
 @media(max-width:768px) { .setup-fields, .setup-paths { grid-template-columns:minmax(0,1fr); } .setup-status { flex-wrap:wrap; } .setup-location { align-items:flex-start; flex-wrap:wrap; } .setup-budget { width:100%; } }
-@container(max-width:640px) { .inference-setup { grid-template-columns:1fr; } .setup-model-choice, .setup-location { grid-column:1; } .setup-fields { grid-template-columns:1fr; } }
+@container(max-width:640px) {
+  .inference-setup, .setup-fields, .setup-resource-grid, .setup-detail-grid { grid-template-columns:minmax(0,1fr); }
+  .setup-model-choice, .setup-location { grid-column:1; }
+  .setup-disclosure-hint { display:none; }
+  .setup-disclosure-hint + :deep(.studio-disclosure-chevron) { margin-inline-start:auto; }
+}
 </style>

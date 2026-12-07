@@ -42,6 +42,18 @@ def emit(stream, job_id, event, **values):
     stream.write(json.dumps({"id": job_id, "event": event, **values}, ensure_ascii=False) + "\n")
     stream.flush()
 
+def pipe_png_enabled(stream):
+    return os.environ.get("HUIYU_RESULT_PNG_PIPE") == "1" and hasattr(stream, "buffer")
+
+
+def emit_png(stream, job_id, png, **values):
+    if not 0 < len(png) <= 32 * 1024 * 1024:
+        raise WorkerError("INVALID_MODEL_OUTPUT", "PNG result exceeds the transport limit")
+    emit(stream, job_id, "result", pngBytes=len(png), **values)
+    # Complete the frame even if a cancellation arrives during the write.
+    stream.buffer.write(png)
+    stream.buffer.flush()
+
 
 class WorkerError(Exception):
     """Known failures shared by native workers, adapters and optional manga stages."""

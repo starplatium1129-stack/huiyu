@@ -174,7 +174,7 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
         }
     })?;
     if value["executionRevision"] != REVISION || value["upscaler"] != upscaler
-        || value["width"] != width || value["height"] != height || value["weightsCacheHit"] != false
+        || value["width"] != width || value["height"] != height
     {
         return None;
     }
@@ -184,7 +184,7 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
     let tile_count = value["tileCount"].as_u64().filter(|tiles| (1..=4096).contains(tiles));
     Some(json!({"upscaler":upscaler,"device":device,"sourceWidth":source_side("sourceWidth")?,
         "sourceHeight":source_side("sourceHeight")?,"width":width,"height":height,"upscaleModelSha256":sha,
-        "elapsedSeconds":elapsed,"tileSize":tile_size,"tileCount":tile_count,"weightsCacheHit":false,
+        "elapsedSeconds":elapsed,"tileSize":tile_size,"tileCount":tile_count,"weightsCacheHit":value["weightsCacheHit"].as_bool()?,
         "executionRevision":REVISION,"performanceVerified":false}))
 }
 
@@ -201,6 +201,9 @@ fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
     ) {
         result["runner"] = json!("sd-cpp");
         result["hiresFix"] = json!(true);
+        if value["hiresOnly"] == true {
+            result["hiresOnly"] = json!(true);
+        }
         result["hiresUpscaler"] = json!(upscaler);
         result["hiresScale"] = json!(scale);
         result["hiresWidth"] = json!(width);
@@ -214,35 +217,15 @@ fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
 // Optional evidence must neither break legacy workers nor forward arbitrary worker data.
 // Missing/malformed evidence stays visibly unverified; image/protocol checks are unchanged.
 pub(super) fn capture(value: &Value) -> Value {
+    if value["operation"] == "anima-pixel-upscale" && value["hiresOnly"] == true && value["hiresUpscaler"] == "Remacri"
+        && let Some(spec) = value["adapter"].as_str().and_then(super::adapters::model)
+    {
+        let mut result = json!({"operation":"anima-pixel-upscale"});
+        capture_sd_cpp_hires(spec, value, &mut result);
+        return result;
+    }
     if value["operation"] == "moss-upscale" {
         return super::moss::upscale(value).unwrap_or_else(|| json!({"status":"unverified","reason":"invalid-moss-upscale"}));
-    }
-    if value["processor"] == "manga-screen"
-        && matches!(value["device"].as_str(), Some("cpu" | "cuda+cpu"))
-        && value["sourceRevision"] == "d0eb8dcc6c45274e3eee118ff0dabe05b56039b9"
-    {
-        let mut result = json!({"processor":"manga-screen","sourceRevision":value["sourceRevision"],"device":value["device"],
-            "validation":"待主力机验证","generationVerified":false,"performanceVerified":false});
-        if let Some(timings) = super::execution::manga(&value["timings"]) { result["timings"] = timings; }
-        if matches!(
-            value["rewrite"]["adapter"].as_str(),
-            Some("qwen-image-2.1" | "qwen-image-2.1-turbo" | "qwen-image-2.1-manga-int8")
-        ) {
-            result["rewrite"] = capture(&value["rewrite"]);
-        }
-        let line = &value["lineart"];
-        if line["model"] == "manga-line-extraction"
-            && matches!(line["device"].as_str(), Some("cpu" | "cuda"))
-            && line["sourceRevision"] == "6ec136d5332180b65476e62c2558f2873d5d936a"
-            && line["modelSha256"]
-                .as_str()
-                .is_some_and(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
-        {
-            result["lineart"] = json!({"model":"manga-line-extraction","device":line["device"],
-                "sourceRevision":line["sourceRevision"],"modelSha256":line["modelSha256"],"validation":"待主力机验证"});
-            if line["resultReused"].is_boolean() { result["lineart"]["resultReused"] = line["resultReused"].clone(); }
-        }
-        return result;
     }
     if let Some((id, spec)) = value["adapter"]
         .as_str()
@@ -271,6 +254,31 @@ pub(super) fn capture(value: &Value) -> Value {
                 {
                     result["quantization"] = json!("w8a8-int8");
                     result["animaPrepacked"] = json!(packed);
+                }
+                if value["prewarmed"].is_boolean() {
+                    result["prewarmed"] = value["prewarmed"].clone();
+                }
+                if let Some(budget) = value["vramBudgetGiB"].as_u64().filter(|n| (1..=64).contains(n)) {
+                    result["vramBudgetGiB"] = json!(budget);
+                }
+                if spec["family"] == "moss-image" {
+                    if matches!(value["mossWeightPlacement"].as_str(), Some("resident" | "staged" | "disk")) {
+                        result["mossWeightPlacement"] = value["mossWeightPlacement"].clone();
+                    }
+                    if let Some(seconds) = value["mossWeightIdleSeconds"].as_u64().filter(|n| (1..=60).contains(n)) {
+                        result["mossWeightIdleSeconds"] = json!(seconds);
+                    }
+                }
+                if spec["family"] == "anima" {
+                    if matches!(value["inpaintMode"].as_str(), Some("manual" | "clipseg")) {
+                        result["inpaintMode"] = value["inpaintMode"].clone();
+                    }
+                    if let Some(strength) = value["rcasStrength"].as_f64().filter(|n| (0.0..=1.0).contains(n)) {
+                        result["rcasStrength"] = json!(strength);
+                    }
+                    if value["samplingRevision"] == "anima-python-flowmatch-v1" {
+                        result["samplingRevision"] = value["samplingRevision"].clone();
+                    }
                 }
             }
             if spec["family"] == "anima" && super::adapters::is_sd_cpp(spec)

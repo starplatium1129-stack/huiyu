@@ -3,7 +3,7 @@
     <div class="manga-field"><span>线稿来源</span><StudioSelect v-model="mode" label="线稿来源" :disabled="disabled" :options="sources" /></div>
     <template v-if="mode === 'auto'">
       <p v-if="!status?.lineart.available" class="manga-hint">{{ status?.lineart.unavailableReason || '线稿模型尚未就绪' }}</p>
-      <RouterLink v-if="status && !status.lineart.available && !disabled" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'manga-line-extraction' }, hash: '#control-setup' }">准备漫画线稿模型</RouterLink>
+      <RouterLink v-if="status && !status.lineart.available && !disabled" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: status.lineart.resourceId }, hash: '#control-image-resources' }">准备漫画线稿和 ONNX Runtime</RouterLink>
       <button class="btn btn-ghost btn-sm" type="button" :disabled="disabled || !!extractionIssue" @click="emit('extract')"><ArchiveIcon name="spark" />仅提取线稿</button>
       <p v-if="extractionIssue && status?.lineart.available" class="manga-hint" role="status">{{ extractionIssue }}</p>
     </template>

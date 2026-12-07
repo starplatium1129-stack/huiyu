@@ -3,7 +3,7 @@
   <div class="stage-slot">
     <div class="canvas-heading"><div><ArchiveIcon name="image" /><strong>{{ displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong><span v-if="sceneTitle && !displayResultUrl">场景参考</span></div><button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button></div>
     <Transition name="stage-beam">
-      <BorderBeam v-if="generationBusy || waitingForResult" class="canvas-generation-beam"
+      <BorderBeam v-if="showActivity && texturesEnabled" class="canvas-generation-beam"
         :duration="8.8" :border-width="1.1" color-variant="dual" :glow="true" border-radius="var(--r-xl)" />
     </Transition>
     <div ref="canvasViewport" class="stage-viewport" data-route-arrive tabindex="-1" role="group" aria-label="绘制画布">
@@ -40,26 +40,22 @@
         </div>
         <div v-else-if="generationError" class="stage-idle" role="alert">
           <div class="stage-placeholder-title">生成中断</div>
-          <button class="btn btn-ghost" type="button" @click="$emit('openRecovery')">查看恢复选项</button>
-          <div class="stage-placeholder-copy">
-            请检查参数或连接后重试。
-            <span class="stage-error-detail">（{{ generationError }}）</span>
-          </div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary" type="button" @click="$emit('generate')">重新生成</button>
+            <button class="btn btn-primary" type="button" @click="$emit('openRecovery')">查看恢复选项</button>
             <!-- F2：本次失败不毁掉上一张未入册成片——它还在暂存里，一键找回 -->
             <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">
               找回上一张成片
             </button>
           </div>
+          <details class="stage-error-detail">
+            <summary>错误详情</summary>
+            <p>{{ generationError }}</p>
+          </details>
         </div>
         <div v-else-if="generationStopped" class="stage-idle">
-          <div class="stage-placeholder-title">生成已暂停</div>
-          <div class="stage-placeholder-copy">
-            随时可继续生成。
-          </div>
+          <div class="stage-placeholder-title">已停止生成</div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary" type="button" @click="$emit('generate')">继续生成</button>
+            <button class="btn btn-primary" type="button" @click="$emit('generate')">重新生成</button>
             <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">
               找回上一张成片
             </button>
@@ -84,15 +80,17 @@
     </Transition>
 
     <!-- The same fine-line orbit stays mounted through breakup, waiting and formation. -->
-    <div v-if="(generationBusy || waitingForResult || textureMotionActive || forming) && !retryingResult && !coveringResult"
+    <div v-if="texturesEnabled && (showActivity || textureMotionActive || forming) && !stopping && !retryingResult && !coveringResult"
       class="stage-generation-orbit" :class="{ 'is-forming': forming && !textureMotionActive }">
       <GenerationParticles ref="generationOrbit" :progress="stageProgress" :palette="generationPalette" />
     </div>
 
     <Transition name="stage-feedback">
-      <span v-if="waitingForResult && !generationBusy" class="stage-generation-feedback" role="status">
-        {{ retryingResult ? '正在重新读取成片…' : '正在读取成片…' }}
-      </span>
+      <div v-if="stageStatus" class="stage-generation-feedback" :data-stopping="stopping || undefined"
+        :role="generationBusy ? undefined : 'status'" :aria-hidden="generationBusy || undefined">
+        <ArchiveIcon :name="stopping ? 'stop' : generationBusy ? 'spark' : 'image'" />
+        <span>{{ stageStatus }}</span>
+      </div>
     </Transition>
 
     <!-- Result image -->
@@ -123,7 +121,7 @@
         </div>
       </div>
       <div v-if="!generationBusy && !waitingForResult && !inpaintCompareActive && failedResultUrl !== displayResultUrl" class="result-reading-feedback" role="status"><ArchiveIcon name="image" /><span>正在读取成片…</span></div>
-      <div v-if="focusBurstActive" class="fx-focus-lines is-bursting" aria-hidden="true" @animationend="clearFocusBurst" />
+      <div v-if="focusBurstActive" class="stage-result-arrival" aria-hidden="true" @animationend="clearFocusBurst" />
     </div>
     </div>
     <DirectorResultTools
@@ -269,6 +267,18 @@ function fitResult(image: HTMLImageElement) {
 const revealedResults = ref(new Set<string>())
 const waitingForResult = computed(() => retryingResult.value || Boolean(props.displayResultUrl && props.displayResultUrl === props.resultRevealUrl
   && !props.inpaintCompareActive && !revealedResults.value.has(props.displayResultUrl) && failedResultUrl.value !== props.displayResultUrl))
+const stopping = computed(() => props.generation.phase === 'cancelling')
+const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
+  : waitingForResult.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
+const activityNeeded = computed(() => !stopping.value && !retryingResult.value && (props.generationBusy || waitingForResult.value))
+// Show the task immediately. A quick transition should not flash the particle loop.
+const showActivity = ref(false)
+watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanup) => {
+  if (!visible) { showActivity.value = false; return }
+  const timer = setTimeout(() => { showActivity.value = true }, 180)
+  onCleanup(() => clearTimeout(timer))
+}, { immediate: true, flush: 'sync' })
+watch(stopping, value => { if (value) stopTextureMotion() }, { flush: 'sync' })
 const stageProgress = computed(() => waitingForResult.value ? null : props.generation.progress)
 const tiltEnabled = ref(true)
 const restingResult = computed(() => tiltEnabled.value && canAnimate.value && !!loadedResultUrl.value && !props.generationBusy && !waitingForResult.value && !forming.value

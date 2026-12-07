@@ -132,6 +132,7 @@ function useControlNavigation(imageProvider: Ref<'native' | 'remote' | 'comfy' |
     const id = route.hash.slice(1) || (typeof route.query.section === 'string' ? route.query.section : '')
     if (controlSections.some(section => section.id === id)) return id
     if (aliases[id]) return aliases[id]
+    if (route.query.resource === 'pixai') return 'control-interrogate'
     if (route.query.model || route.query.resource) return 'control-setup'
     if (route.query.engine === 'native') return 'control-setup'
     if (route.query.engine) return ['sd', 'video'].includes(String(route.query.engine)) || imageProvider.value === 'comfy' ? 'control-services' : 'control-setup'

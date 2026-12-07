@@ -7,7 +7,7 @@ import type { ResultRestoreOwner } from '@/composables/generation/animaSessionCo
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
-import { ANIMA_HIRES_PRESET, type AnimaPixelUpscaler } from '@/config/animaHires'
+import { animaResultUpscaleSettings, type AnimaPixelUpscaler } from '@/config/animaHires'
 import { animaArtistTag } from '@/config/artistStyles'
 import { CHAR_PROMPT, LIGHTING, SHOT, STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
@@ -397,7 +397,7 @@ async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpsca
       prompt: recipe.prompt, negative: recipe.negative, modelId: recipe.modelId, profileId: recipe.profileId,
       loraId: recipe.loraId, loraStrength: recipe.loraStrength, character: recipe.character,
       width, height, steps: recipe.steps, cfg: recipe.cfg, seed: recipe.seed,
-      ...ANIMA_HIRES_PRESET, hiresUpscaler: method, hiresOnly: true, initImage: uploaded.name, teaCache: false,
+      ...animaResultUpscaleSettings(method), initImage: uploaded.name,
     },
   }
 }

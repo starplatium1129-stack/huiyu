@@ -305,16 +305,16 @@
             />
             <TaskMediaDownload v-if="job.status === 'succeeded' && job.resultUrl" class="btn btn-ghost btn-block" :src="job.resultUrl">下载这段故事 · MP4</TaskMediaDownload>
             <p v-if="job.needsReview" class="video-inline-message warning" role="status">{{ job.error || '任务状态尚待确认，请到任务中心核对现有任务与已保存结果。' }}</p>
-            <p v-else-if="job.status === 'cancelled'" class="video-install-note">任务已取消。镜头描述和输入画面仍在，可以调整后重新生成。</p>
+            <p v-else-if="job.status === 'cancelled'" class="video-install-note">已停止生成，镜头描述和输入画面仍在。</p>
+            <p v-else-if="cancelling || job.status === 'cancelling'" class="video-install-note" role="status">{{ cancelling ? '正在发送停止请求…' : '已收到停止请求，正在等待本机确认。' }}</p>
             <p v-else-if="job.status === 'queued'" class="video-install-note">镜头已进入队列，等待本机开始处理。</p>
-            <p v-else-if="job.status === 'cancelling'" class="video-install-note">正在等待本机停止任务，完成后可以重新生成。</p>
-            <div v-if="!job.needsReview && (job.status === 'queued' || job.status === 'running' || job.status === 'cancelling')" class="video-progress" :data-indeterminate="progressPercent === null || undefined" role="progressbar" aria-label="视频生成进度" :aria-valuenow="progressPercent ?? undefined" :aria-valuetext="progressPercent === null ? jobStatusLabel : undefined" aria-valuemin="0" aria-valuemax="100">
+            <div v-if="!job.needsReview && !cancelling && (job.status === 'queued' || job.status === 'running')" class="video-progress" :data-indeterminate="progressPercent === null || undefined" role="progressbar" aria-label="视频生成进度" :aria-valuenow="progressPercent ?? undefined" :aria-valuetext="progressPercent === null ? jobStatusLabel : undefined" aria-valuemin="0" aria-valuemax="100">
               <i :style="progressPercent === null ? undefined : { '--progress': progressPercent + '%' }"></i>
             </div>
-            <p v-if="!job.needsReview && job.status === 'running'" class="video-job-eta">
+            <p v-if="!job.needsReview && !cancelling && job.status === 'running'" class="video-job-eta">
               <span v-if="progressPercent !== null">{{ progressPercent }}% · </span>已 {{ formatSeconds(job.elapsedSeconds) }}<span v-if="job.estimatedSeconds"> / 预估 {{ formatSeconds(job.estimatedSeconds) }}</span>
             </p>
-            <p v-if="progressWarning" class="video-inline-message" :class="progressWarning.level === 'danger' ? 'error' : 'warning'">
+            <p v-if="progressWarning && !cancelling" class="video-inline-message" :class="progressWarning.level === 'danger' ? 'error' : 'warning'">
               {{ progressWarning.text }}
             </p>
             <div v-if="jobErrorReport" class="video-inline-message error" role="alert">
@@ -325,12 +325,13 @@
               </details>
             </div>
             <button
-              v-if="!job.needsReview && (job.status === 'queued' || job.status === 'running')"
-              class="btn btn-danger btn-block"
+              v-if="!job.needsReview && (job.status === 'queued' || job.status === 'running' || job.status === 'cancelling')"
+              class="btn btn-block" :class="job.status === 'cancelling' ? 'btn-ghost' : 'btn-danger'"
               type="button"
-              :disabled="cancelling || jobSelectionPending || selectedJobReading"
-              @click="cancelJob"
-            >{{ cancelling ? '正在取消…' : '取消任务' }}</button>
+              :aria-disabled="cancelling || jobSelectionPending || selectedJobReading || job.status === 'cancelling' && jobReading || undefined"
+              :aria-busy="cancelling || job.status === 'cancelling' && jobReading || undefined"
+              @click="!(cancelling || jobSelectionPending || selectedJobReading) && (job.status === 'cancelling' ? refreshJob() : cancelJob())"
+            >{{ cancelling ? '正在请求停止…' : job.status === 'cancelling' ? '核对停止状态' : '停止任务' }}</button>
             <button v-if="job.needsReview" class="btn btn-ghost btn-block" type="button" :disabled="jobReading || jobSelectionPending || selectedJobReading" @click="refreshJob">{{ jobReading ? '正在读取状态…' : '重新读取状态' }}</button>
             <button class="btn btn-ghost btn-block" type="button" @click="openTaskCenter">{{ job.needsReview ? '到任务中心核对' : '在任务中心查看' }}</button>
           </template>

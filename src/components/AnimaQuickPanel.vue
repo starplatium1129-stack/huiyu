@@ -10,7 +10,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
-import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
+import { ANIMA_HIRES_PRESET, ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import { kreaStyleLoraLabel } from '@/config/kreaStyleLoraLabels'
 import { KREA_STYLE_RECIPES } from '@/config/kreaStyleRecipes'
 
@@ -285,8 +285,8 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
           </p>
           <p v-if="native && hiresFix && hiresUpscaler === '4x-UltraSharp'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</p>
           <p v-if="native && hiresFix && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">优先使用 Remacri 纯放大，缺少权重时使用 Latent 重绘。</p>
-          <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'ultrasharp-4x' }, hash: '#control-setup' }">准备 UltraSharp 高清放大</RouterLink>
-          <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'remacri-4x' }, hash: '#control-setup' }">准备 Remacri 高清放大</RouterLink>
+          <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource }, hash: '#control-image-resources' }">准备 UltraSharp 高清放大</RouterLink>
+          <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">准备 Remacri 高清放大</RouterLink>
         </div>
       </details>
 

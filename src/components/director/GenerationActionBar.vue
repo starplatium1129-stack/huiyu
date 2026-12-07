@@ -1,67 +1,60 @@
 <template>
   <!-- 桌面常驻侧栏；窄窗口独立吸附于整个编辑区，保留尺寸、生成与停止。 -->
   <div ref="generationBar" class="gen-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics :data-docked="docked || undefined" role="group" aria-label="出图尺寸与生成">
-    <GenerationSizePicker v-if="showSize" class="gen-bar-size" compact v-bind="{ engine, size, animaSizes, busy, customSize }" @update:size="$emit('update:size', $event)" />
-    <div class="gen-bar-meta">
-      <div class="gen-bar-status">
-        <span role="status"><ArchiveIcon :name="busy ? 'spark' : error || !online || blockedReason || presentation.needsReview ? 'warning' : 'success'" />{{ statusSummary }}</span>
-        <button v-if="presentation.phase === 'cancelling'" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">查看任务</button>
-        <button v-if="presentation.needsReview" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
-        <RouterLink v-if="!online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine } }" aria-label="检查绘图配置">检查配置</RouterLink>
-        <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">准备角色包</RouterLink>
-      </div>
-      <small v-if="!showSize">{{ size.replace('x', ' × ') }}</small>
+    <div v-if="showSize" class="gen-bar-size">
+      <GenerationSizePicker compact v-bind="{ engine, size, animaSizes, busy, customSize }" @update:size="$emit('update:size', $event)" />
     </div>
-    <!-- 输入校验原因仍常显；离线原因已与恢复入口合并，不重复占一行。 -->
-    <span v-if="online && blockedReason && !busy" class="gen-bar-blocked" role="status">{{ blockedReason }}</span>
     <div class="gen-bar-actions">
-      <StudioTooltip :anchor="!busy" :content="presentation.needsReview ? '核对现有任务与已保存结果' : busy ? presentation.phase === 'cancelling' ? presentation.message : '停止当前绘制' : unavailableReason || (connected === false ? readinessText : '') || '生成当前画面'">
+      <StudioTooltip :anchor="actionDisabled" :content="actionTooltip">
         <button
-          ref="generationAction"
           :data-testid="engine === 'sd' ? 'sd-generate' : 'anima-generate'"
           class="btn generation-action studio-press-ripple"
-          :class="{ 'is-drawing': busy, 'is-cancelling': cancellationPending }"
           :data-state="status"
           type="button"
           :aria-label="actionLabel"
           :aria-disabled="cancellationPending || undefined"
           :aria-busy="cancellationPending || undefined"
-          :disabled="!busy && !presentation.needsReview && (!online || !!blockedReason)"
+          :disabled="actionDisabled"
           @click.capture="pressRipple"
           @click="activate"
         >
-          <span class="generation-action-surface" aria-hidden="true"><span class="generation-action-face" /></span>
-          <span class="generation-action-content">
-            <span class="generation-action-label">
-              <span class="generation-action-icon-slot" aria-hidden="true">
-                <Transition name="gen-icon-swap">
-                  <ArchiveIcon :key="actionIcon" :name="actionIcon" />
-                </Transition>
-              </span>
-              <span class="generation-action-text-slot">
-                <Transition name="gen-label-swap">
-                  <span :key="actionText" class="generation-action-text">{{ actionText }}</span>
-                </Transition>
-              </span>
-            </span>
-            <Transition name="gen-progress-fade">
-              <strong v-if="busy && progressValue !== null" class="generation-percent" aria-hidden="true">{{ progressValue }}%</strong>
+          <span class="generation-action-icon" aria-hidden="true">
+            <Transition name="gen-icon-swap">
+              <ArchiveIcon :key="status" :name="action.icon" />
             </Transition>
-            <Transition name="gen-progress-fade">
-              <span v-if="busy" class="generation-track" :class="{ 'is-indeterminate': progressValue === null }" aria-hidden="true"><i :style="{ '--generation-progress': progressValue === null ? 1 : progressValue / 100 }" /></span>
+            <span v-if="cancellationPending" class="generation-stop-spinner" />
+          </span>
+          <span class="generation-action-caption" aria-hidden="true">
+            <Transition name="gen-label-swap">
+              <span :key="status">{{ action.text }}</span>
             </Transition>
+          </span>
+          <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true">{{ progressValue }}%</strong>
+          <span class="generation-track" :data-visible="showProgress || undefined" aria-hidden="true">
+            <span v-if="showProgress && progressValue === null" class="generation-track-sweep" />
+            <span v-else-if="showProgress" class="generation-track-fill" :style="{ '--generation-progress': (progressValue ?? 0) / 100 }" />
           </span>
         </button>
       </StudioTooltip>
-
     </div>
-    <progress v-if="busy" class="sr-only" :value="progressValue ?? undefined" max="100" aria-label="当前绘制进度" />
+    <div class="gen-bar-meta">
+      <div class="gen-bar-status">
+        <span role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
+        <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">查看任务</button>
+        <button v-else-if="presentation.needsReview" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
+        <RouterLink v-if="!online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine } }" aria-label="检查绘图配置">检查配置</RouterLink>
+        <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">准备角色包</RouterLink>
+      </div>
+      <small v-if="!showSize">{{ size.replace('x', ' × ') }}</small>
+    </div>
+    <span v-if="online && blockedReason && !busy" class="gen-bar-blocked" role="status">{{ blockedReason }}</span>
+    <progress v-if="showProgress" class="sr-only" :value="progressValue ?? undefined" max="100" aria-label="当前绘制进度" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
-import { useResizeObserver, useEventListener } from '@vueuse/core'
+import { computed, onActivated, onDeactivated, ref } from 'vue'
+import { useResizeObserver } from '@vueuse/core'
 import { usePressRipple } from '@/composables/usePressRipple'
 import type { AnimaSizeLimits } from '@/types/anima'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -99,36 +92,59 @@ const props = defineProps<{
   blockedReason?: string
 }>()
 
-const status = computed(() => props.busy ? 'loading' : props.presentation.needsReview ? 'review' : props.error ? 'error'
-  : props.presentation.completed && props.hasResult && !props.stopped ? 'success' : 'idle')
-const pressRipple = usePressRipple(() => !props.busy && !props.presentation.needsReview)
-const cancellationPending = computed(() => props.presentation.phase === 'cancelling' && !props.presentation.canRetryCancellation)
-const actionText = computed(() => props.busy && props.presentation.phase === 'cancelling' ? props.presentation.canRetryCancellation ? '重试停止' : '正在停止…'
-  : props.busy && props.presentation.phase === 'preparing' ? '取消准备' : ({ idle: '生成图片', loading: '停止绘制', success: '继续生成', error: '重试生成', review: '重新查询' })[status.value])
-const actionLabel = computed(() => status.value === 'success' ? '继续生成图片' : actionText.value)
-const actionIcon = computed(() => ({ idle: 'spark', loading: 'close', success: 'success', error: 'refresh', review: 'info' } as const)[status.value])
+const actions = {
+  idle: { text: '生成图片', icon: 'spark' },
+  preparing: { text: '取消准备', icon: 'stop' },
+  drawing: { text: '停止生成', icon: 'stop' },
+  cancelling: { text: '正在停止…', icon: 'stop' },
+  'retry-stop': { text: '重试停止', icon: 'refresh' },
+  stopped: { text: '生成图片', icon: 'spark' },
+  success: { text: '继续生成', icon: 'success' },
+  error: { text: '重试生成', icon: 'refresh' },
+  review: { text: '重新查询', icon: 'info' },
+} as const
+const cancelling = computed(() => props.presentation.phase === 'cancelling')
+const cancellationPending = computed(() => cancelling.value && !props.presentation.canRetryCancellation)
+const status = computed<keyof typeof actions>(() => {
+  if (cancelling.value) return cancellationPending.value ? 'cancelling' : 'retry-stop'
+  if (props.presentation.needsReview) return 'review'
+  if (props.busy) return props.presentation.phase === 'preparing' ? 'preparing' : 'drawing'
+  if (props.stopped || props.presentation.phase === 'cancelled') return 'stopped'
+  if (props.error) return 'error'
+  return props.presentation.completed && props.hasResult ? 'success' : 'idle'
+})
+const action = computed(() => actions[status.value])
+const actionLabel = computed(() => status.value === 'success' ? '继续生成图片' : action.value.text)
+const actionDisabled = computed(() => !props.busy && !cancelling.value && !props.presentation.needsReview && (!props.online || !!props.blockedReason))
+const pressRipple = usePressRipple(() => !props.busy && !cancelling.value && !props.presentation.needsReview)
 const missingCharacter = computed(() => props.blockedReason?.startsWith('缺少角色 LoRA'))
-const statusSummary = computed(() => props.busy || props.presentation.needsReview ? props.presentation.message : !props.online ? props.provider === 'native' ? '原生配置待检查' : '服务未连接'
-  : props.error ? '绘制未完成' : props.stopped ? '已停止' : status.value === 'success' ? '绘制完成'
+const statusSummary = computed(() => cancelling.value ? props.presentation.message || '正在等待停止确认…'
+  : status.value === 'review' ? props.presentation.message || '任务状态待确认'
+  : props.busy ? props.presentation.message || '正在绘制…' : status.value === 'stopped' ? props.presentation.message || '已停止生成'
+  : !props.online ? props.provider === 'native' ? '原生配置待检查' : '服务未连接'
+  : props.error ? '绘制未完成' : status.value === 'success' ? '绘制完成'
   : props.blockedReason ? '待补充设置' : props.connected === false ? '生成时启动服务' : '准备就绪')
-const unavailableReason = computed(() => !props.online ? props.readinessText || '绘图配置待检查' : props.blockedReason || '')
+const statusIcon = computed(() => {
+  if (status.value === 'retry-stop' || status.value === 'review') return 'warning'
+  if (cancelling.value || status.value === 'stopped') return 'stop'
+  if (props.busy) return 'spark'
+  return props.error || !props.online || props.blockedReason ? 'warning' : 'success'
+})
+const actionTooltip = computed(() => {
+  if (cancelling.value) return props.presentation.message || action.value.text
+  if (status.value === 'review') return '核对现有任务与已保存结果'
+  if (props.busy) return ''
+  if (!props.online) return props.readinessText || '绘图配置待检查'
+  return props.blockedReason || (props.connected === false ? props.readinessText : '') || '生成当前画面'
+})
+const showProgress = computed(() => status.value === 'preparing' || status.value === 'drawing')
 const progressValue = computed(() => props.presentation.progress === null ? null : Math.round(props.presentation.progress * 100))
 function activate() {
   if (cancellationPending.value) return
-  if (props.presentation.needsReview) props.presentation.review()
-  else if (props.busy) emit('cancel')
+  if (status.value === 'review') props.presentation.review()
+  else if (cancelling.value || props.busy) emit('cancel')
   else emit('generate')
 }
-const generationAction = ref<HTMLButtonElement | null>(null)
-let captureMorph: typeof import('@/utils/generationControlMorph')['captureGenerationMorph'] | undefined
-let cancelMorph: typeof import('@/utils/generationControlMorph')['cancelGenerationMorph'] | undefined
-void import('@/utils/generationControlMorph').then(module => { captureMorph = module.captureGenerationMorph; cancelMorph = module.cancelGenerationMorph })
-watch([actionText, () => props.busy], () => { const finish = captureMorph?.(generationAction.value); if (finish) void nextTick(finish) })
-const settleMorph = () => cancelMorph?.(generationAction.value)
-useEventListener(document, 'visibilitychange', () => { if (document.hidden) settleMorph() })
-useEventListener(window, 'atelier:motion-preference', settleMorph)
-useEventListener(window.matchMedia('(prefers-reduced-motion: reduce)'), 'change', settleMorph)
-onDeactivated(settleMorph); onBeforeUnmount(settleMorph)
 
 const emit = defineEmits<{
   'update:size': [value: string]
@@ -146,7 +162,3 @@ useResizeObserver(() => sizeActive.value ? generationBar.value : null, ([entry])
 onActivated(() => { sizeActive.value = true })
 onDeactivated(() => { sizeActive.value = false })
 </script>
-
-<style scoped>
-.generation-track:not(.is-indeterminate) i { transform:scaleX(var(--generation-progress,0)); }
-</style>

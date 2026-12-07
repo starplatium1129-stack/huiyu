@@ -1,4 +1,4 @@
-import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
+import { ANIMA_HIRES_PRESET, animaResultSize } from '@/config/animaHires'
 import type { KreaStyleLoraSelection } from '@/types/generation'
 import type { SDParams } from '@/utils/promptBuilderPersistence'
 import type { HistorySnapshot } from '@/types/prompt'
@@ -232,7 +232,6 @@ export function snapshotResult(ctx: {
   const isComfy = drawEngine.value !== 'sd'
   const upscaleOnly = isComfy && metadata?.hiresOnly === true
   const ultraSharp = upscaleOnly && metadata?.hiresUpscaler === '4x-UltraSharp'
-  const upscaleSize = (side: number) => Math.round(side * (metadata?.hiresScale ?? ANIMA_HIRES_PRESET.hiresScale) / 8) * 8
 
   let archive: ResultSnapshotArchive | null = null
   if (isComfy && metadata) {
@@ -271,8 +270,7 @@ export function snapshotResult(ctx: {
     engineLabel: drawEngine.value === 'krea2' ? 'Krea 2' : drawEngine.value === 'anima' ? 'Anima' : 'SD',
     seed: displayResultSeed.value ?? (isComfy ? metadata?.seed ?? null : (pb.sdParams.seedLock && pb.sdParams.seed >= 0 ? pb.sdParams.seed : null)),
     ...kreaStyleSnapshot(isComfy ? metadata ?? { styleLoras: kreaStylesFromState(animaState.value) } : null),
-    size: upscaleOnly && metadata ? `${upscaleSize(metadata.width)}x${upscaleSize(metadata.height)}`
-      : isComfy ? `${metadata?.width ?? animaState.value.width}x${metadata?.height ?? animaState.value.height}` : sdSize.value,
+    size: isComfy ? animaResultSize(metadata ?? animaState.value) : sdSize.value,
     sampler: upscaleOnly ? (ultraSharp ? 'euler' : 'Remacri') : isComfy ? (metadata?.sampler ?? animaState.value.sampler) : (pb.sdParams.sampler || sd.samplers.value[0] || '—'),
     cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : isComfy ? (metadata?.cfg ?? animaState.value.cfg) : pb.sdParams.cfg,
     steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : isComfy ? (metadata?.steps ?? animaState.value.steps) : pb.sdParams.steps,

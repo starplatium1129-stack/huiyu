@@ -5,7 +5,7 @@ import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOS
 import { effectiveMossTextPrecision, effectiveMossWeightPrecision } from '@/application/artwork/mossArtworkMetadata'
 import { compileMossPrompt, MOSS_NEGATIVE, MOSS_REALSKIN_NEGATIVE, mossDefaultNegative } from '@/utils/mossPrompt'
 import { createImageTaskArchiver, imageTaskArtworkId, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
-import { imageTaskSettled as terminal, imageTaskMessage, fetchImageTaskResult, type ImageTask } from '@/api/runtimeTasks'
+import { imageTaskSettled as terminal, imageTaskMessage, imageTaskProgress, fetchImageTaskResult, type ImageTask } from '@/api/runtimeTasks'
 import { MOSS_REQUEST_DRAFT_KEY, QWEN_REQUEST_DRAFT_KEY, QWEN_EDITOR_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
@@ -226,7 +226,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         : !form.prompt.trim() ? '填写画面描述或编辑指令' : needsResize.value && !resize.value ? '请勾选缩小输入图片副本' : '')
   const canRun = computed(() => !locked.value && !issue.value)
   const canUpscale = computed(() => moss && !locked.value && selected.value?.mossRemacri === true && !!resultBlob.value && !!result.value && !result.value.input.mossUpscaleScale)
-  const progress = computed(() => typeof task.value?.metadata.progress === 'number' ? Math.round(Math.max(0, Math.min(1, task.value.metadata.progress)) * 100) : null)
+  const progress = computed(() => {
+    const value = imageTaskProgress(task.value)
+    return value === null ? null : Math.round(value * 100)
+  })
   const taskText = computed(() => task.value ? imageTaskMessage(task.value) : request.value ? '接收状态待确认，请查询原操作或请求取消' : '')
   function setUrl(target: typeof sourceUrl, blob: Blob | null) {
     if (target.value) URL.revokeObjectURL(target.value)
@@ -584,11 +587,20 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
           } catch (cause) { check(); error.value = message(cause) }
         }
       }
+      const modelCheck = refresh()
+      if (moss && !draft && !draftRecoveryNeeded.value && !modelId && !taskId && !request.value && !task.value) {
+        await modelCheck
+        check()
+        const native = models.value.find(model => model.id === `${MOSS_MODEL_ID}-sdcpp` && model.available && model.zeroPython)
+        if (native) {
+          form.modelId = native.id
+          applyDirectSlot(native.id, form.mossSampler)
+        }
+      }
       trackedModelId = form.modelId
       draftActive = !restoredInputMissing.value && !draftRecoveryNeeded.value; ready.value = true
       rememberDirectSlot(form.modelId, form.mossSampler, false)
       if (draftActive) void persistDraft()
-      const modelCheck = refresh()
       if (request.value || task.value) void observe()
       if (modelId) await modelCheck
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }

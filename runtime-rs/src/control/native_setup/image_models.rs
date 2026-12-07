@@ -391,6 +391,7 @@ pub(super) async fn resolve_files(
 pub(super) mod image_resources {
     //! Fixed auxiliary bundles and LoRAs share the owned, resumable preparation job.
     use super::super::*;
+    use crate::generation::native::{resources::ULTRASHARP_FILE, sd_cpp::upscale};
     use crate::onnx_runtime;
 
     fn needs_ort(id: &str) -> bool {
@@ -463,6 +464,11 @@ pub(super) mod image_resources {
         }
         for entry in &entries {
             validate_artifacts(&entry.files)?;
+            if entry.id == "ultrasharp-4x"
+                && !matches!(entry.files.as_slice(), [file] if is_ultrasharp(file))
+            {
+                return Err(ApiError::invalid("UltraSharp 准备清单与原生执行器要求的权重不一致"));
+            }
             if entry.files.is_empty()
                 || !["models", "loras"].contains(&entry.directory.as_str())
                 || entry.files.iter().any(|file| {
@@ -485,10 +491,18 @@ pub(super) mod image_resources {
             managed.join("loras")
         }
     }
+    fn is_ultrasharp(file: &Artifact) -> bool {
+        file.path == format!("upscale_models/{ULTRASHARP_FILE}")
+            && file.bytes == upscale::ULTRASHARP_BYTES
+            && file.sha256 == upscale::ULTRASHARP_SHA256
+    }
     fn missing_bytes(root: &Path, files: &[Artifact]) -> u64 {
         files
             .iter()
             .filter(|file| {
+                if is_ultrasharp(file) {
+                    return upscale::verified_ultrasharp(root).is_none();
+                }
                 !crate::generation::native::resources::file(root, &file.path, true).is_some_and(
                     |path| std::fs::metadata(path).is_ok_and(|meta| meta.len() == file.bytes),
                 )
@@ -530,11 +544,13 @@ pub(super) mod image_resources {
             ));
             json!({"id":entry.id,"label":entry.label,"family":entry.family,"description":entry.description,
                 "directory":entry.directory,"root":root,"licenseUrl":entry.license_url,"sourceUrl":entry.source_url,
-                "downloadBytes":entry.files.iter().map(|file| file.bytes).sum::<u64>() + runtime.map_or(0, |r| r.download_bytes),
+                "downloadBytes":missing + runtime.map_or(0, |r| r.download_bytes),
                 "present":missing == 0 && !ort,
+                "ortPending":ort,
                 "fileCount":entry.files.len(),"requiredBytes":missing.saturating_mul(2).saturating_add(32 * 1024 * 1024)
                     .saturating_add(runtime.map_or(0, |r| r.required_free_bytes)),
-                "freeBytes":free,"prepareError":support.as_ref().unwrap_or(error),"path":root.join(&entry.path)})
+                "freeBytes":free,"prepareError":support.as_ref().unwrap_or(error),
+                "path":root.join(if entry.id == "ultrasharp-4x" { &entry.files[0].path } else { &entry.path })})
         }).collect())
     }
     pub(in super::super) async fn download(
@@ -658,5 +674,18 @@ pub(super) mod image_resources {
             owned.finish(&operation, result);
         });
         Ok(Json(json!({"ok":true,"operation":returned})))
+    }
+    #[cfg(test)]
+    #[test]
+    fn ultrasharp_resource_uses_pinned_weights_and_rejects_same_size_corruption() {
+        let resource = entries().unwrap().into_iter().find(|entry| entry.id == "ultrasharp-4x").unwrap();
+        let artifact = &resource.files[0];
+        assert!(is_ultrasharp(artifact));
+        assert!(artifact.url.ends_with("/4x-UltraSharp.pth"));
+        let root = tempfile::tempdir().unwrap();
+        let file = root.path().join(&artifact.path);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::File::create(file).unwrap().set_len(artifact.bytes).unwrap();
+        assert_eq!(missing_bytes(root.path(), &resource.files), artifact.bytes);
     }
 }

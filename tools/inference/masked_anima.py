@@ -14,6 +14,18 @@ import tempfile
 import time
 
 
+def write_png(image, file):
+    if isinstance(image, bytes):
+        file.write(image)
+    else:
+        image.save(file, format="PNG", compress_level=2)
+        if file.tell() > 32 * 1024 * 1024:
+            file.seek(0)
+            file.truncate()
+            image.save(file, format="PNG", compress_level=6)
+    return file.tell()
+
+
 def save_png(image, path, *, retain_limit=0):
     """Atomically publish a rendered image or its previously encoded PNG."""
     started = time.perf_counter()
@@ -24,15 +36,7 @@ def save_png(image, path, *, retain_limit=0):
     try:
         with tempfile.NamedTemporaryFile(dir=output.parent, suffix=".png", delete=False) as file:
             temporary = Path(file.name)
-            if isinstance(image, bytes):
-                file.write(image)
-            else:
-                image.save(file, format="PNG", compress_level=2)
-                if file.tell() > 32 * 1024 * 1024:
-                    file.seek(0)
-                    file.truncate()
-                    image.save(file, format="PNG", compress_level=6)
-            size = file.tell()
+            size = write_png(image, file)
             if size <= retain_limit:
                 file.seek(0)
                 retained = file.read()

@@ -12,7 +12,6 @@ use tokio_util::sync::CancellationToken;
 const RUNTIME: &str = "sdcpp-master-1199-6f3aac6-cuda12";
 const DIRECTORY: &str = "sd-cpp-sm89-v1";
 const LIBRARY: &str = "stable-diffusion.dll";
-const BUNDLED_RELATIVE: &str = "tools/inference/sdcpp-ada/stable-diffusion.dll";
 const DIGEST: &str =
     include_str!("../../../../../tools/inference/sdcpp-ada/stable-diffusion.sha256");
 
@@ -34,27 +33,28 @@ fn variant(stock: &adapters::SdCppInstalledVariant) -> Option<adapters::SdCppIns
     Some(candidate)
 }
 
-fn bundled_library_candidates() -> Vec<PathBuf> {
+fn bundled_candidates(name: &str) -> Vec<PathBuf> {
     let mut out = Vec::new();
+    let relative = Path::new("tools/inference/sdcpp-ada").join(name);
     if let Some(tools) = std::env::var_os("AICS_TOOLS_ROOT") {
-        out.push(PathBuf::from(tools).join("inference/sdcpp-ada").join(LIBRARY));
+        out.push(PathBuf::from(tools).join("inference/sdcpp-ada").join(name));
     }
     if let Ok(exe) = std::env::current_exe()
         && let Some(dir) = exe.parent()
     {
-        out.push(dir.join(BUNDLED_RELATIVE));
+        out.push(dir.join(&relative));
     }
     if let Some(app) = std::env::var_os("AICS_APP_ROOT") {
-        out.push(PathBuf::from(app).join(BUNDLED_RELATIVE));
+        out.push(PathBuf::from(app).join(&relative));
     }
     if let Ok(cwd) = std::env::current_dir() {
-        out.push(cwd.join(BUNDLED_RELATIVE));
+        out.push(cwd.join(&relative));
     }
     out
 }
 
-fn find_bundled_library(expected_digest: &str, cancel: &CancellationToken) -> Option<PathBuf> {
-    for path in bundled_library_candidates() {
+pub(super) fn bundled_asset(name: &str, expected_digest: &str, cancel: &CancellationToken) -> Option<FileLease> {
+    for path in bundled_candidates(name) {
         if cancel.is_cancelled() {
             return None;
         }
@@ -64,8 +64,8 @@ fn find_bundled_library(expected_digest: &str, cancel: &CancellationToken) -> Op
         if !meta.is_file() || crate::onnx_runtime::reparse(&meta) {
             continue;
         }
-        if acquire_file_lease(&path, expected_digest, cancel).is_ok() {
-            return Some(path);
+        if let Ok(lease) = acquire_file_lease(&path, expected_digest, cancel) {
+            return Some(lease);
         }
     }
     None
@@ -164,8 +164,8 @@ pub(super) fn verified_runner(
     {
         return Some(verified);
     }
-    let bundled = find_bundled_library(DIGEST.trim(), cancel)?;
-    stage_from_bundled(cache, stock_dir, &bundled, &candidate, cancel)
+    let bundled = bundled_asset(LIBRARY, DIGEST.trim(), cancel)?;
+    stage_from_bundled(cache, stock_dir, &bundled.path, &candidate, cancel)
 }
 
 #[cfg(test)]

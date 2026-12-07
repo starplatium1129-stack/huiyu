@@ -50,7 +50,6 @@
 
 ```powershell
 $env:AI_WORKSPACE_ROOT = 'D:\HuiyuAI'
-$env:AICS_PIXAI_CONFIG = 'D:\HuiyuAI\PixAI\runtime-config.json'
 ```
 在桌面端「设置」$\to$「AI 工作区」选择该文件夹并保存生效。
 
@@ -66,10 +65,8 @@ D:\HuiyuAI\
 │     ├─ text_encoders\        # Qwen 0.6B / Qwen3-VL 4B / UMT5 编码器
 │     ├─ vae\                  # 图像与视频 VAE
 │     └─ loras\                # 角色 LoRA（如终末地合集、宁宁/夏目）
-├─ PixAI\                      # PixAI 反推模型与独立依赖
-│  ├─ model\                   # 模型权重与代码
-│  ├─ deps\                    # 独立 timm 依赖
-│  └─ runtime-config.json      # 本机环境回执
+├─ PixAI\                      # PixAI 图片反推
+│  └─ onnx\                    # FP16 ONNX 模型与标签表
 ├─ Chat\                       # 本地对话（llama.cpp 运行库与 GGUF 模型）
 └─ Voice\                      # 角色语音权重与 M2M100 翻译模型
 ```
@@ -80,13 +77,7 @@ D:\HuiyuAI\
 
 ### PixAI 默认图片反推
 
-默认采用 **PixAI Tagger v1.0**（约 1.95 GB）。  
-在源码或维护环境中执行自动准备命令，脚本会自动复用 PyTorch 环境并补充 timm 依赖生成回执：
-
-```powershell
-npm run wf -- models:prepare-pixai --target-dir 'D:\HuiyuAI\PixAI'
-```
-启动绘遇时将通过 `AICS_PIXAI_CONFIG` 或自动发现读取 `PixAI/runtime-config.json`。首次反推加载模型，连续空闲 10 分钟自动释放显存。
+图片反推使用 **PixAI Tagger v1.0 ONNX FP16**（约 980 MB），与其他原生功能共用 `inference/models/_runners/onnxruntime`。首次使用可在桌面端「图片反推」中一键准备。已有 ONNX 模型和运行库可直接复用。模型会尝试 WebGPU，运行库不支持时使用 CPU，连续空闲 10 分钟后释放。
 
 ---
 

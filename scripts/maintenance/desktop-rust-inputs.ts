@@ -16,6 +16,7 @@ const SOURCES = [{ kind: 'tree', path: 'runtime-rs/src' }, { kind: 'tree', path:
   { kind: 'file', path: 'tools/inference/managed-adapter-runtime.windows-x64.json' }, { kind: 'file', path: 'tools/inference/managed-adapter-models.json' },
   { kind: 'file', path: 'tools/inference/managed-sdcpp-runtime.windows-x64.json' },
   { kind: 'file', path: 'tools/inference/sdcpp-ada/stable-diffusion.sha256' },
+  { kind: 'file', path: 'tools/inference/sdcpp-ada/sd-server-png.sha256' },
   { kind: 'file', path: 'tools/inference/managed-ort-runtime.windows-x64.json' },
   { kind: 'file', path: 'tools/inference/managed-image-resources.json' },
   { kind: 'file', path: 'tools/inference/managed-auxiliary-models.json' },

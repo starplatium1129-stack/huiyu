@@ -30,12 +30,12 @@
     "validation": "待主力机验证"
   },
   "lineart": {
-    "id": "manga-line-extraction", "weight": "erika.pth", "device": "cpu",
+    "id": "manga-line-extraction-onnx", "weight": "line-fp32.onnx", "device": "directml/cpu",
     "repository": "https://github.com/ljsabc/MangaLineExtraction_PyTorch",
     "revision": "6ec136d5332180b65476e62c2558f2873d5d936a",
-    "weightsUrl": "https://github.com/ljsabc/MangaLineExtraction_PyTorch/releases/download/v1/erika.pth",
+    "weightsUrl": "https://huggingface.co/hironow/MangaLineExtraction-ONNX/resolve/2cf818fd73462c67c9e5d2c2b338723e98aa29b1/line-fp32.onnx",
     "license": "MIT", "licenseFile": "MANGALINE_LICENSE.txt",
-    "torch": "2.8.0", "validation": "主力机已验证"
+    "runtime": "onnx", "validation": "主力机已验证"
   },
   "parameters": {
     "levels": {
@@ -63,6 +63,5 @@
       "ink": {"default": 0.5, "min": 0, "max": 1}
     }
   },
-  "dependencies": {"numpy": "2.2.6", "opencv-python-headless": "4.12.0.88", "Pillow": "11.3.0"},
   "remaining": ["多格排版与文字气泡", "批处理与线稿分块推理"]
 }

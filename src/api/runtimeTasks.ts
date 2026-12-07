@@ -3,6 +3,7 @@ import {
 } from '../application/artwork/taskResultIdentity'
 export { isRuntimeResultPath } from '../application/artwork/taskResultIdentity'
 import { apiClient, ApiClientError } from './client'
+import { readTaskStatus } from './taskStatusRead'
 import {
   desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime, hasRuntimeTasks,
   hasRuntimeTaskSession, assertRuntimeTaskSession,
@@ -28,6 +29,9 @@ const base = '/api/tasks/v1'
 let activeEpoch = '', activeWorkspace = '', activeRead = 0
 let readEpoch = '', readRevision = 0
 function epoch() { return getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch || '' }
+function assertTaskEpoch(expected: string) {
+  if (expected !== epoch()) throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+}
 function ensureAuthority() {
   if (getDesktopRuntime().connection !== 'ready') throw new Error('本地运行时已断开，任务记录已保留，请恢复连接后重试。')
   if (!hasRuntimeTaskSession()) throw new Error('本机任务队列暂未连接，请重启绘遇后重试。')
@@ -78,7 +82,9 @@ async function requestTaskPage(scope: TaskListScope, options: TaskPageOptions): 
   if (options.before !== undefined) params.set('before', String(options.before))
   if (options.after !== undefined) params.set('afterRevision', String(options.after))
   if (options.through !== undefined) params.set('throughRevision', String(options.through))
-  const page = await request<TaskPage>('?' + params, 'GET', undefined, options.signal, undefined, options.priority)
+  const expected = epoch()
+  const page = await readTaskStatus(() => request<TaskPage>('?' + params, 'GET', undefined, options.signal, undefined, options.priority), options.signal, () => assertTaskEpoch(expected))
+  assertTaskEpoch(expected)
   if (!page || !Array.isArray(page.items) || !Number.isSafeInteger(page.throughRevision) || page.throughRevision < (options.after ?? 0)
     || (options.through !== undefined && page.throughRevision !== options.through)
     || (page.nextCursor !== null && (!Number.isSafeInteger(page.nextCursor) || page.nextCursor <= (options.after ?? 0) || (options.before !== undefined && page.nextCursor >= options.before)))) throw new Error('任务分页响应无效')
@@ -126,7 +132,15 @@ export function submitRuntimeTask(kind: TaskRecord['kind'], input: Record<string
   return acceptedTaskRequest('', { kind, input, requestKey: key, context } satisfies TaskSubmission, key, observation,
     task => { if (task.kind !== kind) throw new Error('接收记录与任务类型不符，请到任务中心核对') })
 }
-export async function getRuntimeTask(id: string, signal?: AbortSignal) { return remember(await request<TaskRecord>('/' + encodeURIComponent(id), 'GET', undefined, signal)) }
+async function readTask<T extends TaskSummary>(id: string, query: string, signal?: AbortSignal) {
+  const expected = epoch()
+  const task = await readTaskStatus(() => request<T>('/' + encodeURIComponent(id) + query, 'GET', undefined, signal), signal, () => assertTaskEpoch(expected))
+  assertTaskEpoch(expected)
+  if (task?.taskId !== id) throw new ApiClientError('任务编号与原记录不符', { kind: 'invalid-response' })
+  assertRuntimeTaskSession(task)
+  return task
+}
+export async function getRuntimeTask(id: string, signal?: AbortSignal) { return remember(await readTask<TaskRecord>(id, '', signal)) }
 export async function retryRuntimeMangaTask(source: TaskSummary, signal?: AbortSignal): Promise<TaskRecord> {
   assertRuntimeTaskSession(source)
   const key = runtimeMangaRetryKey(source)
@@ -135,7 +149,7 @@ export async function retryRuntimeMangaTask(source: TaskSummary, signal?: AbortS
   })
 }
 export async function getRuntimeTaskSummary(id: string, signal?: AbortSignal): Promise<TaskSummary> {
-  const task = await request<TaskSummary>('/' + encodeURIComponent(id) + '?summary=true', 'GET', undefined, signal)
+  const task = await readTask<TaskSummary>(id, '?summary=true', signal)
   mergeTasks([task], epoch())
   return task
 }
@@ -206,8 +220,10 @@ export function taskMessage(task: TaskSummary): string {
   if (task.errorCode === 'TASK_RESUME_UNSAFE') return '恢复条件不足，原输入或运行环境不可用。请返回入口重新发起，或取消原任务。'
   if (task.errorCode === 'RESULT_COLLECTION_PENDING') return '处理已结束，结果保存等待重试；会继续收取同一结果，不会重新运行模型。'
   if ((task.kind === 'manga' || task.kind === 'lineart') && task.status === 'failed') {
-    if (task.errorCode?.startsWith('MANGA_DEPENDENCY')) return '漫画处理环境缺少依赖或版本不符，请按漫画环境说明准备依赖后重试。待主力机验证。'
-    return `漫画或线稿任务未完成${task.errorCode ? `（${task.errorCode}）` : ''}，请核对原生环境后重试。待主力机验证。`
+    if (task.errorCode === 'MANGA_LINE_MODEL_MISSING') return '请在控制室准备 MangaLine ONNX 线稿与运行库。'
+    if (task.errorCode === 'MANGA_REWRITE_MODEL_MISSING') return '请在控制室准备 QWEN-Manga Turbo INT8 和 sd.cpp 原生核心。'
+    if (task.errorCode === 'MANGA_REWRITE_MODEL_UNSUPPORTED') return '请在漫画编辑器改选 QWEN-Manga Turbo INT8 后重新提交。'
+    return `漫画或线稿任务未完成${task.errorCode ? `（${task.errorCode}）` : ''}，请核对任务详情后重试。`
   }
   if (task.errorCode === 'WEBUI_STOP_CONFIRMED') return task.resultState === 'available'
     ? '你已确认 WebUI 已停止或重启，任务占用已解除。已保存结果仍可查看和入册。'
@@ -385,7 +401,11 @@ export interface ImageTask {
 
 export const imageTaskSettled = (task: ImageTask | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
   && ['succeeded', 'failed', 'cancelled'].includes(task.status)
-export const imageTaskMessage = (task: ImageTask) => task.runtimeTask ? taskMessage(task.runtimeTask)
+export function imageTaskProgress(task: ImageTask | null): number | null {
+  const value = task?.runtimeTask?.liveProgress?.value ?? task?.metadata.progress
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : null
+}
+export const imageTaskMessage = (task: ImageTask) => task.runtimeTask ? task.runtimeTask.liveProgress?.message || taskMessage(task.runtimeTask)
   : String(task.metadata.progressText || task.metadata.error || ({ succeeded: '处理完成', failed: '处理失败', cancelled: '已取消', queued: '正在排队' }[task.status] || '正在处理…'))
 
 export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal, index = 0): Promise<Blob> {

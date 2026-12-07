@@ -27,7 +27,7 @@ import { createParticleSnapshot, drawParticleBody, preferredParticleCount, retar
 import {
   createParticleShape, type ParticlePoint, type ParticleShapeId, createParticleGpuRenderer,
 } from '@/utils/particleField'
-import { loadPortraitCloud, portraitCloudIdentity, samplePortraitPoints, legibleParticleColor, lightPortraitColor, type PortraitCloud } from '@/utils/particlePortrait'
+import { loadPortraitCloud, portraitCloudIdentity, samplePortraitPoints, portraitParticleColor, type PortraitCloud } from '@/utils/particlePortrait'
 import { registerParticleFrame } from '@/utils/particleScheduler'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { prefersReducedMotion } from '@/utils/motionPreference'
@@ -68,17 +68,14 @@ const gpuAvailable = ref(false)
 const gpuRevision = ref(0)
 let bodyDirty = true, particlesMoving = false
 const canvasAvailable = ref(true)
-/** 深色主题下图片点阵用 screen 混合：暗部自然隐入页面底色、亮部发光，
-    消除"贴上去的彩色马赛克"突兀感（2026-08-16 用户反馈）。 */
 let darkTheme = true
 let particleSurface = '#f0edf4'
 let particleOutline = '#3c3548'
 
 /** 角色形象点云：null = 用抽象形状。异步加载由 token 防竞态。 */
 let portraitCloud: PortraitCloud | null = null
-/** 剪影调色板（深色已提亮——深色主题暗部 screen 下不可见，提亮保证可读），与 portraitCloud 同步更新。 */
+/** Theme palettes are prepared with the cloud so a theme switch only needs a redraw. */
 let portraitPaints: string[] = []
-/** Light palette keeps source hues, with a small chroma boost prepared at load time. */
 let portraitLight: string[] = []
 /** 半调点阵：每个调色板色的网点半径（剪影模式统一点径，见 setShape）。 */
 let portraitRadii: number[] = []
@@ -455,8 +452,8 @@ async function applyPortrait(id: string) {
   const cloud = await loadPortraitCloud(id)
   if (token !== portraitToken) return
   portraitCloud = cloud
-  portraitPaints = cloud ? cloud.palette.map(legibleParticleColor) : []
-  portraitLight = cloud ? cloud.palette.map(lightPortraitColor) : []
+  portraitPaints = cloud ? cloud.palette.map(color => portraitParticleColor(color, 'dark')) : []
+  portraitLight = cloud ? cloud.palette.map(color => portraitParticleColor(color, 'light')) : []
   // 网点半径在 setShape 里按「点距 × 明暗」自适应计算（依赖粒子数与场域尺寸）
   portraitRadii = portraitPaints.map(() => 1)
   portraitActive.value = cloud !== null

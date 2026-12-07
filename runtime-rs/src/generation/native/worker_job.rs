@@ -5,12 +5,9 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
         unreachable!()
     };
     let control = inner.control.read().unwrap().upgrade();
-    if let Some(control) = control.filter(|_| {
-        plan.input["family"] != "manga-screen"
-            || (plan.input["rewrite"].is_object() || plan.input["autoLines"] == true)
-                && (!plan.manga_rust || plan.sd_cpp)
-    }) {
-        let native_only = plan.input["family"] == "keyframe" || plan.input["modelId"] == crate::studio_workflows::MODEL
+    let manga = plan.input["family"] == "manga-screen";
+    if let Some(control) = control.filter(|_| !manga || plan.sd_cpp || plan.input["autoLines"] == true) {
+        let native_only = manga || plan.input["family"] == "keyframe" || plan.input["modelId"] == crate::studio_workflows::MODEL
             || plan.input["modelId"] == crate::studio_workflows::DIALOGUE;
         control.ensure_native_drawing(token, native_only).await?;
     }
@@ -67,7 +64,7 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
         reference_paths.push(accepted(Some(input))?.unwrap());
     }
     let mut request = if plan.input["family"] == "manga-screen" {
-        output::manga_request(job, plan, &output, input_image_path, pen_lines_path)
+        output::manga_request(plan, &output, input_image_path, pen_lines_path)
     } else if adapters::model(plan.input["modelId"].as_str().unwrap_or("")).is_some() {
         output::adapter_request(job, plan, &output, input_image_path, mask_image_path)
     } else {
@@ -133,7 +130,7 @@ async fn attempt(
     if token.is_cancelled() {
         return Err(closed());
     }
-    if plan.manga_rust {
+    if plan.input["family"] == "manga-screen" {
         return run_rust_manga(inner, job, token, plan, request, files, output).await;
     }
     if plan.sd_cpp {
@@ -168,6 +165,7 @@ async fn attempt(
     let mut host_failure = false;
     let result = async {
         let mut runtime_observation = Value::Null;
+        let mut png = None;
         let events = async {
             {
                 let mut state = job.state.lock().await;
@@ -194,9 +192,6 @@ async fn attempt(
                         let mut state = job.state.lock().await;
                         state.current_node = event["stage"].as_str().map(str::to_owned);
                         state.progress_text = text;
-                        if plan.input["family"] == "manga-screen" {
-                            state.progress = None;
-                        }
                     }
                     Some("progress") if !produced => {
                         let (step, total, sampling) = output::progress(&event)?;
@@ -215,10 +210,13 @@ async fn attempt(
                         };
                     }
                     Some("result") if !produced => {
-                        if event["outputPath"].as_str() != output.to_str() {
-                            return Err(protocol_error());
-                        }
+                        worker.begin_result(&event, output)?;
+                        produced = true;
+                        png = worker.read_png().await?;
                         runtime_observation = observations::capture(&event["nativeRuntime"]);
+                        if png.is_some() {
+                            runtime_observation["imageTransport"] = json!("python-png-pipe");
+                        }
                         if plan.input["h3Decoder"] == "dwd" && runtime_observation["h3Decoder"] != "dwd" {
                             return Err(ApiError::new(502, "H3_DWD_UNVERIFIED", "工作进程没有返回两步 DWD 采样及像素解码记录"));
                         }
@@ -236,7 +234,6 @@ async fn attempt(
                         worker.model_loaded = event["modelReused"].is_boolean()
                             || event["nativeRuntime"]["contextId"].is_string()
                             || event["nativeRuntime"]["weightReuse"] == true;
-                        produced = true;
                     }
                     Some("ready") if produced => {
                         ready = true;
@@ -255,33 +252,21 @@ async fn attempt(
         };
         events.await?;
         // Output paths are chosen by this runtime, never accepted from worker input.
-        let metadata = tokio::fs::symlink_metadata(&output).await?;
-        if !metadata.is_file()
-            || metadata.file_type().is_symlink()
-            || metadata.len()
-                > if video {
-                    256 * 1024 * 1024
-                } else {
-                    32 * 1024 * 1024
-                }
-        {
-            return Err(protocol_error());
-        }
-        if let Err(error) = output::validate(&output, video, token).await {
+        let (length, validation) = if let Some(bytes) = &png {
+            (bytes.len() as u64, crate::image_decode::validate_png_bytes(bytes.clone(), None, token).await)
+        } else {
+            let metadata = tokio::fs::symlink_metadata(output).await?;
+            let limit = if video { 256 * 1024 * 1024 } else { output::MAX_PNG_BYTES as u64 };
+            if !metadata.is_file() || metadata.file_type().is_symlink() || metadata.len() > limit {
+                return Err(protocol_error());
+            }
+            (metadata.len(), output::validate(output, video, token).await)
+        };
+        if let Err(error) = validation {
             // Host decoder admission says nothing about worker integrity.
             host_failure = error.code == "IMAGE_STORAGE_BUSY";
             return Err(error);
         }
-        manga::validate(job, &output, token).await?;
-        let length = metadata.len();
-        // Do not block cancellation or observation while reading the PNG header.
-        let read_dimensions =
-            plan.input["family"] == "manga-screen" && job.state.lock().await.status == "running";
-        let dimensions = if read_dimensions {
-            Some(output::png_dimensions(&output).await)
-        } else {
-            None
-        };
         {
             let mut state = job.state.lock().await;
             if state.status == "running" {
@@ -290,15 +275,6 @@ async fn attempt(
                 if !first_attempt {
                     metadata["width"] = request["input"]["width"].clone();
                     metadata["height"] = request["input"]["height"].clone();
-                }
-                if let Some(dimensions) = dimensions {
-                    let device = metadata["nativeRuntime"]["device"].clone();
-                    if matches!(device.as_str(), Some("cpu" | "cuda+cpu")) {
-                        metadata["device"] = device;
-                    }
-                    let (width, height) = dimensions?;
-                    metadata["width"] = json!(width);
-                    metadata["height"] = json!(height);
                 }
             }
         }
@@ -310,6 +286,9 @@ async fn attempt(
             let snapshot = job.state.lock().await.metadata.clone();
             hooks.execution_metadata(json!({"nativeRuntime":snapshot["nativeRuntime"],
                 "width":request["input"]["width"],"height":request["input"]["height"]})).await?;
+        }
+        if let Some(bytes) = png {
+            return Ok(Output::Bytes { bytes, mime: "image/png".into() });
         }
         let publication = results::publish(inner, job, output, length, token).await;
         // Only classify storage failures after the worker's PNG fully decoded.
@@ -412,9 +391,8 @@ async fn run_rust_manga(
     job.state.lock().await.progress_text = if auto_lines { "正在提取漫画线稿" } else { "正在处理漫画" }.into();
     let request = request.clone();
     let mut work = tokio::task::spawn_blocking(move || {
-        let _keep = keep;
         let rewritten = rewritten.as_ref().map(|(path, metadata)| (path.as_path(), metadata.clone()));
-        super::manga_screen_rs::run_manga_job(&request, rewritten, &line_cache, &models_root, &execution_cancel)
+        super::manga_screen_rs::run_manga_job(&request, |path| keep.open_input(path), rewritten, &line_cache, &models_root, &execution_cancel)
     });
     let observation = match tokio::time::timeout(Duration::from_secs(600), &mut work).await {
         Ok(result) => result.map_err(|_| protocol_error())??,

@@ -43,11 +43,49 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
     }
     router
         .route("/api/manga/jobs/{id}/lineart", get(result))
+        .route("/api/anima/prewarm", post(prewarm).layer(DefaultBodyLimit::max(1024)))
+        .route("/api/moss/prewarm", post(prewarm).layer(DefaultBodyLimit::max(1024)))
         .layer(Extension(Arc::new(Http { service })))
         .layer(axum::middleware::from_fn_with_state(
             Arc::new(generation::RateLimit::new("Anima 出图")),
             generation::limit_request,
         ))
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct ImagePrewarm {
+    model_id: String,
+    width: u32,
+    height: u32,
+    lora_id: Option<String>,
+    lora_strength: Option<f64>,
+}
+
+async fn prewarm(
+    State(state): State<AppState>, Extension(http): Extension<Arc<Http>>, ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    OriginalUri(uri): OriginalUri, headers: HeaderMap, Json(request): Json<ImagePrewarm>,
+) -> Response {
+    let outcome = async {
+        state.host.check_running()?;
+        if !crate::security::is_direct_local(&headers, peer.ip()) {
+            return Err(ApiError::new(403, "LOCAL_ONLY", "模型预热仅供本机工作台使用"));
+        }
+        let service = &http.service;
+        if !service.is_local_native() || !generation::native::adapters::is_sd_cpp_id(&request.model_id) {
+            return Ok(json!({"state":"unsupported"}));
+        }
+        let mut raw = json!({"modelId":request.model_id,"width":request.width,"height":request.height,"prompt":"simple shapes"});
+        if let Some(id) = request.lora_id {
+            raw["loraId"] = json!(id);
+            if let Some(strength) = request.lora_strength { raw["loraStrength"] = json!(strength); }
+        }
+        let input = super::native_adapters::validate(&raw, family(&uri))?;
+        let settings = service.backend.native_settings()?;
+        let plan = super::native_adapters::plan(&settings, input, None).await?;
+        service.backend.prewarm_sd_cpp(plan).await
+    }.await;
+    response(outcome, StatusCode::OK)
 }
 pub(super) fn family(uri: &axum::http::Uri) -> &'static str {
     if uri.path().starts_with("/api/anima/") {

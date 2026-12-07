@@ -1,5 +1,665 @@
+diff --git a/src/core/compute_workspace.cpp b/src/core/compute_workspace.cpp
+index 9b01c3d..5eea264 100644
+--- a/src/core/compute_workspace.cpp
++++ b/src/core/compute_workspace.cpp
+@@ -257,7 +257,9 @@ namespace sd {
+         }
+         ggml_free(context);
+         if (cache_measurement && !result.buffers.empty()) {
+-            measurement_cache_.back()  = std::move(measurement_cache_.front());
++            for (size_t i = measurement_cache_.size() - 1; i > 0; --i) {
++                measurement_cache_[i] = std::move(measurement_cache_[i - 1]);
++            }
+             measurement_cache_.front() = {std::move(key), result.buffers};
+         }
+         return result;
+diff --git a/src/core/compute_workspace.h b/src/core/compute_workspace.h
+index c566b8c..ebf3189 100644
+--- a/src/core/compute_workspace.h
++++ b/src/core/compute_workspace.h
+@@ -27,7 +27,7 @@ namespace sd {
+             std::vector<uint8_t> key;
+             std::vector<BackendBufferSize> buffers;
+         };
+-        std::array<CachedMeasurement, 2> measurement_cache_;
++        std::array<CachedMeasurement, 8> measurement_cache_;
+ 
+         ggml_backend_sched_t make_scheduler(size_t graph_size, const CheckHostMemory& ensure_host_memory);
+         bool release_scheduler();
+diff --git a/src/core/cuda/CMakeLists.txt b/src/core/cuda/CMakeLists.txt
+index dd205f7..2c8d07e 100644
+--- a/src/core/cuda/CMakeLists.txt
++++ b/src/core/cuda/CMakeLists.txt
+@@ -27,8 +27,8 @@ endfunction()
+ if(SD_CUDA)
+     enable_language(CUDA)
+     sd_cuda_sources(cuda CUDA)
+-    target_sources(${SD_CUDA_TARGET} PRIVATE sage_attention.cu sol_attention.cu)
+-    set_source_files_properties(sage_attention.cu sol_attention.cu PROPERTIES COMPILE_OPTIONS "--use_fast_math")
++    target_sources(${SD_CUDA_TARGET} PRIVATE sage_attention.cu sol_attention.cu conv2d_f16.cu)
++    set_source_files_properties(sage_attention.cu sol_attention.cu conv2d_f16.cu PROPERTIES COMPILE_OPTIONS "--use_fast_math")
+     set_source_files_properties(${SD_CUDA_SOURCES} PROPERTIES COMPILE_OPTIONS "--use_fast_math")
+     if(SD_CUDA_CUTLASS_PATH)
+         set_property(SOURCE "${CMAKE_CURRENT_BINARY_DIR}/w4_cuda.cu" APPEND PROPERTY COMPILE_DEFINITIONS SD_CUDA_W4_CUTLASS)
+diff --git a/src/core/cuda/conv2d_f16.cu b/src/core/cuda/conv2d_f16.cu
+new file mode 100644
+index 0000000..181cde5
+--- /dev/null
++++ b/src/core/cuda/conv2d_f16.cu
+@@ -0,0 +1,611 @@
++#include <cublas_v2.h>
++#include <cuda_fp16.h>
++#include <cuda_runtime.h>
++#include <algorithm>
++#include <climits>
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include "core/cuda/runtime.h"
++#include "core/ggml_extensions.h"
++
++namespace SD_CUDA_NAMESPACE {
++    namespace sd_conv2d_f16 {
++
++        static bool disabled() {
++            static const bool value = [] {
++                const char* v = std::getenv("SD_DISABLE_CONV2D_F16");
++                return v && std::atoi(v) != 0;
++            }();
++            return value;
++        }
++
++        static size_t align256(size_t bytes) {
++            return (bytes + 255) & ~size_t(255);
++        }
++
++        static uintptr_t tensor_addr(const ggml_tensor* t) {
++            size_t offset = 0;
++            while (t && !t->data && t->view_src) {
++                offset += t->view_offs;
++                t = t->view_src;
++            }
++            return t && t->data ? reinterpret_cast<uintptr_t>(t->data) + offset : 0;
++        }
++
++        static bool overlaps(const ggml_tensor* a, const ggml_tensor* b) {
++            if (!a || !b)
++                return false;
++            const auto x = tensor_addr(a), y = tensor_addr(b);
++            if (!x || !y)
++                return false;
++            return x <= y ? y - x < ggml_nbytes(a) : x - y < ggml_nbytes(b);
++        }
++
++        static __global__ void cast_f32_to_f16_vec(const float* __restrict__ src, half* __restrict__ dst, int64_t count) {
++            const int64_t idx = (int64_t(blockIdx.x) * blockDim.x + threadIdx.x) * 4;
++            if (idx + 3 < count) {
++                const float4 v = reinterpret_cast<const float4*>(src)[idx >> 2];
++                half2* out2    = reinterpret_cast<half2*>(dst + idx);
++                out2[0]        = __floats2half2_rn(v.x, v.y);
++                out2[1]        = __floats2half2_rn(v.z, v.w);
++            } else {
++                for (int64_t i = idx; i < count; ++i) {
++                    dst[i] = __float2half_rn(src[i]);
++                }
++            }
++        }
++
++        // Repack 3x3 weight [OC, IC, 3, 3] -> [9, oc_pad, ic_pad] for 128-bit cp.async loads.
++        static __global__ void repack_weight_3x3(const half* __restrict__ src,
++                                                 half* __restrict__ dst,
++                                                 int oc,
++                                                 int ic,
++                                                 int oc_pad,
++                                                 int ic_pad) {
++            const int64_t total = int64_t(9) * oc_pad * ic_pad;
++            const int64_t idx   = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
++            if (idx >= total)
++                return;
++            const int c     = int(idx % ic_pad);
++            const int64_t r = idx / ic_pad;
++            const int o     = int(r % oc_pad);
++            const int k     = int(r / oc_pad);
++            if (o < oc && c < ic) {
++                dst[idx] = src[(int64_t(o) * ic + c) * 9 + k];
++            } else {
++                dst[idx] = __float2half(0.f);
++            }
++        }
++
++        static __global__ void add_bias_residual_f32(float* __restrict__ dst,
++                                                     const float* __restrict__ bias,
++                                                     const float* __restrict__ residual,
++                                                     int64_t plane_hw,
++                                                     int oc,
++                                                     int64_t total) {
++            const int64_t i = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
++            if (i >= total)
++                return;
++            float v = dst[i];
++            if (bias) {
++                const int c = int((i / plane_hw) % oc);
++                v += bias[c];
++            }
++            if (residual) {
++                v += residual[i];
++            }
++            dst[i] = v;
++        }
++
++        // Zero-pad-buffer SM80+ 2-stage cp.async FP16 Tensor Core implicit GEMM for 3x3 Conv2d
++        // with direct F32->F16 input loading, fused bias, fused residual, and float2 epilogue stores.
++        // Tile: BM=64 (OC), BN=128 (spatial OW*OH), BK=32 (IC chunk), 4 warps = 128 threads.
++        static __global__ __launch_bounds__(128, 2) void conv2d_3x3_sm80(const float* __restrict__ input,
++                                                                         const half* __restrict__ weight_repack,
++                                                                         const float* __restrict__ bias,
++                                                                         const float* __restrict__ residual,
++                                                                         float* __restrict__ output,
++                                                                         int iw,
++                                                                         int ih,
++                                                                         int ow,
++                                                                         int oh,
++                                                                         int ic,
++                                                                         int oc,
++                                                                         int oc_pad,
++                                                                         int ic_pad,
++                                                                         int sx,
++                                                                         int sy,
++                                                                         int px,
++                                                                         int py,
++                                                                         int dx,
++                                                                         int dy) {
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800
++            constexpr int BM = 64;
++            constexpr int BN = 128;
++            constexpr int BK = 32;
++            constexpr int AS = BK + 8;   // 40 halfs = 80 bytes
++            constexpr int BS = BN + 8;   // 136 halfs = 272 bytes
++
++            __shared__ __align__(16) half a_s[2][BM][AS];
++            __shared__ __align__(16) half b_s[2][BK][BS];
++
++            const int tid     = threadIdx.x;
++            const int warp_id = tid >> 5;
++            const int lane    = tid & 31;
++            const int wm      = (warp_id >> 1) * 32;  // 0 or 32
++            const int wn      = (warp_id & 1) * 64;   // 0 or 64
++
++            const int n0      = blockIdx.x * BN;
++            const int m0      = blockIdx.y * BM;
++            const int n_batch = blockIdx.z;
++
++            const int spatial_total = ow * oh;
++            const int spatial       = n0 + tid;
++            const bool valid_n      = spatial < spatial_total;
++            const int oy            = valid_n ? (spatial / ow) : 0;
++            const int ox            = valid_n ? (spatial - oy * ow) : 0;
++            const int iy0           = oy * sy - py;
++            const int ix0           = ox * sx - px;
++            const int64_t plane_in  = int64_t(ih) * iw;
++            const float* in_batch   = input + int64_t(n_batch) * ic * plane_in;
++
++            float acc[2][4][8];
++#pragma unroll
++            for (int mi = 0; mi < 2; ++mi)
++#pragma unroll
++                for (int ni = 0; ni < 4; ++ni)
++#pragma unroll
++                    for (int r = 0; r < 8; ++r)
++                        acc[mi][ni][r] = 0.f;
++
++            const int c_tiles     = (ic + BK - 1) / BK;
++            const int total_tiles = c_tiles * 9;
++
++            auto issue_a = [&](int st, int c0, int k_idx) {
++                const half* w_tile = weight_repack + (int64_t(k_idx) * oc_pad + m0) * ic_pad + c0;
++#pragma unroll
++                for (int i = 0; i < 2; ++i) {
++                    const int vec  = tid + i * 128;
++                    const int r    = vec >> 2;
++                    const int col8 = (vec & 3) << 3;
++                    uint32_t sptr  = static_cast<uint32_t>(__cvta_generic_to_shared(&a_s[st][r][col8]));
++                    if (c0 + col8 < ic_pad) {
++                        const void* gptr = w_tile + int64_t(r) * ic_pad + col8;
++                        asm volatile("cp.async.ca.shared.global [%0], [%1], 16;\n" ::"r"(sptr), "l"(gptr));
++                    } else {
++                        *reinterpret_cast<int4*>(&a_s[st][r][col8]) = make_int4(0, 0, 0, 0);
++                    }
++                }
++                asm volatile("cp.async.commit_group;\n");
++            };
++
++            auto load_b = [&](int st, int c0, int ky, int kx) {
++                const int iy         = iy0 + ky * dy;
++                const int ix         = ix0 + kx * dx;
++                const bool in_bounds = valid_n && (unsigned)iy < (unsigned)ih && (unsigned)ix < (unsigned)iw;
++                const int k_rem      = ic - c0;
++                if (in_bounds && k_rem >= BK) {
++                    const float* src = in_batch + int64_t(c0) * plane_in + iy * iw + ix;
++#pragma unroll 8
++                    for (int k = 0; k < BK; ++k) {
++                        b_s[st][k][tid] = __float2half_rn(src[int64_t(k) * plane_in]);
++                    }
++                } else if (in_bounds) {
++                    const float* src = in_batch + int64_t(c0) * plane_in + iy * iw + ix;
++                    for (int k = 0; k < BK; ++k) {
++                        b_s[st][k][tid] = k < k_rem ? __float2half_rn(src[int64_t(k) * plane_in]) : __float2half(0.f);
++                    }
++                } else {
++#pragma unroll 8
++                    for (int k = 0; k < BK; ++k) {
++                        b_s[st][k][tid] = __float2half(0.f);
++                    }
++                }
++            };
++
++            // Prologue: stage 0
++            int c0 = 0, ky = 0, kx = 0, k_idx = 0;
++            issue_a(0, 0, 0);
++            load_b(0, 0, 0, 0);
++            asm volatile("cp.async.wait_group 0;\n");
++            __syncthreads();
++
++            int cur_st = 0;
++            for (int t = 0; t < total_tiles; ++t) {
++                int next_c0 = c0, next_ky = ky, next_kx = kx + 1, next_k_idx = k_idx + 1;
++                if (next_kx == 3) {
++                    next_kx = 0;
++                    ++next_ky;
++                    if (next_ky == 3) {
++                        next_ky    = 0;
++                        next_k_idx = 0;
++                        next_c0 += BK;
++                    }
++                }
++                const int next_st = cur_st ^ 1;
++                if (t + 1 < total_tiles) {
++                    issue_a(next_st, next_c0, next_k_idx);
++                }
++
++#pragma unroll
++                for (int ks = 0; ks < BK; ks += 16) {
++                    uint32_t a_frag[2][4];
++#pragma unroll
++                    for (int mi = 0; mi < 2; ++mi) {
++                        uint32_t sptr = static_cast<uint32_t>(
++                            __cvta_generic_to_shared(&a_s[cur_st][wm + mi * 16 + (lane & 15)][ks + ((lane >> 4) << 3)]));
++                        asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0, %1, %2, %3}, [%4];\n"
++                                     : "=r"(a_frag[mi][0]), "=r"(a_frag[mi][1]), "=r"(a_frag[mi][2]), "=r"(a_frag[mi][3])
++                                     : "r"(sptr));
++                    }
++#pragma unroll
++                    for (int ni = 0; ni < 4; ++ni) {
++                        uint32_t b0, b1, b2, b3;
++                        uint32_t sptr = static_cast<uint32_t>(
++                            __cvta_generic_to_shared(&b_s[cur_st][ks + (lane & 15)][wn + ni * 16 + ((lane >> 4) << 3)]));
++                        asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0, %1, %2, %3}, [%4];\n"
++                                     : "=r"(b0), "=r"(b1), "=r"(b2), "=r"(b3)
++                                     : "r"(sptr));
++#pragma unroll
++                        for (int mi = 0; mi < 2; ++mi) {
++                            asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 "
++                                         "{%0, %1, %2, %3}, {%4, %5, %6, %7}, {%8, %9}, {%0, %1, %2, %3};\n"
++                                         : "+f"(acc[mi][ni][0]), "+f"(acc[mi][ni][1]), "+f"(acc[mi][ni][2]), "+f"(acc[mi][ni][3])
++                                         : "r"(a_frag[mi][0]), "r"(a_frag[mi][1]), "r"(a_frag[mi][2]), "r"(a_frag[mi][3]),
++                                           "r"(b0), "r"(b1));
++                            asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 "
++                                         "{%0, %1, %2, %3}, {%4, %5, %6, %7}, {%8, %9}, {%0, %1, %2, %3};\n"
++                                         : "+f"(acc[mi][ni][4]), "+f"(acc[mi][ni][5]), "+f"(acc[mi][ni][6]), "+f"(acc[mi][ni][7])
++                                         : "r"(a_frag[mi][0]), "r"(a_frag[mi][1]), "r"(a_frag[mi][2]), "r"(a_frag[mi][3]),
++                                           "r"(b2), "r"(b3));
++                        }
++                    }
++                }
++
++                if (t + 1 < total_tiles) {
++                    load_b(next_st, next_c0, next_ky, next_kx);
++                    asm volatile("cp.async.wait_group 0;\n");
++                    __syncthreads();
++                }
++                c0     = next_c0;
++                ky     = next_ky;
++                kx     = next_kx;
++                k_idx  = next_k_idx;
++                cur_st = next_st;
++            }
++
++            // Epilogue: fused bias + residual + float2 vectorized FP32 stores
++            const int group_id      = lane >> 2;
++            const int tid_in_g      = lane & 3;
++            const int64_t plane_out = int64_t(ow) * oh;
++            const int64_t batch_off = int64_t(n_batch) * oc * plane_out;
++            const bool aligned_f2   = ((plane_out & 1) == 0) &&
++                                      ((reinterpret_cast<uintptr_t>(output) & 7) == 0) &&
++                                      (!residual || (reinterpret_cast<uintptr_t>(residual) & 7) == 0);
++
++            auto store_pair = [&](int64_t base, int col, float v0, float v1, float bval) {
++                v0 += bval;
++                v1 += bval;
++                if (col + 1 < spatial_total && aligned_f2) {
++                    if (residual) {
++                        const float2 r2 = *reinterpret_cast<const float2*>(residual + base + col);
++                        v0 += r2.x;
++                        v1 += r2.y;
++                    }
++                    *reinterpret_cast<float2*>(output + base + col) = make_float2(v0, v1);
++                } else {
++                    if (col < spatial_total) {
++                        if (residual) v0 += residual[base + col];
++                        output[base + col] = v0;
++                    }
++                    if (col + 1 < spatial_total) {
++                        if (residual) v1 += residual[base + col + 1];
++                        output[base + col + 1] = v1;
++                    }
++                }
++            };
++
++#pragma unroll
++            for (int mi = 0; mi < 2; ++mi) {
++                const int r0           = m0 + wm + mi * 16 + group_id;
++                const int r1           = r0 + 8;
++                const float b0         = (bias && r0 < oc) ? bias[r0] : 0.f;
++                const float b1         = (bias && r1 < oc) ? bias[r1] : 0.f;
++                const int64_t row_off0 = batch_off + int64_t(r0) * plane_out;
++                const int64_t row_off1 = batch_off + int64_t(r1) * plane_out;
++#pragma unroll
++                for (int ni = 0; ni < 4; ++ni) {
++                    const int c_lo = n0 + wn + ni * 16 + tid_in_g * 2;
++                    const int c_hi = c_lo + 8;
++                    if (r0 < oc) {
++                        store_pair(row_off0, c_lo, acc[mi][ni][0], acc[mi][ni][1], b0);
++                        store_pair(row_off0, c_hi, acc[mi][ni][4], acc[mi][ni][5], b0);
++                    }
++                    if (r1 < oc) {
++                        store_pair(row_off1, c_lo, acc[mi][ni][2], acc[mi][ni][3], b1);
++                        store_pair(row_off1, c_hi, acc[mi][ni][6], acc[mi][ni][7], b1);
++                    }
++                }
++            }
++#else
++            (void)input; (void)weight_repack; (void)bias; (void)residual; (void)output;
++            (void)iw; (void)ih; (void)ow; (void)oh; (void)ic; (void)oc; (void)oc_pad; (void)ic_pad;
++            (void)sx; (void)sy; (void)px; (void)py; (void)dx; (void)dy;
++#endif
++        }
++
++        struct ConvDesc {
++            const ggml_tensor* conv     = nullptr;
++            const ggml_tensor* kernel   = nullptr;
++            const ggml_tensor* input    = nullptr;
++            const ggml_tensor* bias     = nullptr;
++            const ggml_tensor* residual = nullptr;
++            int sx = 1, sy = 1, px = 0, py = 0, dx = 1, dy = 1;
++            int iw = 0, ih = 0, ow = 0, oh = 0, kw = 0, kh = 0, ic = 0, oc = 0, b = 0;
++            bool pointwise = false;
++        };
++
++        static bool describe_conv(const ggml_tensor* conv, ConvDesc& d) {
++            if (!conv || conv->op != GGML_OP_CONV_2D || conv->type != GGML_TYPE_F32 || !ggml_is_contiguous(conv))
++                return false;
++            const auto* kernel = conv->src[0];
++            const auto* input  = conv->src[1];
++            if (!kernel || !input || kernel->type != GGML_TYPE_F16 || input->type != GGML_TYPE_F32 ||
++                !ggml_is_contiguous(kernel) || !ggml_is_contiguous(input) || input->ne[2] != kernel->ne[2])
++                return false;
++            const int32_t* p = conv->op_params;
++            if (p[6] != 0)
++                return false;  // no cwhn
++            d.conv   = conv;
++            d.kernel = kernel;
++            d.input  = input;
++            d.sx     = p[0];
++            d.sy     = p[1];
++            d.px     = p[2];
++            d.py     = p[3];
++            d.dx     = p[4];
++            d.dy     = p[5];
++            d.iw     = int(input->ne[0]);
++            d.ih     = int(input->ne[1]);
++            d.ow     = int(conv->ne[0]);
++            d.oh     = int(conv->ne[1]);
++            d.kw     = int(kernel->ne[0]);
++            d.kh     = int(kernel->ne[1]);
++            d.ic     = int(input->ne[2]);
++            d.oc     = int(kernel->ne[3]);
++            d.b      = int(input->ne[3]);
++            if (d.sx <= 0 || d.sy <= 0 || d.px < 0 || d.py < 0 || d.dx <= 0 || d.dy <= 0 ||
++                d.iw <= 0 || d.ih <= 0 || d.ow <= 0 || d.oh <= 0 || d.ic <= 0 || d.oc <= 0 || d.b <= 0 || d.b > 65535)
++                return false;
++            // Keep pointwise graph workspace small (<= 32 MiB) so large 1x1 shortcuts don't bloat graph VRAM.
++            const size_t pw_bytes = size_t(d.b) * d.ic * d.ih * d.iw * sizeof(half);
++            d.pointwise           = (d.kw == 1 && d.kh == 1 && d.sx == 1 && d.sy == 1 && d.px == 0 && d.py == 0 && pw_bytes <= (32u << 20));
++            const bool is_3x3     = (d.kw == 3 && d.kh == 3 && d.ic >= 16 && int64_t(d.ow) * d.oh >= 256);
++            if (!d.pointwise && !is_3x3)
++                return false;
++            const int64_t limit = INT_MAX - 256;
++            if (int64_t(d.iw) * d.ih > limit || int64_t(d.ic) * d.b > limit / (int64_t(d.iw) * d.ih) ||
++                int64_t(d.ow) * d.oh > limit || int64_t(d.oc) * d.b > limit / (int64_t(d.ow) * d.oh) ||
++                (d.oc + 63) / 64 > 65535)
++                return false;
++            return true;
++        }
++
++        static bool is_bias_reshape(const ggml_tensor* node, int oc) {
++            return node && node->op == GGML_OP_RESHAPE && node->type == GGML_TYPE_F32 &&
++                   ggml_is_contiguous(node) && node->ne[0] == 1 && node->ne[1] == 1 &&
++                   node->ne[2] == oc && node->ne[3] == 1 && node->src[0] &&
++                   node->src[0]->type == GGML_TYPE_F32 && ggml_is_contiguous(node->src[0]) &&
++                   ggml_nelements(node->src[0]) == oc;
++        }
++
++        static bool describe_chain(ggml_tensor* const* nodes, int count, ConvDesc& d) {
++            if (count < 1 || !describe_conv(nodes[0], d))
++                return false;
++            if (count == 1)
++                return true;
++            if (count < 3)
++                return false;
++            if (!is_bias_reshape(nodes[1], d.oc))
++                return false;
++            const auto* add_b = nodes[2];
++            if (add_b->op != GGML_OP_ADD || add_b->src[0] != nodes[0] || add_b->src[1] != nodes[1] ||
++                add_b->type != GGML_TYPE_F32 || !ggml_is_contiguous(add_b) || !ggml_are_same_shape(add_b, nodes[0]))
++                return false;
++            d.bias = nodes[1]->src[0];
++            if (count == 3)
++                return true;
++            const ggml_tensor* prev = add_b;
++            int add_idx             = 3;
++            if (count == 5) {
++                const auto* reshape = nodes[3];
++                if (reshape->op != GGML_OP_RESHAPE || reshape->src[0] != add_b || reshape->view_offs != 0 ||
++                    !ggml_is_contiguous(reshape) || d.b != 1 ||
++                    reshape->ne[0] != d.ow || reshape->ne[1] != d.oh || reshape->ne[2] != 1 || reshape->ne[3] != d.oc)
++                    return false;
++                prev    = reshape;
++                add_idx = 4;
++            } else if (count != 4) {
++                return false;
++            }
++            const auto* add_r = nodes[add_idx];
++            if (add_r->op != GGML_OP_ADD || add_r->type != GGML_TYPE_F32 || !ggml_is_contiguous(add_r) ||
++                !ggml_are_same_shape(add_r, prev) || (add_r->src[0] != prev && add_r->src[1] != prev))
++                return false;
++            const auto* res = add_r->src[0] == prev ? add_r->src[1] : add_r->src[0];
++            if (!res || res->type != GGML_TYPE_F32 || !ggml_is_contiguous(res) || !ggml_are_same_shape(res, prev))
++                return false;
++            for (int i = 0; i < add_idx; ++i) {
++                if (res == nodes[i])
++                    return false;
++            }
++            d.residual = res;
++            return true;
++        }
++
++        static bool supports(ggml_backend_dev_t, const ggml_tensor* node, void*) {
++            if (disabled())
++                return false;
++            ConvDesc d;
++            return describe_conv(node, d);
++        }
++
++        static int match(ggml_backend_dev_t, const ggml_cgraph* graph, int first, void*) {
++            if (disabled())
++                return 0;
++            auto* g         = const_cast<ggml_cgraph*>(graph);
++            const int avail = ggml_graph_n_nodes(g) - first;
++            if (avail < 3)
++                return 0;
++            ggml_tensor* nodes[5] = {};
++            const int lim         = std::min(avail, 5);
++            for (int i = 0; i < lim; ++i)
++                nodes[i] = ggml_graph_node(g, first + i);
++            ConvDesc d;
++            if (lim >= 5 && describe_chain(nodes, 5, d))
++                return 5;
++            if (lim >= 4 && describe_chain(nodes, 4, d))
++                return 4;
++            if (describe_chain(nodes, 3, d))
++                return 3;
++            return 0;
++        }
++
++        struct Plan {
++            ConvDesc desc;
++            size_t output_off   = 0;
++            bool output_scratch = false;
++        };
++
++        static ggml_status prepare(ggml_backend_t, ggml_tensor* const* nodes, int count, void** state, size_t* workspace, void*) {
++            auto* plan = new Plan{};
++            *state     = plan;
++            if (!describe_chain(nodes, count, plan->desc))
++                return GGML_STATUS_FAILED;
++            const auto& d = plan->desc;
++            size_t size   = 0;
++            if (d.pointwise) {
++                size = align256(size_t(d.b) * d.ic * d.ih * d.iw * sizeof(half));
++            } else {
++                const size_t ocp = ((size_t(d.oc) + 63) / 64) * 64;
++                const size_t icp = ((size_t(d.ic) + 7) / 8) * 8;
++                size             = align256(size_t(9) * ocp * icp * sizeof(half));
++            }
++            const auto* dst      = nodes[count - 1];
++            const bool fresh     = !dst->data && !dst->buffer && !dst->view_src;
++            plan->output_off     = size;
++            const bool aliasing  = !fresh && (overlaps(dst, d.input) || overlaps(dst, d.kernel) || (d.bias && overlaps(dst, d.bias)) ||
++                                              (d.residual && overlaps(dst, d.residual) && tensor_addr(dst) != tensor_addr(d.residual)));
++            plan->output_scratch = aliasing;
++            if (aliasing) {
++                size += align256(ggml_nbytes(dst));
++            }
++            *workspace = size;
++            return GGML_STATUS_SUCCESS;
++        }
++
++        static void destroy(void* state, void*) {
++            delete static_cast<Plan*>(state);
++        }
++
++        static ggml_status execute(const ggml_ext_execution_context* execution, ggml_tensor* const* nodes, int count, void* state, void*) {
++            const auto& plan = *static_cast<const Plan*>(state);
++            const auto& d    = plan.desc;
++            auto* dst        = nodes[count - 1];
++            ggml_ext_gpu_context context;
++            if (!cuda_context(execution->backend, &context))
++                return GGML_STATUS_FAILED;
++            auto stream = static_cast<cudaStream_t>(context.stream);
++            auto* ws    = static_cast<char*>(ggml_backend_buffer_get_base(execution->workspace));
++            if (!ws)
++                return GGML_STATUS_FAILED;
++
++            const bool aliasing = overlaps(dst, d.input) || overlaps(dst, d.kernel) || (d.bias && overlaps(dst, d.bias)) ||
++                                  (d.residual && overlaps(dst, d.residual) && tensor_addr(dst) != tensor_addr(d.residual));
++            if (aliasing && !plan.output_scratch)
++                return GGML_STATUS_FAILED;
++
++            auto* dst_f32    = reinterpret_cast<float*>(tensor_addr(dst));
++            float* out_ptr   = aliasing ? reinterpret_cast<float*>(ws + plan.output_off) : dst_f32;
++            const auto* in_p = reinterpret_cast<const float*>(tensor_addr(d.input));
++            const auto* w_p  = reinterpret_cast<const half*>(tensor_addr(d.kernel));
++            const auto* b_p  = d.bias ? reinterpret_cast<const float*>(tensor_addr(d.bias)) : nullptr;
++            const auto* r_p  = d.residual ? reinterpret_cast<const float*>(tensor_addr(d.residual)) : nullptr;
++
++            if (d.pointwise) {
++                auto* x_half           = reinterpret_cast<half*>(ws);
++                const int64_t total_in = int64_t(d.b) * d.ic * d.ih * d.iw;
++                cast_f32_to_f16_vec<<<unsigned(((total_in + 3) / 4 + 255) / 256), 256, 0, stream>>>(in_p, x_half, total_in);
++                auto reg      = ggml_backend_dev_backend_reg(ggml_backend_get_device(execution->backend));
++                auto blas_fn  = reinterpret_cast<ggml_ext_cuda_blas_fn>(ggml_backend_reg_get_proc_address(reg, "ggml_ext_cuda_blas_v1"));
++                auto cublas_h = blas_fn ? static_cast<cublasHandle_t>(blas_fn(execution->backend)) : nullptr;
++                if (!cublas_h)
++                    return GGML_STATUS_FAILED;
++                const float alpha   = 1.0f;
++                const float beta    = 0.0f;
++                const int positions = d.ow * d.oh;
++                for (int n = 0; n < d.b; ++n) {
++                    if (cublasGemmEx(cublas_h, CUBLAS_OP_N, CUBLAS_OP_N, positions, d.oc, d.ic, &alpha,
++                                     x_half + int64_t(n) * d.ic * positions, CUDA_R_16F, positions,
++                                     w_p, CUDA_R_16F, d.ic, &beta,
++                                     out_ptr + int64_t(n) * d.oc * positions, CUDA_R_32F, positions,
++                                     CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT_TENSOR_OP) != CUBLAS_STATUS_SUCCESS) {
++                        return GGML_STATUS_FAILED;
++                    }
++                }
++                if (b_p || r_p) {
++                    const int64_t total_out = int64_t(d.b) * d.oc * positions;
++                    add_bias_residual_f32<<<unsigned((total_out + 255) / 256), 256, 0, stream>>>(
++                        out_ptr, b_p, r_p, positions, d.oc, total_out);
++                }
++            } else {
++                const int oc_pad   = ((d.oc + 63) / 64) * 64;
++                const int ic_pad   = ((d.ic + 7) / 8) * 8;
++                auto* w_repack     = reinterpret_cast<half*>(ws);
++                const int64_t wtot = int64_t(9) * oc_pad * ic_pad;
++                repack_weight_3x3<<<unsigned((wtot + 255) / 256), 256, 0, stream>>>(w_p, w_repack, d.oc, d.ic, oc_pad, ic_pad);
++
++                const dim3 grid(unsigned((d.ow * d.oh + 127) / 128), unsigned((d.oc + 63) / 64), unsigned(d.b));
++                conv2d_3x3_sm80<<<grid, 128, 0, stream>>>(
++                    in_p, w_repack, b_p, r_p, out_ptr,
++                    d.iw, d.ih, d.ow, d.oh, d.ic, d.oc, oc_pad, ic_pad, d.sx, d.sy, d.px, d.py, d.dx, d.dy);
++            }
++
++            cudaError_t err = cudaGetLastError();
++            if (err == cudaSuccess && aliasing) {
++                err = cudaMemcpyAsync(dst_f32, out_ptr, ggml_nbytes(dst), cudaMemcpyDeviceToDevice, stream);
++            }
++            return err == cudaSuccess ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
++        }
++    }
++
++    void register_conv2d_f16(ggml_backend_dev_t device) {
++        const auto info = cuda_device_info(device);
++        if (info.device < 0)
++            return;
++        int previous;
++        cudaDeviceProp props{};
++        cudaFuncAttributes attrs{};
++        if (cudaGetDeviceProperties(&props, info.device) != cudaSuccess || props.major < 8 ||
++            cudaGetDevice(&previous) != cudaSuccess || cudaSetDevice(info.device) != cudaSuccess)
++            return;
++        const auto err = cudaFuncGetAttributes(&attrs, sd_conv2d_f16::conv2d_3x3_sm80);
++        if (cudaSetDevice(previous) != cudaSuccess || err != cudaSuccess ||
++            std::min(attrs.binaryVersion, attrs.ptxVersion) < 80)
++            return;
++
++        ggml_ext_kernel_desc desc = {};
++        desc.abi_version          = GGML_EXT_ABI_VERSION;
++        desc.name                 = "sd.conv2d_f16.cuda.v1";
++        desc.op                   = GGML_OP_CONV_2D;
++        desc.priority             = 200;
++        desc.supports             = sd_conv2d_f16::supports;
++        desc.preferred            = sd_conv2d_f16::supports;
++        desc.match                = sd_conv2d_f16::match;
++        desc.prepare              = sd_conv2d_f16::prepare;
++        desc.execute              = sd_conv2d_f16::execute;
++        desc.destroy              = sd_conv2d_f16::destroy;
++        GGML_ASSERT(ggml_ext_register_kernel_ex(device, &desc, GGML_EXT_KERNEL_CAPTURE_SAFE | GGML_EXT_KERNEL_REPLAY_REUSABLE));
++    }
++}
 diff --git a/src/core/cuda/convrot.cu b/src/core/cuda/convrot.cu
-index d77ab3b..e2d662b 100644
+index d77ab3b..6c6ab20 100644
 --- a/src/core/cuda/convrot.cu
 +++ b/src/core/cuda/convrot.cu
 @@ -4,6 +4,7 @@
@@ -16,7 +676,7 @@ index d77ab3b..e2d662b 100644
                  auto* value           = quant->src[0];
 -                if (sd_ggml_modulate_describe(value)) {
 +                if (value->op == GGML_OP_UNARY && ggml_get_unary_op(value) == GGML_UNARY_OP_GELU &&
-+                    value->ne[0] == 8192 && group == 256) {
++                    (value->ne[0] == 8192 || value->ne[0] == 10240) && group == 256) {
 +                    chain[0] = value;
 +                    chain[1] = quant;
 +                    count    = 2;
@@ -38,13 +698,19 @@ index d77ab3b..e2d662b 100644
              switch (op.kind) {
                  case SCALE:
                      error = launch<false, false, true>(plan, op, output, stream);
-@@ -323,9 +336,25 @@ namespace SD_CUDA_NAMESPACE {
+@@ -323,9 +336,31 @@ namespace SD_CUDA_NAMESPACE {
                      error = launch<false, true>(plan, op, output, stream);
                      break;
                  case NORM_MOD:
 +#if defined(SD_CUDA_VENDOR_CUDA)
 +                    if (use_h256 && op.k == 2048) {
 +                        h256_register<2048, Input::LayerNorm><<<unsigned(op.rows), 128, 0, stream>>>(
++                            src, output, scales, data(op.modulation), data(op.shift), op.eps);
++                        error = cuda_last_error();
++                        break;
++                    }
++                    if (use_h256 && op.k == 2560) {
++                        h256_register<2560, Input::LayerNorm><<<unsigned(op.rows), 160, 0, stream>>>(
 +                            src, output, scales, data(op.modulation), data(op.shift), op.eps);
 +                        error = cuda_last_error();
 +                        break;
@@ -64,7 +730,7 @@ index d77ab3b..e2d662b 100644
                      error = launch<false, false, false, false, true>(plan, op, output, stream);
                      break;
                  case RMS_MOD_VEC:
-@@ -342,6 +371,14 @@ namespace SD_CUDA_NAMESPACE {
+@@ -342,6 +377,20 @@ namespace SD_CUDA_NAMESPACE {
                      error = launch<true, false, false, false, false, false, true>(plan, op, output, stream);
                      break;
                  case GELU:
@@ -75,10 +741,89 @@ index d77ab3b..e2d662b 100644
 +                        error = cuda_last_error();
 +                        break;
 +                    }
++                    if (use_h256 && op.k == 10240) {
++                        h256_register<10240, Input::Gelu><<<unsigned(op.rows), 640, 0, stream>>>(
++                            src, output, scales);
++                        error = cuda_last_error();
++                        break;
++                    }
 +#endif
                      error = launch<false, false, false, false, false, false, false, true>(plan, op, output, stream);
                      break;
                  case SIGMOID:
+diff --git a/src/core/cuda/cute_attention.cu b/src/core/cuda/cute_attention.cu
+index 2ded988..01afbd6 100644
+--- a/src/core/cuda/cute_attention.cu
++++ b/src/core/cuda/cute_attention.cu
+@@ -555,8 +555,9 @@ static bool attention_preferred(ggml_backend_dev_t, const ggml_tensor* node, voi
+         return q->ne[1] >= 512 && k->ne[1] >= 512;
+     if (q->ne[0] == 80 || q->ne[0] == 96 || q->ne[0] == 112)
+         return false;
+-    const int minimum = q->ne[0] == 128 ? 2048 : 4096;
+-    return q->ne[1] >= minimum && k->ne[1] >= minimum;
++    if (q->ne[0] == 128)
++        return q->ne[1] >= 2048 && k->ne[1] >= 256;
++    return q->ne[1] >= 4096 && k->ne[1] >= 4096;
+ }
+ 
+ static bool attention_selected(ggml_backend_dev_t device, const ggml_tensor* node) {
+@@ -651,12 +652,21 @@ static int attention_match(ggml_backend_dev_t device, const ggml_cgraph* graph,
+         return 0;
+     int offset = 0;
+     if (ggml_ext_op_get(graph_node(graph, first)) == sd_ggml_i8_op()) {
+-        if (first + 5 >= ggml_graph_n_nodes(const_cast<ggml_cgraph*>(graph)) ||
+-            !sd_cuda_i8_rope_supports(device, graph_node(graph, first), graph_node(graph, first + 1),
+-                                      graph_node(graph, first + 2), graph_node(graph, first + 3), graph_node(graph, first + 4)) ||
+-            graph_node(graph, first + 5)->src[0] != graph_node(graph, first + 4))
++        const int total = ggml_graph_n_nodes(const_cast<ggml_cgraph*>(graph));
++        if (first + 6 < total &&
++            sd_cuda_i8_rms_supports(device, graph_node(graph, first), graph_node(graph, first + 1),
++                                    graph_node(graph, first + 2), graph_node(graph, first + 3),
++                                    graph_node(graph, first + 4), graph_node(graph, first + 5)) &&
++            graph_node(graph, first + 6)->src[0] == graph_node(graph, first + 5)) {
++            offset = 6;
++        } else if (first + 5 < total &&
++                   sd_cuda_i8_rope_supports(device, graph_node(graph, first), graph_node(graph, first + 1),
++                                            graph_node(graph, first + 2), graph_node(graph, first + 3), graph_node(graph, first + 4)) &&
++                   graph_node(graph, first + 5)->src[0] == graph_node(graph, first + 4)) {
++            offset = 5;
++        } else {
+             return 0;
+-        offset = 5;
++        }
+     } else if (graph_node(graph, first)->op == GGML_OP_RMS_NORM) {
+         offset = attention_hidden_rope_offset(graph, first);
+         if (!offset) {
+@@ -717,6 +727,10 @@ static void attention_optimize(ggml_backend_dev_t device, ggml_cgraph* graph, vo
+                                                      graph_node(graph, rope - 1), graph_node(graph, rope)) &&
+                 sd_cuda::hidden_rope_head_major(query, graph_node(graph, rope - 3), graph_node(graph, rope))) {
+                 ggml_ext_graph_delay(graph, rope - 3, j - rope + 4, i);
++            } else if (j >= 5 && sd_cuda_i8_rms_supports(device, graph_node(graph, j - 5), graph_node(graph, j - 4),
++                                                         graph_node(graph, j - 3), graph_node(graph, j - 2),
++                                                         graph_node(graph, j - 1), query)) {
++                ggml_ext_graph_delay(graph, j - 5, 6, i);
+             } else if (sd_cuda::rope_fusion_supports(graph_node(graph, j - 2), graph_node(graph, j - 1), query)) {
+                 if (j >= 4 && sd_cuda_i8_rope_supports(device, graph_node(graph, j - 4), graph_node(graph, j - 3), graph_node(graph, j - 2), graph_node(graph, j - 1), query) &&
+                     ggml_ext_graph_delay(graph, j - 4, 5, i))
+@@ -814,6 +828,9 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
+         if (i == 0 && plan.index >= 4 && nodes[0]->op == GGML_OP_RMS_NORM) {
+             if (sd_cuda::hidden_rope_launch(stream, nodes, work[0], true, scale) != cudaSuccess)
+                 return GGML_STATUS_FAILED;
++        } else if (i == 0 && plan.index == 6) {
++            if (sd_cuda_i8_rms_launch(stream, nodes, work[0], scale) != cudaSuccess)
++                return GGML_STATUS_FAILED;
+         } else if (i == 0 && plan.index == 5) {
+             if (sd_cuda_i8_rope_launch(stream, nodes, work[0], scale) != cudaSuccess)
+                 return GGML_STATUS_FAILED;
+@@ -869,7 +886,7 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
+             error = attention_launch<112, true>(context, p, q->ne[3]);
+             break;
+         case 128:
+-            error = p.dim == 128 && p.nq >= 4096 && p.nk >= 4096 &&
++            error = p.dim == 128 && p.nq >= 2048 && p.nk >= 2048 &&
+                             properties.major == 8 && properties.minor == 9
+                         ? attention_launch<128, true, true>(context, p, q->ne[3])
+                         : attention_launch<128>(context, p, q->ne[3]);
 diff --git a/src/core/cuda/i8_gated_residual.cu b/src/core/cuda/i8_gated_residual.cu
 index fd71f3b..97f0da6 100644
 --- a/src/core/cuda/i8_gated_residual.cu
@@ -154,8 +899,636 @@ index b014f24..0212cae 100644
          auto try_tile = [&](Tile tile) {
              switch (tile) {
                  case TILE_128_256:
+diff --git a/src/core/cuda/i8_projection.cu b/src/core/cuda/i8_projection.cu
+index cfda476..241b13b 100644
+--- a/src/core/cuda/i8_projection.cu
++++ b/src/core/cuda/i8_projection.cu
+@@ -14,6 +14,12 @@
+ #include <type_traits>
+ #include <unordered_map>
+ 
++enum class I8RopeMode {
++    None,
++    Interleaved,
++    HalfSplit,
++};
++
+ static __device__ __forceinline__ float warp_sum8(float value) {
+ #pragma unroll
+     for (int offset = 4; offset > 0; offset >>= 1)
+@@ -21,7 +27,7 @@ static __device__ __forceinline__ float warp_sum8(float value) {
+     return value;
+ }
+ 
+-template <class Map, class Out, bool rms = true>
++template <class Map, class Out, bool rms = true, I8RopeMode mode = I8RopeMode::Interleaved>
+ struct I8RopeStore : cutlass::epilogue::threadblock::VisitorAuxStore<Map, float, cutlass::FloatRoundStyle::round_to_nearest, cute::Stride<int64_t, cute::_1, int64_t>> {
+     using Base = cutlass::epilogue::threadblock::VisitorAuxStore<Map, float, cutlass::FloatRoundStyle::round_to_nearest, cute::Stride<int64_t, cute::_1, int64_t>>;
+     struct Arguments : Base::Arguments {
+@@ -45,60 +51,136 @@ struct I8RopeStore : cutlass::epilogue::threadblock::VisitorAuxStore<Map, float,
+         const Params* extra;
+         CUTLASS_DEVICE Callbacks(CB const& base, const Params* p)
+             : CB(base), extra(p) {}
+-        CUTLASS_DEVICE float sum32(float4 v) {
++        CUTLASS_DEVICE static float sum32(float4 v) {
+             float a = warp_sum8(__fmul_rn(v.x, v.x));
+             float b = warp_sum8(__fmul_rn(v.y, v.y));
+             float c = warp_sum8(__fmul_rn(v.z, v.z));
+             float d = warp_sum8(__fmul_rn(v.w, v.w));
+             return __fadd_rn(__fadd_rn(a, c), __fadd_rn(b, d));
+         }
++        CUTLASS_DEVICE static float4 apply_rms(float4 v, float norm, const float* weight, int local) {
++            const float4 w = reinterpret_cast<const float4*>(weight)[local / 4];
++            return make_float4(__fmul_rn(__fmul_rn(norm, v.x), w.x),
++                               __fmul_rn(__fmul_rn(norm, v.y), w.y),
++                               __fmul_rn(__fmul_rn(norm, v.z), w.z),
++                               __fmul_rn(__fmul_rn(norm, v.w), w.w));
++        }
++        CUTLASS_DEVICE static float4 apply_interleaved(float4 v, const float* pe, int64_t token, int local) {
++            const float4 p0 = reinterpret_cast<const float4*>(pe)[token * 64 + local / 2];
++            const float4 p1 = reinterpret_cast<const float4*>(pe)[token * 64 + local / 2 + 1];
++            return make_float4(__fadd_rn(__fmul_rn(v.x, p0.x), __fmul_rn(v.y, p0.y)),
++                               __fadd_rn(__fmul_rn(v.x, p0.z), __fmul_rn(v.y, p0.w)),
++                               __fadd_rn(__fmul_rn(v.z, p1.x), __fmul_rn(v.w, p1.y)),
++                               __fadd_rn(__fmul_rn(v.z, p1.z), __fmul_rn(v.w, p1.w)));
++        }
++        CUTLASS_DEVICE static void apply_half_split(float4 va, float4 vb, const float* pe, int64_t token, int local0, float4& ra, float4& rb) {
++            const float4 m0 = reinterpret_cast<const float4*>(pe)[token * 64 + local0 + 0];
++            const float4 m1 = reinterpret_cast<const float4*>(pe)[token * 64 + local0 + 1];
++            const float4 m2 = reinterpret_cast<const float4*>(pe)[token * 64 + local0 + 2];
++            const float4 m3 = reinterpret_cast<const float4*>(pe)[token * 64 + local0 + 3];
++            ra              = make_float4(__fsub_rn(__fmul_rn(va.x, m0.x), __fmul_rn(vb.x, m0.z)),
++                                          __fsub_rn(__fmul_rn(va.y, m1.x), __fmul_rn(vb.y, m1.z)),
++                                          __fsub_rn(__fmul_rn(va.z, m2.x), __fmul_rn(vb.z, m2.z)),
++                                          __fsub_rn(__fmul_rn(va.w, m3.x), __fmul_rn(vb.w, m3.z)));
++            rb              = make_float4(__fadd_rn(__fmul_rn(va.x, m0.z), __fmul_rn(vb.x, m0.x)),
++                                          __fadd_rn(__fmul_rn(va.y, m1.z), __fmul_rn(vb.y, m1.x)),
++                                          __fadd_rn(__fmul_rn(va.z, m2.z), __fmul_rn(vb.z, m2.x)),
++                                          __fadd_rn(__fmul_rn(va.w, m3.z), __fmul_rn(vb.w, m3.x)));
++        }
++        CUTLASS_DEVICE void store_head_major(int row, int col, float4 r) {
++            const int heads      = cute::get<1>(this->problem_shape) / 128;
++            const int local      = col % 128;
++            const int64_t token  = row % extra->tokens;
++            const int64_t batch  = row / extra->tokens;
++            const int head       = col / 128;
++            const int64_t offset = ((batch * heads + head) * (extra->tokens + extra->prefix_tokens) + token + extra->prefix_tokens) * 128 + local;
++            if constexpr (std::is_same<Out, half>::value) {
++                half2 a    = __floats2half2_rn(__fmul_rn(r.x, extra->scale), __fmul_rn(r.y, extra->scale));
++                half2 b    = __floats2half2_rn(__fmul_rn(r.z, extra->scale), __fmul_rn(r.w, extra->scale));
++                half2* dst = reinterpret_cast<half2*>(extra->half_output + offset);
++                dst[0]     = a;
++                dst[1]     = b;
++            } else {
++                *reinterpret_cast<float4*>(this->params_ptr->ptr_aux + offset) = r;
++            }
++        }
+         CUTLASS_DEVICE void end_step(int step) {
+-            static_assert(Map::Detail::kAccessWidth == 16);
+             auto src    = cute::filter(this->tC_rAux);
+             auto coords = cute::filter(this->tC_cAux(cute::_, cute::_, cute::_, step));
+             static_assert(cute::size(src) == 4);
+-            CUTLASS_PRAGMA_UNROLL
+-            for (int i = 0; i < cute::size(src); i += 2) {
+-                float4 va = *reinterpret_cast<const float4*>(&src(i)), vb = *reinterpret_cast<const float4*>(&src(i + 1));
+-                float norm = 1.0f;
++            if constexpr (Map::Detail::kAccessWidth == 8) {
++                // Tile<128, 128, 64>: 8 lanes span 32 cols x 4 iterations = 128 cols (1 full head).
++                // src(0)=[0..31], src(1)=[32..63], src(2)=[64..95], src(3)=[96..127] on the same thread.
++                float4 v[4] = {
++                    *reinterpret_cast<const float4*>(&src(0)),
++                    *reinterpret_cast<const float4*>(&src(1)),
++                    *reinterpret_cast<const float4*>(&src(2)),
++                    *reinterpret_cast<const float4*>(&src(3)),
++                };
+                 if constexpr (rms) {
+-                    // Preserve the standalone RMSNorm reduction tree across four 32-element groups.
+-                    float sum = __fadd_rn(sum32(va), sum32(vb));
+-                    sum       = __fadd_rn(sum, __shfl_xor_sync(0xffffffff, sum, 8));
+-                    norm      = rsqrtf(sum / 128.f + extra->eps);
++                    const float sum  = __fadd_rn(__fadd_rn(sum32(v[0]), sum32(v[2])), __fadd_rn(sum32(v[1]), sum32(v[3])));
++                    const float norm = rsqrtf(sum / 128.f + extra->eps);
++                    CUTLASS_PRAGMA_UNROLL
++                    for (int k = 0; k < 4; ++k) {
++                        v[k] = apply_rms(v[k], norm, extra->weight, cute::get<1>(coords(k)) % 128);
++                    }
++                }
++                if constexpr (mode == I8RopeMode::HalfSplit) {
++                    const auto c0 = coords(0);
++                    if (cute::elem_less(c0, this->problem_shape)) {
++                        const int64_t token = cute::get<0>(c0) % extra->tokens;
++                        apply_half_split(v[0], v[2], extra->pe, token, cute::get<1>(c0) % 128, v[0], v[2]);
++                        apply_half_split(v[1], v[3], extra->pe, token, cute::get<1>(coords(1)) % 128, v[1], v[3]);
++                    }
++                } else if constexpr (mode == I8RopeMode::Interleaved) {
++                    CUTLASS_PRAGMA_UNROLL
++                    for (int k = 0; k < 4; ++k) {
++                        const auto ck = coords(k);
++                        if (cute::elem_less(ck, this->problem_shape)) {
++                            v[k] = apply_interleaved(v[k], extra->pe, cute::get<0>(ck) % extra->tokens, cute::get<1>(ck) % 128);
++                        }
++                    }
+                 }
+                 CUTLASS_PRAGMA_UNROLL
+-                for (int j = 0; j < 2; ++j) {
+-                    auto coord = coords(i + j);
+-                    int row = cute::get<0>(coord), col = cute::get<1>(coord);
+-                    int heads = cute::get<1>(this->problem_shape) / 128;
+-                    if (cute::elem_less(coord, this->problem_shape)) {
+-                        float4 value  = j ? vb : va;
+-                        int local     = col % 128;
+-                        int64_t token = row % extra->tokens, batch = row / extra->tokens, head = col / 128;
+-                        float4 r = value;
+-                        if constexpr (rms) {
+-                            float4 weight = ((const float4*)extra->weight)[local / 4];
+-                            value.x       = __fmul_rn(__fmul_rn(norm, value.x), weight.x);
+-                            value.y       = __fmul_rn(__fmul_rn(norm, value.y), weight.y);
+-                            value.z       = __fmul_rn(__fmul_rn(norm, value.z), weight.z);
+-                            value.w       = __fmul_rn(__fmul_rn(norm, value.w), weight.w);
+-                            float4 p0 = ((const float4*)extra->pe)[token * 64 + local / 2], p1 = ((const float4*)extra->pe)[token * 64 + local / 2 + 1];
+-                            r.x = __fadd_rn(__fmul_rn(value.x, p0.x), __fmul_rn(value.y, p0.y));
+-                            r.y = __fadd_rn(__fmul_rn(value.x, p0.z), __fmul_rn(value.y, p0.w));
+-                            r.z = __fadd_rn(__fmul_rn(value.z, p1.x), __fmul_rn(value.w, p1.y));
+-                            r.w = __fadd_rn(__fmul_rn(value.z, p1.z), __fmul_rn(value.w, p1.w));
++                for (int k = 0; k < 4; ++k) {
++                    const auto ck = coords(k);
++                    if (cute::elem_less(ck, this->problem_shape)) {
++                        store_head_major(cute::get<0>(ck), cute::get<1>(ck), v[k]);
++                    }
++                }
++            } else {
++                static_assert(Map::Detail::kAccessWidth == 16);
++                CUTLASS_PRAGMA_UNROLL
++                for (int i = 0; i < cute::size(src); i += 2) {
++                    float4 va = *reinterpret_cast<const float4*>(&src(i));
++                    float4 vb = *reinterpret_cast<const float4*>(&src(i + 1));
++                    const auto ca = coords(i);
++                    const auto cb = coords(i + 1);
++                    if constexpr (rms) {
++                        // Preserve the standalone RMSNorm reduction tree across four 32-element groups.
++                        float sum        = __fadd_rn(sum32(va), sum32(vb));
++                        sum              = __fadd_rn(sum, __shfl_xor_sync(0xffffffff, sum, 8));
++                        const float norm = rsqrtf(sum / 128.f + extra->eps);
++                        va               = apply_rms(va, norm, extra->weight, cute::get<1>(ca) % 128);
++                        vb               = apply_rms(vb, norm, extra->weight, cute::get<1>(cb) % 128);
++                    }
++                    if constexpr (mode == I8RopeMode::HalfSplit) {
++                        if (cute::elem_less(ca, this->problem_shape)) {
++                            apply_half_split(va, vb, extra->pe, cute::get<0>(ca) % extra->tokens, cute::get<1>(ca) % 128, va, vb);
+                         }
+-                        int64_t offset = ((batch * heads + head) * (extra->tokens + extra->prefix_tokens) + token + extra->prefix_tokens) * 128 + local;
+-                        if constexpr (std::is_same<Out, half>::value) {
+-                            half2 a    = __floats2half2_rn(__fmul_rn(r.x, extra->scale), __fmul_rn(r.y, extra->scale));
+-                            half2 b    = __floats2half2_rn(__fmul_rn(r.z, extra->scale), __fmul_rn(r.w, extra->scale));
+-                            half2* dst = (half2*)(extra->half_output + offset);
+-                            dst[0]     = a;
+-                            dst[1]     = b;
+-                        } else {
+-                            *((float4*)(this->params_ptr->ptr_aux + offset)) = r;
++                    } else if constexpr (mode == I8RopeMode::Interleaved) {
++                        if (cute::elem_less(ca, this->problem_shape)) {
++                            va = apply_interleaved(va, extra->pe, cute::get<0>(ca) % extra->tokens, cute::get<1>(ca) % 128);
+                         }
++                        if (cute::elem_less(cb, this->problem_shape)) {
++                            vb = apply_interleaved(vb, extra->pe, cute::get<0>(cb) % extra->tokens, cute::get<1>(cb) % 128);
++                        }
++                    }
++                    if (cute::elem_less(ca, this->problem_shape)) {
++                        store_head_major(cute::get<0>(ca), cute::get<1>(ca), va);
++                    }
++                    if (cute::elem_less(cb, this->problem_shape)) {
++                        store_head_major(cute::get<0>(cb), cute::get<1>(cb), vb);
+                     }
+                 }
+             }
+@@ -111,18 +193,18 @@ struct I8RopeStore : cutlass::epilogue::threadblock::VisitorAuxStore<Map, float,
+     }
+ };
+ 
+-template <class Out, bool RMS = true>
++template <int TileN, int Stages, int SwizzleBand, class Out, bool RMS = true, I8RopeMode Mode = I8RopeMode::Interleaved>
+ struct ProjectionKernel {
+-    using Tile    = cutlass::gemm::GemmShape<128, 256, 64>;
++    using Tile    = cutlass::gemm::GemmShape<128, TileN, 64>;
+     using Warp    = cutlass::gemm::GemmShape<64, 64, 64>;
+-    using Swizzle = cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<>;
++    using Swizzle = cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<SwizzleBand>;
+     using Map     = cutlass::epilogue::threadblock::OutputTileThreadLayout<Tile, Warp, float, 4, 1>;
+     using Col     = cutlass::epilogue::threadblock::VisitorColBroadcast<Map, float, cute::Stride<cute::_1, cute::_0, int>>;
+     using Row     = cutlass::epilogue::threadblock::VisitorRowBroadcast<Map, float, cute::Stride<cute::_0, cute::_1, int>>;
+     using Mul     = cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, cutlass::FloatRoundStyle::round_to_nearest>;
+     using ScaleX  = cutlass::epilogue::threadblock::Sm80EVT<Mul, cutlass::epilogue::threadblock::VisitorAccFetch, Col>;
+     using ScaleW  = cutlass::epilogue::threadblock::Sm80EVT<Mul, ScaleX, Row>;
+-    using Store   = I8RopeStore<Map, Out, RMS>;
++    using Store   = I8RopeStore<Map, Out, RMS, Mode>;
+     using EVT     = cutlass::epilogue::threadblock::Sm80EVT<Store, ScaleW>;
+     using Kernel  = typename cutlass::gemm::kernel::DefaultGemmWithVisitor<
+         int8_t,
+@@ -145,7 +227,7 @@ struct ProjectionKernel {
+         cutlass::gemm::GemmShape<16, 8, 32>,
+         EVT,
+         Swizzle,
+-        4,
++        Stages,
+         cutlass::arch::OpMultiplyAddSaturate>::GemmKernel;
+     using Gemm = cutlass::gemm::device::GemmUniversalAdapter<Kernel>;
+ };
+@@ -156,26 +238,49 @@ static float param_f32(const ggml_tensor* tensor, int index) {
+     return result;
+ }
+ 
+-static bool device_supports(ggml_backend_dev_t device) {
++struct ProjectionDevice {
++    bool supported128 = false;
++    bool supported256 = false;
++    int major         = 0;
++    int minor         = 0;
++};
++
++static ProjectionDevice device_caps(ggml_backend_dev_t device) {
+ #ifdef SD_CUDA_FORCE_CUBLAS
+     (void)device;
+-    return false;
++    return {};
+ #else
+     static std::mutex mutex;
+-    static std::unordered_map<ggml_backend_dev_t, bool> cache;
++    static std::unordered_map<ggml_backend_dev_t, ProjectionDevice> cache;
+     std::lock_guard<std::mutex> lock(mutex);
+     auto found = cache.find(device);
+     if (found != cache.end())
+         return found->second;
++    ProjectionDevice caps;
+     auto reg             = ggml_backend_dev_backend_reg(device);
+     auto query           = reinterpret_cast<ggml_ext_cuda_device_fn>(ggml_backend_reg_get_proc_address(reg, "ggml_ext_cuda_device_v1"));
+     int ordinal          = query ? query(device) : -1;
+     cudaDeviceProp props = {};
+-    size_t shared        = std::max({sizeof(typename ProjectionKernel<float>::Kernel::SharedStorage),
+-                                     sizeof(typename ProjectionKernel<half>::Kernel::SharedStorage), sizeof(typename ProjectionKernel<half, false>::Kernel::SharedStorage)});
+-    bool supported       = ordinal >= 0 && cudaGetDeviceProperties(&props, ordinal) == cudaSuccess && props.major >= 8 && props.sharedMemPerBlockOptin >= shared;
+-    cache.emplace(device, supported);
+-    return supported;
++    if (ordinal >= 0 && cudaGetDeviceProperties(&props, ordinal) == cudaSuccess && props.major >= 8) {
++        caps.major = props.major;
++        caps.minor = props.minor;
++        const size_t shared128 = std::max({
++            sizeof(typename ProjectionKernel<128, 3, 4, half, true, I8RopeMode::HalfSplit>::Kernel::SharedStorage),
++            sizeof(typename ProjectionKernel<128, 3, 4, half, true, I8RopeMode::Interleaved>::Kernel::SharedStorage),
++            sizeof(typename ProjectionKernel<128, 3, 4, half, true, I8RopeMode::None>::Kernel::SharedStorage),
++            sizeof(typename ProjectionKernel<128, 3, 4, half, false, I8RopeMode::None>::Kernel::SharedStorage),
++            sizeof(typename ProjectionKernel<128, 3, 4, float, true, I8RopeMode::None>::Kernel::SharedStorage),
++        });
++        const size_t shared256 = std::max({
++            sizeof(typename ProjectionKernel<256, 4, 1, float, true, I8RopeMode::Interleaved>::Kernel::SharedStorage),
++            sizeof(typename ProjectionKernel<256, 4, 1, half, true, I8RopeMode::Interleaved>::Kernel::SharedStorage),
++            sizeof(typename ProjectionKernel<256, 4, 1, half, false, I8RopeMode::None>::Kernel::SharedStorage),
++        });
++        caps.supported128 = props.sharedMemPerBlockOptin >= shared128;
++        caps.supported256 = props.sharedMemPerBlockOptin >= shared256;
++    }
++    cache.emplace(device, caps);
++    return caps;
+ #endif
+ }
+ 
+@@ -204,24 +309,38 @@ static bool projection_supports(ggml_backend_dev_t device, const ggml_tensor* ma
+         view->ne[0] != 128 || view->ne[0] * view->ne[1] != mat->ne[0] || ggml_nelements(view) != ggml_nelements(mat))
+         return false;
+     const int64_t rows = ggml_nrows(mat), n = mat->ne[0], k = w->ne[0];
+-    if (rows < 4096 || rows > INT_MAX || n < 4096 || n > INT_MAX || k < 4096 || k > INT_MAX || n % 256 || k % 64 || n / 256 > 65535 ||
++    if (rows < 1024 || rows > INT_MAX || n < 2048 || n > INT_MAX || k < 2048 || k > INT_MAX || n % 128 || k % 64 || n / 128 > 65535 ||
+         x->ne[0] != k || x->ne[1] != (rows + 3) / 4 * 4 + (rows * 4 + k - 1) / k || x->ne[2] != 1 || x->ne[3] != 1)
+         return false;
+-    return device_supports(device);
++    const auto caps = device_caps(device);
++    return caps.supported128 || (n % 256 == 0 && caps.supported256);
++}
++
++static bool rms_only_supports(ggml_backend_dev_t device, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul) {
++    if (!projection_supports(device, mat, view) || !device_caps(device).supported128)
++        return false;
++    return norm->op == GGML_OP_RMS_NORM && norm->src[0] == view && norm->type == GGML_TYPE_F32 &&
++           ggml_is_contiguous(norm) && ggml_are_same_shape(norm, view) &&
++           mul->op == GGML_OP_MUL && mul->src[0] == norm && mul->src[1] && mul->type == GGML_TYPE_F32 &&
++           ggml_is_contiguous(mul) && ggml_are_same_shape(mul, norm) &&
++           mul->src[1]->type == GGML_TYPE_F32 && ggml_is_contiguous(mul->src[1]) &&
++           mul->src[1]->ne[0] == 128 && ggml_nelements(mul->src[1]) == 128 && aligned(mul->src[1]);
+ }
+ 
+ bool sd_cuda_i8_rope_supports(ggml_backend_dev_t device, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul, const ggml_tensor* rope) {
+     if (!projection_supports(device, mat, view) || norm->src[0] != view ||
+         !sd_cuda::rope_fusion_supports(norm, mul, rope) || rope->src[1]->ne[2] != 64 || !aligned(mul->src[1]) || !aligned(rope->src[1]))
+         return false;
+-    int32_t interleaved;
++    int32_t interleaved = 1;
+     std::memcpy(&interleaved, ggml_ext_op_attributes(rope), sizeof(interleaved));
+-    return interleaved != 0;
++    if (interleaved == 0)
++        return device_caps(device).supported128;
++    return true;
+ }
+ 
+-template <class Out, bool RMS = true>
+-static cudaError_t projection_launch(cudaStream_t stream, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul, const ggml_tensor* rope, void* output, float scale, int64_t prefix_tokens) {
+-    using P    = ProjectionKernel<Out, RMS>;
++template <int TileN, int Stages, int SwizzleBand, class Out, bool RMS, I8RopeMode Mode>
++static cudaError_t launch_kernel(cudaStream_t stream, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul, const ggml_tensor* rope, void* output, float scale, int64_t prefix_tokens) {
++    using P    = ProjectionKernel<TileN, Stages, SwizzleBand, Out, RMS, Mode>;
+     using Gemm = typename P::Gemm;
+     SDI8Operation op;
+     if (!sd_ggml_i8_describe(mat, &op))
+@@ -232,7 +351,7 @@ static cudaError_t projection_launch(cudaStream_t stream, const ggml_tensor* mat
+     const auto* xs = reinterpret_cast<const float*>(x + int64_t(k) * ((int64_t(rows) + 3) / 4 * 4));
+     const auto* ws = static_cast<const float*>(op.weight_scale->data);
+     const auto* nw = RMS ? static_cast<const float*>(mul->src[1]->data) : nullptr;
+-    const auto* pe = RMS ? static_cast<const float*>(rope->src[1]->data) : nullptr;
++    const auto* pe = (Mode != I8RopeMode::None) ? static_cast<const float*>(rope->src[1]->data) : nullptr;
+     // The visitor forms FP32 addresses even when its only writes target the FP16 output.
+     float* address_space = std::is_same<Out, half>::value ? static_cast<float*>(mat->data) : static_cast<float*>(output);
+     if ((reinterpret_cast<uintptr_t>(x) | reinterpret_cast<uintptr_t>(w) | reinterpret_cast<uintptr_t>(xs) |
+@@ -253,14 +372,45 @@ static cudaError_t projection_launch(cudaStream_t stream, const ggml_tensor* mat
+     return cudaGetLastError();
+ }
+ 
++static bool prefer_tile_256(int64_t rows, int64_t n) {
++    return n >= 4096 && rows >= 4096 && (n % 256 == 0);
++}
++
++bool sd_cuda_i8_rms_supports(ggml_backend_dev_t device, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul, const ggml_tensor* perm, const ggml_tensor* cont) {
++    return rms_only_supports(device, mat, view, norm, mul) &&
++           perm->op == GGML_OP_PERMUTE && perm->src[0] == mul &&
++           perm->op_params[0] == 0 && perm->op_params[1] == 2 &&
++           perm->op_params[2] == 1 && perm->op_params[3] == 3 &&
++           cont->op == GGML_OP_CONT && cont->src[0] == perm &&
++           cont->type == GGML_TYPE_F32 && ggml_is_contiguous(cont) && ggml_are_same_shape(cont, perm);
++}
++
++cudaError_t sd_cuda_i8_rms_launch(cudaStream_t stream, ggml_tensor* const* nodes, void* output, float scale) {
++    return launch_kernel<128, 3, 4, half, true, I8RopeMode::None>(stream, nodes[0], nodes[1], nodes[2], nodes[3], nullptr, output, scale, 0);
++}
++
+ cudaError_t sd_cuda_i8_rope_launch(cudaStream_t stream, ggml_tensor* const* nodes, void* output, float scale) {
+-    return projection_launch<half>(stream, nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], output, scale, 0);
++    int32_t interleaved = 1;
++    std::memcpy(&interleaved, ggml_ext_op_attributes(nodes[4]), sizeof(interleaved));
++    if (interleaved == 0) {
++        return launch_kernel<128, 3, 4, half, true, I8RopeMode::HalfSplit>(stream, nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], output, scale, 0);
++    }
++    if (prefer_tile_256(ggml_nrows(nodes[0]), nodes[0]->ne[0])) {
++        return launch_kernel<256, 4, 1, half, true, I8RopeMode::Interleaved>(stream, nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], output, scale, 0);
++    }
++    return launch_kernel<128, 3, 4, half, true, I8RopeMode::Interleaved>(stream, nodes[0], nodes[1], nodes[2], nodes[3], nodes[4], output, scale, 0);
+ }
+ 
+ static const ggml_tensor* node_at(const ggml_cgraph* graph, int index) {
+     return ggml_graph_node(const_cast<ggml_cgraph*>(graph), index);
+ }
+ 
++static bool is_head_permute(const ggml_tensor* perm, const ggml_tensor* src) {
++    return perm->op == GGML_OP_PERMUTE && perm->src[0] == src &&
++           perm->op_params[0] == 0 && perm->op_params[1] == 2 &&
++           perm->op_params[2] == 1 && perm->op_params[3] == 3;
++}
++
+ static int concat_match(const ggml_cgraph* graph, int first, bool key) {
+     const int offset = key ? 5 : 2, count = key ? 7 : 5;
+     if (first + count > ggml_graph_n_nodes(const_cast<ggml_cgraph*>(graph)))
+@@ -278,39 +428,111 @@ static int concat_match(const ggml_cgraph* graph, int first, bool key) {
+     const auto* prefix = concat->src[0];
+     if (prefix->ne[key ? 1 : 2] > INT_MAX - view->ne[2] || (ggml_nelements(prefix) + 255) / 256 > INT_MAX)
+         return 0;
+-    if (!key) {
+-        const auto* permute = node_at(graph, first + 3);
+-        if (permute->op != GGML_OP_PERMUTE || permute->src[0] != concat || permute->op_params[0] != 0 || permute->op_params[1] != 2 ||
+-            permute->op_params[2] != 1 || permute->op_params[3] != 3)
+-            return 0;
+-    }
++    if (!key && !is_head_permute(node_at(graph, first + 3), concat))
++        return 0;
+     return count;
+ }
+ 
++static void projection_optimize(ggml_backend_dev_t device, ggml_cgraph* graph, void*) {
++    static const bool disabled = [] { const char* value = std::getenv("GGML_CUDA_DISABLE_FUSION"); return value && std::atoi(value) != 0; }();
++    if (disabled)
++        return;
++    const int total = ggml_graph_n_nodes(graph);
++    for (int i = 2; i < total; ++i) {
++        const auto* node = node_at(graph, i);
++        // Pull mat_k..rope_k right before cast-to-F16 (Anima self-attn K).
++        if (node->op == GGML_OP_CPY && node->type == GGML_TYPE_F16 && ggml_is_contiguous(node) && node->src[0] &&
++            ggml_are_same_shape(node, node->src[0])) {
++            const auto* src = node->src[0];
++            for (int j = i - 1; j >= 4 && j >= i - 48; --j) {
++                if (node_at(graph, j) != src)
++                    continue;
++                if (j + 1 < i &&
++                    sd_cuda_i8_rope_supports(device, node_at(graph, j - 4), node_at(graph, j - 3),
++                                             node_at(graph, j - 2), node_at(graph, j - 1), src)) {
++                    ggml_ext_graph_delay(graph, j - 4, 5, i);
++                }
++                break;
++            }
++            continue;
++        }
++        // Pull mat_v, view_v right before permute(0,2,1,3) -> cast-to-F16 (Anima V).
++        if (i + 1 < total && node->op == GGML_OP_PERMUTE &&
++            node->op_params[0] == 0 && node->op_params[1] == 2 &&
++            node->op_params[2] == 1 && node->op_params[3] == 3) {
++            const auto* copy = node_at(graph, i + 1);
++            if (copy->op == GGML_OP_CPY && copy->src[0] == node && copy->type == GGML_TYPE_F16 &&
++                ggml_is_contiguous(copy) && ggml_are_same_shape(copy, node)) {
++                const auto* view = node->src[0];
++                for (int j = i - 1; j >= 1 && j >= i - 48; --j) {
++                    if (node_at(graph, j) != view)
++                        continue;
++                    if (j + 1 < i && projection_supports(device, node_at(graph, j - 1), view)) {
++                        ggml_ext_graph_delay(graph, j - 1, 2, i);
++                    }
++                    break;
++                }
++            }
++        }
++    }
++}
++
+ static int projection_match(ggml_backend_dev_t device, const ggml_cgraph* graph, int first, void*) {
+-    static const bool disabled = [] {const char* value=std::getenv("GGML_CUDA_DISABLE_FUSION");return value&&std::atoi(value)!=0; }();
+-    if (disabled || first + 4 >= ggml_graph_n_nodes(const_cast<ggml_cgraph*>(graph)))
++    static const bool disabled = [] { const char* value = std::getenv("GGML_CUDA_DISABLE_FUSION"); return value && std::atoi(value) != 0; }();
++    const int total            = ggml_graph_n_nodes(const_cast<ggml_cgraph*>(graph));
++    if (disabled || first + 3 >= total)
+         return 0;
+     const auto* mat  = node_at(graph, first);
+     const auto* view = node_at(graph, first + 1);
+-    const auto* norm = node_at(graph, first + 2);
+-    const bool key   = norm->op == GGML_OP_RMS_NORM;
+-    if (key) {
+-        if (!sd_cuda_i8_rope_supports(device, mat, view, norm, node_at(graph, first + 3), node_at(graph, first + 4)))
++    const auto* next = node_at(graph, first + 2);
++    if (next->op == GGML_OP_RMS_NORM) {
++        if (first + 4 >= total)
++            return 0;
++        const auto* mul   = node_at(graph, first + 3);
++        const auto* fifth = node_at(graph, first + 4);
++        // Pattern C: mat -> view -> rms_norm -> mul -> permute(0,2,1,3) -> cont(F32) (Anima cross-attn Q).
++        if (first + 5 < total && is_head_permute(fifth, mul)) {
++            const auto* cont = node_at(graph, first + 5);
++            if (cont->op == GGML_OP_CONT && cont->src[0] == fifth && cont->type == GGML_TYPE_F32 &&
++                ggml_is_contiguous(cont) && ggml_are_same_shape(cont, fifth) &&
++                rms_only_supports(device, mat, view, next, mul)) {
++                return 6;
++            }
++            return 0;
++        }
++        if (!sd_cuda_i8_rope_supports(device, mat, view, next, mul, fifth))
+             return 0;
+         if (int count = concat_match(graph, first, true))
+             return count;
+-        if (first + 6 < ggml_graph_n_nodes(const_cast<ggml_cgraph*>(graph))) {
+-            const auto* rope  = node_at(graph, first + 4);
++        if (first + 6 < total) {
+             const auto* scale = node_at(graph, first + 5);
+             const auto* copy  = node_at(graph, first + 6);
+-            if (scale->op == GGML_OP_SCALE && scale->src[0] == rope && param_f32(scale, 1) == 0.f && copy->op == GGML_OP_CPY && copy->src[0] == scale &&
+-                copy->type == GGML_TYPE_F16 && ggml_are_same_shape(rope, scale) && ggml_are_same_shape(rope, copy) && ggml_is_contiguous(copy))
++            if (scale->op == GGML_OP_SCALE && scale->src[0] == fifth && param_f32(scale, 1) == 0.f && copy->op == GGML_OP_CPY && copy->src[0] == scale &&
++                copy->type == GGML_TYPE_F16 && ggml_are_same_shape(fifth, scale) && ggml_are_same_shape(fifth, copy) && ggml_is_contiguous(copy))
+                 return 7;
+         }
++        // Pattern A3: mat -> view -> rms_norm -> mul -> rope -> cpy(F16) (Anima self-attn K).
++        if (first + 5 < total) {
++            const auto* copy = node_at(graph, first + 5);
++            if (copy->op == GGML_OP_CPY && copy->src[0] == fifth && copy->type == GGML_TYPE_F16 &&
++                ggml_are_same_shape(fifth, copy) && ggml_is_contiguous(copy))
++                return 6;
++        }
+         return 5;
+     }
+-    return projection_supports(device, mat, view) ? concat_match(graph, first, false) : 0;
++    if (!projection_supports(device, mat, view))
++        return 0;
++    if (int count = concat_match(graph, first, false))
++        return count;
++    // Pattern B2: mat -> view -> permute(0,2,1,3) -> cpy(F16) (Anima V).
++    if (is_head_permute(next, view)) {
++        const auto* copy = node_at(graph, first + 3);
++        if (copy->op == GGML_OP_CPY && copy->src[0] == next && copy->type == GGML_TYPE_F16 &&
++            ggml_is_contiguous(copy) && ggml_are_same_shape(copy, next)) {
++            return 4;
++        }
++    }
++    return 0;
+ }
+ 
+ template <bool Aligned>
+@@ -344,37 +566,64 @@ static bool overlaps(const ggml_tensor* a, const ggml_tensor* b) {
+ }
+ 
+ static ggml_status projection_execute(const ggml_ext_execution_context* execution, ggml_tensor* const* nodes, int count, void*, void*) {
+-    const auto* mat    = nodes[0];
+-    const auto* view   = nodes[1];
+-    const bool key     = nodes[2]->op == GGML_OP_RMS_NORM;
+-    const auto* concat = nodes[key ? count == 7 ? 5 : 4 : 2];
+-    const bool joined  = concat->op == GGML_OP_CONCAT;
+-    auto* dst          = nodes[count - 1];
+-    auto reg           = ggml_backend_dev_backend_reg(ggml_backend_get_device(execution->backend));
+-    auto query         = reinterpret_cast<ggml_ext_cuda_context_fn>(ggml_backend_reg_get_proc_address(reg, "ggml_ext_cuda_context_v1"));
++    const auto* mat        = nodes[0];
++    const auto* view       = nodes[1];
++    const bool has_rms     = nodes[2]->op == GGML_OP_RMS_NORM;
++    const bool has_rope    = has_rms && count >= 5 && nodes[4]->op != GGML_OP_PERMUTE;
++    const auto* concat     = has_rope ? (count == 7 ? nodes[5] : nullptr) : (!has_rms && count == 5 ? nodes[2] : nullptr);
++    const bool joined      = concat && concat->op == GGML_OP_CONCAT;
++    auto* dst              = nodes[count - 1];
++    auto reg               = ggml_backend_dev_backend_reg(ggml_backend_get_device(execution->backend));
++    auto query             = reinterpret_cast<ggml_ext_cuda_context_fn>(ggml_backend_reg_get_proc_address(reg, "ggml_ext_cuda_context_v1"));
+     ggml_ext_cuda_context context;
+     if (!query || !query(execution->backend, &context))
+         return GGML_STATUS_FAILED;
+     auto stream = static_cast<cudaStream_t>(context.stream);
+     bool alias  = reinterpret_cast<uintptr_t>(dst->data) % (dst->type == GGML_TYPE_F32 ? 16 : 8) != 0;
+-    for (const auto* input : {mat->src[0], mat->src[1], mat->src[2], key ? nodes[3]->src[1] : nullptr, key ? nodes[4]->src[1] : nullptr, joined ? concat->src[0] : nullptr})
++    for (const auto* input : {mat->src[0], mat->src[1], mat->src[2], has_rms ? nodes[3]->src[1] : nullptr, has_rope ? nodes[4]->src[1] : nullptr, joined ? concat->src[0] : nullptr})
+         if (input)
+             alias |= overlaps(dst, input);
+     void* output   = alias ? ggml_backend_buffer_get_base(execution->workspace) : dst->data;
+-    int64_t prefix = joined ? concat->src[0]->ne[key ? 1 : 2] : 0;
+-    float scale    = key && count == 7 && !joined ? param_f32(nodes[5], 0) : 1.f;
+-    cudaError_t error;
+-    if (dst->type == GGML_TYPE_F32)
+-        error = projection_launch<float>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, 0);
+-    else if (key)
+-        error = projection_launch<half>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, prefix);
+-    else
+-        error = projection_launch<half, false>(stream, mat, view, nullptr, nullptr, nullptr, output, scale, prefix);
++    int64_t prefix = joined ? concat->src[0]->ne[has_rms ? 1 : 2] : 0;
++    float scale    = has_rope && count == 7 && !joined ? param_f32(nodes[5], 0) : 1.f;
++    const bool use256 = prefer_tile_256(ggml_nrows(mat), mat->ne[0]);
++    cudaError_t error = cudaErrorInvalidValue;
++    if (has_rms && !has_rope) {
++        // Cross-attn Q: RMSNorm + head-major permute -> F32.
++        error = launch_kernel<128, 3, 4, float, true, I8RopeMode::None>(stream, mat, view, nodes[2], nodes[3], nullptr, output, 1.f, 0);
++    } else if (has_rope) {
++        int32_t interleaved = 1;
++        std::memcpy(&interleaved, ggml_ext_op_attributes(nodes[4]), sizeof(interleaved));
++        if (dst->type == GGML_TYPE_F32) {
++            if (interleaved == 0) {
++                error = launch_kernel<128, 3, 4, float, true, I8RopeMode::HalfSplit>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, 0);
++            } else if (use256) {
++                error = launch_kernel<256, 4, 1, float, true, I8RopeMode::Interleaved>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, 0);
++            } else {
++                error = launch_kernel<128, 3, 4, float, true, I8RopeMode::Interleaved>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, 0);
++            }
++        } else {
++            if (interleaved == 0) {
++                error = launch_kernel<128, 3, 4, half, true, I8RopeMode::HalfSplit>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, prefix);
++            } else if (use256) {
++                error = launch_kernel<256, 4, 1, half, true, I8RopeMode::Interleaved>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, prefix);
++            } else {
++                error = launch_kernel<128, 3, 4, half, true, I8RopeMode::Interleaved>(stream, mat, view, nodes[2], nodes[3], nodes[4], output, scale, prefix);
++            }
++        }
++    } else {
++        // V projection: head-major permute -> F16.
++        if (use256) {
++            error = launch_kernel<256, 4, 1, half, false, I8RopeMode::None>(stream, mat, view, nullptr, nullptr, nullptr, output, scale, prefix);
++        } else {
++            error = launch_kernel<128, 3, 4, half, false, I8RopeMode::None>(stream, mat, view, nullptr, nullptr, nullptr, output, scale, prefix);
++        }
++    }
+     if (error == cudaSuccess && joined && prefix > 0) {
+         const auto* input    = concat->src[0];
+         const int64_t count4 = ggml_nelements(input) / 4;
+         auto kernel          = reinterpret_cast<uintptr_t>(input->data) % 16 == 0 ? prefix_copy<true> : prefix_copy<false>;
+-        kernel<<<static_cast<unsigned int>((count4 + 255) / 256), 256, 0, stream>>>(static_cast<const float*>(input->data), static_cast<half2*>(output), count4, prefix, view->ne[2], view->ne[1], !key);
++        kernel<<<static_cast<unsigned int>((count4 + 255) / 256), 256, 0, stream>>>(static_cast<const float*>(input->data), static_cast<half2*>(output), count4, prefix, view->ne[2], view->ne[1], !has_rms);
+         error = cudaGetLastError();
+     }
+     if (error == cudaSuccess && alias)
+@@ -389,6 +638,7 @@ void sd_ggml_register_cuda_i8_projection(ggml_backend_dev_t device) {
+     desc.op                   = GGML_OP_CUSTOM;
+     desc.custom_op            = sd_ggml_i8_op();
+     desc.priority             = 350;
++    desc.optimize             = projection_optimize;
+     desc.match                = projection_match;
+     desc.prepare              = projection_prepare;
+     desc.execute              = projection_execute;
+diff --git a/src/core/cuda/i8_projection.h b/src/core/cuda/i8_projection.h
+index fb815d0..798c48b 100644
+--- a/src/core/cuda/i8_projection.h
++++ b/src/core/cuda/i8_projection.h
+@@ -6,6 +6,8 @@
+ 
+ bool sd_cuda_i8_rope_supports(ggml_backend_dev_t device, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul, const ggml_tensor* rope);
+ cudaError_t sd_cuda_i8_rope_launch(cudaStream_t stream, ggml_tensor* const* nodes, void* output, float scale);
++bool sd_cuda_i8_rms_supports(ggml_backend_dev_t device, const ggml_tensor* mat, const ggml_tensor* view, const ggml_tensor* norm, const ggml_tensor* mul, const ggml_tensor* perm, const ggml_tensor* cont);
++cudaError_t sd_cuda_i8_rms_launch(cudaStream_t stream, ggml_tensor* const* nodes, void* output, float scale);
+ void sd_ggml_register_cuda_i8_projection(ggml_backend_dev_t device);
+ 
+ #endif
 diff --git a/src/core/cuda/int8.cu b/src/core/cuda/int8.cu
-index 6abc07e..9a43c8b 100644
+index 6abc07e..f34d5e5 100644
 --- a/src/core/cuda/int8.cu
 +++ b/src/core/cuda/int8.cu
 @@ -1,5 +1,6 @@
@@ -165,7 +1538,7 @@ index 6abc07e..9a43c8b 100644
  #include "core/ggml_extensions.h"
  #ifdef SD_CUDA_I8_CUTLASS
  #include "core/cuda/i8_gemm.h"
-@@ -1030,6 +1031,22 @@ namespace SD_CUDA_NAMESPACE {
+@@ -1030,6 +1031,30 @@ namespace SD_CUDA_NAMESPACE {
                  convrot_h64<true><<<unsigned(p.rows * groups), 16, 0, stream>>>(src, dst, partial, scales, p.k);
                  return cuda_last_error();
              }
@@ -173,6 +1546,10 @@ index 6abc07e..9a43c8b 100644
 +            if (p.group == 256 && scales && sd_convrot::h256_aligned(src, dst, p.rows)) {
 +                if (p.k == 2048) {
 +                    sd_convrot::h256_register<2048, sd_convrot::Input::Plain><<<unsigned(p.rows), 128, 0, stream>>>(src, dst, scales);
++                    return cuda_last_error();
++                }
++                if (p.k == 2560) {
++                    sd_convrot::h256_register<2560, sd_convrot::Input::Plain><<<unsigned(p.rows), 160, 0, stream>>>(src, dst, scales);
 +                    return cuda_last_error();
 +                }
 +                if (p.k == 3072) {
@@ -183,11 +1560,35 @@ index 6abc07e..9a43c8b 100644
 +                    sd_convrot::h256_register<8192, sd_convrot::Input::Plain><<<unsigned(p.rows), 512, 0, stream>>>(src, dst, scales);
 +                    return cuda_last_error();
 +                }
++                if (p.k == 10240) {
++                    sd_convrot::h256_register<10240, sd_convrot::Input::Plain><<<unsigned(p.rows), 640, 0, stream>>>(src, dst, scales);
++                    return cuda_last_error();
++                }
 +            }
 +#endif
              if (shared + 128 <= p.device.shared_memory) {
                  static std::mutex mutex;
                  static std::unordered_map<int, bool> configured;
+diff --git a/src/core/cuda/registration.cu b/src/core/cuda/registration.cu
+index e6708d8..b4a6ba1 100644
+--- a/src/core/cuda/registration.cu
++++ b/src/core/cuda/registration.cu
+@@ -29,6 +29,7 @@ namespace SD_CUDA_NAMESPACE {
+ #if !defined(SD_CUDA_VENDOR_HIP) && !defined(SD_CUDA_VENDOR_MUSA)
+     void register_sage_attention(ggml_backend_dev_t device);
+     void register_sol_attention(ggml_backend_dev_t device);
++    void register_conv2d_f16(ggml_backend_dev_t device);
+ #endif
+ 
+     void register_extensions(ggml_backend_dev_t device) {
+@@ -55,6 +56,7 @@ namespace SD_CUDA_NAMESPACE {
+ #if !defined(SD_CUDA_VENDOR_HIP) && !defined(SD_CUDA_VENDOR_MUSA)
+         register_sage_attention(device);
+         register_sol_attention(device);
++        register_conv2d_f16(device);
+ #endif
+ #ifdef SD_CUDA_CUTE_ATTENTION
+         sd_ggml_register_cuda_i8_projection(device);
 diff --git a/src/core/cuda/rope.cu b/src/core/cuda/rope.cu
 index c7a3ecb..b60dd6d 100644
 --- a/src/core/cuda/rope.cu
@@ -1470,8 +2871,156 @@ index 838e4c6..5e21cb2 100644
          }
  
          if constexpr (return_lse) {
+diff --git a/src/core/cuda/vae_frame_norm.cu b/src/core/cuda/vae_frame_norm.cu
+index 1174221..516ceaf 100644
+--- a/src/core/cuda/vae_frame_norm.cu
++++ b/src/core/cuda/vae_frame_norm.cu
+@@ -80,6 +80,114 @@ namespace SD_CUDA_NAMESPACE {
+         return cuda_last_error() == cuda_success ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
+     }
+ 
++    template <bool ApplySilu>
++    static __global__ void wan_rms_norm_f32x4(const float4* __restrict__ src,
++                                              const float* __restrict__ gamma,
++                                              float4* __restrict__ dst,
++                                              int64_t plane4,
++                                              int channels,
++                                              float eps) {
++        const int64_t idx4 = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
++        if (idx4 >= plane4)
++            return;
++        float s0 = 0.f, s1 = 0.f, s2 = 0.f, s3 = 0.f;
++        for (int c = 0; c < channels; ++c) {
++            const float4 v = src[int64_t(c) * plane4 + idx4];
++            s0             = __fmaf_rn(v.x, v.x, s0);
++            s1             = __fmaf_rn(v.y, v.y, s1);
++            s2             = __fmaf_rn(v.z, v.z, s2);
++            s3             = __fmaf_rn(v.w, v.w, s3);
++        }
++        const float inv_c = 1.f / float(channels);
++        const float r0    = rsqrtf(s0 * inv_c + eps);
++        const float r1    = rsqrtf(s1 * inv_c + eps);
++        const float r2    = rsqrtf(s2 * inv_c + eps);
++        const float r3    = rsqrtf(s3 * inv_c + eps);
++        for (int c = 0; c < channels; ++c) {
++            const float g = gamma[c];
++            float4 v      = src[int64_t(c) * plane4 + idx4];
++            v.x           = __fmul_rn(__fmul_rn(v.x, r0), g);
++            v.y           = __fmul_rn(__fmul_rn(v.y, r1), g);
++            v.z           = __fmul_rn(__fmul_rn(v.z, r2), g);
++            v.w           = __fmul_rn(__fmul_rn(v.w, r3), g);
++            if constexpr (ApplySilu) {
++                v.x = v.x / (1.f + expf(-v.x));
++                v.y = v.y / (1.f + expf(-v.y));
++                v.z = v.z / (1.f + expf(-v.z));
++                v.w = v.w / (1.f + expf(-v.w));
++            }
++            dst[int64_t(c) * plane4 + idx4] = v;
++        }
++    }
++
++    template <bool ApplySilu>
++    static __global__ void wan_rms_norm_f32(const float* __restrict__ src,
++                                            const float* __restrict__ gamma,
++                                            float* __restrict__ dst,
++                                            int64_t plane,
++                                            int channels,
++                                            float eps) {
++        const int64_t p = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
++        if (p >= plane)
++            return;
++        float sum = 0.f;
++        for (int c = 0; c < channels; ++c) {
++            const float v = src[int64_t(c) * plane + p];
++            sum           = __fmaf_rn(v, v, sum);
++        }
++        const float inv_rms = rsqrtf(sum / float(channels) + eps);
++        for (int c = 0; c < channels; ++c) {
++            float v = __fmul_rn(__fmul_rn(src[int64_t(c) * plane + p], inv_rms), gamma[c]);
++            if constexpr (ApplySilu) {
++                v = v / (1.f + expf(-v));
++            }
++            dst[int64_t(c) * plane + p] = v;
++        }
++    }
++
++    static bool wan_rms_norm_supports(ggml_backend_dev_t, const ggml_tensor* dst, void*) {
++        SDWanRMSNormParams params;
++        return sd_ggml_wan_rms_norm_describe(dst, &params) && ggml_nelements(dst) <= INT32_MAX;
++    }
++
++    static ggml_status wan_rms_norm_execute(const ggml_ext_execution_context* execution, ggml_tensor* const* nodes, int, void*, void*) {
++        ggml_ext_gpu_context context;
++        auto* dst = nodes[0];
++        SDWanRMSNormParams params;
++        if (!cuda_context(execution->backend, &context) || !sd_ggml_wan_rms_norm_describe(dst, &params))
++            return GGML_STATUS_FAILED;
++
++        const auto* src_ptr   = static_cast<const float*>(dst->src[0]->data);
++        const auto* gamma_ptr = static_cast<const float*>(dst->src[1]->data);
++        auto* dst_ptr         = static_cast<float*>(dst->data);
++        const int64_t plane   = dst->ne[0] * dst->ne[1] * dst->ne[2];
++        const int channels    = int(dst->ne[3]);
++        auto stream           = static_cast<CUDAStream>(context.stream);
++        constexpr int threads = 256;
++
++        if (plane % 4 == 0 && (reinterpret_cast<uintptr_t>(src_ptr) & 15) == 0 && (reinterpret_cast<uintptr_t>(dst_ptr) & 15) == 0) {
++            const int64_t plane4 = plane / 4;
++            const unsigned grid  = unsigned((plane4 + threads - 1) / threads);
++            if (params.apply_silu) {
++                wan_rms_norm_f32x4<true><<<grid, threads, 0, stream>>>(
++                    reinterpret_cast<const float4*>(src_ptr), gamma_ptr, reinterpret_cast<float4*>(dst_ptr),
++                    plane4, channels, params.eps);
++            } else {
++                wan_rms_norm_f32x4<false><<<grid, threads, 0, stream>>>(
++                    reinterpret_cast<const float4*>(src_ptr), gamma_ptr, reinterpret_cast<float4*>(dst_ptr),
++                    plane4, channels, params.eps);
++            }
++        } else {
++            const unsigned grid = unsigned((plane + threads - 1) / threads);
++            if (params.apply_silu) {
++                wan_rms_norm_f32<true><<<grid, threads, 0, stream>>>(src_ptr, gamma_ptr, dst_ptr, plane, channels, params.eps);
++            } else {
++                wan_rms_norm_f32<false><<<grid, threads, 0, stream>>>(src_ptr, gamma_ptr, dst_ptr, plane, channels, params.eps);
++            }
++        }
++        return cuda_last_error() == cuda_success ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
++    }
++
+     void register_vae_frame_norm(ggml_backend_dev_t device) {
+         ggml_ext_kernel_desc desc = {};
+         desc.abi_version          = GGML_EXT_ABI_VERSION;
+@@ -90,5 +198,15 @@ namespace SD_CUDA_NAMESPACE {
+         desc.supports             = frame_norm_supports;
+         desc.execute              = frame_norm_execute;
+         GGML_ASSERT(ggml_ext_register_kernel_ex(device, &desc, GGML_EXT_KERNEL_CAPTURE_SAFE | GGML_EXT_KERNEL_REPLAY_REUSABLE));
++
++        ggml_ext_kernel_desc wan_desc = {};
++        wan_desc.abi_version          = GGML_EXT_ABI_VERSION;
++        wan_desc.name                 = "sd.wan_rms_norm." SD_CUDA_NAME ".v1";
++        wan_desc.op                   = GGML_OP_CUSTOM;
++        wan_desc.custom_op            = sd_ggml_wan_rms_norm_op();
++        wan_desc.priority             = 100;
++        wan_desc.supports             = wan_rms_norm_supports;
++        wan_desc.execute              = wan_rms_norm_execute;
++        GGML_ASSERT(ggml_ext_register_kernel_ex(device, &wan_desc, GGML_EXT_KERNEL_CAPTURE_SAFE | GGML_EXT_KERNEL_REPLAY_REUSABLE));
+     }
+ }
+diff --git a/src/core/execution_engine.cpp b/src/core/execution_engine.cpp
+index 0da8bb2..b8538a1 100644
+--- a/src/core/execution_engine.cpp
++++ b/src/core/execution_engine.cpp
+@@ -765,7 +765,7 @@ namespace sd {
+             if (!execute_segment(segment_graph, n_threads, weights)) {
+                 return fail_segment("execution");
+             }
+-            auto cache_status = session_.cache_.capture(segment_graph);
++            auto cache_status = session_.cache_.capture(segment_graph, last);
+             if (cache_status == GGML_STATUS_SUCCESS) {
+                 cache_status = session_.cut_cache_.capture(graph, segment, task_.description.c_str());
+             }
 diff --git a/src/core/ggml_extend.cpp b/src/core/ggml_extend.cpp
-index 99d5f64..2f78dfb 100644
+index 99d5f64..bf85621 100644
 --- a/src/core/ggml_extend.cpp
 +++ b/src/core/ggml_extend.cpp
 @@ -182,6 +182,16 @@ ggml_tensor* ggml_ext_gelu(GGMLRunnerContext* runner_ctx, ggml_tensor* x, bool i
@@ -1481,10 +3030,10 @@ index 99d5f64..2f78dfb 100644
 +#ifndef SD_USE_UPSTREAM_GGML
 +    // In-place GELU aliases the Anima projection. Give GGML a pure unary
 +    // node so it can fuse GELU with its sole consumer, the H256 quantizer.
-+    if (inplace && x->type == GGML_TYPE_F32 && x->ne[0] == 8192 && ggml_nrows(x) >= 512 &&
++    if (inplace && x->type == GGML_TYPE_F32 && (x->ne[0] == 8192 || x->ne[0] == 10240) && ggml_nrows(x) >= 512 &&
 +        sd_backend_is(runner_ctx->backend, "CUDA")) {
 +        SDI8Operation op;
-+        if (sd_ggml_i8_describe(x, &op) && op.k() == 2048)
++        if (sd_ggml_i8_describe(x, &op) && (op.k() == 2048 || op.k() == 2560))
 +            inplace = false;
 +    }
 +#endif
@@ -1663,10 +3212,56 @@ index 99d5f64..2f78dfb 100644
          }
      }
 diff --git a/src/core/ggml_extensions.cpp b/src/core/ggml_extensions.cpp
-index 05d50ba..1c73f28 100644
+index 05d50ba..a1b8043 100644
 --- a/src/core/ggml_extensions.cpp
 +++ b/src/core/ggml_extensions.cpp
-@@ -553,7 +553,12 @@ static bool sage_attn_infer(ggml_tensor* const* inputs, int count, const void* a
+@@ -230,6 +230,45 @@ bool sd_ggml_vae_frame_norm_describe(const ggml_tensor* node, SDVAEFrameNormPara
+     return true;
+ }
+ 
++static bool wan_rms_norm_infer(ggml_tensor* const* inputs, int count, const void* attributes, ggml_ext_tensor_desc* out) {
++    if (count != 2 || !attributes)
++        return false;
++    for (int i = 0; i < count; ++i) {
++        if (!inputs[i] || inputs[i]->type != GGML_TYPE_F32 || !ggml_is_contiguous(inputs[i]))
++            return false;
++    }
++    SDWanRMSNormParams params;
++    std::memcpy(&params, attributes, sizeof(params));
++    const auto* x          = inputs[0];
++    const auto* gamma      = inputs[1];
++    const int64_t channels = x->ne[3];
++    if (!(params.eps > 0.f) || channels <= 0 || ggml_nelements(x) == 0 || ggml_nelements(gamma) != channels)
++        return false;
++    *out = {x->type, {x->ne[0], x->ne[1], x->ne[2], x->ne[3]}};
++    return true;
++}
++
++ggml_ext_op_t sd_ggml_wan_rms_norm_op() {
++    static const auto op = [] {
++        const ggml_ext_op_desc desc = {GGML_EXT_ABI_VERSION, "sd.wan_rms_norm.v1", sizeof(SDWanRMSNormParams), wan_rms_norm_infer};
++        auto result                 = ggml_ext_register_op(&desc);
++        GGML_ASSERT(result);
++        return result;
++    }();
++    return op;
++}
++
++bool sd_ggml_wan_rms_norm_describe(const ggml_tensor* node, SDWanRMSNormParams* params) {
++    if (ggml_ext_op_get(node) != sd_ggml_wan_rms_norm_op() || !ggml_is_contiguous(node) || node->src[2])
++        return false;
++    const auto* attributes = ggml_ext_op_attributes(node);
++    ggml_ext_tensor_desc out;
++    if (!wan_rms_norm_infer(node->src, 2, attributes, &out) || node->type != out.type || !ggml_are_same_shape(node, node->src[0]))
++        return false;
++    std::memcpy(params, attributes, sizeof(*params));
++    return true;
++}
++
+ static bool swiglu_bias_infer(ggml_tensor* const* inputs, int count, const void*, ggml_ext_tensor_desc* out) {
+     if (count != 2)
+         return false;
+@@ -553,7 +592,12 @@ static bool sage_attn_infer(ggml_tensor* const* inputs, int count, const void* a
          return false;
      for (int i = 0; i < count; ++i) {
          const auto* t = inputs[i];
@@ -1680,7 +3275,7 @@ index 05d50ba..1c73f28 100644
              return false;
          int64_t elements = 1;
          for (int d = 0; d < GGML_MAX_DIMS; ++d) {
-@@ -591,6 +596,75 @@ bool sd_ggml_sage_attn_describe(const ggml_tensor* node, SDSageAttentionParams*
+@@ -591,6 +635,75 @@ bool sd_ggml_sage_attn_describe(const ggml_tensor* node, SDSageAttentionParams*
      return true;
  }
  
@@ -1757,10 +3352,25 @@ index 05d50ba..1c73f28 100644
      if (count != 3 || !attributes)
          return false;
 diff --git a/src/core/ggml_extensions.h b/src/core/ggml_extensions.h
-index c9cba7e..734f786 100644
+index c9cba7e..197c5a6 100644
 --- a/src/core/ggml_extensions.h
 +++ b/src/core/ggml_extensions.h
-@@ -169,6 +169,18 @@ ggml_ext_op_t sd_ggml_sage_attn_op();
+@@ -38,6 +38,14 @@ struct SDVAEFrameNormParams {
+ ggml_ext_op_t sd_ggml_vae_frame_norm_op();
+ bool sd_ggml_vae_frame_norm_describe(const ggml_tensor* node, SDVAEFrameNormParams* params);
+ 
++struct SDWanRMSNormParams {
++    float eps;
++    int32_t apply_silu;
++};
++
++ggml_ext_op_t sd_ggml_wan_rms_norm_op();
++bool sd_ggml_wan_rms_norm_describe(const ggml_tensor* node, SDWanRMSNormParams* params);
++
+ ggml_ext_op_t sd_ggml_swiglu_bias_op();
+ bool sd_ggml_swiglu_bias_describe(const ggml_tensor* node);
+ 
+@@ -169,6 +177,18 @@ ggml_ext_op_t sd_ggml_sage_attn_op();
  
  bool sd_ggml_sage_attn_describe(const ggml_tensor* node, SDSageAttentionParams* params);
  
@@ -1779,17 +3389,107 @@ index c9cba7e..734f786 100644
  struct SDSolAttentionParams {
      float scale;
      float tau;
+diff --git a/src/core/ggml_graph_cut.h b/src/core/ggml_graph_cut.h
+index 5a30f36..1ce3099 100644
+--- a/src/core/ggml_graph_cut.h
++++ b/src/core/ggml_graph_cut.h
+@@ -49,7 +49,7 @@ namespace sd::ggml_graph_cut {
+     };
+ 
+     struct PlanCache {
+-        static constexpr size_t MAX_PLANS = 4;
++        static constexpr size_t MAX_PLANS = 12;
+         std::list<Plan> graph_cut_plans;
+     };
+ 
+diff --git a/src/core/runner_cache.cpp b/src/core/runner_cache.cpp
+index 9e7078e..1e31fb2 100644
+--- a/src/core/runner_cache.cpp
++++ b/src/core/runner_cache.cpp
+@@ -136,7 +136,7 @@ namespace sd {
+         return pending > SIZE_MAX - committed ? SIZE_MAX : committed + pending;
+     }
+ 
+-    ggml_status RunnerCache::capture(ggml_cgraph* graph) {
++    ggml_status RunnerCache::capture(ggml_cgraph* graph, bool in_place_safe) {
+         if (outputs_.empty()) {
+             return GGML_STATUS_SUCCESS;
+         }
+@@ -146,6 +146,18 @@ namespace sd {
+                 continue;
+             }
+             GGML_ASSERT(ggml_is_contiguous(output.second));
++            if (in_place_safe) {
++                auto it = committed_.find(output.first);
++                if (it != committed_.end() && it->second != nullptr && it->second->tensor != nullptr &&
++                    it->second->buffer != nullptr && it->second->tensor != output.second &&
++                    output.second->view_src == nullptr && output.second->buffer != nullptr &&
++                    it->second->tensor->type == output.second->type &&
++                    ggml_are_same_shape(it->second->tensor, output.second) &&
++                    ggml_is_contiguous(it->second->tensor)) {
++                    ggml_backend_tensor_copy(output.second, it->second->tensor);
++                    continue;
++                }
++            }
+             ggml_status status;
+             auto entry = CachedTensor::copy(backend_, output.first, output.second, status);
+             if (entry == nullptr) {
+diff --git a/src/core/runner_cache.h b/src/core/runner_cache.h
+index d31a9db..2479430 100644
+--- a/src/core/runner_cache.h
++++ b/src/core/runner_cache.h
+@@ -44,7 +44,7 @@ namespace sd {
+         size_t pending_bytes(ggml_cgraph* graph) const;
+         size_t resident_bytes(ggml_backend_dev_t device) const;
+         bool empty() const { return committed_.empty(); }
+-        ggml_status capture(ggml_cgraph* graph);
++        ggml_status capture(ggml_cgraph* graph, bool in_place_safe = false);
+         void graph_end(bool success);
+         void clear();
+     };
 diff --git a/src/dgl/ops/predictor.cpp b/src/dgl/ops/predictor.cpp
-index 6d8bcc0..5681b4c 100644
+index 6d8bcc0..ee4e7a7 100644
 --- a/src/dgl/ops/predictor.cpp
 +++ b/src/dgl/ops/predictor.cpp
-@@ -12,6 +12,21 @@
+@@ -1,6 +1,9 @@
+ #include "dgl/ops/predictor.h"
+ 
+ #include <algorithm>
++#include <atomic>
++#include <cstdlib>
++#include <string>
+ 
+ #include "dgl/models/animatediff.h"
+ #include "dgl/models/circular_axes.h"
+@@ -12,6 +15,43 @@
  #include "dgl/ops/spectrum_cache.h"
  #include "runtime/sample-cache.h"
  
 +thread_local int g_sd_moss_midcache_gate = 0;
 +
++namespace sd_sample {
++    thread_local AnimaTeaCacheContext* g_sd_anima_teacache = nullptr;
++}
++
 +namespace {
++    static std::atomic<uint64_t> g_anima_teacache_run_seq{1};
++
++    static bool anima_teacache_env_enabled() {
++        const char* raw = std::getenv("SD_ANIMA_TEACACHE");
++        return !raw || !*raw || std::string(raw) != "0";
++    }
++
++    struct ScopedAnimaTeaCache {
++        sd_sample::AnimaTeaCacheContext* prev;
++        explicit ScopedAnimaTeaCache(sd_sample::AnimaTeaCacheContext* ctx)
++            : prev(sd_sample::g_sd_anima_teacache) {
++            sd_sample::g_sd_anima_teacache = ctx;
++        }
++        ~ScopedAnimaTeaCache() {
++            sd_sample::g_sd_anima_teacache = prev;
++        }
++    };
++
 +    struct ScopedMidCacheGate {
 +        int prev;
 +        explicit ScopedMidCacheGate(int value)
@@ -1805,7 +3505,7 @@ index 6d8bcc0..5681b4c 100644
  namespace sd::dgl::ops {
      float GuidanceBranches::scale_at(int step) const {
          const auto index = static_cast<size_t>(step - 1);
-@@ -173,6 +188,44 @@ namespace sd::dgl::ops {
+@@ -173,10 +213,86 @@ namespace sd::dgl::ops {
          IPAdapterCache ip_adapter_cache;
          PuLIDCache pulid_cache;
          SpectrumCache spectrum;
@@ -1847,10 +3547,79 @@ index 6d8bcc0..5681b4c 100644
 +        int fast_cfg_neg_evals      = 0;
 +        int fast_cfg_neg_skips      = 0;
 +        Tensor<float> fast_cfg_last_delta;
++        sd_sample::AnimaTeaCacheContext anima_teacache;
++        bool anima_teacache_active = false;
++        models::DiT* anima_teacache_dit = nullptr;
          std::map<std::pair<const ModelPredictor*, const ModelPredictor*>, SDCondition> batched_conditions;
  
          Resources(const ModelPredictor& primary, const std::vector<float>& sigmas, const PredictionExecutionOptions& options)
-@@ -576,6 +629,46 @@ namespace sd::dgl::ops {
+-            : primary(primary), parameterization(primary.resolved_parameterization()), sigmas(sigmas), options(options), spectrum(options.cache, sigmas.size() - 1) {}
++            : primary(primary), parameterization(primary.resolved_parameterization()), sigmas(sigmas), options(options), spectrum(options.cache, sigmas.size() - 1) {
++            if (options.cache && options.cache->mode == SD_CACHE_EASYCACHE &&
++                sd_version_is_anima(primary.dit().version()) && anima_teacache_env_enabled()) {
++                float thresh = options.cache->reuse_threshold;
++                if (!std::isfinite(thresh)) {
++                    thresh = 0.10f;
++                }
++                if (thresh > 0.0f && sigmas.size() > 2) {
++                    float start_pct = options.cache->start_percent;
++                    float end_pct   = options.cache->end_percent;
++                    if (!std::isfinite(start_pct) || start_pct < 0.0f || start_pct >= 1.0f) {
++                        start_pct = 0.15f;
++                    }
++                    if (!std::isfinite(end_pct) || end_pct <= start_pct || end_pct > 1.0f) {
++                        end_pct = 0.95f;
++                    }
++                    anima_teacache_active        = true;
++                    anima_teacache.run_id        = g_anima_teacache_run_seq.fetch_add(1, std::memory_order_relaxed);
++                    anima_teacache.total_steps   = static_cast<int>(sigmas.size() - 1);
++                    anima_teacache.threshold     = thresh;
++                    anima_teacache.start_percent = start_pct;
++                    anima_teacache.end_percent   = end_pct;
++                    LOG_INFO("Anima TeaCache enabled - threshold: %.3f, start: %.2f, end: %.2f, steps: %d",
++                             anima_teacache.threshold,
++                             anima_teacache.start_percent,
++                             anima_teacache.end_percent,
++                             anima_teacache.total_steps);
++                }
++            }
++        }
++
++        ~Resources() {
++            if (anima_teacache_dit != nullptr && anima_teacache_dit->diffusion_model != nullptr) {
++                anima_teacache_dit->diffusion_model->free_cache_ctx_and_buffer();
++            }
++        }
+ 
+         void check_noise_convention(const ModelPredictor& leaf) const {
+             if (!parameterization.compatible_noise(leaf.resolved_parameterization()))
+@@ -187,6 +303,10 @@ namespace sd::dgl::ops {
+             auto& model = leaf.dit();
+             prepared.try_emplace(&model, model);
+             const auto* parameterization = &leaf.resolved_parameterization();
++            if (anima_teacache_active && sd_version_is_anima(model.version())) {
++                anima_teacache_dit = &model;
++                return;
++            }
+             if (options.cache && options.cache->mode != SD_CACHE_DISABLED && options.cache->mode != SD_CACHE_SPECTRUM && !caches.count(parameterization)) {
+                 auto runtime = sd_sample::init_condition_cache_runtime(model.version(), options.cache, parameterization->native(), sigmas);
+                 caches.emplace(parameterization, std::move(runtime));
+@@ -456,6 +576,14 @@ namespace sd::dgl::ops {
+         const auto prefix   = qwen_prefix_ids.find(&leaf);
+         step.qwen_prefix_id = prefix == qwen_prefix_ids.end() ? 0 : prefix->second;
+         sd::ParallelScope tensor_scope(engine.tensor_executor.get());
++        sd_sample::AnimaTeaCacheContext* tea_ctx = nullptr;
++        if (anima_teacache_active && !anima_teacache.disabled && sd_version_is_anima(engine.version()) &&
++            step.controls.empty() && active_adapters.empty() && active_pulid.empty()) {
++            anima_teacache.condition_key = &leaf.condition;
++            anima_teacache.step_index    = std::max(0, step.solver_index - 1);
++            tea_ctx                      = &anima_teacache;
++        }
++        ScopedAnimaTeaCache tea_scope(tea_ctx);
+         auto prediction = engine.predict_diffusion(x, leaf.resolved_parameterization(), sigma, leaf.condition, leaf.references,
+                                                    leaf.options, step);
+         if (prediction.output.empty())
+@@ -576,6 +704,46 @@ namespace sd::dgl::ops {
  
          Result cfg(const GuidanceBranches& branches) {
              const auto scale = branches.scale_at(step_.index);
@@ -1897,7 +3666,7 @@ index 6d8bcc0..5681b4c 100644
              if (scale != 1.f || branches.negative.get() == unconditional_)
                  batch_cfg(branches);
              const auto& pos = denoised(*branches.positive);
-@@ -666,8 +759,10 @@ namespace sd::dgl::ops {
+@@ -666,8 +834,10 @@ namespace sd::dgl::ops {
      sd::guidance::GuiderOutput PredictionExecution::evaluate(const Tensor<float>& x, float sigma, const models::DiffusionPredictionStep& step) {
          auto& resources = *resources_;
          EvaluationState state;
@@ -1909,10 +3678,22 @@ index 6d8bcc0..5681b4c 100644
          auto active = active_prediction(root_, sigma, step, resources.options.need_unconditional);
          for (const auto* leaf : active.models) {
              const auto windows = resources.windows.find(leaf);
-@@ -704,5 +799,11 @@ namespace sd::dgl::ops {
+@@ -704,5 +874,23 @@ namespace sd::dgl::ops {
          for (const auto& [parameterization, cache] : resources_->caches)
              sd_sample::log_condition_cache_summary(cache, resources_->sigmas.size() - 1);
          resources_->spectrum.log_summary();
++        if (resources_->anima_teacache_active) {
++            const int full    = resources_->anima_teacache.full_computes;
++            const int skipped = resources_->anima_teacache.skipped_computes;
++            const int total   = full + skipped;
++            if (total > 0 && full > 0) {
++                LOG_INFO("Anima TeaCache skipped %d/%d evaluations (%.2fx estimated speedup, threshold=%.3f)",
++                         skipped,
++                         total,
++                         double(total) / double(full),
++                         resources_->anima_teacache.threshold);
++            }
++        }
 +        if (resources_->fast_cfg.enabled) {
 +            LOG_INFO("FastCFG evaluated %d neg, skipped %d neg (warmup=%d, interval=%d, cutoff=%.2f, decay=%.2f)",
 +                     resources_->fast_cfg_neg_evals, resources_->fast_cfg_neg_skips,
@@ -1921,6 +3702,773 @@ index 6d8bcc0..5681b4c 100644
 +        }
      }
  }  // namespace sd::dgl::ops
+diff --git a/src/model/diffusion/anima.hpp b/src/model/diffusion/anima.hpp
+index 201a82f..b135147 100644
+--- a/src/model/diffusion/anima.hpp
++++ b/src/model/diffusion/anima.hpp
+@@ -2,9 +2,11 @@
+ #define __SD_MODEL_DIFFUSION_ANIMA_HPP__
+ 
+ #include <algorithm>
++#include <array>
+ #include <cinttypes>
+ #include <cmath>
+ #include <memory>
++#include <unordered_map>
+ #include <utility>
+ #include <vector>
+ #include "core/pe_cache.h"
+@@ -13,6 +15,7 @@
+ #include "model/common/rope.hpp"
+ #include "model/diffusion/flux.hpp"
+ #include "model/diffusion/model.hpp"
++#include "runtime/sample-cache.h"
+ 
+ namespace Anima {
+     constexpr int ANIMA_GRAPH_SIZE = 65536;
+@@ -110,12 +113,13 @@ namespace Anima {
+         std::pair<ggml_tensor*, ggml_tensor*> forward(GGMLRunnerContext* ctx,
+                                                       ggml_tensor* hidden_states,
+                                                       ggml_tensor* embedded_timestep,
+-                                                      ggml_tensor* temb = nullptr) {
++                                                      ggml_tensor* temb              = nullptr,
++                                                      bool timestep_silu_precomputed = false) {
+             auto norm     = std::dynamic_pointer_cast<LayerNorm>(blocks["norm"]);
+             auto linear_1 = std::dynamic_pointer_cast<Linear>(blocks["1"]);
+             auto linear_2 = std::dynamic_pointer_cast<Linear>(blocks["2"]);
+ 
+-            auto emb = ggml_silu(ctx->ggml_ctx, embedded_timestep);
++            auto emb = timestep_silu_precomputed ? embedded_timestep : ggml_silu(ctx->ggml_ctx, embedded_timestep);
+             emb      = linear_1->forward(ctx, emb);
+             emb      = linear_2->forward(ctx, emb);  // [N, 3*C]
+ 
+@@ -150,12 +154,13 @@ namespace Anima {
+         ggml_tensor* forward(GGMLRunnerContext* ctx,
+                              ggml_tensor* hidden_states,
+                              ggml_tensor* embedded_timestep,
+-                             ggml_tensor* temb = nullptr) {
++                             ggml_tensor* temb              = nullptr,
++                             bool timestep_silu_precomputed = false) {
+             auto norm     = std::dynamic_pointer_cast<LayerNorm>(blocks["norm"]);
+             auto linear_1 = std::dynamic_pointer_cast<Linear>(blocks["1"]);
+             auto linear_2 = std::dynamic_pointer_cast<Linear>(blocks["2"]);
+ 
+-            auto emb = ggml_silu(ctx->ggml_ctx, embedded_timestep);
++            auto emb = timestep_silu_precomputed ? embedded_timestep : ggml_silu(ctx->ggml_ctx, embedded_timestep);
+             emb      = linear_1->forward(ctx, emb);
+             emb      = linear_2->forward(ctx, emb);  // [N, 2*C]
+ 
+@@ -213,52 +218,50 @@ namespace Anima {
+             auto k_norm   = std::dynamic_pointer_cast<RMSNorm>(blocks["k_norm"]);
+             auto out_proj = std::dynamic_pointer_cast<Linear>(blocks[out_proj_name]);
+ 
+-            auto q = q_proj->forward(ctx, hidden_states);
+-            auto k = k_proj->forward(ctx, encoder_hidden_states);
+-            auto v = v_proj->forward(ctx, encoder_hidden_states);
+-
+-            int64_t N   = q->ne[2];
+-            int64_t L_q = q->ne[1];
+-            int64_t L_k = k->ne[1];
++            // Group each projection with its own reshape/norm/rope so CUTLASS
++            // epilogue fusions (sd.i8_projection / sd.i8_rope_cute_attention)
++            // match K, V, and Q without interleaving unrelated nodes.
++            auto k              = k_proj->forward(ctx, encoder_hidden_states);
++            int64_t N           = k->ne[2];
++            int64_t L_k         = k->ne[1];
++            auto k4             = ggml_reshape_4d(ctx->ggml_ctx, k, head_dim, num_heads, L_k, N);  // [N, L_k, H, D]
++            k4                  = k_norm->forward(ctx, k4);
++            ggml_tensor* k_attn = nullptr;
++            if (pe_q != nullptr || pe_k != nullptr) {
++                k_attn = Rope::apply_rope(ctx, k4, pe_k != nullptr ? pe_k : pe_q, false);
++            } else {
++                k_attn = ggml_ext_cont(ctx, ggml_permute(ctx->ggml_ctx, k4, 0, 2, 1, 3));
++                if (N != 1) {
++                    k_attn = ggml_reshape_3d(ctx->ggml_ctx, k_attn, head_dim, L_k, num_heads * N);
++                }
++            }
+ 
+-            auto q4 = ggml_reshape_4d(ctx->ggml_ctx, q, head_dim, num_heads, L_q, N);  // [N, L_q, H, D]
+-            auto k4 = ggml_reshape_4d(ctx->ggml_ctx, k, head_dim, num_heads, L_k, N);  // [N, L_k, H, D]
++            auto v  = v_proj->forward(ctx, encoder_hidden_states);
+             auto v4 = ggml_reshape_4d(ctx->ggml_ctx, v, head_dim, num_heads, L_k, N);  // [N, L_k, H, D]
+ 
+-            q4 = q_norm->forward(ctx, q4);
+-            k4 = k_norm->forward(ctx, k4);
+-
+-            ggml_tensor* attn_out = nullptr;
++            auto q              = q_proj->forward(ctx, hidden_states);
++            int64_t L_q         = q->ne[1];
++            auto q4             = ggml_reshape_4d(ctx->ggml_ctx, q, head_dim, num_heads, L_q, N);  // [N, L_q, H, D]
++            q4                  = q_norm->forward(ctx, q4);
++            ggml_tensor* q_attn = nullptr;
+             if (pe_q != nullptr || pe_k != nullptr) {
+-                if (pe_q == nullptr) {
+-                    pe_q = pe_k;
+-                }
+-                if (pe_k == nullptr) {
+-                    pe_k = pe_q;
+-                }
+-                auto q_rope = Rope::apply_rope(ctx, q4, pe_q, false);
+-                auto k_rope = Rope::apply_rope(ctx, k4, pe_k, false);
+-                attn_out    = ggml_ext_attention_ext(ctx,
+-                                                     q_rope,
+-                                                     k_rope,
+-                                                     v4,
+-                                                     num_heads,
+-                                                     nullptr,
+-                                                     true,
+-                                                     ctx->flash_attn_enabled);
++                q_attn = Rope::apply_rope(ctx, q4, pe_q != nullptr ? pe_q : pe_k, false);
+             } else {
+-                auto q_flat = ggml_reshape_3d(ctx->ggml_ctx, q4, head_dim * num_heads, L_q, N);
+-                auto k_flat = ggml_reshape_3d(ctx->ggml_ctx, k4, head_dim * num_heads, L_k, N);
+-                attn_out    = ggml_ext_attention_ext(ctx,
+-                                                     q_flat,
+-                                                     k_flat,
+-                                                     v,
+-                                                     num_heads,
+-                                                     nullptr,
+-                                                     false,
+-                                                     ctx->flash_attn_enabled);
++                q_attn = ggml_ext_cont(ctx, ggml_permute(ctx->ggml_ctx, q4, 0, 2, 1, 3));
++                if (N != 1) {
++                    q_attn = ggml_reshape_3d(ctx->ggml_ctx, q_attn, head_dim, L_q, num_heads * N);
++                }
+             }
+ 
++            auto attn_out = ggml_ext_attention_ext(ctx,
++                                                   q_attn,
++                                                   k_attn,
++                                                   v4,
++                                                   num_heads,
++                                                   nullptr,
++                                                   true,
++                                                   ctx->flash_attn_enabled);
++
+             return out_proj->forward(ctx, attn_out);
+         }
+     };
+@@ -403,12 +406,21 @@ namespace Anima {
+             blocks["mlp"]                         = std::make_shared<AnimaMLP>(hidden_size, hidden_size * mlp_ratio);
+         }
+ 
++        std::pair<ggml_tensor*, ggml_tensor*> forward_norm1(GGMLRunnerContext* ctx,
++                                                            ggml_tensor* hidden_states,
++                                                            ggml_tensor* embedded_timestep,
++                                                            ggml_tensor* temb) {
++            auto norm1 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_self_attn"]);
++            return norm1->forward(ctx, hidden_states, embedded_timestep, temb);
++        }
++
+         ggml_tensor* forward(GGMLRunnerContext* ctx,
+                              ggml_tensor* hidden_states,
+                              ggml_tensor* encoder_hidden_states,
+                              ggml_tensor* embedded_timestep,
+                              ggml_tensor* temb,
+-                             ggml_tensor* image_pe) {
++                             ggml_tensor* image_pe,
++                             bool timestep_silu_precomputed = false) {
+             auto norm1 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_self_attn"]);
+             auto attn1 = std::dynamic_pointer_cast<AnimaAttention>(blocks["self_attn"]);
+             auto norm2 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_cross_attn"]);
+@@ -416,15 +428,15 @@ namespace Anima {
+             auto norm3 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_mlp"]);
+             auto mlp   = std::dynamic_pointer_cast<AnimaMLP>(blocks["mlp"]);
+ 
+-            auto [normed1, gate1] = norm1->forward(ctx, hidden_states, embedded_timestep, temb);
++            auto [normed1, gate1] = norm1->forward(ctx, hidden_states, embedded_timestep, temb, timestep_silu_precomputed);
+             auto h                = attn1->forward(ctx, normed1, nullptr, image_pe, image_pe);
+             hidden_states         = ggml_add(ctx->ggml_ctx, hidden_states, apply_gate(ctx->ggml_ctx, h, gate1));
+ 
+-            auto [normed2, gate2] = norm2->forward(ctx, hidden_states, embedded_timestep, temb);
++            auto [normed2, gate2] = norm2->forward(ctx, hidden_states, embedded_timestep, temb, timestep_silu_precomputed);
+             h                     = attn2->forward(ctx, normed2, encoder_hidden_states, nullptr, nullptr);
+             hidden_states         = ggml_add(ctx->ggml_ctx, hidden_states, apply_gate(ctx->ggml_ctx, h, gate2));
+ 
+-            auto [normed3, gate3] = norm3->forward(ctx, hidden_states, embedded_timestep, temb);
++            auto [normed3, gate3] = norm3->forward(ctx, hidden_states, embedded_timestep, temb, timestep_silu_precomputed);
+             h                     = mlp->forward(ctx, normed3);
+             hidden_states         = ggml_add(ctx->ggml_ctx, hidden_states, apply_gate(ctx->ggml_ctx, h, gate3));
+ 
+@@ -448,11 +460,12 @@ namespace Anima {
+         ggml_tensor* forward(GGMLRunnerContext* ctx,
+                              ggml_tensor* hidden_states,
+                              ggml_tensor* embedded_timestep,
+-                             ggml_tensor* temb) {
++                             ggml_tensor* temb,
++                             bool timestep_silu_precomputed = false) {
+             auto adaln  = std::dynamic_pointer_cast<AdaLayerNorm>(blocks["adaln_modulation"]);
+             auto linear = std::dynamic_pointer_cast<Linear>(blocks["linear"]);
+ 
+-            hidden_states = adaln->forward(ctx, hidden_states, embedded_timestep, temb);
++            hidden_states = adaln->forward(ctx, hidden_states, embedded_timestep, temb, timestep_silu_precomputed);
+             hidden_states = linear->forward(ctx, hidden_states);
+             return hidden_states;
+         }
+@@ -517,7 +530,7 @@ namespace Anima {
+ 
+             auto timestep_proj     = ggml_ext_timestep_embedding(ctx, timestep, static_cast<int>(config.hidden_size));
+             auto temb              = t_embedder->forward(ctx, timestep_proj);
+-            auto embedded_timestep = t_embedding_norm->forward(ctx, timestep_proj);
++            auto embedded_timestep = ggml_silu(ctx->ggml_ctx, t_embedding_norm->forward(ctx, timestep_proj));
+ 
+             if (t5_ids != nullptr) {
+                 auto adapted_context = llm_adapter->forward(ctx, encoder_hidden_states, t5_ids, adapter_q_pe, adapter_k_pe);
+@@ -549,22 +562,524 @@ namespace Anima {
+ 
+             for (int i = 0; i < config.num_layers; i++) {
+                 auto block = std::dynamic_pointer_cast<TransformerBlock>(blocks["blocks." + std::to_string(i)]);
+-                x          = block->forward(ctx, x, encoder_hidden_states, embedded_timestep, temb, image_pe);
++                x          = block->forward(ctx, x, encoder_hidden_states, embedded_timestep, temb, image_pe, true);
+                 sd::ggml_graph_cut::mark_graph_cut(x, "anima.blocks." + std::to_string(i), "x");
+             }
+             x = ggml_ext_slice(ctx, x, 1, 0, img_len);
+ 
+-            x = final_layer->forward(ctx, x, embedded_timestep, temb);  // [N, h*w, ph*pw*C]
++            x = final_layer->forward(ctx, x, embedded_timestep, temb, true);  // [N, h*w, ph*pw*C]
+ 
+             x = DiT::unpatchify_and_crop(ctx, x, H, W, config.patch_size, config.patch_size, false);  // [N, C, H, W]
+ 
+             return x;
+         }
++
++        // TeaCache Graph 1: run prelude + block 0 norm1 to obtain the modulated input proxy,
++        // compute relative L1 numerator/denominator on GPU against the lane's previous proxy,
++        // persist the current proxy on GPU, and return only a 2-float scalar [num, den].
++        ggml_tensor* forward_teacache_probe(GGMLRunnerContext* ctx,
++                                            ggml_tensor* x,
++                                            ggml_tensor* timestep,
++                                            const std::vector<ggml_tensor*>& ref_latents,
++                                            const std::string& proxy_key,
++                                            bool compare_prev) {
++            GGML_ASSERT(x->ne[3] == 1);
++
++            auto x_embedder       = std::dynamic_pointer_cast<XEmbedder>(blocks["x_embedder"]);
++            auto t_embedder       = std::dynamic_pointer_cast<TimestepEmbedder>(blocks["t_embedder"]);
++            auto t_embedding_norm = std::dynamic_pointer_cast<RMSNorm>(blocks["t_embedding_norm"]);
++            auto block0           = std::dynamic_pointer_cast<TransformerBlock>(blocks["blocks.0"]);
++
++            auto padding_mask = ggml_ext_zeros(ctx, x->ne[0], x->ne[1], 1, x->ne[3]);
++            x                 = ggml_concat(ctx->ggml_ctx, x, padding_mask, 2);
++            x                 = DiT::pad_and_patchify(ctx, x, config.patch_size, config.patch_size);
++            if (!ref_latents.empty()) {
++                for (ggml_tensor* ref : ref_latents) {
++                    auto ref_mask = ggml_ext_zeros(ctx, ref->ne[0], ref->ne[1], 1, ref->ne[3]);
++                    ref           = ggml_concat(ctx->ggml_ctx, ref, ref_mask, 2);
++                    ref           = DiT::pad_and_patchify(ctx, ref, config.patch_size, config.patch_size);
++                    x             = ggml_concat(ctx->ggml_ctx, x, ref, 1);
++                }
++            }
++            x = x_embedder->forward(ctx, x);
++
++            auto timestep_proj     = ggml_ext_timestep_embedding(ctx, timestep, static_cast<int>(config.hidden_size));
++            auto temb              = t_embedder->forward(ctx, timestep_proj);
++            auto embedded_timestep = t_embedding_norm->forward(ctx, timestep_proj);
++            auto [proxy, _gate1]   = block0->forward_norm1(ctx, x, embedded_timestep, temb);
++            auto proxy_cont        = ggml_ext_cont(ctx, proxy);
++
++            ggml_tensor* stats = nullptr;
++            ggml_tensor* prev  = compare_prev ? ctx->load_cache_tensor(proxy_key) : nullptr;
++            if (prev != nullptr && prev->ne[0] == proxy_cont->ne[0] &&
++                prev->ne[1] == proxy_cont->ne[1] && prev->ne[2] == proxy_cont->ne[2]) {
++                auto diff = ggml_abs(ctx->ggml_ctx, ggml_sub(ctx->ggml_ctx, proxy_cont, prev));
++                auto pabs = ggml_abs(ctx->ggml_ctx, prev);
++                auto num  = ggml_sum(ctx->ggml_ctx, diff);
++                auto den  = ggml_sum(ctx->ggml_ctx, pabs);
++                stats     = ggml_concat(ctx->ggml_ctx, num, den, 0);  // [2]
++            } else {
++                // Keep proxy_cont reachable and return [0, 0] via a zero-multiplied sum.
++                auto z = ggml_scale(ctx->ggml_ctx, ggml_sum(ctx->ggml_ctx, proxy_cont), 0.0f);
++                stats  = ggml_concat(ctx->ggml_ctx, z, z, 0);
++            }
++            ctx->persist_cache_tensor(proxy_key, proxy_cont);
++            return stats;
++        }
++
++        // TeaCache Graph 2 (skip): add GPU-cached block residual to x_embedder output and run final_layer only.
++        ggml_tensor* forward_teacache_skip(GGMLRunnerContext* ctx,
++                                           ggml_tensor* x,
++                                           ggml_tensor* timestep,
++                                           const std::vector<ggml_tensor*>& ref_latents,
++                                           const std::string& residual_key) {
++            GGML_ASSERT(x->ne[3] == 1);
++
++            auto x_embedder       = std::dynamic_pointer_cast<XEmbedder>(blocks["x_embedder"]);
++            auto t_embedder       = std::dynamic_pointer_cast<TimestepEmbedder>(blocks["t_embedder"]);
++            auto t_embedding_norm = std::dynamic_pointer_cast<RMSNorm>(blocks["t_embedding_norm"]);
++            auto final_layer      = std::dynamic_pointer_cast<FinalLayer>(blocks["final_layer"]);
++
++            int64_t W         = x->ne[0];
++            int64_t H         = x->ne[1];
++            auto padding_mask = ggml_ext_zeros(ctx, x->ne[0], x->ne[1], 1, x->ne[3]);
++            x                 = ggml_concat(ctx->ggml_ctx, x, padding_mask, 2);
++            x                 = DiT::pad_and_patchify(ctx, x, config.patch_size, config.patch_size);
++            int64_t img_len   = x->ne[1];
++            if (!ref_latents.empty()) {
++                for (ggml_tensor* ref : ref_latents) {
++                    auto ref_mask = ggml_ext_zeros(ctx, ref->ne[0], ref->ne[1], 1, ref->ne[3]);
++                    ref           = ggml_concat(ctx->ggml_ctx, ref, ref_mask, 2);
++                    ref           = DiT::pad_and_patchify(ctx, ref, config.patch_size, config.patch_size);
++                    x             = ggml_concat(ctx->ggml_ctx, x, ref, 1);
++                }
++            }
++            x = x_embedder->forward(ctx, x);
++
++            auto timestep_proj     = ggml_ext_timestep_embedding(ctx, timestep, static_cast<int>(config.hidden_size));
++            auto temb              = t_embedder->forward(ctx, timestep_proj);
++            auto embedded_timestep = t_embedding_norm->forward(ctx, timestep_proj);
++
++            auto residual = ctx->load_cache_tensor(residual_key);
++            GGML_ASSERT(residual != nullptr);
++            x = ggml_add(ctx->ggml_ctx, x, residual);
++            x = ggml_ext_slice(ctx, x, 1, 0, img_len);
++            x = final_layer->forward(ctx, x, embedded_timestep, temb);
++            x = DiT::unpatchify_and_crop(ctx, x, H, W, config.patch_size, config.patch_size, false);
++            return x;
++        }
++
++        // TeaCache Graph 2 (full): reuse GPU-cached LLMAdapter output when available, run all
++        // transformer blocks, persist block residual (x_after - x_before) on GPU, and finish.
++        ggml_tensor* forward_teacache_full(GGMLRunnerContext* ctx,
++                                           ggml_tensor* x,
++                                           ggml_tensor* timestep,
++                                           ggml_tensor* encoder_hidden_states,
++                                           ggml_tensor* image_pe,
++                                           ggml_tensor* t5_ids,
++                                           ggml_tensor* t5_weights,
++                                           ggml_tensor* adapter_q_pe,
++                                           ggml_tensor* adapter_k_pe,
++                                           const std::vector<ggml_tensor*>& ref_latents,
++                                           const std::string& residual_key,
++                                           const std::string& ctx_key,
++                                           bool reuse_adapted_ctx) {
++            GGML_ASSERT(x->ne[3] == 1);
++
++            auto x_embedder       = std::dynamic_pointer_cast<XEmbedder>(blocks["x_embedder"]);
++            auto t_embedder       = std::dynamic_pointer_cast<TimestepEmbedder>(blocks["t_embedder"]);
++            auto t_embedding_norm = std::dynamic_pointer_cast<RMSNorm>(blocks["t_embedding_norm"]);
++            auto final_layer      = std::dynamic_pointer_cast<FinalLayer>(blocks["final_layer"]);
++            auto llm_adapter      = std::dynamic_pointer_cast<LLMAdapter>(blocks["llm_adapter"]);
++
++            int64_t W         = x->ne[0];
++            int64_t H         = x->ne[1];
++            auto padding_mask = ggml_ext_zeros(ctx, x->ne[0], x->ne[1], 1, x->ne[3]);
++            x                 = ggml_concat(ctx->ggml_ctx, x, padding_mask, 2);
++            x                 = DiT::pad_and_patchify(ctx, x, config.patch_size, config.patch_size);
++            int64_t img_len   = x->ne[1];
++            if (!ref_latents.empty()) {
++                for (ggml_tensor* ref : ref_latents) {
++                    auto ref_mask = ggml_ext_zeros(ctx, ref->ne[0], ref->ne[1], 1, ref->ne[3]);
++                    ref           = ggml_concat(ctx->ggml_ctx, ref, ref_mask, 2);
++                    ref           = DiT::pad_and_patchify(ctx, ref, config.patch_size, config.patch_size);
++                    x             = ggml_concat(ctx->ggml_ctx, x, ref, 1);
++                }
++            }
++            x                       = x_embedder->forward(ctx, x);
++            ggml_tensor* block_in_x = x;
++
++            auto timestep_proj     = ggml_ext_timestep_embedding(ctx, timestep, static_cast<int>(config.hidden_size));
++            auto temb              = t_embedder->forward(ctx, timestep_proj);
++            auto embedded_timestep = ggml_silu(ctx->ggml_ctx, t_embedding_norm->forward(ctx, timestep_proj));
++
++            if (t5_ids != nullptr) {
++                ggml_tensor* cached_ctx = reuse_adapted_ctx ? ctx->load_cache_tensor(ctx_key) : nullptr;
++                if (cached_ctx != nullptr) {
++                    encoder_hidden_states = cached_ctx;
++                } else {
++                    auto adapted_context = llm_adapter->forward(ctx, encoder_hidden_states, t5_ids, adapter_q_pe, adapter_k_pe);
++                    if (t5_weights != nullptr) {
++                        auto w = t5_weights;
++                        if (ggml_n_dims(w) == 1) {
++                            w = ggml_reshape_3d(ctx->ggml_ctx, w, 1, w->ne[0], 1);
++                        }
++                        w               = ggml_repeat_4d(ctx->ggml_ctx, w, adapted_context->ne[0], adapted_context->ne[1], adapted_context->ne[2], 1);
++                        adapted_context = ggml_mul(ctx->ggml_ctx, adapted_context, w);
++                    }
++                    if (adapted_context->ne[1] < 512) {
++                        auto pad_ctx    = ggml_ext_zeros(ctx,
++                                                         adapted_context->ne[0],
++                                                         512 - adapted_context->ne[1],
++                                                         adapted_context->ne[2],
++                                                         1);
++                        adapted_context = ggml_concat(ctx->ggml_ctx, adapted_context, pad_ctx, 1);
++                    } else if (adapted_context->ne[1] > 512) {
++                        adapted_context = ggml_ext_slice(ctx, adapted_context, 1, 0, 512);
++                    }
++                    auto adapted_cont = ggml_ext_cont(ctx, adapted_context);
++                    ctx->persist_cache_tensor(ctx_key, adapted_cont);
++                    encoder_hidden_states = adapted_cont;
++                }
++            }
++
++            sd::ggml_graph_cut::mark_graph_cut(x, "anima.prelude", "x");
++            sd::ggml_graph_cut::mark_graph_cut(embedded_timestep, "anima.prelude", "embedded_timestep");
++            sd::ggml_graph_cut::mark_graph_cut(temb, "anima.prelude", "temb");
++            sd::ggml_graph_cut::mark_graph_cut(encoder_hidden_states, "anima.prelude", "context");
++
++            for (int i = 0; i < config.num_layers; i++) {
++                auto block = std::dynamic_pointer_cast<TransformerBlock>(blocks["blocks." + std::to_string(i)]);
++                x          = block->forward(ctx, x, encoder_hidden_states, embedded_timestep, temb, image_pe, true);
++                sd::ggml_graph_cut::mark_graph_cut(x, "anima.blocks." + std::to_string(i), "x");
++            }
++
++            auto residual = ggml_ext_cont(ctx, ggml_sub(ctx->ggml_ctx, x, block_in_x));
++            ctx->persist_cache_tensor(residual_key, residual);
++
++            x = ggml_ext_slice(ctx, x, 1, 0, img_len);
++            x = final_layer->forward(ctx, x, embedded_timestep, temb, true);
++            x = DiT::unpatchify_and_crop(ctx, x, H, W, config.patch_size, config.patch_size, false);
++            return x;
++        }
+     };
+ 
+     struct AnimaRunner : public DiffusionModelRunner {
+         sd::PECache pe_cache_;
+ 
++        struct TeaCacheLane {
++            int lane_id          = 0;
++            int last_step_index  = -2;
++            int64_t width        = 0;
++            int64_t height       = 0;
++            size_t ref_count     = 0;
++            int64_t t5_len       = 0;
++            int64_t ctx_len      = 0;
++            bool has_prev_proxy  = false;
++            bool has_residual    = false;
++            bool has_adapted_ctx = false;
++            double accumulated   = 0.0;
++        };
++
++        struct SharedStepProbe {
++            int step_index           = -1;
++            int last_proxy_step      = -2;
++            int64_t width            = 0;
++            int64_t height           = 0;
++            size_t ref_count         = 0;
++            float timestep           = 0.0f;
++            std::array<float, 4> xfp = {0.f, 0.f, 0.f, 0.f};
++            bool has_prev_proxy      = false;
++            bool has_rel_l1          = false;
++            double rel_l1            = 0.0;
++        };
++
++        uint64_t teacache_run_id_ = 0;
++        std::unordered_map<const void*, TeaCacheLane> teacache_lanes_;
++        SharedStepProbe shared_probe_;
++
++        static std::array<float, 4> tensor_fingerprint(const sd::Tensor<float>& t) {
++            const int64_t n = t.numel();
++            if (n <= 0) {
++                return {0.f, 0.f, 0.f, 0.f};
++            }
++            const float* d = t.data();
++            return {d[0], d[n / 3], d[(2 * n) / 3], d[n - 1]};
++        }
++
++        static double teacache_poly_estimate(double rel_l1) {
++            // Built-in Anima TeaCache coefficients (anima-teacache-e7a7382-v1), matching tools/inference/teacache_anima.py.
++            static constexpr std::array<double, 5> kCoeffs = {
++                16.440769544691957,
++                -21.14123745515793,
++                13.006701290921894,
++                -1.6731977662609427,
++                0.08632681059623949,
++            };
++            double est = 0.0;
++            for (double c : kCoeffs) {
++                est = est * rel_l1 + c;
++            }
++            return est;
++        }
++
++        sd::Tensor<float> compute_with_teacache(sd_sample::AnimaTeaCacheContext& tc,
++                                                int n_threads,
++                                                const sd::Tensor<float>& x_tensor,
++                                                const sd::Tensor<float>& timesteps_tensor,
++                                                const sd::Tensor<float>& context_tensor,
++                                                const sd::Tensor<int32_t>& t5_ids_tensor,
++                                                const sd::Tensor<float>& t5_weights_tensor,
++                                                const std::vector<sd::Tensor<float>>& ref_latents_tensor) {
++            if (teacache_run_id_ != tc.run_id) {
++                free_cache_ctx_and_buffer();
++                teacache_lanes_.clear();
++                shared_probe_     = {};
++                teacache_run_id_  = tc.run_id;
++            }
++
++            auto it = teacache_lanes_.find(tc.condition_key);
++            if (it == teacache_lanes_.end()) {
++                TeaCacheLane fresh;
++                fresh.lane_id = static_cast<int>(teacache_lanes_.size());
++                it            = teacache_lanes_.emplace(tc.condition_key, fresh).first;
++            }
++            TeaCacheLane& lane       = it->second;
++            const std::string prefix = "anima.tc." + std::to_string(lane.lane_id);
++            const std::string rkey   = prefix + ".res";
++            const std::string ckey   = prefix + ".ctx";
++
++            const auto& xshape   = x_tensor.shape();
++            const int64_t width  = xshape.size() > 0 ? xshape[0] : 0;
++            const int64_t height = xshape.size() > 1 ? xshape[1] : 0;
++            const bool shape_ok  = (lane.width == width && lane.height == height && lane.ref_count == ref_latents_tensor.size());
++            const bool step_seq  = (tc.step_index == lane.last_step_index + 1);
++
++            const int min_start  = (tc.start_percent > 0.0f && tc.total_steps >= 8) ? 3 : 1;
++            const int start_step = std::max(min_start, static_cast<int>(std::floor(tc.start_percent * static_cast<float>(tc.total_steps))));
++            const int end_step   = std::min(tc.total_steps - 1, static_cast<int>(std::ceil(tc.end_percent * static_cast<float>(tc.total_steps))));
++            const bool need_probe = (tc.step_index >= start_step - 1 && tc.step_index < end_step);
++            const bool allow_skip = (tc.step_index >= start_step && tc.step_index < end_step);
++
++            bool has_rel_l1 = false;
++            double rel_l1   = 0.0;
++
++            if (need_probe) {
++                const float t_val = timesteps_tensor.empty() ? 0.0f : timesteps_tensor.data()[0];
++                const auto x_fp   = tensor_fingerprint(x_tensor);
++                const bool reuse_shared =
++                    (shared_probe_.step_index == tc.step_index &&
++                     shared_probe_.width == width &&
++                     shared_probe_.height == height &&
++                     shared_probe_.ref_count == ref_latents_tensor.size() &&
++                     shared_probe_.timestep == t_val &&
++                     shared_probe_.xfp == x_fp);
++
++                if (reuse_shared) {
++                    has_rel_l1 = shared_probe_.has_rel_l1;
++                    rel_l1     = shared_probe_.rel_l1;
++                } else {
++                    const bool use_shared_slot = (shared_probe_.step_index != tc.step_index);
++                    const std::string pkey     = use_shared_slot ? std::string("anima.tc.proxy") : (prefix + ".proxy");
++                    const bool compare         = use_shared_slot
++                                                     ? (shared_probe_.has_prev_proxy &&
++                                                        shared_probe_.last_proxy_step + 1 == tc.step_index &&
++                                                        shared_probe_.width == width &&
++                                                        shared_probe_.height == height &&
++                                                        shared_probe_.ref_count == ref_latents_tensor.size())
++                                                     : (shape_ok && step_seq && lane.has_prev_proxy);
++
++                    auto probe_graph = [&]() -> ggml_cgraph* {
++                        ggml_tensor* x         = make_input(x_tensor);
++                        ggml_tensor* timesteps = make_input(timesteps_tensor);
++                        std::vector<ggml_tensor*> ref_latents;
++                        ref_latents.reserve(ref_latents_tensor.size());
++                        for (const auto& ref_t : ref_latents_tensor) {
++                            ref_latents.push_back(make_input(ref_t));
++                        }
++                        ggml_cgraph* gf = new_graph_custom(4096);
++                        auto runner_ctx = get_context(gf);
++                        auto stats      = net.forward_teacache_probe(&runner_ctx, x, timesteps, ref_latents, pkey, compare);
++                        ggml_build_forward_expand(gf, stats);
++                        return gf;
++                    };
++
++                    auto probe_opt = GGMLRunner::compute(probe_graph, n_threads, false);
++                    if (!probe_opt.has_value() || probe_opt->numel() < 2) {
++                        free_cache_ctx_and_buffer();
++                        teacache_lanes_.clear();
++                        shared_probe_ = {};
++                        tc.disabled   = true;
++                        LOG_WARN("Anima TeaCache probe failed; falling back to full compute for this run");
++                        return compute(n_threads, x_tensor, timesteps_tensor, context_tensor, t5_ids_tensor, t5_weights_tensor, ref_latents_tensor);
++                    }
++
++                    const float num = probe_opt->data()[0];
++                    const float den = probe_opt->data()[1];
++                    if (compare && std::isfinite(num) && std::isfinite(den) && den > 0.0f) {
++                        has_rel_l1 = true;
++                        rel_l1     = static_cast<double>(num) / static_cast<double>(den);
++                    }
++                    if (use_shared_slot) {
++                        shared_probe_.step_index      = tc.step_index;
++                        shared_probe_.last_proxy_step = tc.step_index;
++                        shared_probe_.width           = width;
++                        shared_probe_.height          = height;
++                        shared_probe_.ref_count       = ref_latents_tensor.size();
++                        shared_probe_.timestep        = t_val;
++                        shared_probe_.xfp             = x_fp;
++                        shared_probe_.has_prev_proxy  = (get_cache_tensor_by_name(pkey) != nullptr);
++                        shared_probe_.has_rel_l1      = has_rel_l1;
++                        shared_probe_.rel_l1          = rel_l1;
++                    } else {
++                        lane.has_prev_proxy = (get_cache_tensor_by_name(pkey) != nullptr);
++                    }
++                }
++            }
++
++            const bool can_skip = (allow_skip && has_rel_l1 && shape_ok && step_seq &&
++                                   lane.has_residual && get_cache_tensor_by_name(rkey) != nullptr);
++            bool do_skip = false;
++            if (can_skip) {
++                const double est = teacache_poly_estimate(rel_l1);
++                if (std::isfinite(est) && lane.accumulated + est < static_cast<double>(tc.threshold)) {
++                    lane.accumulated += est;
++                    do_skip = true;
++                } else {
++                    lane.accumulated = 0.0;
++                }
++            } else {
++                lane.accumulated = 0.0;
++            }
++
++            lane.width           = width;
++            lane.height          = height;
++            lane.ref_count       = ref_latents_tensor.size();
++            lane.last_step_index = tc.step_index;
++
++            if (do_skip) {
++                auto skip_graph = [&]() -> ggml_cgraph* {
++                    ggml_tensor* x         = make_input(x_tensor);
++                    ggml_tensor* timesteps = make_input(timesteps_tensor);
++                    std::vector<ggml_tensor*> ref_latents;
++                    ref_latents.reserve(ref_latents_tensor.size());
++                    for (const auto& ref_t : ref_latents_tensor) {
++                        ref_latents.push_back(make_input(ref_t));
++                    }
++                    ggml_cgraph* gf = new_graph_custom(4096);
++                    auto runner_ctx = get_context(gf);
++                    auto out        = net.forward_teacache_skip(&runner_ctx, x, timesteps, ref_latents, rkey);
++                    ggml_build_forward_expand(gf, out);
++                    return gf;
++                };
++                auto out_opt = GGMLRunner::compute(skip_graph, n_threads, false);
++                if (out_opt.has_value()) {
++                    tc.skipped_computes++;
++                    return restore_trailing_singleton_dims(std::move(out_opt), x_tensor.dim());
++                }
++                free_cache_ctx_and_buffer();
++                teacache_lanes_.clear();
++                tc.disabled = true;
++                LOG_WARN("Anima TeaCache skip pass failed; falling back to full compute for this run");
++                return compute(n_threads, x_tensor, timesteps_tensor, context_tensor, t5_ids_tensor, t5_weights_tensor, ref_latents_tensor);
++            }
++
++            const int64_t t5_len  = t5_ids_tensor.empty() ? 0 : t5_ids_tensor.shape()[0];
++            const int64_t ctx_len = context_tensor.shape().size() > 1 ? context_tensor.shape()[1] : 0;
++            const bool reuse_ctx  = lane.has_adapted_ctx &&
++                                    lane.t5_len == t5_len && lane.ctx_len == ctx_len &&
++                                    get_cache_tensor_by_name(ckey) != nullptr;
++
++            auto full_graph = [&]() -> ggml_cgraph* {
++                ggml_tensor* x          = make_input(x_tensor);
++                ggml_tensor* timesteps  = make_input(timesteps_tensor);
++                ggml_tensor* context    = make_optional_input(context_tensor);
++                ggml_tensor* t5_ids     = make_optional_input(t5_ids_tensor);
++                ggml_tensor* t5_weights = make_optional_input(t5_weights_tensor);
++                std::vector<ggml_tensor*> ref_latents;
++                ref_latents.reserve(ref_latents_tensor.size());
++                for (const auto& ref_t : ref_latents_tensor) {
++                    ref_latents.push_back(make_input(ref_t));
++                }
++                GGML_ASSERT(x->ne[3] == 1);
++                ggml_cgraph* gf = new_graph_custom(ANIMA_GRAPH_SIZE);
++
++                int64_t pad_h = (config.patch_size - x->ne[1] % config.patch_size) % config.patch_size;
++                int64_t pad_w = (config.patch_size - x->ne[0] % config.patch_size) % config.patch_size;
++                int64_t h_pad = x->ne[1] + pad_h;
++                int64_t w_pad = x->ne[0] + pad_w;
++
++                sd::PECacheKey image_pe_key("anima.image_pe");
++                image_pe_key.add(h_pad).add(w_pad).add(config.patch_size).add(config.theta).add(config.axes_dim).add(config.head_dim);
++                image_pe_key.add_shapes(ref_latents).add(circular_x_enabled).add(circular_y_enabled);
++                auto image_pe = make_input(pe_cache_.get_or_create(image_pe_key, [&]() {
++                    auto image_pe_vec     = finish_rope_pe(gen_anima_image_pe_vec(1,
++                                                                                  static_cast<int>(h_pad),
++                                                                                  static_cast<int>(w_pad),
++                                                                                  static_cast<int>(config.patch_size),
++                                                                                  config.theta,
++                                                                                  config.axes_dim,
++                                                                                  4.0f,
++                                                                                  4.0f,
++                                                                                  1.0f,
++                                                                                  ref_latents));
++                    int64_t image_pos_len = static_cast<int64_t>(image_pe_vec.size()) / (2 * 2 * (config.head_dim / 2));
++                    return sd::Tensor<float>({2, 2, config.head_dim / 2, image_pos_len}, std::move(image_pe_vec));
++                }));
++
++                ggml_tensor* adapter_q_pe = nullptr;
++                ggml_tensor* adapter_k_pe = nullptr;
++                if (t5_ids != nullptr && !reuse_ctx) {
++                    int64_t target_len = t5_ids->ne[0];
++                    int64_t source_len = context->ne[1];
++                    sd::PECacheKey q_key("anima.adapter_q_pe");
++                    q_key.add(target_len);
++                    adapter_q_pe = make_input(pe_cache_.get_or_create(q_key, [&]() {
++                        return sd::Tensor<float>({2, 2, 32, target_len}, gen_1d_rope_pe_vec(target_len, 64, 10000.f));
++                    }));
++                    sd::PECacheKey k_key("anima.adapter_k_pe");
++                    k_key.add(source_len);
++                    adapter_k_pe = make_input(pe_cache_.get_or_create(k_key, [&]() {
++                        return sd::Tensor<float>({2, 2, 32, source_len}, gen_1d_rope_pe_vec(source_len, 64, 10000.f));
++                    }));
++                }
++
++                auto runner_ctx = get_context(gf);
++                auto out        = net.forward_teacache_full(&runner_ctx,
++                                                            x,
++                                                            timesteps,
++                                                            context,
++                                                            image_pe,
++                                                            t5_ids,
++                                                            t5_weights,
++                                                            adapter_q_pe,
++                                                            adapter_k_pe,
++                                                            ref_latents,
++                                                            rkey,
++                                                            ckey,
++                                                            reuse_ctx);
++                ggml_build_forward_expand(gf, out);
++                return gf;
++            };
++
++            auto out_opt = GGMLRunner::compute(full_graph, n_threads, false);
++            if (!out_opt.has_value()) {
++                free_cache_ctx_and_buffer();
++                teacache_lanes_.clear();
++                tc.disabled = true;
++                LOG_WARN("Anima TeaCache full pass failed; retrying without TeaCache for this run");
++                return compute(n_threads, x_tensor, timesteps_tensor, context_tensor, t5_ids_tensor, t5_weights_tensor, ref_latents_tensor);
++            }
++            tc.full_computes++;
++            lane.has_residual = (get_cache_tensor_by_name(rkey) != nullptr);
++            if (t5_len > 0 && get_cache_tensor_by_name(ckey) != nullptr) {
++                lane.has_adapted_ctx = true;
++                lane.t5_len          = t5_len;
++                lane.ctx_len         = ctx_len;
++            }
++            return restore_trailing_singleton_dims(std::move(out_opt), x_tensor.dim());
++        }
++
+     public:
+         AnimaConfig config;
+         AnimaNet net;
+@@ -731,13 +1246,26 @@ namespace Anima {
+             GGML_ASSERT(diffusion_params.timesteps != nullptr);
+             const auto* extra = diffusion_extra_as<AnimaDiffusionExtra>(diffusion_params);
+             static const std::vector<sd::Tensor<float>> empty_ref_latents;
++            const auto& refs = diffusion_params.ref_latents ? *diffusion_params.ref_latents : empty_ref_latents;
++            if (sd_sample::g_sd_anima_teacache != nullptr &&
++                !sd_sample::g_sd_anima_teacache->disabled &&
++                sd_sample::g_sd_anima_teacache->threshold > 0.0f) {
++                return compute_with_teacache(*sd_sample::g_sd_anima_teacache,
++                                             n_threads,
++                                             *diffusion_params.x,
++                                             *diffusion_params.timesteps,
++                                             tensor_or_empty(diffusion_params.context),
++                                             tensor_or_empty(extra->t5_ids),
++                                             tensor_or_empty(extra->t5_weights),
++                                             refs);
++            }
+             return compute(n_threads,
+                            *diffusion_params.x,
+                            *diffusion_params.timesteps,
+                            tensor_or_empty(diffusion_params.context),
+                            tensor_or_empty(extra->t5_ids),
+                            tensor_or_empty(extra->t5_weights),
+-                           diffusion_params.ref_latents ? *diffusion_params.ref_latents : empty_ref_latents);
++                           refs);
+         }
+     };
+ }  // namespace Anima
 diff --git a/src/model/diffusion/moss_image.hpp b/src/model/diffusion/moss_image.hpp
 index c039f10..eb595e1 100644
 --- a/src/model/diffusion/moss_image.hpp
@@ -2121,3 +4669,202 @@ index c039f10..eb595e1 100644
          }
      };
  }  // namespace MOSSImage
+diff --git a/src/model/vae/wan_vae.hpp b/src/model/vae/wan_vae.hpp
+index 8a61ffe..b9f50e8 100644
+--- a/src/model/vae/wan_vae.hpp
++++ b/src/model/vae/wan_vae.hpp
+@@ -86,6 +86,29 @@ namespace WAN {
+                 lp2 -= (int)cache_x->ne[2];
+             }
+ 
++            // Single-frame image fast path (matches Python anima_vae.py):
++            // With T == 1 and causal zero-padding lp2 == KD - 1, only the last temporal slice
++            // of the 3D kernel multiplies the single frame; route directly through Conv2d.
++            if (x->ne[2] == 1 && cache_x == nullptr &&
++                std::get<0>(stride) == 1 && std::get<0>(dilation) == 1 &&
++                lp2 == std::get<0>(kernel_size) - 1 && rp2 == 0) {
++                if (w->ne[2] > 1) {
++                    w = ggml_ext_slice(ctx, w, 2, w->ne[2] - 1, w->ne[2], true);
++                }
++                int p0 = lp0;
++                int p1 = lp1;
++                if ((lp0 != 0 || lp1 != 0) && (ctx->circular_x_enabled || ctx->circular_y_enabled)) {
++                    x  = ggml_ext_pad_ext(ctx, x, lp0, rp0, lp1, rp1, 0, 0, 0, 0, ctx->circular_x_enabled, ctx->circular_y_enabled);
++                    p0 = 0;
++                    p1 = 0;
++                }
++                return ggml_ext_conv_3d(ctx, x, w, b, in_channels,
++                                        std::get<2>(stride), std::get<1>(stride), 1,
++                                        p0, p1, 0,
++                                        std::get<2>(dilation), std::get<1>(dilation), 1,
++                                        false, ctx->conv3d_direct_enabled, scale, true);
++            }
++
+             x = ggml_ext_pad_ext(ctx, x, lp0, rp0, lp1, rp1, lp2, rp2, 0, 0, ctx->circular_x_enabled, ctx->circular_y_enabled);
+             return ggml_ext_conv_3d(ctx, x, w, b, in_channels,
+                                     std::get<2>(stride), std::get<1>(stride), std::get<0>(stride),
+@@ -113,19 +136,36 @@ namespace WAN {
+         RMS_norm(int64_t dim)
+             : dim(dim) {}
+ 
+-        ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) override {
+-            // x: [N*IC, ID, IH, IW], IC == dim
++        ggml_tensor* forward_fused(GGMLRunnerContext* ctx, ggml_tensor* x, bool apply_silu) {
++            // x: [N*IC, ID, IH, IW], IC == dim (ggml ne: [IW, IH, ID, IC])
+             // assert N == 1
+-
+             ggml_tensor* w = params["gamma"];
+             w              = ggml_reshape_1d(ctx->ggml_ctx, w, ggml_nelements(w));
+-            auto h         = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 3, 0, 1, 2));  // [ID, IH, IW, N*IC]
+-            h              = ggml_rms_norm(ctx->ggml_ctx, h, 1e-12f);
+-            h              = ggml_mul(ctx->ggml_ctx, h, w);
+-            h              = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, h, 1, 2, 3, 0));
+-
++#ifndef SD_USE_UPSTREAM_GGML
++            if (ctx->backend && !ctx->weight_adapter) {
++                ggml_tensor* x_cont   = ggml_ext_cont(ctx, x);
++                const SDWanRMSNormParams p{1e-12f, apply_silu ? 1 : 0};
++                ggml_tensor* inputs[] = {x_cont, w};
++                sd_ggml_register_extensions(ctx->backend);
++                auto fused = ggml_ext_op_create(ctx->ggml_ctx, sd_ggml_wan_rms_norm_op(), inputs, 2, &p);
++                if (fused && ggml_backend_supports_op(ctx->backend, fused)) {
++                    return fused;
++                }
++            }
++#endif
++            auto h = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 3, 0, 1, 2));  // [ID, IH, IW, N*IC]
++            h      = ggml_rms_norm(ctx->ggml_ctx, h, 1e-12f);
++            h      = ggml_mul(ctx->ggml_ctx, h, w);
++            h      = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, h, 1, 2, 3, 0));
++            if (apply_silu) {
++                h = ggml_silu(ctx->ggml_ctx, h);
++            }
+             return h;
+         }
++
++        ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) override {
++            return forward_fused(ctx, x, false);
++        }
+     };
+ 
+     class Conv2dBut3d : public Conv2d {
+@@ -238,7 +278,11 @@ namespace WAN {
+             if (mode != "none") {
+                 auto resample_1 = std::dynamic_pointer_cast<Conv2d>(blocks["resample.1"]);
+ 
+-                x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (t, c, h, w)
++                if (t == 1) {
++                    x = ggml_reshape_4d(ctx->ggml_ctx, ggml_ext_cont(ctx, x), x->ne[0], x->ne[1], x->ne[3], 1);
++                } else {
++                    x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (t, c, h, w)
++                }
+                 if (mode == "upsample2d") {
+                     x = ggml_upscale(ctx->ggml_ctx, x, 2, GGML_SCALE_MODE_NEAREST);
+                 } else if (mode == "upsample3d") {
+@@ -249,7 +293,11 @@ namespace WAN {
+                     x = ggml_ext_pad(ctx, x, 1, 1, 0, 0, ctx->circular_x_enabled, ctx->circular_y_enabled);
+                 }
+                 x = resample_1->forward(ctx, x);
+-                x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (c, t, h, w)
++                if (t == 1) {
++                    x = ggml_reshape_4d(ctx->ggml_ctx, ggml_ext_cont(ctx, x), x->ne[0], x->ne[1], 1, x->ne[2]);
++                } else {
++                    x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (c, t, h, w)
++                }
+             }
+ 
+             if (mode == "downsample3d") {
+@@ -429,9 +477,9 @@ namespace WAN {
+             }
+ 
+             for (int i = 0; i < 7; i++) {
+-                if (i == 0 || i == 3) {  // RMS_norm
++                if (i == 0 || i == 3) {  // RMS_norm + SiLU (i == 1 or i == 4)
+                     auto layer = std::dynamic_pointer_cast<RMS_norm>(blocks["residual." + std::to_string(i)]);
+-                    x          = layer->forward(ctx, x);
++                    x          = layer->forward_fused(ctx, x, true);
+                 } else if (i == 2 || i == 6) {  // CausalConv3d
+                     auto layer = std::dynamic_pointer_cast<CausalConv3d>(blocks["residual." + std::to_string(i)]);
+ 
+@@ -456,7 +504,7 @@ namespace WAN {
+                         feat_idx += 1;
+                     }
+                 } else if (i == 1 || i == 4) {
+-                    x = ggml_silu(ctx->ggml_ctx, x);
++                    // Fused into RMS_norm::forward_fused above.
+                 } else {  // i == 5
+                     // nn.Dropout(), ignore
+                 }
+@@ -615,7 +663,12 @@ namespace WAN {
+ 
+             x = norm->forward(ctx, x);
+ 
+-            x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (t, c, h, w)
++            const bool single_frame = (x->ne[2] == 1);
++            if (single_frame) {
++                x = ggml_reshape_4d(ctx->ggml_ctx, ggml_ext_cont(ctx, x), x->ne[0], x->ne[1], x->ne[3], 1);
++            } else {
++                x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (t, c, h, w)
++            }
+ 
+             const int64_t n = x->ne[3];
+             const int64_t c = x->ne[2];
+@@ -644,7 +697,11 @@ namespace WAN {
+ 
+             x = proj->forward(ctx, x);
+ 
+-            x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (c, t, h, w)
++            if (single_frame) {
++                x = ggml_reshape_4d(ctx->ggml_ctx, ggml_ext_cont(ctx, x), x->ne[0], x->ne[1], 1, x->ne[2]);
++            } else {
++                x = ggml_ext_cont(ctx, ggml_ext_torch_permute(ctx, x, 0, 1, 3, 2));  // (c, t, h, w)
++            }
+ 
+             x = ggml_add(ctx->ggml_ctx, x, identity);
+             return x;
+@@ -807,8 +864,7 @@ namespace WAN {
+             // sd::ggml_graph_cut::mark_graph_cut(x, "wan_vae.encoder.mid", "x");
+ 
+             // head
+-            x = head_0->forward(ctx, x);
+-            x = ggml_silu(ctx->ggml_ctx, x);
++            x = head_0->forward_fused(ctx, x, true);
+             if (is_2D) {
+                 auto head_2 = std::dynamic_pointer_cast<Conv2dBut3d>(blocks["head.2"]);
+                 x           = head_2->forward(ctx, x);
+@@ -999,8 +1055,7 @@ namespace WAN {
+             }
+ 
+             // head
+-            x = head_0->forward(ctx, x);
+-            x = ggml_silu(ctx->ggml_ctx, x);
++            x = head_0->forward_fused(ctx, x, true);
+             if (is_2D) {
+                 auto head_2 = std::dynamic_pointer_cast<Conv2dBut3d>(blocks["head.2"]);
+                 x           = head_2->forward(ctx, x);
+diff --git a/src/runtime/sample-cache.h b/src/runtime/sample-cache.h
+index 327300c..58bfca3 100644
+--- a/src/runtime/sample-cache.h
++++ b/src/runtime/sample-cache.h
+@@ -67,6 +67,21 @@ namespace sd_sample {
+ 
+     void log_sample_cache_summary(const SampleCacheRuntime& runtime, size_t total_steps);
+ 
++    struct AnimaTeaCacheContext {
++        uint64_t run_id           = 0;
++        const void* condition_key = nullptr;
++        int step_index            = 0;
++        int total_steps           = 0;
++        float threshold           = 0.10f;
++        float start_percent       = 0.15f;
++        float end_percent         = 0.95f;
++        int full_computes         = 0;
++        int skipped_computes      = 0;
++        bool disabled             = false;
++    };
++
++    extern thread_local AnimaTeaCacheContext* g_sd_anima_teacache;
++
+ }  // namespace sd_sample
+ 
+ #endif  // __SD_RUNTIME_SAMPLE_CACHE_H__

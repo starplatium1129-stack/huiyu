@@ -65,7 +65,7 @@ def __getattr__(name):
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-def generate(job, control, prepared, *, result_callback=None, resident=None, reference_resolution=None, manga_pixels=None):
+def generate(job, control, prepared, *, resident=None):
     import contextlib
 
     contract = sibling("adapter_contract")
@@ -137,10 +137,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
         raise Error("UNSUPPORTED_ACCELERATION", "Anima acceleration modes are not supported by these adapters")
     render_pixels = data["width"] * data["height"]
     conditioned = bool(job.get("inputImagePath"))
-    # Manga can match its reference encoding to the requested output area. Account
-    # for 32-pixel alignment when reserving activation memory for that input.
-    reference_pixels = (reference_resolution + 64) ** 2 if reference_resolution is not None else 1024**2
-    memory_pixels = render_pixels + ((1 + len(job.get("referenceImagePaths", []))) * reference_pixels if conditioned else 0)
+    memory_pixels = render_pixels + ((1 + len(job.get("referenceImagePaths", []))) * 1024**2 if conditioned else 0)
     if is_video:
         media.encoder(Error)  # Fail before allocating/loading weights if encoder is absent.
     owned = resident is None
@@ -149,6 +146,7 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
     images = []
     references = None
     success = False
+    result_png = None
     try:
         if spec.get("workflow") == "ref2va":
             control.stage("preparing_image")
@@ -259,23 +257,10 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
                 args["negative_prompt"] = data["negativePrompt"]
             if job.get("inputImagePath"):
                 control.stage("preparing_image")
-                if manga_pixels is None:
-                    for path in [job["inputImagePath"], *job.get("referenceImagePaths", [])]:
-                        control.check()
-                        images.append(media.input_image(path, Error))
-                else:
-                    # Manga has already applied the selected workflow's RGB
-                    # and orientation rules. Qwen expects an opaque RGBA image.
-                    from PIL import Image
-                    with Image.fromarray(manga_pixels) as source:
-                        if packed_manga and source.size != (data["width"], data["height"]):
-                            with source.resize((data["width"], data["height"]), Image.Resampling.LANCZOS) as scaled:
-                                images.append(scaled.convert("RGBA"))
-                        else:
-                            images.append(source.convert("RGBA"))
+                for path in [job["inputImagePath"], *job.get("referenceImagePaths", [])]:
+                    control.check()
+                    images.append(media.input_image(path, Error))
                 args["image"] = images
-                if reference_resolution is not None:
-                    args["output_resolution"] = reference_resolution
         else:
             args["guidance_scale"] = data["cfg"]
             if spec["family"] == "krea2" and spec.get("cfgConvention") == "standard":
@@ -301,16 +286,16 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
             else:
                 output = pipeline(**args)
         control.stage("saving")
-        if manga_pixels is None:
-            media.png(output.images[0], job["outputPath"], data, Error)
+        if spec["family"] == "moss-image" and _lifecycle().pipe_png_enabled(control.stream):
+            from io import BytesIO
+            with BytesIO() as encoded:
+                media.png(output.images[0], encoded, data, Error)
+                result_png = encoded.getvalue()
         else:
-            # Upstream MangaFinish and its line annotator truncate the VAE channels.
-            redraw = media.pixels(output.images[0], data, (3, 4), Error, truncate=packed_manga)
+            media.png(output.images[0], job["outputPath"], data, Error)
         control.check()
         observation["memoryScheduling"] = cache.memory.observation()
         success = True
-        if manga_pixels is not None:
-            return redraw
     except torch.OutOfMemoryError as exc:
         if spec["family"] == "krea2" or is_video:
             import traceback
@@ -328,15 +313,14 @@ def generate(job, control, prepared, *, result_callback=None, resident=None, ref
             image.close()
         for reference in references or ():
             reference.image.close()
-        # Retire the task-local shell/solver before acknowledging cleanup. Manga
-        # calls without a cache still release Qwen before CPU line extraction.
+        # Retire the task-local shell/solver before acknowledging cleanup.
         pipeline = None
         cache.finish(success and not owned)
         if success:
             control.check()
-            if result_callback is not None:
-                result_callback(observation)
-            elif manga_pixels is None:
+            if result_png is not None:
+                _lifecycle().emit_png(control.stream, job["id"], result_png, nativeRuntime=observation)
+            else:
                 emit(control.stream, job["id"], "result", outputPath=job["outputPath"], nativeRuntime=observation)
 
 

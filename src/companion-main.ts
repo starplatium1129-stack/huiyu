@@ -66,7 +66,7 @@ async function start() {
     ]),
   }).directive('content-motion', contentMotion).use(createPinia()).use(router)
   app.mount('#app')
-  const stopInteraction = installDesktopInteraction(router)
+  const stopInteraction = installDesktopInteraction(router, true)
   const stopMotion = installContentMotion()
   void platform.then(value => value.afterMount()).catch(error => console.warn('桌面辅助功能暂未就绪', error))
   import.meta.hot?.dispose(() => {

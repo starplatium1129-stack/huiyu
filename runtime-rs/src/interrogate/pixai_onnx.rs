@@ -15,6 +15,7 @@ use tokio_util::sync::CancellationToken;
 
 const SIDE: u32 = 1008;
 const CLASSES: usize = 30_877;
+pub(super) const MODEL_ID: &str = "pixai-tagger-v1.0";
 const CATEGORIES: [&str; 6] = [
     "general",
     "character",
@@ -52,6 +53,13 @@ pub(super) struct Settings {
 }
 
 impl Settings {
+    pub fn for_workspace(workspace: &Path) -> Self {
+        Self {
+            models_root: workspace.join("inference/models"),
+            model_dir: workspace.join("PixAI/onnx"),
+        }
+    }
+
     pub fn model_present(&self) -> bool {
         model_present(&self.model_dir)
     }
@@ -145,7 +153,7 @@ impl Tags {
             return Err(invalid());
         }
         Ok(json!({
-            "ok":true, "engine":"pixai", "model":"pixai-tagger-v1.0",
+            "ok":true, "engine":"pixai", "model":MODEL_ID,
             "tags":general.iter().map(|(tag, _)| tag).collect::<Vec<_>>(),
             "scores":general.into_iter().map(|(tag, score)| (tag.clone(), json!(score))).collect::<Map<_,_>>(),
             "characterTags":names(1, 0.27), "copyrightTags":names(2, 0.24),
@@ -324,5 +332,42 @@ mod tests {
         assert_eq!(result["styleTags"], json!(["style"]));
         assert_eq!(result["rating"]["sensitive"], 0.5);
         assert_eq!(result["rating"].as_object().unwrap().len(), 4);
+    }
+
+    #[test]
+    fn native_tag_limit_and_ties_keep_the_original_tag_order() {
+        let mut offset = 0;
+        let categories = CATEGORIES
+            .into_iter()
+            .map(|name| {
+                let tags = match name {
+                    "general" => (0..102).map(|i| format!("tag{i}")).collect::<Vec<_>>(),
+                    "rating" => ["rating:g", "rating:s", "rating:q", "rating:e"]
+                        .map(str::to_owned)
+                        .to_vec(),
+                    _ => Vec::new(),
+                };
+                let category = Category {
+                    name: name.into(),
+                    offset,
+                    count: tags.len(),
+                    tags,
+                };
+                offset += category.count;
+                category
+            })
+            .collect();
+        let tags = Tags {
+            num_classes: offset,
+            categories,
+        };
+        tags.check().unwrap();
+        let result = tags.result(&vec![1.0; offset], 0.17, Value::Null).unwrap();
+        assert_eq!(result["engine"], "pixai");
+        assert_eq!(result["model"], MODEL_ID);
+        assert_eq!(result["tags"].as_array().unwrap().len(), 100);
+        assert_eq!(result["tags"][0], "tag0");
+        assert_eq!(result["tags"][99], "tag99");
+        assert_eq!(result["scores"].as_object().unwrap().len(), 100);
     }
 }

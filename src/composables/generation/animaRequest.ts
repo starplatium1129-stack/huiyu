@@ -77,6 +77,9 @@ export function nativeAnimaRequestBlocker(models: AnimaOption[], request: Partia
   if (composition && request.hiresFix) return '构图控制暂不支持高清修复，请先关闭高清。'
   if (composition && request.teaCache !== false) return '构图控制需要完整采样，请关闭特征缓存加速。'
   if (request.hiresFix && model?.capabilities?.hires !== true) return '所选原生模型暂不支持高清修复，请先在生成参数中关闭此选项。'
+  if (request.hiresOnly && model?.zeroPython && model.capabilities?.hiresOnly !== true) {
+    return '当前原生运行时暂不支持成片放大，请更新运行时。'
+  }
   if (request.hiresFix && request.hiresUpscaler === 'Remacri' && !model?.capabilities?.hiresUpscalers?.includes('Remacri')) {
     return 'Remacri 文件未就绪，请先准备独立模型文件，或明确选择 Auto / Latent。'
   }

@@ -90,7 +90,6 @@ pub(super) fn anima_request(
 }
 
 pub(super) fn manga_request(
-    job: &Job,
     plan: &Plan,
     output: &Path,
     image: Option<PathBuf>,
@@ -109,12 +108,8 @@ pub(super) fn manga_request(
     .iter()
     .filter_map(|key| plan.input.get(*key).map(|v| ((*key).to_owned(), v.clone())))
     .collect::<serde_json::Map<_, _>>();
-    let mut request = json!({"id":job.id,"op":"generate","outputPath":output,"input":null,"inputImagePath":image,"penLinesPath":pen,
-        "lineartOutputPath":if manga::has_lines(&plan.input){json!(manga::lineart_path(output, &plan.input))}else{Value::Null},
-        "modelDir":if plan.input["rewrite"].is_object(){json!(plan.model_dir)}else{Value::Null},
-        "lineartPath":if plan.input["autoLines"]==true{json!(plan.settings.models_root.join("manga-line-extraction/erika.pth"))}else{Value::Null}});
-    request["input"] = Value::Object(input);
-    request
+    json!({"outputPath":output,"input":input,"inputImagePath":image,"penLinesPath":pen,
+        "lineartOutputPath":if manga::has_lines(&plan.input){json!(manga::lineart_path(output, &plan.input))}else{Value::Null}})
 }
 // Called only after full PNG decoder admission. Dimensions describe the actual
 // cropped/framed result, not the upload or an assumed diffusion canvas.
@@ -165,7 +160,7 @@ pub(super) fn adapter_request(
         input[key] = plan.input[key].clone();
     }
     if plan.sd_cpp && plan.input["family"] == "anima" {
-        for key in ["sampler", "scheduler", "denoisingStrength", "hiresFix", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
+        for key in ["sampler", "scheduler", "denoisingStrength", "hiresFix", "hiresOnly", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
             "maskPrompt", "maskThreshold", "growMaskBy", "teaCache", "teaCacheThresh"] {
             if let Some(value) = plan.input.get(key) {
                 input[key] = value.clone();
@@ -212,6 +207,8 @@ pub(super) fn adapter_request(
     request["input"] = input;
     request
 }
+pub(super) const MAX_PNG_BYTES: usize = 32 * 1024 * 1024;
+
 pub(super) async fn validate(path: &Path, video: bool, cancel: &CancellationToken) -> Result<()> {
     if video {
         // Match the existing video boundary: bounded MP4 container, not an
@@ -427,6 +424,9 @@ pub(super) mod input {
             self.file.path()
         }
         pub fn check(&self) -> Result<()> {
+            self.open_checked().map(|_| ())
+        }
+        fn open_checked(&self) -> Result<File> {
             let current = File::open(self.path())?;
             if file_identity::opened(&current)? != self.identity
                 || file_identity::Version::of(&current)? != self.version
@@ -438,7 +438,7 @@ pub(super) mod input {
                     "已接受的输入快照发生变化",
                 ));
             }
-            Ok(())
+            Ok(current)
         }
     }
 
@@ -447,6 +447,13 @@ pub(super) mod input {
     pub(in super::super) struct RunFiles {
         pub _output: Arc<tempfile::TempDir>,
         pub _inputs: Vec<InputFile>,
+    }
+    impl RunFiles {
+        pub(in super::super) fn open_input(&self, path: &Path) -> Result<File> {
+            self._inputs.iter().find(|input| input.path() == path)
+                .ok_or_else(|| ApiError::invalid("缺少已接受的输入快照"))?
+                .open_checked()
+        }
     }
     fn cancelled() -> ApiError {
         ApiError::new(499, "CANCELLED", "输入快照准备已取消")

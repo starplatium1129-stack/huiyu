@@ -1,34 +1,43 @@
 <template>
   <section class="runtime-task-list tw:flex tw:flex-col tw:gap-s-3 tw:min-h-0" aria-label="工作区任务和结果收件箱">
     <div class="runtime-task-controls tw:flex tw:flex-wrap tw:items-center tw:gap-s-2"><div class="studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="工作区任务筛选"><AnimatedSelection /><button v-for="filter in filters" :key="filter.id" class="btn btn-ghost" :aria-pressed="selected === filter.id" @click="selected = filter.id">{{ filter.label }}</button></div><button class="btn btn-ghost" :disabled="refreshing" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '更新状态' }}</button></div>
-    <p class="inbox-explanation">切换页面后，已接收任务由本地运行时继续处理。结果先保存在收件箱，入册设置保持不变。</p>
     <p v-if="runtimeTaskError || feedback || historyError" role="status">{{ feedback || historyError || runtimeTaskError }}</p>
     <p v-if="historyLoading" role="status">正在读取任务历史…</p>
     <div v-content-motion="selected" class="runtime-task-items tw:grid tw:gap-s-3 tw:min-h-0">
     <article v-for="pending in pendingTaskRequests" :key="pending.key" class="runtime-task tw:p-s-4 tw:rounded-lg"><strong>提交结果待确认</strong><p>保留了这次操作的编号；查询不会重新生成。</p><button class="btn btn-ghost" :disabled="refreshing" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '查询接收状态' }}</button><button class="btn btn-ghost" :disabled="!canCancelKey(pending.key)" :aria-busy="cancellingKeys.has(pending.key)" @click="cancelKey(pending.key)">{{ cancellingKeys.has(pending.key) ? '正在取消…' : '取消这次提交' }}</button></article>
-    <article v-for="task in visible" :key="task.taskId" :id="cardId(task.taskId)" tabindex="-1" class="runtime-task tw:p-s-4 tw:rounded-lg" :data-state="task.status" :data-attention="task.recoveryState !== 'normal' || undefined">
-      <header><strong>{{ titles[task.kind] }}{{ locatedId === task.taskId ? ' · 已定位' : '' }}</strong><span>{{ operationLabel(task) || (task.recoveryState !== 'normal' ? '待核对' : labels[task.status]) }}</span></header>
-      <p v-if="operationLabel(task)" role="status">{{ operationLabel(task) }}，完成后将更新这条任务。</p>
-      <p>{{ taskMessage(task) }}</p><p v-if="task.kind === 'manga' || task.kind === 'lineart'">待主力机验证</p><time :datetime="new Date(task.createdAt).toISOString()">{{ taskDateFormatter.format(task.createdAt) }}</time>
-      <div class="runtime-actions tw:mt-s-3">
-        <RouterLink class="btn btn-ghost" :to="routeFor(task)" @click="emit('navigate')">{{ task.kind === 'manga' || task.kind === 'lineart' ? '前往我的作品' : '返回工作台' }}</RouterLink>
-        <button v-if="task.resultRefs.length && task.deliveryState !== 'discarded'" class="btn btn-primary" :aria-expanded="active && expanded === task.taskId" :aria-controls="`${resultRegionId}-${task.taskId}`" @click="expanded = expanded === task.taskId ? '' : task.taskId">{{ expanded === task.taskId ? '收起结果' : '查看结果' }}</button>
-        <button v-if="!task.upstreamSettled" class="btn btn-ghost" :disabled="operations.has(task.taskId)" @click="act(task, 'cancel')">取消任务</button>
-        <button v-if="task.deliveryState !== 'discarded' && task.errorCode !== 'WEBUI_STOP_CONFIRMED' && (task.recoveryState !== 'normal' || task.resultState === 'unavailable')" class="btn btn-ghost" :disabled="operations.has(task.taskId)" @click="act(task, 'reconcile')">重新核对</button>
-        <button v-if="task.kind === 'generation' && task.provider === 'webui' && task.recoveryState === 'unknown' && task.submissionIntentAt && !task.upstreamSettled" class="btn btn-ghost" :disabled="operations.has(task.taskId)" @click="act(task, 'resolve-webui')">解除 WebUI 占用</button>
-        <button v-if="task.status === 'queued' && !task.submissionIntentAt" class="btn btn-ghost" :disabled="operations.has(task.taskId) || !!task.cancelRequestedAt" @click="act(task, 'resume')">{{ task.kind === 'manga' || task.kind === 'lineart' ? '继续处理' : '继续生成' }}</button>
-        <button v-if="task.retryTaskId" class="btn btn-ghost" :disabled="!!locating" :aria-busy="locating === task.retryTaskId" @click="openRelated(task.retryTaskId)">{{ locating === task.retryTaskId ? '正在定位…' : '查看重试任务' }}</button>
-        <button v-else-if="canRetry(task)" class="btn btn-primary" :disabled="operations.has(task.taskId) || pendingRetry(task)" :aria-busy="operations.get(task.taskId) === 'retry'" @click="retry(task)">{{ operations.get(task.taskId) === 'retry' ? '正在准备重试…' : pendingRetry(task) ? '重试接收待确认' : '重试此任务' }}</button>
-        <button v-if="task.retryOfTaskId" class="btn btn-ghost" :disabled="!!locating" :aria-busy="locating === task.retryOfTaskId" @click="openRelated(task.retryOfTaskId)">{{ locating === task.retryOfTaskId ? '正在定位…' : '查看原任务' }}</button>
-        <button v-if="task.errorCode === 'BATCH_AWAITING_EXPLICIT_CONTINUE'" class="btn btn-ghost" :disabled="operations.has(task.taskId)" @click="act(task, 'continue')">继续剩余分镜</button>
-        <button v-if="task.canConcat" class="btn btn-ghost" :disabled="operations.has(task.taskId)" :aria-busy="operations.get(task.taskId) === 'concat'" @click="act(task, 'concat')">{{ operations.get(task.taskId) === 'concat' ? '拼接中…' : '拼接成片' }}</button>
-        <button v-if="task.upstreamSettled && task.resultState === 'available'" class="btn btn-ghost" :disabled="operations.has(task.taskId)" @click="discarding = task.taskId">移出收件箱</button>
+    <article v-for="{ task, stopping, busy, label, progress, message } in rows" :key="task.taskId" :id="cardId(task.taskId)" tabindex="-1" class="runtime-task tw:p-s-4 tw:rounded-lg" :data-state="task.status" :data-stopping="stopping || undefined" :data-attention="task.recoveryState !== 'normal' || undefined">
+      <header><strong>{{ titles[task.kind] }}{{ locatedId === task.taskId ? ' · 已定位' : '' }}</strong><span>{{ label }}</span></header>
+      <p>{{ message }}</p>
+      <div v-if="progress !== null" class="runtime-task-progress">
+        <progress :value="progress" max="100" :aria-label="titles[task.kind] + '进度'" /><span aria-hidden="true">{{ Math.round(progress) }}%</span>
       </div>
-      <p v-if="canRetry(task) && !task.retryTaskId">重试会沿用已保存的原图和参数，从头处理；原任务与已有结果保留。</p>
-      <p v-if="discarding === task.taskId">已入册作品会保留；未入册结果将从收件箱移除。<button class="btn btn-ghost" :disabled="operations.has(task.taskId)" @click="act(task, 'discard')">确认移出</button><button class="btn btn-ghost" @click="discarding = ''">保留结果</button></p>
+      <p v-if="taskFeedback.has(task.taskId)" class="runtime-task-error" role="status">{{ taskFeedback.get(task.taskId) }}</p>
+      <div class="runtime-actions tw:mt-s-3">
+        <button v-if="task.resultRefs.length && task.deliveryState !== 'discarded'" class="btn btn-primary" :aria-expanded="active && expanded === task.taskId" :aria-controls="`${resultRegionId}-${task.taskId}`" @click="expanded = expanded === task.taskId ? '' : task.taskId">{{ expanded === task.taskId ? '收起结果' : '查看结果' }}</button>
+        <button v-if="!task.upstreamSettled" class="btn" :class="stopping ? 'btn-ghost' : 'btn-danger'" :aria-disabled="busy || undefined" :aria-busy="operations.get(task.taskId) === 'cancel' || undefined" @click="act(task, stopping ? 'reconcile' : 'cancel')">{{ operations.get(task.taskId) === 'cancel' ? '正在请求停止…' : stopping ? '核对停止状态' : '停止任务' }}</button>
+        <button v-if="!stopping && task.deliveryState !== 'discarded' && task.errorCode !== 'WEBUI_STOP_CONFIRMED' && (task.recoveryState !== 'normal' || task.resultState === 'unavailable')" class="btn btn-ghost" :aria-disabled="busy || undefined" @click="act(task, 'reconcile')">重新核对</button>
+        <button v-if="task.status === 'queued' && !task.submissionIntentAt && !stopping" class="btn btn-ghost" :disabled="busy" @click="act(task, 'resume')">{{ task.kind === 'manga' || task.kind === 'lineart' ? '继续处理' : '继续生成' }}</button>
+        <button v-if="task.retryTaskId" class="btn btn-ghost" :disabled="!!locating" :aria-busy="locating === task.retryTaskId" @click="openRelated(task.retryTaskId)">{{ locating === task.retryTaskId ? '正在定位…' : '查看重试任务' }}</button>
+        <button v-else-if="canRetry(task)" class="btn btn-primary" :disabled="busy || pendingRetry(task)" :aria-busy="operations.get(task.taskId) === 'retry'" @click="retry(task)">{{ operations.get(task.taskId) === 'retry' ? '正在准备重试…' : pendingRetry(task) ? '重试接收待确认' : '重试此任务' }}</button>
+        <button v-if="task.errorCode === 'BATCH_AWAITING_EXPLICIT_CONTINUE'" class="btn btn-ghost" :disabled="busy" @click="act(task, 'continue')">继续剩余分镜</button>
+        <button v-if="task.canConcat" class="btn btn-ghost" :disabled="busy" :aria-busy="operations.get(task.taskId) === 'concat'" @click="act(task, 'concat')">{{ operations.get(task.taskId) === 'concat' ? '拼接中…' : '拼接成片' }}</button>
+        <RouterLink class="btn btn-ghost" :to="routeFor(task)" @click="emit('navigate')">{{ workspaceLabels[task.kind] }}</RouterLink>
+      </div>
       <div v-if="task.resultRefs.length && task.deliveryState !== 'discarded'" :id="`${resultRegionId}-${task.taskId}`" :hidden="!active || expanded !== task.taskId">
         <RuntimeTaskPreview v-if="active && expanded === task.taskId" :task-id="task.taskId" :revision="task.revision" />
       </div>
+      <details class="runtime-task-details">
+        <StudioDisclosureSummary>任务详情</StudioDisclosureSummary>
+        <time :datetime="new Date(task.createdAt).toISOString()">{{ taskDateFormatter.format(task.createdAt) }}</time>
+        <p v-if="task.errorCode">错误编号 <code>{{ task.errorCode }}</code></p>
+        <p v-if="canRetry(task) && !task.retryTaskId">重试沿用原图和参数。原记录与已保存结果会保留。</p>
+        <div class="runtime-actions">
+          <button v-if="task.kind === 'generation' && task.provider === 'webui' && task.recoveryState === 'unknown' && task.submissionIntentAt && !task.upstreamSettled" class="btn btn-ghost" :disabled="busy" @click="act(task, 'resolve-webui')">解除 WebUI 占用</button>
+          <button v-if="task.retryOfTaskId" class="btn btn-ghost" :disabled="!!locating" :aria-busy="locating === task.retryOfTaskId" @click="openRelated(task.retryOfTaskId)">{{ locating === task.retryOfTaskId ? '正在定位…' : '查看原任务' }}</button>
+          <button v-if="task.upstreamSettled && task.resultState === 'available' && task.deliveryState !== 'discarded' && discarding !== task.taskId" class="btn btn-ghost" :disabled="busy" @click="discarding = task.taskId">移出收件箱</button>
+        </div>
+        <div v-if="discarding === task.taskId" class="runtime-task-discard"><p>已入册作品会保留。未入册结果将从收件箱移除。</p><button class="btn btn-danger" :disabled="busy" @click="act(task, 'discard')">确认移出</button><button class="btn btn-ghost" @click="discarding = ''">保留结果</button></div>
+      </details>
     </article>
     <p v-if="!visible.length" class="runtime-empty">{{ selected === 'inbox' ? '暂时没有未入册结果。' : '这里会保留已接收任务和可找回的结果。' }}</p>
     </div>
@@ -48,7 +57,7 @@ import {
   confirmWebuiTaskStopped, markRuntimeTask,
 } from '@/api/runtimeTasks'
 import { pendingTaskRequests, runtimeTasks, summarizeTask, runtimeTaskError } from '@/stores/runtimeTaskState'
-import { getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
+import { assertRuntimeTaskSession, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import type { TaskPage, TaskSummary } from '../../../types/tasks'
 
 const PAGE_SIZE = 30
@@ -191,8 +200,9 @@ const retryErrors: Record<string, string> = {
   ANIMA_QUEUE_FULL: '原生图像队列已满或正在交接显存，请稍后重试。',
   TASK_KEY_CONFLICT: '重试编号与已有记录不符，请更新任务状态后核对。',
   TASK_NOT_FOUND: '原任务或关联任务不存在，请确认当前私人工作区。',
-  MANGA_LINE_MODEL_MISSING: '缺少完整的线稿本地权重，请在主力机准备 manga-line-extraction/erika.pth 后重试。',
-  MANGA_RUNTIME_MISSING: '漫画独立环境或随包文件不完整，请在控制室核对原生环境。',
+  MANGA_LINE_MODEL_MISSING: '请在控制室的「辅助模型与 LoRA」准备 MangaLine ONNX 线稿和运行库。',
+  MANGA_REWRITE_MODEL_MISSING: '请在控制室的「绘图与模型」准备 QWEN-Manga Turbo INT8 和原生核心。',
+  MANGA_REWRITE_MODEL_UNSUPPORTED: '此配方使用旧版 BF16 模型，请改选 QWEN-Manga Turbo INT8 后重新提交。',
   NATIVE_ADAPTER_RUNTIME_MISSING: 'Qwen 独立环境尚未准备好，请在控制室核对配置。',
   NATIVE_MODEL_UNAVAILABLE: 'Qwen 本地模型目录缺失、不完整或尚未核验，请在主力机准备对应权重后重试。',
   NATIVE_RUNTIME_UNAVAILABLE: '原生 Python 或处理脚本不可用，请在控制室核对配置。',
@@ -257,25 +267,25 @@ function useMangaTaskRetry(options: {
 
 <script setup lang="ts">
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
+import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import RuntimeTaskPreview from './RuntimeTaskPreview.vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { runtimeTaskOpenRequest } from '@/composables/useTaskCenter'
+import { generationTask } from '@/utils/generationTask'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 const props = defineProps<{ active: boolean }>()
 const emit = defineEmits<{ navigate: [] }>()
 const resultRegionId = useId()
 const cardId = (id: string) => `${resultRegionId}-${id}-card`
 const expanded = ref(''), feedback = ref(''), discarding = ref('')
 const refreshing = ref(false), operations = ref(new Map<string, string>())
+const taskFeedback = ref(new Map<string, string>())
 const cancellingKeys = ref(new Set<string>())
 const canCancelKey = (key: string) => !cancellingKeys.value.has(key)
 const { selected, visible, locatedId, pageCount, loading: historyLoading, error: historyError, pageNumber, hasPrevious, hasNext,
   refresh: refreshHistory, next, previous, beginReveal } = useRuntimeTaskBrowser(() => props.active)
 const { canRetry, pendingRetry, retry, openRelated, locating } = useMangaTaskRetry({ operations, feedback, beginReveal, cardId })
-const operationLabels = { cancel: '正在请求取消', reconcile: '正在核对结果', resume: '正在恢复任务', continue: '正在继续剩余分镜', concat: '拼接中', discard: '正在移出收件箱', 'confirm-webui': '等待确认 WebUI 已停止', 'resolve-webui': '正在解除 WebUI 占用', retry: '正在准备重试' }
-function operationLabel(task: TaskSummary) {
-  for (const [action, label] of Object.entries(operationLabels)) if (operations.value.get(task.taskId) === action) return label
-  return ''
-}
+const operationLabels: Record<string, string> = { cancel: '请求停止中', reconcile: '正在核对', resume: '正在恢复任务', continue: '正在继续剩余分镜', concat: '拼接中', discard: '正在移出收件箱', 'confirm-webui': '等待确认 WebUI 已停止', 'resolve-webui': '正在解除 WebUI 占用', retry: '正在准备重试' }
 let openedRequest = 0
 watch([() => props.active, runtimeTaskOpenRequest], ([active, request]) => {
   if (!active || request === openedRequest) return
@@ -286,7 +296,18 @@ watch([() => props.active, runtimeTaskOpenRequest], ([active, request]) => {
 }, {immediate:true})
 const filters = [{ id: 'all', label: '全部任务' }, { id: 'active', label: '进行中' }, { id: 'attention', label: '待处理' }, { id: 'inbox', label: '结果收件箱' }] as const
 const titles = { generation: 'WAI 绘图', anima: 'Anima 绘图', creative: 'Krea 2 绘图', qwen: 'Qwen 图像创作', keyframe: '关键帧编辑', moss: 'MOSS 图像创作', manga: '漫画化', lineart: '独立线稿', video: '视频创作', batch: '分镜短片' }
-const labels = { queued: '已接收', submitting: '提交中', running: '生成中', cancelling: '取消中', succeeded: '已完成', failed: '未完成', cancelled: '已取消' }
+const workspaceLabels: Record<TaskSummary['kind'], string> = { generation: '去绘图', anima: '去绘图', creative: '去绘图', qwen: '打开 Qwen 工作台', keyframe: '打开项目工作台', moss: '打开 MOSS 工作台', manga: '前往我的作品', lineart: '前往我的作品', video: '打开视频工作台', batch: '打开分镜工作台' }
+const rows = computed(() => visible.value.map(task => {
+  const action = operations.value.get(task.taskId)
+  const stopping = !task.upstreamSettled && (task.status === 'cancelling' || task.cancelRequestedAt != null)
+  const live = !task.upstreamSettled && !stopping && action !== 'cancel' && task.recoveryState === 'normal' && task.status === 'running' ? task.liveProgress : null
+  const stage = generationTask(stopping ? 'cancelling' : task.status, live?.value)
+  const label = action && !(action === 'cancel' && task.upstreamSettled) ? operationLabels[action]
+    : task.recoveryState !== 'normal' ? '待核对' : stopping ? '等待停止确认' : stage.label
+  const message = stopping && task.recoveryState === 'normal' ? '已收到停止请求，正在等待任务结束。' : live?.message.trim() || taskMessage(task)
+  return { task, stopping, busy: Boolean(action), label, message, progress: stage.progress }
+}))
+watch(runtimeResourceIdentity, () => { taskFeedback.value.clear(); expanded.value = ''; discarding.value = '' })
 const taskDateFormatter = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
 const routeFor = (task: TaskSummary) => task.kind === 'keyframe' ? '/studio-projects' : task.kind === 'moss' ? `/prompt-builder?engine=moss&job=${encodeURIComponent(task.taskId)}` : task.kind === 'qwen' ? `/prompt-builder?editor=qwen&job=${encodeURIComponent(task.taskId)}` : task.kind === 'manga' || task.kind === 'lineart' ? '/gallery' : task.kind === 'video' ? `/video-studio?job=${task.taskId}` : task.kind === 'batch' ? `/video-studio?mode=shots&batch=${encodeURIComponent(task.sourceBatchId || task.taskId)}` : '/prompt-builder'
 async function refresh() {
@@ -309,22 +330,30 @@ async function cancelKey(key: string) {
 }
 async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' | 'continue' | 'concat' | 'discard' | 'resolve-webui') {
   if (operations.value.has(task.taskId)) return
-  operations.value.set(task.taskId, action === 'resolve-webui' ? 'confirm-webui' : action); feedback.value = ''
+  const identity = runtimeResourceIdentity()
+  const current = () => runtimeResourceIdentity() === identity
+  operations.value.set(task.taskId, action === 'resolve-webui' ? 'confirm-webui' : action)
+  taskFeedback.value.delete(task.taskId)
   try {
+    assertRuntimeTaskSession(task)
     if (action === 'resolve-webui' && !await confirmAction({ title: '确认 WebUI 已停止', message: '请先在 WebUI 中停止该任务，或完成 WebUI 服务重启。确认后将解除这条未知任务的占用，保留原任务和已保存结果；未取回的结果仍未确认。应用不会代你停止 WebUI。', confirmLabel: '我已停止或重启 WebUI', cancelLabel: '暂不解除' })) return
     if (action === 'resolve-webui') {
+      assertRuntimeTaskSession(task)
       operations.value.set(task.taskId, action)
       await confirmWebuiTaskStopped(task.taskId, task.revision)
-      feedback.value = '已按你的确认解除占用，可以发起新任务。'
+      if (current()) feedback.value = '已按你的确认解除占用，可以发起新任务。'
     } else if (action === 'cancel') await cancelRuntimeTask(task.taskId)
     else if (action === 'discard') {
       await markRuntimeTask(task.taskId, 'discarded')
-      if (expanded.value === task.taskId) expanded.value = ''
-      if (discarding.value === task.taskId) discarding.value = ''
+      if (current() && expanded.value === task.taskId) expanded.value = ''
+      if (current() && discarding.value === task.taskId) discarding.value = ''
     }
     else await actOnRuntimeTask(task.taskId, action)
   }
-  catch (error) { feedback.value = error instanceof Error ? error.message : '操作尚未完成，请重新核对。' }
+  catch (error) {
+    if (current()) taskFeedback.value.set(task.taskId, action === 'cancel' ? '停止尚未确认。可更新状态或再次请求停止。'
+      : error instanceof Error ? error.message : '操作尚未完成，请重新核对。')
+  }
   finally { operations.value.delete(task.taskId) }
 }
 </script>
@@ -336,13 +365,21 @@ async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' 
 .runtime-task-items { flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-right:var(--s-1); }
 .runtime-task { border:0; background:var(--bg-base); }
 .runtime-task header { @apply tw:flex tw:justify-between tw:gap-s-3; }
-.runtime-task p, .runtime-task time, .runtime-task span, .inbox-explanation, .runtime-empty { @apply tw:text-secondary tw:text-label tw:leading-body; }
-.runtime-task p { margin: var(--s-2) 0; }
+.runtime-task p, .runtime-task time, .runtime-task span, .runtime-empty { @apply tw:text-secondary tw:text-label tw:leading-body; }
+.runtime-task p { margin: var(--s-2) 0; overflow-wrap:anywhere; }
 .runtime-task header strong { font-size:var(--fs-body-sm); font-weight:600; }
 .runtime-task header span { padding:var(--s-1) var(--s-2); border-radius:var(--r-pill); background:var(--bg-elevated); white-space:nowrap; }
 .runtime-task[data-attention] header span,.runtime-task[data-state='failed'] header span { color:var(--warning-text); }
+.runtime-task[data-stopping]:not([data-attention]) header span,.runtime-task .runtime-task-error { color:var(--danger-text); }
 .runtime-task[data-state='succeeded']:not([data-attention]) header span { color:var(--success-text); }
-.runtime-task time { display:block; margin-top:var(--s-3); font-size:var(--fs-label-xs); }
+.runtime-task-progress { display:flex; align-items:center; gap:var(--s-2); font-variant-numeric:tabular-nums; }
+.runtime-task-progress progress { flex:1; height:5px; min-width:0; accent-color:var(--archive-blue); }
+.runtime-task-details { margin-top:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.runtime-task-details summary { min-height:var(--control-height-sm); cursor:pointer; }
+.runtime-task-details time { display:block; font-size:inherit; }
+.runtime-task-discard .btn + .btn { margin-inline-start:var(--s-2); }
 .runtime-task .runtime-actions { gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--border-soft); }
+.runtime-task-details .runtime-actions { border:0; padding-top:var(--s-2); }
+.runtime-task-details .runtime-actions:empty { display:none; }
 .runtime-task-list :disabled { @apply tw:text-disabled; }
 </style>

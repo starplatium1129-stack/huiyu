@@ -8,7 +8,7 @@
       <button v-if="reuseRedraw && randomSeed" class="btn btn-ghost btn-sm" type="button" :disabled="disabled || !canRedraw" @click="emit('redraw')">换一版重绘</button>
       <div class="manga-field"><span>重绘模型</span><StudioSelect v-model="rewrite.modelId" label="漫画重绘模型" :disabled="disabled" :options="models" /></div>
       <p v-if="selected && !selected.available && !issue" class="manga-error" role="status">{{ selected.unavailableReason }}</p>
-      <RouterLink v-if="selected && !selected.available && !disabled" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { engine: 'native', model: rewrite.modelId }, hash: '#control-setup' }">准备 Qwen 重绘模型</RouterLink>
+      <RouterLink v-if="selected && !selected.available && !disabled" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { engine: 'native', model: selected.setupModelId ?? mangaManifest.rewrite.defaultModel }, hash: '#control-setup' }">准备 QWEN-Manga 和原生核心</RouterLink>
       <details><StudioDisclosureSummary>尺寸与重绘指令</StudioDisclosureSummary>
         <div class="manga-fields" data-disclosure-content>
           <div class="manga-dimensions">
@@ -43,6 +43,8 @@ const modelLabels: Record<string, string> = {
   'qwen-image-2.1-turbo': 'Qwen-Image 2.1 Turbo · BF16 · 8 步',
   'qwen-image-2.1': 'Qwen-Image 2.1 · BF16 · 40 步',
 }
-const models = mangaManifest.rewrite.models.map(value => ({ value, label: modelLabels[value] || value }))
+const models = computed(() => [mangaManifest.rewrite.defaultModel, ...mangaManifest.rewrite.models
+  .filter(value => value === rewrite.value.modelId && value !== mangaManifest.rewrite.defaultModel)]
+  .map(value => ({ value, label: modelLabels[value] || value })))
 const selected = computed(() => props.status?.rewrite.find(model => model.id === rewrite.value.modelId))
 </script>

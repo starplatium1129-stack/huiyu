@@ -5,7 +5,6 @@ pub(crate) mod muse;
 mod pixai;
 pub(crate) mod pixai_onnx;
 mod results;
-mod settings;
 mod workspace;
 pub(crate) use workspace::WorkspaceInput;
 
@@ -35,15 +34,6 @@ pub(crate) const RELAY_LOCAL_TIMEOUT: std::time::Duration = pixai::REQUEST_TIMEO
 );
 pub(super) const MAX_BYTES: usize = 20 * 1024 * 1024;
 
-pub(crate) fn pixai_setup_status(config: &Config) -> (Option<serde_json::Value>, bool) {
-    let settings = settings::load(config);
-    let legacy = settings.python_ready().then(|| json!({
-        "runtimeRoot": settings.python.parent().unwrap_or(&settings.python),
-        "modelRoot": settings.model_dir, "depsRoot":settings.deps_dir,
-        "cacheRoot":config.ai_workspace_root.join("PixAI/wheels"),
-    }));
-    (legacy, settings.onnx.is_some())
-}
 pub struct InterrogateService {
     client: tokio::sync::RwLock<pixai::Client>,
     cache: cache::InterrogateCache,
@@ -55,13 +45,13 @@ pub struct InterrogateService {
 impl InterrogateService {
     pub fn new(config: &Config, shutdown: CancellationToken) -> Self {
         Self::with_settings(
-            settings::load(config),
+            pixai_onnx::Settings::for_workspace(&config.ai_workspace_root),
             cache::InterrogateCache::new(config),
             shutdown,
         )
     }
     fn with_settings(
-        settings: pixai::Settings,
+        settings: pixai_onnx::Settings,
         cache: cache::InterrogateCache,
         shutdown: CancellationToken,
     ) -> Self {
@@ -99,11 +89,11 @@ impl InterrogateService {
             return Err(closed());
         }
         // Retire and drain the old worker before a new client can start GPU work.
-        client.close().await?;
+        client.close().await;
         if self.shutdown.is_cancelled() {
             return Err(closed());
         }
-        *client = pixai::Client::new(settings::load(config));
+        *client = pixai::Client::new(pixai_onnx::Settings::for_workspace(&config.ai_workspace_root));
         Ok(client.probe().await)
     }
     pub(super) async fn probe(&self) -> Value {
@@ -155,7 +145,7 @@ impl InterrogateService {
         let cache_key = if assistance.is_none() || assist_identity.is_some() {
             Some(cache::cache_key(&cache::CacheKeyInput {
                 image_sha256: &image_sha256,
-                engine: client.cache_engine(),
+                engine: "pixai-onnx",
                 mode: &input.mode,
                 threshold: input.threshold,
                 assist_identity: assist_identity.as_deref(),

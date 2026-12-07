@@ -4,6 +4,8 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { COMFY_KNOWN_FILES, officialUrl, type ModelFile, matchesModel } from '../lib/model-download.ts';
 import { errorMessage } from '../lib/runtime-errors.ts'
+import ortManifest from '../../tools/inference/managed-ort-runtime.windows-x64.json' with { type: 'json' }
+import auxiliaryManifest from '../../tools/inference/managed-auxiliary-models.json' with { type: 'json' }
 import pixaiManifest from '../../tools/interrogate/pixai-manifest.json' with { type: 'json' }
 
 interface FileCheck {
@@ -47,44 +49,16 @@ function directoryPresent(file: string): boolean {
   try { return fs.statSync(file).isDirectory() } catch { return false }
 }
 
-async function inspectPixai(appRoot: string, runtimeRoot: string, aiRoot: string, env: NodeJS.ProcessEnv, hashes: boolean) {
-  const root = path.join(runtimeRoot, 'pixai')
-  const candidates = env.AICS_PIXAI_CONFIG !== undefined ? [path.resolve(env.AICS_PIXAI_CONFIG)]
-    : [path.join(root, 'runtime-config.json'), path.join(aiRoot, 'PixAI/runtime-config.json')]
-  const receipt: { path: string; state: 'missing' | 'loaded' | 'invalid'; reason?: string } = { path: candidates[0]!, state: 'missing' }
-  let saved: Record<'python' | 'modelDir' | 'depsDir' | 'torchSitePackages', string> | undefined
-  // Mirror runtime-rs/src/interrogate/settings.rs: an existing invalid receipt
-  // stops fallback; explicit environment paths still override saved/default paths.
-  for (const candidate of candidates) {
-    if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) continue
-    receipt.path = candidate
-    try {
-      const value = JSON.parse(fs.readFileSync(candidate, 'utf8'))
-      if (value?.schemaVersion !== 1 || !['python', 'modelDir', 'depsDir', 'torchSitePackages']
-        .every(key => typeof value[key] === 'string' && path.isAbsolute(value[key]))) throw Error('Expected schemaVersion 1 and absolute PixAI paths')
-      saved = value
-      receipt.state = 'loaded'
-    } catch (error) { receipt.state = 'invalid'; receipt.reason = errorMessage(error) }
-    break
+async function inspectPixai(aiRoot: string, hashes: boolean) {
+  const { onnx } = pixaiManifest
+  const modelDir = path.join(aiRoot, 'PixAI/onnx')
+  const runtimeDir = path.join(aiRoot, 'inference/models', ortManifest.directory)
+  return {
+    engine: 'pixai', runtime: 'onnx', revision: onnx.revision, paths: { modelDir, runtimeDir },
+    files: await Promise.all(onnx.files.map(file => inspectModelFile(modelDir, file.path,
+      { ...file, repo: onnx.repo, revision: onnx.revision, remotePath: file.path }, hashes))),
+    runtimeFiles: await Promise.all(ortManifest.files.map(file => inspectModelFile(runtimeDir, file.path))),
   }
-  const selected = (variable: string, key: keyof NonNullable<typeof saved>, fallback: string) =>
-    path.resolve(env[variable] ?? saved?.[key] ?? path.join(root, fallback))
-  const paths = {
-    python: selected('AICS_PIXAI_PYTHON', 'python', 'unconfigured/python.exe'),
-    modelDir: selected('AICS_PIXAI_MODEL_DIR', 'modelDir', 'model'),
-    depsDir: selected('AICS_PIXAI_DEPS_DIR', 'depsDir', 'deps'),
-    torchSitePackages: selected('AICS_PIXAI_TORCH_SITE_PACKAGES', 'torchSitePackages', 'torch'),
-  }
-  return { engine: 'pixai', revision: pixaiManifest.revision, receipt, paths,
-    files: await Promise.all(pixaiManifest.files.map(file => inspectModelFile(paths.modelDir, file.path,
-      { ...file, repo: pixaiManifest.repo, revision: pixaiManifest.revision, remotePath: file.path }, hashes))),
-    python: await inspectModelFile(path.dirname(paths.python), path.basename(paths.python)),
-    worker: await inspectModelFile(appRoot, 'tools/interrogate/pixai_worker.py'),
-    manifest: await inspectModelFile(appRoot, 'tools/interrogate/pixai-manifest.json'),
-    dependencies: { timm: await inspectModelFile(paths.depsDir, 'timm/__init__.py'),
-      torch: await inspectModelFile(paths.torchSitePackages, 'torch/__init__.py') },
-    pythonPackages: 'not-probed; Python >=3.11, pinned timm and CUDA torch plus worker imports still require environment acceptance',
-    gpu: 'not-probed; CUDA, BF16 and free VRAM require device acceptance' }
 }
 
 async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env, hashes = false, probeHardware = true) {
@@ -116,7 +90,14 @@ async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env
   }
   const loras = await Promise.all([...Object.values(images.LORAS), ...Object.values(images.KREA_STYLE_LORAS)]
     .map(model => inspect(`loras/${(model as { file: string }).file}`)))
-  const pixai = await inspectPixai(appRoot, runtimeRoot, aiRoot, env, hashes)
+  const pixai = await inspectPixai(aiRoot, hashes)
+  const manga = auxiliaryManifest.resources.find(resource => resource.id === 'manga-line-extraction-onnx')!
+  const modelsRoot = path.join(aiRoot, 'inference/models')
+  const mangaLine = { id: manga.id, root: modelsRoot,
+    files: await Promise.all(manga.files.map(file => inspectModelFile(modelsRoot, file.path,
+      { ...file, repo: '', revision: manga.revision, remotePath: file.path, sourceUrl: file.url }, hashes))),
+    runtimeFiles: await Promise.all(ortManifest.files.map(file => inspectModelFile(path.join(modelsRoot, ortManifest.directory), file.path))),
+  }
   const nativeManifest = JSON.parse(fs.readFileSync(path.join(appRoot, 'runtime-rs/native-dependencies.windows-x64.json'), 'utf8'))
   const nativeFiles = await Promise.all((nativeManifest.files as { name: string; source: string; bytes: number; sha256: string }[]).map(entry => {
     const file = env.AICS_VIPS_DYLIB_PATH || (fs.existsSync(path.join(appRoot, 'native', entry.name)) ? path.join(appRoot, 'native', entry.name) : path.join(appRoot, entry.source))
@@ -143,7 +124,7 @@ async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env
     inference: 'not-run', upstreamNodes: 'not-probed', performance: 'device-unverified',
     roots: { appRoot, runtimeRoot, aiRoot, comfyRoot, runtimeComfyRoot, gatewayPathMatchesScan: path.resolve(comfyRoot) === path.resolve(runtimeComfyRoot) },
     hardware: { ramGiB: Math.round(os.totalmem() / 1073741824), cpu: os.cpus()[0]?.model || 'unknown', gpus: probeHardware ? detectGpu() : [] },
-    pixai, nativeFiles, imageModels, videoModels, loras,
+    pixai, mangaLine, nativeFiles, imageModels, videoModels, loras,
     wai: await inspect('checkpoints/waiIllustriousSDXL_v170.safetensors'),
     waiLoras: await Promise.all(['ayachi_nene_v18_wd14.safetensors', 'shiki_natsume_v18_wd14.safetensors'].map(name => inspect(`loras/${name}`))),
     translation: { directory: translationRoot, files: translationFiles, python: await inspectModelFile(path.dirname(python), path.basename(python)), pythonPackages: 'not-probed; torch, transformers and sentencepiece required' },
@@ -154,7 +135,7 @@ async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
   if (args.includes('--help') || args.includes('--plan')) {
-    console.log('models:check [--json] [--verify-hashes]\nRead-only inventory: Rust model catalogs, PixAI files/environment paths, native DLLs, voice/translation, Ollama cache.\nPixAI follows AICS_PIXAI_CONFIG, runtime/pixai then AI/PixAI receipts, and AICS_PIXAI_PYTHON/MODEL_DIR/DEPS_DIR/TORCH_SITE_PACKAGES overrides.\nSet AICS_APP_ROOT, AI_WORKSPACE_ROOT, AICS_TRANSLATION_MODEL as appropriate.\nCOMFYUI_MODELS_ROOT changes this scan only; runtime uses AI_WORKSPACE_ROOT/ComfyUI/models.\n--verify-hashes reads large weights. Does not load models, import Python packages, start services or certify inference.')
+    console.log('models:check [--json] [--verify-hashes]\nRead-only inventory: Rust model catalogs, PixAI files/environment paths, native DLLs, voice/translation, Ollama cache.\nPixAI checks AI/PixAI/onnx and the shared ONNX Runtime.\nSet AICS_APP_ROOT, AI_WORKSPACE_ROOT, AICS_TRANSLATION_MODEL as appropriate.\nCOMFYUI_MODELS_ROOT changes this scan only; runtime uses AI_WORKSPACE_ROOT/ComfyUI/models.\n--verify-hashes reads large weights. Does not load models, import Python packages, start services or certify inference.')
     return
   }
   if (args.some(arg => !['--json', '--verify-hashes'].includes(arg))) throw Error('Unknown models:check argument; use --help')

@@ -5,8 +5,22 @@
     <details :open="!runtimeTasksEnabled"><StudioDisclosureSummary>{{ runtimeTasksEnabled ? '旧版本任务摘要 · 仅供查看' : '任务与进度' }}</StudioDisclosureSummary>
     <div v-if="presenting" data-disclosure-content class="task-disclosure tw:flex tw:flex-col tw:gap-s-3">
     <div v-if="!runtimeTasksEnabled" class="task-center-controls tw:flex tw:flex-wrap tw:items-center tw:gap-s-2"><div class="studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="任务筛选"><AnimatedSelection /><button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="selected === filter.id" @click="selected = filter.id">{{ filter.label }}</button></div><button class="btn btn-ghost" type="button" @click="clearCompleted">清理完成记录</button><button class="btn btn-ghost" type="button" :disabled="refreshing" @click="refresh()">{{ refreshing ? '查询中…' : '更新任务状态' }}</button></div>
-    <p v-if="storageError" role="status">{{ storageError }}</p><p v-if="recoveryError" role="status">{{ recoveryError }}</p><p v-if="feedback" role="status">{{ feedback }}</p>
-    <div v-content-motion="selected" class="task-list tw:grid tw:gap-s-3"><article v-for="task in visible" :key="task.id" class="task-card tw:p-s-4 tw:rounded-lg" :data-state="task.status"><div class="task-card-title"><strong>{{ task.title }}</strong><span>{{ (task.status === 'running' && task.stage ? GENERATION_STAGE_LABELS[task.stage] : labels[task.status]) || '待检查' }}</span></div><p>{{ task.message }}</p><progress v-if="task.status === 'running' && task.progress != null" :value="task.progress" max="100" :aria-label="task.title + '进度'" /><div class="task-actions tw:mt-s-3"><RouterLink class="btn btn-ghost" :to="task.route" @click="opened = false">返回工作台</RouterLink><RouterLink v-if="task.resultRoute && task.status !== 'running'" class="btn btn-primary" :to="task.resultRoute" @click="opened = false">查看结果</RouterLink><button v-if="task.status === 'running' && taskAction(task.id, 'cancel')" class="btn btn-ghost" type="button" :disabled="!!busy" @click="act(task.id, 'cancel')">停止</button><button v-if="task.status === 'failed' && taskAction(task.id, 'retry')" class="btn btn-ghost" type="button" :disabled="!!busy" @click="act(task.id, 'retry')">重试失败项</button></div></article><p v-if="!visible.length" class="task-empty tw:text-center">{{ selected === 'all' ? '还没有任务。开始创作后，这里会显示进度。' : '这个分类暂时没有任务。' }}</p></div>
+    <p v-if="storageError" role="status">{{ storageError }}</p><p v-if="recoveryError" role="status">{{ recoveryError }}</p>
+    <div v-content-motion="selected" class="task-list tw:grid tw:gap-s-3">
+      <article v-for="task in visible" :key="task.id" class="task-card tw:p-s-4 tw:rounded-lg" :data-state="task.status">
+        <div class="task-card-title"><strong>{{ task.title }}</strong><span>{{ pendingActions.get(task.id) === 'cancel' ? '请求停止中' : (task.status === 'running' && task.stage ? GENERATION_STAGE_LABELS[task.stage] : labels[task.status]) }}</span></div>
+        <p>{{ task.message }}</p>
+        <progress v-if="task.status === 'running' && task.stage !== 'cancelling' && pendingActions.get(task.id) !== 'cancel' && task.progress != null" :value="task.progress" max="100" :aria-label="task.title + '进度'" />
+        <p v-if="actionErrors.has(task.id)" role="status">{{ actionErrors.get(task.id) }}</p>
+        <div class="task-actions tw:mt-s-3">
+          <RouterLink v-if="task.resultRoute && task.status !== 'running'" class="btn btn-primary" :to="task.resultRoute" @click="opened = false">查看结果</RouterLink>
+          <button v-if="task.status === 'running' && task.stage !== 'cancelling' && taskAction(task.id, 'cancel')" class="btn btn-danger" type="button" :aria-disabled="pendingActions.has(task.id) || undefined" :aria-busy="pendingActions.get(task.id) === 'cancel' || undefined" @click="act(task.id, 'cancel')">{{ pendingActions.get(task.id) === 'cancel' ? '正在请求停止…' : '停止任务' }}</button>
+          <button v-if="task.status === 'failed' && taskAction(task.id, 'retry')" class="btn btn-ghost" type="button" :disabled="pendingActions.has(task.id)" @click="act(task.id, 'retry')">{{ pendingActions.get(task.id) === 'retry' ? '正在重试…' : '重试失败项' }}</button>
+          <RouterLink class="btn btn-ghost" :to="task.route" @click="opened = false">返回工作台</RouterLink>
+        </div>
+      </article>
+      <p v-if="!visible.length" class="task-empty tw:text-center">{{ selected === 'all' ? '还没有任务。开始创作后，这里会显示进度。' : '这个分类暂时没有任务。' }}</p>
+    </div>
     </div></details>
     <footer>{{ runtimeTasksEnabled ? '关闭任务面板只停止查看。退出应用后的恢复能力取决于生成引擎；未知状态会保留，结果不会自动入册。' : '刷新或关闭窗口会中断页面内调度；视频可回工作台重新查询，已入册图片保留在作品册。' }}</footer>
   </dialog></Teleport>
@@ -29,7 +43,8 @@ const { refreshing, error: recoveryError, refresh } = recovery
 const { tasks, opened, activeCount, controls, storageError, clearCompleted } = useTaskCenter()
 const selected = defineModel<string>('selected', { required: true })
 const presenting = ref(opened.value)
-const dialog = ref<HTMLDialogElement | null>(null), busy = ref(''), feedback = ref('')
+const dialog = ref<HTMLDialogElement | null>(null)
+const pendingActions = ref(new Map<string, 'cancel' | 'retry'>()), actionErrors = ref(new Map<string, string>())
 const motion = useFluidDialog(dialog)
 const filters = [{ id: 'all', label: '全部' }, { id: 'running', label: '进行中' }, { id: 'attention', label: '待处理' }, { id: 'succeeded', label: '已完成' }]
 const labels: Record<TaskStatus, string> = { idle: '待开始', running: '进行中', succeeded: '已完成', failed: '失败', cancelled: '已停止', interrupted: '待检查' }
@@ -55,7 +70,15 @@ function taskAction(id: string, action: 'cancel' | 'retry') {
   if (owner) return owner[action]
   if (action === 'cancel' && task.backend) return () => recovery.cancel(id)
 }
-async function act(id: string, action: 'cancel' | 'retry') { if (busy.value) return; busy.value = id; feedback.value = ''; try { await taskAction(id, action)?.() } catch { feedback.value = '操作未完成，请回工作台检查后重试。' } finally { busy.value = '' } }
+async function act(id: string, action: 'cancel' | 'retry') {
+  if (pendingActions.value.has(id)) return
+  const handle = taskAction(id, action)
+  if (!handle) return
+  pendingActions.value.set(id, action); actionErrors.value.delete(id)
+  try { await handle() }
+  catch { actionErrors.value.set(id, action === 'cancel' ? '停止尚未确认，可回工作台核对。' : '重试尚未确认，可回工作台核对。') }
+  finally { pendingActions.value.delete(id) }
+}
 </script>
 <style scoped>
 @reference "../../assets/css/tailwind.css";

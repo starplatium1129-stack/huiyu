@@ -4,11 +4,12 @@
 use super::manga_line_onnx;
 use crate::{
     error::{ApiError, Result},
-    onnx_runtime::{self, FileLease},
+    onnx_runtime,
 };
 use image::{ImageFormat, Rgb, RgbImage, imageops};
 use serde_json::{Value, json};
 use std::{
+    fs::File,
     io::Read,
     path::{Path, PathBuf},
     sync::{Arc, LazyLock},
@@ -930,7 +931,7 @@ fn has_multiple_frames(bytes: &[u8], format: ImageFormat) -> bool {
     false
 }
 
-fn read_image(path: &Path, background: u8, rewrite_size: Option<(u32, u32)>) -> Result<RgbImage> {
+fn read_image(file: File, background: u8, rewrite_size: Option<(u32, u32)>) -> Result<RgbImage> {
     let invalid = || {
         ApiError::new(
             400,
@@ -939,10 +940,7 @@ fn read_image(path: &Path, background: u8, rewrite_size: Option<(u32, u32)>) -> 
         )
     };
     let mut bytes = Vec::new();
-    FileLease::open(path)?
-        .file
-        .take(INPUT_BYTES + 1)
-        .read_to_end(&mut bytes)?;
+    file.take(INPUT_BYTES + 1).read_to_end(&mut bytes)?;
     if bytes.len() as u64 > INPUT_BYTES {
         return Err(invalid());
     }
@@ -986,9 +984,9 @@ fn read_image(path: &Path, background: u8, rewrite_size: Option<(u32, u32)>) -> 
     }))
 }
 
-pub(super) fn rewrite_input(path: &Path, rewrite: &Value) -> Result<RgbImage> {
+pub(super) fn rewrite_input(file: File, rewrite: &Value) -> Result<RgbImage> {
     read_image(
-        path,
+        file,
         255,
         Some((
             rewrite["width"].as_u64().unwrap() as u32,
@@ -1020,8 +1018,8 @@ fn area_axis(source: usize, target: usize, true_area: bool) -> Vec<Vec<(usize, f
         .collect()
 }
 
-fn external_pen(path: &Path, target: Size, black_lines: bool, exact: bool) -> Result<Vec<f32>> {
-    let rgb = read_image(path, if black_lines { 255 } else { 0 }, None)?;
+fn external_pen(file: File, target: Size, black_lines: bool, exact: bool) -> Result<Vec<f32>> {
+    let rgb = read_image(file, if black_lines { 255 } else { 0 }, None)?;
     let size = Size::of(&rgb);
     let same_size = size.w == target.w && size.h == target.h;
     if exact && !same_size {
@@ -1091,6 +1089,7 @@ pub(super) fn request_path(request: &Value, key: &str) -> Result<PathBuf> {
 
 pub(super) fn run_manga_job(
     request: &Value,
+    open_input: impl Fn(&Path) -> Result<File>,
     rewritten: Option<(&Path, Value)>,
     cache: &Arc<manga_line_onnx::Cache>,
     models_root: &Path,
@@ -1116,7 +1115,7 @@ pub(super) fn run_manga_job(
         }
         rgb
     } else {
-        read_image(&request_path(request, "inputImagePath")?, 255, None)?
+        read_image(open_input(&request_path(request, "inputImagePath")?)?, 255, None)?
     };
     let finish_started = Instant::now();
     let size = Size::of(&rgb);
@@ -1146,7 +1145,7 @@ pub(super) fn run_manga_job(
     };
     let mut pen = if request["penLinesPath"].is_string() {
         Some(external_pen(
-            &request_path(request, "penLinesPath")?,
+            open_input(&request_path(request, "penLinesPath")?)?,
             size,
             data["penLinesPolarity"] == "black-on-white",
             data["penLinesFit"] == "exact",
@@ -1405,17 +1404,17 @@ mod tests {
         .save(&path)
         .unwrap();
         let size = Size { w: 128, h: 128 };
-        let black = external_pen(&path, size, true, true).unwrap();
-        let white = external_pen(&path, size, false, true).unwrap();
+        let black = external_pen(File::open(&path).unwrap(), size, true, true).unwrap();
+        let white = external_pen(File::open(&path).unwrap(), size, false, true).unwrap();
         assert_eq!((black[0], white[0]), (0.0, 0.0));
         assert_eq!((black[128], white[128]), (1.0, 0.0));
         assert_eq!((black[255], white[255]), (0.0, 1.0));
         let wide = Size { w: 256, h: 128 };
         assert_eq!(
-            external_pen(&path, wide, true, true).unwrap_err().code,
+            external_pen(File::open(&path).unwrap(), wide, true, true).unwrap_err().code,
             "MANGA_LINE_SIZE"
         );
-        let stretched = external_pen(&path, wide, true, false).unwrap();
+        let stretched = external_pen(File::open(&path).unwrap(), wide, true, false).unwrap();
         assert_eq!(stretched.len(), wide.len());
         assert_eq!((stretched[256 + 127], stretched[256 + 128]), (1.0, 0.0));
 
@@ -1429,18 +1428,23 @@ mod tests {
             "penLinesPolarity":"black-on-white","penLinesFit":"stretch"},
             "inputImagePath":source,"penLinesPath":path,"outputPath":output,"lineartOutputPath":lines});
         let cancel = CancellationToken::new();
-        run_manga_job(&request, None, &Arc::default(), temp.path(), &cancel).unwrap();
+        run_manga_job(&request, open_fixture, None, &Arc::default(), temp.path(), &cancel).unwrap();
         let lineart = image::open(lines).unwrap().into_luma8();
         let page = image::open(output).unwrap().into_luma8();
         assert_eq!(lineart, page);
         assert_eq!(lineart.dimensions(), (256, 128));
     }
 
-    #[test]
-    fn rust_jobs_publish_five_cpu_operations_as_png_without_models() {
-        let temp = tempfile::tempdir().unwrap();
-        let source = temp.path().join("source.png");
-        RgbImage::from_fn(192, 160, |x, y| {
+    fn open_fixture(path: &Path) -> Result<File> {
+        Ok(File::open(path)?)
+    }
+
+    #[tokio::test]
+    async fn rust_jobs_publish_five_cpu_operations_from_a_held_snapshot() {
+        use super::super::{InputFile, RunFiles};
+        let temp = Arc::new(tempfile::tempdir().unwrap());
+        let mut source = std::io::Cursor::new(Vec::new());
+        image::DynamicImage::ImageRgb8(RgbImage::from_fn(192, 160, |x, y| {
             if (22..77).contains(&x) && (26..75).contains(&y) {
                 Rgb([8; 3])
             } else if (10..26).contains(&x) && (89..110).contains(&y) {
@@ -1448,11 +1452,14 @@ mod tests {
             } else {
                 Rgb([(5 * x + y) as u8, (7 * y + x) as u8, (3 * x + 9 * y) as u8])
             }
-        })
-        .save(&source)
+        }))
+        .write_to(&mut source, ImageFormat::Png)
         .unwrap();
         let cache = Arc::default();
         let cancel = CancellationToken::new();
+        let snapshot = InputFile::capture(temp.path().to_owned(), Arc::new(source.into_inner()), &cancel).await.unwrap();
+        let source = snapshot.path().to_owned();
+        let files = RunFiles { _output: temp.clone(), _inputs: vec![snapshot] };
         for (operation, dims) in [
             ("lite", (214, 182)),
             ("levels", (192, 160)),
@@ -1467,7 +1474,7 @@ mod tests {
             }
             let output = temp.path().join(format!("{operation}.png"));
             let request = json!({"input":data,"inputImagePath":source,"outputPath":output});
-            let observed = run_manga_job(&request, None, &cache, temp.path(), &cancel).unwrap();
+            let observed = run_manga_job(&request, |path| files.open_input(path), None, &cache, temp.path(), &cancel).unwrap();
             assert_eq!(observed["runner"], "rust");
             assert_eq!(observed["device"], "cpu");
             let decoded = image::open(&output).unwrap().into_rgb8();
@@ -1504,7 +1511,7 @@ mod tests {
         let line_only = temp.path().join("lineart.png");
         let request = json!({"input":{"operation":"lineart","autoLines":true},
             "inputImagePath":source,"outputPath":line_only,"lineartOutputPath":line_only});
-        let metadata = run_manga_job(&request, None, &cache, &models, &cancel).unwrap();
+        let metadata = run_manga_job(&request, open_fixture, None, &cache, &models, &cancel).unwrap();
         assert_eq!(metadata["lineart"]["model"], "manga-line-extraction");
         let reference = image::open(line_only).unwrap().into_luma8();
         assert_eq!(reference.dimensions(), (128, 128));
@@ -1517,7 +1524,7 @@ mod tests {
         let lines = temp.path().join("result-lineart.png");
         let request = json!({"input":{"operation":"finish","autoLines":true,"finish":options("finish")},
             "inputImagePath":source,"outputPath":page,"lineartOutputPath":lines});
-        run_manga_job(&request, None, &cache, &models, &cancel).unwrap();
+        run_manga_job(&request, open_fixture, None, &cache, &models, &cancel).unwrap();
         assert_eq!(image::open(lines).unwrap().into_luma8(), reference);
         assert_eq!(
             image::open(page).unwrap().into_luma8().dimensions(),

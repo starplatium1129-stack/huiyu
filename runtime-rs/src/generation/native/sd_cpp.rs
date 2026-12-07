@@ -1,4 +1,6 @@
 //! Direct Rust runner for resident `sd-server.exe` CUDA/Vulkan inference (zero Python).
+mod prewarm;
+pub(super) use prewarm::prewarm_sd_cpp;
 use super::resources;
 use super::*;
 use crate::processes::OwnedProcess;
@@ -23,7 +25,9 @@ use std::{
     time::{Duration, Instant, UNIX_EPOCH},
 };
 
-pub(super) mod upscale;
+pub(crate) mod upscale;
+mod anima_inpaint;
+mod anima_rcas;
 mod ffi_upscale;
 #[cfg(windows)]
 mod ada;
@@ -84,6 +88,13 @@ pub(super) struct WeightIdentity {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+struct LoraIdentity {
+    path: PathBuf,
+    sha256: String,
+    strength_bits: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct ServerIdentity {
     runner: PathBuf,
     backend: String,
@@ -93,6 +104,7 @@ pub(super) struct ServerIdentity {
     placement: WeightPlacement,
     int8_fused: bool,
     has_loras: bool,
+    anima_loras: Vec<LoraIdentity>,
     text_encoder_cpu: bool,
 }
 
@@ -144,6 +156,8 @@ pub(super) struct SdCppServer {
     api_key: String,
     loads: u64,
     completed: u64,
+    last_image_at: Option<Instant>,
+    prewarmed: bool,
     pub(super) idle: CancellationToken,
     pub(super) model: String,
     pub(super) model_loaded: bool,
@@ -159,8 +173,34 @@ impl SdCppServer {
 
     pub(super) fn matches(&self, identity: &ServerIdentity) -> bool {
         self.identity == *identity
-            && self.completed > 0
+            && (self.completed > 0 || self.prewarmed)
             && self.leases.iter().all(FileLease::valid)
+    }
+
+    pub(super) fn can_reuse(&self, identity: &ServerIdentity, policy: ReusePolicy) -> bool {
+        let mut effective = identity.clone();
+        let permit = match policy {
+            ReusePolicy::Exact => return self.matches(identity),
+            ReusePolicy::Anima(reserve) if self.identity.placement.resident() =>
+                cuda_free_bytes(&identity.backend).is_none_or(|free| free >= reserve),
+            ReusePolicy::Anima(_) => true,
+            ReusePolicy::Moss { reserve, total } => cuda_free_bytes(&identity.backend).is_none_or(|free| {
+                let may_have_unloaded = self.identity.placement == WeightPlacement::Disk
+                    || (self.identity.placement == WeightPlacement::MossStaged
+                        && self.last_image_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(MOSS_STAGED_TTL_SECS)));
+                if may_have_unloaded {
+                    // The old process can outlive the staged weights. Refit before
+                    // reloading into that process with a stale, fixed startup cap.
+                    let fitted = MossMemory::fit(identity.placement, identity.budget_gib, total, Some(free), reserve);
+                    self.identity.placement == fitted.placement && self.identity.budget_gib == fitted.budget_gib
+                } else {
+                    free >= reserve
+                }
+            }),
+        };
+        effective.placement = self.identity.placement;
+        effective.budget_gib = self.identity.budget_gib;
+        permit && self.matches(&effective)
     }
 
     pub(super) fn wan_budget_for(
@@ -180,7 +220,20 @@ impl SdCppServer {
     pub(super) async fn stop(&mut self) -> Result<()> {
         self.idle.cancel();
         #[cfg(windows)]
-        self.tree.retire().await?;
+        {
+            self.tree.retire().await?;
+            // A Windows job can report zero active processes before the
+            // CUDA driver's cleanup lets the leader's handle become signalled.
+            // Wait for that same handle before reaping or releasing the GPU slot.
+            tokio::time::timeout(Duration::from_secs(45), async {
+                while self.process.exit_status()?.is_none() {
+                    tokio::time::sleep(Duration::from_millis(30)).await;
+                }
+                Ok::<_, ApiError>(())
+            })
+            .await
+            .map_err(|_| ApiError::new(503, "TERMINATION_UNCONFIRMED", "原生 sd.cpp 进程退出未确认，请完全退出并重启应用"))??;
+        }
         let result = self.process.stop().await.map_err(|error| {
             ApiError::new(
                 503,
@@ -210,21 +263,45 @@ impl SdCppServer {
         body: Option<&Value>,
         timeout: Duration,
     ) -> std::result::Result<Value, HttpFailure> {
+        match self.request(method, path, body, timeout).await? {
+            WorkerResponse::Json(value) => Ok(value),
+            WorkerResponse::Png { .. } => Err(HttpFailure::Protocol("预期 JSON 响应".into())),
+        }
+    }
+
+    async fn request(
+        &self,
+        method: reqwest::Method,
+        path: &str,
+        body: Option<&Value>,
+        timeout: Duration,
+    ) -> std::result::Result<WorkerResponse, HttpFailure> {
         let mut req = self.client.request(method, self.url(path)).bearer_auth(&self.api_key).timeout(timeout);
         if let Some(payload) = body {
             req = req.json(payload);
         }
         let response = req.send().await.map_err(HttpFailure::Transport)?;
         let status = response.status();
+        let png = status.is_success() && response.headers().get(reqwest::header::CONTENT_TYPE)
+            .is_some_and(|content_type| content_type == "image/png");
+        let server_rcas = png && response.headers().get("x-huiyu-rcas")
+            .is_some_and(|revision| revision == "fp32-5point-v1");
+        let limit = if png { output::MAX_PNG_BYTES } else { MAX_HTTP_RESPONSE_BYTES };
+        if response.content_length().is_some_and(|size| size > limit as u64) {
+            return Err(HttpFailure::Oversized);
+        }
         let mut bytes = Vec::new();
         let mut stream = response.bytes_stream();
         use futures_util::StreamExt;
         while let Some(chunk) = stream.next().await {
             let chunk = chunk.map_err(HttpFailure::Transport)?;
-            if bytes.len().saturating_add(chunk.len()) > MAX_HTTP_RESPONSE_BYTES {
+            if bytes.len().saturating_add(chunk.len()) > limit {
                 return Err(HttpFailure::Oversized);
             }
             bytes.extend_from_slice(&chunk);
+        }
+        if png {
+            return Ok(WorkerResponse::Png { bytes, server_rcas });
         }
         let parsed: Value = serde_json::from_slice(&bytes).map_err(|_| {
             HttpFailure::Protocol(format!("HTTP {} 非法 JSON 响应", status.as_u16()))
@@ -233,8 +310,13 @@ impl SdCppServer {
             let detail: String = parsed.to_string().chars().take(350).collect();
             return Err(HttpFailure::Status(status.as_u16(), detail));
         }
-        Ok(parsed)
+        Ok(WorkerResponse::Json(parsed))
     }
+}
+
+enum WorkerResponse {
+    Json(Value),
+    Png { bytes: Vec<u8>, server_rcas: bool },
 }
 
 impl Drop for SdCppServer {
@@ -512,16 +594,36 @@ pub(crate) fn parse_lora_prompt(prompt: &str) -> Result<(String, Vec<(&str, f64)
     Ok((text.trim().to_owned(), bindings))
 }
 
-fn copy_loras(root: &Path, target: &Path, entries: &[Value], cancel: &CancellationToken) -> Result<Vec<FileLease>> {
+fn validated_lora_path<'a>(root: &Path, entry: &'a Value) -> Result<(&'a Path, &'a str)> {
+    let path = Path::new(entry["path"].as_str().ok_or_else(invalid_lora)?);
+    let stem = path.file_stem().and_then(|stem| stem.to_str()).ok_or_else(invalid_lora)?;
+    if lora_path(root, stem)? != path {
+        return Err(invalid_lora());
+    }
+    Ok((path, stem))
+}
+
+fn identify_loras(root: &Path, entries: &[Value], cancel: &CancellationToken) -> Result<Vec<LoraIdentity>> {
+    entries.iter().map(|entry| {
+        let (path, _) = validated_lora_path(root, entry)?;
+        let strength = entry["strength"].as_f64().ok_or_else(invalid_lora)?;
+        let (_, sha256) = acquire_hashed_lease(path, None, None, cancel)?;
+        Ok(LoraIdentity { path: path.to_owned(), sha256, strength_bits: strength.to_bits() })
+    }).collect()
+}
+
+fn copy_loras(
+    root: &Path,
+    target: &Path,
+    entries: &[Value],
+    identified: &[LoraIdentity],
+    cancel: &CancellationToken,
+) -> Result<Vec<FileLease>> {
     std::fs::create_dir(target)?;
     let mut buf = vec![0; 1024 * 1024];
     let mut leases = Vec::with_capacity(entries.len());
-    for entry in entries {
-        let path = Path::new(entry["path"].as_str().ok_or_else(invalid_lora)?);
-        let stem = path.file_stem().and_then(|stem| stem.to_str()).ok_or_else(invalid_lora)?;
-        if lora_path(root, stem)? != path {
-            return Err(invalid_lora());
-        }
+    for (index, entry) in entries.iter().enumerate() {
+        let (path, stem) = validated_lora_path(root, entry)?;
         let (mut source, _ancestors) = open_pinned_file(path)?;
         let snapshot = target.join(format!("{stem}.safetensors"));
         let mut file = std::fs::OpenOptions::new().create_new(true).write(true).open(&snapshot)?;
@@ -536,7 +638,13 @@ fn copy_loras(root: &Path, target: &Path, entries: &[Value], cancel: &Cancellati
             digest.update(&buf[..bytes]);
         }
         drop(file);
-        leases.push(acquire_file_lease(&snapshot, &hex::encode(digest.finish().as_ref()), cancel)?);
+        let sha256 = hex::encode(digest.finish().as_ref());
+        if let Some(expected) = identified.get(index)
+            && (expected.path != path || expected.sha256 != sha256)
+        {
+            return Err(ApiError::new(503, "MODEL_CHANGED", "LoRA 文件在加载期间发生变化，请重试。"));
+        }
+        leases.push(acquire_file_lease(&snapshot, &sha256, cancel)?);
     }
     Ok(leases)
 }
@@ -850,7 +958,7 @@ struct CudaDevice {
 }
 
 #[cfg(windows)]
-fn cuda_device(backend: &str) -> Option<CudaDevice> {
+fn cuda_driver() -> Option<&'static libloading::os::windows::Library> {
     use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
 
     // Keep the initialized driver loaded for warm jobs. CUDA's device ordinals
@@ -864,8 +972,13 @@ fn cuda_device(backend: &str) -> Option<CudaDevice> {
         }
     });
 
+    DRIVER.as_ref()
+}
+
+#[cfg(windows)]
+fn cuda_device(backend: &str) -> Option<CudaDevice> {
     let ordinal = backend.strip_prefix("cuda")?.parse::<i32>().ok()?;
-    let driver = DRIVER.as_ref()?;
+    let driver = cuda_driver()?;
     let mut device = 0;
     let mut bytes = 0usize;
     // SAFETY: these are the driver's ABI signatures and both output pointers are valid.
@@ -896,11 +1009,52 @@ fn cuda_vram_bytes(_backend: &str) -> Option<u64> {
     None
 }
 
-fn should_use_anima_int8(spec: &Value, backend: &str, has_loras: bool) -> bool {
-    // sd.cpp's W8A8 INT8 linear path (`--type q8_0 --linear-type i8`) crashes CUDA when
-    // LoRA adapters are applied (both `at_runtime` and `immediately` on master-1199-6f3aac6).
-    // Preserve the original floating-point weights when applying adapters.
-    !has_loras && spec["family"] == "anima" && backend.starts_with("cuda")
+#[cfg(windows)]
+fn cuda_free_bytes(backend: &str) -> Option<u64> {
+    use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
+    use std::ffi::{c_char, c_void};
+
+    #[repr(C)]
+    #[derive(Default)]
+    struct Memory { total: u64, free: u64, used: u64 }
+
+    // NVML observes memory without creating a CUDA context in the gateway.
+    static NVML: LazyLock<Option<Library>> = LazyLock::new(|| unsafe {
+        let lib = Library::load_with_flags("nvml.dll", LOAD_LIBRARY_SEARCH_SYSTEM32).ok()?;
+        let init = lib.get::<unsafe extern "C" fn() -> i32>(b"nvmlInit_v2\0").ok()?;
+        (init() == 0).then_some(lib)
+    });
+    let ordinal = backend.strip_prefix("cuda")?.parse::<i32>().ok()?;
+    let cuda = cuda_driver()?;
+    let nvml = NVML.as_ref()?;
+    let mut device = 0;
+    let mut pci = [0 as c_char; 32];
+    let mut handle = std::ptr::null_mut::<c_void>();
+    let mut memory = Memory::default();
+    // Match the CUDA device by PCI address, since NVML indices can differ from CUDA ordinals.
+    unsafe {
+        let get_device = cuda.get::<unsafe extern "system" fn(*mut i32, i32) -> i32>(b"cuDeviceGet\0").ok()?;
+        let get_bus = cuda.get::<unsafe extern "system" fn(*mut c_char, i32, i32) -> i32>(b"cuDeviceGetPCIBusId\0").ok()?;
+        let get_handle = nvml.get::<unsafe extern "C" fn(*const c_char, *mut *mut c_void) -> i32>(b"nvmlDeviceGetHandleByPciBusId_v2\0").ok()?;
+        let get_memory = nvml.get::<unsafe extern "C" fn(*mut c_void, *mut Memory) -> i32>(b"nvmlDeviceGetMemoryInfo\0").ok()?;
+        if get_device(&mut device, ordinal) != 0 || get_bus(pci.as_mut_ptr(), pci.len() as i32, device) != 0
+            || get_handle(pci.as_ptr(), &mut handle) != 0 || handle.is_null() || get_memory(handle, &mut memory) != 0
+            || memory.total == 0 || memory.free > memory.total
+        {
+            return None;
+        }
+    }
+    Some(memory.free)
+}
+
+#[cfg(not(windows))]
+fn cuda_free_bytes(_backend: &str) -> Option<u64> { None }
+
+fn should_use_anima_int8(spec: &Value, backend: &str, _has_loras: bool) -> bool {
+    // Prepacked ConvRot H256 INT8 weights (`--linear-type dit=i8`, without global `--type q8_0`)
+    // merge LoRAs cleanly on GPU via `sd.i8_lora_merge.cuda.v1`; unpacked fallback omits
+    // `--type q8_0` whenever a LoRA directory is attached to avoid upstream's q8_0+LoRA CUDA crash.
+    spec["family"] == "anima" && backend.starts_with("cuda")
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -948,6 +1102,10 @@ fn should_use_resident_vram(
     let Some(diffusion_bytes) = diffusion_bytes else {
         return false;
     };
+    detect_vram_bytes().is_some_and(|bytes| bytes >= anima_minimum_vram(model_id, diffusion_bytes, int8_fused))
+}
+
+fn anima_minimum_vram(model_id: &str, diffusion_bytes: u64, int8_fused: bool) -> u64 {
     let large = model_id.contains("2.9b") || diffusion_bytes > 5_000_000_000;
     let minimum_gib = match (int8_fused, large) {
         (true, true) => 12,
@@ -955,7 +1113,40 @@ fn should_use_resident_vram(
         (false, true) => 14,
         (false, false) => 12,
     };
-    detect_vram_bytes().is_some_and(|bytes| bytes >= minimum_gib * 1024 * 1024 * 1024)
+    minimum_gib * GIB
+}
+
+const GIB: u64 = 1 << 30;
+const MOSS_STAGED_TTL_SECS: u64 = 30;
+const MOSS_RESIDENT_WEIGHTS_GIB: u64 = 14;
+
+pub(super) enum ReusePolicy {
+    Exact,
+    Anima(u64),
+    Moss { reserve: u64, total: Option<u64> },
+}
+
+fn anima_activation_reserve(input: &Value) -> u64 {
+    let width = input["width"].as_u64().unwrap_or(1024);
+    let height = input["height"].as_u64().unwrap_or(1024);
+    let side = width.max(height) as f64 * input["hiresScale"].as_f64().filter(|_| input["hiresFix"] == true).unwrap_or(1.0);
+    if side > 1536.0 { 2 * GIB } else { GIB }
+}
+
+fn fit_anima_budget(identity: &mut ServerIdentity, available: u64, minimum: u64, reserve: u64) {
+    if available < minimum.saturating_add(reserve) {
+        identity.placement = WeightPlacement::Disk;
+    }
+    if identity.placement == WeightPlacement::Disk {
+        identity.budget_gib = identity.budget_gib.min((available.saturating_sub(reserve) / GIB).max(1));
+    }
+}
+
+fn should_use_sage_attn(model_id: &str) -> bool {
+    // MOSS and Anima preserve finer speculars and linework with BF16 FlashAttention;
+    // on Anima W8A8 INT8, disabling SageAttention raises PSNR by ~1.1-1.9 dB at ~+0.5s on 832x1216.
+    adapters::model(model_id)
+        .is_none_or(|spec| !matches!(spec["family"].as_str(), Some("moss-image" | "anima")))
 }
 
 fn server_args(
@@ -966,6 +1157,7 @@ fn server_args(
     budget_gib: u64,
     placement: WeightPlacement,
     int8_fused: bool,
+    anima_prepacked: bool,
     use_sage_attn: bool,
     model_args: Option<&str>,
     lora_dir: Option<&Path>,
@@ -985,11 +1177,11 @@ fn server_args(
     if placement.resident() {
         args.extend(["--eager-load".into(), "--mmap".into()]);
     } else if placement == WeightPlacement::MossStaged {
-        // Let sd.cpp reclaim the text encoder to fit the DiT, then keep the
-        // DiT between consecutive requests within the original 8 GiB cap.
+        // Reclaim the text encoder when the DiT needs its memory, then keep
+        // reusable weights briefly between consecutive requests.
         args.extend([
             "--max-vram".into(), format!("{backend}={budget_gib}"),
-            "--mmap".into(), "--weight-residency-ttl".into(), "10".into(),
+            "--mmap".into(), "--weight-residency-ttl".into(), MOSS_STAGED_TTL_SECS.to_string(),
         ]);
     } else {
         args.extend([
@@ -1002,12 +1194,13 @@ fn server_args(
         ]);
     }
     if int8_fused {
-        args.extend([
-            "--type".into(),
-            "q8_0".into(),
-            "--linear-type".into(),
-            "i8".into(),
-        ]);
+        // Prepacked Anima checkpoints already store ConvRot H256 INT8 weights on DiT blocks.
+        // Omitting global `--type q8_0` keeps Qwen3 text encoder and Qwen VAE in native BF16,
+        // avoids ~0.8s load-time quantization overhead, and keeps LoRA merging crash-free.
+        if !anima_prepacked && lora_dir.is_none() {
+            args.extend(["--type".into(), "q8_0".into()]);
+        }
+        args.extend(["--linear-type".into(), "dit=i8".into()]);
     }
     if placement != WeightPlacement::Disk || int8_fused {
         args.extend(["--conditioning-cache-size".into(), "4".into()]);
@@ -1043,7 +1236,7 @@ fn server_args(
     Ok(args)
 }
 
-async fn set_stage(job: &Arc<Job>, stage: &str) {
+async fn set_stage(job: &Job, stage: &str) {
     if let Ok(text) = stage_text(&json!({"stage": stage})) {
         let mut state = job.state.lock().await;
         if state.status == "running" {
@@ -1123,14 +1316,14 @@ fn verify_runtime_dir(
 
 async fn spawn_server(
     engine: &Engine,
-    job: &Arc<Job>,
+    job: Option<&Job>,
     runner: PathBuf,
     installed_variant: &adapters::SdCppInstalledVariant,
     components: &BTreeMap<String, (PathBuf, String)>,
     identity: ServerIdentity,
     is_wan: bool,
     disable_cuda_graphs: bool,
-    files: Arc<RunFiles>,
+    files: Option<Arc<RunFiles>>,
     cancel: &CancellationToken,
     model_args: Option<&str>,
     loras_root: &Path,
@@ -1139,7 +1332,7 @@ async fn spawn_server(
 ) -> Result<SdCppServer> {
     // A new diffusion context may claim the full backend budget.
     release_upscaler().await;
-    set_stage(job, "fingerprint").await;
+    if let Some(job) = job { set_stage(job, "fingerprint").await; }
     let installed_variant = installed_variant.clone();
     let components_to_verify = components.clone();
     #[cfg(windows)]
@@ -1169,15 +1362,30 @@ async fn spawn_server(
         #[cfg(not(windows))]
         let packed: Option<FileLease> = None;
         #[cfg(windows)]
-        if let Some((runner, kernel_leases)) = ada::verified_runner(
+        let (verified_runner, ada_kernels) = match ada::verified_runner(
             &cache_root, runner_dir, &installed_variant, placement, packed.is_some(), &cancel_hash,
         ) {
-            leases.extend(kernel_leases);
-            return Ok((runner, leases, components_to_verify, packed, true));
-        }
-        Ok((verified_runner, leases, components_to_verify, packed, false))
+            Some((runner, kernel_leases)) => {
+                leases.extend(kernel_leases);
+                (runner, true)
+            }
+            None => (verified_runner, false),
+        };
+        #[cfg(windows)]
+        let png_server = (matches!(installed_variant.runtime_id.as_str(),
+                "sdcpp-master-1199-6f3aac6-cuda12" | "sdcpp-master-1199-6f3aac6-vulkan")
+            && std::env::var_os("AICS_SDCPP_PNG").as_deref() != Some(std::ffi::OsStr::new("0")))
+            .then(|| ada::bundled_asset(
+                "sd-server-png.exe",
+                include_str!("../../../../tools/inference/sdcpp-ada/sd-server-png.sha256").trim(),
+                &cancel_hash,
+            ))
+            .flatten();
+        #[cfg(not(windows))]
+        let (ada_kernels, png_server): (_, Option<FileLease>) = (false, None);
+        Ok((verified_runner, leases, components_to_verify, packed, ada_kernels, png_server))
     });
-    let (verified_runner, leases, mut launch_components, packed, ada_kernels) = tokio::select! {
+    let (verified_runner, leases, mut launch_components, packed, ada_kernels, png_server) = tokio::select! {
         biased;
         _ = cancel.cancelled() => return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
         res = hash_task => res.map_err(|_| ApiError::new(503, "MODEL_INVALID", "原生文件校验未完成"))??,
@@ -1187,7 +1395,7 @@ async fn spawn_server(
         return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
     }
 
-    set_stage(job, "loading").await;
+    if let Some(job) = job { set_stage(job, "loading").await; }
     let scratch = runtime_root.join("tmp/sdcpp");
     tokio::fs::create_dir_all(&scratch).await?;
     let directory = tempfile::Builder::new().prefix("server-").tempdir_in(scratch)?;
@@ -1208,11 +1416,19 @@ async fn spawn_server(
         let directory = target.clone();
         let root = loras_root.to_owned();
         let entries = loras.to_vec();
+        let identified = identity.anima_loras.clone();
         let cancel = cancel.clone();
-        let staged = tokio::task::spawn_blocking(move || copy_loras(&root, &directory, &entries, &cancel))
+        let staged = tokio::task::spawn_blocking(move || copy_loras(&root, &directory, &entries, &identified, &cancel))
             .await.map_err(|_| invalid_lora())??;
         leases.extend(staged);
         Some(target)
+    };
+    let (executable, runtime_dir) = if let Some(png_server) = png_server {
+        let executable = png_server.path.canonicalize()?;
+        leases.push(png_server);
+        (executable, verified_runner.parent())
+    } else {
+        (verified_runner.clone(), None)
     };
     #[cfg(windows)]
     verify_unlocked_leases(&leases, cancel).await?;
@@ -1232,9 +1448,11 @@ async fn spawn_server(
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .map_err(|_| ApiError::new(503, "NATIVE_RUNTIME_UNAVAILABLE", "无法创建本地推理客户端"))?;
-    let use_sage_attn = adapters::model(&identity.model_id)
-        .is_none_or(|spec| spec["family"] != "moss-image");
-    let mut command = tokio::process::Command::new(&verified_runner);
+    let use_sage_attn = should_use_sage_attn(&identity.model_id);
+    let mut command = tokio::process::Command::new(executable);
+    if let Some(runtime_dir) = runtime_dir {
+        command.env("HUIYU_SDCPP_RUNTIME_DIR", runtime_dir).env_remove("GGML_BACKEND_PATH");
+    }
     command
         .current_dir(directory.path())
         .arg("--listen-ip")
@@ -1255,6 +1473,7 @@ async fn spawn_server(
             identity.budget_gib,
             identity.placement,
             identity.int8_fused,
+            anima_prepacked,
             use_sage_attn,
             model_args,
             lora_dir.as_deref(),
@@ -1271,7 +1490,7 @@ async fn spawn_server(
         command.env("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
     }
 
-    let current_temp = Arc::new(std::sync::Mutex::new(Some(files)));
+    let current_temp = Arc::new(std::sync::Mutex::new(files));
     let process = engine
         .processes
         .spawn_with_keep_alive(&mut command, current_temp.clone())?;
@@ -1300,6 +1519,8 @@ async fn spawn_server(
         api_key,
         loads: load_count,
         completed: 0,
+        last_image_at: None,
+        prewarmed: false,
         idle: CancellationToken::new(),
         model: identity.model_id,
         model_loaded: false,
@@ -1448,6 +1669,43 @@ pub(super) fn open_still_image(path: &Path) -> Result<DynamicImage> {
         img.apply_orientation(orientation);
     }
     Ok(img)
+}
+
+fn anima_png_reader(bytes: &[u8], dimensions: (u32, u32)) -> Result<(png::Reader<Cursor<&[u8]>>, usize)> {
+    let invalid = |_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 解码失败。");
+    let reader = png::Decoder::new(Cursor::new(bytes)).read_info().map_err(invalid)?;
+    let info = reader.info();
+    let channels = match (info.color_type, info.bit_depth) {
+        (png::ColorType::Rgb, png::BitDepth::Eight) => 3,
+        (png::ColorType::Rgba, png::BitDepth::Eight) => 4,
+        _ => return Err(ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 必须为 8 位 RGB 或 RGBA。")),
+    };
+    if info.size() != dimensions || info.width < 2 || info.height < 2 {
+        return Err(ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 画布与任务不一致。"));
+    }
+    Ok((reader, channels))
+}
+
+fn transform_anima_png(
+    bytes: &[u8],
+    dimensions: (u32, u32),
+    transform: impl FnOnce(Vec<u8>, usize) -> Result<Vec<u8>>,
+) -> Result<Vec<u8>> {
+    let invalid = |_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 解码失败。");
+    let (mut reader, channels) = anima_png_reader(bytes, dimensions)?;
+    let mut pixels = vec![0; reader.output_buffer_size().ok_or_else(protocol_error)?];
+    reader.next_frame(&mut pixels).map_err(invalid)?;
+    reader.finish().map_err(invalid)?;
+    let processed = transform(pixels, channels)?;
+    let mut bytes = Vec::new();
+    let encode_error = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "Anima 处理结果编码失败。");
+    // Keep the original color information and the runner's embedded parameters.
+    let mut encoder = png::Encoder::with_info(&mut bytes, reader.info().clone()).map_err(encode_error)?;
+    encoder.set_compression(png::Compression::Fast);
+    let mut writer = encoder.write_header().map_err(encode_error)?;
+    writer.write_image_data(&processed).map_err(encode_error)?;
+    writer.finish().map_err(encode_error)?;
+    Ok(bytes)
 }
 
 fn encode_fast_png(image: &DynamicImage) -> Result<String> {
@@ -1843,6 +2101,46 @@ fn available_commit() -> Option<u64> {
     None
 }
 
+fn moss_activation_reserve(input: &Value) -> u64 {
+    let width = input["width"].as_u64().unwrap_or(1024);
+    let height = input["height"].as_u64().unwrap_or(1024);
+    if width.saturating_mul(height) > 1536 * 1024 { 2 * GIB } else { GIB }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct MossMemory {
+    placement: WeightPlacement,
+    budget_gib: u64,
+}
+
+impl MossMemory {
+    fn fit(
+        preferred: WeightPlacement,
+        default_budget: u64,
+        total: Option<u64>,
+        available: Option<u64>,
+        reserve: u64,
+    ) -> Self {
+        let ceiling = moss_staged_budget_gib(total, default_budget);
+        let Some(available) = available else {
+            return Self {
+                placement: preferred,
+                budget_gib: if preferred == WeightPlacement::MossStaged { ceiling } else { default_budget },
+            };
+        };
+        let free_for_weights = available.saturating_sub(reserve) / GIB;
+        if preferred == WeightPlacement::MossResident && free_for_weights >= MOSS_RESIDENT_WEIGHTS_GIB {
+            return Self { placement: preferred, budget_gib: default_budget };
+        }
+        if matches!(preferred, WeightPlacement::MossResident | WeightPlacement::MossStaged)
+            && free_for_weights >= default_budget
+        {
+            return Self { placement: WeightPlacement::MossStaged, budget_gib: ceiling.min(free_for_weights) };
+        }
+        Self { placement: WeightPlacement::Disk, budget_gib: default_budget.min(free_for_weights.max(1)) }
+    }
+}
+
 fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) -> u64 {
     const GIB: u64 = 1 << 30;
     if vram_bytes.is_some_and(|bytes| bytes >= 15 * GIB) {
@@ -1914,6 +2212,29 @@ fn moss_official_sigmas(steps: u64, shift: f64) -> Vec<f64> {
     sigmas
 }
 
+// Match the Anima Python FlowMatch grid before and after applying its shift.
+// sd.cpp's discrete and SGM grids end at the unshifted training minimum instead.
+fn anima_text_sigmas(scheduler: &str, steps: u64) -> Option<Vec<f32>> {
+    let last = steps.checked_sub(1)?;
+    let intervals = match scheduler {
+        "normal" => last,
+        "sgm_uniform" => steps,
+        _ => return None,
+    };
+    let shift = |t: f32| 3.0 * t / (1.0 + 2.0 * t);
+    let minimum = shift(1.0 / 1000.0);
+    let step = (minimum - 1.0) / intervals.max(1) as f32;
+    let sigmas = (0..steps).map(|index| {
+        let t = if index <= intervals / 2 {
+            1.0 + step * index as f32
+        } else {
+            minimum - step * (intervals - index) as f32
+        };
+        shift(t)
+    });
+    Some(sigmas.chain(std::iter::once(0.0)).collect())
+}
+
 fn set_image_vae_tiling(payload: &mut Value, resident_vram: bool) {
     let small_frame = ["width", "height"].iter().all(|&side| {
         payload[side].as_u64().is_some_and(|pixels| pixels <= 1536)
@@ -1944,6 +2265,13 @@ fn image_payload(
     });
     if let Some(scheduler) = data["scheduler"].as_str() {
         sampling["scheduler"] = json!(if scheduler == "normal" { "discrete" } else { scheduler });
+        // The two workers apply strength to image-conditioned passes separately.
+        // Align the single-pass text route without changing refinement semantics.
+        if spec["family"] == "anima" && data["hiresFix"] != true && images.is_empty()
+            && let Some(sigmas) = data["steps"].as_u64().and_then(|steps| anima_text_sigmas(scheduler, steps))
+        {
+            sampling["custom_sigmas"] = json!(sigmas);
+        }
     }
     if spec["family"] == "moss-image" {
         let preview = data["mossSampler"] == "er-sde";
@@ -2015,11 +2343,11 @@ fn image_payload(
         if data["teaCache"] == true {
             let threshold = easycache_threshold(data);
             let (start, end) = if threshold >= 0.18 {
-                (0.10, 0.85)
+                (0.10, 0.95)
             } else if threshold >= 0.14 {
-                (0.12, 0.80)
+                (0.12, 0.95)
             } else {
-                (0.15, 0.80)
+                (0.12, 0.95)
             };
             payload["cache_mode"] = json!("easycache");
             payload["cache_option"] = json!(format!("threshold={threshold:.3},start={start:.2},end={end:.2}"));
@@ -2050,15 +2378,17 @@ async fn execute_image(
     components: &BTreeMap<String, (PathBuf, String)>,
     output: &Path,
     reused: bool,
+    standalone_upscale: Option<Value>,
     cancel: &CancellationToken,
-) -> Result<Value> {
+) -> Result<(Value, Option<Arc<Vec<u8>>>)> {
     let data = &request["input"];
     let model_id = data["modelId"].as_str().unwrap_or("");
     let h3_image = model_id == "minimax-h3-image-q4";
+    let buffer_png = matches!(spec["family"].as_str(), Some("anima" | "moss-image"));
     set_stage(job, "preparing_image").await;
 
     let mut source_paths: Vec<PathBuf> = Vec::new();
-    if let Some(p) = request["inputImagePath"].as_str() {
+    if standalone_upscale.is_none() && let Some(p) = request["inputImagePath"].as_str() {
         source_paths.push(PathBuf::from(p));
     }
     if let Some(arr) = request["referenceImagePaths"].as_array() {
@@ -2074,27 +2404,35 @@ async fn execute_image(
     let mask_root = request["maskModelDir"].as_str().map(PathBuf::from);
     let threshold = data["maskThreshold"].as_f64().unwrap_or(0.45);
     let grow = data["growMaskBy"].as_u64().unwrap_or(8).min(64) as u32;
+    let size = (data["width"].as_u64().ok_or_else(protocol_error)? as u32,
+                data["height"].as_u64().ok_or_else(protocol_error)? as u32);
+    let inpaint_mode = if manual.is_some() { Some("manual") }
+        else if semantic.is_some() { Some("clipseg") } else { None };
     let cancel_img = cancel.clone();
     let clipseg = inner.native.clipseg.clone();
-    let (refs, mask) = tokio::task::spawn_blocking(move || -> Result<_> {
+    let (refs, mut composite) = tokio::task::spawn_blocking(move || -> Result<_> {
         let mut encoded = Vec::with_capacity(source_paths.len());
-        let mut mask = None;
+        let mut composite = None;
         for (index, source) in source_paths.into_iter().enumerate() {
             if cancel_img.is_cancelled() {
                 return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
             }
             let image = open_still_image(&source)?;
-            if index == 0 {
-                if let Some(path) = &manual {
-                    let gray = open_still_image(path)?.into_luma8();
-                    let gray = image::imageops::resize(&gray, image.width(), image.height(), image::imageops::FilterType::Triangle);
-                    mask = Some(grow_manual_mask(gray, grow, &cancel_img)?);
-                } else if let Some(prompt) = &semantic {
+            if index == 0 && inpaint_mode.is_some() {
+                let source_dimensions = (image.width(), image.height());
+                let reference = DynamicImage::ImageRgb8(anima_inpaint::fit_reference(&image, size));
+                let mask = if let Some(path) = manual.as_deref() {
+                    anima_inpaint::manual_mask(open_still_image(path)?, source_dimensions, size, grow, &cancel_img)?
+                } else {
+                    let prompt = semantic.as_deref().ok_or_else(protocol_error)?;
                     let models_root = mask_root.as_deref().and_then(Path::parent).ok_or_else(protocol_error)?;
-                    mask = Some(super::clipseg_onnx::generate_mask(
-                        &clipseg, models_root, &image, prompt, threshold, grow, &cancel_img,
-                    )?);
-                }
+                    super::clipseg_onnx::generate_mask(
+                        &clipseg, models_root, &reference, prompt, threshold, grow, &cancel_img,
+                    )?
+                };
+                encoded.push(encode_fast_png(&reference)?);
+                composite = Some(Arc::new(anima_inpaint::Composite::new(reference.into_rgb8(), mask)?));
+                continue;
             }
             let prepared = if h3_image {
                 pad_image_gray(&image, 1024, 1024)
@@ -2103,7 +2441,7 @@ async fn execute_image(
             };
             encoded.push(encode_fast_png(&prepared)?);
         }
-        Ok((encoded, mask))
+        Ok((encoded, composite))
     })
     .await
     .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "关键帧参考图预处理失败"))??;
@@ -2113,52 +2451,73 @@ async fn execute_image(
     // washes out chroma/contrast across the full frame (verified MAE=10.78 on identical latents).
     let untile_anima = server.identity.placement == WeightPlacement::AnimaResident;
     let mut payload = image_payload(request, spec, refs, loras, untile_anima)?;
-    if let Some(mask) = &mask {
-        payload["mask_image"] = json!(encode_fast_png(&DynamicImage::ImageLuma8(mask.clone()))?);
+    if let Some(composite) = &composite {
+        payload["mask_image"] = json!(encode_fast_png(&DynamicImage::ImageLuma8(composite.mask.clone()))?);
     }
     let hires = spec["family"] == "anima" && data["hiresFix"] == true;
+    let sharpen_anima = spec["family"] == "anima" && !hires && composite.is_none() && request["inputImagePath"].is_null();
+    let mut pixel_only = false;
     let hires_observation = if hires {
-        let width = data["width"].as_u64().ok_or_else(protocol_error)? as u32;
-        let height = data["height"].as_u64().ok_or_else(protocol_error)? as u32;
-        let scale = data["hiresScale"].as_f64().ok_or_else(protocol_error)?;
         let upscaler = data["hiresUpscaler"].as_str().ok_or_else(protocol_error)?;
-        let target = adapters::anima_hires_dimensions(spec, width, height, scale);
-        let base = output.with_file_name("hires-base.png");
-        let resized = output.with_file_name("hires-init.png");
-        execute_image_pass(server, job, &payload, &base, false, cancel).await?;
-        let mut observation = json!({"hiresFix":true,"hiresUpscaler":upscaler,"hiresScale":scale,
-            "hiresWidth":target.0,"hiresHeight":target.1});
-        if let Some(model) = request["upscaleModelPath"].as_str().filter(|path| !path.is_empty()) {
-            observation["upscale"] = upscale::run_esrgan_upscale(inner, job, upscale::UpscaleRequest {
-                model: Path::new(model), source: &base, output: &resized, target, moss_scale: None,
-            }, cancel).await?;
+        let (target, mut observation) = anima_hires(spec, data)?;
+        pixel_only = upscaler == "Remacri";
+        let resized = if pixel_only { output.to_owned() } else { output.with_file_name("hires-init.png") };
+        if let Some(upscale) = standalone_upscale {
+            observation["upscale"] = upscale;
         } else {
-            upscale::lanczos_png(base, resized.clone(), target, cancel).await?;
+            let base = output.with_file_name("hires-base.png");
+            let base_style = composite.clone().map_or(ImagePassOutput::Original, ImagePassOutput::CompositeAnima);
+            execute_image_pass(server, job, &payload, Some(&base), base_style, cancel).await?;
+            if let Some(model) = request["upscaleModelPath"].as_str() {
+                observation["upscale"] = upscale::run_esrgan_upscale(inner, job, upscale::UpscaleRequest {
+                    model: Path::new(model), source: &base, output: &resized, target, moss_scale: None, source_dimensions: None,
+                }, cancel).await?;
+            } else {
+                upscale::lanczos_png(base, resized.clone(), target, cancel).await?;
+            }
         }
-        payload["init_image"] = json!(B64.encode(tokio::fs::read(&resized).await?));
-        if let Some(mask) = mask {
-            let resized_mask = image::imageops::resize(&mask, target.0, target.1, image::imageops::FilterType::Triangle);
-            payload["mask_image"] = json!(encode_fast_png(&DynamicImage::ImageLuma8(resized_mask))?);
+        if !pixel_only {
+            payload["init_image"] = json!(B64.encode(tokio::fs::read(&resized).await?));
+            if let Some(base_composite) = composite.take() {
+                let resized = tokio::task::spawn_blocking(move || -> Result<_> {
+                    let next = base_composite.resized(target);
+                    let encoded = encode_fast_png(&DynamicImage::ImageLuma8(next.mask.clone()))?;
+                    Ok((Arc::new(next), encoded))
+                }).await.map_err(|_| protocol_error())??;
+                composite = Some(resized.0);
+                payload["mask_image"] = json!(resized.1);
+            }
+            configure_anima_refinement(&mut payload, data, target, untile_anima);
         }
-        payload["width"] = json!(target.0);
-        payload["height"] = json!(target.1);
-        set_image_vae_tiling(&mut payload, untile_anima);
-        payload["strength"] = data["hiresDenoise"].clone();
-        if let Some(steps) = data["hiresSteps"].as_u64().filter(|steps| *steps > 0) {
-            payload["sample_params"]["sample_steps"] = json!(steps);
-        }
-        if let Some(cfg) = data["hiresCfg"].as_f64().filter(|cfg| *cfg > 0.) {
-            payload["sample_params"]["guidance"]["txt_cfg"] = json!(cfg);
-        }
-        job.state.lock().await.progress = None;
         Some(observation)
     } else {
         None
     };
-    let check_moss_corruption = spec["family"] == "moss-image"
+    let sharpening = if composite.is_none() && hires && data["hiresUpscaler"] == "4x-UltraSharp" {
+        anima_rcas::HIRES_STRENGTH
+    } else if sharpen_anima {
+        anima_rcas::STRENGTH
+    } else {
+        0.0
+    };
+    let output_style = if let Some(composite) = composite {
+        ImagePassOutput::CompositeAnima(composite)
+    } else if sharpening > 0.0 {
+        ImagePassOutput::SharpenAnima(sharpening)
+    } else if spec["family"] == "moss-image"
         && !server.identity.text_encoder_cpu
-        && server.identity.backend.starts_with("cuda");
-    execute_image_pass(server, job, &payload, output, check_moss_corruption, cancel).await?;
+        && server.identity.backend.starts_with("cuda")
+    {
+        ImagePassOutput::CheckMoss
+    } else {
+        ImagePassOutput::Original
+    };
+    let png = if pixel_only {
+        set_stage(job, "saving").await;
+        None
+    } else {
+        execute_image_pass(server, job, &payload, (!buffer_png).then_some(output), output_style, cancel).await?
+    };
 
     let diff_sha = components.get("diffusion-model").map(|(_, sha)| sha.as_str()).unwrap_or("");
     let mut observation = json!({
@@ -2175,7 +2534,33 @@ async fn execute_image(
         "referenceCount": ref_count,
         "runner": "sd-cpp",
     });
+    if buffer_png {
+        if !server.identity.placement.resident() {
+            observation["vramBudgetGiB"] = json!(server.identity.budget_gib);
+        }
+        observation["prewarmed"] = json!(reused && server.prewarmed);
+    }
+    server.prewarmed = false;
+    if let Some(mode) = inpaint_mode {
+        observation["inpaintMode"] = json!(mode);
+    }
+    if sharpening > 0.0 {
+        observation["rcasStrength"] = json!(sharpening);
+    }
+    if sharpen_anima {
+        if payload["sample_params"]["custom_sigmas"].is_array() {
+            observation["samplingRevision"] = json!("anima-python-flowmatch-v1");
+        }
+    }
     if spec["family"] == "moss-image" {
+        observation["mossWeightPlacement"] = json!(match server.identity.placement {
+            WeightPlacement::MossResident => "resident",
+            WeightPlacement::MossStaged => "staged",
+            _ => "disk",
+        });
+        if server.identity.placement == WeightPlacement::MossStaged {
+            observation["mossWeightIdleSeconds"] = json!(MOSS_STAGED_TTL_SECS);
+        }
         observation["mossAcceleration"] = if payload["cache_mode"] == "spectrum" {
             let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
             let warmup = moss_spectrum_warmup(steps);
@@ -2202,49 +2587,41 @@ async fn execute_image(
     if let Some(Value::Object(hires)) = hires_observation {
         observation.as_object_mut().unwrap().extend(hires);
     }
-    Ok(observation)
+    if let Some((_, transport)) = &png {
+        observation["imageTransport"] = json!(transport);
+    }
+    Ok((observation, png.map(|(bytes, _)| Arc::new(bytes))))
 }
 
-fn grow_manual_mask(
-    mut mask: image::GrayImage,
-    radius: u32,
-    cancel: &CancellationToken,
-) -> Result<image::GrayImage> {
-    if radius == 0 {
-        return Ok(mask);
-    }
-    let (width, height) = (mask.width() as usize, mask.height() as usize);
-    let mut intermediate = vec![0; width * height];
-    let expand = |source: &[u8], target: &mut [u8], lines: usize, length: usize, line_step: usize, pixel_step: usize| -> Result<()> {
-        let radius = radius as usize;
-        let mut peaks = std::collections::VecDeque::with_capacity(2 * radius + 1);
-        for line in 0..lines {
-            crate::onnx_runtime::stopped(cancel)?;
-            peaks.clear();
-            let start = line * line_step;
-            let mut next = 0;
-            for index in 0..length {
-                while peaks.front().is_some_and(|front| *front < index.saturating_sub(radius)) {
-                    peaks.pop_front();
-                }
-                let end = (index + radius + 1).min(length);
-                while next < end {
-                    let value = source[start + next * pixel_step];
-                    while peaks.back().is_some_and(|back| source[start + *back * pixel_step] <= value) {
-                        peaks.pop_back();
-                    }
-                    peaks.push_back(next);
-                    next += 1;
-                }
-                target[start + index * pixel_step] = source[start + peaks[0] * pixel_step];
-            }
-        }
-        Ok(())
-    };
-    expand(mask.as_raw(), &mut intermediate, height, width, width, 1)?;
-    expand(&intermediate, &mut mask, width, height, 1, width)?;
-    Ok(mask)
+fn anima_hires(spec: &Value, data: &Value) -> Result<((u32, u32), Value)> {
+    let width = data["width"].as_u64().ok_or_else(protocol_error)? as u32;
+    let height = data["height"].as_u64().ok_or_else(protocol_error)? as u32;
+    let scale = data["hiresScale"].as_f64().ok_or_else(protocol_error)?;
+    let upscaler = data["hiresUpscaler"].as_str().ok_or_else(protocol_error)?;
+    let target = adapters::anima_hires_dimensions(spec, width, height, scale);
+    Ok((target, json!({"hiresFix":true, "hiresOnly":data["hiresOnly"] == true,
+        "hiresUpscaler":upscaler,"hiresScale":scale,"hiresWidth":target.0,"hiresHeight":target.1})))
 }
+
+fn configure_anima_refinement(payload: &mut Value, data: &Value, target: (u32, u32), resident_vram: bool) {
+    payload["width"] = json!(target.0);
+    payload["height"] = json!(target.1);
+    set_image_vae_tiling(payload, resident_vram);
+    payload["strength"] = data["hiresDenoise"].clone();
+    let sample = &mut payload["sample_params"];
+    if let Some(steps) = data["hiresSteps"].as_u64().filter(|steps| *steps > 0) {
+        sample["sample_steps"] = json!(steps);
+    }
+    if let Some(cfg) = data["hiresCfg"].as_f64().filter(|cfg| *cfg > 0.) {
+        sample["guidance"]["txt_cfg"] = json!(cfg);
+    }
+    if data["hiresUpscaler"] == "4x-UltraSharp" {
+        sample["sample_method"] = json!("euler");
+        sample["scheduler"] = json!("discrete"); // sd.cpp name for Normal
+        sample["flow_shift"] = json!(3.0);
+    }
+}
+
 
 /// MOSS prompts are natural-language/tag descriptions (and optional layout JSON) without WebUI
 /// emphasis syntax; escaping unescaped delimiters preserves literal characters such as
@@ -2311,14 +2688,21 @@ fn moss_output_corrupted(image: &DynamicImage) -> bool {
     neon_green_ratio >= 0.12 && clip_ratio >= 0.15 && mean_tv >= 12.0
 }
 
+enum ImagePassOutput {
+    Original,
+    CheckMoss,
+    SharpenAnima(f32),
+    CompositeAnima(Arc<anima_inpaint::Composite>),
+}
+
 async fn execute_image_pass(
     server: &mut SdCppServer,
     job: &Arc<Job>,
     payload: &Value,
-    output: &Path,
-    check_moss_corruption: bool,
+    output: Option<&Path>,
+    output_style: ImagePassOutput,
     cancel: &CancellationToken,
-) -> Result<()> {
+) -> Result<Option<(Vec<u8>, &'static str)>> {
     let width = payload["width"].as_u64().ok_or_else(protocol_error)? as u32;
     let height = payload["height"].as_u64().ok_or_else(protocol_error)? as u32;
     let steps = payload["sample_params"]["sample_steps"].as_u64().ok_or_else(protocol_error)?;
@@ -2329,16 +2713,19 @@ async fn execute_image_pass(
     }
 
     set_stage(job, "sampling").await;
-    commit.observe();
-    let accepted = match server
-        .request_json(
-            reqwest::Method::POST,
-            "/sdcpp/v1/img_gen",
-            Some(payload),
-            Duration::from_secs(40),
-        )
-        .await
     {
+        let mut state = job.state.lock().await;
+        if state.status == "running" {
+            state.progress = None;
+            state.preview_data_url = None;
+        }
+    }
+    commit.observe();
+    let accepted = match tokio::select! {
+        biased;
+        _ = cancel.cancelled() => return Err(closed()),
+        result = server.request_json(reqwest::Method::POST, "/sdcpp/v1/img_gen", Some(payload), Duration::from_secs(40)) => result,
+    } {
         Ok(val) => val,
         Err(failure) => {
             return Err(build_failure(
@@ -2356,60 +2743,22 @@ async fn execute_image_pass(
             .await);
         }
     };
-    let job_remote_id = accepted["id"].as_str().ok_or_else(protocol_error)?;
-    let poll_path = format!("/sdcpp/v1/jobs/{job_remote_id}");
+    let job_path = accepted_job_path(&accepted)?;
+    let result_query = match &output_style {
+        ImagePassOutput::SharpenAnima(strength) => format!("result=png&rcas={strength}"),
+        _ => "result=png".into(),
+    };
 
     let deadline = Instant::now() + Duration::from_secs(40 * 60);
     let mut last_step: Option<u64> = None;
-    let final_state = loop {
-        if cancel.is_cancelled() {
-            return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
-        }
-        if Instant::now() >= deadline {
-            return Err(build_failure(
-                server,
-                "关键帧任务超过 40 分钟。",
-                &FailureContext {
-                    log_path: &server.log_path(),
-                    log_offset,
-                    stage: "sampling",
-                    commit: &commit,
-                    diagnostic_file: None,
-                    video: false,
-                },
-            )
-            .await);
-        }
-        commit.observe();
-        if server.process.exit_status()?.is_some() {
-            return Err(build_failure(
-                server,
-                "关键帧 CUDA 进程已退出。",
-                &FailureContext {
-                    log_path: &server.log_path(),
-                    log_offset,
-                    stage: "sampling",
-                    commit: &commit,
-                    diagnostic_file: None,
-                    video: false,
-                },
-            )
-            .await);
-        }
-        let state = match server
-            .request_json(
-                reqwest::Method::GET,
-                &poll_path,
-                None,
-                Duration::from_secs(20),
-            )
-            .await
-        {
-            Ok(val) => val,
-            Err(_) => {
+    let mut last_preview = None;
+    let mut decoding = false;
+    let response = async {
+        loop {
+            if Instant::now() >= deadline {
                 return Err(build_failure(
                     server,
-                    "关键帧 CUDA 进程在出图时中断。",
+                    "关键帧任务超过 40 分钟。",
                     &FailureContext {
                         log_path: &server.log_path(),
                         log_offset,
@@ -2421,30 +2770,11 @@ async fn execute_image_pass(
                 )
                 .await);
             }
-        };
-        let progress = &state["progress"];
-        if progress["unit"].as_str() == Some("steps")
-            && let Some(step) = progress["completed"].as_u64()
-            && last_step.is_none_or(|prev| step > prev)
-        {
-            last_step = Some(step);
-            let preview = state["preview"]["b64_json"]
-                .as_str()
-                .and_then(encode_preview_jpeg);
-            set_progress(job, step.min(steps), steps, preview).await;
-        }
-        match state["status"].as_str() {
-            Some("completed") => break state,
-            Some("failed" | "cancelled") => {
-                let err_detail: String = state["error"]
-                    .as_str()
-                    .unwrap_or("")
-                    .chars()
-                    .take(400)
-                    .collect();
+            commit.observe();
+            if server.process.exit_status()?.is_some() {
                 return Err(build_failure(
                     server,
-                    &format!("原生图像生成失败。{err_detail}"),
+                    "关键帧 CUDA 进程已退出。",
                     &FailureContext {
                         log_path: &server.log_path(),
                         log_offset,
@@ -2456,66 +2786,200 @@ async fn execute_image_pass(
                 )
                 .await);
             }
-            _ => {}
+            let path = job_poll_path(&job_path, &result_query, last_preview);
+            let state = match server.request(reqwest::Method::GET, &path, None, Duration::from_secs(20)).await {
+                Ok(WorkerResponse::Png { bytes, server_rcas }) => {
+                    return Ok((bytes, "sd-cpp-png", server_rcas));
+                }
+                Ok(WorkerResponse::Json(value)) => value,
+                Err(_) => {
+                    return Err(build_failure(
+                        server,
+                        "关键帧 CUDA 进程在出图时中断。",
+                        &FailureContext {
+                            log_path: &server.log_path(),
+                            log_offset,
+                            stage: "sampling",
+                            commit: &commit,
+                            diagnostic_file: None,
+                            video: false,
+                        },
+                    )
+                    .await);
+                }
+            };
+            if state["progress"]["stage"] == "vae_decode" && !decoding {
+                set_stage(job, "decoding").await;
+                decoding = true;
+            }
+            if let Some((step, total)) = image_sample_progress(&state["progress"], steps)
+                && last_step.is_none_or(|prev| step > prev)
+            {
+                last_step = Some(step);
+                let preview = read_job_preview(&state["preview"], &mut last_preview);
+                set_progress(job, step, total, preview).await;
+            }
+            match state["status"].as_str() {
+                Some("completed") => {
+                    let b64 = state["result"]["images"][0]["b64_json"].as_str()
+                        .filter(|data| data.len() <= output::MAX_PNG_BYTES.div_ceil(3) * 4)
+                        .ok_or_else(protocol_error)?;
+                    return Ok((B64.decode(b64).map_err(|_| protocol_error())?, "sd-cpp-base64", false));
+                }
+                Some("failed" | "cancelled") => {
+                    let err_detail = job_error_message(&state);
+                    return Err(build_failure(
+                        server,
+                        &format!("原生图像生成失败。{err_detail}"),
+                        &FailureContext {
+                            log_path: &server.log_path(),
+                            log_offset,
+                            stage: "sampling",
+                            commit: &commit,
+                            diagnostic_file: None,
+                            video: false,
+                        },
+                    )
+                    .await);
+                }
+                _ => {}
+            }
+            tokio::time::sleep(Duration::from_millis(80)).await;
         }
-        tokio::select! {
-            _ = cancel.cancelled() => return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
-            _ = tokio::time::sleep(Duration::from_millis(80)) => {}
+    };
+    let (png_bytes, transport, server_rcas) = tokio::select! {
+        biased;
+        _ = cancel.cancelled() => {
+            cancel_server_job(server, &job_path).await;
+            return Err(closed());
         }
+        result = response => result?,
     };
 
     set_stage(job, "saving").await;
     verify_unlocked_leases(&server.leases, cancel).await?;
 
-    let b64 = final_state["result"]["images"][0]["b64_json"]
-        .as_str()
-        .ok_or_else(|| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧响应缺少图像数据。"))?;
-    let png_bytes = B64
-        .decode(b64)
-        .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧 Base64 数据无效。"))?;
-
+    if png_bytes.is_empty() || png_bytes.len() > output::MAX_PNG_BYTES {
+        return Err(protocol_error());
+    }
     let expected_dims = (width, height);
-    let output_path = output.to_path_buf();
+    let output_path = output.map(Path::to_owned);
     let cancel_save = cancel.clone();
-    tokio::task::spawn_blocking(move || -> Result<()> {
+    let result = tokio::task::spawn_blocking(move || -> Result<_> {
         if cancel_save.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
-        let reader = image::ImageReader::with_format(Cursor::new(&png_bytes), ImageFormat::Png);
-        let dims = reader
-            .into_dimensions()
-            .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧 PNG 格式无效。"))?;
-        if dims != expected_dims {
-            return Err(ApiError::new(
-                502,
-                "INVALID_MODEL_OUTPUT",
-                "关键帧画布或文件格式与任务不一致。",
-            ));
-        }
-        let decoded = image::load_from_memory_with_format(&png_bytes, ImageFormat::Png)
-            .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧 PNG 解码失败。"))?;
-        if check_moss_corruption && moss_output_corrupted(&decoded) {
-            return Err(ApiError::new(
-                502,
-                MOSS_CORRUPTED_OUTPUT_CODE,
-                "检测到 MOSS GPU 文本编码异常输出，准备切换到 CPU 文本编码重试。",
-            ));
-        }
+        let png_bytes = match &output_style {
+            ImagePassOutput::SharpenAnima(strength) => anima_rcas::finish(png_bytes, expected_dims, *strength, server_rcas, &cancel_save)?,
+            ImagePassOutput::CompositeAnima(composite) => composite.paste_png(&png_bytes, &cancel_save)?,
+            ImagePassOutput::Original | ImagePassOutput::CheckMoss => {
+                let reader = image::ImageReader::with_format(Cursor::new(&png_bytes), ImageFormat::Png);
+                let dims = reader
+                    .into_dimensions()
+                    .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧 PNG 格式无效。"))?;
+                if dims != expected_dims {
+                    return Err(ApiError::new(
+                        502,
+                        "INVALID_MODEL_OUTPUT",
+                        "关键帧画布或文件格式与任务不一致。",
+                    ));
+                }
+                let decoded = image::load_from_memory_with_format(&png_bytes, ImageFormat::Png)
+                    .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧 PNG 解码失败。"))?;
+                if matches!(output_style, ImagePassOutput::CheckMoss) && moss_output_corrupted(&decoded) {
+                    return Err(ApiError::new(
+                        502,
+                        MOSS_CORRUPTED_OUTPUT_CODE,
+                        "检测到 MOSS GPU 文本编码异常输出，准备切换到 CPU 文本编码重试。",
+                    ));
+                }
+                png_bytes
+            }
+        };
         if cancel_save.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
-        let mut out = std::fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&output_path)?;
-        out.write_all(&png_bytes)?;
-        Ok(())
+        if let Some(path) = output_path {
+            let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(path)?;
+            out.write_all(&png_bytes)?;
+            Ok(None)
+        } else {
+            Ok(Some((png_bytes, transport)))
+        }
     })
     .await
     .map_err(|_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "关键帧保存未完成"))??;
 
     server.completed += 1;
-    Ok(())
+    server.last_image_at = Some(Instant::now());
+    Ok(result)
+}
+
+fn image_sample_progress(progress: &Value, requested_steps: u64) -> Option<(u64, u64)> {
+    if progress["unit"] != "steps" || progress["stage"].as_str().is_some_and(|stage| stage != "sampling") {
+        return None;
+    }
+    let total = progress["total"].as_u64().unwrap_or(requested_steps);
+    progress["completed"].as_u64().filter(|step| total > 0 && *step <= total).map(|step| (step, total))
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct PreviewCursor {
+    step: u64,
+    pass: Option<u64>,
+}
+
+impl PreviewCursor {
+    fn from_json(preview: &Value) -> Option<Self> {
+        Some(Self { step: preview["step"].as_u64()?, pass: preview["pass"].as_u64() })
+    }
+}
+
+fn accepted_job_path(accepted: &Value) -> Result<String> {
+    let id = accepted["id"].as_str().filter(|id| prewarm::valid_job_id(id))
+        .ok_or_else(protocol_error)?;
+    Ok(format!("/sdcpp/v1/jobs/{id}"))
+}
+
+fn job_poll_path(path: &str, query: &str, preview: Option<PreviewCursor>) -> String {
+    let mut url = format!("{path}?{query}");
+    if let Some(cursor) = preview {
+        url.push_str(&format!("&after_preview={}", cursor.step));
+        if let Some(pass) = cursor.pass {
+            url.push_str(&format!("&after_preview_pass={pass}"));
+        }
+    }
+    url
+}
+
+fn read_job_preview(preview: &Value, last: &mut Option<PreviewCursor>) -> Option<String> {
+    let cursor = PreviewCursor::from_json(preview)?;
+    let bytes = preview["b64_json"].as_str()?;
+    if *last == Some(cursor) {
+        return None;
+    }
+    *last = Some(cursor);
+    encode_preview_jpeg(bytes)
+}
+
+fn job_error_message(status: &Value) -> String {
+    status["error"]["message"].as_str().or_else(|| status["error"].as_str())
+        .unwrap_or("").chars().take(400).collect()
+}
+
+async fn cancel_server_job(server: &SdCppServer, path: &str) {
+    let grace = Duration::from_millis(500);
+    let _ = tokio::time::timeout(grace, async {
+        let mut state = server.request_json(
+            reqwest::Method::POST, &format!("{path}/cancel?result=status"), None, grace,
+        ).await;
+        // A terminal status confirms the generation call has returned. The
+        // owning process is still stopped if cancellation is slow or unsupported.
+        while state.is_ok_and(|value| value["status"] == "generating" && value["cancel_requested"] == true) {
+            tokio::time::sleep(Duration::from_millis(40)).await;
+            state = server.request_json(reqwest::Method::GET, &format!("{path}?result=status"), None, grace).await;
+        }
+    }).await;
 }
 
 fn h3_turbo_prompt(prompt: &str, steps: u64) -> Result<String> {
@@ -2640,15 +3104,11 @@ async fn execute_video(
     let mut job_stage = String::from("submitting");
     commit.observe();
 
-    let submitted = match server
-        .request_json(
-            reqwest::Method::POST,
-            "/sdcpp/v1/vid_gen",
-            Some(&params),
-            Duration::from_secs(30),
-        )
-        .await
-    {
+    let submitted = match tokio::select! {
+        biased;
+        _ = cancel.cancelled() => return Err(closed()),
+        result = server.request_json(reqwest::Method::POST, "/sdcpp/v1/vid_gen", Some(&params), Duration::from_secs(30)) => result,
+    } {
         Ok(val) => val,
         Err(err) => {
             return Err(build_failure(
@@ -2666,180 +3126,178 @@ async fn execute_video(
             .await);
         }
     };
-    let remote_id = submitted["id"].as_str().ok_or_else(protocol_error)?;
-    let poll_path = format!("/sdcpp/v1/jobs/{remote_id}");
+    let job_path = accepted_job_path(&submitted)?;
 
     let mut step = 0u64;
-    let mut last_preview: Option<(Option<u64>, Option<u64>)> = None;
+    let mut last_preview = None;
     let mut stage_name: Option<String> = None;
     let deadline = Instant::now() + Duration::from_secs(2 * 60 * 60);
     let mut last_contact = Instant::now();
+    let mut fetch_result = false;
 
-    let final_status = loop {
-        if cancel.is_cancelled() {
-            return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
-        }
-        if Instant::now() >= deadline {
-            return Err(build_failure(
-                server,
-                "原生视频单镜头超过两小时。",
-                &FailureContext {
-                    log_path: &server.log_path(),
-                    log_offset,
-                    stage: &job_stage,
-                    commit: &commit,
-                    diagnostic_file: diagnostic.as_deref(),
-                    video: true,
-                },
-            )
-            .await);
-        }
-        commit.observe();
-        if let Some(status) = server.process.exit_status()? {
-            let code_str = status
-                .code()
-                .map(|c| c.to_string())
-                .unwrap_or_else(|| "unknown".into());
-            return Err(build_failure(
-                server,
-                &format!("原生视频执行器退出（{code_str}）。"),
-                &FailureContext {
-                    log_path: &server.log_path(),
-                    log_offset,
-                    stage: &job_stage,
-                    commit: &commit,
-                    diagnostic_file: diagnostic.as_deref(),
-                    video: true,
-                },
-            )
-            .await);
-        }
-        let status = match server
-            .request_json(
-                reqwest::Method::GET,
-                &poll_path,
-                None,
-                Duration::from_secs(15),
-            )
-            .await
-        {
-            Ok(val) => {
-                last_contact = Instant::now();
-                val
+    let observe = async {
+        loop {
+            if Instant::now() >= deadline {
+                return Err(build_failure(
+                    server,
+                    "原生视频单镜头超过两小时。",
+                    &FailureContext {
+                        log_path: &server.log_path(),
+                        log_offset,
+                        stage: &job_stage,
+                        commit: &commit,
+                        diagnostic_file: diagnostic.as_deref(),
+                        video: true,
+                    },
+                )
+                .await);
             }
-            Err(err) => {
-                // Read-only poll may retry transient transport hiccups within 45s.
-                if err.is_transport()
-                    && server.process.exit_status()?.is_none()
-                    && last_contact.elapsed() < Duration::from_secs(45)
-                {
-                    tokio::select! {
-                        _ = cancel.cancelled() => return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
-                        _ = tokio::time::sleep(Duration::from_millis(400)) => {}
+            commit.observe();
+            if let Some(status) = server.process.exit_status()? {
+                let code_str = status
+                    .code()
+                    .map(|c| c.to_string())
+                    .unwrap_or_else(|| "unknown".into());
+                return Err(build_failure(
+                    server,
+                    &format!("原生视频执行器退出（{code_str}）。"),
+                    &FailureContext {
+                        log_path: &server.log_path(),
+                        log_offset,
+                        stage: &job_stage,
+                        commit: &commit,
+                        diagnostic_file: diagnostic.as_deref(),
+                        video: true,
+                    },
+                )
+                .await);
+            }
+            let path = if fetch_result {
+                job_path.clone()
+            } else {
+                job_poll_path(&job_path, "result=status&preview=1", last_preview)
+            };
+            let status = match server
+                .request_json(
+                    reqwest::Method::GET,
+                    &path,
+                    None,
+                    Duration::from_secs(15),
+                )
+                .await
+            {
+                Ok(val) => {
+                    last_contact = Instant::now();
+                    val
+                }
+                Err(err) => {
+                    // Read-only poll may retry transient transport hiccups within 45s.
+                    if err.is_transport()
+                        && server.process.exit_status()?.is_none()
+                        && last_contact.elapsed() < Duration::from_secs(45)
+                    {
+                        tokio::time::sleep(Duration::from_millis(400)).await;
+                        continue;
                     }
+                    return Err(build_failure(
+                        server,
+                        &format!("原生视频执行器连接中断：{}", err.description()),
+                        &FailureContext {
+                            log_path: &server.log_path(),
+                            log_offset,
+                            stage: &job_stage,
+                            commit: &commit,
+                            diagnostic_file: diagnostic.as_deref(),
+                            video: true,
+                        },
+                    )
+                    .await);
+                }
+            };
+
+            let progress = &status["progress"];
+            if let Some(st) = progress["stage"].as_str()
+                && stage_name.as_deref() != Some(st)
+            {
+                stage_name = Some(st.to_owned());
+                job_stage = st.chars().take(32).collect();
+                let mapped = match st {
+                    "sampling" => "sampling",
+                    "conditioning" => "encoding",
+                    "vae_decode" => "decoding",
+                    "encoding" => "saving",
+                    _ => "preparing_image",
+                };
+                set_stage(job, mapped).await;
+            }
+
+            let preview_obj = &status["preview"];
+            let preview_url = read_job_preview(preview_obj, &mut last_preview);
+
+            let mut new_step = step;
+            if progress["unit"].as_str() == Some("steps")
+                && let Some(completed) = progress["completed"].as_u64()
+            {
+                let base = if !h3 && progress["detail"].as_str() == Some("low_noise") {
+                    half
+                } else {
+                    0
+                };
+                new_step = total.min(new_step.max(base + completed));
+            }
+            if !h3 && let Some(PreviewCursor { step: pstep, pass: Some(pass @ (1 | 2)) }) = PreviewCursor::from_json(preview_obj)
+                && pstep > 0
+                && pstep <= half
+            {
+                new_step = new_step.max((pass - 1) * half + pstep);
+            }
+            if (step > 0 && matches!(stage_name.as_deref(), Some("vae_decode" | "encoding")))
+                || status["status"].as_str() == Some("completed")
+            {
+                new_step = total;
+            }
+            if new_step > step || preview_url.is_some() {
+                step = new_step;
+                set_progress(job, step, total, preview_url).await;
+            }
+
+            match status["status"].as_str() {
+                Some("completed") if status["result"].is_object() => return Ok(status),
+                Some("completed") if !fetch_result => {
+                    // The overlay omits the result in a status-only poll. Stock
+                    // servers may already have sent it in the same response.
+                    fetch_result = true;
                     continue;
                 }
-                return Err(build_failure(
-                    server,
-                    &format!("原生视频执行器连接中断：{}", err.description()),
-                    &FailureContext {
-                        log_path: &server.log_path(),
-                        log_offset,
-                        stage: &job_stage,
-                        commit: &commit,
-                        diagnostic_file: diagnostic.as_deref(),
-                        video: true,
-                    },
-                )
-                .await);
+                Some("completed") => return Err(protocol_error()),
+                Some("failed" | "cancelled") => {
+                    let err_detail = job_error_message(&status);
+                    return Err(build_failure(
+                        server,
+                        &format!("原生视频推理失败。{err_detail}"),
+                        &FailureContext {
+                            log_path: &server.log_path(),
+                            log_offset,
+                            stage: &job_stage,
+                            commit: &commit,
+                            diagnostic_file: diagnostic.as_deref(),
+                            video: true,
+                        },
+                    )
+                    .await);
+                }
+                _ => {}
             }
-        };
-
-        let progress = &status["progress"];
-        if let Some(st) = progress["stage"].as_str()
-            && stage_name.as_deref() != Some(st)
-        {
-            stage_name = Some(st.to_owned());
-            job_stage = st.chars().take(32).collect();
-            let mapped = match st {
-                "sampling" => "sampling",
-                "conditioning" => "encoding",
-                "vae_decode" => "decoding",
-                "encoding" => "saving",
-                _ => "preparing_image",
-            };
-            set_stage(job, mapped).await;
+            tokio::time::sleep(Duration::from_millis(400)).await;
         }
-
-        let preview_obj = &status["preview"];
-        let preview_key = (
-            preview_obj["pass"].as_u64(),
-            preview_obj["step"].as_u64(),
-        );
-        let mut preview_url = None;
-        if let Some(b64) = preview_obj["b64_json"].as_str()
-            && last_preview != Some(preview_key)
-        {
-            last_preview = Some(preview_key);
-            preview_url = encode_preview_jpeg(b64);
+    };
+    let final_status = tokio::select! {
+        biased;
+        _ = cancel.cancelled() => {
+            cancel_server_job(server, &job_path).await;
+            return Err(closed());
         }
-
-        let mut new_step = step;
-        if progress["unit"].as_str() == Some("steps")
-            && let Some(completed) = progress["completed"].as_u64()
-        {
-            let base = if !h3 && progress["detail"].as_str() == Some("low_noise") {
-                half
-            } else {
-                0
-            };
-            new_step = total.min(new_step.max(base + completed));
-        }
-        if !h3 && let (Some(pass @ (1 | 2)), Some(pstep)) = preview_key
-            && pstep > 0
-            && pstep <= half
-        {
-            new_step = new_step.max((pass - 1) * half + pstep);
-        }
-        if (step > 0 && matches!(stage_name.as_deref(), Some("vae_decode" | "encoding")))
-            || status["status"].as_str() == Some("completed")
-        {
-            new_step = total;
-        }
-        if new_step > step || preview_url.is_some() {
-            step = new_step;
-            set_progress(job, step, total, preview_url).await;
-        }
-
-        match status["status"].as_str() {
-            Some("completed") => break status,
-            Some("failed" | "cancelled") => {
-                let err_detail: String = status["error"]
-                    .as_str()
-                    .unwrap_or("")
-                    .chars()
-                    .take(350)
-                    .collect();
-                return Err(build_failure(
-                    server,
-                    &format!("原生视频推理失败。{err_detail}"),
-                    &FailureContext {
-                        log_path: &server.log_path(),
-                        log_offset,
-                        stage: &job_stage,
-                        commit: &commit,
-                        diagnostic_file: diagnostic.as_deref(),
-                        video: true,
-                    },
-                )
-                .await);
-            }
-            _ => {}
-        }
-        tokio::select! {
-            _ = cancel.cancelled() => return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
-            _ = tokio::time::sleep(Duration::from_millis(400)) => {}
-        }
+        result = observe => result?,
     };
 
     verify_unlocked_leases(&server.leases, cancel).await?;
@@ -2936,8 +3394,7 @@ pub(super) async fn manga_rewrite(
     let keep = files.clone();
     let execution_cancel = cancel.clone();
     let (runner, variant, components, weights, encoded) = tokio::task::spawn_blocking(move || -> Result<_> {
-        let _keep = keep;
-        let rgb = super::manga_screen_rs::rewrite_input(&path, &rewrite)?;
+        let rgb = super::manga_screen_rs::rewrite_input(keep.open_input(&path)?, &rewrite)?;
         crate::onnx_runtime::stopped(&execution_cancel)?;
         let (runner, variant, components) = resolve_resources(&root, &directory, id, None)?;
         let weights = components.values().map(|(path, sha)| Ok(WeightIdentity {
@@ -2957,18 +3414,19 @@ pub(super) async fn manga_rewrite(
         placement: WeightPlacement::Disk,
         int8_fused: false,
         has_loras: false,
+        anima_loras: Vec::new(),
         text_encoder_cpu: false,
     };
-    let (reused, mut server) = match inner.native.take_sd_cpp(&identity).await? {
+    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, ReusePolicy::Exact).await? {
         Some(server) => {
             *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
         }
-        None => (false, spawn_server(&inner.native, job, runner, &variant, &components, identity,
-            false, false, files.clone(), cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root,
+        None => (false, spawn_server(&inner.native, Some(job), runner, &variant, &components, identity,
+            false, false, Some(files.clone()), cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root,
             &[], &inner.config.runtime_root).await?),
     };
-    let result = execute_image_pass(&mut server, job, &payload, output, false, cancel).await;
+    let result = execute_image_pass(&mut server, job, &payload, Some(output), ImagePassOutput::Original, cancel).await;
     let observation = json!({
         "adapter": id, "runner": "sd-cpp", "device": if variant.backend == "cuda0" { "cuda+cpu" } else { "vulkan+cpu" },
         "modelSha256": components["diffusion-model"].1, "modelReused":reused, "resultReused":false,
@@ -3006,6 +3464,7 @@ async fn run_moss_upscale(
     }
     let mut observation = upscale::run_esrgan_upscale(inner, job, upscale::UpscaleRequest {
         model, source, output, target, moss_scale: Some(scale),
+        source_dimensions: None,
     }, cancel).await?;
     observation["operation"] = json!("moss-upscale");
     observation["scale"] = json!(scale);
@@ -3022,6 +3481,27 @@ async fn run_moss_upscale(
         }
     }
     results::publish(inner, job, output, metadata.len(), cancel).await
+}
+
+async fn upscale_anima_result(
+    inner: &Inner,
+    job: &Job,
+    request: &Value,
+    spec: &Value,
+    output: &Path,
+    cancel: &CancellationToken,
+) -> Result<Value> {
+    inner.native.retire_worker().await?;
+    let data = &request["input"];
+    let (target, mut observation) = anima_hires(spec, data)?;
+    let source = Path::new(request["inputImagePath"].as_str().ok_or_else(protocol_error)?);
+    let model = Path::new(request["upscaleModelPath"].as_str().ok_or_else(protocol_error)?);
+    observation["upscale"] = upscale::run_esrgan_upscale(inner, job, upscale::UpscaleRequest {
+        model, source, output, target, moss_scale: None,
+        source_dimensions: Some((data["width"].as_u64().ok_or_else(protocol_error)? as u32,
+            data["height"].as_u64().ok_or_else(protocol_error)? as u32)),
+    }, cancel).await?;
+    Ok(observation)
 }
 
 pub(super) async fn run_attempt(
@@ -3096,13 +3576,59 @@ pub(super) async fn run_attempt(
         };
     }
 
+    let standalone_upscale = if request["input"]["hiresOnly"] == true {
+        let pixel_only = request["input"]["hiresUpscaler"] == "Remacri";
+        let path = if pixel_only { output.to_owned() } else { output.with_file_name("hires-init.png") };
+        let prepared = async {
+            begin_job(job, first_attempt).await?;
+            upscale_anima_result(inner, job, request, spec, &path, &attempt_cancel).await
+        }.await;
+        if pixel_only || prepared.is_err() {
+            let result = async {
+                let mut observation = prepared?;
+                set_stage(job, "saving").await;
+                output::validate(output, false, &attempt_cancel).await?;
+                let length = tokio::fs::metadata(output).await?.len();
+                observation["runner"] = json!("sd-cpp");
+                observation["adapter"] = json!(model_id);
+                observation["operation"] = json!("anima-pixel-upscale");
+                let mut state = job.state.lock().await;
+                if state.status == "running" {
+                    let metadata = Arc::make_mut(&mut state.metadata);
+                    metadata["width"] = observation["hiresWidth"].clone();
+                    metadata["height"] = observation["hiresHeight"].clone();
+                    metadata["nativeRuntime"] = observations::capture(&observation);
+                }
+                drop(state);
+                results::publish(inner, job, output, length, &attempt_cancel).await
+            }.await;
+            timeout_task.abort();
+            return match result {
+                Err(err) if timed_out.load(Ordering::SeqCst) && err.code == "ABORT_ERR" =>
+                    Err(ApiError::new(504, "NATIVE_TIMEOUT", "独立推理超时")),
+                result => result,
+            };
+        }
+        Some(prepared?["upscale"].clone())
+    } else {
+        None
+    };
+
     let model_dir = plan.model_dir.clone();
     let models_root = plan.settings.models_root.clone();
     let resolved_id = model_id.to_owned();
     let memory_policy = plan.settings.memory_policy.clone();
     let adapter_policy = plan.settings.adapter_memory_policy.clone();
     let has_loras = !loras.is_empty();
+    let anima_loras = if cfg!(windows) && has_loras && !video && spec["family"] == "anima" && !crate::fast_trust::strict() {
+        loras.to_vec()
+    } else {
+        Vec::new()
+    };
+    let loras_root = plan.settings.loras_root.clone();
+    let resolve_cancel = attempt_cancel.clone();
     let resolve_task = tokio::task::spawn_blocking(move || -> Result<_> {
+        let anima_loras = identify_loras(&loras_root, &anima_loras, &resolve_cancel)?;
         let (runner, installed_variant, components) = resolve_resources(&models_root, &model_dir, &resolved_id, h3_steps)?;
         let mut weights = Vec::with_capacity(components.len());
         for (path, sha) in components.values() {
@@ -3129,9 +3655,9 @@ pub(super) async fn run_attempt(
         } else {
             WeightPlacement::Disk
         };
-        Ok((runner, installed_variant, components, weights, placement, int8_fused, vram_bytes))
+        Ok((runner, installed_variant, components, weights, placement, int8_fused, vram_bytes, anima_loras))
     });
-    let (runner, installed_variant, components, weights, placement, int8_fused, vram_bytes) = tokio::select! {
+    let (runner, installed_variant, components, weights, placement, int8_fused, vram_bytes, anima_loras) = tokio::select! {
         biased;
         _ = attempt_cancel.cancelled() => {
             timeout_task.abort();
@@ -3161,8 +3687,6 @@ pub(super) async fn run_attempt(
         spec["sdCpp"]["vramBudgetGiB"].as_u64().ok_or_else(protocol_error)?
     } else if model_id == "minimax-h3-image-q4" {
         5
-    } else if spec["family"] == "moss-image" && placement == WeightPlacement::MossStaged {
-        moss_staged_budget_gib(vram_bytes, spec["vramBudgetGiB"].as_u64().unwrap_or(8))
     } else {
         spec["vramBudgetGiB"].as_u64().unwrap_or(8)
     };
@@ -3182,7 +3706,7 @@ pub(super) async fn run_attempt(
         }
     }
 
-    let identity = ServerIdentity {
+    let mut identity = ServerIdentity {
         runner: runner.clone(),
         backend: installed_variant.backend.clone(),
         model_id: model_id.to_owned(),
@@ -3191,31 +3715,56 @@ pub(super) async fn run_attempt(
         placement,
         int8_fused,
         has_loras,
+        anima_loras,
         text_encoder_cpu: false,
     };
 
-    if let Err(err) = begin_job(job, first_attempt).await {
+    if standalone_upscale.is_none() && let Err(err) = begin_job(job, first_attempt).await {
         timeout_task.abort();
         return Err(err);
     }
 
-    let (reused, mut server) = match inner.native.take_sd_cpp(&identity).await {
+    let adaptive_anima = (spec["family"] == "anima" && plan.settings.memory_policy == "auto" && identity.backend.starts_with("cuda"))
+        .then(|| anima_activation_reserve(&request["input"]));
+    let moss_reserve = (spec["family"] == "moss-image" && identity.backend.starts_with("cuda"))
+        .then(|| moss_activation_reserve(&request["input"]));
+    let reuse = if let Some(reserve) = moss_reserve {
+        ReusePolicy::Moss { reserve, total: vram_bytes }
+    } else {
+        adaptive_anima.map_or(ReusePolicy::Exact, ReusePolicy::Anima)
+    };
+    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, reuse).await {
         Ok(Some(server)) => {
             *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
         }
         Ok(None) => {
+            if let Some(reserve) = adaptive_anima
+                && let Some(available) = cuda_free_bytes(&identity.backend)
+            {
+                let weights = components.get("diffusion-model").and_then(|(path, _)| path.metadata().ok()).map_or(0, |meta| meta.len());
+                fit_anima_budget(&mut identity, available, anima_minimum_vram(model_id, weights, int8_fused), reserve);
+            }
+            if spec["family"] == "moss-image" {
+                // Read free memory after any previous worker has exited.
+                let available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
+                let fitted = MossMemory::fit(
+                    placement, shot_budget, vram_bytes, available, moss_reserve.unwrap_or(0),
+                );
+                identity.placement = fitted.placement;
+                identity.budget_gib = fitted.budget_gib;
+            }
             let disable_graphs = model_id == "minimax-h3-image-q4";
             match spawn_server(
                 &inner.native,
-                job,
+                Some(job),
                 runner,
                 &installed_variant,
                 &components,
                 identity,
                 is_wan,
                 disable_graphs,
-                files.clone(),
+                Some(files.clone()),
                 &attempt_cancel,
                 spec["modelArgs"].as_str(),
                 &plan.settings.loras_root,
@@ -3244,8 +3793,8 @@ pub(super) async fn run_attempt(
     let mut completed_inference = false;
     let mut server_retired = false;
     let value = async {
-        let raw_runtime = if is_wan || is_h3 {
-            execute_video(
+        let (raw_runtime, png) = if is_wan || is_h3 {
+            (execute_video(
                 &inner.native,
                 &mut server,
                 job,
@@ -3259,7 +3808,7 @@ pub(super) async fn run_attempt(
                 &tier,
                 &attempt_cancel,
             )
-            .await?
+            .await?, None)
         } else {
             match execute_image(
                 inner,
@@ -3270,6 +3819,7 @@ pub(super) async fn run_attempt(
                 &components,
                 output,
                 reused,
+                standalone_upscale,
                 &attempt_cancel,
             )
             .await
@@ -3295,14 +3845,14 @@ pub(super) async fn run_attempt(
                     let disable_graphs = model_id == "minimax-h3-image-q4";
                     server = spawn_server(
                         &inner.native,
-                        job,
+                        Some(job),
                         fallback_runner,
                         &installed_variant,
                         &components,
                         fallback_identity,
                         is_wan,
                         disable_graphs,
-                        files.clone(),
+                        Some(files.clone()),
                         &attempt_cancel,
                         spec["modelArgs"].as_str(),
                         &plan.settings.loras_root,
@@ -3320,6 +3870,7 @@ pub(super) async fn run_attempt(
                         &components,
                         output,
                         false,
+                        None,
                         &attempt_cancel,
                     )
                     .await?
@@ -3329,22 +3880,30 @@ pub(super) async fn run_attempt(
         };
         server.model_loaded = true;
         completed_inference = true;
-        let runtime_observation = observations::capture(&raw_runtime);
-
-        let metadata = tokio::fs::symlink_metadata(output).await?;
-        let max_size = if video {
-            256 * 1024 * 1024
-        } else {
-            32 * 1024 * 1024
-        };
-        if !metadata.is_file() || metadata.file_type().is_symlink() || metadata.len() > max_size {
-            return Err(protocol_error());
+        let mut runtime_observation = observations::capture(&raw_runtime);
+        if png.is_some() {
+            runtime_observation["imageTransport"] = raw_runtime["imageTransport"].clone();
         }
-        if let Err(error) = output::validate(output, video, &attempt_cancel).await {
+
+        let disk_length = if png.is_none() {
+            let metadata = tokio::fs::symlink_metadata(output).await?;
+            let limit = if video { 256 * 1024 * 1024 } else { output::MAX_PNG_BYTES as u64 };
+            if !metadata.is_file() || metadata.file_type().is_symlink() || metadata.len() > limit {
+                return Err(protocol_error());
+            }
+            metadata.len()
+        } else {
+            0
+        };
+        let validation = if let Some(bytes) = &png {
+            crate::image_decode::validate_png_bytes(bytes.clone(), None, &attempt_cancel).await
+        } else {
+            output::validate(output, video, &attempt_cancel).await
+        };
+        if let Err(error) = validation {
             host_failure = error.code == "IMAGE_STORAGE_BUSY";
             return Err(error);
         }
-        let length = metadata.len();
         {
             let mut state = job.state.lock().await;
             if state.status == "running" {
@@ -3373,7 +3932,10 @@ pub(super) async fn run_attempt(
                 }))
                 .await?;
         }
-        let publication = results::publish(inner, job, output, length, &attempt_cancel).await;
+        if let Some(bytes) = png {
+            return Ok(Output::Bytes { bytes, mime: "image/png".into() });
+        }
+        let publication = results::publish(inner, job, output, disk_length, &attempt_cancel).await;
         host_failure = publication
             .as_ref()
             .err()
@@ -3390,7 +3952,8 @@ pub(super) async fn run_attempt(
         other => other,
     };
 
-    let retain = loras.is_empty()
+    // Keep Anima's loaded weights only for the same ordered LoRA files and strengths.
+    let retain = (!has_loras || !server.identity.anima_loras.is_empty())
         && !server.identity.text_encoder_cpu
         && (value.is_ok() || (completed_inference && host_failure));
     if retain {
@@ -3412,13 +3975,86 @@ mod tests {
     use image::Rgba;
 
     #[test]
+    fn ultrasharp_refinement_uses_dedicated_settings_without_rewriting_prompt_weights() {
+        let spec = adapters::model("anima-miaomiao-v1.6-sdcpp").unwrap();
+        let data = json!({"width":832,"height":1216,"steps":25,"cfg":4.5,"seed":1,
+            "prompt":"(red hair:1.4), [blue]", "negativePrompt":"(blurry:1.2)",
+            "sampler":"res_multistep","scheduler":"simple","hiresFix":true,"hiresOnly":true,
+            "hiresUpscaler":"4x-UltraSharp","hiresScale":1.5,"hiresDenoise":0.8,"hiresSteps":10,"hiresCfg":5.5});
+        let (target, _) = anima_hires(spec, &data).unwrap();
+        assert_eq!(target, (1248, 1824));
+        let mut payload = image_payload(&json!({"input":data}), spec, vec![], &[], false).unwrap();
+        configure_anima_refinement(&mut payload, &data, target, false);
+        assert_eq!(payload["prompt"], "(red hair:1.4), [blue]");
+        assert_eq!(payload["negative_prompt"], "(blurry:1.2)");
+        assert_eq!(payload["sample_params"], json!({"sample_method":"euler","scheduler":"discrete",
+            "sample_steps":10,"guidance":{"txt_cfg":5.5},"flow_shift":3.0}));
+        assert_eq!(payload["strength"], 0.8);
+    }
+
+    #[test]
+    fn step_progress_uses_sampler_total_and_supports_stock_fields() {
+        assert_eq!(image_sample_progress(&json!({"stage":"sampling","unit":"steps","completed":7,"total":8}), 10), Some((7, 8)));
+        assert_eq!(image_sample_progress(&json!({"unit":"steps","completed":7}), 10), Some((7, 10)));
+        assert_eq!(image_sample_progress(&json!({"stage":"vae_decode","unit":"steps","completed":7}), 10), None);
+        assert_eq!(image_sample_progress(&json!({"unit":"steps","completed":9,"total":8}), 10), None);
+    }
+
+    #[test]
+    fn sd_cpp_polls_use_valid_job_ids_and_keep_the_preview_pass() {
+        assert!(accepted_job_path(&json!({"id":"job_bad?result=png"})).is_err());
+        let path = accepted_job_path(&json!({"id":"job_abc_0001"})).unwrap();
+        let high = PreviewCursor::from_json(&json!({"pass":1,"step":8})).unwrap();
+        let low = PreviewCursor::from_json(&json!({"pass":2,"step":1})).unwrap();
+        assert_ne!(high, low);
+        assert_eq!(job_poll_path(&path, "result=status&preview=1", Some(high)),
+            "/sdcpp/v1/jobs/job_abc_0001?result=status&preview=1&after_preview=8&after_preview_pass=1");
+        assert_eq!(job_poll_path(&path, "result=png", None), "/sdcpp/v1/jobs/job_abc_0001?result=png");
+        assert_eq!(job_error_message(&json!({"error":{"message":"failed"}})), "failed");
+    }
+
+    #[test]
+    fn anima_prewarm_auto_reserves_activation_memory_and_caps_offload_to_available_vram() {
+        let mut identity = ServerIdentity {
+            runner: "sd-server.exe".into(), backend: "cuda0".into(), model_id: "anima".into(),
+            weights: vec![], budget_gib: 8, placement: WeightPlacement::AnimaResident,
+            int8_fused: false, has_loras: true, anima_loras: vec![], text_encoder_cpu: false,
+        };
+        let reserve = anima_activation_reserve(&json!({"width":832,"height":1216}));
+        assert_eq!(reserve, GIB);
+        assert_eq!(anima_activation_reserve(&json!({"width":832,"height":1216,"hiresFix":true,"hiresScale":2.0})), 2 * GIB);
+        fit_anima_budget(&mut identity, 14 * GIB, 12 * GIB, reserve);
+        assert_eq!(identity.placement, WeightPlacement::AnimaResident);
+        fit_anima_budget(&mut identity, 7 * GIB, 12 * GIB, reserve);
+        assert_eq!(identity.placement, WeightPlacement::Disk);
+        assert_eq!(identity.budget_gib, 6);
+    }
+
+    #[test]
+    fn moss_runtime_budget_follows_free_vram_and_reserves_space_for_the_canvas() {
+        use WeightPlacement::{Disk, MossResident, MossStaged};
+        assert_eq!(moss_activation_reserve(&json!({"width":768,"height":1280})), GIB);
+        assert_eq!(moss_activation_reserve(&json!({"width":1536,"height":1536})), 2 * GIB);
+        let select = |preferred, free: Option<u64>, reserve| MossMemory::fit(
+            preferred, 8, Some(16 * GIB), free.map(|free| free * GIB), reserve * GIB,
+        );
+        assert_eq!(select(MossStaged, None, 1), MossMemory { placement: MossStaged, budget_gib: 12 });
+        assert_eq!(select(MossStaged, Some(13), 1), MossMemory { placement: MossStaged, budget_gib: 12 });
+        assert_eq!(select(MossStaged, Some(13), 2), MossMemory { placement: MossStaged, budget_gib: 11 });
+        assert_eq!(select(MossResident, Some(15), 1), MossMemory { placement: MossResident, budget_gib: 8 });
+        assert_eq!(select(MossResident, Some(14), 2), MossMemory { placement: MossStaged, budget_gib: 12 });
+        assert_eq!(select(MossStaged, Some(9), 2), MossMemory { placement: Disk, budget_gib: 7 });
+        assert_eq!(select(Disk, Some(1), 2), MossMemory { placement: Disk, budget_gib: 1 });
+    }
+
+    #[test]
     fn h3_video_arguments_and_turbo_binding() {
         let root = std::env::current_dir().unwrap().join("models");
         let components = adapters::h3_sd_assets(4).unwrap().into_iter()
             .map(|asset| (asset.flag.to_owned(), (root.join(asset.path), asset.sha256.into())))
             .collect();
         let loras = root.join("minimax-h3/loras");
-        let args = server_args("cuda0", false, false, &components, 10, WeightPlacement::Disk, false, true, None, Some(&loras)).unwrap();
+        let args = server_args("cuda0", false, false, &components, 10, WeightPlacement::Disk, false, false, true, None, Some(&loras)).unwrap();
         for flag in ["--audio-vae", "--vae", "--diffusion-model", "--llm", "--sage-attn", "--mmap"] {
             assert!(args.iter().any(|argument| argument == flag), "{flag}");
         }
@@ -3437,6 +4073,37 @@ mod tests {
         }
         assert!(h3_turbo_prompt("a waterfall <lora:../other:1.0>", 4).is_err());
         assert!(h3_turbo_prompt("a waterfall", 2).is_err());
+    }
+
+    #[test]
+    fn anima_lora_reuse_is_bound_to_order_strength_and_verified_bytes() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().join("loras");
+        std::fs::create_dir(&root).unwrap();
+        let first = root.join("first.safetensors");
+        let second = root.join("second.safetensors");
+        std::fs::write(&first, b"first LoRA").unwrap();
+        std::fs::write(&second, b"second LoRA").unwrap();
+        let entries = [json!({"path":first,"strength":0.8}), json!({"path":second,"strength":1.0})];
+        let cancel = CancellationToken::new();
+        let identity = identify_loras(&root, &entries, &cancel).unwrap();
+        assert_eq!(identity, identify_loras(&root, &entries, &cancel).unwrap());
+        let target = temp.path().join("verified");
+        let leases = copy_loras(&root, &target, &entries, &identity, &cancel).unwrap();
+        assert_eq!(std::fs::read(target.join("first.safetensors")).unwrap(), b"first LoRA");
+        drop(leases);
+
+        let reversed = [entries[1].clone(), entries[0].clone()];
+        assert_ne!(identity, identify_loras(&root, &reversed, &cancel).unwrap());
+        let mut stronger = entries.clone();
+        stronger[0]["strength"] = json!(0.9);
+        assert_ne!(identity, identify_loras(&root, &stronger, &cancel).unwrap());
+
+        std::fs::write(&first, b"replacement LoRA").unwrap();
+        assert_ne!(identity, identify_loras(&root, &entries, &cancel).unwrap());
+        let rejected = temp.path().join("rejected");
+        let error = copy_loras(&root, &rejected, &entries, &identity, &cancel).err().unwrap();
+        assert_eq!(error.code, "MODEL_CHANGED");
     }
 
     #[test]
@@ -3465,17 +4132,17 @@ mod tests {
 
         let qwen = adapters::model("qwen-image-2.1-manga-int8").unwrap();
         let dir = std::env::current_dir().unwrap().join("validated-loras");
-        let args = server_args("cuda0", false, false, &BTreeMap::new(), 12, WeightPlacement::Disk, false, true, qwen["modelArgs"].as_str(), Some(&dir)).unwrap();
+        let args = server_args("cuda0", false, false, &BTreeMap::new(), 12, WeightPlacement::Disk, false, false, true, qwen["modelArgs"].as_str(), Some(&dir)).unwrap();
         assert!(args.iter().any(|arg| arg == "--sage-attn"));
         assert!(args.windows(2).any(|pair| pair == ["--model-args", "qwen_image_2_1_prefix_cache=on"]));
         assert!(args.windows(2).any(|pair| pair[0] == "--lora-model-dir" && Path::new(&pair[1]) == dir));
         assert!(args.windows(2).any(|pair| pair == ["--max-vram", "cuda0=12"]));
-        let args = server_args("vulkan0", false, false, &BTreeMap::new(), 8, WeightPlacement::Disk, false, true, None, None).unwrap();
+        let args = server_args("vulkan0", false, false, &BTreeMap::new(), 8, WeightPlacement::Disk, false, false, true, None, None).unwrap();
         assert!(!args.iter().any(|arg| ["--sage-attn", "--model-args", "--lora-model-dir"].contains(&arg.as_str())));
         #[cfg(windows)]
         {
             let weights = BTreeMap::from([("diffusion-model".to_owned(), (PathBuf::from(r"\\?\C:\models\weights.safetensors"), String::new()))]);
-            let args = server_args("cuda0", false, false, &weights, 8, WeightPlacement::Disk, false, true, None, None).unwrap();
+            let args = server_args("cuda0", false, false, &weights, 8, WeightPlacement::Disk, false, false, true, None, None).unwrap();
             assert!(args.windows(2).any(|pair| pair == ["--diffusion-model", r"C:\models\weights.safetensors"]));
         }
     }
@@ -3483,21 +4150,31 @@ mod tests {
     #[test]
     fn anima_server_args_switch_between_resident_and_disk_parameters() {
         let components = BTreeMap::new();
-        let resident = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, true, true, None, None).unwrap();
-        assert_eq!(resident, [
+        assert!(!should_use_sage_attn("anima-miaomiao-v1.6-sdcpp"));
+        assert!(!should_use_sage_attn("moss-miaomiao-base-v1.1-sdcpp"));
+        assert!(should_use_sage_attn("qwen-image-2.1-manga-int8"));
+
+        let resident_prepacked = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, true, true, false, None, None).unwrap();
+        assert_eq!(resident_prepacked, [
             "--backend", "cuda0", "--eager-load", "--mmap",
-            "--type", "q8_0", "--linear-type", "i8", "--conditioning-cache-size", "4",
-            "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
+            "--linear-type", "dit=i8", "--conditioning-cache-size", "4",
+            "--flash-attn", "on", "--rng", "cpu",
         ]);
-        let resident_bf16 = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, false, true, None, None).unwrap();
+        let resident_fallback = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, true, false, false, None, None).unwrap();
+        assert_eq!(resident_fallback, [
+            "--backend", "cuda0", "--eager-load", "--mmap",
+            "--type", "q8_0", "--linear-type", "dit=i8", "--conditioning-cache-size", "4",
+            "--flash-attn", "on", "--rng", "cpu",
+        ]);
+        let resident_bf16 = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, false, false, false, None, None).unwrap();
         assert_eq!(resident_bf16, [
             "--backend", "cuda0", "--eager-load", "--mmap", "--conditioning-cache-size", "4",
-            "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
+            "--flash-attn", "on", "--rng", "cpu",
         ]);
-        let offload = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, true, None, None).unwrap();
+        let offload = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, false, false, None, None).unwrap();
         assert_eq!(offload, [
             "--backend", "cuda0", "--max-vram", "cuda0=8", "--params-backend", "disk",
-            "--mmap", "--disable-prefetch", "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
+            "--mmap", "--disable-prefetch", "--flash-attn", "on", "--rng", "cpu",
         ]);
     }
 
@@ -3528,7 +4205,7 @@ mod tests {
             assert!(!allowed("cuda0", "offload", Some(gib(16))));
         }
         assert!(should_use_anima_int8(spec, "cuda0", false));
-        assert!(!should_use_anima_int8(spec, "cuda0", true));
+        assert!(should_use_anima_int8(spec, "cuda0", true));
         assert!(!should_use_anima_int8(spec, "vulkan0", false));
         let moss_id = "moss-image-base-sdcpp";
         let moss = adapters::model(moss_id).unwrap();
@@ -3551,12 +4228,12 @@ mod tests {
         assert_eq!(WeightPlacement::moss("cuda0", "resident", Some(6_000_000_000), Some(24 << 30)), Disk);
         assert_eq!(WeightPlacement::moss("cuda0", "offload", Some(5_413_701_910), None), Disk);
         for mode in [MossStaged, MossResident] {
-            let args = server_args("cuda0", false, false, &BTreeMap::new(), 8, mode, false, false, None, None).unwrap();
+            let args = server_args("cuda0", false, false, &BTreeMap::new(), 8, mode, false, false, false, None, None).unwrap();
             assert!(!args.iter().any(|arg| matches!(arg.as_str(), "--type" | "--linear-type" | "--params-backend" | "--sage-attn")));
             assert!(args.windows(2).any(|p| p == ["--flash-attn", "on"]));
             assert!(args.windows(2).any(|p| p == ["--conditioning-cache-size", "4"]));
             assert_eq!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=8"]), mode == MossStaged);
-            assert_eq!(args.windows(2).any(|p| p == ["--weight-residency-ttl", "10"]), mode == MossStaged);
+            assert_eq!(args.windows(2).any(|p| p == ["--weight-residency-ttl", "30"]), mode == MossStaged);
             assert_eq!(args.iter().any(|arg| arg == "--eager-load"), mode == MossResident);
         }
     }
@@ -3669,20 +4346,44 @@ mod tests {
     }
 
     #[test]
+    fn anima_quality_text_schedules_match_python_without_changing_refinement() {
+        // Reference values from the installed Python Anima FlowMatch scheduler.
+        for (scheduler, last) in [("normal", 0.008928572), ("sgm_uniform", 0.101340041)] {
+            let sigmas = anima_text_sigmas(scheduler, 30).unwrap();
+            assert_eq!(sigmas.len(), 31);
+            assert_eq!((sigmas[0], sigmas[30]), (1.0, 0.0));
+            assert!((sigmas[29] - last).abs() < 1e-7, "{scheduler}");
+            assert!(sigmas.windows(2).all(|pair| pair[0] > pair[1]));
+        }
+        assert_eq!(anima_text_sigmas("normal", 1), Some(vec![1.0, 0.0]));
+        assert!(anima_text_sigmas("simple", 30).is_none());
+
+        let spec = adapters::model("anima-miaomiao-v1.6-sdcpp").unwrap();
+        let mut request = json!({"input":{"prompt":"art", "steps":30, "scheduler":"normal"}});
+        let payload = image_payload(&request, spec, vec![], &[], true).unwrap();
+        assert_eq!(payload["sample_params"]["custom_sigmas"], json!(anima_text_sigmas("normal", 30)));
+        let edit = image_payload(&request, spec, vec!["init".into()], &[], true).unwrap();
+        assert!(edit["sample_params"].get("custom_sigmas").is_none());
+        request["input"]["hiresFix"] = json!(true);
+        let hires = image_payload(&request, spec, vec![], &[], true).unwrap();
+        assert!(hires["sample_params"].get("custom_sigmas").is_none());
+    }
+
+    #[test]
     fn anima_image_payload_sets_easycache_only_when_enabled() {
         let spec = adapters::model("anima-base-v1.0-sdcpp").unwrap();
         let mut request = json!({"input":{"prompt":"art","teaCache":true}});
         let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
         assert_eq!(payload["cache_mode"], "easycache");
-        assert_eq!(payload["cache_option"], "threshold=0.100,start=0.15,end=0.80");
+        assert_eq!(payload["cache_option"], "threshold=0.100,start=0.12,end=0.95");
         assert!(payload["sample_params"].get("cache_mode").is_none());
 
         for (threshold, expected) in [
-            (0.10, "threshold=0.100,start=0.15,end=0.80"),
-            (0.12, "threshold=0.120,start=0.15,end=0.80"),
-            (0.15, "threshold=0.150,start=0.12,end=0.80"),
-            (0.18, "threshold=0.180,start=0.10,end=0.85"),
-            (0.20, "threshold=0.200,start=0.10,end=0.85"),
+            (0.10, "threshold=0.100,start=0.12,end=0.95"),
+            (0.12, "threshold=0.120,start=0.12,end=0.95"),
+            (0.15, "threshold=0.150,start=0.12,end=0.95"),
+            (0.18, "threshold=0.180,start=0.10,end=0.95"),
+            (0.20, "threshold=0.200,start=0.10,end=0.95"),
         ] {
             request["input"]["teaCacheThresh"] = json!(threshold);
             let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
@@ -3749,7 +4450,7 @@ mod tests {
         assert_eq!(components["tokenizer"].0, tokenizer.canonicalize().unwrap());
         assert!(!root.join(id).exists());
         assert!(!root.join("_shared/moss-qwen35-tokenizer.json").exists());
-        let args = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, false, None, None).unwrap();
+        let args = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, false, false, None, None).unwrap();
         for flag in ["--diffusion-model", "--llm", "--vae", "--tokenizer"] {
             assert!(args.windows(2).any(|pair| pair[0] == flag && Path::new(&pair[1]).is_file()), "{flag}");
         }
@@ -3800,7 +4501,7 @@ mod tests {
         assert_eq!(payload["negative_prompt"], "(bad), [abstract]");
 
         // CPU text encoder fallback keeps GPU max-vram and BF16 FlashAttention (no SageAttn on MOSS).
-        let args = server_args("cuda0", true, false, &BTreeMap::new(), 12, WeightPlacement::MossStaged, false, false, None, None).unwrap();
+        let args = server_args("cuda0", true, false, &BTreeMap::new(), 12, WeightPlacement::MossStaged, false, false, false, None, None).unwrap();
         assert!(args.windows(2).any(|p| p == ["--backend", "cuda0,te=cpu"]));
         assert!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=12"]));
         assert!(args.windows(2).any(|p| p == ["--flash-attn", "on"]));
@@ -3843,7 +4544,7 @@ mod tests {
         assert!(lora_path(&root, "../outside").is_err());
         let loras = [json!({"path":path,"strength":1})];
         let target = temp.path().join("staged");
-        copy_loras(&root, &target, &loras, &CancellationToken::new()).unwrap();
+        copy_loras(&root, &target, &loras, &[], &CancellationToken::new()).unwrap();
         assert_eq!(std::fs::read(target.join("ink_01.safetensors")).unwrap(), b"selected");
         #[cfg(unix)]
         {

@@ -50,6 +50,9 @@ pub trait ExecutionHooks: Send + Sync {
         Box::pin(async { Ok(()) })
     }
     fn collect(&self, outputs: Vec<Output>) -> BoxFuture<'_, Result<()>>;
+    fn stores_result_media(&self) -> bool {
+        false
+    }
     fn collect_indexed(&self, outputs: Vec<(usize, Output)>) -> BoxFuture<'_, Result<()>> {
         let _ = outputs;
         Box::pin(async {

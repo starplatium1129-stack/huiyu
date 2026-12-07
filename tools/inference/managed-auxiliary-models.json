@@ -7,7 +7,7 @@
       "family": "manga",
       "directory": "models",
       "path": "manga-line-extraction",
-      "description": "官方 erika.pth 同等精度 FP32 ONNX 导出（hironow/MangaLineExtraction-ONNX，MIT），配合轻量 ONNX Runtime 免 Python 提取漫画线稿。",
+      "description": "FP32 MangaLine 权重，使用 ONNX Runtime 提取漫画线稿。准备时会同时检查模型和运行库。",
       "licenseUrl": "https://github.com/ljsabc/MangaLineExtraction_PyTorch/blob/6ec136d5332180b65476e62c2558f2873d5d936a/LICENSE",
       "sourceUrl": "https://huggingface.co/hironow/MangaLineExtraction-ONNX/tree/2cf818fd73462c67c9e5d2c2b338723e98aa29b1",
       "revision": "2cf818fd73462c67c9e5d2c2b338723e98aa29b1",
@@ -214,32 +214,6 @@
           "url": "https://huggingface.co/kohya-ss/Anima-LLLite/raw/36ba7f2f498a1ca63cc77fc7a1298652f72d4524/LICENSE",
           "bytes": 17688,
           "sha256": "3ab19eea6d1a4a08d1256851c32e5df533dfd7b760313c56797b78ee2ee24724"
-        }
-      ]
-    },
-    {
-      "id": "manga-line-extraction",
-      "label": "MangaLine · 漫画线稿",
-      "family": "manga",
-      "directory": "models",
-      "path": "manga-line-extraction",
-      "description": "漫画线稿提取使用的 erika.pth，下载自 lllyasviel/Annotators 固定镜像；沿用本地受限权重加载，需要 Krea/Qwen 独立环境。",
-      "licenseUrl": "https://github.com/ljsabc/MangaLineExtraction_PyTorch/blob/6ec136d5332180b65476e62c2558f2873d5d936a/LICENSE",
-      "sourceUrl": "https://huggingface.co/lllyasviel/Annotators/blob/982e7edaec38759d914a963c48c4726685de7d96/erika.pth",
-      "revision": "982e7edaec38759d914a963c48c4726685de7d96",
-      "upstream": "https://github.com/ljsabc/MangaLineExtraction_PyTorch/releases/tag/v1",
-      "files": [
-        {
-          "path": "manga-line-extraction/erika.pth",
-          "url": "https://huggingface.co/lllyasviel/Annotators/resolve/982e7edaec38759d914a963c48c4726685de7d96/erika.pth",
-          "bytes": 172789563,
-          "sha256": "badbd6baf013cefbd98993307b02cc14a26c770d067416e4fdecc8720b88feeb"
-        },
-        {
-          "path": "manga-line-extraction/LICENSE",
-          "url": "https://raw.githubusercontent.com/ljsabc/MangaLineExtraction_PyTorch/6ec136d5332180b65476e62c2558f2873d5d936a/LICENSE",
-          "bytes": 1068,
-          "sha256": "6a038977670f3010892f223fa5eaad0f1d3f071e9e3c66d116f0f8e90fe68635"
         }
       ]
     }

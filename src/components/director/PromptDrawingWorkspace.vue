@@ -276,6 +276,7 @@
                 :interrogate-error="stagePanel.interrogateError"
                 :display-result-url="displayResultUrl"
                 :draw-engine="drawEngine"
+                :result-upscalers="resultUpscalers"
                 :inpaint-original-url="inpaintOriginalUrl"
                 :inpaint-compare-active="inpaintCompareActive"
                 :shots-pending="shotsPending"
@@ -323,7 +324,8 @@
 <script setup lang="ts">
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'
-import { defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
+import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import { DropdownMenuItem, ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import {
@@ -426,6 +428,17 @@ const {
   materialBindings, renderBindings, styleBindings, healthBindings,
   deliveryBindings, dialogBindings,
 } = workspace
+
+const resultUpscalers = computed(() => {
+  const state = animaState.value
+  const result = state.result
+  if (drawEngine.value !== 'anima' || !result || displayResultUrl.value !== result.url) return null
+  if (state.provider !== 'native') return Object.keys(ANIMA_PIXEL_UPSCALERS)
+  const model = state.models.find(entry => entry.id === result.metadata.modelId)
+  const capabilities = model?.capabilities
+  if (!capabilities?.hires || (model?.zeroPython && !capabilities.hiresOnly)) return null
+  return capabilities.hiresUpscalers ?? []
+})
 
 const {
   canvasSizeManuallySet, setCanvasSize, customMossLayout, animaSizeLimits,

@@ -257,13 +257,13 @@ export function useVideoWorkspace() {
     return null
   })
 
-  const jobStatusLabel = computed(() => job.value?.needsReview ? '状态待核对' : ({
+  const jobStatusLabel = computed(() => job.value?.needsReview ? '状态待核对' : cancelling.value ? '请求停止中' : ({
     queued: '排队中',
     running: '生成中',
-    cancelling: '取消中',
+    cancelling: '等待停止确认',
     succeeded: '已完成',
     failed: '生成失败',
-    cancelled: '已取消',
+    cancelled: '已停止',
   })[job.value?.status || 'queued'])
 
   /** T8 双时钟是 H3 专属路径：仅选中 minimax-h3 时展示徽章（Wan 走原生工作流，与 T8 无关）。 */

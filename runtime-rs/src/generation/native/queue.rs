@@ -141,6 +141,11 @@ impl Queue {
             "residentModel":state.resident,"activeModel":state.active.as_ref().map(|entry| &entry.model)})
     }
 
+    pub(super) fn is_idle(&self) -> bool {
+        let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
+        !state.paused && state.active.is_none() && state.waiting.is_empty()
+    }
+
     pub async fn set_paused(self: &Arc<Self>, paused: bool) -> Result<()> {
         let queue = self.clone();
         // A disconnected requester cannot split the on-disk and live decision.
@@ -284,11 +289,19 @@ pub(in crate::generation) mod recovery {
     use std::path::Path;
 
     pub(in super::super) async fn stage(job: &Job, path: &Path, bytes: u64) -> Result<()> {
+        stage_record(job, path, bytes, false).await
+    }
+
+    pub(in super::super) async fn stage_buffered(job: &Job, path: &Path, bytes: u64) -> Result<()> {
+        stage_record(job, path, bytes, true).await
+    }
+
+    async fn stage_record(job: &Job, path: &Path, bytes: u64, buffered: bool) -> Result<()> {
         if job.hooks.is_none() {
             return Ok(());
         }
         let state = job.state.lock().await;
-        let record = json!({"id":job.id,"owner":job.owner,"bytes":bytes,
+        let record = json!({"id":job.id,"owner":job.owner,"bytes":bytes,"buffered":buffered,
             "metadata":state.metadata.as_ref(),
             "input":{"family":job.input["family"],"operation":job.input["operation"],
                 "autoLines":manga::has_lines(&job.input)}});
@@ -381,7 +394,14 @@ pub(in crate::generation) mod recovery {
             forget(&path).await;
             return Ok(Some(result));
         }
-        let stat = tokio::fs::symlink_metadata(&path).await?;
+        let stat = match tokio::fs::symlink_metadata(&path).await {
+            Ok(stat) => stat,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound && record["buffered"] == true => {
+                forget(&path).await;
+                return Ok(None);
+            }
+            Err(error) => return Err(error.into()),
+        };
         let video = task.kind == TaskKind::Video;
         if !stat.is_file()
             || stat.file_type().is_symlink()
@@ -412,7 +432,7 @@ pub(in crate::generation) mod recovery {
         /// Called only after the workspace has confirmed persistence or discard.
         pub(crate) async fn release_native_result(&self, task: &TaskRecord) {
             if task.provider == "native" && task.kind != TaskKind::Batch
-                && (task.result_state == ResultState::Available
+                && ((task.result_state == ResultState::Available && task.upstream_settled)
                     || task.delivery_state == DeliveryState::Discarded
                     || task.status == TaskStatus::Cancelled && task.cancel_requested_at.is_some())
             {

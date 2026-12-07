@@ -20,23 +20,43 @@ namespace sd_cuda::sd_convrot {
         const size_t base = size_t(blockIdx.x) * K + (tid >> 4) * 256 + lane * 4;
         float mean = 0.f, inv_std = 1.f;
         if constexpr (Mode == Input::LayerNorm) {
-            // The original kernel reduces 1024 logical lanes. Replay each
-            // logical warp in the same order to keep FP32 sums identical.
-            static_assert(K == 2048);
-            __shared__ float2 sums[32];
+            if constexpr (K == 2048) {
+                // The original kernel reduces 1024 logical lanes. Replay each
+                // logical warp in the same order to keep FP32 sums identical.
+                __shared__ float2 sums[32];
 #pragma unroll
-            for (int i = tid; i < 1024; i += threads) {
-                const float a = src[size_t(blockIdx.x) * K + i];
-                const float b = src[size_t(blockIdx.x) * K + i + 1024];
-                float2 pair = warp_reduce_sum(make_float2(a + b, __fmaf_rn(b, b, __fmul_rn(a, a))));
+                for (int i = tid; i < 1024; i += threads) {
+                    const float a = src[size_t(blockIdx.x) * K + i];
+                    const float b = src[size_t(blockIdx.x) * K + i + 1024];
+                    float2 pair = warp_reduce_sum(make_float2(a + b, __fmaf_rn(b, b, __fmul_rn(a, a))));
+                    if ((tid & 31) == 0)
+                        sums[i >> 5] = pair;
+                }
+                __syncthreads();
+                const float2 total = warp_reduce_sum(sums[tid & 31]);
+                mean = total.x / K;
+                const float variance = total.y / K - mean * mean;
+                inv_std = rsqrtf(variance + eps);
+            } else {
+                __shared__ float2 sums[threads / 32];
+                float sx = 0.f, sx2 = 0.f;
+                const float4* row4 = reinterpret_cast<const float4*>(src + size_t(blockIdx.x) * K);
+#pragma unroll
+                for (int i = tid; i < K / 4; i += threads) {
+                    const float4 a = row4[i];
+                    sx += (a.x + a.y) + (a.z + a.w);
+                    sx2 += __fmaf_rn(a.x, a.x, __fmaf_rn(a.y, a.y, __fmaf_rn(a.z, a.z, __fmul_rn(a.w, a.w))));
+                }
+                float2 warp_sum = warp_reduce_sum(make_float2(sx, sx2));
                 if ((tid & 31) == 0)
-                    sums[i >> 5] = pair;
+                    sums[tid >> 5] = warp_sum;
+                __syncthreads();
+                const int w = tid & 31;
+                const float2 total = warp_reduce_sum(w < threads / 32 ? sums[w] : make_float2(0.f, 0.f));
+                mean = total.x / K;
+                const float variance = total.y / K - mean * mean;
+                inv_std = rsqrtf(variance + eps);
             }
-            __syncthreads();
-            const float2 total = warp_reduce_sum(sums[tid & 31]);
-            mean = total.x / K;
-            const float variance = total.y / K - mean * mean;
-            inv_std = rsqrtf(variance + eps);
         }
         if constexpr (Mode == Input::RmsNorm) {
             // MOSS reduces three elements per logical lane, in this order.

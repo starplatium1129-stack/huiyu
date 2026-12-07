@@ -25,12 +25,12 @@ const DATA_SHARDS=new Set(['catalog','blueprints','popular','references','scenes
 const CATALOG_PROJECTED_DATA=new Set(['characters.json','popular-characters.json','scene-blueprints.json','curation.json','tags.json','tags-dictionary.json','loras.json','scenes.json','scenes-nene.json','scenes-natsume.json','scenes-shared.json','scenes-core.json','scenes-index.json']);
 const OFFLINE_TOOLS = ['Install-OfflineResources.cmd', 'offline-resource-assistant.ps1', 'install-offline-resources.ps1', 'offline-resource-job.ps1'];
 const TOOLS=new Set(['nav.js','theme.js','local-status.js','translate-zh-ja.py','voxcpm-server.py','install-translation-model.ps1', ...OFFLINE_TOOLS]);
-const INTERROGATE_TOOLS=new Set(['pixai_worker.py','pixai-manifest.json']);
+const INTERROGATE_TOOLS=new Set(['pixai-manifest.json']);
 const ADAPTER_TOOLS=['adapter_worker.py','adapter_identity.py','adapter_loading.py','adapter_contract.py','adapter_video.py','adapter_media.py','adapter-models.json','managed-adapter-runtime.windows-x64.json','managed-sdcpp-runtime.windows-x64.json','managed-ort-runtime.windows-x64.json','managed-adapter-models.json','managed-image-resources.json','managed-auxiliary-models.json','requirements-adapters.txt','resident_adapters.py','qwen_prefix_cache.py','native_memory.py','krea_style.py',
   'krea_adapter.py','krea_transport.py','krea_fp8.py','krea_int8.py','import_krea_int8.py','video_memory.py','wan_pipeline.py','import_wan.py','wan22-import.json','import_h3.py','h3_packed.py','h3_sparse.py','h3_modulation.py','h3_rotary.py','h3_text.py','h3_vae.py','h3_dwd.py','h3_piflow.py',
   'native_attention.py','video_acceleration.py','wan_motion.py','longcat_avatar.py','requirements-longcat-avatar.txt','mapped_weights.py','mapped_residency.py','wddm_budget.py','moss_adapter.py','moss_pipeline.py','moss_transformer.py','moss_fused.py','moss_preview.py','moss_spectrum.py','moss_execution.py','moss_int8.py','moss_text.py','moss_upscale.py','MOSS-LICENSE','SPECTRUM-LICENSE',
-  'manga_worker.py','manga_contract.py','manga_screen.py','manga-screen.json','requirements-manga.txt','MANGASCREEN_LICENSE.txt',
-  'manga_models.py','manga_cache.py','manga_line_model.py','qwen_manga_int8.py','qwen_manga_encoder.py','qwen_manga_euler.py','qwen_manga_vae.py','MANGALINE_LICENSE.txt','requirements-manga-models.txt',
+  'manga-screen.json','MANGASCREEN_LICENSE.txt','MANGALINE_LICENSE.txt',
+  'qwen_manga_int8.py','qwen_manga_encoder.py','qwen_manga_euler.py','qwen_manga_vae.py',
   'musetalk_native.py','musetalk_ink.py','prepare_musetalk.py','studio_export.py','studio_export_media.py','studio_export_process.py','studio_export_enhance.py','studio_export_assets.py'];
 const INFERENCE_TOOLS=new Set(['anima_cuda_rope.py','anima_rope_sm89.cubin','anima_rocm_fused.py','anima_qk_gfx1150.co','anima_composition.py','anima_lllite.py','anima_regions.py','worker.py','anima_validation.py','worker_lifecycle.py','anima_cache.py','anima_local_cache.py','qwen_tokenizer.py','anima_loader.py','anima_dependencies.py','anima_device.py','anima_execution.py','anima_memory.py','anima_vae.py','anima_tiling.py','MASK_PROCESSING_LICENSE.txt','resident_anima.py','resident_benchmark.py','anima_text_cache.py','anima_lora.py','anima_lora_fusion.py','native_hash.py','native_upload.py','locked_identity.py','anima_acceleration.py','anima_fused.py','anima_sampling.py','anima_res_scheduler.py','anima_refinement.py','anima_postprocess.py','anima_prompt_weights.py','anima_upscale.py','RCAS_LICENSE.txt','REMACRI_LICENSE.txt','inference_metrics.py','masked_anima.py','clipseg_mask.py','anima_conversion.py','anima_conversion_profile.py','ANIMA_CONVERSION_LICENSE.txt','teacache_anima.py','teacache_profile.py','teacache_calibration.py','teacache_calibration_report.py','TEACACHE_LICENSE.txt','requirements.txt','runtime-manifest.json','managed-runtime.windows-x64.json','managed-models.json']);
 function includeTools(parts:string[],file:string):boolean {
@@ -150,9 +150,23 @@ function stageSdCppAdaLibrary(root: string, gateway: string, io: StagingIO, logg
   const targetDir = path.join(gateway, 'tools/inference/sdcpp-ada');
   io.directory(targetDir);
   io.copy(matched, path.join(targetDir, 'stable-diffusion.dll'));
-  io.copy(safe.resolveSafe(root, 'tools/inference/sdcpp-ada/SDCPP-LICENSE.txt'), path.join(targetDir, 'SDCPP-LICENSE.txt'));
   logger(`[stage] sdcpp-ada -> gateway/tools/inference/sdcpp-ada/stable-diffusion.dll (${expectedSha.slice(0, 12)})`);
 }
+function stageSdCppPngServer(root: string, gateway: string, io: StagingIO) {
+  const dir = 'tools/inference/sdcpp-ada';
+  const pin = fs.readFileSync(safe.resolveSafe(root, `${dir}/sd-server-png.sha256`), 'utf8').trim();
+  const rel = `${dir}/sd-server-png.exe`;
+  const entry = safe.fileEntry(root, rel);
+  if (!/^[a-f0-9]{64}$/.test(pin) || entry.status !== 'file' || entry.sha256 !== pin) {
+    throw Error('Missing or mismatched pinned sd.cpp PNG server');
+  }
+  io.directory(path.join(gateway, dir));
+  io.copy(safe.resolveSafe(root, rel), path.join(gateway, rel));
+  // Both the PNG server and the optional Ada DLL share the sd.cpp license.
+  io.copy(safe.resolveSafe(root, `${dir}/SDCPP-LICENSE.txt`), path.join(gateway, dir, 'SDCPP-LICENSE.txt'));
+  io.copy(safe.resolveSafe(root, `${dir}/png-server/THIRD_PARTY_LICENSES.txt`), path.join(gateway, dir, 'PNG-LICENSE.txt'));
+}
+
 function stageQqSdk(root: string, gateway: string, io = directIO) {
   const qq = path.join(gateway, 'qq-sdk');
   const modules = path.join(qq, 'node_modules');
@@ -251,6 +265,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     stageQqSdk(root, gateway, io);
     stageDesktopCli(root, gateway, io, local);
     stageSdCppAdaLibrary(root, gateway, io, logger);
+    stageSdCppPngServer(root, gateway, io);
     io.copy(safe.resolveSafe(root, 'desktop-tauri/src-tauri/installer/generated/HuiyuResourceCleanup.exe'), path.join(gateway, 'installer-resource-cleanup.exe'));
     for (const source of ENTRIES) {
       const from = safe.resolveSafe(root, source);
@@ -279,7 +294,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       logger(`[stage] ${source} -> gateway/${source}`);
     }
     const scripts = path.join(gateway, 'scripts/lib'); io.directory(scripts);
-    for (const name of ['managed-comfyui.ps1', 'managed-voice.ps1', 'prepare-ai-environment.ps1', 'prepare-native-runtime.ps1', 'install-native-runtime.py', 'prepare-pixai-runtime.py']) io.copy(safe.resolveSafe(root, `scripts/lib/${name}`), path.join(scripts, name));
+    for (const name of ['managed-comfyui.ps1', 'managed-voice.ps1', 'prepare-ai-environment.ps1', 'prepare-native-runtime.ps1', 'install-native-runtime.py']) io.copy(safe.resolveSafe(root, `scripts/lib/${name}`), path.join(scripts, name));
     const inferencePrep = path.join(gateway, 'scripts/maintenance'); io.directory(inferencePrep);
     for (const name of ['prepare-inference.py', 'inspect-anima-checkpoint.py', 'convert-anima-checkpoint.py', 'calibrate-anima-teacache.py', 'import-anima-directory.py']) io.copy(safe.resolveSafe(root, `scripts/maintenance/${name}`), path.join(inferencePrep, name));
     if (incremental) {

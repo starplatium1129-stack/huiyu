@@ -147,9 +147,15 @@ export function useAnimaSession(options: AnimaSessionOptions) {
       : familyModels
     const provider: 'native' | 'comfy' = data.provider === 'native' ? 'native' : 'comfy'
     const providerChanged = state.value.provider !== provider
-    const modelIdCurrent = visibleModels.some(model => model.id === state.value.modelId && (!providerChanged || model.available))
-      ? state.value.modelId
-      : (visibleModels.find(model => model.available)?.id || visibleModels[0]?.id || '')
+    const current = state.value.modelId
+    const freshAnima = family === 'anima' && provider === 'native' && !state.value.provider
+      && !savedSettings && settingsRevision === 0 && current === INITIAL_STATE.modelId
+    const nativeDefault = freshAnima
+      ? visibleModels.find(model => model.available && model.id === `${current}-sdcpp`)?.id
+      : undefined
+    const modelIdCurrent = nativeDefault ?? (visibleModels.some(model => model.id === current && (!providerChanged || model.available))
+      ? current
+      : (visibleModels.find(model => model.available)?.id || visibleModels[0]?.id || ''))
     const endfield = popular ? endfieldAnimaBinding(popularCharacterId, family, modelIdCurrent) : null
     const familyLoras = family === 'krea2' ? [] : popular
       ? loras.filter(lora => lora.id === endfield?.loraId) : loras

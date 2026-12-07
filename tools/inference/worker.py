@@ -345,8 +345,21 @@ def _generate(job, stream, select_placement, *, collect_teacache=False, teacache
     metrics.refinement["upscale"] = getattr(pipeline, "_huiyu_upscale_report", None)
     stage("saving")
     retain_limit = resident.png_limit if png_key is not None and cached_png is None else 0
-    output_report = load_mask_tools().save_png(result, job["outputPath"], retain_limit=retain_limit)
-    retained = output_report.pop("retainedPng", None)
+    png = None
+    if control is not None and _lifecycle().pipe_png_enabled(stream):
+        from io import BytesIO
+        save_started = time.perf_counter()
+        if isinstance(result, bytes):
+            png = result
+        else:
+            with BytesIO() as encoded:
+                load_mask_tools().write_png(result, encoded)
+                png = encoded.getvalue()
+        output_report = dict(outputSaveSeconds=time.perf_counter() - save_started, outputBytes=len(png))
+        retained = png if len(png) <= retain_limit else None
+    else:
+        output_report = load_mask_tools().save_png(result, job["outputPath"], retain_limit=retain_limit)
+        retained = output_report.pop("retainedPng", None)
     if control is not None:
         control.check()
     if retained is not None:
@@ -358,9 +371,15 @@ def _generate(job, stream, select_placement, *, collect_teacache=False, teacache
         memory_policy=pipeline._huiyu_memory.policy, component_reuse=getattr(pipeline, "_huiyu_component_reuse", ()))
     if png_key is not None:
         observation["resultReused"] = cached_png is not None
-    emit(stream, job["id"], "result", outputPath=job["outputPath"], modelReused=reused, nativeRuntime=observation,
-         **({"textCache": resident.text_cache.stats()} if resident is not None and cache_text else {}),
-         **({"teaCache": dict(tea.stats)} if tea is not None else {}))
+    report = dict(modelReused=reused, nativeRuntime=observation)
+    if resident is not None and cache_text:
+        report["textCache"] = resident.text_cache.stats()
+    if tea is not None:
+        report["teaCache"] = dict(tea.stats)
+    if png is not None:
+        _lifecycle().emit_png(stream, job["id"], png, **report)
+    else:
+        emit(stream, job["id"], "result", outputPath=job["outputPath"], **report)
     return tea_report
 
 

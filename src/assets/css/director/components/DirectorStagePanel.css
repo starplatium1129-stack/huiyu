@@ -32,9 +32,13 @@
     opacity:0;
   }
   .pb .stage-generation-feedback {
-    position:absolute; inset:auto var(--s-4) var(--s-4); z-index:calc(var(--z-raised) + 2);
-    color:var(--text-secondary); font-size:var(--fs-label-xs); text-align:center; pointer-events:none;
+    position:absolute; inset:auto var(--s-4) var(--s-4); z-index:calc(var(--z-raised) + 2); margin-inline:auto; inline-size:fit-content;
+    display:flex; align-items:center; gap:var(--s-2); padding:var(--s-2) var(--s-3);
+    border:1px solid var(--border-soft); border-radius:var(--r-md);
+    background:var(--bg-elevated); color:var(--text-secondary); font-size:var(--fs-label-xs); pointer-events:none;
   }
+  .pb .stage-generation-feedback span { overflow-wrap:anywhere; }
+  .pb .stage-generation-feedback[data-stopping] .archive-icon { color:var(--danger-text); }
   @media (prefers-reduced-motion: reduce) {
     :root:not([data-motion='full']) .pb .stage-swap-leave-active { transition:opacity var(--motion-hover) var(--ease-out); }
   }
@@ -46,7 +50,9 @@
 .pb.atelier-workspace .stage-content:has(.scene-reference) .atelier-canvas-illustration { @apply tw:hidden; }
 .pb.atelier-workspace .stage-content:has(.scene-reference) .stage-placeholder-title { @apply tw:text-body; }
 .pb .stage-result-status { @apply tw:inline-flex tw:items-center tw:gap-s-2; }
-.pb .stage-error-detail { @apply tw:block tw:max-h-[100px] tw:overflow-auto tw:mt-s-2; overflow-wrap:anywhere; }
+.pb .stage-error-detail { margin-top:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.pb .stage-error-detail summary { cursor:pointer; }
+.pb .stage-error-detail p { max-height:100px; overflow:auto; overflow-wrap:anywhere; }
 .pb .stage-placeholder.is-generating::after { z-index:var(--z-base); }
 
 /* Fit the frame to the actual image ratio so its shadow follows the work, not letterboxing. */
@@ -60,6 +66,15 @@
 }
 .pb .stage-feedback-enter-active,.pb .stage-feedback-leave-active { transition:opacity var(--motion-control) var(--ease-out); }
 .pb .stage-feedback-enter-from,.pb .stage-feedback-leave-to { opacity:0; }
+.pb .stage-result-arrival {
+  position:absolute; inset:var(--s-2); border:1px solid var(--accent); border-radius:var(--r-md);
+  pointer-events:none; animation:stage-result-arrival var(--motion-control) var(--ease-out) both;
+}
+@keyframes stage-result-arrival {
+  0% { opacity:.72; transform:scale(.99); }
+  38% { opacity:.54; transform:scale(1); }
+  100% { opacity:0; transform:scale(1); }
+}
 .pb.atelier-workspace .result-image-reveal.cg-image-reveal,
 .pb.atelier-workspace .result-image-reveal .result-image { background:transparent; border-radius:inherit; }
 .pb.atelier-workspace .result-image-wrap .image-compare-slider { border-radius:inherit; }

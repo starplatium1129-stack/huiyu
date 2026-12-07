@@ -200,20 +200,8 @@ impl Settings {
                 &self.engine
             })
     }
-    pub(crate) async fn validate_files(&self) -> Result<()> {
-        let settings = self.clone();
-        tokio::task::spawn_blocking(move || settings.validate_files_sync())
-            .await
-            .map_err(|_| {
-                ApiError::new(
-                    503,
-                    "NATIVE_RUNTIME_UNAVAILABLE",
-                    "独立推理运行文件读取未完成",
-                )
-            })?
-    }
     /// Anima's shipped helpers, without importing Python or checking weights/devices.
-    /// Adapter and manga runtimes keep their own explicit bundle declarations.
+    /// Python image and video adapters keep their own bundle declaration.
     pub(crate) async fn validate_anima_files(&self) -> Result<()> {
         let settings = self.clone();
         tokio::task::spawn_blocking(move || {

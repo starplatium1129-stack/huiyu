@@ -74,6 +74,14 @@ impl ControlService {
         Ok(())
     }
 
+    pub(crate) async fn managed_gpu_idle_for_prewarm(&self) -> bool {
+        !self.shutdown.is_cancelled()
+            && !self.voice.native_ready()
+            && !self.voice.voxcpm_ready()
+            && !self.comfy_owned().await
+            && self.llama_process.lock().await.as_ref().is_none_or(|process| process.exited().is_ok_and(|status| status.is_some()))
+    }
+
     pub(super) fn active_inference(&self) -> Result<&Settings> {
         self.inference
             .as_ref()

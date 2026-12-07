@@ -5,6 +5,7 @@ import { beginUiFluidityNavigation, markUiFluidityNavigation } from '@/utils/uiF
 const target = shallowRef<RouteLocationNormalized | null>(null)
 const loading = ref(false)
 const pendingPath = computed(() => target.value?.path ?? '')
+const pendingTitle = computed(() => typeof target.value?.meta.title === 'string' ? target.value.meta.title : '页面')
 const intentPath = shallowRef('')
 const intentRoutePath = computed(() => intentPath.value.split(/[?#]/, 1)[0] || '')
 let navigationId: number | null = null
@@ -41,6 +42,7 @@ export function announceNavigationIntent(path: string): void {
 export function useNavigationFeedback() {
   return {
     pendingPath,
+    pendingTitle,
     intentRoutePath,
     loading: readonly(loading),
   }

@@ -1,0 +1,528 @@
+--- a/examples/server/async_jobs.h
++++ b/examples/server/async_jobs.h
+@@ -50,6 +50,20 @@
+ 
+ std::vector<sd_dgl_input_t> dgl_input_bindings(const std::vector<DglJobInput>& inputs);
+ 
++struct SinglePngResult {
++    SinglePngResult(SDImage image, std::string metadata, int quality);
++    std::shared_ptr<const std::vector<uint8_t>> encode(float strength) const;
++
++private:
++    std::vector<uint8_t> pixels;
++    uint32_t width, height, channels;
++    std::string metadata;
++    int quality;
++    mutable std::mutex mutex;
++    mutable float cached_strength = -1.0f;
++    mutable std::shared_ptr<const std::vector<uint8_t>> cached;
++};
++
+ struct AsyncGenerationJob {
+     std::string id;
+     AsyncJobKind kind     = AsyncJobKind::ImgGen;
+@@ -67,7 +81,8 @@
+     std::vector<DglJobInput> dgl_inputs;
+     bool dgl_allow_download = false;
+     json dgl_result_info;
+-    std::vector<std::string> result_images_b64;
++    std::shared_ptr<SinglePngResult> result_png;
++    std::vector<std::vector<uint8_t>> result_image_bytes;
+     json result_generation_info;
+     std::string result_media_b64;
+     std::string result_media_mime_type;
+@@ -106,7 +121,9 @@
+ size_t count_pending_jobs(const AsyncJobManager& manager);
+ std::string make_async_job_id(AsyncJobManager& manager);
+ bool cancel_queued_job(AsyncJobManager& manager, AsyncGenerationJob& job);
+-json make_async_job_json(const AsyncJobManager& manager, const AsyncGenerationJob& job);
++json make_async_job_json(const AsyncJobManager& manager, const AsyncGenerationJob& job,
++                         int after_preview = -1, int after_pass = -1,
++                         bool include_result = true, bool include_preview = true);
+ bool parse_native_job_request(const json& body, ServerRuntime& runtime, AsyncGenerationJob& job, std::string& error_message);
+ bool decode_native_job_control_video(ServerRuntime& runtime,
+                                      AsyncGenerationJob& job,
+@@ -114,7 +131,8 @@
+                                      const sd_ctx_opt_t* model_options = nullptr);
+ bool execute_img_gen_job(ServerRuntime& runtime,
+                          AsyncGenerationJob& job,
+-                         std::vector<std::string>& output_images,
++                         std::shared_ptr<SinglePngResult>& output_png,
++                         std::vector<std::vector<uint8_t>>& output_images,
+                          json& output_info,
+                          std::string& error_message);
+ bool execute_vid_gen_job(ServerRuntime& runtime,
+--- a/examples/server/async_jobs.cpp
++++ b/examples/server/async_jobs.cpp
+@@ -16,6 +16,33 @@
+ #include "common/media_io.h"
+ #include "common/resource_owners.hpp"
+ #include "model_catalog.h"
++#include "huiyu_rcas.h"
++#include "huiyu_job_poll.h"
++
++SinglePngResult::SinglePngResult(SDImage image, std::string metadata, int quality)
++    : pixels(image.data, image.data + size_t(image.width) * image.height * image.channel),
++      width(image.width), height(image.height), channels(image.channel),
++      metadata(std::move(metadata)), quality(quality) {}
++
++std::shared_ptr<const std::vector<uint8_t>> SinglePngResult::encode(float strength) const {
++    std::lock_guard<std::mutex> lock(mutex);
++    if (cached_strength != strength) {
++        const auto sharpened = strength > 0 ? huiyu::sharpen_rcas(pixels.data(), width, height, channels, strength)
++                                            : std::vector<uint8_t>{};
++        if (strength > 0 && sharpened.empty()) {
++            return {};
++        }
++        auto encoded = sharpened.empty()
++            ? encode_image_to_vector(EncodedImageFormat::PNG, pixels.data(), width, height, channels, metadata, quality)
++            : huiyu::encode_rgb_png(sharpened.data(), width, height, channels, metadata.empty() ? nullptr : metadata.c_str());
++        if (encoded.empty()) {
++            return {};
++        }
++        cached = std::make_shared<const std::vector<uint8_t>>(std::move(encoded));
++        cached_strength = strength;
++    }
++    return cached;
++}
+ 
+ class JobCancellationMonitor {
+     std::mutex mutex_;
+@@ -236,7 +263,7 @@
+     job.cancel_requested.store(true);
+     job.status       = AsyncJobStatus::Cancelled;
+     job.completed_at = unix_timestamp_now_ms();
+-    job.result_images_b64.clear();
++    job.result_image_bytes.clear();
+     job.result_generation_info = nullptr;
+     job.result_media_b64.clear();
+     job.result_media_mime_type.clear();
+@@ -248,7 +275,8 @@
+     return true;
+ }
+ 
+-json make_async_job_json(const AsyncJobManager& manager, const AsyncGenerationJob& job) {
++json make_async_job_json(const AsyncJobManager& manager, const AsyncGenerationJob& job,
++                         int after_preview, int after_pass, bool include_result, bool include_preview) {
+     json result;
+     result["id"]               = job.id;
+     result["kind"]             = async_job_kind_name(job.kind);
+@@ -288,7 +316,7 @@
+         }
+     }
+ 
+-    if (job.status == AsyncJobStatus::Completed) {
++    if (include_result && job.status == AsyncJobStatus::Completed) {
+         if (job.kind == AsyncJobKind::Dgl) {
+             result["result"] = job.dgl_result_info;
+         } else if (job.kind == AsyncJobKind::VidGen) {
+@@ -302,8 +330,18 @@
+             };
+         } else {
+             json images = json::array();
+-            for (size_t i = 0; i < job.result_images_b64.size(); ++i) {
+-                images.push_back({{"index", i}, {"b64_json", job.result_images_b64[i]}, {"generation_info", job.result_generation_info.at(i)}});
++            if (job.result_png) {
++                const auto png = job.result_png->encode(0.0f);
++                if (!png) {
++                    result["status"] = "failed";
++                    result["result"] = nullptr;
++                    result["error"] = {{"code", "encoding_failed"}, {"message", "PNG encoding failed"}};
++                    return result;
++                }
++                images.push_back({{"index", 0}, {"b64_json", base64_encode(*png)}, {"generation_info", job.result_generation_info.at(0)}});
++            }
++            for (size_t i = 0; i < job.result_image_bytes.size(); ++i) {
++                images.push_back({{"index", i}, {"b64_json", base64_encode(job.result_image_bytes[i])}, {"generation_info", job.result_generation_info.at(i)}});
+             }
+             result["result"] = {
+                 {"output_format", job.img_gen.output_format},
+@@ -313,7 +351,6 @@
+         result["error"] = nullptr;
+     } else if (job.status == AsyncJobStatus::Failed ||
+                job.status == AsyncJobStatus::Cancelled) {
+-        result["result"] = nullptr;
+         result["error"]  = {
+             {"code",
+              job.error_code.empty()
+@@ -321,14 +358,17 @@
+                  : job.error_code},
+             {"message", job.error_message},
+         };
+-    } else {
++        if (include_result) {
++            result["result"] = nullptr;
++        }
++    } else if (include_result) {
+         result["result"] = nullptr;
+         result["error"]  = nullptr;
+     }
+ 
+-    if (job.status == AsyncJobStatus::Generating) {
++    if (include_preview && job.status == AsyncJobStatus::Generating) {
+         std::lock_guard<std::mutex> lock(job.preview_mutex);
+-        if (!job.preview_b64.empty()) {
++        if (huiyu::new_preview(job.preview_step, job.preview_pass, after_preview, after_pass) && !job.preview_b64.empty()) {
+             result["preview"] = {
+                 {"pass", job.preview_pass},
+                 {"step", job.preview_step},
+@@ -369,7 +409,8 @@
+ 
+ bool execute_img_gen_job(ServerRuntime& runtime,
+                          AsyncGenerationJob& job,
+-                         std::vector<std::string>& output_images,
++                         std::shared_ptr<SinglePngResult>& output_png,
++                         std::vector<std::vector<uint8_t>>& output_images,
+                          json& output_info,
+                          std::string& error_message) {
+     output_info = json::array();
+@@ -404,6 +445,15 @@
+         encoded_format = EncodedImageFormat::WEBP;
+     }
+ 
++    // The result request selects the finishing pass. Keep the original RGB
++    // until then so each PNG variant is encoded directly from pixels.
++    if (num_results == 1 && encoded_format == EncodedImageFormat::PNG && results[0].data != nullptr) {
++        const std::string info = results.generation_info(0);
++        output_png = std::make_shared<SinglePngResult>(results[0],
++            job.img_gen.gen_params.embed_image_metadata ? info : "", job.img_gen.output_compression);
++        output_info.push_back(info);
++        return true;
++    }
+     update_job_progress(job, "encoding", "image", -1, 0, num_results, "images");
+     for (int i = 0; i < num_results; ++i) {
+         if (results[i].data == nullptr) {
+@@ -423,7 +473,7 @@
+         if (image_bytes.empty()) {
+             continue;
+         }
+-        output_images.push_back(base64_encode(image_bytes));
++        output_images.push_back(std::move(image_bytes));
+         output_info.push_back(results.generation_info(i));
+         update_job_progress(job, "encoding", "image", -1, i + 1, num_results, "images");
+     }
+@@ -858,7 +908,8 @@
+             update_job_progress(*job, "waiting");
+         }
+ 
+-        std::vector<std::string> output_images;
++        std::shared_ptr<SinglePngResult> output_png;
++        std::vector<std::vector<uint8_t>> output_images;
+         json output_info;
+         std::string output_media_b64;
+         std::string output_media_mime_type;
+@@ -870,7 +921,7 @@
+         bool ok                = false;
+ 
+         if (job->kind == AsyncJobKind::ImgGen) {
+-            ok = execute_img_gen_job(runtime, *job, output_images, output_info, error_message);
++            ok = execute_img_gen_job(runtime, *job, output_png, output_images, output_info, error_message);
+         } else if (job->kind == AsyncJobKind::VidGen) {
+             ok = execute_vid_gen_job(runtime,
+                                      *job,
+@@ -906,7 +957,8 @@
+                 job->error_message = "job cancelled by client";
+             } else if (ok) {
+                 job->status                 = AsyncJobStatus::Completed;
+-                job->result_images_b64      = std::move(output_images);
++                job->result_png              = std::move(output_png);
++                job->result_image_bytes      = std::move(output_images);
+                 job->result_generation_info = std::move(output_info);
+                 job->result_media_b64       = std::move(output_media_b64);
+                 job->result_media_mime_type = std::move(output_media_mime_type);
+@@ -919,7 +971,7 @@
+                 job->status        = AsyncJobStatus::Failed;
+                 job->error_code    = error_code;
+                 job->error_message = error_message.empty() ? "unknown generation error" : error_message;
+-                job->result_images_b64.clear();
++                job->result_image_bytes.clear();
+                 job->result_generation_info = nullptr;
+                 job->result_media_b64.clear();
+                 job->result_media_mime_type.clear();
+--- a/examples/server/routes_sdcpp.cpp
++++ b/examples/server/routes_sdcpp.cpp
+@@ -7,6 +7,8 @@
+ #include <utility>
+ 
+ #include "async_jobs.h"
++#include "huiyu_rcas.h"
++#include "huiyu_job_poll.h"
+ #include "common/common.h"
+ #include "common/resource_owners.hpp"
+ #include "model_catalog.h"
+@@ -595,8 +597,17 @@
+ 
+     routes.get(R"(/sdcpp/v1/jobs/([A-Za-z0-9_\-]+))", [runtime](const httplib::Request& req, httplib::Response& res) {
+         res.set_header("Cache-Control", "no-store");
++        const bool wants_png = req.get_param_value("result") == "png";
++        float strength = 0.0f;
++        if (req.has_param("rcas") &&
++            (!wants_png || req.get_param_value_count("rcas") != 1 ||
++             !huiyu::parse_rcas_strength(req.get_param_value("rcas"), strength))) {
++            res.status = 400;
++            res.set_content(R"({"error":"rcas requires result=png and a strength from 0 to 1"})", "application/json");
++            return;
++        }
+         AsyncJobManager& manager = *runtime->async_job_manager;
+-        std::lock_guard<std::mutex> lock(manager.mutex);
++        std::unique_lock<std::mutex> lock(manager.mutex);
+         purge_expired_jobs(manager);
+ 
+         std::string job_id = req.matches[1];
+@@ -613,7 +624,34 @@
+         }
+ 
+         res.status = 200;
+-        res.set_content(make_async_job_json(manager, *it->second).dump(), "application/json");
++        const auto& job = *it->second;
++        if (wants_png && job.status == AsyncJobStatus::Completed && job.result_png) {
++            const auto result = job.result_png;
++            lock.unlock();
++            const auto png = result->encode(strength);
++            if (!png) {
++                res.status = 500;
++                res.set_content(R"({"error":"PNG encoding failed"})", "application/json");
++                return;
++            }
++            if (strength > 0.0f) {
++                res.set_header("X-Huiyu-RCAS", "fp32-5point-v1");
++            }
++            res.set_content(reinterpret_cast<const char*>(png->data()), png->size(), "image/png");
++            return;
++        }
++        if (wants_png && job.kind == AsyncJobKind::ImgGen &&
++            job.status == AsyncJobStatus::Completed && job.img_gen.output_format == "png" &&
++            job.result_image_bytes.size() == 1) {
++            const auto& png = job.result_image_bytes.front();
++            res.set_content(reinterpret_cast<const char*>(png.data()), png.size(), "image/png");
++            return;
++        }
++        const auto cursor = huiyu::preview_cursor(req.get_param_value("after_preview"));
++        const auto after_pass = huiyu::preview_cursor(req.get_param_value("after_preview_pass"));
++        const bool status_only = req.get_param_value("result") == "status";
++        const bool include_preview = !status_only || req.get_param_value("preview") == "1";
++        res.set_content(make_async_job_json(manager, job, cursor, after_pass, !status_only, include_preview).dump(), "application/json");
+     });
+ 
+     routes.post(R"(/sdcpp/v1/jobs/([A-Za-z0-9_\-]+)/cancel)", [runtime](const httplib::Request& req, httplib::Response& res) {
+@@ -647,6 +685,7 @@
+         }
+ 
+         res.status = 200;
+-        res.set_content(make_async_job_json(manager, job).dump(), "application/json");
+-    });
+-}
++        const bool status_only = req.get_param_value("result") == "status";
++        res.set_content(make_async_job_json(manager, job, -1, -1, !status_only, !status_only).dump(), "application/json");
++    });
++}
+--- a/examples/server/main.cpp
++++ b/examples/server/main.cpp
+@@ -1,4 +1,5 @@
+ #include <cstdlib>
++#include <filesystem>
+ #include <iostream>
+ #include <mutex>
+ #include <stdexcept>
+@@ -70,7 +71,44 @@
+     log_print(level, log, svr_params->log_level, svr_params->color);
+ }
+ 
++#ifdef _WIN32
++static bool bind_verified_runtime() {
++    const wchar_t* supplied = _wgetenv(L"HUIYU_SDCPP_RUNTIME_DIR");
++    if (supplied == nullptr) {
++        return false;
++    }
++    const std::filesystem::path dir(supplied);
++    if (!dir.is_absolute() ||
++        !SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32 | LOAD_LIBRARY_SEARCH_USER_DIRS) ||
++        AddDllDirectory(dir.c_str()) == nullptr) {
++        return false;
++    }
++    constexpr DWORD flags = LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32 |
++                            LOAD_LIBRARY_SEARCH_USER_DIRS;
++    if (LoadLibraryExW((dir / L"stable-diffusion.dll").c_str(), nullptr, flags) == nullptr) {
++        return false;
++    }
++    const HMODULE ggml = LoadLibraryExW((dir / L"ggml.dll").c_str(), nullptr, flags);
++    if (ggml == nullptr) {
++        return false;
++    }
++    using LoadBackends = void (*)(const char*);
++    const auto load_backends = reinterpret_cast<LoadBackends>(GetProcAddress(ggml, "ggml_backend_load_all_from_path"));
++    if (load_backends == nullptr) {
++        return false;
++    }
++    load_backends(dir.u8string().c_str());
++    return true;
++}
++#endif
++
+ int main(int argc, const char** argv) {
++#ifdef _WIN32
++    if (!bind_verified_runtime()) {
++        std::cerr << "Cannot load the verified Huiyu sd.cpp runtime" << std::endl;
++        return EXIT_FAILURE;
++    }
++#endif
+     if (argc > 1 && std::string(argv[1]) == "--version") {
+         std::cout << version_string() << "\n";
+         return EXIT_SUCCESS;
+--- a/examples/server/CMakeLists.txt
++++ b/examples/server/CMakeLists.txt
+@@ -73,6 +73,7 @@
+     model_catalog.cpp
+     routes_models.cpp
+     async_jobs.cpp
++    huiyu_png.cpp
+     routes_index.cpp
+     routes_openai.cpp
+     routes_sdapi.cpp
+--- /dev/null
++++ b/examples/server/huiyu_rcas.h
+@@ -0,0 +1,74 @@
++#pragma once
++// Five-point RCAS, following the project's Rust FP32 implementation.
++// Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
++// MIT notice and provenance: tools/inference/RCAS_LICENSE.txt.
++
++#include <algorithm>
++#include <array>
++#include <charconv>
++#include <cmath>
++#include <cstdint>
++#include <string_view>
++#include <vector>
++
++namespace huiyu {
++std::vector<uint8_t> encode_rgb_png(const uint8_t* pixels, uint32_t width, uint32_t height,
++                                    uint32_t channels, const char* metadata);
++
++inline constexpr auto rgb_unit = [] {
++    std::array<float, 256> table{};
++    for (size_t i = 0; i < table.size(); ++i) {
++        table[i] = static_cast<float>(i) / 255.0f;
++    }
++    return table;
++}();
++
++inline bool parse_rcas_strength(std::string_view input, float& strength) {
++    if (input.empty()) {
++        return false;
++    }
++    const auto result = std::from_chars(input.data(), input.data() + input.size(), strength);
++    return result.ec == std::errc{} && result.ptr == input.data() + input.size() &&
++           std::isfinite(strength) && strength >= 0.0f && strength <= 1.0f;
++}
++
++inline std::vector<uint8_t> sharpen_rcas(const uint8_t* pixels, size_t width, size_t height,
++                                         size_t channels, float strength) {
++    if (width < 2 || height < 2 || (channels != 3 && channels != 4)) {
++        return {};
++    }
++    std::vector<uint8_t> output(pixels, pixels + width * height * channels);
++    const auto at = [&](size_t x, size_t y) { return pixels + (y * width + x) * channels; };
++    for (size_t y = 0; y < height; ++y) {
++        const size_t north = y == 0 ? 1 : y - 1;
++        const size_t south = y + 1 == height ? y - 1 : y + 1;
++        for (size_t x = 0; x < width; ++x) {
++            const size_t west = x == 0 ? 1 : x - 1;
++            const size_t east = x + 1 == width ? x - 1 : x + 1;
++            float center[3], neighbors[3];
++            float lobe = 0.0f;
++            for (size_t i = 0; i < 3; ++i) {
++                center[i] = rgb_unit[at(x, y)[i]];
++                const float n = rgb_unit[at(x, north)[i]];
++                const float s = rgb_unit[at(x, south)[i]];
++                const float e = rgb_unit[at(east, y)[i]];
++                const float w = rgb_unit[at(west, y)[i]];
++                const float low = std::min({center[i], n, s, e, w});
++                const float high = std::max({center[i], n, s, e, w});
++                const float dark_limit = -low / (4.0f * high + 1e-6f);
++                const float light_limit = -(1.0f - high) / (4.0f * (1.0f - low) + 1e-6f);
++                lobe = std::min(lobe, std::max(dark_limit, light_limit));
++                neighbors[i] = ((n + s) + e) + w;
++            }
++            lobe = std::clamp(lobe * strength, -0.1875f, 0.0f);
++            const float normalize = 1.0f / (1.0f + 4.0f * lobe);
++            uint8_t* pixel = output.data() + (y * width + x) * channels;
++            for (size_t i = 0; i < 3; ++i) {
++                const float value = (center[i] + neighbors[i] * lobe) * normalize;
++                pixel[i] = static_cast<uint8_t>(std::round(std::clamp(value, 0.0f, 1.0f) * 255.0f));
++            }
++        }
++    }
++    return output;
++}
++}  // namespace huiyu
+--- /dev/null
++++ b/examples/server/huiyu_png.cpp
+@@ -0,0 +1,44 @@
++// Use the bundled STB PNG filters with miniz's dynamic Deflate blocks.
++#include "huiyu_rcas.h"
++
++#include <cstdlib>
++#include <limits>
++#include <memory>
++
++#define MINIZ_NO_ARCHIVE_APIS
++#define MINIZ_NO_STDIO
++#define MINIZ_NO_ZLIB_COMPATIBLE_NAMES
++#include "miniz.h"
++
++static unsigned char* png_deflate(unsigned char* data, int length, int* written, int) {
++    size_t size = 0;
++    constexpr int level = 2;
++    const auto flags = tdefl_create_comp_flags_from_zip_params(level, 15, MZ_DEFAULT_STRATEGY);
++    auto* compressed = static_cast<unsigned char*>(tdefl_compress_mem_to_heap(data, length, &size, flags));
++    if (size > std::numeric_limits<int>::max()) {
++        std::free(compressed);
++        return nullptr;
++    }
++    *written = static_cast<int>(size);
++    return compressed;
++}
++
++#define STB_IMAGE_WRITE_STATIC
++#define STB_IMAGE_WRITE_IMPLEMENTATION
++#define STBIW_ZLIB_COMPRESS png_deflate
++#include "stb_image_write.h"
++
++std::vector<uint8_t> huiyu::encode_rgb_png(const uint8_t* pixels, uint32_t width, uint32_t height,
++                                           uint32_t channels, const char* metadata) {
++    if (!pixels || !width || !height || (channels != 3 && channels != 4) ||
++        (uint64_t(width) * channels + 1) * height > std::numeric_limits<int>::max()) {
++        return {};
++    }
++    int length = 0;
++    std::unique_ptr<unsigned char, decltype(&std::free)> png(
++        stbi_write_png_to_mem(pixels, 0, width, height, channels, &length, metadata), std::free);
++    if (!png) {
++        return {};
++    }
++    return std::vector<uint8_t>(png.get(), png.get() + length);
++}
+--- /dev/null
++++ b/examples/server/huiyu_job_poll.h
+@@ -0,0 +1,20 @@
++#pragma once
++
++#include <charconv>
++#include <string_view>
++
++namespace huiyu {
++inline int preview_cursor(std::string_view text) {
++    if (text.empty()) {
++        return -1;
++    }
++    int step = -1;
++    const auto end = text.data() + text.size();
++    const auto result = std::from_chars(text.data(), end, step);
++    return result.ec == std::errc{} && result.ptr == end && step >= 0 ? step : -1;
++}
++
++inline bool new_preview(int step, int pass, int after_step, int after_pass) {
++    return (after_pass >= 0 && pass != after_pass) || step > after_step;
++}
++}  // namespace huiyu

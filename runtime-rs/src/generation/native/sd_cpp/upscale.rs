@@ -3,8 +3,9 @@ use super::*;
 use tokio::io::{AsyncRead, AsyncReadExt};
 
 pub(in super::super) const REVISION: &str = "sd-cpp-esrgan-v1";
-pub(in super::super) const ULTRASHARP_SHA256: &str =
+pub(crate) const ULTRASHARP_SHA256: &str =
     "a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c4021fe01";
+pub(crate) const ULTRASHARP_BYTES: u64 = 66_961_958;
 const MAX_WEIGHT_BYTES: u64 = 256 * 1024 * 1024;
 const MAX_SOURCE_SIDE: u32 = 2048;
 const MAX_TARGET_SIDE: u32 = 3072;
@@ -18,6 +19,7 @@ pub(super) struct UpscaleRequest<'a> {
     pub output: &'a Path,
     pub target: (u32, u32),
     pub moss_scale: Option<f64>,
+    pub source_dimensions: Option<(u32, u32)>,
 }
 
 struct CliFiles {
@@ -33,6 +35,17 @@ enum Prepared {
         model: PathBuf,
         files: Arc<CliFiles>,
     },
+}
+
+pub(crate) fn verified_ultrasharp(root: &Path) -> Option<PathBuf> {
+    let path = root.join("upscale_models").join(resources::ULTRASHARP_FILE);
+    reject_reparse_chain(root, &path).ok()?;
+    let canonical = resources::ultrasharp(root)?;
+    if std::fs::metadata(&canonical).ok()?.len() != ULTRASHARP_BYTES {
+        return None;
+    }
+    acquire_file_lease(&canonical, ULTRASHARP_SHA256, &CancellationToken::new()).ok()?;
+    Some(canonical)
 }
 
 fn abort() -> ApiError {
@@ -239,6 +252,7 @@ pub(super) async fn run_esrgan_upscale(
     let source = request.source.to_owned();
     let output_path = request.output.to_owned();
     let moss_scale = request.moss_scale;
+    let source_dimensions = request.source_dimensions;
     {
         let mut state = job.state.lock().await;
         if state.status == "running" {
@@ -259,6 +273,7 @@ pub(super) async fn run_esrgan_upscale(
             let dimensions = (image.width(), image.height());
             if dimensions.0 > MAX_SOURCE_SIDE
                 || dimensions.1 > MAX_SOURCE_SIDE
+                || source_dimensions.is_some_and(|expected| expected != dimensions)
                 || moss_scale.is_some_and(|scale| !moss_dimensions_match(dimensions, target, scale))
             {
                 return Err(ApiError::new(

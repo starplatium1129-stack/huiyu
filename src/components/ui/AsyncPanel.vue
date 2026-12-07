@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, type Component, type ShallowRef } from 'vue'
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, watch, type Component, type ShallowRef } from 'vue'
 import { loadAsyncPanel, peekAsyncPanel, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
 import StudioOrbitSpinner from './StudioOrbitSpinner.vue'
 import StudioPageSkeleton from './StudioPageSkeleton.vue'
@@ -14,6 +14,13 @@ const initialComponent = peekAsyncPanel(props.loader, props.cacheKey)
 const panel: ShallowRef<Component | null> = shallowRef(initialComponent)
 const host = ref<HTMLElement | null>(null)
 const loading = ref(false), failed = ref(false), retried = ref(false)
+const showSpinner = ref(false)
+watch(loading, (pending, _, onCleanup) => {
+  showSpinner.value = false
+  if (!pending || props.skeleton) return
+  const timer = setTimeout(() => { showSpinner.value = active }, 180)
+  onCleanup(() => clearTimeout(timer))
+}, { flush: 'sync' })
 let available: Component | null = initialComponent, active = true, disposed = false
 
 async function load() {
@@ -47,7 +54,7 @@ onActivated(() => {
   if (available) panel.value = available
   else if (!failed.value) void load()
 })
-onDeactivated(() => { active = false })
+onDeactivated(() => { active = false; showSpinner.value = false })
 onBeforeUnmount(() => { disposed = true })
 </script>
 
@@ -58,7 +65,7 @@ onBeforeUnmount(() => { disposed = true })
       <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="`正在打开${label}…`" />
       <div v-else class="async-panel-feedback">
         <p v-if="failed" role="alert">{{ label }}{{ retried ? '仍未加载，请检查连接后重新载入应用。' : '暂未加载，请重新读取。' }}</p>
-        <p v-else class="async-panel-loading" role="status"><StudioOrbitSpinner />正在打开{{ label }}…</p>
+        <p v-else class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>正在打开{{ label }}…</p>
         <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? '重新载入应用' : '重新读取' }}</button>
       </div>
     </slot>
@@ -71,6 +78,7 @@ onBeforeUnmount(() => { disposed = true })
 .async-panel-feedback { display:grid; align-content:center; justify-items:start; min-height:180px; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--text-primary); }
 .async-panel-feedback p { margin:0; line-height:var(--lh-body); }
 .async-panel-loading { display:flex; align-items:center; gap:var(--s-3); }
+.async-panel-spinner-slot { display:block; flex:none; inline-size:40px; block-size:40px; }
 @media (forced-colors:active) { .async-panel:focus-visible { outline:2px solid Highlight; outline-offset:2px; box-shadow:none; } }
 </style>
 

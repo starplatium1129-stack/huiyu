@@ -106,8 +106,8 @@ pub(crate) fn prefers_sd_cpp(id: &str) -> bool {
     model(id).is_some_and(|spec| spec["preferSdCpp"] == true)
 }
 
-fn use_sd_cpp(id: &str, installed: bool, manga_screen: bool) -> bool {
-    !manga_screen && (is_sd_cpp_id(id) || prefers_sd_cpp(id) && installed)
+fn use_sd_cpp(id: &str, installed: bool) -> bool {
+    is_sd_cpp_id(id) || prefers_sd_cpp(id) && installed
 }
 
 #[derive(Clone, serde::Deserialize)]
@@ -353,7 +353,7 @@ pub(crate) fn anima_hires_dimensions(spec: &Value, width: u32, height: u32, scal
 fn sd_cpp_upscaler(root: &Path, name: &str) -> Option<PathBuf> {
     let (file, resource) = match name {
         "Remacri" => (resources::REMACRI_FILE, resources::remacri(root)),
-        "4x-UltraSharp" => (resources::ULTRASHARP_FILE, resources::ultrasharp(root)),
+        "4x-UltraSharp" => return super::sd_cpp::upscale::verified_ultrasharp(root),
         _ => return None,
     };
     let path = root.join("upscale_models").join(file);
@@ -489,18 +489,21 @@ pub(crate) fn model_issue(root: &Path, id: &str) -> Option<String> {
 }
 
 fn sd_cpp_files(root: &Path, id: &str) -> std::result::Result<(), String> {
+    checked_sd_cpp_model_dir(root, id).map(|_| ())
+}
+
+pub(crate) fn checked_sd_cpp_model_dir(root: &Path, id: &str) -> std::result::Result<PathBuf, String> {
     if detect_sd_cpp_runtime(root).is_none() {
         return Err("缺少原生 sd.cpp 执行器组件，请在控制室一键准备原生核心".into());
     }
-    if sd_cpp_model_dir(root, id).is_none() {
-        return Err(format!("模型根目录内缺少 {id} 的模型文件夹"));
-    }
+    let directory = sd_cpp_model_dir(root, id)
+        .ok_or_else(|| format!("模型根目录内缺少 {id} 的模型文件夹"))?;
     for asset in sd_cpp_assets(id).ok_or("缺少原生权重清单")? {
         if asset.resolve(root, id).is_none() {
             return Err(format!("原生权重缺失或长度不符，请准备 {}", asset.path));
         }
     }
-    Ok(())
+    Ok(directory)
 }
 
 fn pinned_files(base: &Path, model: &Value) -> std::result::Result<(), String> {
@@ -774,10 +777,8 @@ pub(crate) mod sd_cpp_test_files {
         let status = Status::new(&settings);
         assert_eq!(status.model(id)["available"], true);
         assert_eq!(status.model(id)["zeroPython"], true);
-        assert_eq!(status.manga_model(id)["available"], true);
-        assert_eq!(status.manga_model(id)["zeroPython"], true);
+        assert!(checked_sd_cpp_model_dir(models, id).is_ok());
         assert!(plan(&settings, input.clone(), None).await.unwrap().sd_cpp);
-        assert!(manga_plan(&settings, input.clone()).await.is_err());
 
         // An unlisted executable must make the runtime unavailable.
         std::fs::write(runner.join("extra.dll"), b"unexpected").unwrap();
@@ -829,7 +830,7 @@ pub(crate) mod sd_cpp_test_files {
         assert!(!python_plan.sd_cpp);
         assert_eq!(python_plan.settings.python, python);
         std::fs::remove_file(runner.join("extra.dll")).unwrap();
-        assert!(!manga_plan(&settings, input,).await.unwrap().sd_cpp);
+        assert!(checked_sd_cpp_model_dir(&settings.models_root, id).is_ok());
     }
 }
 
@@ -878,25 +879,17 @@ impl<'a> Status<'a> {
             .filter(|(id, spec)| {
                 spec["media"] == "image"
                     && self
-                        .issue(id, &self.settings.models_root.join(id), use_sd_cpp(id, self.sd_cpp_ready, false))
+                        .issue(id, &self.settings.models_root.join(id), use_sd_cpp(id, self.sd_cpp_ready))
                         .is_none()
             })
             .count()
-    }
-
-    pub(crate) fn model(&self, id: &str) -> Value {
-        self.model_for(id, false)
-    }
-
-    pub(crate) fn manga_model(&self, id: &str) -> Value {
-        self.model_for(id, !manga_sd_cpp_ready_with_runtime(self.settings, id, self.sd_cpp_ready))
     }
 
     pub(crate) fn h3_python_ready(&self, id: &str) -> bool {
         self.issue(id, &self.settings.models_root.join(id), false).is_none()
     }
 
-    fn model_for(&self, id: &str, manga_screen: bool) -> Value {
+    pub(crate) fn model(&self, id: &str) -> Value {
         let settings = self.settings;
         let Some(model) = model(id) else {
             return json!({"id":id,"available":false,"readiness":"unavailable", "validation":"待主力机验证",
@@ -906,7 +899,7 @@ impl<'a> Status<'a> {
         let h3_sd_steps = if id == H3_VIDEO {
             h3_sd_steps_for_runtime(&settings.models_root, self.sd_cpp_ready)
         } else { vec![] };
-        let zero_python = !h3_sd_steps.is_empty() || use_sd_cpp(id, self.sd_cpp_ready, manga_screen);
+        let zero_python = !h3_sd_steps.is_empty() || use_sd_cpp(id, self.sd_cpp_ready);
         let issue = if h3_sd_steps.is_empty() { self.issue(id, &path, zero_python) } else { None };
         let keyframe = model["family"] == "keyframe";
         let lora = model["lora"] == true;
@@ -923,6 +916,9 @@ impl<'a> Status<'a> {
             capabilities["teaCache"] = json!(true);
             capabilities["hires"] = json!(true);
             capabilities["hiresUpscalers"] = json!(hires_upscalers(&settings.models_root, true));
+            capabilities["hiresOnly"] = json!(true);
+            capabilities["rcas"] = json!(true);
+            capabilities["weightSyntax"] = json!(true);
             capabilities["mask"] = json!(true);
             capabilities["manualMask"] = json!(true);
             capabilities["automaticMask"] = json!(super::clipseg_onnx::available(&settings.models_root));
@@ -1001,35 +997,15 @@ impl<'a> Status<'a> {
 }
 pub(crate) async fn plan(
     settings: &Settings,
-    input: Value,
-    image: Option<super::InputFile>,
-) -> Result<Plan> {
-    plan_for(settings, input, image, false).await
-}
-
-pub(crate) async fn manga_plan(settings: &Settings, input: Value) -> Result<Plan> {
-    plan_for(settings, input, None, true).await
-}
-
-pub(crate) fn manga_sd_cpp_ready(settings: &Settings, id: &str) -> bool {
-    manga_sd_cpp_ready_with_runtime(settings, id, sd_cpp_runtime_ready(&settings.models_root))
-}
-
-fn manga_sd_cpp_ready_with_runtime(settings: &Settings, id: &str, installed: bool) -> bool {
-    id == "qwen-image-2.1-manga-int8" && installed
-        && sd_cpp_files(&settings.models_root, id).is_ok()
-}
-
-async fn plan_for(
-    settings: &Settings,
     mut input: Value,
     image: Option<super::InputFile>,
-    manga_screen: bool,
 ) -> Result<Plan> {
     let id = input["modelId"]
         .as_str()
         .ok_or_else(|| ApiError::invalid("缺少模型 ID"))?;
     let upscale = input["mossUpscaleScale"].is_number();
+    let anima_pixel_only = input["family"] == "anima" && input["hiresOnly"] == true
+        && input["hiresUpscaler"] == "Remacri";
     if !upscale && is_sd_cpp_id(id) && input["family"] == "moss-image" {
         if input["mossCompile"] == true {
             return Err(ApiError::invalid("免 Python MOSS 不需要 torch.compile（请保持 mossCompile=false）"));
@@ -1040,7 +1016,7 @@ async fn plan_for(
             return Err(ApiError::invalid("免 Python MOSS 仅支持 off 或 spectrum 缓存加速模式"));
         }
     }
-    let installed = !manga_screen && (upscale || prefers_sd_cpp(id)) && sd_cpp_runtime_ready(&settings.models_root);
+    let installed = (upscale || prefers_sd_cpp(id)) && sd_cpp_runtime_ready(&settings.models_root);
     let h3_steps = if id == H3_VIDEO && h3_sd_compatible(&input)
         && (input["nativeAdapterVersion"].is_null() || input["nativeModelFormat"] == H3_SD_FORMAT)
     {
@@ -1049,7 +1025,7 @@ async fn plan_for(
     if input["nativeModelFormat"] == H3_SD_FORMAT && h3_steps.is_none() {
         return Err(ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", "所选 MiniMax H3 原生 Turbo 权重或执行器未就绪"));
     }
-    let zero_python = (upscale && installed) || h3_steps.is_some() || use_sd_cpp(id, installed, manga_screen);
+    let zero_python = (upscale && installed) || h3_steps.is_some() || use_sd_cpp(id, installed);
     let adapter = if zero_python {
         settings.clone()
     } else {
@@ -1084,7 +1060,9 @@ async fn plan_for(
             })?;
             return Ok((root, Some(remacri), None));
         }
-        let path = if zero_python && h3_steps.is_none() {
+        let path = if anima_pixel_only && zero_python {
+            Some(root.clone())
+        } else if zero_python && h3_steps.is_none() {
             sd_cpp_model_dir(&root, &model_id)
         } else {
             within(&root, &root.join(&model_id))
@@ -1095,7 +1073,7 @@ async fn plan_for(
                 format!("模型根目录内缺少 {model_id} 的模型文件夹"),
             )
         })?;
-        let issue = if h3_steps.is_some() { None }
+        let issue = if h3_steps.is_some() || (anima_pixel_only && zero_python) { None }
             else if zero_python { sd_cpp_files(&root, &model_id).err() }
             else { model_issue(&path, &model_id) };
         if let Some(issue) = issue {
@@ -1135,6 +1113,10 @@ async fn plan_for(
         };
         input["hiresUpscaler"] = json!(selected);
         input["superResModel"] = json!(upscale_model_path.as_deref().and_then(Path::file_name).and_then(|name| name.to_str()));
+        if selected == "4x-UltraSharp" {
+            input["hiresSampler"] = json!("euler");
+            input["hiresScheduler"] = json!("normal");
+        }
     }
     let mask_model_dir = if zero_python && input["family"] == "anima" && input["maskPrompt"].is_string() {
         if !super::clipseg_onnx::available(&adapter.models_root) {
@@ -1146,7 +1128,6 @@ async fn plan_for(
         None
     };
     Ok(Plan {
-        manga_rust: false,
         sd_cpp: zero_python,
         input: input.into(),
         settings: adapter,

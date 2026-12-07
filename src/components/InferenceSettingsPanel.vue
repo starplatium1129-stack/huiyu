@@ -301,62 +301,62 @@
           </form>
         </details>
 
-        <details class="inference-drawer" :open="advancedOpen" @toggle="advancedOpen = ($event.target as HTMLDetailsElement).open">
+        <details class="inference-drawer inference-resource-drawer" :open="advancedOpen" @toggle="advancedOpen = ($event.target as HTMLDetailsElement).open">
           <StudioDisclosureSummary>
             <span>本机资源与路径</span>
             <span v-if="resourceSummaryMeta" class="inference-summary-meta">{{ resourceSummaryMeta }}</span>
           </StudioDisclosureSummary>
           <div class="inference-drawer-body" data-disclosure-content>
-            <div v-if="discovery" class="inference-reuse" aria-labelledby="inference-reuse-title">
-              <div class="inference-reuse-head">
-                <div>
-                  <h4 id="inference-reuse-title">已扫描本机资源</h4>
-                  <p class="inference-counts">{{ discovery.modelCount }} 底模 · {{ discovery.loraCount }} LoRA</p>
-                </div>
-                <div class="inference-inline-actions">
-                  <button class="btn btn-quiet btn-sm" type="button" :disabled="blocked || loading || saving || setupBusy" @click="refresh">重新扫描</button>
-                  <button class="btn btn-primary btn-sm" type="button" :disabled="blocked || loading || saving || setupBusy || dirty || !discovery.canAdopt || !adoptionChanges" @click="adoptSettings">
-                    {{ saving ? '保存中…' : !discovery.canAdopt ? '待补齐' : adoptionChanges ? '采用路径' : '已采用' }}
-                  </button>
-                </div>
+            <section v-if="discovery" class="inference-scan" aria-labelledby="inference-reuse-title">
+              <div class="inference-scan-copy">
+                <h4 id="inference-reuse-title">本机扫描</h4>
+                <span class="inference-chip">{{ discovery.modelCount }} 底模</span>
+                <span class="inference-chip">{{ discovery.loraCount }} LoRA</span>
               </div>
-              <p v-if="discovery.missing.length" class="inference-missing">尚缺：{{ discovery.missing.join(' · ') }}</p>
-            </div>
-
-            <section v-if="discovery?.pythonCandidates?.length" class="inference-reuse" aria-labelledby="inference-python-title">
-              <h4 id="inference-python-title">复用可选高阶 Python 扩展</h4>
-              <p class="inference-missing">采用后重启运行时。仅采用您信任的环境。</p>
-              <div v-for="candidate in discovery.pythonCandidates" :key="candidate.python" class="inference-reuse-head">
-                <div class="inference-address">
-                  <code>{{ candidate.python }}</code>
-                  <span class="inference-missing">
-                    {{ candidate.anima && candidate.adapters ? 'Anima · 图像与视频适配器' : candidate.anima ? 'Anima' : candidate.adapters ? '图像与视频适配器' : '已找到 CUDA PyTorch，尚缺匹配的扩展依赖' }}
-                  </span>
-                </div>
-                <button v-if="candidate.anima || candidate.adapters" class="btn btn-quiet btn-sm" type="button"
-                  :disabled="blocked || loading || saving || setupBusy || dirty || !canAdoptPython(candidate)" @click="adoptPython(candidate)">
-                  采用此 Python
+              <div class="inference-inline-actions">
+                <button class="btn btn-quiet btn-sm" type="button" :disabled="blocked || loading || saving || setupBusy" @click="refresh">重新扫描</button>
+                <button class="btn btn-primary btn-sm" type="button" :disabled="blocked || loading || saving || setupBusy || dirty || !discovery.canAdopt || !adoptionChanges" @click="adoptSettings">
+                  {{ saving ? '保存中…' : !discovery.canAdopt ? '待补齐' : adoptionChanges ? '采用路径' : '已采用' }}
                 </button>
               </div>
+              <p v-if="discovery.missing.length" class="inference-missing">尚缺：{{ discovery.missing.join(' · ') }}</p>
             </section>
 
             <form class="inference-path-grid" aria-label="本机绝对路径" @submit.prevent="saveSettings">
-              <div v-for="field in pathFields" :key="field.key" class="inference-field">
-                <label :for="`inference-${field.key}`">
-                  <span>{{ field.label }}</span>
-                  <span v-if="diagnostics" class="inference-dot" :data-ok="diagnostics.files[field.key]">
-                    {{ diagnostics.files[field.key] ? '就绪' : '缺失' }}
-                  </span>
-                </label>
-                <input :id="`inference-${field.key}`" v-model="draft[field.key]" class="input input-mono" type="text"
-                  :disabled="controlsLocked || isOverridden(field.key)" spellcheck="false" autocomplete="off" />
-              </div>
-              <div class="inference-field inference-paths">
-                <label for="inference-adapter-python">适配器 Python（MOSS / Krea / Qwen / 视频）</label>
-                <input id="inference-adapter-python" v-model="draft.adapterPython" class="input input-mono" type="text"
-                  :disabled="controlsLocked || isOverridden('adapterPython')" spellcheck="false" autocomplete="off" />
-              </div>
+              <fieldset v-for="group in pathGroups" :key="group.title" class="inference-path-card">
+                <legend>{{ group.title }}</legend>
+                <div v-for="field in group.fields" :key="field.key" class="inference-field">
+                  <label :for="field.id">
+                    <span>{{ field.label }}</span>
+                    <span v-if="diagnostics && field.key !== 'adapterPython'" class="inference-dot" :data-ok="diagnostics.files[field.key]">
+                      {{ diagnostics.files[field.key] ? '就绪' : '缺失' }}
+                    </span>
+                  </label>
+                  <input :id="field.id" v-model="draft[field.key]" class="input input-mono" type="text"
+                    :disabled="controlsLocked || isOverridden(field.key)" spellcheck="false" autocomplete="off" />
+                </div>
+              </fieldset>
+              <button v-if="pathDirty" class="inference-path-save btn btn-primary btn-sm" type="submit" :disabled="controlsLocked">
+                {{ saving ? '保存中…' : '保存设置' }}
+              </button>
             </form>
+
+            <details v-if="discovery?.pythonCandidates?.length" class="inference-python-reuse">
+              <StudioDisclosureSummary>使用已有 Python 环境</StudioDisclosureSummary>
+              <div class="inference-python-list" data-disclosure-content>
+                <p class="inference-missing">仅采用信任的环境。采用后重启运行时。</p>
+                <div v-for="candidate in discovery.pythonCandidates" :key="candidate.python" class="inference-python-row">
+                  <div class="inference-address">
+                    <strong>{{ candidate.anima && candidate.adapters ? 'Anima · 图像与视频适配器' : candidate.anima ? 'Anima' : candidate.adapters ? '图像与视频适配器' : 'CUDA PyTorch · 缺少扩展依赖' }}</strong>
+                    <code>{{ candidate.python }}</code>
+                  </div>
+                  <button v-if="candidate.anima || candidate.adapters" class="btn btn-quiet btn-sm" type="button"
+                    :disabled="blocked || loading || saving || setupBusy || dirty || !canAdoptPython(candidate)" @click="adoptPython(candidate)">
+                    采用此 Python
+                  </button>
+                </div>
+              </div>
+            </details>
           </div>
         </details>
 
@@ -725,11 +725,16 @@ const diagnosticsSummaryMeta = computed(() => {
   return ''
 })
 
-const pathFields = [
-  { key: 'modelsRoot', label: '模型根目录' },
-  { key: 'lorasRoot', label: 'LoRA 目录' },
-  { key: 'python', label: 'Anima Python' },
-  { key: 'worker', label: '推理 Worker' },
+const pathGroups = [
+  { title: '模型目录', fields: [
+    { key: 'modelsRoot', id: 'inference-modelsRoot', label: '模型根目录' },
+    { key: 'lorasRoot', id: 'inference-lorasRoot', label: 'LoRA 目录' },
+  ] },
+  { title: '推理环境', fields: [
+    { key: 'python', id: 'inference-python', label: 'Anima Python' },
+    { key: 'adapterPython', id: 'inference-adapter-python', label: '适配器 Python（MOSS / Krea / Qwen / 视频）' },
+    { key: 'worker', id: 'inference-worker', label: '推理 Worker' },
+  ] },
 ] as const
 
 onMounted(async () => { await refresh(); emit('ready') })
@@ -835,8 +840,10 @@ onMounted(async () => { await refresh(); emit('ready') })
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .inference-summary-meta + :deep(.studio-disclosure-chevron) { margin-inline-start: 0; }
+.inference-resource-drawer[open] .inference-summary-meta { display: none; }
+.inference-resource-drawer[open] .inference-summary-meta + :deep(.studio-disclosure-chevron) { margin-inline-start: auto; }
 .inference-drawer-body { display: grid; gap: var(--s-4); padding-block: var(--s-2) var(--s-3); }
-.inference-form, .inference-path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); padding-block: var(--s-2) var(--s-3); }
+.inference-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); padding-block: var(--s-2) var(--s-3); }
 .inference-field { display: grid; align-content: start; gap: var(--s-2); min-inline-size: 0; }
 .inference-field label { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); color: var(--text-primary); font-size: var(--fs-label-sm); }
 .inference-field input { width: 100%; min-inline-size: 0; }
@@ -848,11 +855,24 @@ onMounted(async () => { await refresh(); emit('ready') })
 .inference-key-row { display: flex; align-items: center; gap: var(--s-2); min-inline-size: 0; }
 .inference-key-row input { flex: 1 1 auto; }
 
-.inference-reuse { display: grid; gap: var(--s-2); padding: var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--bg-elevated); }
-.inference-reuse-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2); }
-.inference-reuse h4 { margin: 0; font-size: var(--fs-label-sm); color: var(--text-primary); }
-.inference-counts { margin: 2px 0 0; font-size: var(--fs-label-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.inference-scan, .inference-scan-copy, .inference-python-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
+.inference-scan, .inference-python-row { justify-content: space-between; }
+.inference-scan { padding: var(--s-2) var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--bg-elevated); }
+.inference-scan h4 { margin: 0 var(--s-1) 0 0; font-size: var(--fs-label-sm); }
+.inference-scan > .inference-missing { flex-basis: 100%; }
 .inference-missing { margin: 0; font-size: var(--fs-label-xs); color: var(--text-secondary); }
+.inference-path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.inference-path-card { display: grid; align-content: start; gap: var(--s-3); min-inline-size: 0; margin: 0; padding: var(--s-2) var(--s-4) var(--s-4); border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--bg-base); }
+.inference-path-card legend { padding-inline: var(--s-1); font-size: var(--fs-label-sm); font-weight: 600; }
+.inference-path-card .inference-dot { flex-shrink: 0; }
+.inference-path-card .inference-dot[data-ok='false'] { color: var(--warning-text); }
+.inference-path-save { grid-column: 1 / -1; justify-self: end; }
+.inference-python-reuse { border-block-start: 1px solid var(--border-soft); }
+.inference-python-reuse > :deep(summary) { color: var(--text-secondary); font-size: var(--fs-label-sm); }
+.inference-python-list { display: grid; gap: var(--s-2); padding-block: var(--s-2); }
+.inference-python-row { padding: var(--s-2) var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-sm); background: var(--bg-base); }
+.inference-python-row > .inference-address { flex: 1 1 18rem; font-size: var(--fs-label-sm); }
+.inference-python-row code { color: var(--text-secondary); font-size: var(--fs-label-xs); }
 
 .inference-deps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-2); }
 .inference-dep-item {
