@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_shower_steam_nude",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 775,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-07T07:20:00.000000000+00:00",
   "data": {
     "id": "rossy_arknights_r18_shower_steam_nude",
     "characterId": "rossy_arknights",
@@ -16,16 +16,18 @@
     "mood": "纯真欢快",
     "lighting": "淋浴间暖光灯透过水汽漫射",
     "timeOfDay": "夜晚",
-    "camera": "full body standing in shower, steam and water drops",
+    "camera": "intimate slightly low three-quarter angle inside the narrow steamy workshop shower stall as warm spray beads down her wet skin under diffused warm ceiling light, full body, depth of field",
     "outfitId": "nsfw_nude",
     "recommendedSize": "1152x1536",
     "sceneTags": [
       "shower_(place)",
+      "standing",
       "water_stream",
       "steam",
       "full_nude",
       "bare_skin",
-      "soapy"
+      "soapy",
+      "depth_of_field"
     ],
     "promptTokens": [
       "nude",
@@ -33,16 +35,20 @@
       "head back",
       "shower",
       "water droplets",
+      "wet hair",
       "steam",
-      "full body",
-      "adult",
-      "head tilted",
       "rubbing soap",
-      "warm light"
+      "warm diffused light",
+      "slightly low angle",
+      "three-quarter view",
+      "full body",
+      "depth of field"
     ],
-    "promptProse": "Adult Rossi tilts her head beneath the shower and rubs gel across her collarbone in the compact engineering-dorm stall. Warm shower light diffuses through the steam.",
+    "promptProse": "Framed from an intimate slightly low three-quarter perspective inside a narrow engineering-dorm shower stall at night, adult Rossi stands completely nude beneath the warm pouring showerhead, tilting her head back to toss her wet hair as soapy water droplets glide over her flushed skin through dense glowing steam.",
     "negativeTokens": [],
-    "coverageTags": [],
+    "coverageTags": [
+      "special_nsfw"
+    ],
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -52,7 +58,8 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": "",
-    "animaCaption": "She rubs shower gel across her collarbone in the compact stall."
+    "nsfwProse": "Standing fully nude in the warm shower stream with soapy water and glistening droplets tracing her bare breasts, pink nipples, slender waist, and smooth pussy.",
+    "animaCaption": "Framed from an intimate slightly low three-quarter angle inside the narrow engineering-dorm shower stall at night, adult Rossi stands nude beneath the warm showerhead, tilting her head back with wet hair and rubbing soap across her collarbone as water droplets glide over her flushed skin through glowing steam.",
+    "compositionIntent": "single"
   }
 }

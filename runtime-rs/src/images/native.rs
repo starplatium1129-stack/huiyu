@@ -708,6 +708,7 @@ mod tests {
         ] {
             let model = models.iter().find(|model| model["id"] == id).unwrap();
             assert_eq!(model["capabilities"]["lora"], enabled);
+            assert_eq!(model["capabilities"]["characterIdentity"], enabled);
             assert_eq!(compatible.contains(&json!(id)), enabled);
             raw["modelId"] = json!(id);
             assert_eq!(native_adapters::validate(&raw, "anima").is_ok(), enabled);
@@ -715,6 +716,49 @@ mod tests {
         raw["loraId"] = Value::Null;
         raw["prompt"] = json!("art <lora:arcane_anima_v2:0.8>");
         assert!(native_adapters::validate(&raw, "anima").is_err());
+
+        // Native Anima sd-cpp accepts matching character + loraId (e.g. Endfield Rossy)
+        let rossy = json!({
+            "modelId": "anima-miaomiao-v1.6-sdcpp",
+            "prompt": "1girl, rossi (arknights)",
+            "width": 832,
+            "height": 1216,
+            "loraId": "L_ENDFIELD_ALL_V1_ANIMA",
+            "loraStrength": 0.8,
+            "character": "rossy_arknights",
+        });
+        let validated = native_adapters::validate(&rossy, "anima").unwrap();
+        assert_eq!(validated["character"], "rossy_arknights");
+        assert_eq!(validated["loraId"], "L_ENDFIELD_ALL_V1_ANIMA");
+
+        // Mismatched character + loraId is rejected
+        let mut bad_pair = rossy.clone();
+        bad_pair["character"] = json!("nene");
+        assert!(matches!(
+            native_adapters::validate(&bad_pair, "anima"),
+            Err(error) if error.code == "INCOMPATIBLE_CHARACTER"
+        ));
+
+        // character without loraId is rejected in no-LoRA mode
+        let mut no_lora = rossy.clone();
+        no_lora["loraId"] = Value::Null;
+        assert!(matches!(
+            native_adapters::validate(&no_lora, "anima"),
+            Err(error) if error.code == "INVALID_PARAMETER"
+        ));
+
+        // Non-Anima native models still reject character with 501
+        let moss_with_char = json!({
+            "modelId": "moss-image-base-sdcpp",
+            "prompt": "art",
+            "width": 768,
+            "height": 1280,
+            "character": "rossy_arknights",
+        });
+        assert!(matches!(
+            native_adapters::validate(&moss_with_char, "moss-image"),
+            Err(error) if error.code == "NATIVE_FEATURE_UNSUPPORTED"
+        ));
     }
 
     #[tokio::test]

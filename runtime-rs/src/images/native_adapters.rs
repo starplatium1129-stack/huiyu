@@ -25,7 +25,7 @@ pub(super) const KEYS: &[&str] = &[
     "styleLoras",
 ];
 pub(super) const ANIMA_KEYS: &[&str] = &[
-    "loraId", "loraStrength", "sampler", "scheduler", "denoisingStrength",
+    "loraId", "loraStrength", "character", "sampler", "scheduler", "denoisingStrength",
     "teaCache", "teaCacheThresh",
     "hiresFix", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
     "maskImage", "maskPrompt", "maskThreshold", "growMaskBy",
@@ -357,9 +357,18 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
             )?;
         }
         let lora_id = raw.get("loraId").filter(|id| !id.is_null() && *id != "");
+        let character = match raw.get("character") {
+            None | Some(Value::Null) => None,
+            Some(Value::String(value)) if value.trim().is_empty() => None,
+            Some(Value::String(value)) => Some(value.trim()),
+            Some(_) => return Err(error("INVALID_PARAMETER", "character 必须为文本")),
+        };
         let (_, tags) = sd_cpp::parse_lora_prompt(prompt)?;
         if spec["lora"] == false && (lora_id.is_some() || !tags.is_empty()) {
             return Err(error("NATIVE_FEATURE_UNSUPPORTED", "此 Anima 版本不支持 LoRA"));
+        }
+        if lora_id.is_none() && character.is_some() {
+            return Err(error("INVALID_PARAMETER", "no-LoRA 模式不接受角色身份字段"));
         }
         if let Some(id) = lora_id {
             let lora = id.as_str().and_then(catalog::lora).filter(|lora| {
@@ -369,6 +378,15 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
                         || (base.starts_with("anima-miaomiao-") && models.iter().any(|model| model == "anima-miaomiao-v1.6"))
                 })
             }).ok_or_else(|| error("UNKNOWN_LORA", "未知或不兼容的 Anima LoRA"))?;
+            if let Some(ch) = character {
+                if catalog::CATALOG["CHARACTERS"]
+                    .get(ch)
+                    .is_none_or(|c| c["loraId"] != *id)
+                {
+                    return Err(error("INCOMPATIBLE_CHARACTER", "角色与 LoRA 组合不受支持"));
+                }
+                input["character"] = json!(ch);
+            }
             input["loraId"] = id.clone();
             input["loraStrength"] = validation::number(
                 raw.get("loraStrength").filter(|value| !value.is_null())

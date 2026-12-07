@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_bunk_spread_grease_stain",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 776,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-07T07:20:00.000000000+00:00",
   "data": {
     "id": "rossy_arknights_r18_bunk_spread_grease_stain",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "mood": "慵懒放纵",
     "lighting": "床头暖橙小夜灯与工坊昏暗背景",
     "timeOfDay": "夜晚",
-    "camera": "overhead high angle, lying on bed, spread legs",
+    "camera": "intimate overhead high-angle view looking down at the narrow workshop folding cot as she reclines nude with legs parted under warm amber night-lamp glow, full body, depth of field",
     "outfitId": "nsfw_nude",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,28 +25,35 @@
       "spread_legs",
       "full_nude",
       "blush",
-      "night_lamp"
+      "night_lamp",
+      "from_above",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
       "nude",
-      "on back",
+      "lying on back",
       "spread legs",
       "knees up",
-      "grease stain",
-      "cot",
-      "workshop",
-      "lamplight",
-      "adult",
       "stretching",
-      "knees apart",
-      "grease mark",
+      "grease stain",
+      "folding cot",
+      "workshop",
+      "warm orange night lamp",
       "looking up",
-      "smile",
-      "orange lamp"
+      "playful smile",
+      "tongue out",
+      "blush",
+      "from above",
+      "high angle",
+      "full body",
+      "depth of field"
     ],
-    "promptProse": "Adult Rossi stretches on the workshop cot with her knees apart, a grease fingerprint on her inner thigh as she smiles upward. A small orange bedside lamp warms the cot against the dim workshop.",
+    "promptProse": "Viewed from an intimate overhead high-angle perspective in a dim workshop corner at night, adult Rossi lies completely nude on her back across a narrow folding cot, stretching lazily with her knees raised and legs spread apart, a faint grease fingerprint on her inner thigh as she looks up with a flushed playful smile and sticking out her tongue beneath a warm orange bedside lamp.",
     "negativeTokens": [],
-    "coverageTags": [],
+    "coverageTags": [
+      "special_nsfw"
+    ],
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -56,7 +63,8 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": "",
-    "animaCaption": "She looks upward from the workshop cot beneath the small bedside lamp."
+    "nsfwProse": "Completely nude on her back with legs spread wide and knees raised, revealing her breasts, pink nipples, and smooth pussy marked by a faint dark grease smudge near her inner thigh.",
+    "animaCaption": "Viewed from an intimate overhead high angle above the narrow workshop folding cot at night, adult Rossi lies nude on her back stretching lazily with knees raised and legs spread apart, a grease fingerprint on her inner thigh as she looks up blushing with a playful tongue-out smile under warm orange lamplight.",
+    "compositionIntent": "single"
   }
 }

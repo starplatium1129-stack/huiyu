@@ -911,7 +911,7 @@ impl<'a> Status<'a> {
         let keyframe = model["family"] == "keyframe";
         let lora = model["lora"] == true;
         let mut capabilities = json!({"txt2img":model["media"]=="image" && !keyframe,"img2img":model["edit"],"negative":model["negative"],
-        "lora":lora,"noLora":true,"characterIdentity":false,"mask":false,"hires":false,"rcas":false,"teaCache":false,"weightSyntax":false,"fixedSampling":model["distilled"]==true,"experimental":true,
+        "lora":lora,"noLora":true,"characterIdentity":model["family"] == "anima" && lora,"mask":false,"hires":false,"rcas":false,"teaCache":false,"weightSyntax":false,"fixedSampling":model["distilled"]==true,"experimental":true,
         "maxReferenceImages":model["maxReferenceImages"].as_u64().unwrap_or(if model["family"]=="qwen-image"{4}else{0})});
         if keyframe || model["family"] == "anima" {
             for field in ["minSize", "maxSize", "alignment"] {

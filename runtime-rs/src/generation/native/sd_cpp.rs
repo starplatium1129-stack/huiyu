@@ -74,6 +74,8 @@ static LOG_ERROR_RE: LazyLock<Regex> = LazyLock::new(|| {
         .expect("valid log error regex")
 });
 
+const MOSS_CORRUPTED_OUTPUT_CODE: &str = "MOSS_CORRUPTED_OUTPUT";
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct WeightIdentity {
     path: PathBuf,
@@ -91,6 +93,7 @@ pub(super) struct ServerIdentity {
     placement: WeightPlacement,
     int8_fused: bool,
     has_loras: bool,
+    text_encoder_cpu: bool,
 }
 
 struct FileLease {
@@ -957,6 +960,7 @@ fn should_use_resident_vram(
 
 fn server_args(
     backend: &str,
+    text_encoder_cpu: bool,
     is_wan: bool,
     components: &BTreeMap<String, (PathBuf, String)>,
     budget_gib: u64,
@@ -971,7 +975,12 @@ fn server_args(
     let argument_path = |path: &Path| -> Result<String> {
         Ok(crate::file_paths::absolute(path)?.to_string_lossy().into_owned())
     };
-    let mut args = vec!["--backend".into(), backend.into()];
+    let backend_arg = if text_encoder_cpu {
+        format!("{backend},te=cpu")
+    } else {
+        backend.into()
+    };
+    let mut args = vec!["--backend".into(), backend_arg];
     if placement.resident() {
         args.extend(["--eager-load".into(), "--mmap".into()]);
     } else if placement == WeightPlacement::MossStaged {
@@ -1237,6 +1246,7 @@ async fn spawn_server(
         .arg(key_file)
         .args(server_args(
             &identity.backend,
+            identity.text_encoder_cpu,
             is_wan,
             &launch_components,
             identity.budget_gib,
@@ -1917,8 +1927,15 @@ fn image_payload(
         sampling["custom_sigmas"] = json!(sigmas);
     }
     let prompt = data["prompt"].as_str().ok_or_else(protocol_error)?;
+    let prompt = if spec["lora"] == true {
+        parse_lora_prompt(prompt)?.0
+    } else if spec["family"] == "moss-image" {
+        escape_moss_literal_prompt(prompt)
+    } else {
+        prompt.to_owned()
+    };
     let mut payload = json!({
-        "prompt": if spec["lora"] == true { parse_lora_prompt(prompt)?.0 } else { prompt.to_owned() },
+        "prompt": prompt,
         "negative_prompt": data["negativePrompt"].as_str().unwrap_or(""),
         "seed": data["seed"],
         "width": data["width"],
@@ -2051,7 +2068,7 @@ async fn execute_image(
         let target = adapters::anima_hires_dimensions(spec, width, height, scale);
         let base = output.with_file_name("hires-base.png");
         let resized = output.with_file_name("hires-init.png");
-        execute_image_pass(server, job, &payload, &base, cancel).await?;
+        execute_image_pass(server, job, &payload, &base, false, cancel).await?;
         let mut observation = json!({"hiresFix":true,"hiresUpscaler":upscaler,"hiresScale":scale,
             "hiresWidth":target.0,"hiresHeight":target.1});
         if let Some(model) = request["upscaleModelPath"].as_str().filter(|path| !path.is_empty()) {
@@ -2081,7 +2098,10 @@ async fn execute_image(
     } else {
         None
     };
-    execute_image_pass(server, job, &payload, output, cancel).await?;
+    let check_moss_corruption = spec["family"] == "moss-image"
+        && !server.identity.text_encoder_cpu
+        && server.identity.backend.starts_with("cuda");
+    execute_image_pass(server, job, &payload, output, check_moss_corruption, cancel).await?;
 
     let diff_sha = components.get("diffusion-model").map(|(_, sha)| sha.as_str()).unwrap_or("");
     let mut observation = json!({
@@ -2166,11 +2186,77 @@ fn grow_manual_mask(
     Ok(mask)
 }
 
+/// MOSS prompts are natural-language/tag descriptions (and optional layout JSON) without WebUI
+/// emphasis syntax; escaping unescaped delimiters preserves literal characters such as
+/// `(arknights)` and `[x1, y1, x2, y2]` and avoids sd.cpp attention-weight parsing artifacts.
+fn escape_moss_literal_prompt(prompt: &str) -> String {
+    let mut out = String::with_capacity(prompt.len());
+    let mut escaped = false;
+    for ch in prompt.chars() {
+        if escaped {
+            out.push(ch);
+            escaped = false;
+            continue;
+        }
+        if ch == '\\' {
+            out.push(ch);
+            escaped = true;
+            continue;
+        }
+        if matches!(ch, '(' | ')' | '[' | ']') {
+            out.push('\\');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+/// Fast (<1 ms) strided RGB detector for catastrophic neon-green high-TV corruption caused by
+/// rare upstream ggml-cuda fusion blowups during Qwen3.5-9B text encoding on MOSS.
+fn moss_output_corrupted(image: &DynamicImage) -> bool {
+    let rgb = image.to_rgb8();
+    let (w, h) = rgb.dimensions();
+    if w < 16 || h < 16 {
+        return false;
+    }
+    let stride = 4usize;
+    let mut samples = 0u64;
+    let mut neon_green = 0u64;
+    let mut clipped = 0u64;
+    let mut tv_sum = 0u64;
+    let mut tv_pairs = 0u64;
+    for y in (0..h - 1).step_by(stride) {
+        for x in (0..w - 1).step_by(stride) {
+            let [r, g, b] = rgb.get_pixel(x, y).0;
+            samples += 1;
+            if g >= 180 && g >= r.saturating_add(60) && g >= b.saturating_add(60) {
+                neon_green += 1;
+            }
+            if r >= 250 || g >= 250 || b >= 250 {
+                clipped += 1;
+            }
+            let [rx, gx, bx] = rgb.get_pixel(x + 1, y).0;
+            let [ry, gy, by] = rgb.get_pixel(x, y + 1).0;
+            tv_sum += (r.abs_diff(rx) as u64 + g.abs_diff(gx) as u64 + b.abs_diff(bx) as u64)
+                + (r.abs_diff(ry) as u64 + g.abs_diff(gy) as u64 + b.abs_diff(by) as u64);
+            tv_pairs += 6;
+        }
+    }
+    if samples == 0 || tv_pairs == 0 {
+        return false;
+    }
+    let neon_green_ratio = neon_green as f64 / samples as f64;
+    let clip_ratio = clipped as f64 / samples as f64;
+    let mean_tv = tv_sum as f64 / tv_pairs as f64;
+    neon_green_ratio >= 0.12 && clip_ratio >= 0.15 && mean_tv >= 12.0
+}
+
 async fn execute_image_pass(
     server: &mut SdCppServer,
     job: &Arc<Job>,
     payload: &Value,
     output: &Path,
+    check_moss_corruption: bool,
     cancel: &CancellationToken,
 ) -> Result<()> {
     let width = payload["width"].as_u64().ok_or_else(protocol_error)? as u32;
@@ -2346,8 +2432,15 @@ async fn execute_image_pass(
                 "关键帧画布或文件格式与任务不一致。",
             ));
         }
-        image::load_from_memory_with_format(&png_bytes, ImageFormat::Png)
+        let decoded = image::load_from_memory_with_format(&png_bytes, ImageFormat::Png)
             .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "关键帧 PNG 解码失败。"))?;
+        if check_moss_corruption && moss_output_corrupted(&decoded) {
+            return Err(ApiError::new(
+                502,
+                MOSS_CORRUPTED_OUTPUT_CODE,
+                "检测到 MOSS GPU 文本编码异常输出，准备切换到 CPU 文本编码重试。",
+            ));
+        }
         if cancel_save.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
@@ -2804,6 +2897,7 @@ pub(super) async fn manga_rewrite(
         placement: WeightPlacement::Disk,
         int8_fused: false,
         has_loras: false,
+        text_encoder_cpu: false,
     };
     let (reused, mut server) = match inner.native.take_sd_cpp(&identity).await? {
         Some(server) => {
@@ -2814,7 +2908,7 @@ pub(super) async fn manga_rewrite(
             false, false, files.clone(), cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root,
             &[], &inner.config.runtime_root).await?),
     };
-    let result = execute_image_pass(&mut server, job, &payload, output, cancel).await;
+    let result = execute_image_pass(&mut server, job, &payload, output, false, cancel).await;
     let observation = json!({
         "adapter": id, "runner": "sd-cpp", "device": if variant.backend == "cuda0" { "cuda+cpu" } else { "vulkan+cpu" },
         "modelSha256": components["diffusion-model"].1, "modelReused":reused, "resultReused":false,
@@ -3037,6 +3131,7 @@ pub(super) async fn run_attempt(
         placement,
         int8_fused,
         has_loras,
+        text_encoder_cpu: false,
     };
 
     if let Err(err) = begin_job(job, first_attempt).await {
@@ -3087,6 +3182,7 @@ pub(super) async fn run_attempt(
 
     let mut host_failure = false;
     let mut completed_inference = false;
+    let mut server_retired = false;
     let value = async {
         let raw_runtime = if is_wan || is_h3 {
             execute_video(
@@ -3105,7 +3201,7 @@ pub(super) async fn run_attempt(
             )
             .await?
         } else {
-            execute_image(
+            match execute_image(
                 inner,
                 &mut server,
                 job,
@@ -3116,7 +3212,56 @@ pub(super) async fn run_attempt(
                 reused,
                 &attempt_cancel,
             )
-            .await?
+            .await
+            {
+                Ok(runtime) => runtime,
+                Err(err)
+                    if err.code == MOSS_CORRUPTED_OUTPUT_CODE
+                        && spec["family"] == "moss-image"
+                        && !server.identity.text_encoder_cpu
+                        && server.identity.backend.starts_with("cuda") =>
+                {
+                    let mut fallback_identity = server.identity.clone();
+                    fallback_identity.text_encoder_cpu = true;
+                    let fallback_runner = fallback_identity.runner.clone();
+                    server.stop().await?;
+                    server_retired = true;
+                    inner.native.queue.resident(None);
+                    job.state.lock().await.progress = None;
+                    let disable_graphs = model_id == "minimax-h3-image-q4";
+                    server = spawn_server(
+                        &inner.native,
+                        job,
+                        fallback_runner,
+                        &installed_variant,
+                        &components,
+                        fallback_identity,
+                        is_wan,
+                        disable_graphs,
+                        files.clone(),
+                        &attempt_cancel,
+                        spec["modelArgs"].as_str(),
+                        &plan.settings.loras_root,
+                        loras,
+                        &inner.config.runtime_root,
+                    )
+                    .await?;
+                    server_retired = false;
+                    execute_image(
+                        inner,
+                        &mut server,
+                        job,
+                        request,
+                        spec,
+                        &components,
+                        output,
+                        false,
+                        &attempt_cancel,
+                    )
+                    .await?
+                }
+                Err(err) => return Err(err),
+            }
         };
         server.model_loaded = true;
         completed_inference = true;
@@ -3181,14 +3326,18 @@ pub(super) async fn run_attempt(
         other => other,
     };
 
-    let retain = loras.is_empty() && (value.is_ok() || (completed_inference && host_failure));
+    let retain = loras.is_empty()
+        && !server.identity.text_encoder_cpu
+        && (value.is_ok() || (completed_inference && host_failure));
     if retain {
         server.current_temp.lock().unwrap_or_else(|error| error.into_inner()).take();
         Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(600)).await;
         return value;
     }
 
-    server.stop().await?;
+    if !server_retired {
+        server.stop().await?;
+    }
     inner.native.queue.resident(None);
     value
 }
@@ -3205,7 +3354,7 @@ mod tests {
             .map(|asset| (asset.flag.to_owned(), (root.join(asset.path), asset.sha256.into())))
             .collect();
         let loras = root.join("minimax-h3/loras");
-        let args = server_args("cuda0", false, &components, 10, WeightPlacement::Disk, false, None, Some(&loras)).unwrap();
+        let args = server_args("cuda0", false, false, &components, 10, WeightPlacement::Disk, false, None, Some(&loras)).unwrap();
         for flag in ["--audio-vae", "--vae", "--diffusion-model", "--llm", "--sage-attn", "--mmap"] {
             assert!(args.iter().any(|argument| argument == flag), "{flag}");
         }
@@ -3252,17 +3401,17 @@ mod tests {
 
         let qwen = adapters::model("qwen-image-2.1-manga-int8").unwrap();
         let dir = std::env::current_dir().unwrap().join("validated-loras");
-        let args = server_args("cuda0", false, &BTreeMap::new(), 12, WeightPlacement::Disk, false, qwen["modelArgs"].as_str(), Some(&dir)).unwrap();
+        let args = server_args("cuda0", false, false, &BTreeMap::new(), 12, WeightPlacement::Disk, false, qwen["modelArgs"].as_str(), Some(&dir)).unwrap();
         assert!(args.iter().any(|arg| arg == "--sage-attn"));
         assert!(args.windows(2).any(|pair| pair == ["--model-args", "qwen_image_2_1_prefix_cache=on"]));
         assert!(args.windows(2).any(|pair| pair[0] == "--lora-model-dir" && Path::new(&pair[1]) == dir));
         assert!(args.windows(2).any(|pair| pair == ["--max-vram", "cuda0=12"]));
-        let args = server_args("vulkan0", false, &BTreeMap::new(), 8, WeightPlacement::Disk, false, None, None).unwrap();
+        let args = server_args("vulkan0", false, false, &BTreeMap::new(), 8, WeightPlacement::Disk, false, None, None).unwrap();
         assert!(!args.iter().any(|arg| ["--sage-attn", "--model-args", "--lora-model-dir"].contains(&arg.as_str())));
         #[cfg(windows)]
         {
             let weights = BTreeMap::from([("diffusion-model".to_owned(), (PathBuf::from(r"\\?\C:\models\weights.safetensors"), String::new()))]);
-            let args = server_args("cuda0", false, &weights, 8, WeightPlacement::Disk, false, None, None).unwrap();
+            let args = server_args("cuda0", false, false, &weights, 8, WeightPlacement::Disk, false, None, None).unwrap();
             assert!(args.windows(2).any(|pair| pair == ["--diffusion-model", r"C:\models\weights.safetensors"]));
         }
     }
@@ -3270,18 +3419,18 @@ mod tests {
     #[test]
     fn anima_server_args_switch_between_resident_and_disk_parameters() {
         let components = BTreeMap::new();
-        let resident = server_args("cuda0", false, &components, 8, WeightPlacement::AnimaResident, true, None, None).unwrap();
+        let resident = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, true, None, None).unwrap();
         assert_eq!(resident, [
             "--backend", "cuda0", "--eager-load", "--mmap",
             "--type", "q8_0", "--linear-type", "i8", "--conditioning-cache-size", "4",
             "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
         ]);
-        let resident_bf16 = server_args("cuda0", false, &components, 8, WeightPlacement::AnimaResident, false, None, None).unwrap();
+        let resident_bf16 = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, false, None, None).unwrap();
         assert_eq!(resident_bf16, [
             "--backend", "cuda0", "--eager-load", "--mmap", "--conditioning-cache-size", "4",
             "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
         ]);
-        let offload = server_args("cuda0", false, &components, 8, WeightPlacement::Disk, false, None, None).unwrap();
+        let offload = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, None, None).unwrap();
         assert_eq!(offload, [
             "--backend", "cuda0", "--max-vram", "cuda0=8", "--params-backend", "disk",
             "--mmap", "--disable-prefetch", "--flash-attn", "on", "--rng", "cpu", "--sage-attn",
@@ -3338,7 +3487,7 @@ mod tests {
         assert_eq!(WeightPlacement::moss("cuda0", "resident", Some(6_000_000_000), Some(24 << 30)), Disk);
         assert_eq!(WeightPlacement::moss("cuda0", "offload", Some(5_413_701_910), None), Disk);
         for mode in [MossStaged, MossResident] {
-            let args = server_args("cuda0", false, &BTreeMap::new(), 8, mode, false, None, None).unwrap();
+            let args = server_args("cuda0", false, false, &BTreeMap::new(), 8, mode, false, None, None).unwrap();
             assert!(!args.iter().any(|arg| matches!(arg.as_str(), "--type" | "--linear-type" | "--params-backend")));
             assert!(args.windows(2).any(|p| p == ["--conditioning-cache-size", "4"]));
             assert_eq!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=8"]), mode == MossStaged);
@@ -3521,7 +3670,7 @@ mod tests {
         assert_eq!(components["tokenizer"].0, tokenizer.canonicalize().unwrap());
         assert!(!root.join(id).exists());
         assert!(!root.join("_shared/moss-qwen35-tokenizer.json").exists());
-        let args = server_args("cuda0", false, &components, 8, WeightPlacement::Disk, false, None, None).unwrap();
+        let args = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, None, None).unwrap();
         for flag in ["--diffusion-model", "--llm", "--vae", "--tokenizer"] {
             assert!(args.windows(2).any(|pair| pair[0] == flag && Path::new(&pair[1]).is_file()), "{flag}");
         }
@@ -3549,6 +3698,48 @@ mod tests {
         let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
         assert_eq!(payload["sample_params"]["guidance"]["txt_cfg"], 4.0);
         assert_eq!(payload["sample_params"]["sample_steps"], 30);
+    }
+
+    #[test]
+    fn moss_escapes_literal_delimiters_and_supports_cpu_te_fallback() {
+        assert_eq!(
+            escape_moss_literal_prompt(r#"rossi (arknights), \(already\), {"bbox": [64, 96, 1216, 672]}"#),
+            r#"rossi \(arknights\), \(already\), {"bbox": \[64, 96, 1216, 672\]}"#
+        );
+        let spec = adapters::model("moss-miaomiao-base-v1.1-sdcpp").unwrap();
+        let request = json!({"input":{
+            "prompt": "1girl, rossi (arknights), overhead shot, [64, 96]",
+            "negativePrompt": "(bad), [abstract]",
+            "width": 768,
+            "height": 1280,
+            "seed": 5
+        }});
+        let payload = image_payload(&request, spec, vec![], &[], false).unwrap();
+        assert_eq!(payload["prompt"], r"1girl, rossi \(arknights\), overhead shot, \[64, 96\]");
+        // Negative prompt keeps intentional emphasis syntax intact.
+        assert_eq!(payload["negative_prompt"], "(bad), [abstract]");
+
+        // CPU text encoder fallback keeps GPU max-vram and sage-attn while routing only TE to CPU.
+        let args = server_args("cuda0", true, false, &BTreeMap::new(), 12, WeightPlacement::MossStaged, false, None, None).unwrap();
+        assert!(args.windows(2).any(|p| p == ["--backend", "cuda0,te=cpu"]));
+        assert!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=12"]));
+        assert!(args.iter().any(|arg| arg == "--sage-attn"));
+
+        // Clean smooth image (even emerald green) is never flagged as corrupted.
+        let smooth_green = DynamicImage::ImageRgb8(RgbImage::from_fn(64, 64, |x, y| {
+            Rgb([(20 + x / 4) as u8, (180 + y / 4) as u8, (40 + x / 4) as u8])
+        }));
+        assert!(!moss_output_corrupted(&smooth_green));
+
+        // Catastrophic neon-green clipped high-frequency striped corruption is detected.
+        let corrupted = DynamicImage::ImageRgb8(RgbImage::from_fn(64, 64, |x, y| {
+            if (x + y) % 2 == 0 {
+                Rgb([0, 255, 10])
+            } else {
+                Rgb([255, 255, 240])
+            }
+        }));
+        assert!(moss_output_corrupted(&corrupted));
     }
 
     #[test]

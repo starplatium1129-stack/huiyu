@@ -513,8 +513,9 @@ test('sceneTags pose families stay inside prompt tokens, and thin Anima captions
   assert.ok(records && records.length > 0);
   const blueprints = (catalogSnapshot.views(records).blueprints ?? []) as Array<Record<string, unknown>>;
   assert.ok(blueprints.length > 0, 'scene blueprints present');
-  const liveRossy = blueprints.find(bp => bp.id === THIN_CAPTION_EXEMPT_IDS[0]);
-  assert.ok(liveRossy, 'rossy fixture blueprint is present and untouched by this contract gate');
-  assert.ok(thinAnimaCaptionIssues(liveRossy).length > 0, 'the exempt rossy caption is still the known thin-pose failure');
+  assert.deepEqual(THIN_CAPTION_EXEMPT_IDS, [], 'no live blueprint remains exempt after upgrading Rossy');
+  const liveRossy = blueprints.find(bp => bp.id === 'rossy_arknights_r18_bunk_spread_grease_stain');
+  assert.ok(liveRossy, 'rossy bunk blueprint is present');
+  assert.deepEqual(thinAnimaCaptionIssues(liveRossy), [], 'upgraded rossy bunk caption satisfies thin-pose gate');
   assert.deepEqual(catalogBlueprintPoseIssues(blueprints), []);
 });

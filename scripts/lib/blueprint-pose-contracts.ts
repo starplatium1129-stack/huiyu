@@ -30,8 +30,8 @@ const POSE_TOKEN_ORDER = POSE_FAMILIES
 
 export const THIN_ANIMA_CAPTION_CHARS = 120;
 
-/** Another change already owns this blueprint. The diagnostic still flags it. */
-export const THIN_CAPTION_EXEMPT_IDS = ['rossy_arknights_r18_bunk_spread_grease_stain'] as const;
+/** No live blueprints are exempt from the thin-caption pose contract. */
+export const THIN_CAPTION_EXEMPT_IDS: readonly string[] = [];
 
 export interface BlueprintPoseSource {
   id?: unknown
