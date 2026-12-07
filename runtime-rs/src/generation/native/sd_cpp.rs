@@ -1256,15 +1256,6 @@ async fn spawn_server(
     if identity.placement == WeightPlacement::AnimaResident && !identity.int8_fused {
         command.env("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
     }
-    if ada_kernels
-        && matches!(identity.placement, WeightPlacement::MossStaged | WeightPlacement::MossResident)
-        && std::env::var_os("AICS_MOSS_FAST_ACCEL").as_deref() != Some(std::ffi::OsStr::new("0"))
-    {
-        // Per-request gated (on_spectrum=1): full-compute ("off") stays bit-exact.
-        // Keep full CFG scale to the final step (cutoff=1.05, decay=1.0) and disable
-        // MidCache by default so facial contrast, black levels, and limb anatomy stay crisp.
-        command.env("SD_FAST_CFG", "warmup=3,interval=2,cutoff=1.05,decay=1.0,on_spectrum=1");
-    }
 
     let current_temp = Arc::new(std::sync::Mutex::new(Some(files)));
     let process = engine
@@ -2044,14 +2035,10 @@ async fn execute_image(
     .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "关键帧参考图预处理失败"))??;
 
     let loras = request["loras"].as_array().map_or(&[][..], Vec::as_slice);
-    // Keep MOSS full-compute ("off") tiled for exact pixel parity. Accelerated
-    // Spectrum runs untile FLUX.2 VAE up to 1536px when >=11 GiB VRAM is staged.
-    let untile_vae = server.identity.placement == WeightPlacement::AnimaResident
-        || (spec["family"] == "moss-image"
-            && data["mossAcceleration"] == "spectrum"
-            && (server.identity.placement == WeightPlacement::MossResident
-                || (server.identity.placement == WeightPlacement::MossStaged && server.identity.budget_gib >= 11)));
-    let mut payload = image_payload(request, spec, refs, loras, untile_vae)?;
+    // Keep MOSS tiled across placements. Untiled FLUX.2 decoding lifts shadows and
+    // washes out chroma/contrast across the full frame (verified MAE=10.78 on identical latents).
+    let untile_anima = server.identity.placement == WeightPlacement::AnimaResident;
+    let mut payload = image_payload(request, spec, refs, loras, untile_anima)?;
     if let Some(mask) = &mask {
         payload["mask_image"] = json!(encode_fast_png(&DynamicImage::ImageLuma8(mask.clone()))?);
     }
@@ -2081,7 +2068,7 @@ async fn execute_image(
         }
         payload["width"] = json!(target.0);
         payload["height"] = json!(target.1);
-        set_image_vae_tiling(&mut payload, untile_vae);
+        set_image_vae_tiling(&mut payload, untile_anima);
         payload["strength"] = data["hiresDenoise"].clone();
         if let Some(steps) = data["hiresSteps"].as_u64().filter(|steps| *steps > 0) {
             payload["sample_params"]["sample_steps"] = json!(steps);
@@ -2115,12 +2102,8 @@ async fn execute_image(
         observation["mossAcceleration"] = if payload["cache_mode"] == "spectrum" {
             let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
             let warmup = moss_spectrum_warmup(steps);
-            let fast_accel = server.ada_kernels
-                && matches!(server.identity.placement, WeightPlacement::MossStaged | WeightPlacement::MossResident)
-                && std::env::var_os("AICS_MOSS_FAST_ACCEL").as_deref() != Some(std::ffi::OsStr::new("0"));
             json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
                 "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.90,
-                "fastCfg":fast_accel,"midCache":Value::Null,
                 "performanceVerified":false,"qualityVerified":false})
         } else {
             json!({"algorithm":"off","requested":false})
