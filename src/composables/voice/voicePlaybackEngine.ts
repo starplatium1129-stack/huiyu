@@ -50,7 +50,7 @@ class VoiceReplayCache {
   }
 }
 
-export interface ReplayClip {
+interface ReplayClip {
   url: string
   emotion: string
   speechText?: string

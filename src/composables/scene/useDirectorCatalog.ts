@@ -1,6 +1,6 @@
 import { CANONICAL_OUTFITS } from '../../utils/canonicalOutfits.ts'
 
-export interface OutfitBundle {
+interface OutfitBundle {
   id: string
   character: 'nene' | 'natsume'
   profileKey: string

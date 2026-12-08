@@ -132,7 +132,7 @@ export function sceneVariationOverlay(scene: RandomSceneContext | undefined, out
 export const hasVariableCamera = hasCameraPhrase
 
 /** Re-evaluate against current controls, including manual edits after a roll. */
-export function renderRandomVariationProse(prose: string, shot: string | null, lighting: string | null, sourceLighting: string | null): string {
+function renderRandomVariationProse(prose: string, shot: string | null, lighting: string | null, sourceLighting: string | null): string {
   const shotText = SHOT.find(option => option.id === shot)?.prompt
   const result = shotText ? renderCameraProse(prose, [shotText]) : prose
   return renderLightingProse(result, sourceLighting, lighting)

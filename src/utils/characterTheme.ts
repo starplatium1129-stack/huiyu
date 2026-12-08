@@ -25,7 +25,7 @@ export interface CharacterThemeRecord {
   accent_color?: unknown
 }
 
-export interface CharacterThemeOverride {
+interface CharacterThemeOverride {
   accent: string
   aura?: string
   auraSecondary?: string
@@ -102,7 +102,7 @@ export function clearCharacterAtmosphere(): void {
  * 与主色」的语义。优先级：角色级覆盖 → 作品级默认 → 按 id 稳定散列兜底，
  * 同一角色在任何页面拿到的主题一致，新增角色无需改代码即可获得稳定主题。
  */
-export interface CharacterParticleTheme {
+interface CharacterParticleTheme {
   shape: ParticleShapeId
   /** tone-2 粒子高亮色；消费方写入实例级 `--archive-blue` 覆盖。 */
   accent: string

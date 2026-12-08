@@ -118,16 +118,16 @@ export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInput {
  * 安静时段与勿扰的抑制由调用方在启动自动监听前检查。
  */
 
-export type SpeechSessionState =
+type SpeechSessionState =
   | 'disabled'        // 语音输入未启用
   | 'waitingForWake'  // 自动监听中，等待唤醒词
   | 'waitingForReply' // 已提交，等待角色回复
   | 'continuousReady' // 连续会话中，等待下一轮语音
   | 'ending'          // 已命中结束词，等最后一轮回复完成
 
-export type SessionTextAction = 'submit' | 'end' | 'ignore'
+type SessionTextAction = 'submit' | 'end' | 'ignore'
 
-export interface SpeechSessionHandle {
+interface SpeechSessionHandle {
   /** 应用配置并重置会话（enabled/wakeEnabled 变化时调用） */
   applyConfig(config: SpeechInputConfig, fallbackWakeWord?: string): void
   state(): SpeechSessionState

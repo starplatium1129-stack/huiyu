@@ -53,7 +53,7 @@ export interface PortraitCloud {
 }
 
 /** 点阵采样结果：粒子目标点 + 内容盒尺寸 + 网点间距（像素）。 */
-export interface PortraitSample {
+interface PortraitSample {
   points: ParticlePoint[]
   /** 内容盒在场域归一化坐标中的宽/高（0..1）。 */
   boxW: number
@@ -63,7 +63,7 @@ export interface PortraitSample {
 }
 
 const cloudCache = new Map<string, PortraitCloud | null>()
-export type PortraitCloudResult = Readonly<
+type PortraitCloudResult = Readonly<
   { status: 'ready'; cloud: PortraitCloud } | { status: 'missing' | 'failed'; cloud: null }
 >
 const pendingLoads = new Map<string, Promise<PortraitCloudResult>>()

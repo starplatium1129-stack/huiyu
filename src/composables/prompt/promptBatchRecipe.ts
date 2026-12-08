@@ -49,7 +49,7 @@ import { withoutSuppressedOutfitTags } from '@/utils/outfitReplacement'
 
 type HistoryInput = Parameters<ReturnType<typeof usePromptBuilderStore>['commitHistoryEntry']>[0]
 type HistorySnapshot = Omit<HistoryInput, 'blob'>
-export type PreparedBatchImage = { adult: boolean; history: HistorySnapshot } & (
+type PreparedBatchImage = { adult: boolean; history: HistorySnapshot } & (
   { engine: 'sd'; job: Omit<SDQueueJob, 'id'>; disableLora: boolean }
   | { engine: 'anima' | 'krea2'; request: AnimaRequest; context: Record<string, unknown> }
 )
@@ -114,7 +114,7 @@ interface PromptBatchSource {
   projectId: string
 }
 
-export interface PromptBatchRecipeInput {
+interface PromptBatchRecipeInput {
   source: PromptBatchSource
   characters: PopularCharacter[]
   blueprints: SceneBlueprint[]

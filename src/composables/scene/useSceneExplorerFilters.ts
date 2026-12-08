@@ -76,7 +76,7 @@ export function primaryCategory(scene: ExplorerScene): string {
   return category === 'Active_Sync_Scenes' ? 'Active Sync' : category.split('/')[0]
 }
 
-export function themeDefinition(id: string) {
+function themeDefinition(id: string) {
   return THEME_DEFS.find(definition => definition.id === id) || THEME_DEFS[0]
 }
 

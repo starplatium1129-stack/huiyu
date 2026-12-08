@@ -295,9 +295,9 @@ const WORKFLOWS: RegisteredWorkflows = {
     run: { nature: ['read-only', 'guard'], machine: ['node'], switches: { '--all': ['read-only', 'guard'], '--json': ['read-only'] }, resume: 'na', evidence: 'scripts/maintenance/check-quick.ts', unknown: [] },
   },
   'audit:file-size': {
-    desc: '只读巡检核心源码目录中超过 500 行的文件（信息性，不阻断）',
+    desc: '只读巡检核心源码目录中超过阈值的巨型文件（默认 1000 行，仅作参考，不阻断深模块合并）',
     cmd: ['node', 'scripts/maintenance/audit-file-size.ts'],
-    opts: '[--limit 500] [--json]',
+    opts: '[--limit 1000] [--json]',
     run: { nature: ['read-only'], machine: ['node'], switches: { '--json': ['read-only'] }, resume: 'na', evidence: 'scripts/maintenance/audit-file-size.ts', unknown: [] },
   },
   'check:contrast': {

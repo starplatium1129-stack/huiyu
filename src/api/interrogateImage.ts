@@ -17,7 +17,7 @@ function tags(value: unknown, limit = Infinity): value is string[] {
 }
 
 /** Keep the model's categories separate; never turn character/style/meta rows into general tags. */
-export function decodeInterrogateResult(value: unknown, mode: InterrogateMode): InterrogateResult {
+function decodeInterrogateResult(value: unknown, mode: InterrogateMode): InterrogateResult {
   const data = interrogateRecord(value)
   if (data?.engine === 'heuristic') {
     throw new Error('反推暂不可用，请稍后重试')
@@ -69,7 +69,7 @@ export function decodeInterrogateResult(value: unknown, mode: InterrogateMode): 
   }
 }
 
-export interface InterrogateRequestOptions {
+interface InterrogateRequestOptions {
   subjectMode?: InterrogateSubjectMode
   layout?: boolean
   noCache?: boolean
@@ -146,7 +146,7 @@ export async function interrogateImage(source: string | Readonly<MediaSource>, s
   }
 }
 
-export interface FuseCastMemberPayload {
+interface FuseCastMemberPayload {
   slot: string
   name: string
   identity: string
@@ -155,7 +155,7 @@ export interface FuseCastMemberPayload {
   action: string
 }
 
-export interface FuseCastResult {
+interface FuseCastResult {
   fused: boolean
   prompt: string
   provider?: string | null

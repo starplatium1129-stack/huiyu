@@ -1,7 +1,7 @@
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { computed, getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useChatStorage, type ChatState } from './useChatStorage.ts'
-export interface ChatModel { name: string; parameters?: string }
+interface ChatModel { name: string; parameters?: string }
 interface ChatStatus { online: boolean; model: string; models: ChatModel[] }
 const isChatRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 function parseChatStatus(value: unknown): ChatStatus {

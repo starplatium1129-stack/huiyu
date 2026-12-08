@@ -10,7 +10,7 @@ export interface MangaRewrite { modelId: string; prompt: string; width: number; 
 export type MangaLinePolarity = 'white-on-black' | 'black-on-white'
 export interface MangaRequest { operation: MangaOperation | 'lineart'; initImage: string; levels?: MangaParameters['levels']; finish?: MangaParameters['finish']; panel?: MangaParameters['panel']; rewrite?: MangaRewrite; autoLines?: boolean
   penLines?: string; penLinesPolarity?: MangaLinePolarity; penLinesFit?: 'stretch' | 'exact' }
-export interface MangaModelStatus { id: string; available: boolean; unavailableReason: string | null; licenseUrl: string; steps: number; setupModelId?: string }
+interface MangaModelStatus { id: string; available: boolean; unavailableReason: string | null; licenseUrl: string; steps: number; setupModelId?: string }
 export interface MangaStatus { available: boolean; unavailableReason: string | null; pending: number
   rewrite: MangaModelStatus[]; lineart: { available: boolean; unavailableReason: string | null; resourceId: string }; memoryPolicy: string }
 export interface MangaJob {

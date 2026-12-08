@@ -58,7 +58,7 @@ export function initGuestTheme() {
   window.addEventListener('storage', onStorage)
 }
 
-export function toggleGuestTheme() {
+function toggleGuestTheme() {
   const next: GuestTheme = theme.value === 'dark' ? 'light' : 'dark'
   writeStoredScheme(next === systemScheme() ? null : next)
   applyResolvedScheme()

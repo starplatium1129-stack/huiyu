@@ -42,3 +42,23 @@ jobs:
           npm run wf -- audit:workflows --json
       - name: Executable contract tests
         run: npm test
+      - name: Python static check & dead-code gates
+        run: |
+          python3 -I -B scripts/maintenance/check-python.py
+          node scripts/maintenance/audit-dead-code.ts --check
+          node scripts/maintenance/detect-orphan-scripts.ts --check
+      - name: Production build & bundle budget
+        run: npm run build
+
+  rust-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Rust clippy (correctness) & workspace tests
+        run: |
+          cargo clippy --manifest-path runtime-rs/Cargo.toml --workspace --all-targets -- -A warnings -D clippy::correctness
+          cargo test --manifest-path runtime-rs/Cargo.toml --workspace -q

@@ -136,6 +136,7 @@
           </button>
         </div>
       </div>
+      <Live2DExtensionNotice v-if="live2d.extension.value && live2d.extension.value.state !== 'ready'" :extension="live2d.extension.value" />
       <Live2DQualityControl />
       <button v-if="live2d.ready.value" type="button" class="btn btn-ghost" @click="handleAvatarAction">切换为静态立绘</button>
       <fieldset v-if="live2d.ready.value || anime.active.value" class="stage-framing">
@@ -171,6 +172,7 @@ import neneCutout from '@/assets/illustrations/nene-companion-512.webp'
 import natsumeCutout from '@/assets/illustrations/natsume-companion-512.webp'
 import Anime25DSettings from '@/components/Anime25DSettings.vue'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
+import Live2DExtensionNotice from '@/components/Live2DExtensionNotice.vue'
 import Live2DQualityControl from '@/components/Live2DQualityControl.vue'
 import CharacterStageSettings from '@/components/CharacterStageSettings.vue'
 import { useCharacterStageBridge, useStageFraming, type CharacterStageProps } from '../composables/chat/useCharacterStageBridge'

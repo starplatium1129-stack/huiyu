@@ -35,7 +35,7 @@
           </div>
           <p v-if="sdCppCore" class="inference-core-note">
             {{ sdCppCore.installed ? '零 Python 原生核心就绪 · 支持 Anima / MOSS / 视频 / 4x 放大'
-              : `${sdCppCore.outdated ? '更新至' : '安装'} ${sdCppCore.release}（约 ${formatSetupBytes(sdCppCore.downloadBytes)}${sdCppCore.outdated ? '，替换旧版核心' : ''}）· 解锁 MOSS Spectrum、Anima EasyCache 与内置 4x 放大` }}
+              : `${sdCppCore.outdated ? '更新至' : '安装'} ${sdCppCore.release}（约 ${formatSetupBytes(sdCppCore.downloadBytes)}${sdCppCore.outdated ? '，替换旧版核心' : ''}）· 解锁 MOSS Spectrum、Anima TeaCache 与内置 4x 放大` }}
           </p>
           <p v-else class="inference-core-note" role="status">{{ setup.checking.value ? '正在检查原生核心…' : '暂未读取到原生核心状态。' }}</p>
           <p v-if="sdCppCore?.acceleration" class="inference-core-note">

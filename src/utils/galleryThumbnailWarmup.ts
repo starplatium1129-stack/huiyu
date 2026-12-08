@@ -2,7 +2,7 @@ import { blobThumbDataUrl } from './imageThumb'
 import { thumbKey } from './storageKeys'
 import { isDesktopHost } from '@/platform/initializePlatform'
 
-export interface ThumbnailWarmupDependencies {
+interface ThumbnailWarmupDependencies {
   list(): Promise<unknown>
   get(imageId: string): Promise<unknown>
   put(imageId: string, value: string): Promise<unknown>

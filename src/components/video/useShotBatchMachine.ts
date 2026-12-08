@@ -13,7 +13,7 @@ import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import type { ShotDraft } from './shotListTypes'
 import type { ShotCastRef } from './useReferenceCards'
 
-export interface ShotBatchMachineDeps {
+interface ShotBatchMachineDeps {
   shots: Ref<ShotDraft[]>
   identityCard: Ref<string>
   aspectRatio: Ref<VideoBatch['aspectRatio']>

@@ -76,6 +76,12 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
     opts: '[--json] 机器可读输出；[--check] 孤儿候选非零时失败',
     run: { nature: ['read-only'], machine: ['node'], switches: { '--check': ['guard'], '--json': ['read-only'] }, resume: 'na', evidence: 'scripts/maintenance/detect-orphan-scripts.ts:90-144', unknown: [] },
   },
+  'audit:dead-code': {
+    desc: '扫描 src/ 不可达死文件与死导出（只读，--check 门禁；--fix-exports AST 批量收紧单文件冗余导出）',
+    cmd: ['node', 'scripts/maintenance/audit-dead-code.ts'], docs: 'scripts/maintenance/audit-dead-code.ts:1',
+    opts: '[--json] 机器可读输出；[--check] 发现死文件或死导出时失败；[--fix-exports] AST 收紧单文件冗余导出',
+    run: { nature: ['read-only'], machine: ['node'], switches: { '--check': ['guard'], '--json': ['read-only'], '--fix-exports': ['writes-source'] }, resume: 'idempotent', evidence: 'scripts/maintenance/audit-dead-code.ts:1', unknown: [] },
+  },
   'reference:inspect': {
     desc: '只读核对候选字节、源版本及记录；不代表图像审核', cmd: refCommand('inspect'),
     required: ['--from'], opts: '--from <reference-generation-manifest.json> [--root <项目根>]',

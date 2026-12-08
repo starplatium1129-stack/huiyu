@@ -19,15 +19,15 @@ const CONTROL_API_TIMEOUTS = {
 export type ControlService = 'voice' | 'webui' | 'comfy' | 'ollama' | 'llama'
 export type ControlServiceAction = 'start' | 'stop' | 'unload'
 
-export interface ControlCallOptions {
+interface ControlCallOptions {
   signal?: AbortSignal
 }
 
-export interface ControlStatusOptions extends ControlCallOptions {
+interface ControlStatusOptions extends ControlCallOptions {
   fresh?: boolean
 }
 
-export interface ControlApi {
+interface ControlApi {
   getStatus(options?: ControlStatusOptions): Promise<ControlStatus>
   getShareLink(options?: ControlCallOptions): Promise<ControlShareLinkResult>
   getLogs(since: number, options?: ControlCallOptions): Promise<ControlLogs>

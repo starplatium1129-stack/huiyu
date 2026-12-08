@@ -69,7 +69,7 @@ export function parseArtworkSearchPage(raw: unknown) {
 }
 
 export interface ArtworkRow { id: string | number; body: ArtworkRecord; revision: number; deletedAt: number | null }
-export interface ArtworkRecentEntry { id: string | number; timestamp: unknown; revision: number }
+interface ArtworkRecentEntry { id: string | number; timestamp: unknown; revision: number }
 
 export function parseArtworkRow(raw: unknown, expectedId: string | number): ArtworkRow | null {
   if (!parseArtworkRecords([{ id: expectedId }]).length) throw new Error('作品编号无效')

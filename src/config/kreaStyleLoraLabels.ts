@@ -1,5 +1,5 @@
 /** Krea 2 官方风格 LoRA 中文显示名映射（保留英文 ID 作为稳定接口标识）。 */
-export const KREA_STYLE_LORA_LABELS: Readonly<Record<string, string>> = Object.freeze({
+const KREA_STYLE_LORA_LABELS: Readonly<Record<string, string>> = Object.freeze({
   bartstyle: '蔚蓝档案画风',
   darkbrush: '水墨笔触',
   dotmatrix: '点阵点绘',

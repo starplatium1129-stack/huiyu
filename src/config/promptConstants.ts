@@ -16,8 +16,8 @@ export const STUDIO_PROMPT_SUBJECTS: Record<string, { characterTokens: string[];
   triad: { characterTokens: ['ayachi_nene', 'shiki_natsume'], copyrightTokens: ['sanoba_witch', 'cafe_stella_to_shinigami_no_chou'] },
 }
 
-export interface ChoiceDef { id: string; iconName: ArchiveIconName; name: string; en: string; prompt?: string }
-export interface ColorMoodDef { id: string; iconName: ArchiveIconName; name: string; en: string; colors: string[]; desc: string; prompt: string }
+interface ChoiceDef { id: string; iconName: ArchiveIconName; name: string; en: string; prompt?: string }
+interface ColorMoodDef { id: string; iconName: ArchiveIconName; name: string; en: string; colors: string[]; desc: string; prompt: string }
 export interface StyleEraDef {
   id: string
   name: string
@@ -26,7 +26,7 @@ export interface StyleEraDef {
   stripNegative?: readonly string[]
 }
 /** 带单色矢量图标的选项（ArchiveIcon 名），替代彩色 Emoji 的 UI 展示 */
-export interface IconChoiceDef extends ChoiceDef {}
+interface IconChoiceDef extends ChoiceDef {}
 
 export const STYLE_ERAS: StyleEraDef[] = [
   { id: '', name: '默认（不干预）', prompt: '' },
@@ -108,7 +108,7 @@ export const COLOR_MOODS: ColorMoodDef[] = [
   { id:'warmth',  iconName:'lantern',  name:'温馨', en:'Warmth',  prompt:'orange theme, warm tones',        desc:'暖橙/橘红/米黄', colors:['#FFE0B2','#FFB74D','#F57C00','#E65100','#FFF3E0'] },
 ]
 
-export interface SceneThemeDef { id: string; label: string; iconName: ArchiveIconName; cat: string[] }
+interface SceneThemeDef { id: string; label: string; iconName: ArchiveIconName; cat: string[] }
 
 export const SCENE_THEMES: SceneThemeDef[] = [
   { id:'all',      label:'全部',    iconName:'spark',     cat:[] },

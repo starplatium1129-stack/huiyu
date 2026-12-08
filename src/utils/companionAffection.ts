@@ -119,7 +119,7 @@ export function getAffectionLevel(score: number): AffectionLevelInfo {
   return found || AFFECTION_LEVELS[0]
 }
 
-export interface PickedAffectionMotion {
+interface PickedAffectionMotion {
   index: number
   entry: AffectionMotionEntry
 }

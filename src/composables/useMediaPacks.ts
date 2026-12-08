@@ -65,7 +65,7 @@ function endMutation() {
   schedulePoll()
 }
 
-export async function refreshMediaPacks(refreshRemote = false): Promise<MediaPacksStatus | null> {
+async function refreshMediaPacks(refreshRemote = false): Promise<MediaPacksStatus | null> {
   if (!isLocalStudioHost() || submitting.value) return null
   return readMediaPacksStatus(refreshRemote)
 }
@@ -112,13 +112,13 @@ export async function checkMediaPacksOnboarding(): Promise<void> {
 
 export const onboardingVisibleState = onboardingVisible
 
-export function openMediaPacksOnboarding(): void {
+function openMediaPacksOnboarding(): void {
   onboardingVisible.value = true
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('huiyu:media-packs-onboarding'))
   void refreshMediaPacks(false)
 }
 
-export function closeMediaPacksOnboarding(): void {
+function closeMediaPacksOnboarding(): void {
   onboardingVisible.value = false
 }
 

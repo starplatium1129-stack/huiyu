@@ -58,6 +58,7 @@ function createLifecycleCatalog(
         const catalog = readLive2DCatalog(await mediaStatusApi.getLive2DStatus({ signal: controller.signal }))
         if (ctx.destroyed.value || controller.signal.aborted || request !== controller) return false
         ctx.catalog = catalog
+        ctx.extension.value = catalog.live2dExtension ?? null
         return true
       } catch (error) {
         if (!ctx.destroyed.value && !controller.signal.aborted) failed(errorMessage(error))
@@ -453,7 +454,17 @@ export function createLifecycleController(
       destroyRuntime()
       setVisible(false)
       ctx.interactionHint.value = ''
-      setState('fallback', 'Live2D 资源未就绪', '模型资源缺失或尚未准备好；补齐后可点击重新检查。', true)
+      const ext = ctx.extension.value
+      if (ext && ext.state !== 'ready') {
+        setState(
+          'fallback',
+          ext.state === 'invalid' ? 'Live2D 扩展需更新' : 'Live2D 扩展未安装',
+          '请在角色外观设置中下载并解压内置 Live2D 角色扩展包后重启绘遇。',
+          true,
+        )
+      } else {
+        setState('fallback', 'Live2D 资源未就绪', '模型资源缺失或尚未准备好；补齐后可点击重新检查。', true)
+      }
       return
     }
     if (!ctx.enabled.value || desktopHidden()) {

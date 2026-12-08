@@ -13,7 +13,7 @@ export interface UserPersona extends ChatUserProfile {
   label: string
 }
 
-export interface UserPersonaStore {
+interface UserPersonaStore {
   version: 1
   activeId: string
   characterBindings: Record<string, string>

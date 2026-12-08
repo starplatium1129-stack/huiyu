@@ -1,5 +1,5 @@
 /** The runtime catalog owns tag names, aliases and their source evidence. */
-export interface PromptTagVerification {
+interface PromptTagVerification {
   canonicalTag: string
   category: string
   url: string
@@ -79,13 +79,4 @@ export function createPromptTagDictionary(catalog: readonly PromptTagSource[]) {
     return lookup(raw)?.canonicalTag ?? raw
   }
   return { entries: [...entries.values()], lookup, canonicalize }
-}
-
-/** Same search contract for canonical tags, Chinese labels and aliases. */
-export function createPromptTagMatcher(query: string) {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean).map(lookupKey)
-  return (tag: PromptTagSource, meaning = ''): boolean => {
-    const fields = [tag.en, tag.cn || '', ...(tag.aliases ?? []), tag.desc || '', meaning].map(lookupKey)
-    return words.every(word => fields.some(field => field.includes(word)))
-  }
 }

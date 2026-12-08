@@ -4,7 +4,7 @@ import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import type { SceneRating } from '@/types/api'
 
 export type VideoPresetCategory = keyof typeof library.presetCategories
-export type VideoActionMotion = 'subtle' | 'natural' | 'expressive'
+type VideoActionMotion = 'subtle' | 'natural' | 'expressive'
 
 interface PromptOption {
   label: string
@@ -24,7 +24,7 @@ export interface VideoPromptPreset {
   recipe: VideoPromptRecipe
 }
 
-export interface VideoAudioChoice {
+interface VideoAudioChoice {
   value: string
   label: string
   text: string
@@ -38,7 +38,7 @@ export interface VideoRecipeSummaryItem {
   label: string
 }
 
-export const videoPresetCategories = library.presetCategories as Record<VideoPresetCategory, string>
+const videoPresetCategories = library.presetCategories as Record<VideoPresetCategory, string>
 
 const slots = library.slots as Record<VideoVisualSlot, PromptOption & { options: Record<string, PromptOption & { zh: string }> }>
 const sounds = library.sounds as Record<string, { label: string; zh: string }>

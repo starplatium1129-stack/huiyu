@@ -30,14 +30,14 @@ import type { ChatMessage, useChatStorage } from '@/composables/chat/useChatStor
  * 与 chatMemory 的 recallChatFacts 同思路，注入预算受控。
  */
 
-export interface CharacterIdentityRecord {
+interface CharacterIdentityRecord {
   role?: string
   age?: string
   occupation?: string
   faction?: string
 }
 
-export interface CharacterSettingRecord {
+interface CharacterSettingRecord {
   id: string
   name: string
   /** 背景故事（角色世界观与命运核心）。 */
@@ -106,7 +106,7 @@ const cards = new Map<string, CharacterSettingRecord | null>()
 const pending = new Map<string, Promise<CharacterSettingRecord | null>>()
 let cardsOwner: string | undefined
 
-export function loadCharacterSettingCard(id: string): Promise<CharacterSettingRecord | null> {
+function loadCharacterSettingCard(id: string): Promise<CharacterSettingRecord | null> {
   const owner = runtimeResourceIdentity()
   if (cardsOwner !== owner) {
     cardsOwner = owner
@@ -133,7 +133,7 @@ export function loadCharacterSettingCard(id: string): Promise<CharacterSettingRe
 }
 
 /** Lookup never blocks the start of a chat turn. */
-export function characterSettingCard(id: string): CharacterSettingRecord | null {
+function characterSettingCard(id: string): CharacterSettingRecord | null {
   return cardsOwner === runtimeResourceIdentity() ? cards.get(id) ?? null : null
 }
 
@@ -176,7 +176,7 @@ function relevanceTerms(value: string): Set<string> {
  * 角色设定召回：精确角色匹配优先；query 为空时返回该角色全部设定条目，
  * 否则按关键词重叠排序截取（聊天回合按用户输入召回，与 recallChatFacts 同思路）。
  */
-export function recallCharacterSetting(
+function recallCharacterSetting(
   target: CharacterSettingRecord | null,
   query = '',
   limit = 6,
@@ -202,7 +202,7 @@ export function recallCharacterSetting(
   return selected.slice(0, count)
 }
 
-export interface UseRoomMemoryOptions {
+interface UseRoomMemoryOptions {
   storage: ReturnType<typeof useChatStorage>
   activeChar: Ref<string>
   setError: (message: string, kind?: string, timeout?: number) => void

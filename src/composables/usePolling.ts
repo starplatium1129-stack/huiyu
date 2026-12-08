@@ -16,7 +16,7 @@ import { getCurrentScope, onScopeDispose, ref, type Ref } from 'vue'
  * 不同，不强行套）；其余生成链路轮询按专项排期逐个迁移。
  */
 
-export interface UsePollingOptions {
+interface UsePollingOptions {
   intervalMs: number
   /** 每个轮询周期执行的回调；返回 false 表示停止轮询 */
   tick: () => void | false | Promise<void | false>
@@ -26,7 +26,7 @@ export interface UsePollingOptions {
   immediate?: boolean
 }
 
-export interface UsePollingHandle {
+interface UsePollingHandle {
   start: () => void
   stop: () => void
   isActive: () => boolean

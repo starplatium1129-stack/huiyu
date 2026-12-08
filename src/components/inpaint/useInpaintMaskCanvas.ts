@@ -2,7 +2,7 @@ import { computed, onBeforeUnmount, onMounted, onActivated, onDeactivated, ref, 
 
 import { MaskTileHistory } from './maskTileHistory'
 
-export interface InpaintMaskCanvasDeps {
+interface InpaintMaskCanvasDeps {
   /** 弹窗是否打开（关闭时不响应撤销快捷键）。 */
   active: () => boolean
   /** Native masks keep full paint strength; preview transparency is CSS-only. */

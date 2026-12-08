@@ -12,7 +12,7 @@ import { isManualR18Tags, mergeTokenText, normalizeKey, tokenize, type ModelProf
 import { matchingRandomSetting } from './randomSceneSettings.ts'
 import { buildStudioPromptPlan, type StudioPromptOptions } from './studioPromptBuilder.ts'
 
-export interface FreePromptOptions {
+interface FreePromptOptions {
   engine: 'anima' | 'krea2' | 'moss'
   profile?: ModelProfile | null
   manual?: readonly string[]
@@ -32,14 +32,14 @@ export interface FreePromptOptions {
   negativeCustom?: string
 }
 
-export interface FreePromptResult {
+interface FreePromptResult {
   plan: PromptPlan
   prompt: string
   negative: string
   adult: boolean
 }
 
-export function buildFreePromptPlan(input: FreePromptOptions): FreePromptResult {
+function buildFreePromptPlan(input: FreePromptOptions): FreePromptResult {
   const profile = input.engine === 'moss' ? null : input.profile ?? null
   const manual = [...(input.manual || [])]
   const emotion = [...(input.emotion || [])]

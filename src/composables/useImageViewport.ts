@@ -17,7 +17,7 @@ export function markImageUrlDecoded(url: string) {
 export function forgetDecodedImageUrl(url: string) {
   if (url) decodedImageUrls.delete(url)
 }
-export function isImageUrlDecoded(url: string | undefined) {
+function isImageUrlDecoded(url: string | undefined) {
   if (!url) return false
   return decodedImageUrls.has(url) || decodedImageUrls.has(resolveRuntimeUrl(url))
 }

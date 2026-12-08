@@ -1,7 +1,7 @@
 import { computed, ref, watch } from 'vue'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 
-export interface OutfitPreset {
+interface OutfitPreset {
   id: string
   label: string
   icon: ArchiveIconName
@@ -88,7 +88,7 @@ export const OUTFIT_PRESETS: OutfitPreset[] = [
   },
 ]
 
-export interface InpaintOutfitPresetsDeps {
+interface InpaintOutfitPresetsDeps {
   /** 弹窗开关（每次打开重置角色 LoRA 选择为 auto）。 */
   open: () => boolean
 }

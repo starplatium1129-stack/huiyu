@@ -13,7 +13,7 @@ import {
   getCharacterInspectionPrompt,
 } from '@/utils/companionVision'
 
-export function useLocalImageImportRecovery(onSaved: () => void) {
+function useLocalImageImportRecovery(onSaved: () => void) {
   const status = shallowRef(localImageImportStatus())
   const input = ref<HTMLInputElement>()
   const workingId = ref('')
@@ -74,7 +74,7 @@ export function useLocalImageImportRecovery(onSaved: () => void) {
 }
 export type LocalImageImportRecovery = ReturnType<typeof useLocalImageImportRecovery>
 
-export interface CompanionClipboardImportDeps {
+interface CompanionClipboardImportDeps {
   activeChar: Ref<string>
   desktopBridge?: CompanionDesktopBridge
   currentCharacterName: () => string

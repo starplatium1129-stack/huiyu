@@ -1,8 +1,8 @@
 import { hostApi, invokeHost } from './hostApi'
 import type { TaskRecord } from '../../../types/tasks'
 
-export type DesktopCloseBehavior = 'tray' | 'quit'
-export type DesktopShellAction = 'check-updates' | 'export-diagnostics'
+type DesktopCloseBehavior = 'tray' | 'quit'
+type DesktopShellAction = 'check-updates' | 'export-diagnostics'
 interface ShortcutBinding { enabled: boolean; accelerator: string }
 export interface DesktopShellPreferences {
   closeBehavior: DesktopCloseBehavior

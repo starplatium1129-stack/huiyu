@@ -12,11 +12,11 @@ import type {
 const MAINTENANCE_QUERY_MS = 10_000
 const MAINTENANCE_UPLOAD_MS = 120_000
 
-export interface MaintenanceCallOptions {
+interface MaintenanceCallOptions {
   signal?: AbortSignal
 }
 
-export interface SaveShowcasePayload {
+interface SaveShowcasePayload {
   id: string
   image: string
   thumbnail: string
@@ -29,12 +29,12 @@ export interface BackupEntry {
   fileCount: number
 }
 
-export interface BackupListResult {
+interface BackupListResult {
   ok: true
   entries: BackupEntry[]
 }
 
-export interface MaintenanceApi {
+interface MaintenanceApi {
   buildWeb(options?: MaintenanceCallOptions): Promise<MaintenanceBuildWebResult>
   saveShowcase(payload: SaveShowcasePayload, options?: MaintenanceCallOptions): Promise<ShowcaseSaveResult>
   getHomeHero(options?: MaintenanceCallOptions): Promise<HomeHeroManifestResult>

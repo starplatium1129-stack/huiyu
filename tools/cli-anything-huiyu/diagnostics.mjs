@@ -22,6 +22,7 @@ const HINTS = {
   CAST_OUTFIT_MISMATCH: '请先用 catalog --kind outfit --character <角色ID> 核对同角色的服装 ID，或省略服装改用默认穿搭。',
   INTERROGATE_UNAVAILABLE: '请确认主力机图像反推模型已就绪，可运行 interrogate status 或 health 检查。',
   NATIVE_UPSCALER_UNAVAILABLE: '请确认主力机已安装 Remacri/UltraSharp 放大权重，可用 models 检查。',
+  PYTHON_EXTENSION_REQUIRED: '当前桌面版默认免 Python；请改用 zeroPython=true 的原生模型并去掉 regions/sketchControl 参数，或在控制室安装对应版本的 Python 扩展后重试。',
 }
 
 export async function guide() {

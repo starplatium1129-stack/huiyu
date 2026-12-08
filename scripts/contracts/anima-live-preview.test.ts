@@ -255,3 +255,62 @@ test('the live canvas reuses its source, checks a pending receipt once and cance
   assert.equal(live.busy.value, false)
   assert.equal(live.previewUrl.value, '')
 })
+
+test('live canvas forwards character LoRA to prewarm and render and promotes preview blob', async t => {
+  const base = mockCanvasRuntime(t)
+  const { useLiveInpaintPreview } = await import(new URL('components/inpaint/useLiveInpaintPreview.ts', base).href)
+  const stroke = ref(0)
+  const warms: Record<string, unknown>[] = []
+  const submissions: Record<string, unknown>[] = []
+  const promoted: Blob[] = []
+  Reflect.set(globalThis, 'liveRenderRequest', async (path: string, { method, body }: { method?: string; body: Record<string, unknown> }) => {
+    if (path === '/api/anima/prewarm') { warms.push(body); return { state: 'ready' } }
+    if (path.endsWith('images/raw')) return { ok: true, name: 'img.png' }
+    if (path.endsWith('/jobs') && method === 'POST') {
+      submissions.push(body)
+      return { ok: true, requestKey: body.requestKey, job: { id: 'lora-frame', status: 'succeeded', resultAvailable: true, resultUrl: '/image' } }
+    }
+    return { ok: true, job: { id: 'lora-frame', status: 'succeeded', resultAvailable: true, resultUrl: '/image' } }
+  })
+  const renderer = createRenderer<object, object>({
+    patchProp() {}, insert() {}, remove() {}, createElement: () => ({}), createText: () => ({}),
+    createComment: () => ({}), setText() {}, setElementText() {}, parentNode: () => null, nextSibling: () => null,
+  })
+  let live!: ReturnType<typeof useLiveInpaintPreview>
+  const app = renderer.createApp({
+    setup() {
+      live = useLiveInpaintPreview({
+        available: () => true, revision: () => 1, stroke: () => stroke.value, painting: () => false,
+        draft: () => ({
+          width: 832, height: 1216, prompt: 'ayachi_nene, red ribbon', negative: '',
+          strength: 0.65, grow: 4, loraId: 'L_NENE_V21_ANIMA', loraStrength: 0.85,
+        }),
+        mask: async () => new Blob(['mask']), original: async () => new Blob(['base']),
+        apply() {},
+        promote(blob: Blob) { promoted.push(blob) },
+      })
+      return () => null
+    },
+  })
+  app.mount({})
+  t.after(() => app.unmount())
+  live.enabled.value = true
+  await nextTick()
+  t.mock.timers.tick(0)
+  await setImmediate()
+  assert.deepEqual(warms[0], {
+    modelId: 'anima-miaomiao-8step-v1.0-sdcpp', width: 832, height: 1216, livePreview: true,
+    loraId: 'L_NENE_V21_ANIMA', loraStrength: 0.85,
+  })
+  stroke.value++
+  await nextTick()
+  t.mock.timers.tick(180)
+  await setImmediate()
+  assert.equal(submissions.length, 1)
+  assert.equal(submissions[0]!.loraId, 'L_NENE_V21_ANIMA')
+  assert.equal(submissions[0]!.loraStrength, 0.85)
+  assert.ok(live.status.value.includes('LoRA'))
+  live.promote()
+  assert.equal(promoted.length, 1)
+  assert.equal(live.enabled.value, false)
+})

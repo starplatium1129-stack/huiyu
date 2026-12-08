@@ -54,7 +54,7 @@ export interface ChatRpState {
   affectionPromptEnabled: boolean
 }
 
-export interface ContextBudgetTier {
+interface ContextBudgetTier {
   id: string
   label: string
   maxMessages: number
@@ -115,7 +115,7 @@ export const BUILTIN_CHAT_RP_PRESETS: readonly ChatRpPreset[] = [
   },
 ]
 
-export const DEFAULT_CHAT_RP_STATE: ChatRpState = {
+const DEFAULT_CHAT_RP_STATE: ChatRpState = {
   version: 1,
   activePresetId: 'default',
   customPresets: [],
@@ -142,7 +142,7 @@ const clampFloat = (value: unknown, min: number, max: number): number | undefine
 const cleanText = (value: unknown, maxLength: number): string =>
   typeof value === 'string' ? value.slice(0, maxLength) : ''
 
-export function normalizeSamplingSettings(raw: unknown): ChatSamplingSettings {
+function normalizeSamplingSettings(raw: unknown): ChatSamplingSettings {
   if (!isRecord(raw)) return {}
   const temperature = clampFloat(raw.temperature, 0, 2)
   const topP = clampFloat(raw.topP, 0, 1)
@@ -160,7 +160,7 @@ export function normalizeSamplingSettings(raw: unknown): ChatSamplingSettings {
   }
 }
 
-export function normalizeRpPreset(raw: unknown, fallbackId?: string): ChatRpPreset | null {
+function normalizeRpPreset(raw: unknown, fallbackId?: string): ChatRpPreset | null {
   if (!isRecord(raw)) return null
   const name = cleanText(raw.name, 60).trim()
   if (!name) return null
@@ -198,7 +198,7 @@ export function validateChatRegexRule(pattern: string, flags: string): string | 
   }
 }
 
-export function normalizeRegexRule(raw: unknown): ChatRegexRule | null {
+function normalizeRegexRule(raw: unknown): ChatRegexRule | null {
   if (!isRecord(raw)) return null
   const pattern = cleanText(raw.pattern, 200)
   const flags = cleanText(raw.flags, 8).replace(/[^gimsuy]/g, '') || 'g'

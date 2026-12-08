@@ -26,7 +26,3 @@ export function generationTask(state: string, progress?: number | null, unit: 'f
     label: GENERATION_STAGE_LABELS[stage],
   }
 }
-
-export function canExecuteVideo(model: { available: boolean; executable: boolean; modes: readonly string[] } | null | undefined, mode: string, online: boolean) {
-  return online && model?.available === true && model.executable === true && model.modes.includes(mode)
-}

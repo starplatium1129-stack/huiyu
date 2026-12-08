@@ -40,7 +40,7 @@ interface SceneUsageEnvelope {
   records: SceneUsageMap
 }
 
-export interface RecentScene {
+interface RecentScene {
   id: string
   title: string
   char: string
@@ -203,7 +203,7 @@ export function analyzeQuery(query: string, config: SceneUXConfig | null | undef
   return { normalized, groups, intents, residualTerms }
 }
 
-export interface SceneSearchDocument {
+interface SceneSearchDocument {
   readonly text: string
   readonly fields: ReadonlyArray<Readonly<{ value: string; w: number }>>
 }

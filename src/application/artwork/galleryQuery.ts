@@ -9,8 +9,8 @@ export interface GalleryCursor { time: number; key: string; revision: number; pr
 export interface GalleryPage {
   items: ArtworkRecord[]; total: number; nextCursor: GalleryCursor | null; revision: number; projectsVersion: string
 }
-export interface GalleryBucket { value: string; count: number }
-export interface GalleryAlbumCount { id: string; count: number; coverIds: Array<string | number> }
+interface GalleryBucket { value: string; count: number }
+interface GalleryAlbumCount { id: string; count: number; coverIds: Array<string | number> }
 export interface GalleryCatalog {
   revision: number; projectsVersion: string; total: number; favoriteCount: number
   tags: GalleryBucket[]; generation: Record<string, GalleryBucket[]>

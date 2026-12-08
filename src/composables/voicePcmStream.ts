@@ -1,7 +1,7 @@
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
 
 /** Mono PCM16 WAV encoding shared by microphone input and synthesized speech. */
-export function createPcm16MonoWavHeader(dataSize: number, sampleRate: number): ArrayBuffer {
+function createPcm16MonoWavHeader(dataSize: number, sampleRate: number): ArrayBuffer {
   const header = new ArrayBuffer(44)
   const view = new DataView(header)
   const writeAscii = (offset: number, text: string): void => {

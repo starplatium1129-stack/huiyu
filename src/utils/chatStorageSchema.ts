@@ -86,7 +86,7 @@ const resultPath = /^\/api\/tasks\/v1\/[\w-]{1,160}\/results\/\d+$/
 
 export const MAX_CHAT_DRAWINGS = 16
 
-export function parseCompanionDrawingBatchId(value: unknown): string | undefined {
+function parseCompanionDrawingBatchId(value: unknown): string | undefined {
   return typeof value === 'string' && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value) ? value : undefined
 }
 

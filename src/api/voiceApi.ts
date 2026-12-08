@@ -19,10 +19,10 @@ const VOICE_API_TIMEOUTS = {
   synthesize: 240_000,
 } as const
 
-export interface VoiceCallOptions { signal?: AbortSignal }
-export type VoicePreparePayload = Required<VoicePrepareRequest>
+interface VoiceCallOptions { signal?: AbortSignal }
+type VoicePreparePayload = Required<VoicePrepareRequest>
 export type VoiceSynthesisPayload = Required<TtsRequest> & { consistency: 'locked' }
-export interface VoiceAudioResult { blob: Blob; queueWaitMs: number }
+interface VoiceAudioResult { blob: Blob; queueWaitMs: number }
 
 /** TTS returns audio, while the shared JSON client handles status and translation. */
 async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCallOptions): Promise<VoiceAudioResult> {
@@ -75,7 +75,7 @@ function isTranslation(value: ApiResponseObject): boolean {
   return typeof value.translation === 'string'
 }
 
-export interface VoiceApi {
+interface VoiceApi {
   getStatus(options?: VoiceCallOptions): Promise<TtsStatus>
   prepare(payload: VoicePreparePayload, options?: VoiceCallOptions): Promise<VoicePrepareResult>
   translate(text: string, options?: VoiceCallOptions): Promise<TranslateResult>

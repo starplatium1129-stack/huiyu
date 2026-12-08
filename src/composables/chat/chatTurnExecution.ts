@@ -25,7 +25,7 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { abortableTask } from '@/utils/abortableTask'
 import type { ChatRpState } from '@/utils/chatRpSettings'
 
-export interface ChatConnectionOptions {
+interface ChatConnectionOptions {
   storage: Pick<ReturnType<typeof useChatStorage>, 'setApiSettings' | 'setModel'>
   onError: (message: string, kind?: string, timeout?: number, code?: string) => void
   chatProvider: Ref<ChatProvider>
@@ -136,7 +136,7 @@ export function captureCompanionImageSource(raw: CompanionChatImage | undefined,
   return { read, release: () => { stopRuntime(); controller.abort() } }
 }
 
-export interface ChatFallbackCandidate {
+interface ChatFallbackCandidate {
   kind: 'api' | 'host'
   label: string
   baseUrl: string
@@ -241,11 +241,11 @@ async function buildChatFallbackCandidates(
 }
 
 export type ChatStorage = ReturnType<typeof useChatStorage>
-export type VoiceController = ReturnType<typeof useVoice>
+type VoiceController = ReturnType<typeof useVoice>
 export type TurnMessages = ReturnType<ChatStorage['messages']>
 export type ChatConnectionSnapshot = ReturnType<ReturnType<typeof createChatTurnConnection>['captureConnection']>
-export type TurnWatchdog = ReturnType<typeof startTurnWatchdog>
-export type TurnEmotionTracker = ReturnType<typeof import('./chatTurnRuntime')['createTurnEmotionTracker']>
+type TurnWatchdog = ReturnType<typeof startTurnWatchdog>
+type TurnEmotionTracker = ReturnType<typeof import('./chatTurnRuntime')['createTurnEmotionTracker']>
 
 export interface ChatConversationOptions extends ChatConnectionOptions {
   storage: ChatStorage
@@ -323,7 +323,7 @@ export interface TurnFallbackState {
   notifiedChatGptFailure: boolean
 }
 
-export interface VoiceTurnMeta {
+interface VoiceTurnMeta {
   mid: string
   voice: string
   character: string

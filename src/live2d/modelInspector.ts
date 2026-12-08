@@ -4,13 +4,13 @@ import { createBrowserLive2DBackend } from './browserBackend'
 import type { Live2DModelHandle, Live2DStageSession } from './types'
 
 /** Local, static inspection only. SDK integrity and visual verification happen at runtime. */
-export interface ModelIssue {
+interface ModelIssue {
   severity: 'error' | 'warning'
   code: string
   message: string
   path?: string
 }
-export interface ModelParameterCandidate {
+interface ModelParameterCandidate {
   id: string
   name?: string
   sources: string[]
@@ -45,7 +45,7 @@ const list = (value: unknown): unknown[] => Array.isArray(value) ? value : []
 const identifier = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.length <= 256 && !/[\u0000-\u001f]/.test(value)
 
 /** Strict portable paths: never decode attacker-controlled references or resolve parent segments. */
-export function normalizeModelPath(value: string): string | null {
+function normalizeModelPath(value: string): string | null {
   if (!value || value.length > 512 || /[\\:%?#<>|"*\u0000-\u001f\u007f]/.test(value) || value.startsWith('/')) return null
   const segments = value.split('/')
   if (segments.some(part => !part || part === '.' || part === '..' || /[. ]$/.test(part)

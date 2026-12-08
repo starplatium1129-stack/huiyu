@@ -300,7 +300,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   }
 
   function applyModel(modelIdToApply: string) {
-    if (!modelIdToApply || modelIdToApply === state.value.modelId) return
+    if (!modelIdToApply || modelIdToApply === state.value.modelId || BUSY_PHASES.includes(state.value.phase)) return
     rememberCurrentModel()
     const model = state.value.models.find(item => item.id === modelIdToApply)
     const targetFamily: 'anima' | 'krea2' = model?.family === 'krea2' ? 'krea2' : 'anima'
@@ -315,6 +315,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   }
 
   function resetModelDefaults(): boolean {
+    if (BUSY_PHASES.includes(state.value.phase)) return false
     const model = state.value.models.find(item => item.id === state.value.modelId)
     if (!model) {
       options.flash('当前底模尚未加载完成，暂无法恢复推荐参数')

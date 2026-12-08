@@ -2,12 +2,12 @@ import { identityDomainOf } from './interrogateMerge.ts'
 import { normalizeKey, CLOSED_EYES_TOKENS, GAZE_AND_EYE_DETAIL_TOKENS } from './promptPolicy.ts'
 import { isGarmentToken } from './wardrobeContent.ts'
 
-export interface ReferenceTagOptions {
+interface ReferenceTagOptions {
   knownCharacterTags?: readonly string[]
   catalog?: readonly { en: string; cat: string }[]
 }
 
-export interface ReferenceTagSplit {
+interface ReferenceTagSplit {
   /** Normalized, non-identity candidates. Existing merge/rating rules still apply. */
   tags: string[]
   excludedIdentity: string[]

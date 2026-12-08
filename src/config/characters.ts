@@ -91,7 +91,7 @@ export const LIVE2D_OUTFITS = [
   { id: 'witch', label: '魔女服', expression: 'expression5' },
 ] as const
 
-export type Live2DOutfitId = typeof LIVE2D_OUTFITS[number]['id']
+type Live2DOutfitId = typeof LIVE2D_OUTFITS[number]['id']
 export const DEFAULT_LIVE2D_OUTFIT: Live2DOutfitId = 'school'
 
 /** 夏目只有源模型自带的咖啡店制服；互动 motion 的临时叠层不属于可选换装。 */
@@ -101,7 +101,7 @@ export const NATSUME_OUTFITS = [
   },
 ] as const
 
-export type NatsumeOutfitId = typeof NATSUME_OUTFITS[number]['id']
+type NatsumeOutfitId = typeof NATSUME_OUTFITS[number]['id']
 export const DEFAULT_NATSUME_OUTFIT: NatsumeOutfitId = 'natsume-cafe'
 
 export const STORAGE_KEY = 'aics_chat_v1'
@@ -116,7 +116,7 @@ export function createMessageId(): string {
 }
 
 /** 陪伴模式确定性台词：无操作提醒、归来欢迎与事件播报（不调用 LLM，离线可用）。 */
-export type CompanionEventLines = Record<CompanionDetectedEvent, string[]>
+type CompanionEventLines = Record<CompanionDetectedEvent, string[]>
 
 const COMPANION_LINES: Record<string, { idle: string[]; return: string[]; events: CompanionEventLines }> = {
   nene: {

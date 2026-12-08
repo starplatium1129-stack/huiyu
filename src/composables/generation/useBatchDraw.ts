@@ -18,13 +18,13 @@ export interface BatchDrawPlan {
   targets: BatchTargetItem[]
   jobs: BatchDrawJob[]
 }
-export interface BatchDrawPlanStorage {
+interface BatchDrawPlanStorage {
   read(): BatchDrawPlan | BatchDrawReference | null
   write(plan: BatchDrawPlan | BatchDrawReference): Promise<void>
   clear(): Promise<void>
 }
 /** Written only after the authority acknowledged the complete original plan. */
-export interface BatchDrawReference {
+interface BatchDrawReference {
   version: 2
   createdAt: number
   engine: 'anima'
@@ -106,7 +106,7 @@ export interface BatchTargetItem {
   kind?: 'scene' | 'character'
   characterId?: string
 }
-export type BatchEngine = 'sd' | 'anima'
+type BatchEngine = 'sd' | 'anima'
 export interface BatchDrawJob {
   id: string
   requestKey: string
@@ -153,7 +153,7 @@ export interface BatchDrawRunnerResult {
   imageId?: string
   pendingImage?: boolean
 }
-export interface BatchDrawRunOptions {
+interface BatchDrawRunOptions {
   run: (input: BatchDrawRunnerInput) => Promise<BatchDrawRunnerResult>
   prepare?: (input: BatchDrawRunnerInput) => Record<string, unknown>
   runtimePlan: (plan: BatchDrawPlan) => RuntimeImageBatchInput
@@ -175,11 +175,17 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   let remoteRead: AbortController | null = null
   let remoteCommand: AbortController | null = null
   const pendingRemotePause = ref(false)
+  const remoteUnverified = ref(false)
+  const REMOTE_DISCONNECT_THRESHOLD = 3
+  let remoteConsecutiveFailures = 0
   let remoteRevision = 0
   let backendAccepted = false, referenceSaved = false
   function applyRemote(plan: RuntimeImageBatch) {
-    if (disposed || plan.id !== backendId || plan.revision <= remoteRevision) return
+    if (disposed || plan.id !== backendId) return
+    if (remoteUnverified.value ? plan.revision < remoteRevision : plan.revision <= remoteRevision) return
     remoteRevision = plan.revision
+    remoteConsecutiveFailures = 0
+    remoteUnverified.value = false
     backendAccepted = true
     jobs.value = structuredClone(plan.jobs)
     running.value = plan.state === 'running' || plan.jobs.some(job => ['running','accepted'].includes(job.status))
@@ -193,9 +199,22 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     try {
       checkOwner()
       const plan = await imageBatchRequest(backendId, undefined, undefined, controller.signal)
+      remoteConsecutiveFailures = 0
       if (plan) applyRemote(plan)
-      else { running.value = false; storageError.value = '批次尚未接收，可点“继续剩余”重新交接原计划'; }
-    } catch (error) { if (!disposed && !controller.signal.aborted) storageError.value = error instanceof Error ? error.message : '后台批次暂不可读取，原计划已保留' }
+      else { remoteUnverified.value = false; running.value = false; storageError.value = '批次尚未接收，可点“继续剩余”重新交接原计划'; }
+    } catch (error) {
+      if (!disposed && !controller.signal.aborted) {
+        remoteConsecutiveFailures += 1
+        storageError.value = error instanceof Error ? error.message : '后台批次暂不可读取，原计划已保留'
+        if (remoteConsecutiveFailures >= REMOTE_DISCONNECT_THRESHOLD) {
+          remoteUnverified.value = true
+          running.value = false
+          jobs.value.forEach(job => {
+            if (job.status === 'running' || job.status === 'accepted') job.status = 'unknown'
+          })
+        }
+      }
+    }
     finally { remoteRead = null; if (!disposed && backendId) remoteTimer = setTimeout(() => { void observeRemote() }, running.value ? 2000 : 8000) }
   }
   async function controlRemote(action: 'pause' | 'resume' | 'retry') {
@@ -212,6 +231,11 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       if (!current()) return
       if (!existing && backendAccepted) throw new Error('后台已确认的批次暂不可读取，请恢复原工作区或备份后重试')
       if (!existing && action === 'pause') { storageError.value = '批次尚未接收，请先核对原计划'; return }
+      if (existing && action === 'resume' && remoteUnverified.value
+        && (existing.state === 'running' || existing.jobs.some(job => ['running', 'accepted'].includes(job.status)))) {
+        applyRemote(existing)
+        return
+      }
       const plan = await imageBatchRequest(id, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()), signal)
       if (current() && plan) applyRemote(plan)
     } catch (error) {
@@ -224,7 +248,10 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   const progress = computed(() => {
     const count = (status: BatchDrawJob['status']) => jobs.value.filter(job => job.status === status).length
     const succeeded = count('succeeded'), failed = count('failed'), cancelled = count('cancelled')
-    const unresolved = count('unknown') + count('accepted')
+    const baseUnresolved = count('unknown') + count('accepted')
+    const unresolved = remoteUnverified.value && baseUnresolved === 0
+      ? Math.max(1, jobs.value.length - (succeeded + failed + cancelled))
+      : baseUnresolved
     const remaining = count('pending') + jobs.value.filter(job => job.status === 'cancelled' && !job.taskId && job.submitted === false).length
     return { total: jobs.value.length, done: succeeded + failed + cancelled, succeeded, failed, cancelled, unresolved, remaining }
   })
@@ -342,7 +369,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     if (unreadable) { restorePlan(); if (unreadable) { onFlash(storageError.value); return } }
     if (planOptions.engine && planOptions.engine !== 'anima') { onFlash('SD 新生成已退役，请使用当前 Anima/Krea 2 配方'); return }
     if (progress.value.unresolved) { onFlash('请先核对本批已接收任务，再开启新计划。'); return }
-    backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteRead?.abort()
+    backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteConsecutiveFailures = 0; remoteUnverified.value = false; remoteRead?.abort()
     if (remoteTimer) clearTimeout(remoteTimer)
     targets = new Map(items.map(item => [item.id, { ...item }]))
     try { owner = tempResultOwner() } catch (error) { onFlash(error instanceof Error ? error.message : String(error)); return }
@@ -409,7 +436,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       if (storage) { await persistenceTail; await storage.clear() }
       if (disposed) return
       storageError.value = ''
-      backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteRead?.abort(); if (remoteTimer) clearTimeout(remoteTimer)
+      backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteConsecutiveFailures = 0; remoteUnverified.value = false; remoteRead?.abort(); if (remoteTimer) clearTimeout(remoteTimer)
       targets.clear(); jobs.value = []; restored.value = false; cancelRequested.value = false
     }
     catch (error) { storageError.value = error instanceof Error ? error.message : '旧批次计划暂时无法清除'; return }
@@ -426,5 +453,5 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   }
   return { jobs: readonly(jobs), running: readonly(running), progress, engine: readonly(engine), runtimeOwned: () => runtimeOwned,
     restored: readonly(restored), storageError: readonly(storageError), resetting: readonly(resetting), background: () => Boolean(backendId), start, resume, retryFailed, cancel, reset, dispose,
-    cancelRequested: computed(() => pendingRemotePause.value || cancelRequested.value), pendingRemotePause: readonly(pendingRemotePause) }
+    cancelRequested: computed(() => pendingRemotePause.value || cancelRequested.value), pendingRemotePause: readonly(pendingRemotePause), remoteUnverified: readonly(remoteUnverified) }
 }

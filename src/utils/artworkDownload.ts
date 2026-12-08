@@ -43,7 +43,7 @@ function parseTimestamp(ts: string | number | null | undefined): number {
   return Number.NaN
 }
 
-export interface ArtworkFileNameOptions {
+interface ArtworkFileNameOptions {
   /** 语义标题：场景标题 / 作品名 / 故事摘要等，可缺省 */
   title?: string | null
   /** 角色名，可缺省；与标题相同时不重复拼接 */

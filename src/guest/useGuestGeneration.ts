@@ -7,7 +7,7 @@ import {
 } from '@/api/directImageApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
-export interface GuestSubmission {
+interface GuestSubmission {
   prompt: string
   characterId?: string
   scene?: { id: string; kind: 'blueprint' | 'scene' }
@@ -19,7 +19,7 @@ export interface GuestResultPayload {
   elapsedMs: number
 }
 
-export type GuestGenerationPhase = 'idle' | 'submitting' | 'queued' | 'running' | 'reading' | 'cancelling'
+type GuestGenerationPhase = 'idle' | 'submitting' | 'queued' | 'running' | 'reading' | 'cancelling'
 
 const requestStorage = 'huiyu.guest.request.v1'
 

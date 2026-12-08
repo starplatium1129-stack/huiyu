@@ -9,7 +9,7 @@
  * 全程确定性（除调用方输入的波形外无随机源）。
  */
 
-export interface VadSegmenterConfig {
+interface VadSegmenterConfig {
   /** PCM 采样率（Hz） */
   sampleRate: number
   /** 分析帧长度（ms） */

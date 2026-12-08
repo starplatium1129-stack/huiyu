@@ -4,7 +4,7 @@ let scrollLockCount = 0
 let restoreScrollLock: (() => void) | undefined
 
 /** Custom overlays and native dialogs share the document's scroll owner. */
-export function acquirePageScrollLock() {
+function acquirePageScrollLock() {
   if (!scrollLockCount) {
     const root = document.documentElement
     const overflow = root.style.overflow, scrollbarGutter = root.style.scrollbarGutter
@@ -113,7 +113,7 @@ export function prepareNativeModal(dialog: HTMLDialogElement) {
   }
 }
 
-export interface FocusTrapOptions {
+interface FocusTrapOptions {
   /** Escape 键回调；不传则不处理 Escape */
   onEscape?: () => void
   /** 打开时锁定文档滚动，保留页面与固定控件的几何位置 */

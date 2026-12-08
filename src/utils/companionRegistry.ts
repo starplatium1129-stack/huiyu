@@ -16,7 +16,7 @@ import {
 
 export const DEFAULT_COMPANION_CHARACTER_ID = 'nene'
 
-export interface CompanionOutfitDefinition {
+interface CompanionOutfitDefinition {
   id: string
   label: string
   expression?: string

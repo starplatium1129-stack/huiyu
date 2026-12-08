@@ -6,6 +6,8 @@
     "moduleDetection": "force",
     "strict": true,
     "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": ".cache/typecheck/node.tsbuildinfo",
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "isolatedModules": true,

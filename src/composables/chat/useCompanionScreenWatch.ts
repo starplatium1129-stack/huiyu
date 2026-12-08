@@ -9,14 +9,14 @@ const GRID_HEIGHT = 27
 const TILE_WIDTH = 8
 const TILE_HEIGHT = 9
 
-export interface ScreenWatchFrame {
+interface ScreenWatchFrame {
   width: number
   height: number
   luma: Uint8Array
 }
 
 /** Compare small regions as well as the whole frame, so captions can count. */
-export function screenWatchChanged(before: ScreenWatchFrame, after: ScreenWatchFrame): boolean {
+function screenWatchChanged(before: ScreenWatchFrame, after: ScreenWatchFrame): boolean {
   if (before.width !== after.width || before.height !== after.height) return true
   let total = 0
   let strongest = 0
@@ -36,7 +36,7 @@ export function screenWatchChanged(before: ScreenWatchFrame, after: ScreenWatchF
   return total >= 110 || strongest >= 24
 }
 
-export function createScreenWatchCapture(stream: MediaStream, audioContext: AudioContext | null) {
+function createScreenWatchCapture(stream: MediaStream, audioContext: AudioContext | null) {
   const video = document.createElement('video')
   const thumbnail = document.createElement('canvas')
   thumbnail.width = GRID_WIDTH

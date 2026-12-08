@@ -26,7 +26,7 @@ const hashPattern = /^[0-9a-f]{64}$/;
 const gatewayFolders = new Set(['assets', 'data', 'dist', 'docs', 'native', 'native-licenses', 'qq-sdk', 'scripts', 'tools']);
 const gatewayFiles = new Set(['bundled-resource-inventory.json', 'huiyu-runtime.exe', 'installer-resource-cleanup.exe',
   'native-dependencies.windows-x64.json', 'remote-scene-recipes.sqlite', 'resource-layers.json', 'rust-runtime-build.json',
-  'python-extension.json', 'sdcpp-accelerators.json']);
+  'python-extension.json', 'qq-extension.json', 'live2d-extension.json', 'sdcpp-accelerators.json']);
 
 function exactRoot(raw: string) {
   const resolved = path.resolve(raw);

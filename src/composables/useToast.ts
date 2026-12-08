@@ -10,7 +10,7 @@ export async function showCopyResult(operation: Promise<boolean>, success = '已
 export type ToastType = 'info' | 'success' | 'error' | 'warning'
 
 /** 可选内联动作（如删除后的「撤销」）。点击即关 toast 并执行回调。 */
-export interface ToastAction {
+interface ToastAction {
   label: string
   onClick: () => void
 }

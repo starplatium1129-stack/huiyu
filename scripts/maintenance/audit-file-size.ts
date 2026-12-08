@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * 纯只读源码文件规模巡检：统计核心目录中超过阈值的源码文件，不阻断开发。
- * 用法：npm run wf -- audit:file-size [--limit 500] [--json]
+ * 纯只读巨型文件巡检（默认阈值 1000 行，仅作参考，绝不阻断开发或妨碍深模块合并）。
+ * 用法：npm run wf -- audit:file-size [--limit 1000] [--json]
  */
 
 import fs from 'node:fs';
@@ -29,11 +29,11 @@ function walk(dir: string, out: string[]) {
 function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.includes('-h')) {
-    console.log('用法: npm run wf -- audit:file-size [--limit 500] [--json]');
+    console.log('用法: npm run wf -- audit:file-size [--limit 1000] [--json]');
     return;
   }
   const limitIndex = args.indexOf('--limit');
-  const limit = limitIndex >= 0 ? Number(args[limitIndex + 1]) : 500;
+  const limit = limitIndex >= 0 ? Number(args[limitIndex + 1]) : 1000;
   if (!Number.isFinite(limit) || limit <= 0) throw new Error('--limit 必须是正整数');
   const asJson = args.includes('--json');
 
@@ -48,7 +48,7 @@ function main() {
       over.push({ lines, path: path.relative(ROOT, file).replaceAll('\\', '/') });
     }
   }
-  over.sort((a, b) => b.lines - a.lines);
+  over.sort((a, b) => b.lines - a.lines || a.path.localeCompare(b.path));
 
   if (asJson) {
     console.log(JSON.stringify({ limit, scanned: files.length, overCount: over.length, over }, null, 2));

@@ -26,7 +26,7 @@ function isJob(v: unknown): v is GenerationJob {
     && optional(v.metadata, m => object(m) && optional(m.seed, finite) && optional(m.provider, text))
 }
 
-export function decodeGenerationJobEnvelope(value: unknown): GenerationJobEnvelope {
+function decodeGenerationJobEnvelope(value: unknown): GenerationJobEnvelope {
   const rawJob = object(value) && object(value.job) ? value.job : null
   // The current Comfy serializer permits numeric upstream error codes.
   const job = rawJob ? { ...rawJob, code: finite(rawJob.code) ? String(rawJob.code) : rawJob.code } : null
@@ -37,7 +37,7 @@ export function decodeGenerationJobEnvelope(value: unknown): GenerationJobEnvelo
   return { ok: true, job: { ...job, progress: task.progress === null ? null : task.progress / 100 } }
 }
 
-export function isGenerationStatus(v: ApiResponseObject): v is ApiResponseObject & GenerationStatus {
+function isGenerationStatus(v: ApiResponseObject): v is ApiResponseObject & GenerationStatus {
   const capabilities = v.capabilities
   return v.ok === true && typeof v.online === 'boolean'
     && (v.provider === null || v.provider === 'comfy' || v.provider === 'webui')
@@ -65,11 +65,11 @@ const GENERATION_API_TIMEOUTS = {
 
 export type { GenerationJobEnvelope } from '../types/generation.ts';
 
-export interface GenerationCallOptions {
+interface GenerationCallOptions {
   signal?: AbortSignal
 }
 
-export interface GenerationApi {
+interface GenerationApi {
   getStatus(options?: GenerationCallOptions): Promise<GenerationStatus>
   getJob(id: string, options?: GenerationCallOptions): Promise<GenerationJobEnvelope>
   deleteJob(id: string, options?: GenerationCallOptions): Promise<GenerationJobEnvelope>
@@ -100,7 +100,7 @@ export const generationApi: GenerationApi = {
 
 const MEDIA_STATUS_API_TIMEOUT = 10_000
 
-export interface MediaStatusCallOptions { signal?: AbortSignal }
+interface MediaStatusCallOptions { signal?: AbortSignal }
 
 function isLive2DStatus(value: ApiResponseObject): boolean {
   return object(value.models)
@@ -111,7 +111,7 @@ function isSDStatus(value: ApiResponseObject): boolean {
     && Array.isArray(value.samplers) && Array.isArray(value.schedulers) && Array.isArray(value.upscalers)
 }
 
-export interface MediaStatusApi {
+interface MediaStatusApi {
   getLive2DStatus(options?: MediaStatusCallOptions): Promise<Live2DStatusResponse>
   getSDStatus(options?: MediaStatusCallOptions): Promise<SDStatusResponse>
 }
@@ -131,7 +131,7 @@ export const mediaStatusApi: MediaStatusApi = {
   },
 }
 
-export type InterrogateAssistStatus =
+type InterrogateAssistStatus =
   | { available: true; provider: InterrogateAssistProvider; model: string; label: string }
   | { available: false; provider: null; model: null; label: null }
 

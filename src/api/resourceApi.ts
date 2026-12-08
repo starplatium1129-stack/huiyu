@@ -2,7 +2,7 @@ import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient, type ApiResponseObject } from './client'
 import type { ResourceAction, ResourceStatus, ResourceTaskResult } from '../../types/resources'
 
-export interface ResourceApi {
+interface ResourceApi {
   status(fresh?: boolean, signal?: AbortSignal): Promise<ResourceStatus>
   start(action: ResourceAction, releaseId?: string, signal?: AbortSignal): Promise<ResourceTaskResult>
   cancel(taskId: string, signal?: AbortSignal): Promise<ResourceTaskResult>
@@ -54,7 +54,7 @@ export const resourceApi: ResourceApi = {
 
 export type MediaPackId = 'portraits' | 'showcase'
 
-export interface MediaPackRemote {
+interface MediaPackRemote {
   available: boolean
   version: string | null
   label: string
@@ -100,7 +100,7 @@ export interface MediaPacksTask {
   finishedAt: number
 }
 
-export interface MediaPacksSettings {
+interface MediaPacksSettings {
   mirrorOrigin: string
   manifestUrl: string
   defaultManifestUrl: string

@@ -86,9 +86,15 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   const desiredSize = snapshot.payload.targetWidth && snapshot.payload.targetHeight
     ? `${snapshot.payload.targetWidth}x${snapshot.payload.targetHeight}`
     : `${snapshot.model.width}x${snapshot.model.height}`
+  const is8Step = snapshot.model.modelId === 'anima-miaomiao-8step-v1.0-sdcpp'
+  const refineModel = snapshot.payload.preferRefineModel && is8Step
+    ? snapshot.model.models.find(m => m.id === 'anima-miaomiao-v1.6-sdcpp' && m.available !== false)
+      ?? snapshot.model.models.find(m => m.family === 'anima' && m.available !== false && m.id !== 'anima-miaomiao-8step-v1.0-sdcpp')
+    : undefined
+  const targetModelId = refineModel?.id ?? snapshot.model.modelId
   const binding = resolveInpaintRequestBinding(
     snapshot.model.models,
-    snapshot.model.modelId,
+    targetModelId,
     inpaintMode,
     desiredSize,
   )
@@ -134,6 +140,12 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   try { pending = context.generate({
     prompt: promptText,
     modelId: binding.modelId,
+    ...(refineModel?.defaults ? {
+      ...(typeof refineModel.defaults.steps === 'number' ? { steps: refineModel.defaults.steps } : {}),
+      ...(typeof refineModel.defaults.cfg === 'number' ? { cfg: refineModel.defaults.cfg } : {}),
+      ...(typeof refineModel.defaults.sampler === 'string' ? { sampler: refineModel.defaults.sampler } : {}),
+      ...(typeof refineModel.defaults.scheduler === 'string' ? { scheduler: refineModel.defaults.scheduler } : {}),
+    } : {}),
     negative: negativePrompt,
     initImage,
     ...(wholeImage ? {} : maskImage ? { maskImage } : { maskPrompt: snapshot.payload.maskPrompt, maskThreshold: snapshot.payload.maskThreshold }),

@@ -12,7 +12,7 @@ import {
 } from '@/utils/characterProfiles'
 import { captureScrollAnchor, restoreScrollAnchor, watchForUserScroll, type ScrollAnchor } from '@/utils/scrollAnchor'
 
-export interface PortraitSources { id: string; main: string; thumb: string }
+interface PortraitSources { id: string; main: string; thumb: string }
 interface PortraitFrame {
   id: string; identity: string; src: string; source: string; token: string
   state: 'main' | 'fallback' | 'missing'; reason: 'empty' | 'broken' | 'nothumb'
@@ -152,7 +152,7 @@ export function useCharacterArchiveNavigation(
 
 type CharacterProfile = ReturnType<typeof parseCharacterProfiles>[number]
 
-export interface RecommendationScene extends CharacterScene {
+interface RecommendationScene extends CharacterScene {
   rating?: string
   mature?: boolean
 }

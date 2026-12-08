@@ -10,12 +10,12 @@ import { parseOutfitOverride } from './wardrobeContent.ts'
 import { normalizeDirectorSources } from './promptPrimitives.ts'
 import type { AdultEligibility, CharacterDirectoryEntry, PopularOutfit, PopularCharacter } from '../types/character'
 
-export interface GeneratedSceneSource {
+interface GeneratedSceneSource {
   recipe: HistorySnapshot
   scene?: SceneDraft
   blueprint?: SceneBlueprint
 }
-export interface GeneratedSceneDetails {
+interface GeneratedSceneDetails {
   id: string
   title: string
   story: string

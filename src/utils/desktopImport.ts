@@ -12,7 +12,7 @@ import type { ArtworkRecord } from '../types/artwork.ts'
 const MAX_IMPORT_BATCH = 8
 const MAX_IMPORT_BYTES = 24 * 1024 * 1024
 
-export interface ImportResult { imported: number; skipped: number; pending: string[] }
+interface ImportResult { imported: number; skipped: number; pending: string[] }
 export interface ImportSourceFile { name: string; size: number; type: string; blob: Blob }
 
 function isImageFile(file: ImportSourceFile): boolean {
@@ -81,7 +81,7 @@ function captureAccess(owner?: ImageImportOwner) {
   const check = () => { checkOwner(); controller.signal.throwIfAborted() }
   return { repository, owner: selected, check, stop, signal: controller.signal }
 }
-export interface LocalImageImportStatus {
+interface LocalImageImportStatus {
   items: Array<{ id: string; name: string; error: string; busy: boolean; available: boolean; canSelectOriginal: boolean }>
   error: string
   busy: boolean

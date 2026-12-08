@@ -7,7 +7,7 @@ export function isSdCppModelId(id: string | null | undefined): boolean {
   return typeof id === 'string' && id.endsWith('-sdcpp')
 }
 
-export function isDualRunnerModelId(id: string | null | undefined): boolean {
+function isDualRunnerModelId(id: string | null | undefined): boolean {
   return typeof id === 'string' && (id.startsWith('anima-') || id.startsWith('moss-'))
 }
 

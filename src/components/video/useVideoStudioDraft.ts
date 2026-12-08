@@ -8,7 +8,7 @@ import { VIDEO_DRAFT_KEY } from '@/utils/storageKeys'
 import type { VideoPromptDrafts } from '../../../types/videoPrompt'
 
 /** Editable frame references and parameters; admission belongs to useVideoRequest. */
-export interface VideoStudioDraftDeps {
+interface VideoStudioDraftDeps {
   selectedMode: Ref<VideoMode | 'shots'>
   prompt: Ref<string>
   promptRecipes: Ref<VideoPromptDrafts>

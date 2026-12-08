@@ -82,7 +82,7 @@ export interface CardV2Document {
   }
 }
 
-export interface ChatCardDetail {
+interface ChatCardDetail {
   id: string
   source: 'user' | 'catalog'
   overridden: boolean

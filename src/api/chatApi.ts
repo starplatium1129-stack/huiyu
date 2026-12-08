@@ -16,7 +16,7 @@ const CHAT_API_TIMEOUTS = {
   providerTest: 30_000,
 } as const
 
-export interface ChatCallOptions { signal?: AbortSignal }
+interface ChatCallOptions { signal?: AbortSignal }
 export type StrataAction = 'start' | 'stop'
 export interface StrataProfileInfo {
   id: string
@@ -45,7 +45,7 @@ export interface StrataStatus {
   runningContext: number | null
   profiles: StrataProfileInfo[]
 }
-export interface HostConfigPayload { baseUrl: string; model: string; apiKey: string }
+interface HostConfigPayload { baseUrl: string; model: string; apiKey: string }
 
 function isChatGptAccount(value: unknown): value is ChatGptAccount {
   return isObject(value)
@@ -117,7 +117,7 @@ function isProviderTest(value: ApiResponseObject): boolean {
     && value.models.every(model => typeof model === 'string')
 }
 
-export interface ChatApi {
+interface ChatApi {
   getStrataStatus(options?: ChatCallOptions & { profile?: string }): Promise<StrataStatus>
   setStrataRunning(action: StrataAction, options?: ChatCallOptions & { profile?: string }): Promise<StrataStatus>
   getMuseStatus(options?: ChatCallOptions): Promise<MuseChatStatus>
@@ -265,18 +265,18 @@ export const chatApi: ChatApi = {
 
 export type ChannelCharacter = 'nene' | 'natsume'
 export type QqCharacterId = ChannelCharacter | `card-${string}`
-export type ChannelPhase = 'disabled' | 'connecting' | 'online' | 'error'
-export const qqChatProviders = ['default', 'chatgpt', 'chatgpt-private'] as const
+type ChannelPhase = 'disabled' | 'connecting' | 'online' | 'error'
+const qqChatProviders = ['default', 'chatgpt', 'chatgpt-private'] as const
 export type QqChatProvider = typeof qqChatProviders[number]
-export const qqOwnerBonds = ['default', 'close', 'intimate'] as const
+const qqOwnerBonds = ['default', 'close', 'intimate'] as const
 export type QqOwnerBond = typeof qqOwnerBonds[number]
-export const qqVoiceModes = ['off', 'on-demand', 'auto'] as const
+const qqVoiceModes = ['off', 'on-demand', 'auto'] as const
 export type QqVoiceMode = typeof qqVoiceModes[number]
 export type QqVoiceProfile = string
 export const qqMuseContextLimits = [6, 16, 32, 64] as const
 
-export interface QqGroup { id: string; label: string; ownerBound?: boolean }
-export interface QqFriend { id: string; label: string }
+interface QqGroup { id: string; label: string; ownerBound?: boolean }
+interface QqFriend { id: string; label: string }
 
 interface QqChannelPreferences {
   enabled: boolean
@@ -317,12 +317,20 @@ export interface QqChannelStatus extends QqChannelPreferences {
   friendPairExpiresAt?: number | null
 }
 
+export interface QqExtensionStatus {
+  state: 'missing' | 'invalid' | 'ready'
+  directory: string
+  version: string
+  downloadUrl: string
+}
+
 export interface QqBotsResponse {
   bots: QqChannelStatus[]
   bot?: QqChannelStatus
+  qqExtension?: QqExtensionStatus | null
 }
 
-export interface QqChannelSettings extends QqChannelPreferences {
+interface QqChannelSettings extends QqChannelPreferences {
   name?: string
   appId: string
   secret?: string
@@ -381,9 +389,16 @@ function validateBot(value: unknown): boolean {
 }
 
 function validateBots(value: ApiResponseObject): boolean {
+  const ext = value.qqExtension
+  const validExt = ext == null || (isObject(ext)
+    && ['missing', 'invalid', 'ready'].includes(String(ext.state))
+    && typeof ext.directory === 'string' && ext.directory.length > 0
+    && typeof ext.version === 'string' && /^\d+\.\d+\.\d+$/.test(ext.version)
+    && typeof ext.downloadUrl === 'string' && ext.downloadUrl.startsWith('https://'))
   return value.ok === true
     && Array.isArray(value.bots) && value.bots.every(validateBot)
     && (value.bot === undefined || validateBot(value.bot))
+    && validExt
 }
 
 function validateCards(value: ApiResponseObject): boolean {
@@ -419,7 +434,7 @@ export const companionQqApi = {
   voiceStatus: (signal: AbortSignal) => apiClient.request<QqVoiceServiceStatus>('/api/tts-status', { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 8000, validate: validateVoiceStatus }),
 }
 
-export interface WeChatChannelSettings {
+interface WeChatChannelSettings {
   enabled: boolean
   drawing: boolean
   character: ChannelCharacter

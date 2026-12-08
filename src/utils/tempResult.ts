@@ -16,7 +16,7 @@ import { getDesktopRuntime } from '@/platform/desktop/runtime'
  * 旧 blob。未确认的入册指针保留，不能被新成片隐式覆盖。
  */
 
-export type TempResultContext = AnimaResultContext
+type TempResultContext = AnimaResultContext
 export type TempResultOwner = { kind: 'web'; origin: string; sourceProfileId?: string } | { kind: 'workspace'; workspaceId: string; principalId: string }
 
 export interface TempResultRecord {

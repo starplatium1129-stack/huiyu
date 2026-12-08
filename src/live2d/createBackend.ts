@@ -21,7 +21,7 @@ function createBrowserLive2DBackend(): Live2DStageBackend {
   } }
 }
 
-export interface BackendSelection {
+interface BackendSelection {
   backend: Live2DStageBackend
   /** 实际生效的后端 */
   effectiveKind: Live2DBackendKind

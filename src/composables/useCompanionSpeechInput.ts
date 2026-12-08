@@ -6,7 +6,7 @@ import {
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { useSpeechInputConfig } from '@/composables/useSpeechInputConfig'
 
-export interface CompanionSpeechInputDeps {
+interface CompanionSpeechInputDeps {
   busy: Ref<boolean>
   chatReady: Ref<boolean>
   inputText: Ref<string>

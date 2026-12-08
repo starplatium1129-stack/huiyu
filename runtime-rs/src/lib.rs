@@ -19,6 +19,7 @@ mod maintenance;
 mod native_python;
 mod onnx_runtime;
 mod python_extension;
+mod qq_extension;
 mod reference;
 mod sd_cpp_distribution;
 mod remote_content;

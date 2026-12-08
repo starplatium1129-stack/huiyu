@@ -41,7 +41,7 @@ export interface SceneIndex {
   orderedIds?: string[]
 }
 
-export interface TagMeta {
+interface TagMeta {
   en: string
   cn: string
   cat: string

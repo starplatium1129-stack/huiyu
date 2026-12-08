@@ -20,7 +20,7 @@ import { importWorkspaceVideoImage, uploadVideoImage } from '@/api/videoApi'
  * 参考卡按「角色 + 服装」对装配，同一角色多服装各占一卡槽；图片按需手动上传。
  */
 
-export interface ShotImportDeps {
+interface ShotImportDeps {
   shots: Ref<ShotDraft[]>
   frameRequests: Map<ShotDraft, AbortController>
   mediaRevision: Readonly<Ref<number>>
@@ -33,7 +33,7 @@ export interface ShotImportDeps {
   adoptOutfitProse: (index: number, prose: string) => void
 }
 
-export interface ShotImportOutcome {
+interface ShotImportOutcome {
   imported: number
   framesReady: number
   framesPending: number

@@ -138,9 +138,9 @@ export const ANIMA_CHARACTER_BY_CHARACTER = {
   natsume: 'natsume',
 } as const
 
-export type InpaintCharacterMode = 'nene' | 'natsume' | 'none' | null
+type InpaintCharacterMode = 'nene' | 'natsume' | 'none' | null
 
-export interface InpaintRequestBinding {
+interface InpaintRequestBinding {
   character: string | null
   loraId: string | null
   modelId: string

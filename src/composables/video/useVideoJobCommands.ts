@@ -114,7 +114,7 @@ export function useVideoJobObservation(options: {
     selectedJobReading: computed(() => mode.value === 'selected') }
 }
 
-export interface VideoJobCommandsDeps {
+interface VideoJobCommandsDeps {
   route: RouteLocationNormalizedLoaded
   router: Router
   videoStore: ReturnType<typeof useVideoStore>

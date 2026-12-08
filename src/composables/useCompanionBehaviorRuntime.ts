@@ -140,7 +140,7 @@ function createCompanionTaskReader() {
   return { read, reset }
 }
 
-export interface CompanionBehaviorRuntimeDeps {
+interface CompanionBehaviorRuntimeDeps {
   activeChar: Ref<string>
   desktopBridge?: CompanionDesktopBridge
   /** 桌面悬浮窗当前是否可见（不可见时不问候、不轮询下行）。 */

@@ -86,7 +86,7 @@ const NATSUME_SOULLINK_MOTION_STYLE: MotionStyleOptions = {
 
 export type ChatEmotion = 'neutral' | 'shy' | 'happy' | 'sad' | 'serious' | 'gentle'
 
-export interface VADVector {
+interface VADVector {
   valence: number
   arousal: number
   dominance: number
@@ -105,7 +105,7 @@ export interface EmotionRuntimeConfig {
   }
 }
 
-export interface PushEmotionOptions {
+interface PushEmotionOptions {
   holdSeconds?: number
   holdTurns?: number
 }

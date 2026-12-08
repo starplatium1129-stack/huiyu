@@ -6,10 +6,10 @@ export interface CatalogRecord {
   createdAt: string | null; updatedAt: string | null; data: Record<string, unknown> | unknown[]
 }
 export interface CatalogSummary extends Omit<CatalogRecord, 'data'> { title: string; characterId: string; category: string; rating: string }
-export interface CatalogQuery { kind: CatalogKind | 'media'; search?: string; character?: string; category?: string; rating?: string; sort?: string; page?: number; pageSize?: number; createdFrom?: string; createdTo?: string }
+interface CatalogQuery { kind: CatalogKind | 'media'; search?: string; character?: string; category?: string; rating?: string; sort?: string; page?: number; pageSize?: number; createdFrom?: string; createdTo?: string }
 export interface CatalogPage { ok: true; version: number; characterVersion?: number; items: CatalogSummary[]; total: number; page: number; pageSize: number; facets: { characters: string[]; categories: string[]; ratings: string[] } }
 export interface CatalogChange { kind: CatalogKind; id: string; expectedRevision: number; data?: CatalogRecord['data']; patch?: Record<string, unknown>; sortOrder?: number; createdAt?: string; remove?: boolean }
-export interface CatalogPromptReview { policy: string; checkedFields: number; visualReview: 'not-performed'; issues: Array<{ kind: CatalogKind; id: string; field: string; code: string; severity: 'warning'; message: string }> }
+interface CatalogPromptReview { policy: string; checkedFields: number; visualReview: 'not-performed'; issues: Array<{ kind: CatalogKind; id: string; field: string; code: string; severity: 'warning'; message: string }> }
 export interface CatalogReceipt { ok: true; preview: boolean; version: number; batch: string; items: Array<{ kind: CatalogKind; id: string; revision: number; removed: boolean }>; diffs: Array<{ kind: CatalogKind; id: string; before: CatalogRecord | null; after: CatalogRecord | null }>; retiredImports?: CatalogRecord[]; promptReview?: CatalogPromptReview }
 export interface CatalogSnapshot { version: 1; records: CatalogRecord[]; retired: CatalogRecord[] }
 const kinds: CatalogKind[] = ['character', 'outfit', 'scene', 'blueprint', 'document']

@@ -62,7 +62,7 @@ export function playVoiceAudio(audio: AudioWithSource, options: {
   return { result, cancel: () => finish('cancelled') }
 }
 
-export interface SystemSpeechRequest {
+interface SystemSpeechRequest {
   text: string
   voice: string
   language: 'zh' | 'ja'

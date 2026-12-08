@@ -323,6 +323,7 @@ export function useLive2D(onStatus: (s: Live2DStatus) => void = () => {}) {
     ready: ctx.ready, enabled: ctx.enabled, character: ctx.character, loadedCharacter: ctx.loadedCharacter,
     mouthValue: ctx.mouthValue, interactionHint: ctx.interactionHint, outfit: ctx.outfit, quality: ctx.quality,
     backendKind: ctx.backendKind, backendFallback: ctx.backendFallback, adapterReport: ctx.adapterReport,
+    extension: ctx.extension,
     onCanvasFrame: (listener: (canvas: HTMLCanvasElement) => void) => ctx.session?.onCanvasFrame?.(listener),
     init: lifecycle.init, enable: lifecycle.enable, disable: lifecycle.disable,
     setCharacter: lifecycle.setCharacter, setMouth, setAudioLevel, setVolume, setExpression, setOutfit: lifecycle.setOutfit, setQuality: lifecycle.setQuality, setSpeaking,

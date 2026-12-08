@@ -219,7 +219,10 @@ export default tseslint.config(
   },
   {
     files: ['src/**/*.{ts,vue}'],
-    rules: { 'no-restricted-globals': ['error', 'process', 'require', '__dirname', 'Buffer', 'alert', 'confirm', 'prompt'] },
+    rules: {
+      'no-restricted-globals': ['error', 'process', 'require', '__dirname', 'Buffer', 'alert', 'confirm', 'prompt'],
+      '@typescript-eslint/no-explicit-any': 'error',
+    },
   },
   {
     files: ['tools/**/*.ts'],

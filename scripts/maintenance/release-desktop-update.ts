@@ -26,6 +26,8 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { resolveNpmInvocation } from './desktop-stage-resources.ts';
 import { packPythonExtension } from '../lib/desktop-python-extension.ts';
+import { packQqExtension } from '../lib/desktop-qq-extension.ts';
+import { packLive2dExtension } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, releaseAccelerators } from '../lib/desktop-sdcpp-distribution.ts';
 
 // 盘符大写归一（2026-08-31 破案）：bash 会话下 __dirname 可能带小写盘符 e:\，
@@ -348,8 +350,14 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const updater = JSON.parse(fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')).plugins.updater;
-  const extensionFiles = await packPythonExtension(ROOT, OUT_DIR,
-    path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/python-extension.json'));
+  const extensionFiles = [
+    ...(await packPythonExtension(ROOT, OUT_DIR,
+      path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/python-extension.json'))),
+    ...(await packQqExtension(ROOT, OUT_DIR,
+      path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/qq-extension.json'))),
+    ...(await packLive2dExtension(ROOT, OUT_DIR,
+      path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/live2d-extension.json'))),
+  ];
   const acceleratorFiles = releaseAccelerators(ROOT,
     path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway', acceleratorManifest));
   if (SKIP_BUILD && !BUNDLE_ONLY) {

@@ -16,9 +16,9 @@
 // 散文段，Anima 只取显式配方的 sd 短标签，渲染仍由 createPromptPlan +
 // renderPromptPlan 单一入口完成。
 
-export type RecipeEngine = 'sd' | 'krea2' | 'anima'
+type RecipeEngine = 'sd' | 'krea2' | 'anima'
 
-export interface KreaStyleRecipe {
+interface KreaStyleRecipe {
   id: string
   name: string
   /** 前置风格短语（放正文最前）。 */
@@ -32,7 +32,7 @@ export interface KreaStyleRecipe {
 }
 
 /** 蓝图 hint 只做结构性声明，交给本模块解析。 */
-export interface StyleBlueprintHint {
+interface StyleBlueprintHint {
   kreaStyleHint?: string
   animaStyleHint?: string
 }

@@ -20,7 +20,7 @@ import type { CompanionChatSendOptions, ChatStoryAction } from '@/types/companio
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { usePolling } from '@/composables/usePolling'
 
-export interface StoryActionOptions {
+interface StoryActionOptions {
   storage: ReturnType<typeof useChatStorage>
   activeChar: Ref<string>
   busy: Ref<boolean>
@@ -127,7 +127,7 @@ export function useChatStoryActions(options: StoryActionOptions) {
   return { branchId, storyBranches, storyBusy, handleStoryAction, cancelStoryAction, canRegenerateMessage }
 }
 
-export interface CharacterStageHandle {
+interface CharacterStageHandle {
   presentationReady?: import('@/types/desktop').CompanionReadyKind
   petControls?: CharacterPetControls
   playPetMotion?: (id: string) => void

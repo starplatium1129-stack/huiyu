@@ -11,7 +11,7 @@ export interface ChatSceneState {
 
 export type ChatSceneStateStore = Record<string, ChatSceneState>
 
-export interface ExtractedStatusUpdate {
+interface ExtractedStatusUpdate {
   affectionDelta?: number
   mood?: 'neutral' | 'happy' | 'gentle' | 'shy' | 'serious' | 'sad'
   location?: string

@@ -68,6 +68,11 @@
         <div class="setup-model">
           <div class="setup-model-copy"><ArchiveIcon name="model" /><div><span class="setup-label">{{ modelLabel }}</span><strong>{{ modelName }}</strong><small>{{ modelPreparationLabel }}</small></div></div>
           <div class="setup-budget"><span>最多下载<strong>{{ formatSetupBytes(videoDownloadOnly ? selectedModel.downloadBytes : downloadBytes) }}</strong></span><span>所需空间<strong>{{ formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes) }}</strong></span></div>
+          <small v-if="selectedModel.family === 'anima' && !selectedModel.installed" class="setup-hint">
+            {{ plan.models.some(model => model.family === 'anima' && model.installed)
+              ? 'Anima 家族共用 Text Encoder 与 VAE（已就绪），本次仅增量下载该底模权重。'
+              : 'Anima 家族共用 Text Encoder 与 VAE；首次准备后，再装 1.6 / 8-Step 等同家族底模只需增量下载底模本体。' }}
+          </small>
           <meter
             v-if="plan.freeBytes != null && plan.freeBytes > 0"
             class="setup-space-meter"

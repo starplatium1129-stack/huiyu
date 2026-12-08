@@ -11,7 +11,7 @@ const fields = ['modelId', 'loraId', 'characterLoraEnabled', 'loraStrength', 'st
   'seed', 'hiresFix', 'hiresScale', 'hiresDenoise', 'hiresSteps', 'hiresCfg', 'hiresUpscaler', 'teaCache', 'teaCacheThresh'] as const
 const modelMemoryFields = ['modelId', 'characterLoraEnabled', 'loraStrength', 'styleLoraId', 'styleLoraStrength', 'secondaryStyleLoraId', 'secondaryStyleLoraStrength', 'kreaStyleRecipeId', 'width', 'height', 'steps', 'cfg', 'sampler', 'scheduler',
   'hiresFix', 'hiresScale', 'hiresDenoise', 'hiresSteps', 'hiresCfg', 'hiresUpscaler', 'teaCache', 'teaCacheThresh'] as const
-export type DrawingSettings = Pick<AnimaGenerationState, typeof fields[number]>
+type DrawingSettings = Pick<AnimaGenerationState, typeof fields[number]>
 export type DrawingModelMemory = Pick<AnimaGenerationState, typeof modelMemoryFields[number]> & { family: 'anima' | 'krea2' }
 
 interface StoredDrawingSettings {

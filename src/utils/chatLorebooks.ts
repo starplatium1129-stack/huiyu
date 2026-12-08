@@ -3,7 +3,7 @@ import { CHAT_LOREBOOKS_KEY } from './storageKeys'
 
 export type LorebookPosition = 'before_char' | 'after_char' | 'at_depth'
 
-export interface LorebookEntry {
+interface LorebookEntry {
   id: string
   comment: string
   keys: string[]
@@ -31,7 +31,7 @@ export interface Lorebook {
   updatedAt: number
 }
 
-export interface LorebookStore {
+interface LorebookStore {
   version: 1
   budget: number
   recursive: boolean

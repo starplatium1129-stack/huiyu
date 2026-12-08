@@ -1,4 +1,4 @@
-export interface UniversalWardrobePreset {
+interface UniversalWardrobePreset {
   id: string
   label: string
   icon?: string

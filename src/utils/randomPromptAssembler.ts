@@ -99,7 +99,7 @@ export interface RandomInspirationOptions {
   artists?: ReadonlyArray<Pick<ArtistStyleOption, 'id'>>
 }
 
-export interface RandomDraw {
+interface RandomDraw {
   directorSources: DirectorControlSources
   variation: DraftRandomVariation
   kept: string[]

@@ -70,7 +70,7 @@ export function recordDiagnosticTask(id: string, kind: TaskKind, status: TaskSta
   append({ type: 'task', id: alias, kind, status, at: Date.now() })
 }
 
-export function diagnosticSnapshot() {
+function diagnosticSnapshot() {
   return {
     scope: 'current-page-session', limit: LIMIT,
     taskIdFormat: 'local-alias', requestTaskRelationship: 'concurrent-not-causal',

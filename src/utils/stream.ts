@@ -25,7 +25,7 @@ const MOOD_TAG_EMOTIONS: readonly ChatEmotion[] = [
   'gentle',
 ]
 
-export interface MoodTagExtract {
+interface MoodTagExtract {
   /** 最后一个合法标签声明的情绪；无标签/非法值/悬挂时为 null */
   emotion: ChatEmotion | null
   /** 剥离全部标签（含非法与悬挂部分）后的展示文本 */
@@ -74,7 +74,7 @@ export function createMoodTagStream() {
   }
 }
 
-export interface ChatStreamEvent {
+interface ChatStreamEvent {
   type: string
   model?: string
   matchedLore?: string[]
@@ -90,7 +90,7 @@ export interface ChatStreamEvent {
   thoughtSignature?: string
 }
 
-export interface RoleplaySpeech {
+interface RoleplaySpeech {
   text: string
   directions: string[]
 }

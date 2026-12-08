@@ -11,7 +11,7 @@ export type BackupRecord = Record<string, unknown> & {
   image_id?: unknown
 }
 
-export interface BackupImage {
+interface BackupImage {
   id: string
   name?: string
   type?: string

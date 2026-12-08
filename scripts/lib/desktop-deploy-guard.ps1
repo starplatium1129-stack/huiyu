@@ -349,10 +349,13 @@ function Assert-DesktopRuntimeMatches {
   $pairs = @(
     @{ Source = $HostExecutable; Target = (Resolve-DesktopChildPath $InstallDir 'ai-cg-studio-desktop.exe'); NsisHost = $true },
     @{ Source = (Resolve-DesktopChildPath $StageGateway 'huiyu-runtime.exe'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\huiyu-runtime.exe') },
-    @{ Source = (Resolve-DesktopChildPath $StageGateway 'qq-sdk\node.exe'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\qq-sdk\node.exe') },
     @{ Source = (Resolve-DesktopChildPath $StageGateway 'installer-resource-cleanup.exe'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\installer-resource-cleanup.exe') },
     @{ Source = (Resolve-DesktopChildPath $StageGateway 'native\libvips-42.dll'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\native\libvips-42.dll') }
   )
+  $stagedQqNode = Resolve-DesktopChildPath $StageGateway 'qq-sdk\node.exe'
+  if (Test-Path -LiteralPath $stagedQqNode -PathType Leaf) {
+    $pairs += @{ Source = $stagedQqNode; Target = (Resolve-DesktopChildPath $InstallDir 'gateway\qq-sdk\node.exe') }
+  }
   foreach ($pair in $pairs) {
     if (-not (Test-Path -LiteralPath $pair.Source -PathType Leaf) -or -not (Test-Path -LiteralPath $pair.Target -PathType Leaf)) { throw 'DESKTOP_FULL_INSTALL_REQUIRED: Rust runtime/native dependency missing; use -UseInstaller.' }
     if ((Get-Item -LiteralPath $pair.Source).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'DESKTOP_LINK_UNSUPPORTED' }

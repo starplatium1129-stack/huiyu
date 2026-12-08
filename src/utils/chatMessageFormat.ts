@@ -1,4 +1,4 @@
-export type ChatInlineToken =
+type ChatInlineToken =
   | { type: 'text'; text: string }
   | { type: 'link'; text: string; href: string }
   | { type: 'strong'; text: string }
@@ -6,7 +6,7 @@ export type ChatInlineToken =
   | { type: 'code'; text: string }
   | { type: 'del'; text: string }
 
-export type ChatMessageBlock =
+type ChatMessageBlock =
   | {
       type: 'disclosure'
       kind: 'status' | 'think' | 'details'
@@ -47,7 +47,7 @@ function parsePlainWithFormatting(text: string): ChatInlineToken[] {
   return tokens
 }
 
-export function parseChatInlines(text: string): ChatInlineToken[] {
+function parseChatInlines(text: string): ChatInlineToken[] {
   const result: ChatInlineToken[] = []
   const links = /\[([^\]\r\n]{1,200})\]\((https?:\/\/(?:[^\s<>()]|\([^\s<>()]*\))+)\)|(https?:\/\/[^\s<>]+)/g
   let offset = 0

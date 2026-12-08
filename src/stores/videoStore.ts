@@ -95,14 +95,14 @@ export interface VideoDraftPayload {
 }
 
 /** 旧版只含 ID 的视频记录：仅作读取兼容，新提交走持久请求 journal。 */
-export interface VideoTaskRecord {
+interface VideoTaskRecord {
   jobId: string
   mode: string
   submittedAt: number
 }
 
 /** 分镜参考卡元信息（图片本体不入草稿：角色卡按 characterId+outfitId 重装配）。 */
-export interface ShotsDraftCard {
+interface ShotsDraftCard {
   outfitProseOverride?: string
   label: string
   characterId: string
@@ -154,7 +154,7 @@ export interface ShotsDraftPayload {
 }
 
 /** 旧版分镜 ID 读取兼容；不能由 404/410 推导出可以重复提交。 */
-export interface ShotsBatchRecord {
+interface ShotsBatchRecord {
   batchId: string
   submittedAt: number
 }

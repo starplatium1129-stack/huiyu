@@ -14,7 +14,7 @@ import { isVideoShotSize, isVideoCamera, isVideoMotion } from '@/api/videoReques
 import type { ShotDraft } from './shotListTypes'
 import type { ReferenceCard } from './useReferenceCards'
 
-export interface ShotAiToolsDeps {
+interface ShotAiToolsDeps {
   shots: Ref<ShotDraft[]>
   identityCard: Ref<string>
   /** 整批生成进行中禁用全部 AI 动作（useShotBatchMachine.batchActive）。 */

@@ -10,7 +10,7 @@ export interface GuestIdea {
   prompt: string
 }
 
-export interface GuestMoodChip {
+interface GuestMoodChip {
   id: string
   label: string
   icon: ArchiveIconName

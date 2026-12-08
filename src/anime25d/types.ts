@@ -8,7 +8,7 @@ export interface AnimeRig {
   warnings: string[]
 }
 
-export interface AnimeFrame {
+interface AnimeFrame {
   time: number
   pose: AnimePose
   reduced: boolean

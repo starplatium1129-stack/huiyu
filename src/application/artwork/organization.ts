@@ -7,7 +7,7 @@ export interface ArtworkOrganizationRequest {
   collectionTags?: { add?: string[]; remove?: string[] }
 }
 
-export interface ArtworkOrganizationField { present: boolean; value?: unknown }
+interface ArtworkOrganizationField { present: boolean; value?: unknown }
 export interface ArtworkOrganizationState {
   project?: ArtworkOrganizationField
   collectionTags?: ArtworkOrganizationField

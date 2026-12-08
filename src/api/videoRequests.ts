@@ -125,7 +125,7 @@ export function isVideoStatusResponse(value: unknown): boolean {
 const attentionBackends = { sdpa: 'SDPA', slicedSdpa: '分块 SDPA', flash2: 'FlashAttention 2', sage: 'SageAttention',
   'h3-sol': 'Sol-Attn', 'h3-sla': 'Turbo-SLA', 'h3-fused': 'Fused Turbo 稀疏注意力' } as const
 
-export function videoJobExecution(provider: string, status: string, metadata: unknown): VideoJob['execution'] {
+function videoJobExecution(provider: string, status: string, metadata: unknown): VideoJob['execution'] {
   if (provider !== 'native' || status !== 'succeeded' || !isRecord(metadata) || !isRecord(metadata.nativeRuntime)) return
   const observed = metadata.nativeRuntime.videoAcceleration
   if (!isRecord(observed) || !isRecord(observed.calls)) return

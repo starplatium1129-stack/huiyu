@@ -7,7 +7,7 @@ import { SPEECH_INPUT_KEY } from './storageKeys.ts'
  * faster-whisper、OpenAI 等均兼容）；端点未配置时语音输入入口隐藏。
  */
 
-export type SpeechInputKind = 'openai'
+type SpeechInputKind = 'openai'
 
 export interface SpeechInputConfig {
   /** 语音输入总开关 */

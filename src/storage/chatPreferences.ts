@@ -45,7 +45,7 @@ export function createChatPreferences(state: ChatState, options: ChatStorageOpti
   return { connection, overlay, save, confirm: () => receipt?.confirm() }
 }
 
-export type ChatRelationship = 'atelier_owner' | 'friend' | 'confidant' | 'lover'
+type ChatRelationship = 'atelier_owner' | 'friend' | 'confidant' | 'lover'
 
 export interface ChatUserProfile {
   callName: string
@@ -114,7 +114,7 @@ export type ChatRoomBackgroundStore = Record<string, ChatRoomBackgroundEntry>
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
-export function clampRoomBackgroundOpacity(value: unknown): number {
+function clampRoomBackgroundOpacity(value: unknown): number {
   const num = Number(value)
   if (!Number.isFinite(num)) return 0.24
   return Math.max(0.12, Math.min(0.45, Math.round(num * 100) / 100))
@@ -144,7 +144,7 @@ export function loadChatRoomBackgrounds(): ChatRoomBackgroundStore {
   }
 }
 
-export function saveChatRoomBackgrounds(store: ChatRoomBackgroundStore): boolean {
+function saveChatRoomBackgrounds(store: ChatRoomBackgroundStore): boolean {
   if (typeof globalThis.localStorage === 'undefined') return false
   try {
     localStorage.setItem(CHAT_ROOM_BG_KEY, JSON.stringify(store))

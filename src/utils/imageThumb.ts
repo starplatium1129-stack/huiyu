@@ -10,7 +10,7 @@ export async function withinImageDecodeBudget(blob: Blob): Promise<boolean> {
 }
 
 /** Encoded dimensions before EXIF orientation; the browser owns orientation. */
-export async function imageSizeWithinDecodeBudget(blob: Blob): Promise<{ width: number; height: number } | null> {
+async function imageSizeWithinDecodeBudget(blob: Blob): Promise<{ width: number; height: number } | null> {
   if (!blob.size || blob.size > 20 * 1024 * 1024) return null
   const header = new Uint8Array(await blob.slice(0, 32).arrayBuffer())
   const needsBody = String.fromCharCode(...header.subarray(1, 4)) === 'PNG'

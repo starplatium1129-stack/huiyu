@@ -15,7 +15,7 @@ export interface InpaintSource {
   historyId: string | number | null
 }
 
-export interface InpaintImageSourceDeps {
+interface InpaintImageSourceDeps {
   open: () => boolean
   source: () => InpaintSource
   previewImage: () => HTMLImageElement | null

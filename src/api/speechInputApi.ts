@@ -15,13 +15,13 @@ export async function probeSpeechService(config: SpeechInputConfig, signal?: Abo
   })
 }
 
-export interface AsrResult {
+interface AsrResult {
   text: string
   /** 识别耗时（ms） */
   latencyMs: number
 }
 
-export interface AsrError extends Error {
+interface AsrError extends Error {
   kind: 'network' | 'http' | 'payload' | 'canceled' | 'timeout'
   status?: number
 }

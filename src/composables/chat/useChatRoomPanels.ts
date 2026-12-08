@@ -14,7 +14,7 @@ import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from './chatStorageState'
 import { chatRoomDismissGuardKey, useConversationReading, type ChatRoomDismissGuard } from './chatWindowHelpers'
 
-export type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'settings'
+type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'settings'
 
 // The local boundary mounts portal controls in the visible dialog and owns import recovery.
 export const loadChatModelControls = () => import('@/components/ChatModelControls.vue')
@@ -44,7 +44,7 @@ export const roomPanelLabels: Record<RoomPanel, string> = {
   settings: '聊天设置',
 }
 
-export interface UseChatRoomPanelsOptions {
+interface UseChatRoomPanelsOptions {
   apiSettingsOpen: Ref<boolean>
   cardImportPending: Readonly<Ref<boolean>>
   updateUserProfile: (profile: ChatUserProfile) => Promise<boolean>

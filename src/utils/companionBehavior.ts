@@ -11,9 +11,9 @@ export interface CompanionTaskSnapshot {
   createdAt: number
   ready: boolean
 }
-export type CompanionServicesSnapshot = Partial<Record<'comfy' | 'tts' | 'ollama' | 'llama', boolean>>
+type CompanionServicesSnapshot = Partial<Record<'comfy' | 'tts' | 'ollama' | 'llama', boolean>>
 
-export interface CompanionEventSnapshot {
+interface CompanionEventSnapshot {
   observedAt: number
   /** null means the read failed, so retain the previous successful baseline. */
   tasks: readonly CompanionTaskSnapshot[] | null
@@ -24,7 +24,7 @@ export interface CompanionEventSnapshot {
 
 export type CompanionDetectedEvent = 'image-ready' | 'service-back' | 'service-down' | 'image-files-ready' | 'image-files-missing'
 
-export interface CompanionEventDetector {
+interface CompanionEventDetector {
   /**
    * 喂入最新快照，返回与上一份快照相比新检测到的事件。
    * 首次调用只建立基线，不产生事件。
@@ -105,7 +105,7 @@ export const EVENT_NOTIFY_TITLE: Record<CompanionDetectedEvent, string> = {
  * 台词与 UI 展示由调用方（CompanionView）负责。
  */
 
-export interface CompanionBehaviorConfig {
+interface CompanionBehaviorConfig {
   /** 主动行为总开关（无操作提醒、常驻气泡、事件播报） */
   enabled: boolean
   /** 勿扰：暂停一切主动气泡出队；队列保留，关闭勿扰后继续 */
@@ -124,7 +124,7 @@ export interface CompanionBehaviorConfig {
   eventCooldownMinutes: number
 }
 
-export type CompanionEventKind = CompanionDetectedEvent
+type CompanionEventKind = CompanionDetectedEvent
 
 export interface CompanionReminder {
   /** 提醒标识（入队时分配） */
@@ -139,7 +139,7 @@ export interface CompanionReminder {
   line: string
 }
 
-export interface CompanionBehaviorHandle {
+interface CompanionBehaviorHandle {
   /** 记录一次用户活动（输入、点击、交互等），重置 idle 计时 */
   noteActivity(now?: number): void
   /**
@@ -304,7 +304,7 @@ export function createCompanionBehavior(
  * 给出确定性台词。不调用 LLM、不联网；时间片与台词表在下方定义。
  */
 
-export type EnvironmentTimeSlot =
+type EnvironmentTimeSlot =
   | 'late-night'   // 0:00 - 5:00  深夜
   | 'early-morning' // 5:00 - 9:00  清晨
   | 'morning'      // 9:00 - 12:00 上午
@@ -329,7 +329,7 @@ function isWeekend(date: Date): boolean {
   return day === 0 || day === 6
 }
 
-export interface EnvironmentGreeting {
+interface EnvironmentGreeting {
   slot: EnvironmentTimeSlot
   weekend: boolean
   line: string

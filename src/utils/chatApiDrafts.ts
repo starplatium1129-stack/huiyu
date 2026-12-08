@@ -64,7 +64,7 @@ export function createChatCredentials() {
 }
 
 const CHAT_API_DRAFTS_KEY = 'aics_chat_api_drafts'
-export interface ChatApiDraft { baseUrl: string; model: string; apiKey: string; keyCleared?: true }
+interface ChatApiDraft { baseUrl: string; model: string; apiKey: string; keyCleared?: true }
 const vendors = new Set<string>(CHAT_API_PRESETS.map(preset => preset.value))
 const sessionDrafts: Record<string, ChatApiDraft> = {}
 const deferredDrafts = new Map<string, ChatApiDraft>()
@@ -100,7 +100,7 @@ export async function rememberSavedChatApiDraft(vendor: string, entry: ChatApiDr
   await flushProfileWrites()
 }
 
-export interface SavedApiKeyDraft {
+interface SavedApiKeyDraft {
   vendor: string
   baseUrl: string
   model: string

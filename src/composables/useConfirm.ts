@@ -7,7 +7,7 @@ import { ref } from 'vue'
  * 不做 isCompanion 隔离——陪伴页里的清空对话等破坏性操作同样需要它。
  */
 
-export interface ConfirmOptions {
+interface ConfirmOptions {
   title: string
   message?: string
   confirmLabel?: string
@@ -17,7 +17,7 @@ export interface ConfirmOptions {
   signal?: AbortSignal
 }
 
-export interface ConfirmDialogState {
+interface ConfirmDialogState {
   requestId: number
   visible: boolean
   title: string

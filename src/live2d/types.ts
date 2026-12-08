@@ -21,7 +21,7 @@ export function live2DTextureScale(quality: Live2DQuality): number {
   return quality === 'compact' ? 4 : quality === 'standard' ? 2 : 1
 }
 
-export interface Live2DParameterInfo {
+interface Live2DParameterInfo {
   id: string
   index: number
   minimum: number
@@ -29,7 +29,7 @@ export interface Live2DParameterInfo {
   defaultValue: number
   value: number
 }
-export interface Live2DParameterEnumeration {
+interface Live2DParameterEnumeration {
   supported: boolean
   parameters: Live2DParameterInfo[]
   reason?: string
@@ -76,7 +76,7 @@ export function enumerateModelParameters(core: unknown): Live2DParameterEnumerat
 export const NATIVE_RENDER_STOPPED = 'NATIVE_RENDER_STOPPED'
 
 /** 后端能力位。useLive2D 依据它决定哪些"浏览器 hack"可以跳过。 */
-export interface Live2DCapability {
+interface Live2DCapability {
   /** 前端能否逐帧覆写模型参数（浏览器 true；原生 false，参数由作者工程执行） */
   readonly parameterOverride: boolean
   /** 口型通道：true=前端写参数，false=意图经桥（mouth level 送 Rust 由 lip-sync 执行） */

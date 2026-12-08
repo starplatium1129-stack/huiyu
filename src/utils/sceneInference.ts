@@ -7,16 +7,16 @@ import type { PromptPart } from '../types/prompt.ts'
 // 绝不扫描故事或检索标签，避免叙事文本里的宽泛词误改导演决策。
 
 const SHOT_IDS = ['close', 'medium', 'wide', 'pov', 'low', 'high', 'side', 'turn', 'over', 'detail'] as const
-export type ShotId = typeof SHOT_IDS[number]
+type ShotId = typeof SHOT_IDS[number]
 
 const LIGHTING_IDS = ['golden', 'window', 'back', 'moon', 'lantern', 'overcast'] as const
 export type LightingId = typeof LIGHTING_IDS[number]
 
 const MOOD_IDS = ['joy', 'love', 'calm', 'sad', 'tension', 'warmth'] as const
-export type MoodId = typeof MOOD_IDS[number]
+type MoodId = typeof MOOD_IDS[number]
 
 const COMPOSITION_IDS = ['center', 'rule3', 'left', 'right', 'foreground', 'frame', 'bywindow'] as const
-export type CompositionId = typeof COMPOSITION_IDS[number]
+type CompositionId = typeof COMPOSITION_IDS[number]
 
 /** 归一化标签：小写、去权重括号、空格/连字符转下划线。 */
 function normalizeTag(value: string): string {

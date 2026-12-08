@@ -22,7 +22,7 @@ export interface VideoPromptEdit {
 
 const SHOT_CAMERAS = new Set<VideoDefaults['camera']>(['still', 'push', 'pull', 'pan', 'orbit'])
 
-export function toShotCamera(camera?: string): VideoDefaults['camera'] {
+function toShotCamera(camera?: string): VideoDefaults['camera'] {
   if (camera && SHOT_CAMERAS.has(camera as VideoDefaults['camera'])) return camera as VideoDefaults['camera']
   if (camera === 'follow') return 'pan'
   return 'still'

@@ -3,7 +3,7 @@ export type { MossLayoutSide } from '../types/prompt.ts'
 import { isRecord as record } from './dataRecords.ts'
 import { withMossQuality } from './mossQuality.mts'
 export interface MossCanvasSize { width: number; height: number }
-export type MossLayoutCanvas = 'single' | 'multi_panel' | 'collage'
+type MossLayoutCanvas = 'single' | 'multi_panel' | 'collage'
 type Box = [number, number, number, number]
 
 export interface MossLayoutItem {

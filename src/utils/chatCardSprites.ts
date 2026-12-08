@@ -6,7 +6,7 @@ import { CHAT_CARD_SPRITES_KEY } from './storageKeys.ts'
 
 export type CardSpriteEmotion = 'neutral' | 'happy' | 'gentle' | 'shy' | 'serious' | 'sad'
 
-export interface CardSpriteEmotionMeta {
+interface CardSpriteEmotionMeta {
   id: CardSpriteEmotion
   label: string
   prompt: string
@@ -50,11 +50,11 @@ export interface CardSpriteRecord {
   sprites: Partial<Record<CardSpriteEmotion, CompanionChatImage>>
 }
 
-export type CardSpritesStore = Record<string, CardSpriteRecord>
+type CardSpritesStore = Record<string, CardSpriteRecord>
 
 const VALID_EMOTIONS = new Set<string>(CARD_SPRITE_EMOTIONS.map(item => item.id))
 
-export function normalizeCardSpriteRecord(raw: unknown): CardSpriteRecord {
+function normalizeCardSpriteRecord(raw: unknown): CardSpriteRecord {
   if (!isRecord(raw)) return { appearanceTags: '', sprites: {} }
   const appearanceTags = typeof raw.appearanceTags === 'string' ? raw.appearanceTags.trim().slice(0, 1200) : ''
   const sprites: Partial<Record<CardSpriteEmotion, CompanionChatImage>> = {}
@@ -68,7 +68,7 @@ export function normalizeCardSpriteRecord(raw: unknown): CardSpriteRecord {
   return { appearanceTags, sprites }
 }
 
-export function loadCardSpritesStore(): CardSpritesStore {
+function loadCardSpritesStore(): CardSpritesStore {
   if (typeof globalThis.localStorage === 'undefined') return {}
   try {
     const raw = localStorage.getItem(CHAT_CARD_SPRITES_KEY)
@@ -89,7 +89,7 @@ export function loadCardSpritesStore(): CardSpritesStore {
   }
 }
 
-export function saveCardSpritesStore(store: CardSpritesStore): boolean {
+function saveCardSpritesStore(store: CardSpritesStore): boolean {
   if (typeof globalThis.localStorage === 'undefined') return false
   try {
     localStorage.setItem(CHAT_CARD_SPRITES_KEY, JSON.stringify(store))

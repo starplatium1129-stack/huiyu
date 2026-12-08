@@ -74,7 +74,7 @@ export interface PopularPromptOptions {
   matureTokens?: ReadonlySet<string>
 }
 
-export interface PopularPromptResult {
+interface PopularPromptResult {
   plan: PromptPlan
   prompt: string
   negative: string

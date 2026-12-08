@@ -139,7 +139,7 @@ export function useResultRestoreOwner(route: RouteLocationNormalizedLoaded) {
 
 type Restore = ReturnType<typeof useResultRestoreOwner>
 
-export interface PromptWorkspaceActionsDeps {
+interface PromptWorkspaceActionsDeps {
   pb: Store
   route: RouteLocationNormalizedLoaded
   restore: Restore

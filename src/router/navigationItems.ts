@@ -53,7 +53,7 @@ export interface NavigationRelation {
   direction: -1 | 0 | 1
 }
 
-export function navigationDirection(from: string, to: string): number {
+function navigationDirection(from: string, to: string): number {
   const previous = pageOrder.indexOf(from)
   const next = pageOrder.indexOf(to)
   return previous < 0 || next < 0 ? 0 : Math.sign(next - previous)

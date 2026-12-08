@@ -14,7 +14,7 @@ export interface ScrollAnchor {
   top: number
 }
 
-export interface RestoreAnchorOptions {
+interface RestoreAnchorOptions {
   /** 调用方已完成 DOM 更新时可在绘制前恢复；默认下一帧，保留筛选前捕获的旧布局。 */
   immediate?: boolean
   /** 尝试恢复前询问，返回 false 时停止。 */

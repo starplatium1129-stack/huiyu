@@ -22,7 +22,7 @@ export interface MuseRelayStatus {
   } | null
   capabilities: { voice: boolean; modelRead: boolean } | null
 }
-export interface InferenceSettingsApi {
+interface InferenceSettingsApi {
   diagnose(signal?: AbortSignal): Promise<InferenceProbeResponse>
   getStatus(signal?: AbortSignal): Promise<InferenceStatusResponse>
   save(settings: InferenceSettings, signal?: AbortSignal): Promise<InferenceSettingsResponse>
@@ -123,10 +123,10 @@ export const inferenceSettingsApi: InferenceSettingsApi = {
 
 export type PreparedInferencePaths = Pick<InferenceSettings, 'python' | 'worker' | 'modelsRoot' | 'lorasRoot'>
 export interface RuntimePreparationInput { operationId?: string; basePython: string; wheelhouse: string; workspacePath: string; reviewed: true }
-export interface ModelInspectionInput { modelId: string; sourceDir: string }
+interface ModelInspectionInput { modelId: string; sourceDir: string }
 export interface ModelImportInput extends ModelInspectionInput { operationId?: string; modelsRoot: string; reviewed: true }
 export interface ManagedInferenceInput { operationId?: string; workspacePath: string; planId: string; reviewed: true; modelId?: string; hfToken?: string; checkpointPath?: string; resourceRoot?: string; localVideoImport?: boolean }
-export interface NativeImageResource {
+interface NativeImageResource {
   id: string; label: string; family: string; description: string; directory: 'models' | 'loras'; root: string
   licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; present: boolean; path: string
   ortPending?: boolean
@@ -160,7 +160,7 @@ export interface NativeSetupPlan {
   workspaceMatches: boolean
   steps: { runtime: string; model: string; engine: string }
 }
-export interface NativeActivationResult { ok: true; restartRequired: boolean; active: { engine: InferenceSettings['engine'] }; configured: { engine: InferenceSettings['engine']; videoEngine?: 'native' | 'comfy' } }
+interface NativeActivationResult { ok: true; restartRequired: boolean; active: { engine: InferenceSettings['engine'] }; configured: { engine: InferenceSettings['engine']; videoEngine?: 'native' | 'comfy' } }
 export interface InferenceSetupOperation extends ControlOperationView {
   interrupted?: boolean
   kind: 'prepare-inference-runtime' | 'import-inference-model' | 'install-native-runtime' | 'download-native-model' | 'download-native-resource' | 'prepare-native-engine'
@@ -193,14 +193,14 @@ export interface InferenceModelInspection {
   fileCount: number
   totalBytes: number
 }
-export interface CheckpointIdentifyResult {
+interface CheckpointIdentifyResult {
   ok: true
   matched: boolean
   modelId?: string
   label?: string
   verifiedBy?: 'size' | 'sha256'
 }
-export interface InferenceSetupApi {
+interface InferenceSetupApi {
   getPlan(signal?: AbortSignal, modelId?: string): Promise<NativeSetupPlan>
   identifyCheckpoint(input: { checkpointPath: string; preferZeroPython?: boolean }, signal?: AbortSignal): Promise<CheckpointIdentifyResult>
   prepareEngine(input: ManagedInferenceInput): Promise<InferenceSetupResult>

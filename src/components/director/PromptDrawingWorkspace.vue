@@ -62,7 +62,8 @@
         <div class="pb-utility-actions">
           <HistoryRestoreNotice v-if="pb.historyRestoreReport" :context="workspace.recipePreviewContext" :mode="pb.directorMode" @expert="setDirectorMode('pro')" />
           <RandomInspirationButton :moss-negative="drawEngine === 'moss' ? native.session.value?.form.negative ?? '' : undefined"
-            :blocked="generationBusy || !workspace.draftReady.value" />
+            :blocked="generationBusy || !workspace.draftReady.value"
+            @applied="handleInspirationApplied" />
           <StudioDropdownMenu label="画室辅助工具">
             <template #trigger>
               <button
@@ -459,6 +460,16 @@ const {
 } = useDrawingWorkspaceControls({ workspace, layoutRoot, stagePanel, directorLayout })
 function onSelectDirectorMode(value: AcceptableValue | AcceptableValue[]) {
   if (value === 'basic' || value === 'pro') setDirectorMode(value)
+}
+function handleInspirationApplied() {
+  if (drawEngine.value !== 'moss') return
+  const form = native.session.value?.form
+  if (!form) return
+  if (form.mossUseTaskPrompt || form.mossLayout) {
+    form.mossUseTaskPrompt = false
+    form.mossLayout = ''
+    form.mossLayoutContext = undefined
+  }
 }
 </script>
 

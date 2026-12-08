@@ -149,7 +149,7 @@ const member = (items: object, value: unknown) => typeof value === 'string' && O
 const nullableString = (value: unknown) => value == null || typeof value === 'string'
 const optionalPrompt = (value: unknown) =>
   value === undefined || (typeof value === 'string' && value.length <= 4000)
-export function validVideoSettings(value: unknown): value is StudioVideoSettings {
+function validVideoSettings(value: unknown): value is StudioVideoSettings {
   return (
     object(value) &&
     member(videoModes, value.mode) &&

@@ -5,9 +5,11 @@ import { noLinks, child, within, readBytes, digest, writeAtomic } from '../lib/r
 import { errorMessage } from '../lib/runtime-errors.ts';
 
 const isPortrait = (relative: string) => /^characters\/popular-[a-z0-9_-]+\.(png|jpe?g|webp)$/i.test(relative);
+const isBuiltinLive2d = (relative: string) => /^live2d(?:\/|$)/i.test(relative);
 /** Brand masters produce the shipped SVG/ICO/tray assets; they are not runtime URLs.
- * Slim installers omit full-res popular portraits (downloaded on demand via media packs)
- * while retaining thumbnails, core hero art, Live2D and particle clouds. */
+ * Slim installers omit full-res popular portraits (media packs) and built-in Live2D
+ * character packs (optional Live2D extension, unless AICS_BUNDLE_LIVE2D=1) while
+ * retaining thumbnails, core hero art, and particle clouds. */
 function includeAsset(relative: string, profile = 'full'): boolean {
   if (relative === 'app-icon.png' || relative === 'brand-mark.svg'
     || /\.(?:[cm]?ts|map)$/i.test(relative)
@@ -15,6 +17,7 @@ function includeAsset(relative: string, profile = 'full'): boolean {
     return false;
   }
   if (profile === 'slim' && isPortrait(relative)) return false;
+  if (profile === 'slim' && process.env.AICS_BUNDLE_LIVE2D !== '1' && isBuiltinLive2d(relative)) return false;
   return true;
 }
 

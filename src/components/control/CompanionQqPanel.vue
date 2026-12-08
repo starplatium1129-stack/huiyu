@@ -17,6 +17,16 @@
     </header>
     <p v-if="!workspace" class="field-help">连接 QQ 前，请在绘遇桌面版启用本机工作区。</p>
     <template v-else>
+      <div v-if="qqExtension && qqExtension.state !== 'ready'" class="qq-pair" role="status">
+        <p class="field-help">
+          {{ qqExtension.state === 'invalid' ? 'QQ 扩展文件不完整或版本不符，请重新解压对应版本的扩展后重启绘遇。' : '桌面版默认不含 QQ 运行扩展，请下载并解压到以下目录后重启绘遇：' }}
+        </p>
+        <code>{{ qqExtension.directory }}</code>
+        <div class="qq-actions">
+          <a class="btn btn-primary btn-sm" :href="qqExtension.downloadUrl" target="_blank" rel="noopener noreferrer">下载 QQ 扩展 {{ qqExtension.version }}</a>
+          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制扩展目录" :content-key="qqExtension.directory" :action="() => showCopyResult(copyText(qqExtension!.directory))" />
+        </div>
+      </div>
       <div v-if="bots.length > 0" class="qq-bot-list" role="group" aria-label="已配置的 QQ 机器人">
         <button
           v-for="bot in bots"
@@ -388,7 +398,7 @@ import { useQqBotSettings } from './companion-qq/useQqBotSettings'
 
 const props = defineProps<{ active: boolean }>()
 const {
-  workspace, loaded, bots, selectedId, creating, confirmDelete, busy, feedback, activeBot, summaryLabel,
+  workspace, loaded, bots, qqExtension, selectedId, creating, confirmDelete, busy, feedback, activeBot, summaryLabel,
   botName, appId, secret, character, ownerBond, ownerCallName, ownerNote, chatProvider,
   voiceMode, groupVoice, voiceProfile, voiceProfileOptions, enabled, drawing, groupDrawing, groupNaturalReplies, groupLabel,
   groupMuse, privateMuse, groupMuseAll, museContextLimit, museProactive, showMuseDisclosure,

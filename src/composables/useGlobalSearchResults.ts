@@ -48,7 +48,7 @@ function result(item: CatalogSummary): GlobalSearchResult {
 function label(kind: SearchCatalogKind, shown: number, total: number) {
   return `${labels[kind]} · ${shown < total ? `${shown} / ${total}` : total}`
 }
-export function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<string>>, version: () => number) {
+function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<string>>, version: () => number) {
   const groups = shallowRef<CatalogSearchGroup[]>([])
   const loading = ref(false), error = ref(''), moreError = ref('')
   let request: AbortController | undefined, timer: ReturnType<typeof setTimeout> | undefined
@@ -298,7 +298,7 @@ interface SearchItem {
   keywords: string
 }
 interface SceneItem { path: string; id: string; title: string; meta: string; keywords: string }
-export type GlobalSearchResult = {
+type GlobalSearchResult = {
   key: string
   icon: ArchiveIconName
   meta?: string

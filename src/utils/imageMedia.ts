@@ -50,7 +50,7 @@ export async function imageBlobDigest(blob: Blob, check: () => void) {
   return { sha256 }
 }
 
-export interface ImageDimensions {
+interface ImageDimensions {
   readonly width: number
   readonly height: number
 }

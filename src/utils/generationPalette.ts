@@ -45,7 +45,7 @@ export function visibleGenerationPigment(color: string, light: boolean): string 
     : channel + (255 - channel) * (target - luminance) / (255 - luminance))).join(' ')
 }
 
-export interface GenerationOrbitPose { radius: number; formed: number; finishing: number; time: number; rotation: number }
+interface GenerationOrbitPose { radius: number; formed: number; finishing: number; time: number; rotation: number }
 export interface GenerationOrbitSurface { snapshot: () => GenerationOrbitPose; setOpacity: (opacity: number) => void }
 export function smoothGenerationPhase(start: number, end: number, value: number) {
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)))
@@ -60,16 +60,4 @@ export function generationOrbitPose(width: number, height: number, progress: num
   pose.time = time
   pose.rotation = rotation
   return pose
-}
-export function generationOrbitPoint(angle: number, _band: number, pose: GenerationOrbitPose, radial = .65, phase = 0) {
-  const { radius, finishing, time } = pose
-  const r = radius * (.14 + radial * .92)
-  const aspectX = 1.14 - finishing * .12
-  const aspectY = .84 + finishing * .1
-  const flutter = (3.2 + radial * 5.2) * (1 - finishing * .45)
-  const swirl = angle + radial * 1.15
-  return {
-    x: Math.cos(swirl) * r * aspectX + Math.sin(time * .75 + phase + radial * 3) * flutter,
-    y: Math.sin(swirl) * r * aspectY + Math.cos(time * .58 + phase * 1.3 - radial * 2.4) * flutter,
-  }
 }

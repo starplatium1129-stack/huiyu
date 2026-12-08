@@ -96,7 +96,7 @@ export async function readResponse(response: Response, signal: AbortSignal): Pro
 
 export const isApiSuccess = (value: ApiResponseObject): boolean => value.ok === true
 
-export function errorDetail(error: unknown): string | undefined {
+function errorDetail(error: unknown): string | undefined {
   if (error instanceof Error && error.message) return error.message
   const detail = String(error ?? '').trim()
   return detail || undefined
@@ -104,7 +104,7 @@ export function errorDetail(error: unknown): string | undefined {
 
 /** 每个消费者在自己的传输结果上应用自己的响应契约（2026-09-10 复核 R2）。
  * 共享层只负责传输、解析与通用 HTTP 错误；首个消费者的专属校验不得代表其他消费者。 */
-export function applyResponseContract<T extends object>(
+function applyResponseContract<T extends object>(
   value: ApiResponseObject,
   status: number,
   validate: ((value: ApiResponseObject) => boolean) | undefined,

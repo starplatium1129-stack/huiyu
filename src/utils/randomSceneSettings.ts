@@ -3,7 +3,7 @@ import { normalizeKey } from './promptPrimitives.ts'
 
 /** The first tag anchors the location. Every caption describes only this setting
  * and its primary light, so actions and characters can vary independently. */
-export interface RandomSetting {
+interface RandomSetting {
   tags: string[]
   lighting: LightingId
   actions: string[]

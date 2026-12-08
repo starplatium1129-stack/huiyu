@@ -63,8 +63,9 @@ const WORD_MEANINGS: Record<string, string> = {
 
 const GENERIC_MEANINGS = new Set(['场景词条', '场景成人词', 'v18 训练服装词'])
 
-// WD14 反推高频词条中英词典（2026-08-29 新增，同 chunk 懒加载）。
-import { WD14_ZH } from './tagMeaningZh.ts'
+// WD14 反推高频词条中英词典（2026-08-29 新增，同 chunk 懒加载，静态 JSON 零 TS 解析开销）。
+import wd14ZhRaw from './tagMeaningZh.json' with { type: 'json' }
+const WD14_ZH: Record<string, string> = wd14ZhRaw
 import tagDictionary from '../../data/tags-dictionary.json' with { type: 'json' }
 
 function cleanTag(tag: string): string {

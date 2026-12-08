@@ -15,7 +15,7 @@ import type { PromptDraftRecovery } from './usePromptWorkspace';
 import type { useTempResult } from './useTempResult';
 import type { usePromptVideoBridge } from './usePromptResultActions';
 
-export type SceneCollection = 'core' | 'curated' | 'all';
+type SceneCollection = 'core' | 'curated' | 'all';
 export type VoiceStudioHandle = { setSuggestedCaption?: (caption: string) => void };
 
 interface PromptMaterialsInput extends UseDirectorPopularInput {
@@ -121,7 +121,7 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
     };
 }
 
-export interface PromptLifecycleDeps extends
+interface PromptLifecycleDeps extends
     Pick<UseDirectorPopularInput, 'generationBusy' | 'pb' | 'sd' | 'drawEngine' | 'sdSize' | 'animaState' | 'patchAnimaState' | 'refreshAnimaBackend' | 'setDrawEngine' | 'applyRecommendedSize'>,
     Pick<ReturnType<typeof useDirectorPopular>, 'applyPreparedModel' | 'applyManagedRoute' | 'refreshManagedRoute' | 'restorePopularDraft' | 'syncManagedRoute' | 'popularBlueprintPool' | 'blueprintCategories' | 'popularCategory'>,
     Pick<ReturnType<typeof useDirectorEngine>, 'displayResultUrl' | 'engineOnline' | 'updateAnimaPromptState'>,

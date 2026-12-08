@@ -9,6 +9,7 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { ComfyNodeReadiness } from '@/types/anima'
+import { ANIMA_LORA_BY_CHARACTER } from '@/composables/generation/animaSessionContract'
 import { automaticMaskBlocker } from '@/composables/generation/animaRequest'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
@@ -34,11 +35,16 @@ export interface InpaintSubmitPayload {
   characterOverride?: 'nene' | 'natsume' | 'triad' | 'none' | null
   targetWidth?: number
   targetHeight?: number
+  preferRefineModel?: boolean
 }
 
 const props = defineProps<{
   provider?: 'comfy' | 'native'
+  activeModelId?: string
   liveModelAvailable?: boolean
+  availableLoras?: string[]
+  loraStrength?: number | null
+  characterLoraEnabled?: boolean
   automaticMaskAvailable?: boolean
   automaticMaskStatus?: ComfyNodeReadiness
   managedStartAvailable?: boolean
@@ -156,7 +162,44 @@ const {
 const toast = useToast()
 const canPreview = computed(() => Boolean(props.open && props.liveModelAvailable && native.value && imageReady.value
   && !wholeImage.value && maskMode.value === 'paint' && !props.submitting))
-const { enabled: live, sketchMode, previewUrl, status: previewStatus, busy: previewBusy, compare: showOriginal, apply: applyPreview } =
+const liveLoraEnabled = ref(true)
+const liveEffectiveChar = computed(() => (characterMode.value === 'auto' ? props.character : characterMode.value))
+const liveLoraCandidate = computed(() => {
+  if (props.characterLoraEnabled === false) return ''
+  const char = liveEffectiveChar.value
+  if (char !== 'nene' && char !== 'natsume') return ''
+  const id = ANIMA_LORA_BY_CHARACTER[char]
+  if (!id) return ''
+  if (props.availableLoras && !props.availableLoras.includes(id)) return ''
+  return id
+})
+const activeLiveLoraId = computed(() => (liveLoraEnabled.value ? liveLoraCandidate.value : ''))
+const liveLoraLabel = computed(() => (liveEffectiveChar.value === 'nene' ? '宁宁 LoRA' : liveEffectiveChar.value === 'natsume' ? '夏目 LoRA' : '角色 LoRA'))
+
+function handlePromotePreview(previewBlob: Blob) {
+  const draft = captureDraft()
+  if (!draft) return
+  const refineStrength = Number(Math.min(0.42, Math.max(0.25, draft.denoisingStrength * 0.6)).toFixed(2))
+  emit('submit', {
+    editMode: 'whole',
+    imageBlob: previewBlob,
+    sourceHistoryId: draft.sourceHistoryId,
+    maskBlob: null,
+    maskPrompt: draft.maskPrompt,
+    maskThreshold: draft.maskThreshold,
+    newOutfitPrompt: draft.newOutfitPrompt,
+    negativePrompt: draft.negativePrompt,
+    denoisingStrength: refineStrength,
+    growMaskBy: draft.growMaskBy,
+    seed: draft.seed,
+    characterOverride: draft.characterOverride,
+    targetWidth: draft.targetWidth,
+    targetHeight: draft.targetHeight,
+    preferRefineModel: true,
+  })
+}
+
+const { enabled: live, sketchMode, previewUrl, status: previewStatus, busy: previewBusy, compare: showOriginal, apply: applyPreview, promote: promotePreview } =
   useLiveInpaintPreview({
     available: () => canPreview.value,
     revision: () => sourceRevision.value,
@@ -165,13 +208,34 @@ const { enabled: live, sketchMode, previewUrl, status: previewStatus, busy: prev
     original: getBlob,
     mask: maskBlob,
     apply: processUploadedFile,
-    draft: () => detectedResolution.value && {
-      ...detectedResolution.value, prompt: customPrompt.value.trim(),
-      negative: props.currentNegative || 'worst quality, low quality',
-      strength: denoisingStrength.value, grow: growMaskBy.value,
-      seed: preserveSeed.value ? props.seed : null,
+    promote: handlePromotePreview,
+    draft: () => {
+      if (!detectedResolution.value) return null
+      const basePrompt = customPrompt.value.trim()
+      const loraId = activeLiveLoraId.value
+      const char = liveEffectiveChar.value
+      let prompt = basePrompt
+      if (loraId && basePrompt) {
+        if (char === 'nene' && !basePrompt.includes('ayachi_nene')) prompt = `ayachi_nene, ${basePrompt}`
+        else if (char === 'natsume' && !basePrompt.includes('shiki_natsume')) prompt = `shiki_natsume, ${basePrompt}`
+      }
+      return {
+        ...detectedResolution.value,
+        prompt,
+        negative: props.currentNegative || 'worst quality, low quality',
+        strength: denoisingStrength.value,
+        grow: growMaskBy.value,
+        seed: preserveSeed.value ? props.seed : null,
+        ...(loraId ? { loraId, loraStrength: props.loraStrength ?? 0.85 } : {}),
+      }
     },
   })
+
+watch([() => props.open, canPreview, () => props.activeModelId], ([open, ready, activeId]) => {
+  if (open && ready && activeId === 'anima-miaomiao-8step-v1.0-sdcpp' && !live.value) {
+    live.value = true
+  }
+}, { immediate: true })
 
 function captureDraft() {
   if (!wholeImage.value && maskMode.value !== 'paint' && maskUnavailable.value) {
@@ -245,9 +309,21 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
             @drop.prevent="onDrop"
           >
             <template v-if="activeImageUrl">
-              <span class="preview-label">
-                {{ uploadedBlob ? '已导入外部图片' : '原图基准' }}
-              </span>
+              <div class="preview-card-head">
+                <span class="preview-label">
+                  {{ uploadedBlob ? '已导入外部图片' : '原图基准' }}
+                </span>
+                <span class="preview-guidance">
+                  <ArchiveIcon name="spark" />
+                  <span>{{ wholeImage ? '整张图片都会参与重绘' : live && sketchMode ? '勾画草图，Shift/右键擦除' : maskMode === 'paint' ? '涂白重绘，Shift/右键保护' : '自动识别服装区域' }}</span>
+                </span>
+                <StudioTooltip content="选择或拖入其他本地图片">
+                  <button class="btn btn-quiet btn-sm" type="button" @click="triggerUpload">
+                    <ArchiveIcon name="upload" />
+                    <span>换图</span>
+                  </button>
+                </StudioTooltip>
+              </div>
               <div
                 class="preview-surface"
                 :style="previewSurfaceStyle"
@@ -283,33 +359,28 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                   :style="brushCursorStyle"
                 ></div>
               </div>
-              <div v-if="canPreview" class="live-tools">
-                <ToggleSwitch v-model="live" label="松笔试画">松笔试画</ToggleSwitch>
-                <template v-if="live">
-                  <div class="studio-segments studio-segments--compact" role="group" aria-label="试画方式">
-                    <AnimatedSelection />
-                    <button type="button" :aria-pressed="!sketchMode" @click="sketchMode = false">局部重绘</button>
-                    <button type="button" :aria-pressed="sketchMode" @click="sketchMode = true">草图引导</button>
-                  </div>
-                  <span class="live-status" role="status" :aria-busy="previewBusy">{{ previewStatus }}</span>
-                  <template v-if="previewUrl">
-                    <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showOriginal" @click="showOriginal = !showOriginal">{{ showOriginal ? '看试画' : '看原图' }}</button>
-                    <button class="btn btn-ghost btn-sm" type="button" @click="applyPreview">用作底图</button>
+              <div v-if="canPreview" class="live-tools" :class="{ 'is-active': live }">
+                <div class="live-tools-row">
+                  <ToggleSwitch v-model="live" label="松笔试画">松笔试画 · 8-Step</ToggleSwitch>
+                  <template v-if="live">
+                    <div class="studio-segments studio-segments--compact" role="group" aria-label="试画方式">
+                      <AnimatedSelection />
+                      <button type="button" :aria-pressed="!sketchMode" @click="sketchMode = false">局部重绘</button>
+                      <button type="button" :aria-pressed="sketchMode" @click="sketchMode = true">草图引导</button>
+                    </div>
+                    <ToggleSwitch v-if="liveLoraCandidate" v-model="liveLoraEnabled" :label="`试画挂载${liveLoraLabel}`">{{ liveLoraLabel }}</ToggleSwitch>
                   </template>
-                  <span class="field-hint">8 步预览不加载角色 LoRA。{{ sketchMode ? '按草图重绘全图，可用作下一张底图。' : '正式生成沿用当前配方。' }}</span>
-                </template>
-              </div>
-              <div class="preview-actions">
-                <div class="preview-guidance">
-                  <ArchiveIcon name="spark" />
-                  <span>{{ wholeImage ? '整张图片都会参与重绘' : live && sketchMode ? '勾画草图，Shift/右键擦除' : maskMode === 'paint' ? '涂白换装，Shift/右键保护' : '自动识别服装区域' }}</span>
+                  <span v-if="live" class="live-status" role="status" :aria-busy="previewBusy">{{ previewStatus || '涂抹后松手约 1.2 秒预览' }}</span>
                 </div>
-                <StudioTooltip content="选择或拖入其他本地图片">
-                  <button class="btn btn-quiet btn-sm" type="button" @click="triggerUpload">
-                    <ArchiveIcon name="upload" />
-                    <span>更换外部图片</span>
-                  </button>
-                </StudioTooltip>
+                <div v-if="live && previewUrl" class="live-tools-actions">
+                  <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showOriginal" @click="showOriginal = !showOriginal">{{ showOriginal ? '看试画' : '看原图' }}</button>
+                  <button class="btn btn-ghost btn-sm" type="button" @click="applyPreview">用作底图继续画</button>
+                  <StudioTooltip content="以当前 8 步试画作为底图，自动使用高画质主底模做低幅整图精修">
+                    <button class="btn btn-primary btn-sm" type="button" :disabled="previewBusy || submitting || preparing" @click="promotePreview">
+                      <ArchiveIcon name="spark" />一键精修升格
+                    </button>
+                  </StudioTooltip>
+                </div>
               </div>
             </template>
 
@@ -522,16 +593,21 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
 .modal-intro { margin:0 0 var(--s-4); color:var(--text-secondary); font-size:var(--fs-label); line-height:var(--lh-body); }
 .modal-intro b { color:var(--text-primary); font-weight:600; }
 .inpaint-layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:var(--s-6); }
-/* Two columns need room for both the image and readable form fields. */
-@container inpaint-dialog (min-width:960px) { .inpaint-layout { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); } }
+/* Give the painting canvas primary visual weight on wide dialogs. */
+@container inpaint-dialog (min-width:960px) {
+  .inpaint-layout { grid-template-columns:minmax(0,1.55fr) minmax(340px,0.95fr); }
+  .inpaint-preview-col { position:sticky; top:0; }
+}
 .inpaint-preview-col,.inpaint-options-col { display:flex; flex-direction:column; min-width:0; gap:var(--s-3); }
 .inpaint-options-col { gap:var(--s-4); }
-.preview-card { position:relative; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
+.preview-card { position:relative; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-xl); background:var(--bg-base); box-shadow:var(--shadow-sm); }
 .preview-card.is-dragover { border-color:var(--accent); background:var(--accent-soft); }
-.preview-label { align-self:flex-start; margin:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.preview-card-head { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3); padding:var(--s-2) var(--s-3); border-bottom:1px solid var(--border-soft); background:var(--bg-surface); }
+.preview-label { color:var(--text-primary); font-size:var(--fs-label-xs); font-weight:600; }
+.preview-card-head .preview-guidance { margin-inline-end:auto; }
 /* Preserve the image/canvas geometry used by mask sampling. */
-.preview-surface { position:relative; display:flex; align-items:center; justify-content:center; width:100%; min-height:380px; max-height:600px; overflow:hidden; aspect-ratio:var(--preview-ratio,auto); background:var(--art-stage); user-select:none; }
-.preview-thumb { display:block; width:100%; height:100%; max-height:600px; object-fit:contain; opacity:0; transition:opacity var(--motion-surface) var(--ease-out); }
+.preview-surface { position:relative; display:flex; align-items:center; justify-content:center; width:100%; min-height:460px; max-height:66dvh; overflow:hidden; aspect-ratio:var(--preview-ratio,auto); background:var(--art-stage); user-select:none; }
+.preview-thumb { display:block; width:100%; height:100%; max-height:66dvh; object-fit:contain; opacity:0; transition:opacity var(--motion-surface) var(--ease-out); }
 .preview-thumb.is-ready { opacity:1; }
 .preview-surface:focus-visible { outline:2px solid var(--text-secondary); outline-offset:-2px; }
 .preview-feedback { position:absolute; inset:0; z-index:var(--z-raised); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s-3); padding:var(--s-4); background:var(--bg-surface); color:var(--text-secondary); text-align:center; font-size:var(--fs-label); line-height:var(--lh-body); overflow-wrap:anywhere; }
@@ -542,9 +618,11 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
 .live-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
 .mask-canvas.sketch-ink { filter:brightness(.15); }
 .mask-canvas.preview-visible { opacity:0; }
-.live-tools { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); padding:var(--s-2); border-top:1px solid var(--border-soft); }
-.live-tools .field-hint { flex-basis:100%; margin:0; }
-.live-status { flex:1 1 8rem; min-width:0; overflow-wrap:anywhere; color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.live-tools { display:grid; gap:var(--s-2); padding:var(--s-3); border-top:1px solid var(--border-soft); background:var(--bg-surface); }
+.live-tools.is-active { background:var(--bg-elevated); border-top-color:var(--border-strong); }
+.live-tools-row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3); }
+.live-tools-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
+.live-status { flex:1 1 8rem; min-width:0; text-align:right; overflow-wrap:anywhere; color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .mask-canvas.hidden,.hidden-file-input { display:none; }
 .brush-cursor-indicator { position:absolute; inset:0 auto auto 0; z-index:var(--z-raised); width:var(--brush-diameter,32px); height:var(--brush-diameter,32px); pointer-events:none; border:1.5px solid var(--on-art-primary); border-radius:50%; background:var(--on-art-fill); box-shadow:0 0 4px var(--art-scrim); transform:translate(var(--cursor-x,-100px),var(--cursor-y,-100px)) translate(-50%,-50%); }
 .preview-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); padding:var(--s-2); border-top:1px solid var(--border-soft); }

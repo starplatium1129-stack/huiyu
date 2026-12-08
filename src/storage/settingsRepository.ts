@@ -11,7 +11,7 @@ import {
 
 // Historical result/recipe projections keep SD; new selections do not.
 export type { DrawEngine } from '../types/prompt'
-export type ActiveDrawEngine = 'anima' | 'krea2'
+type ActiveDrawEngine = 'anima' | 'krea2'
 export function isActiveDrawEngine(value: unknown): value is ActiveDrawEngine { return value === 'anima' || value === 'krea2' }
 export const STARTER_MODEL_SETTING: SettingDefinition<string> = {
   key:'aics_setup_image_model',parse:value=>value?.startsWith('anima-')?value:null,serialize:value=>value,

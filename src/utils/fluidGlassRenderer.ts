@@ -11,11 +11,13 @@ const LIGHT_SELECTOR = ':is(button,a,.studio-glass--interactive)[data-fluid-glas
 const FLEX_SELECTOR = '.studio-glass--interactive, .viewer-close, .viewer-nav, .viewer-mode-switch, .directory-pocket'
 const DISABLED_SELECTOR = ':disabled, [aria-disabled="true"], [data-disabled]'
 const SVG_NS = 'http://www.w3.org/2000/svg'
-const MAX_REFRACT_PIXELS = 160 * 1024
+const MAX_REFRACT_PIXELS = 96 * 1024
 const CACHE_LIMIT = 64
 const PROFILES: Record<GlassOpticalProfile, { rimFactor: number; rimCap: number; zoomRatio: number; zoomCap: number; bend: number; disp: number }> = {
+  // Keep 3-channel dispersion only for the dedicated Appearance preview lens;
+  // interactive droplets use a single-pass feDisplacementMap to avoid 9-primitive Skia backdrop stalls.
   lens:    { rimFactor: 0.275, rimCap: Infinity, zoomRatio: 1.29, zoomCap: Infinity, bend: 1.7,  disp: 0.065 },
-  droplet: { rimFactor: 0.44,  rimCap: 22,       zoomRatio: 1.26, zoomCap: 22,       bend: 1.54, disp: 0.042 },
+  droplet: { rimFactor: 0.44,  rimCap: 22,       zoomRatio: 1.26, zoomCap: 22,       bend: 1.54, disp: 0 },
   clear:   { rimFactor: 0.28,  rimCap: 34,       zoomRatio: 1.12, zoomCap: 24,       bend: 1.15, disp: 0 },
 }
 
@@ -294,7 +296,6 @@ function mountGlassLight(selector: string) {
   clip.append(shine)
   let target: HTMLElement | undefined, bounds: DOMRect | undefined, frame = 0, x = 0, y = 0, keyboard = false, paused = false
   let lastRawTarget: EventTarget | null = null
-  let directional = false
   let press: { id: number; x: number; y: number; flex: boolean; circular: boolean } | undefined
   let savedTransform: { value: string; priority: string } | undefined
   const clearTransform = () => {
@@ -302,19 +303,11 @@ function mountGlassLight(selector: string) {
     target.style.setProperty('transform', savedTransform.value, savedTransform.priority)
     savedTransform = undefined
   }
-  const clearDirection = () => {
-    if (!directional) return
-    target?.style.removeProperty('--glass-light-x')
-    target?.style.removeProperty('--glass-light-y')
-    target?.style.removeProperty('--glass-light-rim')
-    directional = false
-  }
   const clear = () => {
     cancelAnimationFrame(frame)
     frame = 0
     clip.remove()
     target?.classList.remove('fluid-glass-light-anchor')
-    clearDirection()
     clearTransform()
     target = bounds = press = undefined
     lastRawTarget = null
@@ -340,15 +333,6 @@ function mountGlassLight(selector: string) {
     }
     const localX = x - bounds.left, localY = y - bounds.top
     const dx = keyboard ? 0 : localX - bounds.width / 2, dy = keyboard ? 0 : localY - bounds.height / 2
-    if (keyboard || localX < 0 || localX > bounds.width || localY < 0 || localY > bounds.height) clearDirection()
-    else {
-      target.style.setProperty('--glass-light-x', `${Math.max(0, Math.min(100, 100 * localX / Math.max(1, bounds.width)))}%`)
-      target.style.setProperty('--glass-light-y', `${Math.max(0, Math.min(100, 100 * localY / Math.max(1, bounds.height)))}%`)
-      if (!directional) {
-        target.style.setProperty('--glass-light-rim', 'var(--liquid-rim-top)')
-        directional = true
-      }
-    }
     const pressed = keyboard || Boolean(press)
     shine.style.transform = `translate3d(calc(-50% + ${dx}px),calc(-50% + ${dy}px),0) scale(${pressed ? 1.12 : 1})`
     shine.style.opacity = pressed ? '.36' : '.22'
@@ -419,9 +403,12 @@ export function mountFluidGlass() {
   let scrollTimer: ReturnType<typeof setTimeout> | undefined
   const syncPaused = () => {
     const paused = hiddenPaused || windowBlurred
+    const scrolling = scrollTimer !== undefined
     if (paused) root.dataset.glassPaused = ''
     else delete root.dataset.glassPaused
-    const throttle = paused || scrollTimer !== undefined
+    if (scrolling && !paused) root.dataset.glassScrolling = ''
+    else delete root.dataset.glassScrolling
+    const throttle = paused || scrolling
     stopOptics.setPaused(throttle); glassLight.setPaused(throttle)
   }
   syncPaused()
@@ -436,7 +423,7 @@ export function mountFluidGlass() {
     prewarmGlassElement: stopOptics.prewarmGlassElement,
     setPaused(value: boolean) { hiddenPaused = value; if (value) stopScrolling(); syncPaused() },
     stop() {
-      clearTimeout(scrollTimer); stopOptics.stop(); glassLight.stop(); delete root.dataset.glassPaused
+      clearTimeout(scrollTimer); stopOptics.stop(); glassLight.stop(); delete root.dataset.glassPaused; delete root.dataset.glassScrolling
       document.removeEventListener('pointerdown', wakeFromFocus); document.removeEventListener('keydown', wakeFromFocus)
       window.removeEventListener('scroll', scroll, true); window.removeEventListener('blur', handleBlur); window.removeEventListener('focus', handleFocus)
     },

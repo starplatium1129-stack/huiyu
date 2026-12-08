@@ -132,13 +132,13 @@ export function identityDomainOf(tag: string): IdentityDomain | null {
   return IDENTITY_DOMAINS.find(domain => domain.test(key)) ?? null
 }
 
-export interface InterrogateTagConflict {
+interface InterrogateTagConflict {
   tag: string
   domain: string
   reason: string
 }
 
-export interface InterrogateMergeInput {
+interface InterrogateMergeInput {
   /** 反推词条（建议传入已剥离角色名的 general tags）。 */
   tags: ReadonlyArray<string>
   /** 已有手动词条（store.manualTags）。 */
@@ -154,7 +154,7 @@ export interface InterrogateMergeInput {
   protectedManualTags?: ReadonlySet<string>
 }
 
-export interface InterrogateMergeResult {
+interface InterrogateMergeResult {
   /** 可写入 manualTags 的新词条（保持反推置信度顺序）。 */
   accepted: string[]
   /** 与手动/身份/场景重复而跳过的词条。 */
@@ -432,7 +432,7 @@ function isSameCharacterKey(key: string, identityKeys: ReadonlySet<string>, alia
 
 // ── 上下文采集（视图层参数组装，保持工具层与 store 解耦） ────────────────
 
-export interface InterrogateContextParams {
+interface InterrogateContextParams {
   kind: 'studio' | 'popular'
   /** studio：pb.charPrompt（"1girl, solo, ayachi_nene, white_hair, …"）。 */
   charPrompt?: string

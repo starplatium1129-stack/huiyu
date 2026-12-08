@@ -9,7 +9,7 @@ const pages = {
   companion: () => import('@/views/CompanionView.vue'),
   'companion-chat': () => import('@/views/CompanionChatView.vue'),
 }
-export const loadRoomComponent = (page: RoomPage): Promise<{ default: Component }> => pages[page]()
+const loadRoomComponent = (page: RoomPage): Promise<{ default: Component }> => pages[page]()
 
 /** Keep history admission before room setup, while the navigation shell paints. */
 export function loadRoom(page: RoomPage, requestedCharacter = ''): Promise<{ default: Component }> {

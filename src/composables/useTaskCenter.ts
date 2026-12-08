@@ -24,7 +24,7 @@ export interface TaskSummary {
   backend?: { kind: 'video' | 'video-batch'; id: string }
 }
 export interface TaskRecord extends TaskSummary { id: string; createdAt: number; updatedAt: number }
-export interface TaskControls { cancel?: () => unknown; retry?: () => unknown }
+interface TaskControls { cancel?: () => unknown; retry?: () => unknown }
 const tasks = ref<TaskRecord[]>([])
 const opened = ref(false)
 export const runtimeTaskOpenRequest = ref(0)

@@ -19,7 +19,7 @@ import {
   type VoiceOption,
 } from '@/utils/chatCardApi'
 
-export interface ChatCardManagerEmit {
+interface ChatCardManagerEmit {
   (e: 'close'): void
   (e: 'select-character', id: string): void
   (e: 'cards-changed'): void

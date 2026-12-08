@@ -12,7 +12,7 @@ export const canvases = {
 export const keyframeModelId = 'minimax-h3-image-q4'
 export const candidateKinds = ['outfit', 'expression', 'pose', 'keyframe'] as const
 const outputKinds = [...candidateKinds, 'character'] as const
-export const guideModes = ['outfit', 'difference', 'scene', 'neutral'] as const
+const guideModes = ['outfit', 'difference', 'scene', 'neutral'] as const
 export type GuideMode = typeof guideModes[number]
 export interface KeyframeGuideDraft {
   mode: GuideMode
@@ -47,7 +47,7 @@ export interface Candidate {
   seed: number
   state: 'ready' | 'sent' | 'done' | 'cancelled' | 'failed'
 }
-export interface CandidateBatch {
+interface CandidateBatch {
   form: WorkbenchForm
   jobs: Candidate[]
   paused: boolean

@@ -3,8 +3,8 @@
 import { registerParticleFrame } from './particleScheduler'
 import { generationOrbitPose, sampleGenerationPalette, smoothGenerationPhase, visibleGenerationPigment, type GenerationOrbitSurface } from './generationPalette'
 
-export interface CanvasParticleReveal { stop: () => void; finished: Promise<void>; resize?: () => void }
-export interface CanvasParticleMotion {
+interface CanvasParticleReveal { stop: () => void; finished: Promise<void>; resize?: () => void }
+interface CanvasParticleMotion {
   stop: () => void
   resize: () => void
   reveal: (image: HTMLImageElement, duration: number, palette: readonly string[]) => CanvasParticleReveal | null

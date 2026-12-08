@@ -129,9 +129,9 @@ debug = false
 
 [profile.release]
 opt-level = 3
-lto = "thin"
-codegen-units = 16
-strip = "debuginfo"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
 
 [profile.desktop-local]
 inherits = "release"
@@ -139,6 +139,7 @@ opt-level = 2
 lto = "off"
 codegen-units = 16
 incremental = true
+strip = "none"
 
 [profile.desktop-local.package.huiyu-runtime]
 opt-level = 1

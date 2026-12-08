@@ -1,7 +1,7 @@
 [
   {
     "name": "huiyu_setup",
-    "description": "仅限本机终端。setup_resource 预览或下载受管辅助模型和 LoRA，setup_local_python 检查或保存本机 CUDA Python。只有 yes=true 才会执行下载或保存。",
+    "description": "仅限本机终端。默认 Anima/MOSS/PixAI/漫画化已免 Python 原生运行；setup_resource 预览或下载受管辅助模型与 LoRA，setup_local_python 仅在需可选 Python 扩展（如 regions/sketchControl）时检查或保存本机 CUDA Python。只有 yes=true 才会执行下载或保存。",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -81,7 +81,7 @@
         "outfitId": { "type": "string", "description": "同角色换装服装 ID。" },
         "prompt": { "type": "string", "description": "正向提示词；多角色同框时只写共同环境/光影/镜头，勿重复写每个人。" },
         "negative": { "type": "string" },
-        "modelId": { "type": "string", "description": "模型 ID；优先选 zeroPython=true 的免 Python 模型（如 anima-miaomiao-v1.6-sdcpp、moss-miaomiao-base-v1.1-sdcpp，参考 models 返回的 defaultModelId/defaultMossModelId）。" },
+        "modelId": { "type": "string", "description": "模型 ID；优先选 zeroPython=true 的免 Python 原生模型（精修默认 anima-miaomiao-v1.6-sdcpp，1 秒级快速试构图可选 anima-miaomiao-8step-v1.0-sdcpp，多人布局选 moss-miaomiao-base-v1.1-sdcpp，参考 models 返回）。" },
         "width": { "type": "integer" },
         "height": { "type": "integer" },
         "steps": { "type": "integer", "minimum": 1, "maximum": 60, "description": "采样步数（自定义 prompt/cast 可覆盖）。" },
@@ -113,8 +113,8 @@
         "styleLoraId": { "type": "string" },
         "styleLoraStrength": { "type": "number", "minimum": -2, "maximum": 2 },
         "styleLoras": { "type": "array", "maxItems": 2 },
-        "teaCache": { "type": "boolean", "description": "Anima 特征缓存加速开关（默认 true；sd-cpp 走 EasyCache，Python 走 TeaCache）。" },
-        "teaCacheThresh": { "type": "number", "minimum": 0, "maximum": 1, "description": "Anima 缓存加速阈值（sd-cpp E3 默认 0.10，0.15 略提速，0 为关闭）。" },
+        "teaCache": { "type": "boolean", "description": "Anima 特征缓存加速开关（默认 true；原生 sd-cpp 与 Python 均走 Anima 专用 TeaCache）。" },
+        "teaCacheThresh": { "type": "number", "minimum": 0, "maximum": 1, "description": "Anima 缓存加速阈值（默认 0.10，0.15 略提速，0 为关闭）。" },
         "mossSampler": { "type": "string", "enum": ["euler", "er-sde"], "description": "MOSS 采样模式：euler（默认，OpenMOSS 官方调度器）或 er-sde（25 步预览）。" },
         "mossAcceleration": { "type": "string", "enum": ["off", "spectrum", "spectrum-adaptive"], "description": "MOSS 加速模式：Euler 默认 spectrum（高保真 P2 提速），传 off 为完整计算。" },
         "mossSpectrumFlexWindow": { "type": "number", "minimum": 0, "maximum": 2, "description": "MOSS Spectrum 跳步增量（默认 0 为高保真隔步 P2 档；数值越大跳步越多但细节更软）。" },

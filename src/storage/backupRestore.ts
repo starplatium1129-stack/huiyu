@@ -20,7 +20,7 @@ import { mergeBackupRecords, type BackupFile, type BackupRecord } from '@/utils/
 import { CHAT_ARCHIVE_KV_KEY, readChatArchive, withChatArchiveMutation } from './chatArchiveRepository'
 
 /** Validate and merge settings in memory before touching the user's existing storage. */
-export function prepareBackupSettings(current: Record<string, string>, incoming: Record<string, string>, replace: boolean) {
+function prepareBackupSettings(current: Record<string, string>, incoming: Record<string, string>, replace: boolean) {
   const characterIds = listCompanionCharacterIds()
   // Merge mode returns only keys supplied by the backup (plus explicit legacy
   // companion preferences it must promote). Returning the whole current snapshot

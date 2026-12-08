@@ -18,7 +18,7 @@ export interface CastMember {
   action?: string
 }
 
-export interface MossPromptSubject {
+interface MossPromptSubject {
   name?: string
   caption: string
   side?: MossLayoutSide

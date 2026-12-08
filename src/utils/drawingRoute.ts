@@ -1,10 +1,10 @@
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
 
-export type ManagedDrawEngine = 'sd' | 'anima' | 'krea2'
-export type ManagedPromptFormat = 'danbooru' | 'anima-tags' | 'natural-language'
-export type StudioCharacter = 'nene' | 'natsume' | 'triad' | 'none'
+type ManagedDrawEngine = 'sd' | 'anima' | 'krea2'
+type ManagedPromptFormat = 'danbooru' | 'anima-tags' | 'natural-language'
+type StudioCharacter = 'nene' | 'natsume' | 'triad' | 'none'
 
-export interface DrawingRouteInput {
+interface DrawingRouteInput {
   subjectKind: 'studio' | 'popular'
   character: StudioCharacter
   characterLoraEnabled?: boolean

@@ -36,12 +36,12 @@ export interface SDQueueJob {
   faceDetailer: boolean
 }
 
-export interface SDJobOutcome {
+interface SDJobOutcome {
   status: 'success' | 'success-with-warning' | 'cancelled' | 'failure'
   error?: unknown
 }
 
-export type SDJobRunner = (job: SDQueueJob) => Promise<SDJobOutcome>
+type SDJobRunner = (job: SDQueueJob) => Promise<SDJobOutcome>
 
 export function useSDQueue(options: {
   run: SDJobRunner

@@ -15,7 +15,7 @@ export const WAN_A14B_VIDEO_MODEL = 'wan2.2-i2v-a14b-gguf'
 export const WAN_720_MAX_SECONDS = 3
 export const WAN_720_DURATION_LIMIT = '720p 支持 2 或 3 秒，5 秒请选择 480p。'
 export type WanResolution = 480 | 720
-export type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
+type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
 export type VideoQuality = 'fast' | 'standard' | 'fine'
 export type VideoAttention = 'auto' | 'sdpa' | 'sage' | 'flash2' | 'h3-sol' | 'h3-sla' | 'h3-fused'
 export type H3Steps = 2 | 4 | 8 | 20
@@ -110,7 +110,7 @@ export interface VideoJob {
   code: string | null
 }
 
-export interface VideoJobResponse {
+interface VideoJobResponse {
   ok: true
   job: VideoJob
 }
@@ -209,8 +209,8 @@ export function cancelVideoJob(id: string, signal?: AbortSignal): Promise<VideoJ
 }
 
 // ── 分镜批量（P5 批量生成 / P6 尾帧衔接 / P8 拼接成片）──────────────────────
-export type VideoShotStatus = 'pending' | 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'
-export type VideoBatchStatus = 'running' | 'paused' | 'done' | 'cancelled'
+type VideoShotStatus = 'pending' | 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'
+type VideoBatchStatus = 'running' | 'paused' | 'done' | 'cancelled'
 export type VideoShotSize = 'wide' | 'medium' | 'closeup'
 
 export interface VideoBatchShot {
@@ -251,7 +251,7 @@ export interface VideoBatch {
   concatUrl: string | null
 }
 
-export interface CreateVideoBatchShotInput {
+interface CreateVideoBatchShotInput {
   prompt: string
   dialogue?: string
   shotSize?: VideoShotSize
@@ -281,7 +281,7 @@ export interface CreateVideoBatchInput {
 }
 
 /** 场景蓝图一键剧本（2026-08-23）：服务端确定性四镜（起承转合）派生结果。 */
-export interface VideoStoryboardShot {
+interface VideoStoryboardShot {
   prompt: string
   dialogue: string | null
   shotSize: VideoShotSize
@@ -314,7 +314,7 @@ export function createVideoStoryboard(
   })
 }
 
-export interface VideoBatchResponse {
+interface VideoBatchResponse {
   ok: true
   batch: VideoBatch
 }

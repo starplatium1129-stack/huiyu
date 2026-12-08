@@ -2,7 +2,7 @@ import { ref, type Ref } from 'vue'
 import type { NativeAnimationDirective, NativeMotionPriority } from '@soullink-emotion/engine'
 import type { EmotionRuntime } from '@/utils/emotionRuntime'
 
-export interface BlinkScheduler { update(deltaSeconds: number): number; reset(): void }
+interface BlinkScheduler { update(deltaSeconds: number): number; reset(): void }
 type BlinkPhase = 'open' | 'closing' | 'closed' | 'opening'
 function createBlinkScheduler(): BlinkScheduler {
   const minIntervalMs = 2500, maxIntervalMs = 5000
@@ -80,6 +80,7 @@ import type {
   CompiledLive2DAdapter,
   Live2DAdapterCapabilityReport,
 } from '@/live2d/adapterProfile'
+import type { Live2DExtensionStatus } from '@/types/api'
 
 /**
  * Live2D 目录（/api/live2d-status）宽松解析：
@@ -93,12 +94,23 @@ export interface Live2DModelInfo {
   canvas?: { width: number; height: number }
 }
 
-export interface Live2DCatalog {
+interface Live2DCatalog {
   models: Record<string, Live2DModelInfo>
+  live2dExtension?: Live2DExtensionStatus
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
+}
+
+function readLive2DExtension(value: unknown): Live2DExtensionStatus | undefined {
+  if (!isRecord(value)) return undefined
+  const state = value.state
+  if (state !== 'ready' && state !== 'missing' && state !== 'invalid') return undefined
+  if (typeof value.directory !== 'string' || typeof value.version !== 'string' || typeof value.downloadUrl !== 'string') {
+    return undefined
+  }
+  return { state, directory: value.directory, version: value.version, downloadUrl: value.downloadUrl }
 }
 
 export function readLive2DCatalog(value: unknown): Live2DCatalog {
@@ -116,7 +128,8 @@ export function readLive2DCatalog(value: unknown): Live2DCatalog {
         : undefined,
     }
   }
-  return { models }
+  const live2dExtension = readLive2DExtension(value.live2dExtension)
+  return live2dExtension ? { models, live2dExtension } : { models }
 }
 
 export interface Live2DStatus {
@@ -141,7 +154,7 @@ export function isStageHidden(ctx: Live2DCtx): boolean {
   return document.hidden
 }
 
-export interface Live2DOverlaySettle {
+interface Live2DOverlaySettle {
   start: number
   entries: Array<{ id: string; from: number; to: number }>
 }
@@ -166,6 +179,7 @@ export interface Live2DCtx {
   backendKind: Ref<Live2DBackendKind>
   backendFallback: Ref<string | null>
   adapterReport: Ref<Live2DAdapterCapabilityReport | null>
+  extension: Ref<Live2DExtensionStatus | null>
 
   // 元素与选择器（wl-live2d 只接受 CSS selector）
   hostEl: HTMLElement | null
@@ -256,6 +270,7 @@ export function createLive2DCtx(): Live2DCtx {
     backendKind: ref<Live2DBackendKind>('browser'),
     backendFallback: ref<string | null>(null),
     adapterReport: ref<Live2DAdapterCapabilityReport | null>(null),
+    extension: ref<Live2DExtensionStatus | null>(null),
 
     hostEl: null,
     stageEl: null,

@@ -17,7 +17,7 @@ async function migrationSha(bytes: Uint8Array): Promise<string> {
 
 const migrationFingerprint = (value: unknown): Promise<string> => migrationSha(new TextEncoder().encode(JSON.stringify(canonical(value))))
 
-export interface MigrationSink {
+interface MigrationSink {
   record(id: string, value: MigrationRecord): Promise<void>
   media(alias: string, offset: number, bytes: Uint8Array): Promise<void>
   manifest(envelope: MigrationEnvelope): Promise<void>

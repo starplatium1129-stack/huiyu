@@ -1,6 +1,6 @@
 import { invokeHost, hostApi } from './hostApi'
 
-export interface OfflinePreview {
+interface OfflinePreview {
   releaseId: string; packageMode: 'full' | 'delta'; baseReleaseId?: string
   files: number; bytes: number; runtimeRoot: string; trustedSource: string
   sourceType?: 'directory'; directoryRoot?: string

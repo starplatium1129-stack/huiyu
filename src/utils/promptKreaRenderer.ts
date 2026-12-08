@@ -41,7 +41,7 @@ export function sanitizeVisualArtifacts(text: string): string {
 const KREA_BANNED_WORDS_RE = new RegExp(`\\b(?:${QUALITY_WORDS.map(word => word.replace(/_/g, '[ _-]+')).join('|')}|score[ _-]*\\d+)\\b`, 'gi')
 
 /** All Krea text, including tag-derived fragments, passes this compiler boundary. */
-export function sanitizeKreaProse(value: string): string {
+function sanitizeKreaProse(value: string): string {
   return sanitizeVisualArtifacts(String(value || '')
     .replace(/<lora:[^>]+>/gi, '')
     .replace(/\bBREAK\b/g, ', ')
@@ -53,7 +53,7 @@ export function sanitizeKreaProse(value: string): string {
     .trim())
 }
 
-export function sanitizeKreaTokens(tokens: readonly string[]): string[] {
+function sanitizeKreaTokens(tokens: readonly string[]): string[] {
   return tokens.map(sanitizeKreaProse).filter(Boolean)
 }
 

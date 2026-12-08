@@ -190,7 +190,7 @@ function recallTerms(value: string): Set<string> {
   return result
 }
 
-export interface RecalledChatFact { item: ChatMemoryItem; matched: string[]; score: number }
+interface RecalledChatFact { item: ChatMemoryItem; matched: string[]; score: number }
 
 function rankChatFacts(state: ChatMemoryState, character: string, query: string): RecalledChatFact[] {
   const queryTerms = recallTerms(query)

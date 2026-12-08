@@ -36,7 +36,7 @@ import { sceneDirectorSources } from '@/utils/promptPrimitives'
 import { CARD_SPRITE_EMOTIONS, type CardSpriteEmotion } from '@/utils/chatCardSprites'
 import type { CompanionChatImage } from '@/types/companion'
 
-export interface CompanionImageArgs {
+interface CompanionImageArgs {
   character: string; description: string; visualDescription?: string; outfit?: string; mature?: boolean
   allowUnbound?: boolean; noArtist?: boolean
 }
@@ -117,7 +117,7 @@ function companionPromptDraft(pb: ReturnType<typeof usePromptBuilderStore>, args
   return referenceOutfit.length ? { ...draft, outfitOverride: { tokens: referenceOutfit, replaced: outfit?.name ?? null } } : draft
 }
 
-export interface CompanionImageResult {
+interface CompanionImageResult {
   taskId: string; resultPath: string; output: string; character: string; description: string
   imageId?: string; artworkId?: string
 }

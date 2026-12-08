@@ -3,7 +3,7 @@ import type { LoraMeta } from '../types/prompt'
 import type { PromptTagSource } from './promptTagDictionary'
 import type { CharacterLora } from '@/types/character'
 
-export interface PromptCharacter {
+interface PromptCharacter {
   id: string
   lora?: { name: string; weight: number }
   profileLora?: CharacterLora

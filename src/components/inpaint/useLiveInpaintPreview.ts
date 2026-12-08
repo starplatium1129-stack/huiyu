@@ -17,6 +17,8 @@ interface Draft {
   strength: number
   grow: number
   seed?: number | null
+  loraId?: string
+  loraStrength?: number | null
 }
 
 interface PreviewDeps {
@@ -28,6 +30,7 @@ interface PreviewDeps {
   original(signal: AbortSignal): Promise<Blob | null>
   mask(): Promise<Blob | null>
   apply(file: File): void
+  promote?(blob: Blob): void
 }
 
 async function upload(blob: Blob, signal: AbortSignal): Promise<string> {
@@ -66,13 +69,21 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
   const enabled = ref(false), sketchMode = ref(false), compare = ref(false)
   const previewUrl = ref(''), status = ref(''), busy = ref(false)
   let result: Blob | null = null
+  let lastUsedLora = false
   let source: { revision: number; session: string; name: string } | null = null
   let seed = 1
 
   useSdCppPrewarm(() => {
     if (!enabled.value || !deps.available()) return null
     const draft = deps.draft()
-    return draft && { family: 'anima', modelId: LIVE_ANIMA_MODEL, width: draft.width, height: draft.height, livePreview: true }
+    return draft && {
+      family: 'anima',
+      modelId: LIVE_ANIMA_MODEL,
+      width: draft.width,
+      height: draft.height,
+      livePreview: true,
+      ...(draft.loraId ? { loraId: draft.loraId, ...(typeof draft.loraStrength === 'number' ? { loraStrength: draft.loraStrength } : {}) } : {}),
+    }
   }, () => !busy.value)
 
   function release() {
@@ -88,7 +99,7 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
     if (!blob) { status.value = '画一笔，松开后预览'; return }
     result = blob
     previewUrl.value = URL.createObjectURL(blob)
-    status.value = '已更新 · 8 步试画'
+    status.value = lastUsedLora ? '已更新 · 8 步试画（含角色 LoRA）' : '已更新 · 8 步试画'
   }, error => {
     busy.value = false
     release()
@@ -129,12 +140,14 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
     signal.throwIfAborted()
     if (session !== imageMediaSession() || owner !== runtimeResourceIdentity()) throw new Error('图片连接已更换')
     let submitted = false, settled = false
+    lastUsedLora = Boolean(draft.loraId)
     try {
       const job = await acceptDirectImageRequest('anima', {
         modelId: LIVE_ANIMA_MODEL, steps: 8, cfg: 1, sampler: 'euler', scheduler: 'normal',
         width: draft.width, height: draft.height, prompt: draft.prompt, negative: draft.negative,
         seed: draft.seed ?? seed, teaCache: false, initImage, denoisingStrength: draft.strength,
         ...(maskImage ? { maskImage, growMaskBy: draft.grow } : {}),
+        ...(draft.loraId ? { loraId: draft.loraId, ...(typeof draft.loraStrength === 'number' ? { loraStrength: draft.loraStrength } : {}) } : {}),
       }, key, { signal, interactive: true, onSubmitting: () => { submitted = true } })
       const complete = await waitForDirectImageJob('anima', job.id, signal, {
         timeoutMs: 180_000, intervalMs: 90, immediate: true,
@@ -187,7 +200,13 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
     enabled.value = false
     deps.apply(file)
   }
+  function promote() {
+    if (!result || busy.value || !deps.promote) return
+    const blob = result
+    enabled.value = false
+    deps.promote(blob)
+  }
   onDeactivated(() => { enabled.value = false; reset() })
   onScopeDispose(reset)
-  return { enabled, sketchMode, previewUrl, status, busy, compare, apply }
+  return { enabled, sketchMode, previewUrl, status, busy, compare, apply, promote }
 }

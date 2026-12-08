@@ -24,7 +24,7 @@ import { ArtworkMutationUnconfirmedError, ArtworkTrashConflictError } from '@/ap
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
 
-export interface PromptHistoryApplyDeps {
+interface PromptHistoryApplyDeps {
   pb: PromptBuilderStore
   animaState: AnimaSession['state']
   patchAnimaState: AnimaSession['patchState']
@@ -38,7 +38,7 @@ export interface PromptHistoryApplyDeps {
   drawEngine: Ref<DrawEngine>
 }
 
-export interface HistoryReuseDeps extends PromptHistoryApplyDeps {
+interface HistoryReuseDeps extends PromptHistoryApplyDeps {
   generationBusy: Ref<boolean>
   onApplied(record: ArtworkRecord, selection: HistoryReuseSelection): void
 }

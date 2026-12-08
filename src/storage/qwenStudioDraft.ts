@@ -14,7 +14,7 @@ function activeKey(key: string, selectionKey: string, recoveryKey: string) {
   if (selected !== key && selected !== recoveryKey) throw new Error('Qwen 草稿入口无法读取，原记录已保留')
   return selected
 }
-export interface QwenForm {
+interface QwenForm {
   modelId: string; prompt: string; negative: string; width: number; height: number; steps: number; cfg: number; seed: number
   mossAcceleration?: MossAcceleration; mossTextPrecision?: 'auto' | 'bf16' | 'fp8' | 'int8'; mossCompile?: boolean
   mossSpectrumFlexWindow?: number

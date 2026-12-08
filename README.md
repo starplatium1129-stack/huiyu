@@ -45,6 +45,13 @@ A dedicated character room pairs a full tavern workbench (character card CRUD, S
 
 [![Character room with Ayachi Nene's portrait and a text conversation](docs/images/software-preview/character-room.jpg)](docs/images/software-preview/character-room.jpg)
 
+## <img src="docs/images/icons/gallery.svg" width="24" height="24" alt=""> Dual Themes: Liquid Glass & Terraria Pixel
+
+HUIYU ships with two full visual themes (each supporting both light and dark modes), switchable on the fly:
+
+- **Liquid Glass (Default)**: Translucent glass surfaces and soft ambient light for an atmospheric gallery and desktop companion.
+- **Terraria Pixel Adventure**: Pairs **Daylight Parchment** and **Campfire Night** palettes with a **1440px+ persistent wooden left sidebar** and **12 hand-crafted pixel illustrations** across every module—using zero `backdrop-filter` for locked full-frame responsiveness even on integrated GPUs.
+
 ## <img src="docs/images/icons/model.svg" width="24" height="24" alt=""> Creative Tools & Engines
 
 | Area | Current support |

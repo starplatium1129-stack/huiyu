@@ -20,7 +20,7 @@ interface BatchDraft extends RequestDraft {
 let busy = false
 
 /** The gateway retains the batch results, but the legacy gallery has its own media store. */
-export async function archiveLegacyCompanionBatch(batch: CompanionBatch, signal: AbortSignal): Promise<CompanionBatch> {
+async function archiveLegacyCompanionBatch(batch: CompanionBatch, signal: AbortSignal): Promise<CompanionBatch> {
   if (hasRuntimeTasks()) return batch
   const jobs = []
   for (const job of batch.jobs) {

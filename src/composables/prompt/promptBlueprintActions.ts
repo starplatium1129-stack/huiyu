@@ -39,7 +39,7 @@ interface BlueprintContext {
   sdSize: Ref<string>
 }
 
-export interface BlueprintLoadResult {
+interface BlueprintLoadResult {
   applied: boolean
   message: string
   warnings: string[]

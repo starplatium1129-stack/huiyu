@@ -13,7 +13,7 @@ export function tagKey(token: string): string {
 const ERA_TAG_RE = /^(?:newest|recent|oldest|early|retro artstyle|year \d{4}|\d{4}s)$/i
 
 /** Order tokens already present without adding character or copyright candidates. */
-export function orderPromptTags(
+function orderPromptTags(
   plan: PromptPlan,
   tokens: string[],
   stripQuality = false,

@@ -19,7 +19,7 @@ function crc32(buf: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0
 }
 
-export interface GenerationMetadata {
+interface GenerationMetadata {
   prompt?: string
   negative?: string
   steps?: number

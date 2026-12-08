@@ -146,7 +146,7 @@ export async function buildChatExtraPayload(charId: string, activeBranchId: stri
   }
 }
 
-export interface UseChatAutoSummaryOptions {
+interface UseChatAutoSummaryOptions {
   activeChar: Readonly<Ref<string>>
   branchId: Readonly<Ref<string>>
   chatProvider: Readonly<Ref<ChatProviderKind>>

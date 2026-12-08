@@ -52,7 +52,7 @@ const SCENARIO_CHAR_NAME: Record<ScenarioCharacter, string> = {
 }
 
 /** 把模板里的 {{char}}/{{traits}} 替换成指定角色的词条 */
-export function substituteScenarioPrompt(tpl: string, char: ScenarioCharacter): string {
+function substituteScenarioPrompt(tpl: string, char: ScenarioCharacter): string {
   return tpl.split('\n').map(line => {
     let next = line.replace(/\{\{char\}\}/g, SCENARIO_CHAR_NAME[char]).replace(/\{\{traits\}\}/g, SCENARIO_CHAR_TRAITS[char])
     if (char === 'nene' && /school uniform/i.test(next)) next = next.replace(/school uniform/i, 'nene_school_uniform, school uniform')

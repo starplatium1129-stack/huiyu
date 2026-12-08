@@ -10,7 +10,7 @@ export interface Live2DInteraction {
   duration: number
 }
 
-export const INTERACTION_MOTIONS: Record<string, Live2DInteraction> = {
+const INTERACTION_MOTIONS: Record<string, Live2DInteraction> = {
   Hair: { group: 'TapHair', hint: '摸了摸呆毛', duration: 5_000 },
   Head: { group: 'TapHead', hint: '摸了摸头顶', duration: 5_000 },
   Face: { group: 'TapFace', hint: '轻碰了脸颊', duration: 5_000 },
@@ -22,7 +22,7 @@ export const INTERACTION_MOTIONS: Record<string, Live2DInteraction> = {
 
 // 夏目模型（Live2DViewerEX 工坊解包）的互动区：头/手/胸/裙/腿/脚/外框。
 // 动作分组已由 natsume-live2d-import.py 重命名为宁宁同款英文名。
-export const NATSUME_INTERACTIONS: Record<string, Live2DInteraction> = {
+const NATSUME_INTERACTIONS: Record<string, Live2DInteraction> = {
   Head: { group: 'TapHead', hint: '摸了摸夏目的头', duration: 11_750 },
   Hand: { group: 'TapHand', hint: '握了握夏目的手', duration: 6_317 },
   Chest: { group: 'TapChest', hint: '夏目微微皱眉，咖啡差点洒了', duration: 6_150 },
@@ -32,7 +32,7 @@ export const NATSUME_INTERACTIONS: Record<string, Live2DInteraction> = {
   Frame: { group: 'TapFrame', hint: '夏目抬眼看了你一下', duration: 5_633 },
 }
 // 夏目 model3.json 的 HitAreas 是中文名（解包保留），映射到互动键
-export const NATSUME_HIT_AREA_MAP: Record<string, string> = {
+const NATSUME_HIT_AREA_MAP: Record<string, string> = {
   外框: 'Frame', 摸腿: 'Leg', 摸头: 'Head', 摸手: 'Hand',
   摸胸: 'Chest', 摸脚: 'Foot', 摸裙子: 'Skirt',
 }
@@ -48,7 +48,7 @@ export const MOUTH_PARAMS: Record<string, { id: string; scale: number }> = {
 // 循环 Idle 运动期间从不触发，且夏目各 Idle 的作者眼曲线左右眼不同步
 // （ParamEyeLOpen / ParamEyeLOpen2 长时间一闭一睁）；这里统一由
 // blinkScheduler 逐帧覆盖双眼参数，保证同步眨眼。
-export const BLINK_PARAMS: Record<string, readonly string[]> = {
+const BLINK_PARAMS: Record<string, readonly string[]> = {
   nene: ['ParamEyeLOpen', 'ParamEyeROpen'],
   natsume: ['ParamEyeLOpen', 'ParamEyeLOpen2'],
 }
@@ -56,13 +56,13 @@ export const BLINK_PARAMS: Record<string, readonly string[]> = {
 // 登场动作：夏目模型加载完成后随机播一个（Live2DViewerEX 原版行为）。
 // Start 运动 1.6-4.4s，眼曲线左右眼同步（Start_4 含开场闭眼），登场期间
 // 暂停覆盖式眨眼，让作者动画原样呈现。宁宁没有 Start 组，自动降级为 no-op。
-export const ENTRANCE_GROUP = 'Start'
+const ENTRANCE_GROUP = 'Start'
 export const ENTRANCE_MAX_MS = 5_200
 // 告别动作：关闭 Live2D 时先播一小段 Leave（14s 的"待机最终"），再销毁。
-export const LEAVE_GROUP = 'Leave'
+const LEAVE_GROUP = 'Leave'
 export const LEAVE_PLAY_MS = 5_000
 
-export const POINTER_FOCUS_PARAMS = ['ParamAngleX', 'ParamAngleY', 'ParamEyeBallX', 'ParamEyeBallY']
+const POINTER_FOCUS_PARAMS = ['ParamAngleX', 'ParamAngleY', 'ParamEyeBallX', 'ParamEyeBallY']
 
 // 叠层/换装回落时长：原生端为 0.5s（OVERLAY_SETTLE_SECONDS）；浏览器端
 // 回落起点比原生晚（互动定时器在动作时长+600ms 才交还所有权），取稍短
@@ -99,7 +99,7 @@ export const NATSUME_RESET_PARAMS: ReadonlyArray<{ id: string; value: number }> 
 
 export type Live2DCapabilityStatus = 'detected' | 'needs-confirmation' | 'verified' | 'unsupported' | 'invalid'
 
-export interface Live2DParameterBinding {
+interface Live2DParameterBinding {
   channel: string
   paramIds: string[]
   range?: [number, number]
@@ -108,7 +108,7 @@ export interface Live2DParameterBinding {
   reversed?: boolean
 }
 
-export interface Live2DStageHitZone {
+interface Live2DStageHitZone {
   interactionId: string
   minY: number
   maxY: number

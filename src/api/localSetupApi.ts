@@ -10,11 +10,11 @@ import { apiClient, type ApiResponseObject } from './client.ts'
 import type { ControlActionResult } from '../types/api.ts'
 
 /** The same pinned IDs feed the runtime and browser boundary. */
-export const localSetupModelIds=new Set(catalog.files.map(file=>file.id))
+const localSetupModelIds=new Set(catalog.files.map(file=>file.id))
 
 /** The two setup operations are request-owned streams: abort closes the reader
  * and the runtime's existing drop guard stops the worker. */
-export async function readLocalSetupStream<T>(response: Response, signal: AbortSignal, consume: (event: unknown) => T | undefined): Promise<T> {
+async function readLocalSetupStream<T>(response: Response, signal: AbortSignal, consume: (event: unknown) => T | undefined): Promise<T> {
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null)
     throw new Error(body && typeof body === 'object' && 'error' in body && typeof body.error === 'string' ? body.error : `模型操作请求失败（${response.status}）`)
@@ -86,7 +86,7 @@ function downloadEvent(event: unknown, pending: ReadonlySet<string>): LocalSetup
   throw new Error('模型下载返回了无效数据')
 }
 
-export async function downloadLocalSetupModel(modelId: string, options: DownloadOptions): Promise<LocalSetupDownloadResult> {
+async function downloadLocalSetupModel(modelId: string, options: DownloadOptions): Promise<LocalSetupDownloadResult> {
   const response = await downloadRequest([modelId], options)
   const pending = new Set([modelId])
   return readLocalSetupStream(response, options.signal, value => {
@@ -116,13 +116,13 @@ export async function downloadLocalSetupBatch(
   })
 }
 
-export interface VerificationOptions {
+interface VerificationOptions {
   signal: AbortSignal
   onProgress: (event: LocalSetupVerificationProgress) => void
 }
 
 /** This explicit request has no cache and must receive a terminal result. */
-export async function verifyLocalSetupModel(modelId: string, options: VerificationOptions): Promise<LocalSetupVerificationResult> {
+async function verifyLocalSetupModel(modelId: string, options: VerificationOptions): Promise<LocalSetupVerificationResult> {
   if (!isLocalStudioHost()) throw new Error('模型校验仅限本机使用')
   if (!localSetupModelIds.has(modelId)) throw new Error('模型不在已登记的校验清单中')
   options.signal.throwIfAborted()

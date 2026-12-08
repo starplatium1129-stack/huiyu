@@ -133,7 +133,7 @@ if ($DirectInstall) {
     foreach ($name in @('resource-layers.json','rust-runtime-build.json','native-dependencies.windows-x64.json','bundled-resource-inventory.json')) {
       Copy-Item -LiteralPath (Resolve-DesktopChildPath $stageGateway $name) -Destination (Resolve-DesktopChildPath $gatewayDir $name) -Force
     }
-    foreach ($name in @('python-extension.json','sdcpp-accelerators.json')) {
+    foreach ($name in @('python-extension.json','qq-extension.json','live2d-extension.json','sdcpp-accelerators.json')) {
       $manifest = Resolve-DesktopChildPath $stageGateway $name
       if (Test-Path -LiteralPath $manifest -PathType Leaf) {
         Copy-Item -LiteralPath $manifest -Destination (Resolve-DesktopChildPath $gatewayDir $name) -Force

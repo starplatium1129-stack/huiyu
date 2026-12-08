@@ -9,7 +9,7 @@ import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
 import type { ArtworkRecord } from '@/types/artwork';
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository';
 
-export interface UseGalleryComparisonOptions {
+interface UseGalleryComparisonOptions {
   history: Ref<ArtworkRecord[]>;
   selectedIds: Ref<Set<string | number>>;
   route: RouteLocationNormalizedLoaded;
@@ -257,7 +257,7 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
   };
 }
 
-export interface UseGalleryComparisonFlowOptions {
+interface UseGalleryComparisonFlowOptions {
   history: Ref<ArtworkRecord[]>;
   selectedIds: Ref<Set<string | number>>;
   route: RouteLocationNormalizedLoaded;

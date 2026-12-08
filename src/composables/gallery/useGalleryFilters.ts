@@ -120,7 +120,7 @@ function useGalleryQuery(options: {
 
 const generationQueryKeys = { engine: 'gEngine', model: 'gModel', outfit: 'gOutfit', seed: 'gSeed', size: 'gSize', reviewState: 'gState' } as const;
 
-export interface UseGalleryFiltersOptions {
+interface UseGalleryFiltersOptions {
   history: Ref<ArtworkRecord[]>;
   indexLoading: Ref<boolean>;
   loading: Ref<boolean>;

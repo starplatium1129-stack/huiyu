@@ -66,7 +66,7 @@ import { supplementalReferenceCaption } from '@/utils/promptBuilderPersistence'
  * 画师默认不注入（includeArtists 由组件开关控制，默认 false）。
  */
 
-function useRandomInspiration(mossNegative: () => string | undefined) {
+function useRandomInspiration(mossNegative: () => string | undefined, onApplied?: () => void) {
   const pb = usePromptBuilderStore()
 
   /** 「随机画师」开关（默认关闭：不加画师 tag，保留角色原生画风）。 */
@@ -97,11 +97,15 @@ function useRandomInspiration(mossNegative: () => string | undefined) {
 
   // Previews and exported recipes describe the state they were created for.
   // Manual edits must not be overwritten by a now-stale preview.
-  watch(() => (candidates.value.length || lastRecipe.value) ? pb.snapshotStyleLayers() : null, (current) => {
-    if (!current || applying) return
-    clearCandidates()
-    lastRecipe.value = null
-  }, { deep: true, flush: 'sync' })
+  watch(
+    () => (candidates.value.length || lastRecipe.value) ? JSON.stringify(pb.snapshotStyleLayers()) : null,
+    (current, previous) => {
+      if (!current || !previous || current === previous || applying) return
+      clearCandidates()
+      lastRecipe.value = null
+    },
+    { flush: 'sync' },
+  )
 
   // Scalar changes must not traverse every catalog to invalidate a preview.
   watch([includeArtists, () => pb.dataReady], clearCandidates, { flush: 'sync' })
@@ -245,6 +249,7 @@ function useRandomInspiration(mossNegative: () => string | undefined) {
     generatedArtists = new Set(draw.artistStyleIds.filter(id => !retainedArtists.has(id)))
     lastRecipe.value = recipe
 
+    onApplied?.()
     pb.flash(draw.kept.length ? `随机灵感已应用；本次保持：${draw.kept.join('、')}` : '自由随机灵感已应用，可继续手改或再掷', 4000, 'info')
     return true
   }
@@ -286,9 +291,10 @@ import { useResizeObserver } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 
 const props = defineProps<{ blocked?: boolean; mossNegative?: string }>()
+const emit = defineEmits<{ applied: [] }>()
 
 const pb = usePromptBuilderStore()
-const { includeArtists, roll, undo, hasUndo, candidates, lastRecipe, prepareCandidates, applyCandidate, exportRecipe } = useRandomInspiration(() => props.mossNegative)
+const { includeArtists, roll, undo, hasUndo, candidates, lastRecipe, prepareCandidates, applyCandidate, exportRecipe } = useRandomInspiration(() => props.mossNegative, () => emit('applied'))
 const menuOpen = ref(false)
 const body = ref<HTMLElement | null>(null)
 useResizeObserver(body, () => {

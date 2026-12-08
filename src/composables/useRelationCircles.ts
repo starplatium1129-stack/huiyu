@@ -85,7 +85,7 @@ export function useRelationAtlasViewport(input: {
   return { initialize, reframe }
 }
 
-export type CircleDimension = 'region' | 'race' | 'school'
+type CircleDimension = 'region' | 'race' | 'school'
 const dimensions: Array<{ value: CircleDimension; label: string }> = [
   { value: 'school', label: '学院' }, { value: 'region', label: '地区' }, { value: 'race', label: '种族' },
 ]

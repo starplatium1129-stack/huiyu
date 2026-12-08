@@ -7,8 +7,8 @@ export const desktopPages = [
   { value: '/gallery', label: '我的作品' },
   { value: '/video-studio', label: '视频工作台' },
 ] as const
-export type DesktopPage = typeof desktopPages[number]['value']
-export type DesktopStartPage = DesktopPage | 'last'
+type DesktopPage = typeof desktopPages[number]['value']
+type DesktopStartPage = DesktopPage | 'last'
 export function isDesktopPage(value: unknown): value is DesktopPage {
   return desktopPages.some(page => page.value === value)
 }

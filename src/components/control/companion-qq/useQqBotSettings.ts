@@ -1,7 +1,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import {
   chatApi, companionQqApi, type QqBotsResponse, type QqChannelStatus, type QqCharacterId,
-  type QqChatCardOption, type QqChatProvider, type QqOwnerBond, type QqVoiceMode,
+  type QqChatCardOption, type QqChatProvider, type QqExtensionStatus, type QqOwnerBond, type QqVoiceMode,
   type QqVoiceProfile, type QqVoiceServiceStatus,
 } from '@/api/chatApi'
 import type { ChatGptStatus } from '@/types/companion'
@@ -12,6 +12,7 @@ export function useQqBotSettings(isActive: () => boolean) {
   const workspace = ref(false)
   const loaded = ref(false)
   const bots = shallowRef<QqChannelStatus[]>([])
+  const qqExtension = shallowRef<QqExtensionStatus | null>(null)
   const selectedId = ref<string | null>(null)
   const creating = ref(false)
   const confirmDelete = ref(false)
@@ -165,6 +166,7 @@ export function useQqBotSettings(isActive: () => boolean) {
 
   function applyResponse(response: QqBotsResponse, restoreFields = false) {
     bots.value = response.bots
+    qqExtension.value = response.qqExtension ?? null
     loaded.value = true
     if (response.bot) {
       creating.value = false
@@ -396,6 +398,7 @@ export function useQqBotSettings(isActive: () => boolean) {
       busy.value = false
       loaded.value = false
       bots.value = []
+      qqExtension.value = null
       cards.value = []
       chatGptStatus.value = null
       voiceStatus.value = null
@@ -416,7 +419,7 @@ export function useQqBotSettings(isActive: () => boolean) {
   return {
     ...characterOptions,
     ...serviceStatus,
-    workspace, loaded, bots, selectedId, creating, confirmDelete, busy, feedback, activeBot, summaryLabel,
+    workspace, loaded, bots, qqExtension, selectedId, creating, confirmDelete, busy, feedback, activeBot, summaryLabel,
     botName, appId, secret, character, ownerBond, ownerCallName, ownerNote, chatProvider,
     voiceMode, groupVoice, voiceProfile, voiceProfileOptions, enabled, drawing, groupDrawing, groupNaturalReplies, groupLabel,
     groupMuse, privateMuse, groupMuseAll, museContextLimit, museProactive, showMuseDisclosure,

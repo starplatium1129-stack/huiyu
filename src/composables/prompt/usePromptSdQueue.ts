@@ -13,7 +13,7 @@ type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SdResultSnapshot = Omit<SDQueueJob, 'id'> & { context: AnimaResultContext; taskId?: string }
 type Checkpoint = () => Promise<void>
 
-export interface PromptSdQueueDeps {
+interface PromptSdQueueDeps {
   pb: PromptBuilderStore
   sd: ReturnType<typeof useLegacySdTasks>
   /**

@@ -8,10 +8,7 @@
       'animated-selection--bookmark': variant === 'bookmark',
       'animated-selection--character': tone === 'character',
     }"
-    :data-fluid-glass="dropletActive ? 'clear' : undefined"
-    :data-glass-droplet="dropletActive ? '' : undefined"
     data-liquid-only
-    v-glass-optics="dropletActive"
     aria-hidden="true"
   ><span ref="highlight" class="animated-selection-highlight"></span></span>
 </template>
@@ -19,7 +16,7 @@
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { frame, cancelFrame } from 'motion'
 import { createFluidMotion, SELECTION_SPRING } from '@/utils/fluidSpring'
-import { canUseLiquidGlassMotion, glassOptics as vGlassOptics, prewarmGlassSurface } from '@/utils/fluidGlass'
+import { canUseLiquidGlassMotion } from '@/utils/fluidGlass'
 
 const props = withDefaults(defineProps<{
   target?: string
@@ -51,7 +48,6 @@ let observing = false
 let parentBox = ''
 let keyboardInput = false
 let liquidMoving = false
-const dropletActive = ref(false)
 let scrubbing = false
 let scrubFrame = 0
 let suppressOrigin: HTMLElement | null = null
@@ -83,12 +79,8 @@ function supportsDropletVariant() {
 function setLiquidMoving(next: boolean) {
   if (liquidMoving === next) return
   liquidMoving = next
+  // Toggle only the DOM attribute (zero Vue re-render, zero nested SVG backdrop-filter inside .nav-links).
   indicator.value?.toggleAttribute('data-liquid-moving', next)
-  dropletActive.value = next && supportsDropletVariant() && canUseLiquidGlassMotion()
-}
-
-function prewarmIndicator() {
-  if (!suspended && supportsDropletVariant() && parent?.matches('.studio-segments,.nav-links')) prewarmGlassSurface(indicator.value)
 }
 
 function keyboard(event: KeyboardEvent) {
@@ -452,7 +444,7 @@ function render() {
       leadingLeft = dx < 0 ? left - extension : left
       if (liquid) squishY = 1 - Math.min(0.08, (extension / Math.max(1, baseWidth)) * 0.22)
     }
-    el.style.transform = `translate(${leadingLeft}px,${top}px) scale(${(width + extension) / baseWidth},${(height / baseHeight) * squishY})`
+    el.style.transform = `translate3d(${leadingLeft}px,${top}px,0) scale(${(width + extension) / baseWidth},${(height / baseHeight) * squishY})`
     // Light travels with the existing geometry spring and disappears when settled.
     // No timer, layout read, restarting keyframe or extra animation loop on rapid input.
     const energy = Math.min(1, Math.hypot(dx, targetY - top, (baseWidth - width) * 0.5, (baseHeight - height) * 0.5) / Math.max(40, baseWidth))
@@ -460,7 +452,7 @@ function render() {
     const light = highlight.value
     if (light) {
       light.style.opacity = String(energy * (liquid ? 0.85 : 0.42))
-      light.style.transform = `translateX(${Math.sign(dx) * energy * (liquid ? 22 : 14)}%)`
+      light.style.transform = `translate3d(${Math.sign(dx) * energy * (liquid ? 22 : 14)}%,0,0)`
     }
   }, SELECTION_SPRING.frequency, SELECTION_SPRING.damping)
   // Layout changes under the same selection snap. Selecting another control
@@ -477,7 +469,6 @@ onMounted(() => {
   startObserving()
   parent.addEventListener('keydown', keyboard, true)
   parent.addEventListener('pointerdown', pointer, true)
-  parent.addEventListener('pointerenter', prewarmIndicator)
   parent.addEventListener('click', onParentClickCapture, true)
   parent.addEventListener('dragstart', preventSegmentDrag)
 })
@@ -508,7 +499,6 @@ onUnmounted(() => {
   cancelScheduled()
   parent?.removeEventListener('keydown', keyboard, true)
   parent?.removeEventListener('pointerdown', pointer, true)
-  parent?.removeEventListener('pointerenter', prewarmIndicator)
   parent?.removeEventListener('click', onParentClickCapture, true)
   parent?.removeEventListener('dragstart', preventSegmentDrag)
 })

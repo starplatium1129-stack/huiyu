@@ -12,7 +12,7 @@ export interface VideoAiStatusResponse {
   reason?: string
 }
 
-export interface VideoAiRewriteInput {
+interface VideoAiRewriteInput {
   /** 角色锚点（仅作身份参考，LLM 不在描述里重复它）。 */
   identity?: string
   prompt: string
@@ -22,7 +22,7 @@ export interface VideoAiRewriteInput {
   dialogue?: string
 }
 
-export interface VideoAiRewriteResponse {
+interface VideoAiRewriteResponse {
   ok: true
   source: 'api' | 'ollama'
   model: string
@@ -35,7 +35,7 @@ export interface VideoAiRewriteResponse {
   }
 }
 
-export interface VideoAiPolishShotInput {
+interface VideoAiPolishShotInput {
   prompt: string
   shotSize?: VideoShotSize | null
   camera?: VideoDefaults['camera']
@@ -43,12 +43,12 @@ export interface VideoAiPolishShotInput {
   dialogue?: string
 }
 
-export interface VideoAiPolishInput {
+interface VideoAiPolishInput {
   identity?: string
   shots: VideoAiPolishShotInput[]
 }
 
-export interface VideoAiPolishShot {
+interface VideoAiPolishShot {
   /** null = 保持当前值（AI 认为不需要动）。 */
   shotSize: VideoShotSize | null
   camera: VideoDefaults['camera'] | null
@@ -56,33 +56,33 @@ export interface VideoAiPolishShot {
   dialogue: string | null
 }
 
-export interface VideoAiPolishResponse {
+interface VideoAiPolishResponse {
   ok: true
   source: 'api' | 'ollama'
   model: string
   shots: VideoAiPolishShot[]
 }
 
-export interface VideoAiDialogueInput {
+interface VideoAiDialogueInput {
   identity?: string
   prompt: string
   currentDialogue?: string
   mood?: string
 }
 
-export interface VideoAiDialogueOption {
+interface VideoAiDialogueOption {
   text: string
   label: string
 }
 
-export interface VideoAiDialogueResponse {
+interface VideoAiDialogueResponse {
   ok: true
   source: 'api' | 'ollama'
   model: string
   options: VideoAiDialogueOption[]
 }
 
-export interface VideoAiReviewShotInput {
+interface VideoAiReviewShotInput {
   prompt: string
   shotSize?: VideoShotSize | null
   camera?: VideoDefaults['camera']
@@ -98,14 +98,14 @@ export interface VideoAiIssue {
   suggestion: string
 }
 
-export interface VideoAiReviewResponse {
+interface VideoAiReviewResponse {
   ok: true
   source: 'api' | 'ollama'
   model: string
   issues: VideoAiIssue[]
 }
 
-export interface VideoAiScriptInput {
+interface VideoAiScriptInput {
   identity?: string
   story: string
   shotCount?: number
@@ -122,7 +122,7 @@ export interface VideoAiScriptShot {
   duration: Exclude<VideoDefaults['duration'], 2>
 }
 
-export interface VideoAiScriptResponse {
+interface VideoAiScriptResponse {
   ok: true
   source: 'api' | 'ollama'
   model: string

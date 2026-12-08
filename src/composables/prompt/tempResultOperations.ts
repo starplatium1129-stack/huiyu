@@ -22,7 +22,7 @@ import {
   type TempResultRecord,
 } from '@/utils/tempResult'
 
-export interface TempRestoreObserver extends ResultRestoreOwner {
+interface TempRestoreObserver extends ResultRestoreOwner {
   publish(url: string, adopt: () => void): boolean
 }
 

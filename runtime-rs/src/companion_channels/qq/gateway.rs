@@ -69,8 +69,8 @@ pub(super) async fn connect(
     cancel: &CancellationToken,
 ) -> GatewayResult<()> {
     let (node, script) = if app.config.is_packaged() {
-        let helper = app.config.app_root.join("qq-sdk");
-        (helper.join("node.exe"), helper.join("sdk-worker.mjs"))
+        crate::qq_extension::resolve(&app.config.app_root, &app.config.ai_workspace_root)
+            .ok_or(crate::qq_extension::GUIDANCE)?
     } else {
         (
             PathBuf::from("node"),

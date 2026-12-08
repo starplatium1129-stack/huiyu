@@ -100,7 +100,7 @@ export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPo
   return notes
 }
 
-export interface DirectorDerivedInput {
+interface DirectorDerivedInput {
   pb: ReturnType<typeof usePromptBuilderStore>
   hiddenSceneIds: Ref<Set<string>>
   sceneCollection: Ref<'core' | 'curated' | 'all'>

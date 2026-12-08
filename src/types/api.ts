@@ -65,19 +65,19 @@ export interface TtsStatus {
   error?: string
 }
 
-export interface VoicePackItem {
+interface VoicePackItem {
   id?: string
   name?: string
   description?: string
   [key: string]: unknown
 }
 
-export interface VoiceProfileFileCheck {
+interface VoiceProfileFileCheck {
   path: string
   present: boolean
 }
 
-export interface VoiceProfileCheck {
+interface VoiceProfileCheck {
   configured: boolean
   displayName?: string
   catalogId?: string
@@ -124,7 +124,16 @@ export interface VoiceApiTestResult {
 }
 export interface VoicePrepareResult { ok: true; voice: string; translation: boolean; prepareMs?: number }
 export interface TranslateResult { sourceLanguage?: string; targetLanguage?: string; translation: string; segments?: unknown[] }
-export interface Live2DStatusResponse { models: Record<string, unknown> }
+export interface Live2DExtensionStatus {
+  state: 'ready' | 'missing' | 'invalid'
+  directory: string
+  version: string
+  downloadUrl: string
+}
+export interface Live2DStatusResponse {
+  models: Record<string, unknown>
+  live2dExtension?: Live2DExtensionStatus
+}
 export interface SDStatusResponse { online: boolean; checkpoint: string; models: string[]; samplers: string[]; schedulers: string[]; upscalers: string[] }
 
 // ── 控制面板 ───────────────────────────────────────────────────────────────

@@ -27,7 +27,7 @@ export const BUSY_HINT = '生成中，请稍候'
 
 export type DrawingEngine = 'anima' | 'krea2' | 'moss' | 'qwen'
 
-export interface DrawingNavigation {
+interface DrawingNavigation {
   mode: Readonly<Ref<'moss' | 'qwen' | null>>
   selectEngine: (engine: DrawingEngine) => Promise<void>
   editImage: (url: string) => Promise<void>
@@ -222,7 +222,11 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
   Pick<Inpaint, 'inpaintOpen' | 'inpaintCharacter' | 'handleInpaintSubmit'>,
   Pick<Compare, 'prevResult' | 'lastResult' | 'compareOpen'> {
   inpaintProvider: Readonly<Ref<'comfy' | 'native' | undefined>>
+  inpaintActiveModelId: Readonly<Ref<string>>
   inpaintLiveModelAvailable: Readonly<Ref<boolean>>
+  inpaintAvailableLoras: Readonly<Ref<string[]>>
+  inpaintLoraStrength: Readonly<Ref<number | null>>
+  inpaintCharacterLoraEnabled: Readonly<Ref<boolean>>
   inpaintManagedStartAvailable: Readonly<Ref<boolean>>
   inpaintAutomaticMaskAvailable: Readonly<Ref<boolean>>
   inpaintAutomaticMaskStatus: Readonly<Ref<import('@/types/anima').ComfyNodeReadiness | undefined>>
@@ -235,7 +239,7 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
   applyCompareSeed: (seed: number, side: CompareSide) => void
 }
 
-export interface PromptWorkspaceBindingsDeps {
+interface PromptWorkspaceBindingsDeps {
   pb: Store
   sceneStore: SceneStore
   sd: LegacySd
@@ -438,8 +442,14 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
 
   const dialogBindings: PromptDialogBindings = {
     inpaintProvider: computed(() => animaState.value.provider),
+    inpaintActiveModelId: computed(() => animaState.value.modelId),
     inpaintLiveModelAvailable: computed(() => animaState.value.models.some(model =>
       model.id === 'anima-miaomiao-8step-v1.0-sdcpp' && model.available === true && model.zeroPython === true)),
+    inpaintAvailableLoras: computed(() => (animaState.value.allLoras ?? animaState.value.loras)
+      .filter(lora => lora.available !== false)
+      .map(lora => lora.id)),
+    inpaintLoraStrength: computed(() => animaState.value.loraStrength),
+    inpaintCharacterLoraEnabled: computed(() => animaState.value.characterLoraEnabled !== false),
     inpaintManagedStartAvailable: computed(() => animaState.value.managedStartAvailable === true),
     inpaintAutomaticMaskAvailable: computed(() => animaState.value.automaticMaskAvailable === true),
     inpaintAutomaticMaskStatus: computed(() => animaState.value.automaticMaskStatus),

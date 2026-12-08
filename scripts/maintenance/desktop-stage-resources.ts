@@ -13,6 +13,8 @@ import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-loca
 import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
 import { pythonExtensionManifest, assertNativeDesktopFiles } from '../lib/desktop-python-extension.ts';
+import { qqExtensionManifest } from '../lib/desktop-qq-extension.ts';
+import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
 type Logger = (message: string) => void;
 interface StageOptions { root?: string; stage?: string; resourceProfile?: string; buildProfile?: DesktopBuildProfile; logger?: Logger; source?: Snapshot }
@@ -267,8 +269,10 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     const assets: Array<{ rel: string; sourceBytes: number }> = [];
     const report = copyRustPayload(root, generated, buildProfile, runtime);
     fs.writeFileSync(path.join(generated, 'python-extension.json'), pythonExtensionManifest(root));
+    fs.writeFileSync(path.join(generated, 'qq-extension.json'), qqExtensionManifest(root));
+    fs.writeFileSync(path.join(generated, 'live2d-extension.json'), live2dExtensionManifest(root));
     fs.writeFileSync(path.join(generated, acceleratorManifest), desktopAcceleratorManifest(root));
-    stageQqSdk(root, gateway, io);
+    if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, gateway, io);
     stageDesktopCli(root, gateway, io, local);
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, gateway, io, logger);
     stageSdCppPngServer(root, gateway, io);
@@ -280,9 +284,11 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
         const rel = path.relative(from, file).split(path.sep);
         if (source === 'data' && !includeData(rel, file, catalogSnapshot, incremental ? entry : undefined)) return false;
         if(source==='tools'&&!includeTools(rel,file))return false;
-        // Desktop Chromium and modern browsers use Brotli; other clients can
-        // still use the original file. Shipping both variants duplicates bytes.
-        if ((source === 'dist' || source === 'data') && file.endsWith('.gz') && fs.existsSync(file.replace(/\.gz$/, '.br'))) return false;
+        // Desktop dist/ is served locally over loopback; skip precompressed copies when the
+        // original file exists to avoid duplicating bytes inside the NSIS archive.
+        if (source === 'dist' && /\.(?:br|gz)$/i.test(file) && fs.existsSync(file.replace(/\.(?:br|gz)$/i, ''))) return false;
+        // For data/, modern clients use Brotli and others fall back to the raw file.
+        if (source === 'data' && file.endsWith('.gz') && fs.existsSync(file.replace(/\.gz$/, '.br'))) return false;
         if (source === 'assets' && !includeAsset(rel.join('/'), profile)) return false;
         // Promotional screenshots are referenced only by repository READMEs.
         if (source === 'docs' && rel[0] === 'images' && rel[1] === 'software-preview') return false;

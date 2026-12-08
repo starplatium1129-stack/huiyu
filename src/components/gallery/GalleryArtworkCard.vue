@@ -16,7 +16,8 @@
     快捷工具条：选择模式下让位给右上角的勾选标记。此时点卡片是勾选而非
     进大图，把收藏/沿用配方/删除留在原位会与勾选标记叠在一起，且容易误触。
   -->
-  <div v-if="!selectionMode" class="artwork-tools" data-fluid-glass="clear" data-liquid-only
+  <div v-if="!selectionMode" class="artwork-tools"
+    :data-fluid-glass="(toolsHovered || toolsFocused || confirmingDelete) ? 'clear' : undefined" data-liquid-only
     v-glass-optics="toolsHovered || toolsFocused || confirmingDelete">
     <template v-if="confirmingDelete">
       <button class="artwork-tool danger" type="button" :disabled="deleting"

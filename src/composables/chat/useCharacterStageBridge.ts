@@ -21,7 +21,7 @@ import type { Live2DBackendKind } from '@/live2d/types'
 import type { CompanionReadyKind } from '@/types/desktop'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
 
-export type StageSurface = 'room' | 'immersive' | 'companion'
+type StageSurface = 'room' | 'immersive' | 'companion'
 
 export interface CharacterStageProps {
   activeId: string
@@ -57,7 +57,7 @@ interface PetRuntime {
 }
 
 /** Menus expose only the active registered model's authored capabilities. */
-export function useCharacterPetControls(character: () => string, runtime: PetRuntime) {
+function useCharacterPetControls(character: () => string, runtime: PetRuntime) {
   const petControls = computed<CharacterPetControls>(() => {
     const config = resolveCompanionAvatar(character())
     return {
@@ -131,7 +131,7 @@ export function useStageFraming(character: Ref<string>, surface: () => StageSurf
 const companionCharacters = listCompanionUiCharacters()
 const CHARACTER_IDS = listCompanionCharacterIds()
 
-export interface CharacterStageBridgeDeps {
+interface CharacterStageBridgeDeps {
   props: CharacterStageProps
   stageRef: Ref<HTMLElement | undefined>
   animeHostRef: Ref<HTMLElement | undefined>

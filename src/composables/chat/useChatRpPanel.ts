@@ -14,7 +14,7 @@ import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/us
 import type { useCompanionAffection } from '@/composables/useCompanionAffection'
 import type { useChatRoomBackground } from '@/composables/chat/useChatRoomPanels'
 
-export interface ChatRpPanelProps {
+interface ChatRpPanelProps {
   rp: ReturnType<typeof useChatRpSettings>
   characterId: string
   characterName: string
@@ -24,7 +24,7 @@ export interface ChatRpPanelProps {
   roomBackground?: ReturnType<typeof useChatRoomBackground>
 }
 
-export interface ChatRpPanelEmit {
+interface ChatRpPanelEmit {
   (e: 'close'): void
   (e: 'notice', message: string, kind?: 'info' | 'warning' | 'error'): void
 }

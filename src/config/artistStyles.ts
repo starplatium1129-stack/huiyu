@@ -6,8 +6,8 @@ import { resolveDrawCapabilities } from '../utils/drawCapabilities.ts'
 // Anima artist names use @ and spaces, while named styles remain ordinary tags.
 
 export type ArtistStyleEngine = 'sd' | 'anima' | 'krea2'
-export type ArtistStyleVerification = 'project' | 'curated' | 'tag' | 'style'
-export type ArtistCategory = 'cinematic' | 'pure' | 'trend' | 'grand'
+type ArtistStyleVerification = 'project' | 'curated' | 'tag' | 'style'
+type ArtistCategory = 'cinematic' | 'pure' | 'trend' | 'grand'
 export type ArtistTraitId =
   | 'cel'
   | 'semi-impasto'
@@ -43,7 +43,7 @@ export interface ArtistStyleOption {
   bestFor?: string
 }
 
-export interface ParsedArtistStyle {
+interface ParsedArtistStyle {
   id: string
   weight: number
 }

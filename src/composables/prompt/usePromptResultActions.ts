@@ -22,7 +22,7 @@ import { runtimeFetch } from '@/platform/runtimeUrl'
 
 export type CompareSide = 'previous' | 'current'
 
-export type ResultSnapshotArchive =
+type ResultSnapshotArchive =
   | {
       kind: 'anima'
       metadata: AnimaJobMetadata
@@ -383,11 +383,11 @@ export function useGeneratedSceneCapture(deps: SceneCaptureDeps) {
   return { capturedScene, capturingScene, captureScene, closeSceneCapture }
 }
 
-export type PromptVideoSnapshot = VideoTransferImage
-export type HistoryVideoSnapshot = Readonly<Pick<ArtworkRecord,
+type PromptVideoSnapshot = VideoTransferImage
+type HistoryVideoSnapshot = Readonly<Pick<ArtworkRecord,
   'image_id' | 'prompt' | 'story' | 'storyOrigin' | 'blueprintId' | 'characterId' | 'outfitId' | 'scene'>>
 
-export interface PromptVideoBridgeDeps {
+interface PromptVideoBridgeDeps {
   displayResultUrl: ComputedRef<string> | Ref<string>
   drawEngine: Ref<DrawEngine>
   livePrompt: ComputedRef<string> | Ref<string>

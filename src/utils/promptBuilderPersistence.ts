@@ -8,7 +8,7 @@ import type {
 import { parseAssistLayout } from '../application/artwork/interrogateLayout.ts'
 import { parseCastFormation, parseCastInteraction, parseCastMember, parseCastMembers, parseLeadPosition } from './promptCast.ts'
 
-export type DraftCharKey = 'nene' | 'natsume' | 'triad' | 'none'
+type DraftCharKey = 'nene' | 'natsume' | 'triad' | 'none'
 
 export interface SDParams {
   cfg: number
@@ -30,7 +30,7 @@ export interface SDParams {
   negativeCustom: string
 }
 
-export interface DraftSelections {
+interface DraftSelections {
   emotion: string[]
   shot: string | null
   lighting: string | null
@@ -144,7 +144,7 @@ export interface PromptPreset {
   [key: string]: unknown
 }
 
-export interface RestoredHistoryContext<TScene extends { id: string }> {
+interface RestoredHistoryContext<TScene extends { id: string }> {
   scene: TScene | null
   story: string
 }

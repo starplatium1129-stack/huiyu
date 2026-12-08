@@ -43,7 +43,7 @@ function savedSize(item: ArtworkRecord): string {
   // width/height are measured output pixels (including hires), not generation parameters.
   return size
 }
-export type RecordedGenerationConditions = Record<GenerationFilterField, string[]>
+type RecordedGenerationConditions = Record<GenerationFilterField, string[]>
 /** Read only saved fields. Engine, seed and review state have no inferred defaults. */
 export function artworkGenerationConditions(item: ArtworkRecord): RecordedGenerationConditions {
   const role = savedText(item.characterId) || savedText(item.character)

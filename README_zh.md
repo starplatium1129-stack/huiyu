@@ -45,6 +45,13 @@
 
 [![角色房间，左侧展示绫地宁宁的立绘，右侧为文字对话](docs/images/software-preview/character-room.jpg)](docs/images/software-preview/character-room.jpg)
 
+## <img src="docs/images/icons/gallery.svg" width="24" height="24" alt=""> 双界面主题：液态玻璃与泰拉瑞亚像素
+
+绘遇内置两套完整视觉主题，可在设置或导航栏一键切换（均提供浅色与深色模式）：
+
+- **液态玻璃（默认）**：通透玻璃质感与柔和环境光，适合沉浸式画廊与桌面陪伴。
+- **泰拉瑞亚像素冒险**：提供**日光羊皮纸**与**篝火深夜**双色方案、**1440px+ 宽屏左侧木框常驻导航栏**，以及 **12 套贯穿全站功能模块的手绘像素插画**；全程零 `backdrop-filter`，在核显与老设备上也能保持满帧流畅切换。
+
 ## <img src="docs/images/icons/model.svg" width="24" height="24" alt=""> 创作能力与支持引擎
 
 | 模块 | 当前支持 |

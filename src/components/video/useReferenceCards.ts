@@ -17,7 +17,7 @@ import type { VideoImageUploadResponse } from '../../api/videoApi.ts'
  * 未上传图片不影响角色选择与身份描述，不再要求固定机位图库。
  */
 
-export interface ReferenceImage {
+interface ReferenceImage {
   id: string
   blob: Blob
   name: string
@@ -37,7 +37,7 @@ export interface ShotCastRef {
   cast?: string
 }
 
-export interface ReferenceCardsDeps {
+interface ReferenceCardsDeps {
   /** 多角色身份锚点合并结果（分镜提示词注入用），由宿主持有。 */
   identityCard: Ref<string>
   /** 本簇的用户可见错误回写（尺寸/上传失败等）。 */

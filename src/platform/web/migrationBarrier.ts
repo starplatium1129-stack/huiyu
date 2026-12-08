@@ -6,7 +6,7 @@ import { abortableTask } from '../../utils/abortableTask.ts'
 export interface MigrationCandidatePort { request<T>(command: Record<string, unknown>, signal?: AbortSignal): Promise<T> }
 
 /** Non-secret identity retained only while an activation awaits confirmation. */
-export interface MigrationAuthorityTarget {
+interface MigrationAuthorityTarget {
   migrationId: string
   workspaceId: string
   generation: number

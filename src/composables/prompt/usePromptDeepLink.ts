@@ -19,7 +19,7 @@ function isCharKey(value: unknown): value is CharKey {
   return value === 'nene' || value === 'natsume' || value === 'triad' || value === 'none'
 }
 
-export interface PromptDeepLinkDeps {
+interface PromptDeepLinkDeps {
   pb: PromptBuilderStore
   route: RouteLocationNormalizedLoaded
   getSettingsRevision: () => number

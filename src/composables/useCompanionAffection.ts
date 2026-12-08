@@ -10,12 +10,12 @@ import {
   type AffectionMotionEntry,
 } from '@/utils/companionAffection'
 
-export interface CharacterAffectionState {
+interface CharacterAffectionState {
   score: number
   lastInteractedAt?: number
 }
 
-export type AffectionStoreState = Record<string, CharacterAffectionState>
+type AffectionStoreState = Record<string, CharacterAffectionState>
 
 const DEFAULT_SCORES: Record<string, number> = {
   natsume: 15,

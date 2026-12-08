@@ -16,7 +16,7 @@ import { useSceneStore } from '@/stores/sceneStore'
 
 /** Single-video sources live here; useOriginalImage owns both preview lifecycles.
  * Durable IDs can be reread. Only undurable inputs retain original Blobs between visits. */
-export interface VideoFramesDeps {
+interface VideoFramesDeps {
   selectedMode: Ref<VideoMode | 'shots'>
   aspectRatio: Ref<VideoDefaults['aspectRatio']>
   selectedModelId: Ref<string>

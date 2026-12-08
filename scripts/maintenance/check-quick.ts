@@ -81,34 +81,72 @@ function runTask(task: CheckTask): Promise<CheckResult> {
   });
 }
 
-function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
+function runSequence(name: string, steps: CheckTask[]): Promise<CheckResult> {
+  const started = Date.now();
+  return (async () => {
+    const outputs: string[] = [];
+    for (const step of steps) {
+      const res = await runTask(step);
+      if (res.output) outputs.push(res.output);
+      if (!res.ok) {
+        return { name, ok: false, ms: Date.now() - started, output: outputs.join('\n') };
+      }
+    }
+    return { name, ok: true, ms: Date.now() - started, output: outputs.join('\n') };
+  })();
+}
+
+interface TaskEntry {
+  name: string;
+  run: () => Promise<CheckResult>;
+}
+
+function single(task: CheckTask): TaskEntry {
+  return { name: task.name, run: () => runTask(task) };
+}
+
+function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const node = process.execPath;
   const env = desktopBuildEnvironment(ROOT);
   const eslintBin = path.join(ROOT, 'node_modules/eslint/bin/eslint.js');
+  const eslintCache = ['--cache', '--cache-location', path.join(ROOT, '.cache/eslint')];
   const vueTscBin = path.join(ROOT, 'node_modules/vue-tsc/bin/vue-tsc.js');
   const tscBin = path.join(ROOT, 'node_modules/typescript/bin/tsc');
-  const contractTests = { name: 'test:contracts', cmd: node, args: ['--test', 'scripts/contracts/*.test.ts'] };
+  const contractTests = single({ name: 'test:contracts', cmd: node, args: ['--test', 'scripts/contracts/*.test.ts'] });
+  const rustClippyArgs = ['clippy', '--manifest-path', 'runtime-rs/Cargo.toml', '--workspace', '--all-targets', '--', '-A', 'warnings', '-D', 'clippy::correctness'];
+  const rustTestArgs = ['test', '--manifest-path', 'runtime-rs/Cargo.toml', '--workspace', '-q'];
+  const rustRuntimeTask: TaskEntry = {
+    name: 'rust:runtime-rs',
+    run: () => runSequence('rust:runtime-rs', [
+      { name: 'clippy:runtime-rs', cmd: 'cargo', args: rustClippyArgs, env },
+      { name: 'test:runtime-rs', cmd: 'cargo', args: rustTestArgs, env },
+    ]),
+  };
+  const pythonBin = process.platform === 'win32' ? 'python' : 'python3';
 
   if (all) {
     return {
       scopeNote: '全量静态检查 (--all)',
       tasks: [
-        { name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] },
-        { name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] },
-        { name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] },
-        { name: 'lint:js', cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', 'src', 'scripts', 'tools'] },
-        { name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] },
-        { name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] },
-        { name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts'), '--check'] },
-        { name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] },
-        { name: 'scenes:pin', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/pin-scene-prompts.ts'), '--check'] },
-        { name: 'tags:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-tags.ts'), '--check'] },
+        single({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] }),
+        single({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] }),
+        single({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] }),
+        single({ name: 'lint:js', cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...eslintCache, 'src', 'scripts', 'tools'] }),
+        single({ name: 'lint:python', cmd: pythonBin, args: ['-I', '-B', path.join(ROOT, 'scripts/maintenance/check-python.py')] }),
+        single({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] }),
+        single({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] }),
+        single({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts'), '--check'] }),
+        single({ name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] }),
+        single({ name: 'audit:dead-code', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/audit-dead-code.ts'), '--check'] }),
+        single({ name: 'scenes:pin', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/pin-scene-prompts.ts'), '--check'] }),
+        single({ name: 'tags:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-tags.ts'), '--check'] }),
         contractTests,
-        { name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] },
-        { name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] },
-        { name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env },
+        single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }),
+        single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }),
+        single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
+        rustRuntimeTask,
         ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway'))
-          ? [{ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env }]
+          ? [single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env })]
           : []),
       ],
     };
@@ -119,7 +157,7 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
     return { tasks: [], scopeNote: '工作区无未提交改动' };
   }
 
-  const tasks: CheckTask[] = [];
+  const tasks: TaskEntry[] = [];
   const srcTyped = changed.some(f => /^src\/.+\.(?:[cm]?ts|vue)$/.test(f));
   const srcStyled = changed.some(f => /^src\/.+\.(?:css|vue)$/.test(f));
   const scriptsChanged = changed.some(f => /^(?:scripts\/(?!archive\/)|eslint\.config\.mts$|tsconfig\.(?:node|browser-tools)\.json$)/.test(f));
@@ -133,31 +171,40 @@ function buildTasks(all: boolean): { tasks: CheckTask[]; scopeNote: string } {
     && !isGeneratedScriptOutput(f)
     && fs.existsSync(path.join(ROOT, f))
   );
+  const pyFiles = changed.filter(f =>
+    /^(?:tools\/inference|scripts\/maintenance)\/.+\.py$/.test(f)
+    && fs.existsSync(path.join(ROOT, f))
+  );
 
-  if (srcTyped) tasks.push({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] });
-  if (lintFiles.length) tasks.push({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...lintFiles] });
+  if (srcTyped) {
+    tasks.push(single({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] }));
+    tasks.push(single({ name: 'audit:dead-code', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/audit-dead-code.ts'), '--check'] }));
+  }
+  if (lintFiles.length) tasks.push(single({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...eslintCache, ...lintFiles] }));
+  if (pyFiles.length) tasks.push(single({ name: `python(${pyFiles.length})`, cmd: pythonBin, args: ['-I', '-B', path.join(ROOT, 'scripts/maintenance/check-python.py'), ...pyFiles] }));
   if (srcStyled) {
-    tasks.push({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] });
-    tasks.push({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] });
-    tasks.push({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts'), '--check'] });
-    tasks.push({ name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] });
+    tasks.push(single({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] }));
+    tasks.push(single({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] }));
+    tasks.push(single({ name: 'lint:colors', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-colors.ts'), '--check'] }));
+    tasks.push(single({ name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] }));
   }
   if (scriptsChanged) {
-    tasks.push({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] });
-    tasks.push({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] });
+    tasks.push(single({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] }));
+    tasks.push(single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }));
+    tasks.push(single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }));
     tasks.push(contractTests);
   }
   if (browserToolsChanged) {
-    tasks.push({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] });
+    tasks.push(single({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] }));
   }
   if (docsChanged) {
-    tasks.push({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] });
+    tasks.push(single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }));
   }
   if (runtimeRsChanged) {
-    tasks.push({ name: 'cargo:runtime-rs', cmd: 'cargo', args: ['check', '--manifest-path', 'runtime-rs/Cargo.toml'], env });
+    tasks.push(rustRuntimeTask);
   }
   if (tauriChanged) {
-    tasks.push({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env });
+    tasks.push(single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env }));
   }
 
   return { tasks, scopeNote: `按改动范围命中 ${tasks.length} 项（改动文件 ${changed.length} 个）` };
@@ -182,7 +229,7 @@ async function main() {
   }
 
   const started = Date.now();
-  const results = await Promise.all(tasks.map(runTask));
+  const results = await Promise.all(tasks.map(t => t.run()));
   const wallMs = Date.now() - started;
   const failed = results.filter(r => !r.ok);
 

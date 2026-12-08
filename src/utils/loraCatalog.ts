@@ -26,7 +26,7 @@ export function isNoLoraNativeAnimaModel(
   return model.capabilities?.noLora === true && (model.capabilities?.lora === false || model.id.includes('2.9b'))
 }
 
-export interface LoraWeightMap {
+interface LoraWeightMap {
   portrait?: number
   fullbody?: number
   complex_scene?: number

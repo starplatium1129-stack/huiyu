@@ -160,7 +160,7 @@
           <div v-content-motion="contentMotionKey" class="batch-body">
           <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">计划尚未保存或读取失败：{{ batchDraw.storageError.value }}。恢复资料连接后再继续。</p>
           <div class="batch-progress-head">
-            <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? '正在请求停止…' : batchDraw.cancelRequested.value ? '当前张完成后停止…' : '正在逐张出图…') : (progress.unresolved ? '本批待核对' : progress.remaining ? '本批已暂停' : '本批完成') }}</strong>
+            <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? '正在请求停止…' : batchDraw.cancelRequested.value ? '当前张完成后停止…' : '正在逐张出图…') : (batchDraw.remoteUnverified.value ? '本批待核对（连接中断）' : progress.unresolved ? '本批待核对' : progress.remaining ? '本批已暂停' : '本批完成') }}</strong>
             <span class="batch-count-label">
               {{ progress.succeeded }} / {{ progress.total }} 张成功<template v-if="progress.failed"> · {{ progress.failed }} 失败</template><template v-if="progress.remaining"> · {{ progress.remaining }} 未执行</template><template v-if="progress.unresolved"> · {{ progress.unresolved }} 待核对</template>
             </span>
@@ -210,7 +210,7 @@
               <span class="batch-hint">{{ progress.unresolved ? '任务状态待确认，核对后继续。' : progress.remaining ? '继续时沿用原参数与种子。' : '成片已入册。' }}</span>
               <div class="batch-foot-actions">
                 <button v-if="progress.remaining || progress.unresolved" class="btn btn-primary" type="button" :disabled="batchDraw.resetting.value" @click="batchDraw.resume">
-                  <ArchiveIcon name="spark" /> {{ batchDraw.engine.value === 'sd' ? '核对任务' : progress.unresolved ? '核对并继续' : `继续剩余 ${progress.remaining} 张` }}
+                  <ArchiveIcon name="spark" /> {{ batchDraw.remoteUnverified.value ? '重新核对' : batchDraw.engine.value === 'sd' ? '核对任务' : progress.unresolved ? '核对并继续' : `继续剩余 ${progress.remaining} 张` }}
                 </button>
                 <RouterLink v-if="comparisonIds.length >= 2" class="btn btn-primary" :to="`/gallery?compare=${comparisonIds.join(',')}`" @click="emit('close')">{{ progress.succeeded > 4 ? '对比前 4 张' : '对比候选' }}</RouterLink>
                 <button v-if="batchDraw.engine.value !== 'sd' && retryableCount && !progress.unresolved" class="btn btn-ghost" type="button" :disabled="batchDraw.resetting.value" @click="onRetryFailed">

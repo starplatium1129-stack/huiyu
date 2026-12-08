@@ -3,7 +3,7 @@ import { LOCAL_SETUP_DRAFT_KEY } from '../utils/storageKeys'
 import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 
-export type SetupOperationKind = 'prepare-environment' | 'comfy-start' | 'llama-start'
+type SetupOperationKind = 'prepare-environment' | 'comfy-start' | 'llama-start'
 export interface SetupDraft {
   workspace: string
   modelId: string

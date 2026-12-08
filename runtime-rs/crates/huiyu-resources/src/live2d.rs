@@ -1,5 +1,6 @@
 mod catalog;
 mod editor;
+mod extension;
 mod health;
 mod import;
 mod manifest;
@@ -29,6 +30,9 @@ use tower_http::services::ServeFile;
 
 #[derive(Clone)]
 pub struct Live2dService {
+    app_root: PathBuf,
+    workspace_root: PathBuf,
+    default_builtins: PathBuf,
     builtins: PathBuf,
     local: PathBuf,
     catalog: Arc<catalog::Catalog>,
@@ -56,16 +60,28 @@ impl Live2dService {
         } else {
             config.app_root.join("runtime")
         };
+        let default_builtins = assets.join("live2d");
+        let resolved_builtins = extension::resolve_builtins(
+            &config.app_root,
+            &config.ai_workspace_root,
+            default_builtins.clone(),
+        );
         let mut service = Self::with_roots(
-            assets.join("live2d"),
+            resolved_builtins,
             runtime.join("live2d-imports"),
             shutdown,
         );
+        service.app_root = config.app_root.clone();
+        service.workspace_root = config.ai_workspace_root.clone();
+        service.default_builtins = default_builtins;
         service.native_library = crate::native_images::library_path(config);
         service
     }
     fn with_roots(builtins: PathBuf, local: PathBuf, shutdown: CancellationToken) -> Self {
         Self {
+            app_root: PathBuf::new(),
+            workspace_root: PathBuf::new(),
+            default_builtins: builtins.clone(),
             builtins,
             local,
             catalog: Arc::new(catalog::Catalog::default()),
@@ -197,7 +213,13 @@ async fn status(
     } else {
         service.public_snapshot().await?
     };
-    Ok(Json(&snapshot.status).into_response())
+    let mut body = snapshot.status.clone();
+    if security::is_direct_local(&headers, peer.ip())
+        && let Some(ext) = extension::view(&service.app_root, &service.workspace_root, &service.default_builtins)
+    {
+        body["live2dExtension"] = ext;
+    }
+    Ok(Json(body).into_response())
 }
 #[derive(serde::Deserialize)]
 struct CompanionFilter { id: Option<String> }

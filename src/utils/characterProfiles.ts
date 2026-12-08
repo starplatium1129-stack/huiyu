@@ -123,7 +123,7 @@ function evidence(value: unknown): value is CharacterRelation['evidence'] {
 }
 
 /** Reject the entire malformed graph rather than silently presenting incomplete relationships. */
-export function parseCharacterRelationGraph(value: unknown): CharacterRelationGraph | null {
+function parseCharacterRelationGraph(value: unknown): CharacterRelationGraph | null {
   if (!object(value) || value.version !== 1 || !text(value.work) || !Array.isArray(value.people) || !Array.isArray(value.relations)) return null
   const people: RelationPerson[] = [], relations: CharacterRelation[] = [], ids = new Set<string>()
   for (const person of value.people) {
@@ -176,7 +176,7 @@ export function indexRelationProfiles(profiles: CharacterProfile[]) {
   }
 }
 
-export interface AtlasCell { x: number; y: number; points: string }
+interface AtlasCell { x: number; y: number; points: string }
 export interface AtlasShape { cells: AtlasCell[]; outline: string; width: number; height: number }
 const RADIUS = 126
 type Axial = { q: number; r: number }

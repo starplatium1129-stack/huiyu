@@ -10,7 +10,7 @@ import {
   ANIMA_CHARACTER_BY_CHARACTER,
 } from './animaSessionContract'
 
-export interface BuildAnimaRequestInput {
+interface BuildAnimaRequestInput {
   subject: DrawSubject; char: CharKey; state: AnimaGenerationState
   profile: ModelProfile | null; prompt: string; negative: string
   multiCast?: boolean
@@ -65,7 +65,7 @@ export function buildAnimaRequest(input: BuildAnimaRequestInput): AnimaRequest {
 }
 
 /** Built-in strategy ships with the worker; no per-recipe files to prepare. */
-export function nativeTeaCacheReady(model: AnimaOption | null | undefined): boolean {
+function nativeTeaCacheReady(model: AnimaOption | null | undefined): boolean {
   return model?.capabilities?.teaCache === true && model.teaCacheProfile?.readiness === 'builtin'
 }
 

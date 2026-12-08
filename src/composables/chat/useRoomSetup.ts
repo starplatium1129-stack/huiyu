@@ -4,7 +4,7 @@ import { usePolling } from '@/composables/usePolling'
 import type { useVoice } from '@/composables/useVoice'
 import type { CharacterConfig } from '@/config/characters'
 
-export interface UseRoomSetupOptions {
+interface UseRoomSetupOptions {
   chatProvider: Ref<string>
   chatReady: Ref<boolean>
   apiConfigured: Ref<boolean>

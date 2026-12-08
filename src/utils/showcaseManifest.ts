@@ -16,7 +16,7 @@ export function canonicalShowcaseId(entry: Pick<ShowcaseEntry, 'id' | 'char' | '
  * engine/model/checkpoint 指生成引擎、模型名与 checkpoint 文件；
  * loraId/loraVersion 记录 LoRA 与版本；seed 为确定性的生成种子。
  */
-export interface ShowcaseGenMeta {
+interface ShowcaseGenMeta {
   engine?: string
   model?: string
   checkpoint?: string
@@ -28,7 +28,7 @@ export interface ShowcaseGenMeta {
 }
 
 /** 审核依据：发布脚本把人工复核的 verdict/recordId/notes 写回条目顶部。 */
-export interface ShowcaseReviewRef {
+interface ShowcaseReviewRef {
   verdict: 'pass'
   recordId?: string
   notes?: string
@@ -36,7 +36,7 @@ export interface ShowcaseReviewRef {
 }
 
 /** 生成来源追踪：批次、候选 key、通过的 recordId 与复核信息。 */
-export interface ShowcaseProvenance {
+interface ShowcaseProvenance {
   batch?: string
   key?: string
   recordId?: string
@@ -260,9 +260,9 @@ export function parseShowcaseManifest(value: unknown): ShowcaseManifest {
   }
 }
 
-export type ArtistSampleRole = 'signature' | 'benchmark' | 'baseline'
+type ArtistSampleRole = 'signature' | 'benchmark' | 'baseline'
 
-export interface ArtistSampleSet {
+interface ArtistSampleSet {
   /** 招牌风格图：按画师最擅长题材与代表作气质定制，用于图卡封面与上线展示 */
   signature?: ShowcaseEntry
   /** 同题对照图：统一人物/构图/种子生成，用于跨画师公平比对纯画风差异 */
@@ -279,7 +279,7 @@ export interface ArtistSampleIndex {
 
 const BASELINE_IDS = new Set(['__baseline__', 'baseline', 'none'])
 
-export function inferArtistSampleRole(entry: ShowcaseEntry): ArtistSampleRole {
+function inferArtistSampleRole(entry: ShowcaseEntry): ArtistSampleRole {
   if (entry.sampleRole === 'signature' || entry.sampleRole === 'benchmark' || entry.sampleRole === 'baseline') {
     return entry.sampleRole
   }

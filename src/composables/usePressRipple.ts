@@ -28,7 +28,7 @@ import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPrefere
 import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 
 /** Visual feedback only. Native click, disabled state and keyboard activation stay with the button. */
-export function createPressRipple() {
+function createPressRipple() {
   const active = new Map<HTMLElement, { layer: HTMLElement; animation: Animation }>()
   let release: (() => void) | undefined
 

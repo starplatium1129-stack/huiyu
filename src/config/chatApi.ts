@@ -13,7 +13,7 @@ const OPENCODE_GO_BASE_URL = 'https://opencode.ai/zen/go/v1'
 
 export type ApiVendor = 'deepseek' | 'openai' | 'gemini' | 'openrouter' | 'groq' | 'siliconflow'
   | 'qwen' | 'kimi' | 'cliproxy' | 'strata' | 'lmstudio' | 'ollama' | 'opencode' | 'opencode-go' | 'custom'
-export interface ChatApiPreset {
+interface ChatApiPreset {
   value: ApiVendor
   label: string
   note: string

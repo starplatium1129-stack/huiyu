@@ -83,7 +83,7 @@ const sdCppSchedulerOptions = [
 ] as const
 const samplerLabel = computed(() => sdCppSamplerOptions.find(option => option.value === sampler.value)?.label ?? sampler.value)
 const schedulerLabel = computed(() => sdCppSchedulerOptions.find(option => option.value === scheduler.value)?.label ?? scheduler.value)
-const cacheName = computed(() => isSdCppModel.value ? 'EasyCache' : 'TeaCache')
+const cacheName = computed(() => isSdCppModel.value && props.state.family !== 'anima' ? 'EasyCache' : 'TeaCache')
 const teaCache = computed({ get: () => props.state.teaCache !== false,
   set: value => patch({ teaCache: value }) })
 const cacheThreshold = computed(() => props.state.teaCacheThresh ?? 0.10)

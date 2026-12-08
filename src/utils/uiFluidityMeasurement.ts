@@ -7,7 +7,7 @@
  * benchmark from the same page.
  */
 
-export type UiFluidityPhase =
+type UiFluidityPhase =
   | 'intent'
   | 'feedback-committed'
   | 'shell-ready'
@@ -15,7 +15,7 @@ export type UiFluidityPhase =
   | 'settled'
   | 'cancelled'
 
-export interface UiFluidityEvent {
+interface UiFluidityEvent {
   id: number
   phase: UiFluidityPhase
   path: string

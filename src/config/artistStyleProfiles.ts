@@ -1,6 +1,6 @@
 import type { ArtistStyleProfile, ArtistTraitId } from './artistStyles.ts'
 
-export interface ArtistTraitFilterDef {
+interface ArtistTraitFilterDef {
   id: ArtistTraitId
   label: string
   group: 'rendering' | 'lighting' | 'linework'

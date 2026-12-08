@@ -31,7 +31,7 @@ import { CHAR_PROMPT, EMOTION } from '@/config/promptConstants'
  * 纯函数：按 checkpoint 匹配 profile 并把推荐参数填入 sdParams
  * 从 promptBuilderStore 抽离，利于单测与复用（原 store 中 applyModelProfile 闭包）
  */
-export function applyModelProfileToParams(
+function applyModelProfileToParams(
   modelProfiles: ModelProfile[],
   sdModelName: string,
   sdParams: SDParams,
