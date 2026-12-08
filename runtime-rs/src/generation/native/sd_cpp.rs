@@ -125,21 +125,19 @@ pub(super) async fn manga_rewrite(
     let directory = plan.model_dir.clone();
     let keep = files.clone();
     let execution_cancel = cancel.clone();
-    let (runner, variant, components, weights, encoded) = tokio::task::spawn_blocking(move || -> Result<_> {
+    let (runner, variant, components, weights, rgb) = tokio::task::spawn_blocking(move || -> Result<_> {
         let rgb = super::manga_screen_rs::rewrite_input(keep.open_input(&path)?, &rewrite)?;
         crate::onnx_runtime::stopped(&execution_cancel)?;
         let (runner, variant, components) = resolve_resources(&root, &directory, id, None)?;
         let weights = components.values().map(|(path, sha)| Ok(WeightIdentity {
             path: path.clone(), sha256: sha.clone(), mtime_ns: file_mtime_ns(path)?,
         })).collect::<Result<_>>()?;
-        let encoded = encode_fast_png(&DynamicImage::ImageRgb8(rgb))?;
-        Ok((runner, variant, components, weights, encoded))
+        Ok((runner, variant, components, weights, rgb))
     }).await.map_err(|_| protocol_error())??;
     crate::onnx_runtime::stopped(cancel)?;
     let mut data = request["input"]["rewrite"].clone();
     data["steps"] = spec["steps"].clone();
     data["cfg"] = spec["cfg"].clone();
-    let payload = image_payload(&json!({"input":data}), spec, vec![encoded], &[], false)?;
     let identity = ServerIdentity {
         runner: runner.clone(), backend: variant.backend.clone(), model_id: id.into(),
         weights, budget_gib: spec["vramBudgetGiB"].as_u64().ok_or_else(protocol_error)?,
@@ -158,12 +156,32 @@ pub(super) async fn manga_rewrite(
             false, false, Some(files.clone()), cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root,
             &[], &inner.config.runtime_root).await?),
     };
-    let result = execute_image_pass(&mut server, job, &payload, Some(output), ImagePassOutput::Original, cancel).await;
-    let observation = json!({
+    let used_worker = server.uses_worker();
+    let result = if used_worker {
+        #[cfg(windows)]
+        {
+            let payload = image_payload(&json!({"input": data}), spec, Vec::new(), &[], false)?;
+            worker::execute_single_ref(&mut server, job, &payload, &[rgb], output, cancel).await
+        }
+        #[cfg(not(windows))]
+        unreachable!()
+    } else {
+        let encoded = tokio::task::spawn_blocking(move || encode_fast_png(&DynamicImage::ImageRgb8(rgb)))
+            .await
+            .map_err(|_| protocol_error())??;
+        let payload = image_payload(&json!({"input": data}), spec, vec![encoded], &[], false)?;
+        execute_image_pass(&mut server, job, &payload, Some(output), ImagePassOutput::Original, cancel)
+            .await
+            .map(|_| ())
+    };
+    let mut observation = json!({
         "adapter": id, "runner": "sd-cpp", "device": if variant.backend == "cuda0" { "cuda+cpu" } else { "vulkan+cpu" },
         "modelSha256": components["diffusion-model"].1, "modelReused":reused, "resultReused":false,
         "elapsedSeconds":start.elapsed().as_secs_f64(),
     });
+    if used_worker {
+        observation["imageTransport"] = json!("sd-cpp-shm-v1");
+    }
     if result.is_ok() && !cancel.is_cancelled() && plan.input["autoLines"] != true {
         server.model_loaded = true;
         server.current_temp.lock().unwrap_or_else(|error| error.into_inner()).take();

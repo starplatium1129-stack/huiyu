@@ -88,6 +88,7 @@ symbols! {
     sd_opt_set_floats:unsafe extern "C" fn(Ptr,Str,*const f32,usize)->Status,
     sd_opt_set_loras:unsafe extern "C" fn(Ptr,Str,*const Lora,usize)->Status,
     sd_opt_set_tensor:unsafe extern "C" fn(Ptr,Str,View)->Status,
+    sd_opt_set_tensors:unsafe extern "C" fn(Ptr,Str,*const View,usize)->Status,
     sd_tensor_create:unsafe extern "C" fn(i32,usize,*const i64,View,usize)->Ptr,
     sd_tensor_free:unsafe extern "C" fn(Ptr),
     sd_tensor_type:unsafe extern "C" fn(View)->i32,
@@ -188,6 +189,10 @@ impl Api {
                             | "sample.steps"
                             | "batch_count"
                             | "conditioning_cache_size"
+                            | "vae_tiling.tile_size_w"
+                            | "vae_tiling.tile_size_h"
+                            | "cache.spectrum_warmup_steps"
+                            | "cache.spectrum_window_size"
                     ) =>
                 {
                     (self.sd_opt_set_int)(opt.0, k, v.as_i64().ok_or_else(invalid)?)
@@ -321,13 +326,19 @@ unsafe extern "C" fn allow(path: Str, action: i32, data: Ptr) -> bool {
         return false;
     };
     let path = Path::new(path);
-    ["diffusion_model_path", "vae_path", "llm_path"]
-        .iter()
-        .any(|k| {
-            launch.context[*k]
-                .as_str()
-                .is_some_and(|v| Path::new(v) == path)
-        })
+    [
+        "diffusion_model_path",
+        "vae_path",
+        "llm_path",
+        "tokenizer",
+        "llm_vision_path",
+    ]
+    .iter()
+    .any(|k| {
+        launch.context[*k]
+            .as_str()
+            .is_some_and(|v| Path::new(v) == path)
+    })
         || launch.loras.values().any(|v| v == path)
 }
 
@@ -420,6 +431,14 @@ impl Model {
                 &sample["guidance"]["distilled_guidance"],
             ),
             ("vae_tiling.enabled", &data["vae_tiling_params"]["enabled"]),
+            (
+                "vae_tiling.tile_size_w",
+                &data["vae_tiling_params"]["tile_size_w"],
+            ),
+            (
+                "vae_tiling.tile_size_h",
+                &data["vae_tiling_params"]["tile_size_h"],
+            ),
         ] {
             api.set(&opt, key, value)?;
         }
@@ -442,6 +461,38 @@ impl Model {
                     key,
                     &Value::from(value.parse::<f64>().map_err(|_| invalid())?),
                 )?;
+            }
+        } else if data["cache_mode"] == "spectrum" {
+            api.set(&opt, "cache.mode", &data["cache_mode"])?;
+            for pair in data["cache_option"]
+                .as_str()
+                .ok_or_else(invalid)?
+                .split(',')
+            {
+                let (name, value) = pair.split_once('=').ok_or_else(invalid)?;
+                match name {
+                    "warmup" => api.set(
+                        &opt,
+                        "cache.spectrum_warmup_steps",
+                        &Value::from(value.parse::<i64>().map_err(|_| invalid())?),
+                    )?,
+                    "window" => api.set(
+                        &opt,
+                        "cache.spectrum_window_size",
+                        &Value::from(value.parse::<i64>().map_err(|_| invalid())?),
+                    )?,
+                    "flex" => api.set(
+                        &opt,
+                        "cache.spectrum_flex_window",
+                        &Value::from(value.parse::<f64>().map_err(|_| invalid())?),
+                    )?,
+                    "stop" => api.set(
+                        &opt,
+                        "cache.spectrum_stop_percent",
+                        &Value::from(value.parse::<f64>().map_err(|_| invalid())?),
+                    )?,
+                    _ => return Err(invalid()),
+                }
             }
         }
         if let Some(entries) = data["lora"].as_array() {
@@ -494,6 +545,38 @@ impl Model {
                     [1, w.into(), h.into()],
                     map.read(count * 3, count)?,
                 )?;
+            }
+        } else if !req.frame.ref_images.is_empty() {
+            let mut tensors = Vec::with_capacity(req.frame.ref_images.len());
+            let mut offset = 0usize;
+            for &[w, h] in &req.frame.ref_images {
+                let size = pixels([w, h])? * 3;
+                let data = map.read(offset, size)?;
+                offset += size;
+                // SAFETY: validated CHW RGB8 descriptor copied by sd_tensor_create.
+                let tensor = unsafe {
+                    api.owned(
+                        (api.sd_tensor_create)(
+                            1,
+                            3,
+                            [3, w.into(), h.into()].as_ptr(),
+                            data.as_ptr().cast(),
+                            data.len(),
+                        ),
+                        api.sd_tensor_free,
+                    )?
+                };
+                tensors.push(tensor);
+            }
+            let views: Vec<View> = tensors.iter().map(|t| t.0 as View).collect();
+            // SAFETY: views and owned tensors remain live during sd_opt_set_tensors.
+            unsafe {
+                api.check((api.sd_opt_set_tensors)(
+                    opt.0,
+                    c"ref_images".as_ptr(),
+                    views.as_ptr(),
+                    views.len(),
+                ))?;
             }
         }
         Ok(opt)

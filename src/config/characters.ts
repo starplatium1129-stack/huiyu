@@ -131,6 +131,7 @@ const COMPANION_LINES: Record<string, { idle: string[]; return: string[]; events
     ],
     events: {
       'image-ready': ['新图做好啦！要去任务中心看看吗？', '出图完成了哦，任务中心里可以查看成片。'],
+      'studio-inspiration': ['灵感笔记翻到新点子啦？快画出来给我看看！', '这个组合听起来很有意思呢，我在这边等你出图哦。'],
       'service-back': ['服务恢复啦，一切又回到正轨了。', '刚才是有点手忙脚乱……现在没事了哦。'],
       'service-down': ['呜……有服务好像掉线了，要不要去控制面板看看？', '好像有哪里断开了……我来提醒你一下。'],
       'image-files-ready': ['原生绘图的入口文件准备好了，模型会在生成时继续检查。'],
@@ -149,6 +150,7 @@ const COMPANION_LINES: Record<string, { idle: string[]; return: string[]; events
     ],
     events: {
       'image-ready': ['图出好了。去任务中心看看？', '新图做好了。任务中心里验收一下？'],
+      'studio-inspiration': ['我的灵感笔记派上用场了？选好就动笔吧。', '唔，这次抽到的氛围不错，很期待成片。'],
       'service-back': ['服务回来了。刚才是虚惊一场？', '后端恢复了。早该如此。'],
       'service-down': ['有服务掉线了。控制面板去看看？', '连接断了。……要我盯着恢复吗？'],
       'image-files-ready': ['原生绘图入口文件齐了。模型等生成时再检查。'],

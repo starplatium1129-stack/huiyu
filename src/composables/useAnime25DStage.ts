@@ -1,13 +1,158 @@
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, type Ref } from 'vue'
 import { normalizeCalibration, sameCalibration, type AnimeCalibration, type CalibrationKey } from '@/anime25d/calibration'
-import { loadAnimeRenderer, parseAnimePsd } from '@/anime25d/loader'
-import { readAnimeCalibration, readAnimeModel, writeAnimeCalibration, writeAnimeModel, type AnimeModel } from '@/anime25d/modelStore'
 import type { AnimeRenderer, AnimeRig } from '@/anime25d/types'
 import type { AnimePerformance } from '@/anime25d/performance'
 import { ANIME_EXPRESSIONS, ANIME_MOTIONS } from '@/anime25d/capabilities'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 
 const CONTEXT_RESTORE_MS = 5_000
+const ANIME25D_ROOT = '/vendor/anime25d/'
+const PSD_ERRORS: Record<string, string> = {
+  'PSDファイルが短すぎます': 'PSD 文件不完整，请重新导出',
+  '対応するPSDファイルではありません（PSBは未対応）': '文件不是受支持的 PSD，暂不支持 PSB',
+  'PSDのサイズは一辺16384px・2400万画素以内にしてください': 'PSD 单边不能超过 16384 像素，总面积不能超过 2400 万像素',
+  'PSDをRGB・8bit/チャンネルで保存し直してください': '请将 PSD 重新保存为 RGB、每通道 8 位',
+}
+let rendererScripts: Promise<void> | undefined
+const loadedRendererScripts = new Set<string>()
+function loadAnimeRenderer(): Promise<void> {
+  return rendererScripts ??= (async () => {
+    for (const file of ['runtime.js', 'rigger.js', 'renderer.js', 'stage.js']) {
+      const url = ANIME25D_ROOT + file
+      if (loadedRendererScripts.has(url)) continue
+      await new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        const finish = (error?: string) => {
+          clearTimeout(timeout)
+          script.onload = script.onerror = null
+          if (error) { script.remove(); reject(new Error(error)) }
+          else { loadedRendererScripts.add(url); resolve() }
+        }
+        const timeout = window.setTimeout(() => finish('2.5D 渲染器加载超时，请重试'), 15_000)
+        script.onload = () => finish()
+        script.onerror = () => finish('2.5D 渲染器加载失败，请重试')
+        document.head.append(script)
+      })
+    }
+  })().catch(error => { rendererScripts = undefined; throw error })
+}
+
+function parseAnimePsd(file: Blob, signal: AbortSignal, progress: (text: string) => void): Promise<AnimeRig> {
+  if (file.size > 128 * 1024 * 1024) return Promise.reject(new Error('PSD 不能超过 128 MB'))
+  return new Promise((resolve, reject) => {
+    let fingerprint = ''
+    const worker = new Worker(ANIME25D_ROOT + 'psd-worker.js')
+    const finish = (error?: unknown, rig?: AnimeRig) => {
+      worker.terminate()
+      clearTimeout(timeout)
+      signal.removeEventListener('abort', abort)
+      if (error) reject(error)
+      else resolve({ ...rig!, fingerprint })
+    }
+    const abort = () => finish(new DOMException('已取消 PSD 加载', 'AbortError'))
+    const timeout = window.setTimeout(() => finish(new Error('PSD 解析超时，请缩小图片或减少图层后重试')), 120_000)
+    signal.addEventListener('abort', abort, { once: true })
+    worker.onmessage = ({ data }) => {
+      if (data.progress) progress(data.progress)
+      else if (data.error) {
+        const message = String(data.error)
+        const knownMessage = PSD_ERRORS[message] || (message.startsWith('请导入包含 face') ? message : '')
+        if (!knownMessage) console.error('PSD 解析失败:', message)
+        finish(new Error(knownMessage || 'PSD 解析失败，请检查文件格式和图层后重试'))
+      } else if (data.rig) finish(undefined, data.rig)
+    }
+    worker.onerror = event => { event.preventDefault(); finish(new Error('PSD 解析进程失败，请检查文件或缩小图片')) }
+    if (signal.aborted) { abort(); return }
+    void file.arrayBuffer().then(async buffer => {
+      const digest = await crypto.subtle.digest('SHA-256', buffer)
+      fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+      if (!signal.aborted) worker.postMessage({ buffer }, [buffer])
+    }).catch(finish)
+  })
+}
+
+interface AnimeModel {
+  characterId: string
+  name: string
+  file: Blob
+  enabled: boolean
+}
+
+let animeDb: Promise<IDBDatabase> | undefined
+function openAnimeDb() {
+  return animeDb ??= new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open('huiyu-anime25d', 2)
+    request.onupgradeneeded = () => {
+      const db = request.result
+      if (!db.objectStoreNames.contains('models')) db.createObjectStore('models', { keyPath: 'characterId' })
+      db.createObjectStore('calibrations', { keyPath: 'fingerprint' })
+    }
+    request.onsuccess = () => {
+      const db = request.result
+      db.onversionchange = () => { db.close(); animeDb = undefined }
+      resolve(db)
+    }
+    request.onerror = () => { animeDb = undefined; reject(request.error) }
+    request.onblocked = () => { animeDb = undefined; reject(new Error('请关闭旧版桌宠窗口后重试')) }
+  })
+}
+
+async function readAnimeCalibration(fingerprint: string): Promise<AnimeCalibration> {
+  const db = await openAnimeDb()
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('calibrations').objectStore('calibrations').get(fingerprint)
+    request.onerror = () => reject(request.error)
+    request.onsuccess = () => {
+      const record = request.result
+      if (record && (record.fingerprint !== fingerprint || record.version !== 1)) {
+        reject(new Error('模型校准数据版本不受支持')); return
+      }
+      resolve(normalizeCalibration(record?.value))
+    }
+  })
+}
+
+async function writeAnimeCalibration(fingerprint: string, value: AnimeCalibration) {
+  const db = await openAnimeDb()
+  await new Promise<void>((resolve, reject) => {
+    const transaction = db.transaction('calibrations', 'readwrite')
+    transaction.objectStore('calibrations').put({ fingerprint, version: 1, value: normalizeCalibration(value) })
+    transaction.oncomplete = () => resolve()
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(transaction.error)
+  })
+}
+
+async function readAnimeModel(characterId: string): Promise<AnimeModel | null> {
+  const db = await openAnimeDb()
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('models').objectStore('models').get(characterId)
+    request.onerror = () => reject(request.error)
+    request.onsuccess = () => {
+      const value = request.result
+      if (value == null) { resolve(null); return }
+      if (value.characterId !== characterId || typeof value.name !== 'string'
+        || !(value.file instanceof Blob) || typeof value.enabled !== 'boolean') {
+        reject(new Error('保存的 2.5D 模型无效，请重新导入 PSD')); return
+      }
+      resolve(value)
+    }
+  })
+}
+
+async function writeAnimeModel(characterId: string, model: AnimeModel | null) {
+  const db = await openAnimeDb()
+  await new Promise<void>((resolve, reject) => {
+    const transaction = db.transaction('models', 'readwrite')
+    const store = transaction.objectStore('models')
+    if (model) store.put(model)
+    else store.delete(characterId)
+    transaction.oncomplete = () => resolve()
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(transaction.error)
+  })
+}
 
 function useAnimeCalibration(apply: (value: AnimeCalibration) => void) {
   const value = ref(normalizeCalibration()), saved = ref(normalizeCalibration())

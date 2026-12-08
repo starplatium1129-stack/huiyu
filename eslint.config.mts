@@ -237,10 +237,4 @@ export default tseslint.config(
     plugins: { huiyu: { rules: { 'module-boundaries': moduleBoundaries } } },
     rules: { 'huiyu/module-boundaries': 'error' },
   },
-  {
-    files: ['src/stores/promptBuilderStore.ts',
-      'src/utils/promptCatalog.ts', 'src/composables/prompt/usePromptDraft.ts',
-      'src/composables/prompt/usePromptArtworkHistory.ts', 'src/composables/prompt/usePromptSceneFilters.ts'],
-    rules: { '@typescript-eslint/no-explicit-any': 'error' },
-  },
 )

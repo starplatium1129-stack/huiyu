@@ -277,6 +277,7 @@
                 :interrogate-assist="interrogateAssist"
                 :interrogate-error="stagePanel.interrogateError"
                 :display-result-url="displayResultUrl"
+                :character-id="activeCharacterId"
                 :draw-engine="drawEngine"
                 :result-upscalers="resultUpscalers"
                 :native-ultra-sharp="animaState.provider === 'native' && !!resultModel?.zeroPython"
@@ -296,6 +297,8 @@
                 @goVideo="goToVideo"
                 @addToShots="addToShots"
                 @goShots="goToShots"
+                @setRoomBackground="setCurrentResultAsRoomBackground"
+                @goChatWithResult="goChatWithCurrentResult"
               /></AsyncPanel>
               <p v-else role="status">画布准备完成后，可继续使用图像工具。</p>
         </template>
@@ -327,8 +330,11 @@
 <script setup lang="ts">
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
+import { publishStudioLiveEvent, stageStudioRoomHandoff } from '@/utils/studioLiveBridge'
+import { setChatRoomBackground } from '@/storage/chatPreferences'
+import { useRouter } from 'vue-router'
 import { DropdownMenuItem, ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import {
@@ -461,7 +467,20 @@ const {
 function onSelectDirectorMode(value: AcceptableValue | AcceptableValue[]) {
   if (value === 'basic' || value === 'pro') setDirectorMode(value)
 }
+watch(resultRevealUrl, (next, previous) => {
+  if (!next || next === previous) return
+  publishStudioLiveEvent({
+    kind: 'drawing-completed',
+    character: activeCharacterId.value,
+    sceneTitle: currentSceneTitle.value || undefined,
+    refined: Boolean(inpaintOriginalUrl.value),
+  })
+})
 function handleInspirationApplied() {
+  publishStudioLiveEvent({
+    kind: 'inspiration-rolled',
+    character: activeCharacterId.value,
+  })
   if (drawEngine.value !== 'moss') return
   const form = native.session.value?.form
   if (!form) return
@@ -470,6 +489,40 @@ function handleInspirationApplied() {
     form.mossLayout = ''
     form.mossLayoutContext = undefined
   }
+}
+const router = useRouter()
+async function setCurrentResultAsRoomBackground() {
+  const char = activeCharacterId.value
+  if (char !== 'nene' && char !== 'natsume') return
+  if (!resultArchived.value) await saveResult()
+  const historyId = dialogBindings.inpaintImageSource.value.historyId
+  const imageId = historyId != null && String(historyId).trim() ? String(historyId).trim() : undefined
+  const runtimePath = animaState.value.result?.metadata.resultUrl || ''
+  const path = imageId || runtimePath
+  if (!path) {
+    pb.flash('当前成片尚未保存成功，无法设为房间背景')
+    return
+  }
+  const name = currentSceneTitle.value || `${currentCharacterLabel.value} · 画室成片`
+  setChatRoomBackground(char, { path, name, ...(imageId ? { imageId } : {}) })
+  pb.flash(`已设为${char === 'nene' ? '宁宁' : '夏目'}的房间背景，打开角色房间即可查看`)
+}
+async function goChatWithCurrentResult() {
+  const char = activeCharacterId.value === 'nene' || activeCharacterId.value === 'natsume' ? activeCharacterId.value : 'nene'
+  if (!resultArchived.value) await saveResult()
+  const historyId = dialogBindings.inpaintImageSource.value.historyId
+  const imageId = historyId != null && String(historyId).trim() ? String(historyId).trim() : undefined
+  const runtimePath = animaState.value.result?.metadata.resultUrl || ''
+  const path = imageId || runtimePath
+  if (path) {
+    const name = currentSceneTitle.value || `${currentCharacterLabel.value} · 画室成片`
+    stageStudioRoomHandoff({
+      character: char,
+      image: { path, name, ...(imageId ? { imageId } : {}) },
+      sceneTitle: currentSceneTitle.value || undefined,
+    })
+  }
+  await router.push({ path: '/chat', query: { character: char, from: 'studio' } })
 }
 </script>
 

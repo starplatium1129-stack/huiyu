@@ -1,9 +1,9 @@
 //! Keep inpaint, sharpening and two-pass refinement in RGB until publication.
 use super::super::{
-    Inner, Job,
+    Inner, Job, MOSS_CORRUPTED_OUTPUT_CODE,
     anima_inpaint::Composite,
     anima_rcas,
-    payload::{anima_hires, configure_anima_refinement},
+    payload::{anima_hires, configure_anima_refinement, moss_rgb_corrupted},
     server::{CommitTracker, FailureContext, SdCppServer, WeightPlacement, build_failure},
     set_stage, upscale,
 };
@@ -22,6 +22,7 @@ async fn pass(
     job: &Arc<Job>,
     payload: &Value,
     source: Option<&RgbImage>,
+    refs: &[RgbImage],
     composite: Option<&Composite>,
     cancel: &CancellationToken,
 ) -> Result<Output> {
@@ -41,6 +42,7 @@ async fn pass(
             Some(job),
             payload,
             source,
+            refs,
             composite.map(|c| &c.mask),
             cancel,
         )
@@ -96,7 +98,7 @@ fn finish(
 }
 
 fn png(output: Output) -> Result<Vec<u8>> {
-    let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "Anima 输出编码失败");
+    let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "原生图像输出编码失败");
     let mut bytes = Vec::new();
     let mut encoder = png::Encoder::new(&mut bytes, output.image.width(), output.image.height());
     encoder.set_color(png::ColorType::Rgb);
@@ -116,6 +118,34 @@ fn png(output: Output) -> Result<Vec<u8>> {
 
 type PassResult = (Option<Value>, f32, Option<(Vec<u8>, &'static str)>);
 
+pub(in super::super) async fn execute_single_ref(
+    server: &mut SdCppServer,
+    job: &Arc<Job>,
+    payload: &Value,
+    refs: &[RgbImage],
+    output: &Path,
+    cancel: &CancellationToken,
+) -> Result<()> {
+    let result = pass(server, job, payload, None, refs, None, cancel).await?;
+    set_stage(job, "saving").await;
+    let token = cancel.clone();
+    let bytes = tokio::task::spawn_blocking(move || {
+        if token.is_cancelled() {
+            return Err(closed());
+        }
+        png(result)
+    })
+    .await
+    .map_err(|_| protocol_error())??;
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    let temp = output.with_extension("png.tmp");
+    tokio::fs::write(&temp, &bytes).await?;
+    tokio::fs::rename(&temp, output).await?;
+    Ok(())
+}
+
 pub(in super::super) async fn execute(
     inner: &Inner,
     server: &mut SdCppServer,
@@ -125,13 +155,14 @@ pub(in super::super) async fn execute(
     output: &Path,
     payload: &mut Value,
     mut source: Option<RgbImage>,
+    refs: Vec<RgbImage>,
     mut composite: Option<Arc<Composite>>,
     standalone: Option<(Value, RgbImage)>,
     sharpen: bool,
     cancel: &CancellationToken,
 ) -> Result<PassResult> {
     let data = &request["input"];
-    let hires = data["hiresFix"] == true;
+    let hires = spec["family"] == "anima" && data["hiresFix"] == true;
     let mut observation = None;
     let mut pixels_only = false;
     if hires {
@@ -144,7 +175,7 @@ pub(in super::super) async fn execute(
             let input = source
                 .as_ref()
                 .or_else(|| composite.as_ref().map(|c| &c.reference));
-            let base = pass(server, job, payload, input, composite.as_deref(), cancel).await?;
+            let base = pass(server, job, payload, input, &[], composite.as_deref(), cancel).await?;
             let mask = composite.clone();
             let token = cancel.clone();
             let image = tokio::task::spawn_blocking(move || {
@@ -204,6 +235,9 @@ pub(in super::super) async fn execute(
     } else {
         0.0
     };
+    let check_moss = spec["family"] == "moss-image"
+        && !server.identity.text_encoder_cpu
+        && server.identity.backend.starts_with("cuda");
     let result = if pixels_only {
         Output {
             image: source.ok_or_else(protocol_error)?,
@@ -213,13 +247,20 @@ pub(in super::super) async fn execute(
         let input = source
             .as_ref()
             .or_else(|| composite.as_ref().map(|c| &c.reference));
-        pass(server, job, payload, input, composite.as_deref(), cancel).await?
+        pass(server, job, payload, input, &refs, composite.as_deref(), cancel).await?
     };
     set_stage(job, "saving").await;
     let token = cancel.clone();
     let bytes = tokio::task::spawn_blocking(move || {
         if token.is_cancelled() {
             return Err(closed());
+        }
+        if check_moss && moss_rgb_corrupted(&result.image) {
+            return Err(ApiError::new(
+                502,
+                MOSS_CORRUPTED_OUTPUT_CODE,
+                "MOSS 图像输出异常，正在切换安全模式重试。",
+            ));
         }
         png(finish(result, composite.as_deref(), sharpening, &token)?)
     })

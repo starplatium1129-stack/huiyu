@@ -209,6 +209,15 @@
           <button v-if="speechSessionActive" class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="结束连续对话" @click="onSpeechSessionEnd"><ArchiveIcon name="close" /></button>
         </div>
         <div class="chat-composer">
+          <div v-if="studioHandoff" class="room-studio-handoff" role="status">
+            <img v-if="studioHandoffThumb" :src="studioHandoffThumb" :alt="studioHandoff.image.name" class="room-studio-handoff-thumb" />
+            <div class="room-studio-handoff-copy">
+              <strong>来自画室的新作</strong>
+              <span>{{ studioHandoff.sceneTitle || studioHandoff.image.name }}</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" @click="applyStudioHandoffBackground">设为背景</button>
+            <button type="button" class="btn btn-quiet btn-icon btn-sm" aria-label="收起画室新作提示" @click="clearStudioHandoff"><ArchiveIcon name="close" /></button>
+          </div>
           <ConversationComposer density="room" :has-tools="speechReady">
             <template #tools>
             <StudioTooltip v-if="speechReady" anchor :content="speechError || (busy || voiceActive ? '请等待当前回复或语音结束' : speechButtonText)">
@@ -261,7 +270,9 @@ import '@/assets/css/conversation-room.css'
 import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
 import { getDesktopWindowRole } from '@/platform/desktop/runtime'
 import { useRoute } from 'vue-router'
-import { computed, defineAsyncComponent, nextTick, provide, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, provide, ref, watch } from 'vue'
+import { takeStudioRoomHandoff, type StudioRoomHandoff } from '@/utils/studioLiveBridge'
+import { artworkRepository } from '@/storage/artworkRepository'
 import { useTextareaAutosize } from '@vueuse/core'
 import { useCharacterRoomSession } from '@/composables/chat/useCharacterRoomSession'
 import { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
@@ -298,6 +309,7 @@ const ChatActionsMenu = defineAsyncComponent(() => import('@/components/ChatActi
 // low-frequency use outside the room's static dependency closure.
 const AsyncPanel = defineAsyncComponent(() => import('@/components/ui/AsyncPanel.vue'))
 
+const route = useRoute()
 const rpSettings = useChatRpSettings()
 const sceneState = useChatSceneState()
 
@@ -391,6 +403,55 @@ provide('huiyu-set-room-bg', (image: CompanionChatImage) => {
   setError('已设为当前角色聊天室背景。', 'info', 2500)
 })
 
+const studioHandoff = ref<StudioRoomHandoff | null>(null)
+const studioHandoffThumb = ref('')
+let studioHandoffObjectUrl = ''
+function clearStudioHandoff() {
+  studioHandoff.value = null
+  studioHandoffThumb.value = ''
+  if (studioHandoffObjectUrl) {
+    URL.revokeObjectURL(studioHandoffObjectUrl)
+    studioHandoffObjectUrl = ''
+  }
+}
+function applyStudioHandoffBackground() {
+  const item = studioHandoff.value
+  if (!item) return
+  roomBackground.setBackground(item.image)
+  setError('已将画室新作设为当前房间背景。', 'info', 2500)
+}
+async function resolveStudioHandoffThumb(item: StudioRoomHandoff) {
+  const id = item.image.imageId || (/^(?:image-|img_|task-)/.test(item.image.path) ? item.image.path : '')
+  if (!id) return
+  try {
+    const thumb = await artworkRepository.getThumbnail(id)
+    if (studioHandoff.value?.at === item.at && thumb?.startsWith('data:image/')) {
+      studioHandoffThumb.value = thumb
+      return
+    }
+    const blob = await artworkRepository.getImage(id)
+    if (studioHandoff.value?.at === item.at && blob && blob.size && blob.type.startsWith('image/')) {
+      const nextUrl = URL.createObjectURL(blob)
+      if (studioHandoffObjectUrl) URL.revokeObjectURL(studioHandoffObjectUrl)
+      studioHandoffObjectUrl = nextUrl
+      studioHandoffThumb.value = nextUrl
+    }
+  } catch { /* keep text-only card */ }
+}
+watch(() => [route.query.from, activeChar.value], ([from, char]) => {
+  if (from !== 'studio' || typeof char !== 'string') return
+  const item = takeStudioRoomHandoff(char)
+  if (!item) return
+  clearStudioHandoff()
+  studioHandoff.value = item
+  if (!inputText.value.trim()) {
+    const topic = item.sceneTitle ? `「${item.sceneTitle}」` : '这张新画'
+    inputText.value = `我刚在画室画好了${topic}，你觉得这次的氛围和细节怎么样？`
+  }
+  void resolveStudioHandoffThumb(item)
+}, { immediate: true })
+onBeforeUnmount(clearStudioHandoff)
+
 function cycleGreeting(delta: number) {
   const count = currentGreetings.value.length
   if (count <= 1) return
@@ -445,3 +506,11 @@ const inputRef = ref<HTMLTextAreaElement>()
 watch(branchId, () => { void nextTick(() => inputRef.value?.focus({ preventScroll: true })) })
 useTextareaAutosize({ element: inputRef, input: inputText, maxHeight: 120 })
 </script>
+
+<style scoped>
+.room-studio-handoff { display:flex; align-items:center; gap:var(--s-2); margin-bottom:var(--s-2); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-elevated); }
+.room-studio-handoff-thumb { width:40px; height:40px; flex:none; border-radius:var(--r-sm); object-fit:cover; }
+.room-studio-handoff-copy { display:grid; min-width:0; margin-inline-end:auto; gap:2px; }
+.room-studio-handoff-copy strong { color:var(--text-primary); font-size:var(--fs-label-xs); font-weight:600; }
+.room-studio-handoff-copy span { color:var(--text-secondary); font-size:var(--fs-label-xs); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+</style>

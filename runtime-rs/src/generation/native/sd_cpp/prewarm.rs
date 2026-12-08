@@ -139,7 +139,7 @@ pub(in super::super) async fn prewarm_sd_cpp(
 async fn prime(server: &mut SdCppServer, payload: &Value, cancel: &CancellationToken) -> bool {
     #[cfg(windows)]
     if let Some(worker) = server.worker.as_mut() {
-        return worker.generate(None, payload, None, None, cancel).await.is_ok();
+        return worker.generate(None, payload, None, &[], None, cancel).await.is_ok();
     }
     let accepted = tokio::select! {
         biased;

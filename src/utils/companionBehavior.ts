@@ -22,7 +22,7 @@ interface CompanionEventSnapshot {
   nativeFiles?: boolean | null
 }
 
-export type CompanionDetectedEvent = 'image-ready' | 'service-back' | 'service-down' | 'image-files-ready' | 'image-files-missing'
+export type CompanionDetectedEvent = 'image-ready' | 'studio-inspiration' | 'service-back' | 'service-down' | 'image-files-ready' | 'image-files-missing'
 
 interface CompanionEventDetector {
   /**
@@ -82,6 +82,7 @@ export function createCompanionEventDetector(): CompanionEventDetector {
 /** 事件 → 跳转的 Atelier 路由（供 UI 点击气泡时使用）。 */
 export const EVENT_ROUTE: Record<CompanionDetectedEvent, string> = {
   'image-ready': '/gallery?tasks=inbox',
+  'studio-inspiration': '/prompt-builder',
   'service-back': '/control',
   'service-down': '/control',
   'image-files-ready': '/control',
@@ -91,6 +92,7 @@ export const EVENT_ROUTE: Record<CompanionDetectedEvent, string> = {
 /** 事件 → 系统通知标题（供 desktopBridge.notify 使用）。 */
 export const EVENT_NOTIFY_TITLE: Record<CompanionDetectedEvent, string> = {
   'image-ready': '图片生成完成',
+  'studio-inspiration': '画室灵感更新',
   'service-back': '服务恢复',
   'service-down': '服务掉线',
   'image-files-ready': '原生绘图入口文件已准备',

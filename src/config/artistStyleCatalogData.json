@@ -1,0 +1,2625 @@
+{
+  "traitFilters": [
+    {
+      "id": "cel",
+      "label": "赛璐璐",
+      "group": "rendering"
+    },
+    {
+      "id": "semi-impasto",
+      "label": "半厚涂",
+      "group": "rendering"
+    },
+    {
+      "id": "impasto",
+      "label": "浓郁厚涂",
+      "group": "rendering"
+    },
+    {
+      "id": "watercolor",
+      "label": "水彩透明",
+      "group": "rendering"
+    },
+    {
+      "id": "luminous",
+      "label": "通透高光",
+      "group": "lighting"
+    },
+    {
+      "id": "dramatic",
+      "label": "戏剧光影",
+      "group": "lighting"
+    },
+    {
+      "id": "vivid",
+      "label": "高饱和撞色",
+      "group": "lighting"
+    },
+    {
+      "id": "crisp-line",
+      "label": "利落线条",
+      "group": "linework"
+    }
+  ],
+  "traitLabels": {
+    "cel": "赛璐璐",
+    "semi-impasto": "半厚涂",
+    "impasto": "浓郁厚涂",
+    "watercolor": "水彩透明",
+    "luminous": "通透高光",
+    "dramatic": "戏剧光影",
+    "vivid": "高饱和撞色",
+    "crisp-line": "利落线条"
+  },
+  "profiles": {
+    "blue_archive_style": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "《蔚蓝档案》官方画风"
+      ],
+      "bestFor": "清澈蓝白日光、校园青春日常与干净明快的日系立绘"
+    },
+    "yoneyama_mai": {
+      "traits": [
+        "semi-impasto",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《赛博朋克 边缘行者》ED",
+        "《EVA》官方海报",
+        "《RADIO EVA》"
+      ],
+      "bestFor": "强情绪电影镜头、松弛流动的动态线条与高反差霓虹/夕阳调色"
+    },
+    "rella": {
+      "traits": [
+        "semi-impasto",
+        "luminous",
+        "dramatic"
+      ],
+      "works": [
+        "《初音未来交响乐》",
+        "VOCALOID 官方主视觉"
+      ],
+      "bestFor": "星空夜景辉光、空灵华服大场面与晶莹细腻的光斑反射"
+    },
+    "swav": {
+      "traits": [
+        "impasto",
+        "dramatic"
+      ],
+      "works": [
+        "《明日方舟》周年视觉大片",
+        "《少女前线》视觉图"
+      ],
+      "bestFor": "宏大建筑透视、魔法体积光与极具史诗纵深感的海报大片"
+    },
+    "hidulume": {
+      "traits": [
+        "semi-impasto",
+        "luminous",
+        "dramatic"
+      ],
+      "works": [
+        "《勇者斗恶龙 III HD-2D》概念艺术",
+        "《崩坏：星穹铁道》同人",
+        "《原神》同人"
+      ],
+      "bestFor": "强广角透视与视线引导、通透空气感大场景与漂浮光粒"
+    },
+    "kantoku": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "《变态王子与不笑猫》",
+        "《如果有妹妹就好了》原案"
+      ],
+      "bestFor": "清透柔和暖阳、飘逸长发与经典高质感日系美少女日常"
+    },
+    "momoco_haru": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《邻座艾莉同学（俄妹）》小说原案"
+      ],
+      "bestFor": "水润宝石眼眸、通透白皙肌肤与极具吸引力的轻小说封面感"
+    },
+    "ponkan8": {
+      "traits": [
+        "watercolor",
+        "cel",
+        "luminous"
+      ],
+      "works": [
+        "《我的青春恋爱物语果然有问题》小说原案"
+      ],
+      "bestFor": "水彩层叠通透感、轻盈细线与略带文学气息的校园青春"
+    },
+    "shirotaka": {
+      "traits": [
+        "semi-impasto",
+        "watercolor",
+        "luminous"
+      ],
+      "works": [
+        "《无职转生》小说原案插画"
+      ],
+      "bestFor": "柔润奇幻冒险氛围、精致服饰褶皱与温暖自然光线"
+    },
+    "abe_tsukasa": {
+      "traits": [
+        "watercolor",
+        "crisp-line"
+      ],
+      "works": [
+        "《葬送的芙莉莲》漫画作画"
+      ],
+      "bestFor": "古典宁静、克制素雅的奇幻旅途与电影般留白意境"
+    },
+    "fujiwara_cocoa": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《妖狐×仆SS》",
+        "《曾经有些魔法少女与邪恶为敌》"
+      ],
+      "bestFor": "精致哥特礼服、清冷灵动眼神与复古少女漫画优雅感"
+    },
+    "kazutake_hazano": {
+      "traits": [
+        "watercolor",
+        "luminous"
+      ],
+      "works": [
+        "《白圣女与黑牧师》原作漫画"
+      ],
+      "bestFor": "温暖治愈系柔光、圣洁浅色调与软萌柔和线条"
+    },
+    "azuuru": {
+      "traits": [
+        "watercolor",
+        "luminous"
+      ],
+      "works": [
+        "《魔女之旅》小说原案",
+        "《天才王子的赤字国家重生术》"
+      ],
+      "bestFor": "空灵水彩发丝、蓝金澄澈光晕与轻盈童话旅行感"
+    },
+    "hiten_(hitenkei)": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《义妹生活》轻小说",
+        "《三角距离恋爱挺难》"
+      ],
+      "bestFor": "逆光暖阳空气感、唯美柔和肤质与精致治愈向少女特写"
+    },
+    "tiv": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《政宗君的复仇》漫画",
+        "《偶像大师 百万现场》"
+      ],
+      "bestFor": "微风拂发回眸、轻小说封面级优雅构图与柔亮环境光"
+    },
+    "anmi": {
+      "traits": [
+        "watercolor",
+        "luminous"
+      ],
+      "works": [
+        "《少女前线》角色立绘",
+        "《放学后的昴星团》"
+      ],
+      "bestFor": "轻盈马卡龙粉彩、夏日通透水彩与舒展优美的少女体态"
+    },
+    "tsunako": {
+      "traits": [
+        "cel",
+        "vivid",
+        "crisp-line"
+      ],
+      "works": [
+        "《约会大作战》原案",
+        "《超次元游戏 海王星》",
+        "《契约之吻》"
+      ],
+      "bestFor": "华丽宝石眼、明快高甜配色与灵动华美的动漫美少女"
+    },
+    "morikura_en": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "绊爱（Kizuna AI）角色设计",
+        "《丸井集团》商业动画"
+      ],
+      "bestFor": "元气现代穿搭、清新商业自然光与干净利落的青春感"
+    },
+    "paryi": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "Paryi 企划 VTuber 角色设计",
+        "个人美少女画集"
+      ],
+      "bestFor": "极致柔顺发丝刻画、明亮水灵双眸与精致偶像立绘感"
+    },
+    "muririn": {
+      "traits": [
+        "cel",
+        "luminous"
+      ],
+      "works": [
+        "柚子社《魔女的夜宴》",
+        "《千恋＊万花》",
+        "《星光咖啡馆与死神之蝶》"
+      ],
+      "bestFor": "正统柚子社柔亮赛璐璐、圆润甜美脸型与透明感萌系日常"
+    },
+    "kobuichi": {
+      "traits": [
+        "cel",
+        "crisp-line",
+        "vivid"
+      ],
+      "works": [
+        "柚子社《RIDDLE JOKER》",
+        "《魔女的夜宴》",
+        "《天使☆嚣嚣》"
+      ],
+      "bestFor": "利落清晰轮廓、鲜亮明快的 Galgame 立绘与活泼神态"
+    },
+    "nekotomi_chao": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "《邻座艾莉同学》动画工房核心原画"
+      ],
+      "bestFor": "灵动精细线稿、高质量番剧通透赛璐璐与细腻微表情"
+    },
+    "atdan": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《碧蓝航线》高人气同人",
+        "精美美少女个人画集"
+      ],
+      "bestFor": "细腻通透肤色、水光与丝织物反光、清纯又带娇羞张力的立绘"
+    },
+    "jazz_jack": {
+      "traits": [
+        "cel",
+        "vivid",
+        "crisp-line"
+      ],
+      "works": [
+        "《碧蓝航线》同人",
+        "《蔚蓝档案》高人气同人"
+      ],
+      "bestFor": "清爽利落线条、明亮轻快色调与元气灵动的游戏同人"
+    },
+    "hisasi": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《魔装学园H×H》角色原案与插画"
+      ],
+      "bestFor": "柔润平滑肤质、暖甜娇羞氛围与成熟向精致美少女"
+    },
+    "suimya": {
+      "traits": [
+        "watercolor",
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《东方Project》同人画集",
+        "《碧蓝航线》私密氛围插画"
+      ],
+      "bestFor": "温润湿泽高光、慵懒私密室内柔光与梦幻微醺质感"
+    },
+    "mignon": {
+      "traits": [
+        "semi-impasto",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "画集《YUMMY TUMMY》",
+        "技法书《肌塗りの秘訣》"
+      ],
+      "bestFor": "顶级细腻肤色渐层、柔润通透肌理与清透高光线条"
+    },
+    "rucarachi": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《NIKKE》2.5 周年主视觉",
+        "《原神》《绝区零》同人"
+      ],
+      "bestFor": "柔和精致游戏角色立绘、优雅色彩过渡与细腻神态刻画"
+    },
+    "misaka_12003-gou": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《原神》高人气同人",
+        "《崩坏：星穹铁道》同人",
+        "《绝区零》《碧蓝航线》同人"
+      ],
+      "bestFor": "高完成度美少女立绘、水润通透光影、细腻肤质与丝袜/布料高光质感"
+    },
+    "maccha_(mochancc)": {
+      "traits": [
+        "semi-impasto",
+        "watercolor",
+        "luminous"
+      ],
+      "works": [
+        "《碧蓝航线》同人插画",
+        "《原神》《鸣潮》同人",
+        "初音未来与个人原创插画"
+      ],
+      "bestFor": "细腻纸纹水彩半厚涂、冷暖色相柔光过渡、层次丰盈发丝与梦幻柔和少女特写"
+    },
+    "uof": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》同人插画"
+      ],
+      "bestFor": "生动人物互动、自然日常表情与轻松干净的同人氛围"
+    },
+    "okkimon": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "《蔚蓝档案》同人（陆八魔亚瑠 / 便利屋68）"
+      ],
+      "bestFor": "俏皮灵动神情、轻快校园日常与清亮日系赛璐璐"
+    },
+    "oouso": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《不想去上班的 OL 酱》",
+        "《东方Project》同人"
+      ],
+      "bestFor": "腿部与袜子细节刻画、生动微表情与轻熟日常场景"
+    },
+    "dairi": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《东方Project》同人立绘系列"
+      ],
+      "bestFor": "干净平涂立绘、鲜明角色辨识度与多样表情差分感"
+    },
+    "ebifurya": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《舰队Collection》同人插画"
+      ],
+      "bestFor": "柔和日常装扮、亲切可爱的角色互动与清淡赛璐璐"
+    },
+    "hammer_(sunset_beach)": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《东方Project》同人（娜兹玲 / 帕秋莉）"
+      ],
+      "bestFor": "清爽复古线条、俏皮可爱神态与轻快日常场景"
+    },
+    "haruyama_kazunori": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《大运动会 ReSTART!》角色设计",
+        "动画原画与美少女插画"
+      ],
+      "bestFor": "经典日系动画人设线条、修长体态与明快健康活力感"
+    },
+    "ruu_(tksymkw)": {
+      "traits": [
+        "cel",
+        "luminous"
+      ],
+      "works": [
+        "《东方Project》同人（比那名居天子等）"
+      ],
+      "bestFor": "柔和清新配色、童话般轻盈东方幻想与可爱少女氛围"
+    },
+    "itomugi-kun": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《东方Project》藤原妹红同人"
+      ],
+      "bestFor": "温暖柔和线稿、自然生活化镜头与亲切漫画质感"
+    },
+    "yaegashi_nan": {
+      "traits": [
+        "cel",
+        "vivid",
+        "crisp-line"
+      ],
+      "works": [
+        "《闪乱神乐》系列角色设计"
+      ],
+      "bestFor": "高辨识度游戏美少女立绘、丰满柔韧体态与明艳配色"
+    },
+    "mizuki_hitoshi": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《がんばれ小傘さん》东方同人漫画"
+      ],
+      "bestFor": "软萌治愈日常、轻松诙谐漫画线条与亲和少女表情"
+    },
+    "kouji_(campus_life)": {
+      "traits": [
+        "cel",
+        "crisp-line"
+      ],
+      "works": [
+        "《舰队Collection》铃谷同人漫画"
+      ],
+      "bestFor": "明快可爱校园/日常风、干净赛璐璐与俏皮神态"
+    },
+    "kanon_(kurogane_knights)": {
+      "traits": [
+        "cel",
+        "luminous"
+      ],
+      "works": [
+        "《舰队Collection》时雨等换装同人"
+      ],
+      "bestFor": "精致换装立绘、柔和清透配色与温婉可人少女感"
+    },
+    "lam_(ramdayo)": {
+      "traits": [
+        "vivid",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《宿命回响：命运节拍》人设",
+        "《东京离线少女》"
+      ],
+      "bestFor": "极高饱和霓虹撞色、锐利潮流眼妆与极具视觉冲击的海报构图"
+    },
+    "mika_pikazo": {
+      "traits": [
+        "vivid",
+        "crisp-line"
+      ],
+      "works": [
+        "《火焰之纹章 Engage》人设",
+        "辉夜月 / Hakos Baelz"
+      ],
+      "bestFor": "大胆波普几何撞色、闪耀高饱和潮酷时尚与炸裂活力感"
+    },
+    "bunbun": {
+      "traits": [
+        "semi-impasto",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《刀剑神域（SAO）》原案",
+        "《结城友奈是勇者》"
+      ],
+      "bestFor": "帅气动态战姿、层次分明的服装材质与轻小说主视觉大片"
+    },
+    "fujimoto_tatsuki": {
+      "traits": [
+        "crisp-line",
+        "dramatic"
+      ],
+      "works": [
+        "《电锯人》",
+        "《炎拳》",
+        "《蓦然回首》"
+      ],
+      "bestFor": "粗粝胶片电影镜头、强烈张力构图与荒诞冷峻的漫画笔触"
+    },
+    "takeuchi_takashi": {
+      "traits": [
+        "cel",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《Fate/stay night》",
+        "《月姬》",
+        "《空之境界》"
+      ],
+      "bestFor": "凛然典雅的英灵气质、锐利眼神焦点与庄重逆光仪式感"
+    },
+    "shirabi": {
+      "traits": [
+        "semi-impasto",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《86 -不存在的战区-》",
+        "《龙王的工作！》"
+      ],
+      "bestFor": "利落厚重线稿、鲜明戏剧光影与高完成度轻小说大片"
+    },
+    "ask_(askzy)": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》斯卡蒂/琴柳/黑键",
+        "《Fate/Grand Order》"
+      ],
+      "bestFor": "清冷贵气千金感、如丝绸般顺滑的上色与克制高级红白冷调"
+    },
+    "hxxg": {
+      "traits": [
+        "impasto",
+        "dramatic",
+        "vivid"
+      ],
+      "works": [
+        "《黑岩射手 FRAGMENT》原案",
+        "《FGO》礼装插画"
+      ],
+      "bestFor": "极限广角动态透视、绚丽色散光效与恢弘空间纵深"
+    },
+    "nardack": {
+      "traits": [
+        "semi-impasto",
+        "luminous",
+        "vivid"
+      ],
+      "works": [
+        "《修罗场恋人！》",
+        "《世界末日的世界录》小说插画"
+      ],
+      "bestFor": "宝石般璀璨华服、精细金饰刺绣与梦幻奇幻发光细节"
+    },
+    "fuzichoco": {
+      "traits": [
+        "watercolor",
+        "luminous",
+        "vivid"
+      ],
+      "works": [
+        "《八男？别闹了！》原案",
+        "《东方Project》官方画集"
+      ],
+      "bestFor": "瑰丽繁复和风幻想、万花筒般花鸟建筑层叠与绚烂水彩光晕"
+    },
+    "lack": {
+      "traits": [
+        "impasto",
+        "dramatic"
+      ],
+      "works": [
+        "《FGO》冈田以藏等英灵",
+        "Hololive 不知火芙蕾雅"
+      ],
+      "bestFor": "厚重扎实幻想厚涂、火光暮色强明暗与成熟硬核史诗感"
+    },
+    "so-bin": {
+      "traits": [
+        "impasto",
+        "dramatic"
+      ],
+      "works": [
+        "《OVERLORD（不死者之王）》原作插画"
+      ],
+      "bestFor": "暗黑哥特油画厚涂、黑金红深邃影调与神圣庄严史诗感"
+    },
+    "kousaki_rui": {
+      "traits": [
+        "semi-impasto",
+        "luminous",
+        "dramatic"
+      ],
+      "works": [
+        "《FGO》同人画集《CHALDEA GLAMOUR》"
+      ],
+      "bestFor": "端庄华美礼服、丝绸金属光泽与 FGO 主视觉级精致氛围"
+    },
+    "xinzoruo": {
+      "traits": [
+        "semi-impasto",
+        "dramatic"
+      ],
+      "works": [
+        "《原神》高人气同人插画与漫画"
+      ],
+      "bestFor": "深邃暗系氛围、高对比魅惑光影与危险华丽的夜间情绪"
+    },
+    "gweda": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》《NIKKE》同人",
+        "《崩坏：星穹铁道》同人"
+      ],
+      "bestFor": "精致韩系半厚涂、玻璃般通透眼眸与柔亮珠光美少女"
+    },
+    "eufoniuz": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《电锯人》《我推的孩子》同人"
+      ],
+      "bestFor": "平滑温润肤质、暖金柔光氛围与软萌娇甜私密特写"
+    },
+    "solar_(happymonk)": {
+      "traits": [
+        "semi-impasto",
+        "vivid",
+        "luminous"
+      ],
+      "works": [
+        "《FGO》同人（玛修/杨贵妃）",
+        "《蔚蓝档案》同人"
+      ],
+      "bestFor": "光泽感鲜明肌肤、饱满艳丽色彩与极具张力的魅惑神情"
+    },
+    "alllisso": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "游戏角色同人插画"
+      ],
+      "bestFor": "干净利落细线、通透明快色彩与自然清爽的游戏同人立绘"
+    },
+    "mesilmen": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "成人向游戏角色同人"
+      ],
+      "bestFor": "柔润平滑肌理、温暖边缘逆光与亲密柔和的角色特写"
+    },
+    "betanonbeet": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "《蔚蓝档案》《碧蓝幻想》同人",
+        "《明日方舟：终末地》同人"
+      ],
+      "bestFor": "清澈干净线稿、和谐明朗配色与轻盈现代游戏角色画风"
+    },
+    "namie-kun": {
+      "traits": [
+        "watercolor",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》澄闪 / 水月 / 佩佩"
+      ],
+      "bestFor": "梦幻粉彩宝石色调、软糯柔和笔触与极富治愈感的萌系立绘"
+    },
+    "ryuuzaki_ichi": {
+      "traits": [
+        "semi-impasto",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》初雪 / 瑕光 / 白面鸮 / 塑心"
+      ],
+      "bestFor": "清雅冷银灰调、极精细剪裁服装细节与典雅克制的暗幻想立绘"
+    },
+    "sho_(sho_lwlw)": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》忍冬 / 铃兰 / 苏苏洛"
+      ],
+      "bestFor": "细腻柔光布料层次、温润恬静气质与高雅童话感角色立绘"
+    },
+    "banban_(vvvviiiiiia)": {
+      "traits": [
+        "semi-impasto",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》伊内丝 / 娜仁图亚"
+      ],
+      "bestFor": "时尚大片剪影、冷暖戏剧强打光与高级摩登气质立绘"
+    },
+    "norizc": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》缪尔赛思"
+      ],
+      "bestFor": "精灵自然水感、通透轻盈纱衣与清新阳光空气感"
+    },
+    "yuji_(fantasia)": {
+      "traits": [
+        "cel",
+        "vivid",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》妮芙"
+      ],
+      "bestFor": "宝石般通透明快色彩、精巧幻想洋装与灵动阳光光斑"
+    },
+    "lm7_(op-center)": {
+      "traits": [
+        "semi-impasto",
+        "crisp-line",
+        "dramatic"
+      ],
+      "works": [
+        "《明日方舟》霍尔海雅 / 刻俄柏 / 安洁莉娜"
+      ],
+      "bestFor": "锐利高级剪影造型、微旧概念质感与帅气冷调设计感"
+    },
+    "cenm0": {
+      "traits": [
+        "cel",
+        "crisp-line",
+        "vivid"
+      ],
+      "works": [
+        "《明日方舟》莱伊"
+      ],
+      "bestFor": "鲜明活力神态、丰富机能分层穿搭与干净利落的现代线条"
+    },
+    "chuzenji": {
+      "traits": [
+        "semi-impasto",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》鸿雪 / 歌蕾蒂娅"
+      ],
+      "bestFor": "极细优雅线条、沉静暮色氛围与内敛典雅的电影肖像感"
+    },
+    "skade": {
+      "traits": [
+        "semi-impasto",
+        "dramatic"
+      ],
+      "works": [
+        "《明日方舟》早露 / 夜莺 / 幽灵鲨"
+      ],
+      "bestFor": "修长贵族优雅轮廓、冷蓝银灰薄雾与典雅忧郁厚涂质感"
+    },
+    "wenquangua": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》仇白 / 若叶睦联动立绘"
+      ],
+      "bestFor": "珠光柔和过渡、清丽端庄神态与轻盈雅致的东方人物画风"
+    },
+    "infukun": {
+      "traits": [
+        "semi-impasto",
+        "dramatic",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》星熊 / 红"
+      ],
+      "bestFor": "利落硬朗建筑感剪影、醒目暗色撞色与飒爽气场角色立绘"
+    },
+    "m9nokuro": {
+      "traits": [
+        "semi-impasto",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》号角"
+      ],
+      "bestFor": "克制黑白灰配宝石点缀、严谨军装织物细节与沉稳质感"
+    },
+    "starshadowmagician": {
+      "traits": [
+        "semi-impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》苇草 / 焰影苇草"
+      ],
+      "bestFor": "星尘流光粒子、蓝金华美飘逸衣袂与诗意浪漫的幻想立绘"
+    },
+    "five-fall": {
+      "traits": [
+        "semi-impasto",
+        "vivid",
+        "crisp-line"
+      ],
+      "works": [
+        "《明日方舟》Mon3tr / 石英"
+      ],
+      "bestFor": "干练鲜明平面剪影、自信张力线条与极具现代感的高光配色"
+    },
+    "xiayehongming": {
+      "traits": [
+        "impasto",
+        "dramatic"
+      ],
+      "works": [
+        "《明日方舟》令 / 温蒂 / 琴柳"
+      ],
+      "bestFor": "色块拼接国风气韵、强烈冷暖明暗切割与洒脱写意古风大片"
+    },
+    "huanxiang_heitu": {
+      "traits": [
+        "impasto",
+        "luminous",
+        "vivid"
+      ],
+      "works": [
+        "《明日方舟》夕 / 能天使",
+        "《少女前线》"
+      ],
+      "bestFor": "瑰丽神魔东方幻想、金翠流光饰品与华美飘逸绸缎大片"
+    },
+    "liduke": {
+      "traits": [
+        "impasto",
+        "luminous"
+      ],
+      "works": [
+        "《明日方舟》森蚺 / 波登可"
+      ],
+      "bestFor": "温润丝滑厚涂、低饱和高级暖灰调与温柔沉静的肖像质感"
+    },
+    "alchemaniac": {
+      "traits": [
+        "watercolor",
+        "dramatic"
+      ],
+      "works": [
+        "《明日方舟》斯卡蒂"
+      ],
+      "bestFor": "深海幽蓝银白冷调、飘逸墨韵线条与静谧忧郁的海底水光"
+    },
+    "asano_kyoji": {
+      "traits": [
+        "cel",
+        "crisp-line",
+        "dramatic"
+      ],
+      "works": [
+        "《进击的巨人》S1-S3 总作监",
+        "《心理测量者》"
+      ],
+      "bestFor": "深黑重轮廓线条、凌厉眼神特写与极具速度感的霸权社动画大片"
+    },
+    "isayama_hajime": {
+      "traits": [
+        "crisp-line",
+        "dramatic"
+      ],
+      "works": [
+        "《进击的巨人》原作漫画"
+      ],
+      "bestFor": "粗犷硬朗排线、沉重史诗光影与极富冲击力的坚毅情绪特写"
+    },
+    "yokoyari_mengo": {
+      "traits": [
+        "cel",
+        "luminous",
+        "vivid"
+      ],
+      "works": [
+        "《【我推的孩子】》漫画作画",
+        "《人渣的本愿》"
+      ],
+      "bestFor": "闪耀晶莹星星眼、玫红青蓝舞台华光与精致戏剧化情绪特写"
+    },
+    "wei_at_w": {
+      "traits": [
+        "semi-impasto",
+        "crisp-line",
+        "dramatic"
+      ],
+      "works": [
+        "《明日方舟》主美（阿米娅/陈）",
+        "《终末地》视觉监修"
+      ],
+      "bestFor": "冷冽未来机能美学、精准建筑线条与硬核科技感角色概念图"
+    },
+    "yabuki_kentarou": {
+      "traits": [
+        "cel",
+        "luminous",
+        "crisp-line"
+      ],
+      "works": [
+        "《出包王女》",
+        "《妖幻三重奏》",
+        "《黑猫》"
+      ],
+      "bestFor": "极致清甜细腻线稿、水润通透肌理与柔美轻盈的日系美少女"
+    }
+  },
+  "curated": [
+    {
+      "id": "yoneyama_mai",
+      "name": "Yoneyama Mai",
+      "cnName": "米山舞",
+      "waiTag": "yoneyama_mai",
+      "animaTag": "@yoneyama mai",
+      "description": "电影感调色、松弛流动线条与强情绪光影",
+      "masterpiece": "《赛博朋克 边缘行者》ED、《EVA》官方海报、《RADIO EVA》",
+      "category": "cinematic",
+      "verification": "tag",
+      "keywords": [
+        "电影感",
+        "光影",
+        "动态",
+        "去塑料感",
+        "eva",
+        "神仙画风"
+      ]
+    },
+    {
+      "id": "rella",
+      "name": "Rella",
+      "cnName": "Rella",
+      "waiTag": "rella",
+      "animaTag": "@rella",
+      "description": "梦幻夜景辉光、空灵色彩与电影照明",
+      "masterpiece": "《初音未来交响乐 (Miku Symphony)》、VOCALOID 官方主视觉",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "星空",
+        "夜景",
+        "梦幻",
+        "水下",
+        "光斑",
+        "初音"
+      ]
+    },
+    {
+      "id": "swav",
+      "name": "SWAV",
+      "cnName": "SWAV",
+      "waiTag": "swav",
+      "animaTag": "@swav",
+      "description": "高冲击力幻想海报、魔法光照与纵深",
+      "masterpiece": "《明日方舟》周年大片插画、《少女前线》视觉图",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "纵深",
+        "魔法光",
+        "海报",
+        "空间感",
+        "明日方舟"
+      ]
+    },
+    {
+      "id": "hidulume",
+      "name": "Hidulume",
+      "cnName": "ひづるめ",
+      "waiTag": "hidulume",
+      "animaTag": "@hidulume",
+      "description": "强透视视线引导、丰富环境纵深与通透空气感光影",
+      "masterpiece": "《勇者斗恶龙 III HD-2D》概念艺术、《崩坏：星穹铁道》、《原神》",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "hidulume",
+        "ひづるめ",
+        "hidzz",
+        "视线诱导",
+        "透视",
+        "勇者斗恶龙",
+        "星穹铁道",
+        "流萤",
+        "黑塔",
+        "通透",
+        "光影",
+        "纵深",
+        "电影感"
+      ]
+    },
+    {
+      "id": "kantoku",
+      "name": "Kantoku",
+      "cnName": "监督",
+      "waiTag": "kantoku",
+      "animaTag": "@kantoku",
+      "description": "清透日系美少女、柔和暖阳与干净线条",
+      "masterpiece": "《变态王子与不笑猫》、《如果有妹妹就好了》原案",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "格子裙",
+        "变态王子",
+        "阳光",
+        "清纯",
+        "galgame"
+      ]
+    },
+    {
+      "id": "momoco_haru",
+      "name": "Momoco",
+      "cnName": "ももこ",
+      "waiTag": "momoco_haru",
+      "animaTag": "@momoco haru",
+      "description": "《俄妹》轻小说原案、水润眼眸与元气白皙少女感",
+      "masterpiece": "《不时轻声用俄语遮羞的邻座艾莉同学》（俄妹）小说原案插画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "俄妹",
+        "艾莉",
+        "不时以俄语遮羞",
+        "邻座艾莉",
+        "轻小说",
+        "水润",
+        "通透",
+        "ももこ",
+        "momoco"
+      ]
+    },
+    {
+      "id": "ponkan8",
+      "name": "Ponkan8",
+      "cnName": "ぽんかん⑧",
+      "waiTag": "ponkan8",
+      "animaTag": "@ponkan8",
+      "description": "《春物》原案、清透水彩赛璐珞与青春明媚感",
+      "masterpiece": "《我的青春恋爱物语果然有问题。》（大春物）小说原案插画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "春物",
+        "大春物",
+        "由比滨",
+        "雪乃",
+        "青春",
+        "水彩"
+      ]
+    },
+    {
+      "id": "shirotaka",
+      "name": "Shirotaka",
+      "cnName": "シロタカ",
+      "waiTag": "shirotaka",
+      "animaTag": "@shirotaka",
+      "description": "《无职转生》原案插画、细腻奇幻冒险与柔和水润光泽",
+      "masterpiece": "《无职转生 ～到了异世界就拿出真本事～》小说原案插画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "无职转生",
+        "希露菲",
+        "洛琪希",
+        "艾莉丝",
+        "奇幻",
+        "水润"
+      ]
+    },
+    {
+      "id": "abe_tsukasa",
+      "name": "Abe Tsukasa",
+      "cnName": "阿部司",
+      "waiTag": "abe_tsukasa",
+      "animaTag": "@abe tsukasa",
+      "description": "《葬送的芙莉莲》作画、古典厚重大气与静谧电影感",
+      "masterpiece": "《葬送的芙莉莲》（Frieren）漫画原作作画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "芙莉莲",
+        "菲伦",
+        "休塔尔克",
+        "静谧",
+        "古典",
+        "电影感"
+      ]
+    },
+    {
+      "id": "fujiwara_cocoa",
+      "name": "Fujiwara Cocoa",
+      "cnName": "藤原可可亚",
+      "waiTag": "fujiwara_cocoa",
+      "animaTag": "@fujiwara cocoa",
+      "description": "《妖狐×仆SS》原作者、极具灵气的哥特清冷与软萌气质",
+      "masterpiece": "《妖狐×仆SS》、《曾经有些魔法少女与邪恶为敌》",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "妖仆",
+        "魔法少女与邪恶",
+        "白夜",
+        "清冷",
+        "萌系"
+      ]
+    },
+    {
+      "id": "kazutake_hazano",
+      "name": "Kazutake Hazano",
+      "cnName": "和武叶佐乃",
+      "waiTag": "kazutake_hazano",
+      "animaTag": "@kazutake hazano",
+      "description": "《白圣女与黑牧师》原作者、温暖治愈系与圣洁柔和线条",
+      "masterpiece": "《白圣女与黑牧师》漫画原作",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "白圣女",
+        "塞西莉亚",
+        "治愈",
+        "圣洁",
+        "柔和"
+      ]
+    },
+    {
+      "id": "azuuru",
+      "name": "Azure",
+      "cnName": "あずーる",
+      "waiTag": "azuuru",
+      "animaTag": "@azuuru",
+      "description": "《魔女之旅》原案、空灵水彩发丝与通透旅行感",
+      "masterpiece": "《魔女之旅》（伊蕾娜）、《天才王子的赤字国家重生术》",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "魔女之旅",
+        "伊蕾娜",
+        "伊雷娜",
+        "elaina",
+        "azure",
+        "azuuru",
+        "旅行",
+        "魔女",
+        "水彩",
+        "通透"
+      ]
+    },
+    {
+      "id": "hiten_(hitenkei)",
+      "name": "Hiten",
+      "cnName": "Hiten",
+      "waiTag": "hiten_(hitenkei)",
+      "animaTag": "@hiten \\(hitenkei\\)",
+      "description": "柔光日系、精致五官与清澈治愈空气感",
+      "masterpiece": "《义妹生活》、《三角距离恋爱挺难》轻小说插画",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "空气感",
+        "柔光",
+        "精致",
+        "唯美",
+        "清纯",
+        "义妹生活"
+      ]
+    },
+    {
+      "id": "tiv",
+      "name": "Tiv",
+      "cnName": "Tiv",
+      "waiTag": "tiv",
+      "animaTag": "@tiv",
+      "description": "轻小说封面感、细腻环境光与微风发丝",
+      "masterpiece": "《政宗君的复仇》漫画作画、《偶像大师 百万现场》插画",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "政宗君",
+        "微风",
+        "轻小说",
+        "回眸"
+      ]
+    },
+    {
+      "id": "anmi",
+      "name": "Anmi",
+      "cnName": "Anmi",
+      "waiTag": "anmi",
+      "animaTag": "@anmi",
+      "description": "轻盈马卡龙粉彩、水润水彩质感与优雅体态",
+      "masterpiece": "《少女前线》（索米/RFB/翠蜜）、《放学后的昴星团》",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "粉彩",
+        "水彩",
+        "优雅",
+        "泳装",
+        "透明感",
+        "少前"
+      ]
+    },
+    {
+      "id": "tsunako",
+      "name": "Tsunako",
+      "cnName": "Tsunako",
+      "waiTag": "tsunako",
+      "animaTag": "@tsunako",
+      "description": "《约会大作战》原案、可爱活力少女与明亮配色",
+      "masterpiece": "《约会大作战》（DATE A LIVE）、《超次元游戏 海王星》、《契约之吻》原案",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "约会大作战",
+        "狂三",
+        "木更",
+        "可爱",
+        "少女",
+        "海王星"
+      ]
+    },
+    {
+      "id": "morikura_en",
+      "name": "Morikura En",
+      "cnName": "森仓圆",
+      "waiTag": "morikura_en",
+      "animaTag": "@morikura en",
+      "description": "明亮商业角色插画、日常自然光与元气感",
+      "masterpiece": "绊爱（Kizuna AI）官方角色设计、《丸井集团》商业动画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "绊爱",
+        "日常",
+        "元气",
+        "商业插画"
+      ]
+    },
+    {
+      "id": "paryi",
+      "name": "Paryi",
+      "cnName": "帕里",
+      "waiTag": "paryi",
+      "animaTag": "@paryi",
+      "description": "超人气美少女插画、柔顺发丝与明亮水灵少女感",
+      "masterpiece": "Paryi 企划 VTuber（神乐Mea等）角色设计与个人画集",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "发之神技",
+        "美少女",
+        "发丝",
+        "水灵",
+        "清透"
+      ]
+    },
+    {
+      "id": "muririn",
+      "name": "Muririn",
+      "cnName": "梦璃凛",
+      "waiTag": "muririn",
+      "animaTag": "@muririn",
+      "description": "柚子社柔亮赛璐璐、圆润脸型与水灵透明感",
+      "masterpiece": "柚子社《魔女的夜宴》《千恋＊万花》《星光咖啡馆与死神之蝶》",
+      "category": "pure",
+      "verification": "project",
+      "keywords": [
+        "柚子社",
+        "宁宁",
+        "夏目",
+        "赛璐珞",
+        "千恋万花"
+      ]
+    },
+    {
+      "id": "kobuichi",
+      "name": "Kobuichi",
+      "cnName": "小舞一",
+      "waiTag": "kobuichi",
+      "animaTag": "@kobuichi",
+      "description": "柚子社利落原画、清晰轮廓与鲜亮配色",
+      "masterpiece": "柚子社《RIDDLE JOKER》《魔女的夜宴》《天使☆嚣嚣》",
+      "category": "pure",
+      "verification": "project",
+      "keywords": [
+        "柚子社",
+        "原画",
+        "鲜亮",
+        "轮廓"
+      ]
+    },
+    {
+      "id": "nekotomi_chao",
+      "name": "Nekotomi Chao",
+      "cnName": "猫富ちゃお",
+      "waiTag": "nekotomi_chao",
+      "animaTag": "@nekotomi chao",
+      "description": "《俄妹》动画工房核心原画分镜、极灵动细线条与通透赛璐珞",
+      "masterpiece": "《不时轻声用俄语遮羞的邻座艾莉同学》动画工房核心原画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "俄妹",
+        "艾莉",
+        "不时以俄语遮羞",
+        "动画工房",
+        "灵动",
+        "赛璐珞",
+        "分镜",
+        "原画",
+        "萌系",
+        "doga kobo"
+      ]
+    },
+    {
+      "id": "atdan",
+      "name": "Atdan",
+      "cnName": "Atdan",
+      "waiTag": "atdan",
+      "animaTag": "@atdan",
+      "description": "成人向清纯少女系、细腻肤色与娇羞神情",
+      "masterpiece": "《碧蓝航线》（大凤/爱尔敏）同人画集、各类魅惑插画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "成人向",
+        "清纯",
+        "娇羞",
+        "少女",
+        "碧蓝航线"
+      ]
+    },
+    {
+      "id": "jazz_jack",
+      "name": "Jazz Jack",
+      "cnName": "Jazz Jack",
+      "waiTag": "jazz_jack",
+      "animaTag": "@jazz jack",
+      "description": "清爽少女系、利落线条与元气活力感",
+      "masterpiece": "《碧蓝航线》《蔚蓝档案》Q版与高人气元气同人",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "清爽",
+        "元气",
+        "少女",
+        "舰娘",
+        "蔚蓝档案"
+      ]
+    },
+    {
+      "id": "hisasi",
+      "name": "Hisasi",
+      "cnName": "Hisasi",
+      "waiTag": "hisasi",
+      "animaTag": "@hisasi",
+      "description": "老牌成人向、柔润上色与甜腻娇羞氛围",
+      "masterpiece": "《魔装学园H×H》轻小说角色原案与插画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "成人向",
+        "柔润",
+        "娇羞",
+        "甜腻"
+      ]
+    },
+    {
+      "id": "suimya",
+      "name": "Suimya",
+      "cnName": "Suimya",
+      "waiTag": "suimya",
+      "animaTag": "@suimya",
+      "description": "软色情氛围系、湿润光泽与慵懒私密感",
+      "masterpiece": "《东方Project》《碧蓝航线》同人水彩与私密氛围画集",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "氛围",
+        "湿润",
+        "私密",
+        "慵懒"
+      ]
+    },
+    {
+      "id": "mignon",
+      "name": "Mignon",
+      "cnName": "ミニョン",
+      "waiTag": "mignon",
+      "animaTag": "@mignon",
+      "description": "细腻肤色渐层、柔润光泽与清晰线条",
+      "masterpiece": "画集《YUMMY TUMMY》、《肌塗りの秘訣》",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "@mignon",
+        "みにょん",
+        "minyon",
+        "mignon works",
+        "おなか絵師",
+        "腹部画师",
+        "肤色",
+        "柔润"
+      ]
+    },
+    {
+      "id": "rucarachi",
+      "name": "Rucarachi",
+      "cnName": "Rucarachi",
+      "waiTag": "rucarachi",
+      "animaTag": "@rucarachi",
+      "description": "NIKKE 周年主视觉画师、细腻线条与柔和色彩的游戏角色同人绘",
+      "masterpiece": "《NIKKE》2.5 周年纪念主视觉、原神雷电将军与八重神子、绝区零同人",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "nikke",
+        "妮姬",
+        "原神",
+        "雷电将军",
+        "八重神子",
+        "阿蕾奇诺",
+        "绝区零",
+        "细腻",
+        "同人",
+        "game fan art"
+      ]
+    },
+    {
+      "id": "misaka_12003-gou",
+      "name": "Misaka 12003",
+      "cnName": "御坂12003",
+      "waiTag": "misaka_12003-gou",
+      "animaTag": "@misaka 12003-gou",
+      "description": "高完成度商业质感美少女、通透水润光影与细腻肤质材质刻画",
+      "masterpiece": "《原神》《崩坏：星穹铁道》《绝区零》《碧蓝航线》高人气精美同人插画与个人画集",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "御坂12003",
+        "御坂12003号",
+        "misaka12003",
+        "misaka 12003-gou",
+        "msk",
+        "原神",
+        "崩铁",
+        "星穹铁道",
+        "绝区零",
+        "碧蓝航线",
+        "水润",
+        "通透",
+        "丝袜",
+        "高光",
+        "肤质"
+      ]
+    },
+    {
+      "id": "maccha_(mochancc)",
+      "name": "Maccha",
+      "cnName": "抹茶",
+      "waiTag": "maccha_(mochancc)",
+      "animaTag": "@maccha \\(mochancc\\)",
+      "description": "肌理笔触半厚涂、冷暖色相偏移光影与丰盈层次感发丝",
+      "masterpiece": "《碧蓝航线》《原神》《鸣潮》及初音未来高人气精美同人与个人插画",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "maccha",
+        "mochancc",
+        "matchach",
+        "maccha (mochancc)",
+        "@maccha \\(mochancc\\)",
+        "抹茶",
+        "抹茶專門店AM",
+        "抹茶专门店AM",
+        "肌理",
+        "半厚涂",
+        "水彩",
+        "通透",
+        "发丝",
+        "碧蓝航线",
+        "原神",
+        "鸣潮",
+        "初音"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "uof",
+      "name": "Uof",
+      "waiTag": "uof",
+      "animaTag": "@uof",
+      "description": "明日方舟角色同人插画，侧重人物互动与配对场景",
+      "masterpiece": "《明日方舟》同人插画",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "uof",
+        "uof1052237",
+        "明日方舟",
+        "arknights",
+        "人物互动",
+        "配对"
+      ]
+    },
+    {
+      "id": "okkimon",
+      "name": "Okkimon",
+      "waiTag": "okkimon",
+      "animaTag": "@okkimon",
+      "description": "蔚蓝档案角色同人插画，侧重人物表情与日常场景",
+      "masterpiece": "《蔚蓝档案》同人插画（陆八魔亚瑠、便利屋68等）",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "okkimon",
+        "okkizzz",
+        "_okkizzz",
+        "蔚蓝档案",
+        "碧蓝档案",
+        "blue archive",
+        "陆八魔亚瑠",
+        "便利屋68"
+      ]
+    },
+    {
+      "id": "oouso",
+      "name": "Oouso",
+      "cnName": "大嘘",
+      "waiTag": "oouso",
+      "animaTag": "@oouso",
+      "description": "人物插画与漫画，擅长腿部、袜子与表情细节",
+      "masterpiece": "原创《不想去上班的 OL 酱》系列、《东方Project》同人插画",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "@oouso",
+        "大嘘",
+        "嘘つき屋",
+        "usotsukiya",
+        "u_s_o",
+        "ol酱",
+        "腿部",
+        "丝袜",
+        "东方"
+      ]
+    },
+    {
+      "id": "dairi",
+      "name": "Dairi",
+      "waiTag": "dairi",
+      "animaTag": "@dairi",
+      "description": "人物立绘与丰富表情差分",
+      "masterpiece": "《东方Project》同人立绘系列",
+      "verification": "tag",
+      "keywords": [
+        "东方",
+        "立绘",
+        "表情差分"
+      ]
+    },
+    {
+      "id": "ebifurya",
+      "name": "Ebifurya",
+      "waiTag": "ebifurya",
+      "animaTag": "@ebifurya",
+      "description": "舰娘日常装扮与人物插画",
+      "masterpiece": "《舰队Collection》同人插画",
+      "verification": "tag",
+      "keywords": [
+        "舰队收藏",
+        "舰娘",
+        "舰これ"
+      ]
+    },
+    {
+      "id": "hammer_(sunset_beach)",
+      "name": "Hammer (Sunset Beach)",
+      "waiTag": "hammer_(sunset_beach)",
+      "animaTag": "@hammer \\(sunset beach\\)",
+      "description": "东方角色与日常场景插画",
+      "masterpiece": "《东方Project》同人插画（娜兹玲、帕秋莉）",
+      "verification": "tag",
+      "keywords": [
+        "东方",
+        "娜兹玲",
+        "帕秋莉",
+        "sunset beach"
+      ]
+    },
+    {
+      "id": "haruyama_kazunori",
+      "name": "Haruyama Kazunori",
+      "cnName": "春山和则",
+      "waiTag": "haruyama_kazunori",
+      "animaTag": "@haruyama kazunori",
+      "description": "动画角色设计与美少女插画",
+      "masterpiece": "《大运动会 ReSTART!》角色设计",
+      "verification": "tag",
+      "keywords": [
+        "春山和則",
+        "大运动会",
+        "光之美少女"
+      ]
+    },
+    {
+      "id": "ruu_(tksymkw)",
+      "name": "Ruu (Tksymkw)",
+      "waiTag": "ruu_(tksymkw)",
+      "animaTag": "@ruu \\(tksymkw\\)",
+      "description": "东方人物与场景插画",
+      "masterpiece": "《东方Project》同人插画（比那名居天子等）",
+      "verification": "tag",
+      "keywords": [
+        "东方",
+        "比那名居天子",
+        "tksymkw"
+      ]
+    },
+    {
+      "id": "itomugi-kun",
+      "name": "Itomugi-kun",
+      "waiTag": "itomugi-kun",
+      "animaTag": "@itomugi-kun",
+      "description": "东方角色漫画与插画",
+      "masterpiece": "《东方Project》藤原妹红同人作品",
+      "verification": "tag",
+      "keywords": [
+        "东方",
+        "藤原妹红"
+      ]
+    },
+    {
+      "id": "yaegashi_nan",
+      "name": "Yaegashi Nan",
+      "cnName": "八重樫南",
+      "waiTag": "yaegashi_nan",
+      "animaTag": "@yaegashi nan",
+      "description": "游戏角色设计与美少女插画",
+      "masterpiece": "《闪乱神乐》系列角色设计",
+      "verification": "tag",
+      "keywords": [
+        "闪乱神乐",
+        "八重樫南"
+      ]
+    },
+    {
+      "id": "mizuki_hitoshi",
+      "name": "Mizuki Hitoshi",
+      "cnName": "みずきひとし",
+      "waiTag": "mizuki_hitoshi",
+      "animaTag": "@mizuki hitoshi",
+      "description": "东方角色与日常漫画",
+      "masterpiece": "《がんばれ小傘さん》东方同人漫画",
+      "verification": "tag",
+      "keywords": [
+        "东方",
+        "多多良小伞",
+        "小傘"
+      ]
+    },
+    {
+      "id": "kouji_(campus_life)",
+      "name": "Kouji (Campus Life)",
+      "waiTag": "kouji_(campus_life)",
+      "animaTag": "@kouji \\(campus life\\)",
+      "description": "舰娘角色与日常漫画",
+      "masterpiece": "《舰队Collection》铃谷同人漫画",
+      "verification": "tag",
+      "keywords": [
+        "舰队收藏",
+        "舰娘",
+        "铃谷",
+        "campus life"
+      ]
+    },
+    {
+      "id": "kanon_(kurogane_knights)",
+      "name": "Kanon (Kurogane Knights)",
+      "waiTag": "kanon_(kurogane_knights)",
+      "animaTag": "@kanon \\(kurogane knights\\)",
+      "description": "舰娘角色与换装插画",
+      "masterpiece": "《舰队Collection》同人插画（时雨等）",
+      "verification": "tag",
+      "keywords": [
+        "舰队收藏",
+        "舰娘",
+        "时雨",
+        "kurogane knights"
+      ]
+    },
+    {
+      "id": "lam_(ramdayo)",
+      "name": "LAM",
+      "cnName": "LAM",
+      "waiTag": "lam_(ramdayo)",
+      "animaTag": "@lam \\(ramdayo\\)",
+      "description": "极高饱和霓虹、硬朗潮流眼妆与前卫图形",
+      "masterpiece": "《宿命回响：命运节拍》、《东京离线少女》角色设计",
+      "category": "trend",
+      "verification": "tag",
+      "keywords": [
+        "赛博",
+        "霓虹",
+        "眼妆",
+        "潮流",
+        "撞色",
+        "宿命回响"
+      ]
+    },
+    {
+      "id": "mika_pikazo",
+      "name": "Mika Pikazo",
+      "cnName": "Mika Pikazo",
+      "waiTag": "mika_pikazo",
+      "animaTag": "@mika pikazo",
+      "description": "高饱和流行波普色、大胆几何撞色与活力",
+      "masterpiece": "任天堂《火焰之纹章 Engage》角色设计、辉夜月、Hakos Baelz",
+      "category": "trend",
+      "verification": "curated",
+      "keywords": [
+        "辉夜月",
+        "撞色",
+        "活力",
+        "波普",
+        "火焰纹章"
+      ]
+    },
+    {
+      "id": "bunbun",
+      "name": "BUNBUN / abec",
+      "cnName": "abec",
+      "waiTag": "bunbun",
+      "animaTag": "@bunbun",
+      "description": "动态游戏主视觉、清晰服装设计与动作张力",
+      "masterpiece": "《刀剑神域》（SAO）、《结城友奈是勇者》角色原案",
+      "category": "trend",
+      "verification": "curated",
+      "keywords": [
+        "刀剑神域",
+        "动态",
+        "动作",
+        "帅气",
+        "SAO",
+        "桐人",
+        "亚丝娜"
+      ]
+    },
+    {
+      "id": "fujimoto_tatsuki",
+      "name": "Fujimoto Tatsuki",
+      "cnName": "藤本树",
+      "waiTag": "fujimoto_tatsuki",
+      "animaTag": "@fujimoto tatsuki",
+      "description": "《电锯人》原作者、独特粗粝分镜、强烈的电影式张力与反叛感",
+      "masterpiece": "《电锯人》（Chainsaw Man）、《炎拳》、《蓦然回首 (Look Back)》",
+      "category": "trend",
+      "verification": "curated",
+      "keywords": [
+        "电锯人",
+        "蕾塞",
+        "玛奇玛",
+        "粗粝",
+        "电影感",
+        "张力",
+        "炎拳"
+      ]
+    },
+    {
+      "id": "takeuchi_takashi",
+      "name": "Takeuchi Takashi",
+      "cnName": "武内崇",
+      "waiTag": "takeuchi_takashi",
+      "animaTag": "@takeuchi takashi",
+      "description": "TYPE-MOON 主画师、经典月姬/Fate 凛然眼眸与标志性英灵立绘",
+      "masterpiece": "《Fate/stay night》、《月姬》、《空之境界》、《Fate/Grand Order》",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "fate",
+        "fgo",
+        "贞德",
+        "间桐樱",
+        "saber",
+        "typemoon",
+        "月姬"
+      ]
+    },
+    {
+      "id": "shirabi",
+      "name": "Shirabi",
+      "cnName": "白身成",
+      "waiTag": "shirabi",
+      "animaTag": "@shirabi",
+      "description": "利落厚重线条、鲜明轮廓与戏剧性主视觉",
+      "masterpiece": "《86 -不存在的战区-》、《龙王的工作！》、《无彩限的怪灵世界》",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "86",
+        "龙王的工作",
+        "大片",
+        "戏剧光"
+      ]
+    },
+    {
+      "id": "ask_(askzy)",
+      "name": "ASK",
+      "cnName": "ASK",
+      "waiTag": "ask_(askzy)",
+      "animaTag": "@ask \\(askzy\\)",
+      "description": "清冷贵气、丝滑平滑上色与克制高级感",
+      "masterpiece": "《明日方舟》（斯卡蒂/琴柳/黑键）、《Fate/Grand Order》",
+      "category": "grand",
+      "verification": "tag",
+      "keywords": [
+        "清冷",
+        "贵气",
+        "高级感",
+        "礼服",
+        "丝滑",
+        "明日方舟",
+        "斯卡蒂"
+      ]
+    },
+    {
+      "id": "hxxg",
+      "name": "HxxG",
+      "cnName": "刃天",
+      "waiTag": "hxxg",
+      "animaTag": "@hxxg",
+      "description": "大动态广角透视、炫彩特效逆光与空间深邃感",
+      "masterpiece": "《黑岩射手 FRAGMENT》角色原案、《FGO》礼装插画",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "黑岩射手",
+        "透视",
+        "广角",
+        "特效",
+        "fgo"
+      ]
+    },
+    {
+      "id": "nardack",
+      "name": "Nardack",
+      "cnName": "Nardack",
+      "waiTag": "nardack",
+      "animaTag": "@nardack",
+      "description": "宝石色奇幻、华丽服装与璀璨发光细节",
+      "masterpiece": "《修罗场恋人！》、《世界末日的世界录》轻小说原案插画",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "宝石",
+        "华丽",
+        "奇幻",
+        "发光"
+      ]
+    },
+    {
+      "id": "fuzichoco",
+      "name": "Fuzichoco",
+      "cnName": "藤原",
+      "waiTag": "fuzichoco",
+      "animaTag": "@fuzichoco",
+      "description": "和风幻想世界、繁复多层水彩与装饰细节",
+      "masterpiece": "《八男？别闹了！》小说原案插画、《东方Project》官方同人画集",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "和风",
+        "繁复",
+        "金箔",
+        "水彩",
+        "东方"
+      ]
+    },
+    {
+      "id": "lack",
+      "name": "lack",
+      "cnName": "lack",
+      "waiTag": "lack",
+      "animaTag": "@lack",
+      "description": "浓郁幻想厚涂、成熟厚重色彩与史诗氛围",
+      "masterpiece": "《Fate/Grand Order》（冈田以藏/狂气阿龙）、《Hololive》（不知火芙蕾雅）",
+      "category": "grand",
+      "verification": "tag",
+      "keywords": [
+        "fgo",
+        "厚涂",
+        "成熟",
+        "暗黑"
+      ]
+    },
+    {
+      "id": "so-bin",
+      "name": "so-bin",
+      "cnName": "so-bin",
+      "waiTag": "so-bin",
+      "animaTag": "@so-bin",
+      "description": "暗黑哥特油画厚涂、厚重织物与沉稳史诗感",
+      "masterpiece": "《OVERLORD》（不死者之王）小说原作插画",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "overlord",
+        "哥特",
+        "油画",
+        "厚重",
+        "不死者之王"
+      ]
+    },
+    {
+      "id": "kousaki_rui",
+      "name": "Kousaki",
+      "cnName": "光崎",
+      "waiTag": "kousaki_rui",
+      "animaTag": "@kousaki rui",
+      "description": "FGO 主视觉感、精致优雅上色与端庄华美氛围",
+      "masterpiece": "《Fate/Grand Order》高人气同人画集《CHALDEA GLAMOUR》",
+      "category": "grand",
+      "verification": "tag",
+      "keywords": [
+        "fgo",
+        "优雅",
+        "精致",
+        "端庄",
+        "华丽",
+        "黑贞德"
+      ]
+    },
+    {
+      "id": "xinzoruo",
+      "name": "Xinzoruo",
+      "cnName": "Xinzoruo",
+      "waiTag": "xinzoruo",
+      "animaTag": "@xinzoruo",
+      "description": "成人向魅惑暗系、深邃光影与危险氛围",
+      "masterpiece": "《原神》高人气同人漫画与插画（艾尔海森/卡维/神里绫人）",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "成人向",
+        "魅惑",
+        "暗色",
+        "光影",
+        "原神"
+      ]
+    },
+    {
+      "id": "gweda",
+      "name": "Gweda",
+      "cnName": "Gweda",
+      "waiTag": "gweda",
+      "animaTag": "@gweda",
+      "description": "精致韩系厚涂美少女、柔光玻璃质感与亮丽色彩",
+      "masterpiece": "《明日方舟》《NIKKE》《崩坏：星穹铁道》等游戏高人气同人（Danbooru artist id 176025，2000+ 作品）",
+      "category": "grand",
+      "verification": "tag",
+      "keywords": [
+        "韩系",
+        "厚涂",
+        "精致",
+        "柔光",
+        "玻璃质感",
+        "明日方舟",
+        "nikke",
+        "崩铁"
+      ]
+    },
+    {
+      "id": "eufoniuz",
+      "name": "Eufoniuz",
+      "cnName": "Eufoniuz",
+      "waiTag": "eufoniuz",
+      "animaTag": "@eufoniuz",
+      "description": "成人向软萌少女同人、平滑肤色与娇甜私密氛围",
+      "masterpiece": "《电锯人》《我推的孩子》等成人向同人插画（Danbooru 专属 tag，Patreon/Fantia 连载）",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "成人向",
+        "软萌",
+        "少女",
+        "娇甜",
+        "电锯人",
+        "我推的孩子",
+        "色气"
+      ]
+    },
+    {
+      "id": "solar_(happymonk)",
+      "name": "Solar (Happymonk)",
+      "cnName": "SOLar_Bim",
+      "waiTag": "solar_(happymonk)",
+      "animaTag": "@solar \\(happymonk\\)",
+      "description": "游戏角色色气同人、明亮肌肤与魅惑神情",
+      "masterpiece": "《Fate/Grand Order》（玛修/杨贵妃）、《蔚蓝档案》（明日奈/花凛）高人气同人（Danbooru tag 394+ 作品，Twitter @SOLar_Bim）",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "成人向",
+        "色气",
+        "fgo",
+        "玛修",
+        "蔚蓝档案",
+        "明日奈",
+        "游戏同人",
+        "SOLar_Bim"
+      ]
+    },
+    {
+      "id": "alllisso",
+      "name": "Alllisso",
+      "cnName": "alllisso",
+      "waiTag": "alllisso",
+      "animaTag": "@alllisso",
+      "description": "Danbooru 专属画师 tag（189 作品），游戏角色同人",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "同人",
+        "pixiv",
+        "twitter"
+      ]
+    },
+    {
+      "id": "mesilmen",
+      "name": "Mesilmen",
+      "cnName": "mesilmen",
+      "waiTag": "mesilmen",
+      "animaTag": "@mesilmen",
+      "description": "Danbooru 专属画师 tag（73 作品），成人向游戏角色同人",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "同人",
+        "pixiv",
+        "twitter"
+      ]
+    },
+    {
+      "id": "betanonbeet",
+      "name": "anon",
+      "waiTag": "betanonbeet",
+      "animaTag": "@betanonbeet",
+      "description": "anon 的游戏角色插画与同人风格",
+      "category": "pure",
+      "verification": "tag",
+      "keywords": [
+        "anon",
+        "betanonbeet",
+        "betabeet",
+        "蔚蓝档案",
+        "碧蓝幻想",
+        "终末地",
+        "游戏同人"
+      ]
+    }
+  ],
+  "official": [
+    {
+      "id": "namie-kun",
+      "name": "Namie",
+      "cnName": "Namie",
+      "waiTag": "namie-kun",
+      "animaTag": "@namie-kun",
+      "description": "《明日方舟》澄闪、水月与佩佩原画师，色彩柔和，人物神态细腻",
+      "masterpiece": "《明日方舟》（澄闪、水月、佩佩）",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "澄闪",
+        "水月",
+        "佩佩",
+        "nambarimasu",
+        "namgoreng",
+        "柔和色彩"
+      ]
+    },
+    {
+      "id": "ryuuzaki_ichi",
+      "name": "Ryuuzaki Ichi",
+      "cnName": "竜崎いち",
+      "waiTag": "ryuuzaki_ichi",
+      "animaTag": "@ryuuzaki ichi",
+      "description": "《明日方舟》初雪、瑕光等干员原画师，服装细节精致，色调清雅",
+      "masterpiece": "《明日方舟》（初雪、瑕光、白面鸮、塑心）",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "初雪",
+        "瑕光",
+        "白面鸮",
+        "塑心",
+        "ryuzakiichi"
+      ]
+    },
+    {
+      "id": "sho_(sho_lwlw)",
+      "name": "Sho",
+      "cnName": "轟将",
+      "waiTag": "sho_(sho_lwlw)",
+      "animaTag": "@sho \\(sho lwlw\\)",
+      "description": "《明日方舟》忍冬、铃兰原画师，擅长细致衣装与柔和光色",
+      "masterpiece": "《明日方舟》（忍冬、铃兰、苏苏洛）",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "忍冬",
+        "铃兰",
+        "苏苏洛",
+        "将",
+        "masarustrongest"
+      ]
+    },
+    {
+      "id": "banban_(vvvviiiiiia)",
+      "name": "Banban",
+      "cnName": "板板",
+      "waiTag": "banban_(vvvviiiiiia)",
+      "animaTag": "@banban \\(vvvviiiiiia\\)",
+      "description": "《明日方舟》伊内丝、娜仁图亚原画师，擅长鲜明剪影与戏剧性光色",
+      "masterpiece": "《明日方舟》（伊内丝、娜仁图亚）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "伊内丝",
+        "娜仁图亚",
+        "板板",
+        "vvvviiiiiia"
+      ]
+    },
+    {
+      "id": "norizc",
+      "name": "NoriZC",
+      "cnName": "NoriZC",
+      "waiTag": "norizc",
+      "animaTag": "@norizc",
+      "description": "《明日方舟》缪尔赛思原画师，擅长通透光色与自然主题",
+      "masterpiece": "《明日方舟》（缪尔赛思）",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "缪尔赛思",
+        "精灵",
+        "自然",
+        "通透"
+      ]
+    },
+    {
+      "id": "yuji_(fantasia)",
+      "name": "YUJI",
+      "cnName": "YUJI",
+      "waiTag": "yuji_(fantasia)",
+      "animaTag": "@yuji \\(fantasia\\)",
+      "description": "《明日方舟》妮芙原画师，色彩明快，擅长细致的幻想服装",
+      "masterpiece": "《明日方舟》（妮芙）",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "妮芙",
+        "yuji",
+        "幻想",
+        "明快"
+      ]
+    },
+    {
+      "id": "lm7_(op-center)",
+      "name": "LM7",
+      "cnName": "LM7",
+      "waiTag": "lm7_(op-center)",
+      "animaTag": "@lm7 \\(op-center\\)",
+      "description": "《明日方舟》霍尔海雅、刻俄柏等干员原画师，人物剪影清晰",
+      "masterpiece": "《明日方舟》（霍尔海雅、刻俄柏、安洁莉娜）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "霍尔海雅",
+        "刻俄柏",
+        "安洁莉娜",
+        "lm7"
+      ]
+    },
+    {
+      "id": "cenm0",
+      "name": "Cenm0",
+      "cnName": "Cenm0",
+      "waiTag": "cenm0",
+      "animaTag": "@cenm0",
+      "description": "《明日方舟》莱伊原画师，角色神态鲜明，服装细节丰富",
+      "masterpiece": "《明日方舟》（莱伊）",
+      "category": "trend",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "莱伊",
+        "雷姆必拓",
+        "cenm0"
+      ]
+    },
+    {
+      "id": "chuzenji",
+      "name": "Chuzenji",
+      "cnName": "Chuzenji",
+      "waiTag": "chuzenji",
+      "animaTag": "@chuzenji",
+      "description": "《明日方舟》鸿雪原画师，线条细致，擅长沉静的人物氛围",
+      "masterpiece": "《明日方舟》（鸿雪、歌蕾蒂娅）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "鸿雪",
+        "歌蕾蒂娅",
+        "chuzenji"
+      ]
+    },
+    {
+      "id": "skade",
+      "name": "Skade",
+      "cnName": "Skade",
+      "waiTag": "skade",
+      "animaTag": "@skade",
+      "description": "《明日方舟》早露、夜莺与幽灵鲨原画师，人物轮廓优雅",
+      "masterpiece": "《明日方舟》（早露、夜莺、幽灵鲨）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "早露",
+        "夜莺",
+        "幽灵鲨",
+        "skade"
+      ]
+    },
+    {
+      "id": "wenquangua",
+      "name": "Wenquangua",
+      "cnName": "温泉瓜",
+      "waiTag": "wenquangua",
+      "animaTag": "@wenquangua",
+      "description": "《明日方舟》若叶睦联动立绘画师，擅长细致服装与人物神态",
+      "masterpiece": "《明日方舟》（若叶睦联动立绘、仇白）",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "若叶睦",
+        "仇白",
+        "温泉瓜",
+        "wenquangua"
+      ]
+    },
+    {
+      "id": "infukun",
+      "name": "Infukun",
+      "cnName": "Infukun",
+      "waiTag": "infukun",
+      "animaTag": "@infukun",
+      "description": "《明日方舟》星熊原案画师，注重人物体态与服装结构",
+      "masterpiece": "《明日方舟》（星熊、红）",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "星熊",
+        "红",
+        "infukun"
+      ]
+    },
+    {
+      "id": "m9nokuro",
+      "name": "m9nokuro",
+      "cnName": "m9nokuro",
+      "waiTag": "m9nokuro",
+      "animaTag": "@m9nokuro",
+      "description": "《明日方舟》号角原案画师，擅长沉稳色彩与服装设计",
+      "masterpiece": "《明日方舟》（号角）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "号角",
+        "m9nokuro"
+      ]
+    },
+    {
+      "id": "starshadowmagician",
+      "name": "Starshadowmagician",
+      "cnName": "STAR影法师",
+      "waiTag": "starshadowmagician",
+      "animaTag": "@starshadowmagician",
+      "description": "《明日方舟》苇草原案画师，细腻地描绘人物与服装",
+      "masterpiece": "《明日方舟》（苇草、焰影苇草）",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "苇草",
+        "焰影苇草",
+        "STAR影法师"
+      ]
+    },
+    {
+      "id": "five-fall",
+      "name": "Five-fall",
+      "cnName": "伍秋秋秋秋",
+      "waiTag": "five-fall",
+      "animaTag": "@five-fall",
+      "description": "《明日方舟》Mon3tr 原案画师，擅长鲜明角色轮廓与造型",
+      "masterpiece": "《明日方舟》（Mon3tr、石英）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "Mon3tr",
+        "石英",
+        "伍秋秋秋秋",
+        "fivefallall"
+      ]
+    },
+    {
+      "id": "xiayehongming",
+      "name": "Xiaye Hongming",
+      "cnName": "下野宏銘",
+      "waiTag": "xiayehongming",
+      "animaTag": "@xiayehongming",
+      "description": "《明日方舟》令/温蒂/琴柳原案、无轮廓色块拼接与东方古典气韵",
+      "masterpiece": "《明日方舟》（令、温蒂、琴柳、诗怀雅等数十位干员与大量皮肤）",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "令",
+        "温蒂",
+        "琴柳",
+        "色块",
+        "东方古典",
+        "高对比",
+        "方遒卷"
+      ]
+    },
+    {
+      "id": "huanxiang_heitu",
+      "name": "Huanxiang Heitu",
+      "cnName": "幻象黑兔",
+      "waiTag": "huanxiang_heitu",
+      "animaTag": "@huanxiang heitu",
+      "description": "《明日方舟》夕/能天使原案、神魔幻想华美与精致装饰细节",
+      "masterpiece": "《明日方舟》（夕、能天使）、《少女前线》画师",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "夕",
+        "能天使",
+        "幻想",
+        "华美",
+        "神魔",
+        "装饰"
+      ]
+    },
+    {
+      "id": "liduke",
+      "name": "Liduke",
+      "cnName": "小日子",
+      "waiTag": "liduke",
+      "animaTag": "@liduke",
+      "description": "《明日方舟》森蚺/波登可原案、柔和半厚涂与细腻温暖光感",
+      "masterpiece": "《明日方舟》（森蚺、波登可）",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "森蚺",
+        "波登可",
+        "厚涂",
+        "柔和",
+        "治愈"
+      ]
+    },
+    {
+      "id": "alchemaniac",
+      "name": "alchemaniac",
+      "cnName": "alchemaniac",
+      "waiTag": "alchemaniac",
+      "animaTag": "@alchemaniac",
+      "description": "《明日方舟》斯卡蒂原案、冷调忧郁氛围与深海主题",
+      "masterpiece": "《明日方舟》（斯卡蒂）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "斯卡蒂",
+        "冷色调",
+        "忧郁",
+        "海洋",
+        "氛围"
+      ]
+    },
+    {
+      "id": "asano_kyoji",
+      "name": "Asano Kyoji",
+      "cnName": "浅野恭司",
+      "waiTag": "asano_kyoji",
+      "animaTag": "@asano kyoji",
+      "description": "《进击的巨人》第1-3季总作监与角色设计、标志性深黑重轮廓线与强动态张力",
+      "masterpiece": "《进击的巨人》第1-3季动画角色设计与总作画监督、《PSYCHO-PASS 心理测量者》",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "进击的巨人",
+        "三笠",
+        "艾伦",
+        "兵长",
+        "利威尔",
+        "总作监",
+        "wit studio",
+        "霸权社",
+        "硬朗线条"
+      ]
+    },
+    {
+      "id": "isayama_hajime",
+      "name": "Isayama Hajime",
+      "cnName": "谏山创",
+      "waiTag": "isayama_hajime",
+      "animaTag": "@isayama hajime",
+      "description": "《进击的巨人》漫画原作者、深刻情感张力与史诗级绝望与坚毅神态",
+      "masterpiece": "《进击的巨人》（Attack on Titan）原作漫画",
+      "category": "grand",
+      "verification": "curated",
+      "keywords": [
+        "进击的巨人",
+        "谏山创",
+        "原作",
+        "漫画",
+        "绝望感",
+        "史诗感",
+        "眼神张力"
+      ]
+    },
+    {
+      "id": "yokoyari_mengo",
+      "name": "Yokoyari Mengo",
+      "cnName": "横枪萌果",
+      "waiTag": "yokoyari_mengo",
+      "animaTag": "@yokoyari mengo",
+      "description": "《我推的孩子》漫画作画、水润晶莹星眸与细腻情绪表现力",
+      "masterpiece": "《【我推的孩子】》（Oshi no Ko）漫画作画、《人渣的本愿》原作",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "我推的孩子",
+        "星野爱",
+        "黑川茜",
+        "有马加奈",
+        "星星眼",
+        "横枪",
+        "水润",
+        "细腻"
+      ]
+    },
+    {
+      "id": "wei_at_w",
+      "name": "Wei@W",
+      "cnName": "唯@W",
+      "waiTag": "wei_at_w",
+      "animaTag": "@wei at w",
+      "description": "《明日方舟》主美与核心角色设计、机能机甲概念与利落冷艳气质",
+      "masterpiece": "《明日方舟》（阿米娅、陈、佩丽卡等核心角色设计与世界观视觉监修）",
+      "category": "cinematic",
+      "verification": "curated",
+      "keywords": [
+        "明日方舟",
+        "终末地",
+        "唯@W",
+        "主美",
+        "机能风",
+        "佩丽卡",
+        "伊冯",
+        "概念设计"
+      ]
+    },
+    {
+      "id": "yabuki_kentarou",
+      "name": "Yabuki Kentaro",
+      "cnName": "矢吹健太朗",
+      "waiTag": "yabuki_kentarou",
+      "animaTag": "@yabuki kentarou",
+      "description": "《出包王女》《妖幻三重奏》原案、唯美通透赛璐珞与极清甜细腻线条",
+      "masterpiece": "《出包王女》、《出包王女 Darkness》、《妖幻三重奏》、《黑猫》",
+      "category": "pure",
+      "verification": "curated",
+      "keywords": [
+        "出包王女",
+        "妖幻三重奏",
+        "黑猫",
+        "透肉黑丝",
+        "通透肌肤",
+        "清透少女",
+        "娇羞"
+      ]
+    }
+  ]
+}

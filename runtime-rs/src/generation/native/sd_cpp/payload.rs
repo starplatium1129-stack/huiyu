@@ -277,7 +277,8 @@ pub(super) async fn execute_image(
     let data = &request["input"];
     let model_id = data["modelId"].as_str().unwrap_or("");
     let h3_image = model_id == "minimax-h3-image-q4";
-    let buffer_png = matches!(spec["family"].as_str(), Some("anima" | "moss-image"));
+    let is_anima = spec["family"] == "anima";
+    let buffer_png = matches!(spec["family"].as_str(), Some("anima" | "moss-image" | "qwen-image"));
     set_stage(job, "preparing_image").await;
 
     let mut source_paths: Vec<PathBuf> = Vec::new();
@@ -304,9 +305,10 @@ pub(super) async fn execute_image(
     let cancel_img = cancel.clone();
     let clipseg = inner.native.clipseg.clone();
     let use_worker = server.uses_worker();
-    let (refs, mut composite, raw_input) = tokio::task::spawn_blocking(move || -> Result<_> {
+    let (refs, mut composite, raw_input, raw_refs) = tokio::task::spawn_blocking(move || -> Result<_> {
         let mut encoded = Vec::with_capacity(source_paths.len());
         let mut raw_input = None;
+        let mut raw_refs = Vec::new();
         let mut composite = None;
         for (index, source) in source_paths.into_iter().enumerate() {
             if cancel_img.is_cancelled() {
@@ -335,13 +337,17 @@ pub(super) async fn execute_image(
                 image
             };
             if use_worker {
-                if index != 0 { return Err(protocol_error()); }
-                raw_input = Some(prepared.into_rgb8());
+                if is_anima {
+                    if index != 0 { return Err(protocol_error()); }
+                    raw_input = Some(prepared.into_rgb8());
+                } else {
+                    raw_refs.push(prepared.into_rgb8());
+                }
             } else {
                 encoded.push(encode_fast_png(&prepared)?);
             }
         }
-        Ok((encoded, composite, raw_input))
+        Ok((encoded, composite, raw_input, raw_refs))
     })
     .await
     .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "关键帧参考图预处理失败"))??;
@@ -351,7 +357,7 @@ pub(super) async fn execute_image(
     // washes out chroma/contrast across the full frame (verified MAE=10.78 on identical latents).
     let untile_anima = server.identity.placement == WeightPlacement::AnimaResident;
     let mut payload = image_payload(request, spec, refs, loras, untile_anima)?;
-    if use_worker && (raw_input.is_some() || composite.is_some()) {
+    if use_worker && is_anima && (raw_input.is_some() || composite.is_some()) {
         // This is image-conditioned even though no encoded image is in the JSON.
         payload["sample_params"].as_object_mut().ok_or_else(protocol_error)?.remove("custom_sigmas");
         payload["strength"] = data["denoisingStrength"].clone();
@@ -362,7 +368,7 @@ pub(super) async fn execute_image(
         #[cfg(windows)]
         {
             super::worker::execute(inner, server, job, request, spec, output, &mut payload,
-                raw_input, composite, standalone_upscale, sharpen_anima, cancel).await?
+                raw_input, raw_refs, composite, standalone_upscale, sharpen_anima, cancel).await?
         }
         #[cfg(not(windows))]
         unreachable!()
@@ -573,8 +579,7 @@ pub(super) fn escape_moss_literal_prompt(prompt: &str) -> String {
 
 /// Fast (<1 ms) strided RGB detector for catastrophic neon-green high-TV corruption caused by
 /// rare upstream ggml-cuda fusion blowups during Qwen3.5-9B text encoding on MOSS.
-pub(super) fn moss_output_corrupted(image: &DynamicImage) -> bool {
-    let rgb = image.to_rgb8();
+pub(super) fn moss_rgb_corrupted(rgb: &image::RgbImage) -> bool {
     let (w, h) = rgb.dimensions();
     if w < 16 || h < 16 {
         return false;
@@ -609,6 +614,10 @@ pub(super) fn moss_output_corrupted(image: &DynamicImage) -> bool {
     let clip_ratio = clipped as f64 / samples as f64;
     let mean_tv = tv_sum as f64 / tv_pairs as f64;
     neon_green_ratio >= 0.12 && clip_ratio >= 0.15 && mean_tv >= 12.0
+}
+
+pub(super) fn moss_output_corrupted(image: &DynamicImage) -> bool {
+    moss_rgb_corrupted(&image.to_rgb8())
 }
 
 pub(super) enum ImagePassOutput {

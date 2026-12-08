@@ -7,16 +7,14 @@ import type {
   DirectorControlValues, CastFormation, CastMember, CharKey, Selections,
 } from '@/types/prompt'
 import { sanitizeOutfitOverride, wardrobeTokens } from '@/utils/wardrobeContent'
-import { usePromptCatalogData } from './usePromptCatalogData'
-import type { StoryOrigin } from '@/types/scene'
+import type { Scene, StoryOrigin } from '@/types/scene'
 import { usePromptDraft } from '@/composables/prompt/usePromptDraft'
-import { usePromptSceneFilters } from '@/composables/prompt/usePromptSceneFilters'
 import { usePromptArtworkHistory } from '@/composables/prompt/usePromptArtworkHistory'
 import { activeRandomVariation, randomVariationContext, sceneStyleBaseline, withoutRandomOutfit } from '@/utils/randomVariationContext'
 import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
 import { DIRECTOR_CONTROL_KEYS, restoreDirectorSources, sceneDirectorSources } from '@/utils/promptPrimitives'
 import { defineStore } from 'pinia'
-import { ref, reactive, computed, watch } from 'vue'
+import { ref, reactive, computed, watch, nextTick, type Ref } from 'vue'
 import { useSceneStore } from '@/stores/sceneStore'
 import { usePromptTags } from '@/composables/prompt/usePromptTagTools'
 import { parsePromptScenes, parsePromptCharacters, parsePromptLoras, parsePromptTags } from '@/utils/promptCatalog'
@@ -70,6 +68,79 @@ const toast = useToast()
 export { CHAR_PROMPT } from '@/config/promptConstants'
 
 export type { CharKey, HistoryEntry } from '@/types/prompt'
+
+function usePromptSceneFilters(scenes: Readonly<Ref<Scene[]>>, char: Readonly<Ref<CharKey>>) {
+  const focusMode = ref(false)
+  const directorMode = ref<'basic' | 'pro'>('basic')
+  const sceneSearch = ref('')
+  const sceneTheme = ref('all')
+
+  const scopedScenes = computed(() => {
+    let list = scenes.value
+    if (char.value !== 'triad') {
+      list = list.filter(s => !s.char || s.char === char.value || s.char === 'both')
+    }
+    if (sceneTheme.value && sceneTheme.value !== 'all') {
+      list = list.filter(s => s.category === sceneTheme.value || (s.series && s.series.includes(sceneTheme.value)))
+    }
+    return list
+  })
+
+  const searching = computed(() => !!sceneSearch.value.trim())
+  const searchDocuments = computed(() => searching.value ? new Map(scenes.value.map(scene => [scene,
+    [scene.title || '', scene.story || '', ...(scene.tags || [])].map(text => text.toLowerCase()),
+  ])) : null)
+  watch(searching, active => { if (!active) void searchDocuments.value }, { flush: 'sync' })
+
+  const filteredScenes = computed(() => {
+    const list = scopedScenes.value, keyword = sceneSearch.value.trim().toLowerCase()
+    if (!keyword) return list
+    const documents = searchDocuments.value
+    return list.filter(scene => documents?.get(scene)?.some(text => text.includes(keyword)))
+  })
+
+  return { focusMode, directorMode, sceneSearch, sceneTheme, filteredScenes }
+}
+
+function usePromptCatalogData(sceneStore: ReturnType<typeof useSceneStore>, applyModelProfile: () => void) {
+  const modelProfiles = ref<ModelProfile[]>([])
+  const dataReady = ref(false)
+  const dataLoading = ref(false), dataError = ref('')
+  let dataRequest: Promise<void> | null = null
+  let dataRequestVersion = -1
+  watch(() => sceneStore.version, () => {
+    const requested = dataReady.value || dataLoading.value
+    dataReady.value = false; modelProfiles.value = []
+    if (requested) void nextTick().then(() => loadData()).catch(() => {})
+  }, { flush: 'sync' })
+
+  function loadData(): Promise<void> {
+    const version = sceneStore.version
+    if (dataRequest && dataRequestVersion === version) return dataRequest
+    dataRequestVersion = version
+    const current = () => version === sceneStore.version
+    const check = () => { if (!current()) throw new Error('创作资料来源已更新，请重新读取。') }
+    dataReady.value = false; dataLoading.value = true
+    dataRequest = (async () => {
+      try {
+        await sceneStore.loadDrawingCatalog()
+        check()
+        const { parsePresetCatalog, fillMissingModelProfiles } = await import('@/utils/modelProfileDefaults')
+        const catalog = parsePresetCatalog(sceneStore.presets)
+        const profiles = await fillMissingModelProfiles(catalog.modelProfiles)
+        check()
+        modelProfiles.value = profiles
+        applyModelProfile()
+        dataError.value = ''; dataReady.value = true
+      } catch (cause) {
+        if (current()) dataError.value = '创作资料暂时无法读取，请检查连接后重试。'
+        throw cause
+      } finally { if (current()) { dataLoading.value = false; dataRequest = null } }
+    })()
+    return dataRequest
+  }
+  return { modelProfiles, dataReady, dataLoading, dataError, loadData }
+}
 
 const PROMPT_MAP_EMOTION: Record<string, string> = Object.fromEntries(EMOTION.map(item => [item.id, item.prompt || '']))
 

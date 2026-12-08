@@ -70,6 +70,8 @@
         <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('goVideo')"><ArchiveIcon name="play" /><span>生成短片</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
         <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('addToShots')"><ArchiveIcon name="gallery" /><span>加入分镜</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
         <button v-if="shotsPending > 0" class="btn btn-quiet image-tool-action" type="button" :disabled="transferBusy" @click="$emit('goShots')"><ArchiveIcon name="play" /><span>查看分镜短片</span><small>{{ shotsPending }} 个分镜</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="displayResultUrl && canSetRoomBackground" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" @click="$emit('setRoomBackground')"><ArchiveIcon name="image" /><span>设为房间背景</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="displayResultUrl" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" @click="$emit('goChatWithResult')"><ArchiveIcon name="chat" /><span>带图去角色房间</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
       </div>
     </section>
   </div>
@@ -99,6 +101,7 @@ const props = defineProps<{
   interrogateAssist: boolean
   interrogateError: string | null
   displayResultUrl: string
+  characterId?: string
   drawEngine: string
   inpaintOriginalUrl: string | null
   inpaintCompareActive: boolean
@@ -108,6 +111,7 @@ const props = defineProps<{
 const readiness = useInterrogateReadiness(true)
 const drawing = useDrawingNavigation()
 const supportsContinuation = computed(() => props.drawEngine === 'anima' || props.drawEngine === 'sd')
+const canSetRoomBackground = computed(() => props.characterId === 'nene' || props.characterId === 'natsume')
 const loadComposition = () => import('@/components/AnimaCompositionLauncher.vue')
 const compositionLauncher = useDeferredToolLauncher(
   loadComposition,
@@ -139,6 +143,8 @@ defineEmits<{
   goVideo: []
   addToShots: []
   goShots: []
+  setRoomBackground: []
+  goChatWithResult: []
 }>()
 </script>
 

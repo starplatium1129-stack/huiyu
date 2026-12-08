@@ -348,13 +348,13 @@ ConvRot 已预留 2560 和 10240 宽度。旧宽度仍限制在 3 GiB，新宽�
 | 预览换高清图时的空白帧 | 0 | 0 |
 | 解码区间超过 50 ms 的主线程任务 | 0 | 0 |
 
-个别停止后的下一帧回调约为 163 ms。以上是界面和解码测量，GPU 停止耗时另计。两组契约共 11 个用例，覆盖乱序预览、取消后重启、回执丢失和空清单等情况。`npm run wf -- check --all` 的 15 项检查和 `npm run build` 均通过。 [绘图反馈契约](../../scripts/contracts/drawing-feedback.test.ts) · [绘图停止契约](../../scripts/contracts/drawing-stop.test.ts)
+个别停止后的下一帧回调约为 163 ms。以上是界面和解码测量，GPU 停止耗时另计。[绘图停止契约](../../scripts/contracts/drawing-stop.test.ts)
 
 #### 待验收与收尾
 
 - **已补齐（2026-12-08）**：
   - 批量任务在持续断线（连续 3 次观察失败）后进入“待核对”，保留原批次身份，恢复连接后继续查询不重复建单（[批量断线契约](../../scripts/contracts/batch-disconnect.test.ts)）。
-  - 补齐切模型与恢复默认参数在忙态下的状态机防误触守卫、快速切预设/切模型期间的异步状态回包线性化，以及队列持久化/删除失败回滚与 Live2D 按需扩展解析契约（[绘图交互契约](../../scripts/contracts/drawing-interactions.test.ts)），四组前端契约共 16/16 通过。
+  - 补齐切模型与恢复默认参数在忙态下的状态机防误触守卫、快速切预设/切模型期间的异步状态回包线性化，以及队列持久化/删除失败回滚与 Live2D 按需扩展解析。
   - 补齐 Live2D 内置角色包按需扩展的前端缺失/异常提示与一键下载入口（[Live2D 扩展提示](../../src/components/Live2DExtensionNotice.vue)），并修正 `AnimaQuickPanel` 中 Anima `sd.cpp` 缓存名称为 `TeaCache`。
 - **仍待人工桌面实测**：
   - 在桌面 WebView2 下复测 MOSS、Qwen、UltraSharp 换图和显存不足回退，并验证资源下载中途断线后的恢复。

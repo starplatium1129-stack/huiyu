@@ -132,6 +132,7 @@ mod tests {
             output: [8, 4],
             input: Some([9, 4]),
             mask: false,
+            ref_images: Vec::new(),
         };
         let mut parent = Mapping::map(&frame, true).unwrap();
         assert!(Mapping::map(&frame, true).is_err());

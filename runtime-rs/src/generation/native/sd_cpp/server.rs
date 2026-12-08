@@ -776,10 +776,12 @@ pub(super) async fn spawn_server(
     if let Some(job) = job { set_stage(job, "fingerprint").await; }
     let installed_variant = installed_variant.clone();
     #[cfg(windows)]
-    let use_worker = !is_wan && !identity.text_encoder_cpu
+    let use_worker = !is_wan
         && (!identity.has_loras || !identity.anima_loras.is_empty())
         && matches!(installed_variant.runtime_id.as_str(), "sdcpp-master-1199-6f3aac6-cuda12" | "sdcpp-master-1199-6f3aac6-vulkan")
-        && adapters::model(&identity.model_id).is_some_and(|spec| spec["family"] == "anima")
+        && adapters::model(&identity.model_id).is_some_and(|spec| {
+            matches!(spec["family"].as_str(), Some("anima" | "moss-image" | "qwen-image"))
+        })
         && std::env::var_os("AICS_SDCPP_WORKER").as_deref() != Some(std::ffi::OsStr::new("0"));
     #[cfg(not(windows))]
     let use_worker = false;

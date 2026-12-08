@@ -17,6 +17,7 @@ import {
   type CompanionReminder, createCompanionEventDetector, EVENT_NOTIFY_TITLE, EVENT_ROUTE,
   type CompanionDetectedEvent, type CompanionTaskSnapshot,
 } from '@/utils/companionBehavior'
+import { buildStudioReactionLine, subscribeStudioLiveEvents } from '@/utils/studioLiveBridge'
 import { COMPANION_BEHAVIOR_KEY } from '@/utils/storageKeys'
 
 interface PerformanceDeps {
@@ -179,6 +180,7 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
   const pageVisible = ref(!document.hidden)
   const paused = () => !pageVisible.value || !desktopWindowVisible()
   let stopVisibility: (() => void) | undefined
+  let stopStudioLive: (() => void) | undefined
   const behaviorPoll = usePolling({ intervalMs: 30_000, immediate: false, paused, tick: runBehaviorTick })
   const eventPoll = usePolling({ intervalMs: 30_000, paused, tick: pollCompanionEvents })
   watch(paused, hidden => {
@@ -374,6 +376,17 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
     dnd.value = behavior.config().dnd
     window.addEventListener('storage', onBehaviorStorage)
     stopVisibility = observeWindowVisibility(value => { pageVisible.value = value })
+    stopStudioLive = subscribeStudioLiveEvents(studioEvent => {
+      if (!alive || !desktopWindowVisible() || !behaviorEnabled.value || dnd.value || behavior.inQuietHours()) return
+      eventLineOffset += 1
+      const eventKind: CompanionDetectedEvent = studioEvent.kind === 'inspiration-rolled' ? 'studio-inspiration' : 'image-ready'
+      const line = buildStudioReactionLine(activeChar.value, studioEvent, eventLineOffset)
+      const reminder = behavior.noteEvent(eventKind, line)
+      if (reminder) {
+        syncReminders()
+        if (desktopBridge) void Promise.resolve(desktopBridge.notify(EVENT_NOTIFY_TITLE[eventKind], line)).catch(() => {})
+      }
+    })
     behaviorPoll.start()
     eventPoll.start()
     syncReminders()
@@ -384,6 +397,7 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
     alive = false
     stopSource()
     stopVisibility?.()
+    stopStudioLive?.()
     eventPollController?.abort()
     window.removeEventListener('storage', onBehaviorStorage)
     eventPollController = null

@@ -34,9 +34,10 @@ use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 use windows_sys::Win32::System::Pipes::GetNamedPipeClientProcessId;
 
-pub(super) use pipeline::execute;
+pub(super) use pipeline::{execute, execute_single_ref};
 const MAX_CONTROL: usize = 4 * 1024 * 1024;
 const MAX_PREVIEW: usize = 512 * 1024;
+const MAX_REF_IMAGES: usize = 8;
 const PREFIX: &str = r"\\.\pipe\huiyu-anima-";
 
 fn closed() -> ApiError {
@@ -63,8 +64,13 @@ impl Launch {
         model_args: Option<&str>,
         lora_dir: Option<&Path>,
     ) -> Result<Self> {
+        let backend_arg = if identity.text_encoder_cpu {
+            format!("{},te=cpu", identity.backend)
+        } else {
+            identity.backend.clone()
+        };
         let mut context = json!({
-            "backend": identity.backend, "rng_type":"cpu", "flash_attn_mode":"on", "enable_mmap":true,
+            "backend": backend_arg, "rng_type":"cpu", "flash_attn_mode":"on", "enable_mmap":true,
         });
         for (flag, key) in [
             ("diffusion-model", "diffusion_model_path"),
@@ -74,8 +80,21 @@ impl Launch {
             let path = &components.get(flag).ok_or_else(protocol_error)?.0;
             context[key] = json!(crate::file_paths::absolute(path)?);
         }
-        if identity.placement == WeightPlacement::AnimaResident {
+        for (flag, key) in [
+            ("tokenizer", "tokenizer"),
+            ("llm-vision", "llm_vision_path"),
+            ("llm_vision", "llm_vision_path"),
+        ] {
+            if let Some((path, _)) = components.get(flag) {
+                context[key] = json!(crate::file_paths::absolute(path)?);
+            }
+        }
+        if identity.placement.resident() {
             context["eager_load"] = json!(true);
+        } else if identity.placement == WeightPlacement::MossStaged {
+            // Reclaim the text encoder when the DiT needs its memory while keeping
+            // mmap streaming without forced disk-only offload.
+            context["max_vram"] = json!(format!("{}={}", identity.backend, identity.budget_gib));
         } else {
             context["params_backend"] = json!("disk");
             context["disable_prefetch"] = json!(true);
@@ -87,8 +106,13 @@ impl Launch {
             }
             context["linear_type"] = json!("dit=i8");
         }
-        if identity.int8_fused || identity.placement.resident() {
+        if identity.placement != WeightPlacement::Disk || identity.int8_fused {
             context["conditioning_cache_size"] = json!(4);
+        }
+        if identity.backend.starts_with("cuda")
+            && super::server::should_use_sage_attn(&identity.model_id)
+        {
+            context["sage_attn"] = json!(true);
         }
         if let Some(args) = model_args {
             context["model_args"] = json!(args);
@@ -118,6 +142,8 @@ struct Frame {
     output: [u32; 2],
     input: Option<[u32; 2]>,
     mask: bool,
+    #[serde(default)]
+    ref_images: Vec<[u32; 2]>,
 }
 
 fn pixels([w, h]: [u32; 2]) -> io::Result<usize> {
@@ -133,8 +159,21 @@ impl Frame {
         if self.mask && self.input != Some(self.output) {
             return Err(invalid());
         }
-        let input = self.input.map(pixels).transpose()?.unwrap_or(0);
-        Ok(out.max(input * if self.mask { 4 } else { 3 }))
+        if !self.ref_images.is_empty() && (self.input.is_some() || self.mask || self.ref_images.len() > MAX_REF_IMAGES) {
+            return Err(invalid());
+        }
+        let input_bytes = if !self.ref_images.is_empty() {
+            let mut total = 0usize;
+            for &dims in &self.ref_images {
+                total = total
+                    .checked_add(pixels(dims)? * 3)
+                    .ok_or_else(invalid)?;
+            }
+            total
+        } else {
+            self.input.map(pixels).transpose()?.unwrap_or(0) * if self.mask { 4 } else { 3 }
+        };
+        Ok(out.max(input_bytes))
     }
 }
 
@@ -242,12 +281,16 @@ impl Client {
         job: Option<&Arc<Job>>,
         payload: &Value,
         input: Option<&RgbImage>,
+        ref_images: &[RgbImage],
         mask: Option<&GrayImage>,
         cancel: &CancellationToken,
     ) -> Result<Output> {
         self.clean_cancel = false;
         if cancel.is_cancelled() {
             return Err(closed());
+        }
+        if !ref_images.is_empty() && (input.is_some() || mask.is_some() || ref_images.len() > MAX_REF_IMAGES) {
+            return Err(protocol_error());
         }
         let side = |key: &str| {
             payload[key]
@@ -260,17 +303,27 @@ impl Client {
             output: [side("width")?, side("height")?],
             input: input.map(|i| i.dimensions().into()),
             mask: mask.is_some(),
+            ref_images: ref_images.iter().map(|i| i.dimensions().into()).collect(),
         };
         if mask.is_some_and(|m| Some(m.dimensions().into()) != frame.input) {
             return Err(protocol_error());
         }
         let [width, height] = frame.output;
         let mut map = Mapping::map(&frame, true)?;
-        if let Some(image) = input {
-            map.write(0, image.as_raw())?;
-        }
-        if let Some(mask) = mask {
-            map.write(pixels(frame.output)? * 3, mask.as_raw())?;
+        if !ref_images.is_empty() {
+            let mut offset = 0usize;
+            for image in ref_images {
+                let raw = image.as_raw();
+                map.write(offset, raw)?;
+                offset += raw.len();
+            }
+        } else {
+            if let Some(image) = input {
+                map.write(0, image.as_raw())?;
+            }
+            if let Some(mask) = mask {
+                map.write(pixels(frame.output)? * 3, mask.as_raw())?;
+            }
         }
         let request = encode(&Request {
             frame,
@@ -316,8 +369,8 @@ impl Client {
                 self.clean_cancel = matches!(tokio::time::timeout(Duration::from_millis(350),work).await, Ok(Ok(_)));
                 return Err(closed());
             }
-            result = &mut work => result.map_err(|err| ApiError::new(502,"NATIVE_WORKER_FAILED",format!("Anima 推理进程异常退出或返回错误（{err}）")))?,
-            _=tokio::time::sleep(Duration::from_secs(40*60)) => return Err(ApiError::new(504,"NATIVE_TIMEOUT","Anima 推理超时")),
+            result = &mut work => result.map_err(|err| ApiError::new(502,"NATIVE_WORKER_FAILED",format!("原生推理进程异常退出或返回错误（{err}）")))?,
+            _=tokio::time::sleep(Duration::from_secs(40*60)) => return Err(ApiError::new(504,"NATIVE_TIMEOUT","原生推理超时")),
         }.ok_or_else(closed)?;
         let bytes = map.read(0, pixels([width, height])? * 3)?.to_vec();
         Ok(Output {
@@ -379,11 +432,11 @@ mod tests {
         let token = CancellationToken::new();
         let payload = json!({"width": 8, "height": 4});
         let parent = async {
-            let first = client.generate(None, &payload, None, None, &token).await;
+            let first = client.generate(None, &payload, None, &[], None, &token).await;
             assert_eq!(first.err().unwrap().code, "ABORT_ERR");
             assert!(client.clean_cancel);
             let next = client
-                .generate(None, &payload, None, None, &CancellationToken::new())
+                .generate(None, &payload, None, &[], None, &CancellationToken::new())
                 .await
                 .unwrap();
             assert!(!client.clean_cancel);
@@ -429,11 +482,26 @@ mod tests {
             output: [832, 1216],
             input: None,
             mask: true,
+            ref_images: Vec::new(),
         };
         assert!(frame.capacity().is_err());
         frame.input = Some([1216, 832]);
         assert!(frame.capacity().is_err());
         frame.input = Some(frame.output);
         assert_eq!(frame.capacity().unwrap(), 832 * 1216 * 4);
+
+        let mut ref_frame = Frame {
+            id: Uuid::new_v4(),
+            output: [512, 512],
+            input: None,
+            mask: false,
+            ref_images: vec![[768, 1024], [512, 512]],
+        };
+        assert_eq!(
+            ref_frame.capacity().unwrap(),
+            (768 * 1024 + 512 * 512) * 3
+        );
+        ref_frame.input = Some([512, 512]);
+        assert!(ref_frame.capacity().is_err());
     }
 }

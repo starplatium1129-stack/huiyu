@@ -1,10 +1,21 @@
-import type { ArtistStyleOption } from './artistStyles.ts'
-import { CURATED_STYLE_OPTIONS } from './artistStyleCatalogCurated.ts'
-import { FEATURE_STYLE_OPTIONS } from './artistStyleCatalogFeatures.ts'
-import { ARTIST_STYLE_OFFICIAL_OPTIONS } from './artistStyleCatalogOfficial.ts'
-import { ARTIST_STYLE_PROFILES, ARTIST_TRAIT_FILTERS, ARTIST_TRAIT_LABELS } from './artistStyleProfiles.ts'
+import type { ArtistStyleOption, ArtistStyleProfile, ArtistTraitId } from './artistStyles.ts'
+import catalogData from './artistStyleCatalogData.json' with { type: 'json' }
 
-export { ARTIST_TRAIT_FILTERS, ARTIST_TRAIT_LABELS }
+interface ArtistTraitFilterDef {
+  id: ArtistTraitId
+  label: string
+  group: 'rendering' | 'lighting' | 'linework'
+}
+
+export const ARTIST_TRAIT_FILTERS: readonly ArtistTraitFilterDef[] = Object.freeze(
+  catalogData.traitFilters as readonly ArtistTraitFilterDef[],
+)
+
+export const ARTIST_TRAIT_LABELS: Readonly<Record<ArtistTraitId, string>> = Object.freeze(
+  catalogData.traitLabels as Record<ArtistTraitId, string>,
+)
+
+const ARTIST_STYLE_PROFILES = catalogData.profiles as Readonly<Record<string, ArtistStyleProfile>>
 
 const BASE_ARTIST_STYLE_OPTIONS: readonly ArtistStyleOption[] = [
   {
@@ -18,9 +29,9 @@ const BASE_ARTIST_STYLE_OPTIONS: readonly ArtistStyleOption[] = [
     verification: 'style',
     keywords: ['碧蓝档案', '蔚蓝档案', 'blue archive'],
   },
-  ...CURATED_STYLE_OPTIONS,
-  ...FEATURE_STYLE_OPTIONS,
-  ...ARTIST_STYLE_OFFICIAL_OPTIONS,
+  ...(catalogData.curated as readonly ArtistStyleOption[]),
+  ...(catalogData.features as readonly ArtistStyleOption[]),
+  ...(catalogData.official as readonly ArtistStyleOption[]),
 ]
 
 export const ARTIST_STYLE_OPTIONS: readonly ArtistStyleOption[] = Object.freeze(
