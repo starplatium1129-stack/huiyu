@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_old_bookstore",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 80,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tokisaki_kurumi_old_bookstore",
     "title": "时崎狂三 · 旧书店午后",
@@ -31,17 +31,26 @@
       "afternoon",
       "medium_shot"
     ],
-    "promptProse": "Her left hand supports the album’s spine, right hand lifting one page; red and amber afternoon light crosses her ivory cuff and yellowed paper by the bookstore sill. Old clothbound books rest on the near sill, with a narrow aisle between shadowed shelves and a wooden ladder behind her.",
+    "promptProse": "Framed in a richly atmospheric eye-level medium shot beside the stained-glass window sill of an antique bookstore in the afternoon, Kurumi leans lightly against the sill supporting a yellowed art album spine in her left hand while lifting a page corner with her right, absorbed in quiet reflection. Slanted red and amber stained-glass light paints warm patches across her cuffs and pages while narrow shadowed shelves and a wooden ladder recede behind.",
     "promptTokens": [
-      "art book",
-      "stained glass",
-      "bookstore",
+      "vintage used bookstore",
+      "stained glass window sill",
+      "narrow bookshelf aisle",
+      "wooden library ladder",
+      "leaning by window sill",
+      "holding open art album",
+      "left hand supporting spine",
+      "right hand turning page",
+      "stacked clothbound books",
+      "looking down",
+      "quiet absorbed expression",
+      "afternoon",
+      "red and amber stained glass light",
+      "colored light patches",
+      "warm shelf shadows",
       "medium shot",
-      "open album",
-      "turning page",
-      "bookshelf",
-      "ladder",
-      "afternoon light"
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable captions"
@@ -51,6 +60,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left hand supports the spine while her right lifts one page."
+    "animaCaption": "In an eye-level medium shot by a vintage bookstore stained-glass window, she leans holding an open art album and turning a page as slanted red-and-amber afternoon light falls across her cuffs and pages."
   }
 }

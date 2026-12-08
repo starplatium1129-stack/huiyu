@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1705,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "id": "maomao_sfw_b9_01",
     "title": "猫猫 · 药房的调配",
@@ -16,7 +16,7 @@
     "action": "药房抽屉柜与工作台之间，猫猫核对封好的草药包与小秤，鼻尖沾着一点植物粉末",
     "timeOfDay": "日间",
     "lighting": "window_light",
-    "camera": "medium shot",
+    "camera": "three-quarter medium shot beside wooden apothecary workbench and herb drawers",
     "mood": "自然日常",
     "sceneTags": [
       "apothecary",
@@ -30,16 +30,25 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "She places a sealed herb packet on the balance and watches the beam in the pharmacy window light, plant powder on her nose.",
+    "promptProse": "Framed in a crisp three-quarter medium shot between tall wooden medicine drawers and the apothecary workbench, Maomao stands placing a sealed paper herb packet onto a brass balance scale, watching the beam intently with a smudge of plant powder on her nose. Soft daytime window light illuminates the tidy drawers, mortar, and dried herbs.",
     "promptTokens": [
-      "herb packets",
+      "apothecary",
+      "wooden medicine cabinet",
+      "wooden workbench",
+      "standing",
       "balance scale",
-      "medicine cabinet",
-      "pharmacy",
+      "herb packets",
+      "dried herbs",
       "placing packet",
-      "herbs",
+      "looking down",
+      "focused expression",
       "powder on nose",
-      "window light"
+      "daytime",
+      "soft window sunlight",
+      "warm wood tones",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable dosage",
@@ -54,6 +63,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She watches the balance beam after placing the sealed herb packet."
+    "animaCaption": "In a three-quarter medium shot at the apothecary workbench, she stands placing a sealed herb packet onto a balance scale, watching intently with plant powder on her nose in soft window daylight."
   }
 }

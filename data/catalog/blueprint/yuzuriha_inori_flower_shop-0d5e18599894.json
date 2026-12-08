@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_flower_shop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 332,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "yuzuriha_inori_flower_shop",
     "title": "楪祈 · 街角花店",
@@ -31,18 +31,26 @@
       "storefront_daylight",
       "medium_shot"
     ],
-    "promptProse": "Inori steadies the wrapped lilies with her left hand and rests her right on the counter, her face close to the petals in a quiet smile. Light from the front-left glass entrance shines through the thin white flowers above their green leaves; tall and short flower buckets line the wall behind her.",
+    "promptProse": "Framed in a luminous eye-level medium shot beside the wooden counter of a corner flower shop, Inori steadies a kraft-wrapped bouquet of white lilies with her left hand and rests her right lightly on the counter, leaning close to breathe in the petals with a quiet, tender smile. Crisp front-left daylight from the glass entrance glows through the translucent white petals while flower buckets line the wall behind.",
     "promptTokens": [
-      "lilies",
-      "bouquet",
-      "smelling flowers",
-      "hand on counter",
-      "flower shop",
-      "daylight",
-      "holding flowers",
-      "smile",
-      "window light",
-      "flower buckets"
+      "corner flower shop",
+      "wooden counter",
+      "wrapped white lilies",
+      "kraft paper bouquet",
+      "ribbon spool on counter",
+      "flower buckets along wall",
+      "standing",
+      "leaning gently toward flowers",
+      "left hand steadying bouquet",
+      "right hand on counter",
+      "smelling white lilies",
+      "quiet tender smile",
+      "daytime",
+      "front-left glass door daylight",
+      "green leaf reflections",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -54,6 +62,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her left hand steadies the lilies as her right rests on the counter."
+    "animaCaption": "In an eye-level medium shot at a sunlit corner flower shop counter, she steadies a wrapped bouquet of white lilies and leans gently to smell the petals with a quiet smile in front-left glass-door daylight."
   }
 }

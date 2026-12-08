@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_steps",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2409,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "bazett_fraga_mcremitz_steps",
     "characterId": "bazett_fraga_mcremitz",
@@ -16,21 +16,28 @@
     "action": "门后的灯还亮着，街上已经没有声音",
     "timeOfDay": "night",
     "lighting": "light from the church doorway",
-    "camera": "full body",
+    "camera": "atmospheric three-quarter full-body night shot on church steps backlit by warm doorway light",
     "mood": "沉着",
-    "promptProse": "Sitting on the wide stone steps outside a historic cathedral during a midday break, Bazett holds a paper-wrapped sandwich, watching city pedestrians in the adjacent park. Warm sunlight filters through autumn foliage, casting soft shadows across the granite stairs.",
+    "promptProse": "Framed in an atmospheric three-quarter full-body shot descending the quiet stone steps outside a church late at night, Bazett pauses to straighten her dark coat collar with a calm, stoic expression as the empty street sleeps below. Warm amber light spills from the open church doorway behind her, outlining her silhouette and the weathered granite steps against cool night shadows.",
     "promptTokens": [
-      "sitting on stairs",
-      "stone steps",
-      "holding sandwich",
-      "eating",
-      "park in background",
-      "autumn trees",
-      "afternoon sunlight",
-      "calm expression",
-      "medium shot"
+      "church stone steps",
+      "wooden church doorway",
+      "standing",
+      "walking down stairs",
+      "adjusting coat collar",
+      "looking to the side",
+      "calm stoic expression",
+      "quiet night street",
+      "night",
+      "warm doorway light",
+      "backlighting",
+      "long shadows",
+      "cool night shadows",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
-    "animaCaption": "Soft light from the church reveals her face and the stone steps.",
+    "animaCaption": "In a three-quarter full-body night shot on stone church steps, she walks down straightening her coat collar with a calm expression as warm light from the church doorway illuminates her silhouette against the quiet dark street.",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -39,6 +46,17 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "church_steps",
+      "night",
+      "standing",
+      "walking_down_stairs",
+      "adjusting_collar",
+      "calm_expression",
+      "doorway_light",
+      "shadows",
+      "full_body"
+    ]
   }
 }

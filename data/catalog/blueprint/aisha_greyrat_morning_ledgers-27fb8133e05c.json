@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_morning_ledgers",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 484,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "aisha_greyrat_morning_ledgers",
     "title": "爱夏·晨光中的账目核对",
@@ -14,7 +14,7 @@
     "timeOfDay": "清晨",
     "lighting": "温暖的窗边晨光",
     "mood": "专注而从容",
-    "camera": "medium shot",
+    "camera": "three-quarter medium shot across sunlit study desk framing ledger, quill, and raised eyebrow",
     "category": "日常",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,18 +25,25 @@
       "fantasy"
     ],
     "description": "晨光从书桌左侧照入。爱夏坐在桌后，左手压住摊开的账册，右手的羽毛笔停在刚圈出的数字上，眉梢微挑。深褐连衣裙与白色围裙保持整齐；前景的收据束与后方的分类书架交代宅邸事务，焦点落在脸、笔尖和账页之间。",
-    "promptProse": "Her left hand holds the ledger flat; the right-hand quill pauses over a circled entry as her eyebrow lifts. Morning light from the left crosses the page and receipt bundles in the foreground, with sorted bookshelves behind her.",
+    "promptProse": "Framed in a crisp three-quarter medium shot behind a wooden study desk at dawn, Aisha sits pressing an open manor ledger flat with her left hand while pausing her quill above a circled figure, one eyebrow subtly lifted. Warm morning light streams from the left window across bundled receipts and neatly ordered bookshelves behind her.",
     "promptTokens": [
-      "ledger",
-      "quill",
-      "desk",
-      "morning",
-      "writing",
+      "manor study",
+      "wooden desk",
+      "sitting",
+      "open ledger",
       "holding quill",
+      "writing",
       "raised eyebrow",
-      "receipt",
-      "bookshelf",
-      "window light"
+      "focused expression",
+      "looking down",
+      "paper receipts",
+      "bookshelves",
+      "early morning",
+      "warm morning window light",
+      "soft side lighting",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
@@ -47,6 +54,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Her left hand holds the ledger flat while the quill pauses above an entry."
+    "animaCaption": "In a three-quarter medium shot at the morning study desk, she sits holding an open ledger flat with her quill paused over an entry, eyebrow slightly lifted in warm side window light."
   }
 }

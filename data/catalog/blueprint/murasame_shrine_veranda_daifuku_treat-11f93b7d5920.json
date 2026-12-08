@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_shrine_veranda_daifuku_treat",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1120,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "action": "双膝并拢端坐在走廊坐垫上，双手捧着草莓大福小口品尝，嘴角沾粉，眼神陶醉",
     "camera": "medium shot, seated eye-level, intimate cozy framing",
@@ -20,22 +20,25 @@
     "mood": "治愈甜美",
     "negativeTokens": [],
     "outfitId": "shrine_veranda_yukata",
-    "promptProse": "Murasame holds the strawberry daifuku in both hands, smiling with flour at the corner of her mouth while the sword rests against a nearby post. Slanting sunlight enters below the eaves, with soft reflected light from the garden pond.",
+    "promptProse": "Framed in a cozy seated eye-level medium shot on the wooden veranda of the shrine overlooking a sunlit garden pond, Murasame kneels neatly on a floor cushion cradling a soft white strawberry daifuku in both hands with a dab of rice flour at her lip and eyes curved in pure bliss, her sacred blade resting against a nearby wooden pillar. Warm afternoon sunlight slants beneath the eaves.",
     "promptTokens": [
+      "japanese shrine veranda",
+      "wooden floor",
+      "floor cushion",
       "kneeling",
-      "daifuku",
-      "rice flour",
-      "cushion",
-      "veranda",
-      "garden",
-      "afternoon",
-      "holding daifuku",
+      "holding strawberry daifuku",
       "both hands",
-      "smile",
-      "flour on mouth",
-      "sword against post",
-      "sunlight",
-      "pond reflections"
+      "rice flour on mouth",
+      "blissful closed-eye smile",
+      "katana leaning against pillar",
+      "hanging wind chime",
+      "garden pond background",
+      "afternoon",
+      "warm slanted sunlight",
+      "soft water reflections",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -53,6 +56,6 @@
     "title": "丛雨 · 神社回廊的草莓大福小憩",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The sword rests against a nearby post beside the strawberry daifuku."
+    "animaCaption": "In a cozy seated eye-level medium shot on a wooden shrine veranda, she kneels cradling a strawberry daifuku in both hands with a dab of flour at her lip and a blissful smile in warm slanted afternoon sunlight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1375,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "asada_shino_sfw_b6_03",
     "title": "朝田诗乃 · 杂志页间的熟悉名字",
@@ -28,18 +28,23 @@
       "store",
       "medium_shot"
     ],
-    "promptProse": "She keeps one finger between the magazine pages while her free hand adjusts her glasses. Shelf light falls across her restrained smile and the basket of yogurt and bread at her side.",
+    "promptProse": "Framed in a natural three-quarter medium shot beside the magazine rack of a quiet convenience store, Shino stands with a shopping basket of yogurt and bread looped over one arm, keeping a finger tucked between magazine pages while nudging her glasses up with a small restrained smile. Soft overhead and shelf lighting evenly illuminates the store aisle.",
     "promptTokens": [
       "convenience store",
-      "magazine",
-      "shopping basket",
-      "medium shot",
+      "magazine rack",
+      "standing",
+      "holding magazine",
       "adjusting glasses",
-      "hand on page",
-      "smile",
-      "store lighting",
-      "yogurt",
-      "bread"
+      "shopping basket",
+      "looking down",
+      "restrained slight smile",
+      "store aisle",
+      "afternoon",
+      "soft shelf lighting",
+      "warm indoor light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +55,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One finger marks the magazine page as her free hand adjusts her glasses."
+    "animaCaption": "In a three-quarter medium shot at a convenience store magazine rack, she stands with a shopping basket marking a page with one hand while adjusting her glasses with a small smile in soft store light."
   }
 }

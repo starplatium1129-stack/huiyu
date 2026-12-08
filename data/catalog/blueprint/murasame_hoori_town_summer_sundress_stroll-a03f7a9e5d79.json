@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_hoori_town_summer_sundress_stroll",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1121,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "action": "单手压草帽回眸张望，吊带裙摆随风摇曳，脸上带着探索小镇的好奇神采",
     "camera": "cowboy shot, slight low angle, vibrant street depth",
@@ -20,16 +20,24 @@
     "mood": "明媚活泼",
     "negativeTokens": [],
     "outfitId": "modern_dress",
-    "promptProse": "Murasame holds her straw hat and looks toward a stall beside the old inns; willow-filtered sunlight dapples the path and hot-spring steam.",
+    "promptProse": "Captured in a breezy slightly low cowboy shot along the stone-paved main street of a mountain hot spring town, Murasame strolls past wooden inns and swaying willow trees, steadying her straw hat brim with one hand while looking curiously toward a street stall with a bright smile. Crisp summer morning sunlight filters through willow leaves, catching rising thermal steam.",
     "promptTokens": [
-      "walking",
-      "willow",
       "hot spring town",
-      "summer",
-      "holding hat",
-      "looking at stall",
+      "cobblestone street",
+      "traditional inns",
+      "willow trees",
+      "walking",
+      "holding hat brim",
+      "curious bright smile",
+      "looking to the side",
+      "windblown hair",
+      "hot spring steam",
+      "summer morning",
       "dappled sunlight",
-      "steam"
+      "fresh greenery",
+      "cowboy shot",
+      "slightly low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,6 +53,6 @@
     "title": "丛雨 · 穗织温泉街的薄荷洋装漫步",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She looks toward the stall beside the old inns while holding her hat."
+    "animaCaption": "In a slightly low cowboy shot on a cobblestone hot spring street, she strolls past wooden inns and willows steadying her straw hat with a curious smile amid dappled summer sunlight and light steam."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_spring_cafe_date",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19122,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_spring_cafe_date",
     "characterId": "tamamo_no_mae_fate",
@@ -36,19 +36,24 @@
       "romantic"
     ],
     "promptTokens": [
-      "close-up",
-      "upper body",
+      "riverside cafe",
       "by window",
-      "sitting at wooden cafe table",
-      "holding warm ceramic latte cup with both hands",
+      "wooden table",
+      "blooming cherry blossoms outside",
+      "sitting",
+      "cupping warm latte mug",
+      "both hands",
       "leaning slightly forward",
+      "sakura macarons on table",
+      "looking at viewer",
       "sweet adoring smile",
       "soft blush",
-      "looking at viewer",
-      "sakura macarons and dessert on table",
-      "blooming cherry blossoms along sunlit river outside window",
-      "soft warm afternoon sunlight",
-      "creamy shallow depth of field bokeh"
+      "spring afternoon",
+      "warm sunlit window",
+      "creamy bokeh",
+      "close-up",
+      "upper body",
+      "depth of field"
     ],
     "negativeTokens": [
       "kimono",
@@ -56,8 +61,8 @@
       "armor",
       "mirror"
     ],
-    "promptProse": "In an intimate sunlit close-up inside a riverside café during cherry blossom season, Tamamo-no-Mae sits by the bright window wearing her pastel-blush knit cardigan and ivory sundress. Cupping a warm ceramic latte mug in both hands, she leans slightly across the table toward the viewer with sparkling amber eyes and a sweet, adoring smile.",
-    "animaCaption": "Seated by a sunlit café window overlooking blooming cherry trees, she cups a warm latte in both hands and leans slightly forward with a sweet, affectionate smile in soft spring afternoon light.",
+    "promptProse": "Framed in a warm upper-body close-up beside a bright riverside cafe window overlooking blooming cherry trees in spring afternoon, Tamamo-no-Mae sits cupping a warm ceramic latte mug in both hands beside pastel sakura macarons, leaning slightly forward with sparkling amber eyes and a sweet, adoring smile. Soft afternoon sunlight fills the window with creamy pink bokeh.",
+    "animaCaption": "In a warm upper-body close-up by a sunlit riverside cafe window with blooming cherry trees outside, she cups a warm latte in both hands leaning forward with a sweet adoring smile in soft spring light.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

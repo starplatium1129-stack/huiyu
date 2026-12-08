@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_wife_living_room_tie_adjust",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2173,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "d_wife_living_room_tie_adjust",
     "characterId": "d_killer_wife",
@@ -17,24 +17,44 @@
     "action": "她仰起清冷娇俏的面容，深紫色眼眸认真地注视着你，轻声叮嘱你今晚一定要早点平安回家",
     "timeOfDay": "morning",
     "lighting": "soft directional entrance light highlighting sharp features and red hairpin",
-    "camera": "medium_shot",
+    "camera": "intimate slightly high POV medium shot in sunlit entryway capturing upturned tender gaze",
     "mood": "温存与神圣",
-    "promptProse": "Fixing partner necktie gently at the entrance door, D looks up with deep purple eyes and a serious yet tender loving expression.",
+    "promptProse": "Captured in an intimate slightly high POV medium shot by the sunlit apartment front door in the morning, D stands on tiptoes leaning close with both hands lifted to neatly straighten a necktie just at the lower frame edge, gazing earnestly upward with a serious yet tender blush. Soft directional morning light highlights her eyes and neat hallway behind.",
     "promptTokens": [
-      "hallway",
+      "apartment entryway",
       "front door",
-      "adjusting necktie",
+      "standing",
+      "leaning close",
+      "tiptoes",
+      "hands raised adjusting tie",
       "looking up",
-      "blushing",
-      "serious affection",
-      "morning light",
-      "medium shot"
+      "looking at viewer",
+      "serious tender gaze",
+      "soft blush",
+      "morning",
+      "directional morning sunlight",
+      "warm doorway light",
+      "pov",
+      "medium shot",
+      "slightly high angle",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "D adjusting partner necktie at the door with a loving newlywed gaze.",
+    "animaCaption": "In an intimate slightly high POV medium shot by the sunlit front door, she leans close on tiptoes raising both hands to straighten a tie at the frame edge while looking up with a tender blush in morning light.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "entryway",
+      "front_door",
+      "standing",
+      "looking_up",
+      "tender_gaze",
+      "soft_blush",
+      "pov",
+      "morning_light",
+      "medium_shot"
+    ]
   }
 }

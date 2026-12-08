@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_motorcycle_coastal_sunset",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1989,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "kouzuki_kallen_motorcycle_coastal_sunset",
     "characterId": "kouzuki_kallen",
@@ -17,24 +17,43 @@
     "action": "夕阳下的沿海公路观景台，卡莲单脚支在重型机车旁，皮夹克迎着海风，晚霞映照红发",
     "timeOfDay": "dusk",
     "lighting": "vibrant orange and magenta twilight washing across the ocean",
-    "camera": "wide_shot",
+    "camera": "expansive wide full-body shot at coastal highway overlook framing motorcycle and vibrant dusk sea",
     "mood": "落日快意",
-    "promptProse": "Parked at a scenic coastal lookout at golden hour, Kallen Kouzuki leans against her sleek motorcycle, letting the twilight ocean wind ruffle her vibrant red hair.",
+    "promptProse": "Framed in an expansive wide full-body shot at a coastal highway overlook at dusk, Kallen stands leaning effortlessly against her heavy sport motorcycle with one foot braced on the asphalt, smiling with mature, carefree confidence as ocean wind ruffles her short hair. Vibrant orange and magenta twilight washes across the sea and chrome.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
+      "coastal highway overlook",
+      "heavy motorcycle",
+      "ocean horizon",
+      "standing",
+      "leaning against motorcycle",
+      "looking at viewer",
+      "confident relaxed smile",
+      "sea breeze",
+      "windblown hair",
+      "dusk",
+      "orange magenta sunset",
+      "golden rim light",
+      "wide shot",
+      "full body",
+      "depth of field"
+    ],
+    "animaCaption": "In an expansive wide full-body shot at a coastal overlook at dusk, she leans effortlessly against her heavy motorcycle with a confident smile as sea wind ruffles her hair against an orange-magenta sunset.",
+    "isNsfw": false,
+    "rating": "All",
+    "mature": false,
+    "negativeTokens": [],
+    "sceneTags": [
+      "coastal_highway",
       "motorcycle",
       "ocean",
       "sunset",
       "dusk",
-      "wind",
-      "wide shot"
-    ],
-    "animaCaption": "Kallen leaning against her motorcycle overlooking a sunset sea.",
-    "isNsfw": false,
-    "rating": "All",
-    "mature": false,
-    "negativeTokens": []
+      "leaning",
+      "confident_smile",
+      "sea_breeze",
+      "wide_shot"
+    ]
   }
 }

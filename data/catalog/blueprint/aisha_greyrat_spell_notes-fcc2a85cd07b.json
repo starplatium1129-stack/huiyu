@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_spell_notes",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 485,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:30:00.000Z",
   "data": {
     "id": "aisha_greyrat_spell_notes",
     "title": "爱夏·页边的术式修订",
@@ -25,22 +25,31 @@
       "fantasy"
     ],
     "description": "爱夏侧坐在藏书室长桌旁，左手食指按着参考书中的术式图，右手在旁边的笔记页上补画一条连线。她微微前倾，视线落在笔尖；高领衬衫和绿色马甲清晰可辨。斜射午后日光横过两本打开的书，墨水瓶放在远离袖口的桌角，背景仅保留拱窗和书脊。",
-    "promptProse": "She points to the reference diagram with her left index finger and draws a connecting line in the notebook with her right. Afternoon light crosses both pages.",
+    "promptProse": "Framed in a three-quarter medium shot beside a long library table, Aisha sits leaning slightly forward with her left index finger tracing a spell diagram in an open reference book while her right hand annotates the adjacent notebook with a quill. Slanted afternoon sunlight from the arched window crosses both open pages and catches the glass inkwell against quiet bookshelves.",
     "promptTokens": [
-      "library",
-      "book",
-      "notebook",
-      "quill",
-      "pointing",
-      "writing",
+      "sitting",
+      "leaning forward",
+      "wooden table",
       "open book",
-      "afternoon light"
+      "notebook",
+      "holding quill",
+      "writing",
+      "looking down",
+      "focused expression",
+      "inkwell",
+      "library",
+      "bookshelves",
+      "arched window",
+      "slanted afternoon sunlight",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [
       "readable notes"
     ],
-    "animaCaption": "Her left finger marks the diagram as her right hand connects the notes."
+    "animaCaption": "In a three-quarter medium shot at a library table, she leans forward tracing an open book diagram with her left hand while writing notes with a quill in slanted afternoon window light."
   }
 }

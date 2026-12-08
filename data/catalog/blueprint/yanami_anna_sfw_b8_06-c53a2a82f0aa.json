@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_06",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 1669,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:07:00.000Z",
   "data": {
     "id": "yanami_anna_sfw_b8_06",
     "title": "八奈见杏菜 · 夏日祭的苹果糖与金鱼",
@@ -16,7 +16,7 @@
     "action": "浴衣祭典，她双手分别拿着苹果糖与捞金鱼袋，站在捞水球的摊位前陷入幸福的两难",
     "timeOfDay": "傍晚或夜间",
     "lighting": "warm lantern light and fireworks",
-    "camera": "medium shot",
+    "camera": "festive three-quarter medium shot beside summer festival stall lit by lanterns and fireworks",
     "mood": "自然日常",
     "sceneTags": [
       "festival",
@@ -31,17 +31,24 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Yanami looks up from the balloon stall with a candy apple in one hand and a goldfish bag in the other. Fireworks brighten her face above the warm lanterns, catching a small trace of sugar beside her smile.",
+    "promptProse": "Framed in a festive three-quarter medium shot beside a summer festival water-balloon stall at night, Anna stands happily undecided with a red candy apple in one hand and a glowing goldfish bag in the other, looking up in delight as fireworks brighten her smile above warm paper lanterns.",
     "promptTokens": [
-      "candy apple",
-      "goldfish bag",
-      "festival",
-      "medium shot",
-      "looking up",
+      "summer festival",
+      "water balloon stall",
+      "standing",
       "holding candy apple",
       "holding goldfish bag",
-      "fireworks",
-      "lantern light"
+      "looking up",
+      "delighted sparkling eyes",
+      "sugar glaze",
+      "night",
+      "blooming fireworks",
+      "hanging paper lanterns",
+      "warm lantern glow",
+      "colorful night highlights",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Each hand holds a festival treat beneath the fireworks."
+    "animaCaption": "In a festive three-quarter medium shot by a night festival stall, she stands holding a candy apple in one hand and a goldfish bag in the other, looking up delightedly under warm lanterns and fireworks."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_rhodes_training_room_duel",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 671,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "action": "穿宽松白T恤蜷缩在沙发上求摸头顺毛，白狼耳舒适微耷，双眼微眯神态满足放松",
     "camera": "medium shot, seated eye level, first-person view",
@@ -20,19 +20,25 @@
     "mood": "治愈甜宠",
     "negativeTokens": [],
     "outfitId": "sfw_lounge_white_tee",
-    "promptProse": "She curls on the sofa with her eyes half closed while the offscreen viewer's hand strokes the base of one wolf ear in the striped window light.",
+    "promptProse": "Framed in a cozy seated eye-level POV medium shot on the corner sofa of a quiet operator lounge in the afternoon, Lappland curls up comfortably in a loose lounge tee with her wolf ears relaxed back and eyes half-closed in a blissful, tamed smile, leaning gently into the warmth. Striped golden sunlight through window blinds softens the room.",
     "promptTokens": [
-      "curled up",
-      "sofa",
-      "headpat",
-      "lounge",
+      "operator lounge",
+      "soft sofa",
+      "curled up on sofa",
+      "sitting",
+      "relaxed drooped wolf ears",
       "half-closed eyes",
-      "viewer hand",
-      "window shadows",
-      "sunlight",
-      "window light",
-      "warm lighting",
-      "soft lighting"
+      "content peaceful smile",
+      "gentle blush",
+      "window blinds",
+      "striped sunlight",
+      "afternoon",
+      "warm golden daylight",
+      "soft indoor glow",
+      "pov",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -63,6 +69,6 @@
       "arknights"
     ],
     "identityProseOverride": "Lappland from Arknights, a Lupo with long smooth silver-white hair worn loose, wolf ears, a bushy tail, grey eyes and sharp teeth.",
-    "animaCaption": "Only the viewer's hand enters to stroke the base of one wolf ear."
+    "animaCaption": "In a cozy eye-level medium shot on a sunlit lounge sofa, she curls up lazily with relaxed wolf ears, half-closed eyes, and a blissful content smile bathed in warm striped afternoon window light."
   }
 }

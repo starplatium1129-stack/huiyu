@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 130,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "ubel_frieren_sfw_b6_04",
     "title": "尤贝尔 · 黑森林宅邸的花嫁试探",
@@ -16,7 +16,7 @@
     "action": "藤蔓拱门旁拨弄捧花里的叶片，头纱压住侧马尾，半睁紫瞳试探回眸",
     "timeOfDay": "黄昏",
     "lighting": "violet twilight with firefly pinpoints",
-    "camera": "cowboy shot",
+    "camera": "atmospheric three-quarter cowboy shot by vine-draped forest manor arch at twilight",
     "mood": "危险好奇心里的花嫁反差",
     "sceneTags": [
       "wedding_dress",
@@ -29,16 +29,25 @@
       "teasing_smile",
       "twilight"
     ],
-    "promptProse": "Leaning against the vine arch, she holds the bouquet in one hand and turns a blade-shaped leaf with the other, studying the offscreen viewer among twilight fireflies.",
+    "promptProse": "Framed in an atmospheric three-quarter cowboy shot beside an overgrown vine archway in a forest manor garden at dusk, Ubel leans casually against the greenery in her black bridal gown and veil, holding a wildflower bouquet in one hand while idly turning a blade-shaped leaf with the other and glancing back with half-lidded, teasing violet eyes amid drifting fireflies.",
     "promptTokens": [
-      "bouquet",
-      "vine arch",
-      "fireflies",
-      "twilight",
+      "overgrown manor garden",
+      "vine archway",
+      "wildflowers",
+      "leaning against arch",
+      "bridal veil",
+      "holding bouquet in one hand",
+      "turning blade-shaped leaf",
+      "looking back",
+      "looking at viewer",
+      "half-closed teasing eyes",
+      "knowing playful smile",
+      "dusk",
+      "violet twilight",
+      "glowing fireflies",
+      "soft twilight rim light",
       "cowboy shot",
-      "leaning",
-      "holding bouquet",
-      "holding leaf"
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +60,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "One hand holds the bouquet while the other turns the blade-shaped leaf."
+    "animaCaption": "In a three-quarter cowboy shot by an overgrown vine arch at violet twilight, she leans holding a bouquet while turning a blade-shaped leaf and glancing back with half-closed teasing eyes among glowing fireflies."
   }
 }

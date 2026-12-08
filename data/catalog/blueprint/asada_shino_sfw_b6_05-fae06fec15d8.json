@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_05",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1377,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "asada_shino_sfw_b6_05",
     "title": "朝田诗乃 · 玻璃海滩的耳机假日",
@@ -30,17 +30,24 @@
       "sea_breeze",
       "afternoon_light"
     ],
-    "promptProse": "Seated in the folding chair, she offers one waterproof earpiece toward the viewer with one hand and holds down her windbreaker with the other. Afternoon light catches the pebbles beside the calm water.",
+    "promptProse": "Framed horizontally in a relaxed three-quarter medium shot on a quiet glass-pebble beach, Shino sits in a folding beach chair extending one waterproof earphone toward the viewer while her other hand holds down her wind-lifted jacket, smiling easily. Soft afternoon sunlight shimmers across the calm water and smooth shoreline pebbles.",
     "promptTokens": [
-      "beach",
-      "folding chair",
+      "pebble beach",
+      "calm ocean",
+      "folding beach chair",
       "sitting",
-      "medium shot",
       "offering earphone",
-      "holding jacket",
-      "afternoon light",
-      "pebbles",
-      "water"
+      "holding jacket down",
+      "looking at viewer",
+      "relaxed gentle smile",
+      "sea breeze",
+      "windblown hair",
+      "daytime",
+      "soft afternoon sunlight",
+      "water reflections",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -53,6 +60,6 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "One hand offers the earpiece while the other holds down her windbreaker."
+    "animaCaption": "In a horizontal three-quarter medium shot on a pebble beach, she sits in a folding chair offering one earphone toward the viewer while steadying her jacket with a relaxed smile in soft afternoon sunlight."
   }
 }

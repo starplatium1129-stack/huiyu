@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1646,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:30:00.000Z",
   "data": {
     "id": "cartethyia_sfw_b9_02",
     "title": "卡提希娅 · 街角风车的修补",
@@ -29,17 +29,24 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Seated by the stone railing, she holds the repaired pinwheel into the breeze and brightens as its paper blades start turning. Diffuse daylight softens her face against the town corner.",
+    "promptProse": "Framed in a three-quarter medium shot along an old cobblestone town corner, Cartethyia sits beside the low stone railing holding her newly repaired paper pinwheel up into the morning breeze, brightening with a delighted smile as its blades begin to spin. Soft diffuse morning daylight illuminates her expression against the weathered stone street.",
     "promptTokens": [
-      "town",
-      "pinwheel",
       "sitting",
       "stone railing",
-      "medium shot",
+      "cobblestone street",
+      "old town",
       "holding pinwheel",
-      "wind",
-      "smile",
-      "daylight"
+      "paper pinwheel",
+      "looking up",
+      "delighted smile",
+      "gentle breeze",
+      "windblown hair",
+      "morning",
+      "diffuse daylight",
+      "soft shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She holds the repaired pinwheel into the breeze until its blades turn."
+    "animaCaption": "In a three-quarter medium shot beside an old town stone railing, she sits lifting a repaired paper pinwheel into the breeze with a delighted smile under soft diffuse morning daylight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_sainan_rooftop_bento",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1762,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "id": "haruna_sainan_rooftop_bento",
     "title": "西连寺春菜 · 彩南高校天台的心意便当",
@@ -35,30 +35,31 @@
     "promptTokens": [
       "school rooftop",
       "chainlink fence",
-      "bench",
+      "green bench",
       "sitting",
       "holding bento",
-      "bento box",
-      "chopsticks",
-      "short hair",
-      "two hair clips",
-      "soft blush",
-      "wind",
-      "blue sky",
-      "cinematic lighting",
       "both hands",
-      "offering bento",
+      "open bento box",
       "rolled omelette",
+      "chopsticks",
+      "offering bento",
       "looking up",
-      "shy"
+      "looking at viewer",
+      "shy smile",
+      "soft blush",
+      "breeze",
+      "blue sky",
+      "warm midday sunlight",
+      "medium shot",
+      "depth of field"
     ],
-    "promptProse": "Seated on the green rooftop bench beside the chain-link fence, Haruna supports an open homemade bento box from underneath with both hands, holding it just above her lap and extending it slightly toward Rito, who remains off camera in the viewer's position. Rolled omelette is visible inside the box; the chopsticks rest along its rim. She looks up shyly toward him as a light summer breeze stirs her short hair beneath the blue sky.",
+    "promptProse": "Framed in a warm seated eye-level medium shot on the school rooftop beside the chain-link fence, Haruna sits on the green bench supporting an open homemade bento box with both hands above her lap, extending it gently toward the viewer with rolled omelette visible inside. She looks up with a shy smile and soft blush as bright summer daylight and a light breeze cross the rooftop under a clear blue sky.",
     "negativeTokens": [
       "nsfw",
       "nude"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands support the bento above her lap toward off-frame Rito."
+    "animaCaption": "In a seated eye-level medium shot on the school rooftop bench, she supports an open bento box with both hands toward the viewer, looking up with a shy blush in bright midday sunlight."
   }
 }

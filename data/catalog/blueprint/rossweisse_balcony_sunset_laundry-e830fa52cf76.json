@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_balcony_sunset_laundry",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2228,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "id": "rossweisse_balcony_sunset_laundry",
     "characterId": "rossweisse",
@@ -17,25 +17,44 @@
     "action": "抬手将吹乱的银发别在耳后，回眸望向端来红茶的你，眼神中流淌着岁月静好的深情",
     "timeOfDay": "sunset",
     "lighting": "golden hour sunset light highlighting silver hair and fluttering sheets",
-    "camera": "medium_shot",
+    "camera": "warm three-quarter medium shot on breezy sunset apartment balcony framed by fluttering white sheets",
     "mood": "温存与宁静",
-    "promptProse": "Hanging clean sheets on a sunset balcony, Rossweisse turns back with windblown silver hair, smiling lovingly in golden hour light.",
+    "promptProse": "Framed in a warm three-quarter medium shot on a breezy high-rise apartment balcony overlooking the sunset skyline, Rossweisse pauses after pinning crisp white bedsheets to the line, raising one hand to tuck windblown silver hair behind her ear while turning back toward the viewer with a serene, loving smile. Golden-hour sunset light glows softly through the billowing sheets.",
     "promptTokens": [
-      "balcony",
-      "hanging clothes",
-      "laundry",
-      "bedsheet",
+      "apartment balcony",
+      "clothesline",
+      "fluttering white bedsheets",
+      "city skyline sunset",
+      "standing",
+      "tucking silver hair behind ear",
       "looking back",
-      "gentle smile",
+      "looking at viewer",
+      "tender peaceful smile",
+      "evening breeze",
       "sunset",
       "golden hour",
-      "medium shot"
+      "warm backlit glow",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Rossweisse looking back gently while hanging laundry on a sunset balcony.",
+    "animaCaption": "In a warm three-quarter medium shot on a breezy sunset balcony with fluttering white sheets, she tucks windblown silver hair behind her ear and turns back with a tender smile in golden-hour light.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "apartment_balcony",
+      "laundry",
+      "white_sheets",
+      "standing",
+      "tucking_hair",
+      "looking_back",
+      "gentle_smile",
+      "sunset",
+      "golden_hour",
+      "medium_shot"
+    ]
   }
 }

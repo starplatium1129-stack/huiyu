@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1460,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "action": "推过去缝好的软垫，收好双手期待猫咪试坐。",
     "adult": false,
@@ -23,17 +23,24 @@
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "Kneeling on the veranda with the new cushion before the tabby, Mitsuri waits with both hands gathered on her knees as the cat tries one paw on it. Reflected garden light warms the soft fabric and her restrained smile.",
+    "promptProse": "Framed in a heartwarming three-quarter medium shot along the shaded wooden veranda overlooking a sunlit garden, Mitsuri kneels neatly in seiza with both hands tucked excitedly on her lap, holding back a cheer with a beaming smile as a tabby cat gingerly tests one paw on the soft cushion she sewed. Warm garden-reflected afternoon light bathes the veranda.",
     "promptTokens": [
-      "cushion",
-      "tabby cat",
-      "veranda",
-      "garden",
-      "medium shot",
+      "japanese wooden veranda",
+      "garden background",
       "seiza",
+      "kneeling",
       "hands on lap",
-      "smile",
-      "soft lighting"
+      "hand-sewn cushion",
+      "tabby cat",
+      "cat stepping on cushion",
+      "looking down",
+      "joyful restrained smile",
+      "afternoon",
+      "soft garden-reflected light",
+      "warm wood tones",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -51,6 +58,6 @@
     ],
     "timeOfDay": "afternoon",
     "title": "甘露寺蜜璃 · 给猫咪缝的小软垫",
-    "animaCaption": "Both hands wait on her knees as the cat tests the new cushion with one paw."
+    "animaCaption": "In a three-quarter medium shot on a garden veranda, she kneels in seiza with hands gathered on her lap and a beaming restrained smile as a tabby cat steps onto a handmade cushion in soft afternoon light."
   }
 }

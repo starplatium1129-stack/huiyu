@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 792,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "action": "家政教室，她系着素雅围裙把刚出炉的饼干装进口袋，准备慰问学生会的后辈",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "warm three-quarter medium shot beside home-economics baking counter and cookie cooling rack",
     "category": "日常生活",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -23,17 +23,23 @@
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_home",
-    "promptProse": "Maria ties the filled cookie bag with both hands; warm kitchen light reaches the fresh cookies on the classroom counter.",
+    "promptProse": "Framed in a warm three-quarter medium shot beside the baking counter of a sunlit home-economics classroom, Maria stands in a simple apron tying a neat ribbon around a paper bag packed with freshly baked cookies, a gentle, joyful smile on her face beside the cooling rack. Soft warm indoor daylight illuminates the golden biscuits and counter.",
     "promptTokens": [
-      "cookies",
-      "ribbon",
-      "gift bag",
-      "classroom kitchen",
-      "tying ribbon",
-      "both hands",
+      "home economics classroom",
+      "baking counter",
       "cooling rack",
-      "warm lighting",
-      "medium shot"
+      "fresh cookies",
+      "standing",
+      "tying gift bag ribbon",
+      "both hands",
+      "looking down",
+      "warm joyful smile",
+      "daytime",
+      "bright warm kitchen lighting",
+      "soft countertop shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -51,6 +57,6 @@
     ],
     "timeOfDay": "日间",
     "title": "玛夏 · 烤饼干的慰问",
-    "animaCaption": "Both hands tie the filled cookie bag beside the cooling rack."
+    "animaCaption": "In a warm three-quarter medium shot at a classroom baking counter, she stands tying a ribbon onto a cookie gift bag with both hands and a joyful smile beside a cooling rack in warm daylight."
   }
 }

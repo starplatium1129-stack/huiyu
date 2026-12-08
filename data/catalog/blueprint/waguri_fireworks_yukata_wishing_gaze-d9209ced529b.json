@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_fireworks_yukata_wishing_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1506,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "waguri_fireworks_yukata_wishing_gaze",
     "title": "和栗薰子 · 烟花下收好的金鱼袋",
@@ -16,7 +16,7 @@
     "action": "双手托稳金鱼袋，听见烟花升空后惊喜抬头。",
     "timeOfDay": "night",
     "lighting": "warm lantern fill and distant fireworks",
-    "camera": "medium shot",
+    "camera": "heartwarming three-quarter medium shot along night festival riverbank framing upturned gaze and fireworks",
     "mood": "盛夏誓言、深情不移",
     "sceneTags": [
       "summer_festival",
@@ -31,17 +31,23 @@
       "lantern_light",
       "medium_shot"
     ],
-    "promptProse": "Waguri holds her goldfish bag with both hands and looks up as fireworks rise beyond the festival rail, warm lantern light filling her face beneath their distant flashes.",
+    "promptProse": "Framed in a heartwarming three-quarter medium shot along the lantern-lit summer festival riverbank at night, Kaoruko stands carefully cradling a clear goldfish bag in both hands and looks up in delighted surprise as bright fireworks blossom across the sky, reflecting warmly in her blue eyes. Soft golden lantern light fills her joyful smile.",
     "promptTokens": [
-      "twin braids",
-      "goldfish bag",
-      "fireworks",
-      "riverbank",
-      "medium shot",
+      "summer festival riverbank",
+      "wooden festival rail",
+      "standing",
       "holding goldfish bag",
-      "both hands",
+      "both hands cradling bag",
       "looking up",
-      "lantern light"
+      "sparkling delighted smile",
+      "floral hair ornament",
+      "night",
+      "blooming fireworks in sky",
+      "warm festival lantern glow",
+      "colored sky reflections",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +58,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands hold the goldfish bag beneath the festival rail."
+    "animaCaption": "In a heartwarming three-quarter medium shot at a night festival riverbank, she stands cradling a goldfish bag in both hands and looking up with a delighted smile as fireworks bloom above warm lantern light."
   }
 }

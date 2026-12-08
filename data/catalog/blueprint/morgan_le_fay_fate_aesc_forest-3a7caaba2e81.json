@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_aesc_forest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 191,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "negativeTokens": [],
     "id": "morgan_le_fay_fate_aesc_forest",
@@ -30,25 +30,30 @@
       "after_rain_light",
       "full_body"
     ],
-    "promptProse": "Aesc walks the wet moss path, staff in one hand and robe hem lifted with the other. Soft light catches rain on her silver hair.",
+    "promptProse": "Framed in a tranquil side-view full-body shot along a damp mossy path through the rain-washed faerie forest, young Aesc walks quietly in her blue hooded travel robe, gripping her wooden staff in one hand while lifting her robe hem clear of the wet moss with the other, wearing a gentle, far-seeing gaze. Soft post-rain light catches fine droplets on her silver hair and leaves.",
     "promptTokens": [
       "1girl",
       "solo",
-      "Aesc",
-      "staff",
-      "holding hem",
-      "forest",
-      "moss",
+      "faerie forest",
+      "wet moss path",
       "after rain",
       "walking",
-      "holding staff",
-      "wet path",
-      "rain",
-      "soft light"
+      "holding wooden staff",
+      "lifting robe hem",
+      "hood up",
+      "glistening water droplets",
+      "gentle distant gaze",
+      "tall mossy trees",
+      "daytime",
+      "soft post-rain daylight",
+      "misty forest light",
+      "full body",
+      "from side",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "aesc_hooded_travel",
     "coverageTags": [],
-    "animaCaption": "One hand holds the staff while the other lifts the robe hem."
+    "animaCaption": "In a side-view full-body shot on a wet mossy forest path after rain, she walks in a hooded robe gripping her wooden staff in one hand and lifting her hem with the other in soft misted daylight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_summer_poolside_slender_elegance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1167,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "kazuki_summer_poolside_slender_elegance",
     "title": "风见一姬 · 碧蓝池畔的银月清波",
@@ -31,20 +31,28 @@
       "sitting_on_edge",
       "red_eyes"
     ],
-    "promptProse": "Kazuki supports herself with one palm behind her on the pool coping while her feet stir the clear water. Sunlit caustics move over the tiles and her trailing silver hair.",
+    "promptProse": "Framed in a serene side three-quarter full-body shot along the white tiled coping of a quiet academy outdoor pool in the morning, Kazuki sits bracing one palm behind her on the tiles while her slender legs dangle in the clear azure water, stirring gentle ripples as droplets glisten along her neck. Crisp sunlight casts bright dancing caustics across the tiles and water.",
     "promptTokens": [
-      "sitting",
-      "hand on ground",
+      "outdoor swimming pool",
+      "white pool tiles",
+      "clear blue water",
+      "sitting on pool edge",
+      "one hand supporting behind",
       "feet in water",
-      "poolside",
-      "daylight",
+      "stirring water ripples",
+      "tilting head slightly up",
+      "wet skin",
+      "water droplets",
+      "serene cool expression",
+      "morning",
+      "crisp morning sunlight",
+      "dancing water caustics",
       "full body",
-      "water ripples",
-      "caustics",
-      "sunlight"
+      "side three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
-    "animaCaption": "One palm supports her from behind while her feet stir the pool water."
+    "animaCaption": "In a side three-quarter full-body shot at a clear outdoor pool, she sits bracing one hand on the white tiles with feet stirring gentle water ripples and head tilted slightly up amid bright sunlit caustics."
   }
 }

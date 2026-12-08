@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_beach",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 201,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "negativeTokens": [
       "cropped feet"
@@ -32,23 +32,31 @@
       "beach_daylight",
       "full_body"
     ],
-    "promptProse": "Mash smiles back while stepping through sunlit surf, a wave curling around her bare feet and onto the wet sand.",
+    "promptProse": "Captured in a refreshing side-view full-body shot along the sparkling shoreline of a summer island beach, Mash steps carefully barefoot through curling shallow surf as gentle waves wash over her ankles, turning back with a bright, breezy smile while sea wind lifts her short hair. Crisp tropical sunlight glints across the turquoise water and wet sand.",
     "promptTokens": [
-      "barefoot",
+      "tropical beach",
+      "shallow surf",
+      "curling white waves",
+      "wet sand",
       "walking",
-      "shallow water",
+      "barefoot",
       "looking back",
-      "beach",
+      "looking at viewer",
+      "refreshing bright smile",
+      "sea breeze",
+      "windblown hair",
+      "clear summer sky",
+      "bright beach sunlight",
+      "sparkling water",
       "full body",
-      "smile",
-      "surf",
-      "sunlight"
+      "side view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "summer_swimsuit",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "A wave curls around her feet as she steps through the surf."
+    "animaCaption": "In a side-view full-body shot on a sunlit tropical beach, she walks barefoot through curling shallow surf turning back with a refreshing bright smile as sea breeze lifts her hair in clear daylight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 131,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "ubel_frieren_sfw_b6_05",
     "title": "尤贝尔 · 海边捡到的有趣贝壳",
@@ -16,7 +16,7 @@
     "action": "潮线旁挑选古怪贝壳，海浪漫过脚踝后举起“有趣”的收藏",
     "timeOfDay": "日间",
     "lighting": "soft afternoon sun through sea mist",
-    "camera": "full body",
+    "camera": "breezy horizontal three-quarter full-body shot along misted black-sand cove shoreline",
     "mood": "把假日当作观察实验的魔法使",
     "sceneTags": [
       "swimsuit",
@@ -30,17 +30,26 @@
       "curious_smile",
       "sea_breeze"
     ],
-    "promptProse": "Ubel lifts an unusual shell from the wet sand as the tide reaches her ankles on the black-sand shore. Soft afternoon sunlight diffuses through the sea mist.",
+    "promptProse": "Framed horizontally in a breezy three-quarter full-body shot along the dark volcanic tide line of a secluded cove beneath forested cliffs, Ubel crouches barefoot as gentle surf washes over her ankles, lifting a strange rune-like seashell to inspect with a curious smile while sea breeze lifts her side ponytail. Soft afternoon sunlight diffuses through coastal mist.",
     "promptTokens": [
+      "black sand cove",
+      "forest cliff background",
+      "tide line",
+      "shallow surf",
       "crouching",
-      "shells",
-      "black sand",
-      "full body",
-      "holding shell",
-      "wet sand",
+      "barefoot",
       "ankle-deep water",
-      "afternoon light",
-      "mist"
+      "holding unusual seashell",
+      "examining shell",
+      "curious amused smile",
+      "sea breeze",
+      "windblown hair",
+      "afternoon",
+      "soft sea mist",
+      "diffused afternoon sunlight",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -53,6 +62,6 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "The tide reaches her ankles as she lifts the unusual shell."
+    "animaCaption": "In a horizontal full-body shot on a misted black-sand cove, she crouches barefoot in ankle-deep surf lifting an unusual seashell with a curious smile as sea breeze lifts her hair in soft afternoon light."
   }
 }

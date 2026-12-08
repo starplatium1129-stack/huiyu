@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_mirror_ear_grooming",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19125,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_mirror_ear_grooming",
     "characterId": "tamamo_no_mae_fate",
@@ -38,24 +38,31 @@
       "r15"
     ],
     "promptTokens": [
-      "medium shot",
-      "sitting before traditional lacquered Japanese dressing mirror",
-      "mirror reflection showing her front and back",
-      "holding wooden comb grooming her fluffy pink fox tail in her lap",
-      "sheer red silk robe parted over ivory lace lingerie",
+      "traditional japanese bedroom",
+      "antique lacquered dressing mirror",
+      "mirror reflection",
+      "sitting",
+      "holding wooden comb",
+      "combing fluffy pink fox tail",
+      "tail in lap",
+      "perked fox ears",
+      "looking in mirror",
+      "looking at viewer",
       "flustered teasing smile",
       "warm blush",
-      "eye contact through mirror",
-      "flickering warm bedside candles",
-      "intimate traditional Japanese bedroom interior"
+      "night",
+      "flickering bedside candles",
+      "warm golden candlelight",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "straw hat",
       "bikini",
       "armor"
     ],
-    "promptProse": "Composed in a widescreen mirror reflection shot inside a candlelit Japanese bedroom, Tamamo-no-Mae sits before an antique lacquered dressing mirror gently combing her plush pink fox tail across her lap. With her translucent crimson silk robe parted loosely over ivory floral lace lingerie, she meets the viewer's gaze in the mirror with flushed cheeks and a teasing, flustered smile.",
-    "animaCaption": "Sitting before a candlelit antique Japanese dressing mirror while combing her fluffy pink fox tail in her lap, she catches the viewer's eyes in the mirror with a flustered blush and playful smile.",
+    "promptProse": "Composed as an intimate widescreen mirror-reflection medium shot inside a candlelit traditional Japanese bedroom at night, Tamamo-no-Mae sits before an antique lacquered dressing mirror gently combing her plush pink fox tail across her lap, pausing with perked ears and a flustered, teasing blush as her eyes meet the viewer in the glass. Warm flickering candles glow softly across the room.",
+    "animaCaption": "In a widescreen mirror-reflection medium shot before a candlelit antique Japanese dressing mirror, she sits combing her fluffy pink fox tail in her lap and meets the viewer gaze in the glass with a flustered teasing blush.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

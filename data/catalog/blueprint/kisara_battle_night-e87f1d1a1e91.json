@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kisara_battle_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 506,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "kisara_battle_night",
     "title": "木更 · 都市恶魔战斗",
@@ -29,17 +29,26 @@
       "demon_wings",
       "cursed_sword"
     ],
-    "promptProse": "With her cursed blade drawn back for a strike and black energy wings spread between the towers, she looks down toward Shu beyond the frame. Violet-black light trails along the blade; neon and fire outline her silhouette.",
+    "promptProse": "Captured from a kinetic low-angle full-body shot soaring above the illuminated skyscrapers of Baylong City at night, Kisara spreads jagged black energy wings and draws her cursed greatsword back for a strike, gazing fiercely downward with glowing pink eyes. Crackling magenta lightning and violet-black aura flare around her blade against the sparkling neon skyline.",
     "promptTokens": [
-      "demon form",
-      "holding demon sword",
-      "pink lightning",
-      "floating in air",
-      "school uniform",
+      "night city skyline",
+      "illuminated skyscrapers",
+      "floating in midair",
+      "spread black energy wings",
+      "holding cursed greatsword",
+      "sword drawn back",
       "glowing pink eyes",
-      "city night lights",
-      "dramatic pink lighting",
-      "volumetric rays"
+      "fierce devoted gaze",
+      "looking down",
+      "crackling magenta lightning",
+      "violet black blade aura",
+      "night",
+      "neon city lights",
+      "dramatic pink rim light",
+      "volumetric rays",
+      "from below",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -47,6 +56,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Crackling magenta demonic lightning flares around Kisara's greatsword as she swoops across the illuminated city skyline."
+    "animaCaption": "From a dramatic low-angle full-body shot above an illuminated night skyline, she hovers with spread black energy wings drawing back a lightning-wreathed cursed sword with glowing pink eyes."
   }
 }

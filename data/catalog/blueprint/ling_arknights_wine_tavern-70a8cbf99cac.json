@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_wine_tavern",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 649,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "action": "倚栏独坐举盏温酒轻啜",
     "camera": "medium shot, slightly high angle",
@@ -22,17 +22,25 @@
       "daylight"
     ],
     "outfitId": "standard",
-    "promptProse": "She sips wine beside the upstairs railing, warm lantern light on her hand while the market visitors pass along the street below. Soft moonlight enters through the window beyond the warm lantern glow.",
+    "promptProse": "Captured from a slightly high medium angle on the second-floor veranda of an old lantern-lit tavern at night, Ling sits leisurely beside the wooden railing lifting a warm cup of wine to her lips with half-closed eyes and a quiet amused smile. Warm lantern glow illuminates her hand and cup while silver moonlight touches the window above the lively street below.",
     "promptTokens": [
-      "wine cup",
-      "railing",
-      "tavern",
-      "lantern",
-      "night",
+      "traditional tavern",
+      "second floor balcony",
+      "wooden railing",
       "sitting",
       "drinking",
-      "market visitors",
-      "moonlight"
+      "holding wine cup",
+      "half-closed eyes",
+      "amused smile",
+      "hanging lanterns",
+      "night",
+      "busy street below",
+      "warm lantern light",
+      "soft moonlight",
+      "amber reflections",
+      "medium shot",
+      "slightly high angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +55,6 @@
     "timeOfDay": "夜晚",
     "title": "令 · 龙门酒肆独酌",
     "compositionIntent": "group",
-    "animaCaption": "She drinks beside the upstairs railing above the passing market visitors."
+    "animaCaption": "From a slightly high medium angle on a night tavern balcony, she sits by the railing sipping warm wine with a quiet smile under glowing amber lanterns and soft moonlight above the busy street."
   }
 }

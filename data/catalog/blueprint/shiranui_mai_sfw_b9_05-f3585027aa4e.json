@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1741,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "shiranui_mai_sfw_b9_05",
     "title": "不知火舞 · 海滨道场的扇子与浪花",
@@ -16,7 +16,7 @@
     "action": "海滨木台边练扇接住浪花水珠，转向镜头摆出胜利姿势",
     "timeOfDay": "日间",
     "lighting": "bright noon sun on red fabric and spray",
-    "camera": "full body",
+    "camera": "vibrant horizontal three-quarter full-body shot on sunlit seaside wooden deck",
     "mood": "把晨训变成热烈海滨假日",
     "sceneTags": [
       "swimsuit",
@@ -30,17 +30,25 @@
       "ocean",
       "noon"
     ],
-    "promptProse": "Seated on the deck, she catches sea spray on her fan and raises a victory sign with her free hand; droplets shine in noon sunlight.",
+    "promptProse": "Framed horizontally in a vibrant three-quarter full-body shot along the edge of a seaside wooden training deck at noon, Mai sits barefoot deftly catching a burst of ocean spray across her open folding fan while flashing a playful victory sign toward the viewer with a bright, confident smile. Brilliant midday sun sparkles on the water droplets and ocean.",
     "promptTokens": [
+      "seaside wooden deck",
+      "ocean waves",
+      "splashing sea spray",
+      "sitting on deck edge",
       "barefoot",
-      "folding fan",
-      "seaside",
-      "full body",
-      "sitting",
+      "holding folding fan",
+      "blocking spray with fan",
       "victory sign",
-      "water spray",
+      "looking at viewer",
+      "confident bright smile",
+      "water droplets",
       "noon",
-      "sunlight"
+      "bright midday sunlight",
+      "sparkling ocean horizon",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -53,6 +61,6 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Her fan catches sea spray while her free hand raises a victory sign."
+    "animaCaption": "In a vibrant horizontal full-body shot on a sunlit seaside wooden deck, she sits barefoot catching ocean spray on her folding fan while raising a playful victory sign with a bright smile in midday sun."
   }
 }

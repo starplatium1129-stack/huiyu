@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1541,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "shinjou_akane_sfw_b8_03",
     "title": "新条茜 · 深夜零食的战利品",
@@ -29,17 +29,23 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Akane checks an ice-cream cup beside the freezer, cookies and model tape in her basket under mixed shop light.",
+    "promptProse": "Framed in a candid three-quarter medium shot beside the open ice-cream freezer of a quiet convenience store late at night, Akane leans slightly forward inspecting an ice-cream cup with a relaxed, pleased smile, her shopping basket holding biscuits and a roll of hobby tape. Cool white freezer glow mixes softly with warm overhead store lights.",
     "promptTokens": [
-      "ice cream",
-      "basket",
       "convenience store",
-      "medium shot",
-      "holding ice cream",
+      "ice cream freezer",
+      "bending slightly forward",
+      "holding ice cream cup",
       "shopping basket",
-      "cookies",
-      "model tape",
-      "shop light"
+      "biscuits and hobby tape in basket",
+      "looking at cup",
+      "relaxed pleased smile",
+      "late night",
+      "cool freezer glow",
+      "warm overhead shop lighting",
+      "mixed store light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +56,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Cookies and model tape wait in her basket beside the freezer."
+    "animaCaption": "In a candid three-quarter medium shot by a late-night convenience store freezer, she inspects an ice-cream cup with a relaxed smile beside her basket of snacks and hobby tape in mixed shop light."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_starlight_balcony_waltz",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19108,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dark_magician_girl_starlight_balcony_waltz",
     "characterId": "dark_magician_girl",
@@ -36,24 +36,31 @@
       "moonlight"
     ],
     "promptTokens": [
-      "medium full shot",
-      "looking back over shoulder",
-      "hand resting on marble balustrade",
-      "graceful standing posture",
+      "marble balcony",
+      "stone balustrade",
+      "standing",
+      "hand on railing",
+      "looking back",
+      "looking at viewer",
       "tender enchanting smile",
-      "grand stone terrace at night",
-      "meteor shower across deep indigo sky",
-      "warm ballroom light spilling from behind",
-      "silver moonlight rim light",
-      "flowing blonde hair in night breeze"
+      "windblown hair",
+      "night sky",
+      "meteor shower",
+      "starry sky",
+      "warm ballroom light behind",
+      "cool silver moonlight",
+      "rim light",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Stepping onto a moonlit marble balcony beneath a shimmering meteor shower, Dark Magician Girl rests her velvet-gloved hand on the stone balustrade and turns gracefully back over her shoulder. Wearing her sapphire-and-gold off-shoulder starlight gown, warm ballroom light behind her balances the cool celestial rim light along her flowing blonde hair and gentle smile.",
-    "animaCaption": "Standing on a stone balcony beneath a starry night sky with warm ballroom light behind her, she rests one gloved hand on the marble railing and glances gracefully back over her shoulder.",
+    "promptProse": "Framed in a romantic three-quarter cowboy shot on a carved marble palace balcony beneath a night sky streaked with shooting stars, Dark Magician Girl rests one gloved hand on the stone balustrade and turns gracefully back over her shoulder with a tender smile. Warm golden ballroom light spilling from the glass doors balances cool silver moonlight along her hair.",
+    "animaCaption": "In a three-quarter cowboy shot on a marble night balcony under shooting stars, she rests one gloved hand on the railing and turns back with a tender smile between warm ballroom light and cool moonlight.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

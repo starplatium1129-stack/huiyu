@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 91,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tobiichi_origami_sfw_b6_02",
     "title": "鸢一折纸 · 整备台上的检查记录",
@@ -16,7 +16,7 @@
     "action": "按稳检测仪外壳，检查连接线插口。",
     "timeOfDay": "day",
     "lighting": "broad even overhead work lights",
-    "camera": "medium shot",
+    "camera": "clean three-quarter medium shot across evenly lit technical maintenance workbench",
     "mood": "自然日常",
     "sceneTags": [
       "maintenance_room",
@@ -30,17 +30,25 @@
       "bright_overhead_lighting",
       "medium_shot"
     ],
-    "promptProse": "She steadies the inactive unit on a rubber mat with one hand and inspects its cable connector with the other under even work lights.",
+    "promptProse": "Framed in a clean three-quarter medium shot at a bright maintenance workbench lined with wall tool racks, Origami sits wearing work gloves with one hand steadying an inactive diagnostic unit on a rubber mat while her other hand inspects a cable connector with calm, methodical focus. Broad even overhead work lights illuminate every tool clearly.",
     "promptTokens": [
-      "short hair",
-      "diagnostic unit",
-      "cable",
+      "bright maintenance room",
       "workbench",
-      "medium shot",
-      "holding device",
-      "inspecting connector",
       "rubber mat",
-      "work light"
+      "wall tool rack background",
+      "sitting",
+      "work gloves",
+      "diagnostic unit",
+      "one hand steadying device",
+      "inspecting cable connector",
+      "looking down",
+      "calm focused expression",
+      "daytime",
+      "broad even overhead work lights",
+      "clean technical shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "split panels"
@@ -53,6 +61,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the inactive unit while the other checks its connector."
+    "animaCaption": "In a clean three-quarter medium shot at a bright maintenance workbench, she sits in work gloves steadying a diagnostic unit with one hand and inspecting its cable connector with calm focus under even work lights."
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_wrench_pose",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 590,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "action": "把扳手扛在肩上，比了个大拇指",
-    "camera": "medium shot",
+    "camera": "energetic three-quarter medium shot at dusk workshop entrance framing shouldered giant wrench and thumbs-up",
     "category": "泰拉日常",
     "characterId": "eunectes_arknights",
     "coverageTags": [
@@ -21,16 +21,23 @@
     "mood": "骄傲飒爽",
     "negativeTokens": [],
     "outfitId": "forgemaster",
-    "promptProse": "One hand balances a giant pipe wrench on her shoulder; the other gives the viewer a confident thumbs-up before the assembly bench in warm workshop light.",
+    "promptProse": "Framed in a bold three-quarter medium shot beside the heavy assembly bench of the Rhodes Island workshop at dusk, Eunectes stands casually resting an oversized steel pipe wrench across one shoulder while flashing the viewer a confident grin and enthusiastic thumbs-up. Warm golden workshop light gleams off heavy machinery and brushed metal.",
     "promptTokens": [
-      "wrench",
+      "mechanical workshop",
+      "assembly bench",
+      "standing",
+      "giant pipe wrench on shoulder",
       "thumbs up",
-      "smile",
-      "workshop",
+      "looking at viewer",
+      "confident bright grin",
+      "snake tail",
+      "industrial tools background",
+      "dusk",
+      "warm golden workshop light",
+      "metallic reflections",
       "medium shot",
-      "wrench on shoulder",
-      "confident smile",
-      "warm light"
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,6 +49,6 @@
     ],
     "timeOfDay": "黄昏",
     "title": "森蚺 · 扳手英姿",
-    "animaCaption": "One hand balances the pipe wrench while the other gives a thumbs-up."
+    "animaCaption": "In a bold three-quarter medium shot at the dusk mechanical workshop, she stands resting a giant pipe wrench on her shoulder while giving the viewer a confident grin and thumbs-up in warm golden light."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_traveling_mountain_camp",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 243,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "scathach_traveling_mountain_camp",
     "title": "斯卡哈 · 山道旅装的篝火休憩",
@@ -30,17 +30,26 @@
       "dusk_firelight",
       "medium_shot"
     ],
-    "promptProse": "Scathach nudges kindling with a twig from the log, her travel coat draped over her shoulders and her other hand on her knee; orange firelight warms her fingers against the blue evening valley.",
+    "promptProse": "Framed horizontally in an atmospheric three-quarter medium shot beside a crackling mountain-overlook campfire at dusk, Scathach sits with regal poise on a fallen log with her travel coat draped over her shoulders, using a twig in one hand to carefully tend the embers while her other hand rests on her knee. Warm orange firelight glows against the cool indigo mountain valley.",
     "promptTokens": [
-      "campfire",
-      "log",
-      "dusk",
-      "medium shot",
+      "mountain overlook camp",
+      "wooden log seat",
+      "crackling campfire",
+      "travel pack nearby",
       "sitting on log",
+      "upright regal posture",
       "holding twig",
-      "hand on knee",
-      "firelight",
-      "blue dusk"
+      "stoking campfire",
+      "hand resting on knee",
+      "coat draped on shoulders",
+      "calm contemplative gaze",
+      "dusk",
+      "warm orange firelight",
+      "cool blue twilight valley",
+      "warm cool contrast",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -53,6 +62,6 @@
       "daily",
       "story"
     ],
-    "animaCaption": "One hand nudges kindling while the other rests on her knee."
+    "animaCaption": "In an atmospheric horizontal medium shot by a mountain campfire at dusk, she sits poised on a log stoking embers with a twig while warm orange firelight contrasts against the cool blue twilight valley."
   }
 }

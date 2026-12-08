@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1378,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:30:00.000Z",
   "data": {
     "id": "asada_shino_sfw_b6_06",
     "title": "朝田诗乃 · 深夜下线之后",
@@ -16,7 +16,7 @@
     "action": "深夜房间，她摘下 AmuSphere 头显，蓝光的余韵还留在视网膜上",
     "timeOfDay": "傍晚或夜间",
     "lighting": "monitor_light",
-    "camera": "medium shot",
+    "camera": "intimate three-quarter medium shot beside dimly lit bedroom desk at night",
     "mood": "自然日常",
     "sceneTags": [
       "headset",
@@ -32,16 +32,24 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She lifts off the AmuSphere and looks toward her glasses on the desk. Blue monitor light reaches the headset and her nearer cheek.",
+    "promptProse": "Captured in a quiet three-quarter medium shot beside her bedroom desk late at night, Shino sits lifting the AmuSphere headset off her head while gazing peacefully down at her everyday glasses resting on the desk. Cool blue light from the computer monitor softly illuminates the headset, desk surface, and her nearer cheek against the shadowed room.",
     "promptTokens": [
       "bedroom",
-      "AmuSphere",
-      "glasses on desk",
       "night",
       "sitting",
+      "desk",
       "removing headset",
-      "looking at glasses",
-      "monitor light"
+      "AmuSphere",
+      "glasses on desk",
+      "looking down",
+      "calm peaceful expression",
+      "computer monitor",
+      "blue monitor light",
+      "dim room",
+      "soft rim light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "cyan hair",
@@ -55,6 +63,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She looks toward her glasses while lifting off the AmuSphere."
+    "animaCaption": "In a quiet three-quarter medium shot at her night desk, she sits lifting off the AmuSphere headset and looking peacefully down at her glasses as cool blue monitor light illuminates her nearer cheek."
   }
 }

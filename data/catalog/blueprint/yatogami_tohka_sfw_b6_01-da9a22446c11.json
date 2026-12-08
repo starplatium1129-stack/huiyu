@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 84,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "yatogami_tohka_sfw_b6_01",
     "title": "夜刀神十香 · 面包店的黄豆粉面包",
@@ -15,8 +15,8 @@
     "location": "面包店玻璃柜前",
     "action": "双手拿着纸袋里的黄豆粉面包，在面包店展示柜旁满足地咬下第一口",
     "timeOfDay": "日间",
-    "lighting": "delighted, shop_light",
-    "camera": "medium shot",
+    "lighting": "warm inviting bakery display lighting and bright daytime storefront light",
+    "camera": "cheerful three-quarter medium shot beside warmly lit bakery glass pastry case",
     "mood": "自然日常",
     "sceneTags": [
       "bakery",
@@ -30,16 +30,23 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "Tohka holds the bread in its paper sleeve with both hands and takes a delighted first bite beside the warmly lit bakery display.",
+    "promptProse": "Framed in a cheerful three-quarter medium shot beside the glass display case of a sunlit bakery, Tohka stands cradling a freshly baked kinako bread in its paper sleeve with both hands, taking an eager, delighted first bite with sparkling eyes and pure bliss under warm shop lights.",
     "promptTokens": [
-      "kinako bread",
-      "bakery",
-      "medium shot",
-      "holding bread",
+      "bakery interior",
+      "glass pastry display case",
+      "standing",
+      "holding kinako bread in paper sleeve",
       "both hands",
+      "taking big bite",
       "eating",
-      "delighted",
-      "shop lighting"
+      "sparkling delighted eyes",
+      "blissful happy smile",
+      "daytime",
+      "warm display case lighting",
+      "bright shop daylight",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +58,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Both hands hold the paper-sleeved bread as she takes the first bite beside the display."
+    "animaCaption": "In a cheerful three-quarter medium shot beside a bakery display case, she stands holding kinako bread in both hands taking a blissful first bite with sparkling delighted eyes in warm shop light."
   }
 }

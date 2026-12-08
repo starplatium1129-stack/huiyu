@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_garden_plans",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 486,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "aisha_greyrat_garden_plans",
     "title": "爱夏·花宴之前",
@@ -14,7 +14,7 @@
     "timeOfDay": "上午",
     "lighting": "明亮的自然光",
     "mood": "自信而有条理",
-    "camera": "wide shot",
+    "camera": "wide horizontal garden shot framing her on the left with banquet tables and flowerbeds ahead",
     "category": "日常",
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -25,23 +25,29 @@
       "fantasy"
     ],
     "description": "爱夏站在庭院石径的一侧，左臂托住布置板，右手用铅笔在图上标出花宴长桌的位置。酒红与象牙白的长袖礼服垂至脚踝。横幅中人物位于左侧，右侧石径通向尚未摆满的长桌和花圃；晨光同时照亮图板边缘与桌面，呈现布置尚在进行的一刻。",
-    "promptProse": "On the left of the frame, she balances the board on her left forearm and marks a table position with her right hand. Morning light reaches the board; to the right, the path leads to partly arranged banquet tables and flowerbeds.",
+    "promptProse": "Composed wide in a bright morning manor garden, Aisha stands along the left side of the stone path balancing a layout clipboard on her left forearm while marking table positions with a pencil in her right hand. Crisp morning sunlight illuminates the clipboard, blooming flowerbeds, and partly arranged banquet tables receding down the walkway.",
     "promptTokens": [
-      "garden",
-      "clipboard",
-      "pencil",
-      "table",
-      "morning",
+      "manor garden",
+      "stone path",
+      "standing",
       "holding clipboard",
+      "holding pencil",
       "writing",
-      "flowerbed",
-      "garden path",
+      "looking down",
+      "focused slight smile",
       "banquet table",
-      "morning light"
+      "flowerbeds",
+      "morning",
+      "bright morning sunlight",
+      "crisp shadows",
+      "wide shot",
+      "full body",
+      "off-center composition",
+      "depth of field"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [],
-    "animaCaption": "The board rests on her left forearm as her right hand marks the plan."
+    "animaCaption": "In a wide horizontal morning garden shot, she stands on the left balancing a clipboard on her forearm and marking banquet table plans with a pencil as sunlit flowerbeds stretch behind."
   }
 }

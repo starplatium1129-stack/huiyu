@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_park_fountain_pigeon_feeding",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2234,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "asia_park_fountain_pigeon_feeding",
     "characterId": "asia_argento",
@@ -17,24 +17,43 @@
     "action": "在喷泉旁向白鸽撒面包屑，双手合十转头对心上人纯真微笑",
     "timeOfDay": "morning",
     "lighting": "bright golden morning sunlight glistening on fountain spray",
-    "camera": "wide_shot",
+    "camera": "luminous wide full-body shot in sunlit European park plaza with fountain spray and fluttering white doves",
     "mood": "温存与神圣",
-    "promptProse": "Standing by a sparkling park fountain with white doves fluttering around, Asia clasps hands with an angelic smile under morning sunshine.",
+    "promptProse": "Framed in a luminous wide full-body shot beside a carved European park fountain sparkling with sunlit spray, Asia stands surrounded by fluttering white doves with her hands gently clasped at her chest, turning toward the viewer with a pure, radiant smile. Warm golden morning sunlight catches the water mist and soft dove wings.",
     "promptTokens": [
-      "park",
-      "fountain",
-      "pigeons",
-      "doves",
-      "clasped hands",
-      "happy smile",
-      "golden sunlight",
-      "wide shot"
+      "european park plaza",
+      "stone fountain",
+      "sparkling water spray",
+      "white doves",
+      "flying pigeons",
+      "standing",
+      "clasped hands at chest",
+      "turning head",
+      "looking at viewer",
+      "innocent radiant smile",
+      "morning",
+      "golden morning sunlight",
+      "lens flare",
+      "wide shot",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Asia Argento smiling angelic with doves at a sparkling park fountain.",
+    "animaCaption": "In a luminous wide full-body shot beside a European park fountain, she stands with hands clasped at her chest turning toward the viewer with an innocent radiant smile amid fluttering white doves in golden morning light.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "park_plaza",
+      "stone_fountain",
+      "white_doves",
+      "standing",
+      "clasped_hands",
+      "pure_smile",
+      "looking_at_viewer",
+      "morning_sunlight",
+      "wide_shot"
+    ]
   }
 }

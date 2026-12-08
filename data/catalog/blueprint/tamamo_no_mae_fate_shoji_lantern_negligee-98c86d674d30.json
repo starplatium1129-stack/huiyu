@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19124,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
     "characterId": "tamamo_no_mae_fate",
@@ -37,24 +37,32 @@
       "r15"
     ],
     "promptTokens": [
-      "medium shot",
-      "kneeling seiza on tatami mat",
-      "pouring sake from porcelain tokkuri flask into cup on low wooden table",
-      "sheer red silk robe slipping off bare shoulders",
-      "coy seductive smile",
-      "warm tipsy blush",
+      "traditional tatami room",
+      "shoji sliding doors",
+      "low wooden table",
+      "seiza",
+      "kneeling",
+      "holding porcelain sake flask",
+      "pouring sake into cup",
+      "looking up",
       "looking at viewer",
-      "warm glowing Japanese andon paper floor lamp",
-      "traditional shoji sliding doors",
-      "intimate midnight amber atmosphere"
+      "coy alluring smile",
+      "warm tipsy blush",
+      "night",
+      "andon paper floor lamp",
+      "warm amber lantern glow",
+      "intimate shadows",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [
       "straw hat",
       "bikini",
       "armor"
     ],
-    "promptProse": "Kneeling gracefully on woven tatami mats beside a low lacquered table bathed in the amber glow of a traditional paper floor lamp, Tamamo-no-Mae pours sake from a white porcelain flask. Her sheer crimson silk robe slips loosely off both bare shoulders over delicate ivory lace lingerie as she glances up with a tipsy blush and coy, enchanting smile.",
-    "animaCaption": "Kneeling on a lantern-lit tatami mat beside a low table, she pours sake as her sheer crimson silk robe slips off her shoulders over ivory lace lingerie, glancing up with a warm blush and alluring smile.",
+    "promptProse": "Framed in an intimate eye-level medium shot inside a hushed tatami room lit by a low paper andon floor lamp at midnight, Tamamo-no-Mae kneels gracefully beside a low wooden table pouring sake from a white porcelain flask, glancing up at the viewer with a warm tipsy blush and coy, alluring smile. Soft amber lantern light glows against the shoji doors.",
+    "animaCaption": "In an intimate eye-level medium shot in a lantern-lit tatami room, she kneels beside a low table pouring sake from a porcelain flask and glancing up with a warm tipsy blush and coy alluring smile.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

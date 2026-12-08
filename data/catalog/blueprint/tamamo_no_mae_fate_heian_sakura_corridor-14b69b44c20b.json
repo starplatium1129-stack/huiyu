@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_heian_sakura_corridor",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19118,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_heian_sakura_corridor",
     "characterId": "tamamo_no_mae_fate",
@@ -38,24 +38,31 @@
       "regal"
     ],
     "promptTokens": [
+      "heian palace veranda",
+      "lacquered wooden corridor",
+      "weeping night cherry blossoms",
+      "walking",
+      "three fluffy pink fox tails",
+      "floating blue-gold foxfire",
+      "hanging paper lanterns",
+      "full moon",
+      "traditional tiled eaves",
+      "looking back",
+      "looking at viewer",
+      "serene alluring smile",
+      "night",
+      "warm lantern light",
+      "cool silver moonlight",
       "wide shot",
       "rule of thirds",
-      "walking gracefully along lacquered palace veranda",
-      "three plush pink fox tails",
-      "floating ethereal blue-gold foxfire wisps",
-      "cascading weeping cherry blossoms at night",
-      "glowing traditional paper lanterns",
-      "full moon over traditional Japanese tiled eaves",
-      "serene alluring smile",
-      "looking at viewer",
-      "rich painterly nocturnal lighting"
+      "depth of field"
     ],
     "negativeTokens": [
       "modern clothes",
       "straw hat"
     ],
-    "promptProse": "Framed off-center in a rich widescreen panorama along the lacquered wooden veranda of a Heian imperial pavilion at night, Tamamo-no-Mae glides beneath cascading moonlit weeping cherry trees in her layered vermilion-and-gold junihitoe. Three plush pink fox tails fan gracefully behind her amidst drifting blue-gold foxfire wisps and warm paper lantern light.",
-    "animaCaption": "Walking along a lantern-lit Heian palace corridor under blooming night cherry trees and a full moon, she wears her layered ceremonial junihitoe surrounded by three fluffy fox tails and glowing foxfire wisps.",
+    "promptProse": "Framed off-center in a sweeping widescreen panorama along the lacquered timber veranda of a Heian imperial pavilion at midnight, Tamamo-no-Mae glides beneath cascading moonlit weeping cherry trees with three plush pink fox tails swaying gracefully behind her amidst drifting blue-gold foxfire wisps and warm paper lantern glow, turning with a serene, alluring smile.",
+    "animaCaption": "In a sweeping wide rule-of-thirds shot along a lantern-lit Heian palace corridor under night cherry blossoms and a full moon, she walks with three fluffy fox tails and glowing foxfire turning with a serene alluring smile.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_plum_garden_tea_nap",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2112,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "sunohara_shun_plum_garden_tea_nap",
     "characterId": "sunohara_shun",
@@ -17,24 +17,42 @@
     "action": "她单手轻托青瓷茶杯，美眸含情脉脉地望向老师，嘴角漾开一抹极致包容与慈爱的成熟笑意",
     "timeOfDay": "afternoon",
     "lighting": "bright natural daylight filtering through green bamboo leaves",
-    "camera": "medium_shot",
+    "camera": "graceful eye-level medium shot in sunlit plum-blossom and bamboo courtyard garden",
     "mood": "宁静祥和",
-    "promptProse": "Sitting gracefully in a tranquil bamboo garden holding a delicate tea cup, Sunohara Shun gazes forward in her crimson embroidered qipao with a serene, doting smile.",
+    "promptProse": "Framed in a graceful eye-level medium shot inside a tranquil Shanhaijing plum-blossom courtyard ringed by swaying bamboo, Shun sits poised at a carved table gently cradling a celadon teacup in one hand, gazing toward the viewer with a warm, doting, mature smile. Natural afternoon daylight filters through green bamboo leaves across the garden.",
     "promptTokens": [
-      "holding cup",
-      "tea cup",
-      "garden",
-      "courtyard",
-      "bamboo",
-      "gentle smile",
-      "dappled sunlight",
+      "traditional courtyard garden",
+      "plum blossoms",
+      "swaying green bamboo",
+      "carved stone table",
+      "sitting",
+      "holding celadon teacup",
+      "looking at viewer",
+      "warm doting mature smile",
+      "graceful serene posture",
       "afternoon",
-      "medium shot"
+      "dappled bamboo sunlight",
+      "soft garden breeze",
+      "warm peaceful glow",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun smiling gently while sipping tea in the sunny plum blossom courtyard.",
+    "animaCaption": "In a graceful eye-level medium shot in a sunlit plum-blossom and bamboo courtyard, she sits cradling a celadon teacup and gazing forward with a warm doting smile in dappled afternoon light.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "plum_garden",
+      "courtyard",
+      "bamboo",
+      "sitting",
+      "holding_teacup",
+      "doting_smile",
+      "dappled_sunlight",
+      "afternoon",
+      "medium_shot"
+    ]
   }
 }

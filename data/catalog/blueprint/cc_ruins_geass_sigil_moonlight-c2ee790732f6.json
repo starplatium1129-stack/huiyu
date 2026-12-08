@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_ruins_geass_sigil_moonlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1307,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "action": "迎着夜风立于断壁残垣之上，纯白拘束带飘舞，额间Geass红光微闪，侧身回眸从容浅笑",
     "camera": "cowboy shot, low angle, dramatic wind perspective",
@@ -21,16 +21,25 @@
     "mood": "神秘孤高",
     "negativeTokens": [],
     "outfitId": "official_straitjacket",
-    "promptProse": "She turns over her shoulder among the broken ramparts, loose straitjacket straps streaming in the night wind. The red Geass mark glows beneath her bangs against the cool moonlit masonry.",
+    "promptProse": "Captured from a dramatic low cowboy angle atop the crumbling stone ramparts of a gothic clock tower at midnight, C.C. stands against the night wind with loose white straps and long hair streaming behind her, turning back with an enigmatic smile as the crimson bird-shaped Geass sigil glows softly on her forehead. Cool silver moonlight outlines the jagged ruins against the dark sky.",
     "promptTokens": [
-      "clock tower ruins",
-      "forehead mark",
+      "gothic clock tower ruins",
+      "broken stone ramparts",
+      "standing",
       "looking back",
-      "smile",
+      "looking at viewer",
+      "enigmatic calm smile",
+      "glowing red forehead mark",
       "wind",
-      "moonlight",
-      "flowing straps",
-      "red glow"
+      "flowing white straps",
+      "windblown hair",
+      "night sky",
+      "full moon",
+      "cool silver moonlight",
+      "crimson eye-level glow",
+      "cowboy shot",
+      "low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +56,6 @@
     ],
     "timeOfDay": "月明深夜",
     "title": "C.C. · 废墟月下的契约魔女",
-    "animaCaption": "The Geass mark glows beneath her bangs as the loose straps stream behind her."
+    "animaCaption": "From a dramatic low cowboy angle atop moonlit clock tower ruins, she stands with loose white straps streaming in the wind, turning back with an enigmatic smile as a red Geass sigil glows on her forehead."
   }
 }

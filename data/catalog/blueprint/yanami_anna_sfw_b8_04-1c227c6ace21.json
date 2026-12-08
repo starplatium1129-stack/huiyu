@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1667,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "yanami_anna_sfw_b8_04",
     "title": "八奈见杏菜 · 食堂花束里的花嫁定食",
@@ -29,17 +29,24 @@
       "relieved_smile",
       "afternoon_light"
     ],
-    "promptProse": "Yanami lifts the candy apple toward the viewer with a bright smile, her bouquet resting in the crook of her other arm. The checked ceremony menu lies on the long table among the blue-and-white afternoon decorations.",
+    "promptProse": "Framed vertically in a bright cowboy shot beside a long banquet table in a blue-and-white decorated school hall at late afternoon, Anna sits with her bridal bouquet tucked in one arm and lifts a glossy red candy apple happily toward the viewer, smiling with radiant relief beside the checked ceremony menu in warm afternoon light.",
     "promptTokens": [
-      "candy apple",
-      "bouquet",
-      "menu",
-      "school hall",
-      "cowboy shot",
+      "decorated school dining hall",
+      "blue white ceremony ribbons",
+      "long banquet table",
+      "ceremony menu on table",
+      "sitting",
       "holding candy apple",
-      "smile",
-      "ceremony menu",
-      "afternoon light"
+      "raising candy apple",
+      "bridal bouquet in other arm",
+      "looking at viewer",
+      "radiant relieved smile",
+      "late afternoon",
+      "warm golden afternoon light",
+      "festive hall shadows",
+      "cowboy shot",
+      "vertical framing",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +59,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her bouquet rests in her opposite arm beside the checked ceremony menu."
+    "animaCaption": "In a vertical cowboy shot in a decorated school dining hall, she sits with her bridal bouquet in one arm raising a glossy candy apple toward the viewer with a radiant smile beside the menu in warm afternoon light."
   }
 }

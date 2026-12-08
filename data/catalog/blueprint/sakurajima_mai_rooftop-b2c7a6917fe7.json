@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_rooftop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 43,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "sakurajima_mai_rooftop",
     "title": "樱岛麻衣 · 学校天台·海风与回眸",
@@ -15,7 +15,7 @@
     "action": "放学后单手扶铁丝网，转头望向同行者，直发随晚风轻扬",
     "timeOfDay": "黄昏",
     "lighting": "夕阳将海平面与天际染成橘红色，柔和逆光勾勒出发丝金边",
-    "camera": "cowboy shot",
+    "camera": "poetic three-quarter cowboy shot on sunset school rooftop framing windblown hair and ocean sky",
     "mood": "青春感伤与温柔",
     "sceneTags": [
       "school_rooftop",
@@ -29,17 +29,25 @@
       "sunset_light",
       "medium_shot"
     ],
-    "promptProse": "Mai rests one hand on the rooftop fence and turns toward the viewer, golden-hour light outlining her hair above the distant orange-red coast and sky.",
+    "promptProse": "Framed in a poetic three-quarter cowboy shot on the windswept school rooftop at sunset, Mai stands with one hand resting lightly against the wire fence, turning toward the viewer with a mature, quietly fond smile as sea wind lifts her dark hair across her cheek. Glowing orange-red twilight backlighting rims her silhouette above the distant coast.",
     "promptTokens": [
-      "rooftop",
-      "fence",
-      "sunset",
-      "cowboy shot",
-      "hand on fence",
+      "school rooftop",
+      "chainlink fence",
+      "standing",
+      "one hand on fence",
+      "turning head",
       "looking at viewer",
-      "wind",
-      "quiet smile",
-      "rim light"
+      "mature gentle smile",
+      "sea breeze",
+      "windblown straight hair",
+      "distant ocean horizon",
+      "sunset",
+      "orange red sky",
+      "golden hour backlighting",
+      "warm rim light",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +55,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She turns from the rooftop fence with one hand still resting on it."
+    "animaCaption": "In a three-quarter cowboy shot on a sunset school rooftop, she stands with one hand resting on the wire fence turning toward the viewer with a quiet fond smile as warm backlit twilight rims her windblown hair."
   }
 }

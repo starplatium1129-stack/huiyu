@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_library_bookstack_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2472,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "beta_library_bookstack_tease",
     "characterId": "beta_shadow",
@@ -17,25 +17,43 @@
     "action": "单手扶着移动滑梯，怀中抱着厚厚的古典书籍，微侧过头带着知性而略具挑逗意味的目光望向来人",
     "timeOfDay": "day",
     "lighting": "dusted sunbeams filtering through tall arched windows",
-    "camera": "medium_shot",
+    "camera": "three-quarter medium shot beside towering library shelves and rolling ladder lit by dusted sunbeams",
     "mood": "俏皮与宁静",
-    "promptProse": "In a sunlit high-ceiling library, silver-haired Beta holds thick leather books against her chest beside a tall rolling ladder.",
+    "promptProse": "Framed in a refined three-quarter medium shot beside towering bookshelves in the grand royal archive, Beta stands with one hand resting lightly on a wooden rolling ladder and thick leather-bound volumes cradled against her chest, tilting her head toward the viewer with a clever, subtly teasing smile. Dusted golden sunbeams slant from tall arched windows across the stacks.",
     "promptTokens": [
-      "library",
-      "bookshelf",
-      "ladder",
-      "holding books",
+      "grand royal library",
+      "soaring bookshelves",
+      "rolling wooden ladder",
       "standing",
+      "one hand on ladder",
+      "hugging leather books",
+      "tilting head",
       "looking at viewer",
+      "knowing teasing smile",
+      "daytime",
+      "tall arched windows",
+      "dusted sunbeams",
+      "warm volumetric light",
       "medium shot",
-      "sunbeams",
-      "window light"
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beta posing playfully with books in the grand library of Midgar.",
+    "animaCaption": "In a three-quarter medium shot in a grand library, she stands with one hand on a rolling ladder cradling leather books against her chest, giving a knowing teasing smile in dusted window sunbeams.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "royal_library",
+      "bookshelves",
+      "rolling_ladder",
+      "standing",
+      "holding_books",
+      "teasing_smile",
+      "looking_at_viewer",
+      "sunbeams",
+      "medium_shot"
+    ]
   }
 }

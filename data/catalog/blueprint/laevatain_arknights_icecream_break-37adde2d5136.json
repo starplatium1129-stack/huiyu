@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_icecream_break",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 724,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "action": "举着三球抹茶草莓冰淇淋，紫色眼眸微弯，黑色弯角与尾巴在休息区明亮灯光下清晰可见。",
-    "camera": "medium shot",
+    "camera": "bright eye-level medium shot beside cold-drink vending machine framing oversized ice cream cone",
     "category": "塔罗斯科幻",
     "characterId": "laevatain_arknights",
     "coverageTags": [
@@ -20,16 +20,24 @@
     "mood": "可爱反差萌",
     "negativeTokens": [],
     "outfitId": "street_cafe_sweet",
-    "promptProse": "Laevatain raises her three-scoop matcha-and-strawberry ice-cream cone toward the viewer beside the vending machine, her tail swaying contentedly. The bright canteen light catches the melting edges of the scoops.",
+    "promptProse": "Framed in a bright eye-level medium shot before a cold-drink vending machine in the Talos-II base lounge, Laevatain stands holding up an oversized three-scoop matcha-and-strawberry ice cream cone toward the viewer with sparkling eyes and an exuberant grin, her tail swaying happily behind her. Crisp canteen lighting catches the melting scoops.",
     "promptTokens": [
-      "ice cream",
+      "sci-fi base lounge",
       "vending machine",
-      "rest area",
-      "holding ice cream",
-      "raised hand",
+      "standing",
+      "holding ice cream cone",
+      "three-scoop ice cream",
+      "matcha and strawberry scoops",
+      "raising cone toward viewer",
+      "looking at viewer",
+      "excited delighted grin",
       "swaying tail",
-      "bright lighting",
-      "medium shot"
+      "afternoon",
+      "bright industrial canteen lighting",
+      "crisp highlights",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -41,6 +49,6 @@
     ],
     "timeOfDay": "午后",
     "title": "莱瓦汀 · 塔罗斯补给·冰淇淋的双重享受",
-    "animaCaption": "She raises the three-scoop cone toward the viewer beside the vending machine."
+    "animaCaption": "In a bright eye-level medium shot beside a base lounge vending machine, she stands raising a three-scoop matcha-and-strawberry cone toward the viewer with an exuberant grin in crisp canteen light."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_tea_throne",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 888,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "action": "端坐主席位端红茶",
     "adult": false,
@@ -26,17 +26,25 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tea_party_dress",
-    "promptProse": "Mika smiles toward the viewer with her teacup, wings framing the symmetrical velvet seat. Window colors and candlelight glint on the cup and tea table.",
+    "promptProse": "Framed in a stately symmetrical frontal medium shot at the head of the Trinity Tea Party hall, Mika sits gracefully in an ornate velvet chair with her white wings framing the backrest, lifting a delicate porcelain teacup with a radiant smile toward the viewer. Jewel-toned afternoon light from stained glass windows blends with warm candelabra reflections across the tea table.",
     "promptTokens": [
-      "wings",
-      "teacup",
-      "velvet chair",
       "tea party",
-      "symmetry",
-      "smile",
+      "ornate hall",
+      "velvet armchair",
+      "sitting",
+      "symmetrical composition",
       "holding teacup",
-      "colored window light",
-      "candlelight"
+      "porcelain teacup",
+      "tea table",
+      "wings",
+      "looking at viewer",
+      "warm bright smile",
+      "stained glass light",
+      "candlelight",
+      "golden afternoon glow",
+      "medium shot",
+      "frontal view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -49,6 +57,6 @@
     ],
     "timeOfDay": "午后",
     "title": "圣园未花 · 茶话会的茶会之座",
-    "animaCaption": "Her wings frame the symmetrical velvet seat above the tea table."
+    "animaCaption": "In a symmetrical frontal medium shot in the ornate tea hall, she sits in a velvet armchair holding a porcelain teacup with a radiant smile, wings framed by stained glass light and candlelight."
   }
 }

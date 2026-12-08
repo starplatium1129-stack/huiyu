@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_church_courtyard_handholding_prayer",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2221,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "irina_church_courtyard_handholding_prayer",
     "characterId": "irina_shidou",
@@ -17,24 +17,42 @@
     "action": "阳光穿透水雾在她身上折射出七彩虹光，她睁开琥珀色双眸，温柔宣告你就是天主赐给她一生的奇迹",
     "timeOfDay": "day",
     "lighting": "ethereal divine sunbeams streaming through stained glass onto fountain",
-    "camera": "medium_shot",
+    "camera": "luminous eye-level medium shot before church courtyard fountain framed by rainbow mist and sunbeams",
     "mood": "温存与神圣",
-    "promptProse": "Interlocking fingers by a church courtyard fountain, Irina opens amber eyes from prayer, smiling with radiant holy devotion.",
+    "promptProse": "Framed in a luminous eye-level medium shot before a carved marble fountain in an ancient church courtyard, Irina stands with her hands clasped devoutly at her chest, opening her amber eyes toward the viewer with a radiant, tender smile as sunlight refracts into delicate rainbow mist around her. Ethereal sunbeams pour across the stone courtyard.",
     "promptTokens": [
-      "church",
-      "courtyard",
-      "fountain",
-      "holding hands",
-      "interlocked fingers",
-      "divine light",
-      "sweet smile",
-      "medium shot"
+      "ancient church courtyard",
+      "marble fountain",
+      "rainbow water mist",
+      "standing",
+      "clasped hands in prayer",
+      "leaning slightly forward",
+      "looking at viewer",
+      "radiant devoted smile",
+      "daytime",
+      "divine sunbeams",
+      "stained glass reflections",
+      "ethereal warm glow",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Irina holding hands in prayer by a holy fountain with a radiant smile.",
+    "animaCaption": "In a luminous eye-level medium shot before a church courtyard fountain, she stands with hands clasped in prayer opening her eyes with a radiant devoted smile amid rainbow water mist and divine sunbeams.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "church_courtyard",
+      "marble_fountain",
+      "rainbow_mist",
+      "standing",
+      "clasped_hands",
+      "prayer",
+      "radiant_smile",
+      "divine_sunbeams",
+      "medium_shot"
+    ]
   }
 }

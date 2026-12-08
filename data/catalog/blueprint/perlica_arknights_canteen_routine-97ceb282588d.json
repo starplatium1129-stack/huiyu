@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_canteen_routine",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 715,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "action": "端着餐盘，认真挑选菜色",
-    "camera": "medium shot",
+    "camera": "clean eye-level medium shot at bright ship cafeteria serving window",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
     "coverageTags": [
@@ -20,18 +20,23 @@
     "mood": "日常安稳",
     "negativeTokens": [],
     "outfitId": "supervisor_lounge_knitwear",
-    "promptProse": "Both hands support her tray at the serving window as she looks from the measured portions toward the offscreen Administrator.",
+    "promptProse": "Framed in a clean eye-level medium shot before the orderly serving window of the ship cafeteria at noon, Perlica stands supporting a balanced nutrition tray with both hands, looking toward the viewer with a faint earnest blush and conscientious warmth. Bright, even interior lighting illuminates the tidy meal portions and metallic counter.",
     "promptTokens": [
-      "food tray",
-      "standing",
-      "cafeteria",
-      "noon",
-      "holding tray",
-      "both hands",
-      "looking at viewer",
+      "sci-fi ship cafeteria",
       "serving window",
-      "sunlight",
-      "soft lighting"
+      "standing",
+      "holding food tray",
+      "both hands",
+      "measured nutrition meal",
+      "looking at viewer",
+      "earnest slight blush",
+      "calm caring expression",
+      "noon",
+      "bright clean interior lighting",
+      "soft reflections",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,6 +50,6 @@
     "title": "佩丽卡 · 舰内食堂",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She looks toward the off-frame Administrator above the measured portions."
+    "animaCaption": "In a clean eye-level medium shot at a ship cafeteria serving window, she stands holding a balanced lunch tray with both hands and looking earnestly toward the viewer with a slight blush in bright midday light."
   }
 }

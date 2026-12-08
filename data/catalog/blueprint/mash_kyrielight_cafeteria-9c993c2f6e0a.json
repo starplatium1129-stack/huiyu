@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_cafeteria",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 204,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "negativeTokens": [
       "jacket worn"
@@ -18,7 +18,7 @@
     "action": "坐好后将灰外套搭在椅背，一手扶餐盘，另一手把肉排与蔬菜分开摆好",
     "timeOfDay": "白天",
     "lighting": "食堂日光",
-    "camera": "medium shot",
+    "camera": "friendly eye-level medium shot across sunlit cafeteria dining table",
     "mood": "日常温馨",
     "sceneTags": [
       "chaldea_cafeteria",
@@ -34,22 +34,31 @@
       "midday_light",
       "medium_shot"
     ],
-    "promptProse": "One hand steadies the tray while the other guides a fork between the vegetables and cutlet; her grey jacket hangs on the chair behind her.",
+    "promptProse": "Framed in a warm eye-level medium shot across a sunlit Chaldea cafeteria table, Mash sits with her grey jacket draped over the chair back, steadying her lunch tray with one hand while neatly arranging the cutlet and vegetables with a fork and smiling brightly toward the viewer. Crisp midday window light fills the clean dining hall.",
     "promptTokens": [
-      "lunch tray",
-      "fork",
       "cafeteria",
-      "holding tray",
+      "dining table",
+      "sitting",
+      "lunch tray",
+      "holding fork",
+      "meat cutlet",
       "vegetables",
-      "cutlet",
+      "stew bowl",
       "jacket on chair",
-      "sunlight"
+      "looking at viewer",
+      "warm bright smile",
+      "glasses",
+      "broad windows",
+      "bright midday sunlight",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "chaldea_cafeteria_jacket_off",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the tray while the other guides the fork."
+    "animaCaption": "In a warm eye-level medium shot at the cafeteria table, she sits with her jacket draped on the chair, steadying her lunch tray and holding a fork with a bright smile in midday sunlight."
   }
 }

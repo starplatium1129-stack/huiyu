@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_school_swimsuit_towel_bench",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19036,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-08T13:25:00.000Z",
   "data": {
     "id": "pc_ikaros_school_swimsuit_towel_bench",
     "characterId": "ikaros",
@@ -38,9 +38,10 @@
     "promptTokens": [
       "poolside wooden bench",
       "sitting neatly",
-      "folded white towel on lap",
+      "folded white towel",
       "barefoot",
-      "chilled tea bottle beside her",
+      "chilled tea bottle",
+      "spreading damp wings",
       "dappled tree shade",
       "summer afternoon",
       "gentle calm expression",

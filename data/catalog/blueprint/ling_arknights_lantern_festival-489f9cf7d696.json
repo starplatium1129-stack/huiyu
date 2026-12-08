@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_lantern_festival",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 652,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "action": "披素白羽衣穿行灯会回眸",
-    "camera": "medium shot",
+    "camera": "three-quarter medium shot along glowing festival street with warm lantern bokeh",
     "category": "泰拉都市",
     "characterId": "ling_arknights",
     "description": "上元之夜，大炎城的长街上万盏灯笼如星河倒悬。令披着素白羽衣穿行在人潮之间，大袖随风轻摆，羽衣上的瑞兽绣纹在灯火下流转。她伸手接住一瓣飘落的烟火纸屑，含笑回眸——「人间烟火，最是动人。博士，陪我把这条街走完可好？」",
@@ -19,16 +19,25 @@
       "empty street"
     ],
     "outfitId": "zhuoying",
-    "promptProse": "She looks back toward the viewer among the festival crowd, raising an open palm beneath a drifting scrap of firework paper in the lantern glow.",
+    "promptProse": "Framed in a three-quarter medium shot along a lantern-lit night festival street, Ling pauses amid the softly blurred crowd and looks back toward the viewer with a serene smile, lifting an open palm to catch a drifting scrap of firework paper. Thousands of warm golden lanterns and distant fireworks paint rich bokeh across the night air.",
     "promptTokens": [
-      "crowd",
-      "looking back",
-      "lantern",
+      "lantern festival",
+      "night street",
+      "hanging lanterns",
       "fireworks",
-      "festival",
+      "festival crowd",
+      "standing",
+      "looking back",
+      "looking at viewer",
+      "gentle smile",
+      "raised hand",
       "open palm",
-      "paper scrap",
-      "lantern glow"
+      "drifting paper",
+      "warm lantern glow",
+      "colorful bokeh",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,6 +52,6 @@
     "timeOfDay": "夜晚",
     "title": "令 · 大炎灯会",
     "compositionIntent": "group",
-    "animaCaption": "Her raised palm rests beneath a drifting scrap of firework paper."
+    "animaCaption": "In a three-quarter medium shot on a lantern-lit festival street, she looks back with a serene smile while lifting an open palm beneath drifting firework paper amid warm lantern glow and bokeh."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_einzbern_castle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 158,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "illyasviel_einzbern_castle",
     "title": "伊莉雅丝菲尔 · 爱因兹贝伦城堡",
@@ -15,7 +15,7 @@
     "action": "站在彩色落地窗前，双手背在身后，回眸望向来访者",
     "timeOfDay": "夜晚",
     "lighting": "冷月与烛光",
-    "camera": "medium shot",
+    "camera": "atmospheric three-quarter medium shot before towering stained-glass castle window at night",
     "mood": "孤寂神秘",
     "sceneTags": [
       "castle_interior",
@@ -30,22 +30,30 @@
       "candlelight",
       "medium_shot"
     ],
-    "promptProse": "Hands clasped behind her closed coat, she turns from the stained-glass window toward the offscreen visitor; moonlight and candlelight meet along her profile.",
+    "promptProse": "Framed in a mysterious three-quarter medium shot before a soaring stained-glass window overlooking snow-covered pines inside Einzbern Castle at night, Illya stands with her hands clasped behind her closed winter coat and turns back toward the viewer with an enigmatic, innocent smile. Cool moonlight through the stained glass blends with warm interior candlelight along her profile.",
     "promptTokens": [
+      "gothic castle interior",
+      "tall stained glass window",
+      "snowy forest outside",
+      "standing",
       "hands behind back",
-      "stained glass",
-      "castle",
-      "snow",
-      "moonlight",
-      "candlelight",
-      "turning toward visitor",
-      "closed coat"
+      "looking back",
+      "looking at viewer",
+      "mysterious innocent smile",
+      "closed winter coat",
+      "night",
+      "cool moonlight",
+      "warm candlelight",
+      "colored glass reflections",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "winter_coat",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her clasped hands stay behind her coat as she turns toward the off-frame visitor."
+    "animaCaption": "In an atmospheric three-quarter medium shot before a tall stained-glass castle window, she stands with hands clasped behind her coat turning back with a mysterious smile between cool moonlight and warm candlelight."
   }
 }

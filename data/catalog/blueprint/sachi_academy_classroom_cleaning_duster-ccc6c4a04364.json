@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_academy_classroom_cleaning_duster",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1187,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "id": "sachi_academy_classroom_cleaning_duster",
     "title": "小岭幸 · 放学后的一尘不染大扫除",
@@ -31,19 +31,28 @@
       "diligence",
       "sunset"
     ],
-    "promptProse": "Sachi rises onto her toes to sweep the top of the blackboard frame with her feather duster. Low sunset light catches a fine line of dust above the orderly classroom desks.",
+    "promptProse": "Framed in a warm three-quarter full-body shot inside an immaculately tidy after-school classroom bathed in sunset gold, Sachi rises onto her tiptoes stretching one arm high to sweep the upper blackboard frame with a feather duster, her face lit with earnest, cheerful diligence. Low amber sunset rays illuminate a shimmering trail of dust above the orderly desks.",
     "promptTokens": [
-      "feather duster",
+      "empty school classroom",
+      "orderly wooden desks",
+      "green blackboard",
+      "standing",
       "tiptoes",
-      "classroom",
-      "blackboard",
+      "reaching high",
+      "holding feather duster",
+      "dusting blackboard top frame",
+      "diligent cheerful smile",
+      "floating dust motes",
+      "late afternoon",
       "sunset",
+      "rich golden window light",
+      "slanted sunbeams",
       "full body",
-      "dust",
-      "sunset light"
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
-    "animaCaption": "She reaches the duster above the blackboard frame on her toes."
+    "animaCaption": "In a warm three-quarter full-body shot in a sunset-lit empty classroom, she rises on tiptoes sweeping the top blackboard frame with a feather duster in earnest cheerfulness amid golden dust-lit sunbeams."
   }
 }

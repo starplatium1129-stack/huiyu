@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_investigator_rainy_street",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1987,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "kouzuki_kallen_investigator_rainy_street",
     "characterId": "kouzuki_kallen",
@@ -17,24 +17,43 @@
     "action": "夜色渐浓的都市细雨中，卡莲身穿黑色修身皮夹克，双手插在口袋里驻足于霓虹招牌下",
     "timeOfDay": "night",
     "lighting": "colorful neon reflections glowing on wet pavement and leather",
-    "camera": "medium_shot",
+    "camera": "sleek three-quarter medium shot in rainy neon-lit city alley at night",
     "mood": "冷艳机警",
-    "promptProse": "On a sleek neon-lit Tokyo street glistening with light rain, Kallen Kouzuki walks with hands in her leather jacket pockets, her bright red hair illuminated by neon glow.",
+    "promptProse": "Framed in a sleek three-quarter medium shot beneath glowing neon signs in a rain-slicked Tokyo alley at night, Kallen pauses with both hands tucked casually into her leather jacket pockets, meeting the viewer with a cool, sharp gaze as fine drizzle mists her hair. Vibrant neon reflections shimmer across wet asphalt and leather.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
-      "rain",
-      "neon lights",
-      "city",
+      "rainy city alley",
+      "neon signs",
+      "wet pavement",
+      "standing",
+      "hands in pockets",
+      "looking at viewer",
+      "cool composed gaze",
+      "light rain",
+      "wet hair",
       "night",
-      "cool",
-      "medium shot"
+      "colorful neon reflections",
+      "magenta cyan rim light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "animaCaption": "Kallen walking down a rainy neon street in a leather jacket.",
+    "animaCaption": "In a sleek three-quarter medium shot in a rainy neon city alley at night, she stands with hands in her jacket pockets and a cool composed gaze as colorful neon reflections gleam on wet pavement.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "sceneTags": [
+      "city_alley",
+      "rain",
+      "night",
+      "neon_signs",
+      "standing",
+      "hands_in_pockets",
+      "cool_gaze",
+      "wet_pavement",
+      "medium_shot"
+    ]
   }
 }

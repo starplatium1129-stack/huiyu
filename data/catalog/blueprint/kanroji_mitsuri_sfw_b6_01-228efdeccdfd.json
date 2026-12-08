@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1458,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "action": "午后缘侧，蜜璃抱着盛满樱饼的盘子，举起一块准备品尝，绿瞳里全是期待",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "warm three-quarter medium shot along sunlit wooden veranda framing sakura mochi and delighted smile",
     "category": "日常生活",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -27,17 +27,23 @@
       "alternate hairstyle"
     ],
     "outfitId": "sfw_daily",
-    "promptProse": "Mitsuri supports the plate in one hand and raises one sakura mochi with the other, smiling eagerly. Soft daylight reaches the tea beside her and the cherry leaves beyond the veranda.",
+    "promptProse": "Framed in a warm three-quarter medium shot along a sunlit wooden garden veranda in the afternoon, Mitsuri sits holding a plate piled with pink sakura mochi in one hand while lifting one treat eagerly toward her lips with sparkling, delighted eyes, a teacup resting beside her. Soft garden-reflected daylight illuminates the wooden floorboards and cherry leaves beyond.",
     "promptTokens": [
-      "sakura mochi",
-      "plate",
-      "veranda",
+      "japanese wooden veranda",
+      "garden cherry leaves",
+      "sitting",
+      "plate of sakura mochi",
+      "holding sakura mochi",
+      "green tea cup",
+      "looking at food",
+      "delighted sparkling smile",
       "afternoon",
+      "soft afternoon daylight",
+      "warm veranda reflections",
+      "cozy garden shadows",
       "medium shot",
-      "holding food",
-      "smile",
-      "warm sunlight",
-      "tea"
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -56,6 +62,6 @@
     ],
     "timeOfDay": "日间",
     "title": "甘露寺蜜璃 · 樱饼与发色的传说",
-    "animaCaption": "One hand supports the plate while the other raises a sakura mochi."
+    "animaCaption": "In a warm three-quarter medium shot on a wooden garden veranda, she sits supporting a plate of sakura mochi and lifting one eagerly with a delighted smile beside a teacup in soft afternoon daylight."
   }
 }

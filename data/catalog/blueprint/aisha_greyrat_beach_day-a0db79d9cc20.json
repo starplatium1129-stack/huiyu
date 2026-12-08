@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_beach_day",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 489,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:30:00.000Z",
   "data": {
     "id": "aisha_greyrat_beach_day",
     "title": "爱夏·潮线之外",
@@ -14,7 +14,7 @@
     "timeOfDay": "白天",
     "lighting": "明亮的海面反光",
     "mood": "轻松而警觉",
-    "camera": "wide shot",
+    "camera": "wide coastal full-body shot with open ocean horizon and breezy shoreline framing",
     "category": "日常",
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -25,16 +25,25 @@
       "summer"
     ],
     "description": "爱夏穿着深绿连身泳装、亚麻罩衫与平底凉鞋，站在潮线之外的干沙上。一手扶住草帽帽檐，另一手拢住罩衫侧摆，目光追随右侧刚退去的浪花。横幅给海面留出空间，海风将发带和衣摆带向同一侧；明亮沙地反光照亮面部，浅色礁石压住远景。",
-    "promptProse": "Beyond the tide line, she holds her hat with one hand and her windblown cover-up with the other, watching the wave to her right. Bright sand-reflected light softens her face; pale rocks line the far shore.",
+    "promptProse": "Framed wide in a breezy full-body coastal shot beyond the tide line, Aisha stands on dry sand steadying her straw hat with one hand while gathering her windblown cover-up with the other, watching the receding waves to her right. Bright sunlight reflected off the pale sand softly illuminates her face against the blue ocean and distant rocky shore.",
     "promptTokens": [
+      "standing",
       "beach",
       "ocean",
+      "shoreline",
       "holding hat",
       "wind",
+      "windblown hair",
       "looking to the side",
-      "waves",
-      "sunlight",
-      "rocky shore"
+      "gentle smile",
+      "shallow waves",
+      "rocky shore",
+      "bright sunlight",
+      "sand-reflected light",
+      "clear sky",
+      "wide shot",
+      "full body",
+      "depth of field"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
@@ -42,6 +51,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She steadies her hat and cover-up while watching the wave to her right."
+    "animaCaption": "In a wide full-body shoreline shot, she stands on dry sand steadying her hat and windblown cover-up while watching waves to her right under bright sand-reflected sunlight."
   }
 }

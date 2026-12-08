@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_ancient_mana_temple",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19104,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dark_magician_girl_ancient_mana_temple",
     "characterId": "dark_magician_girl",
@@ -38,26 +38,31 @@
       "mystical"
     ],
     "promptTokens": [
+      "ancient egyptian temple",
+      "sandstone columns",
+      "hieroglyphs",
+      "temple terrace",
+      "standing",
+      "holding magic orb",
+      "golden light orb",
+      "looking up",
+      "gentle wistful smile",
+      "fire braziers",
+      "starry night sky",
+      "moonlit river valley",
+      "warm golden rim light",
+      "floating light particles",
       "wide shot",
       "rule of thirds",
-      "standing on temple terrace",
-      "holding floating golden magic orb",
-      "gentle wistful smile",
-      "ancient egyptian sandstone columns",
-      "carved hieroglyphs",
-      "flickering fire braziers",
-      "vast starry night sky",
-      "moonlit river valley in distance",
-      "warm golden rim lighting",
-      "drifting sand and starlight particles"
+      "depth of field"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "modern clothes"
     ],
-    "promptProse": "Framed off-center in a sweeping widescreen panorama along an ancient Egyptian sandstone colonnade overlooking a starlit desert river valley, Mana stands between carved hieroglyphic pillars cradling a hovering golden orb of arcane light. Warm amber glow from temple braziers contrasts against the deep indigo Milky Way overhead, catching the gold and turquoise accents of her linen priestess attire.",
-    "animaCaption": "Standing between towering sandstone pillars of an ancient Egyptian palace under a vast starry sky, she cups a softly glowing golden magic orb between her hands as warm brazier light touches her face.",
+    "promptProse": "Framed off-center in a sweeping wide shot along an ancient Egyptian sandstone colonnade overlooking a moonlit desert river valley, Mana stands between carved hieroglyphic pillars cradling a softly hovering golden orb of magic light with a gentle, wistful smile. Flickering temple braziers cast warm golden rim light against the vast indigo starry sky.",
+    "animaCaption": "In a wide rule-of-thirds shot between towering sandstone temple pillars under a starry night sky, she stands cupping a glowing golden magic orb with a gentle smile in warm brazier light.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruna_riverbank_dog_walk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1763,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "haruna_riverbank_dog_walk",
     "title": "西连寺春菜 · 黄昏河堤与爱犬马隆的悠闲散步",
@@ -32,30 +32,31 @@
     ],
     "description": "落日熔金的彩南町河堤上，春菜穿着清爽的浅粉短袖上衣与洁白长裙。她一手牵着欢快小跑的波士顿梗犬马隆，一手轻挽被晚风吹乱的耳边短发。夕阳将她温柔的侧颜与眼眸染上一层暖橙色光晕，转过身来展颜微笑，画面充满了宁静而惬意的生活气息。",
     "promptTokens": [
-      "riverbank",
-      "grassy hill",
+      "grassy riverbank",
+      "river background",
       "walking dog",
-      "small dog",
-      "dog leash",
-      "holding leash",
-      "short hair",
-      "two hair clips",
-      "gentle smile",
+      "small boston terrier",
+      "holding dog leash",
+      "tucking hair behind ear",
+      "looking back",
+      "looking at viewer",
+      "warm gentle smile",
+      "evening breeze",
       "sunset",
       "golden hour",
-      "water reflection",
-      "detailed background",
-      "looking back",
-      "hair tuck",
-      "wind"
+      "amber water reflections",
+      "warm rim light",
+      "medium shot",
+      "slightly low angle",
+      "depth of field"
     ],
-    "promptProse": "Walking along the grassy riverbank at sunset, Haruna holds a leash attached to the collar of her little Boston terrier Marron, who trots a short distance ahead. Her free hand tucks windblown hair behind her ear as she turns her head back toward the viewer with a gentle smile. Golden light warms her face and glimmers across the river beside the slope.",
+    "promptProse": "Captured in a warm slightly low horizontal medium shot along a grassy riverside slope at golden hour, Haruna walks with her small Boston terrier trotting happily ahead on its leash while her free hand tucks windblown hair behind her ear, turning back toward the viewer with a gentle smile. Rich sunset gold warms her face and shimmers across the river behind.",
     "negativeTokens": [
       "nsfw",
       "nude"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Marron trots ahead while her free hand tucks her hair behind her ear."
+    "animaCaption": "In a warm slightly low horizontal medium shot on a grassy riverbank at sunset, she walks her small dog on a leash while tucking windblown hair behind her ear and looking back with a gentle smile in golden-hour light."
   }
 }

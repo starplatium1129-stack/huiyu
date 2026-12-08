@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 279,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "medusa_rider_sfw_b7_03",
     "title": "美杜莎 Rider · 厨房里的围裙反差",
@@ -16,7 +16,7 @@
     "action": "卫宫家厨房，她系着围裙切菜，刀工意外地利落",
     "timeOfDay": "清晨",
     "lighting": "morning_light",
-    "camera": "medium shot",
+    "camera": "warm three-quarter medium shot across sunlit traditional kitchen counter at dawn",
     "mood": "自然日常",
     "sceneTags": [
       "kitchen",
@@ -30,17 +30,26 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Medusa cuts vegetables with her right hand while curled left fingertips steady them. Her lunch box and removed glasses rest beside the board in morning light.",
+    "promptProse": "Framed in a warm three-quarter medium shot beside the wooden counter of the Emiya kitchen in early morning, Medusa stands with her long hair neatly tied back and glasses set beside a tidy bento box, slicing fresh vegetables cleanly on the chopping board with calm precision. Soft morning window light illuminates her hands, knife, and counter.",
     "promptTokens": [
       "1girl",
       "solo",
+      "traditional japanese kitchen",
+      "wooden counter",
+      "standing",
       "tied hair",
       "cutting vegetables",
-      "kitchen",
+      "kitchen knife",
       "chopping board",
-      "lunch box",
-      "morning light",
-      "medium shot"
+      "bento box nearby",
+      "glasses resting on counter",
+      "looking down",
+      "calm focused expression",
+      "early morning",
+      "soft morning window light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +60,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her right hand cuts vegetables while curled left fingertips steady them."
+    "animaCaption": "In a three-quarter medium shot in a sunlit morning kitchen, she stands with tied hair cleanly slicing vegetables on a chopping board beside a bento box and removed glasses in soft morning light."
   }
 }

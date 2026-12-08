@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_stage",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 328,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "yuzuriha_inori_stage",
     "title": "楪祈 · 歌姬舞台",
@@ -15,7 +15,7 @@
     "action": "穿红色层叠长袖舞台礼裙闭眼歌唱，金色灯光与光粒围绕",
     "timeOfDay": "夜晚",
     "lighting": "废墟演唱会冲天全息星芒聚光灯与虚空结晶七彩折射",
-    "camera": "medium shot",
+    "camera": "ethereal slightly low medium shot center-stage amid soaring golden spotlights and glowing particles",
     "mood": "空灵决绝",
     "sceneTags": [
       "concert_stage",
@@ -28,17 +28,24 @@
       "gradient_hair",
       "medium_shot"
     ],
-    "promptProse": "Inori sings with closed eyes and relaxed hands at the center of the large stage. Golden spotlights cross the red glow along her layered skirt as sparse luminous particles rise above her.",
+    "promptProse": "Captured in an ethereal slightly low medium shot at the center of a vast ruined concert stage at night, Inori stands singing with her eyes gently closed and hands relaxed in quiet emotion as glowing void crystal flowers and golden particles drift upward around her. Soaring prismatic spotlights wrap her layered red stage dress in a radiant halo.",
     "promptTokens": [
-      "singing on stage",
-      "void crystal flowers",
-      "rainbow light refraction",
-      "stage spotlights",
-      "volumetric light beams",
-      "holding microphone",
-      "floating ribbon dress",
-      "ruins concert",
-      "angelic expression"
+      "ruins concert stage",
+      "soaring volumetric spotlights",
+      "glowing void crystal flowers",
+      "standing center stage",
+      "singing",
+      "eyes closed",
+      "parted lips",
+      "relaxed expressive hands",
+      "floating luminous light particles",
+      "prismatic rainbow refraction",
+      "night",
+      "golden and crimson stage light",
+      "ethereal halo backlighting",
+      "medium shot",
+      "slightly low angle",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +55,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Prismatic stage spotlights and glowing void crystals wrap Inori in an ethereal halo as her song echoes through the ruins."
+    "animaCaption": "In an ethereal slightly low medium shot on a ruined night concert stage, she sings with closed eyes and relaxed hands wrapped in golden prismatic spotlights, void crystal flowers, and rising light particles."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iroha_rainy_storage_room_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 361,
   "createdAt": null,
-  "updatedAt": "2026-10-30T11:23:01.492960200+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "iroha_rainy_storage_room_gaze",
     "title": "一色彩羽 · 雨天收好的活动横幅",
@@ -29,16 +29,24 @@
       "overhead_light",
       "medium_shot"
     ],
-    "promptProse": "Iroha hugs the rolled damp banner across her knees after the thunder, trying to keep a composed smile. Broad overhead light reveals the wet fabric and equipment stacked beside her low stool.",
+    "promptProse": "Framed in a natural three-quarter medium shot inside a school activity storage room during an afternoon storm, Iroha sits on a low stool hugging a neatly rolled damp event banner across her knees, keeping a composed face right after a rumble of thunder outside the rain-streaked window. Broad overhead room light blends with cool rainy window light.",
     "promptTokens": [
+      "school equipment room",
+      "low wooden stool",
+      "stacked gear",
+      "rainy window",
       "sitting",
-      "banner",
-      "storage room",
+      "hugging rolled banner",
+      "damp fabric roll",
+      "looking to the side",
+      "composed slightly startled expression",
+      "afternoon",
       "rain",
+      "broad soft overhead light",
+      "cool window rainlight",
       "medium shot",
-      "hugging banner",
-      "concentrating",
-      "overhead lighting"
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The rolled damp banner rests across her knees beside the stacked equipment."
+    "animaCaption": "In a three-quarter medium shot in a rainy school storage room, she sits on a low stool hugging a rolled damp banner across her knees with a composed expression under soft overhead light and rain-streaked glass."
   }
 }

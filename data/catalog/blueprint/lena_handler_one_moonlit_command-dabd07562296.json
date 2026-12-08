@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lena_handler_one_moonlit_command",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "action": "单手扶全息沙盘下达指令，指尖划过战线光点，颈侧耳机泛蓝光，银灰眼眸锐利坚定",
     "adult": false,
@@ -25,16 +25,24 @@
     "mood": "凛然果决、威严动人",
     "negativeTokens": [],
     "outfitId": "official_republic_military_uniform",
-    "promptProse": "Lena traces a front-line marker with one fingertip while speaking through the glowing Para-RAID. The map’s blue light rises across her face and the underside of her cap.",
+    "promptProse": "Framed horizontally from a commanding low medium angle inside a dimly lit underground operations room at night, Lena stands beside the glowing holographic tactical table with one hand braced on its edge and one fingertip tracing a frontline marker as her Para-RAID device glows blue at her neck. Intense azure hologram light rises across her resolute silver eyes and cap brim.",
     "promptTokens": [
-      "Para-RAID",
-      "holographic map",
-      "command room",
-      "pointing",
-      "determined",
-      "blue lighting",
+      "underground command room",
+      "holographic tactical map",
+      "standing",
+      "one hand on console",
+      "pointing at hologram",
+      "glowing Para-RAID headset",
+      "sharp resolute gaze",
+      "looking ahead",
+      "night",
+      "cool blue hologram light",
+      "upward blue rim light",
+      "deep room shadows",
       "medium shot",
-      "low angle"
+      "low angle",
+      "horizontal framing",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
@@ -49,6 +57,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "芙拉蒂蕾娜 · 月光指挥室的秘话同调",
-    "animaCaption": "One fingertip traces a front-line marker while she speaks through Para-RAID."
+    "animaCaption": "In a low-angle horizontal medium shot in a dark command room, she stands tracing a frontline marker on a glowing blue holographic map with a resolute gaze and glowing Para-RAID headset."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_modern_street_date",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 254,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "ishtar_modern_street_date",
     "title": "伊什塔尔 · 现代街头的女神考察",
@@ -15,7 +15,7 @@
     "action": "举甜甜圈眼睛发亮，牛仔外套短上衣，边走边咬",
     "timeOfDay": "午后",
     "lighting": "明亮的街市午后阳光",
-    "camera": "medium shot",
+    "camera": "lively three-quarter medium shot along sunlit modern shopping street",
     "mood": "女神好奇心、人间日常",
     "sceneTags": [
       "modern_street",
@@ -29,17 +29,23 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Ishtar offers the viewer a half-eaten donut while walking past the shops, gesturing excitedly with her free hand.",
+    "promptProse": "Framed in a lively three-quarter medium shot strolling down a bright modern shopping street in the afternoon, Ishtar holds up a half-eaten glazed donut with sparkling, delighted eyes while gesturing excitedly with her free hand toward the viewer. Warm afternoon sunlight highlights the lively storefronts and her confident smile.",
     "promptTokens": [
-      "donut",
-      "smile",
-      "street",
-      "afternoon",
-      "medium shot",
+      "modern shopping street",
+      "storefronts",
       "walking",
+      "holding donut",
+      "half-eaten donut",
       "offering donut",
-      "gesturing",
-      "sunlight"
+      "gesturing excitedly",
+      "looking at viewer",
+      "delighted sparkling smile",
+      "afternoon",
+      "bright street sunlight",
+      "warm urban colors",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable shop signs"
@@ -54,6 +60,6 @@
       "daily",
       "girlfriend"
     ],
-    "animaCaption": "She offers the half-eaten donut while gesturing with her free hand."
+    "animaCaption": "In a lively three-quarter medium shot on a sunlit modern shopping street, she walks holding up a half-eaten donut with sparkling delighted eyes and gesturing excitedly in bright afternoon sunlight."
   }
 }

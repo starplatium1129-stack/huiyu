@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_summer_lancer_beach",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19123,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_summer_lancer_beach",
     "characterId": "tamamo_no_mae_fate",
@@ -37,26 +37,31 @@
       "r15"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "low angle",
-      "standing on sunlit tropical shoreline",
-      "resting colorful striped beach parasol over shoulder",
+      "tropical white sand beach",
+      "sparkling turquoise surf",
+      "towering summer cumulus clouds",
+      "standing",
+      "striped beach parasol over shoulder",
       "hand on hip",
       "playful confident wink",
       "slight blush",
       "looking at viewer",
-      "glistening water droplets on shoulders and collarbone",
-      "sparkling turquoise ocean waves",
-      "towering bright white summer cumulus clouds",
-      "vibrant clear tropical sunlight"
+      "water droplets on shoulders",
+      "wet skin",
+      "noon",
+      "bright tropical sunlight",
+      "warm rim light",
+      "cowboy shot",
+      "low angle",
+      "depth of field"
     ],
     "negativeTokens": [
       "kimono",
       "hakama",
       "tabi"
     ],
-    "promptProse": "Captured in a vibrant low-angle cowboy shot along a sparkling tropical shoreline under towering summer clouds, Tamamo-no-Mae in her Summer Lancer striped halter bikini, loose open white shirt, and straw sun hat rests a colorful beach parasol over one shoulder. Water droplets glisten across her sun-warmed skin as she places one hand on her hip and flashes a dazzling, teasing wink.",
-    "animaCaption": "Standing in sparkling turquoise surf under bright summer clouds with a striped beach parasol resting over her shoulder, she wears her blue-and-white striped bikini and loose white shirt with glistening droplets on her shoulders and gives a teasing wink.",
+    "promptProse": "Captured in a vibrant low-angle cowboy shot along sparkling turquoise tropical surf beneath towering summer cumulus clouds at noon, Tamamo-no-Mae stands resting a colorful striped beach parasol jauntily over one shoulder with her other hand on her hip, water droplets glistening on her shoulders as she flashes a playful, confident wink. Clear midday sunlight saturates the sea and sky.",
+    "animaCaption": "In a vibrant low-angle cowboy shot in sparkling turquoise surf under summer clouds, she stands resting a striped beach parasol over her shoulder with one hand on her hip and a playful sunlit wink.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

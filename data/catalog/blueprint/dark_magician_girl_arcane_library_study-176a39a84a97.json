@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_arcane_library_study",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19105,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T13:15:00.000Z",
   "data": {
     "id": "dark_magician_girl_arcane_library_study",
     "characterId": "dark_magician_girl",
@@ -36,19 +36,22 @@
       "grimoires"
     ],
     "promptTokens": [
-      "high angle",
-      "medium shot",
-      "natural framing",
-      "sitting on stack of antique books",
+      "vaulted arcane library",
+      "tall arched bookshelves",
+      "stack of antique books",
+      "sitting on books",
       "chin resting on hand",
       "playful wink",
-      "looking up at viewer",
+      "looking up",
+      "looking at viewer",
       "floating open spellbooks",
       "glowing rune pages",
-      "towering arched bookshelves",
-      "afternoon sunbeams through tall window",
+      "afternoon",
+      "golden window sunbeams",
       "floating dust motes",
-      "warm scholarly fantasy atmosphere"
+      "high angle",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
     "promptProse": "Viewed from a playful slightly elevated angle framed by hovering open grimoires inside a sunlit vaulted arcane library, Dark Magician Girl perches atop a tall stack of leather-bound tomes, propping her chin on one palm and giving the viewer a mischievous wink beneath the wide brim of her tilted wizard hat.",

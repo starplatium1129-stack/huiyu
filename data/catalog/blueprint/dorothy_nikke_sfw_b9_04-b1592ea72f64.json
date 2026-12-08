@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1730,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dorothy_nikke_sfw_b9_04",
     "title": "桃乐丝 · 伊甸园的白色迎宾花嫁",
@@ -29,17 +29,24 @@
       "anticipation",
       "golden_light"
     ],
-    "promptProse": "She curtsies beneath the rose arch with her wings folded behind the veil. Sunset through colored glass reaches the gown and corridor.",
+    "promptProse": "Framed vertically in a poised frontal cowboy shot beneath a blooming rose archway in the white corridors of Eden at dusk, Dorothy folds her white wings neatly behind her veil and performs a graceful welcoming curtsy, her flawless smile softened by quiet personal anticipation. Golden sunset light streaming through rose-tinted glass bathes the marble hallway.",
     "promptTokens": [
-      "rose arch",
-      "curtsey",
-      "dusk",
-      "white wings",
-      "folded wings",
-      "smile",
+      "white palace corridor",
+      "rose archway",
       "stained glass",
-      "sunset light",
-      "cowboy shot"
+      "standing",
+      "curtsy",
+      "folded white wings",
+      "hands folded",
+      "looking at viewer",
+      "graceful hopeful smile",
+      "dusk",
+      "golden sunset light",
+      "rose-tinted light",
+      "warm glow",
+      "cowboy shot",
+      "frontal view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +59,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her wings fold behind the veil as she curtsies beneath the rose arch."
+    "animaCaption": "In a vertical frontal cowboy shot beneath a rose archway in a white corridor, she folds her white wings behind her veil and curtsies with a graceful hopeful smile in rose-gold sunset light."
   }
 }

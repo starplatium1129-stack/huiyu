@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1719,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "marcille_donato_sfw_b9_04",
     "title": "玛露希尔 · 迷宫营地的精灵花嫁",
@@ -30,16 +30,24 @@
       "firelight",
       "twilight"
     ],
-    "promptProse": "Marcille holds glowing flowers at her chest beside the completed ceremony circle. Orange firelight and blue runes illuminate opposite sides as she smiles.",
+    "promptProse": "Framed vertically in a vivid three-quarter cowboy shot at a dungeon camp clearing at twilight, Marcille stands between a glowing blue ceremonial rune circle and a warm crackling campfire, cradling a bouquet of luminous flowers at her chest and flashing an earnest, radiant smile toward the viewer. Warm amber firelight and cool azure magic glow illuminate opposite sides of her gown.",
     "promptTokens": [
+      "dungeon clearing",
+      "glowing magic circle",
+      "crackling campfire",
+      "standing",
+      "holding bridal bouquet",
       "glowing flowers",
-      "magic circle",
-      "campfire",
-      "holding flowers",
-      "smile",
+      "both hands at chest",
+      "looking at viewer",
+      "earnest radiant smile",
       "twilight",
-      "blue lighting",
-      "cowboy shot"
+      "warm orange firelight",
+      "cool blue rune glow",
+      "dual color lighting",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +60,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She holds the flowers at her chest beside the completed ceremony circle."
+    "animaCaption": "In a vertical three-quarter cowboy shot between a campfire and glowing blue magic circle, she stands cradling luminous flowers at her chest with a radiant smile lit by warm firelight and blue rune glow."
   }
 }

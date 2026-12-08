@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1700,
   "createdAt": null,
-  "updatedAt": "2026-11-08T06:34:37.605728900+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "vivy_sfw_b9_06",
     "title": "Vivy · 缝纫与服装保养",
@@ -16,7 +16,7 @@
     "action": "休息室，她自己缝补演出服的披风边缘，针脚精准得像机器——本来就是机器",
     "timeOfDay": "傍晚或夜间",
     "lighting": "lamplight",
-    "camera": "medium shot",
+    "camera": "quiet three-quarter medium shot across lamplit backstage sewing table",
     "mood": "自然日常",
     "sceneTags": [
       "sewing",
@@ -29,17 +29,25 @@
       "lamplight",
       "medium_shot"
     ],
-    "promptProse": "Seated on a vintage stool beside an antique sewing machine in her private green room, Vivy carefully mends an embroidered hem on her stage cape spread across her knees. A warm gooseneck work lamp illuminates thread spools, tailoring shears, and her calm, composed expression.",
+    "promptProse": "Framed in a quiet three-quarter medium shot inside her private backstage green room at night, Vivy sits on a stool beside an antique sewing machine carefully stitching the embroidered hem of her stage cape spread across her knees, surrounded by thread spools and tailoring shears. A warm gooseneck desk lamp bathes her calm, composed expression in gentle golden light.",
     "promptTokens": [
-      "sitting",
-      "green room",
-      "sewing machine",
-      "holding needle",
-      "cape on lap",
-      "desk lamp",
+      "private backstage green room",
+      "sewing table",
+      "vintage sewing machine",
+      "sitting on stool",
+      "stage cape across lap",
+      "holding sewing needle",
+      "mending embroidered hem",
       "thread spools",
-      "calm expression",
-      "medium shot"
+      "tailoring shears",
+      "looking down",
+      "calm serene expression",
+      "evening",
+      "warm gooseneck desk lamp",
+      "soft intimate shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +58,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She mends the performance cape across her lap under the warm work lamp."
+    "animaCaption": "In a quiet three-quarter medium shot in a backstage green room, she sits beside a vintage sewing machine carefully hand-mending her stage cape across her lap under a warm gooseneck work lamp."
   }
 }

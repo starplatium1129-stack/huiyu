@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_letters",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2379,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T13:15:00.000Z",
   "data": {
     "id": "ogiso_setsuna_letters",
     "characterId": "ogiso_setsuna",
@@ -16,19 +16,26 @@
     "action": "雪菜写完一句，拿起其中一张端详，确认字迹没有写错",
     "timeOfDay": "night",
     "lighting": "warm table lamp",
-    "camera": "medium shot",
+    "camera": "intimate three-quarter medium shot across lamplit wooden desk with rainy night window behind",
     "mood": "认真",
     "promptProse": "At a tidy wooden bedroom desk under the cozy golden cone of a desk lamp, Setsuna reads a handwritten letter with blushing cheeks and shining eyes. Colored gel pens, delicate stationery envelopes, and framed school festival photos surround her hands, while soft night rain patters against the darkened window.",
     "promptTokens": [
-      "standing",
-      "bedroom study desk",
-      "reading handwritten letter",
-      "blushing cheeks",
-      "desk lamp golden glow",
-      "colored gel pens and stationery",
-      "framed photos",
+      "cozy wooden desk",
+      "sitting",
+      "holding handwritten letter",
+      "reading letter",
+      "soft blushing cheeks",
+      "bright affectionate eyes",
+      "colored gel pens",
+      "stationery envelopes",
+      "framed photos nearby",
       "night rain on window",
-      "medium shot"
+      "night",
+      "warm desk lamp",
+      "golden pool of light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "animaCaption": "At her tidy wooden bedroom desk, she holds up a handwritten letter to read it closely with softly blushing cheeks and bright eyes. A warm desk lamp pools golden light over gel pens and envelopes while night rain patters on the glass.",
     "negativeTokens": [],
@@ -36,6 +43,17 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "wooden_desk",
+      "sitting",
+      "handwritten_letter",
+      "stationery",
+      "blushing",
+      "desk_lamp",
+      "night_rain",
+      "warm_lighting",
+      "medium_shot"
+    ]
   }
 }

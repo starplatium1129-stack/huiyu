@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_moon_clocktower",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 74,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tokisaki_kurumi_moon_clocktower",
     "title": "时崎狂三 · 月下钟楼",
@@ -30,16 +30,25 @@
       "wind",
       "full_body"
     ],
-    "promptProse": "Kurumi stands on the clock-tower crown before a giant golden clock and tilts her head toward the viewer; the dial's light meets moonlight along the stone ledge.",
+    "promptProse": "Captured from a dramatic low full-body angle atop the stone crown of a towering gothic clock tower at midnight, Kurumi stands with her gothic skirt billowing in the night wind before a colossal glowing golden clock face and crimson full moon, tilting her head with an enigmatic, alluring smile. Warm golden clock radiance meets cool silver moonlight along the ledge.",
     "promptTokens": [
-      "clock tower",
-      "red moon",
+      "gothic clock tower crown",
+      "stone ledge",
+      "giant golden clock dial behind",
+      "crimson full moon",
+      "standing",
+      "tilting head",
+      "looking at viewer",
+      "enigmatic alluring smile",
+      "golden clock left eye",
+      "night wind",
+      "billowing gothic skirt",
+      "night",
+      "cool moonlight",
+      "warm golden clock glow",
       "low angle",
       "full body",
-      "standing",
-      "head tilt",
-      "moonlight",
-      "golden clock"
+      "depth of field"
     ],
     "negativeTokens": [
       "cropped feet",
@@ -50,6 +59,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She tilts her head toward the viewer above the stone ledge."
+    "animaCaption": "From a dramatic low full-body angle atop a gothic clock tower under a red full moon, she stands before a giant glowing golden clock dial tilting her head with an enigmatic smile in wind and moonlight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yoshino_shrine_kagura_dance_bells",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1141,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "action": "双手执金铃神乐杖轻盈旋身起舞，巫女宽袖与银白双马尾飘飞，神态端庄肃穆",
     "camera": "full body, three-quarter view",
@@ -20,16 +20,25 @@
     "mood": "神圣高洁",
     "negativeTokens": [],
     "outfitId": "shrine_maiden",
-    "promptProse": "Yoshino holds the golden bell staff in both hands during the dance, the iron fire cages illuminating the shrine stage.",
+    "promptProse": "Captured in a majestic three-quarter full-body shot on the open-air cypress kagura stage of the mountain shrine at night, Yoshino spins gracefully with both hands lifting a golden kagura bell staff as her wide red-and-white sleeves and silver twintails arc through the air, her gaze solemn and pure. Blazing iron fire-cage light meets cool full-moon silver across the timber stage.",
     "promptTokens": [
-      "kagura",
-      "bells",
+      "open-air cypress shrine stage",
+      "iron bonfire cages",
       "dancing",
-      "wooden stage",
-      "firelight",
-      "moonlight",
+      "twirling motion",
+      "holding golden kagura bell staff",
+      "both hands",
+      "flowing wide miko sleeves",
+      "flying twintails",
+      "dignified solemn gaze",
+      "night",
+      "full moon",
+      "rich golden-red bonfire light",
+      "cool silver moonlight",
+      "warm cool contrast",
       "full body",
-      "both hands"
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -47,6 +56,6 @@
     "title": "朝武芳乃 · 神乐殿前的金铃奉纳舞",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands hold the golden bell staff during the shrine-stage dance."
+    "animaCaption": "In a majestic three-quarter full-body shot on a night shrine cypress stage, she twirls holding a golden kagura bell staff in both hands with flying sleeves and solemn grace between blazing bonfires and cool moonlight."
   }
 }

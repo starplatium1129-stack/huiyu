@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_ruined_city_highway_blade_stance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1108,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "yorha_2b_ruined_city_highway_blade_stance",
     "title": "2B · 废墟倾塌高架的白之契约持刃",
@@ -32,22 +32,30 @@
       "blindfold",
       "wind"
     ],
-    "promptProse": "2B stands at the broken highway edge with Virtuous Contract floating independently beside her. Cold daylight catches the white blade while the wind lifts her skirt above the moss-covered city.",
+    "promptProse": "Captured from a striking low full-body angle atop a collapsed concrete highway overpass overlooking a moss-overgrown ruined metropolis, 2B stands poised against gale winds that sweep her feathered battle skirt while her white katana Virtuous Contract floats independently beside her ready to strike. Cold afternoon daylight glints sharply off the blade.",
     "promptTokens": [
-      "katana",
+      "collapsed concrete highway edge",
+      "overgrown ruined city skyscrapers",
+      "moss and giant trees",
       "standing",
-      "wind",
-      "broken highway",
-      "overgrown ruins",
+      "floating white katana beside her",
+      "Virtuous Contract",
+      "black blindfold",
+      "cool stoic combat stance",
+      "strong wind",
+      "billowing feathered skirt",
+      "afternoon",
+      "cold crisp daylight",
+      "gleaming silver blade",
+      "from below",
       "low angle",
       "full body",
-      "floating sword",
-      "cold daylight"
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Virtuous Contract floats independently beside her at the broken highway edge."
+    "animaCaption": "From a striking low full-body angle on a collapsed highway above moss-overgrown ruins, she stands poised in high wind with her white katana floating beside her in cold afternoon daylight."
   }
 }

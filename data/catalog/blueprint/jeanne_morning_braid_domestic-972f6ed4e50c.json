@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_morning_braid_domestic",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 234,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "jeanne_morning_braid_domestic",
     "title": "圣女贞德 · 晨间梳辫的居家温存",
@@ -29,17 +29,25 @@
       "morning_light",
       "three_quarter_rear_view"
     ],
-    "promptProse": "Seated by the window, she offers the wooden comb over her shoulder toward the offscreen viewer, lowering her gaze as the morning light passes through her loose hair.",
+    "promptProse": "Framed in an intimate three-quarter rear medium shot beside a bright cottage window at dawn, Jeanne sits on a wooden chair with her long golden hair flowing completely loose down her back, extending a wooden comb shyly over her shoulder toward the viewer with a softly flushed cheek and lowered gaze. Pure morning sunlight streams through the window, turning her hair into honey gold.",
     "promptTokens": [
-      "hair down",
-      "comb",
-      "window",
-      "morning",
-      "from behind",
+      "rustic cottage interior",
+      "by window",
+      "wooden chair",
       "sitting",
-      "offering comb",
-      "lowered gaze",
-      "morning sunlight"
+      "hair down",
+      "long loose hair",
+      "offering wooden comb",
+      "over the shoulder",
+      "looking back",
+      "shy lowered gaze",
+      "soft blush",
+      "early morning",
+      "soft morning sunlight",
+      "honey-gold hair glow",
+      "three-quarter rear view",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "braided hair"
@@ -55,6 +63,6 @@
       "girlfriend",
       "morning"
     ],
-    "animaCaption": "She offers the comb over her shoulder toward the off-frame viewer."
+    "animaCaption": "In a three-quarter rear medium shot by a sunlit cottage window, she sits with long loose hair offering a wooden comb shyly over her shoulder with lowered eyes in soft morning sunlight."
   }
 }

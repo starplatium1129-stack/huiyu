@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_library_think",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 881,
   "createdAt": null,
-  "updatedAt": "2026-11-08T06:08:54.590238100+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "action": "靠书架沉思",
     "adult": false,
@@ -26,17 +26,24 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "seminar_uniform",
-    "promptProse": "Seated at a polished study desk in a grand archive library, Rio rests a finger thoughtfully against her temple while reviewing an open administrative ledger. A brass reading lamp illuminates the fine print and scattered papers against rows of tall bookshelves.",
+    "promptProse": "Framed in a cool three-quarter medium shot amid the tall metallic stacks of Millennium central classified archive, Rio stands leaning lightly against a steel shelf partition examining an ancient record chip in her fingers, cold recessed ceiling light glinting off her silver wristwatch and deeply pensive expression.",
     "promptTokens": [
-      "sitting",
-      "study desk",
-      "hand on temple",
-      "open ledger",
-      "desk lamp",
-      "bookshelves in background",
-      "library interior",
-      "serious expression",
-      "medium close-up"
+      "high-tech central archive",
+      "tall metal bookshelves",
+      "standing",
+      "leaning against metal shelf",
+      "holding glowing data record chip",
+      "silver wristwatch",
+      "looking down",
+      "deep pensive expression",
+      "cool serious gaze",
+      "afternoon",
+      "soft recessed ceiling lights",
+      "subtle metallic reflections",
+      "cool quiet shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -48,6 +55,6 @@
     ],
     "timeOfDay": "下午",
     "title": "调月莉音 · 绝密档案馆深思",
-    "animaCaption": "She examines the old record chip beside the metal archive shelves."
+    "animaCaption": "In a cool three-quarter medium shot inside a classified metal archive library, she leans against a steel shelf examining an old record chip with a deeply pensive expression under soft recessed ceiling lights."
   }
 }

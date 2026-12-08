@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_opera_epiclese_trial",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 10,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "furina_opera_epiclese_trial",
     "title": "芙宁娜 · 欧庇克莱的独舞审判",
@@ -29,18 +29,25 @@
       "hand_on_hat",
       "theatrical_pose"
     ],
-    "promptProse": "She tips her hat while leaning forward on the judgement throne to listen, framed by the blue water curtain. Chandelier light from above meets the blue glow from the curtain.",
+    "promptProse": "Captured from a dramatic low cowboy angle before the elevated velvet judgement throne of the Opera Epiclese, Furina sits leaning theatrically forward with one gloved hand tipping her hat brim and a lively, commanding smile as she surveys the courtroom below. Warm golden chandelier light from above meets shimmering azure radiance from the water curtain behind her.",
     "promptTokens": [
+      "grand opera house",
+      "courtroom throne",
+      "velvet chair",
       "sitting",
-      "throne",
       "leaning forward",
-      "chandelier",
-      "theater",
+      "hand on hat",
+      "theatrical amused smile",
+      "looking down",
+      "looking at viewer",
+      "blue water curtain",
+      "crystal chandelier",
+      "ornate balcony",
+      "golden overhead light",
+      "cool blue glow",
       "cowboy shot",
       "from below",
-      "hand on hat",
-      "water curtain",
-      "blue lighting"
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +55,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She tips her hat while leaning forward on the judgement throne to listen."
+    "animaCaption": "From a dramatic low cowboy angle on the velvet opera-house throne, she leans forward tipping her hat brim with a theatrical smile as golden chandelier light meets the glowing blue water curtain behind."
   }
 }

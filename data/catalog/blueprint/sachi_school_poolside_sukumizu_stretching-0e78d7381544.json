@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_school_poolside_sukumizu_stretching",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1189,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "id": "sachi_school_poolside_sukumizu_stretching",
     "title": "小岭幸 · 水光潋滟的死库水压腿",
@@ -31,22 +31,29 @@
       "large_breasts",
       "wet_skin"
     ],
-    "promptProse": "Sachi steadies herself on the pool rail with one hand while stretching one leg on the tiled step. Reflected sunlight ripples across the rail and the tiles beneath her foot.",
+    "promptProse": "Captured in a dynamic side three-quarter full-body shot beside the stainless-steel ladder rail of a sunlit school outdoor pool, Sachi steadies herself with one hand on the rail while raising one leg onto the tiled step in a disciplined warm-up stretch, faint sweat glistening on her brow with serious focus. Bright summer sun and blue pool reflections shimmer across the tiles.",
     "promptTokens": [
-      "stretching",
-      "poolside",
-      "ladder",
+      "outdoor school swimming pool",
+      "stainless steel pool rail",
+      "blue tiled steps",
+      "standing",
+      "one hand on rail",
+      "leg raised stretching on step",
+      "athletic warm-up pose",
+      "slight sweat",
+      "focused serious expression",
+      "wet skin",
+      "summer afternoon",
+      "bright tropical sunlight",
+      "sparkling blue water reflections",
       "full body",
-      "hand on rail",
-      "leg stretch",
-      "water reflections",
-      "sunlight",
-      "water reflection"
+      "side three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "bikini"
     ],
     "recommendedSize": "1152x1536",
-    "animaCaption": "One hand steadies her on the rail above the stretched leg."
+    "animaCaption": "In a dynamic side three-quarter full-body shot by an outdoor pool rail, she steadies one hand on the steel rail while raising one leg in a focused warm-up stretch amid bright summer sunlight and water reflections."
   }
 }

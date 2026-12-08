@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_snowfield_ruins_anachiro_abyss_resonance",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1813,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "cinderella_snowfield_ruins_anachiro_abyss_resonance",
     "title": "灰姑娘 · 漆黑极夜暴风雪中的异端侵蚀共鸣",
@@ -45,26 +45,26 @@
       "1girl",
       "solo",
       "blizzard",
+      "snowfield",
       "ruined gothic cathedral",
       "blood moon",
-      "corrupted armor",
-      "black crystal armor",
-      "crimson glow",
-      "tattered dark cape",
-      "floating dark crystals",
-      "long hair",
-      "melancholy smile",
-      "dramatic shadows",
-      "dark fantasy",
-      "cinematic",
       "standing",
       "hand on cheek",
-      "wind"
+      "tragic haughty smirk",
+      "looking at viewer",
+      "floating dark crystals",
+      "tattered dark cape",
+      "wind",
+      "crimson energy glow",
+      "dramatic shadows",
+      "cowboy shot",
+      "low angle",
+      "depth of field"
     ],
-    "promptProse": "In the howling blizzard before a shattered gothic cathedral under a blood-red moon, Cinderella stands in her corrupted Anachiro form. Jagged obsidian armor pulses with ominous crimson veins across her slender silhouette, her ragged shadowy cloak whipping in the gale as she raises one armored hand to her cheek, ruby eyes burning with tragic, haughty defiance.",
+    "promptProse": "Captured from a dramatic low cowboy angle amid a howling blizzard before shattered gothic cathedral ruins under a crimson blood moon, Cinderella stands in her corrupted obsidian armor with dark crystalline shards hovering behind her and her tattered cloak whipping in the gale. Raising one armored hand lightly to her cheek, she gazes down with a tragic, haughty smirk lit by pulsing crimson glow.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One armored hand rests beside her cheek in the blizzard."
+    "animaCaption": "From a dramatic low cowboy angle in a blizzard before ruined gothic arches under a blood moon, she stands with hovering dark crystals raising one armored hand to her cheek with a tragic smirk in crimson glow."
   }
 }

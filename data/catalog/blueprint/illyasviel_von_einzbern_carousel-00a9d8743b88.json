@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_carousel",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 164,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "id": "illyasviel_von_einzbern_carousel",
     "title": "伊莉雅丝菲尔 · 旋转木马",
@@ -15,7 +15,7 @@
     "action": "坐在木马上，一手握立柱，另一手向台下摄影者挥手",
     "timeOfDay": "白天",
     "lighting": "明亮日光",
-    "camera": "medium shot",
+    "camera": "slightly low medium shot looking up toward gilded carousel horse and joyful wave",
     "mood": "梦幻快乐",
     "sceneTags": [
       "daytime_amusement_park",
@@ -30,16 +30,26 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Seated on the gilded white carousel horse, she grips its brass pole with one hand and waves to the viewer below with the other.",
+    "promptProse": "Captured from a slightly low medium angle in a sunlit daytime amusement park, Illya rides a gilded white carousel horse, gripping its gleaming brass pole with one hand while waving enthusiastically down toward the viewer with the other. Bright afternoon sunlight catches her joyful smile, wind-lifted hair, and colorful carousel ornaments.",
     "promptTokens": [
+      "amusement park",
       "carousel",
-      "holding pole",
-      "waving",
-      "day",
-      "sitting",
       "carousel horse",
+      "sitting",
+      "holding pole",
       "brass pole",
-      "sunlight"
+      "waving",
+      "looking down",
+      "looking at viewer",
+      "bright happy smile",
+      "windblown hair",
+      "colorful pennants",
+      "daytime",
+      "bright sunlight",
+      "warm highlights",
+      "medium shot",
+      "slightly low angle",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -49,6 +59,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand grips the pole while the other waves toward the viewer below."
+    "animaCaption": "From a slightly low medium angle on a gilded white carousel horse, she grips the brass pole with one hand and waves joyfully down at the viewer in bright daytime sunlight."
   }
 }

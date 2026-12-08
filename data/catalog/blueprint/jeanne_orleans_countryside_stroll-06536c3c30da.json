@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_orleans_countryside_stroll",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 233,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "jeanne_orleans_countryside_stroll",
     "title": "圣女贞德 · 奥尔良乡野的草帽散步",
@@ -15,7 +15,7 @@
     "action": "一臂提稳装着雏菊的藤篮，另一手拂过麦穗，沿小径微笑行走",
     "timeOfDay": "午后",
     "lighting": "温暖通透的夏日午后阳光，麦浪反光柔和",
-    "camera": "full-body shot",
+    "camera": "breezy three-quarter full-body shot along sunlit Orleans wheat-field lane",
     "mood": "田园治愈、笑容烂漫",
     "sceneTags": [
       "orleans_wheat_lane",
@@ -29,16 +29,24 @@
       "afternoon_light",
       "medium_full_shot"
     ],
-    "promptProse": "She carries the basket of daisies on one arm and brushes the grain tips with her free hand as she walks along the sunlit wheat-field path.",
+    "promptProse": "Framed horizontally in a breezy three-quarter full-body shot along a narrow lane winding through golden Orleans wheat fields in the afternoon, Jeanne walks with a wicker basket brimming with white daisies looped over one arm while her free hand lightly brushes the sunlit wheat tips, smiling warmly. Clear summer sunlight and gentle wind ripple across the grain.",
     "promptTokens": [
-      "basket",
-      "daisies",
-      "wheat field",
-      "afternoon",
-      "full body",
+      "countryside lane",
+      "golden wheat field",
       "walking",
-      "hand brushing wheat",
-      "sunlight"
+      "wicker basket on arm",
+      "fresh daisies",
+      "hand brushing wheat tips",
+      "looking to the side",
+      "warm gentle smile",
+      "summer breeze",
+      "fluttering ribbons",
+      "afternoon",
+      "warm clear sunlight",
+      "golden wheat reflections",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -51,6 +59,6 @@
       "daily",
       "girlfriend"
     ],
-    "animaCaption": "The basket rests on one arm as her free hand brushes the grain tips."
+    "animaCaption": "In a breezy horizontal full-body shot on a sunlit wheat-field lane, she walks carrying a wicker basket of daisies on one arm while brushing wheat tips with a warm smile in golden afternoon sunlight."
   }
 }

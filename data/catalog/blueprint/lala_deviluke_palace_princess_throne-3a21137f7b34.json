@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lala_deviluke_palace_princess_throne",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1232,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "action": "端坐悬浮王座单手托腮，露肩战服勾勒出完美曲线，长粉发铺展于台阶，神态优雅尊贵",
     "camera": "full body, three-quarter view, low angle, grand palace scale",
@@ -20,16 +20,26 @@
     "mood": "高贵威严",
     "negativeTokens": [],
     "outfitId": "deviluke_dress",
-    "promptProse": "Lala rests her cheek in one hand on the floating golden throne, her tail curled beside its armrest. Colored light from the crystal dome glimmers across the throne beneath the suspended star charts. Her long pink hair spreads over the crystal steps below the seat, with floating crystal pillars rising around it.",
+    "promptProse": "Captured from a grand low three-quarter full-body angle inside the floating crystal sanctum of Planet Deviluke surrounded by hovering pillars and holographic star charts, Lala sits poised upon her suspended golden throne resting her cheek in one hand while her heart-tipped tail curls beside the armrest and her long pink hair cascades down the crystal steps. Iridescent cosmic dome light gleams across gold and crystal.",
     "promptTokens": [
-      "sitting",
-      "hand on own cheek",
-      "throne",
-      "crystal",
-      "palace",
+      "floating golden throne",
+      "crystal palace hall",
+      "floating crystal pillars",
+      "holographic star charts",
+      "sitting on throne",
+      "cheek resting in hand",
+      "elbow on armrest",
+      "curled demon tail",
+      "very long hair cascading down crystal steps",
+      "looking at viewer",
+      "regal serene gaze",
+      "crystal dome",
+      "iridescent nebula light",
+      "golden throne reflections",
+      "from below",
+      "low angle",
       "full body",
-      "colored lighting",
-      "low angle"
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -47,6 +57,6 @@
     ],
     "timeOfDay": "白天",
     "title": "菈菈 · 戴比路克星际圣殿的王女威仪",
-    "animaCaption": "Her tail curls beside the throne armrest, long hair spreading over the crystal steps."
+    "animaCaption": "From a grand low full-body angle in a crystal sci-fi palace, she sits on a floating golden throne resting her cheek in one hand with her tail curled by the armrest and long hair cascading over crystal steps."
   }
 }

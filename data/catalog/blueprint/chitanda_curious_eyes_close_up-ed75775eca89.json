@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_curious_eyes_close_up",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1480,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "chitanda_curious_eyes_close_up",
     "title": "千反田爱瑠 · 好奇心大盛的紫瞳迫近",
@@ -30,16 +30,24 @@
       "curious_expression",
       "iconic"
     ],
-    "promptProse": "She leans across the desk toward the viewer in Oreki's seat, both palms planted on the near edge and curious eyes searching for an answer. Only her face and the near hands fill the frame as sunset catches her cheek.",
+    "promptProse": "Captured in an iconic eye-level POV close-up across the wooden clubroom desk after school, Eru leans eagerly forward with both palms braced on the near edge, her wide, luminous violet eyes sparkling with irrepressible curiosity as she gazes directly into the viewer. Rich golden-orange sunset light slants through the classroom windows, catching her cheek and star-like eye highlights.",
     "promptTokens": [
-      "clubroom",
+      "school clubroom",
+      "wooden desk",
       "leaning forward",
       "hands on desk",
-      "curious expression",
+      "looking at viewer",
+      "curious eager expression",
+      "sparkling eyes",
+      "face focus",
       "pov",
-      "close-up",
+      "late afternoon",
       "sunset",
-      "face focus"
+      "golden orange window light",
+      "warm cheek highlights",
+      "close-up",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +60,6 @@
       "romance"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Her face and the palms on the near desk edge fill the viewer's frame."
+    "animaCaption": "In an eye-level POV close-up across the clubroom desk, she leans eagerly forward with hands planted on the desk edge, wide curious eyes sparkling directly at the viewer in golden sunset window light."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_cafe_tasting",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2800,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "gamma_shadow_cafe_tasting",
     "characterId": "gamma_shadow",
@@ -17,25 +17,45 @@
     "action": "系着围裙在吧台试饮新调的饮品，闭目抿了一口，手边摊着配方纸，准备根据味道调整分量",
     "timeOfDay": "afternoon",
     "lighting": "咖啡馆午后透过格窗的柔和日光",
-    "camera": "medium_shot",
+    "camera": "calm three-quarter medium shot across wooden cafe counter in soft afternoon window light",
     "mood": "宁静祥和",
-    "promptProse": "During a quiet afternoon break, Gamma tastes a new drink alone at the wooden cafe counter, eyes closed, with recipe notes and pastries beside her.",
+    "promptProse": "Framed in a tranquil three-quarter medium shot behind the wooden counter of a quiet trading-company cafe during an afternoon break, Gamma stands in her apron taking a careful sip of a new drink with her eyes gently closed, recipe notes and pastries spread beside her. Soft afternoon sunlight streams through lattice windows across the polished wood.",
     "promptTokens": [
-      "cafe",
+      "cozy cafe",
       "wooden counter",
-      "holding cup",
-      "drinking",
+      "pastry display",
+      "standing",
+      "holding teacup",
+      "sipping drink",
       "closed eyes",
-      "recipe notes",
-      "pastries",
-      "afternoon light"
+      "thoughtful serene expression",
+      "recipe papers on counter",
+      "afternoon",
+      "lattice window",
+      "soft afternoon sunlight",
+      "warm wood tones",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Gamma pauses over the cup, considering the flavor before marking her notes.",
+    "animaCaption": "In a tranquil three-quarter medium shot behind a wooden cafe counter, she stands taking a thoughtful sip with closed eyes beside spread recipe notes and pastries in soft afternoon window light.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "sceneTags": [
+      "cafe",
+      "wooden_counter",
+      "standing",
+      "holding_cup",
+      "drinking",
+      "closed_eyes",
+      "recipe_notes",
+      "pastries",
+      "afternoon_light",
+      "medium_shot"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1708,
   "createdAt": null,
-  "updatedAt": "2026-10-26T09:10:15.020Z",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "id": "maomao_sfw_b9_04",
     "title": "猫猫 · 后宫药房的草木花嫁",
@@ -16,7 +16,7 @@
     "action": "温室里逐朵确认捧花无毒，最后抬眼向镜头露出坦率好奇",
     "timeOfDay": "午后",
     "lighting": "warm filtered light through leaves and glass",
-    "camera": "cowboy shot",
+    "camera": "three-quarter cowboy shot inside sunlit glass botanical greenhouse with leaf shadows",
     "mood": "药师也会认真准备一场花嫁",
     "sceneTags": [
       "wedding_dress",
@@ -29,16 +29,24 @@
       "curious_smile",
       "botanical_light"
     ],
-    "promptProse": "Seated in the greenhouse with her cream veil pinned behind her bun, she holds the herbal bouquet near her face and looks up curiously toward the viewer. Warm light filters through leaves and glass onto the bouquet.",
+    "promptProse": "Framed in a three-quarter cowboy shot inside a sunlit palace medicinal greenhouse, Maomao sits with her veil pinned neatly behind her bun, cradling a bouquet of fragrant herbs and blossoms near her chest as she looks up toward the viewer with frank, bright curiosity. Warm afternoon sunlight filters through glass panes and foliage, casting delicate leaf shadows.",
     "promptTokens": [
-      "herb bouquet",
-      "greenhouse",
+      "botanical greenhouse",
+      "glass roof",
+      "medicinal plants",
       "sitting",
       "holding bouquet",
+      "herb bouquet",
       "looking up",
-      "curious",
+      "looking at viewer",
+      "curious honest smile",
       "leaf shadows",
-      "warm light"
+      "afternoon",
+      "warm filtered sunlight",
+      "soft botanical glow",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +59,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "The veil stays pinned behind her bun above the herbal bouquet."
+    "animaCaption": "In a three-quarter cowboy shot inside a sunlit glass greenhouse, she sits holding a herbal bouquet with her veil pinned behind her bun, looking up curiously at the viewer in warm leaf-filtered light."
   }
 }

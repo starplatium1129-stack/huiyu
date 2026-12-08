@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sunset_slope_bicycle_walk_blush",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2312,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "izumi_sunset_slope_bicycle_walk_blush",
     "characterId": "hashima_izumi",
@@ -17,25 +17,44 @@
     "action": "少女双手揪着水手服开衫下摆，双马尾在晚风中轻晃，脸颊红透、用尽全身力气大喊",
     "timeOfDay": "sunset",
     "lighting": "brilliant golden hour sunset painting sky and asphalt in crimson gold",
-    "camera": "cowboy_shot",
+    "camera": "emotional eye-level cowboy shot on crimson-gold sunset suburban slope beside parked bicycle",
     "mood": "神圣纯洁",
-    "promptProse": "On a sunset suburban slope, Izumi Hashima clutches her cardigan hem, looking up at partner with a burning crimson blush and passionate brown eyes.",
+    "promptProse": "Framed in an emotional eye-level cowboy shot along a hedge-lined suburban slope at sunset with a commuter bicycle paused beside her, Izumi stands clutching her cardigan hem tightly with both hands, looking up at the viewer with a burning crimson blush and heartfelt determination as evening wind lifts her twintails. Brilliant golden-red sunset light bathes the asphalt and sky.",
     "promptTokens": [
-      "slope",
-      "street",
-      "sunset",
-      "bicycle",
-      "tugging clothes",
-      "blushing heavily",
+      "suburban slope street",
+      "green hedges",
+      "bicycle beside her",
+      "standing",
+      "tugging cardigan hem",
+      "both hands",
       "looking up",
+      "looking at viewer",
+      "heavy crimson blush",
+      "earnest flustered expression",
+      "windblown hair",
+      "sunset",
       "golden hour",
-      "cowboy shot"
+      "crimson orange sky",
+      "warm backlit glow",
+      "cowboy shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Izumi Hashima blushing heavily on sunset slope looking at partner.",
+    "animaCaption": "In an emotional cowboy shot on a sunset suburban slope beside a bicycle, she stands clutching her cardigan hem with both hands and looking up with a heavy crimson blush in golden-hour light.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "suburban_slope",
+      "bicycle",
+      "standing",
+      "tugging_clothes",
+      "heavy_blush",
+      "looking_up",
+      "sunset",
+      "golden_hour",
+      "cowboy_shot"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_stage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2381,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "touma_kazusa_stage",
     "characterId": "touma_kazusa",
@@ -16,25 +16,43 @@
     "action": "演出结束，和纱站在钢琴旁向观众席微微欠身，手指还留着刚才用力的姿势",
     "timeOfDay": "night",
     "lighting": "warm stage light",
-    "camera": "full body",
+    "camera": "poignant three-quarter full-body stage shot beside grand piano under single bright follow spotlight",
     "mood": "克制",
-    "promptProse": "Standing in the stark, blinding white beam of a single stage follow-spot beside a magnificent grand piano, Kazusa bows with formal, rigid elegance toward the darkened auditorium after a concerto. The grand hall holds a quiet reverence, while her disheveled black hair catches the bright glare against the warm theater background behind her.",
+    "promptProse": "Captured in a poignant three-quarter full-body shot on a grand concert hall stage after the final applause fades, Kazusa stands beside the gleaming grand piano offering a formal, poised bow toward the hushed auditorium, her fingers still carrying the tension of her performance and dark hair slightly tousled. A bright follow-spot carves her silhouette against the warm, darkened theater.",
     "promptTokens": [
-      "standing",
-      "bowing",
       "concert hall stage",
-      "spotlight",
-      "grand piano",
-      "stage lighting",
-      "messy hair",
-      "full body"
+      "grand piano beside her",
+      "darkened auditorium background",
+      "standing",
+      "graceful formal bow",
+      "slightly bowed head",
+      "tense expressive fingers",
+      "slightly disheveled hair",
+      "quiet composed expression",
+      "night performance",
+      "bright white follow spotlight",
+      "warm theater hall glow",
+      "dramatic stage contrast",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
-    "animaCaption": "Stage light reveals her face and the grand piano as she bows.",
+    "animaCaption": "In a poignant three-quarter full-body concert stage shot beside a grand piano, she bows formally toward the darkened auditorium with slightly tousled hair illuminated by a bright overhead stage spotlight.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "concert_stage",
+      "grand_piano",
+      "standing",
+      "bowing",
+      "spotlight",
+      "night",
+      "dramatic_lighting",
+      "full_body"
+    ]
   }
 }

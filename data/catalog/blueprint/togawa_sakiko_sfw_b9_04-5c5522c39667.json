@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1751,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "togawa_sakiko_sfw_b9_04",
     "title": "丰川祥子 · Ave Mujica 的黑蓝花嫁",
@@ -30,16 +30,24 @@
       "stage_light",
       "night"
     ],
-    "promptProse": "Sakiko looks toward the viewer, hands on the piano keys and removed mask beside her bouquet; blue stage light rims her veil, warmer light tracing the piano.",
+    "promptProse": "Framed vertically in an evocative three-quarter cowboy shot beside a grand piano in a quiet backstage room at night, Sakiko sits with her hands resting lightly on the keys after a restrained melody, her removed feather half-mask lying beside her bridal bouquet as she looks toward the viewer with both aristocratic poise and unguarded sincerity. Cool blue stage lamps rim her veil against a warm golden glow along the piano.",
     "promptTokens": [
-      "piano",
-      "feather mask",
-      "backstage",
-      "cowboy shot",
-      "hands on keys",
+      "backstage ceremony room",
+      "grand piano",
+      "bridal bouquet on piano",
+      "removed feather half-mask",
+      "sitting at piano",
+      "hands resting on piano keys",
+      "looking up",
       "looking at viewer",
-      "blue lighting",
-      "rim light"
+      "noble sincere smile",
+      "night",
+      "cool blue stage lamps",
+      "warm piano rim light",
+      "dramatic dual lighting",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "mask worn"
@@ -54,6 +62,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her hands rest on the piano keys, removed feather mask beside the bouquet."
+    "animaCaption": "In a vertical three-quarter cowboy shot at a backstage grand piano at night, she rests her hands on the keys beside a removed feather mask and bouquet, looking at the viewer with a noble sincere smile in blue-and-warm dual lighting."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1710,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "maomao_sfw_b9_06",
     "title": "猫猫 · 雨廊下的药箱",
@@ -16,7 +16,7 @@
     "action": "骤雨回廊，她抱着药箱小跑，为避雨躲在廊下检查里面的药瓶是否安好",
     "timeOfDay": "日间",
     "lighting": "overcast_light",
-    "camera": "medium shot",
+    "camera": "natural three-quarter medium shot beneath palace corridor eaves during sudden daytime rainstorm",
     "mood": "自然日常",
     "sceneTags": [
       "corridor",
@@ -30,17 +30,24 @@
       "overcast_light",
       "medium_shot"
     ],
-    "promptProse": "Under the corridor roof, she supports the open medicine case in one arm and checks the upright bottles with her free hand; rain falls beyond the eaves.",
+    "promptProse": "Framed in a natural three-quarter medium shot sheltered beneath the wooden eaves of a palace corridor during a sudden daytime downpour, Maomao stands cradling her wooden medicine case in one arm while checking the upright glass bottles inside with her free hand, visibly relieved they survived intact. Cool overcast daylight shimmers off the rain curtain beyond the veranda.",
     "promptTokens": [
-      "medicine case",
-      "bottles",
-      "corridor",
-      "rain",
-      "holding medicine case",
+      "palace wooden corridor",
+      "under eaves",
+      "pouring rain outside",
+      "standing",
+      "hugging medicine case",
+      "open wooden case",
+      "glass medicine bottles",
       "checking bottles",
-      "eaves",
-      "sunlight",
-      "overcast"
+      "looking down",
+      "relieved gentle expression",
+      "daytime",
+      "cool overcast rainlight",
+      "wet courtyard reflections",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -51,6 +58,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One arm supports the open case while her free hand checks the upright bottles."
+    "animaCaption": "In a three-quarter medium shot under rain-sheltered palace eaves, she stands cradling an open wooden medicine case in one arm and checking upright bottles with quiet relief in cool overcast rainlight."
   }
 }

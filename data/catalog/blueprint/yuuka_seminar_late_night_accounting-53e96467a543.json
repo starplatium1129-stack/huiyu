@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuuka_seminar_late_night_accounting",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 912,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:07:00.000Z",
   "data": {
     "action": "端坐在现代办公桌前微俯身核对账目，单手持计算器，微蹙眉头看向镜头",
     "camera": "cowboy shot, slightly high angle",
@@ -20,20 +20,26 @@
     "mood": "专注认真",
     "negativeTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "Yuuka enters figures on the desk calculator with one hand and holds an invoice flat with the other, glancing sternly at the viewer. Her lamp lights the budget sheets against the neon buildings outside.",
+    "promptProse": "Framed from a slightly high cowboy angle across her wide modern Seminar office desk piled with receipts and budget sheets at midnight, Yuuka leans forward tapping a digital calculator with one hand while pinning an invoice flat with the other, fixing the viewer with an exasperated, stern frown. Warm desk lamplight contrasts with Kivotos neon skyline glowing beyond the tall windows.",
     "promptTokens": [
-      "calculator",
-      "invoices",
-      "desk",
-      "office",
-      "city lights",
-      "midnight",
-      "lamplight",
+      "modern seminar office",
+      "wide wooden desk",
+      "stacked invoices",
+      "budget sheets",
       "sitting",
       "leaning forward",
-      "frown",
+      "using calculator",
+      "hand on invoice",
+      "stern exasperated frown",
+      "looking up",
+      "looking at viewer",
+      "neon city skyline",
+      "midnight",
+      "warm desk lamp",
+      "cyan window neon",
       "cowboy shot",
-      "high angle"
+      "slightly high angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -53,6 +59,6 @@
     "title": "早濑优香 · 研讨会深夜清算",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand enters calculator figures while the other holds the invoice flat."
+    "animaCaption": "From a slightly high cowboy angle at a midnight office desk piled with invoices, she leans forward tapping a calculator with a stern exasperated frown between warm desk lamplight and neon city windows."
   }
 }

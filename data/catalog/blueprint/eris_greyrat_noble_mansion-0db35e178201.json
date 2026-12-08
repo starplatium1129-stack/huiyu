@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_noble_mansion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 476,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "action": "花园中追逐蝴蝶",
     "camera": "full body, eye level",
@@ -18,18 +18,25 @@
     "mood": "活泼天真",
     "negativeTokens": [],
     "outfitId": "noble_child",
-    "promptProse": "She lifts her skirt clear of the path with both hands while chasing butterflies between the roses. Soft garden light follows the moving hem.",
+    "promptProse": "Captured in a lively eye-level full-body shot along a sunlit rose-lined path in the Greyrat estate garden, Eris lifts her noble dress hem clear of the gravel with both hands as she darts happily after a fluttering butterfly, her bright hair flying behind her. Soft daytime garden light warms the blooming roses and mansion facade.",
     "promptTokens": [
       "1girl",
       "solo",
+      "mansion rose garden",
+      "garden path",
       "running",
       "holding skirt",
-      "butterfly",
-      "rose garden",
-      "mansion",
-      "full body",
       "both hands",
-      "daylight"
+      "chasing butterfly",
+      "yellow butterfly",
+      "lively happy smile",
+      "windblown hair",
+      "noble estate background",
+      "daytime",
+      "soft garden sunlight",
+      "full body",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -57,6 +64,6 @@
       "curly_hair"
     ],
     "identityProseOverride": "Adult Eris Greyrat from Mushoku Tensei, with long wavy crimson hair, red eyes, thick eyebrows, a headband and a small ahoge.",
-    "animaCaption": "Both hands lift the skirt clear of the path between the roses."
+    "animaCaption": "In an eye-level full-body shot in a sunlit mansion rose garden, she runs along the path lifting her skirt with both hands to chase a fluttering butterfly with a lively smile in soft garden daylight."
   }
 }

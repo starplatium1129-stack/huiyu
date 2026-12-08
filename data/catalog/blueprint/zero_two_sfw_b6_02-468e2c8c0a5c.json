@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_sfw_b6_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1574,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "zero_two_sfw_b6_02",
     "title": "02 · 温室里偷到的一口甜",
@@ -29,17 +29,24 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Zero Two sits on the low greenhouse stool and raises the honeyed bread to check for drips, her free hand cupped underneath. Leaf-filtered sunlight rests on her pink hair and triumphant smile.",
+    "promptProse": "Framed in a warm three-quarter medium shot inside a lush sunlit botanical greenhouse in the morning, Zero Two sits on a low wooden stool lifting a slice of honey-drizzled bread to check for drips with her free hand cupped playfully underneath, flashing a triumphant grin beneath dappled leaf shadows.",
     "promptTokens": [
-      "honey",
-      "bread",
-      "stool",
-      "greenhouse",
-      "dappled sunlight",
-      "sitting",
-      "holding food",
-      "grin",
-      "medium shot"
+      "botanical greenhouse",
+      "low wooden stool",
+      "sitting on stool",
+      "raising honeyed bread",
+      "free hand cupped underneath",
+      "dripping golden honey",
+      "looking at bread",
+      "triumphant playful grin",
+      "small red horns",
+      "lush greenhouse foliage",
+      "morning",
+      "leaf-filtered morning sunlight",
+      "dappled leaf shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +59,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her free hand cups beneath the raised honeyed bread to catch its drips."
+    "animaCaption": "In a warm three-quarter medium shot inside a sunlit morning greenhouse, she sits on a low stool raising honeyed bread with her free hand cupped underneath and a triumphant grin amid dappled leaf shadows."
   }
 }

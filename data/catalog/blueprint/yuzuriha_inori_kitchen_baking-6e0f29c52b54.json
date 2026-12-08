@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_kitchen_baking",
-  "revision": 6,
+  "revision": 8,
   "sortOrder": 333,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T13:25:00.000Z",
   "data": {
     "id": "yuzuriha_inori_kitchen_baking",
     "title": "楪祈 · 厨房烘焙",
@@ -15,7 +15,7 @@
     "action": "烤盘放在隔热垫上后，一手稳盘，另一手递出一块稍凉的曲奇",
     "timeOfDay": "午后",
     "lighting": "暖色厨房灯光",
-    "camera": "medium shot",
+    "camera": "warm eye-level medium shot across home kitchen counter framing cooled cookie tray and offered cookie",
     "mood": "温柔治愈",
     "sceneTags": [
       "kitchen",
@@ -29,17 +29,24 @@
       "warm_kitchen_light",
       "medium_shot"
     ],
-    "promptProse": "Inori steadies the cooled tray on its heatproof board with one hand and offers a vanilla cookie toward the viewer with the other. Warm kitchen light catches the golden edges as she watches hopefully for a reaction.",
+    "promptProse": "Framed in a warm eye-level medium shot across a cozy afternoon home kitchen counter, Inori stands resting one hand beside a tray of golden freshly baked cookies on a heatproof pad while gently extending a vanilla cookie toward the viewer with a hopeful, tender smile. Warm indoor kitchen light catches the crisp cookie edges.",
     "promptTokens": [
-      "cookie tray",
-      "cookie",
-      "offering",
-      "kitchen",
-      "warm lighting",
-      "holding tray",
-      "offering cookie",
-      "hopeful",
-      "kitchen light"
+      "cozy home kitchen",
+      "wooden counter",
+      "baking tray",
+      "golden handmade cookies",
+      "standing",
+      "steadying tray",
+      "offering vanilla cookie",
+      "looking at viewer",
+      "hopeful gentle smile",
+      "soft blush",
+      "afternoon",
+      "warm kitchen lighting",
+      "cozy indoor shadows",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [
       "oven mitts worn"
@@ -51,6 +58,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand steadies the cooled tray while the other offers the vanilla cookie."
+    "animaCaption": "In a warm eye-level medium shot across a home kitchen counter, she stands beside a fresh baking tray offering a golden vanilla cookie toward the viewer with a hopeful gentle smile in warm kitchen light."
   }
 }

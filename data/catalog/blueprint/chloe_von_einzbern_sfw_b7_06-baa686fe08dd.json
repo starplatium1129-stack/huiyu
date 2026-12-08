@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 288,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_06",
     "title": "克洛伊 · 雨天窗边的真话",
@@ -30,17 +30,25 @@
       "overcast_light",
       "horizontal_composition"
     ],
-    "promptProse": "She sits on the window bench hugging her knees and watching the rain. Overcast light softly reaches her quiet profile.",
+    "promptProse": "Framed horizontally in a quiet side-three-quarter medium shot along a rainy classroom window bench, Chloe sits drawing her knees tightly to her chest with her arms wrapped around them, gazing silently out at the falling rain without her usual bravado. Cool overcast afternoon light traces her thoughtful profile and raindrops streaking the glass.",
     "promptTokens": [
       "classroom",
       "window seat",
-      "knees hugged",
-      "rain",
+      "rainy window",
       "sitting",
       "hugging knees",
-      "looking outside",
-      "overcast light",
-      "medium shot"
+      "chin near knees",
+      "looking out window",
+      "quiet wistful expression",
+      "rain",
+      "raindrops on glass",
+      "afternoon",
+      "cool overcast light",
+      "soft window shadows",
+      "medium shot",
+      "side profile",
+      "horizontal framing",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -51,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She hugs her knees on the window bench and watches the rain."
+    "animaCaption": "In a quiet horizontal medium shot on a classroom window bench, she sits hugging her knees and gazing silently out at the rain with a wistful profile in cool overcast afternoon light."
   }
 }

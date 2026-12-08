@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_blood_lances_abyssal_smirk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2561,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "aurora_shadow_blood_lances_abyssal_smirk",
     "title": "奥萝拉 · 血月封印渊薮的千刃齐发",
@@ -15,21 +15,29 @@
     "action": "红裙飘卷立于虚空，俯瞰凡尘冷笑",
     "timeOfDay": "夜晚",
     "lighting": "深渊熔岩裂隙火光与漫天血晶长枪炽红锋芒",
-    "camera": "wide cinematic action shot",
+    "camera": "epic wide slightly low cinematic shot beneath looming blood moon and hovering arrays of crimson lances",
     "mood": "灾厄傲岸",
-    "promptProse": "Aurora the Witch of Calamity floats under an ominous giant blood moon, commanding arrays of crystalline blood lances with a triumphant smirk.",
+    "promptProse": "Captured in an epic wide slightly low shot above a cavernous volcanic abyss beneath an enormous crimson blood moon, Aurora hovers effortlessly with her red gown billowing around her, commanding radiating arrays of crystalline blood lances and glowing runes while looking down with a triumphant, wicked smirk. Fiery lava glow and intense crimson volumetric light carve dramatic highlights across the night sky.",
     "promptTokens": [
-      "summoning magic spears",
+      "volcanic abyss",
+      "giant blood moon",
+      "floating in midair",
+      "flowing crimson dress",
       "floating blood lances",
       "crimson magic circles",
-      "canyon abyss",
-      "volcanic glow",
-      "blood moon sky",
-      "confident smirk",
+      "glowing runes",
+      "looking down",
+      "looking at viewer",
+      "confident wicked smirk",
+      "night",
+      "volcanic lava glow",
+      "crimson rim light",
       "volumetric lighting",
-      "glowing runes"
+      "wide shot",
+      "slightly low angle",
+      "depth of field"
     ],
-    "animaCaption": "Dozens of crystalline crimson lances ignite the shadowy abyss with intense magical radiance at her command.",
+    "animaCaption": "In an epic wide low-angle shot under a giant blood moon, she hovers above a volcanic abyss summoning glowing crimson blood lances with a triumphant smirk in intense red volumetric light.",
     "characterId": "aurora_shadow",
     "recommendedSize": "1216x832",
     "negativeTokens": [
@@ -39,6 +47,17 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "volcanic_abyss",
+      "blood_moon",
+      "levitating",
+      "blood_lances",
+      "magic_circles",
+      "confident_smirk",
+      "crimson_glow",
+      "night",
+      "wide_shot"
+    ]
   }
 }

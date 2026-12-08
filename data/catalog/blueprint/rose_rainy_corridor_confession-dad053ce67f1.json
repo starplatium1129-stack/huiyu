@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_rainy_corridor_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2482,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "id": "rose_rainy_corridor_confession",
     "characterId": "rose_oriana",
@@ -17,25 +17,43 @@
     "action": "在雨幕长廊下紧握对方双手，将祖传戒指贴在胸口，泪眼深情告白",
     "timeOfDay": "day",
     "lighting": "dramatic overcast rainy skylight reflecting in puddle water on flagstone floor",
-    "camera": "medium shot",
+    "camera": "dramatic eye-level medium shot inside rain-swept gothic stone corridor with wet floor reflections",
     "mood": "温存与神圣",
-    "promptProse": "In a rainswept stone corridor, blonde knight princess Rose holds hands against her chest with tearful amber eyes.",
+    "promptProse": "Framed in a dramatic eye-level medium shot beneath the covered stone arches of a gothic academy corridor during a torrential downpour, Rose stands pressing a treasured ring against her chest with both hands, her tear-bright amber eyes shining with fierce devotion toward the viewer. Cool overcast storm light shimmers across puddles on the flagstones.",
     "promptTokens": [
-      "rain",
-      "corridor",
-      "holding hands",
-      "emotional",
-      "tears",
-      "ring",
+      "gothic stone arcade",
+      "tall stone pillars",
+      "torrential rain outside",
+      "wet flagstone puddles",
+      "standing",
+      "holding ring against chest",
+      "both hands at chest",
+      "teary amber eyes",
+      "looking at viewer",
+      "resolute devoted expression",
+      "daytime",
+      "dramatic overcast skylight",
+      "cool wet floor reflections",
       "medium shot",
-      "overcast",
-      "water reflection"
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Entrusting the ring and her devoted heart with trembling hands amidst the torrential rain.",
+    "animaCaption": "In a dramatic eye-level medium shot in a rainswept gothic stone arcade, she stands pressing a ring to her chest with both hands and tearful resolute eyes against pouring rain and cool wet reflections.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "stone_arcade",
+      "gothic_corridor",
+      "heavy_rain",
+      "standing",
+      "holding_ring",
+      "teary_eyes",
+      "resolute_expression",
+      "overcast_light",
+      "medium_shot"
+    ]
   }
 }

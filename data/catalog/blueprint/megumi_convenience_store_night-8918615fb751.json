@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_convenience_store_night",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1438,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "megumi_convenience_store_night",
     "title": "加藤惠 · 赶工后的便利店热饮",
@@ -16,7 +16,7 @@
     "action": "双手捧着热饮坐在长椅上，侧头露出疲惫的浅笑。",
     "timeOfDay": "night",
     "lighting": "soft storefront light",
-    "camera": "medium shot",
+    "camera": "quiet three-quarter medium shot on wooden bench outside glowing convenience store at night",
     "mood": "平凡生活感、温暖抚慰",
     "sceneTags": [
       "sitting_on_bench",
@@ -31,18 +31,24 @@
       "streetlight",
       "medium_shot"
     ],
-    "promptProse": "She holds the warm drink in both hands and turns a tired smile toward the streetlights, the unopened rice-ball bag beside her on the bench. Soft storefront light reaches her hands and the cup.",
+    "promptProse": "Framed in a quiet three-quarter medium shot on the wooden bench outside a softly lit convenience store at night, Megumi sits cradling a hot drink between both palms with an unopened rice-ball paper bag resting beside her, turning a gentle, tired smile toward the distant streetlights. Soft storefront light warms her hands and jacket against the cool night.",
     "promptTokens": [
-      "hot drink",
-      "sitting",
-      "bench",
-      "convenience store",
+      "convenience store exterior",
+      "wooden bench",
+      "sitting on bench",
+      "holding warm drink can",
+      "both hands cradling cup",
+      "unopened paper bag beside her",
+      "turning head slightly",
+      "looking toward streetlights",
+      "tired gentle smile",
       "night",
-      "bob cut",
-      "both hands",
-      "tired smile",
-      "rice ball bag",
-      "storefront light"
+      "soft storefront glow",
+      "warm streetlights",
+      "cool night air",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The unopened rice-ball bag rests beside her on the bench."
+    "animaCaption": "In a quiet three-quarter medium shot on a bench outside a night convenience store, she sits cradling a hot drink in both hands beside a paper bag, turning a tired gentle smile toward the streetlights."
   }
 }

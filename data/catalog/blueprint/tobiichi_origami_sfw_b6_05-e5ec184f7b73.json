@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 94,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "id": "tobiichi_origami_sfw_b6_05",
     "title": "鸢一折纸 · AST 休假海滩的测风",
@@ -16,7 +16,7 @@
     "action": "浮标旁记录风速被海鸥抢纸，追入浅水后举起找回的记录本",
     "timeOfDay": "日间",
     "lighting": "hard blue daylight softened by sea haze",
-    "camera": "full body",
+    "camera": "eye-level full-body coastal shot beside orange buoy and shallow sunlit surf",
     "mood": "严谨少女的意外休假",
     "sceneTags": [
       "swimsuit",
@@ -30,16 +30,25 @@
       "deadpan",
       "summer"
     ],
-    "promptProse": "By the orange buoy, she raises the recovered notebook from the shallows, expression composed in haze-softened blue daylight.",
+    "promptProse": "Framed in a clean eye-level full-body shot along the shallow sunlit surf of a quiet coastal reserve, Origami stands ankle-deep beside a bobbing orange buoy with her hair wind-tousled, holding up her recovered wind-log notebook with an utterly composed deadpan expression. Haze-softened blue coastal daylight reflects crisply across the rippling shallows.",
     "promptTokens": [
-      "notebook",
-      "buoy",
-      "shallows",
-      "full body",
-      "holding notebook",
+      "coastal beach",
       "shallow water",
-      "composed expression",
-      "blue daylight"
+      "orange buoy",
+      "standing",
+      "holding notebook",
+      "raising notebook",
+      "looking at viewer",
+      "composed deadpan expression",
+      "windblown hair",
+      "seagull in distance",
+      "sea haze",
+      "crisp blue daylight",
+      "water reflections",
+      "full body",
+      "wide shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -52,6 +61,6 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She raises the recovered notebook beside the orange buoy."
+    "animaCaption": "In an eye-level full-body coastal shot beside an orange buoy, she stands in shallow surf holding up her recovered notebook with a calm deadpan expression and windblown hair in crisp blue daylight."
   }
 }

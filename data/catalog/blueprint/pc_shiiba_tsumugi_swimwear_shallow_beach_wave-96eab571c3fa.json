@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_swimwear_shallow_beach_wave",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19066,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-08T13:25:00.000Z",
   "data": {
     "id": "pc_shiiba_tsumugi_swimwear_shallow_beach_wave",
     "characterId": "shiiba_tsumugi",
@@ -38,12 +38,14 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "clear shallow beach water",
+      "clear shallow water",
       "wading barefoot",
-      "arms out slightly for balance",
-      "small sea splash",
-      "turning back with bright smile",
-      "blue sky and sea",
+      "arms out balancing",
+      "sea splash",
+      "turning back",
+      "bright joyful laugh",
+      "blue sky",
+      "turquoise sea",
       "summer sunlight",
       "full body",
       "outdoors",
@@ -53,7 +55,7 @@
       "dutch angle",
       "depth of field"
     ],
-    "promptProse": "Shot from a breezy slightly low, gently tilted three-quarter full-body perspective across ankle-deep turquoise surf, Tsumugi holds her arms out for balance amidst splashing droplets and looks back laughing in her olive-green athletic tankini.",
+    "promptProse": "Shot from a breezy slightly low, gently tilted three-quarter full-body perspective across ankle-deep turquoise surf, Tsumugi holds her arms out for balance amidst splashing droplets and looks back laughing in bright summer sunlight.",
     "animaCaption": "Shot from a breezy slightly low tilted three-quarter full-body surf angle as sunlit spray splashes around her calves, she balances barefoot in shallow waves looking back with a bright laugh.",
     "negativeTokens": [],
     "nsfwTokens": [],

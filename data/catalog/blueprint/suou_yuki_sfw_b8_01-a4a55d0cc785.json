@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 784,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "action": "放学后学生会室，她跪坐在长桌上给文化祭宣传海报描边，制服袖口用发圈挽起",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "cowboy shot",
+    "camera": "lively three-quarter cowboy shot across sunlit student-council poster table",
     "category": "日常生活",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -24,17 +24,24 @@
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_school",
-    "promptProse": "Kneeling on the long table, she steadies the festival poster with one hand and pauses her drawing hand at its outline, afternoon light crossing her rolled-back cuffs.",
+    "promptProse": "Framed in a crisp three-quarter cowboy shot beside the long work table of the student council room after school, Yuki kneels atop the table with her uniform sleeves neatly tucked back, steadying a large festival poster with one hand while outlining a clean stroke with a marker, wearing a satisfied, poised smile. Warm afternoon window light streams across the paper and color samples.",
     "promptTokens": [
-      "kneeling",
-      "table",
-      "poster",
-      "drawing",
       "student council room",
-      "cowboy shot",
+      "long work table",
+      "festival poster paper",
+      "color markers",
       "kneeling on table",
-      "holding poster",
-      "afternoon light"
+      "rolled sleeves",
+      "one hand steadying poster",
+      "drawing outline with marker",
+      "looking down",
+      "satisfied poised smile",
+      "afternoon",
+      "warm afternoon window light",
+      "clean indoor shadows",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -52,6 +59,6 @@
     ],
     "timeOfDay": "日间",
     "title": "周防有希 · 学生会宣传委员的海报",
-    "animaCaption": "One hand steadies the poster as the drawing hand pauses at its outline."
+    "animaCaption": "In a three-quarter cowboy shot in the sunlit student council room, she kneels on the long table with rolled sleeves outlining a festival poster with a satisfied poised smile in warm afternoon light."
   }
 }

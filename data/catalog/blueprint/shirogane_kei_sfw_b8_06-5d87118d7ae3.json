@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1416,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "action": "比好两本书后数零钱，把选中的一本抱在怀里。",
     "adult": false,
@@ -23,16 +23,24 @@
     "mood": "自然日常",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "Crouching beside the low book stacks, Kei holds a book against her chest with her forearm and counts coins in her open palm; reflected daylight catches her pleased expression.",
+    "promptProse": "Framed in a grounded three-quarter medium shot beside low wooden stacks at a weekend secondhand bookstall, Kei crouches down hugging her chosen paperback against her chest with one forearm while carefully counting coins in her open palm with a quietly pleased smile. Soft afternoon daylight reflected beneath the stall awning warms her face and the aged book covers.",
     "promptTokens": [
-      "coin purse",
-      "book stall",
-      "medium shot",
+      "outdoor bookstall",
+      "book stacks",
       "crouching",
-      "book against chest",
+      "holding book to chest",
+      "coin purse",
       "counting coins",
-      "pleased",
-      "daylight"
+      "open palm",
+      "looking down",
+      "pleased slight smile",
+      "canvas awning",
+      "afternoon",
+      "soft reflected daylight",
+      "warm street shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -50,6 +58,6 @@
     ],
     "timeOfDay": "afternoon",
     "title": "白银圭 · 旧书摊前的精打细算",
-    "animaCaption": "One forearm supports the book while she counts coins in her open palm."
+    "animaCaption": "In a three-quarter medium shot beside a weekend bookstall, she crouches hugging a chosen paperback against her chest while counting coins in her palm with a pleased smile in soft afternoon daylight."
   }
 }

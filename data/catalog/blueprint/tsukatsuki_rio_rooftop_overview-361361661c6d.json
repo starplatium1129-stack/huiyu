@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_rooftop_overview",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 878,
   "createdAt": null,
-  "updatedAt": "2026-11-08T06:08:54.590238100+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "action": "俯瞰城市",
     "adult": false,
@@ -26,17 +26,24 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "winter_coat",
-    "promptProse": "Standing near the perimeter railing of a high tower rooftop at night, Rio folds her arms and looks down across the sprawling futuristic cityscape. Radiant neon transit lines and glittering skyscraper lights illuminate the night sky behind her.",
+    "promptProse": "Framed in a sweeping rear three-quarter wide shot near the edge of a kilometer-high Millennium skyscraper rooftop at dusk, Rio stands with both hands tucked into her black coat pockets as high-altitude wind whips her coat hem, gazing silently down over the glittering futuristic metropolis and glowing neon transit lines below.",
     "promptTokens": [
-      "standing",
-      "arms crossed",
-      "looking down",
+      "skyscraper rooftop",
       "rooftop ledge",
-      "futuristic cityscape",
+      "sprawling futuristic city below",
+      "standing",
+      "hands in coat pockets",
+      "looking down over city",
+      "calm contemplative profile",
+      "high-altitude wind",
+      "fluttering black coat hem",
+      "dusk",
       "glowing city lights",
-      "night sky",
-      "serious expression",
-      "wide shot"
+      "neon transit lines",
+      "twilight sky",
+      "wide shot",
+      "rear three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -49,6 +56,6 @@
     ],
     "timeOfDay": "傍晚",
     "title": "调月莉音 · 千年楼顶俯瞰",
-    "animaCaption": "Wind lifts her belted coat above the distant city lights."
+    "animaCaption": "In a sweeping rear three-quarter wide shot on a high skyscraper rooftop at dusk, she stands with hands in her coat pockets as wind whips her black coat overlooking glowing futuristic city lights."
   }
 }

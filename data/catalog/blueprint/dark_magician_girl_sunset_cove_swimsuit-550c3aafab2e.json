@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_sunset_cove_swimsuit",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19109,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dark_magician_girl_sunset_cove_swimsuit",
     "characterId": "dark_magician_girl",
@@ -37,18 +37,23 @@
       "r15"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "low angle",
-      "standing in shallow turquoise surf",
-      "hand brushing wet blonde hair behind ear",
+      "rocky beach cove",
+      "shallow surf",
+      "standing",
+      "barefoot",
+      "brushing hair behind ear",
       "playful teasing wink",
       "slight blush",
       "looking at viewer",
-      "glistening water droplets on collarbones and shoulders",
-      "sheer chiffon sarong fluttering in sea breeze",
-      "dramatic coral-gold sunset sky",
-      "sparkling ocean waves and coastal rocks",
-      "warm sunset rim lighting"
+      "water droplets",
+      "wet skin",
+      "sea breeze",
+      "coral gold sunset",
+      "sparkling waves",
+      "warm backlit rim light",
+      "cowboy shot",
+      "low angle",
+      "depth of field"
     ],
     "negativeTokens": [
       "wizard hat",
@@ -56,8 +61,8 @@
       "magic staff",
       "boots"
     ],
-    "promptProse": "Captured from a flattering low-angle cowboy shot in the shallow turquoise surf of a sunset cove, Dark Magician Girl wears her cobalt-and-pink ruffled halter bikini and sheer fluttering hip sarong. Glistening sea spray beads across her warm collarbones as she brushes damp golden locks behind her ear and flashes a teasing, sunlit wink at the viewer.",
-    "animaCaption": "Standing ankle-deep in sparkling sunset tide pools, she brushes damp blonde hair behind her ear with glistening water droplets on her shoulders and gives the viewer a playful teasing wink.",
+    "promptProse": "Captured from a flattering low-angle cowboy shot ankle-deep in the sparkling shallow surf of a secluded rocky cove at sunset, Dark Magician Girl brushes damp golden hair behind her ear as sunlit water droplets glisten on her shoulders, flashing a playful, teasing wink at the viewer. Rich coral-and-gold sunset light rims her hair and fluttering sheer wrap.",
+    "animaCaption": "From a low-angle cowboy shot in sparkling sunset cove shallows, she stands brushing damp hair behind her ear with glistening water droplets and gives the viewer a playful wink in warm golden sunset rim light.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_bridge_ribbon_switch_embrace",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2251,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "kotori_bridge_ribbon_switch_embrace",
     "characterId": "kotori_itsuka",
@@ -17,24 +17,43 @@
     "action": "夜幕降临空无一人的舰桥内，琴里亲手解开黑色发带，双马尾垂落的瞬间眼泛泪光",
     "timeOfDay": "sunset",
     "lighting": "soft blue terminal displays blended with magenta sunset clouds outside the canopy",
-    "camera": "cowboy_shot",
+    "camera": "intimate eye-level cowboy shot on quiet airship command bridge framed by sunset clouds and blue terminals",
     "mood": "动情与反差",
-    "promptProse": "Untying black ribbons on a quiet airship bridge at sunset, Kotori Itsuka leaps into partner arms with teary loving red eyes.",
+    "promptProse": "Framed in an intimate eye-level cowboy shot on the quiet high-tech command bridge of Fraxinus at dusk, Kotori stands before the panoramic canopy lifting her hands to untie her black ribbons, letting her tough commander facade melt into glistening tears and a vulnerable, trusting smile toward the viewer. Soft blue terminal glows blend with magenta sunset clouds outside.",
     "promptTokens": [
-      "control room",
-      "untying ribbon",
-      "jumping hug",
-      "embracing",
-      "tears of joy",
-      "sweet smile",
+      "airship command bridge",
+      "panoramic glass canopy",
+      "glowing blue consoles",
+      "standing",
+      "untying black hair ribbons",
+      "raised hands",
+      "teary eyes",
+      "vulnerable tender smile",
+      "looking at viewer",
       "sunset",
-      "cowboy shot"
+      "magenta evening clouds",
+      "cool blue terminal light",
+      "warm sunset glow",
+      "cowboy shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kotori Itsuka embracing partner lovingly on airship bridge at sunset.",
+    "animaCaption": "In an eye-level cowboy shot on a quiet airship bridge at sunset, she stands untying her black hair ribbons with glistening teary eyes and a vulnerable smile between blue console glow and magenta clouds.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "airship_bridge",
+      "command_room",
+      "standing",
+      "untying_ribbon",
+      "teary_eyes",
+      "vulnerable_smile",
+      "sunset_clouds",
+      "blue_consoles",
+      "cowboy_shot"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_dessert_cafe",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 384,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "elaina_dessert_cafe",
     "title": "伊雷娜 · 现代甜品店",
@@ -15,7 +15,7 @@
     "action": "为松饼浇上枫糖浆，开心地品尝甜点",
     "timeOfDay": "午后",
     "lighting": "明亮甜暖灯光",
-    "camera": "medium shot",
+    "camera": "bright three-quarter medium shot beside sunny cafe window framing golden syrup pour",
     "mood": "俏皮满足",
     "sceneTags": [
       "dessert_cafe",
@@ -25,16 +25,24 @@
       "bright",
       "indoor"
     ],
-    "promptProse": "She pours syrup over the pancake stack beside the cafe window. Warm light catches the golden stream and plate.",
+    "promptProse": "Framed in a bright three-quarter medium shot at a sunlit cafe table by the window, Elaina sits leaning happily forward to drizzle golden maple syrup over a tall stack of fluffy pancakes, her expression brimming with delight and anticipation. Warm afternoon window sunlight catches the glossy stream of syrup and cozy cafe interior.",
     "promptTokens": [
-      "cafe",
-      "pancakes",
-      "maple syrup",
-      "pouring",
-      "smile",
+      "dessert cafe",
+      "by window",
+      "wooden table",
+      "sitting",
+      "stack of pancakes",
+      "pouring maple syrup",
+      "holding syrup pitcher",
+      "looking down",
+      "delighted anticipating smile",
+      "afternoon",
+      "warm sunlit window",
+      "golden syrup glow",
+      "bright cozy lighting",
       "medium shot",
-      "window",
-      "warm light"
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -44,6 +52,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She pours the syrup over the pancake stack beside the window."
+    "animaCaption": "In a bright three-quarter medium shot by a sunlit cafe window, she sits pouring golden maple syrup over a tall stack of pancakes with a delighted smile in warm afternoon light."
   }
 }

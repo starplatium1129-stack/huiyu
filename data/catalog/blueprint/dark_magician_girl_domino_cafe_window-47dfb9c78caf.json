@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_domino_cafe_window",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19107,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dark_magician_girl_domino_cafe_window",
     "characterId": "dark_magician_girl",
@@ -36,19 +36,23 @@
       "cozy"
     ],
     "promptTokens": [
+      "cozy corner cafe",
+      "wooden table",
+      "by window",
+      "rainy window",
+      "sitting",
+      "holding dessert fork",
+      "strawberry crepe",
+      "latte cup",
+      "offering strawberry",
+      "looking at viewer",
+      "warm affectionate smile",
+      "evening",
+      "warm pendant lamp",
+      "blue street bokeh",
       "close-up",
       "upper body",
-      "by window",
-      "blurry foreground",
-      "sitting across wooden cafe table",
-      "holding dessert fork with strawberry",
-      "strawberry crepe and latte on table",
-      "warm affectionate smile",
-      "looking at viewer",
-      "raindrops on cafe window glass",
-      "soft evening street bokeh outside",
-      "warm pendant lamp light",
-      "shallow depth of field"
+      "depth of field"
     ],
     "negativeTokens": [
       "wizard hat",
@@ -56,8 +60,8 @@
       "magic staff",
       "cape"
     ],
-    "promptProse": "In an intimate tabletop close-up inside a cozy Domino City corner café, Dark Magician Girl sits beside a rain-streaked window bathed in warm amber pendant light and cool blue street bokeh. Wearing her cream off-shoulder knit sweater, she holds a silver dessert fork poised over a fresh strawberry crepe, looking across the table with sparkling emerald eyes and a sweet, inviting smile.",
-    "animaCaption": "Seated across a cozy wooden café table beside a rain-streaked window, she lifts a fork over a strawberry crepe and looks warmly at the viewer in soft amber lamp light.",
+    "promptProse": "Framed in an intimate tabletop upper-body close-up inside a cozy Domino City corner cafe at dusk, Dark Magician Girl sits beside a rain-streaked glass window lifting a dessert fork with a fresh strawberry from her crepe toward the viewer with a warm, affectionate smile. Amber pendant lamp light balances the cool blue rainy street bokeh outside.",
+    "animaCaption": "In an intimate upper-body close-up at a wooden cafe table by a rain-streaked window, she sits lifting a strawberry on a dessert fork toward the viewer with a warm smile in amber lamp light.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

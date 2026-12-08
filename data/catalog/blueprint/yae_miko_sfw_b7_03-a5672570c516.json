@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 34,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "yae_miko_sfw_b7_03",
     "title": "八重神子 · 廊下的油豆腐茶歇",
@@ -29,17 +29,25 @@
       "satisfied_smile",
       "medium_shot"
     ],
-    "promptProse": "Yae Miko holds a piece of fried tofu in her chopsticks just above the plate and cools it with a small breath. Reflected garden light reaches her relaxed ears and the pleased curve of her eyes beside the veranda table.",
+    "promptProse": "Framed in a relaxed three-quarter medium shot along the shaded wooden veranda of the shrine in the afternoon, Yae Miko kneels neatly in seiza beside a low tea table lifting a steaming piece of fried tofu with chopsticks just above her plate, puffing gently to cool it as her eyes curve into unguarded, pure satisfaction. Soft garden-reflected daylight warms the veranda.",
     "promptTokens": [
+      "shrine wooden veranda",
+      "low wooden tea table",
       "seiza",
-      "fried tofu",
-      "chopsticks",
-      "veranda",
-      "medium shot",
+      "kneeling",
       "holding chopsticks",
-      "blowing on food",
-      "satisfied smile",
-      "reflected light"
+      "fried tofu piece",
+      "blowing gently on hot food",
+      "rising steam",
+      "relaxed fox ears",
+      "half-closed eyes",
+      "pure satisfied smile",
+      "afternoon",
+      "soft garden-reflected light",
+      "warm wood tones",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "permanent tail",
@@ -53,6 +61,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She holds the tofu just above the plate and cools it with a small breath."
+    "animaCaption": "In a relaxed three-quarter medium shot on a shrine veranda, she kneels in seiza holding steaming fried tofu with chopsticks and blowing gently to cool it with a pure satisfied smile in soft garden light."
   }
 }

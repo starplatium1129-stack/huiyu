@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "megumi_train_window_earphones",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1440,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "id": "megumi_train_window_earphones",
     "title": "加藤惠 · 傍晚通勤电车靠窗的晚霞",
@@ -16,7 +16,7 @@
     "action": "靠窗侧坐，戴耳机从手机抬眼凝望窗外晚霞",
     "timeOfDay": "黄昏傍晚",
     "lighting": "夕阳透过车窗切出的大块金橙与薄紫光芒",
-    "camera": "medium shot",
+    "camera": "quiet three-quarter medium shot inside evening commuter train bathed in sunset window light",
     "mood": "宁静温柔、思绪漫步",
     "sceneTags": [
       "train_interior",
@@ -28,17 +28,24 @@
       "calm",
       "looking_out_window"
     ],
-    "promptProse": "Her phone rests loosely in her hands as she turns toward the violet-orange sunset beyond the train window, white earphone wires falling over her collar. Broad orange and pale-violet bands of window light cross her quiet face.",
+    "promptProse": "Captured in a quiet three-quarter medium shot beside the window of an evening commuter train, Megumi sits with white earphone cords trailing over her collar and her phone resting loosely in her hands, lifting her gaze toward the violet-orange sunset outside. Broad bands of warm golden-orange and pale violet light slant across her serene face and the train seats.",
     "promptTokens": [
-      "earphones",
-      "phone",
-      "train window",
-      "sunset",
-      "bob cut",
+      "train interior",
+      "by window",
       "sitting",
+      "white earphones",
       "holding phone",
       "looking out window",
-      "sunset light"
+      "calm expression",
+      "profile",
+      "sunset",
+      "violet orange sky",
+      "golden hour",
+      "slanted sunset light",
+      "warm window glow",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -50,6 +57,6 @@
       "daily",
       "sunset"
     ],
-    "animaCaption": "The phone rests loosely in her hands below the train window."
+    "animaCaption": "In a quiet three-quarter medium shot by a commuter train window, she sits wearing white earphones with her phone in hand, gazing out at the sunset as warm orange-violet window light crosses her face."
   }
 }

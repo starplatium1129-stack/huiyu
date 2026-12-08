@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1678,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "id": "tachibana_mikari_sfw_b8_04",
     "title": "橘美花莉 · 摄影棚的金色花嫁",
@@ -31,16 +31,24 @@
       "shy_wink",
       "softbox_light"
     ],
-    "promptProse": "Mikari holds the bouquet in both hands and gives the camera a shy wink; golden studio light catches white-and-gold folds against a pastel backdrop.",
+    "promptProse": "Captured in a polished vertical cowboy shot against a soft pastel photo-studio backdrop, Mikari stands cradling a bridal bouquet in both hands and drops her practiced pose to give the camera a genuine, slightly shy wink with a soft blush. Warm golden softbox light wraps evenly around her lace folds, veil, and bright eyes.",
     "promptTokens": [
-      "bridal cosplay",
-      "bouquet",
-      "studio",
-      "cowboy shot",
+      "photo studio",
+      "pastel backdrop",
+      "standing",
       "holding bouquet",
       "both hands",
       "shy wink",
-      "softbox lighting"
+      "soft blush",
+      "looking at viewer",
+      "bridal bouquet",
+      "softbox lighting",
+      "golden studio light",
+      "warm rim light",
+      "gentle shadows",
+      "cowboy shot",
+      "frontal view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +61,6 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Both hands hold the bouquet as she gives the camera a shy wink."
+    "animaCaption": "In a vertical cowboy shot against a pastel photo-studio backdrop, she stands holding a bridal bouquet in both hands and gives the viewer a genuine shy wink under warm golden softbox lighting."
   }
 }

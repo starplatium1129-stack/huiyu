@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_research_deck",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 714,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "action": "扶着栏杆仰望巨型天体",
-    "camera": "wide shot",
+    "camera": "expansive three-quarter wide shot on upper research-ship deck framed against immense ringed planet",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
     "description": "先遣研究舰顶层甲板上，夜风吹拂着佩丽卡干练利落的制服风衣。她双手扶着合金栏杆，仰望着天幕中缓缓旋转的巨大异星天体与璀璨星环，眼底泛起少有的柔和——「在这浩瀚孤独的星海深处……能与您并肩站在同一个指挥甲板上，是我执行过的最荣幸的使命。」",
@@ -17,18 +17,25 @@
     "mood": "宇宙辽阔",
     "negativeTokens": [],
     "outfitId": "research_deck_uniform",
-    "promptProse": "On the research ship's deck under starlight and planetary glow, Perlica grips the alloy rail with both hands and looks up at the immense planet and its luminous rings.",
+    "promptProse": "Framed in an expansive three-quarter wide shot on the top observation deck of the pioneer research vessel at night, Perlica stands with both hands gripping the alloy railing as night wind lifts her coat, gazing up in quiet awe at an immense ringed planet dominating the starry sky. Cool starlight and soft planetary glow rim her silhouette.",
     "promptTokens": [
-      "railing",
+      "research ship deck",
+      "alloy railing",
+      "standing",
+      "both hands on railing",
       "looking up",
-      "wind",
-      "research ship",
-      "planet",
-      "planetary rings",
+      "soft awe-struck smile",
+      "night wind",
+      "flowing coat hem",
+      "vast starry sky",
+      "giant ringed planet",
+      "luminous planetary rings",
       "night",
-      "holding railing",
-      "both hands",
-      "starlight"
+      "cool starlight",
+      "subtle planet glow",
+      "wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -42,6 +49,6 @@
     "title": "佩丽卡 · 研究舰甲板",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands grip the alloy rail below the immense ringed planet."
+    "animaCaption": "In an expansive three-quarter wide shot on a research-ship deck at night, she stands gripping the alloy railing with both hands and gazing up softly at an immense ringed planet under cool starlight."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 90,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tobiichi_origami_sfw_b6_01",
     "title": "鸢一折纸 · 教室窗边的完美侧脸",
@@ -16,7 +16,7 @@
     "action": "教室靠窗，她坐姿笔直地看书，白发在午后光里近乎透明",
     "timeOfDay": "日间",
     "lighting": "afternoon_light",
-    "camera": "medium shot",
+    "camera": "crisp three-quarter medium shot beside sunlit afternoon classroom window",
     "mood": "自然日常",
     "sceneTags": [
       "classroom",
@@ -31,16 +31,23 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "She holds her book open by the classroom window and glances at the vibrating phone on her desk, afternoon light along the page edges.",
+    "promptProse": "Framed in a crisp three-quarter medium shot beside a sunlit classroom window in the afternoon, Origami sits with immaculate upright posture holding an open book, her gaze shifting sharply toward a vibrating phone on her desk with calm precision. Bright afternoon window light makes her short white hair glow almost translucent against the quiet classroom.",
     "promptTokens": [
-      "short hair",
-      "book",
-      "phone",
       "classroom",
+      "window seat",
+      "wooden desk",
+      "sitting upright",
+      "open book in hands",
+      "phone on desk",
+      "glancing at phone",
+      "calm composed expression",
+      "afternoon",
+      "bright afternoon window light",
+      "translucent sunlit hair",
+      "soft classroom shadows",
       "medium shot",
-      "open book",
-      "looking at phone",
-      "window light"
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +59,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She glances toward the vibrating phone beside the open book."
+    "animaCaption": "In a crisp three-quarter medium shot by a sunlit classroom window, she sits upright holding an open book while glancing sharply toward a phone on her desk as bright afternoon light rims her white hair."
   }
 }

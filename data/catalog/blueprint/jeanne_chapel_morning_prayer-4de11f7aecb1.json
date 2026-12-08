@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_chapel_morning_prayer",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 232,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "jeanne_chapel_morning_prayer",
     "title": "圣女贞德 · 晨光小教堂的祈祷",
@@ -29,17 +29,24 @@
       "side_view",
       "medium_shot"
     ],
-    "promptProse": "Jeanne kneels before the chapel altar with her bare hands joined against her forehead. Morning light from the high chapel window falls across her fingers and the folds at her knees.",
+    "promptProse": "Framed in a reverent side-view medium shot before the quiet stone altar of a rustic countryside chapel at dawn, Jeanne kneels in peaceful prayer with her bare hands joined gently against her forehead and eyes closed in devotion. Slanted golden morning sunbeams pour from a high window, illuminating drifting dust motes and tracing her lashes and folded dress.",
     "promptTokens": [
+      "countryside chapel",
+      "stone altar",
+      "high arched window",
       "kneeling",
       "praying",
-      "altar",
-      "chapel",
+      "hands joined at forehead",
+      "closed eyes",
+      "serene devout expression",
+      "floating dust motes",
+      "early morning",
       "sunrise",
+      "slanted sunbeams",
+      "volumetric morning light",
       "from side",
-      "hands joined",
-      "forehead touch",
-      "window light"
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "armor"
@@ -55,6 +62,6 @@
       "signature",
       "story"
     ],
-    "animaCaption": "Her joined hands rest against her forehead before the altar."
+    "animaCaption": "In a reverent side-view medium shot before a countryside chapel altar, she kneels with bare hands joined at her forehead and eyes closed in prayer beneath slanted golden morning sunbeams."
   }
 }

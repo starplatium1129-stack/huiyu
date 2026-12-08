@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_prefect_office_overtime",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2094,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "amau_ako_prefect_office_overtime",
     "characterId": "amau_ako",
@@ -17,24 +17,43 @@
     "action": "她抬头望向进门的老师，湛蓝眼眸中带着严苛与悄然松口气的反差神采",
     "timeOfDay": "night",
     "lighting": "focused warm desk lamp glow with deep shadows in the background",
-    "camera": "cowboy_shot",
+    "camera": "three-quarter cowboy shot across late-night executive desk lit by warm lamp against dark shadows",
     "mood": "典雅端庄",
-    "promptProse": "Working late at her vast mahogany office desk at Gehenna Prefect Team headquarters, Amau Ako leans forward with documents in hand, her blue eyes fixed forward in stern dedication.",
+    "promptProse": "Framed in a focused three-quarter cowboy shot across her dark mahogany desk late at night, Amau Ako sits amid neatly stacked Gehenna Prefect Team documents with slender fingers resting on a report page, lifting her gaze toward the viewer with a blend of stern professionalism and quiet relief. A warm desk lamp carves pools of golden light out of the shadowed executive office.",
     "promptTokens": [
-      "office",
-      "desk",
-      "paperwork",
+      "executive office",
+      "mahogany desk",
+      "stacks of documents",
+      "sitting",
+      "leaning forward",
+      "hand on paperwork",
+      "looking up",
+      "looking at viewer",
+      "stern relieved expression",
       "night",
+      "warm desk lamp",
+      "deep office shadows",
+      "chiaroscuro lighting",
       "cowboy shot",
-      "desk lamp",
-      "warm lighting",
-      "glowing",
-      "soft lighting"
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ako working sternly over paperwork in her headquarters office.",
+    "animaCaption": "In a three-quarter cowboy shot at her late-night office desk, she sits resting a hand on stacked documents and looking up with a stern yet quietly relieved gaze in warm desk-lamp light.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "office",
+      "mahogany_desk",
+      "paperwork",
+      "night",
+      "sitting",
+      "looking_up",
+      "desk_lamp",
+      "warm_lighting",
+      "deep_shadows",
+      "cowboy_shot"
+    ]
   }
 }

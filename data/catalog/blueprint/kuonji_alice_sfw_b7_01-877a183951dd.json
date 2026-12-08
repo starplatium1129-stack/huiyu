@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1623,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "kuonji_alice_sfw_b7_01",
     "title": "久远寺有珠 · 洋馆客厅的炉火",
@@ -15,7 +15,7 @@
     "location": "久远寺宅壁炉客厅",
     "action": "久远寺宅的客厅，她坐在高背扶手椅上读一本旧书，壁炉的火光在黑色洋装上跳动",
     "timeOfDay": "日间",
-    "lighting": "洋馆阁楼高窗透入的晨曦光束与微尘浮动",
+    "lighting": "warm flickering fireplace light mingling with soft dusk manor interior shadows",
     "camera": "medium shot",
     "mood": "自然日常",
     "sceneTags": [
@@ -30,17 +30,25 @@
       "firelight",
       "medium_shot"
     ],
-    "promptProse": "Alice reads an old book in the high-backed manor armchair. The fireplace lights the page edges and the steam rising from her tea, while the antique furniture recedes into the quieter room behind her.",
+    "promptProse": "Framed in a quiet three-quarter medium shot inside the antique living room of the Kuonji manor, Alice sits poised in a high-backed armchair reading an old leather-bound book while delicate steam rises from her black tea on the side table. Warm flickering firelight from the hearth dances across the open pages and dark fabric folds against hushed antique shadows.",
     "promptTokens": [
-      "standing by attic window",
-      "sunbeams",
-      "dust motes",
-      "morning light",
-      "antique birdcage",
-      "long black dress",
-      "serene expression",
-      "volumetric lighting",
-      "soft shadows"
+      "gothic manor living room",
+      "fireplace",
+      "crackling fire",
+      "high-backed armchair",
+      "sitting",
+      "holding old book",
+      "reading",
+      "steaming teacup on side table",
+      "antique furniture",
+      "looking down",
+      "calm serene expression",
+      "warm firelight",
+      "soft dancing shadows",
+      "cozy antique atmosphere",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +60,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Luminous morning sunbeams filter through the attic dormer, bathing Alice and her magical curiosities in golden peace."
+    "animaCaption": "In a quiet three-quarter medium shot in the antique manor living room, she sits in a high-backed armchair reading an old book beside steaming tea as warm fireplace light dances across the pages."
   }
 }

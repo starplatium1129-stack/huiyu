@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_08",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1719,
   "createdAt": "2026-10-26T09:10:15.020Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T13:15:00.000Z",
   "data": {
     "id": "maomao_sfw_b9_08",
     "title": "猫猫 · 园游会的惊艳盛装",
@@ -36,35 +36,22 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "hair bun",
-      "elaborate hair",
-      "hairpin",
-      "hair ornament",
-      "kanzashi",
-      "tassel",
-      "clear skin",
-      "makeup",
-      "lipstick",
-      "red lips",
-      "forehead mark",
-      "blush",
-      "hanfu",
-      "chinese clothes",
-      "wide sleeves",
-      "embroidered clothing",
-      "layered clothing",
-      "jewelry",
-      "lantern",
-      "warm lighting",
-      "looking at viewer",
-      "smile",
+      "imperial palace corridor",
+      "garden pavilion",
       "walking",
       "looking back",
-      "hand in hair",
-      "palace",
-      "corridor",
-      "garden",
-      "dusk"
+      "looking at viewer",
+      "touching golden hairpin",
+      "poised gentle smile",
+      "red forehead mark",
+      "wide hanfu sleeves",
+      "dusk",
+      "hanging palace lanterns",
+      "warm lantern light",
+      "soft twilight shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "freckles",
@@ -85,6 +72,6 @@
       "iconic",
       "event"
     ],
-    "animaCaption": "She glances back while walking along the palace garden corridor, her fingertips lightly touching the golden tassel hairpin in her bun."
+    "animaCaption": "In a three-quarter medium shot along a lantern-lit palace garden corridor at dusk, she walks looking back with a poised smile while touching her golden tassel hairpin in warm lantern glow."
   }
 }

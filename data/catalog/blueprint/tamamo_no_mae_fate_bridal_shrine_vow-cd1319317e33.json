@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_bridal_shrine_vow",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19120,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_bridal_shrine_vow",
     "characterId": "tamamo_no_mae_fate",
@@ -37,24 +37,29 @@
       "morning_light"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "soft three-quarter front angle",
-      "holding traditional red-and-white Japanese paper parasol",
-      "gentle tearful joyful smile",
-      "soft blush",
+      "wooden shinto shrine courtyard",
+      "blossoming sakura trees",
+      "falling cherry petals",
+      "standing",
+      "holding red wagasa parasol",
+      "perked fox ears",
       "looking at viewer",
-      "shower of pale pink cherry blossom petals",
-      "traditional wooden shinto shrine courtyard",
-      "luminous morning sunlight backlighting",
-      "pearlescent soft highlights",
-      "romantic ceremonial atmosphere"
+      "tearful joyful smile",
+      "soft blush",
+      "early morning",
+      "luminous morning backlighting",
+      "pearlescent highlights",
+      "soft ceremonial glow",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "blue kimono",
       "modern clothes"
     ],
-    "promptProse": "Standing beneath sunlit blossoming sakura boughs in a quiet traditional Shinto shrine courtyard, Tamamo-no-Mae wears her luminous ivory-and-scarlet shiromuku bridal kimono and holds a crimson Japanese paper parasol. Pale petals drift past her fluffy fox ears as she gazes at the viewer with tender, tear-bright devotion bathed in pearlescent morning backlighting.",
-    "animaCaption": "Standing in a sunlit shrine courtyard under drifting cherry blossom petals, she wears her ivory-and-crimson bridal shiromuku holding a traditional red paper parasol and gazing warmly at the viewer with joyful devotion.",
+    "promptProse": "Framed in a luminous three-quarter cowboy shot beneath blossoming cherry boughs in a quiet traditional wooden Shinto shrine courtyard at dawn, Tamamo-no-Mae stands holding a crimson-and-white Japanese paper parasol as pale sakura petals drift past her perked fox ears, gazing at the viewer with tender, tear-bright devotion in pearlescent morning backlighting.",
+    "animaCaption": "In a luminous three-quarter cowboy shot in a sunlit shrine courtyard under drifting sakura petals, she holds a red paper parasol and gazes at the viewer with a tear-bright joyful smile in pearlescent morning backlighting.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

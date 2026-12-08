@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_sword_king_trial",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 474,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "action": "持剑迎风而立",
     "camera": "cowboy shot, standing with her broadsword",
@@ -20,17 +20,26 @@
     "mood": "英姿飒爽",
     "negativeTokens": [],
     "outfitId": "sword_king",
-    "promptProse": "She stands on the trial cliff with her broadsword ready, facing the distant mountains. Hard sunlight runs along the blade while the wind lifts her red hair and headband.",
+    "promptProse": "Framed in a heroic three-quarter cowboy shot atop a windswept trial cliff overlooking the rugged mountains of the Demon Continent, Eris stands planted firmly with her heavy broadsword held ready, fierce determination burning in her eyes as fierce wind whips her crimson hair and white headband. Hard midday sunlight glints sharply along the steel blade.",
     "promptTokens": [
       "1girl",
       "solo",
-      "holding sword",
-      "wind",
-      "cliff",
-      "mountains",
-      "sunlight",
+      "mountain cliff",
+      "distant jagged peaks",
+      "standing",
+      "holding broadsword",
+      "readied sword stance",
+      "looking ahead",
+      "fierce determined gaze",
+      "strong wind",
+      "windblown hair",
+      "fluttering headband",
+      "daytime",
+      "harsh bright sunlight",
+      "glinting blade",
       "cowboy shot",
-      "standing"
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,6 +53,6 @@
     ],
     "timeOfDay": "白天",
     "title": "艾莉丝 · 剑王试炼",
-    "animaCaption": "Her readied broadsword faces the distant mountains from the trial cliff."
+    "animaCaption": "In a heroic three-quarter cowboy shot on a windswept mountain cliff, she stands with her broadsword held ready and a fierce determined gaze as harsh sunlight glints off the blade and wind lifts her hair."
   }
 }

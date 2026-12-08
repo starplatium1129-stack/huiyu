@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_throne_hall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 189,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:30:00.000Z",
   "data": {
     "negativeTokens": [],
     "id": "morgan_le_fay_fate_throne_hall",
@@ -30,22 +30,31 @@
       "cold_daylight",
       "medium_shot"
     ],
-    "promptProse": "Morgan sits upright with both hands on the throne armrests, quietly surveying the hall. Cold daylight catches her crown and the silver hair falling over the dark throne.",
+    "promptProse": "Framed frontally at medium-full distance in the vaulted winter throne hall, Morgan sits upright upon her dark high-backed throne with both hands resting composedly on the armrests, gazing down toward the viewer with serene authority. Cold pale daylight spills across the stone pillars, catching her crown, silver hair, and the deep folds of her gown.",
     "promptTokens": [
       "1girl",
       "solo",
-      "throne",
-      "palace",
-      "sitting upright",
+      "sitting on throne",
+      "high-backed throne",
       "hands on armrests",
-      "calm",
-      "cold daylight"
+      "upright posture",
+      "looking at viewer",
+      "calm regal expression",
+      "grand palace",
+      "stone pillars",
+      "winter hall",
+      "cold daylight",
+      "cool rim light",
+      "soft shadows",
+      "cowboy shot",
+      "frontal view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "winter_queen",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Both hands rest on the armrests as she surveys the throne hall."
+    "animaCaption": "Framed frontally in the vaulted winter hall, she sits upright on a high-backed dark throne with both hands on the armrests, gazing calmly at the viewer in cold pale daylight."
   }
 }

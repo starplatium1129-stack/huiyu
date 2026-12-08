@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_rainy_telephone_booth",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 814,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "fiona_frost_rainy_telephone_booth",
     "characterId": "fiona_frost",
@@ -16,7 +16,7 @@
     "action": "站在电话亭内，一手持听筒汇报密电，另一手将收拢的雨伞靠在玻璃门侧",
     "timeOfDay": "深夜",
     "lighting": "雨夜电话亭暖黄顶灯与湿漉漉玻璃反光",
-    "camera": "cowboy shot",
+    "camera": "moody three-quarter cowboy shot through rain-streaked telephone booth glass at night",
     "mood": "冷峻机警",
     "sceneTags": [
       "telephone_booth",
@@ -28,17 +28,24 @@
       "expressionless",
       "wet_glass"
     ],
-    "promptProse": "One hand holds the receiver to her ear; the other keeps the folded umbrella beside the glass door. The booth lamp warms her still profile through the rain-streaked glass.",
+    "promptProse": "Captured in a moody three-quarter cowboy shot inside a rain-streaked glass telephone booth on a dark Berlint street at night, Fiona stands poised holding the receiver calmly to her ear with a folded black umbrella resting beside the door. A warm yellow overhead bulb illuminates her composed profile through misted glass against cool wet street reflections.",
     "promptTokens": [
-      "inside telephone booth",
-      "rain on glass",
-      "warm yellow booth light",
+      "telephone booth",
+      "rain-streaked glass",
+      "standing",
       "holding telephone receiver",
-      "trench coat",
-      "wet street outside",
-      "rim light",
+      "folded black umbrella",
+      "cool composed profile",
+      "looking to the side",
+      "heavy rain",
+      "wet city street outside",
+      "night",
+      "warm yellow overhead bulb",
       "steamy glass",
-      "composed expression"
+      "cool street rim light",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -47,6 +54,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "A warm incandescent bulb inside the vintage phone booth illuminates Fiona's focused gaze through rain-streaked glass."
+    "animaCaption": "In a moody three-quarter cowboy shot inside a rain-streaked night phone booth, she stands holding the receiver with a cool composed expression under a warm yellow overhead bulb against wet city streets."
   }
 }

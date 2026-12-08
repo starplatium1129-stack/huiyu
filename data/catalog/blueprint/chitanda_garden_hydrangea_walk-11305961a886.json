@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chitanda_garden_hydrangea_walk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1485,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "chitanda_garden_hydrangea_walk",
     "title": "千反田爱瑠 · 豪农深宅紫阳花径的雨后漫步",
@@ -16,7 +16,7 @@
     "action": "一手微提淡紫裙摆停在花径，另一手接住花瓣滑落的雨滴，回眸浅笑。",
     "timeOfDay": "雨后初晴",
     "lighting": "雨洗碧空的明净天光与花瓣雨露折射",
-    "camera": "full-body shot",
+    "camera": "graceful three-quarter full-body shot along rain-washed hydrangea garden path",
     "mood": "名门风范、土地的自豪",
     "sceneTags": [
       "garden",
@@ -32,18 +32,25 @@
       "open_palm",
       "catching_raindrop"
     ],
-    "promptProse": "She lifts her hem clear of the wet path with one hand and catches a droplet falling from the hydrangeas with the other. Looking back with a quiet smile, she pauses among the rain-bright petals.",
+    "promptProse": "Framed in a luminous three-quarter full-body shot along a rain-washed gravel path bordered by blue and violet hydrangeas in a traditional estate garden, Eru lifts her skirt hem slightly with one hand while extending her other open palm to catch a droplet slipping from a wet blossom, turning back with a gentle smile. Clear post-rain daylight sparkles across the drenched petals.",
     "promptTokens": [
-      "garden",
-      "hydrangea",
-      "wet flowers",
-      "looking back",
+      "japanese garden",
+      "stone path",
+      "blooming hydrangeas",
+      "wet petals",
       "after rain",
-      "full body",
+      "standing",
       "skirt hold",
       "open palm",
-      "smile",
-      "daylight"
+      "catching raindrop",
+      "looking back",
+      "looking at viewer",
+      "gentle proud smile",
+      "fresh clear daylight",
+      "sparkling droplets",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -55,6 +62,6 @@
       "daily",
       "nature"
     ],
-    "animaCaption": "One hand lifts the hem from the wet path; the other catches a droplet."
+    "animaCaption": "In a three-quarter full-body shot on a rain-washed hydrangea path, she lifts her skirt slightly with one hand and catches a falling raindrop in her open palm, turning back with a gentle smile in bright post-rain light."
   }
 }

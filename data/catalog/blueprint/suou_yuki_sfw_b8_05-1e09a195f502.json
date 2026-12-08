@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 788,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "action": "海边祭典摊位举起捞到的星星面具，半扎发在灯笼与海风里轻摇",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "lively horizontal eye-level medium shot beside lantern-lit seaside festival stall",
     "category": "海滨度假",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -25,16 +25,25 @@
     "mood": "宅系少女的海滨约会活力",
     "negativeTokens": [],
     "outfitId": "sfw_beach",
-    "promptProse": "Seated beside the seaside festival stall, Yuki raises her chosen star mask toward the camera, warm stall lanterns meeting blue evening sea light.",
+    "promptProse": "Framed horizontally in a lively eye-level medium shot beside a seaside summer festival mask stall at dusk, Yuki sits raising her newly won star mask happily toward the viewer with a bright, playful smile as sea breeze stirs her half-up hair. Warm paper stall lanterns glow against the deep blue evening sea light.",
     "promptTokens": [
-      "star mask",
-      "festival",
-      "seaside",
-      "medium shot",
+      "seaside festival stall",
+      "festival lanterns",
+      "ocean background",
       "sitting",
-      "holding mask",
-      "lantern light",
-      "blue dusk"
+      "holding star mask",
+      "raising mask toward viewer",
+      "looking at viewer",
+      "playful excited smile",
+      "sea breeze",
+      "windblown hair",
+      "evening",
+      "warm lantern glow",
+      "blue twilight sea light",
+      "warm cool contrast",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "SFW",
@@ -52,6 +61,6 @@
     ],
     "timeOfDay": "日间",
     "title": "周防有希 · 海滨捞面具的夏日约会",
-    "animaCaption": "She raises the chosen mask toward the camera beside the seaside stall."
+    "animaCaption": "In a lively horizontal eye-level medium shot at a seaside festival stall, she sits raising a star mask toward the viewer with a playful smile between warm lantern glow and blue evening sea light."
   }
 }

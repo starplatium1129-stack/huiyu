@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_wasteland_duster_vigil",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 673,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "action": "斜躺沙滩椅穿黑色细带比基尼，墨镜推发顶，端冰饮咬吸管晃腿甩狼尾，爽朗坏笑",
     "camera": "full-body shot, eye level",
@@ -20,17 +20,26 @@
     "mood": "惬意欢愉",
     "negativeTokens": [],
     "outfitId": "sfw_siesta_black_bikini",
-    "promptProse": "She reclines with crossed legs under the parasol, sunglasses pushed into her hair and the lemonade straw at her lips; her swords lie on the sand beside the chair. Cool striped parasol shadows fall across the chair and her legs against the brilliant sunlit sand.",
+    "promptProse": "Framed in a vibrant eye-level full-body shot on white tropical sand beneath a colorful beach parasol, Lappland reclines lazily in a striped deck chair with her legs crossed, sunglasses pushed onto her head and an iced lemonade straw held between her lips as she flashes a bold grin toward the viewer. Her twin swords rest on the sunlit sand beside the chair while crisp parasol shadows pattern the bright beach.",
     "promptTokens": [
-      "sunglasses",
-      "lemonade",
-      "deck chair",
-      "parasol",
-      "beach",
+      "tropical beach",
+      "beach chair",
       "reclining",
       "crossed legs",
+      "parasol",
       "striped shadows",
-      "swords on sand"
+      "sunglasses on head",
+      "holding drink",
+      "iced lemonade",
+      "drinking straw",
+      "swords on sand",
+      "looking at viewer",
+      "confident grin",
+      "sharp teeth",
+      "bright summer sunlight",
+      "full body",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -49,6 +58,6 @@
     ],
     "timeOfDay": "下午",
     "title": "拉普兰德 · 汐斯塔海滩遮阳伞下的冰饮小憩",
-    "animaCaption": "Her swords rest on the sand beside the shaded deck chair."
+    "animaCaption": "In an eye-level full-body beach shot under a parasol, she reclines on a deck chair with crossed legs, sunglasses on her head, sipping iced lemonade with a bold grin beside her swords on sunlit sand."
   }
 }

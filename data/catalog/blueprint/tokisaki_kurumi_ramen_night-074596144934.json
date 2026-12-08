@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_ramen_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 79,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tokisaki_kurumi_ramen_night",
     "title": "时崎狂三 · 深夜拉面",
@@ -15,7 +15,7 @@
     "action": "坐在高脚凳上双手捧住刚端来的拉面碗，转脸眨眼，筷子留在吧台上",
     "timeOfDay": "深夜",
     "lighting": "暖黄灯光与蒸汽",
-    "camera": "medium shot",
+    "camera": "cozy three-quarter medium shot across late-night street ramen counter through warm steam",
     "mood": "静谧烟火气",
     "sceneTags": [
       "ramen_counter",
@@ -31,17 +31,26 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She cups the hot ramen bowl in both hands and winks toward the offscreen viewer through warm-lit steam, unused chopsticks resting on their holder.",
+    "promptProse": "Framed in a cozy three-quarter medium shot at a warm street-corner ramen counter late at night, Kurumi sits on a tall stool cupping a steaming tonkotsu ramen bowl in both hands with unused chopsticks resting neatly beside her, turning to flash the viewer a playful, delighted wink through the rising steam. Warm pendant lighting bathes the counter in inviting amber glow.",
     "promptTokens": [
-      "ramen",
-      "bowl",
-      "wink",
-      "restaurant",
-      "night",
-      "medium shot",
+      "street corner ramen shop",
+      "wooden ramen counter",
+      "tall bar stool",
+      "sitting",
+      "cupping hot ramen bowl",
       "both hands",
-      "steam",
-      "warm light"
+      "rising steam",
+      "chopsticks on counter",
+      "turning head",
+      "looking at viewer",
+      "playful cheeky wink",
+      "satisfied smile",
+      "late night",
+      "warm pendant lamp",
+      "cozy golden light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "chopsticks in hands"
@@ -51,6 +60,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The unused chopsticks stay on their holder beside the bowl in her hands."
+    "animaCaption": "In a cozy three-quarter medium shot at a late-night ramen counter, she sits on a stool cupping a steaming bowl in both hands and turning to flash a playful wink through warm lamp-lit steam."
   }
 }

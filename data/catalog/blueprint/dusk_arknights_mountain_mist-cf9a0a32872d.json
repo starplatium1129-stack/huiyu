@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_mountain_mist",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 568,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "action": "立于崖畔，衣袂翻飞",
     "camera": "wide shot, standing on an ink-washed crag",
@@ -17,16 +17,25 @@
     "mood": "山水意境",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "She looks back over layered ink-wash mountains as wind moves her sleeves and tail. Pale morning light reaches the nearest crag.",
+    "promptProse": "Framed in a sweeping wide full-body shot atop a mist-wrapped mountain crag suspended above an endless sea of clouds and layered ink-wash peaks, Dusk stands with gale winds whipping her dark wide sleeves and ink-tinted dragon tail, turning back toward the viewer with cool, artistically aloof poise. Pale morning sunlight breaks softly across the nearest cliff edge.",
     "promptTokens": [
-      "floating crag",
-      "cloud sea",
-      "wide shot",
+      "mountain crag",
+      "sea of clouds",
+      "ink-wash peaks",
       "standing",
       "looking back",
+      "looking at viewer",
+      "calm aloof expression",
+      "dragon tail",
       "wind",
-      "mist",
-      "morning light"
+      "flowing wide sleeves",
+      "early morning",
+      "drifting mist",
+      "pale morning sunlight",
+      "atmospheric depth",
+      "wide shot",
+      "full body",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -39,6 +48,6 @@
     ],
     "timeOfDay": "清晨",
     "title": "夕 · 云中山水",
-    "animaCaption": "Wind moves her sleeves and tail above the layered ink-wash mountains."
+    "animaCaption": "In a wide full-body shot atop a misty mountain crag above a sea of clouds, she stands with wind sweeping her wide sleeves and dragon tail, looking back calmly in pale morning light."
   }
 }

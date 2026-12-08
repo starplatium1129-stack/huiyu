@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_candlelit_tarot_tease",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19111,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dark_magician_girl_candlelit_tarot_tease",
     "characterId": "dark_magician_girl",
@@ -37,26 +37,31 @@
       "r15"
     ],
     "promptTokens": [
-      "pov",
-      "medium close-up",
-      "kneeling on velvet cushions",
-      "leaning forward toward viewer",
-      "holding gilded tarot card lightly against lips",
+      "candlelit chamber",
+      "blue velvet drapes",
+      "velvet cushions",
+      "kneeling",
+      "leaning forward",
+      "holding tarot card",
+      "card against lips",
+      "looking at viewer",
       "alluring playful smile",
       "soft blush",
-      "deep cleavage",
-      "spread of golden cards on velvet blanket",
-      "flickering candles around dark blue drapes",
-      "warm intimate candlelight",
-      "shallow depth of field"
+      "scattered tarot cards",
+      "night",
+      "warm flickering candlelight",
+      "intimate shadows",
+      "pov",
+      "medium close-up",
+      "depth of field"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Seen in a widescreen eye-level first-person POV across plush midnight-blue velvet cushions strewn with gilded tarot cards, Dark Magician Girl leans close in her sapphire-and-pink sheer lace lingerie and open chiffon negligee. Flickering candlelight warms her bare shoulders and cleavage as she holds a single ornate card against her parted lips, gazing straight at the viewer with playful, seductive emerald eyes.",
-    "animaCaption": "Leaning forward across candlelit blue velvet cushions scattered with gilded tarot cards, she presses one card teasingly against her lips and gazes intimately into the camera in warm flickering candlelight.",
+    "promptProse": "Seen in a widescreen eye-level POV medium close-up across plush midnight-blue velvet cushions strewn with gilded tarot cards, Dark Magician Girl kneels leaning intimately forward toward the viewer, pressing a single ornate card teasingly against her lips with a playful blush and alluring emerald gaze. Warm flickering candlelight illuminates her shoulders and scattered cards.",
+    "animaCaption": "In an eye-level POV medium close-up on candlelit blue velvet cushions, she kneels leaning forward pressing a gilded tarot card against her lips with a playful blush in warm flickering candlelight.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

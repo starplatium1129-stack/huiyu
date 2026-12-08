@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1513,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "shiina_mashiro_sfw_b5_01",
     "title": "椎名真白 · 画室中央的新作",
@@ -34,17 +34,25 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Mashiro turns from the canvas, taller than herself, toward the doorway, brush still horizontal in her hand in soft daylight.",
+    "promptProse": "Framed in a quiet three-quarter medium shot inside her sunlit room-studio before a towering oil canvas on an easel, Mashiro stands barefoot with her paintbrush held horizontally in one hand and a faint smudge of cobalt blue on her hair, turning toward the doorway with a serene, unhurried gaze. Soft afternoon studio daylight fills the creative clutter.",
     "promptTokens": [
-      "paintbrush",
-      "easel",
+      "art studio",
+      "tall easel",
+      "giant oil canvas",
+      "paint smudges",
+      "standing",
       "barefoot",
-      "medium shot",
-      "painting",
-      "holding paintbrush",
+      "holding paintbrush horizontally",
+      "cobalt paint dab",
       "looking back",
-      "canvas",
-      "daylight"
+      "looking at viewer",
+      "serene deadpan expression",
+      "afternoon",
+      "soft studio daylight",
+      "tall window light",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -56,6 +64,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She turns toward the doorway with the brush still horizontal beside the canvas taller than herself."
+    "animaCaption": "In a quiet three-quarter medium shot in a sunlit art studio, she stands barefoot before a towering canvas holding a paintbrush horizontally and turning calmly toward the viewer in soft afternoon daylight."
   }
 }

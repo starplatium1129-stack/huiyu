@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_moon_garden",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 433,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "id": "rem_rezero_moon_garden",
     "title": "雷姆 · 月光庭院",
@@ -15,7 +15,7 @@
     "action": "在月光下整理花丛",
     "timeOfDay": "夜晚",
     "lighting": "清冷月光",
-    "camera": "medium shot",
+    "camera": "poetic three-quarter medium shot in moonlit rose garden capturing tender backward glance",
     "mood": "宁静深情",
     "sceneTags": [
       "garden",
@@ -26,22 +26,30 @@
       "mansion",
       "fantasy"
     ],
-    "promptProse": "Rem turns toward the viewer beside the roses, watering can lowered; moonlight traces petals, the can rim and damp path.",
+    "promptProse": "Framed in a poetic three-quarter medium shot along a damp stone path lined with blooming roses in the mansion garden at night, Rem pauses with a watering can lowered at her side and turns back toward the viewer with an unwavering, tender smile. Cool silver moonlight traces the rose petals, water droplets, and her gentle profile against dark foliage.",
     "promptTokens": [
-      "roses",
-      "watering can",
+      "mansion garden",
+      "blooming roses",
+      "damp stone path",
+      "standing",
+      "holding watering can",
       "looking back",
-      "garden",
-      "moonlight",
       "looking at viewer",
-      "lowered watering can",
-      "wet path"
+      "tender smile",
+      "wind",
+      "night",
+      "moonlight",
+      "cool silver rim light",
+      "soft garden shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "formal_dress",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The watering can stays lowered beside the damp garden path."
+    "animaCaption": "In a three-quarter medium shot in a moonlit mansion rose garden, she stands with a lowered watering can turning back toward the viewer with a tender smile under cool silver moonlight."
   }
 }

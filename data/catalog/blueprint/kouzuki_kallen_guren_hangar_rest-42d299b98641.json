@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_guren_hangar_rest",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1986,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "id": "kouzuki_kallen_guren_hangar_rest",
     "characterId": "kouzuki_kallen",
@@ -17,25 +17,43 @@
     "action": "灯火通明的机甲整备库内，卡莲身穿红莲紧身驾驶服单手扶着头盔，微汗的发丝贴在额角",
     "timeOfDay": "day",
     "lighting": "crisp hangar floodlights reflecting off red armor and sleek suit",
-    "camera": "cowboy_shot",
+    "camera": "slightly low cowboy shot inside industrial mecha hangar with towering crimson unit behind",
     "mood": "英气挺拔",
-    "promptProse": "Inside a bustling Knightmare hangar in front of the crimson Guren, Kallen Stadtfeld holds her helmet at her waist, red hair glistening under the floodlights with a confident smirk.",
+    "promptProse": "Framed in a slightly low cowboy shot inside a brightly lit Knightmare maintenance hangar, Kallen stands with her helmet tucked confidently against her hip, meeting the viewer with a sharp, proud smirk as faint sweat glistens at her temple. Crisp overhead floodlights cast dramatic rim light across her suit and the towering crimson mecha behind her.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
+      "standing",
       "holding helmet",
-      "hangar",
-      "mecha",
-      "confident",
+      "helmet at hip",
+      "confident smirk",
+      "looking at viewer",
+      "slight sweat",
+      "mecha hangar",
+      "giant red mecha background",
+      "industrial catwalks",
+      "crisp floodlights",
+      "dramatic rim light",
+      "specular highlights",
       "cowboy shot",
-      "soft lighting"
+      "slightly low angle",
+      "depth of field"
     ],
-    "animaCaption": "Kallen holding her helmet with a proud smile in the mecha hangar.",
+    "animaCaption": "In a slightly low cowboy shot inside a mecha hangar, she stands holding her helmet at her hip with a proud smirk as crisp overhead floodlights gleam off the crimson mecha behind.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "negativeTokens": [],
-    "sceneTags": []
+    "sceneTags": [
+      "mecha_hangar",
+      "giant_mecha",
+      "standing",
+      "holding_helmet",
+      "confident_smirk",
+      "looking_at_viewer",
+      "floodlights",
+      "rim_light",
+      "cowboy_shot"
+    ]
   }
 }

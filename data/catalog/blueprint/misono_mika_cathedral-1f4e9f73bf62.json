@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_cathedral",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 889,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "action": "彩窗下仰视圣像",
     "adult": false,
@@ -26,16 +26,23 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tea_party_dress",
-    "promptProse": "Mika looks up at the sacred image, wings folded behind her; colored window light reaches her hair and the altar floor.",
+    "promptProse": "Captured in a grand low-angle wide shot before the sunlit marble altar of the Trinity Cathedral, Mika stands serenely with her white wings folded gently behind her, gazing upward toward the soaring stained-glass vault with a pure, radiant smile. Multicolored sunbeams stream through the leaded windows across her hair and the polished sanctuary floor.",
     "promptTokens": [
-      "wings",
+      "grand cathedral interior",
+      "stained glass windows",
+      "marble altar",
+      "standing",
+      "folded white wings",
       "looking up",
-      "cathedral",
-      "stained glass",
+      "serene awed smile",
+      "soaring stone arches",
+      "afternoon",
+      "colorful stained glass sunbeams",
+      "sacred volumetric light",
+      "floor reflections",
       "wide shot",
-      "folded wings",
-      "colored light",
-      "altar"
+      "low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -48,6 +55,6 @@
     ],
     "timeOfDay": "午后",
     "title": "圣园未花 · 圣三一大圣堂的阳光",
-    "animaCaption": "Colored window light reaches the altar beneath her folded wings."
+    "animaCaption": "In a grand low-angle wide shot inside the Trinity Cathedral, she stands with folded white wings looking upward before the altar as colorful stained-glass sunbeams wash across the marble floor."
   }
 }

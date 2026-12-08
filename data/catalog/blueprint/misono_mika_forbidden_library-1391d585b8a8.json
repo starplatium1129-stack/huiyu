@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_forbidden_library",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 891,
   "createdAt": null,
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "action": "在古老藏书库的高书架前伸手取一本旧书",
     "adult": false,
@@ -26,17 +26,25 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Mika reaches for an old book high on the shelf and glances back at the viewer with a playful wink. Candlelight catches her fingertips and the worn book spines.",
+    "promptProse": "Framed in a warm eye-level three-quarter medium shot inside a shadowy old archive library at night, Mika stands on tiptoes reaching up toward a leather-bound volume on a high shelf while glancing back over her shoulder at the viewer with a playful wink and bright smile. Flickering candlelight warms her fingertips, hair, and the worn book spines around her.",
     "promptTokens": [
-      "reaching",
-      "bookshelf",
-      "old book",
-      "library",
-      "candlelight",
+      "old library",
+      "tall bookshelves",
+      "standing",
       "tiptoes",
-      "reaching for book",
+      "reaching up",
+      "old book",
       "looking back",
-      "wink"
+      "looking at viewer",
+      "playful wink",
+      "bright smile",
+      "night",
+      "candlelight",
+      "warm golden glow",
+      "deep shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -49,6 +57,6 @@
     ],
     "timeOfDay": "深夜",
     "title": "圣园未花 · 古老藏书库的秘密",
-    "animaCaption": "One hand reaches toward the high book as she glances back."
+    "animaCaption": "In an eye-level medium shot inside a shadowy night library, she stands on tiptoes reaching for a high book while glancing back at the viewer with a playful wink in warm candlelight."
   }
 }

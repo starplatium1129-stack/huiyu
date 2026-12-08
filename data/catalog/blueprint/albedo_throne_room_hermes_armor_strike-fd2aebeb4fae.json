@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "albedo_throne_room_hermes_armor_strike",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1296,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "albedo_throne_room_hermes_armor_strike",
     "title": "雅儿贝德 · 赫尔墨斯三层黑铠之威",
@@ -28,18 +28,25 @@
       "curved_horns",
       "intense_gaze"
     ],
-    "promptProse": "With both hands on the shaft, she plants her Bardiche into the marble before the raised throne, cracks spreading beneath the blade. Green chandelier light catches the armor beside its purple seams.",
+    "promptProse": "Captured from a dramatic low full-body angle before the towering marble steps of the Nazarick throne room, Albedo stands in imposing full black armor with her dark wings flared wide, gripping her massive battle axe with both hands as its blade shatters the marble floor beneath her. Eerie green chandelier light and glowing purple armor seams frame her fierce downward gaze.",
     "promptTokens": [
-      "polearm",
-      "cracked floor",
       "throne room",
-      "full body",
-      "from below",
-      "holding polearm",
-      "weapon planted",
+      "marble steps",
+      "standing",
+      "holding battle axe",
+      "both hands",
+      "weapon planted in floor",
       "cracked marble",
-      "green lighting",
-      "chandelier"
+      "spread black wings",
+      "looking down",
+      "looking at viewer",
+      "fierce commanding gaze",
+      "crystal chandelier",
+      "eerie green lighting",
+      "purple energy glow",
+      "from below",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -48,6 +55,6 @@
       "iconic",
       "combat"
     ],
-    "animaCaption": "Both hands grip the shaft with the blade planted in the cracked marble."
+    "animaCaption": "From a dramatic low full-body angle in the throne room, she stands with flared black wings planting her battle axe into cracked marble with a fierce gaze under eerie green chandelier light and purple armor glow."
   }
 }

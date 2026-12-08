@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_tokyo_blade_stage",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 958,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "action": "拔刀出鞘立于布景光中",
     "camera": "cowboy shot, drawing katana",
@@ -20,16 +20,25 @@
     "mood": "演技爆发",
     "negativeTokens": [],
     "outfitId": "sayahime_stage",
-    "promptProse": "Akane draws the katana with her right hand while her left steadies its sheath. A white spotlight catches the emerging blade against the blood-red stage backdrop.",
+    "promptProse": "Captured in an electrifying cowboy shot center-stage during the climactic act of Tokyo Blade, Akane stands in flowing theatrical assassin attire drawing her katana smoothly from its scabbard, her eyes blazing with luminous star-shaped pupils and fierce resolve. A piercing white overhead spotlight catches the emerging steel blade against deep blood-red stage lighting.",
     "promptTokens": [
-      "katana",
-      "unsheathing",
+      "theater stage",
+      "dramatic stage set",
+      "standing",
+      "unsheathing katana",
+      "right hand on hilt",
+      "left hand on scabbard",
+      "gleaming blade",
       "star-shaped pupils",
-      "stage",
-      "spotlight",
-      "holding katana",
-      "red lighting",
-      "cowboy shot"
+      "intense commanding gaze",
+      "looking at viewer",
+      "windblown hair",
+      "night performance",
+      "white overhead spotlight",
+      "crimson stage lighting",
+      "dramatic contrast",
+      "cowboy shot",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -46,6 +55,6 @@
     ],
     "timeOfDay": "夜晚",
     "title": "黑川茜 · 东京之刃",
-    "animaCaption": "Her right hand draws the katana while her left steadies its sheath."
+    "animaCaption": "In a dramatic cowboy shot on a theater stage, she draws a katana from its scabbard with blazing star-shaped pupils as a white spotlight glints off the blade against blood-red stage lighting."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19081,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-08T13:25:00.000Z",
   "data": {
     "id": "pc_yarai_miu_bikini_moonlit_pool_edge",
     "characterId": "yarai_miu",
@@ -15,7 +15,7 @@
     "action": "半身入水双臂搭于池边石沿，沾水发丝垂肩回眸浅笑",
     "timeOfDay": "夏夜",
     "lighting": "幽蓝水底灯漫射光与月色冷辉在湿润肌肤上折射波纹",
-    "camera": "微俯中景，水底冷蓝反光与酒红丝绒形成迷人对比",
+    "camera": "slightly high medium shot at night pool edge framing wet hair and blue underwater caustics",
     "mood": "迷离、优雅、夜色下的亲密诱惑",
     "category": "盛夏水色",
     "compositionIntent": "single",
@@ -33,16 +33,20 @@
       "outdoors"
     ],
     "promptTokens": [
-      "resort outdoor pool at night",
-      "glowing blue pool lights",
-      "arms resting on pool edge",
-      "half submerged in water",
+      "outdoor resort pool",
+      "night",
+      "blue underwater lights",
+      "arms on pool edge",
+      "half submerged",
       "wet hair",
+      "looking back",
       "alluring gentle smile",
       "moonlight",
       "water caustics",
-      "slightly from above",
-      "outdoors"
+      "slightly high angle",
+      "medium shot",
+      "outdoors",
+      "depth of field"
     ],
     "promptProse": "Resting her forearms along the cool stone rim of an outdoor resort pool illuminated by glowing blue underwater lights, Miu looks back over her damp shoulder. Wet blood-wine velvet and black crisscross cords gleam beneath moonlight and shimmering water caustics.",
     "animaCaption": "Resting her arms on the edge of the illuminated night pool, she looks back with wet hair and shimmering water ripples.",

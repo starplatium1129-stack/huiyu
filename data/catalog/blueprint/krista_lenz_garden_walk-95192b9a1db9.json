@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_garden_walk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 991,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "action": "花丛间散步闻花",
-    "camera": "cowboy shot",
+    "camera": "three-quarter cowboy shot along sunlit palace flower border with soft garden depth",
     "category": "温馨日常",
     "characterId": "krista_lenz",
     "coverageTags": [
@@ -20,17 +20,25 @@
     "mood": "平和恬淡",
     "negativeTokens": [],
     "outfitId": "queen_casual",
-    "promptProse": "She pauses among the palace flowers and bends to smell a white rose, gently supporting the stem with her fingertips.",
+    "promptProse": "Framed in a gentle three-quarter cowboy shot along a blooming palace garden path, Historia pauses beside the rose bushes and leans forward with loose hair falling over her shoulder, lightly cradling a white rose stem to breathe in its scent with a serene expression. Soft afternoon sunlight filters across the petals and stone border.",
     "promptTokens": [
-      "hair down",
+      "palace garden",
+      "flower bed",
       "white rose",
-      "garden",
-      "afternoon",
+      "standing",
+      "leaning forward",
+      "holding flower stem",
       "smelling flower",
-      "holding stem",
-      "palace flowers",
-      "sunlight",
-      "soft lighting"
+      "closed eyes",
+      "serene smile",
+      "hair down",
+      "stone walkway",
+      "afternoon",
+      "soft golden sunlight",
+      "dappled light",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -44,6 +52,6 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 王宫花园",
-    "animaCaption": "Her fingertips support the white rose as she bends toward it."
+    "animaCaption": "In a three-quarter cowboy shot in the palace garden, she leans forward gently cradling a white rose stem to smell its petals with a serene smile under soft afternoon sunlight."
   }
 }

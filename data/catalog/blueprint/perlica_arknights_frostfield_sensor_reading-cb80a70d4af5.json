@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_frostfield_sensor_reading",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 742,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "characterId": "perlica_arknights",
     "outfitId": "sub_zero_frostfield_parka",
@@ -16,20 +16,27 @@
     "mood": "沉着专注",
     "description": "清晨的雪原观测站外，佩丽卡穿着厚实的白蓝拼色防寒派克服，保暖长裤和手套挡住冷风。她站在固定的传感器旁，一手稳住读数板，另一手按下确认键，回头示意记录完成——「读数已经稳定。我们进站核对下一组数据。」",
     "action": "站在传感器旁，一手托读数板，另一手按下确认键",
-    "promptProse": "Perlica supports the tablet with one hand, confirms the sensor reading with the other, and looks back from the station entrance. Cool morning light from the snow meets the warm doorway lamp.",
+    "promptProse": "Framed in a crisp three-quarter medium shot beside the sensor mast outside a snowy field monitoring station at dawn, Perlica stands bundled in her cold-weather parka steadying a data tablet in one gloved hand while pressing the confirmation button with the other, looking back with a calm, reassuring gaze. Cool blue snowlight meets the warm amber doorway lamp.",
     "promptTokens": [
-      "tablet",
-      "sensor",
-      "doorway",
-      "snow",
-      "morning",
-      "holding tablet",
-      "checking sensor",
+      "snowy monitoring station",
+      "station doorway",
+      "fixed sensor mast",
+      "standing",
+      "holding data tablet",
+      "pressing sensor button",
       "looking back",
-      "snowlight",
-      "doorway lamp"
+      "looking at viewer",
+      "calm reassuring smile",
+      "falling light snow",
+      "early morning",
+      "cool blue snowlight",
+      "warm doorway lamp",
+      "warm cool contrast",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "camera": "medium shot",
+    "camera": "crisp three-quarter medium shot outside snowy outpost entrance balancing cool snowlight and warm doorway lamp",
     "lighting": "雪原清晨冷光与入口暖灯",
     "recommendedSize": "1152x1536",
     "adult": false,
@@ -54,6 +61,6 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Cool snowlight meets the warm doorway lamp beside her tablet."
+    "animaCaption": "In a crisp three-quarter medium shot outside a snowy monitoring station at dawn, she stands holding a tablet and confirming a sensor reading while looking back calmly between cool snowlight and a warm doorway lamp."
   }
 }

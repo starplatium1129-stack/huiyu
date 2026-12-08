@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_bridge",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2495,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-10-28T13:08:39.422196400+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "id": "rena_liechtenauer_after_bridge",
     "characterId": "rena_liechtenauer",
@@ -16,25 +16,45 @@
     "action": "holding her partner’s hand on a wooden bridge",
     "timeOfDay": "late afternoon",
     "lighting": "warm daylight",
-    "camera": "cowboy shot",
+    "camera": "warm POV three-quarter cowboy shot on wooden footbridge over leaf-strewn stream",
     "mood": "喜悦",
-    "promptProse": "On a wooden bridge over a stream, Lena takes her partner's hand and looks back with a smile; only the partner's hand is visible.",
+    "promptProse": "Captured in a warm POV three-quarter cowboy shot crossing a familiar wooden footbridge over a clear stream in late afternoon, Rena turns back toward the viewer with a bright, nostalgic smile and reaches one hand invitingly forward, gesturing toward the drifting leaves below. Golden late-afternoon daylight sparkles along the railings and water.",
     "promptTokens": [
-      "wooden bridge",
-      "stream",
-      "holding hands",
+      "wooden footbridge",
+      "clear stream below",
+      "drifting autumn leaves on water",
+      "walking",
       "looking back",
-      "smile",
+      "looking at viewer",
+      "reaching hand toward viewer",
+      "warm nostalgic smile",
+      "late afternoon",
+      "warm golden daylight",
+      "shimmering water reflections",
+      "dappled trees",
       "pov",
-      "warm daylight",
-      "cowboy shot"
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "animaCaption": "Her partner is out of frame apart from the hand she holds.",
+    "animaCaption": "In a warm POV three-quarter cowboy shot on a wooden footbridge over a stream, she turns back with a nostalgic smile reaching one hand invitingly toward the viewer in golden late-afternoon light.",
     "negativeTokens": [],
     "recommendedSize": "832x1216",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "wooden_bridge",
+      "stream",
+      "drifting_leaves",
+      "walking",
+      "looking_back",
+      "reaching_hand",
+      "warm_smile",
+      "pov",
+      "late_afternoon",
+      "cowboy_shot"
+    ]
   }
 }

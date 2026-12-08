@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_oven_fresh_bread_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1503,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "id": "waguri_oven_fresh_bread_blush",
     "title": "和栗薰子 · 烘焙体验课的第一盘饼干",
@@ -16,7 +16,7 @@
     "action": "戴隔热手套放下饼干盘，检查初次成果后开心微笑。",
     "timeOfDay": "morning",
     "lighting": "bright soft window light",
-    "camera": "medium shot",
+    "camera": "bright three-quarter medium shot beside wooden baking-class table in morning window light",
     "mood": "贤惠能干、温馨甜美",
     "sceneTags": [
       "baking",
@@ -30,17 +30,24 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "With her long hair tied back, both oven-mitted hands support the hot tray as she lowers it onto the wooden table, smiling at her uneven first batch in the window light.",
+    "promptProse": "Framed in a bright three-quarter medium shot beside the wooden counter of a weekend baking studio in the morning, Kaoruko stands with her long dark hair neatly tied back and thick oven mitts lowering a tray of freshly baked, slightly uneven cookies onto the table, beaming with proud delight. Soft morning window light warms the golden cookies and apron.",
     "promptTokens": [
-      "cookie tray",
-      "baking class",
-      "medium shot",
-      "hair tied back",
-      "oven mitts",
-      "holding tray",
+      "baking classroom",
+      "wooden work table",
+      "standing",
+      "wearing oven mitts",
+      "holding hot baking tray",
       "both hands",
-      "smile",
-      "window light"
+      "fresh baked cookies",
+      "hair tied back",
+      "looking down at cookies",
+      "radiant proud smile",
+      "morning",
+      "bright soft window light",
+      "warm bakery tones",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "bakery cashier counter"
@@ -53,6 +60,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both oven-mitted hands lower the hot tray onto the wooden table."
+    "animaCaption": "In a bright three-quarter medium shot in a morning baking class, she stands with hair tied back lowering a fresh cookie tray in thick oven mitts onto the wooden table with a radiant proud smile."
   }
 }

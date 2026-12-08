@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_weekend_bookstore_shojo_manga",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1257,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "action": "双手捧着纯爱少女漫画翻阅，满脸通红沉浸在浪漫幻想中，眼神含情脉脉",
     "camera": "cowboy shot, eye-level",
@@ -20,17 +20,24 @@
     "mood": "纯情心动",
     "negativeTokens": [],
     "outfitId": "casual_sweater",
-    "promptProse": "Yui holds the romance manga open in both hands between the wooden shelves. Under the warm white shop lights, she blushes at the page without noticing the aisle around her.",
+    "promptProse": "Framed in a warm eye-level cowboy shot in the quiet shojo-manga aisle of a corner bookstore, Yui stands completely absorbed between tall wooden bookshelves, holding an open romance manga in both hands with a deep crimson blush and dreamy, entranced eyes. Soft warm-white overhead shop lights illuminate the open pages and timber shelves.",
     "promptTokens": [
-      "reading",
-      "manga",
-      "blush",
-      "bookstore",
+      "corner bookstore",
+      "wooden bookshelves",
+      "narrow aisle",
+      "standing",
+      "holding open manga",
       "both hands",
+      "reading",
+      "looking down",
       "heavy blush",
-      "bookshelf",
-      "warm lighting",
-      "cowboy shot"
+      "absorbed dreamy expression",
+      "afternoon",
+      "warm white ceiling lights",
+      "cozy wooden glow",
+      "cowboy shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -48,6 +55,6 @@
     ],
     "timeOfDay": "下午",
     "title": "古手川唯 · 休日书店的纯情少女漫画",
-    "animaCaption": "Both hands hold the romance manga open between the wooden shelves."
+    "animaCaption": "In an eye-level cowboy shot between wooden bookstore shelves, she stands holding an open romance manga in both hands, blushing deeply in absorbed concentration under warm white shop lights."
   }
 }

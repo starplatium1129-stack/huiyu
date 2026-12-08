@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_morning_balcony_tea",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 466,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "action": "端着热气腾腾的红茶，害羞地露出幸福微笑",
     "adult": false,
-    "camera": "medium shot",
+    "camera": "warm eye-level medium shot on sunlit second-floor balcony overlooking morning mountains",
     "category": "日常羁绊",
     "characterId": "sylphiette",
     "coverageTags": [
@@ -21,17 +21,24 @@
     "mood": "温柔绻绻",
     "negativeTokens": [],
     "outfitId": "casual_day_dress",
-    "promptProse": "She holds the steaming teacup in both hands with a shy smile toward the offscreen companion, mountains beyond the sunlit balcony railing.",
+    "promptProse": "Framed in a tender eye-level medium shot on the sunlit second-floor balcony of a cozy home overlooking distant morning mountains, Sylphiette stands cradling a steaming porcelain teacup in both hands, her cheeks softly flushed in a shy, blissful smile toward the viewer. Warm golden morning light illuminates the rising steam and balcony railing.",
     "promptTokens": [
-      "tea",
-      "balcony",
-      "medium shot",
-      "holding teacup",
+      "second-floor balcony",
+      "stone railing",
+      "distant mountains",
+      "standing",
+      "holding steaming teacup",
       "both hands",
-      "shy smile",
-      "steam",
-      "sunlight",
-      "mountains"
+      "rising tea steam",
+      "looking at viewer",
+      "shy blissful smile",
+      "soft blush",
+      "early morning",
+      "warm morning sunlight",
+      "gentle golden rim light",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
     "recommendedSize": "1152x1536",
@@ -45,6 +52,6 @@
     ],
     "timeOfDay": "morning",
     "title": "希露菲叶特 · 清晨阳台·新婚红茶与温柔晨曦",
-    "animaCaption": "She smiles toward the off-frame companion above the steaming cup."
+    "animaCaption": "In a warm eye-level medium shot on a sunlit morning balcony overlooking distant mountains, she stands cradling a steaming teacup in both hands with a shy blissful smile and soft blush in morning sunlight."
   }
 }

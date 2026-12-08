@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "momo_deviluke_formal_palace_gown",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1246,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:48:00.000Z",
   "data": {
     "action": "手执香槟杯倚在观景玻璃前侧身而立，抹胸礼裙展露丰满曲线，爱心尾巴优雅卷曲",
-    "camera": "cowboy shot",
+    "camera": "three-quarter cowboy shot beside panoramic starship observation dome framing nebula and champagne glass",
     "category": "星际盛装",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -20,17 +20,24 @@
     "mood": "高贵迷离",
     "negativeTokens": [],
     "outfitId": "deviluke_dress",
-    "promptProse": "Momo stands beside the royal starship's observation window with a champagne glass, the nebula beyond her shoulder. Violet nebula light through the panoramic dome meets champagne-colored chandelier light on the glass.",
+    "promptProse": "Framed in a glamorous three-quarter cowboy shot beside the panoramic glass dome of a royal starship hall, Momo stands gracefully holding a tall champagne flute while her heart-tipped tail curls playfully at her side, gazing toward the viewer with regal poise and charm. Deep violet nebula light from the starry expanse meets warm champagne highlights from the crystal chandeliers.",
     "promptTokens": [
-      "champagne",
+      "starship interior",
+      "panoramic window",
+      "space nebula",
       "standing",
-      "window",
-      "starship",
-      "nebula",
-      "holding glass",
-      "violet lighting",
-      "chandelier",
-      "cowboy shot"
+      "turning slightly",
+      "holding champagne glass",
+      "demon tail",
+      "looking at viewer",
+      "confident playful smile",
+      "night",
+      "crystal chandelier",
+      "violet nebula light",
+      "warm champagne highlights",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -45,6 +52,6 @@
     ],
     "timeOfDay": "夜晚",
     "title": "梦梦 · 戴比路克星际晚宴的王女风范",
-    "animaCaption": "The nebula lies beyond her shoulder at the starship's observation window."
+    "animaCaption": "In a three-quarter cowboy shot beside a panoramic starship dome, she stands holding a champagne glass with a poised playful smile as violet nebula light meets warm crystal chandelier glow."
   }
 }

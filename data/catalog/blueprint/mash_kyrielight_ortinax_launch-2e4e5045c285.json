@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_ortinax_launch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 203,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "negativeTokens": [
       "readable telemetry"
@@ -32,20 +32,28 @@
       "cool_hangar_light",
       "full_body"
     ],
-    "promptProse": "Mash stands with clenched fists on the launch platform, taking a steadying breath. Blue light glows from the gaps in her black armor beneath the cold hangar lights.",
+    "promptProse": "Framed in a resolute frontal full-body shot on the elevated launch platform of the Chaldea hangar, Mash stands squared forward in her black Ortinax exoskeleton with both fists clenched firmly at her sides, drawing a steady breath as faint blue energy glows from the armor vents. Cool industrial hangar lights reflect sharply across the deck.",
     "promptTokens": [
-      "clenched fists",
+      "futuristic hangar",
       "launch platform",
-      "hangar",
-      "blue lights",
-      "full body",
       "standing",
-      "blue glow",
-      "cold lighting"
+      "clenched fists",
+      "determined resolute expression",
+      "looking at viewer",
+      "glowing blue armor vents",
+      "armored stance",
+      "industrial ceiling beams",
+      "cold hangar lighting",
+      "cool cyan rim light",
+      "polished floor reflections",
+      "full body",
+      "frontal view",
+      "slightly low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "outfitId": "ortinax_armor",
     "coverageTags": [],
-    "animaCaption": "Blue light shines through her armor gaps on the launch platform."
+    "animaCaption": "In a frontal full-body shot on a futuristic hangar launch platform, she stands with clenched fists and a resolute gaze as cyan energy glows from her black armor vents under cold hangar lights."
   }
 }

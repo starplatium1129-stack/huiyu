@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_morning_kitchen_bento",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19121,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tamamo_no_mae_fate_morning_kitchen_bento",
     "characterId": "tamamo_no_mae_fate",
@@ -37,17 +37,23 @@
       "wife"
     ],
     "promptTokens": [
-      "medium close-up",
-      "blurry foreground",
-      "standing behind wooden kitchen counter",
-      "holding wooden chopsticks with golden tamagoyaki slice toward viewer",
-      "warm radiant affectionate smile",
+      "japanese home kitchen",
+      "wooden counter",
+      "steaming miso soup",
+      "breakfast plates",
+      "standing",
+      "holding wooden chopsticks",
+      "golden tamagoyaki slice",
+      "offering food toward viewer",
       "perked fox ears",
       "looking at viewer",
-      "steaming Japanese breakfast plates and miso soup on counter",
-      "bright morning sunlight streaming through kitchen window",
-      "cozy sunlit Japanese home kitchen",
-      "shallow depth of field"
+      "radiant affectionate smile",
+      "early morning",
+      "bright morning window sunlight",
+      "rising kitchen steam",
+      "blurred foreground",
+      "medium close-up",
+      "depth of field"
     ],
     "negativeTokens": [
       "kimono",
@@ -55,8 +61,8 @@
       "mirror",
       "armor"
     ],
-    "promptProse": "In a warm sunlit Japanese home kitchen filled with morning steam, Tamamo-no-Mae stands behind a wooden counter wearing a peach ruffled kitchen apron over her cream knit sweater. Holding a golden slice of freshly rolled tamagoyaki on wooden chopsticks toward the viewer for a taste, her amber eyes sparkle with proud, affectionate domestic joy.",
-    "animaCaption": "Standing in a bright morning-lit Japanese kitchen wearing a peach ruffled apron over a cream sweater, she extends a freshly cooked slice of tamagoyaki on chopsticks toward the viewer with a beaming affectionate smile.",
+    "promptProse": "Framed in a bright over-the-counter medium close-up inside a sunlit Japanese home kitchen filled with morning miso-soup steam, Tamamo-no-Mae stands behind the wooden counter with perked fox ears and a beaming, proud smile, extending a freshly cooked slice of golden tamagoyaki toward the viewer on wooden chopsticks. Crisp morning window sunlight illuminates the counter and steam.",
+    "animaCaption": "In a bright medium close-up across a sunlit morning Japanese kitchen counter, she stands with perked fox ears extending a golden slice of tamagoyaki on chopsticks toward the viewer with a beaming affectionate smile.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

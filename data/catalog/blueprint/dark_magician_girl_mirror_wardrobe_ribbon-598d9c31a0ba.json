@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_mirror_wardrobe_ribbon",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19110,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "dark_magician_girl_mirror_wardrobe_ribbon",
     "characterId": "dark_magician_girl",
@@ -38,24 +38,30 @@
       "r15"
     ],
     "promptTokens": [
-      "medium shot",
-      "standing before ornate vanity mirror",
-      "mirror reflection showing her front and back",
-      "fingers adjusting satin ribbon on lace bralette",
-      "sheer negligee slipping off one shoulder",
+      "dressing room",
+      "ornate vanity mirror",
+      "mirror reflection",
+      "standing",
+      "adjusting ribbon",
+      "looking in mirror",
+      "looking at viewer",
       "flustered blush",
-      "shy teasing glance in mirror",
-      "warm glowing vanity bulbs",
-      "cozy luxurious dressing room interior",
-      "soft intimate shadows"
+      "shy teasing expression",
+      "vanity light bulbs",
+      "night",
+      "warm golden glow",
+      "soft intimate shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Composed as an intimate mirror reflection shot inside a softly lit private dressing room, Dark Magician Girl stands before an ornate gilded vanity ringed with warm bulbs. Wearing her sapphire-and-pink sheer lace lingerie with an unfastened pink chiffon negligee slipping down one shoulder, she pauses mid-motion adjusting a satin ribbon and meets the viewer's eyes in the mirror with a flustered, alluring blush.",
-    "animaCaption": "Standing before a warm bulb-lit vanity mirror in a private dressing room, she pauses while adjusting her satin ribbon and glances shyly at the viewer through the mirror reflection with flushed cheeks.",
+    "promptProse": "Composed as an intimate medium mirror-reflection shot inside a plush dressing room at night, Dark Magician Girl stands before an ornate gilded vanity ringed with glowing warm bulbs, pausing mid-motion as her fingers adjust a satin ribbon and her eyes meet the viewer in the mirror with a flustered, shyly teasing blush. Soft warm vanity light sculpts gentle shadows across the room.",
+    "animaCaption": "In a medium mirror-reflection shot before a warm bulb-lit vanity mirror, she pauses adjusting a satin ribbon and glances shyly at the viewer through the reflection with flushed cheeks in soft golden light.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

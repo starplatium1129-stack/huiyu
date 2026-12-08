@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_bridal_portrait",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 488,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T11:30:00.000Z",
   "data": {
     "id": "aisha_greyrat_bridal_portrait",
     "title": "爱夏·花廊下的回眸",
@@ -14,7 +14,7 @@
     "timeOfDay": "傍晚",
     "lighting": "柔和的金色夕光",
     "mood": "优雅而清醒",
-    "camera": "cowboy shot",
+    "camera": "cowboy shot, three-quarter view beneath floral garden arbor with golden sunset backlighting",
     "category": "唯美",
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -25,22 +25,30 @@
       "adult_portrait"
     ],
     "description": "花廊下，爱夏身体朝向石径，转头望向镜头，一只手轻扶被微风带起的头纱边缘，另一只手自然垂在腰侧。象牙白蕾丝长袖与象牙白腰带呼应白色发带。镜头取至大腿上部，白花只沿画面两侧形成边框，夕阳透过头纱，脸部保留柔和反光。",
-    "promptProse": "She catches the wind-lifted veil with one hand, the other at her waist, and looks back beneath the arbor. White flowers frame the sides; low sunlight passes through the veil while soft reflected light reaches her face.",
+    "promptProse": "Captured in a three-quarter cowboy shot beneath a flower-draped garden arbor at golden hour, Aisha turns back toward the viewer as one hand catches the edge of her wind-lifted veil and the other rests lightly at her waist. Low sunset light streams through the translucent veil while soft warm reflections illuminate her face between framing white blooms.",
     "promptTokens": [
-      "flowers",
+      "standing",
       "looking back",
-      "sunset",
+      "looking at viewer",
       "holding veil",
-      "garden",
-      "arbor",
+      "gentle smile",
+      "garden arbor",
+      "white flowers",
+      "stone path",
       "wind",
-      "backlighting"
+      "sunset",
+      "golden hour",
+      "backlighting",
+      "warm rim light",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [
       "burgundy sash"
     ],
-    "animaCaption": "One hand catches the veil; the other rests at her waist."
+    "animaCaption": "In a three-quarter cowboy shot beneath a white-flowered garden arbor, she turns back toward the viewer catching her wind-lifted veil with one hand, backlit by warm golden sunset light."
   }
 }

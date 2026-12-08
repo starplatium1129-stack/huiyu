@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_supermarket_sale_triumph",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2764,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-08T13:15:00.000Z",
   "data": {
     "id": "rossweisse_supermarket_sale_triumph",
     "characterId": "rossweisse",
@@ -17,26 +17,43 @@
     "action": "一手挎着装满特价食材的菜篮，另一手得意地展示半价标签商品，银发别在耳后露出灿烂笑颜",
     "timeOfDay": "傍晚限时抢购时间",
     "lighting": "明亮均匀的超市暖白顶灯，货架琳琅满目反射生活烟火气",
-    "camera": "中景平视，充满生活趣味与反差萌感",
+    "camera": "lively eye-level medium shot in bright supermarket aisle framing half-price pack and proud grin",
     "mood": "持家温馨，可爱喜悦",
     "promptProse": "Rossweisse beams with unbridled domestic pride in the bustling fresh meat aisle of a neighborhood supermarket. Wearing a simple striped kitchen apron over her casual everyday sweater, she holds up a plastic tray of premium marbled beef adorned with a bright yellow 50%-off discount sticker. Her silver hair is neatly tucked behind her ear as her face lights up with thrifty homemaker satisfaction.",
     "promptTokens": [
-      "striped apron",
-      "casual knit sweater",
+      "neighborhood supermarket",
+      "fresh meat aisle",
+      "stocked shelves",
+      "standing",
       "holding shopping basket",
-      "holding beef packet with half-price sticker",
-      "supermarket aisle",
-      "store shelves",
-      "bright fluorescent lighting",
-      "triumphant grin",
-      "proud expression",
-      "silver hair tied back"
+      "holding discounted beef pack",
+      "yellow half-price sticker",
+      "looking at viewer",
+      "triumphant proud grin",
+      "tucked silver hair",
+      "evening",
+      "bright warm supermarket lights",
+      "lively store atmosphere",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Brandishing a pack of half-price beef in the supermarket aisle, Rossweisse beams with proud, frugal homemaker triumph.",
+    "animaCaption": "In a lively eye-level medium shot in a bright supermarket aisle, she stands with a shopping basket raising a half-price beef pack with a proud triumphant grin under warm store lights.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "supermarket",
+      "aisle",
+      "standing",
+      "shopping_basket",
+      "discounted_food",
+      "triumphant_smile",
+      "bright_lighting",
+      "evening",
+      "medium_shot"
+    ]
   }
 }

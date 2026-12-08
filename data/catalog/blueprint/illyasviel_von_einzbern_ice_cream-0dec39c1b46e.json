@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_ice_cream",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 162,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "illyasviel_von_einzbern_ice_cream",
     "title": "伊莉雅丝菲尔 · 冰淇淋店",
@@ -15,7 +15,7 @@
     "action": "站在甜品店外举起香草球甜筒给同行者看，开心露出笑容",
     "timeOfDay": "白天",
     "lighting": "明亮日光",
-    "camera": "medium shot",
+    "camera": "cheerful eye-level medium shot outside sunlit pedestrian-street ice cream shop",
     "mood": "天真雀跃",
     "sceneTags": [
       "fuyuki_pedestrian_street",
@@ -30,17 +30,25 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Illyasviel proudly raises her oversized vanilla scoop outside the ice-cream shop, opening her free hand excitedly toward the viewer.",
+    "promptProse": "Framed in a cheerful eye-level medium shot outside a sunny pedestrian-street dessert shop in Fuyuki, Illya stands proudly lifting an oversized vanilla waffle cone in one hand while opening her free hand excitedly toward the viewer with a beaming smile and tiny fang. Bright daytime sunlight illuminates the lively street front and creamy scoop.",
     "promptTokens": [
-      "ice cream",
+      "pedestrian shopping street",
+      "ice cream shop exterior",
+      "standing",
+      "holding ice cream cone",
+      "vanilla ice cream",
       "waffle cone",
-      "smile",
-      "pedestrian street",
-      "day",
-      "holding ice cream",
-      "open hand",
-      "excited expression",
-      "sunlight"
+      "raising cone",
+      "open free hand",
+      "looking at viewer",
+      "delighted bright smile",
+      "small fang",
+      "daytime",
+      "bright afternoon sunlight",
+      "warm street colors",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +60,6 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She raises the vanilla scoop while opening her free hand toward the viewer."
+    "animaCaption": "In a cheerful eye-level medium shot outside a sunlit ice-cream shop, she stands lifting an oversized vanilla waffle cone proudly with an excited beaming smile in bright daytime sunlight."
   }
 }

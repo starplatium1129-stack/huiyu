@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_maanna_sky_ride",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 253,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "id": "ishtar_maanna_sky_ride",
     "title": "伊什塔尔 · 天舟玛安娜的巡空",
@@ -15,7 +15,7 @@
     "action": "立于天舟船首叉腰俯瞰，金饰灼灼黑发飞扬",
     "timeOfDay": "白昼",
     "lighting": "高空烈阳与云海反光的强对比",
-    "camera": "wide shot",
+    "camera": "sweeping wide full-body aerial shot across Maanna prow above sunlit cloud sea",
     "mood": "女神威光、意气飞扬",
     "sceneTags": [
       "maanna",
@@ -29,16 +29,24 @@
       "high_sunlight",
       "wide_shot"
     ],
-    "promptProse": "At Maanna's prow she keeps one hand on her hip and steadies herself with the other, glancing back toward the viewer above the sunlit cloud sea.",
+    "promptProse": "Framed in a sweeping wide full-body shot high above a sunlit sea of clouds and distant mountain ridges, Ishtar stands poised at the white prow of Maanna with one hand on her hip and the other steadying her stance, glancing back proudly at the viewer as high-altitude wind sweeps her hair. Brilliant overhead sun and bright cloud reflections glint sharply off her gold ornaments.",
     "promptTokens": [
-      "Maanna",
-      "standing",
+      "flying boat Maanna",
+      "cloud sea",
+      "distant mountain ridges",
+      "standing on prow",
       "hand on hip",
-      "clouds",
-      "mountain",
-      "wide shot",
       "looking back",
-      "sunlight"
+      "looking at viewer",
+      "proud triumphant smile",
+      "windblown hair",
+      "bright blue sky",
+      "high altitude sunlight",
+      "bright cloud reflections",
+      "golden highlights",
+      "wide shot",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x1152",
@@ -52,6 +60,6 @@
       "iconic",
       "signature"
     ],
-    "animaCaption": "Her free hand steadies her at Maanna's prow above the cloud sea."
+    "animaCaption": "In a sweeping wide full-body aerial shot at Maanna prow above a cloud sea, she stands with one hand on her hip glancing back proudly at the viewer in brilliant high-altitude sunlight."
   }
 }

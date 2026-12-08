@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_dominion_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 414,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "makima_dominion_night",
     "title": "玛奇玛 · 暴雨神社的支配者",
@@ -27,17 +27,25 @@
       "red_braid",
       "suit"
     ],
-    "promptProse": "Makima stands on the long shrine steps beneath a black umbrella, looking down through the rain. Overcast daylight reflects off the wet steps below her.",
+    "promptProse": "Captured from an imposing low full-body angle looking up the rain-drenched stone steps of a shrine beneath a dark storm sky at dusk, Makima stands completely unruffled beneath a black umbrella, gazing coldly down at the viewer with quiet, absolute authority. Gloomy storm light glints across the slick wet steps and torrential rain.",
     "promptTokens": [
-      "black umbrella",
-      "shrine stairs",
-      "storm",
-      "from below",
+      "shrine stone steps",
+      "vermilion torii gate",
+      "pouring rain",
+      "heavy storm",
       "standing",
+      "holding black umbrella",
       "looking down",
-      "rain",
-      "overcast light",
-      "wet steps"
+      "looking at viewer",
+      "calm cold commanding gaze",
+      "wet stone steps",
+      "dusk",
+      "gloomy overcast storm light",
+      "wet reflections",
+      "from below",
+      "low angle",
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -45,6 +53,6 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She looks down from the shrine steps beneath the black umbrella."
+    "animaCaption": "From an imposing low full-body angle on rain-drenched shrine steps, she stands beneath a black umbrella gazing coldly down through pouring dusk rain as wet granite reflects gloomy storm light."
   }
 }

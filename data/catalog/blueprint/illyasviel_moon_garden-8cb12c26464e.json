@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_moon_garden",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 159,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "illyasviel_moon_garden",
     "title": "伊莉雅丝菲尔 · 月夜庭院",
@@ -15,7 +15,7 @@
     "action": "在雪地踩出脚印后转身张开双臂，厚斗篷闭合保暖，笑着等待同行者",
     "timeOfDay": "夜晚",
     "lighting": "清冷月光",
-    "camera": "full-body shot",
+    "camera": "enchanting eye-level full-body night shot in moonlit snowy castle garden",
     "mood": "天真与幽暗",
     "sceneTags": [
       "snowy_castle_garden",
@@ -29,23 +29,30 @@
       "moonlight",
       "full_body"
     ],
-    "promptProse": "At the end of her footprint trail, she turns and opens her arms toward the viewer following through the snow, her cloak closed against the moonlit cold.",
+    "promptProse": "Framed in an enchanting eye-level full-body shot in the snow-blanketed castle garden under a clear winter moon, Illya turns around at the end of her trail of small footprints and opens her arms wide with a joyful, playful smile, wrapped snugly in her closed hooded cloak and winter boots. Crisp silver moonlight sparkles across the fresh snow and pine boughs.",
     "promptTokens": [
-      "winter boots",
+      "snowy castle garden",
+      "deep snow",
+      "trail of footprints",
+      "pine branches",
+      "standing",
+      "turning around",
       "outstretched arms",
-      "footprints",
-      "snow",
-      "garden",
-      "moonlight",
+      "closed hooded cloak",
+      "looking at viewer",
+      "playful happy smile",
+      "night",
+      "cool silver moonlight",
+      "sparkling snow",
       "full body",
-      "turning",
-      "closed cloak"
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "outfitId": "purple_hooded_cloak",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She opens her arms toward the viewer following her footprint trail."
+    "animaCaption": "In an eye-level full-body shot in a moonlit snowy castle garden, she turns at the end of her footprint trail opening her arms wide with a playful smile wrapped in a closed cloak under silver moonlight."
   }
 }

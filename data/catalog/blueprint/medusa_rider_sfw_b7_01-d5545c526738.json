@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 277,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "medusa_rider_sfw_b7_01",
     "title": "美杜莎 Rider · 书店文库本的站立阅读",
@@ -16,7 +16,7 @@
     "action": "书店角落，她戴着眼镜站在文库本书架前静静翻阅，长发垂落遮出私密的空间",
     "timeOfDay": "日间",
     "lighting": "shop_light",
-    "camera": "medium shot",
+    "camera": "tranquil three-quarter medium shot in quiet paperback bookstore corner",
     "mood": "自然日常",
     "sceneTags": [
       "bookstore",
@@ -30,17 +30,26 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "Medusa holds the paperback open in both hands between the quiet shelves. The shop light reaches the pages through the curtain of her long hair.",
+    "promptProse": "Framed in a tranquil three-quarter medium shot in a quiet corner aisle of a bookstore, Medusa stands poised wearing her glasses and cradling an open paperback in both hands, her long hair draping softly forward to create a calm private space as she reads. Soft indoor bookstore light warms the open pages and rows of spines.",
     "promptTokens": [
       "1girl",
       "solo",
-      "paperback",
-      "bookstore",
-      "holding book",
+      "quiet bookstore",
+      "tall bookshelves",
+      "standing",
+      "holding open paperback",
       "both hands",
+      "reading",
       "glasses",
-      "shop light",
-      "medium shot"
+      "looking down",
+      "calm serene expression",
+      "curtain of long hair",
+      "daytime",
+      "soft bookstore lighting",
+      "warm shelf shadows",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -52,6 +61,6 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Both hands hold the paperback beneath the curtain of her long hair."
+    "animaCaption": "In a quiet three-quarter medium shot by bookstore shelves, she stands wearing glasses and holding an open paperback in both hands beneath the curtain of her long hair in soft shop light."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_millennium_castle_bridal_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1324,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "action": "身着纯白王后花嫁大礼服与长头纱，头戴王冠，捧花步向视角，眼含热泪幸福微笑",
     "camera": "cowboy shot, slightly low angle, grand regal bridal view",
@@ -22,21 +22,25 @@
     "mood": "神圣至高",
     "negativeTokens": [],
     "outfitId": "archetype_earth_regal_gown",
-    "promptProse": "She approaches the viewer with white camellias held in both hands, a tearful smile on her face and the throne steps behind her. Daylight from the dome lights the bouquet and embroidered gown.",
+    "promptProse": "Captured in a grand slightly low cowboy shot before the rose-lined marble throne steps of the Millennium Castle, Arcueid walks gracefully toward the viewer holding a bouquet of white camellias in both hands, her long lace veil trailing softly and eyes shining with happy tears and a radiant smile. Pure white dawn light pours from the soaring dome above.",
     "promptTokens": [
-      "castle",
-      "long lace veil",
-      "bouquet",
-      "camellia",
-      "tears",
-      "walking",
-      "cowboy shot",
-      "holding bouquet",
-      "hands together",
-      "teary smile",
+      "marble palace hall",
       "throne steps",
-      "dome",
-      "daylight"
+      "white roses",
+      "walking forward",
+      "holding bouquet",
+      "white camellias",
+      "both hands",
+      "long lace veil",
+      "looking at viewer",
+      "happy tears",
+      "radiant serene smile",
+      "soaring dome",
+      "dawn light",
+      "sacred sunbeams",
+      "cowboy shot",
+      "slightly low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -53,6 +57,6 @@
     ],
     "timeOfDay": "破晓圣光",
     "title": "爱尔奎特 · 千年王城的真祖花嫁",
-    "animaCaption": "She holds the camellias in both hands while approaching the viewer."
+    "animaCaption": "In a grand slightly low cowboy shot in the marble castle hall, she walks forward holding white camellias in both hands with a radiant teary smile and trailing veil under sacred white dawn light."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_sfw_b7_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 285,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:02:00.000Z",
   "data": {
     "id": "chloe_von_einzbern_sfw_b7_03",
     "title": "克洛伊 · 游戏厅的连胜",
@@ -16,7 +16,7 @@
     "action": "放学后游戏厅，她盘腿坐在格斗游戏机前打出连胜，围观的小学生越来越多",
     "timeOfDay": "日间",
     "lighting": "colored_lighting",
-    "camera": "medium shot",
+    "camera": "energetic three-quarter medium shot beside glowing fighting-game arcade cabinet",
     "mood": "自然日常",
     "sceneTags": [
       "arcade",
@@ -30,19 +30,25 @@
       "colored_lighting",
       "medium_shot"
     ],
-    "promptProse": "Her left hand holds the arcade joystick and her right rests over the buttons as she breaks into a victory grin, with schoolchildren watching behind her. Colored screen light reaches her hair and fingertips.",
+    "promptProse": "Framed in a lively three-quarter medium shot at a bustling after-school arcade cabinet, Chloe sits cross-legged on the stool with her left hand on the joystick and right hand poised over the buttons, bursting into a triumphant, carefree grin after a winning streak while onlookers gather behind. Vivid colored light from the arcade screen splashes across her face and fingertips.",
     "promptTokens": [
-      "arcade",
+      "game arcade",
+      "arcade cabinet",
+      "fighting game",
       "sitting",
       "crossed legs",
-      "game controls",
-      "victory grin",
-      "joystick",
-      "game cabinet",
-      "gaming",
-      "crowd",
-      "colored lighting",
-      "medium shot"
+      "holding joystick",
+      "hand on buttons",
+      "triumphant grin",
+      "laughing",
+      "looking up",
+      "watching crowd background",
+      "neon arcade lights",
+      "colored screen glow",
+      "warm highlights",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +59,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left hand holds the joystick while her right rests over the buttons."
+    "animaCaption": "In a lively three-quarter medium shot at an arcade cabinet, she sits cross-legged with her hands on the joystick and buttons, breaking into a triumphant grin bathed in colorful screen light."
   }
 }

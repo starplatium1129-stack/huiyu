@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_royal_garden_promenade",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2197,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-08T12:28:00.000Z",
   "data": {
     "id": "la_folia_royal_garden_promenade",
     "characterId": "la_folia_rihavein",
@@ -17,24 +17,42 @@
     "action": "当着满朝亲贵大臣的面大大方方挽紧你的手臂，昂着下巴向全天下宣布你就是她唯一的准夫婿",
     "timeOfDay": "afternoon",
     "lighting": "regal golden afternoon sunshine pouring over classical marble statues",
-    "camera": "medium_shot",
+    "camera": "regal three-quarter medium shot in sunlit palace rose garden framed by marble fountains",
     "mood": "温存与端庄",
-    "promptProse": "Strolling through a grand palace rose garden in royal uniform, La Folia links arms tightly with partner with a triumphant regal smile.",
+    "promptProse": "Framed in a stately three-quarter medium shot along a Versailles-style palace rose garden surrounded by sparkling marble fountains and classical statues, La Folia stands with her chin lifted proudly and a triumphant, radiant royal smile directed toward the viewer. Warm golden afternoon sunlight bathes the blooming roses and carved stone.",
     "promptTokens": [
-      "garden",
-      "palace",
-      "fountain",
-      "roses",
-      "clinging to arm",
-      "proud smile",
-      "afternoon sunlight",
-      "medium shot"
+      "royal palace garden",
+      "blooming rose beds",
+      "marble fountain",
+      "classical statues",
+      "standing",
+      "proud regal posture",
+      "hand on hip",
+      "chin raised",
+      "looking at viewer",
+      "triumphant playful smile",
+      "afternoon",
+      "golden afternoon sunlight",
+      "warm palace reflections",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia proudly linking arms in a blooming royal palace garden.",
+    "animaCaption": "In a stately three-quarter medium shot in a sunlit palace rose garden by marble fountains, she stands with chin raised and a triumphant royal smile bathed in golden afternoon sunlight.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "palace_garden",
+      "marble_fountain",
+      "roses",
+      "standing",
+      "proud_smile",
+      "regal_posture",
+      "afternoon_sunlight",
+      "medium_shot"
+    ]
   }
 }

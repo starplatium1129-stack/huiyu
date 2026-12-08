@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_crimson_draw",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2062,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-08T13:15:00.000Z",
   "data": {
     "id": "acheron_crimson_draw",
     "title": "黄泉 · 绯色一瞬",
@@ -15,22 +15,29 @@
     "action": "横持拔出的长刀",
     "timeOfDay": "夜晚",
     "lighting": "绯红斩月逆光与断界苍白雷光交融",
-    "camera": "full body",
+    "camera": "dramatic low-angle full-body shot on shattered stone steps backlit by crimson lightning",
     "mood": "锐利",
     "promptProse": "White-haired Acheron holds her drawn blade across her body on broken steps, her long hair and coat moving in the crimson backlight.",
     "promptTokens": [
+      "broken stone steps",
+      "standing",
       "drawing katana",
       "crimson sword",
-      "broken stone steps",
-      "red petals",
-      "black and white background with red accents",
+      "floating red petals",
+      "monochrome ruins",
+      "crimson accents",
+      "cold intense gaze",
+      "looking at viewer",
+      "night",
       "bright moonlight",
       "red lightning",
       "dramatic backlighting",
       "volumetric lighting",
-      "cold intense gaze"
+      "full body",
+      "low angle",
+      "depth of field"
     ],
-    "animaCaption": "A streak of dazzling crimson lightning flashes from her scabbard, illuminating the shattered stone steps in the abyss.",
+    "animaCaption": "In a dramatic low-angle full-body shot on broken stone steps at night, she draws her crimson katana with a cold intense gaze as red lightning and drifting petals flash against monochrome ruins.",
     "identityTokensOverride": [
       "acheron_(honkai:_star_rail)",
       "1girl",
@@ -48,6 +55,17 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "sceneTags": [
+      "broken_steps",
+      "katana",
+      "crimson_lightning",
+      "red_petals",
+      "standing",
+      "intense_gaze",
+      "moonlight",
+      "night",
+      "full_body"
+    ]
   }
 }

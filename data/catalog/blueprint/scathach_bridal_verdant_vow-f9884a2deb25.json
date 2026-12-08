@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scathach_bridal_verdant_vow",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 248,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:45:00.000Z",
   "data": {
     "id": "scathach_bridal_verdant_vow",
     "title": "斯卡哈 · 绿野花环的永恒誓约",
@@ -29,17 +29,24 @@
       "afternoon_light",
       "full_body"
     ],
-    "promptProse": "Scathach offers her hand among the white valley flowers, her hair arranged in a flower-wreathed crown braid beneath the veil; branch-filtered light reaches the veil and her softened red eyes.",
+    "promptProse": "Framed in a luminous wide full-body shot at the center of a quiet valley blanketed in white blossoms, Scathach stands in her bridal gown and veil with her purple hair woven into a floral crown braid, reaching one hand out toward the viewer as rare, glistening emotion softens her crimson eyes. Warm branch-filtered afternoon sunlight dapples the flowers and flowing veil.",
     "promptTokens": [
-      "reaching out",
-      "flowers",
+      "white flower valley",
+      "blooming meadow",
+      "standing",
+      "reaching hand toward viewer",
+      "bridal veil",
+      "floral crown braid",
+      "looking at viewer",
+      "soft teary crimson eyes",
+      "tender restrained smile",
+      "afternoon breeze",
+      "afternoon",
+      "dappled warm sunlight",
+      "soft luminous flower glow",
       "wide shot",
-      "braid",
-      "hair flower",
-      "offering hand",
-      "crown braid",
-      "veil",
-      "dappled light"
+      "full body",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -53,6 +60,6 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "Her flower-wreathed braid stays beneath the veil among the white flowers."
+    "animaCaption": "In a luminous wide full-body shot in a valley of white blossoms, she stands in her bridal veil and floral crown braid reaching one hand toward the viewer with glistening tender eyes in dappled afternoon light."
   }
 }

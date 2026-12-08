@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_shrine_rooftop_cloud_watching",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1124,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T12:36:00.000Z",
   "data": {
     "action": "侧卧在青黑屋脊瓦片上望天，手伸向云朵，草绿长发披散在瓦片间，赤足微翘",
     "camera": "wide cinematic shot, side-lying on curved roof tiles with one hand reaching toward the clouds",
@@ -20,19 +20,25 @@
     "mood": "悠远宁静",
     "negativeTokens": [],
     "outfitId": "spirit_kimono",
-    "promptProse": "Murasame rests one hand behind her head on the shrine roof and reaches the other toward passing clouds, two spirit flames beside her. Clear skylight meets the warm gray reflected light from the roof tiles.",
+    "promptProse": "Framed horizontally in an airy wide full-body shot high atop the curved blue-gray tiles of the shrine main roof, Murasame reclines lazily on her side barefoot with one hand tucked behind her head and the other reaching playfully toward drifting white clouds, two small spirit wisps floating beside her. Clear afternoon skylight and warm tile reflections brighten the tranquil scene.",
     "promptTokens": [
+      "shrine roof",
+      "curved blue-gray roof tiles",
+      "reclining on side",
       "barefoot",
-      "on side",
-      "reaching",
-      "spirit fire",
-      "roof tiles",
-      "clouds",
+      "one hand behind head",
+      "reaching hand toward sky",
+      "looking up",
+      "carefree peaceful smile",
+      "floating spirit flames",
+      "blue sky",
+      "fluffy white clouds",
+      "afternoon",
+      "clear bright skylight",
+      "warm roof tile reflections",
       "wide shot",
-      "reclining",
-      "hand behind head",
-      "spirit flames",
-      "skylight"
+      "full body",
+      "depth of field"
     ],
     "recommendedSize": "1536x1152",
     "sceneTags": [
@@ -63,6 +69,6 @@
       "red hair ribbon",
       "senren banka"
     ],
-    "animaCaption": "One hand rests behind her head as the other reaches toward the clouds."
+    "animaCaption": "In a wide horizontal full-body shot atop curved shrine roof tiles, she reclines barefoot on her side with one hand behind her head and the other reaching toward drifting clouds beside two floating spirit flames."
   }
 }

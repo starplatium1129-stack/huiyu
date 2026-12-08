@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_mountain_terrace",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19093,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-08T11:55:00.000Z",
   "data": {
     "id": "arcane_arknights_mountain_terrace",
     "characterId": "arcane_arknights",
@@ -14,7 +14,7 @@
     "location": "宏山应龙关外围石台",
     "timeOfDay": "清晨",
     "lighting": "清冷柔和的阴天高地散射光与雾气轮廓光",
-    "camera": "cowboy shot",
+    "camera": "atmospheric three-quarter cowboy shot on misty highland stone terrace in cool morning wind",
     "mood": "冷峻克制",
     "description": "山雾在青石栏杆外缓慢翻涌，李织烟一袭黑衣青衬的应龙特勤长外套被山风掀起衣角。她收起望向北部禁区方向的视线，微微侧身看过来，眉心细长的红印在冷白晨雾间显得格外清晰——「风势稳了。你若随行，便跟紧我的步距。」",
     "outfitId": "standard",
@@ -32,19 +32,27 @@
       "overcast"
     ],
     "promptTokens": [
-      "cowboy shot",
+      "stone mountain terrace",
+      "carved stone railing",
+      "misty mountain peaks",
       "standing",
+      "turning slightly",
       "looking at viewer",
-      "calm composed expression",
-      "misty mountain stone terrace",
-      "distant mountain peaks",
-      "flowing coat in wind",
-      "soft overcast daylight",
-      "atmospheric mist"
+      "calm composed gaze",
+      "mountain wind",
+      "flowing coat",
+      "windblown hair",
+      "early morning",
+      "thick mountain mist",
+      "overcast highland light",
+      "cool rim light",
+      "cowboy shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing composed upon a mist-shrouded stone mountain terrace with cool wind lifting her dark tactical coat and aqua-tipped ponytail, Arcane looks calmly toward the viewer under soft overcast highland light.",
-    "animaCaption": "She stands composed on the misty stone terrace as mountain wind lifts her long coat and ponytail.",
+    "promptProse": "Framed in a crisp three-quarter cowboy shot at the edge of a weathered stone mountain terrace above churning valley clouds, Arcane turns slightly toward the viewer with a cool, composed gaze as highland wind lifts the hem of her long dark coat and ponytail. Soft overcast morning light and atmospheric mist carve clean silvery rim light along her silhouette.",
+    "animaCaption": "In a three-quarter cowboy shot on a misty highland stone terrace, she stands turning calmly toward the viewer as mountain wind lifts her long coat and ponytail in cool overcast morning light.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

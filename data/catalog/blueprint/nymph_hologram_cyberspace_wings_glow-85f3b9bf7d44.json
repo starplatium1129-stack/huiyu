@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_hologram_cyberspace_wings_glow",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2791,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-06T12:10:27.269121300+00:00",
+  "updatedAt": "2026-12-08T13:15:00.000Z",
   "data": {
     "id": "nymph_hologram_cyberspace_wings_glow",
     "characterId": "nymph",
@@ -17,26 +17,42 @@
     "action": "悬浮于数据空间中央，纤细双手在多层环形全息屏幕上飞速操作，七彩透明光翼璀璨闪耀",
     "timeOfDay": "虚拟空间",
     "lighting": "全息数据流散发的幽蓝与浅绿荧光，光翼折射出绚丽彩虹虹彩",
-    "camera": "动态俯瞰中景，科技感与科幻空灵感拉满",
+    "camera": "dynamic slightly high medium shot inside neon cyberspace core framing rainbow wings and holographic rings",
     "mood": "空灵神秘，超凡科技",
     "promptProse": "Nymph hovers weightlessly inside the ethereal neon-blue void of a virtual cyberspace core, operating complex electronic warfare systems. Her delicate white Angeloid collar and armor pieces shine against glowing data streams, while her crystalline Paradise Song wings cast an iridescent rainbow luster across circular holographic monitors. Her small hands move with superhuman speed across glowing green glyphs with intense focus.",
     "promptTokens": [
-      "angeloid battle armor",
-      "white bodysuit",
-      "gold collar",
+      "virtual cyberspace core",
+      "neon blue void",
+      "floating in midair",
       "rainbow holographic wings",
-      "floating in digital space",
-      "touching holographic screens",
+      "operating holographic screens",
       "circular data rings",
-      "neon cyberspace",
-      "blue and green code stream",
-      "concentrated expression"
+      "glowing green glyphs",
+      "focused expression",
+      "looking ahead",
+      "cyan green code stream",
+      "iridescent wing glow",
+      "volumetric cyber light",
+      "slightly high angle",
+      "medium shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Floating in the luminous cyber domain, Nymph manipulates ringed holographic screens as her rainbow wings shimmer brilliantly.",
+    "animaCaption": "In a dynamic slightly high medium shot inside a neon-blue cyberspace void, she floats operating circular holographic screens with intense focus as her rainbow translucent wings shimmer.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "sceneTags": [
+      "cyberspace",
+      "holograms",
+      "floating",
+      "rainbow_wings",
+      "data_rings",
+      "focused",
+      "neon_glow",
+      "slightly_high_angle",
+      "medium_shot"
+    ]
   }
 }

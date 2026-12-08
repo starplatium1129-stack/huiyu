@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 95,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-08T12:55:00.000Z",
   "data": {
     "id": "tobiichi_origami_sfw_b6_06",
     "title": "鸢一折纸 · 夏日祭的射击摊",
@@ -16,7 +16,7 @@
     "action": "双手将赢来的玩偶递向画外同行者，软木弹玩具枪平放在射击摊柜台上",
     "timeOfDay": "傍晚或夜间",
     "lighting": "lantern",
-    "camera": "medium shot",
+    "camera": "charming eye-level medium shot before lantern-lit summer festival shooting stall",
     "mood": "自然日常",
     "sceneTags": [
       "festival",
@@ -31,17 +31,24 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She offers the won toy toward the offscreen viewer in both hands with a composed expression, the cork rifle resting on the lantern-lit stall counter.",
+    "promptProse": "Framed in a charming eye-level medium shot before a lantern-lit summer festival shooting stall stacked with prizes, Origami stands with the cork rifle laid neatly on the counter, extending a newly won plush toy toward the viewer with both hands and an utterly composed, deadpan expression. Warm paper lanterns cast cheerful golden glow across the night stall.",
     "promptTokens": [
-      "short hair",
-      "stuffed animal",
-      "festival",
-      "lantern",
-      "medium shot",
-      "offering toy",
+      "summer festival",
+      "shooting game stall",
+      "prize shelves",
+      "cork rifle on counter",
+      "standing",
+      "offering stuffed plush toy",
       "both hands",
-      "composed expression",
-      "lantern light"
+      "looking at viewer",
+      "deadpan composed expression",
+      "night",
+      "hanging paper lanterns",
+      "warm festival lantern glow",
+      "colorful night bokeh",
+      "medium shot",
+      "eye level",
+      "depth of field"
     ],
     "negativeTokens": [
       "rifle in hands"
@@ -54,6 +61,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The cork rifle stays on the stall counter below the offered toy."
+    "animaCaption": "In an eye-level medium shot before a lantern-lit festival shooting stall, she stands with a cork rifle on the counter offering a won plush toy with both hands and a calm deadpan expression in warm lantern glow."
   }
 }

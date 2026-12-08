@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_swimsuit_pool",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 903,
   "createdAt": null,
-  "updatedAt": "2026-11-08T06:08:54.590238100+00:00",
+  "updatedAt": "2026-12-08T13:05:00.000Z",
   "data": {
     "action": "披薄纱外套站在池边",
     "adult": false,
@@ -26,17 +26,24 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sfw_private_pool_onepiece",
-    "promptProse": "Resting her forearms along the edge of a rooftop infinity pool at sunset, Rio gazes calmly out across the city skyline. Gentle ripples in the water catch the pink and amber twilight sky reflecting off surrounding glass towers.",
+    "promptProse": "Framed from a slightly low medium angle beside a sunlit private swimming pool on a clear summer day, Rio stands poised at the tiled edge with a sheer cover-up draped over her black one-piece swimsuit, gazing calmly down at the turquoise water with narrowed, calculating crimson eyes. Bright summer sunlight and shimmering pool reflections flicker across her cover-up.",
     "promptTokens": [
-      "in pool",
-      "leaning on pool edge",
-      "infinity pool",
-      "sunset sky",
-      "city skyline in background",
+      "private swimming pool",
+      "poolside",
+      "standing by pool edge",
+      "sheer cover-up",
+      "looking down at water",
+      "narrowed calculating eyes",
+      "subtle composed smile",
+      "summer breeze",
+      "clear turquoise water",
       "water reflections",
-      "evening light",
-      "calm expression",
-      "medium shot"
+      "summer daytime",
+      "bright sunlight",
+      "shimmering pool caustics",
+      "medium shot",
+      "slightly low angle",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "All",
@@ -49,6 +56,6 @@
     ],
     "timeOfDay": "白天",
     "title": "调月莉音 · 私人泳池边的缜密思考",
-    "animaCaption": "She studies the pool water as reflections flicker across her cover-up."
+    "animaCaption": "From a slightly low medium angle beside a sunlit private pool, she stands at the tiled edge in a sheer cover-up over her swimsuit studying the clear turquoise water as bright summer reflections flicker."
   }
 }

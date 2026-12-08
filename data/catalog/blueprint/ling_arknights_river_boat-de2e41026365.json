@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_river_boat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 654,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "action": "倚舫栏对月举盏吟诗",
-    "camera": "wide shot",
+    "camera": "atmospheric wide three-quarter shot at riverboat bow framing moonlit water and raised cup",
     "category": "泰拉自然",
     "characterId": "ling_arknights",
     "description": "月夜下的江面浮光跃金，一艘描金画舫缓缓行于水上。令倚在舫头凭栏，素白羽衣的衣摆浸着水光，提着一只酒盏遥遥对月。江风送来她低低的吟诵——「醉后不知天在水，满船清梦压星河。」",
@@ -19,17 +19,25 @@
       "daylight"
     ],
     "outfitId": "zhuoying",
-    "promptProse": "Leaning one forearm on the boat railing, she raises the wine cup in her other hand toward the moon, cabin lanterns warming the folds beside the silver river.",
+    "promptProse": "Framed in a poetic wide three-quarter shot at the gilded bow of a night riverboat, Ling leans one forearm along the carved wooden railing and lifts a shallow wine cup toward the moon with a tranquil smile. Warm golden lantern light from the cabin kisses her flowing sleeves against the silver moonlit river ripples.",
     "promptTokens": [
-      "wine cup",
-      "leaning",
-      "railing",
-      "boat",
-      "river",
-      "moonlight",
+      "river boat",
+      "wooden railing",
+      "leaning forward",
       "forearm on railing",
+      "holding wine cup",
       "raising cup",
-      "lantern light"
+      "looking up",
+      "serene smile",
+      "night",
+      "moonlight",
+      "river",
+      "shimmering water",
+      "warm cabin lanterns",
+      "silver reflections",
+      "wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sceneTags": [
@@ -43,6 +51,6 @@
     ],
     "timeOfDay": "月夜",
     "title": "令 · 江上画舫夜航",
-    "animaCaption": "One forearm rests on the rail as she lifts the wine cup toward the moon."
+    "animaCaption": "In a wide three-quarter shot at a moonlit riverboat bow, she leans one forearm on the carved railing and lifts a wine cup toward the moon between warm cabin lanterns and silver water ripples."
   }
 }

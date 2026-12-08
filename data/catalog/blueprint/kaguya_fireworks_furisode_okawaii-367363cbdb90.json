@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaguya_fireworks_furisode_okawaii",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1394,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-08T12:20:00.000Z",
   "data": {
     "action": "穿深红振袖回眸浅笑，红瞳倒映金色烟花，广袖随风轻扬",
     "adult": false,
@@ -25,16 +25,24 @@
     "mood": "傲娇破防、心动名场面",
     "negativeTokens": [],
     "outfitId": "festive_furisode_kimono",
-    "promptProse": "Kaguya looks back toward her companion on the river steps, her wide sleeves moving in the breeze. Gold fireworks catch in her red eyes and scatter across the river behind them.",
+    "promptProse": "Captured in an iconic eye-level close-up on the stone riverside steps of Kyoto at night, Kaguya turns gracefully over her shoulder with her wide furisode sleeves stirring in the evening breeze, curving her lips into a cool, knowing smirk as golden fireworks burst across the sky and shimmer in her crimson eyes and the dark river behind.",
     "promptTokens": [
+      "kyoto riverside steps",
+      "night river",
+      "standing",
       "looking back",
-      "smile",
-      "fireworks",
-      "river",
+      "looking at viewer",
+      "cool amused smirk",
+      "half-lidded eyes",
+      "wide kimono sleeves",
+      "night breeze",
+      "summer night",
+      "golden fireworks in sky",
+      "firework reflections in eyes",
+      "shimmering river reflections",
       "close-up",
-      "wind",
-      "night",
-      "water reflection"
+      "eye level",
+      "depth of field"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "SFW",
@@ -52,6 +60,6 @@
     "timeOfDay": "夏夜",
     "title": "四宫辉夜 · 烟花振袖的回眸宣告",
     "compositionIntent": "group",
-    "animaCaption": "Her wide sleeves move in the breeze above the river steps."
+    "animaCaption": "In an eye-level close-up on moonlit riverside steps at night, she turns back over her shoulder with wide sleeves stirring and a cool knowing smirk as golden fireworks reflect in her eyes and the river."
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1706,
   "createdAt": null,
-  "updatedAt": "2026-10-26T09:10:15.020Z",
+  "updatedAt": "2026-12-08T11:42:00.000Z",
   "data": {
     "id": "maomao_sfw_b9_02",
     "title": "猫猫 · 晒架上的最后一缕日光",
@@ -16,7 +16,7 @@
     "action": "发现竹筛边的瓢虫后停手，耐心等它爬开。",
     "timeOfDay": "evening",
     "lighting": "soft reflected late-afternoon light",
-    "camera": "medium shot",
+    "camera": "quiet three-quarter medium shot in herb courtyard catching evening light on bamboo sieve",
     "mood": "自然日常",
     "sceneTags": [
       "courtyard",
@@ -29,16 +29,24 @@
       "sunset",
       "medium_shot"
     ],
-    "promptProse": "She holds the empty bamboo sieve still with both hands, watching the ladybird at its rim in the soft late-afternoon light.",
+    "promptProse": "Framed in a quiet three-quarter medium shot beside the herb drying racks of the apothecary courtyard at dusk, Maomao pauses with both hands holding an empty woven bamboo sieve completely still, watching a tiny ladybug perched on its rim with gentle curiosity. Soft reflected late-afternoon gold warms the courtyard wood and her face.",
     "promptTokens": [
-      "bamboo sieve",
-      "ladybug",
       "courtyard",
-      "holding sieve",
+      "herb drying rack",
+      "standing",
+      "holding bamboo sieve",
       "both hands",
-      "ladybird",
-      "focused",
-      "afternoon light"
+      "ladybug",
+      "looking down",
+      "curious gentle expression",
+      "evening",
+      "late afternoon sunlight",
+      "warm golden light",
+      "soft shadows",
+      "wooden rack",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
@@ -49,6 +57,6 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands hold the empty sieve still beneath the ladybird."
+    "animaCaption": "In a three-quarter medium shot in the apothecary courtyard, she stands holding an empty bamboo sieve still with both hands, watching a ladybug on its rim in soft late-afternoon golden light."
   }
 }

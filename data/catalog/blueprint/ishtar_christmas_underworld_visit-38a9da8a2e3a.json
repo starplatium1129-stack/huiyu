@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ishtar_christmas_underworld_visit",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 257,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-08T12:12:00.000Z",
   "data": {
     "id": "ishtar_christmas_underworld_visit",
     "title": "伊什塔尔 · 冥界圣诞的来访",
@@ -15,7 +15,7 @@
     "action": "礼物袋放在脚边，双手递出包装好的礼盒，红瞳别向一边",
     "timeOfDay": "圣诞夜",
     "lighting": "冥界幽蓝雪光与礼物缎带的暖金",
-    "camera": "full-body shot",
+    "camera": "atmospheric three-quarter full-body shot on blue-lit snowy plain framing bashful gift offering",
     "mood": "姐妹情谊、傲娇送礼",
     "sceneTags": [
       "underworld_snowfield",
@@ -29,17 +29,23 @@
       "blue_snow_light",
       "medium_shot"
     ],
-    "promptProse": "She offers the wrapped gift toward the viewer with both hands, looking bashfully aside; the sack of presents rests at her feet on the blue-lit snow.",
+    "promptProse": "Framed in a charming three-quarter full-body shot across the quiet blue-lit snowfield of the underworld on Christmas night, Ishtar stands with a bulging sack of presents resting at her feet, thrusting a ribbon-wrapped gift box forward with both gloved hands while looking bashfully aside with a flustered tsundere blush. Cool eerie blue snow glow contrasts with warm golden ribbon highlights.",
     "promptTokens": [
-      "gift box",
-      "looking away",
-      "snow",
-      "christmas",
-      "full body",
+      "snowy underworld plain",
+      "falling snow",
+      "gift sack on snow",
+      "standing",
+      "offering wrapped gift box",
       "both hands",
-      "bashful",
-      "gift sack",
-      "blue light"
+      "red ribbon",
+      "looking away",
+      "bashful tsundere blush",
+      "christmas night",
+      "cool blue snow glow",
+      "warm golden ribbon highlights",
+      "full body",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable gift labels"
@@ -54,6 +60,6 @@
       "daily",
       "story"
     ],
-    "animaCaption": "She offers the gift while the sack of presents rests at her feet."
+    "animaCaption": "In a three-quarter full-body shot on a blue-lit underworld snowfield, she stands beside a gift sack offering a wrapped Christmas box with both hands while looking bashfully aside in cool blue snow light."
   }
 }
