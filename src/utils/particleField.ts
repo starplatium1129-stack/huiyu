@@ -339,13 +339,13 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
         gl.uniform4f(boundsUniform, x / dpr, y / dpr, right / dpr, bottom / dpr)
         gl.uniform4f(paintUniform, color[0], color[1], color[2], alpha)
         gl.blendEquation(gl.FUNC_ADD)
-        gl.blendFuncSeparate(gl.ONE, style.darkTheme ? gl.ONE_MINUS_SRC_COLOR : gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+        gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }
       groups.forEach((_, i) => { if (outlines[i]) drawGroup(i, 1, under, LIGHT_PARTICLE_EDGE_ALPHA) })
       if (!style.darkTheme) groups.forEach((_, i) => drawGroup(i, 2, under, LIGHT_PARTICLE_TAIL_ALPHA))
-      groups.forEach((_, i) => drawGroup(i, 3, colors[i], .32))
-      groups.forEach((_, i) => drawGroup(i, 0, colors[i], style.darkTheme ? .88 : 1))
+      groups.forEach((_, i) => drawGroup(i, 3, colors[i], .34))
+      groups.forEach((_, i) => drawGroup(i, 0, colors[i], style.darkTheme ? .96 : 1))
       gl.disable(gl.SCISSOR_TEST)
       return true
     },

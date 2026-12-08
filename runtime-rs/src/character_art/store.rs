@@ -222,26 +222,36 @@ pub(super) fn save(config: &Config, mut body: Value, cancel: &CancellationToken)
                     .open(staged.path().join(name))?;
                 out.write_all(&bytes)?;
                 out.sync_all()?;
-            } else if !disk(fs::with_file(&directory.join(name), false, |file, _| {
-                let mut remaining = bytes.as_ref();
-                let mut matches = true;
-                let mut buffer = [0_u8; 64 * 1024];
-                // Finish reading so I/O and identity errors precede mismatch.
-                loop {
-                    let count = match file.read(&mut buffer) {
-                        Ok(0) => break,
-                        Ok(count) => count,
-                        Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
-                        Err(error) => return Err(error.into()),
-                    };
-                    matches &= remaining.starts_with(&buffer[..count]);
-                    remaining = remaining.get(count..).unwrap_or(&[]);
+            } else {
+                let target = directory.join(name);
+                let matches = disk(fs::with_file(&target, false, |file, _| {
+                    let mut remaining = bytes.as_ref();
+                    let mut matches = true;
+                    let mut buffer = [0_u8; 64 * 1024];
+                    // Finish reading so I/O and identity errors precede mismatch.
+                    loop {
+                        let count = match file.read(&mut buffer) {
+                            Ok(0) => break,
+                            Ok(count) => count,
+                            Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+                            Err(error) => return Err(error.into()),
+                        };
+                        matches &= remaining.starts_with(&buffer[..count]);
+                        remaining = remaining.get(count..).unwrap_or(&[]);
+                    }
+                    Ok(matches && remaining.is_empty())
+                }))?
+                .unwrap_or(false);
+                if !matches {
+                    if name == "particles.json"
+                        && disk(fs::read_limited(&target, false, Some(16 * 1024 * 1024)))?
+                            .is_some_and(|old| derive::particles_need_upgrade(&old))
+                    {
+                        atomic_replace_file(&target, &bytes)?;
+                    } else {
+                        return Err(corrupt());
+                    }
                 }
-                Ok(matches && remaining.is_empty())
-            }))?
-            .unwrap_or(false)
-            {
-                return Err(corrupt());
             }
             hashes[name] = derive::hash(&bytes).into();
             check(cancel, started)?;
@@ -260,6 +270,75 @@ pub(super) fn save(config: &Config, mut body: Value, cancel: &CancellationToken)
     disk(fs::write_json(&root.join("manifest.json"), &manifest))?;
     Ok(manifest)
 }
+fn atomic_replace_file(path: &Path, bytes: &[u8]) -> Result<()> {
+    let parent = path.parent().ok_or_else(corrupt)?;
+    let mut temp = tempfile::Builder::new()
+        .prefix(".particles-")
+        .tempfile_in(parent)?;
+    temp.write_all(bytes)?;
+    temp.as_file().sync_all()?;
+    temp.persist(path).map_err(|_| corrupt())?;
+    disk(fs::sync(parent))?;
+    Ok(())
+}
+
+/// Lazily upgrade pre-v2 custom particle clouds (4-bit bins, no feathering) from the stored
+/// portrait.png so existing custom portraits immediately match built-in k-means + feathered quality.
+fn upgrade_particles_in_place(root: &Path, id: &str, revision: &str) -> Result<Option<(Vec<u8>, String)>> {
+    let Ok(_lock) = lock(root) else {
+        return Ok(None);
+    };
+    let mut manifest = read(root)?;
+    let Some(entry) = manifest["entries"].get(id).cloned() else {
+        return Ok(None);
+    };
+    if entry["revision"] != revision {
+        return Ok(None);
+    }
+    let directory = root.join(id).join(revision);
+    let particles_path = directory.join("particles.json");
+    let current_particles =
+        disk(fs::read_limited(&particles_path, false, Some(16 * 1024 * 1024)))?
+            .ok_or_else(corrupt)?;
+    let expected_particles_hash = entry["hashes"]["particles.json"]
+        .as_str()
+        .ok_or_else(corrupt)?;
+    if derive::hash(&current_particles) != expected_particles_hash {
+        return Err(corrupt());
+    }
+    if !derive::particles_need_upgrade(&current_particles) {
+        return Ok(Some((
+            current_particles,
+            format!("W/\"{expected_particles_hash}\""),
+        )));
+    }
+    let portrait_path = directory.join("portrait.png");
+    let portrait_bytes =
+        disk(fs::read_limited(&portrait_path, false, Some(140 * 1024 * 1024)))?
+            .ok_or_else(corrupt)?;
+    let expected_portrait_hash = entry["hashes"]["portrait.png"]
+        .as_str()
+        .ok_or_else(corrupt)?;
+    if derive::hash(&portrait_bytes) != expected_portrait_hash {
+        return Err(corrupt());
+    }
+    let image = image::load_from_memory_with_format(&portrait_bytes, image::ImageFormat::Png)
+        .map_err(|_| corrupt())?;
+    let upgraded = derive::build_particles(id, revision, &image, None, None)?;
+    let new_hash = derive::hash(&upgraded);
+    atomic_replace_file(&particles_path, &upgraded)?;
+    manifest["entries"][id]["hashes"]["particles.json"] = new_hash.clone().into();
+    manifest["version"] = derive::hash(uuid::Uuid::new_v4().as_bytes()).into();
+    disk(fs::write_json(&root.join("manifest.json"), &manifest))?;
+    if let Some(post_stamp) = stamp_of(&particles_path)? {
+        VERIFIED_ASSETS
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .put(particles_path, (post_stamp, new_hash.clone()));
+    }
+    Ok(Some((upgraded.to_vec(), format!("W/\"{new_hash}\""))))
+}
+
 pub(super) enum AssetResponse {
     NotModified { etag: String },
     Body { bytes: Vec<u8>, mime: &'static str, etag: String },
@@ -317,7 +396,18 @@ pub(super) fn asset_conditional(
     if expected_hash != derive::hash(&bytes) {
         return Err(corrupt());
     }
-    if let Some(post_stamp) = stamp_of(&path)?
+    if file == "particles.json" && derive::particles_need_upgrade(&bytes) {
+        if let Some((upgraded_bytes, upgraded_etag)) = upgrade_particles_in_place(root, id, revision)? {
+            if etag_matches(if_none_match, &upgraded_etag) {
+                return Ok(AssetResponse::NotModified { etag: upgraded_etag });
+            }
+            return Ok(AssetResponse::Body {
+                bytes: upgraded_bytes,
+                mime: "application/json",
+                etag: upgraded_etag,
+            });
+        }
+    } else if let Some(post_stamp) = stamp_of(&path)?
         && post_stamp == current_stamp
     {
         VERIFIED_ASSETS

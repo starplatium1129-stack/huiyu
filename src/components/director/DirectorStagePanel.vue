@@ -1,7 +1,21 @@
 <template>
   <!-- stage-slot：col-center 的画布槽位锚点（layout.css 以它固定中栏排序首位） -->
   <div class="stage-slot">
-    <div class="canvas-heading"><div><ArchiveIcon name="image" /><strong>{{ shownPreview ? '采样预览' : displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong><span v-if="sceneTitle && !displayResultUrl && !shownPreview">场景参考</span></div><button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button></div>
+    <div class="canvas-heading">
+      <div>
+        <ArchiveIcon name="image" />
+        <strong>{{ shownPreview ? '采样预览' : displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong>
+        <span v-if="sceneTitle && !displayResultUrl && !shownPreview && !stageStatus">场景参考</span>
+        <Transition name="stage-feedback">
+          <p v-if="stageStatus" class="stage-generation-feedback" :data-stopping="stopping || undefined"
+            :role="generationBusy ? undefined : 'status'" :aria-hidden="generationBusy || undefined">
+            <ArchiveIcon :name="stopping ? 'stop' : generationBusy ? 'spark' : 'image'" />
+            <span>{{ stageStatus }}</span>
+          </p>
+        </Transition>
+      </div>
+      <button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button>
+    </div>
     <Transition name="stage-beam">
       <BorderBeam v-if="showActivity && texturesEnabled" class="canvas-generation-beam"
         :duration="8.8" :border-width="1.1" color-variant="dual" :glow="true" border-radius="var(--r-xl)" />
@@ -79,18 +93,12 @@
     </section>
     </Transition>
 
-    <div v-if="texturesEnabled && showActivity && !shownPreview && !stopping && !retryingResult && !coveringResult" class="stage-generation-orbit">
-      <GenerationParticles :progress="stageProgress" />
-    </div>
-    <img v-if="shownPreview && !inpaintCompareActive" :src="shownPreview" decoding="async" class="stage-live-preview" alt="" />
-
-    <Transition name="stage-feedback">
-      <div v-if="stageStatus" class="stage-generation-feedback" :data-stopping="stopping || undefined"
-        :role="generationBusy ? undefined : 'status'" :aria-hidden="generationBusy || undefined">
-        <ArchiveIcon :name="stopping ? 'stop' : generationBusy ? 'spark' : 'image'" />
-        <span>{{ stageStatus }}</span>
+    <Transition name="stage-beam">
+      <div v-if="texturesEnabled && showParticles && !shownPreview && !stopping && !retryingResult && !coveringResult" class="stage-generation-orbit">
+        <GenerationParticles :progress="stageProgress" />
       </div>
     </Transition>
+    <img v-if="shownPreview && !inpaintCompareActive" :src="shownPreview" decoding="async" class="stage-live-preview" alt="" />
 
     <!-- Result image -->
     <div v-if="displayResultUrl" class="result-image-wrap archive-canvas" :class="{ 'is-error': failedResultUrl === displayResultUrl }">
@@ -288,12 +296,14 @@ const stopping = computed(() => props.generation.phase === 'cancelling')
 const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
   : waitingForResult.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
 const activityNeeded = computed(() => !stopping.value && !retryingResult.value && (props.generationBusy || waitingForResult.value))
-// Show the task immediately. A quick transition should not flash the particle loop.
+// Show the outer activity beam quickly; hold center particles longer so fast live previews do not flash them.
 const showActivity = ref(false)
+const showParticles = ref(false)
 watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanup) => {
-  if (!visible) { showActivity.value = false; return }
-  const timer = setTimeout(() => { showActivity.value = true }, 180)
-  onCleanup(() => clearTimeout(timer))
+  if (!visible) { showActivity.value = false; showParticles.value = false; return }
+  const beamTimer = setTimeout(() => { showActivity.value = true }, 180)
+  const particleTimer = setTimeout(() => { showParticles.value = true }, 420)
+  onCleanup(() => { clearTimeout(beamTimer); clearTimeout(particleTimer) })
 }, { immediate: true, flush: 'sync' })
 const stageProgress = computed(() => waitingForResult.value ? null : props.generation.progress)
 const tiltEnabled = ref(true)

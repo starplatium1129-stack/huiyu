@@ -32,13 +32,14 @@
     opacity:0;
   }
   .pb .stage-generation-feedback {
-    position:absolute; inset:auto var(--s-4) var(--s-4); z-index:calc(var(--z-raised) + 2); margin-inline:auto; inline-size:fit-content;
-    display:flex; align-items:center; gap:var(--s-2); padding:var(--s-2) var(--s-3);
-    border:1px solid var(--border-soft); border-radius:var(--r-md);
-    background:var(--bg-elevated); color:var(--text-secondary); font-size:var(--fs-label-xs); pointer-events:none;
+    margin:0; min-width:0; display:inline-flex; align-items:center; gap:var(--s-1);
+    padding-left:var(--s-2); border-left:1px solid var(--border-soft);
+    color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; font-variant-numeric:tabular-nums;
   }
-  .pb .stage-generation-feedback span { overflow-wrap:anywhere; }
-  .pb .stage-generation-feedback[data-stopping] .archive-icon { color:var(--danger-text); }
+  .pb .stage-generation-feedback .archive-icon { width:12px; height:12px; flex:none; opacity:.72; }
+  .pb .stage-generation-feedback span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pb .stage-generation-feedback[data-stopping] { color:var(--text-secondary); }
+  .pb .stage-generation-feedback[data-stopping] .archive-icon { color:var(--danger-text); opacity:1; }
   @media (prefers-reduced-motion: reduce) {
     :root:not([data-motion='full']) .pb .stage-swap-leave-active { transition:opacity var(--motion-hover) var(--ease-out); }
   }
@@ -122,7 +123,6 @@
   .pb.atelier-workspace .stage-idle-guide .atelier-canvas-illustration,.pb.atelier-workspace .scene-reference-label { display:none; }
   .pb.atelier-workspace .stage-content { padding:var(--s-2) var(--s-3); }
   .pb.atelier-workspace .stage-content:has([role="alert"],[role="status"],.stage-quick-actions:focus-within) { justify-content:safe center; overflow-y:auto; }
-  .pb .stage-generation-feedback { bottom:var(--s-2); }
 }
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) .pb.atelier-workspace .stage-swap-leave-active { transition-duration:var(--motion-press); }

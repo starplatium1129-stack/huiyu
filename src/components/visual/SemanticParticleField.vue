@@ -217,10 +217,9 @@ function setShape(animate = true) {
     const sample = samplePortraitPoints(portraitCloud, count, width, height)
     shape = sample.points
     sampling.value = { count: shape.length, spacing: sample.spacing, quality: qualityScale }
-    // 统一点径 = 0.3×点距（2026-08-16 对齐参考实现 CONFIG.particleSize=3 /
-    // samplingStep=5 ≈ 0.3×间距）：点与点之间保留清晰负空间，还原点阵网格
-    // 空气感；此前 0.55× 点径让网点粘连成「位图」，失掉离散点阵质感。
-    portraitRadii = portraitPaints.map(() => sample.spacing * 0.3)
+    // 统一点径 = 0.37×点距（面积占空比 ~43%，保留约 26% 清晰点间负空间）：
+    // 既维持离散点阵的空气感，又让原图的五官、发色与红丝带色彩足够饱满可读。
+    portraitRadii = portraitPaints.map(() => sample.spacing * 0.37)
   } else {
     shape = createParticleShape(props.shape, count)
   }

@@ -24,9 +24,9 @@ export function preferredParticleCount(options: {
   return Math.round(count * (reduceMotion && !reference ? 1 : (reference ? 1 : quality) * (lowEffects ? 0.65 : 1)))
 }
 
-export const LIGHT_PARTICLE_SCALE = 1.32
+export const LIGHT_PARTICLE_SCALE = 1.06
 export const PARTICLE_EDGE_SCALE = 1.08
-export const LIGHT_PARTICLE_EDGE_ALPHA = .38
+export const LIGHT_PARTICLE_EDGE_ALPHA = .24
 export const LIGHT_PARTICLE_TAIL_ALPHA = .16
 
 export interface ParticleBodyPoint {
@@ -71,13 +71,11 @@ export function drawParticleBody(ctx: CanvasRenderingContext2D, particles: reado
   }
   ctx.lineCap = 'round'
   if (paints) {
-    ctx.globalCompositeOperation = darkTheme ? 'screen' : 'source-over'
+    ctx.globalCompositeOperation = 'source-over'
     if (shadowPaths) {
-      ctx.globalCompositeOperation = 'source-over'
       ctx.globalAlpha = LIGHT_PARTICLE_EDGE_ALPHA
       ctx.fillStyle = underColor
       shadowPaths.forEach((path) => { if (path) ctx.fill(path) })
-      ctx.globalCompositeOperation = darkTheme ? 'screen' : 'source-over'
     }
     if (!darkTheme) {
       ctx.globalAlpha = LIGHT_PARTICLE_TAIL_ALPHA
@@ -86,17 +84,16 @@ export function drawParticleBody(ctx: CanvasRenderingContext2D, particles: reado
       tailPaths.forEach((path) => ctx.stroke(path))
     }
     paints.forEach((color, index) => {
-      ctx.globalAlpha = .32
+      ctx.globalAlpha = .34
       ctx.strokeStyle = color
       ctx.lineWidth = 1.4
       ctx.stroke(tailPaths[index])
     })
-    ctx.globalAlpha = darkTheme ? .88 : 1
+    ctx.globalAlpha = darkTheme ? .96 : 1
     paints.forEach((color, index) => {
       ctx.fillStyle = color
       ctx.fill(paths[index])
     })
-    ctx.globalCompositeOperation = 'source-over'
   } else {
     ctx.globalAlpha = .28
     ctx.strokeStyle = palette.primary

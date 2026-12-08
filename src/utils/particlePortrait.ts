@@ -3,22 +3,27 @@ import { characterArtEntry, characterArtRevision } from '../platform/characterAr
 import type { ParticlePoint } from './particleField.ts'
 import { isPopularPortraitPending } from './popularPortraitSource.ts'
 
-/** Fit the source tones to the stage while keeping their order and hue. */
+/** Fit the source tones to the stage while preserving dynamic range and vivid hues. */
 export function portraitParticleColor(hex: string, theme: 'dark' | 'light'): string {
   const match = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
   if (!match) return hex
   const [r, g, b] = [0, 2, 4].map(offset => parseInt(match[1].slice(offset, offset + 2), 16) / 255)
   const tone = r * .2126 + g * .7152 + b * .0722
-  // Lift shadows on the dark stage and turn pale tones into readable ink on paper.
-  // A continuous ramp keeps adjacent shades distinct at both ends of the palette.
-  const target = theme === 'dark' ? .46 + .52 * tone : .08 + .44 * tone
-  const chroma = [r - tone, g - tone, b - tone]
+  // Keep full tonal contrast so eyes, hair shadows, and ribbons stay legible on both stages:
+  // dark lifts only deep shadows slightly above the backdrop; light gently trims pure white
+  // so highlights read on paper without muddying pastel hues.
+  const target = theme === 'dark'
+    ? .18 + .80 * (tone ** .90)
+    : .08 + .76 * (tone ** 1.08)
+  // Compensate for the background gap between discrete dots by boosting chroma before gamut fit.
+  const chromaBoost = theme === 'dark' ? 1.24 : 1.28
+  const chroma = [(r - tone) * chromaBoost, (g - tone) * chromaBoost, (b - tone) * chromaBoost]
   let saturation = 1
   for (const delta of chroma) {
     if (delta > 0) saturation = Math.min(saturation, (1 - target) / delta)
     else if (delta < 0) saturation = Math.min(saturation, -target / delta)
   }
-  return `#${chroma.map(delta => Math.round(255 * (target + delta * saturation))
+  return `#${chroma.map(delta => Math.round(255 * Math.min(1, Math.max(0, target + delta * saturation)))
     .toString(16).padStart(2, '0')).join('')}`
 }
 
