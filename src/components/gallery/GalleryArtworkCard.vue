@@ -4,9 +4,9 @@
   :class="{ 'artwork-pending': confirmingDelete, 'artwork-deleting': deleting, 'artwork-selectable': selectionMode, 'artwork-selected': selectionMode && selected }"
   :data-card-id="String(item.id)"
   data-reveal :data-reveal-key="`artwork:${item.id}`"
-  :data-thumb-ready="thumbLoaded"
+  :data-thumb-ready="thumbLoaded" :data-tools-hover="toolsHovered || undefined"
   :style="{ '--art-ratio': String(ratio) }"
-  @pointerenter="toolsHovered = $event.pointerType !== 'touch'" @pointerleave="toolsHovered = false"
+  @pointerenter="showTools" @pointerleave="hideToolsSoon" @pointercancel="clearTools"
   @focusin="toolsFocused = true" @focusout="toolsFocused = false"
 >
   <StudioCheckbox v-if="selectionMode" ref="artworkCheckbox" class="artwork-check"
@@ -115,7 +115,7 @@
 
 <script setup lang="ts">
 import type { ArtworkRecord } from '@/types/artwork'
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, shallowRef, watch } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
@@ -125,6 +125,7 @@ import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
 import { artworkContinueTarget, readStoryOrigin, storyOriginRoute } from '@/utils/artworkNavigation'
 import { useOpacityLeave } from '@/composables/useOpacityLeave'
 import { useArtworkTilt } from '@/composables/useArtworkTilt'
+import { DRAWING_HOVER_GRACE_MS } from '@/utils/drawingFeedback'
 const props = defineProps<{
   item: ArtworkRecord; title: string; character: string; characterAccent?: string; formattedDate: string; ratio: number;
   thumbUrls: ReadonlyMap<string, string>; cardUrls: ReadonlyMap<string, string>; cors?: 'anonymous'; missing: boolean;
@@ -140,6 +141,16 @@ const thumbImage = ref<HTMLImageElement | null>(null)
 const thumbUrl = computed(() => resolveRuntimeUrl(props.thumbUrls.get(String(props.item.id)) || ''))
 const imageUrl = computed(() => resolveRuntimeUrl(props.cardUrls.get(String(props.item.id)) || ''))
 const toolsHovered = ref(false), toolsFocused = ref(false)
+let hideToolsTimer: ReturnType<typeof setTimeout> | undefined
+function showTools(event: PointerEvent) {
+  clearTimeout(hideToolsTimer)
+  toolsHovered.value = event.pointerType !== 'touch'
+}
+function clearTools() { clearTimeout(hideToolsTimer); toolsHovered.value = false }
+function hideToolsSoon() {
+  clearTimeout(hideToolsTimer)
+  if (toolsHovered.value) hideToolsTimer = setTimeout(clearTools, DRAWING_HOVER_GRACE_MS)
+}
 const thumbFailed = ref(false), imageFailed = ref(false)
 const thumbLoaded = ref(false), imageLoaded = ref(false)
 const imagePlane = ref<HTMLElement | null>(null)
@@ -158,7 +169,8 @@ function openArtwork(event: MouseEvent) {
   emit('open', event)
 }
 let alive = true
-onBeforeUnmount(() => { alive = false })
+onDeactivated(clearTools)
+onBeforeUnmount(() => { alive = false; clearTools() })
 watch([thumbUrl, () => props.cors], () => {
   thumbAttempt.value++; thumbFailed.value = false; thumbLoaded.value = false
 }, { flush: 'sync' })
@@ -220,7 +232,7 @@ const emit = defineEmits<{
 
 <style scoped src="@/assets/css/gallery-artwork-card.css"></style>
 <style scoped>
-.artwork-deleting .artwork-plane { opacity:0.65; }
+.artwork-deleting .artwork-plane { opacity:0; }
 .artwork-delete-status {
   position:absolute; inset-block-start:var(--s-2); inset-inline-start:var(--s-2); z-index:var(--z-raised);
   margin:0; padding:var(--s-1) var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill);

@@ -109,6 +109,7 @@ export interface GenerationPresentation {
   phase: AnimaPhase | 'preparing'
   message: string
   progress: number | null
+  previewUrl?: string | null
   needsReview: boolean
   completed: boolean
   canRetryCancellation: boolean
@@ -118,7 +119,7 @@ export interface GenerationPresentation {
 /** Presentation follows receipts and preparation; it never advances task state. */
 export function useGenerationPresentation(
   engine: Pick<ReturnType<typeof useDirectorEngine>,
-    'generationPhase' | 'generationStatusText' | 'generationRunningText' | 'generationProgress' | 'generationNeedsReview' | 'generationError'>,
+    'generationPhase' | 'generationStatusText' | 'generationRunningText' | 'generationProgress' | 'generationPreview' | 'generationNeedsReview' | 'generationError'>,
   preparation: () => string,
   completed: () => boolean,
   review: () => void = openGenerationTasks,
@@ -134,6 +135,7 @@ export function useGenerationPresentation(
       canRetryCancellation: phase === 'cancelling' && Boolean(engine.generationError.value),
       message: preparing || runningMessage || engine.generationStatusText.value || ({ submitting: '正在提交生成…', cancelling: '正在停止，等待确认…' } as Partial<Record<AnimaPhase, string>>)[phase as AnimaPhase] || '',
       progress: phase === 'running' && typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : null,
+      previewUrl: phase === 'running' ? engine.generationPreview.value : null,
     }
   })
 }
@@ -220,6 +222,7 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
   Pick<Inpaint, 'inpaintOpen' | 'inpaintCharacter' | 'handleInpaintSubmit'>,
   Pick<Compare, 'prevResult' | 'lastResult' | 'compareOpen'> {
   inpaintProvider: Readonly<Ref<'comfy' | 'native' | undefined>>
+  inpaintLiveModelAvailable: Readonly<Ref<boolean>>
   inpaintManagedStartAvailable: Readonly<Ref<boolean>>
   inpaintAutomaticMaskAvailable: Readonly<Ref<boolean>>
   inpaintAutomaticMaskStatus: Readonly<Ref<import('@/types/anima').ComfyNodeReadiness | undefined>>
@@ -435,6 +438,8 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
 
   const dialogBindings: PromptDialogBindings = {
     inpaintProvider: computed(() => animaState.value.provider),
+    inpaintLiveModelAvailable: computed(() => animaState.value.models.some(model =>
+      model.id === 'anima-miaomiao-8step-v1.0-sdcpp' && model.available === true && model.zeroPython === true)),
     inpaintManagedStartAvailable: computed(() => animaState.value.managedStartAvailable === true),
     inpaintAutomaticMaskAvailable: computed(() => animaState.value.automaticMaskAvailable === true),
     inpaintAutomaticMaskStatus: computed(() => animaState.value.automaticMaskStatus),

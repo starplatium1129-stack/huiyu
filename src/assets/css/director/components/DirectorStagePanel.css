@@ -7,7 +7,7 @@
   /* ── plans/002：画布占位 ↔ 成片交接（stage-swap）──
      占位层退出时绝对定位浮层化，避免与进入中的结果层双占布局撑跳高度
      （两层 min-height 同源 clamp，正常无跳变，此处为 error/paused 变体兜底）；
-     只补间 opacity/transform。结果容器保持静止，图片由 CgImageReveal 接管。 */
+     只补间 opacity/transform。结果容器保持静止。 */
   .pb .stage-slot > .canvas-generation-beam.border-beam-wrap { z-index:calc(var(--z-raised) + 1); }
   .pb .canvas-generation-beam { --beam-primary-opacity:.64; --beam-echo-opacity:.27; --beam-bloom-opacity:.14; }
   .pb .stage-beam-enter-active,.pb .stage-beam-leave-active { transition:opacity var(--motion-surface) var(--ease-out); }
@@ -67,27 +67,21 @@
 .pb .stage-feedback-enter-active,.pb .stage-feedback-leave-active { transition:opacity var(--motion-control) var(--ease-out); }
 .pb .stage-feedback-enter-from,.pb .stage-feedback-leave-to { opacity:0; }
 .pb .stage-result-arrival {
-  position:absolute; inset:var(--s-2); border:1px solid var(--accent); border-radius:var(--r-md);
-  pointer-events:none; animation:stage-result-arrival var(--motion-control) var(--ease-out) both;
+  position:absolute; inset:var(--s-2); border:1px solid var(--accent); border-radius:var(--r-md); z-index:var(--z-base);
+  pointer-events:none; animation:stage-result-arrival var(--drawing-impact-duration) steps(1,end) both;
 }
 @keyframes stage-result-arrival {
-  0% { opacity:.72; transform:scale(.99); }
-  38% { opacity:.54; transform:scale(1); }
-  100% { opacity:0; transform:scale(1); }
+  from { opacity:.72; }
+  to { opacity:0; }
 }
-.pb.atelier-workspace .result-image-reveal.cg-image-reveal,
-.pb.atelier-workspace .result-image-reveal .result-image { background:transparent; border-radius:inherit; }
+.pb .stage-live-preview {
+  position:absolute; inset:0; width:100%; height:100%; padding:var(--s-4); object-fit:contain;
+  background:var(--bg-deep); z-index:var(--z-raised); pointer-events:none;
+}
+.pb.atelier-workspace .result-art-plane .result-image { background:transparent; border-radius:inherit; }
 .pb.atelier-workspace .result-image-wrap .image-compare-slider { border-radius:inherit; }
-/* Use this same image's decoded state for old results too, without replaying CG reveal. */
 .pb .result-image-wrap.is-error { opacity:0; pointer-events:none; }
-.pb .result-image-wrap:has(.cg-image-reveal:not(.is-loaded)) { pointer-events:none; }
-.pb .result-image-wrap:has(.cg-image-reveal:not(.is-loaded)) .result-artwork { opacity:0; }
-.pb .result-reading-feedback { display:none; position:absolute; inset:0; align-items:center; justify-content:center; gap:var(--s-2); padding:var(--s-5); color:var(--text-secondary); font:400 var(--fs-body-sm)/var(--lh-body) var(--font-sans); pointer-events:none; }
-.pb .result-image-wrap:has(.cg-image-reveal:not(.is-loaded)) .result-reading-feedback { display:flex; }
-/* Particle reveal temporarily hides the original; its frame must wait too.
-   Keep the reveal pixels visible, including the non-WebGL fallback inside it. */
-.pb.atelier-workspace .result-image-wrap:has(.cg-image-reveal.is-revealing) .result-artwork,
-.pb.atelier-workspace .result-image-wrap .cg-image-reveal.is-revealing { background:transparent; border-color:transparent; box-shadow:none; }
+.pb .result-art-plane .result-image.is-decoding { visibility:hidden; }
 .pb.atelier-workspace .result-image-actions {
   min-width:0; display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-1);
   padding:var(--s-2) var(--s-4); border-top:1px solid var(--border-soft);
@@ -113,11 +107,10 @@
 .pb.journal-workspace.atelier-workspace[data-director-mode] .stage-message { width:100%; height:100%; min-height:0; overflow:hidden; align-items:center; }
 .pb.atelier-workspace .stage-content { position:relative; height:100%; min-height:0; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
 .pb.atelier-workspace .stage-generation-orbit { position:absolute; left:50%; top:43%; z-index:var(--z-raised); width:min(100%,480px); max-height:86%; aspect-ratio:1.38; transform:translate(-50%,-50%); pointer-events:none; }
-.pb .stage-generation-orbit.is-forming { opacity:0; transition:opacity var(--motion-control) var(--ease-out); }
 .pb.journal-workspace.atelier-workspace .stage-placeholder.is-generating { z-index:calc(var(--z-raised) - 1); background:var(--bg-surface); border:0; border-radius:0; box-shadow:none; }
-.pb.atelier-workspace .result-image-reveal.cg-image-reveal { width:100%; height:100%; max-height:none; }
-.pb.atelier-workspace .result-image-reveal .result-image { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.pb.atelier-workspace .result-art-plane .result-image { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .pb.atelier-workspace .stage-swap-leave-active { transition-duration:var(--motion-hover); pointer-events:none; }
+.pb.atelier-workspace .stage-placeholder.is-generating.stage-swap-leave-active { transition:none; opacity:0; }
 .pb.atelier-workspace .stage-content .scene-reference { min-height:0; flex:1; }
 .pb.atelier-workspace .stage-content .stage-idle { flex:0 0 auto; }
 @container drawing-stage (max-height:400px) {

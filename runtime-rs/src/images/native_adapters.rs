@@ -27,7 +27,7 @@ pub(super) const KEYS: &[&str] = &[
 pub(super) const ANIMA_KEYS: &[&str] = &[
     "loraId", "loraStrength", "character", "sampler", "scheduler", "denoisingStrength",
     "teaCache", "teaCacheThresh",
-    "hiresFix", "hiresOnly", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg",
+    "hiresFix", "hiresOnly", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg", "ultraSharpClassic",
     "maskImage", "maskPrompt", "maskThreshold", "growMaskBy",
 ];
 const ANIMA_UI_KEYS: &[&str] = &["profileId"];
@@ -59,10 +59,15 @@ fn supported_options(raw: &Value, anima: bool) -> Result<()> {
             continue;
         }
         if generation::truthy(&raw[*key]) && !(*key == "regions" && raw[*key].as_array().is_some_and(Vec::is_empty)) {
+            let message = if ANIMA_UNSUPPORTED.contains(key) {
+                "区域提示词与 LLLite 草图需要 Python 版 Anima，请在控制室准备可选 Python 扩展后切换模型。".into()
+            } else {
+                format!("该原生适配尚未接入 {key}；请移除此参数。Qwen 编辑使用原图和文字指令")
+            };
             return Err(ApiError::new(
                 501,
                 "NATIVE_FEATURE_UNSUPPORTED",
-                format!("该原生适配尚未接入 {key}；请移除此参数。Qwen 编辑使用原图和文字指令"),
+                message,
             ));
         }
     }
@@ -441,6 +446,12 @@ fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
         Some(Value::Bool(true)) => true,
         _ => return Err(error("INVALID_PARAMETER", "hiresOnly 必须为布尔值")),
     };
+    if let Some(classic) = raw.get("ultraSharpClassic") {
+        if !classic.is_boolean() || !only || raw["hiresUpscaler"] != "4x-UltraSharp" {
+            return Err(error("INVALID_PARAMETER", "ultraSharpClassic 仅适用于 UltraSharp 成片放大，且必须为布尔值"));
+        }
+        input["ultraSharpClassic"] = classic.clone();
+    }
     match raw.get("hiresFix") {
         None | Some(Value::Bool(false)) if only => {
             return Err(error("INVALID_PARAMETER", "成片放大需要启用高清放大"));
@@ -567,6 +578,16 @@ mod hires_tests {
             assert_eq!(restored["hiresOnly"], true);
             assert_eq!(restored["hiresUpscaler"], method);
             assert_eq!(restored["initImage"], request["initImage"]);
+            let mut classic = request.clone();
+            classic["ultraSharpClassic"] = json!(true);
+            if method == "4x-UltraSharp" {
+                let validated = validate(&classic, "anima").unwrap();
+                assert_eq!(normalize(&validated, validated.clone()).unwrap()["ultraSharpClassic"], true);
+                classic["ultraSharpClassic"] = json!("true");
+                assert!(validate(&classic, "anima").is_err());
+            } else {
+                assert!(validate(&classic, "anima").is_err());
+            }
         }
         for (key, value) in [
             ("hiresOnly", json!("true")), ("hiresFix", json!(false)),

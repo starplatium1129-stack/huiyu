@@ -76,6 +76,14 @@ async fn import(
 }
 
 impl ControlService {
+    pub(super) fn python_extension_root(&self) -> PathBuf {
+        crate::python_extension::root(&self.config.app_root, &self.config.ai_workspace_root)
+    }
+
+    pub(super) fn require_python_extension(&self) -> Result<PathBuf> {
+        crate::python_extension::require(&self.config.app_root, &self.config.ai_workspace_root)
+    }
+
     pub(super) fn setup_permit(&self) -> Result<Arc<OwnedSemaphorePermit>> {
         self.setup_verify_lock
             .clone()
@@ -103,14 +111,12 @@ impl ControlService {
         absolute(&body.workspace_path)?;
         existing(&body.base_python, false)?;
         existing(&body.wheelhouse, true)?;
-        let script = self
-            .config
-            .app_root
-            .join("scripts/maintenance/prepare-inference.py");
+        let extension = self.require_python_extension()?;
+        let script = extension.join("scripts/maintenance/prepare-inference.py");
         existing(&script, false)?;
         let root = self.config.ai_workspace_root.join("inference");
         let paths = json!({"python":root.join(if cfg!(windows) {"venv/Scripts/python.exe"} else {"venv/bin/python"}),
-            "worker":self.config.app_root.join("tools/inference/worker.py"),"modelsRoot":root.join("models"),"lorasRoot":root.join("loras")});
+            "worker":extension.join(crate::python_extension::WORKER),"modelsRoot":root.join("models"),"lorasRoot":root.join("loras")});
         let mut command = python_command(&body.base_python, &script);
         command
             .arg("--target-dir")
@@ -144,6 +150,7 @@ impl ControlService {
             ));
         }
         existing(source, true)?;
+        let extension = self.require_python_extension()?;
         existing(&configured.python, false).map_err(|_| {
             ApiError::new(
                 503,
@@ -151,10 +158,7 @@ impl ControlService {
                 "已保存的独立推理 Python 不存在，请先准备运行库并保存路径",
             )
         })?;
-        let script = self
-            .config
-            .app_root
-            .join("scripts/maintenance/import-anima-directory.py");
+        let script = extension.join("scripts/maintenance/import-anima-directory.py");
         existing(&script, false)?;
         let target = configured.models_root.join(model_id);
         if std::fs::symlink_metadata(&target).is_ok() {

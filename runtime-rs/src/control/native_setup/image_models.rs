@@ -12,7 +12,7 @@ pub(super) fn is_video(id: &str) -> bool {
 }
 pub(super) fn runtime_for(service: &ControlService, model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
     runtime_for_workspace(&service.config.ai_workspace_root,
-        &service.config.app_root.join("tools/inference/worker.py"), model)
+        &service.python_extension_root().join(crate::python_extension::WORKER), model)
 }
 
 fn runtime_for_workspace(workspace: &Path, worker: &Path, model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
@@ -52,12 +52,7 @@ pub(super) fn runtime_receipt(
     runtime: &RuntimeBundle,
 ) -> Option<(PathBuf, Value)> {
     let root = service.config.ai_workspace_root.join("inference");
-    let worker = service
-        .config
-        .app_root
-        .join("tools")
-        .join("inference")
-        .join("worker.py");
+    let worker = service.python_extension_root().join(crate::python_extension::WORKER);
     runtime_receipt_at(&root, &worker, runtime)
 }
 

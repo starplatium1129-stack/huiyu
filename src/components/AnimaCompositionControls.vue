@@ -63,7 +63,11 @@ onBeforeUnmount(() => { attached = false; close() })
           <div class="composition-editor-fields">
             <section class="composition-sketch" aria-labelledby="composition-sketch-title">
               <h3 id="composition-sketch-title">草图 / 线稿</h3>
-              <p v-if="sketchIssue" class="composition-help" role="status">{{ sketchIssue }}</p>
+              <div v-if="state.modelId.endsWith('-sdcpp')">
+                <p class="composition-help">LLLite 草图和区域提示词使用 Python 版 Anima。</p>
+                <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { model: 'anima-base-v1.0' } }" @click="editorOpen = false">准备 Python 版 Anima</RouterLink>
+              </div>
+              <p v-else-if="sketchIssue" class="composition-help" role="status">{{ sketchIssue }}</p>
               <p v-if="sketchIssue && capabilities?.sketchControlStatus?.file" class="composition-help composition-weight-path">模型位置：{{ capabilities.sketchControlStatus.file }}<br /><a v-if="capabilities.sketchControlStatus.source" :href="capabilities.sketchControlStatus.source" target="_blank" rel="noopener noreferrer">查看指定草图权重</a></p>
               <RouterLink v-if="sketchIssue && capabilities?.sketchControlStatus?.file" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'anima-sketch' }, hash: '#control-setup' }" @click="editorOpen = false">准备草图控制模型</RouterLink>
               <p v-if="sketch" class="composition-sketch-name">{{ sketch.name }} · {{ sketch.width }} × {{ sketch.height }}</p>

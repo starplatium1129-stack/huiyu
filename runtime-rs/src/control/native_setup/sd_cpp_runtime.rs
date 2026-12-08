@@ -1,6 +1,7 @@
 //! Zero-Python native `sd-cpp` runtime manifest, hardware selection, and pure-Rust ZIP installer.
 use super::*;
 use crate::generation::native::adapters;
+use crate::sd_cpp_distribution;
 use flate2::read::DeflateDecoder;
 use serde::Deserialize;
 use std::{
@@ -217,6 +218,16 @@ pub(super) fn runtime_dir(workspace: &Path) -> Result<PathBuf> {
     Ok(workspace.join("inference/models").join(&manifest()?.directory))
 }
 
+pub(super) fn accelerator(
+    app: &Path,
+    hardware: &Value,
+    variant: &SdCppVariant,
+) -> Option<sd_cpp_distribution::Accelerator> {
+    (variant.runtime_id == sd_cpp_distribution::STOCK_RUNTIME)
+        .then(|| sd_cpp_distribution::recommended(app, hardware))
+        .flatten()
+}
+
 /// Construct managed `ModelBundle` entries for zero-Python `sd-cpp` / `wan-a14b-sd` models
 /// directly from `adapter-models.json` so component hashes stay single-sourced.
 pub(super) fn sd_cpp_model_bundles() -> Result<Vec<ModelBundle>> {
@@ -324,6 +335,50 @@ pub(super) fn model_asset_root(models_root: &Path, id: &str) -> PathBuf {
 
 /// Pure-Rust ZIP extraction + `serverFiles` SHA-256 verification + atomic swap install.
 impl ControlService {
+    pub(super) async fn prepare_sd_cpp_core(
+        self: &Arc<Self>,
+        variant: &SdCppVariant,
+        plan: &Value,
+        operation: &Value,
+        cancel: &CancellationToken,
+    ) -> Result<()> {
+        let core = &plan["sdCppCore"];
+        let base_installed = core["installed"] == true;
+        if !base_installed {
+            self.install_sd_cpp_runtime(variant, operation, cancel).await?;
+        }
+        if core["acceleration"]["installed"] == true {
+            return Ok(());
+        }
+        let Some(extra) = accelerator(&self.config.app_root, &plan["hardware"], variant) else {
+            return Ok(());
+        };
+        if core["acceleration"]["architecture"].as_str() != Some(&extra.architecture) {
+            return Ok(());
+        }
+        stopped(cancel)?;
+        let dir = runtime_dir(&self.config.ai_workspace_root)?;
+        let runners = dir.parent().ok_or_else(|| ApiError::invalid("原生核心目录无效"))?;
+        let target = extra.path(runners);
+        plan::safe_directory(&target)?;
+        let spec = Artifact::plain(sd_cpp_distribution::ARCHIVE.into(), extra.url(), extra.archive_bytes, extra.archive_sha256.clone());
+        let mut transfer = operation.clone();
+        transfer["downloadOffset"] = json!(if base_installed { 0 } else { variant.download_bytes });
+        self.native_progress(&transfer, json!({
+            "stage":"downloading","phase":"downloading",
+            "message":format!("正在准备 {} 单架构加速包", extra.architecture),
+        }));
+        self.download_native_files(&target, &[spec], &transfer, cancel).await?;
+        let artifact = extra.clone();
+        let root = runners.to_owned();
+        let installation_cancel = cancel.clone();
+        tokio::task::spawn_blocking(move || artifact.install(&root, &installation_cancel))
+            .await.map_err(|_| ApiError::new(503, "NATIVE_INSTALL_FAILED", "单架构加速包解压中断"))??;
+        self.native_stage(operation, 3);
+        self.native_progress(&transfer, json!({"message":format!("{} 加速包已就绪", extra.architecture)}));
+        Ok(())
+    }
+
     pub(super) async fn download_sd_cpp_model(
         &self,
         root: &Path,

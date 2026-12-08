@@ -164,7 +164,7 @@ fn krea_execution(source: &Value) -> Option<Value> {
 }
 
 fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) -> Option<Value> {
-    use super::sd_cpp::upscale::{REVISION, ULTRASHARP_SHA256};
+    use super::sd_cpp::upscale::{DIRECT_REVISION, REVISION, ULTRASHARP_SHA256};
     let device = value["device"].as_str().filter(|name| matches!(*name, "cuda" | "vulkan"))?;
     let sha = value["upscaleModelSha256"].as_str().filter(|sha| {
         if upscaler == "4x-UltraSharp" {
@@ -173,7 +173,12 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
             sha.len() == 64 && sha.bytes().all(|byte| byte.is_ascii_hexdigit())
         }
     })?;
-    if value["executionRevision"] != REVISION || value["upscaler"] != upscaler
+    let revision = match value["executionRevision"].as_str()? {
+        REVISION => REVISION,
+        DIRECT_REVISION if upscaler == "4x-UltraSharp" && device == "cuda" => DIRECT_REVISION,
+        _ => return None,
+    };
+    if value["upscaler"] != upscaler
         || value["width"] != width || value["height"] != height
     {
         return None;
@@ -185,7 +190,7 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
     Some(json!({"upscaler":upscaler,"device":device,"sourceWidth":source_side("sourceWidth")?,
         "sourceHeight":source_side("sourceHeight")?,"width":width,"height":height,"upscaleModelSha256":sha,
         "elapsedSeconds":elapsed,"tileSize":tile_size,"tileCount":tile_count,"weightsCacheHit":value["weightsCacheHit"].as_bool()?,
-        "executionRevision":REVISION,"performanceVerified":false}))
+        "executionRevision":revision,"performanceVerified":false}))
 }
 
 fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
@@ -244,10 +249,10 @@ pub(super) fn capture(value: &Value) -> Value {
                 && matches!(spec["family"].as_str(), Some("anima" | "moss-image"))
             {
                 result["runner"] = json!("sd-cpp");
-                if value["cudaKernels"] == "ada-h256-v1"
+                if matches!(value["cudaKernels"].as_str(), Some("ada-h256-v1" | "ada-h256-ext-v1"))
                     && (spec["family"] == "moss-image" || (value["animaPrepacked"] == true && value["quantization"] == "w8a8-int8"))
                 {
-                    result["cudaKernels"] = json!("ada-h256-v1");
+                    result["cudaKernels"] = value["cudaKernels"].clone();
                 }
                 if spec["family"] == "anima" && value["quantization"] == "w8a8-int8"
                     && let Some(packed) = value["animaPrepacked"].as_bool()

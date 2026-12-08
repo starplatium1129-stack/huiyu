@@ -9,6 +9,13 @@ test('UltraSharp uses the refinement preset for an existing image', () => {
   })
 })
 
+test('classic convolution applies to this UltraSharp request only', () => {
+  const regular = animaResultUpscaleSettings('4x-UltraSharp')
+  assert.deepEqual(animaResultUpscaleSettings('4x-UltraSharp', true), { ...regular, ultraSharpClassic: true })
+  assert.equal(animaResultUpscaleSettings('4x-UltraSharp').ultraSharpClassic, undefined)
+  assert.deepEqual(animaResultUpscaleSettings('Remacri', true), animaResultUpscaleSettings('Remacri'))
+})
+
 test('Remacri submits only pixel upscale parameters', () => {
   assert.deepEqual(animaResultUpscaleSettings('Remacri'), {
     hiresFix: true, hiresOnly: true, hiresScale: 1.5, hiresUpscaler: 'Remacri', teaCache: false,

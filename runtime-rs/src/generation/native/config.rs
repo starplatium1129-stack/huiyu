@@ -1,6 +1,7 @@
 
 use super::resources::{self, within};
 use super::*;
+use crate::python_extension;
 pub(crate) use installation::installed_runtime_for;
 use installation::{installed_adapter_runtime, installed_runtime};
 pub(super) use installation::{sd_cpp_python, usable_python};
@@ -57,7 +58,12 @@ impl Settings {
 
     pub(crate) fn fill_managed_python(&mut self, workspace: &Path) {
         let root = workspace.join("inference");
-        let worker = bundled_worker();
+        let app = worker_app_root();
+        let app_worker = app.join(python_extension::WORKER);
+        let worker = bundled_worker(&app, workspace);
+        if path_eq(&self.worker, &app_worker) || python_extension::managed_worker(&self.worker, workspace) {
+            self.worker = worker.clone();
+        }
         if [root.join(python_relative()), root.join(managed_anima_runtime_id()).join(python_relative()),
             root.join(managed_adapter_runtime_id()).join(python_relative())].contains(&self.python)
             && !usable_python(&self.python)
@@ -75,7 +81,7 @@ impl Settings {
     /// without executing Python or changing a user's selected engine/settings.
     pub(crate) fn discovered(workspace: &Path) -> (Self, Option<PathBuf>) {
         let root = workspace.join("inference");
-        let worker = bundled_worker();
+        let worker = bundled_worker(&worker_app_root(), workspace);
         let receipt = installed_runtime(&root, &worker);
         let mut models_root = root.join("models");
         if let Some((_, document)) = &receipt
@@ -247,14 +253,16 @@ impl Settings {
     }
     pub(crate) fn validate_files_sync(&self) -> Result<()> {
         self.validate()?;
-        for path in [&self.python, &self.worker] {
-            if !std::fs::metadata(path).is_ok_and(|m| m.is_file()) {
-                return Err(ApiError::new(
-                    503,
-                    "NATIVE_RUNTIME_UNAVAILABLE",
-                    "独立推理 Python 或 worker 未安装",
-                ));
-            }
+        python_extension::check_worker(&worker_app_root(), &self.worker)?;
+        if !self.worker.is_file() {
+            return Err(python_extension::unavailable());
+        }
+        if !self.python.is_file() {
+            return Err(ApiError::new(
+                503,
+                "NATIVE_RUNTIME_UNAVAILABLE",
+                "可选 Python 运行库未准备，请在控制室准备运行库或采用已有环境",
+            ));
         }
         Ok(())
     }
@@ -332,24 +340,25 @@ pub(crate) fn load(config: &Config) -> Result<Settings> {
     Ok(settings)
 }
 
-fn bundled_worker() -> PathBuf {
-    let installed = std::env::current_exe().ok().and_then(|path| {
-        path.parent()
-            .map(|root| root.join("tools").join("inference").join("worker.py"))
-    });
-    // Packaged machines use only the installed worker. The compile-time source
-    // path is a developer convenience, never an installation fallback.
+fn worker_app_root() -> PathBuf {
+    if let Some(root) = std::env::var_os("AICS_APP_ROOT").map(PathBuf::from).filter(|root| root.is_absolute()) {
+        return root;
+    }
+    let installed = std::env::current_exe().ok()
+        .and_then(|path| path.parent().map(Path::to_owned));
     if std::env::var("AICS_DESKTOP_PACKAGED").as_deref() == Ok("1") {
         return installed.unwrap_or_default();
     }
-    installed.filter(|path| path.is_file()).unwrap_or_else(|| {
+    installed.filter(|path| path.join(python_extension::WORKER).is_file()).unwrap_or_else(|| {
         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .parent()
             .unwrap()
-            .join("tools")
-            .join("inference")
-            .join("worker.py")
+            .to_owned()
     })
+}
+
+fn bundled_worker(app: &Path, workspace: &Path) -> PathBuf {
+    python_extension::root(app, workspace).join(python_extension::WORKER)
 }
 pub(crate) fn python_relative() -> &'static str {
     if cfg!(windows) {

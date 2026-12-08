@@ -257,9 +257,28 @@ impl ControlService {
         // Tracking also keeps shutdown waiting if the requesting page disconnects.
         self.tasks.spawn_blocking(move || {
             use crate::generation::native::adapters;
-            let sd_cpp_core = sd_cpp_core_status(&service.config.ai_workspace_root, &hardware, &recommended_variant)?;
+            let mut sd_cpp_core = sd_cpp_core_status(&service.config.ai_workspace_root, &hardware, &recommended_variant)?;
+            if sd_cpp_core["supported"] == true
+                && let Some(extra) = sd_cpp_runtime::accelerator(&service.config.app_root, &hardware, &recommended_variant)
+            {
+                let dir = sd_cpp_runtime::runtime_dir(&service.config.ai_workspace_root)?;
+                let installed = dir.parent().is_some_and(|runners|
+                    extra.installed(runners, &CancellationToken::new()));
+                let download = if installed { 0 } else { extra.archive_bytes };
+                sd_cpp_core["acceleration"] = json!({
+                    "architecture":extra.architecture,"installed":installed,"downloadBytes":download,
+                });
+                sd_cpp_core["downloadBytes"] = json!(sd_cpp_core["downloadBytes"].as_u64().unwrap_or_default() + download);
+                let required = if installed { 0 } else { extra.bytes + download };
+                sd_cpp_core["requiredBytes"] = json!(sd_cpp_core["requiredBytes"].as_u64().unwrap_or_default() + required);
+            }
             let sd_cpp_variant = sd_cpp_selected.then_some(&recommended_variant);
             let dedicated = adapters::dedicated_runtime(&selected);
+            let python_extension = crate::python_extension::view(
+                &service.config.app_root, &service.config.ai_workspace_root,
+            );
+            let extension_missing = !sd_cpp_selected
+                && python_extension.as_ref().is_some_and(|extension| extension["state"] != "ready");
             let mut reasons = if let Some(variant) = sd_cpp_variant {
                 sd_cpp_runtime::support_reasons(&hardware, variant)
             } else if dedicated {
@@ -267,6 +286,9 @@ impl ControlService {
             } else {
                 support(&hardware, runtime.as_ref().expect("python runtime"))
             };
+            if extension_missing {
+                reasons.insert(0, crate::python_extension::GUIDANCE.into());
+            }
             let space = safe_workspace(&service.config.ai_workspace_root, &service.config.app_root);
             let free = match space {
                 Ok(bytes) => Some(bytes),
@@ -318,7 +340,9 @@ impl ControlService {
                 && service.saved.read().unwrap()["inferenceWorkspacePath"]
                     .as_str()
                     .is_none_or(|path| Path::new(path) == service.config.ai_workspace_root);
-            let runtime_ready = if sd_cpp_selected {
+            let runtime_ready = if extension_missing {
+                false
+            } else if sd_cpp_selected {
                 sd_cpp_core["installed"] == true
             } else if dedicated {
                 match adapters::longcat_environment(&runtime_python) {
@@ -326,9 +350,9 @@ impl ControlService {
                     Err(e) => { reasons.push(e.message); false }
                 }
             } else { receipt.is_some() || local_python.is_some() };
-            let recovery_ready = !sd_cpp_selected && !dedicated && !runtime_ready
+            let recovery_ready = !sd_cpp_selected && !dedicated && !runtime_ready && !extension_missing
                 && runtime.as_ref().is_some_and(|rt| candidate_ready(&root, rt));
-            let required = if runtime_ready || dedicated { 0 } else if sd_cpp_selected {
+            let required = if runtime_ready || dedicated || extension_missing { 0 } else if sd_cpp_selected {
                 sd_cpp_core["requiredBytes"].as_u64().unwrap_or(0)
             } else if recovery_ready {
                 64 * 1024 * 1024
@@ -387,7 +411,7 @@ impl ControlService {
                     "variant": variant.variant,
                     "backend": if variant.backend.starts_with("cuda") { "cuda" } else { "vulkan" },
                     "zeroPython": true,
-                    "downloadBytes": variant.download_bytes,
+                    "downloadBytes": if runtime_ready {0} else {sd_cpp_core["downloadBytes"].as_u64().unwrap_or(variant.download_bytes)},
                     "requiredBytes": required,
                     "recoveryReady": false,
                     "sources": variant.sources,
@@ -401,7 +425,7 @@ impl ControlService {
                     "label": if dedicated {"LongCat · PyTorch 2.6 · CUDA 12.4 · FlashAttention 2"} else if using_local_python {"复用本机 CUDA Python（可选 Python 扩展）"} else if image_models::is_adapter_runtime(rt){"图像与视频 · Python 3.11 · PyTorch 2.9 · CUDA 12.8（可选 Python 扩展）"}else{"Anima · Python 3.11 · CUDA 12.8（可选 Python 扩展）"},
                     "backend": "python",
                     "zeroPython": false,
-                    "downloadBytes": if runtime_ready || dedicated {0} else {rt.download_bytes},
+                    "downloadBytes": if runtime_ready || dedicated || extension_missing {0} else {rt.download_bytes},
                     "requiredBytes": required,
                     "recoveryReady": recovery_ready,
                     "sources": if dedicated || using_local_python {json!([])} else {json!(rt.sources)},
@@ -410,11 +434,11 @@ impl ControlService {
                 })
             };
             Ok(
-                json!({"ok":true,"selectedModelId":selected,"planId":plan_id(&service.config.ai_workspace_root),"workspacePath":service.config.ai_workspace_root,
+                json!({"ok":true,"selectedModelId":selected,"planId":plan_id(&service.config.ai_workspace_root, &service.config.app_root),"workspacePath":service.config.ai_workspace_root,
                 "paths":{"runtimeRoot":runtime_root,"modelsRoot":root.join("models"),
                     "lorasRoot":discovered.loras_root,"cacheRoot":root.join(".downloads"),"tempRoot":root.join(".staging")},
                 "warnings":capacity_warnings(&hardware),"hardware":hardware,"supported":reasons.is_empty(),"reasons":reasons,"freeBytes":free,
-                "runtime":runtime_view,"sdCppCore":sd_cpp_core,"models":model_views,
+                "runtime":runtime_view,"sdCppCore":sd_cpp_core,"models":model_views,"pythonExtension":python_extension,
                 "resources":image_resources::views(&root, &configured, &service.config.app_root)?,
                 "activeEngine":active_engine,"configuredEngine":configured_engine,"restartRequired":!active.equivalent(&configured),
                 "workspaceMatches":workspace_matches,

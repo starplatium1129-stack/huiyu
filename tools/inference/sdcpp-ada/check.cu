@@ -63,7 +63,10 @@ static void compare(const char* label, bool with_shift) {
 int main() {
     compare<2048, Input::Plain>("ConvRot", false);
     compare<8192, Input::Gelu>("GELU", false);
+    compare<2560, Input::Plain>("Wide ConvRot", false);
+    compare<10240, Input::Gelu>("Wide GELU", false);
     for (bool shift : {false, true}) {
+        compare<2560, Input::LayerNorm>("Wide LayerNorm", shift);
         compare<2048, Input::LayerNorm>("Anima LayerNorm", shift);
         compare<3072, Input::RmsNorm>("MOSS RMSNorm", shift);
     }

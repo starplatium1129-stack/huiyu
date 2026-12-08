@@ -339,11 +339,11 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     flash('已选用刚确认可用的绘图模型')
     return true
   }
-  async function applyManagedRoute(options: { silent?: boolean } = {}): Promise<void> {
+  async function applyManagedRoute(options: { silent?: boolean; preparationCurrent?: () => boolean } = {}): Promise<void> {
     const selection = JSON.stringify([pb.subject, pb.char, pb.sceneId, pb.directorMode, animaState.value.characterLoraEnabled])
     const route = await refreshManagedRoute()
     if (!options.silent) preparedSelection = ''
-    if (generationBusy.value || selection !== JSON.stringify([pb.subject, pb.char, pb.sceneId, pb.directorMode, animaState.value.characterLoraEnabled])
+    if ((options.preparationCurrent ? !options.preparationCurrent() : generationBusy.value) || selection !== JSON.stringify([pb.subject, pb.char, pb.sceneId, pb.directorMode, animaState.value.characterLoraEnabled])
       // An unloaded selected blueprint may own a generated recipe. Do not
       // replace its saved settings while its catalog is loading or failed.
       || (options.silent && (currentGeneratedRecipe()

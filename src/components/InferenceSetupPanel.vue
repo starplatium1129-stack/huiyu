@@ -35,17 +35,25 @@
         <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
           ? '已检测到本机旧版主权重，准备时将原地零拷贝复用，仅补齐共享组件。'
           : '已检测到本机旧版主权重，准备时将直接复用，并按模型要求补齐组件或转换格式。' }}</small>
-        <div v-if="selectedModel?.zeroPython && !plan.runtime.installed" class="setup-actions">
+        <div v-if="selectedModel?.zeroPython && (!plan.runtime.installed || sdCppCore?.acceleration?.installed === false)" class="setup-actions">
           <button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstallSdCppCore" :aria-describedby="coreConsentId" @click="installSdCppCore">
-            {{ sdCppCore?.outdated ? '更新 sd.cpp 核心' : '准备 sd.cpp 核心' }}
+            {{ plan.runtime.installed && sdCppCore?.acceleration ? `准备 ${sdCppCore.acceleration.architecture} 加速包` : sdCppCore?.outdated ? '更新 sd.cpp 核心' : '准备 sd.cpp 核心' }}
           </button>
           <small :id="coreConsentId">点击即同意下载并接受 <a v-if="runtimeLicense" :href="runtimeLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a><span v-else>sd.cpp 许可</span>。</small>
         </div>
       </div>
       <div class="setup-status" :data-state="nativeEnabled ? 'ready' : plan.supported ? 'available' : 'unavailable'" role="status">
         <ArchiveIcon :name="plan.supported ? 'success' : 'info'" />
-        <div><strong>{{ nativeEnabled ? '原生引擎和模型已就绪' : plan.supported ? '可以自动准备' : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported">{{ unavailableHint }}</p></div>
-        <button v-if="plan.supported" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">重新检查</button>
+        <div><strong>{{ nativeEnabled ? '原生引擎和模型已就绪' : plan.supported ? '可以自动准备' : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
+        <button v-if="plan.supported || extensionNeeded" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">重新检查</button>
+      </div>
+      <div v-if="extensionNeeded && plan.pythonExtension" class="setup-status">
+        <ArchiveIcon name="download" />
+        <div>
+          <p>{{ plan.pythonExtension.state === 'invalid' ? '扩展文件不完整或版本不符。请重新解压对应版本的扩展。' : '下载扩展并解压到下面的目录，然后重启绘遇。' }}</p>
+          <code>{{ plan.pythonExtension.directory }}</code>
+        </div>
+        <a class="btn btn-quiet btn-sm" :href="plan.pythonExtension.downloadUrl" target="_blank" rel="noopener noreferrer">下载扩展 {{ plan.pythonExtension.version }}</a>
       </div>
       <template v-if="selectedModel && (plan.supported || videoDownloadOnly && !selectedModel.installed) && !nativeEnabled && !pendingRestart">
         <p v-if="selectedModel.preparation === 'moss-checkpoint' && !selectedModel.installed && !running" class="setup-hint">自动下载作者权重并补齐编码器/VAE；若 Civitai 需登录，可从下方导入本地权重。</p>
@@ -303,7 +311,8 @@ const modelPreparationLabel = computed(() => {
 const running = computed(() => operation.value?.status === 'running')
 const pendingRestart = computed(() => plan.value?.supported && plan.value.workspaceMatches && plan.value.configuredEngine === 'native' && plan.value.restartRequired && plan.value.runtime.installed && selectedModel.value?.installed)
 const deviceName = computed(() => [...(plan.value?.hardware.devices ?? []), ...(plan.value?.hardware.otherDevices ?? [])].map(device => device.name).join('、') || '未检测到可用显卡')
-const unavailableTitle = computed(() => plan.value?.freeBytes === null ? '先选择可用的存放位置' : '当前无法一键安装本机环境')
+const extensionNeeded = computed(() => plan.value?.runtime.backend === 'python' && !!plan.value.pythonExtension && plan.value.pythonExtension.state !== 'ready')
+const unavailableTitle = computed(() => extensionNeeded.value ? '此模型需要 Python 扩展' : plan.value?.freeBytes === null ? '先选择可用的存放位置' : '当前无法一键安装本机环境')
 const unavailableHint = computed(() => {
   if (plan.value?.freeBytes === null) return '请选择可写且空间充足的文件夹。'
   if (selectedModel.value?.id === 'longcat-avatar-1.6') return plan.value?.reasons[0]

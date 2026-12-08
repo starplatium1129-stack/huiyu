@@ -1,8 +1,6 @@
 //! Opaque upscaler ABI from stable-diffusion.h at 6f3aac6.
 #![cfg(any(windows, test))]
 
-#[cfg(windows)]
-use super::*;
 use std::{
     path::PathBuf,
     time::{Duration, Instant},
@@ -18,6 +16,7 @@ pub(super) struct Key {
     pub model: PathBuf,
     pub sha256: String,
     pub tile: u32,
+    pub direct: bool,
 }
 
 struct Resident<T> {
@@ -49,14 +48,21 @@ fn tensor_size(kind: i32, shape: &[i64], bytes: usize, width: u32, height: u32) 
 #[cfg(windows)]
 mod windows {
     use super::*;
+    use super::super::super::protocol_error;
+    use super::super::leases::FileLease;
+    use crate::error::{ApiError, Result};
+    use image::RgbImage;
     use libloading::os::windows::{
         LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32, Library,
     };
     use std::{
+        collections::HashMap,
         ffi::{CStr, CString, c_char, c_int, c_void},
+        path::Path,
         ptr::NonNull,
-        sync::Mutex,
+        sync::{Arc, LazyLock, Mutex},
     };
+    use tokio_util::sync::CancellationToken;
     use windows_sys::Win32::System::LibraryLoader::{
         GetModuleFileNameW, GetModuleHandleW, GetProcAddress,
     };
@@ -98,6 +104,7 @@ mod windows {
         sd_opt_free: unsafe extern "C" fn(*mut Opt),
         sd_opt_set_string: unsafe extern "C" fn(*mut Opt, *const c_char, *const c_char) -> c_int,
         sd_opt_set_int: unsafe extern "C" fn(*mut Opt, *const c_char, i64) -> c_int,
+        sd_opt_set_bool: unsafe extern "C" fn(*mut Opt, *const c_char, bool) -> c_int,
         sd_opt_set_tensor: unsafe extern "C" fn(*mut Opt, *const c_char, *const Tensor) -> c_int,
         sd_upscaler_create: unsafe extern "C" fn(*const Opt, *mut *mut Upscaler) -> c_int,
         sd_upscaler_free: unsafe extern "C" fn(*mut Upscaler),
@@ -296,6 +303,7 @@ mod windows {
             image: RgbImage,
             cache_hit: bool,
             tile: u32,
+            direct: bool,
         },
     }
 
@@ -335,6 +343,7 @@ mod windows {
             path: &CStr,
             backend: &CStr,
             tile: u32,
+            direct: bool,
         ) -> std::result::Result<Owned<Upscaler>, Failure> {
             // SAFETY: options and return handles are owned here and freed by their C destructors.
             unsafe {
@@ -355,6 +364,9 @@ mod windows {
                     c"tile_size".as_ptr(),
                     i64::from(tile),
                 ))?;
+                if direct {
+                    self.check((self.sd_opt_set_bool)(opt.ptr(), c"conv_direct".as_ptr(), true))?;
+                }
                 let mut ptr = std::ptr::null_mut();
                 let status = (self.sd_upscaler_create)(opt.ptr(), &mut ptr);
                 let model = Owned::new(ptr, self.sd_upscaler_free);
@@ -504,7 +516,7 @@ mod windows {
             let cache_hit = slot.is_some();
             let value = (|| {
                 if slot.is_none() {
-                    let upscaler = dll.api.model(&model_path, &backend, key.tile)?;
+                    let upscaler = dll.api.model(&model_path, &backend, key.tile, key.direct)?;
                     *slot = Some(Resident {
                         key: key.clone(),
                         last_used: Instant::now(),
@@ -528,7 +540,13 @@ mod windows {
                         image,
                         cache_hit,
                         tile: key.tile,
+                        direct: key.direct,
                     });
+                }
+                Err(failure) if key.direct && !matches!(failure.status, SD_STATUS_OUT_OF_MEMORY | SD_STATUS_OK) => {
+                    // Older backends may decline the direct convolution graph.
+                    *slot = None;
+                    key.direct = false;
                 }
                 Err(Failure {
                     status: SD_STATUS_OUT_OF_MEMORY,
@@ -571,6 +589,10 @@ mod windows {
     #[tokio::test]
     #[ignore = "requires pinned CUDA/Vulkan runtime and Remacri under AICS_M5_ESRGAN_MODELS"]
     async fn real_esrgan_reuses_weights_and_releases_the_resident_model() {
+        use super::super::super::{adapters, resources};
+        use super::super::leases::{acquire_hashed_lease, verify_runtime_dir};
+        use image::Rgb;
+
         let root = PathBuf::from(std::env::var_os("AICS_M5_ESRGAN_MODELS").unwrap());
         tokio::task::spawn_blocking(move || {
             let cancel = CancellationToken::new();
@@ -594,11 +616,13 @@ mod windows {
                     model: model.clone(),
                     sha256,
                     tile: 256,
+                    direct: false,
                 };
                 let Run::Completed {
                     image: raw,
                     cache_hit,
                     tile,
+                    direct: false,
                 } = run(key, &image, &mut leases, &Arc::new(model_lease), &cancel).unwrap()
                 else {
                     panic!("pinned runtime fell back to the CLI");
@@ -646,6 +670,7 @@ mod tests {
             model: "weights".into(),
             sha256: "sha256".into(),
             tile,
+            direct: false,
         };
         let now = Instant::now();
         let resident = || {

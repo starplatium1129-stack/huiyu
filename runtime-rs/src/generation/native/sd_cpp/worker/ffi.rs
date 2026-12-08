@@ -1,0 +1,590 @@
+//! Private to the isolated worker. ABI from stable-diffusion.h at 6f3aac6.
+//! The gateway pins every DLL and input file for the entire child lifetime.
+use super::{Event, Launch, MAX_PREVIEW, Mapping, Request, encode, invalid, pixels};
+use image::{RgbImage, codecs::jpeg::JpegEncoder, imageops::thumbnail};
+use libloading::os::windows::{
+    LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32, Library,
+};
+use serde_json::Value;
+use std::{
+    ffi::{CStr, CString, c_char, c_void},
+    fs::File,
+    io::{self, Write},
+    path::Path,
+    ptr,
+    sync::atomic::{AtomicBool, Ordering},
+    time::Duration,
+};
+
+type Ptr = *mut c_void;
+type View = *const c_void;
+type Str = *const c_char;
+type Status = i32;
+type Callback = unsafe extern "C" fn(*const Progress, Ptr);
+type Access = unsafe extern "C" fn(Str, i32, Ptr) -> bool;
+
+#[repr(C)]
+struct Progress {
+    stage: Str,
+    detail: Str,
+    unit: Str,
+    completed: i64,
+    total: i64,
+    data: View,
+}
+#[repr(C)]
+struct Frames {
+    count: i32,
+    frames: *const View,
+}
+#[repr(C)]
+struct Sampling {
+    pass: i32,
+    seconds: f32,
+    denoised: Frames,
+    noisy: Frames,
+}
+#[repr(C)]
+struct Preview {
+    mode: Str,
+    interval: i32,
+    denoised: bool,
+    noisy: bool,
+}
+#[repr(C)]
+struct Options {
+    console: bool,
+    preview: Preview,
+}
+#[repr(C)]
+struct Lora {
+    high_noise: bool,
+    multiplier: f32,
+    path: Str,
+}
+
+macro_rules! symbols {
+    ($($name:ident: $ty:ty),+ $(,)?) => {
+        struct Api { $($name: $ty),+ }
+        impl Api {
+            fn load(dll:&Library) -> io::Result<Self> {
+                // SAFETY: callers supply the pinned library, which outlives these pointers.
+                unsafe { Ok(Self { $($name: *dll.get::<$ty>(concat!(stringify!($name),"\0").as_bytes())
+                    .map_err(io::Error::other)?),+ }) }
+            }
+        }
+    }
+}
+
+symbols! {
+    sd_get_last_error:unsafe extern "C" fn()->Str,
+    sd_ctx_opt_create:unsafe extern "C" fn()->Ptr,
+    sd_img_gen_opt_create:unsafe extern "C" fn()->Ptr,
+    sd_opt_free:unsafe extern "C" fn(Ptr),
+    sd_opt_set_string:unsafe extern "C" fn(Ptr,Str,Str)->Status,
+    sd_opt_set_bool:unsafe extern "C" fn(Ptr,Str,bool)->Status,
+    sd_opt_set_int:unsafe extern "C" fn(Ptr,Str,i64)->Status,
+    sd_opt_set_float:unsafe extern "C" fn(Ptr,Str,f64)->Status,
+    sd_opt_set_floats:unsafe extern "C" fn(Ptr,Str,*const f32,usize)->Status,
+    sd_opt_set_loras:unsafe extern "C" fn(Ptr,Str,*const Lora,usize)->Status,
+    sd_opt_set_tensor:unsafe extern "C" fn(Ptr,Str,View)->Status,
+    sd_tensor_create:unsafe extern "C" fn(i32,usize,*const i64,View,usize)->Ptr,
+    sd_tensor_free:unsafe extern "C" fn(Ptr),
+    sd_tensor_type:unsafe extern "C" fn(View)->i32,
+    sd_tensor_rank:unsafe extern "C" fn(View)->usize,
+    sd_tensor_dim:unsafe extern "C" fn(View,usize)->i64,
+    sd_tensor_byte_size:unsafe extern "C" fn(View)->usize,
+    sd_tensor_data:unsafe extern "C" fn(View)->View,
+    sd_ctx_create:unsafe extern "C" fn(View,*mut Ptr)->Status,
+    sd_ctx_set_file_access_callback:unsafe extern "C" fn(Ptr,Access,Ptr)->Status,
+    sd_ctx_set_progress_callback:unsafe extern "C" fn(Ptr,Option<Callback>,Ptr,*const Options)->Status,
+    sd_ctx_free:unsafe extern "C" fn(Ptr),
+    sd_generate_image:unsafe extern "C" fn(Ptr,View,*mut Ptr)->Status,
+    sd_cancel_generation:unsafe extern "C" fn(Ptr,i32),
+    sd_result_get_image_count:unsafe extern "C" fn(View)->usize,
+    sd_result_get_image:unsafe extern "C" fn(View,usize)->View,
+    sd_result_get_generation_info:unsafe extern "C" fn(View,usize)->Str,
+    sd_result_free:unsafe extern "C" fn(Ptr),
+}
+
+struct Owned(Ptr, unsafe extern "C" fn(Ptr));
+impl Drop for Owned {
+    fn drop(&mut self) {
+        // SAFETY: unique handle paired with its destructor, dropped before DLLs.
+        unsafe { (self.1)(self.0) }
+    }
+}
+
+fn string(s: &str) -> io::Result<CString> {
+    CString::new(s).map_err(|_| invalid())
+}
+fn library(path: &Path) -> io::Result<Library> {
+    if !path.is_absolute() {
+        return Err(invalid());
+    }
+    // SAFETY: only load from the leased, manifest-checked directory and System32.
+    unsafe {
+        Library::load_with_flags(
+            path,
+            LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32,
+        )
+    }
+    .map_err(io::Error::other)
+}
+
+impl Api {
+    fn error(&self, status: i32) -> io::Error {
+        // SAFETY: copy the library's thread-local diagnostic before any other API call.
+        let message = unsafe {
+            let p = (self.sd_get_last_error)();
+            if p.is_null() {
+                String::new()
+            } else {
+                CStr::from_ptr(p)
+                    .to_string_lossy()
+                    .chars()
+                    .take(500)
+                    .collect()
+            }
+        };
+        let label = if status == 6 {
+            "out of memory"
+        } else {
+            "sd.cpp"
+        };
+        io::Error::other(format!("{label} ({status}) {message}"))
+    }
+
+    fn check(&self, status: i32) -> io::Result<()> {
+        if status == 0 {
+            Ok(())
+        } else {
+            Err(self.error(status))
+        }
+    }
+
+    fn owned(&self, p: Ptr, free: unsafe extern "C" fn(Ptr)) -> io::Result<Owned> {
+        if p.is_null() {
+            Err(self.error(-1))
+        } else {
+            Ok(Owned(p, free))
+        }
+    }
+
+    fn set(&self, opt: &Owned, key: &str, value: &Value) -> io::Result<()> {
+        let k = string(key)?;
+        let k = k.as_ptr();
+        // SAFETY: sd_opt_set_* copies each value before returning.
+        unsafe {
+            self.check(match value {
+                Value::String(v) => (self.sd_opt_set_string)(opt.0, k, string(v)?.as_ptr()),
+                Value::Bool(v) => (self.sd_opt_set_bool)(opt.0, k, *v),
+                Value::Number(v)
+                    if matches!(
+                        key,
+                        "width"
+                            | "height"
+                            | "seed"
+                            | "sample.steps"
+                            | "batch_count"
+                            | "conditioning_cache_size"
+                    ) =>
+                {
+                    (self.sd_opt_set_int)(opt.0, k, v.as_i64().ok_or_else(invalid)?)
+                }
+                Value::Number(v) => {
+                    (self.sd_opt_set_float)(opt.0, k, v.as_f64().ok_or_else(invalid)?)
+                }
+                Value::Array(v) if key == "sample.sigmas" => {
+                    let values = v
+                        .iter()
+                        .map(|i| i.as_f64().map(|v| v as f32).ok_or_else(invalid))
+                        .collect::<io::Result<Vec<_>>>()?;
+                    (self.sd_opt_set_floats)(opt.0, k, values.as_ptr(), values.len())
+                }
+                Value::Null => return Ok(()),
+                _ => return Err(invalid()),
+            })
+        }
+    }
+
+    fn input(&self, opt: &Owned, key: &CStr, shape: [i64; 3], data: &[u8]) -> io::Result<()> {
+        // SAFETY: validated CHW descriptor (channels fastest). Create copies
+        // the mapping, and the option retains storage after this handle drops.
+        unsafe {
+            let t = self.owned(
+                (self.sd_tensor_create)(1, 3, shape.as_ptr(), data.as_ptr().cast(), data.len()),
+                self.sd_tensor_free,
+            )?;
+            self.check((self.sd_opt_set_tensor)(opt.0, key.as_ptr(), t.0))
+        }
+    }
+
+    // SAFETY: caller guarantees that the tensor's owning result or callback
+    // remains live for the borrow and that the tensor is immutable.
+    unsafe fn rgb<'a>(&self, tensor: View) -> io::Result<([u32; 2], &'a [u8])> {
+        unsafe {
+            if tensor.is_null()
+                || (self.sd_tensor_type)(tensor) != 1
+                || (self.sd_tensor_rank)(tensor) != 3
+                || (self.sd_tensor_dim)(tensor, 0) != 3
+            {
+                return Err(invalid());
+            }
+            let dim =
+                |axis| u32::try_from((self.sd_tensor_dim)(tensor, axis)).map_err(|_| invalid());
+            let dims = [dim(1)?, dim(2)?];
+            let size = pixels(dims)? * 3;
+            let data = (self.sd_tensor_data)(tensor);
+            if data.is_null() || (self.sd_tensor_byte_size)(tensor) != size {
+                return Err(invalid());
+            }
+            Ok((dims, std::slice::from_raw_parts(data.cast(), size)))
+        }
+    }
+}
+
+struct Reporter<'a> {
+    api: &'a Api,
+    pipe: &'a mut File,
+    failed: bool,
+}
+
+impl Reporter<'_> {
+    fn preview(&self, progress: &Progress) -> Option<Vec<u8>> {
+        // SAFETY: only called for "sampling", while the progress callback
+        // owns its borrowed frames. Never retain a pointer beyond the callback.
+        let ([w, h], bytes) = unsafe {
+            let frames = &progress.data.cast::<Sampling>().as_ref()?.denoised;
+            if frames.count < 1 || frames.frames.is_null() {
+                return None;
+            }
+            self.api.rgb(*frames.frames).ok()?
+        };
+        let image = RgbImage::from_raw(w, h, bytes.to_vec())?;
+        let max = w.max(h);
+        let scaled = if max > 384 {
+            thumbnail(&image, (w * 384 / max).max(1), (h * 384 / max).max(1))
+        } else {
+            image
+        };
+        let mut jpeg = Vec::new();
+        JpegEncoder::new_with_quality(&mut jpeg, 74)
+            .encode_image(&scaled)
+            .ok()?;
+        (jpeg.len() <= MAX_PREVIEW).then_some(jpeg)
+    }
+
+    fn report(&mut self, p: &Progress) -> io::Result<()> {
+        if p.stage.is_null() {
+            return Ok(());
+        }
+        // SAFETY: stage is a borrowed NUL-terminated C string.
+        match unsafe { CStr::from_ptr(p.stage) }.to_bytes() {
+            b"sampling" if p.total > 0 && p.completed >= 0 => {
+                let jpeg = self.preview(p).unwrap_or_default();
+                self.pipe.write_all(&encode(&Event::Progress {
+                    step: p.completed as u64,
+                    total: p.total as u64,
+                    preview: jpeg.len(),
+                })?)?;
+                self.pipe.write_all(&jpeg)
+            }
+            b"decoding" => self.pipe.write_all(&encode(&Event::Decoding)?),
+            _ => Ok(()),
+        }
+    }
+}
+
+unsafe extern "C" fn progress(event: *const Progress, data: Ptr) {
+    // SAFETY: sd.cpp invokes the callback synchronously on the generator
+    // thread. The reporter is pinned on its stack until unregistering.
+    let reporter = unsafe { &mut *data.cast::<Reporter<'_>>() };
+    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        if let Some(event) = unsafe { event.as_ref() }
+            && reporter.report(event).is_err()
+        {
+            reporter.failed = true;
+        }
+    }))
+    .map_err(|_| reporter.failed = true);
+}
+
+unsafe extern "C" fn allow(path: Str, action: i32, data: Ptr) -> bool {
+    if path.is_null() || !matches!(action, 0 | 1) {
+        return false;
+    }
+    // SAFETY: the boxed Launch lives until the context is freed. Only
+    // the exact pinned model and staged LoRA paths are allowed.
+    let launch = unsafe { &*data.cast::<Launch>() };
+    let Ok(path) = unsafe { CStr::from_ptr(path) }.to_str() else {
+        return false;
+    };
+    let path = Path::new(path);
+    ["diffusion_model_path", "vae_path", "llm_path"]
+        .iter()
+        .any(|k| {
+            launch.context[*k]
+                .as_str()
+                .is_some_and(|v| Path::new(v) == path)
+        })
+        || launch.loras.values().any(|v| v == path)
+}
+
+pub(super) struct Model {
+    ctx: Owned,
+    api: Api,
+    launch: Box<Launch>,
+    _modules: Vec<Library>,
+}
+
+impl Model {
+    pub fn open(launch: Launch) -> io::Result<Self> {
+        let mut launch = Box::new(launch);
+        let dir = &launch.dir;
+        let accelerator = match launch.backend.as_str() {
+            "cuda0" => "ggml-cuda.dll",
+            "vulkan0" => "ggml-vulkan.dll",
+            _ => return Err(invalid()),
+        };
+        let ggml = library(&dir.join("ggml.dll"))?;
+        let mut backends = Vec::new();
+        // SAFETY: use the pinned ggml backend API. Preload both DLLs using
+        // restricted search flags so no cwd or PATH lookup can supply them.
+        unsafe {
+            let register = ggml
+                .get::<unsafe extern "C" fn(Str) -> Ptr>(b"ggml_backend_load\0")
+                .map_err(io::Error::other)?;
+            for name in ["ggml-cpu-x64.dll", accelerator] {
+                let path = dir.join(name);
+                backends.push(library(&path)?);
+                if register(string(path.to_str().ok_or_else(invalid)?)?.as_ptr()).is_null() {
+                    return Err(invalid());
+                }
+            }
+        }
+        let dll = library(&dir.join("stable-diffusion.dll"))?;
+        let api = Api::load(&dll)?;
+        // SAFETY: apply only gateway-generated options. All owned handles
+        // and backing libraries outlive callbacks and generation.
+        unsafe {
+            let opt = api.owned((api.sd_ctx_opt_create)(), api.sd_opt_free)?;
+            for (name, value) in launch.context.as_object().ok_or_else(invalid)? {
+                api.set(&opt, name, value)?;
+            }
+            let mut ctx = ptr::null_mut();
+            api.check((api.sd_ctx_create)(opt.0, &mut ctx))?;
+            let ctx = api.owned(ctx, api.sd_ctx_free)?;
+            api.check((api.sd_ctx_set_file_access_callback)(
+                ctx.0,
+                allow,
+                ptr::from_mut(launch.as_mut()).cast(),
+            ))?;
+            let mut modules = vec![dll, ggml];
+            modules.extend(backends);
+            Ok(Self {
+                ctx,
+                api,
+                launch,
+                _modules: modules,
+            })
+        }
+    }
+
+    fn options(&self, req: &Request, map: &Mapping) -> io::Result<Owned> {
+        let api = &self.api;
+        // SAFETY: new opaque options, immediately attached to their destructor.
+        let opt = unsafe { api.owned((api.sd_img_gen_opt_create)(), api.sd_opt_free)? };
+        let data = &req.payload;
+        for name in [
+            "width",
+            "height",
+            "prompt",
+            "negative_prompt",
+            "seed",
+            "batch_count",
+            "strength",
+        ] {
+            api.set(&opt, name, &data[name])?;
+        }
+        let sample = &data["sample_params"];
+        for (key, value) in [
+            ("sample.steps", &sample["sample_steps"]),
+            ("sample.method", &sample["sample_method"]),
+            ("sample.scheduler", &sample["scheduler"]),
+            ("sample.sigmas", &sample["custom_sigmas"]),
+            ("sample.flow_shift", &sample["flow_shift"]),
+            ("sample.guidance.txt_cfg", &sample["guidance"]["txt_cfg"]),
+            (
+                "sample.guidance.distilled_guidance",
+                &sample["guidance"]["distilled_guidance"],
+            ),
+            ("vae_tiling.enabled", &data["vae_tiling_params"]["enabled"]),
+        ] {
+            api.set(&opt, key, value)?;
+        }
+        if data["cache_mode"] == "easycache" {
+            api.set(&opt, "cache.mode", &data["cache_mode"])?;
+            for pair in data["cache_option"]
+                .as_str()
+                .ok_or_else(invalid)?
+                .split(',')
+            {
+                let (name, value) = pair.split_once('=').ok_or_else(invalid)?;
+                let key = match name {
+                    "threshold" => "cache.reuse_threshold",
+                    "start" => "cache.start_percent",
+                    "end" => "cache.end_percent",
+                    _ => return Err(invalid()),
+                };
+                api.set(
+                    &opt,
+                    key,
+                    &Value::from(value.parse::<f64>().map_err(|_| invalid())?),
+                )?;
+            }
+        }
+        if let Some(entries) = data["lora"].as_array() {
+            let paths = entries
+                .iter()
+                .map(|entry| {
+                    let name = entry["path"].as_str().ok_or_else(invalid)?;
+                    string(
+                        self.launch
+                            .loras
+                            .get(name)
+                            .and_then(|p| p.to_str())
+                            .ok_or_else(invalid)?,
+                    )
+                })
+                .collect::<io::Result<Vec<_>>>()?;
+            let loras = entries
+                .iter()
+                .zip(&paths)
+                .map(|(entry, path)| {
+                    Ok(Lora {
+                        high_noise: false,
+                        multiplier: entry["multiplier"].as_f64().ok_or_else(invalid)? as f32,
+                        path: path.as_ptr(),
+                    })
+                })
+                .collect::<io::Result<Vec<_>>>()?;
+            // SAFETY: the descriptor array and all paths survive the copying call.
+            unsafe {
+                api.check((api.sd_opt_set_loras)(
+                    opt.0,
+                    c"loras".as_ptr(),
+                    loras.as_ptr(),
+                    loras.len(),
+                ))?;
+            }
+        }
+        if let Some([w, h]) = req.frame.input {
+            let count = pixels([w, h])?;
+            api.input(
+                &opt,
+                c"init_image",
+                [3, w.into(), h.into()],
+                map.read(0, count * 3)?,
+            )?;
+            if req.frame.mask {
+                api.input(
+                    &opt,
+                    c"mask_image",
+                    [1, w.into(), h.into()],
+                    map.read(count * 3, count)?,
+                )?;
+            }
+        }
+        Ok(opt)
+    }
+
+    pub fn generate(&mut self, pipe: &mut File, req: Request) -> io::Result<Event> {
+        let mut map = Mapping::map(&req.frame, false)?;
+        let opt = self.options(&req, &map)?;
+        let api = &self.api;
+        let mut reporter = Reporter {
+            api,
+            pipe,
+            failed: false,
+        };
+        let options = Options {
+            console: false,
+            preview: Preview {
+                mode: if req.payload["preview"] == "proj" {
+                    c"proj".as_ptr()
+                } else {
+                    ptr::null()
+                },
+                interval: 2,
+                denoised: true,
+                noisy: false,
+            },
+        };
+        // SAFETY: only sd_cancel_generation is called concurrently. Its
+        // atomic flag is documented as thread safe. The scoped watcher joins
+        // before unregister/reset/free, including during cancellation.
+        unsafe {
+            let ctx = self.ctx.0;
+            (api.sd_cancel_generation)(ctx, 2);
+            if map.cancel().load(Ordering::Acquire) != 0 {
+                return Ok(Event::Cancelled);
+            }
+            api.check((api.sd_ctx_set_progress_callback)(
+                ctx,
+                Some(progress),
+                ptr::from_mut(&mut reporter).cast(),
+                &options,
+            ))?;
+            let mut result = ptr::null_mut();
+            let done = AtomicBool::new(false);
+            let stop = map.cancel();
+            let pointer = ctx as usize;
+            let status = std::thread::scope(|scope| {
+                let watcher = scope.spawn(|| {
+                    while !done.load(Ordering::Acquire) {
+                        if stop.load(Ordering::Acquire) != 0 {
+                            (api.sd_cancel_generation)(pointer as Ptr, 0);
+                        }
+                        std::thread::park_timeout(Duration::from_millis(2));
+                    }
+                });
+                let status = (api.sd_generate_image)(ctx, opt.0, &mut result);
+                done.store(true, Ordering::Release);
+                watcher.thread().unpark();
+                status
+            });
+            let error = (status != 0).then(|| api.error(status));
+            let result = (!result.is_null()).then(|| Owned(result, api.sd_result_free));
+            api.check((api.sd_ctx_set_progress_callback)(
+                ctx,
+                None,
+                ptr::null_mut(),
+                ptr::null(),
+            ))?;
+            if status == 10 || stop.load(Ordering::Acquire) != 0 {
+                (api.sd_cancel_generation)(ctx, 2);
+                return Ok(Event::Cancelled);
+            }
+            if let Some(err) = error {
+                return Err(err);
+            }
+            let result = result.ok_or_else(invalid)?;
+            if reporter.failed || (api.sd_result_get_image_count)(result.0) != 1 {
+                return Err(invalid());
+            }
+            let (dims, bytes) = api.rgb((api.sd_result_get_image)(result.0, 0))?;
+            if dims != req.frame.output {
+                return Err(invalid());
+            }
+            map.write(0, bytes)?;
+            let info = (api.sd_result_get_generation_info)(result.0, 0);
+            let recipe = if info.is_null() {
+                String::new()
+            } else {
+                CStr::from_ptr(info).to_string_lossy().into_owned()
+            };
+            Ok(Event::Complete { recipe })
+        }
+    }
+}

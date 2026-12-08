@@ -5,6 +5,7 @@ import { getRuntimeTaskByKey, submitRuntimeTask, waitForRuntimeTask, fetchRuntim
 import type { AnimaGenerationState, AnimaPublicJob, AnimaResult, AnimaResultContext, SDBackend } from '@/types/anima'
 import type { TaskRecord } from '../../../types/tasks'
 import { classifySDError } from '@/utils/sdError'
+import { drawingPreviewUrl, nextDrawingProgress } from '@/utils/drawingFeedback'
 import { metadataFromJob, animaRequestPayload, type AnimaRequest } from './animaSessionContract'
 
 export function imageFailurePatch(error: unknown, statusText: string, provider: SDBackend) {
@@ -51,18 +52,21 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
     update: job => {
       if (!options.canUpdateProgress()) return
       const state = options.state.value
-      const progress = typeof job.progress === 'number' && Number.isFinite(job.progress) ? Math.max(0, Math.min(1, job.progress)) : null
-      const elapsedSeconds = typeof job.elapsedSeconds === 'number' && Number.isFinite(job.elapsedSeconds) ? Math.max(0, job.elapsedSeconds) : state.elapsedSeconds
-      const progressText = job.progressText || (job.status === 'queued' ? '正在排队…' : '正在绘制…')
+      const progress = nextDrawingProgress(state.progress, job.progress)
       const currentNode = typeof job.currentNode === 'string' ? job.currentNode : state.currentNode
+      const backwards = typeof job.progress === 'number' && progress !== null && job.progress < progress && currentNode === state.currentNode
+      const previewDataUrl = backwards ? state.previewDataUrl : drawingPreviewUrl(job.previewDataUrl) ?? state.previewDataUrl
+      const elapsedSeconds = typeof job.elapsedSeconds === 'number' && Number.isFinite(job.elapsedSeconds) ? Math.max(state.elapsedSeconds, job.elapsedSeconds) : state.elapsedSeconds
+      const progressText = backwards ? state.progressText
+        : job.progressText || (job.status === 'queued' ? '正在排队…' : '正在绘制…')
       const phase = job.status === 'cancelling' ? 'cancelling' : state.phase
       const statusText = job.status === 'cancelling' ? '取消中…' : state.statusText
       const metadata = job.metadata
       const provider = job.provider === 'comfy' || job.provider === 'native' ? job.provider : undefined
       const metadataChanged = metadata && !equalMetadata(state.job, { ...metadata, provider, resultUrl: job.resultUrl || metadata.resultUrl || null })
       if (!metadataChanged && state.backendStatus === job.status && state.progress === progress && state.elapsedSeconds === elapsedSeconds
-        && state.progressText === progressText && state.currentNode === currentNode && state.phase === phase && state.statusText === statusText) return
-      const progressPatch = { backendStatus: job.status, progress, elapsedSeconds, progressText, currentNode, phase, statusText }
+        && state.previewDataUrl === previewDataUrl && state.progressText === progressText && state.currentNode === currentNode && state.phase === phase && state.statusText === statusText) return
+      const progressPatch = { backendStatus: job.status, progress, previewDataUrl, elapsedSeconds, progressText, currentNode, phase, statusText }
       if (metadataChanged) patch({ ...progressPatch, job: metadataFromJob(job, request, family) })
       else patch(progressPatch)
     },
@@ -73,7 +77,7 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
   const result: AnimaResult = { url: URL.createObjectURL(blob), blob, metadata: facts }
   if (options.state.value.result) URL.revokeObjectURL(options.state.value.result.url)
   options.discardStashed()
-  patch({ result, job: facts, resultContext: options.context, phase: 'succeeded', progress: 1, progressText: '生成完成', currentNode: null, statusText: '生成完成', errorMsg: '', errorReport: null })
+  patch({ result, job: facts, resultContext: options.context, phase: 'succeeded', progress: 1, previewDataUrl: null, progressText: '生成完成', currentNode: null, statusText: '生成完成', errorMsg: '', errorReport: null })
   await options.onResult(result)
 }
 
@@ -86,6 +90,7 @@ async function runRuntimeImage(kind: 'anima' | 'creative', input: Record<string,
   signal.throwIfAborted()
   const fast = kind === 'anima' && accepted.provider === 'native'
   const task = await waitForRuntimeTask(accepted.taskId, signal, update, {
+    timeoutMs: 10 * 60 * 1000,
     get runningIntervalMs() { return imagePollInterval(fast) },
   })
   const blob = await fetchRuntimeResult(runtimeResultPath(task), signal, task)
@@ -104,16 +109,19 @@ export async function runRuntimeAnima(options: {
   const { task, blob } = await runRuntimeImage(options.family === 'krea2' ? 'creative' : 'anima', options.input, options.key, options.signal, value => {
     if (!options.isCurrent() || !options.canUpdateProgress()) return
     const live = value.status === 'running' && value.recoveryState === 'normal' ? value.liveProgress : null
-    const progress = typeof live?.value === 'number' && Number.isFinite(live.value) ? Math.max(0, Math.min(1, live.value)) : null
-    const message = typeof live?.message === 'string' && live.message.trim() ? live.message : taskMessage(value)
     const state = options.state.value
+    const progress = nextDrawingProgress(state.progress, live?.value)
+    const currentNode = typeof live?.currentNode === 'string' ? live.currentNode : null
+    const backwards = typeof live?.value === 'number' && progress !== null && live.value < progress && currentNode === state.currentNode
+    const previewDataUrl = backwards ? state.previewDataUrl : drawingPreviewUrl(live?.previewDataUrl) ?? state.previewDataUrl
+    const message = backwards ? state.progressText
+      : typeof live?.message === 'string' && live.message.trim() ? live.message : taskMessage(value)
     const phase = value.status === 'cancelling' ? 'cancelling' : 'running'
     const backendStatus = value.recoveryState === 'normal' ? value.status : value.recoveryState
-    const currentNode = typeof live?.currentNode === 'string' ? live.currentNode : null
-    const elapsedSeconds = typeof live?.elapsedSeconds === 'number' && Number.isFinite(live.elapsedSeconds) ? Math.max(0, live.elapsedSeconds) : state.elapsedSeconds
+    const elapsedSeconds = typeof live?.elapsedSeconds === 'number' && Number.isFinite(live.elapsedSeconds) ? Math.max(state.elapsedSeconds, live.elapsedSeconds) : state.elapsedSeconds
     if (state.phase === phase && state.backendStatus === backendStatus && state.progress === progress
-      && state.progressText === message && state.statusText === message && state.currentNode === currentNode && state.elapsedSeconds === elapsedSeconds) return
-    options.state.value = { ...state, phase, backendStatus, progress, progressText: message, statusText: message, currentNode, elapsedSeconds }
+      && state.previewDataUrl === previewDataUrl && state.progressText === message && state.statusText === message && state.currentNode === currentNode && state.elapsedSeconds === elapsedSeconds) return
+    options.state.value = { ...state, phase, backendStatus, progress, previewDataUrl, progressText: message, statusText: message, currentNode, elapsedSeconds }
   }, options.context as Record<string, unknown> | undefined, options.onSubmitting, options.resume, options.accepted)
   const { runtimeImageMetadata, runtimeTaskResultContext } = await import('@/utils/runtimeTaskResult')
   if (!options.isCurrent()) return
@@ -122,7 +130,7 @@ export async function runRuntimeAnima(options: {
   const result = { url: URL.createObjectURL(blob), blob, metadata }
   if (options.state.value.result) URL.revokeObjectURL(options.state.value.result.url)
   options.discardStashed()
-  options.state.value = { ...options.state.value, result, job: metadata, resultContext: context, phase: 'succeeded', progress: 1,
+  options.state.value = { ...options.state.value, result, job: metadata, resultContext: context, phase: 'succeeded', progress: 1, previewDataUrl: null,
     statusText: '生成完成 · 已保存在收件箱', progressText: '生成完成', errorMsg: '', errorReport: null }
   await options.onResult(result)
 }

@@ -38,17 +38,20 @@
               : `${sdCppCore.outdated ? '更新至' : '安装'} ${sdCppCore.release}（约 ${formatSetupBytes(sdCppCore.downloadBytes)}${sdCppCore.outdated ? '，替换旧版核心' : ''}）· 解锁 MOSS Spectrum、Anima EasyCache 与内置 4x 放大` }}
           </p>
           <p v-else class="inference-core-note" role="status">{{ setup.checking.value ? '正在检查原生核心…' : '暂未读取到原生核心状态。' }}</p>
+          <p v-if="sdCppCore?.acceleration" class="inference-core-note">
+            {{ sdCppCore.acceleration.architecture }} 单架构加速包 · {{ sdCppCore.acceleration.installed ? '已就绪' : formatSetupBytes(sdCppCore.acceleration.downloadBytes) }}
+          </p>
           <p v-if="coreBlocker" class="inference-core-note" role="status">{{ coreBlocker }}</p>
           <div class="inference-inline-actions">
             <button v-if="coreAttempted && setup.operationUncertain.value && !setup.operation.value" class="btn btn-primary btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">继续核对进度</button>
-            <button v-else-if="sdCppCore && !sdCppCore.installed" class="btn btn-primary btn-sm" type="button"
+            <button v-else-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" class="btn btn-primary btn-sm" type="button"
               :disabled="!canInstallSdCppCore" aria-describedby="inference-core-consent" @click="installCore">
-              {{ sdCppCore.outdated ? '一键更新核心' : '一键安装核心' }}
+              {{ sdCppCore.installed ? '准备本机加速包' : sdCppCore.outdated ? '一键更新核心' : '一键安装核心' }}
             </button>
             <button v-else-if="!sdCppCore" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.recheck">重新检查核心</button>
             <button class="btn btn-ghost btn-sm" type="button" @click="openSetupDrawer(true)">管理免 Python 模型</button>
           </div>
-          <p v-if="sdCppCore && !sdCppCore.installed" id="inference-core-consent" class="inference-core-note">
+          <p v-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" id="inference-core-consent" class="inference-core-note">
             点击安装或更新即同意下载并接受 <a v-if="sdCppLicense" :href="sdCppLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a><span v-else>sd.cpp 许可</span>。
           </p>
           <SetupTransferProgress v-if="coreProgressAtTop && coreOperation?.status === 'running'" title="准备 sd.cpp 核心" :phase="setupTransferPhase(coreOperation)"

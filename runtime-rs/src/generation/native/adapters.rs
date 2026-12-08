@@ -535,6 +535,10 @@ fn moss_bf16_ready(root: &Path) -> bool {
 }
 pub(crate) fn settings(settings: &Settings) -> Result<Settings> {
     let mut adapter = settings.clone();
+    adapter.worker = settings.worker.with_file_name("adapter_worker.py");
+    if !adapter.worker.is_file() {
+        return Err(crate::python_extension::unavailable());
+    }
     adapter.python = settings.adapter_python.clone().ok_or_else(|| {
         ApiError::new(
             503,
@@ -542,7 +546,6 @@ pub(crate) fn settings(settings: &Settings) -> Result<Settings> {
             "请在控制室选择所需图像模型并准备原生运行库，或在高级设置中复用已有独立 Python",
         )
     })?;
-    adapter.worker = settings.worker.with_file_name("adapter_worker.py");
     // Anima's Cosmos backend and residency do not configure other model families.
     adapter.acceleration = "native".into();
     adapter.memory_policy = settings.adapter_memory_policy.clone();

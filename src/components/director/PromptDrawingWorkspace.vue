@@ -146,6 +146,7 @@
           :online="engineOnline"
           :connected="engineOnline && engineConnected"
           :provider="native.mode.value ? 'native' : animaState.provider" :readiness-text="engineStatusText"
+          :setup-model="!engineOnline && (native.mode.value ? native.session.value?.form.modelId : animaState.provider === 'native' ? animaState.modelId : undefined) || undefined"
           :size="genBarSize"
           :anima-sizes="animaBarSizes"
           :custom-size="animaSizeLimits"
@@ -260,7 +261,7 @@
             <template #style><PromptInspectorStyle :bindings="styleBindings" engine="moss" /></template>
           </component></AsyncPanel>
           <AsyncPanel v-else :loader="loadInspectorRender" cache-key="director:render" skeleton="inspector" label="绘制参数" v-slot="{ component }"><component :is="component" :bindings="renderBindings">
-            <template #size><GenerationSizePicker :engine="drawEngine" :size="genBarSize" :anima-sizes="animaBarSizes" :custom-size="animaSizeLimits" :busy="generationBusy" @update:size="setCanvasSize" /></template>
+            <template #size><GenerationSizePicker :engine="drawEngine" :size="genBarSize" :anima-sizes="animaBarSizes" :custom-size="animaSizeLimits" :busy="generationBusy && generationPresentation.phase !== 'cancelling'" @update:size="setCanvasSize" /></template>
             <template #style><PromptInspectorStyle :bindings="styleBindings" /></template>
           </component></AsyncPanel>
           <OutfitOverrideNotice v-if="outfitOverridden && !native.mode.value" />
@@ -277,6 +278,7 @@
                 :display-result-url="displayResultUrl"
                 :draw-engine="drawEngine"
                 :result-upscalers="resultUpscalers"
+                :native-ultra-sharp="animaState.provider === 'native' && !!resultModel?.zeroPython"
                 :inpaint-original-url="inpaintOriginalUrl"
                 :inpaint-compare-active="inpaintCompareActive"
                 :shots-pending="shotsPending"
@@ -429,12 +431,16 @@ const {
   deliveryBindings, dialogBindings,
 } = workspace
 
+const resultModel = computed(() => {
+  const state = animaState.value
+  return state.models.find(entry => entry.id === state.result?.metadata.modelId)
+})
 const resultUpscalers = computed(() => {
   const state = animaState.value
   const result = state.result
   if (drawEngine.value !== 'anima' || !result || displayResultUrl.value !== result.url) return null
   if (state.provider !== 'native') return Object.keys(ANIMA_PIXEL_UPSCALERS)
-  const model = state.models.find(entry => entry.id === result.metadata.modelId)
+  const model = resultModel.value
   const capabilities = model?.capabilities
   if (!capabilities?.hires || (model?.zeroPython && !capabilities.hiresOnly)) return null
   return capabilities.hiresUpscalers ?? []

@@ -5,6 +5,11 @@ use tokio_util::sync::CancellationToken;
 
 pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
+    #[cfg(windows)]
+    if let [mode, id] = args.as_slice() && mode == "--anima-worker" {
+        crate::generation::native::sd_cpp::worker::child(id)?;
+        return Ok(());
+    }
     let desktop_owned = args.iter().any(|arg| arg == "--desktop-owned");
     if desktop_owned {
         use std::io::Read;

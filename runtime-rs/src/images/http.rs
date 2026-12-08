@@ -58,6 +58,10 @@ struct ImagePrewarm {
     model_id: String,
     width: u32,
     height: u32,
+    #[serde(default)]
+    live_preview: bool,
+    #[serde(default)]
+    model_switch: bool,
     lora_id: Option<String>,
     lora_strength: Option<f64>,
 }
@@ -83,7 +87,14 @@ async fn prewarm(
         let input = super::native_adapters::validate(&raw, family(&uri))?;
         let settings = service.backend.native_settings()?;
         let plan = super::native_adapters::plan(&settings, input, None).await?;
-        service.backend.prewarm_sd_cpp(plan).await
+        use generation::native::PrewarmIntent;
+        let intent = match (request.live_preview, request.model_switch) {
+            (false, false) => PrewarmIntent::Background,
+            (true, false) => PrewarmIntent::LivePreview,
+            (false, true) => PrewarmIntent::ModelSwitch,
+            (true, true) => return Err(ApiError::invalid("模型预热用途冲突")),
+        };
+        service.backend.prewarm_sd_cpp(plan, intent).await
     }.await;
     response(outcome, StatusCode::OK)
 }

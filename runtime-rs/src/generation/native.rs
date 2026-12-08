@@ -16,6 +16,7 @@ pub(crate) use queue::MAX_PENDING;
 mod moss;
 mod observations;
 mod prewarm;
+pub(crate) use prewarm::PrewarmIntent;
 pub(in crate::generation) use queue::recovery;
 pub(crate) mod sd_cpp;
 mod worker;
@@ -110,8 +111,11 @@ impl Engine {
     }
 
     pub(crate) fn owns_gpu(&self) -> bool {
-        self.gpu_owned.load(Ordering::SeqCst)
-            || self.manga_line.active_or_resident(|(_, device)| *device == "directml")
+        self.gpu_owned.load(Ordering::SeqCst) || self.auxiliary_gpu_in_use()
+    }
+
+    fn auxiliary_gpu_in_use(&self) -> bool {
+        self.manga_line.active_or_resident(|(_, device)| *device == "directml")
             || sd_cpp::upscaler_resident()
     }
 

@@ -4,6 +4,7 @@ interface TaskResultRef { alias: string; sha256: string; bytes: number; mime: st
 /** Live provider feedback is attached to HTTP reads; it is not a durable task revision. */
 export interface TaskLiveProgress {
   value: number | null; message: string; currentNode: string | null; elapsedSeconds: number;
+  previewDataUrl?: string | null;
 }
 export interface TaskRecord {
   taskId: string; workspaceId: string; principalId: string; requestKey: string; requestFingerprint: string;

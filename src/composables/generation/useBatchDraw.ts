@@ -173,6 +173,8 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   let persistenceTail = Promise.resolve()
   let backendId: string | undefined, remoteTimer: ReturnType<typeof setTimeout> | undefined
   let remoteRead: AbortController | null = null
+  let remoteCommand: AbortController | null = null
+  const pendingRemotePause = ref(false)
   let remoteRevision = 0
   let backendAccepted = false, referenceSaved = false
   function applyRemote(plan: RuntimeImageBatch) {
@@ -197,15 +199,26 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     finally { remoteRead = null; if (!disposed && backendId) remoteTimer = setTimeout(() => { void observeRemote() }, running.value ? 2000 : 8000) }
   }
   async function controlRemote(action: 'pause' | 'resume' | 'retry') {
-    if (!backendId || disposed) return
+    const id = backendId
+    if (!id || disposed || remoteCommand) return
+    const controller = new AbortController()
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(30_000)])
+    const current = () => !disposed && backendId === id && remoteCommand === controller
+    remoteCommand = controller
+    pendingRemotePause.value = action === 'pause'
     try {
       checkOwner()
-      const existing = await imageBatchRequest(backendId)
+      const existing = await imageBatchRequest(id, undefined, undefined, signal)
+      if (!current()) return
       if (!existing && backendAccepted) throw new Error('后台已确认的批次暂不可读取，请恢复原工作区或备份后重试')
       if (!existing && action === 'pause') { storageError.value = '批次尚未接收，请先核对原计划'; return }
-      const plan = await imageBatchRequest(backendId, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()))
-      if (plan) applyRemote(plan)
-    } catch (error) { storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次' }
+      const plan = await imageBatchRequest(id, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()), signal)
+      if (current() && plan) applyRemote(plan)
+    } catch (error) {
+      if (current()) storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次'
+    } finally {
+      if (remoteCommand === controller) { remoteCommand = null; pendingRemotePause.value = false }
+    }
   }
   const checkOwner = () => { if (owner && !sameTempResultOwner(owner)) throw new Error('原批次所属资料来源已变化，请恢复原连接') }
   const progress = computed(() => {
@@ -325,7 +338,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
 
   async function start(items: BatchTargetItem[], count: number, baseSeed: number, unitLabel = '个项目',
     planOptions: { engine?: Exclude<BatchEngine, 'sd'>; runtimeOwned?: boolean } = {}): Promise<void> {
-    if (running.value || resetting.value || disposed || !items.length) return
+    if (running.value || resetting.value || disposed || remoteCommand || !items.length) return
     if (unreadable) { restorePlan(); if (unreadable) { onFlash(storageError.value); return } }
     if (planOptions.engine && planOptions.engine !== 'anima') { onFlash('SD 新生成已退役，请使用当前 Anima/Krea 2 配方'); return }
     if (progress.value.unresolved) { onFlash('请先核对本批已接收任务，再开启新计划。'); return }
@@ -390,7 +403,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     onFlash('正在停止批量…（当前张完成后停止）')
   }
   async function reset() {
-    if (running.value || resetting.value || disposed || progress.value.unresolved || unreadable) return
+    if (running.value || resetting.value || disposed || remoteCommand || progress.value.unresolved || unreadable) return
     resetting.value = true
     try {
       if (storage) { await persistenceTail; await storage.clear() }
@@ -404,7 +417,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   }
   function dispose() {
     if (disposed) return
-    if (backendId) { disposed = true; remoteRead?.abort(); if (remoteTimer) clearTimeout(remoteTimer); return }
+    if (backendId) { disposed = true; remoteRead?.abort(); remoteCommand?.abort(); if (remoteTimer) clearTimeout(remoteTimer); return }
     jobs.value.filter(job => job.status === 'running' || job.status === 'accepted').forEach(job => {
       job.status = job.status === 'running' && job.id === activeJobId && !submissionStarted && job.submitted === false ? 'pending' : 'unknown'
     })
@@ -412,5 +425,6 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     if (jobs.value.length && !resetting.value) void persist()
   }
   return { jobs: readonly(jobs), running: readonly(running), progress, engine: readonly(engine), runtimeOwned: () => runtimeOwned,
-    restored: readonly(restored), storageError: readonly(storageError), resetting: readonly(resetting), background: () => Boolean(backendId), start, resume, retryFailed, cancel, reset, dispose, cancelRequested: readonly(cancelRequested) }
+    restored: readonly(restored), storageError: readonly(storageError), resetting: readonly(resetting), background: () => Boolean(backendId), start, resume, retryFailed, cancel, reset, dispose,
+    cancelRequested: computed(() => pendingRemotePause.value || cancelRequested.value), pendingRemotePause: readonly(pendingRemotePause) }
 }

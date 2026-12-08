@@ -151,6 +151,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
     let ai_root = service.config.ai_workspace_root.clone();
     let app_root = service.config.app_root.clone();
     let checks = tokio::task::spawn_blocking(move || {
+        let python_root = crate::python_extension::root(&app_root, &ai_root);
         let packs_path = app_root.join("tools").join("voice").join("managed-voice-packs.json");
         let packs = std::fs::read(&packs_path)
             .ok()
@@ -164,7 +165,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
                 "ttsInferConfig": ai_root.join("Voice/config/tts_infer.yaml").is_file(),
                 "profilesJson": ai_root.join("Voice/config/profiles.json").is_file(),
                 "voxcpmDir": ai_root.join("VoxCPM").is_dir(),
-                "translationScript": app_root.join("tools").join("translate-zh-ja.py").is_file(),
+                "translationScript": python_root.join("tools/translate-zh-ja.py").is_file(),
             },
             "packs": packs,
         })

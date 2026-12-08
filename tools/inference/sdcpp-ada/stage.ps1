@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$ModelsRoot,
     [Parameter(Mandatory)][string]$RuntimeRoot,
-    [Parameter(Mandatory)][string]$Library
+    [Parameter(Mandatory)][string]$Library,
+    [switch]$CudaExtension
 )
 $ErrorActionPreference = 'Stop'
 $manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '../managed-sdcpp-runtime.windows-x64.json') | ConvertFrom-Json
@@ -12,8 +13,17 @@ $source = Join-Path (Resolve-Path -LiteralPath $ModelsRoot).Path $manifest.direc
 $root = (Resolve-Path -LiteralPath $RuntimeRoot).Path
 $cache = Join-Path $root 'cache'
 $target = Join-Path $cache 'sd-cpp-sm89-v1'
+if ($CudaExtension) {
+    $target = Join-Path $cache 'sd-cpp-cuda-ext-v1'
+    $pins = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'cuda-ext/pins.json') | ConvertFrom-Json
+    $pin = $pins.files.'stable-diffusion.dll'
+    $extension = Join-Path (Split-Path -Parent (Resolve-Path -LiteralPath $Library).Path) 'huiyu-cuda-ext.dll'
+    if ((Get-FileHash -LiteralPath $extension).Hash -ne $pins.files.'huiyu-cuda-ext.dll') {
+        throw 'CUDA extension does not match the tested pair.'
+    }
+}
 if (Test-Path -LiteralPath $target) { throw "Destination already exists. Nothing changed. $target" }
-foreach ($path in @($root, $cache, $source)) {
+foreach ($path in @($root, $source)) {
     $item = Get-Item -LiteralPath $path
     if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
         throw "Unexpected directory or link. $path"
@@ -34,6 +44,16 @@ $files = foreach ($entry in $cuda.serverFiles.PSObject.Properties) {
 }
 if ((Get-FileHash -LiteralPath $Library -Algorithm SHA256).Hash -ne $pin) {
     throw 'The candidate library does not match the tested build.'
+}
+if ($CudaExtension) {
+    $files += [pscustomobject]@{ Name = 'huiyu-cuda-ext.dll'; Source = $extension; Sha256 = $pins.files.'huiyu-cuda-ext.dll' }
+}
+if (!(Test-Path -LiteralPath $cache)) {
+    New-Item -ItemType Directory -Path $cache | Out-Null
+}
+$item = Get-Item -LiteralPath $cache
+if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw "Unexpected directory or link. $cache"
 }
 New-Item -ItemType Directory -Path $target | Out-Null
 foreach ($file in ($files | Sort-Object { $_.Name -eq 'sd-server.exe' })) {

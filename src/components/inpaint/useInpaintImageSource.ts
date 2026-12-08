@@ -205,6 +205,7 @@ export function useInpaintImageSource(deps: InpaintImageSourceDeps) {
     fileInputRef,
     isDragging,
     triggerUpload,
+    processUploadedFile,
     onFileChange,
     onDrop,
     getBlob,

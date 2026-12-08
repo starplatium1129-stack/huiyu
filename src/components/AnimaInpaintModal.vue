@@ -13,6 +13,7 @@ import { automaticMaskBlocker } from '@/composables/generation/animaRequest'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
 import { useToast } from '@/composables/useToast'
+import { useLiveInpaintPreview } from './inpaint/useLiveInpaintPreview'
 import { useInpaintMaskCanvas } from './inpaint/useInpaintMaskCanvas'
 import { useInpaintImageSource, type InpaintSource } from './inpaint/useInpaintImageSource'
 import { useInpaintOutfitPresets } from './inpaint/useInpaintOutfitPresets'
@@ -37,6 +38,7 @@ export interface InpaintSubmitPayload {
 
 const props = defineProps<{
   provider?: 'comfy' | 'native'
+  liveModelAvailable?: boolean
   automaticMaskAvailable?: boolean
   automaticMaskStatus?: ComfyNodeReadiness
   managedStartAvailable?: boolean
@@ -81,6 +83,8 @@ const {
   cursorVisible,
   brushCursorStyle,
   maskUndoCount,
+  strokeRevision,
+  painting,
   clearMask,
   undoMask,
   handleCanvasWheel,
@@ -120,6 +124,7 @@ const {
   fileInputRef,
   isDragging,
   triggerUpload,
+  processUploadedFile,
   onFileChange,
   onDrop,
   getBlob,
@@ -149,6 +154,24 @@ const {
 })
 
 const toast = useToast()
+const canPreview = computed(() => Boolean(props.open && props.liveModelAvailable && native.value && imageReady.value
+  && !wholeImage.value && maskMode.value === 'paint' && !props.submitting))
+const { enabled: live, sketchMode, previewUrl, status: previewStatus, busy: previewBusy, compare: showOriginal, apply: applyPreview } =
+  useLiveInpaintPreview({
+    available: () => canPreview.value,
+    revision: () => sourceRevision.value,
+    stroke: () => strokeRevision.value,
+    painting: () => painting.value,
+    original: getBlob,
+    mask: maskBlob,
+    apply: processUploadedFile,
+    draft: () => detectedResolution.value && {
+      ...detectedResolution.value, prompt: customPrompt.value.trim(),
+      negative: props.currentNegative || 'worst quality, low quality',
+      strength: denoisingStrength.value, grow: growMaskBy.value,
+      seed: preserveSeed.value ? props.seed : null,
+    },
+  })
 
 function captureDraft() {
   if (!wholeImage.value && maskMode.value !== 'paint' && maskUnavailable.value) {
@@ -236,10 +259,11 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                   <span>{{ previewFailed ? '原图未能载入，可以重试或更换图片。' : '正在准备原图…' }}</span>
                   <button v-if="previewFailed" class="btn btn-ghost btn-sm" type="button" @click="previewImageEl?.parentElement?.focus({ preventScroll: true }); retryPreview()">重试原图</button>
                 </div>
+                <img v-if="previewUrl && !showOriginal" class="live-preview" :src="previewUrl" alt="8 步试画预览" />
                 <canvas
                   ref="maskCanvasEl"
                   class="mask-canvas"
-                  :class="{ 'native-mask': native, hidden: wholeImage || maskMode !== 'paint' || !imageReady }"
+                  :class="{ 'native-mask': native, 'preview-visible': !!previewUrl && !showOriginal, 'sketch-ink': sketchMode, hidden: wholeImage || maskMode !== 'paint' || !imageReady }"
                   aria-label="换装区域遮罩画布"
                   tabindex="0"
                   @contextmenu.prevent
@@ -259,10 +283,26 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                   :style="brushCursorStyle"
                 ></div>
               </div>
+              <div v-if="canPreview" class="live-tools">
+                <ToggleSwitch v-model="live" label="松笔试画">松笔试画</ToggleSwitch>
+                <template v-if="live">
+                  <div class="studio-segments studio-segments--compact" role="group" aria-label="试画方式">
+                    <AnimatedSelection />
+                    <button type="button" :aria-pressed="!sketchMode" @click="sketchMode = false">局部重绘</button>
+                    <button type="button" :aria-pressed="sketchMode" @click="sketchMode = true">草图引导</button>
+                  </div>
+                  <span class="live-status" role="status" :aria-busy="previewBusy">{{ previewStatus }}</span>
+                  <template v-if="previewUrl">
+                    <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showOriginal" @click="showOriginal = !showOriginal">{{ showOriginal ? '看试画' : '看原图' }}</button>
+                    <button class="btn btn-ghost btn-sm" type="button" @click="applyPreview">用作底图</button>
+                  </template>
+                  <span class="field-hint">8 步预览不加载角色 LoRA。{{ sketchMode ? '按草图重绘全图，可用作下一张底图。' : '正式生成沿用当前配方。' }}</span>
+                </template>
+              </div>
               <div class="preview-actions">
                 <div class="preview-guidance">
                   <ArchiveIcon name="spark" />
-                  <span>{{ wholeImage ? '整张图片都会参与重绘' : maskMode === 'paint' ? '涂白换装，Shift/右键保护' : '自动识别服装区域' }}</span>
+                  <span>{{ wholeImage ? '整张图片都会参与重绘' : live && sketchMode ? '勾画草图，Shift/右键擦除' : maskMode === 'paint' ? '涂白换装，Shift/右键保护' : '自动识别服装区域' }}</span>
                 </div>
                 <StudioTooltip content="选择或拖入其他本地图片">
                   <button class="btn btn-quiet btn-sm" type="button" @click="triggerUpload">
@@ -467,7 +507,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
         <button class="btn btn-ghost" type="button" :disabled="submitting && !preparing" @click="emit('close')">
           取消
         </button>
-        <button class="btn btn-primary" type="button" :disabled="submitting || readingSource || !imageReady" @click="handleStart">
+        <button class="btn btn-primary" type="button" :disabled="submitting || readingSource || !imageReady || sketchMode" @click="live = false; handleStart()">
           <ArchiveIcon name="lightning" />
           <span>{{ preparing || readingSource ? '正在准备图片…' : submitting ? '正在生成…' : wholeImage ? '开始整图重绘' : native ? '开始局部重绘' : '开始智能换装' }}</span>
         </button>
@@ -499,6 +539,12 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
 .mask-canvas { position:absolute; inset:0; z-index:var(--z-base); width:100%; height:100%; cursor:none; touch-action:none; }
 /* Preview opacity must not reduce native mask sampling/compositing strength. */
 .mask-canvas.native-mask { opacity:.72; }
+.live-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.mask-canvas.sketch-ink { filter:brightness(.15); }
+.mask-canvas.preview-visible { opacity:0; }
+.live-tools { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); padding:var(--s-2); border-top:1px solid var(--border-soft); }
+.live-tools .field-hint { flex-basis:100%; margin:0; }
+.live-status { flex:1 1 8rem; min-width:0; overflow-wrap:anywhere; color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .mask-canvas.hidden,.hidden-file-input { display:none; }
 .brush-cursor-indicator { position:absolute; inset:0 auto auto 0; z-index:var(--z-raised); width:var(--brush-diameter,32px); height:var(--brush-diameter,32px); pointer-events:none; border:1.5px solid var(--on-art-primary); border-radius:50%; background:var(--on-art-fill); box-shadow:0 0 4px var(--art-scrim); transform:translate(var(--cursor-x,-100px),var(--cursor-y,-100px)) translate(-50%,-50%); }
 .preview-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); padding:var(--s-2); border-top:1px solid var(--border-soft); }

@@ -10,7 +10,7 @@
       <span class="row-tight">
         <button v-if="paused" class="btn btn-ghost btn-sm" type="button" @click="emit('resume')">核对原任务</button>
         <button v-else class="btn btn-ghost btn-sm" type="button" @click="emit('pause')">暂停</button>
-        <button class="btn btn-ghost btn-sm" type="button" @click="emit('clear')">清空等待</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="!queue.length" @click="clearWaiting">清空等待</button>
       </span>
     </div>
     <p v-if="pausedReason" class="sd-queue-reason">{{ pausedReason }}</p>
@@ -60,6 +60,7 @@
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'
+import { confirmAction } from '@/composables/useConfirm'
 import type { SDQueueJob } from '@/composables/generation/useSDQueue'
 
 const props = defineProps<{
@@ -81,6 +82,12 @@ const emit = defineEmits<{
   clear: []
   remove: [id: string]
 }>()
+
+async function clearWaiting() {
+  const ids = props.queue.map(job => job.id)
+  if (!ids.length || !await confirmAction({ title: `移出 ${ids.length} 项等待任务？`, confirmLabel: '清空等待' })) return
+  if (ids.length === props.queue.length && ids.every((id, index) => props.queue[index]?.id === id)) emit('clear')
+}
 
 function seedLabel(seed: number) {
   return seed < 0 ? '随机' : seed

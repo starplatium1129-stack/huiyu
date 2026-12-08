@@ -9,6 +9,7 @@ import { cancelFrame, frame } from 'motion'
 import { saveSettingValue } from '@/storage/settingWrites'
 import { profileLocalStorage } from '@/platform/web/profileStorage'
 import { DIRECTOR_LAYOUT_KEY } from '@/utils/storageKeys'
+import { confirmAction } from '@/composables/useConfirm'
 
 const loadDataTools = () => import('@/components/PromptDataTools.vue')
 
@@ -209,7 +210,11 @@ export function useDrawingWorkspaceControls(params: {
     input?.focus({ preventScroll: true })
     input?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   }
-  function clearCanvasResult() {
+  async function clearCanvasResult() {
+    const source = workspace.displayResultUrl.value
+    if (!source || generationBusy.value) return
+    if (!workspace.resultArchived.value && !await confirmAction({ title: '清除这张未入册的成片？', message: '清除后，画布和临时结果会一起移除。', confirmLabel: '清除成片' })) return
+    if (source !== workspace.displayResultUrl.value || generationBusy.value || route.path !== '/prompt-builder') return
     stagePanel.value?.playClear()
     onClearResult()
   }

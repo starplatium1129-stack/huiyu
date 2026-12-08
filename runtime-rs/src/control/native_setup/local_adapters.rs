@@ -260,8 +260,7 @@ impl ControlService {
         self.native_stage(operation, 1);
         self.native_progress(operation, json!({"stage":"converting","phase":"converting","message":"正在核验并导入本机模型权重"}));
         let script = self
-            .config
-            .app_root
+            .require_python_extension()?
             .join("tools/inference")
             .join(match source { LocalSource::Video(import) => import.script, LocalSource::Krea(_) => "import_krea_int8.py" });
         let mut command = crate::native_python::command(&settings.python, &script);

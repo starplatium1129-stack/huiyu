@@ -1,0 +1,392 @@
+//! Image decoding and encoding, preview sizing, and FFmpeg video assembly.
+
+use super::super::{Engine, protocol_error};
+use crate::error::{ApiError, Result};
+use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
+use image::{
+    DynamicImage, ImageDecoder, ImageEncoder, ImageFormat, Rgb, RgbImage,
+    codecs::{
+        jpeg::JpegEncoder,
+        png::{CompressionType, FilterType as PngFilter, PngEncoder},
+    },
+    imageops::{self, FilterType},
+};
+use std::{
+    fs::File,
+    io::Cursor,
+    path::{Path, PathBuf},
+    process::Stdio,
+    time::{Duration, Instant},
+};
+use serde_json::Value;
+use tokio_util::sync::CancellationToken;
+
+const MAX_INPUT_PIXELS: u64 = 4096 * 4096;
+
+pub(in super::super) fn open_still_image(path: &Path) -> Result<DynamicImage> {
+    let reader = image::ImageReader::open(path)
+        .map_err(|_| ApiError::new(400, "INVALID_IMAGE", "无法读取输入图像"))?
+        .with_guessed_format()
+        .map_err(|_| ApiError::new(400, "INVALID_IMAGE", "无法识别输入图像格式"))?;
+    let format = reader.format().ok_or_else(|| {
+        ApiError::new(
+            400,
+            "INVALID_IMAGE",
+            "Expected a still PNG/JPEG/WebP of at most 16 megapixels",
+        )
+    })?;
+    if !matches!(format, ImageFormat::Png | ImageFormat::Jpeg | ImageFormat::WebP) {
+        return Err(ApiError::new(
+            400,
+            "INVALID_IMAGE",
+            "Expected a still PNG/JPEG/WebP of at most 16 megapixels",
+        ));
+    }
+    let mut decoder = reader
+        .into_decoder()
+        .map_err(|_| ApiError::new(400, "INVALID_IMAGE", "Cannot decode edit input"))?;
+    let (w, h) = decoder.dimensions();
+    if w == 0 || h == 0 || u64::from(w) * u64::from(h) > MAX_INPUT_PIXELS {
+        return Err(ApiError::new(
+            400,
+            "INVALID_IMAGE",
+            "Expected a still PNG/JPEG/WebP of at most 16 megapixels",
+        ));
+    }
+    let orientation = decoder.orientation().ok();
+    let mut img = DynamicImage::from_decoder(decoder)
+        .map_err(|_| ApiError::new(400, "INVALID_IMAGE", "Cannot decode edit input"))?;
+    if let Some(orientation) = orientation {
+        img.apply_orientation(orientation);
+    }
+    Ok(img)
+}
+
+pub(super) fn anima_png_reader(bytes: &[u8], dimensions: (u32, u32)) -> Result<(png::Reader<Cursor<&[u8]>>, usize)> {
+    let invalid = |_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 解码失败。");
+    let reader = png::Decoder::new(Cursor::new(bytes)).read_info().map_err(invalid)?;
+    let info = reader.info();
+    let channels = match (info.color_type, info.bit_depth) {
+        (png::ColorType::Rgb, png::BitDepth::Eight) => 3,
+        (png::ColorType::Rgba, png::BitDepth::Eight) => 4,
+        _ => return Err(ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 必须为 8 位 RGB 或 RGBA。")),
+    };
+    if info.size() != dimensions || info.width < 2 || info.height < 2 {
+        return Err(ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 画布与任务不一致。"));
+    }
+    Ok((reader, channels))
+}
+
+pub(super) fn transform_anima_png(
+    bytes: &[u8],
+    dimensions: (u32, u32),
+    transform: impl FnOnce(Vec<u8>, usize) -> Result<Vec<u8>>,
+) -> Result<Vec<u8>> {
+    let invalid = |_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "Anima PNG 解码失败。");
+    let (mut reader, channels) = anima_png_reader(bytes, dimensions)?;
+    let mut pixels = vec![0; reader.output_buffer_size().ok_or_else(protocol_error)?];
+    reader.next_frame(&mut pixels).map_err(invalid)?;
+    reader.finish().map_err(invalid)?;
+    let processed = transform(pixels, channels)?;
+    let mut bytes = Vec::new();
+    let encode_error = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "Anima 处理结果编码失败。");
+    // Keep the original color information and the runner's embedded parameters.
+    let mut encoder = png::Encoder::with_info(&mut bytes, reader.info().clone()).map_err(encode_error)?;
+    encoder.set_compression(png::Compression::Fast);
+    let mut writer = encoder.write_header().map_err(encode_error)?;
+    writer.write_image_data(&processed).map_err(encode_error)?;
+    writer.finish().map_err(encode_error)?;
+    Ok(bytes)
+}
+
+pub(super) fn encode_fast_png(image: &DynamicImage) -> Result<String> {
+    let mut out = Vec::new();
+    let encoder =
+        PngEncoder::new_with_quality(&mut out, CompressionType::Fast, PngFilter::Adaptive);
+    match image {
+        DynamicImage::ImageLuma8(gray) => encoder.write_image(
+            gray.as_raw(), gray.width(), gray.height(), image::ExtendedColorType::L8,
+        ),
+        DynamicImage::ImageRgb8(rgb) => encoder.write_image(
+            rgb.as_raw(), rgb.width(), rgb.height(), image::ExtendedColorType::Rgb8,
+        ),
+        _ => {
+            let rgba = image.to_rgba8();
+            encoder
+                .write_image(
+                    rgba.as_raw(),
+                    rgba.width(),
+                    rgba.height(),
+                    image::ExtendedColorType::Rgba8,
+                )
+        }
+    }
+    .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "无法编码输入 PNG"))?;
+    Ok(B64.encode(out))
+}
+
+pub(super) fn pad_image_gray(source: &DynamicImage, target_w: u32, target_h: u32) -> DynamicImage {
+    let rgba = source.to_rgba8();
+    let (sw, sh) = (rgba.width(), rgba.height());
+    let scale = (target_w as f64 / sw as f64).min(target_h as f64 / sh as f64);
+    let rw = ((sw as f64 * scale).round() as u32).clamp(1, target_w);
+    let rh = ((sh as f64 * scale).round() as u32).clamp(1, target_h);
+    let resized = imageops::resize(&rgba, rw, rh, FilterType::Lanczos3);
+    let mut canvas = RgbImage::from_pixel(target_w, target_h, Rgb([127, 127, 127]));
+    let ox = (target_w - rw) / 2;
+    let oy = (target_h - rh) / 2;
+    for y in 0..rh {
+        for x in 0..rw {
+            let p = resized.get_pixel(x, y);
+            let a = u16::from(p[3]);
+            let inv = 255 - a;
+            let blend = |c: u8| ((u16::from(c) * a + 127 * inv + 127) / 255) as u8;
+            canvas.put_pixel(ox + x, oy + y, Rgb([blend(p[0]), blend(p[1]), blend(p[2])]));
+        }
+    }
+    DynamicImage::ImageRgb8(canvas)
+}
+
+pub(super) fn fit_image_rgb(source: &DynamicImage, target_w: u32, target_h: u32) -> DynamicImage {
+    let rgb = source.to_rgb8();
+    let (sw, sh) = (rgb.width(), rgb.height());
+    let src_ratio = sw as f64 / sh as f64;
+    let dst_ratio = target_w as f64 / target_h as f64;
+    let (cw, ch, cx, cy) = if src_ratio > dst_ratio {
+        let cw = ((sh as f64 * dst_ratio).round() as u32).clamp(1, sw);
+        (cw, sh, (sw - cw) / 2, 0)
+    } else {
+        let ch = ((sw as f64 / dst_ratio).round() as u32).clamp(1, sh);
+        (sw, ch, 0, (sh - ch) / 2)
+    };
+    let cropped = imageops::crop_imm(&rgb, cx, cy, cw, ch).to_image();
+    let resized = imageops::resize(&cropped, target_w, target_h, FilterType::Lanczos3);
+    DynamicImage::ImageRgb8(resized)
+}
+
+pub(super) fn encode_preview_jpeg(encoded_b64: &str) -> Option<String> {
+    let raw = B64.decode(encoded_b64).ok()?;
+    let img = image::load_from_memory(&raw).ok()?;
+    let thumb = if img.width() > 384 || img.height() > 384 {
+        img.resize(384, 384, FilterType::Triangle)
+    } else {
+        img
+    };
+    let rgb = thumb.to_rgb8();
+    let mut out = Vec::new();
+    let mut encoder = JpegEncoder::new_with_quality(&mut out, 74);
+    encoder
+        .encode(
+            rgb.as_raw(),
+            rgb.width(),
+            rgb.height(),
+            image::ExtendedColorType::Rgb8,
+        )
+        .ok()?;
+    (out.len() <= 96 * 1024).then(|| format!("data:image/jpeg;base64,{}", B64.encode(out)))
+}
+
+pub(super) fn resolve_ffmpeg() -> Result<PathBuf> {
+    if let Some(explicit) = std::env::var_os("HUIYU_NATIVE_FFMPEG").filter(|v| !v.is_empty()) {
+        let path = PathBuf::from(explicit);
+        if path.is_file() {
+            return Ok(path);
+        }
+        return which_executable(&path).ok_or_else(|| {
+            ApiError::new(
+                503,
+                "NATIVE_VIDEO_ENCODER_MISSING",
+                "Install ffmpeg with libx264 or set HUIYU_NATIVE_FFMPEG to its executable; no automatic download",
+            )
+        });
+    }
+    which_executable(Path::new("ffmpeg")).ok_or_else(|| {
+        ApiError::new(
+            503,
+            "NATIVE_VIDEO_ENCODER_MISSING",
+            "Install ffmpeg with libx264 or set HUIYU_NATIVE_FFMPEG to its executable; no automatic download",
+        )
+    })
+}
+
+fn which_executable(name: &Path) -> Option<PathBuf> {
+    if name.components().count() > 1 {
+        return name.is_file().then(|| name.to_path_buf());
+    }
+    let path_var = std::env::var_os("PATH")?;
+    let exts: Vec<String> = if cfg!(windows) {
+        std::env::var("PATHEXT")
+            .unwrap_or_else(|_| ".EXE;.CMD;.BAT;.COM".into())
+            .split(';')
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect()
+    } else {
+        vec![String::new()]
+    };
+    let has_ext = name.extension().is_some();
+    for dir in std::env::split_paths(&path_var) {
+        let direct = dir.join(name);
+        if direct.is_file() {
+            return Some(direct);
+        }
+        if !has_ext {
+            for ext in &exts {
+                let candidate = dir.join(format!("{}{}", name.to_string_lossy(), ext));
+                if candidate.is_file() {
+                    return Some(candidate);
+                }
+            }
+        }
+    }
+    None
+}
+
+pub(super) async fn encode_video_clip(
+    engine: &Engine,
+    result: &Value,
+    output: &Path,
+    expected_frames: u64,
+    expected_fps: u64,
+    preserve_audio: bool,
+    cancel: &CancellationToken,
+) -> Result<()> {
+    let source_fps = result["fps"].as_u64().filter(|&fps|
+        fps == expected_fps || preserve_audio && fps == 24).ok_or_else(protocol_error)?;
+    if result["frame_count"].as_u64() != Some(expected_frames)
+        || result["output_format"].as_str() != Some("avi")
+        || output.exists()
+    {
+        return Err(ApiError::new(
+            502,
+            "INVALID_MODEL_OUTPUT",
+            "原生视频帧数、容器或输出位置与请求不符。",
+        ));
+    }
+    let b64 = result["b64_json"]
+        .as_str()
+        .ok_or_else(|| ApiError::new(502, "INVALID_MODEL_OUTPUT", "原生响应缺少视频数据。"))?;
+    let avi_bytes = B64
+        .decode(b64)
+        .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "原生视频 Base64 编码无效。"))?;
+    let ffmpeg = resolve_ffmpeg()?;
+    let parent = output
+        .parent()
+        .ok_or_else(|| ApiError::new(500, "NATIVE_VIDEO_ENCODE_FAILED", "无效的输出目录。"))?;
+    let work = tempfile::Builder::new()
+        .prefix("sd-video-")
+        .tempdir_in(parent)?;
+    let source = work.path().join("frames.avi");
+    let encoded = work.path().join("clip.mp4");
+    tokio::fs::write(&source, &avi_bytes).await?;
+
+    let log_path = work.path().join("ffmpeg.log");
+    let log_file = File::create(&log_path)?;
+    let progress_path = work.path().join("progress.txt");
+    let mut command = tokio::process::Command::new(&ffmpeg);
+    command.args(["-nostdin", "-hide_banner", "-loglevel", "error", "-xerror", "-n"]);
+    if preserve_audio {
+        // H3's core can report 24 fps even when asked for 25. Keep every frame
+        // and retime the soundtrack by the same ratio, preserving pitch.
+        command.args(["-protocol_whitelist", "file,pipe", "-f", "avi", "-r"])
+            .arg(expected_fps.to_string());
+    }
+    command.arg("-i").arg(&source).args(["-map", "0:v:0"]);
+    if preserve_audio {
+        command.args(["-map", "0:a:0?", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            "-map_metadata", "-1", "-vf", "scale=out_range=tv", "-color_range", "tv",
+            "-fps_mode", "passthrough", "-progress", "pipe:1"]);
+        let samples = expected_frames * 48_000 / expected_fps;
+        let tempo = expected_fps as f64 / source_fps as f64;
+        command.arg("-af").arg(format!(
+            "atempo={tempo},aresample=48000,apad,atrim=end_sample={samples}"
+        ));
+    } else {
+        command.arg("-an");
+    }
+    command
+        .args([
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-crf",
+            "17",
+            "-preset",
+            "fast",
+            "-movflags",
+            "+faststart",
+        ])
+        .arg(&encoded)
+        .stdin(Stdio::null())
+        .stdout(if preserve_audio { Stdio::from(File::create(&progress_path)?) } else { Stdio::null() })
+        .stderr(Stdio::from(log_file));
+
+    // Spawn FFmpeg inside the owned process pool + Windows Job Object tree so
+    // cancellation and timeout always confirm full tree termination.
+    let process = engine.processes.spawn(&mut command).map_err(|e| {
+        ApiError::new(
+            503,
+            "NATIVE_VIDEO_ENCODER_MISSING",
+            format!("无法启动 ffmpeg：{}", e.message),
+        )
+    })?;
+    #[cfg(windows)]
+    let tree = match process.own_worker_tree() {
+        Ok(tree) => tree,
+        Err(err) => {
+            process.stop().await?;
+            return Err(err);
+        }
+    };
+
+    let deadline = Instant::now() + Duration::from_secs(150);
+    let outcome = loop {
+        if cancel.is_cancelled() {
+            break Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
+        }
+        if Instant::now() >= deadline {
+            break Err(ApiError::new(
+                504,
+                "NATIVE_VIDEO_ENCODE_TIMEOUT",
+                "MP4 编码超时。",
+            ));
+        }
+        match process.exit_status() {
+            Ok(Some(status)) => break Ok(status),
+            Err(error) => break Err(error),
+            Ok(None) => {}
+        }
+        tokio::select! {
+            _ = cancel.cancelled() => break Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
+            _ = tokio::time::sleep(Duration::from_millis(50)) => {}
+        }
+    };
+
+    #[cfg(windows)]
+    tree.retire().await?;
+    process.stop().await?;
+
+    let status = outcome?;
+    if !status.success() {
+        let detail = tokio::fs::read(&log_path)
+            .await
+            .map(|b| String::from_utf8_lossy(&b[..b.len().min(2048)]).into_owned())
+            .unwrap_or_default();
+        return Err(ApiError::new(502, "NATIVE_VIDEO_ENCODE_FAILED", detail));
+    }
+    if cancel.is_cancelled() {
+        return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
+    }
+    if preserve_audio {
+        let progress = tokio::fs::read_to_string(progress_path).await?;
+        if !progress.lines().any(|line| line == "progress=end")
+            || progress.lines().filter_map(|line| line.strip_prefix("frame=")).next_back()
+                .and_then(|value| value.trim().parse::<u64>().ok()) != Some(expected_frames)
+        {
+            return Err(protocol_error());
+        }
+    }
+    tokio::fs::rename(&encoded, output).await?;
+    Ok(())
+}

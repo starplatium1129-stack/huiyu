@@ -10,6 +10,7 @@ export interface AnimaPublicJob {
   id: string
   status: 'queued' | AnimaPhase
   progress?: number | null
+  previewDataUrl?: string | null
   elapsedSeconds?: number
   progressText?: string
   currentNode?: string | null
@@ -109,6 +110,7 @@ export interface AnimaGenerationState {
   backendStatus?: string
   /** ComfyUI 当前只通过轮询提供阶段；未知采样步数时保持 null，禁止伪造百分比。 */
   progress: number | null
+  previewDataUrl?: string | null
   elapsedSeconds: number
   progressText: string
   currentNode: string | null

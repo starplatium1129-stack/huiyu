@@ -157,9 +157,9 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     if (drawEngine.value === 'anima') {
       if (pb.castRequiresNoLora) return ready && currentCapabilities.value.noLora
       if (pb.isPopular || pb.isUnbound) return ready && animaState.value.models.some(m => m.id === animaState.value.modelId && m.available !== false && (!pb.isUnbound || m.capabilities?.noLora === true))
-      return ready
+      return ready && animaState.value.models.some(model => model.id === animaState.value.modelId && model.available !== false)
     }
-    if (drawEngine.value === 'krea2') return ready
+    if (drawEngine.value === 'krea2') return ready && animaState.value.models.some(model => model.id === animaState.value.modelId && model.available !== false)
     return sd.online.value
   })
   const generationBusy = computed(() => sd.generating.value || (['submitting', 'running', 'cancelling'] as string[]).includes(animaState.value.phase))
@@ -168,6 +168,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
   const generationProgress = computed<number | null>(() => drawEngine.value === 'sd'
     ? (sd.progress.value === null ? null : sd.progress.value / 100)
     : animaState.value.progress)
+  const generationPreview = computed(() => drawEngine.value === 'sd' ? null : animaState.value.previewDataUrl)
   const generationError = computed(() => drawEngine.value === 'sd' ? sd.errorMsg.value : animaState.value.errorMsg)
   const generationStopped = computed(() => drawEngine.value === 'sd' ? sd.statusText.value === '已停止' : animaState.value.phase === 'cancelled')
   const generationPhase = computed<AnimaPhase>(() => drawEngine.value !== 'sd' ? animaState.value.phase
@@ -245,7 +246,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     generationRunningText,
     engineOnline,
     generationBusy,
-    generationProgress,
+    generationProgress, generationPreview,
     generationError,
     generationStopped,
     generationPhase,

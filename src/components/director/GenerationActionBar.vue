@@ -2,32 +2,28 @@
   <!-- 桌面常驻侧栏；窄窗口独立吸附于整个编辑区，保留尺寸、生成与停止。 -->
   <div ref="generationBar" class="gen-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics :data-docked="docked || undefined" role="group" aria-label="出图尺寸与生成">
     <div v-if="showSize" class="gen-bar-size">
-      <GenerationSizePicker compact v-bind="{ engine, size, animaSizes, busy, customSize }" @update:size="$emit('update:size', $event)" />
+      <GenerationSizePicker compact v-bind="{ engine, size, animaSizes, customSize }" :busy="busy && !cancelling" @update:size="$emit('update:size', $event)" />
     </div>
     <div class="gen-bar-actions">
       <StudioTooltip :anchor="actionDisabled" :content="actionTooltip">
         <button
           :data-testid="engine === 'sd' ? 'sd-generate' : 'anima-generate'"
-          class="btn generation-action studio-press-ripple"
+          class="btn generation-action"
           :data-state="status"
           type="button"
           :aria-label="actionLabel"
           :aria-disabled="cancellationPending || undefined"
           :aria-busy="cancellationPending || undefined"
           :disabled="actionDisabled"
-          @click.capture="pressRipple"
           @click="activate"
+          @keydown="ignoreHeldActivation"
         >
           <span class="generation-action-icon" aria-hidden="true">
-            <Transition name="gen-icon-swap">
-              <ArchiveIcon :key="status" :name="action.icon" />
-            </Transition>
+            <ArchiveIcon :name="action.icon" />
             <span v-if="cancellationPending" class="generation-stop-spinner" />
           </span>
           <span class="generation-action-caption" aria-hidden="true">
-            <Transition name="gen-label-swap">
-              <span :key="status">{{ action.text }}</span>
-            </Transition>
+            <span>{{ action.text }}</span>
           </span>
           <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true">{{ progressValue }}%</strong>
           <span class="generation-track" :data-visible="showProgress || undefined" aria-hidden="true">
@@ -42,7 +38,7 @@
         <span role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
         <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">查看任务</button>
         <button v-else-if="presentation.needsReview" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
-        <RouterLink v-if="!online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine } }" aria-label="检查绘图配置">检查配置</RouterLink>
+        <RouterLink v-if="!online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? '准备所选模型' : '检查绘图配置' }}</RouterLink>
         <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">准备角色包</RouterLink>
       </div>
       <small v-if="!showSize">{{ size.replace('x', ' × ') }}</small>
@@ -55,7 +51,8 @@
 <script setup lang="ts">
 import { computed, onActivated, onDeactivated, ref } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
-import { usePressRipple } from '@/composables/usePressRipple'
+import { DRAWING_IMPACT_MS, suppressAccidentalStop } from '@/utils/drawingFeedback'
+import { prefersReducedMotion } from '@/utils/motionPreference'
 import type { AnimaSizeLimits } from '@/types/anima'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
@@ -74,6 +71,7 @@ const props = defineProps<{
   connected?: boolean
   provider?: 'native' | 'comfy'
   readinessText?: string
+  setupModel?: string
   size: string
   animaSizes: string[]
   customSize?: AnimaSizeLimits
@@ -116,7 +114,6 @@ const status = computed<keyof typeof actions>(() => {
 const action = computed(() => actions[status.value])
 const actionLabel = computed(() => status.value === 'success' ? '继续生成图片' : action.value.text)
 const actionDisabled = computed(() => !props.busy && !cancelling.value && !props.presentation.needsReview && (!props.online || !!props.blockedReason))
-const pressRipple = usePressRipple(() => !props.busy && !cancelling.value && !props.presentation.needsReview)
 const missingCharacter = computed(() => props.blockedReason?.startsWith('缺少角色 LoRA'))
 const statusSummary = computed(() => cancelling.value ? props.presentation.message || '正在等待停止确认…'
   : status.value === 'review' ? props.presentation.message || '任务状态待确认'
@@ -139,11 +136,24 @@ const actionTooltip = computed(() => {
 })
 const showProgress = computed(() => status.value === 'preparing' || status.value === 'drawing')
 const progressValue = computed(() => props.presentation.progress === null ? null : Math.round(props.presentation.progress * 100))
-function activate() {
+let lastGenerate = -Infinity
+function ignoreHeldActivation(event: KeyboardEvent) {
+  if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault()
+}
+function activate(event: MouseEvent) {
   if (cancellationPending.value) return
+  const button = event.currentTarget as HTMLButtonElement
   if (status.value === 'review') props.presentation.review()
-  else if (cancelling.value || props.busy) emit('cancel')
-  else emit('generate')
+  else if (cancelling.value || props.busy) {
+    if (!cancelling.value && suppressAccidentalStop(event.detail, event.timeStamp - lastGenerate)) return
+    emit('cancel')
+  } else {
+    lastGenerate = event.timeStamp
+    if (!prefersReducedMotion() && typeof button.animate === 'function') {
+      button.animate([{ transform: 'scale(.985)' }, { transform: 'scale(1)' }], { duration: DRAWING_IMPACT_MS, easing: 'steps(1,end)' })
+    }
+    emit('generate')
+  }
 }
 
 const emit = defineEmits<{

@@ -14,6 +14,10 @@
       # Fast single-arch SM89 test build + check.cu
       .\build-all.ps1 -SdRoot E:\work\sd-src -Archs "89-real" -RunCheck
 
+      # Build the host and plugin once. Reuse the same source and build trees.
+      .\build-all.ps1 -SdRoot E:\work\sd-src -Archs "89-real" -ApplyPatches -CudaExtension
+      .\build-all.ps1 -SdRoot E:\work\sd-src -Archs "89-real" -KernelsOnly -RunCheck:$false
+
       # Full multi-arch release build + PNG server + update repo pins
       .\build-all.ps1 -SdRoot E:\work\sd-src -ApplyPatches -BuildPngServer -RunCheck -UpdateOutputs
 #>
@@ -26,12 +30,21 @@ param(
     [switch]$ApplyPatches,
     [bool]$BuildDll = $true,
     [switch]$BuildPngServer,
-    [bool]$RunCheck = $true,
+    [switch]$CudaExtension,
+    [switch]$KernelsOnly,
+    [int]$NvccThreads = 1,
+    [switch]$UseSccache,
+    [switch]$RunCheck = $true,
     [switch]$UpdateOutputs,
     [switch]$VerifyChecksums
 )
 
 $ErrorActionPreference = 'Stop'
+if ($KernelsOnly) {
+    $CudaExtension = $true
+    if ($UpdateOutputs -or $BuildPngServer) { throw 'KernelsOnly is for incremental development builds.' }
+}
+if ($NvccThreads -lt 0 -or $Jobs -lt 1) { throw 'Expected non-negative NvccThreads and positive Jobs.' }
 $PinnedCommit = '6f3aac65c75655a78a07201433b9410a669f3040'
 $AdaDir = $PSScriptRoot
 
@@ -51,8 +64,17 @@ function Assert-Checksum([string]$FilePath, [string]$PinPath) {
 }
 
 if ($VerifyChecksums) {
-    Assert-Checksum (Join-Path $AdaDir 'stable-diffusion.dll') (Join-Path $AdaDir 'stable-diffusion.sha256')
-    Assert-Checksum (Join-Path $AdaDir 'sd-server-png.exe') (Join-Path $AdaDir 'sd-server-png.sha256')
+    if ($CudaExtension) {
+        $pins = Get-Content -Raw (Join-Path $AdaDir 'cuda-ext/pins.json') | ConvertFrom-Json
+        foreach ($entry in $pins.files.PSObject.Properties) {
+            $dll = Join-Path $BuildDir "bin/$($entry.Name)"
+            if ((Get-Sha256Lower $dll) -ne $entry.Value) { throw "Checksum mismatch: $dll" }
+            Write-Host "[OK] $dll"
+        }
+    } else {
+        Assert-Checksum (Join-Path $AdaDir 'stable-diffusion.dll') (Join-Path $AdaDir 'stable-diffusion.sha256')
+        Assert-Checksum (Join-Path $AdaDir 'sd-server-png.exe') (Join-Path $AdaDir 'sd-server-png.sha256')
+    }
     exit 0
 }
 
@@ -68,7 +90,7 @@ if (-not $BuildDir) {
 $head = (& git -C $SdRoot rev-parse HEAD 2>&1).Trim()
 if ($LASTEXITCODE -ne 0) { throw "Failed to query git HEAD in $SdRoot" }
 if ($head -ne $PinnedCommit) {
-    Write-Warning "SD_ROOT HEAD ($head) differs from pinned upstream commit ($PinnedCommit)."
+    throw "SD_ROOT HEAD ($head) differs from pinned upstream commit ($PinnedCommit)."
 }
 
 # Resolve CUDA toolkit
@@ -91,6 +113,8 @@ $env:CUDA_PATH = $CudaRoot
 $env:CUDAToolkit_ROOT = $CudaRoot
 $env:PATH = "$(Join-Path $CudaRoot 'bin');$env:PATH"
 
+# Ninja's MSVC dependency scanner needs a consistent /showIncludes prefix.
+$env:VSLANG = '1033'
 # Import MSVC x64 environment if cl.exe is not on PATH
 if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -115,66 +139,64 @@ foreach ($tool in @('cmake', 'ninja', 'cl', 'nvcc')) {
     }
 }
 
-# Optionally apply patches and copy ada_h256.cuh
+function Install-Patch([string]$Name) {
+    $patch = Join-Path $AdaDir $Name
+    & git -C $SdRoot apply --reverse --check $patch 2>$null
+    if ($LASTEXITCODE -eq 0) { return }
+    & git -C $SdRoot apply $patch
+    if ($LASTEXITCODE -ne 0) { throw "Failed to apply $Name to the pinned source." }
+}
+
 if ($ApplyPatches) {
-    $fusionPatch = Join-Path $AdaDir 'fusion.patch'
-    & git -C $SdRoot apply --reverse --check $fusionPatch 2>$null
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host '[INFO] fusion.patch already applied in SD_ROOT.'
-    } else {
-        Write-Host '[INFO] Applying fusion.patch ...'
-        & git -C $SdRoot apply $fusionPatch
-        if ($LASTEXITCODE -ne 0) { throw 'Failed to apply fusion.patch' }
+    Install-Patch 'fusion.patch'
+    Install-Patch 'cuda-ext/kernels.patch'
+    if ($CudaExtension) { Install-Patch 'cuda-ext/extension.patch' }
+    $header = Join-Path $AdaDir 'ada_h256.cuh'
+    $dest = Join-Path $SdRoot 'src/core/cuda/ada_h256.cuh'
+    if (!(Test-Path -LiteralPath $dest) -or (Get-Sha256Lower $header) -ne (Get-Sha256Lower $dest)) {
+        Copy-Item -LiteralPath $header -Destination $dest -Force
     }
-    Copy-Item -LiteralPath (Join-Path $AdaDir 'ada_h256.cuh') -Destination (Join-Path $SdRoot 'src\core\cuda\ada_h256.cuh') -Force
-
-    if ($BuildPngServer) {
-        $pngPatch = Join-Path $AdaDir 'png-result.patch'
-        & git -C $SdRoot apply --reverse --check $pngPatch 2>$null
-        if ($LASTEXITCODE -eq 0) {
-            Write-Host '[INFO] png-result.patch already applied in SD_ROOT.'
-        } else {
-            Write-Host '[INFO] Applying png-result.patch ...'
-            & git -C $SdRoot apply $pngPatch
-            if ($LASTEXITCODE -ne 0) { throw 'Failed to apply png-result.patch' }
-        }
-    }
+    if ($BuildPngServer) { Install-Patch 'png-result.patch' }
 }
 
-# Clear stale PCH files before building
-if (Test-Path -LiteralPath $BuildDir) {
-    Get-ChildItem -Path $BuildDir -Recurse -Include 'cmake_pch.cxx.pch', 'cmake_pch.cxx.obj' -ErrorAction SilentlyContinue |
-        Remove-Item -Force -ErrorAction SilentlyContinue
-}
-
+# Let Ninja track the PCH and source dependencies across incremental builds.
+$pluginPath = Join-Path $BuildDir 'bin/huiyu-cuda-ext.dll'
 $dllPath = Join-Path $BuildDir 'bin\stable-diffusion.dll'
 $libPath = Join-Path $BuildDir 'sd\stable-diffusion.lib'
 
 if ($BuildDll) {
-    Write-Host "[BUILD] Configuring stable-diffusion.dll (CMAKE_CUDA_ARCHITECTURES=$Archs) ..."
+    $extension = if ($CudaExtension) { (Join-Path $AdaDir 'cuda-ext').Replace('\', '/') } else { '' }
+    $launcher = if ($UseSccache) { (Get-Command sccache -ErrorAction Stop).Source } else { '' }
+    $flags = '-Xcompiler=/utf-8 -Xcudafe=--diag_suppress=177 -Xcudafe=--diag_suppress=550'
+    if ($NvccThreads -ne 1) { $flags += " --threads $NvccThreads" }
+    $target = if ($KernelsOnly) { 'huiyu-cuda-ext' } else { 'stable-diffusion' }
+    Write-Host "[BUILD] Configuring $target (CUDA architectures=$Archs) ..."
     & cmake -S $AdaDir -B $BuildDir -G Ninja `
-        -DCMAKE_BUILD_TYPE=Release `
-        "-DSD_ROOT=$SdRoot" `
-        "-DCMAKE_CUDA_COMPILER=$Nvcc" `
-        "-DCUDAToolkit_ROOT=$CudaRoot" `
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl.exe -DCMAKE_CXX_COMPILER=cl.exe `
+        "-DCMAKE_CXX_FLAGS=/bigobj /utf-8 /EHsc" "-DCMAKE_CUDA_FLAGS=$flags" `
+        "-DSD_ROOT=$($SdRoot.Replace('\','/'))" "-DHUIYU_CUDA_EXT=$extension" `
+        "-DCMAKE_CUDA_COMPILER=$Nvcc" "-DCUDAToolkit_ROOT=$CudaRoot" `
+        "-DCMAKE_CUDA_COMPILER_LAUNCHER=$launcher" "-DCMAKE_CXX_COMPILER_LAUNCHER=$launcher" `
         "-DCMAKE_CUDA_ARCHITECTURES=$Archs"
     if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed for stable-diffusion.dll' }
-
-    Write-Host "[BUILD] Building stable-diffusion.dll (jobs=$Jobs) ..."
-    & cmake --build $BuildDir --target stable-diffusion --parallel $Jobs
-    if ($LASTEXITCODE -ne 0) { throw 'CMake build failed for stable-diffusion.dll' }
-
-    $dllSha = Get-Sha256Lower $dllPath
-    Write-Host "[OK] Built $dllPath ($((Get-Item $dllPath).Length) bytes, sha256=$dllSha)"
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    & cmake --build $BuildDir --target $target --parallel $Jobs
+    if ($LASTEXITCODE -ne 0) { throw "CMake build failed for $target" }
+    Write-Host "[OK] $target build time: $($timer.Elapsed.TotalSeconds) s"
+    if ($CudaExtension) {
+        if (!(Test-Path -LiteralPath $pluginPath)) { throw 'The CUDA extension was not built. Check -ApplyPatches.' }
+        Write-Host "[OK] $pluginPath ($((Get-Item $pluginPath).Length) bytes, sha256=$(Get-Sha256Lower $pluginPath))"
+    }
+    if (!$KernelsOnly) { Write-Host "[OK] $dllPath ($((Get-Item $dllPath).Length) bytes, sha256=$(Get-Sha256Lower $dllPath))" }
 }
 
 if ($RunCheck) {
     $checkExe = Join-Path $BuildDir 'check.exe'
-    $checkArch = ($Archs -split ';')[0] -replace '-real$', ''
+    $checkArch = ($Archs -split ';')[0] -replace '-(real|virtual)$', ''
     if (-not $checkArch) { $checkArch = '89' }
     Write-Host "[CHECK] Compiling and running check.cu (sm_$checkArch) ..."
-    & $Nvcc -O3 -std=c++17 "-arch=sm_$checkArch" `
-        -DSD_CUDA_VENDOR_CUDA=1 `
+    & $Nvcc -O3 -std=c++17 --use_fast_math -Xcompiler=/utf-8 "-arch=sm_$checkArch" `
+        -I (Join-Path $SdRoot 'ggml/include') `
         -I $AdaDir `
         -I (Join-Path $SdRoot 'src') `
         -I (Join-Path $SdRoot 'src\core\cuda') `
@@ -212,7 +234,18 @@ if ($BuildPngServer) {
 }
 
 if ($UpdateOutputs) {
-    if ($BuildDll) {
+    if ($BuildDll -and $CudaExtension) {
+        # Keep the developer pair separate from the single-DLL desktop channel.
+        $pins = [ordered]@{
+            architectures = @($Archs -split ';')
+            files = [ordered]@{
+                'stable-diffusion.dll' = Get-Sha256Lower $dllPath
+                'huiyu-cuda-ext.dll' = Get-Sha256Lower $pluginPath
+            }
+        } | ConvertTo-Json -Depth 3
+        [IO.File]::WriteAllText((Join-Path $AdaDir 'cuda-ext/pins.json'), "$pins`n", [Text.UTF8Encoding]::new($false))
+        Write-Host "[UPDATED] Extension pins only. Stage the tested pair with stage.ps1 -CudaExtension."
+    } elseif ($BuildDll) {
         $destDll = Join-Path $AdaDir 'stable-diffusion.dll'
         Copy-Item -LiteralPath $dllPath -Destination $destDll -Force
         $sha = Get-Sha256Lower $destDll

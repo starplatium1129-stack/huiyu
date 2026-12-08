@@ -17,7 +17,7 @@
             <button ref="closeButton" class="btn btn-quiet btn-icon" type="button" aria-label="关闭" @click="closeInpaint"><ArchiveIcon name="close" /></button>
           </header>
           <component :is="inpaintPanel" v-if="inpaintPanel"
-            :open="inpaintOpen" :provider="inpaintProvider"
+            :open="inpaintOpen" :provider="inpaintProvider" :live-model-available="inpaintLiveModelAvailable"
             :automatic-mask-available="inpaintAutomaticMaskAvailable" :automatic-mask-status="inpaintAutomaticMaskStatus"
             :managed-start-available="inpaintManagedStartAvailable" :image-source="inpaintImageSource"
             :current-negative="negativePrompt" :character="inpaintCharacter" :seed="displayResultSeed"
@@ -43,7 +43,7 @@ import { useFocusTrap } from '@/composables/useFocusTrap'
 import type { PromptDialogBindings } from '@/composables/prompt/promptPanelBindings'
 import DeferredDialogHost from './DeferredDialogHost.vue'
 const props = defineProps<{ bindings: PromptDialogBindings }>()
-const { inpaintManagedStartAvailable, inpaintProvider, inpaintAutomaticMaskAvailable, inpaintAutomaticMaskStatus, generationBusy, inpaintPreparing, inpaintImageSource, prevResult, inpaintOpen, compareOpen, displayResultSeed, lastResult, closeCompare, compareSaving, saveCompareSnapshot, applyCompareSeed, negativePrompt, inpaintCharacter, handleInpaintSubmit } = props.bindings
+const { inpaintLiveModelAvailable, inpaintManagedStartAvailable, inpaintProvider, inpaintAutomaticMaskAvailable, inpaintAutomaticMaskStatus, generationBusy, inpaintPreparing, inpaintImageSource, prevResult, inpaintOpen, compareOpen, displayResultSeed, lastResult, closeCompare, compareSaving, saveCompareSnapshot, applyCompareSeed, negativePrompt, inpaintCharacter, handleInpaintSubmit } = props.bindings
 const inpaintDialog = ref<HTMLElement | null>(null), closeButton = ref<HTMLButtonElement | null>(null)
 const inpaintPanel = shallowRef<typeof import('@/components/AnimaInpaintModal.vue').default | null>(null)
 const comparePanel = shallowRef<Component | null>(null)

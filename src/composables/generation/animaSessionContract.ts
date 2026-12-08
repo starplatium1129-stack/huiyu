@@ -80,6 +80,7 @@ export interface AnimaRequest {
   styleLoras?: KreaStyleLoraSelection[]
   hiresFix?: boolean
   hiresOnly?: boolean
+  ultraSharpClassic?: boolean
   hiresScale?: number
   hiresDenoise?: number
   hiresSteps?: number
@@ -194,6 +195,8 @@ export function animaRequestPayload(
     ...(request.hiresFix ? {
       hiresFix: true,
       ...(request.hiresOnly ? { hiresOnly: true } : {}),
+      ...(request.hiresOnly && request.hiresUpscaler === '4x-UltraSharp' && request.ultraSharpClassic
+        ? { ultraSharpClassic: true } : {}),
       hiresScale: request.hiresScale ?? ANIMA_HIRES_PRESET.hiresScale,
       hiresDenoise: request.hiresDenoise ?? ANIMA_HIRES_PRESET.hiresDenoise,
       hiresSteps: request.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps,

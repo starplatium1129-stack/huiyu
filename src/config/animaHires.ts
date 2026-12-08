@@ -14,11 +14,11 @@ export function animaUpscaleResourceId(query: string): string {
   return query === 'ultrasharp' ? ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource : query
 }
 
-export function animaResultUpscaleSettings(method: AnimaPixelUpscaler) {
+export function animaResultUpscaleSettings(method: AnimaPixelUpscaler, classic = false) {
   const base = { hiresFix: true, hiresOnly: true, hiresScale: ANIMA_HIRES_PRESET.hiresScale, teaCache: false } as const
   return method === 'Remacri'
     ? { ...base, hiresUpscaler: method }
-    : { ...ANIMA_HIRES_PRESET, ...base }
+    : { ...ANIMA_HIRES_PRESET, ...base, ...(classic ? { ultraSharpClassic: true } : {}) }
 }
 
 export function animaResultSize(metadata: { width: number; height: number; provider?: 'native' | 'comfy'; hiresOnly?: boolean; hiresScale?: number }): string {

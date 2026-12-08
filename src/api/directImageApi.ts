@@ -105,6 +105,8 @@ export interface DirectRequestOptions {
   resume?: boolean
   client?: ApiClient
   onSubmitting?: () => void
+  /** Briefly poll a confirmed, pending receipt faster for interactive previews. */
+  interactive?: boolean
 }
 interface DirectRequest<T extends object> {
   key: string
@@ -133,6 +135,7 @@ function readReceipt<T extends object>(request: DirectRequest<T>, value: Record<
 export async function acceptDirectGenerationRequest<T extends object>(request: DirectRequest<T>, options: DirectRequestOptions): Promise<T> {
   const { signal } = options, client = options.client ?? apiClient, owner = runtimeResourceIdentity()
   const deadline = Date.now() + 150_000
+  let quickChecks = options.interactive ? 3 : 0
   let data: Record<string, unknown> | undefined
   signal.throwIfAborted()
   if (!options.resume) {
@@ -154,7 +157,12 @@ export async function acceptDirectGenerationRequest<T extends object>(request: D
       if (accepted) return accepted
     }
     if (Date.now() >= deadline) throw new ApiClientError('接收状态尚未确认，请重新查询原请求；不会重复生成。', { kind: 'network', code: 'GENERATION_ACCEPTANCE_UNKNOWN' })
-    if (data !== undefined || !options.resume) await pause(1500, signal)
+    if (data !== undefined || !options.resume) {
+      // Missing POST replies and network failures keep the normal backoff.
+      const quick = data !== undefined && quickChecks > 0
+      if (quick) quickChecks--
+      await pause(quick ? 80 : 1500, signal)
+    }
     try { data = await client.request<Record<string, unknown>>(request.receiptPath, { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 15_000 }) }
     catch (error) {
       signal.throwIfAborted(); assertDirectImageRuntime(owner)

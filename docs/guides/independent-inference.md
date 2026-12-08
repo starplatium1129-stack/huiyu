@@ -190,6 +190,14 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 ### 仍使用 `tools/inference/*.py` 的功能
 
+桌面安装包默认提供 sd.cpp、ONNX Runtime 和 Rust 路径所需的工具。Anima 区域提示词、LLLite 草图和下表中的兼容功能使用独立的 `HUIYU-Python-<版本>.zip`，随桌面版本以单独资产发放。
+
+1. 在控制室选择所需模型，下载对应版本的 Python 扩展。
+2. 把 ZIP 解压到所选 AI 工作区的 `extensions` 文件夹，保留 ZIP 内的 `python-…` 目录名。
+3. 重启绘遇，再在控制室准备运行库或采用兼容的本机 Python。已满足清单的运行库和模型文件可继续使用。
+
+程序根据安装包内的清单核对扩展文件和 SHA-256。同一份扩展也提供可选的本地语音和翻译脚本。开发者可通过 `node scripts/lib/desktop-python-extension.ts` 生成同版 ZIP 与校验文件。
+
 | 入口 | 仍依赖 Python 的功能 |
 | --- | --- |
 | `worker.py` | 选择 Diffusers 版 Anima 底模时的绘图与局部重绘，包括区域提示词 `regions`、LLLite 草图 `sketchControl`、该路径的 LoRA、高清精修和 TeaCache。选择 sd.cpp 底模时可用原生文生图、图生图、蒙版和超分。 |
@@ -217,13 +225,16 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 ### Windows 下的 sd.cpp 图像模型
 
-- **Anima** 在 CUDA 上使用 INT8 且未挂载 LoRA 时，会把反复用到的权重提前转换一次。首次使用或切换模型会增加准备时间，连续出图时可以复用。`runtime/cache/sd-anima-q8-h256-v1.safetensors` 只保留最近一个模型的转换结果，约 2.1 至 2.9 GiB，原模型不变。任务记录中 `nativeRuntime.animaPrepacked` 为 `true` 表示本次用上了转换后的权重。
-- 开启严格校验（`AICS_STRICT_HASH=1`）时跳过上述缓存。创建缓存前要求磁盘至少有 7 GiB 可用空间。空间不足、权重布局不兼容或缓存创建失败时，仍可直接使用原模型。
-- **MOSS** 的约 5 GiB INT8 绘图权重在 CUDA 显存达到 11 GiB 时可分阶段复用（12–15 GiB 显卡沿用 8 GiB 预算；显存达到 15 GiB 时提升至 12 GiB 预算），空闲 10 秒后可释放。选择「常驻」且显存达到 15 GiB 时，启动时直接加载权重。较小显卡、无法识别显存的设备和 Vulkan 继续按需从磁盘读取。各模式始终保持分块 VAE 解码（实测关闭 FLUX.2 VAE 分块会导致暗部黑位抬升、全图色度下降约 20%，产生明显灰雾感）。
+- **Anima** 在 CUDA 上使用 INT8 且未挂载 LoRA 时，会按原模型的 SHA-256 分别保存转换结果。首次使用需要准备，切回已缓存的模型或重启后可复用。每份约占 2.1 至 2.9 GiB，原模型不变。新文件位于运行目录的 `cache/sd-anima-q8-h256-v1-<SHA256>.safetensors`。旧版同名无哈希后缀的缓存通过来源和文件校验后仍可读取。任务记录中 `nativeRuntime.animaPrepacked` 为 `true` 表示本次用上了转换后的权重。
+- 开启严格校验（`AICS_STRICT_HASH=1`）时跳过上述缓存。创建前按预计输出大小检查磁盘空间，并预留 4 GiB。空间不足、权重布局不兼容或缓存创建失败时，仍可直接使用原模型。
+- 在画室内切换 Anima 或 MOSS 模型后，选择稳定 450 毫秒即尝试后台加载，跨系列切换也适用。打开手绘重绘的「松笔试画」会立即尝试预热 8 步模型。仅在队列和显卡空闲时才可替换之前的绘图模型。预热期间提交相同模型和 LoRA 的任务会复用正在进行的加载。显存不足时仍可按需生成。
+- **MOSS** 原生模型自带 INT8 权重，无需生成 Anima 的转换缓存。约 5 GiB 的绘图权重在 CUDA 显存达到 11 GiB 时可分阶段复用（12–15 GiB 显卡沿用 8 GiB 预算，显存达到 15 GiB 时提升至 12 GiB 预算），分阶段权重空闲 30 秒后可释放。选择「常驻」且显存达到 15 GiB 时，启动时直接加载权重。较小显卡、无法识别显存的设备和 Vulkan 继续按需从磁盘读取。各模式始终保持分块 VAE 解码（实测关闭 FLUX.2 VAE 分块会导致暗部黑位抬升、全图色度下降约 20%，产生明显灰雾感）。
 
-#### 可选的 CUDA 多架构加速算子（RTX 30 / 40 / 50，SM 8.0+）
+#### 可选的 CUDA 单架构加速包
 
-Windows 上使用 `sdcpp-master-1199-6f3aac6-cuda12` 且显卡计算能力达到 8.0 及以上（RTX 30 / 40 / 50 系列）时，桌面端安装包会在 `gateway/tools/inference/sdcpp-ada/stable-diffusion.dll` 自动随附经 SHA-256 固定的多架构加速库（`80-real;86-real;89-real;120`，未压缩约 80.5 MiB；不入 Git 历史）。首次出图或版本升级时，Rust 后端会自动将控制室已安装的原版 22 个文件与随附的 `stable-diffusion.dll` 校验组装至 `runtime/cache/sd-cpp-sm89-v1`（无需手动运行脚本），原版运行库保留在模型目录。Anima 使用已转换的常驻权重、或 MOSS 使用分阶段/常驻模式时自动启用；缺失、校验失败或设备低于 SM 8.0 / Vulkan 时安全回退原版。任务记录中的 `nativeRuntime.cudaKernels` 为 `ada-h256-v1` 表示选中了专用库。要强制用原版，设置环境变量 `AICS_SDCPP_ADA=0` 后重启后端。
+默认桌面包将加速库单独分发。控制室只为匹配的单张 NVIDIA 显卡列出 `sm80`、`sm86`、`sm89` 或 `sm120` 对应的已发布包。准备零 Python 核心时可一并下载，也可在现有核心上单独准备。压缩文件和解包后的 DLL 都按安装包内的 SHA-256 清单核验。加速库与原版 sd.cpp 核心和 CUDA 依赖共享使用。未准备加速包时仍可使用原版 CUDA 或 Vulkan。
+
+Anima 使用已转换的常驻权重、或 MOSS 使用分阶段/常驻权重时，后端按实际 CUDA 设备及驱动再次选择。任务记录中的 `nativeRuntime.cudaKernels` 为 `ada-h256-v1` 表示选中了专用库。可用环境变量 `AICS_SDCPP_ADA=0` 选用原版核心。维护桌面发布时，使用 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) 生成该版本的独立 Brotli 资源。
 
 专用库在 v1（Anima GELU/LayerNorm 与 MOSS RMSNorm + H256 融合量化）的基础上，进一步叠合了以下 SM 8.9 底层算子与 MOSS 协同推理优化：
 - **SM 8.9 CUTLASS INT8 GEMM 调优**：将 `1024 <= M < 8192, N >= 2048` 矩阵切至 `128×128×64`、3-stage、2 CTAs/SM、48 KB smem 配置，实测达 `313–340.9 TOPS`（RTX 4070 Ti SUPER INT8 理论峰值的 95%–96.5%），与原版 PNG 100% 比特一致。
@@ -289,7 +300,7 @@ $src = Join-Path $work sd-src
 git clone --depth 1 --branch master-1199-6f3aac6 https://github.com/leejet/stable-diffusion.cpp.git $src
 if ((git -C $src rev-parse HEAD) -ne '6f3aac65c75655a78a07201433b9410a669f3040') { throw 'Unexpected source revision' }
 git -C $src submodule update --init --depth 1 -- ggml thirdparty/cutlass thirdparty/libwebp thirdparty/libwebm
-git -C $src apply "$tool/fusion.patch"
+git -C $src apply "$tool/fusion.patch" "$tool/cuda-ext/kernels.patch"
 if ($LASTEXITCODE) { throw 'Patch failed' }
 Copy-Item "$tool/ada_h256.cuh" "$src/src/core/cuda/"
 cmake -S $tool -B "$work/build" -G Ninja "-DSD_ROOT=$($src.Replace('\','/'))" `
@@ -299,12 +310,12 @@ cmake -S $tool -B "$work/build" -G Ninja "-DSD_ROOT=$($src.Replace('\','/'))" `
 cmake --build "$work/build" --target stable-diffusion --parallel 6
 Push-Location $work
 nvcc -arch=sm_89 -std=c++17 --use_fast_math -O3 -Xcompiler=/utf-8 `
-  "-I$src/src/core/cuda" "-I$src/ggml/include" "$tool/check.cu" -o check.exe
+  "-I$src/src" "-I$src/src/core/cuda" "-I$src/ggml/include" "$tool/check.cu" -o check.exe
 .\check.exe
 Pop-Location
 ```
 
-`check.exe` 对比六组 INT8 输出及逐行浮点缩放系数。重新编译的 DLL 哈希可能不同。只有在算子检查、原版与候选库实图对照都通过后，才可更新 `tools/inference/sdcpp-ada/stable-diffusion.sha256` 并重新编译 Rust 后端。安装脚本要求原版和候选库都符合仓库记录的哈希，目标已存在时会停止。
+`check.exe` 对比十组 INT8 输出及逐行浮点缩放系数。拆分扩展的独立构建、配对校验与回退见 [Anima 路线图 §5.5](anima-sdcpp-parity.md#55-cuda-内核插件化与编译提速)。重新编译的 DLL 哈希可能不同。只有在算子检查、原版与候选库实图对照都通过后，才可更新 `tools/inference/sdcpp-ada/stable-diffusion.sha256` 并重新编译 Rust 后端。安装脚本要求原版和候选库都符合仓库记录的哈希，目标已存在时会停止。
 
 ```powershell
 & "$tool/stage.ps1" -ModelsRoot ../AI/inference/models -RuntimeRoot runtime `

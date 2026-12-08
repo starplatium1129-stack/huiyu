@@ -2,7 +2,10 @@
 //! Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
 //! See tools/inference/RCAS_LICENSE.txt for the MIT notice and provenance.
 
-use super::*;
+use super::super::closed;
+use super::media::{anima_png_reader, transform_anima_png};
+use crate::error::Result;
+use tokio_util::sync::CancellationToken;
 
 pub(super) const STRENGTH: f32 = 0.75;
 pub(super) const HIRES_STRENGTH: f32 = 0.35;
@@ -39,7 +42,7 @@ fn sharpen_png(
     })
 }
 
-fn sharpen(
+pub(super) fn sharpen(
     pixels: &[u8],
     width: usize,
     height: usize,
@@ -52,7 +55,15 @@ fn sharpen(
         let offset: usize = (y * width + x) * channels;
         std::array::from_fn::<_, 3, _>(|i| pixels[offset + i] as f32 / 255.0)
     };
-    for y in 0..height {
+    #[cfg(windows)]
+    use rayon::prelude::*;
+    #[cfg(windows)]
+    let rows = output
+        .par_chunks_exact_mut(width * channels)
+        .with_min_len(16);
+    #[cfg(not(windows))]
+    let rows = output.chunks_exact_mut(width * channels);
+    rows.enumerate().try_for_each(|(y, row)| {
         if cancel.is_cancelled() {
             return Err(closed());
         }
@@ -77,19 +88,21 @@ fn sharpen(
                 .fold(0.0_f32, f32::min);
             let lobe = (lobe * strength).clamp(-0.1875, 0.0);
             let normalize = (1.0 + 4.0 * lobe).recip();
-            let offset = (y * width + x) * channels;
+            let offset = x * channels;
             for i in 0..3 {
                 let value = (center[i] + ((n[i] + s[i]) + e[i] + w[i]) * lobe) * normalize;
-                output[offset + i] = (value.clamp(0.0, 1.0) * 255.0).round() as u8;
+                row[offset + i] = (value.clamp(0.0, 1.0) * 255.0).round() as u8;
             }
         }
-    }
+        Ok(())
+    })?;
     Ok(output)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::io::Cursor;
 
     #[test]
     fn anima_quality_rcas_sharpens_edges_and_keeps_png_text_and_alpha() {
@@ -107,7 +120,10 @@ mod tests {
 
         let cancel = CancellationToken::new();
         let result = sharpen_png(&png, (3, 3), STRENGTH, &cancel).unwrap();
-        assert_eq!(finish(png.clone(), (3, 3), STRENGTH, false, &cancel).unwrap(), result);
+        assert_eq!(
+            finish(png.clone(), (3, 3), STRENGTH, false, &cancel).unwrap(),
+            result
+        );
         let mild = finish(png, (3, 3), HIRES_STRENGTH, false, &cancel).unwrap();
         let mut mild_reader = png::Decoder::new(Cursor::new(mild)).read_info().unwrap();
         let mut mild_pixels = [0; 36];

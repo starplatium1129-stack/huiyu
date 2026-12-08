@@ -56,7 +56,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     const current = plan.value, core = sdCppCore.value
     if (locked.value || !currentPlan.value || !current || current.freeBytes === null || !sdCppModelId.value) return false
     if (!core) return !!selectedModel.value?.zeroPython && current.supported && !current.runtime.installed && runtimeSpaceEnough.value
-    return core.supported && !core.installed && current.freeBytes >= core.requiredBytes
+    return core.supported && (!core.installed || core.acceleration?.installed === false) && current.freeBytes >= core.requiredBytes
   })
   const coreOperation = computed(() => operation.value?.kind === 'install-native-runtime'
     && plan.value?.models.some(model => model.zeroPython && model.id === operation.value?.modelId) ? operation.value : null)
@@ -72,7 +72,9 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   const setupSpaceEnough = computed(() => plan.value?.freeBytes !== null && plan.value?.freeBytes !== undefined && plan.value.freeBytes >= setupRequiredBytes.value)
   const canSetup = computed(() => !locked.value && currentPlan.value && plan.value?.supported && selectedModel.value
     && (selectedModel.value.zeroPython || reviewed.value) && setupSpaceEnough.value && !nativeEnabled.value && checkpointReady.value)
-  const canPrepare = computed(() => !locked.value && currentPlan.value && !preparedPaths.value && runtimeReviewed.value && !!basePython.value.trim() && !!wheelhouse.value.trim())
+  const canPrepare = computed(() => !locked.value && currentPlan.value
+    && (!plan.value?.pythonExtension || plan.value.pythonExtension.state === 'ready')
+    && !preparedPaths.value && runtimeReviewed.value && !!basePython.value.trim() && !!wheelhouse.value.trim())
   const canInspect = computed(() => !locked.value && currentPlan.value && !!sourceDir.value.trim() && !!configured.value.modelsRoot)
   const canImport = computed(() => !locked.value && currentPlan.value && !!inspection.value && importReviewed.value)
   const canCancel = computed(() => hasRunningOperation.value && operation.value?.cancelAllowed !== false && !['pending', 'accepted'].includes(cancelState.value))
@@ -460,7 +462,11 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       try {
         await localSetupApi.cancelEnvironment(id)
         if (!disposed && operation.value?.id === id) { cancelState.value = 'accepted'; if (hasRunningOperation.value) message.value = '已请求取消，等待后台确认结束…' }
-      } catch (cause) { if (!disposed) { cancelState.value = 'failed'; error.value = '取消结果未确认，可重试取消。' + causeText(cause) } }
+      } catch (cause) {
+        if (!disposed && operation.value?.id === id && hasRunningOperation.value) {
+          cancelState.value = 'failed'; error.value = '取消结果未确认，可重试取消。' + causeText(cause)
+        }
+      }
       finally { cancelRequest = null }
     })()
     await cancelRequest

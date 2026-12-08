@@ -25,6 +25,8 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { resolveNpmInvocation } from './desktop-stage-resources.ts';
+import { packPythonExtension } from '../lib/desktop-python-extension.ts';
+import { acceleratorManifest, releaseAccelerators } from '../lib/desktop-sdcpp-distribution.ts';
 
 // 盘符大写归一（2026-08-31 破案）：bash 会话下 __dirname 可能带小写盘符 e:\，
 // 作为 execFileSync 的 cwd 会让 npm/vite 模块 ID 盘符分裂，build 秒失败且零输出。
@@ -223,7 +225,7 @@ async function publishRelease(version: any, head: any, files: any) {
   const tag = releaseTag(version);
   const baseNotes = path.join(ROOT, 'docs/releases', `${tag}.md`);
   if (!fs.existsSync(baseNotes)) throw new Error(`缺少版本说明：${baseNotes}`);
-  const packageHelp = `> ${FULL_ONLY ? '本版只提供一个 **full 完整安装包**，用于首次安装、升级与修复。' : '新用户或资源修复请选择 **full 安装包**；已有完整安装请选择 **upgrade 轻量升级包**。'}人物高清立绘与样张画册已独立为可按需下载的资源包，首次打开软件即可按需选择全量或精简下载，也可随时在控制室「资源与素材」补下。\n> 如果电脑尚未安装 WebView2，完整包需要联网安装该运行库。使用部署脚本修复时，请保留安装包旁的同名 \`.deployment.json\`；它记录安装包及安装后文件身份。\n\n`;
+  const packageHelp = `> ${FULL_ONLY ? '本版只提供一个 **full 完整安装包**，用于首次安装、升级与修复。' : '新用户或资源修复请选择 **full 安装包**；已有完整安装请选择 **upgrade 轻量升级包**。'}人物高清立绘与样张画册已独立为可按需下载的资源包，首次打开软件即可按需选择全量或精简下载，也可随时在控制室「资源与素材」补下。\n> 如果电脑尚未安装 WebView2，完整包需要联网安装该运行库。使用部署脚本修复时，请保留安装包旁的同名 \`.deployment.json\`；它记录安装包及安装后文件身份。\n> 区域提示词、LLLite 草图等 Python 功能可选下载 \`HUIYU-Python-${version}.zip\`，解压至 AI 工作区的 \`extensions\` 目录并重启，然后在控制室准备对应运行库。\n\n`;
   const notes = (manual ? `${MANUAL_MARKER}\n> 本次为手动安装版：自动更新通道继续保留上一份已签名版本，待原签名主机补签后启用。安装包未签名，SHA-256 用于文件完整性校验。\n\n` : '') + packageHelp + fs.readFileSync(baseNotes, 'utf8');
   const outputDir = OUT_DIR;
   fs.mkdirSync(outputDir, { recursive: true });
@@ -346,13 +348,17 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const updater = JSON.parse(fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')).plugins.updater;
+  const extensionFiles = await packPythonExtension(ROOT, OUT_DIR,
+    path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/python-extension.json'));
+  const acceleratorFiles = releaseAccelerators(ROOT,
+    path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway', acceleratorManifest));
   if (SKIP_BUILD && !BUNDLE_ONLY) {
     const reusedFiles = await tryReuseSignedDistribution(version, updater.pubkey, verifiedBuild);
     if (reusedFiles) {
       console.log(`[release-desktop-update] 复用已校验签名的 ${version} 发行安装包（跳过重复压缩、封装与签名）`);
       if (PUBLISH) {
         const head = assertPublishReady(version);
-        await publishRelease(version, head, reusedFiles);
+        await publishRelease(version, head, [...reusedFiles, ...extensionFiles, ...acceleratorFiles]);
         console.log(`[release-desktop-update] ${releaseTag(version)} 已发布到 ${RELEASE_REPOSITORY}`);
       } else {
         console.log('[release-desktop-update] 提交并推送 main 后，用 --skip-build --publish 发布 GitHub Release');
@@ -365,7 +371,7 @@ async function main() {
     { kind:'full', payload:path.join(BUNDLE_DIR, artifact.exe), verifier:undefined },
     ...(upgrade ? [{ kind:'upgrade', payload:upgrade.payload, verifier:upgrade.verifier }] : []),
   ];
-  const files: string[] = [];
+  const files: string[] = [...extensionFiles, ...acceleratorFiles];
   let upgradeSignature = '', upgradeName = '';
   const signerEnv: NodeJS.ProcessEnv = { ...process.env, TAURI_SIGNING_PRIVATE_KEY_PATH: KEY_FILE };
   signerEnv.TAURI_SIGNING_PRIVATE_KEY_PASSWORD ??= '';

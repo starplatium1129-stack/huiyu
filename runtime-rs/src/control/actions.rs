@@ -31,7 +31,7 @@ impl ControlService {
         self.config.app_root.join("scripts/lib/managed-comfyui.ps1")
     }
     pub(super) fn voice_script(&self) -> PathBuf {
-        self.config.app_root.join("scripts/lib/managed-voice.ps1")
+        self.python_extension_root().join("scripts/lib/managed-voice.ps1")
     }
     pub(super) fn script_paths(&self) -> Value {
         let voice = self.voice_script();

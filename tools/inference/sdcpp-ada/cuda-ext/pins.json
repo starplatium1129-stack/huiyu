@@ -1,0 +1,9 @@
+{
+  "architectures": [
+    "89-real"
+  ],
+  "files": {
+    "stable-diffusion.dll": "de151a0c6d0712e0fb282fef41f14c957c6093fc4d64df37135852b30d218d47",
+    "huiyu-cuda-ext.dll": "639d1df29e8e3f9ce6183f93f90a0790e62f3aa8655b9d632184325baf6c8e01"
+  }
+}

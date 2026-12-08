@@ -36,6 +36,7 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
   const brushSize = ref(36)
   const history = new MaskTileHistory()
   const maskUndoCount = ref(0)
+  const strokeRevision = ref(0), painting = ref(false)
   const cursorVisible = ref(false)
   const cursorX = ref(0)
   const cursorY = ref(0)
@@ -60,6 +61,7 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     stopMaskPaint()
     history.clear()
     maskUndoCount.value = 0
+    strokeRevision.value = 0
     const canvas = maskCanvasEl.value
     if (canvas) maskContext()?.clearRect(0, 0, canvas.width, canvas.height)
   }
@@ -70,6 +72,7 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     stopMaskPaint()
     history.undo(context)
     maskUndoCount.value = history.strokes.length
+    strokeRevision.value = maskUndoCount.value ? strokeRevision.value + 1 : 0
   }
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -157,6 +160,7 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     sample.canvas.focus({ preventScroll: true })
     sample.canvas.setPointerCapture(event.pointerId)
     history.begin()
+    painting.value = true
     activePointer = { id: event.pointerId, canvas: sample.canvas, erase: event.button === 2 || event.shiftKey }
     lastMaskPoint = null
     cursorVisible.value = true
@@ -215,6 +219,10 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     cancelAnimationFrame(cursorFrame); cursorFrame = 0; pendingCursor = null
     if (event) cursorVisible.value = false
     history.end()
+    if (previous) {
+      strokeRevision.value++
+      painting.value = false
+    }
     lastMaskPoint = null
     if (previous?.canvas.hasPointerCapture(previous.id)) previous.canvas.releasePointerCapture(previous.id)
   }
@@ -255,6 +263,8 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     brushCursorStyle,
     /** 视图只需要步数，不持有像素快照。 */
     maskUndoCount,
+    strokeRevision,
+    painting,
     clearMask,
     undoMask,
     handleCanvasWheel,

@@ -151,6 +151,7 @@ export interface PromptWorkspaceActionsDeps {
   generationBusy: ComputedRef<boolean>
   resultRevealUrl: Ref<string>
   hiresPreparing: Ref<boolean>
+  generationPreparing: Ref<boolean>
   compositionPreparing: Ref<boolean>
   cancelCompositionPreparation: Ref<(() => void) | null>
   cancelInpaintPreparation: () => boolean
@@ -375,7 +376,7 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
   flash(parts.join('；'), Boolean(assistCaption), true)
 }
 
-async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpscaler, signal: AbortSignal) {
+async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpscaler, classic: boolean, signal: AbortSignal) {
   const { blob, metadata } = source.result
   const recipe = source.anima?.request ?? metadata
   if (!recipe.prompt || !recipe.modelId || !Number.isSafeInteger(recipe.seed) || recipe.seed! < 0
@@ -397,7 +398,7 @@ async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpsca
       prompt: recipe.prompt, negative: recipe.negative, modelId: recipe.modelId, profileId: recipe.profileId,
       loraId: recipe.loraId, loraStrength: recipe.loraStrength, character: recipe.character,
       width, height, steps: recipe.steps, cfg: recipe.cfg, seed: recipe.seed,
-      ...animaResultUpscaleSettings(method), initImage: uploaded.name,
+      ...animaResultUpscaleSettings(method, classic), initImage: uploaded.name,
     },
   }
 }
@@ -407,18 +408,21 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   const {
     pb, route, restore, drawEngine, animaSession, engine,
     livePrompt, previewPromptView, generationBusy, resultRevealUrl,
-    hiresPreparing, compositionPreparing, cancelCompositionPreparation,
+    generationPreparing, hiresPreparing, compositionPreparing, cancelCompositionPreparation,
     cancelInpaintPreparation, clearInpaintOriginal, discardTemp,
     applyManagedRoute, sdQueue, sdErrorReport, restoredCount,
   } = deps
 
   let hiresPreparation: AbortController | null = null
+  let generationPreparation = 0
+  function cancelGenerationPreparation() { generationPreparation++; generationPreparing.value = false }
   function cancelHiresPreparation() {
     hiresPreparation?.abort()
     hiresPreparation = null
     hiresPreparing.value = false
   }
   onScopeDispose(cancelHiresPreparation, true)
+  onScopeDispose(cancelGenerationPreparation, true)
 
   async function handleInterrogateResult(result: unknown, requestCurrent: () => boolean) {
     const current = () => !restore.isDisposed() && restore.isInterrogateActive() && requestCurrent()
@@ -439,6 +443,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   }
 
   function cancelGeneration() {
+    if (generationPreparing.value) { cancelGenerationPreparation(); return }
     if (hiresPreparing.value) { cancelHiresPreparation(); return }
     if (compositionPreparing.value) cancelCompositionPreparation.value?.()
     else if (!cancelInpaintPreparation()) engine.cancelGeneration()
@@ -503,25 +508,32 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   }
 
   async function callGenerate(): Promise<void> {
+    if (generationBusy.value) return
     if (animaSession.hasPending.value) { await animaSession.recover(); return }
     const activeEngine = drawEngine.value
     if (!isActiveDrawEngine(activeEngine)) {
       pb.flash('历史 SD 配方仅供查看；请选择 Anima 或 Krea 2 开始新创作')
       return
     }
-    const subject = pb.subject
-    if (pb.isUnbound) {
-      try { await pb.loadPopularCatalog() }
-      catch { pb.flash('角色词条暂时无法读取，请重试。'); return }
-      if (restore.isDisposed() || !pb.isUnbound || pb.subject !== subject || activeEngine !== drawEngine.value) return
+    const subject = pb.subject, attempt = ++generationPreparation
+    const current = () => attempt === generationPreparation && !restore.isDisposed() && route.path === '/prompt-builder' && pb.subject === subject
+    generationPreparing.value = true
+    try {
+      if (pb.isUnbound) await pb.loadPopularCatalog()
+      if (!current() || activeEngine !== drawEngine.value) return
+      if (pb.directorMode === 'basic') await applyManagedRoute({ silent: true, preparationCurrent: current })
+      if (!current()) return
+      if (!livePrompt.value) { pb.flash('请先选择场景或填写故事'); return }
+      generationPreparing.value = false
+      await animaSession.generate()
+    } catch (error) {
+      if (current()) pb.flash(error instanceof Error ? error.message : '绘图准备失败，请重试')
+    } finally {
+      if (generationPreparation === attempt) generationPreparing.value = false
     }
-    if (generationBusy.value) return
-    if (pb.directorMode === 'basic') await applyManagedRoute({ silent: true })
-    if (!livePrompt.value) { pb.flash('请先选择场景或填写故事'); return }
-    await animaSession.generate()
   }
 
-  async function upscaleCurrentResult(method: AnimaPixelUpscaler): Promise<void> {
+  async function upscaleCurrentResult(method: AnimaPixelUpscaler, classic = false): Promise<void> {
     if (generationBusy.value || restore.isDisposed() || drawEngine.value !== 'anima') return
     if (animaSession.hasPending.value) { pb.flash('请先恢复或取消上一张任务'); return }
     const result = animaSession.state.value.result
@@ -538,7 +550,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     hiresPreparation = preparation
     hiresPreparing.value = true
     try {
-      const submission = await prepareResultUpscale(source, method, preparation.signal)
+      const submission = await prepareResultUpscale(source, method, classic, preparation.signal)
       if (!current()) return
       cancelHiresPreparation()
       await animaSession.generate({}, submission)

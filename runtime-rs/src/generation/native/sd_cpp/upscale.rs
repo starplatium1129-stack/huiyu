@@ -1,8 +1,34 @@
 //! ESRGAN admission, resident execution and compatibility CLI fallback.
-use super::*;
+#[cfg(windows)]
+mod lanczos;
+
+use super::super::{Engine, Execution, Inner, Job, adapters, protocol_error, resources};
+use super::leases::{
+    FileLease, acquire_file_lease, acquire_hashed_lease, open_pinned_file, reject_reparse_chain,
+    verify_runtime_dir, verify_unlocked_leases,
+};
+use super::media::open_still_image;
+use super::server::OOM_RE;
+use crate::error::{ApiError, Result};
+use image::{
+    DynamicImage, ImageDecoder, ImageEncoder, ImageFormat, RgbImage,
+    codecs::png::{CompressionType, FilterType as PngFilter, PngEncoder},
+    imageops::{self, FilterType},
+};
+use regex::Regex;
+use serde_json::{Value, json};
+use std::{
+    io::Write,
+    path::{Path, PathBuf},
+    process::Stdio,
+    sync::{Arc, LazyLock},
+    time::{Duration, Instant},
+};
 use tokio::io::{AsyncRead, AsyncReadExt};
+use tokio_util::sync::CancellationToken;
 
 pub(in super::super) const REVISION: &str = "sd-cpp-esrgan-v1";
+pub(in super::super) const DIRECT_REVISION: &str = "sd-cpp-esrgan-direct-v1";
 pub(crate) const ULTRASHARP_SHA256: &str =
     "a5812231fc936b42af08a5edba784195495d303d5b3248c24489ef0c4021fe01";
 pub(crate) const ULTRASHARP_BYTES: u64 = 66_961_958;
@@ -29,12 +55,20 @@ struct CliFiles {
 
 enum Prepared {
     #[cfg(windows)]
-    InProcess { tile: u32, cache_hit: bool },
+    InProcess { tile: u32, cache_hit: bool, direct: bool, pixels: Option<RgbImage> },
     Cli {
         runner: PathBuf,
         model: PathBuf,
         files: Arc<CliFiles>,
     },
+}
+
+#[cfg(any(windows, test))]
+fn direct_ultrasharp(input: &Value) -> bool {
+    // Keep inline hires recipes unchanged.
+    input["hiresOnly"] == true
+        && input["hiresUpscaler"] == "4x-UltraSharp"
+        && input["ultraSharpClassic"] != true
 }
 
 pub(crate) fn verified_ultrasharp(root: &Path) -> Option<PathBuf> {
@@ -219,6 +253,17 @@ pub(super) async fn run_esrgan_upscale(
     request: UpscaleRequest<'_>,
     cancel: &CancellationToken,
 ) -> Result<Value> {
+    Ok(run_esrgan(inner, job, request, None, false, cancel).await?.0)
+}
+
+pub(super) async fn run_esrgan(
+    inner: &Inner,
+    job: &Job,
+    request: UpscaleRequest<'_>,
+    input: Option<RgbImage>,
+    memory_output: bool,
+    cancel: &CancellationToken,
+) -> Result<(Value, Option<RgbImage>)> {
     let started = Instant::now();
     let Execution::Native(plan) = &job.execution else {
         unreachable!()
@@ -253,6 +298,10 @@ pub(super) async fn run_esrgan_upscale(
     let output_path = request.output.to_owned();
     let moss_scale = request.moss_scale;
     let source_dimensions = request.source_dimensions;
+    #[cfg(windows)]
+    let direct = expected_sha == Some(ULTRASHARP_SHA256)
+        && direct_ultrasharp(&plan.input)
+        && std::env::var_os("AICS_SDCPP_ULTRASHARP_DIRECT").as_deref() != Some(std::ffi::OsStr::new("0"));
     {
         let mut state = job.state.lock().await;
         if state.status == "running" {
@@ -269,7 +318,10 @@ pub(super) async fn run_esrgan_upscale(
             })?;
             let model = root.join("upscale_models").join(filename);
             reject_reparse_chain(&root, &model)?;
-            let image = open_still_image(&source)?;
+            let image = match input {
+                Some(rgb) => DynamicImage::ImageRgb8(rgb),
+                None => open_still_image(&source)?,
+            };
             let dimensions = (image.width(), image.height());
             if dimensions.0 > MAX_SOURCE_SIDE
                 || dimensions.1 > MAX_SOURCE_SIDE
@@ -315,6 +367,9 @@ pub(super) async fn run_esrgan_upscale(
                         model: model.clone(),
                         sha256: sha.clone(),
                         tile: 256,
+                        // The pinned CUDA backend has implicit GEMM for Conv2d from SM75.
+                        direct: direct && super::server::cuda_device(&variant.backend)
+                            .and_then(|gpu| gpu.capability).is_some_and(|sm| sm >= (7, 5)),
                     };
                     match super::ffi_upscale::run(key, &image, &mut leases, &lease, &cancel)? {
                         super::ffi_upscale::Run::FfiFallback => {
@@ -329,13 +384,14 @@ pub(super) async fn run_esrgan_upscale(
                             image,
                             cache_hit,
                             tile,
+                            direct,
                         } => {
-                            resize_and_save(&image, target, &output_path, &cancel)?;
+                            let pixels = resize_output(&image, target, (!memory_output).then_some(output_path.as_path()), &cancel)?;
                             return Ok((
                                 variant.backend,
                                 dimensions,
                                 sha,
-                                Prepared::InProcess { tile, cache_hit },
+                                Prepared::InProcess { tile, cache_hit, direct, pixels },
                             ));
                         }
                     }
@@ -372,22 +428,23 @@ pub(super) async fn run_esrgan_upscale(
         "vulkan0" => "vulkan",
         _ => return Err(protocol_error()),
     };
-    let metadata = |tile, tile_count, cache_hit| {
+    let metadata = |tile, tile_count, cache_hit, revision: &str| {
         json!({
             "upscaler": upscaler, "device": device, "sourceWidth": width, "sourceHeight": height,
             "width": target.0, "height": target.1, "upscaleModelSha256": sha,
             "elapsedSeconds": started.elapsed().as_secs_f64(), "tileSize": tile, "tileCount": tile_count,
-            "weightsCacheHit": cache_hit, "executionRevision": REVISION, "performanceVerified": false,
+            "weightsCacheHit": cache_hit, "executionRevision": revision, "performanceVerified": false,
         })
     };
     let (runner, model, files) = match prepared {
         #[cfg(windows)]
-        Prepared::InProcess { tile, cache_hit } => {
-            return Ok(metadata(
+        Prepared::InProcess { tile, cache_hit, direct, pixels } => {
+            return Ok((metadata(
                 tile,
                 Some(ffi_tile_count(width, height, tile)),
                 cache_hit,
-            ));
+                if direct { DIRECT_REVISION } else { REVISION },
+            ), pixels));
         }
         Prepared::Cli {
             runner,
@@ -447,30 +504,38 @@ pub(super) async fn run_esrgan_upscale(
         };
         let output = request.output.to_owned();
         let cancel_save = cancel.clone();
-        tokio::task::spawn_blocking(move || {
-            resize_and_save(&image.into_rgb8(), target, &output, &cancel_save)
+        let pixels = tokio::task::spawn_blocking(move || {
+            resize_output(&image.into_rgb8(), target, (!memory_output).then_some(output.as_path()), &cancel_save)
         })
         .await
         .map_err(|_| protocol_error())??;
         let tile_count = log
             .tiles
             .or_else(|| (width <= tile && height <= tile).then_some(1));
-        return Ok(metadata(tile, tile_count, false));
+        return Ok((metadata(tile, tile_count, false, REVISION), pixels));
     }
     unreachable!("the final tile attempt returns a result")
 }
 
-fn resize_and_save(
+fn resize_output(
     image: &RgbImage,
     target: (u32, u32),
-    output: &Path,
+    output: Option<&Path>,
     cancel: &CancellationToken,
-) -> Result<()> {
+) -> Result<Option<RgbImage>> {
+    #[cfg(windows)]
+    let image = lanczos::resize(image, target, cancel)?;
+    #[cfg(not(windows))]
     let image = imageops::resize(image, target.0, target.1, FilterType::Lanczos3);
     if cancel.is_cancelled() {
         return Err(abort());
     }
-    write_rgb_png(output, &image)
+    if let Some(output) = output {
+        write_rgb_png(output, &image)?;
+        Ok(None)
+    } else {
+        Ok(Some(image))
+    }
 }
 
 #[cfg(any(windows, test))]
@@ -525,6 +590,16 @@ pub(super) async fn lanczos_png(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn direct_convolution_defaults_only_to_standalone_ultrasharp() {
+        let mut data = json!({"hiresOnly":true, "hiresUpscaler":"4x-UltraSharp"});
+        assert!(direct_ultrasharp(&data));
+        data["ultraSharpClassic"] = json!(true);
+        assert!(!direct_ultrasharp(&data));
+        assert!(!direct_ultrasharp(&json!({"hiresOnly":true, "hiresUpscaler":"Remacri"})));
+        assert!(!direct_ultrasharp(&json!({"hiresFix":true, "hiresUpscaler":"4x-UltraSharp"})));
+    }
 
     #[test]
     fn parses_cli_tile_progress() {

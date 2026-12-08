@@ -105,14 +105,25 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   })
   const busy = computed(() => !!preparingSubmission.value || !!session.value && (session.value.busy.value || session.value.unresolved.value || session.value.importing.value || session.value.cancelling.value))
   const locked = computed(() => !session.value || session.value.locked.value)
-  useSdCppPrewarm('moss', () => {
+  useSdCppPrewarm(() => {
+    if (route.path !== '/prompt-builder' || !active.value) return null
+    if (!mode.value) {
+      const anima = workspace.animaState.value
+      if (workspace.drawEngine.value !== 'anima' || !anima.online || anima.provider !== 'native') return null
+      const recipe = workspace.recipePreviewContext.animaRequest()
+      if (!recipe || /<lora:/i.test(recipe.prompt)
+        || !anima.models.some(model => model.id === recipe.modelId && model.available !== false && model.zeroPython)) return null
+      const { modelId, loraId, loraStrength, width, height } = recipe
+      return { family: 'anima', modelId, width, height, ...(loraId ? { loraId, loraStrength: loraStrength ?? undefined } : {}) }
+    }
     const state = session.value, model = state?.selected.value
-    if (mode.value !== 'moss' || !active.value || !state?.ready.value || state.source.value
+    if (mode.value !== 'moss' || !state?.ready.value || state.source.value
       || !model?.available || !model.zeroPython) return null
     try {
-      return { modelId: model.id, ...mossCanvas() }
+      return { family: 'moss', modelId: model.id, ...mossCanvas() }
     } catch { return null }
-  }, () => !busy.value && !locked.value)
+  }, () => mode.value === 'moss' ? !busy.value && !locked.value
+    : !workspace.generationBusy.value && !workspace.animaSession.hasPending.value && !workspace.inpaintOpen.value)
   function mossLayoutDraft(automatic = false) {
     const description = usingMossTaskPrompt.value ? session.value?.form.prompt ?? '' : mossDescription.value
     const plan = usingMossTaskPrompt.value ? null : workspace.mossPlan.value
@@ -148,8 +159,9 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     if (state.issue.value.startsWith('填写画面描述')) return ''
     return state.issue.value
   })
+  const sizeLocked = computed(() => locked.value && presentation.value.phase !== 'cancelling')
   const size = computed({ get: () => `${session.value?.form.width || 1024}x${session.value?.form.height || 1024}`,
-    set: value => { if (!session.value || locked.value) return; const [width, height] = value.split('x').map(Number); session.value.form.width = width; session.value.form.height = height } })
+    set: value => { if (!session.value || sizeLocked.value) return; const [width, height] = value.split('x').map(Number); session.value.form.width = width; session.value.form.height = height } })
   const sizes = computed(() => {
     const presets = mode.value === 'moss'
       ? ['768x1280', '1280x768', '1280x1280', '960x1536', '1536x960', '1536x1536']
@@ -159,7 +171,9 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   const presentation = computed<GenerationPresentation>(() => {
     const state = session.value, task = state?.task.value
     const preparation = preparingSubmission.value
+    const needsReview = !preparation && !!state?.unresolved.value && !state.observing.value && !state.busy.value && !state.cancelling.value
     const phase = preparation ? preparation.signal.aborted ? 'cancelling' : 'preparing'
+      : needsReview ? 'failed'
       : state?.cancelling.value || task?.status === 'cancelling' ? 'cancelling'
       : state?.busy.value ? 'submitting' : state?.unresolved.value ? 'running' : task?.status === 'succeeded' ? 'succeeded'
         : task?.status === 'cancelled' ? 'cancelled' : state?.error.value ? 'failed' : 'idle'
@@ -169,8 +183,10 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
       if (preparation.signal.aborted) message = '正在停止准备…'
       else message = coordinatingCast.value ? '正在协调角色动作与构图…' : '正在保存绘图草稿…'
     } else if (phase === 'cancelling') message = stopError || '正在等待停止确认…'
+    else if (needsReview) message = state?.error.value || '任务状态待确认，可重新查询原请求'
     return { phase, message, progress: phase === 'running' && state?.progress.value != null ? state.progress.value / 100 : null,
-      needsReview: !preparation && phase !== 'cancelling' && !!state?.unresolved.value && !state.observing.value && !state.busy.value,
+      previewUrl: phase === 'running' ? task?.runtimeTask?.liveProgress?.previewDataUrl : null,
+      needsReview,
       completed: phase === 'succeeded' && !!state?.resultUrl.value, canRetryCancellation: !!stopError, review: () => { void state?.observe() } }
   })
   function cancel() {
@@ -318,7 +334,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   onDeactivated(() => { active.value = false; dispose() })
   onActivated(() => { if (!active.value) { active.value = true; void initialize() } })
   onScopeDispose(dispose)
-  return { mode, session, recipe, mossLayout, staleMossLayout, usingMossTaskPrompt, mossLayoutDraft, applyMossLayout, busy, locked, blocked, size, setSize: (value: string) => { size.value = value }, sizes, presentation, generate, cancel, initialize, saveBeforeSwitch }
+  return { mode, session, recipe, mossLayout, staleMossLayout, usingMossTaskPrompt, mossLayoutDraft, applyMossLayout, busy, locked, blocked, size, sizeLocked, setSize: (value: string) => { size.value = value }, sizes, presentation, generate, cancel, initialize, saveBeforeSwitch }
 }
 export type NativeDrawing = ReturnType<typeof useNativeDrawing>
 

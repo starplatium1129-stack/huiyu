@@ -184,7 +184,7 @@ impl ControlService {
                 current["runtime"]["requiredBytes"].as_u64().unwrap(),
             )?;
             if let Some(variant) = sd_cpp_variant.as_ref() {
-                self.install_sd_cpp_runtime(variant, &runtime_operation, cancel)
+                self.prepare_sd_cpp_core(variant, &current, &runtime_operation, cancel)
                     .await?;
             } else {
                 self.install_native_runtime(&runtime, &runtime_operation, cancel, permit, None)

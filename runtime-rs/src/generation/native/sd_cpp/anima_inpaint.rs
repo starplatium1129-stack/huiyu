@@ -1,11 +1,14 @@
 //! Anima mask geometry follows masked_anima.py. Fractional mask pixels
 //! survive the final composite and zero-weight pixels copy the source.
 
-use super::*;
+use super::super::{closed, protocol_error};
+use super::media::transform_anima_png;
+use crate::error::{ApiError, Result};
 use image::{
-    GrayImage, RgbImage,
+    DynamicImage, GrayImage, RgbImage,
     imageops::{self, FilterType},
 };
+use tokio_util::sync::CancellationToken;
 
 pub(super) struct Composite {
     pub reference: RgbImage,
@@ -108,41 +111,49 @@ impl Composite {
 
     pub fn paste_png(&self, bytes: &[u8], cancel: &CancellationToken) -> Result<Vec<u8>> {
         transform_anima_png(bytes, self.reference.dimensions(), |pixels, channels| {
-            let width = self.reference.width() as usize;
-            let mut result = pixels;
-            let refs = self.reference.as_raw().chunks_exact(width * 3);
-            let masks = self.mask.as_raw().chunks_exact(width);
-            for ((row, reference), mask) in result
-                .chunks_exact_mut(width * channels)
-                .zip(refs)
-                .zip(masks)
+            self.paste_pixels(pixels, channels, cancel)
+        })
+    }
+
+    pub(super) fn paste_pixels(&self, mut result: Vec<u8>, channels: usize, cancel: &CancellationToken) -> Result<Vec<u8>> {
+        if !matches!(channels, 3 | 4) || result.len() != self.mask.as_raw().len() * channels {
+            return Err(protocol_error());
+        }
+        let width = self.reference.width() as usize;
+        let refs = self.reference.as_raw().chunks_exact(width * 3);
+        let masks = self.mask.as_raw().chunks_exact(width);
+        for ((row, reference), mask) in result
+            .chunks_exact_mut(width * channels)
+            .zip(refs)
+            .zip(masks)
+        {
+            if cancel.is_cancelled() {
+                return Err(closed());
+            }
+            for ((pixel, original), &alpha) in row
+                .chunks_exact_mut(channels)
+                .zip(reference.chunks_exact(3))
+                .zip(mask)
             {
-                if cancel.is_cancelled() {
-                    return Err(closed());
+                for (value, &original) in pixel[..3].iter_mut().zip(original) {
+                    let a = u16::from(alpha);
+                    *value = ((u16::from(*value) * a + u16::from(original) * (255 - a) + 127)
+                        / 255) as u8;
                 }
-                for ((pixel, original), &alpha) in row
-                    .chunks_exact_mut(channels)
-                    .zip(reference.chunks_exact(3))
-                    .zip(mask)
-                {
-                    for (value, &original) in pixel[..3].iter_mut().zip(original) {
-                        let a = u16::from(alpha);
-                        *value = ((u16::from(*value) * a + u16::from(original) * (255 - a) + 127)
-                            / 255) as u8;
-                    }
-                    if channels == 4 {
-                        pixel[3] = 255;
-                    }
+                if channels == 4 {
+                    pixel[3] = 255;
                 }
             }
-            Ok(result)
-        })
+        }
+        Ok(result)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use super::super::media::encode_fast_png;
+    use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
 
     #[test]
     fn manual_mask_reads_red_centers_image_and_grows_with_diamond_edges() {

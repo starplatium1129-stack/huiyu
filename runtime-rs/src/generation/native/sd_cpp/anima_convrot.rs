@@ -1,7 +1,7 @@
 //! Materialize the pinned sd.cpp Q8_0 -> H256 INT8 path once per checkpoint.
 //! The native INT8 matrices are inputs to sd.cpp's fused CUDA kernels. Keep
 //! the original checkpoint and all non-transformer tensors unchanged.
-use super::{FileLease, open_pinned_file};
+use super::leases::{FileLease, acquire_trusted_graph_lease, open_pinned_file};
 use crate::{fast_trust, file_identity, onnx_runtime};
 use half::f16;
 use rayon::prelude::*;
@@ -10,13 +10,15 @@ use std::{
     fs::{self, File},
     io::{self, Read, Seek, Write},
     os::windows::fs::OpenOptionsExt,
-    path::Path,
+    path::{Path, PathBuf},
 };
 use tokio_util::sync::CancellationToken;
 
-const CACHE_FILE: &str = "sd-anima-q8-h256-v1.safetensors";
+const CACHE_PREFIX: &str = "sd-anima-q8-h256-v1";
 const QUANT: &[u8] = br#"{"format":"int8_tensorwise","convrot":true,"convrot_groupsize":256}"#;
 const MAX_PACKED: u64 = 3 << 30;
+// 2560 / 10240 projections have up to 1.5625x as many weights as 2048 / 8192.
+const MAX_WIDE_PACKED: u64 = 5 << 30;
 const MAX_HEADER: usize = 512 * 1024;
 
 // GGML Q8_0 rounds halfway cases away from zero, stores a half scale per
@@ -65,7 +67,7 @@ struct Tensor {
     project: Option<(usize, bool)>,
 }
 
-fn plan(header: &Value, data_size: u64) -> Option<(Vec<Tensor>, Vec<u8>)> {
+fn plan(header: &Value, data_size: u64) -> Option<(Vec<Tensor>, Vec<u8>, u64)> {
     let mut entries: Vec<_> = header
         .as_object()?
         .iter()
@@ -73,6 +75,7 @@ fn plan(header: &Value, data_size: u64) -> Option<(Vec<Tensor>, Vec<u8>)> {
         .collect();
     entries.sort_by_key(|(_, t)| t["data_offsets"][0].as_u64());
     let mut tensors = Vec::new();
+    let mut limit = MAX_PACKED;
     let mut result = json!({});
     let (mut offset, mut written, mut matrices) = (0, 0usize, 0);
     let mut add = |name: &str, dtype: &str, shape: &Value, bytes: usize| {
@@ -95,11 +98,15 @@ fn plan(header: &Value, data_size: u64) -> Option<(Vec<Tensor>, Vec<u8>)> {
             let rows = shape[0].as_u64()? as usize;
             let width = shape[1].as_u64()? as usize;
             if !matches!(dtype, "BF16" | "F16")
-                || !(1..=8192).contains(&rows)
-                || !matches!(width, 256 | 1024 | 2048 | 8192)
+                || !(1..=10240).contains(&rows)
+                || (rows > 8192 && (rows != 10240 || width != 2560))
+                || !matches!(width, 256 | 1024 | 2048 | 2560 | 8192 | 10240)
                 || bytes != rows * width * 2
             {
                 return None;
+            }
+            if matches!(width, 2560 | 10240) {
+                limit = MAX_WIDE_PACKED;
             }
             add(name, "I8", shape, rows * width);
             add(
@@ -123,15 +130,21 @@ fn plan(header: &Value, data_size: u64) -> Option<(Vec<Tensor>, Vec<u8>)> {
         tensors.push(Tensor { bytes, project });
     }
     // The two registered network layouts contain 28 or 40 blocks of 16 matrices.
-    if offset != data_size || !matches!(matrices, 448 | 640) || written as u64 > MAX_PACKED {
+    if offset != data_size || !matches!(matrices, 448 | 640) || written as u64 > limit {
         return None;
     }
     let mut header = serde_json::to_vec(&result).ok()?;
     header.resize(header.len().next_multiple_of(8), b' ');
-    (header.len() <= MAX_HEADER).then_some((tensors, header))
+    let file_bytes = (8 + header.len() + written) as u64;
+    (header.len() <= MAX_HEADER).then_some((tensors, header, file_bytes))
 }
 
-fn pack(mut input: &File, output: &mut File, cancel: &CancellationToken) -> Option<String> {
+fn pack(
+    mut input: &File,
+    output: &mut File,
+    budget: u64,
+    cancel: &CancellationToken,
+) -> Option<String> {
     input.rewind().ok()?;
     let mut len = [0; 8];
     input.read_exact(&mut len).ok()?;
@@ -142,7 +155,10 @@ fn pack(mut input: &File, output: &mut File, cancel: &CancellationToken) -> Opti
     let data_size = input.metadata().ok()?.len().checked_sub(8 + len)?;
     let mut raw = vec![0; len as usize];
     input.read_exact(&mut raw).ok()?;
-    let (tensors, header) = plan(&serde_json::from_slice(&raw).ok()?, data_size)?;
+    let (tensors, header, file_bytes) = plan(&serde_json::from_slice(&raw).ok()?, data_size)?;
+    if file_bytes > budget {
+        return None;
+    }
     let mut hash = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
     let mut emit = |data: &[u8]| {
         output.write_all(data).ok()?;
@@ -183,22 +199,13 @@ fn pack(mut input: &File, output: &mut File, cancel: &CancellationToken) -> Opti
     Some(hex::encode(hash.finish().as_ref()))
 }
 
-fn lease(path: &Path, source_sha: &str) -> Option<FileLease> {
-    let (file, ancestors) = open_pinned_file(path).ok()?;
-    if !fast_trust::trusted_graph(path, &file, source_sha) {
-        return None;
-    }
-    Some(FileLease {
-        path: path.to_owned(),
-        identity: Some(file_identity::opened(&file).ok()?),
-        _handle: Some(file),
-        _ancestors: ancestors,
-        locked: true,
-    })
+fn cache_path(cache: &Path, source_sha: &str) -> Option<PathBuf> {
+    (source_sha.len() == 64 && source_sha.bytes().all(|b| b.is_ascii_hexdigit()))
+        .then(|| cache.join(format!("{CACHE_PREFIX}-{source_sha}.safetensors")))
 }
 
-/// One replaceable cache slot per runtime. Only an already pinned, verified
-/// checkpoint may populate it. Any miss or I/O failure can use stock sd.cpp.
+/// Share only across identical verified checkpoints. A failed conversion
+/// still falls back to stock sd.cpp without displacing any other model.
 pub(super) fn prepare(
     source: &FileLease,
     source_sha: &str,
@@ -208,20 +215,27 @@ pub(super) fn prepare(
     if fast_trust::strict() || cancel.is_cancelled() || !source.valid() {
         return None;
     }
-    let path = cache.join(CACHE_FILE);
+    let path = cache_path(cache, source_sha)?;
     let _pins = onnx_runtime::pin_parents(&path).ok()?;
     match fs::symlink_metadata(&path) {
         Ok(m) if m.is_file() && !onnx_runtime::reparse(&m) => {
-            if let Some(hit) = lease(&path, source_sha) {
+            if let Some(hit) = acquire_trusted_graph_lease(&path, source_sha) {
                 return Some(hit);
             }
         }
         Err(e) if e.kind() == io::ErrorKind::NotFound => {}
         _ => return None,
     }
-    if crate::resources::available_space(cache).ok()? < MAX_PACKED + (4 << 30) {
-        return None;
+    // Older runtimes shared one slot. Keep it read-only and reuse it only
+    // when its receipt and file identity match this exact source.
+    let legacy = cache.join(format!("{CACHE_PREFIX}.safetensors"));
+    if let Some(hit) = acquire_trusted_graph_lease(&legacy, source_sha) {
+        return Some(hit);
     }
+    // Reserve against the planned result, keeping the same 4 GiB safety margin.
+    let budget = crate::resources::available_space(cache)
+        .ok()?
+        .checked_sub(4 << 30)?;
     // Permit atomic rename but deny external reads/writes of the staging file.
     let mut temp = tempfile::Builder::new()
         .make_in(cache, |p| {
@@ -233,7 +247,7 @@ pub(super) fn prepare(
                 .open(p)
         })
         .ok()?;
-    let sha = pack(source._handle.as_ref()?, temp.as_file_mut(), cancel)?;
+    let sha = pack(source.handle()?, temp.as_file_mut(), budget, cancel)?;
     if cancel.is_cancelled() {
         return None;
     }
@@ -249,12 +263,12 @@ pub(super) fn prepare(
     }
     let stamp = fast_trust::Fingerprint::of(&published).ok()?;
     fast_trust::record_graph(&path, &sha, &stamp, source_sha);
-    lease(&path, source_sha)
+    acquire_trusted_graph_lease(&path, source_sha)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::acquire_file_lease;
+    use super::super::leases::acquire_file_lease;
     use super::*;
 
     #[test]
@@ -264,6 +278,7 @@ mod tests {
             std::path::PathBuf::from(std::env::var_os("HUIYU_INFERENCE_MODELS_ROOT").unwrap());
         let cancel = CancellationToken::new();
         let dir = tempfile::tempdir().unwrap();
+        let mut packed_models = Vec::new();
         for id in [
             "anima-miaomiao-v1.6-sdcpp",
             "anima-miaomiao-3d-2.9b-v1.0-sdcpp",
@@ -280,9 +295,17 @@ mod tests {
             let cold = start.elapsed();
             let start = std::time::Instant::now();
             let hit = prepare(&source, sha, dir.path(), &cancel).expect("cache hit");
-            assert_eq!(packed.identity, hit.identity);
+            assert_eq!(packed.identity(), hit.identity());
             println!("{id} cold={cold:?} hit={:?}", start.elapsed());
-            assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
+            packed_models.push((source, sha.to_owned(), packed.identity().cloned()));
+            assert_eq!(
+                fs::read_dir(dir.path()).unwrap().count(),
+                packed_models.len()
+            );
+        }
+        for (source, sha, original) in packed_models {
+            let hit = prepare(&source, &sha, dir.path(), &cancel).unwrap();
+            assert_eq!(hit.identity(), original.as_ref());
         }
     }
 
@@ -331,6 +354,28 @@ mod tests {
     }
 
     #[test]
+    fn wide_projection_budget_is_bounded_and_layout_specific() {
+        // Only synthesize headers. No multi-GiB tensor allocations are needed.
+        fn layout(count: u64, rows: u64, width: u64) -> Option<u64> {
+            let mut header = json!({});
+            let size = rows * width * 2;
+            for i in 0..count {
+                header[format!("net.blocks.{i}.q_proj.weight")] = json!({
+                    "dtype":"F16","shape":[rows,width],"data_offsets":[i*size,(i+1)*size]
+                });
+            }
+            plan(&header, size * count).map(|(_, _, bytes)| bytes)
+        }
+        assert!(layout(448, 1024, 10240).unwrap() > MAX_PACKED);
+        assert!(layout(640, 2560, 2560).unwrap() > MAX_PACKED);
+        assert!(layout(448, 10240, 2560).is_none()); // over 5 GiB
+        assert!(layout(448, 1024, 8192).is_none()); // legacy budget remains 3 GiB
+        assert!(layout(448, 2, 2304).is_none());
+        assert!(layout(448, 8193, 256).is_none());
+        assert!(layout(449, 2, 2560).is_none());
+    }
+
+    #[test]
     fn rejects_unknown_layout_and_inconsistent_offsets() {
         let mut header = json!({"net.blocks.0.layer.weight":{"dtype":"F16","shape":[2,256],"data_offsets":[0,1024]}});
         assert!(plan(&header, 1024).is_none());
@@ -359,26 +404,64 @@ mod tests {
             hex::encode(aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &bytes).as_ref());
         let cancel = CancellationToken::new();
         let source = acquire_file_lease(&path, &sha, &cancel).unwrap();
-        let cached = temp.path().join(CACHE_FILE);
+        let cached = cache_path(temp.path(), &sha).unwrap();
+        assert!(cache_path(temp.path(), "").is_none());
+        assert!(cache_path(temp.path(), &format!("../{}", "a".repeat(61))).is_none());
         let stopped = CancellationToken::new();
         stopped.cancel();
         assert!(prepare(&source, &sha, temp.path(), &stopped).is_none());
         assert!(!cached.exists());
         if fast_trust::strict()
-            || crate::resources::available_space(temp.path()).unwrap() < MAX_PACKED + (4 << 30)
+            || crate::resources::available_space(temp.path()).unwrap() <= (4 << 30)
         {
             assert!(prepare(&source, &sha, temp.path(), &cancel).is_none());
             return;
         }
         let packed = prepare(&source, &sha, temp.path(), &cancel).expect("publish packed weights");
         assert!(packed.valid());
-        assert!(lease(&cached, &"a".repeat(64)).is_none());
+        assert!(acquire_trusted_graph_lease(&cached, &"a".repeat(64)).is_none());
         assert!(File::options().write(true).open(&cached).is_err());
         let hit = prepare(&source, &sha, temp.path(), &cancel).unwrap();
-        assert_eq!(packed.identity, hit.identity);
+        assert_eq!(packed.identity(), hit.identity());
+        let original = packed.identity().cloned();
         drop((hit, packed));
+
+        let mut other_bytes = bytes.clone();
+        *other_bytes.last_mut().unwrap() = 1;
+        let other_path = temp.path().join("other.safetensors");
+        fs::write(&other_path, &other_bytes).unwrap();
+        let other_sha = hex::encode(
+            aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &other_bytes).as_ref(),
+        );
+        let other = acquire_file_lease(&other_path, &other_sha, &cancel).unwrap();
+        let second = prepare(&other, &other_sha, temp.path(), &cancel).unwrap();
+        assert_ne!(second.path, cached);
+        let again = prepare(&source, &sha, temp.path(), &cancel).unwrap();
+        assert_eq!(again.identity(), original.as_ref());
+        drop(again);
+
         fs::write(&cached, b"changed").unwrap();
-        assert!(lease(&cached, &sha).is_none());
+        assert!(acquire_trusted_graph_lease(&cached, &sha).is_none());
+        assert!(second.valid());
         assert_eq!(fs::read(path).unwrap(), bytes);
+
+        // Simulate an upgrade with the old single slot still on disk.
+        let legacy = temp.path().join(format!("{CACHE_PREFIX}.safetensors"));
+        drop(second);
+        fs::rename(cache_path(temp.path(), &other_sha).unwrap(), &legacy).unwrap();
+        let (mut file, _parents) = open_pinned_file(&legacy).unwrap();
+        let digest = fast_trust::full_sha256(&mut file, &cancel).unwrap();
+        let stamp = fast_trust::Fingerprint::of(&file).unwrap();
+        fast_trust::record_graph(&legacy, &digest, &stamp, &other_sha);
+        assert_eq!(
+            prepare(&other, &other_sha, temp.path(), &cancel)
+                .unwrap()
+                .path,
+            legacy
+        );
+        assert_eq!(
+            prepare(&source, &sha, temp.path(), &cancel).unwrap().path,
+            cached
+        );
     }
 }

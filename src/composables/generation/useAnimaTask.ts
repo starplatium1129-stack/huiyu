@@ -16,6 +16,7 @@ import { nativeAnimaRequestBlocker, automaticMaskBlocker } from './animaRequest'
 import { animaRequestPayload, type AnimaRequest, type AnimaSessionOptions, type AnimaSubmission } from './animaSessionContract'
 
 const busy = (state: AnimaGenerationState) => ['submitting', 'running', 'cancelling'].includes(state.phase)
+const STOP_REQUEST_TIMEOUT = 10_000
 const STOP_CONFIRMATION_TIMEOUT = 30_000
 /** Owns a single frozen request across page lifetimes; transports own acceptance/observation. */
 export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, state: Ref<AnimaGenerationState>, view: {
@@ -102,7 +103,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
           return
         }
       }
-      if (!confirmingStop) view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? '查询原请求…' : '准备绘图…', errorMsg: '', errorReport: null })
+      if (!confirmingStop) view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? '查询原请求…' : '准备绘图…', progress: null, previewDataUrl: null, errorMsg: '', errorReport: null })
       // All lazy code and local preparation precede durable admission.
       const transport = await import('./animaImageTransport')
       if (!current()) return
@@ -134,6 +135,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
         progressText: resuming ? '正在查询原请求…' : '正在提交绘图…', statusText: resuming ? '恢复原图片任务…' : '提交任务…', errorMsg: '', errorReport: null })
       const owned = draft
       const onResult = async (result: AnimaResult) => {
+        if (!current()) return
         assertRequestOwner(owned, hasRuntimeTasks())
         view.patch({ phase: 'running', statusText: '成片已生成，正在保存恢复信息…', progressText: '正在保存成片…' })
         owned.resultId = result.metadata.id
@@ -169,8 +171,8 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       const { imageFailurePatch } = await import('./animaImageTransport')
       if (!current() || restoreCurrent && !restoreCurrent()) return
       view.patch(error instanceof AcceptedTaskTerminalError && error.status === 'cancelled'
-        ? { phase: 'cancelled', statusText: '任务已取消', errorMsg: '', errorReport: null }
-        : { ...imageFailurePatch(error, hasPending.value ? confirmingStop ? '停止尚未确认，可查询原任务' : '原请求已保留，请重新查询' : '生成失败', provider), ...(hasPending.value ? { backendStatus: 'unknown' } : {}) })
+        ? { phase: 'cancelled', statusText: '任务已取消', previewDataUrl: null, errorMsg: '', errorReport: null }
+        : { ...imageFailurePatch(error, hasPending.value ? confirmingStop ? '停止尚未确认，可查询原任务' : '原请求已保留，请重新查询' : '生成失败', provider), previewDataUrl: null, ...(hasPending.value ? { backendStatus: 'unknown' } : {}) })
     } finally { if (controller === abort) controller = null }
   }
   async function cancelOnce() {
@@ -178,10 +180,10 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     if (!draft && !busy(state.value)) return
     if (!draft?.submitted) {
       const cancelledSerial = ++serial, stable = preparationWrite
-      controller?.abort()
+      controller?.abort(); controller = null
       retiringPreparation.value = draft
       const current = () => !disposed && serial === cancelledSerial
-      view.patch({ phase: 'cancelling', statusText: '正在停止准备…', progressText: '', errorMsg: '' })
+      view.patch({ phase: 'cancelling', statusText: '正在停止准备…', progressText: '', previewDataUrl: null, errorMsg: '' })
       try {
         if (draft) {
           // Settle the original writer before retiring only its unsent identity.
@@ -218,13 +220,14 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     const currentSerial = serial
     const current = () => !disposed && serial === currentSerial && pending.value?.key === draft.key && !pending.value.resultId
     if (!current()) return
-    view.patch({ phase: 'cancelling', statusText: '正在发送停止请求…', progress: null, errorMsg: '' })
+    const signal = AbortSignal.timeout(STOP_REQUEST_TIMEOUT)
+    view.patch({ phase: 'cancelling', statusText: '正在发送停止请求…', progress: null, previewDataUrl: null, errorMsg: '' })
     let stoppedSerial: number | undefined
     try {
       const cancelRuntime = draft.transport === 'runtime' ? (await import('@/api/runtimeTasks')).cancelRuntimeTaskKey : undefined
       if (!current()) return
       assertRequestOwner(draft, hasRuntimeTasks())
-      const receipt = cancelRuntime ? await cancelRuntime(draft.key) : await cancelDirectImageRequest(draft.submission.family, draft.key, runtimeResourceIdentity(), client)
+      const receipt = cancelRuntime ? await cancelRuntime(draft.key, signal) : await cancelDirectImageRequest(draft.submission.family, draft.key, runtimeResourceIdentity(), client, signal)
       if (!current()) return
       // The receipt fences an unaccepted request. An accepted job remains owned
       // by its original key while we check the outcome, even if completion won.
@@ -240,7 +243,13 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
         void generate({}, undefined, true, { draft, receipt })
       }
     } catch (error) {
-      if (current()) view.patch({ statusText: '停止尚未确认，可以重试', errorMsg: error instanceof Error ? error.message : String(error) })
+      if (current()) {
+        // Keep the frozen key for recovery. An obsolete observer must not
+        // overwrite the recovery state or race a deliberate retry.
+        serial++
+        controller?.abort(); controller = null
+        view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: '停止尚未确认，可查询或取消原任务', errorMsg: error instanceof Error ? error.message : String(error), errorReport: null })
+      }
       else if (!disposed && serial === stoppedSerial && state.value.phase === 'cancelling')
         view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: '停止已确认，请重新核对原任务记录', errorMsg: error instanceof Error ? error.message : String(error) })
     }

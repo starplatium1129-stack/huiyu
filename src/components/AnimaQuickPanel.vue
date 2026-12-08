@@ -119,7 +119,7 @@ const hiresModes = computed(() => [
   { value: 'Remacri', label: 'Remacri · 纯放大', disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('Remacri') },
   { value: 'Auto', label: '自动' }, { value: 'Latent', label: 'Latent · 二次重绘' },
 ])
-const busy = computed(() => ['submitting', 'running', 'cancelling'].includes(props.state.phase))
+const busy = computed(() => props.state.phase === 'submitting' || props.state.phase === 'running')
 const outputSize = computed(() => {
   const scale = props.state.hiresFix ? (props.state.hiresScale ?? 1.5) : 1
   return `${Math.round(props.state.width * scale / 8) * 8} × ${Math.round(props.state.height * scale / 8) * 8}`
@@ -206,11 +206,6 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         </div>
       </div>
 
-      <ToggleSwitch v-if="nativeAnima || capabilities.hires || capabilities.teaCache || hiresFix || teaCache" v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="`${cacheName} 特征缓存加速`" class="anima-hires-toggle">
-        <ArchiveIcon name="lightning" class="anima-hires-icon" />
-        <span>特征缓存 <small>{{ cacheName }}</small></span>
-      </ToggleSwitch>
-
       <details v-if="isSdCppModel && state.family === 'anima'" class="inspector-route">
         <StudioDisclosureSummary>
           <span>采样器与调度器</span>
@@ -228,16 +223,22 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         </div>
       </details>
 
-      <details v-if="(nativeAnima || capabilities.teaCache) && teaCache" class="inspector-route">
+      <details v-if="nativeAnima || capabilities.teaCache || state.teaCache === true" class="inspector-route">
         <StudioDisclosureSummary>
-          <span>缓存阈值</span>
-          <span class="anima-summary-pill">{{ cacheName }} {{ cacheThreshold }}</span>
+          <span>缓存加速</span>
+          <span class="anima-summary-pill">{{ teaCache ? `${cacheName} · ${cacheThreshold}` : '关闭' }}</span>
         </StudioDisclosureSummary>
-        <div data-disclosure-content class="anima-route-controls anima-field anima-field--slider">
-          <label :for="idOf('cache-threshold')">缓存阈值</label>
-          <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" aria-label="特征缓存阈值滑块" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
-          <input :id="idOf('cache-threshold')" type="number" min="0" max="0.25" step="0.01" :value="cacheThreshold" class="input input-sm anima-num" :disabled="busy" :aria-describedby="idOf('cache-threshold-hint')" @change="updateCacheThreshold" />
-          <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? '0–0.25 · 默认 0.10（0.15 略提速，尾步完整收口）' : '0–0.25 · 默认 0.10' }}</span>
+        <div data-disclosure-content class="anima-parameter-grid anima-route-controls">
+          <ToggleSwitch v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="`${cacheName} 特征缓存加速`" class="anima-hires-toggle">
+            <ArchiveIcon name="lightning" class="anima-hires-icon" />
+            <span>特征缓存 <small>{{ cacheName }}</small></span>
+          </ToggleSwitch>
+          <div v-if="teaCache && (nativeAnima || capabilities.teaCache)" class="anima-field anima-field--slider">
+            <label :for="idOf('cache-threshold')">缓存阈值</label>
+            <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" aria-label="特征缓存阈值滑块" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
+            <input :id="idOf('cache-threshold')" type="number" min="0" max="0.25" step="0.01" :value="cacheThreshold" class="input input-sm anima-num" :disabled="busy" :aria-describedby="idOf('cache-threshold-hint')" @change="updateCacheThreshold" />
+            <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? '0–0.25 · 默认 0.10（0.15 略提速，尾步完整收口）' : '0–0.25 · 默认 0.10' }}</span>
+          </div>
         </div>
       </details>
 

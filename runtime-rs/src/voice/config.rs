@@ -338,9 +338,12 @@ impl Settings {
             .map(|n| n.round().clamp(1024.0, 65535.0) as u16)
             .unwrap_or(5310);
         let ai_root = &config.ai_workspace_root;
-        let tools = env::var_os("AICS_TOOLS_ROOT")
-            .map(PathBuf::from)
-            .unwrap_or_else(|| root.join("tools"));
+        let python_root = crate::python_extension::root(root, ai_root);
+        let tools = if python_root == *root {
+            env::var_os("AICS_TOOLS_ROOT").map_or_else(|| root.join("tools"), PathBuf::from)
+        } else {
+            python_root.join("tools")
+        };
         let has_local_profiles = profiles.values().any(|profile| profile.configured());
         let engine = match saved["ttsEngine"].as_str() {
             Some("off") => Engine::Off,

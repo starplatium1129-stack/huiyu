@@ -1,4 +1,5 @@
 import { computed, shallowRef } from 'vue'
+import { drawingPreviewUrl, nextDrawingProgress } from '@/utils/drawingFeedback'
 import type { TaskRecord } from '../../../types/tasks'
 import type { AnimaPublicJob } from '@/types/anima'
 import type { ArtworkRecord } from '@/types/artwork'
@@ -41,8 +42,24 @@ function useAcceptedTaskSession(options: {
       || value.requestKey !== owned.key || owned.taskId && value.taskId !== owned.taskId))
       throw new Error('任务回执与原请求不符，请在任务中心核对')
     options.validate(value)
-    if (task.value?.taskId === value.taskId && value.revision <= task.value.revision) return false
-    task.value = structuredClone(value); options.onAccepted?.()
+    const previous = task.value?.taskId === value.taskId && task.value.runtimeEpoch === value.runtimeEpoch ? task.value : null
+    if (previous && value.revision < previous.revision) return false
+    const before = previous?.liveProgress
+    const next = value.status === 'running' && value.recoveryState === 'normal' && !value.upstreamSettled ? value.liveProgress : null
+    const active = value.status === 'running' && value.recoveryState === 'normal' && !value.upstreamSettled
+    const backwards = next?.value != null && before?.value != null && next.value < before.value && next.currentNode === before.currentNode
+    const liveProgress = next && !backwards ? {
+      ...next,
+      value: nextDrawingProgress(before?.value ?? null, next.value),
+      elapsedSeconds: Math.max(before?.elapsedSeconds ?? 0, next.elapsedSeconds),
+      previewDataUrl: drawingPreviewUrl(next.previewDataUrl) ?? before?.previewDataUrl,
+    } : active ? before : null
+    if (previous && value.revision === previous.revision) {
+      // Step messages share a revision with the last durable task record.
+      if (previous.status === 'running' && liveProgress) task.value = { ...previous, liveProgress }
+      return false
+    }
+    task.value = { ...structuredClone(value), liveProgress }; options.onAccepted?.()
     return true
   }
   function restore() {

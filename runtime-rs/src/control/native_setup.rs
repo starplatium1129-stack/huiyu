@@ -247,9 +247,12 @@ fn validate_artifacts(files: &[Artifact]) -> Result<()> {
     }
     Ok(())
 }
-fn plan_id(workspace: &Path) -> String {
+fn plan_id(workspace: &Path, app: &Path) -> String {
     let mut hash = Sha256::new();
     hash.update(workspace.to_string_lossy().as_bytes());
+    if let Some(bytes) = crate::sd_cpp_distribution::manifest_bytes(app) {
+        hash.update(bytes);
+    }
     hash.update(include_bytes!(
         "../../../tools/inference/managed-runtime.windows-x64.json"
     ));
@@ -282,7 +285,7 @@ fn plan_id(workspace: &Path) -> String {
 fn check_request(service: &ControlService, request: &Request) -> Result<()> {
     if !request.reviewed
         || request.workspace_path != service.config.ai_workspace_root
-        || request.plan_id != plan_id(&service.config.ai_workspace_root)
+        || request.plan_id != plan_id(&service.config.ai_workspace_root, &service.config.app_root)
     {
         return Err(ApiError::new(
             409,
@@ -371,7 +374,7 @@ fn installation_source(root: &Path, model: &ModelBundle) -> Option<&'static str>
 fn runtime_paths(service: &ControlService, runtime: &RuntimeBundle) -> Value {
     let root = service.config.ai_workspace_root.join("inference");
     json!({"python":root.join(&runtime.runtime_id).join("venv/Scripts/python.exe"),
-        "worker":service.config.app_root.join(if image_models::is_adapter_runtime(runtime) { "tools/inference/adapter_worker.py" } else { "tools/inference/worker.py" }),
+        "worker":service.python_extension_root().join(if image_models::is_adapter_runtime(runtime) { "tools/inference/adapter_worker.py" } else { crate::python_extension::WORKER }),
         "modelsRoot":root.join("models"),"lorasRoot":root.join("loras")})
 }
 #[derive(Default, Deserialize)]

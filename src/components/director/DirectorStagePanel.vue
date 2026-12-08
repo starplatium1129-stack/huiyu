@@ -1,7 +1,7 @@
 <template>
   <!-- stage-slot：col-center 的画布槽位锚点（layout.css 以它固定中栏排序首位） -->
   <div class="stage-slot">
-    <div class="canvas-heading"><div><ArchiveIcon name="image" /><strong>{{ displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong><span v-if="sceneTitle && !displayResultUrl">场景参考</span></div><button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button></div>
+    <div class="canvas-heading"><div><ArchiveIcon name="image" /><strong>{{ shownPreview ? '采样预览' : displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong><span v-if="sceneTitle && !displayResultUrl && !shownPreview">场景参考</span></div><button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button></div>
     <Transition name="stage-beam">
       <BorderBeam v-if="showActivity && texturesEnabled" class="canvas-generation-beam"
         :duration="8.8" :border-width="1.1" color-variant="dual" :glow="true" border-radius="var(--r-xl)" />
@@ -79,11 +79,10 @@
     </section>
     </Transition>
 
-    <!-- The same fine-line orbit stays mounted through breakup, waiting and formation. -->
-    <div v-if="texturesEnabled && (showActivity || textureMotionActive || forming) && !stopping && !retryingResult && !coveringResult"
-      class="stage-generation-orbit" :class="{ 'is-forming': forming && !textureMotionActive }">
-      <GenerationParticles ref="generationOrbit" :progress="stageProgress" :palette="generationPalette" />
+    <div v-if="texturesEnabled && showActivity && !shownPreview && !stopping && !retryingResult && !coveringResult" class="stage-generation-orbit">
+      <GenerationParticles :progress="stageProgress" />
     </div>
+    <img v-if="shownPreview && !inpaintCompareActive" :src="shownPreview" decoding="async" class="stage-live-preview" alt="" />
 
     <Transition name="stage-feedback">
       <div v-if="stageStatus" class="stage-generation-feedback" :data-stopping="stopping || undefined"
@@ -105,23 +104,21 @@
           after-label="换装后成片"
         />
         <div v-else ref="artPlane" class="result-art-plane">
-        <CgImageReveal
+        <img
           :key="`${displayResultUrl}:${imageRetry}`"
-          class="result-image-reveal"
-          :src="displayResultUrl"
-          :auto-reveal="displayResultUrl === resultRevealUrl && !revealedResults.has(displayResultUrl)"
-          :reveal-effect="revealTextureResult"
-          :duration="900"
+          ref="resultImage"
+          class="cg-image-target result-image"
+          :class="{ 'is-decoding': loadedResultUrl !== displayResultUrl }"
+          :src="resolveRuntimeUrl(displayResultUrl)"
+          :crossorigin="runtimeResourceCors()"
+          decoding="async"
           alt="当前生成的画面成片"
-          @load="fitResult"
-          @reveal-start="onRevealStart"
-          @reveal-complete="onResultReveal"
+          @load="decodeResult"
           @error="onResultImageError"
         />
         </div>
       </div>
-      <div v-if="!generationBusy && !waitingForResult && !inpaintCompareActive && failedResultUrl !== displayResultUrl" class="result-reading-feedback" role="status"><ArchiveIcon name="image" /><span>正在读取成片…</span></div>
-      <div v-if="focusBurstActive" class="stage-result-arrival" aria-hidden="true" @animationend="clearFocusBurst" />
+      <div v-if="focusBurstActive" class="stage-result-arrival" :style="{ '--drawing-impact-duration': `${DRAWING_IMPACT_MS}ms` }" aria-hidden="true" @animationend="clearFocusBurst" />
     </div>
     </div>
     <DirectorResultTools
@@ -140,25 +137,25 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
 import ImageCompareSlider from '@/components/visual/ImageCompareSlider.vue'
-import CgImageReveal from '@/components/visual/CgImageReveal.vue'
 import GenerationParticles from '@/components/visual/GenerationParticles.vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'
 import DirectorSceneReference from './DirectorSceneReference.vue'
 import DirectorResultTools from './DirectorResultTools.vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import { useCanvasGenerationMotion, useCanvasClearMotion } from '@/composables/useCanvasMotion'
+import { useCanvasClearMotion } from '@/composables/useCanvasMotion'
 import { useArtworkTilt } from '@/composables/useArtworkTilt'
 import { useVisualActivity } from '@/composables/useVisualActivity'
 import { usePressRipple } from '@/composables/usePressRipple'
 import type { GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
-import { sampleGenerationPalette } from '@/utils/generationPalette'
+import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
+import { createDrawingPreviewQueue, DRAWING_IMPACT_MS } from '@/utils/drawingFeedback'
 import { useInterrogate } from '@/composables/useInterrogate'
 import type { InterrogateResult, InterrogateSubjectMode } from '@/composables/useInterrogate'
 
@@ -227,17 +224,11 @@ function triggerFocusBurst() {
   clearFocusBurst()
   if (!canAnimate.value || lowEffects.value) return
   focusBurstActive.value = true
-  focusBurstTimer = setTimeout(clearFocusBurst, 680)
+  focusBurstTimer = setTimeout(clearFocusBurst, 160)
 }
 onDeactivated(clearFocusBurst)
 onBeforeUnmount(clearFocusBurst)
 const pressRipple = usePressRipple()
-const generationOrbit = ref<InstanceType<typeof GenerationParticles> | null>(null)
-const resultPalette = ref<string[]>([])
-const generationPalette = ref<string[]>([])
-// Capture before publication/clearing; the new image's load must not recolor an ongoing wait.
-watch(() => props.generationBusy, busy => { if (busy) { generationPalette.value = [...resultPalette.value]; retryingResult.value = false } }, { flush: 'sync' })
-const { active: textureMotionActive, reveal: revealTextureResult, stop: stopTextureMotion } = useCanvasGenerationMotion(canvasViewport, texturesEnabled, () => props.displayResultUrl, () => props.generationBusy, () => props.inpaintCompareActive, () => props.generation.progress, () => generationPalette.value, () => resultPalette.value, () => generationOrbit.value)
 const { playClear: dissolveResult, coveringResult } = useCanvasClearMotion(canvasViewport, texturesEnabled, () => props.displayResultUrl, () => props.generationBusy, () => props.inpaintCompareActive)
 
 const resultAspect = ref(1)
@@ -246,27 +237,53 @@ const resultSize = computed(() => decodedSize.value || props.canvasSize?.replace
 const loadedResultUrl = ref('')
 const failedResultUrl = ref('')
 const imageRetry = ref(0), retryingResult = ref(false)
-const artPlane = ref<HTMLElement | null>(null), forming = ref(false)
+const artPlane = ref<HTMLElement | null>(null), resultImage = ref<HTMLImageElement | null>(null)
+const shownPreview = ref('')
+const previews = createDrawingPreviewQueue(async url => {
+  const image = new Image()
+  image.src = url
+  await image.decode()
+}, url => { shownPreview.value = url })
+function clearPreview() { previews.reset(); shownPreview.value = '' }
+let monitorActive = true
+function showPreview(url?: string | null) { if (monitorActive && url && !props.inpaintCompareActive) previews.update(url) }
+onActivated(() => { monitorActive = true; showPreview(props.generation.previewUrl) })
+onDeactivated(() => { monitorActive = false; clearPreview() })
+onBeforeUnmount(clearPreview)
+watch(() => props.generation.previewUrl, showPreview, { immediate: true })
+watch(() => props.generation.phase, phase => {
+  if (phase === 'preparing' || phase === 'submitting' || phase === 'cancelling' || phase === 'failed' || phase === 'cancelled' || phase === 'idle') clearPreview()
+}, { flush: 'sync' })
 watch(() => props.displayResultUrl, () => {
   const [width, height] = (props.canvasSize || '').split('x').map(Number)
   resultAspect.value = width > 0 && height > 0 ? width / height : 1
   decodedSize.value = ''
   loadedResultUrl.value = ''
   failedResultUrl.value = ''
-  imageRetry.value = 0; retryingResult.value = false; forming.value = false
+  imageRetry.value = 0; retryingResult.value = false
 }, { immediate: true })
-function fitResult(image: HTMLImageElement) {
+async function decodeResult(event: Event) {
+  const image = event.target as HTMLImageElement, url = props.displayResultUrl
+  const current = () => resultImage.value === image && url === props.displayResultUrl
+  try { await image.decode() } catch { if (current()) onResultImageError(event); return }
+  if (!current()) return
   resultAspect.value = image.naturalWidth / image.naturalHeight
   decodedSize.value = `${image.naturalWidth} × ${image.naturalHeight}`
-  resultPalette.value = sampleGenerationPalette(image)
-  loadedResultUrl.value = props.displayResultUrl
+  loadedResultUrl.value = url
   retryingResult.value = false
+  clearPreview()
 }
 
 // Keep reveal history local and bounded. Returning from compare/history must not replay it.
 const revealedResults = ref(new Set<string>())
-const waitingForResult = computed(() => retryingResult.value || Boolean(props.displayResultUrl && props.displayResultUrl === props.resultRevealUrl
-  && !props.inpaintCompareActive && !revealedResults.value.has(props.displayResultUrl) && failedResultUrl.value !== props.displayResultUrl))
+watch([loadedResultUrl, () => props.resultRevealUrl], ([loaded, reveal]) => {
+  if (loaded && loaded === reveal && !props.inpaintCompareActive && !revealedResults.value.has(loaded)) {
+    rememberResultReveal()
+    triggerFocusBurst()
+  }
+})
+const waitingForResult = computed(() => retryingResult.value || Boolean(props.displayResultUrl
+  && !props.inpaintCompareActive && loadedResultUrl.value !== props.displayResultUrl && failedResultUrl.value !== props.displayResultUrl))
 const stopping = computed(() => props.generation.phase === 'cancelling')
 const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
   : waitingForResult.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
@@ -278,10 +295,9 @@ watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanu
   const timer = setTimeout(() => { showActivity.value = true }, 180)
   onCleanup(() => clearTimeout(timer))
 }, { immediate: true, flush: 'sync' })
-watch(stopping, value => { if (value) stopTextureMotion() }, { flush: 'sync' })
 const stageProgress = computed(() => waitingForResult.value ? null : props.generation.progress)
 const tiltEnabled = ref(true)
-const restingResult = computed(() => tiltEnabled.value && canAnimate.value && !!loadedResultUrl.value && !props.generationBusy && !waitingForResult.value && !forming.value
+const restingResult = computed(() => tiltEnabled.value && canAnimate.value && !!loadedResultUrl.value && !props.generationBusy && !waitingForResult.value
   && !coveringResult.value && !props.inpaintCompareActive && !failedResultUrl.value)
 const tilt = useArtworkTilt(artPlane, () => restingResult.value)
 function toggleTilt() {
@@ -290,14 +306,15 @@ function toggleTilt() {
 }
 function playClear() { tilt.flatten(); dissolveResult() }
 watch(() => props.generationBusy, busy => { if (busy) tilt.flatten() }, { flush: 'sync' })
-function onResultImageError() { failedResultUrl.value = props.displayResultUrl; retryingResult.value = false; forming.value = false; stopTextureMotion() }
+function onResultImageError(event: Event) {
+  if (resultImage.value !== event.target) return
+  failedResultUrl.value = props.displayResultUrl; retryingResult.value = false; clearPreview()
+}
 async function retryResultImage() {
   rememberResultReveal(); failedResultUrl.value = ''; loadedResultUrl.value = ''
   retryingResult.value = true; imageRetry.value++
   await nextTick(); canvasViewport.value?.focus({ preventScroll: true })
 }
-function onRevealStart() { forming.value = true; rememberResultReveal() }
-function onResultReveal() { forming.value = false; stopTextureMotion(); rememberResultReveal(); triggerFocusBurst() }
 function rememberResultReveal() {
   const source = props.displayResultUrl
   if (!source || revealedResults.value.has(source)) return
@@ -309,13 +326,11 @@ function rememberResultReveal() {
 }
 
 // Do not postpone a completion animation until the user leaves history/comparison.
-watch(() => [props.displayResultUrl, props.resultRevealUrl, props.inpaintCompareActive, props.generationBusy], () => {
-  if (!props.generationBusy && props.displayResultUrl && props.displayResultUrl !== props.resultRevealUrl) stopTextureMotion()
-  if (props.inpaintCompareActive) {
-    forming.value = false
-    if (props.displayResultUrl === props.resultRevealUrl) rememberResultReveal()
-  }
-}, { immediate: true })
+watch(() => props.inpaintCompareActive, active => {
+  if (!active) return
+  clearPreview()
+  if (props.displayResultUrl === props.resultRevealUrl) rememberResultReveal()
+})
 
 const emit = defineEmits<{
   generate: []

@@ -189,7 +189,7 @@ export const localSetupApi = {
   prepareEnvironment: (environment: string, workspacePath: string, signal?: AbortSignal) => apiClient.request<ControlActionResult>(`/api/local-setup/environment/${encodeURIComponent(environment)}`, {
     method:'POST', body:{workspacePath,reviewed:true}, signal, timeoutMs:15_000, validate:value=>value.ok===true&&object(value.operation),
   }),
-  cancelEnvironment: (operationId?:string) => apiClient.request('/api/local-setup/environment-cancel', {method:'POST',body:{operationId},validate:value=>value.ok===true}),
+  cancelEnvironment: (operationId?:string) => apiClient.request('/api/local-setup/environment-cancel', {method:'POST',body:{operationId},timeoutMs:10_000,validate:value=>value.ok===true}),
   startLlama: (modelId: string, workspacePath: string) => apiClient.request<ControlActionResult & {baseUrl:string;model:string}>('/api/local-setup/llama', {
     method:'POST',body:{modelId,workspacePath},timeoutMs:15_000,validate:value=>value.ok===true&&object(value.operation)&&typeof value.baseUrl==='string'&&typeof value.model==='string',
   }),

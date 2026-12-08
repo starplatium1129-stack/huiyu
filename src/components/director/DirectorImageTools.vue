@@ -48,9 +48,13 @@
         <MangaScreenLauncher class="image-tool-entry" variant="row" :source-url="displayResultUrl" :disabled="generationBusy || drawing.importing.value" />
         <template v-if="resultUpscalers">
           <template v-for="(method, id) in ANIMA_PIXEL_UPSCALERS" :key="id">
-            <button v-if="resultUpscalers.includes(id)" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy" @click="$emit('upscale', id)">
-              <ArchiveIcon name="spark" /><span>{{ method.label }}</span><small>1.5×</small>
-            </button>
+            <StudioTooltip v-if="resultUpscalers.includes(id)" anchor
+              :content="nativeUltraSharp && id === '4x-UltraSharp' ? '支持 CUDA 加速时默认使用快速版。按住 Shift 点击可用原算法放大这张图。' : null">
+              <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy"
+                @click="$emit('upscale', id, nativeUltraSharp && id === '4x-UltraSharp' && $event.shiftKey)">
+                <ArchiveIcon name="spark" /><span>{{ method.label }}</span><small>1.5×</small>
+              </button>
+            </StudioTooltip>
             <RouterLink v-else class="btn btn-quiet image-tool-action" :to="{ path: '/control', query: { resource: method.resource }, hash: '#control-image-resources' }">
               <ArchiveIcon name="download" /><span>{{ method.label }}</span><small>准备权重</small>
             </RouterLink>
@@ -89,6 +93,7 @@ const props = defineProps<{
   composition: AnimaCompositionBindings
   generationBusy: boolean
   resultUpscalers: readonly string[] | null
+  nativeUltraSharp: boolean
   interrogateBusy: boolean
   interrogateMode: 'caption' | 'tag'
   interrogateAssist: boolean
@@ -130,7 +135,7 @@ defineEmits<{
   'update:interrogateAssist': [value: boolean]
   openInpaint: []
   'update:inpaintCompareActive': [value: boolean]
-  upscale: [method: AnimaPixelUpscaler]
+  upscale: [method: AnimaPixelUpscaler, classic: boolean]
   goVideo: []
   addToShots: []
   goShots: []

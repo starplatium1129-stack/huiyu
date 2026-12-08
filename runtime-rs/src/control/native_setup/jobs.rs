@@ -71,7 +71,8 @@ impl ControlService {
             .as_u64()
             .unwrap()
         } else {
-            plan["runtime"]["requiredBytes"].as_u64().unwrap()
+            let view = if sd_cpp_selected { &plan["sdCppCore"] } else { &plan["runtime"] };
+            view["requiredBytes"].as_u64().unwrap_or(0)
         };
         if plan["freeBytes"]
             .as_u64()
@@ -169,11 +170,7 @@ impl ControlService {
                             )
                             .await
                     } else if let Some(variant) = sd_cpp_variant.as_ref() {
-                        if plan["sdCppCore"]["installed"] == true {
-                            Ok(())
-                        } else {
-                            service.install_sd_cpp_runtime(variant, &operation, &cancel).await
-                        }
+                        service.prepare_sd_cpp_core(variant, &plan, &operation, &cancel).await
                     } else {
                         service
                             .install_native_runtime(&runtime, &operation, &cancel, &permit, None)
@@ -213,6 +210,7 @@ impl ControlService {
         permit: &Arc<OwnedSemaphorePermit>,
         keep_alive: Option<Arc<dyn Send + Sync>>,
     ) -> Result<()> {
+        let extension = self.require_python_extension()?;
         let workspace = &self.config.ai_workspace_root;
         let cache = workspace
             .join("inference/.downloads")
@@ -248,10 +246,7 @@ impl ControlService {
                 "-File",
             ])
             .arg(crate::file_paths::absolute(
-                &self
-                    .config
-                    .app_root
-                    .join("scripts/lib/prepare-native-runtime.ps1"),
+                &extension.join("scripts/lib/prepare-native-runtime.ps1"),
             )?)
             .arg("-Workspace")
             .arg(crate::file_paths::absolute(workspace)?)

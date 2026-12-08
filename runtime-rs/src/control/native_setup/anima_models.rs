@@ -199,8 +199,7 @@ impl ControlService {
         let runtime = image_models::runtime_for(self, Some(&model.id))?;
         let settings = image_models::settings(self, &runtime, &model.id)?;
         let script = self
-            .config
-            .app_root
+            .require_python_extension()?
             .join("scripts/maintenance/convert-anima-checkpoint.py");
         let mut command = crate::native_python::command(&settings.python, &script);
         let checkpoint = imported_checkpoint

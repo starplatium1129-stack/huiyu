@@ -80,7 +80,7 @@ a.artwork-tool:hover { color:var(--on-art-primary); }
   .artwork:not(.artwork-selectable):not(.artwork-pending):hover .artwork-image { transform:scale(var(--card-focus-scale)); }
   .artwork:not(.artwork-selectable):not(.artwork-pending):hover .artwork-media::after { opacity:1; transform:translate3d(42%,0,0); }
   .artwork:hover .artwork-name { color:var(--text-primary); }
-  .artwork:hover .artwork-tools { opacity:1; transform:none; @apply tw:pointer-events-auto; }
+  .artwork[data-tools-hover] .artwork-tools { opacity:1; transform:none; @apply tw:pointer-events-auto; }
 }
 @media (max-width:600px) {
   .artwork-caption { @apply tw:p-s-3; }

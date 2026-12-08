@@ -136,6 +136,7 @@ interface SetupSource { label: string; url: string; licenseUrl?: string }
 interface SdCppCoreStatus {
   installed: boolean; outdated: boolean; supported: boolean; release: string; backend: 'cuda' | 'vulkan'; label: string
   downloadBytes: number; requiredBytes: number; reason?: string; sources?: SetupSource[]
+  acceleration?: { architecture: string; installed: boolean; downloadBytes: number }
 }
 export interface NativeSetupPlan {
   ok: true
@@ -149,6 +150,7 @@ export interface NativeSetupPlan {
   warnings?: string[]
   freeBytes: number | null
   sdCppCore?: SdCppCoreStatus
+  pythonExtension?: { state: 'missing' | 'invalid' | 'ready'; directory: string; version: string; downloadUrl: string } | null
   runtime: { id: string; label: string; variant?: string; backend?: 'cuda' | 'vulkan' | 'python'; zeroPython?: boolean; downloadBytes: number; requiredBytes: number; recoveryReady?: boolean; sources: { label: string; url: string; licenseUrl: string }[]; installed: boolean }
   models: { preparation?: 'checkpoint-conversion' | 'moss-checkpoint' | 'complete-model' | 'sd-cpp-native'; zeroPython?: boolean; checkpointFilename?: string | null; checkpointOptional?: boolean; localVideoImport?: boolean; localWeights?: boolean; reusesExistingWeights?: boolean; requiresAccess: boolean; family: SetupDrawingFamily | 'video'; id: string; label: string; revision: string; license: string; licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; requiredBytesWithCheckpoint?: number; installed: boolean }[]
   resources: NativeImageResource[]
@@ -230,6 +232,9 @@ function validSdCppCore(value: unknown): boolean {
   return object(value) && typeof value.installed === 'boolean' && typeof value.outdated === 'boolean'
     && typeof value.supported === 'boolean' && nonempty(value.release) && nonempty(value.label)
     && (value.backend === 'cuda' || value.backend === 'vulkan') && bytes(value.downloadBytes) && bytes(value.requiredBytes)
+    && (value.acceleration === undefined || object(value.acceleration)
+      && ['sm80', 'sm86', 'sm89', 'sm120'].includes(String(value.acceleration.architecture))
+      && typeof value.acceleration.installed === 'boolean' && bytes(value.acceleration.downloadBytes))
     && (value.reason === undefined || nonempty(value.reason)) && (value.sources === undefined || setupSources(value.sources))
 }
 function validPlan(value: ApiResponseObject): boolean {
@@ -251,6 +256,11 @@ function validPlan(value: ApiResponseObject): boolean {
     && (value.warnings === undefined || Array.isArray(value.warnings) && value.warnings.every(warning => typeof warning === 'string'))
     && (value.freeBytes === null || bytes(value.freeBytes))
     && (value.sdCppCore === undefined || validSdCppCore(value.sdCppCore))
+    && (value.pythonExtension == null || object(value.pythonExtension)
+      && ['missing', 'invalid', 'ready'].includes(String(value.pythonExtension.state))
+      && nonempty(value.pythonExtension.directory)
+      && typeof value.pythonExtension.version === 'string' && /^\d+\.\d+\.\d+$/.test(value.pythonExtension.version)
+      && secureUrl(value.pythonExtension.downloadUrl))
     && object(runtime) && nonempty(runtime.id) && nonempty(runtime.label) && bytes(runtime.downloadBytes) && bytes(runtime.requiredBytes)
     && (runtime.variant === undefined || nonempty(runtime.variant))
     && (runtime.backend === undefined || ['cuda', 'vulkan', 'python'].includes(String(runtime.backend)))

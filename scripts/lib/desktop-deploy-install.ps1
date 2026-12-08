@@ -133,6 +133,12 @@ if ($DirectInstall) {
     foreach ($name in @('resource-layers.json','rust-runtime-build.json','native-dependencies.windows-x64.json','bundled-resource-inventory.json')) {
       Copy-Item -LiteralPath (Resolve-DesktopChildPath $stageGateway $name) -Destination (Resolve-DesktopChildPath $gatewayDir $name) -Force
     }
+    foreach ($name in @('python-extension.json','sdcpp-accelerators.json')) {
+      $manifest = Resolve-DesktopChildPath $stageGateway $name
+      if (Test-Path -LiteralPath $manifest -PathType Leaf) {
+        Copy-Item -LiteralPath $manifest -Destination (Resolve-DesktopChildPath $gatewayDir $name) -Force
+      }
+    }
   }
   Copy-Item -LiteralPath (Join-Path $root 'desktop-tauri\src-tauri\icons\icon.ico') -Destination (Resolve-DesktopChildPath $installDir 'huiyu-icon.ico') -Force
   if ($StartupRepair) {

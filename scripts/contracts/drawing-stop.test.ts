@@ -27,7 +27,7 @@ const mocks: Record<string, string> = {
   'utils/storageKeys.ts': 'export const IMAGE_REQUEST_DRAFT_KEY = "drawing"',
   'storage/imageRequestDraft.ts': 'export const readImageRequestDraft = () => deps().read(), newImageRequestDraft = submission => ({ key: "frozen-key", transport: "runtime", submitted: false, submission })',
   'api/directImageApi.ts': 'export class DirectRequestRejected extends Error {} export const assertDirectImageRuntime = () => {}, cancelDirectImageRequest = () => {}, waitForDirectImageJob = () => {}, fetchResultImage = () => {}, acceptDirectImageRequest = () => {}',
-  'api/runtimeTasks.ts': 'export const cancelRuntimeTaskKey = key => deps().cancel(key), submitRuntimeTask = (_, input, key) => deps().submit(key, input), getRuntimeTaskByKey = key => deps().lookup(key), waitForRuntimeTask = (...args) => deps().observe(...args), fetchRuntimeResult = () => new Blob(["png"]), runtimeResultPath = () => "output", taskMessage = task => task.status',
+  'api/runtimeTasks.ts': 'export const cancelRuntimeTaskKey = (key, signal) => deps().cancel(key, signal), submitRuntimeTask = (_, input, key) => deps().submit(key, input), getRuntimeTaskByKey = key => deps().lookup(key), waitForRuntimeTask = (...args) => deps().observe(...args), fetchRuntimeResult = () => new Blob(["png"]), runtimeResultPath = () => "output", taskMessage = task => task.status',
   'utils/runtimeTaskResult.ts': 'export const runtimeImageMetadata = task => ({ id: task.taskId, seed: 1 }), runtimeTaskResultContext = () => null',
   'utils/sdError.ts': 'export const classifySDError = error => ({ kind: "error", title: "Error", message: error.message })',
   'composables/generation/animaSessionContract.ts': 'export const animaRequestPayload = request => request, metadataFromJob = () => {}',
@@ -93,7 +93,7 @@ function startDrawing(t: TestContext, acceptancePending = false) {
     },
   }
   Object.defineProperty(globalThis, 'drawingStopFixture', { value: fixture, configurable: true })
-  const actions = useAnimaTask({ getFamily: () => 'anima', onResult: observedResult, flash: t.mock.fn() }, {}, state, {
+  const actions = useAnimaTask({ getFamily: () => 'anima', activateResult: () => {}, onResult: observedResult, flash: t.mock.fn() }, {}, state, {
     capture: () => ({ family: 'anima', request: { prompt: 'frozen' }, context: null }),
     patch: (patch: Partial<DrawingState>) => { state.value = { ...state.value, ...patch } },
     stash() {}, discardStashed() {},
@@ -101,7 +101,7 @@ function startDrawing(t: TestContext, acceptancePending = false) {
   t.after(() => { actions.dispose(); Reflect.deleteProperty(globalThis, 'drawingStopFixture') })
   const initial = actions.generate()
   return { actions, state, fixture, firstObserver, checkingStop, stopOutcome, initial, observedResult, submitEntered, acceptance,
-    observations: () => observationCount }
+    observations: () => observationCount, oldProgress: (value: Receipt) => oldProgress?.(value) }
 }
 
 async function waitForPhase(state: ReturnType<typeof startDrawing>['state'], phase: DrawingState['phase']) {
@@ -162,6 +162,40 @@ test('a cancellation fence wins against a late submission response', { timeout: 
   assert.equal(actions.hasPending.value, false)
   assert.equal(fixture.submit.mock.callCount(), 1)
   assert.equal(observations(), 0)
+})
+
+test('a lost stop receipt releases the observer and keeps recovery by original request key', { timeout: 2000 }, async t => {
+  const { actions, state, fixture, firstObserver, initial, checkingStop, stopOutcome, oldProgress } = startDrawing(t)
+  await firstObserver.promise
+  fixture.cancel.mock.mockImplementation(async () => { throw new Error('连接中断') })
+  await actions.cancel()
+  await initial
+  assert.equal(state.value.phase, 'failed')
+  assert.equal(state.value.backendStatus, 'unknown')
+  assert.equal(actions.hasPending.value, true)
+  oldProgress({ ...receipt, status: 'running' })
+  assert.equal(state.value.phase, 'failed')
+  const recovery = actions.recover()
+  await checkingStop.promise
+  stopOutcome.reject(new AcceptedTaskTerminalError(receipt.taskId, 'cancelled', '已停止'))
+  await recovery
+  assert.equal(state.value.phase, 'cancelled')
+  assert.equal(fixture.lookup.mock.callCount(), 1)
+  assert.equal(fixture.submit.mock.callCount(), 1)
+})
+
+test('stopping before admission allows a new draw while the previous preparation unwinds', { timeout: 2000 }, async t => {
+  const { actions, state, fixture, initial, firstObserver } = startDrawing(t)
+  assert.equal(state.value.phase, 'submitting')
+  await actions.cancel()
+  assert.equal(state.value.phase, 'cancelled')
+  const restarted = actions.generate()
+  await firstObserver.promise
+  assert.equal(state.value.phase, 'running')
+  assert.equal(fixture.submit.mock.callCount(), 1)
+  assert.equal(fixture.cancel.mock.callCount(), 0)
+  actions.dispose()
+  await Promise.all([initial, restarted])
 })
 
 test.after(() => hooks.deregister())

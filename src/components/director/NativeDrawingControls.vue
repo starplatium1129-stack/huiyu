@@ -11,6 +11,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
 import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
+import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import {
   counterpartModelId, isSdCppModelId, nativeRunnerMode, setNativeRunnerMode,
   stripSdCppLabelSuffix, syncNativeRunnerModeFromModel, type NativeRunnerMode,
@@ -180,7 +181,7 @@ function editOriginal() {
         <p v-if="state.statusError.value || state.selected.value?.unavailableReason" class="native-readiness-note">{{ state.statusError.value || state.selected.value?.unavailableReason }}</p>
       </section>
 
-      <GenerationSizePicker :engine="drawing.mode.value || ''" :size="drawing.size.value" :anima-sizes="drawing.sizes.value" :busy="drawing.locked.value" @update:size="setSize" />
+      <GenerationSizePicker :engine="drawing.mode.value || ''" :size="drawing.size.value" :anima-sizes="drawing.sizes.value" :busy="drawing.sizeLocked.value" @update:size="setSize" />
 
       <div v-if="isMoss && !state.turbo.value" class="native-moss-quick">
         <div class="native-segment-block">
@@ -218,8 +219,11 @@ function editOriginal() {
           <span class="native-micro-badge">{{ state.result.value.input.mossUpscaleScale ? `${state.result.value.input.mossUpscaleScale}× 副本` : !state.selected.value?.mossRemacri ? '缺少权重' : '保留原图' }}</span>
         </div>
         <div class="native-buttons">
-          <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(1.5)">1.5× 放大</button>
-          <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(2)">2× 放大</button>
+          <RouterLink v-if="!state.selected.value?.mossRemacri && !state.result.value.input.mossUpscaleScale" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">准备 Remacri 权重</RouterLink>
+          <template v-else-if="!state.result.value.input.mossUpscaleScale">
+            <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(1.5)">1.5× 纯放大</button>
+            <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(2)">2× 纯放大</button>
+          </template>
           <button v-if="typeof state.result.value.input.mossUpscaleSourceTaskId === 'string'" class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="router.push({ path: '/prompt-builder', query: { ...route.query, job: state.result.value.input.mossUpscaleSourceTaskId } })">查看原图</button>
         </div>
       </section>

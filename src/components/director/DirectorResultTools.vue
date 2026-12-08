@@ -12,7 +12,7 @@
     <StudioTooltip v-if="tiltAvailable" content="立体观画">
       <button class="btn btn-quiet canvas-secondary-action" type="button" aria-label="立体观画" :aria-pressed="tiltEnabled" @click="$emit('toggleTilt')"><ArchiveIcon name="eye" /><span>立体观画</span></button>
     </StudioTooltip>
-    <button class="btn btn-quiet canvas-clear-action" type="button" aria-label="清除成片" :disabled="!hasResult" @click="$emit('clearResult')"><ArchiveIcon name="close" /><span>清除</span></button>
+    <button class="btn btn-quiet canvas-clear-action" type="button" aria-label="清除成片" :disabled="!hasResult || generationBusy || savingResult" @click="$emit('clearResult')"><ArchiveIcon name="close" /><span>清除</span></button>
     <div v-if="(hasResult && resultArchived !== null) || size" class="result-image-details">
       <span v-if="hasResult && resultArchived !== null" class="stage-archive-badge" :data-archived="resultArchived" :data-saving="savingResult || undefined" role="status" aria-live="polite" aria-atomic="true">
         <ArchiveIcon :name="resultArchived ? 'success' : 'gallery'" />
