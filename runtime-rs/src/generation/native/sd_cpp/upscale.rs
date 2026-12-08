@@ -1,6 +1,6 @@
 //! ESRGAN admission, resident execution and compatibility CLI fallback.
 #[cfg(windows)]
-mod lanczos;
+pub(super) mod lanczos;
 
 use super::super::{Engine, Execution, Inner, Job, adapters, protocol_error, resources};
 use super::leases::{
@@ -11,8 +11,7 @@ use super::media::open_still_image;
 use super::server::OOM_RE;
 use crate::error::{ApiError, Result};
 use image::{
-    DynamicImage, ImageDecoder, ImageEncoder, ImageFormat, RgbImage,
-    codecs::png::{CompressionType, FilterType as PngFilter, PngEncoder},
+    DynamicImage, ImageDecoder, ImageFormat, RgbImage,
     imageops::{self, FilterType},
 };
 use regex::Regex;
@@ -119,10 +118,15 @@ impl CliLog {
         }
         if let Some((done, total)) = parse_progress(&line) {
             self.tiles = Some(total);
-            let mut state = job.state.lock().await;
-            if state.status == "running" {
-                state.progress = Some(done as f64 / total as f64);
-                state.progress_text = format!("{upscaler} 放大 {done}/{total}");
+            {
+                let mut state = job.state.lock().await;
+                if state.status == "running" {
+                    state.progress = Some(done as f64 / total as f64);
+                    state.progress_text = format!("{upscaler} 放大 {done}/{total}");
+                }
+            }
+            if let Some(hooks) = &job.hooks {
+                hooks.progress_changed();
             }
         }
     }
@@ -218,19 +222,19 @@ async fn run_cli(
 }
 
 fn write_rgb_png(path: &Path, image: &RgbImage) -> Result<()> {
+    let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "无法保存放大 PNG");
     let file = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
         .open(path)?;
-    let mut writer = std::io::BufWriter::new(file);
-    PngEncoder::new_with_quality(&mut writer, CompressionType::Fast, PngFilter::Adaptive)
-        .write_image(
-            image.as_raw(),
-            image.width(),
-            image.height(),
-            image::ExtendedColorType::Rgb8,
-        )
-        .map_err(|_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "无法保存放大 PNG"))?;
+    let mut writer = std::io::BufWriter::with_capacity(256 * 1024, file);
+    let mut encoder = png::Encoder::new(&mut writer, image.width(), image.height());
+    encoder.set_color(png::ColorType::Rgb);
+    encoder.set_compression(png::Compression::Fastest);
+    encoder.set_filter(png::Filter::Up);
+    let mut png_writer = encoder.write_header().map_err(err)?;
+    png_writer.write_image_data(image.as_raw()).map_err(err)?;
+    png_writer.finish().map_err(err)?;
     writer.flush()?;
     Ok(())
 }

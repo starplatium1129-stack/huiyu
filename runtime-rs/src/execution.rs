@@ -40,6 +40,8 @@ impl Output {
 pub trait ExecutionHooks: Send + Sync {
     /// Hint only: authoritative observation, not this notification, settles the ledger.
     fn observation_changed(&self) {}
+    /// Hint only: transient step/stage progress updated in memory.
+    fn progress_changed(&self) {}
     fn ready_to_queue(&self) -> BoxFuture<'_, Result<()>> {
         Box::pin(async { Ok(()) })
     }

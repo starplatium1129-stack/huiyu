@@ -9,10 +9,7 @@ use super::super::{
 };
 use super::{Output, closed, protocol_error};
 use crate::error::{ApiError, Result};
-use image::{
-    RgbImage,
-    imageops::{FilterType, resize},
-};
+use image::RgbImage;
 use serde_json::Value;
 use std::{path::Path, sync::Arc, time::Instant};
 use tokio_util::sync::CancellationToken;
@@ -99,10 +96,12 @@ fn finish(
 
 fn png(output: Output) -> Result<Vec<u8>> {
     let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "原生图像输出编码失败");
-    let mut bytes = Vec::new();
+    let estimated = (output.image.as_raw().len() / 2).max(64 * 1024);
+    let mut bytes = Vec::with_capacity(estimated);
     let mut encoder = png::Encoder::new(&mut bytes, output.image.width(), output.image.height());
     encoder.set_color(png::ColorType::Rgb);
     encoder.set_compression(png::Compression::Fastest);
+    encoder.set_filter(png::Filter::Up);
     if !output.recipe.is_empty() {
         encoder
             .add_itxt_chunk("dgl".into(), output.recipe)
@@ -203,11 +202,10 @@ pub(in super::super) async fn execute(
                 details["upscale"] = report;
                 result.ok_or_else(protocol_error)?
             } else {
-                tokio::task::spawn_blocking(move || {
-                    resize(&image, target.0, target.1, FilterType::Lanczos3)
-                })
-                .await
-                .map_err(|_| protocol_error())?
+                let token = cancel.clone();
+                tokio::task::spawn_blocking(move || upscale::lanczos::resize(&image, target, &token))
+                    .await
+                    .map_err(|_| protocol_error())??
             }
         };
         if let Some(mask) = composite.take()

@@ -23,8 +23,8 @@ use std::{
     io::{self, Read, Write},
     os::windows::{fs::OpenOptionsExt, io::AsRawHandle},
     path::{Path, PathBuf},
-    sync::Arc,
-    time::Duration,
+    sync::{Arc, Condvar, Mutex},
+    time::{Duration, Instant},
 };
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -53,6 +53,8 @@ pub(super) struct Launch {
     backend: String,
     context: Value,
     loras: BTreeMap<String, PathBuf>,
+    #[serde(default)]
+    weight_residency_ttl_secs: Option<u64>,
 }
 
 impl Launch {
@@ -124,14 +126,19 @@ impl Launch {
                 .file_name()
                 .and_then(|n| n.to_str())
                 .ok_or_else(protocol_error)?;
-            let staged = lora_dir.ok_or_else(protocol_error)?.join(name);
-            loras.insert(name.to_owned(), crate::file_paths::absolute(&staged)?);
+            let resolved = match lora_dir {
+                Some(dir) => dir.join(name),
+                None => entry.path.clone(),
+            };
+            loras.insert(name.to_owned(), crate::file_paths::absolute(&resolved)?);
         }
         Ok(Self {
             dir: crate::file_paths::absolute(dir)?,
             backend: identity.backend.clone(),
             context,
             loras,
+            weight_residency_ttl_secs: (identity.placement == WeightPlacement::MossStaged)
+                .then_some(super::server::MOSS_STAGED_TTL_SECS),
         })
     }
 }
@@ -184,6 +191,12 @@ struct Request {
 }
 
 #[derive(Serialize, Deserialize)]
+enum Command {
+    Generate(Request),
+    Unload,
+}
+
+#[derive(Serialize, Deserialize)]
 enum Event {
     Ready,
     Progress {
@@ -195,6 +208,7 @@ enum Event {
     Complete {
         recipe: String,
     },
+    Unloaded,
     Cancelled,
     Failure(String),
 }
@@ -230,6 +244,7 @@ async fn event(pipe: &mut NamedPipeServer) -> io::Result<Event> {
 
 pub(super) struct Client {
     pipe: NamedPipeServer,
+    shm: Option<Mapping>,
     pub clean_cancel: bool,
 }
 
@@ -253,6 +268,7 @@ impl Client {
             .env_remove("GGML_BACKEND_PATH");
         Ok(Self {
             pipe,
+            shm: None,
             clean_cancel: false,
         })
     }
@@ -273,6 +289,20 @@ impl Client {
             Event::Ready => Ok(()),
             Event::Failure(detail) => Err(io::Error::other(detail)),
             _ => Err(invalid()),
+        }
+    }
+
+    /// Release GPU weights inside the resident worker while keeping the child
+    /// process, loaded DLLs, CUDA context, and host weight mappings warm.
+    pub async fn unload_weights(&mut self) -> io::Result<()> {
+        let cmd = encode(&Command::Unload)?;
+        self.pipe.write_all(&cmd).await?;
+        match tokio::time::timeout(Duration::from_secs(10), event(&mut self.pipe)).await {
+            Ok(Ok(Event::Unloaded)) => Ok(()),
+            Ok(Ok(Event::Failure(detail))) => Err(io::Error::other(detail)),
+            Ok(Ok(_)) => Err(invalid()),
+            Ok(Err(err)) => Err(err),
+            Err(_) => Err(io::Error::new(io::ErrorKind::TimedOut, "worker unload timed out")),
         }
     }
 
@@ -298,8 +328,8 @@ impl Client {
                 .and_then(|n| u32::try_from(n).ok())
                 .ok_or_else(protocol_error)
         };
-        let frame = Frame {
-            id: Uuid::new_v4(),
+        let mut frame = Frame {
+            id: Uuid::nil(),
             output: [side("width")?, side("height")?],
             input: input.map(|i| i.dimensions().into()),
             mask: mask.is_some(),
@@ -309,7 +339,20 @@ impl Client {
             return Err(protocol_error());
         }
         let [width, height] = frame.output;
-        let mut map = Mapping::map(&frame, true)?;
+        let needed = frame.capacity()?;
+        let reuse = self
+            .shm
+            .as_ref()
+            .is_some_and(|existing| existing.capacity() >= needed);
+        if reuse {
+            let existing = self.shm.as_mut().unwrap();
+            existing.reset_cancel();
+            frame.id = existing.id();
+        } else {
+            frame.id = Uuid::new_v4();
+            self.shm = Some(Mapping::map(&frame, true)?);
+        }
+        let map = self.shm.as_mut().unwrap();
         if !ref_images.is_empty() {
             let mut offset = 0usize;
             for image in ref_images {
@@ -325,11 +368,12 @@ impl Client {
                 map.write(pixels(frame.output)? * 3, mask.as_raw())?;
             }
         }
-        let request = encode(&Request {
+        let request = encode(&Command::Generate(Request {
             frame,
             payload: payload.clone(),
-        })?;
+        }))?;
         let pipe = &mut self.pipe;
+        let map = self.shm.as_ref().unwrap();
         let work = async {
             pipe.write_all(&request).await?;
             loop {
@@ -367,16 +411,71 @@ impl Client {
                 // Keep draining the same framed read. A late response may never
                 // be consumed as the next pass's first message.
                 self.clean_cancel = matches!(tokio::time::timeout(Duration::from_millis(350),work).await, Ok(Ok(_)));
+                if !self.clean_cancel {
+                    self.shm = None;
+                }
                 return Err(closed());
             }
             result = &mut work => result.map_err(|err| ApiError::new(502,"NATIVE_WORKER_FAILED",format!("原生推理进程异常退出或返回错误（{err}）")))?,
             _=tokio::time::sleep(Duration::from_secs(40*60)) => return Err(ApiError::new(504,"NATIVE_TIMEOUT","原生推理超时")),
         }.ok_or_else(closed)?;
-        let bytes = map.read(0, pixels([width, height])? * 3)?.to_vec();
+        let bytes = self
+            .shm
+            .as_ref()
+            .ok_or_else(protocol_error)?
+            .read(0, pixels([width, height])? * 3)?
+            .to_vec();
         Ok(Output {
             image: RgbImage::from_raw(width, height, bytes).ok_or_else(protocol_error)?,
             recipe,
         })
+    }
+}
+
+struct IdleState {
+    busy: bool,
+    stopped: bool,
+    deadline: Option<Instant>,
+}
+
+fn run_idle_reaper(
+    ttl: Duration,
+    state: &(Mutex<IdleState>, Condvar),
+    ctx_lock: &Mutex<()>,
+    unload: &(dyn Fn() -> bool + Sync),
+) {
+    let (lock, cv) = state;
+    let mut guard = lock.lock().unwrap_or_else(|e| e.into_inner());
+    loop {
+        if guard.stopped {
+            return;
+        }
+        let Some(deadline) = (!guard.busy).then_some(guard.deadline).flatten() else {
+            guard = cv.wait(guard).unwrap_or_else(|e| e.into_inner());
+            continue;
+        };
+        let now = Instant::now();
+        if now < deadline {
+            let (next, _) = cv
+                .wait_timeout(guard, deadline - now)
+                .unwrap_or_else(|e| e.into_inner());
+            guard = next;
+            continue;
+        }
+        guard.deadline = None;
+        drop(guard);
+        if let Ok(_ctx_guard) = ctx_lock.try_lock() {
+            if !unload() {
+                // Retry briefly if DGL reported busy.
+                let mut g = lock.lock().unwrap_or_else(|e| e.into_inner());
+                if !g.busy && !g.stopped && g.deadline.is_none() {
+                    g.deadline = Some(Instant::now() + ttl.min(Duration::from_millis(200)));
+                }
+                guard = g;
+                continue;
+            }
+        }
+        guard = lock.lock().unwrap_or_else(|e| e.into_inner());
     }
 }
 
@@ -391,6 +490,7 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
         .security_qos_flags(0x0001_0000)
         .open(format!("{PREFIX}{id}"))?;
     let launch: Launch = receive(&mut pipe)?;
+    let ttl = launch.weight_residency_ttl_secs.map(Duration::from_secs);
     let mut model = match ffi::Model::open(launch) {
         Ok(model) => model,
         Err(e) => {
@@ -399,17 +499,93 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
         }
     };
     pipe.write_all(&encode(&Event::Ready)?)?;
-    loop {
-        let request: Request = receive(&mut pipe)?;
-        let response = match model.generate(&mut pipe, request) {
-            Ok(event) => event,
-            Err(e) => {
-                pipe.write_all(&encode(&Event::Failure(e.to_string()))?)?;
-                return Err(e);
+    let unload = model.unload_handle();
+    let ctx_lock = Mutex::new(());
+    let idle_state = (
+        Mutex::new(IdleState {
+            busy: false,
+            stopped: false,
+            deadline: None,
+        }),
+        Condvar::new(),
+    );
+    std::thread::scope(|scope| {
+        if let Some(ttl) = ttl {
+            let state_ref = &idle_state;
+            let ctx_ref = &ctx_lock;
+            let unload_ref = &unload;
+            scope.spawn(move || {
+                run_idle_reaper(ttl, state_ref, ctx_ref, &|| unload_ref.unload());
+            });
+        }
+        let result = loop {
+            let command: Command = match receive(&mut pipe) {
+                Ok(cmd) => cmd,
+                Err(e) => break Err(e),
+            };
+            match command {
+                Command::Unload => {
+                    {
+                        let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
+                        g.busy = true;
+                        g.deadline = None;
+                    }
+                    let ok = {
+                        let _ctx_guard = ctx_lock.lock().unwrap_or_else(|e| e.into_inner());
+                        unload.unload()
+                    };
+                    {
+                        let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
+                        g.busy = false;
+                    }
+                    let reply = if ok {
+                        Event::Unloaded
+                    } else {
+                        Event::Failure("worker unload_models failed".into())
+                    };
+                    if let Err(e) = pipe.write_all(&encode(&reply)?) {
+                        break Err(e);
+                    }
+                    continue;
+                }
+                Command::Generate(request) => {
+                    {
+                        let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
+                        g.busy = true;
+                        g.deadline = None;
+                    }
+                    let response = {
+                        let _ctx_guard = ctx_lock.lock().unwrap_or_else(|e| e.into_inner());
+                        model.generate(&mut pipe, request)
+                    };
+                    {
+                        let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
+                        g.busy = false;
+                        if ttl.is_some() {
+                            g.deadline = ttl.map(|d| Instant::now() + d);
+                            idle_state.1.notify_one();
+                        }
+                    }
+                    let response = match response {
+                        Ok(event) => event,
+                        Err(e) => {
+                            let _ = pipe.write_all(&encode(&Event::Failure(e.to_string()))?);
+                            break Err(e);
+                        }
+                    };
+                    if let Err(e) = pipe.write_all(&encode(&response)?) {
+                        break Err(e);
+                    }
+                }
             }
         };
-        pipe.write_all(&encode(&response)?)?;
-    }
+        {
+            let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
+            g.stopped = true;
+            idle_state.1.notify_one();
+        }
+        result
+    })
 }
 
 #[cfg(test)]
@@ -425,6 +601,7 @@ mod tests {
                 .first_pipe_instance(true)
                 .create(&name)
                 .unwrap(),
+            shm: None,
             clean_cancel: false,
         };
         let mut peer = ClientOptions::new().open(&name).unwrap();
@@ -447,7 +624,9 @@ mod tests {
             for recipe in ["stale", "next"] {
                 let mut bytes = body(peer.read_u32_le().await.unwrap()).unwrap();
                 peer.read_exact(&mut bytes).await.unwrap();
-                let request: Request = serde_json::from_slice(&bytes).unwrap();
+                let Command::Generate(request) = serde_json::from_slice(&bytes).unwrap() else {
+                    panic!("expected Generate command");
+                };
                 let mut map = Mapping::map(&request.frame, false).unwrap();
                 let reply = encode(&Event::Complete {
                     recipe: recipe.into(),
@@ -503,5 +682,256 @@ mod tests {
         );
         ref_frame.input = Some([512, 512]);
         assert!(ref_frame.capacity().is_err());
+    }
+
+    #[tokio::test]
+    async fn reuses_shm_slot_across_passes_and_grows_when_needed() {
+        use tokio::net::windows::named_pipe::ClientOptions;
+        let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
+        let mut client = Client {
+            pipe: ServerOptions::new()
+                .first_pipe_instance(true)
+                .create(&name)
+                .unwrap(),
+            shm: None,
+            clean_cancel: false,
+        };
+        let mut peer = ClientOptions::new().open(&name).unwrap();
+        client.pipe.connect().await.unwrap();
+        let parent = async {
+            let p1 = client
+                .generate(
+                    None,
+                    &json!({"width": 8, "height": 4}),
+                    None,
+                    &[],
+                    None,
+                    &CancellationToken::new(),
+                )
+                .await
+                .unwrap();
+            let id1 = client.shm.as_ref().unwrap().id();
+            assert_eq!(p1.image.as_raw(), &[11; 96]);
+
+            // Same size reuses the existing mapping and id.
+            let p2 = client
+                .generate(
+                    None,
+                    &json!({"width": 4, "height": 4}),
+                    None,
+                    &[],
+                    None,
+                    &CancellationToken::new(),
+                )
+                .await
+                .unwrap();
+            let id2 = client.shm.as_ref().unwrap().id();
+            assert_eq!(id1, id2);
+            assert_eq!(p2.image.as_raw(), &[22; 48]);
+
+            // Larger frame allocates a new mapping with larger capacity.
+            let p3 = client
+                .generate(
+                    None,
+                    &json!({"width": 16, "height": 8}),
+                    None,
+                    &[],
+                    None,
+                    &CancellationToken::new(),
+                )
+                .await
+                .unwrap();
+            let id3 = client.shm.as_ref().unwrap().id();
+            assert_ne!(id2, id3);
+            assert_eq!(p3.image.as_raw(), &[33; 384]);
+        };
+        let child = async {
+            let mut cached: Option<Mapping> = None;
+            for (fill, len) in [(11u8, 96usize), (22u8, 48usize), (33u8, 384usize)] {
+                let mut bytes = body(peer.read_u32_le().await.unwrap()).unwrap();
+                peer.read_exact(&mut bytes).await.unwrap();
+                let Command::Generate(request) = serde_json::from_slice(&bytes).unwrap() else {
+                    panic!("expected Generate command");
+                };
+                let needed = request.frame.capacity().unwrap();
+                let map = match cached.take() {
+                    Some(m) if m.id() == request.frame.id && m.capacity() >= needed => m,
+                    _ => Mapping::map(&request.frame, false).unwrap(),
+                };
+                let mut map = map;
+                map.write(0, &vec![fill; len]).unwrap();
+                cached = Some(map);
+                let reply = encode(&Event::Complete {
+                    recipe: "ok".into(),
+                })
+                .unwrap();
+                peer.write_all(&reply).await.unwrap();
+            }
+        };
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::join!(parent, child)
+        })
+        .await
+        .unwrap();
+
+        // Empirical measurement: fresh remap vs reused SHM for a 24 MiB RGB frame (2048x4096).
+        let frame_dims = [2048u32, 4096u32];
+        let payload = vec![0x5Au8; 2048 * 4096 * 3];
+        let t_fresh = std::time::Instant::now();
+        for _ in 0..5 {
+            let f = Frame {
+                id: Uuid::new_v4(),
+                output: frame_dims,
+                input: Some(frame_dims),
+                mask: false,
+                ref_images: Vec::new(),
+            };
+            let mut parent_map = Mapping::map(&f, true).unwrap();
+            parent_map.write(0, &payload).unwrap();
+            let mut child_map = Mapping::map(&f, false).unwrap();
+            let _ = child_map.read(0, payload.len()).unwrap()[0];
+            child_map.write(0, &payload).unwrap();
+            let _ = parent_map.read(0, payload.len()).unwrap()[0];
+        }
+        let fresh_ms = t_fresh.elapsed().as_secs_f64() * 1000.0 / 5.0;
+
+        let f = Frame {
+            id: Uuid::new_v4(),
+            output: frame_dims,
+            input: Some(frame_dims),
+            mask: false,
+            ref_images: Vec::new(),
+        };
+        let mut parent_map = Mapping::map(&f, true).unwrap();
+        let mut child_map = Mapping::map(&f, false).unwrap();
+        parent_map.write(0, &payload).unwrap();
+        child_map.write(0, &payload).unwrap();
+        let t_reuse = std::time::Instant::now();
+        for _ in 0..5 {
+            parent_map.reset_cancel();
+            parent_map.write(0, &payload).unwrap();
+            let _ = child_map.read(0, payload.len()).unwrap()[0];
+            child_map.write(0, &payload).unwrap();
+            let _ = parent_map.read(0, payload.len()).unwrap()[0];
+        }
+        let reuse_ms = t_reuse.elapsed().as_secs_f64() * 1000.0 / 5.0;
+        eprintln!(
+            "[EMPIRICAL] SHM 24MiB (2048x4096x3): fresh_remap={fresh_ms:.2}ms vs reused={reuse_ms:.2}ms ({:.2}x)",
+            fresh_ms / reuse_ms.max(0.001)
+        );
+    }
+
+    #[test]
+    fn idle_reaper_unloads_only_after_ttl_when_not_busy() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let unloads = AtomicUsize::new(0);
+        let ctx_lock = Mutex::new(());
+        let state = (
+            Mutex::new(IdleState {
+                busy: true,
+                stopped: false,
+                deadline: Some(Instant::now() + Duration::from_millis(5)),
+            }),
+            Condvar::new(),
+        );
+        let ttl = Duration::from_millis(25);
+        std::thread::scope(|scope| {
+            let state_ref = &state;
+            let ctx_ref = &ctx_lock;
+            let unloads_ref = &unloads;
+            scope.spawn(move || {
+                run_idle_reaper(ttl, state_ref, ctx_ref, &|| {
+                    unloads_ref.fetch_add(1, Ordering::SeqCst);
+                    true
+                });
+            });
+            // While busy, deadline must not trigger unload.
+            std::thread::sleep(Duration::from_millis(40));
+            assert_eq!(unloads.load(Ordering::SeqCst), 0);
+
+            // Transition to idle with TTL; reaper should fire once.
+            {
+                let mut g = state.0.lock().unwrap();
+                g.busy = false;
+                g.deadline = Some(Instant::now() + ttl);
+                state.1.notify_one();
+            }
+            let wait_start = Instant::now();
+            while unloads.load(Ordering::SeqCst) == 0 && wait_start.elapsed() < Duration::from_secs(1) {
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            assert_eq!(unloads.load(Ordering::SeqCst), 1);
+
+            let mut g = state.0.lock().unwrap();
+            g.stopped = true;
+            state.1.notify_one();
+        });
+    }
+
+    #[tokio::test]
+    async fn unload_command_releases_weights_and_keeps_worker_reusable() {
+        use tokio::net::windows::named_pipe::ClientOptions;
+        let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
+        let mut client = Client {
+            pipe: ServerOptions::new()
+                .first_pipe_instance(true)
+                .create(&name)
+                .unwrap(),
+            shm: None,
+            clean_cancel: false,
+        };
+        let mut peer = ClientOptions::new().open(&name).unwrap();
+        client.pipe.connect().await.unwrap();
+        let parent = async {
+            let t0 = Instant::now();
+            client.unload_weights().await.unwrap();
+            let unload_us = t0.elapsed().as_micros();
+            eprintln!("[EMPIRICAL] worker Command::Unload round-trip: {unload_us} us");
+            let out = client
+                .generate(
+                    None,
+                    &json!({"width": 4, "height": 4}),
+                    None,
+                    &[],
+                    None,
+                    &CancellationToken::new(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(out.recipe, "after-unload");
+            assert_eq!(out.image.as_raw(), &[77; 48]);
+        };
+        let child = async {
+            let mut bytes = body(peer.read_u32_le().await.unwrap()).unwrap();
+            peer.read_exact(&mut bytes).await.unwrap();
+            assert!(matches!(
+                serde_json::from_slice::<Command>(&bytes).unwrap(),
+                Command::Unload
+            ));
+            peer.write_all(&encode(&Event::Unloaded).unwrap())
+                .await
+                .unwrap();
+
+            let mut bytes = body(peer.read_u32_le().await.unwrap()).unwrap();
+            peer.read_exact(&mut bytes).await.unwrap();
+            let Command::Generate(request) = serde_json::from_slice(&bytes).unwrap() else {
+                panic!("expected Generate after Unload");
+            };
+            let mut map = Mapping::map(&request.frame, false).unwrap();
+            map.write(0, &[77; 48]).unwrap();
+            peer.write_all(
+                &encode(&Event::Complete {
+                    recipe: "after-unload".into(),
+                })
+                .unwrap(),
+            )
+            .await
+            .unwrap();
+        };
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::join!(parent, child)
+        })
+        .await
+        .unwrap();
     }
 }

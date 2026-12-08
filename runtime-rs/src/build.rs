@@ -1,3 +1,101 @@
+use std::path::{Path, PathBuf};
+
+fn find_windows_rc() -> Option<PathBuf> {
+    if let Ok(path) = std::env::var("PATH") {
+        for dir in std::env::split_paths(&path) {
+            let candidate = dir.join("rc.exe");
+            if candidate.is_file() {
+                return Some(candidate);
+            }
+        }
+    }
+    let kits_bin = Path::new(r"C:\Program Files (x86)\Windows Kits\10\bin");
+    let mut versions: Vec<PathBuf> = std::fs::read_dir(kits_bin)
+        .ok()?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_dir())
+        .collect();
+    versions.sort();
+    versions.reverse();
+    for ver in versions {
+        let candidate = ver.join("x64").join("rc.exe");
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
+}
+
+fn embed_windows_resources() {
+    let manifest_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
+    let icon_path = manifest_dir.join(r"..\desktop-tauri\src-tauri\icons\icon.ico");
+    if !icon_path.is_file() {
+        return;
+    }
+    println!("cargo::rerun-if-changed={}", icon_path.display());
+    let Some(rc_exe) = find_windows_rc() else {
+        return;
+    };
+    let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+    let rc_file = out_dir.join("huiyu-runtime.rc");
+    let res_file = out_dir.join("huiyu-runtime.res");
+    let icon_escaped = icon_path
+        .canonicalize()
+        .unwrap_or(icon_path)
+        .to_string_lossy()
+        .trim_start_matches(r"\\?\")
+        .replace('\\', "\\\\");
+    let ver = std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| "0.1.0".into());
+    let mut parts = ver.split('.').map(|s| s.parse::<u16>().unwrap_or(0));
+    let (v1, v2, v3) = (
+        parts.next().unwrap_or(0),
+        parts.next().unwrap_or(1),
+        parts.next().unwrap_or(0),
+    );
+    let rc_content = format!(
+        "#pragma code_page(65001)\r\n\
+         1 ICON \"{icon_escaped}\"\r\n\
+         1 VERSIONINFO\r\n\
+         FILEVERSION {v1},{v2},{v3},0\r\n\
+         PRODUCTVERSION {v1},{v2},{v3},0\r\n\
+         FILEOS 0x40004L\r\n\
+         FILETYPE 0x1L\r\n\
+         BEGIN\r\n\
+           BLOCK \"StringFileInfo\"\r\n\
+           BEGIN\r\n\
+             BLOCK \"080404B0\"\r\n\
+             BEGIN\r\n\
+               VALUE \"CompanyName\", \"HUIYU\"\r\n\
+               VALUE \"FileDescription\", \"绘遇 推理与网关引擎\"\r\n\
+               VALUE \"FileVersion\", \"{v1}.{v2}.{v3}.0\"\r\n\
+               VALUE \"InternalName\", \"huiyu-runtime\"\r\n\
+               VALUE \"OriginalFilename\", \"huiyu-runtime.exe\"\r\n\
+               VALUE \"ProductName\", \"绘遇 AI-CG-Studio\"\r\n\
+               VALUE \"ProductVersion\", \"{v1}.{v2}.{v3}.0\"\r\n\
+             END\r\n\
+           END\r\n\
+           BLOCK \"VarFileInfo\"\r\n\
+           BEGIN\r\n\
+             VALUE \"Translation\", 0x0804, 1200\r\n\
+           END\r\n\
+         END\r\n"
+    );
+    if std::fs::write(&rc_file, rc_content).is_err() {
+        return;
+    }
+    let status = std::process::Command::new(&rc_exe)
+        .args(["/nologo", "/c", "65001", "/fo"])
+        .arg(&res_file)
+        .arg(&rc_file)
+        .status();
+    if status.is_ok_and(|s| s.success()) && res_file.is_file() {
+        println!(
+            "cargo::rustc-link-arg-bin=huiyu-runtime={}",
+            res_file.display()
+        );
+    }
+}
+
 fn main() {
     println!("cargo::rerun-if-changed=src/build.rs");
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
@@ -5,5 +103,6 @@ fn main() {
         // MSVC import library or .exp sidecar. Emitting them also produces linker stdout.
         println!("cargo::rustc-link-arg=/NOIMPLIB");
         println!("cargo::rustc-link-arg=/NOEXP");
+        embed_windows_resources();
     }
 }

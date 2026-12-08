@@ -41,7 +41,7 @@ fn spans(src: u32, dst: u32) -> Vec<Span> {
         .collect()
 }
 
-pub(super) fn resize(
+pub(in super::super) fn resize(
     source: &RgbImage,
     (width, height): (u32, u32),
     cancel: &CancellationToken,

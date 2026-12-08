@@ -24,7 +24,7 @@ pub(in super::super) struct WeightIdentity {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct LoraIdentity {
     pub(super) path: PathBuf,
-    sha256: String,
+    pub(super) sha256: String,
     strength_bits: u64,
 }
 
@@ -168,41 +168,109 @@ pub(super) fn identify_loras(root: &Path, entries: &[Value], cancel: &Cancellati
     }).collect()
 }
 
-pub(super) fn copy_loras(
+fn lora_bundle_key(entries: &[Value], identified: &[LoraIdentity], root: &Path) -> Result<String> {
+    let mut hasher = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
+    for (index, entry) in entries.iter().enumerate() {
+        let (path, stem) = validated_lora_path(root, entry)?;
+        let expected = identified.get(index).ok_or_else(invalid_lora)?;
+        if expected.path != path {
+            return Err(ApiError::new(503, "MODEL_CHANGED", "LoRA 文件在加载期间发生变化，请重试。"));
+        }
+        hasher.update(stem.as_bytes());
+        hasher.update(b"\0");
+        hasher.update(expected.sha256.as_bytes());
+        hasher.update(b"\n");
+    }
+    Ok(hex::encode(&hasher.finish().as_ref()[..12]))
+}
+
+pub(super) fn stage_loras(
     root: &Path,
-    target: &Path,
+    cache_root: &Path,
     entries: &[Value],
     identified: &[LoraIdentity],
     cancel: &CancellationToken,
-) -> Result<Vec<FileLease>> {
-    std::fs::create_dir(target)?;
-    let mut buf = vec![0; 1024 * 1024];
+) -> Result<(PathBuf, Vec<FileLease>)> {
+    let bundle_key = lora_bundle_key(entries, identified, root)?;
+    // Prefer a same-volume staging folder under `loras_root/.lora-stage/<key>` so
+    // NTFS hard links avoid 92+ MB cross-drive copies; fall back to `cache_root`.
+    let preferred = root.join(".lora-stage").join(&bundle_key);
+    let target = if std::fs::create_dir_all(&preferred).is_ok() {
+        preferred
+    } else {
+        let fallback = cache_root.join("lora-stage").join(&bundle_key);
+        std::fs::create_dir_all(&fallback)?;
+        fallback
+    };
+
+    let mut buf = Vec::new();
     let mut leases = Vec::with_capacity(entries.len());
     for (index, entry) in entries.iter().enumerate() {
+        if cancel.is_cancelled() {
+            return Err(closed());
+        }
         let (path, stem) = validated_lora_path(root, entry)?;
-        let (mut source, _ancestors) = open_pinned_file(path)?;
+        let expected = identified.get(index).ok_or_else(invalid_lora)?;
+        // Verify source hasn't changed since `identify_loras` (fast-trust hit in <0.05ms).
+        let _src_check = acquire_file_lease(path, &expected.sha256, cancel).map_err(|_| {
+            ApiError::new(503, "MODEL_CHANGED", "LoRA 文件在加载期间发生变化，请重试。")
+        })?;
         let snapshot = target.join(format!("{stem}.safetensors"));
-        let mut file = std::fs::OpenOptions::new().create_new(true).write(true).open(&snapshot)?;
+
+        // Fast path: already staged under this content-addressed key; verify via lease/fast-trust.
+        if snapshot.is_file()
+            && let Ok(lease) = acquire_file_lease(&snapshot, &expected.sha256, cancel)
+        {
+            leases.push(lease);
+            continue;
+        }
+        let _ = std::fs::remove_file(&snapshot);
+
+        // Zero-copy path: same-volume NTFS hard link, then lock + verify via fast-trust lease.
+        if std::fs::hard_link(path, &snapshot).is_ok()
+            && let Ok(lease) = acquire_file_lease(&snapshot, &expected.sha256, cancel)
+        {
+            leases.push(lease);
+            continue;
+        }
+        let _ = std::fs::remove_file(&snapshot);
+
+        // Fallback: copy once atomically into the content-addressed staging slot.
+        if buf.is_empty() {
+            buf.resize(1024 * 1024, 0);
+        }
+        let (mut source, _ancestors) = open_pinned_file(path)?;
+        let tmp = target.join(format!("{stem}.{}.tmp", uuid::Uuid::new_v4().simple()));
+        let mut file = std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&tmp)?;
         let mut digest = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
         loop {
             if cancel.is_cancelled() {
+                drop(file);
+                let _ = std::fs::remove_file(&tmp);
                 return Err(closed());
             }
             let bytes = source.read(&mut buf)?;
-            if bytes == 0 { break; }
+            if bytes == 0 {
+                break;
+            }
             file.write_all(&buf[..bytes])?;
             digest.update(&buf[..bytes]);
         }
         drop(file);
         let sha256 = hex::encode(digest.finish().as_ref());
-        if let Some(expected) = identified.get(index)
-            && (expected.path != path || expected.sha256 != sha256)
-        {
+        if expected.path != path || expected.sha256 != sha256 {
+            let _ = std::fs::remove_file(&tmp);
             return Err(ApiError::new(503, "MODEL_CHANGED", "LoRA 文件在加载期间发生变化，请重试。"));
+        }
+        if std::fs::rename(&tmp, &snapshot).is_err() {
+            let _ = std::fs::remove_file(&tmp);
         }
         leases.push(acquire_file_lease(&snapshot, &sha256, cancel)?);
     }
-    Ok(leases)
+    Ok((target, leases))
 }
 
 pub(super) fn resolve_resources(
@@ -527,4 +595,47 @@ pub(super) fn verify_runtime_dir(
         ApiError::new(503, "MODEL_INCOMPLETE", format!("执行器清单缺少 {executable} 校验项。"))
     })?;
     Ok((verified_runner, leases))
+}
+
+#[cfg(test)]
+mod stage_lora_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn stage_loras_reuses_hardlinked_content_addressed_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        let loras_root = dir.path().join("loras");
+        let cache_root = dir.path().join("cache");
+        std::fs::create_dir_all(&loras_root).unwrap();
+        let lora_file = loras_root.join("style_test.safetensors");
+        // 8 MiB synthetic LoRA to verify zero-copy hardlink & fast reuse
+        let payload = vec![0xA5u8; 8 * 1024 * 1024];
+        std::fs::write(&lora_file, &payload).unwrap();
+
+        let entries = vec![json!({
+            "path": lora_file.to_string_lossy(),
+            "strength": 0.8
+        })];
+        let cancel = CancellationToken::new();
+        let identified = identify_loras(&loras_root, &entries, &cancel).unwrap();
+
+        let t0 = std::time::Instant::now();
+        let (dir1, leases1) =
+            stage_loras(&loras_root, &cache_root, &entries, &identified, &cancel).unwrap();
+        let ms_first = t0.elapsed().as_secs_f64() * 1000.0;
+        assert_eq!(leases1.len(), 1);
+        assert!(dir1.join("style_test.safetensors").is_file());
+        drop(leases1);
+
+        let t1 = std::time::Instant::now();
+        let (dir2, leases2) =
+            stage_loras(&loras_root, &cache_root, &entries, &identified, &cancel).unwrap();
+        let ms_reuse = t1.elapsed().as_secs_f64() * 1000.0;
+        assert_eq!(dir1, dir2);
+        assert_eq!(leases2.len(), 1);
+        eprintln!(
+            "[EMPIRICAL] stage_loras 8MiB: first_hardlink={ms_first:.2}ms, second_reuse={ms_reuse:.2}ms"
+        );
+    }
 }

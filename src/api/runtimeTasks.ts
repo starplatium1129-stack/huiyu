@@ -236,9 +236,106 @@ export function taskMessage(task: TaskSummary): string {
   if (task.status === 'failed') return '任务未完成，请检查生成环境后重新发起。'
   return ({ queued: '任务已接收。', submitting: '正在提交生成。', running: '正在生成，可切换页面。', succeeded: '正在收取结果。', cancelled: '任务已取消。' } as Record<string, string>)[task.status] || ''
 }
+async function tryWaitViaSse(
+  id: string,
+  signal: AbortSignal,
+  deadline: number,
+  update: (task: TaskSummary) => void,
+  options: { onDetail?: (task: TaskRecord) => void },
+): Promise<TaskRecord | null> {
+  if (Date.now() >= deadline) return null
+  ensureAuthority()
+  signal.throwIfAborted()
+  const expected = epoch()
+  const streamController = new AbortController()
+  const onAbort = () => streamController.abort(signal.reason)
+  signal.addEventListener('abort', onAbort, { once: true })
+  const remaining = Number.isFinite(deadline) ? Math.max(1, deadline - Date.now()) : undefined
+  const timer = remaining !== undefined ? setTimeout(() => streamController.abort(new Error('SSE_TIMEOUT')), remaining) : undefined
+  let response: Response | undefined
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
+  try {
+    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events`, {
+      method: 'GET',
+      headers: { Accept: 'text/event-stream' },
+      cache: 'no-store',
+      signal: streamController.signal,
+    })
+    const contentType = response.headers?.get('content-type') || ''
+    if (!response.ok || !response.body || !contentType.includes('text/event-stream')) {
+      return null
+    }
+    reader = response.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ''
+    for (;;) {
+      const { value, done } = await reader.read()
+      signal.throwIfAborted()
+      if (expected !== epoch()) {
+        throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+      }
+      if (value) buffer += decoder.decode(value, { stream: !done })
+      else if (done) buffer += decoder.decode()
+
+      const blocks = buffer.split(/\r?\n\r?\n/)
+      buffer = blocks.pop() ?? ''
+      for (const block of blocks) {
+        if (!block) continue
+        let eventName = 'message'
+        const dataLines: string[] = []
+        for (const line of block.split(/\r?\n/)) {
+          if (!line || line.startsWith(':')) continue
+          if (line.startsWith('event:')) eventName = line.slice(6).trim()
+          else if (line.startsWith('data:')) dataLines.push(line.slice(5).trimStart())
+        }
+        if (eventName !== 'task' || dataLines.length === 0) continue
+        const frame = JSON.parse(dataLines.join('\n')) as { result?: TaskRecord; runtimeEpoch?: string }
+        if (expected !== epoch() || frame.runtimeEpoch !== expected) {
+          throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+        }
+        const task = frame.result
+        if (!task || task.taskId !== id) {
+          throw new ApiClientError('任务编号与原记录不符', { kind: 'invalid-response' })
+        }
+        assertRuntimeTaskSession(task)
+        remember(task)
+        signal.throwIfAborted()
+        options.onDetail?.(task)
+        update(task)
+        if (task.upstreamSettled && (task.status === 'failed' || task.status === 'cancelled')) {
+          throw new AcceptedTaskTerminalError(task.taskId, task.status, taskMessage(task))
+        }
+        if (task.recoveryState === 'unknown' || task.recoveryState === 'interrupted') {
+          throw new Error(taskMessage(task))
+        }
+        if (task.upstreamSettled) {
+          if (task.status === 'succeeded' && task.resultState === 'available') return task
+          throw new Error(taskMessage(task))
+        }
+      }
+      if (done) return null
+    }
+  } catch (error) {
+    if (signal.aborted) throw error
+    if (error instanceof AcceptedTaskTerminalError) throw error
+    if (error instanceof ApiClientError && (error.code === 'RUNTIME_EPOCH_CHANGED' || error.kind === 'invalid-response')) throw error
+    if (error instanceof Error && error.message && !['TypeError', 'AbortError'].includes(error.name) && streamController.signal.aborted) {
+      if (Date.now() >= deadline) throw new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
+    }
+    return null
+  } finally {
+    if (timer !== undefined) clearTimeout(timer)
+    signal.removeEventListener('abort', onAbort)
+    await reader?.cancel().catch(() => {})
+    if (response && !response.bodyUsed) await response.body?.cancel().catch(() => {})
+  }
+}
+
 export async function waitForRuntimeTask(id: string, signal: AbortSignal, update: (task: TaskSummary) => void,
   options: { timeoutMs?: number; runningIntervalMs?: number; onDetail?: (task: TaskRecord) => void } = {}): Promise<TaskRecord> {
   const deadline = options.timeoutMs === undefined ? Infinity : Date.now() + options.timeoutMs
+  const streamed = await tryWaitViaSse(id, signal, deadline, update, options)
+  if (streamed) return streamed
   for (;;) {
     signal.throwIfAborted()
     let detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined

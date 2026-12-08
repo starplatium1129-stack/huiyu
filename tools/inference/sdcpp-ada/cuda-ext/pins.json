@@ -1,9 +1,9 @@
 {
-  "architectures": [
-    "89-real"
-  ],
-  "files": {
-    "stable-diffusion.dll": "de151a0c6d0712e0fb282fef41f14c957c6093fc4d64df37135852b30d218d47",
-    "huiyu-cuda-ext.dll": "639d1df29e8e3f9ce6183f93f90a0790e62f3aa8655b9d632184325baf6c8e01"
-  }
+    "architectures":  [
+                          "89-real"
+                      ],
+    "files":  {
+                  "stable-diffusion.dll":  "2ce6dc07b88255d8aa6b242e5e229d5ef1164437ec49d12ea63224faaf051c32",
+                  "huiyu-cuda-ext.dll":  "11ce2c59b2ea22b3e86237a3458e33cf0909a9f1bf1688619532b0949f8e0bfa"
+              }
 }

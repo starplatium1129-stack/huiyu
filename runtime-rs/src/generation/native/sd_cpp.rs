@@ -66,10 +66,15 @@ pub(super) fn upscaler_resident() -> bool {
 
 async fn set_stage(job: &Job, stage: &str) {
     if let Ok(text) = stage_text(&json!({"stage": stage})) {
-        let mut state = job.state.lock().await;
-        if state.status == "running" {
-            state.current_node = Some(stage.to_owned());
-            state.progress_text = text;
+        {
+            let mut state = job.state.lock().await;
+            if state.status == "running" {
+                state.current_node = Some(stage.to_owned());
+                state.progress_text = text;
+            }
+        }
+        if let Some(hooks) = &job.hooks {
+            hooks.progress_changed();
         }
     }
 }
@@ -78,13 +83,18 @@ async fn set_progress(job: &Arc<Job>, step: u64, total: u64, preview: Option<Str
     if total == 0 {
         return;
     }
-    let mut state = job.state.lock().await;
-    if state.status == "running" {
-        if let Some(url) = preview {
-            state.preview_data_url = Some(url);
+    {
+        let mut state = job.state.lock().await;
+        if state.status == "running" {
+            if let Some(url) = preview {
+                state.preview_data_url = Some(url);
+            }
+            state.progress = Some((step.min(total) as f64) / (total as f64));
+            state.progress_text = format!("独立推理 {}/{}", step.min(total), total);
         }
-        state.progress = Some((step.min(total) as f64) / (total as f64));
-        state.progress_text = format!("独立推理 {}/{}", step.min(total), total);
+    }
+    if let Some(hooks) = &job.hooks {
+        hooks.progress_changed();
     }
 }
 
@@ -591,7 +601,15 @@ pub(super) async fn run_attempt(
             0
         };
         let validation = if let Some(bytes) = &png {
-            crate::image_decode::validate_png_bytes(bytes.clone(), None, &attempt_cancel).await
+            if raw_runtime["imageTransport"] == "sd-cpp-shm-v1"
+                && crate::image_decode::sniff(bytes).is_some_and(|(mime, _)| mime == "image/png")
+            {
+                // In-process worker pipeline just encoded this PNG from a validated RgbImage.
+                // Skip redundant full PNG re-decoding on the hot return path.
+                Ok(())
+            } else {
+                crate::image_decode::validate_png_bytes(bytes.clone(), None, &attempt_cancel).await
+            }
         } else {
             output::validate(output, video, &attempt_cancel).await
         };

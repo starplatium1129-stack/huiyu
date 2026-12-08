@@ -5,7 +5,7 @@ use super::super::{Engine, Job, RunFiles, adapters, output, protocol_error};
 use super::{ada, anima_convrot};
 use super::{release_upscaler, set_stage};
 use super::leases::{
-    FileLease, LoraIdentity, WeightIdentity, acquire_file_lease, copy_loras, invalid_lora,
+    FileLease, LoraIdentity, WeightIdentity, acquire_file_lease, invalid_lora, stage_loras,
     verify_runtime_dir, verify_unlocked_leases,
 };
 use super::media::encode_preview_jpeg;
@@ -95,10 +95,23 @@ struct HttpClient {
 }
 
 impl SdCppServer {
-    pub(super) fn uses_worker(&self) -> bool {
+    pub(in super::super) fn uses_worker(&self) -> bool {
         #[cfg(windows)]
         return self.worker.is_some();
         #[cfg(not(windows))]
+        false
+    }
+
+    /// Release GPU weights while keeping the worker process, loaded DLLs, and
+    /// host mmap warm for fast cross-model switching.
+    pub(in super::super) async fn unload_vram(&mut self) -> bool {
+        #[cfg(windows)]
+        if let Some(worker) = self.worker.as_mut() {
+            if worker.unload_weights().await.is_ok() {
+                self.model_loaded = false;
+                return true;
+            }
+        }
         false
     }
 
@@ -633,6 +646,7 @@ pub(super) const GIB: u64 = 1 << 30;
 pub(super) const MOSS_STAGED_TTL_SECS: u64 = 30;
 const MOSS_RESIDENT_WEIGHTS_GIB: u64 = 14;
 
+#[derive(Clone, Copy)]
 pub(in super::super) enum ReusePolicy {
     Exact,
     Anima(u64),
@@ -780,9 +794,7 @@ pub(super) async fn spawn_server(
         && (!identity.has_loras || !identity.anima_loras.is_empty())
         && matches!(installed_variant.runtime_id.as_str(), "sdcpp-master-1199-6f3aac6-cuda12" | "sdcpp-master-1199-6f3aac6-vulkan")
         && adapters::model(&identity.model_id).is_some_and(|spec| {
-            // MOSS staged residency relies on sd-server-png.exe's --weight-residency-ttl
-            // manager to unload evicted Qwen3.5-9B/DiT weights between consecutive draws.
-            matches!(spec["family"].as_str(), Some("anima" | "qwen-image"))
+            matches!(spec["family"].as_str(), Some("anima" | "moss-image" | "qwen-image"))
         })
         && std::env::var_os("AICS_SDCPP_WORKER").as_deref() != Some(std::ffi::OsStr::new("0"));
     #[cfg(not(windows))]
@@ -866,15 +878,34 @@ pub(super) async fn spawn_server(
         Some(turbo.parent().ok_or_else(invalid_lora)?.to_owned())
     } else if loras.is_empty() {
         None
+    } else if use_worker && !identity.anima_loras.is_empty() && identity.anima_loras.len() == loras.len() {
+        // FFI worker passes each verified LoRA path directly via sd_opt_set_loras
+        // and whitelists only those exact paths in allow(). Lease the verified
+        // source files in place instead of copying ~92 MiB+ per spawn to temp.
+        let identified = identity.anima_loras.clone();
+        let cancel = cancel.clone();
+        let leased = tokio::task::spawn_blocking(move || -> Result<Vec<FileLease>> {
+            let mut out = Vec::with_capacity(identified.len());
+            for entry in &identified {
+                out.push(acquire_file_lease(&entry.path, &entry.sha256, &cancel)?);
+            }
+            Ok(out)
+        })
+        .await
+        .map_err(|_| invalid_lora())??;
+        leases.extend(leased);
+        None
     } else {
-        let target = directory.path().join("loras");
-        let directory = target.clone();
         let root = loras_root.to_owned();
+        let cache_dir = runtime_root.join("cache");
         let entries = loras.to_vec();
         let identified = identity.anima_loras.clone();
         let cancel = cancel.clone();
-        let staged = tokio::task::spawn_blocking(move || copy_loras(&root, &directory, &entries, &identified, &cancel))
-            .await.map_err(|_| invalid_lora())??;
+        let (target, staged) = tokio::task::spawn_blocking(move || {
+            stage_loras(&root, &cache_dir, &entries, &identified, &cancel)
+        })
+        .await
+        .map_err(|_| invalid_lora())??;
         leases.extend(staged);
         Some(target)
     };

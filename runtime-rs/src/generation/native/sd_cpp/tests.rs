@@ -1,5 +1,5 @@
 use super::super::{Settings, adapters, observations};
-use super::leases::{acquire_file_lease, copy_loras, identify_loras, lora_path, parse_lora_prompt, resolve_resources};
+use super::leases::{acquire_file_lease, identify_loras, lora_path, parse_lora_prompt, resolve_resources, stage_loras};
 use super::media::{encode_fast_png, encode_preview_jpeg, fit_image_rgb, pad_image_gray};
 use super::payload::{
     anima_hires, anima_text_sigmas, can_keep_anima_for_upscale, configure_anima_refinement, escape_moss_literal_prompt,
@@ -147,8 +147,8 @@ fn anima_lora_reuse_is_bound_to_order_strength_and_verified_bytes() {
     let cancel = CancellationToken::new();
     let identity = identify_loras(&root, &entries, &cancel).unwrap();
     assert_eq!(identity, identify_loras(&root, &entries, &cancel).unwrap());
-    let target = temp.path().join("verified");
-    let leases = copy_loras(&root, &target, &entries, &identity, &cancel).unwrap();
+    let cache = temp.path().join("cache");
+    let (target, leases) = stage_loras(&root, &cache, &entries, &identity, &cancel).unwrap();
     assert_eq!(std::fs::read(target.join("first.safetensors")).unwrap(), b"first LoRA");
     drop(leases);
 
@@ -160,8 +160,7 @@ fn anima_lora_reuse_is_bound_to_order_strength_and_verified_bytes() {
 
     std::fs::write(&first, b"replacement LoRA").unwrap();
     assert_ne!(identity, identify_loras(&root, &entries, &cancel).unwrap());
-    let rejected = temp.path().join("rejected");
-    let error = copy_loras(&root, &rejected, &entries, &identity, &cancel).err().unwrap();
+    let error = stage_loras(&root, &cache, &entries, &identity, &cancel).err().unwrap();
     assert_eq!(error.code, "MODEL_CHANGED");
 }
 
@@ -605,8 +604,10 @@ fn lora_tags_and_paths_reject_filename_injection() {
     assert_eq!(lora_path(&root, "ink_01").unwrap(), path);
     assert!(lora_path(&root, "../outside").is_err());
     let loras = [json!({"path":path,"strength":1})];
-    let target = temp.path().join("staged");
-    copy_loras(&root, &target, &loras, &[], &CancellationToken::new()).unwrap();
+    let cache = temp.path().join("cache");
+    let cancel = CancellationToken::new();
+    let identified = identify_loras(&root, &loras, &cancel).unwrap();
+    let (target, _leases) = stage_loras(&root, &cache, &loras, &identified, &cancel).unwrap();
     assert_eq!(std::fs::read(target.join("ink_01.safetensors")).unwrap(), b"selected");
     #[cfg(unix)]
     {

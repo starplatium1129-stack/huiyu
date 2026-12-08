@@ -12,8 +12,10 @@ use std::{
     io::{self, Write},
     path::Path,
     ptr,
-    sync::atomic::{AtomicBool, Ordering},
-    time::Duration,
+    sync::{
+        Condvar, Mutex,
+        atomic::Ordering,
+    },
 };
 
 type Ptr = *mut c_void;
@@ -97,6 +99,8 @@ symbols! {
     sd_tensor_byte_size:unsafe extern "C" fn(View)->usize,
     sd_tensor_data:unsafe extern "C" fn(View)->View,
     sd_ctx_create:unsafe extern "C" fn(View,*mut Ptr)->Status,
+    sd_ctx_get_dgl_ctx:unsafe extern "C" fn(Ptr)->Ptr,
+    sd_dgl_ctx_unload_models:unsafe extern "C" fn(Ptr)->Status,
     sd_ctx_set_file_access_callback:unsafe extern "C" fn(Ptr,Access,Ptr)->Status,
     sd_ctx_set_progress_callback:unsafe extern "C" fn(Ptr,Option<Callback>,Ptr,*const Options)->Status,
     sd_ctx_free:unsafe extern "C" fn(Ptr),
@@ -249,16 +253,119 @@ impl Api {
     }
 }
 
-struct Reporter<'a> {
-    api: &'a Api,
-    pipe: &'a mut File,
+#[derive(Default)]
+struct ProgressState {
+    sampling: Option<(u64, u64, Option<([u32; 2], Vec<u8>)>)>,
+    decoding: bool,
+    closed: bool,
     failed: bool,
 }
 
+struct ProgressQueue {
+    state: Mutex<ProgressState>,
+    wake: Condvar,
+}
+
+impl ProgressQueue {
+    fn new() -> Self {
+        Self {
+            state: Mutex::new(ProgressState::default()),
+            wake: Condvar::new(),
+        }
+    }
+
+    fn close(&self) {
+        if let Ok(mut state) = self.state.lock() {
+            state.closed = true;
+            self.wake.notify_all();
+        }
+    }
+
+    fn failed(&self) -> bool {
+        self.state.lock().map_or(true, |s| s.failed)
+    }
+
+    fn drain(&self, pipe: &mut File, stop: &std::sync::atomic::AtomicU32) {
+        loop {
+            let (sampling, decoding) = {
+                let Ok(mut state) = self.state.lock() else {
+                    return;
+                };
+                while state.sampling.is_none() && !state.decoding && !state.closed {
+                    let Ok(guard) = self.wake.wait(state) else {
+                        return;
+                    };
+                    state = guard;
+                }
+                if state.closed && (stop.load(Ordering::Acquire) != 0 || (state.sampling.is_none() && !state.decoding)) {
+                    return;
+                }
+                (state.sampling.take(), std::mem::take(&mut state.decoding))
+            };
+            if let Some((step, total, raw_preview)) = sampling {
+                if stop.load(Ordering::Acquire) != 0 {
+                    return;
+                }
+                let jpeg = raw_preview
+                    .and_then(|([w, h], bytes)| encode_preview_jpeg(w, h, bytes))
+                    .unwrap_or_default();
+                let ok = encode(&Event::Progress {
+                    step,
+                    total,
+                    preview: jpeg.len(),
+                })
+                .and_then(|frame| {
+                    pipe.write_all(&frame)?;
+                    pipe.write_all(&jpeg)
+                })
+                .is_ok();
+                if !ok {
+                    if let Ok(mut state) = self.state.lock() {
+                        state.failed = true;
+                    }
+                    return;
+                }
+            }
+            if decoding {
+                let ok = encode(&Event::Decoding)
+                    .and_then(|frame| pipe.write_all(&frame))
+                    .is_ok();
+                if !ok {
+                    if let Ok(mut state) = self.state.lock() {
+                        state.failed = true;
+                    }
+                    return;
+                }
+            }
+        }
+    }
+}
+
+fn encode_preview_jpeg(w: u32, h: u32, bytes: Vec<u8>) -> Option<Vec<u8>> {
+    let image = RgbImage::from_raw(w, h, bytes)?;
+    let max = w.max(h);
+    let scaled = if max > 384 {
+        thumbnail(&image, (w * 384 / max).max(1), (h * 384 / max).max(1))
+    } else {
+        image
+    };
+    let mut jpeg = Vec::new();
+    JpegEncoder::new_with_quality(&mut jpeg, 74)
+        .encode_image(&scaled)
+        .ok()?;
+    (jpeg.len() <= MAX_PREVIEW).then_some(jpeg)
+}
+
+struct Reporter<'a> {
+    api: &'a Api,
+    queue: &'a ProgressQueue,
+}
+
 impl Reporter<'_> {
-    fn preview(&self, progress: &Progress) -> Option<Vec<u8>> {
+    fn raw_preview(&self, progress: &Progress) -> Option<([u32; 2], Vec<u8>)> {
         // SAFETY: only called for "sampling", while the progress callback
-        // owns its borrowed frames. Never retain a pointer beyond the callback.
+        // owns its borrowed frames. Copy out immediately so the GPU thread
+        // never blocks on CPU thumbnailing, JPEG encoding, or pipe I/O.
         let ([w, h], bytes) = unsafe {
             let frames = &progress.data.cast::<Sampling>().as_ref()?.denoised;
             if frames.count < 1 || frames.frames.is_null() {
@@ -266,37 +373,29 @@ impl Reporter<'_> {
             }
             self.api.rgb(*frames.frames).ok()?
         };
-        let image = RgbImage::from_raw(w, h, bytes.to_vec())?;
-        let max = w.max(h);
-        let scaled = if max > 384 {
-            thumbnail(&image, (w * 384 / max).max(1), (h * 384 / max).max(1))
-        } else {
-            image
-        };
-        let mut jpeg = Vec::new();
-        JpegEncoder::new_with_quality(&mut jpeg, 74)
-            .encode_image(&scaled)
-            .ok()?;
-        (jpeg.len() <= MAX_PREVIEW).then_some(jpeg)
+        Some(([w, h], bytes.to_vec()))
     }
 
-    fn report(&mut self, p: &Progress) -> io::Result<()> {
+    fn report(&mut self, p: &Progress) {
         if p.stage.is_null() {
-            return Ok(());
+            return;
         }
         // SAFETY: stage is a borrowed NUL-terminated C string.
         match unsafe { CStr::from_ptr(p.stage) }.to_bytes() {
             b"sampling" if p.total > 0 && p.completed >= 0 => {
-                let jpeg = self.preview(p).unwrap_or_default();
-                self.pipe.write_all(&encode(&Event::Progress {
-                    step: p.completed as u64,
-                    total: p.total as u64,
-                    preview: jpeg.len(),
-                })?)?;
-                self.pipe.write_all(&jpeg)
+                let preview = self.raw_preview(p);
+                if let Ok(mut state) = self.queue.state.lock() {
+                    state.sampling = Some((p.completed as u64, p.total as u64, preview));
+                    self.queue.wake.notify_one();
+                }
             }
-            b"decoding" => self.pipe.write_all(&encode(&Event::Decoding)?),
-            _ => Ok(()),
+            b"decoding" => {
+                if let Ok(mut state) = self.queue.state.lock() {
+                    state.decoding = true;
+                    self.queue.wake.notify_one();
+                }
+            }
+            _ => {}
         }
     }
 }
@@ -306,13 +405,10 @@ unsafe extern "C" fn progress(event: *const Progress, data: Ptr) {
     // thread. The reporter is pinned on its stack until unregistering.
     let reporter = unsafe { &mut *data.cast::<Reporter<'_>>() };
     let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if let Some(event) = unsafe { event.as_ref() }
-            && reporter.report(event).is_err()
-        {
-            reporter.failed = true;
+        if let Some(event) = unsafe { event.as_ref() } {
+            reporter.report(event);
         }
-    }))
-    .map_err(|_| reporter.failed = true);
+    }));
 }
 
 unsafe extern "C" fn allow(path: Str, action: i32, data: Ptr) -> bool {
@@ -342,12 +438,34 @@ unsafe extern "C" fn allow(path: Str, action: i32, data: Ptr) -> bool {
         || launch.loras.values().any(|v| v == path)
 }
 
+pub(super) struct UnloadHandle {
+    dgl_ctx: usize,
+    unload: unsafe extern "C" fn(Ptr) -> Status,
+}
+
+impl UnloadHandle {
+    pub fn unload(&self) -> bool {
+        if self.dgl_ctx == 0 {
+            return false;
+        }
+        // SAFETY: `dgl_ctx` outlives this handle (joined before `Model` drops) and
+        // `sd_dgl_ctx_unload_models` acquires `lock_idle(dgl_ctx)` internally.
+        unsafe { (self.unload)(self.dgl_ctx as Ptr) == 0 }
+    }
+}
+
 pub(super) struct Model {
     ctx: Owned,
+    dgl_ctx: Ptr,
     api: Api,
     launch: Box<Launch>,
+    shm: Option<Mapping>,
     _modules: Vec<Library>,
 }
+
+// SAFETY: `dgl_ctx` and `ctx` are only mutated through `sd.cpp` APIs serialized
+// by `dgl_ctx->mutex` and `worker::child`'s `ctx_lock`.
+unsafe impl Send for Model {}
 
 impl Model {
     pub fn open(launch: Launch) -> io::Result<Self> {
@@ -386,6 +504,7 @@ impl Model {
             let mut ctx = ptr::null_mut();
             api.check((api.sd_ctx_create)(opt.0, &mut ctx))?;
             let ctx = api.owned(ctx, api.sd_ctx_free)?;
+            let dgl_ctx = (api.sd_ctx_get_dgl_ctx)(ctx.0);
             api.check((api.sd_ctx_set_file_access_callback)(
                 ctx.0,
                 allow,
@@ -395,8 +514,10 @@ impl Model {
             modules.extend(backends);
             Ok(Self {
                 ctx,
+                dgl_ctx,
                 api,
                 launch,
+                shm: None,
                 _modules: modules,
             })
         }
@@ -582,15 +703,36 @@ impl Model {
         Ok(opt)
     }
 
+    pub fn unload_handle(&self) -> UnloadHandle {
+        UnloadHandle {
+            dgl_ctx: self.dgl_ctx as usize,
+            unload: self.api.sd_dgl_ctx_unload_models,
+        }
+    }
+
     pub fn generate(&mut self, pipe: &mut File, req: Request) -> io::Result<Event> {
-        let mut map = Mapping::map(&req.frame, false)?;
-        let opt = self.options(&req, &map)?;
-        let api = &self.api;
-        let mut reporter = Reporter {
-            api,
-            pipe,
-            failed: false,
+        let needed = req.frame.capacity()?;
+        let mut map = match self.shm.take() {
+            Some(existing) if existing.id() == req.frame.id && existing.capacity() >= needed => {
+                existing
+            }
+            _ => Mapping::map(&req.frame, false)?,
         };
+        let result = self.generate_in_map(pipe, req, &mut map);
+        self.shm = Some(map);
+        result
+    }
+
+    fn generate_in_map(
+        &self,
+        pipe: &mut File,
+        req: Request,
+        map: &mut Mapping,
+    ) -> io::Result<Event> {
+        let opt = self.options(&req, map)?;
+        let api = &self.api;
+        let queue = ProgressQueue::new();
+        let mut reporter = Reporter { api, queue: &queue };
         let options = Options {
             console: false,
             preview: Preview {
@@ -605,8 +747,8 @@ impl Model {
             },
         };
         // SAFETY: only sd_cancel_generation is called concurrently. Its
-        // atomic flag is documented as thread safe. The scoped watcher joins
-        // before unregister/reset/free, including during cancellation.
+        // atomic flag is documented as thread safe. The scoped watcher and
+        // preview sender join before unregister/reset/free, including during cancellation.
         unsafe {
             let ctx = self.ctx.0;
             (api.sd_cancel_generation)(ctx, 2);
@@ -620,21 +762,22 @@ impl Model {
                 &options,
             ))?;
             let mut result = ptr::null_mut();
-            let done = AtomicBool::new(false);
+            let done_event = super::mapping::local_event()?;
             let stop = map.cancel();
+            let map_ref: &Mapping = map;
             let pointer = ctx as usize;
             let status = std::thread::scope(|scope| {
-                let watcher = scope.spawn(|| {
-                    while !done.load(Ordering::Acquire) {
-                        if stop.load(Ordering::Acquire) != 0 {
-                            (api.sd_cancel_generation)(pointer as Ptr, 0);
-                        }
-                        std::thread::park_timeout(Duration::from_millis(2));
+                let _watcher = scope.spawn(|| {
+                    if map_ref.wait_cancel_or_done(&done_event) {
+                        (api.sd_cancel_generation)(pointer as Ptr, 0);
                     }
                 });
+                let _sender = scope.spawn(|| {
+                    queue.drain(pipe, stop);
+                });
                 let status = (api.sd_generate_image)(ctx, opt.0, &mut result);
-                done.store(true, Ordering::Release);
-                watcher.thread().unpark();
+                super::mapping::signal_event(&done_event);
+                queue.close();
                 status
             });
             let error = (status != 0).then(|| api.error(status));
@@ -653,7 +796,7 @@ impl Model {
                 return Err(err);
             }
             let result = result.ok_or_else(invalid)?;
-            if reporter.failed || (api.sd_result_get_image_count)(result.0) != 1 {
+            if queue.failed() || (api.sd_result_get_image_count)(result.0) != 1 {
                 return Err(invalid());
             }
             let (dims, bytes) = api.rgb((api.sd_result_get_image)(result.0, 0))?;

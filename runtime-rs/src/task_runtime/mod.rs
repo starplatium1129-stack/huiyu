@@ -46,6 +46,7 @@ pub struct TaskRuntime {
     fingerprint: Fingerprint,
     unbound_epoch: String,
     jobs: Mutex<HashMap<String, JobBinding>>,
+    events: tokio::sync::broadcast::Sender<String>,
     tracker: TaskTracker,
     closed: AtomicBool,
     shutdown: CancellationToken,
@@ -105,10 +106,17 @@ impl TaskRuntime {
             fingerprint: Fingerprint::system()?,
             unbound_epoch: uuid::Uuid::new_v4().to_string(),
             jobs: Mutex::new(HashMap::new()),
+            events: tokio::sync::broadcast::channel(256).0,
             tracker: TaskTracker::new(),
             closed: AtomicBool::new(false),
             shutdown,
         })
+    }
+    pub fn subscribe_events(&self) -> tokio::sync::broadcast::Receiver<String> {
+        self.events.subscribe()
+    }
+    pub fn notify_task_event(&self, id: &str) {
+        let _ = self.events.send(id.to_owned());
     }
     pub fn owns(&self, storage: &Storage, id: &str) -> bool {
         !self.closed.load(Ordering::Acquire)

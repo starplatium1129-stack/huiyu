@@ -25,19 +25,26 @@ FP4 = [0., .5, 1., 1.5, 2., 3., 4., 6., -0., -.5, -1., -1.5, -2., -3., -4., -6.]
 
 if triton is not None:
     @triton.jit
-    def _unpack(packed, scales, table, output, columns: tl.constexpr, block: tl.constexpr):
+    def _unpack(packed, scales, table, output, columns: tl.constexpr, block_bytes: tl.constexpr):
         # Input tiles contain complete 128-row cuBLAS scale groups; each
-        # supported matrix and the final row tile are multiples of block.
-        index = tl.program_id(0) * block + tl.arange(0, block)
-        row = index // columns
-        column = index % columns
-        group = column // 16
+        # supported matrix and the final row tile are multiples of 2 * block_bytes.
+        # Each thread decodes one packed byte (2 E2M1 nibbles sharing 1 E4M3 scale)
+        # and emits one coalesced 32-bit store of two BF16 values.
+        bidx = tl.program_id(0) * block_bytes + tl.arange(0, block_bytes)
+        cols_bytes = columns // 2
+        row = bidx // cols_bytes
+        col_b = bidx % cols_bytes
+        group = col_b // 8
         scale_index = (((row // 128 * (columns // 64) + group // 4) * 32 +
-                        row % 32) * 4 + row % 128 // 32) * 4 + group % 4
-        byte = tl.load(packed + index // 2).to(tl.int32)
-        level = tl.where(column % 2 == 0, byte >> 4, byte & 15)
-        scale = tl.load(scales + scale_index).to(tl.int32)
-        tl.store(output + index, tl.load(table + scale * 16 + level))
+                        row % 32) * 4 + (row % 128) // 32) * 4 + group % 4
+        byte = tl.load(packed + bidx).to(tl.int32)
+        sc = tl.load(scales + scale_index).to(tl.int32) * 16
+        hi = tl.load(table + sc + (byte >> 4))
+        lo = tl.load(table + sc + (byte & 15))
+        packed_bf16 = (hi.to(tl.uint16, bitcast=True).to(tl.uint32)) | (
+            lo.to(tl.uint16, bitcast=True).to(tl.uint32) << 16
+        )
+        tl.store(output.to(tl.pointer_type(tl.uint32)) + bidx, packed_bf16)
 
 
 class PackedLinear(nn.Module):
@@ -74,22 +81,47 @@ class PackedLinear(nn.Module):
         # cuBLAS stores E4M3 block scales in 128-row by 4-column tiles.
         blocks = self.in_features // 16
         tiled = self.scales.view(torch.uint8).reshape(self.out_features // 128, blocks // 4, 32, 4, 4)
-        chunk = 1024
-        output = hidden.new_empty((*hidden.shape[:-1], self.out_features))
+        # Target ~40 MiB transient BF16 tile (fits inside L2 cache) aligned to
+        # 128-row cuBLAS scale tiles, while reusing one scratch buffer across chunks.
+        chunk = max(1024, ((20 * 1024 * 1024) // self.in_features // 128) * 128)
+        chunk = min(chunk, self.out_features)
         fused = self.decoder["enabled"] and hidden.is_cuda and hidden.dtype == torch.bfloat16
         task = CURRENT.get()
+        if fused and chunk == self.out_features:
+            if task is not None:
+                task.control.check()
+            weight = hidden.new_empty((self.out_features, self.in_features))
+            try:
+                with torch.cuda.device(hidden.device):
+                    _unpack[(weight.numel() // 1024,)](
+                        self.packed, self.scales.view(torch.uint8), self.decode_table,
+                        weight, self.in_features, 512)
+                output = F.linear(hidden, weight)
+                del weight
+                if task is not None:
+                    task.report["nvfp4FusedMatrices"] += 1
+                return output
+            except (triton.TritonError, OSError, ImportError, subprocess.SubprocessError, RuntimeError) as exc:
+                if isinstance(exc, RuntimeError) and not any(word in str(exc).lower() for word in (
+                        "compiler", "ptxas", "cuda.lib", "linker")):
+                    raise
+                self.decoder["enabled"] = fused = False
+                del weight
+                logging.getLogger(__name__).warning("H3 NVFP4 kernel unavailable: %s", exc)
+        output = hidden.new_empty((*hidden.shape[:-1], self.out_features))
+        scratch = hidden.new_empty((chunk, self.in_features)) if fused else None
         pairs = None
         for start in range(0, self.out_features, chunk):
             stop = min(start + chunk, self.out_features)
             if task is not None:
                 task.control.check()
             if fused:
-                weight = hidden.new_empty((stop - start, self.in_features))
+                weight = scratch[:stop - start]
                 try:
                     with torch.cuda.device(hidden.device):
                         _unpack[(weight.numel() // 1024,)](
                             self.packed[start:stop], self.scales[start:stop].view(torch.uint8), self.decode_table,
-                            weight, self.in_features, 1024)
+                            weight, self.in_features, 512)
                 except (triton.TritonError, OSError, ImportError, subprocess.SubprocessError, RuntimeError) as exc:
                     # The portable runtime can have Triton without a usable
                     # compiler. Disable this optional path for this model.
@@ -97,6 +129,7 @@ class PackedLinear(nn.Module):
                             "compiler", "ptxas", "cuda.lib", "linker")):
                         raise
                     self.decoder["enabled"] = fused = False
+                    scratch = None
                     del weight
                     logging.getLogger(__name__).warning("H3 NVFP4 kernel unavailable: %s", exc)
             if not fused:
@@ -109,7 +142,9 @@ class PackedLinear(nn.Module):
                 weight = F.embedding(self.packed[start:stop].int(), pairs).reshape(stop-start, blocks, 16)
                 weight = weight.mul_(scales.unsqueeze(-1)).flatten(1)
             output[..., start:stop] = F.linear(hidden, weight)
-            del weight
+            if not fused:
+                del weight
+        del scratch
         if task is not None:
             task.report["nvfp4FusedMatrices" if fused else "nvfp4EagerMatrices"] += 1
         return output

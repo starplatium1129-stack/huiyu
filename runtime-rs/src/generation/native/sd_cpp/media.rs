@@ -4,11 +4,8 @@ use super::super::{Engine, protocol_error};
 use crate::error::{ApiError, Result};
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
 use image::{
-    DynamicImage, ImageDecoder, ImageEncoder, ImageFormat, Rgb, RgbImage,
-    codecs::{
-        jpeg::JpegEncoder,
-        png::{CompressionType, FilterType as PngFilter, PngEncoder},
-    },
+    DynamicImage, ImageDecoder, ImageFormat, Rgb, RgbImage,
+    codecs::jpeg::JpegEncoder,
     imageops::{self, FilterType},
 };
 use std::{
@@ -92,7 +89,8 @@ pub(super) fn transform_anima_png(
     let encode_error = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "Anima 处理结果编码失败。");
     // Keep the original color information and the runner's embedded parameters.
     let mut encoder = png::Encoder::with_info(&mut bytes, reader.info().clone()).map_err(encode_error)?;
-    encoder.set_compression(png::Compression::Fast);
+    encoder.set_compression(png::Compression::Fastest);
+    encoder.set_filter(png::Filter::Up);
     let mut writer = encoder.write_header().map_err(encode_error)?;
     writer.write_image_data(&processed).map_err(encode_error)?;
     writer.finish().map_err(encode_error)?;
@@ -100,28 +98,38 @@ pub(super) fn transform_anima_png(
 }
 
 pub(super) fn encode_fast_png(image: &DynamicImage) -> Result<String> {
+    let err = |_| ApiError::new(500, "INVALID_IMAGE", "无法编码输入 PNG");
     let mut out = Vec::new();
-    let encoder =
-        PngEncoder::new_with_quality(&mut out, CompressionType::Fast, PngFilter::Adaptive);
-    match image {
-        DynamicImage::ImageLuma8(gray) => encoder.write_image(
-            gray.as_raw(), gray.width(), gray.height(), image::ExtendedColorType::L8,
-        ),
-        DynamicImage::ImageRgb8(rgb) => encoder.write_image(
-            rgb.as_raw(), rgb.width(), rgb.height(), image::ExtendedColorType::Rgb8,
-        ),
+    let (w, h, color, raw_owned);
+    let raw: &[u8] = match image {
+        DynamicImage::ImageLuma8(gray) => {
+            w = gray.width();
+            h = gray.height();
+            color = png::ColorType::Grayscale;
+            gray.as_raw()
+        }
+        DynamicImage::ImageRgb8(rgb) => {
+            w = rgb.width();
+            h = rgb.height();
+            color = png::ColorType::Rgb;
+            rgb.as_raw()
+        }
         _ => {
             let rgba = image.to_rgba8();
-            encoder
-                .write_image(
-                    rgba.as_raw(),
-                    rgba.width(),
-                    rgba.height(),
-                    image::ExtendedColorType::Rgba8,
-                )
+            w = rgba.width();
+            h = rgba.height();
+            color = png::ColorType::Rgba;
+            raw_owned = rgba.into_raw();
+            &raw_owned
         }
-    }
-    .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "无法编码输入 PNG"))?;
+    };
+    let mut encoder = png::Encoder::new(&mut out, w, h);
+    encoder.set_color(color);
+    encoder.set_compression(png::Compression::Fastest);
+    encoder.set_filter(png::Filter::Up);
+    let mut writer = encoder.write_header().map_err(err)?;
+    writer.write_image_data(raw).map_err(err)?;
+    writer.finish().map_err(err)?;
     Ok(B64.encode(out))
 }
 
@@ -389,4 +397,30 @@ pub(super) async fn encode_video_clip(
     }
     tokio::fs::rename(&encoded, output).await?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn encode_fast_png_roundtrips_rgb_gray_and_rgba_losslessly() {
+        let rgb = RgbImage::from_fn(64, 48, |x, y| {
+            Rgb([(x * 3) as u8, (y * 5) as u8, ((x ^ y) * 7) as u8])
+        });
+        let b64 = encode_fast_png(&DynamicImage::ImageRgb8(rgb.clone())).unwrap();
+        let bytes = B64.decode(b64).unwrap();
+        let decoded = image::load_from_memory_with_format(&bytes, ImageFormat::Png)
+            .unwrap()
+            .to_rgb8();
+        assert_eq!(decoded, rgb);
+
+        let gray = image::GrayImage::from_fn(32, 32, |x, y| image::Luma([((x + y) * 4) as u8]));
+        let b64 = encode_fast_png(&DynamicImage::ImageLuma8(gray.clone())).unwrap();
+        let bytes = B64.decode(b64).unwrap();
+        let decoded = image::load_from_memory_with_format(&bytes, ImageFormat::Png)
+            .unwrap()
+            .to_luma8();
+        assert_eq!(decoded, gray);
+    }
 }

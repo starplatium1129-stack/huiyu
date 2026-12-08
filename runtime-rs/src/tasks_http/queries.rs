@@ -1,4 +1,6 @@
 use super::*;
+use axum::response::sse::{Event, KeepAlive, Sse};
+use std::convert::Infallible;
 
 pub(super) async fn read(
     state: &AppState,
@@ -8,6 +10,18 @@ pub(super) async fn read(
     method: &Method,
     path: &[String],
 ) -> Result<Response> {
+    if let [id, events] = path
+        && events == "events"
+    {
+        if *method != Method::GET {
+            return Err(ApiError::new(
+                405,
+                "METHOD_NOT_ALLOWED",
+                "Method not allowed",
+            ));
+        }
+        return stream_events(state, storage, session, id).await;
+    }
     if let [id, result, index] = path
         && result == "results"
     {
@@ -114,4 +128,165 @@ pub(super) async fn read(
     let mut envelope = json!({"ok":true,"result":null,"runtimeEpoch":storage.runtime_epoch(),"executionAvailable":state.tasks.is_some()});
     envelope["result"] = result;
     encode_response(envelope).await
+}
+
+async fn build_event_frame(
+    state: &AppState,
+    storage: &Storage,
+    session: &Session,
+    id: &str,
+) -> Result<(Value, bool)> {
+    let mut task = get(state, storage, session, id, false).await?;
+    project_task(&mut task, session, state, storage)?;
+    if let Some(runtime) = &state.tasks {
+        task["liveProgress"] = runtime
+            .live_progress(storage, &session.principal_id, &task)
+            .await
+            .unwrap_or(Value::Null);
+    }
+    let terminal = (task["upstreamSettled"] == true
+        && (task["status"] != "succeeded" || task["resultState"] == "available"))
+        || matches!(
+            task["recoveryState"].as_str(),
+            Some("unknown" | "interrupted")
+        );
+    let envelope = json!({
+        "ok": true,
+        "result": task,
+        "runtimeEpoch": storage.runtime_epoch(),
+        "executionAvailable": state.tasks.is_some(),
+    });
+    Ok((envelope, terminal))
+}
+
+async fn stream_events(
+    state: &AppState,
+    storage: &Storage,
+    session: &Session,
+    id: &str,
+) -> Result<Response> {
+    let rx = state
+        .tasks
+        .as_ref()
+        .map(|runtime| runtime.subscribe_events());
+    let (first_frame, first_terminal) = build_event_frame(state, storage, session, id).await?;
+    let initial_epoch = storage.runtime_epoch().to_owned();
+    let state = state.clone();
+    let storage = storage.clone();
+    let session = session.clone();
+    let id = id.to_owned();
+
+    enum StreamState {
+        Initial(
+            Option<Value>,
+            bool,
+            Option<tokio::sync::broadcast::Receiver<String>>,
+        ),
+        Watch {
+            rx: Option<tokio::sync::broadcast::Receiver<String>>,
+            done: bool,
+        },
+    }
+
+    let stream = futures_util::stream::unfold(
+        StreamState::Initial(Some(first_frame), first_terminal, rx),
+        move |stream_state| {
+            let state = state.clone();
+            let storage = storage.clone();
+            let session = session.clone();
+            let id = id.clone();
+            let initial_epoch = initial_epoch.clone();
+            async move {
+                match stream_state {
+                    StreamState::Initial(Some(frame), terminal, rx_holder) => {
+                        let event = Event::default()
+                            .event("task")
+                            .data(serde_json::to_string(&frame).unwrap_or_default());
+                        Some((
+                            Ok::<Event, Infallible>(event),
+                            StreamState::Watch {
+                                rx: rx_holder,
+                                done: terminal,
+                            },
+                        ))
+                    }
+                    StreamState::Initial(None, _, _) => None,
+                    StreamState::Watch { done: true, .. } => None,
+                    StreamState::Watch { mut rx, done: false } => loop {
+                        if state.shutdown.is_cancelled()
+                            || storage.runtime_epoch() != initial_epoch
+                        {
+                            return None;
+                        }
+                        enum Wake {
+                            Tick,
+                            Event(String),
+                            Lagged,
+                            Closed,
+                        }
+                        let wake = match rx.as_mut() {
+                            Some(rx_inner) => tokio::select! {
+                                _ = state.shutdown.cancelled() => return None,
+                                msg = rx_inner.recv() => match msg {
+                                    Ok(changed_id) => Wake::Event(changed_id),
+                                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => Wake::Lagged,
+                                    Err(tokio::sync::broadcast::error::RecvError::Closed) => Wake::Closed,
+                                },
+                                _ = tokio::time::sleep(Duration::from_secs(15)) => Wake::Tick,
+                            },
+                            None => tokio::select! {
+                                _ = state.shutdown.cancelled() => return None,
+                                _ = tokio::time::sleep(Duration::from_secs(15)) => Wake::Tick,
+                            },
+                        };
+                        match wake {
+                            Wake::Closed => return None,
+                            Wake::Event(changed_id) if changed_id != id => continue,
+                            Wake::Event(_) | Wake::Lagged | Wake::Tick => {
+                                if storage.runtime_epoch() != initial_epoch {
+                                    return None;
+                                }
+                                match build_event_frame(&state, &storage, &session, &id).await {
+                                    Ok((frame, terminal)) => {
+                                        let event = Event::default()
+                                            .event("task")
+                                            .data(serde_json::to_string(&frame).unwrap_or_default());
+                                        return Some((
+                                            Ok(event),
+                                            StreamState::Watch {
+                                                rx,
+                                                done: terminal,
+                                            },
+                                        ));
+                                    }
+                                    Err(_) => return None,
+                                }
+                            }
+                        }
+                    },
+                }
+            }
+        },
+    );
+
+    Ok(Sse::new(stream)
+        .keep_alive(KeepAlive::new().interval(Duration::from_secs(15)))
+        .into_response())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::time::Instant;
+
+    #[tokio::test]
+    async fn task_event_broadcast_delivers_submillisecond() {
+        let (tx, mut rx) = tokio::sync::broadcast::channel::<String>(64);
+        let started = Instant::now();
+        tx.send("task-bench-1".to_owned()).unwrap();
+        let received = rx.recv().await.unwrap();
+        let elapsed_us = started.elapsed().as_micros();
+        assert_eq!(received, "task-bench-1");
+        assert!(elapsed_us < 10_000, "broadcast wakeup took {elapsed_us}us");
+        eprintln!("[EMPIRICAL] task_event_broadcast wakeup: {elapsed_us} us");
+    }
 }

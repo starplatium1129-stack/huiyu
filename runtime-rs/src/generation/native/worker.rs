@@ -322,7 +322,15 @@ impl Engine {
         self.gpu_owned.store(false, Ordering::SeqCst);
         Ok((admission, slot))
     }
+    pub(super) async fn retire_standby(&self) -> Result<()> {
+        if let Some(mut standby) = self.standby.lock().await.take() {
+            standby.stop().await?;
+        }
+        Ok(())
+    }
+
     pub(super) async fn retire_worker(&self) -> Result<()> {
+        self.retire_standby().await?;
         if let Some(mut worker) = self.worker.lock().await.take() {
             worker.stop().await?;
         }
@@ -353,6 +361,7 @@ impl Engine {
     }
     pub(super) async fn take_worker(&self, settings: &Settings, input: &Value) -> Result<Worker> {
         self.release_idle().await;
+        self.retire_standby().await?;
         let model = queue::model(input);
         let family = queue::family(input);
         if let Some(resident) = self.worker.lock().await.take() {
@@ -411,6 +420,7 @@ impl Engine {
         identity: &super::sd_cpp::ServerIdentity,
         reuse: super::sd_cpp::ReusePolicy,
     ) -> Result<Option<super::sd_cpp::SdCppServer>> {
+        let mut parked_active: Option<super::sd_cpp::SdCppServer> = None;
         if let Some(resident) = self.worker.lock().await.take() {
             resident.idle_token().cancel();
             match resident {
@@ -426,7 +436,18 @@ impl Engine {
                     if !crate::fast_trust::strict() && exited.is_none() && server.can_reuse(identity, reuse) {
                         return Ok(Some(server));
                     }
-                    server.stop().await?;
+                    // Keep one warm standby worker (with GPU VRAM unloaded) so switching
+                    // between two models (e.g. Anima 1.6 <-> 8-Step / 2.9B) skips process
+                    // spawn, DLL load, CUDA init, and host file-mapping cold start.
+                    if !crate::fast_trust::strict()
+                        && exited.is_none()
+                        && server.uses_worker()
+                        && server.unload_vram().await
+                    {
+                        parked_active = Some(server);
+                    } else {
+                        server.stop().await?;
+                    }
                     self.queue.resident(None);
                 }
                 Resident::Python(mut worker) => {
@@ -435,7 +456,31 @@ impl Engine {
                 }
             }
         }
-        Ok(None)
+
+        // Check if the warm standby worker matches the requested model identity.
+        let mut promoted: Option<super::sd_cpp::SdCppServer> = None;
+        if let Some(mut standby) = self.standby.lock().await.take() {
+            let exited = match standby.exited() {
+                Ok(exited) => exited,
+                Err(error) => {
+                    standby.stop().await?;
+                    if let Some(mut old) = parked_active {
+                        old.stop().await?;
+                    }
+                    return Err(error);
+                }
+            };
+            if !crate::fast_trust::strict() && exited.is_none() && standby.can_reuse(identity, reuse) {
+                promoted = Some(standby);
+            } else {
+                standby.stop().await?;
+            }
+        }
+
+        if let Some(parked) = parked_active {
+            *self.standby.lock().await = Some(parked);
+        }
+        Ok(promoted)
     }
     pub(super) async fn retain_worker(inner: Arc<Inner>, worker: Worker, timeout: Duration) {
         Self::retain_resident(inner, Resident::Python(worker), timeout).await;
@@ -474,6 +519,7 @@ impl Engine {
             if idle.is_cancelled() {
                 return;
             }
+            let standby_err = owner.native.retire_standby().await.err();
             if let Some(mut worker) = resident.take()
                 && let Err(error) = worker.stop().await
             {
@@ -481,6 +527,11 @@ impl Engine {
                 owner.native.block_on_unconfirmed_release();
                 owner.admission.close();
                 eprintln!("native idle release: {}", error.code);
+            } else if let Some(error) = standby_err {
+                slot.forget();
+                owner.native.block_on_unconfirmed_release();
+                owner.admission.close();
+                eprintln!("native idle standby release: {}", error.code);
             } else {
                 super::sd_cpp::release_upscaler().await;
                 owner.native.queue.resident(None);
