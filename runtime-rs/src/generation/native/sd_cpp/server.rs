@@ -780,14 +780,16 @@ pub(super) async fn spawn_server(
         && (!identity.has_loras || !identity.anima_loras.is_empty())
         && matches!(installed_variant.runtime_id.as_str(), "sdcpp-master-1199-6f3aac6-cuda12" | "sdcpp-master-1199-6f3aac6-vulkan")
         && adapters::model(&identity.model_id).is_some_and(|spec| {
-            matches!(spec["family"].as_str(), Some("anima" | "moss-image" | "qwen-image"))
+            // MOSS staged residency relies on sd-server-png.exe's --weight-residency-ttl
+            // manager to unload evicted Qwen3.5-9B/DiT weights between consecutive draws.
+            matches!(spec["family"].as_str(), Some("anima" | "qwen-image"))
         })
         && std::env::var_os("AICS_SDCPP_WORKER").as_deref() != Some(std::ffi::OsStr::new("0"));
     #[cfg(not(windows))]
     let use_worker = false;
     let components_to_verify = components.clone();
     #[cfg(windows)]
-    let pack_anima = identity.int8_fused && !identity.has_loras;
+    let pack_anima = identity.int8_fused;
     #[cfg(windows)]
     let cache_root = runtime_root.join("cache");
     #[cfg(windows)]
@@ -807,7 +809,9 @@ pub(super) async fn spawn_server(
         let packed = if pack_anima {
             components_to_verify.get("diffusion-model").and_then(|(path, sha)| {
                 let source = leases.iter().find(|lease| lease.path == *path)?;
-                anima_convrot::prepare(source, sha, &cache_root, &cancel_hash)
+                let pack_cache = path.parent().map(|dir| dir.join(".convrot-cache")).unwrap_or_else(|| cache_root.clone());
+                let _ = std::fs::create_dir_all(&pack_cache);
+                anima_convrot::prepare(source, sha, &pack_cache, &cancel_hash)
             })
         } else { None };
         #[cfg(not(windows))]
