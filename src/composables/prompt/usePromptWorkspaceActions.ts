@@ -168,7 +168,9 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
   }
   const payload = result as Partial<InterrogateResult>
   function flash(message: string, captionAdopted = false, boundAssist = false) {
-    const assistLabel = payload.assistProvider === 'chatgpt' ? ' ChatGPT' : '聊天 API'
+    const model = payload.assistModel?.trim()
+    const assistLabel = payload.assistProvider === 'chatgpt' ? (model ? ` ChatGPT（${model}）` : ' ChatGPT')
+      : model ? ` ${model}（房间 API）` : '房间 API'
     const assistNote = payload.assistUsed && captionAdopted
       ? `；已通过${assistLabel}协同补全${boundAssist ? '动作与环境描述' : '描述'}`
       : ''
