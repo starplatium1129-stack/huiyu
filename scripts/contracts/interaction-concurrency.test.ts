@@ -174,4 +174,20 @@ test('empirical Round 2 contracts: catalog maintenance, chat send/stop coyote ti
   assert.match(videoView, /suppressAccidentalStop\(/, 'VideoStudioView must apply coyote time to accidental double-click stop')
 })
 
+test('empirical Round 3 high-ROI contracts: task center liveness/degradation and batch/companion coyote time', () => {
+  const runtimeTaskList = readFileSync(join(process.cwd(), 'src/components/tasks/RuntimeTaskList.vue'), 'utf8')
+  assert.match(runtimeTaskList, /Promise\.allSettled\(/, 'RuntimeTaskList.refresh must degrade gracefully on partial key-lookup failures')
+  assert.match(runtimeTaskList, /createLinearizer\(\)/, 'RuntimeTaskList.refresh must linearize against workspace switches')
+  assert.match(runtimeTaskList, /createDeadlockFreeQueue\(\)/, 'RuntimeTaskList refresh/act must bound liveness with timeout queues')
+
+  const shotListEditor = readFileSync(join(process.cwd(), 'src/components/video/ShotListEditor.vue'), 'utf8')
+  assert.match(shotListEditor, /suppressAccidentalStop\(/, 'ShotListEditor must guard shared submit/cancel batch slot with coyote time')
+
+  const companionView = readFileSync(join(process.cwd(), 'src/views/CompanionView.vue'), 'utf8')
+  assert.match(companionView, /suppressAccidentalStop\(/, 'CompanionView must guard shared send/stop button with coyote time')
+
+  const companionChatView = readFileSync(join(process.cwd(), 'src/views/CompanionChatView.vue'), 'utf8')
+  assert.match(companionChatView, /suppressAccidentalStop\(/, 'CompanionChatView must guard shared send/stop button with coyote time')
+})
+
 

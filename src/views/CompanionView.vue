@@ -244,7 +244,7 @@
             <template #commit>
               <button :class="busy || voiceActive ? 'companion-stop' : 'companion-send'" type="button"
                 :disabled="!(busy || voiceActive) && (!chatReady || !inputText.trim())"
-                @click="busy || voiceActive ? stopEverything() : handleSend()">{{ busy || voiceActive ? '停止' : '发送' }}</button>
+                @click="handleCompanionSubmitClick($event)">{{ busy || voiceActive ? '停止' : '发送' }}</button>
             </template>
           </ConversationComposer>
            <div v-if="chatReady || voiceStatusText || speechStateText || speechAutoListening || speechSessionActive || inQuietHours" class="companion-composer-meta" aria-live="polite">
@@ -304,6 +304,7 @@
 
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 const CompanionPreferences = defineAsyncComponent(() => import('@/components/CompanionPreferences.vue'))
 const VoiceGlow = defineAsyncComponent(() => import('@/components/visual/VoiceGlow.vue'))
 const CompanionScreenWatch = defineAsyncComponent(() => import('@/components/CompanionScreenWatch.vue'))
@@ -495,4 +496,15 @@ function focusSpeechSettings() {
 }
 
 function reminderActionLabel(reminder: { eventKind?: string }) { return reminder.eventKind === 'image-ready' ? '打开任务中心' : '查看控制面板' }
+
+let companionBusySince = 0
+watch(() => busy.value || voiceActive.value, (active, prev) => {
+  if (active && !prev) companionBusySince = Date.now()
+  else if (!active) companionBusySince = 0
+}, { immediate: true })
+function handleCompanionSubmitClick(event: MouseEvent) {
+  if (!(busy.value || voiceActive.value)) { void handleSend(); return }
+  if (companionBusySince > 0 && suppressAccidentalStop(event.detail, Date.now() - companionBusySince)) return
+  stopEverything()
+}
 </script>

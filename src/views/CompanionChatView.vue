@@ -123,7 +123,7 @@
         <StudioTooltip anchor :content="interruptible ? '停止回复或语音' : !bridge ? '请在桌面客户端中发送消息' : !liveState.chatReady ? '请先连接聊天模型' : selectedImage && liveState.textOnly ? '当前模型支持文字聊天，移除图片即可发文字' : selectedImage ? '发送图片' : !inputText.trim() ? '先写一条消息' : '发送 · Enter（Shift+Enter 换行）'">
           <button id="dialogue-chat-submit" class="companion-dialogue-send" type="button" :aria-label="interruptible ? '停止回复或语音' : selectedImage ? '发送图片' : '发送消息'"
             :data-interrupt="interruptible || undefined" :disabled="!interruptible && (selectedImage ? !attachments.canSendImage.value : !canSend)"
-            @click="interruptible ? onStop() : sendChat()">
+            @click="handleSubmitClick($event)">
             <ArchiveIcon class="dialogue-send-icon" name="send" /><ArchiveIcon class="dialogue-stop-icon" name="stop" />
           </button>
         </StudioTooltip>
@@ -154,6 +154,7 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import CompanionCharacterPicker from '@/components/CompanionCharacterPicker.vue'
 import CompanionImportRecoveryDialog from '@/components/CompanionImportRecoveryDialog.vue'
 import { chatMessageBubbles, submitChatOnEnter } from '@/composables/chat/chatWindowHelpers'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import { useCompanionChatWindow, useInlinePanelFocus } from '@/composables/chat/useCompanionChatWindow'
 import { useCompanionDialogueSurface } from '@/composables/chat/useCompanionDialogueSurface'
 import { useChatMessageArrival } from '@/composables/chat/chatWindowHelpers'
@@ -232,5 +233,16 @@ function onEscape(event: KeyboardEvent) {
   if (speechSettingsOpen.value) speechSettingsOpen.value = false
   else if (historyOpen.value) historyOpen.value = false
   else closeWindow()
+}
+
+let interruptibleSince = 0
+watch(interruptible, (active, prev) => {
+  if (active && !prev) interruptibleSince = Date.now()
+  else if (!active) interruptibleSince = 0
+}, { immediate: true })
+function handleSubmitClick(event: MouseEvent) {
+  if (!interruptible.value) { sendChat(); return }
+  if (interruptibleSince > 0 && suppressAccidentalStop(event.detail, Date.now() - interruptibleSince)) return
+  onStop()
 }
 </script>

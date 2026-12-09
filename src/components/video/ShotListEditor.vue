@@ -331,7 +331,7 @@
           <p v-if="submitDescription">{{ submitDescription }}</p>
         </div>
         <div class="shot-submit-actions">
-          <button v-if="batchActive" class="btn btn-danger" type="button" :disabled="batchSelectionPending || cancelling" @click="cancelBatch">
+          <button v-if="batchActive" class="btn btn-danger" type="button" :disabled="batchSelectionPending || cancelling" @click="handleCancelBatch($event)">
             {{ cancelling ? '正在取消…' : '取消整批' }}
           </button>
           <template v-else>
@@ -370,7 +370,8 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import type { StudioSelectOption } from '@/components/ui/StudioSelect.vue'
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ShotStoryboardStrip from './ShotStoryboardStrip.vue'
 import ShotReviewIssues from './ShotReviewIssues.vue'
@@ -468,6 +469,16 @@ function shotCastCharacter(cast: string): string {
   if (id === 'nene' || label.includes('宁宁') || label.includes('nene')) return 'nene'
   if (id === 'natsume' || label.includes('夏目') || label.includes('natsume')) return 'natsume'
   return ''
+}
+
+let batchActiveSince = 0
+watch(batchActive, (active, prev) => {
+  if (active && !prev) batchActiveSince = Date.now()
+  else if (!active) batchActiveSince = 0
+}, { immediate: true })
+function handleCancelBatch(event: MouseEvent) {
+  if (batchActiveSince > 0 && suppressAccidentalStop(event.detail, Date.now() - batchActiveSince)) return
+  void cancelBatch()
 }
 </script>
 
