@@ -171,7 +171,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       return false
     }
   }
-  const models = shallowRef<DirectImageModelStatus[]>([]), checking = ref(false), ready = ref(false), initializing = ref(false), statusError = ref('')
+  const models = shallowRef<DirectImageModelStatus[]>([]), checking = ref(false), modelsChecked = ref(false), ready = ref(false), initializing = ref(false), statusError = ref('')
   const result = shallowRef<ImageTask | null>(null), resultBlob = shallowRef<Blob | null>(null), resultUrl = ref('')
   const resultReadFailed = ref(false)
   const busy = ref(false), importing = ref(false), observing = ref(false), cancelling = ref(false), saving = ref(false), saved = ref(false)
@@ -248,7 +248,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     checking.value = true; statusError.value = ''
     try { check(); const values = await (moss ? mossStatus : qwenStatus)(lifetime.signal); check(); models.value = values }
     catch (cause) { if (!lifetime.signal.aborted) { models.value = []; statusError.value = message(cause) } }
-    finally { checking.value = false }
+    finally { checking.value = false; modelsChecked.value = true }
   }
   async function loadSource(file: File) {
     if (moss || locked.value) return
@@ -621,7 +621,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     finally { initializing.value = false }
   }
   onScopeDispose(() => { stopRuntime(); clearTimeout(draftTimer); void persistDraft(); lifetime.abort(); setUrl(sourceUrl, null); setUrl(resultUrl, null); for (const value of references.value) URL.revokeObjectURL(value.url) })
-  return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, statusError, task, request, result, resultUrl, resultBlob,
+  return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, modelsChecked, statusError, task, request, result, resultUrl, resultBlob,
     busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText, resultReadFailed,
     ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
     continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, archiveSnapshot, clearResult, initialize }

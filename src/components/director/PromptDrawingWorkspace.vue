@@ -28,10 +28,10 @@
               <button class="badge" :class="engineOnline && engineConnected ? 'badge-online' : 'badge-offline'" type="button"
                 @click="recheckEngineConnection">
                 <ArchiveIcon :name="engineOnline && engineConnected ? 'success' : 'warning'" />
-                <span>{{ drawEngineLabel }} {{ engineOnline ? engineConnected ? '已连接' : '待启动' : '未连接' }}</span>
+                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? '正在检查' : engineOnline ? engineConnected ? '已连接' : '待启动' : '未连接' }}</span>
               </button>
             </StudioTooltip>
-            <RouterLink v-if="!engineOnline || workspace.preparedModelPending.value" class="api-recovery-link" :to="drawingSetupRoute">绘图配置</RouterLink>
+            <RouterLink v-if="!workspace.engineChecking.value && (!engineOnline || workspace.preparedModelPending.value)" class="api-recovery-link" :to="drawingSetupRoute">绘图配置</RouterLink>
           </div>
         </div>
         <div class="pb-header-meta"><PromptDraftNotice :get-blueprint="getBlueprint" :link-error="deepLinkError" :link-retrying="retryingDeepLink" :generation-busy="generationBusy" @retry-link="retryDeepLink" /></div>
@@ -145,9 +145,10 @@
           :busy="generationBusy"
           :presentation="generationPresentation"
           :online="engineOnline"
+          :checking-model="workspace.engineChecking.value"
           :connected="engineOnline && engineConnected"
           :provider="native.mode.value ? 'native' : animaState.provider" :readiness-text="engineStatusText"
-          :setup-model="!engineOnline && (native.mode.value ? native.session.value?.form.modelId : animaState.provider === 'native' ? animaState.modelId : undefined) || undefined"
+          :setup-model="!engineOnline && (native.mode.value ? (workspace.engineNeedsPreparation.value ? native.session.value?.form.modelId : undefined) : animaState.provider === 'native' ? animaState.modelId : undefined) || undefined"
           :size="genBarSize"
           :anima-sizes="animaBarSizes"
           :custom-size="animaSizeLimits"

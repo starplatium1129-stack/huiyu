@@ -458,9 +458,13 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     drawEngine: computed(() => native.mode.value || workspace.drawEngine.value),
     drawEngineLabel: computed(() => native.mode.value === 'moss' ? 'MiaoMiao MOSS' : native.mode.value === 'qwen' ? 'Qwen' : workspace.drawEngineLabel.value),
     engineOnline: computed(() => enabled.value ? !!state.value?.selected.value?.available : workspace.engineOnline.value),
+    engineChecking: computed(() => enabled.value && !state.value?.modelsChecked.value),
+    engineNeedsPreparation: computed(() => enabled.value && !!state.value?.modelsChecked.value
+      && !state.value.statusError.value && !state.value.selected.value?.available),
     engineConnected: computed(() => enabled.value ? !!state.value?.selected.value?.available : workspace.animaState.value.online),
     engineStatusText: computed(() => !enabled.value ? workspace.engineStatusText.value
-      : state.value?.statusError.value || state.value?.selected.value?.unavailableReason
+      : !state.value?.modelsChecked.value ? '正在检查绘图模型…'
+        : state.value?.statusError.value || state.value?.selected.value?.unavailableReason
         || (state.value?.selected.value?.available ? '绘图模型已就绪' : '原生模型待准备')),
     generationBusy: computed(() => workspace.generationBusy.value || native.busy.value),
     generationError: computed(() => enabled.value ? state.value?.error.value || '' : workspace.generationError.value),

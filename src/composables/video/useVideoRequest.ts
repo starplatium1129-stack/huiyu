@@ -85,7 +85,17 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
     if (steps.value === 2) return { steps: 2, h3Decoder: 'dwd' }
     return { steps: steps.value, h3Decoder: lightVae.value && model.value?.h3LightVae ? 'lightvae' : 'original' }
   })
-  return { choice, chooseAttention, lightVae, steps, defaultSteps, issue, notice, input }
+  // The runtime may choose a different default for hybrid packs and durations.
+  // Only display a concrete decoder when this exact recipe is sent.
+  const summary = computed(() => {
+    if (!packed.value) return ''
+    if (issue.value) return '采样配方未就绪'
+    const { steps, h3Decoder } = input.value
+    if (!steps) return '自动采样 · 运行时决定'
+    if (h3Decoder === 'dwd') return h3StepLabels[steps]
+    return `${h3StepLabels[steps]} · ${h3Decoder === 'lightvae' ? 'LightVAE' : '原版解码'}`
+  })
+  return { choice, chooseAttention, lightVae, steps, defaultSteps, issue, notice, input, summary }
 }
 
 export function useVideoModeOptions(

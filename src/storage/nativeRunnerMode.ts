@@ -40,19 +40,14 @@ export function stripSdCppLabelSuffix(label: string): string {
   return label.replace(/\s*·\s*免 Python 原生$/, '')
 }
 
-export function counterpartModelId<T extends { id: string; available?: boolean }>(
+/** A core switch changes only the runner, never the underlying model family or version. */
+export function findRunnerCounterpart<T extends { id: string }>(
   currentId: string,
   models: readonly T[],
   targetMode: NativeRunnerMode,
-): string {
+): T | undefined {
   const wantSdCpp = targetMode === 'sdcpp'
-  const filtered = models.filter(model => isSdCppModelId(model.id) === wantSdCpp)
-  if (!filtered.length) return currentId
-  if (filtered.some(model => model.id === currentId)) return currentId
+  if (isSdCppModelId(currentId) === wantSdCpp) return undefined
   const exact = wantSdCpp ? `${currentId}-sdcpp` : currentId.replace(/-sdcpp$/, '')
-  return filtered.find(model => model.id === exact && model.available !== false)?.id
-    ?? filtered.find(model => model.id === exact)?.id
-    ?? filtered.find(model => model.available !== false)?.id
-    ?? filtered[0]?.id
-    ?? currentId
+  return models.find(model => model.id === exact)
 }

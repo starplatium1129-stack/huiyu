@@ -38,7 +38,7 @@
         <span role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
         <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">查看任务</button>
         <button v-else-if="presentation.needsReview && !presentation.resultRead" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
-        <RouterLink v-if="!online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? '准备所选模型' : '检查绘图配置' }}</RouterLink>
+        <RouterLink v-if="!checkingModel && !online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? '准备所选模型' : '检查绘图配置' }}</RouterLink>
         <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">准备角色包</RouterLink>
       </div>
       <small v-if="!showSize">{{ size.replace('x', ' × ') }}</small>
@@ -68,6 +68,7 @@ const props = defineProps<{
   busy: boolean
   presentation: GenerationPresentation
   online: boolean
+  checkingModel?: boolean
   connected?: boolean
   provider?: 'native' | 'comfy'
   readinessText?: string
@@ -122,6 +123,7 @@ const missingCharacter = computed(() => props.blockedReason?.startsWith('缺少�
 const statusSummary = computed(() => cancelling.value ? props.presentation.message || '正在等待停止确认…'
   : (status.value === 'reading' || status.value === 'retry-result' || status.value === 'review') ? props.presentation.message || '任务状态待确认'
   : props.busy ? props.presentation.message || '正在绘制…' : status.value === 'stopped' ? props.presentation.message || '已停止生成'
+  : props.checkingModel ? '正在检查绘图模型…'
   : !props.online ? props.provider === 'native' ? '原生配置待检查' : '服务未连接'
   : props.error ? '绘制未完成' : status.value === 'success' ? '绘制完成'
   : props.blockedReason ? '待补充设置' : props.connected === false ? '生成时启动服务' : '准备就绪')
