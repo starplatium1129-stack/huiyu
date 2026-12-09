@@ -2,7 +2,7 @@ use super::super::{Engine, Inner, Plan, adapters, protocol_error};
 use super::leases::{WeightIdentity, file_mtime_ns, identify_loras, resolve_resources};
 use super::payload::image_payload;
 use super::server::{
-    MOSS_STAGED_TTL_SECS, MossMemory, ReusePolicy, SdCppServer, ServerIdentity, WeightPlacement,
+    GIB, MOSS_STAGED_TTL_SECS, MossMemory, ReusePolicy, SdCppServer, ServerIdentity, WeightPlacement,
     accepted_job_path, anima_activation_reserve, anima_minimum_vram, cancel_server_job,
     cuda_free_bytes, cuda_vram_bytes, job_poll_path, moss_activation_reserve,
     should_use_anima_int8, spawn_server,
@@ -15,18 +15,38 @@ use std::{
 };
 use tokio_util::sync::CancellationToken;
 
+/// Free-VRAM incremental threshold (before adding activation reserve) required to
+/// prewarm resident Anima weights alongside co-resident services such as GPT-SoVITS.
+/// Total GPU capacity is still gated separately by `anima_minimum_vram`.
+fn anima_prewarm_free_vram(model_id: &str, diffusion_bytes: u64, int8_fused: bool) -> u64 {
+    let large = model_id.contains("2.9b") || diffusion_bytes > 5_000_000_000;
+    let free_gib = match (int8_fused, large) {
+        (true, true) => 8,
+        (true, false) => 6,
+        (false, true) => 10,
+        (false, false) => 8,
+    };
+    free_gib * GIB
+}
+
 // The old context still holds VRAM during selection. First reject budgets
 // impossible on this device, then check the actual free bytes after handoff.
 #[derive(Clone, Copy)]
 enum WarmBudget {
-    Anima(u64),
+    Anima {
+        min_total: u64,
+        min_free: u64,
+        total: Option<u64>,
+    },
     Moss { preferred: MossMemory, total: Option<u64>, reserve: u64 },
 }
 
 impl WarmBudget {
     fn fits(self, free: u64) -> bool {
         match self {
-            Self::Anima(required) => free >= required,
+            Self::Anima { min_total, min_free, total } => {
+                total.is_none_or(|bytes| bytes >= min_total) && free >= min_free
+            }
             Self::Moss { preferred, total, reserve } => {
                 preferred.placement != WeightPlacement::Disk
                     && MossMemory::fit(preferred.placement, preferred.budget_gib, total, Some(free), reserve) == preferred
@@ -58,15 +78,16 @@ pub(in super::super) async fn prewarm_sd_cpp(
         let diffusion_bytes = components.get("diffusion-model")
             .and_then(|(path, _)| path.metadata().ok()).map_or(0, |meta| meta.len());
         let int8_fused = should_use_anima_int8(spec, &installed.backend, !loras.is_empty());
-        let total = if moss || has_idle_model { cuda_vram_bytes(&installed.backend) } else { None };
+        let total = cuda_vram_bytes(&installed.backend);
         let budget = spec["vramBudgetGiB"].as_u64().unwrap_or(8);
         let (placement, budget_gib, warm_budget) = if moss {
             let placement = WeightPlacement::moss(&installed.backend, &settings.adapter_memory_policy, Some(diffusion_bytes), total);
             let preferred = MossMemory::fit(placement, budget, total, None, reserve);
             (preferred.placement, preferred.budget_gib, WarmBudget::Moss { preferred, total, reserve })
         } else {
-            let required = anima_minimum_vram(&model, diffusion_bytes, int8_fused).saturating_add(reserve);
-            (WeightPlacement::AnimaResident, budget, WarmBudget::Anima(required))
+            let min_total = anima_minimum_vram(&model, diffusion_bytes, int8_fused);
+            let min_free = anima_prewarm_free_vram(&model, diffusion_bytes, int8_fused).saturating_add(reserve);
+            (WeightPlacement::AnimaResident, budget, WarmBudget::Anima { min_total, min_free, total })
         };
         if !warm_budget.fits(if has_idle_model { total.unwrap_or(0) } else { available }) {
             return Ok(None);
@@ -88,11 +109,11 @@ pub(in super::super) async fn prewarm_sd_cpp(
         result = resolve => result.map_err(|_| ApiError::new(503, "PREWARM_UNAVAILABLE", "预热模型准备未完成"))??,
     };
     let Some((runner, installed, components, identity, warm_budget)) = resolved else { return Ok(json!({"state":"skipped"})); };
-    let idle_seconds = if identity.placement == WeightPlacement::MossStaged { MOSS_STAGED_TTL_SECS } else { 45 };
+    let idle_seconds = if identity.placement == WeightPlacement::MossStaged { MOSS_STAGED_TTL_SECS } else { 300 };
     if has_idle_model {
         if cancel.is_cancelled() { return Ok(json!({"state":"skipped"})); }
         let reuse = match warm_budget {
-            WarmBudget::Anima(_) => ReusePolicy::Anima(reserve),
+            WarmBudget::Anima { .. } => ReusePolicy::Anima(reserve),
             WarmBudget::Moss { total, .. } => ReusePolicy::Moss { reserve, total },
         };
         if let Some(server) = inner.native.take_sd_cpp(&identity, reuse).await? {
@@ -112,10 +133,16 @@ pub(in super::super) async fn prewarm_sd_cpp(
     }
     // The pinned server initializes its inference graph on the first request.
     // A single small in-memory pass loads the same model and adapters, with no job or result published by Huiyu.
-    let side = if moss { 512 } else { 256 };
+    // Warm Anima with cfg > 1.0 so batched-CFG (batch=2) CUDA workspaces are allocated upfront.
+    let side = 512;
+    let prime_cfg = if moss {
+        1.0
+    } else {
+        spec["defaults"]["cfg"].as_f64().filter(|v| *v > 1.0).unwrap_or(4.5)
+    };
     let mut payload = image_payload(&json!({"input":{
         "prompt":"simple shapes", "negativePrompt":"", "seed":1,
-        "width":side,"height":side,"steps":1,"cfg":1.0,"sampler":"euler","scheduler":"simple"
+        "width":side,"height":side,"steps":1,"cfg":prime_cfg,"sampler":"euler","scheduler":"simple"
     }}), spec, Vec::new(), &plan.loras, identity.placement == WeightPlacement::AnimaResident)?;
     payload.as_object_mut().expect("image payload").remove("preview");
     payload.as_object_mut().expect("image payload").remove("preview_interval");
@@ -168,7 +195,6 @@ async fn prime(server: &mut SdCppServer, payload: &Value, cancel: &CancellationT
 
 #[cfg(test)]
 mod tests {
-    use super::super::server::GIB;
     use super::*;
 
     #[test]
@@ -185,6 +211,28 @@ mod tests {
         assert!(!moss(WeightPlacement::MossResident, GIB).fits(14 * GIB));
         assert!(moss(WeightPlacement::MossResident, GIB).fits(15 * GIB));
         assert!(!moss(WeightPlacement::Disk, GIB).fits(16 * GIB));
-        assert!(!WarmBudget::Anima(13 * GIB).fits(12 * GIB));
+
+        // 16 GiB GPU with co-resident voice (~5.6 GiB used -> ~10.4 GiB free): Anima 1.6 W8A8 fits.
+        let anima_16 = WarmBudget::Anima {
+            min_total: anima_minimum_vram("anima-miaomiao-v1.6-sdcpp", 4 * GIB, true),
+            min_free: anima_prewarm_free_vram("anima-miaomiao-v1.6-sdcpp", 4 * GIB, true) + GIB,
+            total: Some(16 * GIB),
+        };
+        assert!(anima_16.fits(10 * GIB));
+        assert!(anima_16.fits(7 * GIB));
+        assert!(!anima_16.fits(7 * GIB - 1));
+
+        // 8 GiB GPU must stay blocked by min_total even if mostly free.
+        let anima_8g = WarmBudget::Anima {
+            min_total: anima_minimum_vram("anima-miaomiao-v1.6-sdcpp", 4 * GIB, true),
+            min_free: anima_prewarm_free_vram("anima-miaomiao-v1.6-sdcpp", 4 * GIB, true) + GIB,
+            total: Some(8 * GIB),
+        };
+        assert!(!anima_8g.fits(7 * GIB + 512 * 1024 * 1024));
+
+        // 2.9B / BF16 models keep stricter free-VRAM gates.
+        assert_eq!(anima_prewarm_free_vram("anima-miaomiao-2.9b-beta1.1-sdcpp", 6 * GIB, true), 8 * GIB);
+        assert_eq!(anima_prewarm_free_vram("anima-miaomiao-v1.6-sdcpp", 4 * GIB, false), 8 * GIB);
+        assert_eq!(anima_prewarm_free_vram("anima-miaomiao-2.9b-beta1.1-sdcpp", 6 * GIB, false), 10 * GIB);
     }
 }

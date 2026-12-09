@@ -257,6 +257,7 @@ impl Api {
 struct ProgressState {
     sampling: Option<(u64, u64, Option<([u32; 2], Vec<u8>)>)>,
     decoding: bool,
+    decoding_sent: bool,
     closed: bool,
     failed: bool,
 }
@@ -300,15 +301,25 @@ impl ProgressQueue {
                 if state.closed && (stop.load(Ordering::Acquire) != 0 || (state.sampling.is_none() && !state.decoding)) {
                     return;
                 }
-                (state.sampling.take(), std::mem::take(&mut state.decoding))
+                let emit_decoding = std::mem::take(&mut state.decoding) && !state.decoding_sent;
+                if emit_decoding {
+                    state.decoding_sent = true;
+                }
+                (state.sampling.take(), emit_decoding)
             };
             if let Some((step, total, raw_preview)) = sampling {
                 if stop.load(Ordering::Acquire) != 0 {
                     return;
                 }
-                let jpeg = raw_preview
-                    .and_then(|([w, h], bytes)| encode_preview_jpeg(w, h, bytes))
-                    .unwrap_or_default();
+                // Once VAE decoding has started, drop any stale preview frame so
+                // the sender never stalls worker completion on a discarded JPEG.
+                let jpeg = if decoding {
+                    Vec::new()
+                } else {
+                    raw_preview
+                        .and_then(|([w, h], bytes)| encode_preview_jpeg(w, h, bytes))
+                        .unwrap_or_default()
+                };
                 let ok = encode(&Event::Progress {
                     step,
                     total,
@@ -356,6 +367,12 @@ fn encode_preview_jpeg(w: u32, h: u32, bytes: Vec<u8>) -> Option<Vec<u8>> {
     (jpeg.len() <= MAX_PREVIEW).then_some(jpeg)
 }
 
+/// Progressive disclosure for live previews: skip high-noise early steps (<30%)
+/// and the final step right before VAE decode, while keeping progress ticks live.
+fn should_emit_preview(completed: u64, total: u64) -> bool {
+    total >= 4 && completed > 0 && completed < total && completed * 10 >= total * 3
+}
+
 struct Reporter<'a> {
     api: &'a Api,
     queue: &'a ProgressQueue,
@@ -383,9 +400,18 @@ impl Reporter<'_> {
         // SAFETY: stage is a borrowed NUL-terminated C string.
         match unsafe { CStr::from_ptr(p.stage) }.to_bytes() {
             b"sampling" if p.total > 0 && p.completed >= 0 => {
-                let preview = self.raw_preview(p);
+                let completed = p.completed as u64;
+                let total = p.total as u64;
+                let preview = should_emit_preview(completed, total)
+                    .then(|| self.raw_preview(p))
+                    .flatten();
                 if let Ok(mut state) = self.queue.state.lock() {
-                    state.sampling = Some((p.completed as u64, p.total as u64, preview));
+                    state.sampling = Some((completed, total, preview));
+                    // sd.cpp DGL runtime only emits loading/executing/sampling callbacks;
+                    // completing the final sampling step N/N immediately enters VAE decode.
+                    if completed >= total {
+                        state.decoding = true;
+                    }
                     self.queue.wake.notify_one();
                 }
             }
@@ -484,7 +510,15 @@ impl Model {
             let register = ggml
                 .get::<unsafe extern "C" fn(Str) -> Ptr>(b"ggml_backend_load\0")
                 .map_err(io::Error::other)?;
-            for name in ["ggml-cpu-x64.dll", accelerator] {
+            let cpu_dll = if std::is_x86_feature_detected!("avx2")
+                && std::is_x86_feature_detected!("fma")
+                && dir.join("ggml-cpu-haswell.dll").is_file()
+            {
+                "ggml-cpu-haswell.dll"
+            } else {
+                "ggml-cpu-x64.dll"
+            };
+            for name in [cpu_dll, accelerator] {
                 let path = dir.join(name);
                 backends.push(library(&path)?);
                 if register(string(path.to_str().ok_or_else(invalid)?)?.as_ptr()).is_null() {
@@ -812,5 +846,68 @@ impl Model {
             };
             Ok(Event::Complete { recipe })
         }
+    }
+}
+
+#[cfg(test)]
+mod preview_gate_tests {
+    use super::*;
+
+    #[test]
+    fn skips_early_blurry_steps_final_step_and_tiny_runs() {
+        // 20-step run: steps 0..5 (<30%) and step 20 (final) are skipped; 6..19 emit.
+        let mut emitted = Vec::new();
+        for step in 0..=20 {
+            if should_emit_preview(step, 20) {
+                emitted.push(step);
+            }
+        }
+        assert_eq!(emitted, (6..=19).collect::<Vec<_>>());
+        assert!(!emitted.is_empty());
+
+        // Fast 1-3 step runs (e.g. live brush) emit zero intermediate previews.
+        for total in 1..=3 {
+            for step in 0..=total {
+                assert!(!should_emit_preview(step, total));
+            }
+        }
+
+        // 8-step turbo run: step 3..7 emit, steps 1-2 and 8 skipped.
+        let turbo: Vec<u64> = (0..=8).filter(|&s| should_emit_preview(s, 8)).collect();
+        assert_eq!(turbo, vec![3, 4, 5, 6, 7]);
+    }
+
+    #[test]
+    fn final_sampling_step_triggers_single_decoding_transition() {
+        let queue = ProgressQueue::new();
+        {
+            let mut state = queue.state.lock().unwrap();
+            state.sampling = Some((20, 20, None));
+            state.decoding = true;
+        }
+        // First drain consumes decoding and marks decoding_sent; a duplicate decoding
+        // signal afterwards is deduplicated (idempotent).
+        let first = {
+            let mut state = queue.state.lock().unwrap();
+            let emit = std::mem::take(&mut state.decoding) && !state.decoding_sent;
+            if emit {
+                state.decoding_sent = true;
+            }
+            emit
+        };
+        assert!(first);
+        {
+            let mut state = queue.state.lock().unwrap();
+            state.decoding = true;
+        }
+        let second = {
+            let mut state = queue.state.lock().unwrap();
+            let emit = std::mem::take(&mut state.decoding) && !state.decoding_sent;
+            if emit {
+                state.decoding_sent = true;
+            }
+            emit
+        };
+        assert!(!second);
     }
 }

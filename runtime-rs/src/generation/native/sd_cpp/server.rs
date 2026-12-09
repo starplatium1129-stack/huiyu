@@ -526,17 +526,17 @@ pub(super) fn cuda_device(backend: &str) -> Option<CudaDevice> {
 }
 
 #[cfg(windows)]
-pub(super) fn cuda_vram_bytes(backend: &str) -> Option<u64> {
+pub(crate) fn cuda_vram_bytes(backend: &str) -> Option<u64> {
     cuda_device(backend).map(|device| device.vram_bytes)
 }
 
 #[cfg(not(windows))]
-pub(super) fn cuda_vram_bytes(_backend: &str) -> Option<u64> {
+pub(crate) fn cuda_vram_bytes(_backend: &str) -> Option<u64> {
     None
 }
 
 #[cfg(windows)]
-pub(super) fn cuda_free_bytes(backend: &str) -> Option<u64> {
+pub(crate) fn cuda_free_bytes(backend: &str) -> Option<u64> {
     use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
     use std::ffi::{c_char, c_void};
 
@@ -574,7 +574,7 @@ pub(super) fn cuda_free_bytes(backend: &str) -> Option<u64> {
 }
 
 #[cfg(not(windows))]
-pub(super) fn cuda_free_bytes(_backend: &str) -> Option<u64> { None }
+pub(crate) fn cuda_free_bytes(_backend: &str) -> Option<u64> { None }
 
 pub(super) fn should_use_anima_int8(spec: &Value, backend: &str, _has_loras: bool) -> bool {
     // Prepacked ConvRot H256 INT8 weights (`--linear-type dit=i8`, without global `--type q8_0`)

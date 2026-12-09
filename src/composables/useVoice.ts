@@ -3,6 +3,7 @@ import {
 } from '../utils/stream.ts'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
+import { VoicePcmStream } from './voicePcmStream.ts'
 import { createVoicePlaybackEngine, type SynthesizedClip } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
@@ -51,7 +52,6 @@ export function useVoice(options: {
   // 首句在句末累计 8 字即可放行，减少开场白首句等待延迟。
   const sentenceBuffer = new SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 8 })
   let session = 0, controller: AbortController | null = null
-  let translateChain: Promise<PreparedSentence | null> = Promise.resolve(null)
   let synthChain: Promise<void> = Promise.resolve()
   let pending = 0
   let turn: VoiceTurn | null = null, _lastEmotion = 'neutral', _neutralStreak = 0
@@ -87,7 +87,7 @@ export function useVoice(options: {
     if (!meta.voice) return
     if (enabled()) engine.ensureAudioContext(); session++
     controller = new AbortController()
-    sentenceBuffer.reset(); translateChain = Promise.resolve(null); synthChain = Promise.resolve()
+    sentenceBuffer.reset(); synthChain = Promise.resolve()
     const initialEmotion = meta.emotion?.trim().toLowerCase() || ''
     pending = 0
     turn = {
@@ -139,10 +139,14 @@ export function useVoice(options: {
   function enqueue(sentence: string, meta: VoiceTurn, directJapanese = false) {
     const sess = meta.session
     if (sess !== session || !controller) return
-    const signal = controller.signal; pending++; if (!engine.isPlaying()) onStatus('语音合成中…'); notifyActivity()
-    const prepared = (translateChain = translateChain
-      .then(() => sess !== session || signal.aborted ? null : prepareSentence(sentence, meta, signal, directJapanese))
-      .catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)); return null }))
+    const signal = controller.signal
+    // Resolve dialogue text and emotion synchronously in arrival order so turn
+    // emotion locking stays strictly deterministic while translations run concurrently.
+    const resolved = resolveSentenceEmotion(sentence, meta)
+    if (!resolved) return
+    pending++; if (!engine.isPlaying()) onStatus('语音合成中…'); notifyActivity()
+    const prepared = translateResolvedSentence(resolved, meta, signal, directJapanese)
+      .catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)); return null })
     synthChain = synthChain.then(async () => {
       const req = await prepared
       if (!req || sess !== session || signal.aborted) return null
@@ -159,7 +163,7 @@ export function useVoice(options: {
       })
   }
 
-  async function prepareSentence(sourceText: string, meta: VoiceTurn, signal: AbortSignal, directJapanese: boolean): Promise<PreparedSentence | null> {
+  function resolveSentenceEmotion(sourceText: string, meta: VoiceTurn): { cleaned: string; emotion: string; lockedReference: string } | null {
     const dialogue = extractSpokenDialogue(sourceText)
     const cleaned = dialogue.text.replace(/[「」『』"""']/g, '').trim()
     if (!cleaned) return null
@@ -194,7 +198,16 @@ export function useVoice(options: {
     } else if (!meta.referenceEmotion) {
       meta.referenceEmotion = emotion
     }
-    const lockedReference = meta.referenceEmotion || emotion
+    return { cleaned, emotion, lockedReference: meta.referenceEmotion || emotion }
+  }
+
+  async function translateResolvedSentence(
+    resolved: { cleaned: string; emotion: string; lockedReference: string },
+    meta: VoiceTurn,
+    signal: AbortSignal,
+    directJapanese: boolean,
+  ): Promise<PreparedSentence | null> {
+    const { cleaned, emotion, lockedReference } = resolved
     const needsTranslate = !directJapanese && availability.value.needsTranslation !== false
     let translated = '', translationFailed = false
     if (needsTranslate) {
@@ -248,16 +261,13 @@ export function useVoice(options: {
     const url = await requestTts(request, meta)
     if (!availability.value.streamingPcm) return { url, emotion: request.emotion }
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
-    const pcm = await import('./voicePcmStream.ts').catch(() => null)
-    signal.throwIfAborted()
-    return { url, emotion: request.emotion,
-      ...(pcm ? { stream: new pcm.VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) } : {}) }
+    return { url, emotion: request.emotion, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
   }
 
   function stop(opts: { preserveMessageAudio?: boolean; silent?: boolean; preservePreparation?: boolean } = {}) {
     session++; controller?.abort(); controller = null; turn = null
     if (!opts.preservePreparation) preparation.cancelPreparation()
-    sentenceBuffer.reset(); translateChain = Promise.resolve(null); synthChain = Promise.resolve(); pending = 0
+    sentenceBuffer.reset(); synthChain = Promise.resolve(); pending = 0
     _lastEmotion = 'neutral'; _neutralStreak = 0
     engine.stopPlayback(opts)
     notifyActivity()

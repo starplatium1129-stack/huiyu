@@ -69,7 +69,7 @@ function mockCanvasRuntime(t: TestContext) {
   const mocks: Record<string, string> = {
     'api/client.ts': 'export class ApiClientError extends Error {} export const apiClient = { request: (...args) => globalThis.liveRenderRequest(...args) }',
     'application/artwork/taskResultIdentity.ts': 'export class AcceptedTaskTerminalError extends Error {}',
-    'platform/runtimeUrl.ts': 'export const runtimeResourceIdentity = () => "local", runtimeFetch = async () => new Response("preview", {headers: {"Content-Type":"image/png"}})',
+    'platform/runtimeUrl.ts': 'export const resolveRuntimeUrl = p => p, runtimeResourceIdentity = () => "local", runtimeFetch = async () => new Response("preview", {headers: {"Content-Type":"image/png"}})',
     'platform/imageMediaSession.ts': 'export const imageMediaSession = () => "studio"',
     'platform/desktop/runtime.ts': 'export const hasRuntimeTasks = () => true',
     'platform/desktop/workspaceMediaSource.ts': 'export const workspaceMediaSource = () => undefined, assertWorkspaceMediaAuthority = () => {}',

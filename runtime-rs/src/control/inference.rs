@@ -1,11 +1,61 @@
 
 use super::*;
-use crate::generation::native::Settings;
+use crate::generation::native::{
+    Settings,
+    sd_cpp::{cuda_free_bytes, cuda_vram_bytes},
+};
 use axum::{
     Extension, Json, Router, extract::Query,
     routing::{get, post},
 };
 use serde::Deserialize;
+
+const GIB: u64 = 1 << 30;
+// 16 GB cards report ~15.5-15.99 GiB via CUDA; 24 GB cards report ~23.5-24.0 GiB.
+const GPT_SOVITS_COEXIST_TOTAL_BYTES: u64 = 15 * GIB;
+const GPT_SOVITS_COEXIST_FREE_BYTES: u64 = 3 * GIB;
+const VOXCPM_COEXIST_TOTAL_BYTES: u64 = 22 * GIB;
+const VOXCPM_COEXIST_FREE_BYTES: u64 = 6 * GIB;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum VoiceCoexistKind {
+    /// Local GPT-SoVITS (~1.5-2.5 GiB FP16 VRAM).
+    GptSoVits,
+    /// Local VoxCPM2 (~4-5 GiB VRAM).
+    VoxCpm2,
+}
+
+impl VoiceCoexistKind {
+    fn min_total_vram(self) -> u64 {
+        match self {
+            Self::GptSoVits => GPT_SOVITS_COEXIST_TOTAL_BYTES,
+            Self::VoxCpm2 => VOXCPM_COEXIST_TOTAL_BYTES,
+        }
+    }
+
+    fn min_free_vram(self) -> u64 {
+        match self {
+            Self::GptSoVits => GPT_SOVITS_COEXIST_FREE_BYTES,
+            Self::VoxCpm2 => VOXCPM_COEXIST_FREE_BYTES,
+        }
+    }
+}
+
+fn voice_coexist_total_ok(kind: VoiceCoexistKind, total_vram: Option<u64>) -> bool {
+    total_vram.is_some_and(|total| total >= kind.min_total_vram())
+}
+
+fn voice_coexist_launch_ok(
+    kind: VoiceCoexistKind,
+    total_vram: Option<u64>,
+    free_vram: Option<u64>,
+    worker_ready: bool,
+) -> bool {
+    if !voice_coexist_total_ok(kind, total_vram) {
+        return false;
+    }
+    worker_ready || free_vram.is_some_and(|free| free >= kind.min_free_vram())
+}
 
 pub(super) fn routes() -> Router<crate::AppState> {
     Router::new()
@@ -43,13 +93,56 @@ impl ControlService {
         Ok(None)
     }
 
+    pub(super) fn can_coexist_voice_with_sd_cpp(
+        &self,
+        kind: VoiceCoexistKind,
+        worker_ready: bool,
+    ) -> bool {
+        if self
+            .active_inference()
+            .ok()
+            .is_none_or(|settings| settings.engine != "native")
+        {
+            return false;
+        }
+        voice_coexist_launch_ok(
+            kind,
+            cuda_vram_bytes("cuda0"),
+            cuda_free_bytes("cuda0"),
+            worker_ready,
+        )
+    }
+
+    pub(super) fn can_keep_voice_for_sd_cpp_image(&self) -> bool {
+        let total = cuda_vram_bytes("cuda0");
+        if self.voice.voxcpm_ready() {
+            return voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, total);
+        }
+        if self.voice.native_ready() {
+            return voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, total);
+        }
+        if self.voice.voxcpm_selected() {
+            return voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, total);
+        }
+        if self.voice.native_selected() {
+            return voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, total);
+        }
+        false
+    }
+
     pub(crate) async fn native_voice_handoff(
         self: &Arc<Self>,
+        kind: VoiceCoexistKind,
+        worker_ready: bool,
     ) -> Result<(
         Option<tokio::sync::OwnedSemaphorePermit>,
         tokio::sync::OwnedMutexGuard<()>,
     )> {
-        let drawing = self.native_chat_handoff().await?;
+        let drawing = if self.can_coexist_voice_with_sd_cpp(kind, worker_ready) {
+            None
+        } else {
+            self.native_chat_handoff().await?
+        };
         let comfy = self.comfy_action.clone().lock_owned().await;
         self.confirm_comfy_stopped_for_voice().await?;
         Ok((drawing, comfy))
@@ -59,11 +152,16 @@ impl ControlService {
         &self,
         cancel: &tokio_util::sync::CancellationToken,
         native_only: bool,
-    ) -> Result<()> {
+        allow_voice_coexist: bool,
+    ) -> Result<bool> {
         if cancel.is_cancelled() || self.shutdown.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
-        self.voice.retire_native().await?;
+        let voice_active = self.voice.native_ready() || self.voice.voxcpm_ready();
+        let keep_voice = allow_voice_coexist && self.can_keep_voice_for_sd_cpp_image();
+        if !keep_voice {
+            self.voice.retire_native().await?;
+        }
         self.stop_llama().await?;
         if !native_only || self.comfy_owned().await {
             self.stop_comfy_for_native().await?;
@@ -71,13 +169,21 @@ impl ControlService {
         if cancel.is_cancelled() || self.shutdown.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
-        Ok(())
+        Ok(keep_voice && voice_active)
+    }
+
+    pub(crate) async fn retire_voice_for_drawing_oom(&self) -> Result<()> {
+        self.voice.retire_native().await
     }
 
     pub(crate) async fn managed_gpu_idle_for_prewarm(&self) -> bool {
+        let total = cuda_vram_bytes("cuda0");
+        let voice_blocks = (self.voice.native_ready()
+            && !voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, total))
+            || (self.voice.voxcpm_ready()
+                && !voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, total));
         !self.shutdown.is_cancelled()
-            && !self.voice.native_ready()
-            && !self.voice.voxcpm_ready()
+            && !voice_blocks
             && !self.comfy_owned().await
             && self.llama_process.lock().await.as_ref().is_none_or(|process| process.exited().is_ok_and(|status| status.is_some()))
     }
@@ -556,5 +662,45 @@ mod tailscale {
             return None;
         }
         serde_json::from_slice(&output.stdout).ok()
+    }
+}
+
+#[cfg(test)]
+mod coexist_tests {
+    use super::*;
+
+    #[test]
+    fn gpt_sovits_coexists_on_16gb_and_above_only() {
+        // 8 GB and 12 GB cards stay exclusive.
+        assert!(!voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, None));
+        assert!(!voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, Some(8 * GIB)));
+        assert!(!voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, Some(12 * GIB)));
+        // 16 GB cards (e.g., 16376 MiB ≈ 15.99 GiB) and 24 GB+ cards allow coexistence.
+        assert!(voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, Some(16_376 * 1024 * 1024)));
+        assert!(voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, Some(24 * GIB)));
+    }
+
+    #[test]
+    fn voxcpm2_coexists_on_24gb_and_above_only() {
+        assert!(!voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, Some(16_376 * 1024 * 1024)));
+        assert!(voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, Some(24 * GIB)));
+        assert!(voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, Some(32 * GIB)));
+    }
+
+    #[test]
+    fn voice_cold_start_requires_live_free_vram_headroom() {
+        let gpu_16g = Some(16_376 * 1024 * 1024);
+        // Cold start with plenty of free VRAM -> coexist.
+        assert!(voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, Some(5 * GIB), false));
+        // Cold start when sd.cpp left < 3 GiB free -> fall back to handoff.
+        assert!(!voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, Some(2 * GIB), false));
+        assert!(!voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, None, false));
+        // Already-warm GPT-SoVITS worker stays coexistent even if free VRAM is tight.
+        assert!(voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, Some(2 * GIB), true));
+
+        let gpu_24g = Some(24 * GIB);
+        assert!(voice_coexist_launch_ok(VoiceCoexistKind::VoxCpm2, gpu_24g, Some(6 * GIB), false));
+        assert!(!voice_coexist_launch_ok(VoiceCoexistKind::VoxCpm2, gpu_24g, Some(4 * GIB), false));
+        assert!(voice_coexist_launch_ok(VoiceCoexistKind::VoxCpm2, gpu_24g, Some(4 * GIB), true));
     }
 }

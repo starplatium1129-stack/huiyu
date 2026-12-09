@@ -432,7 +432,7 @@ pub(in crate::images) async fn status(
             guard = snapshot.lock() => guard,
         };
         if let Some((at, settings, cached)) = snapshot.as_ref()
-            && at.elapsed() < Duration::from_secs(3)
+            && at.elapsed() < Duration::from_secs(15)
             && *settings == runtime
         {
             cached.clone()

@@ -301,6 +301,7 @@ async fn settle(
     let archive_code = state.code.clone();
     drop(state);
     job.notify.notify_waiters();
+    job.bump_events();
     jobs::notify_settled(job);
     if let Some(archive) = inner.archive_for(job) {
         archive
@@ -326,6 +327,7 @@ async fn cancelled(job: &Job) {
     state.permit.take();
     drop(state);
     job.notify.notify_waiters();
+    job.bump_events();
     jobs::notify_settled(job);
 }
 pub(super) async fn cancel(inner: Arc<Inner>, job: Arc<Job>) -> Result<()> {
@@ -340,6 +342,7 @@ pub(super) async fn cancel(inner: Arc<Inner>, job: Arc<Job>) -> Result<()> {
         jobs::discard_output(&job).await;
         snapshots::remove(&inner, &job.id).await;
         job.notify.notify_waiters();
+    job.bump_events();
         jobs::notify_settled(&job);
         return Ok(());
     }

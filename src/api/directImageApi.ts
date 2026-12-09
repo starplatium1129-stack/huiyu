@@ -1,6 +1,6 @@
 import { apiClient, ApiClientError, type ApiClient } from './client'
 import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIdentity'
-import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { AnimaPublicJob } from '@/types/anima'
 
 type DirectImageFamily = 'anima' | 'krea2' | 'qwen' | 'keyframe' | 'moss' | 'manga'
@@ -33,17 +33,113 @@ function pause(ms: number, signal: AbortSignal): Promise<void> {
   })
 }
 
+function handleDirectImageJobState(
+  job: AnimaPublicJob,
+  id: string,
+  update?: (job: AnimaPublicJob) => void,
+): (AnimaPublicJob & { resultUrl: string }) | null {
+  update?.(job)
+  if (job.status === 'failed' || job.status === 'cancelled') {
+    if (job.upstreamSettled !== true || job.unknown !== false)
+      throw new ApiClientError('上游接收或终止状态尚未确认，请核对原请求；不会重复生成。', { kind: 'network', code: 'IMAGE_JOB_OUTCOME_UNKNOWN' })
+    throw new AcceptedTaskTerminalError(id, job.status, job.error || (job.status === 'failed' ? '图片生成失败' : '任务已取消'))
+  }
+  if (job.status === 'succeeded' && job.resultAvailable && job.resultUrl) return { ...job, resultUrl: job.resultUrl }
+  return null
+}
+
+function observeDirectImageJobSse(
+  family: DirectImageFamily,
+  id: string,
+  owner: string,
+  deadline: number,
+  signal: AbortSignal,
+  update?: (job: AnimaPublicJob) => void,
+  idleTimeoutMs = 35_000,
+): Promise<(AnimaPublicJob & { resultUrl: string }) | null> {
+  return new Promise((resolve, reject) => {
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) {
+      reject(new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' }))
+      return
+    }
+    let settled = false
+    let es: EventSource | null = null
+    let idleTimer: ReturnType<typeof setTimeout> | null = null
+    const armIdleWatchdog = () => {
+      if (idleTimer !== null) clearTimeout(idleTimer)
+      if (idleTimeoutMs <= 0) return
+      const left = deadline - Date.now()
+      if (left <= 0) return
+      // Bounded liveness: if neither data nor server ping arrives, degrade to adaptive polling.
+      idleTimer = setTimeout(() => finishResolve(null), Math.min(idleTimeoutMs, left))
+    }
+    const onPing = () => { if (!settled) armIdleWatchdog() }
+    const cleanup = () => {
+      clearTimeout(timer)
+      if (idleTimer !== null) { clearTimeout(idleTimer); idleTimer = null }
+      signal.removeEventListener('abort', onAbort)
+      if (es) {
+        if (typeof es.removeEventListener === 'function') es.removeEventListener('ping', onPing)
+        es.close()
+        es = null
+      }
+    }
+    const finishResolve = (value: (AnimaPublicJob & { resultUrl: string }) | null) => {
+      if (settled) return
+      settled = true; cleanup(); resolve(value)
+    }
+    const finishReject = (err: unknown) => {
+      if (settled) return
+      settled = true; cleanup(); reject(err)
+    }
+    const onAbort = () => finishReject(signal.reason)
+    const timer = setTimeout(() => finishReject(new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })), remaining)
+    signal.addEventListener('abort', onAbort, { once: true })
+    try {
+      es = new EventSource(resolveRuntimeUrl(`${jobPath(family, id)}/events`))
+    } catch {
+      finishResolve(null)
+      return
+    }
+    if (typeof es.addEventListener === 'function') es.addEventListener('ping', onPing)
+    armIdleWatchdog()
+    es.onmessage = (event: MessageEvent<string>) => {
+      armIdleWatchdog()
+      try {
+        signal.throwIfAborted()
+        assertDirectImageRuntime(owner)
+        const parsed = JSON.parse(event.data) as Record<string, unknown>
+        const job = imageJob(parsed, id)
+        const done = handleDirectImageJobState(job, id, update)
+        if (done) finishResolve(done)
+      } catch (err) {
+        finishReject(err)
+      }
+    }
+    // Any SSE disconnect/error gracefully falls back to the adaptive polling loop.
+    es.onerror = () => finishResolve(null)
+  })
+}
+
 /** Observe one accepted browser job. Submission, cancellation and result ownership stay with its caller. */
 export async function waitForDirectImageJob(family: DirectImageFamily, id: string, signal: AbortSignal, options: {
-  timeoutMs: number; client?: ApiClient; intervalMs?: number; immediate?: boolean
-  update?: (job: AnimaPublicJob) => void; reconnecting?: () => void
+  timeoutMs: number; client?: ApiClient; intervalMs?: number | (() => number); immediate?: boolean
+  update?: (job: AnimaPublicJob) => void; reconnecting?: () => void; sseIdleTimeoutMs?: number
 }): Promise<AnimaPublicJob & { resultUrl: string }> {
   const deadline = Date.now() + options.timeoutMs, owner = runtimeResourceIdentity()
   const client = options.client ?? apiClient
-  let immediate = options.immediate === true
+  if (!options.client && typeof EventSource === 'function') {
+    const sseResult = await observeDirectImageJobSse(family, id, owner, deadline, signal, options.update, options.sseIdleTimeoutMs)
+    if (sseResult) return sseResult
+  }
+  let immediate = options.immediate === true || (!options.client && typeof EventSource === 'function')
   for (;;) {
     signal.throwIfAborted()
-    if (!immediate) await pause(options.intervalMs ?? 1000, signal)
+    if (!immediate) {
+      const delay = typeof options.intervalMs === 'function' ? options.intervalMs() : (options.intervalMs ?? 1000)
+      await pause(delay, signal)
+    }
     immediate = false
     assertDirectImageRuntime(owner)
     if (Date.now() >= deadline) throw new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })
@@ -57,13 +153,8 @@ export async function waitForDirectImageJob(family: DirectImageFamily, id: strin
     signal.throwIfAborted()
     assertDirectImageRuntime(owner)
     const job = imageJob(data, id)
-    options.update?.(job)
-    if (job.status === 'failed' || job.status === 'cancelled') {
-      if (job.upstreamSettled !== true || job.unknown !== false)
-        throw new ApiClientError('上游接收或终止状态尚未确认，请核对原请求；不会重复生成。', { kind: 'network', code: 'IMAGE_JOB_OUTCOME_UNKNOWN' })
-      throw new AcceptedTaskTerminalError(id, job.status, job.error || (job.status === 'failed' ? '图片生成失败' : '任务已取消'))
-    }
-    if (job.status === 'succeeded' && job.resultAvailable && job.resultUrl) return { ...job, resultUrl: job.resultUrl }
+    const done = handleDirectImageJobState(job, id, options.update)
+    if (done) return done
   }
 }
 
@@ -135,7 +226,8 @@ function readReceipt<T extends object>(request: DirectRequest<T>, value: Record<
 export async function acceptDirectGenerationRequest<T extends object>(request: DirectRequest<T>, options: DirectRequestOptions): Promise<T> {
   const { signal } = options, client = options.client ?? apiClient, owner = runtimeResourceIdentity()
   const deadline = Date.now() + 150_000
-  let quickChecks = options.interactive ? 3 : 0
+  const confirmedDelays = options.interactive ? [40, 60, 80, 120, 200] : [40, 60, 100, 150, 250, 400]
+  let confirmedChecks = 0
   let data: Record<string, unknown> | undefined
   signal.throwIfAborted()
   if (!options.resume) {
@@ -158,10 +250,12 @@ export async function acceptDirectGenerationRequest<T extends object>(request: D
     }
     if (Date.now() >= deadline) throw new ApiClientError('接收状态尚未确认，请重新查询原请求；不会重复生成。', { kind: 'network', code: 'GENERATION_ACCEPTANCE_UNKNOWN' })
     if (data !== undefined || !options.resume) {
-      // Missing POST replies and network failures keep the normal backoff.
-      const quick = data !== undefined && quickChecks > 0
-      if (quick) quickChecks--
-      await pause(quick ? 80 : 1500, signal)
+      // Missing POST replies and network failures keep the normal 1500ms backoff.
+      // Confirmed pending receipts poll progressively fast so admission finishes in <50ms.
+      const delay = data !== undefined
+        ? (confirmedDelays[confirmedChecks++] ?? 1000)
+        : 1500
+      await pause(delay, signal)
     }
     try { data = await client.request<Record<string, unknown>>(request.receiptPath, { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 15_000 }) }
     catch (error) {

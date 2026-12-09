@@ -73,7 +73,7 @@ struct AudioCache {
 struct CachedAudio {
     bytes: Bytes,
     content_type: String,
-    pcm: Option<std::ops::Range<usize>>,
+    pcm: Option<(std::ops::Range<usize>, u32)>,
 }
 pub(super) struct Speech {
     settings: std::sync::RwLock<Arc<Settings>>,
@@ -222,7 +222,7 @@ impl Speech {
                 }
             })
         };
-        json!({"online": online, "available": available, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": settings.engine == Engine::VoxCpm2,
+        json!({"online": online, "available": available, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": matches!(settings.engine, Engine::VoxCpm2 | Engine::GptSoVits),
             "voices": voices_map(&configured), "voiceLabels": voice_labels, "voiceCatalogMap": voice_catalog_map, "activeVoice": voice, "queue": self.queue.status()})
     }
     pub async fn stream(&self, value: Validated, deadline: Deadline) -> Result<Response> {

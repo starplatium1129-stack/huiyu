@@ -45,11 +45,11 @@ use payload::{
     wan_tile_pixels,
 };
 pub(super) use prewarm::prewarm_sd_cpp;
+pub(crate) use server::{cuda_free_bytes, cuda_vram_bytes};
 pub(super) use server::{ReusePolicy, SdCppServer, ServerIdentity};
 use server::{
-    MossMemory, WeightPlacement, anima_activation_reserve, anima_minimum_vram, cuda_free_bytes,
-    cuda_vram_bytes, fit_anima_budget, moss_activation_reserve, should_use_anima_int8,
-    should_use_resident_vram, spawn_server,
+    MossMemory, WeightPlacement, anima_activation_reserve, anima_minimum_vram, fit_anima_budget,
+    moss_activation_reserve, should_use_anima_int8, should_use_resident_vram, spawn_server,
 };
 
 pub(super) async fn release_upscaler() {
@@ -73,6 +73,7 @@ async fn set_stage(job: &Job, stage: &str) {
                 state.progress_text = text;
             }
         }
+        job.bump_events();
         if let Some(hooks) = &job.hooks {
             hooks.progress_changed();
         }
@@ -93,6 +94,7 @@ async fn set_progress(job: &Arc<Job>, step: u64, total: u64, preview: Option<Str
             state.progress_text = format!("独立推理 {}/{}", step.min(total), total);
         }
     }
+    job.bump_events();
     if let Some(hooks) = &job.hooks {
         hooks.progress_changed();
     }

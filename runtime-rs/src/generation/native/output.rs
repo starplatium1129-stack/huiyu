@@ -239,7 +239,12 @@ pub(super) fn stage_text(event: &Value) -> Result<String> {
         Some("adapters") => "应用 LoRA",
         Some("encoding") => "编码提示词",
         Some("sampling") => "采样",
-        Some("decoding") => "解码生成内容",
+        Some("decoding") => {
+            if event.get("component").and_then(Value::as_str).is_none() {
+                return Ok("正在解码成片…".to_owned());
+            }
+            "正在解码成片"
+        }
         Some("upscaling") => "放大图像",
         Some("saving") => "保存生成内容",
         Some("manga_rewrite") => "Qwen 漫画重绘",

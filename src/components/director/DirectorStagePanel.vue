@@ -24,20 +24,20 @@
     <!-- 图片显现只由新生成结果驱动，画布与工具保持静止。 -->
     <Transition name="stage-swap">
       <section
-        v-if="!displayResultUrl || generationBusy || waitingForResult || failedResultUrl === displayResultUrl"
+        v-if="!displayResultUrl || generationBusy || showResultWait || failedResultUrl === displayResultUrl"
         class="stage-placeholder"
       :class="{
-        'is-generating': generationBusy || waitingForResult,
-        'is-awaiting-result': waitingForResult,
+        'is-generating': generationBusy || showResultWait,
+        'is-awaiting-result': showResultWait,
         'is-error': !generationBusy && !generation.needsReview && (!!generationError || Boolean(displayResultUrl && failedResultUrl === displayResultUrl)),
         'is-paused': generationStopped,
       }"
       aria-label="成片监看区"
     >
-      <CornerFrame v-if="!generationBusy && !waitingForResult" variant="editorial" />
+      <CornerFrame v-if="!generationBusy && !showResultWait" variant="editorial" />
       <div class="stage-message">
         <div class="stage-content" :class="{ 'is-covered': coveringResult }">
-        <template v-if="!generationBusy && !waitingForResult">
+        <template v-if="!generationBusy && !showResultWait">
         <DirectorSceneReference :size="canvasSize" />
         <div v-if="displayResultUrl && failedResultUrl === displayResultUrl" class="stage-idle" role="alert">
           <div class="stage-placeholder-title">成片加载失败</div>
@@ -163,7 +163,7 @@ import { useVisualActivity } from '@/composables/useVisualActivity'
 import { usePressRipple } from '@/composables/usePressRipple'
 import type { GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
-import { createDrawingPreviewQueue, DRAWING_IMPACT_MS } from '@/utils/drawingFeedback'
+import { createDrawingPreviewQueue, DRAWING_IMPACT_MS, DRAWING_RESULT_WAIT_DELAY_MS } from '@/utils/drawingFeedback'
 import { useInterrogate } from '@/composables/useInterrogate'
 import type { InterrogateResult, InterrogateSubjectMode } from '@/composables/useInterrogate'
 
@@ -273,7 +273,16 @@ watch(() => props.displayResultUrl, () => {
 async function decodeResult(event: Event) {
   const image = event.target as HTMLImageElement, url = props.displayResultUrl
   const current = () => resultImage.value === image && url === props.displayResultUrl
-  try { await image.decode() } catch { if (current()) onResultImageError(event); return }
+  if (typeof image.decode === 'function') {
+    try { await image.decode() }
+    catch {
+      // Graceful degradation: if decode rejects on an already-loaded bitmap, still reveal it.
+      if (!image.complete || image.naturalWidth <= 0) {
+        if (current()) onResultImageError(event)
+        return
+      }
+    }
+  }
   if (!current()) return
   resultAspect.value = image.naturalWidth / image.naturalHeight
   decodedSize.value = `${image.naturalWidth} × ${image.naturalHeight}`
@@ -292,9 +301,17 @@ watch([loadedResultUrl, () => props.resultRevealUrl], ([loaded, reveal]) => {
 })
 const waitingForResult = computed(() => retryingResult.value || Boolean(props.displayResultUrl
   && !props.inpaintCompareActive && loadedResultUrl.value !== props.displayResultUrl && failedResultUrl.value !== props.displayResultUrl))
+// Progressive disclosure: hold the "reading result" chrome briefly so pre-decoded blob swaps never flash.
+const showResultWait = ref(false)
+watch([waitingForResult, retryingResult], ([waiting, retrying], _, onCleanup) => {
+  if (!waiting) { showResultWait.value = false; return }
+  if (retrying) { showResultWait.value = true; return }
+  const timer = setTimeout(() => { showResultWait.value = true }, DRAWING_RESULT_WAIT_DELAY_MS)
+  onCleanup(() => clearTimeout(timer))
+}, { immediate: true, flush: 'sync' })
 const stopping = computed(() => props.generation.phase === 'cancelling')
 const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
-  : waitingForResult.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
+  : showResultWait.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
 const activityNeeded = computed(() => !stopping.value && !retryingResult.value && (props.generationBusy || waitingForResult.value))
 // Show the outer activity beam quickly; hold center particles longer so fast live previews do not flash them.
 const showActivity = ref(false)

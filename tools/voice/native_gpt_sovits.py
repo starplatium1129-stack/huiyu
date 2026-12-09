@@ -42,7 +42,7 @@ def main() -> None:
                 request = json.loads(line)
                 request_id = request.get("id")
                 operation = request.get("op")
-                if not isinstance(request_id, str) or operation not in ("prepare", "synthesize"):
+                if not isinstance(request_id, str) or operation not in ("prepare", "synthesize", "synthesize_stream"):
                     raise ValueError("语音请求格式无效")
                 gpt = Path(request["gpt"])
                 sovits = Path(request["sovits"])
@@ -83,6 +83,50 @@ def main() -> None:
                     engine.init_vits_weights(str(sovits))
                     engine.init_t2s_weights(str(gpt))
                     active = (str(gpt), str(sovits))
+
+                if operation == "synthesize_stream":
+                    import numpy as np
+
+                    stream_payload = dict(request["payload"])
+                    stream_payload["streaming_mode"] = True
+                    stream_payload["return_fragment"] = False
+                    stream_payload["fixed_length_chunk"] = True
+                    generator = engine.run(stream_payload)
+                    total_bytes = 0
+                    try:
+                        for rate, samples in generator:
+                            arr = np.asarray(samples)
+                            if arr.ndim > 1:
+                                arr = arr[:, 0] if arr.shape[1] <= arr.shape[0] else arr[0]
+                            if arr.size == 0:
+                                continue
+                            if np.issubdtype(arr.dtype, np.floating):
+                                if not np.isfinite(arr).all():
+                                    raise RuntimeError("语音模型生成了无效采样")
+                                pcm = np.clip(arr, -1.0, 1.0)
+                                pcm_bytes = (pcm * 32767.0).astype("<i2").tobytes()
+                            else:
+                                pcm_bytes = arr.astype("<i2").tobytes()
+                            if not pcm_bytes:
+                                continue
+                            total_bytes += len(pcm_bytes)
+                            if total_bytes > 128 * 1024 * 1024:
+                                raise RuntimeError("生成的语音超过大小上限")
+                            chunk_header = {
+                                "id": request_id,
+                                "event": "chunk",
+                                "rate": int(rate),
+                                "bytes": len(pcm_bytes),
+                            }
+                            output.write(json.dumps(chunk_header, ensure_ascii=False).encode("utf-8") + b"\n")
+                            output.write(pcm_bytes)
+                    finally:
+                        generator.close()
+                    if total_bytes == 0:
+                        raise RuntimeError("语音模型未生成有效音频")
+                    done_header = {"id": request_id, "event": "done", "bytes": 0}
+                    output.write(json.dumps(done_header, ensure_ascii=False).encode("utf-8") + b"\n")
+                    continue
 
                 audio = b""
                 if operation == "synthesize":

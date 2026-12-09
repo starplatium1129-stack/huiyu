@@ -1,13 +1,13 @@
 use std::ops::Range;
 
-pub(super) fn finish(bytes: &mut [u8]) -> Option<(Range<usize>, bool)> {
-    let (data, pcm, _) = inspect(bytes, false)?;
+pub(super) fn finish(bytes: &mut [u8]) -> Option<(Range<usize>, Option<u32>)> {
+    let (data, pcm_rate, _) = inspect(bytes, false)?;
     let length = bytes.len();
     bytes[4..8].copy_from_slice(&((length - 8) as u32).to_le_bytes());
     // Streaming placeholders use the admitted data range, excluding any trailing
     // metadata chunks that still belong to the complete RIFF length above.
     bytes[data.start - 4..data.start].copy_from_slice(&(data.len() as u32).to_le_bytes());
-    Some((data, pcm))
+    Some((data, pcm_rate))
 }
 
 // A completed HTTP body can still contain a truncated WAV. Accept the empty
@@ -22,7 +22,7 @@ pub(crate) fn pcm_video_frames(bytes: &[u8], fps: u64) -> Option<u64> {
     Some((data.len() as u64).checked_mul(fps)?.div_ceil(bytes_per_second as u64))
 }
 
-fn inspect(bytes: &[u8], require_pcm: bool) -> Option<(Range<usize>, bool, usize)> {
+fn inspect(bytes: &[u8], require_pcm: bool) -> Option<(Range<usize>, Option<u32>, usize)> {
     if bytes.len() < 44 || &bytes[..4] != b"RIFF" || &bytes[8..12] != b"WAVE" {
         return None;
     }
@@ -72,17 +72,18 @@ fn inspect(bytes: &[u8], require_pcm: bool) -> Option<(Range<usize>, bool, usize
             {
                 return None;
             }
-            format = Some((
-                align,
-                encoding == 1 && channels == 1 && rate == 48000 && bits == 16,
-                byte_rate,
-            ));
+            let pcm_rate = (encoding == 1
+                && channels == 1
+                && bits == 16
+                && (8000..=96000).contains(&rate))
+            .then_some(rate as u32);
+            format = Some((align, pcm_rate, byte_rate));
         } else if tag == b"data" {
-            let (align, pcm, byte_rate) = format?;
+            let (align, pcm_rate, byte_rate) = format?;
             if size == 0 || size % align != 0 || data.is_some() {
                 return None;
             }
-            data = Some((start..end, pcm, byte_rate));
+            data = Some((start..end, pcm_rate, byte_rate));
         }
         offset = end.checked_add(size % 2)?;
     }

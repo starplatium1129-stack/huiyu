@@ -109,7 +109,7 @@ impl Launch {
             context["linear_type"] = json!("dit=i8");
         }
         if identity.placement != WeightPlacement::Disk || identity.int8_fused {
-            context["conditioning_cache_size"] = json!(4);
+            context["conditioning_cache_size"] = json!(16);
         }
         if identity.backend.starts_with("cuda")
             && super::server::should_use_sage_attn(&identity.model_id)
@@ -374,6 +374,9 @@ impl Client {
         }))?;
         let pipe = &mut self.pipe;
         let map = self.shm.as_ref().unwrap();
+        let pass_started = Instant::now();
+        let mut decoding_started: Option<Instant> = None;
+        let mut preview_frames_sent: u64 = 0;
         let work = async {
             pipe.write_all(&request).await?;
             loop {
@@ -386,17 +389,40 @@ impl Client {
                         let mut jpeg = vec![0; preview];
                         pipe.read_exact(&mut jpeg).await?;
                         if let Some(job) = job {
-                            let url = (!jpeg.is_empty())
-                                .then(|| format!("data:image/jpeg;base64,{}", B64.encode(&jpeg)));
+                            let url = (!jpeg.is_empty()).then(|| {
+                                preview_frames_sent += 1;
+                                format!("data:image/jpeg;base64,{}", B64.encode(&jpeg))
+                            });
                             set_progress(job, step, total, url).await;
                         }
                     }
                     Event::Decoding => {
+                        decoding_started.get_or_insert_with(Instant::now);
                         if let Some(job) = job {
                             set_stage(job, "decoding").await;
                         }
                     }
-                    Event::Complete { recipe } => return Ok(Some(recipe)),
+                    Event::Complete { recipe } => {
+                        if let Some(job) = job {
+                            let now = Instant::now();
+                            let (sampling_ms, vae_decode_ms) = match decoding_started {
+                                Some(dec) => (
+                                    dec.saturating_duration_since(pass_started).as_millis() as u64,
+                                    now.saturating_duration_since(dec).as_millis() as u64,
+                                ),
+                                None => (
+                                    now.saturating_duration_since(pass_started).as_millis() as u64,
+                                    0,
+                                ),
+                            };
+                            let mut state = job.state.lock().await;
+                            let meta = Arc::make_mut(&mut state.metadata);
+                            meta["postStepTiming"]["samplingMs"] = json!(sampling_ms);
+                            meta["postStepTiming"]["vaeDecodeMs"] = json!(vae_decode_ms);
+                            meta["postStepTiming"]["previewFramesSent"] = json!(preview_frames_sent);
+                        }
+                        return Ok(Some(recipe));
+                    }
                     Event::Cancelled => return Ok(None),
                     Event::Failure(detail) => return Err(io::Error::other(detail)),
                     _ => return Err(invalid()),

@@ -5,7 +5,7 @@ use super::{
     translation::Translation,
 };
 use crate::{
-    control::ControlService,
+    control::{ControlService, VoiceCoexistKind},
     error::{ApiError, Result},
     processes::{OwnedProcess, Processes},
 };
@@ -83,9 +83,17 @@ impl From<&Settings> for NativePaths {
     }
 }
 
+pub(super) struct NativePcmStream {
+    pub sample_rate: u32,
+    pub first_chunk: Bytes,
+    pub rest: tokio::sync::mpsc::Receiver<std::io::Result<Bytes>>,
+    pub complete: Arc<AtomicBool>,
+    pub cancel: CancellationToken,
+}
+
 pub(super) struct Native {
     paths: RwLock<NativePaths>,
-    worker: tokio::sync::Mutex<Option<Worker>>,
+    worker: Arc<tokio::sync::Mutex<Option<Worker>>>,
     translation: Arc<Translation>,
     control: RwLock<Weak<ControlService>>,
     processes: Arc<Processes>,
@@ -102,7 +110,7 @@ impl Native {
     ) -> Arc<Self> {
         Arc::new(Self {
             paths: RwLock::new(NativePaths::from(settings)),
-            worker: tokio::sync::Mutex::new(None),
+            worker: Arc::new(tokio::sync::Mutex::new(None)),
             translation,
             control: RwLock::new(Weak::new()),
             processes: Arc::default(),
@@ -249,7 +257,9 @@ impl Native {
             .unwrap()
             .upgrade()
             .ok_or_else(unavailable)?;
-        let (drawing, comfy) = control.native_voice_handoff().await?;
+        let (drawing, comfy) = control
+            .native_voice_handoff(VoiceCoexistKind::GptSoVits, self.ready())
+            .await?;
         let mut slot = self.worker.lock().await;
         if self.cancel.is_cancelled() {
             return Err(cancelled());
@@ -373,6 +383,212 @@ impl Native {
         }
     }
 
+    pub async fn start_stream(
+        self: &Arc<Self>,
+        value: &Validated,
+        permit: Permit,
+        deadline: Deadline,
+    ) -> Result<NativePcmStream> {
+        if self.cancel.is_cancelled() {
+            return Err(cancelled());
+        }
+        if self.failed_release.load(Ordering::Acquire) {
+            return Err(release_error());
+        }
+        let translation = self.translation.handoff_to_native(deadline).await?;
+        let control = self
+            .control
+            .read()
+            .unwrap()
+            .upgrade()
+            .ok_or_else(unavailable)?;
+        let (drawing, comfy) = control
+            .native_voice_handoff(VoiceCoexistKind::GptSoVits, self.ready())
+            .await?;
+        let mut slot = self.worker.clone().lock_owned().await;
+        if self.cancel.is_cancelled() {
+            return Err(cancelled());
+        }
+        if self.failed_release.load(Ordering::Acquire) {
+            return Err(release_error());
+        }
+        let mut worker = match slot.take() {
+            Some(worker) => match worker.process.exited() {
+                Ok(None) => worker,
+                Ok(Some(_)) => {
+                    if worker.process.stop().await.is_err() {
+                        self.failed_release.store(true, Ordering::Release);
+                        return Err(release_error());
+                    }
+                    self.spawn()?
+                }
+                Err(_) => {
+                    self.failed_release.store(true, Ordering::Release);
+                    return Err(release_error());
+                }
+            },
+            None => self.spawn()?,
+        };
+        worker.idle.cancel();
+        *worker.lifetime.operation.lock().unwrap() = Some(InFlight {
+            _voice: permit.serial.clone(),
+            _translation: translation,
+            _drawing: drawing,
+            _comfy: comfy,
+        });
+        let id = uuid::Uuid::new_v4().to_string();
+        let input = json!({
+            "id": id,
+            "op": "synthesize_stream",
+            "gpt": value.profile.gpt_weights_path,
+            "sovits": value.profile.sovits_weights_path,
+            "payload": value.payload,
+        });
+        let read_first = async {
+            let mut bytes = serde_json::to_vec(&input)?;
+            bytes.push(b'\n');
+            worker.input.write_all(&bytes).await?;
+            worker.input.flush().await?;
+            let reply = read_worker_header(&mut worker.output, &id).await?;
+            if reply["event"] != "chunk" {
+                return Err(protocol_error());
+            }
+            let rate = reply["rate"]
+                .as_u64()
+                .filter(|r| (8000..=96000).contains(r))
+                .ok_or_else(protocol_error)? as u32;
+            let length = reply["bytes"]
+                .as_u64()
+                .filter(|n| *n > 0 && *n <= AUDIO_LIMIT as u64 && *n % 2 == 0)
+                .ok_or_else(protocol_error)? as usize;
+            let mut first = vec![0u8; length];
+            worker.output.read_exact(&mut first).await?;
+            Ok((rate, Bytes::from(first)))
+        };
+        let first_result = tokio::select! {
+            biased;
+            _ = self.cancel.cancelled() => Err(cancelled()),
+            result = tokio::time::timeout_at(deadline, read_first) => result.map_err(|_| speech_timeout())?,
+        };
+        let (sample_rate, first_chunk) = match first_result {
+            Ok(pair) => pair,
+            Err(error) => {
+                if worker.process.stop().await.is_err() {
+                    self.failed_release.store(true, Ordering::Release);
+                    return Err(release_error());
+                }
+                return Err(error);
+            }
+        };
+        let (tx, rx) = tokio::sync::mpsc::channel(8);
+        let complete = Arc::new(AtomicBool::new(false));
+        let producer_complete = complete.clone();
+        let stream_cancel = self.cancel.child_token();
+        let worker_cancel = stream_cancel.clone();
+        let owner = self.clone();
+        let first_len = first_chunk.len();
+        tokio::spawn(async move {
+            let _permit = permit;
+            let mut total_bytes = first_len;
+            let mut finished_cleanly = false;
+            loop {
+                let next_frame = tokio::select! {
+                    biased;
+                    _ = worker_cancel.cancelled() => break,
+                    _ = tokio::time::sleep_until(deadline) => {
+                        let _ = tx.try_send(Err(std::io::Error::new(
+                            std::io::ErrorKind::TimedOut,
+                            "Audio response timed out",
+                        )));
+                        break;
+                    }
+                    header = read_worker_header(&mut worker.output, &id) => header,
+                };
+                let reply = match next_frame {
+                    Ok(reply) => reply,
+                    Err(err) => {
+                        let _ = tx.try_send(Err(std::io::Error::other(err.message)));
+                        break;
+                    }
+                };
+                if reply["event"] == "done" {
+                    finished_cleanly = true;
+                    break;
+                }
+                if reply["event"] != "chunk" {
+                    let _ = tx.try_send(Err(std::io::Error::other("无效语音流帧")));
+                    break;
+                }
+                let Some(length) = reply["bytes"]
+                    .as_u64()
+                    .filter(|n| *n > 0 && *n % 2 == 0)
+                    .map(|n| n as usize)
+                else {
+                    let _ = tx.try_send(Err(std::io::Error::other("无效语音分片长度")));
+                    break;
+                };
+                if total_bytes.saturating_add(length) > AUDIO_LIMIT {
+                    let _ = tx.try_send(Err(std::io::Error::other("生成的语音超过大小上限")));
+                    break;
+                }
+                total_bytes += length;
+                let mut buf = vec![0u8; length];
+                let read_ok = tokio::select! {
+                    biased;
+                    _ = worker_cancel.cancelled() => false,
+                    _ = tokio::time::sleep_until(deadline) => false,
+                    res = worker.output.read_exact(&mut buf) => res.is_ok(),
+                };
+                if !read_ok {
+                    break;
+                }
+                let sent = tokio::select! {
+                    biased;
+                    _ = worker_cancel.cancelled() => false,
+                    _ = tokio::time::sleep_until(deadline) => false,
+                    res = tx.send(Ok(Bytes::from(buf))) => res.is_ok(),
+                };
+                if !sent {
+                    break;
+                }
+            }
+            if finished_cleanly {
+                worker.lifetime.operation.lock().unwrap().take();
+                worker.ready.store(true, Ordering::Release);
+                worker.idle = CancellationToken::new();
+                let idle = worker.idle.clone();
+                *slot = Some(worker);
+                drop(slot);
+                producer_complete.store(true, Ordering::Release);
+                let idle_owner = owner.clone();
+                owner.tasks.spawn(async move {
+                    tokio::select! {
+                        _ = idle.cancelled() => return,
+                        _ = idle_owner.cancel.cancelled() => return,
+                        _ = tokio::time::sleep(Duration::from_secs(600)) => {}
+                    }
+                    let mut slot = idle_owner.worker.lock().await;
+                    if !idle.is_cancelled() {
+                        if let Some(worker) = slot.take()
+                            && worker.process.stop().await.is_err()
+                        {
+                            idle_owner.failed_release.store(true, Ordering::Release);
+                        }
+                    }
+                });
+            } else if worker.process.stop().await.is_err() {
+                owner.failed_release.store(true, Ordering::Release);
+            }
+        });
+        Ok(NativePcmStream {
+            sample_rate,
+            first_chunk,
+            rest: rx,
+            complete,
+            cancel: stream_cancel,
+        })
+    }
+
     pub async fn retire(self: &Arc<Self>, idle: Arc<OwnedSemaphorePermit>) -> Result<()> {
         let owner = self.clone();
         // Keep voice admission until the process has exited, even if its caller
@@ -407,6 +623,42 @@ impl Native {
         self.tasks.close();
         self.tasks.wait().await;
     }
+}
+
+async fn read_worker_header(output: &mut BufReader<ChildStdout>, expected_id: &str) -> Result<Value> {
+    let mut header = Vec::new();
+    let size = output.take(16385).read_until(b'\n', &mut header).await?;
+    if size == 0 {
+        return Err(ApiError::new(
+            502,
+            "TTS_WORKER_EXITED",
+            "本机语音进程提前退出",
+        ));
+    }
+    if size > 16384 || header.last() != Some(&b'\n') {
+        return Err(protocol_error());
+    }
+    let reply: Value = serde_json::from_slice(&header).map_err(|_| protocol_error())?;
+    if reply["id"] != expected_id {
+        return Err(protocol_error());
+    }
+    if reply["event"] == "error" {
+        if reply["code"] == "TTS_OUT_OF_MEMORY" {
+            return Err(ApiError::new(
+                503,
+                "TTS_OUT_OF_MEMORY",
+                "本机语音可用内存不足",
+            ));
+        }
+        return Err(ApiError::new(
+            502,
+            "TTS_FAILED",
+            reply["message"]
+                .as_str()
+                .unwrap_or("语音模型加载或生成失败"),
+        ));
+    }
+    Ok(reply)
 }
 
 fn unavailable() -> ApiError {

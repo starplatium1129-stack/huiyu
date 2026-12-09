@@ -50,20 +50,173 @@ impl Speech {
         mut value: Validated,
         deadline: Deadline,
     ) -> Result<Response> {
-        if value.settings.engine != Engine::VoxCpm2 {
-            return Err(ApiError::new(
-                409,
-                "TTS_STREAM_UNAVAILABLE",
-                "当前语音引擎未提供 PCM 分片",
-            ));
-        }
         let key = self.cache_key(&value);
         if let Some(response) = self.cached_response(&key, true) {
             return Ok(response);
         }
-        value.payload["streaming_mode"] = true.into();
-        value.payload["media_type"] = "raw".into();
-        self.stream_inner(value, key, true, deadline).await
+        match value.settings.engine {
+            Engine::VoxCpm2 => {
+                value.payload["streaming_mode"] = true.into();
+                value.payload["media_type"] = "raw".into();
+                self.stream_inner(value, key, true, deadline).await
+            }
+            Engine::GptSoVits => {
+                // Mode 3 enables token-level fixed-length chunking (~420ms TTFB vs ~1.8s full WAV).
+                value.payload["streaming_mode"] = 3.into();
+                value.payload["media_type"] = "raw".into();
+                self.stream_inner(value, key, true, deadline).await
+            }
+            Engine::GptSoVitsNative => self.stream_native_pcm(value, key, deadline).await,
+            _ => Err(ApiError::new(
+                409,
+                "TTS_STREAM_UNAVAILABLE",
+                "当前语音引擎未提供 PCM 分片",
+            )),
+        }
+    }
+
+    async fn stream_native_pcm(
+        self: &Arc<Self>,
+        value: Validated,
+        cache_key: String,
+        deadline: Deadline,
+    ) -> Result<Response> {
+        let permit = self
+            .queue
+            .enter(
+                self.queue.reserve()?,
+                &self.cancel,
+                deadline,
+                speech_timeout,
+            )
+            .await?;
+        if let Some(mut response) = self.cached_response(&cache_key, true) {
+            response.headers_mut().insert(
+                "x-voice-queue-wait",
+                permit.wait_ms.to_string().parse().unwrap(),
+            );
+            response
+                .headers_mut()
+                .insert("x-accel-buffering", HeaderValue::from_static("no"));
+            return Ok(response);
+        }
+        let wait = permit.wait_ms;
+        self.voxcpm.retire().await?;
+        let native_stream = self.native.start_stream(&value, permit, deadline).await?;
+        *self.active.lock().unwrap() = super::Active {
+            voice: value.voice.clone(),
+            ..Default::default()
+        };
+        let sample_rate = native_stream.sample_rate;
+        let first_chunk = native_stream.first_chunk;
+        let mut rest = native_stream.rest;
+        let native_complete = native_stream.complete;
+        let cancel = native_stream.cancel;
+        let body_cancel = cancel.clone().drop_guard();
+        let (send, receive) = tokio::sync::mpsc::channel(8);
+        let complete = Arc::new(AtomicBool::new(false));
+        let producer_complete = complete.clone();
+        let cache = self.cache.clone();
+        tokio::spawn(async move {
+            let mut captured = super::super::payload::pcm_wave_header(sample_rate);
+            captured.extend_from_slice(&first_chunk);
+            if send.send(Ok(first_chunk)).await.is_err() {
+                cancel.cancel();
+                return;
+            }
+            loop {
+                let chunk = tokio::select! {
+                    biased;
+                    _ = cancel.cancelled() => break,
+                    _ = tokio::time::sleep_until(deadline) => {
+                        let _ = send.try_send(Err(std::io::Error::new(
+                            std::io::ErrorKind::TimedOut,
+                            "Audio response timed out",
+                        )));
+                        break;
+                    }
+                    chunk = rest.recv() => chunk,
+                };
+                let Some(chunk) = chunk else {
+                    if !native_complete.load(Ordering::Acquire) || Deadline::now() >= deadline {
+                        break;
+                    }
+                    if let Some((data, pcm_rate)) = wave::finish(&mut captured)
+                        && !send.is_closed()
+                    {
+                        Self::remember_into(
+                            &cache,
+                            cache_key,
+                            CachedAudio {
+                                bytes: Bytes::from(captured.into_boxed_slice()),
+                                content_type: "audio/wav".into(),
+                                pcm: pcm_rate.map(|rate| (data, rate)),
+                            },
+                            &cancel,
+                            deadline,
+                        );
+                    }
+                    producer_complete.store(true, Ordering::Release);
+                    break;
+                };
+                let failed = chunk.is_err();
+                if let Ok(bytes) = &chunk {
+                    if captured.len().saturating_add(bytes.len()) > AUDIO_LIMIT {
+                        break;
+                    }
+                    captured.extend_from_slice(bytes);
+                }
+                let sent = tokio::select! {
+                    biased;
+                    _ = cancel.cancelled() => false,
+                    _ = tokio::time::sleep_until(deadline) => false,
+                    res = send.send(chunk) => res.is_ok(),
+                };
+                if failed || !sent {
+                    cancel.cancel();
+                    break;
+                }
+            }
+        });
+        let stream = futures_util::stream::unfold(
+            (receive, body_cancel, complete, false),
+            |(mut receive, cancel, complete, ended)| async move {
+                if let Some(chunk) = receive.recv().await {
+                    Some((chunk, (receive, cancel, complete, ended)))
+                } else if !ended && !complete.load(Ordering::Acquire) {
+                    Some((
+                        Err(std::io::Error::new(
+                            std::io::ErrorKind::UnexpectedEof,
+                            "Audio stream was interrupted",
+                        )),
+                        (receive, cancel, complete, true),
+                    ))
+                } else {
+                    None
+                }
+            },
+        );
+        let mut response = Body::from_stream(stream).into_response();
+        response
+            .headers_mut()
+            .insert("content-type", HeaderValue::from_static("audio/pcm"));
+        response.headers_mut().insert(
+            "x-audio-sample-rate",
+            sample_rate.to_string().parse().unwrap(),
+        );
+        response
+            .headers_mut()
+            .insert("x-audio-channels", HeaderValue::from_static("1"));
+        response
+            .headers_mut()
+            .insert("x-audio-format", HeaderValue::from_static("pcm_s16le"));
+        response
+            .headers_mut()
+            .insert("x-voice-queue-wait", wait.to_string().parse().unwrap());
+        response
+            .headers_mut()
+            .insert("x-accel-buffering", HeaderValue::from_static("no"));
+        Ok(response)
     }
     pub(super) async fn stream_inner(
         &self,
@@ -99,30 +252,58 @@ impl Speech {
             .get("content-type")
             .cloned()
             .unwrap_or(HeaderValue::from_static("audio/wav"));
-        if raw_pcm
-            && (mime.to_str().ok() != Some("audio/pcm")
-                || response
+        let pcm_rate: u32 = if raw_pcm {
+            if value.settings.engine == Engine::VoxCpm2 {
+                if mime.to_str().ok() != Some("audio/pcm")
+                    || response
+                        .headers()
+                        .get("x-audio-sample-rate")
+                        .and_then(|h| h.to_str().ok())
+                        != Some("48000")
+                    || response
+                        .headers()
+                        .get("x-audio-channels")
+                        .and_then(|h| h.to_str().ok())
+                        != Some("1")
+                    || response
+                        .headers()
+                        .get("x-audio-format")
+                        .and_then(|h| h.to_str().ok())
+                        != Some("pcm_s16le")
+                {
+                    return Err(ApiError::new(
+                        502,
+                        "TTS_INVALID_AUDIO",
+                        "VoxCPM2 未返回 PCM 分片",
+                    ));
+                }
+                48000
+            } else {
+                // GPT-SoVITS HTTP API returns audio/raw (or audio/pcm) s16le mono at 32000 Hz.
+                let ct = mime
+                    .to_str()
+                    .ok()
+                    .and_then(|s| s.split(';').next())
+                    .map(str::trim)
+                    .unwrap_or("");
+                if !matches!(ct, "audio/raw" | "audio/pcm" | "application/octet-stream") {
+                    return Err(ApiError::new(
+                        502,
+                        "TTS_INVALID_AUDIO",
+                        "GPT-SoVITS 未返回流式 PCM 分片",
+                    ));
+                }
+                response
                     .headers()
                     .get("x-audio-sample-rate")
                     .and_then(|h| h.to_str().ok())
-                    != Some("48000")
-                || response
-                    .headers()
-                    .get("x-audio-channels")
-                    .and_then(|h| h.to_str().ok())
-                    != Some("1")
-                || response
-                    .headers()
-                    .get("x-audio-format")
-                    .and_then(|h| h.to_str().ok())
-                    != Some("pcm_s16le"))
-        {
-            return Err(ApiError::new(
-                502,
-                "TTS_INVALID_AUDIO",
-                "VoxCPM2 未返回 PCM 分片",
-            ));
-        }
+                    .and_then(|s| s.parse::<u32>().ok())
+                    .filter(|r| (8000..=96000).contains(r))
+                    .unwrap_or(32000)
+            }
+        } else {
+            48000
+        };
         let wait = permit.wait_ms;
         let cancel = self.cancel.child_token();
         let body_cancel = cancel.clone().drop_guard();
@@ -148,7 +329,7 @@ impl Speech {
             let mut upstream = response.bytes_stream();
             // Reserve the WAV header up front, then keep each PCM sample only once.
             let mut captured = if raw_pcm {
-                Some(super::super::payload::pcm_wave_header(48000))
+                Some(super::super::payload::pcm_wave_header(pcm_rate))
             } else if capture_wave {
                 Some(Vec::new())
             } else {
@@ -172,7 +353,7 @@ impl Speech {
                     if raw_pcm && finished.is_none() {
                         break;
                     }
-                    if let Some((data, pcm)) = finished
+                    if let Some((data, pcm_rate)) = finished
                         && !send.is_closed()
                     {
                         // A body drop cancels this child token. The cache lock also
@@ -183,7 +364,7 @@ impl Speech {
                             CachedAudio {
                                 bytes: Bytes::from(captured.take().unwrap().into_boxed_slice()),
                                 content_type: "audio/wav".into(),
-                                pcm: pcm.then_some(data),
+                                pcm: pcm_rate.map(|rate| (data, rate)),
                             },
                             &cancel,
                             deadline,
@@ -242,17 +423,22 @@ impl Speech {
             },
         );
         let mut response = Body::from_stream(stream).into_response();
-        response.headers_mut().insert("content-type", mime);
         if raw_pcm {
             response
                 .headers_mut()
-                .insert("x-audio-sample-rate", HeaderValue::from_static("48000"));
+                .insert("content-type", HeaderValue::from_static("audio/pcm"));
+            response.headers_mut().insert(
+                "x-audio-sample-rate",
+                pcm_rate.to_string().parse().unwrap(),
+            );
             response
                 .headers_mut()
                 .insert("x-audio-channels", HeaderValue::from_static("1"));
             response
                 .headers_mut()
                 .insert("x-audio-format", HeaderValue::from_static("pcm_s16le"));
+        } else {
+            response.headers_mut().insert("content-type", mime);
         }
         response
             .headers_mut()
@@ -265,18 +451,20 @@ impl Speech {
     pub(super) fn cached_response(&self, key: &str, raw_pcm: bool) -> Option<Response> {
         let audio = self.cached_audio(key)?;
         let mut response = if raw_pcm {
-            let data = audio.pcm?;
-            (
+            let (data, rate) = audio.pcm?;
+            let mut resp = (
                 [
                     ("content-type", "audio/pcm"),
-                    ("x-audio-sample-rate", "48000"),
                     ("x-audio-channels", "1"),
                     ("x-audio-format", "pcm_s16le"),
                     ("x-tts-cache", "hit"),
                 ],
                 audio.bytes.slice(data),
             )
-                .into_response()
+                .into_response();
+            resp.headers_mut()
+                .insert("x-audio-sample-rate", rate.to_string().parse().unwrap());
+            resp
         } else {
             let mut resp = ([("x-tts-cache", "hit")], audio.bytes).into_response();
             if let Ok(ct) = HeaderValue::from_str(&audio.content_type) {

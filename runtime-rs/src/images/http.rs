@@ -36,6 +36,10 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
                 get(get_job).delete(cancel),
             )
             .route(
+                &format!("/api/{family}/jobs/{{id}}/events"),
+                get(job_events),
+            )
+            .route(
                 &format!("/api/{family}/requests/{{key}}"),
                 get(request_status).delete(cancel_request),
             )
@@ -229,6 +233,84 @@ async fn get_job(
         StatusCode::OK,
         guest.is_some(),
     )
+}
+async fn job_events(
+    State(state): State<AppState>,
+    Extension(http): Extension<Arc<Http>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    OriginalUri(uri): OriginalUri,
+    Path(id): Path<String>,
+    Query(query): Query<HashMap<String, String>>,
+    headers: HeaderMap,
+    guest: Option<Extension<crate::guest_share::Guest>>,
+) -> Response {
+    if let Err(err) = state.host.check_running() {
+        return err.into_response();
+    }
+    let owner = generation::request_owner(&headers, peer, &query);
+    let fam = family(&uri);
+    let is_guest = guest.is_some();
+    let sub = match http.service.subscribe_job(&id, &owner, fam).await {
+        Ok(Some(sub)) => sub,
+        Ok(None) => {
+            return ApiError::new(501, "SSE_UNSUPPORTED", "当前远端模式暂不支持实时事件推送")
+                .into_response();
+        }
+        Err(err) => return err.into_response(),
+    };
+    let stream = futures_util::stream::unfold((sub, true, false), move |(mut sub, first, done)| async move {
+        if done {
+            return None;
+        }
+        if !first && !sub.changed().await {
+            return None;
+        }
+        let Ok(job) = sub.snapshot().await else {
+            return None;
+        };
+        let terminal = matches!(
+            job.get("status").and_then(Value::as_str),
+            Some("succeeded" | "failed" | "cancelled")
+        );
+        let mut envelope = json!({ "ok": true, "job": job });
+        if is_guest {
+            if let Some(obj) = envelope["job"].as_object_mut() {
+                obj.retain(|key, _| {
+                    matches!(
+                        key.as_str(),
+                        "id" | "status"
+                            | "resultAvailable"
+                            | "resultUrl"
+                            | "resultBytes"
+                            | "seed"
+                            | "progress"
+                            | "upstreamSettled"
+                            | "unknown"
+                    )
+                });
+                if obj.get("status").is_some_and(|s| s == "failed") {
+                    obj.insert("error".into(), json!("房主的出图服务未能完成，请让房主检查出图状态。"));
+                }
+            }
+        }
+        let data = serde_json::to_string(&envelope).unwrap_or_else(|_| "{}".into());
+        let event = axum::response::sse::Event::default().data(data);
+        Some((Ok::<_, std::convert::Infallible>(event), (sub, false, terminal)))
+    });
+    let mut resp = axum::response::Sse::new(stream)
+        .keep_alive(
+            axum::response::sse::KeepAlive::new()
+                .interval(std::time::Duration::from_secs(15))
+                .event(axum::response::sse::Event::default().event("ping").data("1")),
+        )
+        .into_response();
+    resp.headers_mut()
+        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    resp.headers_mut().insert(
+        header::HeaderName::from_static("x-accel-buffering"),
+        HeaderValue::from_static("no"),
+    );
+    resp
 }
 async fn request_status(
     State(state): State<AppState>,

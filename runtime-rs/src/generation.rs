@@ -143,7 +143,13 @@ struct Job {
     state: Mutex<JobState>,
     collection: Mutex<()>,
     notify: Notify,
+    events: tokio::sync::watch::Sender<u64>,
     hooks: Option<Arc<dyn ExecutionHooks>>,
+}
+impl Job {
+    pub(crate) fn bump_events(&self) {
+        self.events.send_modify(|rev| *rev = rev.wrapping_add(1));
+    }
 }
 struct Lost {
     owner: String,
@@ -181,6 +187,19 @@ impl JobState {
     fn release_capacity(&mut self) {
         self.permit.take();
         self.gpu.take();
+    }
+}
+
+pub(crate) struct JobEvents {
+    job: Arc<Job>,
+    rx: tokio::sync::watch::Receiver<u64>,
+}
+impl JobEvents {
+    pub(crate) async fn snapshot(&self) -> Result<Value> {
+        jobs::public(&self.job).await
+    }
+    pub(crate) async fn changed(&mut self) -> bool {
+        self.rx.changed().await.is_ok()
     }
 }
 
@@ -309,6 +328,16 @@ impl Service {
             }
             Err(error) => Err(error),
         }
+    }
+    pub(crate) async fn subscribe_image_job(
+        &self,
+        id: &str,
+        owner: &str,
+        family: &str,
+    ) -> Result<JobEvents> {
+        let job = jobs::find_scoped(&self.inner, id, owner, false, Some(family)).await?;
+        let rx = job.events.subscribe();
+        Ok(JobEvents { job, rx })
     }
     pub(crate) async fn image_jobs_batch(
         &self,

@@ -90,6 +90,7 @@ pub(super) fn create(
         }),
         collection: Mutex::new(()),
         notify: Notify::new(),
+        events: tokio::sync::watch::channel(0).0,
         hooks,
     })
 }
@@ -306,6 +307,7 @@ pub(super) async fn fail(job: &Job, error: ApiError, unknown: bool) {
     }
     drop(state);
     job.notify.notify_waiters();
+    job.bump_events();
     if !unknown {
         notify_settled(job);
     }
@@ -408,6 +410,7 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, mut output: Outp
     }
     drop(_publication);
     job.notify.notify_waiters();
+    job.bump_events();
     if collected {
         snapshots::remove(inner, &job.id).await;
         notify_settled(job);
@@ -479,6 +482,7 @@ async fn try_collect(inner: &Inner, job: &Job) -> bool {
     let complete = !state.collection_pending;
     drop(state);
     job.notify.notify_waiters();
+    job.bump_events();
     // The collect hook has committed. Filesystem cleanup only needs the
     // collection claim, so status and progress reads can already proceed.
     if complete {

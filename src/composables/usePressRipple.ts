@@ -89,15 +89,84 @@ export function usePressRipple(enabled: () => boolean = () => true) {
   }
 }
 
+/**
+ * 瞬时冲击帧（Impact Frame）+ 顿帧（Hitstop）：
+ * - 仅使用 GPU 合成属性（transform / opacity），严守动效合成器铁律；
+ * - 在 prefers-reduced-motion、隐藏标签页或无 WAAPI 环境下静默优雅降级。
+ */
+export function playImpactFrame(target: HTMLElement, options: { hitstopMs?: number; flashMs?: number } = {}): void {
+  if (typeof document === 'undefined' || document.hidden || prefersReducedMotion() || typeof target.animate !== 'function') return
+  const hitstopMs = Math.max(0, options.hitstopMs ?? 36)
+  const flashMs = Math.max(0, options.flashMs ?? 58)
+  // Hitstop：极短顿帧锁定在微压峰值再干脆弹回，提供物理击中感。
+  if (hitstopMs > 0) {
+    target.animate(
+      [
+        { transform: 'scale(0.968)', offset: 0 },
+        { transform: 'scale(0.968)', offset: 0.32 },
+        { transform: 'scale(1.012)', offset: 0.72 },
+        { transform: 'scale(1)', offset: 1 },
+      ],
+      { duration: Math.max(110, hitstopMs * 3.2), easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    )
+  }
+  // Impact Frame：一帧极短的高对比高光闪烁覆盖层（纯 opacity + transform）。
+  if (flashMs > 0) {
+    const flash = document.createElement('span')
+    flash.className = 'studio-press-ripple-surface'
+    flash.setAttribute('aria-hidden', 'true')
+    Object.assign(flash.style, {
+      background: 'currentColor',
+      opacity: '0',
+      pointerEvents: 'none',
+    })
+    const anim = flash.animate(
+      [
+        { opacity: 0.22, transform: 'scale(0.99)' },
+        { opacity: 0.16, transform: 'scale(1)', offset: 0.45 },
+        { opacity: 0, transform: 'scale(1.01)' },
+      ],
+      { duration: flashMs, easing: 'ease-out' },
+    )
+    target.append(flash)
+    const cleanup = () => {
+      anim.onfinish = anim.oncancel = null
+      flash.remove()
+    }
+    anim.onfinish = anim.oncancel = cleanup
+  }
+}
+
 /** One delegated listener per desktop window; locally styled actions keep their own effect. */
 export function installActionPressFeedback() {
   const ripple = createPressRipple()
+  const selector = 'button:is(.btn-primary,.btn-danger):not(.studio-press-ripple)'
+  // Perceived Latency：pointerdown 阶段立刻给轻微预压反馈，不等 click 抬手。
+  function pointerDown(event: PointerEvent) {
+    if (event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return
+    if (document.hidden || prefersReducedMotion()) return
+    const button = event.target.closest<HTMLButtonElement>(selector)
+    if (!button || button.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]') || typeof button.animate !== 'function') return
+    button.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(0.976)' }],
+      { duration: 48, easing: 'ease-out' },
+    )
+  }
   function click(event: MouseEvent) {
     if (event.defaultPrevented || !(event.target instanceof Element)) return
-    const button = event.target.closest<HTMLButtonElement>('button:is(.btn-primary,.btn-danger):not(.studio-press-ripple)')
-    if (button) ripple.play(event, button)
+    const button = event.target.closest<HTMLButtonElement>(selector)
+    if (!button) return
+    ripple.play(event, button)
+    if (!button.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]')) {
+      playImpactFrame(button)
+    }
   }
   ripple.start()
+  document.addEventListener('pointerdown', pointerDown, true)
   document.addEventListener('click', click, true)
-  return () => { document.removeEventListener('click', click, true); ripple.stop() }
+  return () => {
+    document.removeEventListener('pointerdown', pointerDown, true)
+    document.removeEventListener('click', click, true)
+    ripple.stop()
+  }
 }

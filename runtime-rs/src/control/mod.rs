@@ -3,6 +3,7 @@ mod comfy;
 use probe::hardware;
 mod http;
 mod inference;
+pub(crate) use inference::VoiceCoexistKind;
 mod inference_setup;
 mod llama;
 mod native_setup;

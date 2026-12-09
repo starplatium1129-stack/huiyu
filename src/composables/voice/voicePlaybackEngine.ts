@@ -273,14 +273,27 @@ export function createVoicePlaybackEngine(options: {
     }
     if (item.stream && audioContext && analyser) {
       const stream = item.stream
+      let streamStarted = false
+      let degradedToFull = false
       currentPcm = stream; observeStream(item)
       cancelPlayback = () => stream.cancel()
       onStatus('语音合成中…'); notifyActivity()
       void stream.play(audioContext, analyser, () => {
         if (sess !== getSession() || currentPcm !== stream) return
+        streamStarted = true
         onExpression(item.emotion); onSpeaking(true, item.mid); onStatus('播放中…'); startLipSync()
       }).catch(e => {
         if (sess !== getSession() || currentPcm !== stream || isAbortError(e)) return
+        // Graceful degradation: if PCM streaming fails before any audio has played,
+        // fall back transparently to whole-clip WAV playback once.
+        if (!streamStarted && item.url && item.retryLeft !== 0) {
+          degradedToFull = true
+          if (item.recorded && !item.recorded.url && messageAudio.get(item.mid)?.includes(item.recorded)) {
+            item.recorded.url = item.url
+          }
+          queue.unshift({ ...item, stream: undefined, audio: undefined, retryLeft: 0 })
+          return
+        }
         // Retain a manual whole-clip retry, never the incomplete PCM data.
         if (item.recorded && !item.recorded.url && messageAudio.get(item.mid)?.includes(item.recorded)) {
           item.recorded.url = item.url
@@ -290,7 +303,7 @@ export function createVoicePlaybackEngine(options: {
         .finally(() => {
           if (sess !== getSession() || currentPcm !== stream) return
           currentPcm = null; playing = false; cancelPlayback = null
-          if (!queue.length) { onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '') }
+          if (!queue.length && !degradedToFull) { onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '') }
           pump(sess); prefetch(); notifyActivity()
         })
       prefetch(); return

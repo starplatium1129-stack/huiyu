@@ -64,9 +64,16 @@ async fn pass(
         }
         Err(err) => return Err(err),
     };
+    let lease_started = Instant::now();
     server.verify_leases(cancel).await?;
+    let verify_leases_ms = lease_started.elapsed().as_millis() as u64;
     server.completed += 1;
     server.last_image_at = Some(Instant::now());
+    {
+        let mut state = job.state.lock().await;
+        let meta = Arc::make_mut(&mut state.metadata);
+        meta["postStepTiming"]["verifyLeasesMs"] = serde_json::json!(verify_leases_ms);
+    }
     Ok(output)
 }
 
@@ -249,10 +256,11 @@ pub(in super::super) async fn execute(
     };
     set_stage(job, "saving").await;
     let token = cancel.clone();
-    let bytes = tokio::task::spawn_blocking(move || {
+    let (bytes, postprocess_ms, png_encode_ms) = tokio::task::spawn_blocking(move || {
         if token.is_cancelled() {
             return Err(closed());
         }
+        let post_started = Instant::now();
         if check_moss && moss_rgb_corrupted(&result.image) {
             return Err(ApiError::new(
                 502,
@@ -260,12 +268,24 @@ pub(in super::super) async fn execute(
                 "MOSS 图像输出异常，正在切换安全模式重试。",
             ));
         }
-        png(finish(result, composite.as_deref(), sharpening, &token)?)
+        let finished = finish(result, composite.as_deref(), sharpening, &token)?;
+        let postprocess_ms = post_started.elapsed().as_millis() as u64;
+        let encode_started = Instant::now();
+        let bytes = png(finished)?;
+        let png_encode_ms = encode_started.elapsed().as_millis() as u64;
+        Ok((bytes, postprocess_ms, png_encode_ms))
     })
     .await
     .map_err(|_| protocol_error())??;
     if cancel.is_cancelled() {
         return Err(closed());
+    }
+    {
+        let mut state = job.state.lock().await;
+        let meta = Arc::make_mut(&mut state.metadata);
+        meta["postStepTiming"]["postprocessMs"] = serde_json::json!(postprocess_ms);
+        meta["postStepTiming"]["pngEncodeMs"] = serde_json::json!(png_encode_ms);
+        meta["postStepTiming"]["pngBytes"] = serde_json::json!(bytes.len());
     }
     Ok((observation, sharpening, Some((bytes, "sd-cpp-shm-v1"))))
 }

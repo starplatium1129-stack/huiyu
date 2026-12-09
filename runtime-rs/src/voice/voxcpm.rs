@@ -3,7 +3,7 @@ use super::{
     queue::{cancelled, speech_timeout},
 };
 use crate::{
-    control::ControlService,
+    control::{ControlService, VoiceCoexistKind},
     error::{ApiError, Result},
     processes::{OwnedProcess, Processes},
     upstream::HealthProbes,
@@ -250,7 +250,11 @@ impl VoxCpm {
         let control = self.control.read().unwrap().upgrade();
         // Keep the GPU handoff through startup, including when another engine is the desktop default.
         let _handoff = match control {
-            Some(control) => Some(control.native_voice_handoff().await?),
+            Some(control) => Some(
+                control
+                    .native_voice_handoff(VoiceCoexistKind::VoxCpm2, false)
+                    .await?,
+            ),
             None => None,
         };
 

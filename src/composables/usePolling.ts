@@ -24,6 +24,10 @@ interface UsePollingOptions {
   paused?: () => boolean
   /** start 时是否立即 tick 一次（默认 true） */
   immediate?: boolean
+  /** 单次 tick 活性超时（毫秒，默认 0 不启用）；超时后自动释放槽位防止死锁 */
+  tickTimeoutMs?: number
+  /** tick 异常或超时时的优雅降级回调；不会中止后续轮询周期 */
+  onError?: (error: unknown) => void
 }
 
 interface UsePollingHandle {
@@ -36,26 +40,51 @@ interface UsePollingHandle {
 
 export function usePolling(options: UsePollingOptions): UsePollingHandle {
   // 使用当前全局环境的定时器，启动与清理始终配对。
-  const g = (typeof window !== 'undefined' ? window : globalThis) as unknown as Pick<typeof window, 'setInterval' | 'clearInterval'>
+  const g = (typeof window !== 'undefined' ? window : globalThis) as unknown as Pick<typeof window, 'setInterval' | 'clearInterval' | 'setTimeout' | 'clearTimeout'>
   const immediate = options.immediate !== false
   const intervalMs = options.intervalMs
+  const tickTimeoutMs = options.tickTimeoutMs && options.tickTimeoutMs > 0 ? options.tickTimeoutMs : 0
 
   let timer: number | null = null
   let generation = 0
-  let inFlight = false
+  let inFlightGeneration: number | null = null
   const active: Ref<boolean> = ref(false)
 
+  function isCurrentInFlight(): boolean {
+    return inFlightGeneration === generation
+  }
+
   async function runTick(): Promise<void> {
-    if (!active.value || inFlight || options.paused?.()) return
+    if (!active.value || isCurrentInFlight() || options.paused?.()) return
     const currentGeneration = generation
-    inFlight = true
+    inFlightGeneration = currentGeneration
+    let timeoutHandle: number | null = null
+    let timedOut = false
     try {
-      const verdict = await options.tick()
-      if (verdict === false && currentGeneration === generation && active.value) {
+      const work = Promise.resolve().then(() => options.tick())
+      const verdict = tickTimeoutMs > 0
+        ? await Promise.race([
+            work,
+            new Promise<void>((_, reject) => {
+              timeoutHandle = g.setTimeout(() => {
+                timedOut = true
+                // 超时后递增代次，确保迟到的旧 tick 无法再写入/中止新周期（Linearizability + Liveness）。
+                if (generation === currentGeneration) generation += 1
+                if (inFlightGeneration === currentGeneration) inFlightGeneration = null
+                reject(new Error(`Polling tick timed out after ${tickTimeoutMs}ms`))
+              }, tickTimeoutMs)
+            }),
+          ])
+        : await work
+      if (!timedOut && verdict === false && currentGeneration === generation && active.value) {
         stop()
       }
+    } catch (error) {
+      // 单次 tick 异常或超时优雅降级，不破坏后续轮询活性。
+      options.onError?.(error)
     } finally {
-      inFlight = false
+      if (timeoutHandle !== null) g.clearTimeout(timeoutHandle)
+      if (inFlightGeneration === currentGeneration) inFlightGeneration = null
     }
   }
 
@@ -67,11 +96,12 @@ export function usePolling(options: UsePollingOptions): UsePollingHandle {
     // 但不排程；paused 翻回 false 后由 sync() 续跑。
     if (options.paused && options.paused()) return
     timer = g.setInterval(() => { void runTick() }, intervalMs)
-    if (immediate && !inFlight) void runTick()
+    if (immediate && !isCurrentInFlight()) void runTick()
   }
 
   function stop(): void {
     generation += 1
+    inFlightGeneration = null
     active.value = false
     if (timer !== null) g.clearInterval(timer)
     timer = null
@@ -86,7 +116,7 @@ export function usePolling(options: UsePollingOptions): UsePollingHandle {
       timer = null
     } else if (!shouldPause && timer === null) {
       timer = g.setInterval(() => { void runTick() }, intervalMs)
-      if (!inFlight) void runTick()
+      if (!isCurrentInFlight()) void runTick()
     }
   }
 

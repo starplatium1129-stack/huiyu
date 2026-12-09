@@ -95,14 +95,14 @@ impl Speech {
             }
             let bytes = Bytes::from(bytes.into_boxed_slice());
             remaining(deadline, Duration::MAX, speech_timeout)?;
-            if let Some((data, pcm)) = finished {
+            if let Some((data, pcm_rate)) = finished {
                 Self::remember_into(
                     &self.cache,
                     key.to_owned(),
                     CachedAudio {
                         bytes: bytes.clone(),
                         content_type: content_type.clone(),
-                        pcm: pcm.then_some(data),
+                        pcm: pcm_rate.map(|rate| (data, rate)),
                     },
                     &self.cancel,
                     deadline,

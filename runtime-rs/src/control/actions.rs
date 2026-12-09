@@ -394,7 +394,10 @@ impl ControlService {
                             service.active_inference()?.validate_image_files().await?;
                         }
                         service.chat.release_strata_for_drawing(&service.shutdown).await?;
-                        service.service_action(ServiceKind::Voice, false, &op).await?;
+                        let keep_voice = native_drawing && service.can_keep_voice_for_sd_cpp_image();
+                        if !keep_voice {
+                            service.service_action(ServiceKind::Voice, false, &op).await?;
+                        }
                         service.stage(&op, 1);
                         service.stop_llama().await?;
                         if service.runtime_setting("ollamaHost").is_string()
@@ -434,7 +437,16 @@ impl ControlService {
                                 service.log("尚未导入本地 GPT-SoVITS 环境或声线配置，仍可进入聊天并在「语音配置」切换系统朗读");
                             }
                         } else {
-                            let _handoff = service.native_chat_handoff().await?;
+                            let keep_drawing = engine == "voxcpm2"
+                                && service.can_coexist_voice_with_sd_cpp(
+                                    VoiceCoexistKind::VoxCpm2,
+                                    service.voice.voxcpm_ready(),
+                                );
+                            let _handoff = if keep_drawing {
+                                None
+                            } else {
+                                service.native_chat_handoff().await?
+                            };
                             service.release_comfy_models().await?;
                             service.stage(&op, 1);
                             let dir = if engine == "voxcpm2" { "VoxCPM" } else { "GPT-SoVITS" };

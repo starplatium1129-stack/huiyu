@@ -68,6 +68,8 @@ function pauseToast(t: ToastItem) {
 
 function resumeToast(t: ToastItem) {
   if (!t.timer && t.remaining > 0 && !coveredIds.has(t.id)) {
+    // 带内联动作（如「撤销」）的提示恢复倒计时时保留 Coyote Time 宽容窗口，避免移开瞬间消失点空。
+    if (t.action && t.remaining < 450) t.remaining = 450
     t.startedAt = Date.now()
     t.timer = setTimeout(() => dismiss(t.id), t.remaining)
   }

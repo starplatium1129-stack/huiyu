@@ -2,6 +2,7 @@
 import { defineAsyncComponent, defineComponent, onActivated, onDeactivated, onMounted, onBeforeUnmount, ref, watch } from "vue"
 import { TooltipRoot, TooltipTrigger, injectTooltipRootContext } from "reka-ui"
 import { useModalPortalHost } from '@/composables/useModalPortalHost'
+import { useCoyoteHover } from '@/composables/useCoyoteHover'
 
 const StudioTooltipContent = defineAsyncComponent(() => import('./StudioTooltipContent.vue'))
 
@@ -93,8 +94,19 @@ function dispatchToChild(type: string, e?: PointerEvent | FocusEvent) {
   child.dispatchEvent(ev)
 }
 
+let lastLeaveEvent: PointerEvent | undefined
+const anchorCoyote = useCoyoteHover({
+  leaveDelayMs: 110,
+  onLeave: () => {
+    const event = lastLeaveEvent
+    lastLeaveEvent = undefined
+    dispatchToChild("pointerleave", event)
+  },
+})
+
 function onAnchorPointerMove(e: PointerEvent) {
   if (!props.anchor) return
+  anchorCoyote.enter()
   if (e.target === anchorEl.value || hasDisabledChild.value) {
     dispatchToChild("pointermove", e)
   }
@@ -102,11 +114,13 @@ function onAnchorPointerMove(e: PointerEvent) {
 
 function onAnchorPointerLeave(e: PointerEvent) {
   if (!props.anchor) return
-  dispatchToChild("pointerleave", e)
+  lastLeaveEvent = e
+  anchorCoyote.leave()
 }
 
 function onAnchorPointerDown(e: PointerEvent) {
   if (!props.anchor) return
+  anchorCoyote.cancel()
   if (e.target === anchorEl.value || hasDisabledChild.value) {
     dispatchToChild("pointerdown", e)
   }

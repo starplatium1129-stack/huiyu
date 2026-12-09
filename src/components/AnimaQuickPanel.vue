@@ -142,6 +142,18 @@ function onHiresScaleKeydown(event: KeyboardEvent) {
   const group = event.currentTarget as HTMLElement | null
   group?.querySelector<HTMLButtonElement>(`button[data-scale="${next}"]`)?.focus()
 }
+const cacheSummaryPill = computed(() => {
+  if (teaCache.value) return `${cacheName.value} · ${cacheThreshold.value}`
+  return isSdCppModel.value && props.state.family === 'anima' ? '关闭 · 零损全步' : '关闭'
+})
+const promptSummaryPill = computed(() => {
+  const pos = props.state.prompt.trim().length
+  const neg = capabilities.value.negative ? props.state.negative.trim().length : 0
+  if (pos === 0 && neg === 0) return '未填写'
+  if (capabilities.value.negative && neg > 0) return `正 ${pos} / 负 ${neg} 字`
+  return `正向 ${pos} 字`
+})
+const hasLoraOptions = computed(() => props.state.loras.length > 0)
 function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) }) }
 </script>
 
@@ -152,7 +164,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
        <p v-if="capabilities.promptFormat === 'natural-language'" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>Krea 2</strong> · 自然语言生成，无角色 LoRA</p>
         <p v-else-if="selectedLora?.preview" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>实验预览</strong> · 此 LoRA 为实验版</p>
 
-       <div v-if="capabilities.lora && !noLoraMode && !studioLoraDisabled" class="anima-lora-group">
+       <div v-if="capabilities.lora && !noLoraMode && !studioLoraDisabled && hasLoraOptions" class="anima-lora-group">
         <div class="anima-field anima-form-field">
           <label :for="idOf('lora')">角色 LoRA</label>
           <StudioSelect :id="idOf('lora')" v-model="loraId" label="角色 LoRA" :disabled="busy"
@@ -298,7 +310,12 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         </button>
       </div>
 
-      <details class="anima-prompt-details"><StudioDisclosureSummary>查看底层提示词</StudioDisclosureSummary><div data-disclosure-content>
+      <details class="anima-prompt-details">
+        <StudioDisclosureSummary>
+          <span>查看底层提示词</span>
+          <span class="anima-summary-pill">{{ promptSummaryPill }}</span>
+        </StudioDisclosureSummary>
+        <div data-disclosure-content>
       <label :for="idOf('prompt')" class="anima-label">正向提示词</label>
       <textarea :id="idOf('prompt')" :value="state.prompt" rows="4" class="input anima-textarea" readonly spellcheck="false" autocorrect="off"></textarea>
 

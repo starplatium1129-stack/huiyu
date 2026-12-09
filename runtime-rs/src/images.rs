@@ -333,6 +333,19 @@ impl Service {
         }
         self.backend.image_job(id, owner, family).await
     }
+    pub(crate) async fn subscribe_job(
+        &self,
+        id: &str,
+        owner: &str,
+        family: &str,
+    ) -> Result<Option<generation::JobEvents>> {
+        if self.remote.is_some() {
+            return Ok(None);
+        }
+        Ok(Some(
+            self.backend.subscribe_image_job(id, owner, family).await?,
+        ))
+    }
     pub(crate) async fn get_jobs_batch(
         &self,
         items: &[(String, String)],

@@ -6,10 +6,14 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
     };
     let control = inner.control.read().unwrap().upgrade();
     let manga = plan.input["family"] == "manga-screen";
-    if let Some(control) = control.filter(|_| !manga || plan.sd_cpp || plan.input["autoLines"] == true) {
+    let video = plan.input["mediaKind"] == "video";
+    let mut voice_kept = false;
+    if let Some(control) = control.as_ref().filter(|_| !manga || plan.sd_cpp || plan.input["autoLines"] == true) {
         let native_only = manga || plan.input["family"] == "keyframe" || plan.input["modelId"] == crate::studio_workflows::MODEL
             || plan.input["modelId"] == crate::studio_workflows::DIALOGUE;
-        control.ensure_native_drawing(token, native_only).await?;
+        voice_kept = control
+            .ensure_native_drawing(token, native_only, plan.sd_cpp && !video)
+            .await?;
     }
     if let Some(hooks) = &job.hooks {
         tokio::select! { biased; _=token.cancelled()=>return Err(closed()), result=hooks.submitting("native".into())=>result? }
@@ -24,7 +28,6 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
             .prefix("native-")
             .tempdir_in(&output_dir)?,
     );
-    let video = plan.input["mediaKind"] == "video";
     let output = temp
         .path()
         .join(if video { "result.mp4" } else { "result.png" });
@@ -91,7 +94,28 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
         _output: temp.clone(),
         _inputs: inputs,
     });
-    let failure = match attempt(inner, job, token, &request, &files, &output, true).await {
+    let first_result = attempt(inner, job, token, &request, &files, &output, true).await;
+    let failure = match first_result {
+        Err(error)
+            if !token.is_cancelled()
+                && error.code == "OUT_OF_MEMORY"
+                && voice_kept
+                && control.is_some() =>
+        {
+            if let Some(control) = control.as_ref() {
+                control.retire_voice_for_drawing_oom().await?;
+            }
+            {
+                let mut state = job.state.lock().await;
+                if state.status == "cancelling" {
+                    return Err(closed());
+                }
+                state.progress = None;
+                state.preview_data_url = None;
+                state.progress_text = "显存不足，已自动释放本地语音并重试绘图".into();
+            }
+            return attempt(inner, job, token, &request, &files, &output, false).await;
+        }
         Err(error) if !token.is_cancelled() && error.code == "OUT_OF_MEMORY"
             && wan_attempt::conservative(&mut request["input"]).is_some() => error,
         result => return result,

@@ -17,7 +17,7 @@ impl Speech {
         let ready = self.native.ready();
         json!({"online":ready,"available":self.native.files_present(),"engine":settings.engine.label(),
             "engineId":settings.engine.id(),"needsTranslation":true,
-            "streamingPcm":false,"voices":voices,"voiceLabels":settings.voice_labels(),"voiceCatalogMap":settings.voice_catalog_map(),
+            "streamingPcm":true,"voices":voices,"voiceLabels":settings.voice_labels(),"voiceCatalogMap":settings.voice_catalog_map(),
             "activeVoice":if ready { self.active.lock().unwrap().voice.clone() } else { String::new() },"queue":self.queue.status()})
     }
 
