@@ -161,19 +161,38 @@ impl Native {
 
     fn spawn(&self) -> Result<Worker> {
         let paths_cfg = self.paths.read().unwrap().clone();
-        if self.failed_release.load(Ordering::Acquire)
-            || !paths_cfg.python.is_file()
-            || !paths_cfg.script.is_file()
-            || !paths_cfg.config.is_file()
-            || !paths_cfg
-                .source
-                .join("GPT_SoVITS/TTS_infer_pack/TTS.py")
-                .is_file()
-        {
+        if self.failed_release.load(Ordering::Acquire) {
             return Err(ApiError::new(
                 503,
                 "TTS_UNAVAILABLE",
-                "缺少 GPT-SoVITS 运行环境或语音配置",
+                "本机语音进程释放异常，请重启绘遇后再试",
+            ));
+        }
+        let mut missing = Vec::new();
+        if !paths_cfg.python.is_file() {
+            missing.push("GPT-SoVITS-env (python.exe)");
+        }
+        if !paths_cfg
+            .source
+            .join("GPT_SoVITS/TTS_infer_pack/TTS.py")
+            .is_file()
+        {
+            missing.push("GPT-SoVITS 目录");
+        }
+        if !paths_cfg.config.is_file() {
+            missing.push("Voice/config/tts_infer.yaml");
+        }
+        if !paths_cfg.script.is_file() {
+            missing.push("Python 扩展脚本 (native_gpt_sovits.py)");
+        }
+        if !missing.is_empty() {
+            return Err(ApiError::new(
+                503,
+                "TTS_UNAVAILABLE",
+                format!(
+                    "缺少 GPT-SoVITS 运行环境（{}），请前往「控制室 → 语音与朗读」查看环境状态与安装指引",
+                    missing.join("、")
+                ),
             ));
         }
         std::fs::create_dir_all(&paths_cfg.temp_root)?;

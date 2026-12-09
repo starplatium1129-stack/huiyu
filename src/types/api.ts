@@ -102,9 +102,15 @@ export interface VoiceSetupStatus {
     gptSovitsEnv: boolean
     ttsInferConfig: boolean
     profilesJson: boolean
+    nativeScript?: boolean
     voxcpmDir: boolean
+    voxcpmEnv?: boolean
+    voxcpmBaseModel?: boolean
+    voxcpmScript?: boolean
+    voiceScript?: boolean
     translationScript: boolean
   }
+  pythonExtension?: { state: 'missing' | 'invalid' | 'ready'; directory: string; version: string; downloadUrl: string } | null
   packs: VoicePackItem[]
 }
 

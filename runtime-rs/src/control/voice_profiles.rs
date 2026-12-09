@@ -152,6 +152,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
     let app_root = service.config.app_root.clone();
     let checks = tokio::task::spawn_blocking(move || {
         let python_root = crate::python_extension::root(&app_root, &ai_root);
+        let python_extension = crate::python_extension::view(&app_root, &ai_root);
         let packs_path = app_root.join("tools").join("voice").join("managed-voice-packs.json");
         let packs = std::fs::read(&packs_path)
             .ok()
@@ -164,9 +165,15 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
                 "gptSovitsEnv": ai_root.join("GPT-SoVITS-env").join("python.exe").is_file(),
                 "ttsInferConfig": ai_root.join("Voice/config/tts_infer.yaml").is_file(),
                 "profilesJson": ai_root.join("Voice/config/profiles.json").is_file(),
+                "nativeScript": python_root.join("tools/voice/native_gpt_sovits.py").is_file(),
                 "voxcpmDir": ai_root.join("VoxCPM").is_dir(),
+                "voxcpmEnv": ai_root.join("VoxCPM-env").join("Scripts/python.exe").is_file(),
+                "voxcpmBaseModel": ai_root.join("Voice/models/pretrained/VoxCPM2/model.safetensors").is_file(),
+                "voxcpmScript": python_root.join("tools/voxcpm-server.py").is_file(),
+                "voiceScript": python_root.join("scripts/lib/managed-voice.ps1").is_file(),
                 "translationScript": python_root.join("tools/translate-zh-ja.py").is_file(),
             },
+            "pythonExtension": python_extension,
             "packs": packs,
         })
     })
@@ -195,6 +202,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
         "ttsApi": super::public_tts_api(&saved),
         "profiles": Value::Object(profiles),
         "checks": checks["checks"],
+        "pythonExtension": checks["pythonExtension"],
         "packs": checks["packs"],
     })))
 }
