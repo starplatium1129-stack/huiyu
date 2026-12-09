@@ -206,16 +206,30 @@ impl VoxCpm {
             return Err(release_error());
         }
         let paths = self.paths.read().unwrap().clone();
-        if !paths.python.is_file()
-            || !paths.source.is_dir()
-            || !paths.base_model.is_file()
-            || !paths.script.is_file()
-            || !paths.config.is_file()
-        {
+        let mut missing = Vec::new();
+        if !paths.python.is_file() {
+            missing.push("VoxCPM-env");
+        }
+        if !paths.source.is_dir() {
+            missing.push("VoxCPM 目录");
+        }
+        if !paths.base_model.is_file() {
+            missing.push("VoxCPM2 基座模型");
+        }
+        if !paths.script.is_file() {
+            missing.push("Python 扩展脚本 (voxcpm-server.py)");
+        }
+        if !paths.config.is_file() {
+            missing.push("config.json");
+        }
+        if !missing.is_empty() {
             return Err(ApiError::new(
                 503,
                 "TTS_UNAVAILABLE",
-                "缺少 VoxCPM2 运行环境或基座模型，无法自动启动",
+                format!(
+                    "缺少 VoxCPM2 运行环境（{}），请前往「控制室 → 语音与朗读」查看环境状态与安装指引",
+                    missing.join("、")
+                ),
             ));
         }
 

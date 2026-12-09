@@ -211,6 +211,26 @@
         </div>
       </div>
 
+      <div v-if="pythonExtensionNeeded && pythonExtension" class="voice-env-guide" role="status">
+        <div class="voice-env-guide-copy">
+          <strong>{{ pythonExtension.state === 'invalid' ? 'Python 扩展文件不完整或版本不符' : '缺少 Python 扩展（本机语音与翻译脚本）' }}</strong>
+          <p>{{ pythonExtension.state === 'invalid' ? '请重新下载并解压对应版本的扩展到下方目录，然后重启绘遇。' : '下载扩展并解压到下方目录，然后重启绘遇。' }}</p>
+          <code class="voice-env-path">{{ pythonExtension.directory }}</code>
+        </div>
+        <a class="btn btn-primary btn-sm" :href="pythonExtension.downloadUrl" target="_blank" rel="noopener noreferrer">下载扩展 {{ pythonExtension.version }}</a>
+      </div>
+
+      <div v-if="missingRuntimeItems.length" class="voice-env-guide" role="status">
+        <div class="voice-env-guide-copy">
+          <strong>当前引擎（{{ localEngineLabel }}）缺少运行环境</strong>
+          <p>请确认以下组件位于工作区目录内（若暂不部署本机语音，可切回上方「系统朗读」或「云端接口」）：</p>
+          <ul class="voice-env-missing-list">
+            <li v-for="item in missingRuntimeItems" :key="item"><code>{{ item }}</code></li>
+          </ul>
+          <code v-if="setupStatus?.workspacePath" class="voice-env-path">{{ setupStatus.workspacePath }}</code>
+        </div>
+      </div>
+
       <details class="voice-diagnostics">
         <StudioDisclosureSummary>
           <span>声线与环境状态</span>
@@ -306,15 +326,49 @@ function selectVoiceMode(id: VoiceModeId) {
 }
 
 const readyProfileCount = computed(() => profileEntries.value.filter(entry => entry.ready).length)
+const pythonExtension = computed(() => setupStatus.value?.pythonExtension ?? null)
+const pythonExtensionNeeded = computed(() => {
+  const ext = pythonExtension.value
+  if (!ext || ext.state === 'ready') return false
+  const checks = setupStatus.value?.checks
+  if (!checks) return true
+  if (localEngine.value === 'gpt-sovits-native') return !checks.nativeScript || !checks.translationScript
+  if (localEngine.value === 'voxcpm2') return !checks.voxcpmScript || !checks.translationScript
+  return !checks.voiceScript || !checks.translationScript
+})
+const missingRuntimeItems = computed(() => {
+  const checks = setupStatus.value?.checks
+  if (!checks) return []
+  const missing: string[] = []
+  if (localEngine.value === 'voxcpm2') {
+    if (checks.voxcpmEnv === false) missing.push('VoxCPM-env/Scripts/python.exe')
+    if (!checks.voxcpmDir) missing.push('VoxCPM/')
+    if (checks.voxcpmBaseModel === false) missing.push('Voice/models/pretrained/VoxCPM2/model.safetensors')
+  } else {
+    if (!checks.gptSovitsEnv) missing.push('GPT-SoVITS-env/python.exe')
+    if (!checks.gptSovitsDir) missing.push('GPT-SoVITS/')
+    if (!checks.ttsInferConfig) missing.push('Voice/config/tts_infer.yaml')
+  }
+  return missing
+})
 const envChecks = computed(() => {
   const checks = setupStatus.value?.checks
   if (!checks) return []
-  return [
+  const items = [
     { label: 'GPT-SoVITS Python', ok: checks.gptSovitsEnv, optional: false },
     { label: 'GPT-SoVITS 目录', ok: checks.gptSovitsDir, optional: false },
     { label: 'tts_infer.yaml', ok: checks.ttsInferConfig, optional: false },
-    { label: 'VoxCPM 目录', ok: checks.voxcpmDir, optional: true },
+    { label: '本机语音脚本', ok: checks.nativeScript ?? false, optional: localEngine.value !== 'gpt-sovits-native' },
+    { label: '翻译脚本', ok: checks.translationScript, optional: false },
+    { label: 'VoxCPM 目录', ok: checks.voxcpmDir, optional: localEngine.value !== 'voxcpm2' },
+    { label: 'VoxCPM Python', ok: checks.voxcpmEnv ?? false, optional: localEngine.value !== 'voxcpm2' },
+    { label: 'VoxCPM2 基座模型', ok: checks.voxcpmBaseModel ?? false, optional: localEngine.value !== 'voxcpm2' },
+    { label: 'VoxCPM 脚本', ok: checks.voxcpmScript ?? false, optional: localEngine.value !== 'voxcpm2' },
   ]
+  if (pythonExtension.value) {
+    items.unshift({ label: 'Python 扩展', ok: pythonExtension.value.state === 'ready', optional: false })
+  }
+  return items
 })
 
 const ids = {
@@ -417,6 +471,23 @@ const ids = {
 .voice-env-name { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .voice-status-tag { font-size: var(--fs-label-xs); color: var(--text-secondary); flex-shrink: 0; }
 .voice-status-tag[data-ok='true'] { color: var(--success-text); }
+.voice-env-guide {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4); border-radius: var(--r-md);
+  border: 1px solid var(--border-strong); background: var(--bg-base);
+}
+.voice-env-guide-copy { display: grid; gap: var(--s-1); min-inline-size: 0; flex: 1; }
+.voice-env-guide-copy strong { font-size: var(--fs-label-sm); color: var(--text-primary); }
+.voice-env-guide-copy p { margin: 0; font-size: var(--fs-label-xs); color: var(--text-secondary); line-height: 1.6; }
+.voice-env-path {
+  display: inline-block; max-width: 100%; overflow-x: auto;
+  padding: 2px var(--s-2); border-radius: var(--r-sm);
+  background: var(--bg-elevated); font-size: var(--fs-label-xs);
+}
+.voice-env-missing-list {
+  margin: var(--s-1) 0; padding-left: var(--s-4);
+  display: grid; gap: 2px; font-size: var(--fs-label-xs); color: var(--text-secondary);
+}
 @media (hover: hover) and (pointer: fine) {
   .voice-mode-card:hover:not(:has(> input:disabled)) { border-color: var(--border-strong); }
 }
