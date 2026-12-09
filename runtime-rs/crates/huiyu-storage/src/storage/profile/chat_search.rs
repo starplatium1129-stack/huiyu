@@ -192,30 +192,103 @@ impl EntryVisitor for GroupText {
     }
 }
 
-fn index_archive(db: &Connection, check_cancel: &impl Fn() -> Result<()>) -> Result<Option<i64>> {
-    let record = db
+pub(super) type ArchiveManifest = serde_json::Map<String, Value>;
+
+fn archive_record(db: &Connection) -> Result<Option<(Value, i64)>> {
+    Ok(db
         .prepare_cached(
             "SELECT body,revision FROM profile_records WHERE domain='chat' AND record_key=?",
         )?
         .query_row([CHAT_ARCHIVE], |row| {
-            Ok((records::json_column(row, 0)?, row.get(1)?))
+            Ok((
+                search::unwrap_value(records::json_column(row, 0)?),
+                row.get(1)?,
+            ))
         })
-        .optional()?;
-    let Some((value, revision)) = record else {
+        .optional()?)
+}
+
+fn indexable_manifest(
+    db: &Connection,
+    value: &Value,
+    check_cancel: &impl Fn() -> Result<()>,
+) -> Result<Option<ArchiveManifest>> {
+    if value["storageFormat"] != search::CHUNKED_ARCHIVE || credential(value) {
         return Ok(None);
-    };
-    let value = search::unwrap_value(value);
-    if value["storageFormat"] != search::CHUNKED_ARCHIVE || credential(&value) {
-        return Ok(Some(revision));
     }
     let mut lookup = db.prepare_cached("SELECT body FROM profile_archive_chunks WHERE hash=?")?;
-    let Some(archived) = search::archive_manifest(&mut lookup, &value, check_cancel)? else {
+    search::archive_manifest(&mut lookup, value, check_cancel)
+}
+
+pub(super) fn archive_baseline(
+    c: &Context,
+    revision: Option<i64>,
+) -> Result<Option<ArchiveManifest>> {
+    let load = || {
+        if revision.is_none() || !archive_ready(&c.db, revision)? {
+            return Ok(None);
+        }
+        match archive_record(&c.db)? {
+            Some((value, current)) if Some(current) == revision => {
+                indexable_manifest(&c.db, &value, &|| c.check_cancel())
+            }
+            _ => Ok(None),
+        }
+    };
+    match load() {
+        Err(error) if error.code == "CANCELLED" || c.db.is_autocommit() => Err(error),
+        // A new valid save can rebuild after an unreadable previous revision.
+        Err(_) => Ok(None),
+        result => result,
+    }
+}
+
+struct ArchiveWriter<'db> {
+    lookup: CachedStatement<'db>,
+    insert: CachedStatement<'db>,
+    text: IndexWriter<'db>,
+}
+
+impl<'db> ArchiveWriter<'db> {
+    fn new(db: &'db Connection) -> Result<Self> {
+        Ok(Self {
+            lookup: db.prepare_cached("SELECT body FROM profile_archive_chunks WHERE hash=?")?,
+            insert: db.prepare_cached(
+                "INSERT INTO chat_archive_group_index(character_id,group_index) VALUES(?,?)",
+            )?,
+            text: IndexWriter::new(db, ARCHIVE_INDEX)?,
+        })
+    }
+
+    fn add(
+        &mut self,
+        id: &str,
+        index: i64,
+        chunks: &Value,
+        public_id: bool,
+        check_cancel: &impl Fn() -> Result<()>,
+    ) -> Result<()> {
+        let messages = search::archive_messages(&mut self.lookup, chunks, check_cancel)?;
+        if public_id {
+            let mut text = GroupText(String::new());
+            text.visit(check_cancel, "archive", id, &messages, 0)?;
+            if !text.0.is_empty() {
+                self.text
+                    .replace(self.insert.insert(params![id, index])?, &text.0)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+fn index_archive(db: &Connection, check_cancel: &impl Fn() -> Result<()>) -> Result<Option<i64>> {
+    let Some((value, revision)) = archive_record(db)? else {
+        return Ok(None);
+    };
+    let Some(archived) = indexable_manifest(db, &value, check_cancel)? else {
         return Ok(Some(revision));
     };
-    let mut group = db.prepare_cached(
-        "INSERT INTO chat_archive_group_index(character_id,group_index) VALUES(?,?)",
-    )?;
-    let mut writer = IndexWriter::new(db, ARCHIVE_INDEX)?;
+    let mut writer = ArchiveWriter::new(db)?;
     for (id, groups) in &archived {
         let public_id = search::safe_character(id);
         let groups = groups
@@ -223,33 +296,184 @@ fn index_archive(db: &Connection, check_cancel: &impl Fn() -> Result<()>) -> Res
             .ok_or_else(|| invalid("Invalid archive groups"))?;
         for (index, chunks) in (0_i64..).zip(groups) {
             check_cancel()?;
-            let messages = search::archive_messages(&mut lookup, chunks, check_cancel)?;
-            if public_id {
-                let mut text = GroupText(String::new());
-                text.visit(check_cancel, "archive", id, &messages, 0)?;
-                if !text.0.is_empty() {
-                    writer.replace(group.insert(params![id, index])?, &text.0)?;
-                }
-            }
+            writer.add(id, index, chunks, public_id, check_cancel)?;
         }
     }
     Ok(Some(revision))
 }
 
-pub(super) fn sync_archive(db: &Connection, check_cancel: impl Fn() -> Result<()>) -> Result<()> {
+fn group_hashes(chunks: &Value) -> Result<Vec<&str>> {
+    chunks
+        .as_array()
+        .ok_or_else(|| invalid("Invalid archive chunks"))?
+        .iter()
+        .map(|chunk| {
+            chunk
+                .as_str()
+                .ok_or_else(|| invalid("Invalid archive chunk digest"))
+        })
+        .collect()
+}
+
+struct ArchiveUpdater<'db> {
+    writer: ArchiveWriter<'db>,
+    move_group: CachedStatement<'db>,
+    delete_group: CachedStatement<'db>,
+    delete_fts: CachedStatement<'db>,
+    delete_chars: CachedStatement<'db>,
+}
+
+impl<'db> ArchiveUpdater<'db> {
+    fn new(db: &'db Connection) -> Result<Self> {
+        Ok(Self {
+            writer: ArchiveWriter::new(db)?,
+            move_group: db.prepare_cached(
+                "UPDATE chat_archive_group_index SET group_index=?3 WHERE character_id=?1 AND group_index=?2",
+            )?,
+            delete_group: db.prepare_cached(
+                "DELETE FROM chat_archive_group_index WHERE character_id=? AND group_index=? RETURNING group_id",
+            )?,
+            delete_fts: db.prepare_cached("DELETE FROM chat_archive_search_fts WHERE rowid=?")?,
+            delete_chars: db.prepare_cached("DELETE FROM chat_archive_search_chars WHERE rowid=?")?,
+        })
+    }
+
+    fn update_branch(
+        &mut self,
+        id: &str,
+        previous: Option<&Value>,
+        next: Option<&Value>,
+        check_cancel: &impl Fn() -> Result<()>,
+    ) -> Result<()> {
+        check_cancel()?;
+        if !search::safe_character(id) {
+            return Ok(()); // This branch has no indexed rows; the reader scans it.
+        }
+        fn groups(value: Option<&Value>) -> Result<&[Value]> {
+            match value {
+                None => Ok(&[]),
+                Some(value) => value
+                    .as_array()
+                    .map(Vec::as_slice)
+                    .ok_or_else(|| invalid("Invalid archive groups")),
+            }
+        }
+        let previous = groups(previous)?;
+        let next = groups(next)?;
+        let mut reusable = HashMap::<Vec<&str>, Vec<i64>>::new();
+        for (index, chunks) in previous.iter().enumerate() {
+            check_cancel()?;
+            // Reserve identical positions before considering moves. Keep one
+            // distinct position per occurrence of a repeated chunk sequence.
+            if Some(chunks) != next.get(index) {
+                reusable
+                    .entry(group_hashes(chunks)?)
+                    .or_default()
+                    .push(index as i64);
+            }
+        }
+        let mut moved = Vec::new();
+        let mut added = Vec::new();
+        for (index, chunks) in next.iter().enumerate() {
+            check_cancel()?;
+            if Some(chunks) == previous.get(index) {
+                continue;
+            }
+            let index = index as i64;
+            if let Some(from) = reusable.get_mut(&group_hashes(chunks)?).and_then(Vec::pop) {
+                // Park moved rows at distinct negative positions so swaps and
+                // prunes cannot collide with an existing positive position.
+                if self.move_group.execute(params![id, from, -1 - index])? != 0 {
+                    moved.push(index);
+                }
+                // A group with no public searchable text had no row to move.
+            } else {
+                added.push((index, chunks));
+            }
+        }
+        for index in reusable.into_values().flatten() {
+            check_cancel()?;
+            if let Some(rowid) = self
+                .delete_group
+                .query_row(params![id, index], |row| row.get::<_, i64>(0))
+                .optional()?
+            {
+                self.delete_fts.execute([rowid])?;
+                self.delete_chars.execute([rowid])?;
+            }
+        }
+        for index in moved {
+            check_cancel()?;
+            self.move_group.execute(params![id, -1 - index, index])?;
+        }
+        for (index, chunks) in added {
+            check_cancel()?;
+            self.writer.add(id, index, chunks, true, check_cancel)?;
+        }
+        Ok(())
+    }
+}
+
+fn update_archive(
+    c: &Context,
+    previous: &ArchiveManifest,
+    value: &Value,
+    check_cancel: &impl Fn() -> Result<()>,
+) -> Result<bool> {
+    let Some(next) = indexable_manifest(&c.db, value, check_cancel)? else {
+        return Ok(false);
+    };
+    let mut updater = ArchiveUpdater::new(&c.db)?;
+    // The save already validated all referenced chunk digests and decoded
+    // messages. Identical ordered hashes on the same branch reuse public text
+    // without reading or tokenizing those messages again.
+    for (id, groups) in previous {
+        updater.update_branch(id, Some(groups), next.get(id), check_cancel)?;
+    }
+    for (id, groups) in &next {
+        check_cancel()?;
+        if !previous.contains_key(id) {
+            updater.update_branch(id, None, Some(groups), check_cancel)?;
+        }
+    }
+    Ok(true)
+}
+
+pub(super) fn sync_saved_archive(
+    c: &Context,
+    previous: Option<ArchiveManifest>,
+    value: &Value,
+    revision: i64,
+) -> Result<()> {
+    let check_cancel = || c.check_cancel();
+    if let Some(previous) = previous {
+        match update_archive(c, &previous, value, &check_cancel) {
+            Ok(true) => return mark_archive_revision(&c.db, revision),
+            Err(error) if error.code == "CANCELLED" || c.db.is_autocommit() => return Err(error),
+            // Rebuilding first clears even a partially applied delta. If the
+            // source cannot be indexed, fall back to the original reader.
+            Ok(false) | Err(_) => {}
+        }
+    }
+    sync_archive(&c.db, check_cancel)
+}
+
+fn mark_archive_revision(db: &Connection, revision: i64) -> Result<()> {
+    db.execute(
+        "UPDATE meta SET value=? WHERE key='chatArchiveSearchRevision'",
+        [revision.to_string()],
+    )?;
+    Ok(())
+}
+
+fn sync_archive(db: &Connection, check_cancel: impl Fn() -> Result<()>) -> Result<()> {
     clear_archive(db)?;
     db.execute(
         "INSERT OR REPLACE INTO meta VALUES('chatArchiveSearchIndexVersion','1')",
         [],
     )?;
     match index_archive(db, &check_cancel) {
-        Ok(Some(revision)) => {
-            db.execute(
-                "UPDATE meta SET value=? WHERE key='chatArchiveSearchRevision'",
-                [revision.to_string()],
-            )?;
-            Ok(())
-        }
+        Ok(Some(revision)) => mark_archive_revision(db, revision),
         Ok(None) => Ok(()),
         Err(error) if error.code == "CANCELLED" || db.is_autocommit() => Err(error),
         // A missing chunk, a bad digest or an unreadable archive must never

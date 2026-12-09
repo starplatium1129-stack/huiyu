@@ -39,6 +39,8 @@ export const videoConcatRoute = new RegExp('^/api/muse/video/batches/' + ID + '/
 export const videoRetryRoute = new RegExp('^/api/muse/video/batches/' + ID + '/retry$')
 export const galleryItemRoute = /^\/api\/muse\/gallery\/([^/?#]+)$/
 export const galleryFileRoute = /^\/api\/muse\/gallery\/([^/?#]+)\/file$/
+const galleryPreviewRoute = /^\/api\/muse\/gallery\/([^/?#]+)\/preview$/
+const batchPreviewRoute = new RegExp('^/api/muse/preview/batch/' + ID + '$')
 
 const requestKeyPattern = new RegExp('^' + ID + '$')
 
@@ -48,11 +50,12 @@ export const voicePath = path => path === VOICE_STATUS || path === VOICE_SYNTHES
 export const interrogatePath = path => path === INTERROGATE_STATUS || path === INTERROGATE_RUN
 export const videoPath = path => path.startsWith('/api/muse/video/')
 export const galleryPath = path => path === '/api/muse/gallery' || path.startsWith('/api/muse/gallery/')
+const visualPreviewPath = path => batchPreviewRoute.test(path) || galleryPreviewRoute.test(path)
 export const keyframePath = path => path.startsWith('/api/keyframe/')
 export const mangaPath = path => path.startsWith('/api/manga/')
 export const legacyModelReadPath = path => path === '/api/muse/options' || /^\/api\/(anima|moss|qwen|creative)\/status$/.test(path)
 export const modelReadPath = path => path === '/api/muse/options' || /^\/api\/(anima|moss|qwen|creative|keyframe|manga)\/status$/.test(path)
-export const noCacheRpcPath = path => chatPath(path) || voicePath(path) || interrogatePath(path) || videoPath(path) || path === HEALTH_PATH || path === DRAW_PREVIEW || galleryPath(path)
+export const noCacheRpcPath = path => chatPath(path) || voicePath(path) || interrogatePath(path) || videoPath(path) || path === HEALTH_PATH || path === DRAW_PREVIEW || galleryPath(path) || visualPreviewPath(path)
 export const inboxPath = path => path === DESKTOP_INBOX || path === '/api/muse/qq/inbox'
 export const mediaPartPath = path => videoResultRoute.test(path) || galleryFileRoute.test(path)
 
@@ -75,8 +78,8 @@ export async function readBody(request, limit) {
 
 export const decode = bytes => JSON.parse(new TextDecoder().decode(bytes))
 
-export function validGalleryIdSegment(segment) {
-  if (!segment || segment.length > 512 || segment === '.' || segment === '..' || segment.includes('..')) return false
+export function validGalleryIdSegment(segment, maxEncodedLength = 512) {
+  if (!segment || segment.length > maxEncodedLength || segment === '.' || segment === '..' || segment.includes('..')) return false
   if (!/^(?:[A-Za-z0-9_.!~*'()-]|%[0-9A-Fa-f]{2})+$/.test(segment)) return false
   let decoded
   try { decoded = decodeURIComponent(segment) } catch { return false }
@@ -106,6 +109,42 @@ export function validatePartQuery(url, { requirePart, allowIdType }) {
   return null
 }
 
+function validatePreviewQuery(url, galleryId) {
+  const invalid = () => problem(400, 'INVALID_PARAMETER', '缩略图查询参数无效')
+  // Match the desktop connector: literal query names and well-formed, decoded values.
+  if (url.search && !url.search.slice(1).split('&').every(pair => /^[A-Za-z0-9]+=/.test(pair))) return invalid()
+  const int = (v, min, max) => /^\d+$/.test(v) && Number(v) >= min && Number(v) <= max
+  const seen = new Set()
+  for (const [key, value] of url.searchParams) {
+    if (seen.has(key)) return invalid()
+    seen.add(key)
+    switch (key) {
+      case 'item':
+        if (galleryId !== undefined || !int(value, 1, Number.MAX_SAFE_INTEGER)) return invalid()
+        break
+      case 'idType':
+        if (galleryId === undefined || (value !== 'string' && value !== 'number')) return invalid()
+        if (value === 'number') {
+          const id = decodeURIComponent(galleryId)
+          if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(id) || !Number.isFinite(Number(id))) return invalid()
+        }
+        break
+      case 'maxEdge':
+        if (!int(value, 128, 768)) return invalid()
+        break
+      case 'format':
+        if (value !== 'jpeg' && value !== 'webp') return invalid()
+        break
+      case 'quality':
+        if (!int(value, 40, 92)) return invalid()
+        break
+      default:
+        return invalid()
+    }
+  }
+  return null
+}
+
 export function control(method, path) {
   if (path === VOICE_STATUS) return method === 'GET'
   if (path === VOICE_SYNTHESIZE) return method === 'POST'
@@ -122,6 +161,14 @@ export function control(method, path) {
   if (galleryItem) return method === 'GET' && validGalleryIdSegment(galleryItem[1])
   const galleryFile = galleryFileRoute.exec(path)
   if (galleryFile) return (method === 'GET' || method === 'HEAD') && validGalleryIdSegment(galleryFile[1])
+  const galleryPreview = galleryPreviewRoute.exec(path)
+  if (galleryPreview) {
+    const raw = galleryPreview[1]
+    if (method !== 'GET' || !validGalleryIdSegment(raw, 3 * 256)) return false
+    const id = decodeURIComponent(raw)
+    return !/\p{Cc}/u.test(id) && new TextEncoder().encode(id).byteLength <= 256
+  }
+  if (batchPreviewRoute.test(path)) return method === 'GET'
   if (path === '/api/muse/desktop/inbox') return method === 'GET'
   if (path === '/api/muse/desktop/reply') return method === 'POST'
   if (path === '/api/muse/qq/inbox' || path === '/api/muse/qq/targets') return method === 'GET'
@@ -155,6 +202,7 @@ export function validateRouteQuery(method, url) {
   if (galleryFileRoute.test(path)) {
     return validatePartQuery(url, { requirePart: method === 'GET', allowIdType: true })
   }
+  if (visualPreviewPath(path)) return validatePreviewQuery(url, galleryPreviewRoute.exec(path)?.[1])
   if (galleryItemRoute.test(path)) {
     if (!url.search) return null
     const idType = url.searchParams.get('idType')

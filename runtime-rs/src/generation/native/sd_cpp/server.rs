@@ -79,6 +79,7 @@ pub(in super::super) struct SdCppServer {
     pub(super) completed: u64,
     pub(super) last_image_at: Option<Instant>,
     pub(super) prewarmed: bool,
+    pub(super) pending_anima_handoff: Option<u64>,
     pub(in super::super) idle: CancellationToken,
     pub(in super::super) model: String,
     pub(in super::super) model_loaded: bool,
@@ -105,6 +106,10 @@ impl SdCppServer {
     /// Release GPU weights while keeping the worker process, loaded DLLs, and
     /// host mmap warm for fast cross-model switching.
     pub(in super::super) async fn unload_vram(&mut self) -> bool {
+        if self.pending_anima_handoff.is_some() {
+            // A worker that has not run a job has no warm weights to park.
+            return false;
+        }
         #[cfg(windows)]
         if let Some(worker) = self.worker.as_mut() {
             if worker.unload_weights().await.is_ok() {
@@ -126,6 +131,18 @@ impl SdCppServer {
     }
 
     pub(in super::super) fn can_reuse(&self, identity: &ServerIdentity, policy: ReusePolicy) -> bool {
+        if let Some(minimum) = self.pending_anima_handoff {
+            // A configured process doesn't have resident weights yet. Preserve
+            // foreground's usual fit check, not the loaded-worker reserve check.
+            return self.identity == *identity
+                && match policy {
+                    ReusePolicy::Anima(reserve) => cuda_free_bytes(&identity.backend)
+                        .is_none_or(|free| free >= minimum.saturating_add(reserve)),
+                    ReusePolicy::Exact => true,
+                    ReusePolicy::Moss { .. } => false,
+                }
+                && self.leases.iter().all(FileLease::valid);
+        }
         let mut effective = identity.clone();
         let permit = match policy {
             ReusePolicy::Exact => return self.matches(identity),
@@ -1019,6 +1036,7 @@ pub(super) async fn spawn_server(
         completed: 0,
         last_image_at: None,
         prewarmed: false,
+        pending_anima_handoff: None,
         idle: CancellationToken::new(),
         model: identity.model_id,
         model_loaded: false,

@@ -10,7 +10,7 @@ use super::server::{
 use crate::error::{ApiError, Result};
 use serde_json::{Value, json};
 use std::{
-    sync::{Arc, atomic::Ordering},
+    sync::{Arc, atomic::{AtomicBool, Ordering}},
     time::{Duration, Instant},
 };
 use tokio_util::sync::CancellationToken;
@@ -57,6 +57,7 @@ impl WarmBudget {
 
 pub(in super::super) async fn prewarm_sd_cpp(
     inner: &Arc<Inner>, plan: &Plan, has_idle_model: bool, cancel: &CancellationToken,
+    foreground: &AtomicBool,
 ) -> Result<Value> {
     let model_id = plan.input["modelId"].as_str().ok_or_else(protocol_error)?;
     let spec = adapters::model(model_id)
@@ -150,6 +151,19 @@ pub(in super::super) async fn prewarm_sd_cpp(
     let mut server = spawn_server(&inner.native, None, runner, &installed, &components, identity,
         false, false, None, cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root, &plan.loras,
         &inner.config.runtime_root).await?;
+    if let WarmBudget::Anima { min_total, .. } = warm_budget
+        && server.uses_worker()
+        && foreground.load(Ordering::Acquire)
+        && !cancel.is_cancelled()
+    {
+        // The actual job is already queued. Reuse the configured process and
+        // pinned assets, but let its own request load the model and run the graph.
+        // No synthetic generation is sent, and the warmed-model flag stays off.
+        server.pending_anima_handoff = Some(min_total);
+        inner.native.gpu_owned.store(true, Ordering::SeqCst);
+        Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(15)).await;
+        return Ok(json!({"state":"handoff"}));
+    }
     let primed = prime(&mut server, &payload, cancel).await;
     if !primed || cancel.is_cancelled() {
         server.stop().await?;
