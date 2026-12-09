@@ -1,13 +1,69 @@
-// These use the runtime's existing deformation channels; no extra artwork is claimed.
-export const ANIME_EXPRESSIONS = [
-  { id: 'emotion:happy', label: '开心' },
-  { id: 'emotion:gentle', label: '温柔' },
-  { id: 'emotion:shy', label: '害羞' },
-  { id: 'emotion:sad', label: '难过' },
-  { id: 'emotion:serious', label: '认真' },
-]
-export const ANIME_MOTIONS = [
-  { id: 'nod', label: '点点头' },
-  { id: 'look-around', label: '看看周围' },
-  { id: 'headpat', label: '摸摸头' },
-]
+import type { Anime25DCapabilityItem } from './types'
+
+export const IKI_EXPRESSION_LABELS: Readonly<Record<string, string>> = {
+  smile: '微笑',
+  laugh: '大笑',
+  surprised: '惊讶',
+  relieved: '安心',
+  angry: '生气',
+  sad: '难过',
+  nervous: '紧张',
+  shy: '害羞',
+}
+
+export const IKI_MOTION_LABELS: Readonly<Record<string, string>> = {
+  Nod: '点点头',
+  Shake: '摇摇头',
+  Tilt: '歪歪头',
+  Flinch: '吓一跳',
+  Bounce: '开心蹦跳',
+  Droop: '垂头丧气',
+}
+
+export const ANIME_EXPRESSIONS: Anime25DCapabilityItem[] = Object.entries(IKI_EXPRESSION_LABELS).map(
+  ([id, label]) => ({ id, label }),
+)
+
+export const ANIME_MOTIONS: Anime25DCapabilityItem[] = Object.entries(IKI_MOTION_LABELS).map(
+  ([id, label]) => ({ id, label }),
+)
+
+export function formatIkiExpressionLabel(id: string): string {
+  return IKI_EXPRESSION_LABELS[id] || id
+}
+
+export function formatIkiMotionLabel(group: string): string {
+  return IKI_MOTION_LABELS[group] || group
+}
+
+/** Map chat emotion tokens to Iki's built-in expression ids; null clears active expression. */
+export function mapChatEmotionToIki(emotion: string): string | null {
+  switch (emotion.trim().toLowerCase()) {
+    case 'happy':
+    case 'joy':
+    case 'excited':
+      return 'smile'
+    case 'laugh':
+      return 'laugh'
+    case 'gentle':
+    case 'calm':
+    case 'relieved':
+      return 'relieved'
+    case 'shy':
+    case 'embarrassed':
+      return 'shy'
+    case 'sad':
+    case 'melancholy':
+      return 'sad'
+    case 'serious':
+    case 'angry':
+      return 'angry'
+    case 'surprised':
+      return 'surprised'
+    case 'nervous':
+    case 'anxious':
+      return 'nervous'
+    default:
+      return null
+  }
+}
