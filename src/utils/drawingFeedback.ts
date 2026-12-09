@@ -112,8 +112,9 @@ function withBoundedTimeout(promise: Promise<void>, timeoutMs: number): Promise<
   })
 }
 
-// Keep one decode in flight. Later polls replace the waiting frame, a new task or
-// terminal frame invalidates stale decodes, and each decode is time-bounded (liveness).
+// Keep one awaited decode and one latest waiting frame. Show completed frames
+// even if the next is already waiting; otherwise a preview burst can stay blank
+// until the producer stops. A reset still invalidates old and timed-out decodes.
 export function createDrawingPreviewQueue(
   decode: (url: string) => Promise<void>,
   publish: (url: string) => void,
@@ -130,7 +131,7 @@ export function createDrawingPreviewQueue(
         const frame = requested
         requested = undefined
         try { await withBoundedTimeout(decode(frame.url), timeoutMs) } catch { continue }
-        if (frame.epoch === epoch && !requested) publish(frame.url)
+        if (frame.epoch === epoch) publish(frame.url)
       }
     } finally { decoding = false }
   }

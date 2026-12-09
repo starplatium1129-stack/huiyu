@@ -26,6 +26,7 @@ export { hasRuntimeTasks, isRuntimeTaskId } from '../platform/desktop/runtime'
 export type { TaskRecord, TaskSummary } from '../../types/tasks'
 
 const base = '/api/tasks/v1'
+const TASK_SSE_SNAPSHOT_TIMEOUT_MS = 35_000
 let activeEpoch = '', activeWorkspace = '', activeRead = 0
 let readEpoch = '', readRevision = 0
 function epoch() { return getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch || '' }
@@ -252,6 +253,14 @@ async function tryWaitViaSse(
   signal.addEventListener('abort', onAbort, { once: true })
   const remaining = Number.isFinite(deadline) ? Math.max(1, deadline - Date.now()) : undefined
   const timer = remaining !== undefined ? setTimeout(() => streamController.abort(new Error('SSE_TIMEOUT')), remaining) : undefined
+  let snapshotTimer: ReturnType<typeof setTimeout> | undefined
+  const expectSnapshot = () => {
+    clearTimeout(snapshotTimer)
+    // The desktop stream normally sends a task snapshot every 15 s. A
+    // keepalive alone confirms the socket, not that the task is observable.
+    snapshotTimer = setTimeout(() => streamController.abort(), TASK_SSE_SNAPSHOT_TIMEOUT_MS)
+  }
+  expectSnapshot()
   let response: Response | undefined
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
@@ -312,19 +321,22 @@ async function tryWaitViaSse(
           if (task.status === 'succeeded' && task.resultState === 'available') return task
           throw new Error(taskMessage(task))
         }
+        expectSnapshot()
       }
       if (done) return null
     }
   } catch (error) {
     if (signal.aborted) throw error
+    assertTaskEpoch(expected)
     if (error instanceof AcceptedTaskTerminalError) throw error
     if (error instanceof ApiClientError && (error.code === 'RUNTIME_EPOCH_CHANGED' || error.kind === 'invalid-response')) throw error
-    if (error instanceof Error && error.message && !['TypeError', 'AbortError'].includes(error.name) && streamController.signal.aborted) {
-      if (Date.now() >= deadline) throw new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
+    if (streamController.signal.aborted && Date.now() >= deadline) {
+      throw new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
     }
     return null
   } finally {
     if (timer !== undefined) clearTimeout(timer)
+    clearTimeout(snapshotTimer)
     signal.removeEventListener('abort', onAbort)
     await reader?.cancel().catch(() => {})
     if (response && !response.bodyUsed) await response.body?.cancel().catch(() => {})

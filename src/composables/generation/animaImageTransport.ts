@@ -95,7 +95,7 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
         { status: state.backendStatus, currentNode: state.currentNode, progress: state.progress },
         { status: job.status, currentNode: job.currentNode, progress: job.progress },
       )
-      const progress = nextDrawingProgress(state.progress, job.progress)
+      const progress = stale ? state.progress : nextDrawingProgress(state.progress, job.progress)
       const backendStatus = stale ? state.backendStatus : job.status
       const currentNode = stale ? state.currentNode : nextDrawingStage(state.currentNode, job.currentNode)
       const previewDataUrl = stale ? state.previewDataUrl : drawingPreviewUrl(job.previewDataUrl) ?? state.previewDataUrl
@@ -169,7 +169,7 @@ export async function runRuntimeAnima(options: {
       { status: state.backendStatus, currentNode: state.currentNode, progress: state.progress },
       { status: value.status, currentNode: live?.currentNode, progress: live?.value },
     )
-    const progress = nextDrawingProgress(state.progress, live?.value)
+    const progress = stale ? state.progress : nextDrawingProgress(state.progress, live?.value)
     const currentNode = stale ? state.currentNode
       : (typeof live?.currentNode === 'string' ? nextDrawingStage(state.currentNode, live.currentNode) : (normal ? state.currentNode : null))
     const previewDataUrl = stale ? state.previewDataUrl : drawingPreviewUrl(live?.previewDataUrl) ?? state.previewDataUrl
