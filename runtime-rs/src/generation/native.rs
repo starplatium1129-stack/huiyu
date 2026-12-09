@@ -208,6 +208,11 @@ pub(super) async fn submit(inner: Arc<Inner>, job: Arc<Job>) {
     }
     let worker = inner.clone();
     let ticket = inner.native.queue.enqueue(&job.id, &job.input);
+    if !token.is_cancelled()
+        && let Execution::Native(plan) = &job.execution
+    {
+        inner.native.request_prewarm_handoff(plan);
+    }
     inner.tasks.spawn(async move {
         let slot = ticket.acquire(&worker.native, &token).await;
         match slot {

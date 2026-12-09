@@ -42,6 +42,7 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
 | 独立图像放大 | `POST /api/muse/upscale` | `202` 异步批次队列；传 `initImage` 或 `imageBase64`（≤8 MiB）及 `upscaler`（`remacri`/`ultrasharp`）、`scale`（1.1–3.0） |
 | 远程图像反推 | `GET /api/muse/interrogate/status`<br>`POST /api/muse/interrogate` | 直连 raw（≤20 MiB）或中转 Base64 JSON（≤8 MiB）；支持 `mode`（`tag`/`caption`）、`threshold`、`assist`、`subjectMode`（`free`/`bound`）、`layout`、`noCache`（默认启用内存+本地 SQLite 14 天结果缓存，仅缓存成功结果，命中返回 `cacheHit: true`） |
 | 查询进度 / 取消 | `GET /api/muse/batches/{batchKey}`<br>`DELETE <cancelPath>` | 查看每项 `status`、`progress`、`resultUrl`；取消整批或单张 |
+| 查看成图缩略图 | `GET /api/muse/preview/batch/{batchKey}`<br>`GET /api/muse/gallery/{id}/preview` | 只读 JPEG/WebP 缩略图，返回 Base64 `data` 和原图校验信息。批次可传 `item`（从 1 开始），作品可传 `idType`（`string`/`number`）。 |
 | 队列与恢复 | `GET /api/muse/queue`<br>`GET /api/muse/jobs` | 查排队；按 `since` / `nextBefore` / `agent` / `status` 找回近期单图或批次 |
 
 - **目录默认配方**：支持 `anima-miaomiao-v1.6`（默认）、`moss-miaomiao-base-v1.0`、`moss-miaomiao-base-v1.1` 及 `krea2-turbo` / `krea2-raw`（动态编译英文自然语言配方并支持 `styleLoraId`，以本机已安装版本为准）。
@@ -76,6 +77,8 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
    $batchKey = Read-Host "输入回执中的 batchKey"
    cli-anything-huiyu --json wait $batchKey --out .\成图.png
    ```
+
+5. **让 Muse 看图，而非只返回文字回执**。HTTPS 中转需部署支持缩略图的 Worker，出图机也需使用支持缩略图接口的绘遇版本。已有中转可从更新后的仓库重新运行 `.\tools\muse-relay\setup.ps1`，沿用原中转名与 X-Token。执行 `cli-anything-huiyu --json preview $batchKey --out .\预览.jpg` 可接收 JPEG 预览；MCP 用 `huiyu_query` 的 `preview` 或在 `job` 中设 `includePreview: true`，图像以独立的 `image` 内容块返回。使用 `invoke --stream` 时，独立预览的图像位于 `data`，附带预览的图像位于 `preview.data`。缩略图限机主私聊，不替代原图下载；主力机离线时，已缓存的原图仍可按上一步下载。
 
 ---
 

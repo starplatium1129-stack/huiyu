@@ -91,6 +91,7 @@ const commands = {
 const HISTORY_STATUSES = new Set(sp('waiting queued running cancelling succeeded failed cancelled interrupted completed'))
 const SCOPED_ACTIONS = new Set(sp('status key catalog detail models draw draw_preview batch upscale job errors cancel'))
 const BATCH_KEY_ACTIONS = new Set(sp('job errors cancel save preview draw batch upscale interrogate voice_say video_create video_job video_cancel video_batch video_concat video_retry'))
+const VISUAL_RECEIPT_ACTIONS = new Set(sp('preview job gallery_show save'))
 
 const modCache = new Map()
 const load = name => modCache.get(name) ?? (modCache.set(name, import(`./${name}`)), modCache.get(name))
@@ -204,10 +205,11 @@ async function run(name, opts, args, session, sub) {
 }
 
 let toolActions
-async function invokePayload(input, { hostMeta, mcp = false } = {}) {
+async function invokePayload(input, { hostMeta, mcp = false, inlinePreview = false } = {}) {
   const [{ join }, muse] = await Promise.all([import('node:path'), load('muse.mjs')])
   if (!toolActions) toolActions = new Set((await import('./tool.json', { with: { type: 'json' } })).default.function.parameters.properties.action.enum)
   const prevAgent = process.env.HUIYU_CLI_AGENT, prevScope = process.env.HUIYU_CLI_SCOPE
+  const previewContext = { mcp: mcp && !inlinePreview }
   const trustedMeta = process.env.HUIYU_CLI_TRUST_HOST_META === '1' && hostMeta && typeof hostMeta === 'object'
   if (trustedMeta) {
     if (typeof hostMeta.agent === 'string' && hostMeta.agent) process.env.HUIYU_CLI_AGENT = hostMeta.agent
@@ -272,7 +274,7 @@ async function invokePayload(input, { hostMeta, mcp = false } = {}) {
         video_batch: () => muse.api('POST', '/api/muse/video/batches', { ...params, requestKey: muse.requestKey(batchKey ?? params.requestKey ?? muse.newRequestKey()) }),
         preview: async () => {
           if (Object.keys(params).some(k => !['id', 'idType', 'maxEdge', 'format', 'quality'].includes(k))) throw new Error('preview 仅接受 id、idType、maxEdge、format 和 quality。保存缩略图请用 CLI --out。')
-          return (await load('media.mjs')).fetchPreview({ ...params, batchKey, item }, { mcp })
+          return (await load('media.mjs')).fetchPreview({ ...params, batchKey, item }, previewContext)
         },
         memory_search: async () => (await load('media.mjs')).memorySearch(params),
         studio_projects: async () => (await load('media.mjs')).studioProjects(),
@@ -290,7 +292,7 @@ async function invokePayload(input, { hostMeta, mcp = false } = {}) {
           q['page-size'] ??= '10'
           return (await load('media.mjs')).galleryList(q)
         },
-        gallery_show: async () => (await load('media.mjs')).galleryShow(params.id, params, { mcp }),
+        gallery_show: async () => (await load('media.mjs')).galleryShow(params.id, params, previewContext),
         models: async () => {
           if (Object.entries(params).some(([k, v]) => !['modelId', 'character'].includes(k) || typeof v !== 'string')) throw new Error('models 只接受可选的 modelId 和 character 文本。')
           return (await load('diagnostics.mjs')).models(params)
@@ -326,7 +328,7 @@ async function invokePayload(input, { hostMeta, mcp = false } = {}) {
       if (action === 'recent' || (action === 'errors' && batchKey === undefined)) opts.limit ??= '10'
       if (item !== undefined) opts.item = String(item)
       if (action === 'save') args.push(join(process.env.HUIYU_CLI_OUTPUT_DIR || process.cwd(), `huiyu-${args[0]}-${item ?? 1}.png`))
-      return await run(action, opts, args, { mcp })
+      return await run(action, opts, args, previewContext)
     } catch (e) { throw Object.assign(e, { command: action }) }
   } finally {
     if (trustedMeta) {
@@ -383,8 +385,10 @@ async function execute(argv, session, json, compact) {
         const parsed = JSON.parse(line)
         const envelope = trustMeta && parsed && typeof parsed === 'object' && parsed.__hostEnvelope === true
         const payload = envelope ? normalizeToolCall(parsed.tool ?? 'huiyu_drawing', parsed.args) : parsed
-        const raw = await invokePayload(payload, { hostMeta: envelope ? parsed.meta : undefined, mcp: Boolean(envelope) })
-        process.stdout.write(JSON.stringify(toolTextReceipt(compact ? compactReceipt(raw) : raw, envelope ? undefined : payload.action)) + '\n')
+        // Host envelopes select typed tools, but NDJSON still needs the regular inline JSON image.
+        const raw = await invokePayload(payload, { hostMeta: envelope ? parsed.meta : undefined, mcp: Boolean(envelope), inlinePreview: true })
+        const action = !envelope || VISUAL_RECEIPT_ACTIONS.has(payload.action) ? payload.action : undefined
+        process.stdout.write(JSON.stringify(toolTextReceipt(compact ? compactReceipt(raw) : raw, action)) + '\n')
       } catch (e) { process.stdout.write(JSON.stringify(failure(e, e.command ?? 'invoke')) + '\n') }
     }
     return

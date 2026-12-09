@@ -19,6 +19,7 @@ pub(super) struct Flight {
     loras: Vec<Value>,
     intent: PrewarmIntent,
     token: CancellationToken,
+    foreground: Arc<AtomicBool>,
 }
 
 impl Flight {
@@ -61,6 +62,18 @@ impl Engine {
             flight.token.cancel();
         }
     }
+
+    pub(super) fn request_prewarm_handoff(&self, plan: &Plan) {
+        if !plan.sd_cpp || plan.input["hiresOnly"] == true || plan.input["mediaKind"] == "video" {
+            return;
+        }
+        let flight = self.prewarm.lock().unwrap_or_else(|error| error.into_inner());
+        if let Some(flight) = flight.as_ref().filter(|flight| {
+            flight.model == plan.input["modelId"] && flight.loras == plan.loras
+        }) {
+            flight.foreground.store(true, Ordering::Release);
+        }
+    }
 }
 
 impl Service {
@@ -74,7 +87,14 @@ impl Service {
         let owner = self.inner.clone();
         let token = owner.cancel.child_token();
         let _disconnect = token.clone().drop_guard();
-        let flight = Flight { model: plan.input["modelId"].clone(), loras: plan.loras.clone(), intent, token: token.clone() };
+        let foreground = Arc::new(AtomicBool::new(false));
+        let flight = Flight {
+            model: plan.input["modelId"].clone(),
+            loras: plan.loras.clone(),
+            intent,
+            token: token.clone(),
+            foreground: foreground.clone(),
+        };
         let guard = {
             let mut current = owner.native.prewarm.lock().unwrap_or_else(|error| error.into_inner());
             if let Some(active) = current.as_ref() {
@@ -102,7 +122,7 @@ impl Service {
             }
             let deadline = token.clone();
             let timer = tokio::spawn(async move { tokio::time::sleep(Duration::from_secs(35)).await; deadline.cancel(); });
-            let result = sd_cpp::prewarm_sd_cpp(&owner, &plan, has_resident, &token).await;
+            let result = sd_cpp::prewarm_sd_cpp(&owner, &plan, has_resident, &token, &foreground).await;
             timer.abort();
             if result.as_ref().is_err_and(|error| error.code == "TERMINATION_UNCONFIRMED") {
                 owner.native.block_on_unconfirmed_release();
@@ -123,6 +143,7 @@ mod tests {
         use PrewarmIntent::*;
         let flight = |model: &str, intent| Flight {
             model: json!(model), loras: vec![], intent, token: CancellationToken::new(),
+            foreground: Arc::new(AtomicBool::new(false)),
         };
         let main = flight("anima-miaomiao-v1.6-sdcpp", Background);
         let moss = flight("moss-miaomiao-base-v1.1-sdcpp", ModelSwitch);

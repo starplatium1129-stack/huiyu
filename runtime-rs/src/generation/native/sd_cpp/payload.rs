@@ -274,6 +274,7 @@ pub(super) async fn execute_image(
     standalone_upscale: Option<(Value, image::RgbImage)>,
     cancel: &CancellationToken,
 ) -> Result<(Value, Option<Arc<Vec<u8>>>)> {
+    let prewarm_handoff = server.pending_anima_handoff.take().is_some();
     let data = &request["input"];
     let model_id = data["modelId"].as_str().unwrap_or("");
     let h3_image = model_id == "minimax-h3-image-q4";
@@ -454,8 +455,8 @@ pub(super) async fn execute_image(
         "modelSha256": diff_sha,
         "memoryPolicy": if server.identity.placement.resident() { "resident" } else { "offload" },
         "modelIdentityScope": "full-byte-chunk-sha256",
-        "weightReuse": reused,
-        "modelReused": reused,
+        "weightReuse": reused && !prewarm_handoff,
+        "modelReused": reused && !prewarm_handoff,
         "contextId": server.context_id,
         "loadCount": server.loads,
         "workerPid": server.pid,
@@ -468,6 +469,9 @@ pub(super) async fn execute_image(
             observation["vramBudgetGiB"] = json!(server.identity.budget_gib);
         }
         observation["prewarmed"] = json!(reused && server.prewarmed);
+    }
+    if prewarm_handoff {
+        observation["prewarmHandoff"] = json!(true);
     }
     server.prewarmed = false;
     if let Some(mode) = inpaint_mode {

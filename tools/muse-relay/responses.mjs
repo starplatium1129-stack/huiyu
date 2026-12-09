@@ -62,6 +62,8 @@ export const publicGuide = {
   gallery: { list: '/api/muse/gallery', item: '/api/muse/gallery/{id}', file: '/api/muse/gallery/{id}/file',
     partBytes: PART, maxPartCount: 16,
     usage: '严格只读浏览作品册；经中转下载原文件使用 GET /api/muse/gallery/{id}/file?part=N&count=M（数字 ID 附 idType=number），校验 SHA-256。' },
+  visualPreview: { batch: '/api/muse/preview/batch/{batchKey}', gallery: '/api/muse/gallery/{id}/preview',
+    usage: '机主私聊用 GET 读取 JPEG/WebP 缩略图。使用同一 X-Token，Base64 图像在 data 字段；原图仍按 resultFlow 下载。' },
   followup: '用同 X-Token 跟随每张图的 next：application/json 按 retryAfterSeconds 查批次 statusPath；image/png 下载 resultUrl（有 ranges 可并行）；next=null 查 status、deliveryStatus 与 error。',
   download: '支持 200 整图或按 next.ranges 并发 206 Range 下载，保存前校验 PNG 文件头、字节数与 SHA-256。receivePath 支持长轮询，202 或 pending=true 按 Retry-After 续查。',
   resultFlow: {

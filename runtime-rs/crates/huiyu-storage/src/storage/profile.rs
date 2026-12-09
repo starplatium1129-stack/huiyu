@@ -431,6 +431,11 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             let record_key=if kind=="profile.saveDraft" {command["windowId"].as_str().filter(|w|!w.is_empty()).map(|w|format!("{w}:{key}")).unwrap_or_else(||key.into())} else {key.into()};
             let existing:Option<i64>=c.db.query_row("SELECT revision FROM profile_records WHERE domain=? AND record_key=?",params![selected,record_key],|r|r.get(0)).optional()?;
             if json!(existing)!=command["expectedRevision"] {return Err(conflict("REVISION_CONFLICT","Profile record has a newer revision"))}
+            // Only the direct chunked format is both fully validated above and
+            // protected from collection below. Read its baseline before overwriting it.
+            let archive_baseline = if key == CHAT_ARCHIVE && value["storageFormat"] == search::CHUNKED_ARCHIVE {
+                chat_search::archive_baseline(c, existing)?
+            } else { None };
             media_refs::replace_decoded(c,selected,&record_key,decoded)?;
             // Both writes share this transaction. Release the decoded tree
             // before encoding the original value and constructing its receipt.
@@ -439,7 +444,7 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             c.db.execute("INSERT INTO profile_records VALUES(?,?,?,?) ON CONFLICT(domain,record_key) DO UPDATE SET body=excluded.body,revision=excluded.revision",params![selected,record_key,stringify(value),revision])?;
             if key==CHAT_ARCHIVE {
                 archive::collect(c,value)?;
-                chat_search::sync_archive(&c.db, || c.check_cancel())?;
+                chat_search::sync_saved_archive(c, archive_baseline, value, revision)?;
             }
             // Callers already retain the exact submitted value. Opt-in writes
             // persist/replay only the acknowledgement, not another full archive.
