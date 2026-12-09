@@ -110,6 +110,7 @@ export interface GenerationPresentation {
   message: string
   progress: number | null
   previewUrl?: string | null
+  resultRead?: 'reading' | 'retry'
   needsReview: boolean
   completed: boolean
   canRetryCancellation: boolean

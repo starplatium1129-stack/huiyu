@@ -173,6 +173,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   }
   const models = shallowRef<DirectImageModelStatus[]>([]), checking = ref(false), ready = ref(false), initializing = ref(false), statusError = ref('')
   const result = shallowRef<ImageTask | null>(null), resultBlob = shallowRef<Blob | null>(null), resultUrl = ref('')
+  const resultReadFailed = ref(false)
   const busy = ref(false), importing = ref(false), observing = ref(false), cancelling = ref(false), saving = ref(false), saved = ref(false)
   const error = ref(''), notice = ref(''), sourceChanged = ref(false)
   const lifetime = new AbortController(), owner = imageMediaSession()
@@ -333,17 +334,23 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   }
   async function observe() {
     if (observing.value || !request.value && !task.value) return
-    observing.value = true; error.value = ''
+    observing.value = true; resultReadFailed.value = false; error.value = ''
     try {
       check()
       const completed = await session.observe()
       if (!completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
-      if (result.value?.taskId !== completed.taskId) { saved.value = false; setUrl(resultUrl, null); resultBlob.value = null }
-      result.value = structuredClone(completed)
       const blob = await fetchImageTaskResult(completed, lifetime.signal); check()
       if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error('结果不是有效的 PNG 图片')
+      // Commit the canvas only after the original task's PNG has been read.
+      if (result.value?.taskId !== completed.taskId) saved.value = false
+      result.value = structuredClone(completed)
       resultBlob.value = blob; setUrl(resultUrl, blob); notice.value = '可导出或存入我的作品'
-    } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
+    } catch (cause) {
+      if (!lifetime.signal.aborted) {
+        resultReadFailed.value = task.value?.status === 'succeeded' && terminal(task.value)
+        error.value = message(cause)
+      }
+    }
     finally { observing.value = false }
   }
   async function cancel() {
@@ -525,7 +532,13 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       session.restore()
       if (request.value) {
         await session.resolve()
-        if (terminal(task.value)) await releaseRequest()
+        const restored = task.value
+        // A finished task is not a delivered PNG. Keep the accepted identity
+        // across navigation even if the canvas draft is missing or slow to save.
+        // An explicit request to open another job or artwork still takes precedence.
+        if (terminal(restored) && (restored?.status !== 'succeeded' || artworkId || taskId && taskId !== restored.taskId)) {
+          await releaseRequest()
+        }
       }
       if (!taskId && !artworkId && !task.value && !request.value && draft?.resultTaskId) {
         try { const found = await session.load(draft.resultTaskId); check(); accept(found) }
@@ -536,7 +549,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       } else if (taskId && taskId !== task.value?.taskId) {
         notice.value = '上次操作尚未确认，已恢复原请求；其他结果可在任务中心查看'
       }
-      const input = request.value?.input || (taskId || !draft ? task.value?.input : undefined)
+      const input = request.value && !terminal(task.value) ? request.value.input
+        : taskId || !draft ? task.value?.input : undefined
       if (input) {
         if (!input.mossUpscaleScale) {
           for (const key of Object.keys(form) as (keyof typeof form)[]) {
@@ -608,7 +622,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   }
   onScopeDispose(() => { stopRuntime(); clearTimeout(draftTimer); void persistDraft(); lifetime.abort(); setUrl(sourceUrl, null); setUrl(resultUrl, null); for (const value of references.value) URL.revokeObjectURL(value.url) })
   return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, statusError, task, request, result, resultUrl, resultBlob,
-    busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText,
+    busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText, resultReadFailed,
     ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
     continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, archiveSnapshot, clearResult, initialize }
 }

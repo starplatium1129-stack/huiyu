@@ -171,7 +171,11 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   const presentation = computed<GenerationPresentation>(() => {
     const state = session.value, task = state?.task.value
     const preparation = preparingSubmission.value
-    const needsReview = !preparation && !!state?.unresolved.value && !state.observing.value && !state.busy.value && !state.cancelling.value
+    const resultRead = !preparation && task?.status === 'succeeded' && task.upstreamSettled && task.recoveryState === 'normal'
+      ? state?.observing.value ? 'reading' : state?.resultReadFailed.value ? 'retry' : undefined
+      : undefined
+    const needsReview = resultRead === 'retry'
+      || !preparation && !!state?.unresolved.value && !state.observing.value && !state.busy.value && !state.cancelling.value
     const phase = preparation ? preparation.signal.aborted ? 'cancelling' : 'preparing'
       : needsReview ? 'failed'
       : state?.cancelling.value || task?.status === 'cancelling' ? 'cancelling'
@@ -183,11 +187,13 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
       if (preparation.signal.aborted) message = '正在停止准备…'
       else message = coordinatingCast.value ? '正在协调角色动作与构图…' : '正在保存绘图草稿…'
     } else if (phase === 'cancelling') message = stopError || '正在等待停止确认…'
+    else if (resultRead === 'reading') message = '已完成，正在读取成片…'
+    else if (resultRead === 'retry') message = '生成已结束，可重新读取原成片，不会重新生成'
     else if (needsReview) message = state?.error.value || '任务状态待确认，可重新查询原请求'
     return { phase, message, progress: phase === 'running' && state?.progress.value != null ? state.progress.value / 100 : null,
       previewUrl: phase === 'running' ? task?.runtimeTask?.liveProgress?.previewDataUrl : null,
-      needsReview,
-      completed: phase === 'succeeded' && !!state?.resultUrl.value, canRetryCancellation: !!stopError, review: () => { void state?.observe() } }
+      needsReview, resultRead,
+      completed: phase === 'succeeded' && state?.result.value?.taskId === task?.taskId && !!state?.resultUrl.value, canRetryCancellation: !!stopError, review: () => { void state?.observe() } }
   })
   function cancel() {
     if (!preparingSubmission.value) return session.value?.cancel()

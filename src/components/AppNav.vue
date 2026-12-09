@@ -14,7 +14,7 @@
         <RouterLink
           v-for="item in primaryNav"
           :key="item.id"
-          :to="item.to"
+          :to="item.id === 'director' ? drawingDestination : item.to"
           :aria-label="item.id === 'chat' ? '房间 · 角色聊天' : undefined"
           :target="openBesideTask(item.to) ? '_blank' : undefined"
           :rel="openBesideTask(item.to) ? 'noopener' : undefined"
@@ -207,6 +207,15 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
 }
 
 const route = useRoute()
+const lastDrawingEngine = ref<'moss' | 'qwen' | null>(null)
+watch(() => [route.path, route.query.engine] as const, ([path, engine]) => {
+  if (path === '/prompt-builder') lastDrawingEngine.value = engine === 'moss' || engine === 'qwen' ? engine : null
+}, { immediate: true })
+// The navigation link returns to the last drawing engine, without replaying a
+// one-shot task, model-preparation or editor deep link.
+const drawingDestination = computed(() => lastDrawingEngine.value
+  ? { path: '/prompt-builder', query: { engine: lastDrawingEngine.value } }
+  : '/prompt-builder')
 const { effectiveGlassMode } = useDesktopPreferences()
 const searchShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
 const { activeCount } = useTaskCenter()
