@@ -8,12 +8,10 @@ import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { COLOR_MOODS } from '@/config/promptConstants'
 import { type ScenarioCharacter, scenarioCastPrompt } from '@/config/scenarios'
 import { isCompanionDrawingPath, parseCompanionDrawingDraft } from '@/utils/chatStorageSchema'
-import { defaultOutfit, findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter, findOutfit, type PopularCharacter, type SceneBlueprint } from '@/utils/popularContent'
-import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
+import { defaultOutfit, findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
 import type { PromptDraftRecovery } from './usePromptWorkspace'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
-type AnimaSession = ReturnType<typeof useAnimaSession>
 
 function isCharKey(value: unknown): value is CharKey {
   return value === 'nene' || value === 'natsume' || value === 'triad' || value === 'none'
@@ -27,13 +25,11 @@ interface PromptDeepLinkDeps {
   generationBusy: Readonly<Ref<boolean>>
   /** Host setter synchronizes engine dimensions through the existing supported-size policy. */
   sdSize: Ref<string>
-  patchAnimaState: AnimaSession['patchState']
   /** 热门蓝图全量列表展开开关（预选蓝图卡片可能不在推荐 3 个里）。 */
   showAllBlueprints: Ref<boolean>
   selectPopularSource: (source: 'studio' | 'popular') => void
   selectBlueprint: (blueprint: SceneBlueprint) => void
   selectScene: (scene: Scene) => void
-  applyRecommendedEngine: (character: PopularCharacter | null) => void
   applyHistory: (entry: ArtworkRecord, keepAsVariant?: boolean) => void | boolean | Promise<void | boolean>
 }
 
@@ -71,7 +67,6 @@ async function applyCompanionDraft(path: string, deps: PromptDeepLinkDeps, isCur
     if (studio) pb.setChar(reference.character as 'nene' | 'natsume')
     else if (character && catalogOutfit) {
       pb.setPopularSubject(character.id, catalogOutfit.id, null, { outfitExplicit: outfit !== 'default' })
-      deps.applyRecommendedEngine(character)
     }
     pb.setStory(reference.description)
     pb.visualDescription = visual.trim()
@@ -93,7 +88,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
     if (isCurrent()) await applyCompanionDraft(q.companionDraft, deps, isCurrent)
     return { handled: true, historyApplied: false }
   }
-  const { pb, sdSize, patchAnimaState, showAllBlueprints } = deps
+  const { pb, sdSize, showAllBlueprints } = deps
   const historyLink = ['remix', 'regen', 'variant'].some(key => typeof q[key] === 'string')
   let historyEntry: ArtworkRecord | null = null
   if (historyLink) {
@@ -124,7 +119,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
       if (pb.isPopular && !cast) deps.selectPopularSource('studio')
       pb.clearScene()
       const char: ScenarioCharacter = q.char === 'nene' || q.char === 'natsume' ? q.char : 'nene'
-      if (cast && outfit) { deps.selectPopularSource('popular'); pb.setPopularSubject(cast.id, outfit.id, null, { outfitExplicit: true }); deps.applyRecommendedEngine(cast) }
+      if (cast && outfit) { deps.selectPopularSource('popular'); pb.setPopularSubject(cast.id, outfit.id, null, { outfitExplicit: true }) }
       else pb.setChar(char)
       pb.setStory(`${scenario.name} · ${act.title}：${act.desc}`)
       pb.storyOrigin = { scenarioId: scenario.id, actId: act.n, title: `${scenario.name} · ${act.title}`, characterId: cast?.id || char, outfitId: outfit?.id, outfitProse: outfit ? undefined : scenario.outfitProse }
@@ -160,8 +155,6 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
       if (!outfit) { pb.flash('所选衣装已更新，请重新选择；当前草稿已保留'); return { handled: false, historyApplied: false } }
       deps.selectPopularSource('popular')
       pb.setPopularSubject(target.id, outfit.id, blueprintId, { outfitExplicit: typeof q.outfit === 'string' })
-      patchAnimaState({ modelId: target.recommendedEngine })
-      deps.applyRecommendedEngine(target)
       if (blueprintId) {
         const blueprint = findPopularBlueprint(pb.sceneBlueprints, blueprintId)
         if (blueprint) {

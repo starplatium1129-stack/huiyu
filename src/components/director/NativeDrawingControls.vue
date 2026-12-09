@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, useId, watch } from 'vue'
+import { computed, useId } from 'vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
+import DrawingRunnerSwitch from './DrawingRunnerSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -12,10 +13,7 @@ import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
 import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
 import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
-import {
-  counterpartModelId, isSdCppModelId, nativeRunnerMode, setNativeRunnerMode,
-  stripSdCppLabelSuffix, syncNativeRunnerModeFromModel, type NativeRunnerMode,
-} from '@/storage/nativeRunnerMode'
+import { isSdCppModelId, setNativeRunnerMode, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 
 const props = defineProps<{ drawing: NativeDrawing; busy: boolean }>()
 const emit = defineEmits<{ sizeTouched: [] }>()
@@ -28,40 +26,21 @@ const isMoss = computed(() => props.drawing.mode.value === 'moss')
 const hasDualRunnerModes = computed(() => isMoss.value
   && Boolean(state.value?.modelOptions.some(option => isSdCppModelId(option.value)))
   && Boolean(state.value?.modelOptions.some(option => !isSdCppModelId(option.value))))
-const visibleModelOptions = computed(() => {
-  const options = state.value?.modelOptions ?? []
-  const statusList = state.value?.models.value ?? []
-  const isAvailable = (id: string) => statusList.find(item => item.id === id)?.available !== false
-  const filtered = !hasDualRunnerModes.value
-    ? [...options]
-    : options
-      .filter(option => isSdCppModelId(option.value) === (nativeRunnerMode.value === 'sdcpp'))
-      .map(option => ({
-        ...option,
-        label: nativeRunnerMode.value === 'sdcpp' ? stripSdCppLabelSuffix(option.label) : option.label,
-      }))
-  return filtered.sort((a, b) => Number(!isAvailable(a.value)) - Number(!isAvailable(b.value)))
-})
-function reconcileMossRunnerModel(mode: NativeRunnerMode) {
-  const currentState = state.value
-  if (!hasDualRunnerModes.value || !currentState || props.drawing.locked.value) return
-  const candidates = currentState.modelOptions.map(option => ({
-    id: option.value,
-    available: currentState.models.value.find(item => item.id === option.value)?.available,
-  }))
-  const next = counterpartModelId(currentState.form.modelId, candidates, mode)
-  if (next && next !== currentState.form.modelId) currentState.form.modelId = next
-}
-function chooseRunnerMode(mode: NativeRunnerMode) {
-  if (props.drawing.locked.value || nativeRunnerMode.value === mode) return
+const runnerModels = computed(() => (state.value?.modelOptions ?? []).map(option => ({
+  id: option.value,
+  available: state.value?.models.value.find(model => model.id === option.value)?.available,
+})))
+const visibleModelOptions = computed(() => (state.value?.modelOptions ?? []).map(option => ({
+  ...option,
+  available: runnerModels.value.find(model => model.id === option.value)?.available,
+})).sort((a, b) => Number(a.available === false) - Number(b.available === false))
+  .map(option => ({ value: option.value, label: option.label + (option.available === false ? ' · 未就绪' : '') })))
+function chooseRunnerModel(id: string, mode: NativeRunnerMode) {
+  const current = state.value
+  if (!current || props.drawing.locked.value || !current.models.value.some(model => model.id === id && model.available)) return
+  current.form.modelId = id
   setNativeRunnerMode(mode)
-  reconcileMossRunnerModel(mode)
 }
-watch([hasDualRunnerModes, nativeRunnerMode, () => state.value?.ready.value], ([dual]) => {
-  if (!dual || !state.value) return
-  syncNativeRunnerModeFromModel(state.value.form.modelId, false)
-  reconcileMossRunnerModel(nativeRunnerMode.value)
-}, { immediate: true })
 
 interface SegmentOption<T extends string> {
   value: T
@@ -107,8 +86,9 @@ const mossTextOptions = computed<SegmentOption<'auto' | 'bf16' | 'fp8' | 'int8'>
   ]
 })
 
-const readinessState = computed<'ready' | 'error' | 'unavailable'>(() => {
-  if (state.value?.statusError.value) return 'error'
+const readinessState = computed<'checking' | 'ready' | 'error' | 'unavailable'>(() => {
+  if (!state.value?.modelsChecked.value) return 'checking'
+  if (state.value.statusError.value) return 'error'
   return state.value?.selected.value?.available ? 'ready' : 'unavailable'
 })
 
@@ -155,11 +135,6 @@ function editOriginal() {
       <div class="native-field">
         <div class="native-model-header">
           <label :for="idOf('model')">基础模型</label>
-          <div v-if="hasDualRunnerModes" class="studio-segments studio-segments--compact native-runner-toggle" role="group" aria-label="模型运行核心">
-            <AnimatedSelection />
-            <button type="button" :aria-pressed="nativeRunnerMode === 'sdcpp'" :disabled="drawing.locked.value" @click="chooseRunnerMode('sdcpp')">sd.cpp</button>
-            <button type="button" :aria-pressed="nativeRunnerMode === 'python'" :disabled="drawing.locked.value" @click="chooseRunnerMode('python')">Python</button>
-          </div>
         </div>
         <StudioSelect :id="idOf('model')" v-model="state.form.modelId" label="基础模型" size="sm" :options="visibleModelOptions" :disabled="drawing.locked.value" />
       </div>
@@ -168,11 +143,11 @@ function editOriginal() {
         <div class="native-readiness-head">
           <span class="native-status-pill" :data-state="readinessState">
             <span class="native-status-dot" aria-hidden="true"></span>
-            {{ readinessState === 'ready' ? '已就绪' : readinessState === 'error' ? '检查异常' : '未就绪' }}
+            {{ readinessState === 'ready' ? '已就绪' : readinessState === 'checking' ? '正在检查…' : readinessState === 'error' ? '检查异常' : '未就绪' }}
           </span>
           <span v-if="readinessState === 'ready'" class="native-speed-tag">{{ mossSpeedSummary }}</span>
           <div class="native-readiness-actions">
-            <RouterLink v-if="!state.selected.value?.available" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: state.form.modelId } }">准备模型</RouterLink>
+            <RouterLink v-if="readinessState === 'unavailable'" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: state.form.modelId } }">准备模型</RouterLink>
             <StudioTooltip content="重新检查模型状态" anchor>
               <button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="重新检查模型状态" :disabled="state.checking.value || busy" @click="state.refresh()"><ArchiveIcon name="refresh" /></button>
             </StudioTooltip>
@@ -239,6 +214,8 @@ function editOriginal() {
           <span class="native-summary-meta">{{ state.turbo.value ? '8 步' : `${state.form.steps} 步 · CFG ${state.form.cfg}` }} · {{ state.randomSeed.value ? '随机' : '固定' }}</span>
         </StudioDisclosureSummary>
         <div class="native-advanced" data-disclosure-content>
+          <DrawingRunnerSwitch v-if="hasDualRunnerModes" :model-id="state.form.modelId" :models="runnerModels"
+            :busy="drawing.locked.value" @select="chooseRunnerModel" />
           <div class="native-pair">
             <div class="native-field"><label :for="idOf('width')">宽度</label><input :id="idOf('width')" v-model.number="state.form.width" class="input input-sm native-num" type="number" min="512" :max="state.maxSize" :step="state.alignment" :disabled="drawing.locked.value" :aria-describedby="idOf('size-help')" @input="emit('sizeTouched')" /></div>
             <div class="native-field"><label :for="idOf('height')">高度</label><input :id="idOf('height')" v-model.number="state.form.height" class="input input-sm native-num" type="number" min="512" :max="state.maxSize" :step="state.alignment" :disabled="drawing.locked.value" :aria-describedby="idOf('size-help')" @input="emit('sizeTouched')" /></div>
@@ -349,8 +326,6 @@ function editOriginal() {
 .native-moss-quick { gap:var(--s-2); }
 .native-field label,.native-field-label { font-size:var(--fs-label); color:var(--text-secondary); line-height:var(--lh-label); }
 .native-model-header { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); min-width:0; }
-.native-runner-toggle { flex:none; }
-.native-runner-toggle button { padding:2px var(--s-2); font-size:var(--fs-label-xs); line-height:var(--lh-tight); }
 .native-readiness { display:grid; gap:var(--s-2); padding-block:var(--s-2); border-block:1px solid var(--border-soft); }
 .native-readiness-head { display:flex; align-items:center; gap:var(--s-2); flex-wrap:wrap; min-width:0; }
 .native-status-pill { display:inline-flex; align-items:center; gap:var(--s-1); font-size:var(--fs-label-xs); font-weight:500; color:var(--text-secondary); }

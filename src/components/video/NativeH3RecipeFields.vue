@@ -11,7 +11,7 @@ const lightVae = defineModel<boolean>('lightVae', { required: true })
 const id = useId()
 const effective = computed(() => choice.value === 'auto' ? props.defaultSteps : choice.value)
 const options = computed(() => [
-  { value: 'auto', label: `自动 · ${h3StepLabels[props.defaultSteps]}` },
+  { value: 'auto', label: '自动 · 随环境与加速' },
   ...(props.model.h3StandardSteps ? [20, 4, 8] as const : [2, 4, 8] as const).map(value => {
     const ready = value === 2 ? props.model.h3Dwd : value === 20 || props.model.turboSteps?.includes(value)
     return { value, label: h3StepLabels[value] + (ready ? '' : '（待导入）'), disabled: !ready }
@@ -33,9 +33,10 @@ function chooseDecoder(value: boolean) {
   <div class="field">
     <label :for="id" class="field-label">H3 采样配方</label>
     <StudioSelect :id="id" :model-value="choice" :options="options" :disabled="disabled" label="H3 采样配方"
-      :aria-invalid="issue ? 'true' : undefined" :aria-describedby="issue || effective === 2 ? id + '-hint' : undefined"
+      :aria-invalid="issue ? 'true' : undefined" :aria-describedby="issue || choice === 'auto' || effective === 2 ? id + '-hint' : undefined"
       @update:model-value="choose" />
     <small v-if="issue" :id="id + '-hint'" class="field-hint" role="status">{{ issue }}</small>
+    <small v-else-if="choice === 'auto'" :id="id + '-hint'" class="field-hint">实际配方受已安装模型、加速设置和时长影响。</small>
     <small v-else-if="effective === 2" :id="id + '-hint'" class="field-hint">最后一步直接输出画面，音轨同步生成。</small>
   </div>
   <ToggleSwitch v-if="effective !== 2 && model.h3LightVae" :model-value="lightVae" :disabled="disabled"

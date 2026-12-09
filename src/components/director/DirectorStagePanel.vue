@@ -45,10 +45,10 @@
           <div class="stage-quick-actions"><button class="btn btn-primary" type="button" @click="retryResultImage">重新读取</button></div>
         </div>
         <div v-else-if="generation.needsReview" class="stage-idle" role="status">
-          <div class="stage-placeholder-title">任务与结果待核对</div>
+          <div class="stage-placeholder-title">{{ generation.resultRead === 'retry' ? '成片暂未显示' : '任务与结果待核对' }}</div>
           <div class="stage-placeholder-copy">{{ generation.message }}</div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary" type="button" @click="generation.review">重新查询原请求</button>
+            <button class="btn btn-primary" type="button" @click="generation.review">{{ generation.resultRead === 'retry' ? '重新读取成片' : '重新查询原请求' }}</button>
             <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">找回上一张成片</button>
           </div>
         </div>
@@ -299,7 +299,7 @@ watch([loadedResultUrl, () => props.resultRevealUrl], ([loaded, reveal]) => {
     triggerFocusBurst()
   }
 })
-const waitingForResult = computed(() => retryingResult.value || Boolean(props.displayResultUrl
+const waitingForResult = computed(() => retryingResult.value || props.generation.resultRead === 'reading' || Boolean(props.displayResultUrl
   && !props.inpaintCompareActive && loadedResultUrl.value !== props.displayResultUrl && failedResultUrl.value !== props.displayResultUrl))
 // Progressive disclosure: hold the "reading result" chrome briefly so pre-decoded blob swaps never flash.
 const showResultWait = ref(false)

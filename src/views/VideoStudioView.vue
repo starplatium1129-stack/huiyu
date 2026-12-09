@@ -519,7 +519,7 @@ wan, wanResolution,
 durationOptions,
 duration,
 activeModel,
-steps, h3DefaultSteps, nativeH3Steps, h3Issue, h3Notice,
+steps, h3DefaultSteps, h3Summary, nativeH3Steps, h3Issue, h3Notice,
 videoAttention, chooseAttention,
 h3LightVae,
 negative,
@@ -635,8 +635,9 @@ const motionSelectOptions = motionOptions.map(item => ({ value: item.id, label: 
 const advancedSummary = computed(() => {
   const parts: string[] = []
   if (nativeVideo.value) {
+    if (h3Summary.value) parts.push(h3Summary.value)
     const activeAtt = attentionOptions.value.find(option => option.value === videoAttention.value)
-    if (activeAtt) parts.push(activeAtt.label.split(' · ')[0] || activeAtt.label)
+    if (activeAtt && (!h3Summary.value || videoAttention.value !== 'auto')) parts.push(activeAtt.label.split(' · ')[0] || activeAtt.label)
   } else if (activeModel.value?.id === 'minimax-h3') {
     parts.push(`${steps.value} 步`)
   }

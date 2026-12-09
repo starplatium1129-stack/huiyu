@@ -37,8 +37,8 @@
       <div class="gen-bar-status">
         <span role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
         <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">查看任务</button>
-        <button v-else-if="presentation.needsReview" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
-        <RouterLink v-if="!online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? '准备所选模型' : '检查绘图配置' }}</RouterLink>
+        <button v-else-if="presentation.needsReview && !presentation.resultRead" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
+        <RouterLink v-if="!checkingModel && !online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? '准备所选模型' : '检查绘图配置' }}</RouterLink>
         <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">准备角色包</RouterLink>
       </div>
       <small v-if="!showSize">{{ size.replace('x', ' × ') }}</small>
@@ -68,6 +68,7 @@ const props = defineProps<{
   busy: boolean
   presentation: GenerationPresentation
   online: boolean
+  checkingModel?: boolean
   connected?: boolean
   provider?: 'native' | 'comfy'
   readinessText?: string
@@ -100,11 +101,15 @@ const actions = {
   success: { text: '继续生成', icon: 'success' },
   error: { text: '重试生成', icon: 'refresh' },
   review: { text: '重新查询', icon: 'info' },
+  reading: { text: '读取成片…', icon: 'image' },
+  'retry-result': { text: '重新读取成片', icon: 'refresh' },
 } as const
 const cancelling = computed(() => props.presentation.phase === 'cancelling')
 const cancellationPending = computed(() => cancelling.value && !props.presentation.canRetryCancellation)
 const status = computed<keyof typeof actions>(() => {
   if (cancelling.value) return cancellationPending.value ? 'cancelling' : 'retry-stop'
+  if (props.presentation.resultRead === 'reading') return 'reading'
+  if (props.presentation.resultRead === 'retry') return 'retry-result'
   if (props.presentation.needsReview) return 'review'
   if (props.busy) return props.presentation.phase === 'preparing' ? 'preparing' : 'drawing'
   if (props.stopped || props.presentation.phase === 'cancelled') return 'stopped'
@@ -113,22 +118,24 @@ const status = computed<keyof typeof actions>(() => {
 })
 const action = computed(() => actions[status.value])
 const actionLabel = computed(() => status.value === 'success' ? '继续生成图片' : action.value.text)
-const actionDisabled = computed(() => !props.busy && !cancelling.value && !props.presentation.needsReview && (!props.online || !!props.blockedReason))
+const actionDisabled = computed(() => status.value === 'reading' || !props.busy && !cancelling.value && !props.presentation.needsReview && (!props.online || !!props.blockedReason))
 const missingCharacter = computed(() => props.blockedReason?.startsWith('缺少角色 LoRA'))
 const statusSummary = computed(() => cancelling.value ? props.presentation.message || '正在等待停止确认…'
-  : status.value === 'review' ? props.presentation.message || '任务状态待确认'
+  : (status.value === 'reading' || status.value === 'retry-result' || status.value === 'review') ? props.presentation.message || '任务状态待确认'
   : props.busy ? props.presentation.message || '正在绘制…' : status.value === 'stopped' ? props.presentation.message || '已停止生成'
+  : props.checkingModel ? '正在检查绘图模型…'
   : !props.online ? props.provider === 'native' ? '原生配置待检查' : '服务未连接'
   : props.error ? '绘制未完成' : status.value === 'success' ? '绘制完成'
   : props.blockedReason ? '待补充设置' : props.connected === false ? '生成时启动服务' : '准备就绪')
 const statusIcon = computed(() => {
-  if (status.value === 'retry-stop' || status.value === 'review') return 'warning'
+  if (status.value === 'retry-stop' || status.value === 'retry-result' || status.value === 'review') return 'warning'
   if (cancelling.value || status.value === 'stopped') return 'stop'
   if (props.busy) return 'spark'
   return props.error || !props.online || props.blockedReason ? 'warning' : 'success'
 })
 const actionTooltip = computed(() => {
   if (cancelling.value) return props.presentation.message || action.value.text
+  if (status.value === 'reading' || status.value === 'retry-result') return props.presentation.message
   if (status.value === 'review') return '核对现有任务与已保存结果'
   if (props.busy) return ''
   if (!props.online) return props.readinessText || '绘图配置待检查'
@@ -143,7 +150,8 @@ function ignoreHeldActivation(event: KeyboardEvent) {
 function activate(event: MouseEvent) {
   if (cancellationPending.value) return
   const button = event.currentTarget as HTMLButtonElement
-  if (status.value === 'review') props.presentation.review()
+  if (status.value === 'reading') return
+  if (status.value === 'review' || status.value === 'retry-result') props.presentation.review()
   else if (cancelling.value || props.busy) {
     if (!cancelling.value && suppressAccidentalStop(event.detail, event.timeStamp - lastGenerate)) return
     emit('cancel')

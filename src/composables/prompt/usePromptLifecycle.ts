@@ -122,8 +122,8 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
 }
 
 interface PromptLifecycleDeps extends
-    Pick<UseDirectorPopularInput, 'generationBusy' | 'pb' | 'sd' | 'drawEngine' | 'sdSize' | 'animaState' | 'patchAnimaState' | 'refreshAnimaBackend' | 'setDrawEngine' | 'applyRecommendedSize'>,
-    Pick<ReturnType<typeof useDirectorPopular>, 'applyPreparedModel' | 'applyManagedRoute' | 'refreshManagedRoute' | 'restorePopularDraft' | 'syncManagedRoute' | 'popularBlueprintPool' | 'blueprintCategories' | 'popularCategory'>,
+    Pick<UseDirectorPopularInput, 'generationBusy' | 'pb' | 'sd' | 'drawEngine' | 'sdSize' | 'refreshAnimaBackend' | 'applyRecommendedSize'>,
+    Pick<ReturnType<typeof useDirectorPopular>, 'applyPreparedModel' | 'refreshManagedRoute' | 'restorePopularDraft' | 'syncManagedRoute' | 'popularBlueprintPool' | 'blueprintCategories' | 'popularCategory'>,
     Pick<ReturnType<typeof useDirectorEngine>, 'displayResultUrl' | 'engineOnline' | 'updateAnimaPromptState'>,
     Pick<ReturnType<typeof usePromptMaterials>, 'sceneCollection' | 'sceneLimit'>,
     Pick<ReturnType<typeof usePromptDeepLink>, 'applyDeepLink' | 'hasFailedDeepLink'>,
@@ -142,7 +142,7 @@ interface PromptLifecycleDeps extends
 }
 
 /** Installed once by the workspace owner, independent of how its view exposes panels. */
-export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, DIRECTOR_MODE_KEY, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize, applyManagedRoute, refreshManagedRoute, restorePopularDraft, animaState, patchAnimaState, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, setDrawEngine, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps): () => Promise<void> {
+export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, DIRECTOR_MODE_KEY, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps): () => Promise<void> {
     // A newer visit owns setup; KeepAlive deactivation only retains jobs already started.
     let disposed = false;
     let viewActive = true;
@@ -294,10 +294,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
             sdSize.value = pb.sdParams.size;
         else if (!restoredRecipe && popularCatalogReady && pb.lastRecommendedSize)
             sdSize.value = pb.lastRecommendedSize;
-        if (!restoredRecipe && popularCatalogReady && pb.directorMode === 'basic')
-            await applyManagedRoute({ silent: true });
-        else
-            await refreshManagedRoute();
+        await refreshManagedRoute();
         if (!current()) return;
         // 热门角色草稿恢复（底模/蓝图尺寸/导演决策/后端白名单收敛）已下沉 useDirectorPopular
         if (!restoredRecipe && popularCatalogReady && typeof query.companionDraft !== 'string'
@@ -310,17 +307,6 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         if (failedDeepLink || typeof query.popular === 'string' && !handledDeepLink) return;
         if (query.quick === '1' && typeof query.companionDraft !== 'string') {
             if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
-            // 快速出图深链：Anima 引擎必须收敛到受控路线推荐的底模（工作室角色 → MiaoMiao v1.6），
-            // pro 模式不会走 applyManagedRoute，这里显式对齐到当前推荐底模。
-            if (!pb.isPopular) {
-                const route = await refreshManagedRoute();
-                if (!current()) return;
-                if ((route.engine === 'anima' || route.engine === 'krea2')
-                    && animaState.value.modelId !== route.modelId
-                    && animaState.value.models.some(model => model.id === route.modelId)) {
-                    patchAnimaState({ modelId: route.modelId });
-                }
-            }
             await nextTick();
             if (!current()) return;
             if (!engineOnline.value) {
@@ -358,11 +344,9 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
             syncAnimaCharacter();
         }
     });
-    // 热门角色不能使用 SD；同角色同蓝图的换装保留用户手选的引擎。
+    // 角色和衣装不拥有模型选择；只更新适用的角色 LoRA 与推荐。
     watch(() => pb.subject, (subject, previous) => {
-        if (subject.kind === 'popular' && drawEngine.value === 'sd') {
-            setDrawEngine('anima');
-        } else if (subject.kind === 'popular' && previous?.kind === 'popular'
+        if (subject.kind === 'popular' && previous?.kind === 'popular'
             && subject.characterId === previous.characterId && subject.blueprintId === previous.blueprintId) return;
         if (drawEngine.value !== 'sd') syncAnimaCharacter();
         syncManagedRoute();

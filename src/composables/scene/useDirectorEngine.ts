@@ -156,7 +156,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     const ready = animaState.value.online || animaState.value.managedStartAvailable === true
     if (drawEngine.value === 'anima') {
       if (pb.castRequiresNoLora) return ready && currentCapabilities.value.noLora
-      if (pb.isPopular || pb.isUnbound) return ready && animaState.value.models.some(m => m.id === animaState.value.modelId && m.available !== false && (!pb.isUnbound || m.capabilities?.noLora === true))
+      if (pb.isPopular || pb.isUnbound) return ready && animaState.value.models.some(m => m.id === animaState.value.modelId && m.available !== false)
       return ready && animaState.value.models.some(model => model.id === animaState.value.modelId && model.available !== false)
     }
     if (drawEngine.value === 'krea2') return ready && animaState.value.models.some(model => model.id === animaState.value.modelId && model.available !== false)

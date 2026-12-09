@@ -536,7 +536,7 @@ export function useVideoWorkspace() {
     supportsGeneratedAudio, supportsDialogueAndMusic, supportsNegative, aspectOptions,
     aspectRatio, aspectSize, motion, motionOptions,
     quality, qualities, durationOptions, duration, wan, wanResolution, activeModel, steps, nativeH3Steps, h3Steps: h3.steps,
-    h3DefaultSteps: h3.defaultSteps, h3Issue, videoAttention, chooseAttention: h3.chooseAttention, h3Notice: h3.notice, h3LightVae, negative,
+    h3DefaultSteps: h3.defaultSteps, h3Summary: h3.summary, h3Issue, videoAttention, chooseAttention: h3.chooseAttention, h3Notice: h3.notice, h3LightVae, negative,
     seedText, canGenerate, submitTitle, submitDescription, submitVideo, submitting,
     environmentState, environmentLabel, statusError: statusFeedback, selectedModelId, job, jobStatusLabel,
     formatTime, progressPercent, formatSeconds, progressWarning, jobErrorReport, cancelling,
