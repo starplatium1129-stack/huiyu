@@ -91,12 +91,12 @@ test('liveness & graceful degradation: silent SSE stall triggers idle watchdog a
   })
 
   let closed = false
-  let pingListener: (() => void) | null = null
+  const listeners: { ping: (() => void) | null } = { ping: null }
   class FakeEventSource {
     onmessage: ((event: MessageEvent<string>) => void) | null = null
     onerror: (() => void) | null = null
-    addEventListener(type: string, fn: () => void) { if (type === 'ping') pingListener = fn }
-    removeEventListener(type: string, fn: () => void) { if (type === 'ping' && pingListener === fn) pingListener = null }
+    addEventListener(type: string, fn: () => void) { if (type === 'ping') listeners.ping = fn }
+    removeEventListener(type: string, fn: () => void) { if (type === 'ping' && listeners.ping === fn) listeners.ping = null }
     close() { closed = true }
   }
   Reflect.set(globalThis, 'EventSource', FakeEventSource)
@@ -117,7 +117,7 @@ test('liveness & graceful degradation: silent SSE stall triggers idle watchdog a
   // A server ping resets the watchdog, keeping SSE alive.
   t.mock.timers.tick(60)
   assert.equal(closed, false)
-  pingListener?.()
+  listeners.ping?.()
   t.mock.timers.tick(60)
   assert.equal(closed, false)
 

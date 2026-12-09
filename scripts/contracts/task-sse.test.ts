@@ -134,7 +134,7 @@ test('waitForRuntimeTask streams progress and settles immediately via SSE withou
   t.after(() => { delete (globalThis as Record<string, unknown>).__taskSseFixture })
 
   const controller = new AbortController()
-  const finalTask = await waitForRuntimeTask('task-1', controller.signal, task => {
+  const finalTask = await waitForRuntimeTask('task-1', controller.signal, (task: { liveProgress?: { value?: number } }) => {
     if (task.liveProgress?.value !== undefined) seenSteps.push(task.liveProgress.value)
   }, { timeoutMs: 5000, onDetail: () => {} })
 
