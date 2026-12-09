@@ -139,7 +139,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     const family = options.getFamily()
     const styleLoras = family === 'krea2' ? (data.styleLoras || []) : []
     const familyModels = models.filter(model => model.family === family)
-    const visibleModels = popular || character === 'none'
+    const compatibleModels = popular || character === 'none'
       ? familyModels.filter(model => model.capabilities?.noLora === true
         && (!popular || !endfieldAnimaBinding(popularCharacterId, family)
           || Boolean(endfieldAnimaBinding(popularCharacterId, family, model.id))
@@ -148,14 +148,19 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     const provider: 'native' | 'comfy' = data.provider === 'native' ? 'native' : 'comfy'
     const providerChanged = state.value.provider !== provider
     const current = state.value.modelId
+    // A character-specific catalog filter is not consent to replace the model.
+    // Keep the selected entry visible so the UI can say why it cannot run.
+    const selectedInFamily = familyModels.find(model => model.id === current)
+    const visibleModels = selectedInFamily && !compatibleModels.some(model => model.id === current)
+      ? [...compatibleModels, selectedInFamily] : compatibleModels
     const freshAnima = family === 'anima' && provider === 'native' && !state.value.provider
       && !savedSettings && settingsRevision === 0 && current === INITIAL_STATE.modelId
     const nativeDefault = freshAnima
-      ? visibleModels.find(model => model.available && model.id === `${current}-sdcpp`)?.id
+      ? compatibleModels.find(model => model.available && model.id === `${current}-sdcpp`)?.id
       : undefined
     const modelIdCurrent = nativeDefault ?? (visibleModels.some(model => model.id === current && (!providerChanged || model.available))
       ? current
-      : (visibleModels.find(model => model.available)?.id || visibleModels[0]?.id || ''))
+      : (compatibleModels.find(model => model.available)?.id || compatibleModels[0]?.id || ''))
     const endfield = popular ? endfieldAnimaBinding(popularCharacterId, family, modelIdCurrent) : null
     const familyLoras = family === 'krea2' ? [] : popular
       ? loras.filter(lora => lora.id === endfield?.loraId) : loras

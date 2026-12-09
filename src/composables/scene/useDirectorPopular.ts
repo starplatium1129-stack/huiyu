@@ -93,7 +93,6 @@ export interface UseDirectorPopularInput {
   sdSize: Ref<string>
   flash: (message: string) => void
   getAnimaSettingsRevision?: () => number
-  preparedModelId?: string | null
 }
 
 /**
@@ -166,12 +165,6 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     popularCategory.value = 'all'
   }
 
-  /** 按角色推荐引擎切 drawEngine；角色切回/切换后立即恢复正确的 model/lora 列表。 */
-  function applyRecommendedEngine(character: PopularCharacter | null) {
-    const target = character?.recommendedEngine === 'krea2-turbo-fp8' ? 'krea2' : 'anima'
-    if (drawEngine.value !== target) setDrawEngine(target)
-  }
-
   function selectPopularSource(source: 'studio' | 'popular' | 'none') {
     if (source === 'none') {
       pb.setUnboundSubject()
@@ -204,17 +197,12 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       if (pb.popularCharacters.length) {
         const first = pb.popularCharacters[0]
         pb.setPopularSubject(first.id, first.outfits.find(o => o.default)?.id ?? first.outfits[0].id, null, { preserveReference: true })
-        // 按当前角色恢复专用绑定，避免沿用上一角色的 LoRA。
-        const binding = endfieldAnimaBinding(first.id, 'anima', first.recommendedEngine)
-        patchAnimaState({ modelId: first.recommendedEngine, loraId: binding?.loraId ?? '',
-          ...(binding ? { loraStrength: binding.loraStrength } : {}) })
-        applyRecommendedEngine(first)
       } else {
         pb.setPopularSubject('', '', null, { preserveReference: true })
       }
       void refreshAnimaBackend()
       syncManagedRoute()
-      flash('已切换到热门角色：默认 MiaoMiao v1.6，终末地使用专属角色 LoRA')
+      flash('已切换到热门角色，保留当前底模')
     }
   }
 
@@ -230,11 +218,6 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     // 原滋原味），画师由用户按角色手动选择。
     pb.setArtistStyleIds([])
     resetBlueprintRotation()
-    // recommendedEngine 为 Krea 时直接切 krea2 引擎（当前数据全 aesthetic，仍保留分支防死字段）。
-    applyRecommendedEngine(character)
-    const binding = endfieldAnimaBinding(character.id, 'anima', character.recommendedEngine)
-    patchAnimaState({ modelId: character.recommendedEngine, loraId: binding?.loraId ?? '',
-      ...(binding ? { loraStrength: binding.loraStrength } : {}) })
     syncManagedRoute()
     if (pb.directorMode === 'pro') void refreshAnimaBackend()
   }
@@ -286,13 +269,6 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       ? pb.sceneBlueprints.find(item => item.id === subject.blueprintId)?.generatedRecipe
       : pb.activeScene?.generatedRecipe
   }
-  // A verified setup choice (including the saved startup default) survives silent
-  // recommendations until the user
-  // changes the engine, model or subject family. Character LoRAs still follow the route.
-  const modelSelection = () => JSON.stringify([drawEngine.value, animaState.value.modelId,
-    pb.subject.kind === 'popular' ? pb.subject.characterId : pb.isUnbound ? 'unbound' : pb.char === 'triad' ? 'studio-dual' : 'studio-single'])
-  let preparedSelection = drawEngine.value === 'anima' && animaState.value.modelId === input.preparedModelId ? modelSelection() : ''
-  watch(modelSelection, value => { if (value !== preparedSelection) preparedSelection = '' }, { flush: 'sync' })
   async function applyPreparedModel(modelId: string, isCurrent: () => boolean, firstDraw = false) {
     if (generationBusy.value || !isCurrent()) return false
     const family = pb.modelProfiles.find(profile => profile.model_id === modelId)?.engine
@@ -335,45 +311,31 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       && !pb.isPopular && !pb.isUnbound) {
       patchAnimaState({ characterLoraEnabled: false })
     }
-    preparedSelection = modelSelection()
     flash('已选用刚确认可用的绘图模型')
     return true
   }
-  async function applyManagedRoute(options: { silent?: boolean; preparationCurrent?: () => boolean } = {}): Promise<void> {
-    const selection = JSON.stringify([pb.subject, pb.char, pb.sceneId, pb.directorMode, animaState.value.characterLoraEnabled])
+  async function applyManagedRoute(): Promise<void> {
+    // Only the explicit "采用推荐路线" action may replace the selected model.
+    const selection = () => JSON.stringify([pb.subject, pb.char, pb.sceneId, pb.directorMode,
+      drawEngine.value, animaState.value.modelId, input.getAnimaSettingsRevision?.()])
+    const before = selection()
     const route = await refreshManagedRoute()
-    if (!options.silent) preparedSelection = ''
-    if ((options.preparationCurrent ? !options.preparationCurrent() : generationBusy.value) || selection !== JSON.stringify([pb.subject, pb.char, pb.sceneId, pb.directorMode, animaState.value.characterLoraEnabled])
-      // An unloaded selected blueprint may own a generated recipe. Do not
-      // replace its saved settings while its catalog is loading or failed.
-      || (options.silent && (currentGeneratedRecipe()
-        || pb.subject.kind === 'popular' && pb.subject.blueprintId && !pb.popularBlueprintReady))) return
-    if (route.engine === 'sd') return // The dual-character card only lists historical recipes.
-    const preservePreparedModel = options.silent && preparedSelection === modelSelection()
-      && resolveModelProfile(pb.modelProfiles, animaState.value.modelId, drawEngine.value)?.model_id === animaState.value.modelId
-      && animaState.value.models.some(model => model.id === animaState.value.modelId && model.family === drawEngine.value && model.available === true)
-    if (preservePreparedModel && route.engine !== drawEngine.value) return
-    const targetModelId = preservePreparedModel ? animaState.value.modelId : route.modelId
-    const alreadyApplied = drawEngine.value === route.engine
-      && animaState.value.modelId.includes(targetModelId)
+    if (generationBusy.value || before !== selection() || route.engine === 'sd') return
+    const alreadyApplied = drawEngine.value === route.engine && animaState.value.modelId === route.modelId
       && (route.engine === 'krea2' || animaState.value.loraId === route.loraId)
     if (alreadyApplied) return
-    if (route.engine !== drawEngine.value) setDrawEngine(route.engine, { silent: options.silent })
-    if (animaState.value.modelId !== targetModelId) applyModel(targetModelId)
+    if (route.engine !== drawEngine.value) setDrawEngine(route.engine, { silent: true })
+    if (drawEngine.value !== route.engine) return
+    if (animaState.value.modelId !== route.modelId) applyModel(route.modelId)
     const binding = pb.subject.kind === 'popular'
-      ? endfieldAnimaBinding(pb.subject.characterId, route.engine, targetModelId) : null
+      ? endfieldAnimaBinding(pb.subject.characterId, route.engine, route.modelId) : null
     patchAnimaState({ loraId: route.loraId, styleLoraId: '',
       ...(binding && animaState.value.loraId !== binding.loraId ? { loraStrength: binding.loraStrength } : {}) })
     await refreshAnimaBackend()
-    if (!options.silent) flash(`已采用${route.title}`)
+    flash(`已采用${route.title}`)
   }
 
-  function syncManagedRoute() {
-    const savedRecipe = currentGeneratedRecipe()
-    // Saved result settings are deliberate; an automatic basic-mode recommendation
-    // must not replace their engine after the selection's synchronous restoration.
-    void (pb.directorMode === 'basic' && !savedRecipe && pb.cast.length < 2 ? applyManagedRoute({ silent: true }) : refreshManagedRoute())
-  }
+  function syncManagedRoute() { void refreshManagedRoute() }
 
   /** 热门角色草稿恢复：同步角色绑定与蓝图尺寸/导演决策，并立即刷新 backend，
    *  让面板的 model/lora 列表立刻收敛到热门角色（不等 15s 轮询）。
@@ -395,12 +357,6 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       void refreshAnimaBackend()
       return
     }
-    const recommendedEngine = popularCharacter.value?.recommendedEngine === 'krea2-turbo-fp8' ? 'krea2-turbo-fp8' : 'anima-miaomiao-v1.6'
-    if (animaState.value.models.some(model => model.id === recommendedEngine)) {
-      const binding = endfieldAnimaBinding(pb.subject.characterId, 'anima', recommendedEngine)
-      patchAnimaState({ modelId: recommendedEngine, loraId: binding?.loraId ?? '',
-        ...(binding && animaState.value.loraId !== binding.loraId ? { loraStrength: binding.loraStrength } : {}) })
-    }
     if (pb.subject.blueprintId) {
       const restoredBlueprint = findPopularBlueprint(pb.sceneBlueprints, pb.subject.blueprintId)
       if (restoredBlueprint) {
@@ -415,7 +371,6 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
         if (Number.isInteger(blueprintWidth) && Number.isInteger(blueprintHeight)) patchAnimaState({ width: blueprintWidth, height: blueprintHeight })
       }
     }
-    applyRecommendedEngine(popularCharacter.value)
     void refreshAnimaBackend()
   }
 
@@ -429,7 +384,6 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     blueprintCategories,
     recommendedBlueprints,
     resetBlueprintRotation,
-    applyRecommendedEngine,
     selectPopularSource,
     selectPopularCharacter,
     selectPopularOutfit,

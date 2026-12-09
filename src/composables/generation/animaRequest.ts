@@ -16,6 +16,18 @@ interface BuildAnimaRequestInput {
   multiCast?: boolean
 }
 
+/** Same reason in the action bar and at request admission; never swap the selected base model. */
+export function popularAnimaIssue(characterId: string, state: Pick<AnimaGenerationState, 'family' | 'modelId' | 'loras'>,
+  noLora: boolean, nativeNoLora: boolean): string {
+  if (!noLora) return '当前底模不支持这个角色，请另选兼容底模或采用推荐路线'
+  const binding = nativeNoLora ? null : endfieldAnimaBinding(characterId, state.family, state.modelId)
+  if (!binding && !nativeNoLora && endfieldAnimaBinding(characterId, state.family)) {
+    return '当前底模不兼容这个角色的 LoRA，请另选兼容底模或采用推荐路线'
+  }
+  return binding && !state.loras.some(lora => lora.id === binding.loraId && lora.available !== false)
+    ? '缺少角色 LoRA，请准备角色包' : ''
+}
+
 /** Workbench and companion share model/profile/character admission; chat never supplies these bindings. */
 export function buildAnimaRequest(input: BuildAnimaRequestInput): AnimaRequest {
   const { subject, char, state, profile } = input
@@ -46,10 +58,9 @@ export function buildAnimaRequest(input: BuildAnimaRequestInput): AnimaRequest {
   }
   const nativeNoLora = isNoLoraNativeAnimaModel(selected ?? { id: state.modelId, capabilities })
   if (popular) {
-    if (!capabilities.noLora) throw new Error('当前底模不支持无 LoRA 热门角色创作')
+    const issue = popularAnimaIssue(subject.characterId, state, capabilities.noLora, nativeNoLora)
+    if (issue) throw new Error(issue)
     const binding = nativeNoLora ? null : endfieldAnimaBinding(subject.characterId, state.family, state.modelId)
-    if (!binding && !nativeNoLora && endfieldAnimaBinding(subject.characterId, state.family)) throw new Error('当前底模不兼容终末地角色 LoRA，请选择标准 Anima 底模或 Anima 2.9B')
-    if (binding && !state.loras.some(lora => lora.id === binding.loraId && lora.available !== false)) throw new Error('终末地角色 LoRA 尚未安装，请先准备模型文件')
     return { ...settings, loraId: binding?.loraId ?? null, loraStrength: binding ? state.loraStrength : null, character: binding?.character ?? null }
   }
   const charKey = char === 'nene' || char === 'natsume' ? char : null

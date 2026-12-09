@@ -6,7 +6,6 @@ import type { InterrogateResult } from '@/types/generation'
 import type { ResultRestoreOwner } from '@/composables/generation/animaSessionContract'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
-import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
 import { animaResultUpscaleSettings, type AnimaPixelUpscaler } from '@/config/animaHires'
 import { animaArtistTag } from '@/config/artistStyles'
 import { CHAR_PROMPT, LIGHTING, SHOT, STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
@@ -95,7 +94,6 @@ function resolveFreeInterrogateTags(
 type Store = ReturnType<typeof usePromptBuilderStore>
 type Anima = ReturnType<typeof useAnimaSession>
 type Engine = ReturnType<typeof useDirectorEngine>
-type Popular = ReturnType<typeof useDirectorPopular>
 type Queue = ReturnType<typeof usePromptSdQueue>
 
 interface HiresSource {
@@ -157,7 +155,6 @@ interface PromptWorkspaceActionsDeps {
   cancelInpaintPreparation: () => boolean
   clearInpaintOriginal: () => void
   discardTemp: () => void
-  applyManagedRoute: Popular['applyManagedRoute']
   sdQueue: Queue['sdQueue']
   sdErrorReport: Queue['sdErrorReport']
   restoredCount: number
@@ -410,7 +407,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     livePrompt, previewPromptView, generationBusy, resultRevealUrl,
     generationPreparing, hiresPreparing, compositionPreparing, cancelCompositionPreparation,
     cancelInpaintPreparation, clearInpaintOriginal, discardTemp,
-    applyManagedRoute, sdQueue, sdErrorReport, restoredCount,
+    sdQueue, sdErrorReport, restoredCount,
   } = deps
 
   let hiresPreparation: AbortController | null = null
@@ -521,8 +518,6 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     try {
       if (pb.isUnbound) await pb.loadPopularCatalog()
       if (!current() || activeEngine !== drawEngine.value) return
-      if (pb.directorMode === 'basic') await applyManagedRoute({ silent: true, preparationCurrent: current })
-      if (!current()) return
       if (!livePrompt.value) { pb.flash('请先选择场景或填写故事'); return }
       generationPreparing.value = false
       await animaSession.generate()

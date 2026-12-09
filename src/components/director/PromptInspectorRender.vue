@@ -44,7 +44,7 @@
       </div>
     </details>
     <ManagedDrawingRouteCard v-if="managedRoute" :route="managedRoute" :history="pb.history" :subject="pb.subject"
-      :expert="pb.directorMode === 'pro'" :busy="generationBusy" @apply="applyManagedRoute" @reuse="reuseSuccessfulRecipe" />
+      :busy="generationBusy" @apply="applyManagedRoute" @reuse="reuseSuccessfulRecipe" />
   </div>
 </template>
 

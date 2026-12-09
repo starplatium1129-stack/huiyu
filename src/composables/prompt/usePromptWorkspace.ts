@@ -13,6 +13,8 @@ import {
 import { usePromptWorkspaceActions, useResultRestoreOwner } from './usePromptWorkspaceActions';
 
 import { useAnimaInpaint } from '@/composables/generation/useAnimaInpaint';
+import { popularAnimaIssue } from '@/composables/generation/animaRequest';
+import { isNoLoraNativeAnimaModel } from '@/utils/loraCatalog';
 import { useAnimaSession } from '@/composables/generation/useAnimaSession';
 import { readDrawingSettings } from '@/storage/drawingSettings';
 import { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks';
@@ -139,6 +141,13 @@ function usePromptRenderControls({ pb, sdSize, drawEngine, animaState, livePromp
         if (drawEngine.value === 'anima' && pb.castRequiresNoLora && !currentCapabilities.value.noLora)
             return '同框创作需要支持无角色 LoRA 的 Anima 底模';
         if (!engineOnline.value) return engineStatusText.value;
+        if (pb.isUnbound && !currentCapabilities.value.noLora) return '当前底模不支持无角色创作，请主动选择支持无 LoRA 的底模';
+        if (pb.subject.kind === 'popular' && !pb.castRequiresNoLora) {
+            const state = animaState.value;
+            const model = state.models.find(item => item.id === state.modelId);
+            const issue = popularAnimaIssue(pb.subject.characterId, state, currentCapabilities.value.noLora, isNoLoraNativeAnimaModel(model));
+            if (issue) return issue;
+        }
         if (drawEngine.value === 'anima' && !pb.castRequiresNoLora && !pb.isPopular && !pb.isUnbound) {
             if (pb.char === 'triad' && !currentCapabilities.value.dualCharacter) return '当前模型不支持双角色，请选择单个角色';
             if (currentCapabilities.value.lora && currentCapabilities.value.characterIdentity && (animaState.value.characterLoraEnabled === false ? !currentCapabilities.value.noLora : !animaState.value.loraId))
@@ -254,7 +263,7 @@ export function usePromptWorkspace() {
         usePromptRenderControls({ pb, sdSize, drawEngine, animaState, livePrompt }, engine, generationBusy);
     // ── 热门角色编排层（2026-08-28 编排下沉）──────────────────────────────────
     const materials = usePromptMaterials({
-        preparedModelId: starterModel, getAnimaSettingsRevision: animaSession.getSettingsRevision,
+        getAnimaSettingsRevision: animaSession.getSettingsRevision,
         voiceStudioRef,
         pb,
         sd,
@@ -269,7 +278,7 @@ export function usePromptWorkspace() {
         sdSize,
         flash: message => pb.flash(message),
     });
-    const { popularCategory, showAllBlueprints, refreshManagedRoute, popularBlueprintPool, blueprintCategories, resetBlueprintRotation, applyRecommendedEngine, selectPopularSource, selectPopularCharacter, selectPopularOutfit, selectBlueprint, applyManagedRoute, applyPreparedModel, syncManagedRoute, restorePopularDraft } = materials.popular;
+    const { popularCategory, showAllBlueprints, refreshManagedRoute, popularBlueprintPool, blueprintCategories, resetBlueprintRotation, selectPopularSource, selectPopularCharacter, selectPopularOutfit, selectBlueprint, applyPreparedModel, syncManagedRoute, restorePopularDraft } = materials.popular;
     const { sceneLimit, sceneCollection, setDirectorMode, selectScene, currentBlueprintData, handleLoadBlueprint } = materials;
     // ── 出图对比（URL 克隆保活归 useCompareSnapshots）────────────────────────
     const compare = useCompareSnapshots<ResultSnapshot>({
@@ -462,7 +471,7 @@ export function usePromptWorkspace() {
     } = usePromptWorkspaceActions({
         pb, route, restore, drawEngine, animaSession, engine, livePrompt, previewPromptView,
         generationBusy, resultRevealUrl, generationPreparing, hiresPreparing, compositionPreparing, cancelCompositionPreparation,
-        cancelInpaintPreparation, clearInpaintOriginal, discardTemp, applyManagedRoute,
+        cancelInpaintPreparation, clearInpaintOriginal, discardTemp,
         sdQueue, sdErrorReport, restoredCount,
     });
     const drawingNavigation = useDrawingNavigation();
@@ -489,23 +498,16 @@ export function usePromptWorkspace() {
         draftRecovery,
         generationBusy,
         sdSize: computed({ get: () => sdSize.value, set: applyRecommendedSize }),
-        patchAnimaState,
         showAllBlueprints,
         selectPopularSource,
         selectBlueprint,
         selectScene,
-        applyRecommendedEngine,
         applyHistory,
     });
     // 组件复用 / 后退恢复（bfcache）时 onMounted 不重跑：按「状态与 URL 不一致」重放深链。
     watch(() => route.query, async (q) => {
         if (route.path !== '/prompt-builder' || !deepLinkNeeded(q)) return;
-        if (await applyDeepLink(q) && !generationBusy.value) {
-            if (pb.directorMode === 'basic' && !['remix', 'regen', 'variant'].some(key => typeof q[key] === 'string'))
-                void applyManagedRoute({ silent: true });
-            else
-                void refreshManagedRoute();
-        }
+        if (await applyDeepLink(q) && !generationBusy.value) void refreshManagedRoute();
     });
     const {
         compositionBindings, materialBindings, renderBindings, styleBindings,
@@ -523,9 +525,9 @@ export function usePromptWorkspace() {
         draftRecovery, getRestoreOwner,
         router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, DIRECTOR_MODE_KEY,
         pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize,
-        applyManagedRoute, refreshManagedRoute, restorePopularDraft,
-        animaState, patchAnimaState, engineOnline, livePrompt, callGenerate, effectiveNegative,
-        updateAnimaPromptState, setDrawEngine, syncManagedRoute, popularBlueprintPool, blueprintCategories,
+        refreshManagedRoute, restorePopularDraft,
+        engineOnline, livePrompt, callGenerate, effectiveNegative,
+        updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories,
         popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession,
     });
     return {
