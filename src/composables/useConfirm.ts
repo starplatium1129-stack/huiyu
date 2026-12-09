@@ -45,6 +45,8 @@ let resolver: ((ok: boolean) => void) | null = null
 let nextRequestId = 0
 let confirmReadyAt = 0
 
+export const DEFAULT_DANGER_CONFIRM_GRACE_MS = 180
+
 /**
  * 替代原生 confirm()。同一时刻只保留一个弹窗：新调用会让前一等待方收到 false
  * （与原生串行阻塞语义最接近的等价物，避免无限排队与死锁）。
@@ -56,7 +58,9 @@ export function confirmAction(options: ConfirmOptions | string): Promise<boolean
   const opts = typeof options === 'string' ? { title: options } : options
   if (opts.signal?.aborted) return Promise.resolve(false)
   if (resolver) resolver(false)
-  const graceMs = opts.coyoteGraceMs && opts.coyoteGraceMs > 0 ? opts.coyoteGraceMs : 0
+  const isDanger = opts.danger ?? true
+  const rawGraceMs = opts.coyoteGraceMs ?? (isDanger ? DEFAULT_DANGER_CONFIRM_GRACE_MS : 0)
+  const graceMs = rawGraceMs > 0 ? rawGraceMs : 0
   confirmReadyAt = graceMs > 0 ? Date.now() + graceMs : 0
   state.value = {
     requestId: ++nextRequestId,
@@ -65,7 +69,7 @@ export function confirmAction(options: ConfirmOptions | string): Promise<boolean
     message: opts.message ?? '',
     confirmLabel: opts.confirmLabel ?? '确认',
     cancelLabel: opts.cancelLabel ?? '取消',
-    danger: opts.danger ?? true,
+    danger: isDanger,
   }
   return new Promise<boolean>((resolve) => {
     let timeoutHandle: ReturnType<typeof setTimeout> | null = null

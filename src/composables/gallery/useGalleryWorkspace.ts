@@ -19,6 +19,7 @@ import { useGalleryComparisonFlow } from './useGalleryComparison';
 import { useGalleryViewer } from './useGalleryViewer';
 import { useArtworkThumbnailCache } from './useArtworkThumbnailCache';
 import { useGalleryCardPreviews } from './useGalleryCardPreviews';
+import { everyNonEmpty } from '@/utils/concurrencyContract';
 
 const RATIO_FALLBACK = 0.75;
 const RATIO_UPDATE_EPSILON = 0.001;
@@ -131,7 +132,7 @@ function useGallerySelection(visible: ComputedRef<ArtworkRecord[]>) {
         if (!extend || start < 0) anchor = id;
     }
     const allVisibleSelected = computed(() =>
-        visible.value.length > 0 && visible.value.every(item => selectedIds.value.has(item.id))
+        everyNonEmpty(visible.value, item => selectedIds.value.has(item.id))
     );
     function selectAllVisible() {
         anchor = null;

@@ -140,25 +140,33 @@ export function playImpactFrame(target: HTMLElement, options: { hitstopMs?: numb
 /** One delegated listener per desktop window; locally styled actions keep their own effect. */
 export function installActionPressFeedback() {
   const ripple = createPressRipple()
-  const selector = 'button:is(.btn-primary,.btn-danger):not(.studio-press-ripple)'
+  const primarySelector = 'button:is(.btn-primary,.btn-danger):not(.studio-press-ripple)'
+  const tactileSelector = 'button:is([aria-pressed],[data-impact],.artwork-tool,.orbit-action,.toast-action):not(.studio-press-ripple,.btn-primary,.btn-danger)'
   // Perceived Latency：pointerdown 阶段立刻给轻微预压反馈，不等 click 抬手。
   function pointerDown(event: PointerEvent) {
     if (event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return
     if (document.hidden || prefersReducedMotion()) return
-    const button = event.target.closest<HTMLButtonElement>(selector)
+    const primary = event.target.closest<HTMLButtonElement>(primarySelector)
+    const button = primary ?? event.target.closest<HTMLButtonElement>(tactileSelector)
     if (!button || button.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]') || typeof button.animate !== 'function') return
     button.animate(
-      [{ transform: 'scale(1)' }, { transform: 'scale(0.976)' }],
+      [{ transform: 'scale(1)' }, { transform: primary ? 'scale(0.976)' : 'scale(0.984)' }],
       { duration: 48, easing: 'ease-out' },
     )
   }
   function click(event: MouseEvent) {
     if (event.defaultPrevented || !(event.target instanceof Element)) return
-    const button = event.target.closest<HTMLButtonElement>(selector)
-    if (!button) return
-    ripple.play(event, button)
-    if (!button.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]')) {
-      playImpactFrame(button)
+    const primary = event.target.closest<HTMLButtonElement>(primarySelector)
+    if (primary) {
+      ripple.play(event, primary)
+      if (!primary.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]')) {
+        playImpactFrame(primary)
+      }
+      return
+    }
+    const tactile = event.target.closest<HTMLButtonElement>(tactileSelector)
+    if (tactile && !tactile.matches(':disabled, [aria-disabled="true"], [aria-busy="true"]')) {
+      playImpactFrame(tactile, { hitstopMs: 22, flashMs: 42 })
     }
   }
   ripple.start()

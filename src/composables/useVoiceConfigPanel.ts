@@ -5,6 +5,7 @@ import { useControlContext } from '@/composables/useControlContext'
 import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
 import type { TtsApiPatch, TtsEngine, VoicePackImportResult, VoiceProfileView, VoiceSetupStatus } from '@/types/api'
 
@@ -392,7 +393,7 @@ export function useVoiceConfigPanel() {
         await Promise.allSettled([status.pollStatus(true), refreshSetup()])
         notice.value = `已导入声线并切换到「${ENGINE_LABELS[localEngine.value]}」，无需重启。`
       } else {
-        const firstMissingPrompt = Object.values(result.voices).every(profile => !profile?.promptText?.trim())
+        const firstMissingPrompt = everyNonEmpty(Object.values(result.voices), profile => !profile?.promptText?.trim())
         if (!firstMissingPrompt) packPromptOverride.value = ''
         notice.value = `已识别 ${result.detectedFiles.length} 个语音文件，确认后点击「导入并启用」。`
       }

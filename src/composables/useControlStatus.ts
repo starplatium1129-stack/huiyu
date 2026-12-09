@@ -406,6 +406,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
   let stopVisibility: (() => void) | undefined
   const polling = usePolling({
     intervalMs: 3000,
+    tickTimeoutMs: 10_000,
     tick: async () => { await Promise.all([pollStatus(), pollLogs()]) },
     paused: () => !pollingVisible,
     immediate: true,

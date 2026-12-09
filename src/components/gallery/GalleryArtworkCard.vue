@@ -126,6 +126,7 @@ import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
 import { artworkContinueTarget, readStoryOrigin, storyOriginRoute } from '@/utils/artworkNavigation'
 import { useOpacityLeave } from '@/composables/useOpacityLeave'
 import { useArtworkTilt } from '@/composables/useArtworkTilt'
+import { useCoyoteHover } from '@/composables/useCoyoteHover'
 import { DRAWING_HOVER_GRACE_MS } from '@/utils/drawingFeedback'
 const props = defineProps<{
   item: ArtworkRecord; title: string; character: string; characterAccent?: string; formattedDate: string; ratio: number;
@@ -142,15 +143,17 @@ const thumbImage = ref<HTMLImageElement | null>(null)
 const thumbUrl = computed(() => resolveRuntimeUrl(props.thumbUrls.get(String(props.item.id)) || ''))
 const imageUrl = computed(() => resolveRuntimeUrl(props.cardUrls.get(String(props.item.id)) || ''))
 const toolsHovered = ref(false), toolsFocused = ref(false)
-let hideToolsTimer: ReturnType<typeof setTimeout> | undefined
+const toolsHoverGrace = useCoyoteHover({
+  leaveDelayMs: DRAWING_HOVER_GRACE_MS,
+  onLeave: () => { toolsHovered.value = false },
+})
 function showTools(event: PointerEvent) {
-  clearTimeout(hideToolsTimer)
+  toolsHoverGrace.enter()
   toolsHovered.value = event.pointerType !== 'touch'
 }
-function clearTools() { clearTimeout(hideToolsTimer); toolsHovered.value = false }
+function clearTools() { toolsHoverGrace.cancel(); toolsHovered.value = false }
 function hideToolsSoon() {
-  clearTimeout(hideToolsTimer)
-  if (toolsHovered.value) hideToolsTimer = setTimeout(clearTools, DRAWING_HOVER_GRACE_MS)
+  if (toolsHovered.value) toolsHoverGrace.leave()
 }
 const thumbFailed = ref(false), imageFailed = ref(false)
 const thumbLoaded = ref(false), imageLoaded = ref(false)

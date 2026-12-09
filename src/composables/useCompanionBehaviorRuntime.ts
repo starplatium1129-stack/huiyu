@@ -181,8 +181,8 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
   const paused = () => !pageVisible.value || !desktopWindowVisible()
   let stopVisibility: (() => void) | undefined
   let stopStudioLive: (() => void) | undefined
-  const behaviorPoll = usePolling({ intervalMs: 30_000, immediate: false, paused, tick: runBehaviorTick })
-  const eventPoll = usePolling({ intervalMs: 30_000, paused, tick: pollCompanionEvents })
+  const behaviorPoll = usePolling({ intervalMs: 30_000, tickTimeoutMs: 12_000, immediate: false, paused, tick: runBehaviorTick })
+  const eventPoll = usePolling({ intervalMs: 30_000, tickTimeoutMs: 12_000, paused, tick: pollCompanionEvents })
   watch(paused, hidden => {
     if (hidden) resetEventDetector()
     behaviorPoll.sync()

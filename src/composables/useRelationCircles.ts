@@ -2,6 +2,7 @@ import { computed, nextTick, onScopeDispose, ref, shallowRef, watch, type Ref } 
 import { Position, type Edge, type Node, type NodeChange, type ViewportTransform } from '@vue-flow/core'
 import type { CharacterProfile, CharacterRelation, RelationPerson } from '@/types/character'
 import { arrangeTerritories, atlasIdentity, atlasShape, atlasPortraitField, type AtlasShape } from '@/utils/characterProfiles'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 
 type CanvasSize = { width: number; height: number }
 
@@ -290,7 +291,7 @@ export function useRelationCircles(input: {
           'relation-edge-hovered': relations.some(relation => hasClass(relation, 'relation-edge-hovered')),
           'relation-edge-selected': relations.some(relation => hasClass(relation, 'relation-edge-selected')),
           'relation-edge-person-selected': relations.some(relation => hasClass(relation, 'relation-edge-person-selected')),
-          'relation-edge-dimmed': relations.every(relation => hasClass(relation, 'relation-edge-dimmed')) },
+          'relation-edge-dimmed': everyNonEmpty(relations, relation => hasClass(relation, 'relation-edge-dimmed')) },
         markerStart: count > 1 ? undefined : edge.markerStart, markerEnd: count > 1 ? undefined : edge.markerEnd,
         ariaLabel: count > 1 ? `${names.get(edge.source)}与${names.get(edge.target)}：${count} 条关系` : edge.ariaLabel,
         data: { ...edge.data, relationIds: relations.map(relation => relation.id) },

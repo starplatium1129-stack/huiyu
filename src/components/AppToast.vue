@@ -63,6 +63,7 @@ import { onMounted, onUnmounted, ref, watch, computed, nextTick, onScopeDispose,
 import { prefersReducedMotion } from '@/utils/motionPreference'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { useToast, type ToastItem, type ToastType } from '@/composables/useToast'
+import { useCoyoteHover } from '@/composables/useCoyoteHover'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 /** Lucian #070 · MIT (c) 2026 Seokwoooo. Stack geometry is independent of
@@ -97,10 +98,15 @@ function useToastStack(host: Ref<HTMLElement | null>) {
     return { transform: `translateY(${-y}px) scale(${expanded.value ? 1 : Math.max(.88, 1 - index * .035)})`, zIndex: toasts.value.length - index, opacity: !expanded.value && index > 2 ? 0 : 1 }
   }
   function hidden(id: number) { return !expanded.value && id !== toasts.value.at(-1)?.id }
-  function enter(event: PointerEvent) { if (event.pointerType !== 'mouse') return; hovered = true; expanded.value = true }
-  function leave() { hovered = false; if (!host.value?.contains(document.activeElement)) expanded.value = false }
+  const hoverGrace = useCoyoteHover({
+    leaveDelayMs: 140,
+    onEnter: () => { hovered = true; expanded.value = true },
+    onLeave: () => { hovered = false; if (!host.value?.contains(document.activeElement)) expanded.value = false },
+  })
+  function enter(event: PointerEvent) { if (event.pointerType !== 'mouse') return; hoverGrace.enter() }
+  function leave() { hoverGrace.leave() }
   function focusOut(event: FocusEvent) { if (!hovered && !host.value?.contains(event.relatedTarget as Node | null)) expanded.value = false }
-  function outside(event: PointerEvent) { if (!host.value?.contains(event.target as Node)) expanded.value = false }
+  function outside(event: PointerEvent) { if (!host.value?.contains(event.target as Node)) { hoverGrace.cancel(); hovered = false; expanded.value = false } }
   watch([expanded, () => toasts.value.map(item => item.id)], () => {
     coverToasts(expanded.value ? [] : toasts.value.slice(0, -1).map(item => item.id))
     if (expanded.value) pauseAll('toast-stack')

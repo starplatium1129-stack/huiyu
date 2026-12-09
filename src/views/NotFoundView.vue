@@ -15,8 +15,10 @@
 
     <div class="notfound-actions tw:mt-s-4 tw:flex tw:flex-wrap tw:justify-center tw:gap-s-3">
       <RouterLink class="btn btn-primary" to="/"><ArchiveIcon name="spark" />回到画室首页</RouterLink>
-      <RouterLink class="btn btn-ghost" to="/scene-explorer">场景库</RouterLink>
-      <RouterLink class="btn btn-ghost" to="/prompt-builder">进入绘制台</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/scene-explorer">灵感场景</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/prompt-builder">绘制工作台</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/chat">角色房间</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/gallery">我的作品</RouterLink>
     </div>
   </article>
 </template>

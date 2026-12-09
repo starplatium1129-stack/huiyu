@@ -8,6 +8,7 @@ import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipan
 import { blankPopularCharacter, blankRecord, fieldValue, recordTitle } from './catalogFields'
 import { downloadBlob } from '@/utils/artworkDownload'
 import { markCatalogPendingPortrait } from '@/utils/popularPortraitSource'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 const key = (kind: string, id: string) => `${kind}:${id}`
 const allowsAdvanced = (record: CatalogRecord) => record.kind !== 'document' || ['curation', 'tags', 'tag-dictionary-policy'].includes(record.id)
@@ -370,10 +371,16 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     } finally { busy.value = false }
   }
   async function compareCurrent() {
-    if (!selected.value?.revision || busy.value) return
+    const target = selected.value
+    if (!target?.revision || busy.value) return
+    const targetKind = target.kind, targetId = target.id, seq = detailSeq
     busy.value = true
-    try { currentServer.value = clone((await catalogApi.record(selected.value.kind, selected.value.id)).record) }
-    catch (e) { hint.value = (e as Error).message }
+    try {
+      const latest = (await catalogApi.record(targetKind, targetId)).record
+      if (disposed || seq !== detailSeq || selected.value?.kind !== targetKind || selected.value?.id !== targetId) return
+      currentServer.value = clone(latest)
+    }
+    catch (e) { if (!disposed && seq === detailSeq) hint.value = (e as Error).message }
     finally { busy.value = false }
   }
   function adoptRevision() {
@@ -383,14 +390,17 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     hint.value = '已对齐最新版本，请确认合并后的内容再保存'
   }
   async function restore(revision: number) {
-    if (!selected.value || busy.value || editorPendingNotice.value || !await canSwitch()) return
+    const target = selected.value
+    if (!target || busy.value || editorPendingNotice.value || !await canSwitch()) return
+    const targetKind = target.kind, targetId = target.id, seq = detailSeq
     busy.value = true
     try {
-      const old = (await catalogApi.record(selected.value.kind, selected.value.id, revision)).record
+      const old = (await catalogApi.record(targetKind, targetId, revision)).record
+      if (disposed || seq !== detailSeq || !selected.value || selected.value.kind !== targetKind || selected.value.id !== targetId) return
       renewEditorSession()
       selected.value.data = clone(old.data); selected.value.sortOrder = old.sortOrder
       hint.value = '已找回这版内容，确认后保存即可'
-    } catch (e) { hint.value = (e as Error).message }
+    } catch (e) { if (!disposed && seq === detailSeq) hint.value = (e as Error).message }
     finally { busy.value = false }
   }
   function parseBulk(raw: string) {
@@ -400,7 +410,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
       if (value && typeof value === 'object' && Array.isArray((value as CatalogSnapshot).records)) {
         if ('editor' in value || 'advanced' in value || 'format' in value && value.format === 'huiyu-content-draft') throw new Error('草稿与完整快照不能混用，完整数据原文未导入')
         const snapshot = value as CatalogSnapshot
-        if (snapshot.version !== 1 || !snapshot.records.every(isCatalogRecord) || !Array.isArray(snapshot.retired)) throw new Error('快照格式无效')
+        if (snapshot.version !== 1 || !everyNonEmpty(snapshot.records, isCatalogRecord) || !Array.isArray(snapshot.retired)) throw new Error('快照格式无效')
         importSnapshot.value = clone(snapshot); importPreview.value = false; return true
       }
       if (!value || typeof value !== 'object' || !Array.isArray((value as { changes?: unknown }).changes)) throw new Error('需要包含 changes 数组的变更文件')

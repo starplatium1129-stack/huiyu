@@ -93,7 +93,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   let cachedCatalog: { owner: string; data: AnimaStatusResponse } | undefined
   let statusEpoch = 0, refreshSettingsRevision = 0
   let disposed = false
-  const statusPolling = usePolling({ intervalMs: 15_000, immediate: false, paused: () => document.hidden,
+  const statusPolling = usePolling({ intervalMs: 15_000, tickTimeoutMs: 10_000, immediate: false, paused: () => document.hidden,
     tick: async () => { await refreshBackend() } })
 
   /**

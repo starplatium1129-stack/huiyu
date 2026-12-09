@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { mutualGroupWithCategory } from '@/utils/promptPolicy'
 import { wardrobeTokens } from '@/utils/wardrobeContent'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 
 /** All import paths (typing, random, WD14, drafts and Remix) share this state. */
 export function usePromptTags(catalog: () => readonly PromptTagSource[], flash: (message: string) => void) {
@@ -133,8 +134,9 @@ export function usePromptTagTools(pb: PromptBuilderStore) {
 
   function toggleOutfitBundle(tags: string[]) {
     tags = [...new Set(wardrobeTokens(tags.map(pb.tagDictionary.canonicalize)))]
+    if (!tags.length) return
     const next = new Set(pb.manualTags)
-    const selected = tags.every(tag => next.has(tag))
+    const selected = everyNonEmpty(tags, tag => next.has(tag))
     const incomingOutfitGroups = new Set(tags.flatMap(tag => {
       const hit = mutualGroupWithCategory(tag)
       return hit?.category === 'outfit' ? [hit.group] : []

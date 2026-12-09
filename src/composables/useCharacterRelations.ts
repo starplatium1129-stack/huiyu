@@ -4,6 +4,7 @@ import type { CharacterProfile, CharacterRelation, CharacterRelationGraph, Relat
 import { indexRelationProfiles } from '@/utils/characterProfiles'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
+import { useCoyoteHover } from '@/composables/useCoyoteHover'
 
 export function useCharacterRelations(profiles: Ref<CharacterProfile[]>, characterId: Ref<string>) {
   const resolveProfile = computed(() => indexRelationProfiles(profiles.value))
@@ -91,17 +92,49 @@ export function useCharacterRelations(profiles: Ref<CharacterProfile[]>, charact
   const listedRelations = computed(() => selectedPair.value ? pairRelations.value : selectedRelation.value || !selectedPerson.value ? visibleRelations.value
     : visibleRelations.value.filter(relation => relation.source === selectedPersonId.value || relation.target === selectedPersonId.value))
 
-  function selectPerson(id: string) { selectedPair.value = null; selectedPersonId.value = id; selectedRelationId.value = ''; hoveredRelationId.value = '' }
+  const personHoverGrace = useCoyoteHover({
+    leaveDelayMs: 110,
+    onLeave: () => { hoveredPersonId.value = '' },
+  })
+  const relationHoverGrace = useCoyoteHover({
+    leaveDelayMs: 110,
+    onLeave: () => { hoveredRelationId.value = '' },
+  })
+
+  function selectPerson(id: string) {
+    relationHoverGrace.cancel()
+    selectedPair.value = null; selectedPersonId.value = id; selectedRelationId.value = ''; hoveredRelationId.value = ''
+  }
   function selectPair(source: string, target: string, relationIds: string[]) {
+    personHoverGrace.cancel()
     selectedPair.value = { source, target, relationIds: [...relationIds] }; selectedRelationId.value = ''; hoveredPersonId.value = ''
   }
   function selectRelation(id: string) {
+    personHoverGrace.cancel()
     if (!pairRelations.value.some(relation => relation.id === id)) selectedPair.value = null
     selectedRelationId.value = id; hoveredPersonId.value = ''
   }
-  function clearSelection() { selectedPair.value = null; selectedPersonId.value = ''; selectedRelationId.value = ''; hoveredPersonId.value = ''; hoveredRelationId.value = '' }
-  function setHoveredPerson(id: string) { hoveredPersonId.value = id }
-  function setHoveredRelation(id: string) { hoveredRelationId.value = id }
+  function clearSelection() {
+    personHoverGrace.cancel()
+    relationHoverGrace.cancel()
+    selectedPair.value = null; selectedPersonId.value = ''; selectedRelationId.value = ''; hoveredPersonId.value = ''; hoveredRelationId.value = ''
+  }
+  function setHoveredPerson(id: string) {
+    if (id) {
+      personHoverGrace.enter()
+      hoveredPersonId.value = id
+    } else if (hoveredPersonId.value) {
+      personHoverGrace.leave()
+    }
+  }
+  function setHoveredRelation(id: string) {
+    if (id) {
+      relationHoverGrace.enter()
+      hoveredRelationId.value = id
+    } else if (hoveredRelationId.value) {
+      relationHoverGrace.leave()
+    }
+  }
   function expandPerson(id: string) { centerId.value = id; selectPerson(id); scope.value = 'nearby' }
   function reset() {
     centerId.value = personForProfile.value; clearSelection()

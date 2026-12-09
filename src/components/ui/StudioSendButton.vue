@@ -3,6 +3,7 @@
 import { nextTick, onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useMotionPreference } from '@/composables/useMotionPreference'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 
 const props = withDefaults(defineProps<{
   busy: boolean
@@ -55,9 +56,14 @@ function flightFrames(): Keyframe[] {
 
 const reduced = useMotionPreference(), plane = ref<HTMLElement | null>(null)
 const flying = ref(false), feedback = ref<'idle' | 'done' | 'back'>('idle')
-let active = true, revision = 0, flightId = ''
+let active = true, revision = 0, flightId = '', busyStartedAt = props.busy ? Date.now() : 0
 let animations: Animation[] = []
 let flightTimer: ReturnType<typeof setTimeout> | undefined, resetTimer: ReturnType<typeof setTimeout> | undefined
+function handleClick(event: MouseEvent) {
+  if (!props.busy) { emit('send'); return }
+  if (busyStartedAt > 0 && suppressAccidentalStop(event.detail, Date.now() - busyStartedAt)) return
+  emit('stop')
+}
 function stopMotion() {
   revision++; clearTimeout(flightTimer); clearTimeout(resetTimer)
   for (const animation of animations) animation.cancel()
@@ -85,6 +91,7 @@ watch(() => props.turnId, async (id, previous) => {
   }, 1580)
 })
 watch(() => props.busy, busy => {
+  busyStartedAt = busy ? Date.now() : 0
   if (busy || !flightId) return
   const confirmed = props.completed && flightId === props.turnId
   stopMotion(); flightId = ''
@@ -118,7 +125,7 @@ onScopeDispose(deactivate)
     :data-reduced-motion="reduced"
     :disabled="!busy && disabled"
     :aria-label="busy ? stopLabel : sendLabel"
-    @click="busy ? emit('stop') : emit('send')"
+    @click="handleClick"
   >
     <span class="u005-idle" aria-hidden="true"><ArchiveIcon name="send" /></span>
     <span class="u005-ring" aria-hidden="true" />

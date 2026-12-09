@@ -1,6 +1,7 @@
 import type { LocalSetupModel, LocalSetupResponse } from '../../types/local-setup.ts'
 import type { InferenceSetupOperation, InterrogateSetupOperation } from '@/api/inferenceSetupApi'
 import type { LocationQuery } from 'vue-router'
+import { everyNonEmpty } from './concurrencyContract.ts'
 
 /** Length checks intentionally do not claim SHA-256 or inference verification. */
 export function modelPreparationState(model: LocalSetupModel): 'missing' | 'unknown' | 'size-mismatch' | 'bytes-match' {
@@ -26,7 +27,7 @@ export function drawingSetupReadiness(snapshot: LocalSetupResponse, modelId?: st
     { id: 'connection', label: '3. 启动服务', ready: snapshot.comfy.connection === 'online', detail: snapshot.comfy.connection === 'online' ? '服务已连接；请确认是当前环境' : '准备完成后启动绘图服务' },
     { id: 'nodes', label: '4. 开始生成', ready: snapshot.workspace.state === 'present' && snapshot.comfy.installation === 'present' && modelsReady && snapshot.comfy.connection === 'online' && nodesChecked && snapshot.nodes.missing.length === 0, detail: nodesChecked && snapshot.nodes.missing.length === 0 ? '节点已注册；第一张图仍需实际验证' : '连接后检查工作流节点，再进入画室' },
   ]
-  const complete = steps.every(step => step.ready)
+  const complete = everyNonEmpty(steps, step => step.ready)
   const nextStep = !steps[0].ready || snapshot.comfy.installation !== 'present'
     ? '先选择 AI 工作区，再在下方选择模型并一键准备。已有服务可在手动管理中核对。'
     : !modelsReady ? '按来源、大小与精确路径补齐或核对所选模型组合；已有其他底模仍可按原配置使用。'

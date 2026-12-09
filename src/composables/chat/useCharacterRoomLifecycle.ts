@@ -273,6 +273,7 @@ export function useCharacterRoomLifecycle(options: {
   let stopStatusVisibility: (() => void) | undefined
   const statusPolling = usePolling({
     intervalMs: 30_000,
+    tickTimeoutMs: 12_000,
     paused: () => !statusVisible,
     tick: async () => { await Promise.all([busy.value ? undefined : refreshChatStatus(), refreshVoiceStatus()]) },
   })

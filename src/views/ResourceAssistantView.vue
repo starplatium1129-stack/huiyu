@@ -7,13 +7,20 @@ import BrandLogo from '@/components/BrandLogo.vue'
 import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
 import collectionArt from '@/assets/illustrations/atelier-collection-spot.webp'
 import { formatSetupBytes } from '@/utils/localSetupPreparation'
+import { createDeadlockFreeQueue, createLinearizer } from '@/utils/concurrencyContract'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
+
+const REFRESH_TIMEOUT_MS = 8000
 
 function useOfflineResourceAssistant() {
   const state = shallowRef<OfflineInstallState | null>(null)
   const error = ref(''), actionError = ref(''), submitting = ref(false), now = ref(Date.now())
   const stopRequested = ref(false)
   const available = hasResourceAssistant()
+  const refreshLinearizer = createLinearizer()
+  const refreshQueue = createDeadlockFreeQueue()
   let disposed = false, polling = false, refreshAgain = false, poll: ReturnType<typeof setTimeout> | undefined
+  let busyStartedAt = 0
   const busy = computed(() => submitting.value || !!state.value?.busy)
   const complete = computed(() => state.value?.stage === 'completed')
   const canInstall = computed(() => !!state.value?.preview && !busy.value && !complete.value && !state.value?.drainFailed)
@@ -62,16 +69,21 @@ function useOfflineResourceAssistant() {
     if (!available || disposed || document.hidden) return
     if (polling) { refreshAgain = true; return }
     polling = true
+    const token = refreshLinearizer.begin()
     try {
-      const next = await readResourceAssistant()
+      const next = await refreshQueue.enqueue(() => readResourceAssistant(), { timeoutMs: REFRESH_TIMEOUT_MS })
       if (!disposed && !document.hidden) {
-        state.value = next
-        if (!next.busy || next.cancelRequested) stopRequested.value = false
-        now.value = Date.now()
-        error.value = ''
+        token.commit(() => {
+          if (!state.value?.busy && next.busy) busyStartedAt = Date.now()
+          if (!next.busy) busyStartedAt = 0
+          state.value = next
+          if (!next.busy || next.cancelRequested) stopRequested.value = false
+          now.value = Date.now()
+          error.value = ''
+        })
       }
     }
-    catch (cause) { if (!disposed) error.value = String(cause) }
+    catch (cause) { if (!disposed) token.commit(() => { error.value = String(cause) }) }
     finally {
       polling = false
       if (!disposed && !document.hidden) {
@@ -91,8 +103,9 @@ function useOfflineResourceAssistant() {
     } catch (cause) { if (!disposed) actionError.value = String(cause) }
     finally { submitting.value = false; await refresh() }
   }
-  async function stopInstall() {
+  async function stopInstall(event?: MouseEvent) {
     if (!state.value?.busy || state.value.phase === 'choosing' || stopping.value) return
+    if (event && busyStartedAt > 0 && suppressAccidentalStop(event.detail, Date.now() - busyStartedAt)) return
     stopRequested.value = true
     actionError.value = ''
     try { await cancelResourceInstall() }
@@ -106,6 +119,7 @@ function useOfflineResourceAssistant() {
   })
   onUnmounted(() => {
     disposed = true
+    refreshLinearizer.invalidate()
     clearTimeout(poll)
     document.removeEventListener('visibilitychange', syncVisibility)
   })

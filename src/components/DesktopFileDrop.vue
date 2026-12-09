@@ -18,6 +18,7 @@ import { useRoute, useRouter } from 'vue-router'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import { desktopFileKind, discardDesktopFiles, queueDesktopFiles, type DesktopFileAction } from '@/composables/useDesktopFileDrop'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 import { useToast } from '@/composables/useToast'
 
 const route = useRoute()
@@ -79,7 +80,7 @@ async function drop(event: DragEvent) {
     const kinds = []
     for (const file of files) kinds.push(await desktopFileKind(file))
     if (disposed || authority !== runtimeResourceIdentity()) return
-    if (kinds.every(kind => kind === 'card')) await deliver('card', files, authority)
+    if (everyNonEmpty(kinds, kind => kind === 'card')) await deliver('card', files, authority)
     else if (kinds[0] === 'image' && files.length === 1) {
       selection.value = files[0]
       choosing.value = true

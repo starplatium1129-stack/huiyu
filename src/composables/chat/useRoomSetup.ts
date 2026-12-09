@@ -126,6 +126,7 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
 
   const roomPoll = usePolling({
     intervalMs: 1800,
+    tickTimeoutMs: 8_000,
     tick: async () => {
       const controller = new AbortController()
       roomPollRequest = controller

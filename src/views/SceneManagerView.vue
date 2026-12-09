@@ -42,11 +42,11 @@
       <div v-if="lastOnboardedCharacter" class="catalog-feedback catalog-onboarding-next" role="status"><span>{{ characterNames[lastOnboardedCharacter] || lastOnboardedCharacter }}与首套服装已保存。</span><button class="btn btn-primary btn-sm" type="button" :disabled="busy || dirty" @click="addBlueprintFor(lastOnboardedCharacter)">继续创建蓝图</button><button class="btn btn-quiet btn-sm" type="button" @click="lastOnboardedCharacter = ''">稍后再说</button></div>
       <div v-if="section === 'portraits'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCharacterArt" label="角色立绘维护" v-slot="{ component }"><component :is="component" ref="artManager" :initial-character-id="typeof route.query.character === 'string' ? route.query.character : undefined" /></AsyncPanel></div>
       <div v-else-if="section === 'media'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCatalogMedia" label="样张与封面维护" v-slot="{ component }"><component :is="component" :record="selected" :character-names="characterNames" /></AsyncPanel></div>
-      <section v-else-if="section === 'tools'" v-content-motion="section" class="catalog-support-surface">
+      <section v-else-if="section === 'tools'" v-content-motion="section" class="catalog-support-surface" :aria-busy="checking">
         <div class="catalog-tool-options">
           <button type="button" :disabled="busy" @click="exportSnapshot"><ArchiveIcon name="download" /><strong>下载内容库备份</strong></button>
-          <button type="button" :disabled="checking" @click="listBackups"><ArchiveIcon name="image" /><strong>查看图片备份</strong></button>
-          <button type="button" :disabled="checking" @click="checkContent"><ArchiveIcon name="manager" /><strong>检查资料关联</strong></button>
+          <button type="button" :disabled="checking" :data-loading="checking || undefined" @click="listBackups"><ArchiveIcon name="image" /><strong>查看图片备份</strong></button>
+          <button type="button" :disabled="checking" :data-loading="checking || undefined" @click="checkContent"><ArchiveIcon name="manager" /><strong>检查资料关联</strong></button>
         </div>
         <p class="catalog-feedback" role="status" aria-live="polite">{{ toolHint }}</p>
         <div v-for="entry in backups" :key="entry.id" class="catalog-history-row"><span>{{ entry.label }} · {{ catalogDate(entry.createdAt) }}</span><small>{{ entry.fileCount }} 个文件</small></div>
@@ -136,7 +136,7 @@
   </article>
 </template>
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useRoute } from 'vue-router'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
@@ -162,6 +162,7 @@ import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { scrollBehavior } from '@/utils/motionPreference'
+import { createDeadlockFreeQueue, createLinearizer } from '@/utils/concurrencyContract'
 import '@/assets/css/catalog-maintenance.css'
 const section = ref('records'), route = useRoute(), editorPane = ref<HTMLElement | null>(null)
 const recordList = ref<HTMLElement | null>(null)
@@ -359,8 +360,41 @@ async function reviewEdits() {
   reviewArea.value?.focus({ preventScroll: true })
   reviewArea.value?.scrollIntoView({ block: 'start', behavior: scrollBehavior() })
 }
-async function checkContent() { checking.value = true; try { await catalogApi.check(); toolHint.value = '检查完成，资料关联完整' } catch (e) { toolHint.value = (e as Error).message } finally { checking.value = false } }
-async function listBackups() { checking.value = true; try { const { maintenanceApi } = await import('@/api/maintenanceApi'); backups.value = (await maintenanceApi.listBackups()).entries; toolHint.value = '找到 ' + backups.value.length + ' 份图片备份' } catch (e) { toolHint.value = (e as Error).message } finally { checking.value = false } }
+const TOOL_ACTION_TIMEOUT_MS = 15_000
+const toolLinearizer = createLinearizer()
+const toolQueue = createDeadlockFreeQueue()
+async function checkContent() {
+  if (checking.value) return
+  const token = toolLinearizer.begin()
+  checking.value = true
+  try {
+    await toolQueue.enqueue(() => catalogApi.check(), { timeoutMs: TOOL_ACTION_TIMEOUT_MS })
+    token.commit(() => { toolHint.value = '检查完成，资料关联完整' })
+  } catch (e) {
+    token.commit(() => { toolHint.value = (e as Error).message })
+  } finally {
+    token.commit(() => { checking.value = false })
+  }
+}
+async function listBackups() {
+  if (checking.value) return
+  const token = toolLinearizer.begin()
+  checking.value = true
+  try {
+    const entries = await toolQueue.enqueue(async () => {
+      const { maintenanceApi } = await import('@/api/maintenanceApi')
+      return (await maintenanceApi.listBackups()).entries
+    }, { timeoutMs: TOOL_ACTION_TIMEOUT_MS })
+    token.commit(() => {
+      backups.value = entries
+      toolHint.value = '找到 ' + entries.length + ' 份图片备份'
+    })
+  } catch (e) {
+    token.commit(() => { toolHint.value = (e as Error).message })
+  } finally {
+    token.commit(() => { checking.value = false })
+  }
+}
 async function switchSection(value: string) {
   if (busy.value || switchingSection.value) return false
   if (value === section.value) return true
@@ -395,5 +429,9 @@ onMounted(() => {
     search.value = id
     void select({ kind: kind.value, id }).then(opened => { if (opened) browsing.value = false })
   }
+})
+onBeforeUnmount(() => {
+  toolLinearizer.invalidate()
+  checking.value = false
 })
 </script>

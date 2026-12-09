@@ -330,7 +330,7 @@
               type="button"
               :aria-disabled="cancelling || jobSelectionPending || selectedJobReading || job.status === 'cancelling' && jobReading || undefined"
               :aria-busy="cancelling || job.status === 'cancelling' && jobReading || undefined"
-              @click="!(cancelling || jobSelectionPending || selectedJobReading) && (job.status === 'cancelling' ? refreshJob() : cancelJob())"
+              @click="handleJobStopClick($event)"
             >{{ cancelling ? '正在请求停止…' : job.status === 'cancelling' ? '核对停止状态' : '停止任务' }}</button>
             <button v-if="job.needsReview" class="btn btn-ghost btn-block" type="button" :disabled="jobReading || jobSelectionPending || selectedJobReading" @click="refreshJob">{{ jobReading ? '正在读取状态…' : '重新读取状态' }}</button>
             <button class="btn btn-ghost btn-block" type="button" @click="openTaskCenter">{{ job.needsReview ? '到任务中心核对' : '在任务中心查看' }}</button>
@@ -347,7 +347,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, onDeactivated } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, onDeactivated, watch } from 'vue'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -644,6 +645,22 @@ const advancedSummary = computed(() => {
   parts.push(seedText.value.trim() ? '固定 Seed' : '随机 Seed')
   return parts.join(' · ')
 })
+let jobActiveSince = 0
+watch(() => job.value?.status, (status, prev) => {
+  const active = status === 'queued' || status === 'running'
+  const wasActive = prev === 'queued' || prev === 'running'
+  if (active && !wasActive) jobActiveSince = Date.now()
+  else if (!active) jobActiveSince = 0
+}, { immediate: true })
+function handleJobStopClick(event: MouseEvent) {
+  if (cancelling.value || jobSelectionPending.value || selectedJobReading.value) return
+  if (job.value?.status === 'cancelling') {
+    void refreshJob()
+    return
+  }
+  if (jobActiveSince > 0 && suppressAccidentalStop(event.detail, Date.now() - jobActiveSince)) return
+  void cancelJob()
+}
 </script>
 
 <style scoped src="@/assets/css/video-studio-view.css"></style>

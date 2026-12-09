@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import {
   createDeadlockFreeQueue,
   createLinearizer,
@@ -9,6 +11,7 @@ import {
 } from '../../src/utils/concurrencyContract.ts'
 import { usePolling } from '../../src/composables/usePolling.ts'
 import { useCoyoteHover } from '../../src/composables/useCoyoteHover.ts'
+import { confirmAction, DEFAULT_DANGER_CONFIRM_GRACE_MS, resolveConfirm, useConfirmState } from '../../src/composables/useConfirm.ts'
 
 test('createLinearizer enforces linearizability against out-of-order commits', () => {
   const linearizer = createLinearizer()
@@ -104,3 +107,71 @@ test('useCoyoteHover cancels leave within grace window and fires after window ex
   await new Promise(resolve => setTimeout(resolve, 65))
   assert.equal(leftCount, 1)
 })
+
+test('empirical liveness: all async usePolling call sites in src/ specify tickTimeoutMs', () => {
+  function walk(dir: string, out: string[] = []): string[] {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) walk(full, out)
+      else if (/\.(vue|ts)$/.test(entry.name)) out.push(full)
+    }
+    return out
+  }
+  const srcRoot = join(process.cwd(), 'src')
+  const violations: string[] = []
+  for (const file of walk(srcRoot)) {
+    if (file.endsWith('usePolling.ts')) continue
+    const text = readFileSync(file, 'utf8')
+    for (const match of text.matchAll(/usePolling\(\s*\{([\s\S]{0,420}?)\}\s*\)/g)) {
+      const body = match[1]
+      const isAsync = /\btick\s*:\s*(?:async\b|[a-zA-Z_$][\w$]*)/.test(body)
+      if (isAsync && !/\btickTimeoutMs\s*:/.test(body)) {
+        violations.push(file)
+      }
+    }
+  }
+  assert.deepEqual(violations, [], `async usePolling calls missing tickTimeoutMs: ${violations.join(', ')}`)
+})
+
+test('empirical coyote time: danger confirmAction ignores immediate double-click confirm but allows instant cancel', async () => {
+  const prevDoc = Reflect.get(globalThis, 'document')
+  Reflect.set(globalThis, 'document', {})
+  try {
+    assert.ok(DEFAULT_DANGER_CONFIRM_GRACE_MS >= 100)
+    const state = useConfirmState()
+
+    // Dangerous confirm applies default coyote grace window; immediate ok is ignored, cancel works immediately.
+    const p1 = confirmAction({ title: '确认删除' })
+    const id1 = state.value.requestId
+    resolveConfirm(id1, true)
+    assert.equal(state.value.visible, true, 'immediate confirm within coyote grace window must be ignored')
+    resolveConfirm(id1, false)
+    assert.equal(await p1, false)
+
+    // Non-danger confirm defaults to 0ms grace and confirms immediately.
+    const p2 = confirmAction({ title: '恢复默认', danger: false })
+    resolveConfirm(state.value.requestId, true)
+    assert.equal(await p2, true)
+  } finally {
+    if (prevDoc === undefined) Reflect.deleteProperty(globalThis, 'document')
+    else Reflect.set(globalThis, 'document', prevDoc)
+  }
+})
+
+test('empirical Round 2 contracts: catalog maintenance, chat send/stop coyote time, and video stop guard', () => {
+  const catalogMaint = readFileSync(join(process.cwd(), 'src/composables/scene/useCatalogMaintenance.ts'), 'utf8')
+  assert.match(catalogMaint, /everyNonEmpty\(snapshot\.records,\s*isCatalogRecord\)/, 'catalog snapshot must reject vacuously-empty records')
+  assert.match(catalogMaint, /seq\s*!==\s*detailSeq/, 'compareCurrent/restore must guard against stale detailSeq writes')
+
+  const sceneManager = readFileSync(join(process.cwd(), 'src/views/SceneManagerView.vue'), 'utf8')
+  assert.match(sceneManager, /createLinearizer\(\)/, 'SceneManagerView tools must linearize async check/backup actions')
+  assert.match(sceneManager, /createDeadlockFreeQueue\(\)/, 'SceneManagerView tools must bound check/backup liveness with a timeout queue')
+
+  const sendButton = readFileSync(join(process.cwd(), 'src/components/ui/StudioSendButton.vue'), 'utf8')
+  assert.match(sendButton, /suppressAccidentalStop\(/, 'StudioSendButton must apply coyote time before emitting stop on shared send/stop button')
+
+  const videoView = readFileSync(join(process.cwd(), 'src/views/VideoStudioView.vue'), 'utf8')
+  assert.match(videoView, /suppressAccidentalStop\(/, 'VideoStudioView must apply coyote time to accidental double-click stop')
+})
+
+

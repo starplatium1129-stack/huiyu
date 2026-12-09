@@ -8,6 +8,7 @@ import { parseCharacterProfiles } from '../../utils/characterProfiles'
 import { isRecord, stringList } from '../../utils/dataRecords'
 import { proseToken } from '../../utils/promptPhraseTables'
 import { studioOutfitBundle } from '../../composables/scene/useDirectorCatalog'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 import type { PopularOutfit } from '../../types/character'
 import type { VideoImageUploadResponse } from '../../api/videoApi.ts'
 
@@ -336,7 +337,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
       const upload = await deps.uploadVideoImage(image.blob, 'reference', controller.signal)
       if (!currentImage()) return
       image.name = upload.name
-      if (referenceCards.value.every(card => card.images.every(image => image.name))) deps.batchError.value = ''
+      if (everyNonEmpty(referenceCards.value, card => everyNonEmpty(card.images, img => Boolean(img.name)))) deps.batchError.value = ''
     } catch (error) {
       if (currentImage()) deps.batchError.value = (error instanceof Error ? error.message : '参考图上传失败') + '；原图已保留，可重试上传或移除'
     } finally {

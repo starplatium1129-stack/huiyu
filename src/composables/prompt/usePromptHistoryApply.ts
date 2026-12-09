@@ -9,6 +9,7 @@ import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import { parseOutfitOverride } from '@/utils/wardrobeContent'
 import { restoreHistorySceneStory } from '@/utils/promptBuilderPersistence'
+import { everyNonEmpty } from '@/utils/concurrencyContract'
 import {
   findBlueprint as findPopularBlueprint,
   findCharacter as findPopularCharacter,
@@ -276,8 +277,10 @@ export function usePromptHistoryApply(deps: PromptHistoryApplyDeps) {
     /** 底模回放：乐观采用历史值（refreshBackend 会收敛到白名单）；同家族且列表已加载时缺失才提示。 */
     const animaModelPatch = (fallback: string) => {
       if (!entry.model) return fallback
-      const sameFamilyLoaded = animaState.value.models.length > 0
-        && animaState.value.models.every(model => (model.family === 'krea2' ? 'krea2' : 'anima') === entryEngine)
+      const sameFamilyLoaded = everyNonEmpty(
+        animaState.value.models,
+        model => (model.family === 'krea2' ? 'krea2' : 'anima') === entryEngine,
+      )
       if (sameFamilyLoaded && !animaState.value.models.some(model => model.id === entry.model)) {
         restoreNotes.push(`原底模 ${entry.model} 当前不可用，已回落到可用底模`)
       }
