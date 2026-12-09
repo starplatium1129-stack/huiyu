@@ -93,9 +93,11 @@ export async function interrogateImageFile(file: Blob, signal: AbortSignal,
   if (file.size > 20 * 1024 * 1024) throw new Error('图片超过 20MB 限制')
   if (!file.type.startsWith('image/')) throw new Error('仅支持图片文件')
   const query = new URLSearchParams({ mode, threshold: String(threshold) })
-  const personal = assist ? await (await import('./interrogateChatSettings')).interrogateChatHeaders(signal, true) : {}
+  const personal = assist ? await (await import('./interrogateChatSettings')).interrogateRoomHeaders(signal, true) : {}
   signal.throwIfAborted()
-  if (assist) query.set('assist', '1')
+  // Older runtimes only enable external assistance for assist=1. They
+  // safely keep the local result instead of picking a provider on our behalf.
+  if (assist) query.set('assist', 'room')
   if (options.subjectMode === 'free' || options.subjectMode === 'bound') {
     query.set('subjectMode', options.subjectMode)
   }
@@ -104,7 +106,11 @@ export async function interrogateImageFile(file: Blob, signal: AbortSignal,
   const response = await runtimeFetch(`/api/interrogate/raw?${query}`, { method: 'POST', signal,
     ...(assist ? { redirect: 'error' } : {}),
     headers: { 'Content-Type': 'application/octet-stream', ...personal }, body: file })
-  return readResult(response, signal, mode)
+  const result = await readResult(response, signal, mode)
+  if (assist && !result.assistUsed && !result.warning) {
+    return { ...result, warning: '未使用房间 AI 精读，已保留本地 PixAI 结果；若运行时版本较旧，请先更新' }
+  }
+  return result
 }
 
 async function readResult(response: Response, signal: AbortSignal, mode: InterrogateMode): Promise<InterrogateResult> {

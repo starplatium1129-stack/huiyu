@@ -8,6 +8,7 @@
           <div data-disclosure-content class="reference-interrogate-body">
             <div class="image-tool-assist">
               <ToggleSwitch :model-value="interrogateAssist" :disabled="interrogateBusy" @update:model-value="$emit('update:interrogateAssist', $event)">智能精读</ToggleSwitch>
+              <small v-if="interrogateAssist" class="image-tool-status">跟随房间当前 AI；不支持看图时仅保留本地 PixAI。</small>
             </div>
             <div class="image-tool-subactions">
               <StudioTooltip anchor content="上传图片，提取画面词条或描述"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateUpload')"><ArchiveIcon name="upload" />上传图片</button></StudioTooltip>
