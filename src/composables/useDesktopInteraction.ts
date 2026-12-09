@@ -96,9 +96,10 @@ export function initializeDesktopPreferences() {
       root.dataset.motion = motionMode.value
       root.dataset.reducedMotion = reduced
     }
-    const lowGlass = themeStyle.value === 'terraria' || reducedGlass.value || contrast.matches || transparency.matches || forcedColors.matches
+    const userLowEffects = reducedGlass.value || contrast.matches || transparency.matches || forcedColors.matches
+    const lowGlass = themeStyle.value === 'terraria' || userLowEffects
     if (root.dataset.reducedGlass !== String(lowGlass)) root.dataset.reducedGlass = String(lowGlass)
-    const effects = lowGlass ? 'low' : 'full'
+    const effects = userLowEffects ? 'low' : 'full'
     if (root.dataset.fluidEffects !== effects) root.dataset.fluidEffects = effects
     effectiveGlassMode.value = lowGlass ? 'light' : glassMode.value
     if (root.dataset.glassMaterial !== effectiveGlassMode.value) root.dataset.glassMaterial = effectiveGlassMode.value

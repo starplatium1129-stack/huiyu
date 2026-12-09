@@ -141,8 +141,8 @@ function updatePreference(preference: Ref<boolean>, value: boolean, rebuild: boo
 }
 
 function syncEffectsPreference(rebuild = true) {
-  const { fluidEffects, reducedGlass } = document.documentElement.dataset
-  updatePreference(lowEffects, fluidEffects === 'low' || reducedGlass === 'true', rebuild)
+  const { fluidEffects, reducedGlass, themeStyle } = document.documentElement.dataset
+  updatePreference(lowEffects, fluidEffects === 'low' || (reducedGlass === 'true' && themeStyle !== 'terraria'), rebuild)
 }
 
 function onMotionPreference() { updatePreference(reduceMotion, prefersReducedMotion(), true) }
@@ -475,7 +475,7 @@ onMounted(() => {
   }, { rootMargin: '120px' })
   intersectionObserver.observe(host.value)
   themeObserver = new MutationObserver(onRootPreferenceChanged)
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-fluid-effects', 'data-reduced-glass', 'data-motion'] })
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-theme-style', 'data-fluid-effects', 'data-reduced-glass', 'data-motion'] })
   stopWindowVisibility = observeWindowVisibility(value => {
     windowVisible = value
     if (value) { if (bodyDirty) draw(); startLoop() }

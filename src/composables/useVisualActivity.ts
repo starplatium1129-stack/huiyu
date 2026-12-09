@@ -45,7 +45,9 @@ export function useVisualActivity(target: Ref<HTMLElement | null>) {
   })
   const lowEffects = computed(() => {
     void appearanceRevision.value
-    return reducedMotion.value || Boolean(target.value?.closest('[data-reduced-glass="true"], [data-fluid-effects="low"]'))
+    return reducedMotion.value
+      || Boolean(target.value?.closest('[data-fluid-effects="low"]'))
+      || Boolean(target.value?.closest('[data-reduced-glass="true"]:not([data-theme-style="terraria"])'))
   })
   const canPresent = computed(() => mounted.value && inViewport.value && visibility.value !== 'hidden')
   const canAnimate = computed(() => canPresent.value && !reducedMotion.value)
