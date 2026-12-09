@@ -1,4 +1,5 @@
 use super::*;
+use super::settings::Settings;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use tokio_util::sync::CancellationToken;
 
@@ -53,44 +54,69 @@ impl VisionRoute {
     }
 }
 
+fn vision_header(headers: &HeaderMap) -> Option<Value> {
+    let header = headers.get("x-aics-interrogate-api")?;
+    if header.as_bytes().len() > 8192 {
+        return None;
+    }
+    let bytes = STANDARD.decode(header.as_bytes()).ok()?;
+    serde_json::from_slice(&bytes).ok()
+}
+
+async fn host_vision_route(settings: &Settings) -> Option<VisionRoute> {
+    let api = settings.read_host().await?;
+    let target = url::Url::parse(&api.base_url).ok()?.join(&api.pathname).ok()?;
+    validation::api(&json!({
+        "baseUrl":target.as_str(), "model":api.model, "apiKey":api.key,
+    })).ok()?;
+    Some(VisionRoute(Destination::Api(api)))
+}
+
 impl ChatService {
+    async fn chatgpt_vision_route(&self, settings: &Settings) -> Option<VisionRoute> {
+        let (client_id, model, label) = self.chatgpt.vision_selection(settings).await?;
+        Some(VisionRoute(Destination::ChatGpt {
+            client_id,
+            model,
+            label,
+        }))
+    }
+
     pub(crate) async fn vision_route(
         &self,
         app: &AppState,
         headers: &HeaderMap,
     ) -> Option<VisionRoute> {
         let settings = self.settings(app).await;
-        if let Some((client_id, model, label)) = self.chatgpt.vision_selection(settings).await {
-            return Some(VisionRoute(Destination::ChatGpt {
-                client_id,
-                model,
-                label,
-            }));
+        if let Some(route) = self.chatgpt_vision_route(settings).await {
+            return Some(route);
         }
-        if let Some(api) = settings.read_host().await {
-            let target = url::Url::parse(&api.base_url)
-                .ok()
-                .and_then(|base| base.join(&api.pathname).ok());
-            if target.as_ref().is_some_and(|target| {
-                validation::api(&json!({
-                    "baseUrl":target.as_str(), "model":api.model, "apiKey":api.key,
-                }))
-                .is_ok()
-            }) {
-                return Some(VisionRoute(Destination::Api(api)));
-            }
+        if let Some(route) = host_vision_route(settings).await {
+            return Some(route);
         }
-        // The local drawing UI can hand off its already-saved personal settings
-        // when there is no host configuration. Status sends metadata only.
-        let header = headers.get("x-aics-interrogate-api")?;
-        if header.as_bytes().len() > 8192 {
-            return None;
-        }
-        let bytes = STANDARD.decode(header.as_bytes()).ok()?;
-        let data = serde_json::from_slice(&bytes).ok()?;
+        let data = vision_header(headers)?;
         validation::api(&data)
             .ok()
             .map(|api| VisionRoute(Destination::Api(api)))
+    }
+
+    /// The atelier opted into the current room route, not a ranked list of
+    /// other configured accounts that may receive the image.
+    pub(crate) async fn room_vision_route(
+        &self,
+        app: &AppState,
+        headers: &HeaderMap,
+    ) -> Option<VisionRoute> {
+        let data = vision_header(headers)?;
+        let settings = self.settings(app).await;
+        match data["route"].as_str()? {
+            "chatgpt" => self.chatgpt_vision_route(settings).await,
+            "host-api" => host_vision_route(settings).await,
+            "personal-api" => validation::api(&data)
+                .ok()
+                .map(|api| VisionRoute(Destination::Api(api))),
+            _ => None,
+        }
     }
 
     pub(crate) async fn vision_complete(

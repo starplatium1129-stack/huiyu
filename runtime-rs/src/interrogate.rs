@@ -112,6 +112,7 @@ impl InterrogateService {
         if self.shutdown.is_cancelled() {
             return Err(closed());
         }
+        let room_assist = input["assist"] == "room";
         let cancel = self.shutdown.child_token();
         let _cancel = cancel.clone().drop_guard();
         let permit = tokio::select! { biased;
@@ -133,6 +134,7 @@ impl InterrogateService {
 
         let vision_route = match assistance {
             Some((app, headers)) => match &app.chat {
+                Some(chat) if room_assist => chat.room_vision_route(app, headers).await,
                 Some(chat) => chat.vision_route(app, headers).await,
                 None => None,
             },
@@ -324,7 +326,9 @@ async fn interrogate_raw(
     headers: HeaderMap,
     RawUploadBody(image, admission): RawUploadBody,
 ) -> Result<Json<Value>> {
-    let assist = parameters.get("assist").is_some_and(|value| value == "1");
+    let assist = parameters
+        .get("assist")
+        .is_some_and(|value| matches!(value.as_str(), "1" | "room"));
     service
         .interrogate(
             json!(parameters),
@@ -341,13 +345,18 @@ async fn warmup(Extension(service): Extension<Arc<InterrogateService>>) -> Json<
 async fn status(
     State(app): State<AppState>,
     Extension(service): Extension<Arc<InterrogateService>>,
+    Query(parameters): Query<HashMap<String, String>>,
     headers: HeaderMap,
 ) -> Result<Json<Value>> {
+    let room_assist = parameters.get("assistPolicy").is_some_and(|value| value == "room");
     let route = match &app.chat {
+        Some(chat) if room_assist => {
+            chat.room_vision_route(&app, &headers).await
+        }
         Some(chat) => chat.vision_route(&app, &headers).await,
         None => None,
     };
     Ok(Json(
-        json!({"ok":true,"local":true,"defaultEngine":"pixai","engines":["pixai"],"pixai":service.client.read().await.probe().await,"thresholdDefault":0.17,"maxBytes":MAX_BYTES,"assist":crate::chat::VisionRoute::status(route.as_ref()),"cache":service.cache_stats().await}),
+        json!({"ok":true,"local":true,"defaultEngine":"pixai","engines":["pixai"],"pixai":service.client.read().await.probe().await,"thresholdDefault":0.17,"maxBytes":MAX_BYTES,"assistPolicy":if room_assist { "room" } else { "legacy" },"assist":crate::chat::VisionRoute::status(route.as_ref()),"cache":service.cache_stats().await}),
     ))
 }

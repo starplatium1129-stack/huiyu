@@ -67,7 +67,7 @@ pub(super) async fn enrich(
         let chat = app.chat.as_ref().ok_or(Fallback::Unavailable)?;
         let route = route.ok_or(Fallback::Unavailable)?;
         let provider = route.provider();
-        if provider == "chatgpt" && evidence.minor_nsfw {
+        if evidence.minor_nsfw {
             return Err(Fallback::MinorNsfw);
         }
         let model = route.model().to_owned();
@@ -153,7 +153,7 @@ impl Fallback {
             ),
             Self::MinorNsfw => (
                 "minor_nsfw",
-                "检测到疑似未成年相关 NSFW 特征，图片未发送给 ChatGPT，已使用本地 PixAI",
+                "检测到疑似未成年相关 NSFW 特征，图片未发送给外部视觉服务，已使用本地 PixAI",
             ),
             Self::Image => (
                 "image_encoding",
