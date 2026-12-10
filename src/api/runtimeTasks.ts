@@ -354,15 +354,30 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
   if (streamed) return streamed
   for (;;) {
     signal.throwIfAborted()
-    let detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined
-    let task: TaskSummary = detail ?? await getRuntimeTaskSummary(id, signal)
-    if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
-      && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
-      // Only successful delivery needs the full recipe/checkpoint. Recheck the
-      // newer detail below so a concurrent discard cannot return stale success.
-      detail = await getRuntimeTask(id, signal)
-      if (detail.runtimeEpoch !== task.runtimeEpoch) throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
-      task = detail
+    let detail: TaskRecord | undefined
+    let task: TaskSummary
+    try {
+      detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined
+      task = detail ?? await getRuntimeTaskSummary(id, signal)
+      if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
+        && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
+        // Only successful delivery needs the full recipe/checkpoint. Recheck the
+        // newer detail below so a concurrent discard cannot return stale success.
+        detail = await getRuntimeTask(id, signal)
+        if (detail.runtimeEpoch !== task.runtimeEpoch) throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+        task = detail
+      }
+    } catch (error) {
+      signal.throwIfAborted()
+      const transient = error instanceof ApiClientError
+        && (error.kind === 'network' || error.kind === 'timeout' || (error.kind === 'http' && error.status >= 500))
+      if (!transient || Date.now() >= deadline) throw error
+      await new Promise<void>((resolve, reject) => {
+        const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(new DOMException('停止查看', 'AbortError')) }
+        const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, 1000)
+        signal.addEventListener('abort', stop, { once: true })
+      })
+      continue
     }
     signal.throwIfAborted()
     if (detail) options.onDetail?.(detail)

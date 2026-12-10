@@ -195,16 +195,21 @@ impl Frame {
 const SHM_INLINE_COPY: usize = 8 * 1024 * 1024;
 const SHM_COPY_CHUNK: usize = 2 * 1024 * 1024;
 
-async fn copy_pixels<'a>(
-    spans: impl IntoIterator<Item = (usize, &'a [u8])>,
+enum CopyTarget<'a> {
+    Mapping(&'a mut Mapping),
+    Buffer(&'a mut Vec<u8>),
+}
+
+async fn copy_pixels(
+    spans: &[(usize, &[u8])],
     total_bytes: usize,
     cancel: &CancellationToken,
-    mut write: impl FnMut(usize, &[u8]) -> io::Result<()>,
+    mut target: CopyTarget<'_>,
 ) -> Result<()> {
     let large = total_bytes > SHM_INLINE_COPY;
     let chunk_size = if large { SHM_COPY_CHUNK } else { SHM_INLINE_COPY };
     let mut in_turn = 0;
-    for (offset, bytes) in spans {
+    for &(offset, bytes) in spans {
         for (index, chunk) in bytes.chunks(chunk_size).enumerate() {
             if large && in_turn + chunk.len() > SHM_COPY_CHUNK {
                 tokio::task::yield_now().await;
@@ -213,7 +218,13 @@ async fn copy_pixels<'a>(
             if cancel.is_cancelled() {
                 return Err(closed());
             }
-            write(offset + index * chunk_size, chunk)?;
+            match &mut target {
+                CopyTarget::Mapping(map) => map.write(offset + index * chunk_size, chunk)?,
+                CopyTarget::Buffer(output) => {
+                    debug_assert_eq!(offset + index * chunk_size, output.len());
+                    output.extend_from_slice(chunk);
+                }
+            }
             in_turn += chunk.len();
         }
     }
@@ -229,14 +240,10 @@ async fn copy_output(source: &[u8], cancel: &CancellationToken) -> Result<Vec<u8
     }
     let mut output = Vec::with_capacity(source.len());
     copy_pixels(
-        std::iter::once((0, source)),
+        &[(0, source)],
         source.len(),
         cancel,
-        |offset, bytes| {
-            debug_assert_eq!(offset, output.len());
-            output.extend_from_slice(bytes);
-            Ok(())
-        },
+        CopyTarget::Buffer(&mut output),
     )
     .await?;
     Ok(output)
@@ -457,24 +464,21 @@ impl Client {
             }
         }
         let map = self.shm.as_mut().unwrap();
-        let input = input.map(|image| (0, image.as_raw().as_slice()));
-        let mask = if let Some(mask) = mask {
-            Some((pixels(frame.output)? * 3, mask.as_raw().as_slice()))
-        } else {
-            None
-        };
-        let refs = ref_images.iter().scan(0, |offset, image| {
+        let mut inputs: Vec<(usize, &[u8])> = Vec::with_capacity(ref_images.len() + 2);
+        if let Some(image) = input {
+            inputs.push((0, image.as_raw().as_slice()));
+        }
+        if let Some(mask) = mask {
+            inputs.push((pixels(frame.output)? * 3, mask.as_raw().as_slice()));
+        }
+        let mut ref_offset = 0usize;
+        for image in ref_images {
             let bytes = image.as_raw().as_slice();
-            let start = *offset;
-            *offset += bytes.len();
-            Some((start, bytes))
-        });
-        let inputs = input.into_iter().chain(mask).chain(refs);
-        let input_bytes = inputs.clone().map(|(_, bytes)| bytes.len()).sum();
-        if let Err(error) = copy_pixels(inputs, input_bytes, cancel, |offset, bytes| {
-            map.write(offset, bytes)
-        })
-        .await
+            inputs.push((ref_offset, bytes));
+            ref_offset += bytes.len();
+        }
+        let input_bytes = inputs.iter().map(|(_, bytes)| bytes.len()).sum();
+        if let Err(error) = copy_pixels(&inputs, input_bytes, cancel, CopyTarget::Mapping(map)).await
         {
             // No generate frame reached the worker; it is still idle. The
             // next request will overwrite any partially staged input.

@@ -449,6 +449,8 @@ pub(super) async fn run_attempt(
                 fit_anima_budget(&mut identity, available, anima_minimum_vram(model_id, weights, int8_fused), reserve);
             }
             if spec["family"] == "moss-image" {
+                // Ensure no standby CUDA worker is holding VRAM before fitting MOSS.
+                let _ = inner.native.retire_standby().await;
                 // Read free memory after any previous worker has exited.
                 let available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
                 let fitted = MossMemory::fit(

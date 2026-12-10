@@ -339,7 +339,21 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       check()
       const completed = await session.observe()
       if (!completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
-      const blob = await fetchImageTaskResult(completed, lifetime.signal); check()
+      let blob: Blob
+      try {
+        blob = await fetchImageTaskResult(completed, lifetime.signal)
+      } catch (firstReadError) {
+        check()
+        await new Promise<void>((resolve, reject) => {
+          const stop = () => { clearTimeout(timer); lifetime.signal.removeEventListener('abort', stop); reject(lifetime.signal.reason) }
+          const timer = setTimeout(() => { lifetime.signal.removeEventListener('abort', stop); resolve() }, 600)
+          lifetime.signal.addEventListener('abort', stop, { once: true })
+        })
+        check()
+        try { blob = await fetchImageTaskResult(completed, lifetime.signal) }
+        catch { throw firstReadError }
+      }
+      check()
       if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error('结果不是有效的 PNG 图片')
       // Commit the canvas only after the original task's PNG has been read.
       if (result.value?.taskId !== completed.taskId) saved.value = false

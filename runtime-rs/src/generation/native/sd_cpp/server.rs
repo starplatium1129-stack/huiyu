@@ -104,6 +104,14 @@ impl SdCppServer {
         false
     }
 
+    pub(in super::super) fn is_moss(&self) -> bool {
+        matches!(
+            self.identity.placement,
+            WeightPlacement::MossStaged | WeightPlacement::MossResident
+        ) || adapters::model(&self.identity.model_id)
+            .is_some_and(|spec| spec["family"] == "moss-image")
+    }
+
     /// Release GPU weights while keeping the worker process, loaded DLLs, and
     /// host mmap warm for fast cross-model switching.
     pub(in super::super) async fn unload_vram(&mut self) -> bool {
@@ -151,7 +159,8 @@ impl SdCppServer {
                 cuda_free_bytes(&identity.backend).is_none_or(|free| free >= reserve),
             ReusePolicy::Anima(_) => true,
             ReusePolicy::Moss { reserve, total } => cuda_free_bytes(&identity.backend).is_none_or(|free| {
-                let may_have_unloaded = self.identity.placement == WeightPlacement::Disk
+                let may_have_unloaded = !self.model_loaded
+                    || self.identity.placement == WeightPlacement::Disk
                     || (self.identity.placement == WeightPlacement::MossStaged
                         && self.last_image_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(MOSS_STAGED_TTL_SECS)));
                 if may_have_unloaded {

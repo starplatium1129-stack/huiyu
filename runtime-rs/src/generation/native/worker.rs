@@ -437,9 +437,15 @@ impl Engine {
                         return Ok(Some(server));
                     }
                     // Keep one warm standby worker (with GPU VRAM unloaded) so switching
-                    // between two models (e.g. Anima 1.6 <-> 8-Step / 2.9B) skips process
-                    // spawn, DLL load, CUDA init, and host file-mapping cold start.
+                    // between two lightweight models (e.g. Anima 1.6 <-> 8-Step / 2.9B) skips
+                    // process spawn, DLL load, CUDA init, and host file-mapping cold start.
+                    // Never park a CUDA worker when switching to/from MOSS: MOSS needs nearly
+                    // all VRAM on 16 GiB cards, and a parked CUDA context/allocator pool can
+                    // hold 2-5 GiB on WDDM and force MOSS into slow Disk-offload mode.
+                    let is_moss_transition =
+                        matches!(reuse, super::sd_cpp::ReusePolicy::Moss { .. }) || server.is_moss();
                     if !crate::fast_trust::strict()
+                        && !is_moss_transition
                         && exited.is_none()
                         && server.uses_worker()
                         && server.unload_vram().await
