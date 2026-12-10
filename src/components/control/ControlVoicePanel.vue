@@ -211,13 +211,14 @@
         </div>
       </div>
 
-      <div v-if="pythonExtensionNeeded && pythonExtension" class="voice-env-guide" role="status">
+      <div v-if="missingAppFiles.length" class="voice-env-guide" role="status">
         <div class="voice-env-guide-copy">
-          <strong>{{ pythonExtension.state === 'invalid' ? 'Python 扩展文件不完整或版本不符' : '缺少 Python 扩展（本机语音与翻译脚本）' }}</strong>
-          <p>{{ pythonExtension.state === 'invalid' ? '请重新下载并解压对应版本的扩展到下方目录，然后重启绘遇。' : '下载扩展并解压到下方目录，然后重启绘遇。' }}</p>
-          <code class="voice-env-path">{{ pythonExtension.directory }}</code>
+          <strong>绘遇安装缺少随包语音文件</strong>
+          <p>请重新部署绘遇应用，保留原 AI 工作区。无需重装语音环境或模型。</p>
+          <ul class="voice-env-missing-list">
+            <li v-for="file in missingAppFiles" :key="file"><code>{{ file }}</code></li>
+          </ul>
         </div>
-        <a class="btn btn-primary btn-sm" :href="pythonExtension.downloadUrl" target="_blank" rel="noopener noreferrer">下载扩展 {{ pythonExtension.version }}</a>
       </div>
 
       <div v-if="missingRuntimeItems.length" class="voice-env-guide" role="status">
@@ -326,15 +327,17 @@ function selectVoiceMode(id: VoiceModeId) {
 }
 
 const readyProfileCount = computed(() => profileEntries.value.filter(entry => entry.ready).length)
-const pythonExtension = computed(() => setupStatus.value?.pythonExtension ?? null)
-const pythonExtensionNeeded = computed(() => {
-  const ext = pythonExtension.value
-  if (!ext || ext.state === 'ready') return false
+const missingAppFiles = computed(() => {
   const checks = setupStatus.value?.checks
-  if (!checks) return true
-  if (localEngine.value === 'gpt-sovits-native') return !checks.nativeScript || !checks.translationScript
-  if (localEngine.value === 'voxcpm2') return !checks.voxcpmScript || !checks.translationScript
-  return !checks.voiceScript || !checks.translationScript
+  if (!checks) return []
+  const missing: string[] = []
+  if (localEngine.value === 'gpt-sovits-native' && checks.nativeScript === false) {
+    missing.push('native_gpt_sovits.py')
+  }
+  if (localEngine.value === 'voxcpm2' && checks.voxcpmScript === false) missing.push('voxcpm-server.py')
+  if (localEngine.value === 'gpt-sovits' && checks.voiceScript === false) missing.push('managed-voice.ps1')
+  if (!checks.translationScript) missing.push('translate-zh-ja.py')
+  return missing
 })
 const missingRuntimeItems = computed(() => {
   const checks = setupStatus.value?.checks
@@ -365,9 +368,6 @@ const envChecks = computed(() => {
     { label: 'VoxCPM2 基座模型', ok: checks.voxcpmBaseModel ?? false, optional: localEngine.value !== 'voxcpm2' },
     { label: 'VoxCPM 脚本', ok: checks.voxcpmScript ?? false, optional: localEngine.value !== 'voxcpm2' },
   ]
-  if (pythonExtension.value) {
-    items.unshift({ label: 'Python 扩展', ok: pythonExtension.value.state === 'ready', optional: false })
-  }
   return items
 })
 

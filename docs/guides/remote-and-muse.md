@@ -68,7 +68,7 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
    - `resultAvailable` 为 `true` 且 `next.accept` 为 `image/png` 时下载 `resultUrl`。
 2. **并行、续传与完整性校验**：
    - 原图 ≥ 1 MiB 时可按 `next.ranges` 发起 4 路 `Range` 并发（校验 `206` 的 `Content-Range`/`Content-Length`）或直接单路 `200` 下载。
-   - 保存前校验 PNG 文件头（`89504e470d0a1a0a`）、`resultBytes` 与 `resultSha256`。
+   - 保存前校验 PNG 文件头（`89504e470d0a1a0a`）、`resultBytes` 与 `resultSha256`；CLI 单路下载只对落盘的临时文件算一次整图 SHA-256。
    - 出图机从共享内存收到原图时，实时结果和 Muse 归档在同一卷上复用已经持久保存的 PNG。不能建立硬链接时仍以受校验的复制归档；释放实时结果不会删除已归档原图。 如果只是归档暂存失败，出图机可用当前原图实算 SHA-256 并交给中转；中转收完前需保持出图机在线。这不补建本机归档。
    - 读取归档原图只查询对应所有者、任务和文件凭证，不加载绘图配方。 原图与批次缩略图核对字节数和 SHA-256 时也只读交付凭证；完整单项详情不变。桌面端清理历史复用已有索引，原图校验、保留时间和容量规则不改。 远程上传原素材前仍核对同一个文件的身份、大小和 SHA-256；取消时分块停止读取。
    - 断线续传可带 `Range: bytes=N-` 与 `If-Range: <ETag>`；弱网可按 `resultUrl?part=0` 逐片拉取 128 KiB 分片并核对 `X-Part-Sha256` 与 `X-Result-Offset`。 中转收到一个分片时复用该次验出的分片 SHA-256，全部收齐后仍单独验证整图。

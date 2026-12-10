@@ -12,7 +12,7 @@ import type { Snapshot } from '../lib/delivery-core.ts';
 import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-local-resource-stage.ts';
 import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
-import { pythonExtensionManifest, assertNativeDesktopFiles } from '../lib/desktop-python-extension.ts';
+import { pythonExtensionManifest, assertNativeDesktopFiles, bundledVoiceFiles } from '../lib/desktop-python-extension.ts';
 import { qqExtensionManifest } from '../lib/desktop-qq-extension.ts';
 import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
@@ -127,6 +127,16 @@ function stageDesktopCli(root: string, gateway: string, io = directIO, _local = 
   const env = desktopBuildEnvironment(root);
   const executable = path.join(target, 'cli-anything-huiyu.exe');
   io.copy(cachedLauncher(root, launcher, env), executable);
+}
+function stageBundledVoiceFiles(root: string, gateway: string, io = directIO) {
+  for (const name of bundledVoiceFiles) {
+    const source = safe.resolveSafe(root, name);
+    const entry = fs.statSync(source);
+    if (!entry.isFile() || !entry.size) throw Error('Missing or empty bundled voice file: ' + name);
+    const target = path.join(gateway, name);
+    io.directory(path.dirname(target));
+    io.copy(source, target);
+  }
 }
 function stageSdCppAdaLibrary(root: string, gateway: string, io: StagingIO, logger: Logger) {
   const pinFile = safe.resolveSafe(root, 'tools/inference/sdcpp-ada/stable-diffusion.sha256');
@@ -306,7 +316,8 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       logger(`[stage] ${source} -> gateway/${source}`);
     }
     const scripts = path.join(gateway, 'scripts/lib'); io.directory(scripts);
-    for (const name of ['managed-comfyui.ps1', 'managed-voice.ps1', 'prepare-ai-environment.ps1']) io.copy(safe.resolveSafe(root, `scripts/lib/${name}`), path.join(scripts, name));
+    for (const name of ['managed-comfyui.ps1', 'prepare-ai-environment.ps1']) io.copy(safe.resolveSafe(root, `scripts/lib/${name}`), path.join(scripts, name));
+    stageBundledVoiceFiles(root, gateway, io);
     if (incremental) {
       const staged = incremental;
       assets.sort((a, b) => a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0);
@@ -344,4 +355,4 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
   }
 }
 if (import.meta.main) withWorkspaceLock({ workspaceRoot: ROOT }, () => stageResources()).catch((error: any) => { console.error(`[stage] FAIL ${error.message}`); process.exitCode = 1; });
-export { includeData, resolveNpmInvocation, stageDesktopCli, stageResources };
+export { includeData, resolveNpmInvocation, stageBundledVoiceFiles, stageDesktopCli, stageResources };

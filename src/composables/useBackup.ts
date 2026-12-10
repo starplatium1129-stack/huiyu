@@ -126,13 +126,7 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
   return { available, progress, candidate, run, cancel, activate, preparingActivation }
 }
 
-/**
- * 本地数据备份 / 恢复 — 从重构前 tools/prompt-builder/backup.js 迁移。
- * 备份内容：作品历史、项目、出图设置、IndexedDB 图片（base64 内联）。
- */
-
-// 备份时间戳键（BACKUP_AT_KEY）已登记在 storageKeys.ts：
-// 活键但刻意不参与备份导出，恢复时不覆盖新环境的时间戳。
+// Restores do not import the last-backup reminder timestamp.
 
 function readLastBackupAt(): number {
   try {
@@ -180,6 +174,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     workspaceProgress.value = label + (value.total ? bytes ? `：${(value.completed/1048576).toFixed(1)} / ${(value.total/1048576).toFixed(1)} MiB` : `：${value.completed} / ${value.total}` : '…')
   }
   let exportController: AbortController | null = null
+  let confirmingPartialBackup = false
   let disposed = false
   let viewActive = true
   let restoreConfirmation: AbortController | null = null
@@ -195,7 +190,12 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
   }
   if (getCurrentInstance()) {
     onActivated(() => { viewActive = true })
-    onDeactivated(() => { viewActive = false; cleanupController?.abort(); invalidateSelection() })
+    onDeactivated(() => {
+      viewActive = false
+      if (confirmingPartialBackup) exportController?.abort()
+      cleanupController?.abort()
+      invalidateSelection()
+    })
   }
   function cancelExport() { exportController?.abort(); cancelImageExport() }
   onScopeDispose(() => {
@@ -207,7 +207,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
   const { imageExportProgress, exportImages, nativeImageExport, cancelExport: cancelImageExport } = useBackupImageExport({ busy, desktopActive, onFlash })
 
   async function exportBackup(): Promise<void> {
-    if (busy.value || disposed) return
+    if (busy.value || disposed || !viewActive) return
     busy.value = true
     onFlash('正在整理备份…')
     let source: ReturnType<typeof captureBackupSource> | undefined
@@ -254,9 +254,28 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
         signal: controller.signal,
         onProgress: progress => { if (!controller.signal.aborted) exportProgress.value = progress },
       })
-      // Only a complete, importable backup may cause timestamp/dead-key updates.
       check()
       const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16)
+      if (info.missingImages) {
+        if (!viewActive) return
+        exportProgress.value = null
+        confirmingPartialBackup = true
+        let approved: boolean
+        try {
+          approved = await confirmAction({
+            title: '备份缺少原图',
+            message: `这份备份缺少 ${info.missingImages} 张原图。可下载其余内容作为应急副本，但它不能还原缺失的图片，也不会更新上次完整备份时间。`,
+            confirmLabel: '下载不完整备份', danger: false, signal: controller.signal,
+          })
+        } finally { confirmingPartialBackup = false }
+        check()
+        if (!viewActive) return
+        if (!approved) { onFlash('未下载不完整备份，上次备份时间未更新'); return }
+        downloadBlob(blob, `aics-backup-partial-${stamp}.json`)
+        onFlash(`不完整备份已开始下载，缺少 ${info.missingImages} 张原图。上次备份时间未更新。`)
+        return
+      }
+      // Only a complete, importable backup may cause timestamp/dead-key updates.
       downloadBlob(blob, `aics-backup-${stamp}.json`)
       check()
       const removedDead = cleanDeadLocalKeys(localStorage)

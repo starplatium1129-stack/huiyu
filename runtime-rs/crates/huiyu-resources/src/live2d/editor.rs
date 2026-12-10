@@ -89,6 +89,29 @@ fn walk(
     }
     Ok(())
 }
+pub(super) fn asset_hashes(
+    directory: &Path,
+    cancel: &CancellationToken,
+) -> Result<Vec<(String, String)>> {
+    let mut files = Vec::new();
+    walk(directory, "", &mut files, cancel)?;
+    files.sort_by(|a, b| a.encode_utf16().cmp(b.encode_utf16()));
+    files
+        .into_iter()
+        .map(|path| {
+            let sha = hash_file(&model_file(directory, &path)?, cancel)?;
+            Ok((path, sha))
+        })
+        .collect()
+}
+pub(super) fn asset_fingerprint(receipt: &Value, hashes: &[(String, String)]) -> Result<String> {
+    let manifest = receipt["manifest"].as_str().unwrap();
+    Ok(hex::encode(Sha256::digest(serde_json::to_vec(&(
+        receipt.get("entryPath").unwrap_or(&receipt["manifest"]),
+        manifest,
+        hashes,
+    ))?)))
+}
 fn current(
     root: &Path,
     id: &str,
@@ -96,18 +119,7 @@ fn current(
 ) -> Result<(PathBuf, Value, String, String)> {
     let (directory, receipt, bytes) = catalog::receipt(root, id)?;
     let revision = hex::encode(Sha256::digest(bytes));
-    let mut files = Vec::new();
-    walk(&directory, "", &mut files, cancel)?;
-    files.sort_by(|a, b| a.encode_utf16().cmp(b.encode_utf16()));
-    let hashes = files
-        .iter()
-        .map(|path| {
-            Ok((
-                path.as_str(),
-                hash_file(&model_file(&directory, path)?, cancel)?,
-            ))
-        })
-        .collect::<Result<Vec<_>>>()?;
+    let hashes = asset_hashes(&directory, cancel)?;
     for file in receipt["files"].as_array().unwrap() {
         model_file(
             &directory,
@@ -119,18 +131,19 @@ fn current(
     }
     let manifest = receipt["manifest"].as_str().unwrap();
     model_file(&directory, relative(manifest)?)?;
-    let fingerprint = hex::encode(Sha256::digest(serde_json::to_vec(&(
-        receipt.get("entryPath").unwrap_or(&receipt["manifest"]),
-        manifest,
-        &hashes,
-    ))?));
+    let fingerprint = asset_fingerprint(&receipt, &hashes)?;
     Ok((directory, receipt, revision, fingerprint))
 }
 pub(super) fn get(root: &Path, id: &str, cancel: &CancellationToken) -> Result<Value> {
     let (_, receipt, revision, fingerprint) = current(root, id, cancel)?;
     Ok(profile_view(id, receipt, &revision, &fingerprint))
 }
-fn profile_view(id: &str, mut receipt: Value, revision: &str, fingerprint: &str) -> Value {
+pub(super) fn profile_view(
+    id: &str,
+    mut receipt: Value,
+    revision: &str,
+    fingerprint: &str,
+) -> Value {
     let mut value = json!({"id":id,"profile":null,"revision":revision,"fingerprint":fingerprint,"disabled":receipt["disabled"]==true,"canRollback":!receipt["previousProfile"].is_null()});
     value["profile"] = receipt["profile"].take();
     value
@@ -139,6 +152,9 @@ pub(super) fn save_receipt(directory: &Path, receipt: &Value) -> Result<String> 
     let temporary = directory.join(format!(".receipt-{}.tmp", uuid::Uuid::new_v4()));
     let mut bytes = serde_json::to_vec_pretty(receipt)?;
     bytes.push(b'\n');
+    if bytes.len() as u64 > catalog::RECEIPT_MAX_BYTES {
+        return Err(invalid("Import receipt exceeds 4 MiB"));
+    }
     let write = (|| -> Result<()> {
         let mut file = OpenOptions::new()
             .create_new(true)

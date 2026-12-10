@@ -82,32 +82,34 @@ pub(super) fn sharpen(
     }
     let mut output = pixels.to_vec();
     let limits = &*LOBE_LIMIT;
-    let get_rgb = |x, y| {
-        let offset: usize = (y * width + x) * channels;
-        std::array::from_fn::<_, 3, _>(|i| pixels[offset + i])
-    };
+    let stride = width * channels;
     #[cfg(windows)]
     use rayon::prelude::*;
     #[cfg(windows)]
-    let rows = output
-        .par_chunks_exact_mut(width * channels)
-        .with_min_len(16);
+    let rows = output.par_chunks_exact_mut(stride).with_min_len(16);
     #[cfg(not(windows))]
-    let rows = output.chunks_exact_mut(width * channels);
+    let rows = output.chunks_exact_mut(stride);
     rows.enumerate().try_for_each(|(y, row)| {
         if cancel.is_cancelled() {
             return Err(closed());
         }
         let north = if y == 0 { 1 } else { y - 1 };
         let south = if y + 1 == height { y - 1 } else { y + 1 };
+        let center_row = &pixels[y * stride..(y + 1) * stride];
+        let north_row = &pixels[north * stride..(north + 1) * stride];
+        let south_row = &pixels[south * stride..(south + 1) * stride];
+        let get_rgb = |source: &[u8], x| {
+            let offset = x * channels;
+            <[u8; 3]>::try_from(&source[offset..offset + 3]).expect("RGB pixel")
+        };
         for x in 0..width {
             let west = if x == 0 { 1 } else { x - 1 };
             let east = if x + 1 == width { x - 1 } else { x + 1 };
-            let center = get_rgb(x, y);
-            let n = get_rgb(x, north);
-            let s = get_rgb(x, south);
-            let e = get_rgb(east, y);
-            let w = get_rgb(west, y);
+            let center = get_rgb(center_row, x);
+            let n = get_rgb(north_row, x);
+            let s = get_rgb(south_row, x);
+            let e = get_rgb(center_row, east);
+            let w = get_rgb(center_row, west);
             let lobe = (0..3)
                 .map(|i| {
                     let low = center[i].min(n[i]).min(s[i]).min(e[i]).min(w[i]);
@@ -122,7 +124,10 @@ pub(super) fn sharpen(
                 let unit = |value: u8| RGB_UNIT[usize::from(value)];
                 let neighbors = ((unit(n[i]) + unit(s[i])) + unit(e[i])) + unit(w[i]);
                 let value = (unit(center[i]) + neighbors * lobe) * normalize;
-                row[offset + i] = (value.clamp(0.0, 1.0) * 255.0).round() as u8;
+                let scaled = value.clamp(0.0, 1.0) * 255.0;
+                // For 0..=255, preserve ties-up without rounding the sum x + 0.5.
+                let truncated = scaled as u8;
+                row[offset + i] = truncated + u8::from(scaled - f32::from(truncated) >= 0.5);
             }
         }
         Ok(())

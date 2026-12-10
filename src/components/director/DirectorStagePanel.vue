@@ -303,7 +303,7 @@ watch([loadedResultUrl, () => props.resultRevealUrl], ([loaded, reveal]) => {
 })
 const waitingForResult = computed(() => retryingResult.value || props.generation.resultRead === 'reading' || Boolean(props.displayResultUrl
   && !props.inpaintCompareActive && loadedResultUrl.value !== props.displayResultUrl && failedResultUrl.value !== props.displayResultUrl))
-// Progressive disclosure: hold the "reading result" chrome briefly so pre-decoded blob swaps never flash.
+// Fast canvas decodes do not need a separate result-wait indicator.
 const showResultWait = ref(false)
 watch([waitingForResult, retryingResult], ([waiting, retrying], _, onCleanup) => {
   if (!waiting) { showResultWait.value = false; return }

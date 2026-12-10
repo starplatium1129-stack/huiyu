@@ -43,6 +43,8 @@ impl Storage {
         let derivative_cache = derivatives.clone();
         let worker_catalog = gallery_catalog.clone();
         let worker_page_count = gallery_page_count.clone();
+        let verification = Arc::new(verification::Verifier::new());
+        let worker_verification = verification.clone();
         std::thread::Builder::new()
             .name("workspace-sqlite".into())
             .spawn(move || {
@@ -57,6 +59,7 @@ impl Storage {
                     derivative_cache,
                     worker_catalog,
                     worker_page_count,
+                    worker_verification,
                 )
             })?;
         ready.await.map_err(|_| unavailable())??;
@@ -66,7 +69,7 @@ impl Storage {
             runtime_epoch: epoch.into(),
             root: storage_root,
             native_images: None,
-            verification: Arc::new(verification::Verifier::new()),
+            verification,
             thumbnails: Arc::new(readers::Activity::new()),
             readers: Arc::new(readers::Pool::new()),
             derivatives,

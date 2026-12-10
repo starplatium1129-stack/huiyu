@@ -92,15 +92,17 @@ async function streamWhole(url, meta, file, { requirePng, signal }) {
       || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
     res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '媒体下载响应与回执不符。')
   }
-  const hash = createHash('sha256')
+  const hash = requirePng ? null : createHash('sha256')
   let written = 0
   for await (const chunk of res) {
     if ((written += chunk.length) > meta.size) { res.destroy(); throw invalidOriginal() }
-    hash.update(chunk)
+    hash?.update(chunk)
     await file.writeFile(chunk)
   }
-  if (written !== meta.size || hash.digest('hex') !== meta.sha256) throw invalidOriginal()
-  if (requirePng && await hashHandle(file, meta.size, true) !== meta.sha256) throw invalidOriginal()
+  if (written !== meta.size) throw invalidOriginal()
+  // PNGs already need a readback for the file signature; hash those bytes once.
+  const got = hash ? hash.digest('hex') : await hashHandle(file, meta.size, true)
+  if (got !== meta.sha256) throw invalidOriginal()
   return { method: 'whole', mimeType: meta.mimeType || mime }
 }
 

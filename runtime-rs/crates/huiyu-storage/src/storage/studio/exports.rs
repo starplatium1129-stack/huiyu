@@ -243,6 +243,19 @@ fn advance(c: &mut Context, owner: &str, cmd: &Value) -> Result<Value> {
     }
     Ok(job)
 }
+pub(in crate::storage) fn saved_clip(
+    c: &Context,
+    owner: &str,
+    cmd: &Value,
+) -> Result<Value> {
+    id(cmd, "projectId")?;
+    let (record, done) = record(c, owner, cmd)?;
+    if !done || record["status"] != "succeeded" || record["clipVersionId"] != cmd["versionId"] {
+        return Err(invalid("成片版本已变化，请重新打开导出记录"));
+    }
+    required(c, "studio_versions", id(&record, "clipVersionId")?)
+}
+
 pub(super) fn read_command(c: &Context, owner: &str, cmd: &Value) -> Result<Value> {
     match cmd["kind"].as_str() {
         Some("studio.exportList") => {

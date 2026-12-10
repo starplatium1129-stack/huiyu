@@ -242,6 +242,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     try {
       await waitLocalSetupOperation(result, {
         timeoutMs: 4 * 60 * 60 * 1000,
+        recoverJournal: true,
         // Disposing detaches this observer. Cancel only through the explicit operation-ID request.
         onOperation(value) {
           if (disposed) throw new Error('停止观察')

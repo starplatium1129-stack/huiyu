@@ -32,20 +32,9 @@ let listenersInstalled = false
 const pauseReasons = new Set<string>()
 let coveredIds = new Set<number>()
 
-/**
- * 同屏最多留几条（2026-08-30 UX 审计 P2）。
- *
- * 批量失败、轮询报错这类场景会在几秒内连发好几条，没有上限时整屏都是提示条，
- * 把正在操作的内容全挡住。超过就挤掉最旧的——但见下方 trimToasts 的例外。
- */
 const MAX_VISIBLE = 4
 
-/**
- * 超出上限时挤掉多余提示，优先牺牲没有内联动作的。
- *
- * 带 action 的那几条（比如删除后的「撤销」）是用户可能还要点的入口，随手清掉
- * 等于把撤销机会弄丢；如果满屏都是带动作的，宁可多堆几条也不删。
- */
+/** Preserve actionable toasts, even if they exceed the visible limit. */
 function trimToasts() {
   while (toasts.value.length > MAX_VISIBLE) {
     // 只在「除最后一条之外」的范围里找牺牲品：最后一条是刚来的，不能刚出现

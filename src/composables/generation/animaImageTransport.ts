@@ -47,33 +47,6 @@ export function imagePollInterval(
   return undefined
 }
 
-/**
- * Off-DOM bitmap pre-decode so the preview-to-final swap happens in a single
- * compositor frame with zero blank flash or main-thread decode stall.
- * Bounded by a timeout + AbortSignal (liveness) and degrades cleanly when
- * Image.decode is unavailable (graceful degradation).
- */
-async function predecodeImageUrl(url: string, signal: AbortSignal, timeoutMs = 1500): Promise<void> {
-  if (signal.aborted || typeof Image === 'undefined') return
-  const img = new Image()
-  img.decoding = 'async'
-  img.src = url
-  if (typeof img.decode !== 'function') return
-  await new Promise<void>(resolve => {
-    let settled = false
-    const done = () => {
-      if (settled) return
-      settled = true
-      clearTimeout(timer)
-      signal.removeEventListener('abort', done)
-      resolve()
-    }
-    const timer = setTimeout(done, timeoutMs)
-    signal.addEventListener('abort', done, { once: true })
-    img.decode().then(done, done)
-  })
-}
-
 export async function runDirectAnima(options: DirectOwner & { request: AnimaRequest; requestKey: string; resume: boolean; accepted?: AnimaPublicJob }): Promise<void> {
   const { client, request, family, signal, current, patch } = options
   if (!current()) return
@@ -118,12 +91,8 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
   const blob = await fetchResultImage(job.resultUrl, signal)
   if (!current()) return
   const facts = metadataFromJob(job, request, family)
+  // The canvas decodes the mounted image while keeping the live preview.
   const url = URL.createObjectURL(blob)
-  await predecodeImageUrl(url, signal)
-  if (!current()) {
-    URL.revokeObjectURL(url)
-    return
-  }
   const result: AnimaResult = { url, blob, metadata: facts }
   if (options.state.value.result) URL.revokeObjectURL(options.state.value.result.url)
   options.discardStashed()
@@ -188,11 +157,6 @@ export async function runRuntimeAnima(options: {
   const metadata = runtimeImageMetadata(task)
   const context = runtimeTaskResultContext(task)
   const url = URL.createObjectURL(blob)
-  await predecodeImageUrl(url, options.signal)
-  if (!options.isCurrent()) {
-    URL.revokeObjectURL(url)
-    return
-  }
   const result = { url, blob, metadata }
   if (options.state.value.result) URL.revokeObjectURL(options.state.value.result.url)
   options.discardStashed()

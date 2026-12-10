@@ -14,15 +14,7 @@ import {
   VIDEO_TASK_KEY,
 } from '@/utils/storageKeys'
 
-/**
- * 视频工作台领域 Store（2026-08-22 从 useVideoBridge 的 sessionStorage 黑盒收敛）。
- *
- * 职责：
- * 1. 绘图页 → 视频页的跨页交接载荷（单图出视频 / 多图分镜短片），类型化 + 响应式；
- * 2. 底层仍持久化到 sessionStorage（键名不变）：跨 SPA 路由与整页刷新都存活，
- *    且保持「视频页一次性消费」语义——消费即清除，不产生幽灵预填。
- * 图片本体不入 store：走作品媒体仓储，载荷只带 imageId。
- */
+/** Cross-page handoffs survive reload and are consumed once. Images stay in the media store. */
 
 export interface VideoCtxPayload {
   storyOrigin?: import('@/types/scene').StoryOrigin
@@ -34,8 +26,7 @@ export interface VideoCtxPayload {
   blueprintId: string | null
   characterId: string
   /**
-   * 出图时的服装形态 id（2026-09-06 体验报告 F3）：分镜页参考卡按角色+服装
-   * 装配；旧载荷缺省 null，装配回退默认服装。
+   * 参考卡按角色和服装匹配；旧载荷为 null 时回退默认服装。
    */
   outfitId?: string | null
   sceneId: string | null
@@ -56,7 +47,6 @@ export interface StagedScenarioAct {
   characterId: string
 }
 
-// ── 创作草稿与任务记录（2026-09-06 体验报告 F1）────────────────────────────
 // 图片本体不入草稿：首帧/尾帧只记耐久图片 ID，恢复时重读预览；
 // 每次明确生成再从原图/工作区引用确认受控输入，受控名不作恢复凭据。
 
@@ -101,8 +91,9 @@ interface VideoTaskRecord {
   submittedAt: number
 }
 
-/** 分镜参考卡元信息（图片本体不入草稿：角色卡按 characterId+outfitId 重装配）。 */
+/** 分镜参考卡元信息和原图引用；草稿不写入媒体字节。 */
 interface ShotsDraftCard {
+  referenceImages?: VideoReferenceImage[]
   outfitProseOverride?: string
   label: string
   characterId: string
@@ -194,7 +185,9 @@ function removeKey(key: string): void {
 export const useVideoStore = defineStore('videoStudio', () => {
   const drafts = createVideoDraftStorage()
   const videoReloadVersion = ref(0), shotsReloadVersion = ref(0)
-  const draftIssue = computed(() => [...Object.values(drafts.issues.value), ...Object.values(drafts.writeErrors.value)].join('；'))
+  const draftReadIssue = computed(() => Object.values(drafts.issues.value).join('；'))
+  const draftWriteIssue = computed(() => Object.values(drafts.writeErrors.value).join('；'))
+  const draftIssue = computed(() => [draftReadIssue.value, draftWriteIssue.value].filter(Boolean).join('；'))
   // ── 状态（初始化时从 sessionStorage 水合，刷新不丢） ──
   const pendingImageCtx = ref<VideoCtxPayload | null>(drafts.read(IMAGE_CTX_KEY, codec.context))
   const pendingShotCtxs = ref<VideoCtxPayload[]>(drafts.read(SHOTS_CTX_KEY, codec.contexts) || [])
@@ -218,11 +211,7 @@ export const useVideoStore = defineStore('videoStudio', () => {
   }
 
   // ── 分镜短片批量交接 ──
-  /**
-   * 追加一张。返回明确的成败与当前总数（2026-09-06 体验报告 F4）：
-   * 存储写失败时**回滚内存、原列表一根不动**——旧语义是静默挤掉最旧一张，
-   * 返回值还让调用方误以为成功，刷新后界面与存储不一致。
-   */
+  /** Validation failures leave the prior list intact. */
   function appendShotCtx(ctx: VideoCtxPayload): { ok: boolean; count: number } {
     const saved = drafts.write(SHOTS_CTX_KEY, [...pendingShotCtxs.value, ctx], codec.contexts)
     if (!saved) {
@@ -240,7 +229,6 @@ export const useVideoStore = defineStore('videoStudio', () => {
     return true
   }
 
-  // ── 剧本模式分幕交接（2026-08-23 激活：剧本页整本送入分镜短片） ──────────
   function stageScenarioActs(list: StagedScenarioAct[]): boolean {
     const pending = list.map(act => ({ ...act,
       importId: typeof act.importId === 'string' && act.importId ? act.importId : crypto.randomUUID() }))
@@ -294,7 +282,8 @@ export const useVideoStore = defineStore('videoStudio', () => {
     if (keys.has(VIDEO_SHOTS_DRAFT_KEY)) { shotsDraft.value = drafts.read(VIDEO_SHOTS_DRAFT_KEY, codec.shots); if (shotsDraft.value) shotsReloadVersion.value++ }
   }
   return {
-    confirmDrafts: drafts.confirm, draftIssue, videoReloadVersion, shotsReloadVersion, reloadDamagedDrafts, exportDamagedDrafts: drafts.exportOriginals, discardDamagedDrafts: drafts.discard,
+    confirmDrafts: drafts.confirm, draftIssue, draftReadIssue, draftWriteIssue,
+    retryDraftWrites: drafts.retryFailedWrites, exportUnsavedDrafts: drafts.exportUnsaved, videoReloadVersion, shotsReloadVersion, reloadDamagedDrafts, exportDamagedDrafts: drafts.exportOriginals, discardDamagedDrafts: drafts.discard,
     pendingImageCtx,
     pendingShotCtxs,
     stageImageCtx,

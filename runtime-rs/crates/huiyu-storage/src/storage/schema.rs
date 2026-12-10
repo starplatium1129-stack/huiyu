@@ -431,6 +431,7 @@ fn database_context(
         migration_verification: None,
         restore_commit: None,
         media_verified: None,
+        read_verification: None,
         job: None,
     }
 }

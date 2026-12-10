@@ -1,4 +1,5 @@
 mod artwork_export;
+mod studio_video_save;
 mod artwork_index;
 mod artwork_search;
 mod backup;
@@ -156,6 +157,7 @@ pub(super) struct Context {
     upload: Option<upload::Pending>,
     migration_verification: Option<migration::verification::Pending>,
     media_verified: Option<result_commit::Verified>,
+    read_verification: Option<Arc<verification::Verifier>>,
     job: Option<Arc<crate::workspace_jobs::Job>>,
 }
 impl Context {

@@ -28,7 +28,7 @@ interface WriteAccess {
 
 /** Keep the submitted identity and input through unknown network outcomes;
  * only a definite conflict admits a new identity and a rebased input. */
-export async function runProfileWrite(write: ProfileWriteOperation, access: WriteAccess): Promise<'confirmed' | 'recovered'> {
+export async function runProfileWrite(write: ProfileWriteOperation, access: WriteAccess): Promise<'confirmed' | 'recovered' | 'queue-conflict'> {
   access.check()
   const { domain, key, previous } = write
   if (write.expectedRevision === undefined) {
@@ -56,7 +56,7 @@ export async function runProfileWrite(write: ProfileWriteOperation, access: Writ
       const code = error && typeof error === 'object' && 'code' in error ? error.code : ''
       if (code !== 'REVISION_CONFLICT' && code !== 'PROFILE_RESET_CONFLICT') throw error
       if (key === SD_PENDING_QUEUE_KEY && code === 'REVISION_CONFLICT') {
-        throw Object.assign(new Error('待处理队列已被其他窗口更新，请刷新页面后重试。'), { code })
+        return 'queue-conflict'
       }
       const latest = domain === 'settings' ? await access.port.readSettings() : domain === 'chat' ? await access.port.readChat() : await access.port.readDrafts(access.windowId)
       if (domain === 'draft' && !key.startsWith(CHAT_DRAFT_PREFIX)

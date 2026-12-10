@@ -1,5 +1,5 @@
 mod config;
-pub(crate) use config::is_valid_voice_id;
+pub(crate) use config::{is_valid_voice_id, tools_root};
 mod http;
 pub use http::router;
 pub(crate) mod muse;

@@ -1,7 +1,7 @@
 import { onActivated, onBeforeUnmount, onDeactivated, watch, type Ref } from 'vue'
 import type { H3StepChoice, VideoBatch, VideoQuality } from '@/api/videoApi'
 import type { ShotDraft } from './shotListTypes'
-import type { ReferenceCard, useReferenceCards } from './useReferenceCards'
+import { blankReferenceCards, type ReferenceCard, type useReferenceCards } from './useReferenceCards'
 import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys'
 import { registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
@@ -22,6 +22,7 @@ interface ShotDraftDeps {
   getShotSubmission: (shot: ShotDraft) => ShotSubmissionRecord | undefined
   restoreShotSubmission: (shot: ShotDraft, submission: ShotSubmissionRecord | undefined) => void
   selectCardCharacter: ReturnType<typeof useReferenceCards>['selectCardCharacter']
+  retryReferences: ReturnType<typeof useReferenceCards>['retryReferences']
   retryPendingFrames: () => Promise<{ fixed: number; remaining: number } | null>
 }
 
@@ -35,6 +36,7 @@ let saveFailed = false
 let disposed = false
 let active = true, framesPending = false
 let frameRestore: Promise<void> | null = null
+let draftRevision = 0
 const submissionTokens = new WeakMap<ShotDraft, string>()
 let scenarioImportReceipts: string[] = []
 watch(() => videoStore.shotsReloadVersion, () => {
@@ -61,6 +63,7 @@ function persistShotsDraft(sourceActIds: readonly string[] = []): boolean {
       label: card.label,
       characterId: card.characterId || '',
       outfitId: card.outfitId || '',
+      referenceImages: card.images.flatMap(image => image.imageId ? [{ imageId: image.imageId, name: image.sourceName }] : []),
     })),
     shots: shots.value.map(shot => ({
       storyOrigin: readStoryOrigin(shot.storyOrigin),
@@ -148,6 +151,8 @@ async function restoreShotsDraft() {
   scenarioImportReceipts = Array.isArray(draft?.scenarioImportReceipts)
     ? draft.scenarioImportReceipts.filter(id => typeof id === 'string' && id) : []
   if (!draft) return
+  const revision = ++draftRevision
+  framesPending = false
   restoringDraft = true
   try {
     if (draft.aspectRatio === 'landscape' || draft.aspectRatio === 'portrait' || draft.aspectRatio === 'square') aspectRatio.value = draft.aspectRatio
@@ -157,15 +162,16 @@ async function restoreShotsDraft() {
     deps.h3LightVae.value = draft.h3LightVae !== false
     linkLastFrame.value = draft.linkLastFrame !== false
     identityCard.value = draft.identityCard
-    if (draft.cards.length) {
-      referenceCards.value = draft.cards.map(card => ({
-        outfitProseOverride: typeof card.outfitProseOverride === 'string' ? card.outfitProseOverride.slice(0, 2000) : undefined,
-        label: card.label,
-        characterId: card.characterId || undefined,
-        outfitId: card.outfitId || undefined,
-        images: [],
-      }))
-    }
+    referenceCards.value = draft.cards.length ? draft.cards.map(card => ({
+      outfitProseOverride: typeof card.outfitProseOverride === 'string' ? card.outfitProseOverride.slice(0, 2000) : undefined,
+      label: card.label,
+      characterId: card.characterId || undefined,
+      outfitId: card.outfitId || undefined,
+      images: (card.referenceImages ?? []).map(image => ({
+        id: crypto.randomUUID(), imageId: image.imageId, sourceName: image.name, name: '', url: '',
+      })),
+    })) : blankReferenceCards()
+    for (const shot of shots.value) if (shot.imageUrl) URL.revokeObjectURL(shot.imageUrl)
     shots.value = draft.shots.map(shot => ({
       storyOrigin: readStoryOrigin(shot.storyOrigin),
       prompt: shot.prompt,
@@ -194,12 +200,12 @@ async function restoreShotsDraft() {
   } finally {
     restoringDraft = false
   }
-  // 从内容目录恢复角色和服装；参考图片不再从固定图库自动装配。
-  // 同时启动水合，避免等前一卡读完才重置用户已编辑的后一张卡。
-  await Promise.all(referenceCards.value.map((card, index) => card.characterId
-    ? selectCardCharacter(card.characterId, index, card.outfitId || undefined, undefined, { preserveIdentity: true })
-    : false))
-  if (disposed) return
+  // Restore committed originals, not runtime upload names (which expire).
+  await Promise.all(referenceCards.value.map(async (card, index) => {
+    if (card.characterId) await selectCardCharacter(card.characterId, index, card.outfitId || undefined, undefined, { preserveIdentity: true, preserveImages: true })
+    if (!disposed && revision === draftRevision && referenceCards.value[index] === card && card.images.length) void deps.retryReferences(index)
+  }))
+  if (disposed || revision !== draftRevision) return
   framesPending = true
   await resumeDraftFrames()
 }
@@ -207,17 +213,17 @@ async function restoreShotsDraft() {
 function resumeDraftFrames(): Promise<void> | undefined {
   if (disposed || !active || !framesPending || frameRestore) return frameRestore ?? undefined
   let interrupted = false
+  const revision = draftRevision
   frameRestore = (async () => {
     const outcome = await retryPendingFrames()
-    interrupted = outcome === null
-    if (disposed || !active || !outcome) return
+    interrupted = outcome === null || revision !== draftRevision
+    if (disposed || !active || interrupted || !outcome) return
     framesPending = false
     if (outcome.remaining) batchError.value = `${outcome.remaining} 张首帧暂未挂载：镜头文本与图片引用已保留，可在镜头上重试或重新上传`
   })().finally(() => {
     frameRestore = null
-    // A quick return can precede the interrupted read settling. Resume once,
-    // after its frame request has released ownership; failed frames stay manual.
-    if (interrupted && active && !disposed && framesPending) void resumeDraftFrames()
+    // A newer draft or quick return may be waiting for the old read to release ownership.
+    if (interrupted && active && !disposed && framesPending) return resumeDraftFrames()
   })
   return frameRestore
 }

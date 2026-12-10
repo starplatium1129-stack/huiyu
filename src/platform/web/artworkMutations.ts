@@ -70,6 +70,7 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
       if (request.projectId != null && !project) throw new Error('画册已不存在，请重新读取后选择')
       if (project && Object.hasOwn(project, 'smartRule')) throw new Error('智能画册按条件收录，请修改画册条件')
       const receipt: ArtworkOrganizationReceipt = { operationId: `organize-${crypto.randomUUID()}`, changes: [] }
+      const updatedAt = Date.now()
       for (const id of request.ids) {
         const source = history.map(record).find(value => comparableId(value?.id) === comparableId(id))
         if (!source) throw new Error('部分作品已不在作品册，请重新读取后选择')
@@ -88,7 +89,10 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
           if ((source.collectionTags as string[]).length > COLLECTION_TAG_LIMIT) throw new Error('每幅作品最多保留 64 个整理标签')
         }
         const after = state(source, projects, request)
-        if (!equal(before, after)) receipt.changes.push({ id: source.id as ArtworkOrganizationId, before, after })
+        if (!equal(before, after)) {
+          source.updatedAt = updatedAt
+          receipt.changes.push({ id: source.id as ArtworkOrganizationId, before, after })
+        }
       }
       if (receipt.changes.length) {
         await commitChecked([{ key: ARTWORK_HISTORY_KEY, value: history },
@@ -106,6 +110,7 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
       if (!original) throw new Error('本次整理的撤销记录已不可用')
       const { history, projects } = await read()
       let restored = 0, skipped = 0, projectsChanged = false
+      const updatedAt = Date.now()
       for (const change of original.changes.toReversed()) {
         const source = history.map(record).find(value => comparableId(value?.id) === comparableId(change.id))
         if (!source) { skipped++; continue }
@@ -125,6 +130,7 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
           else delete source[name]
         }
         if (change.before.memberships) { replaceMemberships(projects, source.id as ArtworkOrganizationId, change.before.memberships); projectsChanged = true }
+        source.updatedAt = updatedAt
         restored++
       }
       if (restored) await commitChecked([{ key: ARTWORK_HISTORY_KEY, value: history },

@@ -1,5 +1,7 @@
 import { ref, shallowRef, onActivated, onDeactivated, onScopeDispose, watch, type Ref } from 'vue'
 import { imageMediaSession } from '@/platform/imageMediaSession'
+import { artworkRepository } from '@/storage/artworkRepository'
+import { withArtworkStaging } from '@/storage/artworkSession'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { registerMigrationArtworkSource } from '@/platform/web/migrationBarrier'
 import { catalogApi } from '../../api/catalogApi'
@@ -20,7 +22,11 @@ import type { VideoImageUploadResponse } from '../../api/videoApi.ts'
 
 interface ReferenceImage {
   id: string
-  blob: Blob
+  blob?: Blob
+  imageId?: string
+  needsSave?: boolean
+  issue?: string
+  sourceName: string
   name: string
   url: string
 }
@@ -45,6 +51,7 @@ interface ReferenceCardsDeps {
   batchError: Ref<string>
   mediaRevision: Readonly<Ref<number>>
   uploadVideoImage: (data: Blob, kind?: 'reference', signal?: AbortSignal) => Promise<VideoImageUploadResponse>
+  confirmReferenceDraft: () => Promise<void>
   onCardRemoved?: (index: number) => void
 }
 
@@ -58,11 +65,12 @@ export function removeCastSlot(cast: string, removedIndex: number): string {
   return [...new Set(cast.split('').map(Number).filter(slot => slot !== removedIndex + 1).map(slot => slot > removedIndex + 1 ? slot - 1 : slot))].join('')
 }
 
+export function blankReferenceCards(): ReferenceCard[] {
+  return [{ label: '', images: [] }, { label: '', images: [] }]
+}
+
 export function useReferenceCards(deps: ReferenceCardsDeps) {
-  const referenceCards = ref<ReferenceCard[]>([
-    { label: '', images: [] },
-    { label: '', images: [] },
-  ])
+  const referenceCards = ref(blankReferenceCards())
   const referenceInputs = ref<HTMLInputElement[]>([])
   const loadingRefAssets = ref(false)
   const loadingRefCardIndex = ref<number | null>(null)
@@ -74,7 +82,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
   let disposed = false, imageVisit = 0
   const active = ref(true)
   const available = () => !disposed && active.value && sameTempResultOwner(owner)
-  const releaseMigration = registerMigrationArtworkSource(() => referenceCards.value.some(card => card.images.length > 0))
+  const releaseMigration = registerMigrationArtworkSource(() => referenceCards.value.some(card => card.images.some(image => !image.imageId || image.needsSave)))
   let lastAutoIdentity = ''
   function syncLoading() {
     loadingRefAssets.value = operations.size > 0
@@ -113,12 +121,15 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
   }
   function restorePreviews() {
     if (available()) referenceCards.value.forEach(card => card.images.forEach(image => {
-      if (!image.url) image.url = URL.createObjectURL(image.blob)
+      if (!image.url && image.blob) image.url = URL.createObjectURL(image.blob)
     }))
   }
   function stopImages() {
     referenceCards.value.forEach(card => card.images.forEach(image => { stopImage(card, image); releasePreview(image) }))
   }
+  watch(referenceCards, (cards, previous) => {
+    for (const card of previous) if (!cards.includes(card)) { cancelCard(card); profileFailures.value.delete(card); clearImages(card) }
+  }, { flush: 'sync' })
   watch(deps.mediaRevision, () => {
     stopImages()
     referenceCards.value.forEach(card => card.images.forEach(image => { image.name = '' }))
@@ -317,29 +328,55 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
       deps.batchError.value = '每个角色最多上传 4 张参考图'
       return
     }
-    if (file.size > 20 * 1024 * 1024) {
+    if (!file.size || file.size > 20 * 1024 * 1024) {
       deps.batchError.value = '参考图需 ≤20MB'
       return
     }
     if (!file.type.startsWith('image/')) { deps.batchError.value = '请选择图片文件'; return }
     // The card owns the original before the first request, including failed uploads.
-    card.images.push({ id: crypto.randomUUID(), blob: file, name: '', url: URL.createObjectURL(file) })
+    card.images.push({ id: crypto.randomUUID(), blob: file, sourceName: file.name, name: '', url: URL.createObjectURL(file) })
     await prepareReference(card, card.images[card.images.length - 1]!)
   }
 
   async function prepareReference(card: ReferenceCard, image: ReferenceImage) {
     if (!available() || !referenceCards.value.includes(card) || !card.images.includes(image) || image.name || imageRequests.has(image)) return
     const controller = start(card), revision = deps.mediaRevision.value, mediaSession = imageMediaSession()
+    const repository = artworkRepository
     imageRequests.set(image, controller)
     const currentImage = () => available() && current(card, controller) && card.images.includes(image)
       && imageRequests.get(image) === controller && revision === deps.mediaRevision.value && mediaSession === imageMediaSession()
+      && artworkRepository === repository
+    image.issue = ''
     try {
-      const upload = await deps.uploadVideoImage(image.blob, 'reference', controller.signal)
+      if (image.needsSave || (!image.imageId && image.blob)) {
+        await withArtworkStaging(async () => {
+          if (!currentImage()) return
+          if (!image.imageId && image.blob) {
+            const imageId = await repository.putImage(image.blob)
+            if (!currentImage()) return
+            image.imageId = imageId
+            image.needsSave = true
+          }
+          await deps.confirmReferenceDraft()
+          if (currentImage()) image.needsSave = false
+        })
+        if (!currentImage()) return
+      }
+      const blob = image.blob ?? (image.imageId ? await repository.getImage(image.imageId, controller.signal) : null)
+      if (!currentImage()) return
+      if (!blob?.size) throw new Error('无法读取原图，请移除后重新选择')
+      image.blob = blob
+      if (!image.url) image.url = URL.createObjectURL(blob)
+      const upload = await deps.uploadVideoImage(blob, 'reference', controller.signal)
       if (!currentImage()) return
       image.name = upload.name
       if (everyNonEmpty(referenceCards.value, card => everyNonEmpty(card.images, img => Boolean(img.name)))) deps.batchError.value = ''
     } catch (error) {
-      if (currentImage()) deps.batchError.value = (error instanceof Error ? error.message : '参考图上传失败') + '；原图已保留，可重试上传或移除'
+      if (currentImage()) {
+        image.issue = error instanceof Error ? error.message : '参考图准备失败'
+        deps.batchError.value = image.issue + (image.imageId && !image.needsSave
+          ? '；草稿中的图片引用已保留' : '；原图尚未写入草稿，请保持页面打开并重试')
+      }
     } finally {
       if (imageRequests.get(image) === controller) imageRequests.delete(image)
       finish(card, controller)

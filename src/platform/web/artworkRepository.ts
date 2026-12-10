@@ -33,11 +33,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     return operation
   }
 
-  // ── 软删回收站（2026-08-30 UX 审计 P0-8：作品硬删不可恢复）─────────────
-  // 原删除同时清 history 条目 / IndexedDB 原图 / 缩略图，误删 = 原图永久
-  // 消失。现在默认路径走软删：可见性立即消失（列表/项目引用移除），但图片
-  // 与缩略图保留在原地，快照进 trash KV，30 天内可整条恢复；超期由懒清理
-  // 真删。快照只存恢复所需的增量信息，不复制图片数据。
+  // Trash snapshots keep the removed rows and references; original images are not copied.
 
   async function readTrash(): Promise<TrashEntry[]> {
     const snapshot = await kv.get(ARTWORK_TRASH_KEY)
@@ -327,21 +323,11 @@ export function createWebArtworkRepository(): ArtworkRepository {
     return enqueue(() => purgeExpiredTrashNow(), true)
   }
 
-  /** 列出回收站全部软删条目（2026-08-31 回收站视图用，含删除时间与首图 id）。 */
   function listTrashNow(): Promise<TrashEntry[]> {
     return readTrash().then(entries => structuredClone(entries))
   }
 
-  /**
-   * 就地更新一条历史作品的元数据（2026-08-30 UX 审计：收藏是死功能）。
-   *
-   * 「收藏」筛选与爱心标记一直都在 GalleryView 里，但全库没有任何写入
-   * `favorite` 的入口——创建时恒为 false，于是「收藏 N」永远是 0。
-   *
-   * 只改 history 条目本身，不碰图片 / 缩略图 / 项目引用，因此调用方只应传
-   * 标量字段（favorite / notes / rating）。写失败回滚到原快照，与删除共用
-   * 同一条 mutationTail 串行链，避免并发写互相覆盖。
-   */
+  /** Metadata edits share the library mutation lock with delete and restore. */
   async function patchArtworkNow(
     id: string | number,
     patch: Record<string, unknown>,
@@ -352,12 +338,13 @@ export function createWebArtworkRepository(): ArtworkRepository {
     const snapshot = await kv.get(ARTWORK_HISTORY_KEY)
     const history = arrayValue(snapshot) ?? []
     let updated = false
+    const updatedAt = Date.now()
     const nextHistory = history.map(item => {
       if (recordId(item) !== targetId) return item
       const source = record(item)
       if (!source) return item
       updated = true
-      return { ...source, ...patch }
+      return { ...source, ...patch, updatedAt }
     })
     if (!updated) return { updated: false }
 
@@ -381,7 +368,8 @@ export function createWebArtworkRepository(): ArtworkRepository {
       const history = arrayValue(await kv.get(ARTWORK_HISTORY_KEY)) ?? []
       const byId = new Map(snapshots.map(item => [comparableId(item.id), item.patch]))
       if ([...byId.keys()].some(id => !history.some(item => recordId(item) === id))) throw new Error('部分作品已不在作品册')
-      const next = history.map(item => { const patch = byId.get(recordId(item)); return patch ? { ...record(item), ...patch } : item })
+      const updatedAt = Date.now()
+      const next = history.map(item => { const patch = byId.get(recordId(item)); return patch ? { ...record(item), ...patch, updatedAt } : item })
       await kv.set(ARTWORK_HISTORY_KEY, next)
     })
   }

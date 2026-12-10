@@ -25,7 +25,7 @@ use axum::{
     routing::{get, post},
 };
 use serde_json::{Value, json};
-use std::{collections::HashMap, net::SocketAddr, sync::Arc};
+use std::{collections::HashMap, net::SocketAddr, sync::Arc, time::Instant};
 use tokio_util::sync::CancellationToken;
 
 // Relay budgets in tools/muse-relay and the CLI allow additional transport time.
@@ -112,6 +112,7 @@ impl InterrogateService {
         if self.shutdown.is_cancelled() {
             return Err(closed());
         }
+        let started = Instant::now();
         let room_assist = input["assist"] == "room";
         let cancel = self.shutdown.child_token();
         let _cancel = cancel.clone().drop_guard();
@@ -132,6 +133,7 @@ impl InterrogateService {
         .await
         .map_err(|_| ApiError::new(503, "INTERROGATE_UNAVAILABLE", "图片校验未完成"))??;
 
+        let image_check_ms = started.elapsed().as_millis();
         let vision_route = match assistance {
             Some((app, headers)) => match &app.chat {
                 Some(chat) if room_assist => chat.room_vision_route(app, headers).await,
@@ -164,6 +166,8 @@ impl InterrogateService {
             drop(upload_admission);
             cached["cacheHit"] = json!(true);
             cached["cachedAt"] = json!(cached_at);
+            cached["timings"] =
+                json!({"imageCheckMs": image_check_ms, "totalMs": started.elapsed().as_millis()});
             return Ok(cached);
         }
 
@@ -174,7 +178,11 @@ impl InterrogateService {
         } else {
             input.threshold
         };
-        let mut result = client.run(input.image, threshold, cancel.clone(), upload_admission).await?;
+        let pixai_started = Instant::now();
+        let mut result = client
+            .run(input.image, threshold, cancel.clone(), upload_admission)
+            .await?;
+        let pixai_ms = pixai_started.elapsed().as_millis();
         drop(client);
         let assist_options = assist::Options {
             subject_mode: input.subject_mode,
@@ -185,25 +193,42 @@ impl InterrogateService {
             results::retain_threshold(&mut result, input.threshold);
         }
         let mut result = results::finish(result, "pixai", &input.mode, input.threshold);
-        if let (Some((app, _)), Some(original), Some(evidence)) = (assistance, original, evidence) {
-            assist::enrich(
-                app,
-                vision_route,
-                self.validation.clone(),
-                original,
-                evidence,
-                assist_options,
-                &cancel,
-                &mut result,
+        let assist_timing = if let (Some((app, _)), Some(original), Some(evidence)) =
+            (assistance, original, evidence)
+        {
+            Some(
+                assist::enrich(
+                    app,
+                    vision_route,
+                    self.validation.clone(),
+                    original,
+                    evidence,
+                    assist_options,
+                    &cancel,
+                    &mut result,
+                )
+                .await,
             )
-            .await;
-        }
-        let cacheable = result["ok"] == true
-            && (assistance.is_none() || result["assistUsed"] == true);
+        } else {
+            None
+        };
+        let cacheable =
+            result["ok"] == true && (assistance.is_none() || result["assistUsed"] == true);
         if cacheable && let Some(key) = cache_key {
             self.cache.put(key, image_sha256, result.clone()).await;
         }
         result["cacheHit"] = json!(false);
+        let mut timings = json!({"imageCheckMs": image_check_ms, "pixaiMs": pixai_ms, "totalMs": started.elapsed().as_millis()});
+        if let Some(timing) = assist_timing {
+            timings["assistMs"] = json!(timing.total_ms);
+            if let Some(ms) = timing.image_ms {
+                timings["assistImageMs"] = json!(ms);
+            }
+            if let Some(ms) = timing.vision_ms {
+                timings["assistVisionMs"] = json!(ms);
+            }
+        }
+        result["timings"] = timings;
         Ok(result)
     }
 }

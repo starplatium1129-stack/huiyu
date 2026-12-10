@@ -3,6 +3,12 @@ import { profileDraftStorage, writeProfileDraft, confirmProfileKeys, hasPendingP
 import { decodeVideoDraft } from './videoDraftCodec'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 
+interface PendingVideoDraft {
+  receipt: ProfileWriteReceipt
+  raw: string
+  owner: string
+}
+
 function owner() {
   const bootstrap = getDesktopRuntime().bootstrap
   const workspace = bootstrap?.runtime?.workspace
@@ -29,7 +35,17 @@ export function createVideoDraftStorage() {
   const owners = new Map<string, string>()
   const deletions = new Map<string, ProfileWriteReceipt>()
   const writeErrors = ref<Record<string, string>>({})
-  const writes = new Map<string, ProfileWriteReceipt>()
+  const writes = new Map<string, PendingVideoDraft>()
+  async function confirmWrite(key: string, entry: PendingVideoDraft) {
+    if (entry.owner !== owner()) throw new Error('草稿所属工作区已变化，请回到原工作区后重试')
+    try {
+      await entry.receipt.confirm()
+      if (writes.get(key) === entry) { writes.delete(key); delete writeErrors.value[key] }
+    } catch (error) {
+      if (writes.get(key) === entry) writeErrors.value[key] = error instanceof Error ? error.message : '草稿尚未保存'
+      throw error
+    }
+  }
   function read<T>(key: string, decode: (value: unknown) => T): T | null {
     let raw: string | null = null
     try {
@@ -48,10 +64,10 @@ export function createVideoDraftStorage() {
     if (issues.value[key]) return null
     try {
       const snapshot = decode(value)
-      const receipt = writeProfileDraft(key, JSON.stringify(Array.isArray(snapshot) ? snapshot : { ...snapshot, _videoDraftVersion: 1 }))
-      writes.set(key, receipt)
-      void receipt.confirm().then(() => { if (writes.get(key) === receipt) delete writeErrors.value[key] })
-        .catch(error => { if (writes.get(key) === receipt) writeErrors.value[key] = error instanceof Error ? error.message : '草稿尚未保存' })
+      const raw = JSON.stringify(Array.isArray(snapshot) ? snapshot : { ...snapshot, _videoDraftVersion: 1 })
+      const saved = { receipt: writeProfileDraft(key, raw), raw, owner: owner() }
+      writes.set(key, saved)
+      void confirmWrite(key, saved).catch(() => { /* Reported separately from malformed records. */ })
       return snapshot
     } catch { return null }
   }
@@ -76,9 +92,24 @@ export function createVideoDraftStorage() {
   function exportOriginals() {
     return new Blob([JSON.stringify({ format: 'huiyu-video-draft-recovery', records: Object.fromEntries(originals) }, null, 2)], { type: 'application/json' })
   }
-  async function confirm(keys: readonly string[] = [...writes.keys()]) {
-    await confirmProfileKeys(keys, true)
-    for (const key of keys) delete writeErrors.value[key]
+  function exportUnsaved() {
+    const records: Record<string, string> = {}
+    const source = owner()
+    for (const [key, entry] of writes) {
+      if (key in writeErrors.value && entry.owner === source) records[key] = entry.raw
+    }
+    if (!Object.keys(records).length) throw new Error('当前工作区没有可导出的待保存草稿')
+    return new Blob([JSON.stringify({ format: 'huiyu-video-draft-recovery', records }, null, 2)], { type: 'application/json' })
   }
-  return { issues, writeErrors, read, write, confirm, discard, exportOriginals }
+  async function retryFailedWrites() {
+    const failed = [...writes].filter(([key]) => key in writeErrors.value)
+    await Promise.all(failed.map(([key, entry]) => confirmWrite(key, entry)))
+  }
+  async function confirm(keys: readonly string[] = [...writes.keys()]) {
+    await Promise.all(keys.map(key => {
+      const entry = writes.get(key)
+      return entry ? confirmWrite(key, entry) : confirmProfileKeys([key], true)
+    }))
+  }
+  return { issues, writeErrors, read, write, confirm, discard, exportOriginals, exportUnsaved, retryFailedWrites }
 }

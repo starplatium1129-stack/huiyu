@@ -82,7 +82,7 @@ fn filename(index: u64, row: &Value, mime: &str) -> Result<String> {
         title.trim().trim_end_matches('.')
     ))
 }
-fn check_directory(
+pub(super) fn check_directory(
     directory: &std::path::Path,
     native: &crate::file_identity::Identity,
 ) -> Result<()> {

@@ -75,6 +75,21 @@ pub(super) struct Verified {
     mime: Option<String>,
 }
 impl Verified {
+    /// Only called after the final object and its committed receipt agree.
+    pub(super) fn remember_for_reads(&self, reader: &verification::Verifier) {
+        if let Some(mime) = &self.mime {
+            reader.remember(
+                self.path.clone(),
+                verification::ReadProof {
+                    native: self.native.clone(),
+                    version: self.version.clone(),
+                    bytes: self.bytes,
+                    hash: self.hash.clone(),
+                    mime: mime.clone(),
+                },
+            );
+        }
+    }
     pub(super) fn hash(&self) -> &str {
         &self.hash
     }

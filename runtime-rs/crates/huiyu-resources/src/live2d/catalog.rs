@@ -200,6 +200,8 @@ pub(super) fn scan(
     }
     Some(Snapshot { status, models })
 }
+pub(super) const RECEIPT_MAX_BYTES: u64 = 4 * 1024 * 1024;
+
 pub(super) fn receipt(root: &Path, id: &str) -> Result<(PathBuf, Value, Vec<u8>)> {
     if !identity(id) {
         return Err(invalid("Invalid companion ID"));
@@ -207,7 +209,7 @@ pub(super) fn receipt(root: &Path, id: &str) -> Result<(PathBuf, Value, Vec<u8>)
     let directory = root.join(id);
     no_links(&directory)?;
     let file = model_file(&directory, "companion.json")?;
-    if fs::metadata(&file)?.len() > 4 * 1024 * 1024 {
+    if fs::metadata(&file)?.len() > RECEIPT_MAX_BYTES {
         return Err(invalid("Import receipt exceeds 4 MiB"));
     }
     let bytes = fs::read(file)?;

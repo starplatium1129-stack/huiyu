@@ -96,6 +96,10 @@ export function useShotWorkspace(props: {
         identityCard,
         batchError,
         uploadVideoImage,
+        confirmReferenceDraft: async () => {
+            if (!persistShotsDraft()) throw new Error('参考图尚未写入草稿');
+            await confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true);
+        },
         onCardRemoved: index => { shots.value.forEach(shot => { shot.cast = removeCastSlot(shot.cast, index); }); },
     });
     // ── 批量提交状态机（提交/3s 轮询/取消/重抽/拼接）已下沉 useShotBatchMachine ──
@@ -401,7 +405,7 @@ export function useShotWorkspace(props: {
     // 首帧图只存耐久图片 ID，恢复时从原图重挂载，不以受控上传名作为恢复凭据。
     const { restoreShotsDraft, persistShotsDraft, beginShotSubmission, finishShotSubmission, recoverShotSubmission } = useShotDraft({
         aspectRatio, quality, steps, nativeH3Steps: h3.choice, h3LightVae: h3.lightVae, linkLastFrame, identityCard, referenceCards, shots,
-        batchError, selectCardCharacter, retryPendingFrames, getShotSubmission, restoreShotSubmission,
+        batchError, selectCardCharacter, retryPendingFrames, retryReferences, getShotSubmission, restoreShotSubmission,
     });
     const { importScenarioActs, pendingScenarioCount, scenarioImportBlocked } = useScenarioShotImport({ shots, active: routeActive, batchError, persistShotsDraft, referenceCards, adoptOutfitProse,
         selectCharacter: (id, index, outfit) => selectCardCharacter(id, index, outfit, workspaceAbort.signal) });

@@ -62,9 +62,9 @@ pub(super) fn restore_backup(c: &Files, backup_id: &str, id: &str) -> Result<Val
     let source = schema::safe(&c.root, format!("backups/{backup_id}"))?;
     let manifest = manifest(c, &source, backup_id)?;
     c.progress("verifying-source", 0, 1);
-    verify_snapshot(c, &source, &manifest)?;
     let existing = schema::safe(&c.root, format!("restore-candidates/{id}"))?;
     if schema::safe(&existing, "candidate.json")?.exists() {
+        verify_snapshot(c, &source, &manifest)?;
         let marker = read_json(&existing, "candidate.json")?;
         if marker["backupId"] != backup_id
             || marker["candidateId"] != id
@@ -76,6 +76,9 @@ pub(super) fn restore_backup(c: &Files, backup_id: &str, id: &str) -> Result<Val
         }
         verify_snapshot(c, &existing, &manifest)?;
     } else {
+        // A new candidate verifies source media as it copies it. The destination
+        // is still checked independently before publishing its completion marker.
+        verify_snapshot_inventory(c, &source, &manifest)?;
         let destination = prepare_directory(
             c,
             &format!("restore-candidates/{id}"),
@@ -90,13 +93,16 @@ pub(super) fn restore_backup(c: &Files, backup_id: &str, id: &str) -> Result<Val
         )?;
         for item in manifest["media"].as_array().unwrap() {
             let hash = string(item, "hash")?;
-            copy(
+            if !copy(
                 c,
                 &source,
                 &destination,
                 &object_relative(hash)?,
                 &json!({"bytes":item["bytes"],"sha256":hash}),
-            )?;
+            )? {
+                // Resuming a completed object only verifies the destination.
+                verify_snapshot_media(c, &source, item)?;
+            }
         }
         marker(
             &destination,
