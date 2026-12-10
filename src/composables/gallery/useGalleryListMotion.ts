@@ -28,15 +28,22 @@ export function buildMasonryGroups<T extends Pick<ArtworkRecord, 'id'> = Artwork
   previous: MasonryGroup<T>[] = []
 ): MasonryGroup<T>[] {
   const target = Math.max(1, columnCount) * .75
+  const byKey = new Map<string, MasonryGroup<T>>()
+  for (const group of previous) if (!byKey.has(group.key)) byKey.set(group.key, group)
   return groups.map(group => {
-    const prior = previous.find(value => value.key === group.key)
-    const current = new Map(group.items.map(item => [item.id, item]))
-    const row = (items: T[]): GalleryRow<T> => {
+    const prior = byKey.get(group.key)
+    const current = prior && new Map(group.items.map(item => [item.id, item]))
+    const row = (items: T[], stable?: GalleryRow<T>): GalleryRow<T> => {
       const ratio = items.reduce((sum, item) => sum + galleryRatio(ratioOf(item)), 0)
-      return { id: items[0]!.id, items, ratio, fill: ratio >= target * .75 ? 1 : ratio / target }
+      const fill = ratio >= target * .75 ? 1 : ratio / target
+      if (stable?.ratio === ratio && stable.fill === fill && items.every((item, i) => item === stable.items[i])) return stable
+      return { id: items[0]!.id, items, ratio, fill }
     }
-    const rows = (prior?.rows ?? []).map(previousRow => row(previousRow.items.map(item => current.get(item.id)!)))
-    const placed = new Set(rows.flatMap(value => value.items.map(item => item.id)))
+    const placed = new Set<T['id']>()
+    const rows = (prior?.rows ?? []).map(previousRow => row(previousRow.items.map(item => {
+      placed.add(item.id)
+      return current!.get(item.id)!
+    }), previousRow))
     let pending: T[] = [], ratio = 0
     const flush = () => {
       if (pending.length) rows.push(row(pending))
@@ -50,6 +57,8 @@ export function buildMasonryGroups<T extends Pick<ArtworkRecord, 'id'> = Artwork
       if (ratio >= target) flush()
     }
     flush()
+    // An image decoded elsewhere must not invalidate this group's virtualizer.
+    if (prior && prior.rows.length === rows.length && rows.every((value, index) => value === prior.rows[index])) return prior
     return { key: group.key, rows }
   })
 }

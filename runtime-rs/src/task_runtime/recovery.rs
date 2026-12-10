@@ -81,7 +81,7 @@ impl TaskRuntime {
         });
         Ok(())
     }
-    pub async fn ensure_recovered(
+    async fn ensure_recovered(
         self: &Arc<Self>,
         storage: &Storage,
         principal: &str,

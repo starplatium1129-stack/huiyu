@@ -1,4 +1,5 @@
 use super::*;
+use serde::Deserialize;
 
 pub(super) enum ProviderRoute {
     Generation,
@@ -90,26 +91,13 @@ impl TaskRuntime {
         }
         let id = task["taskId"].as_str()?;
         let binding = self.job(storage, id).filter(|job| !job.is_empty())?;
-        let snapshot = match task["kind"].as_str()? {
-            "video" => self.video.get_job(&binding, principal).await.ok()?,
-            "keyframe" => self.images.get_job(&binding, principal, "keyframe").await.ok()?,
-            "anima" => self.images.get_job(&binding, principal, "anima").await.ok()?,
-            "qwen" => self.images.get_job(&binding, principal, "qwen-image").await.ok()?,
-            "moss" => self.images.get_job(&binding, principal, "moss-image").await.ok()?,
-            "creative" => self.images.get_job(&binding, principal, "krea2").await.ok()?,
-            "manga" | "lineart" => self.images.get_job(&binding, principal, "manga-screen").await.ok()?,
-            _ => return None,
-        };
-        if snapshot["status"] != "running" || snapshot["unknown"] == true {
-            return None;
+        match ProviderRoute::from(TaskKind::deserialize(&task["kind"]).ok()?) {
+            ProviderRoute::Video => self.video.live_progress(&binding, principal).await,
+            ProviderRoute::Image(family) => {
+                self.images.live_progress(&binding, principal, family).await
+            }
+            ProviderRoute::Generation | ProviderRoute::Batch => None,
         }
-        Some(json!({
-            "value":snapshot["progress"].as_f64().filter(|value| value.is_finite()).map(|value| value.clamp(0.,1.)),
-            "message":snapshot["progressText"].as_str().unwrap_or(""),
-            "currentNode":snapshot["currentNode"].as_str(),
-            "previewDataUrl":snapshot["previewDataUrl"].as_str(),
-            "elapsedSeconds":snapshot["elapsedSeconds"].as_u64().unwrap_or(0),
-        }))
     }
 
     pub(super) async fn prepare(&self, kind: TaskKind, input: Value) -> Result<Preparation> {

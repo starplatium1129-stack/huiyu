@@ -5,10 +5,18 @@ import StudioToggleIcon from './StudioToggleIcon.vue'
 const summary = ref<HTMLElement | null>(null)
 const expanded = ref(false)
 let details: HTMLDetailsElement | undefined
+let styledDetails: HTMLDetailsElement | undefined
 const syncOpen = () => { expanded.value = details?.open ?? false }
 function start() {
   const parent = summary.value?.parentElement
   if (details || !(parent instanceof HTMLDetailsElement)) return
+  // Style only the owning disclosure. A global :has() on ::details-content
+  // makes Chromium recheck unrelated ancestors when virtual lists mount rows.
+  if (styledDetails !== parent) {
+    styledDetails?.removeAttribute('data-studio-disclosure')
+    parent.setAttribute('data-studio-disclosure', '')
+    styledDetails = parent
+  }
   details = parent
   syncOpen()
   details.addEventListener('toggle', syncOpen)
@@ -17,7 +25,11 @@ function stop() { details?.removeEventListener('toggle', syncOpen); details = un
 onMounted(start)
 onActivated(start)
 onDeactivated(stop)
-onScopeDispose(stop)
+onScopeDispose(() => {
+  stop()
+  styledDetails?.removeAttribute('data-studio-disclosure')
+  styledDetails = undefined
+})
 </script>
 
 <template>
@@ -35,23 +47,23 @@ onScopeDispose(stop)
 }
 /* Progressive-enhancement native disclosure reveal for all StudioDisclosureSummary
    accordions (Chromium/Edge 131+ WebView2); unsupported engines toggle cleanly. */
-:where(details:has(> .studio-disclosure-summary))::details-content {
+:where(details[data-studio-disclosure])::details-content {
   interpolate-size:allow-keywords;
   overflow:clip;
   contain:layout;
 }
-:where(details:has(> .studio-disclosure-summary):not([open]))::details-content {
+:where(details[data-studio-disclosure]:not([open]))::details-content {
   block-size:0;
 }
 @media (prefers-reduced-motion:no-preference) {
-  :where(details:has(> .studio-disclosure-summary))::details-content {
+  :where(details[data-studio-disclosure])::details-content {
     transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete;
   }
 }
-:root[data-motion='full'] :where(details:has(> .studio-disclosure-summary))::details-content {
+:root[data-motion='full'] :where(details[data-studio-disclosure])::details-content {
   transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete;
 }
-:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) :where(details:has(> .studio-disclosure-summary))::details-content {
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) :where(details[data-studio-disclosure])::details-content {
   transition:none;
 }
 </style>

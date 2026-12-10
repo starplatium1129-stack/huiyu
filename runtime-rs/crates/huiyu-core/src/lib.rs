@@ -13,6 +13,7 @@ pub mod http_body;
 pub mod http_client;
 pub mod http_media;
 pub mod image_decode;
+pub mod image_resize;
 pub mod local_request;
 pub mod native_images;
 pub mod processes;

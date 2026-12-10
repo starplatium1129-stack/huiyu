@@ -1,5 +1,10 @@
 use super::*;
-use std::path::Path;
+use std::{
+    fs::{self, File},
+    io::{Read, Write},
+    path::Path,
+};
+use tokio_util::sync::CancellationToken;
 use tokio::io::AsyncWriteExt;
 
 fn directory(inner: &Inner) -> std::path::PathBuf {
@@ -74,24 +79,58 @@ async fn drain(inner: &Inner) -> HashMap<String, Lost> {
     if !safe_directory(&directory).await {
         return HashMap::new();
     }
-    let Ok(mut files) = tokio::fs::read_dir(&directory).await else {
+    let cancel = inner.cancel.child_token();
+    let _cancel_on_drop = cancel.clone().drop_guard();
+    // A cold lookup waits for this ledger, not for a blocking-pool round trip
+    // for every file kind, metadata lookup, read and rewrite.
+    tokio::task::spawn_blocking(move || drain_directory(&directory, &cancel))
+        .await
+        .unwrap_or_default()
+}
+
+fn mark_lost(path: &Path, value: &Value) -> Result<()> {
+    let mut pending = tempfile::NamedTempFile::new_in(
+        path.parent().unwrap_or_else(|| Path::new(".")),
+    )?;
+    pending.write_all(&serde_json::to_vec(value)?)?;
+    pending.flush()?;
+    pending.as_file().sync_all()?;
+    // Close the handle before the replace, matching the asynchronous writer.
+    pending.into_temp_path().persist(path).map_err(|error| ApiError::from(error.error))?;
+    Ok(())
+}
+
+fn drain_directory(directory: &Path, cancel: &CancellationToken) -> HashMap<String, Lost> {
+    const MAX_ENTRY_BYTES: u64 = 16 * 1024;
+    let Ok(files) = fs::read_dir(directory) else {
         return HashMap::new();
     };
     let mut records = Vec::new();
-    while let Ok(Some(entry)) = files.next_entry().await {
+    for entry in files {
+        if cancel.is_cancelled() {
+            return HashMap::new();
+        }
+        let Ok(entry) = entry else { break };
         let name = entry.file_name().to_string_lossy().into_owned();
         let Some(id) = name.strip_suffix(".json").filter(|id| safe_id(id)) else {
             continue;
         };
-        let Ok(metadata) = entry.metadata().await else {
+        let Ok(metadata) = entry.metadata() else {
             continue;
         };
-        if !entry.file_type().await.is_ok_and(|t| t.is_file()) || metadata.len() > 16 * 1024 {
+        if !entry.file_type().is_ok_and(|t| t.is_file()) || metadata.len() > MAX_ENTRY_BYTES {
             continue;
         }
-        let Ok(bytes) = tokio::fs::read(entry.path()).await else {
+        let path = entry.path();
+        let Ok(file) = File::open(&path) else {
             continue;
         };
+        let mut bytes = Vec::with_capacity(metadata.len() as usize);
+        if file.take(MAX_ENTRY_BYTES + 1).read_to_end(&mut bytes).is_err()
+            || bytes.len() > MAX_ENTRY_BYTES as usize
+        {
+            continue;
+        }
         let Ok(mut value) = serde_json::from_slice::<Value>(&bytes) else {
             continue;
         };
@@ -105,20 +144,19 @@ async fn drain(inner: &Inner) -> HashMap<String, Lost> {
         if value["id"] != id || value["status"] != "running" {
             continue;
         }
+        let checked_at = now();
         let lost_at = value["lostAt"]
             .as_i64()
             .filter(|n| *n > 0)
-            .unwrap_or_else(now)
-            .min(now());
-        if now() - lost_at >= 7 * 24 * 60 * 60 * 1000 {
-            let _ = tokio::fs::remove_file(entry.path()).await;
+            .unwrap_or(checked_at)
+            .min(checked_at);
+        if checked_at - lost_at >= 7 * 24 * 60 * 60 * 1000 {
+            let _ = fs::remove_file(&path);
             continue;
         }
-        // Record loss once. Reopening an unchanged recovery ledger must not
-        // rewrite and sync every entry before the first status request.
         if value["lostAt"].as_i64() != Some(lost_at) {
             value["lostAt"] = json!(lost_at);
-            let _ = write(&entry.path(), &value).await;
+            let _ = mark_lost(&path, &value);
         }
         records.push((
             lost_at,
@@ -127,16 +165,19 @@ async fn drain(inner: &Inner) -> HashMap<String, Lost> {
                 owner,
                 family: value["input"]["family"].as_str().map(str::to_owned),
             },
-            entry.path(),
+            path,
         ));
     }
     records.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
     let mut lost = HashMap::new();
     for (index, (_, id, owner, path)) in records.into_iter().enumerate() {
+        if cancel.is_cancelled() {
+            return HashMap::new();
+        }
         if index < 256 {
             lost.insert(id, owner);
         } else {
-            let _ = tokio::fs::remove_file(path).await;
+            let _ = fs::remove_file(path);
         }
     }
     lost
@@ -212,6 +253,9 @@ pub(super) async fn initialize(inner: Arc<Inner>) -> Result<()> {
             let client_id = client_id(&inner).await?;
             prune_outputs(&inner).await;
             let lost = drain(&inner).await;
+            if inner.cancel.is_cancelled() || inner.closed.load(Ordering::Relaxed) {
+                return Err(closed());
+            }
             inner.state.lock().await.lost = lost;
             let progress = if inner.native_images {
                 None

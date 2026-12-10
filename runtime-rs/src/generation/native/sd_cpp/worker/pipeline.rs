@@ -129,27 +129,15 @@ pub(in super::super) async fn execute_single_ref(
     job: &Arc<Job>,
     payload: &Value,
     refs: &[RgbImage],
-    output: &Path,
     cancel: &CancellationToken,
-) -> Result<()> {
+) -> Result<RgbImage> {
     let result = pass(server, job, payload, None, refs, None, cancel).await?;
-    set_stage(job, "saving").await;
-    let token = cancel.clone();
-    let bytes = tokio::task::spawn_blocking(move || {
-        if token.is_cancelled() {
-            return Err(closed());
-        }
-        png(result)
-    })
-    .await
-    .map_err(|_| protocol_error())??;
     if cancel.is_cancelled() {
         return Err(closed());
     }
-    let temp = output.with_extension("png.tmp");
-    tokio::fs::write(&temp, &bytes).await?;
-    tokio::fs::rename(&temp, output).await?;
-    Ok(())
+    // MangaScreen consumes these owned pixels in the same process. Only
+    // the final rendered image is published; its PNG has its own metadata.
+    Ok(result.image)
 }
 
 pub(in super::super) async fn execute(
@@ -218,10 +206,11 @@ pub(in super::super) async fn execute(
         if let Some(mask) = composite.take()
             && !pixels_only
         {
+            let token = cancel.clone();
             composite = Some(
-                tokio::task::spawn_blocking(move || Arc::new(mask.resized(target)))
+                tokio::task::spawn_blocking(move || mask.resized(target, &token).map(Arc::new))
                     .await
-                    .map_err(|_| protocol_error())?,
+                    .map_err(|_| protocol_error())??,
             );
         }
         source = Some(resized);

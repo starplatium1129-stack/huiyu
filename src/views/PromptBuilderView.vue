@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onDeactivated, onScopeDispose, provide, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, onDeactivated, onScopeDispose, provide, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { drawingNavigationKey, useDeferredToolLauncher, type DrawingEngine } from '../composables/prompt/promptPanelBindings'
 import { readDrawingSource } from '@/utils/drawingImage'
@@ -19,10 +19,18 @@ function useDrawingWorkspace() {
     () => { error.value = 'Qwen 编辑窗口未能加载，请重试' },
   )
   let transfer: AbortController | null = null
-  watch(() => [route.path, route.query.editor, route.query.artwork, route.query.job], (next, previous) => {
+  watch([() => route.path, () => route.query.editor, () => route.query.artwork, () => route.query.job], async (next, previous, onCleanup) => {
     if (route.path !== '/prompt-builder' || route.query.editor !== 'qwen') return
     if (previous?.[0] === route.path && previous?.[1] === 'qwen' && !next.slice(2).some((value, index) => value && value !== previous[index + 2])) return
-    opener.value = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const source = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    let current = true
+    onCleanup(() => { current = false })
+    // A cached dialog module can resolve synchronously, before KeepAlive has
+    // reactivated its launcher on the return to the drawing workspace.
+    await nextTick()
+    if (!current || route.path !== next[0] || route.query.editor !== next[1]
+      || route.query.artwork !== next[2] || route.query.job !== next[3]) return
+    opener.value = source
     editorEntry.value++; void showEditor()
   }, { immediate: true })
   async function showEditor() {

@@ -1,4 +1,4 @@
-import { artworkFacts, characterName as resolveCharacterName, formatDate, readGalleryDerivative, sameArtworkMedia, sceneTitle as resolveSceneTitle, watchArtworkMedia } from './galleryHelpers';
+import { artworkFacts, createCharacterNameResolver, formatDate, readGalleryDerivative, sameArtworkMedia, sceneTitle as resolveSceneTitle, watchArtworkMedia } from './galleryHelpers';
 import { useMasonryColumns, useGalleryListMotion } from '@/composables/gallery/useGalleryListMotion';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { useArtworkInfoDrawer } from '@/composables/useArtworkViewerSurface';
@@ -32,7 +32,7 @@ function useArtworkRatios(deps: {
     current: (item: ArtworkRecord) => boolean;
     saveThumb: (item: ArtworkRecord, dataUrl: string, imageId: string) => Promise<void>;
 }) {
-    const measuredRatios = shallowRef(new Map<string, number>());
+    const measuredRatios = shallowReactive(new Map<string, number>());
     const pendingRatios = new Map<string, number>();
     let ratioFlushRaf: number | null = null;
     let ratioFlushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -46,10 +46,9 @@ function useArtworkRatios(deps: {
         ratioFlushRaf = null;
         ratioFlushTimer = null;
         if (!pendingRatios.size) return;
-        const next = new Map(measuredRatios.value);
-        for (const [key, value] of pendingRatios) next.set(key, value);
+        // Vue batches layout to one frame, and each card tracks only its own key.
+        for (const [key, value] of pendingRatios) measuredRatios.set(key, value);
         pendingRatios.clear();
-        measuredRatios.value = next;
     }
     function scheduleRatioFlush() {
         if (ratioFlushRaf !== null || ratioFlushTimer !== null) return;
@@ -65,7 +64,8 @@ function useArtworkRatios(deps: {
     }
     function ratioOf(item: ArtworkRecord): number {
         const key = String(item.id);
-        const measured = pendingRatios.get(key) ?? measuredRatios.value.get(key);
+        const committed = measuredRatios.get(key);
+        const measured = pendingRatios.get(key) ?? committed;
         if (measured) return sanitizeRatio(measured);
         let w = Number(item.width || item.image_width || item.actual?.width);
         let h = Number(item.height || item.image_height || item.actual?.height);
@@ -88,9 +88,8 @@ function useArtworkRatios(deps: {
         } catch { /* 缩略图只是缓存，失败不影响展示 */ }
         finally { deps.pending.delete(imageId); }
     }
-    function measure(item: ArtworkRecord, e: Event) {
-        const img = e.target as HTMLImageElement | null;
-        if (!img?.naturalWidth || !img.naturalHeight) return;
+    function measure(item: ArtworkRecord, img: HTMLImageElement) {
+        if (!img.naturalWidth || !img.naturalHeight) return;
         const r = img.naturalWidth / img.naturalHeight;
         if (Math.abs(ratioOf(item) - r) > RATIO_UPDATE_EPSILON) {
             pendingRatios.set(String(item.id), r);
@@ -101,11 +100,7 @@ function useArtworkRatios(deps: {
     function forgetRatio(id: string | number) {
         const key = String(id);
         pendingRatios.delete(key);
-        if (measuredRatios.value.has(key)) {
-            const next = new Map(measuredRatios.value);
-            next.delete(key);
-            measuredRatios.value = next;
-        }
+        measuredRatios.delete(key);
     }
     return { ratioOf, measure, forgetRatio };
 }
@@ -180,8 +175,8 @@ export function useGalleryWorkspace() {
         },
     });
     /** The card owns decoded visibility; measurement must not delay its first paint. */
-    function onHdLoad(item: ArtworkRecord, e: Event) {
-        if (isMediaCurrent(item)) measure({ ...item }, e);
+    function onHdLoad(item: ArtworkRecord, image: HTMLImageElement) {
+        if (isMediaCurrent(item)) measure({ ...item }, image);
     }
     /** 待确认删除的条目 id：删除有回收站兜底，但二次确认仍是防手滑的第一道闸 */
     const pendingDeleteId = ref<string | number | null>(null);
@@ -286,7 +281,8 @@ export function useGalleryWorkspace() {
     function sceneTitle(id: string | null | undefined, item?: ArtworkRecord) {
         return resolveSceneTitle(id, item, sceneStore.sceneTitles, sceneStore.directoryCharacters);
     }
-    function characterName(v: string | undefined, item?: ArtworkRecord) { return resolveCharacterName(v, item, sceneStore.directoryCharacters); }
+    const resolveCharacterName = computed(() => createCharacterNameResolver(sceneStore.directoryCharacters));
+    function characterName(v: string | undefined, item?: ArtworkRecord) { return resolveCharacterName.value(v, item); }
     /** 时间戳兜底：老记录可能把 timestamp 存成字符串，或干脆没有 */
     function stamp(item: ArtworkRecord): number { return artworkTimestamp(item); }
 
@@ -557,7 +553,7 @@ closeBtn, viewerEl, infoEl, infoToggleBtn, infoCloseBtn, sentinelEl, shellEl,
         countLabel, searchQuery, favoriteOnly, favoriteCount, projectFilter, projects, tagFilter, tagOptions, characterFilter, collectionPreviewItems,
         generationOptions, filterSnapshot, applyFilterSnapshot, projectOptions, projectUnavailable,
         selectMode, toggleSelectMode, trashMode, toggleTrashMode, trashItems, selectedIds,
-        visible, visibleTotal, libraryTotal, galleryCatalog, compareSelected, selectAllVisible, allVisibleSelected, bulkDeleting, bulkDelete,
+        visible, visibleTotal, libraryTotal, galleryCatalog, galleryDirectoryPending: galleryQuery.directoryPending, compareSelected, selectAllVisible, allVisibleSelected, bulkDeleting, bulkDelete,
         compareOpen, compareItems, closeComparison, loadGalleryStorage, trashBusy,
         canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage, comparisonMarksReading,
         restoreTrashItem, clearTrash, trashClearing, trashLoading, trashError, loadTrash, galleryLoading, galleryIndexLoading, galleryError, history, resetGalleryFilters,

@@ -141,39 +141,66 @@ pub(super) async fn find_scoped(
         },
     ))
 }
+pub(super) async fn delivery(job: &Job) -> Value {
+    let state = job.state.lock().await;
+    let result = available_result(&state);
+    json!({
+        "status": state.status,
+        "resultAvailable": result.is_some(),
+        "resultUrl": result.map(|_| result_url(job)),
+        "resultBytes": result.map(Output::len),
+        "resultSha256": state.result_sha256.as_ref().filter(|_| result.is_some()),
+        "progress": delivery_progress(&state),
+        "progressText": state.progress_text,
+        "finishedAt": state.finished,
+        "generationMs": delivery_duration(job, &state),
+        "error": state.error,
+        "code": state.code,
+    })
+}
+fn available_result(state: &JobState) -> Option<&Output> {
+    state
+        .result
+        .as_ref()
+        .filter(|r| state.status == "succeeded" && !r.is_empty())
+}
+fn result_url(job: &Job) -> String {
+    format!("{}/jobs/{}/result", job.execution.route_base(), job.id)
+}
+fn delivery_progress(state: &JobState) -> Value {
+    match state.status.as_str() {
+        "succeeded" => json!(1),
+        "queued" => json!(0),
+        _ => json!(state.progress),
+    }
+}
+fn delivery_duration(job: &Job, state: &JobState) -> Option<i64> {
+    let started = job.started_at.load(Ordering::Relaxed);
+    state
+        .finished
+        .filter(|_| started > 0)
+        .map(|end| (end - started).max(0))
+}
 pub(super) async fn public(job: &Job) -> Result<Value> {
     let state = job.state.lock().await;
     let metadata = state.metadata.clone();
-    let available =
-        state.status == "succeeded" && state.result.as_ref().is_some_and(|r| !r.is_empty());
-    let result_url =
-        available.then(|| format!("{}/jobs/{}/result", job.execution.route_base(), job.id));
+    let result = available_result(&state);
+    let available = result.is_some();
+    let result_url = result.map(|_| result_url(job));
     let seed = metadata["seed"]
         .as_u64()
         .filter(|s| *s <= 9_007_199_254_740_991)
         .unwrap_or(job.input["seed"].as_u64().unwrap_or(0));
     let mut public = json!({"id":job.id,"status":state.status,"provider":job.provider,"seed":seed,"resultAvailable":available,"resultUrl":result_url,"metadata":null,"error":state.error,"code":state.code});
-    public["resultBytes"] = json!(state.result.as_ref().filter(|_| available).map(Output::len));
+    public["resultBytes"] = json!(result.map(Output::len));
     public["resultSha256"] = json!(state.result_sha256.as_ref().filter(|_| available));
     public["upstreamSettled"] = json!(state.settled && !state.collection_pending);
     public["unknown"] = json!(state.unknown);
-    public["progress"] = if state.status == "succeeded" {
-        json!(1)
-    } else if state.status == "queued" {
-        json!(0)
-    } else {
-        json!(state.progress)
-    };
+    public["progress"] = delivery_progress(&state);
     public["elapsedSeconds"] =
         json!((state.finished.unwrap_or_else(now) - job.created).max(0) / 1000);
-    let started = job.started_at.load(Ordering::Relaxed);
     public["finishedAt"] = json!(state.finished);
-    public["generationMs"] = json!(
-        state
-            .finished
-            .filter(|_| started > 0)
-            .map(|end| (end - started).max(0))
-    );
+    public["generationMs"] = json!(delivery_duration(job, &state));
     public["currentNode"] = json!(state.current_node);
     public["progressText"] = json!(state.progress_text);
     if state.status == "running" && let Some(preview) = &state.preview_data_url {
@@ -192,6 +219,28 @@ pub(super) async fn public(job: &Job) -> Result<Value> {
     public["createdAt"] = json!(job.created);
     public["metadata"]["resultUrl"] = json!(result_url);
     Ok(public)
+}
+/// Progress projection for internal observers, without cloning the result
+/// metadata, prompt, or preview a second time to throw that snapshot away.
+pub(super) async fn live_progress(job: &Job, video: bool) -> Option<Value> {
+    let state = job.state.lock().await;
+    if state.status != "running" || state.unknown {
+        return None;
+    }
+    let elapsed = ((state.finished.unwrap_or_else(now) - job.created).max(0) / 1000) as u64;
+    let value = if video && job.provider != "native" {
+        let estimate = state.metadata["estimatedSeconds"].as_f64().unwrap_or(1.);
+        Some(estimated_video_progress(elapsed as f64, estimate))
+    } else {
+        state.progress
+    };
+    Some(json!({
+        "value": value.filter(|value| value.is_finite()).map(|value| value.clamp(0., 1.)),
+        "message": state.progress_text,
+        "currentNode": state.current_node,
+        "previewDataUrl": state.preview_data_url,
+        "elapsedSeconds": elapsed,
+    }))
 }
 pub(super) async fn observe(inner: &Arc<Inner>, id: &str, owner: &str) -> Result<Observation> {
     let job = find(inner, id, owner, false).await?;
@@ -319,6 +368,23 @@ pub(super) fn notify_settled(job: &Job) {
     }
 }
 
+async fn publish_remote_archive(inner: &Inner, job: &Job, output: &Output) -> Option<String> {
+    let archive = inner.archive_for(job).filter(|_| !inner.cancel.is_cancelled())?;
+    if job.state.lock().await.status != "running" {
+        return None;
+    }
+    match archive.publish(job, output).await {
+        Ok(digest) => Some(digest),
+        Err(error) => {
+            // Preserve the live result if the archive drive is full.
+            archive
+                .finish(job, "succeeded", Some(&error.message), Some(&error.code))
+                .await;
+            None
+        }
+    }
+}
+
 /// Upstream completion and durable result collection are distinct facts. Keep
 /// the successful result even if the workspace write fails, and retry only the
 /// idempotent collection hook, never a generation request.
@@ -332,25 +398,14 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, mut output: Outp
     } else {
         None
     };
-    let digest = if let Some(archive) = archive.filter(|_| !inner.cancel.is_cancelled()) {
-        let running = job.state.lock().await.status == "running";
-        if running {
-            match archive.publish(job, &output).await {
-                Ok(digest) => Some(digest),
-                Err(error) => {
-                    // Preserve the existing live result if the archive drive
-                    // is full. The history explains the retention failure.
-                    archive
-                        .finish(job, "succeeded", Some(&error.message), Some(&error.code))
-                        .await;
-                    None
-                }
-            }
-        } else {
-            None
-        }
-    } else {
+    // A remote buffered pass with no workspace hook always needs a live
+    // recovery file. Archive from that same file so the durable store can
+    // hard-link it instead of syncing the complete PNG a second time.
+    let archive_after_buffered_file = buffered && archive.is_some() && job.hooks.is_none();
+    let mut digest = if archive_after_buffered_file {
         None
+    } else {
+        publish_remote_archive(inner, job, &output).await
     };
     let mut collected = false;
     if buffered && job.state.lock().await.status == "running" {
@@ -366,15 +421,39 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, mut output: Outp
             }
         }
         if !collected && let Output::Bytes { bytes, mime } = output {
+            // Retain the original fallback on the uncommon recovery-file
+            // failure: its destination can fail independently of the archive.
+            let archive_fallback = archive_after_buffered_file.then(|| Output::Bytes {
+                bytes: bytes.clone(),
+                mime: mime.clone(),
+            });
             Arc::make_mut(&mut job.state.lock().await.metadata)["imageDelivery"] = json!("recovery-file");
             output = match native::publish_buffered(inner, job, bytes, mime).await {
                 Ok(file) => file,
                 Err(error) => {
+                    if let Some(original) = archive_fallback {
+                        publish_remote_archive(inner, job, &original).await;
+                    }
                     fail(job, error, false).await;
                     return;
                 }
             };
         }
+    }
+    if archive_after_buffered_file {
+        digest = publish_remote_archive(inner, job, &output).await;
+    }
+    let mut live_receipt = false;
+    if digest.is_none()
+        && !collected
+        && !inner.cancel.is_cancelled()
+        && let Some(archive) = archive
+        && let Ok(verified) = archive.live_result_digest(&output).await
+    {
+        // An archive error must not leave a still-readable live PNG with a
+        // missing SHA-256. Only the active result is recoverable in this case.
+        digest = Some(verified);
+        live_receipt = true;
     }
     {
         let mut state = job.state.lock().await;
@@ -411,6 +490,9 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, mut output: Outp
     drop(_publication);
     job.notify.notify_waiters();
     job.bump_events();
+    if live_receipt && let Some(archive) = archive {
+        archive.published.notify_one();
+    }
     if collected {
         snapshots::remove(inner, &job.id).await;
         notify_settled(job);

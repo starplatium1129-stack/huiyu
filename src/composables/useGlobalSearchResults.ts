@@ -65,16 +65,25 @@ function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<stri
     const controller = new AbortController(); request = controller; loading.value = true
     timer = setTimeout(async () => {
       try {
-        const pages = await Promise.allSettled(kinds.map(kind => catalogApi.query({ kind, search: text, sort: 'relevance', pageSize }, controller.signal)))
+        let revision: number | undefined
+        const pages = await Promise.allSettled(kinds.map(async id => {
+          const page = await catalogApi.query({ kind: id, search: text, sort: 'relevance', pageSize }, controller.signal)
+          if (request !== controller || controller.signal.aborted) return
+          if (revision !== undefined && page.version !== revision) {
+            // Never leave old and new catalogue revisions selectable together.
+            reset()
+            error.value = '目录在搜索期间更新，请重新读取。'
+            return
+          }
+          revision = page.version
+          if (!page.items.length) return
+          const items = page.items.map(result)
+          const group: CatalogSearchGroup = { id, name: labels[id], items, label: label(id, items.length, page.total),
+            total: page.total, page: page.page, version: page.version, loadingMore: false }
+          // Preserve an already published group's pagination and stable order.
+          groups.value = [...groups.value, group].sort((a, b) => kinds.indexOf(a.id) - kinds.indexOf(b.id))
+        }))
         if (request !== controller || controller.signal.aborted) return
-        const versions = new Set(pages.flatMap(page => page.status === 'fulfilled' ? [page.value.version] : []))
-        if (versions.size > 1) throw new Error('目录在搜索期间更新，请重新读取。')
-        groups.value = pages.flatMap((page, index) => {
-          if (page.status !== 'fulfilled' || !page.value.items.length) return []
-          const id = kinds[index], items = page.value.items.map(result)
-          return [{ id, name: labels[id], items, label: label(id, items.length, page.value.total), total: page.value.total,
-            page: page.value.page, version: page.value.version, loadingMore: false }]
-        })
         error.value = pages.some(page => page.status === 'rejected') ? '部分内容目录暂不可读，已显示其余结果。' : ''
       } catch (cause) { if (request === controller && !controller.signal.aborted) error.value = cause instanceof Error ? cause.message : '内容目录暂不可读。' }
       finally { if (request === controller) { request = undefined; loading.value = false } }

@@ -1,6 +1,6 @@
 import { createImageReadSlot } from '../utils/imageMedia'
 import { validateAdapterProfile, type Live2DAdapterProfile } from './adapterProfile'
-import { createBrowserLive2DBackend } from './browserBackend'
+import { selectLive2DBackend } from './createBackend'
 import type { Live2DModelHandle, Live2DStageSession } from './types'
 
 /** Local, static inspection only. SDK integrity and visual verification happen at runtime. */
@@ -399,7 +399,8 @@ export async function connectModelPreview(selector: string, modelUrl: string, si
   const host = document.querySelector<HTMLElement>(selector)
   const dimensions = () => ({ width: host?.clientWidth || 440, height: host?.clientHeight || 480 })
   const initialSize = dimensions()
-  const session = await createBrowserLive2DBackend().connect({ selector, modelUrl,
+  // Local preview uses the same lazy browser backend as the character stage.
+  const session = await selectLive2DBackend('browser').backend.connect({ selector, modelUrl,
     character: 'preview', canvasWidth: initialSize.width, canvasHeight: initialSize.height, signal })
   if (signal.aborted) { session.destroy(); throw new Error('预览已取消') }
   let disposed = false

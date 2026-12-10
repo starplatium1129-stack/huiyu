@@ -228,9 +228,9 @@ export function videoBatchResponse(value: unknown, expectedId?: string): { ok: t
 }
 
 let lastBatch: { id: string; stamp: string; batch: VideoBatch } | undefined
-function batchStamp(task: TaskSummary): string {
+function taskProjectionStamp(task: TaskSummary): string {
   // Ownership can change the read-only recovery projection without a durable
-  // revision. All other batch fields belong to the persisted revision.
+  // revision. All other persisted fields belong to the task revision.
   return JSON.stringify([task.taskId, task.workspaceId, task.principalId, task.runtimeEpoch,
     task.revision, task.recoveryState, task.errorCode, task.upstreamSettled, task.resultState])
 }
@@ -239,20 +239,49 @@ export async function readRuntimeVideoBatch(id: string, signal?: AbortSignal): P
   if (previous?.id === id) {
     const summary = await getRuntimeTaskSummary(id, signal)
     signal?.throwIfAborted()
-    if (batchStamp(summary) === previous.stamp) return structuredClone(previous.batch)
+    if (taskProjectionStamp(summary) === previous.stamp) return structuredClone(previous.batch)
   }
   const task = await getRuntimeTask(id, signal)
   signal?.throwIfAborted()
   const batch = taskVideoBatch(task)
   // Retain only one small display projection, never the input/checkpoint tree.
   // An overlapping read must not replace a cache another read has published.
-  if (lastBatch === previous) lastBatch = { id, stamp: batchStamp(task), batch }
+  if (lastBatch === previous) lastBatch = { id, stamp: taskProjectionStamp(task), batch }
+  return structuredClone(batch)
+}
+
+/** Observe only an already-bound, adopted batch while the runtime still has
+ * a normal running receipt. Anything else returns to the original key. */
+export async function observeAcceptedRuntimeVideoBatch(draft: TaskRequestDraft, signal: AbortSignal): Promise<VideoBatch | null> {
+  const id = draft.taskId
+  if (draft.transport !== 'runtime' || draft.kind !== 'batch' || !id || draft.details?.adopted !== true || draft.details.retrySource) return null
+  assertVideoRequest(draft)
+  const running = (task: TaskSummary) => task.taskId === id && task.requestKey === draft.key && task.kind === 'batch'
+    && task.status === 'running' && task.cancelRequestedAt === null && task.recoveryState === 'normal' && !task.upstreamSettled
+  const previous = lastBatch
+  const summary = await getRuntimeTaskSummary(id, signal)
+  signal.throwIfAborted()
+  assertVideoRequest(draft)
+  if (!running(summary)) return null
+  if (previous?.id === id && taskProjectionStamp(summary) === previous.stamp) return structuredClone(previous.batch)
+  const task = await getRuntimeTask(id, signal)
+  signal.throwIfAborted()
+  assertVideoRequest(draft)
+  if (!running(task)) return null
+  const batch = taskVideoBatch(task)
+  if (lastBatch === previous) lastBatch = { id, stamp: taskProjectionStamp(task), batch }
   return structuredClone(batch)
 }
 
 const text = (value: unknown) => typeof value === 'string' ? value : ''
 const number = (value: unknown, fallback = 0) => typeof value === 'number' && Number.isFinite(value) ? value : fallback
 const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
+function videoTaskProgress(task: TaskSummary): number | null {
+  if (task.status === 'succeeded') return 1
+  const value = task.liveProgress?.value
+  return task.status === 'running' && task.recoveryState === 'normal' && !task.upstreamSettled
+    && isFiniteNumber(value) && value >= 0 && value <= 1 ? value : null
+}
 export function taskVideoJob(task: TaskRecord): VideoJob {
   const input = task.input, metadata = task.metadata
   const terminal = ['succeeded', 'failed', 'cancelled'].includes(task.status)
@@ -260,12 +289,36 @@ export function taskVideoJob(task: TaskRecord): VideoJob {
   const needsReview = unknown || task.resultState === 'unavailable' || terminal && !task.upstreamSettled
   const elapsed = Math.max(0, Math.floor(((terminal ? task.updatedAt : Date.now()) - task.createdAt) / 1000))
   return { id: task.taskId, status: task.status === 'submitting' ? 'queued' : task.status, provider: task.provider === 'native' ? 'native' : 'comfy',
-    progress: task.status === 'succeeded' ? 1 : null, upstreamSettled: task.upstreamSettled, unknown, needsReview, estimatedSeconds: number(metadata.estimatedSeconds), elapsedSeconds: terminal ? Math.max(0, number(metadata.elapsedSeconds, elapsed)) : elapsed,
+    progress: videoTaskProgress(task), upstreamSettled: task.upstreamSettled, unknown, needsReview, estimatedSeconds: number(metadata.estimatedSeconds), elapsedSeconds: terminal ? Math.max(0, number(metadata.elapsedSeconds, elapsed)) : elapsed,
     modelId: text(input.modelId), prompt: text(input.originalPrompt || input.prompt), width: number(input.width), height: number(input.height), duration: number(input.duration), fps: number(input.fps), seed: number(input.seed),
     createdAt: task.createdAt, resultAvailable: task.resultRefs.some(ref => ref.index === 0),
     resultUrl: task.resultRefs.some(ref => ref.index === 0) ? runtimeResultPath(task) : null,
     execution: videoJobExecution(task.provider, task.status, metadata),
     error: needsReview || task.status === 'failed' ? taskMessage(task) : null, code: task.errorCode }
+}
+let lastVideo: { id: string; stamp: string; job: VideoJob } | undefined
+/** Keep the displayed recipe from a full receipt; live progress is not part of its revision. */
+export async function readRuntimeVideoJob(id: string, signal?: AbortSignal): Promise<VideoJob> {
+  const previous = lastVideo
+  if (previous?.id === id && ['queued', 'running', 'cancelling'].includes(previous.job.status)) {
+    const summary = await getRuntimeTaskSummary(id, signal)
+    signal?.throwIfAborted()
+    const summaryStatus = summary.status === 'submitting' ? 'queued' : summary.status
+    if (summary.kind === 'video' && summaryStatus === previous.job.status
+      && taskProjectionStamp(summary) === previous.stamp) {
+      const job = structuredClone(previous.job)
+      job.progress = videoTaskProgress(summary)
+      job.elapsedSeconds = Math.max(0, Math.floor((Date.now() - summary.createdAt) / 1000))
+      return job
+    }
+  }
+  const task = await getRuntimeTask(id, signal)
+  signal?.throwIfAborted()
+  const job = taskVideoJob(task)
+  if (lastVideo === previous && task.kind === 'video') {
+    lastVideo = { id, stamp: taskProjectionStamp(task), job: structuredClone(job) }
+  }
+  return job
 }
 function videoRetrySource(task: TaskRecord): VideoBatch['retrySource'] {
   const context = record(task.metadata.context)
@@ -359,7 +412,12 @@ function runtimeResult(draft: TaskRequestDraft, task: TaskRecord): VideoRequestR
     if (context?.retriedTaskId !== source.batchId || JSON.stringify(context.stepIndices) !== JSON.stringify(source.indices.map(index => index - 1)))
       throw new Error('重抽接收记录与原镜头不符，请在任务中心核对')
   }
-  return checkResult(draft, draft.kind === 'video' ? taskVideoJob(task) : taskVideoBatch(task))
+  const result = checkResult(draft, draft.kind === 'video' ? taskVideoJob(task) : taskVideoBatch(task))
+  if ('shots' in result && !source && task.status === 'running' && task.cancelRequestedAt === null
+    && task.recoveryState === 'normal' && !task.upstreamSettled) {
+    lastBatch = { id: task.taskId, stamp: taskProjectionStamp(task), batch: structuredClone(result) }
+  }
+  return result
 }
 function directRequest(draft: TaskRequestDraft) {
   const source = retrySource(draft), field = draft.kind === 'video' ? 'job' as const : 'batch' as const

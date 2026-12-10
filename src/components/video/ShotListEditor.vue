@@ -279,7 +279,7 @@
             </div>
 
             <div class="shot-frame-row">
-              <img v-if="shot.imageUrl" class="shot-frame" :src="shot.imageUrl" alt="本镜首帧" />
+              <img v-if="shot.imageUrl" class="shot-frame" :src="shot.imageUrl" alt="本镜首帧" loading="lazy" decoding="async" />
               <button v-else class="btn btn-ghost" type="button" :disabled="batchActive || submitting" @click="pickFrame(index)">
                 上传首帧（可选 · 锁定本镜构图）
               </button>

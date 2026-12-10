@@ -169,30 +169,54 @@ fn pack(
     emit(&header)?;
     let mut weights = Vec::new();
     let mut scales = Vec::new();
+    // Large projections still write row-major weights, then every row
+    // scale. Only the current row group needs to stay in memory.
+    const PACK_READ_BYTES: usize = 8 << 20;
     for tensor in tensors {
         if cancel.is_cancelled() {
             return None;
         }
-        raw.resize(tensor.bytes, 0);
-        input.read_exact(&mut raw).ok()?;
         let Some((width, bf16)) = tensor.project else {
-            emit(&raw)?;
+            raw.resize(tensor.bytes.min(PACK_READ_BYTES), 0);
+            let mut remaining = tensor.bytes;
+            while remaining > 0 {
+                if cancel.is_cancelled() {
+                    return None;
+                }
+                let size = remaining.min(raw.len());
+                let chunk = &mut raw[..size];
+                input.read_exact(chunk).ok()?;
+                emit(chunk)?;
+                remaining -= size;
+            }
             continue;
         };
-        weights.resize(raw.len() / 2, 0);
-        scales.resize(weights.len() / width * 4, 0);
-        weights
-            .par_chunks_exact_mut(width)
-            .zip(scales.par_chunks_exact_mut(4))
-            .zip(raw.par_chunks_exact(width * 2))
-            .with_min_len(32)
-            .for_each_init(
-                || vec![0.0; width],
-                |scratch, ((row, scale), input)| {
-                    scale.copy_from_slice(&pack_row(input, bf16, scratch, row).to_le_bytes());
-                },
-            );
-        emit(&weights)?;
+        let row_bytes = width * 2;
+        let rows = tensor.bytes / row_bytes;
+        let rows_per_chunk = PACK_READ_BYTES / row_bytes;
+        scales.resize(rows * 4, 0);
+        for first in (0..rows).step_by(rows_per_chunk) {
+            if cancel.is_cancelled() {
+                return None;
+            }
+            let end = (first + rows_per_chunk).min(rows);
+            let count = end - first;
+            raw.resize(count * row_bytes, 0);
+            input.read_exact(&mut raw).ok()?;
+            weights.resize(count * width, 0);
+            weights
+                .par_chunks_exact_mut(width)
+                .zip(scales[first * 4..end * 4].par_chunks_exact_mut(4))
+                .zip(raw.par_chunks_exact(row_bytes))
+                .with_min_len(32)
+                .for_each_init(
+                    || vec![0.0; width],
+                    |scratch, ((row, scale), input)| {
+                        scale.copy_from_slice(&pack_row(input, bf16, scratch, row).to_le_bytes());
+                    },
+                );
+            emit(&weights)?;
+        }
         emit(&scales)?;
         emit(QUANT)?;
     }

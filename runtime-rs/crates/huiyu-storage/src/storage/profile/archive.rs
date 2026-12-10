@@ -9,7 +9,7 @@ pub(in crate::storage) fn decode(db: &Connection, value: Value) -> Result<Value>
     let branches = value["archived"]
         .as_object()
         .ok_or_else(|| invalid("Invalid archive chunk manifest"))?;
-    let mut hashes = Vec::new();
+    let mut uses = HashMap::new();
     for groups in branches.values() {
         for chunks in groups
             .as_array()
@@ -23,10 +23,11 @@ pub(in crate::storage) fn decode(db: &Connection, value: Value) -> Result<Value>
                     .as_str()
                     .filter(|hash| media::valid_hash(hash))
                     .ok_or_else(|| invalid("Invalid archive chunk digest"))?;
-                hashes.push(hash.to_owned());
+                *uses.entry(hash).or_insert(0usize) += 1;
             }
         }
     }
+    let hashes: Vec<_> = uses.keys().copied().collect();
     let mut chunk_map = fetch_chunks(db, &hashes)?;
     let mut archived = serde_json::Map::new();
     for (id, groups) in branches {
@@ -35,7 +36,7 @@ pub(in crate::storage) fn decode(db: &Connection, value: Value) -> Result<Value>
             .as_array()
             .ok_or_else(|| invalid("Invalid archive groups"))?
         {
-            let text = join_cached(&mut chunk_map, chunks)?;
+            let text = join_cached(&mut chunk_map, &mut uses, chunks)?;
             let Value::Array(mut group) = serde_json::from_str(&text)? else {
                 return Err(invalid("Invalid archive messages"));
             };
@@ -43,9 +44,12 @@ pub(in crate::storage) fn decode(db: &Connection, value: Value) -> Result<Value>
         }
         archived.insert(id.clone(), Value::Array(messages));
     }
-    Ok(json!({"version":value["version"],"archived":archived,"revisions":value["revisions"]}))
+    // Move the decoded tree rather than serializing it into another Value.
+    let mut result = json!({"version":value["version"],"archived":null,"revisions":value["revisions"]});
+    result["archived"] = Value::Object(archived);
+    Ok(result)
 }
-fn fetch_chunks(db: &Connection, hashes: &[String]) -> Result<HashMap<String, String>> {
+fn fetch_chunks(db: &Connection, hashes: &[&str]) -> Result<HashMap<String, String>> {
     let mut map = HashMap::with_capacity(hashes.len());
     if hashes.is_empty() {
         return Ok(map);
@@ -66,8 +70,18 @@ fn fetch_chunks(db: &Connection, hashes: &[String]) -> Result<HashMap<String, St
     }
     Ok(map)
 }
-fn join_cached(chunks_map: &mut HashMap<String, String>, chunks: &Value) -> Result<String> {
+fn join_cached(
+    chunks_map: &mut HashMap<String, String>,
+    uses: &mut HashMap<&str, usize>,
+    chunks: &Value,
+) -> Result<String> {
     let mut text = String::new();
+    let missing = || {
+        conflict(
+            "ARCHIVE_CHUNK_MISSING",
+            "Chat archive chunk is missing; retry the save",
+        )
+    };
     for hash in chunks
         .as_array()
         .ok_or_else(|| invalid("Invalid archive chunks"))?
@@ -76,13 +90,20 @@ fn join_cached(chunks_map: &mut HashMap<String, String>, chunks: &Value) -> Resu
             .as_str()
             .filter(|hash| media::valid_hash(hash))
             .ok_or_else(|| invalid("Invalid archive chunk digest"))?;
-        let data = chunks_map.get(hash).ok_or_else(|| {
-            conflict(
-                "ARCHIVE_CHUNK_MISSING",
-                "Chat archive chunk is missing; retry the save",
-            )
-        })?;
-        text.push_str(data);
+        let remaining = uses.get_mut(hash).ok_or_else(missing)?;
+        *remaining -= 1;
+        // Most hashes belong to one group. Drop their raw bytes after the
+        // final use, or move the first piece straight into this group's JSON.
+        if *remaining == 0 {
+            let data = chunks_map.remove(hash).ok_or_else(missing)?;
+            if text.is_empty() {
+                text = data;
+            } else {
+                text.push_str(&data);
+            }
+        } else {
+            text.push_str(chunks_map.get(hash).ok_or_else(missing)?);
+        }
     }
     Ok(text)
 }

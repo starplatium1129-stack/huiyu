@@ -212,6 +212,7 @@ export function useChatConversation(options: ChatConversationOptions) {
     const ownsRequest = () => activeRequest === controller
     const ownsHistory = () => options.storage.branchId(turn.characterId) === turn.branch
       && options.storage.messages(turn.characterId).includes(turn.assistant) && turn.assistant.mid === turnMid
+    const canKeepPartial = () => !disposed && ownsRequest() && ownsHistory()
     const canPresent = () => !disposed && ownsRequest() && options.activeChar.value === turn.characterId
     const checkCurrent = () => {
       if (!ownsRequest() || !ownsHistory()) controller.abort()
@@ -340,7 +341,7 @@ export function useChatConversation(options: ChatConversationOptions) {
             toolResultOrigin: usedTools.size ? toolOrigin : undefined,
             roundMessages, activeConnection: fallbackState.activeConnection, activeFallbackLabel: fallbackState.activeFallbackLabel,
             memories, options, attemptSignal: attemptController.signal, watchdog, tracker, speechState, toolCalls, roundTextStart,
-            buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent,
+            buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent, canKeepPartial,
           })
         } catch (attemptError) {
           const nextCandidate = await resolveChatFallback({

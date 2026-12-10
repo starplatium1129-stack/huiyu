@@ -1,6 +1,7 @@
 import type { ArtworkDerivativeLease } from '../../application/artwork/artworkRepository.ts'
+import { IMAGE_RESULT_RETRY_BYTES, readImageResultBody } from '../../api/imageResultBody'
 import { desktopRuntimeFetch, desktopRuntimeIdentity } from './runtime.ts'
-import { rememberWorkspaceMedia, workspaceMediaAuthority } from './workspaceMediaSource.ts'
+import { assertWorkspaceMediaAuthority, rememberWorkspaceMedia, workspaceMediaAuthority } from './workspaceMediaSource.ts'
 
 // Count keys and strings conservatively as UTF-16, retaining only recent pages.
 const THUMBNAIL_CACHE_LIMIT = 96
@@ -169,26 +170,50 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
   async function fetchImage(id: string, signal: AbortSignal): Promise<Blob | null> {
     signal.throwIfAborted()
     const authority = workspaceMediaAuthority()
-    const response = await desktopRuntimeFetch(`/api/workspace/media/${encodeURIComponent(id)}/content`, { signal })
-    try {
-      if (response.status === 404) return null
-      if (!response.ok) throw new Error('作品原图读取未完成')
-      const totalHeader = response.headers.get('X-Workspace-Media-Total-Bytes')
-      const total = Number(totalHeader)
-      const mime = response.headers.get('X-Workspace-Media-Mime')
-      const hash = response.headers.get('X-Workspace-Media-Sha256')
-      if (!totalHeader || !Number.isSafeInteger(total) || total < 0 || !mime || !hash
-        || response.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error('作品原图信息不完整')
-      const blob = await response.blob()
+    const path = `/api/workspace/media/${encodeURIComponent(id)}/content`
+    let response: Response | undefined
+    const read = async () => {
       signal.throwIfAborted()
-      if (blob.size !== total) throw new Error('作品原图读取未完成')
-      const original = new Blob([blob], { type: mime })
-      rememberWorkspaceMedia(original, { alias: id, sha256: hash, bytes: total, mime }, authority)
+      assertWorkspaceMediaAuthority(authority)
+      response = await desktopRuntimeFetch(path, { signal })
+      if (!response.ok) throw new Error('作品原图读取未完成')
+      return response
+    }
+    const receipt = (result: Response) => {
+      const totalHeader = result.headers.get('X-Workspace-Media-Total-Bytes')
+      const bytes = Number(totalHeader)
+      const mime = result.headers.get('X-Workspace-Media-Mime')
+      const sha256 = result.headers.get('X-Workspace-Media-Sha256')
+      if (!totalHeader || !Number.isSafeInteger(bytes) || bytes < 0 || !mime || !sha256
+        || result.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error('作品原图信息不完整')
+      return { alias: id, sha256, bytes, mime }
+    }
+    try {
+      const initial = await read()
+      const media = receipt(initial)
+      const blob = media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
+        ? await readImageResultBody(initial, signal, async () => {
+            const result = await read()
+            const next = receipt(result)
+            if (next.sha256 !== media.sha256 || next.bytes !== media.bytes || next.mime !== media.mime) {
+              throw new Error('作品原图来源信息不一致，请重新读取')
+            }
+            return result
+          })
+        : await initial.blob()
+      signal.throwIfAborted()
+      if (blob.size !== media.bytes) throw new Error('作品原图读取未完成')
+      const original = blob.type === media.mime ? blob : new Blob([blob], { type: media.mime })
+      rememberWorkspaceMedia(original, media, authority)
       return original
+    } catch (error) {
+      signal.throwIfAborted()
+      if (response?.status === 404) return null
+      throw error
     } finally {
       // An early rejection must release the full stream before its timer and
       // shared-reader entry retire, even when no caller reads the response body.
-      if (!response.bodyUsed) await response.body?.cancel().catch(() => {})
+      if (response && !response.bodyUsed) await response.body?.cancel().catch(() => {})
     }
   }
 

@@ -311,10 +311,8 @@ const rows = computed(() => visible.value.map(task => {
 watch(runtimeResourceIdentity, () => { refreshLinearizer.invalidate(); refreshing.value = false; taskFeedback.value.clear(); expanded.value = ''; discarding.value = '' })
 onScopeDispose(() => { refreshLinearizer.invalidate(); refreshing.value = false })
 const TASK_REFRESH_TIMEOUT_MS = 12_000
-const TASK_ACTION_TIMEOUT_MS = 15_000
 const refreshLinearizer = createLinearizer()
 const refreshQueue = createDeadlockFreeQueue()
-const actionQueue = createDeadlockFreeQueue()
 const taskDateFormatter = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
 const routeFor = (task: TaskSummary) => task.kind === 'keyframe' ? '/studio-projects' : task.kind === 'moss' ? `/prompt-builder?engine=moss&job=${encodeURIComponent(task.taskId)}` : task.kind === 'qwen' ? `/prompt-builder?editor=qwen&job=${encodeURIComponent(task.taskId)}` : task.kind === 'manga' || task.kind === 'lineart' ? '/gallery' : task.kind === 'video' ? `/video-studio?job=${task.taskId}` : task.kind === 'batch' ? `/video-studio?mode=shots&batch=${encodeURIComponent(task.sourceBatchId || task.taskId)}` : '/prompt-builder'
 async function refresh() {
@@ -343,6 +341,9 @@ async function cancelKey(key: string) {
   finally { cancellingKeys.value.delete(key) }
 }
 async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' | 'continue' | 'concat' | 'discard' | 'resolve-webui') {
+  // Reserve only this task's button until the API's own readback deadline.
+  // A slow concat must not delay stopping a different task, and a local
+  // queue timeout would not stop the already-issued mutation.
   if (operations.value.has(task.taskId)) return
   const identity = runtimeResourceIdentity()
   const current = () => runtimeResourceIdentity() === identity
@@ -354,15 +355,15 @@ async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' 
     if (action === 'resolve-webui') {
       assertRuntimeTaskSession(task)
       operations.value.set(task.taskId, action)
-      await actionQueue.enqueue(() => confirmWebuiTaskStopped(task.taskId, task.revision), { timeoutMs: TASK_ACTION_TIMEOUT_MS })
+      await confirmWebuiTaskStopped(task.taskId, task.revision)
       if (current()) feedback.value = '已按你的确认解除占用，可以发起新任务。'
-    } else if (action === 'cancel') await actionQueue.enqueue(() => cancelRuntimeTask(task.taskId), { timeoutMs: TASK_ACTION_TIMEOUT_MS })
+    } else if (action === 'cancel') await cancelRuntimeTask(task.taskId)
     else if (action === 'discard') {
-      await actionQueue.enqueue(() => markRuntimeTask(task.taskId, 'discarded'), { timeoutMs: TASK_ACTION_TIMEOUT_MS })
+      await markRuntimeTask(task.taskId, 'discarded')
       if (current() && expanded.value === task.taskId) expanded.value = ''
       if (current() && discarding.value === task.taskId) discarding.value = ''
     }
-    else await actionQueue.enqueue(() => actOnRuntimeTask(task.taskId, action), { timeoutMs: TASK_ACTION_TIMEOUT_MS })
+    else await actOnRuntimeTask(task.taskId, action)
   }
   catch (error) {
     if (current()) taskFeedback.value.set(task.taskId, action === 'cancel' ? '停止尚未确认。可更新状态或再次请求停止。'

@@ -71,10 +71,9 @@
           <span>{{ chatStatusText }}</span>
         </div>
       </div>
-      <button v-if="localStudio && surface !== 'companion'" type="button" class="btn btn-ghost" @click="openModelStudio">导入或校准模型</button>
       <CharacterStageSettings ref="controlsRef" :companion="surface === 'companion'" :character-id="activeId">
+      <button v-if="localStudio" type="button" class="btn btn-ghost" @click="openModelStudio">外置 Live2D 工作室</button>
       <Anime25DSettings :runtime="anime" />
-      <button v-if="localStudio && surface === 'companion'" type="button" class="btn btn-ghost" @click="openModelStudio">导入或校准模型</button>
       <details class="character-about">
         <StudioDisclosureSummary>关于{{ character.name }}</StudioDisclosureSummary>
         <p class="character-caption">{{ character.caption }}</p>
@@ -151,9 +150,9 @@
     </div>
   </aside>
   <Teleport to="body">
-    <dialog ref="modelStudioDialog" class="model-studio stage-model-studio" aria-label="模型导入与校准"
+    <dialog ref="modelStudioDialog" class="model-studio stage-model-studio" aria-label="外置 Live2D 工作室"
       @cancel.prevent.stop="closeModelStudio" @close="!modelStudioDialog?.open && closeModelStudio()" @click="isBackdropClick($event, modelStudioDialog) && closeModelStudio()">
-      <header class="model-studio-heading"><div><small>LIVE2D</small><h2>模型导入与校准</h2></div><button class="btn btn-ghost" type="button" aria-label="关闭模型工作室" autofocus @click="closeModelStudio"><ArchiveIcon name="close" /></button></header>
+      <header class="model-studio-heading"><div><small>LIVE2D</small><h2>外置 Live2D 工作室</h2></div><button class="btn btn-ghost" type="button" aria-label="关闭模型工作室" autofocus @click="closeModelStudio"><ArchiveIcon name="close" /></button></header>
       <!-- Keep the conditional body separate from its Reka portals in this dialog. -->
       <div class="stage-model-studio-body">
         <AsyncPanel v-if="modelStudioOpen" class="stage-model-studio-panel" :loader="loadModelStudio" label="模型工作室" v-slot="{ component }"><component :is="component" /></AsyncPanel>

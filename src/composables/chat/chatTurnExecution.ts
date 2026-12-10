@@ -356,12 +356,13 @@ export async function streamChatAttempt(params: {
   applyModelWriteback: ReturnType<typeof createChatTurnConnection>['applyModelWriteback']
   checkCurrent: () => void
   canPresent: () => boolean
+  canKeepPartial: () => boolean
 }) {
   const {
     turn, imageUrls, hostMode, useVision, toolsEnabled, museDrawing, japaneseVoice,
     toolResultOrigin, roundMessages, activeConnection, activeFallbackLabel, memories,
     options, attemptSignal, watchdog, tracker, speechState, toolCalls, roundTextStart,
-    buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent,
+    buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent, canKeepPartial,
   } = params
   // DeepSeek V4：思考轮带 tool_calls 时必须回传 reasoning_content
   let roundReasoning = ''
@@ -409,6 +410,7 @@ export async function streamChatAttempt(params: {
     signal: attemptSignal,
   })
 
+  const page = typeof document === 'undefined' ? undefined : document
   let pendingTokens = ''
   let pendingFrame = 0
   let pendingTimer: ReturnType<typeof setTimeout> | undefined
@@ -430,23 +432,33 @@ export async function streamChatAttempt(params: {
     if (canPresent()) options.onThinking?.(null)
     tracker.applyTokenDelta(turn.assistant, delta)
     if (textHasSpeech) speechState.spokenThrough = turn.assistant.content.length
-    if (options.nearBottom()) options.scrollBottom()
+    if (!page?.hidden && options.nearBottom()) options.scrollBottom()
   }
+  const flushScheduledTokens = () => {
+    if (!attemptSignal.aborted && canKeepPartial()) flushPendingTokens()
+  }
+  // Hidden tabs can stop painting while the stream and voice are still active.
   const scheduleTokenFlush = () => {
     if (pendingFrame || pendingTimer !== undefined) return
-    if (typeof requestAnimationFrame === 'function') {
+    if (typeof requestAnimationFrame === 'function' && !page?.hidden) {
       pendingFrame = requestAnimationFrame(() => {
         pendingFrame = 0
-        flushPendingTokens()
+        flushScheduledTokens()
       })
     } else {
       pendingTimer = setTimeout(() => {
         pendingTimer = undefined
-        flushPendingTokens()
+        flushScheduledTokens()
       }, 16)
     }
   }
 
+  const onVisibility = () => {
+    if (!pendingTokens) return
+    cancelPendingSchedule()
+    scheduleTokenFlush()
+  }
+  page?.addEventListener('visibilitychange', onVisibility)
   try {
     await parseNdjsonResponse(response, event => {
       checkCurrent()
@@ -509,8 +521,16 @@ export async function streamChatAttempt(params: {
       pendingTokens += chunk
       scheduleTokenFlush()
     })
+    checkCurrent()
+    attemptSignal.throwIfAborted()
     flushPendingTokens()
+  } catch (error) {
+    // A transport failure may beat the next paint. Keep admitted text for
+    // this history owner, but do not enqueue more audio or announce a mood.
+    if (pendingTokens && canKeepPartial()) tracker.applyTokenDelta(turn.assistant, pendingTokens, false)
+    throw error
   } finally {
+    page?.removeEventListener('visibilitychange', onVisibility)
     cancelPendingSchedule()
   }
 

@@ -392,7 +392,7 @@ async fn run_rust_manga(
         let path = output.with_file_name("manga-rewrite.png");
         let work = super::sd_cpp::manga_rewrite(inner, job, plan, request, files, &path, &execution_cancel);
         tokio::pin!(work);
-        let observation = match tokio::time::timeout(Duration::from_secs(1800), &mut work).await {
+        Some(match tokio::time::timeout(Duration::from_secs(1800), &mut work).await {
             Ok(result) => result?,
             Err(_) => {
                 worker_cancel.cancel();
@@ -401,8 +401,7 @@ async fn run_rust_manga(
                 }
                 return Err(ApiError::new(504, "NATIVE_TIMEOUT", "漫画重绘超时"));
             }
-        };
-        Some((path.clone(), observation))
+        })
     } else {
         None
     };
@@ -412,10 +411,21 @@ async fn run_rust_manga(
         tokio::task::spawn_blocking(move || mask_cache.release()).await.map_err(|_| protocol_error())?;
         inner.native.retire_worker().await?;
     }
-    job.state.lock().await.progress_text = if auto_lines { "正在提取漫画线稿" } else { "正在处理漫画" }.into();
+    {
+        let mut state = job.state.lock().await;
+        if state.status == "running" {
+            state.current_node = Some(if auto_lines { "manga_line_extract" } else { "manga_levels" }.into());
+            state.progress_text = if auto_lines { "正在提取漫画线稿" } else { "正在处理漫画" }.into();
+        }
+    }
+    // Rewriting is complete. Announce actual local processing even when
+    // the native worker passed owned pixels instead of saving an intermediate.
+    job.bump_events();
+    if let Some(hooks) = &job.hooks {
+        hooks.progress_changed();
+    }
     let request = request.clone();
     let mut work = tokio::task::spawn_blocking(move || {
-        let rewritten = rewritten.as_ref().map(|(path, metadata)| (path.as_path(), metadata.clone()));
         super::manga_screen_rs::run_manga_job(&request, |path| keep.open_input(path), rewritten, &line_cache, &models_root, &execution_cancel)
     });
     let observation = match tokio::time::timeout(Duration::from_secs(600), &mut work).await {

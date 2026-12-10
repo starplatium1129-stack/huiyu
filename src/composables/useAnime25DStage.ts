@@ -3,6 +3,7 @@ import { ANIME_EXPRESSIONS, ANIME_MOTIONS } from '@/anime25d/capabilities'
 import type {
   Anime25DCapabilityItem,
   Anime25DModelRecord,
+  IkiBuildResult,
   IkiRuntimeHandle,
   IkiSourceKind,
   LegacyAnime25DRecord,
@@ -112,6 +113,7 @@ export function useAnime25DStage(
   let canvas: HTMLCanvasElement | null = null
   let currentIkiJson = ''
   let mountRequest = 0
+  let pendingImport: AbortController | null = null
   let visible = true
   let onBattery = false
   let currentEmotion = 'neutral'
@@ -220,21 +222,29 @@ export function useAnime25DStage(
     }
   }
 
-  async function upload(file: File): Promise<boolean> {
+  function cancelImport() {
+    if (!pendingImport) return
+    pendingImport.abort()
+    pendingImport = null
+    busy.value = false
+  }
+
+  async function installImport(name: string, load: (signal: AbortSignal) => Promise<IkiBuildResult>): Promise<boolean> {
+    if (busy.value || restoring.value) return false
     const id = characterId()
     const token = ++mountRequest
+    const controller = new AbortController()
+    pendingImport = controller
     busy.value = true
     error.value = ''
-    warnings.value = []
     try {
-      const { importIkiOrPsdFile } = await import('@/anime25d/ikiLoader')
-      const built = await importIkiOrPsdFile(file)
+      const built = await load(controller.signal)
       if (token !== mountRequest || characterId() !== id) return false
 
       const record: Anime25DModelRecord = {
         characterId: id,
         schemaVersion: 3,
-        name: file.name,
+        name,
         sourceKind: built.sourceKind,
         ikiJson: built.serialized,
         layerCount: built.layerCount,
@@ -256,11 +266,30 @@ export function useAnime25DStage(
       }
       return false
     } finally {
-      if (token === mountRequest) busy.value = false
+      if (pendingImport === controller) {
+        pendingImport = null
+        busy.value = false
+      }
     }
   }
 
+  function upload(file: File): Promise<boolean> {
+    return installImport(file.name, async () => {
+      const { importIkiOrPsdFile } = await import('@/anime25d/ikiLoader')
+      return importIkiOrPsdFile(file)
+    })
+  }
+
+  function uploadBananaFolder(files: readonly File[]): Promise<boolean> {
+    const name = files[0]?.webkitRelativePath.split('/')[0] || 'Banana 3 拆件包'
+    return installImport(name, async signal => {
+      const { importBananaRigFolder } = await import('@/anime25d/bananaRigImport')
+      return importBananaRigFolder(files, signal)
+    })
+  }
+
   async function restore(): Promise<void> {
+    cancelImport()
     const id = characterId()
     const token = ++mountRequest
     restoring.value = true
@@ -349,6 +378,7 @@ export function useAnime25DStage(
   }
 
   async function remove(): Promise<void> {
+    cancelImport()
     const id = characterId()
     mountRequest++
     unmountRuntime()
@@ -429,6 +459,7 @@ export function useAnime25DStage(
   })
 
   onBeforeUnmount(() => {
+    cancelImport()
     mountRequest++
     unmountRuntime()
   })
@@ -447,6 +478,7 @@ export function useAnime25DStage(
     expressions,
     motions,
     upload,
+    uploadBananaFolder,
     restore,
     retry,
     remove,

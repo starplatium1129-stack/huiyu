@@ -125,9 +125,29 @@ interface PromptBatchRecipeInput {
   negativePrompt: string
 }
 
+type BatchRecipeSelection = { kind: 'scene' | 'character'; ids: readonly string[] }
+
 /** One detached recipe owns new-batch inputs; it never reads the live editor. */
-export function createPromptBatchRecipe(input: PromptBatchRecipeInput) {
-  const { source: pb, characters, blueprints, scenes = [], sourcePlan, state, profile, negativePrompt } = JSON.parse(JSON.stringify(input)) as PromptBatchRecipeInput
+export function createPromptBatchRecipe(input: PromptBatchRecipeInput, selection: BatchRecipeSelection) {
+  // Freeze only records reachable from the selection or the current editor context.
+  // Filtering preserves catalog order, including the existing duplicate-ID rules.
+  const subject = input.source.subject
+  const sourceBlueprintId = subject.kind === 'popular' ? subject.blueprintId : null
+  const sceneIds = new Set(selection.kind === 'scene' ? selection.ids : [])
+  const blueprintsInScope = input.blueprints.filter(row => row.id === sourceBlueprintId || sceneIds.has(row.id))
+  const scenesInScope = input.scenes?.filter(row => sceneIds.has(row.id))
+  const characterIds = new Set(selection.kind === 'character' ? selection.ids : [])
+  characterIds.add(subject.kind === 'popular' ? subject.characterId : input.source.char)
+  for (const blueprint of blueprintsInScope) if (blueprint.characterId) characterIds.add(blueprint.characterId)
+  for (const scene of scenesInScope ?? []) if (scene.char) characterIds.add(scene.char)
+  const sourceBlueprint = sourceBlueprintId
+    ? input.source.sceneBlueprints.find(row => row.id === sourceBlueprintId) : undefined
+  const { source: pb, characters, blueprints, scenes = [], sourcePlan, state, profile, negativePrompt } =
+    JSON.parse(JSON.stringify({
+      ...input, source: { ...input.source, sceneBlueprints: sourceBlueprint ? [sourceBlueprint] : [] },
+      characters: input.characters.filter(row => characterIds.has(row.id)),
+      blueprints: blueprintsInScope, scenes: scenesInScope,
+    })) as PromptBatchRecipeInput
   const blueprintList = () => blueprints
   const getPopularList = () => characters
   type StyleSnapshot = Pick<HistoryEntry, 'emotion' | 'shot' | 'lighting' | 'composition' | 'colorMood' | 'directorSources'>

@@ -23,19 +23,3 @@ index 136fd8a..c38410e 100644
              set_source_files_properties(src/core/cuda/cute_attention.cu src/core/cuda/i8_projection.cu src/core/cuda/i8_gated_residual.cu src/core/cuda/i8_gemm.cu src/core/cuda/bf16_gemm.cu PROPERTIES
                  INCLUDE_DIRECTORIES "${SD_CUDA_CUTLASS_PATH}/include"
                  COMPILE_OPTIONS "--use_fast_math;--extended-lambda;--expt-relaxed-constexpr")
-diff --git a/src/core/cuda/CMakeLists.txt b/src/core/cuda/CMakeLists.txt
---- a/src/core/cuda/CMakeLists.txt
-+++ b/src/core/cuda/CMakeLists.txt
-@@ -19,7 +19,11 @@ function(sd_cuda_sources VENDOR LANGUAGE)
-     target_link_libraries(${TARGET} PRIVATE ggml)
-     set_target_properties(${TARGET} PROPERTIES POSITION_INDEPENDENT_CODE ON)
-     target_compile_features(${TARGET} PRIVATE cxx_std_17)
--    target_link_libraries(${SD_LIB} PRIVATE ${TARGET})
-+    if(HUIYU_CUDA_EXT AND VENDOR STREQUAL "cuda")
-+        target_link_libraries(${SD_KERNEL_TARGET} PRIVATE ${TARGET})
-+    else()
-+        target_link_libraries(${SD_LIB} PRIVATE ${TARGET})
-+    endif()
-     set(SD_CUDA_TARGET ${TARGET} PARENT_SCOPE)
-     set(SD_CUDA_SOURCES ${SOURCES} PARENT_SCOPE)
- endfunction()

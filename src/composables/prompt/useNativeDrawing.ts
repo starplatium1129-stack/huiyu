@@ -191,7 +191,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     else if (resultRead === 'retry') message = '生成已结束，可重新读取原成片，不会重新生成'
     else if (needsReview) message = state?.error.value || '任务状态待确认，可重新查询原请求'
     return { phase, message, progress: phase === 'running' && state?.progress.value != null ? state.progress.value / 100 : null,
-      previewUrl: phase === 'running' ? task?.runtimeTask?.liveProgress?.previewDataUrl : null,
+      previewUrl: phase === 'running' ? task?.runtimeTask?.liveProgress?.previewDataUrl ?? task?.directPreviewUrl : null,
       needsReview, resultRead,
       completed: phase === 'succeeded' && state?.result.value?.taskId === task?.taskId && !!state?.resultUrl.value, canRetryCancellation: !!stopError, review: () => { void state?.observe() } }
   })

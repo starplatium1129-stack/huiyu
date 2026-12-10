@@ -89,6 +89,7 @@ function makeTask(overrides: Record<string, unknown> = {}) {
     revision: 1,
     createdAt: 1,
     updatedAt: 1,
+    input: { prompt: 'retained recipe' },
     metadata: {},
     resultRefs: [],
     ...overrides,
@@ -142,6 +143,7 @@ test('waitForRuntimeTask streams progress and settles immediately via SSE withou
   assert.deepEqual(seenSteps, [0.5])
   assert.equal(finalTask.status, 'succeeded')
   assert.equal(finalTask.revision, 2)
+  assert.deepEqual(finalTask.input, { prompt: 'retained recipe' })
 })
 
 test('waitForRuntimeTask seamlessly falls back to polling if SSE stream drops early', async (t: TestContext) => {

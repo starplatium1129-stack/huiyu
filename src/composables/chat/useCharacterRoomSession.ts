@@ -318,7 +318,7 @@ export function useCharacterRoomSession(
   const { handleSend, stopEverything, switchCharacter, clearAllMemory } = useCharacterRoomLifecycle({
     route, router, storage, voice, characterStageRef, activeChar, currentCharacter,
     busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, strataVision, currentModel,
-    useHostConfig, hostApiModel, apiConfigured, apiModel, volume, inputText, voiceStatusText,
+    useHostConfig, hostApiModel, apiConfigured, apiModel, inputText, voiceStatusText,
     initialStorage,
     isDisposed: () => disposed,
     markDisposed: () => { disposed = true },

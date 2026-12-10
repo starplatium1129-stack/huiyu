@@ -97,7 +97,7 @@ function toParagraphInlines(text: string): ChatInlineToken[][] {
     .map(part => parseChatInlines(part))
 }
 
-function parseTextLines(segment: string): ChatMessageBlock[] {
+function parseTextLines(segment: string, paragraphBlock: (text: string) => ChatMessageBlock): ChatMessageBlock[] {
   const blocks: ChatMessageBlock[] = []
   const lines = segment.split(/\r?\n/)
   let index = 0
@@ -106,7 +106,7 @@ function parseTextLines(segment: string): ChatMessageBlock[] {
   const flushParagraph = () => {
     const text = paragraphLines.join('\n').trim()
     paragraphLines = []
-    if (text) blocks.push({ type: 'paragraph', inlines: parseChatInlines(text) })
+    if (text) blocks.push(paragraphBlock(text))
   }
 
   while (index < lines.length) {
@@ -161,7 +161,9 @@ function parseTextLines(segment: string): ChatMessageBlock[] {
   return blocks
 }
 
-export function parseChatMessageBlocks(source: string): ChatMessageBlock[] {
+const parseParagraphBlock = (text: string): ChatMessageBlock => ({ type: 'paragraph', inlines: parseChatInlines(text) })
+
+function parseChatMessageBlocks(source: string, paragraphBlock = parseParagraphBlock): ChatMessageBlock[] {
   if (!source) return []
   const blocks: ChatMessageBlock[] = []
   const tagRegex = /<(status|think|thought|details)\b[^>]*>([\s\S]*?)(?:<\/\1>|$)/gi
@@ -169,7 +171,7 @@ export function parseChatMessageBlocks(source: string): ChatMessageBlock[] {
 
   for (const match of source.matchAll(tagRegex)) {
     const start = match.index ?? 0
-    if (start > offset) blocks.push(...parseTextLines(source.slice(offset, start)))
+    if (start > offset) blocks.push(...parseTextLines(source.slice(offset, start), paragraphBlock))
     const tag = match[1].toLowerCase()
     let body = match[2].trim()
     let title = tag === 'status' ? '当前状态' : tag === 'details' ? '展开详情' : '内心思考'
@@ -198,8 +200,29 @@ export function parseChatMessageBlocks(source: string): ChatMessageBlock[] {
     offset = start + match[0].length
   }
 
-  if (offset < source.length) blocks.push(...parseTextLines(source.slice(offset)))
+  if (offset < source.length) blocks.push(...parseTextLines(source.slice(offset), paragraphBlock))
   return blocks
+}
+
+export function createChatMessageParser() {
+  let previous = new Map<string, ChatMessageBlock>()
+  return (text: string, streaming = false) => {
+    // Drop the previous source slices at settlement. Ordinary short bubbles
+    // and historic messages don't need a per-render paragraph cache.
+    if (!streaming || text.length < 512) {
+      previous.clear()
+      return parseChatMessageBlocks(text)
+    }
+    const next = new Map<string, ChatMessageBlock>()
+    const result = parseChatMessageBlocks(text, paragraph => {
+      if (paragraph.length > 1024) return parseParagraphBlock(paragraph)
+      const block = previous.get(paragraph) ?? parseParagraphBlock(paragraph)
+      next.set(paragraph, block)
+      return block
+    })
+    previous = next
+    return result
+  }
 }
 
 export function stripChatMarkupForSpeech(value: string): string {

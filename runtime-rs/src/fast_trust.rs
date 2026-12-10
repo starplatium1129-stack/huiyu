@@ -11,7 +11,7 @@ use std::{
     collections::HashMap,
     ffi::OsStr,
     fs::{self, File},
-    io::{self, Read, Seek, Write},
+    io::{self, BufWriter, Read, Seek, Write},
     path::{Path, PathBuf},
     sync::{LazyLock, Mutex},
     time::{SystemTime, UNIX_EPOCH},
@@ -129,7 +129,13 @@ impl Disk {
         }
         let mac = hex::encode(self.authenticate(&receipts)?.finalize().into_bytes());
         let mut temp = tempfile::NamedTempFile::new_in(self.path.parent().expect("cache parent"))?;
-        serde_json::to_writer(&mut temp, &Document { receipts, mac })?;
+        {
+            // The serializer makes several writes per field. Buffer them before
+            // syncing the signed receipt snapshot under the cache lock.
+            let mut writer = BufWriter::new(&mut temp);
+            serde_json::to_writer(&mut writer, &Document { receipts, mac })?;
+            writer.flush()?;
+        }
         temp.as_file().sync_all()?;
         temp.persist(&self.path).map_err(|error| error.error)?;
         Ok(())

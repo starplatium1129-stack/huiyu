@@ -8,10 +8,10 @@ use super::super::{
 };
 use super::{anima_inpaint, anima_rcas, set_progress, set_stage, upscale};
 use super::leases::{invalid_lora, parse_lora_prompt};
-use super::media::{encode_fast_png, open_still_image, pad_image_gray};
+use super::media::{encode_fast_mask, encode_fast_png, encode_hires_input_file, open_still_image, pad_image_gray};
 use super::server::{
-    CommitTracker, FailureContext, MOSS_STAGED_TTL_SECS, SdCppServer, WeightPlacement,
-    WorkerResponse, accepted_job_path, build_failure, cancel_server_job, cuda_free_bytes, job_error_message,
+    CommitTracker, FailureContext, HttpFailure, MOSS_STAGED_TTL_SECS, SYNC_JSON_LIMIT, SdCppServer, WeightPlacement,
+    WorkerResponse, accepted_job_path, build_failure, cancel_server_job, cuda_free_bytes, encode_worker_json, job_error_message,
     job_poll_path, read_job_preview,
 };
 use crate::error::{ApiError, Result};
@@ -246,11 +246,11 @@ pub(super) fn image_payload(
             payload["cache_option"] = json!(format!("threshold={threshold:.3},start={start:.2},end={end:.2}"));
         }
         if let Some(image) = images.pop() {
-            payload["init_image"] = json!(image);
+            payload["init_image"] = Value::String(image);
             payload["strength"] = data["denoisingStrength"].clone();
         }
     } else if !images.is_empty() {
-        payload["ref_images"] = json!(images);
+        payload["ref_images"] = Value::Array(images.into_iter().map(Value::String).collect());
     }
     if !loras.is_empty() {
         payload["lora"] = json!(loras.iter().map(|lora| -> Result<_> {
@@ -306,11 +306,12 @@ pub(super) async fn execute_image(
     let cancel_img = cancel.clone();
     let clipseg = inner.native.clipseg.clone();
     let use_worker = server.uses_worker();
-    let (refs, mut composite, raw_input, raw_refs) = tokio::task::spawn_blocking(move || -> Result<_> {
+    let (refs, mut composite, raw_input, raw_refs, encoded_mask) = tokio::task::spawn_blocking(move || -> Result<_> {
         let mut encoded = Vec::with_capacity(source_paths.len());
         let mut raw_input = None;
         let mut raw_refs = Vec::new();
         let mut composite = None;
+        let mut encoded_mask = None;
         for (index, source) in source_paths.into_iter().enumerate() {
             if cancel_img.is_cancelled() {
                 return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
@@ -318,7 +319,7 @@ pub(super) async fn execute_image(
             let image = open_still_image(&source)?;
             if index == 0 && inpaint_mode.is_some() {
                 let source_dimensions = (image.width(), image.height());
-                let reference = DynamicImage::ImageRgb8(anima_inpaint::fit_reference(&image, size));
+                let reference = DynamicImage::ImageRgb8(anima_inpaint::fit_reference(image, size, &cancel_img)?);
                 let mask = if let Some(path) = manual.as_deref() {
                     anima_inpaint::manual_mask(open_still_image(path)?, source_dimensions, size, grow, &cancel_img)?
                 } else {
@@ -329,11 +330,15 @@ pub(super) async fn execute_image(
                     )?
                 };
                 if !use_worker { encoded.push(encode_fast_png(&reference)?); }
-                composite = Some(Arc::new(anima_inpaint::Composite::new(reference.into_rgb8(), mask)?));
+                let prepared = anima_inpaint::Composite::new(reference.into_rgb8(), mask)?;
+                if !use_worker {
+                    encoded_mask = Some(encode_fast_mask(&prepared.mask)?);
+                }
+                composite = Some(Arc::new(prepared));
                 continue;
             }
             let prepared = if h3_image {
-                pad_image_gray(&image, 1024, 1024)
+                pad_image_gray(image, 1024, 1024, &cancel_img)?
             } else {
                 image
             };
@@ -348,7 +353,7 @@ pub(super) async fn execute_image(
                 encoded.push(encode_fast_png(&prepared)?);
             }
         }
-        Ok((encoded, composite, raw_input, raw_refs))
+        Ok((encoded, composite, raw_input, raw_refs, encoded_mask))
     })
     .await
     .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "关键帧参考图预处理失败"))??;
@@ -374,8 +379,8 @@ pub(super) async fn execute_image(
         #[cfg(not(windows))]
         unreachable!()
     } else {
-        if let Some(composite) = &composite {
-            payload["mask_image"] = json!(encode_fast_png(&DynamicImage::ImageLuma8(composite.mask.clone()))?);
+        if let Some(mask) = encoded_mask {
+            payload["mask_image"] = Value::String(mask);
         }
         let mut pixel_only = false;
         let hires_observation = if hires {
@@ -390,7 +395,7 @@ pub(super) async fn execute_image(
             } else {
                 let base = output.with_file_name("hires-base.png");
                 let base_style = composite.clone().map_or(ImagePassOutput::Original, ImagePassOutput::CompositeAnima);
-                execute_image_pass(server, job, &payload, Some(&base), base_style, cancel).await?;
+                execute_image_pass(server, job, &mut payload, Some(&base), base_style, cancel).await?;
                 if let Some(model) = request["upscaleModelPath"].as_str() {
                     observation["upscale"] = upscale::run_esrgan_upscale(inner, job, upscale::UpscaleRequest {
                         model: Path::new(model), source: &base, output: &resized, target, moss_scale: None, source_dimensions: None,
@@ -401,18 +406,19 @@ pub(super) async fn execute_image(
                 None
             };
             if !pixel_only {
-                payload["init_image"] = json!(match init {
+                payload["init_image"] = Value::String(match init {
                     Some(encoded) => encoded,
-                    None => B64.encode(tokio::fs::read(&resized).await?),
+                    None => encode_hires_input_file(resized, cancel).await?,
                 });
                 if let Some(base_composite) = composite.take() {
+                    let token = cancel.clone();
                     let resized = tokio::task::spawn_blocking(move || -> Result<_> {
-                        let next = base_composite.resized(target);
-                        let encoded = encode_fast_png(&DynamicImage::ImageLuma8(next.mask.clone()))?;
+                        let next = base_composite.resized(target, &token)?;
+                        let encoded = encode_fast_mask(&next.mask)?;
                         Ok((Arc::new(next), encoded))
                     }).await.map_err(|_| protocol_error())??;
                     composite = Some(resized.0);
-                    payload["mask_image"] = json!(resized.1);
+                    payload["mask_image"] = Value::String(resized.1);
                 }
                 configure_anima_refinement(&mut payload, data, target, untile_anima);
             }
@@ -443,7 +449,7 @@ pub(super) async fn execute_image(
             set_stage(job, "saving").await;
             None
         } else {
-            execute_image_pass(server, job, &payload, (!buffer_png).then_some(output), output_style, cancel).await?
+            execute_image_pass(server, job, &mut payload, (!buffer_png).then_some(output), output_style, cancel).await?
         };
 
         (hires_observation, sharpening, png)
@@ -581,47 +587,49 @@ pub(super) fn escape_moss_literal_prompt(prompt: &str) -> String {
     out
 }
 
-/// Fast (<1 ms) strided RGB detector for catastrophic neon-green high-TV corruption caused by
-/// rare upstream ggml-cuda fusion blowups during Qwen3.5-9B text encoding on MOSS.
+/// Detect catastrophic neon-green output; only candidates passing both color
+/// gates need neighboring-pixel reads for the total-variation check.
 pub(super) fn moss_rgb_corrupted(rgb: &image::RgbImage) -> bool {
     let (w, h) = rgb.dimensions();
     if w < 16 || h < 16 {
         return false;
     }
     let stride = 4usize;
-    let mut samples = 0u64;
+    let samples = u64::from((w - 1).div_ceil(stride as u32)) * u64::from((h - 1).div_ceil(stride as u32));
     let mut neon_green = 0u64;
     let mut clipped = 0u64;
-    let mut tv_sum = 0u64;
-    let mut tv_pairs = 0u64;
     for y in (0..h - 1).step_by(stride) {
         for x in (0..w - 1).step_by(stride) {
             let [r, g, b] = rgb.get_pixel(x, y).0;
-            samples += 1;
             if g >= 180 && g >= r.saturating_add(60) && g >= b.saturating_add(60) {
                 neon_green += 1;
             }
             if r >= 250 || g >= 250 || b >= 250 {
                 clipped += 1;
             }
+        }
+    }
+    if (neon_green as f64 / samples as f64) < 0.12 || (clipped as f64 / samples as f64) < 0.15 {
+        return false;
+    }
+    let mut tv_sum = 0u64;
+    for y in (0..h - 1).step_by(stride) {
+        for x in (0..w - 1).step_by(stride) {
+            let [r, g, b] = rgb.get_pixel(x, y).0;
             let [rx, gx, bx] = rgb.get_pixel(x + 1, y).0;
             let [ry, gy, by] = rgb.get_pixel(x, y + 1).0;
             tv_sum += (r.abs_diff(rx) as u64 + g.abs_diff(gx) as u64 + b.abs_diff(bx) as u64)
                 + (r.abs_diff(ry) as u64 + g.abs_diff(gy) as u64 + b.abs_diff(by) as u64);
-            tv_pairs += 6;
         }
     }
-    if samples == 0 || tv_pairs == 0 {
-        return false;
-    }
-    let neon_green_ratio = neon_green as f64 / samples as f64;
-    let clip_ratio = clipped as f64 / samples as f64;
-    let mean_tv = tv_sum as f64 / tv_pairs as f64;
-    neon_green_ratio >= 0.12 && clip_ratio >= 0.15 && mean_tv >= 12.0
+    tv_sum as f64 / (samples * 6) as f64 >= 12.0
 }
 
 pub(super) fn moss_output_corrupted(image: &DynamicImage) -> bool {
-    moss_rgb_corrupted(&image.to_rgb8())
+    match image.as_rgb8() {
+        Some(rgb) => moss_rgb_corrupted(rgb),
+        None => moss_rgb_corrupted(&image.to_rgb8()),
+    }
 }
 
 pub(super) enum ImagePassOutput {
@@ -631,10 +639,56 @@ pub(super) enum ImagePassOutput {
     CompositeAnima(Arc<anima_inpaint::Composite>),
 }
 
+async fn encode_image_http_body(payload: &mut Value) -> std::result::Result<Vec<u8>, HttpFailure> {
+    let data_size = [
+        payload["init_image"].as_str(),
+        payload["mask_image"].as_str(),
+    ].into_iter().flatten()
+        .chain(payload["ref_images"].as_array().into_iter().flatten().filter_map(Value::as_str))
+        .fold(0usize, |size, image| size.saturating_add(image.len()));
+    if data_size <= SYNC_JSON_LIMIT {
+        return encode_worker_json(payload);
+    }
+    // Move large reference data to the blocking worker, rather than cloning
+    // it to leave the async thread available to stop or observe other jobs.
+    // A dropped attempt discards its payload; a successful first pass can reuse it.
+    let original = std::mem::take(payload);
+    let (original, body) = tokio::task::spawn_blocking(move || {
+        let body = encode_worker_json(&original);
+        (original, body)
+    }).await.map_err(|_| HttpFailure::Protocol("图片请求编码未完成".into()))?;
+    *payload = original;
+    body
+}
+
+async fn decode_completed_image(mut state: Value) -> Result<Vec<u8>> {
+    let encoded = state.get_mut("result")
+        .and_then(|result| result.get_mut("images"))
+        .and_then(|images| images.get_mut(0))
+        .and_then(|image| image.get_mut("b64_json"))
+        .map(Value::take);
+    let Some(Value::String(encoded)) = encoded else {
+        return Err(protocol_error());
+    };
+    if encoded.len() > output::MAX_PNG_BYTES.div_ceil(3) * 4 {
+        return Err(protocol_error());
+    }
+    drop(state);
+    let large = encoded.len() > SYNC_JSON_LIMIT;
+    let decode = move || B64.decode(encoded).map_err(|_| protocol_error());
+    // Older HTTP runners return Base64 instead of a binary PNG. Move the
+    // existing string, leaving the async executor free to process other jobs.
+    if large {
+        tokio::task::spawn_blocking(decode).await.map_err(|_| protocol_error())?
+    } else {
+        decode()
+    }
+}
+
 pub(super) async fn execute_image_pass(
     server: &mut SdCppServer,
     job: &Arc<Job>,
-    payload: &Value,
+    payload: &mut Value,
     output: Option<&Path>,
     output_style: ImagePassOutput,
     cancel: &CancellationToken,
@@ -660,7 +714,11 @@ pub(super) async fn execute_image_pass(
     let accepted = match tokio::select! {
         biased;
         _ = cancel.cancelled() => return Err(closed()),
-        result = server.request_json(reqwest::Method::POST, "/sdcpp/v1/img_gen", Some(payload), Duration::from_secs(40)) => result,
+        result = async {
+            let body = encode_image_http_body(payload).await?;
+            server.request(reqwest::Method::POST, "/sdcpp/v1/img_gen", Some(body), Duration::from_secs(40))
+                .await?.into_json()
+        } => result,
     } {
         Ok(val) => val,
         Err(failure) => {
@@ -757,10 +815,7 @@ pub(super) async fn execute_image_pass(
             }
             match state["status"].as_str() {
                 Some("completed") => {
-                    let b64 = state["result"]["images"][0]["b64_json"].as_str()
-                        .filter(|data| data.len() <= output::MAX_PNG_BYTES.div_ceil(3) * 4)
-                        .ok_or_else(protocol_error)?;
-                    return Ok((B64.decode(b64).map_err(|_| protocol_error())?, "sd-cpp-base64", false));
+                    return Ok((decode_completed_image(state).await?, "sd-cpp-base64", false));
                 }
                 Some("failed" | "cancelled") => {
                     let err_detail = job_error_message(&state);

@@ -52,13 +52,19 @@ export function resampleTo16k(input: Float32Array, srcRate: number): Float32Arra
   return out
 }
 
+interface PcmPacket {
+  bytes: Uint8Array<ArrayBuffer>
+  previousLow: number | null
+  samples: number
+}
+
 /** One PCM request owns its decoder, playback nodes and cancellation. */
 export class VoicePcmStream {
   private abort = new AbortController()
   private task: Promise<Blob> | null = null
   private rate = 48000
   private parts: ArrayBuffer[] = []
-  private buffers: Float32Array[] = []
+  private packets: PcmPacket[] = []
   private sources = new Set<AudioBufferSourceNode>()
   private context: AudioContext | null = null
   private destination: AudioNode | null = null
@@ -114,16 +120,15 @@ export class VoicePcmStream {
           if (!value?.length) continue
           bytes += value.length
           if (bytes > 128 * 1024 * 1024) throw new Error('语音分片超过播放上限')
-          this.parts.push(Uint8Array.from(value).buffer)
-          const raw: Uint8Array<ArrayBuffer> = new Uint8Array(value.length + (tail === null ? 0 : 1))
-          if (tail === null) raw.set(value)
-          else { raw[0] = tail; raw.set(value, 1) }
-          const length: number = raw.length - raw.length % 2
-          tail = length === raw.length ? null : raw[length]!
-          const view = new DataView(raw.buffer, 0, length)
-          const samples = new Float32Array(length / 2)
-          for (let i = 0; i < samples.length; i++) samples[i] = view.getInt16(i * 2, true) / 32768
-          if (samples.length) { this.buffers.push(samples); this.schedule() }
+          // One owned PCM chunk serves both replay and pending playback. Decode
+          // into the actual AudioBuffer only when the graph can schedule it.
+          const pcm = Uint8Array.from(value)
+          this.parts.push(pcm.buffer)
+          const length: number = pcm.length + Number(tail !== null)
+          const samples = Math.floor(length / 2)
+          if (samples) this.packets.push({ bytes: pcm, previousLow: tail, samples })
+          tail = length % 2 ? pcm[pcm.length - 1]! : null
+          if (samples) this.schedule()
         }
       } finally {
         await reader.cancel().catch(() => {})
@@ -165,10 +170,20 @@ export class VoicePcmStream {
 
   private schedule() {
     if (!this.context || !this.destination || this.context.state !== 'running' || this.cancelled) return
-    while (this.buffers.length) {
-      const samples = this.buffers.shift()!
-      const buffer = this.context.createBuffer(1, samples.length, this.rate)
-      buffer.getChannelData(0).set(samples)
+    while (this.packets.length) {
+      const { bytes, previousLow, samples } = this.packets.shift()!
+      const buffer = this.context.createBuffer(1, samples, this.rate)
+      const output = buffer.getChannelData(0)
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+      let next = 0, offset = 0
+      if (previousLow !== null) {
+        const raw = previousLow | (bytes[0]! << 8)
+        output[next++] = (raw < 0x8000 ? raw : raw - 0x10000) / 32768
+        offset = 1
+      }
+      for (; next < output.length; next++, offset += 2) {
+        output[next] = view.getInt16(offset, true) / 32768
+      }
       const source = this.context.createBufferSource()
       this.sources.add(source)
       source.buffer = buffer
@@ -176,7 +191,10 @@ export class VoicePcmStream {
       source.onended = () => {
         source.disconnect(); this.sources.delete(source); this.finishIfIdle()
       }
-      this.nextTime = Math.max(this.nextTime, this.context.currentTime + .02)
+      const now = this.context.currentTime
+      // Add scheduling lead only at startup or after a real underrun. Adding
+      // it to a still-queued seam inserts silence between valid PCM samples.
+      if (!this.started || this.nextTime < now) this.nextTime = now + .02
       source.start(this.nextTime)
       this.nextTime += buffer.duration
       if (!this.started) { this.started = true; this.onStarted?.() }
@@ -185,7 +203,7 @@ export class VoicePcmStream {
   }
 
   private finishIfIdle() {
-    if (this.complete && !this.buffers.length && !this.sources.size) this.finishPlayback()
+    if (this.complete && !this.packets.length && !this.sources.size) this.finishPlayback()
   }
 
   private finishPlayback() {
@@ -211,7 +229,7 @@ export class VoicePcmStream {
       try { source.stop() } catch {}
       source.disconnect()
     }
-    this.sources.clear(); this.buffers = []; this.parts = []
+    this.sources.clear(); this.packets = []; this.parts = []
     this.finishPlayback()
   }
 

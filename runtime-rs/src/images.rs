@@ -90,6 +90,9 @@ impl Service {
     pub(crate) fn native_engine(&self) -> Arc<generation::native::Engine> {
         self.backend.native_engine()
     }
+    pub(crate) fn native_bootstrap(&self) -> generation::NativeBootstrap {
+        self.backend.native_bootstrap()
+    }
     pub(crate) fn native_gpu_owned(&self) -> bool {
         self.backend.native_engine().owns_gpu()
     }
@@ -333,6 +336,30 @@ impl Service {
         }
         self.backend.image_job(id, owner, family).await
     }
+    pub(crate) async fn get_delivery(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
+        if self.remote.is_some() {
+            return self.get_job(id, owner, family).await;
+        }
+        self.backend.image_delivery(id, owner, family).await
+    }
+    pub(crate) async fn live_progress(&self, id: &str, owner: &str, family: &str) -> Option<Value> {
+        let Some(remote) = &self.remote else {
+            return self.backend.live_progress(id, owner, Some(family)).await;
+        };
+        // The remote API still exposes the full snapshot. Keep compatibility
+        // with already-deployed clients and scope the same authenticated read.
+        let snapshot = remote.job(id, owner, family, &self.shutdown).await.ok()?;
+        if snapshot["status"] != "running" || snapshot["unknown"] == true {
+            return None;
+        }
+        Some(json!({
+            "value": snapshot["progress"].as_f64().filter(|value| value.is_finite()).map(|value| value.clamp(0., 1.)),
+            "message": snapshot["progressText"].as_str().unwrap_or(""),
+            "currentNode": snapshot["currentNode"].as_str(),
+            "previewDataUrl": snapshot["previewDataUrl"].as_str(),
+            "elapsedSeconds": snapshot["elapsedSeconds"].as_u64().unwrap_or(0),
+        }))
+    }
     pub(crate) async fn subscribe_job(
         &self,
         id: &str,
@@ -346,15 +373,17 @@ impl Service {
             self.backend.subscribe_image_job(id, owner, family).await?,
         ))
     }
-    pub(crate) async fn get_jobs_batch(
+    pub(crate) async fn get_delivery_batch(
         &self,
         items: &[(String, String)],
         owner: &str,
-    ) -> Result<Option<HashMap<String, Result<Value>>>> {
+    ) -> Result<Option<HashMap<(String, String), Result<Value>>>> {
         if self.remote.is_some() {
             return Ok(None);
         }
-        Ok(Some(self.backend.image_jobs_batch(items, owner).await?))
+        Ok(Some(
+            self.backend.image_delivery_batch(items, owner).await?,
+        ))
     }
     pub async fn query(&self, id: &str, owner: &str, family: &str) -> Result<Observation> {
         self.query_with_receipt(id, owner, family, None).await

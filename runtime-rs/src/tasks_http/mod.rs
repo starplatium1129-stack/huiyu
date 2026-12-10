@@ -190,16 +190,15 @@ async fn perform(
         && (reading || *method == Method::POST)
         && let Some(runtime) = &state.tasks
     {
+        // Old results can recover in the background. Acceptance still checks
+        // unresolved provider ownership in the workspace transaction.
+        runtime
+            .start_recovery(storage.clone(), session.principal_id.clone())
+            .map_err(|error| if reading { error } else { error.not_accepted() })?;
         if reading {
-            runtime.start_recovery(storage.clone(), session.principal_id.clone())?;
             runtime
                 .recover_image_batches(&storage, &session.principal_id)
                 .await?;
-        } else {
-            runtime
-                .ensure_recovered(&storage, &session.principal_id)
-                .await
-                .map_err(ApiError::not_accepted)?;
         }
     }
     if !reading {

@@ -59,7 +59,7 @@ class Session:
             self.emit("progress", stage=stage, index=index, total=total, value=update[-1])
             self.last = update
 
-    def run(self, args, cwd, progress=None, ffmpeg=False, tick=None):
+    def run(self, args, cwd, progress=None, ffmpeg=False, tick=None, report_frames=False):
         import subprocess
         import tempfile
         self.check()
@@ -100,7 +100,7 @@ class Session:
                     reason = errors.read().decode("utf-8", "replace").strip()
                     raise ExportError("STUDIO_EXPORT_TOOL_FAILED", f"{Path(args[0]).name} 退出（{process.returncode}）。{reason}")
                 if ffmpeg:
-                    return b""
+                    return _decoded_frames(output) if report_frames else b""
                 if output.stat().st_size > 4 * 1024 * 1024:
                     raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "媒体探针结果过大。")
                 return output.read_bytes()
@@ -110,6 +110,26 @@ class Session:
                     process.wait()
                 out.close()
                 output.unlink(missing_ok=True)
+
+
+def _decoded_frames(report):
+    # The tool writes this progress file itself. Read only the last block so
+    # long exports don't retain their entire progress log.
+    budget = 16 * 1024
+    with report.open("rb") as stream:
+        length = stream.seek(0, 2)
+        stream.seek(max(0, length - budget))
+        lines = stream.read(budget).splitlines()
+    if not lines or lines[-1].strip() != b"progress=end":
+        return None
+    for line in reversed(lines[:-1]):
+        key, _, value = line.strip().partition(b"=")
+        if key == b"progress":
+            break
+        if key == b"frame":
+            frames = value.strip()
+            return int(frames) if len(frames) <= 12 and frames.isdigit() else None
+    return None
 
 
 def binaries():
@@ -476,22 +496,31 @@ def staged_audio(session, tools, work, clip, i, samples):
 
 
 def verify(session, tools, work, output, size, fps, frames, duration, audio, on_progress):
-    # ffprobe counts decoded pictures; FFmpeg also rejects damaged audio/video
-    # packets and decoder errors, including failures at the very end of a file.
-    tracks = probe(session, tools, output, work, count=True)
+    # FFprobe reads track metadata. The strict full decode below also counts
+    # its passthrough video frames, including the tail, in a single pass.
+    tracks = probe(session, tools, output, work)
     videos, audios = video_streams(tracks), audio_streams(tracks)
     if len(videos) != 1 or len(audios) != int(audio):
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "导出视频或音轨数量与分镜清单不一致。")
     v = videos[0]
     measured = length(v)
-    if ((v.get("width"), v.get("height")) != size or str(v.get("nb_read_frames")) != str(frames)
+    if ((v.get("width"), v.get("height")) != size
             or abs(float(rate(v) - fps)) > .05 or abs(measured-duration) > 1/fps):
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的实际画幅、帧数、帧率或时长与冻结时间线不一致。")
     if audios and abs(length(audios[0]) - duration) > max(_frac(1024, 48000), 1/fps):
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的音轨时长与视频时间线不一致。")
-    session.run([tools[0], *MEDIA, "-err_detect", "explode", "-i", str(output), "-map", "0:v:0",
-                 "-map", "0:a:0?", "-f", "null", "-"], work, ffmpeg=True,
-                progress=lambda sec: on_progress(min(1, sec / float(duration))))
+    decoded = session.run(
+        [tools[0], *MEDIA, "-err_detect", "explode", "-i", str(output), "-map", f"0:{v['index']}",
+         "-map", "0:a:0?", "-vsync", "0", "-f", "null", "-"],
+        work, ffmpeg=True, progress=lambda sec: on_progress(min(1, sec / float(duration))), report_frames=True,
+    )
+    if decoded is None:
+        # Older tools may omit a terminal counter. They must still pass strict
+        # decoding, and the original frame-count probe remains authoritative.
+        counted = video_streams(probe(session, tools, output, work, count=True))
+        decoded = counted[0].get("nb_read_frames") if len(counted) == 1 else None
+    if str(decoded) != str(frames):
+        raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的实际画幅、帧数、帧率或时长与冻结时间线不一致。")
     return {"width": size[0], "height": size[1], "frames": frames, "fps": float(fps),
             "frameRate": str(fps), "duration": float(measured), "hasAudio": bool(audios),
             "videoCodec": v["codec_name"], "audioCodec": audios[0]["codec_name"] if audios else None}

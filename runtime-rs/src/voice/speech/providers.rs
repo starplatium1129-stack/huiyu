@@ -10,7 +10,7 @@ impl Speech {
         permit: &Permit,
         deadline: Deadline,
         synthesize: bool,
-    ) -> Result<Bytes> {
+    ) -> Result<Vec<u8>> {
         self.voxcpm.retire().await?;
         let audio = self
             .native

@@ -22,17 +22,17 @@
       <AnimatedSelection />
       <button class="gallery-filter" :class="{ active: !albumsOpen && !favoriteOnly && !trashMode && !projectFilter && !characterFilter }" type="button"
         :aria-pressed="!albumsOpen && !favoriteOnly && !trashMode && !projectFilter && !characterFilter" @click="trashMode && toggleTrashMode(); showAllWorks()">全部作品</button>
-      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('characters')"><ArchiveIcon name="character" />按角色 <span>{{ characterAlbums.length }}</span></button>
-      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('albums')"><ArchiveIcon name="book" />按画册 <span>{{ albums.length }}</span></button>
+      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('characters')"><ArchiveIcon name="character" />按角色 <span>{{ galleryDirectoryPending ? "…" : characterAlbums.length }}</span></button>
+      <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('albums')"><ArchiveIcon name="book" />按画册 <span>{{ galleryDirectoryPending ? "…" : albums.length }}</span></button>
       <button v-show="!albumsOpen" class="gallery-filter" :class="{ active: favoriteOnly && !trashMode }" type="button" :aria-pressed="favoriteOnly && !trashMode" @click="favoriteOnly = trashMode || !favoriteOnly; trashMode && toggleTrashMode()">
-        <ArchiveIcon name="love" /> 收藏 {{ favoriteCount }}{{ galleryIndexLoading ? '+' : '' }}
+        <ArchiveIcon name="love" /> 收藏 {{ galleryDirectoryPending ? "…" : favoriteCount }}{{ galleryIndexLoading && !galleryDirectoryPending ? '+' : '' }}
       </button>
       </div>
       <StudioSearch v-show="!albumsOpen && !trashMode" v-model="searchQuery" class="gallery-search-field" label="搜索作品" placeholder="搜索场景、角色、标签…" />
       <GalleryRefinement v-if="!trashMode" v-show="!albumsOpen" ref="refinement"
         :filters="filterSnapshot" :projects="projectOptions" :characters="characterOptions" :tags="tagOptions"
         :generation-options="generationOptions" :smart-rule="currentSmartRule" :character-name="characterName"
-        :disabled="galleryLoading || !!galleryError || saving" :project-unavailable="projectUnavailable"
+        :directory-loading="galleryDirectoryPending" :disabled="galleryLoading || !!galleryError || saving" :project-unavailable="projectUnavailable"
         @apply="applyFilterSnapshot" @reset="resetGalleryFilters" @save="newSmartAlbum" @edit="editSmartAlbum(projectFilter)" />
     </div>
     <div v-show="albumsOpen" v-content-motion:up.defer="albumsOpen && albumSection" ref="albumRoot" class="gallery-album-overview" tabindex="-1">
@@ -386,7 +386,7 @@ const {
   projectUnavailable, closeBtn, viewerEl, infoEl, infoToggleBtn, infoCloseBtn, sentinelEl, shellEl,
   countLabel, searchQuery, favoriteOnly, favoriteCount, projectFilter, projects, selectMode,
   toggleSelectMode, trashMode, toggleTrashMode, trashItems, selectedIds, visible, visibleTotal,
-  libraryTotal, compareSelected, selectAllVisible, allVisibleSelected, bulkDeleting, bulkDelete,
+  libraryTotal, galleryDirectoryPending, compareSelected, selectAllVisible, allVisibleSelected, bulkDeleting, bulkDelete,
   compareOpen, compareItems, closeComparison, loadGalleryStorage, trashBusy, restoreTrashItem,
   clearTrash, trashClearing, trashLoading, trashError, loadTrash, galleryLoading, galleryIndexLoading,
   galleryError, canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage,

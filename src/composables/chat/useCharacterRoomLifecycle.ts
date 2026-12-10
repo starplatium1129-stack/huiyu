@@ -197,7 +197,17 @@ export function useCharacterStageSync(options: {
     return resolvedVoice === config.voice ? config : { ...config, voice: resolvedVoice }
   })
 
+  // The room can be used before chat storage finishes loading. Hydrate the
+  // playback value, but never replace an edit made during that wait.
+  let volumeEdited = false
+  watch(() => storage.state.settings.volume, savedVolume => {
+    if (volumeEdited) return
+    volume.value = savedVolume
+    voice.setVolume(savedVolume / 100)
+  }, { immediate: true })
+
   function onVolumeChange() {
+    volumeEdited = true
     voice.setVolume(volume.value / 100)
     storage.setVolume(volume.value)
   }
@@ -236,7 +246,6 @@ export function useCharacterRoomLifecycle(options: {
   hostApiModel: Ref<string>
   apiConfigured: ComputedRef<boolean>
   apiModel: Ref<string>
-  volume: Ref<number>
   inputText: Ref<string>
   voiceStatusText: Ref<string>
   initialStorage: Promise<void>
@@ -262,7 +271,7 @@ export function useCharacterRoomLifecycle(options: {
   const {
     route, router, storage, voice, characterStageRef, activeChar, currentCharacter,
     busy, resettingChat, chatMutationBusy, storyBusy, chatReady, chatProvider, strataVision, currentModel,
-    useHostConfig, hostApiModel, apiConfigured, apiModel, volume, inputText, voiceStatusText,
+    useHostConfig, hostApiModel, apiConfigured, apiModel, inputText, voiceStatusText,
     initialStorage, isDisposed, markDisposed, clearErrorTimer, setError, setChatStatus,
     sendMessage, abortCurrentRequest, stopConversation, cancelStoryAction, clearDraftInput,
     resetMemoryState, forgetSuperseded, updateVoiceCapability, refreshVoiceStatus,
@@ -392,7 +401,6 @@ export function useCharacterRoomLifecycle(options: {
         )
       }
     }
-    voice.setVolume(volume.value / 100)
     stopStatusVisibility = observeWindowVisibility(value => { statusVisible = value; statusPolling.sync() })
     statusPolling.start()
   })

@@ -45,6 +45,10 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
 | 查看成图缩略图 | `GET /api/muse/preview/batch/{batchKey}`<br>`GET /api/muse/gallery/{id}/preview` | 只读 JPEG/WebP 缩略图，返回 Base64 `data` 和原图校验信息。批次可传 `item`（从 1 开始），作品可传 `idType`（`string`/`number`）。 |
 | 队列与恢复 | `GET /api/muse/queue`<br>`GET /api/muse/jobs` | 查排队；按 `since` / `nextBefore` / `agent` / `status` 找回近期单图或批次 |
 
+历史查询先按所有者和时间分别读取单图、批次的当页编号，再加载该页配方；沿原游标翻页的排序不变。
+
+多项批次的状态返回每张图的交付字段（含原图 URL、字节数和 SHA-256），不读取完整配方或实时预览；单项批次仍附完整 `job`。中转按任务编号查询某一张图时，只更新这一张的交付状态，不因查询而重新搬运同批其他原图；整批查询与自动收图不变。批次成图缩略图使用上表的专用接口。 CLI 并发取原图时按字节范围写入临时文件，再统一校验和发布；某个范围失败会先停止同一轮下载，再按既有规则续取。
+
 - **目录默认配方**：支持 `anima-miaomiao-v1.6`（默认）、`moss-miaomiao-base-v1.0`、`moss-miaomiao-base-v1.1` 及 `krea2-turbo` / `krea2-raw`（动态编译英文自然语言配方并支持 `styleLoraId`，以本机已安装版本为准）。
 - **1–5 人多角色混搭同框（`cast` / `interaction` / `formation`）**：`POST /api/muse/jobs` 、`POST /api/muse/jobs/preview` 和 `POST /api/muse/batches` 支持传 `cast` 数组（1–5 项，每项可传字符串简写 `"角色ID[:服装ID|=自定义服装|none][:动作]"` 或对象 `{characterId?, name?, appearance?, gender?, outfitId?, outfitPrompt?, outfitExplicit?, action?, bbox?}`），其中 `outfitPrompt` 可自由写睡衣/换装/剧情装（替换官方默认服），`outfitId: "none"` 可清空默认服，`action` 支持 ≤600 字，MOSS 支持归一化 `bbox` 自定义叠框；顶层 `interaction`（≤1000 字）描述角色间对视、牵手、共用物品等关系；`formation` 支持 `row` / `close` / `staggered`（2–3 人带 `interaction` 默认 `close` 亲密重叠）。顶层 `prompt` 仅写共享场景/光影/镜头，避免重复描述人物。
 - 原创角色可省略 `characterId`，或写 `custom`、`original`、`oc`。每位原创角色分别填写称呼（`name`，≤80 字）或外貌（`appearance`，≤400 字），至少一项。性别 `gender` 支持 `girl`、`boy`、`other`，默认 `girl`。目录角色支持 ID、显示名、原名和唯一别名。
@@ -65,7 +69,9 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
 2. **并行、续传与完整性校验**：
    - 原图 ≥ 1 MiB 时可按 `next.ranges` 发起 4 路 `Range` 并发（校验 `206` 的 `Content-Range`/`Content-Length`）或直接单路 `200` 下载。
    - 保存前校验 PNG 文件头（`89504e470d0a1a0a`）、`resultBytes` 与 `resultSha256`。
-   - 断线续传可带 `Range: bytes=N-` 与 `If-Range: <ETag>`；弱网可按 `resultUrl?part=0` 逐片拉取 128 KiB 分片并核对 `X-Part-Sha256` 与 `X-Result-Offset`。
+   - 出图机从共享内存收到原图时，实时结果和 Muse 归档在同一卷上复用已经持久保存的 PNG。不能建立硬链接时仍以受校验的复制归档；释放实时结果不会删除已归档原图。 如果只是归档暂存失败，出图机可用当前原图实算 SHA-256 并交给中转；中转收完前需保持出图机在线。这不补建本机归档。
+   - 读取归档原图只查询对应所有者、任务和文件凭证，不加载绘图配方。 原图与批次缩略图核对字节数和 SHA-256 时也只读交付凭证；完整单项详情不变。桌面端清理历史复用已有索引，原图校验、保留时间和容量规则不改。 远程上传原素材前仍核对同一个文件的身份、大小和 SHA-256；取消时分块停止读取。
+   - 断线续传可带 `Range: bytes=N-` 与 `If-Range: <ETag>`；弱网可按 `resultUrl?part=0` 逐片拉取 128 KiB 分片并核对 `X-Part-Sha256` 与 `X-Result-Offset`。 中转收到一个分片时复用该次验出的分片 SHA-256，全部收齐后仍单独验证整图。
 3. **长轮询 `receivePath`**：支持直接向 `receivePath` 发起最长 20s 的 `GET` 等待；收到 `202` 或含 `"pending":true` 的 JSON 时按 `Retry-After`（默认 2s）续查。`deliveryStatus=transferring` 表示中转正在收图，`ready` 表示可离线下载。
 4. **用 CLI 提交和收图**。先将 `HUIYU_CLI_URL` 设为中转 HTTPS 根地址，将 `MUSE_TOKEN` 设为该中转的 X-Token。
 
@@ -79,6 +85,8 @@ Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、�
    ```
 
 5. **让 Muse 看图，而非只返回文字回执**。HTTPS 中转需部署支持缩略图的 Worker，出图机也需使用支持缩略图接口的绘遇版本。已有中转可从更新后的仓库重新运行 `.\tools\muse-relay\setup.ps1`，沿用原中转名与 X-Token。执行 `cli-anything-huiyu --json preview $batchKey --out .\预览.jpg` 可接收 JPEG 预览；MCP 用 `huiyu_query` 的 `preview` 或在 `job` 中设 `includePreview: true`，图像以独立的 `image` 内容块返回。使用 `invoke --stream` 时，独立预览的图像位于 `data`，附带预览的图像位于 `preview.data`。缩略图限机主私聊，不替代原图下载；主力机离线时，已缓存的原图仍可按上一步下载。
+
+   如果预览报 `MUSE_PREVIEW_RELAY_OUTDATED`，请更新原 Worker；只更新 CLI 或桌面版不会补齐中转路由。若报 `MUSE_PREVIEW_ENDPOINT_NOT_FOUND`，先核对出图机版本与原批次或作品编号，CLI 不会重新出图。若生成已成功但报 `invalidReceipt`，原图不可通过跳过 SHA-256 校验下载；更新桌面版后，新生成的共享内存 PNG 也会归档并写入回执。升级不会为先前未归档的图片补造回执，先在出图机检查是否仍留有原图。
 
 ---
 

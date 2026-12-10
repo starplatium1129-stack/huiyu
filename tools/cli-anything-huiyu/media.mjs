@@ -2,7 +2,7 @@ import { resolve } from 'node:path'
 import {
   SHA256_RE, api, apiRaw, checkOutOpts, checkPlainObject, checkSafeText, connection, digest,
   emitProgress, finiteNumber, intRange, newRequestKey, nonNegativeInt, oneOf,
-  pollLoop, positiveInt, problem, readFileBytes, readJsonInput, readStdin, requestKey,
+  pollLoop, positiveInt, previewApi, problem, readFileBytes, readJsonInput, readStdin, requestKey,
   sniffMime, waitInterval, waitTimeout, writeAtomic,
 } from './muse.mjs'
 import { saveVerifiedMedia } from './download.mjs'
@@ -292,7 +292,7 @@ export async function fetchPreview({ batchKey, item, id, idType, maxEdge = 512, 
   q.set('maxEdge', String(intRange(maxEdge, 128, 768, '--max-edge')))
   q.set('format', oneOf(format, ['jpeg', 'webp'], '--format'))
   q.set('quality', String(intRange(quality, 40, 92, '--quality')))
-  const { data, ...meta } = await api('GET', `${path}?${q}`)
+  const { data, ...meta } = await previewApi('GET', `${path}?${q}`)
   if (batch && (meta.batchKey !== batchKey || meta.item !== item)) throw problem('PREVIEW_RECEIPT_INVALID', '缩略图与请求的批次或序号不符。')
   if (!Number.isSafeInteger(meta.bytes) || meta.bytes < 1 || typeof data !== 'string' || data.length !== 4 * Math.ceil(meta.bytes / 3) || !BASE64_RE.test(data)) {
     throw problem('PREVIEW_RECEIPT_INVALID', '缩略图回执的字节数或 Base64 数据无效。')
@@ -307,7 +307,7 @@ export async function fetchPreview({ batchKey, item, id, idType, maxEdge = 512, 
 }
 
 export async function attachPreview(receipt, target, context) {
-  const unavailable = reason => ({ ...receipt, preview: { available: false, reason } })
+  const unavailable = (reason, code) => ({ ...receipt, preview: { available: false, reason, ...(code && { code }) } })
   if (process.env.HUIYU_CLI_SCOPE) return unavailable('群聊仅可查询批次状态，缩略图仅在机主私聊可用。')
   try {
     const row = receipt.items?.[(target.item ?? 1) - 1]
@@ -322,7 +322,7 @@ export async function attachPreview(receipt, target, context) {
     if (originalHash && originalHash !== (preview.resultSha256 ?? preview.sha256)) return unavailable('原图已变化，请重新获取回执和缩略图。')
     return { ...receipt, preview: { ...preview, available: true }, ...(__mcpImages && { __mcpImages }) }
   } catch (error) {
-    return unavailable(error.message)
+    return unavailable(error.message, error.code)
   }
 }
 

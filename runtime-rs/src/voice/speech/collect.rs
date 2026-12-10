@@ -34,7 +34,7 @@ impl Speech {
                 let audio = self
                     .execute_native(&value, permit.as_ref().unwrap(), deadline, true)
                     .await?;
-                (audio.to_vec(), "audio/wav".to_owned())
+                (audio, "audio/wav".to_owned())
             }
             Engine::GptSoVits | Engine::VoxCpm2 => {
                 let (response, held, deadline) = self
@@ -83,15 +83,24 @@ impl Speech {
         if is_wav {
             // A truncated WAV must not become a reusable complete sentence.
             let finished = wave::finish(&mut bytes);
-            if settings.engine == Engine::GptSoVitsNative && finished.is_none() {
-                self.native
-                    .retire(permit.as_ref().unwrap().serial.clone())
-                    .await?;
-                return Err(ApiError::new(
-                    502,
-                    "TTS_INVALID_AUDIO",
-                    "本机语音返回了无效音频",
-                ));
+            if finished.is_none() {
+                if settings.engine == Engine::GptSoVitsNative {
+                    self.native
+                        .retire(permit.as_ref().unwrap().serial.clone())
+                        .await?;
+                    return Err(ApiError::new(
+                        502,
+                        "TTS_INVALID_AUDIO",
+                        "本机语音返回了无效音频",
+                    ));
+                }
+                if settings.engine == Engine::GptSoVits {
+                    return Err(ApiError::new(
+                        502,
+                        "TTS_INVALID_AUDIO",
+                        "GPT-SoVITS 返回的 WAV 不完整或无效，请重试",
+                    ));
+                }
             }
             let bytes = Bytes::from(bytes.into_boxed_slice());
             remaining(deadline, Duration::MAX, speech_timeout)?;

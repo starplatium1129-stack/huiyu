@@ -101,6 +101,7 @@ http-body.workspace = true
 mime.workspace = true
 percent-encoding.workspace = true
 image.workspace = true
+rayon.workspace = true
 lru.workspace = true
 png.workspace = true
 reqwest.workspace = true
@@ -117,7 +118,6 @@ tempfile.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 half = "2.7"
-rayon.workspace = true
 libloading.workspace = true
 windows-sys.workspace = true
 

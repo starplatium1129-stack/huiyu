@@ -13,8 +13,16 @@ impl Ffmpeg {
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null());
-        let process = self.processes.spawn(&mut command)?;
-        let result = tokio::select! {_=cancel.cancelled()=>Err(error(499,"VIDEO_BATCH_CANCELLED","视频处理已取消")),_=tokio::time::sleep(Duration::from_secs(600))=>Err(error(504,"FFMPEG_TIMEOUT","视频处理超时")),result=async{loop{if let Some(ok)=process.exited()?{return if ok{Ok(())}else{Err(error(502,"FFMPEG_FAILED","ffmpeg 执行失败"))}}tokio::time::sleep(Duration::from_millis(50)).await;}}=>result};
+        let mut process = self.processes.spawn(&mut command)?;
+        let result = tokio::select! {
+            _ = cancel.cancelled() => Err(error(499, "VIDEO_BATCH_CANCELLED", "视频处理已取消")),
+            _ = tokio::time::sleep(Duration::from_secs(600)) => Err(error(504, "FFMPEG_TIMEOUT", "视频处理超时")),
+            status = process.wait_status() => match status {
+                Ok(exit) if exit.success() => Ok(()),
+                Ok(_) => Err(error(502, "FFMPEG_FAILED", "ffmpeg 执行失败")),
+                Err(error) => Err(error),
+            },
+        };
         process.stop().await?;
         result
     }

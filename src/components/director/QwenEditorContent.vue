@@ -59,8 +59,8 @@
   </article>
 </template>
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter, RouterLink } from 'vue-router'
+import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
+import { isNavigationFailure, NavigationFailureType, onBeforeRouteLeave, useRoute, useRouter, RouterLink, type RouteLocationNormalized } from 'vue-router'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -80,6 +80,23 @@ const { modelOptions, alignment, maxSize, form, randomSeed, resize, source, sour
 const route = useRoute(), router = useRouter(), picker = ref<HTMLInputElement | null>(null), preview = ref<'result' | 'source'>('result')
 const referencePicker = ref<HTMLInputElement | null>(null), referenceButton = ref<HTMLButtonElement | null>(null), sourceButton = ref<HTMLButtonElement | null>(null), referencePreview = ref('')
 const previewInputUrl = computed(() => references.value.find(value => value.id === referencePreview.value)?.url || sourceUrl.value)
+let leaving: RouteLocationNormalized | null = null, disposed = false
+let consumingEntry = false, retryEntryAfterLeave = false
+// A save receipt can wake entry cleanup while a route guard is still waiting.
+// Leave without publishing a competing query update; an aborted exit keeps the editor open.
+onBeforeRouteLeave(to => { leaving = to; return mayClose() })
+const stopAfterNavigation = router.afterEach((to, _from, failure) => {
+  if (!failure || leaving !== to) return
+  leaving = null
+  // A rejected guard leaves this editor in place. A superseded navigation
+  // instead belongs to its newer destination; don't start a third one.
+  if (isNavigationFailure(failure, NavigationFailureType.aborted)) {
+    if (consumingEntry) retryEntryAfterLeave = true
+    else void consumeEntry()
+  }
+})
+const stopNavigationError = router.onError((_error, to) => { if (leaving === to) leaving = null })
+onScopeDispose(() => { disposed = true; stopAfterNavigation(); stopNavigationError() })
 async function mayClose() {
   if (busy.value || saving.value || importing.value || initializing.value) { error.value = '正在准备或保存图片，请完成或取消后再关闭'; return false }
   if (!ready.value) return true
@@ -117,15 +134,22 @@ async function importCanvas() {
   if (source.value?.blob === file && await persistDraft()) { emit('sourceConsumed'); await nextTick(); document.getElementById('qwen-prompt')?.focus() }
 }
 watch(() => props.sourceImage, () => { void importCanvas() })
-let consumingEntry = false
+const entryKey = () => JSON.stringify([route.path, route.query.editor, route.query.job, route.query.artwork, route.query.preparedModel])
 async function consumeEntry() {
-  if (consumingEntry || error.value || draftRecoveryNeeded.value || !ready.value || restoredInputMissing.value || !(route.query.job || route.query.artwork || route.query.preparedModel)) return
+  if (disposed || leaving || consumingEntry || error.value || draftRecoveryNeeded.value || !ready.value || restoredInputMissing.value || !(route.query.job || route.query.artwork || route.query.preparedModel)) return
+  const entry = entryKey()
   consumingEntry = true
   try {
-    if (!await persistDraft() || error.value) return
+    if (!await persistDraft() || disposed || leaving || error.value || entryKey() !== entry) return
     const query = { ...route.query }; delete query.job; delete query.artwork; delete query.preparedModel
-    await router.replace({ query })
-  } finally { consumingEntry = false }
+    await router.replace({ query, hash: route.hash })
+  } finally {
+    consumingEntry = false
+    if (retryEntryAfterLeave) {
+      retryEntryAfterLeave = false
+      void consumeEntry()
+    }
+  }
 }
 onMounted(restore)
 </script>

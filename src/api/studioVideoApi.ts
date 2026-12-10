@@ -71,11 +71,18 @@ export interface StudioVideoRun {
   error?: string | null
   cancelRequested?: boolean
   statusLabel?: string
+  awaitingCheck?: boolean
   preparation?: {
     state?: string
     modelId?: string
     referenceVersionIds?: string[]
-    tasks?: { slot: 'first' | 'last'; status: keyof typeof runStatuses; prompt?: string; error?: string }[]
+    tasks?: {
+      slot: 'first' | 'last'
+      status: keyof typeof runStatuses
+      prompt?: string
+      error?: string
+      awaitingCheck?: boolean
+    }[]
   } | null
   liveProgress?: {
     value?: number | null
@@ -224,7 +231,8 @@ function validPreparation(prep: unknown) {
             (task.slot === 'first' || task.slot === 'last') &&
             member(runStatuses, task.status) &&
             nullableString(task.prompt) &&
-            nullableString(task.error)
+            nullableString(task.error) &&
+            (task.awaitingCheck === undefined || typeof task.awaitingCheck === 'boolean')
         )))
   )
 }
@@ -262,6 +270,7 @@ function validRun(run: unknown, projectId: string) {
     nullableString(run.error) &&
     nullableString(run.statusLabel) &&
     (run.cancelRequested == null || typeof run.cancelRequested === 'boolean') &&
+    (run.awaitingCheck === undefined || typeof run.awaitingCheck === 'boolean') &&
     validProgress(run.liveProgress) &&
     validPreparation(run.preparation) &&
     validRetry(run.gpuRetry)

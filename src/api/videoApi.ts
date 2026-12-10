@@ -3,9 +3,9 @@ import type { VideoInputMode, VideoPromptPreview, VideoPromptPreviewRequest } fr
 import { validVideoDriverName } from '@/application/studio/videoInputs'
 import type { DrivingInput } from '@/types/generation'
 export type { DrivingInput, VideoDriver } from '@/types/generation'
-import { isRuntimeTaskId, getRuntimeTask, cancelRuntimeTask, actOnRuntimeTask } from './runtimeTasks'
+import { isRuntimeTaskId, cancelRuntimeTask, actOnRuntimeTask } from './runtimeTasks'
 import {
-  taskVideoJob, taskVideoBatch, readRuntimeVideoBatch, videoBatchResponse, videoJobResponse,
+  taskVideoJob, readRuntimeVideoJob, taskVideoBatch, readRuntimeVideoBatch, videoBatchResponse, videoJobResponse,
   isVideoStatusResponse, isVideoStoryboard,
 } from './videoRequests'
 
@@ -191,7 +191,7 @@ function importVideoMedia(body: { taskId: string; alias: string; index: number }
 }
 
 export function fetchVideoJob(id: string, signal?: AbortSignal): Promise<VideoJobResponse> {
-  if (isRuntimeTaskId(id)) return getRuntimeTask(id, signal).then(task => ({ ok: true, job: taskVideoJob(task) }))
+  if (isRuntimeTaskId(id)) return readRuntimeVideoJob(id, signal).then(job => ({ ok: true, job }))
   return apiClient.request<VideoJobResponse>(`/api/video/jobs/${encodeURIComponent(id)}`, {
     cache: 'no-store',
     signal,

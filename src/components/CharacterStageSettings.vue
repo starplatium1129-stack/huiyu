@@ -56,6 +56,10 @@ defineExpose({ open, close })
 @reference "../assets/css/tailwind.css";
 .character-controls > summary { @apply tw:flex tw:items-center tw:justify-end tw:gap-s-2 tw:text-primary tw:cursor-pointer tw:text-label-sm; min-height:var(--control-height-sm); list-style: none; }
 .character-controls > summary svg { @apply tw:w-[16px] tw:h-[16px]; }
+/* This disclosure floats above the character-info row, rather than expanding
+   in flow. The shared accordion clip/contain would hide it in a zero-height box
+   and anchor it to the narrow summary instead of the character-info row. */
+.character-controls::details-content { overflow: visible; contain: none; }
 .character-controls-panel { @apply tw:absolute tw:left-s-3 tw:right-s-3; z-index: var(--z-popover); bottom:calc(100% + var(--s-2)); max-height:min(520px,65dvh); @apply tw:overflow-auto tw:p-s-4; border:1px solid var(--border-soft); @apply tw:rounded-lg; background:var(--bg-elevated); box-shadow:var(--shadow-lg); }
 .character-settings-dialog { @apply tw:box-border; width: min(440px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); @apply tw:m-auto tw:p-0 tw:overflow-hidden tw:text-primary; background: var(--bg-elevated); border: 1px solid var(--border-soft); @apply tw:rounded-lg; box-shadow: var(--shadow-lg); }
 .character-settings-dialog[open] { @apply tw:flex tw:flex-col; }

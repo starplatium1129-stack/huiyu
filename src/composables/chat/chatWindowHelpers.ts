@@ -117,7 +117,8 @@ export function useConversationReading(element: Ref<HTMLElement | undefined | nu
     followFrame = requestAnimationFrame(() => {
       followFrame = 0
       const el = element.value
-      if (el && following.value) el.scrollTop = hasMessages() ? el.scrollHeight : 0
+      // Intermediate smooth-scroll events would be mistaken for the reader moving away.
+      if (el && following.value) el.scrollTo({ top: hasMessages() ? el.scrollHeight : 0, behavior: 'instant' })
     })
   }
   const changes = new MutationObserver(scheduleFollow)

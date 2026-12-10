@@ -1,5 +1,4 @@
 use super::*;
-use rusqlite::params;
 use sha2::{Digest, Sha256};
 use std::io::{Read, Write};
 
@@ -28,11 +27,18 @@ pub(super) fn page(c: &Context, command: &Value) -> Result<Value> {
     } else {
         None
     };
+    // A nullable OR would make SQLite scan earlier keys on every page.
+    // The first page has no cursor; subsequent pages seek the same live index.
+    let bound = if cursor.is_some() {
+        " AND id_key>?1"
+    } else {
+        ""
+    };
     let sql = format!(
-        "SELECT id_key,id_json,json_extract(body,'$.image_id'),json_extract(body,'$.title'),body -> '$.timestamp' FROM artworks WHERE {ELIGIBLE} AND (?1 IS NULL OR id_key>?1) ORDER BY id_key LIMIT 65"
+        "SELECT id_key,id_json,json_extract(body,'$.image_id'),json_extract(body,'$.title'),body -> '$.timestamp' FROM artworks WHERE {ELIGIBLE}{bound} ORDER BY id_key LIMIT 65"
     );
     let mut stmt = c.db.prepare_cached(&sql)?;
-    let mut rows = stmt.query(params![cursor])?;
+    let mut rows = stmt.query(rusqlite::params_from_iter(cursor))?;
     let mut items: Vec<Value> = Vec::new();
     let mut next = Value::Null;
     while let Some(row) = rows.next()? {

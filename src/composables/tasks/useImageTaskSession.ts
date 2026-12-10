@@ -73,6 +73,9 @@ function useAcceptedTaskSession(options: {
     check()
     if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
     accept(value)
+    // The current draft already links the original key to this exact ID.
+    // The validated backend receipt is enough to read the result; don't rewrite it.
+    if (request.value?.key === owned.key && request.value.taskId === value.taskId) return
     const updated = { ...owned, taskId: value.taskId }
     await writeRequestDraft(options.slot, updated); check()
     if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
@@ -188,8 +191,11 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     const previous = task.value?.taskId === job.id ? task.value : null
     const metadata: Record<string, unknown> = { ...job.metadata, progress: job.progress, progressText: job.progressText, error: job.error, context: owned?.context ?? previous?.metadata.context }
     const input: Record<string, unknown> = { ...previous?.input, ...owned?.input, ...job.metadata }
+    // A preview is transient, never part of the saved artwork recipe or receipt.
+    const directPreviewUrl = options.family === 'moss' && job.status === 'running' && job.unknown === false && job.upstreamSettled !== true
+      ? drawingPreviewUrl(job.previewDataUrl) ?? previous?.directPreviewUrl : undefined
     const value: ImageTask = { taskId: job.id, kind: owned?.kind || (input.operation === 'lineart' ? 'lineart' : options.family), provider: job.provider || '',
-      input, metadata, status: job.status, upstreamSettled: job.upstreamSettled === true, recoveryState: job.unknown === false ? 'normal' : 'unknown',
+      input, metadata, directPreviewUrl, status: job.status, upstreamSettled: job.upstreamSettled === true, recoveryState: job.unknown === false ? 'normal' : 'unknown',
       resultAvailable: job.resultAvailable, outputs: job.resultAvailable ? [0, ...(input.lineartResult && input.operation !== 'lineart' ? [1] : [])] : [],
       requestKey: owned?.key || previous?.requestKey || '', createdAt: previous?.createdAt ?? (typeof input.createdAt === 'number' ? input.createdAt : Date.now()) }
     options.validate(value)
@@ -202,27 +208,43 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     const previous = task.value
     if (previous?.taskId === value.taskId && previous.status === value.status
       && previous.upstreamSettled === value.upstreamSettled && previous.recoveryState === value.recoveryState
-      && previous.resultAvailable === value.resultAvailable && Object.is(previous.metadata.progress, value.metadata.progress)
+      && previous.resultAvailable === value.resultAvailable && previous.directPreviewUrl === value.directPreviewUrl
+      && Object.is(previous.metadata.progress, value.metadata.progress)
       && previous.metadata.progressText === value.metadata.progressText && previous.metadata.error === value.metadata.error
       && previous.outputs.length === value.outputs.length) return false
     task.value = value; options.onAccepted?.(); return true
   }
-  async function remember(job: AnimaPublicJob) {
-    check(); accept(decode(job))
-    if (request.value) { const updated = { ...request.value, taskId: job.id }; await writeRequestDraft(options.slot, updated); check(); request.value = updated }
+  function guard(owned: TaskRequestDraft) {
+    check()
+    if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
+  }
+  async function remember(owned: TaskRequestDraft, job: AnimaPublicJob) {
+    guard(owned)
+    const current = request.value!
+    if (current.taskId && current.taskId !== job.id) throw new Error('任务回执与原编号不符，请核对原请求')
+    accept(decode(job, current))
+    guard(owned)
+    if (current.taskId === job.id) return task.value!
+    const updated = { ...current, taskId: job.id }
+    await writeRequestDraft(options.slot, updated)
+    guard(owned)
+    request.value = updated
     return task.value!
   }
   async function resolve() {
     check()
     if (!request.value) return task.value
-    if (task.value?.taskId === request.value.taskId) return task.value
+    if (task.value && task.value.taskId === request.value.taskId) return task.value
     return accepted(true)
   }
   async function accepted(resume: boolean): Promise<ImageTask> {
     const owned = request.value!
-    try { return await remember(await acceptDirectImageRequest(options.family, owned.input, owned.key, { signal: options.signal, resume })) }
+    try { return await remember(owned, await acceptDirectImageRequest(options.family, owned.input, owned.key, { signal: options.signal, resume })) }
     catch (error) {
-      if (error instanceof DirectRequestRejected) { check(); await clearRequestDraft(options.slot, owned); request.value = null; task.value = null }
+      if (error instanceof DirectRequestRejected) {
+        guard(owned); await clearRequestDraft(options.slot, owned); guard(owned)
+        request.value = null; task.value = null
+      }
       throw error
     }
   }
@@ -232,10 +254,14 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     await clearRequestDraft(options.slot, request.value); check(); request.value = null
   }
   async function cancel() {
-    check(); if (!request.value) return task.value
-    const result = await cancelDirectImageRequest(options.family, request.value.key, runtimeResourceIdentity())
-    check(); if (result) return remember(result)
-    await clearRequestDraft(options.slot, request.value); request.value = null; task.value = null; return null
+    check()
+    const owned = request.value
+    if (!owned) return task.value
+    const result = await cancelDirectImageRequest(options.family, owned.key, runtimeResourceIdentity(), undefined, options.signal)
+    guard(owned)
+    if (result) return remember(owned, result)
+    await clearRequestDraft(options.slot, owned); guard(owned)
+    request.value = null; task.value = null; return null
   }
   useTrackedTask(() => ({ kind: 'image', title: options.family === 'manga' ? '漫画化' : options.family === 'moss' ? 'MOSS 创作' : 'Qwen 创作',
     status: !settled.value ? 'running' : task.value?.status === 'succeeded' ? 'succeeded' : task.value?.status === 'cancelled' ? 'cancelled' : 'failed',

@@ -43,7 +43,7 @@ impl TaskRuntime {
                         "补帧任务与提交记录不一致",
                     ));
                 }
-                if cancelling && !task.status.terminal() && task.cancel_requested_at.is_none() {
+                if cancelling && !task.upstream_settled && task.cancel_requested_at.is_none() {
                     self.cancel(store.clone(), owner.into(), key.into()).await?;
                     settled = false;
                     continue;
@@ -70,6 +70,7 @@ impl TaskRuntime {
                         }
                     }
                 }
+                update_check_state(&mut update, child, &task);
                 update["taskId"] = json!(task.task_id);
                 update["status"] = match (task.status, task.result_state, task.upstream_settled) {
                     (TaskStatus::Succeeded, ResultState::Available, _) => "succeeded",
@@ -110,7 +111,7 @@ impl TaskRuntime {
             if matches!(update["status"].as_str(), Some("queued" | "running")) {
                 settled = false;
             }
-            if ["taskId", "status", "error", "telemetry"]
+            if ["taskId", "status", "error", "telemetry", "awaitingCheck"]
                 .iter()
                 .any(|k| update.get(*k).is_some_and(|v| v != &child[*k]))
             {
@@ -137,6 +138,7 @@ impl TaskRuntime {
         run: &Value,
         child: &Value,
     ) -> Result<Value> {
+        self.video.check_studio_admission()?;
         let plan = &run["preparation"];
         let mut names = Vec::new();
         for frame in plan["referenceMedia"]

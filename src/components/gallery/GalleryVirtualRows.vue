@@ -20,6 +20,30 @@ const virtualGroups = new Map<HTMLElement, (top: number) => void>()
 let pageResize: ResizeObserver | undefined
 let offsetFrame = 0
 
+const GROUP_OVERSCAN = 1200
+const viewportGroups = new Map<HTMLElement, (near: boolean) => void>()
+let groupViewport: IntersectionObserver | undefined
+
+function observeGroupViewport(element: HTMLElement, publish: (near: boolean) => void) {
+  if (!groupViewport) {
+    groupViewport = new IntersectionObserver(entries => {
+      for (const entry of entries) viewportGroups.get(entry.target as HTMLElement)?.(entry.isIntersecting)
+    }, { rootMargin: `${GROUP_OVERSCAN}px 0px` })
+  }
+  // Keep existing visible rows mounted on the frame virtual mode is enabled.
+  const box = element.getBoundingClientRect()
+  publish(box.height > 0 && box.bottom >= -GROUP_OVERSCAN && box.top <= innerHeight + GROUP_OVERSCAN)
+  viewportGroups.set(element, publish)
+  groupViewport.observe(element)
+  return () => {
+    groupViewport?.unobserve(element)
+    viewportGroups.delete(element)
+    if (viewportGroups.size) return
+    groupViewport?.disconnect()
+    groupViewport = undefined
+  }
+}
+
 function scheduleGroupOffsets() {
   if (offsetFrame || !virtualGroups.size) return
   offsetFrame = requestAnimationFrame(() => {
@@ -72,6 +96,7 @@ const emit = defineEmits<{ rendered: [] }>()
 const root = ref<HTMLElement | null>(null), active = ref(false), width = ref(0), gap = ref(20), scrollMargin = ref(0)
 const foldEnd = ref(Infinity)
 const focused = ref<string | null>(null)
+const nearViewport = ref(true)
 const itemIndex = computed(() => new Map(props.rows.flatMap((row, index) => row.items.map(item => [String(item.id), index] as const))))
 const rangeExtractor = computed(() => {
   const index = focused.value === null ? undefined : itemIndex.value.get(focused.value)
@@ -95,9 +120,14 @@ const virtualizer = useWindowVirtualizer<HTMLElement>(computed(() => ({
   rangeExtractor: rangeExtractor.value,
 })))
 const entries = computed(() => {
-  if (props.enabled) return virtualizer.value.getVirtualItems().map(entry => ({
-    row: props.rows[entry.index]!, index: entry.index, start: entry.start, height: 0, deferred: false,
-  }))
+  if (props.enabled) {
+    // A per-group virtualizer still returns its edge rows outside the group.
+    // Keep the measured spacer, but mount no cards for distant, unfocused groups.
+    if (!nearViewport.value && focused.value === null) return []
+    return virtualizer.value.getVirtualItems().map(entry => ({
+      row: props.rows[entry.index]!, index: entry.index, start: entry.start, height: 0, deferred: false,
+    }))
+  }
   let start = 0
   return props.rows.map((row, index) => {
     const height = rowHeight(row)
@@ -106,6 +136,10 @@ const entries = computed(() => {
     return { row, index, start: 0, height, deferred }
   })
 })
+watch([active, () => props.enabled, root], ([live, enabled, element], _, onCleanup) => {
+  if (!live || !enabled || !element) return
+  onCleanup(observeGroupViewport(element, near => { nearViewport.value = near }))
+}, { flush: 'post' })
 watch([active, () => props.enabled || props.deferOffscreen, root], ([live, observe, element], _, onCleanup) => {
   if (!live || !observe || !element) return
   const foldStart = window.scrollY

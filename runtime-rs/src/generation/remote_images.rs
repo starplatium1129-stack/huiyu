@@ -4,7 +4,7 @@ use rusqlite::{Connection, OptionalExtension, params};
 use sha2::{Digest, Sha256};
 use std::{
     fs,
-    io::{Read, Seek},
+    io::{Read, Seek, Write},
     path::{Path, PathBuf},
 };
 
@@ -172,33 +172,47 @@ impl Store {
     }
 
     pub(super) async fn publish(self: &Arc<Self>, job: &Job, output: &Output) -> Result<String> {
-        let Output::File { path, bytes, .. } = output else {
-            return Err(unavailable());
-        };
-        let (id, source, bytes) = (job.id.clone(), path.clone(), *bytes);
+        let (id, output) = (job.id.clone(), output.clone());
+        let bytes = output.len();
         let started = job.started_at.load(Ordering::Relaxed);
         self.work(move |db, store| {
             let target = store.result_path(&id);
             let directory = target.parent().unwrap();
             fs::create_dir_all(directory)?;
             ensure_directory(directory)?;
-            let mut file = std::fs::File::open(&source)?;
-            let mut digest = Sha256::new();
-            if std::io::copy(&mut Read::by_ref(&mut file).take(bytes + 1), &mut digest)? != bytes {
-                return Err(unavailable());
-            }
-            let digest = hex::encode(digest.finalize());
-            if fs::hard_link(&source, &target).is_err() {
-                let mut temporary = tempfile::NamedTempFile::new_in(directory)?;
-                file.rewind()?;
-                if std::io::copy(&mut file.take(bytes + 1), &mut temporary)? != bytes {
-                    return Err(unavailable());
+            let digest = match output {
+                // The shared-memory image worker already returns validated PNG bytes.
+                Output::Bytes { bytes, .. } => {
+                    let mut temporary = tempfile::NamedTempFile::new_in(directory)?;
+                    temporary.write_all(bytes.as_slice())?;
+                    temporary.as_file().sync_all()?;
+                    temporary
+                        .persist_noclobber(&target)
+                        .map_err(|error| error.error)?;
+                    hex::encode(Sha256::digest(bytes.as_slice()))
                 }
-                temporary.as_file().sync_all()?;
-                temporary
-                    .persist_noclobber(&target)
-                    .map_err(|error| error.error)?;
-            }
+                Output::File { path, .. } => {
+                    let mut file = fs::File::open(&path)?;
+                    let mut digest = Sha256::new();
+                    if std::io::copy(&mut Read::by_ref(&mut file).take(bytes + 1), &mut digest)?
+                        != bytes
+                    {
+                        return Err(unavailable());
+                    }
+                    if fs::hard_link(&path, &target).is_err() {
+                        let mut temporary = tempfile::NamedTempFile::new_in(directory)?;
+                        file.rewind()?;
+                        if std::io::copy(&mut file.take(bytes + 1), &mut temporary)? != bytes {
+                            return Err(unavailable());
+                        }
+                        temporary.as_file().sync_all()?;
+                        temporary
+                            .persist_noclobber(&target)
+                            .map_err(|error| error.error)?;
+                    }
+                    hex::encode(digest.finalize())
+                }
+            };
             let finished = now();
             let duration = (started > 0).then_some((finished - started).max(1));
             let saved = db.execute(
@@ -229,6 +243,44 @@ impl Store {
         .await
     }
 
+    /// Return a receipt for the already generated live file when only its
+    /// archive copy could not be committed. This does not create archive state.
+    pub(super) async fn live_result_digest(&self, output: &Output) -> Result<String> {
+        if output.is_empty() || output.len() > 32 * 1024 * 1024 || output.mime() != "image/png" {
+            return Err(unavailable());
+        }
+        let root = self.root.join("outputs/anima");
+        let output = output.clone();
+        tokio::task::spawn_blocking(move || {
+            match output {
+                Output::Bytes { bytes, .. } => Ok(hex::encode(Sha256::digest(bytes.as_slice()))),
+                Output::File { path, bytes, .. } => {
+                    let root = root.canonicalize()?;
+                    let canonical = path.canonicalize()?;
+                    if !canonical.starts_with(root)
+                        || fs::symlink_metadata(&path)?.file_type().is_symlink()
+                    {
+                        return Err(unavailable());
+                    }
+                    let mut lease = crate::onnx_runtime::FileLease::open(&canonical)?;
+                    let initial = crate::file_identity::Version::of(&lease.file)?;
+                    let mut digest = Sha256::new();
+                    if std::io::copy(
+                        &mut Read::by_ref(&mut lease.file).take(bytes + 1),
+                        &mut digest,
+                    )? != bytes
+                        || crate::file_identity::Version::of(&lease.file)? != initial
+                    {
+                        return Err(unavailable());
+                    }
+                    Ok(hex::encode(digest.finalize()))
+                }
+            }
+        })
+        .await
+        .map_err(|_| unavailable())?
+    }
+
     pub(crate) async fn recent(
         self: &Arc<Self>,
         since: i64,
@@ -241,12 +293,33 @@ impl Store {
                 Job { id: String, value: Value },
             }
             let (time, id) = before.unwrap_or((i64::MAX, String::new()));
-            let mut statement = db.prepare_cached(&format!("SELECT * FROM (
-                SELECT {COLUMNS}, 'job' AS entry, 'job:'||id AS sort_id FROM image_jobs WHERE owner=?1 AND created>=?2
-                UNION ALL
-                SELECT key,'','','',0,created,NULL,'',NULL,NULL,NULL,NULL,'{{}}',NULL,'batch','batch:'||key
-                FROM muse_batches WHERE owner=?1 AND created>=?2
-            ) WHERE (created,sort_id)<(?3,?4) ORDER BY created DESC,sort_id DESC LIMIT ?5"))?;
+            // Seek each kind in its owner/date index. Neither side can
+            // contribute more than one page, so only hydrate recipes after
+            // the two small lists are ordered by the public cursor.
+            let mut statement = db.prepare_cached(
+                "WITH selected AS MATERIALIZED (
+                    SELECT * FROM (
+                        SELECT id,created,'job' AS entry,'job:'||id AS sort_id
+                        FROM image_jobs WHERE owner=?1 AND created>=?2 AND created<=?3
+                          AND (created,'job:'||id)<(?3,?4)
+                        ORDER BY created DESC,id DESC LIMIT ?5
+                    )
+                    UNION ALL
+                    SELECT * FROM (
+                        SELECT key,created,'batch' AS entry,'batch:'||key AS sort_id
+                        FROM muse_batches WHERE owner=?1 AND created>=?2 AND created<=?3
+                          AND (created,'batch:'||key)<(?3,?4)
+                        ORDER BY created DESC,key DESC LIMIT ?5
+                    )
+                    ORDER BY created DESC,sort_id DESC LIMIT ?5
+                )
+                SELECT selected.id,j.epoch,j.family,j.model,j.seed,selected.created,
+                    j.finished,j.status,j.error,j.code,j.bytes,j.digest,j.metadata,j.duration,
+                    selected.entry,selected.sort_id
+                FROM selected
+                LEFT JOIN image_jobs AS j ON selected.entry='job' AND j.id=selected.id AND j.owner=?1
+                ORDER BY selected.created DESC,selected.sort_id DESC",
+            )?;
             let mut batch_keys = Vec::new();
             let mut job_ids = Vec::new();
             let entries = statement
@@ -349,38 +422,47 @@ impl Store {
     }
 
     pub(super) async fn get(self: &Arc<Self>, id: &str, family: &str) -> Result<Option<Value>> {
+        self.get_view(id, family, true).await
+    }
+
+    pub(super) async fn delivery(self: &Arc<Self>, id: &str, family: &str) -> Result<Option<Value>> {
+        self.get_view(id, family, false).await
+    }
+
+    async fn get_view(self: &Arc<Self>, id: &str, family: &str, full: bool) -> Result<Option<Value>> {
         let (id, family) = (id.to_owned(), family.to_owned());
         self.work(move |db, store| {
+            let columns = if full { COLUMNS } else { DELIVERY_COLUMNS };
             Ok(db
                 .prepare_cached(&format!(
-                    "SELECT {COLUMNS} FROM image_jobs WHERE id=?1 AND family=?2 AND owner=?3"
+                    "SELECT {columns} FROM image_jobs WHERE id=?1 AND family=?2 AND owner=?3"
                 ))?
-                .query_row(params![id, family, store.owner], |row| row_value(row, store))
+                .query_row(params![id, family, store.owner], |row| row_view(row, store, full))
                 .optional()?)
         })
         .await
     }
 
-    pub(super) async fn get_many(
+    pub(super) async fn get_delivery_batch(
         self: &Arc<Self>,
         pairs: Vec<(String, String)>,
-    ) -> Result<HashMap<String, Value>> {
+    ) -> Result<HashMap<(String, String), Value>> {
         if pairs.is_empty() {
             return Ok(HashMap::new());
         }
         self.work(move |db, store| {
-            let expected: HashMap<String, String> = pairs.into_iter().collect();
-            let ids: Vec<&String> = expected.keys().collect();
+            let expected: std::collections::HashSet<_> = pairs.into_iter().collect();
+            let ids: Vec<&String> = expected.iter().map(|(id, _)| id).collect();
             let mut stmt = db.prepare_cached(&format!(
-                "SELECT {COLUMNS} FROM image_jobs WHERE owner=?1 AND id IN (SELECT value FROM json_each(?2))"
+                "SELECT {DELIVERY_COLUMNS}
+                 FROM image_jobs WHERE owner=?1 AND id IN (SELECT value FROM json_each(?2))"
             ))?;
             let mut rows = stmt.query(params![store.owner, serde_json::to_string(&ids)?])?;
             let mut found = HashMap::with_capacity(expected.len());
             while let Some(row) = rows.next()? {
-                let id: String = row.get(0)?;
-                let family: String = row.get(2)?;
-                if expected.get(&id).is_some_and(|want| want == &family) {
-                    found.insert(id, row_value(row, store)?);
+                let key = (row.get::<_, String>("id")?, row.get::<_, String>("family")?);
+                if expected.contains(&key) {
+                    found.insert(key, row_view(row, store, false)?);
                 }
             }
             Ok(found)
@@ -389,28 +471,19 @@ impl Store {
     }
 
     pub(super) async fn result(self: &Arc<Self>, id: &str, family: &str) -> Result<Option<Output>> {
-        let Some(job) = self.get(id, family).await? else {
-            return Ok(None);
-        };
-        let bytes = job["resultBytes"]
-            .as_u64()
-            .ok_or_else(|| ApiError::new(410, "RESULT_EXPIRED", "原图已过期或任务未留下成品"))?;
-        let path = self.result_path(id);
-        if !tokio::fs::symlink_metadata(&path)
-            .await
-            .is_ok_and(|m| m.is_file() && !m.file_type().is_symlink() && m.len() == bytes)
-        {
-            return Err(ApiError::new(
-                410,
-                "RESULT_EXPIRED",
-                "原图已过期或文件不可用",
-            ));
-        }
-        Ok(Some(Output::File {
-            path,
-            mime: "image/png".into(),
-            bytes,
-        }))
+        let (id, family) = (id.to_owned(), family.to_owned());
+        self.work(move |db, store| {
+            let row = db.prepare_cached(
+                "SELECT bytes,finished FROM image_jobs WHERE id=?1 AND family=?2 AND owner=?3",
+            )?.query_row(params![id, family, store.owner], |row| {
+                Ok((row.get::<_, Option<i64>>(0)?, row.get::<_, Option<i64>>(1)?))
+            }).optional()?;
+            // A missing or expired file doesn't poison the SQLite connection.
+            // Only the scoped result fields cross this lookup; no recipe JSON.
+            Ok(row.map(|(bytes, finished)| {
+                archived_result(store.result_path(&id), retained_bytes(bytes, finished))
+            }).transpose())
+        }).await?
     }
 
     pub(crate) async fn timings(self: &Arc<Self>) -> Result<HashMap<String, f64>> {
@@ -447,8 +520,25 @@ impl Store {
                 }
                 tx.execute("UPDATE image_jobs SET bytes=NULL,digest=NULL WHERE id=?", [id])?;
             }
-            tx.execute("DELETE FROM image_jobs WHERE created<?1 AND bytes IS NULL
-                        AND (finished IS NOT NULL OR epoch<>?2)", params![cutoff - HISTORY_TTL, store.epoch])?;
+            // Seek to each owner in the existing recent-history index, then
+            // scan only that owner's expired date range. Keep the entire
+            // delete in one write statement so no owner change can slip
+            // between discovery and removal.
+            tx.execute(
+                "WITH RECURSIVE owners(owner_key) AS (
+                    SELECT min(owner) FROM image_jobs
+                    UNION ALL
+                    SELECT (SELECT min(owner) FROM image_jobs WHERE owner > owners.owner_key)
+                    FROM owners WHERE owner_key IS NOT NULL
+                 )
+                 DELETE FROM image_jobs WHERE rowid IN (
+                    SELECT j.rowid FROM owners AS o
+                    JOIN image_jobs AS j INDEXED BY image_jobs_recent ON j.owner=o.owner_key
+                    WHERE j.created<?1 AND j.bytes IS NULL
+                      AND (j.finished IS NOT NULL OR j.epoch<>?2)
+                 )",
+                params![cutoff - HISTORY_TTL, store.epoch],
+            )?;
             tx.execute("DELETE FROM muse_batches AS b WHERE created<?1 AND NOT EXISTS (
                 SELECT 1 FROM muse_items AS i WHERE i.owner=b.owner AND i.batch=b.key AND i.status='waiting')", [cutoff - HISTORY_TTL])?;
             tx.execute("DELETE FROM muse_items AS i WHERE NOT EXISTS (
@@ -463,6 +553,8 @@ impl Store {
 
 const COLUMNS: &str =
     "id,epoch,family,model,seed,created,finished,status,error,code,bytes,digest,metadata,duration";
+const DELIVERY_COLUMNS: &str =
+    "id,epoch,family,finished,status,error,code,bytes,digest,duration";
 const FAMILIES: &[(&str, &str)] = &[
     ("anima", "anima"),
     ("krea2", "creative"),
@@ -479,36 +571,65 @@ pub(crate) fn image_route(family: &str) -> Option<&'static str> {
         .map(|(_, route)| *route)
 }
 
+fn retained_bytes(bytes: Option<i64>, finished: Option<i64>) -> Option<u64> {
+    bytes.filter(|_| finished.is_some_and(|at| at + RESULT_TTL > now()))
+        .and_then(|value| u64::try_from(value).ok())
+}
+
+fn archived_result(path: PathBuf, bytes: Option<u64>) -> Result<Output> {
+    let bytes = bytes
+        .ok_or_else(|| ApiError::new(410, "RESULT_EXPIRED", "原图已过期或任务未留下成品"))?;
+    if !fs::symlink_metadata(&path)
+        .is_ok_and(|m| m.is_file() && !m.file_type().is_symlink() && m.len() == bytes)
+    {
+        return Err(ApiError::new(
+            410,
+            "RESULT_EXPIRED",
+            "原图已过期或文件不可用",
+        ));
+    }
+    Ok(Output::File { path, mime: "image/png".into(), bytes })
+}
+
 fn row_value(row: &rusqlite::Row<'_>, store: &Store) -> rusqlite::Result<Value> {
-    let id: String = row.get(0)?;
-    let epoch: String = row.get(1)?;
-    let family: String = row.get(2)?;
-    let mut status: String = row.get(7)?;
-    let mut error: Option<String> = row.get(8)?;
-    let mut code: Option<String> = row.get(9)?;
-    let finished: Option<i64> = row.get(6)?;
+    row_view(row, store, true)
+}
+
+fn row_view(row: &rusqlite::Row<'_>, store: &Store, full: bool) -> rusqlite::Result<Value> {
+    let id = row.get_ref("id")?.as_str()?;
+    let epoch = row.get_ref("epoch")?.as_str()?;
+    let family = row.get_ref("family")?.as_str()?;
+    let mut status: String = row.get("status")?;
+    let mut error: Option<String> = row.get("error")?;
+    let mut code: Option<String> = row.get("code")?;
+    let finished: Option<i64> = row.get("finished")?;
     if status == "interrupted" || (epoch != store.epoch && finished.is_none()) {
         status = "failed".into();
         error = Some("绘遇重启中断了任务，请确认后重新出图".into());
         code = Some("JOB_INTERRUPTED".into());
     }
-    let retained = finished.is_some_and(|at| at + RESULT_TTL > now());
-    let bytes = row
-        .get::<_, Option<i64>>(10)?
-        .filter(|_| retained)
-        .and_then(|value| u64::try_from(value).ok());
+    let bytes = retained_bytes(row.get("bytes")?, finished);
     let digest = row
-        .get::<_, Option<String>>(11)?
+        .get::<_, Option<String>>("digest")?
         .filter(|_| bytes.is_some());
-    let path = format!("/api/{}/jobs/{id}", image_route(&family).unwrap_or("anima"));
+    let path = format!("/api/{}/jobs/{id}", image_route(family).unwrap_or("anima"));
     let url = bytes.map(|_| format!("{path}/result"));
+    let duration: Option<i64> = row.get("duration")?;
+    if !full {
+        // A durable receipt has no live sampler progress.
+        return Ok(json!({
+            "finishedAt": finished, "generationMs": duration, "status": status, "error": error, "code": code,
+            "resultAvailable": bytes.is_some(), "resultUrl": url, "resultBytes": bytes, "resultSha256": digest,
+            "progress": null, "progressText": null,
+        }));
+    }
     let mut metadata: Value =
-        serde_json::from_str(row.get_ref(12)?.as_str()?).unwrap_or_else(|_| json!({}));
+        serde_json::from_str(row.get_ref("metadata")?.as_str()?).unwrap_or_else(|_| json!({}));
     metadata["resultUrl"] = json!(url);
     let unknown = code.as_deref() == Some("TERMINATION_UNCONFIRMED") && epoch == store.epoch;
     Ok(
-        json!({"id":id,"family":family,"provider":"native","modelId":row.get::<_,String>(3)?, "seed":row.get::<_,i64>(4)?,
-        "createdAt":row.get::<_,i64>(5)?,"finishedAt":finished,"generationMs":row.get::<_,Option<i64>>("duration")?,"status":status,"error":error,"code":code,
+        json!({"id":id,"family":family,"provider":"native","modelId":row.get::<_,String>("model")?, "seed":row.get::<_,i64>("seed")?,
+        "createdAt":row.get::<_,i64>("created")?,"finishedAt":finished,"generationMs":duration,"status":status,"error":error,"code":code,
         "metadata":metadata,"upstreamSettled":terminal(&status)&&!unknown,"unknown":unknown,
         "statusPath":path,"cancelPath":path,"resultAvailable":bytes.is_some(),
         "resultUrl":url,"resultBytes":bytes,"resultSha256":digest,

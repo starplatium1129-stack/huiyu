@@ -299,6 +299,29 @@ pub(super) mod input {
         }
     }
 
+    fn read_and_hash(
+        source: impl Read,
+        expected: u64,
+        cancel: &CancellationToken,
+    ) -> Result<(Vec<u8>, String)> {
+        let mut source = source.take(expected + 1);
+        let mut bytes = Vec::with_capacity(expected as usize + 1);
+        let mut hash = Sha256::new();
+        loop {
+            if cancel.is_cancelled() {
+                return Err(cancelled());
+            }
+            let start = bytes.len();
+            // Append to the final buffer and hash the bytes while hot. Leave
+            // cancellation points between reads, not only after the file.
+            if source.by_ref().take(256 * 1024).read_to_end(&mut bytes)? == 0 {
+                break;
+            }
+            hash.update(&bytes[start..]);
+        }
+        Ok((bytes, hex::encode(hash.finalize())))
+    }
+
     #[derive(Clone)]
     pub(crate) struct InputFile {
         file: Arc<tempfile::NamedTempFile>,
@@ -402,20 +425,10 @@ pub(super) mod input {
             let _guard = scope.clone().drop_guard();
             let work = tokio::task::spawn_blocking(move || {
                 let _permit = permit;
-                snapshot.check()?;
-                let mut bytes = Vec::with_capacity(snapshot.bytes as usize + 1);
-                File::open(snapshot.path())?
-                    .take(snapshot.bytes + 1)
-                    .read_to_end(&mut bytes)?;
-                let mut hash = Sha256::new();
-                for chunk in bytes.chunks(256 * 1024) {
-                    if scope.is_cancelled() {
-                        return Err(cancelled());
-                    }
-                    hash.update(chunk);
-                }
-                if bytes.len() as u64 != snapshot.bytes || hex::encode(hash.finalize()) != snapshot.hash
-                {
+                // Read from the handle whose identity was checked instead of
+                // opening the same path again after validation.
+                let (bytes, hash) = read_and_hash(snapshot.open_checked()?, snapshot.bytes, &scope)?;
+                if bytes.len() as u64 != snapshot.bytes || hash != snapshot.hash {
                     return Err(ApiError::new(409, "TASK_INPUT_CHANGED", "输入快照发生变化"));
                 }
                 Ok(bytes)

@@ -35,7 +35,7 @@ pub(super) fn read_summary(c: &Context, principal: &str, id: &str) -> Result<Val
 // by the next incremental refresh, including updates to not-yet-read records.
 pub(super) fn read(c: &Context, principal: &str, query: TaskListQuery) -> Result<Value> {
     let summary = query.summary;
-    let (items, next, through) = page(c, principal, query, |body| {
+    let (items, next, through) = page(c, principal, query, false, |body| {
         // Validate the stored epoch, then serialize an empty placeholder before
         // installing the current epoch once at the response boundary.
         let mut task = if summary {
@@ -76,11 +76,10 @@ pub(in crate::storage) fn recovery(
     if !query.recoverable {
         return Err(invalid("Recovery requires complete task records"));
     }
-    // Decode every complete record before publishing the page. Only IDs survive
-    // each row, so recipes/checkpoints never accumulate in the recovery queue.
-    let (ids, next_cursor, through_revision) = page(c, principal, query, |body| {
-        Ok(serde_json::from_str::<TaskRecord>(body)?.task_id)
-    })?;
+    // Probe by the authoritative table key. The per-task reconciliation
+    // still validates and hydrates the record; the scan need not do it twice.
+    let (ids, next_cursor, through_revision) =
+        page(c, principal, query, true, |id| Ok(id.to_owned()))?;
     Ok(RecoveryPage {
         ids,
         next_cursor,
@@ -92,6 +91,7 @@ fn page<T>(
     c: &Context,
     principal: &str,
     query: TaskListQuery,
+    recovery_ids: bool,
     decode: impl Fn(&str) -> Result<T>,
 ) -> Result<(Vec<T>, Option<i64>, i64)> {
     let limit = query.limit.unwrap_or(100);
@@ -117,7 +117,9 @@ fn page<T>(
     } else {
         ""
     };
-    let body = if query.summary {
+    let body = if recovery_ids {
+        "task_id"
+    } else if query.summary {
         SUMMARY_BODY
     } else {
         payload::BODY
@@ -129,9 +131,9 @@ fn page<T>(
     } else {
         "json_extract(record_json,'$.revision')"
     };
-    // Five scopes each have full/summary forms; validated recovery has one form.
+    // Five scopes have full/summary forms; recovery has record and ID forms.
     // Only SQL templates are shared. Principal, bounds and limit stay bound below.
-    static SQL: [OnceLock<String>; 11] = [const { OnceLock::new() }; 11];
+    static SQL: [OnceLock<String>; 12] = [const { OnceLock::new() }; 12];
     let scope = match query.scope {
         TaskListScope::All => 0,
         TaskListScope::Overview => 1,
@@ -140,7 +142,7 @@ fn page<T>(
         TaskListScope::Inbox => 4,
     };
     let shape = if query.recoverable {
-        10
+        10 + usize::from(recovery_ids)
     } else {
         scope * 2 + usize::from(query.summary)
     };

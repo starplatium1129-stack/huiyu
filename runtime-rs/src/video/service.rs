@@ -78,6 +78,16 @@ impl Service {
             (self.config.ai_workspace_root.join("ComfyUI/input"), kind)
         }
     }
+    // Studio rendering and keyframes share the same local native queue.
+    // Preflight is advisory; submit still reserves against the real admission
+    // semaphore, with the original provider/acceptance fences.
+    pub(crate) fn check_studio_admission(&self) -> Result<()> {
+        if self.backend.remote_capacity()? {
+            Ok(())
+        } else {
+            Err(error(429, "NATIVE_QUEUE_FULL", "本机原生队列已满，等待可用名额"))
+        }
+    }
     pub(crate) async fn studio_frame(&self, storage: crate::storage::Storage, principal: &str, frame: &Value) -> Result<String> {
         let target = crate::images::media_import::Destination {
             root: inputs::native_root(&self.config),
@@ -101,14 +111,14 @@ impl Service {
         config: Config,
         transport: LocalUpstream,
         shutdown: CancellationToken,
-        native_engine: Arc<generation::native::Engine>,
+        native: generation::NativeBootstrap,
     ) -> Result<Self> {
         let shutdown = shutdown.child_token();
         let backend = Arc::new(generation::Service::for_video(
             config.clone(),
             transport.clone(),
             shutdown.clone(),
-            native_engine,
+            native,
         )?);
         let tasks = TaskTracker::new();
         let batches = Arc::new(Mutex::new(std::collections::HashMap::new()));
@@ -285,14 +295,18 @@ impl Service {
         }
         if job["status"] == "running" {
             job["progress"] = json!(
-                (job["elapsedSeconds"].as_f64().unwrap_or(0.)
-                    / job["estimatedSeconds"].as_f64().unwrap_or(1.))
-                .clamp(0.02, 0.9)
+                generation::estimated_video_progress(
+                    job["elapsedSeconds"].as_f64().unwrap_or(0.),
+                    job["estimatedSeconds"].as_f64().unwrap_or(1.),
+                )
             );
         } else {
             job["progress"] = json!(if job["status"] == "succeeded" { 1. } else { 0. });
         }
         Ok(job)
+    }
+    pub(crate) async fn live_progress(&self, id: &str, owner: &str) -> Option<Value> {
+        self.backend.live_progress(id, owner, None).await
     }
     pub async fn query(&self, id: &str, owner: &str) -> Result<Observation> {
         self.backend.query(id, owner).await

@@ -30,6 +30,7 @@ export const deliveryErrors = { expired: 410, storageFull: 507, integrityError: 
 export const publicGuide = {
   name: '绘遇远程出图（Muse 等 AI 助手）', protocol: 'huiyu-muse', authHeader: 'X-Token',
   guidePath: '/api/muse/guide', drawPath: '/api/muse/jobs', optionsPath: '/api/muse/options', partBytes: PART,
+  drawPreviewPath: '/api/muse/jobs/preview',
   agentTools: { cli: 'cli-anything-huiyu --json help', history: 'GET /api/muse/jobs', batch: 'GET /api/muse/batches/{batchKey}',
     functionCalling: 'cli-anything-huiyu --json help invoke 可读取 huiyu_drawing 函数定义。把参数作为 JSON 写入 --json invoke 的标准输入。',
     handoff: '共享 batchKey 交接任务；各助手可用 助手名_UUID 作 requestKey。重试沿用原编号和请求体。',

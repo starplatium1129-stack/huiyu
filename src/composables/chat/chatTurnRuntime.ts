@@ -78,11 +78,13 @@ export function createTurnEmotionTracker(
     }
   }
   return {
-    applyTokenDelta(assistant: { content: string }, delta: string) {
+    applyTokenDelta(assistant: { content: string }, delta: string, publish = true) {
       const prevTailLen = Math.max(0, assistant.content.length - initialText.length)
       const committedLength = moodStream.committedLength
       const extracted = moodStream.push(delta)
+      if (!publish && !assistant.content && !extracted.cleanText.trim()) return
       assistant.content = initialText + extracted.cleanText
+      if (!publish) return
       if (extracted.emotion) {
         const wasTagged = emotionState.moodTagged
         emotionState.moodTagged = true

@@ -63,7 +63,7 @@
                 </div>
                 <p v-if="text" class="companion-dialogue-line"
                   :class="{ 'is-streaming': index === bubbles.length - 1 && liveState.busy && msg.mid === latestReply?.mid }">
-                  <ChatMessageText :text="text" :regex-rules="messageRegexRules" />
+                  <ChatMessageText :text="text" :streaming="liveState.busy && msg.mid === latestReply?.mid" :regex-rules="messageRegexRules" />
                 </p>
                 <template v-if="index === bubbles.length - 1">
                   <ChatMessageAttachments :message="msg" />
@@ -148,7 +148,6 @@ import ChatMessageText from '@/components/ChatMessageText.vue'
 import ChatMessageAttachments from '@/components/ChatMessageAttachments.vue'
 import ChatTurnIndicator from '@/components/ChatTurnIndicator.vue'
 import ConversationComposer from '@/components/ConversationComposer.vue'
-import ChatMessageActions from '@/components/ChatMessageActions.vue'
 import ChatReplyVariants from '@/components/ChatReplyVariants.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import CompanionCharacterPicker from '@/components/CompanionCharacterPicker.vue'
@@ -166,6 +165,7 @@ import '@/assets/css/companion-dialogue.css'
 
 const SpeechInputSettings = defineAsyncComponent(() => import('@/components/SpeechInputSettings.vue'))
 const ChatStoryPicker = defineAsyncComponent(() => import('@/components/ChatStoryPicker.vue'))
+const ChatMessageActions = defineAsyncComponent(() => import('@/components/ChatMessageActions.vue'))
 const {
   attachments, activeChar, currentCharacter, bridge, switchCharacter, openFullRoom, closeWindow, startWindowDrag,
   noticeText, quietHint, listRef, visibleMessages, liveState, inputRef, inputText,

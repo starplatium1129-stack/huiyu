@@ -78,6 +78,10 @@ export class MuseRelay extends DurableObject {
     for (const item of batch.items) this.results.describe({ ...item, metadata: undefined }, true)
     this.notifyReceivers()
   }
+  presentBatchItem(item, statusPath, index) {
+    item.receivePath = statusPath + '/original/' + (index + 1)
+    item.next = nextImageRequest(item, statusPath)
+  }
   present(data, collect = false) {
     const jobs = [data.job, data.item, ...(Array.isArray(data.items) ? data.items : [])].filter(Boolean)
     for (const job of jobs) this.results.describe(job, collect)
@@ -87,10 +91,7 @@ export class MuseRelay extends DurableObject {
     }
     if (batchRoute.test(data.statusPath) && data.statusPath === '/api/muse/batches/' + data.batchKey && Array.isArray(data.items)) {
       data.guidePath = publicGuide.guidePath
-      data.items.forEach((item, index) => {
-        item.receivePath = data.statusPath + '/original/' + (index + 1)
-        item.next = nextImageRequest(item, data.statusPath)
-      })
+      data.items.forEach((item, index) => this.presentBatchItem(item, data.statusPath, index))
       if (data.items.length === 1) data.receivePath = data.items[0].receivePath
     } else if (data.item && batchRoute.test(data.batchStatusPath)) {
       data.item.next = nextImageRequest(data.item, data.batchStatusPath)
@@ -172,12 +173,26 @@ export class MuseRelay extends DurableObject {
     if (method === 'GET' && batch) {
       const row = this.sql.exec('SELECT snapshot FROM batches WHERE key=? AND expires>?', batch[1], Date.now()).toArray()[0]
       if (row?.snapshot) {
-        const data = this.present(JSON.parse(row.snapshot), true)
-        data.laptopOnline = this.agentOnline()
-        if (!batch[2]) return json(data)
-        const item = data.items.find(item => item.requestKey === batch[2])
-        if (item) return json({ ok: true, item, batchKey: batch[1], batchStatusPath: data.statusPath,
-          relayUpdatedAt: data.relayUpdatedAt, laptopOnline: data.laptopOnline })
+        const data = JSON.parse(row.snapshot)
+        if (!batch[2]) {
+          this.present(data, true)
+          data.laptopOnline = this.agentOnline()
+          return json(data)
+        }
+        const index = data.items.findIndex(item => item.requestKey === batch[2])
+        if (index !== -1) {
+          const item = data.items[index]
+          // Single-image snapshots may carry the full direct job receipt.
+          // For a multi-image snapshot, polling one item must not enqueue
+          // or evict an unrelated original just to return this item's status.
+          if (data.job) this.present(data, true)
+          else {
+            this.results.describe(item, true)
+            this.presentBatchItem(item, data.statusPath, index)
+          }
+          return json({ ok: true, item, batchKey: batch[1], batchStatusPath: data.statusPath,
+            relayUpdatedAt: data.relayUpdatedAt, laptopOnline: this.agentOnline() })
+        }
       }
     }
     const cached = !noCache && method === 'GET' && this.reads.get(target)
@@ -450,7 +465,7 @@ export class MuseRelay extends DurableObject {
         if ((noCache || callBarePath === UPSCALE_PATH) && status >= 400) {
           // Axum extractor rejections can be plain text. Keep the status without reflecting
           // a private message or its base64 attachment in the error body.
-          const code = rejectedRequestCode(callBarePath)
+          const code = rejectedRequestCode(callBarePath, status)
           call.resolve({ status, data: { ok: false, code, message: '绘遇未接受此请求，请核对请求格式与大小' }, retry: request.headers.get('Retry-After') })
         } else if (call) call.resolve(null)
       } else {

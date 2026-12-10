@@ -17,6 +17,7 @@ import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipan
 interface SavedModel { id: string; revision: string; fingerprint: string; profile: Live2DAdapterProfile; disabled?: boolean; canRollback?: boolean }
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error)
 const emptyBinding = (): CalibrationBinding => ({ id: '', closed: 0, open: 1 })
+const emptyIdentity = () => ({ id: '', name: '', persona: '', author: '', terms: '' })
 function profileBindings(profile?: Live2DAdapterProfile): [CalibrationBinding, CalibrationBinding, CalibrationBinding] {
   const bindings: [CalibrationBinding, CalibrationBinding, CalibrationBinding] = [emptyBinding(), emptyBinding(), emptyBinding()]
   const mouth = profile?.parameterBindings.mouth
@@ -35,7 +36,7 @@ export function useModelStudio(hostId: string) {
   const previewLoading = ref(false), previewFailed = ref(false)
   const saved = shallowRef<SavedModel | null>(null)
   const needsReload = ref(false)
-  const identity = reactive({ id: '', name: '', persona: '', author: '', terms: '' })
+  const identity = reactive(emptyIdentity())
   const mouth = reactive(emptyBinding()), leftEye = reactive(emptyBinding()), rightEye = reactive(emptyBinding())
   const formSnapshot = () => JSON.stringify({ identity, mouth, leftEye, rightEye })
   const savedForm = ref(formSnapshot())
@@ -155,8 +156,13 @@ export function useModelStudio(hostId: string) {
   }
   async function selectFiles(files: readonly File[]) {
     if (disposed) return
+    const leavingSaved = saved.value !== null
     request?.abort(); request = null
     stopPreview(); saved.value = null; needsReload.value = false; inspection.value = null; restoreBindings()
+    if (leavingSaved) {
+      Object.assign(identity, emptyIdentity())
+      savedForm.value = formSnapshot()
+    }
     const token = generation, controller = new AbortController(); inspectionRequest = controller; busy.value = true
     try {
       const result = await inspectModelFiles(files, controller.signal)
