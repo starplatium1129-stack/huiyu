@@ -3,7 +3,17 @@ import path from 'node:path';
 import * as safe from './delivery-paths.ts';
 import { writeStoreZip } from '../maintenance/pack-media-packs.ts';
 
-// Preserve the paths expected by the optional workers and setup scripts.
+// These small, app-owned entry points ship with every gateway. The Python
+// interpreter, libraries and models remain in the user's AI workspace.
+export const bundledVoiceFiles = [
+  'scripts/lib/managed-voice.ps1',
+  'tools/install-translation-model.ps1',
+  'tools/translate-zh-ja.py',
+  'tools/voice/native_gpt_sovits.py',
+  'tools/voxcpm-server.py',
+] as const;
+
+// Keep the existing extension inventory stable for users of optional inference.
 const files = [
   'scripts/lib/install-native-runtime.py',
   'scripts/lib/managed-voice.ps1',
@@ -151,7 +161,11 @@ export function pythonExtensionManifest(root: string) {
 }
 
 export function assertNativeDesktopFiles(paths: string[]) {
-  const pythonFile = paths.find(name => /(?:\.(?:py[cdow]?|whl)(?:\.(?:br|gz))?$|(?:^|\/)(?:python[^/]*\.(?:exe|dll|zip)|(?:lib)?torch[^/]*\.dll)$)/i.test(name));
+  const voicePaths = new Set<string>(bundledVoiceFiles.map(name => 'gateway/' + name));
+  for (const name of voicePaths) {
+    if (!paths.includes(name)) throw Error('Missing bundled desktop voice file: ' + name);
+  }
+  const pythonFile = paths.find(name => !voicePaths.has(name) && /(?:\.(?:py[cdow]?|whl)(?:\.(?:br|gz))?$|(?:^|\/)(?:python[^/]*\.(?:exe|dll|zip)|(?:lib)?torch[^/]*\.dll)$)/i.test(name));
   if (pythonFile) throw Error('Python payload in the default desktop installer: ' + pythonFile);
 }
 

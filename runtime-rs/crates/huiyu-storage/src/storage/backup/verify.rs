@@ -38,7 +38,11 @@ pub(super) fn validate_manifest(c: &Files, value: Value, id: &str) -> Result<Val
     }
     Ok(value)
 }
-pub(super) fn verify_snapshot(c: &Files, root: &Path, manifest: &Value) -> Result<()> {
+pub(super) fn verify_snapshot_inventory<'a>(
+    c: &Files,
+    root: &Path,
+    manifest: &'a Value,
+) -> Result<Vec<&'a Value>> {
     let database = schema::safe(root, "huiyu.sqlite3")?;
     if digest_file(c, &database)? != manifest["database"] {
         return Err(invalid_backup("Backup database hash mismatch"));
@@ -113,21 +117,29 @@ pub(super) fn verify_snapshot(c: &Files, root: &Path, manifest: &Value) -> Resul
     // A progress-handler interruption is cancellation only when requested;
     // otherwise preserve the original SQLite or snapshot verification error.
     c.check_cancel()?;
-    let inventory = verified?;
+    verified
+}
+
+pub(super) fn verify_snapshot(c: &Files, root: &Path, manifest: &Value) -> Result<()> {
+    let inventory = verify_snapshot_inventory(c, root, manifest)?;
     let total = inventory.len() as u64;
     for (index, entry) in inventory.into_iter().enumerate() {
         c.progress("verifying-media", index as u64, total);
         c.check_cancel()?;
-        let hash = string(entry, "hash")?;
-        media::verify_checked(
-            &c.root,
-            &schema::safe(root, object_relative(hash)?)?,
-            hash,
-            entry["bytes"].as_u64().unwrap(),
-            string(entry, "mime")?,
-            || c.check_cancel(),
-        )?;
+        verify_snapshot_media(c, root, entry)?;
     }
+    Ok(())
+}
+pub(super) fn verify_snapshot_media(c: &Files, root: &Path, entry: &Value) -> Result<()> {
+    let hash = string(entry, "hash")?;
+    media::verify_checked(
+        &c.root,
+        &schema::safe(root, object_relative(hash)?)?,
+        hash,
+        entry["bytes"].as_u64().unwrap(),
+        string(entry, "mime")?,
+        || c.check_cancel(),
+    )?;
     Ok(())
 }
 fn verify_records(c: &Files, db: &Connection) -> Result<()> {

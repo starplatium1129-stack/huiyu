@@ -1,11 +1,6 @@
 import { ref } from 'vue'
 
-/**
- * 全局确认弹窗（2026-08-29 UX 审计 P1：原生 confirm() 收编）。
- * 与 useToast 同构的模块级单例：App.vue 挂载一次 <ConfirmDialog/>，
- * 任意视图/composable 调 confirmAction() 拿 Promise<boolean>。
- * 不做 isCompanion 隔离——陪伴页里的清空对话等破坏性操作同样需要它。
- */
+/** One confirmation dialog per app shell, shared by all views. */
 
 interface ConfirmOptions {
   title: string
@@ -47,10 +42,7 @@ let confirmReadyAt = 0
 
 export const DEFAULT_DANGER_CONFIRM_GRACE_MS = 180
 
-/**
- * 替代原生 confirm()。同一时刻只保留一个弹窗：新调用会让前一等待方收到 false
- * （与原生串行阻塞语义最接近的等价物，避免无限排队与死锁）。
- */
+/** Opening a new confirmation resolves the previous one as false. */
 export function confirmAction(options: ConfirmOptions | string): Promise<boolean> {
   // 无 DOM 环境（node 单测）无法渲染弹窗：fail-closed 直接拒绝，
   // 避免宿主 await 一个永远悬置的 Promise。

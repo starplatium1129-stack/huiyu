@@ -38,11 +38,20 @@ const optimisticRecords = new WeakSet<ProfileRecord>()
 const checkedChatVersions = new WeakMap<ProfileRecord, number>()
 let pending = Promise.resolve()
 let failure: unknown = null
-const outbox: Array<{ run: () => Promise<'confirmed' | 'recovered'>; delivery: ReturnType<typeof createProfileWriteReceipt> }> = []
+const outbox: Array<{
+  identity: string
+  operation: import('./profileOperations').ProfileWriteOperation
+  run: () => ReturnType<typeof import('./profileOperations').runProfileWrite>
+  delivery: ReturnType<typeof createProfileWriteReceipt>
+}> = []
 const latestWrites = new Map<string, ProfileWriteReceipt>()
 let draining = false
 let connectionBlocked = false
-const recovery = new Map<string, { key: string; value: unknown; reason: string }>()
+const recovery = new Map<string, { key: string; value: unknown; reason: 'chat-reset' | 'queue-conflict' }>()
+const queueConflictError = () => Object.assign(
+  new Error('待处理队列已被其他窗口更新。请先导出未保存的内容，再刷新页面读取最新队列。'),
+  { code: 'REVISION_CONFLICT' },
+)
 const cacheKey = (key: string, session: boolean) => `${session ? 'session' : 'local'}:${key}`
 
 function take(snapshot: ProfileSnapshot, session = false) {
@@ -81,7 +90,13 @@ export function assertProfileChatVersion(key: string, current: number): boolean 
 export function setProfileConnectionBlocked(blocked: boolean): void { connectionBlocked = blocked }
 export function hasPendingProfileWrites(): boolean { return outbox.length > 0 || draining }
 export function profileWriteStatus(): { blocked: boolean; pending: boolean; error: string } {
-  return { blocked: connectionBlocked, pending: hasPendingProfileWrites(), error: failure instanceof Error ? failure.message : failure ? '本机资料尚未保存。' : recovery.size ? '另一窗口已清空聊天；本页未保存内容已保留，可导出草稿。' : '' }
+  return { blocked: connectionBlocked, pending: hasPendingProfileWrites(), error: failure instanceof Error ? failure.message : failure ? '本机资料尚未保存。' : '' }
+}
+export function profileRecoveryMessage(): string {
+  if ([...recovery.values()].some(entry => entry.reason === 'queue-conflict')) {
+    return '待处理队列已被其他窗口更新，其他资料仍可保存。请先导出未保存的内容，再刷新页面读取最新队列。'
+  }
+  return recovery.size ? '另一窗口已清空聊天，旧内容未重新写入。本页未保存的草稿可以单独导出。' : ''
 }
 export function hasProfileRecoveryData(): boolean { return recovery.size > 0 }
 export function exportProfileRecovery(): Blob { return new Blob([JSON.stringify({ format: 'huiyu-unsaved-profile', version: 1, records: [...recovery.values()] }, null, 2)], { type: 'application/json' }) }
@@ -117,6 +132,9 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
   // startup authority still cannot write to the old browser source.
   assertMigrationWritable()
   const identity = cacheKey(key, session), selected = port!, epoch = generation
+  // Even after a profile refresh, this page may still hold a stale queue in
+  // its own editor. Only a new page can resume mutations after a conflict.
+  if (recovery.get(identity)?.reason === 'queue-conflict') throw queueConflictError()
   const previous = values.get(identity)
   const queuedPredecessor = previous && optimisticRecords.has(previous)
   const mergedSetting = domain === 'settings' && (key === 'aics_scene_favorites' || key === 'aics_hidden_scenes'
@@ -138,7 +156,7 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
   }
   const delivery = createProfileWriteReceipt(key, resumeWrites)
   latestWrites.set(identity, delivery.receipt)
-  outbox.push({ delivery, run: async () => {
+  outbox.push({ identity, operation, delivery, run: async () => {
     const { runProfileWrite } = await import('./profileOperations')
     return runProfileWrite(operation, {
       port: selected, windowId,
@@ -182,7 +200,22 @@ function drain() {
         const entry = outbox[0], outcome = await entry.run()
         outbox.shift()
         if (outcome === 'confirmed') entry.delivery.confirmed()
-        else entry.delivery.failed(new Error('另一窗口已清空聊天；本次内容保留在恢复草稿中，未重新写入。'), true)
+        else if (outcome === 'recovered') entry.delivery.failed(new Error('另一窗口已清空聊天；本次内容保留在恢复草稿中，未重新写入。'), true)
+        else {
+          // The server definitively rejected this queue revision. No queued
+          // successor for this key may dispatch against the superseded body.
+          // All are full snapshots, so preserve the latest intended body.
+          const retired = [entry]
+          for (let i = 0; i < outbox.length;) {
+            if (outbox[i].identity === entry.identity) retired.push(...outbox.splice(i, 1))
+            else i++
+          }
+          const { key, sendValue } = retired[retired.length - 1].operation
+          recovery.set(entry.identity, { key, value: sendValue, reason: 'queue-conflict' })
+          const error = queueConflictError()
+          for (const discarded of retired) discarded.delivery.failed(error, true)
+          window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: error.message }))
+        }
       }
     }
     catch (error) {

@@ -24,14 +24,25 @@ pub struct OpenedMedia {
     version: media::FileIdentity,
     native: crate::file_identity::Identity,
 }
+pub(super) struct ReadProof {
+    pub(super) native: crate::file_identity::Identity,
+    pub(super) version: media::FileIdentity,
+    pub(super) bytes: u64,
+    pub(super) hash: String,
+    pub(super) mime: String,
+}
 pub(super) struct Verifier {
     workers: Arc<Semaphore>,
     checks: Arc<Semaphore>,
     paths: Mutex<HashMap<PathBuf, Weak<AsyncMutex<()>>>>,
-    cache: Mutex<lru::LruCache<PathBuf, media::FileIdentity>>,
+    cache: Mutex<lru::LruCache<PathBuf, ReadProof>>,
     closed: CancellationToken,
 }
 impl Verifier {
+    pub(super) fn remember(&self, path: PathBuf, proof: ReadProof) {
+        self.cache.lock().unwrap().put(path, proof);
+    }
+
     pub fn new() -> Self {
         Self {
             workers: Arc::new(Semaphore::new(WORKERS as usize)),
@@ -122,16 +133,23 @@ impl Verifier {
                 let file = File::open(&source.path)?;
 
                 let before = media::FileIdentity::of(&file)?;
-                let cached = verifier.cache.lock().unwrap().get(&source.path) == Some(&before);
+                let native = crate::file_identity::opened(&file)?;
+                let cached = verifier
+                    .cache
+                    .lock()
+                    .unwrap()
+                    .get(&source.path)
+                    .is_some_and(|proof| {
+                        proof.version == before
+                            && proof.native == native
+                            && proof.bytes == source.total_bytes
+                            && proof.hash == source.sha256
+                            && proof.mime == source.mime
+                    });
                 check(&checking_cancel)?;
                 // Do not retain an opened file while awaiting a hash slot when
                 // identity changed; cold read handles remain bounded by WORKERS.
-                let cached = if cached {
-                    let native = crate::file_identity::opened(&file)?;
-                    Some((file, before, native))
-                } else {
-                    None
-                };
+                let cached = cached.then_some((file, before, native));
                 Ok::<_, ApiError>((source, guard, owner, cached))
             })
             .await
@@ -186,8 +204,16 @@ impl Verifier {
                 ));
             }
             check(&cancelled)?;
-            let mut cache = verifier.cache.lock().unwrap();
-            cache.put(source.path.clone(), before.clone());
+            verifier.remember(
+                source.path.clone(),
+                ReadProof {
+                    native: native.clone(),
+                    version: before.clone(),
+                    bytes,
+                    hash,
+                    mime: source.mime.clone(),
+                },
+            );
             file.rewind()?;
             Ok(OpenedMedia {
                 media: source,

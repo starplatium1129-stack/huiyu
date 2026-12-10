@@ -126,15 +126,7 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
   let diagnosticRevision = 0
   if (getCurrentScope()) onScopeDispose(() => { disposed = true })
 
-  /**
-   * 队列快照持久化（2026-08-30 UX 审计 P0-5）。
-   *
-   * 队列此前只活在 PromptBuilderView 作用域：离开页面（onUnmounted→dispose→
-   * cancel）或刷新，pending 队列整组蒸发且无任何解释。现在 pending 任务实时
-   * 落 localStorage，回到绘图页时恢复（置暂停，不自动开跑）；在途任务不保
-   * 留——Web 在途请求由页面取消。桌面使用 workspace draft 保存任务意图与
-   * 稳定请求身份；已接受任务仍由 runtime 持有，恢复只查询，不自动重发。
-   */
+  /** Desktop checkpoints preserve the original task identity; restoration never resubmits. */
   function readQueueSnapshot(): SDQueueJob[] {
     if (durable) {
       try { return queueStorage!.read() }
@@ -208,12 +200,7 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
     return url
   }
 
-  /**
-   * 成片入册（直出 / 队列共用同一实现，2026-08-30 UX 审计 P0-8）。
-   *
-   * 此前只有队列与批量路径自动入册，直出成片要手点「保存快照」，忘点后
-   * 切页即丢。抽出来后直出路径同样自动写历史，三条路径行为一致。
-   */
+  /** Direct and queued results both archive the frozen job context. */
   async function commitJobResult(job: Omit<SDQueueJob, 'id'>, url: string): Promise<HistoryEntry | null> {
     const completed = completedJobs.get(job)
     const context = completed?.context ?? jobResultContext(job)

@@ -29,6 +29,7 @@ export type { TaskRecord, TaskSummary } from '../../types/tasks'
 
 const base = '/api/tasks/v1'
 const TASK_SSE_SNAPSHOT_TIMEOUT_MS = 35_000
+const MAX_CONSECUTIVE_STATUS_FAILURES = 3
 let activeEpoch = '', activeWorkspace = '', activeRead = 0
 let readEpoch = '', readRevision = 0
 function epoch() { return getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch || '' }
@@ -350,10 +351,13 @@ async function tryWaitViaSse(
 export async function waitForRuntimeTask(id: string, signal: AbortSignal, update: (task: TaskSummary) => void,
   options: { timeoutMs?: number; runningIntervalMs?: number; onDetail?: (task: TaskRecord) => void } = {}): Promise<TaskRecord> {
   const deadline = options.timeoutMs === undefined ? Infinity : Date.now() + options.timeoutMs
+  const expected = epoch()
   const streamed = await tryWaitViaSse(id, signal, deadline, update, options)
   if (streamed) return streamed
+  let consecutiveFailures = 0
   for (;;) {
     signal.throwIfAborted()
+    assertTaskEpoch(expected)
     let detail: TaskRecord | undefined
     let task: TaskSummary
     try {
@@ -369,9 +373,15 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
       }
     } catch (error) {
       signal.throwIfAborted()
+      assertTaskEpoch(expected)
       const transient = error instanceof ApiClientError
         && (error.kind === 'network' || error.kind === 'timeout' || (error.kind === 'http' && error.status >= 500))
-      if (!transient || Date.now() >= deadline) throw error
+      if (!transient) throw error
+      if (++consecutiveFailures >= MAX_CONSECUTIVE_STATUS_FAILURES || Date.now() >= deadline) {
+        // Stop observing, not the already accepted job. Its original key remains
+        // the only identity used when the user reconnects.
+        throw new Error('暂时无法读取任务进度。原任务已保留，连接恢复后可继续查看，不会重复提交。', { cause: error })
+      }
       await new Promise<void>((resolve, reject) => {
         const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(new DOMException('停止查看', 'AbortError')) }
         const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, 1000)
@@ -380,6 +390,8 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
       continue
     }
     signal.throwIfAborted()
+    assertTaskEpoch(expected)
+    consecutiveFailures = 0
     if (detail) options.onDetail?.(detail)
     update(task)
     if (task.upstreamSettled && (task.status === 'failed' || task.status === 'cancelled')) throw new AcceptedTaskTerminalError(task.taskId, task.status, taskMessage(task))
@@ -415,8 +427,17 @@ export async function resolveRuntimeResult(url: string, signal?: AbortSignal, kn
   return Object.freeze({ path: url, authority, media: Object.freeze({ ...media }) })
 }
 async function readRuntimeResult(source: Awaited<ReturnType<typeof resolveRuntimeResult>>, signal?: AbortSignal): Promise<Blob> {
-  const requestSignal = AbortSignal.any([AbortSignal.timeout(120_000), ...(signal ? [signal] : [])])
   const media = source.media
+  const videoTransfer = media.mime.startsWith('video/') ? new AbortController() : undefined
+  const deadline = videoTransfer?.signal ?? AbortSignal.timeout(120_000)
+  const requestSignal = AbortSignal.any([deadline, ...(signal ? [signal] : [])])
+  let stalled: ReturnType<typeof setTimeout> | undefined
+  const refreshVideoDeadline = () => {
+    if (!videoTransfer) return
+    clearTimeout(stalled)
+    stalled = setTimeout(() => videoTransfer.abort(new DOMException('视频下载已连续两分钟没有收到数据，请重试。', 'TimeoutError')), 120_000)
+  }
+  refreshVideoDeadline()
   let response: Response | undefined
   const read = async () => {
     requestSignal.throwIfAborted()
@@ -433,13 +454,33 @@ async function readRuntimeResult(source: Awaited<ReturnType<typeof resolveRuntim
   try {
     const initial = await read()
     // Do not bring videos or oversized results into the in-memory retry path.
-    const blob = media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
-      ? await readImageResultBody(initial, requestSignal, read)
-      : await initial.blob()
+    let blob: Blob
+    if (videoTransfer) {
+      if (!initial.body) throw new Error('视频结果没有可读取的数据')
+      let received = 0
+      const stream = initial.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, output) {
+          if (!chunk.byteLength) return
+          received += chunk.byteLength
+          if (received > media.bytes) throw new Error('视频结果大小与原记录不一致')
+          refreshVideoDeadline()
+          output.enqueue(chunk)
+        },
+        flush() {
+          if (received !== media.bytes) throw new Error('视频结果未完整收到，请重试下载')
+        },
+      }), { signal: requestSignal })
+      blob = await new Response(stream, { headers: { 'Content-Type': initial.headers.get('Content-Type') ?? media.mime } }).blob()
+    } else {
+      blob = media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
+        ? await readImageResultBody(initial, requestSignal, read)
+        : await initial.blob()
+    }
     requestSignal.throwIfAborted(); assertWorkspaceMediaAuthority(source.authority)
     rememberWorkspaceMedia(blob, media, source.authority)
     return blob
   } finally {
+    clearTimeout(stalled)
     if (response && !response.bodyUsed) await response.body?.cancel().catch(() => {})
   }
 }

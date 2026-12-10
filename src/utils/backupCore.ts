@@ -213,7 +213,12 @@ function backupSafeSettings(settings: Record<string, string>): Record<string, st
 }
 
 function recordTimestamp(record: BackupRecord): number {
-  return finite(record.timestamp ?? record.updatedAt ?? record.createdAt)
+  return finite(record.timestamp ?? record.createdAt ?? record.updatedAt)
+}
+
+function recordEditTime(record: BackupRecord): number {
+  const value = record.updatedAt
+  return typeof value === 'number' || typeof value === 'string' ? Math.max(0, finite(value)) : 0
 }
 
 export function mergeBackupRecords(current: BackupRecord[], incoming: BackupRecord[]): BackupRecord[] {
@@ -224,8 +229,12 @@ export function mergeBackupRecords(current: BackupRecord[], incoming: BackupReco
       ? `id:${String(item.id)}`
       : timestamp ? `legacy:${timestamp}` : `${source}:${index}`
     const previous = merged.get(key)
-    if (!previous || recordTimestamp(item) >= recordTimestamp(previous)) {
-      merged.set(key, previous ? { ...previous, ...item } : { ...item })
+    const previousEdit = previous ? recordEditTime(previous) : 0
+    // The creation date is not a revision. Legacy local records can have
+    // unsynchronized edits even without updatedAt, so ties and missing edit
+    // times keep the local record intact rather than reviving older fields.
+    if (!previous || (previousEdit > 0 && recordEditTime(item) > previousEdit)) {
+      merged.set(key, { ...item })
     }
   }
   current.forEach((item, index) => insert(item, index, 'current'))

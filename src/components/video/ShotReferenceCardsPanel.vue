@@ -97,6 +97,7 @@
                   :alt="`角色 ${cardIndex + 1} 参考图 ${imageIndex + 1}`"
                   loading="lazy"
                 />
+                <span v-else class="shot-reference-hint">{{ image.sourceName || '待恢复参考图' }}</span>
               </button>
             </StudioTooltip>
             <button
@@ -119,7 +120,8 @@
           <p class="shot-reference-hint">
             参考图 {{ card.images.length }} / 4<span v-if="card.images.some(image => !image.name)"> · 有图片待上传</span>
           </p>
-          <p v-if="card.images.length" class="shot-reference-hint">参考图片保留在当前窗口；刷新后需重新选择。</p>
+          <p v-if="card.images.some(image => image.issue)" class="shot-reference-hint" role="status">{{ card.images.find(image => image.issue)?.issue }}</p>
+          <p v-if="card.images.some(image => !image.imageId || image.needsSave)" class="shot-reference-hint">部分原图尚未保存，刷新前请完成准备或重试。</p>
           <input
             :ref="(el) => setReferenceInput(el, cardIndex)"
             type="file"

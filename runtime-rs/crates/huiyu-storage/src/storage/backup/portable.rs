@@ -12,7 +12,7 @@ fn entries(manifest: &Value) -> Result<Vec<(String, Value)>> {
     {
         entries.push((
             object_relative(string(item, "hash")?)?,
-            json!({"bytes":item["bytes"],"sha256":item["hash"]}),
+            json!({"bytes":item["bytes"],"sha256":item["hash"],"mime":item["mime"]}),
         ));
     }
     Ok(entries)
@@ -21,6 +21,7 @@ fn transfer(
     input: &mut impl Read,
     output: &mut impl Write,
     expected: &Value,
+    mut mime: Option<&str>,
     job: &crate::workspace_jobs::Job,
 ) -> Result<()> {
     let mut left = expected["bytes"]
@@ -28,15 +29,22 @@ fn transfer(
         .ok_or_else(|| invalid_backup("Missing file size"))?;
     let mut hash = Sha256::new();
     let mut buffer = vec![0u8; 1024 * 1024];
+    // The pack's database has no media MIME. For media, sniff the same bytes
+    // we hash and write, rather than doing a separate pass over the source.
     while left > 0 {
         job.check()?;
         let amount = left.min(buffer.len() as u64) as usize;
         input.read_exact(&mut buffer[..amount])?;
+        if let Some(mime) = mime.take()
+            && media::detected_mime(&buffer[..amount.min(4096)]) != Some(mime)
+        {
+            return Err(invalid_backup("Portable backup media type mismatch"));
+        }
         output.write_all(&buffer[..amount])?;
         hash.update(&buffer[..amount]);
         left -= amount as u64;
     }
-    if hex::encode(hash.finalize()) != expected["sha256"].as_str().unwrap_or("") {
+    if mime.is_some() || hex::encode(hash.finalize()) != expected["sha256"].as_str().unwrap_or("") {
         return Err(invalid_backup("Portable backup checksum mismatch"));
     }
     Ok(())
@@ -57,7 +65,9 @@ pub(in crate::storage) fn export(
     };
     let directory = schema::safe(&files.root, format!("backups/{id}"))?;
     let manifest = manifest(&files, &directory, &id)?;
-    verify_snapshot(&files, &directory, &manifest)?;
+    // Keep the database, workspace markers and inventory checks. Each source
+    // media is checked in the one transfer below; an error leaves no pack.
+    verify_snapshot_inventory(&files, &directory, &manifest)?;
     let parent = target
         .parent()
         .ok_or_else(|| invalid_backup("Invalid destination"))?;
@@ -75,8 +85,29 @@ pub(in crate::storage) fn export(
     let entries = entries(&manifest)?;
     for (index, (relative, expected)) in entries.iter().enumerate() {
         job.progress("exporting-backup", index as u64, entries.len() as u64);
-        let mut input = fs::File::open(schema::safe(&directory, relative)?)?;
-        transfer(&mut input, &mut output, expected, &job)?;
+        let path = schema::safe(&directory, relative)?;
+        if !fs::symlink_metadata(&path)?.is_file() {
+            return Err(invalid_backup(
+                "Portable backup source is not a regular file",
+            ));
+        }
+        let mut input = fs::File::open(path)?;
+        let metadata = input.metadata()?;
+        if !metadata.is_file() || Some(metadata.len()) != expected["bytes"].as_u64() {
+            return Err(invalid_backup(
+                "Portable backup source size or type mismatch",
+            ));
+        }
+        transfer(
+            &mut input,
+            &mut output,
+            expected,
+            expected["mime"].as_str(),
+            &job,
+        )?;
+        if input.read(&mut [0u8; 1])? != 0 {
+            return Err(invalid_backup("Portable backup source has trailing data"));
+        }
     }
     job.check()?;
     output.as_file().sync_all()?;
@@ -155,7 +186,7 @@ pub(in crate::storage) fn import(
             .create_new(true)
             .write(true)
             .open(target)?;
-        transfer(&mut input, &mut output, expected, &job)?;
+        transfer(&mut input, &mut output, expected, None, &job)?;
         output.sync_all()?;
     }
     if input.read(&mut [0u8; 1])? != 0 {

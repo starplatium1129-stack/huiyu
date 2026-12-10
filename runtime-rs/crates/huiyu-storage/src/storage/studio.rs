@@ -2,6 +2,7 @@
 mod restore;
 mod video;
 mod exports;
+pub(super) use exports::saved_clip;
 use super::records::json_column;
 use super::*;
 pub(super) use restore::restore_records;

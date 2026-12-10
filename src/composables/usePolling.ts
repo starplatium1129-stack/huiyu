@@ -1,20 +1,6 @@
 import { getCurrentScope, onScopeDispose, ref, type Ref } from 'vue'
 
-/**
- * usePolling —— 轮询逻辑的通用底座（2026-08-28 工程审计 P1-9）。
- *
- * 此前轮询在 6 处各自实现（useTrainingPolling/useLegacySdTasks/useAnimaSession/
- * useControlStatus/useShotBatchMachine/useCharacterRoomSession/VideoStudioView），
- * 每套自带 timer/abort/generation 守卫，语义各异。本底座收敛共同语义：
- *   - in-flight 去重：上一次 tick 未完成时不发起下一次；
- *   - generation 守卫：stop() 后仍在飞的 tick 完成回调被丢弃，不会重启计时器；
- *   - 暂停门控：paused 为 true 时暂停计时（页面隐藏），恢复 false 自动续跑；
- *   - scope 自动清理：在组件/作用域内使用时随 dispose 自动 stop。
- *
- * tick 返回 false（或 Promise<false>）表示「轮询应结束」，等效自动 stop。
- * 替换进度：useControlStatus 已接入；useLegacySdTasks（while-await 循环语义
- * 不同，不强行套）；其余生成链路轮询按专项排期逐个迁移。
- */
+/** Coalesces in-flight ticks; stale generations cannot restart the timer after stop. */
 
 interface UsePollingOptions {
   intervalMs: number

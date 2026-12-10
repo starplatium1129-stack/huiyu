@@ -100,6 +100,50 @@ pub(super) async fn handle(state: &AppState, input: &Value, principal: &str) -> 
             "作品库连接已变化，请回到原工作区重新导出",
         ));
     }
+    if action == "studio-video-save" {
+        let storage = storage.ok_or_else(|| ApiError::invalid("本机工作区不可用"))?;
+        if input["workspaceId"] != storage.workspace_id()
+            || input["runtimeEpoch"] != storage.runtime_epoch()
+        {
+            return Err(ApiError::invalid("工作区已变化，请重新打开成片"));
+        }
+        let read_id = |key: &str| {
+            input[key]
+                .as_str()
+                .filter(|id| {
+                    !id.is_empty()
+                        && id.len() <= 128
+                        && id
+                            .bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
+                })
+                .map(str::to_owned)
+                .ok_or_else(|| ApiError::invalid("成片编号无效"))
+        };
+        let (project, export, version) = (
+            read_id("projectId")?,
+            read_id("exportId")?,
+            read_id("versionId")?,
+        );
+        let target = std::path::PathBuf::from(path);
+        if !target.is_absolute() {
+            return Err(ApiError::invalid("请选择有效的保存路径"));
+        }
+        let command = json!({"kind":action,"operationId":id,"path":path,"projectId":project,"exportId":export,
+            "versionId":version,"workspaceId":input["workspaceId"],"runtimeEpoch":input["runtimeEpoch"]});
+        let owner = principal.to_owned();
+        let snapshot = state.host.jobs.start(
+            principal,
+            command,
+            state.shutdown.clone(),
+            move |job| async move {
+                storage
+                    .save_studio_video(target, owner, project, export, version, job)
+                    .await
+            },
+        )?;
+        return Ok(json!({"job":snapshot}));
+    }
     let command = json!({"kind":action,"operationId":id,"path":path,"backupId":input["backupId"],"workspaceId":input["workspaceId"]});
     let owned = state.clone();
     let principal_owned = principal.to_owned();

@@ -95,17 +95,21 @@ export function useShotImport(deps: ShotImportDeps) {
     try {
       const reference = repository.getWorkspaceMediaReference?.(imageId)
       authority = reference?.authority
-      // The preview still needs a Blob; workspace imports reuse the durable bytes.
-      const blob = await repository.getImage(imageId, controller.signal)
+      const preview = reference
+        ? await repository.getPreview?.(reference.alias, 560, controller.signal).catch(() => null)
+        : null
       if (!current()) return
-      if (!blob || !blob.size) return false
-      let name: string
-      if (reference) name = (await importWorkspaceVideoImage(reference.alias, controller.signal)).name
-      else name = (await uploadVideoImage(blob, undefined, controller.signal)).name
+      const thumbnail = preview?.startsWith('data:image/') ? preview : ''
+      const blob = thumbnail ? null : await repository.getImage(imageId, controller.signal)
       if (!current()) return
-      const imageUrl = URL.createObjectURL(blob)
+      if (!blob?.size && !thumbnail) return false
+      const upload = reference
+        ? await importWorkspaceVideoImage(reference.alias, controller.signal)
+        : blob ? await uploadVideoImage(blob, undefined, controller.signal) : null
+      if (!current() || !upload) return
+      const imageUrl = blob ? URL.createObjectURL(blob) : thumbnail
       if (shot.imageUrl) URL.revokeObjectURL(shot.imageUrl)
-      shot.imageName = name
+      shot.imageName = upload.name
       shot.imageUrl = imageUrl
       return true
     } catch {

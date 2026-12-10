@@ -149,16 +149,18 @@
 
 同一台 RTX 4070 Ti SUPER 用相同配置对照拆分前后版本。Remacri 纯放大、UltraSharp 放大后重绘、出图时 Remacri，以及取消后重试的四组结果逐像素一致。采样中途取消的两次测量分别为 560 ms 和 565 ms，任务均结束且未产生成片。这组数据对应拆分当时的 HTTP 路径，后续 Worker 的数据见 5.3。
 
-### 5.2 彻底清仓 Python 尾巴（真正 100% Zero-Python 默认包）
+### 5.2 默认包不携带 Python 运行时或 PyTorch
 当前已确立清晰的双原生引擎边界：**大模型（扩散 / LLM / VAE / ESRGAN）归 `sd.cpp`，小视觉模型（PixAI / MangaLine / CLIPSeg）归 Rust + ONNX Runtime，像素算法（RCAS / 漫画网点 / Inpaint 合成）归 Rust / C++**。
 - 完成漫画化去 Python 收尾后，对 `tools/inference/*.py` 做全量引用盘点，清理所有已无调用方的历史脚本、打包条目与 venv 环境提示。
-- 对 `ANIMA_UNSUPPORTED` 仅剩的 `regions` / `sketchControl`（及其他零星旧路径）做去留决断：常用项原生化，其余归档或剥离为独立可选扩展，让默认桌面安装包彻底零 Python / 零 PyTorch。
+- 对 `ANIMA_UNSUPPORTED` 仅剩的 `regions` / `sketchControl`（及其他零星旧路径）做去留决断：常用项原生化，其余归档或剥离为独立可选扩展，让默认桌面安装包无需打包 Python 解释器、PyTorch 或模型。
 
 **2026-12-08 进展**　默认桌面安装包已切换为 **Zero-Python**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 已将全部推理、工具与语音 `.py` 移出默认打包清单，并在生成资源索引时通过 `assertNativeDesktopFiles` 强制拦截任何 `.py` 混入，主包仅保留 JSON 契约清单、许可证与 `python-extension.json`。历史 Python 推理与辅助脚本由 [desktop-python-extension.ts](../../scripts/lib/desktop-python-extension.ts) 打包为独立可选扩展，运行时经 [python_extension.rs](../../runtime-rs/src/python_extension.rs) 对 `extensions/python-<digest>/` 执行全树 SHA-256 与重解析点校验，未安装扩展时在界面给出清晰安装引导。
 
 **2026-12-08 已完成默认包拆分**　桌面打包将仍有调用方的 Python 脚本移入 `HUIYU-Python-<版本>.zip`。区域提示词 `regions`、LLLite 草图 `sketchControl` 和其他兼容功能按需准备。扩展随桌面版本配套，启动时核对完整文件清单和 SHA-256，控制室会显示扩展缺失、就绪或校验失败。 [Python 扩展安装与功能清单](independent-inference.md)
 
-本地打包验证中，默认资源含 0 个 Python 文件。1.3.1 扩展包含 126 个文件，其中 104 个是 Python 文件，ZIP 约 1.83 MB。在未安装扩展的隔离环境里，Anima sd.cpp 成功生成 `512×640` PNG。安装对应扩展并重启后，兼容 Worker 路径恢复。额外加入清单外文件时，扩展会被判为无效。
+拆包当时的本地验证中，默认资源含 0 个 Python 文件。1.3.1 扩展包含 126 个文件，其中 104 个是 Python 文件，ZIP 约 1.83 MB。在未安装扩展的隔离环境里，Anima sd.cpp 成功生成 `512×640` PNG。安装对应扩展并重启后，兼容 Worker 路径恢复。额外加入清单外文件时，扩展会被判为无效。
+
+**语音升级修正**　默认包明确随附三个应用自有启动脚本（本机 GPT-SoVITS、VoxCPM2、日语翻译）和对应管理脚本。覆盖升级无需手动补推理扩展；既有解释器、模型与声线仍保存在 AI 工作区，其他 Python 文件依旧不能进入默认包。
 
 ### 5.3 薄 FFI + 共享内存 Worker 替代 `sd-server-png.exe` HTTP 栈
 - 保持独立子进程隔离（防止 CUDA OOM / 驱动重置拖垮 Tauri 主窗口），将 `sd-server-png.exe` 替换为极简原生 Worker（Named Pipe + 共享内存直传 RGB/Mask 缓冲 + `libloading` 直调 `stable-diffusion.dll` C API，复用 `ffi_upscale.rs` 已有范式）。
@@ -352,7 +354,7 @@ ConvRot 已预留 2560 和 10240 宽度。旧宽度仍限制在 3 GiB，新宽�
 
 #### 2026-12-09 反馈链路修正
 
-- **画布预览**：当前任务的预览解码完成即可显示，不会因为还有新帧待解码而一直空着。待解码队列仍只保留一张最新帧；停止、换任务和高清成片接替时仍丢弃过期帧。这不改变引擎采样步数、取帧频率或成片。
+- **画布预览**：当前任务的预览解码完成即可显示，不会因为还有新帧待解码而一直空着。待解码队列仍只保留一张最新帧；停止、换任务和高清成片接替时仍丢弃过期帧。这不改变引擎采样步数、取帧频率或成片。 Anima 成片由画布解码，不在任务交付前重复等待；已显示的预览保留到成片就绪。
 - **进度与恢复**：过期阶段的百分比不再抬高当前进度，也不会提前触发更密集的状态轮询。桌面端流式连接连续 35 秒没有收到原任务有效快照时，改用原任务编号轮询；单独的心跳不会掩盖停滞，不会重新提交生成。
 
 云端 Chrome 用真实画室组件回放 JPEG：突发场景每 24 ms 推送一张、给离屏解码人为增加 70 ms 等待，前后各 12 次。首张可见预览中位数从 653 ms 降至约 85 ms，推送期间可见帧从 0 张增至 7 张，每次离屏解码次数均为 9。常规间隔回放（每 100 ms 一张）两版都显示 6/6 张。前后均验证过成片接替和取消后旧帧不再出现。另用本地 HTTP 回放只发心跳的连接，旧版在 41 秒观察截止时未查到结果，新版约 35 秒读回同一任务；正常快照流仍不发轮询。以上不是 Windows WebView 或 GPU 生图耗时。

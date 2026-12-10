@@ -301,6 +301,9 @@ pub(super) fn finish(
             // Existing-object retries may still remove a staging hard link at
             // commit. Keep the successful receipt, but never cache stale proof.
             if verified.check(&c.root).is_ok() {
+                if let Some(reader) = &c.read_verification {
+                    verified.remember_for_reads(reader);
+                }
                 c.media_verified = Some(verified);
             }
             let _ = pending.reply.send(Ok(value));

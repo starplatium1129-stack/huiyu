@@ -235,7 +235,6 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
   const characters = computed(() => parsePromptCharacters(sceneStore.drawingProfiles))
   const popularCharacters = computed(() => sceneStore.popularCharacters)
   const loadPopularCatalog = sceneStore.loadPopularCharacters
-  /** 当前主体对应的画师专属推荐（2026-09-05 从 PromptBuilderView 迁入：纯 store 派生）。 */
   const currentCuratedArtistStyles = computed<string[]>(() => {
     if (isUnbound.value) return []
     if (isPopular.value) {
@@ -396,7 +395,6 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     popularCharacters, sceneBlueprints, restoreDirectorState,
   })
 
-  // 2026-08-29 UX 收编：原生自绘 pb-toast 退役，统一走全局 useToast。
   function flash(msg: string, duration = 2500, type: 'info' | 'success' | 'warning' | 'error' = 'info') {
     toast.show(msg, type, duration)
   }
@@ -406,7 +404,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
   }
 
   /**
-   * 把出图参数恢复为当前底模的推荐值（2026-08-30 UX 审计 P1）。
+   * 把出图参数恢复为当前底模的推荐值。
    *
    * 关键是先清 touched：applyModelProfileToParams 会跳过用户碰过的字段，
    * 不清的话「恢复默认」点下去界面纹丝不动，用户只会判定按钮坏了。

@@ -53,6 +53,14 @@ function dimensions(v: RecordValue) {
     quality: choice(v.quality, ['fast', 'standard', 'fine'], 'standard'), steps: choice(v.steps, [4, 8], 8),
     updatedAt: number(v.updatedAt, 0) }
 }
+function referenceImages(value: unknown, limit: number) {
+  const images = list(value)
+  if (images.length > limit) throw new Error('草稿参考图数量超过上限')
+  return images.map(value => {
+    const image = object(value)
+    return { imageId: identity(image.imageId), name: text(image.name) }
+  })
+}
 function promptRecipes(value: unknown): VideoPromptDrafts {
   const stored = object(value)
   const drafts: VideoPromptDrafts = {}
@@ -147,7 +155,8 @@ export const videoDraftCodec = {
       nativeH3Steps: choice(v.nativeH3Steps, ['auto', 2, 4, 8] as const, 'auto'),
       h3LightVae: v.h3LightVae !== false,
       cards: list(v.cards).map(value => { const card = object(value); return { label: text(card.label), characterId: text(card.characterId), outfitId: text(card.outfitId),
-        ...(card.outfitProseOverride === undefined ? {} : { outfitProseOverride: text(card.outfitProseOverride) }) } }),
+        ...(card.outfitProseOverride === undefined ? {} : { outfitProseOverride: text(card.outfitProseOverride) }),
+        ...(card.referenceImages === undefined ? {} : { referenceImages: referenceImages(card.referenceImages, 4) }) } }),
       shots: list(v.shots).map(shot),
       ...(v.scenarioImportReceipts === undefined ? {} : { scenarioImportReceipts: list(v.scenarioImportReceipts).map(identity) }) }
   },

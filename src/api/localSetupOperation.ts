@@ -1,23 +1,34 @@
 import { localSetupApi } from './localSetupApi'
+import { readTaskStatus } from './taskStatusRead'
 import type { ControlActionResult } from '../types/api'
 
-export async function waitLocalSetupOperation(result:ControlActionResult,options:{signal?:AbortSignal;timeoutMs?:number;onMessage?:(message:string)=>void;onOperation?:(operation:ControlActionResult['operation'])=>void}={}) {
-  const id=result.operation?.id
+export async function waitLocalSetupOperation(result:ControlActionResult,options:{signal?:AbortSignal;timeoutMs?:number;recoverJournal?:boolean;onMessage?:(message:string)=>void;onOperation?:(operation:ControlActionResult['operation'])=>void}={}) {
+  const original=result.operation
+  const id=original?.id
   if(!id)throw new Error('准备操作尚未确认，请查看控制室')
   const timeout = AbortSignal.timeout(options.timeoutMs ?? 210_000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
+  const read = (): ReturnType<typeof localSetupApi.getOperation> => localSetupApi.getOperation(signal, id)
   let runtimeId = ''
   try {
     for (;;) {
       signal.throwIfAborted()
-      const status = await localSetupApi.getOperation(signal, id)
+      // A runtime restart may briefly interrupt the read before publishing the journal receipt.
+      const status = await (options.recoverJournal ? readTaskStatus(read, signal) : read())
       signal.throwIfAborted()
-      if (status.operation?.id !== id || runtimeId && runtimeId !== status.runtimeId) throw new Error('操作状态已改变，请查看控制室')
+      const operation = status.operation
+      if (operation?.id !== id) throw new Error('操作状态已改变，请查看控制室')
+      if (runtimeId && runtimeId !== status.runtimeId) {
+        // The install observer validates workspace ownership before it adopts a journal receipt.
+        const terminal = operation.status === 'completed' || operation.status === 'failed'
+        if (!options.recoverJournal || !terminal || operation.kind !== original.kind
+          || operation.startedAt !== original.startedAt) throw new Error('操作状态已改变，请查看控制室')
+      }
       runtimeId = status.runtimeId
-      options.onOperation?.(status.operation)
-      options.onMessage?.(status.operation.message)
-      if (status.operation.status === 'failed') throw new Error(status.operation.error || status.operation.message)
-      if (status.operation.status === 'completed') return
+      options.onOperation?.(operation)
+      options.onMessage?.(operation.message)
+      if (operation.status === 'failed') throw new Error(operation.error || operation.message)
+      if (operation.status === 'completed') return
       await new Promise<void>(resolve => setTimeout(resolve, 500))
     }
   } catch (error) {

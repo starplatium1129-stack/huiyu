@@ -20,18 +20,23 @@ interface Derivative {
 }
 
 function readShared<T>(reads: Map<string, SharedRead<T>>, key: string,
-  read: (signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T> {
+  read: (signal: AbortSignal, refreshDeadline: () => void) => Promise<T>, signal?: AbortSignal): Promise<T> {
   signal?.throwIfAborted()
   let entry = reads.get(key)
   if (!entry) {
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(new DOMException('作品读取超时', 'TimeoutError')), 35_000)
+    let timer: ReturnType<typeof setTimeout>
+    const refreshDeadline = () => {
+      clearTimeout(timer)
+      if (!controller.signal.aborted) timer = setTimeout(() => controller.abort(new DOMException('作品读取超时', 'TimeoutError')), 35_000)
+    }
+    refreshDeadline()
     const cleanup = () => {
       clearTimeout(timer)
       if (reads.get(key)?.controller === controller) reads.delete(key)
     }
     controller.signal.addEventListener('abort', cleanup, { once: true })
-    entry = { controller, readers: 0, promise: read(controller.signal).finally(() => {
+    entry = { controller, readers: 0, promise: read(controller.signal, refreshDeadline).finally(() => {
       cleanup()
       controller.signal.removeEventListener('abort', cleanup)
     }) }
@@ -167,7 +172,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       },
     }
   }
-  async function fetchImage(id: string, signal: AbortSignal): Promise<Blob | null> {
+  async function fetchImage(id: string, signal: AbortSignal, refreshDeadline: () => void): Promise<Blob | null> {
     signal.throwIfAborted()
     const authority = workspaceMediaAuthority()
     const path = `/api/workspace/media/${encodeURIComponent(id)}/content`
@@ -191,7 +196,21 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     try {
       const initial = await read()
       const media = receipt(initial)
-      const blob = media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
+      if (media.mime.startsWith('video/') && initial.body) {
+        // A long original can take longer than the initial read deadline without stalling.
+        refreshDeadline()
+      }
+      const videoBody = media.mime.startsWith('video/') && initial.body
+        ? initial.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+          transform(chunk, output) {
+            if (chunk.byteLength) refreshDeadline()
+            output.enqueue(chunk)
+          },
+        }), { signal })
+        : undefined
+      const blob = videoBody
+        ? await new Response(videoBody, { headers: { 'Content-Type': media.mime } }).blob()
+        : media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
         ? await readImageResultBody(initial, signal, async () => {
             const result = await read()
             const next = receipt(result)
@@ -220,7 +239,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
   async function getImage(id: string, signal?: AbortSignal): Promise<Blob | null> {
     signal?.throwIfAborted()
     const identity = key(id)
-    const value = await readShared(images, identity, readSignal => fetchImage(id, readSignal), signal)
+    const value = await readShared(images, identity, (readSignal, refreshDeadline) => fetchImage(id, readSignal, refreshDeadline), signal)
     signal?.throwIfAborted()
     if (key(id) !== identity) throw new Error('作品库连接已变化，请重新读取')
     return value

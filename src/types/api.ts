@@ -110,7 +110,6 @@ export interface VoiceSetupStatus {
     voiceScript?: boolean
     translationScript: boolean
   }
-  pythonExtension?: { state: 'missing' | 'invalid' | 'ready'; directory: string; version: string; downloadUrl: string } | null
   packs: VoicePackItem[]
 }
 

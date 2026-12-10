@@ -11,6 +11,7 @@ pub(super) fn run(
     derivatives: Arc<thumbnail::Cache>,
     gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
     gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
+    verification: Arc<verification::Verifier>,
 ) {
     let mut context = match schema::open(
         root,
@@ -32,6 +33,7 @@ pub(super) fn run(
             return;
         }
     };
+    context.read_verification = Some(verification);
     let mut copying: Option<Arc<AtomicBool>> = None;
     let mut collecting: Option<Arc<AtomicBool>> = None;
     let mut closing = Vec::new();

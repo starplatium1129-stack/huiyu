@@ -7,7 +7,7 @@ use crate::error::{ApiError, Result};
 use axum::extract::Multipart;
 use serde_json::{Value, json};
 use std::{
-    collections::HashSet,
+    collections::{HashMap, HashSet},
     fs,
     io::Write,
     path::{Path, PathBuf},
@@ -293,26 +293,32 @@ pub(super) fn publish(
         "presentation":{"id":id,"name":meta["name"],"image":"","caption":format!("{} · {}",meta["author"].as_str().unwrap(),meta["terms"].as_str().unwrap()),"description":"本机导入模型","icon":"character","greeting":"你好，今天想聊些什么？","roomCode":"LOCAL · LIVE2D","roomMood":"一起聊聊今天的生活与灵感","starters":["聊聊今天吧"],"voice":"","accent":"var(--accent)","live2dLayout":{"scale":1,"anchorX":0.5,"bottomOffset":0}}});
     let mut avatar = json!({"id":profile["avatarId"],"characterId":id,"name":"本机模型","modelPath":format!("/api/live2d-local/{id}/{manifest}"),"version":"1.0.0","profileId":profile["profileId"],"defaultOutfitId":"default","outfits":[{"id":"default","label":"原版服装"}],"expressions":null,"license":{"author":meta["author"],"terms":meta["terms"]}});
     avatar["expressions"] = Value::Array(expressions);
-    let mut hashes = serde_json::Map::new();
-    for file in &files {
-        hashes.insert(
-            file.clone(),
-            json!(editor::hash_file(
-                &model_file(&upload.directory, file)?,
-                cancel
-            )?),
-        );
-    }
+    // The editable fingerprint includes unreferenced files too. Scan the staged
+    // directory once and use the same digests for the smaller serving receipt.
+    let asset_hashes = editor::asset_hashes(&upload.directory, cancel)?;
+    let by_path: HashMap<_, _> = asset_hashes
+        .iter()
+        .map(|(path, digest)| (path.as_str(), digest.as_str()))
+        .collect();
+    let hashes = files
+        .iter()
+        .map(|file| {
+            by_path
+                .get(file.as_str())
+                .map(|hash| (file.clone(), json!(hash)))
+                .ok_or_else(|| invalid("Imported file is missing"))
+        })
+        .collect::<Result<serde_json::Map<_, _>>>()?;
     let mut receipt = json!({"character":null,"avatar":null,"profile":null,"manifest":manifest,"entryPath":entry,"files":null,"format":"cubism3","hashes":null});
     receipt["character"] = character;
     receipt["avatar"] = avatar;
     receipt["profile"] = profile;
     receipt["files"] = Value::Array(files.into_iter().map(Value::String).collect());
     receipt["hashes"] = Value::Object(hashes);
-    editor::save_receipt(&upload.directory, &receipt)?;
-    drop(receipt);
+    let fingerprint = editor::asset_fingerprint(&receipt, &asset_hashes)?;
+    let revision = editor::save_receipt(&upload.directory, &receipt)?;
     editor::check_cancel(cancel)?;
     fs::rename(&upload.directory, &target)?;
     upload.cleanup.published();
-    editor::get(root, id, cancel)
+    Ok(editor::profile_view(id, receipt, &revision, &fingerprint))
 }

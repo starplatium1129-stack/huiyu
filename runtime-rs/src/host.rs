@@ -81,6 +81,7 @@ async fn perform(
         "operation-cancel",
         "portable-export",
         "artwork-export",
+        "studio-video-save",
         "portable-import",
         "portable-activate",
     ]
@@ -118,7 +119,7 @@ async fn perform(
     );
     if matches!(
         action,
-        "portable-export" | "portable-import" | "portable-activate" | "artwork-export"
+        "portable-export" | "portable-import" | "portable-activate" | "artwork-export" | "studio-video-save"
     ) {
         return Ok(Json(portable::handle(state, &input, &principal).await?));
     }

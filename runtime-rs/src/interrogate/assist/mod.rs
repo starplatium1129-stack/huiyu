@@ -6,7 +6,11 @@ use axum::body::Bytes;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use image::{ImageDecoder, ImageReader, codecs::jpeg::JpegEncoder, imageops::FilterType};
 use serde_json::{Value, json};
-use std::{io::Cursor, sync::Arc, time::Duration};
+use std::{
+    io::Cursor,
+    sync::Arc,
+    time::{Duration, Instant},
+};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
 use tokio_util::sync::CancellationToken;
 
@@ -51,6 +55,12 @@ impl Evidence {
 
 type Original = (Bytes, Arc<OwnedSemaphorePermit>);
 
+pub(super) struct Timing {
+    pub total_ms: u128,
+    pub image_ms: Option<u128>,
+    pub vision_ms: Option<u128>,
+}
+
 pub(super) async fn enrich(
     app: &AppState,
     route: Option<crate::chat::VisionRoute>,
@@ -60,7 +70,10 @@ pub(super) async fn enrich(
     options: Options,
     parent: &CancellationToken,
     result: &mut Value,
-) {
+) -> Timing {
+    let started = Instant::now();
+    let mut image_started = None;
+    let mut vision_started = None;
     let cancel = parent.child_token();
     let _guard = cancel.clone().drop_guard();
     let work = async {
@@ -71,6 +84,7 @@ pub(super) async fn enrich(
             return Err(Fallback::MinorNsfw);
         }
         let model = route.model().to_owned();
+        image_started = Some(Instant::now());
         let permit = decoder_slots
             .acquire_owned()
             .await
@@ -86,6 +100,7 @@ pub(super) async fn enrich(
         })
         .await
         .map_err(|_| Fallback::Image)??;
+        vision_started = Some(Instant::now());
         let content = chat
             .vision_complete(
                 app,
@@ -110,8 +125,22 @@ pub(super) async fn enrich(
     });
     let outcome = tokio::select! {
         biased;
-        _ = cancel.cancelled() => return,
-        value = tokio::time::timeout(timeout, work) => value.unwrap_or(Err(Fallback::Timeout)),
+        _ = cancel.cancelled() => None,
+        value = tokio::time::timeout(timeout, work) => Some(value.unwrap_or(Err(Fallback::Timeout))),
+    };
+    let finished = Instant::now();
+    let timing = Timing {
+        total_ms: finished.duration_since(started).as_millis(),
+        image_ms: image_started.map(|start| {
+            vision_started
+                .unwrap_or(finished)
+                .duration_since(start)
+                .as_millis()
+        }),
+        vision_ms: vision_started.map(|start| finished.duration_since(start).as_millis()),
+    };
+    let Some(outcome) = outcome else {
+        return timing;
     };
     match outcome {
         Ok((parsed, provider, model)) => {
@@ -131,6 +160,7 @@ pub(super) async fn enrich(
             result["warning"] = json!(warning);
         }
     }
+    timing
 }
 
 enum Fallback {

@@ -94,6 +94,7 @@
           <StudioVersionMedia
             v-if="record.status === 'succeeded' && record.clipVersionId"
             :version-id="record.clipVersionId"
+            :native-export-id="record.id"
             :data="data"
             :repo="repo"
             :label="data.project.title + ' · 整片'"

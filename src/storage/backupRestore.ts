@@ -13,10 +13,11 @@ import { normalizeChatStorage } from '../utils/chatStorageCore'
 import { listCompanionCharacterIds, normalizeCompanionOutfit } from '../utils/companionRegistry'
 import { STORAGE_VERSION } from '@/config/characters'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
-import { imgPutRecord, imgDeleteMany } from '@/platform/web/imageStore'
+import { imgPutRecord, imgDeleteMany, imgGetRecord, type ImageRecordInput } from '@/platform/web/imageStore'
 import { kvGet, kvSetMany } from '@/platform/web/kvStore'
 import { withArtworkMutation } from './artworkMutation'
 import { mergeBackupRecords, type BackupFile, type BackupRecord } from '@/utils/backupCore'
+import { imageBlobDigest } from '@/utils/imageMedia'
 import { CHAT_ARCHIVE_KV_KEY, readChatArchive, withChatArchiveMutation } from './chatArchiveRepository'
 
 /** Validate and merge settings in memory before touching the user's existing storage. */
@@ -116,7 +117,7 @@ function rollbackSettings(previous: Record<string, string>, published: Record<st
   }
 }
 
-/** Stage new images under fresh IDs, then atomically publish history/projects. Never erase originals. */
+/** Stage only new images, then atomically publish history/projects. Never erase originals. */
 export async function restoreBackupData(imported: BackupFile, replace: boolean, owner: { check(): void; signal: AbortSignal }): Promise<void> {
   owner.check()
   return withArtworkMutation(() => {
@@ -132,17 +133,35 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
   const stagedIds: string[] = []
   const previousSettings = collectLiveLocalSettings(localStorage)
   const aliases = new Map<string, string>()
-  // Decode every image before writing anything: malformed base64 must leave the current library intact.
-  const images = imported.images.map(image => {
+  const images = new Map<string, ImageRecordInput>()
+  // Validate every image before writing anything. Stable aliases keep a
+  // retry from duplicating media, while including the source ID keeps distinct
+  // copies and including the verified bytes prevents stale-ID reuse.
+  for (const image of imported.images) {
+    check()
     const match = /^data:(image\/[^;,]+);base64,([\s\S]+)$/.exec(image.dataUrl)
     if (!match) throw new Error(`图片 ${image.id} 编码无效`)
     const bytes = Uint8Array.from(atob(match[2]), character => character.charCodeAt(0))
     if (!bytes.length) throw new Error(`图片 ${image.id} 为空`)
     if (aliases.has(image.id)) throw new Error(`备份含重复图片 ID：${image.id}`)
-    const id = `img_restore_${crypto.randomUUID()}`
+    const type = match[1].toLowerCase()
+    const blob = new Blob([bytes], { type })
+    const { sha256 } = await imageBlobDigest(blob, check)
+    const identity = /^img_restore_v2_[0-9a-f]{64}_([0-9a-f]{64})$/.exec(image.id)
+    const { sha256: mediaHash } = await imageBlobDigest(new Blob([JSON.stringify([type, sha256])]), check)
+    const id = identity?.[1] === mediaHash ? image.id
+      : `img_restore_v2_${(await imageBlobDigest(new Blob([image.id]), check)).sha256}_${mediaHash}`
     aliases.set(image.id, id)
-    return { id, blob: new Blob([bytes], { type: match[1] }), name: image.name, type: match[1], created_at: image.created_at }
-  })
+    if (images.has(id)) continue
+    const existing = await imgGetRecord(id)
+    check()
+    if (existing) {
+      if (existing.blob.size !== blob.size || existing.blob.type !== type
+        || (await imageBlobDigest(existing.blob, check)).sha256 !== sha256) {
+        throw new Error(`本地备份图片 ${id} 内容不匹配，已停止恢复，原图未改动`)
+      }
+    } else images.set(id, { id, blob, name: image.name, type, created_at: image.created_at })
+  }
   const [history, projects] = await Promise.all([kvGet<BackupRecord[]>(ARTWORK_HISTORY_KV_KEY), kvGet<BackupRecord[]>(ARTWORK_PROJECTS_KV_KEY)])
   check()
   const importedHistory = (remap(imported.data.history, aliases) as BackupRecord[]).map(record =>
@@ -166,10 +185,10 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     }
   }
   try {
-    for (const image of images) {
+    for (const image of images.values()) {
       check()
       stagedIds.push(image.id)
-      await imgPutRecord(image)
+      await imgPutRecord(image, check)
       check()
     }
     check()

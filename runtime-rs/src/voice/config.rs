@@ -1,7 +1,12 @@
 use crate::{config::Config, upstream::local_url};
 use serde::Deserialize;
 use serde_json::Value;
-use std::{collections::HashMap, env, path::PathBuf, sync::Arc};
+use std::{
+    collections::HashMap,
+    env,
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 
 pub(crate) fn is_valid_voice_id(id: &str) -> bool {
     !id.is_empty()
@@ -307,6 +312,11 @@ impl Engine {
         }
     }
 }
+/// Entry points are shipped with the app, independently from optional inference.
+pub(crate) fn tools_root(app: &Path) -> PathBuf {
+    env::var_os("AICS_TOOLS_ROOT").map_or_else(|| app.join("tools"), PathBuf::from)
+}
+
 impl Settings {
     pub fn load(config: &Config) -> Self {
         let root = &config.app_root;
@@ -344,12 +354,7 @@ impl Settings {
             .map(|n| n.round().clamp(1024.0, 65535.0) as u16)
             .unwrap_or(5310);
         let ai_root = &config.ai_workspace_root;
-        let python_root = crate::python_extension::root(root, ai_root);
-        let tools = if python_root == *root {
-            env::var_os("AICS_TOOLS_ROOT").map_or_else(|| root.join("tools"), PathBuf::from)
-        } else {
-            python_root.join("tools")
-        };
+        let tools = tools_root(root);
         let has_local_profiles = profiles.values().any(|profile| profile.configured());
         let engine = match saved["ttsEngine"].as_str() {
             Some("off") => Engine::Off,

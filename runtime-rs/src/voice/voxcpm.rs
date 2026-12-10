@@ -217,7 +217,11 @@ impl VoxCpm {
             missing.push("VoxCPM2 基座模型");
         }
         if !paths.script.is_file() {
-            missing.push("Python 扩展脚本 (voxcpm-server.py)");
+            return Err(ApiError::new(
+                503,
+                "VOICE_APP_FILES_MISSING",
+                "绘遇安装缺少随包语音脚本（voxcpm-server.py），请重新部署应用，保留原 AI 工作区",
+            ));
         }
         if !paths.config.is_file() {
             missing.push("config.json");
