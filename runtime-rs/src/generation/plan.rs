@@ -89,14 +89,14 @@ impl Service {
         config: Config,
         transport: LocalUpstream,
         shutdown: CancellationToken,
-        native_engine: Arc<native::Engine>,
+        native: super::NativeBootstrap,
     ) -> Result<Self> {
         Self::with_scope(
             config,
             transport,
             shutdown,
             Scope::Video,
-            Some(native_engine),
+            Some(native),
         )
     }
     pub(crate) async fn prepare_comfy(

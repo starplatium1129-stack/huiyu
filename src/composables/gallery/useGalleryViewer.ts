@@ -6,6 +6,9 @@ import { artworkIndexById, readGalleryDerivative, safeImageUrl, sameArtworkMedia
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
 import { forgetDecodedImageUrl, markImageUrlDecoded } from '@/composables/useImageViewport'
 
+// Original prefetch is optional; foreground reads must not compete with a hover sweep.
+const MAX_ORIGINAL_PREFETCH_READS = 2
+
 /** Gallery owns the image until its enclosing transition actually finishes. */
 export function useGalleryViewer(options: {
   history: Ref<ArtworkRecord[]>
@@ -92,7 +95,7 @@ export function useGalleryViewer(options: {
       prefetchedOriginals.delete(id)
       revokePrefetchedEntry(existing)
     }
-    if (prefetchControllers.has(id)) return
+    if (prefetchControllers.has(id) || prefetchControllers.size >= MAX_ORIGINAL_PREFETCH_READS) return
     const controller = new AbortController()
     prefetchControllers.set(id, controller)
     const repository = artworkRepository

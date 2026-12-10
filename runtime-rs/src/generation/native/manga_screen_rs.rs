@@ -1087,10 +1087,16 @@ pub(super) fn request_path(request: &Value, key: &str) -> Result<PathBuf> {
         .ok_or_else(super::protocol_error)
 }
 
+pub(super) enum RewriteImage {
+    File(PathBuf),
+    #[cfg(windows)]
+    Pixels(RgbImage),
+}
+
 pub(super) fn run_manga_job(
     request: &Value,
     open_input: impl Fn(&Path) -> Result<File>,
-    rewritten: Option<(&Path, Value)>,
+    rewritten: Option<(RewriteImage, Value)>,
     cache: &Arc<manga_line_onnx::Cache>,
     models_root: &Path,
     cancel: &CancellationToken,
@@ -1103,10 +1109,14 @@ pub(super) fn run_manga_job(
         "processor":"manga-screen", "sourceRevision": MANIFEST["revision"], "device":"cpu",
         "runner":"rust", "validation":"处理完成", "generationVerified":true, "performanceVerified":false,
     });
-    let mut rgb = if let Some((path, metadata)) = rewritten {
+    let mut rgb = if let Some((image, metadata)) = rewritten {
         observation["rewrite"] = metadata;
         observation["device"] = observation["rewrite"]["device"].clone();
-        let rgb = super::sd_cpp::open_still_image(path)?.into_rgb8();
+        let rgb = match image {
+            RewriteImage::File(path) => super::sd_cpp::open_still_image(&path)?.into_rgb8(),
+            #[cfg(windows)]
+            RewriteImage::Pixels(rgb) => rgb,
+        };
         let rewrite = &data["rewrite"];
         if u64::from(rgb.width()) != rewrite["width"].as_u64().unwrap()
             || u64::from(rgb.height()) != rewrite["height"].as_u64().unwrap()

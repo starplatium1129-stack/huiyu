@@ -1,5 +1,4 @@
 //! ESRGAN admission, resident execution and compatibility CLI fallback.
-#[cfg(windows)]
 pub(super) mod lanczos;
 
 use super::super::{Engine, Execution, Inner, Job, adapters, protocol_error, resources};

@@ -6,22 +6,13 @@ pub(super) async fn save(
     principal: &str,
     task: &TaskRecord,
 ) -> Result<(String, String)> {
-    let task_value = serde_json::to_value(task)?;
-    let output = task_value["resultRefs"]
-        .as_array()
-        .and_then(|items| {
-            items.iter().find(|item| {
-                item["index"] == 0
-                    && item["mime"]
-                        .as_str()
-                        .is_some_and(|mime| mime.starts_with("image/"))
-            })
-        })
-        .ok_or_else(|| ApiError::invalid("Batch image result is unavailable"))?;
-    let alias = output["alias"]
-        .as_str()
-        .ok_or_else(|| ApiError::invalid("Missing output alias"))?
-        .to_owned();
+    let alias = task
+        .result_refs
+        .iter()
+        .find(|output| output.index == 0 && output.mime.starts_with("image/"))
+        .ok_or_else(|| ApiError::invalid("Batch image result is unavailable"))?
+        .alias
+        .as_str();
     let id = format!("task-{}-0", task.task_id);
     let existing = storage
         .request(json!({"kind":"getArtwork","id":id}), principal)
@@ -35,7 +26,7 @@ pub(super) async fn save(
             ));
         }
         if existing["body"]["image_id"] == alias || existing["image_id"] == alias {
-            return Ok((id, alias));
+            return Ok((id, alias.to_owned()));
         }
         return Err(ApiError::invalid(
             "Batch artwork identity belongs to another image",
@@ -43,8 +34,9 @@ pub(super) async fn save(
     }
     let context = &task.metadata["context"];
     let mut record = context["history"].as_object().cloned().unwrap_or_default();
-    let mut actual = task.input.as_ref().clone();
-    actual.extend(task.metadata.clone());
+    // Provider facts override the recipe, including an explicit null. Do
+    // not clone unrelated diagnostics/checkpoints just to save a work card.
+    let actual = |key: &str| task.metadata.get(key).or_else(|| task.input.get(key));
     for key in [
         "engine",
         "provider",
@@ -103,10 +95,10 @@ pub(super) async fn save(
         "sketchControlModel",
         "regions",
     ] {
-        if key == "seed" && actual.get(key).is_none_or(|seed| seed.as_u64().is_none()) {
+        if key == "seed" && actual(key).is_none_or(|seed| seed.as_u64().is_none()) {
             continue;
         }
-        if let Some(value) = actual.get(key) {
+        if let Some(value) = actual(key) {
             record.insert(key.into(), value.clone());
         }
     }
@@ -116,13 +108,13 @@ pub(super) async fn save(
         ("modelId", "checkpoint"),
         ("loraId", "lora"),
     ] {
-        if let Some(value) = actual.get(from) {
+        if let Some(value) = actual(from) {
             record.insert(to.into(), value.clone());
         }
     }
     if let (Some(width), Some(height)) = (
-        actual.get("width").and_then(Value::as_u64),
-        actual.get("height").and_then(Value::as_u64),
+        actual("width").and_then(Value::as_u64),
+        actual("height").and_then(Value::as_u64),
     ) {
         record.insert("size".into(), json!(format!("{width}x{height}")));
     }
@@ -149,5 +141,5 @@ pub(super) async fn save(
         record.insert(key.into(), value);
     }
     storage.request(json!({"kind":"appendArtwork","operationId":format!("batch-artwork:{}",task.task_id),"artwork":record}), principal).await?;
-    Ok((id, alias))
+    Ok((id, alias.to_owned()))
 }

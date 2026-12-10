@@ -222,7 +222,7 @@ impl Speech {
                 }
             })
         };
-        json!({"online": online, "available": available, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": matches!(settings.engine, Engine::VoxCpm2 | Engine::GptSoVits),
+        json!({"online": online, "available": available, "engine": settings.engine.label(), "engineId": settings.engine.id(), "needsTranslation": settings.needs_translation(), "streamingPcm": settings.engine.supports_pcm_streaming(),
             "voices": voices_map(&configured), "voiceLabels": voice_labels, "voiceCatalogMap": voice_catalog_map, "activeVoice": voice, "queue": self.queue.status()})
     }
     pub async fn stream(&self, value: Validated, deadline: Deadline) -> Result<Response> {

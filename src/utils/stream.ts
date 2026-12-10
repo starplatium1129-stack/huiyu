@@ -1,5 +1,6 @@
 import type { ChatEmotion } from './emotionRuntime'
 import { stripChatMarkupForSpeech } from './chatMessageFormat'
+import { createStreamLineReader } from './streamLines'
 
 /**
  * 情绪标签协议解析（纯 TS，无 DOM）。
@@ -34,12 +35,33 @@ interface MoodTagExtract {
 
 const TAG_START = /\[mood\s*[:=]/i
 const TAG_PREFIX = /\[(?:m(?:o(?:o(?:d\s*)?)?)?)?$/i
+const MAX_MOOD_LENGTH = Math.max(...MOOD_TAG_EMOTIONS.map(value => value.length))
 
 /** 只重读可能继续组成标签的尾部；未形成起点的前缀仍立即显示。 */
 export function createMoodTagStream() {
   let clean = ''
   let pending = ''
   let emotion: ChatEmotion | null = null
+  let insideTag = false
+  let value = ''
+  let trailingSpace = false
+  let invalidTag = false
+
+  function acceptValue(chunk: string) {
+    if (invalidTag) return
+    const trimmed = chunk.trim()
+    if (!trimmed) {
+      if (value && chunk) trailingSpace = true
+      return
+    }
+    if (trailingSpace || value.length + trimmed.length > MAX_MOOD_LENGTH
+      || (value && chunk.trimStart().length !== chunk.length)) {
+      invalidTag = true
+      return
+    }
+    value += trimmed
+    trailingSpace = chunk.trimEnd().length !== chunk.length
+  }
 
   return {
     /** 下个片段无法改写的干净前缀，供启发式保留跨标签的关键词衔接。 */
@@ -49,6 +71,18 @@ export function createMoodTagStream() {
       pending = ''
       let index = 0
       while (index < raw.length) {
+        if (insideTag) {
+          const close = raw.indexOf(']', index)
+          // Once the tag is recognized, discard an invalid body as it arrives.
+          // Do not hold or rescan it while waiting for the closing bracket.
+          acceptValue(raw.slice(index, close < 0 ? raw.length : close))
+          if (close < 0) break
+          const candidate = value.toLowerCase()
+          if (!invalidTag && (MOOD_TAG_EMOTIONS as readonly string[]).includes(candidate)) emotion = candidate as ChatEmotion
+          insideTag = false
+          index = close + 1
+          continue
+        }
         const match = TAG_START.exec(raw.slice(index))
         if (!match) {
           const tail = raw.slice(index)
@@ -59,15 +93,11 @@ export function createMoodTagStream() {
         }
         const open = index + match.index
         clean += raw.slice(index, open)
-        const close = raw.indexOf(']', open + match[0].length)
-        if (close < 0) {
-          // 起点已确认的悬挂标签不显示，等待后续片段闭合。
-          pending = raw.slice(open)
-          break
-        }
-        const value = raw.slice(open + match[0].length, close).trim().toLowerCase()
-        if (value && (MOOD_TAG_EMOTIONS as readonly string[]).includes(value)) emotion = value as ChatEmotion
-        index = close + 1
+        insideTag = true
+        value = ''
+        trailingSpace = false
+        invalidTag = false
+        index = open + match[0].length
       }
       return { emotion, cleanText: clean }
     },
@@ -162,6 +192,92 @@ export function extractSpokenDialogue(value: unknown): RoleplaySpeech {
   return { text, directions }
 }
 
+const SPEECH_BLOCK_STARTS = ['```', '~~~', '<status', '<think', '<thought', '<details']
+
+// Hide the same block types as the whole-message formatter, before the
+// sentence splitter can send half of a block to translation or speech.
+class SpeechBlockFilter {
+  private pending = ''
+  private fence = ''
+  private tags: string[] = []
+  private openingTag = false
+  private readonly openings = /```|~~~|<(status|think|thought|details)(?=\W)/gi
+  private readonly insideTag = /<(status|think|thought|details)(?=\W)|<\/(status|think|thought|details)>/gi
+
+  reset() {
+    this.pending = ''
+    this.fence = ''
+    this.tags.length = 0
+    this.openingTag = false
+  }
+
+  push(fragment: string, flush: boolean): string {
+    const text = this.pending + fragment
+    this.pending = ''
+    let at = 0
+    const visible: string[] = []
+    while (at < text.length) {
+      if (this.fence) {
+        const end = text.indexOf(this.fence, at)
+        if (end < 0) {
+          this.pending = text.slice(Math.max(at, text.length - 2))
+          break
+        }
+        at = end + this.fence.length
+        this.fence = ''
+      } else if (this.openingTag) {
+        const end = text.indexOf('>', at)
+        if (end < 0) break // Opening attributes are not dialogue either.
+        this.openingTag = false
+        at = end + 1
+      } else if (this.tags.length) {
+        this.insideTag.lastIndex = at
+        const match = this.insideTag.exec(text)
+        if (!match) {
+          this.pending = text.slice(Math.max(at, text.length - 9)) // Prefix of </details>.
+          break
+        }
+        if (match[1]) {
+          this.tags.push(match[1].toLowerCase())
+          this.openingTag = true
+        } else if (match[2]?.toLowerCase() === this.tags.at(-1)) {
+          this.tags.pop()
+        }
+        at = this.insideTag.lastIndex
+      } else {
+        this.openings.lastIndex = at
+        const match = this.openings.exec(text)
+        if (!match) {
+          let end = text.length
+          if (!flush) {
+            // Only a possible delimiter prefix needs to wait for another token.
+            for (let i = Math.max(at, end - 8); i < end; i++) {
+              const suffix = text.slice(i).toLowerCase()
+              if (SPEECH_BLOCK_STARTS.some(marker => marker.startsWith(suffix))) {
+                this.pending = text.slice(i)
+                end = i
+                break
+              }
+            }
+          }
+          visible.push(text.slice(at, end))
+          break
+        }
+        visible.push(text.slice(at, match.index), ' ')
+        if (match[1]) {
+          this.tags.push(match[1].toLowerCase())
+          this.openingTag = true
+        } else {
+          this.fence = match[0]
+        }
+        at = this.openings.lastIndex
+      }
+    }
+    if (flush) this.reset()
+    return visible.join('')
+  }
+}
+
 export class SentenceBuffer {
   minimumLength: number
   maximumLength: number
@@ -170,6 +286,7 @@ export class SentenceBuffer {
   buffer = ''
   short = ''
   emitted = 0
+  private readonly blocks = new SpeechBlockFilter()
 
   constructor(options: { minimumLength?: number; maximumLength?: number; immediateFirst?: boolean; firstThreshold?: number } = {}) {
     this.minimumLength = options.minimumLength ?? 4
@@ -181,37 +298,60 @@ export class SentenceBuffer {
     this.firstThreshold = options.firstThreshold ?? options.minimumLength ?? 4
   }
 
-  reset() { this.buffer = ''; this.short = ''; this.emitted = 0 }
+  reset() { this.buffer = ''; this.short = ''; this.emitted = 0; this.blocks.reset() }
 
   push(fragment: string, flush = false): string[] {
-    this.buffer += String(fragment || '')
-    const complete: string[] = []
+    this.buffer += this.blocks.push(String(fragment || ''), flush)
+    const maximumLength = Math.max(1, Math.trunc(this.maximumLength) || 1)
+    const output: string[] = []
+    const emit = (text: string) => { output.push(text.trim()); this.emitted++ }
+    const accept = (part: string) => {
+      if (!part.trim()) {
+        if (this.short && part) this.short = this.short.trimEnd() + ' '
+        return
+      }
+      if (this.short && (this.short + part).trim().length > maximumLength) {
+        emit(this.short); this.short = ''
+      }
+      const text = this.short + part
+      const length = text.trim().length
+      const first = this.emitted === 0
+      const allowShort = first && (this.immediateFirst || length >= this.firstThreshold)
+      if (!allowShort && length < this.minimumLength) this.short = text
+      else { emit(text); this.short = '' }
+    }
+
     let start = 0
-    for (let i = 0; i < this.buffer.length; i++) {
-      const boundary = /[。！？!?；;\n]/.test(this.buffer[i])
-      const forced = i - start + 1 >= this.maximumLength && /[，、,\s]/.test(this.buffer[i])
-      if (!boundary && !forced) continue
-      const s = this.buffer.slice(start, i + 1).trim()
-      if (s) complete.push(s)
-      start = i + 1
+    while (start < this.buffer.length) {
+      // Decide from the same prefix whether the gateway sent a full answer or
+      // token-sized deltas. Prefer a nearby comma/space over cutting mid-word.
+      const limit = Math.min(start + maximumLength, this.buffer.length)
+      let hard = 0, soft = 0
+      for (let i = start; i < limit; i++) {
+        const ch = this.buffer[i]
+        if (/[。！？!?；;\n]/.test(ch)) { hard = i + 1; break }
+        if (i - start + 1 >= maximumLength * 0.75 && /[，、,\s]/.test(ch)) soft = i + 1
+      }
+      if (!hard && limit - start < maximumLength) break
+      let end = hard || soft || limit
+      // A UTF-16 boundary can fall between a Unicode character's surrogates.
+      const last = this.buffer.charCodeAt(end - 1)
+      if (last >= 0xd800 && last <= 0xdbff) {
+        if (end > start + 1) end--
+        else {
+          if (end === this.buffer.length && !flush) break
+          const next = this.buffer.charCodeAt(end)
+          if (next >= 0xdc00 && next <= 0xdfff) end++
+        }
+      }
+      accept(this.buffer.slice(start, end)); start = end
     }
     this.buffer = this.buffer.slice(start)
-    if (this.buffer.length >= this.maximumLength) {
-      complete.push(this.buffer.slice(0, this.maximumLength).trim())
-      this.buffer = this.buffer.slice(this.maximumLength)
+    if (flush) {
+      accept(this.buffer); this.buffer = ''
+      if (this.short) { emit(this.short); this.short = '' }
     }
-    if (flush && this.buffer.trim()) { complete.push(this.buffer.trim()); this.buffer = '' }
-    const output: string[] = []
-    complete.forEach((sentence, idx) => {
-      const val = this.short + sentence; this.short = ''
-      const isLast = idx === complete.length - 1
-      const first = this.emitted === 0
-      const allowShort = (this.immediateFirst && first) || (first && val.length >= this.firstThreshold)
-      if (!flush && isLast && !allowShort && val.length < this.minimumLength) { this.short = val }
-      else { output.push(val); this.emitted++ }
-    })
-    if (flush && this.short) { output.push(this.short); this.emitted++; this.short = '' }
-    return output.filter(Boolean)
+    return output
   }
 }
 
@@ -237,7 +377,7 @@ export async function parseNdjsonResponse(response: Response, onEvent: (event: C
   if (!response.body || typeof response.body.getReader !== 'function') throw new Error('当前浏览器不支持流式聊天')
   const reader = response.body.getReader()
   const decoder = new TextDecoder()
-  let buffer = ''
+  const lines = createStreamLineReader()
   // 2026-08-16 审计：流必须收到终止事件（done/error）才算正常结束——服务端进程
   // 崩溃/连接被掐时 reader 会以 done 结束但没有任何终止事件，此前会静默截断
   // 对话（用户看到回复说了一半）。缺终止事件一律按「意外中断」抛错。
@@ -260,16 +400,14 @@ export async function parseNdjsonResponse(response: Response, onEvent: (event: C
   try {
     while (!sawTerminal) {
       const result = await reader.read()
-      buffer += decoder.decode(result.value || new Uint8Array(), { stream: !result.done })
-      const lines = buffer.split('\n'); buffer = lines.pop()!
-      for (const line of lines) {
+      const chunk = decoder.decode(result.value || new Uint8Array(), { stream: !result.done })
+      for (const line of lines.read(chunk)) {
         await consume(line)
         if (sawTerminal) break
       }
       if (result.done) break
     }
-    buffer += decoder.decode()
-    if (!sawTerminal && buffer.trim()) await consume(buffer)
+    if (!sawTerminal) await consume(lines.takeTail(decoder.decode()))
     if (!sawTerminal) throw new Error('聊天流意外中断（未收到完成事件）')
   } finally {
     // 完成事件或消费失败后立即释放连接，不等待服务端继续关闭流。

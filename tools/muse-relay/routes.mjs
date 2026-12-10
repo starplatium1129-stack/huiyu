@@ -306,7 +306,8 @@ export function rpcTimeout(barePath, defaultTimeout, { mediaPart, interrogate, s
   return timeout
 }
 
-export function rejectedRequestCode(barePath) {
+export function rejectedRequestCode(barePath, status) {
+  if (status === 404 && (barePath === DRAW_PREVIEW || visualPreviewPath(barePath))) return 'MUSE_PREVIEW_ENDPOINT_NOT_FOUND'
   if (voicePath(barePath)) return 'MUSE_VOICE_REQUEST_REJECTED'
   if (barePath.startsWith('/api/muse/qq/')) return 'MUSE_QQ_REQUEST_REJECTED'
   if (barePath.startsWith('/api/muse/desktop/')) return 'MUSE_DESKTOP_REQUEST_REJECTED'

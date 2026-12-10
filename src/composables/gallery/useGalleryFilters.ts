@@ -49,11 +49,27 @@ function useGalleryQuery(options: {
     const projectRead = beginGalleryProjectRead(options.projects, source, current);
     const query = structuredClone(options.query()); requestedQuery = JSON.stringify(query);
     const firstCursor = reset ? null : cursor.value;
+    const coldWall = reset && refreshCatalog && !catalog.value && cursor.value === null
+      && retain <= QUERY_PAGE_SIZE && !options.history.value.length
+      && !query.favoriteOnly && !query.projectId && !query.characterId && !query.search && !query.tag
+      && !Object.values(query.generation ?? {}).some(Boolean);
+    let firstPaint = false;
     options.reading.value = true; options.loading.value = !options.history.value.length; options.error.value = '';
     const operation = (async () => {
       try {
         const [page, initialDirectory, initialProjects] = await Promise.all([
-          source.repository.readGalleryPage!(query, firstCursor, abort.signal, Math.min(QUERY_MAX_PAGE_SIZE, Math.max(QUERY_PAGE_SIZE, retain))),
+          source.repository.readGalleryPage!(query, firstCursor, abort.signal, Math.min(QUERY_MAX_PAGE_SIZE, Math.max(QUERY_PAGE_SIZE, retain))).then(page => {
+            // The page already carries its own validated revision. Show it
+            // while the slower directory is still aggregating facet counts.
+            // Do not expose its cursor until both snapshots agree.
+            if (coldWall && controller === abort && current() && page.items.length) {
+              options.history.value = page.items.slice();
+              total.value = page.total;
+              options.loading.value = false;
+              firstPaint = true;
+            }
+            return page;
+          }),
           refreshCatalog ? source.repository.readGalleryCatalog!(abort.signal) : null,
           refreshCatalog ? source.repository.readProjects() : null,
         ]);
@@ -82,7 +98,8 @@ function useGalleryQuery(options: {
         const previous = reset ? [] : options.history.value;
         const ids = new Set(previous.map(item => String(item.id).trim()));
         if (page.items.some(item => ids.has(String(item.id).trim()))) throw new Error('作品分页含重复记录，请重新读取');
-        options.history.value = [...previous, ...page.items]; total.value = page.total; cursor.value = page.nextCursor;
+        if (!firstPaint) options.history.value = [...previous, ...page.items];
+        total.value = page.total; cursor.value = page.nextCursor;
         if (directory) catalog.value = directory;
         if (projects) { publishingProjects = true; try { projectRead.publish(galleryProjects(projects)); } finally { publishingProjects = false; } }
         return true;
@@ -98,6 +115,7 @@ function useGalleryQuery(options: {
     return operation;
   }
   const hasMore = computed(() => cursor.value !== null);
+  const directoryPending = computed(() => enabled.value && options.reading.value && !catalog.value);
   async function more() { return !hasMore.value || await read(false, false); }
   async function all() {
     const query = JSON.stringify(options.query()), source = imageMediaSession();
@@ -115,7 +133,7 @@ function useGalleryQuery(options: {
   watch(options.projects, () => { if (started && enabled.value && !publishingProjects) void read(true, true); }, { deep: true, flush: 'sync' });
   onDeactivated(cancel);
   onScopeDispose(() => { cancel(); stopRuntime(); });
-  return { enabled, catalog, total, hasMore, more, all, refresh };
+  return { enabled, catalog, directoryPending, total, hasMore, more, all, refresh };
 }
 
 const generationQueryKeys = { engine: 'gEngine', model: 'gModel', outfit: 'gOutfit', seed: 'gSeed', size: 'gSize', reviewState: 'gState' } as const;

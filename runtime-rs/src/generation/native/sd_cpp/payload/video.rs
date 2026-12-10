@@ -5,7 +5,7 @@ use super::super::{
     media::{encode_fast_png, encode_video_clip, fit_image_rgb, open_still_image},
     server::{
         CommitTracker, FailureContext, PreviewCursor, SdCppServer, accepted_job_path, build_failure,
-        cancel_server_job, job_error_message, job_poll_path, parse_wan_log_metrics,
+        cancel_server_job, encode_worker_json, job_error_message, job_poll_path, parse_wan_log_metrics,
         read_job_preview, read_log_tail, wan_diagnostic_path,
     },
     set_progress, set_stage,
@@ -121,19 +121,6 @@ pub(in super::super) async fn execute_video(
     }
     let has_last = last_path.is_some();
 
-    let cancel_img = cancel.clone();
-    let (init_b64, end_b64) =
-        tokio::task::spawn_blocking(move || -> Result<_> {
-            let encode = |path: PathBuf| {
-                if cancel_img.is_cancelled() { return Err(closed()); }
-                let image = fit_image_rgb(&open_still_image(&path)?, width, height);
-                encode_fast_png(&image)
-            };
-            Ok((init_path.map(encode).transpose()?, last_path.map(encode).transpose()?))
-        })
-        .await
-        .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "视频首尾帧预处理失败"))??;
-
     let mut params = if h3 { h3_video_payload(data)? } else { json!({
         "prompt": data["prompt"],
         "moe_boundary": spec["boundaryRatio"],
@@ -167,12 +154,26 @@ pub(in super::super) async fn execute_video(
     params["fps"] = json!(fps);
     params["output_format"] = json!("avi");
     params["output_compression"] = json!(100);
-    if let Some(init) = init_b64 {
-        params["init_image"] = json!(init);
-    }
-    if let Some(end) = end_b64 {
-        params["end_image"] = json!(end);
-    }
+    let cancel_img = cancel.clone();
+    let body = tokio::task::spawn_blocking(move || -> Result<_> {
+        for (field, path) in [("init_image", init_path), ("end_image", last_path)] {
+            if let Some(path) = path {
+                if cancel_img.is_cancelled() {
+                    return Err(closed());
+                }
+                let image = fit_image_rgb(open_still_image(&path)?, width, height, &cancel_img)?;
+                params[field] = Value::String(encode_fast_png(&image)?);
+            }
+        }
+        if cancel_img.is_cancelled() {
+            return Err(closed());
+        }
+        // The JSON can contain two base64 frame strings. Transfer ownership
+        // directly and serialize on this blocking preparation worker.
+        encode_worker_json(&params).map_err(|_| protocol_error())
+    })
+    .await
+    .map_err(|_| ApiError::new(500, "INVALID_IMAGE", "视频首尾帧预处理失败"))??;
 
     if cancel.is_cancelled() {
         return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
@@ -187,7 +188,7 @@ pub(in super::super) async fn execute_video(
     let submitted = match tokio::select! {
         biased;
         _ = cancel.cancelled() => return Err(closed()),
-        result = server.request_json(reqwest::Method::POST, "/sdcpp/v1/vid_gen", Some(&params), Duration::from_secs(30)) => result,
+        result = server.request(reqwest::Method::POST, "/sdcpp/v1/vid_gen", Some(body), Duration::from_secs(30)) => result.and_then(|response| response.into_json()),
     } {
         Ok(val) => val,
         Err(err) => {
@@ -371,7 +372,7 @@ pub(in super::super) async fn execute_video(
             tokio::time::sleep(Duration::from_millis(400)).await;
         }
     };
-    let final_status = tokio::select! {
+    let mut final_status = tokio::select! {
         biased;
         _ = cancel.cancelled() => {
             cancel_server_job(server, &job_path).await;
@@ -382,10 +383,10 @@ pub(in super::super) async fn execute_video(
 
     server.verify_leases(cancel).await?;
     set_stage(job, "saving").await;
-    encode_video_clip(engine, &final_status["result"], output, frames, fps, h3, cancel).await?;
+    let result = final_status["result"].take();
+    drop(final_status);
+    encode_video_clip(engine, result, output, frames, fps, h3, cancel).await?;
 
-    let log_text = read_log_tail(&server.log_path(), log_offset, 2 * 1024 * 1024);
-    let metrics = parse_wan_log_metrics(&log_text);
     server.completed += 1;
 
     let diff_sha = components
@@ -422,6 +423,8 @@ pub(in super::super) async fn execute_video(
         observation["distillation"] = json!(format!("turbo-{total}"));
         observation["turboSteps"] = json!(total);
     } else {
+        let log_text = read_log_tail(&server.log_path(), log_offset, 2 * 1024 * 1024);
+        let metrics = parse_wan_log_metrics(&log_text);
         observation["wanMemoryTier"] = json!(tier);
         observation["tiledVae"] = json!(true);
         observation["vaeTilePixels"] = json!(tile);

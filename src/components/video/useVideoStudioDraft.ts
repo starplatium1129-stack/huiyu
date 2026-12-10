@@ -5,6 +5,7 @@ import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipan
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 import { VIDEO_DRAFT_KEY } from '@/utils/storageKeys'
+import { registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
 import type { VideoPromptDrafts } from '../../../types/videoPrompt'
 
 /** Editable frame references and parameters; admission belongs to useVideoRequest. */
@@ -106,6 +107,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
 
   /** 监听草稿字段（防抖 350ms）；返回停止函数由调用方挂到卸载钩子。 */
   function startDraftWatch(): () => void {
+    const releaseCloseGuard = registerVideoDraftCloseGuard(() => Boolean(draftTimer || saveFailed), persistDraft)
     const releaseMaintenance = registerMaintenanceParticipant(async () => {
       if (restoring) throw new Error('DRAFT_RESTORING')
       if (draftTimer || saveFailed) persistDraft()
@@ -121,7 +123,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
         draftTimer = window.setTimeout(persistDraft, 350)
       },
     )
-    return () => { releaseMaintenance(); stop(); window.clearTimeout(draftTimer); persistDraft() }
+    return () => { releaseCloseGuard(); releaseMaintenance(); stop(); window.clearTimeout(draftTimer); persistDraft() }
   }
 
   /**

@@ -1,7 +1,8 @@
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, type ComputedRef, type Ref } from 'vue'
 import { cancelVideoBatch, concatVideoBatch, fetchVideoBatch, type CreateVideoBatchInput, type VideoBatch, type VideoQuality } from '@/api/videoApi'
-import { prepareRuntimeVideoRetry } from '@/api/videoRequests'
+import { observeAcceptedRuntimeVideoBatch, prepareRuntimeVideoRetry } from '@/api/videoRequests'
+import { ApiClientError } from '@/api/client'
 import { hasRuntimeTasks, isRuntimeTaskId } from '@/api/runtimeTasks'
 import { useVideoRequest, videoRequestSettled } from '@/composables/video/useVideoRequest'
 import { VIDEO_BATCH_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
@@ -47,6 +48,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   const shotSubmissions = new WeakMap<ShotDraft, ShotSubmissionRecord>()
   let pollTimer = 0, disposed = false, pageActive = true, operationSerial = 0
   let readRequest: AbortController | null = null
+  let admitted: { key: string; id: string; session: string } | undefined
   function check() {
     submission.check()
     if (!sameTempResultOwner(pageOwner)) throw new Error('分镜所属工作区已变化，请回到原连接核对')
@@ -87,6 +89,17 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     await deps.onSubmitted(tokens, value.id)
     await submission.confirmAdoption()
   }
+  function healthy(value: VideoBatch) {
+    return value.status === 'running' && !value.unknown && !value.needsReview && !value.upstreamSettled
+  }
+  function rememberAdmission(value: VideoBatch, session: string) {
+    const owned = submission.request.value
+    // A confirmed receipt plus completed adoption is the earliest safe point
+    // to observe by ID. The original key still owns recovery and cancellation.
+    admitted = session === imageMediaSession() && owned?.transport === 'runtime' && owned.taskId === value.id
+      && isRuntimeTaskId(value.id) && owned.details?.adopted === true && !owned.details.retrySource && healthy(value)
+      ? { key: owned.key, id: value.id, session } : undefined
+  }
   async function recoverRequest(signal: AbortSignal): Promise<VideoBatch | null> {
     if (!submission.request.value) { check(); return null }
     const value = await submission.observe(signal)
@@ -120,6 +133,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       if (!('shots' in value)) throw new Error('原分镜请求类型不符')
       // Adoption must finish even after a deep link changes the displayed batch.
       await adopt(value)
+      rememberAdmission(value, mediaSession)
       targets.forEach((shot, shotIndex) => shotSubmissions.set(shot, { batchId: value.id, shotIndex }))
       if (!disposed && pageActive && serial === operationSerial) { batch.value = value; ownsTrackedTask.value = true }
     } catch (error) {
@@ -138,7 +152,27 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     readRequest = controller; batchReading.value = true
     try {
       check()
-      const recovered = submission.pending.value ? await recoverRequest(controller.signal) : null
+      const current = () => !disposed && pageActive && !controller.signal.aborted && serial === operationSerial
+      const owned = submission.request.value
+      const session = imageMediaSession()
+      let recovered: VideoBatch | null = null
+      if (admitted && owned?.key === admitted.key && owned.taskId === admitted.id && session === admitted.session
+        && batch.value?.id === admitted.id && !reconnectTarget.value && healthy(batch.value)) {
+        try {
+          const value = await observeAcceptedRuntimeVideoBatch(owned, controller.signal)
+          if (!current()) return
+          check()
+          if (value && session === imageMediaSession() && healthy(value)) recovered = value
+        } catch (error) {
+          if (!current()) return
+          if (!(error instanceof ApiClientError && (error.status === 404 || error.status === 410 || error.code === 'RUNTIME_EPOCH_CHANGED'))) throw error
+        }
+      }
+      if (!recovered && submission.pending.value) {
+        admitted = undefined
+        recovered = await recoverRequest(controller.signal)
+        if (current() && recovered) rememberAdmission(recovered, session)
+      }
       if (disposed || controller.signal.aborted || serial !== operationSerial) return
       const source = submission.request.value?.details?.retrySource as { batchId?: string } | undefined
       const id = reconnectTarget.value || batch.value?.id || source?.batchId || recovered?.id || submission.request.value?.taskId || videoStore.shotsBatch?.batchId
@@ -164,6 +198,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   }
   async function cancelBatch(original = false) {
     if (cancelling.value || !original && batchSelectionPending.value || !batch.value && !submission.request.value) return
+    admitted = undefined
     const serial = beginOperation(); cancelling.value = true
     if (!original || !batch.value || submission.request.value?.taskId === batch.value.id) ownsTrackedTask.value = true
     try {
@@ -228,12 +263,13 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   async function reconnectBatch(id = '') {
     if (id && id !== batch.value?.id && id !== submission.request.value?.taskId) trackedTask?.detachBinding()
     ownsTrackedTask.value = false
+    admitted = undefined
     stopReads(); operationSerial++
     reconnectTarget.value = id
     batchReadError.value = ''; batchReadRetryable.value = false
     await readBatch()
   }
-  onDeactivated(() => { pageActive = false; ownsTrackedTask.value = false; if (!concating.value) operationSerial++; stopReads() })
+  onDeactivated(() => { pageActive = false; admitted = undefined; ownsTrackedTask.value = false; if (!concating.value) operationSerial++; stopReads() })
   onActivated(() => { pageActive = true; void readBatch() })
   onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; stopReads() })
   const trackedTask = useTrackedTask(() => {

@@ -13,12 +13,15 @@
               :aria-label="'取消「' + run.shotTitle + '」的任务'"
               @click="$emit('cancel', run)"
             >
-              {{ run.cancelRequested ? '正在取消' : '取消任务' }}
+              {{ run.cancelRequested ? (awaitingCheck(run) ? '已请求取消' : '正在取消') : '取消任务' }}
             </button>
           </div>
-          <p class="studio-caption">{{ run.statusLabel || runStatuses[run.status] }} · {{ recipe(run) }}</p>
+          <p class="studio-caption">{{ awaitingCheck(run) ? '等待核对' : run.statusLabel || runStatuses[run.status] }} · {{ recipe(run) }}</p>
           <p v-if="run.preparation?.tasks?.length" class="studio-caption">{{ frameStatus(run) }}</p>
-          <template v-if="isWorking(run) || run.liveProgress">
+          <p v-if="awaitingCheck(run)" class="studio-feedback">
+            {{ run.error || '尚未确认推理任务已退出。请在任务中心核对原任务，不要重复生成。' }}
+          </p>
+          <template v-else-if="isWorking(run) || run.liveProgress">
             <p>
               {{ run.liveProgress?.message || '正在处理镜头…' }}
               <span v-if="run.liveProgress?.value != null">{{ Math.round(run.liveProgress.value * 100) }}%</span>
@@ -200,12 +203,15 @@ watch([() => props.target, allShots], () => {
   limit.value = 8
   playingId.value = ''
 })
+function awaitingCheck(run: StudioVideoRun) {
+  return run.awaitingCheck === true || run.preparation?.tasks?.some((task) => task.awaitingCheck === true)
+}
 function isWorking(run: StudioVideoRun) {
-  return run.status === 'running' || run.preparation?.tasks?.some((task) => task.status === 'running')
+  return !awaitingCheck(run) && (run.status === 'running' || run.preparation?.tasks?.some((task) => task.status === 'running'))
 }
 function frameStatus(run: StudioVideoRun) {
   return run.preparation?.tasks
-    ?.map((task) => (task.slot === 'first' ? '首帧' : '尾帧') + ' ' + runStatuses[task.status])
+    ?.map((task) => (task.slot === 'first' ? '首帧' : '尾帧') + ' ' + (task.awaitingCheck ? '待核对' : runStatuses[task.status]))
     .join(' · ')
 }
 const live = computed(() => active.value.find(isWorking))

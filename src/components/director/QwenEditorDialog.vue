@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { onBeforeRouteLeave } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import QwenEditorContent from './QwenEditorContent.vue'
 import { useFluidDialog } from '@/composables/useFluidDialog'
@@ -15,7 +14,6 @@ async function close() {
   try { if (!content.value || await content.value.mayClose()) fluid.close(() => emit('closed')) }
   finally { closing = false }
 }
-onBeforeRouteLeave(async () => { if (content.value && !await content.value.mayClose()) return false; fluid.close(() => emit('closed')) })
 onMounted(() => fluid.open(props.opener))
 </script>
 <template>

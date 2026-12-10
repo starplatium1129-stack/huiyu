@@ -5,15 +5,18 @@ pub mod windows_tree;
 use std::process::Stdio;
 use std::{
     collections::HashMap,
+    future::{Future, poll_fn},
+    pin::pin,
     sync::{
         Arc, Mutex,
         atomic::{AtomicBool, AtomicU64, Ordering},
     },
+    task::Poll,
     time::Duration,
 };
 use tokio::process::{Child, ChildStderr, ChildStdout, Command};
 use tokio::sync::OwnedSemaphorePermit;
-use tokio_util::task::TaskTracker;
+use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 #[derive(Default)]
 pub struct Processes {
@@ -21,6 +24,8 @@ pub struct Processes {
     next: AtomicU64,
     cleanup: TaskTracker,
     closed: AtomicBool,
+    // Wake an event-driven waiter after this pool has taken its child for cleanup.
+    closing: CancellationToken,
 }
 pub struct OwnedProcess {
     pool: Arc<Processes>,
@@ -110,6 +115,7 @@ impl Processes {
                 self.cleanup.spawn(terminate(self.clone(), id, entry));
             }
         }
+        self.closing.cancel();
         self.cleanup.close();
         let _ = tokio::time::timeout(Duration::from_secs(8), self.cleanup.wait()).await;
     }
@@ -147,6 +153,37 @@ impl OwnedProcess {
         }
         Ok(status?)
     }
+    /// Wait for the owned child without a periodic polling timer. This closes
+    /// its standard input, just like Tokio's process wait. Only one caller may
+    /// wait on this owner; the pool can still stop it during shutdown.
+    pub async fn wait_status(&mut self) -> Result<std::process::ExitStatus> {
+        let wait = poll_fn(|cx| {
+            let mut children = self.pool.children.lock().unwrap();
+            let Some(entry) = children.get_mut(&self.id) else {
+                return Poll::Ready(Err(ApiError::new(499, "ABORT_ERR", "进程操作已取消")));
+            };
+            if entry.quarantined {
+                return Poll::Ready(Err(termination_unconfirmed()));
+            }
+            // The reaper and its waker live inside Child, not in this temporary
+            // borrow. Release the registry lock before returning Pending.
+            let status = pin!(entry.child.wait()).poll(cx);
+            match status {
+                Poll::Ready(Ok(status)) => {
+                    entry.reaped.store(true, Ordering::Release);
+                    Poll::Ready(Ok(status))
+                }
+                Poll::Ready(Err(error)) => Poll::Ready(Err(error.into())),
+                Poll::Pending => Poll::Pending,
+            }
+        });
+        tokio::select! {
+            biased;
+            _ = self.pool.closing.cancelled() => Err(ApiError::new(499, "ABORT_ERR", "进程操作已取消")),
+            status = wait => status,
+        }
+    }
+
     pub async fn stop(&self) -> Result<()> {
         let cleanup = {
             let mut children = self.pool.children.lock().unwrap();

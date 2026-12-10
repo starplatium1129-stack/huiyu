@@ -179,18 +179,36 @@ async function act(work: () => Promise<string>) {
   }
 }
 async function saveShot() {
+  // A pending receipt may still commit, even if the user has since typed
+  // the old baseline again. Don't leave before we know which draft is saved.
+  if (busy.value) {
+    message.value = '正在更新镜头，请等待回执后再继续。'
+    return false
+  }
   const original = baseline.value
   if (!original || !edited.value) return true
   if (!title.value.trim()) {
     message.value = '请先填写镜头名称'
     return false
   }
-  return act(async () => {
-    const saved = await props.repo.updateShot(original, { title: title.value.trim(), prompt: prompt.value })
+  const submitted = { title: title.value, prompt: prompt.value }
+  const ok = await act(async () => {
+    const saved = await props.repo.updateShot(original, { ...submitted, title: submitted.title.trim() })
     life.signal.throwIfAborted()
-    adopt(saved)
+    if (baseline.value?.id === original.id && props.target === original.id) {
+      // Advance the receipt revision without replacing edits made while saving.
+      baseline.value = saved
+      if (title.value === submitted.title) title.value = saved.title
+      if (prompt.value === submitted.prompt) prompt.value = saved.prompt
+    }
     return '已保存镜头。'
   })
+  if (!ok || life.signal.aborted || props.target !== original.id) return false
+  if (edited.value) {
+    message.value = '已保存先前修改，当前修改尚未保存。'
+    return false
+  }
+  return true
 }
 async function choose(id: string) {
   if ((await saveShot()) && !life.signal.aborted) emit('target', id)

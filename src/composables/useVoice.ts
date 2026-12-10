@@ -1,13 +1,15 @@
+import { watch } from 'vue'
 import {
   SentenceBuffer, extractSpokenDialogue, inferEmotion, isAbortError,
 } from '../utils/stream.ts'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
+import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
 import { createVoicePlaybackEngine, type SynthesizedClip } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
-import { useVoicePreparation, voiceErrorMessage } from './useVoicePreparation.ts'
+import { useVoicePreparation, voiceErrorMessage, type VoiceDelivery } from './useVoicePreparation.ts'
 
 interface VoiceTurn {
   mid: string
@@ -15,6 +17,7 @@ interface VoiceTurn {
   character: string
   session: number
   referenceEmotion: string
+  delivery: VoiceDelivery | null
   /** Explicit mood from [mood=...] protocol tag or companion performance cue. */
   explicitEmotion: string
 }
@@ -40,15 +43,15 @@ export function useVoice(options: {
   const { enabled, onStatus = () => {}, onError = () => {}, onSpeaking = () => {},
     onExpression = () => {}, onMouth = () => {}, onAudioLevel = () => {}, onActivity = () => {} } = options
 
-  const preparation = useVoicePreparation(enabled, onStatus, onError)
+  const preparation = useVoicePreparation(enabled, onStatus, onError, checkActiveDelivery)
   const { availability, refreshAvailability, readyFor, prepare } = preparation
 
   // 内部不需要响应式的可变状态
   // GPT-SoVITS is much more stable with a little sentence context. Holding a
   // short interjection for the following sentence avoids clipped, repeated
   // "诶…那个…" style fragments.
-  // 后端已改用 cut2（整句直推不按日语顿号切碎）；单句上限设为 56 字，既避免普通
-  // 长句在逗号处被硬切两半导致前后语气割裂，也防止超长段拖慢 GPU 或复读。
+  // 单次合成最多 56 个 UTF-16 单元；接近上限时优先在逗号或空格处分段，
+  // 使整段到达和逐字流入时的台词边界一致。
   // 首句在句末累计 8 字即可放行，减少开场白首句等待延迟。
   const sentenceBuffer = new SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 8 })
   let session = 0, controller: AbortController | null = null
@@ -71,14 +74,30 @@ export function useVoice(options: {
     onMouth,
     onAudioLevel,
   })
+  const unwatchDelivery = watch([runtimeResourceIdentity, enabled], checkActiveDelivery, { flush: 'sync' })
 
   function isActive() { return Boolean(pending > 0 || engine.isBusy()) }
   function ownsTurn(mid: string) { return turn?.mid === mid }
   function notifyActivity() { onActivity(isActive()) }
 
   function wantsJapanese(voice: string) {
-    const status = availability.value
-    return enabled() && Boolean(voice) && status.needsTranslation !== false && status.voices?.[voice] !== false
+    return enabled() && preparation.confirmedDelivery(voice)?.needsTranslation === true
+  }
+
+  function deliveryFor(meta: VoiceTurn): VoiceDelivery | null {
+    if (!enabled() || meta.session !== session) return null
+    const { delivery } = meta
+    const next = preparation.confirmedDelivery(meta.voice)
+    if (!delivery) return meta.delivery = next
+    if (!next) return preparation.mayRetainDelivery(delivery) ? delivery : null
+    return delivery.runtime === next.runtime && delivery.engineId === next.engineId && delivery.needsTranslation === next.needsTranslation
+      && delivery.streamingPcm === next.streamingPcm ? delivery : null
+  }
+
+  function checkActiveDelivery() {
+    // A known capability or runtime change must also cancel already queued
+    // sentences, rather than letting the queue pick up the replacement backend.
+    if (turn?.delivery && !deliveryFor(turn)) stop({ preserveMessageAudio: true })
   }
 
   function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; deferPreparation?: boolean }) {
@@ -95,6 +114,7 @@ export function useVoice(options: {
       voice: meta.voice,
       character: meta.character,
       session,
+      delivery: enabled() ? preparation.confirmedDelivery(meta.voice) : null,
       referenceEmotion: initialEmotion,
       explicitEmotion: initialEmotion,
     }
@@ -117,26 +137,27 @@ export function useVoice(options: {
   }
 
   function append(text: string) {
-    if (!turn || !enabled() || !readyFor(turn.voice)) return
     const activeTurn = turn
-    sentenceBuffer.push(text, false).forEach(s => enqueue(s, activeTurn))
+    const delivery = activeTurn && deliveryFor(activeTurn)
+    if (!activeTurn || !delivery) return
+    sentenceBuffer.push(text, false).forEach(s => enqueue(s, activeTurn, delivery))
   }
 
   function appendJapanese(text: string) {
-    // The chat gateway confirmed Japanese speech for this turn. The voice
-    // endpoint still validates the selected voice, even before status returns.
-    if (!turn || !enabled()) return
     const activeTurn = turn
-    sentenceBuffer.push(text, true).forEach(sentence => enqueue(sentence, activeTurn, true))
+    const delivery = activeTurn && deliveryFor(activeTurn)
+    if (!activeTurn || !delivery?.needsTranslation) return
+    sentenceBuffer.push(text, true).forEach(sentence => enqueue(sentence, activeTurn, delivery, true))
   }
 
   function finishTurn() {
-    if (!turn || !enabled() || !readyFor(turn.voice)) return
     const activeTurn = turn
-    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn))
+    const delivery = activeTurn && deliveryFor(activeTurn)
+    if (!activeTurn || !delivery) return
+    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery))
   }
 
-  function enqueue(sentence: string, meta: VoiceTurn, directJapanese = false) {
+  function enqueue(sentence: string, meta: VoiceTurn, delivery: VoiceDelivery, directJapanese = false) {
     const sess = meta.session
     if (sess !== session || !controller) return
     const signal = controller.signal
@@ -145,15 +166,15 @@ export function useVoice(options: {
     const resolved = resolveSentenceEmotion(sentence, meta)
     if (!resolved) return
     pending++; if (!engine.isPlaying()) onStatus('语音合成中…'); notifyActivity()
-    const prepared = translateResolvedSentence(resolved, meta, signal, directJapanese)
+    const prepared = translateResolvedSentence(resolved, meta, signal, directJapanese, delivery.needsTranslation)
       .catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)); return null })
     synthChain = synthChain.then(async () => {
       const req = await prepared
-      if (!req || sess !== session || signal.aborted) return null
-      return synthesize(req, meta, signal)
+      if (!req || signal.aborted || !deliveryFor(meta)) return null
+      return synthesize(req, meta, signal, delivery)
     }).then(item => {
       if (!item) return
-      if (sess !== session) { item.stream?.cancel(); return }
+      if (!deliveryFor(meta)) { item.stream?.cancel(); return }
       engine.enqueueSynthesized(item, meta.mid, sess)
     }).catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)) })
       .finally(() => {
@@ -206,11 +227,11 @@ export function useVoice(options: {
     meta: VoiceTurn,
     signal: AbortSignal,
     directJapanese: boolean,
+    needsTranslation: boolean,
   ): Promise<PreparedSentence | null> {
     const { cleaned, emotion, lockedReference } = resolved
-    const needsTranslate = !directJapanese && availability.value.needsTranslation !== false
     let translated = '', translationFailed = false
-    if (needsTranslate) {
+    if (!directJapanese && needsTranslation) {
       try {
         const result = await voiceApi.translate(cleaned, { signal })
         translated = result.translation.replace(/\n+/g, '。').trim()
@@ -245,11 +266,11 @@ export function useVoice(options: {
     return '/api/tts?' + params.toString()
   }
 
-  async function synthesize(request: PreparedSentence, meta: VoiceTurn, signal: AbortSignal): Promise<SynthesizedClip> {
+  async function synthesize(request: PreparedSentence, meta: VoiceTurn, signal: AbortSignal, delivery: VoiceDelivery): Promise<SynthesizedClip> {
     // Playback or next-sentence prefetch starts the request. Each player owns
     // its errors and cancellation; this step only selects the playback route.
     if (signal.aborted) throw new DOMException('aborted', 'AbortError')
-    if (availability.value.engineId === 'system') {
+    if (delivery.engineId === 'system') {
       return {
         url: '',
         emotion: request.emotion,
@@ -259,7 +280,7 @@ export function useVoice(options: {
       }
     }
     const url = await requestTts(request, meta)
-    if (!availability.value.streamingPcm) return { url, emotion: request.emotion }
+    if (!delivery.streamingPcm) return { url, emotion: request.emotion }
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
     return { url, emotion: request.emotion, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
   }
@@ -274,7 +295,7 @@ export function useVoice(options: {
   }
 
   function destroy() {
-    destroyed = true; preparation.dispose()
+    destroyed = true; unwatchDelivery(); preparation.dispose()
     stop({ preserveMessageAudio: false, silent: true, preservePreparation: true })
     engine.destroy()
   }

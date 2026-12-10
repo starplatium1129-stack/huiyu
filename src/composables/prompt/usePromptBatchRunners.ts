@@ -259,7 +259,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
   const rejectStart = (message: string) => { startError.value = message; return false }
   let recipe: ReturnType<typeof createPromptBatchRecipe> | undefined
   const clone = <T,>(value: T): T => value == null ? value : JSON.parse(JSON.stringify(value)) as T
-  function captureBatch() {
+  function captureBatch(kind: 'scene' | 'character', ids: readonly string[]) {
     recipe = createPromptBatchRecipe({
       source: {
         subject: pb.subject, char: pb.char, selections: pb.selections, manualTags: [...pb.manualTags],
@@ -273,7 +273,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
       blueprints: deps.sceneBlueprints(), scenes: deps.scenes?.(), sourcePlan: deps.currentPlan?.(), state: deps.animaState.value,
       profile: resolveModelProfile(pb.modelProfiles, deps.animaState.value.modelId, deps.animaState.value.family),
       negativePrompt: deps.negativePrompt.value,
-    })
+    }, { kind, ids })
     return recipe
   }
 
@@ -377,7 +377,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
     startError.value = ''
     if (batchDraw.running.value || batchDraw.resetting.value) return
     if (batchDraw.progress.value.unresolved) return rejectStart('请先核对本批已接收任务，再开启新计划。')
-    const captured = captureBatch()
+    const captured = captureBatch('scene', payload.sceneIds)
     try {
       const scenes = captured.sceneTargets(payload.sceneIds)
       if (!scenes.length) return rejectStart('所选场景没有可用的描述')
@@ -398,7 +398,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
     startError.value = ''
     if (batchDraw.running.value || batchDraw.resetting.value) return
     if (batchDraw.progress.value.unresolved) return rejectStart('请先核对本批已接收任务，再开启新计划。')
-    const captured = captureBatch()
+    const captured = captureBatch('character', payload.characterIds)
     try {
       let targets: ReturnType<typeof captured.characterTargets>
       try { targets = captured.characterTargets(payload.characterIds, payload.basePrompt) }

@@ -61,7 +61,7 @@ impl TaskRuntime {
         principal: &str,
         id: &str,
     ) -> Result<()> {
-        self.ensure_recovered(storage, principal).await?;
+        self.start_recovery(storage.clone(), principal.into())?;
         loop {
             self.check_running()?;
             let plan = storage
@@ -200,8 +200,10 @@ impl TaskRuntime {
                 let mut patch = json!({"taskId":task.task_id,"submitted":true,"status":task.status,"error":task.error_code});
                 if task.status == TaskStatus::Failed
                     && (task.error_code.as_deref() == Some("NATIVE_OUT_OF_MEMORY")
-                        || task.metadata["errorMessage"]
-                            .as_str()
+                        || task
+                            .metadata
+                            .get("errorMessage")
+                            .and_then(Value::as_str)
                             .is_some_and(|message| message.contains("CUDA out of memory")))
                 {
                     patch["error"] = json!("NATIVE_OUT_OF_MEMORY");
@@ -226,7 +228,11 @@ impl TaskRuntime {
                         "原任务状态待核对；已暂停批次，请先在任务中心处理原任务。",
                     ));
                 }
-                let _ = self.reconcile(storage, principal, &task.task_id).await?;
+                self.reconcile_inner(
+                    storage, principal, &task.task_id,
+                    super::execution::ReconcileMode::Explicit, None, None,
+                )
+                .await?;
                 let status = if companion && task.status == TaskStatus::Running {
                     "running"
                 } else {
@@ -234,9 +240,18 @@ impl TaskRuntime {
                 };
                 json!({"taskId":task.task_id,"submitted":true,"status":status,"message":"后台正在生成…"})
             };
-            self.batch_progress(storage, principal, id, &plan, index, patch)
+            let terminal = matches!(
+                patch["status"].as_str(),
+                Some("succeeded" | "failed" | "cancelled")
+            );
+            let written = self
+                .batch_progress(storage, principal, id, &plan, index, patch)
                 .await?;
-            self.batch_pause().await?;
+            // Only an in-flight task needs another polling interval. A committed
+            // terminal item can advance immediately; conflicts keep the backoff.
+            if !terminal || !written {
+                self.batch_pause().await?;
+            }
         }
     }
     async fn batch_progress(
@@ -247,10 +262,23 @@ impl TaskRuntime {
         plan: &Value,
         index: usize,
         patch: Value,
-    ) -> Result<()> {
+    ) -> Result<bool> {
+        // This loop always backs off for a live item. If another window
+        // changes its plan after this snapshot, the next read still sees it;
+        // an identical live patch does not need a revision-checked write.
+        if matches!(patch["status"].as_str(), Some("accepted" | "running"))
+            && patch["taskId"].is_string()
+            && patch["submitted"] == true
+            && let Some(job) = plan["jobs"].get(index)
+            && patch.as_object().is_some_and(|fields| {
+                fields.iter().all(|(key, value)| &job[key] == value)
+            })
+        {
+            return Ok(true);
+        }
         match storage.request(json!({"kind":"imageBatch.progress","id":id,"expectedRevision":plan["revision"],"index":index,"patch":patch}), principal).await {
-            Ok(_) => Ok(()),
-            Err(error) if error.code == "REVISION_CONFLICT" => Ok(()),
+            Ok(_) => Ok(true),
+            Err(error) if error.code == "REVISION_CONFLICT" => Ok(false),
             Err(error) => Err(error),
         }
     }

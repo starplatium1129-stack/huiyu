@@ -104,27 +104,64 @@ async function streamWhole(url, meta, file, { requirePng, signal }) {
   return { method: 'whole', mimeType: meta.mimeType || mime }
 }
 
+async function writeRange(res, file, off, len, signal) {
+  const batchLimit = 256 * 1024
+  let written = 0, pendingBytes = 0
+  const pending = []
+  const flush = async () => {
+    while (pendingBytes) {
+      signal?.throwIfAborted()
+      const { bytesWritten } = await file.writev(pending, off + written)
+      if (!bytesWritten) throw invalidOriginal()
+      written += bytesWritten
+      pendingBytes -= bytesWritten
+      if (!pendingBytes) { pending.length = 0; break }
+      let consumed = bytesWritten
+      while (consumed >= pending[0].length) consumed -= pending.shift().length
+      if (consumed) pending[0] = pending[0].subarray(consumed)
+    }
+  }
+  for await (const chunk of res) {
+    if (written + pendingBytes + chunk.length > len) throw invalidOriginal()
+    pending.push(chunk)
+    pendingBytes += chunk.length
+    if (pendingBytes >= batchLimit) await flush()
+  }
+  if (written + pendingBytes !== len) throw invalidOriginal()
+  await flush()
+}
+
 async function streamRanges(url, meta, file, { requirePng, chunkSize, signal }) {
   const etag = `"${meta.sha256}"`
   const ranges = []
   for (let off = 0; off < meta.size; off += chunkSize) ranges.push({ off, end: Math.min(meta.size, off + chunkSize) - 1 })
+  const controller = new AbortController()
+  const attemptSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal
+  let failure
   let mime = meta.mimeType
   await runPool(ranges, 4, async ({ off, end }) => {
-    signal?.throwIfAborted()
-    const len = end - off + 1
-    const res = await exchange('GET', url, undefined, { headers: { Range: `bytes=${off}-${end}`, 'If-Range': etag }, signal, timeoutMs: 120_000 })
-    const ctype = res.headers['content-type']?.split(';', 1)[0]?.trim() || null
-    if (res.statusCode !== 206 || res.headers['content-range'] !== `bytes ${off}-${end}/${meta.size}`
-        || (requirePng && ctype !== 'image/png')
-        || (res.headers.etag !== undefined && res.headers.etag !== etag)
-        || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
-      res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '分范围下载响应头与回执不符。')
+    if (attemptSignal.aborted) return
+    try {
+      const len = end - off + 1
+      const res = await exchange('GET', url, undefined, { headers: { Range: `bytes=${off}-${end}`, 'If-Range': etag }, signal: attemptSignal, timeoutMs: 120_000 })
+      const ctype = res.headers['content-type']?.split(';', 1)[0]?.trim() || null
+      if (res.statusCode !== 206 || res.headers['content-range'] !== `bytes ${off}-${end}/${meta.size}`
+          || (requirePng && ctype !== 'image/png')
+          || (res.headers.etag !== undefined && res.headers.etag !== etag)
+          || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
+        res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '分范围下载响应头与回执不符。')
+      }
+      mime ??= ctype
+      await writeRange(res, file, off, len, attemptSignal)
+    } catch (error) {
+      if (!failure) failure = { error }
+      controller.abort()
     }
-    mime ??= ctype
-    const chunk = await bytes(res, len)
-    if (chunk.length !== len) throw invalidOriginal()
-    await file.write(chunk, 0, len, off)
   })
+  // No other range may still be writing this attempt's temporary file when
+  // it is closed, removed, or replaced by the segmented-download fallback.
+  signal?.throwIfAborted()
+  if (failure) throw failure.error
   if (await hashHandle(file, meta.size, requirePng) !== meta.sha256) throw invalidOriginal()
   return { method: 'range', mimeType: mime }
 }

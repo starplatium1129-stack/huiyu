@@ -155,7 +155,7 @@
           <button v-else-if="chatProvider === 'strata'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">管理本地千问</button>
           <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">选择模型</button>
         </div>
-        <div v-if="!immersive" class="chat-list" ref="chatListRef" role="log" aria-live="off" :aria-busy="busy" aria-label="对话记录">
+        <div v-if="!immersive" class="chat-list" :class="{ 'is-following': !showLatest }" ref="chatListRef" role="log" aria-live="off" :aria-busy="busy" aria-label="对话记录">
           <div v-if="!currentMessages.length" class="chat-empty">
             <div class="room-welcome-art" aria-hidden="true"><RuntimeImage class="room-empty-avatar" :src="avatar" alt="" /></div>
             <h2 class="room-empty-title">和{{ currentCharacter.name }}聊一会儿</h2>

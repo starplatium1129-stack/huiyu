@@ -1,6 +1,7 @@
 <template>
   <div class="chat-message-rich">
-    <template v-for="(block, bIndex) in blocks" :key="bIndex">
+    <!-- eslint-disable-next-line vue/no-useless-template-attributes -- Vue consumes v-memo on the v-for fragment, without adding a wrapper. -->
+    <template v-for="(block, bIndex) in blocks" :key="bIndex" v-memo="[block]">
       <details v-if="block.type === 'disclosure'" class="chat-rich-disclosure" :data-kind="block.kind">
         <summary class="chat-rich-summary">
           <ArchiveIcon class="chat-rich-chevron" name="chevron-down" />
@@ -58,11 +59,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { parseChatMessageBlocks } from '@/utils/chatMessageFormat'
+import { createChatMessageParser } from '@/utils/chatMessageFormat'
 import { applyChatDisplayRegex, type ChatRegexRule } from '@/utils/chatRpSettings'
 
-const props = defineProps<{ text: string; regexRules?: readonly ChatRegexRule[] }>()
-const blocks = computed(() => parseChatMessageBlocks(applyChatDisplayRegex(props.text, props.regexRules)))
+const props = defineProps<{ text: string; streaming?: boolean; regexRules?: readonly ChatRegexRule[] }>()
+const parse = createChatMessageParser()
+const blocks = computed(() => parse(applyChatDisplayRegex(props.text, props.regexRules), props.streaming))
 </script>
 
 <style scoped>

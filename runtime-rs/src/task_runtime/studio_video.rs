@@ -3,12 +3,22 @@ mod frames;
 use std::time::Duration;
 use tokio::sync::Notify;
 
+// An unknown upstream is still owned by its original task. Do not treat
+// the projected "running" status as evidence of live inference or settlement.
+fn update_check_state(update: &mut Value, previous: &Value, task: &TaskRecord) {
+    let awaiting = !task.upstream_settled && task.recovery_state == TaskRecoveryState::Unknown;
+    if awaiting || previous["awaitingCheck"] == true {
+        update["awaitingCheck"] = awaiting.into();
+    }
+}
+
 fn retry_admission(error: &ApiError) -> bool {
     matches!(
         error.code.as_str(),
         "NATIVE_QUEUE_FULL"
             | "NATIVE_QUEUE_BUSY"
             | "TASK_PROVIDER_BUSY"
+            | "QUEUE_FULL"
             | "GENERATION_BUSY"
             | "TASK_ACCEPT_UNKNOWN"
             | "STORAGE_UNAVAILABLE"
@@ -187,7 +197,7 @@ impl TaskRuntime {
                 ));
             }
             if run["cancelRequested"] == true
-                && !task.status.terminal()
+                && !task.upstream_settled
                 && task.cancel_requested_at.is_none()
             {
                 self.cancel(storage.clone(), principal.into(), key).await?;
@@ -232,6 +242,7 @@ impl TaskRuntime {
                 _ => "running",
             };
             update["status"] = state.into();
+            update_check_state(&mut update, run, &task);
             update["taskId"] = task.task_id.clone().into();
             if let Some(code) = task.error_code.as_ref() {
                 update["error"] = task
@@ -279,6 +290,7 @@ impl TaskRuntime {
             "gpuRetry",
             "telemetry",
             "error",
+            "awaitingCheck",
         ]
         .iter()
         .any(|k| update.get(*k).is_some_and(|v| v != &run[*k]))
@@ -295,6 +307,7 @@ impl TaskRuntime {
         run: &Value,
         key: &str,
     ) -> Result<Value> {
+        self.video.check_studio_admission()?;
         let mut input = run["input"].clone();
         input["image"] = self
             .video

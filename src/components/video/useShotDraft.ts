@@ -4,6 +4,7 @@ import type { ShotDraft } from './shotListTypes'
 import type { ReferenceCard, useReferenceCards } from './useReferenceCards'
 import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys'
+import { registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 
@@ -124,6 +125,7 @@ watch(() => videoStore.shotsDraft, (saved, previous) => {
     if (token && accepted.has(token)) deps.restoreShotSubmission(shot, accepted.get(token))
   })
 }, { flush: 'sync' })
+const releaseCloseGuard = registerVideoDraftCloseGuard(() => Boolean(shotsDraftTimer || saveFailed), persistShotsDraft)
 const releaseMaintenance = registerMaintenanceParticipant(async () => {
   if (restoringDraft) throw new Error('DRAFT_RESTORING')
   if (shotsDraftTimer || saveFailed) persistShotsDraft()
@@ -223,6 +225,7 @@ function resumeDraftFrames(): Promise<void> | undefined {
   onActivated(() => { active = true; void resumeDraftFrames() })
   onDeactivated(() => { active = false })
   onBeforeUnmount(() => {
+    releaseCloseGuard()
     releaseMaintenance()
     window.clearTimeout(shotsDraftTimer)
     persistShotsDraft()

@@ -254,8 +254,11 @@ pub(super) async fn read(
                 }
             }
         }
+        // The single-item envelope also carries the full job, including its
+        // recipe and preview. A multi-item envelope uses only delivery fields.
         let pairs: Vec<(String, String)> = items
             .iter()
+            .filter(|_| !single)
             .filter_map(|item| {
                 Some((
                     item["jobId"].as_str()?.to_owned(),
@@ -264,7 +267,7 @@ pub(super) async fn read(
             })
             .collect();
         let mut batch_jobs = if !pairs.is_empty() {
-            muse.images.get_jobs_batch(&pairs, &store.owner).await?
+            muse.images.get_delivery_batch(&pairs, &store.owner).await?
         } else {
             None
         };
@@ -272,7 +275,10 @@ pub(super) async fn read(
             let (Some(id), Some(family)) = (item["jobId"].as_str(), item["family"].as_str()) else {
                 continue;
             };
-            let result = match batch_jobs.as_mut().and_then(|map| map.remove(id)) {
+            let result = match batch_jobs
+                .as_mut()
+                .and_then(|map| map.remove(&(id.to_owned(), family.to_owned())))
+            {
                 Some(result) => result,
                 None => muse.images.get_job(id, &store.owner, family).await,
             };

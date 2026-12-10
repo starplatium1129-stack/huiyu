@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { profileDraftStorage, writeProfileDraft, confirmProfileKeys, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
+import { profileDraftStorage, writeProfileDraft, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { decodeVideoDraft } from './videoDraftCodec'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 
@@ -7,6 +7,20 @@ function owner() {
   const bootstrap = getDesktopRuntime().bootstrap
   const workspace = bootstrap?.runtime?.workspace
   return JSON.stringify([location.origin, bootstrap?.sourceProfileId, workspace?.workspaceId, workspace?.principalId])
+}
+
+/** Admit a pending debounce before a native/profile close can discard it. */
+export function registerVideoDraftCloseGuard(pending: () => boolean, persist: () => boolean) {
+  const beforeUnload = (event: BeforeUnloadEvent) => {
+    if (!pending()) return
+    // Browser session storage can finish synchronously. A desktop profile
+    // receipt may still be queued after the application-level guard ran.
+    if (persist() && !hasPendingProfileWrites()) return
+    event.preventDefault()
+    event.returnValue = ''
+  }
+  window.addEventListener('beforeunload', beforeUnload)
+  return () => window.removeEventListener('beforeunload', beforeUnload)
 }
 
 export function createVideoDraftStorage() {

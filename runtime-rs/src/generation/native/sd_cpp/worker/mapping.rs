@@ -13,6 +13,7 @@ use uuid::Uuid;
 use windows_sys::Win32::{
     Foundation::{
         CloseHandle, ERROR_ALREADY_EXISTS, GetLastError, INVALID_HANDLE_VALUE, WAIT_OBJECT_0,
+        WAIT_TIMEOUT,
     },
     System::{
         Memory::{
@@ -21,7 +22,7 @@ use windows_sys::Win32::{
         },
         Threading::{
             CreateEventW, EVENT_MODIFY_STATE, INFINITE, OpenEventW, ResetEvent, SetEvent,
-            WaitForMultipleObjects,
+            WaitForMultipleObjects, WaitForSingleObject,
         },
     },
 };
@@ -59,6 +60,15 @@ pub(super) fn signal_event(event: &OwnedHandle) {
     // SAFETY: valid event handle owned by caller.
     unsafe {
         SetEvent(event.as_raw_handle());
+    }
+}
+
+pub(super) fn wait_event(event: &OwnedHandle, timeout_ms: u32) -> io::Result<bool> {
+    // SAFETY: the caller holds the event for this whole wait.
+    match unsafe { WaitForSingleObject(event.as_raw_handle(), timeout_ms) } {
+        WAIT_OBJECT_0 => Ok(true),
+        WAIT_TIMEOUT => Ok(false),
+        _ => Err(io::Error::last_os_error()),
     }
 }
 
@@ -160,14 +170,18 @@ impl Mapping {
 
     /// Blocks with zero polling until either `stop()` signals the kernel cancel
     /// event (returns `true`) or `done` is signaled (returns `false`).
-    pub fn wait_cancel_or_done(&self, done: &OwnedHandle) -> bool {
+    pub fn wait_cancel_or_done(&self, done: &OwnedHandle) -> io::Result<bool> {
         if self.cancel().load(Ordering::Acquire) != 0 {
-            return true;
+            return Ok(true);
         }
         let handles = [self.cancel_event.as_raw_handle(), done.as_raw_handle()];
         // SAFETY: both handles remain live for the duration of this blocking wait.
         let status = unsafe { WaitForMultipleObjects(2, handles.as_ptr(), 0, INFINITE) };
-        status == WAIT_OBJECT_0
+        match status {
+            WAIT_OBJECT_0 => Ok(true),
+            status if status == WAIT_OBJECT_0 + 1 => Ok(false),
+            _ => Err(io::Error::last_os_error()),
+        }
     }
 
     pub fn write(&mut self, offset: usize, data: &[u8]) -> io::Result<()> {
@@ -288,7 +302,7 @@ mod tests {
             let woke = std::thread::scope(|scope| {
                 let handle = scope.spawn(|| {
                     r.wait();
-                    let cancelled = child.wait_cancel_or_done(&done);
+                    let cancelled = child.wait_cancel_or_done(&done).unwrap();
                     (cancelled, Instant::now())
                 });
                 ready.wait();
@@ -306,7 +320,7 @@ mod tests {
         parent.reset_cancel();
         let done = local_event().unwrap();
         signal_event(&done);
-        assert!(!child.wait_cancel_or_done(&done));
+        assert!(!child.wait_cancel_or_done(&done).unwrap());
 
         let avg_poll = poll_us.iter().sum::<u128>() / poll_us.len() as u128;
         let avg_ev = ev_us.iter().sum::<u128>() / ev_us.len() as u128;

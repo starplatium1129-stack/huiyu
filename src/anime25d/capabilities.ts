@@ -29,6 +29,8 @@ export const ANIME_MOTIONS: Anime25DCapabilityItem[] = Object.entries(IKI_MOTION
 )
 
 export function formatIkiExpressionLabel(id: string): string {
+  if (id === 'starry') return '星星眼'
+  if (id === 'pout') return '嘟嘴'
   return IKI_EXPRESSION_LABELS[id] || id
 }
 

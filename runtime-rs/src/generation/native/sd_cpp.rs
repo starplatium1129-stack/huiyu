@@ -22,7 +22,7 @@ pub(crate) mod upscale;
 
 use super::{
     Engine, Execution, Inner, Job, Output, Plan, RunFiles, adapters, closed, observations, output,
-    protocol_error, results, stage_text,
+    manga_screen_rs::RewriteImage, protocol_error, results, stage_text,
 };
 use crate::error::{ApiError, Result};
 use image::DynamicImage;
@@ -124,7 +124,7 @@ pub(super) async fn manga_rewrite(
     files: &Arc<RunFiles>,
     output: &Path,
     cancel: &CancellationToken,
-) -> Result<Value> {
+) -> Result<(RewriteImage, Value)> {
     let start = Instant::now();
     set_stage(job, "manga_rewrite").await;
     inner.native.release_idle().await;
@@ -173,7 +173,9 @@ pub(super) async fn manga_rewrite(
         #[cfg(windows)]
         {
             let payload = image_payload(&json!({"input": data}), spec, Vec::new(), &[], false)?;
-            worker::execute_single_ref(&mut server, job, &payload, &[rgb], output, cancel).await
+            worker::execute_single_ref(&mut server, job, &payload, &[rgb], cancel)
+                .await
+                .map(RewriteImage::Pixels)
         }
         #[cfg(not(windows))]
         unreachable!()
@@ -181,10 +183,10 @@ pub(super) async fn manga_rewrite(
         let encoded = tokio::task::spawn_blocking(move || encode_fast_png(&DynamicImage::ImageRgb8(rgb)))
             .await
             .map_err(|_| protocol_error())??;
-        let payload = image_payload(&json!({"input": data}), spec, vec![encoded], &[], false)?;
-        execute_image_pass(&mut server, job, &payload, Some(output), ImagePassOutput::Original, cancel)
+        let mut payload = image_payload(&json!({"input": data}), spec, vec![encoded], &[], false)?;
+        execute_image_pass(&mut server, job, &mut payload, Some(output), ImagePassOutput::Original, cancel)
             .await
-            .map(|_| ())
+            .map(|_| RewriteImage::File(output.to_owned()))
     };
     let mut observation = json!({
         "adapter": id, "runner": "sd-cpp", "device": if variant.backend == "cuda0" { "cuda+cpu" } else { "vulkan+cpu" },
@@ -202,7 +204,7 @@ pub(super) async fn manga_rewrite(
         server.stop().await?;
         inner.native.queue.resident(None);
     }
-    result.map(|_| observation)
+    result.map(|image| (image, observation))
 }
 
 pub(super) async fn run_attempt(
@@ -447,6 +449,8 @@ pub(super) async fn run_attempt(
                 fit_anima_budget(&mut identity, available, anima_minimum_vram(model_id, weights, int8_fused), reserve);
             }
             if spec["family"] == "moss-image" {
+                // Ensure no standby CUDA worker is holding VRAM before fitting MOSS.
+                let _ = inner.native.retire_standby().await;
                 // Read free memory after any previous worker has exited.
                 let available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
                 let fitted = MossMemory::fit(

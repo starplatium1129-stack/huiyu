@@ -262,7 +262,7 @@ impl Native {
         permit: &Permit,
         deadline: Deadline,
         synthesize: bool,
-    ) -> Result<Bytes> {
+    ) -> Result<Vec<u8>> {
         if self.cancel.is_cancelled() {
             return Err(cancelled());
         }
@@ -359,7 +359,7 @@ impl Native {
             }
             let mut audio = vec![0; length];
             worker.output.read_exact(&mut audio).await?;
-            Ok(Bytes::from(audio))
+            Ok(audio)
         };
         let result = tokio::select! {
             biased;

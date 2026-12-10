@@ -72,7 +72,7 @@ interface QueuedClip extends SynthesizedClip {
   observed?: boolean
 }
 
-type AudioContextConstructor = new () => AudioContext
+type AudioContextConstructor = new (options?: AudioContextOptions) => AudioContext
 
 function playbackError(reason: AudioEndReason): string {
   if (reason === 'load-timeout') return '语音生成超时，请点击重播再试。'
@@ -128,7 +128,10 @@ export function createVoicePlaybackEngine(options: {
         }
         const AC: AudioContextConstructor | undefined = audioWindow.AudioContext || audioWindow.webkitAudioContext
         if (!AC) return
-        audioContext = new AC()
+        // VoxCPM2 sends 48 kHz PCM. Match it in the playback graph so the
+        // browser can resample its mixed output rather than each short buffer.
+        try { audioContext = new AC({ sampleRate: 48_000 }) }
+        catch { audioContext = new AC() } // Older engines may reject a requested rate.
         const ac = audioContext!
         analyser = ac.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.5
         gainNode = ac.createGain(); gainNode.gain.value = volume

@@ -192,19 +192,22 @@ export class Results {
         state, now + Math.min(60000, 1000 * 2 ** Math.min(6, file.attempts)), file.path)
       return
     }
-    this.savePieces(current, file.part, bytes)
+    this.#savePieces(current, file.part, bytes, partHash)
     this.sql.exec('UPDATE files SET attempts=0, due=? WHERE path=?', now, file.path)
   }
   // Parallel uploads may finish in any order. Persist verified pieces even if
   // the agent disconnects before acknowledging its window.
-  savePieces(file, first, bytes) {
+  #savePieces(file, first, bytes, verifiedWindowDigest) {
     const now = Date.now()
+    // Both entrance paths verified the complete request window. One piece
+    // uses that same digest, including a short final piece.
+    const wholeWindowIsOnePart = bytes.byteLength <= PART
     return this.storage.transactionSync(() => {
       let progressed = false
       for (let start = 0; start < bytes.byteLength; start += PART) {
-        const piece = bytes.slice(start, start + PART)
+        const piece = wholeWindowIsOnePart ? bytes : bytes.slice(start, start + PART)
         const n = first + start / PART
-        const digest = hash(piece)
+        const digest = wholeWindowIsOnePart ? verifiedWindowDigest : hash(piece)
         const saved = this.sql.exec('SELECT digest FROM parts WHERE path=? AND n=?', file.path, n).toArray()[0]
         if (saved && saved.digest !== digest) throw new Error('Conflicting result piece')
         if (!saved) {
@@ -238,9 +241,11 @@ export class Results {
     const length = bytes.byteLength
     const end = first * PART + length
     if (!['ready','transferring'].includes(file.state) || !length || length > 4 * PART || end > file.size
-      || (end < file.size && length % PART !== 0) || headers.get('x-result-sha256') !== file.digest
-      || headers.get('x-part-sha256') !== hash(bytes)) return problem(409, 'MUSE_PART_INVALID', '原图分片与回执不符')
-    this.savePieces(file, first, bytes)
+      || (end < file.size && length % PART !== 0) || headers.get('x-result-sha256') !== file.digest)
+      return problem(409, 'MUSE_PART_INVALID', '原图分片与回执不符')
+    const windowDigest = hash(bytes)
+    if (headers.get('x-part-sha256') !== windowDigest) return problem(409, 'MUSE_PART_INVALID', '原图分片与回执不符')
+    this.#savePieces(file, first, bytes, windowDigest)
     return new Response(null, { status: 204 })
   }
   serve(request, url) {

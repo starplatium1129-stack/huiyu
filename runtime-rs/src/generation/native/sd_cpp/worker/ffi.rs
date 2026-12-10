@@ -1,7 +1,7 @@
 //! Private to the isolated worker. ABI from stable-diffusion.h at 6f3aac6.
 //! The gateway pins every DLL and input file for the entire child lifetime.
 use super::{Event, Launch, MAX_PREVIEW, Mapping, Request, encode, invalid, pixels};
-use image::{RgbImage, codecs::jpeg::JpegEncoder, imageops::thumbnail};
+use image::{RgbImage, codecs::jpeg::JpegEncoder};
 use libloading::os::windows::{
     LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32, Library,
 };
@@ -22,6 +22,12 @@ type Ptr = *mut c_void;
 type View = *const c_void;
 type Str = *const c_char;
 type Status = i32;
+// Values from the pinned stable-diffusion.h, not Windows process exit codes.
+const SD_STATUS_OK: Status = 0;
+const SD_STATUS_CANCELLED: Status = 10;
+const SD_CANCEL_ALL: i32 = 0;
+const SD_CANCEL_RESET: i32 = 2;
+const ACTIVE_CANCEL_RETRY_MS: u32 = 12;
 type Callback = unsafe extern "C" fn(*const Progress, Ptr);
 type Access = unsafe extern "C" fn(Str, i32, Ptr) -> bool;
 
@@ -229,9 +235,9 @@ impl Api {
         }
     }
 
-    // SAFETY: caller guarantees that the tensor's owning result or callback
-    // remains live for the borrow and that the tensor is immutable.
-    unsafe fn rgb<'a>(&self, tensor: View) -> io::Result<([u32; 2], &'a [u8])> {
+    // SAFETY: the tensor must belong to the supplied result or callback and
+    // be immutable for that borrow. The slice cannot outlive this owner.
+    unsafe fn rgb<'a>(&self, tensor: View, _owner: &'a impl Sized) -> io::Result<([u32; 2], &'a [u8])> {
         unsafe {
             if tensor.is_null()
                 || (self.sd_tensor_type)(tensor) != 1
@@ -255,11 +261,19 @@ impl Api {
 
 #[derive(Default)]
 struct ProgressState {
-    sampling: Option<(u64, u64, Option<([u32; 2], Vec<u8>)>)>,
+    sampling: Option<(u64, u64)>,
+    preview: Option<PreviewFrame>,
+    preview_in_flight: bool,
     decoding: bool,
     decoding_sent: bool,
     closed: bool,
     failed: bool,
+}
+
+struct PreviewFrame {
+    progress: (u64, u64),
+    dims: [u32; 2],
+    rgb: Vec<u8>,
 }
 
 struct ProgressQueue {
@@ -286,77 +300,118 @@ impl ProgressQueue {
         self.state.lock().map_or(true, |s| s.failed)
     }
 
+    fn can_copy_preview(&self) -> bool {
+        self.state.lock().is_ok_and(|state| {
+            !state.closed && !state.decoding && !state.decoding_sent
+                && !state.preview_in_flight && state.preview.is_none()
+        })
+    }
+
+    fn send_progress(pipe: &mut File, (step, total): (u64, u64), jpeg: &[u8]) -> io::Result<()> {
+        pipe.write_all(&encode(&Event::Progress {
+            step,
+            total,
+            preview: jpeg.len(),
+        })?)?;
+        pipe.write_all(jpeg)
+    }
+
     fn drain(&self, pipe: &mut File, stop: &std::sync::atomic::AtomicU32) {
         loop {
-            let (sampling, decoding) = {
+            let (sampling, preview, decoding) = {
                 let Ok(mut state) = self.state.lock() else {
                     return;
                 };
-                while state.sampling.is_none() && !state.decoding && !state.closed {
+                while state.sampling.is_none() && state.preview.is_none() && !state.decoding && !state.closed {
                     let Ok(guard) = self.wake.wait(state) else {
                         return;
                     };
                     state = guard;
                 }
-                if state.closed && (stop.load(Ordering::Acquire) != 0 || (state.sampling.is_none() && !state.decoding)) {
+                if state.closed && (stop.load(Ordering::Acquire) != 0
+                    || (state.sampling.is_none() && state.preview.is_none() && !state.decoding)) {
                     return;
                 }
                 let emit_decoding = std::mem::take(&mut state.decoding) && !state.decoding_sent;
                 if emit_decoding {
                     state.decoding_sent = true;
                 }
-                (state.sampling.take(), emit_decoding)
+                let preview = state.preview.take().filter(|_| !state.decoding_sent);
+                state.preview_in_flight = preview.is_some();
+                (state.sampling.take(), preview, emit_decoding)
             };
-            if let Some((step, total, raw_preview)) = sampling {
-                if stop.load(Ordering::Acquire) != 0 {
-                    return;
-                }
-                // Once VAE decoding has started, drop any stale preview frame so
-                // the sender never stalls worker completion on a discarded JPEG.
-                let jpeg = if decoding {
-                    Vec::new()
-                } else {
-                    raw_preview
-                        .and_then(|([w, h], bytes)| encode_preview_jpeg(w, h, bytes))
-                        .unwrap_or_default()
-                };
-                let ok = encode(&Event::Progress {
-                    step,
-                    total,
-                    preview: jpeg.len(),
-                })
-                .and_then(|frame| {
-                    pipe.write_all(&frame)?;
-                    pipe.write_all(&jpeg)
-                })
-                .is_ok();
-                if !ok {
-                    if let Ok(mut state) = self.state.lock() {
-                        state.failed = true;
-                    }
-                    return;
-                }
+            if stop.load(Ordering::Acquire) != 0 {
+                return;
             }
-            if decoding {
-                let ok = encode(&Event::Decoding)
-                    .and_then(|frame| pipe.write_all(&frame))
-                    .is_ok();
-                if !ok {
-                    if let Ok(mut state) = self.state.lock() {
-                        state.failed = true;
+            let sent = (|| -> io::Result<()> {
+                let mut preview_progress = None;
+                if let Some(PreviewFrame { progress, dims: [w, h], rgb }) = preview {
+                    if let Some(jpeg) = encode_preview_jpeg(w, h, rgb) {
+                        Self::send_progress(pipe, progress, &jpeg)?;
+                        preview_progress = Some(progress);
                     }
-                    return;
                 }
+                // Keep the actual frame's step separate from newer progress.
+                // A slow preview must not mislabel its pixels or suppress ticks.
+                if let Some(progress) = sampling.filter(|progress| Some(*progress) != preview_progress) {
+                    Self::send_progress(pipe, progress, &[])?;
+                }
+                if decoding {
+                    pipe.write_all(&encode(&Event::Decoding)?)?;
+                }
+                Ok(())
+            })();
+            let Ok(mut state) = self.state.lock() else { return };
+            state.preview_in_flight = false;
+            if sent.is_err() {
+                state.failed = true;
+                return;
             }
         }
     }
 }
 
+fn resize_preview_rgb(image: &RgbImage, width: u32, height: u32) -> RgbImage {
+    let (source_w, source_h) = image.dimensions();
+    let (x_ratio, y_ratio) = (source_w as f32 / width as f32, source_h as f32 / height as f32);
+    // Keep imageops::thumbnail's downscale windows and integer rounding.
+    // Both axes are nonempty and never enlarged; no interpolated gaps occur.
+    let span = |index: u32, ratio: f32, limit: u32| {
+        let edge = index as f32 * ratio;
+        let first = (edge.ceil() as u32).min(limit - 1);
+        let last = ((edge + ratio).ceil() as u32).clamp(first, limit);
+        (first as usize, last as usize)
+    };
+    let cols: Vec<_> = (0..width).map(|x| span(x, x_ratio, source_w)).collect();
+    let stride = source_w as usize * 3;
+    let mut output = RgbImage::new(width, height);
+    for (y, row) in output.as_mut().chunks_exact_mut(width as usize * 3).enumerate() {
+        let (start, end) = span(y as u32, y_ratio, source_h);
+        let rows = &image.as_raw()[start * stride..end * stride];
+        for ((left, right), pixel) in cols.iter().copied().zip(row.chunks_exact_mut(3)) {
+            let mut sum = [0u32; 3];
+            for source in rows.chunks_exact(stride) {
+                for p in source[left * 3..right * 3].chunks_exact(3) {
+                    sum[0] += u32::from(p[0]);
+                    sum[1] += u32::from(p[1]);
+                    sum[2] += u32::from(p[2]);
+                }
+            }
+            let count = ((right - left) * (end - start)) as u32;
+            pixel.copy_from_slice(&sum.map(|channel| ((channel + count / 2) / count) as u8));
+        }
+    }
+    output
+}
+
 fn encode_preview_jpeg(w: u32, h: u32, bytes: Vec<u8>) -> Option<Vec<u8>> {
+    if w == 0 || h == 0 {
+        return None;
+    }
     let image = RgbImage::from_raw(w, h, bytes)?;
     let max = w.max(h);
     let scaled = if max > 384 {
-        thumbnail(&image, (w * 384 / max).max(1), (h * 384 / max).max(1))
+        resize_preview_rgb(&image, (w * 384 / max).max(1), (h * 384 / max).max(1))
     } else {
         image
     };
@@ -370,7 +425,50 @@ fn encode_preview_jpeg(w: u32, h: u32, bytes: Vec<u8>) -> Option<Vec<u8>> {
 /// Progressive disclosure for live previews: skip high-noise early steps (<30%)
 /// and the final step right before VAE decode, while keeping progress ticks live.
 fn should_emit_preview(completed: u64, total: u64) -> bool {
-    total >= 4 && completed > 0 && completed < total && completed * 10 >= total * 3
+    // The callback ABI exposes signed 64-bit counters. Keep even malformed
+    // but nonnegative progress from overflowing before the panic barrier.
+    total >= 4
+        && completed > 0
+        && completed < total
+        && u128::from(completed) * 10 >= u128::from(total) * 3
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum PassTerminal {
+    Complete,
+    Cancelled,
+    Fault,
+}
+
+fn pass_terminal(status: Status, cancel_requested: bool, pipe_failed: bool) -> PassTerminal {
+    // Only an actual SDK cancellation or an otherwise successful pass may
+    // acknowledge cancellation. Faults must retire the child, not be hidden
+    // by the concurrently set cancellation bit.
+    if pipe_failed || !matches!(status, SD_STATUS_OK | SD_STATUS_CANCELLED) {
+        PassTerminal::Fault
+    } else if status == SD_STATUS_CANCELLED || cancel_requested {
+        PassTerminal::Cancelled
+    } else {
+        PassTerminal::Complete
+    }
+}
+
+fn deliver_cancel(
+    mut done: impl FnMut(u32) -> io::Result<bool>,
+    mut request_cancel: impl FnMut(),
+) -> io::Result<()> {
+    // The pinned SDK drops a request made before GenerationRun sets executing.
+    // Wait idle on kernel events; retry only after the owner requests cancel.
+    // Completion (or the parent's hard-stop deadline) always bounds the loop.
+    if done(0)? {
+        return Ok(());
+    }
+    loop {
+        request_cancel();
+        if done(ACTIVE_CANCEL_RETRY_MS)? {
+            return Ok(());
+        }
+    }
 }
 
 struct Reporter<'a> {
@@ -388,7 +486,7 @@ impl Reporter<'_> {
             if frames.count < 1 || frames.frames.is_null() {
                 return None;
             }
-            self.api.rgb(*frames.frames).ok()?
+            self.api.rgb(*frames.frames, progress).ok()?
         };
         Some(([w, h], bytes.to_vec()))
     }
@@ -402,11 +500,17 @@ impl Reporter<'_> {
             b"sampling" if p.total > 0 && p.completed >= 0 => {
                 let completed = p.completed as u64;
                 let total = p.total as u64;
-                let preview = should_emit_preview(completed, total)
+                // sd.cpp invokes this callback synchronously on a single
+                // generator thread. Don't copy a full RGB frame if the
+                // independent sender is already encoding or writing one.
+                let preview = (should_emit_preview(completed, total) && self.queue.can_copy_preview())
                     .then(|| self.raw_preview(p))
                     .flatten();
                 if let Ok(mut state) = self.queue.state.lock() {
-                    state.sampling = Some((completed, total, preview));
+                    state.sampling = Some((completed, total));
+                    if let Some((dims, rgb)) = preview {
+                        state.preview = Some(PreviewFrame { progress: (completed, total), dims, rgb });
+                    }
                     // sd.cpp DGL runtime only emits loading/executing/sampling callbacks;
                     // completing the final sampling step N/N immediately enters VAE decode.
                     if completed >= total {
@@ -785,36 +889,51 @@ impl Model {
         // preview sender join before unregister/reset/free, including during cancellation.
         unsafe {
             let ctx = self.ctx.0;
-            (api.sd_cancel_generation)(ctx, 2);
+            (api.sd_cancel_generation)(ctx, SD_CANCEL_RESET);
             if map.cancel().load(Ordering::Acquire) != 0 {
                 return Ok(Event::Cancelled);
             }
-            api.check((api.sd_ctx_set_progress_callback)(
-                ctx,
-                Some(progress),
-                ptr::from_mut(&mut reporter).cast(),
-                &options,
-            ))?;
-            let mut result = ptr::null_mut();
+            // Allocate the completion event before publishing the borrowed
+            // reporter/options pointers to C++. A failed OS allocation must
+            // not leave the context pointing at unwound Rust stack objects.
             let done_event = super::mapping::local_event()?;
+            let mut result = ptr::null_mut();
             let stop = map.cancel();
             let map_ref: &Mapping = map;
             let pointer = ctx as usize;
-            let status = std::thread::scope(|scope| {
-                let _watcher = scope.spawn(|| {
-                    if map_ref.wait_cancel_or_done(&done_event) {
-                        (api.sd_cancel_generation)(pointer as Ptr, 0);
+            let (status, watch) = std::thread::scope(|scope| {
+                let watcher = std::thread::Builder::new().spawn_scoped(scope, || {
+                    if map_ref.wait_cancel_or_done(&done_event)? {
+                        deliver_cancel(
+                            |ms| super::mapping::wait_event(&done_event, ms),
+                            || (api.sd_cancel_generation)(pointer as Ptr, SD_CANCEL_ALL),
+                        )?;
                     }
-                });
-                let _sender = scope.spawn(|| {
+                    Ok::<(), io::Error>(())
+                })?;
+                let sender = std::thread::Builder::new().spawn_scoped(scope, || {
                     queue.drain(pipe, stop);
                 });
-                let status = (api.sd_generate_image)(ctx, opt.0, &mut result);
+                // A thread allocation failure is a worker fault, not a panic.
+                // Until both threads exist, C++ never borrows the reporter.
+                let status = sender.and_then(|_sender| {
+                    api.check((api.sd_ctx_set_progress_callback)(
+                        ctx,
+                        Some(progress),
+                        ptr::from_mut(&mut reporter).cast(),
+                        &options,
+                    ))?;
+                    Ok((api.sd_generate_image)(ctx, opt.0, &mut result))
+                });
+                // Also wake the already-started watcher if the sender or callback
+                // setup failed. Otherwise scope would wait for a pass never begun.
                 super::mapping::signal_event(&done_event);
                 queue.close();
-                status
-            });
-            let error = (status != 0).then(|| api.error(status));
+                let watch = watcher.join();
+                status.map(|status| (status, watch))
+            })?;
+            let error =
+                (!matches!(status, SD_STATUS_OK | SD_STATUS_CANCELLED)).then(|| api.error(status));
             let result = (!result.is_null()).then(|| Owned(result, api.sd_result_free));
             api.check((api.sd_ctx_set_progress_callback)(
                 ctx,
@@ -822,18 +941,24 @@ impl Model {
                 ptr::null_mut(),
                 ptr::null(),
             ))?;
-            if status == 10 || stop.load(Ordering::Acquire) != 0 {
-                (api.sd_cancel_generation)(ctx, 2);
-                return Ok(Event::Cancelled);
-            }
-            if let Some(err) = error {
-                return Err(err);
+            watch.map_err(|_| io::Error::other("sd.cpp worker cancellation watcher failed"))??;
+            match pass_terminal(status, stop.load(Ordering::Acquire) != 0, queue.failed()) {
+                PassTerminal::Cancelled => {
+                    (api.sd_cancel_generation)(ctx, SD_CANCEL_RESET);
+                    return Ok(Event::Cancelled);
+                }
+                PassTerminal::Fault => {
+                    return Err(
+                        error.unwrap_or_else(|| io::Error::other("sd.cpp worker progress pipe failed")),
+                    );
+                }
+                PassTerminal::Complete => {}
             }
             let result = result.ok_or_else(invalid)?;
-            if queue.failed() || (api.sd_result_get_image_count)(result.0) != 1 {
+            if (api.sd_result_get_image_count)(result.0) != 1 {
                 return Err(invalid());
             }
-            let (dims, bytes) = api.rgb((api.sd_result_get_image)(result.0, 0))?;
+            let (dims, bytes) = api.rgb((api.sd_result_get_image)(result.0, 0), &result)?;
             if dims != req.frame.output {
                 return Err(invalid());
             }
@@ -882,7 +1007,7 @@ mod preview_gate_tests {
         let queue = ProgressQueue::new();
         {
             let mut state = queue.state.lock().unwrap();
-            state.sampling = Some((20, 20, None));
+            state.sampling = Some((20, 20));
             state.decoding = true;
         }
         // First drain consumes decoding and marks decoding_sent; a duplicate decoding

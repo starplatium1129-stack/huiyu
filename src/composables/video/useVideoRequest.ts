@@ -190,6 +190,12 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
   }
   async function accepted(value: Result, current: () => void) {
     current()
+    // Re-observing an already-linked ID does not change the saved request.
+    // The verified result should remain readable even if profile writes fail.
+    if (request.value?.taskId === value.id) {
+      verified.value = value
+      return value
+    }
     const next = { ...request.value!, taskId: value.id }
     await writeRequestDraft(slot, next)
     current()

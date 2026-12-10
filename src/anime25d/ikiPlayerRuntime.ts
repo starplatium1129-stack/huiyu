@@ -37,10 +37,14 @@ export async function createIkiStageRuntime(
   }
 
   const player = new IkiPlayer(canvas)
-  const loadResult = await player.load(model)
-  if (loadResult.superseded) {
+  const gl = canvas.getContext('webgl2')
+  try {
+    const loadResult = await player.load(model)
+    if (loadResult.superseded) throw new Error('模型加载已被新请求中断。')
+    if (loadResult.failedTextures.length) throw new Error('Iki 图集未能完整加载，请检查拆件包尺寸或图形环境。')
+  } catch (error) {
     player.destroy()
-    throw new Error('模型加载已被新请求中断。')
+    throw error
   }
 
   const motion = new IkiMotion(
@@ -69,19 +73,60 @@ export async function createIkiStageRuntime(
   let mouthSmooth = 0
   let audioLevel = 0
   let active = true
-  let rafId = 0
+  let contextLost = false
+  let rafId: number | undefined
+  let singleFrameId: number | undefined
+  let hasStillFrame = false
+  let resolutionQuery: MediaQueryList | undefined
   let lastTick = 0
   let lastCapture = 0
 
   function resize() {
-    const rect = host.getBoundingClientRect()
-    const dpr = Math.min(window.devicePixelRatio || 1, onBattery ? 1.5 : 2)
-    const w = Math.max(64, Math.round(rect.width * dpr))
-    const h = Math.max(64, Math.round(rect.height * dpr))
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w
-      canvas.height = h
-    }
+    if (!active || contextLost || !visible || !reducedMotion || singleFrameId !== undefined || gl?.isContextLost()) return
+    const { clientWidth, clientHeight } = canvas
+    if (!clientWidth || !clientHeight) return
+    // Iki owns the backing store and uses the device DPR. Writing canvas size
+    // here both clears a paused frame and can't cap the next Iki render.
+    const dpr = window.devicePixelRatio || 1
+    const w = Math.max(1, Math.floor(clientWidth * dpr))
+    const h = Math.max(1, Math.floor(clientHeight * dpr))
+    if (hasStillFrame && canvas.width === w && canvas.height === h) return
+    // start() registers Iki's frame first. Stop its next frame before it can
+    // run, leaving the current pose unchanged and capturing the new bitmap.
+    drawOnce(() => {
+      hasStillFrame = true
+      callbacks.captureFrame?.(canvas)
+    })
+  }
+
+  function drawOnce(afterDraw?: () => void) {
+    if (singleFrameId !== undefined) return
+    player.start()
+    singleFrameId = requestAnimationFrame(() => {
+      singleFrameId = undefined
+      player.stop()
+      if (!gl?.isContextLost()) afterDraw?.()
+    })
+  }
+
+  function cancelSingleFrame() {
+    if (singleFrameId === undefined) return
+    cancelAnimationFrame(singleFrameId)
+    singleFrameId = undefined
+  }
+
+  function watchResolution() {
+    // A display or zoom change can affect DPR without resizing the host.
+    if (!active || contextLost || typeof window.matchMedia !== 'function') return
+    resolutionQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+    resolutionQuery.addEventListener('change', watchResolution, { once: true })
+    resize()
+  }
+
+  function stopMotion() {
+    if (rafId === undefined) return
+    cancelAnimationFrame(rafId)
+    rafId = undefined
   }
 
   function applyMouth(now: number) {
@@ -109,49 +154,40 @@ export async function createIkiStageRuntime(
     lastTick = now
     motion.update(now)
     applyMouth(now)
+    if (onBattery) drawOnce()
   }
 
   function syncLoop() {
-    if (!active) return
-    const shouldRun = visible && !reducedMotion
-    if (shouldRun) {
-      player.start()
-      if (!rafId) {
+    if (!active || contextLost || gl?.isContextLost()) return
+    hasStillFrame = false
+    if (visible && !reducedMotion) {
+      cancelSingleFrame()
+      // Match actual WebGL draws to the existing battery motion budget.
+      if (onBattery) player.stop()
+      else player.start()
+      if (rafId === undefined) {
         lastTick = 0
         rafId = requestAnimationFrame(tick)
       }
     } else {
-      if (rafId) {
-        cancelAnimationFrame(rafId)
-        rafId = 0
-      }
-      // Render one calm frame when reducedMotion is enabled while visible, then pause.
-      if (visible && reducedMotion) {
-        motion.update(performance.now())
-        player.start()
-        requestAnimationFrame(() => {
-          if (active && reducedMotion) {
-            player.stop()
-            if (callbacks.captureFrame) callbacks.captureFrame(canvas)
-          }
-        })
-      } else {
-        player.stop()
-      }
+      cancelSingleFrame()
+      stopMotion()
+      player.stop()
+      if (visible) resize()
     }
   }
 
   const onContextLost = (event: Event) => {
     event.preventDefault()
-    if (rafId) {
-      cancelAnimationFrame(rafId)
-      rafId = 0
-    }
+    contextLost = true
+    cancelSingleFrame()
+    stopMotion()
     player.stop()
     callbacks.onContextLost?.()
   }
 
   const onContextRestored = () => {
+    // The host remounts the player to reload its invalidated GPU resources.
     callbacks.onContextRestored?.()
   }
 
@@ -160,22 +196,31 @@ export async function createIkiStageRuntime(
 
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null
   observer?.observe(host)
-  resize()
+  watchResolution()
+  window.addEventListener('resize', resize)
   syncLoop()
 
   return {
     expressions,
     motions,
     setVisible(next) {
+      if (visible === Boolean(next)) return
       visible = Boolean(next)
       syncLoop()
     },
     setBattery(next) {
       const changed = onBattery !== Boolean(next)
       onBattery = Boolean(next)
-      if (changed) resize()
+      if (!changed) return
+      if (visible && !reducedMotion) {
+        // Restart the motion callback after the renderer on the normal path,
+        // preserving the existing pose/render order after plugging back in.
+        if (!onBattery) stopMotion()
+        syncLoop()
+      } else resize()
     },
     setReducedMotion(next) {
+      if (reducedMotion === Boolean(next)) return
       reducedMotion = Boolean(next)
       syncLoop()
     },
@@ -228,11 +273,11 @@ export async function createIkiStageRuntime(
     resize,
     destroy() {
       active = false
-      if (rafId) {
-        cancelAnimationFrame(rafId)
-        rafId = 0
-      }
+      cancelSingleFrame()
+      stopMotion()
       observer?.disconnect()
+      resolutionQuery?.removeEventListener('change', watchResolution)
+      window.removeEventListener('resize', resize)
       canvas.removeEventListener('webglcontextlost', onContextLost)
       canvas.removeEventListener('webglcontextrestored', onContextRestored)
       player.stop()

@@ -4,12 +4,14 @@ use super::{Storage, schema, string};
 use crate::error::{ApiError, Result};
 use axum::body::Bytes;
 use base64::{Engine, engine::general_purpose::STANDARD};
+use huiyu_core::image_resize::{self, Filter, Workers};
 use image::{
     DynamicImage, ImageDecoder, ImageReader, Rgb, RgbImage,
     codecs::{jpeg::JpegEncoder, webp::WebPEncoder},
     imageops::FilterType,
 };
 use serde_json::Value;
+use tokio_util::sync::CancellationToken;
 use std::{
     fs,
     io::Write,
@@ -292,7 +294,7 @@ pub(super) async fn read_binary(
             crate::native_images::thumbnail(&source.path, &library, width, preview, &cancelled)
                 .map_err(|error| ApiError::new(422, "THUMBNAIL_FAILED", error))?
         } else {
-            encode(&source.path, width, preview)?.map(Bytes::from)
+            encode(&source.path, width, preview, &cancelled)?.map(Bytes::from)
         };
         let Some(bytes) = encoded else {
             return Ok(None);
@@ -347,7 +349,47 @@ fn worker_failed() -> ApiError {
     ApiError::new(503, "THUMBNAIL_FAILED", "Thumbnail worker failed")
 }
 
-fn encode(path: &Path, max_width: u32, preserve_alpha: bool) -> Result<Option<Vec<u8>>> {
+fn resize_8bit(
+    decoded: DynamicImage,
+    target: (u32, u32),
+    cancel: &CancellationToken,
+) -> Option<DynamicImage> {
+    // Two derivative workers are admitted by the queue. Keep each software
+    // resize on its own worker rather than occupying the shared Rayon pool.
+    let filter = Filter::Triangle;
+    let workers = Workers::Serial;
+    let color = decoded.color_space();
+    let mut resized = match decoded {
+        DynamicImage::ImageLuma8(source) => {
+            image_resize::resize::<1, _>(&source, target, filter, workers, cancel)
+                .map(DynamicImage::ImageLuma8)
+        }
+        DynamicImage::ImageLumaA8(source) => {
+            image_resize::resize::<2, _>(&source, target, filter, workers, cancel)
+                .map(DynamicImage::ImageLumaA8)
+        }
+        DynamicImage::ImageRgb8(source) => {
+            image_resize::resize::<3, _>(&source, target, filter, workers, cancel)
+                .map(DynamicImage::ImageRgb8)
+        }
+        DynamicImage::ImageRgba8(source) => {
+            image_resize::resize::<4, _>(&source, target, filter, workers, cancel)
+                .map(DynamicImage::ImageRgba8)
+        }
+        other => return Some(other.resize_exact(target.0, target.1, FilterType::Triangle)),
+    }?;
+    resized
+        .set_color_space(color)
+        .expect("existing RGB-compatible buffer color space");
+    Some(resized)
+}
+
+fn encode(
+    path: &Path,
+    max_width: u32,
+    preserve_alpha: bool,
+    cancel: &CancellationToken,
+) -> Result<Option<Vec<u8>>> {
     let reader = ImageReader::open(path)?.with_guessed_format()?;
     let mut decoder = match reader.into_decoder() {
         Ok(decoder) => decoder,
@@ -375,11 +417,20 @@ fn encode(path: &Path, max_width: u32, preserve_alpha: bool) -> Result<Option<Ve
     let height = ((f64::from(decoded.height()) * f64::from(width) / f64::from(decoded.width()))
         .round() as u32)
         .max(1);
+    if cancel.is_cancelled() {
+        return Ok(None);
+    }
     let resized = if width == decoded.width() {
         decoded
     } else {
-        decoded.resize_exact(width, height, FilterType::Triangle)
+        let Some(resized) = resize_8bit(decoded, (width, height), cancel) else {
+            return Ok(None);
+        };
+        resized
     };
+    if cancel.is_cancelled() {
+        return Ok(None);
+    }
     let mut bytes = Vec::new();
     let rgb = if resized.color().has_alpha() {
         let rgba = resized.into_rgba8();
@@ -392,7 +443,8 @@ fn encode(path: &Path, max_width: u32, preserve_alpha: bool) -> Result<Option<Ve
         RgbImage::from_fn(width, height, |x, y| {
             let pixel = rgba.get_pixel(x, y);
             let alpha = u16::from(pixel[3]);
-            Rgb([pixel[0], pixel[1], pixel[2]].map(|value| ((u16::from(value) * alpha + 127) / 255) as u8))
+            Rgb([pixel[0], pixel[1], pixel[2]]
+                .map(|value| ((u16::from(value) * alpha + 127) / 255) as u8))
         })
     } else {
         resized.into_rgb8()

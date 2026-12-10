@@ -17,14 +17,14 @@ impl Speech {
         let ready = self.native.ready();
         json!({"online":ready,"available":self.native.files_present(),"engine":settings.engine.label(),
             "engineId":settings.engine.id(),"needsTranslation":true,
-            "streamingPcm":true,"voices":voices,"voiceLabels":settings.voice_labels(),"voiceCatalogMap":settings.voice_catalog_map(),
+            "streamingPcm":settings.engine.supports_pcm_streaming(),"voices":voices,"voiceLabels":settings.voice_labels(),"voiceCatalogMap":settings.voice_catalog_map(),
             "activeVoice":if ready { self.active.lock().unwrap().voice.clone() } else { String::new() },"queue":self.queue.status()})
     }
 
     pub async fn audio(self: &Arc<Self>, value: Validated, deadline: Deadline) -> Result<Response> {
         if !matches!(
             value.settings.engine,
-            Engine::GptSoVitsNative | Engine::OpenAiTts
+            Engine::GptSoVits | Engine::GptSoVitsNative | Engine::OpenAiTts
         ) {
             return self.stream(value, deadline).await;
         }

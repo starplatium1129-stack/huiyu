@@ -85,7 +85,7 @@ pub(in crate::storage) fn decode(db: &Connection, mut value: Value) -> Result<Va
         return Ok(value);
     }
     let mut header = value["header"].take();
-    let mut needed = Vec::new();
+    let mut needed = HashMap::new();
     lists(&mut header, |list, _| {
         let ids = list["$messages"]
             .as_array()
@@ -94,19 +94,22 @@ pub(in crate::storage) fn decode(db: &Connection, mut value: Value) -> Result<Va
             let key = id
                 .as_str()
                 .ok_or_else(|| invalid("Invalid message reference"))?;
-            needed.push(key.to_owned());
+            *needed.entry(key.to_owned()).or_insert(0usize) += 1;
         }
         Ok(())
     })?;
-    let mut bodies: HashMap<String, String> = HashMap::with_capacity(needed.len());
+    // Decode borrowed SQLite text once. Preserve failure order during
+    // reconstruction, and move the decoded message on its last reference.
+    let mut bodies: HashMap<String, serde_json::Result<Value>> = HashMap::with_capacity(needed.len());
     if !needed.is_empty() {
         let mut lookup = db.prepare_cached(
             "SELECT id, body FROM chat_message_records WHERE id IN (SELECT value FROM json_each(?1))",
         )?;
-        for chunk in needed.chunks(4096) {
+        let keys: Vec<_> = needed.keys().collect();
+        for chunk in keys.chunks(4096) {
             let mut rows = lookup.query([serde_json::to_string(chunk)?])?;
             while let Some(row) = rows.next()? {
-                bodies.insert(row.get(0)?, row.get(1)?);
+                bodies.insert(row.get(0)?, serde_json::from_str(text_column(row, 1)?));
             }
         }
     }
@@ -119,10 +122,18 @@ pub(in crate::storage) fn decode(db: &Connection, mut value: Value) -> Result<Va
             let key = id
                 .as_str()
                 .ok_or_else(|| invalid("Invalid message reference"))?;
-            let body = bodies
-                .get(key)
+            let remaining = needed
+                .get_mut(key)
                 .ok_or(rusqlite::Error::QueryReturnedNoRows)?;
-            messages.push(serde_json::from_str::<Value>(body)?);
+            *remaining -= 1;
+            let message = match bodies.get(key) {
+                Some(Ok(value)) if *remaining > 0 => value.clone(),
+                Some(_) => bodies
+                    .remove(key)
+                    .ok_or(rusqlite::Error::QueryReturnedNoRows)??,
+                None => return Err(rusqlite::Error::QueryReturnedNoRows.into()),
+            };
+            messages.push(message);
         }
         *list = Value::Array(messages);
         Ok(())

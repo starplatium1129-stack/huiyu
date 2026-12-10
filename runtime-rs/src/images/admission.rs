@@ -371,10 +371,15 @@ async fn read_original(
         return Err(error("MEDIA_INVALID", "任务图片已改变"));
     }
     let mut bytes = Vec::with_capacity(media.total_bytes as usize + 1);
-    file.take(media.total_bytes + 1)
-        .read_to_end(&mut bytes)
-        .await?;
-    let scope = cancel.clone();
+    let mut file = file.take(media.total_bytes + 1);
+    // A stop no longer waits for all source bytes before hashing can see it.
+    tokio::select! {
+        biased;
+        _ = cancel.cancelled() => return Err(inputs::cancelled()),
+        read = file.read_to_end(&mut bytes) => { read?; }
+    }
+    let scope = cancel.child_token();
+    let _cancel_on_drop = scope.clone().drop_guard();
     tokio::task::spawn_blocking(move || {
         let mut hash = Sha256::new();
         for chunk in bytes.chunks(1024 * 1024) {

@@ -110,11 +110,11 @@ pub(super) async fn route(
             runtime.wake_studio(storage.clone(), principal.clone());
         }
         for run in rows {
-            let child = run["preparation"]["tasks"]
-                .as_array()
-                .and_then(|children| children.iter().find(|r| r["status"] == "running"));
+            let child = run["preparation"]["tasks"].as_array().and_then(|children| {
+                children.iter().find(|r| r["status"] == "running" && r["awaitingCheck"] != true)
+            });
             let active = child.and_then(|r| r["taskId"].as_str()).or_else(|| {
-                (run["status"] == "running")
+                (run["status"] == "running" && run["awaitingCheck"] != true)
                     .then(|| run["taskId"].as_str())
                     .flatten()
             });
@@ -125,14 +125,6 @@ pub(super) async fn route(
                     .await
             {
                 run["liveProgress"] = live;
-            }
-            if let Some(prep) = run["preparation"].as_object_mut() {
-                prep.remove("referenceMedia");
-            }
-            if let Some(record) = run.as_object_mut() {
-                for k in ["input", "firstRef", "lastRef", "audioRef"] {
-                    record.remove(k);
-                }
             }
         }
     }

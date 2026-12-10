@@ -171,6 +171,18 @@ impl TaskRuntime {
         // After transfer, a lost HTTP response cannot orphan an accepted job.
         // The runtime owns acceptance and dispatch; callers query the stable key.
         self.tracker.spawn(async move {
+            let id = record.task_id.clone();
+            let binding_key = identity(&storage, &id);
+            // Publish dispatcher ownership before SQLite can expose the row to
+            // startup recovery. It must not recover a newly accepted live job.
+            runtime.jobs.lock().unwrap().insert(
+                binding_key.clone(),
+                JobBinding {
+                    dispatching: true,
+                    ..JobBinding::new(String::new())
+                },
+            );
+            let mut dispatching = false;
             let accepted = async {
                 runtime.check_running().map_err(ApiError::not_accepted)?;
                 let mut result = storage
@@ -184,14 +196,7 @@ impl TaskRuntime {
                     .await?;
                 let task: TaskRecord = serde_json::from_value(result["task"].take())?;
                 if result["created"] == true {
-                    let id = task.task_id.clone();
-                    runtime.jobs.lock().unwrap().insert(
-                        identity(&storage, &id),
-                        JobBinding {
-                            dispatching: true,
-                            ..JobBinding::new(String::new())
-                        },
-                    );
+                    dispatching = true;
                     let dispatcher = runtime.clone();
                     let storage = storage.clone();
                     let principal = principal.clone();
@@ -202,6 +207,9 @@ impl TaskRuntime {
                 Ok(task.into_value()?)
             }
             .await;
+            if !dispatching {
+                runtime.jobs.lock().unwrap().remove(&binding_key);
+            }
             let _ = reply.send(accepted);
         });
         received.await.map_err(|_| {

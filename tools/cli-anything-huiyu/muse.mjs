@@ -184,6 +184,36 @@ async function parseJson(res) {
 export const api = async (method, path, payload, options) => parseJson(await exchange(method, path, payload === undefined ? undefined : JSON.stringify(payload), options))
 export const apiRaw = async (method, path, body, contentType, options = {}) => parseJson(await exchange(method, path, body, { ...options, headers: { ...options.headers, 'Content-Type': contentType } }))
 
+export async function previewApi(method, path, payload) {
+  try { return await api(method, path, payload) } catch (error) {
+    if (error.httpStatus !== 404) throw error
+    const relay = connection().mode === 'relay'
+    const desktopMissing = () => problem('MUSE_PREVIEW_ENDPOINT_NOT_FOUND', '出图机未返回预览回执。请核对绘遇版本和批次或作品编号。', { httpStatus: 404 })
+    // Older Workers wrap a plain desktop 404 with one of these generic codes.
+    // A typed item/result error is not a missing endpoint and must pass through.
+    if (relay && ['MUSE_PREVIEW_ENDPOINT_NOT_FOUND', 'MUSE_REQUEST_REJECTED', 'MUSE_GALLERY_REQUEST_REJECTED'].includes(error.code)) {
+      throw desktopMissing()
+    }
+    if (!['HTTP_404', 'MUSE_ROUTE_NOT_FOUND'].includes(error.code)) throw error
+    if (relay) {
+      const guide = await api('GET', '/', undefined, { publicGuide: true, signal: AbortSignal.timeout(5_000) }).catch(() => null)
+      const advertised = method === 'POST'
+        ? guide?.drawPreviewPath === '/api/muse/jobs/preview'
+        : path.startsWith('/api/muse/gallery/')
+          ? guide?.visualPreview?.gallery === '/api/muse/gallery/{id}/preview'
+          : guide?.visualPreview?.batch === '/api/muse/preview/batch/{batchKey}'
+      // Only the Worker emits MUSE_ROUTE_NOT_FOUND for its own route table.
+      // A plain upstream 404 may instead be an old desktop or a missing item.
+      if (error.code === 'MUSE_ROUTE_NOT_FOUND' && guide?.protocol === 'huiyu-muse' && !advertised) {
+        throw problem('MUSE_PREVIEW_RELAY_OUTDATED', '当前中转未部署这个预览接口。请更新原 Worker，保留原名称和连接密钥。', { httpStatus: 404 })
+      }
+      if (!advertised) throw error
+    }
+    if (error.code === 'HTTP_404') throw desktopMissing()
+    throw error
+  }
+}
+
 export async function submit(input, explicitKey, batch, overrides) {
   checkPlainObject(input, '请求文件')
   const { dryRun, ...payload } = input

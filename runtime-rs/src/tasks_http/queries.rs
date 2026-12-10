@@ -20,7 +20,9 @@ pub(super) async fn read(
                 "Method not allowed",
             ));
         }
-        return stream_events(state, storage, session, id).await;
+        let prefer_summary = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+            .any(|(key, value)| key == "summary" && value == "true");
+        return stream_events(state, storage, session, id, prefer_summary).await;
     }
     if let [id, result, index] = path
         && result == "results"
@@ -135,8 +137,22 @@ async fn build_event_frame(
     storage: &Storage,
     session: &Session,
     id: &str,
+    prefer_summary: bool,
 ) -> Result<(Value, bool)> {
-    let mut task = get(state, storage, session, id, false).await?;
+    let mut task = get(state, storage, session, id, prefer_summary).await?;
+    if prefer_summary
+        && task["upstreamSettled"] == true
+        && task["status"] == "succeeded"
+        && task["resultState"] == "available"
+        && !matches!(
+            task["recoveryState"].as_str(),
+            Some("unknown" | "interrupted")
+        )
+    {
+        // A deliverable result still travels with its full frozen recipe.
+        // Read it from the same authority again, not from the progress row.
+        task = get(state, storage, session, id, false).await?;
+    }
     project_task(&mut task, session, state, storage)?;
     if let Some(runtime) = &state.tasks {
         task["liveProgress"] = runtime
@@ -150,12 +166,13 @@ async fn build_event_frame(
             task["recoveryState"].as_str(),
             Some("unknown" | "interrupted")
         );
-    let envelope = json!({
+    let mut envelope = json!({
         "ok": true,
-        "result": task,
+        "result": null,
         "runtimeEpoch": storage.runtime_epoch(),
         "executionAvailable": state.tasks.is_some(),
     });
+    envelope["result"] = task;
     Ok((envelope, terminal))
 }
 
@@ -164,12 +181,13 @@ async fn stream_events(
     storage: &Storage,
     session: &Session,
     id: &str,
+    prefer_summary: bool,
 ) -> Result<Response> {
     let rx = state
         .tasks
         .as_ref()
         .map(|runtime| runtime.subscribe_events());
-    let (first_frame, first_terminal) = build_event_frame(state, storage, session, id).await?;
+    let (first_frame, first_terminal) = build_event_frame(state, storage, session, id, prefer_summary).await?;
     let initial_epoch = storage.runtime_epoch().to_owned();
     let state = state.clone();
     let storage = storage.clone();
@@ -212,58 +230,66 @@ async fn stream_events(
                     }
                     StreamState::Initial(None, _, _) => None,
                     StreamState::Watch { done: true, .. } => None,
-                    StreamState::Watch { mut rx, done: false } => loop {
-                        if state.shutdown.is_cancelled()
-                            || storage.runtime_epoch() != initial_epoch
-                        {
-                            return None;
-                        }
-                        enum Wake {
-                            Tick,
-                            Event(String),
-                            Lagged,
-                            Closed,
-                        }
-                        let wake = match rx.as_mut() {
-                            Some(rx_inner) => tokio::select! {
-                                _ = state.shutdown.cancelled() => return None,
-                                msg = rx_inner.recv() => match msg {
-                                    Ok(changed_id) => Wake::Event(changed_id),
-                                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => Wake::Lagged,
-                                    Err(tokio::sync::broadcast::error::RecvError::Closed) => Wake::Closed,
+                    StreamState::Watch {
+                        mut rx,
+                        done: false,
+                    } => {
+                        // Notifications for other tasks must never restart the
+                        // periodic authoritative read for this task.
+                        let refresh = tokio::time::sleep(Duration::from_secs(15));
+                        tokio::pin!(refresh);
+                        loop {
+                            if state.shutdown.is_cancelled()
+                                || storage.runtime_epoch() != initial_epoch
+                            {
+                                return None;
+                            }
+                            enum Wake {
+                                Tick,
+                                Event(String),
+                                Lagged,
+                                Closed,
+                            }
+                            let wake = match rx.as_mut() {
+                                Some(rx_inner) => tokio::select! {
+                                    biased;
+                                    _ = state.shutdown.cancelled() => return None,
+                                    _ = &mut refresh => Wake::Tick,
+                                    msg = rx_inner.recv() => match msg {
+                                        Ok(changed_id) => Wake::Event(changed_id),
+                                        Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => Wake::Lagged,
+                                        Err(tokio::sync::broadcast::error::RecvError::Closed) => Wake::Closed,
+                                    },
                                 },
-                                _ = tokio::time::sleep(Duration::from_secs(15)) => Wake::Tick,
-                            },
-                            None => tokio::select! {
-                                _ = state.shutdown.cancelled() => return None,
-                                _ = tokio::time::sleep(Duration::from_secs(15)) => Wake::Tick,
-                            },
-                        };
-                        match wake {
-                            Wake::Closed => return None,
-                            Wake::Event(changed_id) if changed_id != id => continue,
-                            Wake::Event(_) | Wake::Lagged | Wake::Tick => {
-                                if storage.runtime_epoch() != initial_epoch {
-                                    return None;
-                                }
-                                match build_event_frame(&state, &storage, &session, &id).await {
-                                    Ok((frame, terminal)) => {
-                                        let event = Event::default()
-                                            .event("task")
-                                            .data(serde_json::to_string(&frame).unwrap_or_default());
-                                        return Some((
-                                            Ok(event),
-                                            StreamState::Watch {
-                                                rx,
-                                                done: terminal,
-                                            },
-                                        ));
+                                None => tokio::select! {
+                                    biased;
+                                    _ = state.shutdown.cancelled() => return None,
+                                    _ = &mut refresh => Wake::Tick,
+                                },
+                            };
+                            match wake {
+                                Wake::Closed => return None,
+                                Wake::Event(changed_id) if changed_id != id => continue,
+                                Wake::Event(_) | Wake::Lagged | Wake::Tick => {
+                                    if storage.runtime_epoch() != initial_epoch {
+                                        return None;
                                     }
-                                    Err(_) => return None,
+                                    match build_event_frame(&state, &storage, &session, &id, prefer_summary).await {
+                                        Ok((frame, terminal)) => {
+                                            let event = Event::default().event("task").data(
+                                                serde_json::to_string(&frame).unwrap_or_default(),
+                                            );
+                                            return Some((
+                                                Ok(event),
+                                                StreamState::Watch { rx, done: terminal },
+                                            ));
+                                        }
+                                        Err(_) => return None,
+                                    }
                                 }
                             }
                         }
-                    },
+                    }
                 }
             }
         },

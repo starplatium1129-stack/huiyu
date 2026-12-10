@@ -56,11 +56,14 @@ impl Catalog {
     }
 
     pub fn chat_card_document(&self, card_id: &str) -> Result<Option<String>> {
+        // Expand the document once, then seek each character by its primary key.
+        // An unconstrained join can instead rescan the JSON for every character.
         Ok(self
             .connection
             .query_row(
-                "SELECT card.value->'$.document' FROM content_records d, json_each(d.payload) card
-                 JOIN content_records c ON c.kind='character' AND c.id=card.key AND c.deleted=0
+                "SELECT card.value->'$.document' FROM content_records d
+                 CROSS JOIN json_each(d.payload) card
+                 CROSS JOIN content_records c ON c.kind='character' AND c.id=card.key AND c.deleted=0
                  WHERE d.kind='document' AND d.id='chat-cards' AND d.deleted=0 AND card.value->>'$.id'=?1",
                 [card_id],
                 |row| row.get(0),

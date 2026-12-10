@@ -265,16 +265,15 @@ async fn job_events(
         if !first && !sub.changed().await {
             return None;
         }
-        let Ok(job) = sub.snapshot().await else {
+        let Ok(mut job) = sub.snapshot().await else {
             return None;
         };
         let terminal = matches!(
             job.get("status").and_then(Value::as_str),
             Some("succeeded" | "failed" | "cancelled")
         );
-        let mut envelope = json!({ "ok": true, "job": job });
         if is_guest {
-            if let Some(obj) = envelope["job"].as_object_mut() {
+            if let Some(obj) = job.as_object_mut() {
                 obj.retain(|key, _| {
                     matches!(
                         key.as_str(),
@@ -293,6 +292,8 @@ async fn job_events(
                 }
             }
         }
+        let mut envelope = json!({ "ok": true, "job": null });
+        envelope["job"] = job;
         let data = serde_json::to_string(&envelope).unwrap_or_else(|_| "{}".into());
         let event = axum::response::sse::Event::default().data(data);
         Some((Ok::<_, std::convert::Infallible>(event), (sub, false, terminal)))
@@ -461,7 +462,7 @@ async fn result(
                 .remote_store()
                 .is_some_and(|store| store.owner == owner)
             {
-                let receipt = http.service.get_job(&id, &owner, family).await?;
+                let receipt = http.service.get_delivery(&id, &owner, family).await?;
                 if receipt["resultBytes"].as_u64() != Some(output.len()) {
                     return Err(ApiError::new(
                         409,

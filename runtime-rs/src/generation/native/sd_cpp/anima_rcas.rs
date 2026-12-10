@@ -5,6 +5,7 @@
 use super::super::closed;
 use super::media::{anima_png_reader, transform_anima_png};
 use crate::error::Result;
+use std::sync::LazyLock;
 use tokio_util::sync::CancellationToken;
 
 pub(super) const STRENGTH: f32 = 0.75;
@@ -42,6 +43,32 @@ fn sharpen_png(
     })
 }
 
+const RGB_UNIT: [f32; 256] = {
+    let mut values = [0.0; 256];
+    let mut i = 0;
+    while i < values.len() {
+        values[i] = i as f32 / 255.0;
+        i += 1;
+    }
+    values
+};
+
+// The unscaled limit depends only on the extrema of five 8-bit samples.
+// Use the same FP32 formula as the pinned C++ server, once per possible pair.
+static LOBE_LIMIT: LazyLock<[f32; 256 * 256]> = LazyLock::new(|| {
+    let mut limits = [0.0; 256 * 256];
+    for high in 0..256 {
+        for low in 0..=high {
+            let low_value = RGB_UNIT[low];
+            let high_value = RGB_UNIT[high];
+            let dark_limit = -low_value / (4.0 * high_value + 1e-6);
+            let light_limit = -(1.0 - high_value) / (4.0 * (1.0 - low_value) + 1e-6);
+            limits[high * 256 + low] = dark_limit.max(light_limit);
+        }
+    }
+    limits
+});
+
 pub(super) fn sharpen(
     pixels: &[u8],
     width: usize,
@@ -50,10 +77,14 @@ pub(super) fn sharpen(
     strength: f32,
     cancel: &CancellationToken,
 ) -> Result<Vec<u8>> {
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
     let mut output = pixels.to_vec();
+    let limits = &*LOBE_LIMIT;
     let get_rgb = |x, y| {
         let offset: usize = (y * width + x) * channels;
-        std::array::from_fn::<_, 3, _>(|i| pixels[offset + i] as f32 / 255.0)
+        std::array::from_fn::<_, 3, _>(|i| pixels[offset + i])
     };
     #[cfg(windows)]
     use rayon::prelude::*;
@@ -79,18 +110,18 @@ pub(super) fn sharpen(
             let w = get_rgb(west, y);
             let lobe = (0..3)
                 .map(|i| {
-                    let min = center[i].min(n[i]).min(s[i]).min(e[i]).min(w[i]);
-                    let max = center[i].max(n[i]).max(s[i]).max(e[i]).max(w[i]);
-                    let dark_limit = -min / (4.0 * max + 1e-6);
-                    let light_limit = -(1.0 - max) / (4.0 * (1.0 - min) + 1e-6);
-                    dark_limit.max(light_limit)
+                    let low = center[i].min(n[i]).min(s[i]).min(e[i]).min(w[i]);
+                    let high = center[i].max(n[i]).max(s[i]).max(e[i]).max(w[i]);
+                    limits[usize::from(high) * 256 + usize::from(low)]
                 })
                 .fold(0.0_f32, f32::min);
             let lobe = (lobe * strength).clamp(-0.1875, 0.0);
             let normalize = (1.0 + 4.0 * lobe).recip();
             let offset = x * channels;
             for i in 0..3 {
-                let value = (center[i] + ((n[i] + s[i]) + e[i] + w[i]) * lobe) * normalize;
+                let unit = |value: u8| RGB_UNIT[usize::from(value)];
+                let neighbors = ((unit(n[i]) + unit(s[i])) + unit(e[i])) + unit(w[i]);
+                let value = (unit(center[i]) + neighbors * lobe) * normalize;
                 row[offset + i] = (value.clamp(0.0, 1.0) * 255.0).round() as u8;
             }
         }

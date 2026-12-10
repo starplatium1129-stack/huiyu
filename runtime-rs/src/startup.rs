@@ -120,17 +120,20 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         transport.clone(),
         shutdown.clone(),
     )?);
+    // All three scopes start from the same verified settings and engine;
+    // only the video scope projects its separately selected provider.
+    let native = images.native_bootstrap();
     let generation = Arc::new(crate::generation::GenerationService::new(
         model_config.clone(),
         transport.clone(),
         shutdown.clone(),
-        images.native_engine(),
+        native.clone(),
     )?);
     let video = Arc::new(crate::video::VideoService::new(
         model_config,
         transport,
         shutdown.clone(),
-        images.native_engine(),
+        native,
     )?);
     let tasks = Arc::new(crate::task_runtime::TaskRuntime::new(
         generation.clone(),

@@ -665,12 +665,13 @@ fn image_pad_and_fit_preserve_exact_geometry() {
     src.put_pixel(0, 0, Rgba([0, 255, 0, 0]));
     let dyn_img = DynamicImage::ImageRgba8(src);
 
-    let padded = pad_image_gray(&dyn_img, 1024, 1024);
+    let cancel = CancellationToken::new();
+    let padded = pad_image_gray(dyn_img.clone(), 1024, 1024, &cancel).unwrap();
     assert_eq!((padded.width(), padded.height()), (1024, 1024));
     let top_left = padded.to_rgb8().get_pixel(0, 0).0;
     assert_eq!(top_left, [127, 127, 127]);
 
-    let fitted = fit_image_rgb(&dyn_img, 832, 480);
+    let fitted = fit_image_rgb(dyn_img, 832, 480, &cancel).unwrap();
     assert_eq!((fitted.width(), fitted.height()), (832, 480));
 }
 

@@ -23,7 +23,10 @@ use std::{
     io::{self, Read, Write},
     os::windows::{fs::OpenOptionsExt, io::AsRawHandle},
     path::{Path, PathBuf},
-    sync::{Arc, Condvar, Mutex},
+    sync::{
+        Arc, Condvar, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
     time::{Duration, Instant},
 };
 use tokio::{
@@ -38,6 +41,8 @@ pub(super) use pipeline::{execute, execute_single_ref};
 const MAX_CONTROL: usize = 4 * 1024 * 1024;
 const MAX_PREVIEW: usize = 512 * 1024;
 const MAX_REF_IMAGES: usize = 8;
+const SHM_SMALL_CAPACITY: usize = 64 * 1024 * 1024;
+const SHM_SHRINK_STREAK: u8 = 3;
 const PREFIX: &str = r"\\.\pipe\huiyu-anima-";
 
 fn closed() -> ApiError {
@@ -184,17 +189,80 @@ impl Frame {
     }
 }
 
-#[derive(Serialize, Deserialize)]
-struct Request {
-    frame: Frame,
-    payload: Value,
+// Give cancellation and other requests a chance to run while moving large
+// pixels. The pipe remains the ownership barrier: input is copied before
+// sending a command; output is copied only after its Complete event.
+const SHM_INLINE_COPY: usize = 8 * 1024 * 1024;
+const SHM_COPY_CHUNK: usize = 2 * 1024 * 1024;
+
+enum CopyTarget<'a> {
+    Mapping(&'a mut Mapping),
+    Buffer(&'a mut Vec<u8>),
+}
+
+async fn copy_pixels(
+    spans: &[(usize, &[u8])],
+    total_bytes: usize,
+    cancel: &CancellationToken,
+    mut target: CopyTarget<'_>,
+) -> Result<()> {
+    let large = total_bytes > SHM_INLINE_COPY;
+    let chunk_size = if large { SHM_COPY_CHUNK } else { SHM_INLINE_COPY };
+    let mut in_turn = 0;
+    for &(offset, bytes) in spans {
+        for (index, chunk) in bytes.chunks(chunk_size).enumerate() {
+            if large && in_turn + chunk.len() > SHM_COPY_CHUNK {
+                tokio::task::yield_now().await;
+                in_turn = 0;
+            }
+            if cancel.is_cancelled() {
+                return Err(closed());
+            }
+            match &mut target {
+                CopyTarget::Mapping(map) => map.write(offset + index * chunk_size, chunk)?,
+                CopyTarget::Buffer(output) => {
+                    debug_assert_eq!(offset + index * chunk_size, output.len());
+                    output.extend_from_slice(chunk);
+                }
+            }
+            in_turn += chunk.len();
+        }
+    }
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    Ok(())
+}
+
+async fn copy_output(source: &[u8], cancel: &CancellationToken) -> Result<Vec<u8>> {
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    let mut output = Vec::with_capacity(source.len());
+    copy_pixels(
+        &[(0, source)],
+        source.len(),
+        cancel,
+        CopyTarget::Buffer(&mut output),
+    )
+    .await?;
+    Ok(output)
 }
 
 #[derive(Serialize, Deserialize)]
-enum Command {
-    Generate(Request),
+struct WireRequest<P> {
+    frame: Frame,
+    payload: P,
+}
+
+#[derive(Serialize, Deserialize)]
+enum WireCommand<P> {
+    Generate(WireRequest<P>),
     Unload,
 }
+
+type Request = WireRequest<Value>;
+type Command = WireCommand<Value>;
 
 #[derive(Serialize, Deserialize)]
 enum Event {
@@ -214,11 +282,17 @@ enum Event {
 }
 
 fn encode(value: &impl Serialize) -> io::Result<Vec<u8>> {
-    let body = serde_json::to_vec(value)?;
-    if body.len() > MAX_CONTROL {
+    // Serialize behind the reserved length in one buffer. Both borrowed
+    // parent commands and owned child commands have the same JSON layout.
+    let mut frame = Vec::with_capacity(128);
+    frame.extend_from_slice(&[0; 4]);
+    serde_json::to_writer(&mut frame, value)?;
+    let len = frame.len() - 4;
+    if len > MAX_CONTROL {
         return Err(invalid());
     }
-    Ok([&(body.len() as u32).to_le_bytes()[..], &body].concat())
+    frame[..4].copy_from_slice(&(len as u32).to_le_bytes());
+    Ok(frame)
 }
 
 fn body(len: u32) -> io::Result<Vec<u8>> {
@@ -245,7 +319,29 @@ async fn event(pipe: &mut NamedPipeServer) -> io::Result<Event> {
 pub(super) struct Client {
     pipe: NamedPipeServer,
     shm: Option<Mapping>,
+    shm_small_passes: u8,
     pub clean_cancel: bool,
+}
+
+fn reuse_shm_slot(existing: Option<usize>, needed: usize, small_passes: &mut u8) -> bool {
+    let Some(capacity) = existing.filter(|capacity| *capacity >= needed) else {
+        *small_passes = 0;
+        return false;
+    };
+    // A large reference batch can leave a committed pagefile mapping behind
+    // for the whole worker lifetime. Reclaim on a sustained shift to smaller
+    // passes, not on one small draft between large passes.
+    if capacity <= SHM_SMALL_CAPACITY || needed >= capacity / 4 {
+        *small_passes = 0;
+        return true;
+    }
+    *small_passes += 1;
+    if *small_passes < SHM_SHRINK_STREAK {
+        true
+    } else {
+        *small_passes = 0;
+        false
+    }
 }
 
 pub(super) struct Output {
@@ -269,6 +365,7 @@ impl Client {
         Ok(Self {
             pipe,
             shm: None,
+            shm_small_passes: 0,
             clean_cancel: false,
         })
     }
@@ -340,44 +437,63 @@ impl Client {
         }
         let [width, height] = frame.output;
         let needed = frame.capacity()?;
-        let reuse = self
-            .shm
-            .as_ref()
-            .is_some_and(|existing| existing.capacity() >= needed);
+        let reuse = reuse_shm_slot(
+            self.shm.as_ref().map(Mapping::capacity),
+            needed,
+            &mut self.shm_small_passes,
+        );
         if reuse {
             let existing = self.shm.as_mut().unwrap();
             existing.reset_cancel();
             frame.id = existing.id();
         } else {
             frame.id = Uuid::new_v4();
-            self.shm = Some(Mapping::map(&frame, true)?);
+            match Mapping::map(&frame, true) {
+                Ok(mapping) => self.shm = Some(mapping),
+                Err(error) => {
+                    // Shrinking is best effort. The old slot remains valid
+                    // if reserving a second mapping briefly hits commit limits.
+                    let existing = self
+                        .shm
+                        .as_mut()
+                        .filter(|mapping| mapping.capacity() >= needed)
+                        .ok_or(error)?;
+                    existing.reset_cancel();
+                    frame.id = existing.id();
+                }
+            }
         }
         let map = self.shm.as_mut().unwrap();
-        if !ref_images.is_empty() {
-            let mut offset = 0usize;
-            for image in ref_images {
-                let raw = image.as_raw();
-                map.write(offset, raw)?;
-                offset += raw.len();
-            }
-        } else {
-            if let Some(image) = input {
-                map.write(0, image.as_raw())?;
-            }
-            if let Some(mask) = mask {
-                map.write(pixels(frame.output)? * 3, mask.as_raw())?;
-            }
+        let mut inputs: Vec<(usize, &[u8])> = Vec::with_capacity(ref_images.len() + 2);
+        if let Some(image) = input {
+            inputs.push((0, image.as_raw().as_slice()));
         }
-        let request = encode(&Command::Generate(Request {
-            frame,
-            payload: payload.clone(),
-        }))?;
+        if let Some(mask) = mask {
+            inputs.push((pixels(frame.output)? * 3, mask.as_raw().as_slice()));
+        }
+        let mut ref_offset = 0usize;
+        for image in ref_images {
+            let bytes = image.as_raw().as_slice();
+            inputs.push((ref_offset, bytes));
+            ref_offset += bytes.len();
+        }
+        let input_bytes = inputs.iter().map(|(_, bytes)| bytes.len()).sum();
+        if let Err(error) = copy_pixels(&inputs, input_bytes, cancel, CopyTarget::Mapping(map)).await
+        {
+            // No generate frame reached the worker; it is still idle. The
+            // next request will overwrite any partially staged input.
+            self.clean_cancel = error.code == "ABORT_ERR";
+            return Err(error);
+        }
+        let request = encode(&WireCommand::Generate(WireRequest { frame, payload }))?;
         let pipe = &mut self.pipe;
         let map = self.shm.as_ref().unwrap();
         let pass_started = Instant::now();
         let mut decoding_started: Option<Instant> = None;
         let mut preview_frames_sent: u64 = 0;
+        let started = AtomicBool::new(false);
         let work = async {
+            started.store(true, Ordering::Relaxed);
             pipe.write_all(&request).await?;
             loop {
                 match event(pipe).await? {
@@ -433,24 +549,39 @@ impl Client {
         let recipe = tokio::select! {
             biased;
             _=cancel.cancelled() => {
+                if !started.load(Ordering::Relaxed) {
+                    // Draining a future that never sent anything would
+                    // submit a cancelled request solely to cancel it again.
+                    self.clean_cancel = true;
+                    return Err(closed());
+                }
                 map.stop();
                 // Keep draining the same framed read. A late response may never
                 // be consumed as the next pass's first message.
                 self.clean_cancel = matches!(tokio::time::timeout(Duration::from_millis(350),work).await, Ok(Ok(_)));
                 if !self.clean_cancel {
                     self.shm = None;
+                    self.shm_small_passes = 0;
                 }
                 return Err(closed());
             }
             result = &mut work => result.map_err(|err| ApiError::new(502,"NATIVE_WORKER_FAILED",format!("原生推理进程异常退出或返回错误（{err}）")))?,
             _=tokio::time::sleep(Duration::from_secs(40*60)) => return Err(ApiError::new(504,"NATIVE_TIMEOUT","原生推理超时")),
         }.ok_or_else(closed)?;
-        let bytes = self
+        let completed = self
             .shm
             .as_ref()
             .ok_or_else(protocol_error)?
-            .read(0, pixels([width, height])? * 3)?
-            .to_vec();
+            .read(0, pixels([width, height])? * 3)?;
+        let bytes = match copy_output(completed, cancel).await {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                // The terminal frame is already drained. A cancelled copy
+                // publishes no pixels and doesn't send another cancel/command.
+                self.clean_cancel = error.code == "ABORT_ERR";
+                return Err(error);
+            }
+        };
         Ok(Output {
             image: RgbImage::from_raw(width, height, bytes).ok_or_else(protocol_error)?,
             recipe,
@@ -462,6 +593,16 @@ struct IdleState {
     busy: bool,
     stopped: bool,
     deadline: Option<Instant>,
+}
+
+struct StopIdle<'a>(&'a (Mutex<IdleState>, Condvar));
+
+impl Drop for StopIdle<'_> {
+    fn drop(&mut self) {
+        let mut state = self.0.0.lock().unwrap_or_else(|error| error.into_inner());
+        state.stopped = true;
+        self.0.1.notify_one();
+    }
 }
 
 fn run_idle_reaper(
@@ -524,7 +665,6 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
             return Err(e);
         }
     };
-    pipe.write_all(&encode(&Event::Ready)?)?;
     let unload = model.unload_handle();
     let ctx_lock = Mutex::new(());
     let idle_state = (
@@ -536,15 +676,22 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
         Condvar::new(),
     );
     std::thread::scope(|scope| {
+        // A framing error can return via `?`; wake the reaper before scope
+        // joins on every exit, even if we never enter the command loop.
+        let _stop_idle = StopIdle(&idle_state);
         if let Some(ttl) = ttl {
             let state_ref = &idle_state;
             let ctx_ref = &ctx_lock;
             let unload_ref = &unload;
-            scope.spawn(move || {
+            if let Err(error) = std::thread::Builder::new().spawn_scoped(scope, move || {
                 run_idle_reaper(ttl, state_ref, ctx_ref, &|| unload_ref.unload());
-            });
+            }) {
+                let _ = pipe.write_all(&encode(&Event::Failure(error.to_string()))?);
+                return Err(error);
+            }
         }
-        let result = loop {
+        pipe.write_all(&encode(&Event::Ready)?)?;
+        loop {
             let command: Command = match receive(&mut pipe) {
                 Ok(cmd) => cmd,
                 Err(e) => break Err(e),
@@ -604,13 +751,7 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
                     }
                 }
             }
-        };
-        {
-            let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
-            g.stopped = true;
-            idle_state.1.notify_one();
         }
-        result
     })
 }
 
@@ -628,6 +769,7 @@ mod tests {
                 .create(&name)
                 .unwrap(),
             shm: None,
+            shm_small_passes: 0,
             clean_cancel: false,
         };
         let mut peer = ClientOptions::new().open(&name).unwrap();
@@ -677,6 +819,64 @@ mod tests {
         .unwrap();
     }
 
+    #[tokio::test]
+    async fn cancel_during_large_upload_does_not_submit_a_frame() {
+        use tokio::net::windows::named_pipe::ClientOptions;
+
+        let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
+        let mut client = Client {
+            pipe: ServerOptions::new()
+                .first_pipe_instance(true)
+                .create(&name)
+                .unwrap(),
+            shm: None,
+            shm_small_passes: 0,
+            clean_cancel: false,
+        };
+        let mut peer = ClientOptions::new().open(&name).unwrap();
+        client.pipe.connect().await.unwrap();
+        let token = CancellationToken::new();
+        let images = [RgbImage::new(2048, 2048)];
+        let cancelled = json!({"width": 8, "height": 4, "id": "cancelled"});
+        let next = json!({"width": 8, "height": 4, "id": "next"});
+
+        let parent = async {
+            let error = client
+                .generate(None, &cancelled, None, &images, None, &token)
+                .await
+                .err()
+                .unwrap();
+            assert_eq!(error.code, "ABORT_ERR");
+            assert!(client.clean_cancel);
+            let image = client
+                .generate(None, &next, None, &[], None, &CancellationToken::new())
+                .await
+                .unwrap()
+                .image;
+            assert_eq!(image.as_raw(), &[9; 96]);
+        };
+        let child = async {
+            token.cancel();
+            let mut bytes = body(peer.read_u32_le().await.unwrap()).unwrap();
+            peer.read_exact(&mut bytes).await.unwrap();
+            let Command::Generate(request) = serde_json::from_slice(&bytes).unwrap() else {
+                panic!("expected Generate command");
+            };
+            // The next pass must be the first actual frame on the wire.
+            assert_eq!(request.payload["id"], "next");
+            let mut map = Mapping::map(&request.frame, false).unwrap();
+            map.write(0, &[9; 96]).unwrap();
+            peer.write_all(&encode(&Event::Complete { recipe: String::new() }).unwrap())
+                .await
+                .unwrap();
+        };
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::join!(biased; parent, child)
+        })
+        .await
+        .unwrap();
+    }
+
     #[test]
     fn rejects_invalid_bounds_before_allocating_or_opening_a_mapping() {
         assert!(body(u32::MAX).is_err());
@@ -720,6 +920,7 @@ mod tests {
                 .create(&name)
                 .unwrap(),
             shm: None,
+            shm_small_passes: 0,
             clean_cancel: false,
         };
         let mut peer = ClientOptions::new().open(&name).unwrap();
@@ -894,6 +1095,22 @@ mod tests {
         });
     }
 
+    #[tokio::test(flavor = "current_thread")]
+    async fn completed_rgb_copy_yields_without_publishing_partial_bytes() {
+        let bytes = vec![0x9a; SHM_INLINE_COPY + 3];
+        let token = CancellationToken::new();
+        let interrupt = async {
+            tokio::task::yield_now().await;
+            token.cancel();
+        };
+        let (_, copied) = tokio::join!(biased; interrupt, copy_output(&bytes, &token));
+        assert_eq!(copied.unwrap_err().code, "ABORT_ERR");
+        assert_eq!(
+            copy_output(&bytes, &CancellationToken::new()).await.unwrap(),
+            bytes
+        );
+    }
+
     #[tokio::test]
     async fn unload_command_releases_weights_and_keeps_worker_reusable() {
         use tokio::net::windows::named_pipe::ClientOptions;
@@ -904,6 +1121,7 @@ mod tests {
                 .create(&name)
                 .unwrap(),
             shm: None,
+            shm_small_passes: 0,
             clean_cancel: false,
         };
         let mut peer = ClientOptions::new().open(&name).unwrap();

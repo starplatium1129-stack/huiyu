@@ -217,13 +217,15 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
     if (!(target instanceof HTMLImageElement) || target.getAttribute('src') !== previewSrc.value) return
     const current = lease
     try { await target.decode() }
-    catch { if (current === lease) onPreviewError(event); return }
+    catch { if (current === lease) failPreviewImage(target); return }
     if (current !== lease || !target.isConnected) return
     previewReady.value = true
     releaseRetired()
   }
   function onPreviewError(event: Event) {
-    const target = event.target
+    failPreviewImage(event.target)
+  }
+  function failPreviewImage(target: EventTarget | null) {
     if (!(target instanceof HTMLImageElement) || target.getAttribute('src') !== previewSrc.value) return
     failed = Math.min(3360, Math.ceil(requiredWidth() / 560) * 560)
     lease?.invalidate()

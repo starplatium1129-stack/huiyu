@@ -145,7 +145,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -217,7 +217,7 @@ const emptyStageQuote = computed(() => {
 })
 
 const canvasViewport = ref<HTMLElement | null>(null)
-const { canAnimate, lowEffects } = useVisualActivity(canvasViewport)
+const { canPresent, canAnimate, lowEffects } = useVisualActivity(canvasViewport)
 const texturesEnabled = computed(() => canAnimate.value && !lowEffects.value)
 const focusBurstActive = ref(false)
 let focusBurstTimer: ReturnType<typeof setTimeout> | null = null
@@ -253,12 +253,14 @@ const previews = createDrawingPreviewQueue(async url => {
   await image.decode()
 }, url => { shownPreview.value = url })
 function clearPreview() { previews.reset(); shownPreview.value = '' }
-let monitorActive = true
-function showPreview(url?: string | null) { if (monitorActive && url && !props.inpaintCompareActive) previews.update(url) }
-onActivated(() => { monitorActive = true; showPreview(props.generation.previewUrl) })
-onDeactivated(() => { monitorActive = false; clearPreview() })
+// Progress stays live outside the viewport. On return, decode only the newest
+// frame; any decode in flight when presentation stops is no longer publishable.
+watch([canPresent, () => props.inpaintCompareActive, () => props.generation.previewUrl], ([visible, comparing, url]) => {
+  if (!visible || comparing) { clearPreview(); return }
+  if (url) previews.update(url)
+}, { flush: 'post' })
+onDeactivated(clearPreview)
 onBeforeUnmount(clearPreview)
-watch(() => props.generation.previewUrl, showPreview, { immediate: true })
 watch(() => props.generation.phase, phase => {
   if (phase === 'preparing' || phase === 'submitting' || phase === 'cancelling' || phase === 'failed' || phase === 'cancelled' || phase === 'idle') clearPreview()
 }, { flush: 'sync' })
@@ -278,7 +280,7 @@ async function decodeResult(event: Event) {
     catch {
       // Graceful degradation: if decode rejects on an already-loaded bitmap, still reveal it.
       if (!image.complete || image.naturalWidth <= 0) {
-        if (current()) onResultImageError(event)
+        if (current()) failResultImage(image)
         return
       }
     }
@@ -334,7 +336,10 @@ function toggleTilt() {
 function playClear() { tilt.flatten(); dissolveResult() }
 watch(() => props.generationBusy, busy => { if (busy) tilt.flatten() }, { flush: 'sync' })
 function onResultImageError(event: Event) {
-  if (resultImage.value !== event.target) return
+  failResultImage(event.target)
+}
+function failResultImage(image: EventTarget | null) {
+  if (!image || resultImage.value !== image) return
   failedResultUrl.value = props.displayResultUrl; retryingResult.value = false; clearPreview()
 }
 async function retryResultImage() {

@@ -28,6 +28,7 @@ use std::{
 use tokio_util::sync::CancellationToken;
 
 const MAX_HTTP_RESPONSE_BYTES: usize = 128 * 1024 * 1024;
+pub(super) const SYNC_JSON_LIMIT: usize = 256 * 1024;
 const LOW_COMMIT_THRESHOLD: u64 = 512 * 1024 * 1024;
 
 pub(super) static OOM_RE: LazyLock<Regex> = LazyLock::new(|| {
@@ -103,6 +104,14 @@ impl SdCppServer {
         false
     }
 
+    pub(in super::super) fn is_moss(&self) -> bool {
+        matches!(
+            self.identity.placement,
+            WeightPlacement::MossStaged | WeightPlacement::MossResident
+        ) || adapters::model(&self.identity.model_id)
+            .is_some_and(|spec| spec["family"] == "moss-image")
+    }
+
     /// Release GPU weights while keeping the worker process, loaded DLLs, and
     /// host mmap warm for fast cross-model switching.
     pub(in super::super) async fn unload_vram(&mut self) -> bool {
@@ -150,7 +159,8 @@ impl SdCppServer {
                 cuda_free_bytes(&identity.backend).is_none_or(|free| free >= reserve),
             ReusePolicy::Anima(_) => true,
             ReusePolicy::Moss { reserve, total } => cuda_free_bytes(&identity.backend).is_none_or(|free| {
-                let may_have_unloaded = self.identity.placement == WeightPlacement::Disk
+                let may_have_unloaded = !self.model_loaded
+                    || self.identity.placement == WeightPlacement::Disk
                     || (self.identity.placement == WeightPlacement::MossStaged
                         && self.last_image_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(MOSS_STAGED_TTL_SECS)));
                 if may_have_unloaded {
@@ -239,24 +249,22 @@ impl SdCppServer {
         body: Option<&Value>,
         timeout: Duration,
     ) -> std::result::Result<Value, HttpFailure> {
-        match self.request(method, path, body, timeout).await? {
-            WorkerResponse::Json(value) => Ok(value),
-            WorkerResponse::Png { .. } => Err(HttpFailure::Protocol("预期 JSON 响应".into())),
-        }
+        let bytes = body.map(encode_worker_json).transpose()?;
+        self.request(method, path, bytes, timeout).await?.into_json()
     }
 
     pub(super) async fn request(
         &self,
         method: reqwest::Method,
         path: &str,
-        body: Option<&Value>,
+        body: Option<Vec<u8>>,
         timeout: Duration,
     ) -> std::result::Result<WorkerResponse, HttpFailure> {
         let http = self.http.as_ref().ok_or_else(|| HttpFailure::Protocol("执行器不支持 HTTP".into()))?;
         let url = format!("http://127.0.0.1:{}{path}", http.port);
         let mut req = http.client.request(method, url).bearer_auth(&http.api_key).timeout(timeout);
         if let Some(payload) = body {
-            req = req.json(payload);
+            req = req.header(reqwest::header::CONTENT_TYPE, "application/json").body(payload);
         }
         let response = req.send().await.map_err(HttpFailure::Transport)?;
         let status = response.status();
@@ -265,36 +273,113 @@ impl SdCppServer {
         let server_rcas = png && response.headers().get("x-huiyu-rcas")
             .is_some_and(|revision| revision == "fp32-5point-v1");
         let limit = if png { output::MAX_PNG_BYTES } else { MAX_HTTP_RESPONSE_BYTES };
-        if response.content_length().is_some_and(|size| size > limit as u64) {
-            return Err(HttpFailure::Oversized);
-        }
-        let mut bytes = Vec::new();
+        let mut bytes = response_buffer(response.content_length(), limit)?;
         let mut stream = response.bytes_stream();
         use futures_util::StreamExt;
         while let Some(chunk) = stream.next().await {
             let chunk = chunk.map_err(HttpFailure::Transport)?;
-            if bytes.len().saturating_add(chunk.len()) > limit {
-                return Err(HttpFailure::Oversized);
-            }
-            bytes.extend_from_slice(&chunk);
+            append_response(&mut bytes, &chunk, limit)?;
         }
         if png {
             return Ok(WorkerResponse::Png { bytes, server_rcas });
         }
-        let parsed: Value = serde_json::from_slice(&bytes).map_err(|_| {
-            HttpFailure::Protocol(format!("HTTP {} 非法 JSON 响应", status.as_u16()))
-        })?;
-        if !status.is_success() {
-            let detail: String = parsed.to_string().chars().take(350).collect();
-            return Err(HttpFailure::Status(status.as_u16(), detail));
+        let large_json = bytes.len() > SYNC_JSON_LIMIT;
+        let decode = move || decode_worker_json(&bytes, status);
+        if large_json {
+            // Large Wan/H3 responses may contain a Base64 clip. Deserialize
+            // away from the async worker that serves progress and cancellation.
+            tokio::task::spawn_blocking(decode)
+                .await
+                .map_err(|_| HttpFailure::Protocol("推理响应解析未完成".into()))?
+        } else {
+            decode()
         }
-        Ok(WorkerResponse::Json(parsed))
     }
+}
+
+fn response_buffer(declared: Option<u64>, limit: usize) -> std::result::Result<Vec<u8>, HttpFailure> {
+    let mut bytes = Vec::new();
+    if let Some(length) = declared {
+        if length > limit as u64 {
+            return Err(HttpFailure::Oversized);
+        }
+        bytes.try_reserve_exact(length as usize).map_err(|_| response_allocation())?;
+    }
+    Ok(bytes)
+}
+
+fn append_response(bytes: &mut Vec<u8>, chunk: &[u8], limit: usize) -> std::result::Result<(), HttpFailure> {
+    let needed = bytes.len().checked_add(chunk.len()).filter(|end| *end <= limit).ok_or(HttpFailure::Oversized)?;
+    if bytes.capacity() < needed {
+        // An undeclared length still grows amortized O(n), never past the
+        // protocol's response budget just to obtain a larger spare capacity.
+        let capacity = needed.max(bytes.capacity().saturating_mul(2)).min(limit);
+        bytes.try_reserve_exact(capacity - bytes.len()).map_err(|_| response_allocation())?;
+    }
+    bytes.extend_from_slice(chunk);
+    Ok(())
+}
+
+fn response_allocation() -> HttpFailure {
+    HttpFailure::Protocol("推理响应缓冲区内存不足".into())
+}
+
+pub(super) fn encode_worker_json(value: &Value) -> std::result::Result<Vec<u8>, HttpFailure> {
+    serde_json::to_vec(value).map_err(|_| HttpFailure::Protocol("无法编码推理请求".into()))
+}
+
+fn decode_worker_json(
+    bytes: &[u8],
+    status: reqwest::StatusCode,
+) -> std::result::Result<WorkerResponse, HttpFailure> {
+    let parsed: Value = serde_json::from_slice(bytes).map_err(|_| {
+        HttpFailure::Protocol(format!("HTTP {} 非法 JSON 响应", status.as_u16()))
+    })?;
+    if !status.is_success() {
+        return Err(HttpFailure::Status(status.as_u16(), status_detail(&parsed)));
+    }
+    Ok(WorkerResponse::Json(parsed))
+}
+
+fn status_detail(value: &Value) -> String {
+    use std::fmt::{self, Write as _};
+
+    struct Prefix {
+        text: String,
+        remaining: usize,
+    }
+
+    impl fmt::Write for Prefix {
+        fn write_str(&mut self, value: &str) -> fmt::Result {
+            if let Some((end, _)) = value.char_indices().nth(self.remaining) {
+                self.text.push_str(&value[..end]);
+                return Err(fmt::Error);
+            }
+            self.remaining -= value.chars().count();
+            self.text.push_str(value);
+            Ok(())
+        }
+    }
+
+    // Same prefix as stringify().chars().take(350), without allocating
+    // the entire diagnostic again just to discard most of it.
+    let mut prefix = Prefix { text: String::new(), remaining: 350 };
+    let _ = write!(&mut prefix, "{value}");
+    prefix.text
 }
 
 pub(super) enum WorkerResponse {
     Json(Value),
     Png { bytes: Vec<u8>, server_rcas: bool },
+}
+
+impl WorkerResponse {
+    pub(super) fn into_json(self) -> std::result::Result<Value, HttpFailure> {
+        match self {
+            Self::Json(value) => Ok(value),
+            Self::Png { .. } => Err(HttpFailure::Protocol("预期 JSON 响应".into())),
+        }
+    }
 }
 
 impl Drop for SdCppServer {
@@ -482,15 +567,21 @@ pub(super) fn read_log_tail(path: &Path, offset: u64, max_bytes: u64) -> String 
     let Ok(mut file) = File::open(path) else {
         return String::new();
     };
+    read_log_snapshot(&mut file, offset, max_bytes)
+}
+
+fn read_log_snapshot(file: &mut (impl Read + Seek), offset: u64, max_bytes: u64) -> String {
     let Ok(len) = file.seek(SeekFrom::End(0)) else {
         return String::new();
     };
     let start = offset.max(len.saturating_sub(max_bytes));
-    if file.seek(SeekFrom::Start(start)).is_err() {
+    if start >= len || file.seek(SeekFrom::Start(start)).is_err() {
         return String::new();
     }
     let mut buf = Vec::new();
-    let _ = file.read_to_end(&mut buf);
+    // The child can still be writing, possibly while reporting a fault.
+    // Stop at the observed end instead of chasing newly appended pages.
+    let _ = file.take(len - start).read_to_end(&mut buf);
     String::from_utf8_lossy(&buf).into_owned()
 }
 

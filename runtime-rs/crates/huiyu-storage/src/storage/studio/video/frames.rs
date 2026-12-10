@@ -148,6 +148,9 @@ pub(super) fn advance(c: &mut Context, principal: &str, cmd: &Value) -> Result<V
     if let Some(data) = cmd.get("telemetry") {
         row["telemetry"] = data.clone();
     }
+    if let Some(awaiting) = cmd["awaitingCheck"].as_bool() {
+        row["awaitingCheck"] = awaiting.into();
+    }
     let ready = run["preparation"]["tasks"]
         .as_array()
         .is_some_and(|tasks| tasks.iter().all(|r| r["status"] == "succeeded"));

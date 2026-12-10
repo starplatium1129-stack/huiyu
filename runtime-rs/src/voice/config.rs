@@ -280,6 +280,12 @@ pub(super) enum Engine {
     VoxCpm2,
 }
 impl Engine {
+    pub fn supports_pcm_streaming(self) -> bool {
+        // GPT-SoVITS token streaming varies by installed runtime/model version.
+        // Retain its adapter, but keep it gated until complete audio and sample
+        // format are verified; status and stale-client admission share this policy.
+        self == Self::VoxCpm2
+    }
     pub fn id(self) -> &'static str {
         match self {
             Self::Off => "off",

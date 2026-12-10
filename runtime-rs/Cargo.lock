@@ -3106,7 +3106,7 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 [[package]]
 name = "rustxng"
 version = "0.26.0"
-source = "git+https://github.com/sahenjp/RustXNG.git?rev=08338038491d57adcfa4990ddf3d8925af292f4e#08338038491d57adcfa4990ddf3d8925af292f4e"
+source = "git+https://gitlab.com/sahenjp/rustxng-mirror.git?rev=08338038491d57adcfa4990ddf3d8925af292f4e#08338038491d57adcfa4990ddf3d8925af292f4e"
 dependencies = [
  "askama",
  "axum",

@@ -65,6 +65,11 @@ pub struct Service {
     _life: Arc<Life>,
 }
 pub type GenerationService = Service;
+#[derive(Clone)]
+pub(crate) struct NativeBootstrap {
+    engine: Arc<native::Engine>,
+    settings: native::Settings,
+}
 pub fn router(service: Arc<GenerationService>) -> axum::Router<crate::AppState> {
     http::router(service)
 }
@@ -221,6 +226,12 @@ impl Service {
     pub(crate) fn native_engine(&self) -> Arc<native::Engine> {
         self.inner.native.clone()
     }
+    pub(crate) fn native_bootstrap(&self) -> NativeBootstrap {
+        NativeBootstrap {
+            engine: self.inner.native.clone(),
+            settings: self.inner.native_settings.clone(),
+        }
+    }
     pub(crate) fn native_enabled(&self) -> bool {
         self.inner.native_settings.engine == "native"
     }
@@ -228,29 +239,35 @@ impl Service {
         config: Config,
         transport: LocalUpstream,
         shutdown: CancellationToken,
-        native_engine: Arc<native::Engine>,
+        native: NativeBootstrap,
     ) -> Result<Self> {
-        Self::with_scope(config, transport, shutdown, Scope::Wai, Some(native_engine))
+        Self::with_scope(config, transport, shutdown, Scope::Wai, Some(native))
     }
     fn with_scope(
         config: Config,
         transport: LocalUpstream,
         shutdown: CancellationToken,
         scope: Scope,
-        native_engine: Option<Arc<native::Engine>>,
+        native: Option<NativeBootstrap>,
     ) -> Result<Self> {
         crate::upstream::local_url(&config.comfy_host)?;
         let cancel = shutdown.child_token();
-        let mut native_settings = native::load(&config)?;
+        let NativeBootstrap {
+            engine,
+            settings: mut native_settings,
+        } = match native {
+            Some(snapshot) => snapshot,
+            None => NativeBootstrap {
+                settings: native::load(&config)?,
+                engine: native::Engine::open(&config.runtime_root)?,
+            },
+        };
         if matches!(scope, Scope::Video) {
             native_settings.engine = native_settings.video_engine().to_owned();
         }
         let inner = Arc::new(Inner {
             control: std::sync::RwLock::new(std::sync::Weak::new()),
-            native: match native_engine {
-                Some(engine) => engine,
-                None => native::Engine::open(&config.runtime_root)?,
-            },
+            native: engine,
             native_images: matches!(scope, Scope::Images | Scope::Video)
                 && native_settings.engine == "native",
             remote_images: (matches!(scope, Scope::Images) && native_settings.engine == "native")
@@ -318,16 +335,39 @@ impl Service {
         jobs::public(&job).await
     }
     pub(crate) async fn image_job(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
+        self.image_view(id, owner, family, true).await
+    }
+    /// The transport only needs the scoped delivery receipt, not the recipe
+    /// or latest sampler preview.
+    pub(crate) async fn image_delivery(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
+        self.image_view(id, owner, family, false).await
+    }
+    async fn image_view(&self, id: &str, owner: &str, family: &str, full: bool) -> Result<Value> {
         match jobs::find_scoped(&self.inner, id, owner, false, Some(family)).await {
-            Ok(job) => jobs::public(&job).await,
+            Ok(job) if full => jobs::public(&job).await,
+            Ok(job) => Ok(jobs::delivery(&job).await),
             Err(error) if matches!(error.status.as_u16(), 404 | 410) => {
                 match self.remote_store().filter(|store| store.owner == owner) {
-                    Some(store) => store.get(id, family).await?.ok_or(error),
+                    Some(store) if full => store.get(id, family).await?.ok_or(error),
+                    Some(store) => store.delivery(id, family).await?.ok_or(error),
                     None => Err(error),
                 }
             }
             Err(error) => Err(error),
         }
+    }
+    /// An archived image has no live progress. Use the same principal and
+    /// family scoping as the full job snapshot, without an archive read on a miss.
+    pub(crate) async fn live_progress(
+        &self,
+        id: &str,
+        owner: &str,
+        image_family: Option<&str>,
+    ) -> Option<Value> {
+        let job = jobs::find_scoped(&self.inner, id, owner, false, image_family)
+            .await
+            .ok()?;
+        jobs::live_progress(&job, image_family.is_none()).await
     }
     pub(crate) async fn subscribe_image_job(
         &self,
@@ -339,23 +379,26 @@ impl Service {
         let rx = job.events.subscribe();
         Ok(JobEvents { job, rx })
     }
-    pub(crate) async fn image_jobs_batch(
+    pub(crate) async fn image_delivery_batch(
         &self,
         items: &[(String, String)],
         owner: &str,
-    ) -> Result<HashMap<String, Result<Value>>> {
+    ) -> Result<HashMap<(String, String), Result<Value>>> {
         let mut results = HashMap::with_capacity(items.len());
         let mut misses: Vec<(String, String, ApiError)> = Vec::new();
         for (id, family) in items {
             match jobs::find_scoped(&self.inner, id, owner, false, Some(family)).await {
                 Ok(job) => {
-                    results.insert(id.clone(), jobs::public(&job).await);
+                    results.insert(
+                        (id.clone(), family.clone()),
+                        Ok(jobs::delivery(&job).await),
+                    );
                 }
                 Err(error) if matches!(error.status.as_u16(), 404 | 410) => {
                     misses.push((id.clone(), family.clone(), error));
                 }
                 Err(error) => {
-                    results.insert(id.clone(), Err(error));
+                    results.insert((id.clone(), family.clone()), Err(error));
                 }
             }
         }
@@ -366,16 +409,14 @@ impl Service {
                     .iter()
                     .map(|(id, family, _)| (id.clone(), family.clone()))
                     .collect();
-                store.get_many(pairs).await?
+                store.get_delivery_batch(pairs).await?
             } else {
                 HashMap::new()
             };
-            for (id, _, error) in misses {
-                if let Some(job) = stored.remove(&id) {
-                    results.insert(id, Ok(job));
-                } else {
-                    results.insert(id, Err(error));
-                }
+            for (id, family, error) in misses {
+                let key = (id, family);
+                let delivery = stored.remove(&key).ok_or(error);
+                results.insert(key, delivery);
             }
         }
         Ok(results)
@@ -470,6 +511,10 @@ impl Inner {
         })
     }
 }
+pub(crate) fn estimated_video_progress(elapsed_seconds: f64, estimated_seconds: f64) -> f64 {
+    (elapsed_seconds / estimated_seconds).clamp(0.02, 0.9)
+}
+
 pub(crate) fn now() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

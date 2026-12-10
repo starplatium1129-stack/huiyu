@@ -2,6 +2,7 @@ import type { TtsEngine } from '../types/api.ts'
 import { ref } from 'vue'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
+import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { isAbortError } from '../utils/stream.ts'
 
 export interface VoiceAvailability {
@@ -17,6 +18,15 @@ export interface VoiceAvailability {
   activeVoice?: string
   streamingPcm?: boolean
   error?: string
+}
+
+const KNOWN_ENGINES = new Set<string>(['off', 'system', 'openai-tts', 'gpt-sovits', 'gpt-sovits-native', 'voxcpm2'])
+
+export interface VoiceDelivery {
+  runtime: string
+  engineId: TtsEngine
+  needsTranslation: boolean
+  streamingPcm: boolean
 }
 
 interface StatusError extends Error {
@@ -52,7 +62,7 @@ function readVoiceAvailability(value: unknown): VoiceAvailability {
   return {
     online: Boolean(value.online), available: value.available === true,
     engine: typeof value.engine === 'string' ? value.engine : undefined,
-    engineId: typeof value.engineId === 'string' ? (value.engineId as TtsEngine) : undefined,
+    engineId: typeof value.engineId === 'string' && KNOWN_ENGINES.has(value.engineId) ? value.engineId as TtsEngine : undefined,
     needsTranslation: typeof value.needsTranslation === 'boolean' ? value.needsTranslation : undefined,
     clientSide: value.clientSide === true,
     voices,
@@ -65,27 +75,58 @@ function readVoiceAvailability(value: unknown): VoiceAvailability {
   }
 }
 
-export function useVoicePreparation(enabled: () => boolean, onStatus: (text: string) => void, onError: (message: string) => void) {
+export function useVoicePreparation(enabled: () => boolean, onStatus: (text: string) => void, onError: (message: string) => void, onAvailabilityChange: () => void) {
   const availability = ref<VoiceAvailability>({ online: false, voices: {} })
   let prepareKey = '', preparing: Promise<boolean> | null = null
   let prepareController: AbortController | null = null
   let prepareRevision = 0, availabilityRevision = 0, destroyed = false
+  let observedRuntime: string | undefined
+  let observation: 'unknown' | 'verified' | 'transient' = 'unknown'
 
   async function refreshAvailability() {
     const revision = ++availabilityRevision
+    const runtime = runtimeResourceIdentity()
+    let value: VoiceAvailability
+    let evidence: typeof observation
     try {
-      const value = readVoiceAvailability(await voiceApi.getStatus())
-      if (!destroyed && revision === availabilityRevision) availability.value = value
-    } catch (e) { if (!destroyed && revision === availabilityRevision) availability.value = { online: false, voices: {}, error: voiceErrorMessage(e) } }
+      value = readVoiceAvailability(await voiceApi.getStatus())
+      evidence = 'verified'
+    } catch (error) {
+      // An explicit HTTP denial is not a transient loss of health evidence, even
+      // if its response body could not be parsed.
+      const transient = error instanceof ApiClientError && (
+        error.kind === 'network' || error.kind === 'timeout'
+        || (error.kind === 'invalid-response' && error.status >= 200 && error.status < 300
+          && !error.responseBody?.error && !error.responseBody?.code)
+      )
+      value = { online: false, voices: {}, error: voiceErrorMessage(error) }
+      evidence = transient ? 'transient' : 'unknown'
+    }
+    if (destroyed || revision !== availabilityRevision || runtime !== runtimeResourceIdentity()) return availability.value
+    observedRuntime = runtime; observation = evidence
+    availability.value = value
+    onAvailabilityChange()
     return availability.value
   }
 
   function readyFor(voice: string) {
-    if (availability.value.engineId === 'off') return false
-    if (availability.value.engineId === 'system') {
-      return Boolean(voice) && typeof window !== 'undefined' && 'speechSynthesis' in window
+    if (observation !== 'verified' || observedRuntime !== runtimeResourceIdentity()) return false
+    const { engineId, voices, online, available } = availability.value
+    if (!engineId || engineId === 'off') return false
+    if (engineId === 'system') {
+      return Boolean(voice && (online || available)) && voices?.[voice] !== false && typeof window !== 'undefined' && 'speechSynthesis' in window
     }
-    return Boolean((availability.value.online || availability.value.available) && availability.value.voices?.[voice])
+    return Boolean((online || available) && voices?.[voice] === true)
+  }
+
+  function confirmedDelivery(voice: string): VoiceDelivery | null {
+    const { engineId, needsTranslation, streamingPcm } = availability.value
+    if (!engineId || !readyFor(voice)) return null
+    return { runtime: runtimeResourceIdentity(), engineId, needsTranslation: needsTranslation !== false, streamingPcm: streamingPcm === true }
+  }
+
+  function mayRetainDelivery(delivery: VoiceDelivery) {
+    return observation === 'transient' && observedRuntime === delivery.runtime && delivery.runtime === runtimeResourceIdentity()
   }
 
   function prepare(voice: string, needsTranslation = true): Promise<boolean> {
@@ -127,6 +168,6 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     prepareController?.abort(); prepareController = null
   }
   function dispose() { destroyed = true; availabilityRevision++; cancelPreparation() }
-  return { availability, refreshAvailability, readyFor, prepare, cancelPreparation, dispose,
+  return { availability, refreshAvailability, readyFor, prepare, cancelPreparation, dispose, confirmedDelivery, mayRetainDelivery,
     matches: (voice: string, translation: boolean) => prepareKey === voice + ':' + translation }
 }

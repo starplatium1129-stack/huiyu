@@ -14,12 +14,12 @@ import {
   type AtlasSource,
   type LayerInput,
 } from '@ikijs/editor'
-import type { IkiBuildResult } from './types'
+import type { IkiBuildResult, IkiSourceKind } from './types'
 
 const MAX_ATLAS_SIDE = 4096
 const VALID_ROLES = new Set<string>(ROLE_TABLE.map(spec => spec.role))
 
-interface RawLayerEntry {
+export interface RawLayerEntry {
   name: string
   left: number
   top: number
@@ -298,10 +298,15 @@ export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
     throw new Error('这份 PSD 中没有可用的可见像素图层。')
   }
 
+  return buildIkiFromLayers(width, height, rawLayers, 'psd')
+}
+
+export function buildIkiFromLayers(
+  width: number, height: number, rawLayers: RawLayerEntry[], sourceKind: IkiSourceKind, warnings: string[] = [],
+): IkiBuildResult {
   const roleBuffers = new Map<string, Uint8ClampedArray>()
   const splitPending: Array<{ target: SplitTarget; entry: RawLayerEntry }> = []
   const skippedNames: string[] = []
-  const warnings: string[] = []
 
   const getRoleBuffer = (role: string) => {
     let buf = roleBuffers.get(role)
@@ -365,7 +370,7 @@ export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
   if (!roleBuffers.has('eye_R')) missing.push('eye_R（右眼）')
   if (!roleBuffers.has('mouth') && !hasLipSet) missing.push('mouth（嘴巴）')
   if (missing.length) {
-    throw new Error(`PSD 缺少 Iki 必需图层：${missing.join('、')}。请按 Iki 命名规范分层，或直接导入 .iki 模型。`)
+    throw new Error(`${sourceKind === 'psd' ? 'PSD' : '拆件包'}缺少 Iki 必需图层：${missing.join('、')}。请补齐图层，或直接导入 .iki 模型。`)
   }
 
   const measurer = createLayerSetMeasurer({ width, height })
@@ -435,7 +440,7 @@ export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
 
   return {
     serialized,
-    sourceKind: 'psd',
+    sourceKind,
     layerCount: measurement.layers.length,
     warnings,
   }

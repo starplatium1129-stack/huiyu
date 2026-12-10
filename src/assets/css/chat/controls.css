@@ -202,6 +202,9 @@
   scroll-behavior: smooth;
 }
 
+/* The live-tail controller owns the position only while following. */
+.chat-page .chat-list.is-following { overflow-anchor: none; }
+
 .chat-page .chat-empty {
   @apply tw:max-w-[370px];
   margin: var(--s-4) auto auto;

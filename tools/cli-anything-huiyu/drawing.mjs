@@ -1,7 +1,7 @@
 import {
   FAMILY_TO_ROUTE, api, apiRaw, bytes, checkOutOpts, checkPlainObject, connection, digest,
   emitProgress, exchange, finiteNumber, intRange, newRequestKey, nonNegativeInt,
-  oneOf, pollLoop, positiveInt, problem, readFileBytes, readJsonInput, readStdin, requestKey,
+  oneOf, pollLoop, positiveInt, previewApi, problem, readFileBytes, readJsonInput, readStdin, requestKey,
   retryAfterSeconds, runPool, sniffMime, submit, waitInterval, waitTimeout, writeAtomic,
 } from './muse.mjs'
 import { saveAll, saveOriginal } from './download.mjs'
@@ -248,7 +248,7 @@ export async function saveOneResult(receipt, output, options, itemNum = 1) {
 export async function previewDrawing(input, overrides) {
   const payload = { ...checkPlainObject(input, '预览参数'), ...overrides }
   delete payload.dryRun; delete payload.requestKey
-  return api('POST', '/api/muse/jobs/preview', payload)
+  return previewApi('POST', '/api/muse/jobs/preview', payload)
 }
 
 export async function drawOrBatch(opts, args, session, batch) {

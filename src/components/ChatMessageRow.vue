@@ -26,7 +26,7 @@
       <div v-else class="message-bubbles">
         <div v-for="(text, index) in bubbles" :key="index" class="message-bubble"
           v-content-motion:up="(index === 0 ? arrival : streaming) ? `${message.mid}:${index}` : false">
-          <ChatMessageText v-if="text" :text="text" :regex-rules="regexRules" />
+          <ChatMessageText v-if="text" :text="text" :streaming="streaming" :regex-rules="regexRules" />
           <template v-if="index === bubbles.length - 1">
             <ChatMessageAttachments :message="message" />
             <ChatTurnIndicator v-if="!message.content && !message.drawingBatchId && streaming"

@@ -20,6 +20,8 @@ import { watch } from 'vue'
 import { observeWindowVisibility } from '../platform/windowVisibility'
 import type { TaskRequestDraft } from '@/storage/taskRequestDraft'
 import { fetchResultImage, jobPath } from './directImageApi'
+import { IMAGE_RESULT_RETRY_BYTES, readImageResultBody } from './imageResultBody'
+import { createSseLineBlocks } from '@/utils/sseFrames'
 import type { BatchDrawPlan } from '@/composables/generation/useBatchDraw'
 
 export { hasRuntimeTasks, isRuntimeTaskId } from '../platform/desktop/runtime'
@@ -264,7 +266,9 @@ async function tryWaitViaSse(
   let response: Response | undefined
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
-    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events`, {
+    // Older runtimes ignore the query and keep sending complete records.
+    const progress = options.onDetail ? '' : '?summary=true'
+    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events${progress}`, {
       method: 'GET',
       headers: { Accept: 'text/event-stream' },
       cache: 'no-store',
@@ -276,29 +280,25 @@ async function tryWaitViaSse(
     }
     reader = response.body.getReader()
     const decoder = new TextDecoder()
-    let buffer = ''
+    const readBlocks = createSseLineBlocks()
     for (;;) {
       const { value, done } = await reader.read()
       signal.throwIfAborted()
       if (expected !== epoch()) {
         throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
       }
-      if (value) buffer += decoder.decode(value, { stream: !done })
-      else if (done) buffer += decoder.decode()
-
-      const blocks = buffer.split(/\r?\n\r?\n/)
-      buffer = blocks.pop() ?? ''
+      const text = value ? decoder.decode(value, { stream: !done }) : done ? decoder.decode() : ''
+      const blocks = readBlocks(text)
       for (const block of blocks) {
-        if (!block) continue
         let eventName = 'message'
         const dataLines: string[] = []
-        for (const line of block.split(/\r?\n/)) {
+        for (const line of block) {
           if (!line || line.startsWith(':')) continue
           if (line.startsWith('event:')) eventName = line.slice(6).trim()
           else if (line.startsWith('data:')) dataLines.push(line.slice(5).trimStart())
         }
         if (eventName !== 'task' || dataLines.length === 0) continue
-        const frame = JSON.parse(dataLines.join('\n')) as { result?: TaskRecord; runtimeEpoch?: string }
+        const frame = JSON.parse(dataLines.join('\n')) as { result?: TaskSummary | TaskRecord; runtimeEpoch?: string }
         if (expected !== epoch() || frame.runtimeEpoch !== expected) {
           throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
         }
@@ -307,9 +307,13 @@ async function tryWaitViaSse(
           throw new ApiClientError('任务编号与原记录不符', { kind: 'invalid-response' })
         }
         assertRuntimeTaskSession(task)
-        remember(task)
+        // This parsed frame already belongs to the observer. Publish the
+        // summary without creating a detached copy of the entire recipe.
+        mergeTasks([task], expected)
         signal.throwIfAborted()
-        options.onDetail?.(task)
+        const detail = 'input' in task && 'metadata' in task ? task : undefined
+        if (options.onDetail && !detail) return null
+        if (detail) options.onDetail?.(detail)
         update(task)
         if (task.upstreamSettled && (task.status === 'failed' || task.status === 'cancelled')) {
           throw new AcceptedTaskTerminalError(task.taskId, task.status, taskMessage(task))
@@ -318,7 +322,7 @@ async function tryWaitViaSse(
           throw new Error(taskMessage(task))
         }
         if (task.upstreamSettled) {
-          if (task.status === 'succeeded' && task.resultState === 'available') return task
+          if (task.status === 'succeeded' && task.resultState === 'available') return detail ?? null
           throw new Error(taskMessage(task))
         }
         expectSnapshot()
@@ -350,15 +354,30 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
   if (streamed) return streamed
   for (;;) {
     signal.throwIfAborted()
-    let detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined
-    let task: TaskSummary = detail ?? await getRuntimeTaskSummary(id, signal)
-    if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
-      && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
-      // Only successful delivery needs the full recipe/checkpoint. Recheck the
-      // newer detail below so a concurrent discard cannot return stale success.
-      detail = await getRuntimeTask(id, signal)
-      if (detail.runtimeEpoch !== task.runtimeEpoch) throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
-      task = detail
+    let detail: TaskRecord | undefined
+    let task: TaskSummary
+    try {
+      detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined
+      task = detail ?? await getRuntimeTaskSummary(id, signal)
+      if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
+        && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
+        // Only successful delivery needs the full recipe/checkpoint. Recheck the
+        // newer detail below so a concurrent discard cannot return stale success.
+        detail = await getRuntimeTask(id, signal)
+        if (detail.runtimeEpoch !== task.runtimeEpoch) throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+        task = detail
+      }
+    } catch (error) {
+      signal.throwIfAborted()
+      const transient = error instanceof ApiClientError
+        && (error.kind === 'network' || error.kind === 'timeout' || (error.kind === 'http' && error.status >= 500))
+      if (!transient || Date.now() >= deadline) throw error
+      await new Promise<void>((resolve, reject) => {
+        const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(new DOMException('停止查看', 'AbortError')) }
+        const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, 1000)
+        signal.addEventListener('abort', stop, { once: true })
+      })
+      continue
     }
     signal.throwIfAborted()
     if (detail) options.onDetail?.(detail)
@@ -384,7 +403,9 @@ export async function resolveRuntimeResult(url: string, signal?: AbortSignal, kn
   const result = parseRuntimeResultPath(url)
   if (!result) throw new Error('结果地址无效')
   const authority = workspaceMediaAuthority()
-  const task = knownTask ?? await getRuntimeTask(result.taskId, signal)
+  // Result references and session identity are in the summary; media readers
+  // do not need to reload private input recipes or checkpoint trees.
+  const task = knownTask ?? await getRuntimeTaskSummary(result.taskId, signal)
   signal?.throwIfAborted(); assertWorkspaceMediaAuthority(authority); assertRuntimeTaskSession(task)
   if (task.taskId !== result.taskId) throw new Error('任务结果来源与原地址不符')
   const media = task.resultRefs.find(value => value.index === result.index)
@@ -394,22 +415,32 @@ export async function resolveRuntimeResult(url: string, signal?: AbortSignal, kn
   return Object.freeze({ path: url, authority, media: Object.freeze({ ...media }) })
 }
 async function readRuntimeResult(source: Awaited<ReturnType<typeof resolveRuntimeResult>>, signal?: AbortSignal): Promise<Blob> {
-  assertWorkspaceMediaAuthority(source.authority)
   const requestSignal = AbortSignal.any([AbortSignal.timeout(120_000), ...(signal ? [signal] : [])])
-  const response = await desktopRuntimeFetch(source.path, { cache: 'no-store', signal: requestSignal })
+  const media = source.media
+  let response: Response | undefined
+  const read = async () => {
+    requestSignal.throwIfAborted()
+    assertWorkspaceMediaAuthority(source.authority)
+    const result = await desktopRuntimeFetch(source.path, { cache: 'no-store', signal: requestSignal })
+    response = result
+    if (!result.ok) throw new Error('任务结果暂时无法读取')
+    if (result.headers.get('X-Workspace-Media-Sha256') !== media.sha256
+      || Number(result.headers.get('X-Workspace-Media-Total-Bytes')) !== media.bytes
+      || result.headers.get('X-Workspace-Media-Mime') !== media.mime
+      || result.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error('任务结果来源信息不一致，请重新读取')
+    return result
+  }
   try {
-    if (!response.ok) throw new Error('任务结果暂时无法读取')
-    const media = source.media
-    if (response.headers.get('X-Workspace-Media-Sha256') !== media.sha256
-      || Number(response.headers.get('X-Workspace-Media-Total-Bytes')) !== media.bytes
-      || response.headers.get('X-Workspace-Media-Mime') !== media.mime
-      || response.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error('任务结果来源信息不一致，请重新读取')
-    const blob = await response.blob()
+    const initial = await read()
+    // Do not bring videos or oversized results into the in-memory retry path.
+    const blob = media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
+      ? await readImageResultBody(initial, requestSignal, read)
+      : await initial.blob()
     requestSignal.throwIfAborted(); assertWorkspaceMediaAuthority(source.authority)
     rememberWorkspaceMedia(blob, media, source.authority)
     return blob
   } finally {
-    if (!response.bodyUsed) await response.body?.cancel().catch(() => {})
+    if (response && !response.bodyUsed) await response.body?.cancel().catch(() => {})
   }
 }
 export async function fetchRuntimeResult(url: string, signal?: AbortSignal, knownTask?: TaskRecord): Promise<Blob> {
@@ -505,7 +536,7 @@ export function startRuntimeTaskPolling(): () => void {
 export interface ImageTask {
   taskId: string; kind: TaskRequestDraft['kind']; provider: string; input: Record<string, unknown>; metadata: Record<string, unknown>
   status: string; upstreamSettled: boolean; recoveryState: string; resultAvailable: boolean; outputs: number[]
-  requestKey: string; createdAt: number; runtimeTask?: TaskRecord
+  requestKey: string; createdAt: number; runtimeTask?: TaskRecord; directPreviewUrl?: string
 }
 
 export const imageTaskSettled = (task: ImageTask | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'

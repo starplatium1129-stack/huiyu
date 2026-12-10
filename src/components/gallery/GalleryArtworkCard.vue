@@ -211,13 +211,16 @@ async function onImageLoad(event: Event, kind: ImageKind) {
   // The card's reading frame enters independently. Its skeleton holds until a
   // current image is decoded; an already decoded thumbnail stays beneath HD.
   try { if (typeof request.image.decode === 'function') await request.image.decode() }
-  catch { if (request.current()) onImageError(event, kind); return }
+  catch { if (request.current()) markImageError(kind); return }
   if (!request.current() || failed.value) return
-  if (kind === 'thumb') { thumbLoaded.value = true; emit('measure', event) }
-  else { imageLoaded.value = true; previousFrame.value = undefined; emit('load', event) }
+  // The native event may no longer expose its target after waiting for decode.
+  if (kind === 'thumb') { thumbLoaded.value = true; emit('measure', request.image) }
+  else { imageLoaded.value = true; previousFrame.value = undefined; emit('load', request.image) }
 }
 function onImageError(event: Event, kind: ImageKind) {
-  if (!imageRequest(event, kind)) return
+  if (imageRequest(event, kind)) markImageError(kind)
+}
+function markImageError(kind: ImageKind) {
   if (kind === 'thumb') { thumbLoaded.value = false; thumbFailed.value = true; emit('thumbnailError') }
   else { imageLoaded.value = false; imageFailed.value = true; emit('imageError') }
 }
@@ -230,7 +233,7 @@ function retryPreview() {
 }
 const emit = defineEmits<{
   select: [extend: boolean]; open: [event: MouseEvent]; favorite: []; requestDelete: []; cancelDelete: []; delete: [];
-  measure: [event: Event]; load: [event: Event]; retry: []; thumbnailError: []; imageError: [];
+  measure: [image: HTMLImageElement]; load: [image: HTMLImageElement]; retry: []; thumbnailError: []; imageError: [];
 }>()
 </script>
 

@@ -2,6 +2,7 @@ import { apiClient, ApiClientError, type ApiClient } from './client'
 import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIdentity'
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { AnimaPublicJob } from '@/types/anima'
+import { readImageResultBody } from './imageResultBody'
 
 type DirectImageFamily = 'anima' | 'krea2' | 'qwen' | 'keyframe' | 'moss' | 'manga'
 export function jobPath(family: DirectImageFamily, id?: string): string {
@@ -158,7 +159,12 @@ export async function waitForDirectImageJob(family: DirectImageFamily, id: strin
   }
 }
 
-/** One bounded binary read shared by single images, batches and storyboard first frames. */
+function assertImageResult(response: Response): void {
+  if (!response.ok) throw new Error(`图片读取失败（HTTP ${response.status}）`)
+  if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('网关返回的结果不是图片')
+}
+
+/** Read original bytes; a browser Blob read failure does not resubmit the job. */
 export async function fetchResultImage(url: string, signal: AbortSignal): Promise<Blob> {
   signal.throwIfAborted()
   const request = new AbortController()
@@ -168,10 +174,19 @@ export async function fetchResultImage(url: string, signal: AbortSignal): Promis
   const owner = runtimeResourceIdentity()
   let response: Response | undefined
   try {
-    response = await runtimeFetch(url, { cache: 'no-store', signal: request.signal })
-    if (!response.ok) throw new Error(`图片读取失败（HTTP ${response.status}）`)
-    if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('网关返回的结果不是图片')
-    const blob = await response.blob()
+    const read = () => runtimeFetch(url, { cache: 'no-store', signal: request.signal })
+    response = await read()
+    assertImageResult(response)
+    const blob = await readImageResultBody(response, request.signal, async previous => {
+      assertDirectImageRuntime(owner)
+      response = await read()
+      assertImageResult(response)
+      const current = response.headers
+      if (['etag', 'x-result-sha256'].some(name => previous.has(name) && previous.get(name) !== current.get(name))) {
+        throw new Error('两次读取的成片凭证不一致，请重新核对原任务')
+      }
+      return response
+    })
     signal.throwIfAborted()
     assertDirectImageRuntime(owner)
     if (!blob.size) throw new Error('生成结果为空')

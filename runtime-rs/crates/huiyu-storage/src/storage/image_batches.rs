@@ -1,6 +1,44 @@
 use super::*;
 use rusqlite::{OptionalExtension, params};
 
+const RECOVERY_LIMIT: usize = 100;
+const RECOVERY_ITEM: &str = "json_object('id',id,'state',json_extract(body,'$.state'))";
+const RECOVERABLE: &str = "(json_extract(body,'$.state') IN ('running','cancelling') OR EXISTS(SELECT 1 FROM json_each(body,'$.jobs') j WHERE json_extract(j.value,'$.status') IN ('accepted','running')))";
+
+fn refresh_recovery(c: &mut Context, principal: &str, id: &str) {
+    let Some((owner, plans)) = c.image_batch_recovery.as_mut() else {
+        return;
+    };
+    if owner != principal {
+        return;
+    }
+    let Some(items) = plans.as_array_mut().filter(|items| items.len() < RECOVERY_LIMIT) else {
+        // A full page may hide another recoverable plan. Only SQLite can tell
+        // which plan replaces an item that leaves the page on its new revision.
+        c.image_batch_recovery = None;
+        return;
+    };
+    let updated = (|| -> Result<Option<Value>> {
+        let mut statement = c.db.prepare_cached(&format!(
+            "SELECT {RECOVERY_ITEM} FROM image_batch_plans WHERE id=?1 AND principal=?2 AND {RECOVERABLE}"
+        ))?;
+        let row = statement
+            .query_row(params![id, principal], |row| row.get::<_, String>(0))
+            .optional()?;
+        row.map(|text| serde_json::from_str(&text).map_err(Into::into)).transpose()
+    })();
+    match updated {
+        Ok(item) => {
+            items.retain(|entry| entry["id"] != id);
+            // The only changed plan has the newest committed revision.
+            items.extend(item);
+        }
+        // The mutation was already committed. A failed cache refresh must
+        // never turn a successful write into an ambiguous acknowledgement.
+        Err(_) => c.image_batch_recovery = None,
+    }
+}
+
 pub(super) fn read_command(c: &Context, principal: &str, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
     let id = string(command, "id")?;
@@ -29,7 +67,9 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         // Keep complete job arrays inside SQLite and reuse this bounded list
         // between batch writes, including empty task-center delta polls.
         let plans = {
-            let mut statement = c.db.prepare_cached("SELECT json_object('id',id,'state',json_extract(body,'$.state')) FROM image_batch_plans WHERE principal=? AND (json_extract(body,'$.state') IN ('running','cancelling') OR EXISTS(SELECT 1 FROM json_each(body,'$.jobs') j WHERE json_extract(j.value,'$.status') IN ('accepted','running'))) ORDER BY revision LIMIT 100")?;
+            let mut statement = c.db.prepare_cached(&format!(
+                "SELECT {RECOVERY_ITEM} FROM image_batch_plans WHERE principal=? AND {RECOVERABLE} ORDER BY revision LIMIT {RECOVERY_LIMIT}"
+            ))?;
             let mut rows = statement.query([principal])?;
             let mut plans = Vec::new();
             while let Some(row) = rows.next()? {
@@ -49,7 +89,8 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         return Err(invalid("Invalid image batch identity"));
     }
     c.writer()?;
-    c.transaction(|c| {
+    let mut wrote = false;
+    let outcome = c.transaction(|c| {
         let mut plan = read(c, principal, id)?;
         if kind == "imageBatch.create" {
             if !plan.is_null() {
@@ -161,15 +202,22 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         let written = c.db.execute("INSERT INTO image_batch_plans VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body,revision=excluded.revision WHERE image_batch_plans.principal=excluded.principal",
             params![id, principal, stringify(&plan), revision])?;
         if written != 1 { return Err(conflict("BATCH_KEY_CONFLICT","Batch identity is already in use")); }
-        // The SQLite actor is the sole batch writer. Invalidate before any
-        // later fallible work: a rollback may cause a miss, never stale recovery.
-        c.image_batch_recovery = None;
+        wrote = true;
         if let Some(frozen) = frozen {
             c.db.execute("INSERT INTO image_batch_sources VALUES(?,?)",params![id,canonical::fingerprint(&command["plan"])])?;
             save_inputs(&c.db,id,frozen)?;
         }
         Ok(plan)
-    })
+    });
+    // Only carry a partial cache update across a confirmed commit.
+    if wrote {
+        if outcome.is_ok() {
+            refresh_recovery(c, principal, id);
+        } else {
+            c.image_batch_recovery = None;
+        }
+    }
+    outcome
 }
 
 fn change_item(c: &Context, id: &str, plan: &mut Value, command: &Value) -> Result<()> {

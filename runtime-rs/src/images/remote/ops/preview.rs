@@ -423,7 +423,7 @@ async fn batch_source(state: &AppState, key: &str, item: usize) -> Result<(Batch
         .ok_or_else(unavailable)?;
     let job = images
         .backend
-        .image_job(&id, &store.owner, &family)
+        .image_delivery(&id, &store.owner, &family)
         .await
         .map_err(result_error)?;
     if job["status"] != "succeeded" || job["resultAvailable"] != true {

@@ -3,7 +3,7 @@ export interface Anime25DCapabilityItem {
   label: string
 }
 
-export type IkiSourceKind = 'iki' | 'psd'
+export type IkiSourceKind = 'iki' | 'psd' | 'banana'
 
 export interface Anime25DModelRecord {
   characterId: string

@@ -50,6 +50,15 @@ impl Speech {
         mut value: Validated,
         deadline: Deadline,
     ) -> Result<Response> {
+        // Reject stale client capability flags before cache lookup so their
+        // pre-playback fallback also uses the complete-audio route.
+        if !value.settings.engine.supports_pcm_streaming() {
+            return Err(ApiError::new(
+                409,
+                "TTS_STREAM_UNAVAILABLE",
+                "当前语音引擎使用完整音频播放",
+            ));
+        }
         let key = self.cache_key(&value);
         if let Some(response) = self.cached_response(&key, true) {
             return Ok(response);

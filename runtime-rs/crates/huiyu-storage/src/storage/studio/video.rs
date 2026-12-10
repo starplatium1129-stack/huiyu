@@ -164,6 +164,21 @@ fn advance(c: &mut Context, principal: &str, cmd: &Value) -> Result<Value> {
         return Ok(run);
     }
     if cmd["kind"] == "studio.videoCancel" {
+        use crate::task_contract::TaskKind;
+        let run_id = id(&run, "id")?;
+        super::super::tasks::cancel_studio_before_submission(
+            c, principal, &format!("studio-render-{run_id}"), TaskKind::Video, "studioRunId", run_id,
+        )?;
+        for child in run["preparation"]["tasks"].as_array().into_iter().flatten() {
+            if let Some(slot @ ("first" | "last")) = child["slot"].as_str() {
+                let key = format!("studio-frame-{run_id}-{slot}");
+                if child["requestKey"] == key {
+                    super::super::tasks::cancel_studio_before_submission(
+                        c, principal, &key, TaskKind::Keyframe, "studioFrameRunId", run_id,
+                    )?;
+                }
+            }
+        }
         run["cancelRequested"] = true.into();
         save(c, &run, false)?;
         return Ok(run);
@@ -180,7 +195,7 @@ fn advance(c: &mut Context, principal: &str, cmd: &Value) -> Result<Value> {
     if let Some(task) = cmd["taskId"].as_str() {
         run["taskId"] = task.into();
     }
-    for k in ["error", "gpuRetry", "effective", "telemetry"] {
+    for k in ["error", "gpuRetry", "effective", "telemetry", "awaitingCheck"] {
         if let Some(v) = cmd.get(k).filter(|value| !value.is_null()) {
             run[k] = v.clone();
         }
@@ -253,7 +268,10 @@ pub(super) fn read_command(c: &Context, principal: &str, cmd: &Value) -> Result<
             required(c, "studio_projects", project)?;
             let history = rows(
                 c,
-                "SELECT body FROM studio_video_runs WHERE project_id=? AND principal=? ORDER BY created_at DESC,rowid DESC",
+                // The board never exposes frozen engine input or media references.
+                // Keep full rows for the pending dispatcher and scoped run reads.
+                "SELECT json_remove(body,'$.input','$.firstRef','$.lastRef','$.audioRef','$.preparation.referenceMedia')
+                 FROM studio_video_runs WHERE project_id=? AND principal=? ORDER BY created_at DESC,rowid DESC",
                 params![project, principal],
             )?;
             Ok(history.into())

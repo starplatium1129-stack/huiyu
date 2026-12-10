@@ -1,8 +1,12 @@
 //! Image decoding and encoding, preview sizing, and FFmpeg video assembly.
 
-use super::super::{Engine, protocol_error};
+use super::super::{Engine, closed, protocol_error};
+use super::upscale::lanczos;
 use crate::error::{ApiError, Result};
-use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
+use base64::{
+    Engine as _,
+    engine::general_purpose::{STANDARD as B64, STANDARD_NO_PAD as B64_NO_PAD},
+};
 use image::{
     DynamicImage, ImageDecoder, ImageFormat, Rgb, RgbImage,
     codecs::jpeg::JpegEncoder,
@@ -10,11 +14,13 @@ use image::{
 };
 use std::{
     fs::File,
-    io::Cursor,
+    io::{Cursor, Write},
     path::{Path, PathBuf},
     process::Stdio,
+    sync::Arc,
     time::{Duration, Instant},
 };
+use rayon::prelude::*;
 use serde_json::Value;
 use tokio_util::sync::CancellationToken;
 
@@ -98,8 +104,6 @@ pub(super) fn transform_anima_png(
 }
 
 pub(super) fn encode_fast_png(image: &DynamicImage) -> Result<String> {
-    let err = |_| ApiError::new(500, "INVALID_IMAGE", "无法编码输入 PNG");
-    let mut out = Vec::new();
     let (w, h, color, raw_owned);
     let raw: &[u8] = match image {
         DynamicImage::ImageLuma8(gray) => {
@@ -114,6 +118,12 @@ pub(super) fn encode_fast_png(image: &DynamicImage) -> Result<String> {
             color = png::ColorType::Rgb;
             rgb.as_raw()
         }
+        DynamicImage::ImageRgba8(rgba) => {
+            w = rgba.width();
+            h = rgba.height();
+            color = png::ColorType::Rgba;
+            rgba.as_raw()
+        }
         _ => {
             let rgba = image.to_rgba8();
             w = rgba.width();
@@ -123,6 +133,16 @@ pub(super) fn encode_fast_png(image: &DynamicImage) -> Result<String> {
             &raw_owned
         }
     };
+    encode_png_pixels(raw, w, h, color)
+}
+
+pub(super) fn encode_fast_mask(mask: &image::GrayImage) -> Result<String> {
+    encode_png_pixels(mask.as_raw(), mask.width(), mask.height(), png::ColorType::Grayscale)
+}
+
+fn encode_png_pixels(raw: &[u8], w: u32, h: u32, color: png::ColorType) -> Result<String> {
+    let err = |_| ApiError::new(500, "INVALID_IMAGE", "无法编码输入 PNG");
+    let mut out = Vec::new();
     let mut encoder = png::Encoder::new(&mut out, w, h);
     encoder.set_color(color);
     encoder.set_compression(png::Compression::Fastest);
@@ -133,31 +153,111 @@ pub(super) fn encode_fast_png(image: &DynamicImage) -> Result<String> {
     Ok(B64.encode(out))
 }
 
-pub(super) fn pad_image_gray(source: &DynamicImage, target_w: u32, target_h: u32) -> DynamicImage {
-    let rgba = source.to_rgba8();
+fn encode_hires_input(path: &Path, cancel: &CancellationToken) -> Result<String> {
+    use std::io::Read;
+    let mut file = File::open(path)?;
+    let bytes = usize::try_from(file.metadata()?.len()).map_err(|_| protocol_error())?;
+    let encoded = base64::encoded_len(bytes, true).ok_or_else(protocol_error)?;
+    let mut output = Vec::new();
+    output.try_reserve_exact(encoded).map_err(|_| protocol_error())?;
+    output.resize(encoded, 0);
+    // A non-final chunk contains complete Base64 groups, so no padding can
+    // be emitted before the true end of the file.
+    const CHUNK: usize = 96 * 1024;
+    let mut buffer = vec![0; bytes.clamp(1, CHUNK)];
+    let mut remaining = bytes;
+    let mut written = 0;
+    while remaining != 0 {
+        if cancel.is_cancelled() {
+            return Err(closed());
+        }
+        let count = remaining.min(CHUNK);
+        file.read_exact(&mut buffer[..count])?;
+        written += B64.encode_slice(&buffer[..count], &mut output[written..])
+            .map_err(|_| protocol_error())?;
+        remaining -= count;
+    }
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    if written != encoded || file.read(&mut buffer[..1])? != 0 {
+        return Err(protocol_error());
+    }
+    String::from_utf8(output).map_err(|_| protocol_error())
+}
+
+pub(super) async fn encode_hires_input_file(path: PathBuf, cancel: &CancellationToken) -> Result<String> {
+    let cancel = cancel.clone();
+    // The PNG was already resized and written to disk. Keep only the request
+    // text, and leave other Tokio tasks runnable while preparing its bytes.
+    tokio::task::spawn_blocking(move || encode_hires_input(&path, &cancel))
+        .await
+        .map_err(|_| protocol_error())?
+}
+
+pub(super) fn pad_image_gray(
+    source: DynamicImage,
+    target_w: u32,
+    target_h: u32,
+    cancel: &CancellationToken,
+) -> Result<DynamicImage> {
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    let rgba = source.into_rgba8();
     let (sw, sh) = (rgba.width(), rgba.height());
     let scale = (target_w as f64 / sw as f64).min(target_h as f64 / sh as f64);
     let rw = ((sw as f64 * scale).round() as u32).clamp(1, target_w);
     let rh = ((sh as f64 * scale).round() as u32).clamp(1, target_h);
-    let resized = imageops::resize(&rgba, rw, rh, FilterType::Lanczos3);
+    let resized = if (sw, sh) == (rw, rh) {
+        rgba
+    } else {
+        lanczos::resize_rgba(&rgba, (rw, rh), cancel)?
+    };
     let mut canvas = RgbImage::from_pixel(target_w, target_h, Rgb([127, 127, 127]));
     let ox = (target_w - rw) / 2;
     let oy = (target_h - rh) / 2;
-    for y in 0..rh {
-        for x in 0..rw {
-            let p = resized.get_pixel(x, y);
-            let a = u16::from(p[3]);
-            let inv = 255 - a;
-            let blend = |c: u8| ((u16::from(c) * a + 127 * inv + 127) / 255) as u8;
-            canvas.put_pixel(ox + x, oy + y, Rgb([blend(p[0]), blend(p[1]), blend(p[2])]));
-        }
-    }
-    DynamicImage::ImageRgb8(canvas)
+    // Each source row blends into a distinct destination row. Keep the original
+    // encoded-channel alpha rounding and the untouched gray borders.
+    canvas
+        .as_mut()
+        .par_chunks_exact_mut(target_w as usize * 3)
+        .skip(oy as usize)
+        .zip(resized.as_raw().par_chunks_exact(rw as usize * 4))
+        .with_min_len(16)
+        .try_for_each(|(dst, src)| {
+            if cancel.is_cancelled() {
+                return Err(closed());
+            }
+            for (pixel, p) in dst[ox as usize * 3..]
+                .chunks_exact_mut(3)
+                .zip(src.chunks_exact(4))
+            {
+                let a = u16::from(p[3]);
+                let inv = 255 - a;
+                for (dst, &channel) in pixel.iter_mut().zip(p) {
+                    *dst = ((u16::from(channel) * a + 127 * inv + 127) / 255) as u8;
+                }
+            }
+            Ok(())
+        })?;
+    Ok(DynamicImage::ImageRgb8(canvas))
 }
 
-pub(super) fn fit_image_rgb(source: &DynamicImage, target_w: u32, target_h: u32) -> DynamicImage {
-    let rgb = source.to_rgb8();
+pub(super) fn fit_image_rgb(
+    source: DynamicImage,
+    target_w: u32,
+    target_h: u32,
+    cancel: &CancellationToken,
+) -> Result<DynamicImage> {
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    let rgb = source.into_rgb8();
     let (sw, sh) = (rgb.width(), rgb.height());
+    if (sw, sh) == (target_w, target_h) {
+        return Ok(DynamicImage::ImageRgb8(rgb));
+    }
     let src_ratio = sw as f64 / sh as f64;
     let dst_ratio = target_w as f64 / target_h as f64;
     let (cw, ch, cx, cy) = if src_ratio > dst_ratio {
@@ -167,9 +267,17 @@ pub(super) fn fit_image_rgb(source: &DynamicImage, target_w: u32, target_h: u32)
         let ch = ((sw as f64 / dst_ratio).round() as u32).clamp(1, sh);
         (sw, ch, 0, (sh - ch) / 2)
     };
-    let cropped = imageops::crop_imm(&rgb, cx, cy, cw, ch).to_image();
-    let resized = imageops::resize(&cropped, target_w, target_h, FilterType::Lanczos3);
-    DynamicImage::ImageRgb8(resized)
+    let resized = if (cw, ch) == (sw, sh) {
+        lanczos::resize(&rgb, (target_w, target_h), cancel)?
+    } else {
+        let cropped = imageops::crop_imm(&rgb, cx, cy, cw, ch).to_image();
+        if (cw, ch) == (target_w, target_h) {
+            cropped
+        } else {
+            lanczos::resize(&cropped, (target_w, target_h), cancel)?
+        }
+    };
+    Ok(DynamicImage::ImageRgb8(resized))
 }
 
 pub(super) fn encode_preview_jpeg(encoded_b64: &str) -> Option<String> {
@@ -250,9 +358,32 @@ fn which_executable(name: &Path) -> Option<PathBuf> {
     None
 }
 
+fn stage_native_avi(path: &Path, encoded: &str, cancel: &CancellationToken) -> Result<()> {
+    const INPUT_CHUNK: usize = 256 * 1024; // A whole number of Base64 quartets.
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
+    let mut file = File::create(path)?;
+    let mut buffer = vec![0; INPUT_CHUNK / 4 * 3];
+    let mut chunks = encoded.as_bytes().chunks(INPUT_CHUNK).peekable();
+    while let Some(chunk) = chunks.next() {
+        if cancel.is_cancelled() {
+            return Err(closed());
+        }
+        // Padding is only legal in the final chunk. Treat interior padding
+        // and noncanonical tails the same as the old whole-buffer decoder.
+        let decoder = if chunks.peek().is_some() { &B64_NO_PAD } else { &B64 };
+        let len = decoder.decode_slice(chunk, &mut buffer).map_err(|_| {
+            ApiError::new(502, "INVALID_MODEL_OUTPUT", "原生视频 Base64 编码无效。")
+        })?;
+        file.write_all(&buffer[..len])?;
+    }
+    Ok(())
+}
+
 pub(super) async fn encode_video_clip(
     engine: &Engine,
-    result: &Value,
+    mut result: Value,
     output: &Path,
     expected_frames: u64,
     expected_fps: u64,
@@ -271,22 +402,31 @@ pub(super) async fn encode_video_clip(
             "原生视频帧数、容器或输出位置与请求不符。",
         ));
     }
-    let b64 = result["b64_json"]
-        .as_str()
-        .ok_or_else(|| ApiError::new(502, "INVALID_MODEL_OUTPUT", "原生响应缺少视频数据。"))?;
-    let avi_bytes = B64
-        .decode(b64)
-        .map_err(|_| ApiError::new(502, "INVALID_MODEL_OUTPUT", "原生视频 Base64 编码无效。"))?;
+    let Value::String(b64) = result["b64_json"].take() else {
+        return Err(ApiError::new(502, "INVALID_MODEL_OUTPUT", "原生响应缺少视频数据。"));
+    };
+    drop(result);
     let ffmpeg = resolve_ffmpeg()?;
     let parent = output
         .parent()
         .ok_or_else(|| ApiError::new(500, "NATIVE_VIDEO_ENCODE_FAILED", "无效的输出目录。"))?;
-    let work = tempfile::Builder::new()
+    let work = Arc::new(tempfile::Builder::new()
         .prefix("sd-video-")
-        .tempdir_in(parent)?;
+        .tempdir_in(parent)?);
     let source = work.path().join("frames.avi");
     let encoded = work.path().join("clip.mp4");
-    tokio::fs::write(&source, &avi_bytes).await?;
+    let stage_work = work.clone();
+    let stage_cancel = cancel.clone();
+    // Give blocking staging its own directory lease. Dropping the async
+    // caller cannot delete the scratch tree before the writer closes.
+    tokio::task::spawn_blocking(move || {
+        stage_native_avi(&stage_work.path().join("frames.avi"), &b64, &stage_cancel)
+    })
+    .await
+    .map_err(|_| protocol_error())??;
+    if cancel.is_cancelled() {
+        return Err(closed());
+    }
 
     let log_path = work.path().join("ffmpeg.log");
     let log_file = File::create(&log_path)?;

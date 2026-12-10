@@ -349,6 +349,41 @@ fn replace<T: PartialEq>(current: &mut T, change: Option<T>) -> bool {
         false
     }
 }
+/// Fence a Studio task in the same transaction that acknowledges run cancel.
+/// A task with a committed provider intent must still go through the live
+/// dispatcher, which signals the provider and waits for settlement.
+pub(super) fn cancel_studio_before_submission(
+    c: &Context,
+    principal: &str,
+    request_key: &str,
+    kind: TaskKind,
+    context_field: &str,
+    run_id: &str,
+) -> Result<()> {
+    let task = read(c, principal, None, Some(request_key))?;
+    if task.as_ref().is_some_and(|task| {
+        task.kind != kind
+            || task.provider != "native"
+            || task.metadata.get("context").and_then(|v| v[context_field].as_str()) != Some(run_id)
+            || task.submission_intent_at.is_some()
+            || task.upstream_settled
+    }) {
+        return Ok(());
+    }
+    let at = now();
+    c.db.execute(
+        "INSERT OR IGNORE INTO task_cancel_intents VALUES(?,?,?)",
+        params![principal, request_key, at],
+    )?;
+    if let Some(mut task) = task {
+        task.cancel_requested_at.get_or_insert(at as u64);
+        task.status = TaskStatus::Cancelled;
+        task.upstream_settled = true;
+        write_record(c, task)?;
+    }
+    Ok(())
+}
+
 fn cancel(c: &mut Context, principal: &str, request_key: &str) -> Result<Value> {
     if request_key.is_empty() || request_key.len() > 200 {
         return Err(invalid("Invalid task request key"));
