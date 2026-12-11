@@ -13,6 +13,7 @@ mod retry;
 mod submission;
 mod studio_video;
 mod studio_export;
+pub(crate) mod strategy;
 use providers::Preparation;
 
 use crate::{
