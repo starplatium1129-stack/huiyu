@@ -17,6 +17,9 @@
         <RadioGroupItem v-for="choice in themeChoices" :key="choice.value" :value="choice.value"
           :data-value="choice.value" @focus="selectedTheme = choice.value">{{ choice.label }}</RadioGroupItem>
       </RadioGroupRoot>
+      <p v-if="themeStyle === 'terraria' && selectedTheme === 'daylight'" class="tw:m-0 tw:text-muted">
+        按本机时间：06:00–18:30 日光羊皮纸，其余时间篝火深夜。
+      </p>
     </fieldset>
     <fieldset v-if="themeStyle === 'atelier'" class="appearance-choice-field">
       <legend>画室配色</legend>
@@ -85,17 +88,27 @@ defineProps<{ section: 'appearance' | 'keyboard' }>()
 const { themeMode, themeStyle, themePalette, motionMode, reducedGlass, setThemeMode, setThemeStyle, setThemePalette, setMotionMode, setReducedGlass } = useDesktopPreferences()
 // Select on roving focus so the preference and Tab stop stay aligned even when
 // keyup precedes Reka's deferred click after a short arrow-key press.
-const selectedTheme = computed({ get: () => themeMode.value, set: setThemeMode })
+const selectedTheme = computed({
+  get: () => themeStyle.value !== 'terraria' && themeMode.value === 'daylight' ? 'system' : themeMode.value,
+  set: setThemeMode,
+})
 const selectedStyle = computed({ get: () => themeStyle.value, set: setThemeStyle })
 const selectedPalette = computed({ get: () => themePalette.value, set: setThemePalette })
 const selectedMotion = computed({ get: () => motionMode.value, set: setMotionMode })
 const { available: zoomAvailable, zoom, error: zoomError, setZoom } = useDesktopZoom()
 const zoomId = useId()
-const themeChoices = [
+const studioThemeChoices = [
   { value: 'system', label: '跟随系统' },
   { value: 'light', label: '浅色' },
   { value: 'dark', label: '深色' },
 ] as const
+const pixelThemeChoices = [
+  { value: 'daylight', label: '跟随真实昼夜（自动）' },
+  { value: 'light', label: '日光羊皮纸' },
+  { value: 'dark', label: '篝火深夜' },
+  { value: 'system', label: '跟随系统' },
+] as const
+const themeChoices = computed(() => themeStyle.value === 'terraria' ? pixelThemeChoices : studioThemeChoices)
 const paletteChoices = [
   { value: 'default', label: '暖墨和纸' },
   { value: 'yozakura', label: '夜樱晴空' },

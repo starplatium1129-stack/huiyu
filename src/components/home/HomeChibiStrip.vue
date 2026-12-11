@@ -37,6 +37,10 @@
               <span class="chibi-caption">{{ entry.caption }}</span>
             </span>
           </button>
+          <button v-if="campFeatured === entry.id" class="camp-chibi-bubble" type="button"
+            :aria-label="`听${entry.name}的营地台词`" @click="cycleNote(entry.id)">
+            <span aria-live="polite">{{ campNotes[entry.id][alternateNote ? 1 : 0] }}</span>
+          </button>
         </div>
       </div>
     </div>
@@ -46,9 +50,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import type { CampCharacter } from '@/utils/terrariaCamp'
 import HomeChibiLightbox from './HomeChibiLightbox.vue'
 import { CHIBI_POLAROID_ENTRIES as entries, type ChibiPolaroidEntry } from './chibiPolaroidData'
+
+const props = defineProps<{ campFeatured?: CampCharacter | null }>()
+const alternateNote = ref(false)
+const campNotes = {
+  nene: ['今天的灯还亮着呢。要不要再画一笔？', '嘘，画架背后藏了一颗糖。'],
+  natsume: ['咖啡还温着。下一幕慢慢想就好。', '找到角落这颗豆子了？今晚给你加一杯。'],
+} as const
+watch(() => props.campFeatured, () => { alternateNote.value = false })
+function cycleNote(id: CampCharacter) {
+  if (props.campFeatured === id) alternateNote.value = !alternateNote.value
+}
 
 const lightbox = ref<InstanceType<typeof HomeChibiLightbox> | null>(null)
 
@@ -58,6 +74,19 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
 </script>
 
 <style scoped>
+.camp-chibi-bubble {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-height: 40px;
+  padding: var(--s-2) var(--s-3);
+  margin-block-start: var(--s-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  text-align: start;
+  cursor: pointer;
+}
+
 .home-chibi-section {
   margin-block: var(--s-7);
 }

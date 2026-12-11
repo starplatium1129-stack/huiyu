@@ -45,6 +45,9 @@ function loadInitialState(strict = false): AffectionStoreState {
   return {}
 }
 
+/** Camp counters need only aggregate interaction metadata, never chat text. */
+export function readCompanionAffectionActivity() { return loadInitialState(true) }
+
 function saveState() {
   if (typeof globalThis.localStorage === 'undefined') return false
   try {

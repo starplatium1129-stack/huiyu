@@ -148,7 +148,8 @@
         </div>
       </div>
     </section>
-    <HomeChibiStrip />
+    <HomePixelCamp v-if="showPixelCamp" @featured="campFeatured = $event" />
+    <HomeChibiStrip :camp-featured="showPixelCamp ? campFeatured : null" />
   </article>
 </template>
 
@@ -189,6 +190,13 @@ import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
 import HomeArtJournal from '@/components/home/HomeArtJournal.vue'
 import HomeArtworkCover from '@/components/home/HomeArtworkCover.vue'
 import HomeChibiStrip from '@/components/home/HomeChibiStrip.vue'
+import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
+import type { CampCharacter } from '@/utils/terrariaCamp'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
+const HomePixelCamp = defineAsyncComponent(() => import('@/components/home/HomePixelCamp.vue'))
+const { themeStyle } = useDesktopPreferences()
+const campFeatured = ref<CampCharacter | null>(null)
+const showPixelCamp = computed(() => themeStyle.value === 'terraria' && isLocalStudioHost())
 import StudioActionLink from '@/components/ui/StudioActionLink.vue'
 import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
