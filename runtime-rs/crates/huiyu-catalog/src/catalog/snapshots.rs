@@ -1,3 +1,4 @@
+mod packed;
 mod publication;
 
 use super::*;
@@ -45,7 +46,13 @@ impl Scope {
         !self.characters.is_empty() || !self.records.is_empty()
     }
 }
+pub(super) fn same_packed_bytes(left: &Path, right: &Path) -> bool {
+    packed::same_bytes(left, right)
+}
 pub(super) fn read(directory: &Path) -> Result<(Vec<Record>, Vec<Record>)> {
+    if let Some(db) = packed::open(directory)? {
+        return packed::read(&db);
+    }
     read_snapshot(directory, None)
 }
 fn read_snapshot(
@@ -123,10 +130,18 @@ impl Catalog {
         keys: &[[String; 2]],
     ) -> Result<bool> {
         let transaction = self.connection.unchecked_transaction()?;
+        let bundled = packed::open(directory)?;
         for [kind, id] in keys {
             validation::key(kind, id)?;
-            let path = directory.join(snapshot_name(kind, id));
-            let expected: Record = serde_json::from_reader(std::fs::File::open(path)?)?;
+            let expected: Record = if let Some(db) = &bundled {
+                let Some(record) = packed::find(db, kind, id)? else {
+                    return Ok(false);
+                };
+                record
+            } else {
+                let path = directory.join(snapshot_name(kind, id));
+                serde_json::from_reader(std::fs::File::open(path)?)?
+            };
             if expected.kind != *kind
                 || expected.id != *id
                 || self.get(kind, id)?.data != expected.data

@@ -80,10 +80,7 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
                     .runtime_root
                     .join("content/catalog.identity.json")
                     .is_file()
-                && !config
-                    .content_root()
-                    .join("data/catalog/manifest.json")
-                    .is_file()
+                && !huiyu_core::config::has_catalog_snapshot(&config.content_root().join("data/catalog"))
             {
                 return Ok(None);
             }

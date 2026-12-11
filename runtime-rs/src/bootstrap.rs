@@ -224,7 +224,7 @@ fn run(config: &Config, cancel: &CancellationToken, packaged: bool) -> Result<Va
         return Ok(result);
     }
     for name in ["scenes", "popular", "blueprints", "tags", "references"] {
-        if options.root.join("data/catalog/manifest.json").is_file()
+        if huiyu_core::config::has_catalog_snapshot(&options.root.join("data/catalog"))
             && ["scenes", "popular", "blueprints", "tags"].contains(&name)
         {
             result[name] = json!({"rebuilt":false,"source":"catalog-snapshot"});

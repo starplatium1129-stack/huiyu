@@ -1,5 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { gzipSync, gunzipSync } from 'node:zlib';
+import { resolveSafe } from './delivery-paths.ts';
+
+export const CATALOG_PACK = 'data/catalog/seed.sqlite';
+export const LEGACY_CATALOG_MANIFEST = 'data/catalog/manifest.json';
+const require = createRequire(import.meta.url);
+const openSqlite = () => (require('node:sqlite') as typeof import('node:sqlite')).DatabaseSync;
+const APPLICATION_ID = 0x48594353; // HYCS
+const MAX_RECORD_BYTES = 4 * 1024 * 1024;
+const MAX_MANIFEST_BYTES = 8 * 1024 * 1024;
+const MAX_RECORDS = 50_000;
+const MAX_PACK_BYTES = 64 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 128 * 1024 * 1024;
+
+const KINDS = new Set(['character', 'outfit', 'scene', 'blueprint', 'document']);
 type RecordRow = { kind: string; id: string; revision: number; sortOrder: number; createdAt: string | null; updatedAt: string | null; data: any };
 function canonical(value: any): string {
   return JSON.stringify(value, (_key, item) => item && typeof item === 'object' && !Array.isArray(item)
@@ -18,7 +35,12 @@ function isSlimResourceGateway(root: string): boolean {
 }
 /** Build/review reads committed snapshots. Runtime editing uses the native record service. */
 function read(root: string): RecordRow[] | null {
-  const records = readDirectory(path.join(root, 'data/catalog'));
+  return readValidatedSnapshot(root)?.records ?? null;
+}
+
+export function readValidatedSnapshot(root: string) {
+  const snapshot = readSnapshot(root);
+  const records = snapshot?.records;
   const policyFile = path.join(root, 'data/prompt-pinned-scenes.json');
   if (records && fs.existsSync(policyFile)) {
     const pinned = records.find(record => record.kind === 'document' && record.id === 'prompt-pinned-scenes');
@@ -48,23 +70,112 @@ function read(root: string): RecordRow[] | null {
       throw Error(`CATALOG_PORTRAIT_MISSING: ${record.id} 指向不存在的立绘 ${image}；请补齐素材或使用 portrait-pending.svg。`);
     }
   }
-  return records;
+  return snapshot;
 }
-function readDirectory(directory: string): RecordRow[] | null {
+function snapshotName(kind: string, id: string) {
+  const label = Array.from(id).slice(0, 120).map(ch => /^[a-z0-9_-]$/i.test(ch) ? ch : '-').join('');
+  const suffix = createHash('sha256').update(id).digest('hex').slice(0, 12);
+  return `${kind}/${label}-${suffix}.json`;
+}
+
+function validRecord(record: RecordRow): boolean {
+  return KINDS.has(record?.kind) && typeof record.id === 'string' && record.id.length > 0
+    && Number.isSafeInteger(record.revision) && record.revision > 0 && Number.isSafeInteger(record.sortOrder);
+}
+
+function readDirectory(directory: string, packed?: { manifest: Buffer; raw: Map<string, Buffer> }) {
   const manifestFile = path.join(directory, 'manifest.json');
   if (!fs.existsSync(manifestFile)) return null;
-  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
-  if (manifest.version !== 1 || !Array.isArray(manifest.files)) throw Error('Catalog snapshot manifest is invalid');
+  const manifest = JSON.parse(packed ? packed.manifest.toString('utf8') : fs.readFileSync(manifestFile, 'utf8'));
+  if (manifest.version !== 1 || !Array.isArray(manifest.files) || manifest.files.length > MAX_RECORDS) throw Error('Catalog snapshot manifest is invalid');
   const seen = new Set<string>();
-  return manifest.files.map((file: unknown) => {
+  const records = manifest.files.map((file: unknown) => {
     if (typeof file !== 'string' || !file.endsWith('.json') || file.includes('\\') || file.includes(':') || file.split('/').some(p => !p || p.startsWith('.'))) throw Error('Catalog snapshot path is invalid');
     const resolved = path.resolve(directory, file);
     if (!resolved.startsWith(path.resolve(directory) + path.sep)) throw Error('Catalog snapshot path escapes its directory');
-    const record: RecordRow = JSON.parse(fs.readFileSync(resolved, 'utf8'));
-    if (!['character', 'outfit', 'scene', 'blueprint', 'document'].includes(record.kind) || !record.id || !Number.isSafeInteger(record.revision) || !Number.isSafeInteger(record.sortOrder) || seen.has(record.kind + ':' + record.id)) throw Error('Catalog record key/revision is invalid');
+    const raw = fs.readFileSync(packed ? resolveSafe(directory, file) : resolved);
+    const record: RecordRow = JSON.parse(raw.toString('utf8'));
+    if (!validRecord(record) || seen.has(record.kind + ':' + record.id)) throw Error('Catalog record key/revision is invalid');
     seen.add(record.kind + ':' + record.id);
+    if (packed) {
+      if (file !== snapshotName(record.kind, record.id)) throw Error('Catalog seed filename does not match record key');
+      packed.raw.set(record.kind + ':' + record.id, raw);
+    }
     return record;
   }).sort((a: RecordRow, b: RecordRow) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
+  return { records, retired: (manifest.retired ?? []) as RecordRow[] };
+}
+
+export function readSnapshot(root: string): { records: RecordRow[]; retired: RecordRow[] } | null {
+  const file = path.join(root, CATALOG_PACK);
+  const info = fs.lstatSync(file, { throwIfNoEntry: false });
+  if (!info) return readDirectory(path.join(root, 'data/catalog'));
+  if (!info.isFile() || info.size > MAX_PACK_BYTES) throw Error('Catalog seed pack is not a bounded regular file');
+  const DatabaseSync = openSqlite();
+  const db = new DatabaseSync(resolveSafe(root, CATALOG_PACK), { readOnly: true });
+  try {
+    db.exec('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON;');
+    if (db.prepare('PRAGMA application_id').get()?.application_id !== APPLICATION_ID || db.prepare('PRAGMA user_version').get()?.user_version !== 1) {
+      throw Error('Unsupported catalog seed pack');
+    }
+    const blob = db.prepare('SELECT manifest FROM seed_metadata WHERE id = 1').get()?.manifest;
+    if (!(blob instanceof Uint8Array)) throw Error('Catalog seed manifest is missing');
+    const manifest = JSON.parse(gunzipSync(blob, { maxOutputLength: MAX_MANIFEST_BYTES }).toString('utf8'));
+    if (manifest.version !== 1 || !Array.isArray(manifest.files) || !Array.isArray(manifest.retired ?? [])) throw Error('Catalog seed manifest is invalid');
+    const names = new Set(manifest.files);
+    if (!names.size || names.size !== manifest.files.length || names.size + (manifest.retired?.length ?? 0) > MAX_RECORDS) throw Error('Catalog seed manifest contains an invalid record count');
+    const records: RecordRow[] = [];
+    const seen = new Set<string>();
+    let total = 0;
+    for (const row of db.prepare('SELECT kind, id, record FROM seed_records').iterate()) {
+      if (records.length >= MAX_RECORDS || !(row.record instanceof Uint8Array)) throw Error('Invalid catalog seed record count or kind');
+      const data = gunzipSync(row.record, { maxOutputLength: MAX_RECORD_BYTES });
+      total += data.length;
+      if (total > MAX_TOTAL_BYTES) throw Error('Catalog seed records exceed the decoded size limit');
+      const record: RecordRow = JSON.parse(data.toString('utf8'));
+      if (!validRecord(record) || record.kind !== row.kind || record.id !== row.id || !names.delete(snapshotName(record.kind, record.id))) throw Error('Catalog seed key mismatch');
+      seen.add(record.kind + ':' + record.id);
+      records.push(record);
+    }
+    if (names.size) throw Error('Catalog seed record count disagrees with manifest');
+    for (const record of manifest.retired ?? []) {
+      const key = record?.kind + ':' + record?.id;
+      if (!validRecord(record) || seen.has(key)) throw Error('Invalid retired catalog record');
+      seen.add(key);
+    }
+    return { records: records.sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id)), retired: manifest.retired ?? [] };
+  } finally { db.close(); }
+}
+
+// Use the original record/manifest bytes so string formatting or JSON number
+// representations cannot drift across a packaging round trip.
+export function writeCatalogPack(root: string, destination: string, expected: RecordRow[]) {
+  const raw = new Map<string, Buffer>();
+  const manifest = fs.readFileSync(resolveSafe(root, LEGACY_CATALOG_MANIFEST));
+  if (manifest.length > MAX_MANIFEST_BYTES) throw Error('Catalog seed manifest is too large');
+  const source = readDirectory(path.join(root, 'data/catalog'), { raw, manifest });
+  if (!source?.records.length || canonical(source.records) !== canonical(expected)
+    || !Array.isArray(source.retired) || source.records.length + source.retired.length > MAX_RECORDS) throw Error('Catalog snapshot changed while staging');
+  let total = 0;
+  for (const value of raw.values()) {
+    total += value.length;
+    if (value.length > MAX_RECORD_BYTES || total > MAX_TOTAL_BYTES) throw Error('Catalog seed exceeds the decoded size limit');
+  }
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.closeSync(fs.openSync(destination, 'wx'));
+  const DatabaseSync = openSqlite();
+  const db = new DatabaseSync(destination);
+  try {
+    db.exec(`PRAGMA page_size=16384; PRAGMA application_id=${APPLICATION_ID}; PRAGMA user_version=1; PRAGMA journal_mode=DELETE;
+      CREATE TABLE seed_metadata(id INTEGER PRIMARY KEY CHECK(id=1), manifest BLOB NOT NULL) STRICT;
+      CREATE TABLE seed_records(kind TEXT NOT NULL, id TEXT NOT NULL, record BLOB NOT NULL, PRIMARY KEY(kind,id)) STRICT;
+      BEGIN;`);
+    db.prepare('INSERT INTO seed_metadata VALUES(1, ?)').run(gzipSync(manifest, { level: 3 }));
+    const insert = db.prepare('INSERT INTO seed_records VALUES(?, ?, ?)');
+    for (const record of source.records) insert.run(record.kind, record.id, gzipSync(raw.get(record.kind + ':' + record.id)!, { level: 3 }));
+    db.exec('COMMIT');
+  } finally { db.close(); }
+  if (fs.statSync(destination).size > MAX_PACK_BYTES) throw Error('Catalog seed pack exceeds the file size limit');
 }
 function views(records: RecordRow[]) {
   const documents: Record<string, RecordRow['data']> = {};
@@ -100,6 +211,6 @@ function views(records: RecordRow[]) {
   return { characters: profiles, popular, scenes, blueprints, documents };
 }
 function assertLegacyWrite(root: string) {
-  if ([path.join(root, 'data/catalog/manifest.json'), path.join(root, 'catalog.identity.json'), path.join(root, 'runtime/content/catalog.identity.json')].some(file => fs.existsSync(file))) throw Error('内容已迁入记录库；请使用场景管理或 content:catalog patch/import，保存后显式 export 项目快照。旧聚合/分片不能回写为主库。');
+  if ([path.join(root, LEGACY_CATALOG_MANIFEST), path.join(root, CATALOG_PACK), path.join(root, 'catalog.identity.json'), path.join(root, 'runtime/content/catalog.identity.json')].some(file => fs.existsSync(file))) throw Error('内容已迁入记录库；请使用场景管理或 content:catalog patch/import，保存后显式 export 项目快照。旧聚合/分片不能回写为主库。');
 }
 export { read, views, assertLegacyWrite };

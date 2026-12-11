@@ -49,7 +49,7 @@ function includeData(parts: string[], file: string, catalogSnapshot = false, ent
   if(catalogSnapshot&&parts.length===1&&/\.(?:br|gz)$/i.test(parts[0])&&CATALOG_PROJECTED_DATA.has(parts[0].replace(/\.(?:br|gz)$/i,'')))return false;
   // Current installs seed SQLite from the validated snapshot. Legacy shards
   // remain available to old source workspaces, never as a second bundled seed.
-  if(catalogSnapshot&&['blueprints','popular','scenes'].includes(parts[0]))return false;
+  if(catalogSnapshot&&['catalog','blueprints','popular','scenes'].includes(parts[0]))return false;
   // Nested shards are read locally; HTTP only exposes the named root products.
   // Their precompressed copies have no desktop consumer.
   if (DATA_SHARDS.has(parts[0])) {
@@ -332,6 +332,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       execFileSync(process.execPath, [path.join(import.meta.dirname, 'desktop-resource-profile.ts'), root, gateway, profile], { windowsHide: true, stdio: 'pipe' });
     }
     if (catalogRows) {
+      await timeDesktopBuild('compact catalog seed', () => catalog.writeCatalogPack(root, path.join(generated, catalog.CATALOG_PACK), catalogRows));
       const count = await timeDesktopBuild('remote scene recipes', () =>
         stageRemoteSceneRecipes(root, generated, catalogRows, local, logger));
       logger(`[stage] 远程场景配方 ${count} 条`);

@@ -117,13 +117,13 @@ function isLocalBuild(app: string) {
 
 /** Called by deployment after the desktop has drained, using the installed payload. */
 function updateCatalog(app: string, runtime: string, adopt = false) {
-  const records = snapshot.read(app);
-  if (!records) throw Error('CATALOG_SNAPSHOT_MISSING: 安装包缺少内容快照，请重新构建；不能宣称人物已更新。');
+  const source = snapshot.readValidatedSnapshot(app);
+  if (!source) throw Error('CATALOG_SNAPSHOT_MISSING: 安装包缺少内容快照，请重新构建；不能宣称人物已更新。');
   // A new profile must be initialized by the desktop's atomic full-data seed,
   // not by opening SQLite before its reference/index files have been copied.
   if (!fs.existsSync(path.join(runtime, 'content'))) return { changed: 0, firstLaunch: true };
-  const manifest = JSON.parse(fs.readFileSync(path.join(app, 'data/catalog/manifest.json'), 'utf8'));
-  const bundled = JSON.stringify({ version: 1, records, retired: manifest.retired || [] });
+  const { records } = source;
+  const bundled = JSON.stringify({ version: 1, records, retired: source.retired });
   const content = path.join(runtime, 'content');
   const run = (command: string, args: string[] = [], source = content) => {
     const result = JSON.parse(execFileSync(path.join(app, 'huiyu-runtime.exe'),
