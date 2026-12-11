@@ -318,6 +318,7 @@ export function useVoice(options: {
     destroy,
     playMessage: engine.playMessage,
     hasAudio: engine.hasAudio,
+    cachedAudio: engine.cachedAudio,
     clearMessages: engine.clearMessages,
     setVolume: engine.setVolume,
   }
