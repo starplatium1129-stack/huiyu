@@ -2,10 +2,9 @@ import { onScopeDispose, watch, type Ref } from 'vue'
 import { useVideoStore, type VideoDraftPayload, type VideoReferenceImage } from '@/stores/videoStore'
 import type { H3StepChoice, VideoAttention, VideoDefaults, VideoDriver, VideoMode, WanResolution } from '@/api/videoApi'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
-import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { tempResultOwner } from '@/utils/tempResult'
 import { VIDEO_DRAFT_KEY } from '@/utils/storageKeys'
-import { registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
+import { ownsVideoDraft, registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
 import type { VideoPromptDrafts } from '../../../types/videoPrompt'
 
 /** Editable frame references and parameters; admission belongs to useVideoRequest. */
@@ -49,12 +48,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
   }, { flush: 'sync' })
 
   function checkOwner() {
-    if (sameTempResultOwner(owner)) return
-    const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
-    // A disconnect keeps the logical draft owner. The existing profile outbox
-    // decides whether it can save now; no old IDs are moved to a new workspace.
-    if (owner.kind === 'workspace' && workspace?.workspaceId === owner.workspaceId
-      && workspace.principalId === owner.principalId) return
+    if (ownsVideoDraft(owner)) return
     throw new Error('视频所属资料已变化，请回到原工作区保存')
   }
 

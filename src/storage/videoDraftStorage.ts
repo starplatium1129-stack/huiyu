@@ -2,6 +2,7 @@ import { ref } from 'vue'
 import { profileDraftStorage, writeProfileDraft, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { decodeVideoDraft } from './videoDraftCodec'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { sameTempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 
 interface PendingVideoDraft {
   receipt?: ProfileWriteReceipt
@@ -13,6 +14,14 @@ function owner() {
   const bootstrap = getDesktopRuntime().bootstrap
   const workspace = bootstrap?.runtime?.workspace
   return JSON.stringify([location.origin, bootstrap?.sourceProfileId, workspace?.workspaceId, workspace?.principalId])
+}
+
+/** A disconnect may keep the same logical workspace; the outbox decides whether it can save. */
+export function ownsVideoDraft(source: TempResultOwner) {
+  if (sameTempResultOwner(source)) return true
+  const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
+  return source.kind === 'workspace' && workspace?.workspaceId === source.workspaceId
+    && workspace.principalId === source.principalId
 }
 
 /** Admit a pending debounce before a native/profile close can discard it. */
