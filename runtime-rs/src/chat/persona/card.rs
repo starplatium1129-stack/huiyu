@@ -167,7 +167,7 @@ pub(in crate::chat) fn match_lore(
 ) -> Vec<LoreMatch> {
     let scan_depth = card_book
         .and_then(|b| b.scan_depth)
-        .unwrap_or(12)
+        .unwrap_or(4)
         .clamp(1, 40)
         .min(HISTORY_LIMIT.max(12));
     let base_text = body["messages"]
@@ -175,7 +175,9 @@ pub(in crate::chat) fn match_lore(
         .into_iter()
         .flatten()
         .rev()
-        .filter(|m| matches!(m["role"].as_str(), Some("user" | "assistant")))
+        .filter(|m| {
+            matches!(m["role"].as_str(), Some("user" | "assistant")) && m.get("tool_calls").is_none()
+        })
         .take(scan_depth)
         .flat_map(|m| {
             let content = &m["content"];
@@ -226,6 +228,8 @@ pub(in crate::chat) fn match_lore(
     let mut scan_text = base_text;
     let mut selected_indices: Vec<usize> = Vec::new();
     let mut seen: HashSet<usize> = HashSet::new();
+    let mut seen_titles = HashSet::new();
+    let mut seen_text = HashSet::new();
 
     for _round in 0..max_rounds {
         let folded = scan_text.to_lowercase();
@@ -235,10 +239,21 @@ pub(in crate::chat) fn match_lore(
                 continue;
             }
             if entry_matches(entry, &scan_text, &folded) {
-                let size = length(entry.content.trim());
+                let content = entry.content.trim();
+                let explicit_title = entry.comment.trim().to_lowercase();
+                if seen_text.contains(content)
+                    || (!explicit_title.is_empty() && seen_titles.contains(&explicit_title))
+                {
+                    continue;
+                }
+                let size = length(content);
                 if size <= remaining {
                     remaining -= size;
                     seen.insert(idx);
+                    seen_text.insert(content);
+                    if !explicit_title.is_empty() {
+                        seen_titles.insert(explicit_title);
+                    }
                     selected_indices.push(idx);
                     if recursive {
                         newly_added.push('\n');
@@ -278,5 +293,31 @@ pub(super) fn builtin(character: &str) -> Option<&'static CardData> {
         "nene" => Some(&NENE.data),
         "natsume" => Some(&NATSUME.data),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod anti_repetition_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn implicit_scan_depth_four_and_matching_lore_deduplication() {
+        let entries = json!([
+            {"keys":["old"],"comment":"past","content":"old cue"},
+            {"keys":["forest"],"comment":"Place","content":"new cue","insertion_order":1},
+            {"keys":["forest"],"comment":"place","content":"same title","insertion_order":2},
+            {"keys":["forest"],"comment":"Different","content":"new cue","insertion_order":3}
+        ]);
+        let ctx = json!({"messages":[
+            {"role":"user","content":"old"}, {"role":"assistant","content":"one"},
+            {"role":"user","content":"two"}, {"role":"assistant","content":"three"},
+            {"role":"user","content":"forest"}
+        ]});
+        let default_book: Lorebook = serde_json::from_value(json!({"entries":entries})).unwrap();
+        let selected = match_lore(Some(&default_book), None, &ctx);
+        assert_eq!(selected.iter().map(|l|l.content.as_str()).collect::<Vec<_>>(), ["new cue"]);
+        let wide: Lorebook = serde_json::from_value(json!({"scan_depth": 5, "entries":entries})).unwrap();
+        assert!(match_lore(Some(&wide), None, &ctx).iter().any(|l| l.content == "old cue"));
     }
 }

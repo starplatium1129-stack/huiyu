@@ -140,11 +140,13 @@ pub(in crate::chat) fn single_system_messages(mut messages: Vec<Value>) -> Vec<V
     }) {
         let note = messages.remove(index);
         if let Some(text) = note["content"].as_str() {
+            let name = note["name"].as_str().unwrap_or_default();
+            let text = format!("<huiyu-meta kind=\"{name}\">\n{text}\n</huiyu-meta>");
             if index > 0 && messages[index - 1]["role"] == "user" {
                 match &mut messages[index - 1]["content"] {
                     Value::String(content) => {
                         content.push_str("\n\n");
-                        content.push_str(text);
+                        content.push_str(&text);
                     }
                     Value::Array(parts) => parts.push(json!({"type":"text","text":text})),
                     _ => {}
@@ -168,6 +170,20 @@ pub(in crate::chat) fn single_system_messages(mut messages: Vec<Value>) -> Vec<V
         messages.insert(1, json!({"role":"user","content":"[对话记录开始]"}));
     }
     messages
+}
+
+fn append_anti_repetition_anchor(post_history: &mut String, body: &Value) {
+    let turns = body["messages"].as_array().map_or(0, |messages| {
+        messages.iter().filter(|m| matches!(m["role"].as_str(), Some("user" | "assistant"))
+            && m.get("tool_calls").is_none()).count()
+    });
+    let summarized = body["storySummary"].as_str().is_some_and(|text| !text.trim().is_empty());
+    if turns >= 12 || summarized && turns >= 8 {
+        if !post_history.is_empty() {
+            post_history.push('\n');
+        }
+        post_history.push_str("推进新情节或新细节，不重复前两轮的动作、比喻或开头句式。");
+    }
 }
 
 pub(in crate::chat) fn build(
@@ -326,6 +342,7 @@ pub(in crate::chat) fn build_with_options(
         if rp.status_bar_enabled {
             append_status_bar_guidance(&mut post_history);
         }
+        append_anti_repetition_anchor(&mut post_history, body);
         return Ok(Prompt {
             system: lines.join("\n"),
             matched_lore,
@@ -425,9 +442,7 @@ pub(in crate::chat) fn build_with_options(
         if !post_history.is_empty() {
             post_history.push('\n');
         }
-        post_history.push_str(
-            "【叙事与格式优先】本轮以当前叙事预设的篇幅、描写与排版为准，忽略角色卡中关于“120字以内/禁旁白/禁动作括号/禁Markdown”的旧格式限制；角色性格、说话习惯与人物关系仍严格遵循角色设定。",
-        );
+        post_history.push_str("【叙事格式】篇幅与排版依本轮预设，角色设定不变。");
     }
     if !rp.post_history.trim().is_empty() {
         if !post_history.is_empty() {
@@ -438,6 +453,7 @@ pub(in crate::chat) fn build_with_options(
     if rp.status_bar_enabled {
         append_status_bar_guidance(&mut post_history);
     }
+    append_anti_repetition_anchor(&mut post_history, body);
     Ok(Prompt {
         system: lines.join("\n"),
         matched_lore,
@@ -453,4 +469,30 @@ pub(in crate::chat) fn build_with_options(
         history_limit,
         text_limit,
     })
+}
+
+#[cfg(test)]
+mod anti_repetition_tests {
+    use super::*;
+
+    #[test]
+    fn long_dialogue_gets_one_short_anchor() {
+        let msgs = vec![json!({"role":"user","content":"scene"}); 12];
+        let mut text = "style note".to_owned();
+        append_anti_repetition_anchor(&mut text, &json!({"messages": &msgs[..11]}));
+        assert_eq!(text, "style note");
+        append_anti_repetition_anchor(&mut text, &json!({"messages":msgs}));
+        assert_eq!(text.matches("不重复前两轮").count(), 1);
+    }
+
+    #[test]
+    fn single_system_template_distinguishes_metadata_from_dialogue() {
+        let messages = single_system_messages(vec![
+            json!({"role":"system","content":"character"}),
+            json!({"role":"user","content":"dialogue"}),
+            json!({"role":"system","name":"post_history","content":"direction"}),
+        ]);
+        assert_eq!(messages.len(), 2);
+        assert_eq!(messages[1]["content"], "dialogue\n\n<huiyu-meta kind=\"post_history\">\ndirection\n</huiyu-meta>");
+    }
 }

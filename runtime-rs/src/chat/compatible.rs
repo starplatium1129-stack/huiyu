@@ -124,8 +124,25 @@ pub(super) async fn prepare(
         japanese_voice,
     })
 }
+// A cloud model may share a name, but cannot receive local sampler extensions.
+fn supports_dry(api: &Api) -> bool {
+    api.model == "huiyu-local"
+        && api.pathname == "/v1/chat/completions"
+        && url::Url::parse(&api.base_url).is_ok_and(|url| match url.host() {
+            Some(url::Host::Ipv4(ip)) => ip.is_loopback(),
+            Some(url::Host::Ipv6(ip)) => ip.is_loopback(),
+            Some(url::Host::Domain("localhost")) => true,
+            _ => false,
+        })
+}
+
 pub(super) fn payload(input: Input, api: &Api) -> Value {
     let mut value = json!({"model":api.model,"stream":true});
+    if supports_dry(api)
+        && let Some(dry_multiplier) = input.sampling.dry_multiplier
+    {
+        value["dry_multiplier"] = json!(dry_multiplier);
+    }
     value["messages"] = Value::Array(if api.vendor == "openai" {
         input.messages
     } else {
@@ -490,4 +507,30 @@ pub(super) fn response_error(value: &Value, vendor: &str) -> Option<Error> {
         error,
         "API 回复中断",
     ))
+}
+
+#[cfg(test)]
+mod dry_tests {
+    use super::*;
+    #[test]
+    fn dry_is_restricted_to_the_intended_local_endpoint() {
+        let mut api = Api {
+            base_url: "http://127.0.0.1:8070".into(), pathname: "/v1/chat/completions".into(),
+            model: "huiyu-local".into(), key: String::new(), vendor: "compatible".into(),
+        };
+        assert!(supports_dry(&api));
+        for (vendor, url) in [
+            ("openai", "https://api.openai.com"),
+            ("gemini", "https://generativelanguage.googleapis.com"),
+            ("deepseek", "https://api.deepseek.com"),
+            ("compatible", "https://example.org"),
+        ] {
+            api.base_url = url.into();
+            api.vendor = vendor.into();
+            assert!(!supports_dry(&api));
+        }
+        api.base_url = "http://[::1]:8070".into();
+        api.pathname = "/wrong".into();
+        assert!(!supports_dry(&api));
+    }
 }

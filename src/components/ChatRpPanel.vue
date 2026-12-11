@@ -247,6 +247,11 @@
               <input type="number" class="input" min="-2" max="2" step="0.05" placeholder="默认"
                 :value="rpState.sampling.presencePenalty ?? ''" @change="onSamplingChange('presencePenalty', $event)" />
             </label>
+            <label>
+              <span>DRY Multiplier (0–4，仅本地 llama.cpp)</span>
+              <input type="number" class="input" min="0" max="4" step="0.05" placeholder="默认"
+                :value="rpState.sampling.dryMultiplier ?? ''" @change="onSamplingChange('dryMultiplier', $event)" />
+            </label>
           </div>
           <div class="rp-form-actions">
             <button type="button" class="btn btn-ghost btn-sm" @click="rp.resetSampling()">恢复全部默认</button>

@@ -6,6 +6,7 @@ import { CHAT_STORY_SUMMARY_KEY } from './storageKeys'
 interface StorySummaryEntry {
   text: string
   summarizedThroughMid: string
+  coverageVerified?: true
   autoEnabled: boolean
   updatedAt: number
 }
@@ -31,7 +32,10 @@ function loadStore(): StorySummaryStore {
       const row = val as Record<string, unknown>
       byKey[key] = {
         text: typeof row.text === 'string' ? row.text.slice(0, 3000) : '',
-        summarizedThroughMid: typeof row.summarizedThroughMid === 'string' ? row.summarizedThroughMid.slice(0, 160) : '',
+        // Legacy editions stamped handwritten notes and truncated batches.
+        summarizedThroughMid: row.coverageVerified === true && typeof row.summarizedThroughMid === 'string'
+          ? row.summarizedThroughMid.slice(0, 160) : '',
+        ...(row.coverageVerified === true ? { coverageVerified: true } : {}),
         autoEnabled: row.autoEnabled === true,
         updatedAt: Number.isFinite(Number(row.updatedAt)) ? Number(row.updatedAt) : 0,
       }
@@ -69,9 +73,15 @@ export function saveStorySummary(
     autoEnabled: false,
     updatedAt: 0,
   }
+  const text = (patch.text !== undefined ? patch.text : prev.text).trim().slice(0, 3000)
+  const covered = text && (patch.coverageVerified === true
+    ? patch.summarizedThroughMid
+    : patch.summarizedThroughMid === undefined && text === prev.text && 'coverageVerified' in prev && prev.coverageVerified
+      ? prev.summarizedThroughMid : '')
   const next: StorySummaryEntry = {
-    text: (patch.text !== undefined ? patch.text : prev.text).trim().slice(0, 3000),
-    summarizedThroughMid: patch.summarizedThroughMid !== undefined ? patch.summarizedThroughMid : prev.summarizedThroughMid,
+    text,
+    summarizedThroughMid: covered || '',
+    ...(covered ? { coverageVerified: true } : {}),
     autoEnabled: patch.autoEnabled !== undefined ? patch.autoEnabled : prev.autoEnabled,
     updatedAt: patch.updatedAt !== undefined ? patch.updatedAt : Date.now(),
   }
@@ -86,6 +96,15 @@ export function clearStorySummary(characterId: string, branchId: string): void {
     summarizedThroughMid: '',
     updatedAt: 0,
   })
+}
+
+/** A wording note may survive an edit, but no longer covers the edited prefix. */
+export function invalidateStorySummaryCoverage(
+  characterId: string, branchId: string, before: readonly Pick<ChatMessage, 'mid'>[], firstChangedIndex: number,
+) {
+  const entry = getStorySummary(characterId, branchId)
+  const covered = entry.summarizedThroughMid ? before.findIndex(m => m.mid === entry.summarizedThroughMid) : -1
+  if (covered >= firstChangedIndex) saveStorySummary(characterId, branchId, { summarizedThroughMid: '' })
 }
 
 export async function requestStorySummary(params: {
@@ -135,5 +154,7 @@ export async function requestStorySummary(params: {
         : `摘要生成失败（HTTP ${response.status}）`
     throw new Error(msg)
   }
-  return payload.summary.trim().slice(0, 3000)
+  const summary = payload.summary.trim().slice(0, 3000)
+  if (!summary) throw new Error('摘要没有返回文字，原进度未变。')
+  return summary
 }
