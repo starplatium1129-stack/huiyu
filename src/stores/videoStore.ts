@@ -1,6 +1,8 @@
-import { profileDraftStorage as sessionStorage } from '../platform/web/profileStorage.ts'
+import { profileDraftStorage as sessionStorage, writeProfileDraft } from '../platform/web/profileStorage.ts'
 import { computed, ref } from 'vue'
 import { videoDraftCodec as codec } from '@/storage/videoDraftCodec'
+import type { ProfileWriteReceipt } from '@/platform/web/profileWriteReceipt'
+import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { createVideoDraftStorage } from '@/storage/videoDraftStorage'
 import type { FirstFrameRequest } from '@/types/generation'
 import { defineStore } from 'pinia'
@@ -201,13 +203,26 @@ export const useVideoStore = defineStore('videoStudio', () => {
     return true
   }
 
-  /** 视频页一次性消费：取走并清除。 */
-  function consumeImageCtx(expected: VideoCtxPayload): VideoCtxPayload | null {
-    const ctx = pendingImageCtx.value
-    if (!ctx || ctx !== expected) return null
-    try { sessionStorage.removeItem(IMAGE_CTX_KEY) } catch { return null }
-    pendingImageCtx.value = null
-    return ctx
+  let imageConsumption: { ctx: VideoCtxPayload; owner: TempResultOwner; receipt: ProfileWriteReceipt } | undefined
+
+  /** Keep the inbox and original clear receipt until the already-saved draft's handoff is acknowledged. */
+  async function consumeImageCtx(expected: VideoCtxPayload): Promise<boolean> {
+    if (pendingImageCtx.value !== expected) return false
+    if (imageConsumption?.ctx === expected && !sameTempResultOwner(imageConsumption.owner)) return false
+    try {
+      if (imageConsumption?.ctx !== expected) {
+        const owner = tempResultOwner()
+        imageConsumption = { ctx: expected, owner, receipt: writeProfileDraft(IMAGE_CTX_KEY, null) }
+      }
+      const consumption = imageConsumption
+      await consumption.receipt.confirm()
+      if (!sameTempResultOwner(consumption.owner)) return false
+      if (imageConsumption === consumption) {
+        imageConsumption = undefined
+        if (pendingImageCtx.value === expected) pendingImageCtx.value = null
+      }
+      return true
+    } catch { return false }
   }
 
   // ── 分镜短片批量交接 ──
