@@ -19,6 +19,7 @@
     <AppearanceHost />
     <TaskCenter v-if="!isCompanion" />
     <GlobalSearch v-if="!isCompanion" />
+    <DirectorCommandHost v-if="!isCompanion" />
   </TooltipProvider>
 </template>
 
@@ -43,6 +44,7 @@ import { startupProfilePending } from '@/platform/startupProfile'
 import AppearanceHost from '@/components/AppearanceHost.vue'
 import TaskCenter from '@/components/tasks/TaskCenter.vue'
 import GlobalSearch from '@/components/GlobalSearchHost.vue'
+import DirectorCommandHost from '@/components/DirectorCommandHost.vue'
 import DesktopTitleBar from '@/components/DesktopTitleBar.vue'
 import RuntimeConnectionNotice from '@/components/RuntimeConnectionNotice.vue'
 import RouteRecoveryBanner from '@/components/RouteRecoveryBanner.vue'

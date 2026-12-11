@@ -261,7 +261,7 @@ export function useGlobalSearchPanel(options: SearchPanelOptions) {
     const target = event.target as HTMLElement | null
     const isInput = /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName || '') || target?.isContentEditable === true
 
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault()
       if (event.repeat) return
       if (open.value) { close() } else { openPanel('keyboard') }

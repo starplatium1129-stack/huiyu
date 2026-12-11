@@ -44,9 +44,13 @@
           type="button"
           class="nav-search tw:cursor-pointer" data-spring-button
           aria-label="搜索页面、角色、场景与作品"
-          aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"
+          aria-haspopup="dialog" aria-keyshortcuts="Control+Shift+k Meta+Shift+k"
           @click="openSearch"
         ><span class="nav-search-content" data-press-content><ArchiveIcon name="search" /><span class="nav-search-label">搜索</span><kbd aria-hidden="true">{{ searchShortcut }}</kbd></span></button>
+        <button v-if="localDirector" type="button" class="nav-search tw:cursor-pointer" data-spring-button
+          aria-label="导演指令" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" @click="openDirectorCommand">
+          <span class="nav-search-content" data-press-content><ArchiveIcon name="clap" /><span class="nav-search-label">导演</span><kbd aria-hidden="true">{{ directorShortcut }}</kbd></span>
+        </button>
         <TaskCenterButton />
         <span class="nav-utility-divider" aria-hidden="true"></span>
         <AppThemeToggle />
@@ -68,6 +72,8 @@
 </template>
 
 <script setup lang="ts">
+import { openDirectorCommand } from '@/composables/directorCommandEntry'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { useMotionPreference } from '../composables/useMotionPreference'
 import BrandLogo from '@/components/BrandLogo.vue'
 import {
@@ -217,7 +223,10 @@ const drawingDestination = computed(() => lastDrawingEngine.value
   ? { path: '/prompt-builder', query: { engine: lastDrawingEngine.value } }
   : '/prompt-builder')
 const { effectiveGlassMode } = useDesktopPreferences()
-const searchShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
+const appleKeys = /Mac|iPhone|iPad/.test(navigator.platform)
+const searchShortcut = appleKeys ? '⇧⌘ K' : 'Ctrl ⇧ K'
+const directorShortcut = appleKeys ? '⌘ K' : 'Ctrl K'
+const localDirector = isLocalStudioHost()
 const { activeCount } = useTaskCenter()
 const { pendingPath, intentRoutePath } = useNavigationFeedback()
 function openBesideTask(path: string) { return activeCount.value > 0 && !hasUnifiedDocumentPolicy() && needsDocumentReload(route.path, path) }

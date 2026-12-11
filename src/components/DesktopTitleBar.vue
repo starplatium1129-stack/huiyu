@@ -16,8 +16,8 @@
       <span v-if="pageTitle" class="titlebar-page">{{ pageTitle }}</span>
     </div>
     <div class="titlebar-tools" role="group" aria-label="画室快捷操作">
-      <StudioTooltip content="全局搜索（Ctrl+K）">
-        <button type="button" aria-label="全局搜索" aria-keyshortcuts="Control+K" @click="search"><ArchiveIcon name="search" /></button>
+      <StudioTooltip content="全局搜索（Ctrl/Cmd+Shift+K）">
+        <button type="button" aria-label="全局搜索" aria-keyshortcuts="Control+Shift+K Meta+Shift+K" @click="search"><ArchiveIcon name="search" /></button>
       </StudioTooltip>
       <div class="titlebar-status">
         <StudioTooltip :content="statusLabel">
