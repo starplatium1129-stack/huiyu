@@ -21,7 +21,7 @@ import { imageBlobDigest } from '@/utils/imageMedia'
 import { CHAT_ARCHIVE_KV_KEY, readChatArchive, withChatArchiveMutation } from './chatArchiveRepository'
 
 /** Validate and merge settings in memory before touching the user's existing storage. */
-function prepareBackupSettings(current: Record<string, string>, incoming: Record<string, string>, replace: boolean) {
+function prepareBackupSettings(current: Record<string, string>, incoming: Record<string, string>, replace: boolean, aliases: Map<string, string>) {
   const characterIds = listCompanionCharacterIds()
   // Merge mode returns only keys supplied by the backup (plus explicit legacy
   // companion preferences it must promote). Returning the whole current snapshot
@@ -31,8 +31,14 @@ function prepareBackupSettings(current: Record<string, string>, incoming: Record
   if (replace) for (const [key, version] of [['aics_chat_v1', STORAGE_VERSION], [CHAT_MEMORY_KEY, 1], [CHAT_ARCHIVE_KEY, 1]] as const) {
     assertChatVersion(JSON.parse(current[key] || 'null'), version)
   }
-  for (const [key, value] of Object.entries(incoming)) {
+  for (const [key, raw] of Object.entries(incoming)) {
     if (!isLiveLocalKey(key)) continue
+    // Aliases belong to the backup, not the destination. Remap before
+    // merging so a colliding old ID never retargets a local attachment.
+    let value = raw
+    if (aliases.size) {
+      try { value = JSON.stringify(remap(JSON.parse(raw), aliases)) } catch { /* Plain string settings. */ }
+    }
     const version = key === 'aics_chat_v1' ? STORAGE_VERSION : [CHAT_MEMORY_KEY, CHAT_ARCHIVE_KEY].includes(key) ? 1 : 0
     if (version) {
       assertChatVersion(JSON.parse(current[key] || 'null'), version)
@@ -201,16 +207,12 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     // made by another page during asynchronous image staging.
     rollbackBaseline = latestSettings
     const archiveSettings = archive === null ? latestSettings : { ...latestSettings, [CHAT_ARCHIVE_KEY]: archive }
-    let nextSettings = prepareBackupSettings(archiveSettings, imported.data.settings, replace)
+    let nextSettings = prepareBackupSettings(archiveSettings, imported.data.settings, replace, aliases)
     if (!replace) {
       // A merge never overwrites a key changed by another writer while images were staged.
       // Chat history/memory/archive are explicitly merged against the latest value.
       nextSettings = Object.fromEntries(Object.entries(nextSettings).filter(([key]) =>
         mergeableSettings.has(key) || (latestSettings[key] ?? null) === (previousSettings[key] ?? null)))
-    }
-    for (const [key, value] of Object.entries(nextSettings)) {
-      if (!(key in imported.data.settings) && !mergeableSettings.has(key)) continue
-      try { nextSettings[key] = JSON.stringify(remap(JSON.parse(value), aliases)) } catch { /* 普通字符串设置 */ }
     }
     publishedSettings = { ...nextSettings }
     settingsTouched = true
