@@ -90,6 +90,16 @@ fn arg_value<'a>(args: &'a [String], flags: &[&str]) -> Option<&'a str> {
 }
 
 fn filename_of(path: &str) -> String {
+    // Profile metadata can contain Windows paths even on a Linux reader.
+    // Keep this normalization for display only, not filesystem access.
+    if path.starts_with(r"\\") || matches!(path.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic()) {
+        return path
+            .trim_end_matches(['/', '\\'])
+            .rsplit(['/', '\\'])
+            .next()
+            .unwrap_or(path)
+            .to_owned();
+    }
     Path::new(path)
         .file_name()
         .and_then(|s| s.to_str())
