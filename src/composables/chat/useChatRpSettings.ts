@@ -1,4 +1,5 @@
 import { computed, onScopeDispose, ref } from 'vue'
+import { subscribeProfileKey } from '@/platform/web/profileStorage'
 import { CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY } from '@/utils/storageKeys'
 import {
   BUILTIN_CHAT_RP_PRESETS,
@@ -31,16 +32,8 @@ export function useChatRpSettings() {
     rpState.value = saveChatRpState(next)
   }
 
-  function onStorage(event: StorageEvent) {
-    if (event.key === CHAT_RP_SETTINGS_KEY || event.key === null) {
-      rpState.value = loadChatRpState()
-    }
-  }
-
-  if (typeof window !== 'undefined') {
-    window.addEventListener('storage', onStorage)
-    onScopeDispose(() => window.removeEventListener('storage', onStorage))
-  }
+  if (typeof window !== 'undefined')
+    onScopeDispose(subscribeProfileKey(CHAT_RP_SETTINGS_KEY, () => { rpState.value = loadChatRpState() }))
 
   const allPresets = computed(() => [...BUILTIN_CHAT_RP_PRESETS, ...rpState.value.customPresets])
   const activePreset = computed(() => resolveActiveRpPreset(rpState.value))
@@ -148,16 +141,8 @@ export function useChatRpSettings() {
 export function useChatSceneState() {
   const store = ref<ChatSceneStateStore>(loadChatSceneStates())
 
-  function onStorage(event: StorageEvent) {
-    if (event.key === null || event.key === CHAT_SCENE_STATE_KEY) {
-      store.value = loadChatSceneStates()
-    }
-  }
-
-  if (typeof window !== 'undefined') {
-    window.addEventListener('storage', onStorage)
-    onScopeDispose(() => window.removeEventListener('storage', onStorage))
-  }
+  if (typeof window !== 'undefined')
+    onScopeDispose(subscribeProfileKey(CHAT_SCENE_STATE_KEY, () => { store.value = loadChatSceneStates() }))
 
   function getSceneState(characterId: string): ChatSceneState {
     return store.value[characterId] || { location: '', outfit: '', mood: '', updatedAt: 0 }

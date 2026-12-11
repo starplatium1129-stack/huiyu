@@ -5,7 +5,7 @@ import {
 import { normalizeChatStorage } from '../../utils/chatStorageCore'
 import { createChatNormalizeOptions } from '../../composables/chat/chatStorageState'
 import { STORAGE_VERSION } from '../../config/characters'
-import { assertChatVersion, CHAT_PREFERENCES_KEY, FEATURED_ARTISTS_KEY } from '../../utils/storageKeys.ts'
+import { assertChatVersion, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY } from '../../utils/storageKeys.ts'
 
 type RecordBody = Record<string, unknown>
 const object = (value: unknown): RecordBody => value && typeof value === 'object' && !Array.isArray(value) ? value as RecordBody : {}
@@ -19,6 +19,22 @@ function changedFields(base: RecordBody, local: RecordBody, remote: RecordBody):
   }
   return result
 }
+function mergeById(base: unknown, local: unknown, remote: unknown) {
+  if (!Array.isArray(local) || (base != null && !Array.isArray(base)) || (remote != null && !Array.isArray(remote))) return local
+  const lists = [base ?? [], local, remote ?? []] as unknown[][]
+  if (lists.some(list => list.some(item => typeof object(item).id !== 'string'))) return local
+  const asRecord = (rows: unknown[]) => Object.fromEntries(rows.map(item => [String(object(item).id), object(item)]))
+  const [before, own, other] = lists.map(asRecord)
+  const merged = changedFields(before, own, other)
+  for (const id of Object.keys(own)) {
+    if (!before[id] || !other[id]) continue
+    const value = changedFields(before[id], own[id], other[id])
+    if (Array.isArray(own[id].entries)) value.entries = mergeById(before[id].entries, own[id].entries, other[id].entries)
+    merged[id] = value
+  }
+  return Object.values(merged)
+}
+
 export function mergeProfileSettingConflict(key: string, baseValue: unknown, localValue: unknown, remoteValue: unknown): unknown {
   if (localValue === null) return null
   try {
@@ -38,7 +54,19 @@ export function mergeProfileSettingConflict(key: string, baseValue: unknown, loc
     }
     if (!local || typeof local !== 'object' || Array.isArray(local)) return localValue
     const value = changedFields(object(base), object(local), object(remote))
-    if (key === CHAT_PREFERENCES_KEY) value.live2dOutfits = changedFields(object(object(base).live2dOutfits), object(object(local).live2dOutfits), object(object(remote).live2dOutfits))
+    const before = object(base), own = object(local), other = object(remote)
+    const fields = key === CHAT_PREFERENCES_KEY ? ['live2dOutfits']
+      : key === CHAT_STORY_SUMMARY_KEY ? ['byKey'] : key === CHAT_RP_SETTINGS_KEY ? ['authorNotes', 'sampling', 'contextBudget'] : []
+    for (const field of fields) {
+      const a = object(before[field]), b = object(own[field]), c = object(other[field])
+      const merged = changedFields(a, b, c)
+      if (field === 'byKey' || field === 'authorNotes')
+        for (const id of Object.keys(b)) if (a[id] && c[id]) merged[id] = changedFields(object(a[id]), object(b[id]), object(c[id]))
+      value[field] = merged
+    }
+    if (key === CHAT_RP_SETTINGS_KEY || key === CHAT_LOREBOOKS_KEY)
+      for (const field of key === CHAT_RP_SETTINGS_KEY ? ['customPresets', 'regexRules'] : ['books'])
+        if (Object.hasOwn(own, field)) value[field] = mergeById(before[field], own[field], other[field])
     return typeof localValue === 'string' ? JSON.stringify(value) : value
   } catch { return localValue }
 }

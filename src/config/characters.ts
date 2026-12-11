@@ -1,4 +1,5 @@
 import type { CompanionDetectedEvent } from '@/utils/companionBehavior'
+import { CHAT_HISTORY_STORAGE_VERSION } from '@/utils/storageKeys'
 import neneCard from '../../runtime-rs/src/chat/cards/nene.json?chat-presentation' with { type: 'json' }
 import natsumeCard from '../../runtime-rs/src/chat/cards/natsume.json?chat-presentation' with { type: 'json' }
 
@@ -105,7 +106,7 @@ type NatsumeOutfitId = typeof NATSUME_OUTFITS[number]['id']
 export const DEFAULT_NATSUME_OUTFIT: NatsumeOutfitId = 'natsume-cafe'
 
 export const STORAGE_KEY = 'aics_chat_v1'
-export const STORAGE_VERSION = 4
+export const STORAGE_VERSION = CHAT_HISTORY_STORAGE_VERSION
 export const MAX_LOCAL_MESSAGES = 120
 
 export function createMessageId(): string {

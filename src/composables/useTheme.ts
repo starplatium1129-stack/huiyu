@@ -1,4 +1,5 @@
 import { nextTick, readonly, ref } from 'vue'
+import { profileRuntimeActive } from '@/platform/web/profileStorage'
 import { settingsRepository, THEME_SETTING, type Theme } from '@/storage/settingsRepository'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { cssTimeToMilliseconds } from '@/utils/motionPreference'
@@ -57,7 +58,7 @@ export function applyTheme(value: Theme) {
   commitPalette(value)
 }
 function onThemeStorage(event: StorageEvent) {
-  if (event.key === THEME_SETTING.key || event.key === null) applyTheme(preferredTheme())
+  if (!profileRuntimeActive() && (event.key === THEME_SETTING.key || event.key === null)) applyTheme(preferredTheme())
 }
 export function initializeTheme() {
   applyTheme(preferredTheme())
