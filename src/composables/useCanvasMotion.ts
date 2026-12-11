@@ -1,4 +1,4 @@
-import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
+import { onBeforeUnmount, onDeactivated, ref, watch, type Ref } from 'vue'
 import { useEventListener, useResizeObserver } from '@vueuse/core'
 
 type Dissolve = typeof import('@/utils/canvasDissolve')['startCanvasDissolve']
@@ -65,6 +65,7 @@ export function useCanvasClearMotion(
     if (cleanup && host.value && Math.abs(host.value.getBoundingClientRect().width - hostWidth) > 1) stop()
   })
   onBeforeUnmount(stop)
+  onDeactivated(stop)
   return { playClear, coveringResult }
 }
 

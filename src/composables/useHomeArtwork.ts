@@ -4,8 +4,7 @@ import { artworkTimestamp } from '@/application/artwork/artworkRepository'
 import type { ArtworkRecord } from '@/types/artwork'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { cardPreviewImage } from '@/utils/imageThumb'
-import { onScopeDispose, shallowRef, toRaw, watch, nextTick, onUnmounted, reactive, readonly, ref, type Ref } from 'vue'
+import { onActivated, onDeactivated, onScopeDispose, shallowRef, toRaw, watch, nextTick, onUnmounted, reactive, readonly, ref, type Ref } from 'vue'
 import { apiClient } from '@/api/client'
 import { catalogApi } from '@/api/catalogApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -32,7 +31,7 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
   let request: AbortController | null = null
   let coverRequest: AbortController | null = null
   let requestedWidth = 0
-  let disposed = false
+  let disposed = false, pageActive = true
   let nearViewport = typeof IntersectionObserver === 'undefined'
   const { pixelRatio } = useDevicePixelRatio()
   const retired = new Set<string>()
@@ -56,7 +55,7 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
     coverUrls.set(id, url)
   }
   async function loadCovers() {
-    if (disposed || !nearViewport || !recentWorks.value.length) return
+    if (disposed || !pageActive || !nearViewport || !recentWorks.value.length) return
     const card = grid.value?.querySelector<HTMLElement>('.recent-cover')
     if (!card?.clientWidth) return
     // Match the gallery's size buckets and include the real display density.
@@ -90,6 +89,8 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
         // Legacy Web repositories have only a small thumbnail and an original.
         const blob = await repository.getImage(id, controller.signal)
         if (!blob || !current()) return
+        const { cardPreviewImage } = await import('@/utils/imageThumb')
+        if (!current()) return
         const derived = await cardPreviewImage(blob, width, controller.signal)
         if (!current()) return
         setCover(id, URL.createObjectURL(derived?.blob || blob))
@@ -156,6 +157,11 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
       if (request === controller) { loading.value = false; request = null }
     }
   }
+  onDeactivated(() => {
+    pageActive = false
+    if (coverRequest) { coverRequest.abort(); coverRequest = null; requestedWidth = 0 }
+  })
+  onActivated(() => { pageActive = true; void loadCovers() })
   onUnmounted(() => { disposed = true; stopRuntime(); request?.abort(); request = null; clearCovers() })
   function markPainted(item: ArtworkRecord, url: string) {
     if (item.image_id && coverUrls.get(item.image_id) === url) paintedUrls.set(item.image_id, url)

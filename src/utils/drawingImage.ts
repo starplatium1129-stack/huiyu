@@ -31,12 +31,17 @@ export function drawingInputSize(image: DrawingImage) {
     Math.sqrt(mangaManifest.maxInputPixels / (image.width * image.height)))
   return { width: Math.floor(image.width * scale), height: Math.floor(image.height * scale), resized: scale < 1 }
 }
-export async function prepareDrawingImage(image: DrawingImage, resize: boolean, resizeInWorker = false): Promise<Blob> {
+export async function prepareDrawingImage(image: DrawingImage, resize: boolean, resizeInWorker = false, signal?: AbortSignal): Promise<Blob> {
   const size = drawingInputSize(image)
   if (!size.resized) return image.blob
   if (!resize) throw new Error('图片超过处理上限，请勾选缩小处理副本后再试')
   if (resizeInWorker) return image.blob
   if (Math.min(size.width, size.height) < mangaManifest.minInputSide) throw new Error('图片比例过长，缩小后不足 128 像素，请先裁切图片')
+  const processed = await import('@/workers/offscreenImages').then(worker => worker.runOffscreenImage({
+    kind:'resize-drawing', blob:image.blob, width:size.width, height:size.height,
+  }, signal)).catch(() => null)
+  signal?.throwIfAborted()
+  if (processed) return processed.blob
   const bitmap = await createImageBitmap(image.blob)
   try {
     const canvas = document.createElement('canvas'); canvas.width = size.width; canvas.height = size.height
