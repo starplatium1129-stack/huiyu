@@ -346,7 +346,14 @@ def _generate(job, stream, select_placement, *, collect_teacache=False, teacache
     stage("saving")
     retain_limit = resident.png_limit if png_key is not None and cached_png is None else 0
     png = None
+    shared_frame = None
+    save_started = time.perf_counter()
     if control is not None and _lifecycle().pipe_png_enabled(stream):
+        shared_frame = _lifecycle().store_shared_frame(result)
+    if shared_frame is not None:
+        output_report = dict(outputSaveSeconds=time.perf_counter() - save_started, outputBytes=shared_frame["bytes"])
+        retained = None
+    elif control is not None and _lifecycle().pipe_png_enabled(stream):
         from io import BytesIO
         save_started = time.perf_counter()
         if isinstance(result, bytes):
@@ -376,7 +383,9 @@ def _generate(job, stream, select_placement, *, collect_teacache=False, teacache
         report["textCache"] = resident.text_cache.stats()
     if tea is not None:
         report["teaCache"] = dict(tea.stats)
-    if png is not None:
+    if shared_frame is not None:
+        emit(stream, job["id"], "result", rawFrame=shared_frame, **report)
+    elif png is not None:
         _lifecycle().emit_png(stream, job["id"], png, **report)
     else:
         emit(stream, job["id"], "result", outputPath=job["outputPath"], **report)

@@ -263,39 +263,53 @@ export function startCanvasTextureParticles(image: HTMLImageElement | null, host
     canvas.className = 'canvas-texture-particles'; canvas.dataset.mode = options.generation ? 'generation' : 'clear'; canvas.setAttribute('aria-hidden', 'true')
     Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '4' })
     const dustTime = () => !options.generation || (image && elapsed < 2) ? elapsed : -1
+    const poseBuffer = { radius: 0, formed: 0, finishing: 0, time: 0, rotation: 0 }
     const orbitPose = () => {
-      const pose = options.generation?.orbit()?.snapshot()
+      const pose = options.generation?.orbit()?.snapshot(poseBuffer)
       if (pose?.radius) return pose
       const width = Math.min(bounds.width, 480), height = Math.min(width / 1.38, bounds.height * .86)
-      return generationOrbitPose(width, height, options.generation?.progress() ?? 0, 1.5, .27)
+      return generationOrbitPose(width, height, options.generation?.progress() ?? 0, 1.5, .27, poseBuffer)
     }
     const waitingOpacity = () => image ? smoothGenerationPhase(1.5, 2, elapsed) : 1
+    let redraw = true
+    let previousTime = NaN, previousRadius = NaN, previousFormed = NaN, previousFinish = NaN
+    let previousReveal = NaN, previousDust = NaN, previousRotation = NaN, previousOpacity = NaN
     const draw = () => {
       const reveal = revealElapsed === null ? -1 : revealElapsed / revealDuration
       // Keep the orbit-to-image formation, then crossfade to the decoded original
       // before the sampled particles become a complete low-resolution surface.
       if (reveal >= 0 && resultImage) {
         const handoff = smoothGenerationPhase(.72, .97, reveal)
-        resultImage.style.opacity = String(resultOpacity * handoff)
-        canvas.style.opacity = String(1 - handoff)
+        const imageOpacity = String(resultOpacity * handoff)
+        const canvasOpacity = String(1 - handoff)
+        if (resultImage.style.opacity !== imageOpacity) resultImage.style.opacity = imageOpacity
+        if (canvas.style.opacity !== canvasOpacity) canvas.style.opacity = canvasOpacity
       }
       const orbitOpacity = reveal < 0 ? waitingOpacity() : departureOpacity * (1 - smoothGenerationPhase(0, .4, reveal))
       options.generation?.orbit()?.setOpacity(orbitOpacity)
       // A fresh reveal surface starts empty until the decoded result is supplied.
       if (options.generation && reveal < 0 && !image) return
-      appearance(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
+      const changedTheme = lastTheme !== (themeRoot.dataset.theme === 'light')
       // Both surfaces follow the live pose through departure and arrival;
       // freezing only the texture field makes their overlapping curves diverge.
-      const pose = orbitPose()
+      const pose = orbitPose(), dust = dustTime()
+      if (!redraw && !changedTheme && pose.time === previousTime && pose.radius === previousRadius
+        && pose.formed === previousFormed && pose.finishing === previousFinish && pose.rotation === previousRotation
+        && reveal === previousReveal && dust === previousDust && orbitOpacity === previousOpacity) return
+      redraw = false
+      previousTime = pose.time; previousRadius = pose.radius; previousFormed = pose.formed; previousFinish = pose.finishing
+      previousReveal = reveal; previousDust = dust; previousRotation = pose.rotation; previousOpacity = orbitOpacity
+      appearance(); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform4f(orbitShapeUniform, pose.radius, pose.formed, pose.finishing, pose.time)
       gl.uniform1f(orbitRotationUniform, pose.rotation)
       gl.uniform1f(orbitOpacityUniform, 1 - orbitOpacity)
       gl.uniform1f(revealUniform, reveal)
-      gl.uniform1f(dustUniform, dustTime())
+      gl.uniform1f(dustUniform, dust)
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, columns * rows)
     }
     function resize() {
       if (disposed) return
+      redraw = true
       try {
         const next = host.getBoundingClientRect(), previous = bounds
         if (!(next.width > 0 && next.height > 0)) return

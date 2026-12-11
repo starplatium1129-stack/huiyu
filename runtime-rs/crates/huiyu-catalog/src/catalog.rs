@@ -11,6 +11,7 @@ mod import;
 mod indexes;
 mod migration;
 mod projection_cache;
+mod projection_snapshot;
 mod prompt_guard;
 mod provenance;
 mod query;

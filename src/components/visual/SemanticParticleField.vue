@@ -287,6 +287,7 @@ function updateAmbient(step: number) {
 
 /* compositor-exempt: DESIGN.md 要求交互粒子形象，Canvas/WebGL 须重绘点阵。
  * 交互保留原生刷新率，低效果 20fps，静止漂浮点 12fps，无漂浮点时停表。 */
+let frameStyle: ParticleBodyStyle | undefined
 function draw(freeze = false) {
   if (!context || !canvas.value || (!freeze && (!windowVisible || !active.value))) return
   const ctx = context
@@ -296,8 +297,10 @@ function draw(freeze = false) {
     ? (darkTheme ? portraitPaints : (portraitLight.length ? portraitLight : portraitPaints))
     : null
   const energyScale = props.signal === 'active' ? 1.16 : props.signal === 'warning' ? 1.08 : 1
-  const style: ParticleBodyStyle = { paints, radii: portraitRadii, darkTheme, energyScale,
+  const style = frameStyle ??= { paints, radii: portraitRadii, darkTheme, energyScale,
     surface: particleSurface, outline: particleOutline, palette }
+  style.paints = paints; style.radii = portraitRadii; style.darkTheme = darkTheme
+  style.energyScale = energyScale; style.surface = particleSurface; style.outline = particleOutline; style.palette = palette
   if (!freeze && paints && gpuRenderer === undefined && gpuCanvas.value) gpuRenderer = createParticleGpuRenderer(gpuCanvas.value)
   const accelerated = !freeze && !!paints && !!gpuRenderer?.draw(width, height, dpr, particles, style, bodyDirty)
   gpuAvailable.value = accelerated

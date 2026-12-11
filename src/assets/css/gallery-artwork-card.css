@@ -39,7 +39,7 @@ a.artwork-tool:hover { color:var(--on-art-primary); }
 .artwork-tool :deep(.archive-icon) { @apply tw:w-[14px] tw:h-[14px]; vertical-align:-.12em; }
 /* Keep decoded thumbnails painted across cached returns; only the card enters. */
 /* The explicit aspect ratio preserves wall geometry while offscreen media skips paint. */
-.artwork-media { @apply tw:relative tw:w-full; aspect-ratio:var(--art-ratio,3/4); content-visibility:auto; overflow:hidden; background:var(--bg-elevated); }
+.artwork-media { @apply tw:relative tw:w-full; aspect-ratio:var(--art-ratio,3/4); content-visibility:auto; contain:layout style paint; overflow:hidden; background:var(--bg-elevated); }
 .artwork-plane { position:absolute; inset:0; pointer-events:none; transition:transform var(--motion-control) var(--ease-out); }
 .artwork-image { @apply tw:block tw:w-full tw:h-full tw:object-contain; background:var(--art-stage); transition:transform var(--motion-art-hover) var(--spring-soft) 40ms; }
 /* 分层轻弹 + 图片延迟微推近 + 单次赛璐珞微光泽 */

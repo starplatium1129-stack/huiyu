@@ -151,7 +151,7 @@ export function useGalleryWorkspace() {
     const route = useRoute();
     const router = useRouter();
 
-    const history = shallowRef<ArtworkRecord[]>([]), projects = ref<GalleryProject[]>([]);
+    const history = shallowRef<ArtworkRecord[]>([]), projects = shallowRef<GalleryProject[]>([]);
     const galleryLoading = ref(true), galleryIndexLoading = ref(false), galleryError = ref('');
     const infoOpen = ref(false);
     const idleMediaSuspended = ref(false);

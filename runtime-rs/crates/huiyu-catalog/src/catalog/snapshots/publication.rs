@@ -9,7 +9,6 @@ use crate::{
 use rayon::prelude::*;
 use serde::Serialize;
 use serde_json::{Value, json};
-use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 
 #[derive(Serialize)]
@@ -214,7 +213,7 @@ impl Catalog {
                 {
                     let source = directory.join(original);
                     let bytes = std::fs::read(&source)?;
-                    if <[u8; 32]>::from(Sha256::digest(&bytes)) != *expected {
+                    if blake3::hash(&bytes).as_bytes() != expected {
                         return Err(export_conflict());
                     }
                     let destination = staging.join(&name);

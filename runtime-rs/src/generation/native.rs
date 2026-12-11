@@ -1,3 +1,4 @@
+mod shared_frames;
 pub(crate) mod adapters;
 pub(crate) mod clipseg_onnx;
 mod config;

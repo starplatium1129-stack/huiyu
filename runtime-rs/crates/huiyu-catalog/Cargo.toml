@@ -7,6 +7,8 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
+rkyv.workspace = true
+blake3.workspace = true
 huiyu-core.workspace = true
 axum.workspace = true
 tokio.workspace = true
