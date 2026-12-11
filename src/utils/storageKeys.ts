@@ -28,6 +28,7 @@ export const SPEECH_INPUT_KEY = 'aics_speech_input_v1'
 /** 绘图页引擎选择；键名保持不变以兼容已保存的 Anima 偏好。 */
 export const DRAW_ENGINE_KEY = 'aics_draw_engine'
 export const DIRECTOR_LAYOUT_KEY = 'aics_director_layout_v1'
+export const STUDIO_DOCK_LAYOUT_KEY = 'aics_studio_dock_layout_v1'
 export const THEME_KEY = 'aics_theme'
 export const DESKTOP_START_PAGE_KEY = 'aics_desktop_start_page'
 export const DESKTOP_LAST_PAGE_KEY = 'aics_desktop_last_page'
@@ -185,7 +186,7 @@ const LIVE_LOCAL_KEYS = [
   SPEECH_INPUT_KEY,
   DRAW_ENGINE_KEY,
   NATIVE_RUNNER_MODE_KEY,
-  DIRECTOR_LAYOUT_KEY,
+  DIRECTOR_LAYOUT_KEY, STUDIO_DOCK_LAYOUT_KEY,
   GUEST_GUIDE_DISMISSED_KEY,
   AUTO_SAVE_TO_GALLERY_KEY,
   GALLERY_FILTER_PRESETS_KEY,

@@ -43,6 +43,7 @@ const SETTINGS: &[&str] = &[
     "aics_speech_input_v1",
     "aics_draw_engine",
     "aics_director_layout_v1",
+    "aics_studio_dock_layout_v1",
     "aics_guest_guide_dismissed",
     "aics_auto_save_to_gallery",
     "aics_gallery_filter_presets_v1",

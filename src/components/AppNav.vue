@@ -48,6 +48,7 @@
           @click="openSearch"
         ><span class="nav-search-content" data-press-content><ArchiveIcon name="search" /><span class="nav-search-label">搜索</span><kbd aria-hidden="true">{{ searchShortcut }}</kbd></span></button>
         <TaskCenterButton />
+        <slot name="workspace-tool" />
         <span class="nav-utility-divider" aria-hidden="true"></span>
         <AppThemeToggle />
         <AppSoundToggle />
