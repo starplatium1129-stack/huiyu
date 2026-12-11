@@ -425,10 +425,12 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
 
   /** 存储体检：历史条数、图片体积、配额占用 */
   async function healthCheck(): Promise<string> {
+    let source: ReturnType<typeof captureBackupSource> | undefined
     try {
       if (desktopActive.value) { const message = await workspaceStorageHealth(); onFlash(message); return message }
       const { inspectStorageHealth, summarizeStorageHealth } = await import('@/utils/storageHealth')
-      const [{ history }, images] = await Promise.all([readWebBackupLibrary(), readWebBackupImages()])
+      source = captureBackupSource(new AbortController(), false)
+      const { history, images, referenced } = await readCleanupState(source.check)
       const bytes = (images || []).reduce((sum, r) => sum + (Number(r.size) || 0), 0)
       const mb = (bytes / 1024 / 1024).toFixed(1)
 
@@ -437,7 +439,8 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
         quota = await navigator.storage?.estimate?.() || null
       } catch {}
 
-      const report = inspectStorageHealth(history, images, { quota })
+      source.check()
+      const report = inspectStorageHealth(history, images, { quota, protectedImageIds: referenced })
       const msg = `存储体检：${summarizeStorageHealth(report)} · 图片 ${mb} MB`
         + (report.ok && !report.orphanImageIds.length ? ' · 正常' : '')
       onFlash(msg)
@@ -445,7 +448,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     } catch (e) {
       onFlash('存储体检失败：' + errorMessage(e, '请检查浏览器存储'))
       return ''
-    }
+    } finally { source?.release() }
   }
 
   async function readCleanupState(check: () => void) {
@@ -453,7 +456,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     const { history, projects, trash, quarantine, images } = await readWebBackupCleanup()
     const referenced = collectImageReferences([history, projects, trash, quarantine, ...await readBrowserImageReferences(localStorage, sessionStorage, check), ...readArtworkCleanupImageReferences()])
     check()
-    return { referenced, images }
+    return { history, referenced, images }
   }
 
   /** Confirmation authorizes only these IDs, never later-created images. Acquire
