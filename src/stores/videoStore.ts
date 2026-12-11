@@ -250,7 +250,7 @@ export const useVideoStore = defineStore('videoStudio', () => {
 
   /** Enqueue a detached draft; confirmDrafts acknowledges persistence before handoff/submission. */
   function saveVideoDraft(draft: VideoDraftPayload): boolean {
-    const saved = drafts.write(VIDEO_DRAFT_KEY, draft, codec.video)
+    const saved = drafts.write(VIDEO_DRAFT_KEY, draft, codec.video, snapshot => { videoDraft.value = snapshot })
     if (!saved) return false
     videoDraft.value = saved
     return true
@@ -262,7 +262,7 @@ export const useVideoStore = defineStore('videoStudio', () => {
   }
 
   function saveShotsDraft(draft: ShotsDraftPayload): boolean {
-    const saved = drafts.write(VIDEO_SHOTS_DRAFT_KEY, draft, codec.shots)
+    const saved = drafts.write(VIDEO_SHOTS_DRAFT_KEY, draft, codec.shots, snapshot => { shotsDraft.value = snapshot })
     if (!saved) return false
     shotsDraft.value = saved
     return true
