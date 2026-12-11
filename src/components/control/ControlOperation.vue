@@ -21,9 +21,14 @@
         </button>
       </div>
     </div>
-    <div v-if="operation.stages?.length && !opDisconnected" class="meter" role="progressbar" aria-label="操作进度" :aria-valuemin="0" :aria-valuemax="100" :aria-valuenow="opProgress">
-      <span class="meter-fill" :style="{ '--fill': opProgress + '%' }"></span>
-    </div>
+    <ActionReceiptCard v-if="operation.stages?.length && !opDisconnected"
+      :receipt="{ phase: 'running', title: operationTitle || '操作', progress: opProgress }">
+      <template #presentation="{ progress }">
+        <div class="meter" role="progressbar" aria-label="操作进度" :aria-valuemin="0" :aria-valuemax="100" :aria-valuenow="progress ?? undefined">
+          <span class="meter-fill" :style="{ '--fill': (progress ?? 0) + '%' }"></span>
+        </div>
+      </template>
+    </ActionReceiptCard>
     <p v-if="operation.stages?.length && !opDisconnected" class="tw:text-label-sm tw:text-secondary">{{ opCompletedStages }} / {{ operation.stages.length }} 步</p>
     <SetupTransferProgress v-if="transfer && operation.status === 'running' && !inSetupPanel"
       :title="operation.stages[operation.stageIndex] || setupOperationLabels[transfer.kind]" :phase="setupTransferPhase(transfer)"
@@ -63,6 +68,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import ActionReceiptCard from '@/components/schema-ui/ActionReceiptCard.vue'
 import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from './SetupTransferProgress.vue'
