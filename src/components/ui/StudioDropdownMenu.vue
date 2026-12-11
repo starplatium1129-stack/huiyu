@@ -92,7 +92,15 @@ function onEscape(event: KeyboardEvent) {
 <style>
 @reference "../../assets/css/tailwind.css";
 .studio-dropdown-menu {
-  @apply tw:flex tw:flex-col tw:p-s-2 tw:border tw:border-solid tw:border-soft tw:rounded-xl tw:bg-surface tw:text-primary tw:shadow-(--shadow-lg);
+  --material-panel-border: var(--border-popover);
+  --material-panel-elevation: var(--elevation-popover);
+  @apply tw:flex tw:flex-col tw:p-s-2 tw:text-primary;
+  border: var(--border-popover);
+  border-radius: var(--frame-popover-radius);
+  background-color: var(--surface-popover-fill);
+  background-image: var(--surface-popover-image);
+  background-size: var(--surface-popover-size);
+  box-shadow: var(--elevation-popover);
   z-index: var(--z-popover);
   width: min(272px, calc(100vw - 24px));
   max-height: var(--reka-dropdown-menu-content-available-height, calc(100dvh - 24px));
@@ -129,14 +137,6 @@ function onEscape(event: KeyboardEvent) {
 }
 @media (pointer: coarse) {
   :is(.studio-dropdown-item, .chat-more-item) { min-height: 44px; }
-}
-:root[data-theme-style='terraria'] .studio-dropdown-menu {
-  border: 3px solid var(--terraria-soil);
-  border-radius: 0;
-  background-color: var(--bg-surface);
-  background-image: var(--terraria-paper);
-  background-size: auto, 256px 256px;
-  box-shadow: inset 0 0 0 1px var(--terraria-edge), 2px 2px 0 var(--terraria-outline);
 }
 @media (forced-colors: active) {
   .studio-dropdown-menu { background: Canvas; border-color: CanvasText; color: CanvasText; }

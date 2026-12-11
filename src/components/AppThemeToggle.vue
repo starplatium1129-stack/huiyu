@@ -35,7 +35,7 @@ onDeactivated(releaseReveal)
 <style scoped>
 .app-theme-toggle { display:grid; place-items:center; flex:none; width:var(--control-height); height:var(--control-height); padding:0; border:1px solid transparent; border-radius:var(--r-md); color:var(--text-secondary); background:transparent; cursor:pointer; }
 /* The icon morphs inside a stationary navigation target, in the atelier's line style. */
-:root .app-theme-toggle:is(:hover,:active),:root[data-theme-style='terraria'] body .app-theme-toggle:active { transform:none; }
+:root .app-theme-toggle:is(:hover,:active) { transform:none; }
 .theme-symbol { display:grid; place-items:center; transition:transform var(--motion-press) var(--ease-out); }
 .theme-symbol .archive-icon { grid-area:1/1; width:22px; height:22px; }
 .theme-moon { opacity:0; transform:rotate(45deg) scale(.4); }

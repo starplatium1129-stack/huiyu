@@ -24,6 +24,7 @@
         <div
           class="toast-item"
           :class="`toast-${t.type}`"
+          :data-token-accent="t.type === 'info' ? '' : undefined"
           data-fluid-glass="regular"
           data-liquid-only
           v-glass-optics
@@ -382,16 +383,18 @@ function onToastLeave(el: Element, done: () => void) {
   word-break: break-word;
 }
 /* AVG visual-novel 3px vertical semantic/character ribbon; isolated from Terraria. */
-:root:not([data-theme-style='terraria']) .toast-item::before {
-  content: '';
+.toast-item::before {
+  content: var(--frame-editorial-accent-content);
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
   background: var(--toast-ribbon);
   pointer-events: none;
 }
-:root[data-theme='light']:not([data-theme-style='terraria']) .toast-info {
-  --toast-ribbon: var(--character-ink, var(--accent));
+.toast-info {
+  --toast-ribbon: var(--accent-contextual, var(--character-accent, var(--accent)));
+  /* Terraria suppresses the ribbon but retains the info icon's prior tint. */
+  --accent-contextual-neutral: var(--character-accent, var(--accent));
 }
 .toast-stack-on-left { left:var(--s-4); right:auto; }
 .toast-stack-on-left .toast-item { transform-origin:bottom left; }

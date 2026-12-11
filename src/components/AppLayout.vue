@@ -104,7 +104,7 @@ const currentYear = new Date().getFullYear()
 }
 .site-footer p { margin: 0; }
 .site-footer-seal {
-  display: inline-flex;
+  display: var(--frame-ornament-display, inline-flex);
   align-items: center;
   justify-content: center;
   flex: none;
@@ -119,9 +119,6 @@ const currentYear = new Date().getFullYear()
 }
 .seal-kanji {
   font-family: var(--font-serif-jp);
-}
-:root[data-theme-style="terraria"] .site-footer-seal {
-  display: none;
 }
 @media (forced-colors: active) {
   .site-footer-seal { color: CanvasText; }

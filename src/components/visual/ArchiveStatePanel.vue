@@ -70,9 +70,9 @@ const iconName = computed<ArchiveIconName>(() => ({
 /* Soft dashed artbook inner lining; excluded from Terraria pixel style. */
 .archive-state-panel::before {
   inset: var(--s-2);
-  border-style: dashed;
+  border-style: var(--border-frame-lining);
   border-color: color-mix(in srgb, var(--state-accent, var(--border-strong)) 34%, transparent);
-  border-radius: calc(var(--r-lg) - 6px);
+  border-radius: var(--border-frame-lining-radius);
 }
 .archive-state-code {
   display: inline-flex;
@@ -90,7 +90,7 @@ const iconName = computed<ArchiveIconName>(() => ({
 .archive-state-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: var(--frame-status-dot-radius);
   background: var(--state-character, var(--state-accent, var(--accent)));
   flex: none;
 }
@@ -138,10 +138,6 @@ const iconName = computed<ArchiveIconName>(() => ({
 [data-kind='error'] .archive-state-title { color: var(--danger-text); }
 [data-kind='success'] .archive-state-title { color: var(--success-text); }
 [data-kind='warning'] .archive-state-title { color: var(--warning-text); }
-
-:root[data-theme-style='terraria'] .archive-state-panel::before { border-style: solid; border-radius: 0; }
-:root[data-theme-style='terraria'] .archive-state-code { border-radius: 0; }
-:root[data-theme-style='terraria'] .archive-state-dot { border-radius: 0; }
 
 @media (forced-colors: active) {
   .archive-state-panel { background: Canvas; }

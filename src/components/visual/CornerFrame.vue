@@ -13,6 +13,7 @@ withDefaults(defineProps<{
 
 <style scoped>
 .archive-corner-frame {
+  display: var(--frame-ornament-display, block);
   --corner-ink: color-mix(in srgb, var(--character-accent, var(--accent)) 72%, var(--editorial-gold));
 }
 .archive-corner-frame i {
@@ -57,10 +58,6 @@ withDefaults(defineProps<{
 .archive-corner-frame.corner-editorial .tr::after { top: 3px; right: 3px; }
 .archive-corner-frame.corner-editorial .bl::after { bottom: 3px; left: 3px; }
 .archive-corner-frame.corner-editorial .br::after { bottom: 3px; right: 3px; }
-
-:root[data-theme-style="terraria"] .archive-corner-frame {
-  display: none;
-}
 @media (forced-colors: active) {
   .archive-corner-frame { display: none; }
 }

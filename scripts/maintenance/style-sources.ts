@@ -45,6 +45,11 @@ function appCssFiles(rootDir = ROOT) {
   return sourceFiles(rootDir, 'src/assets/css', name => name.endsWith('.css'));
 }
 
+/** Standalone component styles share the SFC theme policy. */
+export function componentCssFiles(rootDir = ROOT) {
+  return ['src/components', 'src/views'].flatMap(dir => sourceFiles(rootDir, dir, name => name.endsWith('.css')));
+}
+
 /** 单文件组件 */
 function sfcFiles(rootDir = ROOT) {
   return sourceFiles(rootDir, 'src', name => name.endsWith('.vue'));

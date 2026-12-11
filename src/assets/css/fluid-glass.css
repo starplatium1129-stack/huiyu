@@ -1,7 +1,13 @@
 @reference "./tailwind.css";
 .fluid-glass-definitions { position:absolute; width:0; height:0; overflow:hidden; pointer-events:none; }
 :where(:root[data-glass-material='liquid']) .fluid-glass-positioned { position:relative; }
+/* Shared material gates; pixel chrome supplies its own no-filter token too. */
 :root, dialog::backdrop { --glass-disabled:none; }
+:root[data-reduced-glass='true'] {
+  --glass-action-surface:var(--bg-elevated);
+  --glass-action-filter:none;
+}
+:root:is([data-fluid-effects='low'],[data-reduced-glass='true']) { --glass-atmosphere-display:none; }
 :root[data-glass-material="liquid"]:not([data-fluid-effects="low"],[data-reduced-glass="true"]) { --glass-disabled:initial; }
 
 :root:where(:not([data-theme-style="terraria"]))[data-glass-material="light"]:not([data-reduced-glass="true"]) body {
