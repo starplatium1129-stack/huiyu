@@ -1,5 +1,5 @@
 import { companionToolAllowed, executeCompanionTool, loadCompanionToolPermissions, type CompanionToolResult } from './executeCompanionTool'
-import type { captureCompanionImageSource } from './chatTurnExecution'
+import type { captureCompanionImageSource } from './chatTurnConnection'
 import type { ArtworkRepository } from '@/storage/artworkRepository'
 import type { CompanionChatImage } from '@/types/companion'
 import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'

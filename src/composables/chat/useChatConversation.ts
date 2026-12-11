@@ -16,45 +16,69 @@ import type { CompanionToolContext } from './companionChatTools'
 import { abortableTask } from '@/utils/abortableTask'
 import { loadCompanionToolPermissions, companionToolAllowed, type CompanionToolResult as ToolCallResult } from './executeCompanionTool'
 import { hasRuntimeTaskSession } from '@/platform/desktop/runtime'
+import { dispatchTransition } from '@/utils/stateMachine'
 import {
-  MAX_TOOL_ROUNDS,
-  captureCompanionImageSource,
-  createChatTurnConnection,
-  executeChatToolRound,
-  handleChatTurnError,
-  resolveChatFallback,
-  startTurnWatchdog,
-  streamChatAttempt,
-  submitMuseDrawing,
-  type ChatConnectionSnapshot,
-  type ChatConversationOptions,
-  type ChatTurn,
-  type PendingToolCall,
-  type TurnFallbackState,
-  type TurnMessages,
-  type TurnSpeechState,
+  canAdvanceChatTurn, initialChatTurnState, ownsChatTurn, sameChatTurnOwner, transitionChatTurn,
+  type ChatTurnEvent, type ChatTurnOwner, type ChatTurnTicket,
+} from './chatTurnState'
+import { captureCompanionImageSource, createChatTurnConnection, startTurnWatchdog } from './chatTurnConnection'
+import type {
+  ChatConnectionSnapshot, ChatConversationOptions, ChatTurn, PendingToolCall, TurnFallbackState, TurnMessages, TurnSpeechState,
 } from './chatTurnExecution'
 
 export function useChatConversation(options: ChatConversationOptions) {
   const inputText = ref('')
   const streamingMid = ref('')
   const replyAnnouncement = ref('')
-  let activeRequest: AbortController | null = null
+  let turnState = initialChatTurnState
+  let requestEffect: { ticket: ChatTurnTicket; controller: AbortController } | undefined
   let disposed = false
   const sessions = new Map<string, { revision: number; branch: string; mids: string[]; id: string }>()
   const draft = createChatDraftPersistence((character, value) => options.storage.setDraft(character, value))
-  const releaseMaintenance = registerMaintenanceParticipant(() => { if (options.busy.value) throw new Error('CHAT_BUSY') })
+  const releaseMaintenance = registerMaintenanceParticipant(() => { if (requestEffect) throw new Error('CHAT_BUSY') })
 
+  function dispatch(event: ChatTurnEvent, effect?: () => void) {
+    return dispatchTransition('chat-turn', transitionChatTurn(turnState, event), next => { turnState = next }, { dev: import.meta.env?.DEV, afterCommit: effect })
+  }
+  function ownerFor(character: string): ChatTurnOwner {
+    return { character, branch: options.storage.branchId(character),
+      revision: options.storage.state.historiesRevisions[character] ?? options.storage.state.historiesRevision,
+      selection: options.storage.state.conversations[character]?.selectionRevision ?? 0 }
+  }
+  function reserveTurn() {
+    if (disposed || requestEffect || options.busy.value) return
+    if (!dispatch({ type: 'begin', owner: ownerFor(options.activeChar.value), writable: options.storage.canWrite() }) || !('ticket' in turnState)) return
+    return requestEffect = { ticket: turnState.ticket, controller: new AbortController() }
+  }
+  function releaseTurn(ticket: ChatTurnTicket, failed = false) {
+    if (!ownsChatTurn(turnState, ticket)) return
+    dispatch({ type: failed ? 'fail' : 'finish', ticket }, () => { requestEffect = undefined })
+    if (disposed) dispatch({ type: 'dispose' })
+  }
   function abortCurrentRequest(silent = false, cancelImage = true) {
-    if (!activeRequest) return false
-    activeRequest.abort(cancelImage ? 'user-cancel' : undefined)
+    const request = requestEffect
+    if (!request) return false
+    dispatch({ type: 'cancel', ticket: request.ticket }, () => request.controller.abort(cancelImage ? 'user-cancel' : undefined))
     options.voice.stop({ preserveMessageAudio: true, silent: true })
     if (!silent) options.onError('已停止本次回复。', 'info', 2500)
     return true
   }
 
+  const stopOwnerWatch = watch(() => [
+    options.activeChar.value, options.storage.branchId(options.activeChar.value),
+    options.storage.state.historiesRevisions[options.activeChar.value] ?? options.storage.state.historiesRevision,
+    options.storage.state.conversations[options.activeChar.value]?.selectionRevision ?? 0,
+  ], () => {
+    const request = requestEffect
+    if (!request) return
+    dispatch({ type: 'ownerChanged', owner: ownerFor(options.activeChar.value) }, () => {
+      request.controller.abort()
+      options.voice.stop({ preserveMessageAudio: true, silent: true })
+    })
+  }, { flush: 'sync' })
+
   function stopEverything() {
-    const wasBusy = Boolean(activeRequest)
+    const wasBusy = Boolean(requestEffect)
     const wasSpeaking = options.voice.isActive()
     if (!wasBusy && !wasSpeaking) return false
     abortCurrentRequest(true)
@@ -120,68 +144,66 @@ export function useChatConversation(options: ChatConversationOptions) {
 
   async function sendMessage(customText?: string, imageUrl?: string, sendOptions: CompanionChatSendOptions = {}) {
     const text = (customText !== undefined ? customText : inputText.value).trim()
-    if (disposed || (!text && !imageUrl && !sendOptions.image) || options.busy.value
+    if ((!text && !imageUrl && !sendOptions.image)
       || (!options.chatReady.value && sendOptions.action !== 'generate-from-image')) return
-    await runTurn(beginUserTurn(text, imageUrl, customText, sendOptions), imageUrl, sendOptions)
+    const request = reserveTurn()
+    if (!request) return
+    try { await runTurn(request, beginUserTurn(text, imageUrl, customText, sendOptions), imageUrl, sendOptions) }
+    finally { releaseTurn(request.ticket) }
   }
 
-  async function regenerateMessage(mid: string) {
-    if (disposed || options.busy.value || !options.chatReady.value || !options.storage.canWrite()) return
-    const characterId = options.activeChar.value, branch = options.storage.branchId(characterId)
-    try { await options.storage.refresh() }
-    catch { options.onError('对话未能同步，请重试；原回复已保留。'); return }
-    if (disposed || options.busy.value || options.activeChar.value !== characterId
-      || options.storage.branchId(characterId) !== branch || !options.storage.canWrite()) return
-    const history = options.storage.messages(characterId), target = history.at(-1)
-    if (!target || target.mid !== mid) { options.onError('请先切换到这条消息所在的剧情末尾。', 'info'); return }
-    const userIndex = target.role === 'user' ? history.length - 1
-      : history.map(message => message.role).lastIndexOf('user', history.length - 2)
-    const user = history[userIndex]
-    if (!user) { options.onError('找不到这条回复对应的问题，请重新发送消息。'); return }
-    if (textOnlyChatProvider(options.chatProvider.value, options.strataVision?.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
-      options.onError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
-      return
-    }
-    const regeneration = target.role === 'assistant' ? { replyId: target.replyId || target.mid, previousMid: target.mid } : undefined
-    const assistant = regeneration ? options.storage.prepareRegeneration(characterId, mid) : createAssistant()
-    if (!assistant) return
-    if (!regeneration) {
-      history.push(assistant)
-      if (!options.storage.save(true, true, [characterId])) { history.pop(); options.onError('对话未能保存，请重试。'); return }
-    }
-    const turn = captureTurn(characterId, user, assistant, true, regeneration)
-    turn.messages = [...history.slice(0, userIndex + 1), assistant]
-    await runTurn(turn)
+  async function regenerateOrContinue(mid: string, keepWriting: boolean) {
+    if (!options.chatReady.value || !options.storage.canWrite()) return
+    const request = reserveTurn()
+    if (!request) return
+    const { ticket, controller } = request
+    const characterId = ticket.owner.character
+    try {
+      try { await options.storage.refresh() }
+      catch {
+        if (canAdvanceChatTurn(turnState, ticket)) options.onError('对话未能同步，请重试；原回复已保留。')
+        return
+      }
+      if (disposed || controller.signal.aborted || !canAdvanceChatTurn(turnState, ticket)
+        || !sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value)) || !options.storage.canWrite()) return
+      const history = options.storage.messages(characterId), target = history.at(-1)
+      if (!target || target.mid !== mid || (keepWriting && (target.role !== 'assistant' || !target.content.trim()))) {
+        options.onError('请先切换到这条消息所在的剧情末尾。', 'info'); return
+      }
+      const userIndex = target.role === 'user' ? history.length - 1
+        : history.map(message => message.role).lastIndexOf('user', history.length - 2)
+      const user = history[userIndex] ?? (keepWriting ? target : undefined)
+      if (!user) { options.onError('找不到这条回复对应的问题，请重新发送消息。'); return }
+      if (keepWriting) {
+        const prepared = options.storage.prepareContinue(characterId, mid)
+        if (!prepared) return
+        const turn = captureTurn(characterId, user, prepared.message, true, {
+          replyId: prepared.replyId, previousMid: prepared.previousMid, continuePrefix: prepared.prefix,
+        })
+        turn.continueMode = true; turn.continuePrefix = prepared.prefix; turn.messages = [...history]
+        await runTurn(request, turn)
+        return
+      }
+      if (textOnlyChatProvider(options.chatProvider.value, options.strataVision?.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
+        options.onError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
+        return
+      }
+      const regeneration = target.role === 'assistant' ? { replyId: target.replyId || target.mid, previousMid: target.mid } : undefined
+      const assistant = regeneration ? options.storage.prepareRegeneration(characterId, mid) : createAssistant()
+      if (!assistant) return
+      if (!regeneration) {
+        history.push(assistant)
+        if (!options.storage.save(true, true, [characterId])) { history.pop(); options.onError('对话未能保存，请重试。'); return }
+      }
+      const turn = captureTurn(characterId, user, assistant, true, regeneration)
+      turn.messages = [...history.slice(0, userIndex + 1), assistant]
+      await runTurn(request, turn)
+    } finally { releaseTurn(ticket) }
   }
+  const regenerateMessage = (mid: string) => regenerateOrContinue(mid, false)
+  const continueMessage = (mid: string) => regenerateOrContinue(mid, true)
 
-  async function continueMessage(mid: string) {
-    if (disposed || options.busy.value || !options.chatReady.value || !options.storage.canWrite()) return
-    const characterId = options.activeChar.value, branch = options.storage.branchId(characterId)
-    try { await options.storage.refresh() }
-    catch { options.onError('对话未能同步，请重试；原回复已保留。'); return }
-    if (disposed || options.busy.value || options.activeChar.value !== characterId
-      || options.storage.branchId(characterId) !== branch || !options.storage.canWrite()) return
-    const history = options.storage.messages(characterId), target = history.at(-1)
-    if (!target || target.mid !== mid || target.role !== 'assistant' || !target.content.trim()) {
-      options.onError('请先切换到这条消息所在的剧情末尾。', 'info')
-      return
-    }
-    const userIndex = history.map(message => message.role).lastIndexOf('user', history.length - 2)
-    const user = userIndex >= 0 ? history[userIndex] : target
-    const prepared = options.storage.prepareContinue(characterId, mid)
-    if (!prepared) return
-    const turn = captureTurn(characterId, user, prepared.message, true, {
-      replyId: prepared.replyId,
-      previousMid: prepared.previousMid,
-      continuePrefix: prepared.prefix,
-    })
-    turn.continueMode = true
-    turn.continuePrefix = prepared.prefix
-    turn.messages = [...history]
-    await runTurn(turn)
-  }
-
-  async function runTurn(turn: ChatTurn, imageUrl?: string, sendOptions: CompanionChatSendOptions = {}) {
+  async function runTurn(request: NonNullable<typeof requestEffect>, turn: ChatTurn, imageUrl?: string, sendOptions: CompanionChatSendOptions = {}) {
     options.onError('')
     const connection = captureConnection(), text = turn.text, turnMid = turn.assistant.mid
     const fallbackState: TurnFallbackState = {
@@ -192,11 +214,11 @@ export function useChatConversation(options: ChatConversationOptions) {
       triedModels: 1,
       notifiedChatGptFailure: false,
     }
-    const controller = new AbortController()
-    activeRequest = controller
+    const { controller, ticket } = request
     let attemptController = new AbortController()
     const forwardAbort = () => attemptController.abort(controller.signal.reason)
     controller.signal.addEventListener('abort', forwardAbort, { once: true })
+    if (controller.signal.aborted) forwardAbort()
     let watchdog = startTurnWatchdog(attemptController)
     const japaneseVoice = sendOptions.action !== 'generate-from-image' && isLocalStudioHost()
       && connection.provider !== 'muse' && options.voice.wantsJapanese(turn.character.voice)
@@ -208,24 +230,26 @@ export function useChatConversation(options: ChatConversationOptions) {
       character: turn.characterId,
       deferPreparation: japaneseVoice,
     }
-    options.voice.startTurn(voiceTurn)
-    const ownsRequest = () => activeRequest === controller
-    const ownsHistory = () => options.storage.branchId(turn.characterId) === turn.branch
-      && options.storage.messages(turn.characterId).includes(turn.assistant) && turn.assistant.mid === turnMid
+    const ownsRequest = () => ownsChatTurn(turnState, ticket)
+    const sameHistorySource = () => sameChatTurnOwner(ticket.owner, ownerFor(turn.characterId))
+    const ownsHistory = () => sameHistorySource() && options.storage.messages(turn.characterId).includes(turn.assistant)
+      && turn.assistant.mid === turnMid
     const canKeepPartial = () => !disposed && ownsRequest() && ownsHistory()
-    const canPresent = () => !disposed && ownsRequest() && options.activeChar.value === turn.characterId
+    const canPresent = () => !disposed && ownsRequest() && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value))
     const checkCurrent = () => {
-      if (!ownsRequest() || !ownsHistory()) controller.abort()
+      if (!canAdvanceChatTurn(turnState, ticket) || !ownsHistory() || options.activeChar.value !== turn.characterId) {
+        dispatch({ type: 'cancel', ticket }, () => controller.abort())
+        if (!controller.signal.aborted) throw new DOMException('Chat turn superseded', 'AbortError')
+      }
       controller.signal.throwIfAborted()
     }
+    const enter = (type: 'stream' | 'tool') => { checkCurrent(); dispatch({ type, ticket }) }
     const report = (message: string) => { watchdog.touch(); if (canPresent()) options.onToolActivity?.(message) }
-    const sourceImage = turn.restricted ? undefined : captureCompanionImageSource(
-      sendOptions.image || turn.messages.findLast(message => message.images?.length)?.images?.[0],
-      sendOptions.imageAuthority, controller)
+    let sourceImage: ReturnType<typeof captureCompanionImageSource>
     let originalImages: ReturnType<typeof import('./chatTurnRuntime')['captureRegenerationImages']> | undefined
     let imageUrls = imageUrl ? [imageUrl] : []
     const toolContext: CompanionToolContext = {
-      character: turn.characterId, branch: turn.branch, signal: controller.signal, report, readImage: sourceImage?.read, imageUrl,
+      character: turn.characterId, branch: turn.branch, signal: controller.signal, report, imageUrl,
       async onDrawingBatch(id) {
         const { retainCompanionImageMessage } = await import('./companionChatTools')
         checkCurrent()
@@ -252,14 +276,27 @@ export function useChatConversation(options: ChatConversationOptions) {
     syncToolOrigin(fallbackState.activeConnection)
     const usedTools = new Set<string>()
     const drawingResults = new Map<string, ToolCallResult>()
-    let turnCompleted = false
+    let turnCompleted = false, failed = false
+    let execution: typeof import('./chatTurnExecution') | undefined
 
     try {
+      checkCurrent()
+      options.voice.startTurn(voiceTurn)
+      sourceImage = turn.restricted ? undefined : captureCompanionImageSource(
+        sendOptions.image || turn.messages.findLast(message => message.images?.length)?.images?.[0],
+        sendOptions.imageAuthority, controller)
+      toolContext.readImage = sourceImage?.read
+      checkCurrent()
       const memories = options.recallMemories(turn.characterId, text)
       if (memories.length) turn.assistant.recalledMemories = [...memories]
       else delete turn.assistant.recalledMemories
-      const { buildChatRequestBody, createTurnEmotionTracker, captureRegenerationImages } = await abortableTask(() => import('./chatTurnRuntime'), controller.signal)
+      const [runtime, executor] = await abortableTask(
+        () => Promise.all([import('./chatTurnRuntime'), import('./chatTurnExecution')]), controller.signal,
+      )
       checkCurrent()
+      execution = executor
+      const { buildChatRequestBody, createTurnEmotionTracker, captureRegenerationImages } = runtime
+      const { MAX_TOOL_ROUNDS, executeChatToolRound, resolveChatFallback, streamChatAttempt, submitMuseDrawing } = executor
       const tracker = createTurnEmotionTracker(turn.characterId, delta => {
         if (!speechState.separateSpeech) options.voice.append(delta)
       },
@@ -280,6 +317,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         checkCurrent()
       }
       if (sendOptions.action === 'generate-from-image') {
+        enter('tool')
         const { executeCompanionChatTool, retainCompanionImageMessage } = await abortableTask(() => import('./companionChatTools'), controller.signal)
         checkCurrent()
         const result = await executeCompanionChatTool('generate_image_from_reference', { character: turn.characterId, description: text }, toolContext)
@@ -334,14 +372,14 @@ export function useChatConversation(options: ChatConversationOptions) {
         visionRound = false
         const toolCalls: PendingToolCall[] = []
         const roundTextStart = turn.assistant.content.length
-        let roundResult: Awaited<ReturnType<typeof streamChatAttempt>>
+        let roundResult: Awaited<ReturnType<typeof import('./chatTurnExecution')['streamChatAttempt']>>
         try {
           roundResult = await streamChatAttempt({
             turn, imageUrls, hostMode, useVision, toolsEnabled, museDrawing, japaneseVoice,
             toolResultOrigin: usedTools.size ? toolOrigin : undefined,
             roundMessages, activeConnection: fallbackState.activeConnection, activeFallbackLabel: fallbackState.activeFallbackLabel,
             memories, options, attemptSignal: attemptController.signal, watchdog, tracker, speechState, toolCalls, roundTextStart,
-            buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent, canKeepPartial,
+            buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent, canKeepPartial, onStreaming: () => enter('stream'),
           })
         } catch (attemptError) {
           const nextCandidate = await resolveChatFallback({
@@ -370,6 +408,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         }
 
         if (roundResult.drawing) {
+          enter('tool')
           await submitMuseDrawing({
             drawing: roundResult.drawing, connection, connectionMatches, options, toolContext, report, checkCurrent, canPresent,
           })
@@ -383,6 +422,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         }
         toolRounds += 1
         if (toolRounds > MAX_TOOL_ROUNDS) throw new Error('本次工具调用已达到上限，已停止。请缩小任务范围后继续。')
+        enter('tool')
         visionRound = await executeChatToolRound({
           toolCalls, roundReasoning: roundResult.roundReasoning, searchEnabled, toolsEnabled, roundMessages,
           controller, turn, options, toolContext, usedTools, drawingResults,
@@ -427,8 +467,19 @@ export function useChatConversation(options: ChatConversationOptions) {
       options.voice.finishTurn()
       turnCompleted = true
     } catch (error) {
+      failed = !controller.signal.aborted && (!isAbortError(error) || watchdog.idleTimedOut)
       if (!ownsRequest() || !ownsHistory()) return
-      handleChatTurnError({ error, controller, attemptController, sendOptions, turn, options, watchdog, connection, fallbackState, canPresent })
+      if (execution) {
+        execution.handleChatTurnError({ error, controller, attemptController, sendOptions, turn, options, watchdog, connection, fallbackState, canPresent })
+      } else {
+        // Preparation can fail before the turn-only executor is available.
+        const list = options.storage.messages(turn.characterId), index = list.indexOf(turn.assistant)
+        if (index >= 0 && !turn.regeneration && !turn.assistant.content) list.splice(index, 1)
+        if (failed) {
+          options.voice.stop({ preserveMessageAudio: true, silent: true })
+          if (canPresent()) options.onError(watchdog.idleTimedOut ? '对话等待超时（长时间未开始），请重试。' : '聊天暂不可用，请稍后重试。')
+        }
+      }
     } finally {
       controller.signal.removeEventListener('abort', forwardAbort)
       sourceImage?.release()
@@ -436,17 +487,23 @@ export function useChatConversation(options: ChatConversationOptions) {
       watchdog.stop()
       if (ownsRequest()) {
         try {
-          if (!ownsHistory()) options.voice.stop({ preserveMessageAudio: true, silent: true })
-          if (turn.regeneration) options.storage.finishRegeneration(turn.characterId, turn.regeneration.replyId, turn.regeneration.previousMid, turn.regeneration.continuePrefix)
-          options.storage.trim(turn.characterId)
-          options.storage.save(true, true, [turn.characterId])
+          const ownsSource = sameHistorySource()
+          if (!ownsSource) options.voice.stop({ preserveMessageAudio: true, silent: true })
+          if (turn.regeneration) options.storage.finishRegeneration(turn.characterId, turn.regeneration.replyId,
+            turn.regeneration.previousMid, turn.regeneration.continuePrefix, ownsSource && ownsHistory())
+          if (ownsSource) {
+            options.storage.trim(turn.characterId)
+            options.storage.save(true, true, [turn.characterId])
+          }
         } finally {
           resetEmotion()
           if (!disposed) { options.onToolActivity?.(null); options.onThinking?.(null) }
           streamingMid.value = ''
-          activeRequest = null
+          releaseTurn(ticket, failed)
           options.setBusy(false)
-          if (turnCompleted && !disposed && !turn.restricted) options.onTurnCompleted?.(turn.characterId, turn.branch)
+          if (turnCompleted && !disposed && !turn.restricted && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value))) {
+            options.onTurnCompleted?.(turn.characterId, turn.branch)
+          }
           if (!disposed && options.nearBottom()) options.scrollBottom()
         }
       }
@@ -470,9 +527,9 @@ export function useChatConversation(options: ChatConversationOptions) {
 
   function destroy() {
     disposed = true
-    draft.dispose(); releaseMaintenance()
+    draft.dispose(); releaseMaintenance(); stopOwnerWatch()
     options.storage.setDraft(options.activeChar.value, inputText.value)
-    abortCurrentRequest(true, false)
+    if (!abortCurrentRequest(true, false)) dispatch({ type: 'dispose' })
   }
 
   return {

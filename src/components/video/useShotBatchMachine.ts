@@ -1,5 +1,5 @@
 import { useTrackedTask } from '@/composables/useTaskCenter'
-import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, type ComputedRef, type Ref } from 'vue'
+import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, shallowRef, type ComputedRef, type Ref } from 'vue'
 import { cancelVideoBatch, concatVideoBatch, fetchVideoBatch, type CreateVideoBatchInput, type VideoBatch, type VideoQuality } from '@/api/videoApi'
 import { observeAcceptedRuntimeVideoBatch, prepareRuntimeVideoRetry } from '@/api/videoRequests'
 import { ApiClientError } from '@/api/client'
@@ -13,6 +13,8 @@ import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import type { ShotDraft } from './shotListTypes'
 import type { ShotCastRef } from './useReferenceCards'
+import { dispatchTransition } from '@/utils/stateMachine'
+import { initialStudioQueueState, isQueueWrite, ownsQueueCommand, ownsQueueView, transitionStudioQueue, type QueueCommand, type StudioQueueEvent } from '@/utils/studioQueueState'
 
 interface ShotBatchMachineDeps {
   shots: Ref<ShotDraft[]>
@@ -36,17 +38,31 @@ interface ShotBatchMachineDeps {
 /** Admission and row provenance survive presentation changes; reads never submit. */
 export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   const { shots, identityCard, aspectRatio, quality, linkLastFrame, shotReferences, h3Ready, online, batchError } = deps
-  const batch = ref<VideoBatch | null>(null), submitting = ref(false), cancelling = ref(false), concating = ref(false), retrying = ref(false)
+  const batch = ref<VideoBatch | null>(null)
+  const operations = shallowRef(initialStudioQueueState)
+  const submitting = computed(() => operations.value.type === 'submitting')
+  const cancelling = computed(() => operations.value.type === 'cancelling')
+  const retrying = computed(() => operations.value.type === 'retrying')
+  const concating = computed(() => operations.value.type === 'exporting')
+  const batchReading = computed(() => operations.value.type === 'recovering')
+  function dispatch(event: StudioQueueEvent) {
+    return dispatchTransition('shot-queue', transitionStudioQueue(operations.value, event), next => { operations.value = next }, { dev: import.meta.env?.DEV })
+  }
+  function showBatch(value: VideoBatch | null) {
+    batch.value = value
+    dispatch({ type: 'observe', status: value?.status === 'running' ? 'running' : value?.needsReview || value?.unknown ? 'unverified'
+      : value?.status === 'done' ? 'succeeded' : value?.status ?? 'idle' })
+  }
   const ownsTrackedTask = ref(false)
   const unboundTaskStatus = ref<'interrupted' | 'failed' | 'cancelled'>('interrupted')
-  const batchReadError = ref(''), batchReading = ref(false), batchReadRetryable = ref(false)
+  const batchReadError = ref(''), batchReadRetryable = ref(false)
   const submission = useVideoRequest('batch', VIDEO_BATCH_REQUEST_DRAFT_KEY, async draft => {
     const tokens = Array.isArray(draft.details?.tokens) ? draft.details.tokens.filter((token): token is string => typeof token === 'string') : []
     await deps.onSubmitted(tokens)
   }), videoStore = useVideoStore(), pageOwner = tempResultOwner()
   const legacyVerified = ref(false), reconnectTarget = ref('')
   const shotSubmissions = new WeakMap<ShotDraft, ShotSubmissionRecord>()
-  let pollTimer = 0, disposed = false, pageActive = true, operationSerial = 0
+  let pollTimer = 0, disposed = false, pageActive = true
   let readRequest: AbortController | null = null
   let admitted: { key: string; id: string; session: string } | undefined
   function check() {
@@ -54,9 +70,30 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     if (!sameTempResultOwner(pageOwner)) throw new Error('分镜所属工作区已变化，请回到原连接核对')
     if (videoStore.shotsBatchIssue) throw new Error(videoStore.shotsBatchIssue)
   }
-  function stopReads() { window.clearTimeout(pollTimer); readRequest?.abort(); readRequest = null; batchReading.value = false }
-  function beginOperation() { stopReads(); batchReadError.value = ''; batchReadRetryable.value = false; return ++operationSerial }
-  const batchActive = computed(() => batch.value?.status === 'running')
+  function stopReads() {
+    window.clearTimeout(pollTimer)
+    readRequest?.abort(); readRequest = null
+    const state = operations.value
+    if (state.type === 'recovering') dispatch({ type: 'settle', ticket: state.ticket })
+  }
+  function beginOperation(command: QueueCommand) {
+    if (disposed) return
+    const state = operations.value
+    if (isQueueWrite(state)) {
+      // An accepted request can be explicitly cancelled from the task center
+      // while the first response is still pending. That fence owns a new ticket.
+      if (command !== 'cancelling' || !submission.request.value || (state.type !== 'submitting' && state.type !== 'retrying')
+        || !dispatch({ type: 'supersedeForCancel', ticket: state.ticket })) return
+    } else {
+      stopReads()
+      if (!dispatch({ type: 'begin', command })) return
+    }
+    const next = operations.value
+    if (!('ticket' in next)) return
+    batchReadError.value = ''; batchReadRetryable.value = false
+    return next.ticket
+  }
+  const batchActive = computed(() => operations.value.status === 'running')
   const batchRecoveryPending = computed(() => Boolean(reconnectTarget.value || submission.pending.value || videoStore.shotsBatchIssue
     || videoStore.shotsBatch && !legacyVerified.value || batch.value?.needsReview))
   const batchSelectionPending = computed(() => Boolean(reconnectTarget.value && reconnectTarget.value !== batch.value?.id))
@@ -78,7 +115,9 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   function serverShot(index: number) { return batch.value?.shots[submittedIndex(index)] ?? null }
   async function adopt(value: VideoBatch) {
     check()
-    const details = submission.request.value?.details
+    const owned = submission.request.value
+    if (!owned || owned.taskId !== value.id) return
+    const details = owned.details
     if (details?.retrySource) {
       const source = details.retrySource as { batchId: string }
       if (value.id !== source.batchId) batchError.value = '重抽任务独立保留在任务中心，未替换原镜头或自动续拼接。'
@@ -87,7 +126,9 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     if (details?.adopted === true) return
     const tokens = Array.isArray(details?.tokens) ? details.tokens.filter((token): token is string => typeof token === 'string') : []
     await deps.onSubmitted(tokens, value.id)
-    await submission.confirmAdoption()
+    if (submission.request.value?.key === owned.key && submission.request.value?.taskId === value.id) {
+      await submission.confirmAdoption()
+    }
   }
   function healthy(value: VideoBatch) {
     return value.status === 'running' && !value.unknown && !value.needsReview && !value.upstreamSettled
@@ -109,10 +150,11 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   }
   async function submitBatch() {
     if (disposed || !pageActive || !canSubmit.value) return
+    const ticket = beginOperation('submitting')
+    if (!ticket) return
     ownsTrackedTask.value = false
-    submitting.value = true
-    batch.value = null; unboundTaskStatus.value = 'interrupted'
-    const serial = beginOperation(), targets = shots.value.slice()
+    showBatch(null); unboundTaskStatus.value = 'interrupted'
+    const targets = shots.value.slice()
     const controller = new AbortController(), mediaSession = imageMediaSession()
     const stopRuntime = onDesktopRuntime(() => { if (mediaSession !== imageMediaSession()) controller.abort(new Error('首帧连接已变化，请重新挂载后提交')) })
     batchError.value = ''
@@ -126,33 +168,36 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       const tokens = await deps.onSubmitting(targets)
       controller.signal.throwIfAborted()
       check()
-      if (disposed || !pageActive || serial !== operationSerial) return
+      if (disposed || !pageActive || !ownsQueueView(operations.value, ticket)) return
       if (videoStore.shotsBatch) { videoStore.clearShotsBatch(); await flushProfileWrites() }
-      if (disposed || !pageActive || serial !== operationSerial) return
+      if (disposed || !pageActive || !ownsQueueView(operations.value, ticket)) return
       const value = await submission.submit(input, controller.signal, undefined, { tokens })
       if (!('shots' in value)) throw new Error('原分镜请求类型不符')
-      // Adoption must finish even after a deep link changes the displayed batch.
+      // Adoption must finish even after a deep link changes the displayed batch,
+      // unless an explicit cancellation fence already took ownership.
+      if (cancelling.value && !ownsQueueCommand(operations.value, ticket)) return
       await adopt(value)
       rememberAdmission(value, mediaSession)
       targets.forEach((shot, shotIndex) => shotSubmissions.set(shot, { batchId: value.id, shotIndex }))
-      if (!disposed && pageActive && serial === operationSerial) { batch.value = value; ownsTrackedTask.value = true }
+      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) { showBatch(value); ownsTrackedTask.value = true }
     } catch (error) {
-      if (!submission.pending.value) { await deps.onSubmissionRejected(targets); unboundTaskStatus.value = 'failed' }
-      if (!disposed && pageActive && serial === operationSerial) { batchError.value = error instanceof Error ? error.message : '分镜接收状态待核对'; batchReadRetryable.value = true; batchReadError.value = batchError.value }
-    } finally { stopRuntime(); submitting.value = false; schedulePoll() }
+      if ((ownsQueueCommand(operations.value, ticket) || disposed) && !submission.pending.value) { await deps.onSubmissionRejected(targets); unboundTaskStatus.value = 'failed' }
+      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) { batchError.value = error instanceof Error ? error.message : '分镜接收状态待核对'; batchReadRetryable.value = true; batchReadError.value = batchError.value }
+    } finally { stopRuntime(); dispatch({ type: 'settle', ticket }); schedulePoll() }
   }
   function schedulePoll() {
     window.clearTimeout(pollTimer)
     if (disposed || !pageActive || readRequest || submitting.value || retrying.value || cancelling.value || concating.value) return
-    if (submission.pending.value || batch.value?.status === 'running' || batch.value?.status === 'paused') pollTimer = window.setTimeout(() => { void readBatch() }, 3000)
+    if (reconnectTarget.value || submission.pending.value || batchActive.value || batch.value?.status === 'paused') pollTimer = window.setTimeout(() => { void readBatch() }, 3000)
   }
   async function readBatch() {
     if (disposed || !pageActive || readRequest || submitting.value || retrying.value || cancelling.value || concating.value) return
-    const controller = new AbortController(), serial = operationSerial
-    readRequest = controller; batchReading.value = true
+    if (!dispatch({ type: 'begin', command: 'recovering' }) || !('ticket' in operations.value)) return
+    const ticket = operations.value.ticket, controller = new AbortController()
+    readRequest = controller
     try {
       check()
-      const current = () => !disposed && pageActive && !controller.signal.aborted && serial === operationSerial
+      const current = () => !disposed && pageActive && !controller.signal.aborted && ownsQueueView(operations.value, ticket)
       const owned = submission.request.value
       const session = imageMediaSession()
       let recovered: VideoBatch | null = null
@@ -173,33 +218,34 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
         recovered = await recoverRequest(controller.signal)
         if (current() && recovered) rememberAdmission(recovered, session)
       }
-      if (disposed || controller.signal.aborted || serial !== operationSerial) return
+      if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
       const source = submission.request.value?.details?.retrySource as { batchId?: string } | undefined
       const id = reconnectTarget.value || batch.value?.id || source?.batchId || recovered?.id || submission.request.value?.taskId || videoStore.shotsBatch?.batchId
       if (!id) return
       let value = recovered?.id === id ? recovered : (await fetchVideoBatch(id, controller.signal)).batch
-      if (disposed || controller.signal.aborted || serial !== operationSerial) return
+      if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
       check(); submission.update(value)
       if (value.retrySource) {
         if (value.retrySource.batchId === value.id) throw new Error('重抽来源无法确认，请到任务中心查看结果')
         value = (await fetchVideoBatch(value.retrySource.batchId, controller.signal)).batch
-        if (disposed || controller.signal.aborted || serial !== operationSerial) return
+        if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
         check(); batchError.value = '当前显示原分镜批次；独立重抽结果保留在任务中心。'
       }
-      if (disposed || controller.signal.aborted || serial !== operationSerial) return
+      if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
       legacyVerified.value = !videoStore.shotsBatch || value.id === videoStore.shotsBatch.batchId && videoRequestSettled(value)
-      batch.value = value; reconnectTarget.value = ''; batchReadError.value = ''; batchReadRetryable.value = false
+      showBatch(value); reconnectTarget.value = ''; batchReadError.value = ''; batchReadRetryable.value = false
       ownsTrackedTask.value = true
     } catch (error) {
-      if (disposed || controller.signal.aborted || serial !== operationSerial) return
+      if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
       batchReadError.value = error instanceof Error ? error.message : '原批次暂时无法读取；身份已保留，不会重新提交'
       batchReadRetryable.value = true
-    } finally { if (readRequest === controller) { readRequest = null; batchReading.value = false; if (!batchReadError.value) schedulePoll() } }
+    } finally { if (readRequest === controller) { readRequest = null; dispatch({ type: 'settle', ticket }); if (!batchReadError.value) schedulePoll() } }
   }
   async function cancelBatch(original = false) {
     if (cancelling.value || !original && batchSelectionPending.value || !batch.value && !submission.request.value) return
+    const ticket = beginOperation('cancelling')
+    if (!ticket) return
     admitted = undefined
-    const serial = beginOperation(); cancelling.value = true
     if (!original || !batch.value || submission.request.value?.taskId === batch.value.id) ownsTrackedTask.value = true
     try {
       check()
@@ -207,39 +253,41 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       const value = owned && (original || !batch.value || owned.taskId === batch.value?.id) ? await submission.cancel()
         : batch.value ? (await cancelVideoBatch(batch.value.id)).batch : null
       check()
-      if (!disposed && pageActive && serial === operationSerial) {
-        if (value && 'shots' in value && (!batch.value || value.id === batch.value.id)) batch.value = value
+      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) {
+        if (value && 'shots' in value && (!batch.value || value.id === batch.value.id)) showBatch(value)
         if (!value) {
           reconnectTarget.value = ''; batchReadError.value = ''; batchError.value = '取消意图已写稳，原请求不会再执行'
           if (!batch.value) unboundTaskStatus.value = 'cancelled'
         }
       }
-    } catch (error) { if (!disposed && pageActive && serial === operationSerial) batchError.value = error instanceof Error ? error.message : '整批取消状态待确认' }
-    finally { cancelling.value = false; schedulePoll() }
+    } catch (error) { if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) batchError.value = error instanceof Error ? error.message : '整批取消状态待确认' }
+    finally { dispatch({ type: 'settle', ticket }); schedulePoll() }
   }
   async function retryIndices(indices: number[]) {
     if (!batch.value || batchActive.value || retrying.value || cancelling.value || concating.value || batchRecoveryPending.value || !indices.length) return
-    const id = batch.value.id, serial = beginOperation()
-    retrying.value = true; batchError.value = ''
+    const ticket = beginOperation('retrying')
+    if (!ticket) return
+    const id = batch.value.id
+    batchError.value = ''
     ownsTrackedTask.value = true
     try {
       check()
       if (isRuntimeTaskId(id) !== hasRuntimeTasks()) throw new Error('请回到原任务所属连接重抽')
       const prepared = isRuntimeTaskId(id) ? await prepareRuntimeVideoRetry(id, indices) : { input: { indices }, context: undefined }
       check()
-      if (disposed || !pageActive || serial !== operationSerial) return
+      if (disposed || !pageActive || !ownsQueueView(operations.value, ticket)) return
       const value = await submission.submit(prepared.input, new AbortController().signal, prepared.context, { retrySource: { batchId: id, indices } })
       if (!('shots' in value)) throw new Error('重抽任务类型不符')
-      if (!disposed && pageActive && serial === operationSerial) {
-        if (value.id === id) batch.value = value
+      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) {
+        if (value.id === id) showBatch(value)
         else batchError.value = '重抽任务独立保留在任务中心，未替换原镜头或自动续拼接。'
       }
     } catch (error) {
-      if (!disposed && pageActive && serial === operationSerial) {
+      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) {
         batchError.value = error instanceof Error ? error.message : '重抽接收状态待核对'
         batchReadError.value = batchError.value; batchReadRetryable.value = true
       }
-    } finally { retrying.value = false; schedulePoll() }
+    } finally { dispatch({ type: 'settle', ticket }); schedulePoll() }
   }
   async function retryShotAt(index: number) {
     const position = submittedIndex(index), value = batch.value?.shots[position]
@@ -250,28 +298,30 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   }
   async function concatBatch() {
     if (!batch.value || !canConcat.value || concating.value || retrying.value || cancelling.value) return
-    const id = batch.value.id, serial = beginOperation(); concating.value = true
+    const ticket = beginOperation('exporting')
+    if (!ticket) return
+    const id = batch.value.id
     ownsTrackedTask.value = true
     try {
       check()
       const value = (await concatVideoBatch(id)).batch
       check(); submission.update(value)
-      if (!disposed && serial === operationSerial && batch.value?.id === id) batch.value = value
-    } catch (error) { if (!disposed && serial === operationSerial) batchError.value = error instanceof Error ? error.message : '拼接未确认，请重新读取原批次后核对' }
-    finally { concating.value = false; if (pageActive) void readBatch() }
+      if (!disposed && ownsQueueView(operations.value, ticket) && batch.value?.id === id) showBatch(value)
+    } catch (error) { if (!disposed && ownsQueueView(operations.value, ticket)) batchError.value = error instanceof Error ? error.message : '拼接未确认，请重新读取原批次后核对' }
+    finally { dispatch({ type: 'settle', ticket }); if (pageActive) void readBatch() }
   }
   async function reconnectBatch(id = '') {
     if (id && id !== batch.value?.id && id !== submission.request.value?.taskId) trackedTask?.detachBinding()
     ownsTrackedTask.value = false
     admitted = undefined
-    stopReads(); operationSerial++
+    stopReads(); dispatch({ type: 'detach' })
     reconnectTarget.value = id
     batchReadError.value = ''; batchReadRetryable.value = false
     await readBatch()
   }
-  onDeactivated(() => { pageActive = false; admitted = undefined; ownsTrackedTask.value = false; if (!concating.value) operationSerial++; stopReads() })
+  onDeactivated(() => { pageActive = false; admitted = undefined; ownsTrackedTask.value = false; if (!concating.value) dispatch({ type: 'detach' }); stopReads() })
   onActivated(() => { pageActive = true; void readBatch() })
-  onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; stopReads() })
+  onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; stopReads(); dispatch({ type: 'dispose' }) })
   const trackedTask = useTrackedTask(() => {
     const current = submitting.value ? null : batch.value
     const unconfirmed = !current ? batchRecoveryPending.value : current.needsReview

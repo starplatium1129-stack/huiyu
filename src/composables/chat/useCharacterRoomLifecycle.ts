@@ -1,7 +1,7 @@
 import { flushProfileWrites } from '@/platform/web/profileStorage'
 import { textOnlyChatProvider } from '@/config/chatApi'
 import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
-import { computed, onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref, nextTick, onScopeDispose } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type ComputedRef, type Ref, nextTick, onScopeDispose } from 'vue'
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
 import {
   DEFAULT_COMPANION_CHARACTER_ID,
@@ -19,6 +19,8 @@ import { CHAT_TURN_KEY } from '@/utils/storageKeys'
 import type { CompanionChatSendOptions, ChatStoryAction } from '@/types/companion'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { usePolling } from '@/composables/usePolling'
+import { dispatchTransition } from '@/utils/stateMachine'
+import { canAdvanceChatTurn, initialChatTurnState, sameChatTurnOwner, transitionChatTurn, type ChatTurnEvent, type ChatTurnTicket } from './chatTurnState'
 
 interface StoryActionOptions {
   storage: ReturnType<typeof useChatStorage>
@@ -36,11 +38,12 @@ async function editChatStory(options: StoryActionOptions, action: ChatStoryActio
   character: string
   branch: string
   current: () => boolean
+  ownsOriginal: () => boolean
   acknowledge: (accepted: boolean) => boolean | void
 }) {
   const { storage, activeChar, busy } = options
-  const { character, branch, current, acknowledge } = context
-  if (!current() || activeChar.value !== character || busy.value || !storage.refresh() || storage.branchId(character) !== branch) {
+  const { character, branch, current, ownsOriginal, acknowledge } = context
+  if (!current() || activeChar.value !== character || busy.value || !storage.refresh() || !ownsOriginal() || storage.branchId(character) !== branch) {
     acknowledge(false)
     if (current()) options.notice('当前剧情已变化，请在最新对话中重新选择。', 'info')
     return
@@ -90,38 +93,53 @@ async function editChatStory(options: StoryActionOptions, action: ChatStoryActio
 /** Story edits share the inference writer, so a running turn keeps its context. */
 export function useChatStoryActions(options: StoryActionOptions) {
   const { storage, activeChar, busy } = options
-  const storyBusy = ref(false)
+  const story = shallowRef(initialChatTurnState)
+  const storyBusy = computed(() => 'ticket' in story.value)
+  function dispatch(event: ChatTurnEvent, effect?: () => void) {
+    return dispatchTransition('chat-story', transitionChatTurn(story.value, event), next => { story.value = next }, { dev: import.meta.env?.DEV, afterCommit: effect })
+  }
   const branchId = computed(() => storage.branchId(activeChar.value))
   const storyBranches = computed(() => storage.branches(activeChar.value))
   const canRegenerateMessage = useChatRegenerationEligibility(() => storage.messages(activeChar.value))
-  let alive = true
-  let actionRevision = 0
-  let actionController: AbortController | undefined
-  onScopeDispose(() => { alive = false; cancelStoryAction() })
-  function cancelStoryAction() { actionRevision++; actionController?.abort() }
+  let action: { ticket: ChatTurnTicket; controller: AbortController } | undefined
+  onScopeDispose(() => {
+    cancelStoryAction()
+    dispatch({ type: 'dispose' }, () => { action = undefined })
+  })
+  function cancelStoryAction() {
+    const current = action
+    if (current) dispatch({ type: 'cancel', ticket: current.ticket }, () => current.controller.abort())
+  }
 
-  function handleStoryAction(action: ChatStoryAction, accepted?: (value: boolean) => boolean | void, expectedBranch = branchId.value, cancelled = () => false) {
-    if (!alive || busy.value || storyBusy.value || !storage.canWrite()) { accepted?.(false); return }
-    const reset = chatResetRevision()
-    const character = activeChar.value
-    const revision = actionRevision
-    const controller = new AbortController()
+  function handleStoryAction(command: ChatStoryAction, accepted?: (value: boolean) => boolean | void, expectedBranch = branchId.value, cancelled = () => false) {
+    if (story.value.type === 'disposed' || busy.value || storyBusy.value) { accepted?.(false); return }
+    const reset = chatResetRevision(), character = activeChar.value
+    const currentOwner = () => ({ character, branch: storage.branchId(character),
+      revision: storage.state.historiesRevisions[character] ?? storage.state.historiesRevision,
+      selection: storage.state.conversations[character]?.selectionRevision ?? 0 })
+    const owner = { ...currentOwner(), branch: expectedBranch }
+    dispatch({ type: 'begin', owner, writable: storage.canWrite() })
+    if (!('ticket' in story.value)) { accepted?.(false); return }
+    const ticket = story.value.ticket, controller = new AbortController()
+    action = { ticket, controller }
     // A reset can retire the queued write without rejecting its flush.
-    const ownsAction = () => alive && !cancelled() && revision === actionRevision && reset === chatResetRevision()
-    const current = () => ownsAction() && !controller.signal.aborted
-    actionController = controller
-    storyBusy.value = true
-    let acknowledged = false
+    const current = () => canAdvanceChatTurn(story.value, ticket) && !cancelled() && reset === chatResetRevision()
+      && activeChar.value === character && !controller.signal.aborted
+    let acknowledged = false, failed = false
     const acknowledge = (value: boolean) => { acknowledged = true; return accepted?.(value) }
     void withChatTurn(async () => {
-      await editChatStory(options, action, { character, branch: expectedBranch, acknowledge, current })
+      await editChatStory(options, command, { character, branch: expectedBranch, acknowledge, current,
+        ownsOriginal: () => sameChatTurnOwner(ticket.owner, currentOwner()) })
     }, () => {
       acknowledge(false)
       if (current()) options.notice('另一个聊天窗口正在回复，请等回复结束后再切换剧情。', 'info')
     }).catch(() => {
+      failed = true
       if (!acknowledged) acknowledge(false)
-      if (ownsAction() && !controller.signal.aborted) options.notice('剧情操作尚未保存，请保留当前窗口并重试。', 'warning')
-    }).finally(() => { actionController = undefined; storyBusy.value = false })
+      if (current()) options.notice('剧情操作尚未保存，请保留当前窗口并重试。', 'warning')
+    }).finally(() => {
+      if (action?.ticket === ticket) dispatch({ type: failed ? 'fail' : 'finish', ticket }, () => { action = undefined })
+    })
   }
 
   return { branchId, storyBranches, storyBusy, handleStoryAction, cancelStoryAction, canRegenerateMessage }
