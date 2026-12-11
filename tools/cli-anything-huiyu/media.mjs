@@ -14,10 +14,11 @@ const VIDEO_KINDS = new Map([
   ['driving-video', 'driving-video'], ['video', 'driving-video'], ['motion', 'driving-video'],
   ['driving-audio', 'driving-audio'], ['audio', 'driving-audio'], ['studio-audio', 'studio-audio'],
 ])
+import { parameterMapping } from './engines.mjs'
 const VIDEO_TEXT_MAP = [
-  ['model', 'modelId'], ['mode', 'mode'], ['negative', 'negative'], ['aspect-ratio', 'aspectRatio'],
+  ...[ 'modelId', 'mode', 'aspectRatio' ].map(key => [parameterMapping[key].cli, parameterMapping[key].mcp]), ['negative', 'negative'],
   ['camera', 'camera'], ['motion', 'motion'], ['quality', 'quality'], ['h3-decoder', 'h3Decoder'],
-  ['video-attention', 'videoAttention'], ['image', 'image'], ['last-frame', 'lastFrame'],
+  ['video-attention', 'videoAttention'], ['image', 'image'], [parameterMapping.lastFrame.cli, parameterMapping.lastFrame.mcp],
   ['driving-audio', 'drivingAudio'], ['driving-video', 'drivingVideo'],
 ]
 const EMOTIONS = new Set(['neutral', 'gentle', 'happy', 'shy', 'serious', 'sad'])

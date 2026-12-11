@@ -240,20 +240,16 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
     }
     let preview = moss_sampler == "er-sde";
     let sampling_defaults = if preview { &spec["mossPreview"] } else { spec };
-    let steps = validation::number(
-        raw.get("steps").unwrap_or(&sampling_defaults["steps"]),
-        "steps",
-        1.,
-        100.,
-        true,
-    )?;
-    let cfg = validation::number(
-        raw.get("cfg").unwrap_or(&sampling_defaults["cfg"]),
-        "cfg",
-        0.,
-        20.,
-        false,
-    )?;
+    let limits = crate::engine_manifest::parameters("nativeImage");
+    let setting = |key: &str| validation::number(
+        raw.get(key).unwrap_or(&sampling_defaults[key]),
+        key,
+        limits[key]["min"].as_f64().unwrap(),
+        limits[key]["max"].as_f64().unwrap(),
+        limits[key]["integer"] == true,
+    );
+    let steps = setting("steps")?;
+    let cfg = setting("cfg")?;
     if spec["distilled"] == true && (steps != spec["steps"] || cfg.as_f64() != spec["cfg"].as_f64())
     {
         return Err(error(

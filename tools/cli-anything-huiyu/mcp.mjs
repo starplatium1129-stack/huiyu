@@ -1,5 +1,6 @@
 import mcpTools from './mcp-tools.json' with { type: 'json' }
 import { chatReceipt } from './diagnostics.mjs'
+import { describeMcpEngineParameters } from './engines.mjs'
 import { CLI_VERSION } from './muse.mjs'
 
 const TOOL_ACTIONS = new Map(mcpTools.map(t => [t.name, new Set(t.inputSchema.properties.action.enum)]))
@@ -33,8 +34,9 @@ export function toolTextReceipt(receipt, action) {
 
 function visibleMcpTools() {
   const scoped = Boolean(process.env.HUIYU_CLI_SCOPE)
-  if (!scoped) return mcpTools
-  return mcpTools.flatMap(tool => {
+  const described = mcpTools.map(describeMcpEngineParameters)
+  if (!scoped) return described
+  return described.flatMap(tool => {
     const allowed = tool.inputSchema.properties.action.enum.filter(a => SCOPED_ACTIONS.has(a))
     if (!allowed.length) return []
     return [{

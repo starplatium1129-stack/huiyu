@@ -5,19 +5,16 @@ import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, open, rename, unlink } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
+import { imageEngines } from './engines.mjs'
 
 export const CLI_VERSION = '1.2.0'
 export const SHA256_RE = /^[0-9a-f]{64}$/
 export const PNG_HEADER = Buffer.from('89504e470d0a1a0a', 'hex')
 export const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504])
 export const TRANSIENT_CODE = new Set(['ABORT_ERR', 'ECONNABORTED', 'ECONNREFUSED', 'ECONNRESET', 'EAI_AGAIN', 'EPIPE', 'ETIMEDOUT', 'ERR_STREAM_PREMATURE_CLOSE'])
-export const FAMILY_ROUTES = ['anima', 'moss', 'qwen', 'creative', 'keyframe', 'manga']
-export const DRAWING_FAMILIES = ['anima', 'moss-image', 'qwen-image', 'krea2', 'keyframe', 'manga-screen']
-export const FAMILY_TO_ROUTE = new Map([
-  ['anima', 'anima'], ['krea2', 'creative'], ['creative', 'creative'], ['moss', 'moss'],
-  ['moss-image', 'moss'], ['qwen', 'qwen'], ['qwen-image', 'qwen'], ['keyframe', 'keyframe'],
-  ['manga', 'manga'], ['manga-screen', 'manga'],
-])
+export const FAMILY_ROUTES = imageEngines.map(e => e.route)
+export const DRAWING_FAMILIES = imageEngines.map(e => e.id)
+export const FAMILY_TO_ROUTE = new Map(imageEngines.flatMap(e => [e.id, ...e.aliases].map(id => [id, e.route])))
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const httpAgent = new HttpAgent({ keepAlive: true, maxSockets: 8 })

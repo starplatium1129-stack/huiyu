@@ -90,6 +90,18 @@ fn arg_value<'a>(args: &'a [String], flags: &[&str]) -> Option<&'a str> {
 }
 
 fn filename_of(path: &str) -> String {
+    // Profile paths can have been written on Windows even when parsed on Unix.
+    let bytes = path.as_bytes();
+    let windows_path = path.starts_with(r"\\")
+        || (bytes.first().is_some_and(u8::is_ascii_alphabetic) && bytes.get(1) == Some(&b':'));
+    if windows_path {
+        return path[if path.starts_with(r"\\") { 0 } else { 2 }..]
+            .trim_end_matches(['/', '\\'])
+            .rsplit(['/', '\\'])
+            .next()
+            .unwrap_or(path)
+            .to_owned();
+    }
     Path::new(path)
         .file_name()
         .and_then(|s| s.to_str())

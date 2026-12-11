@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { engineParameters } from '../../../types/engine-manifest.mts'
+const engineLimits = engineParameters.nativeImage
 import { computed, useId } from 'vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
 import DrawingRunnerSwitch from './DrawingRunnerSwitch.vue'
@@ -225,14 +227,14 @@ function editOriginal() {
           <template v-if="!state.turbo.value">
             <div class="native-slider-field">
               <label :for="idOf('steps')">采样步数</label>
-              <StudioSlider v-model="state.form.steps" :min="1" :max="100" :step="1" compact :show-value="false" aria-label="采样步数滑块" :disabled="drawing.locked.value" />
-              <input :id="idOf('steps')" v-model.number="state.form.steps" class="input input-sm native-num" type="number" min="1" max="100" :disabled="drawing.locked.value" />
+              <StudioSlider v-model="state.form.steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false" aria-label="采样步数滑块" :disabled="drawing.locked.value" />
+              <input :id="idOf('steps')" v-model.number="state.form.steps" class="input input-sm native-num" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :disabled="drawing.locked.value" />
             </div>
 
             <div class="native-slider-field">
               <label :for="idOf('cfg')">CFG</label>
-              <StudioSlider v-model="state.form.cfg" :min="isMoss ? 0 : 1.1" :max="20" :step="0.1" compact :show-value="false" aria-label="CFG 引导强度滑块" :disabled="drawing.locked.value" />
-              <input :id="idOf('cfg')" v-model.number="state.form.cfg" class="input input-sm native-num" type="number" :min="isMoss ? 0 : 1.1" max="20" step="0.1" :disabled="drawing.locked.value" />
+              <StudioSlider v-model="state.form.cfg" :min="isMoss ? engineLimits.cfg.min : engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" :step="0.1" compact :show-value="false" aria-label="CFG 引导强度滑块" :disabled="drawing.locked.value" />
+              <input :id="idOf('cfg')" v-model.number="state.form.cfg" class="input input-sm native-num" type="number" :min="isMoss ? engineLimits.cfg.min : engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" step="0.1" :disabled="drawing.locked.value" />
             </div>
 
             <div v-if="isMoss && state.form.mossAcceleration !== 'off'" class="native-slider-field">
