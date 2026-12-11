@@ -136,6 +136,14 @@ async fn perform(
             "Workspace session no longer matches this workspace",
         ));
     }
+    if let [owner, action] = path.as_slice()
+        && owner == "storage-diagnostics"
+    {
+        if !crate::security::is_direct_local(headers, peer.ip()) {
+            return Err(ApiError::new(403, "LOCAL_ONLY", "存储诊断仅供本机工作区使用"));
+        }
+        return crate::control::storage_diagnostics::perform(state, &storage, &session, method, action, &body).await;
+    }
     if path.first().is_some_and(|part| part == "companion-channels") {
         if !crate::security::is_direct_local(headers, peer.ip()) {
             return Err(ApiError::new(403, "LOCAL_ONLY", "桌宠消息连接仅供本机设置"));

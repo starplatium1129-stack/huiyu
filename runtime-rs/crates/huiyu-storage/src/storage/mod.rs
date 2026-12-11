@@ -10,6 +10,7 @@ pub use huiyu_core::canonical::fingerprint as json_fingerprint;
 pub fn portable_workspace_path(root: &std::path::Path, id: &str) -> Result<PathBuf> {
     schema::safe(root, format!("workspaces/{id}"))
 }
+pub mod disk_diagnostics;
 mod garbage;
 mod handle;
 mod image_batches;
@@ -81,6 +82,7 @@ pub struct Storage {
 }
 enum Work {
     ResultVerified(String, Result<result_commit::Verified>),
+    DiskConversion(disk_diagnostics::PreparedConversion),
     RestoreVerified(String, Result<restore::Verification>),
     UploadFinished(String, Result<upload::file::Written>),
     MigrationVerified(String, Result<migration::verification::Outcome>),
