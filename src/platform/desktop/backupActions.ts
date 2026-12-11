@@ -67,15 +67,23 @@ export function parseWorkspaceBackupReceipt(value: unknown): WorkspaceBackupRece
 export async function createWorkspaceRestoreCandidate(receipt: WorkspaceBackupReceipt, signal?: AbortSignal, onProgress?: (value: WorkspaceJobProgress) => void): Promise<{ candidateId: string; revision: number; mediaCount: number }> {
   const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
   if (!workspace) throw new Error('本机工作区尚未连接。')
+  const assertCurrent = () => {
+    signal?.throwIfAborted()
+    const current = getDesktopRuntime().bootstrap?.runtime?.workspace
+    if (receipt.workspaceId !== workspace.workspaceId || current?.workspaceId !== workspace.workspaceId
+      || current.runtimeEpoch !== workspace.runtimeEpoch || current.principalId !== workspace.principalId) {
+      throw new Error('工作区连接已变化，请回到原工作区继续校验。')
+    }
+  }
   const key = WORKSPACE_BACKUP_PENDING_PREFIX + JSON.stringify([workspace.workspaceId,workspace.principalId,'restore',receipt.backupId])
   if (!navigator.locks?.request) throw new Error('当前环境不支持跨窗口安全恢复，请使用新版桌面应用。')
   return navigator.locks.request(key,{signal},async () => {
-    signal?.throwIfAborted()
-    const current = getDesktopRuntime().bootstrap?.runtime?.workspace
-    if (current?.workspaceId !== workspace.workspaceId || current.runtimeEpoch !== workspace.runtimeEpoch || current.principalId !== workspace.principalId) throw new Error('工作区连接已变化，请回到原工作区继续校验。')
+    assertCurrent()
     const operationId = globalThis.localStorage.getItem(key) || crypto.randomUUID()
     globalThis.localStorage.setItem(key,operationId)
     const result = await workspaceRequest<{ candidateId: string; revision: number; mediaCount: number }>({ kind: 'restoreBackup', operationId, backupId: receipt.backupId },signal,onProgress)
+    // A late success belongs to the original connection; keep its retry ID.
+    assertCurrent()
     if (typeof result.candidateId !== 'string' || !/^[0-9a-f-]{36}$/.test(result.candidateId) || !Number.isSafeInteger(result.revision) || result.revision < 0 || !Number.isSafeInteger(result.mediaCount) || result.mediaCount < 0) throw new Error('恢复副本回执无效，续做标记已保留。')
     if (globalThis.localStorage.getItem(key) === operationId) globalThis.localStorage.removeItem(key)
     return result
