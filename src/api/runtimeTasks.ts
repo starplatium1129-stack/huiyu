@@ -240,12 +240,14 @@ export function taskMessage(task: TaskSummary): string {
   if (task.status === 'failed') return '任务未完成，请检查生成环境后重新发起。'
   return ({ queued: '任务已接收。', submitting: '正在提交生成。', running: '正在生成，可切换页面。', succeeded: '正在收取结果。', cancelled: '任务已取消。' } as Record<string, string>)[task.status] || ''
 }
+type RuntimeTaskStreamResult = { kind: 'detail'; task: TaskRecord } | { kind: 'summary-complete' }
+
 async function tryWaitViaSse(
   id: string,
   signal: AbortSignal,
   update: (task: TaskSummary) => void,
   options: { onDetail?: (task: TaskRecord) => void },
-): Promise<TaskRecord | null> {
+): Promise<RuntimeTaskStreamResult | null> {
   ensureAuthority()
   signal.throwIfAborted()
   const expected = epoch()
@@ -319,7 +321,9 @@ async function tryWaitViaSse(
           throw new Error(taskMessage(task))
         }
         if (task.upstreamSettled) {
-          if (task.status === 'succeeded' && task.resultState === 'available') return detail ?? null
+          if (task.status === 'succeeded' && task.resultState === 'available') {
+            return detail ? { kind: 'detail', task: detail } : { kind: 'summary-complete' }
+          }
           throw new Error(taskMessage(task))
         }
         expectSnapshot()
@@ -366,7 +370,8 @@ async function observeRuntimeTask(id: string, signal: AbortSignal, update: (task
   options: RuntimeTaskWaitOptions): Promise<TaskRecord> {
   const expected = epoch()
   const streamed = await tryWaitViaSse(id, signal, update, options)
-  if (streamed) return streamed
+  if (streamed?.kind === 'detail') return streamed.task
+  let needsFinalDetail = streamed?.kind === 'summary-complete'
   let consecutiveFailures = 0
   for (;;) {
     signal.throwIfAborted()
@@ -374,7 +379,10 @@ async function observeRuntimeTask(id: string, signal: AbortSignal, update: (task
     let detail: TaskRecord | undefined
     let task: TaskSummary
     try {
-      detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined
+      // A terminal SSE summary already establishes which task needs its recipe.
+      // Fetch that record directly, while still rechecking its current state.
+      detail = options.onDetail || needsFinalDetail ? await getRuntimeTask(id, signal) : undefined
+      needsFinalDetail = false
       task = detail ?? await getRuntimeTaskSummary(id, signal)
       if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
         && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
