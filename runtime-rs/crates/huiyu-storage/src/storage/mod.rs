@@ -55,6 +55,7 @@ pub use media::Media;
 pub use media::detected_mime;
 pub use tasks::{RecoveryPage, ResultReference};
 pub use thumbnail::{Derivative, DerivativeResponse};
+pub use thumbnail::ladder::{ThumbnailResponse, ThumbnailTier};
 pub use verification::{OpenedMedia, Staged};
 
 pub enum TaskMediaSource {

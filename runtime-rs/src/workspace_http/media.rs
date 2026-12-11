@@ -123,6 +123,55 @@ pub(super) async fn serve(
     Ok(response)
 }
 
+
+pub(super) async fn thumbnail(
+    storage: &Storage,
+    request: &HeaderMap,
+    method: &Method,
+    alias: &str,
+    tier: crate::storage::ThumbnailTier,
+    version: Option<&str>,
+) -> Result<Response> {
+    let tags = |etag: &str| request.get_all(header::IF_NONE_MATCH).iter()
+        .filter_map(|value| value.to_str().ok()).flat_map(|s| s.split(','))
+        .map(str::trim).any(|s| s == "*" || s.trim_start_matches("W/") == etag.trim_start_matches("W/"));
+    let result = tokio::time::timeout(
+        Duration::from_secs(30), storage.media_thumbnail(alias, tier, version, tags),
+    ).await
+        .map_err(|_| ApiError::new(504, "WORKSPACE_TIMEOUT", "Artwork thumbnail timed out"))??
+        .ok_or_else(|| ApiError::new(404, "MEDIA_NOT_FOUND", "Artwork thumbnail unavailable"))?;
+    let etag = HeaderValue::from_str(&result.etag)
+        .map_err(|_| ApiError::new(500, "MEDIA_INVALID", "Artwork thumbnail digest is invalid"))?;
+    let mut response = if let Some(open) = result.file {
+        let requested = (!request.contains_key(header::IF_RANGE))
+            .then(|| header(request, "range")).flatten();
+        let range = match http_media::range(requested, open.bytes) {
+            Ok(range) => range,
+            Err(response) => return Ok(response),
+        };
+        let mut response = http_media::stream(
+            method, range, Source::Opened(open.file, open.closed.clone()), open.closed,
+        ).await?;
+        response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static("image/webp"));
+        response
+    } else {
+        StatusCode::NOT_MODIFIED.into_response()
+    };
+    set_preview_cache_headers(&mut response, etag, result.immutable);
+    Ok(response)
+}
+
+fn set_preview_cache_headers(response: &mut Response, etag: HeaderValue, immutable: bool) {
+    let headers = response.headers_mut();
+    headers.insert(header::ETAG, etag);
+    headers.insert(header::CACHE_CONTROL, HeaderValue::from_static(if immutable {
+        "private, max-age=31536000, immutable"
+    } else {
+        "private, no-cache, must-revalidate"
+    }));
+    headers.append(header::VARY, HeaderValue::from_static("X-AICS-Workspace-Session"));
+}
+
 fn metadata_headers(response: &mut Response, media: &Media, offset: u64) -> Result<()> {
     let output = response.headers_mut();
     output.insert(
@@ -184,23 +233,26 @@ pub(super) async fn derivative(
     let etag = HeaderValue::from_str(&result.etag)
         .map_err(|_| ApiError::new(500, "MEDIA_INVALID", "Artwork derivative digest is invalid"))?;
     let mut response = if let Some(image) = result.image.filter(|_| !tags().any(|value| value == "*")) {
-        let length = image.bytes.len();
-        let mut response = if *method == Method::HEAD { Body::empty() } else { Body::from(image.bytes) }
-            .into_response();
+        // The derivative validator is weak. With If-Range present, send the
+        // whole current representation rather than combining it with stale bytes.
+        let requested = (!request.contains_key(header::IF_RANGE))
+            .then(|| header(request, "range")).flatten();
+        let range = match http_media::range(requested, image.bytes.len() as u64) {
+            Ok(range) => range,
+            Err(response) => return Ok(response),
+        };
+        let mut response = http_media::stream(
+            method,
+            range,
+            Source::Bytes(image.bytes),
+            tokio_util::sync::CancellationToken::new(),
+        ).await?;
         response.headers_mut().insert(header::CONTENT_TYPE, HeaderValue::from_static(image.mime));
-        response.headers_mut().insert(header::CONTENT_LENGTH, HeaderValue::from(length));
         response
     } else {
         StatusCode::NOT_MODIFIED.into_response()
     };
-    let headers = response.headers_mut();
-    headers.insert(header::ETAG, etag);
-    headers.insert(header::CACHE_CONTROL, HeaderValue::from_static(if result.immutable {
-        "private, max-age=31536000, immutable"
-    } else {
-        "private, no-cache, must-revalidate"
-    }));
-    headers.append(header::VARY, HeaderValue::from_static("X-AICS-Workspace-Session"));
+    set_preview_cache_headers(&mut response, etag, result.immutable);
     Ok(response)
 }
 

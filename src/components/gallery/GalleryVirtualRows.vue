@@ -84,14 +84,14 @@ function observeGroupOffset(element: HTMLElement, publish: (top: number) => void
   }
 }
 </script>
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id'>">
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, type ComponentPublicInstance } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { defaultRangeExtractor, useWindowVirtualizer, type Range } from '@tanstack/vue-virtual'
 import type { ArtworkRecord } from '@/types/artwork'
 import { galleryRatio, type GalleryRow } from '@/composables/gallery/useGalleryListMotion'
 
-const props = defineProps<{ rows: GalleryRow[]; ratioOf: (item: ArtworkRecord) => number; enabled: boolean; deferOffscreen?: boolean }>()
+const props = defineProps<{ rows: GalleryRow<T>[]; ratioOf: (item: T) => number; enabled: boolean; deferOffscreen?: boolean }>()
 const emit = defineEmits<{ rendered: [] }>()
 const root = ref<HTMLElement | null>(null), active = ref(false), width = ref(0), gap = ref(20), scrollMargin = ref(0)
 const foldEnd = ref(Infinity)
@@ -106,7 +106,7 @@ const rangeExtractor = computed(() => {
     return indices.sort((a, b) => a - b)
   }
 })
-function rowHeight(row: GalleryRow) {
+function rowHeight(row: GalleryRow<T>) {
   return Math.max(1, Math.round(((width.value || 360) * row.fill - gap.value * (row.items.length - 1)) / row.ratio + 68))
 }
 const virtualizer = useWindowVirtualizer<HTMLElement>(computed(() => ({

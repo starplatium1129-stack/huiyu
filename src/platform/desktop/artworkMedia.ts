@@ -126,14 +126,20 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
   }
 
   async function getImageDerivative(id: string, width?: number, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null> {
-    signal?.throwIfAborted()
     if (width !== undefined && (!Number.isSafeInteger(width) || width < 1 || width > 8192)) throw new Error('作品预览宽度无效')
-    const authority = key(id)
     const variant = width === undefined ? 0 : [560, 1120, 1680, 2240, 3360, 4480, 8192].find(bucket => bucket >= width) ?? 8192
-    const identity = authority + '/' + variant
+    return readImageDerivative(id, variant ? `?width=${variant}` : '', signal)
+  }
+  async function getImageThumbnail(id: string, tier: 256 | 560, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null> {
+    return readImageDerivative(id, `?tier=${tier}`, signal)
+  }
+  async function readImageDerivative(id: string, query: string, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null> {
+    signal?.throwIfAborted()
+    const authority = key(id)
+    const identity = authority + '/' + query
     const entry = derivatives.get(identity) ?? await readShared(derivativeReads, identity, async readSignal => {
       const path = '/api/workspace/media/' + encodeURIComponent(id) + '/derivative'
-      const response = await desktopRuntimeFetch(variant ? path + '?width=' + variant : path, { signal: readSignal, cache: 'no-cache' })
+      const response = await desktopRuntimeFetch(path + query, { signal: readSignal, cache: 'no-cache' })
       try {
         if (response.status === 404) return null
         if (!response.ok) throw new Error('作品预览读取未完成')
@@ -280,5 +286,5 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       if (value && renderingThumbnails.get(identity) === rendering && key(id) === identity) remember(identity, value)
     } finally { if (renderingThumbnails.get(identity) === rendering) renderingThumbnails.delete(identity) }
   }
-  return { getImage, getImageDerivative, clearImageDerivatives, getThumbnail, setThumbnail, cacheThumbnail, forgetThumbnail }
+  return { getImage, getImageDerivative, getImageThumbnail, clearImageDerivatives, getThumbnail, setThumbnail, cacheThumbnail, forgetThumbnail }
 }

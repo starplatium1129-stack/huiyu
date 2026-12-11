@@ -2,7 +2,7 @@ import { computed, onDeactivated, onUnmounted, ref, shallowRef, watch, type Ref 
 import { artworkRepository } from '@/storage/artworkRepository'
 import { useOriginalImage } from '../useOriginalImage'
 import type { ArtworkRecord } from '@/types/artwork'
-import { artworkIndexById, readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
+import { artworkIndexById, readGalleryThumbnail, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
 import { forgetDecodedImageUrl, markImageUrlDecoded } from '@/composables/useImageViewport'
 
@@ -39,7 +39,6 @@ export function useGalleryViewer(options: {
   let previewRevision = 0, navigationRevision = 0
   let lastDirection: -1 | 0 | 1 = 0
   let detailsController: AbortController | null = null
-  let neighborPrefetchTimer: ReturnType<typeof setTimeout> | undefined
 
   interface PrefetchedOriginal {
     url: string
@@ -62,7 +61,6 @@ export function useGalleryViewer(options: {
   }
 
   function releasePrefetchedOriginals() {
-    clearTimeout(neighborPrefetchTimer)
     detailsController?.abort(); detailsController = null
     for (const controller of prefetchControllers.values()) controller.abort()
     prefetchControllers.clear()
@@ -133,17 +131,6 @@ export function useGalleryViewer(options: {
     })()
   }
 
-  function scheduleNeighborOriginalPrefetch(centerIndex: number) {
-    clearTimeout(neighborPrefetchTimer)
-    if (disposed || mediaSuspended || centerIndex < 0) return
-    const direction = lastDirection || 1
-    neighborPrefetchTimer = setTimeout(() => {
-      if (disposed || mediaSuspended || viewerIndex.value !== centerIndex) return
-      for (const offset of [direction, -direction, 2 * direction]) {
-        prefetchViewerImage(options.visible.value[centerIndex + offset])
-      }
-    }, 45)
-  }
 
   function hydrateDetailsOnly(source: ArtworkRecord) {
     if (!source._gallerySummary) return
@@ -198,7 +185,7 @@ export function useGalleryViewer(options: {
       void (async () => {
         let lease: ArtworkDerivativeLease | null = null
         try {
-          lease = await readGalleryDerivative(repository, imageId, undefined, controller.signal)
+          lease = await readGalleryThumbnail(repository, imageId, 256, controller.signal)
           if (disposed || viewerIndex.value < 0 || controller.signal.aborted || repository !== artworkRepository
             || session !== original.session.value || !lease) return
           const live = options.visible.value.find(candidate => String(candidate.id) === String(item.id))
@@ -298,12 +285,10 @@ export function useGalleryViewer(options: {
     if (canAdoptPrefetched) hydrateDetailsOnly(item)
     else if (!reuseImage) void hydrate(item)
     hydratePreviews()
-    scheduleNeighborOriginalPrefetch(index)
     if (index >= options.visible.value.length - 5 && options.hasMore?.value) void options.loadMore?.()
   }
 
   function closeViewer() {
-    clearTimeout(neighborPrefetchTimer)
     detailsController?.abort(); detailsController = null
     navigationRevision++; original.stop()
     previewRevision++

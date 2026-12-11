@@ -386,6 +386,15 @@ impl Storage {
     ) -> Result<Option<DerivativeResponse>> {
         thumbnail::read_binary(self, alias, width, version_hash, matches_tag).await
     }
+    pub async fn media_thumbnail(
+        &self,
+        alias: &str,
+        tier: ThumbnailTier,
+        version_hash: Option<&str>,
+        matches_tag: impl FnOnce(&str) -> bool,
+    ) -> Result<Option<ThumbnailResponse>> {
+        thumbnail::ladder::read(self, alias, tier, version_hash, matches_tag).await
+    }
     pub async fn open_media(&self, alias: &str) -> Result<OpenedMedia> {
         let media = self.lookup_media(alias).await?;
         self.verification
@@ -406,6 +415,7 @@ impl Storage {
         self.jobs.cancel_all();
         // Wake input/result writers outside the actor before draining admitted work.
         self.result_writes.close();
+        self.derivatives.1.close();
         self.jobs.close().await;
         self.verification.close().await;
         self.thumbnails.close().await;

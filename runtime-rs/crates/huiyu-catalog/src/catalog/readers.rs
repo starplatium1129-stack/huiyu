@@ -138,12 +138,12 @@ impl OpenReader {
         // Keep mmap disabled on Windows so external catalog replacement/restore never hits ERROR_USER_MAPPED_FILE.
         #[cfg(windows)]
         catalog.connection.execute_batch(
-            "PRAGMA query_only=ON; PRAGMA cache_size=-16384;
+            "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384;
              PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY;",
         )?;
         #[cfg(not(windows))]
         catalog.connection.execute_batch(
-            "PRAGMA query_only=ON; PRAGMA cache_size=-16384;
+            "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384;
              PRAGMA mmap_size=67108864; PRAGMA temp_store=MEMORY;",
         )?;
         let (identity, modified) = file_stamp(&catalog.options.database)?;
@@ -174,8 +174,10 @@ fn pragma(catalog: &Catalog, name: &str) -> Result<i64> {
 
 fn schema_policy_current(catalog: &Catalog) -> Result<bool> {
     Ok(catalog.connection.query_row(
-        "SELECT COUNT(*)=2 FROM catalog_meta
-         WHERE (key='schema' AND value='1') OR (key='seedPolicy' AND value='2')",
+        "SELECT (SELECT COUNT(*) FROM catalog_meta
+                  WHERE (key='schema' AND value='1') OR (key='seedPolicy' AND value='2'))=2
+           AND (SELECT COUNT(*) FROM sqlite_schema WHERE type='index'
+                  AND name IN ('catalog_character_newest','catalog_character_updated'))=2",
         [],
         |row| row.get(0),
     )?)

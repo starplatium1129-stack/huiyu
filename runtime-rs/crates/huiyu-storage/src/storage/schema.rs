@@ -388,7 +388,7 @@ pub(super) fn open_reader(
     db.busy_timeout(std::time::Duration::from_secs(5))?;
     db.set_prepared_statement_cache_capacity(32);
     db.execute_batch(
-        "PRAGMA query_only=ON; PRAGMA cache_size=-4096;
+        "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-4096;
          PRAGMA mmap_size=33554432; PRAGMA temp_store=MEMORY;",
     )?;
     verify_identity(&db, &workspace_id, VERSION)?;
