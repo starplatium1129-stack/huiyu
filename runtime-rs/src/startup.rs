@@ -5,6 +5,9 @@ use tokio_util::sync::CancellationToken;
 
 pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
+    if args.first().is_some_and(|arg| arg == "--fixture-mode") {
+        return crate::fixture::run(&args).await;
+    }
     #[cfg(windows)]
     if let [mode, id] = args.as_slice() && mode == "--anima-worker" {
         crate::generation::native::sd_cpp::worker::child(id)?;
@@ -45,7 +48,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         println!(
-            "huiyu-runtime --app-root <path> [--bind 127.0.0.1:3000]\n  [--workspace-root <absolute-private-path> --workspace-id <id> [--create-workspace]]\nDesktop session: AICS_DESKTOP_GATEWAY_TOKEN + AICS_DESKTOP_SOURCE_PROFILE_ID.\nMaintenance recovery: huiyu-runtime maintenance-recovery --help\nOffline import: huiyu-runtime offline-import --help"
+            "huiyu-runtime --app-root <path> [--bind 127.0.0.1:3000]\n  [--workspace-root <absolute-private-path> --workspace-id <id> [--create-workspace]]\nDesktop session: AICS_DESKTOP_GATEWAY_TOKEN + AICS_DESKTOP_SOURCE_PROFILE_ID.\nMaintenance recovery: huiyu-runtime maintenance-recovery --help\nOffline import: huiyu-runtime offline-import --help\nLocal tests: huiyu-runtime --fixture-mode [--app-root <path>] [--bind 127.0.0.1:0]"
         );
         return Ok(());
     }
