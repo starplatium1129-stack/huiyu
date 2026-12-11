@@ -77,14 +77,20 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
         reply = await call('status')
       }
       if (reply.job?.operationId !== operation) throw new Error('备份回执编号不匹配')
-      settled = ['succeeded','failed','cancelled'].includes(reply.job.state)
+      settled = reply.job.state === 'failed' || reply.job.state === 'cancelled'
       if (reply.job.state === 'cancelled') { if (!disposed) flash('已取消完整备份操作，原工作区保留'); return }
       if (reply.job?.state !== 'succeeded' || !reply.job.result) throw new Error(reply.job?.error || '备份结果尚未确认，请保持程序打开并重试查询')
       if (action === 'import') {
+        // Keep the original operation queryable until its verified preview survives reload.
+        try { globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(reply.job.result)) }
+        catch { throw new Error('恢复副本已核验，但预览标记未能保存；原工作区未改动，可重试从原操作取回预览。') }
         candidate.value = reply.job.result
-        globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(candidate.value))
+        settled = true
         if (!disposed) flash(`完整备份已核验，共 ${candidate.value.mediaCount} 个媒体；可切换到恢复副本。`)
-      } else if (!disposed) flash(`完整备份已保存：${reply.job.result.path}`)
+      } else {
+        settled = true
+        if (!disposed) flash(`完整备份已保存：${reply.job.result.path}`)
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : '完整备份操作未完成'
       if (message.includes('WORKSPACE_JOB_NOT_FOUND')) settled = true
