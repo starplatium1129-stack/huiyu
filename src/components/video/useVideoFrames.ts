@@ -181,7 +181,12 @@ export function useVideoFrames(deps: VideoFramesDeps) {
       // A matching optimistic draft is not proof of persistence. Flush it again.
       else await deps.persistImportedCtx(ctx.imageId)
       if (!current()) return
-      if (!videoStore.consumeImageCtx(ctx)) deps.statusError.value = '视频草稿已保存，导入待办更新失败；请重新进入页面重试'
+      // The draft is durable; showing its frame need not wait for the inbox acknowledgement.
+      void videoStore.consumeImageCtx(ctx).then(consumed => {
+        if (!consumed && current()) {
+          deps.statusError.value = '视频草稿已保存，导入待办尚未确认；请回到原工作区后重新进入页面重试'
+        }
+      })
     } catch {
       if (current()) deps.statusError.value = '视频草稿尚未写稳，绘图导入待办已保留；请保持原工作区连接并重试'
     }

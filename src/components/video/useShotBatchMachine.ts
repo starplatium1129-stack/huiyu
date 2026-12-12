@@ -3,6 +3,7 @@ import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, type Comput
 import { cancelVideoBatch, concatVideoBatch, fetchVideoBatch, type CreateVideoBatchInput, type VideoBatch, type VideoQuality } from '@/api/videoApi'
 import { observeAcceptedRuntimeVideoBatch, prepareRuntimeVideoRetry } from '@/api/videoRequests'
 import { ApiClientError } from '@/api/client'
+import { concatNeedsReadback, readPendingConcat } from '@/api/videoConcatReadback'
 import { hasRuntimeTasks, isRuntimeTaskId } from '@/api/runtimeTasks'
 import { useVideoRequest, videoRequestSettled } from '@/composables/video/useVideoRequest'
 import { VIDEO_BATCH_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
@@ -48,6 +49,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   const shotSubmissions = new WeakMap<ShotDraft, ShotSubmissionRecord>()
   let pollTimer = 0, disposed = false, pageActive = true, operationSerial = 0
   let readRequest: AbortController | null = null
+  let concatReadback: AbortController | undefined
   let admitted: { key: string; id: string; session: string } | undefined
   function check() {
     submission.check()
@@ -252,26 +254,45 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     if (!batch.value || !canConcat.value || concating.value || retrying.value || cancelling.value) return
     const id = batch.value.id, serial = beginOperation(); concating.value = true
     ownsTrackedTask.value = true
+    batchError.value = ''
+    const controller = new AbortController()
+    concatReadback = controller
+    const current = () => !disposed && serial === operationSerial && batch.value?.id === id
     try {
       check()
-      const value = (await concatVideoBatch(id)).batch
-      check(); submission.update(value)
-      if (!disposed && serial === operationSerial && batch.value?.id === id) batch.value = value
-    } catch (error) { if (!disposed && serial === operationSerial) batchError.value = error instanceof Error ? error.message : '拼接未确认，请重新读取原批次后核对' }
-    finally { concating.value = false; if (pageActive) void readBatch() }
+      let value: VideoBatch | null
+      try { value = (await concatVideoBatch(id)).batch }
+      catch (error) {
+        if (!current() || !isRuntimeTaskId(id) || !concatNeedsReadback(error)) throw error
+        // The desktop action can outlive its HTTP reply. Observe only the
+        // original batch; never replay the POST on transport failure.
+        value = await readPendingConcat(async signal => {
+          check()
+          const result = (await fetchVideoBatch(id, signal)).batch
+          check()
+          return result
+        }, controller.signal)
+      }
+      if (!current()) return
+      check()
+      if (!value) throw new Error('尚未确认拼接结果；已保留原分镜，可重新读取原批次。')
+      submission.update(value)
+      batch.value = value
+    } catch (error) { if (current()) batchError.value = error instanceof Error ? error.message : '拼接未确认，请重新读取原批次后核对' }
+    finally { concatReadback = undefined; concating.value = false; if (pageActive) void readBatch() }
   }
   async function reconnectBatch(id = '') {
     if (id && id !== batch.value?.id && id !== submission.request.value?.taskId) trackedTask?.detachBinding()
     ownsTrackedTask.value = false
     admitted = undefined
-    stopReads(); operationSerial++
+    stopReads(); operationSerial++; concatReadback?.abort()
     reconnectTarget.value = id
     batchReadError.value = ''; batchReadRetryable.value = false
     await readBatch()
   }
   onDeactivated(() => { pageActive = false; admitted = undefined; ownsTrackedTask.value = false; if (!concating.value) operationSerial++; stopReads() })
   onActivated(() => { pageActive = true; void readBatch() })
-  onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; stopReads() })
+  onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; concatReadback?.abort(); stopReads() })
   const trackedTask = useTrackedTask(() => {
     const current = submitting.value ? null : batch.value
     const unconfirmed = !current ? batchRecoveryPending.value : current.needsReview

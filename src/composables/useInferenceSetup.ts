@@ -183,6 +183,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       const signal = planController.signal
       let [result, binding] = await Promise.all([inferenceSetupApi.getPlan(signal, modelId.value || undefined), desktop?.getWorkspace()])
       if (disposed || revision !== planVersion) return
+      if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
       if (!modelId.value) {
         const choices = videoRequested.value ? result.models.filter(model => model.family === 'video') : result.models
         const available = videoRequested.value ? choices.find(model => model.installed) ?? choices.find(model => model.localVideoImport) : undefined
@@ -193,10 +194,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
         if (preferred && preferred !== result.selectedModelId) {
           result = await inferenceSetupApi.getPlan(signal, preferred)
           if (disposed || revision !== planVersion) return
+          if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
         }
         modelId.value = result.selectedModelId
       }
-      if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
       workspacePending.value = binding?.restartRequired ?? false
       // Background readiness owns the saved state, not an open directory draft.
       if (!workspaceOpen.value) workspaceDraft.value = binding?.root ?? result.workspacePath

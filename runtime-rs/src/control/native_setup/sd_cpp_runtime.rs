@@ -161,11 +161,11 @@ pub(super) fn support_reasons(hardware: &Value, variant: &SdCppVariant) -> Vec<S
 fn support_reasons_for(
     hardware: &Value,
     variant: &SdCppVariant,
-    windows_x64: bool,
+    is_windows_x64: bool,
     has_vulkan_loader: impl FnOnce() -> bool,
 ) -> Vec<String> {
     let mut reasons = Vec::new();
-    if !windows_x64 {
+    if !is_windows_x64 {
         reasons.push("零 Python 原生核心目前提供 Windows x64 预编译包".into());
     }
     if hardware["windowsBuild"]
@@ -1233,7 +1233,11 @@ pub(super) mod tests {
         let v_nv = select_variant(&nvidia).unwrap();
         assert_eq!(v_nv.variant, "cuda12");
         assert_eq!(v_nv.backend, "cuda0");
-        assert!(support_reasons_for(&nvidia, &v_nv, true, || true).is_empty());
+        assert!(support_reasons_for(&nvidia, &v_nv, true, || panic!("CUDA should not probe Vulkan")).is_empty());
+        assert_eq!(support_reasons_for(&nvidia, &v_nv, false, || true).len(), 1);
+        if !cfg!(all(windows, target_arch = "x86_64")) {
+            assert!(!support_reasons(&nvidia, &v_nv).is_empty());
+        }
 
         let amd = json!({
             "windowsBuild": 22631,
@@ -1244,7 +1248,6 @@ pub(super) mod tests {
         assert_eq!(v_amd.variant, "vulkan");
         assert_eq!(v_amd.backend, "vulkan0");
         assert!(support_reasons_for(&amd, &v_amd, true, || true).is_empty());
-        assert_eq!(support_reasons_for(&amd, &v_amd, false, || true).len(), 1);
         assert_eq!(support_reasons_for(&amd, &v_amd, true, || false).len(), 1);
     }
 

@@ -247,6 +247,7 @@ export interface VideoBatch {
   progress: { total: number; succeeded: number; failed: number }
   createdAt: number
   shots: VideoBatchShot[]
+  concatStage?: 'none' | 'processing' | 'available'
   concatAvailable: boolean
   concatUrl: string | null
 }

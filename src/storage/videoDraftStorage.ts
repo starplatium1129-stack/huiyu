@@ -2,9 +2,10 @@ import { ref } from 'vue'
 import { profileDraftStorage, writeProfileDraft, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { decodeVideoDraft } from './videoDraftCodec'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { sameTempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 
 interface PendingVideoDraft {
-  receipt: ProfileWriteReceipt
+  receipt?: ProfileWriteReceipt
   raw: string
   owner: string
 }
@@ -13,6 +14,14 @@ function owner() {
   const bootstrap = getDesktopRuntime().bootstrap
   const workspace = bootstrap?.runtime?.workspace
   return JSON.stringify([location.origin, bootstrap?.sourceProfileId, workspace?.workspaceId, workspace?.principalId])
+}
+
+/** A disconnect may keep the same logical workspace; the outbox decides whether it can save. */
+export function ownsVideoDraft(source: TempResultOwner) {
+  if (sameTempResultOwner(source)) return true
+  const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
+  return source.kind === 'workspace' && workspace?.workspaceId === source.workspaceId
+    && workspace.principalId === source.principalId
 }
 
 /** Admit a pending debounce before a native/profile close can discard it. */
@@ -37,8 +46,12 @@ export function createVideoDraftStorage() {
   const writeErrors = ref<Record<string, string>>({})
   const writes = new Map<string, PendingVideoDraft>()
   async function confirmWrite(key: string, entry: PendingVideoDraft) {
-    if (entry.owner !== owner()) throw new Error('草稿所属工作区已变化，请回到原工作区后重试')
     try {
+      if (entry.owner !== owner()) throw new Error('草稿所属工作区已变化，请回到原工作区后重试')
+      if (!entry.receipt) {
+        if (issues.value[key]) throw new Error(issues.value[key])
+        entry.receipt = writeProfileDraft(key, entry.raw)
+      }
       await entry.receipt.confirm()
       if (writes.get(key) === entry) { writes.delete(key); delete writeErrors.value[key] }
     } catch (error) {
@@ -60,16 +73,29 @@ export function createVideoDraftStorage() {
       return null
     }
   }
-  function write<T>(key: string, value: unknown, decode: (value: unknown) => T): T | null {
+  function write<T>(key: string, value: unknown, decode: (value: unknown) => T, retainEditorSnapshot?: (snapshot: T) => void): T | null {
     if (issues.value[key]) return null
+    let snapshot: T, raw: string
     try {
-      const snapshot = decode(value)
-      const raw = JSON.stringify(Array.isArray(snapshot) ? snapshot : { ...snapshot, _videoDraftVersion: 1 })
-      const saved = { receipt: writeProfileDraft(key, raw), raw, owner: owner() }
-      writes.set(key, saved)
-      void confirmWrite(key, saved).catch(() => { /* Reported separately from malformed records. */ })
-      return snapshot
+      snapshot = decode(value)
+      raw = JSON.stringify(Array.isArray(snapshot) ? snapshot : { ...snapshot, _videoDraftVersion: 1 })
     } catch { return null }
+
+    const entry: PendingVideoDraft = { raw, owner: owner() }
+    try { entry.receipt = writeProfileDraft(key, raw) }
+    catch (error) {
+      // Editable drafts may already have changed before admission failed
+      // (e.g. session storage quota). Keep those bytes, not failed handoffs.
+      if (retainEditorSnapshot) {
+        writes.set(key, entry)
+        writeErrors.value[key] = error instanceof Error ? error.message : '草稿尚未保存'
+        retainEditorSnapshot(snapshot)
+      }
+      return null
+    }
+    writes.set(key, entry)
+    void confirmWrite(key, entry).catch(() => { /* Reported separately from malformed records. */ })
+    return snapshot
   }
   async function discard() {
     // Only explicitly selected damaged records are removed. Keep original bytes

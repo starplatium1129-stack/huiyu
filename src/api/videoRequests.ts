@@ -344,6 +344,9 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
       resultAvailable: result, resultUrl: result ? runtimeResultPath(task, position) : null }
   })
   const concatAvailable = task.resultRefs.some(ref => ref.index === shots.length)
+  const rawConcatStage = task.checkpoint?.concatStage
+  const concatStage = rawConcatStage === 'none' || rawConcatStage === 'processing' || rawConcatStage === 'available'
+    ? rawConcatStage : undefined
   const unknown = task.recoveryState !== 'normal'
   const terminal = ['succeeded', 'failed', 'cancelled'].includes(task.status)
   const needsReview = unknown || task.resultState === 'unavailable' || terminal && !task.upstreamSettled
@@ -351,7 +354,7 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
     modelId: text(input.modelId), aspectRatio: text(input.aspectRatio) as VideoBatch['aspectRatio'], quality: text(input.quality) as VideoQuality,
     steps: input.steps === 2 || input.steps === 4 ? input.steps : 8, linkLastFrame: input.linkLastFrame === true,
     progress: { total: shots.length, succeeded: shots.filter(shot => shot.status === 'succeeded').length, failed: shots.filter(shot => shot.status === 'failed').length },
-    createdAt: task.createdAt, shots, concatAvailable, concatUrl: concatAvailable ? runtimeResultPath(task, shots.length) : null }
+    createdAt: task.createdAt, shots, concatStage, concatAvailable, concatUrl: concatAvailable ? runtimeResultPath(task, shots.length) : null }
 }
 /** Prepare a selected-shot retry without admitting work; its caller saves a fresh request first. */
 export async function prepareRuntimeVideoRetry(id: string, indices: number[], signal?: AbortSignal): Promise<{ input: Record<string, unknown>; context: Record<string, unknown> }> {
