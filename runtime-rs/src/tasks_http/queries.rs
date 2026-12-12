@@ -20,9 +20,10 @@ pub(super) async fn read(
                 "Method not allowed",
             ));
         }
-        let prefer_summary = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
-            .any(|(key, value)| key == "summary" && value == "true");
-        return stream_events(state, storage, session, id, prefer_summary).await;
+        let mut query = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes());
+        let prefer_summary = query.clone().any(|(k, v)| k == "summary" && v == "true");
+        let delta = query.any(|(k, v)| k == "preview" && v == "delta");
+        return stream_events(state, storage, session, id, prefer_summary, delta).await;
     }
     if let [id, result, index] = path
         && result == "results"
@@ -138,6 +139,7 @@ async fn build_event_frame(
     session: &Session,
     id: &str,
     prefer_summary: bool,
+    cursor: &mut Option<crate::generation::PreviewStream>,
 ) -> Result<(Value, bool)> {
     let mut task = get(state, storage, session, id, prefer_summary).await?;
     if prefer_summary
@@ -172,6 +174,12 @@ async fn build_event_frame(
         "runtimeEpoch": storage.runtime_epoch(),
         "executionAvailable": state.tasks.is_some(),
     });
+    if let Some(cursor) = cursor
+        && let Some(live) = task.get_mut("liveProgress")
+        && cursor.omit_repeat(live)
+    {
+        envelope["reusePreview"] = Value::Bool(true);
+    }
     envelope["result"] = task;
     Ok((envelope, terminal))
 }
@@ -182,12 +190,14 @@ async fn stream_events(
     session: &Session,
     id: &str,
     prefer_summary: bool,
+    delta: bool,
 ) -> Result<Response> {
     let rx = state
         .tasks
         .as_ref()
         .map(|runtime| runtime.subscribe_events());
-    let (first_frame, first_terminal) = build_event_frame(state, storage, session, id, prefer_summary).await?;
+    let mut cursor = delta.then(crate::generation::PreviewStream::default);
+    let (first_frame, first_terminal) = build_event_frame(state, storage, session, id, prefer_summary, &mut cursor).await?;
     let initial_epoch = storage.runtime_epoch().to_owned();
     let state = state.clone();
     let storage = storage.clone();
@@ -196,7 +206,7 @@ async fn stream_events(
 
     enum StreamState {
         Initial(
-            Option<Value>,
+            Value,
             bool,
             Option<tokio::sync::broadcast::Receiver<String>>,
         ),
@@ -207,8 +217,8 @@ async fn stream_events(
     }
 
     let stream = futures_util::stream::unfold(
-        StreamState::Initial(Some(first_frame), first_terminal, rx),
-        move |stream_state| {
+        (StreamState::Initial(first_frame, first_terminal, rx), cursor),
+        move |(stream_state, mut cursor)| {
             let state = state.clone();
             let storage = storage.clone();
             let session = session.clone();
@@ -216,19 +226,18 @@ async fn stream_events(
             let initial_epoch = initial_epoch.clone();
             async move {
                 match stream_state {
-                    StreamState::Initial(Some(frame), terminal, rx_holder) => {
+                    StreamState::Initial(frame, terminal, rx_holder) => {
                         let event = Event::default()
                             .event("task")
                             .data(serde_json::to_string(&frame).unwrap_or_default());
                         Some((
                             Ok::<Event, Infallible>(event),
-                            StreamState::Watch {
+                            (StreamState::Watch {
                                 rx: rx_holder,
                                 done: terminal,
-                            },
+                            }, cursor),
                         ))
                     }
-                    StreamState::Initial(None, _, _) => None,
                     StreamState::Watch { done: true, .. } => None,
                     StreamState::Watch {
                         mut rx,
@@ -274,14 +283,14 @@ async fn stream_events(
                                     if storage.runtime_epoch() != initial_epoch {
                                         return None;
                                     }
-                                    match build_event_frame(&state, &storage, &session, &id, prefer_summary).await {
+                                    match build_event_frame(&state, &storage, &session, &id, prefer_summary, &mut cursor).await {
                                         Ok((frame, terminal)) => {
                                             let event = Event::default().event("task").data(
                                                 serde_json::to_string(&frame).unwrap_or_default(),
                                             );
                                             return Some((
                                                 Ok(event),
-                                                StreamState::Watch { rx, done: terminal },
+                                                (StreamState::Watch { rx, done: terminal }, cursor),
                                             ));
                                         }
                                         Err(_) => return None,

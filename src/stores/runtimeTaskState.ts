@@ -35,26 +35,43 @@ const publishPendingRequests = () => {
   pendingTaskRequests.value = [...unresolvedTaskRequests.values()].filter(request => request.submitting).map(({ key, kind }) => ({ key, kind }))
 }
 
+function needsUpdate(current: TaskSummary | undefined, task: TaskSummary): boolean {
+  return !current || current.runtimeEpoch !== task.runtimeEpoch || current.revision < task.revision
+}
+
 export function mergeTasks(incoming: readonly (TaskRecord | TaskSummary)[], expected: string, replace = false): void {
   if (incoming.length === 0 && !replace) return
   // Validate the whole response before publishing any partial state. Revisions
   // identify immutable runtime snapshots; unchanged polling must not clone and
   // re-sort every task or invalidate all derived UI snapshots every 2.5 seconds.
   if (incoming.some(task => task.runtimeEpoch !== expected)) throw new Error('运行时已更换，请重新读取任务')
-  const records = new Map(replace ? [] : taskRecords.value.map(task => [task.taskId, task] as const))
-  let changed = replace
-  for (const task of incoming) {
-    const current = records.get(task.taskId)
-    if (!current || current.runtimeEpoch !== task.runtimeEpoch || current.revision < task.revision) {
-      records.set(task.taskId, structuredClone(summarizeTask(task))); changed = true
+  let next: TaskSummary[] | undefined
+  if (!replace && incoming.length === 1) {
+    // A live progress update normally carries the same durable revision.
+    // Still resolve its request key below, even if the list stays untouched.
+    const task = incoming[0]!
+    const index = taskRecords.value.findIndex(item => item.taskId === task.taskId)
+    if (needsUpdate(taskRecords.value[index], task)) {
+      next = taskRecords.value.slice()
+      next[index < 0 ? next.length : index] = structuredClone(summarizeTask(task))
     }
+  } else {
+    const records = new Map(replace ? [] : taskRecords.value.map(task => [task.taskId, task] as const))
+    let changed = replace
+    for (const task of incoming) {
+      if (needsUpdate(records.get(task.taskId), task)) {
+        records.set(task.taskId, structuredClone(summarizeTask(task))); changed = true
+      }
+    }
+    if (changed) next = [...records.values()]
   }
-  if (changed) {
+  if (next) {
     let recent = 0
-    taskRecords.value = [...records.values()].sort((a, b) => b.revision - a.revision)
+    taskRecords.value = next.sort((a, b) => b.revision - a.revision)
       .filter(task => !task.upstreamSettled || task.recoveryState !== 'normal' || recent++ < 60)
       .sort((a, b) => b.createdAt - a.createdAt)
   }
+  if (!unresolvedTaskRequests.size) return
   const received = new Set(incoming.map(task => task.requestKey))
   let resolved = false
   for (const [input, pending] of unresolvedTaskRequests) if (received.has(pending.key)) { unresolvedTaskRequests.delete(input); resolved = true }

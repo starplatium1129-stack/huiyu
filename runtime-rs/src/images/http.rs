@@ -258,7 +258,9 @@ async fn job_events(
         }
         Err(err) => return err.into_response(),
     };
-    let stream = futures_util::stream::unfold((sub, true, false), move |(mut sub, first, done)| async move {
+    let delta = !is_guest && query.get("preview").is_some_and(|v| v == "delta");
+    let cursor = generation::PreviewStream::default();
+    let stream = futures_util::stream::unfold((sub, true, false, cursor), move |(mut sub, first, done, mut cursor)| async move {
         if done {
             return None;
         }
@@ -293,10 +295,13 @@ async fn job_events(
             }
         }
         let mut envelope = json!({ "ok": true, "job": null });
+        if delta && cursor.omit_repeat(&mut job) {
+            envelope["reusePreview"] = Value::Bool(true);
+        }
         envelope["job"] = job;
         let data = serde_json::to_string(&envelope).unwrap_or_else(|_| "{}".into());
         let event = axum::response::sse::Event::default().data(data);
-        Some((Ok::<_, std::convert::Infallible>(event), (sub, false, terminal)))
+        Some((Ok::<_, std::convert::Infallible>(event), (sub, false, terminal, cursor)))
     });
     let mut resp = axum::response::Sse::new(stream)
         .keep_alive(

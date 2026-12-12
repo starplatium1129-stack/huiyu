@@ -3,7 +3,7 @@ import { ApiClientError } from '../client'
 import { desktopRuntimeFetch, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
 import type { TaskRecord, TaskSummary } from '../../../types/tasks'
 import { mergeTasks } from '../../stores/runtimeTaskState'
-import { createSseLineBlocks } from '@/utils/sseFrames'
+import { createPreviewReader, createSseLineBlocks } from '@/utils/sseFrames'
 import { epoch, assertTaskEpoch, ensureAuthority, base } from './transport'
 import { getRuntimeTask, getRuntimeTaskSummary } from './commands'
 import { taskMessage } from './messages'
@@ -56,8 +56,8 @@ async function tryWaitViaSse(
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
     // Older runtimes ignore the query and keep sending complete records.
-    const progress = options.onDetail ? '' : '?summary=true'
-    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events${progress}`, {
+    const progress = options.onDetail ? '' : '&summary=true'
+    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events?preview=delta${progress}`, {
       method: 'GET',
       headers: { Accept: 'text/event-stream' },
       cache: 'no-store',
@@ -70,6 +70,7 @@ async function tryWaitViaSse(
     reader = response.body.getReader()
     const decoder = new TextDecoder()
     const readBlocks = createSseLineBlocks()
+    const readPreview = createPreviewReader()
     for (;;) {
       const { value, done } = await reader.read()
       signal.throwIfAborted()
@@ -87,7 +88,7 @@ async function tryWaitViaSse(
           else if (line.startsWith('data:')) dataLines.push(line.slice(5).trimStart())
         }
         if (eventName !== 'task' || dataLines.length === 0) continue
-        const frame = JSON.parse(dataLines.join('\n')) as { result?: TaskSummary | TaskRecord; runtimeEpoch?: string }
+        const frame = JSON.parse(dataLines.join('\n')) as { result?: TaskSummary | TaskRecord; runtimeEpoch?: string; reusePreview?: boolean }
         if (expected !== epoch() || frame.runtimeEpoch !== expected) {
           throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
         }
@@ -96,6 +97,7 @@ async function tryWaitViaSse(
           throw new ApiClientError('任务编号与原记录不符', { kind: 'invalid-response' })
         }
         assertRuntimeTaskSession(task)
+        readPreview(task.liveProgress, frame.reusePreview)
         // This parsed frame already belongs to the observer. Publish the
         // summary without creating a detached copy of the entire recipe.
         mergeTasks([task], expected)

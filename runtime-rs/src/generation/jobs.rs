@@ -1,4 +1,27 @@
 use super::*;
+
+// One cursor per SSE connection. Never retain the image in a slow subscriber
+// or share a cursor between jobs. Polls and the first snapshot stay complete.
+#[derive(Default)]
+pub(crate) struct PreviewStream(Option<blake3::Hash>);
+
+impl PreviewStream {
+    pub(crate) fn omit_repeat(&mut self, progress: &mut Value) -> bool {
+        let Some(url) = progress.get("previewDataUrl").and_then(Value::as_str).filter(|s| !s.is_empty()) else {
+            self.0 = None;
+            return false;
+        };
+        let digest = blake3::hash(url.as_bytes());
+        if self.0.replace(digest) != Some(digest) {
+            return false;
+        }
+        if let Some(object) = progress.as_object_mut() {
+            object.remove("previewDataUrl");
+        }
+        true
+    }
+}
+
 pub(super) fn wai_metadata(input: &Input) -> Value {
     let loras = input
         .loras

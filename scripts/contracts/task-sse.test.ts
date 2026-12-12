@@ -105,13 +105,17 @@ test('waitForRuntimeTask streams progress and settles immediately via SSE withou
       throw new Error('should not poll when SSE succeeds')
     },
     fetch: async (url: string) => {
-      assert.equal(url, '/api/tasks/v1/task-1/events')
+      assert.equal(url, '/api/tasks/v1/task-1/events?preview=delta')
       const stream = new ReadableStream<Uint8Array>({
         start(controller) {
           const frame1 = JSON.stringify({
             ok: true,
             runtimeEpoch: 'epoch-1',
-            result: makeTask({ liveProgress: { value: 0.5, message: '4/8', elapsedSeconds: 1 } }),
+            result: makeTask({ liveProgress: { value: 0.5, message: '4/8', elapsedSeconds: 1, previewDataUrl: 'data:image/jpeg;base64,QQ==' } }),
+          })
+          const progress = JSON.stringify({
+            ok: true, runtimeEpoch: 'epoch-1', reusePreview: true,
+            result: makeTask({ liveProgress: { value: 0.625, message: '5/8', elapsedSeconds: 2 } }),
           })
           const frame2 = JSON.stringify({
             ok: true,
@@ -125,6 +129,7 @@ test('waitForRuntimeTask streams progress and settles immediately via SSE withou
             }),
           })
           controller.enqueue(encoder.encode(`event: task\ndata: ${frame1}\n\n`))
+          controller.enqueue(encoder.encode(`event: task\ndata: ${progress}\n\n`))
           controller.enqueue(encoder.encode(`event: task\ndata: ${frame2}\n\n`))
           controller.close()
         },
@@ -135,12 +140,15 @@ test('waitForRuntimeTask streams progress and settles immediately via SSE withou
   t.after(() => { delete (globalThis as Record<string, unknown>).__taskSseFixture })
 
   const controller = new AbortController()
-  const finalTask = await waitForRuntimeTask('task-1', controller.signal, (task: { liveProgress?: { value?: number } }) => {
-    if (task.liveProgress?.value !== undefined) seenSteps.push(task.liveProgress.value)
+  const finalTask = await waitForRuntimeTask('task-1', controller.signal, (task: { liveProgress?: { value?: number; previewDataUrl?: string | null } }) => {
+    if (task.liveProgress?.value !== undefined) {
+      assert.equal(task.liveProgress.previewDataUrl, 'data:image/jpeg;base64,QQ==')
+      seenSteps.push(task.liveProgress.value)
+    }
   }, { timeoutMs: 5000, onDetail: () => {} })
 
   assert.equal(polled, 0)
-  assert.deepEqual(seenSteps, [0.5])
+  assert.deepEqual(seenSteps, [0.5, 0.625])
   assert.equal(finalTask.status, 'succeeded')
   assert.equal(finalTask.revision, 2)
   assert.deepEqual(finalTask.input, { prompt: 'retained recipe' })

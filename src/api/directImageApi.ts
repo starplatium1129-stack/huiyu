@@ -3,6 +3,7 @@ import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIden
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { AnimaPublicJob } from '@/types/anima'
 import { readImageResultBody } from './imageResultBody'
+import { createPreviewReader } from '@/utils/sseFrames'
 
 type DirectImageFamily = 'anima' | 'krea2' | 'qwen' | 'keyframe' | 'moss' | 'manga'
 export function jobPath(family: DirectImageFamily, id?: string): string {
@@ -98,13 +99,14 @@ function observeDirectImageJobSse(
     const timer = setTimeout(() => finishReject(new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })), remaining)
     signal.addEventListener('abort', onAbort, { once: true })
     try {
-      es = new EventSource(resolveRuntimeUrl(`${jobPath(family, id)}/events`))
+      es = new EventSource(resolveRuntimeUrl(`${jobPath(family, id)}/events?preview=delta`))
     } catch {
       finishResolve(null)
       return
     }
     if (typeof es.addEventListener === 'function') es.addEventListener('ping', onPing)
     armIdleWatchdog()
+    const readPreview = createPreviewReader()
     es.onmessage = (event: MessageEvent<string>) => {
       armIdleWatchdog()
       try {
@@ -112,6 +114,12 @@ function observeDirectImageJobSse(
         assertDirectImageRuntime(owner)
         const parsed = JSON.parse(event.data) as Record<string, unknown>
         const job = imageJob(parsed, id)
+        try {
+          readPreview(job, parsed.reusePreview)
+        } catch {
+          finishResolve(null)
+          return
+        }
         const done = handleDirectImageJobState(job, id, update)
         if (done) finishResolve(done)
       } catch (err) {

@@ -1,5 +1,20 @@
 import { createStreamLineReader } from './streamLines'
 
+/** Rebuild complete snapshots before publishing them. A new subscription
+ * never inherits pixels from the previous connection, task or workspace. */
+export function createPreviewReader() {
+  let previous: string | undefined
+  return (progress: { previewDataUrl?: string | null } | null | undefined, reuse: unknown) => {
+    if (reuse === true) {
+      if (!progress || !previous || progress.previewDataUrl !== undefined)
+        throw new Error('预览帧缺失，请重新读取任务状态。')
+      progress.previewDataUrl = previous
+    } else {
+      previous = typeof progress?.previewDataUrl === 'string' ? progress.previewDataUrl : undefined
+    }
+  }
+}
+
 /** Group complete SSE lines while leaving any unfinished event buffered. */
 export function createSseLineBlocks() {
   const reader = createStreamLineReader()

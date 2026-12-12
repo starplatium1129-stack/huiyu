@@ -25,6 +25,7 @@ use crate::{
     upstream::LocalUpstream,
 };
 pub(crate) use http::{RateLimit, limit_request, owner as request_owner};
+pub(crate) use jobs::PreviewStream;
 use plan::Execution;
 pub(crate) use plan::{ComfyPlan, MediaKind};
 pub(crate) use recovery::{RecoveryTask, webui_retired};
