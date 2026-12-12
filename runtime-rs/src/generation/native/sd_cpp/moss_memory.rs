@@ -29,11 +29,22 @@ impl WeightPlacement {
         }
     }
 
-    pub(super) fn moss_ttl_secs(self) -> Option<u64> {
+    pub(super) fn normal_idle_secs(self) -> Option<u64> {
         match self {
             Self::MossStaged => Some(30),
             Self::MossCompact => Some(12),
             _ => None,
+        }
+    }
+
+    // Both processes apply the same cap. The model worker can decline the
+    // extension and the gateway can still end it early on whole-card pressure.
+    pub(super) fn moss_ttl_secs(self) -> Option<u64> {
+        let normal = self.normal_idle_secs()?;
+        if std::env::var_os("AICS_MOSS_ADAPTIVE_IDLE").as_deref() == Some(std::ffi::OsStr::new("0")) {
+            Some(normal)
+        } else {
+            Some(normal + normal.min(15))
         }
     }
 }
@@ -115,8 +126,16 @@ pub(super) fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) 
 }
 
 impl SdCppServer {
+    pub(super) fn effective_idle_secs(&self) -> Option<u64> {
+        #[cfg(windows)]
+        if self.worker.as_ref().and_then(|w| w.budget).is_some_and(|b| b.tight()) {
+            return self.identity.placement.normal_idle_secs();
+        }
+        self.identity.placement.moss_ttl_secs()
+    }
+
     pub(super) fn staged_weights_expired(&self) -> bool {
-        self.identity.placement.moss_ttl_secs().is_some_and(|ttl| {
+        self.effective_idle_secs().is_some_and(|ttl| {
             self.last_image_at
                 .is_none_or(|at| at.elapsed() >= Duration::from_secs(ttl))
         })
@@ -124,22 +143,41 @@ impl SdCppServer {
 
     // Only poll while idle staged weights may still occupy the device. The
     // normal idle token cancels this wait as soon as any job takes the worker.
-    pub(in super::super) fn staged_watch(&self) -> Option<(String, Instant)> {
-        let ttl = self.identity.placement.moss_ttl_secs()?;
-        let deadline = self.last_image_at? + Duration::from_secs(ttl);
-        Some((self.identity.backend.clone(), deadline))
+    pub(in super::super) fn staged_watch(&self) -> Option<IdleWatch> {
+        let placement = self.identity.placement;
+        let last = self.last_image_at?;
+        Some(IdleWatch {
+            backend: self.identity.backend.clone(),
+            normal: last + Duration::from_secs(placement.normal_idle_secs()?),
+            deadline: last + Duration::from_secs(self.effective_idle_secs()?),
+        })
     }
 }
 
-pub(in super::super) async fn wait_for_moss_pressure(watch: Option<(String, Instant)>) {
-    if let Some((backend, deadline)) = watch {
+pub(in super::super) struct IdleWatch {
+    backend: String,
+    normal: Instant,
+    deadline: Instant,
+}
+
+pub(in super::super) async fn wait_for_moss_pressure(watch: Option<IdleWatch>) {
+    if let Some(IdleWatch { backend, normal, deadline }) = watch {
         let mut low = false;
         while Instant::now() < deadline {
             tokio::time::sleep(Duration::from_secs(1)).await;
             if Instant::now() >= deadline {
                 break;
             }
-            let Some(free) = cuda_free_bytes(&backend) else {
+            let available = cuda_free_bytes(&backend);
+            // After the usual 12/30s only retain weights with a live 2 GiB margin.
+            if deadline > normal && Instant::now() >= normal && available.is_none_or(|free| free < 2 * GIB) {
+                return;
+            }
+            let Some(free) = available else {
+                if deadline > normal {
+                    low = false;
+                    continue;
+                }
                 break;
             };
             if low && free < GIB {

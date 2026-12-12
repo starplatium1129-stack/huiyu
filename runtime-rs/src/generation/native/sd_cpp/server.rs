@@ -601,7 +601,7 @@ pub(super) struct CudaDevice {
 }
 
 #[cfg(windows)]
-fn cuda_driver() -> Option<&'static libloading::os::windows::Library> {
+pub(super) fn cuda_driver() -> Option<&'static libloading::os::windows::Library> {
     use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
 
     // Keep the initialized driver loaded for warm jobs. CUDA's device ordinals

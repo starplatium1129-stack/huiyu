@@ -498,8 +498,13 @@ pub(super) async fn execute_image(
             WeightPlacement::MossCompact | WeightPlacement::MossStaged => "staged",
             _ => "disk",
         });
-        if let Some(ttl) = server.identity.placement.moss_ttl_secs() {
+        if let Some(ttl) = server.effective_idle_secs() {
             observation["mossWeightIdleSeconds"] = json!(ttl);
+        }
+        #[cfg(windows)]
+        if let Some(sample) = server.worker.as_ref().and_then(|worker| worker.budget) {
+            observation["dxgiBudgetMiB"] = json!(sample.budget >> 20);
+            observation["dxgiUsageMiB"] = json!(sample.usage >> 20);
         }
         observation["mossAcceleration"] = if payload["cache_mode"] == "spectrum" {
             let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);

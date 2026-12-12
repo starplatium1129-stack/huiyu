@@ -129,6 +129,7 @@ tempfile.workspace = true
 [target.'cfg(windows)'.dependencies]
 half = "2.7"
 libloading.workspace = true
+windows = { version = "0.62.2", default-features = false, features = ["Win32_Graphics_Dxgi"] }
 windows-sys.workspace = true
 
 [features]

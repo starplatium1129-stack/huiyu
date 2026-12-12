@@ -5,6 +5,8 @@ mod ada;
 #[cfg(windows)]
 mod cuda_ext;
 #[cfg(windows)]
+mod dxgi;
+#[cfg(windows)]
 mod anima_convrot;
 mod anima_inpaint;
 mod anima_rcas;

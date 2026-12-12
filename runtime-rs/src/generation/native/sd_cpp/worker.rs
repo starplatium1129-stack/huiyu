@@ -60,6 +60,8 @@ pub(super) struct Launch {
     loras: BTreeMap<String, PathBuf>,
     #[serde(default)]
     weight_residency_ttl_secs: Option<u64>,
+    #[serde(default)]
+    normal_idle_secs: Option<u64>,
 }
 
 impl Launch {
@@ -143,6 +145,7 @@ impl Launch {
             context,
             loras,
             weight_residency_ttl_secs: identity.placement.moss_ttl_secs(),
+            normal_idle_secs: identity.placement.normal_idle_secs(),
         })
     }
 }
@@ -272,6 +275,7 @@ enum Event {
         preview: usize,
     },
     Decoding,
+    VideoMemory(super::dxgi::Budget),
     Complete {
         recipe: String,
     },
@@ -316,6 +320,7 @@ async fn event(pipe: &mut NamedPipeServer) -> io::Result<Event> {
 }
 
 pub(super) struct Client {
+    pub(super) budget: Option<super::dxgi::Budget>,
     pipe: NamedPipeServer,
     shm: Option<Mapping>,
     shm_small_passes: u8,
@@ -365,6 +370,7 @@ impl Client {
             pipe,
             shm: None,
             shm_small_passes: 0,
+            budget: None,
             clean_cancel: false,
         })
     }
@@ -490,6 +496,7 @@ impl Client {
         let pass_started = Instant::now();
         let mut decoding_started: Option<Instant> = None;
         let mut preview_frames_sent: u64 = 0;
+        self.budget = None;
         let started = AtomicBool::new(false);
         let work = async {
             started.store(true, Ordering::Relaxed);
@@ -506,11 +513,16 @@ impl Client {
                         if let Some(job) = job {
                             let url = (!jpeg.is_empty()).then(|| {
                                 preview_frames_sent += 1;
-                                format!("data:image/jpeg;base64,{}", B64.encode(&jpeg))
+                                const PREFIX: &str = "data:image/jpeg;base64,";
+                                let mut url = String::with_capacity(PREFIX.len() + jpeg.len().div_ceil(3) * 4);
+                                url.push_str(PREFIX);
+                                B64.encode_string(&jpeg, &mut url);
+                                url
                             });
                             set_progress(job, step, total, url).await;
                         }
                     }
+                    Event::VideoMemory(budget) => self.budget = Some(budget),
                     Event::Decoding => {
                         decoding_started.get_or_insert_with(Instant::now);
                         if let Some(job) = job {
@@ -657,6 +669,9 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
         .open(format!("{PREFIX}{id}"))?;
     let launch: Launch = receive(&mut pipe)?;
     let ttl = launch.weight_residency_ttl_secs.map(Duration::from_secs);
+    let normal = launch.normal_idle_secs.map(Duration::from_secs);
+    let monitor = normal.zip(ttl).filter(|(normal, max)| normal < max)
+        .and_then(|_| super::dxgi::Monitor::open(&launch.backend));
     let mut model = match ffi::Model::open(launch) {
         Ok(model) => model,
         Err(e) => {
@@ -730,11 +745,15 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
                         let _ctx_guard = ctx_lock.lock().unwrap_or_else(|e| e.into_inner());
                         model.generate(&mut pipe, request)
                     };
+                    // Keep the original deadline under process pressure. On an
+                    // unsupported driver the existing whole-card watch still runs.
+                    let budget = monitor.as_ref().and_then(|m| m.sample());
+                    let idle = if budget.is_some_and(|b| b.tight()) { normal } else { ttl };
                     {
                         let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());
                         g.busy = false;
-                        if ttl.is_some() {
-                            g.deadline = ttl.map(|d| Instant::now() + d);
+                        if let Some(idle) = idle {
+                            g.deadline = Some(Instant::now() + idle);
                             idle_state.1.notify_one();
                         }
                     }
@@ -745,6 +764,9 @@ pub(crate) fn child(id: &str) -> io::Result<()> {
                             break Err(e);
                         }
                     };
+                    if let Some(budget) = budget {
+                        pipe.write_all(&encode(&Event::VideoMemory(budget))?)?;
+                    }
                     if let Err(e) = pipe.write_all(&encode(&response)?) {
                         break Err(e);
                     }
@@ -763,6 +785,7 @@ mod tests {
         use tokio::net::windows::named_pipe::ClientOptions;
         let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
         let mut client = Client {
+            budget: None,
             pipe: ServerOptions::new()
                 .first_pipe_instance(true)
                 .create(&name)
@@ -824,6 +847,7 @@ mod tests {
 
         let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
         let mut client = Client {
+            budget: None,
             pipe: ServerOptions::new()
                 .first_pipe_instance(true)
                 .create(&name)
@@ -914,6 +938,7 @@ mod tests {
         use tokio::net::windows::named_pipe::ClientOptions;
         let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
         let mut client = Client {
+            budget: None,
             pipe: ServerOptions::new()
                 .first_pipe_instance(true)
                 .create(&name)
@@ -1115,6 +1140,7 @@ mod tests {
         use tokio::net::windows::named_pipe::ClientOptions;
         let name = format!("{PREFIX}{}", Uuid::new_v4().simple());
         let mut client = Client {
+            budget: None,
             pipe: ServerOptions::new()
                 .first_pipe_instance(true)
                 .create(&name)

@@ -279,6 +279,11 @@ pub(super) fn capture(value: &Value) -> Value {
                     if let Some(seconds) = value["mossWeightIdleSeconds"].as_u64().filter(|n| (1..=60).contains(n)) {
                         result["mossWeightIdleSeconds"] = json!(seconds);
                     }
+                    for key in ["dxgiBudgetMiB", "dxgiUsageMiB"] {
+                        if let Some(mib) = value[key].as_u64().filter(|n| *n <= 1024 * 1024) {
+                            result[key] = json!(mib);
+                        }
+                    }
                 }
                 if spec["family"] == "anima" {
                     if matches!(value["inpaintMode"].as_str(), Some("manual" | "clipseg")) {

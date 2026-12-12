@@ -286,13 +286,19 @@ fn moss_placement_respects_adapter_policy_and_preserves_int8_weights() {
     assert_eq!(WeightPlacement::moss("cuda0", "resident", None, Some(24 << 30)), Disk);
     assert_eq!(WeightPlacement::moss("cuda0", "resident", Some(6_000_000_000), Some(24 << 30)), Disk);
     assert_eq!(WeightPlacement::moss("cuda0", "offload", Some(5_413_701_910), None), Disk);
-    for mode in [MossStaged, MossResident] {
+    let fixed = std::env::var_os("AICS_MOSS_ADAPTIVE_IDLE").as_deref() == Some(std::ffi::OsStr::new("0"));
+    for (mode, ttl) in [
+        (MossStaged, Some(if fixed { "30" } else { "45" })),
+        (MossCompact, Some(if fixed { "12" } else { "24" })),
+        (MossResident, None),
+    ] {
         let args = server_args("cuda0", false, false, &BTreeMap::new(), 8, mode, false, false, false, None, None).unwrap();
         assert!(!args.iter().any(|arg| matches!(arg.as_str(), "--type" | "--linear-type" | "--params-backend" | "--sage-attn")));
         assert!(args.windows(2).any(|p| p == ["--flash-attn", "on"]));
         assert!(args.windows(2).any(|p| p == ["--conditioning-cache-size", "4"]));
-        assert_eq!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=8"]), mode == MossStaged);
-        assert_eq!(args.windows(2).any(|p| p == ["--weight-residency-ttl", "30"]), mode == MossStaged);
+        assert_eq!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=8"]), mode != MossResident);
+        let actual = args.windows(2).find(|p| p[0] == "--weight-residency-ttl").map(|p| p[1].as_str());
+        assert_eq!(actual, ttl);
         assert_eq!(args.iter().any(|arg| arg == "--eager-load"), mode == MossResident);
     }
 }
