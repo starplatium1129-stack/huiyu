@@ -1,8 +1,25 @@
-# AI-CG-Studio
+# 绘遇 · AI-CG-Studio
 
-Verify changes with `npm run wf -- check` (or `npm run wf -- check --all`) and `npm run build`.
+默认用简明中文，先说用户能看到的变化。用户追问时再展开技术细节。
 
-## Testing Policy
-- **Do NOT add new unit tests or contract test files by default.** Do not write mock-heavy config, UI, or helper tests to pad coverage.
-- Only add minimal tests when the user explicitly requests them, or when touching security boundaries (path traversal, hash/signature verification) or SHM/FFI memory bounds.
-- Rely on typechecking, linting, Rust compilation (`npm run wf -- check`), and real desktop runtime verification for routine feature work. When refactoring breaks low-value legacy mock tests, prefer trimming or removing them rather than spending time maintaining mocks.
+## 工作范围与协作
+
+- 区分审查、方案和实施。只要求审查时给出可复现的问题、影响和代码位置，不改文件。
+- 复杂任务先说明目标、要保留的行为和验收方法。实现细节可自行决定，方案受阻时在原范围内换方法。若必须改变交付目标，先征求用户意见。
+- 先用 `git status -sb` 和相关文件的差异确认已有工作。多个会话共用目录时，避开正在编辑的文件，交接后重新读取。保留他人改动，提交时只选本次负责的内容。
+- Windows 下优先用可用的 Fastsh MCP 搜索、读取和批量查询，必要时用 PowerShell。避免两个会话同时构建并写入同一个 `dist`。
+
+## 修改时要守住的行为
+
+- 重构前查调用方，保留对外接口、已保存的作品、草稿和历史任务。跨层共享的数据结构放在类型或业务模块中，遵守 `scripts/lib/module-boundaries.mts`。
+- 接入模型时先查现有引擎清单和适配器。单个模型参数不兼容时，只停用受影响的模型并说明原因。核对已有模型仍能选择和使用。
+- 提交任务后若断线，按原工作区和请求标识查回执。超时不能证明提交失败，禁止因此自动重发。读取旧数据时保留无法识别的原始记录，避免用空值覆盖。
+- 优化前后用相同输入、环境和计时范围比较，核对结果、顺序和功能。涉及缓存时分开报告首次和重复操作耗时。局部提速只代表该操作。
+
+## 验收与交付
+
+- 在仓库根目录运行 `npm run wf -- check` 和 `npm run build`。跨模块重构或增量检查未覆盖改动时，改用 `npm run wf -- check --all` 并运行构建。
+- 日常改动依靠类型检查、静态检查、Rust 编译、已有测试和真实桌面操作验证。界面或运行时改动要走一遍受影响的用户流程。未实测的桌面、GPU 或推理路径要明确说明。
+- 默认不新增单元测试或契约测试文件。仅在用户明确要求，或涉及路径穿越、哈希与签名校验等安全边界、共享内存（SHM）或外部函数接口（FFI）内存边界时，补最小必要测试。
+- 不用大量模拟对象为配置、界面或辅助函数凑覆盖率。重构后，优先精简或删除只验证旧实现细节的低价值模拟测试，保留对实际行为的检查。
+- 交付前复查差异。说明完成了什么、哪些检查通过、哪些失败或未运行。遇到局部阻塞，先完成其余可独立交付的工作，再说明阻塞原因。
