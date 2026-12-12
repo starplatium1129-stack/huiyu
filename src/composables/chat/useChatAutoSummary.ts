@@ -166,6 +166,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     illustration.value = { branch: originBranch, mid: message.mid, status: '正在构思并绘制剧情插画…' }
     try {
       const { illustrateChatMessage } = await import('./chatStoryIllustration')
+      controller.signal.throwIfAborted()
       await illustrateChatMessage({
         characterId,
         branchId: originBranch,

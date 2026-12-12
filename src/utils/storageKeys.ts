@@ -47,6 +47,7 @@ export const CHAT_RP_SETTINGS_KEY = 'aics_chat_rp_v1'
 export const CHAT_SCENE_STATE_KEY = 'aics_chat_scene_state_v1'
 export const CHAT_CARD_SPRITES_KEY = 'aics_chat_card_sprites_v1'
 export const CHAT_ROOM_BG_KEY = 'aics_chat_room_bg_v1'
+export const CHAT_HISTORY_STORAGE_VERSION = 4
 export const CHAT_LOREBOOKS_KEY = 'aics_chat_lorebooks_v1'
 export const CHAT_STORY_SUMMARY_KEY = 'aics_chat_story_summary_v1'
 /** 高频偏好单独保存，避免每次输入或调音量重写聊天历史。 */

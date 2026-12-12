@@ -307,7 +307,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     batchError.value = ''
     const controller = new AbortController()
     concatReadback = controller
-    const current = () => !disposed && serial === operationSerial && batch.value?.id === id
+    const current = () => !disposed && ownsQueueView(operations.value, ticket) && batch.value?.id === id
     try {
       check()
       let value: VideoBatch | null
@@ -327,22 +327,22 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       check()
       if (!value) throw new Error('尚未确认拼接结果；已保留原分镜，可重新读取原批次。')
       submission.update(value)
-      batch.value = value
+      showBatch(value)
     } catch (error) { if (current()) batchError.value = error instanceof Error ? error.message : '拼接未确认，请重新读取原批次后核对' }
-    finally { concatReadback = undefined; concating.value = false; if (pageActive) void readBatch() }
+    finally { if (concatReadback === controller) concatReadback = undefined; dispatch({ type: 'settle', ticket }); if (pageActive) void readBatch() }
   }
   async function reconnectBatch(id = '') {
     if (id && id !== batch.value?.id && id !== submission.request.value?.taskId) trackedTask?.detachBinding()
     ownsTrackedTask.value = false
     admitted = undefined
-    stopReads(); dispatch({ type: 'detach' })
+    concatReadback?.abort(); stopReads(); dispatch({ type: 'detach' })
     reconnectTarget.value = id
     batchReadError.value = ''; batchReadRetryable.value = false
     await readBatch()
   }
   onDeactivated(() => { pageActive = false; admitted = undefined; ownsTrackedTask.value = false; if (!concating.value) dispatch({ type: 'detach' }); stopReads() })
   onActivated(() => { pageActive = true; void readBatch() })
-  onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; stopReads(); dispatch({ type: 'dispose' }) })
+  onBeforeUnmount(() => { disposed = true; pageActive = false; ownsTrackedTask.value = false; concatReadback?.abort(); stopReads(); dispatch({ type: 'dispose' }) })
   const trackedTask = useTrackedTask(() => {
     const current = submitting.value ? null : batch.value
     const unconfirmed = !current ? batchRecoveryPending.value : current.needsReview

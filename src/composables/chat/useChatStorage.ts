@@ -1,15 +1,16 @@
-import { profileLocalStorage as localStorage, flushProfileWrites, profileRuntimeActive, writeProfileChatHistory, ensureProfileChatHistory } from '../../platform/web/profileStorage.ts'
+import { profileLocalStorage as localStorage, flushProfileWrites, profileRuntimeActive, ensureProfileChatHistory, subscribeProfileKey } from '../../platform/web/profileStorage.ts'
 import { reactive, ref, getCurrentScope, onScopeDispose, watch } from 'vue'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { readChatArchive, writeChatArchive, withChatArchiveMutation } from '@/storage/chatArchiveRepository'
 import { createChatCredentials } from '@/utils/chatApiDrafts'
 import {
   assertChatVersion, CHAT_ARCHIVE_CHANGED_KEY, CHAT_DRAFT_PREFIX, CHAT_VOLUME_KEY,
-  CHAT_MEMORY_KEY, CHAT_PREFERENCES_KEY, RETIRED_COMPANION_CHAT_KEY, storageWriteMessage,
+  CHAT_MEMORY_KEY, RETIRED_COMPANION_CHAT_KEY, storageWriteMessage,
 } from '@/utils/storageKeys'
 import { cloneChatMessages } from '@/utils/chatStorageSchema'
 import { assertStoredChatVersion, chatResetRevision } from '@/storage/chatMaintenance'
 import { withChatTurn } from './chatWindowHelpers'
+import { createChatHistorySource } from '@/storage/chatHistorySource'
 
 function preserveRetiredCompanionChat(raw: unknown) {
   const state = raw as { histories?: Record<string, unknown>; settings?: { drafts?: Record<string, unknown> } } | null
@@ -292,13 +293,12 @@ async function restoreChatArchive(access: {
  * 极端交错时顺序近似。storage 事件被动同步 + 保存前合并远端。settings 仍 last-writer-wins
  * （可接受）；clear() 不合并（清除意图优先，跨窗口清除为已知边界）。
  */
-let chatStorageSyncInstalled = false
-let chatStorageSyncHandler: ((key?: string | null) => void) | null = null
 
 export function useChatStorage(onError: (msg: string) => void = () => {}) {
   let resetRevision = ''
   try { resetRevision = chatResetRevision() } catch { /* load reports inaccessible storage */ }
   const credentials = createChatCredentials()
+  const historySource = createChatHistorySource(STORAGE_KEY)
   let pendingLegacyKey = ''
   let credentialRevision = 0, credentialWrites = 0, connectionReloadPending = false
   let connectionSnapshot = '', disposed = false, credentialLoad = 0
@@ -323,8 +323,8 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
         return false
       }
       readChatPreferences()
-      const currentStorageText = localStorage.getItem(STORAGE_KEY)
-      if (currentStorageText === null || currentStorageText !== synchronizedText) {
+      const currentToken = historySource.token()
+      if (currentToken === null || currentToken !== synchronizedToken) {
         assertStoredChatVersion(STORAGE_KEY, STORAGE_VERSION)
       }
       assertStoredChatVersion(CHAT_ARCHIVE_KEY, 1)
@@ -349,7 +349,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     if (pendingPreferences.size || saveFailed && !save(true, false) || !await saveArchive()) throw new Error('CHAT_SAVE_FAILED')
   }))
   const messageSnapshots = new Map<string, string>()
-  let synchronizedText: string | null | undefined
+  let synchronizedToken: unknown
   let synchronizedParsed: Record<string, unknown> | undefined
   function includeCharacter(id: string) {
     if (characterIds.includes(id)) return
@@ -359,7 +359,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     state.conversations[id] = emptyChatConversation()
     state.settings.drafts[id] = ''
     state.settings.live2dOutfits[id] = ''
-    synchronizedText = undefined
+    synchronizedToken = undefined
     synchronizedParsed = undefined
   }
   watch(listCompanionCharacterIds, ids => ids.forEach(includeCharacter), { flush: 'sync' })
@@ -371,14 +371,13 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }
   function rememberMessages(characters?: string[]) { rememberChatConversations(state, messageSnapshots, characters) }
   function writeHistory(characters?: string[]) {
-    const legacyText = localStorage.getItem(STORAGE_KEY)
-    const legacySource = legacyText !== null && legacyText === synchronizedText && synchronizedParsed
+    const marker = historySource.token()
+    const legacySource = marker !== null && marker === synchronizedToken && synchronizedParsed
       ? synchronizedParsed
-      : legacyText
+      : marker
     const snapshot = chatHistorySnapshot(state, legacySource, normalizeOptions, characters)
     const text = serializeChatStorage(snapshot)
-    writeProfileChatHistory(text, characters)
-    synchronizedText = text
+    synchronizedToken = historySource.write(text, characters)
     synchronizedParsed = snapshot as unknown as Record<string, unknown>
   }
 
@@ -386,16 +385,16 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   function mergeRemoteIntoState(): boolean {
     if (!canWrite()) return false
     try {
-      const text = localStorage.getItem(STORAGE_KEY)
-      if (text === synchronizedText) return true
-      const raw = JSON.parse(text || 'null')
+      const marker = historySource.token()
+      if (marker === synchronizedToken) return true
+      const raw = historySource.decode(marker)
       assertChatVersion(raw, STORAGE_VERSION)
       if (!raw || typeof raw !== 'object') return true
-      preserveRetiredCompanionChat(raw)
+      if (!profileRuntimeActive()) preserveRetiredCompanionChat(raw)
       includeStoredCards(raw)
       const remote = normalizeChatStorage(raw, '', { ...normalizeOptions, maxMessages: Number.MAX_SAFE_INTEGER }).state
       mergeChatConversationStates(state, remote, messageSnapshots)
-      synchronizedText = text
+      synchronizedToken = marker
       synchronizedParsed = raw as Record<string, unknown>
       return true
     } catch {
@@ -404,27 +403,17 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     }
   }
 
-  // storage 事件只在本 tab 之外触发：其他窗口写入后被动合并，不写回（避免循环）。
-  if (!chatStorageSyncInstalled) {
-    chatStorageSyncInstalled = true
-    window.addEventListener('storage', (event) => {
-      if (event.key !== STORAGE_KEY && event.key !== CHAT_ARCHIVE_KEY && event.key !== CHAT_ARCHIVE_CHANGED_KEY && event.key !== CHAT_PREFERENCES_KEY) return
-      chatStorageSyncHandler?.(event.key)
-    })
-  }
-  const syncStorage = (key?: string | null) => {
+  const syncStorage = () => {
     if (disposed) return
-    // Connection sync belongs to useChatProvider; display switches keep their visit-local state.
-    if (key === CHAT_PREFERENCES_KEY) return
     mergeRemoteIntoState()
     void archiveStorage.refresh().catch(() => {
       if (!disposed) onError('无法同步另一窗口的聊天归档，现有内容已保留，请稍后重试。')
     })
   }
-  chatStorageSyncHandler = syncStorage
-  if (getCurrentScope()) onScopeDispose(() => {
-    if (chatStorageSyncHandler === syncStorage) chatStorageSyncHandler = null
-  })
+  const stopHistory = historySource.subscribe(() => { if (!disposed) mergeRemoteIntoState() })
+  const stopArchive = subscribeProfileKey(CHAT_ARCHIVE_KEY, syncStorage)
+  const stopLegacyArchive = subscribeProfileKey(CHAT_ARCHIVE_CHANGED_KEY, syncStorage)
+  if (getCurrentScope()) onScopeDispose(() => { stopHistory(); stopArchive(); stopLegacyArchive() })
 
   const pendingTrims = new Map<string, { history: ChatMessage[]; ids: Set<string> }>()
   async function saveArchive() {
@@ -470,7 +459,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     Object.assign(state.settings, settings)
   }
 
-  const readConnection = () => preferences.connection(() => JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'))
+  const readConnection = () => preferences.connection(historySource.read)
   function savePreferences(patch: Partial<ChatPreferences>) {
     if (writeBlocked.value || resetRevision !== chatResetRevision() && !canWrite()) return null
     try { return preferences.save(patch, !neverConfigured.value, JSON.parse(connectionSnapshot || '{}').apiSettingsRevision || '') }
@@ -482,15 +471,15 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     catch (error) { if (!disposed) onError(error instanceof Error ? error.message : '聊天记录尚未加载，请重试。'); return }
     if (disposed || !canWrite()) return
     const revision = ++credentialRevision
-    let stored = '', raw: unknown
+    let stored: unknown, raw: unknown
     try {
-      stored = localStorage.getItem(STORAGE_KEY) || ''
+      stored = historySource.token()
     } catch {
       onError('无法读取本地聊天记录，请检查浏览器存储权限。')
       return
     }
     try {
-      raw = stored ? JSON.parse(stored) : {}
+      raw = stored ? historySource.decode(stored) : {}
     } catch {
       writeBlocked.value = true
       onError('本地聊天记录损坏，原件已保留，无法安全修改。')
@@ -508,7 +497,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       )
       connectionSnapshot = JSON.stringify(readConnection())
       applyPersisted(normalized.state)
-      synchronizedText = stored || null
+      synchronizedToken = stored || null
       synchronizedParsed = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : undefined
       loadFrequentPreferences()
       neverConfigured.value = normalized.neverConfigured
@@ -522,7 +511,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       // authorization headers, tokens and unknown fields from localStorage.
       const rawHistoryLists = (raw as { histories?: Record<string, unknown> })?.histories
       const hasOverflow = characterIds.some(char => Array.isArray(rawHistoryLists?.[char]) && (rawHistoryLists[char] as unknown[]).length > MAX_LOCAL_MESSAGES)
-      if (stored && !hasOverflow) writeHistory()
+      if (stored && !hasOverflow && !profileRuntimeActive()) writeHistory()
       try {
         await archiveStorage.ready
       // 先把持久化里的超限消息归档，再走白名单归一化，保证旧消息不丢。
@@ -545,7 +534,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
           isCurrent: () => {
             if (!canWrite()) return false
             if (revision !== credentialRevision) return false
-            const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
+            const current = historySource.read() as { settings?: { apiBaseUrl?: string; apiKey?: string } } | null
             return current?.settings?.apiBaseUrl === endpoint && current?.settings?.apiKey === pendingLegacyKey
           },
           commit: secret => {

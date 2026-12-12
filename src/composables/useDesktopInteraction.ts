@@ -1,4 +1,4 @@
-import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { profileLocalStorage as localStorage, subscribeProfileKey } from '../platform/web/profileStorage.ts'
 import { nextTick, readonly, ref, watch } from 'vue'
 import type { Router } from 'vue-router'
 import { applyTheme, useTheme } from './useTheme'
@@ -73,11 +73,11 @@ export function initializeDesktopPreferences() {
   }
   function read() {
     reading = true
-    clearTintSave()
     try {
       const raw = localStorage.getItem(KEY)
       const legacy = localStorage.getItem(THEME_SETTING.key)
       if (raw === lastAppearance && legacy === lastLegacy) return false
+      clearTintSave()
       lastAppearance = raw
       lastLegacy = legacy
       const saved = JSON.parse(raw || 'null')
@@ -153,7 +153,8 @@ export function initializeDesktopPreferences() {
   }
   document.addEventListener('visibilitychange', resumeDaylight)
   window.addEventListener('focus', resumeDaylight)
-  window.addEventListener('storage', event => { if (event.key === KEY || event.key === null) syncAppearance() })
+  subscribeProfileKey(KEY, syncAppearance)
+  subscribeProfileKey(THEME_SETTING.key, syncAppearance)
   window.addEventListener('huiyu:profile-sync-complete', syncAppearance)
   window.addEventListener('pagehide', flushTintSave)
   return appearanceReady

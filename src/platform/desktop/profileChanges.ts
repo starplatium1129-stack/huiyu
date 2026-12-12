@@ -1,23 +1,39 @@
 import { hostApi } from './hostApi'
 import { getDesktopRuntime } from './runtime'
 import type { ProfileDomain } from '../../../types/profile'
+import { createProfileInvalidationReceiver, makeProfileInvalidation, type ProfileAuthority, type ProfileInvalidation } from './profileInvalidation'
 
 const EVENT = 'huiyu:profile-changed'
-interface Change { workspaceId: string; windowId: string; generation: number; domain?: ProfileDomain }
+let channel: BroadcastChannel | undefined
 
-/** Invalidation contains identity only; private profile content stays in the runtime. */
+function authority(): ProfileAuthority | undefined {
+  const runtime = getDesktopRuntime(), bootstrap = runtime.bootstrap, session = bootstrap?.runtime?.workspace
+  if (runtime.connection !== 'ready' || !bootstrap || !session) return
+  const { workspaceId, principalId, runtimeEpoch, generation } = session
+  return { workspaceId, principalId, runtimeEpoch, generation, windowId: bootstrap.windowId }
+}
+
+/** Invalidation contains identity only; private profile content stays in the runtime.
+ * Tauri bridges different app origins. BroadcastChannel handles same-origin windows. */
 export function publishProfileChange(domain?: ProfileDomain): void {
-  const bootstrap = getDesktopRuntime().bootstrap, session = bootstrap?.runtime?.workspace
-  if (!bootstrap || !session) return
-  void hostApi()?.event.emit<Change>(EVENT, {
-    workspaceId: session.workspaceId, generation: session.generation, windowId: bootstrap.windowId, domain,
-  }).catch(error => console.warn('资料更新通知未送达', error))
+  const source = authority()
+  if (!source) return
+  const signal = makeProfileInvalidation(source, domain)
+  try { channel?.postMessage(signal) } catch { /* The host bridge remains available. */ }
+  void hostApi()?.event.emit<ProfileInvalidation>(EVENT, signal).catch(error => console.warn('资料更新通知未送达', error))
 }
 
 export async function onProfileChange(refresh: (domains?: ProfileDomain[]) => void): Promise<() => void> {
-  return await hostApi()?.event.listen<Change>(EVENT, ({ payload }) => {
-    const bootstrap = getDesktopRuntime().bootstrap, session = bootstrap?.runtime?.workspace
-    if (payload?.workspaceId === session?.workspaceId && payload?.generation === session?.generation
-      && payload?.windowId !== bootstrap?.windowId) refresh(payload.domain ? [payload.domain] : undefined)
-  }) ?? (() => {})
+  const receive = createProfileInvalidationReceiver(authority, refresh)
+  let local: BroadcastChannel | undefined
+  try { if (typeof BroadcastChannel === 'function') local = new BroadcastChannel(EVENT) } catch { /* Use the host bridge. */ }
+  channel = local
+  if (local) local.onmessage = event => receive(event.data)
+  const unlisten = await hostApi()?.event.listen<ProfileInvalidation>(EVENT, ({ payload }) => receive(payload))
+    .catch(error => { if (!local) console.warn('资料更新通知不可用', error) })
+  return () => {
+    if (channel === local) channel = undefined
+    local?.close()
+    unlisten?.()
+  }
 }

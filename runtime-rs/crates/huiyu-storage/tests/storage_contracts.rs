@@ -52,3 +52,110 @@ async fn storage_open_initializes_sqlite_and_enforces_principal_guard() {
         .expect("authorized status query");
     assert!(status.is_object(), "status payload should be a JSON object");
 }
+
+#[tokio::test]
+async fn legacy_thin_profile_import_is_missing_only_and_survives_restart() {
+    let dir = tempfile::tempdir().unwrap();
+    let storage = Storage::open(dir.path().to_path_buf(), "profile-legacy".into(), true)
+        .await
+        .unwrap();
+    let owner = "desktop-test";
+    let key = "aics_chat_story_summary_v1";
+    let value = r#"{"version":1,"byKey":{"nene::main":{"text":"kept"}}}"#;
+    let command = |operation, value| json!({"kind":"profile.importLegacy","operationId":operation,"key":key,"value":value});
+    let initial = storage
+        .request(json!({"kind":"profile.readLegacy"}), owner)
+        .await
+        .unwrap();
+    assert!(initial.as_array().unwrap().contains(&json!(key)));
+    assert!(
+        storage
+            .request(command("invalid", r#"{"apiKey":"not-portable"}"#), owner)
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        storage
+            .request(command("first", value), owner)
+            .await
+            .unwrap()["imported"],
+        true
+    );
+    assert_eq!(
+        storage
+            .request(command("second", "{}"), owner)
+            .await
+            .unwrap()["imported"],
+        false
+    );
+    let result = storage
+        .request(json!({"kind":"profile.readSettings"}), owner)
+        .await
+        .unwrap();
+    let record = result["records"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["key"] == key)
+        .unwrap();
+    assert_eq!(record["value"], value);
+    let token = &result["version"];
+    assert_eq!(
+        storage
+            .request(
+                json!({"kind":"profile.readSettings","ifVersion":token}),
+                owner
+            )
+            .await
+            .unwrap()["unchanged"],
+        true
+    );
+    let missing = storage
+        .request(json!({"kind":"profile.readLegacy"}), owner)
+        .await
+        .unwrap();
+    assert!(!missing.as_array().unwrap().contains(&json!(key)));
+    storage.close().await.unwrap();
+    let storage = Storage::open(dir.path().to_path_buf(), "profile-legacy".into(), true)
+        .await
+        .unwrap();
+    assert_eq!(
+        storage
+            .request(command("restarted", "{}"), owner)
+            .await
+            .unwrap()["imported"],
+        false
+    );
+}
+
+#[tokio::test]
+async fn legacy_history_cannot_revive_a_reset_and_failed_validation_does_not_mark_imported() {
+    let dir = tempfile::tempdir().unwrap();
+    let storage = Storage::open(dir.path().to_path_buf(), "profile-reset".into(), true)
+        .await
+        .unwrap();
+    let owner = "desktop-test";
+    let history =
+        r#"{"version":4,"histories":{"nene":[{"mid":"old-msg","role":"user","content":"hello"}]}}"#;
+    let key = "aics_chat_v1";
+    let candidate =
+        json!({"kind":"profile.importLegacy","operationId":"history","key":key,"value":history});
+    storage
+        .request(
+            json!({"kind":"profile.resetChat","operationId":"reset","expectedReset":""}),
+            owner,
+        )
+        .await
+        .unwrap();
+    assert_eq!(
+        storage.request(candidate, owner).await.unwrap()["imported"],
+        false
+    );
+    let status = storage
+        .request(json!({"kind":"profile.readLegacy"}), owner)
+        .await
+        .unwrap();
+    assert!(!status.as_array().unwrap().contains(&json!(key)));
+    let wrong = json!({"kind":"profile.importLegacy","operationId":"invalid-key","key":"unrelated","value":"{}"});
+    assert_eq!(storage.request(wrong, owner).await.unwrap_err().status, 400);
+}

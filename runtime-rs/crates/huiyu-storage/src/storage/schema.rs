@@ -349,6 +349,7 @@ pub(super) fn open(
     super::tasks::initialize(&db)?;
     super::artwork_index::initialize(&db)?;
     super::profile::initialize_search(&db)?;
+    super::profile::initialize_legacy(&db)?;
     let mut context = database_context(
         db,
         root,

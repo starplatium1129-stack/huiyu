@@ -80,6 +80,9 @@ import {
   saveStorySummary,
 } from '@/utils/chatStorySummary'
 
+import { subscribeProfileKey } from '@/platform/web/profileStorage'
+import { CHAT_STORY_SUMMARY_KEY } from '@/utils/storageKeys'
+
 export interface SummaryContext {
   provider: ChatProvider
   model: string
@@ -135,6 +138,17 @@ watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryDraft.value = next.text
   summaryMessage.value = ''
 }, { flush: 'sync' })
+
+const unsubscribeSummary = subscribeProfileKey(CHAT_STORY_SUMMARY_KEY, () => {
+  if (!props.characterId) return
+  const previous = summaryState.value, next = getStorySummary(props.characterId, branch.value)
+  if (next.text === previous.text && next.autoEnabled === previous.autoEnabled
+    && next.summarizedThroughMid === previous.summarizedThroughMid && next.updatedAt === previous.updatedAt) return
+  if (summaryDraft.value === previous.text) summaryDraft.value = next.text
+  summaryState.value = next
+  if (summaryAbort) { summaryAbort.abort(); summaryAbort = null; summaryGenerating.value = false }
+})
+onScopeDispose(unsubscribeSummary)
 
 function toggleAutoSummary(enabled: boolean) {
   if (!props.characterId) return

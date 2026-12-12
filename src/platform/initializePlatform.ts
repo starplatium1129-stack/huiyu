@@ -1,8 +1,8 @@
 import { configureArtworkRepository } from '@/storage/artworkRepository'
 import { createWebArtworkRepository } from './web/artworkRepository'
 import { assertMigrationAuthority, hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
-import { activateProfileStorage, hasPendingProfileWrites, hasProfileRecoveryData, profileRuntimeActive, profileWriteStatus, refreshProfileStorage, setProfileConnectionBlocked } from './web/profileStorage'
-import { createProfilePort } from './web/profilePort'
+import { activateProfileStorage, hasPendingProfileWrites, hasProfileRecoveryData, profileRuntimeActive, profileWriteStatus, refreshProfileStorage, setProfileConnectionBlocked, setProfileLegacyImportIncomplete } from './web/profileStorage'
+import { createProfilePort } from './desktop/profilePort'
 import { workspaceRequest } from '@/api/workspace'
 import { getDesktopRuntime, getDesktopWindowRole, initializeDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from './desktop/runtime'
 import { hostApi, isNativeDesktopOrigin } from './desktop/hostApi'
@@ -34,11 +34,12 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
     // While identity is unknown, every artwork call goes to a disconnected
     // desktop adapter. A failed handshake never authorizes writes to old IDB.
     configureArtworkRepository(createDesktopArtworkRepository())
-    let selected = '', webSelected = false, syncing = Promise.resolve(), syncedAuthority = '', syncQueued = false
+    let selected = '', webSelected = false, syncing = Promise.resolve(), syncedAuthority = '', syncedEpoch = '', syncQueued = false
     const authorityKey = () => {
       const bootstrap = getDesktopRuntime().bootstrap, session = bootstrap?.runtime?.workspace
-      return JSON.stringify([bootstrap?.sourceProfileId, bootstrap?.sourceOrigin, session?.workspaceId, session?.generation, session?.activeMigrationId, session?.domains])
+      return JSON.stringify([bootstrap?.sourceProfileId, bootstrap?.sourceOrigin, session?.workspaceId, session?.principalId, session?.generation, session?.activeMigrationId, session?.domains])
     }
+    const profileEpoch = () => getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch ?? ''
     const sync = async (domains: ProfileDomain[]) => {
       if (!alive || maintenanceFrozen()) return
       const state = getDesktopRuntime(), session = state.bootstrap?.runtime?.workspace, authority = authorityKey()
@@ -51,11 +52,26 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
         webSelected = true
       }
       if (session && ['settings', 'chat', 'draft'].every(domain => session.domains.includes(domain as 'settings' | 'chat' | 'draft'))) {
-        if (!profileRuntimeActive()) await activateProfileStorage(createProfilePort(workspaceRequest), state.bootstrap!.windowId)
-        else { setProfileConnectionBlocked(false); await refreshProfileStorage(syncedAuthority === authority ? domains : undefined) }
+        if (!profileRuntimeActive() || syncedAuthority !== authority) {
+          const { windowId, sourceOrigin } = state.bootstrap!
+          const check = () => {
+            if (!alive || getDesktopRuntime().connection !== 'ready' || authorityKey() !== authority)
+              throw new Error('本机资料来源已变化，请重新连接。')
+          }
+          const attached = profileRuntimeActive()
+          if (attached && hasPendingProfileWrites()) throw new Error('原工作区仍有未确认修改，请先保存。')
+          if (!attached && sourceOrigin === location.origin) {
+            try {
+              const { bootstrapLegacyProfile } = await import('./desktop/profileLegacyBootstrap')
+              setProfileLegacyImportIncomplete((await bootstrapLegacyProfile(globalThis.localStorage, workspaceRequest, check)).length > 0)
+            } catch { setProfileLegacyImportIncomplete(true) }
+          }
+          check()
+          await activateProfileStorage(createProfilePort(command => { check(); return workspaceRequest(command) }, profileEpoch), windowId)
+        } else { setProfileConnectionBlocked(false); await refreshProfileStorage(domains) }
       } else if (!profileRuntimeActive() && !isNativeDesktopOrigin(location.origin)) setProfileConnectionBlocked(false)
       if (alive && !profileWriteStatus().blocked) window.dispatchEvent(new Event('huiyu:profile-sync-complete'))
-      syncedAuthority = authority
+      syncedAuthority = authority; syncedEpoch = profileEpoch()
       return state
     }
     const failure = () => { setProfileConnectionBlocked(true); window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: '本机资料尚未连接，请重试连接并保持窗口打开。' })) }
@@ -78,7 +94,7 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
     stopConnection = onDesktopRuntime(state => {
       if (state.connection !== 'ready') { connected = false; setProfileConnectionBlocked(true); return }
       // Token renewal changes the transport credentials, not profile content.
-      if (!connected || syncedAuthority !== authorityKey()) queueSync()
+      if (!connected || syncedAuthority !== authorityKey() || syncedEpoch !== profileEpoch()) queueSync()
       connected = true
     })
     initializeMigrationParticipant({ reconcileAuthority: async target => {
